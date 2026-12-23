@@ -549,6 +549,7 @@ void main() {
         tidyOnClose: false,
         cascadeChecklist: false,
         frontmatterPanel: false,
+        frontmatterPanelInSource: false,
       );
       await store.write(config);
       expect(await store.read(), config);
@@ -585,6 +586,7 @@ void main() {
         'linkPreview',
         'searchBooks',
         'frontmatterPanel',
+        'frontmatterPanelInSource',
       ]) {
         expect(content, contains('"$key"'), reason: key);
       }

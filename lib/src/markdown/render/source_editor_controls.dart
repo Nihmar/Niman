@@ -229,7 +229,7 @@ final class SourceEditorControls {
     scroll: () => editor.layout.scroll,
     heights: () => editor.layout.heights,
     folds: editor.folds,
-    padding: () => editor.look.padding,
+    topInset: () => editor.look.topInset,
     lineBox: editor.layout.geometry.lineBox,
     columnOfLine: editor.layout.geometry.columnOfLine,
     rightInset: () => editor.layout.metrics.rightInset,

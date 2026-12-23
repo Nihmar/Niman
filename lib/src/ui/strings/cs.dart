@@ -2504,7 +2504,15 @@ final class CzechStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Zobrazuje vlastnosti poznámky nad ní. Zavřený, dokud ho '
-      'neotevřete, a ustoupí při posouvání.';
+      'neotevřete.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Panel vlastností v režimu zdroje';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Zobrazit ho i nad zdrojovým textem, kde je blok frontmatter '
+      'už vidět.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Převádět HTML při vkládání';

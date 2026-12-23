@@ -86,6 +86,7 @@ final class LibraryConfig {
     this.linkPreview = true,
     this.searchBooks = false,
     this.frontmatterPanel = true,
+    this.frontmatterPanelInSource = true,
     this.lintRulesOff = LintRule.offByDefaultIds,
     this.treeSort = TreeSort.nameAsc,
     this.todoCollapsedSections = defaultTodoCollapsedSections,
@@ -253,8 +254,13 @@ final class LibraryConfig {
   ///
   /// Off, the note is its own text everywhere and no panel stands over it.
   /// On, the panel is the note's head: closed until it is opened, one row of
-  /// chrome while it is closed, and away once the note is scrolled past it.
+  /// chrome while it is closed, and scrolled off with the note's first lines.
   final bool frontmatterPanel;
+
+  /// Whether that panel stands over the note in source mode too (default
+  /// true), where the block it draws is on screen as text. It says nothing
+  /// while [frontmatterPanel] is off.
+  final bool frontmatterPanelInSource;
 
   /// The #72 rules that do not run in this library, by [LintRule.id].
   ///
@@ -458,6 +464,7 @@ final class LibraryConfig {
     bool? linkPreview,
     bool? searchBooks,
     bool? frontmatterPanel,
+    bool? frontmatterPanelInSource,
     Set<String>? lintRulesOff,
     TreeSort? treeSort,
     Set<String>? todoCollapsedSections,
@@ -526,6 +533,8 @@ final class LibraryConfig {
       linkPreview: linkPreview ?? this.linkPreview,
       searchBooks: searchBooks ?? this.searchBooks,
       frontmatterPanel: frontmatterPanel ?? this.frontmatterPanel,
+      frontmatterPanelInSource:
+          frontmatterPanelInSource ?? this.frontmatterPanelInSource,
       lintRulesOff: lintRulesOff ?? this.lintRulesOff,
       treeSort: treeSort ?? this.treeSort,
       todoCollapsedSections:

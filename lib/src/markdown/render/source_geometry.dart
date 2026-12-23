@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/painting.dart';
 import 'package:niman/src/markdown/render/block_height_map.dart';
 import 'package:niman/src/markdown/render/live_hosts.dart';
 import 'package:niman/src/markdown/render/source_folds.dart';
@@ -19,7 +18,8 @@ final class SourceGeometry {
     required this._heights,
     required this._folds,
     required this._hosts,
-    required this._padding,
+    required this._topInset,
+    required this._bottomInset,
     required this._band,
     required this._gap,
     required this._columnsLeft,
@@ -34,8 +34,11 @@ final class SourceGeometry {
   /// The blocks drawn side by side at the pane's width.
   final LiveHosts _hosts;
 
-  /// The note's padding.
-  final EdgeInsets Function() _padding;
+  /// How far below the top of the scroll view the first row is.
+  final double Function() _topInset;
+
+  /// The padding under the last row.
+  final double Function() _bottomInset;
 
   /// A fence line's band, as drawn.
   final double Function() _band;
@@ -52,7 +55,7 @@ final class SourceGeometry {
   /// column's own map.
   ({double top, double height}) lineBox(int line) {
     final heights = _heights();
-    final top0 = _padding().top;
+    final top0 = _topInset();
     final host = _folds.hostOf(line);
     final layout = host == null ? null : _hosts.openedOn(host);
     if (host == null || layout == null) {
@@ -100,7 +103,7 @@ final class SourceGeometry {
         _folds.rowOf(line) == _heights().length - 1;
     return (
       top: box.top,
-      bottom: box.top + box.height + (last ? _padding().bottom : 0),
+      bottom: box.top + box.height + (last ? _bottomInset() : 0),
     );
   }
 
@@ -109,7 +112,7 @@ final class SourceGeometry {
   /// at that height, the first column's when [x] is null.
   int lineAtY(double y, [double? x]) {
     final heights = _heights();
-    final local = y - _padding().top;
+    final local = y - _topInset();
     final row = local < 0
         ? 0
         : heights.indexAt(local) ?? math.max(0, heights.length - 1);

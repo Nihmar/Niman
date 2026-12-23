@@ -90,6 +90,26 @@ List<SettingsSearchEntry> editorSearchEntries(SettingsSearchScope scope) {
       open: () => pushEditor(SettingsKeys.linkPreview),
     ),
     SettingsSearchEntry(
+      title: AppStrings.frontmatterPanelTitle,
+      area: editor,
+      rowKey: SettingsKeys.frontmatterPanel,
+      value: () async => scope.onOff(on: await settings.frontmatterPanel),
+      areaId: SettingsAreaId.editor,
+      open: () => pushEditor(SettingsKeys.frontmatterPanel),
+    ),
+    SettingsSearchEntry(
+      title: AppStrings.frontmatterPanelInSourceTitle,
+      area: editor,
+      rowKey: SettingsKeys.frontmatterPanelInSource,
+      value: () async => scope.onOff(
+        on:
+            await settings.frontmatterPanel &&
+            await settings.frontmatterPanelInSource,
+      ),
+      areaId: SettingsAreaId.editor,
+      open: () => pushEditor(SettingsKeys.frontmatterPanelInSource),
+    ),
+    SettingsSearchEntry(
       title: AppStrings.convertHtmlOnPasteTitle,
       area: editor,
       rowKey: SettingsKeys.convertHtmlOnPaste,

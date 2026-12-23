@@ -1501,6 +1501,10 @@ final class AppStrings {
   static String get frontmatterTitle => _s.frontmatterTitle;
   static String get frontmatterPanelTitle => _s.frontmatterPanelTitle;
   static String get frontmatterPanelSubtitle => _s.frontmatterPanelSubtitle;
+  static String get frontmatterPanelInSourceTitle =>
+      _s.frontmatterPanelInSourceTitle;
+  static String get frontmatterPanelInSourceSubtitle =>
+      _s.frontmatterPanelInSourceSubtitle;
   static String get convertHtmlOnPasteTitle => _s.convertHtmlOnPasteTitle;
   static String get convertHtmlOnPasteSubtitle => _s.convertHtmlOnPasteSubtitle;
   static String get smartTypographyTitle => _s.smartTypographyTitle;

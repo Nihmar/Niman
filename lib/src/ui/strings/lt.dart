@@ -2523,8 +2523,15 @@ final class LithuanianStrings extends Strings {
   String get frontmatterPanelTitle => 'Savybių skydelis';
   @override
   String get frontmatterPanelSubtitle =>
-      'Rodo užrašo savybes virš jo. Uždarytas, kol atversite, ir '
-      'pasitraukia slenkant.';
+      'Rodo užrašo savybes virš jo. Uždarytas, kol atversite.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Savybių skydelis šaltinio režimu';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Rodyti jį ir virš šaltinio teksto, kur frontmatter blokas jau '
+      'matomas.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Konvertuoti HTML įklijuojant';

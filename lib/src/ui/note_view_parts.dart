@@ -414,9 +414,9 @@ final class NoteViewParts {
   /// The read pane's scroll.
   late final ScrollController previewScroll = ScrollController();
 
-  /// The editor surface's own scroll, so the fields panel can tell when the
-  /// note has been scrolled off its head and put itself away (#157). The
-  /// surface does not own it: it is handed in and the view keeps it.
+  /// The editor surface's own scroll, which the fields panel moves with
+  /// (#157). The surface does not own it: it is handed in and the view keeps
+  /// it.
   final ScrollController sourceScroll = ScrollController();
 
   /// The frontmatter fields panel over the note (#157): how much of it shows,
@@ -424,12 +424,6 @@ final class NoteViewParts {
   late final NoteFrontmatterPanel frontmatter = NoteFrontmatterPanel(
     enabled: () => view.options.frontmatterPanel,
     surface: () => session.surface,
-    reading: () => previewIn(view),
-    typewriter: () => view.options.typewriter,
-    caretLine: () => surfaceCaretLine,
-    previewScroll: previewScroll,
-    sourceScroll: sourceScroll,
-    mounted: mounted,
     onChanged: () => update(() {}),
     onEdited: () {
       refreshPreview();

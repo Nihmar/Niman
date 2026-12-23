@@ -47,6 +47,7 @@ final class ShellEditorSettings {
     this.cascadeChecklist = true,
     this.linkPreview = true,
     this.frontmatterPanel = true,
+    this.frontmatterPanelInSource = true,
     this.lintRulesOff = LintRule.offByDefaultIds,
     this.findOptions = '',
     this.convertHtmlOnPaste = false,
@@ -128,6 +129,9 @@ final class ShellEditorSettings {
   /// Whether a note's properties panel shows above it (#157).
   final bool frontmatterPanel;
 
+  /// Whether source mode shows the properties panel too.
+  final bool frontmatterPanelInSource;
+
   /// The #72 rules turned off, by id; see [lintRules] for the ones that
   /// run.
   final Set<String> lintRulesOff;
@@ -157,6 +161,7 @@ final class ShellEditorSettings {
     typewriter: typewriter,
     cascadeChecklist: cascadeChecklist,
     frontmatterPanel: frontmatterPanel,
+    frontmatterPanelInSource: frontmatterPanelInSource,
     linkPreview: linkPreview,
     findOptions: findOptions,
     convertHtmlOnPaste: convertHtmlOnPaste,
@@ -197,6 +202,7 @@ final class ShellEditorSettings {
     // Started here with the rest, awaited below: a record's `wait` covers
     // nine futures, and this one makes the group ten (#157).
     final panel = settings.frontmatterPanel;
+    final panelInSource = settings.frontmatterPanelInSource;
     final preview = settings.linkPreview;
     final findOptions = settings.findOptions;
     final htmlOnPaste = settings.convertHtmlOnPaste;
@@ -244,6 +250,7 @@ final class ShellEditorSettings {
     ) = await body;
     final (attachmentsFolder, templateFolder) = await folders;
     final frontmatterPanel = await panel;
+    final frontmatterPanelInSource = await panelInSource;
     final linkPreview = await preview;
     final find = await findOptions;
     final convertHtml = await htmlOnPaste;
@@ -281,6 +288,7 @@ final class ShellEditorSettings {
       cascadeChecklist: cascadeChecklist,
       linkPreview: linkPreview,
       frontmatterPanel: frontmatterPanel,
+      frontmatterPanelInSource: frontmatterPanelInSource,
       lintRulesOff: lintRulesOff,
       findOptions: find,
       convertHtmlOnPaste: convertHtml,
@@ -331,6 +339,7 @@ final class ShellEditorSettings {
       cascadeChecklist: cascadeChecklist,
       linkPreview: linkPreview,
       frontmatterPanel: frontmatterPanel,
+      frontmatterPanelInSource: frontmatterPanelInSource,
       lintRulesOff: lintRulesOff ?? this.lintRulesOff,
       findOptions: findOptions ?? this.findOptions,
       convertHtmlOnPaste: convertHtmlOnPaste,
@@ -363,6 +372,7 @@ final class ShellEditorSettings {
         cascadeChecklist == other.cascadeChecklist &&
         linkPreview == other.linkPreview &&
         frontmatterPanel == other.frontmatterPanel &&
+        frontmatterPanelInSource == other.frontmatterPanelInSource &&
         setEquals(lintRulesOff, other.lintRulesOff) &&
         findOptions == other.findOptions &&
         convertHtmlOnPaste == other.convertHtmlOnPaste &&
@@ -394,8 +404,8 @@ final class ShellEditorSettings {
     toolbarLayout.encode(),
     tidyOnClose,
     cascadeChecklist,
-    // One slot for the pair, past [Object.hash]'s twenty.
-    Object.hash(frontmatterPanel, linkPreview),
+    // One slot for the three, past [Object.hash]'s twenty.
+    Object.hash(frontmatterPanel, frontmatterPanelInSource, linkPreview),
     Object.hash(
       Object.hashAllUnordered(lintRulesOff),
       findOptions,

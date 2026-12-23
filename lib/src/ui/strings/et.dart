@@ -2466,8 +2466,14 @@ final class EstonianStrings extends Strings {
   String get frontmatterPanelTitle => 'Omaduste paneel';
   @override
   String get frontmatterPanelSubtitle =>
-      'Näitab märkme omadusi selle kohal. Suletud, kuni selle avad, '
-      'ja taandub kerimisel.';
+      'Näitab märkme omadusi selle kohal. Suletud, kuni selle avad.';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'Omaduste paneel lähterežiimis';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Näita seda ka lähteteksti kohal, kus frontmatter-plokk on '
+      'juba näha.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Teisenda HTML kleepimisel';

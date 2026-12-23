@@ -213,7 +213,7 @@ final class SourceViewLayers {
           padding: EdgeInsets.only(
             left: metrics.leftInset,
             right: metrics.rightInset,
-            top: look.padding.top,
+            top: look.topInset,
             // Typewriter mode: room for the last row to reach the middle.
             bottom: look.padding.bottom + (footnotes.isEmpty ? slack : 0),
           ),

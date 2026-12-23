@@ -2238,7 +2238,13 @@ final class ChineseStrings extends Strings {
   @override
   String get frontmatterPanelTitle => '属性面板';
   @override
-  String get frontmatterPanelSubtitle => '在笔记上方显示其属性。未打开前保持折叠，滚动时自动收起。';
+  String get frontmatterPanelSubtitle => '在笔记上方显示其属性。未打开前保持折叠。';
+
+  @override
+  String get frontmatterPanelInSourceTitle => '源码模式下的属性面板';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      '在源码文本上方也显示它，尽管 frontmatter 块在那里已经可见。';
 
   @override
   String get convertHtmlOnPasteTitle => '粘贴时转换 HTML';

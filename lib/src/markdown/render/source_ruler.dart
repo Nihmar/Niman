@@ -23,6 +23,7 @@ final class SourceRuler {
     required this._matches,
     required this._spelling,
     required this._heights,
+    required this._headExtent,
   });
 
   /// The note.
@@ -47,6 +48,9 @@ final class SourceRuler {
   /// made of.
   final BlockHeightMap Function() _heights;
 
+  /// The room the scroll view leaves above the note (`SourceLook.headExtent`).
+  final double Function() _headExtent;
+
   /// The marks on each of [height] pixel rows of the track, which stands for
   /// a note [extent] tall: the scroll view's extent and one viewport.
   Uint8List pixels(int height, double extent) {
@@ -65,12 +69,13 @@ final class SourceRuler {
         );
     final map = _heights();
     final rows = map.length;
+    final head = _headExtent();
     // The first row that starts at or below the top of a pixel row, in the
     // scroll offsets the thumb is a fraction of: a row's offset is where
     // scrolling to it puts the thumb.
     int rowAt(int pixel) {
       if (pixel >= height) return rows;
-      final local = pixel * extent / height;
+      final local = pixel * extent / height - head;
       if (local <= 0) return 0;
       final at = map.indexAt(local);
       if (at == null) return rows;

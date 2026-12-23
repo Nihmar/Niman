@@ -63,29 +63,6 @@ String? noteLanguageOf(SourceBuffer? buffer) {
   return value == null || value.isEmpty ? null : value;
 }
 
-/// How many rows the note's head takes in the source pane (#157): one per
-/// terminator in [frontmatterHeadOf], and none without a head.
-int frontmatterHeadRows(SourceBuffer? buffer) {
-  if (buffer == null || buffer.lineCount == 0) return 0;
-  final head = frontmatterHeadOf(buffer);
-  if (head == null) return 0;
-  return '\n'.allMatches(head).length;
-}
-
-/// Whether the caret on 1-based [caretLine] is on one of the note's head
-/// lines (#522): with no caret reported yet — a note just opened — the head
-/// counts as shown, as a pane not yet laid out does.
-bool caretInFrontmatterHead(SourceBuffer? buffer, int? caretLine) {
-  if (caretLine == null) return true;
-  final head = frontmatterHeadOf(buffer);
-  if (buffer == null || head == null || head.isEmpty) return false;
-  // The head's last line, as the buffer counts it: the line its last
-  // character — a terminator, or the closing fence of a note that ends
-  // there — belongs to. Counting `\n`s instead missed that last fence, and
-  // any line a lone `\r` ends.
-  return caretLine <= buffer.lineOf(head.length - 1) + 1;
-}
-
 /// One frontmatter field set to [value] — removed when it is null — as the
 /// text that replaces the note's first `end` characters,
 /// or null when [buffer] has no head or the field already reads so.

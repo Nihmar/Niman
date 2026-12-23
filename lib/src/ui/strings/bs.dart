@@ -2540,7 +2540,15 @@ final class BosnianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Prikazuje svojstva bilješke iznad nje. Zatvoren dok ga ne '
-      'otvorite, a sklanja se kad skrolujete.';
+      'otvorite.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Panel svojstava u izvornom načinu';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Prikaži ga i iznad izvornog teksta, gdje se blok frontmatter '
+      'već vidi.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Pretvori HTML pri lijepljenju';

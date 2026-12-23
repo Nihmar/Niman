@@ -30,7 +30,7 @@ final class SourceCodeCopies {
     required this._scroll,
     required this._heights,
     required this._folds,
-    required this._padding,
+    required this._topInset,
     required this._lineBox,
     required this._columnOfLine,
     required this._rightInset,
@@ -62,8 +62,8 @@ final class SourceCodeCopies {
   /// The folded sections, and the rows they leave.
   final SourceFolds _folds;
 
-  /// The note's padding.
-  final EdgeInsets Function() _padding;
+  /// How far below the top of the scroll view the first row is.
+  final double Function() _topInset;
 
   /// Where a line is drawn, in the scroll view's coordinates.
   final ({double top, double height}) Function(int line) _lineBox;
@@ -103,7 +103,7 @@ final class SourceCodeCopies {
     final note = _noteBox();
     final scroll = _scroll();
     final heights = _heights();
-    final padding = _padding();
+    final topInset = _topInset();
     final buffer = _buffer();
     final overlayBox = Overlay.of(overlayContext).context.findRenderObject();
     if (!_live() ||
@@ -116,7 +116,7 @@ final class SourceCodeCopies {
       return nothing;
     }
     // The pane's top and bottom, in the rows' coordinates.
-    final top = scroll.offset - padding.top;
+    final top = scroll.offset - topInset;
     final bottom = top + note.size.height;
     final row = heights.indexAt(math.max(0, top));
     if (row == null) return nothing;
@@ -131,7 +131,7 @@ final class SourceCodeCopies {
       // the columns' blocks are not in the order they stand, so one below
       // the pane ends nothing.
       final placed = _columnOfLine(block.startLine);
-      final start = _lineBox(block.startLine).top - padding.top;
+      final start = _lineBox(block.startLine).top - topInset;
       if (start >= bottom) {
         if (placed == null) break;
         line = math.max(block.endLine, line + 1);
@@ -142,7 +142,7 @@ final class SourceCodeCopies {
           info != 'mermaid' &&
           !(info == 'todo' && drawsTodo)) {
         final lastBox = _lineBox(block.endLine - 1);
-        final end = lastBox.top + lastBox.height - padding.top;
+        final end = lastBox.top + lastBox.height - topInset;
         final y =
             math.min(
               math.max(start, top),

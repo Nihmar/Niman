@@ -14,11 +14,12 @@ import 'package:niman/src/preview/math_cache.dart';
 /// The note's blocks of [entries], placed by [heights] and drawn by
 /// [blockAt] in [width], then its footnotes, each inset by [padding] —
 /// with a bar between them while [head] says the blocks are the top of
-/// the note alone.
+/// the note alone. [headExtent] is left above the first block.
 List<Widget> readSlivers({
   required ReadEntries entries,
   required BlockHeightMap heights,
   required EdgeInsets padding,
+  required double headExtent,
   required double width,
   required bool head,
   required ReadParser parser,
@@ -27,7 +28,7 @@ List<Widget> readSlivers({
 }) {
   return <Widget>[
     SliverPadding(
-      padding: padding,
+      padding: padding + EdgeInsets.only(top: headExtent),
       // A sliver that places its children from the height map and
       // measures the ones it lays out: `SliverVariedExtentList` forced
       // every extent and clipped what was taller than its estimate

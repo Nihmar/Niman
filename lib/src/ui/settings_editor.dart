@@ -57,6 +57,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
   bool _cascadeChecklist = false;
   bool _linkPreview = true;
   bool _frontmatterPanel = true;
+  bool _frontmatterPanelInSource = true;
   bool _convertHtmlOnPaste = false;
   bool _smartTypography = false;
   bool _tidyOnClose = true;
@@ -85,6 +86,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     final cascadeChecklist = await settings.cascadeChecklist;
     final linkPreview = await settings.linkPreview;
     final frontmatterPanel = await settings.frontmatterPanel;
+    final frontmatterPanelInSource = await settings.frontmatterPanelInSource;
     final convertHtmlOnPaste = await settings.convertHtmlOnPaste;
     final smartTypography = await settings.smartTypography;
     final tidyOnClose = await settings.tidyOnClose;
@@ -107,6 +109,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
       _cascadeChecklist = cascadeChecklist;
       _linkPreview = linkPreview;
       _frontmatterPanel = frontmatterPanel;
+      _frontmatterPanelInSource = frontmatterPanelInSource;
       _convertHtmlOnPaste = convertHtmlOnPaste;
       _smartTypography = smartTypography;
       _tidyOnClose = tidyOnClose;
@@ -181,6 +184,17 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     await controller.librarySettings.setFrontmatterPanel(enabled: value);
     controller.notify();
     if (mounted) setState(() => _frontmatterPanel = value);
+  }
+
+  /// Persists whether source mode shows that panel too; an open note takes
+  /// it on the spot, through the shell's refresh.
+  Future<void> _toggleFrontmatterPanelInSource(bool value) async {
+    final controller = widget.controller;
+    await controller.librarySettings.setFrontmatterPanelInSource(
+      enabled: value,
+    );
+    controller.notify();
+    if (mounted) setState(() => _frontmatterPanelInSource = value);
   }
 
   /// Persists converting HTML on paste (#1397); an open note takes it on the
@@ -377,6 +391,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
             cascadeChecklist: _cascadeChecklist,
             linkPreview: _linkPreview,
             frontmatterPanel: _frontmatterPanel,
+            frontmatterPanelInSource: _frontmatterPanelInSource,
             convertHtmlOnPaste: _convertHtmlOnPaste,
             smartTypography: _smartTypography,
             autofocusEditor: _autofocusEditor,
@@ -386,6 +401,8 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
             onLinkPreview: (value) => unawaited(_toggleLinkPreview(value)),
             onFrontmatterPanel: (value) =>
                 unawaited(_toggleFrontmatterPanel(value)),
+            onFrontmatterPanelInSource: (value) =>
+                unawaited(_toggleFrontmatterPanelInSource(value)),
             onConvertHtmlOnPaste: (value) =>
                 unawaited(_toggleConvertHtmlOnPaste(value)),
             onSmartTypography: (value) =>

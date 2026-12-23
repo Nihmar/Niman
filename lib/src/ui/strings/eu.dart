@@ -2511,7 +2511,15 @@ final class BasqueStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Oharraren propietateak gainean erakusten ditu. Itxita egoten '
-      'da ireki arte, eta baztertu egiten da korritzean.';
+      'da ireki arte.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Propietateen panela iturburu moduan';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Erakutsi iturburu-testuaren gainean ere, frontmatter blokea '
+      'lehendik ikusten den lekuan.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Bihurtu HTMLa itsasterakoan';

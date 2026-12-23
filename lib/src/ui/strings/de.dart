@@ -2547,7 +2547,15 @@ final class GermanStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Zeigt die Eigenschaften der Notiz darüber. Geschlossen, bis '
-      'du sie öffnest, und tritt beim Scrollen beiseite.';
+      'du es öffnest.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Eigenschaftenbereich im Quellmodus';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Auch über dem Quelltext zeigen, in dem der Frontmatter-Block '
+      'schon zu sehen ist.';
 
   @override
   String get convertHtmlOnPasteTitle => 'HTML beim Einfügen umwandeln';

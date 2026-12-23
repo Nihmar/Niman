@@ -9,6 +9,7 @@ import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/markdown/surface.dart';
 import 'package:niman/src/ui/note_editor_frame.dart';
+import 'package:niman/src/ui/note_headed.dart';
 import 'package:niman/src/ui/note_view_parts.dart';
 import 'package:niman/src/ui/tree_link_drop.dart';
 import 'package:path/path.dart' as p;
@@ -38,14 +39,10 @@ final class NoteSourcePane extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = parts.session.ensureSurface();
     final buffer = surface.buffer;
-    // The fields panel, when the note has a block for it: the same widget the
-    // read pane puts above its note, above this one too, so the two surfaces
-    // cannot drift (#157).
-    final frontmatter = parts.frontmatter.fields();
     // At the *note* text size, as the preview is (T-M6-12): without this the
     // surface drew the note at the interface size, so the note's size setting
     // did nothing. The find bar above it keeps the interface's.
-    final live = MediaQuery(
+    Widget live(double headExtent) => MediaQuery(
       data: MediaQuery.of(context)
           .copyWith(textScaler: noteTextScalerOf(context)),
       child: MarkdownSurface(
@@ -64,9 +61,9 @@ final class NoteSourcePane extends StatelessWidget {
         // save-on-blur and the refocus when the preview goes all ask *it*
         // whether the editor has the focus.
         focusNode: parts.focus,
-        // The view keeps the scroll, so the fields panel can tell how far the
-        // note has been scrolled from its head (#157).
+        // The view keeps the scroll: the fields panel moves with it (#157).
         controller: parts.sourceScroll,
+        headExtent: headExtent,
         mode: parts.unifiedMode,
         // Its metrics at the note's size: this context is above the scaler
         // set just around the surface.
@@ -117,37 +114,47 @@ final class NoteSourcePane extends StatelessWidget {
         },
         onSelection: (selection) {
           parts.surfaceCaretLine = buffer.lineOf(selection.extent) + 1;
-          // In typewriter mode the fields panel rides the caret, not the
-          // scroll the follow drives (#522).
-          if (parts.view.options.typewriter) parts.frontmatter.scrolled();
         },
       ),
     );
-    final note = DiagramEditScope(
+    Widget note(double headExtent) => DiagramEditScope(
       onEdit: parts.diagramEdit.requestFromEditor,
       child: DiagramSaveScope(
         onSave: parts.diagramSave.offered
             ? parts.diagramSave.requestFromEditor
             : null,
-        child: TodoBlockScope(builder: parts.todoBlocks, child: live),
+        child: TodoBlockScope(
+          builder: parts.todoBlocks,
+          child: live(headExtent),
+        ),
       ),
     );
     // A row of the tree let go on the note writes a link to its file
     // where the pointer let it go (#704).
-    final dropping = TreeLinkDrop(
+    Widget dropping(double headExtent) => TreeLinkDrop(
       viewKey: parts.sourceViewKey,
       onDrop: (path) => unawaited(parts.links.insertDroppedLink(path)),
-      child: note,
+      child: note(headExtent),
     );
     return NoteEditorFrame(
       find: parts.sourceFind,
       column: parts.view.options.noteColumn,
-      frontmatter: frontmatter,
       onKey: (node, event) =>
           parts.findKeys.onKey(node, event) == KeyEventResult.handled
           ? KeyEventResult.handled
           : parts.lookUp.onKey(node, event),
-      child: dropping,
+      // The fields panel, when the note has a block for it, over the note's
+      // first line: the widget the read pane shows, in the same place (#157).
+      child: NoteHeaded(
+        note: parts.view.path,
+        head:
+            parts.view.options.frontmatterPanelInSource ||
+                NoteViewParts.wysiwygIn(parts.view)
+            ? parts.frontmatter.head(parts.view.options.noteColumn)
+            : null,
+        scroll: parts.sourceScroll,
+        builder: (context, headExtent) => dropping(headExtent),
+      ),
     );
   }
 }

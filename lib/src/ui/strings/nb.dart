@@ -2482,8 +2482,14 @@ final class NorwegianStrings extends Strings {
   String get frontmatterPanelTitle => 'Egenskapspanel';
   @override
   String get frontmatterPanelSubtitle =>
-      'Viser notatets egenskaper over det. Lukket til du åpner det, '
-      'og viker unna når du ruller.';
+      'Viser notatets egenskaper over det. Lukket til du åpner det.';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'Egenskapspanel i kildemodus';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Vis det også over kildeteksten, der frontmatter-blokken '
+      'allerede er synlig.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Konverter HTML ved innliming';

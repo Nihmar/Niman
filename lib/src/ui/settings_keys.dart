@@ -61,6 +61,9 @@ abstract final class SettingsKeys {
   static const cascadeChecklist = Key('cascade-checklist-setting');
   static const linkPreview = Key('link-preview-setting');
   static const frontmatterPanel = Key('frontmatter-panel-setting');
+  static const frontmatterPanelInSource = Key(
+    'frontmatter-panel-in-source-setting',
+  );
   static const convertHtmlOnPaste = Key('convert-html-on-paste-setting');
   static const smartTypography = Key('smart-typography-setting');
   static const linkType = Key('link-type');
