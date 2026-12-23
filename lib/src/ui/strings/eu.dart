@@ -6966,6 +6966,142 @@ final class BasqueStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Gehitu parte-hartzaile bat honen ondoren';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Zirkulu bikoitza';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Azpiprozesua';
+  @override
+  String get diagramBuilderShapeDatabase => 'Datu-basea';
+  @override
+  String get diagramBuilderShapeHexagon => 'Hexagonoa';
+  @override
+  String get diagramBuilderShapeFlag => 'Bandera';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Eskuinera okertutako paralelogramoa';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Ezkerrera okertutako paralelogramoa';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapezioa';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Alderantzizko trapezioa';
+  @override
+  String get diagramBuilderColour => 'Kolorea';
+  @override
+  String get diagramBuilderColourNone => 'Bat ere ez';
+  @override
+  String get diagramBuilderColourGrey => 'Grisa';
+  @override
+  String get diagramBuilderColourRed => 'Gorria';
+  @override
+  String get diagramBuilderColourOrange => 'Laranja';
+  @override
+  String get diagramBuilderColourYellow => 'Horia';
+  @override
+  String get diagramBuilderColourGreen => 'Berdea';
+  @override
+  String get diagramBuilderColourTeal => 'Berde urdinxka';
+  @override
+  String get diagramBuilderColourBlue => 'Urdina';
+  @override
+  String get diagramBuilderColourPurple => 'Morea';
+  @override
+  String get diagramBuilderColourOther => 'Beste bat…';
+  @override
+  String get diagramBuilderColourCustom => 'Pertsonalizatua';
+  @override
+  String diagramBuilderColourClass(String name) => 'Klasea: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Taldeak $count';
+  @override
+  String get diagramBuilderGroup => 'Taldea';
+  @override
+  String get diagramBuilderGroupNone => 'Talderik ez';
+  @override
+  String get diagramBuilderGroupNew => 'Talde berria';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Barruko urratsak: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Ez dago talderik oraindik. Taldea urrats batzuen inguruko marko '
+      'izenburuduna da.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Diagramaren berdina';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Talde hau kendu?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Barruan dagoena geratuko da. Taldearekin lotutako geziak ere kenduko '
+      'dira: $arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Gezi batzuk ezabatu?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Gezi batek ezin du talde huts bat ukitu, ezta talde bat barruan '
+      'duenarekin lotu ere. Ezabatuko diren geziak: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Idatzita dagoen bezala gordeta';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Honen ondoren: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Hasieran';
+  @override
+  String get diagramBuilderBlock => 'Blokea';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternatibak';
+  @override
+  String get diagramBuilderBlockOpt => 'Aukerakoa';
+  @override
+  String get diagramBuilderBlockLoop => 'Begizta';
+  @override
+  String get diagramBuilderBlockPar => 'Paraleloan';
+  @override
+  String get diagramBuilderBlockCritical => 'Kritikoa';
+  @override
+  String get diagramBuilderBlockBreak => 'Etenaldia';
+  @override
+  String get diagramBuilderBlockRect => 'Atzealde koloreztatua';
+  @override
+  String get diagramBuilderBlockSection => 'Atala';
+  @override
+  String get diagramBuilderBlockAddSection => 'Gehitu atal bat';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Blokearen amaiera: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Jarri bloke batean';
+  @override
+  String get diagramBuilderActivationStart => 'Aktibo bihurtzen da';
+  @override
+  String get diagramBuilderActivationEnd => 'Jada ez dago aktibo';
+  @override
+  String get diagramBuilderActivity => 'Jarduera';
+  @override
+  String get diagramBuilderActivityNone => 'Aldaketarik ez';
+  @override
+  String get diagramBuilderActivityReceiver => 'Hartzailea aktibo bihurtzen da';
+  @override
+  String get diagramBuilderActivitySender => 'Bidaltzailea jada ez dago aktibo';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Hemen ez zegoen aktibo; beraz, Mermaid duten beste aplikazioek ez dute '
+      'diagrama hau onartzen.';
+  @override
+  String get diagramBuilderNumbering => 'Mezuen zenbakiak';
+  @override
+  String get diagramBuilderNumberingOn => 'Hemendik aurrera ikusgai';
+  @override
+  String get diagramBuilderNumberingOff => 'Hemendik aurrera ezkutuan';
+  @override
+  String get diagramBuilderNumberingStart => 'Lehen zenbakia';
+  @override
+  String get diagramBuilderNumberingStep => 'Gehikuntza';
+  @override
+  String get diagramBuilderBox => 'Markoa';
+  @override
+  String get diagramBuilderBoxNone => 'Markorik ez';
+  @override
+  String get diagramBuilderBoxNew => 'Marko berria';
+  @override
   String get diagramBuilderParticipants => 'Nork parte hartzen duen';
   @override
   String get diagramBuilderParticipant => 'Parte-hartzailea';
@@ -7068,43 +7204,33 @@ final class BasqueStrings extends Strings {
   String get diagramIssueFrontMatter => 'Goiburu-bloke bat du (---).';
   @override
   String get diagramIssueStyling =>
-      'Estiloak ditu (style, classDef, class, linkStyle edo :::).';
+      'Estilo-lerro bat du, editoreak formateatzen duenarekin lotu ezin duena '
+      '(class edo linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Kaxa bat klikagarri egiten du (click edo link).';
-  @override
-  String get diagramIssueSubgraph => 'subgraph bat edo norabide-lerro bat du.';
+  String get diagramIssueSubgraph =>
+      'Editoreak gorde ezin duen subgraph bat du: lehendik erabilitako izena '
+      'duena, hutsik egonda gezi bat jasotzen duena, edo subgraph guztietatik '
+      'kanpoko norabide bat.';
   @override
   String get diagramIssueBlock =>
-      'alt, loop, opt edo par bezalako bloke bat du.';
+      'Bere blokearekin bat ez datorren else, and, option edo end bat du.';
   @override
   String get diagramIssueGroup =>
-      'Parte-hartzaileak edo mezuak rect edo box bidez taldekatzen ditu.';
+      'Hutsik dagoen box bat du, edo elkarren ondoko parte-hartzaileez gain '
+      'beste zerbait duena.';
   @override
-  String get diagramIssueActivation =>
-      'Aktibazio bat du (activate, deactivate, destroy, + edo -).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Bere mezuak zenbakitzen ditu (autonumber).';
+  String get diagramIssueLifeline =>
+      'Parte-hartzaile bat bidean sortzen edo suntsitzen da (create edo '
+      'destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Izenburu bat, estekak edo eskuragarritasun-testua du, editoreak '
-      'gordetzen ez dituenak.';
-  @override
-  String get diagramIssueShape =>
-      'Urrats batek editoreak eskaintzen ez duen forma du.';
+      'Eskuragarritasun-testua du, editoreak gordetzen ez duena.';
   @override
   String get diagramIssueEdge =>
       'Gezi bat editoreak eskaintzen ez duen estilo batean idatzita dago.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Hainbat urratsek gezi bat partekatzen dute (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Hainbat esaldik lerro bat partekatzen dute (; bidez bereizita).';
-  @override
   String get diagramIssueRepeatedDefinition =>
-      'Zerbait birritan definituta dago.';
+      'Zerbait birritan definituta dago, bi modu desberdinetan.';
   @override
   String get diagramIssueMessageArrow =>
       'Mezu batek editoreak eskaintzen ez duen gezi bat erabiltzen du.';
@@ -7114,8 +7240,7 @@ final class BasqueStrings extends Strings {
       'dago jarrita.';
   @override
   String get diagramIssueIdentifier =>
-      'Identifikatzaile bat ezin da dagoen bezala gorde (gako-hitza da, edo '
-      'marratxoa du).';
+      'Identifikatzaile bat ezin da dagoen bezala gorde.';
   @override
   String get diagramIssueValue =>
       'Sektore baten balioa ez da zero baino handiagoa.';

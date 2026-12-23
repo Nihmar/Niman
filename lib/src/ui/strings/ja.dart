@@ -6297,6 +6297,136 @@ final class JapaneseStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'この後に参加者を追加';
   @override
+  String get diagramBuilderShapeDoubleCircle => '二重円';
+  @override
+  String get diagramBuilderShapeSubroutine => 'サブルーチン';
+  @override
+  String get diagramBuilderShapeDatabase => 'データベース';
+  @override
+  String get diagramBuilderShapeHexagon => '六角形';
+  @override
+  String get diagramBuilderShapeFlag => '旗';
+  @override
+  String get diagramBuilderShapeParallelogram => '右に傾いた平行四辺形';
+  @override
+  String get diagramBuilderShapeParallelogramAlt => '左に傾いた平行四辺形';
+  @override
+  String get diagramBuilderShapeTrapezoid => '台形';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => '逆台形';
+  @override
+  String get diagramBuilderColour => '色';
+  @override
+  String get diagramBuilderColourNone => 'なし';
+  @override
+  String get diagramBuilderColourGrey => 'グレー';
+  @override
+  String get diagramBuilderColourRed => '赤';
+  @override
+  String get diagramBuilderColourOrange => 'オレンジ';
+  @override
+  String get diagramBuilderColourYellow => '黄';
+  @override
+  String get diagramBuilderColourGreen => '緑';
+  @override
+  String get diagramBuilderColourTeal => '青緑';
+  @override
+  String get diagramBuilderColourBlue => '青';
+  @override
+  String get diagramBuilderColourPurple => '紫';
+  @override
+  String get diagramBuilderColourOther => 'その他…';
+  @override
+  String get diagramBuilderColourCustom => 'カスタム';
+  @override
+  String diagramBuilderColourClass(String name) => 'クラス：$name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'グループ $count';
+  @override
+  String get diagramBuilderGroup => 'グループ';
+  @override
+  String get diagramBuilderGroupNone => 'グループなし';
+  @override
+  String get diagramBuilderGroupNew => '新しいグループ';
+  @override
+  String diagramBuilderGroupSteps(int count) => '含まれるステップ：$count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'グループがまだありません。グループは、いくつかのステップを囲むタイトル付きの枠です。';
+  @override
+  String get diagramBuilderDirectionAsChart => '図と同じ';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'このグループを削除しますか？';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      '中身は残ります。グループにつながる矢印も削除されます：$arrows。';
+  @override
+  String get diagramBuilderEmptyGroupTitle => '一部の矢印を削除しますか？';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      '矢印は空のグループにも、グループとその中身の間にもつなげません。削除される矢印：$arrows。';
+  @override
+  String get diagramBuilderKept => '書かれたまま保持';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'この後：$name';
+  @override
+  String get diagramBuilderKeptAtStart => '先頭';
+  @override
+  String get diagramBuilderBlock => 'ブロック';
+  @override
+  String get diagramBuilderBlockAlt => '条件分岐';
+  @override
+  String get diagramBuilderBlockOpt => '任意';
+  @override
+  String get diagramBuilderBlockLoop => 'ループ';
+  @override
+  String get diagramBuilderBlockPar => '並行';
+  @override
+  String get diagramBuilderBlockCritical => 'クリティカル';
+  @override
+  String get diagramBuilderBlockBreak => '中断';
+  @override
+  String get diagramBuilderBlockRect => '色付きの背景';
+  @override
+  String get diagramBuilderBlockSection => 'セクション';
+  @override
+  String get diagramBuilderBlockAddSection => 'セクションを追加';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'ブロックの終わり：$block';
+  @override
+  String get diagramBuilderBlockWrap => 'ブロックに入れる';
+  @override
+  String get diagramBuilderActivationStart => 'アクティブになる';
+  @override
+  String get diagramBuilderActivationEnd => 'アクティブでなくなる';
+  @override
+  String get diagramBuilderActivity => 'アクティブ状態';
+  @override
+  String get diagramBuilderActivityNone => '変更なし';
+  @override
+  String get diagramBuilderActivityReceiver => '受信側がアクティブになる';
+  @override
+  String get diagramBuilderActivitySender => '送信側がアクティブでなくなる';
+  @override
+  String get diagramBuilderActivityStray =>
+      'ここではアクティブではなかったため、他のMermaidアプリはこの図を受け付けません。';
+  @override
+  String get diagramBuilderNumbering => 'メッセージ番号';
+  @override
+  String get diagramBuilderNumberingOn => 'ここから表示';
+  @override
+  String get diagramBuilderNumberingOff => 'ここから非表示';
+  @override
+  String get diagramBuilderNumberingStart => '最初の番号';
+  @override
+  String get diagramBuilderNumberingStep => '増分';
+  @override
+  String get diagramBuilderBox => '枠';
+  @override
+  String get diagramBuilderBoxNone => '枠なし';
+  @override
+  String get diagramBuilderBoxNew => '新しい枠';
+  @override
   String get diagramBuilderParticipants => '参加者';
   @override
   String get diagramBuilderParticipant => '参加者';
@@ -6393,39 +6523,30 @@ final class JapaneseStrings extends Strings {
   String get diagramIssueFrontMatter => 'フロントマターのブロック(---)があります。';
   @override
   String get diagramIssueStyling =>
-      'スタイル(style、classDef、class、linkStyle、:::)があります。';
+      'ビジュアルエディタが適用先を特定できないスタイル行があります(class または linkStyle)。';
   @override
-  String get diagramIssueInteraction => 'ボックスをクリック可能にしています(click または link)。';
+  String get diagramIssueSubgraph =>
+      'ビジュアルエディタが保持できない subgraph があります。名前がすでに使われている、空なのに矢印がつながっている、または方向指定がどの '
+      'subgraph にも入っていません。';
   @override
-  String get diagramIssueSubgraph => 'subgraph または方向指定の行があります。';
+  String get diagramIssueBlock => 'ブロックに対応しない else、and、option、end があります。';
   @override
-  String get diagramIssueBlock => 'alt、loop、opt、par などのブロックがあります。';
+  String get diagramIssueGroup => '空の box、または並んだ参加者以外のものを含む box があります。';
   @override
-  String get diagramIssueGroup => 'rect または box で参加者やメッセージをグループ化しています。';
+  String get diagramIssueLifeline =>
+      '途中で作成または破棄される参加者があります(create または destroy)。';
   @override
-  String get diagramIssueActivation =>
-      'アクティベーション(activate、deactivate、destroy、+、-)があります。';
-  @override
-  String get diagramIssueAutonumber => 'メッセージに番号を付けています(autonumber)。';
-  @override
-  String get diagramIssueMetadata =>
-      'ビジュアルエディタが保持しないタイトル、リンク、アクセシビリティ用テキストがあります。';
-  @override
-  String get diagramIssueShape => 'ビジュアルエディタにない形のステップがあります。';
+  String get diagramIssueMetadata => 'ビジュアルエディタが保持しないアクセシビリティ用テキストがあります。';
   @override
   String get diagramIssueEdge => 'ビジュアルエディタにない書き方の矢印があります。';
   @override
-  String get diagramIssueMultiTarget => '複数のステップが1本の矢印を共有しています(A & B --> C)。';
-  @override
-  String get diagramIssueStatements => '1行に複数の文があります(;で区切られています)。';
-  @override
-  String get diagramIssueRepeatedDefinition => '同じものが2回定義されています。';
+  String get diagramIssueRepeatedDefinition => '同じものが2回、異なる内容で定義されています。';
   @override
   String get diagramIssueMessageArrow => 'ビジュアルエディタにない矢印をメッセージが使っています。';
   @override
   String get diagramIssueNotePlacement => 'ビジュアルエディタにない形でメモが参加者に付いています。';
   @override
-  String get diagramIssueIdentifier => 'IDをそのまま保持できません(キーワードであるか、ダッシュを含んでいます)。';
+  String get diagramIssueIdentifier => 'IDをそのまま保持できません。';
   @override
   String get diagramIssueValue => '項目の値が0より大きくありません。';
   @override

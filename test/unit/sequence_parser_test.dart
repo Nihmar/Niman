@@ -114,32 +114,109 @@ void main() {
     expect(SequenceBlockKind.breakOut.title, 'break');
   });
 
-  test('rect and box group what they hold and close at their own end', () {
+  test('a rect shades what it holds, a box groups its participants', () {
     final diagram = _sequence(
       'sequenceDiagram\n'
       'box Aqua The team\n  participant A\n  participant B\nend\n'
+      'box Another team\n  actor C\nend\n'
       'loop forever\n  rect rgb(200, 220, 255)\n    A->>B: hi\n  end\n'
       '  B->>A: back\nend',
     );
+    expect(diagram.boxes.map((b) => (b.colorText, b.title)), [
+      ('Aqua', 'The team'),
+      (null, 'Another team'),
+    ]);
+    expect(diagram.participants.map((p) => p.box), [0, 0, 1]);
+    expect(diagram.participants.map((p) => p.isActor), [false, false, true]);
     final loop = diagram.items.single as SequenceBlock;
-    expect(loop.sections.single.items, hasLength(2));
+    final [shade, message] = loop.sections.single.items;
+    expect((shade as SequenceShade).colorText, 'rgb(200, 220, 255)');
+    expect(shade.items.single, isA<SequenceMessage>());
+    expect((message as SequenceMessage).text, 'back');
   });
 
-  test('what only colours or animates is stepped over', () {
+  test('activations and numbers are read where they are written', () {
     final diagram = _sequence(
-      'sequenceDiagram\nautonumber\ntitle Hello\nactivate A\nA->>B: hi\n'
-      'deactivate A\ncreate participant C\nB->>C: new\ndestroy C',
+      'sequenceDiagram\nautonumber 10 5\nA->>+B: hi\nB-->>-A: ho\n'
+      'activate A\ndeactivate A\nautonumber off\nautonumber soon',
+    );
+    final [number, hi, ho, on, off, hidden, plain] = diagram.items;
+    number as SequenceNumbering;
+    expect((number.start, number.step, number.visible), (10, 5, true));
+    hi as SequenceMessage;
+    expect((hi.activates, hi.deactivates), (true, false));
+    ho as SequenceMessage;
+    expect((ho.activates, ho.deactivates), (false, true));
+    expect((on as SequenceActivation).active, isTrue);
+    expect((off as SequenceActivation).active, isFalse);
+    expect((hidden as SequenceNumbering).visible, isFalse);
+    expect((plain as SequenceNumbering).start, isNull);
+    expect(diagram.skipped, ['autonumber soon']);
+  });
+
+  test('what a sequence says about itself is stepped over', () {
+    final diagram = _sequence(
+      'sequenceDiagram\ntitle Hello\nA->>B: hi\n'
+      'create participant C\nB->>C: new\ndestroy C\nlink A: x @ y',
     );
     expect(_messages(diagram), hasLength(2));
     expect(diagram.participants.map((p) => p.id), ['A', 'B', 'C']);
+    expect(diagram.skipped, [
+      'title Hello',
+      'create participant C',
+      'destroy C',
+      'link A: x @ y',
+    ]);
   });
 
   test('front matter and comments come before the header', () {
     final diagram = _sequence(
       '---\ntitle: x\n---\n%% a note\n'
-      'sequenceDiagram\nA->>B: "50%% off" %% gone',
+      'sequenceDiagram\nA->>B: "50%% off" %% kept',
     );
-    expect(_messages(diagram).single.text, '"50%% off"');
+    expect(_messages(diagram).single.text, '"50%% off" %% kept');
+  });
+
+  test('a %% in a text is text, and anywhere else a comment', () {
+    // As Mermaid's own parser reads each.
+    SequenceDiagram read(String line) =>
+        _sequence('sequenceDiagram %% why\n$line\nA->>B: z');
+    expect(_messages(read('A->>B: 200 %% or 202')).first.text, '200 %% or 202');
+    expect(_messages(read('A->>B: %% x')).first.text, '%% x');
+    expect(_messages(read('A->>B %% x')).first.text, isEmpty);
+    expect(_messages(read('A->>B: a %%{init: {}}%%')).first.text, 'a');
+    expect(
+      (read('Note over A: a %% b').items.first as SequenceNote).text,
+      'a %% b',
+    );
+    for (final (line, label) in [
+      ('participant A as Al %% x', 'Al %% x'),
+      ('actor A as Al %% x', 'Al %% x'),
+      ('participant A %% as x', 'A'),
+    ]) {
+      expect(read(line).participants.first.label, label, reason: line);
+    }
+    final block = read('alt a %% b\nelse %% c\nend %% d').items.first;
+    expect((block as SequenceBlock).sections.map((section) => section.label), [
+      'a %% b',
+      '%% c',
+    ]);
+    expect(
+      read('box Aqua Us %% x\nparticipant A\nend %% y').boxes.single.title,
+      'Us %% x',
+    );
+    expect(read('title Hi %% x').skipped, ['title Hi %% x']);
+    for (final line in [
+      'autonumber 5 %% x',
+      'activate A %% x',
+      'deactivate A %% x',
+      'rect pink %% x\nend',
+      '%% A->>B: x',
+    ]) {
+      final diagram = read(line);
+      expect(diagram.skipped, isEmpty, reason: line);
+      expect(diagram.participants, hasLength(2), reason: line);
+    }
   });
 
   test('a block left open names the line it opened on', () {
@@ -172,5 +249,27 @@ void main() {
       () => parseSequence('sequenceDiagram\n'),
       _error(1, 'needs a participant'),
     );
+  });
+
+  test("a box's first word is its colour where a browser knows it", () {
+    // As Mermaid reads it: the word ends where its letters do.
+    expect(readSequenceBox('Aqua Us'), (color: 'Aqua', title: 'Us'));
+    expect(readSequenceBox('Blue/Green'), (color: 'Blue', title: '/Green'));
+    expect(readSequenceBox('Menu of it'), (color: 'Menu', title: 'of it'));
+    expect(readSequenceBox('Blues band'), (color: null, title: 'Blues band'));
+    expect(readSequenceBox('None'), (color: null, title: 'None'));
+    expect(readSequenceBox('#abc Us'), (color: '#abc', title: 'Us'));
+    expect(readSequenceBox('rgb(1, 2, 3) A (b)'), (
+      color: 'rgb(1, 2, 3)',
+      title: 'A (b)',
+    ));
+  });
+
+  test('a link of who is not there yet says after how many it comes', () {
+    final diagram = parseSequence(
+      'sequenceDiagram\nparticipant A\nlink B: x @ y\nlink A: x @ y\n'
+      'participant B',
+    );
+    expect(diagram.unmet, ['1 link B: x @ y']);
   });
 }

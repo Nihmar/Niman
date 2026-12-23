@@ -28,6 +28,7 @@ const String _lineBreak = '<br/>';
 /// - With [pipe] a `|` is `#124;`: an edge's label sits between two.
 /// - With [trimmed], for text the parser trims (everything but a quoted
 ///   flowchart label), the spaces at either end are `#32;` and so are kept.
+/// - With [sequence] a `#` is always `#35;`: there it starts a comment.
 /// - A control character is its number, and a `&` or `#` that would start
 ///   an entity of its own is escaped.
 String encodeDraftText(
@@ -35,6 +36,7 @@ String encodeDraftText(
   bool pipe = false,
   bool singleLine = false,
   bool trimmed = true,
+  bool sequence = false,
 }) {
   final flat = text.replaceAll(
     RegExp(r'\r\n|\r|\n'),
@@ -58,7 +60,7 @@ String encodeDraftText(
     String? entity;
     if (ch == '"') {
       entity = '#quot;';
-    } else if (ch == ';' || (ch == '|' && pipe)) {
+    } else if (ch == ';' || (ch == '|' && pipe) || (ch == '#' && sequence)) {
       entity = '#$code;';
     } else if (ch == '%' && i + 1 < flat.length && flat[i + 1] == '%') {
       entity = '#37;';

@@ -6887,6 +6887,140 @@ final class IcelandicStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Bæta við þátttakanda á eftir þessum';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Tvöfaldur hringur';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Undirferli';
+  @override
+  String get diagramBuilderShapeDatabase => 'Gagnagrunnur';
+  @override
+  String get diagramBuilderShapeHexagon => 'Sexhyrningur';
+  @override
+  String get diagramBuilderShapeFlag => 'Fáni';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Samsíðungur sem hallar til hægri';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Samsíðungur sem hallar til vinstri';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapisa';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Trapisa á hvolfi';
+  @override
+  String get diagramBuilderColour => 'Litur';
+  @override
+  String get diagramBuilderColourNone => 'Enginn';
+  @override
+  String get diagramBuilderColourGrey => 'Grár';
+  @override
+  String get diagramBuilderColourRed => 'Rauður';
+  @override
+  String get diagramBuilderColourOrange => 'Appelsínugulur';
+  @override
+  String get diagramBuilderColourYellow => 'Gulur';
+  @override
+  String get diagramBuilderColourGreen => 'Grænn';
+  @override
+  String get diagramBuilderColourTeal => 'Blágrænn';
+  @override
+  String get diagramBuilderColourBlue => 'Blár';
+  @override
+  String get diagramBuilderColourPurple => 'Fjólublár';
+  @override
+  String get diagramBuilderColourOther => 'Annar…';
+  @override
+  String get diagramBuilderColourCustom => 'Sérsniðinn';
+  @override
+  String diagramBuilderColourClass(String name) => 'Klasi: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Hópar $count';
+  @override
+  String get diagramBuilderGroup => 'Hópur';
+  @override
+  String get diagramBuilderGroupNone => 'Enginn hópur';
+  @override
+  String get diagramBuilderGroupNew => 'Nýr hópur';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Skref í honum: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Engir hópar enn. Hópur er rammi með titli utan um nokkur skref.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Eins og ritið';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Fjarlægja þennan hóp?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Það sem er í honum helst. Örvarnar sem snerta hópinn eyðast líka: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Eyða einhverjum örvum?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Ör getur ekki snert tóman hóp né tengt hóp við það sem er í honum. '
+      'Örvar sem eyðast: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Haldið eins og það er skrifað';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Á eftir: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Í byrjun';
+  @override
+  String get diagramBuilderBlock => 'Blokk';
+  @override
+  String get diagramBuilderBlockAlt => 'Valkostir';
+  @override
+  String get diagramBuilderBlockOpt => 'Valfrjálst';
+  @override
+  String get diagramBuilderBlockLoop => 'Lykkja';
+  @override
+  String get diagramBuilderBlockPar => 'Samhliða';
+  @override
+  String get diagramBuilderBlockCritical => 'Mikilvægt';
+  @override
+  String get diagramBuilderBlockBreak => 'Rof';
+  @override
+  String get diagramBuilderBlockRect => 'Litaður bakgrunnur';
+  @override
+  String get diagramBuilderBlockSection => 'Hluti';
+  @override
+  String get diagramBuilderBlockAddSection => 'Bæta við hluta';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Lok blokkar: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Setja í blokk';
+  @override
+  String get diagramBuilderActivationStart => 'Verður virkur';
+  @override
+  String get diagramBuilderActivationEnd => 'Ekki lengur virkur';
+  @override
+  String get diagramBuilderActivity => 'Virkni';
+  @override
+  String get diagramBuilderActivityNone => 'Engin breyting';
+  @override
+  String get diagramBuilderActivityReceiver => 'Viðtakandinn verður virkur';
+  @override
+  String get diagramBuilderActivitySender => 'Sendandinn er ekki lengur virkur';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Hann var ekki virkur hér, svo önnur Mermaid-forrit hafna þessu riti.';
+  @override
+  String get diagramBuilderNumbering => 'Númer skilaboða';
+  @override
+  String get diagramBuilderNumberingOn => 'Sýnd héðan í frá';
+  @override
+  String get diagramBuilderNumberingOff => 'Falin héðan í frá';
+  @override
+  String get diagramBuilderNumberingStart => 'Fyrsta númer';
+  @override
+  String get diagramBuilderNumberingStep => 'Hækka um';
+  @override
+  String get diagramBuilderBox => 'Rammi';
+  @override
+  String get diagramBuilderBoxNone => 'Enginn rammi';
+  @override
+  String get diagramBuilderBoxNew => 'Nýr rammi';
+  @override
   String get diagramBuilderParticipants => 'Hverjir taka þátt';
   @override
   String get diagramBuilderParticipant => 'Þátttakandi';
@@ -6989,43 +7123,34 @@ final class IcelandicStrings extends Strings {
   String get diagramIssueFrontMatter => 'Það inniheldur haus-reit (---).';
   @override
   String get diagramIssueStyling =>
-      'Það inniheldur stíla (style, classDef, class, linkStyle eða :::).';
+      'Það inniheldur stíllínu sem ritillinn getur ekki tengt við það sem hún '
+      'stílar (class eða linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Það gerir kassa smellanlegan (click eða link).';
-  @override
-  String get diagramIssueSubgraph => 'Það inniheldur subgraph eða stefnulínu.';
+  String get diagramIssueSubgraph =>
+      'Það inniheldur subgraph sem ritillinn getur ekki haldið: með nafni sem '
+      'er þegar í notkun, tómt með ör að því, eða stefnu utan við öll '
+      'subgraph.';
   @override
   String get diagramIssueBlock =>
-      'Það inniheldur blokk á borð við alt, loop, opt eða par.';
+      'Það inniheldur else, and, option eða end sem passar ekki við blokkina '
+      'sína.';
   @override
   String get diagramIssueGroup =>
-      'Það hópar þátttakendum eða skilaboðum með rect eða box.';
+      'Það inniheldur box sem er tómt, eða sem geymir fleira en þátttakendur '
+      'hlið við hlið.';
   @override
-  String get diagramIssueActivation =>
-      'Það inniheldur virkjun (activate, deactivate, destroy, + eða -).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Það númerar skilaboðin sín (autonumber).';
+  String get diagramIssueLifeline =>
+      'Þátttakandi er búinn til eða fjarlægður á leiðinni (create eða '
+      'destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Það inniheldur titil, tengla eða aðgengistexta sem ritillinn geymir '
-      'ekki.';
-  @override
-  String get diagramIssueShape =>
-      'Skref hefur lögun sem ritillinn býður ekki upp á.';
+      'Það inniheldur aðgengistexta sem ritillinn geymir ekki.';
   @override
   String get diagramIssueEdge =>
       'Ör er skrifuð í stíl sem ritillinn býður ekki upp á.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Mörg skref deila einni ör (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Margar skipanir deila einni línu (aðskildar með ;).';
-  @override
   String get diagramIssueRepeatedDefinition =>
-      'Eitthvað er skilgreint tvisvar.';
+      'Eitthvað er skilgreint tvisvar, á tvo ólíka vegu.';
   @override
   String get diagramIssueMessageArrow =>
       'Skilaboð nota ör sem ritillinn býður ekki upp á.';
@@ -7035,8 +7160,7 @@ final class IcelandicStrings extends Strings {
       'á.';
   @override
   String get diagramIssueIdentifier =>
-      'Ekki er hægt að halda auðkenni eins og það er (það er lykilorð eða '
-      'hefur bandstrik).';
+      'Ekki er hægt að halda auðkenni eins og það er.';
   @override
   String get diagramIssueValue => 'Sneið hefur gildi sem er ekki yfir núlli.';
   @override

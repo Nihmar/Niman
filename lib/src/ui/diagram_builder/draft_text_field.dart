@@ -21,6 +21,7 @@ final class DraftTextField extends StatefulWidget {
     this.fieldKey,
     this.onSubmitted,
     this.onTapOutside,
+    this.says,
     super.key,
   });
 
@@ -60,6 +61,10 @@ final class DraftTextField extends StatefulWidget {
   /// Called on a tap anywhere else.
   final VoidCallback? onTapOutside;
 
+  /// Whether a text typed says the value already, though it is not the same
+  /// text (`05` for 5), and is left as it is; by default only the same one.
+  final bool Function(String text)? says;
+
   @override
   State<DraftTextField> createState() => _DraftTextFieldState();
 }
@@ -89,7 +94,8 @@ final class _DraftTextFieldState extends State<DraftTextField> {
   @override
   void didUpdateWidget(DraftTextField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.value != _controller.text) {
+    final typed = _controller.text;
+    if (typed != widget.value && !(widget.says?.call(typed) ?? false)) {
       _controller.value = TextEditingValue(
         text: widget.value,
         selection: TextSelection.collapsed(offset: widget.value.length),

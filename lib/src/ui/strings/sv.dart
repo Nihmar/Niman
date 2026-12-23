@@ -6917,6 +6917,141 @@ final class SwedishStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Lägg till en deltagare efter den här';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Dubbel cirkel';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Delprocess';
+  @override
+  String get diagramBuilderShapeDatabase => 'Databas';
+  @override
+  String get diagramBuilderShapeHexagon => 'Sexhörning';
+  @override
+  String get diagramBuilderShapeFlag => 'Flagga';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Parallellogram lutat åt höger';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Parallellogram lutat åt vänster';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Parallelltrapets';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt =>
+      'Upp och nedvänd parallelltrapets';
+  @override
+  String get diagramBuilderColour => 'Färg';
+  @override
+  String get diagramBuilderColourNone => 'Ingen';
+  @override
+  String get diagramBuilderColourGrey => 'Grå';
+  @override
+  String get diagramBuilderColourRed => 'Röd';
+  @override
+  String get diagramBuilderColourOrange => 'Orange';
+  @override
+  String get diagramBuilderColourYellow => 'Gul';
+  @override
+  String get diagramBuilderColourGreen => 'Grön';
+  @override
+  String get diagramBuilderColourTeal => 'Blågrön';
+  @override
+  String get diagramBuilderColourBlue => 'Blå';
+  @override
+  String get diagramBuilderColourPurple => 'Lila';
+  @override
+  String get diagramBuilderColourOther => 'Annan…';
+  @override
+  String get diagramBuilderColourCustom => 'Anpassad';
+  @override
+  String diagramBuilderColourClass(String name) => 'Klass: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Grupper $count';
+  @override
+  String get diagramBuilderGroup => 'Grupp';
+  @override
+  String get diagramBuilderGroupNone => 'Ingen grupp';
+  @override
+  String get diagramBuilderGroupNew => 'Ny grupp';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Steg i gruppen: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Inga grupper än. En grupp är en ram med titel runt några steg.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Samma som schemat';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Ta bort den här gruppen?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Innehållet blir kvar. Pilarna som rör gruppen tas också bort: $arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Ta bort några pilar?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'En pil kan inte röra en tom grupp eller koppla en grupp till det som '
+      'finns i den. Pilar som tas bort: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Behålls som det är skrivet';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Efter: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'I början';
+  @override
+  String get diagramBuilderBlock => 'Block';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternativ';
+  @override
+  String get diagramBuilderBlockOpt => 'Valfritt';
+  @override
+  String get diagramBuilderBlockLoop => 'Loop';
+  @override
+  String get diagramBuilderBlockPar => 'Parallellt';
+  @override
+  String get diagramBuilderBlockCritical => 'Kritiskt';
+  @override
+  String get diagramBuilderBlockBreak => 'Avbrott';
+  @override
+  String get diagramBuilderBlockRect => 'Färgad bakgrund';
+  @override
+  String get diagramBuilderBlockSection => 'Avsnitt';
+  @override
+  String get diagramBuilderBlockAddSection => 'Lägg till ett avsnitt';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Slut på block: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Lägg i ett block';
+  @override
+  String get diagramBuilderActivationStart => 'Blir aktiv';
+  @override
+  String get diagramBuilderActivationEnd => 'Inte längre aktiv';
+  @override
+  String get diagramBuilderActivity => 'Aktivitet';
+  @override
+  String get diagramBuilderActivityNone => 'Ingen ändring';
+  @override
+  String get diagramBuilderActivityReceiver => 'Mottagaren blir aktiv';
+  @override
+  String get diagramBuilderActivitySender => 'Avsändaren är inte längre aktiv';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Den var inte aktiv här, så andra Mermaid-appar godtar inte det här '
+      'diagrammet.';
+  @override
+  String get diagramBuilderNumbering => 'Meddelandenummer';
+  @override
+  String get diagramBuilderNumberingOn => 'Visas härifrån';
+  @override
+  String get diagramBuilderNumberingOff => 'Döljs härifrån';
+  @override
+  String get diagramBuilderNumberingStart => 'Första numret';
+  @override
+  String get diagramBuilderNumberingStep => 'Öka med';
+  @override
+  String get diagramBuilderBox => 'Ram';
+  @override
+  String get diagramBuilderBoxNone => 'Ingen ram';
+  @override
+  String get diagramBuilderBoxNew => 'Ny ram';
+  @override
   String get diagramBuilderParticipants => 'Vilka som deltar';
   @override
   String get diagramBuilderParticipant => 'Deltagare';
@@ -7021,46 +7156,34 @@ final class SwedishStrings extends Strings {
       'Det innehåller ett front matter-block (---).';
   @override
   String get diagramIssueStyling =>
-      'Det innehåller formatering (style, classDef, class, linkStyle eller '
-      ':::).';
-  @override
-  String get diagramIssueInteraction =>
-      'Det gör en ruta klickbar (click eller link).';
+      'Det innehåller en stilrad som den visuella redigeraren inte kan koppla '
+      'till det den formaterar (class eller linkStyle).';
   @override
   String get diagramIssueSubgraph =>
-      'Det innehåller en subgraph eller en riktningsrad.';
+      'Det innehåller en subgraph som den visuella redigeraren inte kan '
+      'behålla: en med ett namn som redan används, en tom med en pil till sig '
+      'eller en riktning utanför alla subgraph.';
   @override
   String get diagramIssueBlock =>
-      'Det innehåller ett block som alt, loop, opt eller par.';
+      'Det innehåller ett else, and, option eller end som inte hör till sitt '
+      'block.';
   @override
   String get diagramIssueGroup =>
-      'Det grupperar deltagare eller meddelanden med rect eller box.';
+      'Det innehåller en box som är tom eller som rymmer mer än deltagare '
+      'sida vid sida.';
   @override
-  String get diagramIssueActivation =>
-      'Det innehåller en aktivering (activate, deactivate, destroy, + eller '
-      '-).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Det numrerar sina meddelanden (autonumber).';
+  String get diagramIssueLifeline =>
+      'En deltagare skapas eller förstörs längs vägen (create eller destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Det innehåller en titel, länkar eller tillgänglighetstext som den '
-      'visuella redigeraren inte behåller.';
-  @override
-  String get diagramIssueShape =>
-      'Ett steg har en form som den visuella redigeraren inte erbjuder.';
+      'Det innehåller tillgänglighetstext som den visuella redigeraren inte '
+      'behåller.';
   @override
   String get diagramIssueEdge =>
       'En pil är skriven i en stil som den visuella redigeraren inte erbjuder.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Flera steg delar en pil (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Flera satser står på en rad (avgränsade med ;).';
-  @override
   String get diagramIssueRepeatedDefinition =>
-      'Något är definierat två gånger.';
+      'Något är definierat två gånger, på två olika sätt.';
   @override
   String get diagramIssueMessageArrow =>
       'Ett meddelande använder en pil som den visuella redigeraren inte '
@@ -7070,9 +7193,7 @@ final class SwedishStrings extends Strings {
       'En anteckning sitter på deltagare på ett sätt som den visuella '
       'redigeraren inte erbjuder.';
   @override
-  String get diagramIssueIdentifier =>
-      'Ett id kan inte behållas som det är (det är ett nyckelord eller har ett '
-      'bindestreck).';
+  String get diagramIssueIdentifier => 'Ett id kan inte behållas som det är.';
   @override
   String get diagramIssueValue =>
       'Ett segment har ett värde som inte är över noll.';

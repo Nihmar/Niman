@@ -36,6 +36,7 @@ void main() {
     expect(parseCssColor('rgb(217, 119, 6)'), const Color(0xFFD97706));
     expect(parseCssColor('rgba(217,119,6,0.5)'), const Color(0x80D97706));
     expect(parseCssColor(' Orange '), const Color(0xFFFFA500));
+    expect(parseCssColor('LightSalmon'), const Color(0xFFFFA07A));
     expect(parseCssColor('none'), const Color(0x00000000));
     expect(parseCssColor('#12'), isNull);
     expect(parseCssColor('#ggg'), isNull);
@@ -51,6 +52,7 @@ void main() {
     expect(style.stroke, const Color(0xFFD97706));
     expect(style.strokeWidth, 3);
     expect(style.color, const Color(0xFF000000));
+    expect(style.undrawn, {'stroke-dasharray': '5 5', 'fill': 'nonsense'});
   });
 
   test('text on a styled fill stands out from it', () {

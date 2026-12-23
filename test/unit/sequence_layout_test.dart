@@ -138,6 +138,109 @@ void main() {
     );
   });
 
+  test('who is active carries a bar, and arrows stop at it', () {
+    final layout = _layout(
+      'sequenceDiagram\nA->>+B: ask\nB->>+B: think\nB-->>-B: done\n'
+      'B-->>-A: answer\nactivate A\nA->>B: thanks',
+    );
+    final a = layout.participants.first.centerX;
+    final b = layout.participants.last.centerX;
+    expect(layout.activations, hasLength(3));
+    final [outer, inner, own] = layout.activations;
+    expect(outer.center.dx, closeTo(b, 0.01));
+    expect(inner.left, greaterThan(outer.left));
+    expect(outer.top, lessThan(inner.top));
+    expect(outer.bottom, greaterThan(inner.bottom));
+    expect(layout.messages.first.toX, closeTo(outer.left, 0.01));
+    expect(outer.top, closeTo(layout.messages.first.y, 0.01));
+    expect(outer.bottom, closeTo(layout.messages[3].y, 0.01));
+    // Never closed: it runs to the end.
+    expect(own.center.dx, closeTo(a, 0.01));
+    expect(own.bottom, greaterThan(layout.messages.last.y));
+    expect(own.bottom, lessThan(layout.participants.first.foot.top));
+    _inside(layout);
+  });
+
+  test('closing what is not active, or nobody, draws nothing', () {
+    final layout = _layout(
+      'sequenceDiagram\ndeactivate A\nactivate Z\nA->>-B: x',
+    );
+    expect(layout.activations, isEmpty);
+  });
+
+  test('messages carry their numbers from an autonumber on', () {
+    List<String?> numbers(String body) => [
+      for (final message in _layout('sequenceDiagram\n$body').messages)
+        message.number,
+    ];
+    expect(numbers('A->>B: x\nB->>A: y'), [null, null]);
+    expect(numbers('autonumber\nA->>B: x\nB->>B: y'), ['1', '2']);
+    expect(numbers('autonumber 10 5\nA->>B: x\nB->>A: y'), ['10', '15']);
+    expect(
+      numbers(
+        'autonumber\nA->>B: x\nautonumber off\nA->>B: y\nautonumber\n'
+        'A->>B: z',
+      ),
+      ['1', null, '3'],
+    );
+    final layout = _layout('sequenceDiagram\nautonumber 9999\nA->>B: x');
+    final message = layout.messages.single;
+    expect(message.numberBox!.center, Offset(message.fromX, message.y));
+    _inside(layout);
+  });
+
+  test('a rect lies behind what it holds, frames and all', () {
+    final layout = _layout(
+      'sequenceDiagram\nrect rgb(200, 220, 255)\n  loop daily\n'
+      '    A->>B: hi\n  end\nend\nrect\nend\nB->>A: back',
+    );
+    expect(layout.shades, hasLength(2));
+    final shade = layout.shades.firstWhere((s) => s.shade.color != null);
+    expect(shade.shade.color, const Color(0xFFC8DCFF));
+    expect(shade.rect.expandToInclude(layout.frames.single.rect), shade.rect);
+    expect(shade.rect.bottom, lessThan(layout.messages.last.y));
+    _inside(layout);
+  });
+
+  test('a box goes round its participants, as wide as its title', () {
+    final layout = _layout(
+      'sequenceDiagram\nbox Aqua The team that answers the telephone\n'
+      '  participant A\nend\nparticipant B\nbox Others\n  actor C\n'
+      '  participant D\nend\nA->>D: hi',
+    );
+    final [first, second] = layout.boxes;
+    final heads = [for (final p in layout.participants) p.head];
+    final feet = [for (final p in layout.participants) p.foot];
+    expect(first.box.color, const Color(0xFF00FFFF));
+    expect(first.box.title, 'The team that answers the telephone');
+    expect(second.box.color, isNull);
+    for (final (box, held) in [
+      (first, [0]),
+      (second, [2, 3]),
+    ]) {
+      for (var i = 0; i < 4; i++) {
+        final within =
+            box.rect.expandToInclude(heads[i]).expandToInclude(feet[i]) ==
+            box.rect;
+        expect(within, held.contains(i), reason: '$i');
+        expect(box.rect.overlaps(heads[i]), held.contains(i), reason: '$i');
+      }
+    }
+    expect(first.titleBox.bottom, lessThanOrEqualTo(heads.first.top));
+    _inside(layout);
+  });
+
+  test('an actor has room for a person over the name', () {
+    final layout = _layout('sequenceDiagram\nactor A\nA->>B: hi');
+    final plain = _layout('sequenceDiagram\nparticipant A\nA->>B: hi');
+    expect(
+      layout.participants.first.head.height,
+      plain.participants.first.head.height + actorFigureHeight,
+    );
+    final svg = diagramSvg('sequenceDiagram\nactor A\nA->>B: hi', _style)!;
+    expect(svg, contains('>A</text>'));
+  });
+
   test('a sequence fence resolves, paints and exports', () {
     const source = 'sequenceDiagram\nAlice->>Bob: Hello <b>\nBob-->>Alice: Hi';
     expect(parseMermaid(source), isA<MermaidSequence>());

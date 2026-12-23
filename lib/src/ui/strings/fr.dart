@@ -7092,6 +7092,142 @@ final class FrenchStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Ajouter un participant après celui-ci';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Double cercle';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Sous-processus';
+  @override
+  String get diagramBuilderShapeDatabase => 'Base de données';
+  @override
+  String get diagramBuilderShapeHexagon => 'Hexagone';
+  @override
+  String get diagramBuilderShapeFlag => 'Drapeau';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Parallélogramme incliné à droite';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Parallélogramme incliné à gauche';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapèze';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Trapèze inversé';
+  @override
+  String get diagramBuilderColour => 'Couleur';
+  @override
+  String get diagramBuilderColourNone => 'Aucune';
+  @override
+  String get diagramBuilderColourGrey => 'Gris';
+  @override
+  String get diagramBuilderColourRed => 'Rouge';
+  @override
+  String get diagramBuilderColourOrange => 'Orange';
+  @override
+  String get diagramBuilderColourYellow => 'Jaune';
+  @override
+  String get diagramBuilderColourGreen => 'Vert';
+  @override
+  String get diagramBuilderColourTeal => 'Bleu-vert';
+  @override
+  String get diagramBuilderColourBlue => 'Bleu';
+  @override
+  String get diagramBuilderColourPurple => 'Violet';
+  @override
+  String get diagramBuilderColourOther => 'Autre…';
+  @override
+  String get diagramBuilderColourCustom => 'Personnalisée';
+  @override
+  String diagramBuilderColourClass(String name) => 'Classe : $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Groupes $count';
+  @override
+  String get diagramBuilderGroup => 'Groupe';
+  @override
+  String get diagramBuilderGroupNone => 'Aucun groupe';
+  @override
+  String get diagramBuilderGroupNew => 'Nouveau groupe';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Étapes contenues : $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Aucun groupe pour l’instant. Un groupe est un cadre avec un titre '
+      'autour de quelques étapes.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Comme le diagramme';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Retirer ce groupe ?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Son contenu reste. Les flèches qui touchent le groupe sont aussi '
+      'supprimées : $arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Supprimer certaines flèches ?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Une flèche ne peut ni toucher un groupe vide, ni relier un groupe à ce '
+      'qu’il contient. Flèches à supprimer : $arrows.';
+  @override
+  String get diagramBuilderKept => 'Conservé tel quel';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Après : $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Au début';
+  @override
+  String get diagramBuilderBlock => 'Bloc';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternatives';
+  @override
+  String get diagramBuilderBlockOpt => 'Facultatif';
+  @override
+  String get diagramBuilderBlockLoop => 'Boucle';
+  @override
+  String get diagramBuilderBlockPar => 'En parallèle';
+  @override
+  String get diagramBuilderBlockCritical => 'Critique';
+  @override
+  String get diagramBuilderBlockBreak => 'Interruption';
+  @override
+  String get diagramBuilderBlockRect => 'Fond coloré';
+  @override
+  String get diagramBuilderBlockSection => 'Section';
+  @override
+  String get diagramBuilderBlockAddSection => 'Ajouter une section';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Fin du bloc : $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Mettre dans un bloc';
+  @override
+  String get diagramBuilderActivationStart => 'Devient actif';
+  @override
+  String get diagramBuilderActivationEnd => 'N’est plus actif';
+  @override
+  String get diagramBuilderActivity => 'Activité';
+  @override
+  String get diagramBuilderActivityNone => 'Aucun changement';
+  @override
+  String get diagramBuilderActivityReceiver => 'Le destinataire devient actif';
+  @override
+  String get diagramBuilderActivitySender => 'L’expéditeur n’est plus actif';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Il n’était pas actif ici : d’autres applis Mermaid refusent ce '
+      'diagramme.';
+  @override
+  String get diagramBuilderNumbering => 'Numéros des messages';
+  @override
+  String get diagramBuilderNumberingOn => 'Affichés à partir d’ici';
+  @override
+  String get diagramBuilderNumberingOff => 'Masqués à partir d’ici';
+  @override
+  String get diagramBuilderNumberingStart => 'Premier numéro';
+  @override
+  String get diagramBuilderNumberingStep => 'Incrément';
+  @override
+  String get diagramBuilderBox => 'Cadre';
+  @override
+  String get diagramBuilderBoxNone => 'Aucun cadre';
+  @override
+  String get diagramBuilderBoxNew => 'Nouveau cadre';
+  @override
   String get diagramBuilderParticipants => 'Qui participe';
   @override
   String get diagramBuilderParticipant => 'Participant';
@@ -7194,44 +7330,34 @@ final class FrenchStrings extends Strings {
   String get diagramIssueFrontMatter => 'Il contient un bloc d’en-tête (---).';
   @override
   String get diagramIssueStyling =>
-      'Il contient une mise en forme (style, classDef, class, linkStyle ou '
-      ':::).';
-  @override
-  String get diagramIssueInteraction =>
-      'Il rend une boîte cliquable (click ou link).';
+      'Il contient une ligne de style que l’éditeur ne peut pas relier à ce '
+      'qu’elle met en forme (class ou linkStyle).';
   @override
   String get diagramIssueSubgraph =>
-      'Il contient un subgraph ou une ligne de direction.';
+      'Il contient un subgraph que l’éditeur ne peut pas conserver : un nom '
+      'déjà utilisé, un subgraph vide visé par une flèche, ou une direction '
+      'hors de tout subgraph.';
   @override
   String get diagramIssueBlock =>
-      'Il contient un bloc comme alt, loop, opt ou par.';
+      'Il contient un else, and, option ou end qui ne correspond pas à son '
+      'bloc.';
   @override
   String get diagramIssueGroup =>
-      'Il regroupe des participants ou des messages avec rect ou box.';
+      'Il contient un box vide, ou qui contient autre chose que des '
+      'participants côte à côte.';
   @override
-  String get diagramIssueActivation =>
-      'Il contient une activation (activate, deactivate, destroy, + ou -).';
-  @override
-  String get diagramIssueAutonumber => 'Il numérote ses messages (autonumber).';
+  String get diagramIssueLifeline =>
+      'Un participant est créé ou détruit en cours de route (create ou '
+      'destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Il contient un titre, des liens ou un texte d’accessibilité que '
-      'l’éditeur ne conserve pas.';
-  @override
-  String get diagramIssueShape =>
-      'Une étape a une forme que l’éditeur ne propose pas.';
+      'Il contient un texte d’accessibilité que l’éditeur ne conserve pas.';
   @override
   String get diagramIssueEdge =>
       'Une flèche est écrite dans un style que l’éditeur ne propose pas.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Plusieurs étapes partagent une même flèche (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Plusieurs instructions se partagent une ligne (séparées par ;).';
-  @override
   String get diagramIssueRepeatedDefinition =>
-      'Quelque chose est défini deux fois.';
+      'Quelque chose est défini deux fois, de deux façons différentes.';
   @override
   String get diagramIssueMessageArrow =>
       'Un message utilise une flèche que l’éditeur ne propose pas.';
@@ -7241,8 +7367,7 @@ final class FrenchStrings extends Strings {
       'propose pas.';
   @override
   String get diagramIssueIdentifier =>
-      'Un identifiant ne peut pas être conservé tel quel (c’est un mot-clé, ou '
-      'il contient un tiret).';
+      'Un identifiant ne peut pas être conservé tel quel.';
   @override
   String get diagramIssueValue =>
       'Une part a une valeur qui n’est pas supérieure à zéro.';

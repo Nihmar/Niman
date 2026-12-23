@@ -7007,6 +7007,141 @@ final class RomanianStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Adaugă un participant după acesta';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Cerc dublu';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Subproces';
+  @override
+  String get diagramBuilderShapeDatabase => 'Bază de date';
+  @override
+  String get diagramBuilderShapeHexagon => 'Hexagon';
+  @override
+  String get diagramBuilderShapeFlag => 'Steag';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Paralelogram înclinat la dreapta';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Paralelogram înclinat la stânga';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapez';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Trapez răsturnat';
+  @override
+  String get diagramBuilderColour => 'Culoare';
+  @override
+  String get diagramBuilderColourNone => 'Niciuna';
+  @override
+  String get diagramBuilderColourGrey => 'Gri';
+  @override
+  String get diagramBuilderColourRed => 'Roșu';
+  @override
+  String get diagramBuilderColourOrange => 'Portocaliu';
+  @override
+  String get diagramBuilderColourYellow => 'Galben';
+  @override
+  String get diagramBuilderColourGreen => 'Verde';
+  @override
+  String get diagramBuilderColourTeal => 'Turcoaz';
+  @override
+  String get diagramBuilderColourBlue => 'Albastru';
+  @override
+  String get diagramBuilderColourPurple => 'Violet';
+  @override
+  String get diagramBuilderColourOther => 'Alta…';
+  @override
+  String get diagramBuilderColourCustom => 'Personalizată';
+  @override
+  String diagramBuilderColourClass(String name) => 'Clasă: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Grupuri $count';
+  @override
+  String get diagramBuilderGroup => 'Grup';
+  @override
+  String get diagramBuilderGroupNone => 'Fără grup';
+  @override
+  String get diagramBuilderGroupNew => 'Grup nou';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Pași în grup: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Niciun grup încă. Un grup este un chenar cu titlu în jurul unor pași.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'La fel ca diagrama';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Elimini acest grup?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Conținutul lui rămâne. Se elimină și săgețile care ating grupul: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Ștergi unele săgeți?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'O săgeată nu poate atinge un grup gol și nici nu poate uni un grup cu '
+      'ce se află în el. Săgeți de șters: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Păstrat așa cum este scris';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'După: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'La început';
+  @override
+  String get diagramBuilderBlock => 'Bloc';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternative';
+  @override
+  String get diagramBuilderBlockOpt => 'Opțional';
+  @override
+  String get diagramBuilderBlockLoop => 'Buclă';
+  @override
+  String get diagramBuilderBlockPar => 'În paralel';
+  @override
+  String get diagramBuilderBlockCritical => 'Critic';
+  @override
+  String get diagramBuilderBlockBreak => 'Întrerupere';
+  @override
+  String get diagramBuilderBlockRect => 'Fundal colorat';
+  @override
+  String get diagramBuilderBlockSection => 'Secțiune';
+  @override
+  String get diagramBuilderBlockAddSection => 'Adaugă o secțiune';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Sfârșitul blocului: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Pune într-un bloc';
+  @override
+  String get diagramBuilderActivationStart => 'Devine activ';
+  @override
+  String get diagramBuilderActivationEnd => 'Nu mai este activ';
+  @override
+  String get diagramBuilderActivity => 'Activitate';
+  @override
+  String get diagramBuilderActivityNone => 'Nicio schimbare';
+  @override
+  String get diagramBuilderActivityReceiver => 'Destinatarul devine activ';
+  @override
+  String get diagramBuilderActivitySender => 'Expeditorul nu mai este activ';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Nu era activ aici, așa că alte aplicații Mermaid refuză această '
+      'diagramă.';
+  @override
+  String get diagramBuilderNumbering => 'Numerele mesajelor';
+  @override
+  String get diagramBuilderNumberingOn => 'Afișate de aici';
+  @override
+  String get diagramBuilderNumberingOff => 'Ascunse de aici';
+  @override
+  String get diagramBuilderNumberingStart => 'Primul număr';
+  @override
+  String get diagramBuilderNumberingStep => 'Increment';
+  @override
+  String get diagramBuilderBox => 'Chenar';
+  @override
+  String get diagramBuilderBoxNone => 'Fără chenar';
+  @override
+  String get diagramBuilderBoxNew => 'Chenar nou';
+  @override
   String get diagramBuilderParticipants => 'Cine participă';
   @override
   String get diagramBuilderParticipant => 'Participant';
@@ -7109,42 +7244,33 @@ final class RomanianStrings extends Strings {
   String get diagramIssueFrontMatter => 'Conține un bloc front matter (---).';
   @override
   String get diagramIssueStyling =>
-      'Conține stilizare (style, classDef, class, linkStyle sau :::).';
-  @override
-  String get diagramIssueInteraction =>
-      'Face o casetă clicabilă (click sau link).';
+      'Conține o linie de stil pe care editorul vizual nu o poate asocia cu '
+      'ceea ce stilizează (class sau linkStyle).';
   @override
   String get diagramIssueSubgraph =>
-      'Conține un subgraph sau o linie de direcție.';
+      'Conține un subgraph pe care editorul vizual nu îl poate păstra: unul '
+      'cu un nume deja folosit, unul gol cu o săgeată spre el sau o direcție '
+      'în afara oricărui subgraph.';
   @override
   String get diagramIssueBlock =>
-      'Conține un bloc precum alt, loop, opt sau par.';
+      'Conține un else, and, option sau end care nu se potrivește cu blocul '
+      'său.';
   @override
   String get diagramIssueGroup =>
-      'Grupează participanți sau mesaje cu rect sau box.';
+      'Conține un box gol sau care cuprinde mai mult decât participanți '
+      'alăturați.';
   @override
-  String get diagramIssueActivation =>
-      'Conține o activare (activate, deactivate, destroy, + sau -).';
-  @override
-  String get diagramIssueAutonumber => 'Își numerotează mesajele (autonumber).';
+  String get diagramIssueLifeline =>
+      'Un participant este creat sau distrus pe parcurs (create sau destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Conține un titlu, linkuri sau text de accesibilitate pe care editorul '
-      'vizual nu le păstrează.';
-  @override
-  String get diagramIssueShape =>
-      'Un pas are o formă pe care editorul vizual nu o oferă.';
+      'Conține text de accesibilitate pe care editorul vizual nu îl păstrează.';
   @override
   String get diagramIssueEdge =>
       'O săgeată este scrisă într-un stil pe care editorul vizual nu îl oferă.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Mai mulți pași au o singură săgeată comună (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Mai multe instrucțiuni se află pe aceeași linie (separate prin ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Ceva este definit de două ori.';
+  String get diagramIssueRepeatedDefinition =>
+      'Ceva este definit de două ori, în două moduri diferite.';
   @override
   String get diagramIssueMessageArrow =>
       'Un mesaj folosește o săgeată pe care editorul vizual nu o oferă.';
@@ -7153,9 +7279,7 @@ final class RomanianStrings extends Strings {
       'O notă este plasată pe participanți într-un mod pe care editorul vizual '
       'nu îl oferă.';
   @override
-  String get diagramIssueIdentifier =>
-      'Un id nu poate fi păstrat ca atare (este un cuvânt cheie sau conține o '
-      'liniuță).';
+  String get diagramIssueIdentifier => 'Un id nu poate fi păstrat ca atare.';
   @override
   String get diagramIssueValue =>
       'O felie are o valoare care nu este peste zero.';

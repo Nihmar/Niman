@@ -62,6 +62,20 @@ void main() {
     expect(_key('builder-preview-placeholder'), findsNothing);
   });
 
+  testWidgets('a slice goes down from its menu', (tester) async {
+    await openBuilder(tester, DiagramKind.pie);
+    List<String> slices() => [
+      for (final line in mermaidText(tester).split('\n'))
+        if (line.contains(' : ')) line,
+    ];
+    final before = slices();
+    await tester.tap(find.byIcon(Icons.more_vert).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Move down'));
+    await tester.pumpAndSettle();
+    expect(slices(), [before[1], before[0], before[2]]);
+  });
+
   testWidgets('a slice is added with its label ready, and deleted', (
     tester,
   ) async {

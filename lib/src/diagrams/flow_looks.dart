@@ -23,9 +23,19 @@ final class FlowLooks {
   /// The classes each id was given, in the order given.
   final Map<String, List<String>> _classesOf = {};
 
+  /// The look of each class a `classDef` gave one, by its name.
+  Map<String, FlowNodeStyle> get classes => Map.unmodifiable(_classes);
+
+  /// The classes [id] was given, in the order given, with a look or not.
+  List<String> classesOf(String id) => List.unmodifiable(_classesOf[id] ?? []);
+
+  /// The ids a statement styled or gave a class, whether or not the chart
+  /// has them.
+  Set<String> get named => {..._styles.keys, ..._classesOf.keys};
+
   /// Reads `style <id> <properties>`; [rest] is what follows `style`.
   void style(String rest, int number) {
-    final (id, properties) = _split(rest, 'style', number);
+    final (id, properties) = split(rest, 'style', number);
     final look = FlowNodeStyle.parse(properties);
     _styles[id] = _styles[id]?.overlaid(look) ?? look;
   }
@@ -33,9 +43,9 @@ final class FlowLooks {
   /// Reads `classDef <name>[,<name>…] <properties>`; [rest] is what follows
   /// `classDef`.
   void classDef(String rest, int number) {
-    final (names, properties) = _split(rest, 'classDef', number);
+    final (names, properties) = split(rest, 'classDef', number);
     final look = FlowNodeStyle.parse(properties);
-    for (final name in _list(names)) {
+    for (final name in list(names)) {
       _classes[name] = _classes[name]?.overlaid(look) ?? look;
     }
   }
@@ -43,9 +53,9 @@ final class FlowLooks {
   /// Reads `class <id>[,<id>…] <name>[,<name>…]`; [rest] is what follows
   /// `class`.
   void assign(String rest, int number) {
-    final (ids, names) = _split(rest, 'class', number);
-    for (final id in _list(ids)) {
-      for (final name in _list(names)) {
+    final (ids, names) = split(rest, 'class', number);
+    for (final id in list(ids)) {
+      for (final name in list(names)) {
         add(id, name);
       }
     }
@@ -77,7 +87,7 @@ final class FlowLooks {
 
   /// [rest] split at its first space into what the statement names and
   /// what it gives them; a statement missing either is an error.
-  static (String, String) _split(String rest, String keyword, int number) {
+  static (String, String) split(String rest, String keyword, int number) {
     final text = rest.trim();
     final space = text.indexOf(RegExp(r'\s'));
     final tail = space < 0 ? '' : text.substring(space + 1).trim();
@@ -93,6 +103,6 @@ final class FlowLooks {
   }
 
   /// The names of a comma-separated list, spaces round them trimmed.
-  static Iterable<String> _list(String text) =>
+  static Iterable<String> list(String text) =>
       text.split(',').map((name) => name.trim()).where((n) => n.isNotEmpty);
 }

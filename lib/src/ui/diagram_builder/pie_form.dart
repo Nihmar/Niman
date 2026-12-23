@@ -14,6 +14,7 @@ import 'package:niman/src/ui/diagram_builder/builder_heading.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
 import 'package:niman/src/ui/diagram_builder/pie_slice_row.dart';
 import 'package:niman/src/ui/diagram_builder/row_keys.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
 import 'package:niman/src/ui/diagram_builder/row_revealer.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -121,6 +122,7 @@ final class _PieFormState extends State<PieForm> {
                   onDelete: () => unawaited(
                     deletePart(context, _controller, DraftRow(index)),
                   ),
+                  moves: () => rowMoves(_controller, DraftRow(index), index),
                 );
               },
             ),
