@@ -189,4 +189,44 @@ void main() {
     expect(find.text(AppStrings.reindexFailed), findsOneWidget);
     expect(find.textContaining('index.db is locked'), findsNothing);
   });
+
+  testWidgets('a rebuild goes on when its page is left: back on it the row '
+      'is still at work, and how it ended is said', (tester) async {
+    final session = FakeLibrarySession();
+    await session.open(p.join('/fake', 'library'), create: false);
+    final gate = session.rebuildGate = Completer<void>();
+    final navigator = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(
+      MaterialApp(navigatorKey: navigator, home: const Scaffold()),
+    );
+    Future<void> openPage() async {
+      navigator.currentState!.push(
+        MaterialPageRoute<void>(
+          builder: (_) => SettingsIndexScreen(controller: session),
+        ),
+      );
+      // The spinner never settles.
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    await openPage();
+    final row = find.byKey(SettingsKeys.rebuildIndex);
+    await tester.tap(row);
+    await tester.pump();
+    navigator.currentState!.pop();
+    await tester.pumpAndSettle();
+    expect(row, findsNothing);
+
+    await openPage();
+    await tester.tap(row);
+    await tester.pump();
+    expect(session.indexRebuilds, 1, reason: 'the row is still at work');
+    navigator.currentState!.pop();
+    await tester.pumpAndSettle();
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.reindexDone), findsOneWidget);
+  });
 }

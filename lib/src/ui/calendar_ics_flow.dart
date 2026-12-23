@@ -13,6 +13,7 @@ import 'package:niman/src/calendar/ics_import.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/convert/convert_ui.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Imports and exports the open library's `calendar.txt` as `.ics`.
@@ -29,39 +30,38 @@ final class CalendarIcsFlow {
   Future<void> import(BuildContext context) async {
     final root = session.root;
     if (root == null) return;
+    final ui = ConvertUi(context);
     final picked = await FilePicker.pickFile(
       dialogTitle: AppStrings.icsImportTitle,
       type: FileType.custom,
       allowedExtensions: const ['ics', 'ical', 'ifb', 'icalendar'],
     );
     final path = picked?.path;
-    if (path == null || !context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
+    if (path == null) return;
     final IcsImportReport report;
     try {
       report = await importIcsFile(root: root, source: path);
     } on Object catch (error) {
       _log.error('ics import failed: $error');
-      messenger.showSnackBar(
-        SnackBar(content: Text(AppStrings.icsImportFailed)),
-      );
+      ui.say(AppStrings.icsImportFailed);
       return;
     }
     // The calendar reads the file again.
     session.notify();
-    if (!context.mounted) return;
-    await showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        key: const Key('ics-import-report'),
-        title: Text(AppStrings.icsImportTitle),
-        content: Text(importSummary(report)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(AppStrings.actionOk),
-          ),
-        ],
+    await ui.over(
+      (over) => showDialog<void>(
+        context: over,
+        builder: (context) => AlertDialog(
+          key: const Key('ics-import-report'),
+          title: Text(AppStrings.icsImportTitle),
+          content: Text(importSummary(report)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(AppStrings.actionOk),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -80,9 +80,9 @@ final class CalendarIcsFlow {
   Future<void> export(BuildContext context) async {
     final root = session.root;
     if (root == null) return;
-    final range = await _askRange(context);
-    if (range == null || !context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
+    final ui = ConvertUi(context);
+    final range = await _askRange(ui);
+    if (range == null) return;
     try {
       final made = await exportIcsFile(
         root: root,
@@ -96,46 +96,44 @@ final class CalendarIcsFlow {
         dialogTitle: AppStrings.icsExportTitle,
       );
       if (place == null) return;
-      messenger.showSnackBar(
-        SnackBar(content: Text(AppStrings.icsExported(made.events))),
-      );
+      ui.say(AppStrings.icsExported(made.events));
     } on Object catch (error) {
       _log.error('ics export failed: $error');
-      messenger.showSnackBar(
-        SnackBar(content: Text(AppStrings.icsImportFailed)),
-      );
+      ui.say(AppStrings.icsImportFailed);
     }
   }
 
   /// All the events (no limits), or the days the user picks; null when the
   /// question is dismissed.
-  Future<({DateTime? from, DateTime? to})?> _askRange(
-    BuildContext context,
-  ) async {
-    final choice = await showDialog<bool>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: Text(AppStrings.icsExportQuestion),
-        children: [
-          SimpleDialogOption(
-            key: const Key('ics-export-all'),
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(AppStrings.icsExportAll),
-          ),
-          SimpleDialogOption(
-            key: const Key('ics-export-range'),
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(AppStrings.icsExportRange),
-          ),
-        ],
+  Future<({DateTime? from, DateTime? to})?> _askRange(ConvertUi ui) async {
+    final choice = await ui.over(
+      (over) => showDialog<bool>(
+        context: over,
+        builder: (context) => SimpleDialog(
+          title: Text(AppStrings.icsExportQuestion),
+          children: [
+            SimpleDialogOption(
+              key: const Key('ics-export-all'),
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(AppStrings.icsExportAll),
+            ),
+            SimpleDialogOption(
+              key: const Key('ics-export-range'),
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(AppStrings.icsExportRange),
+            ),
+          ],
+        ),
       ),
     );
-    if (choice == null || !context.mounted) return null;
+    if (choice == null) return null;
     if (choice) return (from: null, to: null);
-    final picked = await showDateRangePicker(
-      context: context,
-      firstDate: DateTime(1970),
-      lastDate: DateTime(2100),
+    final picked = await ui.over(
+      (over) => showDateRangePicker(
+        context: over,
+        firstDate: DateTime(1970),
+        lastDate: DateTime(2100),
+      ),
     );
     return picked == null ? null : (from: picked.start, to: picked.end);
   }

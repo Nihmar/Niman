@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/import/notion.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/convert/convert_ui.dart';
 import 'package:niman/src/ui/folder_import_flow.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
@@ -32,34 +33,28 @@ final class SettingsImportSection extends StatelessWidget {
   Future<void> _importNotion(BuildContext context) async {
     final root = controller.root;
     if (root == null) return;
+    final ui = ConvertUi(context);
     final picked = await FilePicker.pickFile(
       dialogTitle: AppStrings.notionImportTitle,
       type: FileType.custom,
       allowedExtensions: const ['zip'],
     );
     final path = picked?.path;
-    if (path == null || !context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
+    if (path == null) return;
     final name = p.basename(path);
     try {
       final imported = await importNotionZip(source: path, libraryRoot: root);
       if (imported == null) {
-        messenger.showSnackBar(
-          SnackBar(content: Text(AppStrings.importFolderEmpty(name))),
-        );
+        ui.say(AppStrings.importFolderEmpty(name));
         return;
       }
       // Asked for now rather than waiting for the watcher: the tree is
       // where the user looks next, and the notes have just been written.
       await controller.rescanNow();
-      messenger.showSnackBar(
-        SnackBar(content: Text(AppStrings.importFolderDone(imported.folder))),
-      );
+      ui.say(AppStrings.importFolderDone(imported.folder));
     } on Object catch (error) {
       const AppLogger(name: 'import').error('Notion import failed: $error');
-      messenger.showSnackBar(
-        SnackBar(content: Text(AppStrings.notionImportFailed)),
-      );
+      ui.say(AppStrings.notionImportFailed);
     }
   }
 

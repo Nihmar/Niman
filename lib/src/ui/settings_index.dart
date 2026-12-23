@@ -34,6 +34,8 @@ final class SettingsIndexScreen extends StatelessWidget {
           HighlightRow(
             key: SettingsKeys.reindex,
             child: SettingsIndexRow(
+              controller: controller,
+              row: SettingsKeys.reindex,
               icon: Icons.refresh_outlined,
               title: AppStrings.reindexTitle,
               description: AppStrings.reindexSubtitle,
@@ -49,6 +51,8 @@ final class SettingsIndexScreen extends StatelessWidget {
           HighlightRow(
             key: SettingsKeys.rebuildIndex,
             child: SettingsIndexRow(
+              controller: controller,
+              row: SettingsKeys.rebuildIndex,
               icon: Icons.build_outlined,
               title: AppStrings.rebuildIndexTitle,
               description: AppStrings.rebuildIndexSubtitle,
