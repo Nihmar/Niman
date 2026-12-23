@@ -7,6 +7,7 @@ import 'package:niman/src/epub/edit/chapter_align.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_md_canon.dart';
+import 'package:niman/src/epub/edit/chapter_note_pairs.dart';
 
 /// Blocks of the book and blocks of the edited text that are the same words.
 final class Group {
@@ -58,7 +59,8 @@ final class Pairing {
 
 /// The alignment of the leaves of [oldDoc] with those of [newDoc]: by what
 /// they write first, then, where they differ, by what they say as
-/// [oldShape] and [newShape] read it.
+/// [oldShape] and [newShape] read it. A note none of whose words stayed is
+/// still the note of its label.
 List<BlockAlign> alignLeaves(
   MdDoc oldDoc,
   MdDoc newDoc,
@@ -72,7 +74,7 @@ List<BlockAlign> alignLeaves(
     () => wordsOfLeaf(leaf),
     moveKey: () => reading.body(leaf),
   );
-  return alignBlocks(
+  final entries = alignBlocks(
     [
       for (final l in oldLeaves)
         AlignBlock.lazy(rawKey(l), () => wordsOfLeaf(l)),
@@ -84,6 +86,7 @@ List<BlockAlign> alignLeaves(
     refineOld: (i) => refine(oldShape, oldLeaves[i]),
     refineNew: (j) => refine(newShape, newLeaves[j]),
   );
+  return notesByLabel(entries, oldLeaves, newLeaves);
 }
 
 /// Pairs the leaves of [oldDoc] with those of [newDoc], read as [oldShape]

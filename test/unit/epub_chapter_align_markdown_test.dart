@@ -110,6 +110,49 @@ void main() {
       expect(a.entries.where((e) => e.kind == AlignKind.kept), isNotEmpty);
     });
 
+    test('a note with other words is the note of its label', () {
+      List<String> aligned(String before, String after) => [
+        for (final e in alignChapterMarkdown(before, after).entries) '$e',
+      ];
+      // No word stayed.
+      expect(aligned('a[^1]\n\n[^1]: wolf', 'a[^1]\n\n[^1]: fox'), [
+        'kept(0, 0)',
+        'changed(1, 1)',
+      ]);
+      // Another note says now what this one said.
+      expect(
+        aligned(
+          'a[^1] b[^2]\n\n[^1]: wolf\n\n[^2]: fox',
+          'a[^1] b[^2]\n\n[^1]: fox\n\n[^2]: fox',
+        ),
+        ['kept(0, 0)', 'changed(1, 1)', 'kept(2, 2)'],
+      );
+      // The words are more like another note's, or a paragraph's.
+      expect(
+        aligned(
+          'the old grey wolf\n\na[^1] b[^2]\n\n[^1]: one two\n\n'
+              '[^2]: red blue green',
+          'x\n\na[^1] b[^2]\n\n[^1]: red blue black\n\n'
+              '[^2]: the old grey fox',
+        ),
+        [
+          'removed(0, -1)',
+          'added(-1, 0)',
+          'kept(1, 1)',
+          'changed(2, 2)',
+          'changed(3, 3)',
+        ],
+      );
+      // One taken out, the other numbered anew.
+      expect(
+        aligned(
+          'a[^1] b[^2]\n\n[^1]: one two\n\n[^2]: red blue green',
+          'a b[^1]\n\n[^1]: red blue black',
+        ),
+        ['changed(0, 0)', 'removed(1, -1)', 'changed(2, 1)'],
+      );
+    });
+
     test('the generic alignment pairs by words', () {
       final entries = alignBlocks(
         [AlignBlock.of('a b c d'), AlignBlock.of('x y z')],

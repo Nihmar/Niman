@@ -304,6 +304,21 @@ void main() {
       expect(result.xhtml, contains('<p>Prima nota lunga. <a href="#r1">'));
     });
 
+    test('every word of a note is another', () {
+      final result = writeChecked(
+        book,
+        book.markdown
+            .replaceFirst('Prima nota.', 'Ivi.')
+            .replaceFirst('Seconda nota.', 'Ivi.'),
+      );
+      expect(result.xhtml, contains('id="n1" epub:type="footnote"><p>Ivi. <a'));
+      expect(
+        result.xhtml,
+        contains('id="n2" epub:type="footnote"><p>Ivi.</p>'),
+      );
+      expect(result.changes, hasLength(2));
+    });
+
     test('a reference moved with its sentence', () {
       final result = writeChecked(
         book,
