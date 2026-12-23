@@ -5,6 +5,7 @@ library;
 import 'package:html/dom.dart';
 import 'package:niman/src/markdown/from_html/html_footnotes.dart';
 import 'package:niman/src/markdown/from_html/html_pictures.dart';
+import 'package:niman/src/markdown/from_html/inline_marks.dart';
 import 'package:niman/src/markdown/text_escape.dart';
 
 /// Writes the inline content of a page as Markdown.
@@ -28,11 +29,15 @@ final class HtmlInline {
   final HtmlFootnotes footnotes;
 
   /// The inline Markdown of [nodes].
-  String of(List<Node> nodes) => _run(nodes, paragraphs: false);
+  String of(List<Node> nodes) =>
+      InlineMarks.write(_run(nodes, const {}, paragraphs: false));
 
   /// The inline Markdown of [nodes] as one line, trimmed: a `<br>` is a
   /// space, as in a heading, a table cell or a callout's title.
-  String lineOf(List<Node> nodes) => of(nodes).replaceAll('\\\n', ' ').trim();
+  String lineOf(List<Node> nodes) => InlineMarks.write(
+    _run(nodes, const {}, paragraphs: false),
+    line: true,
+  ).trim();
 
   /// The paragraphs of [nodes]: one, trimmed, or — with [splitAtBreaks] —
   /// the pieces between its `<br>`s, each its own paragraph. A piece with
@@ -41,49 +46,68 @@ final class HtmlInline {
     List<Node> nodes, {
     required bool splitAtBreaks,
   }) => [
-    for (final piece in _run(nodes, paragraphs: splitAtBreaks).split(_split))
-      if (piece.trim().isNotEmpty) piece.trim(),
+    for (final piece in _run(
+      nodes,
+      const {},
+      paragraphs: splitAtBreaks,
+    ).split(InlineMarks.split))
+      if (InlineMarks.write(piece).trim() case final text when text.isNotEmpty)
+        text,
   ];
 
-  String _run(List<Node> nodes, {required bool paragraphs}) {
+  /// The content of [nodes], which is in the formatting [within], its
+  /// markers still [InlineMark]s.
+  String _run(
+    List<Node> nodes,
+    Set<InlineMark> within, {
+    required bool paragraphs,
+  }) {
     final out = StringBuffer();
     for (final node in nodes) {
-      _write(node, out, paragraphs);
+      _write(node, out, within, paragraphs);
     }
     return out
         .toString()
         .replaceAll(RegExp(r'[ \t]+'), ' ')
-        .replaceAll(_hardBreak, '\\\n');
+        .replaceAll(_hardBreak, InlineMarks.lineBreak);
   }
 
   /// A hard break with the blank space around it: the next line does not
   /// open with the source's newline and indent, collapsed to a space.
-  static final RegExp _hardBreak = RegExp(r' ?\\\n ?');
+  static final RegExp _hardBreak = RegExp(' ?${InlineMarks.lineBreak} ?');
 
-  /// What a `<br>` writes where the lines are paragraphs: a control
-  /// character a page's text cannot carry, cut at when the run is done.
-  static const String _split = '\u0001';
-
-  void _write(Node node, StringBuffer out, bool paragraphs) {
+  void _write(
+    Node node,
+    StringBuffer out,
+    Set<InlineMark> within,
+    bool paragraphs,
+  ) {
     if (node is Text) {
-      out.write(
-        escapeMarkdownText(_collapse(node.text.replaceAll(_split, ''))),
-      );
+      out.write(escapeMarkdownText(_collapse(InlineMarks.clean(node.text))));
       return;
     }
     if (node is! Element) return;
-    String inner() => _run(node.nodes, paragraphs: paragraphs);
+    String inner([InlineMark? mark]) => _run(
+      node.nodes,
+      mark == null ? within : {...within, mark},
+      paragraphs: paragraphs,
+    );
+    // An emphasis in an emphasis is that emphasis: a marker in a marker of
+    // its kind would read as another formatting, or as none.
+    void marked(InlineMark mark) => within.contains(mark)
+        ? out.write(inner())
+        : _wrapped(out, inner(mark), mark.open, mark.close);
     switch (node.localName) {
       case 'em' || 'i' || 'cite' || 'dfn' || 'var':
-        _wrapped(out, inner(), '*');
+        marked(InlineMark.emphasis);
       case 'strong' || 'b':
-        _wrapped(out, inner(), '**');
+        marked(InlineMark.strong);
       case 's' || 'del' || 'strike':
-        _wrapped(out, inner(), '~~');
+        marked(InlineMark.strike);
       // The app's own extensions: highlight, and the tags it reads for
       // super- and subscript. `u` and `ins` stay plain: Markdown has none.
       case 'mark':
-        _wrapped(out, inner(), '==');
+        marked(InlineMark.highlight);
       case 'sup':
         // A note's number, raised, is the note: its link says so.
         final links = node.querySelectorAll('a');
@@ -99,12 +123,11 @@ final class HtmlInline {
       case 'sub':
         _wrapped(out, inner(), '<sub>', '</sub>');
       case 'code' || 'kbd' || 'samp' || 'tt':
-        final code = _collapse(node.text);
+        final code = _collapse(InlineMarks.clean(node.text));
         if (code.trim().isEmpty) return;
-        final fence = code.contains('`') ? '``' : '`';
-        out.write('$fence${code.contains('`') ? ' $code ' : code}$fence');
+        out.write('${InlineMark.code.open}$code${InlineMark.code.close}');
       case 'br':
-        out.write(paragraphs ? _split : '\\\n');
+        out.write(paragraphs ? InlineMarks.split : InlineMarks.lineBreak);
       case 'a':
         if (footnotes.isBacklink(node)) return;
         final cited = footnotes.cite(node);
@@ -116,7 +139,7 @@ final class HtmlInline {
         final href = node.attributes['href'];
         final target = href == null || href.isEmpty || text.trim().isEmpty
             ? null
-            : link(href);
+            : InlineMarks.cleanOrNull(link(href));
         // No target — none given, or the caller names none — is no link.
         if (target == null) {
           out.write(text);
@@ -125,20 +148,20 @@ final class HtmlInline {
         // A break that cuts the link in paragraphs makes a link of each.
         out.write(
           text
-              .split(_split)
+              .split(InlineMarks.split)
               .map(
                 (piece) => piece.trim().isEmpty ? piece : '[$piece](<$target>)',
               )
-              .join(_split),
+              .join(InlineMarks.split),
         );
       case 'img' || 'image' || 'svg':
         final math = HtmlPictures.mathOf(node);
         if (math != null) {
-          out.write(math);
+          out.write(InlineMarks.clean(math));
           return;
         }
         final picture = pictures.of(node);
-        if (picture != null) out.write(picture);
+        if (picture != null) out.write(InlineMarks.clean(picture));
       case 'script' || 'style' || 'head':
         return;
       default:
@@ -146,38 +169,31 @@ final class HtmlInline {
     }
   }
 
-  /// [text] between [open] and [close] — the same marker when there is no
-  /// [close] — the blank space at its ends kept outside: `* word*` is no
-  /// emphasis. A break that cuts the text in paragraphs cuts the emphasis
-  /// with it, each piece wrapped.
+  /// [text] between [open] and [close], the blank space and the breaks at
+  /// its ends kept outside: `* word*` is no emphasis, nor is one whose last
+  /// line is ended by a break. A break that cuts the text in paragraphs cuts
+  /// the emphasis with it, each piece wrapped.
   static void _wrapped(
-    StringBuffer out,
-    String text,
-    String open, [
-    String? close,
-  ]) {
-    final pieces = text.split(_split);
-    for (var i = 0; i < pieces.length; i++) {
-      if (i > 0) out.write(_split);
-      _wrapPiece(out, pieces[i], open, close ?? open);
-    }
-  }
-
-  static void _wrapPiece(
     StringBuffer out,
     String text,
     String open,
     String close,
   ) {
-    final trimmed = text.trim();
-    if (trimmed.isEmpty) {
-      out.write(text);
-      return;
+    final pieces = text.split(InlineMarks.split);
+    for (var i = 0; i < pieces.length; i++) {
+      if (i > 0) out.write(InlineMarks.split);
+      final parts = _ends.firstMatch(pieces[i])!;
+      final words = parts[2]!;
+      out.write(
+        words.isEmpty ? pieces[i] : '${parts[1]}$open$words$close${parts[3]}',
+      );
     }
-    if (text.startsWith(' ')) out.write(' ');
-    out.write('$open$trimmed$close');
-    if (text.endsWith(' ')) out.write(' ');
   }
+
+  static final RegExp _ends = RegExp(
+    '^([ ${InlineMarks.lineBreak}]*)(.*?)([ ${InlineMarks.lineBreak}]*)\$',
+    dotAll: true,
+  );
 
   /// Runs of blank space as one space, as a browser shows them.
   static String _collapse(String text) => text.replaceAll(_blank, ' ');

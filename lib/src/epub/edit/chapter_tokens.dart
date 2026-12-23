@@ -171,25 +171,27 @@ final class OTok extends Tok {
   final bool virtual;
 }
 
-/// [outer] with the format [flag] of an element in it. An emphasis in an
-/// emphasis is what the converter writes as `**`: a strong text.
-Fmt nestedFmt(Fmt outer, int flag) =>
-    flag == fmtItalic && outer.flags & fmtItalic != 0
-    ? Fmt((outer.flags & ~fmtItalic) | fmtBold, outer.href)
-    : outer.withFlag(flag);
-
-/// The spaces of [tokens] take what the words around them share, so that
-/// `**a** **b**` and `**a b**` are one text, as are `<b>a</b> <b>b</b>` and
-/// `<b>a b</b>`.
+/// The spaces and the line breaks of [tokens] take what the words around
+/// them share, so that `**a** **b**` and `**a b**` are one text, as are
+/// `<b>a</b> <b>b</b>` and `<b>a b</b>`, `<b>a<br/></b>` and `<b>a</b><br/>`.
 void settleSpaces(List<Tok> tokens) {
-  for (var i = 0; i < tokens.length; i++) {
-    if (!tokens[i].isSpace) continue;
-    final before = i > 0 ? tokens[i - 1].fmt : null;
-    final after = i + 1 < tokens.length ? tokens[i + 1].fmt : null;
-    final fmt = before != null && after != null
-        ? before.common(after)
+  bool settles(Tok token) => token.isSpace || token.isBreak;
+  var i = 0;
+  while (i < tokens.length) {
+    if (!settles(tokens[i])) {
+      i++;
+      continue;
+    }
+    final start = i;
+    while (i < tokens.length && settles(tokens[i])) {
+      i++;
+    }
+    final fmt = start > 0 && i < tokens.length
+        ? tokens[start - 1].fmt.common(tokens[i].fmt)
         : Fmt.plain;
-    tokens[i].fmt = fmt;
+    for (var k = start; k < i; k++) {
+      tokens[k].fmt = fmt;
+    }
   }
 }
 

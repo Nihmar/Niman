@@ -207,7 +207,7 @@ final class _Reader {
     var next = fmt;
     if (!code) {
       final flag = formatOf(el);
-      if (flag != 0) next = nestedFmt(fmt, flag);
+      if (flag != 0) next = fmt.withFlag(flag);
     }
     final inCode = code || formatOf(el) == fmtCode;
     for (final child in el.children) {

@@ -308,6 +308,26 @@ void main() {
       expect(out, contains('<em> ack. </em> </em>and left'));
     });
 
+    test('where the formatting changes too', () {
+      for (final (before, after) in const [
+        ('<em>due </em></p><p>tre', '<em>due</em> tre'),
+        ('due</p><p><em> tre</em>', 'due <em>tre</em>'),
+        ('due </p><p>tre', 'due tre'),
+      ]) {
+        final source = chapterOf(page('<p>uno $before quattro</p><p>End.</p>'));
+        final result = writeChecked(
+          source,
+          source.markdown
+              .replaceFirst('\n\n', ' ')
+              .replaceFirst('quattro', '**quattro**'),
+        );
+        expect(
+          result.xhtml,
+          contains('<p>uno $after <strong>quattro</strong></p><p>End.</p>'),
+        );
+      }
+    });
+
     test('with a word edited next to the joint', () {
       final out = joined(
         '<p><em> one two three, </em></p>\n<p><em> four five six.</em></p>\n'

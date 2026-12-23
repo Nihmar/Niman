@@ -45,8 +45,11 @@ Read the EPUB with what the app has, draw it with the app's read view.
   Markdown or the app's own extensions read as syntax is
   backslash-escaped (`#` tags, `$` math, `[[` links, `*`, `|`, `=`, `~`,
   `^`, `&`, `!`…; the extension masker and `findInlineMath` honour the
-  backslash), and a paragraph opening with `-`, `+` or `1.` is escaped
-  too. Pictures and links go through callbacks that name them
+  backslash), and a paragraph, or a line after a `<br>`, opening with `-`,
+  `+` or `1.` is escaped too. Two inlines of a kind that touch are one
+  (`<b>Wo</b><b>rd</b>` is `**Word**`: `**Wo****rd**` is no bold), one in
+  another of its kind adds nothing, and a space or a `<br>` at the ends of
+  one is written outside it (`InlineMarks`). Pictures and links go through callbacks that name them
   (`picture(src)`, `link(href)`). The book's CSS is not read.
 - `lib/src/epub/epub_document.dart` — `readEpub(path, pictureDir)` /
   `openEpub(path, cacheDir)` (on an isolate, the file stat'ed there too):

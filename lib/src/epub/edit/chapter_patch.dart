@@ -27,7 +27,7 @@ Fmt fmtInside(XEl element, Fmt outer, NoteRules notes) {
     return outer;
   }
   final flag = formatOf(element);
-  return flag == 0 ? outer : nestedFmt(outer, flag);
+  return flag == 0 ? outer : outer.withFlag(flag);
 }
 
 /// The splices that make [site]'s words [neu], or null when that cannot be
@@ -255,6 +255,9 @@ Splice? _hunk({
     }
     final joins =
         b < tokens.length && !tokens[b].isSpace && !inserted.last.isSpace;
+    // Whether they begin the word whose end follows them.
+    final opens =
+        joins && _isWord(tokens[b]) && (a == 0 || !_isWord(tokens[a - 1]));
     final (lowest, highest) = _blockOf(
       chunks,
       starts:
@@ -272,7 +275,10 @@ Splice? _hunk({
       if (t >= lowest &&
           t <= highest &&
           context == fmt &&
-          stack.length < bestDepth) {
+          (stack.length < bestDepth ||
+              // One word with what follows is written next to it: not in the
+              // inline of the word before, where two of a kind touch.
+              (opens && stack.length == bestDepth))) {
         best = t;
         bestStack = [...stack];
         bestDepth = stack.length;
@@ -298,6 +304,8 @@ Splice? _hunk({
   }
   return Splice(from, to, out.toString());
 }
+
+bool _isWord(Tok token) => token.atom == null && !token.isSpace;
 
 /// Between which of [chunks] new words can go: they stay in the block of the
 /// words they follow, or, where they are the first of a block ([starts]), go
