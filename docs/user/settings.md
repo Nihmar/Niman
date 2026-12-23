@@ -58,8 +58,9 @@ does, and the control beside them, in a column that stays readable in a wide
 window. A switch flips in place, from a tap anywhere on its row; anything with
 more than two choices shows its current value at the end of the name's line,
 or under the text where both do not fit, and opens the choices: a drop-down
-under the value on a desktop, a dialog on a phone (#712). A size or a width is a slider: in the row itself on a desktop,
-the value at its end and kept when you let go; in a dialog on a phone.
+under the value on a desktop, a dialog on a phone (#712). A size or a width is
+a slider: in the row itself on a desktop, the value at its end and kept when
+you let go; in a dialog on a phone.
 A row that cannot be used at the moment stays in its place, greyed, and says
 why where its description was: *Turn on “Readable line length” first*.
 
