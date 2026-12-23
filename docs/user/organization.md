@@ -765,15 +765,19 @@ library.
   that order. On a phone it is one row, a thumb high: **Outline**, how far
   you have read, **full screen**, and **⋯**, which opens a sheet naming
   the book — *Read aloud* (Android), *Annotate* and the look (**Aa**),
-  then *Copy the link to this place*, *Convert…* and *Open in
+  then *Copy the link to this place* and *Convert…*, then what changes the
+  book — *Edit text*, [*Edit details…*](shelf.md#editing-a-books-details) and
+  [*Set cover…*](shelf.md#setting-a-books-cover) — and *Open in
   default app*. The book's name is in the bar above. On a tablet and a
   desktop the row has three parts: the book's title (as the book gives it,
   else its file's name) over how far you have read; the progress track,
   across all the room the buttons leave; and the buttons, at the right end
   in three groups — Outline, Aa and read aloud; annotate and the link;
-  full screen and **⋯**, which keeps converting and the default app. An entry
+  full screen and **⋯**, which keeps converting, what changes the book and the
+  default app. An entry
   that cannot run yet (the book still opening, a book outside a library)
-  is greyed, not left out, so nothing moves under a thumb.
+  is greyed, not left out, so nothing moves under a thumb. A book that cannot
+  be changed says why under each of the three.
 - **Finding words in a book** (#1498): *Find* (the magnifier on the row, *Find*
   in the **⋯** sheet on a phone, or `Ctrl+F`, `⌘+F` on a Mac) opens a bar over
   the book, the same as a PDF's. Type, and every hit in the whole book —

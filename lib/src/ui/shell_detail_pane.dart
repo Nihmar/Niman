@@ -20,6 +20,7 @@ import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/reader_contents/reader_column.dart';
+import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -48,6 +49,7 @@ final class ShellDetailPane extends StatelessWidget {
     this.linksFollowed = 0,
     this.onAnnotate,
     this.onConvertBook,
+    this.onRewriteBook,
     this.ocr,
     this.marks,
     this.zen = false,
@@ -203,6 +205,9 @@ final class ShellDetailPane extends StatelessWidget {
   /// Converts a book into notes (#1138), by its absolute path.
   final ValueChanged<String>? onConvertBook;
 
+  /// Edits a book's details or sets its cover (#1538), by its absolute path.
+  final void Function(String path, BookRewrite what)? onRewriteBook;
+
   /// Recognizes a PDF's or a picture's text (#594); null offers none.
   final OcrFileActions? ocr;
 
@@ -286,6 +291,7 @@ final class ShellDetailPane extends StatelessWidget {
             linkType: options.linkType,
             onAnnotate: onAnnotate,
             onConvertBook: onConvertBook,
+            onRewriteBook: onRewriteBook,
             ocr: ocr,
             marks: marks,
             fullScreen: epubFullScreen,

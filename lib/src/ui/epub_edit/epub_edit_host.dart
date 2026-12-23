@@ -30,6 +30,7 @@ import 'package:niman/src/ui/epub_edit/epub_save_notes_strip.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/selection_bar/selection_command.dart';
+import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -233,6 +234,24 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
       return (run: null, reason: AppStrings.epubEditElsewhere);
     }
     return (run: () => unawaited(begin()), reason: null);
+  }
+
+  /// Why the book cannot be written again with a change that is not of its
+  /// text; null when it can. What keeps the text from being edited keeps this
+  /// too, and so does a text that is edited, or not saved into the book yet:
+  /// its draft is of the file as it is.
+  String? get rewriteBar =>
+      command.reason ??
+      (_editing || (_session?.hasChanges ?? false)
+          ? AppStrings.epubRewriteUnsaved
+          : null);
+
+  /// The command that has [run] write the book again: pressable, or greyed
+  /// with why; null where there is no [run].
+  BookRewriteCommand? rewriteOf(ValueChanged<BookRewrite>? run) {
+    if (run == null) return null;
+    final reason = rewriteBar;
+    return (run: reason == null ? run : null, reason: reason);
   }
 
   /// The menu entry of a selection: Edit from here, where the book can be

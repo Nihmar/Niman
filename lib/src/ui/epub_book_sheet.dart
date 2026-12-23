@@ -32,10 +32,16 @@ enum EpubBookAction {
   convert(Icons.note_add_outlined, 1),
 
   /// Edits the book's text (#1535).
-  edit(Icons.edit_outlined, 1),
+  edit(Icons.edit_outlined, 2),
+
+  /// Edits what the book says of itself (#1538).
+  details(Icons.list_alt_outlined, 2),
+
+  /// Sets the book's cover (#1538).
+  cover(Icons.image_outlined, 2),
 
   /// Hands the book to the system's application.
-  openOutside(Icons.open_in_new, 1);
+  openOutside(Icons.open_in_new, 3);
 
   new(this.icon, this.group);
 
@@ -55,6 +61,8 @@ enum EpubBookAction {
     EpubBookAction.gather => AppStrings.gatherHighlightsAction,
     EpubBookAction.convert => AppStrings.convertCommand,
     EpubBookAction.edit => AppStrings.epubEditAction,
+    EpubBookAction.details => AppStrings.epubDetailsMenu,
+    EpubBookAction.cover => AppStrings.epubCoverMenu,
     EpubBookAction.openOutside => AppStrings.openInDefaultApp,
   };
 }

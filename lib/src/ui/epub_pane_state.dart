@@ -623,6 +623,7 @@ final class EpubPaneState extends State<EpubPane> {
                 : () => unawaited(_contents.press(this.context)),
             onConvert: document == null ? null : widget.onConvert,
             edit: _edit.command,
+            rewrite: _edit.rewriteOf(widget.onRewrite),
             onGather:
                 document == null ||
                     widget.positions == null ||

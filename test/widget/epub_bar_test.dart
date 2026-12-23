@@ -16,6 +16,7 @@ import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/row_group_divider.dart';
+import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -73,6 +74,7 @@ void main() {
     ValueChanged<Rect?>? onEditLook,
     bool withProgress = true,
     String? title,
+    BookRewriteCommand? rewrite,
   }) async {
     tester.view.physicalSize = Size(width, 800);
     tester.view.devicePixelRatio = 1;
@@ -91,6 +93,7 @@ void main() {
               onEditLook: full ? (anchor) => onEditLook?.call(anchor) : null,
               onContents: full ? () {} : null,
               onConvert: full ? () => onConvert?.call() : null,
+              rewrite: rewrite,
               here: full ? place : null,
               onAnnotate: full ? () => onAnnotate?.call() : null,
               onFullScreen: () {},
@@ -383,6 +386,36 @@ void main() {
       expect(entries(tester), ['gather', 'convert', ...opens]);
       expect(find.byKey(const Key('epub-book-sheet-header')), findsNothing);
       expect(find.byType(BottomSheet), findsNothing);
+    });
+
+    testWidgets('edits the details and sets the cover, in a library', (
+      tester,
+    ) async {
+      final asked = <BookRewrite>[];
+      await pump(tester, width: 1000, rewrite: (run: asked.add, reason: null));
+      for (final entry in ['details', 'cover']) {
+        await openSheet(tester);
+        expect(entries(tester), [
+          'gather',
+          'convert',
+          'details',
+          'cover',
+          ...opens,
+        ]);
+        await tester.tap(find.byKey(Key('epub-book-$entry')));
+        await tester.pumpAndSettle();
+      }
+      expect(asked, [BookRewrite.details, BookRewrite.cover]);
+    });
+
+    testWidgets('both are greyed with why the book takes no change', (
+      tester,
+    ) async {
+      await pump(tester, width: 1000, rewrite: (run: null, reason: 'Signed'));
+      await openSheet(tester);
+      expect(enabled(tester, 'details'), isFalse);
+      expect(enabled(tester, 'cover'), isFalse);
+      expect(find.text('Signed'), findsNWidgets(2));
     });
 
     testWidgets('a verb with nothing to act on is shown, greyed', (
