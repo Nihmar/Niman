@@ -721,6 +721,7 @@ final class EpubPaneState extends State<EpubPane> {
         embedResolver: (target) async => document.pictures[target],
         // A paragraph links, and annotates, only in a library.
         selectionActions: _selectionActions(),
+        selectAllRange: document.chapterLinesAt,
         marks: [
           ..._blockMarks.of(document, _marks?.marks ?? const []),
           ...?_aloud?.marks,

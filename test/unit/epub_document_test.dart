@@ -96,6 +96,13 @@ void main() {
       expect(document.lineOfLocation(deep), 12);
     });
 
+    test('a line is in the lines of its chapter, the last to the end', () {
+      expect(document.chapterLinesAt(0), (start: 0, end: 8));
+      expect(document.chapterLinesAt(7), (start: 0, end: 8));
+      expect(document.chapterLinesAt(8), (start: 8, end: document.lineCount));
+      expect(document.chapterLinesAt(12), (start: 8, end: document.lineCount));
+    });
+
     test('it knows its line count, the breaks of its text (#1306)', () {
       expect(document.lineCount, '\n'.allMatches(document.markdown).length);
     });

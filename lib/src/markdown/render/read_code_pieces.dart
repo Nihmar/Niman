@@ -23,8 +23,9 @@ final class ReadCodePieces {
   static const int pieceLines = 200;
 
   /// Which entries of the block list are pieces of a longer code block, and
-  /// where in it.
-  final Map<int, CodePiece> _pieces = <int, CodePiece>{};
+  /// where in it; other blocks have another map.
+  Map<int, CodePiece> get all => _pieces;
+  Map<int, CodePiece> _pieces = const {};
 
   /// Whether any entry is a piece.
   bool get isNotEmpty => _pieces.isNotEmpty;
@@ -34,13 +35,14 @@ final class ReadCodePieces {
   CodePiece? operator [](int index) => _pieces[index];
 
   /// Forgets every piece.
-  void clear() => _pieces.clear();
+  void clear() => _pieces = const {};
 
   /// [blocks] with every code block longer than twice [pieceLines] cut into
   /// pieces of that many lines, each an entry of its own.
   List<Block> pieced(List<Block> blocks) {
-    _pieces.clear();
+    clear();
     if (!blocks.any(isLongCode)) return blocks;
+    final pieces = _pieces = {};
     final out = <Block>[];
     for (final block in blocks) {
       if (!isLongCode(block)) {
@@ -51,7 +53,7 @@ final class ReadCodePieces {
         final end = at + pieceLines < block.endLine
             ? at + pieceLines
             : block.endLine;
-        _pieces[out.length] = (
+        pieces[out.length] = (
           first: at == block.startLine,
           last: end == block.endLine,
           start: block.startLine,

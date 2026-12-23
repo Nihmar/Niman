@@ -48,7 +48,7 @@ final class ReadTextTap extends StatelessWidget {
               ReadTextTapRecognizer.new,
               (recognizer) => recognizer
                 ..onTap = onTap
-                ..declines = () => selection.selection != null,
+                ..declines = () => selection.hasSelection,
             ),
       },
       child: child,

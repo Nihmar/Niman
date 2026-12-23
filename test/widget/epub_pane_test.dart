@@ -1027,6 +1027,59 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    testWidgets('Select all takes the chapter, to its end: the bar, Copy and '
+        'Annotate have the same words', (tester) async {
+      final chapter = [
+        'Chapter two',
+        for (var i = 0; i < 80; i++) 'A long paragraph of the book.',
+        'The end.',
+      ].join('\n');
+      final annotated = <Annotation>[];
+      final copied = <String?>[];
+      final messenger = tester.binding.defaultBinaryMessenger
+        ..setMockMethodCallHandler(SystemChannels.platform, (call) async {
+          if (call.method == 'Clipboard.setData') {
+            copied.add((call.arguments as Map)['text'] as String?);
+          }
+          return null;
+        });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+      await pump(
+        tester,
+        path,
+        positions: ReadingPositions(dir.path),
+        onAnnotate: annotated.add,
+      );
+      Future<void> selectAll() async {
+        await tester.longPressAt(
+          tester.getTopLeft(find.text('Chapter two')) + const Offset(4, 8),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('selection-bar-more')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('selection-more-selectAll')));
+        await tester.pumpAndSettle();
+      }
+
+      final bar = find.byKey(const Key('selection-bar'));
+      await selectAll();
+      await tester.tap(
+        find.descendant(of: bar, matching: find.byIcon(Icons.copy_outlined)),
+      );
+      await tester.pumpAndSettle();
+      expect(copied, [chapter]);
+
+      await selectAll();
+      await tester.tap(find.text(AppStrings.annotateAction));
+      await tester.pumpAndSettle();
+      expect(annotated.single.quote, chapter);
+      final place = annotated.single.place as EpubLocation;
+      expect(place.chapter, endsWith('two.xhtml'));
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets(
       "the end of More is the system's: sharing on both, looking up "
       'and the web on iOS',

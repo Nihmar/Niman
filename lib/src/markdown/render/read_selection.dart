@@ -4,8 +4,8 @@
 /// selection is, in the note's own terms: the block it starts in and its
 /// characters there.
 ///
-/// Every block is wrapped in a [SelectionListener] ([SelectableBlock]) that
-/// reports the part of it selected to a [ReadSelectionScope]; the scope
+/// Every block is a `SelectableBlock`, known to a [ReadSelectionScope] by its
+/// first line; the scope keeps the selection's two edges by those lines, and
 /// answers with a [ReadSelection]: the first block's first line, the
 /// selection's start in that block's text, its end when it ends in the same
 /// block, and the text selected. The characters are those of the block as
@@ -13,32 +13,25 @@
 /// (`RangeHighlight`).
 library;
 
-import 'dart:math' as math;
+import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:niman/src/editor/selection_buttons_menu.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/markdown/render/read_selected_area.dart';
+import 'package:niman/src/markdown/render/read_selection_parts.dart';
+import 'package:niman/src/markdown/render/read_selection_scope.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/selection_bar/read_selection_bar.dart';
 import 'package:niman/src/ui/selection_bar/selection_command.dart';
 
-/// Where a selection of the read view is: `line`, the first line of the
-/// block it starts in; `start`, its first character in that block's text;
-/// `end`, one past its last there, or null when it runs on into later
-/// blocks; the `text` selected; and `anchor`, where it is on screen (in the
-/// window's coordinates), for a panel that opens beside it: the selection's
-/// own box when its menu knows it, else where the pointer last was, null
-/// when neither is known.
-typedef ReadSelection = ({
-  int line,
-  int start,
-  int? end,
-  String text,
-  Rect? anchor,
-});
+export 'package:niman/src/markdown/render/read_selection_parts.dart'
+    show ReadSelection;
+export 'package:niman/src/markdown/render/read_selection_scope.dart'
+    show ReadSelectionRange, ReadSelectionScope;
+export 'package:niman/src/markdown/render/selected_block.dart'
+    show SelectableBlock;
 
 /// An action the selection's menu offers beside Copy and Select all.
 base class ReadSelectionAction {
@@ -85,115 +78,6 @@ final class ReadHighlightAction extends ReadSelectionAction {
   final Future<HighlightColour> Function() last;
 }
 
-/// The parts of the blocks selected, as their listeners report them.
-final class ReadSelectionScope {
-  final Map<int, ({int start, int end})> _blocks = {};
-
-  /// The text selected, as the selection area last said.
-  String _text = '';
-
-  /// The selection's box, as its menu last placed itself by it; dropped
-  /// when the selection changes.
-  Rect? _anchor;
-
-  /// Where the pointer last was over the area, in the window's coordinates:
-  /// the stand-in for the selection's box when no menu gave it.
-  Offset? _pointer;
-
-  /// The text selected, empty when none is.
-  String get text => _text;
-
-  /// The selection, or null when nothing is selected.
-  ReadSelection? get selection {
-    if (_blocks.isEmpty || _text.trim().isEmpty) return null;
-    final lines = _blocks.keys.toList()..sort();
-    final first = _blocks[lines.first]!;
-    return (
-      line: lines.first,
-      start: first.start,
-      end: lines.length == 1 ? first.end : null,
-      text: _text,
-      anchor: _anchor ?? _pointerBox,
-    );
-  }
-
-  Rect? get _pointerBox => switch (_pointer) {
-    final at? => Rect.fromCenter(center: at, width: 0, height: 20),
-    null => null,
-  };
-
-  void _set(int line, int start, int end) =>
-      _blocks[line] = (start: start, end: end);
-
-  void _clear(int line) => _blocks.remove(line);
-}
-
-/// A block of the read view whose selected part is reported to [scope].
-final class SelectableBlock extends StatefulWidget {
-  /// Reports the selection of the block starting at [line].
-  const new({
-    required this.scope,
-    required this.line,
-    required this.child,
-    super.key,
-  });
-
-  /// Where the part selected is reported.
-  final ReadSelectionScope scope;
-
-  /// The block's first line.
-  final int line;
-
-  /// The block.
-  final Widget child;
-
-  @override
-  State<SelectableBlock> createState() => _SelectableBlockState();
-}
-
-final class _SelectableBlockState extends State<SelectableBlock> {
-  final SelectionListenerNotifier _notifier = SelectionListenerNotifier();
-
-  @override
-  void initState() {
-    super.initState();
-    _notifier.addListener(_changed);
-  }
-
-  void _changed() {
-    final details = _notifier.selection;
-    final range = details.range;
-    if (details.status == SelectionStatus.uncollapsed && range != null) {
-      widget.scope._set(
-        widget.line,
-        math.min(range.startOffset, range.endOffset),
-        math.max(range.startOffset, range.endOffset),
-      );
-    } else {
-      widget.scope._clear(widget.line);
-    }
-  }
-
-  @override
-  void didUpdateWidget(SelectableBlock oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.line != widget.line) widget.scope._clear(oldWidget.line);
-  }
-
-  @override
-  void dispose() {
-    widget.scope._clear(widget.line);
-    _notifier
-      ..removeListener(_changed)
-      ..dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) =>
-      SelectionListener(selectionNotifier: _notifier, child: widget.child);
-}
-
 /// The box the menu's [anchors] describe: from the selection's top to its
 /// bottom, or one line high at the point a right click gave.
 Rect _boxOf(TextSelectionToolbarAnchors anchors) {
@@ -232,16 +116,23 @@ final class ReadSelectionArea extends StatelessWidget {
   Map<ShortcutActivator, VoidCallback> get _bindings => {
     for (final action in actions)
       ?action.shortcut: () {
-        if (scope.selection case final selection?) action.onPressed(selection);
+        if (scope.parts case final parts?) _run(action, parts);
       },
   };
+
+  /// Runs [action] on [parts], once their text is read.
+  void _run(ReadSelectionAction action, ReadSelectionParts parts) => unawaited(
+    parts.gather().then((_) {
+      if (parts.selection case final selection?) action.onPressed(selection);
+    }),
+  );
 
   @override
   Widget build(BuildContext context) => _keyed(
     Listener(
       behavior: HitTestBehavior.translucent,
-      onPointerHover: (event) => scope._pointer = event.position,
-      onPointerUp: (event) => scope._pointer = event.position,
+      onPointerHover: (event) => scope.pointer = event.position,
+      onPointerUp: (event) => scope.pointer = event.position,
       child: _area(),
     ),
   );
@@ -250,12 +141,17 @@ final class ReadSelectionArea extends StatelessWidget {
       ? child
       : CallbackShortcuts(bindings: _bindings, child: child);
 
-  Widget _area() => SelectionArea(
-    onSelectionChanged: (content) {
-      scope
-        .._text = content?.plainText ?? ''
-        .._anchor = null;
+  /// The copy key is the menu's Copy.
+  Widget _area() => Actions(
+    actions: {
+      CopySelectionTextIntent: CallbackAction<CopySelectionTextIntent>(
+        onInvoke: (_) => unawaited(scope.copy()),
+      ),
     },
+    child: _selectionArea(),
+  );
+
+  Widget _selectionArea() => SelectionArea(
     // The actions are offered whatever the scope says as the menu is built:
     // the blocks report the selection after it. They read it when pressed.
     // A thumb has the bar, which places them by what they do; in a pointer's
@@ -263,7 +159,7 @@ final class ReadSelectionArea extends StatelessWidget {
     contextMenuBuilder: (context, region) {
       // Asked once: a right click's point is given only to the first ask.
       final anchors = region.contextMenuAnchors;
-      scope._anchor = _boxOf(anchors);
+      scope.menuBox = _boxOf(anchors);
       if (!pointerDense(Theme.of(context))) {
         return readSelectionBar(
           context,
@@ -278,17 +174,17 @@ final class ReadSelectionArea extends StatelessWidget {
           ContextMenuButtonItem(
             label: action.label,
             onPressed: () {
-              final selection = scope.selection;
+              final parts = scope.parts;
               region
                 ..hideToolbar()
                 ..clearSelection();
-              if (selection != null) action.onPressed(selection);
+              if (parts != null) _run(action, parts);
             },
           ),
       ];
       final buttons = [
         ...items.take(1),
-        ...region.contextMenuButtonItems,
+        ...readRegionButtons(region, scope),
         ...items.skip(1),
       ];
       // A pointer's menu is the app's compact one; Flutter's desktop
@@ -307,6 +203,6 @@ final class ReadSelectionArea extends StatelessWidget {
         },
       );
     },
-    child: ReadSelectedArea(child: child),
+    child: ReadSelectedArea(scope: scope, child: child),
   );
 }
