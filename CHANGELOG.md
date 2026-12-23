@@ -6,6 +6,53 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.5.5] - 2026-12-23
+
+A book put right, from cover to contents.
+
+**An EPUB can now be corrected all at once.** *Replace in the book* lists
+every place a word is found, chapter by chapter, and changes the ones you
+choose; **Edit the contents** renames, moves, adds and removes the entries of
+the contents list. Both are written into the book itself, and the book as it
+was goes to the trash.
+
+**Files are selected as in the system's file manager**, in the list and in the
+grid. One habit changes: `Ctrl/⌘`+click on a note now selects it. To open it
+in a new tab, use a middle click, a double click or `Ctrl`+`Enter`.
+
+A **diagram** is edited on its drawing, with undo.
+
+After the update the EPUBs you had opened are prepared again, so each one may
+take a moment longer to open, once.
+
+### Added
+- **EPUB** (#1628):
+  - **Replace in the book**, from the reader's find or the chapter editor: every hit with the words around it, each of which can be left out, with *Match case* and *Whole word*; the changes are reviewed and saved together. Tables and code are not searched;
+  - **Edit the contents**, the pencil in the contents panel: rename, remove, move, nest, add an entry at the place you are reading, or take entries from the headings in the text;
+  - **Edit details…** and **Set cover…** in the reader's menu too, and a cover from a picture of the library.
+- **Diagram builder** (#1622):
+  - undo and redo;
+  - on the drawing: select steps, arrows, participants and messages, change their text in place, connect two steps by dragging the **+**, and a bar beside what is selected;
+  - on a phone, a *Drawing / List* switch.
+- **Notes list and grid** (#1627): `Shift`+click selects everything in between, `Ctrl/⌘`+click one more or one less, `Ctrl/⌘`+`Shift`+click adds a range, `Shift` with the arrows extends it, `Ctrl/⌘`+`A` takes everything and `Esc` lets it go. With a mouse or a keyboard, on a phone and a tablet too.
+- **Books**:
+  - **Delete** on a book's own page, with Undo (#1629);
+  - *Sort by* → **Unread first** (#1626).
+
+### Changed
+- `Ctrl/⌘`+click on a note in the list or in the grid selects it instead of opening a new tab (#1627).
+- **Convert…** from a selection writes the files into the folder you pick, no longer into a *Selection* folder inside it; nothing already there is overwritten (#1625).
+- **Select all** in a book takes the chapter you are reading (#1633).
+
+### Fixed
+- **Readers**:
+  - a right click on a selected passage keeps it selected, with **Copy** in the menu (#1630);
+  - copied text keeps its lines, instead of running the paragraphs together (#1630);
+  - a long passage is copied whole, not only the part around the page (#1633).
+- **Books**: the mouse's back button, `Alt`+`←` and the back arrows go from a book's page up to the library's books, instead of to the last file opened (#1631).
+- **Deleting a file** just after writing in its companion note asks about that note, which could be left behind (#1629).
+- **Editing a chapter** (#1628, #1632): changes to footnotes are no longer refused or misplaced, and words in bold or italic made of several pieces are read as they are.
+
 ## [0.5.4] - 2026-12-23
 
 Settings, in order.
