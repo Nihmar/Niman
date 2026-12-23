@@ -446,6 +446,23 @@ final class AppStrings {
   static String get epubEditReadTooltip => _s.epubEditReadTooltip;
   static String get epubEditSaveTooltip => _s.epubEditSaveTooltip;
   static String get epubEditCancelTooltip => _s.epubEditCancelTooltip;
+  static String get epubReplaceTitle => _s.epubReplaceTitle;
+  static String epubReplaceFound(int hits, int chapters) =>
+      _s.epubReplaceFound(hits, chapters);
+  static String epubReplaceChosen(int count) => _s.epubReplaceChosen(count);
+  static String get epubReplaceChooseAll => _s.epubReplaceChooseAll;
+  static String get epubReplaceScope => _s.epubReplaceScope;
+  static String epubReplaceButton(int count) => _s.epubReplaceButton(count);
+  static String epubReplaceRow(String before, String after) =>
+      _s.epubReplaceRow(before, after);
+  static String epubReplaceDone(int count) => _s.epubReplaceDone(count);
+  static String epubReplaceLeft(int count) => _s.epubReplaceLeft(count);
+  static String get epubReplaceWhyLocked => _s.epubReplaceWhyLocked;
+  static String get epubReplaceWhyChanged => _s.epubReplaceWhyChanged;
+  static String get epubReplaceWhyEmpties => _s.epubReplaceWhyEmpties;
+  static String get epubReplaceWhyLink => _s.epubReplaceWhyLink;
+  static String get epubReplaceWhyUnwritable => _s.epubReplaceWhyUnwritable;
+  static String get epubReplaceWhyUnopened => _s.epubReplaceWhyUnopened;
   static String get epubLockBytes => _s.epubLockBytes;
   static String get epubLockNotXml => _s.epubLockNotXml;
   static String get epubLockNoBody => _s.epubLockNoBody;

@@ -743,6 +743,57 @@ final class DutchStrings extends Strings {
       'De editor verlaten. Als er wijzigingen zijn, kies je wat ermee gebeurt.';
 
   @override
+  String get epubReplaceTitle => 'Vervangen in het boek';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 resultaat' : '$hits resultaten'} in '
+      '${chapters == 1 ? '1 hoofdstuk' : '$chapters hoofdstukken'}';
+
+  @override
+  String epubReplaceChosen(int count) => '$count gekozen';
+
+  @override
+  String get epubReplaceChooseAll => 'Alle resultaten kiezen';
+
+  @override
+  String get epubReplaceScope =>
+      'Er wordt gezocht in koppen, alinea’s, lijstitems en citaten; niet '
+      'in tabellen, code en voetnoten.';
+
+  @override
+  String epubReplaceButton(int count) => 'De $count gekozen vervangen';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” wordt “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Vervangen: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Niet vervangen: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'in tekst die niet kan worden bewerkt';
+
+  @override
+  String get epubReplaceWhyChanged => 'de tekst is intussen gewijzigd';
+
+  @override
+  String get epubReplaceWhyEmpties => 'er zou niets van de alinea overblijven';
+
+  @override
+  String get epubReplaceWhyLink => 'een link zou zonder tekst achterblijven';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'de woorden kunnen daar niet worden geschreven';
+
+  @override
+  String get epubReplaceWhyUnopened => 'het hoofdstuk kon niet worden geopend';
+
+  @override
   String get epubLockBytes =>
       'de tekst kan niet byte voor byte worden teruggeschreven';
 

@@ -363,6 +363,21 @@ abstract base class Strings {
   String get epubEditSaveTooltip;
   String get epubEditCancelTooltip;
 
+  String get epubReplaceTitle;
+  String epubReplaceFound(int hits, int chapters);
+  String epubReplaceChosen(int count);
+  String get epubReplaceChooseAll;
+  String get epubReplaceScope;
+  String epubReplaceButton(int count);
+  String epubReplaceRow(String before, String after);
+  String epubReplaceDone(int count);
+  String epubReplaceLeft(int count);
+  String get epubReplaceWhyLocked;
+  String get epubReplaceWhyChanged;
+  String get epubReplaceWhyEmpties;
+  String get epubReplaceWhyLink;
+  String get epubReplaceWhyUnwritable;
+  String get epubReplaceWhyUnopened;
   String get epubLockBytes;
   String get epubLockNotXml;
   String get epubLockNoBody;

@@ -726,6 +726,58 @@ final class NorwegianStrings extends Strings {
       'dem.';
 
   @override
+  String get epubReplaceTitle => 'Erstatt i boken';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 treff' : '$hits treff'} i '
+      '${chapters == 1 ? '1 kapittel' : '$chapters kapitler'}';
+
+  @override
+  String epubReplaceChosen(int count) => '$count valgt';
+
+  @override
+  String get epubReplaceChooseAll => 'Velg alle treff';
+
+  @override
+  String get epubReplaceScope =>
+      'Det søkes i overskrifter, avsnitt, listepunkter og sitater; ikke i '
+      'tabeller, kode og fotnoter.';
+
+  @override
+  String epubReplaceButton(int count) =>
+      count == 1 ? 'Erstatt det valgte' : 'Erstatt de $count valgte';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '«$before» blir til «$after»';
+
+  @override
+  String epubReplaceDone(int count) => 'Erstattet: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Ikke erstattet: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'i tekst som ikke kan redigeres';
+
+  @override
+  String get epubReplaceWhyChanged => 'teksten er endret i mellomtiden';
+
+  @override
+  String get epubReplaceWhyEmpties =>
+      'det ville ikke være noe igjen av avsnittet';
+
+  @override
+  String get epubReplaceWhyLink => 'en lenke ville stå uten tekst';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'ordene kan ikke skrives der';
+
+  @override
+  String get epubReplaceWhyUnopened => 'kapittelet kunne ikke åpnes';
+
+  @override
   String get epubLockBytes => 'teksten kan ikke skrives tilbake byte for byte';
 
   @override

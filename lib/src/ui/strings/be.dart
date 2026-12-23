@@ -737,6 +737,55 @@ final class BelarusianStrings extends Strings {
       'рабіць.';
 
   @override
+  String get epubReplaceTitle => 'Замяніць у кнізе';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Вынікі: $hits · раздзелы: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'выбрана: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Выбраць усе вынікі';
+
+  @override
+  String get epubReplaceScope =>
+      'Пошук вядзецца ў загалоўках, абзацах, пунктах спісаў і цытатах, але '
+      'не ў табліцах, кодзе і зносках.';
+
+  @override
+  String epubReplaceButton(int count) => 'Замяніць выбраныя ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '«$before» стане «$after»';
+
+  @override
+  String epubReplaceDone(int count) => 'Заменена: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Не заменена: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'у тэксце, які нельга рэдагаваць';
+
+  @override
+  String get epubReplaceWhyChanged => 'тэкст тым часам змяніўся';
+
+  @override
+  String get epubReplaceWhyEmpties => 'ад абзаца нічога не засталося б';
+
+  @override
+  String get epubReplaceWhyLink => 'спасылка засталася б без тэксту';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'словы нельга туды запісаць';
+
+  @override
+  String get epubReplaceWhyUnopened => 'не ўдалося адкрыць раздзел';
+
+  @override
   String get epubLockBytes => 'яго тэкст нельга запісаць назад байт у байт';
 
   @override

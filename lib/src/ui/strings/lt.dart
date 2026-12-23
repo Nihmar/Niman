@@ -729,6 +729,55 @@ final class LithuanianStrings extends Strings {
       'jais bus.';
 
   @override
+  String get epubReplaceTitle => 'Pakeisti knygoje';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Rezultatai: $hits · skyriai: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'pasirinkta: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Pasirinkti visus rezultatus';
+
+  @override
+  String get epubReplaceScope =>
+      'Ieškoma antraštėse, pastraipose, sąrašų elementuose ir citatose; '
+      'lentelėse, kode ir išnašose neieškoma.';
+
+  @override
+  String epubReplaceButton(int count) => 'Pakeisti pasirinktus ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ virsta „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Pakeista: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nepakeista: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'tekste, kurio negalima redaguoti';
+
+  @override
+  String get epubReplaceWhyChanged => 'tekstas tuo metu pasikeitė';
+
+  @override
+  String get epubReplaceWhyEmpties => 'iš pastraipos nieko neliktų';
+
+  @override
+  String get epubReplaceWhyLink => 'nuoroda liktų be teksto';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'žodžių ten įrašyti negalima';
+
+  @override
+  String get epubReplaceWhyUnopened => 'skyriaus nepavyko atidaryti';
+
+  @override
   String get epubLockBytes =>
       'jos teksto negalima įrašyti atgal baitas į baitą';
 

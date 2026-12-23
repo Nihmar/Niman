@@ -733,6 +733,55 @@ final class IcelandicStrings extends Strings {
       'þær.';
 
   @override
+  String get epubReplaceTitle => 'Skipta út í bókinni';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Niðurstöður: $hits · kaflar: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'valdar: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Velja allar niðurstöður';
+
+  @override
+  String get epubReplaceScope =>
+      'Leitað er í fyrirsögnum, málsgreinum, listaliðum og tilvitnunum; '
+      'ekki í töflum, kóða og neðanmálsgreinum.';
+
+  @override
+  String epubReplaceButton(int count) => 'Skipta út völdum ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ verður „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Skipt út: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Ekki skipt út: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'í texta sem ekki er hægt að breyta';
+
+  @override
+  String get epubReplaceWhyChanged => 'textinn breyttist á meðan';
+
+  @override
+  String get epubReplaceWhyEmpties => 'ekkert yrði eftir af málsgreininni';
+
+  @override
+  String get epubReplaceWhyLink => 'tengill stæði eftir án texta';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'ekki er hægt að skrifa orðin þar';
+
+  @override
+  String get epubReplaceWhyUnopened => 'ekki tókst að opna kaflann';
+
+  @override
   String get epubLockBytes =>
       'ekki er hægt að skrifa texta þess aftur bæti fyrir bæti';
 

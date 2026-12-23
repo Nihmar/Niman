@@ -729,6 +729,56 @@ final class AlbanianStrings extends Strings {
       'Dil nga redaktori. Nëse ka ndryshime, ju zgjidhni çfarë bëhet me to.';
 
   @override
+  String get epubReplaceTitle => 'Zëvendëso në libër';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 rezultat' : '$hits rezultate'} në '
+      '${chapters == 1 ? '1 kapitull' : '$chapters kapituj'}';
+
+  @override
+  String epubReplaceChosen(int count) => 'të zgjedhura: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Zgjidh të gjitha rezultatet';
+
+  @override
+  String get epubReplaceScope =>
+      'Kërkohet në tituj, paragrafë, elemente listash dhe citime; jo në '
+      'tabela, kod dhe shënime në fund të faqes.';
+
+  @override
+  String epubReplaceButton(int count) => 'Zëvendëso të zgjedhurat ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” bëhet “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Të zëvendësuara: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Të pazëvendësuara: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'në tekst që nuk mund të ndryshohet';
+
+  @override
+  String get epubReplaceWhyChanged => 'teksti ndryshoi ndërkohë';
+
+  @override
+  String get epubReplaceWhyEmpties => 'nuk do të mbetej asgjë nga paragrafi';
+
+  @override
+  String get epubReplaceWhyLink => 'një lidhje do të mbetej pa tekst';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'fjalët nuk mund të shkruhen aty';
+
+  @override
+  String get epubReplaceWhyUnopened => 'kapitulli nuk u hap dot';
+
+  @override
   String get epubLockBytes =>
       'teksti i tij nuk mund të shkruhet përsëri bajt pas bajti';
 

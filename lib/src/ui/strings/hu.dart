@@ -726,6 +726,55 @@ final class HungarianStrings extends Strings {
       'velük.';
 
   @override
+  String get epubReplaceTitle => 'Csere a könyvben';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '$hits találat $chapters fejezetben';
+
+  @override
+  String epubReplaceChosen(int count) => '$count kiválasztva';
+
+  @override
+  String get epubReplaceChooseAll => 'Minden találat kiválasztása';
+
+  @override
+  String get epubReplaceScope =>
+      'A keresés a címekre, bekezdésekre, listaelemekre és idézetekre '
+      'terjed ki; a táblázatokra, a kódra és a lábjegyzetekre nem.';
+
+  @override
+  String epubReplaceButton(int count) => 'A kiválasztott $count cseréje';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before” helyett „$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Kicserélve: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nincs kicserélve: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'nem szerkeszthető szövegben';
+
+  @override
+  String get epubReplaceWhyChanged => 'a szöveg közben megváltozott';
+
+  @override
+  String get epubReplaceWhyEmpties => 'semmi sem maradna a bekezdésből';
+
+  @override
+  String get epubReplaceWhyLink => 'egy hivatkozás szöveg nélkül maradna';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'a szavak oda nem írhatók be';
+
+  @override
+  String get epubReplaceWhyUnopened => 'a fejezetet nem sikerült megnyitni';
+
+  @override
   String get epubLockBytes => 'a szövege nem írható vissza bájtról bájtra';
 
   @override

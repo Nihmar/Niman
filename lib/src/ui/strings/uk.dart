@@ -739,6 +739,55 @@ final class UkrainianStrings extends Strings {
       'Вийти з редактора. Якщо є зміни, ви самі вирішуєте, що з ними буде.';
 
   @override
+  String get epubReplaceTitle => 'Замінити в книзі';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Результати: $hits · розділи: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'вибрано: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Вибрати всі результати';
+
+  @override
+  String get epubReplaceScope =>
+      'Пошук ведеться в заголовках, абзацах, пунктах списків і цитатах, '
+      'але не в таблицях, коді та виносках.';
+
+  @override
+  String epubReplaceButton(int count) => 'Замінити вибрані ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '«$before» стане «$after»';
+
+  @override
+  String epubReplaceDone(int count) => 'Замінено: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Не замінено: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'у тексті, який не можна редагувати';
+
+  @override
+  String get epubReplaceWhyChanged => 'текст тим часом змінився';
+
+  @override
+  String get epubReplaceWhyEmpties => 'від абзацу нічого не залишилося б';
+
+  @override
+  String get epubReplaceWhyLink => 'посилання залишилося б без тексту';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'слова не можна туди записати';
+
+  @override
+  String get epubReplaceWhyUnopened => 'розділ не вдалося відкрити';
+
+  @override
   String get epubLockBytes => 'його текст не можна записати назад байт у байт';
 
   @override

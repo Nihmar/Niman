@@ -645,6 +645,51 @@ final class ChineseStrings extends Strings {
   String get epubEditCancelTooltip => '离开编辑器。如果有更改，由你选择如何处理。';
 
   @override
+  String get epubReplaceTitle => '在书中替换';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) => '$chapters 章中有 $hits 处匹配';
+
+  @override
+  String epubReplaceChosen(int count) => '已选 $count 处';
+
+  @override
+  String get epubReplaceChooseAll => '选择全部匹配';
+
+  @override
+  String get epubReplaceScope => '搜索标题、段落、列表项和引用；不搜索表格、代码和脚注。';
+
+  @override
+  String epubReplaceButton(int count) => '替换所选的 $count 处';
+
+  @override
+  String epubReplaceRow(String before, String after) => '“$before”改为“$after”';
+
+  @override
+  String epubReplaceDone(int count) => '已替换：$count。';
+
+  @override
+  String epubReplaceLeft(int count) => '未替换：$count';
+
+  @override
+  String get epubReplaceWhyLocked => '位于无法编辑的文本中';
+
+  @override
+  String get epubReplaceWhyChanged => '文本在此期间已更改';
+
+  @override
+  String get epubReplaceWhyEmpties => '段落将不剩任何内容';
+
+  @override
+  String get epubReplaceWhyLink => '链接将失去文字';
+
+  @override
+  String get epubReplaceWhyUnwritable => '这些字词无法写入该处';
+
+  @override
+  String get epubReplaceWhyUnopened => '无法打开该章';
+
+  @override
   String get epubLockBytes => '其文本无法逐字节写回';
 
   @override

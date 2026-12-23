@@ -735,6 +735,56 @@ final class MacedonianStrings extends Strings {
       'нив.';
 
   @override
+  String get epubReplaceTitle => 'Замени во книгата';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Резултати: $hits · поглавја: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'избрани: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Избери ги сите резултати';
+
+  @override
+  String get epubReplaceScope =>
+      'Се пребаруваат наслови, пасуси, ставки од листи и цитати; табели, '
+      'код и фусноти не.';
+
+  @override
+  String epubReplaceButton(int count) => 'Замени ги избраните ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ станува „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Заменети: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Незаменети: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'во текст што не може да се уредува';
+
+  @override
+  String get epubReplaceWhyChanged => 'текстот во меѓувреме се промени';
+
+  @override
+  String get epubReplaceWhyEmpties => 'од пасусот не би останало ништо';
+
+  @override
+  String get epubReplaceWhyLink => 'врска би останала без текст';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'зборовите не можат да се запишат таму';
+
+  @override
+  String get epubReplaceWhyUnopened => 'поглавјето не можеше да се отвори';
+
+  @override
   String get epubLockBytes =>
       'неговиот текст не може да се запише назад бајт по бајт';
 

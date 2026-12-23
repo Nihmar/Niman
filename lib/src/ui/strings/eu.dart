@@ -731,6 +731,55 @@ final class BasqueStrings extends Strings {
       'haiekin.';
 
   @override
+  String get epubReplaceTitle => 'Ordezkatu liburuan';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Emaitzak: $hits · kapituluak: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'hautatuak: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Hautatu emaitza guztiak';
+
+  @override
+  String get epubReplaceScope =>
+      'Izenburuetan, paragrafoetan, zerrendako elementuetan eta aipuetan '
+      'bilatzen da; ez tauletan, kodean eta oin-oharretan.';
+
+  @override
+  String epubReplaceButton(int count) => 'Ordezkatu hautatuak ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) => '“$before” → “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Ordezkatuak: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Ordezkatu gabeak: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'editatu ezin den testuan';
+
+  @override
+  String get epubReplaceWhyChanged => 'testua aldatu egin da bitartean';
+
+  @override
+  String get epubReplaceWhyEmpties => 'paragrafotik ez litzateke ezer geratuko';
+
+  @override
+  String get epubReplaceWhyLink =>
+      'esteka bat testurik gabe geratuko litzateke';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'hitzak ezin dira hor idatzi';
+
+  @override
+  String get epubReplaceWhyUnopened => 'ezin izan da kapitulua ireki';
+
+  @override
   String get epubLockBytes => 'bere testua ezin da bytez byte berridatzi';
 
   @override

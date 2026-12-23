@@ -747,6 +747,55 @@ final class PolishStrings extends Strings {
       'Zamknij edytor. Jeśli są zmiany, wybierasz, co się z nimi stanie.';
 
   @override
+  String get epubReplaceTitle => 'Zamień w książce';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Wyniki: $hits · rozdziały: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'wybrane: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Wybierz wszystkie wyniki';
+
+  @override
+  String get epubReplaceScope =>
+      'Przeszukiwane są nagłówki, akapity, elementy list i cytaty; tabele, '
+      'kod i przypisy nie.';
+
+  @override
+  String epubReplaceButton(int count) => 'Zamień wybrane ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before” zmieni się w „$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Zamieniono: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nie zamieniono: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'w tekście, którego nie można edytować';
+
+  @override
+  String get epubReplaceWhyChanged => 'tekst zmienił się w międzyczasie';
+
+  @override
+  String get epubReplaceWhyEmpties => 'z akapitu nic by nie zostało';
+
+  @override
+  String get epubReplaceWhyLink => 'link zostałby bez tekstu';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'tych słów nie można tam zapisać';
+
+  @override
+  String get epubReplaceWhyUnopened => 'nie udało się otworzyć rozdziału';
+
+  @override
   String get epubLockBytes =>
       'jego tekstu nie można zapisać z powrotem bajt po bajcie';
 

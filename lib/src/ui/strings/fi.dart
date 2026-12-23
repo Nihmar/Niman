@@ -728,6 +728,55 @@ final class FinnishStrings extends Strings {
       'tehdään.';
 
   @override
+  String get epubReplaceTitle => 'Korvaa kirjassa';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Osumia: $hits · lukuja: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'valittu: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Valitse kaikki osumat';
+
+  @override
+  String get epubReplaceScope =>
+      'Haku kattaa otsikot, kappaleet, luettelokohdat ja lainaukset, ei '
+      'taulukoita, koodia eikä alaviitteitä.';
+
+  @override
+  String epubReplaceButton(int count) => 'Korvaa valitut ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '”$before” muuttuu muotoon ”$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Korvattu: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Ei korvattu: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'tekstissä, jota ei voi muokata';
+
+  @override
+  String get epubReplaceWhyChanged => 'teksti muuttui sillä välin';
+
+  @override
+  String get epubReplaceWhyEmpties => 'kappaleesta ei jäisi mitään';
+
+  @override
+  String get epubReplaceWhyLink => 'linkki jäisi ilman tekstiä';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'sanoja ei voi kirjoittaa siihen';
+
+  @override
+  String get epubReplaceWhyUnopened => 'lukua ei voitu avata';
+
+  @override
   String get epubLockBytes =>
       'sen tekstiä ei voi kirjoittaa takaisin tavu tavulta';
 

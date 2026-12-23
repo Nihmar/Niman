@@ -15,18 +15,22 @@ final class EpubEditNotice extends ChangeNotifier {
   final Duration lasts;
 
   String? _text;
+  bool _locked = false;
   String? _last;
   Timer? _timer;
 
   /// The words on show, or null.
   String? get text => _text;
 
+  /// Whether they say what cannot be edited.
+  bool get locked => _locked;
+
   /// A refusal for [reason], a code, said in [words]: unless it is the one
   /// just said and nothing was written since ([wrote]).
   void refused(String reason, String words) {
     if (_last == reason) return;
     _last = reason;
-    _say(words);
+    _say(words, locked: true);
   }
 
   /// An edit was made: the next refusal is worth saying again.
@@ -35,11 +39,12 @@ final class EpubEditNotice extends ChangeNotifier {
   /// Says [text], whatever came before.
   void say(String text) {
     _last = null;
-    _say(text);
+    _say(text, locked: false);
   }
 
-  void _say(String text) {
+  void _say(String text, {required bool locked}) {
     _text = text;
+    _locked = locked;
     _timer?.cancel();
     _timer = Timer(lasts, hide);
     notifyListeners();
@@ -86,7 +91,7 @@ final class EpubEditNoticeLine extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  Icons.lock_outline,
+                  notice.locked ? Icons.lock_outline : Icons.info_outline,
                   size: 18,
                   color: scheme.onSecondaryContainer,
                 ),

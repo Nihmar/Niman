@@ -734,6 +734,55 @@ final class SerbianStrings extends Strings {
       'Изађите из уређивача. Ако има измена, ви бирате шта ће бити с њима.';
 
   @override
+  String get epubReplaceTitle => 'Замени у књизи';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Резултати: $hits · поглавља: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'изабрано: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Изабери све резултате';
+
+  @override
+  String get epubReplaceScope =>
+      'Претражују се наслови, пасуси, ставке листе и цитати; табеле, кôд и '
+      'фусноте не.';
+
+  @override
+  String epubReplaceButton(int count) => 'Замени изабране ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ постаје „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Замењено: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Није замењено: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'у тексту који не може да се уређује';
+
+  @override
+  String get epubReplaceWhyChanged => 'текст се у међувремену променио';
+
+  @override
+  String get epubReplaceWhyEmpties => 'од пасуса не би остало ништа';
+
+  @override
+  String get epubReplaceWhyLink => 'веза би остала без текста';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'речи тамо не могу да се упишу';
+
+  @override
+  String get epubReplaceWhyUnopened => 'поглавље није могло да се отвори';
+
+  @override
   String get epubLockBytes =>
       'његов текст не може да се упише назад бајт по бајт';
 

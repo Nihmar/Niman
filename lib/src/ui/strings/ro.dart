@@ -751,6 +751,55 @@ final class RomanianStrings extends Strings {
       'ele.';
 
   @override
+  String get epubReplaceTitle => 'Înlocuiește în carte';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Rezultate: $hits · capitole: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'alese: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Alege toate rezultatele';
+
+  @override
+  String get epubReplaceScope =>
+      'Se caută în titluri, paragrafe, elemente de listă și citate; nu în '
+      'tabele, cod și note de subsol.';
+
+  @override
+  String epubReplaceButton(int count) => 'Înlocuiește cele alese ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before” devine „$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Înlocuite: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Neînlocuite: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'în text care nu poate fi editat';
+
+  @override
+  String get epubReplaceWhyChanged => 'textul s-a schimbat între timp';
+
+  @override
+  String get epubReplaceWhyEmpties => 'din paragraf nu ar mai rămâne nimic';
+
+  @override
+  String get epubReplaceWhyLink => 'un link ar rămâne fără text';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'cuvintele nu pot fi scrise acolo';
+
+  @override
+  String get epubReplaceWhyUnopened => 'capitolul nu a putut fi deschis';
+
+  @override
   String get epubLockBytes =>
       'textul său nu poate fi scris înapoi octet cu octet';
 

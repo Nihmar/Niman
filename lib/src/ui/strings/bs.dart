@@ -736,6 +736,55 @@ final class BosnianStrings extends Strings {
       'Izlaz iz uređivača. Ako ima izmjena, vi birate što će biti s njima.';
 
   @override
+  String get epubReplaceTitle => 'Zamijeni u knjizi';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Rezultati: $hits · poglavlja: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'odabrano: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Odaberi sve rezultate';
+
+  @override
+  String get epubReplaceScope =>
+      'Pretražuju se naslovi, pasusi, stavke liste i citati; tabele, kod i '
+      'fusnote ne.';
+
+  @override
+  String epubReplaceButton(int count) => 'Zamijeni odabrane ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ postaje „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Zamijenjeno: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nije zamijenjeno: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'u tekstu koji se ne može uređivati';
+
+  @override
+  String get epubReplaceWhyChanged => 'tekst se u međuvremenu promijenio';
+
+  @override
+  String get epubReplaceWhyEmpties => 'od pasusa ne bi ostalo ništa';
+
+  @override
+  String get epubReplaceWhyLink => 'veza bi ostala bez teksta';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'riječi se tamo ne mogu upisati';
+
+  @override
+  String get epubReplaceWhyUnopened => 'poglavlje nije moglo biti otvoreno';
+
+  @override
   String get epubLockBytes =>
       'njen tekst se ne može upisati nazad bajt po bajt';
 

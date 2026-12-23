@@ -711,6 +711,55 @@ final class TurkishStrings extends Strings {
       'Düzenleyiciden çık. Değişiklik varsa ne yapılacağını siz seçersiniz.';
 
   @override
+  String get epubReplaceTitle => 'Kitapta değiştir';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '$chapters bölümde $hits sonuç';
+
+  @override
+  String epubReplaceChosen(int count) => '$count seçili';
+
+  @override
+  String get epubReplaceChooseAll => 'Tüm sonuçları seç';
+
+  @override
+  String get epubReplaceScope =>
+      'Başlıklarda, paragraflarda, liste öğelerinde ve alıntılarda aranır; '
+      'tablolarda, kodda ve dipnotlarda aranmaz.';
+
+  @override
+  String epubReplaceButton(int count) => 'Seçilen $count sonucu değiştir';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” yerine “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Değiştirildi: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Değiştirilmedi: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'düzenlenemeyen metinde';
+
+  @override
+  String get epubReplaceWhyChanged => 'metin bu arada değişti';
+
+  @override
+  String get epubReplaceWhyEmpties => 'paragraftan geriye bir şey kalmazdı';
+
+  @override
+  String get epubReplaceWhyLink => 'bir bağlantı metinsiz kalırdı';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'sözcükler oraya yazılamaz';
+
+  @override
+  String get epubReplaceWhyUnopened => 'bölüm açılamadı';
+
+  @override
   String get epubLockBytes => 'metni bayt bayt geri yazılamaz';
 
   @override

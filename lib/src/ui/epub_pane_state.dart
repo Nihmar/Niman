@@ -21,7 +21,6 @@ import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/annotation_mark_chooser.dart';
-import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/epub_bar.dart';
@@ -81,6 +80,7 @@ final class EpubPaneState extends State<EpubPane> {
   /// The find in the book (#1498), and its bar.
   late final EpubPaneFind _find = EpubPaneFind(
     view: () => _readKey.currentState,
+    replace: _edit.replace,
   )..addListener(_onFind);
 
   /// The engine books are read aloud with here; null where there is none.
@@ -563,10 +563,7 @@ final class EpubPaneState extends State<EpubPane> {
   /// [child] with the zoom keys bound over it: the pane in its place, and
   /// the focus the full screen takes, which the pane sits under.
   Widget _zoomKeys(Widget child) => CallbackShortcuts(
-    bindings: {
-      ...?_zoom?.bindings,
-      if (_find.ready) findInNoteKey(): _find.open,
-    },
+    bindings: {...?_zoom?.bindings, ..._find.keys(context)},
     child: child,
   );
 

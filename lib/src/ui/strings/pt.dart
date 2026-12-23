@@ -742,6 +742,59 @@ final class PortugueseStrings extends Strings {
       'elas.';
 
   @override
+  String get epubReplaceTitle => 'Substituir no livro';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 resultado' : '$hits resultados'} em '
+      '${chapters == 1 ? '1 capítulo' : '$chapters capítulos'}';
+
+  @override
+  String epubReplaceChosen(int count) =>
+      count == 1 ? '1 escolhido' : '$count escolhidos';
+
+  @override
+  String get epubReplaceChooseAll => 'Escolher todos os resultados';
+
+  @override
+  String get epubReplaceScope =>
+      'A pesquisa abrange títulos, parágrafos, itens de lista e citações; '
+      'não abrange tabelas, código nem notas de rodapé.';
+
+  @override
+  String epubReplaceButton(int count) =>
+      count == 1 ? 'Substituir o escolhido' : 'Substituir os $count escolhidos';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” passa a “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Substituídos: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Não substituídos: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'em texto que não pode ser editado';
+
+  @override
+  String get epubReplaceWhyChanged => 'o texto mudou entretanto';
+
+  @override
+  String get epubReplaceWhyEmpties => 'não restaria nada do parágrafo';
+
+  @override
+  String get epubReplaceWhyLink => 'um link ficaria sem texto';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'as palavras não podem ser escritas aí';
+
+  @override
+  String get epubReplaceWhyUnopened => 'não foi possível abrir o capítulo';
+
+  @override
   String get epubLockBytes => 'o seu texto não pode ser reescrito byte a byte';
 
   @override

@@ -651,6 +651,51 @@ final class JapaneseStrings extends Strings {
   String get epubEditCancelTooltip => '編集を終了します。変更がある場合は、その扱いを選べます。';
 
   @override
+  String get epubReplaceTitle => '本の中で置換';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) => '$chapters 章に $hits 件';
+
+  @override
+  String epubReplaceChosen(int count) => '$count 件を選択';
+
+  @override
+  String get epubReplaceChooseAll => 'すべての結果を選択';
+
+  @override
+  String get epubReplaceScope => '見出し、段落、リスト項目、引用を検索します。表、コード、脚注は検索しません。';
+
+  @override
+  String epubReplaceButton(int count) => '選択した $count 件を置換';
+
+  @override
+  String epubReplaceRow(String before, String after) => '「$before」を「$after」に';
+
+  @override
+  String epubReplaceDone(int count) => '置換: $count 件。';
+
+  @override
+  String epubReplaceLeft(int count) => '未置換: $count 件';
+
+  @override
+  String get epubReplaceWhyLocked => '編集できないテキストの中';
+
+  @override
+  String get epubReplaceWhyChanged => 'その間にテキストが変わりました';
+
+  @override
+  String get epubReplaceWhyEmpties => '段落に何も残らなくなります';
+
+  @override
+  String get epubReplaceWhyLink => 'リンクのテキストがなくなります';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'その場所には書き込めません';
+
+  @override
+  String get epubReplaceWhyUnopened => '章を開けませんでした';
+
+  @override
   String get epubLockBytes => '本文をバイト単位で元どおりに書き戻せない';
 
   @override

@@ -737,6 +737,55 @@ final class SlovakStrings extends Strings {
       'Opustiť editor. Ak sú tu zmeny, sami rozhodnete, čo sa s nimi stane.';
 
   @override
+  String get epubReplaceTitle => 'Nahradiť v knihe';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Výsledky: $hits · kapitoly: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'vybrané: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Vybrať všetky výsledky';
+
+  @override
+  String get epubReplaceScope =>
+      'Prehľadávajú sa nadpisy, odseky, položky zoznamov a citáty; '
+      'tabuľky, kód a poznámky pod čiarou nie.';
+
+  @override
+  String epubReplaceButton(int count) => 'Nahradiť vybrané ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ sa zmení na „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Nahradené: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nenahradené: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'v texte, ktorý sa nedá upraviť';
+
+  @override
+  String get epubReplaceWhyChanged => 'text sa medzitým zmenil';
+
+  @override
+  String get epubReplaceWhyEmpties => 'z odseku by nič nezostalo';
+
+  @override
+  String get epubReplaceWhyLink => 'odkaz by zostal bez textu';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'slová sa tam nedajú zapísať';
+
+  @override
+  String get epubReplaceWhyUnopened => 'kapitolu sa nepodarilo otvoriť';
+
+  @override
   String get epubLockBytes => 'jeho text sa nedá zapísať späť bajt po bajte';
 
   @override

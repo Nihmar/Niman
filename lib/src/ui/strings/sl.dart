@@ -746,6 +746,55 @@ final class SlovenianStrings extends Strings {
       'Zapusti urejevalnik. Če so spremembe, izberete, kaj se z njimi zgodi.';
 
   @override
+  String get epubReplaceTitle => 'Zamenjaj v knjigi';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Zadetki: $hits · poglavja: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'izbrani: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Izberi vse zadetke';
+
+  @override
+  String get epubReplaceScope =>
+      'Išče se v naslovih, odstavkih, elementih seznamov in citatih; v '
+      'tabelah, kodi in opombah pa ne.';
+
+  @override
+  String epubReplaceButton(int count) => 'Zamenjaj izbrane ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '„$before“ postane „$after“';
+
+  @override
+  String epubReplaceDone(int count) => 'Zamenjano: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Ni zamenjano: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'v besedilu, ki ga ni mogoče urejati';
+
+  @override
+  String get epubReplaceWhyChanged => 'besedilo se je medtem spremenilo';
+
+  @override
+  String get epubReplaceWhyEmpties => 'od odstavka ne bi ostalo nič';
+
+  @override
+  String get epubReplaceWhyLink => 'povezava bi ostala brez besedila';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'besed tja ni mogoče zapisati';
+
+  @override
+  String get epubReplaceWhyUnopened => 'poglavja ni bilo mogoče odpreti';
+
+  @override
   String get epubLockBytes =>
       'njegovega besedila ni mogoče zapisati nazaj bajt za bajtom';
 

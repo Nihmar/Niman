@@ -738,6 +738,58 @@ final class CatalanStrings extends Strings {
       'Surt de l’editor. Si hi ha canvis, vosaltres decidiu què se’n fa.';
 
   @override
+  String get epubReplaceTitle => 'Reemplaça al llibre';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 resultat' : '$hits resultats'} en '
+      '${chapters == 1 ? '1 capítol' : '$chapters capítols'}';
+
+  @override
+  String epubReplaceChosen(int count) =>
+      count == 1 ? '1 triat' : '$count triats';
+
+  @override
+  String get epubReplaceChooseAll => 'Tria tots els resultats';
+
+  @override
+  String get epubReplaceScope =>
+      'Es cerca als títols, paràgrafs, elements de llista i citacions; no '
+      'a les taules, el codi ni les notes al peu.';
+
+  @override
+  String epubReplaceButton(int count) =>
+      count == 1 ? 'Reemplaça el triat' : 'Reemplaça els $count triats';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '«$before» passa a ser «$after»';
+
+  @override
+  String epubReplaceDone(int count) => 'Reemplaçats: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'No reemplaçats: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'en text que no es pot editar';
+
+  @override
+  String get epubReplaceWhyChanged => 'el text ha canviat mentrestant';
+
+  @override
+  String get epubReplaceWhyEmpties => 'no quedaria res del paràgraf';
+
+  @override
+  String get epubReplaceWhyLink => 'un enllaç es quedaria sense text';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'les paraules no s’hi poden escriure';
+
+  @override
+  String get epubReplaceWhyUnopened => 'no s’ha pogut obrir el capítol';
+
+  @override
   String get epubLockBytes =>
       'el seu text no es pot escriure de nou byte per byte';
 

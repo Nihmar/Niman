@@ -709,6 +709,56 @@ final class HindiStrings extends Strings {
       'संपादक से बाहर निकलें। बदलाव होने पर आप तय करते हैं कि उनका क्या होगा।';
 
   @override
+  String get epubReplaceTitle => 'किताब में बदलें';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '$chapters अध्यायों में $hits मेल';
+
+  @override
+  String epubReplaceChosen(int count) => '$count चुने गए';
+
+  @override
+  String get epubReplaceChooseAll => 'सभी मेल चुनें';
+
+  @override
+  String get epubReplaceScope =>
+      'शीर्षकों, अनुच्छेदों, सूची के आइटमों और उद्धरणों में खोजा जाता है; '
+      'तालिकाओं, कोड और फ़ुटनोट में नहीं।';
+
+  @override
+  String epubReplaceButton(int count) => 'चुने हुए $count बदलें';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” की जगह “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'बदले गए: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'नहीं बदले गए: $count';
+
+  @override
+  String get epubReplaceWhyLocked =>
+      'ऐसे पाठ में जिसे संपादित नहीं किया जा सकता';
+
+  @override
+  String get epubReplaceWhyChanged => 'इस बीच पाठ बदल गया';
+
+  @override
+  String get epubReplaceWhyEmpties => 'अनुच्छेद में कुछ नहीं बचता';
+
+  @override
+  String get epubReplaceWhyLink => 'एक लिंक बिना पाठ के रह जाता';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'शब्द वहाँ लिखे नहीं जा सकते';
+
+  @override
+  String get epubReplaceWhyUnopened => 'अध्याय खोला नहीं जा सका';
+
+  @override
   String get epubLockBytes => 'इसका पाठ बाइट-दर-बाइट वापस नहीं लिखा जा सकता';
 
   @override

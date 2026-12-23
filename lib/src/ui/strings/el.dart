@@ -757,6 +757,60 @@ final class GreekStrings extends Strings {
       'θα γίνουν.';
 
   @override
+  String get epubReplaceTitle => 'Αντικατάσταση στο βιβλίο';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 αποτέλεσμα' : '$hits αποτελέσματα'} σε '
+      '${chapters == 1 ? '1 κεφάλαιο' : '$chapters κεφάλαια'}';
+
+  @override
+  String epubReplaceChosen(int count) =>
+      count == 1 ? '1 επιλεγμένο' : '$count επιλεγμένα';
+
+  @override
+  String get epubReplaceChooseAll => 'Επιλογή όλων των αποτελεσμάτων';
+
+  @override
+  String get epubReplaceScope =>
+      'Η αναζήτηση γίνεται σε τίτλους, παραγράφους, στοιχεία λίστας και '
+      'παραθέσεις· όχι σε πίνακες, κώδικα και υποσημειώσεις.';
+
+  @override
+  String epubReplaceButton(int count) => 'Αντικατάσταση επιλεγμένων ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '«$before» γίνεται «$after»';
+
+  @override
+  String epubReplaceDone(int count) => 'Αντικαταστάθηκαν: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Δεν αντικαταστάθηκαν: $count';
+
+  @override
+  String get epubReplaceWhyLocked =>
+      'σε κείμενο που δεν μπορεί να τροποποιηθεί';
+
+  @override
+  String get epubReplaceWhyChanged => 'το κείμενο άλλαξε στο μεταξύ';
+
+  @override
+  String get epubReplaceWhyEmpties => 'δεν θα έμενε τίποτα από την παράγραφο';
+
+  @override
+  String get epubReplaceWhyLink => 'ένας σύνδεσμος θα έμενε χωρίς κείμενο';
+
+  @override
+  String get epubReplaceWhyUnwritable =>
+      'οι λέξεις δεν μπορούν να γραφτούν εκεί';
+
+  @override
+  String get epubReplaceWhyUnopened =>
+      'το κεφάλαιο δεν ήταν δυνατό να ανοιχτεί';
+
+  @override
   String get epubLockBytes =>
       'το κείμενό του δεν μπορεί να γραφτεί πίσω byte προς byte';
 

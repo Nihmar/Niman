@@ -725,6 +725,55 @@ final class LatvianStrings extends Strings {
       'Iziet no redaktora. Ja ir izmaiņas, jūs izvēlaties, ko ar tām darīt.';
 
   @override
+  String get epubReplaceTitle => 'Aizstāt grāmatā';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      'Rezultāti: $hits · nodaļas: $chapters';
+
+  @override
+  String epubReplaceChosen(int count) => 'izvēlēti: $count';
+
+  @override
+  String get epubReplaceChooseAll => 'Izvēlēties visus rezultātus';
+
+  @override
+  String get epubReplaceScope =>
+      'Meklē virsrakstos, rindkopās, sarakstu vienumos un citātos; '
+      'tabulās, kodā un vērēs nemeklē.';
+
+  @override
+  String epubReplaceButton(int count) => 'Aizstāt izvēlētos ($count)';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” kļūst par “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Aizstāts: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Nav aizstāts: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'tekstā, ko nevar rediģēt';
+
+  @override
+  String get epubReplaceWhyChanged => 'teksts pa to laiku ir mainījies';
+
+  @override
+  String get epubReplaceWhyEmpties => 'no rindkopas nekas nepaliktu pāri';
+
+  @override
+  String get epubReplaceWhyLink => 'saite paliktu bez teksta';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'vārdus tur nevar ierakstīt';
+
+  @override
+  String get epubReplaceWhyUnopened => 'nodaļu neizdevās atvērt';
+
+  @override
   String get epubLockBytes =>
       'tās tekstu nevar ierakstīt atpakaļ baits pa baitam';
 

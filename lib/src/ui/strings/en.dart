@@ -725,6 +725,56 @@ final class EnglishStrings extends Strings {
       'them.';
 
   @override
+  String get epubReplaceTitle => 'Replace in the book';
+
+  @override
+  String epubReplaceFound(int hits, int chapters) =>
+      '${hits == 1 ? '1 hit' : '$hits hits'} in '
+      '${chapters == 1 ? '1 chapter' : '$chapters chapters'}';
+
+  @override
+  String epubReplaceChosen(int count) => '$count chosen';
+
+  @override
+  String get epubReplaceChooseAll => 'Choose all the hits';
+
+  @override
+  String get epubReplaceScope =>
+      'Headings, paragraphs, list items and quotes are searched; tables, '
+      'code and footnotes are not.';
+
+  @override
+  String epubReplaceButton(int count) => 'Replace the $count chosen';
+
+  @override
+  String epubReplaceRow(String before, String after) =>
+      '“$before” becomes “$after”';
+
+  @override
+  String epubReplaceDone(int count) => 'Replaced: $count.';
+
+  @override
+  String epubReplaceLeft(int count) => 'Not replaced: $count';
+
+  @override
+  String get epubReplaceWhyLocked => 'in text that cannot be edited';
+
+  @override
+  String get epubReplaceWhyChanged => 'the text changed meanwhile';
+
+  @override
+  String get epubReplaceWhyEmpties => 'nothing would be left of the paragraph';
+
+  @override
+  String get epubReplaceWhyLink => 'a link would be left with no words';
+
+  @override
+  String get epubReplaceWhyUnwritable => 'the words cannot be written there';
+
+  @override
+  String get epubReplaceWhyUnopened => 'the chapter could not be opened';
+
+  @override
   String get epubLockBytes => 'its text cannot be written back byte for byte';
 
   @override
