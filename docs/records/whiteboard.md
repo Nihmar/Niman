@@ -1,4 +1,4 @@
-# Whiteboards
+# Whiteboards (#1607)
 
 The plan, written before the code (2026-12-23). Nothing is built yet. The
 screens are in [docs/design/whiteboard](../design/whiteboard/README.md).
@@ -118,7 +118,7 @@ order, and **none is released before all six are in**: without the links a
 renamed folder breaks a whiteboard, and without the merge two devices have to
 throw one copy away.
 
-### The file
+### The file (#1608)
 
 `lib/src/whiteboard/`, with no widget in it.
 
@@ -134,9 +134,9 @@ throw one copy away.
 - `keepsHistory` is split in two questions, *has a history* and *merges by
   line*, and a whiteboard answers yes and no.
 - A file changed on disk while it is open is read again when nothing is unsaved.
-  Otherwise the two are merged as [two devices are](#two-devices).
+  Otherwise the two are merged as [two devices are](#two-devices-1613).
 
-### The surface
+### The surface (#1609)
 
 - **Only what is on screen is built**, found through a grid of the cards'
   places. The arrows are one painting under the cards.
@@ -155,7 +155,7 @@ throw one copy away.
 - A **Whiteboards** switch in Features. Off, the file opens as text, as it does
   now, and its links still follow a rename.
 
-### Editing
+### Editing (#1610)
 
 - **Adding**: from the bar, by a double click on an empty place, by dragging a
   row from the tree or a file from the system, by pasting. The panel searches
@@ -173,7 +173,7 @@ throw one copy away.
 - **The keyboard does all of it**: cards are reached with Tab in reading order,
   moved with the arrows, joined and deleted from the menu.
 
-### Phone and tablet, and the List
+### Phone and tablet, and the List (#1611)
 
 - **One finger moves the surface, never a card by mistake.** A tap selects; the
   selected card, and only that, is dragged; two fingers zoom. The commands of
@@ -185,7 +185,7 @@ throw one copy away.
   a screen reader reads. From it a card is opened, edited, connected, moved to
   another group and deleted.
 
-### Links
+### Links (#1612)
 
 - The index reads the whiteboards: the `file` of a card, the `background` of a
   group, and the links in the texts. Each is an edge of `note_links` with a
@@ -208,7 +208,7 @@ throw one copy away.
 - **For the attachments** (#1571): a file on a whiteboard is a use, so it is
   never *unused*, and a `.canvas` is not an attachment to list.
 
-### Two devices
+### Two devices (#1613)
 
 Obsidian Sync keeps the last whiteboard written and
 [drops the other](https://obsidian.md/help/sync/troubleshoot). Niman has the
@@ -237,18 +237,18 @@ can do better.
 
 Medium. Its three pieces are independent.
 
-**Search and tags.** The texts, the names of the groups and the labels go
+**Search and tags (#1614).** The texts, the names of the groups and the labels go
 into the full-text table as a whiteboard's body, so the search finds the words
 and never the JSON around them. A hit opens the whiteboard on its card. The
 check of a complete index learns to count the whiteboards.
 
-**In a note, as a picture and as a PDF.** `![[Iceland, loose ideas.canvas]]`
+**In a note, as a picture and as a PDF (#1615).** `![[Iceland, loose ideas.canvas]]`
 draws the whiteboard, still, and a tap opens it. *Save as a picture* and *Export
 to PDF* draw all of it or the selection, on one page. The drawing follows the
 diagrams', which already has a target for the screen and one for SVG
 (`lib/src/diagrams/canvas_target.dart`, `svg_target.dart`).
 
-**Choosing between two texts.** What phase 1 keeps twice can be settled:
+**Choosing between two texts (#1616).** What phase 1 keeps twice can be settled:
 this one, the other, or both, with a list of what was merged. It does not hold
 the sync up: until then the two cards are there.
 
@@ -257,7 +257,7 @@ the sync up: until then the two cards are there.
 Medium. After phase 1 of the projects: the fields (#1589), the place (#1590),
 the sheet (#1591) and the Manuscript (#1592).
 
-**The project's whiteboards.**
+**The project's whiteboards (#1617).**
 
 - **Whiteboards** in the project's bar lists every `.canvas` in its folder. A
   whiteboard belongs to the project because of where it is; it has no `type:`
@@ -268,7 +268,7 @@ the sheet (#1591) and the Manuscript (#1592).
   takes one more value, `whiteboard`. The chapter and the number of a scene are
   read from the Manuscript and never copied into the file.
 
-**Turn into a scene, a character, a place, an event.** The note is made
+**Turn into a scene, a character, a place, an event (#1618).** The note is made
 from its template, in the folder the template says. A new scene is in no
 chapter: the Manuscript shows it under *Not placed*. The fields of a note can be
 changed from its card, with the form of its sheet.
@@ -286,7 +286,7 @@ What a whiteboard can change:
 | Rename or move a note, anywhere | The card follows | As today |
 | Delete a note, anywhere | The card stays: *Note not found* | To the trash, as today |
 
-## Phase 4: ready to start
+## Phase 4: ready to start (#1619)
 
 Small, and only if phase 3 is used. *Lay out the scenes by chapter* makes a new
 whiteboard from the Manuscript: a picture of that moment, not a second place
@@ -320,11 +320,11 @@ proposal.
 
 | Question | Proposal | Before |
 |---|---|---|
-| Does Obsidian keep the unknown fields of cards and arrows? The specification does not say | Nothing here depends on it, since Niman adds none. Try a file there and back before promising it in the docs | the file |
-| A library that is a folder inside a vault: Obsidian's paths start higher up | Find the file by the end of its path, as a link is; write the path from the library's root only for the cards Niman adds or a rename moves | the links |
-| Does a note's card show the start of the text, or only the title and the fields? | The first lines for a note without a type; the fields for one with a type, then the text if there is room | the surface |
-| Do cards snap to the grid of dots? | Yes, and a key held down frees them | editing |
-| Does a card take the colour of its note's type? | No: the colour in the file is the user's. The type shows in the icon | phase 3 |
+| Does Obsidian keep the unknown fields of cards and arrows? The specification does not say | Nothing here depends on it, since Niman adds none. Try a file there and back before promising it in the docs | #1608 |
+| A library that is a folder inside a vault: Obsidian's paths start higher up | Find the file by the end of its path, as a link is; write the path from the library's root only for the cards Niman adds or a rename moves | #1612 |
+| Does a note's card show the start of the text, or only the title and the fields? | The first lines for a note without a type; the fields for one with a type, then the text if there is room | #1609 |
+| Do cards snap to the grid of dots? | Yes, and a key held down frees them | #1610 |
+| Does a card take the colour of its note's type? | No: the colour in the file is the user's. The type shows in the icon | #1617 |
 
 ## Not planned
 

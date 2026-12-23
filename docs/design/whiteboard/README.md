@@ -1,6 +1,6 @@
 # Whiteboards — the screens, and the decisions
 
-The mockups agreed on 2026-12-23, before any code, in `html/`. They
+The mockups #1607 was agreed on 2026-12-23, before any code, in `html/`. They
 are drawn to look like Niman, in the Night palette of
 `lib/src/ui/theme/niman.dart`, with invented content; where a mockup and the app
 disagree, the app is what ships. How it works is
@@ -14,8 +14,8 @@ decisions.
 | The List | — (the same rows, wider) | [Phone-3-List](html/Phone-3-List.html) | 1 |
 | Adding a card | the bar, in Desktop-1 | [Phone-4-Add](html/Phone-4-Add.html) | 1 |
 | The kinds of card, and what is seen near, midway and far | [Desktop-2-Cards](html/Desktop-2-Cards.html) | — (the same) | 1; types in 3 |
-| A text rewritten on two devices | [Desktop-4-Conflict](html/Desktop-4-Conflict.html) | — (to draw) | 2 |
-| In a project: the bar, the panel, the fields, *Turn into* | [Desktop-3-Project](html/Desktop-3-Project.html) | — (to draw) | 3 |
+| A text rewritten on two devices | [Desktop-4-Conflict](html/Desktop-4-Conflict.html) | — (to draw with #1616) | 2 |
+| In a project: the bar, the panel, the fields, *Turn into* | [Desktop-3-Project](html/Desktop-3-Project.html) | — (to draw with #1617) | 3 |
 
 ## Decided with the owner
 
