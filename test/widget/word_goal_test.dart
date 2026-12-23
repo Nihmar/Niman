@@ -27,6 +27,9 @@ Widget _app(String note, {String? library, String path = '/notes/goal.md'}) =>
             readNote: (_) async => note,
             writeNote: (_, _) async {},
             libraryRoot: library,
+            // Not the machine's: a paste would wait for its answer for ever.
+            readClipboardFiles: () async => const [],
+            readClipboardHtml: () async => null,
           ),
         ),
       ),

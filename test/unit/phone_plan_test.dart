@@ -14,7 +14,7 @@ void main() {
   test('by default the bar holds the first four places, More the rest', () {
     final plan = phonePlan(const NavigationLayout());
     expect(names(plan.bar), ['home', 'files', 'todo', 'journal']);
-    expect(names(plan.more), ['shelf', 'study', 'settings']);
+    expect(names(plan.more), ['shelf', 'study', 'statistics', 'settings']);
   });
 
   test('More holds all else that is shown, in order: Search, the quick note '
@@ -30,6 +30,7 @@ void main() {
         'journal',
         'shelf',
         'study',
+        'statistics',
       ],
     );
     expect(names(phonePlan(layout).more), [
@@ -38,6 +39,7 @@ void main() {
       'search',
       'shelf',
       'study',
+      'statistics',
     ]);
     // Hidden, they are in neither; the quick note in the bar is only there.
     const other = NavigationLayout(
@@ -57,21 +59,27 @@ void main() {
     );
     final plan = phonePlan(layout);
     expect(names(plan.bar), ['files', 'shelf', 'todo', 'journal']);
-    expect(names(plan.more), ['study', 'settings']);
+    expect(names(plan.more), ['study', 'statistics', 'settings']);
   });
 
   test('a feature that is off leaves the bar, and the next place fills in', () {
     final off = const Features().withSwitch(LibraryFeature.todo, on: false);
     final plan = phonePlan(const NavigationLayout(), features: off);
     expect(names(plan.bar), ['home', 'files', 'journal', 'shelf']);
-    expect(names(plan.more), ['study', 'settings']);
+    expect(names(plan.more), ['study', 'statistics', 'settings']);
   });
 
   test("a chosen bar shows its names in the layout's order, not filled up", () {
     const layout = NavigationLayout(bar: ['study', 'files', 'todo']);
     final plan = phonePlan(layout);
     expect(names(plan.bar), ['files', 'todo', 'study']);
-    expect(names(plan.more), ['home', 'journal', 'shelf', 'settings']);
+    expect(names(plan.more), [
+      'home',
+      'journal',
+      'shelf',
+      'statistics',
+      'settings',
+    ]);
   });
 
   test('a chosen name that is hidden or off is left out, and kept', () {

@@ -12,6 +12,7 @@ import 'package:niman/src/db/index_tree.dart';
 import 'package:niman/src/db/pending_link_queue.dart';
 import 'package:niman/src/db/scan_orphans.dart';
 import 'package:niman/src/db/scan_touches.dart';
+import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_path.dart';
 
 /// Pairs what per-directory pairing could not see — a new home the walk
@@ -185,7 +186,7 @@ final class LatePairing {
     final depends = queued.any(
       (row) => LinkPaths.dependsOnLocation(
         row.read<String>('target'),
-        markdown: row.read<String>('kind') == 'md',
+        markdown: LinkKind.stored(row.read<String>('kind')).markdown,
       ),
     );
     if (!depends) return;

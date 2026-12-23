@@ -1566,10 +1566,12 @@ class NoteLink extends DataClass implements Insertable<NoteLink> {
   /// The id of the note containing the link.
   final int fromNote;
 
-  /// The id of the linked note.
+  /// The id of the linked note, or of the file.
   final int toNote;
 
-  /// The link form: `wiki` (`[[…]]`) or `md` (`[t](p)`).
+  /// How it is named ([LinkKind]): `wiki` (`[[…]]`) or `md` (`[t](p)`), and
+  /// for a file also `html` (`<img src>`), `prop` or `propWiki` (a
+  /// property's value).
   final String kind;
   const NoteLink({
     required this.fromNote,
@@ -2100,7 +2102,7 @@ class PendingLink extends DataClass implements Insertable<PendingLink> {
   /// The target text as written.
   final String target;
 
-  /// The link form: `wiki` (`[[…]]`) or `md` (`[t](p)`).
+  /// How the target is named ([LinkKind]), as in [NoteLinks].
   final String kind;
   const PendingLink({
     required this.noteId,
@@ -2300,8 +2302,20 @@ class $DanglingLinksTable extends DanglingLinks
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _foundMeta = const VerificationMeta('found');
   @override
-  List<GeneratedColumn> get $columns => [noteId, stem, target, kind];
+  late final GeneratedColumn<bool> found = GeneratedColumn<bool>(
+    'found',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("found" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [noteId, stem, target, kind, found];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -2346,6 +2360,14 @@ class $DanglingLinksTable extends DanglingLinks
     } else if (isInserting) {
       context.missing(_kindMeta);
     }
+    if (data.containsKey('found')) {
+      context.handle(
+        _foundMeta,
+        found.isAcceptableOrUnknown(data['found']!, _foundMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_foundMeta);
+    }
     return context;
   }
 
@@ -2371,6 +2393,10 @@ class $DanglingLinksTable extends DanglingLinks
         DriftSqlType.string,
         data['${effectivePrefix}kind'],
       )!,
+      found: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}found'],
+      )!,
     );
   }
 
@@ -2390,13 +2416,18 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
   /// The target text as written.
   final String target;
 
-  /// The link form: `wiki` (`[[…]]`) or `md` (`[t](p)`).
+  /// How the target is named ([LinkKind]), as in [NoteLinks].
   final String kind;
+
+  /// Whether the target was there when the note was read: a file, whose uses
+  /// are kept all the same (#1579).
+  final bool found;
   const DanglingLink({
     required this.noteId,
     required this.stem,
     required this.target,
     required this.kind,
+    required this.found,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2405,6 +2436,7 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
     map['stem'] = Variable<String>(stem);
     map['target'] = Variable<String>(target);
     map['kind'] = Variable<String>(kind);
+    map['found'] = Variable<bool>(found);
     return map;
   }
 
@@ -2414,6 +2446,7 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
       stem: Value(stem),
       target: Value(target),
       kind: Value(kind),
+      found: Value(found),
     );
   }
 
@@ -2427,6 +2460,7 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
       stem: serializer.fromJson<String>(json['stem']),
       target: serializer.fromJson<String>(json['target']),
       kind: serializer.fromJson<String>(json['kind']),
+      found: serializer.fromJson<bool>(json['found']),
     );
   }
   @override
@@ -2437,6 +2471,7 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
       'stem': serializer.toJson<String>(stem),
       'target': serializer.toJson<String>(target),
       'kind': serializer.toJson<String>(kind),
+      'found': serializer.toJson<bool>(found),
     };
   }
 
@@ -2445,11 +2480,13 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
     String? stem,
     String? target,
     String? kind,
+    bool? found,
   }) => DanglingLink(
     noteId: noteId ?? this.noteId,
     stem: stem ?? this.stem,
     target: target ?? this.target,
     kind: kind ?? this.kind,
+    found: found ?? this.found,
   );
   DanglingLink copyWithCompanion(DanglingLinksCompanion data) {
     return DanglingLink(
@@ -2457,6 +2494,7 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
       stem: data.stem.present ? data.stem.value : this.stem,
       target: data.target.present ? data.target.value : this.target,
       kind: data.kind.present ? data.kind.value : this.kind,
+      found: data.found.present ? data.found.value : this.found,
     );
   }
 
@@ -2466,13 +2504,14 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
           ..write('noteId: $noteId, ')
           ..write('stem: $stem, ')
           ..write('target: $target, ')
-          ..write('kind: $kind')
+          ..write('kind: $kind, ')
+          ..write('found: $found')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(noteId, stem, target, kind);
+  int get hashCode => Object.hash(noteId, stem, target, kind, found);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2480,7 +2519,8 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
           other.noteId == this.noteId &&
           other.stem == this.stem &&
           other.target == this.target &&
-          other.kind == this.kind);
+          other.kind == this.kind &&
+          other.found == this.found);
 }
 
 class DanglingLinksCompanion extends UpdateCompanion<DanglingLink> {
@@ -2488,12 +2528,14 @@ class DanglingLinksCompanion extends UpdateCompanion<DanglingLink> {
   final Value<String> stem;
   final Value<String> target;
   final Value<String> kind;
+  final Value<bool> found;
   final Value<int> rowid;
   const DanglingLinksCompanion({
     this.noteId = const Value.absent(),
     this.stem = const Value.absent(),
     this.target = const Value.absent(),
     this.kind = const Value.absent(),
+    this.found = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   DanglingLinksCompanion.insert({
@@ -2501,16 +2543,19 @@ class DanglingLinksCompanion extends UpdateCompanion<DanglingLink> {
     required String stem,
     required String target,
     required String kind,
+    required bool found,
     this.rowid = const Value.absent(),
   }) : noteId = Value(noteId),
        stem = Value(stem),
        target = Value(target),
-       kind = Value(kind);
+       kind = Value(kind),
+       found = Value(found);
   static Insertable<DanglingLink> custom({
     Expression<int>? noteId,
     Expression<String>? stem,
     Expression<String>? target,
     Expression<String>? kind,
+    Expression<bool>? found,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2518,6 +2563,7 @@ class DanglingLinksCompanion extends UpdateCompanion<DanglingLink> {
       if (stem != null) 'stem': stem,
       if (target != null) 'target': target,
       if (kind != null) 'kind': kind,
+      if (found != null) 'found': found,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2527,6 +2573,7 @@ class DanglingLinksCompanion extends UpdateCompanion<DanglingLink> {
     Value<String>? stem,
     Value<String>? target,
     Value<String>? kind,
+    Value<bool>? found,
     Value<int>? rowid,
   }) {
     return DanglingLinksCompanion(
@@ -2534,6 +2581,7 @@ class DanglingLinksCompanion extends UpdateCompanion<DanglingLink> {
       stem: stem ?? this.stem,
       target: target ?? this.target,
       kind: kind ?? this.kind,
+      found: found ?? this.found,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2553,6 +2601,9 @@ class DanglingLinksCompanion extends UpdateCompanion<DanglingLink> {
     if (kind.present) {
       map['kind'] = Variable<String>(kind.value);
     }
+    if (found.present) {
+      map['found'] = Variable<bool>(found.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2566,6 +2617,7 @@ class DanglingLinksCompanion extends UpdateCompanion<DanglingLink> {
           ..write('stem: $stem, ')
           ..write('target: $target, ')
           ..write('kind: $kind, ')
+          ..write('found: $found, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4585,6 +4637,7 @@ typedef $$DanglingLinksTableCreateCompanionBuilder =
       required String stem,
       required String target,
       required String kind,
+      required bool found,
       Value<int> rowid,
     });
 typedef $$DanglingLinksTableUpdateCompanionBuilder =
@@ -4593,6 +4646,7 @@ typedef $$DanglingLinksTableUpdateCompanionBuilder =
       Value<String> stem,
       Value<String> target,
       Value<String> kind,
+      Value<bool> found,
       Value<int> rowid,
     });
 
@@ -4622,6 +4676,11 @@ class $$DanglingLinksTableFilterComposer
 
   ColumnFilters<String> get kind => $composableBuilder(
     column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get found => $composableBuilder(
+    column: $table.found,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4654,6 +4713,11 @@ class $$DanglingLinksTableOrderingComposer
     column: $table.kind,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get found => $composableBuilder(
+    column: $table.found,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DanglingLinksTableAnnotationComposer
@@ -4676,6 +4740,9 @@ class $$DanglingLinksTableAnnotationComposer
 
   GeneratedColumn<String> get kind =>
       $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<bool> get found =>
+      $composableBuilder(column: $table.found, builder: (column) => column);
 }
 
 class $$DanglingLinksTableTableManager
@@ -4715,12 +4782,14 @@ class $$DanglingLinksTableTableManager
                 Value<String> stem = const Value.absent(),
                 Value<String> target = const Value.absent(),
                 Value<String> kind = const Value.absent(),
+                Value<bool> found = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DanglingLinksCompanion(
                 noteId: noteId,
                 stem: stem,
                 target: target,
                 kind: kind,
+                found: found,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4729,12 +4798,14 @@ class $$DanglingLinksTableTableManager
                 required String stem,
                 required String target,
                 required String kind,
+                required bool found,
                 Value<int> rowid = const Value.absent(),
               }) => DanglingLinksCompanion.insert(
                 noteId: noteId,
                 stem: stem,
                 target: target,
                 kind: kind,
+                found: found,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

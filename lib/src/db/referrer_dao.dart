@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/links/link_kind.dart';
 
 /// Target ids per `WHERE to_note IN (…)` statement: SQLite binds 999
 /// variables by default, so a set of targets is asked in chunks (#360).
@@ -32,11 +33,13 @@ final class ReferrerDao {
       'n.size AS size '
       'FROM note_links l JOIN notes n ON n.id = l.from_note '
       'WHERE l.to_note = ?1 AND l.from_note > ?2 AND l.from_note <> ?1 '
+      'AND l.kind IN ${LinkKind.linksSql} '
       'GROUP BY l.from_note ORDER BY l.from_note LIMIT ?3';
 
-  /// The paths of the notes holding a link to any note in [toIds], distinct:
-  /// the notes that link to a moved note, in one lookup per [_idChunk]
-  /// target ids (#507).
+  /// The paths of the notes that name any row in [toIds], distinct and by
+  /// whatever kind of edge — a picture in HTML and a file in a property too
+  /// (#1579): the notes to rewrite after a move, in one lookup per
+  /// [_idChunk] target ids (#507).
   Future<List<String>> pathsOf(Iterable<int> toIds) async {
     final wanted = toIds.toSet().toList(growable: false);
     if (wanted.isEmpty) return const <String>[];
@@ -69,7 +72,8 @@ final class ReferrerDao {
   /// order here. The note itself is left out (a link to its own heading is
   /// no one else's mention), and so is a link to a note that is not there:
   /// dead links are not edges. Embeds and images are edges too (#507); the
-  /// reader of the referrer's text tells them apart.
+  /// reader of the referrer's text tells them apart. A use that is no link
+  /// of the note's ([LinkKind.linksSql]) is not listed.
   Future<ReferrerPage> page(
     int toId, {
     required int limit,

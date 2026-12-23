@@ -335,3 +335,13 @@ final class Block {
       '${divRole != null ? ' ${divRole!.name}' : ''}'
       '${divDepth > 0 ? ' div:$divDepth' : ''})';
 }
+
+/// Whether a block of [kind] has inline text, where a tag or a link can be.
+bool blockHasInlineText(BlockKind kind) => switch (kind) {
+  BlockKind.paragraph ||
+  BlockKind.heading ||
+  BlockKind.listItem ||
+  BlockKind.quote ||
+  BlockKind.table => true,
+  _ => false,
+};

@@ -23,7 +23,9 @@ click that would open it is announced before it is made; without the
 modifier it stays the text caret, a plain click placing the caret. What
 the editor highlights, the preview links, and the indexer records are
 the same set: links inside code fences, math blocks, inline code, and
-frontmatter are never links, everywhere.
+frontmatter are never links, everywhere. A file named in a property, or
+shown with `<img src="…">`, is no link either, but renaming it is followed
+there too (see *Updating the links to what moved* below).
 
 An embed follows the same way, modifier held: `![[photo.png]]` opens the
 file it names — the picture, the PDF or the book in the note pane, a
@@ -352,6 +354,29 @@ indented code block, an HTML block or a comment is text, and a rename leaves
 it as it is. A Markdown link's destination with a space in it is written
 between angle brackets (`[x](<My note.md>)`), as in CommonMark; without them
 it is not a link.
+
+A file that is not a note — a picture, a PDF, a clip — is followed in two
+more places, which *Links to this note* and the search's `linksto:` do not
+count:
+
+- **a picture in HTML**, `<img src="assets/map.png" width="300">`, in a line
+  of text or in an HTML block, but not in code or in a comment. Its quotes
+  and its other attributes stay;
+- **a property that names it**: `cover: assets/dune.jpg`,
+  `ocr: "[[Lease.pdf]]"`, an item of a list. The value has to be the file
+  and nothing else, on one line and with its extension: a path in the middle
+  of a sentence is text. `title`, `aliases` and `tags` are names, never
+  files. The value keeps the form it had, with `[[ ]]` or without, and takes
+  quotes when the new name needs them.
+
+A path is read as a Markdown link's is: beside the note first, then from the
+library's root, then anywhere it ends that way, so `cover: dune.jpg` is enough
+for a file kept in `assets`. A `[[name]]` in a property is read as a wikilink.
+When two files have the name, the one at the root or beside the note is meant;
+if neither is there, the note names neither of them, and a rename of one leaves
+it as it is. A `[[…]]` cannot name a file with a `#` in its name: write the
+path without brackets.
+
 **Settings →
 Editor → Update links after rename or move** chooses what happens:
 

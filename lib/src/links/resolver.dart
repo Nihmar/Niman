@@ -7,6 +7,7 @@
 /// picker.
 library;
 
+import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/links/link_path.dart';
 
@@ -127,6 +128,7 @@ final class LinkResolver implements LinkSource, QueryResolver {
     return _resolvePath(
       target,
       LinkPaths.read(target, from: from, beside: false),
+      from: from,
     );
   }
 
@@ -149,6 +151,7 @@ final class LinkResolver implements LinkSource, QueryResolver {
         from: from,
         beside: true,
       ),
+      from: from,
     );
   }
 
@@ -168,7 +171,11 @@ final class LinkResolver implements LinkSource, QueryResolver {
   /// is it read ([LinkPaths.read]), null when it names nothing. A
   /// `#fragment` (markdown hrefs) is already split off and rides along on
   /// the result.
-  Future<ResolveResult> _resolvePath(String raw, LinkSpec? spec) async {
+  Future<ResolveResult> _resolvePath(
+    String raw,
+    LinkSpec? spec, {
+    String? from,
+  }) async {
     if (LinkPaths.clean(raw).isEmpty) return UnresolvedNote(target: raw);
     if (spec == null) return UnresolvedNote(target: raw);
     final t = spec.t;
@@ -184,7 +191,13 @@ final class LinkResolver implements LinkSource, QueryResolver {
     final notes = await (_db.select(
       _db.notes,
     )..where((n) => n.id.isIn(ids))).get();
-    return _resolveFromCandidates(raw: raw, spec: spec, notes: notes);
+    final outcome = _resolveFromCandidates(raw: raw, spec: spec, notes: notes);
+    return outcome is AmbiguousNote
+        ? _beside(spec, from, {
+                for (final n in notes) n.path.toLowerCase(): n,
+              }) ??
+              outcome
+        : outcome;
   }
 
   /// Resolves many targets in a few queries (the indexer's content pass:
@@ -247,10 +260,15 @@ final class LinkResolver implements LinkSource, QueryResolver {
   /// Resolves many links, each with the note it is written in, in as few
   /// queries as [resolveBatch]: one stems lookup per distinct last segment,
   /// one notes lookup, then the per-link rules in Dart (#491).
+  ///
+  /// With [filesOnly] a note is no candidate: what asks can only name a file
+  /// (a picture in HTML, a property, #1579), and a `map.png.md` beside
+  /// `map.png` is not a second one.
   @override
   Future<Map<LinkQuery, ResolveResult>> resolveQueries(
-    Iterable<LinkQuery> queries,
-  ) async {
+    Iterable<LinkQuery> queries, {
+    bool filesOnly = false,
+  }) async {
     final out = <LinkQuery, ResolveResult>{};
     final byStem = <String, List<(LinkQuery, LinkSpec)>>{};
     for (final query in queries) {
@@ -293,21 +311,34 @@ final class LinkResolver implements LinkSource, QueryResolver {
         _db.notes,
       )..where((n) => n.id.isIn(chunk))).get();
       for (final note in rows) {
+        if (filesOnly && isMarkdownNote(note.name)) continue;
         notesById[note.id] = note;
       }
     }
     for (final MapEntry(key: stem, value: group) in byStem.entries) {
       final ids = <int>{for (final v in variants[stem]!) ...?idsByStem[v]};
+      // The same name asked by many notes is answered once: a `cover.jpg` in
+      // ten thousand folders is as many candidates to sort.
+      final answers = <(String, LinkSpec), ResolveResult>{};
+      late final byPath = <String, Note>{
+        for (final note in [for (final id in ids) ?notesById[id]])
+          note.path.toLowerCase(): note,
+      };
       for (final (query, spec) in group) {
-        // The rules sort the candidates in place: each link its own list.
-        final notes = [for (final id in ids) ?notesById[id]];
-        out[query] = notes.isEmpty
-            ? UnresolvedNote(target: query.target)
-            : _resolveFromCandidates(
-                raw: query.target,
-                spec: spec,
-                notes: notes,
-              );
+        final answer = answers.putIfAbsent((query.target, spec), () {
+          // The rules sort the candidates in place: each its own list.
+          final notes = [for (final id in ids) ?notesById[id]];
+          return notes.isEmpty
+              ? UnresolvedNote(target: query.target)
+              : _resolveFromCandidates(
+                  raw: query.target,
+                  spec: spec,
+                  notes: notes,
+                );
+        });
+        out[query] = answer is AmbiguousNote
+            ? _beside(spec, query.from, byPath) ?? answer
+            : answer;
       }
     }
     return out;
@@ -323,6 +354,23 @@ final class LinkResolver implements LinkSource, QueryResolver {
     }
   }
 
+  /// Of several files a name or a path [spec] fits, the one beside the note at
+  /// [from], which is the one drawn there (`resolveEmbedPath`, #1579); null
+  /// when it is none of [byPath], its candidates by lowercased path. Never a
+  /// note: which of two notes a name means is asked.
+  static ResolvedNote? _beside(
+    LinkSpec spec,
+    String? from,
+    Map<String, Note> byPath,
+  ) {
+    final folder = LinkPaths.folderOf(from);
+    if (spec.exact || folder == null) return null;
+    final note = byPath[[...folder, spec.t].join('/')];
+    return note == null
+        ? null
+        : ResolvedNote(note: note, heading: spec.heading);
+  }
+
   /// The pure resolution tail over gathered candidates: same rules for the
   /// single-target and batched paths.
   ResolveResult _resolveFromCandidates({
@@ -330,29 +378,39 @@ final class LinkResolver implements LinkSource, QueryResolver {
     required LinkSpec spec,
     required List<Note> notes,
   }) {
-    final (:t, :heading, :exact, :near) = spec;
+    final (:t, :heading, :exact, :near, :noted) = spec;
     // Shortest path first (a bare `[[note]]` picks the closest name); ties
     // in length are alphabetical.
     notes.sort((a, b) {
       final byLen = a.path.length.compareTo(b.path.length);
       return byLen != 0 ? byLen : a.path.compareTo(b.path);
     });
+    // `map.png` is the file of that name before it is the note
+    // `map.png.md`, and the other way round with `.md` written out (#1579).
+    List<Note> fitting(String target, {bool exact = false}) {
+      final all = [
+        for (final n in notes)
+          if (LinkPaths.pathMatches(n.path, target, exact: exact)) n,
+      ];
+      final meant = [
+        for (final n in all)
+          if (isMarkdownNote(n.name) == noted) n,
+      ];
+      return meant.isEmpty ? all : meant;
+    }
+
     // A Markdown path is the note beside the linking one when there is one.
     if (near != null) {
-      for (final n in notes) {
-        if (LinkPaths.pathMatches(n.path, near, exact: true)) {
-          return ResolvedNote(note: n, heading: heading);
-        }
+      final beside = fitting(near, exact: true);
+      if (beside.isNotEmpty) {
+        return ResolvedNote(note: beside.first, heading: heading);
       }
     }
     // A leading `/` or a `..` names one path, whole: there is no tail, and
     // no bare stem for the shortcut below to hand to an unrelated note
     // (#330).
     if (exact) {
-      final named = <Note>[
-        for (final n in notes)
-          if (LinkPaths.pathMatches(n.path, t, exact: true)) n,
-      ];
+      final named = fitting(t, exact: true);
       if (named.isEmpty) return UnresolvedNote(target: raw);
       return named.length == 1
           ? ResolvedNote(note: named.single, heading: heading)
@@ -366,15 +424,20 @@ final class LinkResolver implements LinkSource, QueryResolver {
       return ResolvedNote(note: notes.single, heading: heading);
     }
     // Same-stem candidates: qualify by the target's path prefix.
-    final qualified = <Note>[
-      for (final n in notes)
-        if (LinkPaths.pathMatches(n.path, t)) n,
-    ];
+    final qualified = fitting(t);
     if (qualified.length == 1) {
       return ResolvedNote(note: qualified.single, heading: heading);
     }
     if (qualified.length > 1) {
-      return AmbiguousNote(candidates: qualified);
+      // A file named by its whole path from the root is that one, as it is
+      // drawn (`resolveEmbedPath`): others only end the same way (#1579).
+      final whole = <Note>[
+        for (final n in qualified)
+          if (n.path.toLowerCase() == t) n,
+      ];
+      return whole.length == 1
+          ? ResolvedNote(note: whole.single, heading: heading)
+          : AmbiguousNote(candidates: qualified);
     }
     // A path-qualified target that matches no note is a dead link; a bare
     // stem target still gets the picker over all of its candidates.

@@ -203,6 +203,24 @@ void main() {
     expect(await resolver.resolveWiki('a/none'), isA<UnresolvedNote>());
   });
 
+  test("a file's whole path from the root is that file, others only end "
+      'like it (#1579)', () async {
+    final map = await addNote('assets/map.png', stem: 'map.png');
+    await addNote('Old/assets/map.png', stem: 'map.png');
+    await addNote('A/Note.md', stem: 'note');
+    await addNote('B/A/Note.md', stem: 'note');
+
+    for (final outcome in [
+      await resolver.resolveWiki('assets/map.png'),
+      await resolver.resolveMarkdown('assets/map.png', from: 'Trips/N.md'),
+    ]) {
+      expect((outcome as ResolvedNote).note.id, map.id);
+    }
+    expect(await resolver.resolveWiki('map.png'), isA<AmbiguousNote>());
+    // A note is asked about, as it was.
+    expect(await resolver.resolveWiki('A/Note'), isA<AmbiguousNote>());
+  });
+
   // #491: a path is read the way Markdown reads it. `..` and `.` walk from
   // the folder of the note the link is written in; a leading `/` is the
   // library root; either names exactly the path it ends at, so what climbs

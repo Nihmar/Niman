@@ -359,7 +359,7 @@ void main() {
       await settled();
       String line(String name) => read('$name.md').split('\n')[2];
       expect(line('A'), 'annotates: "[[Books/Arrakis.pdf]]" # mine');
-      expect(line('B'), 'annotates: "[[Arrakis.pdf]]" # mine');
+      expect(line('B'), "annotates: '[[Arrakis.pdf]]' # mine");
       expect(line('C'), 'annotates: Books/Arrakis.pdf # mine');
       expect(line('D'), 'annotates: "[the book](Books/Arrakis.pdf)" # mine');
       expect(
@@ -379,6 +379,28 @@ void main() {
       expect(await companions.of('Shelf/Dune.pdf'), [path]);
       expect(await companions.marksOf('Shelf/Dune.pdf'), hasLength(1));
       expect(read('Other.md'), other);
+    });
+
+    test('a path without brackets is the file its reader takes it for, '
+        'not one beside the note', () async {
+      for (final path in ['Dune.pdf', 'Notes/Dune.pdf']) {
+        File(p.join(root.path, path))
+          ..parent.createSync(recursive: true)
+          ..writeAsStringSync(path);
+      }
+      File(p.join(root.path, 'Notes', 'C.md'))
+          .writeAsStringSync('---\nannotates: Dune.pdf\n---\n');
+      await ops.indexer.fullScan(root.path);
+      expect(await companions.of('Dune.pdf'), ['Notes/C.md']);
+
+      await ops.rename('Notes/Dune.pdf', 'Emma.pdf');
+      await settled();
+      expect(read('Notes/C.md'), '---\nannotates: Dune.pdf\n---\n');
+
+      await ops.rename('Dune.pdf', 'Arrakis.pdf');
+      await settled();
+      expect(read('Notes/C.md'), '---\nannotates: Arrakis.pdf\n---\n');
+      expect(await companions.of('Arrakis.pdf'), ['Notes/C.md']);
     });
 
     test('left alone where links are never updated', () async {
