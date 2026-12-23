@@ -17,6 +17,7 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_diff.dart';
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/index_scan.dart';
+import 'package:niman/src/db/moved_rows.dart';
 import 'package:niman/src/db/read_cancel.dart';
 import 'package:path/path.dart' as p;
 
@@ -356,15 +357,16 @@ final class IndexTree {
   Future<({bool wrote, Set<String> removed})> syncDirSubtree(
     String root,
     String abs,
+    MovedRows moved,
   ) async {
     final rel = relPath(abs, root);
-    if (rel.isEmpty) return await syncDirLevel(root, abs);
+    if (rel.isEmpty) return await syncDirLevel(root, abs, moved);
     final entries = await walk(root, abs);
     _log.debug('syncDirSubtree "$rel": ${entries.length} entr(ies)');
     final old = <String, Note>{
       for (final row in await _dao.subtreeRows(rel)) row.path: row,
     };
-    return await _applyScope(root, rel, entries, old);
+    return await _applyScope(root, rel, entries, old, moved);
   }
 
   /// Reconciles the one directory at [abs] with its rows, without
@@ -377,15 +379,17 @@ final class IndexTree {
   /// subtree's. A subfolder the index has no row for is new to it, nothing
   /// is indexed under it, and it is synced whole ([syncDirSubtree]); one it
   /// holds is left to its own events and to the full scan. A directory the
-  /// index does not hold at all is synced whole too.
+  /// index does not hold at all is synced whole too. [moved] is told what
+  /// the writes did to the tree's rows.
   Future<({bool wrote, Set<String> removed})> syncDirLevel(
     String root,
     String abs,
+    MovedRows moved,
   ) async {
     final rel = relPath(abs, root);
     final dirRow = rel.isEmpty ? null : await _dao.find(rel);
     if (rel.isNotEmpty && dirRow == null) {
-      return await syncDirSubtree(root, abs);
+      return await syncDirSubtree(root, abs, moved);
     }
     final listing = await IsolateGauge.run(
       () => listDirectory(root, abs),
@@ -410,10 +414,10 @@ final class IndexTree {
       rel: ?dirRow,
       for (final row in await _dao.children(dirRow?.id ?? 0)) row.path: row,
     };
-    var result = await _applyScope(root, rel, entries, old);
+    var result = await _applyScope(root, rel, entries, old, moved);
     for (final entry in listing.entries) {
       if (!entry.isDir || old.containsKey(entry.rel)) continue;
-      final inside = await syncDirSubtree(root, p.join(root, entry.rel));
+      final inside = await syncDirSubtree(root, p.join(root, entry.rel), moved);
       result = (
         wrote: result.wrote || inside.wrote,
         removed: {...result.removed, ...inside.removed},
@@ -430,6 +434,7 @@ final class IndexTree {
     String rel,
     List<DiskEntry> entries,
     Map<String, Note> old,
+    MovedRows moved,
   ) async {
     final read = await readContents(root, entries, old);
     var wrote = false;
@@ -441,7 +446,7 @@ final class IndexTree {
       // still missing — instead of from the batch.
       final scopeParentId = rel.isEmpty
           ? 0
-          : await ensureDirChain(root, parentOf(rel));
+          : await ensureDirChain(root, parentOf(rel), moved);
       final result = await diff.applyDiff(
         entries: entries,
         old: old,
@@ -449,18 +454,26 @@ final class IndexTree {
         contents: read.contents,
         scope: rel,
         scopeParentId: scopeParentId,
+        moved: moved,
       );
       wrote = result.wrote;
       pairedRels = result.pairedRels;
       removed = result.removed;
     });
-    await _store.applyContent(read.contents, paired: pairedRels);
+    if (await _store.applyContent(read.contents, paired: pairedRels)) {
+      moved.drawn([for (final rel in read.contents.keys) ?old[rel]?.parent]);
+      wrote = true;
+    }
     return (wrote: wrote, removed: removed);
   }
 
   /// Ensures directory rows exist for every ancestor of [dirRel] (and
   /// [dirRel] itself), returning the id of the [dirRel] row.
-  Future<int> ensureDirChain(String root, String dirRel) async {
+  Future<int> ensureDirChain(
+    String root,
+    String dirRel, [
+    MovedRows? moved,
+  ]) async {
     final segs = dirRel.isEmpty ? <String>[] : dirRel.split('/');
     // The missing rows first (index only, no disk), so the on-disk probe
     // (one FUSE round trip per path) batches into a single background
@@ -485,6 +498,7 @@ final class IndexTree {
       final row = await _dao.find(prefix);
       if (row == null) {
         final probe = probes[probeIndex++];
+        moved?.added(currentId);
         currentId = await _db
             .into(_db.notes)
             .insert(
@@ -519,17 +533,18 @@ final class IndexTree {
   /// the content pipeline; the stored digest is reused when `(size,
   /// mtime)` prove the content unchanged, so our own save of a large note
   /// is not re-read end to end on every watcher event.
-  Future<({bool wrote, bool tree, NoteContent? content})> upsertFile(
+  Future<({bool wrote, NoteContent? content})> upsertFile(
     String root,
     String abs,
     String rel,
     DiskProbe probe, {
+    required MovedRows moved,
     NoteContent? expected,
   }) async {
     final parentRel = parentOf(rel);
     final parentId = parentRel.isEmpty
         ? 0
-        : await ensureDirChain(root, parentRel);
+        : await ensureDirChain(root, parentRel, moved);
     final existing = await _dao.find(rel);
     String? sha;
     NoteContent? content;
@@ -567,22 +582,21 @@ final class IndexTree {
             ),
           );
       await _store.replaceFileStems(id, p.basename(abs));
-      return (wrote: true, tree: true, content: content);
+      moved.added(parentId);
+      return (wrote: true, content: content);
     }
-    final tree =
+    final reshaped =
         existing.parent != parentId ||
         existing.name != p.basename(abs) ||
         existing.isDir; // a stale directory row at a file path
     final changed =
-        existing.parent != parentId ||
-        existing.name != p.basename(abs) ||
-        existing.isDir || // a stale directory row at a file path
+        reshaped ||
         existing.size != probe.size ||
         existing.modified != toStoredSecond(probe.modified) ||
         existing.sha256 != sha;
     if (!changed) {
       _log.debug('upsert "$rel": unchanged');
-      return (wrote: false, tree: false, content: null);
+      return (wrote: false, content: null);
     }
     _log.debug('upsert "$rel": update (parent "$parentRel")');
     await (_db.update(_db.notes)..where((t) => t.path.equals(rel))).write(
@@ -597,6 +611,7 @@ final class IndexTree {
         sha256: Value(sha),
       ),
     );
-    return (wrote: true, tree: tree, content: content);
+    reshaped ? moved.left() : moved.timed(parentId);
+    return (wrote: true, content: content);
   }
 }

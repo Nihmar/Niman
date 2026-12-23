@@ -273,7 +273,7 @@ final class LibraryController implements LibrarySession {
   int get revision => _changes.revision;
 
   /// Bumped after an index change that can move the tree's rows: a row
-  /// added, removed or reshaped, a pin, a folder synced — not a save's new
+  /// added, removed or reshaped, a pin — not a save's or a folder's new
   /// size and time, which only the field orders draw (#751).
   @override
   int get treeRevision => _changes.treeRevision;

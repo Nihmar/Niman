@@ -442,7 +442,7 @@ abstract interface class LibrarySession {
   int get revision;
 
   /// Bumped after an index change that can move the tree's rows (#751): a
-  /// row added, removed or reshaped, a pin, a folder synced. A save's new
+  /// row added, removed or reshaped, a pin. A save's or a folder's new
   /// size and time is not one — the name orders draw the same tree — and a
   /// tree that reads only [revision] would flatten again on every save.
   int get treeRevision;
@@ -457,9 +457,9 @@ abstract interface class LibrarySession {
 
   /// The folders whose rows moved since [since] — a [treeRevision] when
   /// [tree], a [revision] otherwise — by row id (0 = the root), or null when
-  /// any may have: a change that did not say which, or one too long ago to
-  /// remember. What a tree re-reads instead of every folder it shows
-  /// (#1132).
+  /// any may have: a change that did not say which — one that took a row from
+  /// its place never says — or one too long ago to remember. What a tree
+  /// re-reads instead of every folder it shows (#1132).
   Set<int>? foldersMovedSince(int since, {required bool tree});
 
   /// Fires with the new [treeRevision] after a change that may move the

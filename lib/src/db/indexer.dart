@@ -20,6 +20,7 @@ import 'package:niman/src/db/index_restem.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/index_tree.dart';
 import 'package:niman/src/db/index_work.dart';
+import 'package:niman/src/db/moved_rows.dart';
 import 'package:niman/src/db/read_cancel.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
@@ -123,11 +124,12 @@ final class Indexer {
   /// row id (0 = the root), read during that call — or null when it could
   /// have moved rows anywhere.
   ///
-  /// Only the writes of notes in place say: a reindex ([rescanFiles]) and a
-  /// pin ([applyFrontmatter]) reshape a row in its own folder and nowhere
-  /// else. A create, a rename, a scan answer null. A tree that re-reads the
-  /// folders named rather than every one it shows spends one read on a
-  /// note's new title, not one per open folder (#1132).
+  /// Named only when no row left its place: a reindex ([rescanFiles]), a pin
+  /// ([applyFrontmatter]), a file or a folder made ([applyEvents],
+  /// [resync]). A rename, a removal and a scan answer null. A tree that
+  /// re-reads the folders named rather than every one it shows spends one
+  /// read on a note's new title, not one per open folder (#1132), and has no
+  /// row to look for among those it holds.
   Set<int>? get changedFolders => _changedFolders;
   Set<int>? _changedFolders;
 
@@ -308,6 +310,7 @@ final class Indexer {
   Future<void> applyEvents(String root, List<String> paths) {
     return _synchronized(() async {
       var wrote = false;
+      final moved = MovedRows();
       final seen = <String>{};
       final absList = <String>[];
       final rels = <String>[];
@@ -352,7 +355,7 @@ final class Indexer {
       // Pair renames with unchanged content: the old row keeps its id (and
       // with it its FTS/tags/links rows) and is repointed at the new path.
       final paired = await _tree.pairRenames(root, live, gone, contents);
-      var tree = paired.isNotEmpty;
+      if (paired.isNotEmpty) moved.left();
       final pairedOld = <String>{for (final o in paired.values) o};
       // A paired note keeps its content rows only when it has a frontmatter
       // title: without one its search title is its filename, which the
@@ -368,7 +371,7 @@ final class Indexer {
         final newParentRel = parentOf(pair.key);
         final parentId = newParentRel.isEmpty
             ? 0
-            : await _tree.ensureDirChain(root, newParentRel);
+            : await _tree.ensureDirChain(root, newParentRel, moved);
         await (_db.update(
           _db.notes,
         )..where((t) => t.id.equals(oldRow.id))).write(
@@ -413,10 +416,9 @@ final class Indexer {
           );
           final abs = p.join(root, entry.key);
           final synced = known
-              ? await _tree.syncDirLevel(root, abs)
-              : await _tree.syncDirSubtree(root, abs);
+              ? await _tree.syncDirLevel(root, abs, moved)
+              : await _tree.syncDirSubtree(root, abs, moved);
           wrote |= synced.wrote;
-          tree |= synced.wrote;
           removed.addAll(synced.removed);
         } else {
           _log.debug('applyEvents: "${entry.key}" -> upsert file');
@@ -426,9 +428,9 @@ final class Indexer {
             entry.key,
             entry.value,
             expected: contents[entry.key],
+            moved: moved,
           );
           wrote |= result.wrote;
-          tree |= result.tree;
           if (result.content != null) changed.add(result.content!);
         }
       }
@@ -439,7 +441,7 @@ final class Indexer {
         if (deleted > 0) {
           _log.debug('applyEvents: pruned "$rel" ($deleted row(s))');
           removed.add(rel);
-          tree = true;
+          moved.left();
         }
         wrote |= deleted > 0;
       }
@@ -453,7 +455,7 @@ final class Indexer {
         // A new title, date or pin is drawn by the tree (#760).
         if (await _store.applyContent({c.rel: c}, paired: pairedKeep)) {
           wrote = true;
-          tree = true;
+          moved.drawn();
         }
       }
       // A pair that keeps its rows still reads its links from a new folder,
@@ -468,10 +470,7 @@ final class Indexer {
       // The notes this batch made answer the links that were waiting for
       // them (#974).
       await _store.dangling.flush();
-      if (wrote) {
-        final cb = onChanged;
-        if (cb != null) cb(tree ? IndexChange.tree : IndexChange.contents);
-      }
+      if (wrote) _changedIn(moved.change, moved.folders);
       if (removed.isNotEmpty) {
         final cb = onRemoved;
         if (cb != null) cb(removed);
@@ -633,12 +632,10 @@ final class Indexer {
         return;
       }
       _scan.touches.add([rel]);
-      final result = await _reconcile(root, abs, rel, 'resync');
+      final moved = MovedRows();
+      final result = await _reconcile(root, abs, rel, 'resync', moved);
       await _store.dangling.flush();
-      if (result.wrote) {
-        final cb = onChanged;
-        if (cb != null) cb(IndexChange.tree);
-      }
+      if (result.wrote) _changedIn(moved.change, moved.folders);
       if (result.removed.isNotEmpty) {
         final cb = onRemoved;
         if (cb != null) cb(result.removed);
@@ -648,12 +645,14 @@ final class Indexer {
 
   /// Reconciles one absolute path against disk and the index, returning
   /// whether the index changed and the top-level paths it pruned. [tag] is
-  /// the public entry point, kept in the log lines.
+  /// the public entry point, kept in the log lines; [moved] is told what
+  /// the writes did to the tree's rows.
   Future<({bool wrote, Set<String> removed})> _reconcile(
     String root,
     String abs,
     String rel,
     String tag,
+    MovedRows moved,
   ) async {
     // One background-isolate probe (a FUSE stat on Android is a round trip
     // that can take seconds cold, so it must not run on the UI isolate).
@@ -663,7 +662,7 @@ final class Indexer {
     );
     if (probe.isDir) {
       _log.debug('$tag: "$abs" -> resync dir "$rel"');
-      return await _tree.syncDirLevel(root, abs);
+      return await _tree.syncDirLevel(root, abs, moved);
     }
     if (probe.exists && _tree.awaited(rel)) {
       _log.debug('$tag: "$rel" -> its writer reads it');
@@ -671,9 +670,16 @@ final class Indexer {
     }
     if (probe.exists) {
       _log.debug('$tag: "$abs" -> upsert file "$rel"');
-      final result = await _tree.upsertFile(root, abs, rel, probe);
-      if (result.content != null) {
-        await _store.applyContent({rel: result.content!}, paired: const {});
+      final result = await _tree.upsertFile(
+        root,
+        abs,
+        rel,
+        probe,
+        moved: moved,
+      );
+      if (result.content case final content?
+          when await _store.applyContent({rel: content}, paired: const {})) {
+        moved.drawn();
       }
       return (wrote: result.wrote, removed: const <String>{});
     }
@@ -681,6 +687,7 @@ final class Indexer {
     final deleted = await _store.prune(rel);
     if (deleted > 0) {
       _log.debug('$tag: pruned "$rel" ($deleted row(s))');
+      moved.left();
       return (wrote: true, removed: <String>{rel});
     }
     return (wrote: false, removed: const <String>{});

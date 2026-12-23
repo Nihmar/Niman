@@ -313,8 +313,9 @@ void main() {
     expect(changes.last, IndexChange.tree);
   });
 
-  // #1132: a reindex in place moved rows in the note's own folder alone,
-  // and says so; a create could have moved them anywhere.
+  // #1132: a reindex in place moved rows in the note's own folder alone, and
+  // says so, and so does a create; a rename or a removal took a row from
+  // where it was, and names no folder.
   test('a change says which folders it moved rows in', () async {
     await indexer.fullScan(root.path);
     final docs = (await dao.find('docs'))!;
@@ -332,7 +333,73 @@ void main() {
     File(made).writeAsStringSync('new');
     await indexer.applyEvents(root.path, [made]);
     expect(heard.last.$1, IndexChange.tree);
+    expect(heard.last.$2, {0});
+
+    final renamed = p.join(root.path, 'docs', 'moved.md');
+    await File(made).rename(renamed);
+    await indexer.applyEvents(root.path, [made, renamed]);
+    expect(heard.last.$1, IndexChange.tree);
     expect(heard.last.$2, isNull);
+
+    File(renamed).deleteSync();
+    await indexer.applyEvents(root.path, [renamed]);
+    expect(heard.last.$1, IndexChange.tree);
+    expect(heard.last.$2, isNull);
+  });
+
+  test('a folder told of again names what it added, and its new time moves '
+      'no row', () async {
+    await indexer.fullScan(root.path);
+    final docs = (await dao.find('docs'))!;
+    final heard = <(IndexChange, Set<int>?)>[];
+    indexer.onChanged = (change) => heard.add((change, indexer.changedFolders));
+    final dir = Directory(p.join(root.path, 'docs'));
+
+    // The file told of first, by the app that wrote it; then its folder, by
+    // the watcher, which has a new time and nothing else.
+    final book = File(p.join(dir.path, 'made.epub'))..writeAsStringSync('x');
+    await indexer.applyEvents(root.path, [book.path]);
+    expect(heard.single.$1, IndexChange.tree);
+    expect(heard.single.$2, {docs.id});
+    await (db.update(db.notes)..where((t) => t.id.equals(docs.id))).write(
+      NotesCompanion(modified: Value(DateTime(2001))),
+    );
+    await indexer.applyEvents(root.path, [dir.path]);
+    expect(heard, hasLength(2));
+    expect(heard.last.$1, IndexChange.contents);
+    expect(heard.last.$2, {docs.parent}, reason: 'an order by time moves it');
+
+    // The folder told of alone: what is new in it is its own rows'.
+    File(p.join(dir.path, 'late.epub')).writeAsStringSync('y');
+    await indexer.resync(root.path, dir.path);
+    expect(heard.last.$1, IndexChange.tree);
+    expect(heard.last.$2, contains(docs.id));
+
+    // A folder made with a file in it: the folder it is in, and itself.
+    File(p.join(root.path, 'new', 'in.epub'))
+      ..createSync(recursive: true)
+      ..writeAsStringSync('z');
+    await indexer.applyEvents(root.path, [p.join(root.path, 'new', 'in.epub')]);
+    expect(heard.last.$1, IndexChange.tree);
+    expect(heard.last.$2, {0, (await dao.find('new'))!.id});
+
+    // A row gone from it.
+    book.deleteSync();
+    await indexer.resync(root.path, dir.path);
+    expect(heard.last.$1, IndexChange.tree);
+    expect(heard.last.$2, isNull);
+  });
+
+  test('a title read by a folder told of again is drawn', () async {
+    await indexer.fullScan(root.path);
+    final docs = (await dao.find('docs'))!;
+    final heard = <(IndexChange, Set<int>?)>[];
+    indexer.onChanged = (change) => heard.add((change, indexer.changedFolders));
+    File(p.join(root.path, 'docs', 'doc1.md'))
+        .writeAsStringSync('---\ntitle: A title\n---\n');
+    await indexer.resync(root.path, p.join(root.path, 'docs'));
+    expect(heard.single.$1, IndexChange.tree);
+    expect(heard.single.$2, contains(docs.id));
   });
 
   // #1132: the tree read 1 pinned note between two reads of 2 while a

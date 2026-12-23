@@ -9,6 +9,7 @@ import 'package:niman/src/db/index_content_store.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/index_scan.dart';
+import 'package:niman/src/db/moved_rows.dart';
 
 /// Writes the differences of a listing to the index's rows.
 final class IndexDiff {
@@ -50,6 +51,8 @@ final class IndexDiff {
   /// other half: a candidate from a directory the scan has already passed,
   /// asked only when this listing has none, and expected to consume the
   /// candidate it answers with.
+  ///
+  /// [moved], when given, is told what each write did to the tree's rows.
   Future<
     ({
       bool wrote,
@@ -67,6 +70,7 @@ final class IndexDiff {
     int scopeParentId = 0,
     bool deferDeletes = false,
     Future<Note?> Function(DiskEntry entry, String sha)? orphanLookup,
+    MovedRows? moved,
   }) async {
     final scopeParentRel = parentOf(scope);
     final entryRels = <String>{for (final e in entries) e.rel};
@@ -93,10 +97,12 @@ final class IndexDiff {
           newIds,
           e.rel,
         );
-        final changed =
+        final reshaped =
             prev.parent != parentId ||
             prev.name != e.name ||
-            prev.isDir != e.isDir ||
+            prev.isDir != e.isDir;
+        final changed =
+            reshaped ||
             prev.size != e.size ||
             prev.modified != toStoredSecond(e.modified) ||
             prev.sha256 != shas[e.rel];
@@ -113,6 +119,7 @@ final class IndexDiff {
             sha256: Value(shas[e.rel]),
           ),
         );
+        reshaped ? moved?.left() : moved?.timed(parentId);
         wrote = true;
         continue;
       }
@@ -164,6 +171,7 @@ final class IndexDiff {
         // the pairing already read that text. A titled note keeps its rows:
         // its title did not move (#352).
         if (pairing.title != null) pairedRels.add(e.rel);
+        moved?.left();
         wrote = true;
         continue;
       }
@@ -185,6 +193,7 @@ final class IndexDiff {
           );
       newIds[e.rel] = id;
       await _store.replaceFileStems(id, e.name, isDir: e.isDir);
+      moved?.added(parentId);
       wrote = true;
     }
     final removed = <String>{};
@@ -200,6 +209,7 @@ final class IndexDiff {
       if (deferDeletes) continue;
       await _store.prune(rel);
       removed.add(rel);
+      moved?.left();
       wrote = true;
     }
     return (
