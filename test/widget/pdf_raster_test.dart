@@ -2,6 +2,7 @@
 // the page count, and the file the printer writes.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -10,8 +11,11 @@ import 'package:niman/src/export/export_pdf.dart';
 import 'package:niman/src/export/pdf_breaks.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_raster.dart';
+import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/preview/math_cache.dart';
+
+import '../support/no_temp_folder.dart';
 
 /// A 2×2 PNG, every pixel red: the picture the fallback has to draw.
 const String _redPng =
@@ -35,6 +39,14 @@ List<Uint8List> _imageStreams(Uint8List pdf) {
     at = end;
   }
   return pages;
+}
+
+/// Whether a pixel of [rgb] is red.
+bool _hasRed(Uint8List rgb) {
+  for (var at = 0; at + 2 < rgb.length; at += 3) {
+    if (rgb[at] > 200 && rgb[at + 1] < 60 && rgb[at + 2] < 60) return true;
+  }
+  return false;
 }
 
 void main() {
@@ -206,17 +218,36 @@ void main() {
         images: <String, Uint8List>{'red.png': base64Decode(_redPng)},
       ),
     );
-    final rgb = _pageRgb(bytes!);
-    // A red pixel is somewhere on the page: without the decode-and-draw the
-    // picture would be the alt text, and no pixel would be red (H3).
-    var red = false;
-    for (var at = 0; at + 2 < rgb.length; at += 3) {
-      if (rgb[at] > 200 && rgb[at + 1] < 60 && rgb[at + 2] < 60) {
-        red = true;
-        break;
-      }
-    }
-    expect(red, isTrue);
+    // Without the decode-and-draw the picture would be the alt text, and no
+    // pixel would be red (H3).
+    expect(_hasRed(_pageRgb(bytes!)), isTrue);
+  });
+
+  testWidgets('pictures in memory are drawn, and with no engine nothing is '
+      'written', (tester) async {
+    await pumpTheme(tester);
+    Future<PdfExport> export(PdfPrinter printer) => exportNotePdf(
+      text: 'A red picture:\n\n![red](red.png)\n',
+      title: 'Red',
+      path: 'Red.md',
+      root: 'nowhere',
+      language: 'en',
+      printer: printer,
+      theme: theme,
+      mathCache: cache,
+      held: HeldPictures({
+        'red.png': TransferableTypedData.fromList([base64Decode(_redPng)]),
+      }),
+    );
+    final drawn = await tester.runAsync(
+      () => withoutTempFolder(() => export(const _NoEngine())),
+    );
+    expect(drawn!.selectable, isFalse);
+    expect(_hasRed(_pageRgb(drawn.payload.bytes)), isTrue);
+    // An engine that fails was given them, and they are still drawn.
+    final fallen = await tester.runAsync(() => export(const _Fails()));
+    expect(fallen!.engineFailure, isNotNull);
+    expect(_hasRed(_pageRgb(fallen.payload.bytes)), isTrue);
   });
 
   testWidgets('a print that fails draws the note instead', (tester) async {
@@ -352,4 +383,19 @@ final class _Fails implements PdfPrinter {
     String pdfPath, {
     PdfPaper paper = PdfPaper.a4,
   }) async => const PdfFailed('the engine exited with 2');
+}
+
+/// A machine with nothing to print with.
+final class _NoEngine implements PdfPrinter {
+  const new();
+
+  @override
+  Future<bool> get canPrint async => false;
+
+  @override
+  Future<PdfOutcome> print(
+    String htmlPath,
+    String pdfPath, {
+    PdfPaper paper = PdfPaper.a4,
+  }) async => const PdfNoEngine();
 }
