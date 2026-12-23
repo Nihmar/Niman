@@ -472,10 +472,31 @@ flowchart TD
       ]);
     });
 
+    test('a %% in a text is read and written back with it', () {
+      const body =
+          'sequenceDiagram\ntitle T %% t\nactor A as Al %% a\n'
+          'box Aqua Us %% u\nparticipant B\nend %% closed\n'
+          'loop x %% l\nA->>B: 200 %% or 202\nNote over A: n %% n\n'
+          'end %% ended';
+      final read = readDraft(body) as DraftOk;
+      final draft = read.draft as SequenceDraft;
+      expect(draft.keptLines, ['title T %% t', '%% closed', '%% ended']);
+      expect(draft.participant('A')!.label, 'Al %% a');
+      expect(draft.boxes.single.title, 'Us %% u');
+      expect(draft.items.whereType<BlockDraft>().single.label, 'x %% l');
+      expect(
+        draft.items.whereType<MessageDraft>().single.text,
+        '200 %% or 202',
+      );
+      expect(draft.items.whereType<NoteDraft>().single.text, 'n %% n');
+      final again = readDraft(writeDraft(draft)) as DraftOk;
+      expect(again.draft, draft);
+    });
+
     test('lines where they were, after their statement', () {
       final draft = sequence(
         '%% before\nsequenceDiagram\ntitle T\nactor A\n%% on A\n'
-        'box Red\n%% in\nparticipant B\nend %% out\nA->>B: hi %% why\n'
+        'box Red\n%% in\nparticipant B\nend %% out\nA->>B: hi\n%% why\n'
         'link B: Page @ https://example.org\nactivate Z\nB->>A: ho\n'
         'participant C\nautonumber soon\nB->>A: he',
       );

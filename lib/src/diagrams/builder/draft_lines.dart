@@ -5,6 +5,7 @@ library;
 import 'package:niman/src/diagrams/builder/draft_issue.dart';
 import 'package:niman/src/diagrams/builder/draft_read.dart';
 import 'package:niman/src/diagrams/mermaid_lines.dart';
+import 'package:niman/src/diagrams/sequence_comment.dart';
 
 /// A line of a body that is not blank: its 1-based number and its text
 /// without the indentation. A `kept` one is what the drawing parser drops: a
@@ -12,7 +13,7 @@ import 'package:niman/src/diagrams/mermaid_lines.dart';
 typedef BodyLine = ({int number, String text, bool kept});
 
 /// The non-blank lines of [body]. A comment after a statement is a line of
-/// its own, after it.
+/// its own, after it; in a sequence, one after a text is part of the text.
 List<BodyLine> readBodyLines(String body) {
   final raw = body.split('\n');
   final lines = <BodyLine>[];
@@ -32,10 +33,18 @@ List<BodyLine> readBodyLines(String body) {
       at = close + 1;
     }
   }
+  var sawHeader = false;
+  var isSequence = false;
   for (; at < raw.length; at++) {
-    final statement = stripMermaidComment(raw[at]);
+    final statement = isSequence
+        ? stripSequenceComment(raw[at])
+        : stripMermaidComment(raw[at]);
     final comment = raw[at].substring(statement.length).trim();
     if (statement.trim().isNotEmpty) {
+      if (!sawHeader) {
+        sawHeader = true;
+        isSequence = statement.trim().toLowerCase() == 'sequencediagram';
+      }
       lines.add((number: at + 1, text: statement.trim(), kept: false));
     }
     if (comment.isNotEmpty) {

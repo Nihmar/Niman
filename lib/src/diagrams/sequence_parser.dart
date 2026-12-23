@@ -11,6 +11,7 @@ library;
 import 'package:niman/src/diagrams/css_color.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_lines.dart';
+import 'package:niman/src/diagrams/sequence_comment.dart';
 import 'package:niman/src/diagrams/sequence_model.dart';
 
 /// Parses a sequence body (the fence's content, header included).
@@ -169,7 +170,7 @@ final class _SequenceParser {
     final lines = source.split('\n');
     var sawHeader = false;
     for (var index = mermaidBodyStart(lines); index < lines.length; index++) {
-      final line = stripMermaidComment(lines[index]).trim();
+      final line = stripSequenceComment(lines[index]).trim();
       if (line.isEmpty) continue;
       if (!sawHeader) {
         if (_firstWord(line).toLowerCase() != 'sequencediagram') {

@@ -138,9 +138,10 @@ diagram of the corpus passes it or is refused with its line.
   after its step and nothing but participants and comments goes in a `box`;
   the word before a box's title is a colour wherever a browser would take it
   for one. A `click` or a `link` written before what it names is refused, since
-  its meaning would change (`unmet` in the parsed models). One reading still
-  differs, and did before: in a sequence Niman takes a `%%` after a text for a
-  comment, and Mermaid for part of the text.
+  its meaning would change (`unmet` in the parsed models). In a sequence a
+  `%%` after a text is part of it, as Mermaid has it, where Niman took it for
+  a comment (`sequence_comment.dart`); after the colour of a `rect`, which is
+  no text, it is still one.
 - **Moving without dragging.** A row's menu has *Move up* and *Move down*
   (`row_moves.dart`), for the keyboard and a screen reader.
 - **Two faults of the engine** came up on the way: a quoted subgraph title was

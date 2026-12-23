@@ -1646,7 +1646,8 @@ Insert.
   `link`, an accessibility text, a sequence's title, a directive
   (`%%{init: …}%%`) and the front matter. It says what it comes after, and is
   written back after it. If that is deleted the line stays where it was; its
-  own menu deletes it. A comment at the end of a line goes on the line below;
+  own menu deletes it. A comment at the end of a line goes on the line below
+  (after a sequence's text a `%%` is no comment: Mermaid reads it as text);
   a `click` whose step was moved further down goes after the step, and a
   `link` or a title written in a `box` after the box, where every Mermaid app
   reads them. A participant's links are deleted with it.

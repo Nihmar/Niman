@@ -172,9 +172,51 @@ void main() {
   test('front matter and comments come before the header', () {
     final diagram = _sequence(
       '---\ntitle: x\n---\n%% a note\n'
-      'sequenceDiagram\nA->>B: "50%% off" %% gone',
+      'sequenceDiagram\nA->>B: "50%% off" %% kept',
     );
-    expect(_messages(diagram).single.text, '"50%% off"');
+    expect(_messages(diagram).single.text, '"50%% off" %% kept');
+  });
+
+  test('a %% in a text is text, and anywhere else a comment', () {
+    // As Mermaid's own parser reads each.
+    SequenceDiagram read(String line) =>
+        _sequence('sequenceDiagram %% why\n$line\nA->>B: z');
+    expect(_messages(read('A->>B: 200 %% or 202')).first.text, '200 %% or 202');
+    expect(_messages(read('A->>B: %% x')).first.text, '%% x');
+    expect(_messages(read('A->>B %% x')).first.text, isEmpty);
+    expect(_messages(read('A->>B: a %%{init: {}}%%')).first.text, 'a');
+    expect(
+      (read('Note over A: a %% b').items.first as SequenceNote).text,
+      'a %% b',
+    );
+    for (final (line, label) in [
+      ('participant A as Al %% x', 'Al %% x'),
+      ('actor A as Al %% x', 'Al %% x'),
+      ('participant A %% as x', 'A'),
+    ]) {
+      expect(read(line).participants.first.label, label, reason: line);
+    }
+    final block = read('alt a %% b\nelse %% c\nend %% d').items.first;
+    expect((block as SequenceBlock).sections.map((section) => section.label), [
+      'a %% b',
+      '%% c',
+    ]);
+    expect(
+      read('box Aqua Us %% x\nparticipant A\nend %% y').boxes.single.title,
+      'Us %% x',
+    );
+    expect(read('title Hi %% x').skipped, ['title Hi %% x']);
+    for (final line in [
+      'autonumber 5 %% x',
+      'activate A %% x',
+      'deactivate A %% x',
+      'rect pink %% x\nend',
+      '%% A->>B: x',
+    ]) {
+      final diagram = read(line);
+      expect(diagram.skipped, isEmpty, reason: line);
+      expect(diagram.participants, hasLength(2), reason: line);
+    }
   });
 
   test('a block left open names the line it opened on', () {
