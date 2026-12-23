@@ -76,6 +76,12 @@ abstract final class ActivityFeed {
   /// The events of every library, as they happen.
   static Stream<ActivityEvent> get events => _events.stream;
 
+  /// Tells that a note was made by hand in the library at [root]; none is
+  /// open when it is null.
+  static void noteMade(String? root) {
+    if (root != null) tell(NoteMade(root));
+  }
+
   /// Tells [event].
   static void tell(ActivityEvent event) => _events.add(event);
 }

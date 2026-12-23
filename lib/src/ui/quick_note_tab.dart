@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/name_dialog.dart';
@@ -66,6 +67,7 @@ final class _QuickNoteTabState extends State<QuickNoteTab> {
       parentPath: widget.newItemRule.folder,
       name: name,
     );
+    ActivityFeed.noteMade(widget.controller.root);
     await ops.setQuickNotePath(path: row.path);
     widget.controller.notify();
     if (!mounted) return;

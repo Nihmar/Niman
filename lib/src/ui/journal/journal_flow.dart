@@ -9,6 +9,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/journal/journal_days.dart';
@@ -289,6 +290,7 @@ final class JournalFlow {
       });
       await counters?.save();
       _log.info('journal: made ${journalDayLabel(day)} (${row.path})');
+      ActivityFeed.noteMade(controller.root);
       onCreated(row.path, rendered.caret, newTab: newTab);
     });
   }

@@ -1,8 +1,11 @@
 // A word-count goal per note (#1471): the `goal:` of the properties shows as
 // progress next to the word count in the status row.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
+import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_frontmatter_head.dart';
@@ -11,18 +14,23 @@ import 'package:niman/src/ui/note_view.dart';
 
 int? _goal(String text) => wordGoalOf(SourceBuffer.fromText(text));
 
-Widget _app(String note) => MaterialApp(
-  home: Scaffold(
-    body: NoteView(
-      path: '/notes/goal.md',
-      options: const NoteEditorOptions(
-        showLineNumbers: false,
-        autofocusEditor: false,
+Widget _app(String note, {String? library, String path = '/notes/goal.md'}) =>
+    MaterialApp(
+      home: Scaffold(
+        body: NoteView(
+          path: path,
+          options: const NoteEditorOptions(
+            showLineNumbers: false,
+            autofocusEditor: false,
+          ),
+          services: NoteServices(
+            readNote: (_) async => note,
+            writeNote: (_, _) async {},
+            libraryRoot: library,
+          ),
+        ),
       ),
-      services: NoteServices(readNote: (_) async => note),
-    ),
-  ),
-);
+    );
 
 void main() {
   setUp(() => NoteView.statsDelayOverride = Duration.zero);
@@ -43,6 +51,86 @@ void main() {
       expect(_goal('---\ngoal: -5\n---\n'), isNull);
       expect(_goal('---\ngoal: 12.5\n---\n'), isNull);
       expect(_goal('goal: 100\n'), isNull, reason: 'not in the properties');
+    });
+  });
+
+  group('the words written are told to the activity record (#1576)', () {
+    late int written;
+    setUp(() {
+      written = 0;
+      final events = ActivityFeed.events.listen((event) {
+        if (event is WordsWritten) written += event.words;
+      });
+      addTearDown(events.cancel);
+    });
+
+    Future<MarkdownSourceViewState> open(
+      WidgetTester tester, {
+      String? library,
+      String path = '/notes/goal.md',
+    }) async {
+      await tester.pumpWidget(
+        _app('one two three\n', library: library, path: path),
+      );
+      await tester.pumpAndSettle();
+      return tester.state<MarkdownSourceViewState>(
+        find.byType(MarkdownSourceView),
+      );
+    }
+
+    testWidgets('typed, not pasted, and not lost by a cut and a paste', (
+      tester,
+    ) async {
+      String? clipboard = 'a pasted sentence';
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'Clipboard.setData') {
+            clipboard = (call.arguments as Map)['text'] as String?;
+          }
+          return call.method == 'Clipboard.getData'
+              ? <String, dynamic>{'text': clipboard}
+              : null;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        ),
+      );
+      final view = await open(tester, library: '/notes')
+        ..replaceText(0, 0, 'four five six ');
+      expect(written, 3);
+      view.placeCaret(0);
+      await view.editor.typing.paste();
+      expect(view.widget.buffer.text, startsWith('a pasted sentencefour'));
+      expect(written, 3);
+      view.undo();
+      expect(written, 3);
+      view.select(const SelectionModel(anchor: 0, extent: 9));
+      await view.editor.typing.cutSelection();
+      expect(clipboard, 'four five');
+      expect(written, 1);
+      await view.editor.typing.paste();
+      expect(written, 3);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('of a note of the library only, and no todo.txt', (
+      tester,
+    ) async {
+      for (final (library, path) in [
+        (null, '/notes/a.md'),
+        ('/other', '/notes/b.md'),
+        ('/notes', '/notes/todo.txt'),
+      ]) {
+        final view = await open(tester, library: library, path: path)
+          ..replaceText(0, 0, 'four ');
+        expect(view.widget.buffer.text, startsWith('four '));
+        expect(written, 0, reason: path);
+        await tester.pumpWidget(const SizedBox());
+      }
     });
   });
 

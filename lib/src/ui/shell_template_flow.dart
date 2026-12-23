@@ -6,6 +6,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/frontmatter/edit.dart';
@@ -318,6 +319,7 @@ final class ShellTemplateFlow {
                 content: content,
               );
       });
+      if (!directives.append) ActivityFeed.noteMade(controller.root);
       await counters?.save();
       if (!context.mounted) return;
       // A template whose frontmatter does not parse declares nothing, and

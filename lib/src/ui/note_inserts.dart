@@ -49,7 +49,7 @@ final class NoteInserts {
   bool insertAttachmentLinks(String text) {
     final surface = this.surface();
     if (!mounted() || !canInsert() || surface == null) return false;
-    surface.replaceSelection(text);
+    surface.notWritten(() => surface.replaceSelection(text));
     focus();
     onInserted();
     return true;
@@ -78,7 +78,7 @@ final class NoteInserts {
     final buffer = surface.buffer;
     final at = surface.selection.clampTo(buffer.length);
     final before = buffer.length;
-    surface.replaceSelection(text);
+    surface.notWritten(() => surface.replaceSelection(text));
     // What the note stored, which a Windows clipboard's `\r\n` pasted into
     // an LF note is shorter than.
     final stored = buffer.length - before + (at.end - at.start);
@@ -104,9 +104,9 @@ final class NoteInserts {
     if (buffer.substring(pasted.start, end) != pasted.text) return;
     if (surface.history.lastStepInserted(pasted.start, pasted.text) &&
         surface.undo()) {
-      surface.replaceSelection(text);
+      surface.notWritten(() => surface.replaceSelection(text));
     } else {
-      surface.replaceRange(pasted.start, end, text);
+      surface.notWritten(() => surface.replaceRange(pasted.start, end, text));
     }
     focus();
   }
