@@ -64,7 +64,8 @@ typedef GatherGroup = ({int order, String title, int position});
 /// Gathers [marks], the highlights and annotations of the file at [path],
 /// under [heading], grouped by what [groupOf] says of their place, in the
 /// order of the file: the section to copy or to keep ([gatheredStart] to
-/// [gatheredEnd]); empty when there is nothing to gather.
+/// [gatheredEnd]); empty when there is nothing to gather. A bookmark is a
+/// place to come back to, not something made of the file: it is left out.
 ///
 /// [unlabelled] names a mark whose link has no name of its own.
 String gatherMarks({
@@ -75,10 +76,11 @@ String gatherMarks({
   required String heading,
   required String unlabelled,
 }) {
-  if (marks.isEmpty) return '';
   final entries = [
-    for (final mark in marks) (mark: mark, group: groupOf(mark.place)),
+    for (final mark in marks)
+      if (!mark.isBookmark) (mark: mark, group: groupOf(mark.place)),
   ]..sort(_inOrder);
+  if (entries.isEmpty) return '';
   final out = StringBuffer('$gatheredStart\n\n## ${_line(heading)}\n');
   int? current;
   for (final (:mark, :group) in entries) {

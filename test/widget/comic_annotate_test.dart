@@ -33,9 +33,10 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/comic_builder.dart';
+import '../fakes/no_bookmarks.dart';
 
 /// Marks set by the test, the one opened recorded.
-final class _Marks implements AnnotationMarkSource {
+final class _Marks with NoBookmarks implements AnnotationMarkSource {
   List<AnnotationMark> marks = const [];
   final List<AnnotationMark> opened = [];
 

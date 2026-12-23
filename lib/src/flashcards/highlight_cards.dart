@@ -24,10 +24,11 @@ import 'package:niman/src/links/place_link.dart';
 /// The category a deck made for a book sits under until it is told another.
 const String defaultHighlightDeckCategory = 'Books';
 
-/// The marks of [marks] a card can be made of: those that quote a passage.
+/// The marks of [marks] a card can be made of: those that quote a passage. A
+/// bookmark quotes one only to find its place.
 List<AnnotationMark> cardMarks(Iterable<AnnotationMark> marks) => [
   for (final mark in marks)
-    if (_oneLine(mark.quote).isNotEmpty) mark,
+    if (!mark.isBookmark && _oneLine(mark.quote).isNotEmpty) mark,
 ];
 
 /// The link of [mark] back to its place in the file at library-relative

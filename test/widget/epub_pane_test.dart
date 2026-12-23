@@ -38,6 +38,7 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
+import '../fakes/kept_bookmarks.dart';
 import '../fakes/text_tops.dart';
 
 void main() {
@@ -1463,7 +1464,8 @@ void main() {
 }
 
 /// Marks set by the test, a change fired by it, the marks opened recorded.
-final class _FakeMarks implements AnnotationMarkSource {
+final class _FakeMarks with KeptBookmarks implements AnnotationMarkSource {
+  @override
   List<AnnotationMark> marks = const [];
   final List<AnnotationMark> opened = [];
   final StreamController<Object?> _changes = StreamController.broadcast();

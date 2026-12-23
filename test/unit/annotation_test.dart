@@ -115,6 +115,45 @@ void main() {
     });
   });
 
+  group('a bookmark (#1573)', () {
+    const bookmark = Annotation(
+      path: 'Books/Dune.pdf',
+      place: passage,
+      label: 'The spice',
+      quote: 'The spice #must',
+      bookmark: true,
+    );
+
+    test('is its quote and link alone, its name the label', () {
+      expect(
+        bookmark.toMarkdown(linkType: LinkType.wikilink),
+        r'> The spice \#must'
+        '\n'
+        '> — [[Books/Dune.pdf#page=34&chars=120-180&bookmark=1'
+        '|The spice]]\n',
+      );
+      expect(
+        bookmark.toMarkdown(linkType: LinkType.markdown),
+        endsWith(
+          '> — [The spice](Books/Dune.pdf#page=34&chars=120-180&bookmark=1)\n',
+        ),
+      );
+    });
+
+    test('with nothing to quote, it is its link', () {
+      const bare = Annotation(
+        path: 'Books/Dune.pdf',
+        place: PdfLocation(page: 3),
+        label: 'Page 3',
+        bookmark: true,
+      );
+      expect(
+        bare.toMarkdown(linkType: LinkType.wikilink),
+        '> — [[Books/Dune.pdf#page=3&bookmark=1|Page 3]]\n',
+      );
+    });
+  });
+
   group('a comic page or area (#1420)', () {
     final jpeg = Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xD9]);
     const area = (left: 52.0, top: 27.0, right: 96.0, bottom: 50.0);

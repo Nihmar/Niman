@@ -172,6 +172,60 @@ void main() {
     });
   });
 
+  group('a bookmark (#1573)', () {
+    const bookmarks =
+        '## Dune, p. 3\n'
+        '\n'
+        '> A passage.\n'
+        '> — [[Books/Dune.pdf#page=3&chars=4-9|Dune, p. 3]]\n'
+        '\n'
+        'A comment.\n'
+        '\n'
+        '> The spice must\n'
+        '> — [[Books/Dune.pdf#page=4&chars=0-14&bookmark=1|Spice]]\n'
+        '\n'
+        '> — [Page 5](Books/Dune.pdf#page=5&bookmark=1)\n';
+
+    test('is its own quote, named by its label, and no comment', () {
+      final links = annotationLinksIn(bookmarks);
+      expect([for (final l in links) l.bookmark], [false, true, true]);
+      expect(links.first.comment, 'A comment.');
+      final spice = links[1];
+      expect(spice.title, isNull);
+      expect(spice.label, 'Spice');
+      expect(spice.quote, 'The spice must');
+      expect(
+        spice.place,
+        const PdfLocation(page: 4, chars: (start: 0, end: 14)),
+      );
+      expect(
+        bookmarks.substring(spice.offset, spice.end),
+        '> The spice must\n'
+        '> — [[Books/Dune.pdf#page=4&chars=0-14&bookmark=1|Spice]]\n',
+      );
+      expect(links.last.label, 'Page 5');
+      expect(links.last.quote, isEmpty);
+    });
+
+    test('is no highlight, whatever else its link says', () {
+      final link = annotationLinksIn(
+        '> — [[a.pdf#page=4&highlight=green&bookmark=1|x]]\n',
+      ).single;
+      expect(link.bookmark, isTrue);
+      expect(link.highlight, isNull);
+    });
+
+    test('a key that says otherwise makes none', () {
+      for (final key in ['bookmark=0', 'bookmark=10', 'xbookmark=1']) {
+        expect(
+          annotationLinksIn('[[a.pdf#page=4&$key|x]]\n').single.bookmark,
+          isFalse,
+          reason: key,
+        );
+      }
+    });
+  });
+
   test('a comic annotation with its picture: the link and area, at its '
       'heading (#1420)', () {
     const comic =

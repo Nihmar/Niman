@@ -72,6 +72,20 @@ void main() {
     expect(cardMarks([mark(quote: ''), mark()]).length, 1);
   });
 
+  test('a bookmark makes no card, whatever it quotes (#1573)', () {
+    const bookmark = AnnotationMark(
+      note: 'Annotations/Dune - Annotation.md',
+      offset: 0,
+      end: 20,
+      place: PdfLocation(page: 34, chars: (start: 0, end: 9)),
+      quote: 'The spice',
+      label: 'Spice',
+      bookmark: true,
+    );
+    expect(cardMarks([bookmark]), isEmpty);
+    expect(cards([bookmark]), isEmpty);
+  });
+
   test('a card the deck holds is not made again; two of one place, once', () {
     final first = cards([mark(), mark(page: 40)]);
     expect(first.length, 2);

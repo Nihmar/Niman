@@ -10,6 +10,7 @@ import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_gather.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/annotation_picture.dart';
+import 'package:niman/src/annotations/bookmark_notes.dart';
 import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
@@ -471,6 +472,124 @@ void main() {
         read('Notes/Deep.md'),
         contains('\n![](../Attachments/Saga%20-%20p12%20-%204f3a.jpg)\n'),
       );
+    });
+  });
+
+  group('bookmarks (#1573)', () {
+    late BookmarkNotes bookmarks;
+    setUp(() => bookmarks = BookmarkNotes(companions));
+
+    Annotation bookmark(int page, String name) => Annotation(
+      path: 'Books/Dune.pdf',
+      place: PdfLocation(page: page, chars: (start: 0, end: 9)),
+      label: name,
+      quote: 'Passage $page.',
+      bookmark: true,
+    );
+    Future<List<AnnotationMark>> marks() =>
+        companions.marksOf('Books/Dune.pdf');
+    Future<List<String?>> names() async => [
+      for (final mark in await marks())
+        if (mark.isBookmark) mark.label,
+    ];
+
+    test('the first makes the note, and each is read back', () async {
+      final written = await write(bookmark(4, 'Spice'));
+      await write(bookmark(5, 'Worms'));
+      expect(written.path, 'Annotations/Dune - Annotation.md');
+      final read = await marks();
+      expect([for (final m in read) m.isBookmark], [true, true]);
+      expect(await names(), ['Spice', 'Worms']);
+      expect(read.first.quote, 'Passage 4.');
+      expect(read.first.isHighlight, isFalse);
+    });
+
+    test('renamed, only its name is another', () async {
+      await write(on('Books/Dune.pdf', 3, 'A comment.'));
+      await write(bookmark(4, 'Spice'));
+      await write(bookmark(5, 'Worms'));
+      final path = (await companions.of('Books/Dune.pdf')).single;
+      final before = read(path);
+      final mark = (await marks())[1];
+      await bookmarks.rename(mark, '  The [great]  | sand\n');
+      expect(
+        read(path),
+        before.replaceFirst('|Spice]]', '|The (great) - sand]]'),
+      );
+      expect(await names(), ['The (great) - sand', 'Worms']);
+    });
+
+    test('a name that would take the link with it is refused', () async {
+      await write(bookmark(4, 'Spice'));
+      final path = (await companions.of('Books/Dune.pdf')).single;
+      final source = read(path)
+          .replaceAll(RegExp(r'\[\[(Books/Dune\.pdf#[^|]*)\|Spice\]\]'), '')
+          .trimRight();
+      await ops.saveNote(
+        path,
+        '$source [Spice](../Books/Dune.pdf#page=4&chars=0-9&bookmark=1)\n',
+      );
+      await ops.writer.indexed;
+      final before = read(path);
+      final mark = (await marks()).single;
+      await expectLater(bookmarks.rename(mark, r'back\'), throwsStateError);
+      expect(read(path), before);
+    });
+
+    for (final crlf in [false, true]) {
+      test('taken out and put back, the note is the bytes it was '
+          '(${crlf ? 'CRLF' : 'LF'})', () async {
+        await write(on('Books/Dune.pdf', 3, 'A comment.'));
+        await write(bookmark(4, 'Spice'));
+        await write(bookmark(5, 'Worms'));
+        final path = (await companions.of('Books/Dune.pdf')).single;
+        if (crlf) await ops.saveNote(path, read(path).replaceAll('\n', '\r\n'));
+        final before = read(path);
+        final mark = (await marks()).firstWhere((m) => m.label == 'Spice');
+        final removed = await bookmarks.remove(mark);
+        expect(await names(), ['Worms']);
+        expect(read(path), contains('A comment.'));
+        await bookmarks.putBack(removed);
+        expect(read(path), before);
+      });
+    }
+
+    test('put back in a note changed since, it is at its end', () async {
+      await write(bookmark(4, 'Spice'));
+      await write(bookmark(5, 'Worms'));
+      final removed = await bookmarks.remove((await marks()).first);
+      await write(bookmark(6, 'Late'));
+      await bookmarks.putBack(removed);
+      expect(await names(), ['Worms', 'Late', 'Spice']);
+    });
+
+    test('a note edited since is not changed blindly', () async {
+      await write(bookmark(4, 'Spice'));
+      final mark = (await marks()).single;
+      final path = mark.note;
+      final edited = read(path)
+          .replaceFirst('---\n\n', '---\n\nA preface.\n\n');
+      await ops.saveNote(path, edited);
+      await expectLater(bookmarks.remove(mark), throwsStateError);
+      await expectLater(bookmarks.rename(mark, 'x'), throwsStateError);
+      expect(read(path), edited);
+      final highlight = (await marks()).single;
+      expect(highlight.label, 'Spice');
+    });
+
+    test('a highlight is not renamed as one', () async {
+      await write(
+        const Annotation(
+          path: 'Books/Dune.pdf',
+          place: PdfLocation(page: 4),
+          label: 'p. 4',
+          quote: 'Passage.',
+          highlight: HighlightColour.green,
+        ),
+      );
+      final mark = (await marks()).single;
+      await expectLater(bookmarks.rename(mark, 'x'), throwsStateError);
+      await expectLater(bookmarks.remove(mark), throwsStateError);
     });
   });
 
