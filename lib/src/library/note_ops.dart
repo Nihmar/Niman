@@ -13,6 +13,7 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/editor/outline.dart' show OutlineEntry;
+import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/home/home_layout.dart';
@@ -72,6 +73,7 @@ final class NoteOps implements NoteOperations {
        _dao = NoteDao(db),
        _finder = NoteFinder(db),
        _resolver = LinkResolver(db),
+       _fields = FieldRepo(db),
        history = NoteHistory(root: root, config: config) {
     writer = NoteWriter(root: root, indexer: indexer, history: history);
     // A note the writer is about to read into the index is left to it by
@@ -109,6 +111,9 @@ final class NoteOps implements NoteOperations {
   /// Resolves links against the index, for the links a move has to follow.
   final LinkResolver _resolver;
 
+  /// The notes' properties, for the companions of what moves (#1573).
+  final FieldSource _fields;
+
   /// The views holding files open (#833): a rename, a move, a delete or a
   /// sync's swap waits for every view of the file, or of a file under the
   /// folder, to let go of it, and hands it back after.
@@ -135,6 +140,7 @@ final class NoteOps implements NoteOperations {
     root: root,
     dao: _dao,
     resolver: _resolver,
+    fields: _fields,
     indexer: indexer,
     history: history,
     config: config,

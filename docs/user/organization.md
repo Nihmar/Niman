@@ -1247,7 +1247,8 @@ To export it, export the companion note ([export](export.md)).
 
 A companion is a plain note that names its file in its frontmatter,
 `annotates: "[[Books/Dune.pdf]]"` — not by its name or its folder: it can
-live anywhere and be renamed, and you can write one by hand. The first
+live anywhere and be renamed, and you can write one by hand. When the file
+is renamed or moved in Niman the property follows it, as the links do. The first
 annotation of a file that has none makes one in the **annotations folder**
 (Settings → Folders and paths, `Annotations` by default), named after the
 file: `Dune - Annotation.md`. Later ones are added at its end. A file with

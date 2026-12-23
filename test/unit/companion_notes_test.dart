@@ -318,6 +318,78 @@ void main() {
     );
   });
 
+  group('a file renamed or moved keeps its companions (#1573)', () {
+    Future<void> settled() async {
+      await ops.linkQuestion;
+      await ops.writer.indexed;
+    }
+
+    Future<void> note(String name, String annotates, {String body = 'x\n'}) =>
+        ops.createNote(
+          parentPath: '',
+          name: name,
+          content: '---\nmood: calm\n$annotates # mine\n---\n$body',
+        );
+
+    test('renamed, its marks are found and the rest is as written', () async {
+      final path = (await write(on('Books/Dune.pdf', 9))).path;
+      final before = read(path);
+      await ops.rename('Books/Dune.pdf', 'Arrakis.pdf');
+      await settled();
+      expect(await companions.of('Books/Dune.pdf'), isEmpty);
+      expect(await companions.of('Books/Arrakis.pdf'), [path]);
+      expect(await companions.marksOf('Books/Arrakis.pdf'), hasLength(1));
+      expect(
+        read(path),
+        before.replaceAll('Books/Dune.pdf', 'Books/Arrakis.pdf'),
+      );
+    });
+
+    test('a companion with no link to it follows too, however it names '
+        'it', () async {
+      await note('A', 'annotates: "[[Books/Dune.pdf]]"');
+      await note('B', "annotates: '[[Dune.pdf]]'");
+      await note('C', 'annotates: Books/Dune.pdf');
+      await note('D', 'annotates: "[the book](Books/Dune.pdf)"');
+      await note('E', 'annotates: ["[[Dune.pdf]]", "[[Books/Emma.pdf]]"]');
+      await ops.writer.indexed;
+      expect(await companions.of('Books/Dune.pdf'), hasLength(5));
+      await ops.rename('Books/Dune.pdf', 'Arrakis.pdf');
+      await settled();
+      String line(String name) => read('$name.md').split('\n')[2];
+      expect(line('A'), 'annotates: "[[Books/Arrakis.pdf]]" # mine');
+      expect(line('B'), 'annotates: "[[Arrakis.pdf]]" # mine');
+      expect(line('C'), 'annotates: Books/Arrakis.pdf # mine');
+      expect(line('D'), 'annotates: "[the book](Books/Arrakis.pdf)" # mine');
+      expect(
+        line('E'),
+        'annotates: ["[[Arrakis.pdf]]", "[[Books/Emma.pdf]]"] # mine',
+      );
+      expect(await companions.of('Books/Arrakis.pdf'), hasLength(5));
+    });
+
+    test("its folder renamed, and another's companion is left", () async {
+      final path = (await write(on('Books/Dune.pdf', 9))).path;
+      await note('Other', 'annotates: "[[Elsewhere/Dune.pdf]]"');
+      await ops.writer.indexed;
+      final other = read('Other.md');
+      await ops.rename('Books', 'Shelf');
+      await settled();
+      expect(await companions.of('Shelf/Dune.pdf'), [path]);
+      expect(await companions.marksOf('Shelf/Dune.pdf'), hasLength(1));
+      expect(read('Other.md'), other);
+    });
+
+    test('left alone where links are never updated', () async {
+      await ops.config.update((c) => c.copyWith(linkUpdate: LinkUpdate.never));
+      final path = (await write(on('Books/Dune.pdf', 9))).path;
+      final before = read(path);
+      await ops.rename('Books/Dune.pdf', 'Arrakis.pdf');
+      await settled();
+      expect(read(path), before);
+    });
+  });
+
   group('a comic annotation with its picture (#1420)', () {
     final stored = AnnotationPicture(
       bytes: Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xD9]),
