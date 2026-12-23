@@ -235,6 +235,10 @@ final class HungarianStrings extends Strings {
       'Parancsok, Markdown puska, változási napló, diagnosztika';
   @override
   String get settingsSectionDiagnostics => 'Diagnosztika';
+  @override
+  String get settingsScopeDevice => 'csak ezen az eszközön';
+  @override
+  String get settingsScopeLibrary => 'ehhez a könyvtárhoz, minden eszközön';
 
   // Settings home rows.
   @override

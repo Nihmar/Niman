@@ -240,6 +240,10 @@ final class BulgarianStrings extends Strings {
       'Команди, пищов за Markdown, дневник на промените, диагностика';
   @override
   String get settingsSectionDiagnostics => 'Диагностика';
+  @override
+  String get settingsScopeDevice => 'само на това устройство';
+  @override
+  String get settingsScopeLibrary => 'за тази библиотека, на всички устройства';
 
   // Settings home rows.
   @override

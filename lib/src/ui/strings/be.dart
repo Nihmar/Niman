@@ -237,6 +237,10 @@ final class BelarusianStrings extends Strings {
       'Каманды, шпаргалка па Markdown, журнал змен, дыягностыка';
   @override
   String get settingsSectionDiagnostics => 'Дыягностыка';
+  @override
+  String get settingsScopeDevice => 'толькі на гэтай прыладзе';
+  @override
+  String get settingsScopeLibrary => 'для гэтай бібліятэкі, на ўсіх прыладах';
 
   // Settings home rows.
   @override

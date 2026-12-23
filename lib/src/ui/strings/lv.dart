@@ -235,6 +235,10 @@ final class LatvianStrings extends Strings {
       'Komandas, Markdown špikeris, izmaiņu žurnāls, diagnostika';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsScopeDevice => 'tikai šajā ierīcē';
+  @override
+  String get settingsScopeLibrary => 'šai bibliotēkai, visās ierīcēs';
 
   // Settings home rows.
   @override

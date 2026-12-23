@@ -238,6 +238,10 @@ final class MacedonianStrings extends Strings {
       'Команди, потсетник за Markdown, дневник на промени, дијагностика';
   @override
   String get settingsSectionDiagnostics => 'Дијагностика';
+  @override
+  String get settingsScopeDevice => 'само на овој уред';
+  @override
+  String get settingsScopeLibrary => 'за оваа библиотека, на сите уреди';
 
   // Settings home rows.
   @override

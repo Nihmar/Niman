@@ -238,6 +238,11 @@ final class GalicianStrings extends Strings {
       'Ordes, guía de Markdown, rexistro de cambios, diagnóstico';
   @override
   String get settingsSectionDiagnostics => 'Diagnóstico';
+  @override
+  String get settingsScopeDevice => 'só neste dispositivo';
+  @override
+  String get settingsScopeLibrary =>
+      'para esta biblioteca, en todos os dispositivos';
 
   // Settings home rows.
   @override

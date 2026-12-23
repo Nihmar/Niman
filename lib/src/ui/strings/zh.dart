@@ -208,6 +208,10 @@ final class ChineseStrings extends Strings {
   String get settingsHelpHint => '命令、Markdown 速查表、更新日志、诊断';
   @override
   String get settingsSectionDiagnostics => '诊断';
+  @override
+  String get settingsScopeDevice => '仅在此设备上';
+  @override
+  String get settingsScopeLibrary => '适用于此文库，所有设备通用';
 
   // Settings home rows.
   @override

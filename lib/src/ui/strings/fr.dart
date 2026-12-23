@@ -240,6 +240,11 @@ final class FrenchStrings extends Strings {
       'Commandes, aide-mémoire Markdown, modifications, diagnostic';
   @override
   String get settingsSectionDiagnostics => 'Diagnostic';
+  @override
+  String get settingsScopeDevice => 'uniquement sur cet appareil';
+  @override
+  String get settingsScopeLibrary =>
+      'pour cette bibliothèque, sur tous les appareils';
 
   // Settings home rows.
   @override

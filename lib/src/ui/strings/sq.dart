@@ -235,6 +235,10 @@ final class AlbanianStrings extends Strings {
       'Komandat, përmbledhja e Markdown, ndryshimet, diagnostika';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsScopeDevice => 'vetëm në këtë pajisje';
+  @override
+  String get settingsScopeLibrary => 'për këtë bibliotekë, në çdo pajisje';
 
   // Settings home rows.
   @override

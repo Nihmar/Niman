@@ -240,6 +240,11 @@ final class PolishStrings extends Strings {
       'Polecenia, ściągawka Markdown, dziennik zmian, diagnostyka';
   @override
   String get settingsSectionDiagnostics => 'Diagnostyka';
+  @override
+  String get settingsScopeDevice => 'tylko na tym urządzeniu';
+  @override
+  String get settingsScopeLibrary =>
+      'dla tej biblioteki, na wszystkich urządzeniach';
 
   // Settings home rows.
   @override

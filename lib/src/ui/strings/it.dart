@@ -240,6 +240,10 @@ final class ItalianStrings extends Strings {
       'Comandi, guida al Markdown, novità, diagnostica';
   @override
   String get settingsSectionDiagnostics => 'Diagnostica';
+  @override
+  String get settingsScopeDevice => 'solo su questo dispositivo';
+  @override
+  String get settingsScopeLibrary => 'per questa libreria, su ogni dispositivo';
 
   // Settings home rows.
   @override

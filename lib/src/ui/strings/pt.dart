@@ -238,6 +238,11 @@ final class PortugueseStrings extends Strings {
       'Comandos, guia de Markdown, registro de alterações, diagnóstico';
   @override
   String get settingsSectionDiagnostics => 'Diagnóstico';
+  @override
+  String get settingsScopeDevice => 'apenas neste dispositivo';
+  @override
+  String get settingsScopeLibrary =>
+      'para esta biblioteca, em todos os dispositivos';
 
   // Settings home rows.
   @override

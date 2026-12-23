@@ -243,6 +243,10 @@ final class GreekStrings extends Strings {
   String get settingsHelpHint => 'Εντολές, σκονάκι Markdown, αλλαγές, διάγνωση';
   @override
   String get settingsSectionDiagnostics => 'Διάγνωση';
+  @override
+  String get settingsScopeDevice => 'μόνο σε αυτή τη συσκευή';
+  @override
+  String get settingsScopeLibrary => 'για αυτή τη βιβλιοθήκη, σε κάθε συσκευή';
 
   // Settings home rows.
   @override

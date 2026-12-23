@@ -230,6 +230,10 @@ final class EstonianStrings extends Strings {
       'Käsud, Markdowni spikker, muudatuste logi, diagnostika';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsScopeDevice => 'ainult selles seadmes';
+  @override
+  String get settingsScopeLibrary => 'selle kogu jaoks, kõigis seadmetes';
 
   // Settings home rows.
   @override

@@ -233,6 +233,10 @@ final class FinnishStrings extends Strings {
       'Komennot, Markdown-lunttilappu, muutoshistoria, diagnostiikka';
   @override
   String get settingsSectionDiagnostics => 'Diagnostiikka';
+  @override
+  String get settingsScopeDevice => 'vain tällä laitteella';
+  @override
+  String get settingsScopeLibrary => 'tälle kirjastolle, kaikilla laitteilla';
 
   // Settings home rows.
   @override

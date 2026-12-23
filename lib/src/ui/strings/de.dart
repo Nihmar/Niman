@@ -241,6 +241,10 @@ final class GermanStrings extends Strings {
       'Befehle, Markdown-Spickzettel, Änderungsprotokoll, Diagnose';
   @override
   String get settingsSectionDiagnostics => 'Diagnose';
+  @override
+  String get settingsScopeDevice => 'nur auf diesem Gerät';
+  @override
+  String get settingsScopeLibrary => 'für diese Bibliothek, auf allen Geräten';
 
   // Settings home rows.
   @override

@@ -209,6 +209,10 @@ final class JapaneseStrings extends Strings {
   String get settingsHelpHint => 'コマンド、Markdown チートシート、変更履歴、診断';
   @override
   String get settingsSectionDiagnostics => '診断';
+  @override
+  String get settingsScopeDevice => 'このデバイスのみ';
+  @override
+  String get settingsScopeLibrary => 'このライブラリ用、すべてのデバイスで共通';
 
   // Settings home rows.
   @override

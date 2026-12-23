@@ -240,6 +240,10 @@ final class SlovenianStrings extends Strings {
       'Ukazi, plonkec za Markdown, dnevnik sprememb, diagnostika';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsScopeDevice => 'samo v tej napravi';
+  @override
+  String get settingsScopeLibrary => 'za to knjižnico, v vseh napravah';
 
   // Settings home rows.
   @override

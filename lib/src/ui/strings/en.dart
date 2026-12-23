@@ -232,6 +232,10 @@ final class EnglishStrings extends Strings {
       'Commands, Markdown cheatsheet, changelog, diagnostics';
   @override
   String get settingsSectionDiagnostics => 'Diagnostics';
+  @override
+  String get settingsScopeDevice => 'only on this device';
+  @override
+  String get settingsScopeLibrary => 'for this library, on every device';
 
   // Settings home rows.
   @override

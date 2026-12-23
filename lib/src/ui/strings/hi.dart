@@ -221,6 +221,10 @@ final class HindiStrings extends Strings {
       'कमांड, Markdown चीटशीट, बदलावों की सूची, निदान';
   @override
   String get settingsSectionDiagnostics => 'निदान';
+  @override
+  String get settingsScopeDevice => 'केवल इस डिवाइस पर';
+  @override
+  String get settingsScopeLibrary => 'इस लाइब्रेरी के लिए, हर डिवाइस पर';
 
   // Settings home rows.
   @override

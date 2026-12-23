@@ -234,6 +234,11 @@ final class CatalanStrings extends Strings {
       'Ordres, guia de Markdown, registre de canvis, diagnòstic';
   @override
   String get settingsSectionDiagnostics => 'Diagnòstic';
+  @override
+  String get settingsScopeDevice => 'només en aquest dispositiu';
+  @override
+  String get settingsScopeLibrary =>
+      'per a aquesta biblioteca, a tots els dispositius';
 
   // Settings home rows.
   @override

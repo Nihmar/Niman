@@ -237,6 +237,10 @@ final class DutchStrings extends Strings {
       'Opdrachten, Markdown-spiekbrief, wijzigingslog, diagnostiek';
   @override
   String get settingsSectionDiagnostics => 'Diagnostiek';
+  @override
+  String get settingsScopeDevice => 'alleen op dit apparaat';
+  @override
+  String get settingsScopeLibrary => 'voor deze bibliotheek, op elk apparaat';
 
   // Settings home rows.
   @override

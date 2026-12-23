@@ -236,6 +236,10 @@ final class DanishStrings extends Strings {
       'Kommandoer, Markdown-snydeark, ændringslog, diagnostik';
   @override
   String get settingsSectionDiagnostics => 'Diagnostik';
+  @override
+  String get settingsScopeDevice => 'kun på denne enhed';
+  @override
+  String get settingsScopeLibrary => 'for dette bibliotek, på alle enheder';
 
   // Settings home rows.
   @override

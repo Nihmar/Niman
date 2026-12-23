@@ -232,6 +232,10 @@ final class TurkishStrings extends Strings {
       'Komutlar, Markdown kopya kâğıdı, değişiklik geçmişi, teşhis';
   @override
   String get settingsSectionDiagnostics => 'Teşhis';
+  @override
+  String get settingsScopeDevice => 'yalnızca bu cihazda';
+  @override
+  String get settingsScopeLibrary => 'bu kütüphane için, tüm cihazlarda';
 
   // Settings home rows.
   @override

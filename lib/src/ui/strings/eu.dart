@@ -234,6 +234,10 @@ final class BasqueStrings extends Strings {
       'Komandoak, Markdown gida, aldaketen erregistroa, diagnostikoa';
   @override
   String get settingsSectionDiagnostics => 'Diagnostikoa';
+  @override
+  String get settingsScopeDevice => 'gailu honetan soilik';
+  @override
+  String get settingsScopeLibrary => 'biblioteka honetarako, gailu guztietan';
 
   // Settings home rows.
   @override

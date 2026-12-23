@@ -239,6 +239,11 @@ final class SlovakStrings extends Strings {
       'Príkazy, ťahák k Markdownu, changelog, diagnostika';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsScopeDevice => 'len v tomto zariadení';
+  @override
+  String get settingsScopeLibrary =>
+      'pre túto knižnicu, vo všetkých zariadeniach';
 
   // Settings home rows.
   @override

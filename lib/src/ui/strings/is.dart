@@ -236,6 +236,10 @@ final class IcelandicStrings extends Strings {
       'Skipanir, Markdown-minnisblað, breytingar, greining';
   @override
   String get settingsSectionDiagnostics => 'Greining';
+  @override
+  String get settingsScopeDevice => 'aðeins á þessu tæki';
+  @override
+  String get settingsScopeLibrary => 'fyrir þetta bókasafn, á öllum tækjum';
 
   // Settings home rows.
   @override

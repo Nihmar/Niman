@@ -241,6 +241,11 @@ final class RomanianStrings extends Strings {
       'Comenzi, fițuică Markdown, jurnalul modificărilor, diagnostic';
   @override
   String get settingsSectionDiagnostics => 'Diagnostic';
+  @override
+  String get settingsScopeDevice => 'numai pe acest dispozitiv';
+  @override
+  String get settingsScopeLibrary =>
+      'pentru această bibliotecă, pe toate dispozitivele';
 
   // Settings home rows.
   @override

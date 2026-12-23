@@ -234,6 +234,10 @@ final class NorwegianStrings extends Strings {
       'Kommandoer, Markdown-jukselapp, endringslogg, diagnostikk';
   @override
   String get settingsSectionDiagnostics => 'Diagnostikk';
+  @override
+  String get settingsScopeDevice => 'bare på denne enheten';
+  @override
+  String get settingsScopeLibrary => 'for dette biblioteket, på alle enheter';
 
   // Settings home rows.
   @override

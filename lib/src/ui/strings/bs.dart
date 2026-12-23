@@ -240,6 +240,10 @@ final class BosnianStrings extends Strings {
       'Komande, podsjetnik za Markdown, dnevnik promjena, dijagnostika';
   @override
   String get settingsSectionDiagnostics => 'Dijagnostika';
+  @override
+  String get settingsScopeDevice => 'samo na ovom uređaju';
+  @override
+  String get settingsScopeLibrary => 'za ovu biblioteku, na svim uređajima';
 
   // Settings home rows.
   @override

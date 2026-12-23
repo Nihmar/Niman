@@ -239,6 +239,10 @@ final class LithuanianStrings extends Strings {
       'Komandos, Markdown atmintinė, pakeitimų žurnalas, diagnostika';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsScopeDevice => 'tik šiame įrenginyje';
+  @override
+  String get settingsScopeLibrary => 'šiai bibliotekai, visuose įrenginiuose';
 
   // Settings home rows.
   @override

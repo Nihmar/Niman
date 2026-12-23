@@ -238,6 +238,10 @@ final class SerbianStrings extends Strings {
       'Команде, подсетник за Markdown, белешке о изменама, дијагностика';
   @override
   String get settingsSectionDiagnostics => 'Дијагностика';
+  @override
+  String get settingsScopeDevice => 'само на овом уређају';
+  @override
+  String get settingsScopeLibrary => 'за ову библиотеку, на свим уређајима';
 
   // Settings home rows.
   @override

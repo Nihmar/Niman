@@ -234,6 +234,10 @@ final class SwedishStrings extends Strings {
       'Kommandon, Markdown-fusklapp, ändringslogg, diagnostik';
   @override
   String get settingsSectionDiagnostics => 'Diagnostik';
+  @override
+  String get settingsScopeDevice => 'bara på den här enheten';
+  @override
+  String get settingsScopeLibrary => 'för det här biblioteket, på alla enheter';
 
   // Settings home rows.
   @override

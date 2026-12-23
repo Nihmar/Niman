@@ -237,6 +237,10 @@ final class CzechStrings extends Strings {
       'Příkazy, tahák k Markdownu, changelog, diagnostika';
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
+  @override
+  String get settingsScopeDevice => 'jen na tomto zařízení';
+  @override
+  String get settingsScopeLibrary => 'pro tuto knihovnu, na všech zařízeních';
 
   // Settings home rows.
   @override
