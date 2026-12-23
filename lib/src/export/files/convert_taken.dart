@@ -1,5 +1,5 @@
-/// The names already on disk where loose files are to go beside their notes
-/// (#1547).
+/// The names already on disk where loose files are to go: beside their notes,
+/// or into a folder that is there (#1547).
 library;
 
 import 'dart:io';

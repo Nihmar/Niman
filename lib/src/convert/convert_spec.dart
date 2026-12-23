@@ -68,6 +68,7 @@ final class LooseNotesSpec extends ConvertSpec with ConvertTreeScope {
     required this.dir,
     required this.paths,
     required this.name,
+    required this.ownFolder,
     required this.notes,
     required this.where,
     required this.folder,
@@ -84,9 +85,14 @@ final class LooseNotesSpec extends ConvertSpec with ConvertTreeScope {
   @override
   final int notes;
 
-  /// Where the files go; [ConvertWhere.library] puts them in a new folder
-  /// named [name] inside [folder], [ConvertWhere.outside] in one at a place
-  /// picked, and [ConvertWhere.beside] each next to its note.
+  /// Whether the files get a new folder named [name] where they go: those of
+  /// a folder or of the library do, and those of a selection, which has no
+  /// name of its own, go straight into the place picked.
+  final bool ownFolder;
+
+  /// Where the files go: [ConvertWhere.library] in [folder],
+  /// [ConvertWhere.outside] at a place picked, and [ConvertWhere.beside] each
+  /// next to its note.
   final ConvertWhere where;
 
   /// The library folder for [ConvertWhere.library].
@@ -286,7 +292,7 @@ abstract final class ConvertSpecs {
       );
     }
     // A folder alone is walked whole; anything else is a selection.
-    final whole = sources.notes.isEmpty && sources.folders.length == 1;
+    final whole = sources.isOneFolder;
     final dir = whole ? sources.folders.single.path : '';
     final paths = whole ? null : sources.notePaths;
     final name = whole
@@ -299,6 +305,7 @@ abstract final class ConvertSpecs {
         dir: dir,
         paths: paths,
         name: name,
+        ownFolder: whole,
         notes: sources.noteCount,
         where: choices.where,
         folder: choices.folder,

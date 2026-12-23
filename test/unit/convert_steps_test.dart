@@ -188,25 +188,64 @@ void main() {
       ], root: root);
 
   group('several notes, loose', () {
-    test('into a new folder of the library, the index told', () async {
-      final sources = notes(['a.md', 'Trips/b.md']);
-      final report = await run(
+    for (final where in [ConvertWhere.library, ConvertWhere.outside]) {
+      final place = where == ConvertWhere.library
+          ? 'the library folder picked'
+          : 'the folder picked outside the app';
+      String picked() =>
+          where == ConvertWhere.library ? p.join(root, 'Out') : outside;
+      Future<ConvertReport> convertInto(ConvertSources sources) => run(
         choices(sources)
             .withNoteFormat(ConvertNoteFormat.markdown)
-            .withWhere(ConvertWhere.library)
-            .withFolder('Trips'),
+            .withWhere(where)
+            .withFolder('Out'),
+        outsideFolder: outside,
       );
-      expect(report.converted, 2);
-      expect(report.failures, isEmpty);
-      final folder = p.join(root, 'Trips', 'Selection');
-      expect(File(p.join(folder, 'a.md')).existsSync(), isTrue);
-      expect(File(p.join(folder, 'Trips', 'b.md')).existsSync(), isTrue);
-      expect(report.landings.single.path, folder);
-      expect(told.toSet(), {
-        p.join(folder, 'a.md'),
-        p.join(folder, 'Trips', 'b.md'),
+      Map<String, String> filesIn(String folder) => {
+        for (final file in Directory(folder).listSync(recursive: true))
+          if (file is File)
+            p.posix.joinAll(p.split(p.relative(file.path, from: folder))): file
+                .readAsStringSync(),
+      };
+
+      test('selected, go straight into $place, over nothing there', () async {
+        // The folder is the user's, a subfolder of the same name included.
+        Directory(p.join(picked(), 'Trips')).createSync(recursive: true);
+        File(p.join(picked(), 'A.md')).writeAsStringSync('mine');
+        File(p.join(picked(), 'Trips', 'b.md')).writeAsStringSync('mine too');
+        final report = await convertInto(notes(['a.md', 'Trips/b.md']));
+        expect(report.converted, 2);
+        expect(report.failures, isEmpty);
+        expect(filesIn(picked()), {
+          'A.md': 'mine',
+          'a 2.md': '# A\n',
+          'Trips/b.md': 'mine too',
+          'Trips/b 2.md': '# B\n',
+        });
+        expect(report.landings.single.path, picked());
+        expect(report.landings.single.isFolder, isTrue);
+        expect(told.toSet(), {
+          p.join(picked(), 'a 2.md'),
+          p.join(picked(), 'Trips', 'b 2.md'),
+        });
       });
-    });
+
+      test('selected, that all fail leave $place as it was', () async {
+        Directory(picked()).createSync();
+        Directory(p.join(root, 'Work')).createSync();
+        await makeUnreadable(p.join(root, 'Work', 'd.md'));
+        await makeUnreadable(p.join(root, 'Trips', 'b.md'));
+        File(p.join(root, 'Trips', 'Deep', 'c.md')).deleteSync();
+        final report = await convertInto(
+          notes(const [], folders: ['Trips', 'Work']).withFolderNotes(2),
+        );
+        expect(report.converted, 0);
+        expect(report.failures, hasLength(2));
+        // Even empty, it is not the run's to remove; the subfolders are.
+        expect(Directory(picked()).existsSync(), isTrue);
+        expect(Directory(picked()).listSync(), isEmpty);
+      });
+    }
 
     test('beside the originals, each in its own folder', () async {
       final sources = notes(['a.md', 'Trips/b.md']);

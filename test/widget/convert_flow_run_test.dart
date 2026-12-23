@@ -170,7 +170,7 @@ void main() {
     }
   }
 
-  testWidgets('marked notes become loose Markdown files in a new folder', (
+  testWidgets('marked notes become loose Markdown files in the folder picked', (
     tester,
   ) async {
     await pumpApp(tester, const [
@@ -184,9 +184,9 @@ void main() {
     await tester.tap(key('convert-start'));
     await until(tester, () => key('convert-report').evaluate().isNotEmpty);
     expect(find.text(AppStrings.convertReportConverted(2)), findsOneWidget);
-    final folder = p.join(outside.path, AppStrings.exportSelectionName);
-    expect(File(p.join(folder, 'a.md')).existsSync(), isTrue);
-    expect(File(p.join(folder, 'Trips', 'b.md')).existsSync(), isTrue);
+    expect(File(p.join(outside.path, 'a.md')).existsSync(), isTrue);
+    expect(File(p.join(outside.path, 'Trips', 'b.md')).existsSync(), isTrue);
+    expect(outside.listSync(), hasLength(2));
     // The originals stay.
     expect(File(p.join(library.path, 'a.md')).existsSync(), isTrue);
     await tester.tap(key('convert-close'));

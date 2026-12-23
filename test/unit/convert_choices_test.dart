@@ -182,7 +182,7 @@ void main() {
       );
       final loose = specs(_start(sources)).single as LooseNotesSpec;
       expect(loose.paths, ['a.md', 'Trips/b.md']);
-      expect(loose.name, 'Selection');
+      expect(loose.ownFolder, isFalse);
       expect(loose.notes, 2);
       final zip =
           specs(_start(sources).withHow(ConvertHow.zip)).single as TreeSpec;
@@ -227,6 +227,7 @@ void main() {
       expect(spec.dir, 'A/Trips');
       expect(spec.paths, isNull);
       expect(spec.name, 'Trips');
+      expect(spec.ownFolder, isTrue);
       expect(spec.notes, 24);
     });
 

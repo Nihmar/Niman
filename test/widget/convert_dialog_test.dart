@@ -183,6 +183,18 @@ void main() {
     });
   });
 
+  testWidgets('a new folder is promised to a folder, not to marked notes', (
+    tester,
+  ) async {
+    await open(tester, _notes(['a.md', 'b.md']));
+    expect(find.text(AppStrings.convertWhereOutsideFiles), findsNothing);
+    await start(tester);
+    await open(tester, _notes(const [], folders: ['Trips']));
+    counted.complete(2);
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.convertWhereOutsideFiles), findsOneWidget);
+  });
+
   group('a folder and the library', () {
     testWidgets('waits for the count, then asks', (tester) async {
       await open(tester, _notes(const [], folders: ['Trips']));
