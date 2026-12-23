@@ -11,8 +11,11 @@ import 'package:niman/src/diagrams/builder/draft_issue.dart';
 import 'package:niman/src/diagrams/builder/draft_read.dart';
 import 'package:niman/src/diagrams/builder/draft_reader.dart';
 import 'package:niman/src/diagrams/builder/draft_writer.dart';
+import 'package:niman/src/diagrams/builder/flowchart_colours.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/look_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_boxes.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
@@ -20,6 +23,7 @@ import 'package:niman/src/diagrams/builder/slice_draft.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_parser.dart';
+import 'package:path/path.dart' as p;
 
 import 'diagram_builder_support.dart';
 
@@ -44,6 +48,23 @@ String? _signature(String body) {
     return null;
   }
 }
+
+/// The realistic diagrams, each written as people write them.
+const List<String> _fixtures = [
+  'nested-services.mmd',
+  'subgraph-pipeline.mmd',
+  'release-steps.mmd',
+  'order-before-groups.mmd',
+  'checkout-sequence.mmd',
+];
+
+String _fixture(String name) =>
+    File(p.join('test', 'fixtures', 'mermaid', name))
+        .readAsStringSync()
+        .replaceAll('\r\n', '\n')
+        .trimRight();
+
+FlowchartDraft _chart(String body) => _ok(body) as FlowchartDraft;
 
 void main() {
   group('flowcharts', () {
@@ -276,74 +297,245 @@ void main() {
       }
     });
 
-    test('the fixtures are refused, not rewritten', () {
-      final subgraph = File('test/fixtures/mermaid/subgraph-pipeline.mmd');
-      final nested = File('test/fixtures/mermaid/nested-services.mmd');
-      for (final file in [subgraph, nested]) {
-        final body = file.readAsStringSync();
-        final read = _refused(body);
-        expect(
-          const {
-            DraftIssue.comment,
-            DraftIssue.styling,
-            DraftIssue.subgraph,
-            DraftIssue.directive,
-            DraftIssue.frontMatter,
-          },
-          contains(read.issue),
-          reason: file.path,
-        );
-        expect(body.split('\n')[read.line - 1], isNotEmpty);
+    test('the fixtures open, and are written back whole', () {
+      for (final name in _fixtures) {
+        final body = _fixture(name);
+        final written = writeDraft(_ok(body));
+        expect(bodySignature(written), bodySignature(body), reason: written);
+        expect(writeDraft(_ok(written)), written);
       }
+    });
+  });
+
+  group('what a flowchart keeps', () {
+    test('a step is in the first group to close that names it', () {
+      final chart = _chart(
+        'flowchart TD\nA --> B\nsubgraph S\nA\nsubgraph T\nB --> C\nend\nend\n'
+        'subgraph U\nC --> D\nend',
+      );
+      expect(chart.steps.map((s) => (s.id, s.group)), [
+        ('A', 'S'),
+        ('B', 'T'),
+        ('C', 'T'),
+        ('D', 'U'),
+      ]);
+      expect(chart.group('T')!.parent, 'S');
+      // A and B come before what the groups' order would put first.
+      expect(writeDraft(chart), '''
+flowchart TD
+  subgraph S["S"]
+    A["A"]
+    subgraph T["T"]
+      B["B"]
+      C["C"]
+    end
+  end
+  subgraph U["U"]
+    D["D"]
+  end
+  A --> B
+  B --> C
+  C --> D''');
+    });
+
+    test('steps out of their groups order are written before them', () {
+      final chart = _chart(
+        'flowchart TD\nB --> A --> C\nsubgraph S\nA[One]\nend\n'
+        'subgraph T\nB[Two]:::hot\nend',
+      );
+      expect(writeDraft(chart), '''
+flowchart TD
+  B["Two"]:::hot
+  subgraph S["S"]
+    A["One"]
+  end
+  subgraph T["T"]
+    B
+  end
+  C["C"]
+  B --> A
+  A --> C''');
+    });
+
+    test('a group no arrow could name is given an id of its own', () {
+      final chart = _chart(
+        'flowchart TD\nsubgraph Two words\nA --> B\nend\n'
+        'subgraph web-tier["Web"]\nC\nend\nsubgraph\nD\nend\n'
+        'style web-tier fill:#fff',
+      );
+      expect(chart.groups.map((g) => (g.id, g.title)), [
+        ('E', 'Two words'),
+        ('F', 'Web'),
+        ('G', 'subgraph-3'),
+      ]);
+      expect(chart.looks.single, const StyleDraft('F', 'fill:#fff'));
+    });
+
+    test('kept lines follow the statement they came after', () {
+      final chart = _chart(
+        '%% before\nflowchart TD\n%% header\nA[One] %% a step\n'
+        'subgraph S\n%% opened\ndirection LR\n%% running\nB\nend %% closed\n'
+        'A --> B %% an arrow\nclick A "x.md"\nstyle A fill:red %% a look\n'
+        'style Z fill:red\n%% what for?\nclassDef hot fill:red',
+      );
+      expect(chart.preamble, ['%% before']);
+      expect(chart.kept, ['%% header']);
+      expect(chart.step('A')!.kept, ['%% a step']);
+      expect(chart.groups.single.kept, ['%% opened', '%% running']);
+      expect(chart.groups.single.keptAtEnd, ['%% closed']);
+      expect(chart.arrows.single.kept, ['%% an arrow', 'click A "x.md"']);
+      expect(chart.looks, const [
+        StyleDraft(
+          'A',
+          'fill:red',
+          kept: ['%% a look', 'style Z fill:red', '%% what for?'],
+        ),
+        ClassDefDraft(['hot'], 'fill:red'),
+      ]);
+    });
+
+    test('a class on a step, before and after a class statement', () {
+      final chart = _chart(
+        'flowchart TD\nclass A,Z early\nA:::one --> B\nclass A,B two\n'
+        'A:::three',
+      );
+      expect(chart.classesOf('A'), ['early', 'one', 'two', 'three']);
+      expect(chart.classesOf('B'), ['two']);
+      expect(chart.looks.first.kept, ['class Z early']);
+    });
+
+    test('a linkStyle goes with its arrow, whatever its place becomes', () {
+      final chart = _chart(
+        'flowchart TD\nA --> B\nB --> C\nC --> D\n'
+        'linkStyle 1,2 stroke:red\nlinkStyle 2 stroke-width:4px\n'
+        'linkStyle default color:blue',
+      );
+      expect(chart.arrows.map((a) => a.look), [
+        null,
+        'stroke:red',
+        'stroke:red,stroke-width:4px',
+      ]);
+      final written = writeDraft(chart.removeArrow(0));
+      expect(written, contains('  linkStyle 0 stroke:red\n'));
+      expect(written, contains('linkStyle 1 stroke:red,stroke-width:4px'));
+      expect(written, contains('linkStyle default color:blue'));
+    });
+
+    test('several on a side, several on a line', () {
+      final chart = _chart(
+        'graph TD; A & B --> C & D:::hot --> E; F[x;y]\nF --- A;',
+      );
+      expect(chart.arrows.map((a) => '${a.from}${a.to}'), [
+        'AC',
+        'AD',
+        'BC',
+        'BD',
+        'CE',
+        'DE',
+        'FA',
+      ]);
+      expect(chart.step('D')!.className, 'hot');
+      expect(chart.step('F')!.label, 'x;y');
+    });
+  });
+
+  group('what a sequence keeps', () {
+    SequenceDraft sequence(String body) => _ok(body) as SequenceDraft;
+
+    test('blocks, activations and numbers, a row each', () {
+      final draft = sequence(
+        'sequenceDiagram\nautonumber 10 5\nalt ok\nA->>+web-app: x\n'
+        'else no: 1\nrect rgb(1, 2, 3)\nweb-app-->>-A: y\nend\nend\n'
+        'activate A\nautonumber off\ndeactivate A',
+      );
+      expect(draft.items, const [
+        AutonumberDraft(start: 10, step: 5),
+        BlockDraft(kind: BlockKind.alt, label: 'ok'),
+        MessageDraft(from: 'A', to: 'web-app', text: 'x', activates: true),
+        SectionDraft('no: 1'),
+        BlockDraft(kind: BlockKind.rect, label: 'rgb(1, 2, 3)'),
+        MessageDraft(
+          from: 'web-app',
+          to: 'A',
+          text: 'y',
+          kind: MessageKind.reply,
+          deactivates: true,
+        ),
+        BlockEndDraft(),
+        BlockEndDraft(),
+        ActivationDraft('A', active: true),
+        AutonumberDraft(visible: false),
+        ActivationDraft('A', active: false),
+      ]);
+    });
+
+    test('lines where they were, after their statement', () {
+      final draft = sequence(
+        '%% before\nsequenceDiagram\ntitle T\nactor A\n%% on A\n'
+        'box Red\n%% in\nparticipant B\nend %% out\nA->>B: hi %% why\n'
+        'link B: Page @ https://example.org\nactivate Z\nB->>A: ho\n'
+        'participant C\nautonumber soon\nB->>A: he',
+      );
+      expect(draft.preamble, ['%% before']);
+      expect(draft.kept, ['title T']);
+      expect(draft.participant('A')!.kept, ['%% on A']);
+      final box = draft.boxes.single;
+      expect((box.colour, box.title), ('Red', ''));
+      expect(box.kept, ['%% in']);
+      expect(box.keptAtEnd, ['%% out']);
+      expect(draft.items.skip(1).take(3), const [
+        KeptLineDraft('%% why'),
+        KeptLineDraft('link B: Page @ https://example.org'),
+        KeptLineDraft('activate Z'),
+      ]);
+      // It counts from where it stands.
+      expect(draft.items[5], const KeptLineDraft('autonumber soon'));
+    });
+
+    test('a box title that starts with a colour stays a title', () {
+      final (draft, box) = const SequenceDraft()
+          .addParticipant()
+          .boxParticipant('A');
+      final titled = draft.renameBox(box, 'Red alert');
+      expect(writeDraft(titled), contains('  box transparent Red alert\n'));
+      expect(_ok(writeDraft(titled)), titled);
     });
   });
 
   group('refused', () {
     const cases = <(String, int, DraftIssue)>[
-      ('flowchart TD\n  %% note\n  A --> B', 2, DraftIssue.comment),
-      ('flowchart TD\n  A --> B %% why', 2, DraftIssue.comment),
-      ('%%{init: {}}%%\nflowchart TD\n  A --> B', 1, DraftIssue.directive),
       (
-        '---\ntitle: x\n---\nflowchart TD\n  A --> B',
-        1,
-        DraftIssue.frontMatter,
-      ),
-      (
-        'flowchart TD\n  A --> B\n  classDef x fill:#f00',
+        'flowchart TD\n  A --> B\n  linkStyle 1 stroke:#f00',
         3,
         DraftIssue.styling,
-      ),
-      ('flowchart TD\n  A --> B\n  style A fill:#f00', 3, DraftIssue.styling),
-      ('flowchart TD\n  A --> B\n  class A x', 3, DraftIssue.styling),
-      (
-        'flowchart TD\n  A --> B\n  linkStyle 0 stroke:#f00',
-        3,
-        DraftIssue.styling,
-      ),
-      ('flowchart TD\n  A:::hot --> B', 2, DraftIssue.styling),
-      (
-        'flowchart TD\n  A --> B\n  click A callback',
-        3,
-        DraftIssue.interaction,
-      ),
-      (
-        'flowchart TD\n  subgraph S\n    A --> B\n  end',
-        2,
-        DraftIssue.subgraph,
       ),
       ('flowchart TD\n  A --> B\n  direction LR', 3, DraftIssue.subgraph),
-      ('flowchart TD\n  A & B --> C', 2, DraftIssue.multiTarget),
-      ('flowchart TD\n  A --> B & C', 2, DraftIssue.multiTarget),
-      ('flowchart TD\n  A --> B; B --> C', 2, DraftIssue.statements),
+      (
+        'flowchart TD\n  subgraph S\n    A\n  end\n  subgraph S\n    B\n  end',
+        5,
+        DraftIssue.subgraph,
+      ),
+      (
+        'flowchart TD\n  S[Step]\n  subgraph S\n    A\n  end',
+        3,
+        DraftIssue.subgraph,
+      ),
+      ('flowchart TD\n  A --> S\n  subgraph S\n  end', 3, DraftIssue.subgraph),
+      (
+        'flowchart TD\n  subgraph my-group\n    A\n  end\n'
+            '  click my-group "x"',
+        2,
+        DraftIssue.identifier,
+      ),
+      ('flowchart TD\n  subgraph S\n    A', 2, DraftIssue.syntaxError),
+      ('flowchart TD\n  A\n  end', 3, DraftIssue.syntaxError),
+      ('flowchart TD\n  A\n  style A', 3, DraftIssue.syntaxError),
       ('flowchart TD\n  A[One]\n  A[Two]', 3, DraftIssue.repeatedDefinition),
       (
-        'flowchart TD\n  A[One] --> B\n  B --> A[One]',
+        'flowchart TD\n  A[One] --> B\n  B --> A(One)',
         3,
         DraftIssue.repeatedDefinition,
       ),
-      ('flowchart TD\n  A{{Hex}} --> B', 2, DraftIssue.shape),
-      ('flowchart TD\n  A[(Db)] --> B', 2, DraftIssue.shape),
-      ('flowchart TD\n  A>Flag] --> B', 2, DraftIssue.shape),
       ('flowchart TD\n  A --> B\n  B ---> C', 3, DraftIssue.edge),
       ('flowchart TD\n  A <-- B', 2, DraftIssue.edge),
       ('flowchart TD\n  A o--o B', 2, DraftIssue.edge),
@@ -356,31 +548,29 @@ void main() {
       ('flowchart TD\n  A-- B', 2, DraftIssue.syntaxError),
       ('flowchart XX\n  A --> B', 1, DraftIssue.syntaxError),
       ('flowchart TD\n  A --> B\n  ???', 3, DraftIssue.syntaxError),
-      (
-        'sequenceDiagram\n  A->>B: x\n  alt ok\n    B-->>A: y\n  end',
-        3,
-        DraftIssue.block,
-      ),
-      (
-        'sequenceDiagram\n  loop every\n    A->>B: x\n  end',
-        2,
-        DraftIssue.block,
-      ),
       ('sequenceDiagram\n  A->>B: x\n  end', 3, DraftIssue.block),
+      ('sequenceDiagram\n  A->>B: x\n  else y', 3, DraftIssue.block),
       (
-        'sequenceDiagram\n  rect rgb(0,0,0)\n    A->>B: x\n  end',
-        2,
+        'sequenceDiagram\n  loop x\n  A->>B: x\n  else y\n  end',
+        4,
+        DraftIssue.block,
+      ),
+      ('sequenceDiagram\n  alt x\n  A->>B: x', 2, DraftIssue.syntaxError),
+      ('sequenceDiagram\n  box X\n  end\n  A->>B: x', 3, DraftIssue.group),
+      (
+        'sequenceDiagram\n  box X\n  participant A\n  A->>B: x\n  end',
+        4,
         DraftIssue.group,
       ),
-      ('sequenceDiagram\n  A->>B: x\n  activate B', 3, DraftIssue.activation),
-      ('sequenceDiagram\n  A->>+B: x', 2, DraftIssue.activation),
-      ('sequenceDiagram\n  A->>B: x\n  B-->>-A: y', 3, DraftIssue.activation),
-      ('sequenceDiagram\n  autonumber\n  A->>B: x', 2, DraftIssue.autonumber),
-      ('sequenceDiagram\n  title Hello\n  A->>B: x', 2, DraftIssue.metadata),
-      ('sequenceDiagram\n  A->>B: x %% why', 2, DraftIssue.comment),
+      (
+        'sequenceDiagram\n  A->>B: x\n  C->>A: x\n  box X\n  participant A\n'
+            '  participant C\n  end',
+        7,
+        DraftIssue.group,
+      ),
       ('sequenceDiagram\n  A<<->>B: x', 2, DraftIssue.messageArrow),
       (
-        'sequenceDiagram\n  participant A\n  participant A',
+        'sequenceDiagram\n  participant A\n  actor A',
         3,
         DraftIssue.repeatedDefinition,
       ),
@@ -394,12 +584,13 @@ void main() {
         3,
         DraftIssue.notePlacement,
       ),
-      ('sequenceDiagram\n  web-server->>db: x', 2, DraftIssue.identifier),
+      ('sequenceDiagram\n  a-xq->>db: x', 2, DraftIssue.identifier),
       (
         'sequenceDiagram\n  create participant A\n  A->>B: x',
         2,
-        DraftIssue.unknownStatement,
+        DraftIssue.lifeline,
       ),
+      ('sequenceDiagram\n  A->>B: x\n  destroy B', 3, DraftIssue.lifeline),
       ('sequenceDiagram\n  A->>B: x\n  hello', 3, DraftIssue.syntaxError),
       ('pie\n  "A" : 1\n  accTitle: x', 3, DraftIssue.metadata),
       ('pie title A\n  title B\n  "A" : 1', 2, DraftIssue.repeatedDefinition),
@@ -409,6 +600,7 @@ void main() {
       ('pie\n  "A" : 1\n  B : 2', 3, DraftIssue.syntaxError),
       ('pie\n  "A" : many', 2, DraftIssue.syntaxError),
       ('pie\n  %% why\n  "A" : 1', 2, DraftIssue.comment),
+      ('flowchart TD\n  A\n  B["a#10;b"]', 3, DraftIssue.notEquivalent),
       ('gantt\n  title x', 1, DraftIssue.wrongKind),
       ('classDiagram\n  A <|-- B', 1, DraftIssue.wrongKind),
       ('', 1, DraftIssue.wrongKind),
@@ -423,10 +615,10 @@ void main() {
 
     test('a refused block is named by its first problem', () {
       final read = _refused(
-        'flowchart TD\n  A --> B\n  %% a\n  style A fill:#f00',
+        'flowchart TD\n  A --> B\n  B ---> A\n  direction LR',
       );
       expect(read.line, 3);
-      expect(read.issue, DraftIssue.comment);
+      expect(read.issue, DraftIssue.edge);
     });
   });
 
@@ -469,15 +661,28 @@ void main() {
       ];
       var accepted = 0;
       for (var i = 0; i < 4000; i++) {
-        final body = writeDraft(
-          [
-            randomPie(random),
-            randomFlowchart(random),
-            randomSequence(random),
-          ][random.nextInt(3)],
-        );
+        final body = random.nextInt(10) == 0
+            ? _fixture(pick(random, _fixtures))
+            : writeDraft(
+                [
+                  randomPie(random),
+                  randomFlowchart(random),
+                  randomSequence(random),
+                ][random.nextInt(3)],
+              );
         final cut = random.nextInt(body.length + 1);
-        final mutated = switch (random.nextInt(3)) {
+        final lines = body.split('\n');
+        final line = random.nextInt(lines.length);
+        final mutated = switch (random.nextInt(6)) {
+          3 => ([...lines]..removeAt(line)).join('\n'),
+          4 => ([
+            ...lines,
+          ]..insert(random.nextInt(lines.length), lines[line])).join('\n'),
+          5 =>
+            ([...lines]
+                  ..removeAt(line)
+                  ..insert(random.nextInt(lines.length), lines[line]))
+                .join('\n'),
           0 =>
             body.substring(0, cut) +
                 junk[random.nextInt(junk.length)] +
@@ -493,7 +698,9 @@ void main() {
           _holdsToTheDrawing(mutated);
         } else {
           read as DraftUnsupported;
-          expect(read.issue, isNot(DraftIssue.notEquivalent), reason: mutated);
+          if (read.issue == DraftIssue.notEquivalent) {
+            expect(read.detail, matches('#0*1[03];'), reason: mutated);
+          }
           expect(
             read.line,
             inInclusiveRange(1, mutated.split('\n').length),
@@ -516,7 +723,6 @@ void _holdsToTheDrawing(String body) {
     return;
   }
   final draft = (read as DraftOk).draft;
-  final expected = _signature(body);
-  expect(expected, isNotNull, reason: body);
-  expect(_signature(writeDraft(draft)), expected, reason: body);
+  expect(_signature(body), isNotNull, reason: body);
+  expect(bodySignature(writeDraft(draft)), bodySignature(body), reason: body);
 }

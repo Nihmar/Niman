@@ -1,6 +1,5 @@
 /// What the bar over the drawing offers for the selected part of each kind
-/// of draft (#1583). Colour is not among it until the builder can read one
-/// back (#1584): what it writes must always open in it.
+/// of draft (#1583).
 library;
 
 import 'dart:async';
@@ -9,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/arrow_draft.dart';
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/draft_part_text.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
@@ -16,9 +16,12 @@ import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
+import 'package:niman/src/ui/diagram_builder/colour_actions.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_arrow_sheet.dart';
+import 'package:niman/src/ui/diagram_builder/group_action.dart';
 import 'package:niman/src/ui/diagram_builder/message_kind_glyph.dart';
 import 'package:niman/src/ui/diagram_builder/selection_action.dart';
+import 'package:niman/src/ui/diagram_builder/sequence_actions.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_note_row.dart';
 import 'package:niman/src/ui/diagram_builder/step_shape_glyph.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -34,38 +37,56 @@ List<SelectionAction> selectionActions(
   final part = controller.part;
   final color = Theme.of(context).colorScheme.onSurface;
   final rows = draftRows(draft);
-  final row = part is DraftRow && part.index < rows.length
-      ? rows[part.index]
-      : null;
+  final at = part is DraftRow ? part.index : -1;
+  final row = at >= 0 && at < rows.length ? rows[at] : null;
   final own = switch ((draft, row)) {
     (final FlowchartDraft chart, final ArrowDraft arrow) => _arrow(
       arrow,
-      (next) =>
-          controller.update(chart.updateArrow((part! as DraftRow).index, next)),
+      (next) => controller.update(chart.updateArrow(at, next)),
     ),
     (final SequenceDraft sequence, final MessageDraft message) => [
       _messageKind(
         message,
         color,
-        (next) => controller.update(
-          sequence.updateItem((part! as DraftRow).index, next),
-        ),
+        (next) => controller.update(sequence.updateItem(at, next)),
       ),
+      activityAction(controller, at),
+      wrapAction(controller, at),
     ],
     (final SequenceDraft sequence, final NoteDraft note) => [
       _placement(
         note,
-        (next) => controller.update(
-          sequence.updateItem((part! as DraftRow).index, next),
-        ),
+        (next) => controller.update(sequence.updateItem(at, next)),
       ),
+      wrapAction(controller, at),
     ],
+    (SequenceDraft(), BlockDraft(:final kind)) => [
+      if (kind == BlockKind.rect)
+        sequenceColourAction(context, controller, part!)
+      else
+        blockKindAction(controller, at),
+      ?addSectionAction(controller, at),
+      wrapAction(controller, at),
+    ],
+    (SequenceDraft(), SectionDraft()) => [?addSectionAction(controller, at)],
+    (SequenceDraft(), SequenceItemDraft()) => const <SelectionAction>[],
+    (final FlowchartDraft chart, _)
+        when chart.group(controller.selected ?? '') != null =>
+      [
+        flowColourAction(context, controller, controller.selected),
+        groupAction(context, controller, controller.selected),
+      ],
+    (final SequenceDraft sequence, _)
+        when sequence.box(controller.selected ?? '') != null =>
+      [sequenceColourAction(context, controller, part!)],
     (final FlowchartDraft chart, _) => [
       _stepShape(
         controller.selected == null ? null : chart.step(controller.selected!),
         color,
         (id, shape) => controller.update(chart.updateStep(id, shape: shape)),
       ),
+      flowColourAction(context, controller, controller.selected),
+      groupAction(context, controller, controller.selected),
     ],
     (final SequenceDraft sequence, _) => [
       _participantKind(
@@ -75,6 +96,7 @@ List<SelectionAction> selectionActions(
         (id, kind) =>
             controller.update(sequence.updateParticipant(id, kind: kind)),
       ),
+      boxAction(controller, controller.selected),
     ],
     _ => null,
   };
@@ -84,7 +106,9 @@ List<SelectionAction> selectionActions(
       name: 'text',
       label: partTextName(draft, part),
       icon: const Icon(Icons.edit_outlined),
-      onPressed: part == null ? null : controller.editText,
+      onPressed: part == null || draftPartText(draft, part) == null
+          ? null
+          : controller.editText,
     ),
     ...own,
     SelectionAction(
@@ -103,7 +127,12 @@ List<SelectionAction> selectionActions(
 String partTextName(DiagramDraft draft, DraftPart? part) => switch (part) {
   DraftTitle() => AppStrings.diagramBuilderTitle,
   DraftRow() when draft is! SequenceDraft => AppStrings.diagramBuilderLabel,
-  DraftBox() when draft is SequenceDraft => AppStrings.diagramBuilderName,
+  DraftBox(:final id) when draft is SequenceDraft =>
+    draft.box(id) == null
+        ? AppStrings.diagramBuilderName
+        : AppStrings.diagramBuilderTitle,
+  DraftBox(:final id) when draft is FlowchartDraft && draft.group(id) != null =>
+    AppStrings.diagramBuilderTitle,
   _ => AppStrings.diagramBuilderText,
 };
 

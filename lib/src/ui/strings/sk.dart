@@ -6808,6 +6808,141 @@ final class SlovakStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'Pridať účastníka za tohto';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Dvojitý kruh';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Podproces';
+  @override
+  String get diagramBuilderShapeDatabase => 'Databáza';
+  @override
+  String get diagramBuilderShapeHexagon => 'Šesťuholník';
+  @override
+  String get diagramBuilderShapeFlag => 'Vlajka';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Rovnobežník naklonený doprava';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Rovnobežník naklonený doľava';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Lichobežník';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Obrátený lichobežník';
+  @override
+  String get diagramBuilderColour => 'Farba';
+  @override
+  String get diagramBuilderColourNone => 'Žiadna';
+  @override
+  String get diagramBuilderColourGrey => 'Sivá';
+  @override
+  String get diagramBuilderColourRed => 'Červená';
+  @override
+  String get diagramBuilderColourOrange => 'Oranžová';
+  @override
+  String get diagramBuilderColourYellow => 'Žltá';
+  @override
+  String get diagramBuilderColourGreen => 'Zelená';
+  @override
+  String get diagramBuilderColourTeal => 'Modrozelená';
+  @override
+  String get diagramBuilderColourBlue => 'Modrá';
+  @override
+  String get diagramBuilderColourPurple => 'Fialová';
+  @override
+  String get diagramBuilderColourOther => 'Iná…';
+  @override
+  String get diagramBuilderColourCustom => 'Vlastná';
+  @override
+  String diagramBuilderColourClass(String name) => 'Trieda: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Skupiny $count';
+  @override
+  String get diagramBuilderGroup => 'Skupina';
+  @override
+  String get diagramBuilderGroupNone => 'Bez skupiny';
+  @override
+  String get diagramBuilderGroupNew => 'Nová skupina';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Kroky v skupine: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Zatiaľ žiadne skupiny. Skupina je rámček s nadpisom okolo niektorých '
+      'krokov.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Rovnaký ako diagram';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Odstrániť túto skupinu?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Jej obsah zostane. Odstránia sa aj šípky, ktoré sa skupiny týkajú: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Nechať skupinu prázdnu?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Prázdna skupina nemôže mať šípky, preto sa odstránia aj tie, ktoré sa '
+      'jej týkajú: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Ponechané tak, ako je napísané';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Za: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Na začiatku';
+  @override
+  String get diagramBuilderBlock => 'Blok';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternatívy';
+  @override
+  String get diagramBuilderBlockOpt => 'Voliteľné';
+  @override
+  String get diagramBuilderBlockLoop => 'Cyklus';
+  @override
+  String get diagramBuilderBlockPar => 'Súbežne';
+  @override
+  String get diagramBuilderBlockCritical => 'Kritické';
+  @override
+  String get diagramBuilderBlockBreak => 'Prerušenie';
+  @override
+  String get diagramBuilderBlockRect => 'Farebné pozadie';
+  @override
+  String get diagramBuilderBlockSection => 'Sekcia';
+  @override
+  String get diagramBuilderBlockAddSection => 'Pridať sekciu';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Koniec bloku: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Vložiť do bloku';
+  @override
+  String get diagramBuilderActivationStart => 'Stane sa aktívnym';
+  @override
+  String get diagramBuilderActivationEnd => 'Už nie je aktívny';
+  @override
+  String get diagramBuilderActivity => 'Aktivita';
+  @override
+  String get diagramBuilderActivityNone => 'Bez zmeny';
+  @override
+  String get diagramBuilderActivityReceiver => 'Príjemca sa stane aktívnym';
+  @override
+  String get diagramBuilderActivitySender => 'Odosielateľ už nie je aktívny';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Tu nebol aktívny, preto iné aplikácie Mermaid tento diagram odmietnu.';
+  @override
+  String get diagramBuilderNumbering => 'Čísla správ';
+  @override
+  String get diagramBuilderNumberingOn => 'Zobrazené odtiaľto';
+  @override
+  String get diagramBuilderNumberingOff => 'Skryté odtiaľto';
+  @override
+  String get diagramBuilderNumberingStart => 'Prvé číslo';
+  @override
+  String get diagramBuilderNumberingStep => 'Prírastok';
+  @override
+  String get diagramBuilderBox => 'Rámček';
+  @override
+  String get diagramBuilderBoxNone => 'Bez rámčeka';
+  @override
+  String get diagramBuilderBoxNew => 'Nový rámček';
+  @override
   String get diagramBuilderParticipants => 'Kto sa zúčastňuje';
   @override
   String get diagramBuilderParticipant => 'Účastník';
@@ -6910,42 +7045,32 @@ final class SlovakStrings extends Strings {
   String get diagramIssueFrontMatter => 'Obsahuje blok front matter (---).';
   @override
   String get diagramIssueStyling =>
-      'Obsahuje štýlovanie (style, classDef, class, linkStyle alebo :::).';
-  @override
-  String get diagramIssueInteraction =>
-      'Robí z kroku klikateľný prvok (click alebo link).';
+      'Obsahuje riadok so štýlom, ktorý vizuálny editor nevie priradiť k '
+      'tomu, čo štýluje (class alebo linkStyle).';
   @override
   String get diagramIssueSubgraph =>
-      'Obsahuje subgraph alebo riadok so smerom.';
+      'Obsahuje subgraph, ktorý vizuálny editor nevie zachovať: s už použitým '
+      'názvom, prázdny so šípkou doň alebo smer mimo akéhokoľvek subgraph.';
   @override
   String get diagramIssueBlock =>
-      'Obsahuje blok, napríklad alt, loop, opt alebo par.';
+      'Obsahuje else, and, option alebo end, ktoré nezodpovedá svojmu bloku.';
   @override
   String get diagramIssueGroup =>
-      'Zoskupuje účastníkov alebo správy pomocou rect alebo box.';
+      'Obsahuje box, ktorý je prázdny alebo zahŕňa viac než len účastníkov '
+      'vedľa seba.';
   @override
-  String get diagramIssueActivation =>
-      'Obsahuje aktiváciu (activate, deactivate, destroy, + alebo -).';
-  @override
-  String get diagramIssueAutonumber => 'Čísluje svoje správy (autonumber).';
+  String get diagramIssueLifeline =>
+      'Účastník sa vytvára alebo ruší v priebehu diagramu (create alebo '
+      'destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Obsahuje nadpis, odkazy alebo text pre prístupnosť, ktoré vizuálny '
-      'editor neuchováva.';
-  @override
-  String get diagramIssueShape =>
-      'Krok má tvar, ktorý vizuálny editor neponúka.';
+      'Obsahuje text pre prístupnosť, ktorý vizuálny editor neuchováva.';
   @override
   String get diagramIssueEdge =>
       'Šípka je zapísaná v štýle, ktorý vizuálny editor neponúka.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Viac krokov zdieľa jednu šípku (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Viac príkazov je na jednom riadku (oddelených znakom ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Niečo je definované dvakrát.';
+  String get diagramIssueRepeatedDefinition =>
+      'Niečo je definované dvakrát, dvoma rôznymi spôsobmi.';
   @override
   String get diagramIssueMessageArrow =>
       'Správa používa šípku, ktorú vizuálny editor neponúka.';
@@ -6955,8 +7080,7 @@ final class SlovakStrings extends Strings {
       'neponúka.';
   @override
   String get diagramIssueIdentifier =>
-      'Identifikátor sa nedá zachovať tak, ako je (je to kľúčové slovo alebo '
-      'obsahuje pomlčku).';
+      'Identifikátor sa nedá zachovať tak, ako je.';
   @override
   String get diagramIssueValue =>
       'Výseč má hodnotu, ktorá nie je väčšia ako nula.';

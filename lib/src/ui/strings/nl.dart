@@ -6859,6 +6859,142 @@ final class DutchStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Een deelnemer na deze toevoegen';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Dubbele cirkel';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Subproces';
+  @override
+  String get diagramBuilderShapeDatabase => 'Database';
+  @override
+  String get diagramBuilderShapeHexagon => 'Zeshoek';
+  @override
+  String get diagramBuilderShapeFlag => 'Vlag';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Parallellogram naar rechts hellend';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Parallellogram naar links hellend';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapezium';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Omgekeerd trapezium';
+  @override
+  String get diagramBuilderColour => 'Kleur';
+  @override
+  String get diagramBuilderColourNone => 'Geen';
+  @override
+  String get diagramBuilderColourGrey => 'Grijs';
+  @override
+  String get diagramBuilderColourRed => 'Rood';
+  @override
+  String get diagramBuilderColourOrange => 'Oranje';
+  @override
+  String get diagramBuilderColourYellow => 'Geel';
+  @override
+  String get diagramBuilderColourGreen => 'Groen';
+  @override
+  String get diagramBuilderColourTeal => 'Blauwgroen';
+  @override
+  String get diagramBuilderColourBlue => 'Blauw';
+  @override
+  String get diagramBuilderColourPurple => 'Paars';
+  @override
+  String get diagramBuilderColourOther => 'Andere…';
+  @override
+  String get diagramBuilderColourCustom => 'Aangepast';
+  @override
+  String diagramBuilderColourClass(String name) => 'Klasse: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Groepen $count';
+  @override
+  String get diagramBuilderGroup => 'Groep';
+  @override
+  String get diagramBuilderGroupNone => 'Geen groep';
+  @override
+  String get diagramBuilderGroupNew => 'Nieuwe groep';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Stappen erin: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Nog geen groepen. Een groep is een kader met een titel rond enkele '
+      'stappen.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Zoals het diagram';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Deze groep verwijderen?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'De inhoud blijft. Ook de pijlen die de groep raken worden verwijderd: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Een groep leeg laten?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Een lege groep kan geen pijlen hebben, dus ook de pijlen die eraan '
+      'raken worden verwijderd: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Behouden zoals geschreven';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Na: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Aan het begin';
+  @override
+  String get diagramBuilderBlock => 'Blok';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternatieven';
+  @override
+  String get diagramBuilderBlockOpt => 'Optioneel';
+  @override
+  String get diagramBuilderBlockLoop => 'Lus';
+  @override
+  String get diagramBuilderBlockPar => 'Parallel';
+  @override
+  String get diagramBuilderBlockCritical => 'Kritiek';
+  @override
+  String get diagramBuilderBlockBreak => 'Onderbreking';
+  @override
+  String get diagramBuilderBlockRect => 'Gekleurde achtergrond';
+  @override
+  String get diagramBuilderBlockSection => 'Sectie';
+  @override
+  String get diagramBuilderBlockAddSection => 'Een sectie toevoegen';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Einde van blok: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'In een blok zetten';
+  @override
+  String get diagramBuilderActivationStart => 'Wordt actief';
+  @override
+  String get diagramBuilderActivationEnd => 'Niet meer actief';
+  @override
+  String get diagramBuilderActivity => 'Activiteit';
+  @override
+  String get diagramBuilderActivityNone => 'Geen wijziging';
+  @override
+  String get diagramBuilderActivityReceiver => 'De ontvanger wordt actief';
+  @override
+  String get diagramBuilderActivitySender => 'De afzender is niet meer actief';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Hier was de deelnemer niet actief, dus andere Mermaid-apps weigeren '
+      'dit diagram.';
+  @override
+  String get diagramBuilderNumbering => 'Berichtnummers';
+  @override
+  String get diagramBuilderNumberingOn => 'Zichtbaar vanaf hier';
+  @override
+  String get diagramBuilderNumberingOff => 'Verborgen vanaf hier';
+  @override
+  String get diagramBuilderNumberingStart => 'Eerste nummer';
+  @override
+  String get diagramBuilderNumberingStep => 'Ophogen met';
+  @override
+  String get diagramBuilderBox => 'Kader';
+  @override
+  String get diagramBuilderBoxNone => 'Geen kader';
+  @override
+  String get diagramBuilderBoxNew => 'Nieuw kader';
+  @override
   String get diagramBuilderParticipants => 'Wie doet mee';
   @override
   String get diagramBuilderParticipant => 'Deelnemer';
@@ -6962,43 +7098,33 @@ final class DutchStrings extends Strings {
       'Het bevat een front matter-blok (---).';
   @override
   String get diagramIssueStyling =>
-      'Het bevat opmaak (style, classDef, class, linkStyle of :::).';
-  @override
-  String get diagramIssueInteraction =>
-      'Het maakt een vak klikbaar (click of link).';
+      'Het bevat een stijlregel die de visuele editor niet kan koppelen aan '
+      'wat die opmaakt (class of linkStyle).';
   @override
   String get diagramIssueSubgraph =>
-      'Het bevat een subgraph of een richtingsregel.';
+      'Het bevat een subgraph die de visuele editor niet kan behouden: een '
+      'met een al gebruikte naam, een lege met een pijl ernaartoe, of een '
+      'richting buiten elke subgraph.';
   @override
   String get diagramIssueBlock =>
-      'Het bevat een blok zoals alt, loop, opt of par.';
+      'Het bevat een else, and, option of end die niet bij zijn blok past.';
   @override
   String get diagramIssueGroup =>
-      'Het groepeert deelnemers of berichten met rect of box.';
+      'Het bevat een box die leeg is, of die meer bevat dan deelnemers naast '
+      'elkaar.';
   @override
-  String get diagramIssueActivation =>
-      'Het bevat een activering (activate, deactivate, destroy, + of -).';
-  @override
-  String get diagramIssueAutonumber => 'Het nummert de berichten (autonumber).';
+  String get diagramIssueLifeline =>
+      'Een deelnemer wordt onderweg aangemaakt of verwijderd (create of '
+      'destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Het bevat een titel, links of toegankelijkheidstekst die de visuele '
-      'editor niet bewaart.';
-  @override
-  String get diagramIssueShape =>
-      'Een stap heeft een vorm die de visuele editor niet biedt.';
+      'Het bevat toegankelijkheidstekst die de visuele editor niet bewaart.';
   @override
   String get diagramIssueEdge =>
       'Een pijl is geschreven in een stijl die de visuele editor niet biedt.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Meerdere stappen delen één pijl (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Meerdere instructies delen één regel (gescheiden door ;).';
-  @override
   String get diagramIssueRepeatedDefinition =>
-      'Iets is twee keer gedefinieerd.';
+      'Iets is twee keer gedefinieerd, op twee verschillende manieren.';
   @override
   String get diagramIssueMessageArrow =>
       'Een bericht gebruikt een pijl die de visuele editor niet biedt.';
@@ -7007,9 +7133,7 @@ final class DutchStrings extends Strings {
       'Een notitie staat op deelnemers op een manier die de visuele editor '
       'niet biedt.';
   @override
-  String get diagramIssueIdentifier =>
-      'Een id kan niet blijven zoals het is (het is een sleutelwoord, of bevat '
-      'een streepje).';
+  String get diagramIssueIdentifier => 'Een id kan niet blijven zoals het is.';
   @override
   String get diagramIssueValue =>
       'Een taartpunt heeft een waarde die niet boven nul ligt.';

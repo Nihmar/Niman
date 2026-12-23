@@ -26,7 +26,7 @@ final class FlowNodeStyle {
     double? strokeWidth;
     Color? color;
     final undrawn = <String, String>{};
-    for (final property in _properties(text)) {
+    for (final property in propertiesOf(text)) {
       final colon = property.indexOf(':');
       if (colon < 0) continue;
       final name = property.substring(0, colon).trim().toLowerCase();
@@ -96,7 +96,7 @@ final class FlowNodeStyle {
 
   /// The properties of [text], split at the commas between them, not at
   /// those inside a value (`rgb(1, 2, 3)`).
-  static Iterable<String> _properties(String text) sync* {
+  static Iterable<String> propertiesOf(String text) sync* {
     var start = 0;
     var depth = 0;
     for (var i = 0; i < text.length; i++) {

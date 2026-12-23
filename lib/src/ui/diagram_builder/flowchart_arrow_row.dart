@@ -27,7 +27,7 @@ final class FlowchartArrowRow extends StatelessWidget {
   /// The arrow.
   final ArrowDraft arrow;
 
-  /// The chart, to name the steps by their text.
+  /// The chart, to name what it joins by its text.
   final FlowchartDraft chart;
 
   /// Whether it is the selected one.
@@ -39,7 +39,7 @@ final class FlowchartArrowRow extends StatelessWidget {
   /// Called to delete the arrow.
   final VoidCallback onDelete;
 
-  String _name(String id) => chart.step(id)?.shownLabel ?? id;
+  String _name(String id) => chart.shownNameOf(id) ?? id;
 
   @override
   Widget build(BuildContext context) {

@@ -5,6 +5,7 @@ import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
+import 'package:niman/src/ui/diagram_builder/selection_action.dart';
 import 'package:niman/src/ui/diagram_builder/step_shape_glyph.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -21,6 +22,8 @@ final class FlowchartStepRow extends StatelessWidget {
     required this.onLabel,
     required this.onShape,
     required this.onAction,
+    this.more = const [],
+    this.group,
     this.autofocus = false,
     super.key,
   });
@@ -46,12 +49,20 @@ final class FlowchartStepRow extends StatelessWidget {
   /// Called with the menu's choice.
   final ValueChanged<RowAction> onAction;
 
+  /// What else its menu offers.
+  final List<SelectionAction> more;
+
+  /// The title of the group it is in, or null.
+  final String? group;
+
   /// Whether the label takes the focus when the row shows.
   final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final muted = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: scheme.onSurfaceVariant);
     return RowFrame(
       selected: selected,
       onTap: onSelect,
@@ -101,15 +112,33 @@ final class FlowchartStepRow extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Text(
-              step.id,
-              key: Key('step-id-${step.id}'),
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: scheme.onSurfaceVariant),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 96),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    step.id,
+                    key: Key('step-id-${step.id}'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: muted,
+                  ),
+                  if (group case final group?)
+                    Text(
+                      group,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: muted,
+                    ),
+                ],
+              ),
             ),
           ),
           RowMenu(
+            key: Key('step-menu-${step.id}'),
             actions: const [RowAction.duplicate, RowAction.delete],
+            more: more,
             onAction: onAction,
           ),
         ],

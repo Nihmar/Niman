@@ -6067,6 +6067,134 @@ final class ChineseStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => '在此参与者之后添加参与者';
   @override
+  String get diagramBuilderShapeDoubleCircle => '双圆形';
+  @override
+  String get diagramBuilderShapeSubroutine => '子流程';
+  @override
+  String get diagramBuilderShapeDatabase => '数据库';
+  @override
+  String get diagramBuilderShapeHexagon => '六边形';
+  @override
+  String get diagramBuilderShapeFlag => '旗形';
+  @override
+  String get diagramBuilderShapeParallelogram => '向右倾斜的平行四边形';
+  @override
+  String get diagramBuilderShapeParallelogramAlt => '向左倾斜的平行四边形';
+  @override
+  String get diagramBuilderShapeTrapezoid => '梯形';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => '倒梯形';
+  @override
+  String get diagramBuilderColour => '颜色';
+  @override
+  String get diagramBuilderColourNone => '无';
+  @override
+  String get diagramBuilderColourGrey => '灰色';
+  @override
+  String get diagramBuilderColourRed => '红色';
+  @override
+  String get diagramBuilderColourOrange => '橙色';
+  @override
+  String get diagramBuilderColourYellow => '黄色';
+  @override
+  String get diagramBuilderColourGreen => '绿色';
+  @override
+  String get diagramBuilderColourTeal => '青色';
+  @override
+  String get diagramBuilderColourBlue => '蓝色';
+  @override
+  String get diagramBuilderColourPurple => '紫色';
+  @override
+  String get diagramBuilderColourOther => '其他…';
+  @override
+  String get diagramBuilderColourCustom => '自定义';
+  @override
+  String diagramBuilderColourClass(String name) => '类：$name';
+  @override
+  String diagramBuilderGroupsTab(int count) => '分组 $count';
+  @override
+  String get diagramBuilderGroup => '分组';
+  @override
+  String get diagramBuilderGroupNone => '无分组';
+  @override
+  String get diagramBuilderGroupNew => '新建分组';
+  @override
+  String diagramBuilderGroupSteps(int count) => '包含的步骤：$count';
+  @override
+  String get diagramBuilderNoGroups => '还没有分组。分组是围住若干步骤、带标题的外框。';
+  @override
+  String get diagramBuilderDirectionAsChart => '与流程图相同';
+  @override
+  String get diagramBuilderRemoveGroupTitle => '移除这个分组？';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      '其中的内容会保留。与分组相连的箭头也会一并移除：$arrows。';
+  @override
+  String get diagramBuilderEmptyGroupTitle => '让分组为空？';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      '空分组不能有箭头，因此与它相连的箭头也会一并移除：$arrows。';
+  @override
+  String get diagramBuilderKept => '原样保留';
+  @override
+  String diagramBuilderKeptAfter(String name) => '位于其后：$name';
+  @override
+  String get diagramBuilderKeptAtStart => '在开头';
+  @override
+  String get diagramBuilderBlock => '块';
+  @override
+  String get diagramBuilderBlockAlt => '多选一';
+  @override
+  String get diagramBuilderBlockOpt => '可选';
+  @override
+  String get diagramBuilderBlockLoop => '循环';
+  @override
+  String get diagramBuilderBlockPar => '并行';
+  @override
+  String get diagramBuilderBlockCritical => '关键';
+  @override
+  String get diagramBuilderBlockBreak => '中断';
+  @override
+  String get diagramBuilderBlockRect => '彩色背景';
+  @override
+  String get diagramBuilderBlockSection => '分支';
+  @override
+  String get diagramBuilderBlockAddSection => '添加分支';
+  @override
+  String diagramBuilderBlockEnd(String block) => '块结束：$block';
+  @override
+  String get diagramBuilderBlockWrap => '放入块中';
+  @override
+  String get diagramBuilderActivationStart => '变为激活';
+  @override
+  String get diagramBuilderActivationEnd => '不再激活';
+  @override
+  String get diagramBuilderActivity => '激活状态';
+  @override
+  String get diagramBuilderActivityNone => '不变';
+  @override
+  String get diagramBuilderActivityReceiver => '接收方变为激活';
+  @override
+  String get diagramBuilderActivitySender => '发送方不再激活';
+  @override
+  String get diagramBuilderActivityStray => '它在此处并未激活，因此其他 Mermaid 应用会拒绝此图表。';
+  @override
+  String get diagramBuilderNumbering => '消息编号';
+  @override
+  String get diagramBuilderNumberingOn => '从此处显示';
+  @override
+  String get diagramBuilderNumberingOff => '从此处隐藏';
+  @override
+  String get diagramBuilderNumberingStart => '起始编号';
+  @override
+  String get diagramBuilderNumberingStep => '递增值';
+  @override
+  String get diagramBuilderBox => '外框';
+  @override
+  String get diagramBuilderBoxNone => '无外框';
+  @override
+  String get diagramBuilderBoxNew => '新建外框';
+  @override
   String get diagramBuilderParticipants => '参与者';
   @override
   String get diagramBuilderParticipant => '参与者';
@@ -6159,39 +6287,28 @@ final class ChineseStrings extends Strings {
   @override
   String get diagramIssueFrontMatter => '包含 front matter 块（---）。';
   @override
-  String get diagramIssueStyling =>
-      '包含样式（style、classDef、class、linkStyle 或 :::）。';
+  String get diagramIssueStyling => '包含可视化编辑器无法对应到其目标的样式行（class 或 linkStyle）。';
   @override
-  String get diagramIssueInteraction => '使方框可点击（click 或 link）。';
+  String get diagramIssueSubgraph =>
+      '包含可视化编辑器无法保留的 subgraph：名称已被使用、为空却有箭头指向它，或方向写在所有 subgraph 之外。';
   @override
-  String get diagramIssueSubgraph => '包含 subgraph 或方向行。';
+  String get diagramIssueBlock => '包含与所属块不匹配的 else、and、option 或 end。';
   @override
-  String get diagramIssueBlock => '包含 alt、loop、opt 或 par 等块。';
+  String get diagramIssueGroup => '包含空的 box，或其中不只是并排参与者的 box。';
   @override
-  String get diagramIssueGroup => '使用 rect 或 box 对参与者或消息分组。';
+  String get diagramIssueLifeline => '某个参与者在过程中被创建或销毁（create 或 destroy）。';
   @override
-  String get diagramIssueActivation =>
-      '包含激活（activate、deactivate、destroy、+ 或 -）。';
-  @override
-  String get diagramIssueAutonumber => '为消息编号（autonumber）。';
-  @override
-  String get diagramIssueMetadata => '包含可视化编辑器不会保留的标题、链接或无障碍文本。';
-  @override
-  String get diagramIssueShape => '某个步骤的形状是可视化编辑器不提供的。';
+  String get diagramIssueMetadata => '包含可视化编辑器不会保留的无障碍文本。';
   @override
   String get diagramIssueEdge => '某个箭头的写法是可视化编辑器不提供的。';
   @override
-  String get diagramIssueMultiTarget => '多个步骤共用一个箭头（A & B --> C）。';
-  @override
-  String get diagramIssueStatements => '一行中有多条语句（以 ; 分隔）。';
-  @override
-  String get diagramIssueRepeatedDefinition => '某项被定义了两次。';
+  String get diagramIssueRepeatedDefinition => '某项以两种不同的方式被定义了两次。';
   @override
   String get diagramIssueMessageArrow => '某条消息使用了可视化编辑器不提供的箭头。';
   @override
   String get diagramIssueNotePlacement => '某个备注以可视化编辑器不提供的方式放置在参与者上。';
   @override
-  String get diagramIssueIdentifier => '某个 id 无法原样保留（它是关键字，或含有连字符）。';
+  String get diagramIssueIdentifier => '某个 id 无法原样保留。';
   @override
   String get diagramIssueValue => '某个扇区的数值不大于零。';
   @override

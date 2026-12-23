@@ -8,6 +8,7 @@ import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
+import 'package:niman/src/ui/diagram_builder/selection_action.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -23,6 +24,7 @@ final class SequenceMessageRow extends StatelessWidget {
     required this.onChanged,
     required this.onText,
     required this.onDelete,
+    this.more = const [],
     this.selected = false,
     this.autofocus = false,
     super.key,
@@ -36,6 +38,9 @@ final class SequenceMessageRow extends StatelessWidget {
 
   /// The participants to choose from.
   final List<SequenceParticipantDraft> participants;
+
+  /// What else its menu offers.
+  final List<SelectionAction> more;
 
   /// Whether it is the selected one.
   final bool selected;
@@ -126,6 +131,7 @@ final class SequenceMessageRow extends StatelessWidget {
               ),
               RowMenu(
                 actions: const [RowAction.delete],
+                more: more,
                 onAction: (_) => onDelete(),
               ),
             ],

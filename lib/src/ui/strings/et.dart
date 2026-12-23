@@ -6687,6 +6687,139 @@ final class EstonianStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'Lisa osaleja pärast seda';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Topeltring';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Alamprotsess';
+  @override
+  String get diagramBuilderShapeDatabase => 'Andmebaas';
+  @override
+  String get diagramBuilderShapeHexagon => 'Kuusnurk';
+  @override
+  String get diagramBuilderShapeFlag => 'Lipp';
+  @override
+  String get diagramBuilderShapeParallelogram => 'Paremale kaldu rööpkülik';
+  @override
+  String get diagramBuilderShapeParallelogramAlt => 'Vasakule kaldu rööpkülik';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapets';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Tagurpidi trapets';
+  @override
+  String get diagramBuilderColour => 'Värv';
+  @override
+  String get diagramBuilderColourNone => 'Puudub';
+  @override
+  String get diagramBuilderColourGrey => 'Hall';
+  @override
+  String get diagramBuilderColourRed => 'Punane';
+  @override
+  String get diagramBuilderColourOrange => 'Oranž';
+  @override
+  String get diagramBuilderColourYellow => 'Kollane';
+  @override
+  String get diagramBuilderColourGreen => 'Roheline';
+  @override
+  String get diagramBuilderColourTeal => 'Sinakasroheline';
+  @override
+  String get diagramBuilderColourBlue => 'Sinine';
+  @override
+  String get diagramBuilderColourPurple => 'Lilla';
+  @override
+  String get diagramBuilderColourOther => 'Muu…';
+  @override
+  String get diagramBuilderColourCustom => 'Kohandatud';
+  @override
+  String diagramBuilderColourClass(String name) => 'Klass: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Rühmad $count';
+  @override
+  String get diagramBuilderGroup => 'Rühm';
+  @override
+  String get diagramBuilderGroupNone => 'Rühma pole';
+  @override
+  String get diagramBuilderGroupNew => 'Uus rühm';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Samme selles: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Rühmi pole veel. Rühm on pealkirjaga raam mõne sammu ümber.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Sama mis diagrammil';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Kas eemaldada see rühm?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Rühma sisu jääb alles. Samuti eemaldatakse nooled, mis rühma külge '
+      'puutuvad: $arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Kas jätta rühm tühjaks?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Tühjal rühmal ei saa nooli olla, seega eemaldatakse ka need, mis selle '
+      'külge puutuvad: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Säilitatud kirjutatud kujul';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Pärast: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Alguses';
+  @override
+  String get diagramBuilderBlock => 'Plokk';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternatiivid';
+  @override
+  String get diagramBuilderBlockOpt => 'Valikuline';
+  @override
+  String get diagramBuilderBlockLoop => 'Tsükkel';
+  @override
+  String get diagramBuilderBlockPar => 'Paralleelselt';
+  @override
+  String get diagramBuilderBlockCritical => 'Kriitiline';
+  @override
+  String get diagramBuilderBlockBreak => 'Katkestus';
+  @override
+  String get diagramBuilderBlockRect => 'Värviline taust';
+  @override
+  String get diagramBuilderBlockSection => 'Jaotis';
+  @override
+  String get diagramBuilderBlockAddSection => 'Lisa jaotis';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Ploki lõpp: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Pane plokki';
+  @override
+  String get diagramBuilderActivationStart => 'Muutub aktiivseks';
+  @override
+  String get diagramBuilderActivationEnd => 'Pole enam aktiivne';
+  @override
+  String get diagramBuilderActivity => 'Aktiivsus';
+  @override
+  String get diagramBuilderActivityNone => 'Muutuseta';
+  @override
+  String get diagramBuilderActivityReceiver => 'Saaja muutub aktiivseks';
+  @override
+  String get diagramBuilderActivitySender => 'Saatja pole enam aktiivne';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Siin polnud ta aktiivne, seega teised Mermaidi rakendused ei võta seda '
+      'diagrammi vastu.';
+  @override
+  String get diagramBuilderNumbering => 'Sõnumite numbrid';
+  @override
+  String get diagramBuilderNumberingOn => 'Nähtavad siit alates';
+  @override
+  String get diagramBuilderNumberingOff => 'Peidetud siit alates';
+  @override
+  String get diagramBuilderNumberingStart => 'Esimene number';
+  @override
+  String get diagramBuilderNumberingStep => 'Numbrite samm';
+  @override
+  String get diagramBuilderBox => 'Raam';
+  @override
+  String get diagramBuilderBoxNone => 'Raami pole';
+  @override
+  String get diagramBuilderBoxNew => 'Uus raam';
+  @override
   String get diagramBuilderParticipants => 'Osalejad';
   @override
   String get diagramBuilderParticipant => 'Osaleja';
@@ -6788,43 +6921,32 @@ final class EstonianStrings extends Strings {
   String get diagramIssueFrontMatter => 'Selles on päiseplokk (---).';
   @override
   String get diagramIssueStyling =>
-      'Selles on stiilid (style, classDef, class, linkStyle või :::).';
+      'Selles on stiilirida, mida redaktor ei suuda kujundatavaga seostada '
+      '(class või linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'See muudab kasti klõpsatavaks (click või link).';
-  @override
-  String get diagramIssueSubgraph => 'Selles on subgraph või suunarida.';
+  String get diagramIssueSubgraph =>
+      'Selles on subgraph, mida redaktor ei saa säilitada: juba kasutatud '
+      'nimega, tühi, millele osutab nool, või suund väljaspool kõiki '
+      'subgraph-plokke.';
   @override
   String get diagramIssueBlock =>
-      'Selles on plokk, näiteks alt, loop, opt või par.';
+      'Selles on else, and, option või end, mis ei vasta oma plokile.';
   @override
   String get diagramIssueGroup =>
-      'Selles on osalejad või sõnumid rühmitatud märksõnadega rect või box.';
+      'Selles on box, mis on tühi või sisaldab muudki kui kõrvuti asuvaid '
+      'osalejaid.';
   @override
-  String get diagramIssueActivation =>
-      'Selles on aktiveerimine (activate, deactivate, destroy, + või -).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Selles on sõnumid nummerdatud (autonumber).';
+  String get diagramIssueLifeline =>
+      'Osaleja luuakse või hävitatakse diagrammi käigus (create või destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Selles on pealkiri, lingid või ligipääsetavuse tekst, mida redaktor ei '
-      'säilita.';
-  @override
-  String get diagramIssueShape =>
-      'Mõnel sammul on kuju, mida redaktor ei paku.';
+      'Selles on ligipääsetavuse tekst, mida redaktor ei säilita.';
   @override
   String get diagramIssueEdge =>
       'Nool on kirjutatud stiilis, mida redaktor ei paku.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Mitu sammu jagavad üht noolt (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Mitu lauset on ühel real (eraldatud märgiga ;).';
-  @override
   String get diagramIssueRepeatedDefinition =>
-      'Midagi on defineeritud kaks korda.';
+      'Midagi on defineeritud kaks korda, kahel eri viisil.';
   @override
   String get diagramIssueMessageArrow =>
       'Sõnum kasutab noolt, mida redaktor ei paku.';
@@ -6832,9 +6954,7 @@ final class EstonianStrings extends Strings {
   String get diagramIssueNotePlacement =>
       'Märkus asub osalejate juures viisil, mida redaktor ei paku.';
   @override
-  String get diagramIssueIdentifier =>
-      'Tunnust ei saa sellisena säilitada (see on märksõna või sisaldab '
-      'sidekriipsu).';
+  String get diagramIssueIdentifier => 'Tunnust ei saa sellisena säilitada.';
   @override
   String get diagramIssueValue => 'Sektori väärtus pole üle nulli.';
   @override

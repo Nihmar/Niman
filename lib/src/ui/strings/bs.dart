@@ -6832,6 +6832,140 @@ final class BosnianStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'Dodaj učesnika poslije ovog';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Dvostruki krug';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Potproces';
+  @override
+  String get diagramBuilderShapeDatabase => 'Baza podataka';
+  @override
+  String get diagramBuilderShapeHexagon => 'Šestougao';
+  @override
+  String get diagramBuilderShapeFlag => 'Zastavica';
+  @override
+  String get diagramBuilderShapeParallelogram => 'Paralelogram nagnut udesno';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Paralelogram nagnut ulijevo';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapez';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Obrnuti trapez';
+  @override
+  String get diagramBuilderColour => 'Boja';
+  @override
+  String get diagramBuilderColourNone => 'Nijedna';
+  @override
+  String get diagramBuilderColourGrey => 'Siva';
+  @override
+  String get diagramBuilderColourRed => 'Crvena';
+  @override
+  String get diagramBuilderColourOrange => 'Narandžasta';
+  @override
+  String get diagramBuilderColourYellow => 'Žuta';
+  @override
+  String get diagramBuilderColourGreen => 'Zelena';
+  @override
+  String get diagramBuilderColourTeal => 'Tirkizna';
+  @override
+  String get diagramBuilderColourBlue => 'Plava';
+  @override
+  String get diagramBuilderColourPurple => 'Ljubičasta';
+  @override
+  String get diagramBuilderColourOther => 'Druga…';
+  @override
+  String get diagramBuilderColourCustom => 'Prilagođena';
+  @override
+  String diagramBuilderColourClass(String name) => 'Klasa: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Grupe $count';
+  @override
+  String get diagramBuilderGroup => 'Grupa';
+  @override
+  String get diagramBuilderGroupNone => 'Bez grupe';
+  @override
+  String get diagramBuilderGroupNew => 'Nova grupa';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Koraka u njoj: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Još nema grupa. Grupa je okvir s naslovom oko nekoliko koraka.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Kao dijagram';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Ukloniti ovu grupu?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Njen sadržaj ostaje. Uklanjaju se i strelice koje dodiruju grupu: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Ostaviti grupu praznom?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Prazna grupa ne može imati strelice, pa se uklanjaju i one koje je '
+      'dodiruju: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Zadržano kako je napisano';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Poslije: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Na početku';
+  @override
+  String get diagramBuilderBlock => 'Blok';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternative';
+  @override
+  String get diagramBuilderBlockOpt => 'Opcionalno';
+  @override
+  String get diagramBuilderBlockLoop => 'Petlja';
+  @override
+  String get diagramBuilderBlockPar => 'Paralelno';
+  @override
+  String get diagramBuilderBlockCritical => 'Kritično';
+  @override
+  String get diagramBuilderBlockBreak => 'Prekid';
+  @override
+  String get diagramBuilderBlockRect => 'Obojena pozadina';
+  @override
+  String get diagramBuilderBlockSection => 'Odjeljak';
+  @override
+  String get diagramBuilderBlockAddSection => 'Dodaj odjeljak';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Kraj bloka: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Stavi u blok';
+  @override
+  String get diagramBuilderActivationStart => 'Postaje aktivan';
+  @override
+  String get diagramBuilderActivationEnd => 'Više nije aktivan';
+  @override
+  String get diagramBuilderActivity => 'Aktivnost';
+  @override
+  String get diagramBuilderActivityNone => 'Bez promjene';
+  @override
+  String get diagramBuilderActivityReceiver => 'Primalac postaje aktivan';
+  @override
+  String get diagramBuilderActivitySender => 'Pošiljalac više nije aktivan';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Ovdje nije bio aktivan, pa druge Mermaid aplikacije odbijaju ovaj '
+      'dijagram.';
+  @override
+  String get diagramBuilderNumbering => 'Brojevi poruka';
+  @override
+  String get diagramBuilderNumberingOn => 'Prikazani odavde';
+  @override
+  String get diagramBuilderNumberingOff => 'Skriveni odavde';
+  @override
+  String get diagramBuilderNumberingStart => 'Prvi broj';
+  @override
+  String get diagramBuilderNumberingStep => 'Broji po';
+  @override
+  String get diagramBuilderBox => 'Okvir';
+  @override
+  String get diagramBuilderBoxNone => 'Bez okvira';
+  @override
+  String get diagramBuilderBoxNew => 'Novi okvir';
+  @override
   String get diagramBuilderParticipants => 'Ko učestvuje';
   @override
   String get diagramBuilderParticipant => 'Učesnik';
@@ -6932,38 +7066,30 @@ final class BosnianStrings extends Strings {
   String get diagramIssueFrontMatter => 'Ima front matter blok (---).';
   @override
   String get diagramIssueStyling =>
-      'Ima stilove (style, classDef, class, linkStyle ili :::).';
+      'Ima red stila koji uređivač ne može povezati s onim što oblikuje '
+      '(class ili linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Čini korak klikabilnim (click ili link).';
+  String get diagramIssueSubgraph =>
+      'Ima subgraph koji uređivač ne može zadržati: s već korištenim imenom, '
+      'prazan sa strelicom prema njemu ili smjer izvan svakog subgraph.';
   @override
-  String get diagramIssueSubgraph => 'Ima subgraph ili red sa smjerom.';
-  @override
-  String get diagramIssueBlock => 'Ima blok kao što je alt, loop, opt ili par.';
+  String get diagramIssueBlock =>
+      'Ima else, and, option ili end koji ne odgovara svom bloku.';
   @override
   String get diagramIssueGroup =>
-      'Grupiše učesnike ili poruke pomoću rect ili box.';
+      'Ima box koji je prazan ili sadrži nešto osim učesnika jedan do drugog.';
   @override
-  String get diagramIssueActivation =>
-      'Ima aktivaciju (activate, deactivate, destroy, + ili -).';
-  @override
-  String get diagramIssueAutonumber => 'Numeriše svoje poruke (autonumber).';
+  String get diagramIssueLifeline =>
+      'Učesnik se usput stvara ili uništava (create ili destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Ima naslov, veze ili tekst za pristupačnost koje uređivač ne čuva.';
-  @override
-  String get diagramIssueShape => 'Korak ima oblik koji uređivač ne nudi.';
+      'Ima tekst za pristupačnost koji uređivač ne čuva.';
   @override
   String get diagramIssueEdge =>
       'Strelica je napisana u stilu koji uređivač ne nudi.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Više koraka dijeli jednu strelicu (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Više naredbi dijeli jedan red (odvojeno sa ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Nešto je definisano dvaput.';
+  String get diagramIssueRepeatedDefinition =>
+      'Nešto je definisano dvaput, na dva različita načina.';
   @override
   String get diagramIssueMessageArrow =>
       'Poruka koristi strelicu koju uređivač ne nudi.';
@@ -6972,8 +7098,7 @@ final class BosnianStrings extends Strings {
       'Bilješka je postavljena na učesnike na način koji uređivač ne nudi.';
   @override
   String get diagramIssueIdentifier =>
-      'Identifikator se ne može zadržati onakav kakav je (ključna je riječ ili '
-      'ima crticu).';
+      'Identifikator se ne može zadržati onakav kakav je.';
   @override
   String get diagramIssueValue =>
       'Isječak ima vrijednost koja nije veća od nule.';

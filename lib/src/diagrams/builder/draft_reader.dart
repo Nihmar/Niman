@@ -14,15 +14,22 @@ import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_lines.dart';
 import 'package:niman/src/diagrams/mermaid_parser.dart';
 
+/// A line break written as an entity: a character of the text it is in, and
+/// a break of the line as soon as the text is typed over.
+final RegExp _breakEntity = RegExp(
+  '[&#](?:#?0*1[03]|#x0*[ad]);',
+  caseSensitive: false,
+);
+
 /// Reads [body], the content of a `mermaid` fence with its header line
 /// first, into the draft of its kind.
 ///
 /// The result is a [DraftOk] only when the draft says everything the body
-/// says: written with `writeDraft`, it draws the same diagram. Anything the
-/// builder cannot hold — a comment, a style, a subgraph, a block, a step in
-/// a shape it does not offer, a line the drawing parser itself refuses —
-/// is a [DraftUnsupported] naming the first such line, and nothing is
-/// dropped or altered to make it fit.
+/// says: written with `writeDraft`, it draws the same diagram, and the
+/// comments and links in it are still there. Anything the builder cannot
+/// hold — a longer link, a participant created on the way, a line the
+/// drawing parser itself refuses — is a [DraftUnsupported] naming the first
+/// such line, and nothing is dropped or altered to make it fit.
 ///
 /// It accepts what `writeDraft` writes and the hand-written equivalents:
 /// blank lines, any indentation, `graph` for `flowchart`, edges with no
@@ -32,22 +39,37 @@ import 'package:niman/src/diagrams/mermaid_parser.dart';
 DraftRead readDraft(String body) {
   final DiagramDraft draft;
   try {
-    final lines = withoutKeptLines(readBodyLines(body));
-    if (lines.isEmpty) {
+    final lines = readBodyLines(body);
+    for (final line in lines) {
+      if (!line.kept && _breakEntity.hasMatch(line.text)) {
+        throw DraftUnsupported(
+          line.number,
+          DraftIssue.notEquivalent,
+          line.text,
+        );
+      }
+    }
+    final header = lines.where((line) => !line.kept).firstOrNull;
+    if (header == null) {
       return const DraftUnsupported(1, DraftIssue.wrongKind);
     }
-    draft = switch (mermaidFirstWord(lines.first.text).toLowerCase()) {
-      'flowchart' || 'graph' => readFlowchart(lines),
+    draft = switch (mermaidFirstWord(header.text).toLowerCase()) {
+      'flowchart' || 'graph' => readFlowchart(body, lines),
       'sequencediagram' => readSequence(lines),
-      'pie' => readPie(lines),
+      'pie' => readPie(withoutKeptLines(lines)),
       _ => throw DraftUnsupported(
-        lines.first.number,
+        header.number,
         DraftIssue.wrongKind,
-        lines.first.text,
+        header.text,
       ),
     };
   } on DraftUnsupported catch (e) {
     return _earlier(e, body);
+  } on MermaidParseException catch (e) {
+    return _earlier(
+      DraftUnsupported(e.line, DraftIssue.syntaxError, e.message),
+      body,
+    );
   }
   return _checked(draft, body);
 }
@@ -80,10 +102,9 @@ DraftRead _checked(DiagramDraft draft, String body) {
   if (error != null) {
     return DraftUnsupported(error.line, DraftIssue.syntaxError, error.message);
   }
-  final written = _engineError(writeDraft(draft));
-  if (written != null ||
-      diagramSignature(parseMermaid(writeDraft(draft))) !=
-          diagramSignature(parseMermaid(body))) {
+  final text = writeDraft(draft);
+  if (_engineError(text) != null ||
+      bodySignature(text) != bodySignature(body)) {
     return const DraftUnsupported(1, DraftIssue.notEquivalent);
   }
   return DraftOk(draft);

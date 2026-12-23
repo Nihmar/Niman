@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/arrow_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
@@ -76,7 +77,7 @@ final class ArrowEditor extends StatefulWidget {
     super.key,
   });
 
-  /// The chart whose steps the arrow joins.
+  /// The chart whose steps and groups the arrow joins.
   final FlowchartDraft chart;
 
   /// The arrow being edited, or null for a new one.
@@ -105,37 +106,58 @@ final class _ArrowEditorState extends State<ArrowEditor> {
   @override
   void initState() {
     super.initState();
-    final steps = widget.chart.steps;
+    final chart = widget.chart;
     final initial = widget.initial;
-    _from = initial?.from ?? widget.from ?? steps.last.id;
+    final from = widget.from;
+    _from =
+        initial?.from ??
+        (chart.arrowEnds.contains(from) ? from! : chart.steps.last.id);
     _to =
         initial?.to ??
-        steps.firstWhere((s) => s.id != _from, orElse: () => steps.last).id;
+        chart.steps
+            .firstWhere(
+              (s) => s.id != _from && chart.canJoin(_from, s.id),
+              orElse: () => chart.steps.last,
+            )
+            .id;
     _label = initial?.label ?? '';
     _line = initial?.line ?? ArrowLine.solid;
     _ends = initial?.ends ?? ArrowEnds.arrow;
   }
 
-  Widget _picker(String name, String id, ValueChanged<String> onChanged) =>
-      MenuChoiceButton<String>(
-        key: ValueKey('$name-$id'),
-        value: id,
-        decoration: InputDecoration(
-          labelText: name,
-          isDense: true,
-          border: const OutlineInputBorder(),
-        ),
-        options: [
-          for (final step in widget.chart.steps) (step.id, step.shownLabel),
-        ],
-        onChanged: onChanged,
-      );
+  /// Leaves [id], and reaches what it reached where that can be joined to it.
+  void _leave(String id) => setState(() {
+    _from = id;
+    if (widget.chart.canJoin(id, _to)) return;
+    _to = widget.chart.arrowEnds.firstWhere(
+      (other) => other != id && widget.chart.canJoin(id, other),
+      orElse: () => id,
+    );
+  });
+
+  Widget _picker(
+    String name,
+    String id,
+    Iterable<String> ids,
+    ValueChanged<String> onChanged,
+  ) => MenuChoiceButton<String>(
+    key: ValueKey('$name-$id'),
+    value: id,
+    decoration: InputDecoration(
+      labelText: name,
+      isDense: true,
+      border: const OutlineInputBorder(),
+    ),
+    options: [for (final id in ids) (id, widget.chart.shownNameOf(id) ?? id)],
+    onChanged: onChanged,
+  );
 
   void _done() => widget.onDone(
-    ArrowDraft(
+    (widget.initial ?? ArrowDraft(from: _from, to: _to)).copyWith(
       from: _from,
       to: _to,
-      label: _label.isEmpty ? null : _label,
+      label: _label,
+      clearLabel: _label.isEmpty,
       line: _line,
       ends: _ends,
     ),
@@ -163,7 +185,8 @@ final class _ArrowEditorState extends State<ArrowEditor> {
           _picker(
             AppStrings.diagramBuilderFrom,
             _from,
-            (id) => setState(() => _from = id),
+            widget.chart.arrowEnds,
+            _leave,
           ),
           Align(
             child: IconButton(
@@ -180,6 +203,9 @@ final class _ArrowEditorState extends State<ArrowEditor> {
           _picker(
             AppStrings.diagramBuilderTo,
             _to,
+            widget.chart.arrowEnds.where(
+              (id) => id == _to || widget.chart.canJoin(_from, id),
+            ),
             (id) => setState(() => _to = id),
           ),
           const SizedBox(height: 12),

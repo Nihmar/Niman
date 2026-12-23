@@ -1,5 +1,5 @@
-/// The flowchart the builder edits (#1415): steps, the arrows between them
-/// and a direction.
+/// The flowchart the builder edits (#1415): steps, the arrows between them,
+/// the groups round them, their looks and a direction.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -7,33 +7,20 @@ import 'package:niman/src/diagrams/builder/arrow_draft.dart';
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_ids.dart';
 import 'package:niman/src/diagrams/builder/draft_lists.dart';
+import 'package:niman/src/diagrams/builder/flowchart_direction.dart';
+import 'package:niman/src/diagrams/builder/flowchart_removal.dart';
+import 'package:niman/src/diagrams/builder/group_draft.dart';
+import 'package:niman/src/diagrams/builder/look_draft.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
 
-/// Which way a flowchart runs, with Mermaid's word for it.
-enum FlowchartDirection {
-  /// Top to bottom, `TD`.
-  down('TD'),
-
-  /// Left to right, `LR`.
-  right('LR'),
-
-  /// Bottom to top, `BT`.
-  up('BT'),
-
-  /// Right to left, `RL`.
-  left('RL');
-
-  new(this.keyword);
-
-  /// The word after `flowchart`.
-  final String keyword;
-}
+export 'package:niman/src/diagrams/builder/flowchart_direction.dart';
 
 /// A flowchart: [steps] in the order they were made, [arrows] between
-/// them.
+/// them, [groups] round them.
 ///
 /// Arrows name steps by id, so renaming a label changes no arrow; removing
-/// a step removes its arrows.
+/// a step removes its arrows. What the groups and the looks are edited with
+/// is in `flowchart_groups.dart` and `flowchart_colours.dart`.
 @immutable
 final class FlowchartDraft implements DiagramDraft {
   /// Creates a flowchart.
@@ -41,16 +28,32 @@ final class FlowchartDraft implements DiagramDraft {
     this.direction = FlowchartDirection.down,
     this.steps = const [],
     this.arrows = const [],
+    this.groups = const [],
+    this.looks = const [],
+    this.preamble = const [],
+    this.kept = const [],
   });
 
   /// Which way the chart runs.
   final FlowchartDirection direction;
 
-  /// The steps, in the order they are written.
+  /// The steps, in the order they are drawn in.
   final List<StepDraft> steps;
 
   /// The arrows, in the order they are written.
   final List<ArrowDraft> arrows;
+
+  /// The groups, one before those written after it, inside it or not.
+  final List<GroupDraft> groups;
+
+  /// The look statements, in the order they are written.
+  final List<LookDraft> looks;
+
+  /// The lines kept as written before the header.
+  final List<String> preamble;
+
+  /// The lines kept as written after the header.
+  final List<String> kept;
 
   @override
   bool get isComplete => true;
@@ -63,46 +66,80 @@ final class FlowchartDraft implements DiagramDraft {
     return null;
   }
 
-  /// This chart running [direction].
-  FlowchartDraft withDirection(FlowchartDirection direction) =>
-      FlowchartDraft(direction: direction, steps: steps, arrows: arrows);
-
-  /// This chart with a new step at the end, given the next free id.
-  FlowchartDraft addStep({String label = '', StepShape shape = StepShape.box}) {
-    final id = nextDraftId(steps.map((step) => step.id));
-    return _with(
-      steps: [
-        ...steps,
-        StepDraft(id: id, label: label, shape: shape),
-      ],
-    );
+  /// The group with [id], or null.
+  GroupDraft? group(String id) {
+    for (final group in groups) {
+      if (group.id == id) return group;
+    }
+    return null;
   }
 
-  /// This chart with a new step at the end and an arrow from step [from] to
-  /// it: the `+` beside a step. [from] must be a step of the chart.
+  /// The text the step or group [id] is drawn with, or null for neither.
+  String? shownNameOf(String id) =>
+      step(id)?.shownLabel ?? group(id)?.shownTitle;
+
+  /// Every line kept as it was written.
+  Iterable<String> get keptLines => [
+    ...preamble,
+    ...kept,
+    for (final step in steps) ...step.kept,
+    for (final group in groups) ...[...group.kept, ...group.keptAtEnd],
+    for (final arrow in arrows) ...arrow.kept,
+    for (final look in looks) ...look.kept,
+  ];
+
+  /// An id nothing in the chart names yet, a kept line included.
+  String get freshId => nextDraftId({
+    for (final step in steps) step.id,
+    for (final group in groups) group.id,
+    for (final look in looks)
+      ...switch (look) {
+        ClassUseDraft(:final ids) => ids,
+        StyleDraft(:final id) => [id],
+        ClassDefDraft() => const <String>[],
+      },
+    for (final line in keptLines) ...wordsOf(line),
+  });
+
+  /// This chart running [direction].
+  FlowchartDraft withDirection(FlowchartDirection direction) =>
+      copyWith(direction: direction);
+
+  /// This chart with a new step at the end, given the next free id, in the
+  /// group [group] or in none.
+  FlowchartDraft addStep({
+    String label = '',
+    StepShape shape = StepShape.box,
+    String? group,
+  }) => copyWith(
+    steps: [
+      ...steps,
+      StepDraft(id: freshId, label: label, shape: shape, group: group),
+    ],
+  );
+
+  /// This chart with a new step at the end, where the step or the filled
+  /// group [from] is, and an arrow from it: the `+` beside a step.
   FlowchartDraft addStepAfter(
     String from, {
     String label = '',
     StepShape shape = StepShape.box,
     String? arrowLabel,
   }) {
-    final id = nextDraftId(steps.map((step) => step.id));
-    return _with(
-      steps: [
-        ...steps,
-        StepDraft(id: id, label: label, shape: shape),
-      ],
-      arrows: [
-        ...arrows,
-        ArrowDraft(from: from, to: id, label: arrowLabel),
-      ],
+    final next = addStep(
+      label: label,
+      shape: shape,
+      group: step(from)?.group ?? group(from)?.parent,
+    );
+    return next.addArrow(
+      ArrowDraft(from: from, to: next.steps.last.id, label: arrowLabel),
     );
   }
 
   /// This chart with step [id] given [label] and [shape] where they are not
   /// null; its id and its arrows stay.
   FlowchartDraft updateStep(String id, {String? label, StepShape? shape}) =>
-      _with(
+      copyWith(
         steps: [
           for (final step in steps)
             if (step.id == id)
@@ -112,55 +149,69 @@ final class FlowchartDraft implements DiagramDraft {
         ],
       );
 
-  /// This chart without step [id] and the arrows that touch it.
-  FlowchartDraft removeStep(String id) => _with(
-    steps: [
-      for (final step in steps)
-        if (step.id != id) step,
-    ],
-    arrows: [
-      for (final arrow in arrows)
-        if (arrow.from != id && arrow.to != id) arrow,
-    ],
-  );
+  /// This chart without step [id], the arrows that touch it, and those that
+  /// touch a group it was the last step of.
+  FlowchartDraft removeStep(String id) => withoutParts(this, steps: {id});
 
   /// This chart with the step at [from] moved to index [to] of the list it
   /// ends up in.
   FlowchartDraft moveStep(int from, int to) =>
-      _with(steps: moveInList(steps, from, to));
+      copyWith(steps: moveInList(steps, from, to));
 
   /// This chart with [arrow] added at the end.
   FlowchartDraft addArrow(ArrowDraft arrow) =>
-      _with(arrows: [...arrows, arrow]);
+      copyWith(arrows: [...arrows, arrow]);
 
   /// This chart with the arrow at [index] replaced by [arrow].
   FlowchartDraft updateArrow(int index, ArrowDraft arrow) =>
-      _with(arrows: [...arrows]..[index] = arrow);
+      copyWith(arrows: [...arrows]..[index] = arrow);
 
   /// This chart without the arrow at [index].
-  FlowchartDraft removeArrow(int index) =>
-      _with(arrows: [...arrows]..removeAt(index));
+  FlowchartDraft removeArrow(int index) => withoutParts(this, arrows: {index});
 
   /// This chart with the arrow at [from] moved to index [to] of the list it
   /// ends up in.
   FlowchartDraft moveArrow(int from, int to) =>
-      _with(arrows: moveInList(arrows, from, to));
+      copyWith(arrows: moveInList(arrows, from, to));
 
-  FlowchartDraft _with({List<StepDraft>? steps, List<ArrowDraft>? arrows}) =>
-      FlowchartDraft(
-        direction: direction,
-        steps: List.unmodifiable(steps ?? this.steps),
-        arrows: List.unmodifiable(arrows ?? this.arrows),
-      );
+  /// This chart with what is given changed.
+  FlowchartDraft copyWith({
+    FlowchartDirection? direction,
+    List<StepDraft>? steps,
+    List<ArrowDraft>? arrows,
+    List<GroupDraft>? groups,
+    List<LookDraft>? looks,
+    List<String>? preamble,
+    List<String>? kept,
+  }) => FlowchartDraft(
+    direction: direction ?? this.direction,
+    steps: List.unmodifiable(steps ?? this.steps),
+    arrows: List.unmodifiable(arrows ?? this.arrows),
+    groups: List.unmodifiable(groups ?? this.groups),
+    looks: List.unmodifiable(looks ?? this.looks),
+    preamble: List.unmodifiable(preamble ?? this.preamble),
+    kept: List.unmodifiable(kept ?? this.kept),
+  );
 
   @override
   bool operator ==(Object other) =>
       other is FlowchartDraft &&
       other.direction == direction &&
       listEquals(other.steps, steps) &&
-      listEquals(other.arrows, arrows);
+      listEquals(other.arrows, arrows) &&
+      listEquals(other.groups, groups) &&
+      listEquals(other.looks, looks) &&
+      listEquals(other.preamble, preamble) &&
+      listEquals(other.kept, kept);
 
   @override
-  int get hashCode =>
-      Object.hash(direction, Object.hashAll(steps), Object.hashAll(arrows));
+  int get hashCode => Object.hash(
+    direction,
+    Object.hashAll(steps),
+    Object.hashAll(arrows),
+    Object.hashAll(groups),
+    Object.hashAll(looks),
+    Object.hashAll(preamble),
+    Object.hashAll(kept),
+  );
 }

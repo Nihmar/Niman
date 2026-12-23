@@ -12,7 +12,10 @@ import 'package:niman/src/diagrams/builder/draft_reader.dart';
 import 'package:niman/src/diagrams/builder/draft_targets.dart';
 import 'package:niman/src/diagrams/builder/draft_writer.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/slice_draft.dart';
 import 'package:niman/src/diagrams/builder/slice_value.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
@@ -103,18 +106,88 @@ void main() {
 
     test('an arrow dragged to a participant reaches it anywhere on its '
         'lifeline, and to a step only on its box', () {
+      bool any(String id) => true;
       final (_, sequence) = drawn('sequenceDiagram\n  Alice->>Bob: Hi');
       final bob = draftTargetOf(sequence, const DraftBox('Bob'))!.rect;
-      expect(draftBoxAt(sequence, bob.center), 'Bob');
+      expect(draftBoxAt(sequence, bob.center, offers: any), 'Bob');
       expect(
-        draftBoxAt(sequence, bob.bottomCenter + const Offset(0, 9)),
+        draftBoxAt(
+          sequence,
+          bob.bottomCenter + const Offset(0, 9),
+          offers: any,
+        ),
         'Bob',
       );
-      expect(draftBoxAt(sequence, bob.topRight + const Offset(9, 9)), isNull);
+      expect(
+        draftBoxAt(sequence, bob.topRight + const Offset(9, 9), offers: any),
+        isNull,
+      );
       final (_, chart) = drawn('flowchart TD\n  A["One"] --> B["Two"]');
       final box = draftTargetOf(chart, const DraftBox('B'))!.rect;
-      expect(draftBoxAt(chart, box.center), 'B');
-      expect(draftBoxAt(chart, box.topCenter - const Offset(0, 9)), isNull);
+      expect(draftBoxAt(chart, box.center, offers: any), 'B');
+      expect(
+        draftBoxAt(chart, box.topCenter - const Offset(0, 9), offers: any),
+        isNull,
+      );
+    });
+
+    test('a group is taken where nothing in it is, the inner one first', () {
+      final (draft, targets) = drawn(
+        'flowchart TD\n  subgraph S["Outer"]\n  A --> B\n'
+        '  subgraph T["Inner"]\n  C\n  end\n  end\n  A --> C\n  A --> D',
+      );
+      for (final id in ['S', 'T']) {
+        final group = draftTargetOf(targets, DraftBox(id))!;
+        expect(group.isFrame, isTrue);
+        expect(group.rect.contains(group.face.center), isTrue);
+        expect(
+          draftTargetAt(targets, group.rect.topLeft + const Offset(3, 3)),
+          DraftBox(id),
+        );
+      }
+      final step = draftTargetOf(targets, const DraftBox('C'))!.rect;
+      expect(draftTargetAt(targets, step.center), const DraftBox('C'));
+      final inner = draftTargetOf(targets, const DraftBox('T'))!.rect;
+      final corner = inner.topLeft + const Offset(3, 3);
+      final chart = draft as FlowchartDraft;
+      String? from(String id, Offset at) =>
+          draftBoxAt(targets, at, offers: (to) => chart.canJoin(id, to));
+      expect(from('D', corner), 'T');
+      expect(from('A', corner), 'T');
+      expect(from('C', corner), isNull, reason: 'it is in both');
+      expect(from('D', step.center), 'C');
+    });
+
+    test("a sequence's blocks, sections and boxes are each their row", () {
+      final (draft, targets) = drawn(
+        'sequenceDiagram\n  box Aqua Us\n  participant A\n  end\n'
+        '  participant B\n  autonumber\n  loop l\n  end\n'
+        '  alt one\n  opt in\n  A->>B: x\n  end\n  else two\n'
+        '  rect pink\n  rect red\n  B->>A: y\n  end\n  end\n  else\n'
+        '  Note over A: n\n  end\n  par p\n  A->>B: z\n  and q\n  end',
+      );
+      final items = (draft as SequenceDraft).items;
+      var last = double.negativeInfinity;
+      for (final (i, item) in items.indexed) {
+        final target = draftTargetOf(targets, DraftRow(i));
+        if (item is BlockEndDraft || item is AutonumberDraft) {
+          expect(target, isNull);
+          continue;
+        }
+        expect(target, isNotNull, reason: '$item');
+        final top = target!.bounds.top;
+        expect(top, greaterThan(last), reason: '$item');
+        last = top;
+        final at = switch (item) {
+          BlockDraft() => target.rect.topLeft + const Offset(2, 2),
+          SectionDraft() => target.face.center,
+          _ => null,
+        };
+        if (at == null) continue;
+        expect(draftTargetAt(targets, at), DraftRow(i), reason: '$item');
+      }
+      final box = draftTargetOf(targets, DraftBox(draft.boxes.single.id))!;
+      expect(draftTargetAt(targets, box.face.center), box.part);
     });
 
     test('a pie gives its title and each slice, by the legend and on the '

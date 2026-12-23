@@ -6683,6 +6683,139 @@ final class TurkishStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'Bunun ardına katılımcı ekle';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Çift daire';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Alt işlem';
+  @override
+  String get diagramBuilderShapeDatabase => 'Veritabanı';
+  @override
+  String get diagramBuilderShapeHexagon => 'Altıgen';
+  @override
+  String get diagramBuilderShapeFlag => 'Bayrak';
+  @override
+  String get diagramBuilderShapeParallelogram => 'Sağa eğik paralelkenar';
+  @override
+  String get diagramBuilderShapeParallelogramAlt => 'Sola eğik paralelkenar';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Yamuk';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Ters yamuk';
+  @override
+  String get diagramBuilderColour => 'Renk';
+  @override
+  String get diagramBuilderColourNone => 'Yok';
+  @override
+  String get diagramBuilderColourGrey => 'Gri';
+  @override
+  String get diagramBuilderColourRed => 'Kırmızı';
+  @override
+  String get diagramBuilderColourOrange => 'Turuncu';
+  @override
+  String get diagramBuilderColourYellow => 'Sarı';
+  @override
+  String get diagramBuilderColourGreen => 'Yeşil';
+  @override
+  String get diagramBuilderColourTeal => 'Camgöbeği';
+  @override
+  String get diagramBuilderColourBlue => 'Mavi';
+  @override
+  String get diagramBuilderColourPurple => 'Mor';
+  @override
+  String get diagramBuilderColourOther => 'Diğer…';
+  @override
+  String get diagramBuilderColourCustom => 'Özel';
+  @override
+  String diagramBuilderColourClass(String name) => 'Sınıf: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Gruplar $count';
+  @override
+  String get diagramBuilderGroup => 'Grup';
+  @override
+  String get diagramBuilderGroupNone => 'Grup yok';
+  @override
+  String get diagramBuilderGroupNew => 'Yeni grup';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'İçindeki adımlar: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Henüz grup yok. Grup, bazı adımların çevresindeki başlıklı bir '
+      'çerçevedir.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Şemayla aynı';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Bu grup kaldırılsın mı?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'İçindekiler kalır. Gruba bağlı oklar da kaldırılır: $arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Grup boş bırakılsın mı?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Boş bir grubun okları olamaz, bu yüzden ona bağlı olanlar da '
+      'kaldırılır: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Yazıldığı gibi korunanlar';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Şundan sonra: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Başta';
+  @override
+  String get diagramBuilderBlock => 'Blok';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternatifler';
+  @override
+  String get diagramBuilderBlockOpt => 'İsteğe bağlı';
+  @override
+  String get diagramBuilderBlockLoop => 'Döngü';
+  @override
+  String get diagramBuilderBlockPar => 'Paralel';
+  @override
+  String get diagramBuilderBlockCritical => 'Kritik';
+  @override
+  String get diagramBuilderBlockBreak => 'Kesinti';
+  @override
+  String get diagramBuilderBlockRect => 'Renkli arka plan';
+  @override
+  String get diagramBuilderBlockSection => 'Bölüm';
+  @override
+  String get diagramBuilderBlockAddSection => 'Bölüm ekle';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Blok sonu: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Bloğa al';
+  @override
+  String get diagramBuilderActivationStart => 'Etkin olur';
+  @override
+  String get diagramBuilderActivationEnd => 'Artık etkin değil';
+  @override
+  String get diagramBuilderActivity => 'Etkinlik';
+  @override
+  String get diagramBuilderActivityNone => 'Değişiklik yok';
+  @override
+  String get diagramBuilderActivityReceiver => 'Alıcı etkin olur';
+  @override
+  String get diagramBuilderActivitySender => 'Gönderen artık etkin değil';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Burada etkin değildi, bu yüzden diğer Mermaid uygulamaları bu '
+      'diyagramı reddeder.';
+  @override
+  String get diagramBuilderNumbering => 'Mesaj numaraları';
+  @override
+  String get diagramBuilderNumberingOn => 'Buradan itibaren görünür';
+  @override
+  String get diagramBuilderNumberingOff => 'Buradan itibaren gizli';
+  @override
+  String get diagramBuilderNumberingStart => 'İlk numara';
+  @override
+  String get diagramBuilderNumberingStep => 'Artış';
+  @override
+  String get diagramBuilderBox => 'Çerçeve';
+  @override
+  String get diagramBuilderBoxNone => 'Çerçeve yok';
+  @override
+  String get diagramBuilderBoxNew => 'Yeni çerçeve';
+  @override
   String get diagramBuilderParticipants => 'Katılanlar';
   @override
   String get diagramBuilderParticipant => 'Katılımcı';
@@ -6785,42 +6918,33 @@ final class TurkishStrings extends Strings {
       'Bir front matter bloğu içeriyor (---).';
   @override
   String get diagramIssueStyling =>
-      'Biçimlendirme içeriyor (style, classDef, class, linkStyle veya :::).';
+      'Görsel düzenleyicinin, biçimlendirdiği öğeyle eşleştiremediği bir '
+      'biçim satırı içeriyor (class veya linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Bir kutuyu tıklanabilir yapıyor (click veya link).';
-  @override
-  String get diagramIssueSubgraph => 'Bir subgraph ya da yön satırı içeriyor.';
+  String get diagramIssueSubgraph =>
+      'Görsel düzenleyicinin koruyamadığı bir subgraph içeriyor: adı zaten '
+      'kullanılmış bir subgraph, kendisine ok gelen boş bir subgraph veya '
+      'herhangi bir subgraph dışında bir yön.';
   @override
   String get diagramIssueBlock =>
-      'alt, loop, opt veya par gibi bir blok içeriyor.';
+      'Bloğuyla eşleşmeyen bir else, and, option veya end içeriyor.';
   @override
   String get diagramIssueGroup =>
-      'Katılımcıları veya mesajları rect ya da box ile grupluyor.';
+      'Boş olan veya yan yana katılımcılardan fazlasını barındıran bir box '
+      'içeriyor.';
   @override
-  String get diagramIssueActivation =>
-      'Bir etkinleştirme içeriyor (activate, deactivate, destroy, + veya -).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Mesajlarını numaralandırıyor (autonumber).';
+  String get diagramIssueLifeline =>
+      'Bir katılımcı akış sırasında oluşturuluyor veya yok ediliyor (create '
+      'veya destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Görsel düzenleyicinin korumadığı bir başlık, bağlantı veya '
-      'erişilebilirlik metni içeriyor.';
-  @override
-  String get diagramIssueShape =>
-      'Bir adımın şekli görsel düzenleyicide sunulmuyor.';
+      'Görsel düzenleyicinin korumadığı bir erişilebilirlik metni içeriyor.';
   @override
   String get diagramIssueEdge =>
       'Bir ok, görsel düzenleyicinin sunmadığı bir biçimde yazılmış.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Birkaç adım tek bir oku paylaşıyor (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Birkaç ifade tek satırda (; ile ayrılmış).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Bir şey iki kez tanımlanmış.';
+  String get diagramIssueRepeatedDefinition =>
+      'Bir şey iki kez, iki farklı şekilde tanımlanmış.';
   @override
   String get diagramIssueMessageArrow =>
       'Bir mesaj, görsel düzenleyicinin sunmadığı bir ok kullanıyor.';
@@ -6829,9 +6953,7 @@ final class TurkishStrings extends Strings {
       'Bir not, katılımcıların üzerinde görsel düzenleyicinin sunmadığı bir '
       'biçimde duruyor.';
   @override
-  String get diagramIssueIdentifier =>
-      'Bir kimlik olduğu gibi korunamıyor (anahtar sözcük ya da tire '
-      'içeriyor).';
+  String get diagramIssueIdentifier => 'Bir kimlik olduğu gibi korunamıyor.';
   @override
   String get diagramIssueValue => 'Bir dilimin değeri sıfırdan büyük değil.';
   @override

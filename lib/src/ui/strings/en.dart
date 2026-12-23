@@ -6682,6 +6682,138 @@ final class EnglishStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Add a participant after this one';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Double circle';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Subroutine';
+  @override
+  String get diagramBuilderShapeDatabase => 'Database';
+  @override
+  String get diagramBuilderShapeHexagon => 'Hexagon';
+  @override
+  String get diagramBuilderShapeFlag => 'Flag';
+  @override
+  String get diagramBuilderShapeParallelogram => 'Parallelogram leaning right';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Parallelogram leaning left';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapezoid';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Upside-down trapezoid';
+  @override
+  String get diagramBuilderColour => 'Color';
+  @override
+  String get diagramBuilderColourNone => 'None';
+  @override
+  String get diagramBuilderColourGrey => 'Gray';
+  @override
+  String get diagramBuilderColourRed => 'Red';
+  @override
+  String get diagramBuilderColourOrange => 'Orange';
+  @override
+  String get diagramBuilderColourYellow => 'Yellow';
+  @override
+  String get diagramBuilderColourGreen => 'Green';
+  @override
+  String get diagramBuilderColourTeal => 'Teal';
+  @override
+  String get diagramBuilderColourBlue => 'Blue';
+  @override
+  String get diagramBuilderColourPurple => 'Purple';
+  @override
+  String get diagramBuilderColourOther => 'Other…';
+  @override
+  String get diagramBuilderColourCustom => 'Custom';
+  @override
+  String diagramBuilderColourClass(String name) => 'Class: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Groups $count';
+  @override
+  String get diagramBuilderGroup => 'Group';
+  @override
+  String get diagramBuilderGroupNone => 'No group';
+  @override
+  String get diagramBuilderGroupNew => 'New group';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Steps in it: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'No groups yet. A group is a titled frame around some steps.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Same as the chart';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Remove this group?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'What is in it stays. The arrows that touch the group go too: $arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Leave a group empty?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'An empty group cannot have arrows, so the ones that touch it go too: '
+      '$arrows.';
+  @override
+  String get diagramBuilderKept => 'Kept as written';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'After: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'At the start';
+  @override
+  String get diagramBuilderBlock => 'Block';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternatives';
+  @override
+  String get diagramBuilderBlockOpt => 'Optional';
+  @override
+  String get diagramBuilderBlockLoop => 'Loop';
+  @override
+  String get diagramBuilderBlockPar => 'In parallel';
+  @override
+  String get diagramBuilderBlockCritical => 'Critical';
+  @override
+  String get diagramBuilderBlockBreak => 'Break';
+  @override
+  String get diagramBuilderBlockRect => 'Shaded background';
+  @override
+  String get diagramBuilderBlockSection => 'Section';
+  @override
+  String get diagramBuilderBlockAddSection => 'Add a section';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'End of block: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Put in a block';
+  @override
+  String get diagramBuilderActivationStart => 'Becomes active';
+  @override
+  String get diagramBuilderActivationEnd => 'No longer active';
+  @override
+  String get diagramBuilderActivity => 'Activity';
+  @override
+  String get diagramBuilderActivityNone => 'No change';
+  @override
+  String get diagramBuilderActivityReceiver => 'The receiver becomes active';
+  @override
+  String get diagramBuilderActivitySender => 'The sender is no longer active';
+  @override
+  String get diagramBuilderActivityStray =>
+      'It was not active here, so other Mermaid apps refuse this diagram.';
+  @override
+  String get diagramBuilderNumbering => 'Message numbers';
+  @override
+  String get diagramBuilderNumberingOn => 'Shown from here';
+  @override
+  String get diagramBuilderNumberingOff => 'Hidden from here';
+  @override
+  String get diagramBuilderNumberingStart => 'First number';
+  @override
+  String get diagramBuilderNumberingStep => 'Count by';
+  @override
+  String get diagramBuilderBox => 'Box';
+  @override
+  String get diagramBuilderBoxNone => 'No box';
+  @override
+  String get diagramBuilderBoxNew => 'New box';
+  @override
   String get diagramBuilderParticipants => 'Who takes part';
   @override
   String get diagramBuilderParticipant => 'Participant';
@@ -6782,41 +6914,33 @@ final class EnglishStrings extends Strings {
   String get diagramIssueFrontMatter => 'It has a front matter block (---).';
   @override
   String get diagramIssueStyling =>
-      'It has styling (style, classDef, class, linkStyle or :::).';
+      'It has a style line the builder cannot match to what it styles (class '
+      'or linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'It makes a box clickable (click or link).';
-  @override
-  String get diagramIssueSubgraph => 'It has a subgraph or a direction line.';
+  String get diagramIssueSubgraph =>
+      'It has a subgraph the builder cannot keep: one with a name already '
+      'used, an empty one with an arrow to it, or a direction outside any '
+      'subgraph.';
   @override
   String get diagramIssueBlock =>
-      'It has a block such as alt, loop, opt or par.';
+      'It has an else, and, option or end that does not match its block.';
   @override
   String get diagramIssueGroup =>
-      'It groups participants or messages with rect or box.';
+      'It has a box that is empty, or that holds more than participants side '
+      'by side.';
   @override
-  String get diagramIssueActivation =>
-      'It has an activation (activate, deactivate, destroy, + or -).';
-  @override
-  String get diagramIssueAutonumber => 'It numbers its messages (autonumber).';
+  String get diagramIssueLifeline =>
+      'A participant is created or destroyed along the way (create or '
+      'destroy).';
   @override
   String get diagramIssueMetadata =>
-      'It has a title, links or accessibility text that the builder does not '
-      'keep.';
-  @override
-  String get diagramIssueShape =>
-      'A step has a shape the builder does not offer.';
+      'It has accessibility text that the builder does not keep.';
   @override
   String get diagramIssueEdge =>
       'An arrow is written in a style the builder does not offer.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Several steps share one arrow (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Several statements share one line (separated by ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Something is defined twice.';
+  String get diagramIssueRepeatedDefinition =>
+      'Something is defined twice, in two different ways.';
   @override
   String get diagramIssueMessageArrow =>
       'A message uses an arrow the builder does not offer.';
@@ -6824,8 +6948,7 @@ final class EnglishStrings extends Strings {
   String get diagramIssueNotePlacement =>
       'A note sits on participants in a way the builder does not offer.';
   @override
-  String get diagramIssueIdentifier =>
-      'An id cannot be kept as it is (it is a keyword, or it has a dash).';
+  String get diagramIssueIdentifier => 'An id cannot be kept as it is.';
   @override
   String get diagramIssueValue => 'A slice has a value that is not above zero.';
   @override

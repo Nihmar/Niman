@@ -6778,6 +6778,141 @@ final class CzechStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'Přidat účastníka za tohoto';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Dvojitý kruh';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Podproces';
+  @override
+  String get diagramBuilderShapeDatabase => 'Databáze';
+  @override
+  String get diagramBuilderShapeHexagon => 'Šestiúhelník';
+  @override
+  String get diagramBuilderShapeFlag => 'Vlajka';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Rovnoběžník nakloněný doprava';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Rovnoběžník nakloněný doleva';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Lichoběžník';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Obrácený lichoběžník';
+  @override
+  String get diagramBuilderColour => 'Barva';
+  @override
+  String get diagramBuilderColourNone => 'Žádná';
+  @override
+  String get diagramBuilderColourGrey => 'Šedá';
+  @override
+  String get diagramBuilderColourRed => 'Červená';
+  @override
+  String get diagramBuilderColourOrange => 'Oranžová';
+  @override
+  String get diagramBuilderColourYellow => 'Žlutá';
+  @override
+  String get diagramBuilderColourGreen => 'Zelená';
+  @override
+  String get diagramBuilderColourTeal => 'Modrozelená';
+  @override
+  String get diagramBuilderColourBlue => 'Modrá';
+  @override
+  String get diagramBuilderColourPurple => 'Fialová';
+  @override
+  String get diagramBuilderColourOther => 'Jiná…';
+  @override
+  String get diagramBuilderColourCustom => 'Vlastní';
+  @override
+  String diagramBuilderColourClass(String name) => 'Třída: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Skupiny $count';
+  @override
+  String get diagramBuilderGroup => 'Skupina';
+  @override
+  String get diagramBuilderGroupNone => 'Bez skupiny';
+  @override
+  String get diagramBuilderGroupNew => 'Nová skupina';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Kroků uvnitř: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Zatím žádné skupiny. Skupina je rámeček s názvem kolem několika kroků.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Stejný jako diagram';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Odebrat tuto skupinu?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Její obsah zůstane. Odeberou se i šipky, které se skupiny dotýkají: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Nechat skupinu prázdnou?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Prázdná skupina nemůže mít šipky, proto se odeberou i ty, které se jí '
+      'dotýkají: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Ponecháno, jak je napsáno';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Za: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Na začátku';
+  @override
+  String get diagramBuilderBlock => 'Blok';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternativy';
+  @override
+  String get diagramBuilderBlockOpt => 'Volitelné';
+  @override
+  String get diagramBuilderBlockLoop => 'Smyčka';
+  @override
+  String get diagramBuilderBlockPar => 'Souběžně';
+  @override
+  String get diagramBuilderBlockCritical => 'Kritický';
+  @override
+  String get diagramBuilderBlockBreak => 'Přerušení';
+  @override
+  String get diagramBuilderBlockRect => 'Barevné pozadí';
+  @override
+  String get diagramBuilderBlockSection => 'Oddíl';
+  @override
+  String get diagramBuilderBlockAddSection => 'Přidat oddíl';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Konec bloku: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Vložit do bloku';
+  @override
+  String get diagramBuilderActivationStart => 'Stává se aktivním';
+  @override
+  String get diagramBuilderActivationEnd => 'Už není aktivní';
+  @override
+  String get diagramBuilderActivity => 'Aktivita';
+  @override
+  String get diagramBuilderActivityNone => 'Beze změny';
+  @override
+  String get diagramBuilderActivityReceiver => 'Příjemce se stává aktivním';
+  @override
+  String get diagramBuilderActivitySender => 'Odesílatel už není aktivní';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Zde nebyl aktivní, proto jiné aplikace s Mermaid tento diagram '
+      'odmítnou.';
+  @override
+  String get diagramBuilderNumbering => 'Čísla zpráv';
+  @override
+  String get diagramBuilderNumberingOn => 'Zobrazit odtud';
+  @override
+  String get diagramBuilderNumberingOff => 'Skrýt odtud';
+  @override
+  String get diagramBuilderNumberingStart => 'První číslo';
+  @override
+  String get diagramBuilderNumberingStep => 'Číslovat po';
+  @override
+  String get diagramBuilderBox => 'Rámeček';
+  @override
+  String get diagramBuilderBoxNone => 'Bez rámečku';
+  @override
+  String get diagramBuilderBoxNew => 'Nový rámeček';
+  @override
   String get diagramBuilderParticipants => 'Kdo se účastní';
   @override
   String get diagramBuilderParticipant => 'Účastník';
@@ -6878,39 +7013,31 @@ final class CzechStrings extends Strings {
   String get diagramIssueFrontMatter => 'Obsahuje blok front matter (---).';
   @override
   String get diagramIssueStyling =>
-      'Obsahuje styly (style, classDef, class, linkStyle nebo :::).';
+      'Obsahuje řádek stylu, který editor nedokáže přiřadit k tomu, co '
+      'upravuje (class nebo linkStyle).';
   @override
-  String get diagramIssueInteraction => 'Dělá krok klikacím (click nebo link).';
-  @override
-  String get diagramIssueSubgraph => 'Obsahuje subgraph nebo řádek se směrem.';
+  String get diagramIssueSubgraph =>
+      'Obsahuje subgraph, který editor nedokáže zachovat: s již použitým '
+      'názvem, prázdný se šipkou k němu, nebo směr mimo jakýkoli subgraph.';
   @override
   String get diagramIssueBlock =>
-      'Obsahuje blok, například alt, loop, opt nebo par.';
+      'Obsahuje else, and, option nebo end, které neodpovídá svému bloku.';
   @override
   String get diagramIssueGroup =>
-      'Seskupuje účastníky nebo zprávy pomocí rect nebo box.';
+      'Obsahuje box, který je prázdný nebo v něm není jen řada účastníků '
+      'vedle sebe.';
   @override
-  String get diagramIssueActivation =>
-      'Obsahuje aktivaci (activate, deactivate, destroy, + nebo -).';
-  @override
-  String get diagramIssueAutonumber => 'Čísluje své zprávy (autonumber).';
+  String get diagramIssueLifeline =>
+      'Účastník v průběhu vzniká nebo zaniká (create nebo destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Obsahuje název, odkazy nebo text pro přístupnost, které editor '
-      'neuchovává.';
-  @override
-  String get diagramIssueShape => 'Krok má tvar, který editor nenabízí.';
+      'Obsahuje text pro přístupnost, který editor neuchovává.';
   @override
   String get diagramIssueEdge =>
       'Šipka je zapsána ve stylu, který editor nenabízí.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Několik kroků sdílí jednu šipku (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Několik příkazů sdílí jeden řádek (oddělených ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Něco je definováno dvakrát.';
+  String get diagramIssueRepeatedDefinition =>
+      'Něco je definováno dvakrát, dvěma různými způsoby.';
   @override
   String get diagramIssueMessageArrow =>
       'Zpráva používá šipku, kterou editor nenabízí.';
@@ -6919,8 +7046,7 @@ final class CzechStrings extends Strings {
       'Poznámka je umístěna na účastnících způsobem, který editor nenabízí.';
   @override
   String get diagramIssueIdentifier =>
-      'Identifikátor nelze zachovat tak, jak je (je to klíčové slovo nebo '
-      'obsahuje pomlčku).';
+      'Identifikátor nelze zachovat tak, jak je.';
   @override
   String get diagramIssueValue =>
       'Výseč má hodnotu, která není větší než nula.';

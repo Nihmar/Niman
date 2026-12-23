@@ -6800,6 +6800,142 @@ final class FinnishStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Lisää osallistuja tämän jälkeen';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Kaksoisympyrä';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Aliprosessi';
+  @override
+  String get diagramBuilderShapeDatabase => 'Tietokanta';
+  @override
+  String get diagramBuilderShapeHexagon => 'Kuusikulmio';
+  @override
+  String get diagramBuilderShapeFlag => 'Lippu';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Oikealle kallistuva suunnikas';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Vasemmalle kallistuva suunnikas';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Puolisuunnikas';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Ylösalainen puolisuunnikas';
+  @override
+  String get diagramBuilderColour => 'Väri';
+  @override
+  String get diagramBuilderColourNone => 'Ei väriä';
+  @override
+  String get diagramBuilderColourGrey => 'Harmaa';
+  @override
+  String get diagramBuilderColourRed => 'Punainen';
+  @override
+  String get diagramBuilderColourOrange => 'Oranssi';
+  @override
+  String get diagramBuilderColourYellow => 'Keltainen';
+  @override
+  String get diagramBuilderColourGreen => 'Vihreä';
+  @override
+  String get diagramBuilderColourTeal => 'Sinivihreä';
+  @override
+  String get diagramBuilderColourBlue => 'Sininen';
+  @override
+  String get diagramBuilderColourPurple => 'Violetti';
+  @override
+  String get diagramBuilderColourOther => 'Muu…';
+  @override
+  String get diagramBuilderColourCustom => 'Mukautettu';
+  @override
+  String diagramBuilderColourClass(String name) => 'Luokka: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Ryhmät $count';
+  @override
+  String get diagramBuilderGroup => 'Ryhmä';
+  @override
+  String get diagramBuilderGroupNone => 'Ei ryhmää';
+  @override
+  String get diagramBuilderGroupNew => 'Uusi ryhmä';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Vaiheita ryhmässä: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Ei ryhmiä vielä. Ryhmä on otsikoitu kehys joidenkin vaiheiden '
+      'ympärillä.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Sama kuin kaaviossa';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Poistetaanko tämä ryhmä?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Ryhmän sisältö säilyy. Myös ryhmään liittyvät nuolet poistetaan: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Jätetäänkö ryhmä tyhjäksi?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Tyhjällä ryhmällä ei voi olla nuolia, joten myös siihen liittyvät '
+      'nuolet poistetaan: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Säilytetään kirjoitettuna';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Tämän jälkeen: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Alussa';
+  @override
+  String get diagramBuilderBlock => 'Lohko';
+  @override
+  String get diagramBuilderBlockAlt => 'Vaihtoehdot';
+  @override
+  String get diagramBuilderBlockOpt => 'Valinnainen';
+  @override
+  String get diagramBuilderBlockLoop => 'Silmukka';
+  @override
+  String get diagramBuilderBlockPar => 'Rinnakkain';
+  @override
+  String get diagramBuilderBlockCritical => 'Kriittinen';
+  @override
+  String get diagramBuilderBlockBreak => 'Keskeytys';
+  @override
+  String get diagramBuilderBlockRect => 'Värillinen tausta';
+  @override
+  String get diagramBuilderBlockSection => 'Osio';
+  @override
+  String get diagramBuilderBlockAddSection => 'Lisää osio';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Lohkon loppu: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Laita lohkoon';
+  @override
+  String get diagramBuilderActivationStart => 'Aktivoituu';
+  @override
+  String get diagramBuilderActivationEnd => 'Ei enää aktiivinen';
+  @override
+  String get diagramBuilderActivity => 'Aktiivisuus';
+  @override
+  String get diagramBuilderActivityNone => 'Ei muutosta';
+  @override
+  String get diagramBuilderActivityReceiver => 'Vastaanottaja aktivoituu';
+  @override
+  String get diagramBuilderActivitySender => 'Lähettäjä ei ole enää aktiivinen';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Se ei ollut tässä aktiivinen, joten muut Mermaid-sovellukset hylkäävät '
+      'tämän kaavion.';
+  @override
+  String get diagramBuilderNumbering => 'Viestien numerot';
+  @override
+  String get diagramBuilderNumberingOn => 'Näkyvissä tästä alkaen';
+  @override
+  String get diagramBuilderNumberingOff => 'Piilotettu tästä alkaen';
+  @override
+  String get diagramBuilderNumberingStart => 'Ensimmäinen numero';
+  @override
+  String get diagramBuilderNumberingStep => 'Numeroväli';
+  @override
+  String get diagramBuilderBox => 'Kehys';
+  @override
+  String get diagramBuilderBoxNone => 'Ei kehystä';
+  @override
+  String get diagramBuilderBoxNew => 'Uusi kehys';
+  @override
   String get diagramBuilderParticipants => 'Osallistujat';
   @override
   String get diagramBuilderParticipant => 'Osallistuja';
@@ -6902,43 +7038,32 @@ final class FinnishStrings extends Strings {
   String get diagramIssueFrontMatter => 'Siinä on front matter -lohko (---).';
   @override
   String get diagramIssueStyling =>
-      'Siinä on tyylejä (style, classDef, class, linkStyle tai :::).';
+      'Siinä on tyylirivi, jota muokkain ei pysty yhdistämään muotoiltavaan '
+      'kohteeseen (class tai linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Se tekee laatikosta napsautettavan (click tai link).';
-  @override
-  String get diagramIssueSubgraph => 'Siinä on subgraph tai suuntarivi.';
+  String get diagramIssueSubgraph =>
+      'Siinä on subgraph, jota muokkain ei voi säilyttää: jo käytetyn '
+      'niminen, tyhjä johon osoittaa nuoli, tai suunta kaikkien '
+      'subgraph-lohkojen ulkopuolella.';
   @override
   String get diagramIssueBlock =>
-      'Siinä on lohko, kuten alt, loop, opt tai par.';
+      'Siinä on else, and, option tai end, joka ei vastaa lohkoaan.';
   @override
   String get diagramIssueGroup =>
-      'Siinä on osallistujia tai viestejä ryhmiteltynä avainsanalla rect tai '
-      'box.';
+      'Siinä on box, joka on tyhjä tai jossa on muutakin kuin vierekkäisiä '
+      'osallistujia.';
   @override
-  String get diagramIssueActivation =>
-      'Siinä on aktivointi (activate, deactivate, destroy, + tai -).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Siinä viestit on numeroitu (autonumber).';
+  String get diagramIssueLifeline =>
+      'Osallistuja luodaan tai tuhotaan matkan varrella (create tai destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Siinä on otsikko, linkkejä tai saavutettavuusteksti, joita muokkain ei '
-      'säilytä.';
-  @override
-  String get diagramIssueShape =>
-      'Vaiheella on muoto, jota muokkain ei tarjoa.';
+      'Siinä on saavutettavuusteksti, jota muokkain ei säilytä.';
   @override
   String get diagramIssueEdge =>
       'Nuoli on kirjoitettu tyylillä, jota muokkain ei tarjoa.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Useat vaiheet jakavat yhden nuolen (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Useita lauseita on samalla rivillä (erotettu merkillä ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Jokin on määritelty kahdesti.';
+  String get diagramIssueRepeatedDefinition =>
+      'Jokin on määritelty kahdesti, kahdella eri tavalla.';
   @override
   String get diagramIssueMessageArrow =>
       'Viesti käyttää nuolta, jota muokkain ei tarjoa.';
@@ -6947,8 +7072,7 @@ final class FinnishStrings extends Strings {
       'Huomautus on osallistujien kohdalla tavalla, jota muokkain ei tarjoa.';
   @override
   String get diagramIssueIdentifier =>
-      'Tunnusta ei voi säilyttää sellaisenaan (se on avainsana tai siinä on '
-      'yhdysmerkki).';
+      'Tunnusta ei voi säilyttää sellaisenaan.';
   @override
   String get diagramIssueValue => 'Sektorin arvo ei ole nollaa suurempi.';
   @override

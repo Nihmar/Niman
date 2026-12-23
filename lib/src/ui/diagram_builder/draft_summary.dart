@@ -2,6 +2,7 @@ import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A line a screen reader gives the preview: what the draft is and how big.
@@ -12,7 +13,9 @@ String draftSummary(DiagramDraft draft) => switch (draft) {
   ),
   SequenceDraft() => AppStrings.diagramBuilderSummarySequence(
     draft.participants.length,
-    draft.items.length,
+    draft.items
+        .where((item) => item is MessageDraft || item is NoteDraft)
+        .length,
   ),
   PieDraft() => AppStrings.diagramBuilderSummaryPie(draft.slices.length),
   _ => '',

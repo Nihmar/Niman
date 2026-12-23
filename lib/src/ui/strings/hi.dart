@@ -6673,6 +6673,140 @@ final class HindiStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'इसके बाद एक प्रतिभागी जोड़ें';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'दोहरा वृत्त';
+  @override
+  String get diagramBuilderShapeSubroutine => 'उप-प्रक्रिया';
+  @override
+  String get diagramBuilderShapeDatabase => 'डेटाबेस';
+  @override
+  String get diagramBuilderShapeHexagon => 'षट्भुज';
+  @override
+  String get diagramBuilderShapeFlag => 'झंडा';
+  @override
+  String get diagramBuilderShapeParallelogram => 'दाएँ झुका समांतर चतुर्भुज';
+  @override
+  String get diagramBuilderShapeParallelogramAlt => 'बाएँ झुका समांतर चतुर्भुज';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'समलंब';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'उल्टा समलंब';
+  @override
+  String get diagramBuilderColour => 'रंग';
+  @override
+  String get diagramBuilderColourNone => 'कोई नहीं';
+  @override
+  String get diagramBuilderColourGrey => 'स्लेटी';
+  @override
+  String get diagramBuilderColourRed => 'लाल';
+  @override
+  String get diagramBuilderColourOrange => 'नारंगी';
+  @override
+  String get diagramBuilderColourYellow => 'पीला';
+  @override
+  String get diagramBuilderColourGreen => 'हरा';
+  @override
+  String get diagramBuilderColourTeal => 'नीला-हरा';
+  @override
+  String get diagramBuilderColourBlue => 'नीला';
+  @override
+  String get diagramBuilderColourPurple => 'बैंगनी';
+  @override
+  String get diagramBuilderColourOther => 'अन्य…';
+  @override
+  String get diagramBuilderColourCustom => 'कस्टम';
+  @override
+  String diagramBuilderColourClass(String name) => 'क्लास: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'समूह $count';
+  @override
+  String get diagramBuilderGroup => 'समूह';
+  @override
+  String get diagramBuilderGroupNone => 'कोई समूह नहीं';
+  @override
+  String get diagramBuilderGroupNew => 'नया समूह';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'इसमें चरण: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'अभी कोई समूह नहीं है। समूह कुछ चरणों के चारों ओर शीर्षक वाला फ़्रेम '
+      'होता है।';
+  @override
+  String get diagramBuilderDirectionAsChart => 'आरेख जैसी';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'यह समूह हटाएँ?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'इसके अंदर की चीज़ें बनी रहेंगी। समूह से जुड़े तीर भी हट जाएँगे: '
+      '$arrows।';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'समूह को खाली छोड़ें?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'खाली समूह में तीर नहीं हो सकते, इसलिए उससे जुड़े तीर भी हट जाएँगे: '
+      '$arrows।';
+  @override
+  String get diagramBuilderKept => 'जैसा लिखा है वैसा ही रखा गया';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'इसके बाद: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'शुरुआत में';
+  @override
+  String get diagramBuilderBlock => 'ब्लॉक';
+  @override
+  String get diagramBuilderBlockAlt => 'विकल्प';
+  @override
+  String get diagramBuilderBlockOpt => 'वैकल्पिक';
+  @override
+  String get diagramBuilderBlockLoop => 'लूप';
+  @override
+  String get diagramBuilderBlockPar => 'समानांतर';
+  @override
+  String get diagramBuilderBlockCritical => 'महत्वपूर्ण';
+  @override
+  String get diagramBuilderBlockBreak => 'रुकावट';
+  @override
+  String get diagramBuilderBlockRect => 'रंगीन पृष्ठभूमि';
+  @override
+  String get diagramBuilderBlockSection => 'अनुभाग';
+  @override
+  String get diagramBuilderBlockAddSection => 'अनुभाग जोड़ें';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'ब्लॉक का अंत: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'ब्लॉक में रखें';
+  @override
+  String get diagramBuilderActivationStart => 'सक्रिय होता है';
+  @override
+  String get diagramBuilderActivationEnd => 'अब सक्रिय नहीं';
+  @override
+  String get diagramBuilderActivity => 'सक्रियता';
+  @override
+  String get diagramBuilderActivityNone => 'कोई बदलाव नहीं';
+  @override
+  String get diagramBuilderActivityReceiver => 'पाने वाला सक्रिय होता है';
+  @override
+  String get diagramBuilderActivitySender => 'भेजने वाला अब सक्रिय नहीं';
+  @override
+  String get diagramBuilderActivityStray =>
+      'यह यहाँ सक्रिय नहीं था, इसलिए दूसरे Mermaid ऐप इस आरेख को स्वीकार नहीं '
+      'करते।';
+  @override
+  String get diagramBuilderNumbering => 'संदेश संख्याएँ';
+  @override
+  String get diagramBuilderNumberingOn => 'यहाँ से दिखाएँ';
+  @override
+  String get diagramBuilderNumberingOff => 'यहाँ से छिपाएँ';
+  @override
+  String get diagramBuilderNumberingStart => 'पहली संख्या';
+  @override
+  String get diagramBuilderNumberingStep => 'हर बार बढ़त';
+  @override
+  String get diagramBuilderBox => 'फ़्रेम';
+  @override
+  String get diagramBuilderBoxNone => 'कोई फ़्रेम नहीं';
+  @override
+  String get diagramBuilderBoxNew => 'नया फ़्रेम';
+  @override
   String get diagramBuilderParticipants => 'कौन भाग ले रहा है';
   @override
   String get diagramBuilderParticipant => 'प्रतिभागी';
@@ -6773,41 +6907,31 @@ final class HindiStrings extends Strings {
   String get diagramIssueFrontMatter => 'इसमें फ़्रंट मैटर ब्लॉक है (---)।';
   @override
   String get diagramIssueStyling =>
-      'इसमें स्टाइलिंग है (style, classDef, class, linkStyle या :::)।';
+      'इसमें ऐसी स्टाइल पंक्ति है जिसे संपादक उस चीज़ से नहीं जोड़ सकता जिस '
+      'पर वह लागू होती है (class या linkStyle)।';
   @override
-  String get diagramIssueInteraction =>
-      'यह किसी बॉक्स को क्लिक करने योग्य बनाता है (click या link)।';
+  String get diagramIssueSubgraph =>
+      'इसमें ऐसा subgraph है जिसे संपादक नहीं रख सकता: पहले से इस्तेमाल हुए '
+      'नाम वाला, खाली जिस तक तीर जाता है, या किसी भी subgraph के बाहर की दिशा।';
   @override
-  String get diagramIssueSubgraph => 'इसमें subgraph या दिशा वाली पंक्ति है।';
-  @override
-  String get diagramIssueBlock => 'इसमें alt, loop, opt या par जैसा ब्लॉक है।';
+  String get diagramIssueBlock =>
+      'इसमें ऐसा else, and, option या end है जो अपने ब्लॉक से मेल नहीं खाता।';
   @override
   String get diagramIssueGroup =>
-      'यह प्रतिभागियों या संदेशों को rect या box से समूहित करता है।';
+      'इसमें ऐसा box है जो खाली है, या जिसमें साथ-साथ रखे प्रतिभागियों के '
+      'अलावा भी कुछ है।';
   @override
-  String get diagramIssueActivation =>
-      'इसमें सक्रियण है (activate, deactivate, destroy, + या -)।';
-  @override
-  String get diagramIssueAutonumber =>
-      'यह अपने संदेशों को क्रमांकित करता है (autonumber)।';
+  String get diagramIssueLifeline =>
+      'कोई प्रतिभागी बीच में बनाया या हटाया जाता है (create या destroy)।';
   @override
   String get diagramIssueMetadata =>
-      'इसमें शीर्षक, लिंक या एक्सेसिबिलिटी टेक्स्ट है, जिसे संपादक सहेजकर नहीं '
-      'रखता।';
-  @override
-  String get diagramIssueShape =>
-      'किसी चरण का आकार ऐसा है जो संपादक में उपलब्ध नहीं है।';
+      'इसमें एक्सेसिबिलिटी टेक्स्ट है, जिसे संपादक सहेजकर नहीं रखता।';
   @override
   String get diagramIssueEdge =>
       'किसी तीर को ऐसी शैली में लिखा गया है जो संपादक में उपलब्ध नहीं है।';
   @override
-  String get diagramIssueMultiTarget =>
-      'कई चरण एक ही तीर साझा करते हैं (A & B --> C)।';
-  @override
-  String get diagramIssueStatements =>
-      'कई कथन एक ही पंक्ति में हैं (; से अलग किए हुए)।';
-  @override
-  String get diagramIssueRepeatedDefinition => 'कोई चीज़ दो बार परिभाषित है।';
+  String get diagramIssueRepeatedDefinition =>
+      'कोई चीज़ दो बार, दो अलग तरीकों से परिभाषित है।';
   @override
   String get diagramIssueMessageArrow =>
       'कोई संदेश ऐसे तीर का उपयोग करता है जो संपादक में उपलब्ध नहीं है।';
@@ -6816,8 +6940,7 @@ final class HindiStrings extends Strings {
       'कोई नोट प्रतिभागियों पर ऐसे ढंग से रखा है जो संपादक में उपलब्ध नहीं है।';
   @override
   String get diagramIssueIdentifier =>
-      'किसी आईडी को वैसा का वैसा नहीं रखा जा सकता (वह कीवर्ड है, या उसमें डैश '
-      'है)।';
+      'किसी आईडी को वैसा का वैसा नहीं रखा जा सकता।';
   @override
   String get diagramIssueValue =>
       'किसी हिस्से का मान शून्य से ज़्यादा नहीं है।';

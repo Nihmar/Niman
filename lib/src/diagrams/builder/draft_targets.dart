@@ -7,6 +7,7 @@ import 'dart:ui';
 
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/diagram_drawing.dart';
 import 'package:niman/src/diagrams/diagram_layout.dart';
@@ -23,6 +24,8 @@ final class DraftTarget {
     this.line = const [],
     this.area = const [],
     this.drawn = true,
+    this.isFrame = false,
+    this.textRect,
   });
 
   /// The part.
@@ -42,6 +45,17 @@ final class DraftTarget {
   /// a place and nothing in it.
   final bool drawn;
 
+  /// Whether it is drawn round others — a group, a box, a block — and so is
+  /// tapped only where none of them is.
+  final bool isFrame;
+
+  /// Where a frame's text is written, or null where that is [rect].
+  final Rect? textRect;
+
+  /// What of it is brought into view and typed over: a frame's text, since
+  /// a frame may be larger than the view.
+  Rect get face => textRect ?? rect;
+
   /// The smallest box round all of it.
   Rect get bounds {
     var box = rect;
@@ -60,15 +74,22 @@ final class DraftTarget {
 const int _cutsPerPiece = 12;
 
 /// The parts of [draft] as [drawing], its own, shows them: a flowchart's
-/// steps and arrows; a sequence's participants (at the top and at the
-/// foot), messages and notes; a pie's title and slices, by their legend and
-/// on the pie.
+/// steps, groups and arrows; a sequence's participants (at the top and at
+/// the foot) and the boxes round them, messages, notes and blocks; a pie's
+/// title and slices, by their legend and on the pie.
 ///
 /// The writer puts every row on a line of its own and in order, so the
 /// drawing's rows are the draft's.
 List<DraftTarget> draftTargets(DiagramDraft draft, DiagramDrawing drawing) =>
     switch (drawing) {
       FlowDrawing(:final layout) => [
+        for (final laid in layout.subgraphs)
+          DraftTarget(
+            part: DraftBox(laid.subgraph.id),
+            rect: laid.rect,
+            textRect: laid.titleRect,
+            isFrame: true,
+          ),
         for (final (i, edge) in layout.edges.indexed) _arrow(i, edge),
         for (final laid in layout.nodes)
           DraftTarget(part: DraftBox(laid.node.id), rect: laid.rect),
@@ -91,17 +112,91 @@ DraftTarget _arrow(int index, LaidOutEdge edge) {
 List<DraftTarget> _sequence(DiagramDraft draft, SequenceLayout layout) {
   final messages = layout.messages.iterator;
   final notes = layout.notes.iterator;
+  // A block starts under the one written before it: by their tops they are
+  // in the order of their rows.
+  final frames = ([
+    ...layout.frames,
+  ]..sort((a, b) => a.rect.top.compareTo(b.rect.top))).iterator;
+  final shades = ([
+    ...layout.shades,
+  ]..sort((a, b) => a.rect.top.compareTo(b.rect.top))).iterator;
+  // The frames open where the rows have got to, with their sections to come.
+  final open = <_Sections>[];
+  final boxes = <String>{
+    if (draft is SequenceDraft)
+      for (final p in draft.participants) ?p.box,
+  }.toList();
   return [
+    for (final (i, laid) in layout.boxes.indexed)
+      if (i < boxes.length)
+        DraftTarget(
+          part: DraftBox(boxes[i]),
+          rect: laid.rect,
+          textRect: laid.titleBox,
+          isFrame: true,
+        ),
     for (final laid in layout.participants) ...[
       DraftTarget(part: DraftBox(laid.participant.id), rect: laid.head),
       DraftTarget(part: DraftBox(laid.participant.id), rect: laid.foot),
     ],
     for (final (i, row) in draftRows(draft).indexed)
-      if (row is MessageDraft && messages.moveNext())
-        _message(i, messages.current)
-      else if (row is NoteDraft && notes.moveNext())
-        DraftTarget(part: DraftRow(i), rect: notes.current.rect),
+      ...switch (row) {
+        MessageDraft() when messages.moveNext() => [
+          _message(i, messages.current),
+        ],
+        NoteDraft() when notes.moveNext() => [
+          DraftTarget(part: DraftRow(i), rect: notes.current.rect),
+        ],
+        BlockDraft(kind: BlockKind.rect) when shades.moveNext() => [
+          _shade(i, shades.current, open),
+        ],
+        BlockDraft() when frames.moveNext() => [
+          _block(i, frames.current, open),
+        ],
+        SectionDraft() when open.isNotEmpty && open.last.moveNext() => [
+          open.last.current(i),
+        ],
+        BlockEndDraft() when open.isNotEmpty => _closed(open),
+        _ => const [],
+      },
   ];
+}
+
+typedef _Sections = Iterator<DraftTarget Function(int index)>;
+
+DraftTarget _shade(int index, LaidOutShade laid, List<_Sections> open) {
+  open.add(const <DraftTarget Function(int)>[].iterator);
+  return DraftTarget(part: DraftRow(index), rect: laid.rect, isFrame: true);
+}
+
+DraftTarget _block(int index, LaidOutFrame laid, List<_Sections> open) {
+  final rect = laid.rect;
+  open.add(
+    [
+      for (final (:y, label: _) in laid.separators)
+        (int index) => DraftTarget(
+          part: DraftRow(index),
+          rect: Rect.fromLTWH(rect.left, y, rect.width, laid.tab.height),
+          line: [Offset(rect.left, y), Offset(rect.right, y)],
+        ),
+    ].iterator,
+  );
+  return DraftTarget(
+    part: DraftRow(index),
+    rect: rect,
+    textRect: Rect.fromLTRB(
+      laid.tab.right,
+      rect.top,
+      rect.right,
+      laid.tab.bottom,
+    ),
+    isFrame: true,
+  );
+}
+
+List<DraftTarget> _closed(List<_Sections> open) {
+  open.removeLast();
+  return const [];
 }
 
 DraftTarget _message(int index, LaidOutMessage laid) {
@@ -151,14 +246,15 @@ Rect _around(List<Offset> points) => points
 
 /// The part at [point], or null where there is none: the box drawn last
 /// where two overlap, else the nearest line within [reach], which is wider
-/// than the line so that it can be hit.
+/// than the line so that it can be hit, else the smallest frame round it.
 DraftPart? draftTargetAt(
   List<DraftTarget> targets,
   Offset point, {
   double reach = 0,
 }) {
   for (final target in targets.reversed) {
-    if (target.drawn && target._holds(point)) return target.part;
+    if (target.isFrame || !target.drawn) continue;
+    if (target._holds(point)) return target.part;
   }
   DraftPart? nearest;
   var least = reach;
@@ -169,24 +265,51 @@ DraftPart? draftTargetAt(
     least = distance;
     nearest = target.part;
   }
-  return nearest;
+  return nearest ?? _frameAt(targets, point)?.part;
 }
 
-/// The step or participant an arrow dragged to [point] reaches, or null: a
-/// step's box, or a participant's whole column, its lifeline with its two
-/// boxes.
-String? draftBoxAt(List<DraftTarget> targets, Offset point) {
-  final columns = <String, Rect>{};
+DraftTarget? _frameAt(Iterable<DraftTarget> targets, Offset point) {
+  DraftTarget? smallest;
   for (final target in targets) {
-    if (target.part case DraftBox(:final id)) {
-      columns[id] = columns[id]?.expandToInclude(target.rect) ?? target.rect;
+    if (!target.isFrame || !target._holds(point)) continue;
+    if (smallest != null && _area(smallest.rect) <= _area(target.rect)) {
+      continue;
+    }
+    smallest = target;
+  }
+  return smallest;
+}
+
+double _area(Rect rect) => rect.width * rect.height;
+
+/// The id an arrow dragged to [point] reaches among those [offers] takes, or
+/// null: a step's box, or a participant's whole column, its lifeline with
+/// its two boxes; else the smallest group round the point.
+String? draftBoxAt(
+  List<DraftTarget> targets,
+  Offset point, {
+  required bool Function(String id) offers,
+}) {
+  final columns = <String, Rect>{};
+  final frames = <DraftTarget>[];
+  for (final target in targets) {
+    if (target.part case DraftBox(:final id) when offers(id)) {
+      if (target.isFrame) {
+        frames.add(target);
+      } else {
+        columns[id] = columns[id]?.expandToInclude(target.rect) ?? target.rect;
+      }
     }
   }
   String? found;
   for (final MapEntry(key: id, value: box) in columns.entries) {
     if (box.contains(point)) found = id;
   }
-  return found;
+  if (found != null) return found;
+  return switch (_frameAt(frames, point)?.part) {
+    DraftBox(:final id) => id,
+    _ => null,
+  };
 }
 
 /// How far [point] is from the nearest point of [line].

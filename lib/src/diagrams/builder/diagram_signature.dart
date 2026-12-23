@@ -8,23 +8,26 @@ import 'dart:convert';
 import 'package:niman/src/diagrams/builder/draft_lines.dart';
 import 'package:niman/src/diagrams/flow_model.dart';
 import 'package:niman/src/diagrams/flow_node_style.dart';
+import 'package:niman/src/diagrams/flow_statements.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_parser.dart';
 import 'package:niman/src/diagrams/sequence_model.dart';
 
 /// The signature of [body], a fence's content: its diagram's
 /// ([diagramSignature]) and the comments, directives and front matter in
-/// it, in order. Null when it is no flowchart, sequence or pie.
+/// it, whatever their order: steps and participants are written first, and
+/// a comment goes with its statement. Null when it is no flowchart, sequence
+/// or pie.
 ///
 /// Throws a [MermaidParseException] when the engine cannot read it.
 String? bodySignature(String body) {
-  final diagram = diagramSignature(parseMermaid(body));
-  if (diagram == null) return null;
-  return jsonEncode([
-    diagram,
+  final signature = diagramSignature(parseMermaid(body));
+  if (signature == null) return null;
+  final kept = [
     for (final line in readBodyLines(body))
       if (line.kept) line.text,
-  ]);
+  ]..sort();
+  return jsonEncode([signature, ...kept]);
 }
 
 /// The signature of a flowchart, sequence or pie that [diagram] is, and null
@@ -60,6 +63,20 @@ Map<String, Object?> _flowchart(Flowchart chart) {
   final order = {for (final (i, node) in chart.nodes.indexed) node.id: i};
   String end(String id) => nodes.contains(id) ? id : place[id] ?? id;
   final looks = chart.looks;
+  final edgeLooks = <int, List<String>>{};
+  // What is said of an edge by its place goes with the edge; what is said
+  // of a node by its id may stand anywhere, those of one node in order.
+  final skipped = <String>[];
+  for (final line in chart.skipped) {
+    final style = readFlowLinkStyle(line);
+    if (style == null || style.edges.isEmpty) {
+      skipped.add(_spaced(line));
+      continue;
+    }
+    for (final edge in style.edges) {
+      (edgeLooks[edge] ??= []).add(style.look);
+    }
+  }
   List<String> classes(String id) => [
     ...{...?looks?.classesOf(id)},
   ];
@@ -77,7 +94,7 @@ Map<String, Object?> _flowchart(Flowchart chart) {
         ],
     ],
     'edges': [
-      for (final edge in chart.edges)
+      for (final (i, edge) in chart.edges.indexed)
         [
           end(edge.from),
           end(edge.to),
@@ -87,6 +104,7 @@ Map<String, Object?> _flowchart(Flowchart chart) {
           edge.end.name,
           edge.startLabel,
           edge.endLabel,
+          edgeLooks[i]?.join(','),
         ],
     ],
     'subgraphs': [
@@ -110,8 +128,17 @@ Map<String, Object?> _flowchart(Flowchart chart) {
       for (final id in [...?looks?.named]..sort())
         if (!nodes.contains(id) && !place.containsKey(id)) id,
     ],
-    'skipped': [for (final line in chart.skipped) _spaced(line)],
+    'skipped': _bySubject(skipped),
   };
+}
+
+/// The statements [lines], those about one thing together and in order:
+/// they may stand anywhere.
+List<String> _bySubject(List<String> lines) {
+  String subject(String line) => line.split(' ').elementAtOrNull(1) ?? '';
+  final places = [for (final (i, line) in lines.indexed) (subject(line), i)]
+    ..sort((a, b) => a.$1 == b.$1 ? a.$2 - b.$2 : a.$1.compareTo(b.$1));
+  return [for (final (_, i) in places) lines[i]];
 }
 
 Object? _look(FlowNodeStyle? style) => style == null
@@ -125,17 +152,38 @@ Object? _look(FlowNodeStyle? style) => style == null
           '$name:${_spaced(style.undrawn[name]!)}',
       ];
 
-Map<String, Object?> _sequence(SequenceDiagram diagram) => {
-  'kind': 'sequence',
-  'participants': [
-    for (final p in diagram.participants) [p.id, p.label, p.isActor, p.box],
-  ],
-  'boxes': [
-    for (final box in diagram.boxes) [box.title, _colour(box.colorText)],
-  ],
-  'items': _items(diagram.items),
-  'skipped': [for (final line in diagram.skipped) _spaced(line)],
-};
+Map<String, Object?> _sequence(SequenceDiagram diagram) {
+  // A box is where its participants are, so they say the order.
+  final boxes = {
+    for (final p in diagram.participants) ?p.box,
+    for (var i = 0; i < diagram.boxes.length; i++) i,
+  }.toList();
+  return {
+    'kind': 'sequence',
+    'participants': [
+      for (final p in diagram.participants)
+        [
+          p.id,
+          p.label,
+          p.isActor,
+          if (p.box == null) null else boxes.indexOf(p.box!),
+        ],
+    ],
+    'boxes': [
+      for (final box in [for (final i in boxes) diagram.boxes[i]])
+        [
+          box.title,
+          // The same as none, but for a title that would be read as one.
+          if (box.colorText?.toLowerCase() == 'transparent')
+            null
+          else
+            _colour(box.colorText),
+        ],
+    ],
+    'items': _items(diagram.items),
+    'skipped': _bySubject([for (final line in diagram.skipped) _spaced(line)]),
+  };
+}
 
 List<Object?> _items(List<SequenceItem> items) => [
   for (final item in items)

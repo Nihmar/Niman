@@ -6741,6 +6741,141 @@ final class NorwegianStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Legg til en deltaker etter denne';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Dobbel sirkel';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Delprosess';
+  @override
+  String get diagramBuilderShapeDatabase => 'Database';
+  @override
+  String get diagramBuilderShapeHexagon => 'Sekskant';
+  @override
+  String get diagramBuilderShapeFlag => 'Flagg';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Parallellogram som heller mot høyre';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Parallellogram som heller mot venstre';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapes';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Opp-ned trapes';
+  @override
+  String get diagramBuilderColour => 'Farge';
+  @override
+  String get diagramBuilderColourNone => 'Ingen';
+  @override
+  String get diagramBuilderColourGrey => 'Grå';
+  @override
+  String get diagramBuilderColourRed => 'Rød';
+  @override
+  String get diagramBuilderColourOrange => 'Oransje';
+  @override
+  String get diagramBuilderColourYellow => 'Gul';
+  @override
+  String get diagramBuilderColourGreen => 'Grønn';
+  @override
+  String get diagramBuilderColourTeal => 'Blågrønn';
+  @override
+  String get diagramBuilderColourBlue => 'Blå';
+  @override
+  String get diagramBuilderColourPurple => 'Lilla';
+  @override
+  String get diagramBuilderColourOther => 'Annen…';
+  @override
+  String get diagramBuilderColourCustom => 'Egendefinert';
+  @override
+  String diagramBuilderColourClass(String name) => 'Klasse: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Grupper $count';
+  @override
+  String get diagramBuilderGroup => 'Gruppe';
+  @override
+  String get diagramBuilderGroupNone => 'Ingen gruppe';
+  @override
+  String get diagramBuilderGroupNew => 'Ny gruppe';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Trinn i den: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Ingen grupper ennå. En gruppe er en ramme med tittel rundt noen trinn.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Samme som diagrammet';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Fjerne denne gruppen?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Innholdet blir værende. Pilene som berører gruppen, slettes også: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'La en gruppe stå tom?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'En tom gruppe kan ikke ha piler, så de som berører den, slettes også: '
+      '$arrows.';
+  @override
+  String get diagramBuilderKept => 'Beholdt som skrevet';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Etter: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'I starten';
+  @override
+  String get diagramBuilderBlock => 'Blokk';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternativer';
+  @override
+  String get diagramBuilderBlockOpt => 'Valgfritt';
+  @override
+  String get diagramBuilderBlockLoop => 'Løkke';
+  @override
+  String get diagramBuilderBlockPar => 'Parallelt';
+  @override
+  String get diagramBuilderBlockCritical => 'Kritisk';
+  @override
+  String get diagramBuilderBlockBreak => 'Avbrudd';
+  @override
+  String get diagramBuilderBlockRect => 'Farget bakgrunn';
+  @override
+  String get diagramBuilderBlockSection => 'Del';
+  @override
+  String get diagramBuilderBlockAddSection => 'Legg til en del';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Slutt på blokk: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Legg i en blokk';
+  @override
+  String get diagramBuilderActivationStart => 'Blir aktiv';
+  @override
+  String get diagramBuilderActivationEnd => 'Ikke lenger aktiv';
+  @override
+  String get diagramBuilderActivity => 'Aktivitet';
+  @override
+  String get diagramBuilderActivityNone => 'Ingen endring';
+  @override
+  String get diagramBuilderActivityReceiver => 'Mottakeren blir aktiv';
+  @override
+  String get diagramBuilderActivitySender => 'Avsenderen er ikke lenger aktiv';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Den var ikke aktiv her, så andre Mermaid-apper avviser dette '
+      'diagrammet.';
+  @override
+  String get diagramBuilderNumbering => 'Meldingsnumre';
+  @override
+  String get diagramBuilderNumberingOn => 'Vises herfra';
+  @override
+  String get diagramBuilderNumberingOff => 'Skjult herfra';
+  @override
+  String get diagramBuilderNumberingStart => 'Første nummer';
+  @override
+  String get diagramBuilderNumberingStep => 'Øk med';
+  @override
+  String get diagramBuilderBox => 'Ramme';
+  @override
+  String get diagramBuilderBoxNone => 'Ingen ramme';
+  @override
+  String get diagramBuilderBoxNew => 'Ny ramme';
+  @override
   String get diagramBuilderParticipants => 'Hvem som deltar';
   @override
   String get diagramBuilderParticipant => 'Deltaker';
@@ -6842,43 +6977,32 @@ final class NorwegianStrings extends Strings {
   String get diagramIssueFrontMatter => 'Det har en front matter-blokk (---).';
   @override
   String get diagramIssueStyling =>
-      'Det har styling (style, classDef, class, linkStyle eller :::).';
-  @override
-  String get diagramIssueInteraction =>
-      'Det gjør en boks klikkbar (click eller link).';
+      'Det har en stillinje som den visuelle editoren ikke kan knytte til det '
+      'den gjelder (class eller linkStyle).';
   @override
   String get diagramIssueSubgraph =>
-      'Det har en subgraph eller en retningslinje.';
+      'Det har en subgraph som den visuelle editoren ikke kan beholde: en med '
+      'et navn som allerede er brukt, en tom med en pil til seg, eller en '
+      'retning utenfor enhver subgraph.';
   @override
   String get diagramIssueBlock =>
-      'Det har en blokk som alt, loop, opt eller par.';
+      'Det har en else, and, option eller end som ikke passer til blokken sin.';
   @override
   String get diagramIssueGroup =>
-      'Det grupperer deltakere eller meldinger med rect eller box.';
+      'Det har en box som er tom, eller som inneholder mer enn deltakere side '
+      'om side.';
   @override
-  String get diagramIssueActivation =>
-      'Det har en aktivering (activate, deactivate, destroy, + eller -).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Det nummererer meldingene sine (autonumber).';
+  String get diagramIssueLifeline =>
+      'En deltaker opprettes eller fjernes underveis (create eller destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Det har en tittel, lenker eller tilgjengelighetstekst som den visuelle '
-      'editoren ikke beholder.';
-  @override
-  String get diagramIssueShape =>
-      'Et trinn har en form som den visuelle editoren ikke tilbyr.';
+      'Det har tilgjengelighetstekst som den visuelle editoren ikke beholder.';
   @override
   String get diagramIssueEdge =>
       'En pil er skrevet i en stil som den visuelle editoren ikke tilbyr.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Flere trinn deler én pil (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Flere instruksjoner deler én linje (atskilt med ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Noe er definert to ganger.';
+  String get diagramIssueRepeatedDefinition =>
+      'Noe er definert to ganger, på to ulike måter.';
   @override
   String get diagramIssueMessageArrow =>
       'En melding bruker en pil som den visuelle editoren ikke tilbyr.';
@@ -6887,9 +7011,7 @@ final class NorwegianStrings extends Strings {
       'Et notat ligger på deltakere på en måte som den visuelle editoren ikke '
       'tilbyr.';
   @override
-  String get diagramIssueIdentifier =>
-      'En id kan ikke beholdes som den er (den er et nøkkelord, eller har en '
-      'bindestrek).';
+  String get diagramIssueIdentifier => 'En id kan ikke beholdes som den er.';
   @override
   String get diagramIssueValue =>
       'Et stykke har en verdi som ikke er over null.';

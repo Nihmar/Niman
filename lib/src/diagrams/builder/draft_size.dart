@@ -19,7 +19,8 @@ const int maxEditableRows = 300;
 /// How many rows [draft]'s form has.
 int draftRowCount(DiagramDraft draft) => switch (draft) {
   PieDraft() => draft.slices.length,
-  FlowchartDraft() => draft.steps.length + draft.arrows.length,
+  FlowchartDraft() =>
+    draft.steps.length + draft.arrows.length + draft.groups.length,
   SequenceDraft() => draft.participants.length + draft.items.length,
   _ => 0,
 };

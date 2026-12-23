@@ -6861,6 +6861,142 @@ final class CatalanStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Afegeix un participant després d’aquest';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Cercle doble';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Subprocés';
+  @override
+  String get diagramBuilderShapeDatabase => 'Base de dades';
+  @override
+  String get diagramBuilderShapeHexagon => 'Hexàgon';
+  @override
+  String get diagramBuilderShapeFlag => 'Bandera';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Paral·lelogram inclinat a la dreta';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Paral·lelogram inclinat a l’esquerra';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapezi';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Trapezi invertit';
+  @override
+  String get diagramBuilderColour => 'Color';
+  @override
+  String get diagramBuilderColourNone => 'Cap';
+  @override
+  String get diagramBuilderColourGrey => 'Gris';
+  @override
+  String get diagramBuilderColourRed => 'Vermell';
+  @override
+  String get diagramBuilderColourOrange => 'Taronja';
+  @override
+  String get diagramBuilderColourYellow => 'Groc';
+  @override
+  String get diagramBuilderColourGreen => 'Verd';
+  @override
+  String get diagramBuilderColourTeal => 'Verd blavós';
+  @override
+  String get diagramBuilderColourBlue => 'Blau';
+  @override
+  String get diagramBuilderColourPurple => 'Lila';
+  @override
+  String get diagramBuilderColourOther => 'Altre…';
+  @override
+  String get diagramBuilderColourCustom => 'Personalitzat';
+  @override
+  String diagramBuilderColourClass(String name) => 'Classe: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Grups $count';
+  @override
+  String get diagramBuilderGroup => 'Grup';
+  @override
+  String get diagramBuilderGroupNone => 'Cap grup';
+  @override
+  String get diagramBuilderGroupNew => 'Grup nou';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Passos que conté: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Encara no hi ha cap grup. Un grup és un marc amb títol al voltant '
+      'd’uns quants passos.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Com el diagrama';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Vols treure aquest grup?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'El que conté es queda. També es treuen les fletxes que toquen el grup: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Vols deixar buit un grup?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Un grup buit no pot tenir fletxes, així que també es treuen les que el '
+      'toquen: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Es conserva tal com és';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Després de: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Al principi';
+  @override
+  String get diagramBuilderBlock => 'Bloc';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternatives';
+  @override
+  String get diagramBuilderBlockOpt => 'Opcional';
+  @override
+  String get diagramBuilderBlockLoop => 'Bucle';
+  @override
+  String get diagramBuilderBlockPar => 'En paral·lel';
+  @override
+  String get diagramBuilderBlockCritical => 'Crític';
+  @override
+  String get diagramBuilderBlockBreak => 'Interrupció';
+  @override
+  String get diagramBuilderBlockRect => 'Fons de color';
+  @override
+  String get diagramBuilderBlockSection => 'Secció';
+  @override
+  String get diagramBuilderBlockAddSection => 'Afegeix una secció';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Final del bloc: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Posa en un bloc';
+  @override
+  String get diagramBuilderActivationStart => 'Passa a ser actiu';
+  @override
+  String get diagramBuilderActivationEnd => 'Ja no és actiu';
+  @override
+  String get diagramBuilderActivity => 'Activitat';
+  @override
+  String get diagramBuilderActivityNone => 'Cap canvi';
+  @override
+  String get diagramBuilderActivityReceiver => 'Qui rep passa a ser actiu';
+  @override
+  String get diagramBuilderActivitySender => 'Qui envia ja no és actiu';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Aquí no era actiu, i per això altres aplicacions amb Mermaid rebutgen '
+      'aquest diagrama.';
+  @override
+  String get diagramBuilderNumbering => 'Números dels missatges';
+  @override
+  String get diagramBuilderNumberingOn => 'Visibles des d’aquí';
+  @override
+  String get diagramBuilderNumberingOff => 'Ocults des d’aquí';
+  @override
+  String get diagramBuilderNumberingStart => 'Primer número';
+  @override
+  String get diagramBuilderNumberingStep => 'Increment';
+  @override
+  String get diagramBuilderBox => 'Requadre';
+  @override
+  String get diagramBuilderBoxNone => 'Cap requadre';
+  @override
+  String get diagramBuilderBoxNew => 'Requadre nou';
+  @override
   String get diagramBuilderParticipants => 'Qui hi participa';
   @override
   String get diagramBuilderParticipant => 'Participant';
@@ -6964,40 +7100,32 @@ final class CatalanStrings extends Strings {
   String get diagramIssueFrontMatter => 'Té un bloc de front matter (---).';
   @override
   String get diagramIssueStyling =>
-      'Té estils (style, classDef, class, linkStyle o :::).';
+      'Té una línia d’estil que l’editor no pot relacionar amb el que formata '
+      '(class o linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Fa que un pas es pugui clicar (click o link).';
+  String get diagramIssueSubgraph =>
+      'Té un subgraph que l’editor no pot conservar: un amb un nom ja usat, '
+      'un de buit amb una fletxa que hi va o una direcció fora de qualsevol '
+      'subgraph.';
   @override
-  String get diagramIssueSubgraph => 'Té un subgraph o una línia de direcció.';
-  @override
-  String get diagramIssueBlock => 'Té un bloc com alt, loop, opt o par.';
+  String get diagramIssueBlock =>
+      'Té un else, and, option o end que no correspon al seu bloc.';
   @override
   String get diagramIssueGroup =>
-      'Agrupa participants o missatges amb rect o box.';
+      'Té un box buit o que conté altres coses a més de participants l’un al '
+      'costat de l’altre.';
   @override
-  String get diagramIssueActivation =>
-      'Té una activació (activate, deactivate, destroy, + o -).';
-  @override
-  String get diagramIssueAutonumber => 'Numera els missatges (autonumber).';
+  String get diagramIssueLifeline =>
+      'Un participant es crea o es destrueix pel camí (create o destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Té un títol, enllaços o text d’accessibilitat que l’editor no conserva.';
-  @override
-  String get diagramIssueShape =>
-      'Un pas té una forma que l’editor no ofereix.';
+      'Té text d’accessibilitat que l’editor no conserva.';
   @override
   String get diagramIssueEdge =>
       'Una fletxa està escrita en un estil que l’editor no ofereix.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Diversos passos comparteixen una fletxa (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Diverses instruccions comparteixen una línia (separades per ;).';
-  @override
   String get diagramIssueRepeatedDefinition =>
-      'Alguna cosa està definida dues vegades.';
+      'Alguna cosa està definida dues vegades, de dues maneres diferents.';
   @override
   String get diagramIssueMessageArrow =>
       'Un missatge fa servir una fletxa que l’editor no ofereix.';
@@ -7006,8 +7134,7 @@ final class CatalanStrings extends Strings {
       'Una nota és sobre participants d’una manera que l’editor no ofereix.';
   @override
   String get diagramIssueIdentifier =>
-      'Un identificador no es pot conservar tal com és (és una paraula clau o '
-      'té un guió).';
+      'Un identificador no es pot conservar tal com és.';
   @override
   String get diagramIssueValue =>
       'Una porció té un valor que no és superior a zero.';

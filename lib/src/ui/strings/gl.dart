@@ -6805,6 +6805,142 @@ final class GalicianStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Engadir un participante despois deste';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Círculo dobre';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Subproceso';
+  @override
+  String get diagramBuilderShapeDatabase => 'Base de datos';
+  @override
+  String get diagramBuilderShapeHexagon => 'Hexágono';
+  @override
+  String get diagramBuilderShapeFlag => 'Bandeira';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Paralelogramo inclinado á dereita';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Paralelogramo inclinado á esquerda';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapecio';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Trapecio invertido';
+  @override
+  String get diagramBuilderColour => 'Cor';
+  @override
+  String get diagramBuilderColourNone => 'Ningunha';
+  @override
+  String get diagramBuilderColourGrey => 'Gris';
+  @override
+  String get diagramBuilderColourRed => 'Vermello';
+  @override
+  String get diagramBuilderColourOrange => 'Laranxa';
+  @override
+  String get diagramBuilderColourYellow => 'Amarelo';
+  @override
+  String get diagramBuilderColourGreen => 'Verde';
+  @override
+  String get diagramBuilderColourTeal => 'Verde azulado';
+  @override
+  String get diagramBuilderColourBlue => 'Azul';
+  @override
+  String get diagramBuilderColourPurple => 'Morado';
+  @override
+  String get diagramBuilderColourOther => 'Outra…';
+  @override
+  String get diagramBuilderColourCustom => 'Personalizada';
+  @override
+  String diagramBuilderColourClass(String name) => 'Clase: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Grupos $count';
+  @override
+  String get diagramBuilderGroup => 'Grupo';
+  @override
+  String get diagramBuilderGroupNone => 'Ningún grupo';
+  @override
+  String get diagramBuilderGroupNew => 'Novo grupo';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Pasos que contén: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Aínda non hai grupos. Un grupo é un marco con título arredor dalgúns '
+      'pasos.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Como o diagrama';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Quitar este grupo?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'O que contén queda. Tamén se borran as frechas que tocan o grupo: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Deixar un grupo baleiro?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Un grupo baleiro non pode ter frechas, así que tamén se borran as que '
+      'o tocan: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Conservado tal como está escrito';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Despois de: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Ao principio';
+  @override
+  String get diagramBuilderBlock => 'Bloque';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternativas';
+  @override
+  String get diagramBuilderBlockOpt => 'Opcional';
+  @override
+  String get diagramBuilderBlockLoop => 'Bucle';
+  @override
+  String get diagramBuilderBlockPar => 'En paralelo';
+  @override
+  String get diagramBuilderBlockCritical => 'Crítico';
+  @override
+  String get diagramBuilderBlockBreak => 'Interrupción';
+  @override
+  String get diagramBuilderBlockRect => 'Fondo coloreado';
+  @override
+  String get diagramBuilderBlockSection => 'Sección';
+  @override
+  String get diagramBuilderBlockAddSection => 'Engadir unha sección';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Fin do bloque: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Meter nun bloque';
+  @override
+  String get diagramBuilderActivationStart => 'Pasa a estar activo';
+  @override
+  String get diagramBuilderActivationEnd => 'Deixa de estar activo';
+  @override
+  String get diagramBuilderActivity => 'Actividade';
+  @override
+  String get diagramBuilderActivityNone => 'Sen cambios';
+  @override
+  String get diagramBuilderActivityReceiver => 'O receptor pasa a estar activo';
+  @override
+  String get diagramBuilderActivitySender => 'O emisor deixa de estar activo';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Aquí non estaba activo, así que outras aplicacións de Mermaid rexeitan '
+      'este diagrama.';
+  @override
+  String get diagramBuilderNumbering => 'Números das mensaxes';
+  @override
+  String get diagramBuilderNumberingOn => 'Visibles desde aquí';
+  @override
+  String get diagramBuilderNumberingOff => 'Ocultos desde aquí';
+  @override
+  String get diagramBuilderNumberingStart => 'Primeiro número';
+  @override
+  String get diagramBuilderNumberingStep => 'Incremento';
+  @override
+  String get diagramBuilderBox => 'Recadro';
+  @override
+  String get diagramBuilderBoxNone => 'Ningún recadro';
+  @override
+  String get diagramBuilderBoxNew => 'Novo recadro';
+  @override
   String get diagramBuilderParticipants => 'Quen participa';
   @override
   String get diagramBuilderParticipant => 'Participante';
@@ -6906,41 +7042,32 @@ final class GalicianStrings extends Strings {
   String get diagramIssueFrontMatter => 'Ten un bloque de cabeceira (---).';
   @override
   String get diagramIssueStyling =>
-      'Ten estilos (style, classDef, class, linkStyle ou :::).';
-  @override
-  String get diagramIssueInteraction =>
-      'Fai que unha caixa se poida premer (click ou link).';
+      'Ten unha liña de estilo que o editor non pode relacionar co que '
+      'estiliza (class ou linkStyle).';
   @override
   String get diagramIssueSubgraph =>
-      'Ten un subgraph ou unha liña de dirección.';
+      'Ten un subgraph que o editor non pode conservar: un cun nome xa usado, '
+      'un baleiro cunha frecha cara a el, ou unha dirección fóra de calquera '
+      'subgraph.';
   @override
-  String get diagramIssueBlock => 'Ten un bloque como alt, loop, opt ou par.';
+  String get diagramIssueBlock =>
+      'Ten un else, and, option ou end que non corresponde ao seu bloque.';
   @override
   String get diagramIssueGroup =>
-      'Agrupa participantes ou mensaxes con rect ou box.';
+      'Ten un box baleiro, ou que contén algo máis que participantes uns ao '
+      'lado dos outros.';
   @override
-  String get diagramIssueActivation =>
-      'Ten unha activación (activate, deactivate, destroy, + ou -).';
-  @override
-  String get diagramIssueAutonumber => 'Numera as súas mensaxes (autonumber).';
+  String get diagramIssueLifeline =>
+      'Un participante créase ou destrúese polo camiño (create ou destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Ten un título, ligazóns ou texto de accesibilidade que o editor non '
-      'conserva.';
-  @override
-  String get diagramIssueShape =>
-      'Un paso ten unha forma que o editor non ofrece.';
+      'Ten texto de accesibilidade que o editor non conserva.';
   @override
   String get diagramIssueEdge =>
       'Unha frecha está escrita nun estilo que o editor non ofrece.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Varios pasos comparten unha frecha (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Varias instrucións comparten unha liña (separadas por ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Hai algo definido dúas veces.';
+  String get diagramIssueRepeatedDefinition =>
+      'Hai algo definido dúas veces, de dous xeitos distintos.';
   @override
   String get diagramIssueMessageArrow =>
       'Unha mensaxe usa unha frecha que o editor non ofrece.';
@@ -6950,8 +7077,7 @@ final class GalicianStrings extends Strings {
       'ofrece.';
   @override
   String get diagramIssueIdentifier =>
-      'Un identificador non se pode conservar tal como está (é unha palabra '
-      'clave ou ten un guion).';
+      'Un identificador non se pode conservar tal como está.';
   @override
   String get diagramIssueValue =>
       'Un sector ten un valor que non é maior ca cero.';

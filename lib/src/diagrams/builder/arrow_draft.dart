@@ -37,7 +37,7 @@ enum ArrowEnds {
   cross,
 }
 
-/// One arrow: from a step to a step, with an optional label.
+/// One arrow: from a step to a step, or to a group, with an optional label.
 @immutable
 final class ArrowDraft {
   /// Creates an arrow.
@@ -47,12 +47,14 @@ final class ArrowDraft {
     this.label,
     this.line = ArrowLine.solid,
     this.ends = ArrowEnds.arrow,
+    this.look,
+    this.kept = const [],
   });
 
-  /// The id of the step it leaves.
+  /// The id of the step or group it leaves.
   final String from;
 
-  /// The id of the step it reaches.
+  /// The id of the step or group it reaches.
   final String to;
 
   /// The text on the arrow; null or empty is none.
@@ -64,7 +66,14 @@ final class ArrowDraft {
   /// What the line ends in; an invisible link has none.
   final ArrowEnds ends;
 
-  /// This arrow with its label, line, ends or steps changed. [label] null
+  /// What a `linkStyle` gives it, as written, or null. It goes with the
+  /// arrow, whatever its place becomes.
+  final String? look;
+
+  /// The lines kept as written after it.
+  final List<String> kept;
+
+  /// This arrow with what is given changed. [label] null
   /// keeps the label; [clearLabel] drops it.
   ArrowDraft copyWith({
     String? from,
@@ -73,12 +82,15 @@ final class ArrowDraft {
     bool clearLabel = false,
     ArrowLine? line,
     ArrowEnds? ends,
+    List<String>? kept,
   }) => ArrowDraft(
     from: from ?? this.from,
     to: to ?? this.to,
     label: clearLabel ? null : label ?? this.label,
     line: line ?? this.line,
     ends: ends ?? this.ends,
+    look: look,
+    kept: kept ?? this.kept,
   );
 
   /// This arrow's label as Mermaid draws it: null when there is none.
@@ -96,11 +108,20 @@ final class ArrowDraft {
       other.to == to &&
       other.effectiveLabel == effectiveLabel &&
       other.line == line &&
-      other.effectiveEnds == effectiveEnds;
+      other.effectiveEnds == effectiveEnds &&
+      other.look == look &&
+      listEquals(other.kept, kept);
 
   @override
-  int get hashCode =>
-      Object.hash(from, to, effectiveLabel, line, effectiveEnds);
+  int get hashCode => Object.hash(
+    from,
+    to,
+    effectiveLabel,
+    line,
+    effectiveEnds,
+    look,
+    Object.hashAll(kept),
+  );
 
   @override
   String toString() => 'ArrowDraft($from $line/$ends $to, $label)';
