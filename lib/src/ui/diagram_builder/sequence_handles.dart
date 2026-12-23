@@ -1,5 +1,6 @@
 import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_boxes.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
@@ -34,5 +35,7 @@ PreviewHandles sequenceHandles(DiagramBuilderController controller) {
         reveal: true,
       );
     },
+    carries: (id) => sequence().participant(id) != null,
+    canConnect: (_, to) => sequence().participant(to) != null,
   );
 }

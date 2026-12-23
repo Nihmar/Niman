@@ -3,11 +3,14 @@ import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
 import 'package:niman/src/ui/diagram_builder/message_kind_glyph.dart';
+import 'package:niman/src/ui/diagram_builder/paired_fields.dart';
 import 'package:niman/src/ui/diagram_builder/participant_picker.dart';
 import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
+import 'package:niman/src/ui/diagram_builder/selection_action.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -23,6 +26,8 @@ final class SequenceMessageRow extends StatelessWidget {
     required this.onChanged,
     required this.onText,
     required this.onDelete,
+    required this.moves,
+    this.more = const [],
     this.selected = false,
     this.autofocus = false,
     super.key,
@@ -37,6 +42,9 @@ final class SequenceMessageRow extends StatelessWidget {
   /// The participants to choose from.
   final List<SequenceParticipantDraft> participants;
 
+  /// What else its menu offers.
+  final List<SelectionAction> more;
+
   /// Whether it is the selected one.
   final bool selected;
 
@@ -48,6 +56,9 @@ final class SequenceMessageRow extends StatelessWidget {
 
   /// Called with the message after each edit of its text.
   final ValueChanged<MessageDraft> onText;
+
+  /// What moves it from its menu.
+  final RowMoves Function() moves;
 
   /// Called to delete it.
   final VoidCallback onDelete;
@@ -68,29 +79,29 @@ final class SequenceMessageRow extends StatelessWidget {
             children: [
               RowDragHandle(index: index),
               Expanded(
-                child: ParticipantPicker(
-                  fieldKey: ValueKey('msg-from-$index-${message.from}'),
-                  label: AppStrings.diagramBuilderFrom,
-                  participants: participants,
-                  value: message.from,
-                  onChanged: (id) {
-                    if (id != null) onChanged(message.copyWith(from: id));
-                  },
-                ),
-              ),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 4),
-                child: Text('→'),
-              ),
-              Expanded(
-                child: ParticipantPicker(
-                  fieldKey: ValueKey('msg-to-$index-${message.to}'),
-                  label: AppStrings.diagramBuilderTo,
-                  participants: participants,
-                  value: message.to,
-                  onChanged: (id) {
-                    if (id != null) onChanged(message.copyWith(to: id));
-                  },
+                child: PairedFields(
+                  between: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 4),
+                    child: Text('→'),
+                  ),
+                  first: ParticipantPicker(
+                    fieldKey: ValueKey('msg-from-$index-${message.from}'),
+                    label: AppStrings.diagramBuilderFrom,
+                    participants: participants,
+                    value: message.from,
+                    onChanged: (id) {
+                      if (id != null) onChanged(message.copyWith(from: id));
+                    },
+                  ),
+                  second: ParticipantPicker(
+                    fieldKey: ValueKey('msg-to-$index-${message.to}'),
+                    label: AppStrings.diagramBuilderTo,
+                    participants: participants,
+                    value: message.to,
+                    onChanged: (id) {
+                      if (id != null) onChanged(message.copyWith(to: id));
+                    },
+                  ),
                 ),
               ),
               PopupMenuButton<MessageKind>(
@@ -126,6 +137,8 @@ final class SequenceMessageRow extends StatelessWidget {
               ),
               RowMenu(
                 actions: const [RowAction.delete],
+                more: more,
+                moves: moves,
                 onAction: (_) => onDelete(),
               ),
             ],

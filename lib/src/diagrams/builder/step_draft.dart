@@ -20,7 +20,34 @@ enum StepShape {
   choice('{', '}'),
 
   /// A circle, `(( ))`.
-  circle('((', '))');
+  circle('((', '))'),
+
+  /// A circle in a circle, `((( )))`.
+  doubleCircle('(((', ')))'),
+
+  /// A rectangle with a bar at each side, `[[ ]]`.
+  subroutine('[[', ']]'),
+
+  /// A cylinder, `[( )]`.
+  database('[(', ')]'),
+
+  /// A hexagon, `{{ }}`.
+  hexagon('{{', '}}'),
+
+  /// A box with a notch at its left, `> ]`.
+  flag('>', ']'),
+
+  /// A box leaning right, `[/ /]`.
+  parallelogram('[/', '/]'),
+
+  /// A box leaning left, `[\\ \\]`.
+  parallelogramAlt(r'[\', r'\]'),
+
+  /// A box narrower at the top, `[/ \\]`.
+  trapezoid('[/', r'\]'),
+
+  /// A box narrower at the foot, `[\\ /]`.
+  trapezoidAlt(r'[\', '/]');
 
   new(this.open, this.close);
 
@@ -32,7 +59,7 @@ enum StepShape {
 }
 
 /// One step: an [id] that never changes once given, a [label] the person
-/// edits, and a [shape].
+/// edits, a [shape], and the [group] it is in.
 @immutable
 final class StepDraft {
   /// Creates a step.
@@ -40,6 +67,9 @@ final class StepDraft {
     required this.id,
     required this.label,
     this.shape = StepShape.box,
+    this.group,
+    this.className,
+    this.kept = const [],
   });
 
   /// The id arrows name; letters and digits, never shown.
@@ -52,23 +82,70 @@ final class StepDraft {
   /// The shape of the box.
   final StepShape shape;
 
+  /// The id of the group it is in, or null.
+  final String? group;
+
+  /// The class written after it, `:::name`, or null. Mermaid takes one
+  /// there; any other is a `ClassUseDraft`'s.
+  final String? className;
+
+  /// The lines kept as written after it.
+  final List<String> kept;
+
   /// The text the box is drawn with: the label, or the id when it is empty.
   String get shownLabel => label.isEmpty ? id : label;
 
-  /// This step with [label] and [shape] changed; the id stays.
-  StepDraft copyWith({String? label, StepShape? shape}) =>
-      StepDraft(id: id, label: label ?? this.label, shape: shape ?? this.shape);
+  /// This step with what is given changed; the rest stays.
+  StepDraft copyWith({String? label, StepShape? shape, List<String>? kept}) =>
+      StepDraft(
+        id: id,
+        label: label ?? this.label,
+        shape: shape ?? this.shape,
+        group: group,
+        className: className,
+        kept: kept ?? this.kept,
+      );
+
+  /// This step in the group [id], or in none.
+  StepDraft inGroup(String? id) => StepDraft(
+    id: this.id,
+    label: label,
+    shape: shape,
+    group: id,
+    className: className,
+    kept: kept,
+  );
+
+  /// This step with the class [name] after it, or with none.
+  StepDraft withClass(String? name) => StepDraft(
+    id: id,
+    label: label,
+    shape: shape,
+    group: group,
+    className: name,
+    kept: kept,
+  );
 
   @override
   bool operator ==(Object other) =>
       other is StepDraft &&
       other.id == id &&
       other.shownLabel == shownLabel &&
-      other.shape == shape;
+      other.shape == shape &&
+      other.group == group &&
+      other.className == className &&
+      listEquals(other.kept, kept);
 
   @override
-  int get hashCode => Object.hash(id, shownLabel, shape);
+  int get hashCode => Object.hash(
+    id,
+    shownLabel,
+    shape,
+    group,
+    className,
+    Object.hashAll(kept),
+  );
 
   @override
-  String toString() => 'StepDraft($id, $shape, $label)';
+  String toString() => 'StepDraft($id, $shape, $label, in $group)';
 }

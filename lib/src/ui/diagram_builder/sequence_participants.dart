@@ -2,18 +2,26 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/kept_lines.dart';
+import 'package:niman/src/diagrams/builder/sequence_box_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_boxes.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
 import 'package:niman/src/ui/diagram_builder/builder_heading.dart';
+import 'package:niman/src/ui/diagram_builder/colour_actions.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
+import 'package:niman/src/ui/diagram_builder/kept_lines_section.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
+import 'package:niman/src/ui/diagram_builder/selection_menu.dart';
+import 'package:niman/src/ui/diagram_builder/sequence_actions.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Who takes part in a sequence (#1415): a chip for each participant, and,
 /// for the one selected, its name, whether it is a box or a person, where
-/// it stands and a way to remove it.
+/// it stands, which box is round it and a way to remove it; the boxes are
+/// chips too, with their title and colour.
 final class SequenceParticipants extends StatelessWidget {
   /// The section over [controller]'s sequence.
   const new({required this.controller, super.key});
@@ -47,6 +55,7 @@ final class SequenceParticipants extends StatelessWidget {
     final participant = selected == null
         ? null
         : sequence.participant(selected);
+    final box = selected == null ? null : sequence.box(selected);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -67,6 +76,14 @@ final class SequenceParticipants extends StatelessWidget {
                   selected: p.id == selected,
                   onSelected: (_) => controller.select(DraftBox(p.id)),
                 ),
+              for (final box in sequence.boxes)
+                ChoiceChip(
+                  key: Key('box-chip-${box.id}'),
+                  avatar: const Icon(Icons.select_all, size: 18),
+                  label: Text(boxName(sequence, box.id)),
+                  selected: box.id == selected,
+                  onSelected: (_) => controller.select(DraftBox(box.id)),
+                ),
               ActionChip(
                 key: const Key('participant-add'),
                 avatar: const Icon(Icons.add, size: 18),
@@ -77,9 +94,58 @@ final class SequenceParticipants extends StatelessWidget {
           ),
         ),
         if (participant != null) _card(context, sequence, participant),
+        if (box != null) _boxCard(context, box),
+        KeptLinesSection(
+          lines: keptByParticipant(sequence),
+          controller: controller,
+        ),
       ],
     );
   }
+
+  Widget _boxCard(BuildContext context, SequenceBoxDraft box) => RowFrame(
+    selected: true,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(8, 4, 4, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          DraftTextField(
+            key: ValueKey('box-title-${box.id}'),
+            fieldKey: const Key('box-title'),
+            value: box.title,
+            label: AppStrings.diagramBuilderTitle,
+            onChanged: (title) => controller.update(
+              _sequence.renameBox(box.id, title),
+              typing: DraftBox(box.id),
+            ),
+          ),
+          Row(
+            children: [
+              Flexible(
+                child: SelectionMenuButton(
+                  key: const Key('box-colour'),
+                  action: sequenceColourAction(
+                    context,
+                    controller,
+                    DraftBox(box.id),
+                  ),
+                ),
+              ),
+              IconButton(
+                key: const Key('box-remove'),
+                tooltip: AppStrings.diagramBuilderRemove,
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => unawaited(
+                  deletePart(context, controller, DraftBox(box.id)),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
 
   Widget _card(
     BuildContext context,
@@ -130,6 +196,10 @@ final class SequenceParticipants extends StatelessWidget {
                       kind: set.first,
                     ),
                   ),
+                ),
+                SelectionMenuButton(
+                  key: const Key('participant-box'),
+                  action: boxAction(controller, participant.id),
                 ),
                 IconButton(
                   key: const Key('participant-left'),

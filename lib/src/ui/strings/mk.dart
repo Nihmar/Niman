@@ -6932,6 +6932,140 @@ final class MacedonianStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'Додај учесник по овој';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Двоен круг';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Потпроцес';
+  @override
+  String get diagramBuilderShapeDatabase => 'База на податоци';
+  @override
+  String get diagramBuilderShapeHexagon => 'Шестоаголник';
+  @override
+  String get diagramBuilderShapeFlag => 'Знаме';
+  @override
+  String get diagramBuilderShapeParallelogram => 'Паралелограм наведнат десно';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Паралелограм наведнат лево';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Трапез';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Превртен трапез';
+  @override
+  String get diagramBuilderColour => 'Боја';
+  @override
+  String get diagramBuilderColourNone => 'Нема';
+  @override
+  String get diagramBuilderColourGrey => 'Сива';
+  @override
+  String get diagramBuilderColourRed => 'Црвена';
+  @override
+  String get diagramBuilderColourOrange => 'Портокалова';
+  @override
+  String get diagramBuilderColourYellow => 'Жолта';
+  @override
+  String get diagramBuilderColourGreen => 'Зелена';
+  @override
+  String get diagramBuilderColourTeal => 'Сино-зелена';
+  @override
+  String get diagramBuilderColourBlue => 'Сина';
+  @override
+  String get diagramBuilderColourPurple => 'Виолетова';
+  @override
+  String get diagramBuilderColourOther => 'Друга…';
+  @override
+  String get diagramBuilderColourCustom => 'Прилагодена';
+  @override
+  String diagramBuilderColourClass(String name) => 'Класа: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Групи $count';
+  @override
+  String get diagramBuilderGroup => 'Група';
+  @override
+  String get diagramBuilderGroupNone => 'Без група';
+  @override
+  String get diagramBuilderGroupNew => 'Нова група';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Чекори во неа: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Сè уште нема групи. Групата е рамка со наслов околу неколку чекори.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Како дијаграмот';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Да се отстрани групата?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Содржината останува. Се бришат и стрелките што ја допираат групата: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Да се избришат некои стрелки?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Стрелка не може да допира празна група, ниту да поврзува група со она '
+      'што е во неа. Стрелки за бришење: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Задржано како што е напишано';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'По: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'На почетокот';
+  @override
+  String get diagramBuilderBlock => 'Блок';
+  @override
+  String get diagramBuilderBlockAlt => 'Алтернативи';
+  @override
+  String get diagramBuilderBlockOpt => 'Изборно';
+  @override
+  String get diagramBuilderBlockLoop => 'Циклус';
+  @override
+  String get diagramBuilderBlockPar => 'Паралелно';
+  @override
+  String get diagramBuilderBlockCritical => 'Критично';
+  @override
+  String get diagramBuilderBlockBreak => 'Прекин';
+  @override
+  String get diagramBuilderBlockRect => 'Обоена позадина';
+  @override
+  String get diagramBuilderBlockSection => 'Дел';
+  @override
+  String get diagramBuilderBlockAddSection => 'Додај дел';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Крај на блокот: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Стави во блок';
+  @override
+  String get diagramBuilderActivationStart => 'Станува активен';
+  @override
+  String get diagramBuilderActivationEnd => 'Повеќе не е активен';
+  @override
+  String get diagramBuilderActivity => 'Активност';
+  @override
+  String get diagramBuilderActivityNone => 'Без промена';
+  @override
+  String get diagramBuilderActivityReceiver => 'Примачот станува активен';
+  @override
+  String get diagramBuilderActivitySender => 'Испраќачот повеќе не е активен';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Тука не беше активен, па други апликации за Mermaid го одбиваат овој '
+      'дијаграм.';
+  @override
+  String get diagramBuilderNumbering => 'Броеви на пораките';
+  @override
+  String get diagramBuilderNumberingOn => 'Прикажани оттука';
+  @override
+  String get diagramBuilderNumberingOff => 'Скриени оттука';
+  @override
+  String get diagramBuilderNumberingStart => 'Прв број';
+  @override
+  String get diagramBuilderNumberingStep => 'Зголемување';
+  @override
+  String get diagramBuilderBox => 'Рамка';
+  @override
+  String get diagramBuilderBoxNone => 'Без рамка';
+  @override
+  String get diagramBuilderBoxNew => 'Нова рамка';
+  @override
   String get diagramBuilderParticipants => 'Кој учествува';
   @override
   String get diagramBuilderParticipant => 'Учесник';
@@ -7033,41 +7167,32 @@ final class MacedonianStrings extends Strings {
   String get diagramIssueFrontMatter => 'Содржи блок front matter (---).';
   @override
   String get diagramIssueStyling =>
-      'Содржи стилизирање (style, classDef, class, linkStyle или :::).';
+      'Содржи ред за стил што визуелниот уредник не може да го поврзе со тоа '
+      'што го стилизира (class или linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Прави поле да може да се кликне (click или link).';
+  String get diagramIssueSubgraph =>
+      'Содржи subgraph што визуелниот уредник не може да го задржи: со веќе '
+      'користено име, празен со стрелка кон него, или насока надвор од секој '
+      'subgraph.';
   @override
-  String get diagramIssueSubgraph => 'Содржи subgraph или ред за насока.';
-  @override
-  String get diagramIssueBlock => 'Содржи блок како alt, loop, opt или par.';
+  String get diagramIssueBlock =>
+      'Содржи else, and, option или end што не одговара на својот блок.';
   @override
   String get diagramIssueGroup =>
-      'Групира учесници или пораки со rect или box.';
+      'Содржи box што е празен, или што содржи и друго освен учесници еден до '
+      'друг.';
   @override
-  String get diagramIssueActivation =>
-      'Содржи активација (activate, deactivate, destroy, + или -).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Ги нумерира своите пораки (autonumber).';
+  String get diagramIssueLifeline =>
+      'Учесник се создава или уништува во текот (create или destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Содржи наслов, врски или текст за пристапност што визуелниот уредник не '
-      'ги задржува.';
-  @override
-  String get diagramIssueShape =>
-      'Чекорот има облик што визуелниот уредник не го нуди.';
+      'Содржи текст за пристапност што визуелниот уредник не го задржува.';
   @override
   String get diagramIssueEdge =>
       'Стрелката е напишана во стил што визуелниот уредник не го нуди.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Повеќе чекори делат една стрелка (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Повеќе наредби се во еден ред (одделени со ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Нешто е дефинирано двапати.';
+  String get diagramIssueRepeatedDefinition =>
+      'Нешто е дефинирано двапати, на два различни начина.';
   @override
   String get diagramIssueMessageArrow =>
       'Пораката користи стрелка што визуелниот уредник не ја нуди.';
@@ -7077,8 +7202,7 @@ final class MacedonianStrings extends Strings {
       'нуди.';
   @override
   String get diagramIssueIdentifier =>
-      'Идентификаторот не може да се задржи каков што е (е клучен збор или има '
-      'цртичка).';
+      'Идентификаторот не може да се задржи каков што е.';
   @override
   String get diagramIssueValue => 'Парчето има вредност што не е над нула.';
   @override

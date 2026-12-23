@@ -83,7 +83,7 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
   /// open: a title emptied to be typed anew is drawn nowhere.
   DraftTarget? _openAt;
 
-  /// Where the selected line was tapped, on the drawing, or null.
+  /// Where the selected line or frame was tapped, on the drawing, or null.
   Offset? _tappedAt;
 
   /// How far from a line a tap still takes it: a finger covers more than a
@@ -150,7 +150,7 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
 
   void _redraw() {
     if (!mounted) return;
-    final before = _target?.rect;
+    final before = _target?.face;
     setState(_draw);
     if (_controller.isEditingText) _openAt = _target ?? _openAt;
     _tappedAt = null;
@@ -192,7 +192,7 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
   /// was drawn [before], still where it was seen.
   void _bringIntoView({Rect? before}) {
     final viewport = _viewKey?.$1;
-    final now = _target?.rect;
+    final now = _target?.face;
     if (viewport == null || now == null || _showsWhole) return;
     _transform.value = followView(
       _transform.value,
@@ -242,11 +242,15 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
     // a double one lands on it.
     _seenPart = part;
     _controller.select(part, reveal: part != null);
-    _tappedAt = part != null && _isLine(hit!) ? point : null;
+    _tappedAt = part != null && _isWide(hit!) ? point : null;
   }
 
-  bool _isLine(DraftPart part) =>
-      draftTargetOf(_targets, part)?.line.isNotEmpty ?? false;
+  /// Whether [part] reaches far from where it is tapped, so that its bar
+  /// goes there.
+  bool _isWide(DraftPart part) {
+    final target = draftTargetOf(_targets, part);
+    return target != null && (target.isFrame || target.line.isNotEmpty);
+  }
 
   /// Opens the selected part's text, unless the drawing has no place for it:
   /// a slice past the palette's colours, a title not given yet.

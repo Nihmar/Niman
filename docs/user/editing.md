@@ -1373,7 +1373,7 @@ Twenty-two kinds are drawn:
   by a class: `classDef warn fill:#fef3c7`, then `class B,C warn` or
   `B:::warn`, and `classDef default` for every node. A `style` wins over
   a class, and a class given later over one given earlier. A colour is
-  written as `#rgb`, `#rrggbb`, `rgb(…)` or a common name; a fill with no
+  written as `#rgb`, `#rrggbb`, `rgb(…)` or a CSS name; a fill with no
   `color` gets black or white text, whichever reads on it. Subgraphs are
   laid out as Mermaid lays them out: stacked in the chart's direction by
   the edges between them, never one over another. A subgraph's own
@@ -1381,8 +1381,11 @@ Twenty-two kinds are drawn:
   Mermaid, ignored when one does; a node named in two subgraphs belongs to
   the first.
 - **Sequence diagrams** (`sequenceDiagram`): participants and their
-  aliases, every message arrow, notes, and the frames of `loop`, `alt`,
-  `opt`, `par`, `critical` and `break` with their sections.
+  aliases, an `actor` as a figure, every message arrow, notes, and the
+  frames of `loop`, `alt`, `opt`, `par`, `critical` and `break` with their
+  sections; the coloured background of `rect`, the `box` round some
+  participants, the bar on a lifeline between `activate` and `deactivate`
+  (or a message's `+` and `-`), and the numbers of `autonumber`.
 - **Pie charts** (`pie`): the slices clockwise from the top with their
   shares, a legend (with each value under `showData`) and the title. Each
   slice has a colour of its own, told apart by colour-blind readers too;
@@ -1452,10 +1455,10 @@ In any of them a label may write a character as an entity, as in Mermaid:
 written out after the line is read, so `#58;` puts a colon in a label
 where a plain `:` would end it.
 
-What only colours or animates a diagram — `rect`, activations,
-`autonumber`, C4's `UpdateElementStyle` and `UpdateLayoutConfig`, and
-`style` or `classDef` anywhere but in a flowchart — is read and drawn
-without, in the theme's own colours. ZenUML, a plugin Mermaid itself
+What only colours a diagram — C4's `UpdateElementStyle` and
+`UpdateLayoutConfig`, a flowchart's `linkStyle`, and `style` or `classDef`
+anywhere but in a flowchart — is read and drawn without, in the theme's own
+colours. ZenUML, a plugin Mermaid itself
 loads from outside, is left as source with a note saying so. While the caret is in the fence, live mode
 shows the source again; a tap in the read view leaves it a diagram, and the
 read view where it is. A syntax error
@@ -1528,21 +1531,52 @@ kind's small example, ready to edit.
   the colour the pie draws it in, a label, a value with minus and plus (or
   typed), and a menu to delete. A value that is not above zero is marked,
   and **Insert** waits for it.
-- **Flowchart**: the direction, then **Steps** and **Arrows** as two lists.
-  A step has a shape (box, rounded box, pill, choice, circle), a label and
-  an id shown muted, which the arrows know it by; its menu duplicates or
-  deletes it, and deleting a step says how many arrows go with it. **Step**,
-  **Choice** and **Arrow** add; an arrow is made or edited in a sheet (from,
-  to, label, solid, dotted, thick or hidden line, its ends) with a button to
-  swap its two steps.
+- **Flowchart**: the direction, then **Steps**, **Arrows** and **Groups** as
+  three lists. A step has a shape — box, rounded box, pill, choice, circle,
+  database and the rest of the fourteen Niman draws — a label and an id shown
+  muted, which the arrows know it by; its menu colours it, puts it in a
+  group, duplicates it or deletes it, and deleting a step says how many
+  arrows go with it. **Step**, **Choice**, **Arrow** and **Group** add; an
+  arrow is made or edited in a sheet (from, to, label, solid, dotted, thick
+  or hidden line, its ends) with a button to swap its two ends, each a step
+  or a group.
+- **Groups** of a flowchart (Mermaid's subgraphs) are the boxes round some of
+  its steps. **Group** puts the selected step in a new one, and a step's
+  **Group** menu moves it to another or takes it out; what is added while a
+  step is selected goes in its group. A group has a title, and in its menu a
+  direction of its own, a colour, the group it is in and **Delete**, which
+  keeps its steps. An arrow cannot join a group to what is inside it, and a
+  group left with no step is no longer drawn: where moving a step would lose
+  arrows for either reason, Niman asks first.
 - **Sequence**: who takes part as chips (rename, participant or actor, move
   left or right, remove — with a word on the messages that go with it), then
   the messages and notes in the order they happen. A message has a sender,
   a receiver, its text and the look of its arrow; a note sits left of, right
   of or over one or two participants. **Message**, **Note** and **Reply** add;
-  a reply goes back from the last message's receiver to its sender, dashed.
+  a reply goes back from the receiver of the message before it to its sender,
+  dashed.
+- **Blocks** of a sequence hold some of its rows: alternatives (`alt`), a loop,
+  an optional part, things in parallel, a critical part, a break, or just a
+  **shaded background**. **Block** adds an empty one, and **Put in a block**,
+  in a row's menu, puts one round it. A block is a row where it opens and one
+  where it ends, with what it holds set in between them: a row dragged there
+  is in it, and what is added while a row of it is selected goes there too.
+  **Add a section** gives it another (`else`, `and`, `option`). Deleting a
+  block leaves what it held.
+- **Activity, numbers and boxes** of a sequence: a message's **Activity** says
+  whether its receiver becomes active or its sender stops being so, and
+  **More** adds the same as a row of its own; one that ends where nothing was
+  active is marked, since other Mermaid apps refuse it. **Message numbers**,
+  under **More** too, numbers the messages from there on, from a number and by
+  a step of your choice, or hides the numbers. A participant's **Box** puts it
+  in a box with others, with a title and a colour.
 
-Rows reorder by their handle; every row is a labelled control, so the form
+**Colour** offers none, eight ready ones, and **Other…** for any; in a
+flowchart also the diagram's own classes (`classDef`) by their names. A colour
+written by hand that is none of these stays, and shows as **Custom**.
+
+Rows reorder by their handle, or with **Move up** and **Move down** in their
+menu; every row is a labelled control, so the form
 is the diagram for a screen reader, and the preview carries a one-line
 summary. The preview is drawn by Niman's own engine from the text the
 builder writes, so it is what the note will show; it follows the edits
@@ -1552,25 +1586,28 @@ to draw yet. The fit button puts a zoomed or dragged preview back.
 **On the drawing.** What the form does, the drawing does too:
 
 - **Select** with a tap: a step, an arrow anywhere along its line, a
-  participant, a message, a note, a slice or the title of a pie. Its row in
+  participant, a message, a note, a slice or the title of a pie; and, where
+  nothing in it is, a group, a block, its section or a box. Its row in
   the form is selected with it, and the other way round. A tap on nothing
   lets it go. When the drawing is zoomed, the view follows what is selected
   as the layout moves it.
 - **Type its text in place**: tap what is already selected, or double click.
   Enter or a tap elsewhere keeps the text, Esc puts back what was there.
 - **Add and connect** from the round **+** of the selected step: a tap adds
-  a step joined after it, and dragging it to another step draws an arrow to
-  that one. Let go on empty space it adds a step, as the tap does; back on
-  its own step, or outside the drawing, it does nothing. Only the **+**
-  starts an arrow: a drag anywhere else moves the view. A second **+** adds
-  a step beside it, joined from the step before it. A participant has one
-  too: dragged to another it adds a message, and a tap adds a participant
-  with a message to it. An arrow from a step to itself is made in the form.
+  a step joined after it, and dragging it to another step or a group draws
+  an arrow to that one. Let go on empty space it adds a step, as the tap
+  does; back on its own step, or outside the drawing, it does nothing. Only
+  the **+** starts an arrow: a drag anywhere else moves the view. A second
+  **+** adds a step beside it, joined from the step before it. A participant
+  has one too: dragged to another it adds a message, and a tap adds a
+  participant with a message to it. An arrow from a step to itself is made
+  in the form.
 - **The bar** of the selection, beside it on the desktop and at the bottom
-  on a phone: text, shape and delete for a step (name for a participant);
-  label, line, ends and delete for an arrow; text, arrow style and delete
-  for a message; text, where it sits and delete for a note. A pie has no
-  bar: its values are in the form.
+  on a phone: text, shape, colour, group and delete for a step; name, shape,
+  box and delete for a participant; label, line, ends and delete for an arrow;
+  text, arrow style, activity and delete for a message; text, where it sits
+  and delete for a note; the title or text, the colour or kind, and delete for
+  a group, a box or a block. A pie has no bar: its values are in the form.
 - **Keys**, once the drawing has been clicked: Enter or F2 opens the text of
   what is selected, Delete or Backspace deletes it.
 
@@ -1603,33 +1640,48 @@ source editor or in live mode. The builder opens on the diagram as it is,
 titled **Edit flowchart** (or sequence, or pie) with **Save** in place of
 Insert.
 
-- **What it refuses.** The builder keeps exactly what it shows and nothing
-  else, so a block that holds anything it cannot represent is not opened:
-  a comment or a directive, a front matter, a style or class, a click, a
-  subgraph, a sequence block (`alt`, `loop`, `opt`, `par`…), a `rect` or
-  `box`, an activation, `autonumber`, a title or link list it does not
-  keep, a step in a shape it does not offer, an arrow in a spelling it does
-  not offer, several steps on one side of an arrow, several statements on
-  one line, something defined twice, an id it cannot write back, a slice
-  that is not above zero, or a line Mermaid itself does not read. A dialog
+- **What it keeps as written.** In a flowchart or a sequence, a line the
+  builder does not edit but can put back is a locked row, **Kept as
+  written**, that shows it as it is: a comment, a `click`, a participant's
+  `link`, an accessibility text, a sequence's title, a directive
+  (`%%{init: …}%%`) and the front matter. It says what it comes after, and is
+  written back after it. If that is deleted the line stays where it was; its
+  own menu deletes it. A comment at the end of a line goes on the line below
+  (after a sequence's text a `%%` is no comment: Mermaid reads it as text);
+  a `click` whose step was moved further down goes after the step, and a
+  `link` or a title written in a `box` after the box, where every Mermaid app
+  reads them. A participant's links are deleted with it.
+- **What it refuses.** Anything else it could not write back with the same
+  meaning keeps the diagram from opening: in a flowchart, an arrow longer
+  than usual (`---->`) or in a spelling it does not offer (`<--`, `o--o`,
+  `x--x`), a direction set apart from the chart's own, two groups with one
+  name or a group with a step's, a `linkStyle` for an arrow there is not, and
+  a `click` written before its step, which other Mermaid apps ignore;
+  in a sequence, a participant created or destroyed on the way, a `link` of
+  one not named yet, a note over three or more, and an `else` where it has no
+  place; in a pie, any comment
+  or directive, and a slice that is not above zero; and in any of them
+  something defined twice in different ways, an id it cannot write back, or a
+  line Mermaid itself does not read. A dialog
   names the line of the note and says in words what is there; **Edit as
   text** puts the caret on that line (from the read view it switches to the
   editor first), and Cancel leaves everything as it was. Nothing is ever
   dropped or rewritten to make a block fit.
-- **Too big.** A block of more than 300 rows (slices, steps and arrows, or
-  participants and messages) is refused the same way. It is not a matter of
-  speed: such a diagram cannot be read in the preview, and a form of
-  hundreds of rows is a poor way to work on it. The text is the better
-  tool. A fence inside a quote or a list is refused too, since the builder
-  does not reach into other blocks.
+- **Too big.** A block of more than 300 rows (slices; steps, arrows and
+  groups; or participants and what happens between them) is refused the same
+  way. It is not a matter of speed: such a diagram cannot be read in the
+  preview, and a form of hundreds of rows is a poor way to work on it. The
+  text is the better tool. A fence inside a quote or a list is refused too,
+  since the builder does not reach into other blocks.
 - **Save.** Save replaces the fence's body, as one undo step, with the
   diagram in the builder's own form (indentation, `graph` written as
-  `flowchart`, one statement to a line) and puts the caret on the line after
-  the fence. If nothing was changed, nothing is written. Before it writes,
-  Niman checks that the fence in the note still says exactly what was read
-  when the builder opened — sync or another window may have changed it — and
-  if it does not, it does not overwrite it: it says so, and offers to add
-  the result below the block as a new diagram, or to discard it.
+  `flowchart`, one statement to a line, `A & B --> C` as two arrows) and
+  puts the caret on the line after the fence. If nothing was changed,
+  nothing is written. Before it writes, Niman checks that the fence in the
+  note still says exactly what was read when the builder opened — sync or
+  another window may have changed it — and if it does not, it does not
+  overwrite it: it says so, and offers to add the result below the block as
+  a new diagram, or to discard it.
 
 ### Mind map
 

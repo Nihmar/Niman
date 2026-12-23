@@ -6924,6 +6924,141 @@ final class AlbanianStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Shto një pjesëmarrës pas këtij';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Rreth i dyfishtë';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Nënproces';
+  @override
+  String get diagramBuilderShapeDatabase => 'Bazë të dhënash';
+  @override
+  String get diagramBuilderShapeHexagon => 'Gjashtëkëndësh';
+  @override
+  String get diagramBuilderShapeFlag => 'Flamur';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Paralelogram i pjerrët djathtas';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Paralelogram i pjerrët majtas';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapez';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Trapez i përmbysur';
+  @override
+  String get diagramBuilderColour => 'Ngjyra';
+  @override
+  String get diagramBuilderColourNone => 'Asnjë';
+  @override
+  String get diagramBuilderColourGrey => 'Gri';
+  @override
+  String get diagramBuilderColourRed => 'E kuqe';
+  @override
+  String get diagramBuilderColourOrange => 'Portokalli';
+  @override
+  String get diagramBuilderColourYellow => 'E verdhë';
+  @override
+  String get diagramBuilderColourGreen => 'E gjelbër';
+  @override
+  String get diagramBuilderColourTeal => 'Bruz';
+  @override
+  String get diagramBuilderColourBlue => 'Blu';
+  @override
+  String get diagramBuilderColourPurple => 'Vjollcë';
+  @override
+  String get diagramBuilderColourOther => 'Tjetër…';
+  @override
+  String get diagramBuilderColourCustom => 'E personalizuar';
+  @override
+  String diagramBuilderColourClass(String name) => 'Klasa: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Grupe $count';
+  @override
+  String get diagramBuilderGroup => 'Grup';
+  @override
+  String get diagramBuilderGroupNone => 'Pa grup';
+  @override
+  String get diagramBuilderGroupNew => 'Grup i ri';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Hapa në grup: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Ende pa grupe. Një grup është një kornizë me titull rreth disa hapave.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Njësoj si diagrama';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Ta heqësh këtë grup?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Përmbajtja e tij mbetet. Hiqen edhe shigjetat që e prekin grupin: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Të fshihen disa shigjeta?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Një shigjetë nuk mund të prekë një grup bosh, as të lidhë një grup me '
+      'atë që ka brenda. Shigjeta për t’u fshirë: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Ruajtur siç është shkruar';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Pas: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Në fillim';
+  @override
+  String get diagramBuilderBlock => 'Bllok';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternativa';
+  @override
+  String get diagramBuilderBlockOpt => 'Opsionale';
+  @override
+  String get diagramBuilderBlockLoop => 'Cikël';
+  @override
+  String get diagramBuilderBlockPar => 'Paralelisht';
+  @override
+  String get diagramBuilderBlockCritical => 'Kritike';
+  @override
+  String get diagramBuilderBlockBreak => 'Ndërprerje';
+  @override
+  String get diagramBuilderBlockRect => 'Sfond me ngjyrë';
+  @override
+  String get diagramBuilderBlockSection => 'Seksion';
+  @override
+  String get diagramBuilderBlockAddSection => 'Shto një seksion';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Fundi i bllokut: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Vendos në një bllok';
+  @override
+  String get diagramBuilderActivationStart => 'Bëhet aktiv';
+  @override
+  String get diagramBuilderActivationEnd => 'Nuk është më aktiv';
+  @override
+  String get diagramBuilderActivity => 'Aktiviteti';
+  @override
+  String get diagramBuilderActivityNone => 'Pa ndryshim';
+  @override
+  String get diagramBuilderActivityReceiver => 'Marrësi bëhet aktiv';
+  @override
+  String get diagramBuilderActivitySender => 'Dërguesi nuk është më aktiv';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Nuk ishte aktiv këtu, prandaj aplikacionet e tjera Mermaid e refuzojnë '
+      'këtë diagramë.';
+  @override
+  String get diagramBuilderNumbering => 'Numrat e mesazheve';
+  @override
+  String get diagramBuilderNumberingOn => 'Të shfaqur që këtu';
+  @override
+  String get diagramBuilderNumberingOff => 'Të fshehur që këtu';
+  @override
+  String get diagramBuilderNumberingStart => 'Numri i parë';
+  @override
+  String get diagramBuilderNumberingStep => 'Rritja';
+  @override
+  String get diagramBuilderBox => 'Kornizë';
+  @override
+  String get diagramBuilderBoxNone => 'Pa kornizë';
+  @override
+  String get diagramBuilderBoxNew => 'Kornizë e re';
+  @override
   String get diagramBuilderParticipants => 'Kush merr pjesë';
   @override
   String get diagramBuilderParticipant => 'Pjesëmarrës';
@@ -7026,42 +7161,34 @@ final class AlbanianStrings extends Strings {
   String get diagramIssueFrontMatter => 'Ka një bllok front matter (---).';
   @override
   String get diagramIssueStyling =>
-      'Ka stilizim (style, classDef, class, linkStyle ose :::).';
+      'Ka një rresht stili që redaktuesi vizual nuk mund ta lidhë me atë që '
+      'stilizon (class ose linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'E bën një kuti të klikueshme (click ose link).';
+  String get diagramIssueSubgraph =>
+      'Ka një subgraph që redaktuesi vizual nuk mund ta ruajë: një me emër '
+      'tashmë të përdorur, një bosh me një shigjetë drejt tij ose një drejtim '
+      'jashtë çdo subgraph.';
   @override
-  String get diagramIssueSubgraph => 'Ka një subgraph ose një rresht drejtimi.';
-  @override
-  String get diagramIssueBlock => 'Ka një bllok si alt, loop, opt ose par.';
+  String get diagramIssueBlock =>
+      'Ka një else, and, option ose end që nuk përputhet me bllokun e vet.';
   @override
   String get diagramIssueGroup =>
-      'Grupon pjesëmarrës ose mesazhe me rect ose box.';
+      'Ka një box që është bosh ose që përmban më shumë se pjesëmarrës krah '
+      'për krah.';
   @override
-  String get diagramIssueActivation =>
-      'Ka një aktivizim (activate, deactivate, destroy, + ose -).';
-  @override
-  String get diagramIssueAutonumber => 'Numëron mesazhet e veta (autonumber).';
+  String get diagramIssueLifeline =>
+      'Një pjesëmarrës krijohet ose shkatërrohet gjatë rrugës (create ose '
+      'destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Ka një titull, lidhje ose tekst aksesueshmërie që redaktuesi vizual nuk '
-      'i ruan.';
-  @override
-  String get diagramIssueShape =>
-      'Një hap ka një formë që redaktuesi vizual nuk e ofron.';
+      'Ka tekst aksesueshmërie që redaktuesi vizual nuk e ruan.';
   @override
   String get diagramIssueEdge =>
       'Një shigjetë është shkruar në një stil që redaktuesi vizual nuk e '
       'ofron.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Disa hapa ndajnë një shigjetë të vetme (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Disa deklarata ndodhen në një rresht (të ndara me ;).';
-  @override
   String get diagramIssueRepeatedDefinition =>
-      'Diçka është përcaktuar dy herë.';
+      'Diçka është përcaktuar dy herë, në dy mënyra të ndryshme.';
   @override
   String get diagramIssueMessageArrow =>
       'Një mesazh përdor një shigjetë që redaktuesi vizual nuk e ofron.';
@@ -7070,9 +7197,7 @@ final class AlbanianStrings extends Strings {
       'Një shënim është vendosur te pjesëmarrësit në një mënyrë që redaktuesi '
       'vizual nuk e ofron.';
   @override
-  String get diagramIssueIdentifier =>
-      'Një id nuk mund të ruhet siç është (është fjalë kyçe ose ka vijë '
-      'ndarëse).';
+  String get diagramIssueIdentifier => 'Një id nuk mund të ruhet siç është.';
   @override
   String get diagramIssueValue =>
       'Një fetë ka një vlerë që nuk është mbi zero.';

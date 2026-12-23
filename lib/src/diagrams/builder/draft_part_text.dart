@@ -6,7 +6,9 @@ import 'package:niman/src/diagrams/builder/arrow_draft.dart';
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_boxes.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/slice_draft.dart';
@@ -17,13 +19,15 @@ String? draftPartText(DiagramDraft draft, DraftPart part) {
   if (!draftHasPart(draft, part)) return null;
   return switch (part) {
     DraftBox(:final id) => switch (draft) {
-      FlowchartDraft() => draft.step(id)?.label,
-      SequenceDraft() => draft.participant(id)?.label,
+      FlowchartDraft() => draft.step(id)?.label ?? draft.group(id)?.title,
+      SequenceDraft() => draft.participant(id)?.label ?? draft.box(id)?.title,
       _ => null,
     },
     DraftRow(:final index) => switch (draftRows(draft)[index]) {
       ArrowDraft(:final label) => label ?? '',
       MessageDraft(:final text) || NoteDraft(:final text) => text,
+      BlockDraft(kind: BlockKind.rect) => null,
+      BlockDraft(:final label) || SectionDraft(:final label) => label,
       SliceDraft(:final label) => label,
       _ => null,
     },
@@ -40,20 +44,26 @@ DiagramDraft withDraftPartText(
 ) {
   if (!draftHasPart(draft, part)) return draft;
   return switch ((draft, part)) {
-    (final FlowchartDraft chart, DraftBox(:final id)) => chart.updateStep(
-      id,
-      label: text,
-    ),
+    (final FlowchartDraft chart, DraftBox(:final id)) =>
+      chart.step(id) == null
+          ? chart.renameGroup(id, text)
+          : chart.updateStep(id, label: text),
     (final FlowchartDraft chart, DraftRow(:final index)) => chart.updateArrow(
       index,
       chart.arrows[index].copyWith(label: text),
     ),
     (final SequenceDraft sequence, DraftBox(:final id)) =>
-      sequence.updateParticipant(id, label: text),
+      sequence.participant(id) == null
+          ? sequence.renameBox(id, text)
+          : sequence.updateParticipant(id, label: text),
     (final SequenceDraft sequence, DraftRow(:final index)) =>
       sequence.updateItem(index, switch (sequence.items[index]) {
         final MessageDraft message => message.copyWith(text: text),
         final NoteDraft note => note.copyWith(text: text),
+        final BlockDraft block when block.kind != BlockKind.rect =>
+          block.copyWith(label: text),
+        SectionDraft() => SectionDraft(text),
+        final item => item,
       }),
     (final PieDraft pie, DraftRow(:final index)) => pie.updateSlice(
       index,

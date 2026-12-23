@@ -6907,6 +6907,140 @@ final class BulgarianStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'Добави участник след този';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Двоен кръг';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Подпроцес';
+  @override
+  String get diagramBuilderShapeDatabase => 'База данни';
+  @override
+  String get diagramBuilderShapeHexagon => 'Шестоъгълник';
+  @override
+  String get diagramBuilderShapeFlag => 'Флаг';
+  @override
+  String get diagramBuilderShapeParallelogram => 'Успоредник с наклон надясно';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Успоредник с наклон наляво';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Трапец';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Обърнат трапец';
+  @override
+  String get diagramBuilderColour => 'Цвят';
+  @override
+  String get diagramBuilderColourNone => 'Без';
+  @override
+  String get diagramBuilderColourGrey => 'Сиво';
+  @override
+  String get diagramBuilderColourRed => 'Червено';
+  @override
+  String get diagramBuilderColourOrange => 'Оранжево';
+  @override
+  String get diagramBuilderColourYellow => 'Жълто';
+  @override
+  String get diagramBuilderColourGreen => 'Зелено';
+  @override
+  String get diagramBuilderColourTeal => 'Синьо-зелено';
+  @override
+  String get diagramBuilderColourBlue => 'Синьо';
+  @override
+  String get diagramBuilderColourPurple => 'Лилаво';
+  @override
+  String get diagramBuilderColourOther => 'Друг…';
+  @override
+  String get diagramBuilderColourCustom => 'Персонализиран';
+  @override
+  String diagramBuilderColourClass(String name) => 'Клас: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Групи $count';
+  @override
+  String get diagramBuilderGroup => 'Група';
+  @override
+  String get diagramBuilderGroupNone => 'Без група';
+  @override
+  String get diagramBuilderGroupNew => 'Нова група';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Стъпки в нея: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Още няма групи. Групата е рамка със заглавие около няколко стъпки.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Като на диаграмата';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Да се премахне ли тази група?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Съдържанието ѝ остава. Премахват се и стрелките, свързани с групата: '
+      '$arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Да се изтрият ли някои стрелки?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Стрелка не може да води до празна група, нито да свързва група с нещо '
+      'в нея. Стрелки за изтриване: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Запазено както е написано';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'След: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'В началото';
+  @override
+  String get diagramBuilderBlock => 'Блок';
+  @override
+  String get diagramBuilderBlockAlt => 'Алтернативи';
+  @override
+  String get diagramBuilderBlockOpt => 'По избор';
+  @override
+  String get diagramBuilderBlockLoop => 'Цикъл';
+  @override
+  String get diagramBuilderBlockPar => 'Паралелно';
+  @override
+  String get diagramBuilderBlockCritical => 'Критичен';
+  @override
+  String get diagramBuilderBlockBreak => 'Прекъсване';
+  @override
+  String get diagramBuilderBlockRect => 'Цветен фон';
+  @override
+  String get diagramBuilderBlockSection => 'Раздел';
+  @override
+  String get diagramBuilderBlockAddSection => 'Добави раздел';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Край на блока: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Постави в блок';
+  @override
+  String get diagramBuilderActivationStart => 'Става активен';
+  @override
+  String get diagramBuilderActivationEnd => 'Вече не е активен';
+  @override
+  String get diagramBuilderActivity => 'Активност';
+  @override
+  String get diagramBuilderActivityNone => 'Без промяна';
+  @override
+  String get diagramBuilderActivityReceiver => 'Получателят става активен';
+  @override
+  String get diagramBuilderActivitySender => 'Подателят вече не е активен';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Тук не е бил активен, затова други приложения с Mermaid отказват тази '
+      'диаграма.';
+  @override
+  String get diagramBuilderNumbering => 'Номера на съобщенията';
+  @override
+  String get diagramBuilderNumberingOn => 'Показани оттук';
+  @override
+  String get diagramBuilderNumberingOff => 'Скрити оттук';
+  @override
+  String get diagramBuilderNumberingStart => 'Първи номер';
+  @override
+  String get diagramBuilderNumberingStep => 'Стъпка на броене';
+  @override
+  String get diagramBuilderBox => 'Рамка';
+  @override
+  String get diagramBuilderBoxNone => 'Без рамка';
+  @override
+  String get diagramBuilderBoxNew => 'Нова рамка';
+  @override
   String get diagramBuilderParticipants => 'Кой участва';
   @override
   String get diagramBuilderParticipant => 'Участник';
@@ -7009,40 +7143,30 @@ final class BulgarianStrings extends Strings {
   String get diagramIssueFrontMatter => 'Има блок front matter (---).';
   @override
   String get diagramIssueStyling =>
-      'Има стилове (style, classDef, class, linkStyle или :::).';
+      'Има ред за стил, който редакторът не може да свърже с това, което '
+      'оформя (class или linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Прави стъпка щракаема (click или link).';
+  String get diagramIssueSubgraph =>
+      'Има subgraph, който редакторът не може да запази: с вече използвано '
+      'име, празен със стрелка към него или посока извън всеки subgraph.';
   @override
-  String get diagramIssueSubgraph => 'Има subgraph или ред за посока.';
-  @override
-  String get diagramIssueBlock => 'Има блок като alt, loop, opt или par.';
+  String get diagramIssueBlock =>
+      'Има else, and, option или end, който не съответства на блока си.';
   @override
   String get diagramIssueGroup =>
-      'Групира участници или съобщения с rect или box.';
+      'Има box, който е празен или съдържа не само участници един до друг.';
   @override
-  String get diagramIssueActivation =>
-      'Има активиране (activate, deactivate, destroy, + или -).';
-  @override
-  String get diagramIssueAutonumber => 'Номерира съобщенията си (autonumber).';
+  String get diagramIssueLifeline =>
+      'Участник се създава или унищожава по пътя (create или destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Има заглавие, връзки или текст за достъпност, които редакторът не '
-      'запазва.';
-  @override
-  String get diagramIssueShape =>
-      'Стъпка има форма, която редакторът не предлага.';
+      'Има текст за достъпност, който редакторът не запазва.';
   @override
   String get diagramIssueEdge =>
       'Стрелка е записана в стил, който редакторът не предлага.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Няколко стъпки споделят една стрелка (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Няколко инструкции са на един ред (разделени с ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Нещо е дефинирано два пъти.';
+  String get diagramIssueRepeatedDefinition =>
+      'Нещо е дефинирано два пъти, по два различни начина.';
   @override
   String get diagramIssueMessageArrow =>
       'Съобщение използва стрелка, която редакторът не предлага.';
@@ -7052,8 +7176,7 @@ final class BulgarianStrings extends Strings {
       'предлага.';
   @override
   String get diagramIssueIdentifier =>
-      'Идентификатор не може да се запази както е (ключова дума е или съдържа '
-      'тире).';
+      'Идентификатор не може да се запази както е.';
   @override
   String get diagramIssueValue => 'Дял има стойност, която не е над нула.';
   @override

@@ -7101,6 +7101,143 @@ final class GreekStrings extends Strings {
   String get diagramBuilderAddParticipantAfter =>
       'Προσθήκη συμμετέχοντα μετά από αυτόν';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Διπλός κύκλος';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Υποδιεργασία';
+  @override
+  String get diagramBuilderShapeDatabase => 'Βάση δεδομένων';
+  @override
+  String get diagramBuilderShapeHexagon => 'Εξάγωνο';
+  @override
+  String get diagramBuilderShapeFlag => 'Σημαία';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Παραλληλόγραμμο με κλίση δεξιά';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Παραλληλόγραμμο με κλίση αριστερά';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Τραπέζιο';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Ανεστραμμένο τραπέζιο';
+  @override
+  String get diagramBuilderColour => 'Χρώμα';
+  @override
+  String get diagramBuilderColourNone => 'Κανένα';
+  @override
+  String get diagramBuilderColourGrey => 'Γκρι';
+  @override
+  String get diagramBuilderColourRed => 'Κόκκινο';
+  @override
+  String get diagramBuilderColourOrange => 'Πορτοκαλί';
+  @override
+  String get diagramBuilderColourYellow => 'Κίτρινο';
+  @override
+  String get diagramBuilderColourGreen => 'Πράσινο';
+  @override
+  String get diagramBuilderColourTeal => 'Γαλαζοπράσινο';
+  @override
+  String get diagramBuilderColourBlue => 'Μπλε';
+  @override
+  String get diagramBuilderColourPurple => 'Μοβ';
+  @override
+  String get diagramBuilderColourOther => 'Άλλο…';
+  @override
+  String get diagramBuilderColourCustom => 'Προσαρμοσμένο';
+  @override
+  String diagramBuilderColourClass(String name) => 'Κλάση: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Ομάδες $count';
+  @override
+  String get diagramBuilderGroup => 'Ομάδα';
+  @override
+  String get diagramBuilderGroupNone => 'Καμία ομάδα';
+  @override
+  String get diagramBuilderGroupNew => 'Νέα ομάδα';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Βήματα μέσα της: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Δεν υπάρχουν ακόμη ομάδες. Μια ομάδα είναι ένα πλαίσιο με τίτλο γύρω '
+      'από μερικά βήματα.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Όπως το διάγραμμα';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Αφαίρεση αυτής της ομάδας;';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Το περιεχόμενό της μένει. Αφαιρούνται και τα βέλη που αγγίζουν την '
+      'ομάδα: $arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Διαγραφή ορισμένων βελών;';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Ένα βέλος δεν μπορεί να αγγίζει κενή ομάδα ούτε να ενώνει μια ομάδα με '
+      'κάτι που βρίσκεται μέσα της. Βέλη προς διαγραφή: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Διατηρείται όπως γράφτηκε';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Μετά από: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Στην αρχή';
+  @override
+  String get diagramBuilderBlock => 'Μπλοκ';
+  @override
+  String get diagramBuilderBlockAlt => 'Εναλλακτικές';
+  @override
+  String get diagramBuilderBlockOpt => 'Προαιρετικό';
+  @override
+  String get diagramBuilderBlockLoop => 'Βρόχος';
+  @override
+  String get diagramBuilderBlockPar => 'Παράλληλα';
+  @override
+  String get diagramBuilderBlockCritical => 'Κρίσιμο';
+  @override
+  String get diagramBuilderBlockBreak => 'Διακοπή';
+  @override
+  String get diagramBuilderBlockRect => 'Χρωματιστό φόντο';
+  @override
+  String get diagramBuilderBlockSection => 'Ενότητα';
+  @override
+  String get diagramBuilderBlockAddSection => 'Προσθήκη ενότητας';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Τέλος μπλοκ: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Τοποθέτηση σε μπλοκ';
+  @override
+  String get diagramBuilderActivationStart => 'Γίνεται ενεργός';
+  @override
+  String get diagramBuilderActivationEnd => 'Δεν είναι πλέον ενεργός';
+  @override
+  String get diagramBuilderActivity => 'Δραστηριότητα';
+  @override
+  String get diagramBuilderActivityNone => 'Καμία αλλαγή';
+  @override
+  String get diagramBuilderActivityReceiver => 'Ο παραλήπτης γίνεται ενεργός';
+  @override
+  String get diagramBuilderActivitySender =>
+      'Ο αποστολέας δεν είναι πλέον ενεργός';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Δεν ήταν ενεργός εδώ, οπότε άλλες εφαρμογές Mermaid απορρίπτουν αυτό '
+      'το διάγραμμα.';
+  @override
+  String get diagramBuilderNumbering => 'Αριθμοί μηνυμάτων';
+  @override
+  String get diagramBuilderNumberingOn => 'Εμφάνιση από εδώ';
+  @override
+  String get diagramBuilderNumberingOff => 'Απόκρυψη από εδώ';
+  @override
+  String get diagramBuilderNumberingStart => 'Πρώτος αριθμός';
+  @override
+  String get diagramBuilderNumberingStep => 'Αύξηση κατά';
+  @override
+  String get diagramBuilderBox => 'Πλαίσιο';
+  @override
+  String get diagramBuilderBoxNone => 'Κανένα πλαίσιο';
+  @override
+  String get diagramBuilderBoxNew => 'Νέο πλαίσιο';
+  @override
   String get diagramBuilderParticipants => 'Ποιοι συμμετέχουν';
   @override
   String get diagramBuilderParticipant => 'Συμμετέχων';
@@ -7206,40 +7343,33 @@ final class GreekStrings extends Strings {
   String get diagramIssueFrontMatter => 'Περιέχει μπλοκ front matter (---).';
   @override
   String get diagramIssueStyling =>
-      'Περιέχει μορφοποίηση (style, classDef, class, linkStyle ή :::).';
+      'Περιέχει γραμμή στυλ που ο επεξεργαστής δεν μπορεί να αντιστοιχίσει με '
+      'αυτό που μορφοποιεί (class ή linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Κάνει ένα βήμα επιλέξιμο με κλικ (click ή link).';
+  String get diagramIssueSubgraph =>
+      'Περιέχει subgraph που ο επεξεργαστής δεν μπορεί να διατηρήσει: με '
+      'όνομα που χρησιμοποιείται ήδη, κενό με βέλος προς αυτό ή κατεύθυνση '
+      'έξω από κάθε subgraph.';
   @override
-  String get diagramIssueSubgraph => 'Περιέχει subgraph ή γραμμή κατεύθυνσης.';
-  @override
-  String get diagramIssueBlock => 'Περιέχει μπλοκ όπως alt, loop, opt ή par.';
+  String get diagramIssueBlock =>
+      'Περιέχει else, and, option ή end που δεν ταιριάζει με το μπλοκ του.';
   @override
   String get diagramIssueGroup =>
-      'Ομαδοποιεί συμμετέχοντες ή μηνύματα με rect ή box.';
+      'Περιέχει box που είναι κενό ή που έχει και άλλα εκτός από '
+      'συμμετέχοντες δίπλα δίπλα.';
   @override
-  String get diagramIssueActivation =>
-      'Περιέχει ενεργοποίηση (activate, deactivate, destroy, + ή -).';
-  @override
-  String get diagramIssueAutonumber => 'Αριθμεί τα μηνύματά του (autonumber).';
+  String get diagramIssueLifeline =>
+      'Ένας συμμετέχων δημιουργείται ή καταστρέφεται στην πορεία (create ή '
+      'destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Περιέχει τίτλο, συνδέσμους ή κείμενο προσβασιμότητας που ο επεξεργαστής '
-      'δεν διατηρεί.';
-  @override
-  String get diagramIssueShape =>
-      'Ένα βήμα έχει σχήμα που ο επεξεργαστής δεν προσφέρει.';
+      'Περιέχει κείμενο προσβασιμότητας που ο επεξεργαστής δεν διατηρεί.';
   @override
   String get diagramIssueEdge =>
       'Ένα βέλος είναι γραμμένο σε στυλ που ο επεξεργαστής δεν προσφέρει.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Πολλά βήματα μοιράζονται ένα βέλος (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Πολλές εντολές μοιράζονται μία γραμμή (χωρισμένες με ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Κάτι ορίζεται δύο φορές.';
+  String get diagramIssueRepeatedDefinition =>
+      'Κάτι ορίζεται δύο φορές, με δύο διαφορετικούς τρόπους.';
   @override
   String get diagramIssueMessageArrow =>
       'Ένα μήνυμα χρησιμοποιεί βέλος που ο επεξεργαστής δεν προσφέρει.';
@@ -7249,8 +7379,7 @@ final class GreekStrings extends Strings {
       'επεξεργαστής δεν προσφέρει.';
   @override
   String get diagramIssueIdentifier =>
-      'Ένα αναγνωριστικό δεν μπορεί να διατηρηθεί όπως είναι (είναι '
-      'λέξη-κλειδί ή έχει παύλα).';
+      'Ένα αναγνωριστικό δεν μπορεί να διατηρηθεί όπως είναι.';
   @override
   String get diagramIssueValue =>
       'Μια φέτα έχει τιμή που δεν είναι μεγαλύτερη από το μηδέν.';

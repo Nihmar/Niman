@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -9,6 +11,15 @@ String stepShapeLabel(StepShape shape) => switch (shape) {
   StepShape.pill => AppStrings.diagramBuilderShapePill,
   StepShape.choice => AppStrings.diagramBuilderShapeChoice,
   StepShape.circle => AppStrings.diagramBuilderShapeCircle,
+  StepShape.doubleCircle => AppStrings.diagramBuilderShapeDoubleCircle,
+  StepShape.subroutine => AppStrings.diagramBuilderShapeSubroutine,
+  StepShape.database => AppStrings.diagramBuilderShapeDatabase,
+  StepShape.hexagon => AppStrings.diagramBuilderShapeHexagon,
+  StepShape.flag => AppStrings.diagramBuilderShapeFlag,
+  StepShape.parallelogram => AppStrings.diagramBuilderShapeParallelogram,
+  StepShape.parallelogramAlt => AppStrings.diagramBuilderShapeParallelogramAlt,
+  StepShape.trapezoid => AppStrings.diagramBuilderShapeTrapezoid,
+  StepShape.trapezoidAlt => AppStrings.diagramBuilderShapeTrapezoidAlt,
 };
 
 /// A small outline of a step's shape (#1415), drawn in [color].
@@ -45,6 +56,21 @@ final class _GlyphPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..color = color;
     final box = (Offset.zero & size).deflate(1.5);
+    const slant = 5.0;
+    void polygon(List<Offset> corners) =>
+        canvas.drawPath(Path()..addPolygon(corners, true), paint);
+    // The box with its corners taken in by so much.
+    void slanted({
+      double topLeft = 0,
+      double topRight = 0,
+      double bottomLeft = 0,
+      double bottomRight = 0,
+    }) => polygon([
+      box.topLeft.translate(topLeft, 0),
+      box.topRight.translate(-topRight, 0),
+      box.bottomRight.translate(-bottomRight, 0),
+      box.bottomLeft.translate(bottomLeft, 0),
+    ]);
     switch (shape) {
       case StepShape.box:
         canvas.drawRect(box, paint);
@@ -59,17 +85,64 @@ final class _GlyphPainter extends CustomPainter {
           paint,
         );
       case StepShape.choice:
-        canvas.drawPath(
-          Path()
-            ..moveTo(box.center.dx, box.top)
-            ..lineTo(box.right, box.center.dy)
-            ..lineTo(box.center.dx, box.bottom)
-            ..lineTo(box.left, box.center.dy)
-            ..close(),
-          paint,
-        );
+        polygon([
+          box.topCenter,
+          box.centerRight,
+          box.bottomCenter,
+          box.centerLeft,
+        ]);
       case StepShape.circle:
         canvas.drawCircle(box.center, box.height / 2, paint);
+      case StepShape.doubleCircle:
+        canvas
+          ..drawCircle(box.center, box.height / 2, paint)
+          ..drawCircle(box.center, box.height / 2 - 3, paint);
+      case StepShape.subroutine:
+        canvas
+          ..drawRect(box, paint)
+          ..drawLine(
+            box.topLeft.translate(4, 0),
+            box.bottomLeft.translate(4, 0),
+            paint,
+          )
+          ..drawLine(
+            box.topRight.translate(-4, 0),
+            box.bottomRight.translate(-4, 0),
+            paint,
+          );
+      case StepShape.database:
+        final lid = Rect.fromLTWH(box.left + 3, box.top, box.width - 6, 5);
+        final foot = lid.shift(Offset(0, box.height - lid.height));
+        canvas
+          ..drawOval(lid, paint)
+          ..drawLine(lid.centerLeft, foot.centerLeft, paint)
+          ..drawLine(lid.centerRight, foot.centerRight, paint)
+          ..drawArc(foot, 0, pi, false, paint);
+      case StepShape.hexagon:
+        polygon([
+          box.topLeft.translate(slant, 0),
+          box.topRight.translate(-slant, 0),
+          box.centerRight,
+          box.bottomRight.translate(-slant, 0),
+          box.bottomLeft.translate(slant, 0),
+          box.centerLeft,
+        ]);
+      case StepShape.flag:
+        polygon([
+          box.topLeft,
+          box.topRight,
+          box.bottomRight,
+          box.bottomLeft,
+          box.centerLeft.translate(slant, 0),
+        ]);
+      case StepShape.parallelogram:
+        slanted(topLeft: slant, bottomRight: slant);
+      case StepShape.parallelogramAlt:
+        slanted(topRight: slant, bottomLeft: slant);
+      case StepShape.trapezoid:
+        slanted(topLeft: slant, topRight: slant);
+      case StepShape.trapezoidAlt:
+        slanted(bottomLeft: slant, bottomRight: slant);
     }
   }
 

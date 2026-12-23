@@ -7025,6 +7025,140 @@ final class PolishStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'Dodaj uczestnika po tym';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Podwójne koło';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Podproces';
+  @override
+  String get diagramBuilderShapeDatabase => 'Baza danych';
+  @override
+  String get diagramBuilderShapeHexagon => 'Sześciokąt';
+  @override
+  String get diagramBuilderShapeFlag => 'Flaga';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Równoległobok pochylony w prawo';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Równoległobok pochylony w lewo';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapez';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Odwrócony trapez';
+  @override
+  String get diagramBuilderColour => 'Kolor';
+  @override
+  String get diagramBuilderColourNone => 'Brak';
+  @override
+  String get diagramBuilderColourGrey => 'Szary';
+  @override
+  String get diagramBuilderColourRed => 'Czerwony';
+  @override
+  String get diagramBuilderColourOrange => 'Pomarańczowy';
+  @override
+  String get diagramBuilderColourYellow => 'Żółty';
+  @override
+  String get diagramBuilderColourGreen => 'Zielony';
+  @override
+  String get diagramBuilderColourTeal => 'Morski';
+  @override
+  String get diagramBuilderColourBlue => 'Niebieski';
+  @override
+  String get diagramBuilderColourPurple => 'Fioletowy';
+  @override
+  String get diagramBuilderColourOther => 'Inny…';
+  @override
+  String get diagramBuilderColourCustom => 'Własny';
+  @override
+  String diagramBuilderColourClass(String name) => 'Klasa: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Grupy $count';
+  @override
+  String get diagramBuilderGroup => 'Grupa';
+  @override
+  String get diagramBuilderGroupNone => 'Bez grupy';
+  @override
+  String get diagramBuilderGroupNew => 'Nowa grupa';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Kroki w grupie: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Brak grup. Grupa to ramka z tytułem wokół kilku kroków.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Jak schemat';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Usunąć tę grupę?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Jej zawartość zostanie. Znikną też strzałki połączone z grupą: $arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Usunąć niektóre strzałki?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Strzałka nie może dotykać pustej grupy ani łączyć grupy z tym, co jest '
+      'w środku. Strzałki do usunięcia: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Zachowane bez zmian';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Po: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Na początku';
+  @override
+  String get diagramBuilderBlock => 'Blok';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternatywy';
+  @override
+  String get diagramBuilderBlockOpt => 'Opcjonalnie';
+  @override
+  String get diagramBuilderBlockLoop => 'Pętla';
+  @override
+  String get diagramBuilderBlockPar => 'Równolegle';
+  @override
+  String get diagramBuilderBlockCritical => 'Krytyczny';
+  @override
+  String get diagramBuilderBlockBreak => 'Przerwanie';
+  @override
+  String get diagramBuilderBlockRect => 'Kolorowe tło';
+  @override
+  String get diagramBuilderBlockSection => 'Sekcja';
+  @override
+  String get diagramBuilderBlockAddSection => 'Dodaj sekcję';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Koniec bloku: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Umieść w bloku';
+  @override
+  String get diagramBuilderActivationStart => 'Staje się aktywny';
+  @override
+  String get diagramBuilderActivationEnd => 'Przestaje być aktywny';
+  @override
+  String get diagramBuilderActivity => 'Aktywność';
+  @override
+  String get diagramBuilderActivityNone => 'Bez zmian';
+  @override
+  String get diagramBuilderActivityReceiver => 'Odbiorca staje się aktywny';
+  @override
+  String get diagramBuilderActivitySender => 'Nadawca przestaje być aktywny';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Tutaj nie był aktywny, więc inne aplikacje Mermaid odrzucają ten '
+      'diagram.';
+  @override
+  String get diagramBuilderNumbering => 'Numery wiadomości';
+  @override
+  String get diagramBuilderNumberingOn => 'Widoczne odtąd';
+  @override
+  String get diagramBuilderNumberingOff => 'Ukryte odtąd';
+  @override
+  String get diagramBuilderNumberingStart => 'Pierwszy numer';
+  @override
+  String get diagramBuilderNumberingStep => 'Przyrost';
+  @override
+  String get diagramBuilderBox => 'Ramka';
+  @override
+  String get diagramBuilderBoxNone => 'Bez ramki';
+  @override
+  String get diagramBuilderBoxNew => 'Nowa ramka';
+  @override
   String get diagramBuilderParticipants => 'Kto bierze udział';
   @override
   String get diagramBuilderParticipant => 'Uczestnik';
@@ -7126,43 +7260,32 @@ final class PolishStrings extends Strings {
   String get diagramIssueFrontMatter => 'Zawiera blok front matter (---).';
   @override
   String get diagramIssueStyling =>
-      'Zawiera stylowanie (style, classDef, class, linkStyle lub :::).';
+      'Zawiera wiersz stylu, którego edytor wizualny nie może powiązać z tym, '
+      'co on styluje (class lub linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Sprawia, że pole można kliknąć (click lub link).';
-  @override
-  String get diagramIssueSubgraph => 'Zawiera subgraph lub wiersz kierunku.';
+  String get diagramIssueSubgraph =>
+      'Zawiera subgraph, którego edytor wizualny nie może zachować: o nazwie '
+      'już użytej, pusty ze strzałką do niego albo kierunek poza jakimkolwiek '
+      'subgraph.';
   @override
   String get diagramIssueBlock =>
-      'Zawiera blok, taki jak alt, loop, opt lub par.';
+      'Zawiera else, and, option lub end, które nie pasuje do swojego bloku.';
   @override
   String get diagramIssueGroup =>
-      'Grupuje uczestników lub wiadomości za pomocą rect lub box.';
+      'Zawiera box, który jest pusty lub obejmuje coś więcej niż uczestników '
+      'obok siebie.';
   @override
-  String get diagramIssueActivation =>
-      'Zawiera aktywację (activate, deactivate, destroy, + lub -).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Numeruje swoje wiadomości (autonumber).';
+  String get diagramIssueLifeline =>
+      'Uczestnik jest tworzony lub usuwany w trakcie (create lub destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Zawiera tytuł, linki lub tekst dostępności, których edytor wizualny nie '
-      'zachowuje.';
-  @override
-  String get diagramIssueShape =>
-      'Krok ma kształt, którego edytor wizualny nie oferuje.';
+      'Zawiera tekst dostępności, którego edytor wizualny nie zachowuje.';
   @override
   String get diagramIssueEdge =>
       'Strzałka jest zapisana w stylu, którego edytor wizualny nie oferuje.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Kilka kroków dzieli jedną strzałkę (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Kilka instrukcji dzieli jeden wiersz (oddzielonych znakiem ;).';
-  @override
   String get diagramIssueRepeatedDefinition =>
-      'Coś jest zdefiniowane dwa razy.';
+      'Coś jest zdefiniowane dwa razy, na dwa różne sposoby.';
   @override
   String get diagramIssueMessageArrow =>
       'Wiadomość używa strzałki, której edytor wizualny nie oferuje.';
@@ -7172,8 +7295,7 @@ final class PolishStrings extends Strings {
       'wizualny nie oferuje.';
   @override
   String get diagramIssueIdentifier =>
-      'Identyfikatora nie można zachować w obecnej postaci (jest słowem '
-      'kluczowym lub zawiera myślnik).';
+      'Identyfikatora nie można zachować w obecnej postaci.';
   @override
   String get diagramIssueValue => 'Wycinek ma wartość nie większą niż zero.';
   @override

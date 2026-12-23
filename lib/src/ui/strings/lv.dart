@@ -6862,6 +6862,140 @@ final class LatvianStrings extends Strings {
   @override
   String get diagramBuilderAddParticipantAfter => 'Pievienot dalībnieku pēc šī';
   @override
+  String get diagramBuilderShapeDoubleCircle => 'Dubults aplis';
+  @override
+  String get diagramBuilderShapeSubroutine => 'Apakšprocess';
+  @override
+  String get diagramBuilderShapeDatabase => 'Datubāze';
+  @override
+  String get diagramBuilderShapeHexagon => 'Sešstūris';
+  @override
+  String get diagramBuilderShapeFlag => 'Karogs';
+  @override
+  String get diagramBuilderShapeParallelogram =>
+      'Pa labi sasvērts paralelograms';
+  @override
+  String get diagramBuilderShapeParallelogramAlt =>
+      'Pa kreisi sasvērts paralelograms';
+  @override
+  String get diagramBuilderShapeTrapezoid => 'Trapece';
+  @override
+  String get diagramBuilderShapeTrapezoidAlt => 'Apgriezta trapece';
+  @override
+  String get diagramBuilderColour => 'Krāsa';
+  @override
+  String get diagramBuilderColourNone => 'Nav';
+  @override
+  String get diagramBuilderColourGrey => 'Pelēka';
+  @override
+  String get diagramBuilderColourRed => 'Sarkana';
+  @override
+  String get diagramBuilderColourOrange => 'Oranža';
+  @override
+  String get diagramBuilderColourYellow => 'Dzeltena';
+  @override
+  String get diagramBuilderColourGreen => 'Zaļa';
+  @override
+  String get diagramBuilderColourTeal => 'Zilganzaļa';
+  @override
+  String get diagramBuilderColourBlue => 'Zila';
+  @override
+  String get diagramBuilderColourPurple => 'Violeta';
+  @override
+  String get diagramBuilderColourOther => 'Cita…';
+  @override
+  String get diagramBuilderColourCustom => 'Pielāgota';
+  @override
+  String diagramBuilderColourClass(String name) => 'Klase: $name';
+  @override
+  String diagramBuilderGroupsTab(int count) => 'Grupas $count';
+  @override
+  String get diagramBuilderGroup => 'Grupa';
+  @override
+  String get diagramBuilderGroupNone => 'Bez grupas';
+  @override
+  String get diagramBuilderGroupNew => 'Jauna grupa';
+  @override
+  String diagramBuilderGroupSteps(int count) => 'Soļi tajā: $count';
+  @override
+  String get diagramBuilderNoGroups =>
+      'Grupu vēl nav. Grupa ir ietvars ar virsrakstu ap dažiem soļiem.';
+  @override
+  String get diagramBuilderDirectionAsChart => 'Kā diagrammai';
+  @override
+  String get diagramBuilderRemoveGroupTitle => 'Noņemt šo grupu?';
+  @override
+  String diagramBuilderRemoveGroupBody(int arrows) =>
+      'Tās saturs paliek. Tiks dzēstas arī bultas, kas skar grupu: $arrows.';
+  @override
+  String get diagramBuilderEmptyGroupTitle => 'Vai dzēst dažas bultas?';
+  @override
+  String diagramBuilderEmptyGroupBody(int arrows) =>
+      'Bulta nevar skart tukšu grupu vai savienot grupu ar to, kas ir tajā. '
+      'Dzēšamās bultas: $arrows.';
+  @override
+  String get diagramBuilderKept => 'Saglabāts, kā uzrakstīts';
+  @override
+  String diagramBuilderKeptAfter(String name) => 'Pēc: $name';
+  @override
+  String get diagramBuilderKeptAtStart => 'Sākumā';
+  @override
+  String get diagramBuilderBlock => 'Bloks';
+  @override
+  String get diagramBuilderBlockAlt => 'Alternatīvas';
+  @override
+  String get diagramBuilderBlockOpt => 'Nav obligāts';
+  @override
+  String get diagramBuilderBlockLoop => 'Cikls';
+  @override
+  String get diagramBuilderBlockPar => 'Paralēli';
+  @override
+  String get diagramBuilderBlockCritical => 'Kritisks';
+  @override
+  String get diagramBuilderBlockBreak => 'Pārtraukums';
+  @override
+  String get diagramBuilderBlockRect => 'Krāsains fons';
+  @override
+  String get diagramBuilderBlockSection => 'Sadaļa';
+  @override
+  String get diagramBuilderBlockAddSection => 'Pievienot sadaļu';
+  @override
+  String diagramBuilderBlockEnd(String block) => 'Bloka beigas: $block';
+  @override
+  String get diagramBuilderBlockWrap => 'Ievietot blokā';
+  @override
+  String get diagramBuilderActivationStart => 'Kļūst aktīvs';
+  @override
+  String get diagramBuilderActivationEnd => 'Vairs nav aktīvs';
+  @override
+  String get diagramBuilderActivity => 'Aktivitāte';
+  @override
+  String get diagramBuilderActivityNone => 'Bez izmaiņām';
+  @override
+  String get diagramBuilderActivityReceiver => 'Saņēmējs kļūst aktīvs';
+  @override
+  String get diagramBuilderActivitySender => 'Sūtītājs vairs nav aktīvs';
+  @override
+  String get diagramBuilderActivityStray =>
+      'Šeit tas nebija aktīvs, tāpēc citas Mermaid lietotnes šo diagrammu '
+      'nepieņem.';
+  @override
+  String get diagramBuilderNumbering => 'Ziņojumu numuri';
+  @override
+  String get diagramBuilderNumberingOn => 'Redzami no šejienes';
+  @override
+  String get diagramBuilderNumberingOff => 'Paslēpti no šejienes';
+  @override
+  String get diagramBuilderNumberingStart => 'Pirmais numurs';
+  @override
+  String get diagramBuilderNumberingStep => 'Palielināt par';
+  @override
+  String get diagramBuilderBox => 'Ietvars';
+  @override
+  String get diagramBuilderBoxNone => 'Bez ietvara';
+  @override
+  String get diagramBuilderBoxNew => 'Jauns ietvars';
+  @override
   String get diagramBuilderParticipants => 'Kas piedalās';
   @override
   String get diagramBuilderParticipant => 'Dalībnieks';
@@ -6962,42 +7096,32 @@ final class LatvianStrings extends Strings {
   String get diagramIssueFrontMatter => 'Tajā ir front matter bloks (---).';
   @override
   String get diagramIssueStyling =>
-      'Tajā ir stils (style, classDef, class, linkStyle vai :::).';
+      'Tajā ir stila rinda, ko vizuālais redaktors nevar sasaistīt ar to, uz '
+      'ko tā attiecas (class vai linkStyle).';
   @override
-  String get diagramIssueInteraction =>
-      'Tā padara lodziņu noklikšķināmu (click vai link).';
-  @override
-  String get diagramIssueSubgraph => 'Tajā ir subgraph vai virziena rinda.';
+  String get diagramIssueSubgraph =>
+      'Tajā ir subgraph, ko vizuālais redaktors nevar saglabāt: ar jau '
+      'izmantotu nosaukumu, tukšs, uz kuru ved bulta, vai virziens ārpus '
+      'jebkura subgraph.';
   @override
   String get diagramIssueBlock =>
-      'Tajā ir bloks, piemēram, alt, loop, opt vai par.';
+      'Tajā ir else, and, option vai end, kas neatbilst savam blokam.';
   @override
   String get diagramIssueGroup =>
-      'Tā grupē dalībniekus vai ziņojumus ar rect vai box.';
+      'Tajā ir box, kas ir tukšs vai satur ne tikai blakus esošus dalībniekus.';
   @override
-  String get diagramIssueActivation =>
-      'Tajā ir aktivizēšana (activate, deactivate, destroy, + vai -).';
-  @override
-  String get diagramIssueAutonumber =>
-      'Tā numurē savus ziņojumus (autonumber).';
+  String get diagramIssueLifeline =>
+      'Dalībnieks tiek izveidots vai iznīcināts norises gaitā (create vai '
+      'destroy).';
   @override
   String get diagramIssueMetadata =>
-      'Tajā ir virsraksts, saites vai pieejamības teksts, ko vizuālais '
-      'redaktors neglabā.';
-  @override
-  String get diagramIssueShape =>
-      'Solim ir forma, ko vizuālais redaktors nepiedāvā.';
+      'Tajā ir pieejamības teksts, ko vizuālais redaktors neglabā.';
   @override
   String get diagramIssueEdge =>
       'Bulta ir uzrakstīta stilā, ko vizuālais redaktors nepiedāvā.';
   @override
-  String get diagramIssueMultiTarget =>
-      'Vairāki soļi koplieto vienu bultu (A & B --> C).';
-  @override
-  String get diagramIssueStatements =>
-      'Vairākas komandas atrodas vienā rindā (atdalītas ar ;).';
-  @override
-  String get diagramIssueRepeatedDefinition => 'Kaut kas ir definēts divreiz.';
+  String get diagramIssueRepeatedDefinition =>
+      'Kaut kas ir definēts divreiz, divos dažādos veidos.';
   @override
   String get diagramIssueMessageArrow =>
       'Ziņojumā izmantota bulta, ko vizuālais redaktors nepiedāvā.';
@@ -7007,8 +7131,7 @@ final class LatvianStrings extends Strings {
       'nepiedāvā.';
   @override
   String get diagramIssueIdentifier =>
-      'Identifikatoru nevar saglabāt tādu, kāds tas ir (tas ir atslēgvārds vai '
-      'satur defisi).';
+      'Identifikatoru nevar saglabāt tādu, kāds tas ir.';
   @override
   String get diagramIssueValue => 'Sektora vērtība nav lielāka par nulli.';
   @override

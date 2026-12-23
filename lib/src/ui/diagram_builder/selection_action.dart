@@ -37,14 +37,24 @@ final class SelectionAction {
   /// What the menu offers, or empty for a button.
   final List<SelectionChoice> choices;
 
-  /// The label of the choice in force, or null when the menu is off.
+  /// The label of the choice in force, empty for a menu that has none, or
+  /// null when it is off.
   final String? value;
+
+  /// What it says with the choice in force.
+  String get fullLabel =>
+      value == null || value!.isEmpty ? label : '$label: $value';
 }
 
 /// One choice of a [SelectionAction]'s menu.
 final class SelectionChoice {
   /// The choice that says [label] and calls [onChosen].
-  const new({required this.label, required this.onChosen, this.icon});
+  const new({
+    required this.label,
+    required this.onChosen,
+    this.icon,
+    this.isCurrent,
+  });
 
   /// What it says.
   final String label;
@@ -54,4 +64,7 @@ final class SelectionChoice {
 
   /// Its picture, or null.
   final Widget? icon;
+
+  /// Whether it is the one in force; null where its label says so.
+  final bool? isCurrent;
 }

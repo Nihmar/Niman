@@ -1,9 +1,12 @@
-/// The sequence-diagram model (#530): participants, the messages between
-/// them, notes and the frames a block draws.
+/// The sequence-diagram model (#530): participants and the boxes round
+/// them, the messages between them and their numbers, notes, activations,
+/// and the frames and shades drawn round a run of them.
 ///
 /// Like the flowchart model it carries no geometry; the layout places it and
 /// the two drawings (canvas and SVG) share it.
 library;
+
+import 'package:flutter/painting.dart';
 
 /// What a message's head is capped with.
 enum SequenceArrow {
@@ -23,13 +26,39 @@ enum SequenceArrow {
 /// One participant in the exchange.
 final class SequenceParticipant {
   /// Creates a participant.
-  const new({required this.id, required this.label});
+  const new({
+    required this.id,
+    required this.label,
+    this.isActor = false,
+    this.box,
+  });
 
   /// The name messages refer to it by.
   final String id;
 
   /// The text in its box, its alias when one was declared.
   final String label;
+
+  /// Whether it is drawn as a person rather than a box (`actor`).
+  final bool isActor;
+
+  /// Which of [SequenceDiagram.boxes] it was declared in, or null.
+  final int? box;
+}
+
+/// A `box … end` round some of the participants.
+final class SequenceBox {
+  /// Creates a box.
+  const new({required this.title, this.colorText, this.color});
+
+  /// What is written over it, or empty.
+  final String title;
+
+  /// Its colour as it was written, or null when none was.
+  final String? colorText;
+
+  /// Its colour, or null for the theme's.
+  final Color? color;
 }
 
 /// One thing that happens down the diagram.
@@ -48,6 +77,8 @@ final class SequenceMessage extends SequenceItem {
     this.dashed = false,
     this.twoWay = false,
     this.arrow = SequenceArrow.filled,
+    this.activates = false,
+    this.deactivates = false,
   });
 
   /// The sender's id.
@@ -67,6 +98,55 @@ final class SequenceMessage extends SequenceItem {
 
   /// Whether its tail carries the same head (`<<->>`, `<<-->>`).
   final bool twoWay;
+
+  /// Whether the receiver starts being active with it (`->>+`).
+  final bool activates;
+
+  /// Whether the sender stops being active with it (`->>-`).
+  final bool deactivates;
+}
+
+/// An `activate` or a `deactivate`: from here on a participant is at work,
+/// or no longer is.
+final class SequenceActivation extends SequenceItem {
+  /// Creates an activation of [participant].
+  const new({required this.participant, required this.active});
+
+  /// The participant's id.
+  final String participant;
+
+  /// Whether it starts rather than stops.
+  final bool active;
+}
+
+/// An `autonumber`: from here on the messages carry their numbers.
+final class SequenceNumbering extends SequenceItem {
+  /// Creates one.
+  const new({this.start, this.step, this.visible = true});
+
+  /// The next message's number, or null to go on counting.
+  final int? start;
+
+  /// How much each message adds, or null to keep it as it is.
+  final int? step;
+
+  /// Whether the numbers show; `autonumber off` hides them.
+  final bool visible;
+}
+
+/// A `rect … end`: a coloured shade behind a run of items.
+final class SequenceShade extends SequenceItem {
+  /// Creates a shade.
+  const new({required this.colorText, required this.items, this.color});
+
+  /// Its colour as it was written, or empty.
+  final String colorText;
+
+  /// Its colour, or null for the theme's.
+  final Color? color;
+
+  /// What it lies behind.
+  final List<SequenceItem> items;
 }
 
 /// Where a note sits.
@@ -159,11 +239,29 @@ final class SequenceBlock extends SequenceItem {
 /// A parsed sequence diagram.
 final class SequenceDiagram {
   /// Creates a sequence diagram.
-  const new({required this.participants, required this.items});
+  const new({
+    required this.participants,
+    required this.items,
+    this.boxes = const [],
+    this.skipped = const [],
+    this.unmet = const [],
+  });
 
   /// Every participant, in the order they first appear.
   final List<SequenceParticipant> participants;
 
   /// The top-level items, in order.
   final List<SequenceItem> items;
+
+  /// The boxes round some of the participants, in the order written.
+  final List<SequenceBox> boxes;
+
+  /// The statements the parser stepped over, as they were written: a title,
+  /// a link, the `create` and `destroy` it draws as if they always were.
+  final List<String> skipped;
+
+  /// Those of [skipped] that name a participant not read yet, each after how
+  /// many were: with a `link` another Mermaid adds them there, before the
+  /// ones that follow.
+  final List<String> unmet;
 }

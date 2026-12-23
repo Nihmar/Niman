@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
+import 'package:niman/src/ui/diagram_builder/paired_fields.dart';
 import 'package:niman/src/ui/diagram_builder/participant_picker.dart';
 import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
+import 'package:niman/src/ui/diagram_builder/row_moves.dart';
+import 'package:niman/src/ui/diagram_builder/selection_action.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -28,6 +31,8 @@ final class SequenceNoteRow extends StatelessWidget {
     required this.onChanged,
     required this.onText,
     required this.onDelete,
+    required this.moves,
+    this.more = const [],
     this.selected = false,
     this.autofocus = false,
     super.key,
@@ -42,6 +47,9 @@ final class SequenceNoteRow extends StatelessWidget {
   /// The participants to choose from.
   final List<SequenceParticipantDraft> participants;
 
+  /// What else its menu offers.
+  final List<SelectionAction> more;
+
   /// Whether it is the selected one.
   final bool selected;
 
@@ -53,6 +61,9 @@ final class SequenceNoteRow extends StatelessWidget {
 
   /// Called with the note after each edit of its text.
   final ValueChanged<NoteDraft> onText;
+
+  /// What moves it from its menu.
+  final RowMoves Function() moves;
 
   /// Called to delete it.
   final VoidCallback onDelete;
@@ -70,6 +81,19 @@ final class SequenceNoteRow extends StatelessWidget {
       ),
     );
   }
+
+  Widget _first() => ParticipantPicker(
+    fieldKey: ValueKey('note-first-$index-${note.participants.first}'),
+    label: AppStrings.diagramBuilderParticipant,
+    participants: participants,
+    value: note.participants.first,
+    onChanged: (id) {
+      if (id == null) return;
+      onChanged(
+        note.copyWith(participants: [id, ...note.participants.skip(1)]),
+      );
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -105,36 +129,18 @@ final class SequenceNoteRow extends StatelessWidget {
               ),
               RowMenu(
                 actions: const [RowAction.delete],
+                more: more,
+                moves: moves,
                 onAction: (_) => onDelete(),
               ),
             ],
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(40, 6, 8, 0),
-            child: Row(
-              children: [
-                Expanded(
-                  child: ParticipantPicker(
-                    fieldKey: ValueKey(
-                      'note-first-$index-${note.participants.first}',
-                    ),
-                    label: AppStrings.diagramBuilderParticipant,
-                    participants: participants,
-                    value: note.participants.first,
-                    onChanged: (id) {
-                      if (id == null) return;
-                      onChanged(
-                        note.copyWith(
-                          participants: [id, ...note.participants.skip(1)],
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                if (over) ...[
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: ParticipantPicker(
+            child: over
+                ? PairedFields(
+                    first: _first(),
+                    second: ParticipantPicker(
                       fieldKey: ValueKey('note-second-$index-$second'),
                       label: AppStrings.diagramBuilderNoteAcross,
                       participants: participants,
@@ -142,10 +148,8 @@ final class SequenceNoteRow extends StatelessWidget {
                       none: AppStrings.diagramBuilderNoteAcrossNone,
                       onChanged: _across,
                     ),
-                  ),
-                ],
-              ],
-            ),
+                  )
+                : _first(),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(40, 6, 8, 4),

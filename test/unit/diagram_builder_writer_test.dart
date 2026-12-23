@@ -6,10 +6,15 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/diagrams/builder/arrow_draft.dart';
 import 'package:niman/src/diagrams/builder/diagram_signature.dart';
+import 'package:niman/src/diagrams/builder/draft_issue.dart';
+import 'package:niman/src/diagrams/builder/draft_read.dart';
+import 'package:niman/src/diagrams/builder/draft_reader.dart';
 import 'package:niman/src/diagrams/builder/draft_text.dart';
 import 'package:niman/src/diagrams/builder/draft_writer.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_boxes.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
@@ -227,6 +232,128 @@ sequenceDiagram
         diagramSignature(parseMermaid(writeDraft(pie))),
         expectedSignature(pie),
       );
+    });
+  });
+
+  // Read by Mermaid's own parser (11.x) when they were written: each is a
+  // form it takes, where the plain one it refuses or reads as another.
+  group('for another Mermaid', () {
+    String again(String body) => writeDraft((readDraft(body) as DraftOk).draft);
+
+    test('a group runs down as TB, which is no word of the header alone', () {
+      final written = again(
+        'graph TB\nsubgraph S\ndirection TB\nA\nend\nA --> B',
+      );
+      expect(written, startsWith('flowchart TD\n'));
+      expect(written, contains('    direction TB\n'));
+      expect(written, isNot(contains('direction TD')));
+    });
+
+    test('a click comes after its step, wherever that is moved', () {
+      const body =
+          'flowchart TD\nA --> B\nsubgraph S\nA\nend\nclick B "x.md"\n'
+          'click A "y.md"';
+      final read = readDraft(body) as DraftOk;
+      final chart = read.draft as FlowchartDraft;
+      for (final draft in [
+        chart,
+        chart.moveStep(1, 0),
+        chart.withStepIn('B', 'S').withStepIn('A', null),
+      ]) {
+        final written = writeDraft(draft);
+        for (final id in ['A', 'B']) {
+          expect(
+            written.indexOf('click $id '),
+            greaterThan(written.indexOf('$id["$id"]')),
+            reason: written,
+          );
+        }
+        expect(readDraft(written), isA<DraftOk>());
+      }
+      // Before its step it does nothing there: it is not made to.
+      final early = readDraft('flowchart TD\nA\nclick B "x.md"\nB');
+      expect(early, isA<DraftUnsupported>().having((e) => e.line, 'line', 3));
+    });
+
+    test('words that say a direction are not one', () {
+      final written = writeDraft(
+        const FlowchartDraft().addStep(label: 'change direction  LR now'),
+      );
+      expect(written, contains('direction#32; LR now'));
+      expect(again(written), written);
+    });
+
+    test('every linkStyle stays a statement of its own', () {
+      final written = again(
+        'flowchart TD\nA --> B\nlinkStyle 0 interpolate basis\n'
+        'linkStyle 0 stroke:red',
+      );
+      expect(
+        written,
+        endsWith('  linkStyle 0 interpolate basis\n  linkStyle 0 stroke:red'),
+      );
+    });
+
+    test('a # in a sequence is no comment', () {
+      final written = again(
+        'sequenceDiagram\nA->>B: issue #35;42\nloop try #35;3\nend',
+      );
+      expect(written, contains('A->>B: issue #35;42\n'));
+      expect(written, contains('loop try #35;3\n'));
+    });
+
+    test('a box holds its participants and comments, and the links and '
+        'texts come after', () {
+      final written = again(
+        'sequenceDiagram\nbox Aqua Us\n%% in\nparticipant A\n'
+        'link A: x @ y\nparticipant B\ntitle Hi\nend\n%% out\nA->>B: x',
+      );
+      expect(
+        written,
+        'sequenceDiagram\n  box Aqua Us\n    %% in\n    participant A\n'
+        '    participant B\n  end\n  link A: x @ y\n  title Hi\n  %% out\n'
+        '  A->>B: x',
+      );
+      final linked = readDraft(
+        'sequenceDiagram\nparticipant A\nlink B: x @ y\nparticipant B',
+      );
+      expect(linked, isA<DraftUnsupported>().having((e) => e.line, 'line', 3));
+    });
+
+    test("a box's title is never read as its colour, nor the other way", () {
+      final (boxed, id) = const SequenceDraft().addParticipant().boxParticipant(
+        'A',
+      );
+      String box(String title, [String? colour]) =>
+          writeDraft(boxed.renameBox(id, title).colourBox(id, colour))
+              .split('\n')[1]
+              .trim();
+      expect(box('Us'), 'box Us');
+      expect(box('Blue/Green'), 'box transparent Blue/Green');
+      expect(box('Menu'), 'box transparent Menu');
+      expect(box('None'), 'box None');
+      expect(box('Us (EU)', 'rgb(1, 2, 3)'), 'box rgb(1, 2, 3) Us (EU#41;');
+      for (final title in ['Blue/Green', 'Menu', 'Us (EU)']) {
+        final written = writeDraft(
+          boxed.renameBox(id, title).colourBox(id, 'rgb(1, 2, 3)'),
+        );
+        final read = (readDraft(written) as DraftOk).draft as SequenceDraft;
+        expect(read.boxes.single.title, title);
+      }
+    });
+
+    test('the later of two directives or titles stays the later', () {
+      const chart =
+          'flowchart TD\nA --> B\n%%{init: {"theme":"dark"}}%%\nC[c]\n'
+          '%%{init: {"theme":"forest"}}%%';
+      const sequence =
+          'sequenceDiagram\nA->>B: x\ntitle One\nparticipant A\ntitle Two';
+      for (final body in [chart, sequence]) {
+        expect(
+          (readDraft(body) as DraftUnsupported).issue,
+          DraftIssue.notEquivalent,
+        );
+      }
     });
   });
 
