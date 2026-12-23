@@ -138,8 +138,6 @@ abstract base class Strings {
   String get settingsScopeLibrary;
 
   // Under a settings section: where its rows are kept.
-  String get settingsScopeDevice;
-  String get settingsScopeLibrary;
 
   // Settings home rows.
   String get settingsAreaFolders;
