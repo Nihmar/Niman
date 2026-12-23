@@ -90,6 +90,33 @@ void main() {
     });
   });
 
+  group('into a folder that is there', () {
+    final folder = p.join(Directory.systemTemp.path, 'out', 'Books');
+
+    test('a name taken in it, or in a subfolder, gets the next one', () {
+      final tree = _tree(['a.md', 'sub/c.md'], folders: ['sub']);
+      final sub = p.join(folder, 'sub');
+      expect(ConvertPlanner.directoriesOf(tree, folder: folder), {folder, sub});
+      final plan = ConvertPlanner.plan(
+        tree: tree,
+        root: _root,
+        format: ExportFormat.epub,
+        folder: folder,
+        taken: {
+          folder: {'a.epub', 'sub'},
+          sub: {'c.epub', 'c 2.epub'},
+        },
+      );
+      expect(
+        [for (final entry in plan.entries) entry.target],
+        [
+          _at(folder, ['a 2.epub']),
+          _at(folder, ['sub', 'c 3.epub']),
+        ],
+      );
+    });
+  });
+
   group('beside the originals', () {
     test('a taken name gets the next free one, whatever its case', () {
       final plan = ConvertPlanner.plan(

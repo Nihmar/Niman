@@ -8,7 +8,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:niman/src/convert/convert_delivery.dart';
 import 'package:niman/src/convert/convert_env.dart';
 import 'package:niman/src/convert/convert_reasons.dart';
 import 'package:niman/src/convert/convert_report.dart';
@@ -22,18 +21,14 @@ import 'package:path/path.dart' as p;
 
 /// The conversion of a [PageFileSpec].
 final class PageFileStep implements ConvertStep {
-  /// Converts [spec] in [env]; [shared] is the folder the run's several files
-  /// go in.
-  new(this.spec, this.env, {this.shared});
+  /// Converts [spec] in [env].
+  new(this.spec, this.env);
 
   /// What is converted.
   final PageFileSpec spec;
 
   /// The run's library.
   final ConvertEnv env;
-
-  /// The folder of the run's several files, made when the first is written.
-  final ConvertSharedFolder? shared;
 
   HtmlConversion? _conversion;
   bool _stopped = false;
@@ -129,8 +124,7 @@ final class PageFileStep implements ConvertStep {
       built.payload,
       where: spec.where,
       folder: spec.folder,
-      inFolder: spec.inFolder,
-      shared: shared,
+      oneOfSeveral: spec.oneOfSeveral,
     );
     if (landing == null) return const ConvertStepResult();
     return ConvertStepResult(
@@ -154,6 +148,5 @@ final class PageFileStep implements ConvertStep {
   }
 
   @override
-  ConvertStep? retry(ConvertStepResult result) =>
-      PageFileStep(spec, env, shared: shared);
+  ConvertStep? retry(ConvertStepResult result) => PageFileStep(spec, env);
 }

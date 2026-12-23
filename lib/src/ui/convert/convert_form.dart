@@ -184,7 +184,7 @@ final class ConvertForm extends StatelessWidget {
       choices.hasBooks ||
               (choices.hasPages && choices.pageFormat == ConvertPageFormat.note)
           ? AppStrings.convertWhereOutsideMixed
-          : choices.separate
+          : choices.sources.isOneFolder && choices.separate
           ? AppStrings.convertWhereOutsideFiles
           : AppStrings.exportDestinationOutsideDetail,
     ConvertWhere.library => AppStrings.convertWhereLibraryAt(

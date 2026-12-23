@@ -1,50 +1,17 @@
 /// Where a converted file is written (#1548): the system's save dialog, a
-/// folder of the library, a folder made for the run; and the zip or book the
-/// tree export writes.
+/// folder of the library, the folder picked for a run's several files; and the
+/// zip or book the tree export writes.
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/convert/convert_env.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/export/export_note.dart';
-import 'package:niman/src/library/markdown_import.dart' show freeFolderName;
 import 'package:niman/src/ui/export_zip_name.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
-
-/// A folder made once for the several files of a run: its name is the first
-/// free one in [parent], decided when the first file is written, and every
-/// later file goes into the same.
-final class ConvertSharedFolder {
-  /// A folder called [name] in [parent], absolute.
-  new({required this.parent, required this.name});
-
-  /// Where it is made.
-  final String parent;
-
-  /// The name it is wanted under.
-  final String name;
-
-  Future<String>? _path;
-
-  /// The folder, made on first use.
-  Future<String> get path => _path ??= _make().onError<Object>((error, trace) {
-    // A folder that could not be made is asked for again, not failed for
-    // ever.
-    _path = null;
-    Error.throwWithStackTrace(error, trace);
-  });
-
-  Future<String> _make() async {
-    final free = await Isolate.run(() => freeFolderName(parent, name));
-    final folder = p.join(parent, free);
-    await Directory(folder).create(recursive: true);
-    return folder;
-  }
-}
 
 /// Writes the files of a run.
 final class ConvertDelivery {

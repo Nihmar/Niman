@@ -68,6 +68,7 @@ final class LooseNotesSpec extends ConvertSpec with ConvertTreeScope {
     required this.dir,
     required this.paths,
     required this.name,
+    required this.ownFolder,
     required this.notes,
     required this.where,
     required this.folder,
@@ -84,9 +85,14 @@ final class LooseNotesSpec extends ConvertSpec with ConvertTreeScope {
   @override
   final int notes;
 
-  /// Where the files go; [ConvertWhere.library] puts them in a new folder
-  /// named [name] inside [folder], [ConvertWhere.outside] in one at a place
-  /// picked, and [ConvertWhere.beside] each next to its note.
+  /// Whether the files get a new folder named [name] where they go: those of
+  /// a folder or of the library do, and those of a selection, which has no
+  /// name of its own, go straight into the place picked.
+  final bool ownFolder;
+
+  /// Where the files go: [ConvertWhere.library] in [folder],
+  /// [ConvertWhere.outside] at a place picked, and [ConvertWhere.beside] each
+  /// next to its note.
   final ConvertWhere where;
 
   /// The library folder for [ConvertWhere.library].
@@ -180,9 +186,8 @@ final class PageFileSpec extends ConvertSpec {
     required this.format,
     required this.where,
     required this.folder,
-    required this.inFolder,
+    required this.oneOfSeveral,
     required this.asBook,
-    required this.folderName,
   });
 
   /// The page.
@@ -191,9 +196,6 @@ final class PageFileSpec extends ConvertSpec {
   /// Whether the page is read as a book, which an EPUB or a PDF makes one
   /// note of.
   final bool asBook;
-
-  /// What the folder of several files is called.
-  final String folderName;
 
   /// EPUB or PDF.
   final ConvertNoteFormat format;
@@ -205,9 +207,9 @@ final class PageFileSpec extends ConvertSpec {
   /// [ConvertWhere.beside].
   final String folder;
 
-  /// Whether the file is one of several, which are set in a folder of their
-  /// own rather than each asked for.
-  final bool inFolder;
+  /// Whether the file is one of several: outside the app they go in the one
+  /// folder picked for the run rather than each being asked for.
+  final bool oneOfSeveral;
 
   @override
   int get files => 1;
@@ -217,8 +219,8 @@ final class PageFileSpec extends ConvertSpec {
 abstract final class ConvertSpecs {
   /// The jobs of [choices] for the library at [root].
   ///
-  /// [libraryName] and [selectionName] name what a folder, a zip or a book
-  /// is called when it is the library, or a selection of several things.
+  /// [libraryName] and [selectionName] name what the notes' folder, zip or
+  /// book is called when it is the library, or a selection of several things.
   static List<ConvertSpec> of(
     ConvertChoices choices, {
     required String root,
@@ -262,9 +264,8 @@ abstract final class ConvertSpecs {
               folder: choices.where == ConvertWhere.beside
                   ? _parent(choices, page, root)
                   : choices.folder,
-              inFolder: several && choices.where != ConvertWhere.beside,
+              oneOfSeveral: several,
               asBook: !several && choices.pageIsBook,
-              folderName: selectionName,
             ),
           );
       }
@@ -291,7 +292,7 @@ abstract final class ConvertSpecs {
       );
     }
     // A folder alone is walked whole; anything else is a selection.
-    final whole = sources.notes.isEmpty && sources.folders.length == 1;
+    final whole = sources.isOneFolder;
     final dir = whole ? sources.folders.single.path : '';
     final paths = whole ? null : sources.notePaths;
     final name = whole
@@ -304,6 +305,7 @@ abstract final class ConvertSpecs {
         dir: dir,
         paths: paths,
         name: name,
+        ownFolder: whole,
         notes: sources.noteCount,
         where: choices.where,
         folder: choices.folder,

@@ -62,7 +62,6 @@ final class OneNoteStep implements ConvertStep {
         built.payload,
         where: spec.where,
         folder: spec.folder,
-        inFolder: false,
       );
       // A dismissed save dialog is an answer, not a failure.
       if (landing == null) return const ConvertStepResult();

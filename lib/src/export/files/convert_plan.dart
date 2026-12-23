@@ -45,10 +45,11 @@ final class ConvertPlanEntry {
 /// Every note of a conversion and its file, in the order they are converted.
 @immutable
 final class ConvertPlan {
-  /// A plan of [entries], into [folder] when the files go in a new folder.
+  /// A plan of [entries], into [folder] when the files go in one folder.
   const new({required this.entries, this.folder});
 
-  /// The new folder, absolute, under the name it got; null beside the notes.
+  /// The folder the files go in, absolute — a new one under the name it got,
+  /// or the one picked; null beside the notes.
   final String? folder;
 
   /// The notes, in the tree's order.
@@ -58,22 +59,29 @@ final class ConvertPlan {
 /// Makes a plan.
 abstract final class ConvertPlanner {
   /// The directories whose listing [plan] needs to find a free name in: each
-  /// folder that holds a note, when the files go beside the notes.
-  static Set<String> directoriesOf(ExportTreeWalk tree) => {
+  /// folder that holds a note, when the files go beside the notes, or what it
+  /// is in [folder], when they go into one that is there.
+  static Set<String> directoriesOf(ExportTreeWalk tree, {String? folder}) => {
     for (final entry in tree.entries)
       if (!entry.isDir && ExportTreePages.isNote(entry.rel))
-        p.dirname(entry.abs),
+        _directoryOf(entry, folder),
   };
+
+  /// The folder the file of the note [entry] goes in.
+  static String _directoryOf(ExportTreeEntry entry, String? folder) =>
+      folder == null
+      ? p.dirname(entry.abs)
+      : _targetDir(folder, p.posix.dirname(entry.rel));
 
   /// The plan for the notes of [tree], a library at [root], as [format] files.
   ///
-  /// With a [folder] (absolute, the name already free) the notes go inside
-  /// it, each folder of the tree kept; without, each goes beside its note,
-  /// and [taken] lists the names that are on disk in each of those folders
-  /// (lower case, by [directoriesOf]). A file is called as its note, and the
-  /// next free `name 2`, `name 3` when that is taken — by a file on disk, a
-  /// folder of the tree, or another note of the run: two notes never share a
-  /// target, whatever the case.
+  /// With a [folder] (absolute) the notes go inside it, each folder of the
+  /// tree kept; without, each goes beside its note. [taken] lists the names
+  /// that are on disk in each folder a file goes in (lower case, by
+  /// [directoriesOf]); a new folder has none. A file is called as its note,
+  /// and the next free `name 2`, `name 3` when that is taken — by a file on
+  /// disk, a folder of the tree, or another note of the run: two notes never
+  /// share a target, whatever the case.
   static ConvertPlan plan({
     required ExportTreeWalk tree,
     required String root,
@@ -82,9 +90,11 @@ abstract final class ConvertPlanner {
     Map<String, Set<String>> taken = const <String, Set<String>>{},
   }) {
     final extension = format.extension;
-    final used = <String, Set<String>>{};
+    final used = {
+      for (final MapEntry(:key, :value) in taken.entries) key: {...value},
+    };
     if (folder != null) {
-      // A folder of the tree keeps its name in the new folder, and a file
+      // A folder of the tree keeps its name in the folder, and a file
       // must not take it.
       for (final entry in tree.entries) {
         if (!entry.isDir) continue;
@@ -95,10 +105,8 @@ abstract final class ConvertPlanner {
     final entries = <ConvertPlanEntry>[];
     for (final entry in tree.entries) {
       if (entry.isDir || !ExportTreePages.isNote(entry.rel)) continue;
-      final dir = folder == null
-          ? p.dirname(entry.abs)
-          : _targetDir(folder, p.posix.dirname(entry.rel));
-      final names = used[dir] ??= {...?(folder == null ? taken[dir] : null)};
+      final dir = _directoryOf(entry, folder);
+      final names = used[dir] ??= <String>{};
       final stem = p.basenameWithoutExtension(entry.rel);
       var name = '$stem$extension';
       for (var n = 2; !names.add(name.toLowerCase()); n++) {
@@ -115,8 +123,8 @@ abstract final class ConvertPlanner {
     return ConvertPlan(folder: folder, entries: entries);
   }
 
-  /// The folder of the new folder that a tree folder [rel] ('.' for its
-  /// top) is made as.
+  /// The folder inside [folder] that a tree folder [rel] ('.' for its top) is
+  /// kept as.
   static String _targetDir(String folder, String rel) =>
       rel == '.' ? folder : p.joinAll([folder, ...rel.split('/')]);
 }

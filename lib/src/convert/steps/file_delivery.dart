@@ -9,24 +9,25 @@ import 'package:niman/src/export/export_note.dart';
 import 'package:path/path.dart' as p;
 
 /// Writes [payload] where [where] says: the system's save dialog when the
-/// file is alone outside the app, a folder made for the run when it is one of
-/// several, or the library folder [folder]. Null when the dialog was dismissed.
+/// file is alone outside the app, the folder picked for the run when it is
+/// [oneOfSeveral], or the library folder [folder]. Null when the dialog was
+/// dismissed.
 ///
-/// [shared] is the run's folder for several files; [inFolder] says this file
-/// is one of them.
+/// The folder is the user's, with files of their own: a file takes a name
+/// that is free there, and nothing but that file is written or removed.
 Future<ConvertLanding?> deliverFile(
   ConvertEnv env,
   ExportPayload payload, {
   required ConvertWhere where,
   required String folder,
-  required bool inFolder,
-  ConvertSharedFolder? shared,
+  bool oneOfSeveral = false,
 }) {
   final delivery = ConvertDelivery(env);
-  if (inFolder && shared != null) {
-    return shared.path.then((directory) => delivery.into(directory, payload));
+  if (where == ConvertWhere.outside) {
+    return oneOfSeveral
+        ? delivery.into(env.outsideFolder!, payload)
+        : delivery.saveOutside(payload);
   }
-  if (where == ConvertWhere.outside) return delivery.saveOutside(payload);
   final directory = folder.isEmpty
       ? env.root
       : p.joinAll([env.root, ...folder.split('/')]);
