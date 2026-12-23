@@ -981,7 +981,7 @@ void main() {
         find.byType(MarkdownReadView),
       );
       final selected = view.selection!.text;
-      expect(selected, startsWith('Chapter oneIt'));
+      expect(selected, startsWith('Chapter one\nIt'));
 
       await tester.tapAt(
         heading + const Offset(20, 8),

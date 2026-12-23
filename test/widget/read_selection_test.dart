@@ -283,4 +283,62 @@ void main() {
     await tester.pumpAndSettle();
     expect(copied, [selected, selected]);
   }, variant: desktops);
+
+  group('what is copied is laid out as it is read', () {
+    /// All of [text], as Copy puts it on the clipboard.
+    Future<String?> copyAll(WidgetTester tester, String text) async {
+      final copied = _clipboard(tester);
+      final view = await _pump(tester, text: text);
+      final region = tester.state<SelectableRegionState>(
+        find.byType(SelectableRegion),
+      )..selectAll();
+      await tester.pumpAndSettle();
+      region.contextMenuButtonItems
+          .firstWhere((item) => item.type == ContextMenuButtonType.copy)
+          .onPressed!();
+      await tester.pumpAndSettle();
+      expect(view.selection?.text, copied.single);
+      return copied.single;
+    }
+
+    for (final (name, text, copied) in [
+      (
+        'a paragraph under another starts a line',
+        '# Casting Shadows\n\n### By: Wakefan\n\nA young mage.\n',
+        'Casting Shadows\nBy: Wakefan\nA young mage.',
+      ),
+      (
+        'so does an item, whose number stays beside it',
+        '- first\n- second\n\n1. one\n2. two\n',
+        'first\nsecond\n1.\tone\n2.\ttwo',
+      ),
+      ('and a paragraph of a quote', '> one\n>\n> two\n', 'one\ntwo'),
+      (
+        'the cells of a row have a tab between',
+        '| a | b |\n|---|---|\n| c | d |\n',
+        'a\tb\nc\td',
+      ),
+      (
+        'a formula in a paragraph breaks no line',
+        'Before \$x\$ after.\n\nNext.\n',
+        'Before  after.\nNext.',
+      ),
+    ]) {
+      testWidgets(name, (tester) async {
+        expect(await copyAll(tester, text), copied);
+      }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+    }
+
+    testWidgets('a paragraph with nothing selected in it adds no line', (
+      tester,
+    ) async {
+      final view = await _pump(tester);
+      await _drag(
+        tester,
+        _startOf(tester, 'mage') - const Offset(2, 0),
+        _startOf(tester, 'Casting') - const Offset(2, 0),
+      );
+      expect(view.selection?.text, 'Casting Shadows\nBy: Wakefan');
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+  });
 }

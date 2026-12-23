@@ -1070,6 +1070,9 @@ With a mouse, the same commands are in the selection's right-click menu. The
 click keeps a passage selected when it lands on it, or between its lines and
 paragraphs; elsewhere it lets it go.
 
+A passage over several paragraphs is copied with each on a line of its own, and
+the cells of a table's row with a tab between them.
+
 ### Annotating a PDF, a book or a comic
 
 Annotations are one of the [Features](features.md), and need the readers: switched off, there is no annotating or highlighting, and the companion notes stay.

@@ -1,5 +1,5 @@
 /// Where the read view's selection is on screen, for a right click to know
-/// that it is on it.
+/// that it is on it, and its words, for copying them.
 ///
 /// Flutter keeps the selection under a right click that lands in its
 /// `selectionRects`, and drops it under any other. A container of
@@ -8,6 +8,11 @@
 /// one block, it starts below where it ends, and the container has none. So
 /// they are read here from the texts themselves, whose own are right however
 /// the selection was made.
+///
+/// The words of its children a container writes one after the other, the end
+/// of a paragraph stuck to the start of the next: here a paragraph under
+/// another starts a line, and one beside another — the cells of a row, an
+/// item and its number — comes after a tab.
 ///
 /// The scroll view's container is spoken for by [_SelectedArea], not put in
 /// another container: one more would take the text in a frame later, and a
@@ -19,7 +24,8 @@ import 'dart:math' as math;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
-/// Tells the selection area above it where the selection in [child] is.
+/// Tells the selection area above it where the selection in [child] is, and
+/// what it says.
 final class ReadSelectedArea extends StatefulWidget {
   /// Reports the selection in [child].
   const new({required this.child, super.key});
@@ -66,7 +72,7 @@ final class _SelectedAreaRegistrar implements SelectionRegistrar {
       area.remove(_spokenFor.remove(selectable) ?? selectable);
 }
 
-/// [_container], but for the boxes of its selection.
+/// [_container], but for the boxes and the words of its selection.
 final class _SelectedArea implements Selectable {
   new(this._container);
 
@@ -91,7 +97,46 @@ final class _SelectedArea implements Selectable {
   }
 
   @override
-  SelectedContent? getSelectedContent() => _container.getSelectedContent();
+  SelectedContent? getSelectedContent() {
+    final out = StringBuffer();
+    Rect? before;
+    for (final (:text, :box) in _paragraphs([_container])) {
+      if (before != null) out.write(_beside(before, box) ? '\t' : '\n');
+      out.write(text);
+      before = box;
+    }
+    return before == null ? null : SelectedContent(plainText: out.toString());
+  }
+
+  /// Whether [next] stands in the row of [box], to its side.
+  bool _beside(Rect box, Rect next) =>
+      next.top < box.bottom &&
+      box.top < next.bottom &&
+      (next.left >= box.right || next.right <= box.left);
+
+  /// The paragraphs with a part selected in [selectables]: that part, and
+  /// the paragraph's box. A paragraph is the container that holds text of
+  /// its own, whole with what stands in its lines.
+  Iterable<({String text, Rect box})> _paragraphs(
+    List<Selectable> selectables,
+  ) sync* {
+    for (final selectable in selectables) {
+      final inner = _innerOf(selectable);
+      if (inner != null && inner.every((child) => _innerOf(child) != null)) {
+        yield* _paragraphs(inner);
+        continue;
+      }
+      final text = selectable.getSelectedContent()?.plainText ?? '';
+      if (text.isEmpty) continue;
+      yield (
+        text: text,
+        box: MatrixUtils.transformRect(
+          _transformOf(selectable),
+          selectable.boundingBoxes.reduce((a, b) => a.expandToInclude(b)),
+        ),
+      );
+    }
+  }
 
   /// What [selectable] contains; null for a text, which contains nothing.
   List<Selectable>? _innerOf(Selectable selectable) => switch (selectable) {

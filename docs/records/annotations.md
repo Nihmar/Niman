@@ -46,7 +46,10 @@ the paragraph's place, quoting all of it.
   menu — the first before Copy, the rest after — and the thumb's bar by their
   kind. A right click on the selection keeps it by the boxes `ReadSelectedArea`
   (`read_selected_area.dart`) reports: Flutter's own are none for a selection
-  over several blocks dragged from its end, which such a click dropped.
+  over several blocks dragged from its end, which such a click dropped. The
+  selection's text is written there too: Flutter's own runs the paragraphs
+  together, so each starts a line, and a row's cells have a tab between. A
+  quote keeps none of it: `Annotation.toMarkdown` writes one line.
   `blockTextAt(line)` gives a block's text as a reader sees it
   (`plainTextOf`). The book's pane (`EpubPane`, its places in
   `EpubPlaces`) offers **Annotate** and **Copy link to this place** on a
