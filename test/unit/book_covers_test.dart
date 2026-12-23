@@ -335,6 +335,39 @@ void main() {
       },
     );
 
+    test('is not given the cover being made of the file as it was', () async {
+      final file = plain();
+      final old = Completer<CoverOutcome>();
+      final begun = Completer<void>();
+      var made = 0;
+      final books = BookCovers(
+        root: dir.path,
+        cacheDirectory: () async => cacheDir,
+        maker: (_) {
+          if (made++ > 0) {
+            return Future.value(CoverOutcome.made(Uint8List.fromList([9])));
+          }
+          begun.complete();
+          return old.future;
+        },
+        holds: holds,
+      );
+      final first = books.request(without());
+      await begun.future;
+      // The book is given a cover, and read again, before that one is done.
+      file.writeAsBytesSync([1, 2, 3, 4, 5, 6]);
+      final changed = books.request(with_());
+      old.complete(const CoverOutcome.none());
+      expect(await first.bytes, isNull);
+      expect(await changed.bytes, [9]);
+      books.close();
+
+      final fresh = covers();
+      expect(await fresh.request(with_()).bytes, [9]);
+      expect(maker.started, isEmpty);
+      fresh.close();
+    });
+
     test('joins the cover waiting to be made', () async {
       plain();
       final books = covers(concurrency: 1);

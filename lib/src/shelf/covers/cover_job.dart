@@ -25,7 +25,7 @@ final class CoverJob {
   final String path;
 
   /// What tells the file's content apart, once it is known: the book's own,
-  /// or the one it got while the cover was being made.
+  /// or the one it got while the cover waited to be made.
   String? fingerprint;
 
   /// What the cover is kept under, once it is known.
@@ -51,6 +51,9 @@ final class CoverJob {
 
   /// Whether the cover's bytes were given, or the job was given up.
   bool get isDone => _done.isCompleted;
+
+  /// Completes when [isDone] is true, the cover kept by then if it was made.
+  Future<void> get ended => _done.future;
 
   /// Whether the work is slow to reach the picture: a comic in a RAR or a
   /// 7z, which is read from its start. Such a job runs alone.

@@ -91,9 +91,12 @@ final class BookCovers {
 
   /// The cover of [book].
   ///
-  /// A book that gets its fingerprint while its cover is being made (a
+  /// A book that gets its fingerprint while its cover waits to be made (a
   /// request for the same file, now with one) joins that work, whose result
-  /// is kept under the fingerprint.
+  /// is kept under the fingerprint. Once the file is being read, it may be the
+  /// file as it was before a change: the request waits for that work to end
+  /// and then looks for itself, which finds the cover just made when the file
+  /// is still the same one.
   CoverRequest request(ShelfBook book) {
     if (_closed) return CoverRequest.answered(null);
     final path = p.joinAll([root, ...p.url.split(book.path)]);
@@ -104,18 +107,20 @@ final class BookCovers {
       return CoverRequest.answered(null);
     }
     var job = _jobs[shareKey];
+    CoverJob? before;
     if (job == null && fingerprint != null) {
-      job = _jobs[byPath];
-      if (job != null) {
-        job.fingerprint = fingerprint;
-        _jobs[shareKey] = job;
+      final ofFile = _jobs[byPath];
+      if (ofFile != null && ofFile.started) {
+        before = ofFile;
+      } else if (ofFile != null) {
+        job = _jobs[shareKey] = ofFile..fingerprint = fingerprint;
       }
     }
     final fresh = job == null;
     job ??= _jobs[shareKey] = CoverJob(shareKey, book, path);
     final request = job.join(_abandon);
     job.asked = ++_asks;
-    if (fresh) unawaited(_look(job));
+    if (fresh) unawaited(_begin(job, before));
     return request;
   }
 
@@ -146,6 +151,17 @@ final class BookCovers {
       name: 'shelf-covers',
     );
   }();
+
+  /// Looks for the cover of [job] once [before], the work on the same file
+  /// that was under way when it was asked for, has ended.
+  Future<void> _begin(CoverJob job, CoverJob? before) async {
+    if (before != null) {
+      await before.ended;
+      if (_closed || job.isDone) return;
+      if (_leftAlone('p:${job.path}')) return _end(job, null);
+    }
+    await _look(job);
+  }
 
   /// Looks for the cover among those kept; a book without one waits to be
   /// made.
@@ -268,7 +284,7 @@ final class BookCovers {
   }
 
   /// What the cover is kept under now: the fingerprint's when the book got
-  /// one while it was made.
+  /// one while it waited.
   String _keyOf(CoverJob job) {
     final fingerprint = job.fingerprint;
     return fingerprint == null ? job.key! : coverKeyOfFingerprint(fingerprint);
