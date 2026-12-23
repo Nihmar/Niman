@@ -56,6 +56,7 @@ library and per device, and off until a server is connected.
 | | Text recognition | No scanning; the text already read stays. Does not need the readers |
 | Around the app | Home | No Home |
 | | Home-screen widgets (*Android*) | The widgets say this is off |
+| | Statistics | No [Statistics](statistics.md) page, and nothing is recorded; what was recorded stays |
 
 A switch that needs another one is greyed while that one is off, with
 *Needs …* on it. It keeps its own value: turn Audio notes back on
@@ -71,9 +72,9 @@ switches — afterwards the library is just a set of them, and you can flip
 any.
 
 - **Everything** — the default: every switch on.
-- **Writing** — notes, Search, Templates and the readers.
+- **Writing** — notes, Search, Templates, the readers and Statistics.
 - **Notes only** — notes and Search.
-- **Tasks & journal** — Todo, Journal, Calendar and Home.
+- **Tasks & journal** — Todo, Journal, Calendar, Home and Statistics.
 
 **Custom** is always the last chip. It is dimmed while the switches match
 a preset and selected when they match none.
@@ -93,14 +94,14 @@ a preset and selected when they match none.
   row stands apart at the end, greyed, under *Off in this library*, with
   **Features ›** at its right. The settings areas of a
   feature that is off are not listed, and the settings search does not find
-  their rows: Study, Transcription and Text recognition each follow their own
-  switch, and Journal and calendar goes only when Journal, Calendar and Todo
+  their rows: Study, Statistics, Transcription and Text recognition each follow
+  their own switch, and Journal and calendar goes only when Journal, Calendar and Todo
   are all off: until then it has the sections of those that are on. So does a row inside an area that stays: in **Folders and
   paths** the folders of the lists, the templates (with their placeholders),
   the annotations and the captures, and the quick note; in **Look and
   reading** the look of the books and of the comics, with the full-screen clock and battery;
   in **Editor** *Convert HTML on paste* (Web capture's); in **Dictionaries**
-  the language of a PDF; in **Journal and calendar** the template of an entry. The settings themselves are kept.
+  the language of a PDF; in **Journal and calendar** the template of an entry; in **Statistics** the reading time and the study. The settings themselves are kept.
 - **Home.** A tile or button of a feature that is off is not drawn, and the
   Home's file is not touched. With Home off there is no Home.
 - **Reminders.** Turning Todo or Calendar off cancels the alarms already

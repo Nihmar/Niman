@@ -31,6 +31,8 @@ you need:
 - [Export](docs/user/export.md) — a note, a folder or the library out as
   Markdown, HTML, PDF or EPUB.
 - [Journal](docs/user/journal.md) — one note per day, with a calendar.
+- [Statistics](docs/user/statistics.md) — what was done in a library, by week,
+  month and year.
 - [Search](docs/user/search.md) — full-text search, field and tag search.
 - [Text recognition](docs/user/text-recognition.md) — the text of a scanned
   PDF or a picture, on the device, with what it downloads.
