@@ -526,6 +526,25 @@ void main() {
       expect(_key('selection-bar'), findsOne);
     });
 
+    testWidgets("the page ends above the system's bar, on both sides of the "
+        'switch', (tester) async {
+      tester.view
+        ..padding = const FakeViewPadding(bottom: 48)
+        ..viewPadding = const FakeViewPadding(bottom: 48);
+      await openBuilder(tester, DiagramKind.flowchart, size: phoneSize);
+      final free = phoneSize.height - 48;
+      expect(
+        tester.getRect(_key('selection-delete')).bottom,
+        lessThanOrEqualTo(free),
+      );
+      await showList(tester);
+      final views = tester.getRect(_key('builder-views'));
+      expect(views.bottom, lessThanOrEqualTo(free));
+      // Nor is the room given twice, over the switch.
+      final add = tester.getRect(_key('flowchart-add-arrow'));
+      expect(views.top - add.bottom, lessThan(48));
+    });
+
     for (final size in [phoneSize, const Size(740, 340)]) {
       testWidgets('with the keyboard up the field is in sight: $size', (
         tester,

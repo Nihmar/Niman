@@ -56,13 +56,21 @@ final class _BuilderPhoneBodyState extends State<BuilderPhoneBody> {
                 padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
                 child: widget.preview,
               ),
-              widget.form,
+              // The system's bar is under the switch, not under the form.
+              MediaQuery.removePadding(
+                context: context,
+                removeBottom: true,
+                child: widget.form,
+              ),
             ],
           ),
         ),
         if (!widget.typing) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+          SafeArea(
+            top: false,
+            // The bar under it, with the drawing, has the room itself.
+            bottom: _list,
+            minimum: const EdgeInsets.fromLTRB(12, 4, 12, 8),
             child: SizedBox(
               width: double.infinity,
               child: SegmentedButton<bool>(
