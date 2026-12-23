@@ -24,6 +24,7 @@ import 'package:niman/src/ui/annotation_mark_chooser.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/epub_bar.dart';
+import 'package:niman/src/ui/epub_bookmarks.dart';
 import 'package:niman/src/ui/epub_chrome.dart';
 import 'package:niman/src/ui/epub_contents.dart';
 import 'package:niman/src/ui/epub_controls.dart';
@@ -104,9 +105,7 @@ final class EpubPaneState extends State<EpubPane> {
   /// The book's marks as lines of its text, placed once per change of the
   /// marks rather than in every build (#1306).
   late final EpubBlockMarksCache _blockMarks = EpubBlockMarksCache(
-    onPlaced: () {
-      if (mounted) setState(() {});
-    },
+    onPlaced: _onMarks,
   );
 
   /// The link's fragment last gone to: handed again as a tab comes back,
@@ -150,6 +149,17 @@ final class EpubPaneState extends State<EpubPane> {
     },
     topLine: () => _readKey.currentState?.topAnchor?.line ?? 0,
     holdReading: () => _reading.flush(),
+  );
+
+  /// The book's bookmarks (#1573).
+  late final EpubBookmarks _bookmarks = EpubBookmarks(
+    pane: () => widget,
+    places: () => _places,
+    marks: () => _marks,
+    placed: _blockMarks,
+    progress: () => _progress,
+    goTo: _goTo,
+    context: () => _readKey.currentContext,
   );
 
   /// The editing of the book's contents list (#1539).
@@ -241,6 +251,8 @@ final class EpubPaneState extends State<EpubPane> {
       _edit.follow(widget.fileChanges);
     }
     if (oldWidget.path == widget.path) {
+      // *Annotations* switched on or off while the book is open.
+      if ((oldWidget.marks == null) != (widget.marks == null)) _followMarks();
       final anchor = widget.anchor;
       final document = _document;
       final again =
@@ -295,6 +307,7 @@ final class EpubPaneState extends State<EpubPane> {
       ..dispose();
     _fullScreenFocus.dispose();
     _contents.dispose();
+    _bookmarks.dispose();
     _dropProgress();
     _dropAloud();
     _find.dispose();
@@ -335,6 +348,7 @@ final class EpubPaneState extends State<EpubPane> {
             document: document,
             view: () => _readKey.currentState,
             onSpoken: _spokenAt,
+            root: widget.positions?.root,
           )..addListener(_onAloud);
         }
         _find.attach(document);
@@ -490,6 +504,7 @@ final class EpubPaneState extends State<EpubPane> {
 
   void _followPlace() {
     _followProgress();
+    _bookmarks.follow();
     final anchor = _readKey.currentState?.topAnchor;
     final here = anchor == null
         ? null
@@ -505,8 +520,17 @@ final class EpubPaneState extends State<EpubPane> {
     _marks = null;
     final source = widget.marks;
     final key = widget.positions?.keyOf(widget.path);
-    if (source == null || key == null) return;
-    _marks = FileMarks(source, key)..addListener(() => setState(() {}));
+    if (source != null && key != null) {
+      _marks = FileMarks(source, key)..addListener(_onMarks);
+    }
+    _bookmarks.follow();
+  }
+
+  /// The marks, or where they are in the text, are others.
+  void _onMarks() {
+    if (!mounted) return;
+    setState(() {});
+    _bookmarks.follow();
   }
 
   /// Opens the annotations of the paragraph over [start]..[end], tapped at
@@ -563,7 +587,11 @@ final class EpubPaneState extends State<EpubPane> {
   /// [child] with the zoom keys bound over it: the pane in its place, and
   /// the focus the full screen takes, which the pane sits under.
   Widget _zoomKeys(Widget child) => CallbackShortcuts(
-    bindings: {...?_zoom?.bindings, ..._find.keys(context)},
+    bindings: {
+      ...?_zoom?.bindings,
+      ..._find.keys(context),
+      if (!_edit.editing) ..._bookmarks.keys,
+    },
     child: child,
   );
 
@@ -576,18 +604,11 @@ final class EpubPaneState extends State<EpubPane> {
     return OverlayPortal(
       controller: _portal,
       overlayLocation: OverlayChildLocation.rootOverlay,
-      overlayChildBuilder: (context) => Positioned.fill(
-        // Esc leaves, as it leaves Zen.
-        child: _zoomKeys(
-          Actions(
-            actions: <Type, Action<Intent>>{
-              DismissIntent: CallbackAction<DismissIntent>(
-                onInvoke: (_) => _controls.leave(),
-              ),
-            },
-            child: Focus(focusNode: _fullScreenFocus, child: pane),
-          ),
-        ),
+      overlayChildBuilder: (context) => EpubPaneOverWindow(
+        focus: _fullScreenFocus,
+        onLeave: _controls.leave,
+        keys: _zoomKeys,
+        pane: pane,
       ),
       child: _held ? const SizedBox.expand() : _zoomKeys(pane),
     );
@@ -600,6 +621,7 @@ final class EpubPaneState extends State<EpubPane> {
     final status = _withStatus
         ? EpubStatusLine(clock: look.showClock, battery: look.showBattery)
         : null;
+    _contents.bookmarks = _bookmarks.ready ? _bookmarks : null;
     return _edit.wrap(
       ColoredBox(
         color: Theme.of(context).colorScheme.surface,
@@ -629,6 +651,7 @@ final class EpubPaneState extends State<EpubPane> {
                     widget.marks == null
                 ? null
                 : () => unawaited(gatherEpubMarks(context, widget, document)),
+            bookmarks: _bookmarks.offered ? _bookmarks : null,
             here: document == null || widget.positions == null
                 ? null
                 : () => _places.here(),
@@ -686,26 +709,30 @@ final class EpubPaneState extends State<EpubPane> {
   ) => MediaQuery(
     data: MediaQuery.of(context)
         .copyWith(textScaler: epubTextScalerOf(context)),
-    child: MarkdownReadView(
-      key: _readKey,
-      buffer: buffer,
-      parser: _parser,
-      mathCache: _mathCache,
-      controller: _scroll,
-      column: widget.column,
-      onTapLink: (text, href) =>
-          followEpubLink(context, _document, href, jumpToLine: _goTo),
-      embedResolver: (target) async => document.pictures[target],
-      // A paragraph links, and annotates, only in a library.
-      selectionActions: _selectionActions(),
-      marks: [
-        ..._blockMarks.of(document, _marks?.marks ?? const []),
-        ...?_aloud?.marks,
-        ..._find.marks,
-      ]..sort((a, b) => a.line.compareTo(b.line)),
-      onTapMark: (start, end, anchor) =>
-          _openMarks(document, start, end, anchor),
-      onTapText: _tapText,
+    child: _bookmarks.watch(
+      MarkdownReadView(
+        key: _readKey,
+        buffer: buffer,
+        parser: _parser,
+        mathCache: _mathCache,
+        controller: _scroll,
+        column: widget.column,
+        onTapLink: (text, href) =>
+            followEpubLink(context, _document, href, jumpToLine: _goTo),
+        embedResolver: (target) async => document.pictures[target],
+        // A paragraph links, and annotates, only in a library.
+        selectionActions: _selectionActions(),
+        selectAllRange: document.chapterLinesAt,
+        marks: [
+          ..._blockMarks.of(document, _marks?.marks ?? const []),
+          ...?_aloud?.marks,
+          ..._find.marks,
+        ]..sort((a, b) => a.line.compareTo(b.line)),
+        ribbons: _bookmarks.lines,
+        onTapMark: (start, end, anchor) =>
+            _openMarks(document, start, end, anchor),
+        onTapText: _tapText,
+      ),
     ),
   );
 }

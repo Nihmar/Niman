@@ -139,6 +139,7 @@ void main() {
       'navigation',
       'journal',
       'study',
+      'statistics',
       'catalogs',
       'trashHistory',
       'searchIndex',

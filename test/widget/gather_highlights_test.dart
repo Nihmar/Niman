@@ -12,7 +12,9 @@ import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/ui/gather_highlights.dart';
 
-final class _Source implements AnnotationMarkSource {
+import '../fakes/no_bookmarks.dart';
+
+final class _Source with NoBookmarks implements AnnotationMarkSource {
   new(this.marks);
 
   List<AnnotationMark> marks;

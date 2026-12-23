@@ -580,8 +580,8 @@ Still missing on iOS:
 ## Navigation on each platform
 
 The navigation is one piece of code on every platform, with no platform's own
-parts in it: the places (Home, Notes, Todo, the Journal, Books, Study, then
-Search, the quick note and Settings), the one search, **New**, the empty
+parts in it: the places (Home, Notes, Todo, the Journal, Books, Study,
+Statistics, then Search, the quick note and Settings), the one search, **New**, the empty
 library's invitation and the [guided tour](getting-started.md#the-first-run)
 are on all five. What differs is the shape the window gives it
 ([Window size](#window-size)) and what the hardware has:
@@ -625,8 +625,8 @@ is always the last.
 
 - **More** is a sheet, the shape of the **New** sheet: a bottom sheet over the
   place on screen. Its tiles are the section **Under More** of
-  [Settings → Navigation](settings.md#navigation), in its order — Books, Study
-  and **Settings** by default, with how many cards are due under Study once the
+  [Settings → Navigation](settings.md#navigation), in its order — Books, Study,
+  Statistics and **Settings** by default, with how many cards are due under Study once the
   decks have been read; Search and the quick note too when they are put there.
   A place in neither the bar nor More is **Hidden** there. Under the library's
   name are the library's own
@@ -635,7 +635,7 @@ is always the last.
   **Trash**. A dot on More says the sync needs a look, as the corner of the
   rail's library item does. Back or a tap outside puts the sheet away;
   opening a row closes it first.
-- **Books, Study, Search and Settings** are *pages*: they open with a back arrow
+- **Books, Study, Statistics, Search and Settings** are *pages*: they open with a back arrow
   that returns to where they were opened from (Books carry it in the first
   row of their own header, the title's, not in a bar above it), and the bar
   stays under them —
@@ -819,7 +819,7 @@ tags of the open tasks, each with how many it opens ([tasks](tasks.md#the-todo-c
 **Journal** its month, **Today** and the latest entries
 ([journal](journal.md#the-journal-on-a-wide-window)), **Books** what is being
 read, unread and read, and the catalogs ([shelf](shelf.md#the-shape-of-it)).
-**Home** has none: its page takes the island's width, and the sidebar's toggle (and `F9`) stays where it is, disabled. A place's column is
+**Home** and **[Statistics](statistics.md)** have none: their page takes the island's width, and the sidebar's toggle (and `F9`) stays where it is, disabled. A place's column is
 built on its first visit and kept, hidden, behind the others: the tree keeps
 its scroll and its open folders, the search its query, the task views their
 place. The width and the divider are one for all of them.
@@ -832,7 +832,7 @@ overlay's last row) shows the search column with its own header, **Search**,
 and a ✕ that closes it and gives the column back to the place it replaced —
 the rail marks that place meanwhile, and Back closes it too — and **New**
 offers the quick note. Home, Todo,
-the Journal and Books are content destinations: they open as a pinned tab in the
+the Journal, Books and Statistics are content destinations: they open as a pinned tab in the
 focused pane — the chip at the far end of its tab row, so opening or closing
 it moves no note tab. Every one opened stays mounted behind the notes, its
 filter, its scroll and its place kept, and going from one to another builds
@@ -844,7 +844,7 @@ screen, with its column and the note's right panel
 
 **A place beside the notes.** A right click on a place of the rail — a long
 press on a touch screen — opens its menu: **Open**, with the key that goes to
-it; **Open beside**, for Home, Todo, the Journal and Books; and **Hide from
+it; **Open beside**, for Home, Todo, the Journal, Books and Statistics; and **Hide from
 the rail**, which does what *Hide* in
 [Settings → Navigation](settings.md#navigation) does (Settings itself and the
 trash have no menu). *Open beside* puts the place's page in the **second
@@ -888,7 +888,7 @@ other pane still has its notes, and the panel stays. A command for the panel
 meanwhile — `Ctrl+Shift+B`, an outline or links button, the status row's
 counts — brings the notes back first, and then does what it says.
 
-On a tablet Home, Todo, the Journal and Books are pages that want the width (#1266):
+On a tablet Home, Todo, the Journal, Books and Statistics are pages that want the width (#1266):
 the column steps aside while one shows, the sidebar's toggle lays it over the
 page — the Journal's month included, and a day or an entry picked in it closes
 it again — and a note opened from the tree takes the pane back with the tree
@@ -1314,6 +1314,22 @@ A library can have its exports' save dialog open in its own folder
 - On **macOS and iOS** the system chooses: the picker Niman opens there is
   not told where to start. This is a decision for now, not an omission,
   and it may change later.
+
+## Recording your activity
+
+The [statistics](statistics.md) are one feature on all five platforms, with the
+same page and the same `.niman/activity.json`. What differs is when the app gets
+to write what it counted:
+
+- **Windows, Linux and macOS:** when the library or the window closes, when the
+  window is minimized and as the session ends; in between every ten minutes at
+  most. Reading and study count while the window is in sight, beside another
+  one too, and stop when it is minimized.
+- **Android and iOS:** when the app leaves the screen, which is the last
+  moment the system promises. An app killed in front of you loses what it had
+  not written, ten minutes at most.
+- **macOS and iOS:** the counting and the page are the same code, covered by the
+  same tests; recording has not been tried on a Mac or an iPhone.
 
 ## Saving a copy of a book
 

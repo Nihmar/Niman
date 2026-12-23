@@ -5,6 +5,7 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/activity/activity_choice.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
@@ -14,6 +15,7 @@ import 'package:niman/src/ui/settings_keys.dart';
 /// Journal and calendar, for one that waits on three: see [areaShown].
 LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.study => LibraryFeature.kindFlashcards,
+  SettingsAreaId.statistics => LibraryFeature.statistics,
   SettingsAreaId.catalogs => LibraryFeature.catalogs,
   SettingsAreaId.transcription => LibraryFeature.transcription,
   SettingsAreaId.textRecognition => LibraryFeature.ocr,
@@ -77,6 +79,9 @@ final Map<Key, Set<LibraryFeature>> _featuresOfRow = {
   SettingsKeys.annotationsFolder: {LibraryFeature.annotations},
   SettingsKeys.captureFolder: {LibraryFeature.capture},
   SettingsKeys.quickNote: {LibraryFeature.quickNote},
+  // Statistics.
+  SettingsKeys.recorded(ActivityKind.reading): {LibraryFeature.readers},
+  SettingsKeys.recorded(ActivityKind.study): {LibraryFeature.kindFlashcards},
   // Journal and calendar.
   SettingsKeys.journalTemplate: {LibraryFeature.templates},
   SettingsKeys.journalEventTimes: {LibraryFeature.calendar},

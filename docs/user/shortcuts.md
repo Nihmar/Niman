@@ -86,7 +86,8 @@ The Mac's menu bar holds the same commands, each with its key:
   Quick note, the order of the navigation as shipped; a destination hidden
   from it opens all the same — Search and Quick note are off the rail by
   default, and `Ctrl/⌘+7` and `Ctrl/⌘+8` still open them (the search is also
-  `Ctrl/⌘+Shift+F`)
+  `Ctrl/⌘+Shift+F`). [Statistics](statistics.md) has no key as shipped: the
+  palette opens it, and Settings → Keyboard shortcuts can give it one
 - `Ctrl/⌘+,` — Settings (on a wide window, a floating one)
 
 Formatting, in both editors, on the note's selection:
@@ -248,6 +249,13 @@ Reading a book or a PDF, with a selection:
   key, not a command of the palette, and is left to the app's own command if you
   have given `Ctrl+D` to one in Settings → Keyboard shortcuts, which also lists
   it, under *Reading books and PDFs*.
+
+Reading a book:
+
+- `Ctrl/⌘+Shift+D` — bookmark the paragraph at the top of the page, or take away
+  the bookmark on screen (see
+  [organization](organization.md#bookmarks-in-a-book)). It is listed and left to
+  the app's commands as *Look up* is.
 
 The Notes pane — the tree or the grid, whichever view is on — takes the
 keyboard when you click a folder's row or tile, or with `Tab`. A click on

@@ -955,6 +955,10 @@ final class HungarianStrings extends Strings {
       '$count kommentár követi a szöveget';
 
   @override
+  String epubReviewBookmarks(int count) =>
+      '$count könyvjelző követi a szöveget';
+
+  @override
   String epubReviewLinks(int count) =>
       '$count erre a könyvre mutató hivatkozás frissül';
 
@@ -3473,6 +3477,39 @@ final class HungarianStrings extends Strings {
   String get annotationOpenNote => 'Jegyzet megnyitása';
   @override
   String get annotationFailed => 'A kommentárt nem sikerült menteni';
+
+  @override
+  String get bookmarks => 'Könyvjelzők';
+
+  @override
+  String get bookmark => 'Könyvjelző';
+
+  @override
+  String get bookmarkAdd => 'Könyvjelző ide';
+
+  @override
+  String get bookmarkRemove => 'Könyvjelző eltávolítása';
+
+  @override
+  String get bookmarkRemoved => 'Könyvjelző eltávolítva';
+
+  @override
+  String get bookmarkFailed => 'A könyvjelzőt nem sikerült menteni';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Könyvjelzők mentéséhez add hozzá a könyvtárhoz.';
+
+  @override
+  String get bookmarksFilter => 'Könyvjelzők szűrése';
+
+  @override
+  String get bookmarksEmpty =>
+      'Még nincs könyvjelző. A könyvjelző gomb megjegyzi, hol tartasz az '
+      'olvasásban.';
+
+  @override
+  String get bookmarkRename => 'Könyvjelző átnevezése';
 
   @override
   String get movedToTrash => 'A kukába került';
@@ -6148,6 +6185,89 @@ final class HungarianStrings extends Strings {
   String studyStatsStreak(int days) => 'Sorozat napokban: $days';
   @override
   String get studyStatsToday => 'Ma';
+  @override
+  String get statisticsWeek => 'Hét';
+  @override
+  String get statisticsMonth => 'Hónap';
+  @override
+  String get statisticsYear => 'Év';
+  @override
+  String get statisticsTasks => 'Elvégzett teendők';
+  @override
+  String get statisticsJournal => 'Naplózott napok';
+  @override
+  String get statisticsBooks => 'Befejezett könyvek';
+  @override
+  String get statisticsReading => 'Olvasási idő';
+  @override
+  String get statisticsStudy => 'Tanulási idő';
+  @override
+  String get statisticsCards => 'Átismételt kártyák';
+  @override
+  String get statisticsWords => 'Leírt szavak';
+  @override
+  String get statisticsNotes => 'Létrehozott jegyzetek';
+  @override
+  String statisticsSince(String date) => '$date óta';
+  @override
+  String statisticsHours(int hours) => '$hours óra';
+  @override
+  String get statisticsFromFiles =>
+      'A teendőket, a naplózott napokat és a befejezett könyveket a '
+      'fájljaidból számoljuk, ameddig azok visszanyúlnak.';
+  @override
+  String get statisticsFromRecord =>
+      'A többi számot attól a naptól számoljuk, amikor a rögzítést '
+      'bekapcsolták.';
+  @override
+  String get statisticsNothing => 'Ezen a napon semmi';
+  @override
+  String statisticsActiveDays(int days) => 'Aktív napok: $days';
+  @override
+  String get statisticsLess => 'Kevesebb';
+  @override
+  String get statisticsMore => 'Több';
+  @override
+  String get statisticsRecorded => 'Mi kerül rögzítésre';
+  @override
+  String get statisticsAskTitle =>
+      'Rögzítsük a tevékenységedet ebben a könyvtárban?';
+  @override
+  String get statisticsAskBody =>
+      'A Niman a teendőket, a naplózott napokat és a befejezett '
+      'könyveket már most is a fájljaidból számolja. Ezeket csak '
+      'mostantól tudja számolni:';
+  @override
+  String get statisticsReadingHint =>
+      'Percek naponta, könyvekben, PDF-ekben és képregényekben';
+  @override
+  String get statisticsStudyHint => 'Percek és kártyák naponta';
+  @override
+  String get statisticsWordsHint =>
+      'Leírt szavak és létrehozott jegyzetek naponta, az összes '
+      'jegyzetben';
+  @override
+  String get statisticsAskPrivacy =>
+      'Csak napi összegek maradnak meg, a könyvtár saját mappájában: '
+      'se cím, se szöveg. A könyvtárral együtt szinkronizálódnak. '
+      'Megosztott könyvtárban mindenkié együtt, nevek nélkül.';
+  @override
+  String get statisticsRecord => 'Rögzítés';
+  @override
+  String get statisticsPrevious => 'Előző időszak';
+  @override
+  String get statisticsNext => 'Következő időszak';
+  @override
+  String get featureAboutStatistics =>
+      'Elvégzett teendők, naplózott napok, befejezett könyvek, '
+      'valamint az idő és a szavak, amelyeket engedsz számolni';
+  @override
+  String get featureOffStatistics =>
+      'Ki: nincs oldal, és semmi sem kerül rögzítésre. Ami rögzítve '
+      'volt, megmarad';
+  @override
+  String get settingsWordsStatistics =>
+      'tevékenység, követés, olvasási idő, szavak, adatvédelem';
   @override
   String get settingsNewCardsPerDay => 'Új kártya naponta';
   @override

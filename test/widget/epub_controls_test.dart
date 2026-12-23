@@ -302,7 +302,8 @@ void main() {
       );
       expect(
         tester.getRect(row).bottom,
-        tester.getRect(find.byType(Scaffold)).bottom,
+        // The window's; the book over it has one of its own.
+        tester.getRect(find.byType(Scaffold).first).bottom,
       );
       expect(
         tester.widget<IconButton>(fullScreenButton).isSelected,

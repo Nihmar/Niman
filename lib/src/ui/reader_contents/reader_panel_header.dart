@@ -5,14 +5,20 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 
+/// The least height a part shows its head in: under it, as on a phone on its
+/// side with the keyboard up, the room is the filter's and the list's.
+const double readerPanelLeastHeaded = 160;
+
 /// The head: the [title], the [count] at its end, and a close button keyed
-/// [closeKey] where there is an [onClose].
+/// [closeKey] where there is an [onClose]. A [switcher] between two parts
+/// takes the place of both.
 final class ReaderPanelHeader extends StatelessWidget {
   /// The head.
   const new({
     required this.title,
     required this.count,
     required this.closeKey,
+    this.switcher,
     this.action,
     this.onClose,
     super.key,
@@ -23,6 +29,9 @@ final class ReaderPanelHeader extends StatelessWidget {
 
   /// How far the reading is in the part, at the head's end.
   final Widget count;
+
+  /// The switch between this part and another; null for a part on its own.
+  final Widget? switcher;
 
   /// What can be done to the part, before the close button.
   final Widget? action;
@@ -39,24 +48,32 @@ final class ReaderPanelHeader extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 48),
       child: Padding(
-        padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
+        padding: EdgeInsetsDirectional.only(
+          start: switcher == null ? 16 : 12,
+          end: 4,
+        ),
         child: Row(
           children: [
-            Expanded(
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall,
+            if (switcher case final switcher?) ...[
+              Expanded(child: switcher),
+              const SizedBox(width: 4),
+            ] else ...[
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall,
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            DefaultTextStyle(
-              style: theme.textTheme.labelSmall!.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+              const SizedBox(width: 8),
+              DefaultTextStyle(
+                style: theme.textTheme.labelSmall!.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                child: count,
               ),
-              child: count,
-            ),
+            ],
             ?action,
             if (onClose case final close?)
               IconButton(
@@ -67,7 +84,7 @@ final class ReaderPanelHeader extends StatelessWidget {
                 onPressed: close,
               )
             else
-              const SizedBox(width: 12),
+              SizedBox(width: switcher == null ? 12 : 4),
           ],
         ),
       ),

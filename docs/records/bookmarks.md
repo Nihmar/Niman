@@ -1,7 +1,8 @@
 # Bookmarks in books, PDFs and comics (#1569)
 
-The plan, written before the code (2026-12-23). Nothing is built yet. The
-screens are in [docs/design/bookmarks](../design/bookmarks/README.md). The
+The plan, written before the code (2026-12-23), and how the first phase was
+built ([below](#as-built-epub-1573)): EPUBs have bookmarks, PDFs and comics not
+yet. The screens are in [docs/design/bookmarks](../design/bookmarks/README.md). The
 readers remember one place per file (`.niman/reading.json`), and highlights
 mark a passage; neither says "I want to come back here".
 
@@ -11,8 +12,7 @@ In the file's companion note, as a highlight is ([annotations](annotations.md)):
 
 ```markdown
 > Marta counted the crates one by one. One was
-
-[[Books/Archipelago.epub#chapter=ch02.xhtml&line=41&chars=0-44&bookmark=1|Grandfather's charts]]
+> — [[Books/Archipelago.epub#chapter=ch02.xhtml&line=41&chars=0-44&bookmark=1|Grandfather's charts]]
 ```
 
 - **The quote** is the paragraph's first words. It is what finds the place
@@ -73,3 +73,61 @@ a spread the bookmark is on the first page shown.
 
 To be proved by tests in phase 1: a bookmark outlives a sync, a rename of the
 book, and an edit of its chapter.
+
+## As built: EPUB (#1573)
+
+**The mark.** `Annotation.bookmark` and `AnnotationMark.isBookmark`; the section
+is a highlight's, the link inside the quote, with `bookmark=1` in its fragment.
+`BookmarkNotes` (`annotations/bookmark_notes.dart`) adds, renames, removes and
+puts back, each reading the note again. A removal returns what it took out with
+the note's text before and after: **Undo** gives the text back as it was if
+nobody has written to the note since, else adds the bookmark at its end.
+
+The quote is the paragraph's first words, 48 characters at most, cut between
+words (`bookmark_quote.dart`), and `chars=` covers just them. Enough to find
+the paragraph, and short in the note.
+
+**Which paragraph.** The first on screen that has words, unless more than half
+of it has gone past the top: then the one under it. A page with a picture alone
+is marked by its line. Pressing the button reads the notes again first, so a
+second press sees what the first wrote.
+
+**Never lost.** `EpubBlockMarksCache.bookmarksOf` places bookmarks with the
+other marks and keeps them apart: they are not tinted and a tap on their
+paragraph opens nothing. A highlight whose words are gone is `lost` and not
+drawn; a bookmark is a place before it is a passage, so it stays where it says,
+and an edit in Niman takes it to the nearest paragraph left
+(`epub/edit/epub_bookmark_moves.dart`), quoting that one now — unless the reader
+has changed the quote in the note, which is theirs: then only the place follows.
+The review before saving counts bookmarks apart. One in a chapter the book no
+longer has is not listed, and its section stays in the note.
+
+**A renamed book kept its bookmarks only once `annotates:` followed it**, which
+it did not: every annotation was lost to a renamed book. Fixed on its own
+([annotations](annotations.md), *A file renamed or moved*).
+
+**The reader.** `EpubBookmarks` (`ui/epub_bookmarks.dart`) is the pane's
+collaborator: the list, which one is on screen (`MarkdownReadViewState.
+visibleLines`), the toggle, the menu's actions. The bar has
+`EpubBookmarkButton`; the page draws `RibbonedBlock`
+(`markdown/render/ribboned_block.dart`), which wraps every block of a view that
+can have ribbons, so that putting one moves no block in the tree and keeps what
+is selected.
+
+**The list.** `ReaderPanelPart.bookmarks` is a third part of the reader's panel.
+`ReaderContents` knows bookmarks as the interface `ReaderBookmarks`, which a PDF
+or a comic can give it too (#1574). The filter and its keys came out of the
+contents' view into `ReaderPanelFilter`, and both lists use it.
+
+**Undo above everything.** The book in full screen, and a phone's book that
+holds the screen, are drawn in the root overlay, over the shell's scaffold and
+its snack bars; so is the sheet. `OverlayMessenger` gives each its own, or
+**Undo** would be behind the book.
+
+Tests: `companion_notes_test.dart`, `annotation_mark_test.dart`,
+`annotation_gather_test.dart`, `highlight_cards_test.dart`,
+`library_shelf_grid_test.dart`; `sync_engine_test.dart` (a sync, bookmarks
+changed on two devices), `epub_edit_save_test.dart` (an edited chapter, a
+replacement in the whole book, a rename), `epub_moves_test.dart`,
+`epub_marks_test.dart`; `epub_pane_test.dart`, `reader_bookmarks_test.dart`,
+`keyboard_shortcuts_test.dart`.

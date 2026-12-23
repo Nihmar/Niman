@@ -954,6 +954,11 @@ final class EstonianStrings extends Strings {
       count == 1 ? '1 märkus järgib teksti' : '$count märkust järgivad teksti';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 järjehoidja järgib teksti'
+      : '$count järjehoidjat järgivad teksti';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 viide sellele raamatule uuendatakse'
       : '$count viidet sellele raamatule uuendatakse';
@@ -3434,6 +3439,38 @@ final class EstonianStrings extends Strings {
   String get annotationOpenNote => 'Ava märge';
   @override
   String get annotationFailed => 'Märkust ei õnnestunud salvestada';
+
+  @override
+  String get bookmarks => 'Järjehoidjad';
+
+  @override
+  String get bookmark => 'Järjehoidja';
+
+  @override
+  String get bookmarkAdd => 'Lisa siia järjehoidja';
+
+  @override
+  String get bookmarkRemove => 'Eemalda järjehoidja';
+
+  @override
+  String get bookmarkRemoved => 'Järjehoidja eemaldatud';
+
+  @override
+  String get bookmarkFailed => 'Järjehoidjat ei saanud salvestada';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Järjehoidjate hoidmiseks lisa see kogusse.';
+
+  @override
+  String get bookmarksFilter => 'Filtreeri järjehoidjaid';
+
+  @override
+  String get bookmarksEmpty =>
+      'Järjehoidjaid veel pole. Järjehoidja nupp jätab meelde koha, mida loed.';
+
+  @override
+  String get bookmarkRename => 'Nimeta järjehoidja ümber';
 
   @override
   String get movedToTrash => 'Liigutatud prügikastu';
@@ -6067,6 +6104,86 @@ final class EstonianStrings extends Strings {
   String studyStatsStreak(int days) => 'Seeria päevades: $days';
   @override
   String get studyStatsToday => 'Täna';
+  @override
+  String get statisticsWeek => 'Nädal';
+  @override
+  String get statisticsMonth => 'Kuu';
+  @override
+  String get statisticsYear => 'Aasta';
+  @override
+  String get statisticsTasks => 'Tehtud ülesanded';
+  @override
+  String get statisticsJournal => 'Päevikupäevad';
+  @override
+  String get statisticsBooks => 'Läbi loetud raamatud';
+  @override
+  String get statisticsReading => 'Lugemisaeg';
+  @override
+  String get statisticsStudy => 'Õppimisaeg';
+  @override
+  String get statisticsCards => 'Korratud kaardid';
+  @override
+  String get statisticsWords => 'Kirjutatud sõnad';
+  @override
+  String get statisticsNotes => 'Loodud märkmed';
+  @override
+  String statisticsSince(String date) => 'alates $date';
+  @override
+  String statisticsHours(int hours) => '$hours t';
+  @override
+  String get statisticsFromFiles =>
+      'Ülesanded, päevikupäevad ja läbi loetud raamatud loetakse kokku '
+      'sinu failidest, nii kaugele kui need ulatuvad.';
+  @override
+  String get statisticsFromRecord =>
+      'Ülejäänud arvud loetakse alates päevast, mil salvestamine sisse '
+      'lülitati.';
+  @override
+  String get statisticsNothing => 'Sel päeval polnud midagi';
+  @override
+  String statisticsActiveDays(int days) => 'Aktiivseid päevi: $days';
+  @override
+  String get statisticsLess => 'Vähem';
+  @override
+  String get statisticsMore => 'Rohkem';
+  @override
+  String get statisticsRecorded => 'Mida salvestatakse';
+  @override
+  String get statisticsAskTitle => 'Kas salvestada sinu tegevus selles kogus?';
+  @override
+  String get statisticsAskBody =>
+      'Niman loendab juba ülesandeid, päevikupäevi ja läbi loetud '
+      'raamatuid sinu failidest. Neid saab loendada alles nüüdsest:';
+  @override
+  String get statisticsReadingHint =>
+      'Minutit päevas, raamatutes, PDF-ides ja koomiksites';
+  @override
+  String get statisticsStudyHint => 'Minutit ja kaarti päevas';
+  @override
+  String get statisticsWordsHint =>
+      'Kirjutatud sõnad ja loodud märkmed päevas, kõigis märkmetes';
+  @override
+  String get statisticsAskPrivacy =>
+      'Alles hoitakse ainult päevased kogusummad, kogu enda kaustas: '
+      'ei pealkirju ega teksti. Need sünkroonitakse koos koguga. '
+      'Jagatud kogus on need kõigi omad koos, ilma nimedeta.';
+  @override
+  String get statisticsRecord => 'Salvesta';
+  @override
+  String get statisticsPrevious => 'Eelmine periood';
+  @override
+  String get statisticsNext => 'Järgmine periood';
+  @override
+  String get featureAboutStatistics =>
+      'Tehtud ülesanded, päevikupäevad, läbi loetud raamatud ning aeg '
+      'ja sõnad, mida lubad loendada';
+  @override
+  String get featureOffStatistics =>
+      'Väljas: lehte pole ja midagi ei salvestata. Salvestatu jääb '
+      'alles';
+  @override
+  String get settingsWordsStatistics =>
+      'tegevus, jälgimine, lugemisaeg, sõnad, privaatsus';
   @override
   String get settingsNewCardsPerDay => 'Uusi kaarte päevas';
   @override

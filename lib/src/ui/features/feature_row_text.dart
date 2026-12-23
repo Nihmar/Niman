@@ -33,6 +33,7 @@ IconData featureIcon(LibraryFeature feature) => switch (feature) {
   LibraryFeature.ocr => Icons.document_scanner_outlined,
   LibraryFeature.home => Icons.home_outlined,
   LibraryFeature.widgets => Icons.widgets_outlined,
+  LibraryFeature.statistics => Icons.insert_chart_outlined,
 };
 
 /// What [feature] does, as the row says it under the name.
@@ -57,6 +58,7 @@ String featureAbout(LibraryFeature feature) => switch (feature) {
   LibraryFeature.ocr => AppStrings.featureAboutOcr,
   LibraryFeature.home => AppStrings.featureAboutHome,
   LibraryFeature.widgets => AppStrings.featureAboutWidgets,
+  LibraryFeature.statistics => AppStrings.featureAboutStatistics,
 };
 
 /// What turning [feature] off means, as the row says it while it is off.
@@ -83,4 +85,5 @@ String featureOffLine(LibraryFeature feature) => switch (feature) {
   LibraryFeature.ocr => AppStrings.featureOffOcr,
   LibraryFeature.home => AppStrings.featureOffHome,
   LibraryFeature.widgets => AppStrings.featureOffWidgets,
+  LibraryFeature.statistics => AppStrings.featureOffStatistics,
 };

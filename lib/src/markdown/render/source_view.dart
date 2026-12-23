@@ -167,7 +167,12 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
       context: () => context,
     )..addListener(_rebuild);
     _editor.start();
-    _editor.onFoldsChanged = () => widget.surface?.foldsChanged();
+    _editor
+      ..onFoldsChanged = (() => widget.surface?.foldsChanged())
+      ..notWritten = (edit, {cut = false}) => switch (widget.surface) {
+        final surface? => surface.notWritten(edit, cut: cut),
+        null => edit(),
+      };
     surface?.attachView(this);
     if (surface?.takePendingFolds() case final folds?) restoreFolds(folds);
     final scroll = surface?.takePendingScroll();

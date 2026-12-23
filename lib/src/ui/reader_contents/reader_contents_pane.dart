@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/device_shape.dart';
+import 'package:niman/src/ui/reader_contents/reader_bookmarks.dart';
 import 'package:niman/src/ui/reader_contents/reader_column.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_panel_body.dart';
@@ -127,6 +128,7 @@ final class _ReaderContentsScopeState extends State<ReaderContentsScope> {
             part: contents.showing,
             entries: contents.entries,
             edit: contents.edit,
+            bookmarks: contents.bookmarks,
             hosted: hosted,
             theme: widget.theme,
             child: child!,
@@ -147,6 +149,7 @@ final class _ContentsAt extends InheritedWidget {
     required this.part,
     required this.entries,
     required this.edit,
+    required this.bookmarks,
     required this.hosted,
     required this.theme,
     required super.child,
@@ -158,6 +161,7 @@ final class _ContentsAt extends InheritedWidget {
   final ReaderPanelPart? part;
   final List<ReaderContentsEntry> entries;
   final ReaderContentsEdit? edit;
+  final ReaderBookmarks? bookmarks;
   final bool hosted;
   final ThemeData? theme;
 
@@ -169,6 +173,7 @@ final class _ContentsAt extends InheritedWidget {
       part != oldWidget.part ||
       !identical(entries, oldWidget.entries) ||
       edit.shown != oldWidget.edit.shown ||
+      !identical(bookmarks, oldWidget.bookmarks) ||
       hosted != oldWidget.hosted ||
       theme != oldWidget.theme;
 }

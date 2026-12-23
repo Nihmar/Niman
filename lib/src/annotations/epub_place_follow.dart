@@ -17,6 +17,8 @@
 /// A passage that is gone keeps its link and its quote; the reader finds
 /// that its words are not at the place the link names and does not draw it
 /// (`epub_mark_places.dart`), so nothing is written into the note to say so.
+/// A bookmark is a place, not a passage: with its words gone it goes to what
+/// is there now (`epub_bookmark_moves.dart`).
 library;
 
 import 'dart:async';
@@ -218,12 +220,15 @@ final class _Plan implements EpubPlacePlan {
   EpubPlaceCounts get changing {
     var highlights = 0;
     var annotations = 0;
+    var bookmarks = 0;
     var links = 0;
     for (final note in notes) {
       for (final change in note.own) {
         if (!change.move.changes) continue;
         if (!note.companion) {
           links++;
+        } else if (change.spot.bookmark) {
+          bookmarks++;
         } else if (change.spot.highlight) {
           highlights++;
         } else if (change.spot.quote != null) {
@@ -233,7 +238,12 @@ final class _Plan implements EpubPlacePlan {
         }
       }
     }
-    return (highlights: highlights, annotations: annotations, links: links);
+    return (
+      highlights: highlights,
+      annotations: annotations,
+      bookmarks: bookmarks,
+      links: links,
+    );
   }
 
   @override

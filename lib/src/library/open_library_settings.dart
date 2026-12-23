@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/activity/activity_recorder.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
@@ -49,6 +52,7 @@ final class OpenLibrarySettings {
   /// What the books' reading is asked (#1510): [BooksSwitch.held] while no
   /// library is open or its settings are not known.
   ValueListenable<BooksSwitch> get searchBooks => _searchBooks;
+  ActivityRecorder? _activity;
   CatalogService? _catalogs;
   LibraryBooks? _books;
   LibraryShelf? _shelf;
@@ -65,6 +69,14 @@ final class OpenLibrarySettings {
   /// The open library's books as the Shelf shows them (#1522), over its
   /// index; null while none is open. Nothing is read until the Shelf asks.
   LibraryShelf? get shelf => _shelf;
+
+  /// The open library's activity record (#1576), which listens to what is
+  /// done in it; null while none is open.
+  ActivityRecorder? get activity => _activity;
+
+  /// The app came in sight or went out of it, which writes the record.
+  void seen({required bool visible}) =>
+      unawaited(_activity?.seen(visible: visible));
 
   /// The open library's settings, or the shipped defaults while none is
   /// open (T-ML-10).
@@ -136,6 +148,13 @@ final class OpenLibrarySettings {
     // over the old one goes (its downloads are cancelled).
     _books?.dispose();
     _shelf?.dispose();
+    await _activity?.close();
+    _activity = ActivityRecorder(
+      root: abs,
+      rules: config.activity,
+      device: () => _activityDevice(config),
+      answer: (choice) => config.update((c) => c.copyWith(activity: choice)),
+    );
     _shelf = shelf == null
         ? null
         : LibraryShelf(
@@ -165,8 +184,27 @@ final class OpenLibrarySettings {
     _shelf?.followSync(changes);
   }
 
-  /// Drops the library's settings: nothing is open.
-  void detach() {
+  /// The id this device writes its activity under: made here the first time,
+  /// and kept with the device's settings. Random, so that it says nothing of
+  /// the machine.
+  static Future<String> _activityDevice(LibraryConfigRepo config) async {
+    final random = Random.secure();
+    final fresh = [
+      for (var i = 0; i < 4; i++)
+        random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+    ].join();
+    await config.update(
+      (c) => c.activityDevice == null ? c.copyWith(activityDevice: fresh) : c,
+    );
+    return (await config.config).activityDevice ?? fresh;
+  }
+
+  /// Drops the library's settings: nothing is open. Completes once what was
+  /// recorded of its activity is on disk.
+  Future<void> detach() async {
+    // First, while the settings still say what is recorded.
+    final recorded = _activity?.close();
+    _activity = null;
     // A read of this library that lands late must not move what the next one
     // shows.
     _configRepo?.detach();
@@ -183,6 +221,7 @@ final class OpenLibrarySettings {
     // otherwise, so the next open never starts from the last one's.
     _features.value = const Features();
     _searchBooks.value = BooksSwitch.held;
+    await recorded;
   }
 
   static Future<void> _told(String root, List<String> files) async {}

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:meta/meta.dart';
+import 'package:niman/src/activity/activity_choice.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
@@ -124,6 +125,8 @@ final class LibraryConfig {
     this.features = const Features(),
     this.featuresReviewed = false,
     this.catalogs = const CatalogList(),
+    this.activity,
+    this.activityDevice,
     this.extra = const {},
   });
 
@@ -437,6 +440,15 @@ final class LibraryConfig {
   /// names, which travel with the library; the passwords stay on the device.
   final CatalogList catalogs;
 
+  /// What the library records of its activity (#1576); null until it was
+  /// asked. The library's, since the record travels with it.
+  final ActivityChoice? activity;
+
+  /// The id this device writes its part of the activity record under
+  /// ([deviceKeys]): random, made at the first write, and saying nothing of
+  /// the machine. Null until then.
+  final String? activityDevice;
+
   /// Keys this build does not understand, preserved verbatim.
   final Map<String, Object?> extra;
 
@@ -508,6 +520,8 @@ final class LibraryConfig {
     Features? features,
     bool? featuresReviewed,
     CatalogList? catalogs,
+    ActivityChoice? activity,
+    String? activityDevice,
   }) {
     return LibraryConfig(
       trashEnabled: trashEnabled ?? this.trashEnabled,
@@ -580,6 +594,8 @@ final class LibraryConfig {
       features: features ?? this.features,
       featuresReviewed: featuresReviewed ?? this.featuresReviewed,
       catalogs: catalogs ?? this.catalogs,
+      activity: activity ?? this.activity,
+      activityDevice: activityDevice ?? this.activityDevice,
       extra: extra,
     );
   }
@@ -636,6 +652,7 @@ final class LibraryConfig {
     'enabledEditors',
     'deviceNavigation',
     'deviceHome',
+    'activityDevice',
     ...EpubLook.keys,
     ...ComicLook.keys,
   };
@@ -750,6 +767,8 @@ final class LibraryConfig {
         features == other.features &&
         featuresReviewed == other.featuresReviewed &&
         catalogs == other.catalogs &&
+        activity == other.activity &&
+        activityDevice == other.activityDevice &&
         jsonDeepEquals(extra, other.extra);
   }
 

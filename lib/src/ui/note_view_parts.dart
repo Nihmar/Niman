@@ -63,6 +63,7 @@ import 'package:niman/src/ui/note_todo_blocks.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/note_view_adapters.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
+import 'package:niman/src/ui/note_written_words.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:path/path.dart' as p;
@@ -552,11 +553,7 @@ final class NoteViewParts {
   /// statistics, the preview text — is one code path for every mode.
   void noteChanged({required int caretLine, SourceEdit? edit}) {
     session.markEdited();
-    if (edit != null) {
-      // Before the revision moves: the count follows the edit's own lines,
-      // which is the whole point of keeping it per line.
-      session.surface?.words.edited(edit, session.surface!.buffer);
-    }
+    if (edit != null) followWords(view, session.surface, edit);
     // An undo may have brought the note back to the text the disk holds.
     saves
       ..edited()

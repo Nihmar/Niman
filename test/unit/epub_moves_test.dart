@@ -2,6 +2,8 @@
 // passage found again in the new text with the words it had, whatever was
 // done around it.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/annotations/bookmark_quote.dart';
+import 'package:niman/src/epub/edit/epub_bookmark_moves.dart';
 import 'package:niman/src/epub/edit/epub_moves.dart';
 import 'package:niman/src/epub/edit/epub_moves_blocks.dart';
 
@@ -200,6 +202,77 @@ void main() {
       final a = _md(['One more above.', _a, table]);
       final moves = ChapterMoves.between(b, a);
       expect(moves.move(4).line, 6);
+    });
+  });
+
+  group('a bookmark (#1573)', () {
+    final before = _md([_a, _b, _c]);
+    final (:line, :chars, :quote) = () {
+      final block = drawnBlocksOf(before)[1];
+      final words = firstWordsOf(block.text)!;
+      return (
+        line: block.startLine,
+        chars: (start: words.start, end: words.end),
+        quote: words.quote,
+      );
+    }();
+
+    test('goes where its words go, as a passage does', () {
+      final after = _md(['One more above.', _a, 'Note: $_b', _c]);
+      final move = ChapterMoves.between(
+        before,
+        after,
+      ).moveBookmark(line, chars: chars, quote: quote);
+      expect(move.kind, MoveKind.moved);
+      expect(_at(after, move), quote);
+    });
+
+    test('with its paragraph gone it is on the one that is there now', () {
+      final after = _md([_a, _c]);
+      final moves = ChapterMoves.between(before, after);
+      final move = moves.moveBookmark(line, chars: chars, quote: quote);
+      expect(move.kind, MoveKind.edited);
+      expect(move.line, 2);
+      expect(move.quote, firstWordsOf(_c)!.quote);
+      expect(_at(after, move), move.quote);
+      // Followed again, it is where it should be.
+      final again = moves.moveBookmark(
+        move.line,
+        chars: move.chars,
+        quote: move.quote!,
+      );
+      expect(again.kind, MoveKind.kept);
+      // The last paragraph gone, it is on the one before.
+      final last = _place(before, 'Third has');
+      final end = ChapterMoves.between(
+        before,
+        _md([_a, _b]),
+      ).moveBookmark(last.line, chars: last.chars, quote: 'Third has');
+      expect(end.line, 2);
+      expect(end.quote, quote);
+    });
+
+    test('a quote the reader wrote in is left, the place follows', () {
+      final after = _md([_a, _c]);
+      final move = ChapterMoves.between(
+        before,
+        after,
+      ).moveBookmark(line, chars: chars, quote: 'Ask about this. $quote');
+      expect(move.kind, MoveKind.moved);
+      expect(move.line, 2);
+      expect(move.chars, isNull);
+      expect(move.quote, isNull);
+    });
+
+    test('whose words are nowhere in the old text follows its line', () {
+      final after = _md(['One more above.', _a, _b, _c]);
+      final move = ChapterMoves.between(before, after).moveBookmark(
+        line,
+        chars: chars,
+        quote: 'Words of another edition altogether',
+      );
+      expect(move.kind, MoveKind.moved);
+      expect(move.line, line + 2);
     });
   });
 

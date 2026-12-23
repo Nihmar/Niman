@@ -991,6 +991,15 @@ final class BelarusianStrings extends Strings {
       : '$count анатацый ідуць за тэкстам';
 
   @override
+  String epubReviewBookmarks(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count закладка ідзе за тэкстам'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count закладкі ідуць за тэкстам'
+      : '$count закладак ідуць за тэкстам';
+
+  @override
   String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
       ? 'Абноўліваецца $count спасылка на гэту кнігу'
       : count % 10 >= 2 &&
@@ -3519,6 +3528,38 @@ final class BelarusianStrings extends Strings {
   String get annotationOpenNote => 'Адкрыць нататку';
   @override
   String get annotationFailed => 'Не ўдалося захаваць анатацыю';
+
+  @override
+  String get bookmarks => 'Закладкі';
+
+  @override
+  String get bookmark => 'Закладка';
+
+  @override
+  String get bookmarkAdd => 'Паставіць тут закладку';
+
+  @override
+  String get bookmarkRemove => 'Выдаліць закладку';
+
+  @override
+  String get bookmarkRemoved => 'Закладка выдалена';
+
+  @override
+  String get bookmarkFailed => 'Не ўдалося захаваць закладку';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Дадайце ў бібліятэку, каб захоўваць закладкі.';
+
+  @override
+  String get bookmarksFilter => 'Фільтр закладак';
+
+  @override
+  String get bookmarksEmpty =>
+      'Закладак пакуль няма. Кнопка закладкі захоўвае месца, якое вы чытаеце.';
+
+  @override
+  String get bookmarkRename => 'Перайменаваць закладку';
 
   @override
   String get movedToTrash => 'Перамешчана ў кошык';
@@ -6210,6 +6251,86 @@ final class BelarusianStrings extends Strings {
   String studyStatsStreak(int days) => 'Серыя ў днях: $days';
   @override
   String get studyStatsToday => 'Сёння';
+  @override
+  String get statisticsWeek => 'Тыдзень';
+  @override
+  String get statisticsMonth => 'Месяц';
+  @override
+  String get statisticsYear => 'Год';
+  @override
+  String get statisticsTasks => 'Выкананыя заданні';
+  @override
+  String get statisticsJournal => 'Дні ў дзённіку';
+  @override
+  String get statisticsBooks => 'Прачытаныя кнігі';
+  @override
+  String get statisticsReading => 'Час чытання';
+  @override
+  String get statisticsStudy => 'Час вывучэння';
+  @override
+  String get statisticsCards => 'Паўтораныя карткі';
+  @override
+  String get statisticsWords => 'Напісаныя словы';
+  @override
+  String get statisticsNotes => 'Створаныя заўвагі';
+  @override
+  String statisticsSince(String date) => 'ад $date';
+  @override
+  String statisticsHours(int hours) => '$hours гадз';
+  @override
+  String get statisticsFromFiles =>
+      'Заданні, дні ў дзённіку і прачытаныя кнігі лічацца з вашых '
+      'файлаў, наколькі даўно яны вядуцца.';
+  @override
+  String get statisticsFromRecord =>
+      'Іншыя лічбы лічацца ад дня, калі быў уключаны запіс.';
+  @override
+  String get statisticsNothing => 'У гэты дзень нічога';
+  @override
+  String statisticsActiveDays(int days) => 'Актыўныя дні: $days';
+  @override
+  String get statisticsLess => 'Менш';
+  @override
+  String get statisticsMore => 'Больш';
+  @override
+  String get statisticsRecorded => 'Што запісваецца';
+  @override
+  String get statisticsAskTitle =>
+      'Запісваць вашу актыўнасць у гэтай бібліятэцы?';
+  @override
+  String get statisticsAskBody =>
+      'Niman ужо лічыць заданні, дні ў дзённіку і прачытаныя кнігі з '
+      'вашых файлаў. Гэта ён можа лічыць толькі ад цяпер:';
+  @override
+  String get statisticsReadingHint =>
+      'Хвіліны ў дзень, у кнігах, PDF і коміксах';
+  @override
+  String get statisticsStudyHint => 'Хвіліны і карткі ў дзень';
+  @override
+  String get statisticsWordsHint =>
+      'Напісаныя словы і створаныя заўвагі ў дзень, ва ўсіх заўвагах';
+  @override
+  String get statisticsAskPrivacy =>
+      'Захоўваюцца толькі дзённыя сумы, у папцы бібліятэкі: без назваў '
+      'і без тэксту. Яны сінхранізуюцца разам з бібліятэкай. У '
+      'агульнай бібліятэцы гэта сумы ўсіх разам, без імёнаў.';
+  @override
+  String get statisticsRecord => 'Запісваць';
+  @override
+  String get statisticsPrevious => 'Папярэдні перыяд';
+  @override
+  String get statisticsNext => 'Наступны перыяд';
+  @override
+  String get featureAboutStatistics =>
+      'Выкананыя заданні, дні ў дзённіку, прачытаныя кнігі, а таксама '
+      'час і словы, якія вы дазволіце лічыць';
+  @override
+  String get featureOffStatistics =>
+      'Выключана: няма старонкі і нічога не запісваецца. Запісанае '
+      'застаецца';
+  @override
+  String get settingsWordsStatistics =>
+      'актыўнасць, адсочванне, час чытання, словы, прыватнасць';
   @override
   String get settingsNewCardsPerDay => 'Новых картак у дзень';
   @override

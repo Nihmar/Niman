@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/flashcards/deck.dart';
 import 'package:niman/src/flashcards/grade.dart';
 import 'package:niman/src/flashcards/review_state.dart';
@@ -180,6 +181,40 @@ void main() {
     expect(find.text('begin'), findsOneWidget);
     // A new card's undo takes it back to never reviewed.
     expect(reviews.writes.last, ('begin', null));
+  });
+
+  testWidgets('a study tells the activity record its time and its cards '
+      '(#1576)', (tester) async {
+    final told = <ActivityEvent>[];
+    final events = ActivityFeed.events.listen(told.add);
+    addTearDown(events.cancel);
+    int cards() => [
+      for (final event in told)
+        if (event is CardsReviewed) event.cards,
+    ].fold(0, (a, b) => a + b);
+
+    final run = await show(tester);
+    expect(told.single, isA<StudyMoved>(), reason: 'it is on screen');
+    run
+      ..show()
+      ..grade(.again)
+      ..show()
+      ..grade(.good);
+    expect(cards(), 2);
+    run.undo();
+    expect(cards(), 1, reason: 'a grade taken back');
+    expect(told.last, isA<StudyMoved>());
+    // The same card again is the same card, and the last one ends the time.
+    while (!run.session.isDone) {
+      run
+        ..show()
+        ..grade(.good);
+    }
+    expect(cards(), 2);
+    expect(told.last, isA<StudyLeft>());
+    final count = told.length;
+    run.end();
+    expect(told, hasLength(count), reason: 'it had ended');
   });
 
   testWidgets('the summary: the counts, the next cards, Next deck', (

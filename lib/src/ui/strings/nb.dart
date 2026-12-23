@@ -964,6 +964,11 @@ final class NorwegianStrings extends Strings {
       : '$count merknader følger teksten';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 bokmerke følger teksten'
+      : '$count bokmerker følger teksten';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 lenke til denne boken oppdateres'
       : '$count lenker til denne boken oppdateres';
@@ -3457,6 +3462,38 @@ final class NorwegianStrings extends Strings {
   String get annotationOpenNote => 'Åpne notat';
   @override
   String get annotationFailed => 'Merknaden kunne ikke lagres';
+
+  @override
+  String get bookmarks => 'Bokmerker';
+
+  @override
+  String get bookmark => 'Bokmerke';
+
+  @override
+  String get bookmarkAdd => 'Sett et bokmerke her';
+
+  @override
+  String get bookmarkRemove => 'Fjern bokmerket';
+
+  @override
+  String get bookmarkRemoved => 'Bokmerket er fjernet';
+
+  @override
+  String get bookmarkFailed => 'Bokmerket kunne ikke lagres';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Legg til i biblioteket for å ta vare på bokmerker.';
+
+  @override
+  String get bookmarksFilter => 'Filtrer bokmerker';
+
+  @override
+  String get bookmarksEmpty =>
+      'Ingen bokmerker ennå. Bokmerkeknappen tar vare på stedet du leser.';
+
+  @override
+  String get bookmarkRename => 'Gi bokmerket nytt navn';
 
   @override
   String get movedToTrash => 'Flyttet til papirkorg';
@@ -6118,6 +6155,86 @@ final class NorwegianStrings extends Strings {
   String studyStatsStreak(int days) => 'Rekke i dager: $days';
   @override
   String get studyStatsToday => 'I dag';
+  @override
+  String get statisticsWeek => 'Uke';
+  @override
+  String get statisticsMonth => 'Måned';
+  @override
+  String get statisticsYear => 'År';
+  @override
+  String get statisticsTasks => 'Oppgaver utført';
+  @override
+  String get statisticsJournal => 'Dagbokdager';
+  @override
+  String get statisticsBooks => 'Bøker lest ferdig';
+  @override
+  String get statisticsReading => 'Lesetid';
+  @override
+  String get statisticsStudy => 'Studietid';
+  @override
+  String get statisticsCards => 'Kort repetert';
+  @override
+  String get statisticsWords => 'Ord skrevet';
+  @override
+  String get statisticsNotes => 'Notater opprettet';
+  @override
+  String statisticsSince(String date) => 'siden $date';
+  @override
+  String statisticsHours(int hours) => '$hours t';
+  @override
+  String get statisticsFromFiles =>
+      'Oppgaver, dagbokdager og ferdigleste bøker telles fra filene '
+      'dine, så langt tilbake som de går.';
+  @override
+  String get statisticsFromRecord =>
+      'De andre tallene telles fra dagen registreringen ble slått på.';
+  @override
+  String get statisticsNothing => 'Ingenting denne dagen';
+  @override
+  String statisticsActiveDays(int days) => 'Aktive dager: $days';
+  @override
+  String get statisticsLess => 'Mindre';
+  @override
+  String get statisticsMore => 'Mer';
+  @override
+  String get statisticsRecorded => 'Hva som registreres';
+  @override
+  String get statisticsAskTitle =>
+      'Registrere aktiviteten din i dette biblioteket?';
+  @override
+  String get statisticsAskBody =>
+      'Niman teller allerede oppgaver, dagbokdager og ferdigleste '
+      'bøker fra filene dine. Dette kan først telles fra nå av:';
+  @override
+  String get statisticsReadingHint =>
+      'Minutter per dag, i bøker, PDF-er og tegneserier';
+  @override
+  String get statisticsStudyHint => 'Minutter og kort per dag';
+  @override
+  String get statisticsWordsHint =>
+      'Skrevne ord og opprettede notater per dag, for alle notater';
+  @override
+  String get statisticsAskPrivacy =>
+      'Bare daglige totaler lagres, i bibliotekets egen mappe: ingen '
+      'titler, ingen tekst. De synkroniseres med biblioteket. I et '
+      'delt bibliotek er de alles til sammen, uten navn.';
+  @override
+  String get statisticsRecord => 'Registrer';
+  @override
+  String get statisticsPrevious => 'Forrige periode';
+  @override
+  String get statisticsNext => 'Neste periode';
+  @override
+  String get featureAboutStatistics =>
+      'Utførte oppgaver, dagbokdager, ferdigleste bøker, og tiden og '
+      'ordene du lar den telle';
+  @override
+  String get featureOffStatistics =>
+      'Av: ingen side, og ingenting registreres. Det som er '
+      'registrert, blir værende';
+  @override
+  String get settingsWordsStatistics =>
+      'aktivitet, sporing, lesetid, ord, personvern';
   @override
   String get settingsNewCardsPerDay => 'Nye kort per dag';
   @override

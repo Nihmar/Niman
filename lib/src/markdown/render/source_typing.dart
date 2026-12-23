@@ -53,6 +53,7 @@ final class SourceTyping {
     required this._swallowedBreak,
     required this._tableEnter,
     required this._onPaste,
+    required this._notWritten,
     this._paragraphKeys = _never,
   });
 
@@ -103,6 +104,9 @@ final class SourceTyping {
 
   /// What takes the clipboard before the text does, or null.
   final Future<bool> Function()? Function() _onPaste;
+
+  /// Makes an edit of the clipboard's, told apart from what is typed.
+  final void Function(void Function() edit, {bool cut}) _notWritten;
 
   /// Whether Enter, Backspace and a paste are a book's (#1535).
   final bool Function() _paragraphKeys;
@@ -523,7 +527,10 @@ final class SourceTyping {
       await Clipboard.setData(ClipboardData(text: text));
     }
     // A cut is a decision: not a step of the deleting before it (#1339).
-    _replace(selection.start, selection.end, '', alone: true);
+    _notWritten(
+      () => _replace(selection.start, selection.end, '', alone: true),
+      cut: true,
+    );
   }
 
   /// Inserts the clipboard's text at the caret, replacing the selection —
@@ -540,6 +547,8 @@ final class SourceTyping {
     // The caret goes after what the note *stored*: a Windows clipboard's
     // `\r\n` pasted into an LF note is shorter than the text that was copied.
     // A paste is a step of its own, not typing the next keys go on with.
-    _replace(selection.start, selection.end, text, alone: true);
+    _notWritten(
+      () => _replace(selection.start, selection.end, text!, alone: true),
+    );
   }
 }

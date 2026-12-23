@@ -975,6 +975,11 @@ final class IcelandicStrings extends Strings {
       : '$count athugasemdir fylgja textanum';
 
   @override
+  String epubReviewBookmarks(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count bókamerki fylgir textanum'
+      : '$count bókamerki fylgja textanum';
+
+  @override
   String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
       ? '$count tengill á þessa bók er uppfærður'
       : '$count tenglar á þessa bók eru uppfærðir';
@@ -3487,6 +3492,39 @@ final class IcelandicStrings extends Strings {
   String get annotationOpenNote => 'Opna glósu';
   @override
   String get annotationFailed => 'Ekki tókst að vista athugasemdina';
+
+  @override
+  String get bookmarks => 'Bókamerki';
+
+  @override
+  String get bookmark => 'Bókamerki';
+
+  @override
+  String get bookmarkAdd => 'Setja bókamerki hér';
+
+  @override
+  String get bookmarkRemove => 'Fjarlægja bókamerki';
+
+  @override
+  String get bookmarkRemoved => 'Bókamerki fjarlægt';
+
+  @override
+  String get bookmarkFailed => 'Ekki tókst að vista bókamerkið';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Bættu þessu við safnið til að geyma bókamerki.';
+
+  @override
+  String get bookmarksFilter => 'Sía bókamerki';
+
+  @override
+  String get bookmarksEmpty =>
+      'Engin bókamerki enn. Bókamerkjahnappurinn geymir staðinn sem þú ert að '
+      'lesa.';
+
+  @override
+  String get bookmarkRename => 'Endurnefna bókamerki';
 
   @override
   String get movedToTrash => 'Fært í korpu';
@@ -6148,6 +6186,84 @@ final class IcelandicStrings extends Strings {
   String studyStatsStreak(int days) => 'Röð í dögum: $days';
   @override
   String get studyStatsToday => 'Í dag';
+  @override
+  String get statisticsWeek => 'Vika';
+  @override
+  String get statisticsMonth => 'Mánuður';
+  @override
+  String get statisticsYear => 'Ár';
+  @override
+  String get statisticsTasks => 'Verkefnum lokið';
+  @override
+  String get statisticsJournal => 'Dagbókardagar';
+  @override
+  String get statisticsBooks => 'Bókum lokið';
+  @override
+  String get statisticsReading => 'Lestrartími';
+  @override
+  String get statisticsStudy => 'Námstími';
+  @override
+  String get statisticsCards => 'Spjöld rifjuð upp';
+  @override
+  String get statisticsWords => 'Orð skrifuð';
+  @override
+  String get statisticsNotes => 'Minnisblöð búin til';
+  @override
+  String statisticsSince(String date) => 'síðan $date';
+  @override
+  String statisticsHours(int hours) => '$hours klst.';
+  @override
+  String get statisticsFromFiles =>
+      'Verkefni, dagbókardagar og loknar bækur eru talin úr skránum '
+      'þínum, eins langt aftur og þær ná.';
+  @override
+  String get statisticsFromRecord =>
+      'Hinar tölurnar eru taldar frá deginum sem skráning var kveikt.';
+  @override
+  String get statisticsNothing => 'Ekkert þennan dag';
+  @override
+  String statisticsActiveDays(int days) => 'Virkir dagar: $days';
+  @override
+  String get statisticsLess => 'Minna';
+  @override
+  String get statisticsMore => 'Meira';
+  @override
+  String get statisticsRecorded => 'Hvað er skráð';
+  @override
+  String get statisticsAskTitle => 'Skrá virkni þína í þessu bókasafni?';
+  @override
+  String get statisticsAskBody =>
+      'Niman telur nú þegar verkefni, dagbókardaga og loknar bækur úr '
+      'skránum þínum. Þetta er aðeins hægt að telja héðan í frá:';
+  @override
+  String get statisticsReadingHint =>
+      'Mínútur á dag, í bókum, PDF-skjölum og myndasögum';
+  @override
+  String get statisticsStudyHint => 'Mínútur og spjöld á dag';
+  @override
+  String get statisticsWordsHint =>
+      'Skrifuð orð og ný minnisblöð á dag, í öllum minnisblöðum';
+  @override
+  String get statisticsAskPrivacy =>
+      'Aðeins daglegar heildartölur eru geymdar, í möppu bókasafnsins: '
+      'engir titlar, enginn texti. Þær samstillast með bókasafninu. Í '
+      'sameiginlegu bókasafni eru þær allra saman, án nafna.';
+  @override
+  String get statisticsRecord => 'Skrá';
+  @override
+  String get statisticsPrevious => 'Fyrra tímabil';
+  @override
+  String get statisticsNext => 'Næsta tímabil';
+  @override
+  String get featureAboutStatistics =>
+      'Lokin verkefni, dagbókardagar, loknar bækur, og tíminn og orðin '
+      'sem þú leyfir því að telja';
+  @override
+  String get featureOffStatistics =>
+      'Slökkt: engin síða og ekkert er skráð. Það sem var skráð helst';
+  @override
+  String get settingsWordsStatistics =>
+      'virkni, skráning, lestrartími, orð, persónuvernd';
   @override
   String get settingsNewCardsPerDay => 'Ný spjöld á dag';
   @override

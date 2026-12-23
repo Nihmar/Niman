@@ -9,7 +9,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/epub/epub_looks.dart';
+import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
@@ -50,6 +52,7 @@ void main() {
     WidgetTester tester,
     String path, {
     FakeReadAloudEngine? engine,
+    ReadingPositions? positions,
   }) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(
@@ -59,6 +62,7 @@ void main() {
               path: path,
               cacheDir: () async => p.join(dir.path, 'cache'),
               readAloud: engine,
+              positions: positions,
             ),
           ),
         ),
@@ -125,6 +129,36 @@ void main() {
     expect(row, findsOneWidget);
     expect(engine.hides, 1);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the voice moves the reading time on, until it is paused '
+      '(#1576)', (tester) async {
+    final told = <ActivityEvent>[];
+    final events = ActivityFeed.events.listen(told.add);
+    addTearDown(events.cancel);
+    final engine = FakeReadAloudEngine();
+    await pump(
+      tester,
+      book(),
+      engine: engine,
+      positions: ReadingPositions(dir.path),
+    );
+    List<bool> aloud() => [
+      for (final event in told)
+        if (event is ReaderMoved) event.aloud,
+    ];
+    expect(aloud(), isNotEmpty, reason: 'the book was set');
+    expect(aloud(), everyElement(isFalse));
+
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(aloud().last, isTrue);
+    await tester.tap(player);
+    await tester.pumpAndSettle();
+    expect(aloud().last, isFalse, reason: 'paused');
+
+    await tester.pumpWidget(const SizedBox());
+    expect(told.last, isA<ReaderLeft>());
   });
 
   testWidgets('no voice for the language: it says so, and leads to one', (

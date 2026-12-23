@@ -970,6 +970,11 @@ final class BasqueStrings extends Strings {
       : '$count oharpen testuari jarraitzen diote';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? 'Laster-marka 1 testuari jarraitzen dio'
+      : '$count laster-marka testuari jarraitzen diote';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? 'Liburu honetarako esteka 1 eguneratzen da'
       : 'Liburu honetarako $count esteka eguneratzen dira';
@@ -3501,6 +3506,39 @@ final class BasqueStrings extends Strings {
   String get annotationOpenNote => 'Ireki oharra';
   @override
   String get annotationFailed => 'Ezin izan da oharpena gorde';
+
+  @override
+  String get bookmarks => 'Laster-markak';
+
+  @override
+  String get bookmark => 'Laster-marka';
+
+  @override
+  String get bookmarkAdd => 'Jarri laster-marka hemen';
+
+  @override
+  String get bookmarkRemove => 'Kendu laster-marka';
+
+  @override
+  String get bookmarkRemoved => 'Laster-marka kendu da';
+
+  @override
+  String get bookmarkFailed => 'Ezin izan da laster-marka gorde';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Gehitu liburutegira laster-markak gordetzeko.';
+
+  @override
+  String get bookmarksFilter => 'Iragazi laster-markak';
+
+  @override
+  String get bookmarksEmpty =>
+      'Oraindik ez dago laster-markarik. Laster-markaren botoiak irakurtzen '
+      'ari zaren lekua gordetzen du.';
+
+  @override
+  String get bookmarkRename => 'Aldatu laster-markaren izena';
 
   @override
   String get movedToTrash => 'Zakarrontzira mugitua';
@@ -6213,6 +6251,89 @@ final class BasqueStrings extends Strings {
   String studyStatsStreak(int days) => 'Segida egunetan: $days';
   @override
   String get studyStatsToday => 'Gaur';
+  @override
+  String get statisticsWeek => 'Astea';
+  @override
+  String get statisticsMonth => 'Hilabetea';
+  @override
+  String get statisticsYear => 'Urtea';
+  @override
+  String get statisticsTasks => 'Egindako zereginak';
+  @override
+  String get statisticsJournal => 'Egunkariko egunak';
+  @override
+  String get statisticsBooks => 'Amaitutako liburuak';
+  @override
+  String get statisticsReading => 'Irakurtzeko denbora';
+  @override
+  String get statisticsStudy => 'Ikasteko denbora';
+  @override
+  String get statisticsCards => 'Errepasatutako txartelak';
+  @override
+  String get statisticsWords => 'Idatzitako hitzak';
+  @override
+  String get statisticsNotes => 'Sortutako oharrak';
+  @override
+  String statisticsSince(String date) => '$date geroztik';
+  @override
+  String statisticsHours(int hours) => '$hours h';
+  @override
+  String get statisticsFromFiles =>
+      'Zereginak, egunkariko egunak eta amaitutako liburuak zure '
+      'fitxategietatik zenbatzen dira, haiek iristen diren arte.';
+  @override
+  String get statisticsFromRecord =>
+      'Beste zenbakiak erregistroa aktibatu zen egunetik zenbatzen '
+      'dira.';
+  @override
+  String get statisticsNothing => 'Ezer ez egun honetan';
+  @override
+  String statisticsActiveDays(int days) => 'Egun aktiboak: $days';
+  @override
+  String get statisticsLess => 'Gutxiago';
+  @override
+  String get statisticsMore => 'Gehiago';
+  @override
+  String get statisticsRecorded => 'Zer erregistratzen den';
+  @override
+  String get statisticsAskTitle =>
+      'Zure jarduera erregistratu liburutegi honetan?';
+  @override
+  String get statisticsAskBody =>
+      'Nimanek zereginak, egunkariko egunak eta amaitutako liburuak '
+      'zenbatzen ditu jada zure fitxategietatik. Hauek hemendik '
+      'aurrera bakarrik zenba ditzake:';
+  @override
+  String get statisticsReadingHint =>
+      'Minutuak egunean, liburu, PDF eta komikietan';
+  @override
+  String get statisticsStudyHint => 'Minutuak eta txartelak egunean';
+  @override
+  String get statisticsWordsHint =>
+      'Idatzitako hitzak eta sortutako oharrak egunean, ohar guztietan';
+  @override
+  String get statisticsAskPrivacy =>
+      'Eguneko guztizkoak bakarrik gordetzen dira, liburutegiaren '
+      'karpetan: ez izenbururik, ez testurik. Liburutegiarekin '
+      'sinkronizatzen dira. Partekatutako liburutegi batean guztionak '
+      'dira batera, izenik gabe.';
+  @override
+  String get statisticsRecord => 'Erregistratu';
+  @override
+  String get statisticsPrevious => 'Aurreko aldia';
+  @override
+  String get statisticsNext => 'Hurrengo aldia';
+  @override
+  String get featureAboutStatistics =>
+      'Egindako zereginak, egunkariko egunak, amaitutako liburuak, eta '
+      'zenbatzen uzten dituzun denbora eta hitzak';
+  @override
+  String get featureOffStatistics =>
+      'Itzalita: orririk ez, eta ez da ezer erregistratzen. '
+      'Erregistratutakoa gordeta geratzen da';
+  @override
+  String get settingsWordsStatistics =>
+      'jarduera, jarraipena, irakurtzeko denbora, hitzak, pribatutasuna';
   @override
   String get settingsNewCardsPerDay => 'Txartel berriak eguneko';
   @override

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/activity/library_activity.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
@@ -248,6 +249,9 @@ final class OpenLibraryPreferences implements LibraryPreferences {
 
   @override
   CatalogService? get catalogs => _settings.catalogs;
+
+  @override
+  LibraryActivity? get activity => _settings.activity;
 
   @override
   LibraryBooks? get books => _settings.books;

@@ -1,13 +1,14 @@
 /// What a file's pane asks to mark where the file was annotated (#285),
-/// and to highlight it (#626).
+/// to highlight it (#626) and to bookmark it (#1573).
 library;
 
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
+import 'package:niman/src/annotations/bookmark_notes.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 
 /// The marks of the open library's files, the way to their notes, and
-/// what changes a highlight.
+/// what changes a highlight or a bookmark.
 abstract interface class AnnotationMarkSource {
   /// Where the file at library-relative [path] was annotated.
   Future<List<AnnotationMark>> marksOf(String path);
@@ -39,4 +40,17 @@ abstract interface class AnnotationMarkSource {
 
   /// Turns the highlight [mark] into an annotation saying [comment].
   Future<void> annotateHighlight(AnnotationMark mark, String comment);
+
+  /// Keeps [bookmark] in the companion note of its file.
+  Future<void> addBookmark(Annotation bookmark);
+
+  /// Names the bookmark [mark] [name].
+  Future<void> renameBookmark(AnnotationMark mark, String name);
+
+  /// Takes the bookmark [mark] out of its note; the answer is what puts it
+  /// back ([putBackBookmark]).
+  Future<RemovedBookmark> removeBookmark(AnnotationMark mark);
+
+  /// Puts back a bookmark just taken out.
+  Future<void> putBackBookmark(RemovedBookmark removed);
 }

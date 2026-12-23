@@ -1004,6 +1004,10 @@ final class FrenchStrings extends Strings {
       : '$count annotations suivent le texte';
 
   @override
+  String epubReviewBookmarks(int count) =>
+      count == 1 ? '1 signet suit le texte' : '$count signets suivent le texte';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 lien vers ce livre est mis à jour'
       : '$count liens vers ce livre sont mis à jour';
@@ -3590,6 +3594,39 @@ final class FrenchStrings extends Strings {
   String get annotationOpenNote => 'Ouvrir la note';
   @override
   String get annotationFailed => "L'annotation n'a pas pu être enregistrée";
+
+  @override
+  String get bookmarks => 'Signets';
+
+  @override
+  String get bookmark => 'Signet';
+
+  @override
+  String get bookmarkAdd => 'Mettre un signet ici';
+
+  @override
+  String get bookmarkRemove => 'Retirer le signet';
+
+  @override
+  String get bookmarkRemoved => 'Signet retiré';
+
+  @override
+  String get bookmarkFailed => 'Le signet n’a pas pu être enregistré';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Ajoutez-le à la bibliothèque pour garder des signets.';
+
+  @override
+  String get bookmarksFilter => 'Filtrer les signets';
+
+  @override
+  String get bookmarksEmpty =>
+      'Aucun signet pour l’instant. Le bouton du signet garde l’endroit que '
+      'vous lisez.';
+
+  @override
+  String get bookmarkRename => 'Renommer le signet';
 
   @override
   String get movedToTrash => 'Mis à la corbeille';
@@ -6333,6 +6370,90 @@ final class FrenchStrings extends Strings {
   String studyStatsStreak(int days) => 'Série en jours : $days';
   @override
   String get studyStatsToday => "Aujourd'hui";
+  @override
+  String get statisticsWeek => 'Semaine';
+  @override
+  String get statisticsMonth => 'Mois';
+  @override
+  String get statisticsYear => 'Année';
+  @override
+  String get statisticsTasks => 'Tâches terminées';
+  @override
+  String get statisticsJournal => 'Jours de journal';
+  @override
+  String get statisticsBooks => 'Livres terminés';
+  @override
+  String get statisticsReading => 'Temps de lecture';
+  @override
+  String get statisticsStudy => 'Temps de révision';
+  @override
+  String get statisticsCards => 'Cartes révisées';
+  @override
+  String get statisticsWords => 'Mots écrits';
+  @override
+  String get statisticsNotes => 'Notes créées';
+  @override
+  String statisticsSince(String date) => 'depuis le $date';
+  @override
+  String statisticsHours(int hours) => '$hours h';
+  @override
+  String get statisticsFromFiles =>
+      'Les tâches, les jours de journal et les livres terminés sont '
+      'comptés d’après vos fichiers, aussi loin qu’ils remontent.';
+  @override
+  String get statisticsFromRecord =>
+      'Les autres nombres sont comptés à partir du jour où '
+      'l’enregistrement a été activé.';
+  @override
+  String get statisticsNothing => 'Rien ce jour-là';
+  @override
+  String statisticsActiveDays(int days) => 'Jours actifs : $days';
+  @override
+  String get statisticsLess => 'Moins';
+  @override
+  String get statisticsMore => 'Plus';
+  @override
+  String get statisticsRecorded => 'Ce qui est enregistré';
+  @override
+  String get statisticsAskTitle =>
+      'Enregistrer votre activité dans cette bibliothèque ?';
+  @override
+  String get statisticsAskBody =>
+      'Niman compte déjà les tâches, les jours de journal et les '
+      'livres terminés d’après vos fichiers. Ceci ne peut être compté '
+      'qu’à partir de maintenant :';
+  @override
+  String get statisticsReadingHint =>
+      'Minutes par jour, dans les livres, les PDF et les bandes '
+      'dessinées';
+  @override
+  String get statisticsStudyHint => 'Minutes et cartes par jour';
+  @override
+  String get statisticsWordsHint =>
+      'Mots écrits et notes créées par jour, toutes notes confondues';
+  @override
+  String get statisticsAskPrivacy =>
+      'Seuls des totaux quotidiens sont conservés, dans le dossier de '
+      'la bibliothèque : ni titres, ni texte. Ils se synchronisent '
+      'avec la bibliothèque. Dans une bibliothèque partagée, ce sont '
+      'ceux de tout le monde ensemble, sans noms.';
+  @override
+  String get statisticsRecord => 'Enregistrer';
+  @override
+  String get statisticsPrevious => 'Période précédente';
+  @override
+  String get statisticsNext => 'Période suivante';
+  @override
+  String get featureAboutStatistics =>
+      'Tâches terminées, jours de journal, livres terminés, et le '
+      'temps et les mots que vous laissez compter';
+  @override
+  String get featureOffStatistics =>
+      'Désactivé : pas de page, et rien n’est enregistré. Ce qui a été '
+      'enregistré reste';
+  @override
+  String get settingsWordsStatistics =>
+      'activité, suivi, temps de lecture, mots, confidentialité';
   @override
   String get settingsNewCardsPerDay => 'Nouvelles cartes par jour';
   @override

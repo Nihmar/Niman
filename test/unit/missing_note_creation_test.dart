@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
@@ -36,8 +37,13 @@ void main() {
     test('a note in folders the library lacks makes them first', () async {
       final create = missingNoteCreatorFor(session)!;
 
+      final told = <ActivityEvent>[];
+      final events = ActivityFeed.events.listen(told.add);
+      addTearDown(events.cancel);
+
       final made = await create('Projects/Laws/Three laws.md');
 
+      expect(told.single, isA<NoteMade>(), reason: 'a note created (#1576)');
       expect(made, 'Projects/Laws/Three laws.md');
       expect(await session.find('Projects'), isNotNull);
       expect((await session.find('Projects/Laws'))!.isDir, isTrue);

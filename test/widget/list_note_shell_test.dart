@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 
@@ -53,9 +54,14 @@ void main() {
     await tester.tap(find.byKey(const Key('new-list-note-action')));
     await settle(tester);
     expect(find.byType(AlertDialog), findsOneWidget);
+    final made = <ActivityEvent>[];
+    final events = ActivityFeed.events.listen(made.add);
+    addTearDown(events.cancel);
     await tester.enterText(dialogField(), 'Groceries');
     await tester.tap(find.text('OK'));
     await settle(tester);
+    // Its folder was made too, and is no note.
+    expect(made.whereType<NoteMade>(), hasLength(1));
 
     // The configured folder was created and the note landed in it.
     expect(await controller.ops!.find('Lists'), isNotNull);

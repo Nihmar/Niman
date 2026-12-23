@@ -941,6 +941,11 @@ final class HindiStrings extends Strings {
       : '$count एनोटेशन पाठ के साथ चलते हैं';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 बुकमार्क पाठ के साथ चलता है'
+      : '$count बुकमार्क पाठ के साथ चलते हैं';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? 'इस किताब का 1 लिंक अपडेट होता है'
       : 'इस किताब के $count लिंक अपडेट होते हैं';
@@ -3417,6 +3422,39 @@ final class HindiStrings extends Strings {
   String get annotationOpenNote => 'नोट खोलें';
   @override
   String get annotationFailed => 'एनोटेशन सहेजा नहीं जा सका';
+
+  @override
+  String get bookmarks => 'बुकमार्क';
+
+  @override
+  String get bookmark => 'बुकमार्क';
+
+  @override
+  String get bookmarkAdd => 'यहाँ बुकमार्क लगाएँ';
+
+  @override
+  String get bookmarkRemove => 'बुकमार्क हटाएँ';
+
+  @override
+  String get bookmarkRemoved => 'बुकमार्क हटाया गया';
+
+  @override
+  String get bookmarkFailed => 'बुकमार्क सहेजा नहीं जा सका';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'बुकमार्क रखने के लिए इसे लाइब्रेरी में जोड़ें।';
+
+  @override
+  String get bookmarksFilter => 'बुकमार्क फ़िल्टर करें';
+
+  @override
+  String get bookmarksEmpty =>
+      'अभी कोई बुकमार्क नहीं है। बुकमार्क बटन उस जगह को याद रखता है जिसे आप '
+      'पढ़ रहे हैं।';
+
+  @override
+  String get bookmarkRename => 'बुकमार्क का नाम बदलें';
 
   @override
   String get movedToTrash => 'ट्रैश में गया';
@@ -6054,6 +6092,86 @@ final class HindiStrings extends Strings {
   String studyStatsStreak(int days) => 'दिनों में लगातार क्रम: $days';
   @override
   String get studyStatsToday => 'आज';
+  @override
+  String get statisticsWeek => 'सप्ताह';
+  @override
+  String get statisticsMonth => 'महीना';
+  @override
+  String get statisticsYear => 'साल';
+  @override
+  String get statisticsTasks => 'पूरे किए कार्य';
+  @override
+  String get statisticsJournal => 'डायरी के दिन';
+  @override
+  String get statisticsBooks => 'पूरी की गई किताबें';
+  @override
+  String get statisticsReading => 'पढ़ने का समय';
+  @override
+  String get statisticsStudy => 'अध्ययन का समय';
+  @override
+  String get statisticsCards => 'दोहराए गए कार्ड';
+  @override
+  String get statisticsWords => 'लिखे गए शब्द';
+  @override
+  String get statisticsNotes => 'बनाए गए नोट';
+  @override
+  String statisticsSince(String date) => '$date से';
+  @override
+  String statisticsHours(int hours) => '$hours घंटे';
+  @override
+  String get statisticsFromFiles =>
+      'कार्य, डायरी के दिन और पूरी की गई किताबें आपकी फ़ाइलों से गिनी '
+      'जाती हैं, जितनी पीछे तक वे जाती हैं।';
+  @override
+  String get statisticsFromRecord =>
+      'बाकी संख्याएँ उस दिन से गिनी जाती हैं जब रिकॉर्डिंग चालू की गई।';
+  @override
+  String get statisticsNothing => 'इस दिन कुछ नहीं';
+  @override
+  String statisticsActiveDays(int days) => 'सक्रिय दिन: $days';
+  @override
+  String get statisticsLess => 'कम';
+  @override
+  String get statisticsMore => 'ज़्यादा';
+  @override
+  String get statisticsRecorded => 'क्या रिकॉर्ड होता है';
+  @override
+  String get statisticsAskTitle =>
+      'इस लाइब्रेरी में आपकी गतिविधि रिकॉर्ड करें?';
+  @override
+  String get statisticsAskBody =>
+      'Niman कार्य, डायरी के दिन और पूरी की गई किताबें पहले से ही आपकी '
+      'फ़ाइलों से गिनता है। इन्हें वह केवल अब से गिन सकता है:';
+  @override
+  String get statisticsReadingHint =>
+      'प्रतिदिन मिनट, किताबों, PDF और कॉमिक्स में';
+  @override
+  String get statisticsStudyHint => 'प्रतिदिन मिनट और कार्ड';
+  @override
+  String get statisticsWordsHint =>
+      'प्रतिदिन लिखे गए शब्द और बनाए गए नोट, सभी नोट मिलाकर';
+  @override
+  String get statisticsAskPrivacy =>
+      'केवल दैनिक योग रखे जाते हैं, लाइब्रेरी के अपने फ़ोल्डर में: कोई '
+      'शीर्षक नहीं, कोई टेक्स्ट नहीं। वे लाइब्रेरी के साथ सिंक होते '
+      'हैं। साझा लाइब्रेरी में वे सबके मिलाकर होते हैं, बिना नामों के।';
+  @override
+  String get statisticsRecord => 'रिकॉर्ड करें';
+  @override
+  String get statisticsPrevious => 'पिछली अवधि';
+  @override
+  String get statisticsNext => 'अगली अवधि';
+  @override
+  String get featureAboutStatistics =>
+      'पूरे किए कार्य, डायरी के दिन, पूरी की गई किताबें, और वह समय और '
+      'शब्द जिन्हें आप गिनने दें';
+  @override
+  String get featureOffStatistics =>
+      'बंद: कोई पेज नहीं, और कुछ रिकॉर्ड नहीं होता। जो रिकॉर्ड हुआ वह '
+      'बना रहता है';
+  @override
+  String get settingsWordsStatistics =>
+      'गतिविधि, ट्रैकिंग, पढ़ने का समय, शब्द, गोपनीयता';
   @override
   String get settingsNewCardsPerDay => 'प्रतिदिन नए कार्ड';
   @override

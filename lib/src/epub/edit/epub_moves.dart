@@ -306,20 +306,57 @@ final class ChapterMoves {
   /// after it is.
   int nearestLine(int line) {
     if (unchanged) return line;
-    if (_new.isEmpty) return 0;
+    final near = _nearest(line);
+    if (near == null) return 0;
+    final (:block, :from) = near;
+    return switch (from) {
+      0 => _lineIn(block, line - _old[_blockAt(_old, line)].startLine),
+      > 0 => _new[block].startLine,
+      _ => _new[block].endLine - 1,
+    };
+  }
+
+  /// The paragraph of the new text [nearestLine] is in: its first line, and
+  /// what it is drawn as. Null when nothing of the old text is left.
+  ({int line, String text})? nearestBlock(int line) {
+    final near = unchanged ? null : _nearest(line);
+    if (near == null) return null;
+    final block = _new[near.block];
+    return (line: block.startLine, text: block.text);
+  }
+
+  /// The words of the old text at [chars] of the paragraph at [line], as a
+  /// quote compares them; null when it has no such characters.
+  String? oldWords(int line, ({int start, int end}) chars) {
     final at = _blockAt(_old, line);
-    if (at < 0) return 0;
+    if (at < 0) return null;
+    final text = _old[at].text;
+    if (chars.start < 0 ||
+        chars.start >= chars.end ||
+        chars.end > text.length) {
+      return null;
+    }
+    return QuoteKey.of(text.substring(chars.start, chars.end)).text;
+  }
+
+  /// The new block nearest to [line] of the old text, and which way it was
+  /// found: `from` is 0 for the block's own, 1 for the one of a block after
+  /// it, -1 for the one of a block before it.
+  ({int block, int from})? _nearest(int line) {
+    if (_new.isEmpty) return null;
+    final at = _blockAt(_old, line);
+    if (at < 0) return null;
     final home = _homeOf(at);
-    if (home >= 0) return _lineIn(home, line - _old[at].startLine);
+    if (home >= 0) return (block: home, from: 0);
     for (var next = at + 1; next < _old.length; next++) {
       final found = _homeOf(next);
-      if (found >= 0) return _new[found].startLine;
+      if (found >= 0) return (block: found, from: 1);
     }
     for (var before = at - 1; before >= 0; before--) {
       final found = _homeOf(before);
-      if (found >= 0) return _new[found].endLine - 1;
+      if (found >= 0) return (block: found, from: -1);
     }
-    return 0;
+    return null;
   }
 
   /// Whether a mark was made against the new text, or followed already: its

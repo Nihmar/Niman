@@ -998,6 +998,13 @@ final class RomanianStrings extends Strings {
       : '$count adnotări urmează textul';
 
   @override
+  String epubReviewBookmarks(int count) => count == 1
+      ? '1 semn de carte urmează textul'
+      : count % 100 >= 20 || count % 100 == 0
+      ? '$count de semne de carte urmează textul'
+      : '$count semne de carte urmează textul';
+
+  @override
   String epubReviewLinks(int count) => count == 1
       ? '1 link către această carte este actualizat'
       : count % 100 >= 20 || count % 100 == 0
@@ -3540,6 +3547,39 @@ final class RomanianStrings extends Strings {
   String get annotationOpenNote => 'Deschide notița';
   @override
   String get annotationFailed => 'Adnotarea nu a putut fi salvată';
+
+  @override
+  String get bookmarks => 'Semne de carte';
+
+  @override
+  String get bookmark => 'Semn de carte';
+
+  @override
+  String get bookmarkAdd => 'Pune un semn de carte aici';
+
+  @override
+  String get bookmarkRemove => 'Elimină semnul de carte';
+
+  @override
+  String get bookmarkRemoved => 'Semnul de carte a fost eliminat';
+
+  @override
+  String get bookmarkFailed => 'Semnul de carte nu a putut fi salvat';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Adaugă în bibliotecă pentru a păstra semne de carte.';
+
+  @override
+  String get bookmarksFilter => 'Filtrează semnele de carte';
+
+  @override
+  String get bookmarksEmpty =>
+      'Încă nu există semne de carte. Butonul păstrează locul pe care îl '
+      'citești.';
+
+  @override
+  String get bookmarkRename => 'Redenumește semnul de carte';
 
   @override
   String get movedToTrash => 'Mutat în coș';
@@ -6254,6 +6294,88 @@ final class RomanianStrings extends Strings {
   String studyStatsStreak(int days) => 'Serie în zile: $days';
   @override
   String get studyStatsToday => 'Astăzi';
+  @override
+  String get statisticsWeek => 'Săptămână';
+  @override
+  String get statisticsMonth => 'Lună';
+  @override
+  String get statisticsYear => 'An';
+  @override
+  String get statisticsTasks => 'Sarcini făcute';
+  @override
+  String get statisticsJournal => 'Zile de jurnal';
+  @override
+  String get statisticsBooks => 'Cărți terminate';
+  @override
+  String get statisticsReading => 'Timp de citit';
+  @override
+  String get statisticsStudy => 'Timp de studiu';
+  @override
+  String get statisticsCards => 'Carduri repetate';
+  @override
+  String get statisticsWords => 'Cuvinte scrise';
+  @override
+  String get statisticsNotes => 'Note create';
+  @override
+  String statisticsSince(String date) => 'din $date';
+  @override
+  String statisticsHours(int hours) => '$hours h';
+  @override
+  String get statisticsFromFiles =>
+      'Sarcinile, zilele de jurnal și cărțile terminate sunt numărate '
+      'din fișierele tale, până unde ajung ele.';
+  @override
+  String get statisticsFromRecord =>
+      'Celelalte numere sunt numărate din ziua în care a fost activată '
+      'înregistrarea.';
+  @override
+  String get statisticsNothing => 'Nimic în această zi';
+  @override
+  String statisticsActiveDays(int days) => 'Zile active: $days';
+  @override
+  String get statisticsLess => 'Mai puțin';
+  @override
+  String get statisticsMore => 'Mai mult';
+  @override
+  String get statisticsRecorded => 'Ce se înregistrează';
+  @override
+  String get statisticsAskTitle =>
+      'Înregistrezi activitatea ta în această bibliotecă?';
+  @override
+  String get statisticsAskBody =>
+      'Niman numără deja sarcinile, zilele de jurnal și cărțile '
+      'terminate din fișierele tale. Pe acestea le poate număra doar '
+      'de acum înainte:';
+  @override
+  String get statisticsReadingHint =>
+      'Minute pe zi, în cărți, PDF-uri și benzi desenate';
+  @override
+  String get statisticsStudyHint => 'Minute și carduri pe zi';
+  @override
+  String get statisticsWordsHint =>
+      'Cuvinte scrise și note create pe zi, în toate notele';
+  @override
+  String get statisticsAskPrivacy =>
+      'Se păstrează doar totaluri zilnice, în dosarul bibliotecii: '
+      'fără titluri, fără text. Se sincronizează cu biblioteca. Într-o '
+      'bibliotecă partajată sunt ale tuturor împreună, fără nume.';
+  @override
+  String get statisticsRecord => 'Înregistrează';
+  @override
+  String get statisticsPrevious => 'Perioada anterioară';
+  @override
+  String get statisticsNext => 'Perioada următoare';
+  @override
+  String get featureAboutStatistics =>
+      'Sarcini făcute, zile de jurnal, cărți terminate, plus timpul și '
+      'cuvintele pe care îl lași să le numere';
+  @override
+  String get featureOffStatistics =>
+      'Dezactivat: fără pagină și nimic nu se înregistrează. Ce s-a '
+      'înregistrat rămâne';
+  @override
+  String get settingsWordsStatistics =>
+      'activitate, urmărire, timp de citit, cuvinte, confidențialitate';
   @override
   String get settingsNewCardsPerDay => 'Cărți noi pe zi';
   @override

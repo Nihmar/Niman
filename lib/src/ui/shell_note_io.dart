@@ -3,6 +3,7 @@
 /// note a dead link creates — each null while no library is ready.
 library;
 
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/library/note_save_result.dart';
 import 'package:niman/src/library/note_writer.dart';
@@ -98,6 +99,7 @@ Future<String> Function(String relPath)? missingNoteCreatorFor(
       parentPath: folder,
       name: p.basenameWithoutExtension(relPath),
     );
+    ActivityFeed.noteMade(controller.root);
     return note.path;
   };
 }

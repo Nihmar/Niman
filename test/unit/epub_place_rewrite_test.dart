@@ -130,6 +130,61 @@ void main() {
     expect(result.changes.single.move.kind, MoveKind.gone);
   });
 
+  group('a bookmark (#1573)', () {
+    const first = 'Second, a long sentence';
+    Annotation bookmark() {
+      final place = _annotation(before, first).place;
+      return Annotation(
+        path: 'Books/Dune.epub',
+        place: place,
+        label: 'Quokkas [one]',
+        quote: first,
+        bookmark: true,
+      );
+    }
+
+    for (final type in LinkType.values) {
+      test('is moved, its name and its key kept (${type.name})', () {
+        final note = companion(bookmark(), type: type);
+        final moved = _rewrite(note, before, after).text!;
+        final was = annotationLinksIn(note).single;
+        final now = annotationLinksIn(moved).single;
+        expect(now.bookmark, isTrue);
+        expect(now.label, was.label);
+        expect(now.quote, first);
+        expect((now.place as EpubLocation).line, 4);
+      });
+
+      test('of a paragraph taken out quotes what is there (${type.name})', () {
+        final note = companion(bookmark(), type: type);
+        final gone = _md([_a, _c]);
+        final moved = _rewrite(note, before, gone).text!;
+        final now = annotationLinksIn(moved).single;
+        expect(now.bookmark, isTrue);
+        expect(now.label, 'Quokkas (one)');
+        final chars = (now.place as EpubLocation).chars!;
+        expect(_c.substring(chars.start, chars.end), now.quote);
+        // Followed again, nothing moves twice.
+        expect(_rewrite(moved, before, gone).text, isNull);
+      });
+    }
+
+    test('words replaced in it are replaced in its quote', () {
+      final edited = _md([
+        for (final p in [_a, _b, _c]) p.replaceAll('sentence', 'story'),
+      ]);
+      final moved = _rewrite(companion(bookmark()), before, edited).text!;
+      final now = annotationLinksIn(moved).single;
+      expect(now.quote, 'Second, a long story');
+    });
+
+    test('out of a companion its link follows as a link', () {
+      final note = companion(bookmark());
+      final result = _rewrite(note, before, _md([_a, _c]), quotes: false);
+      expect(result.text, isNull);
+    });
+  });
+
   test('a link to another file or another chapter is left alone', () {
     final other = companion(
       _annotation(before, words, file: 'Books/Other.epub'),

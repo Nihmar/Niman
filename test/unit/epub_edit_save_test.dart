@@ -10,6 +10,8 @@ import 'package:archive/archive_io.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/annotations/annotation.dart';
+import 'package:niman/src/annotations/bookmark_notes.dart';
+import 'package:niman/src/annotations/bookmark_quote.dart';
 import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/annotations/epub_place_follow.dart';
 import 'package:niman/src/annotations/epub_place_plan.dart';
@@ -21,6 +23,7 @@ import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/epub_edit_save.dart';
+import 'package:niman/src/epub/edit/epub_moves_blocks.dart';
 import 'package:niman/src/epub/editing/draft_reconcile.dart';
 import 'package:niman/src/epub/editing/epub_edit_review.dart';
 import 'package:niman/src/epub/editing/epub_edit_saver.dart';
@@ -28,6 +31,9 @@ import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_book.dart';
 import 'package:niman/src/epub/epub_document.dart' show openEpub;
+import 'package:niman/src/epub/replace/replace_chapter.dart';
+import 'package:niman/src/epub/replace/replace_hits.dart';
+import 'package:niman/src/epub/replace/replace_run.dart';
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/note_relocation.dart'
@@ -145,12 +151,11 @@ void main() {
     }
   }
 
+  CompanionNotes companions() =>
+      CompanionNotes(fields: FieldRepo(db), links: LinkResolver(db), ops: ops);
+
   Future<String> companionText() async {
-    final companion = (await CompanionNotes(
-      fields: FieldRepo(db),
-      links: LinkResolver(db),
-      ops: ops,
-    ).of(_rel)).single;
+    final companion = (await companions().of(_rel)).single;
     return File(p.join(root.path, companion)).readAsStringSync();
   }
 
@@ -158,11 +163,7 @@ void main() {
     final markdown = chaptersOnDisk()[_one]!.split('\n');
     final line = markdown.indexWhere((l) => l.contains(_words));
     final at = markdown[line].indexOf(_words);
-    await CompanionNotes(
-      fields: FieldRepo(db),
-      links: LinkResolver(db),
-      ops: ops,
-    ).write(
+    await companions().write(
       Annotation(
         path: _rel,
         place: EpubLocation(
@@ -282,6 +283,133 @@ void main() {
       s.dispose();
     },
   );
+
+  group('a bookmark (#1573)', () {
+    /// Bookmarks the paragraph of the first chapter that has [words], named
+    /// as [words] are.
+    Future<void> bookmark(String words) async {
+      final block = drawnBlocksOf(chaptersOnDisk()[_one]!)
+          .firstWhere((b) => b.text.contains(words));
+      final first = firstWordsOf(block.text)!;
+      await companions().write(
+        Annotation(
+          path: _rel,
+          place: EpubLocation(
+            chapter: _one,
+            line: block.startLine,
+            chars: (start: first.start, end: first.end),
+          ),
+          label: words,
+          quote: first.quote,
+          bookmark: true,
+        ),
+        folder: 'Annotations',
+        suffix: 'Annotation',
+        linkType: LinkType.wikilink,
+      );
+      await ops.writer.indexed;
+    }
+
+    /// Each bookmark's name, and the paragraph it is on: its quote is what
+    /// the book has at its characters.
+    Future<Map<String?, String>> placed([String book = _rel]) async {
+      final blocks = drawnBlocksOf(chaptersOnDisk()[_one]!);
+      final marks = await companions().marksOf(book);
+      expect(marks.every((m) => m.isBookmark), isTrue);
+      return {
+        for (final mark in marks)
+          mark.label: () {
+            final place = mark.place as EpubLocation;
+            final block = blocks.firstWhere((b) => b.startLine == place.line);
+            final chars = place.chars!;
+            expect(block.text.substring(chars.start, chars.end), mark.quote);
+            return block.text;
+          }(),
+      };
+    }
+
+    Future<void> save(EpubEditSession s, {required int following}) async {
+      final review = await reviewOf(s);
+      final plan = await follow.plan(_rel, review.moves);
+      expect(plan.changing.bookmarks, following);
+      expect(plan.lost, isEmpty);
+      final result = await saveEpubBook(
+        session: s,
+        review: review,
+        seams: seams,
+        plan: plan,
+      );
+      expect((result as EpubSaved).complete, isTrue);
+      s.dispose();
+      await ops.writer.indexed;
+    }
+
+    test('outlives an edit of its chapter, its paragraph gone too', () async {
+      await bookmark('quokkas');
+      await bookmark('walrus');
+      final s = session();
+      final one = await s.open(_one);
+      final at = one.text.indexOf(_b);
+      one.surface.replaceRange(at, at + _b.length + 2, '');
+      one.surface.replaceRange(0, 0, 'A brand new opening paragraph.\n\n');
+      // The one whose words are gone is on what took their place in the
+      // text; the other's line is the one it was.
+      await save(s, following: 1);
+      final on = await placed();
+      expect(on.keys, {'quokkas', 'walrus'});
+      expect(on['walrus'], _c);
+    });
+
+    test('outlives a replace in the whole book (#1537)', () async {
+      await bookmark('quokkas');
+      await bookmark('walrus');
+      final s = session();
+      final document = await openEpub(bookPath(), p.join(root.path, '.cache'));
+      final chapters = await readReplaceChaptersInBackground(
+        book: document.markdown,
+        chapters: document.chapters,
+      );
+      for (final (find, by) in [('long', 'rather long'), ('walrus', 'seal')]) {
+        final hits = await findToReplaceInBackground(chapters, find);
+        final outcome = await replaceInBook(s, [
+          for (var c = 0; c < chapters.length; c++)
+            if (hits.firsts[c + 1] > hits.firsts[c])
+              (
+                file: chapters[c].file,
+                searched: chapters[c].text.paragraphs,
+                leaves: hits.leaves.sublist(hits.firsts[c], hits.firsts[c + 1]),
+                starts: hits.starts.sublist(hits.firsts[c], hits.firsts[c + 1]),
+                ends: hits.ends.sublist(hits.firsts[c], hits.firsts[c + 1]),
+              ),
+        ], by);
+        expect(outcome.replaced, 1);
+      }
+      await save(s, following: 2);
+      expect(await placed(), {
+        'quokkas': _b.replaceFirst('long', 'rather long'),
+        'walrus': _c.replaceFirst('walrus', 'seal'),
+      });
+    });
+
+    test('outlives a rename of the book', () async {
+      await bookmark('quokkas');
+      await ops.rename(_rel, 'Arrakis.epub');
+      await ops.linkQuestion;
+      await ops.writer.indexed;
+      const renamed = 'Books/Arrakis.epub';
+      expect(await companions().marksOf(_rel), isEmpty);
+      final mark = (await companions().marksOf(renamed)).single;
+      expect(mark.isBookmark, isTrue);
+      expect(mark.label, 'quokkas');
+      // And it can still be named, and taken out.
+      await BookmarkNotes(companions()).rename(mark, 'Marsupials');
+      final again = (await companions().marksOf(renamed)).single;
+      expect(again.label, 'Marsupials');
+      expect(again.place, mark.place);
+      await BookmarkNotes(companions()).remove(again);
+      expect(await companions().marksOf(renamed), isEmpty);
+    });
+  });
 
   test('the app again: nothing is left to save, the marks are found', () async {
     await annotate();
@@ -410,7 +538,8 @@ final class _FailingPlan implements EpubPlacePlan {
   @override
   EpubPositionMove? get position => null;
   @override
-  EpubPlaceCounts get changing => (highlights: 0, annotations: 0, links: 0);
+  EpubPlaceCounts get changing =>
+      (highlights: 0, annotations: 0, bookmarks: 0, links: 0);
   @override
   List<EpubLostPassage> get lost => const [];
   @override

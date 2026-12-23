@@ -26,6 +26,7 @@ AppCommand? tabCommandOf(ShellTab tab) => switch (tab) {
   ShellTab.study => AppCommand.tabStudy,
   ShellTab.shelf => AppCommand.tabShelf,
   ShellTab.journal => AppCommand.tabJournal,
+  ShellTab.statistics => AppCommand.tabStatistics,
 };
 
 /// [destination]'s label, with the key that selects it when a keyboard is
@@ -68,19 +69,24 @@ enum ShellTab {
   /// The Shelf (#1523): the library's books and the OPDS catalogs.
   shelf,
 
-  /// The journal's calendar. Last in the enum, which is the bodies' slots.
+  /// The journal's calendar.
   journal,
+
+  /// What was done in the library (#1576). Last in the enum, which is the
+  /// bodies' slots.
+  statistics,
 }
 
 /// The destinations that are content, not a place of their own on a wide
-/// window (#712): Home, Todo, the Journal and the Books are pinned in a pane,
-/// with the tree, the panes and the dock beside them. A phone keeps each as a
-/// whole destination.
+/// window (#712): Home, Todo, the Journal, the Books and the Statistics are
+/// pinned in a pane, with the tree, the panes and the dock beside them. A phone
+/// keeps each as a whole destination.
 const Set<ShellTab> contentTabs = {
   ShellTab.home,
   ShellTab.todo,
   ShellTab.journal,
   ShellTab.shelf,
+  ShellTab.statistics,
 };
 
 /// The feature [tab] belongs to (#1109), or null for a destination that is
@@ -95,6 +101,7 @@ LibraryFeature? featureOfTab(ShellTab tab) => switch (tab) {
   ShellTab.study => LibraryFeature.kindFlashcards,
   ShellTab.shelf => LibraryFeature.readers,
   ShellTab.journal => LibraryFeature.journal,
+  ShellTab.statistics => LibraryFeature.statistics,
 };
 
 /// One destination, as both shapes draw it.
@@ -157,6 +164,13 @@ List<ShellDestination> shellDestinations() => <ShellDestination>[
     icon: Icons.style_outlined,
     selectedIcon: Icons.style,
     label: AppStrings.tabStudy,
+  ),
+  (
+    tab: ShellTab.statistics,
+    name: 'statistics',
+    icon: Icons.insert_chart_outlined,
+    selectedIcon: Icons.insert_chart,
+    label: AppStrings.studyStatsTitle,
   ),
   (
     tab: ShellTab.search,

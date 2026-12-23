@@ -1,5 +1,6 @@
-/// Where the read view's selection is on screen, for a right click to know
-/// that it is on it, and its words, for copying them.
+/// The read view's selection as the selection area above it sees it: where it
+/// is on screen, for a right click to know that it is on it, its words, for
+/// copying them, and what *Select all* takes.
 ///
 /// Flutter keeps the selection under a right click that lands in its
 /// `selectionRects`, and drops it under any other. A container of
@@ -9,26 +10,29 @@
 /// they are read here from the texts themselves, whose own are right however
 /// the selection was made.
 ///
-/// The words of its children a container writes one after the other, the end
-/// of a paragraph stuck to the start of the next: here a paragraph under
-/// another starts a line, and one beside another — the cells of a row, an
-/// item and its number — comes after a tab.
-///
 /// The scroll view's container is spoken for by [_SelectedArea], not put in
 /// another container: one more would take the text in a frame later, and a
 /// press before that would find a page with none.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/markdown/render/drawn_selection.dart';
+import 'package:niman/src/markdown/render/read_selection_scope.dart';
+import 'package:niman/src/markdown/render/selectable_proxy.dart';
 
 /// Tells the selection area above it where the selection in [child] is, and
 /// what it says.
 final class ReadSelectedArea extends StatefulWidget {
-  /// Reports the selection in [child].
-  const new({required this.child, super.key});
+  /// Reports the selection of [scope], shown in [child].
+  const new({required this.scope, required this.child, super.key});
+
+  /// The selection.
+  final ReadSelectionScope scope;
 
   /// The blocks.
   final Widget child;
@@ -41,119 +45,200 @@ final class _ReadSelectedAreaState extends State<ReadSelectedArea> {
   _SelectedAreaRegistrar? _registrar;
 
   @override
+  void initState() {
+    super.initState();
+    widget.scope.letGo = _letGo;
+  }
+
+  @override
+  void didUpdateWidget(ReadSelectedArea old) {
+    super.didUpdateWidget(old);
+    if (old.scope == widget.scope) return;
+    if (old.scope.letGo == _letGo) old.scope.letGo = null;
+    widget.scope.letGo = _letGo;
+  }
+
+  @override
+  void dispose() {
+    if (widget.scope.letGo == _letGo) widget.scope.letGo = null;
+    super.dispose();
+  }
+
+  /// The region itself lets go: it remembers where the edges were, and would
+  /// put them there again once another text is on the page.
+  void _letGo() => _afterFrame(() {
+    if (!mounted) return;
+    context.findAncestorStateOfType<SelectableRegionState>()
+      ?..hideToolbar()
+      ..clearSelection();
+  });
+
+  @override
   Widget build(BuildContext context) {
     final area = SelectionContainer.maybeOf(context);
     if (area == null) return widget.child;
     var registrar = _registrar;
-    if (registrar == null || registrar.area != area) {
-      registrar = _registrar = _SelectedAreaRegistrar(area);
+    if (registrar == null ||
+        registrar.area != area ||
+        registrar.scope != widget.scope) {
+      registrar = _registrar = _SelectedAreaRegistrar(area, widget.scope);
     }
     return SelectionRegistrarScope(registrar: registrar, child: widget.child);
   }
 }
 
-/// Registers the containers that come to it with [area], each spoken for by
-/// a [_SelectedArea].
+/// Runs [then] once the containers have taken in the texts of this frame:
+/// they do after it, or in a microtask when it is after it already.
+void _afterFrame(VoidCallback then) {
+  final scheduler = SchedulerBinding.instance;
+  if (scheduler.schedulerPhase == SchedulerPhase.postFrameCallbacks) {
+    scheduleMicrotask(then);
+  } else {
+    scheduler.addPostFrameCallback((_) => scheduleMicrotask(then));
+  }
+}
+
+/// Registers the scroll view's container with [area], spoken for by a
+/// [_SelectedArea].
 final class _SelectedAreaRegistrar implements SelectionRegistrar {
-  new(this.area);
+  new(this.area, this.scope);
 
   final SelectionRegistrar area;
+  final ReadSelectionScope scope;
 
   final Map<Selectable, _SelectedArea> _spokenFor = {};
 
   @override
   void add(Selectable selectable) {
-    if (selectable is! State<SelectionContainer>) return area.add(selectable);
-    area.add(_spokenFor[selectable] = _SelectedArea(selectable));
+    final spoken = _spokenFor[selectable] = _SelectedArea(selectable, scope);
+    scope.host = spoken;
+    area.add(spoken);
   }
 
   @override
-  void remove(Selectable selectable) =>
-      area.remove(_spokenFor.remove(selectable) ?? selectable);
+  void remove(Selectable selectable) {
+    final spoken = _spokenFor.remove(selectable);
+    if (spoken == null) return;
+    if (scope.host == spoken) scope.host = null;
+    area.remove(spoken);
+  }
 }
 
-/// [_container], but for the boxes and the words of its selection.
-final class _SelectedArea implements Selectable {
-  new(this._container);
+/// The scroll view's container, but for the boxes and the words of its
+/// selection, and for what selecting all of it is.
+final class _SelectedArea extends SelectableProxy implements ReadSelectionHost {
+  new(super.inner, this._scope);
 
-  final Selectable _container;
+  final ReadSelectionScope _scope;
 
   SelectionGeometry? _of;
   SelectionGeometry? _value;
 
   @override
   SelectionGeometry get value {
-    final geometry = _container.value;
+    final geometry = inner.value;
     final known = _value;
     if (known != null && identical(_of, geometry)) return known;
     _of = geometry;
     return _value = _withBoxes(geometry);
   }
 
+  @override
+  bool get hasSelection => inner.value.status == SelectionStatus.uncollapsed;
+
   SelectionGeometry _withBoxes(SelectionGeometry geometry) {
     if (geometry.status != SelectionStatus.uncollapsed) return geometry;
-    final rects = _textRects([_container]).toList();
+    final rects = _textRects([inner]).toList();
     return geometry.copyWith(selectionRects: [...rects, ?_between(rects)]);
   }
 
   @override
-  SelectedContent? getSelectedContent() {
-    final out = StringBuffer();
-    Rect? before;
-    for (final (:text, :box) in _paragraphs([_container])) {
-      if (before != null) out.write(_beside(before, box) ? '\t' : '\n');
-      out.write(text);
-      before = box;
-    }
-    return before == null ? null : SelectedContent(plainText: out.toString());
-  }
+  SelectedContent? getSelectedContent() => _scope.content;
 
-  /// Whether [next] stands in the row of [box], to its side.
-  bool _beside(Rect box, Rect next) =>
-      next.top < box.bottom &&
-      box.top < next.bottom &&
-      (next.left >= box.right || next.right <= box.left);
-
-  /// The paragraphs with a part selected in [selectables]: that part, and
-  /// the paragraph's box. A paragraph is the container that holds text of
-  /// its own, whole with what stands in its lines.
-  Iterable<({String text, Rect box})> _paragraphs(
-    List<Selectable> selectables,
-  ) sync* {
-    for (final selectable in selectables) {
-      final inner = _innerOf(selectable);
-      if (inner != null && inner.every((child) => _innerOf(child) != null)) {
-        yield* _paragraphs(inner);
-        continue;
-      }
-      final text = selectable.getSelectedContent()?.plainText ?? '';
-      if (text.isEmpty) continue;
-      yield (
-        text: text,
-        box: MatrixUtils.transformRect(
-          _transformOf(selectable),
-          selectable.boundingBoxes.reduce((a, b) => a.expandToInclude(b)),
-        ),
-      );
+  @override
+  SelectionResult dispatchSelectionEvent(SelectionEvent event) {
+    _scope.changed();
+    switch (event.type) {
+      case SelectionEventType.startEdgeUpdate:
+        return _moving(event, end: false);
+      case SelectionEventType.endEdgeUpdate:
+        return _moving(event, end: true);
+      case SelectionEventType.granularlyExtendSelection:
+        final extend = event as GranularlyExtendSelectionEvent;
+        return _moving(event, end: extend.isEnd);
+      case SelectionEventType.directionallyExtendSelection:
+        final extend = event as DirectionallyExtendSelectionEvent;
+        return _moving(event, end: extend.isEnd);
+      case SelectionEventType.selectWord:
+      case SelectionEventType.selectParagraph:
+        final result = super.dispatchSelectionEvent(event);
+        _scope.readEdges();
+        return result;
+      case SelectionEventType.clear:
+        _scope.clear(visible: _visible);
+        return super.dispatchSelectionEvent(event);
+      case SelectionEventType.selectAll:
+        _scope.selectAll();
+        return _tellAgain();
     }
   }
 
-  /// What [selectable] contains; null for a text, which contains nothing.
-  List<Selectable>? _innerOf(Selectable selectable) => switch (selectable) {
-    State<SelectionContainer>(
-      widget: SelectionContainer(
-        delegate: MultiSelectableSelectionContainerDelegate(:final selectables),
-      ),
-    ) =>
-      selectables,
-    _ => null,
-  };
+  SelectionResult _moving(SelectionEvent event, {required bool end}) {
+    _scope.moving = end;
+    try {
+      return super.dispatchSelectionEvent(event);
+    } finally {
+      _scope
+        ..moving = null
+        ..settle();
+    }
+  }
+
+  /// Has every block built show what the scope's edges say of it, and the
+  /// container know which ones they are in.
+  ///
+  /// The blocks go by the edges, not by the point, which is one the scroll
+  /// view has no reason to scroll for.
+  SelectionResult _tellAgain() {
+    final at = MatrixUtils.transformPoint(
+      getTransformTo(null),
+      size.center(Offset.zero),
+    );
+    super.dispatchSelectionEvent(
+      SelectionEdgeUpdateEvent.forStart(globalPosition: at),
+    );
+    return super.dispatchSelectionEvent(
+      SelectionEdgeUpdateEvent.forEnd(globalPosition: at),
+    );
+  }
+
+  /// Whether any of what is selected is in sight, a caret too.
+  bool get _visible {
+    final page = Offset.zero & size;
+    final geometry = value;
+    final caret = geometry.startSelectionPoint?.localPosition;
+    return geometry.status == SelectionStatus.collapsed
+        ? caret != null && page.inflate(1).contains(caret)
+        : _textRects([inner]).any(page.overlaps);
+  }
+
+  bool _scheduled = false;
+
+  @override
+  void blocksChanged() {
+    if (_scheduled || _scope.start == null) return;
+    _scheduled = true;
+    _afterFrame(() {
+      _scheduled = false;
+      if (_scope.host == this && !_scope.shown) _tellAgain();
+    });
+  }
 
   /// The boxes of the text selected in [selectables], in the container's
   /// coordinates.
   Iterable<Rect> _textRects(List<Selectable> selectables) sync* {
     for (final selectable in selectables) {
-      if (_innerOf(selectable) case final inner?) {
+      if (selectablesIn(selectable) case final inner?) {
         yield* _textRects(inner);
         continue;
       }
@@ -184,42 +269,6 @@ final class _SelectedArea implements Selectable {
   }
 
   /// From the coordinates of [selectable], in the container, to its own.
-  Matrix4 _transformOf(Selectable selectable) => selectable.getTransformTo(
-    (_container as State).context.findRenderObject(),
-  );
-
-  @override
-  void addListener(VoidCallback listener) => _container.addListener(listener);
-
-  @override
-  void removeListener(VoidCallback listener) =>
-      _container.removeListener(listener);
-
-  @override
-  SelectionResult dispatchSelectionEvent(SelectionEvent event) =>
-      _container.dispatchSelectionEvent(event);
-
-  @override
-  SelectedContentRange? getSelection() => _container.getSelection();
-
-  @override
-  int get contentLength => _container.contentLength;
-
-  @override
-  Matrix4 getTransformTo(RenderObject? ancestor) =>
-      _container.getTransformTo(ancestor);
-
-  @override
-  Size get size => _container.size;
-
-  @override
-  List<Rect> get boundingBoxes => _container.boundingBoxes;
-
-  @override
-  void pushHandleLayers(LayerLink? startHandle, LayerLink? endHandle) =>
-      _container.pushHandleLayers(startHandle, endHandle);
-
-  /// The container's own state disposes of it.
-  @override
-  void dispose() {}
+  Matrix4 _transformOf(Selectable selectable) =>
+      selectable.getTransformTo((inner as State).context.findRenderObject());
 }

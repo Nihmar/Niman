@@ -101,6 +101,7 @@ void main() {
       (LibraryFeature.kindSlides, AppCommand.newSlides, 'new slides'),
       (LibraryFeature.kindKanban, AppCommand.newKanban, 'new kanban'),
       (LibraryFeature.journal, AppCommand.journalToday, 'journal'),
+      (LibraryFeature.statistics, AppCommand.tabStatistics, 'statistics'),
     ];
     for (final (feature, command, query) in cases) {
       testWidgets('${feature.id} off: the palette lists no ${command.name}, '
@@ -264,6 +265,38 @@ void main() {
   });
 
   group('destinations', () {
+    testWidgets('the Statistics are a page beside the notes, and ask first '
+        'what to record (#1576)', (tester) async {
+      await pumpAt(tester, const Size(1400, 900));
+      await tester.tap(find.byKey(const Key('rail-statistics')));
+      await settle(tester);
+      expect(find.byKey(const Key('content-tab-statistics')), findsOne);
+      expect(find.byKey(const Key('statistics-ask')), findsOne);
+      await tester.tap(find.byKey(const Key('statistics-ask-no')));
+      await settle(tester);
+      expect(find.byKey(const Key('statistics-page')), findsOne);
+
+      controller.features.value = offFeatures([LibraryFeature.statistics]);
+      await settle(tester);
+      expect(find.byKey(const Key('rail-statistics')), findsNothing);
+      expect(find.byKey(const Key('statistics-page')), findsNothing);
+    });
+
+    testWidgets('the phone: the Statistics open from More (#1576)', (
+      tester,
+    ) async {
+      await pumpAt(tester, const Size(390, 844));
+      await tester.tap(find.byKey(const Key('tab-more')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('more-place-statistics')));
+      await settle(tester);
+      expect(find.byKey(const Key('statistics-ask')), findsOne);
+      await tester.tap(find.byKey(const Key('statistics-ask-no')));
+      await settle(tester);
+      expect(find.byKey(const Key('statistics-page')), findsOne);
+      expect(find.byKey(const Key('statistics-span')), findsOne);
+    });
+
     testWidgets('a feature that is off leaves the rail, and writes nothing', (
       tester,
     ) async {

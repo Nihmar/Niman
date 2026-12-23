@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/activity/library_activity.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/features.dart';
@@ -55,6 +56,10 @@ abstract interface class LibraryPreferences {
   /// The open library's OPDS catalogs (#1520): their list in the settings
   /// and what this device keeps for each. Null while no library is open.
   CatalogService? get catalogs;
+
+  /// The open library's activity record (#1576): what is recorded, and the
+  /// days so far. Null while no library is open.
+  LibraryActivity? get activity;
 
   /// The open library's downloads, the origins of its books and its
   /// thumbnails (#1521); null while no library is open. They belong to the

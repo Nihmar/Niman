@@ -856,6 +856,9 @@ final class JapaneseStrings extends Strings {
   String epubReviewAnnotations(int count) => '$count 件の注釈がテキストに追従します';
 
   @override
+  String epubReviewBookmarks(int count) => '$count 件のブックマークがテキストに追従します';
+
+  @override
   String epubReviewLinks(int count) => 'この本へのリンク $count 件を更新します';
 
   @override
@@ -3179,6 +3182,36 @@ final class JapaneseStrings extends Strings {
   String get annotationOpenNote => 'ノートを開く';
   @override
   String get annotationFailed => '注釈を保存できませんでした';
+
+  @override
+  String get bookmarks => 'ブックマーク';
+
+  @override
+  String get bookmark => 'ブックマーク';
+
+  @override
+  String get bookmarkAdd => 'ここにブックマークを付ける';
+
+  @override
+  String get bookmarkRemove => 'ブックマークを外す';
+
+  @override
+  String get bookmarkRemoved => 'ブックマークを外しました';
+
+  @override
+  String get bookmarkFailed => 'ブックマークを保存できませんでした';
+
+  @override
+  String get bookmarkNeedsLibrary => 'ブックマークを付けるには、ライブラリに追加してください。';
+
+  @override
+  String get bookmarksFilter => 'ブックマークを絞り込む';
+
+  @override
+  String get bookmarksEmpty => 'まだブックマークはありません。ブックマークボタンで、読んでいる場所を残せます。';
+
+  @override
+  String get bookmarkRename => 'ブックマークの名前を変更';
 
   @override
   String get movedToTrash => 'ごみ箱に移動しました';
@@ -5604,6 +5637,74 @@ final class JapaneseStrings extends Strings {
   String studyStatsStreak(int days) => '連続日数: $days';
   @override
   String get studyStatsToday => '今日';
+  @override
+  String get statisticsWeek => '週';
+  @override
+  String get statisticsMonth => '月';
+  @override
+  String get statisticsYear => '年';
+  @override
+  String get statisticsTasks => '完了したタスク';
+  @override
+  String get statisticsJournal => '日記を書いた日';
+  @override
+  String get statisticsBooks => '読み終えた本';
+  @override
+  String get statisticsReading => '読書時間';
+  @override
+  String get statisticsStudy => '学習時間';
+  @override
+  String get statisticsCards => '復習したカード';
+  @override
+  String get statisticsWords => '書いた単語数';
+  @override
+  String get statisticsNotes => '作成したノート';
+  @override
+  String statisticsSince(String date) => '$date から';
+  @override
+  String statisticsHours(int hours) => '$hours 時間';
+  @override
+  String get statisticsFromFiles => 'タスク、日記を書いた日、読み終えた本は、ファイルにさかのぼれるかぎり数えています。';
+  @override
+  String get statisticsFromRecord => 'そのほかの数字は、記録をオンにした日から数えています。';
+  @override
+  String get statisticsNothing => 'この日は何もありません';
+  @override
+  String statisticsActiveDays(int days) => '活動した日: $days';
+  @override
+  String get statisticsLess => '少ない';
+  @override
+  String get statisticsMore => '多い';
+  @override
+  String get statisticsRecorded => '記録する内容';
+  @override
+  String get statisticsAskTitle => 'このライブラリでの活動を記録しますか？';
+  @override
+  String get statisticsAskBody =>
+      'タスク、日記を書いた日、読み終えた本は、すでにファイルから数えています。次のものは、これから先の分だけ数えられます:';
+  @override
+  String get statisticsReadingHint => '1日あたりの分数（本、PDF、コミック）';
+  @override
+  String get statisticsStudyHint => '1日あたりの分数とカード数';
+  @override
+  String get statisticsWordsHint => '1日に書いた単語数と作成したノート数（すべてのノートの合計）';
+  @override
+  String get statisticsAskPrivacy =>
+      '保存するのは1日ごとの合計だけで、ライブラリのフォルダーに置かれます'
+      '。タイトルも本文も含みません。ライブラリと一緒に同期されます。共有ラ'
+      'イブラリでは全員分の合計になり、名前は残りません。';
+  @override
+  String get statisticsRecord => '記録する';
+  @override
+  String get statisticsPrevious => '前の期間';
+  @override
+  String get statisticsNext => '次の期間';
+  @override
+  String get featureAboutStatistics => '完了したタスク、日記を書いた日、読み終えた本、そして許可した時間と単語数';
+  @override
+  String get featureOffStatistics => 'オフ: ページはなく、何も記録しません。記録済みのものは残ります';
+  @override
+  String get settingsWordsStatistics => '活動, 記録, 読書時間, 単語, プライバシー';
   @override
   String get settingsNewCardsPerDay => '1 日の新規カード数';
   @override

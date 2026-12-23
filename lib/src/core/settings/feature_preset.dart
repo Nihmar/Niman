@@ -14,18 +14,20 @@ enum FeaturePreset {
   /// Every feature on: the default.
   everything({...LibraryFeature.values}),
 
-  /// Notes, search, templates, the readers and the catalogs they open.
+  /// Notes, search, templates, the readers and the catalogs they open, and
+  /// Statistics: the words written are among them.
   writing({
     LibraryFeature.search,
     LibraryFeature.templates,
     LibraryFeature.readers,
     LibraryFeature.catalogs,
+    LibraryFeature.statistics,
   }),
 
   /// Notes and search: everything else off, templates and readers too.
   notesOnly({LibraryFeature.search}),
 
-  /// Tasks, journal, calendar and Home.
+  /// Tasks, journal, calendar, Home and Statistics, which counts them.
   ///
   /// Search is off here, literally as the design lists it: this preset is
   /// for a library used as a planner, and one switch turns it back on.
@@ -34,6 +36,7 @@ enum FeaturePreset {
     LibraryFeature.journal,
     LibraryFeature.calendar,
     LibraryFeature.home,
+    LibraryFeature.statistics,
   });
 
   new(this.on);

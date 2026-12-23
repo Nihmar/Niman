@@ -16,21 +16,11 @@
 library;
 
 import 'package:niman/src/epub/edit/epub_quote_key.dart';
-import 'package:niman/src/links/block_anchors.dart' show withoutTrailingBlockId;
-import 'package:niman/src/links/parser.dart' show wikiDisplayText;
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/block_scanner.dart';
-import 'package:niman/src/markdown/inline/inline_node.dart';
-import 'package:niman/src/markdown/inline/link_references.dart';
-import 'package:niman/src/markdown/read_block.dart';
+import 'package:niman/src/markdown/drawn_text.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
-
-/// What stands in the drawn text for a picture: the one character of the
-/// placeholder a paragraph lays out for it, which a selection counts. Not
-/// part of a passage's quote. A formula's placeholder is not counted: its
-/// own widget holds the text a selection takes in its place.
-const String drawnPlaceholder = '\uFFFC';
 
 /// One block of a chapter as the reader draws it.
 final class DrawnBlock {
@@ -128,78 +118,4 @@ final class DrawnChapter {
 List<DrawnBlock> drawnBlocksOf(String markdown) {
   final chapter = DrawnChapter(markdown);
   return [for (var i = 0; i < chapter.length; i++) chapter[i]];
-}
-
-/// What [read], a block, is drawn as: its leaves' text one after the other.
-String drawnTextOf(ReadBlock read) {
-  final out = StringBuffer();
-  read.forEachLeaf((leaf) {
-    final inline = leaf.inline;
-    if (inline != null) {
-      out.write(
-        _drawn(_withoutBlockId(inline.nodes, leaf), read.footnoteNumbers),
-      );
-    } else if (leaf.rows.isNotEmpty) {
-      for (final row in leaf.rows) {
-        for (final cell in row) {
-          out.write(_drawn(cell.nodes, read.footnoteNumbers));
-        }
-      }
-    } else if (leaf.kind == BlockKind.fencedCode ||
-        leaf.kind == BlockKind.indentedCode ||
-        leaf.kind == BlockKind.html) {
-      if (!leaf.drawsDiagram) out.write(leaf.code.join('\n'));
-    }
-  });
-  return out.toString();
-}
-
-/// A paragraph's or a heading's ` ^id` at its end is not drawn.
-List<InlineNode> _withoutBlockId(List<InlineNode> nodes, ReadLeaf leaf) {
-  if (leaf.kind != BlockKind.paragraph && leaf.kind != BlockKind.heading) {
-    return nodes;
-  }
-  if (nodes.isEmpty || nodes.last is! TextNode) return nodes;
-  final last = nodes.last as TextNode;
-  final shown = withoutTrailingBlockId(last.text);
-  if (shown == last.text) return nodes;
-  return [
-    ...nodes.take(nodes.length - 1),
-    if (shown.isNotEmpty)
-      TextNode(shown, start: last.start, end: last.start + shown.length),
-  ];
-}
-
-/// [nodes] as the spans draw them (`InlineSpans.of`), only their text.
-String _drawn(List<InlineNode> nodes, Map<String, int> numbers) {
-  final out = StringBuffer();
-  final stack = <InlineNode>[...nodes.reversed];
-  while (stack.isNotEmpty) {
-    final node = stack.removeLast();
-    switch (node) {
-      case ImageNode():
-        out.write(drawnPlaceholder);
-      case InlineContainer(:final children):
-        stack.addAll(children.reversed);
-      case TextNode(:final text):
-        out.write(text);
-      case CodeNode(:final code):
-        out.write(code);
-      case HtmlNode(:final html) when html.startsWith('<!--'):
-        break;
-      case HtmlNode(:final html):
-        out.write(html);
-      case SoftBreakNode() || HardBreakNode():
-        out.write('\n');
-      case FootnoteRefNode(:final label):
-        out.write('${numbers[LinkReferences.normalize(label)] ?? label}');
-      case MathNode():
-        break;
-      case WikiLinkNode(:final inner, :final embed):
-        out.write(embed ? drawnPlaceholder : wikiDisplayText(inner));
-      case TagNode(:final name):
-        out.write('#$name');
-    }
-  }
-  return out.toString();
 }

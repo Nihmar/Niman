@@ -22,6 +22,7 @@
 library;
 
 import 'package:flutter/services.dart';
+import 'package:niman/src/core/exit_work.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
@@ -58,10 +59,17 @@ final class SessionEnd {
     return await flush();
   }
 
-  /// Writes every unsaved note and answers whether the disk holds them all:
-  /// false when a write failed, which the runner takes as no reason to hold
-  /// the session any longer.
+  /// Writes every unsaved note, then what else is owed ([ExitWork]), and
+  /// answers whether the disk holds the notes: false when a write failed,
+  /// which the runner takes as no reason to hold the session any longer.
   Future<bool> flush() async {
+    // The notes first: the runner waits only so long.
+    final saved = await _saveNotes();
+    await ExitWork.run();
+    return saved;
+  }
+
+  Future<bool> _saveNotes() async {
     if (!tracker.hasUnsaved) return true;
     _log.info('session ending: writing the unsaved notes first');
     try {

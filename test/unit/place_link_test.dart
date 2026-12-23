@@ -48,4 +48,22 @@ void main() {
     );
     expect(link, '[[a.pdf#page=34|x-y))]]');
   });
+
+  test("a bookmark's says it is one, in a key the place passes over", () {
+    for (final linkType in LinkType.values) {
+      final link = placeLink(
+        path: 'a.epub',
+        place: epub,
+        label: 'Charts',
+        linkType: linkType,
+        bookmark: true,
+      );
+      expect(link, contains('line=12&bookmark=1'));
+      final fragment = link.substring(link.indexOf('#') + 1);
+      expect(
+        BookLocation.fromFragment(fragment.split(RegExp('[|)]')).first),
+        epub,
+      );
+    }
+  });
 }

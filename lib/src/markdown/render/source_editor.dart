@@ -109,6 +109,10 @@ final class SourceEditor extends ChangeNotifier {
   /// tab can keep the folds as part of where the note was left (#1396).
   VoidCallback? onFoldsChanged;
 
+  /// Set by the view: makes a cut or a paste where what is written in the
+  /// note is told apart from it (#1576).
+  void Function(void Function() edit, {bool cut})? notWritten;
+
   bool _disposed = false;
 
   /// Whether the editor is still in use: false once its view let it go.
@@ -697,6 +701,8 @@ final class SourceEditor extends ChangeNotifier {
     swallowedBreak: () => controls.suggest.takeSwallowedBreak(),
     tableEnter: () => controls.tableKeys.enter(),
     onPaste: () => actions.onPaste,
+    notWritten: (edit, {cut = false}) =>
+        notWritten == null ? edit() : notWritten!(edit, cut: cut),
     paragraphKeys: () => behaviour.paragraphKeys,
   );
 

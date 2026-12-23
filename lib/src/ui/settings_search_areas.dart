@@ -25,6 +25,7 @@ String areaSearchWords(SettingsAreaId area) => switch (area) {
   SettingsAreaId.folders => AppStrings.settingsWordsFolders,
   SettingsAreaId.navigation => AppStrings.settingsWordsNavigation,
   SettingsAreaId.study => AppStrings.settingsWordsStudy,
+  SettingsAreaId.statistics => AppStrings.settingsWordsStatistics,
   SettingsAreaId.catalogs => 'OPDS',
   SettingsAreaId.searchIndex => 'PDF, EPUB, ${AppStrings.settingsWordsIndex}',
   SettingsAreaId.trashHistory => AppStrings.settingsWordsTrash,

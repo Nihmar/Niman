@@ -69,7 +69,10 @@ enum LibraryFeature {
   home('home'),
 
   /// Around the app: the Android home-screen widgets.
-  widgets('widgets');
+  widgets('widgets'),
+
+  /// Around the app: the Statistics page and the activity record (#1576).
+  statistics('statistics');
 
   new(this.id, {this.parent});
 

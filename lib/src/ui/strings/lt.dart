@@ -976,6 +976,14 @@ final class LithuanianStrings extends Strings {
       : '$count anotacijos seka tekstą';
 
   @override
+  String epubReviewBookmarks(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? '$count žymių seka tekstą'
+      : count % 10 == 1
+      ? '$count žymė seka tekstą'
+      : '$count žymės seka tekstą';
+
+  @override
   String epubReviewLinks(int count) =>
       count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
       ? 'Atnaujinama $count nuorodų į šią knygą'
@@ -3498,6 +3506,38 @@ final class LithuanianStrings extends Strings {
   String get annotationOpenNote => 'Atverti užrašą';
   @override
   String get annotationFailed => 'Nepavyko išsaugoti anotacijos';
+
+  @override
+  String get bookmarks => 'Žymės';
+
+  @override
+  String get bookmark => 'Žymė';
+
+  @override
+  String get bookmarkAdd => 'Padėti žymę čia';
+
+  @override
+  String get bookmarkRemove => 'Pašalinti žymę';
+
+  @override
+  String get bookmarkRemoved => 'Žymė pašalinta';
+
+  @override
+  String get bookmarkFailed => 'Nepavyko išsaugoti žymės';
+
+  @override
+  String get bookmarkNeedsLibrary =>
+      'Pridėkite į biblioteką, kad galėtumėte saugoti žymes.';
+
+  @override
+  String get bookmarksFilter => 'Filtruoti žymes';
+
+  @override
+  String get bookmarksEmpty =>
+      'Žymių dar nėra. Žymės mygtukas išsaugo vietą, kurią skaitote.';
+
+  @override
+  String get bookmarkRename => 'Pervadinti žymę';
 
   @override
   String get movedToTrash => 'Perkelta į šiukšlinę';
@@ -6200,6 +6240,89 @@ final class LithuanianStrings extends Strings {
   String studyStatsStreak(int days) => 'Serija dienomis: $days';
   @override
   String get studyStatsToday => 'Šiandien';
+  @override
+  String get statisticsWeek => 'Savaitė';
+  @override
+  String get statisticsMonth => 'Mėnuo';
+  @override
+  String get statisticsYear => 'Metai';
+  @override
+  String get statisticsTasks => 'Atliktos užduotys';
+  @override
+  String get statisticsJournal => 'Dienoraščio dienos';
+  @override
+  String get statisticsBooks => 'Perskaitytos knygos';
+  @override
+  String get statisticsReading => 'Skaitymo laikas';
+  @override
+  String get statisticsStudy => 'Mokymosi laikas';
+  @override
+  String get statisticsCards => 'Pakartotos kortelės';
+  @override
+  String get statisticsWords => 'Parašyti žodžiai';
+  @override
+  String get statisticsNotes => 'Sukurtos pastabos';
+  @override
+  String statisticsSince(String date) => 'nuo $date';
+  @override
+  String statisticsHours(int hours) => '$hours val.';
+  @override
+  String get statisticsFromFiles =>
+      'Užduotys, dienoraščio dienos ir perskaitytos knygos '
+      'skaičiuojamos iš jūsų failų, kiek toli jie siekia.';
+  @override
+  String get statisticsFromRecord =>
+      'Kiti skaičiai skaičiuojami nuo dienos, kai buvo įjungtas '
+      'registravimas.';
+  @override
+  String get statisticsNothing => 'Šią dieną nieko';
+  @override
+  String statisticsActiveDays(int days) => 'Aktyvių dienų: $days';
+  @override
+  String get statisticsLess => 'Mažiau';
+  @override
+  String get statisticsMore => 'Daugiau';
+  @override
+  String get statisticsRecorded => 'Kas registruojama';
+  @override
+  String get statisticsAskTitle =>
+      'Registruoti jūsų veiklą šioje bibliotekoje?';
+  @override
+  String get statisticsAskBody =>
+      'Niman jau skaičiuoja užduotis, dienoraščio dienas ir '
+      'perskaitytas knygas iš jūsų failų. Tai galima skaičiuoti tik '
+      'nuo dabar:';
+  @override
+  String get statisticsReadingHint =>
+      'Minutės per dieną, knygose, PDF ir komiksuose';
+  @override
+  String get statisticsStudyHint => 'Minutės ir kortelės per dieną';
+  @override
+  String get statisticsWordsHint =>
+      'Parašyti žodžiai ir sukurtos pastabos per dieną, visose '
+      'pastabose';
+  @override
+  String get statisticsAskPrivacy =>
+      'Saugomos tik dienos sumos, bibliotekos aplanke: jokių '
+      'pavadinimų, jokio teksto. Jos sinchronizuojamos su biblioteka. '
+      'Bendroje bibliotekoje tai visų sumos kartu, be vardų.';
+  @override
+  String get statisticsRecord => 'Registruoti';
+  @override
+  String get statisticsPrevious => 'Ankstesnis laikotarpis';
+  @override
+  String get statisticsNext => 'Kitas laikotarpis';
+  @override
+  String get featureAboutStatistics =>
+      'Atliktos užduotys, dienoraščio dienos, perskaitytos knygos ir '
+      'laikas bei žodžiai, kuriuos leidžiate skaičiuoti';
+  @override
+  String get featureOffStatistics =>
+      'Išjungta: nėra puslapio ir niekas neregistruojama. Tai, kas '
+      'užregistruota, lieka';
+  @override
+  String get settingsWordsStatistics =>
+      'veikla, sekimas, skaitymo laikas, žodžiai, privatumas';
   @override
   String get settingsNewCardsPerDay => 'Naujų kortelių per dieną';
   @override
