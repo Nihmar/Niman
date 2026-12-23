@@ -223,9 +223,8 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Yleiset';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Kieli, ilmoitusalue, päivitykset'
-      : 'Kieli, päivitykset';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Kieli, ilmoitusalue, päivitykset' : 'Kieli, päivitykset';
   @override
   String get settingsAreaHelp => 'Ohje ja tiedot';
   @override

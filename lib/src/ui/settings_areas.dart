@@ -97,7 +97,7 @@ enum SettingsAreaId {
 
   /// What the library's search reads, its PDFs and books among it (#1510),
   /// and the repair of its index.
-  index,
+  searchIndex,
 
   /// Imports, conversions, and what an export is made on (#1285).
   transfer,
@@ -421,7 +421,7 @@ List<SettingsArea> settingsAreas({
       ),
     ),
     SettingsArea(
-      id: SettingsAreaId.index,
+      id: SettingsAreaId.searchIndex,
       group: SettingsGroup.library,
       rowKey: const Key('settings-area-index'),
       icon: () => Icons.manage_search,

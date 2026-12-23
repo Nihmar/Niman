@@ -56,8 +56,7 @@ final class SettingsImportSection extends StatelessWidget {
         SnackBar(content: Text(AppStrings.importFolderDone(imported.folder))),
       );
     } on Object catch (error) {
-      const AppLogger(name: 'import')
-          .error('Notion import failed: $error');
+      const AppLogger(name: 'import').error('Notion import failed: $error');
       messenger.showSnackBar(
         SnackBar(content: Text(AppStrings.notionImportFailed)),
       );

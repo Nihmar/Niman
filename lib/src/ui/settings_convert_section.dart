@@ -49,7 +49,8 @@ final class SettingsConvertSection extends StatelessWidget {
           key: SettingsKeys.epubConvert,
           child: SettingsActionRow(
             title: AppStrings.convertBookCommand,
-            onTap: () => unawaited(convert.pickAndConvert(context, page: false)),
+            onTap: () =>
+                unawaited(convert.pickAndConvert(context, page: false)),
           ),
         ),
         HighlightRow(

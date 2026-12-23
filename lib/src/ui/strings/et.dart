@@ -220,9 +220,8 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Üldine';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Keel, teavitusala, uuendused'
-      : 'Keel, uuendused';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Keel, teavitusala, uuendused' : 'Keel, uuendused';
   @override
   String get settingsAreaHelp => 'Abi ja info';
   @override

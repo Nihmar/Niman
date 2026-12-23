@@ -225,9 +225,8 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Általános';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Nyelv, értesítési terület, frissítések'
-      : 'Nyelv, frissítések';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Nyelv, értesítési terület, frissítések' : 'Nyelv, frissítések';
   @override
   String get settingsAreaHelp => 'Súgó és infó';
   @override

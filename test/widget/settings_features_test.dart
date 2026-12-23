@@ -811,7 +811,7 @@ void main() {
         LibraryFeature.calendar,
       ),
       (
-        SettingsAreaId.index,
+        SettingsAreaId.searchIndex,
         SettingsKeys.searchBooks,
         AppStrings.searchBooksTitle,
         LibraryFeature.search,
@@ -862,15 +862,16 @@ void main() {
     }
 
     test('are not found by the search', () {
+      final areas = settingsAreas(
+        controller: controller,
+        spellCheck: null,
+        transcription: null,
+        keyboardAttached: true,
+      );
       Set<Key> found() => {
         for (final entry in settingsSearchEntries(
           controller: controller,
-          areas: settingsAreas(
-            controller: controller,
-            spellCheck: null,
-            transcription: null,
-            keyboardAttached: true,
-          ),
+          areas: areas,
           libraryName: 'Notes',
           convert: convert,
         ))
@@ -895,7 +896,7 @@ void main() {
       await pumpPage(tester, SettingsAreaId.appearance);
       expect(find.text(AppStrings.weekStartTitle), findsOne);
 
-      await pumpPage(tester, SettingsAreaId.index);
+      await pumpPage(tester, SettingsAreaId.searchIndex);
       expect(find.text(AppStrings.rebuildIndexTitle), findsOne);
 
       await pumpPage(tester, SettingsAreaId.transfer);

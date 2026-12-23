@@ -226,9 +226,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Almennt';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Tungumál, tilkynningasvæði, uppfærslur'
-      : 'Tungumál, uppfærslur';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Tungumál, tilkynningasvæði, uppfærslur' : 'Tungumál, uppfærslur';
   @override
   String get settingsAreaHelp => 'Hjálp og upplýsingar';
   @override

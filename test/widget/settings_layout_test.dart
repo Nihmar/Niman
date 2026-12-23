@@ -139,7 +139,7 @@ void main() {
       'study',
       'catalogs',
       'trashHistory',
-      'index',
+      'searchIndex',
       'transfer',
     ]);
 
@@ -944,6 +944,7 @@ void main() {
         find.descendant(
           of: result,
           matching: find.text(
+            '${AppStrings.settingsGroupLibrary('library')} › '
             '${AppStrings.settingsSectionEditor} · '
             '${AppStrings.indentWidthValue(2)}',
             findRichText: true,
@@ -972,9 +973,7 @@ void main() {
       expect(find.byKey(const Key('switch-library-setting')), findsOneWidget);
     });
 
-    testWidgets('finds Import a folder (#1295)', (
-      tester,
-    ) async {
+    testWidgets('finds Import a folder (#1295)', (tester) async {
       await search(tester, 'import a folder');
       expect(
         find.byKey(const Key('settings-search-import-folder-setting')),

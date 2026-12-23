@@ -222,9 +222,8 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Genel';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Dil, bildirim alanı, güncellemeler'
-      : 'Dil, güncellemeler';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Dil, bildirim alanı, güncellemeler' : 'Dil, güncellemeler';
   @override
   String get settingsAreaHelp => 'Yardım ve bilgi';
   @override

@@ -199,9 +199,8 @@ final class ChineseStrings extends Strings {
   @override
   String get settingsAreaGeneral => '通用';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? '语言、通知区域、更新'
-      : '语言、更新';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? '语言、通知区域、更新' : '语言、更新';
   @override
   String get settingsAreaHelp => '帮助和信息';
   @override

@@ -293,7 +293,7 @@ final class ShellPalette {
     bool offered(SettingsSearchEntry entry) => switch (entry.areaId) {
       _ when entry.isArea => entry.disabledNote == null,
       null ||
-      SettingsAreaId.index ||
+      SettingsAreaId.searchIndex ||
       SettingsAreaId.transfer => !commands.contains(entry.title),
       _ => true,
     };

@@ -225,9 +225,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Të përgjithshme';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Gjuha, zona e njoftimeve, përditësimet'
-      : 'Gjuha, përditësimet';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Gjuha, zona e njoftimeve, përditësimet' : 'Gjuha, përditësimet';
   @override
   String get settingsAreaHelp => 'Ndihmë dhe info';
   @override

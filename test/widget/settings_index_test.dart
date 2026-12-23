@@ -101,9 +101,7 @@ void main() {
     session.rebuildGate = gate;
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: SettingsIndexScreen(controller: session),
-      ),
+      MaterialApp(home: SettingsIndexScreen(controller: session)),
     );
     await tester.pumpAndSettle();
 
@@ -147,9 +145,7 @@ void main() {
     session.rescanGate = gate;
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: SettingsIndexScreen(controller: session),
-      ),
+      MaterialApp(home: SettingsIndexScreen(controller: session)),
     );
     await tester.pumpAndSettle();
 
@@ -182,9 +178,7 @@ void main() {
     session.rebuildError = const FileSystemException('index.db is locked');
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: SettingsIndexScreen(controller: session),
-      ),
+      MaterialApp(home: SettingsIndexScreen(controller: session)),
     );
     await tester.pumpAndSettle();
 

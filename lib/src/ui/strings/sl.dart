@@ -230,9 +230,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Splošno';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Jezik, vrstica z obvestili, posodobitve'
-      : 'Jezik, posodobitve';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Jezik, vrstica z obvestili, posodobitve' : 'Jezik, posodobitve';
   @override
   String get settingsAreaHelp => 'Pomoč in info';
   @override

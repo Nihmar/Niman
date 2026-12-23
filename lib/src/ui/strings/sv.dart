@@ -224,9 +224,8 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Allmänt';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Språk, meddelandefält, uppdateringar'
-      : 'Språk, uppdateringar';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Språk, meddelandefält, uppdateringar' : 'Språk, uppdateringar';
   @override
   String get settingsAreaHelp => 'Hjälp och info';
   @override

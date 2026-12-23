@@ -228,9 +228,8 @@ final class SerbianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Опште';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Језик, трака обавештења, ажурирања'
-      : 'Језик, ажурирања';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Језик, трака обавештења, ажурирања' : 'Језик, ажурирања';
   @override
   String get settingsAreaHelp => 'Помоћ и инфо';
   @override

@@ -230,9 +230,8 @@ final class BosnianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Općenito';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Jezik, traka obavještenja, ažuriranja'
-      : 'Jezik, ažuriranja';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Jezik, traka obavještenja, ažuriranja' : 'Jezik, ažuriranja';
   @override
   String get settingsAreaHelp => 'Pomoć i info';
   @override

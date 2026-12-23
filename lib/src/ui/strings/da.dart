@@ -226,9 +226,8 @@ final class DanishStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Generelt';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Sprog, meddelelsesområde, opdateringer'
-      : 'Sprog, opdateringer';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Sprog, meddelelsesområde, opdateringer' : 'Sprog, opdateringer';
   @override
   String get settingsAreaHelp => 'Hjælp og info';
   @override

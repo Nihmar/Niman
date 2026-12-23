@@ -231,9 +231,8 @@ final class GermanStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Allgemein';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Sprache, Infobereich, Updates'
-      : 'Sprache, Updates';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Sprache, Infobereich, Updates' : 'Sprache, Updates';
   @override
   String get settingsAreaHelp => 'Hilfe und Info';
   @override

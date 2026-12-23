@@ -228,9 +228,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Општо';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Јазик, лента со известувања, ажурирања'
-      : 'Јазик, ажурирања';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Јазик, лента со известувања, ажурирања' : 'Јазик, ажурирања';
   @override
   String get settingsAreaHelp => 'Помош и инфо';
   @override

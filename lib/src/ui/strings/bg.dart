@@ -230,9 +230,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Общи';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Език, област за известия, актуализации'
-      : 'Език, актуализации';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Език, област за известия, актуализации' : 'Език, актуализации';
   @override
   String get settingsAreaHelp => 'Помощ и инфо';
   @override

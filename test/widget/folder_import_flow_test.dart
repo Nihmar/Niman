@@ -358,9 +358,7 @@ void main() {
       session = FakeLibrarySession();
       await session.open(library, create: false);
       await tester.pumpWidget(
-        MaterialApp(
-          home: SettingsTransferScreen(controller: session),
-        ),
+        MaterialApp(home: SettingsTransferScreen(controller: session)),
       );
       await tester.pumpAndSettle();
     }

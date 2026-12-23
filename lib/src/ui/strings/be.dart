@@ -227,9 +227,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Агульныя';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Мова, вобласць апавяшчэнняў, абнаўленні'
-      : 'Мова, абнаўленні';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Мова, вобласць апавяшчэнняў, абнаўленні' : 'Мова, абнаўленні';
   @override
   String get settingsAreaHelp => 'Даведка і інфармацыя';
   @override

@@ -229,9 +229,8 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Všeobecné';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Jazyk, oblasť upozornení, aktualizácie'
-      : 'Jazyk, aktualizácie';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Jazyk, oblasť upozornení, aktualizácie' : 'Jazyk, aktualizácie';
   @override
   String get settingsAreaHelp => 'Pomocník a info';
   @override

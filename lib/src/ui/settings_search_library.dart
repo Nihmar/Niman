@@ -197,19 +197,19 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
       value: () async => scope.onOff(
         on: controller.librarySettings.searchBooks.value == BooksSwitch.on,
       ),
-      areaId: SettingsAreaId.index,
+      areaId: SettingsAreaId.searchIndex,
     ),
     SettingsSearchRow(
       title: AppStrings.reindexTitle,
       keywords: AppStrings.settingsWordsIndex,
       rowKey: SettingsKeys.reindex,
-      areaId: SettingsAreaId.index,
+      areaId: SettingsAreaId.searchIndex,
     ),
     SettingsSearchRow(
       title: AppStrings.rebuildIndexTitle,
       keywords: AppStrings.settingsWordsIndex,
       rowKey: SettingsKeys.rebuildIndex,
-      areaId: SettingsAreaId.index,
+      areaId: SettingsAreaId.searchIndex,
     ),
     SettingsSearchRow(
       title: AppStrings.catalogDownloadFolderTitle,

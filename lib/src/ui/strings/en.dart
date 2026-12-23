@@ -222,9 +222,8 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'General';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Language, notification area, updates'
-      : 'Language, updates';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Language, notification area, updates' : 'Language, updates';
   @override
   String get settingsAreaHelp => 'Help and info';
   @override

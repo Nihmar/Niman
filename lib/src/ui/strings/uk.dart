@@ -230,9 +230,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Загальні';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Мова, область сповіщень, оновлення'
-      : 'Мова, оновлення';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Мова, область сповіщень, оновлення' : 'Мова, оновлення';
   @override
   String get settingsAreaHelp => 'Довідка та інфо';
   @override

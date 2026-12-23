@@ -229,9 +229,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Bendrieji';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Kalba, pranešimų sritis, atnaujinimai'
-      : 'Kalba, atnaujinimai';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Kalba, pranešimų sritis, atnaujinimai' : 'Kalba, atnaujinimai';
   @override
   String get settingsAreaHelp => 'Pagalba ir info';
   @override

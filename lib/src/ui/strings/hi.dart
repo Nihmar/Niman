@@ -211,9 +211,8 @@ final class HindiStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'सामान्य';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'भाषा, सूचना क्षेत्र, अपडेट'
-      : 'भाषा, अपडेट';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'भाषा, सूचना क्षेत्र, अपडेट' : 'भाषा, अपडेट';
   @override
   String get settingsAreaHelp => 'सहायता और जानकारी';
   @override

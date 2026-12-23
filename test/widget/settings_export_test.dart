@@ -180,9 +180,7 @@ void main() {
       expect(find.text(AppStrings.convertLibraryCommand), findsOneWidget);
     });
 
-    testWidgets('a book or a page is picked, and converted', (
-      tester,
-    ) async {
+    testWidgets('a book or a page is picked, and converted', (tester) async {
       final picked = <bool>[];
       await pump(
         tester,

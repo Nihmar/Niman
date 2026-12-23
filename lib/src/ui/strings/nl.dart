@@ -227,9 +227,8 @@ final class DutchStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Algemeen';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Taal, systeemvak, updates'
-      : 'Taal, updates';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Taal, systeemvak, updates' : 'Taal, updates';
   @override
   String get settingsAreaHelp => 'Hulp en info';
   @override

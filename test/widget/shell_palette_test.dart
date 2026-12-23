@@ -121,9 +121,7 @@ void main() {
     expect(find.byKey(const Key('settings-search-field')), findsOne);
   });
 
-  testWidgets('a row of the settings opens them at it', (
-    tester,
-  ) async {
+  testWidgets('a row of the settings opens them at it', (tester) async {
     await pumpAt(tester, const Size(1400, 900));
     await keys(tester, LogicalKeyboardKey.keyP, shift: true);
     await type(tester, AppStrings.notionImportTitle);

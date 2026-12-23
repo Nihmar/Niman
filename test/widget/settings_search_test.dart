@@ -132,6 +132,8 @@ void main() {
           dictionaryInstallationProvider.overrideWithValue(dictionaries),
         ],
         child: MaterialApp(
+          // Its own navigator: a page the one before opened is not over it.
+          key: UniqueKey(),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context)
                 .copyWith(textScaler: TextScaler.linear(scale)),
@@ -194,10 +196,7 @@ void main() {
     }
     // The Commands page's rows are found there without a keyboard; with one
     // the search goes to the command's keys instead (#207).
-    await pump(
-      tester,
-      SettingsCommandsScreen(features: controller.features),
-    );
+    await pump(tester, SettingsCommandsScreen(features: controller.features));
     expect(unfound(tester, entries(keyboard: false)), isEmpty);
     await pump(
       tester,
@@ -255,20 +254,16 @@ void main() {
         for (final page in [...pages, null]) {
           await pump(
             tester,
-            KeyedSubtree(
-              key: UniqueKey(),
-              child:
-                  page?.build(null) ??
-                  Scaffold(
-                    body: SettingsBody(
-                      controller: controller,
-                      spellCheck: spell,
-                      transcription: transcription,
-                      ocr: ocr,
-                      host: host,
-                    ),
+            page?.build(null) ??
+                Scaffold(
+                  body: SettingsBody(
+                    controller: controller,
+                    spellCheck: spell,
+                    transcription: transcription,
+                    ocr: ocr,
+                    host: host,
                   ),
-            ),
+                ),
           );
           for (final key in _everyRow) {
             for (final _ in find.byKey(key).evaluate()) {
@@ -290,22 +285,14 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     }
     expect(problems, isEmpty);
-    expect(
-      _everyRow.difference(seen),
-      {
-        // Asked of the machine itself: the phones' own keyboard, and the
-        // desktops' tray.
-        if (!offersKeyboardOnOpen) SettingsKeys.keyboardOnOpen,
-        if (!CloseToTray.offered) SettingsKeys.closeToTray,
-      },
-    );
+    expect(_everyRow.difference(seen), {
+      // Asked of the machine itself, not of the platform a test wears.
+      if (!CloseToTray.offered) SettingsKeys.closeToTray,
+    });
   });
 
   test('a row says which area it is in, or that it is on the home', () {
-    final home = {
-      SettingsKeys.switchLibrary,
-      SettingsKeys.closeLibrary,
-    };
+    final home = {SettingsKeys.switchLibrary, SettingsKeys.closeLibrary};
     expect({
       for (final entry in entries())
         if (entry.areaId == null) entry.rowKey,
@@ -325,20 +312,16 @@ void main() {
     for (final entry in last.values) {
       await pump(
         tester,
-        KeyedSubtree(
-          key: UniqueKey(),
-          child:
-              pages[entry.areaId]?.build(entry.rowKey) ??
-              Scaffold(
-                body: SettingsBody(
-                  controller: controller,
-                  spellCheck: spell,
-                  transcription: transcription,
-                  ocr: ocr,
-                  target: entry.target,
-                ),
+        pages[entry.areaId]?.build(entry.rowKey) ??
+            Scaffold(
+              body: SettingsBody(
+                controller: controller,
+                spellCheck: spell,
+                transcription: transcription,
+                ocr: ocr,
+                target: entry.target,
               ),
-        ),
+            ),
         size: const Size(360, 640),
       );
       if (find.byKey(entry.rowKey).hitTestable().evaluate().isEmpty) {
@@ -475,6 +458,7 @@ void main() {
         find.descendant(
           of: result(SettingsKeys.comicLook),
           matching: find.text(
+            '${AppStrings.settingsGroupLibrary('library')} › '
             '${AppStrings.settingsSectionAppearance} · '
             '${comicLookSummary(await controller.comicLook)}',
             findRichText: true,

@@ -200,9 +200,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get settingsAreaGeneral => '一般';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? '言語、通知領域、アップデート'
-      : '言語、アップデート';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? '言語、通知領域、アップデート' : '言語、アップデート';
   @override
   String get settingsAreaHelp => 'ヘルプと情報';
   @override

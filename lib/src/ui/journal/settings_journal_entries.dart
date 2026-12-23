@@ -147,9 +147,7 @@ final class SettingsJournalEntries extends StatelessWidget {
             value: settings.folder.isEmpty
                 ? AppStrings.libraryRoot
                 : settings.folder,
-            badge:
-                settings.folder.isEmpty ||
-                    folders.contains(settings.folder)
+            badge: settings.folder.isEmpty || folders.contains(settings.folder)
                 ? null
                 : AppStrings.settingsFolderToCreate,
             warning: folderTroubleText(trouble),

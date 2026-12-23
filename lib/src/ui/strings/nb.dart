@@ -224,9 +224,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Generelt';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Språk, varslingsområde, oppdateringer'
-      : 'Språk, oppdateringer';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Språk, varslingsområde, oppdateringer' : 'Språk, oppdateringer';
   @override
   String get settingsAreaHelp => 'Hjelp og info';
   @override

@@ -34,7 +34,7 @@ LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.transfer ||
   // The index is what the lists and the links read too: only the PDFs and the
   // books are the search's.
-  SettingsAreaId.index ||
+  SettingsAreaId.searchIndex ||
   // The journal's, the calendar's and the tasks' reminders: see [areaShown].
   SettingsAreaId.journal => null,
 };

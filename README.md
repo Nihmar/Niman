@@ -133,7 +133,7 @@ stays plain Markdown.
 - A per-library **Home**: a page of tiles (today's journal entry, the tasks
   due, the notes you changed last) and the actions you set — see
   [home](docs/user/home.md).
-- A **Features** switchboard (Settings → Library) turns a library's
+- A **Features** switchboard (Settings → Features) turns a library's
   features off, with nothing deleted — see
   [features](docs/user/features.md).
 - Open multiple libraries from a remembered list; switch anytime, and

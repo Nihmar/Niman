@@ -230,9 +230,8 @@ final class PolishStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Ogólne';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Język, obszar powiadomień, aktualizacje'
-      : 'Język, aktualizacje';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Język, obszar powiadomień, aktualizacje' : 'Język, aktualizacje';
   @override
   String get settingsAreaHelp => 'Pomoc i info';
   @override

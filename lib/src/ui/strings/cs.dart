@@ -227,9 +227,8 @@ final class CzechStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'Obecné';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Jazyk, oznamovací oblast, aktualizace'
-      : 'Jazyk, aktualizace';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Jazyk, oznamovací oblast, aktualizace' : 'Jazyk, aktualizace';
   @override
   String get settingsAreaHelp => 'Nápověda a info';
   @override

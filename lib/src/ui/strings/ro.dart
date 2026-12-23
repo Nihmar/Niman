@@ -231,9 +231,8 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsAreaGeneral => 'General';
   @override
-  String settingsGeneralHint({required bool tray}) => tray
-      ? 'Limbă, zona de notificare, actualizări'
-      : 'Limbă, actualizări';
+  String settingsGeneralHint({required bool tray}) =>
+      tray ? 'Limbă, zona de notificare, actualizări' : 'Limbă, actualizări';
   @override
   String get settingsAreaHelp => 'Ajutor și info';
   @override

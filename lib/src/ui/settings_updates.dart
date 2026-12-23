@@ -149,72 +149,72 @@ final class _SettingsUpdatesSectionState extends State<SettingsUpdatesSection> {
         SettingsSection(AppStrings.settingsSectionUpdates),
         // There before the platform has answered, so that no row moves.
         SettingsIntro('${AppStrings.versionTitle} ${_version ?? ''}'),
-      if (appUpdatesItself) ...[
-        HighlightRow(
-          key: SettingsKeys.autoUpdate,
-          child: SettingsSwitchRow(
-            title: AppStrings.autoUpdateTitle,
-            description: AppStrings.autoUpdateSubtitle,
-            value: _autoUpdate ?? false,
-            onChanged: _toggleAutoUpdate,
+        if (appUpdatesItself) ...[
+          HighlightRow(
+            key: SettingsKeys.autoUpdate,
+            child: SettingsSwitchRow(
+              title: AppStrings.autoUpdateTitle,
+              description: AppStrings.autoUpdateSubtitle,
+              value: _autoUpdate ?? false,
+              onChanged: _toggleAutoUpdate,
+            ),
           ),
-        ),
-        HighlightRow(
-          key: SettingsKeys.checkUpdates,
-          child: SettingsActionRow(
-            title: AppStrings.checkForUpdatesTitle,
-            description: _updateStatus,
-            busy: _checkingUpdates,
-            onTap: _checkUpdatesManually,
+          HighlightRow(
+            key: SettingsKeys.checkUpdates,
+            child: SettingsActionRow(
+              title: AppStrings.checkForUpdatesTitle,
+              description: _updateStatus,
+              busy: _checkingUpdates,
+              onTap: _checkUpdatesManually,
+            ),
           ),
-        ),
-        // Always here, enabled once a check found something: the row a
-        // thumb is on does not move when the check answers. While the
-        // download runs it says how far it got, and stops it (#900).
-        ListenableBuilder(
-          listenable: updateDownload,
-          builder: (context, _) {
-            final update = _update;
-            final running = updateDownload.running;
-            final progress = running
-                ? AppStrings.updateDownloading(
-                    ((updateDownload.progress ?? 0) * 100).floor(),
-                  )
-                : null;
-            return SettingsActionRow(
-              key: const Key('settings-update-download'),
-              title: running
-                  ? AppStrings.actionCancel
-                  : AppStrings.actionDownload,
-              description: progress,
-              disabledNote: update == null
-                  ? AppStrings.updateNoneFound
-                  : _checkingUpdates
-                  ? progress ??
-                        AppStrings.updateAvailableMessage(update.version)
-                  : updateDownload.cancelled
-                  ? progress
-                  : null,
-              onTap: () => unawaited(_download()),
-            );
-          },
-        ),
-      ] else if (updatesFromReleasePage)
-        HighlightRow(
-          key: SettingsKeys.releasePage,
-          child: SettingsActionRow(
-            title: AppStrings.updateReleasePage,
-            description: AppStrings.updateFromReleasePage,
-            onTap: openReleasePage,
+          // Always here, enabled once a check found something: the row a
+          // thumb is on does not move when the check answers. While the
+          // download runs it says how far it got, and stops it (#900).
+          ListenableBuilder(
+            listenable: updateDownload,
+            builder: (context, _) {
+              final update = _update;
+              final running = updateDownload.running;
+              final progress = running
+                  ? AppStrings.updateDownloading(
+                      ((updateDownload.progress ?? 0) * 100).floor(),
+                    )
+                  : null;
+              return SettingsActionRow(
+                key: const Key('settings-update-download'),
+                title: running
+                    ? AppStrings.actionCancel
+                    : AppStrings.actionDownload,
+                description: progress,
+                disabledNote: update == null
+                    ? AppStrings.updateNoneFound
+                    : _checkingUpdates
+                    ? progress ??
+                          AppStrings.updateAvailableMessage(update.version)
+                    : updateDownload.cancelled
+                    ? progress
+                    : null,
+                onTap: () => unawaited(_download()),
+              );
+            },
           ),
-        )
-      else
-        SettingsIntro(
-          key: const Key('settings-update-testing'),
-          isTestingBuild
-              ? AppStrings.updateTestingBuild
-              : AppStrings.updateFromAppStore,
-        ),
+        ] else if (updatesFromReleasePage)
+          HighlightRow(
+            key: SettingsKeys.releasePage,
+            child: SettingsActionRow(
+              title: AppStrings.updateReleasePage,
+              description: AppStrings.updateFromReleasePage,
+              onTap: openReleasePage,
+            ),
+          )
+        else
+          SettingsIntro(
+            key: const Key('settings-update-testing'),
+            isTestingBuild
+                ? AppStrings.updateTestingBuild
+                : AppStrings.updateFromAppStore,
+          ),
       ],
     );
   }
