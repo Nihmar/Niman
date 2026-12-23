@@ -51,7 +51,7 @@ library and per device, and off until a server is connected.
 | | Flashcards and Study | The same; there is no Study |
 | | Kanban boards | The same as the other kinds |
 | Reading | PDF, EPUB and comic readers | A PDF, a book or a comic opens in the system's app |
-| | Annotations | No annotating or highlighting; the companion notes stay. Needs the readers |
+| | Annotations | No annotating, highlighting or bookmarks; the companion notes stay. Needs the readers |
 | | Catalogs | No OPDS catalogs in [Books](shelf.md), in Settings or in the palette (*Add catalog*); the library's own books stay in it. Needs the readers |
 | | Text recognition | No scanning; the text already read stays. Does not need the readers |
 | Around the app | Home | No Home |
