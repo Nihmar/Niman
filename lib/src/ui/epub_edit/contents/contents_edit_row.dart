@@ -6,6 +6,8 @@ import 'package:niman/src/epub/contents/contents_entry.dart';
 import 'package:niman/src/ui/epub_edit/contents/contents_command.dart';
 import 'package:niman/src/ui/epub_edit/contents/contents_draft.dart';
 import 'package:niman/src/ui/epub_edit/contents/contents_title_field.dart';
+import 'package:niman/src/ui/menu_row.dart';
+import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// How the rows of a contents list being edited are laid out: all alike,
@@ -250,17 +252,12 @@ final class ContentsEditRow extends StatelessWidget {
       onSelected: _run,
       itemBuilder: (context) => [
         for (final command in ContentsCommand.values)
-          PopupMenuItem(
+          menuItem(
+            context,
             key: Key('contents-menu-${command.name}'),
             value: command,
             enabled: draft.can(command, index),
-            child: Row(
-              children: [
-                Icon(command.icon, size: 20),
-                const SizedBox(width: 12),
-                Flexible(child: Text(command.label)),
-              ],
-            ),
+            child: MenuRow(icon: command.icon, label: command.label),
           ),
       ],
     ),
