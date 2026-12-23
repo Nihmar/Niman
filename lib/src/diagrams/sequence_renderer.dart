@@ -1,5 +1,5 @@
-/// The one drawing of a sequence diagram (#530): lifelines, frames,
-/// messages, notes and the participant boxes.
+/// The one drawing of a sequence diagram (#530): lifelines and who is
+/// active on them, frames, shades, messages, notes and the participants.
 ///
 /// Like the flowchart's renderer it draws through a [DiagramTarget], so the
 /// canvas and the exported SVG are the same picture, and every measurement
@@ -12,10 +12,15 @@ import 'package:niman/src/diagrams/diagram_style.dart';
 import 'package:niman/src/diagrams/diagram_target.dart';
 import 'package:niman/src/diagrams/flow_model.dart';
 import 'package:niman/src/diagrams/sequence_geometry.dart';
+import 'package:niman/src/diagrams/sequence_layout.dart';
 import 'package:niman/src/diagrams/sequence_model.dart';
 
 /// The width of a message's line.
 const double _stroke = 1.5;
+
+/// The most of its colour a shade or a box is painted with: what is written
+/// over it is in the theme's ink, and is read on a tint of any colour.
+const double _tint = 0.3;
 
 /// Draws a [SequenceLayout] through a [DiagramTarget].
 final class SequenceRenderer {
@@ -30,15 +35,32 @@ final class SequenceRenderer {
 
   DiagramPalette get _palette => style.palette;
 
-  /// Paints everything: lifelines and frames behind, then the messages and
-  /// notes, the participant boxes on top.
+  /// Paints everything: boxes and shades at the back, then the lifelines,
+  /// their bars and the frames, the messages and notes, and the
+  /// participants on top.
   void paint(DiagramTarget target) {
+    for (final box in layout.boxes) {
+      _participantBox(target, box);
+    }
+    for (final shade in layout.shades) {
+      target.polygon(
+        _corners(shade.rect),
+        fill: _tinted(shade.shade.color ?? _palette.subgraphStroke),
+      );
+    }
     for (final participant in layout.participants) {
       target.line(
         Offset(participant.centerX, participant.head.bottom),
         Offset(participant.centerX, participant.foot.top),
         color: _palette.edge,
         dashed: true,
+      );
+    }
+    for (final bar in layout.activations) {
+      target.polygon(
+        _corners(bar),
+        fill: _palette.nodeFill,
+        stroke: _palette.nodeStroke,
       );
     }
     for (final frame in layout.frames) {
@@ -51,10 +73,92 @@ final class SequenceRenderer {
       _note(target, note);
     }
     for (final participant in layout.participants) {
-      _box(target, participant.head, participant.lines);
-      _box(target, participant.foot, participant.lines);
+      for (final rect in [participant.head, participant.foot]) {
+        if (participant.participant.isActor) {
+          _actor(target, rect, participant.lines);
+        } else {
+          _box(target, rect, participant.lines);
+        }
+      }
     }
   }
+
+  static Color _tinted(Color color) =>
+      color.a > _tint ? color.withValues(alpha: _tint) : color;
+
+  static List<Offset> _corners(Rect rect) => [
+    rect.topLeft,
+    rect.topRight,
+    rect.bottomRight,
+    rect.bottomLeft,
+  ];
+
+  void _participantBox(DiagramTarget target, LaidOutBox laid) {
+    final color = laid.box.color;
+    target.polygon(
+      _corners(laid.rect),
+      fill: color == null ? null : _tinted(color),
+      stroke: _palette.subgraphStroke,
+    );
+    if (laid.box.title.isEmpty) return;
+    target.text(
+      [laid.box.title],
+      laid.titleBox,
+      color: _palette.subgraphTitle,
+      fontSize: style.fontSize,
+      weight: FontWeight.w600,
+    );
+  }
+
+  /// A person over their name: a head, a body, arms and legs.
+  void _actor(DiagramTarget target, Rect rect, List<String> lines) {
+    final x = rect.center.dx;
+    final top = rect.top + 2;
+    final hip = Offset(x, top + 24);
+    void limb(Offset from, Offset to) => target.line(
+      from,
+      to,
+      color: _palette.nodeStroke,
+      strokeWidth: style.nodeStrokeWidth,
+    );
+    limb(Offset(x, top + 12), hip);
+    limb(Offset(x - 11, top + 17), Offset(x + 11, top + 17));
+    limb(hip, Offset(x - 9, top + 34));
+    limb(hip, Offset(x + 9, top + 34));
+    target
+      ..polygon(
+        DiagramShapes.polygonFor(
+          FlowNodeShape.circle,
+          Rect.fromCircle(center: Offset(x, top + 6), radius: 6),
+        ),
+        fill: _palette.nodeFill,
+        stroke: _palette.nodeStroke,
+        strokeWidth: style.nodeStrokeWidth,
+      )
+      ..text(
+        lines,
+        Rect.fromLTRB(
+          rect.left,
+          rect.top + actorFigureHeight,
+          rect.right,
+          rect.bottom,
+        ),
+        color: _palette.edge,
+        fontSize: style.fontSize,
+      );
+  }
+
+  void _badge(DiagramTarget target, Rect rect, String number) => target
+    ..polygon(
+      DiagramShapes.polygonFor(FlowNodeShape.stadium, rect),
+      fill: _palette.edge,
+    )
+    ..text(
+      [number],
+      rect,
+      color: _palette.edgeLabelBackground,
+      fontSize: style.fontSize * 0.8,
+    );
 
   void _box(DiagramTarget target, Rect rect, List<String> lines) {
     target
@@ -160,6 +264,7 @@ final class SequenceRenderer {
       _cap(target, to, towards, message.arrow);
       if (message.twoWay) _cap(target, from, -towards, message.arrow);
     }
+    if (laid.numberBox case final box?) _badge(target, box, laid.number!);
     if (laid.text.isEmpty) return;
     target.text(
       laid.text,

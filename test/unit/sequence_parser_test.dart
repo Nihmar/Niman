@@ -114,24 +114,59 @@ void main() {
     expect(SequenceBlockKind.breakOut.title, 'break');
   });
 
-  test('rect and box group what they hold and close at their own end', () {
+  test('a rect shades what it holds, a box groups its participants', () {
     final diagram = _sequence(
       'sequenceDiagram\n'
       'box Aqua The team\n  participant A\n  participant B\nend\n'
+      'box Another team\n  actor C\nend\n'
       'loop forever\n  rect rgb(200, 220, 255)\n    A->>B: hi\n  end\n'
       '  B->>A: back\nend',
     );
+    expect(diagram.boxes.map((b) => (b.colorText, b.title)), [
+      ('Aqua', 'The team'),
+      (null, 'Another team'),
+    ]);
+    expect(diagram.participants.map((p) => p.box), [0, 0, 1]);
+    expect(diagram.participants.map((p) => p.isActor), [false, false, true]);
     final loop = diagram.items.single as SequenceBlock;
-    expect(loop.sections.single.items, hasLength(2));
+    final [shade, message] = loop.sections.single.items;
+    expect((shade as SequenceShade).colorText, 'rgb(200, 220, 255)');
+    expect(shade.items.single, isA<SequenceMessage>());
+    expect((message as SequenceMessage).text, 'back');
   });
 
-  test('what only colours or animates is stepped over', () {
+  test('activations and numbers are read where they are written', () {
     final diagram = _sequence(
-      'sequenceDiagram\nautonumber\ntitle Hello\nactivate A\nA->>B: hi\n'
-      'deactivate A\ncreate participant C\nB->>C: new\ndestroy C',
+      'sequenceDiagram\nautonumber 10 5\nA->>+B: hi\nB-->>-A: ho\n'
+      'activate A\ndeactivate A\nautonumber off\nautonumber soon',
+    );
+    final [number, hi, ho, on, off, hidden, plain] = diagram.items;
+    number as SequenceNumbering;
+    expect((number.start, number.step, number.visible), (10, 5, true));
+    hi as SequenceMessage;
+    expect((hi.activates, hi.deactivates), (true, false));
+    ho as SequenceMessage;
+    expect((ho.activates, ho.deactivates), (false, true));
+    expect((on as SequenceActivation).active, isTrue);
+    expect((off as SequenceActivation).active, isFalse);
+    expect((hidden as SequenceNumbering).visible, isFalse);
+    expect((plain as SequenceNumbering).start, isNull);
+    expect(diagram.skipped, ['autonumber soon']);
+  });
+
+  test('what a sequence says about itself is stepped over', () {
+    final diagram = _sequence(
+      'sequenceDiagram\ntitle Hello\nA->>B: hi\n'
+      'create participant C\nB->>C: new\ndestroy C\nlink A: x @ y',
     );
     expect(_messages(diagram), hasLength(2));
     expect(diagram.participants.map((p) => p.id), ['A', 'B', 'C']);
+    expect(diagram.skipped, [
+      'title Hello',
+      'create participant C',
+      'destroy C',
+      'link A: x @ y',
+    ]);
   });
 
   test('front matter and comments come before the header', () {

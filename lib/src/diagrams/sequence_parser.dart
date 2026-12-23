@@ -2,12 +2,13 @@
 ///
 /// Like the flowchart parser it reports a syntax error as a
 /// [MermaidParseException] naming the line, never a silent mis-draw. What
-/// a sequence draws is read — participants, messages, notes, the frames of
-/// `loop`, `alt`, `opt`, `par`, `critical` and `break` — and what it would
-/// only colour or animate (`rect`, `box`, activations, `autonumber`) is
-/// stepped over without breaking the blocks around it.
+/// a sequence draws is read — participants and their boxes, messages and
+/// their numbers, notes, activations, the frames of `loop`, `alt`, `opt`,
+/// `par`, `critical` and `break`, the shade of a `rect` — and what it only
+/// says about itself (a title, links, `destroy`) is stepped over.
 library;
 
+import 'package:niman/src/diagrams/css_color.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_lines.dart';
 import 'package:niman/src/diagrams/sequence_model.dart';
@@ -21,7 +22,7 @@ const String _name = r'[^\s:,;<>+]+';
 
 /// A participant declaration, `create` or not, with its alias.
 final RegExp _participant = RegExp(
-  '^(?:create\\s+)?(?:participant|actor)\\s+($_name)'
+  '^(?:create\\s+)?(participant|actor)\\s+($_name)'
   r'(?:\s+as\s+(.+))?$',
   caseSensitive: false,
 );
@@ -31,7 +32,7 @@ final RegExp _participant = RegExp(
 /// `A-->>B` is from A and `web-server->>db` from `web-server`.
 final RegExp _message = RegExp(
   '^($_name?)\\s*'
-  r'(<<-->>|<<->>|-->>|->>|-->|->|--x|-x|--\)|-\))\s*[+-]?\s*'
+  r'(<<-->>|<<->>|-->>|->>|-->|->|--x|-x|--\)|-\))\s*([+-]?)\s*'
   '($_name)\\s*(?::\\s*(.*))?\$',
 );
 
@@ -41,6 +42,38 @@ final RegExp _note = RegExp(
   '($_name(?:\\s*,\\s*$_name)*)\\s*:\\s*(.*)\$',
   caseSensitive: false,
 );
+
+/// `activate A`, `deactivate A`.
+final RegExp _activation = RegExp(
+  '^(activate|deactivate)\\s+($_name)\$',
+  caseSensitive: false,
+);
+
+/// `autonumber`, `autonumber 10`, `autonumber 10 5`, `autonumber off`.
+final RegExp _numbering = RegExp(
+  r'^autonumber(?:\s+(?:(off)|(\d{1,9})(?:\s+(\d{1,9}))?))?$',
+  caseSensitive: false,
+);
+
+/// The colour a `box` may start with: a function, or a word.
+final RegExp _boxColor = RegExp(
+  r'^((?:rgb|hsl)a?\s*\([^)]*\)|[^\s]+)(?:\s+(.*))?$',
+  caseSensitive: false,
+);
+
+final RegExp _colorCall = RegExp(r'^(?:rgb|hsl)a?\s*\(', caseSensitive: false);
+
+/// What the text after `box` says: a colour, when it starts with one, and a
+/// title.
+({String? color, String title}) readSequenceBox(String text) {
+  final match = _boxColor.firstMatch(text);
+  final first = match?.group(1);
+  if (first == null ||
+      !(first.contains(_colorCall) || parseCssColor(first) != null)) {
+    return (color: null, title: text);
+  }
+  return (color: first, title: match!.group(2)?.trim() ?? '');
+}
 
 /// The block openers and the frame they draw.
 const Map<String, SequenceBlockKind> _openers = {
@@ -56,15 +89,12 @@ const Map<String, SequenceBlockKind> _openers = {
 /// `critical … option`.
 const Set<String> _splitters = {'else', 'and', 'option'};
 
-/// The blocks that colour or group what they hold and draw no frame: their
-/// content is read as if they were not there, and their `end` closes them.
+/// The blocks that draw no frame: a shade behind what it holds, and a box
+/// round the participants declared in it.
 const Set<String> _groups = {'rect', 'box'};
 
 /// The words whose line carries nothing to draw.
 const Set<String> _ignored = {
-  'activate',
-  'deactivate',
-  'autonumber',
   'title',
   'acctitle',
   'accdescr',
@@ -79,9 +109,10 @@ const Set<String> _ignored = {
 /// and what it holds so far.
 typedef _OpenSection = ({String label, List<SequenceItem> items});
 
-/// An open block: its frame (none for a group), the line it opened on, and
-/// its sections.
+/// An open block: the word that opened it, its frame (none for a group), the
+/// line it opened on, and its sections.
 typedef _OpenBlock = ({
+  String word,
   SequenceBlockKind? kind,
   int line,
   List<_OpenSection> sections,
@@ -96,6 +127,11 @@ final class _SequenceParser {
   final Map<String, int> _byId = {};
   final List<SequenceItem> _items = [];
   final List<_OpenBlock> _stack = [];
+  final List<SequenceBox> _boxes = [];
+  final List<String> _skipped = [];
+
+  /// Which of [_boxes] is open, or null.
+  int? _box;
 
   /// Runs the parse.
   SequenceDiagram parse() {
@@ -125,21 +161,32 @@ final class _SequenceParser {
     return SequenceDiagram(
       participants: List.unmodifiable(_participants),
       items: List.unmodifiable(_items),
+      boxes: List.unmodifiable(_boxes),
+      skipped: List.unmodifiable(_skipped),
     );
   }
 
   void _line(String line, int number) {
     final word = _firstWord(line).toLowerCase();
     if (word == 'end') return _close(number);
+    if (_ignored.contains(word) || word == 'create') _skipped.add(line);
     if (_ignored.contains(word)) return;
     final declaration = _participant.firstMatch(line);
     if (declaration != null) {
-      return _declare(declaration.group(1)!, declaration.group(2)?.trim());
+      return _declare(
+        declaration.group(2)!,
+        declaration.group(3)?.trim(),
+        isActor: declaration.group(1)!.toLowerCase() == 'actor',
+      );
     }
+    if (word == 'activate' || word == 'deactivate') return _activate(line);
+    if (word == 'autonumber') return _number(line);
     final opener = _openers[word];
     if (opener != null || _groups.contains(word)) {
-      final label = opener == null ? '' : line.substring(word.length).trim();
+      final label = line.substring(word.length).trim();
+      if (word == 'box') _openBox(label);
       _stack.add((
+        word: word,
         kind: opener,
         line: number,
         sections: [(label: label, items: <SequenceItem>[])],
@@ -166,17 +213,60 @@ final class _SequenceParser {
     );
   }
 
+  void _openBox(String text) {
+    final (:color, :title) = readSequenceBox(text);
+    _box = _boxes.length;
+    _boxes.add(
+      SequenceBox(
+        title: decodeMermaidEntities(title),
+        colorText: color,
+        color: color == null ? null : parseCssColor(color),
+      ),
+    );
+  }
+
+  /// An `activate` of nobody is nothing to draw.
+  void _activate(String line) {
+    final match = _activation.firstMatch(line);
+    if (match == null) {
+      _skipped.add(line);
+      return;
+    }
+    _current.add(
+      SequenceActivation(
+        participant: match.group(2)!,
+        active: match.group(1)!.toLowerCase() == 'activate',
+      ),
+    );
+  }
+
+  /// What follows `autonumber` and is no number leaves it at its own.
+  void _number(String line) {
+    final match = _numbering.firstMatch(line);
+    if (match == null) _skipped.add(line);
+    _current.add(
+      SequenceNumbering(
+        start: int.tryParse(match?.group(2) ?? ''),
+        step: int.tryParse(match?.group(3) ?? ''),
+        visible: match?.group(1) == null,
+      ),
+    );
+  }
+
   void _messageItem(RegExpMatch match) {
     final from = match.group(1)!;
-    final to = match.group(3)!;
+    final to = match.group(4)!;
     final operator = match.group(2)!;
+    final mark = match.group(3)!;
     _ensure(from);
     _ensure(to);
     _current.add(
       SequenceMessage(
         from: from,
         to: to,
-        text: decodeMermaidEntities((match.group(4) ?? '').trim()),
+        text: decodeMermaidEntities((match.group(5) ?? '').trim()),
+        activates: mark == '+',
+        deactivates: mark == '-',
         dashed: operator.contains('--'),
         twoWay: operator.startsWith('<<'),
         arrow: operator.endsWith('>>')
@@ -213,8 +303,21 @@ final class _SequenceParser {
     final open = _stack.removeLast();
     final kind = open.kind;
     if (kind == null) {
-      // A group: what it held is read as if it were not there.
-      _current.addAll(open.sections.single.items);
+      final (:label, :items) = open.sections.single;
+      if (open.word == 'rect') {
+        _current.add(
+          SequenceShade(
+            colorText: label,
+            color: parseCssColor(label),
+            items: List.unmodifiable(items),
+          ),
+        );
+      } else {
+        // A box is the participants': what else it held is read as if it
+        // were not there.
+        _box = null;
+        _current.addAll(items);
+      }
       return;
     }
     _current.add(
@@ -245,12 +348,17 @@ final class _SequenceParser {
   }
 
   /// Declares participant [id], with the [alias] drawn in its box.
-  void _declare(String id, String? alias) {
+  void _declare(String id, String? alias, {required bool isActor}) {
     _ensure(id);
-    if (alias == null || alias.isEmpty) return;
-    _participants[_byId[id]!] = SequenceParticipant(
+    final at = _byId[id]!;
+    final before = _participants[at];
+    _participants[at] = SequenceParticipant(
       id: id,
-      label: decodeMermaidEntities(alias),
+      label: alias == null || alias.isEmpty
+          ? before.label
+          : decodeMermaidEntities(alias),
+      isActor: isActor,
+      box: before.box ?? _box,
     );
   }
 
