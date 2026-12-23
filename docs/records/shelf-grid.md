@@ -46,10 +46,18 @@ The Reading row is the books of that state, the latest first.
 
 ## The orders
 
-Title, author, year and date added are the index's. **Last read** and **rating** have
-some books to put first, and the facts know their order: those come first, by
-id, and the rest follow by title. A page's cursor says how many of the first
-were given, or where in the rest it is.
+Title, author, year, date added and chapters are the index's. **Last read**
+and **rating** have some books to put first, and the facts know their order:
+those come first, by id, and the rest follow by title. A page's cursor says how
+many of the first were given, or where in the rest it is.
+
+Each order has its own direction, and the user can turn it over: ascending and
+descending are passed to the index with the order, the ranked lists turned
+around, and the unread states' groups and each group's title order reversed.
+The books without the value an order goes by keep their place after the others
+for **last read** and **rating**; for the index orders they are part of the key
+(a sentinel at the end of its ascending order), so turning the order over
+turns them too. **Chapters** goes by the file's spine count, the most first.
 
 **Unread first** is three pages one after the other: the unread books, those
 being read, the read ones, each by title (chosen by the user, 2026-12-23). The

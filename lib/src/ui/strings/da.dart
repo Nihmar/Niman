@@ -7441,6 +7441,8 @@ final class DanishStrings extends Strings {
   @override
   String get shelfSortAdded => 'Dato for tilføjelse';
   @override
+  String get shelfSortChapters => 'Kapitler';
+  @override
   String get shelfFilters => 'Filtre';
   @override
   String get shelfClearFilters => 'Ryd filtre';

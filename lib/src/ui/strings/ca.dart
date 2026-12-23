@@ -7591,6 +7591,8 @@ final class CatalanStrings extends Strings {
   @override
   String get shelfSortAdded => "Data d'addició";
   @override
+  String get shelfSortChapters => 'Capítols';
+  @override
   String get shelfFilters => 'Filtres';
   @override
   String get shelfClearFilters => 'Treu els filtres';

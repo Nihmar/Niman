@@ -25,17 +25,20 @@ final class ShelfBookQueries {
   static const int _pathsAtOnce = 400;
 
   /// At most [limit] books in [order] that pass [where], from where the page
-  /// before ended ([after], its `next`).
+  /// before ended ([after], its `next`). [descending] reverses the order's
+  /// own direction; null keeps it.
   Future<ShelfBookPage> page({
     required ShelfBookOrder order,
+    bool? descending,
     ShelfBookWhere where = const ShelfBookWhere(),
     ShelfBookCursor? after,
     int limit = 60,
   }) async {
     if (where.isEmpty) return const ShelfBookPage([]);
+    final descendingHere = descending ?? order.descending;
     final columns = [for (final column in order.columns) 'b.$column'];
-    final direction = order.descending ? ' DESC' : '';
-    final than = order.descending ? '<' : '>';
+    final direction = descendingHere ? ' DESC' : '';
+    final than = descendingHere ? '<' : '>';
     final marks = columns.map((_) => '?').join(', ');
     final beyond = after == null
         ? null

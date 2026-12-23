@@ -7396,6 +7396,8 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Lisamise kuupäev';
   @override
+  String get shelfSortChapters => 'Peatükid';
+  @override
   String get shelfFilters => 'Filtrid';
   @override
   String get shelfClearFilters => 'Tühista filtrid';

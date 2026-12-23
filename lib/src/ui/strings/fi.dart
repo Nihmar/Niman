@@ -7522,6 +7522,8 @@ final class FinnishStrings extends Strings {
   @override
   String get shelfSortAdded => 'Lisäyspäivä';
   @override
+  String get shelfSortChapters => 'Luvut';
+  @override
   String get shelfFilters => 'Suodattimet';
   @override
   String get shelfClearFilters => 'Tyhjennä suodattimet';

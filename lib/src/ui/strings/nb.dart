@@ -7455,6 +7455,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Dato lagt til';
   @override
+  String get shelfSortChapters => 'Kapitler';
+  @override
   String get shelfFilters => 'Filtre';
   @override
   String get shelfClearFilters => 'Fjern filtre';

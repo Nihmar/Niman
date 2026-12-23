@@ -3845,6 +3845,7 @@ abstract base class Strings {
   String get shelfSortUnread;
   String get shelfSortTitle;
   String get shelfSortAdded;
+  String get shelfSortChapters;
   String get shelfFilters;
   String get shelfClearFilters;
   String get shelfNoBooks;

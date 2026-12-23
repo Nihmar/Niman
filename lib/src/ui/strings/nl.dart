@@ -7589,6 +7589,8 @@ final class DutchStrings extends Strings {
   @override
   String get shelfSortAdded => 'Datum toegevoegd';
   @override
+  String get shelfSortChapters => 'Hoofdstukken';
+  @override
   String get shelfFilters => 'Filters';
   @override
   String get shelfClearFilters => 'Filters wissen';

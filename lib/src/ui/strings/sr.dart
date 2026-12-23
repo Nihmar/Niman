@@ -7535,6 +7535,8 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Датум додавања';
   @override
+  String get shelfSortChapters => 'Поглавља';
+  @override
   String get shelfFilters => 'Филтери';
   @override
   String get shelfClearFilters => 'Уклони филтере';

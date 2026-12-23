@@ -7506,6 +7506,8 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Hozzáadás dátuma';
   @override
+  String get shelfSortChapters => 'Fejezetek';
+  @override
   String get shelfFilters => 'Szűrők';
   @override
   String get shelfClearFilters => 'Szűrők törlése';

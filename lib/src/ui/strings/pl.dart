@@ -7628,6 +7628,8 @@ final class PolishStrings extends Strings {
   @override
   String get shelfSortAdded => 'Data dodania';
   @override
+  String get shelfSortChapters => 'Rozdziały';
+  @override
   String get shelfFilters => 'Filtry';
   @override
   String get shelfClearFilters => 'Wyczyść filtry';

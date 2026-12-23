@@ -7584,6 +7584,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Pridėjimo data';
   @override
+  String get shelfSortChapters => 'Skyriai';
+  @override
   String get shelfFilters => 'Filtrai';
   @override
   String get shelfClearFilters => 'Išvalyti filtrus';

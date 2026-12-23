@@ -7390,6 +7390,8 @@ final class EnglishStrings extends Strings {
   @override
   String get shelfSortAdded => 'Date added';
   @override
+  String get shelfSortChapters => 'Chapters';
+  @override
   String get shelfFilters => 'Filters';
   @override
   String get shelfClearFilters => 'Clear filters';

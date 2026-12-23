@@ -7457,6 +7457,8 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Pievienošanas datums';
   @override
+  String get shelfSortChapters => 'Nodaļas';
+  @override
   String get shelfFilters => 'Filtri';
   @override
   String get shelfClearFilters => 'Notīrīt filtrus';

@@ -54,10 +54,11 @@ ShelfItem fakeShelfItem(
 
 /// One page asked of [FakeShelfGridSource], answered by the test.
 final class FakePageCall {
-  new(this.filter, this.sort, this.after, this.limit);
+  new(this.filter, this.sort, this.after, this.limit, {this.descending});
 
   final ShelfFilter filter;
   final ShelfSort sort;
+  final bool? descending;
   final ShelfGridCursor? after;
   final int limit;
   final Completer<ShelfGridPage> completer = Completer<ShelfGridPage>();
@@ -109,10 +110,17 @@ final class FakeShelfGridSource implements ShelfGridSource {
   Future<ShelfGridPage> page({
     ShelfFilter filter = ShelfFilter.none,
     ShelfSort sort = ShelfSort.lastRead,
+    bool? descending,
     ShelfGridCursor? after,
     int limit = 60,
   }) {
-    final call = FakePageCall(filter, sort, after, limit);
+    final call = FakePageCall(
+      filter,
+      sort,
+      after,
+      limit,
+      descending: descending,
+    );
     if (filter.state != null) {
       readingCalls++;
       return Future.value(answerFor(call));

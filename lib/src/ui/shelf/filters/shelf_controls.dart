@@ -19,6 +19,8 @@ final class ShelfControls {
     required this.onFilter,
     required this.sort,
     required this.onSort,
+    required this.descending,
+    required this.onDescending,
     required this.counts,
     required this.catalogs,
     required this.catalogsOn,
@@ -37,6 +39,12 @@ final class ShelfControls {
 
   /// Takes the order chosen.
   final ValueChanged<ShelfSort> onSort;
+
+  /// Whether the order runs the other way round.
+  final bool descending;
+
+  /// Takes the direction chosen.
+  final ValueChanged<bool> onDescending;
 
   /// The library's books counted.
   final ShelfCounts counts;

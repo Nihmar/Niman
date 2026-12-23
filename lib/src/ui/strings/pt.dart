@@ -7542,6 +7542,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get shelfSortAdded => 'Data de adição';
   @override
+  String get shelfSortChapters => 'Capítulos';
+  @override
   String get shelfFilters => 'Filtros';
   @override
   String get shelfClearFilters => 'Limpar filtros';

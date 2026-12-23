@@ -18,7 +18,11 @@ enum ShelfBookOrder {
 
   /// By the year they were published, the newest first, then by title; the
   /// books that say none last.
-  year(['year_key', 'title_key', 'id']);
+  year(['year_key', 'title_key', 'id']),
+
+  /// By the number of chapters, the most first, then by title; the books
+  /// whose count is not known last.
+  chapters(['chapters_key', 'title_key', 'id']);
 
   new(this.columns, {this.descending = false});
 

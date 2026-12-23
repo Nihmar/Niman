@@ -29,6 +29,7 @@ Future<ShelfHeaderLog> _open(
     ShelfHeaderHost(
       filter: ValueNotifier(filter),
       sort: ValueNotifier(sort),
+      descending: ValueNotifier(sort.descending),
       log: log,
       catalogsOn: catalogsOn,
       catalogs: withCatalogs ? const [shelfTestCatalog] : const [],
@@ -292,6 +293,22 @@ void main() {
         expect(log.sorts.last, sort);
         await _tap(tester, 'shelf-sort');
       }
+    }, variant: shelfPointer);
+
+    testWidgets('reports the direction chosen, and checks the one in use', (
+      tester,
+    ) async {
+      final log = await _open(tester, sort: ShelfSort.title);
+      await _tap(tester, 'shelf-sort');
+      expect(_checked(tester, 'shelf-sort-ascending'), isTrue);
+      expect(_checked(tester, 'shelf-sort-descending'), isFalse);
+      await _tap(tester, 'shelf-sort-descending');
+      expect(log.descendings.last, isTrue);
+      await _tap(tester, 'shelf-sort');
+      expect(_checked(tester, 'shelf-sort-ascending'), isFalse);
+      expect(_checked(tester, 'shelf-sort-descending'), isTrue);
+      await _tap(tester, 'shelf-sort-ascending');
+      expect(log.descendings.last, isFalse);
     }, variant: shelfPointer);
   });
 

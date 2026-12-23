@@ -6705,6 +6705,8 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfSortAdded => '添加日期';
   @override
+  String get shelfSortChapters => '章节';
+  @override
   String get shelfFilters => '筛选';
   @override
   String get shelfClearFilters => '清除筛选';

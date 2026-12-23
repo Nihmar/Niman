@@ -7530,6 +7530,8 @@ final class SlovakStrings extends Strings {
   @override
   String get shelfSortAdded => 'Dátum pridania';
   @override
+  String get shelfSortChapters => 'Kapitoly';
+  @override
   String get shelfFilters => 'Filtre';
   @override
   String get shelfClearFilters => 'Zrušiť filtre';

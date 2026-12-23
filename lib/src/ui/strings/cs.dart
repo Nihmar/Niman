@@ -7492,6 +7492,8 @@ final class CzechStrings extends Strings {
   @override
   String get shelfSortAdded => 'Datum přidání';
   @override
+  String get shelfSortChapters => 'Kapitoly';
+  @override
   String get shelfFilters => 'Filtry';
   @override
   String get shelfClearFilters => 'Zrušit filtry';

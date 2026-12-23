@@ -7585,6 +7585,8 @@ final class SpanishStrings extends Strings {
   @override
   String get shelfSortAdded => 'Fecha de adición';
   @override
+  String get shelfSortChapters => 'Capítulos';
+  @override
   String get shelfFilters => 'Filtros';
   @override
   String get shelfClearFilters => 'Quitar filtros';

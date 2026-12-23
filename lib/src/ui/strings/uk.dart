@@ -7575,6 +7575,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Дата додавання';
   @override
+  String get shelfSortChapters => 'Розділи';
+  @override
   String get shelfFilters => 'Фільтри';
   @override
   String get shelfClearFilters => 'Скинути фільтри';

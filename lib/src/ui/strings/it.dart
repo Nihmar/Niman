@@ -7558,6 +7558,8 @@ final class ItalianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Data di aggiunta';
   @override
+  String get shelfSortChapters => 'Capitoli';
+  @override
   String get shelfFilters => 'Filtri';
   @override
   String get shelfClearFilters => 'Togli i filtri';

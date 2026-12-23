@@ -7714,6 +7714,8 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfSortAdded => "Date d'ajout";
   @override
+  String get shelfSortChapters => 'Chapitres';
+  @override
   String get shelfFilters => 'Filtres';
   @override
   String get shelfClearFilters => 'Effacer les filtres';

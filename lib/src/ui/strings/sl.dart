@@ -7532,6 +7532,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Datum dodajanja';
   @override
+  String get shelfSortChapters => 'Poglavja';
+  @override
   String get shelfFilters => 'Filtri';
   @override
   String get shelfClearFilters => 'Počisti filtre';

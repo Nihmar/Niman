@@ -7584,6 +7584,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Дата даданя';
   @override
+  String get shelfSortChapters => 'Раздзелы';
+  @override
   String get shelfFilters => 'Фільтры';
   @override
   String get shelfClearFilters => 'Скінуць фільтры';

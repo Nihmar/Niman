@@ -7523,6 +7523,8 @@ final class SwedishStrings extends Strings {
   @override
   String get shelfSortAdded => 'Datum tillagd';
   @override
+  String get shelfSortChapters => 'Kapitel';
+  @override
   String get shelfFilters => 'Filter';
   @override
   String get shelfClearFilters => 'Rensa filter';

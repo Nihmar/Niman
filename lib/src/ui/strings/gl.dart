@@ -7533,6 +7533,8 @@ final class GalicianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Data de engadido';
   @override
+  String get shelfSortChapters => 'Capítulos';
+  @override
   String get shelfFilters => 'Filtros';
   @override
   String get shelfClearFilters => 'Quitar os filtros';

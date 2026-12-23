@@ -7574,6 +7574,8 @@ final class BasqueStrings extends Strings {
   @override
   String get shelfSortAdded => 'Gehitze-data';
   @override
+  String get shelfSortChapters => 'Kapituluak';
+  @override
   String get shelfFilters => 'Iragazkiak';
   @override
   String get shelfClearFilters => 'Garbitu iragazkiak';

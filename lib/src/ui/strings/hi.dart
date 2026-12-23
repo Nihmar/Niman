@@ -7387,6 +7387,8 @@ final class HindiStrings extends Strings {
   @override
   String get shelfSortAdded => 'जोड़ने की तारीख़';
   @override
+  String get shelfSortChapters => 'अध्याय';
+  @override
   String get shelfFilters => 'फ़िल्टर';
   @override
   String get shelfClearFilters => 'फ़िल्टर हटाएँ';

@@ -7614,6 +7614,8 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Data adăugării';
   @override
+  String get shelfSortChapters => 'Capitole';
+  @override
   String get shelfFilters => 'Filtre';
   @override
   String get shelfClearFilters => 'Șterge filtrele';

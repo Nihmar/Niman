@@ -7533,6 +7533,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Data e shtimit';
   @override
+  String get shelfSortChapters => 'Kapitujt';
+  @override
   String get shelfFilters => 'Filtrat';
   @override
   String get shelfClearFilters => 'Pastro filtrat';

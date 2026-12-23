@@ -7487,6 +7487,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfSortAdded => 'Dagsetning viðbótar';
   @override
+  String get shelfSortChapters => 'Kaflar';
+  @override
   String get shelfFilters => 'Síur';
   @override
   String get shelfClearFilters => 'Hreinsa síur';

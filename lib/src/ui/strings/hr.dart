@@ -7562,6 +7562,8 @@ final class CroatianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Datum dodavanja';
   @override
+  String get shelfSortChapters => 'Poglavlja';
+  @override
   String get shelfFilters => 'Filtri';
   @override
   String get shelfClearFilters => 'Očisti filtre';

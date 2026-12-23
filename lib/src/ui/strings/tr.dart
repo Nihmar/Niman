@@ -7399,6 +7399,8 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfSortAdded => 'Eklenme tarihi';
   @override
+  String get shelfSortChapters => 'Bölümler';
+  @override
   String get shelfFilters => 'Filtreler';
   @override
   String get shelfClearFilters => 'Filtreleri temizle';

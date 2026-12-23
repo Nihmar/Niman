@@ -4,7 +4,7 @@ library;
 /// The orders the user picks from.
 enum ShelfSort {
   /// The books opened, the latest first; then the others by title.
-  lastRead,
+  lastRead(descending: true),
 
   /// The books not read yet, then those being read, then the read ones; each
   /// group by title.
@@ -18,12 +18,22 @@ enum ShelfSort {
   author,
 
   /// The books with stars, the most first; then the others by title.
-  rating,
+  rating(descending: true),
 
   /// By the date the file came, the newest first.
-  added,
+  added(descending: true),
 
   /// By the year they were published, the newest first; those of no known
   /// year last.
-  year,
+  year(descending: true),
+
+  /// By the number of chapters, the most first; the books whose count is not
+  /// known last.
+  chapters(descending: true);
+
+  new({this.descending = false});
+
+  /// Whether the order starts the other way round: the latest read, the most
+  /// stars, the newest date or year, the most chapters first.
+  final bool descending;
 }

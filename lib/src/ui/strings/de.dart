@@ -7644,6 +7644,8 @@ final class GermanStrings extends Strings {
   @override
   String get shelfSortAdded => 'Hinzugefügt am';
   @override
+  String get shelfSortChapters => 'Kapitel';
+  @override
   String get shelfFilters => 'Filter';
   @override
   String get shelfClearFilters => 'Filter zurücksetzen';

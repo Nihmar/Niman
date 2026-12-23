@@ -7509,6 +7509,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Дата на добавяне';
   @override
+  String get shelfSortChapters => 'Глави';
+  @override
   String get shelfFilters => 'Филтри';
   @override
   String get shelfClearFilters => 'Изчисти филтрите';

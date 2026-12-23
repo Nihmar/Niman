@@ -6850,6 +6850,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfSortAdded => '追加日';
   @override
+  String get shelfSortChapters => '章';
+  @override
   String get shelfFilters => 'フィルター';
   @override
   String get shelfClearFilters => 'フィルターを解除';

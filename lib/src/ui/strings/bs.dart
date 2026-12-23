@@ -7548,6 +7548,8 @@ final class BosnianStrings extends Strings {
   @override
   String get shelfSortAdded => 'Datum dodavanja';
   @override
+  String get shelfSortChapters => 'Poglavlja';
+  @override
   String get shelfFilters => 'Filteri';
   @override
   String get shelfClearFilters => 'Ukloni filtere';

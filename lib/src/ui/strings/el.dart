@@ -7720,6 +7720,8 @@ final class GreekStrings extends Strings {
   @override
   String get shelfSortAdded => 'Ημερομηνία προσθήκης';
   @override
+  String get shelfSortChapters => 'Κεφάλαια';
+  @override
   String get shelfFilters => 'Φίλτρα';
   @override
   String get shelfClearFilters => 'Εκκαθάριση φίλτρων';
