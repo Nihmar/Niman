@@ -7097,6 +7097,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Sist lest';
   @override
+  String get shelfSortUnread => 'Uleste først';
+  @override
   String get shelfSortTitle => 'Tittel';
   @override
   String get shelfSortAdded => 'Dato lagt til';

@@ -7046,6 +7046,8 @@ final class TurkishStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Son okunan';
   @override
+  String get shelfSortUnread => 'Önce okunmamışlar';
+  @override
   String get shelfSortTitle => 'Başlık';
   @override
   String get shelfSortAdded => 'Eklenme tarihi';

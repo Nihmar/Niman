@@ -580,7 +580,7 @@ void main() {
       expect(page.filter.value.stars, 5);
       expect(page.filter.value.origin, isNotNull);
       await page.tap('shelf-sort');
-      await page.tap('shelf-sort-4');
+      await page.tap('shelf-sort-${ShelfSort.added.index}');
       expect(page.log.sorts.last, ShelfSort.added);
       expect(_key('shelf-clear-filters'), findsOneWidget);
       expect(find.text(AppStrings.shelfClearFilters), findsOneWidget);

@@ -7154,6 +7154,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Последно четене';
   @override
+  String get shelfSortUnread => 'Първо непрочетените';
+  @override
   String get shelfSortTitle => 'Заглавие';
   @override
   String get shelfSortAdded => 'Дата на добавяне';

@@ -7173,6 +7173,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Leximi i fundit';
   @override
+  String get shelfSortUnread => 'Të palexuarat së pari';
+  @override
   String get shelfSortTitle => 'Titulli';
   @override
   String get shelfSortAdded => 'Data e shtimit';

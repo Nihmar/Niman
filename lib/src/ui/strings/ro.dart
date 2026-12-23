@@ -7252,6 +7252,8 @@ final class RomanianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Ultima citire';
   @override
+  String get shelfSortUnread => 'Necitite mai întâi';
+  @override
   String get shelfSortTitle => 'Titlu';
   @override
   String get shelfSortAdded => 'Data adăugării';

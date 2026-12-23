@@ -7343,6 +7343,8 @@ final class FrenchStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Dernière lecture';
   @override
+  String get shelfSortUnread => 'Non lus en premier';
+  @override
   String get shelfSortTitle => 'Titre';
   @override
   String get shelfSortAdded => "Date d'ajout";

@@ -7220,6 +7220,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Paskutinis skaitymas';
   @override
+  String get shelfSortUnread => 'Pirmiausia neskaitytos';
+  @override
   String get shelfSortTitle => 'Pavadinimas';
   @override
   String get shelfSortAdded => 'Pridėjimo data';

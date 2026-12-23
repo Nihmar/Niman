@@ -7104,6 +7104,8 @@ final class LatvianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Pēdējā lasīšana';
   @override
+  String get shelfSortUnread => 'Vispirms nelasītās';
+  @override
   String get shelfSortTitle => 'Nosaukums';
   @override
   String get shelfSortAdded => 'Pievienošanas datums';

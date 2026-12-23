@@ -7177,6 +7177,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Zadnje branje';
   @override
+  String get shelfSortUnread => 'Najprej neprebrane';
+  @override
   String get shelfSortTitle => 'Naslov';
   @override
   String get shelfSortAdded => 'Datum dodajanja';

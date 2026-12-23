@@ -369,6 +369,72 @@ void main() {
       ]);
     });
 
+    test('puts the books not read first, then those being read', () async {
+      expect(await names(ShelfFilter.none, ShelfSort.unread), [
+        comic,
+        messiah,
+        omens,
+        dune,
+        zola,
+      ]);
+      // A read state is one of the groups.
+      for (final state in ShelfReadState.values) {
+        final filter = ShelfFilter(state: state);
+        expect(await names(filter, ShelfSort.unread), await names(filter));
+      }
+      expect(
+        await names(const ShelfFilter(kind: BookKind.epub), ShelfSort.unread),
+        [messiah, omens, dune],
+      );
+      expect(await names(const ShelfFilter(text: 'dune'), ShelfSort.unread), [
+        messiah,
+        dune,
+      ]);
+      expect(
+        await names(
+          const ShelfFilter(stars: ShelfFilter.rated),
+          ShelfSort.unread,
+        ),
+        [dune, zola],
+      );
+      // With filters that leave books out.
+      expect(
+        await names(
+          const ShelfFilter(origin: ShelfOrigin.byHand()),
+          ShelfSort.unread,
+        ),
+        [comic, messiah, dune],
+      );
+    });
+
+    test('a book marked as read goes among the read ones, by title', () async {
+      companion('Comics/1984.cbz', 'finished: 2026-12-06\n');
+      companion('Books/dune.epub', 'finished: 2026-12-07\n');
+      await scan();
+      expect(await names(ShelfFilter.none, ShelfSort.unread), [
+        messiah,
+        omens,
+        comic,
+        dune,
+        zola,
+      ]);
+    });
+
+    test('the volumes of a series are in their order in each group', () async {
+      final series = (await grid.series()).single;
+      expect(await names(ShelfFilter(series: series), ShelfSort.unread), [
+        messiah,
+        dune,
+      ]);
+      companion('Books/messiah.epub', 'finished: 2026-12-06\n');
+      companion('Books/dune.epub', 'finished: 2026-12-07\n');
+      await scan();
+      expect(await names(ShelfFilter(series: series), ShelfSort.unread), [
+        dune,
+        messiah,
+      ]);
+    });
+
     test('filters hold in every order, together', () async {
       final herbert = (await grid.authors(matching: 'herb')).single;
       for (final sort in ShelfSort.values) {

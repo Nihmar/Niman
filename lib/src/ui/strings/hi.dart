@@ -7029,6 +7029,8 @@ final class HindiStrings extends Strings {
   @override
   String get shelfSortLastRead => 'पिछली बार पढ़ी';
   @override
+  String get shelfSortUnread => 'पहले अनपढ़ी';
+  @override
   String get shelfSortTitle => 'शीर्षक';
   @override
   String get shelfSortAdded => 'जोड़ने की तारीख़';

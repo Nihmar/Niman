@@ -3427,6 +3427,7 @@ final class AppStrings {
   static String get shelfSearchHint => _s.shelfSearchHint;
   static String get shelfSort => _s.shelfSort;
   static String get shelfSortLastRead => _s.shelfSortLastRead;
+  static String get shelfSortUnread => _s.shelfSortUnread;
   static String get shelfSortTitle => _s.shelfSortTitle;
   static String get shelfSortAdded => _s.shelfSortAdded;
   static String get shelfFilters => _s.shelfFilters;

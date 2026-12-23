@@ -7131,6 +7131,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Síðast lesið';
   @override
+  String get shelfSortUnread => 'Ólesnar fyrst';
+  @override
   String get shelfSortTitle => 'Titill';
   @override
   String get shelfSortAdded => 'Dagsetning viðbótar';

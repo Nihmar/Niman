@@ -27,13 +27,17 @@ final class ShelfGridPage {
 @immutable
 final class ShelfGridCursor {
   /// The place after [ranked] of the books that come first (those opened, or
-  /// with stars), and after [rest] among the others.
-  const new({this.ranked = 0, this.rest});
+  /// with stars), and after [rest] among the others; or, in an order by the
+  /// books' read state, after [rest] in the group of the state at [group].
+  const new({this.ranked = 0, this.group = 0, this.rest});
 
   /// How many of the books that come first were gone through.
   final int ranked;
 
-  /// The last of the others; null before the first of them.
+  /// How many of the read states' groups were gone through.
+  final int group;
+
+  /// The last of the others, or of the group; null before the first of them.
   final ShelfBookCursor? rest;
 }
 

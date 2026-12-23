@@ -7274,6 +7274,8 @@ final class GermanStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Zuletzt gelesen';
   @override
+  String get shelfSortUnread => 'Ungelesene zuerst';
+  @override
   String get shelfSortTitle => 'Titel';
   @override
   String get shelfSortAdded => 'Hinzugefügt am';

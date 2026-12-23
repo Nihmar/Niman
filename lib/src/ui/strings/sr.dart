@@ -7179,6 +7179,8 @@ final class SerbianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Последње читање';
   @override
+  String get shelfSortUnread => 'Прво непрочитане';
+  @override
   String get shelfSortTitle => 'Наслов';
   @override
   String get shelfSortAdded => 'Датум додавања';

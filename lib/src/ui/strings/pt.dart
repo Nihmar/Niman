@@ -7176,6 +7176,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Última leitura';
   @override
+  String get shelfSortUnread => 'Não lidos primeiro';
+  @override
   String get shelfSortTitle => 'Título';
   @override
   String get shelfSortAdded => 'Data de adição';

@@ -7144,6 +7144,8 @@ final class HungarianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Utoljára olvasott';
   @override
+  String get shelfSortUnread => 'Olvasatlanok elöl';
+  @override
   String get shelfSortTitle => 'Cím';
   @override
   String get shelfSortAdded => 'Hozzáadás dátuma';

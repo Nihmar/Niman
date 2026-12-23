@@ -7045,6 +7045,8 @@ final class EstonianStrings extends Strings {
   @override
   String get shelfSortLastRead => 'Viimati loetud';
   @override
+  String get shelfSortUnread => 'Kõigepealt lugemata';
+  @override
   String get shelfSortTitle => 'Pealkiri';
   @override
   String get shelfSortAdded => 'Lisamise kuupäev';

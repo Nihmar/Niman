@@ -6526,6 +6526,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfSortLastRead => '最後に読んだ日';
   @override
+  String get shelfSortUnread => '未読を先に';
+  @override
   String get shelfSortTitle => 'タイトル';
   @override
   String get shelfSortAdded => '追加日';
