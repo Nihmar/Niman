@@ -176,6 +176,11 @@ landscape, and on a page of its own on a phone and on a tablet held upright:
   itself](#editing-a-books-details), and **Set cover…** gives it [another
   cover](#setting-a-books-cover). On a narrow page they are in the **⋮** menu.
   Both are greyed, with the reason, for a book that takes no change now.
+- **Delete**, the last of the buttons, or of the **⋮** menu on a narrow page,
+  moves the book to the library's trash as its [menu](#a-books-menu) does. If the
+  book has a companion note, you are asked whether the note goes too. You are
+  back where you opened the page from, with **Undo** there. With the trash off
+  nothing goes, and the page says why.
 
 The arrow at the top of the page goes back to where the book was opened from:
 the library's books under the filters they had — an author's, a series', a

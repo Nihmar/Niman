@@ -54,6 +54,28 @@ and tried again, and given back to the page if it opens again.
 A change of the note shows in the field unless the field has text of its own
 not written yet.
 
+## Deleting the book
+
+**Delete** ends the page's actions: a text button in the error colour on a wide
+page, the last entry of the **⋮** menu, under a divider, on a narrow one. Chosen
+over the foot of the page, which many highlights push far down, and over a **⋮**
+menu on wide pages too, which would hold one entry.
+
+It is the grid's delete (`ShelfBookActions.deleteBook`), which is the tree's
+(`ShellRowActions.delete`): the page only says when.
+
+- **What was chosen is written first.** The stars and the read state on their
+  way are waited for, and none is taken until the delete ends
+  (`LocalBookController.deleteWith`): written after it, they would make the
+  companion note of a book that is gone.
+- **The open editors save before the question, not after it.** The review being
+  typed may be what makes the companion note, and the question is asked only
+  when there is one. Turning back leaves it written.
+- **The page closes when the delete says the book went**, without waiting for
+  the index; the index's own word, if it comes first, closes it as before.
+- **With the trash off** it says so when pressed, as the selection's bar does.
+  A greyed button would have to follow the setting while the page is open.
+
 ## Reading again from the start
 
 `ReadingPositions.startOver` takes the place away and leaves the entry **dated

@@ -111,6 +111,10 @@ final class LocalBookHarness {
   final FakeShelfTimers timers = FakeShelfTimers();
   final ShelfBack back = ShelfBack();
 
+  /// Deletes the book, saying whether it went; the page has no **Delete**
+  /// while null.
+  Future<bool> Function()? delete;
+
   /// What the page was asked to do: `open`, `again`, `note:<path>`,
   /// `place:<page>`, `author:<name>`, `edit:<path>`, `cover:<path>`, `close`.
   final List<String> log = [];
@@ -146,6 +150,7 @@ final class LocalBookHarness {
           ? (_, book) => log.add('edit:${book.path}')
           : null,
       onSetCover: rewrites ? (_, book) => log.add('cover:${book.path}') : null,
+      onDelete: delete,
       onClose: () => log.add('close'),
       pushed: pushed,
       back: withBack ? back : null,

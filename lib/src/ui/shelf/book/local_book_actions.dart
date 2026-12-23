@@ -4,7 +4,7 @@ import 'package:niman/src/ui/strings.dart';
 /// The buttons of a library book's page (#1524): **Open** — **Continue
 /// reading** once the book is begun —, **Mark as read** or **Mark as
 /// unread**, and, where there is room for them, **Read again from the start**,
-/// **Edit details…** and **Set cover…**.
+/// **Edit details…**, **Set cover…** and, last, **Delete**.
 ///
 /// Every button keeps its place and its size when its label changes. Until
 /// the book is [ready] they are all there, disabled.
@@ -15,8 +15,8 @@ final class LocalBookActions extends StatelessWidget {
   /// button. [hasPlace] says the book has a place to forget. On a [wide] page
   /// the buttons wrap in a row, **Read again** among them, and **Edit
   /// details…** and **Set cover…** unless [onEditDetails] and [onSetCover] are
-  /// null; on a narrow one the mark and **Open** share the width and the menu
-  /// has the rest.
+  /// null; **Delete** ends them when [onDelete] is given. On a narrow one the
+  /// mark and **Open** share the width and the menu has the rest.
   const new({
     required this.wide,
     required this.ready,
@@ -30,6 +30,7 @@ final class LocalBookActions extends StatelessWidget {
     this.onEditDetails,
     this.onSetCover,
     this.rewriteBar,
+    this.onDelete,
     super.key,
   });
 
@@ -68,6 +69,9 @@ final class LocalBookActions extends StatelessWidget {
 
   /// Why the book would not take either now: the two are greyed with it.
   final String? rewriteBar;
+
+  /// Deletes the book; null where nothing can be deleted.
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -109,6 +113,7 @@ final class LocalBookActions extends StatelessWidget {
     }
     final edit = onEditDetails;
     final cover = onSetCover;
+    final delete = onDelete;
     return Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -128,6 +133,15 @@ final class LocalBookActions extends StatelessWidget {
           _rewrite('local-book-edit-details', AppStrings.epubDetailsMenu, edit),
         if (cover != null)
           _rewrite('local-book-set-cover', AppStrings.epubCoverMenu, cover),
+        if (delete != null)
+          TextButton(
+            key: const Key('local-book-delete'),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
+            ),
+            onPressed: ready ? delete : null,
+            child: Text(AppStrings.actionDelete),
+          ),
       ],
     );
   }

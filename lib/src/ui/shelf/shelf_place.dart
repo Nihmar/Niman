@@ -92,6 +92,9 @@ final class ShelfPlace extends ChangeNotifier {
       leave: routes.closeAll,
       catalogName: (id) => catalogs.byId(id)?.name,
       onAuthor: (name) => unawaited(_showAuthor(name)),
+      delete: host?.delete == null
+          ? null
+          : (path) => bookActions.deleteBook(path),
     );
     selection = ShelfSelection(this.grid);
     bookActions = ShelfBookActions(

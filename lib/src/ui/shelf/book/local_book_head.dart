@@ -42,6 +42,7 @@ final class LocalBookHead extends StatelessWidget {
     this.onAuthor,
     this.onEditDetails,
     this.onSetCover,
+    this.onDelete,
     this.timer = Timer.new,
     this.unsaved,
     this.bookPath,
@@ -87,6 +88,9 @@ final class LocalBookHead extends StatelessWidget {
 
   /// Asks for a cover for the book; null when it cannot be given one.
   final VoidCallback? onSetCover;
+
+  /// Deletes the book; null where nothing can be deleted.
+  final VoidCallback? onDelete;
 
   /// Opens the companion note.
   final ValueChanged<String> onOpenNote;
@@ -162,6 +166,7 @@ final class LocalBookHead extends StatelessWidget {
         final bar? => bookRewriteFailureWords(bar),
         null => null,
       },
+      onDelete: onDelete,
     );
     final rating = c.annotates
         ? LocalBookRating(
