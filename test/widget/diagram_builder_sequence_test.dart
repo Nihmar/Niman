@@ -212,6 +212,29 @@ void main() {
     expect(_key('msg-text-7'), findsOne);
   });
 
+  testWidgets('a message has its two names in sight on a narrow phone', (
+    tester,
+  ) async {
+    await openBuilder(tester, DiagramKind.sequence, size: const Size(320, 700));
+    await showList(tester);
+    Finder field(String end) => find.byKey(ValueKey('msg-$end'));
+    final from = tester.getRect(field('from-0-Alice'));
+    final to = tester.getRect(field('to-0-Bob'));
+    expect(to.top, greaterThanOrEqualTo(from.bottom));
+    for (final (end, name) in [
+      ('from-0-Alice', 'Alice'),
+      ('to-0-Bob', 'Bob'),
+    ]) {
+      final text = tester.renderObject<RenderParagraph>(
+        find.descendant(of: field(end), matching: find.text(name)).last,
+      );
+      expect(
+        text.size.width,
+        greaterThanOrEqualTo(text.getMaxIntrinsicWidth(double.infinity)),
+      );
+    }
+  });
+
   group('blocks', () {
     const body =
         'sequenceDiagram\n  A->>B: one\n  alt ok\n    B->>A: two\n  end\n'

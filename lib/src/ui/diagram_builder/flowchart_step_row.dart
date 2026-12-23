@@ -63,85 +63,114 @@ final class FlowchartStepRow extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final muted = Theme.of(context).textTheme.bodySmall
         ?.copyWith(color: scheme.onSurfaceVariant);
+    final field = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: DraftTextField(
+        fieldKey: Key('step-label-${step.id}'),
+        value: step.label,
+        label: AppStrings.diagramBuilderLabel,
+        hint: step.id,
+        autofocus: autofocus,
+        onFocus: onSelect,
+        onChanged: onLabel,
+      ),
+    );
+    final id = Text(
+      step.id,
+      key: Key('step-id-${step.id}'),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: muted,
+    );
+    // In less room than this the id and the group go under the label, which
+    // they would squeeze.
+    final least = 200 + MediaQuery.textScalerOf(context).scale(156);
     return RowFrame(
       selected: selected,
       onTap: onSelect,
-      child: Row(
-        children: [
-          RowDragHandle(index: index),
-          PopupMenuButton<StepShape>(
-            key: Key('step-shape-${step.id}'),
-            tooltip:
-                '${AppStrings.diagramBuilderShape}: '
-                '${stepShapeLabel(step.shape)}',
-            onSelected: onShape,
-            itemBuilder: (context) => [
-              for (final shape in StepShape.values)
-                menuItem<StepShape>(
-                  context,
-                  value: shape,
-                  child: Row(
-                    children: [
-                      StepShapeGlyph(shape: shape, color: scheme.onSurface),
-                      const SizedBox(width: 12),
-                      Flexible(child: Text(stepShapeLabel(shape))),
-                    ],
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final narrow = box.maxWidth < least;
+          return Row(
+            children: [
+              RowDragHandle(index: index),
+              PopupMenuButton<StepShape>(
+                key: Key('step-shape-${step.id}'),
+                tooltip:
+                    '${AppStrings.diagramBuilderShape}: '
+                    '${stepShapeLabel(step.shape)}',
+                onSelected: onShape,
+                itemBuilder: (context) => [
+                  for (final shape in StepShape.values)
+                    menuItem<StepShape>(
+                      context,
+                      value: shape,
+                      child: Row(
+                        children: [
+                          StepShapeGlyph(shape: shape, color: scheme.onSurface),
+                          const SizedBox(width: 12),
+                          Flexible(child: Text(stepShapeLabel(shape))),
+                        ],
+                      ),
+                    ),
+                ],
+                child: SizedBox.square(
+                  dimension: 48,
+                  child: Center(
+                    child: StepShapeGlyph(
+                      shape: step.shape,
+                      color: scheme.primary,
+                    ),
                   ),
                 ),
-            ],
-            child: SizedBox.square(
-              dimension: 48,
-              child: Center(
-                child: StepShapeGlyph(shape: step.shape, color: scheme.primary),
               ),
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: DraftTextField(
-                fieldKey: Key('step-label-${step.id}'),
-                value: step.label,
-                label: AppStrings.diagramBuilderLabel,
-                hint: step.id,
-                autofocus: autofocus,
-                onFocus: onSelect,
-                onChanged: onLabel,
+              Expanded(
+                child: narrow
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          field,
+                          Row(
+                            children: [
+                              Flexible(child: id),
+                              if (group case final group?)
+                                Flexible(
+                                  child: Text(
+                                    ' · $group',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: muted,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ],
+                      )
+                    : field,
               ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 96),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    step.id,
-                    key: Key('step-id-${step.id}'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: muted,
-                  ),
-                  if (group case final group?)
-                    Text(
-                      group,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: muted,
+              if (!narrow)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 96),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        id,
+                        if (group case final group?)
+                          Text(
+                            group,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: muted,
+                          ),
+                      ],
                     ),
                 ],
               ),
-            ),
-          ),
-          RowMenu(
-            key: Key('step-menu-${step.id}'),
-            actions: const [RowAction.duplicate, RowAction.delete],
-            more: more,
-            onAction: onAction,
-          ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }

@@ -242,6 +242,7 @@ final class _SequenceFormState extends State<SequenceForm> {
               AddMenuButton(
                 key: const Key('sequence-add-more'),
                 icon: Icons.more_horiz,
+                isCompact: true,
                 action: _marks(isOn: !empty),
               ),
             ],

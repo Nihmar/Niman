@@ -3,6 +3,7 @@ import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
 import 'package:niman/src/ui/diagram_builder/message_kind_glyph.dart';
+import 'package:niman/src/ui/diagram_builder/paired_fields.dart';
 import 'package:niman/src/ui/diagram_builder/participant_picker.dart';
 import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
@@ -73,29 +74,29 @@ final class SequenceMessageRow extends StatelessWidget {
             children: [
               RowDragHandle(index: index),
               Expanded(
-                child: ParticipantPicker(
-                  fieldKey: ValueKey('msg-from-$index-${message.from}'),
-                  label: AppStrings.diagramBuilderFrom,
-                  participants: participants,
-                  value: message.from,
-                  onChanged: (id) {
-                    if (id != null) onChanged(message.copyWith(from: id));
-                  },
-                ),
-              ),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 4),
-                child: Text('→'),
-              ),
-              Expanded(
-                child: ParticipantPicker(
-                  fieldKey: ValueKey('msg-to-$index-${message.to}'),
-                  label: AppStrings.diagramBuilderTo,
-                  participants: participants,
-                  value: message.to,
-                  onChanged: (id) {
-                    if (id != null) onChanged(message.copyWith(to: id));
-                  },
+                child: PairedFields(
+                  between: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 4),
+                    child: Text('→'),
+                  ),
+                  first: ParticipantPicker(
+                    fieldKey: ValueKey('msg-from-$index-${message.from}'),
+                    label: AppStrings.diagramBuilderFrom,
+                    participants: participants,
+                    value: message.from,
+                    onChanged: (id) {
+                      if (id != null) onChanged(message.copyWith(from: id));
+                    },
+                  ),
+                  second: ParticipantPicker(
+                    fieldKey: ValueKey('msg-to-$index-${message.to}'),
+                    label: AppStrings.diagramBuilderTo,
+                    participants: participants,
+                    value: message.to,
+                    onChanged: (id) {
+                      if (id != null) onChanged(message.copyWith(to: id));
+                    },
+                  ),
                 ),
               ),
               PopupMenuButton<MessageKind>(

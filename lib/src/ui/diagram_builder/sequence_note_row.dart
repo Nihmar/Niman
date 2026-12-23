@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
+import 'package:niman/src/ui/diagram_builder/paired_fields.dart';
 import 'package:niman/src/ui/diagram_builder/participant_picker.dart';
 import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
@@ -76,6 +77,19 @@ final class SequenceNoteRow extends StatelessWidget {
     );
   }
 
+  Widget _first() => ParticipantPicker(
+    fieldKey: ValueKey('note-first-$index-${note.participants.first}'),
+    label: AppStrings.diagramBuilderParticipant,
+    participants: participants,
+    value: note.participants.first,
+    onChanged: (id) {
+      if (id == null) return;
+      onChanged(
+        note.copyWith(participants: [id, ...note.participants.skip(1)]),
+      );
+    },
+  );
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -117,30 +131,10 @@ final class SequenceNoteRow extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(40, 6, 8, 0),
-            child: Row(
-              children: [
-                Expanded(
-                  child: ParticipantPicker(
-                    fieldKey: ValueKey(
-                      'note-first-$index-${note.participants.first}',
-                    ),
-                    label: AppStrings.diagramBuilderParticipant,
-                    participants: participants,
-                    value: note.participants.first,
-                    onChanged: (id) {
-                      if (id == null) return;
-                      onChanged(
-                        note.copyWith(
-                          participants: [id, ...note.participants.skip(1)],
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                if (over) ...[
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: ParticipantPicker(
+            child: over
+                ? PairedFields(
+                    first: _first(),
+                    second: ParticipantPicker(
                       fieldKey: ValueKey('note-second-$index-$second'),
                       label: AppStrings.diagramBuilderNoteAcross,
                       participants: participants,
@@ -148,10 +142,8 @@ final class SequenceNoteRow extends StatelessWidget {
                       none: AppStrings.diagramBuilderNoteAcrossNone,
                       onChanged: _across,
                     ),
-                  ),
-                ],
-              ],
-            ),
+                  )
+                : _first(),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(40, 6, 8, 4),
