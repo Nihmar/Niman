@@ -196,10 +196,23 @@ void main() {
       expect(styled.arrows, chart.arrows);
     });
 
+    test('an arrow between a group and what is put in it goes', () {
+      final joined = chart
+          .addArrow(const ArrowDraft(from: 'D', to: 'E'))
+          .addArrow(const ArrowDraft(from: 'D', to: 'F'));
+      final moved = joined.withStepIn('D', 'E');
+      expect(moved.arrows, contains(const ArrowDraft(from: 'D', to: 'F')));
+      expect(
+        moved.arrows,
+        isNot(contains(const ArrowDraft(from: 'D', to: 'E'))),
+      );
+      expect(moved.arrows, hasLength(joined.arrows.length - 2));
+    });
+
     test('what an edit leaves alone is the same object', () {
       final moved = chart.withStepIn('D', 'E');
       expect(identical(moved.step('A'), chart.step('A')), isTrue);
-      expect(identical(moved.arrows[2], chart.arrows[2]), isTrue);
+      expect(identical(moved.arrows.last, chart.arrows.last), isTrue);
       expect(identical(moved.group('F'), chart.group('F')), isTrue);
     });
   });
@@ -526,15 +539,41 @@ void main() {
       // Alone in a box, it goes past the other.
       expect(two.moveParticipant(3, 2).participants.map((p) => p.id), [
         'A',
+        'D',
         'B',
         'C',
-        'D',
       ]);
+      expect(
+        two
+            .moveParticipant(3, 2)
+            .moveParticipant(1, 2)
+            .participants
+            .map((p) => p.id),
+        ['A', 'B', 'C', 'D'],
+      );
       expect(two.moveParticipant(3, 1).participants.map((p) => p.id), [
         'A',
         'D',
         'B',
         'C',
+      ]);
+    });
+
+    test('one deleted takes its links, which would add it again', () {
+      final linked = sequence
+          .copyWith(
+            kept: ['link B: x @ y', '%% B'],
+            participants: [
+              for (final p in sequence.participants)
+                p.copyWith(kept: ['link B: x @ y', 'links ${p.id}: {}']),
+            ],
+          )
+          .addItem(const KeptLineDraft('details B: z'));
+      expect(linked.removeParticipant('B').keptLines, [
+        '%% B',
+        'links A: {}',
+        'links C: {}',
+        'links D: {}',
       ]);
     });
 

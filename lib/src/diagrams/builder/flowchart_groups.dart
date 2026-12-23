@@ -67,7 +67,8 @@ extension FlowchartGroups on FlowchartDraft {
   }
 
   /// This chart with step [id] in the group [group], or in none. The arrows
-  /// of a group it was the last step of go, as when it is deleted.
+  /// of a group it was the last step of go, as when it is deleted, and so
+  /// do those between a group and what is now in it.
   FlowchartDraft withStepIn(String id, String? group) {
     StepDraft moved(StepDraft step) =>
         step.id == id && step.group != group ? step.inGroup(group) : step;
@@ -89,13 +90,16 @@ extension FlowchartGroups on FlowchartDraft {
       this.steps,
       this.groups,
     ).difference(filledGroups(steps, groups));
-    bool touches(ArrowDraft arrow) =>
-        emptied.contains(arrow.from) || emptied.contains(arrow.to);
+    final next = copyWith(steps: steps, groups: groups);
+    bool goes(ArrowDraft arrow) =>
+        emptied.contains(arrow.from) ||
+        emptied.contains(arrow.to) ||
+        (canJoin(arrow.from, arrow.to) && !next.canJoin(arrow.from, arrow.to));
     return withoutParts(
-      copyWith(steps: steps, groups: groups),
+      next,
       arrows: {
         for (final (i, arrow) in arrows.indexed)
-          if (touches(arrow)) i,
+          if (goes(arrow)) i,
       },
     );
   }

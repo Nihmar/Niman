@@ -136,7 +136,13 @@ final class _SequenceReader {
     if (!_sawHeader) return _headerLine(line);
     final word = mermaidFirstWord(text).toLowerCase();
     if (word == 'end') return _close(line);
-    if (_keptWords.contains(word)) return _keep(text);
+    if (_keptWords.contains(word)) {
+      // Another Mermaid adds who it names there, with no way to say so.
+      if (sequenceLinkedId(text) case final id? when !_isKnown(id)) {
+        throw DraftUnsupported(line.number, DraftIssue.notEquivalent, text);
+      }
+      return _keep(text);
+    }
     if (word == 'create' || word == 'destroy') {
       throw DraftUnsupported(line.number, DraftIssue.lifeline, text);
     }

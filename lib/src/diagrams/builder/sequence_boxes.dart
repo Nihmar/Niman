@@ -8,6 +8,7 @@ import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_rows.dart';
+import 'package:niman/src/diagrams/sequence_parser.dart';
 
 /// The edits of a sequence's participants and their boxes.
 ///
@@ -47,11 +48,36 @@ extension SequenceBoxes on SequenceDraft {
 
   /// This sequence without participant [id], the rows that name it, and
   /// their box when nobody else is in it. The lines kept after it stay where
-  /// they were.
-  SequenceDraft removeParticipant(String id) {
+  /// they were, but for its links: another Mermaid would add it again.
+  SequenceDraft removeParticipant(String id) => _withoutLinks(id)._without(id);
+
+  SequenceDraft _withoutLinks(String id) {
+    List<String> left(List<String> kept) {
+      bool isLink(String line) => sequenceLinkedId(line) == id;
+      return kept.any(isLink)
+          ? List.unmodifiable(kept.where((line) => !isLink(line)))
+          : kept;
+    }
+
+    return copyWith(
+      kept: left(kept),
+      participants: [
+        for (final p in participants)
+          if (p.kept.isEmpty) p else p.copyWith(kept: left(p.kept)),
+      ],
+      boxes: [
+        for (final box in boxes)
+          box.copyWith(kept: left(box.kept), keptAtEnd: left(box.keptAtEnd)),
+      ],
+    );
+  }
+
+  SequenceDraft _without(String id) {
     final rows = {
       for (final (i, item) in items.indexed)
-        if (item.participantIds.contains(id)) i,
+        if (item.participantIds.contains(id) ||
+            (item is KeptLineDraft && sequenceLinkedId(item.text) == id))
+          i,
     };
     final at = participants.indexWhere((p) => p.id == id);
     final gone = participants[at];
@@ -165,7 +191,7 @@ extension SequenceBoxes on SequenceDraft {
 
     if (alone) {
       while (around(at) != null) {
-        moved = moveInList(moved, at, ++at);
+        moved = moveInList(moved, at, to < from ? --at : ++at);
       }
       return copyWith(participants: moved);
     }

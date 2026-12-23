@@ -148,7 +148,7 @@ const List<String> _looks = [
   'fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d',
   'fill:tomato',
   'stroke-width:4px',
-  'stroke:rgb(1, 2, 3),stroke-dasharray:5 5',
+  'stroke:#123,stroke-dasharray:5 5',
 ];
 
 List<String> _keptLines(Random random) => [
@@ -208,7 +208,10 @@ FlowchartDraft randomFlowchart(Random random) {
           label: random.nextBool() ? nastyText(random) : null,
           line: pick(random, ArrowLine.values),
           ends: pick(random, ArrowEnds.values),
-          look: random.nextInt(5) == 0 ? 'stroke:#f00,stroke-width:2px' : null,
+          looks: [
+            if (random.nextInt(5) == 0) 'stroke:#f00,stroke-width:2px',
+            if (random.nextInt(9) == 0) 'interpolate basis',
+          ],
           kept: _keptLines(random),
         ),
       );
@@ -446,7 +449,7 @@ Flowchart _expectedChart(FlowchartDraft draft) {
     looks: looks,
     skipped: [
       for (final (i, arrow) in draft.arrows.indexed)
-        if (arrow.look case final look?) 'linkStyle $i $look',
+        for (final look in arrow.looks) 'linkStyle $i $look',
     ],
     nodes: [
       for (final step in draft.steps)

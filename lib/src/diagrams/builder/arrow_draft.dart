@@ -47,7 +47,7 @@ final class ArrowDraft {
     this.label,
     this.line = ArrowLine.solid,
     this.ends = ArrowEnds.arrow,
-    this.look,
+    this.looks = const [],
     this.kept = const [],
   });
 
@@ -66,9 +66,9 @@ final class ArrowDraft {
   /// What the line ends in; an invisible link has none.
   final ArrowEnds ends;
 
-  /// What a `linkStyle` gives it, as written, or null. It goes with the
-  /// arrow, whatever its place becomes.
-  final String? look;
+  /// What each `linkStyle` gives it, as written. They go with the arrow,
+  /// whatever its place becomes.
+  final List<String> looks;
 
   /// The lines kept as written after it.
   final List<String> kept;
@@ -89,7 +89,7 @@ final class ArrowDraft {
     label: clearLabel ? null : label ?? this.label,
     line: line ?? this.line,
     ends: ends ?? this.ends,
-    look: look,
+    looks: looks,
     kept: kept ?? this.kept,
   );
 
@@ -109,7 +109,7 @@ final class ArrowDraft {
       other.effectiveLabel == effectiveLabel &&
       other.line == line &&
       other.effectiveEnds == effectiveEnds &&
-      other.look == look &&
+      listEquals(other.looks, looks) &&
       listEquals(other.kept, kept);
 
   @override
@@ -119,7 +119,7 @@ final class ArrowDraft {
     effectiveLabel,
     line,
     effectiveEnds,
-    look,
+    Object.hashAll(looks),
     Object.hashAll(kept),
   );
 

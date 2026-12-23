@@ -15,9 +15,9 @@ import 'package:niman/src/diagrams/sequence_model.dart';
 
 /// The signature of [body], a fence's content: its diagram's
 /// ([diagramSignature]) and the comments, directives and front matter in
-/// it, whatever their order: steps and participants are written first, and
-/// a comment goes with its statement. Null when it is no flowchart, sequence
-/// or pie.
+/// it. Comments may be in any order: steps and participants are written
+/// first, and a comment goes with its statement. Null when it is no
+/// flowchart, sequence or pie.
 ///
 /// Throws a [MermaidParseException] when the engine cannot read it.
 String? bodySignature(String body) {
@@ -26,8 +26,14 @@ String? bodySignature(String body) {
   final kept = [
     for (final line in readBodyLines(body))
       if (line.kept) line.text,
-  ]..sort();
-  return jsonEncode([signature, ...kept]);
+  ];
+  // Of two directives the later one wins.
+  bool isDirective(String line) => line.startsWith('%%{');
+  return jsonEncode([
+    signature,
+    [...kept.where(isDirective)],
+    ...[...kept.where((line) => !isDirective(line))]..sort(),
+  ]);
 }
 
 /// The signature of a flowchart, sequence or pie that [diagram] is, and null
@@ -104,7 +110,7 @@ Map<String, Object?> _flowchart(Flowchart chart) {
           edge.end.name,
           edge.startLabel,
           edge.endLabel,
-          edgeLooks[i]?.join(','),
+          edgeLooks[i],
         ],
     ],
     'subgraphs': [
@@ -129,13 +135,21 @@ Map<String, Object?> _flowchart(Flowchart chart) {
         if (!nodes.contains(id) && !place.containsKey(id)) id,
     ],
     'skipped': _bySubject(skipped),
+    'unmet': _bySubject(chart.unmet),
   };
 }
+
+/// The statements about the whole diagram, of which the last wins.
+final RegExp _texts = RegExp(
+  r'^(?:title|accTitle|accDescr)\b',
+  caseSensitive: false,
+);
 
 /// The statements [lines], those about one thing together and in order:
 /// they may stand anywhere.
 List<String> _bySubject(List<String> lines) {
-  String subject(String line) => line.split(' ').elementAtOrNull(1) ?? '';
+  String subject(String line) =>
+      _texts.hasMatch(line) ? '' : line.split(' ').elementAtOrNull(1) ?? '';
   final places = [for (final (i, line) in lines.indexed) (subject(line), i)]
     ..sort((a, b) => a.$1 == b.$1 ? a.$2 - b.$2 : a.$1.compareTo(b.$1));
   return [for (final (_, i) in places) lines[i]];
@@ -182,6 +196,7 @@ Map<String, Object?> _sequence(SequenceDiagram diagram) {
     ],
     'items': _items(diagram.items),
     'skipped': _bySubject([for (final line in diagram.skipped) _spaced(line)]),
+    'unmet': _bySubject(diagram.unmet),
   };
 }
 

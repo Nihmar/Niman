@@ -410,14 +410,17 @@ flowchart TD
         'linkStyle 1,2 stroke:red\nlinkStyle 2 stroke-width:4px\n'
         'linkStyle default color:blue',
       );
-      expect(chart.arrows.map((a) => a.look), [
-        null,
-        'stroke:red',
-        'stroke:red,stroke-width:4px',
+      expect(chart.arrows.map((a) => a.looks), [
+        <String>[],
+        ['stroke:red'],
+        ['stroke:red', 'stroke-width:4px'],
       ]);
       final written = writeDraft(chart.removeArrow(0));
       expect(written, contains('  linkStyle 0 stroke:red\n'));
-      expect(written, contains('linkStyle 1 stroke:red,stroke-width:4px'));
+      expect(
+        written,
+        contains('linkStyle 1 stroke:red\n  linkStyle 1 stroke-width:4px'),
+      );
       expect(written, contains('linkStyle default color:blue'));
     });
 
@@ -699,7 +702,11 @@ flowchart TD
         } else {
           read as DraftUnsupported;
           if (read.issue == DraftIssue.notEquivalent) {
-            expect(read.detail, matches('#0*1[03];'), reason: mutated);
+            expect(
+              read.detail,
+              matches('#0*1[03];|^(?:click|links?|properties|details) '),
+              reason: mutated,
+            );
           }
           expect(
             read.line,

@@ -7,6 +7,7 @@ import 'package:niman/src/diagrams/builder/draft_text.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_order.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
+import 'package:niman/src/diagrams/flow_statements.dart';
 
 /// The body of a flowchart fence for [draft]: `flowchart` and its
 /// direction, every step on a line of its own, inside its `subgraph`, then
@@ -20,32 +21,58 @@ import 'package:niman/src/diagrams/builder/step_draft.dart';
 /// statement, and the order is [flowchartOrder]'s.
 String writeFlowchart(FlowchartDraft draft) {
   final lines = [...draft.preamble];
+  // A `click` on a step not read yet does nothing, so one kept before its
+  // step, which was moved since, comes right after it.
+  final unread = {for (final step in draft.steps) step.id};
+  final early = <String>[];
+  Iterable<String> readable(List<String> kept, String indent) sync* {
+    for (final line in kept) {
+      if (line.startsWith(_click) && flowClickIds(line).any(unread.contains)) {
+        early.add(line);
+      } else {
+        yield '$indent$line';
+      }
+    }
+  }
+
+  Iterable<String> late(String indent) sync* {
+    final waiting = [...early];
+    early.clear();
+    yield* readable(waiting, indent);
+  }
+
   for (final (:kind, :index, :depth) in flowchartOrder(draft)) {
     final indent = '  ' * (depth + 1);
     void write(String text, List<String> kept) => lines
       ..add('$indent$text')
-      ..addAll([for (final line in kept) '$indent$line']);
+      ..addAll(readable(kept, indent));
 
     switch (kind) {
       case FlowPlaceKind.header:
         lines
           ..add('flowchart ${draft.direction.keyword}')
-          ..addAll([for (final line in draft.kept) '$indent$line']);
+          ..addAll(readable(draft.kept, indent));
       case FlowPlaceKind.look:
         write(draft.looks[index].text, draft.looks[index].kept);
       case FlowPlaceKind.step:
+        unread.remove(draft.steps[index].id);
         write(_step(draft.steps[index]), draft.steps[index].kept);
+        lines.addAll(late(indent));
       case FlowPlaceKind.member:
         write(draft.steps[index].id, const []);
       case FlowPlaceKind.open:
         final group = draft.groups[index];
         lines.add(
-          '${indent}subgraph ${group.id}[${quoteDraftText(group.shownTitle)}]',
+          '${indent}subgraph ${group.id}[${_quoted(group.shownTitle)}]',
         );
         if (group.direction case final direction?) {
-          lines.add('$indent  direction ${direction.keyword}');
+          // `TD` is a word of the header's alone.
+          final word = direction == FlowchartDirection.down
+              ? 'TB'
+              : direction.keyword;
+          lines.add('$indent  direction $word');
         }
-        lines.addAll([for (final line in group.kept) '$indent  $line']);
+        lines.addAll(readable(group.kept, '$indent  '));
       case FlowPlaceKind.close:
         write('end', draft.groups[index].keptAtEnd);
       case FlowPlaceKind.arrow:
@@ -53,20 +80,33 @@ String writeFlowchart(FlowchartDraft draft) {
     }
   }
   for (final (i, arrow) in draft.arrows.indexed) {
-    if (arrow.look case final look?) lines.add('  linkStyle $i $look');
+    for (final look in arrow.looks) {
+      lines.add('  linkStyle $i $look');
+    }
   }
   return lines.join('\n');
 }
 
+final RegExp _click = RegExp(r'click\s');
+
+final RegExp _direction = RegExp(r'(direction)\s(?=\s*(?:TB|TD|BT|RL|LR))');
+
+/// [text] quoted. Mermaid looks for a group's `direction LR` before it looks
+/// for quotes, so one in a text is written with an entity for its space.
+String _quoted(String text, {bool pipe = false}) => quoteDraftText(
+  text,
+  pipe: pipe,
+).replaceAllMapped(_direction, (match) => '${match[1]}#32;');
+
 String _step(StepDraft step) {
-  final label = quoteDraftText(step.shownLabel);
+  final label = _quoted(step.shownLabel);
   final name = step.className == null ? '' : ':::${step.className}';
   return '${step.id}${step.shape.open}$label${step.shape.close}$name';
 }
 
 String _arrow(ArrowDraft arrow) {
   final label = arrow.effectiveLabel;
-  final pipe = label == null ? '' : '|${quoteDraftText(label, pipe: true)}|';
+  final pipe = label == null ? '' : '|${_quoted(label, pipe: true)}|';
   return '${arrow.from} ${_spelling(arrow)}$pipe ${arrow.to}';
 }
 

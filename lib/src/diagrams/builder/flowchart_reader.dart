@@ -95,6 +95,10 @@ final class _FlowchartReader {
   final List<String> _preamble = [];
   final List<String> _kept = [];
 
+  /// The first `click` on each step that was not there yet, which another
+  /// Mermaid does nothing with.
+  final Map<String, (int, String)> _early = {};
+
   /// Where a line kept now goes: after the statement read last.
   late List<String> _last = _preamble;
 
@@ -159,7 +163,13 @@ final class _FlowchartReader {
   // -- looks -------------------------------------------------------------
 
   void _directive(int number, String text, String keyword, String rest) {
-    if (keyword == 'click') return keep(text);
+    if (keyword == 'click') {
+      for (final id in flowClickIds(text)) {
+        if (_steps.containsKey(id)) continue;
+        _early.putIfAbsent(id, () => (number, text));
+      }
+      return keep(text);
+    }
     if (keyword != 'linkStyle') {
       _last = _looks.read(
         number,
@@ -302,6 +312,12 @@ final class _FlowchartReader {
 
   /// The draft of what was read, [chart] being the same as it is drawn.
   FlowchartDraft finish(Flowchart chart) {
+    for (final MapEntry(key: id, value: (number, text)) in _early.entries) {
+      // Written after its step it would be a link.
+      if (_steps.containsKey(id)) {
+        throw DraftUnsupported(number, DraftIssue.notEquivalent, text);
+      }
+    }
     final ids = <String>{};
     for (final group in _groups) {
       if (group.id.isNotEmpty && !ids.add(group.id)) {
@@ -385,7 +401,7 @@ final class _FlowchartReader {
             label: draft.label,
             line: draft.line,
             ends: draft.ends,
-            look: looks.isEmpty ? null : looks.join(','),
+            looks: List.unmodifiable(looks),
             kept: List.unmodifiable(kept),
           ),
       ],
@@ -394,8 +410,7 @@ final class _FlowchartReader {
 
   /// Whether [line], one kept as written, is a `click` on [id].
   static bool _names(String line, String id) =>
-      line.startsWith('click') &&
-      line.split(RegExp(r'\s+')).elementAtOrNull(1) == id;
+      line.startsWith('click') && flowClickIds(line).contains(id);
 
   /// The id each group is written with: its own, or a new one where no
   /// arrow could name it — none, or words, or one with a dash.

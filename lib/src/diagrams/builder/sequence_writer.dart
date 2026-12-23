@@ -21,35 +21,55 @@ import 'package:niman/src/diagrams/sequence_parser.dart';
 String writeSequence(SequenceDraft draft) {
   final lines = [...draft.preamble, 'sequenceDiagram'];
   void add(int depth, String text) => lines.add('${'  ' * depth}$text');
-  for (final line in draft.kept) {
-    add(1, line);
-  }
+  final unread = {for (final p in draft.participants) p.id};
   SequenceBoxDraft? open;
-  void close() {
-    if (open == null) return;
-    add(1, 'end');
-    for (final line in open!.keptAtEnd) {
-      add(1, line);
+
+  // Mermaid takes only participants and comments in a box, and a link adds
+  // the participant it names: what cannot stand yet waits.
+  var waiting = <String>[];
+  bool waits(String line) =>
+      !line.startsWith('%%') &&
+      (open != null || unread.contains(sequenceLinkedId(line)));
+  void keep(int depth, List<String> kept) {
+    for (final line in kept) {
+      if (waits(line)) {
+        waiting.add(line);
+      } else {
+        add(depth, line);
+      }
     }
-    open = null;
   }
 
+  void late() {
+    final lines = waiting;
+    waiting = [];
+    keep(1, lines);
+  }
+
+  void close() {
+    final box = open;
+    if (box == null) return;
+    add(1, 'end');
+    open = null;
+    late();
+    keep(1, box.keptAtEnd);
+  }
+
+  keep(1, draft.kept);
   for (final participant in draft.participants) {
     if (participant.box != open?.id) {
       close();
       if (participant.box case final id?) {
         open = draft.box(id);
         add(1, _box(open!));
-        for (final line in open!.kept) {
-          add(2, line);
-        }
+        keep(2, open!.kept);
       }
     }
     final depth = open == null ? 1 : 2;
     add(depth, _participant(participant));
-    for (final line in participant.kept) {
-      add(depth, line);
-    }
+    unread.remove(participant.id);
+    keep(depth, participant.kept);
+    if (open == null) late();
   }
   close();
 
@@ -61,11 +81,11 @@ String writeSequence(SequenceDraft draft) {
           blocks.length + 1,
           kind == BlockKind.rect
               ? _with(kind.keyword, label)
-              : _with(kind.keyword, encodeDraftText(label)),
+              : _with(kind.keyword, _encoded(label)),
         );
         blocks.add(kind);
       case SectionDraft(:final label):
-        add(blocks.length, _with(blocks.last.divider!, encodeDraftText(label)));
+        add(blocks.length, _with(blocks.last.divider!, _encoded(label)));
       case BlockEndDraft():
         blocks.removeLast();
         add(blocks.length + 1, 'end');
@@ -82,9 +102,11 @@ String _with(String keyword, String text) =>
 /// A title whose first word names a colour would be read as the box's, so a
 /// box with no colour says that it has none.
 String _box(SequenceBoxDraft box) {
-  final title = encodeDraftText(box.title);
+  var title = _encoded(box.title);
   final colour =
       box.colour ?? (readSequenceBox(title).color == null ? '' : 'transparent');
+  // A colour written `rgb(…)` ends at the line's last parenthesis.
+  if (colour.contains('(')) title = title.replaceAll(')', '#41;');
   return _with(_with('box', colour), title);
 }
 
@@ -96,7 +118,7 @@ String _participant(SequenceParticipantDraft participant) {
     return '$keyword ${participant.id}';
   }
   return '$keyword ${participant.id} as '
-      '${encodeDraftText(participant.label)}';
+      '${_encoded(participant.label)}';
 }
 
 String _item(SequenceItemDraft item) => switch (item) {
@@ -128,4 +150,6 @@ String _mark(MessageDraft message) => message.activates
 
 /// A message's or note's text after its colon: a space, then the text; no
 /// space when there is none.
-String _text(String text) => text.isEmpty ? '' : ' ${encodeDraftText(text)}';
+String _text(String text) => text.isEmpty ? '' : ' ${_encoded(text)}';
+
+String _encoded(String text) => encodeDraftText(text, sequence: true);
