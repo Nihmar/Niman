@@ -56,6 +56,18 @@ void main() {
     await db.close();
   });
 
+  test('more paths than a statement can carry are looked up', () async {
+    final asked = [
+      'a.md',
+      for (var i = 0; i < 33000; i++) 'gone/$i.md',
+      'ab/z.md',
+    ];
+    final missing = await dao.missingAmong(asked);
+    expect(missing, hasLength(33000));
+    expect(missing, isNot(contains('a.md')));
+    expect(missing, isNot(contains('ab/z.md')));
+  });
+
   Future<List<String>> paths() async =>
       (await dao.allRows()).map((n) => n.path).toList()..sort();
 

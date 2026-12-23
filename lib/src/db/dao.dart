@@ -1,3 +1,5 @@
+import 'dart:math' show min;
+
 import 'package:drift/drift.dart';
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/files.dart';
@@ -294,11 +296,22 @@ final class NoteDao {
   Future<Set<String>> missingAmong(Iterable<String> paths) async {
     final wanted = paths.toSet();
     if (wanted.isEmpty) return const <String>{};
-    final rows = await (_db.select(
-      _db.notes,
-    )..where((t) => t.path.isIn(wanted))).get();
-    final found = <String>{for (final row in rows) row.path};
-    return wanted.difference(found);
+    final path = _db.notes.path;
+    final asked = wanted.toList(growable: false);
+    // A chunk at a time: SQLite refuses a statement of more than 32766
+    // variables, and a selection can mark more rows than that.
+    for (var i = 0; i < asked.length; i += _pathChunk) {
+      final end = min(i + _pathChunk, asked.length);
+      final rows =
+          await (_db.selectOnly(_db.notes)
+                ..addColumns([path])
+                ..where(path.isIn(asked.sublist(i, end))))
+              .get();
+      for (final row in rows) {
+        wanted.remove(row.read(path));
+      }
+    }
+    return wanted;
   }
 
   /// The [limit] notes modified last, newest first, leaving out the ones
