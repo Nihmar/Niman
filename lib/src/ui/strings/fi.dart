@@ -7447,6 +7447,9 @@ final class FinnishStrings extends Strings {
   @override
   String shelfStars(int stars) =>
       stars == 1 ? '1 tähti viidestä' : '$stars tähteä viidestä';
+
+  @override
+  String shelfChapters(int count) => '$count lukua';
   @override
   String get shelfWithReview => 'Arvostelulla';
   @override

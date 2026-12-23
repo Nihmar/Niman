@@ -7384,6 +7384,9 @@ final class LatvianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars zvaigznes vai vairāk';
   @override
   String shelfStars(int stars) => '$stars no 5 zvaigznēm';
+
+  @override
+  String shelfChapters(int count) => '$count nod.';
   @override
   String get shelfWithReview => 'Ar recenziju';
   @override

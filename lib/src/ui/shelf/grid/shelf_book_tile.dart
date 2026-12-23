@@ -80,6 +80,18 @@ final class ShelfBookTile extends StatelessWidget {
         : item.book.kind.name.toUpperCase();
   }
 
+  /// What the badge of the chapters says: the one the reader is in and how
+  /// many they are, or how many alone; null for a book of one, and for one
+  /// whose chapters are not known.
+  static String? chapters(ShelfItem item) {
+    final count = item.chapters;
+    if (count == null || count < 2) return null;
+    final reached = item.chapterReached;
+    return reached == null
+        ? AppStrings.shelfChapters(count)
+        : '${reached.at} / ${reached.of}';
+  }
+
   String? get _origin => ShelfOriginLine.textOf(item.catalogId, origin);
 
   String _label() {
@@ -91,7 +103,13 @@ final class ShelfBookTile extends StatelessWidget {
       ?_origin,
       format(item),
       ?item.rating == null ? null : AppStrings.shelfStars(item.rating!),
-      ?bar == null ? null : '${(bar * 100).floor()}%',
+      if (item.chapterReached case (:final at, :final of)
+          when bar != null && of > 1)
+        AppStrings.epubProgressBook((bar * 100).floor(), at, of)
+      else ...[
+        ?bar == null ? null : '${(bar * 100).floor()}%',
+        ?chapters(item),
+      ],
     ].join(', ');
   }
 
@@ -134,7 +152,21 @@ final class ShelfBookTile extends StatelessWidget {
                         PositionedDirectional(
                           start: 5,
                           bottom: 5,
-                          child: _Badge(text: format(item)),
+                          end: 5,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            spacing: 4,
+                            children: [
+                              _Badge(text: format(item)),
+                              if (chapters(item) case final text?)
+                                Flexible(
+                                  child: _Badge(
+                                    key: const Key('shelf-tile-chapters'),
+                                    text: text,
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                         if (actions?.selection case final selection?)
                           Positioned.fill(
@@ -231,7 +263,7 @@ final class ShelfBookTile extends StatelessWidget {
 }
 
 final class _Badge extends StatelessWidget {
-  const new({required this.text});
+  const new({required this.text, super.key});
 
   final String text;
 
@@ -248,6 +280,7 @@ final class _Badge extends StatelessWidget {
         child: Text(
           text,
           maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontSize: 9,
             height: 1.2,

@@ -7448,6 +7448,9 @@ final class SwedishStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars stjärnor eller fler';
   @override
   String shelfStars(int stars) => '$stars av 5 stjärnor';
+
+  @override
+  String shelfChapters(int count) => '$count kap.';
   @override
   String get shelfWithReview => 'Med recension';
   @override

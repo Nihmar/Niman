@@ -7554,6 +7554,9 @@ final class PolishStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars gwiazdki lub więcej';
   @override
   String shelfStars(int stars) => '$stars z 5 gwiazdek';
+
+  @override
+  String shelfChapters(int count) => '$count rozdz.';
   @override
   String get shelfWithReview => 'Z recenzją';
   @override

@@ -3557,6 +3557,7 @@ final class AppStrings {
   static String get shelfUnrated => _s.shelfUnrated;
   static String shelfStarsAtLeast(int stars) => _s.shelfStarsAtLeast(stars);
   static String shelfStars(int stars) => _s.shelfStars(stars);
+  static String shelfChapters(int count) => _s.shelfChapters(count);
   static String get shelfWithReview => _s.shelfWithReview;
   static String get shelfWithHighlights => _s.shelfWithHighlights;
   static String get shelfOrigin => _s.shelfOrigin;

@@ -7644,6 +7644,9 @@ final class GreekStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars αστέρια ή περισσότερα';
   @override
   String shelfStars(int stars) => '$stars στα 5 αστέρια';
+
+  @override
+  String shelfChapters(int count) => '$count κεφ.';
   @override
   String get shelfWithReview => 'Με κριτική';
   @override

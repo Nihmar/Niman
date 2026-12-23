@@ -7459,6 +7459,9 @@ final class AlbanianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars yje ose më shumë';
   @override
   String shelfStars(int stars) => '$stars nga 5 yje';
+
+  @override
+  String shelfChapters(int count) => '$count kap.';
   @override
   String get shelfWithReview => 'Me recension';
   @override

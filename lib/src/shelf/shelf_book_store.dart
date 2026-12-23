@@ -103,7 +103,7 @@ final class ShelfBookStore {
           'authors = ?, author_key = ?, series = ?, series_key = ?, '
           'series_index = ?, series_index_key = ?, language = ?, '
           'identifier = ?, fingerprint = ?, year = ?, year_key = ?, '
-          'publisher = ?, publisher_key = ? $_asFound',
+          'publisher = ?, publisher_key = ?, chapters = ? $_asFound',
           variables: [
             Variable<String>(title),
             Variable<String>(title == null ? null : nameSortKey(title)),
@@ -128,6 +128,7 @@ final class ShelfBookStore {
             Variable.withInt(year == null ? shelfNoYearKey : -year),
             Variable<String>(publisher),
             Variable<String>(publisher == null ? null : nameSortKey(publisher)),
+            Variable<int>(details.chapters),
             ..._asFoundArgs(job),
           ],
         );

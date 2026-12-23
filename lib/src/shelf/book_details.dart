@@ -17,6 +17,7 @@ final class BookDetails {
     this.publisher,
     this.language,
     this.identifier,
+    this.chapters,
     this.fingerprint,
   });
 
@@ -43,6 +44,10 @@ final class BookDetails {
 
   /// The ISBN, or whatever identifies the book.
   final String? identifier;
+
+  /// How many chapters it has, of an EPUB: the files of its spine. One with
+  /// no text counts too, which only its reader finds out.
+  final int? chapters;
 
   /// What tells the file's content apart (`book_fingerprint.dart`): the same
   /// for a file moved or renamed, another when the content changes.

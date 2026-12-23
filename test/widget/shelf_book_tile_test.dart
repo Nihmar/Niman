@@ -90,6 +90,8 @@ void main() {
       'read': fakeShelfItem(1, state: ShelfReadState.read),
       'no author': fakeShelfItem(1, authors: const []),
       'long title': fakeShelfItem(1, title: 'A title ' * 20),
+      'chapters': fakeShelfItem(1, chapters: 1234),
+      'chapter': fakeShelfItem(1, progress: 0.4, chapter: (at: 107, of: 123)),
       'from a catalog': fakeShelfItem(1, catalogId: 'home'),
       'from a catalog, stars and bar': fakeShelfItem(
         1,
@@ -241,6 +243,68 @@ void main() {
           .value,
       1,
     );
+  });
+
+  group('the chapters', () {
+    final badge = find.byKey(const Key('shelf-tile-chapters'));
+    String said(WidgetTester tester) => tester
+        .widget<Text>(find.descendant(of: badge, matching: find.byType(Text)))
+        .data!;
+
+    testWidgets('are how many, and the one reached once it is begun', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_app(fakeShelfItem(1, chapters: 23)));
+      expect(said(tester), AppStrings.shelfChapters(23));
+      final cover = tester.getRect(find.byKey(const Key('book-cover')));
+      expect(cover.right - tester.getRect(badge).right, 5);
+      final format = tester.getRect(find.text('EPUB'));
+      // The reader's count, which leaves out the ones with no text.
+      final begun = fakeShelfItem(
+        1,
+        chapters: 23,
+        progress: 0.3,
+        chapter: (at: 7, of: 22),
+        state: ShelfReadState.reading,
+      );
+      await tester.pumpWidget(_app(begun));
+      expect(said(tester), '7 / 22');
+      expect(tester.getRect(find.text('EPUB')), format);
+    });
+
+    testWidgets('are how many again for a book that was read', (tester) async {
+      final read = fakeShelfItem(
+        1,
+        chapters: 23,
+        chapter: (at: 7, of: 22),
+        state: ShelfReadState.read,
+      );
+      await tester.pumpWidget(_app(read));
+      expect(said(tester), AppStrings.shelfChapters(22));
+    });
+
+    testWidgets('are not said of one alone, nor when not known', (
+      tester,
+    ) async {
+      for (final item in [
+        fakeShelfItem(1),
+        fakeShelfItem(1, chapters: 1),
+        fakeShelfItem(1, chapters: 2, progress: 0.5, chapter: (at: 1, of: 1)),
+        fakeShelfItem(1, kind: BookKind.pdf, progress: 0.5),
+      ]) {
+        await tester.pumpWidget(_app(item));
+        expect(badge, findsNothing);
+      }
+    });
+
+    testWidgets('are in what a screen reader says', (tester) async {
+      final handle = tester.ensureSemantics();
+      final begun = fakeShelfItem(1, progress: 0.3, chapter: (at: 7, of: 22));
+      await tester.pumpWidget(_app(begun));
+      final said = AppStrings.epubProgressBook(30, 7, 22);
+      expect(find.bySemanticsLabel(RegExp(RegExp.escape(said))), findsOne);
+      handle.dispose();
+    });
   });
 
   testWidgets('the bar is right under the cover, before the title', (

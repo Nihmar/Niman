@@ -61,6 +61,7 @@ void main() {
       series: 'Dune',
       seriesIndex: '1',
       year: 1965,
+      chapters: 23,
     ),
     'Books/messiah.epub': BookDetails(
       title: 'A Messiah of Dune',
@@ -298,6 +299,26 @@ void main() {
       expect((items[zola]!.progress, items[zola]!.bar), (0.2, 1));
       expect(items[messiah]!.rating, isNull);
     });
+
+    test(
+      'a tile has the chapter its reader is in, over the count of the file',
+      () async {
+        state('reading', {
+          'Books/dune.epub': {
+            ...place(3, 0.4),
+            'chapterNumber': 7,
+            'chapters': 22,
+          },
+          'Books/zola.pdf': place(2, 0.2),
+        });
+        grid.forget();
+        final items = {for (final item in await all()) item.book.name: item};
+        expect(items[dune]!.chapterReached, (at: 7, of: 22));
+        expect((items[dune]!.book.chapters, items[dune]!.chapters), (23, 22));
+        expect(items[zola]!.chapters, isNull);
+        expect(items[messiah]!.chapterReached, isNull);
+      },
+    );
 
     test('a tile has the catalog its book came from', () async {
       final items = {for (final item in await all()) item.book.name: item};

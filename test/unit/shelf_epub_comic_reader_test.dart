@@ -100,6 +100,20 @@ void main() {
       expect(details.fingerprint, await bookFingerprint(file.path));
     });
 
+    test('counts the chapters its zip holds, in the spine', () async {
+      final file = writeTestEpub(
+        path('a.epub'),
+        chapters: [
+          chapter,
+          (path: 'text/c 2.xhtml', body: '<p>Two</p>'),
+          (path: 'gone.xhtml', body: '<p>Three</p>'),
+        ],
+        hrefs: {'text/c 2.xhtml': 'text/c%202.xhtml'},
+        omit: {'gone.xhtml'},
+      );
+      expect((await readEpubDetails(file.path)).chapters, 2);
+    });
+
     test('is read though its text is encrypted', () async {
       final file = writeTestEpub(
         path('drm.epub'),

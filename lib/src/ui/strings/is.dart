@@ -7414,6 +7414,9 @@ final class IcelandicStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars stjörnur eða fleiri';
   @override
   String shelfStars(int stars) => '$stars af 5 stjörnum';
+
+  @override
+  String shelfChapters(int count) => '$count kaflar';
   @override
   String get shelfWithReview => 'Með umsögn';
   @override

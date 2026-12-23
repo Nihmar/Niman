@@ -269,6 +269,7 @@ final class ShelfBookQueries {
     publisher: row.readNullable<String>('publisher'),
     language: row.readNullable<String>('language'),
     identifier: row.readNullable<String>('identifier'),
+    chapters: row.readNullable<int>('chapters'),
     fingerprint: row.readNullable<String>('fingerprint'),
   );
 }

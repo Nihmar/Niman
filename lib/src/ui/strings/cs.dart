@@ -7418,6 +7418,9 @@ final class CzechStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars hvězdy a více';
   @override
   String shelfStars(int stars) => '$stars z 5 hvězdiček';
+
+  @override
+  String shelfChapters(int count) => '$count kap.';
   @override
   String get shelfWithReview => 'S recenzí';
   @override

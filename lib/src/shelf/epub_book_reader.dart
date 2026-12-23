@@ -8,6 +8,7 @@ import 'package:archive/archive_io.dart';
 import 'package:niman/src/epub/details/epub_details_read.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_info.dart';
+import 'package:niman/src/epub/epub_spine.dart';
 import 'package:niman/src/shelf/book_details.dart';
 import 'package:niman/src/shelf/book_fingerprint.dart';
 import 'package:niman/src/shelf/book_read_failure.dart';
@@ -32,7 +33,9 @@ Future<BookDetails> _read(String path) async {
     final input = InputFileStream(path);
     try {
       final archive = EpubArchive.open(input, maxBytes: _anySize);
-      final info = epubInfoOf(archive.xml(archive.packagePath()), (_) => null);
+      final package = archive.packagePath();
+      final opf = archive.xml(package);
+      final info = epubInfoOf(opf, (_) => null);
       return BookDetails(
         title: info.title,
         authors: epubAuthors(info.creators),
@@ -42,6 +45,7 @@ Future<BookDetails> _read(String path) async {
         publisher: info.publisher,
         language: info.language,
         identifier: info.isbn ?? info.identifier,
+        chapters: epubSpineOf(opf, package).where(archive.has).length,
         fingerprint: fingerprint,
       );
     } finally {

@@ -7510,6 +7510,9 @@ final class LithuanianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars žvaigždutės ar daugiau';
   @override
   String shelfStars(int stars) => '$stars iš 5 žvaigždučių';
+
+  @override
+  String shelfChapters(int count) => '$count sk.';
   @override
   String get shelfWithReview => 'Su recenzija';
   @override

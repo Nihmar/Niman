@@ -7456,6 +7456,9 @@ final class SlovakStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars hviezdičky a viac';
   @override
   String shelfStars(int stars) => '$stars z 5 hviezdičiek';
+
+  @override
+  String shelfChapters(int count) => '$count kap.';
   @override
   String get shelfWithReview => 'S recenziou';
   @override

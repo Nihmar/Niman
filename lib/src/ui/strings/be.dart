@@ -7510,6 +7510,9 @@ final class BelarusianStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars зоркі і больш';
   @override
   String shelfStars(int stars) => '$stars з 5 зорак';
+
+  @override
+  String shelfChapters(int count) => '$count разд.';
   @override
   String get shelfWithReview => 'З водгукам';
   @override

@@ -33,6 +33,11 @@ is #1524.
   transaction: they are read again behind the Shelf and show what they had
   meanwhile. PDFs are not, since they say neither. Still no bump, for the same
   reason.
+- **The chapters came later still**, the same way, and only the EPUBs are read
+  again. The number is of the spine's files the zip holds: which of them have no
+  text is known only by converting each, which is the reader's. The reader's own
+  count is written with the place (`chapterNumber` and `chapters` in
+  `.niman/reading.json`) and wins over this one.
 - **The description is not here.** It is one or two kilobytes against a row of a
   few hundred bytes, every page of the grid would carry it, and only the page of
   one book shows it. `BookDescriptions` reads it off the file when that page

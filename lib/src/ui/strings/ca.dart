@@ -7515,6 +7515,9 @@ final class CatalanStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars estrelles o més';
   @override
   String shelfStars(int stars) => '$stars de 5 estrelles';
+
+  @override
+  String shelfChapters(int count) => '$count cap.';
   @override
   String get shelfWithReview => 'Amb ressenya';
   @override

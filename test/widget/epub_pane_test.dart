@@ -561,6 +561,11 @@ void main() {
         () => positions.read('novel.epub'),
       );
       expect(shown.isNear(written), isTrue, reason: '$written, not $shown');
+      // With the chapter, as the progress line counts them.
+      final at = pane.document!.progress().at(top.line, top.fraction);
+      final entry = (await tester.runAsync(positions.entries))!.single;
+      expect(entry.chapter, (at: at.chapter, of: at.chapters));
+      expect(at.chapters, greaterThan(1));
     });
 
     testWidgets('a place in a chapter the book lost opens it at its start', (

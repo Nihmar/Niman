@@ -48,12 +48,19 @@ import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/library_state_file.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/position_store.dart';
+import 'package:niman/src/reading/reading_chapter.dart';
 import 'package:niman/src/reading/reading_finished.dart';
 import 'package:path/path.dart' as p;
 
 /// A file read in the library: where it is, when it was left, and how far
-/// through it the reader was (0 to 1) when it said (#1473).
-typedef ReadingEntry = ({String path, DateTime at, double? progress});
+/// through it the reader was (0 to 1) when it said (#1473), and in which
+/// chapter of a book.
+typedef ReadingEntry = ({
+  String path,
+  DateTime at,
+  double? progress,
+  ReadingChapter? chapter,
+});
 
 /// A reader moved onto the end of the file at the library-relative `path`, in
 /// the library at `root` (#1524).
@@ -75,6 +82,13 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
 
   /// The key how far through the file the reader was is kept under (#1473).
   static const String progressKey = 'progress';
+
+  /// The key the number of the book's chapter the reader was in is kept
+  /// under; `chapter` is the file it is in ([EpubLocation]).
+  static const String chapterNumberKey = 'chapterNumber';
+
+  /// The key how many chapters the book has is kept under.
+  static const String chaptersKey = 'chapters';
 
   /// The key a file's look-up language is kept under, in its entry.
   static const String languageKey = 'language';
@@ -117,18 +131,22 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
       BookLocation.fromJson((await _state.read([path]))[path]);
 
   /// Records that the file at [path], library-relative, was left at
-  /// [location], now or [at], [progress] of the way through it (#1473).
+  /// [location], now or [at], [progress] of the way through it (#1473), in
+  /// [chapter] of a book.
   @override
   Future<void> write(
     String path,
     BookLocation location, {
     DateTime? at,
     double? progress,
+    ReadingChapter? chapter,
   }) async {
     final entry = {
       ...location.toJson(),
       atKey: (at ?? DateTime.now()).toUtc().toIso8601String(),
       ...progressJson(progress),
+      chapterNumberKey: ?chapter?.at,
+      chaptersKey: ?chapter?.of,
     };
     // What the file held, asked only when this place could be an arrival: the
     // write that replaces it is the one that tells it apart.
@@ -212,8 +230,21 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
     if (BookLocation.fromJson(value) == null || value is! Map) return null;
     final at = DateTime.tryParse('${value[atKey]}');
     if (at == null) return null;
-    return (path: path, at: at, progress: progressOf(value));
+    return (
+      path: path,
+      at: at,
+      progress: progressOf(value),
+      chapter: _chapterOf(value),
+    );
   }
+
+  static ReadingChapter? _chapterOf(Map<Object?, Object?> entry) => switch ((
+    entry[chapterNumberKey],
+    entry[chaptersKey],
+  )) {
+    (final int at, final int of) when at >= 1 && at <= of => (at: at, of: of),
+    _ => null,
+  };
 
   /// How far through the file an entry says the reader was, 0 to 1; null
   /// when it does not say.

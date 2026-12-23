@@ -7500,6 +7500,9 @@ final class BasqueStrings extends Strings {
   String shelfStarsAtLeast(int stars) => '$stars izar edo gehiago';
   @override
   String shelfStars(int stars) => '5 izarretik $stars';
+
+  @override
+  String shelfChapters(int count) => '$count kap.';
   @override
   String get shelfWithReview => 'Iritziarekin';
   @override
