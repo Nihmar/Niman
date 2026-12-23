@@ -8,6 +8,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -955,6 +956,46 @@ void main() {
       expect(place.chars, (start: 0, end: 2));
       await tester.pumpWidget(const SizedBox());
     });
+
+    testWidgets('a right click on a heading selected with the line under it, '
+        'dragged upwards, keeps both for Copy and Annotate', (tester) async {
+      final annotated = <Annotation>[];
+      await pump(
+        tester,
+        path,
+        positions: ReadingPositions(dir.path),
+        onAnnotate: annotated.add,
+      );
+      final line = tester.getTopLeft(find.text('It begins.'));
+      final heading = tester.getTopLeft(find.text('Chapter one'));
+      final mouse = await tester.startGesture(
+        line + const Offset(40, 8),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pump();
+      await mouse.moveTo(heading + const Offset(1, 8));
+      await tester.pump();
+      await mouse.up();
+      await tester.pumpAndSettle();
+      final view = tester.state<MarkdownReadViewState>(
+        find.byType(MarkdownReadView),
+      );
+      final selected = view.selection!.text;
+      expect(selected, startsWith('Chapter one\nIt'));
+
+      await tester.tapAt(
+        heading + const Offset(20, 8),
+        buttons: kSecondaryMouseButton,
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pumpAndSettle();
+      expect(view.selection?.text, selected);
+      expect(find.text('Copy'), findsOneWidget);
+      await tester.tap(find.text(AppStrings.annotateAction));
+      await tester.pumpAndSettle();
+      expect(annotated.single.quote, selected);
+      await tester.pumpWidget(const SizedBox());
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
     testWidgets('Select all, from More, selects the text and brings the bar '
         'back', (tester) async {
