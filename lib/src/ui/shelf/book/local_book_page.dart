@@ -31,8 +31,9 @@ final class LocalBookPage extends StatefulWidget {
   /// [onOpenNote] opens the companion note, given its path, and [onOpenPlace]
   /// the book at a mark. A name that taps through is an author's when
   /// [onAuthor] is given; what the book says of itself can be changed when
-  /// [onEditDetails] is, and its cover when [onSetCover] is. [onClose] is Back,
-  /// and is called once when the book is gone from the library.
+  /// [onEditDetails] is, and its cover when [onSetCover] is; the book can be
+  /// deleted when [onDelete] is. [onClose] is Back, and is called once when
+  /// the book is gone from the library.
   ///
   /// A [pushed] page is a route of its own, with an app bar and its Back; one
   /// that is not stands in the Shelf's column, with a breadcrumb of its own,
@@ -53,6 +54,7 @@ final class LocalBookPage extends StatefulWidget {
     this.onAuthor,
     this.onEditDetails,
     this.onSetCover,
+    this.onDelete,
     this.back,
     this.reviewTimer = Timer.new,
     this.unsaved,
@@ -98,6 +100,9 @@ final class LocalBookPage extends StatefulWidget {
 
   /// Asks for a cover for the book as it is now.
   final void Function(BuildContext context, ShelfBook book)? onSetCover;
+
+  /// Deletes the book, asking what there is to ask; whether it went.
+  final Future<bool> Function()? onDelete;
 
   /// Goes back; also asked once when the book is gone.
   final VoidCallback onClose;
@@ -189,6 +194,15 @@ final class _LocalBookPageState extends State<LocalBookPage> {
     widget.onClose();
   }
 
+  Future<void> _delete(Future<bool> Function() delete) async {
+    final controller = _controller;
+    final went = await controller.deleteWith(delete);
+    // The library's change may have closed the page already.
+    if (!went || !mounted || _closed || controller != _controller) return;
+    _closed = true;
+    widget.onClose();
+  }
+
   void _tellFailure() {
     if (!mounted) return;
     ScaffoldMessenger.maybeOf(context)
@@ -253,6 +267,11 @@ final class _LocalBookPageState extends State<LocalBookPage> {
     return set == null ? null : () => set(context, _controller.book);
   }
 
+  VoidCallback? get _onDelete {
+    final delete = widget.onDelete;
+    return delete == null ? null : () => unawaited(_delete(delete));
+  }
+
   Widget _menu() {
     final c = _controller;
     final companion = c.annotates ? c.companion : null;
@@ -261,6 +280,7 @@ final class _LocalBookPageState extends State<LocalBookPage> {
       onOpenNote: companion == null ? null : () => widget.onOpenNote(companion),
       onEditDetails: _editDetails,
       onSetCover: _setCover,
+      onDelete: _onDelete,
     );
   }
 
@@ -284,6 +304,7 @@ final class _LocalBookPageState extends State<LocalBookPage> {
               onAuthor: widget.onAuthor,
               onEditDetails: _editDetails,
               onSetCover: _setCover,
+              onDelete: _onDelete,
               timer: widget.reviewTimer,
               unsaved: widget.unsaved,
               bookPath: widget.bookPath,

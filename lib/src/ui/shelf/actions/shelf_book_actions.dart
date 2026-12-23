@@ -180,6 +180,14 @@ final class ShelfBookActions {
     selection.marks.keepOnly(failed.toSet());
   }
 
+  /// Deletes the book at [path] from its own page, as its menu does. Whether
+  /// it went: false when the user turned back, or it could not go.
+  Future<bool> deleteBook(String path) async {
+    const choice = (action: ShelfBookAction.delete, stars: null);
+    final left = await _run(choice, [path]);
+    return left != null && left.isEmpty;
+  }
+
   Future<List<String>?> _run(ShelfBookChoice choice, List<String> paths) async {
     if (_busy.value || paths.isEmpty || !_there) return null;
     _busy.value = true;

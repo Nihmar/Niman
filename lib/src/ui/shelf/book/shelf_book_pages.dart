@@ -29,7 +29,8 @@ final class ShelfBookPages {
   /// [open] opens a file of the library in its reader, the Shelf's own pages
   /// taken away first, and [leave] only takes them away. [catalogName] names
   /// the catalog of an id, null for one that is gone, and [onAuthor] shows an
-  /// author's books.
+  /// author's books. [delete] deletes the book at a path as the grid does,
+  /// and says whether it went; null where nothing can be deleted.
   new({
     required this.books,
     required this.host,
@@ -37,6 +38,7 @@ final class ShelfBookPages {
     required this.leave,
     required this.catalogName,
     required this.onAuthor,
+    this.delete,
   });
 
   /// The library's books, as the Shelf on screen follows them.
@@ -57,6 +59,9 @@ final class ShelfBookPages {
 
   /// Shows the books of an author.
   final ValueChanged<String> onAuthor;
+
+  /// Deletes the book at a library-relative path; whether it went.
+  final Future<bool> Function(String path)? delete;
 
   LibrarySession get _session => books.session;
 
@@ -143,6 +148,10 @@ final class ShelfBookPages {
               ),
             )
           : null,
+      onDelete: switch (delete) {
+        final delete? => () => delete(book.path),
+        null => null,
+      },
       onClose: onClose,
       pushed: pushed,
       back: back,

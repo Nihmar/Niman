@@ -1,6 +1,9 @@
 // A library book's page (#1524): what it shows wide and narrow, the state, the
 // buttons, the stars and the review, and the library with the feature off.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/shelf/book/local_book_marks.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -616,6 +619,128 @@ void main() {
       expect(h.key('local-book-menu'), findsNothing);
       expect(h.key('local-book-star-1'), findsNothing);
       expect(h.key('local-book-open'), findsOneWidget);
+    });
+  });
+
+  group('Delete', () {
+    testWidgets('ends the buttons of a wide page, in the error colour', (
+      tester,
+    ) async {
+      final h = LocalBookHarness(tester)..delete = () async => false;
+      await h.open();
+      final delete = h.key('local-book-delete');
+      final style = tester.widget<TextButton>(delete).style!;
+      expect(
+        style.foregroundColor!.resolve({}),
+        Theme.of(tester.element(delete)).colorScheme.error,
+      );
+      final at = tester.getCenter(delete);
+      final open = tester.getCenter(h.key('local-book-open'));
+      final mark = tester.getCenter(h.key('local-book-mark-read'));
+      expect(at.dy, open.dy);
+      expect(at.dx, greaterThan(mark.dx));
+      expect(h.key('local-book-menu'), findsNothing);
+    });
+
+    testWidgets('ends the menu of a narrow page, apart from the others', (
+      tester,
+    ) async {
+      final h = LocalBookHarness(
+        tester,
+        source: FakeLocalBookSource(book: fakeLocalBook(progress: 0.4)),
+      )..delete = () async => false;
+      await h.open(size: _phone);
+      expect(h.key('local-book-delete'), findsNothing);
+      await tester.tap(h.key('local-book-menu'));
+      await tester.pumpAndSettle();
+      final delete = h.key('local-book-menu-delete');
+      final divider = tester.getCenter(find.byType(PopupMenuDivider)).dy;
+      expect(tester.getCenter(delete).dy, greaterThan(divider));
+      expect(
+        tester
+            .getCenter(
+              find.descendant(
+                of: find.byType(PopupMenuItem<VoidCallback>),
+                matching: text(AppStrings.annotationOpenNote),
+              ),
+            )
+            .dy,
+        lessThan(divider),
+      );
+    });
+
+    testWidgets('alone in the menu has nothing above it', (tester) async {
+      final h = LocalBookHarness(
+        tester,
+        source: FakeLocalBookSource(book: fakeLocalBook(companion: null)),
+      )..delete = () async => false;
+      await h.open(size: _phone);
+      await tester.tap(h.key('local-book-menu'));
+      await tester.pumpAndSettle();
+      expect(h.key('local-book-menu-delete'), findsOneWidget);
+      expect(find.byType(PopupMenuDivider), findsNothing);
+    });
+
+    testWidgets('is not there where nothing can be deleted', (tester) async {
+      final h = LocalBookHarness(tester);
+      await h.open();
+      expect(h.key('local-book-delete'), findsNothing);
+    });
+
+    testWidgets('leaves the page once the book went, and only then', (
+      tester,
+    ) async {
+      var went = Completer<bool>();
+      final h = LocalBookHarness(tester)..delete = () => went.future;
+      await h.open();
+      await tester.tap(h.key('local-book-delete'));
+      await tester.pump();
+      went.complete(false);
+      await tester.pump();
+      expect(h.closed, 0);
+
+      went = Completer<bool>();
+      await tester.tap(h.key('local-book-delete'));
+      await tester.pump();
+      expect(h.closed, 0);
+      went.complete(true);
+      await tester.pump();
+      expect(h.closed, 1);
+      // The library hears of it after: the page was left already.
+      h.source.book = null;
+      h.changed.notifyListeners();
+      await tester.pump();
+      await tester.pump();
+      expect(h.closed, 1);
+    });
+
+    testWidgets('is a button to a screen reader and to the keyboard', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      var asked = 0;
+      final h = LocalBookHarness(tester)
+        ..delete = () async {
+          asked++;
+          return false;
+        };
+      await h.open();
+      final delete = h.key('local-book-delete');
+      expect(
+        tester.getSemantics(delete),
+        isSemantics(
+          label: AppStrings.actionDelete,
+          isButton: true,
+          isEnabled: true,
+          hasTapAction: true,
+        ),
+      );
+      Focus.of(tester.element(text(AppStrings.actionDelete))).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(asked, 1);
+      semantics.dispose();
     });
   });
 }

@@ -65,6 +65,7 @@ final class LocalBookController extends ChangeNotifier {
   Future<bool> _tail = Future<bool>.value(true);
   int _pending = 0;
   bool _verdictFailed = false;
+  bool _deleting = false;
 
   // What was chosen and is not in the note yet.
   ({int? value})? _chosenStars;
@@ -142,7 +143,7 @@ final class LocalBookController extends ChangeNotifier {
 
   /// Gives the book [stars], 1 to 5, or none when null.
   Future<void> rate(int? stars) {
-    if (_disposed || !annotates || _loaded == null) return Future.value();
+    if (!_takesVerdicts) return Future.value();
     _chosenStars = (value: stars);
     notifyListeners();
     return _write(() => _source.rate(path, stars), verdict: true);
@@ -150,10 +151,30 @@ final class LocalBookController extends ChangeNotifier {
 
   /// Says the book was read today, or, when not [read], that it was not.
   Future<void> markRead({required bool read}) {
-    if (_disposed || !annotates || _loaded == null) return Future.value();
+    if (!_takesVerdicts) return Future.value();
     _chosenDay = (day: read ? FileVerdict.dayOf(_now()) : null);
     notifyListeners();
     return _write(() => _source.markRead(path, read: read), verdict: true);
+  }
+
+  bool get _takesVerdicts =>
+      !_disposed && !_deleting && annotates && _loaded != null;
+
+  /// Deletes the book with [delete], which says whether it went; false while
+  /// another is under way.
+  ///
+  /// The stars and the read state chosen before are written first, and none is
+  /// taken until it ends: written after, they would make the note of a book
+  /// that is gone.
+  Future<bool> deleteWith(Future<bool> Function() delete) async {
+    if (_deleting) return false;
+    _deleting = true;
+    try {
+      await _tail;
+      return await delete();
+    } finally {
+      _deleting = false;
+    }
   }
 
   /// Makes [review] the review. It still writes after [dispose]: a review

@@ -6,12 +6,14 @@ import 'package:niman/src/ui/strings.dart';
 /// have no room for. Nothing when there is nothing to offer.
 final class LocalBookMenu extends StatelessWidget {
   /// A menu with **Read again from the start**, **Open note**, **Edit
-  /// details…** and **Set cover…**; a null one is left out.
+  /// details…**, **Set cover…** and, apart, **Delete**; a null one is left
+  /// out.
   const new({
     required this.onReadAgain,
     required this.onOpenNote,
     this.onEditDetails,
     this.onSetCover,
+    this.onDelete,
     super.key,
   });
 
@@ -27,15 +29,18 @@ final class LocalBookMenu extends StatelessWidget {
   /// Asks for a cover for the book; null when it cannot be given one.
   final VoidCallback? onSetCover;
 
+  /// Deletes the book; null where nothing can be deleted.
+  final VoidCallback? onDelete;
+
   @override
   Widget build(BuildContext context) {
     final again = onReadAgain;
     final note = onOpenNote;
     final edit = onEditDetails;
     final cover = onSetCover;
-    if ([again, note, edit, cover].nonNulls.isEmpty) {
-      return const SizedBox.shrink();
-    }
+    final delete = onDelete;
+    final others = [again, note, edit, cover].nonNulls.isNotEmpty;
+    if (!others && delete == null) return const SizedBox.shrink();
     return PopupMenuButton<VoidCallback>(
       key: const Key('local-book-menu'),
       icon: const Icon(Icons.more_vert),
@@ -67,6 +72,18 @@ final class LocalBookMenu extends StatelessWidget {
             value: cover,
             child: Text(AppStrings.epubCoverMenu),
           ),
+        if (delete != null) ...[
+          if (others) menuDivider(context),
+          menuItem(
+            context,
+            key: const Key('local-book-menu-delete'),
+            value: delete,
+            child: Text(
+              AppStrings.actionDelete,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ),
+        ],
       ],
     );
   }

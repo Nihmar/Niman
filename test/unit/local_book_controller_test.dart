@@ -235,6 +235,36 @@ void main() {
       expect(source.book!.verdict.rating, 4);
     });
 
+    test('are written before the book is deleted, and none is taken until '
+        'that ends', () async {
+      final c = make(source);
+      await pumpEventQueue();
+      source.holdWrites = true;
+      unawaited(c.rate(3));
+      final asked = Completer<void>();
+      final answer = Completer<bool>();
+      final deleting = c.deleteWith(() {
+        asked.complete();
+        return answer.future;
+      });
+      await pumpEventQueue();
+      expect(asked.isCompleted, isFalse);
+      source.pendingWrites.single.done.complete();
+      await asked.future;
+      expect(source.book!.verdict.rating, 3);
+
+      source.holdWrites = false;
+      await c.rate(5);
+      await c.markRead(read: true);
+      expect(await c.deleteWith(() async => true), isFalse);
+      expect(source.calls.where((call) => call != 'read'), ['rate:3']);
+
+      answer.complete(false);
+      expect(await deleting, isFalse);
+      await c.rate(5);
+      expect(source.book!.verdict.rating, 5);
+    });
+
     test('a write that fails puts back what the note says', () async {
       source.book = sample(rating: 4);
       final c = make(source);
