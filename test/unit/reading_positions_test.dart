@@ -1,10 +1,12 @@
 // Where each book and PDF of a library was left (#281): its place, in the
 // document's own terms, kept in `.niman/reading.json` by the file's
 // library-relative path.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
@@ -115,6 +117,42 @@ void main() {
 
     test('goes to its line or page, not into it', () {
       expect(const PdfLocation(page: 7, fraction: 0.5).toFragment(), 'page=7');
+    });
+  });
+
+  group('a reader tells the activity record (#1576)', () {
+    late List<ActivityEvent> told;
+    late StreamSubscription<ActivityEvent> events;
+    setUp(() {
+      told = [];
+      events = ActivityFeed.events.listen(told.add);
+    });
+    tearDown(() => events.cancel());
+
+    const place = PdfLocation(page: 2);
+
+    test('that it is set, that it moves and that it is closed', () {
+      ReadingTracker(const ReadingPositions('/lib'), '/lib/a.pdf')
+        ..moved(place)
+        ..placed(place)
+        // Where it already was: no place to write, a movement all the same.
+        ..moved(place)
+        ..flush();
+      expect(told, [isA<ReaderMoved>(), isA<ReaderMoved>(), isA<ReaderLeft>()]);
+      expect({for (final event in told) event.root}, {'/lib'});
+    });
+
+    test('nothing of a file never shown, or outside the library', () {
+      ReadingTracker(const ReadingPositions('/lib'), '/lib/a.pdf').flush();
+      ReadingTracker(const ReadingPositions('/lib'), '/other/a.pdf')
+        ..placed(null)
+        ..moved(place)
+        ..flush();
+      ReadingTracker(null, '/other/a.pdf')
+        ..placed(null)
+        ..moved(place)
+        ..flush();
+      expect(told, isEmpty);
     });
   });
 

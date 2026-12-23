@@ -6100,6 +6100,85 @@ final class EnglishStrings extends Strings {
   @override
   String get studyStatsToday => 'Today';
   @override
+  String get statisticsWeek => 'Week';
+  @override
+  String get statisticsMonth => 'Month';
+  @override
+  String get statisticsYear => 'Year';
+  @override
+  String get statisticsTasks => 'Tasks done';
+  @override
+  String get statisticsJournal => 'Journal days';
+  @override
+  String get statisticsBooks => 'Books finished';
+  @override
+  String get statisticsReading => 'Reading time';
+  @override
+  String get statisticsStudy => 'Study time';
+  @override
+  String get statisticsCards => 'Cards reviewed';
+  @override
+  String get statisticsWords => 'Words written';
+  @override
+  String get statisticsNotes => 'Notes created';
+  @override
+  String statisticsSince(String date) => 'since $date';
+  @override
+  String statisticsHours(int hours) => '$hours h';
+  @override
+  String get statisticsFromFiles =>
+      'Tasks, journal days and finished books are counted from your '
+      'files, as far back as they go.';
+  @override
+  String get statisticsFromRecord =>
+      'The other numbers are counted from the day recording was turned '
+      'on.';
+  @override
+  String get statisticsNothing => 'Nothing on this day';
+  @override
+  String statisticsActiveDays(int days) => 'Active days: $days';
+  @override
+  String get statisticsLess => 'Less';
+  @override
+  String get statisticsMore => 'More';
+  @override
+  String get statisticsRecorded => 'What is recorded';
+  @override
+  String get statisticsAskTitle => 'Record your activity in this library?';
+  @override
+  String get statisticsAskBody =>
+      'Niman already counts tasks, journal days and finished books '
+      'from your files. These it can only count from now on:';
+  @override
+  String get statisticsReadingHint =>
+      'Minutes a day, in books, PDFs and comics';
+  @override
+  String get statisticsStudyHint => 'Minutes and cards a day';
+  @override
+  String get statisticsWordsHint =>
+      'Words written and notes created a day, over all notes';
+  @override
+  String get statisticsAskPrivacy =>
+      'Only daily totals are kept, in the library’s own folder: no '
+      'titles, no text. They sync with the library. In a library '
+      'shared with others they are everyone’s together, without names.';
+  @override
+  String get statisticsRecord => 'Record';
+  @override
+  String get statisticsPrevious => 'Previous period';
+  @override
+  String get statisticsNext => 'Next period';
+  @override
+  String get featureAboutStatistics =>
+      'Tasks done, journal days, books finished, and the time and '
+      'words you let it count';
+  @override
+  String get featureOffStatistics =>
+      'Off: no page, and nothing is recorded. What was recorded stays';
+  @override
+  String get settingsWordsStatistics =>
+      'activity, tracking, reading time, words, privacy';
+  @override
   String get settingsNewCardsPerDay => 'New cards per day';
   @override
   String get settingsNewCardsPerDayHint => 'Per deck. 0 shows no new cards.';

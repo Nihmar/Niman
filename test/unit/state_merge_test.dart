@@ -20,6 +20,68 @@ void main() {
       expect(parsed(merged), {'trashEnabled': false, 'historyVersions': 3});
     });
 
+    group('the activity answer (#1576)', () {
+      Map<String, Object?> answer({
+        required bool reading,
+        required String since,
+        bool study = true,
+      }) => {
+        'activity': {
+          'reading': {'on': reading, 'since': since},
+          'study': {'on': study},
+        },
+      };
+      String? merge(
+        Map<String, Object?>? base,
+        Map<String, Object?> local,
+        Map<String, Object?> remote, {
+        bool localNewer = true,
+      }) => mergeSettingsJson(
+        base: base == null ? null : json(base),
+        local: json(local),
+        remote: json(remote),
+        localNewer: localNewer,
+      );
+
+      test('the same yes on two days agrees, from the earlier', () {
+        final early = answer(reading: true, since: '2026-03-01');
+        final late = answer(reading: true, since: '2026-03-03');
+        for (final base in [null, const <String, Object?>{}]) {
+          for (final (local, remote) in [(early, late), (late, early)]) {
+            for (final newer in [true, false]) {
+              final merged = merge(base, local, remote, localNewer: newer);
+              expect(parsed(merged), early);
+            }
+          }
+        }
+      });
+
+      test('kinds switched on different sides both land', () {
+        const since = '2026-03-01';
+        final merged = merge(
+          answer(reading: true, since: since),
+          answer(reading: false, since: since),
+          answer(reading: true, since: since, study: false),
+        );
+        expect(
+          parsed(merged),
+          answer(reading: false, since: since, study: false),
+        );
+      });
+
+      test("a kind answered differently is the clock's to say", () {
+        final yes = answer(reading: true, since: '2026-03-01');
+        final no = answer(reading: false, since: '2026-03-01');
+        expect(parsed(merge(const {}, yes, no)), yes);
+        expect(parsed(merge(const {}, yes, no, localNewer: false)), no);
+      });
+
+      test('an answer only one side has is in', () {
+        final yes = answer(reading: true, since: '2026-03-01');
+        expect(parsed(merge(const {}, const {}, yes)), yes);
+      });
+    });
+
     test('a key both changed takes the newer file', () {
       String? merge({required bool localNewer}) => mergeSettingsJson(
         base: json({'historyVersions': 10}),

@@ -47,6 +47,7 @@ PlaceColumn? placeColumnOf(ShellTab tab) => switch (tab) {
   ShellTab.todo => PlaceColumn.todo,
   ShellTab.journal => PlaceColumn.journal,
   ShellTab.shelf => PlaceColumn.books,
-  // Home is a page of its own; Settings floats over the shell.
-  ShellTab.home || ShellTab.settings => null,
+  // Home and the Statistics are pages of their own; Settings floats over the
+  // shell.
+  ShellTab.home || ShellTab.statistics || ShellTab.settings => null,
 };

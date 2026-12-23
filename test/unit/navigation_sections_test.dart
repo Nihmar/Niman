@@ -52,7 +52,7 @@ void main() {
     test('of a library that chose nothing', () {
       expect(sectionsOf(const NavigationLayout()), [
         ['home', 'files', 'todo', 'journal'],
-        ['shelf', 'study', 'settings'],
+        ['shelf', 'study', 'statistics', 'settings'],
         ['search', 'quicknote'],
       ]);
     });
@@ -102,7 +102,7 @@ void main() {
       expect(next.bar, ['home', 'files', 'todo']);
       expect(sectionsOf(next), [
         ['home', 'files', 'todo'],
-        ['journal', 'shelf', 'study', 'settings'],
+        ['journal', 'shelf', 'study', 'statistics', 'settings'],
         ['search', 'quicknote'],
       ]);
     });
@@ -112,23 +112,41 @@ void main() {
       expect(next.bar, ['files', 'todo', 'journal']);
       expect(sectionsOf(next), [
         ['files', 'todo', 'journal'],
-        ['shelf', 'study', 'settings'],
+        ['shelf', 'study', 'statistics', 'settings'],
         ['home', 'search', 'quicknote'],
       ]);
       // And one shown again under More stays there.
       final back = moved(next, 'home', _more);
       expect(sectionsOf(back)[0], ['files', 'todo', 'journal']);
-      expect(sectionsOf(back)[1], ['shelf', 'study', 'home', 'settings']);
+      expect(sectionsOf(back)[1], [
+        'shelf',
+        'study',
+        'statistics',
+        'home',
+        'settings',
+      ]);
     });
 
     test('goes to the index asked for, in any section', () {
       var next = moved(const NavigationLayout(), 'journal', _more, index: 2);
-      expect(sectionsOf(next)[1], ['shelf', 'study', 'journal', 'settings']);
+      expect(sectionsOf(next)[1], [
+        'shelf',
+        'study',
+        'journal',
+        'statistics',
+        'settings',
+      ]);
       next = moved(next, 'quicknote', _bar, index: 1);
       expect(sectionsOf(next)[0], ['home', 'quicknote', 'files', 'todo']);
       expect(next.hidden, {'search'});
       next = moved(next, 'settings', _more, index: 0);
-      expect(sectionsOf(next)[1], ['settings', 'shelf', 'study', 'journal']);
+      expect(sectionsOf(next)[1], [
+        'settings',
+        'shelf',
+        'study',
+        'journal',
+        'statistics',
+      ]);
       next = moved(next, 'search', _more, index: 99);
       expect(sectionsOf(next)[1].last, 'search');
       expect(sectionsOf(next)[2], isEmpty);
@@ -141,6 +159,7 @@ void main() {
       expect(sectionsOf(moved(layout, 'search', _more))[1], [
         'shelf',
         'study',
+        'statistics',
         'search',
         'settings',
       ]);
@@ -163,12 +182,13 @@ void main() {
         'todo',
         'shelf',
         'study',
+        'statistics',
         'settings',
         'search',
         'quicknote',
       ]);
       expect(next.hidden, {'search', 'quicknote'});
-      expect(names(visibleDestinations(next)), next.order.take(7));
+      expect(names(visibleDestinations(next)), next.order.take(8));
       expect(names(phonePlan(next).bar), next.order.take(4));
     });
 

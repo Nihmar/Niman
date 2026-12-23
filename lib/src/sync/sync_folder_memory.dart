@@ -34,7 +34,7 @@ import 'package:niman/src/sync/sync_folder_store.dart';
 /// The version of what a walk keeps: raise it when `isSyncablePath` or
 /// `syncDescends` change, so the listings made under the old rules are not
 /// taken for the new.
-const int kSyncScanRules = 1;
+const int kSyncScanRules = 2;
 
 /// A walk's memory of the server's folders: what it knew coming in and what
 /// it learned.

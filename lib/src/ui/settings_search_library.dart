@@ -1,3 +1,4 @@
+import 'package:niman/src/activity/activity_choice.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
@@ -8,6 +9,7 @@ import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_search_row.dart';
 import 'package:niman/src/ui/settings_search_scope.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/statistics/statistics_labels.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The settings search's rows of the library's own areas (#104):
@@ -258,6 +260,18 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
       rowKey: SettingsKeys.resetAllReviews,
       areaId: SettingsAreaId.study,
     ),
+    for (final kind in ActivityKind.values)
+      SettingsSearchRow(
+        title: activityKindText(kind).$1,
+        rowKey: SettingsKeys.recorded(kind),
+        value: () async => scope.onOff(
+          on:
+              controller.librarySettings.activity?.rules.value.choice?.on
+                  .contains(kind) ??
+              false,
+        ),
+        areaId: SettingsAreaId.statistics,
+      ),
     SettingsSearchRow(
       title: AppStrings.historyVersionsTitle,
       rowKey: SettingsKeys.historyVersions,

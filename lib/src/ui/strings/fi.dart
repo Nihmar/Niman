@@ -6209,6 +6209,88 @@ final class FinnishStrings extends Strings {
   @override
   String get studyStatsToday => 'Tänään';
   @override
+  String get statisticsWeek => 'Viikko';
+  @override
+  String get statisticsMonth => 'Kuukausi';
+  @override
+  String get statisticsYear => 'Vuosi';
+  @override
+  String get statisticsTasks => 'Tehdyt tehtävät';
+  @override
+  String get statisticsJournal => 'Päiväkirjapäivät';
+  @override
+  String get statisticsBooks => 'Luetut kirjat';
+  @override
+  String get statisticsReading => 'Lukuaika';
+  @override
+  String get statisticsStudy => 'Opiskeluaika';
+  @override
+  String get statisticsCards => 'Kerratut kortit';
+  @override
+  String get statisticsWords => 'Kirjoitetut sanat';
+  @override
+  String get statisticsNotes => 'Luodut muistiinpanot';
+  @override
+  String statisticsSince(String date) => '$date alkaen';
+  @override
+  String statisticsHours(int hours) => '$hours t';
+  @override
+  String get statisticsFromFiles =>
+      'Tehtävät, päiväkirjapäivät ja loppuun luetut kirjat lasketaan '
+      'tiedostoistasi niin kauas kuin ne ulottuvat.';
+  @override
+  String get statisticsFromRecord =>
+      'Muut luvut lasketaan siitä päivästä, jolloin tallennus otettiin '
+      'käyttöön.';
+  @override
+  String get statisticsNothing => 'Ei mitään tänä päivänä';
+  @override
+  String statisticsActiveDays(int days) => 'Aktiiviset päivät: $days';
+  @override
+  String get statisticsLess => 'Vähemmän';
+  @override
+  String get statisticsMore => 'Enemmän';
+  @override
+  String get statisticsRecorded => 'Mitä tallennetaan';
+  @override
+  String get statisticsAskTitle =>
+      'Tallennetaanko toimintasi tässä kirjastossa?';
+  @override
+  String get statisticsAskBody =>
+      'Niman laskee jo tehtävät, päiväkirjapäivät ja luetut kirjat '
+      'tiedostoistasi. Nämä se voi laskea vasta tästä eteenpäin:';
+  @override
+  String get statisticsReadingHint =>
+      'Minuutit päivässä, kirjoissa, PDF-tiedostoissa ja sarjakuvissa';
+  @override
+  String get statisticsStudyHint => 'Minuutit ja kortit päivässä';
+  @override
+  String get statisticsWordsHint =>
+      'Kirjoitetut sanat ja luodut muistiinpanot päivässä, kaikista '
+      'muistiinpanoista';
+  @override
+  String get statisticsAskPrivacy =>
+      'Vain päivittäiset summat säilytetään, kirjaston omassa '
+      'kansiossa: ei otsikoita, ei tekstiä. Ne synkronoituvat '
+      'kirjaston mukana. Jaetussa kirjastossa ne ovat kaikkien '
+      'yhteiset, ilman nimiä.';
+  @override
+  String get statisticsRecord => 'Tallenna';
+  @override
+  String get statisticsPrevious => 'Edellinen jakso';
+  @override
+  String get statisticsNext => 'Seuraava jakso';
+  @override
+  String get featureAboutStatistics =>
+      'Tehdyt tehtävät, päiväkirjapäivät, luetut kirjat sekä aika ja '
+      'sanat, jotka annat laskea';
+  @override
+  String get featureOffStatistics =>
+      'Pois: ei sivua, eikä mitään tallenneta. Tallennettu säilyy';
+  @override
+  String get settingsWordsStatistics =>
+      'toiminta, seuranta, lukuaika, sanat, yksityisyys';
+  @override
   String get settingsNewCardsPerDay => 'Uusia kortteja päivässä';
   @override
   String get settingsNewCardsPerDayHint =>

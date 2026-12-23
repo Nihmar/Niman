@@ -8,6 +8,8 @@ library;
 
 import 'dart:convert';
 
+import 'package:niman/src/sync/activity_merge.dart';
+
 /// `.niman/settings.json` merged key by key over [base], the content both
 /// sides last agreed on (null when there is none).
 ///
@@ -46,9 +48,42 @@ String? mergeSettingsJson({
         continue;
       }
     }
+    if (key == 'activity') {
+      final choice = _mergeActivityChoice(l[key], r[key], b, localNewer);
+      if (choice != null) {
+        merged[key] = choice;
+        continue;
+      }
+    }
     if (pick.present) merged[key] = pick.value;
   }
   return _encode(merged);
+}
+
+/// The `activity` of `.niman/settings.json` (#1576), the answer that turns
+/// the record on, merged kind by kind over [base]'s: two devices that answer
+/// the same on two days agree ([mergeActivityChoice]).
+Map<String, Object?>? _mergeActivityChoice(
+  Object? local,
+  Object? remote,
+  Map<String, Object?>? base,
+  bool localNewer,
+) {
+  Map<String, Object?> on(Object? choice) => {
+    for (final MapEntry(:key, :value) in _entries(choice).entries)
+      key: value is Map ? value['on'] : value,
+  };
+  return mergeActivityChoice(
+    local,
+    remote,
+    (kind) => _pick(
+      kind,
+      local: on(local),
+      remote: on(remote),
+      base: base == null ? null : on(base['activity']),
+      localNewer: localNewer,
+    ).value,
+  );
 }
 
 /// The `catalogs` of `.niman/settings.json` (#1520) merged catalog by
@@ -393,6 +428,28 @@ String? mergeCountersJson({required String local, required String remote}) {
     };
   }
   return _encode(merged);
+}
+
+/// `.niman/activity.json` (#1576) merged entry by entry over [base], the
+/// content both sides last agreed on (null when there is none): each device
+/// writes its own entries, and both sides' are in ([mergeActivityEntries]).
+///
+/// Null when a side does not parse as a JSON object.
+String? mergeActivityJson({
+  required String? base,
+  required String local,
+  required String remote,
+}) {
+  final l = _object(local);
+  final r = _object(remote);
+  if (l == null || r == null) return null;
+  return _encode(
+    mergeActivityEntries(
+      base: base == null ? null : _object(base),
+      local: l,
+      remote: r,
+    ),
+  );
 }
 
 /// `.niman/dictionary.txt` merged word by word over [base], the list both

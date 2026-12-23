@@ -51,7 +51,7 @@ void main() {
 
   const defaults = [
     ['home', 'files', 'todo', 'journal'],
-    ['shelf', 'study', 'settings'],
+    ['shelf', 'study', 'statistics', 'settings'],
     ['search', 'quicknote'],
   ];
 
@@ -170,7 +170,7 @@ void main() {
       await dragTo(tester, 'journal', rowTop(tester, 'shelf') - 4);
       expect(sectionsShown(tester), [
         ['home', 'files', 'todo'],
-        ['shelf', 'journal', 'study', 'settings'],
+        ['shelf', 'journal', 'study', 'statistics', 'settings'],
         ['search', 'quicknote'],
       ]);
       expect(find.text(AppStrings.todoFilteredCount(3, 4)), findsOne);
@@ -270,7 +270,13 @@ void main() {
     testWidgets('moves a place without dragging', (tester) async {
       await pump(tester);
       await choose(tester, 'todo', 'more');
-      expect(sectionsShown(tester)[1], ['todo', 'shelf', 'study', 'settings']);
+      expect(sectionsShown(tester)[1], [
+        'todo',
+        'shelf',
+        'study',
+        'statistics',
+        'settings',
+      ]);
       await choose(tester, 'study', 'bar');
       expect(sectionsShown(tester).first, [
         'home',
@@ -423,6 +429,7 @@ void main() {
       'journal',
       'shelf',
       'study',
+      'statistics',
       'search',
       'settings',
     ]);

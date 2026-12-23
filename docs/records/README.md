@@ -44,7 +44,7 @@ block-parser plans followed on 2026-11-26.
 | [ocr.md](ocr.md) | Text recognition with Tesseract, engine and languages downloaded on demand (#532) |
 | [web-capture.md](web-capture.md) | Capturing a web page or a selection as Markdown, with a Dart port of Readability (#531) |
 | [flashcards.md](flashcards.md) | Decks of flashcards in notes, reviewed with SM-2, the review state in `.niman/review.json` (#533) |
-| [statistics.md](statistics.md) | Personal statistics: what the files already say, the record of daily totals for the rest, how time is measured — the plan (#1570) |
+| [statistics.md](statistics.md) | Personal statistics: what the files already say, the record of daily totals for the rest, how time is measured; the record, the question and the page are built (#1576), the Home tile and the goals are planned (#1570) |
 | [export.md](export.md) | The working plan for exporting a note, a folder or the library as Markdown, HTML, PDF and EPUB (#24, #63, #303) |
 | [convert.md](convert.md) | Several notes converted into one file each: the plan, the relay, the failure that belongs to its note, the stop (#1547) |
 | [diagram-image.md](diagram-image.md) | A drawn diagram saved alone as SVG, PNG or JPG: how each file is made, and why it looks as the note shows it |

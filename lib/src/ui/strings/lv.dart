@@ -6137,6 +6137,86 @@ final class LatvianStrings extends Strings {
   @override
   String get studyStatsToday => 'Šodien';
   @override
+  String get statisticsWeek => 'Nedēļa';
+  @override
+  String get statisticsMonth => 'Mēnesis';
+  @override
+  String get statisticsYear => 'Gads';
+  @override
+  String get statisticsTasks => 'Paveiktie uzdevumi';
+  @override
+  String get statisticsJournal => 'Dienasgrāmatas dienas';
+  @override
+  String get statisticsBooks => 'Izlasītās grāmatas';
+  @override
+  String get statisticsReading => 'Lasīšanas laiks';
+  @override
+  String get statisticsStudy => 'Mācību laiks';
+  @override
+  String get statisticsCards => 'Atkārtotās kartītes';
+  @override
+  String get statisticsWords => 'Uzrakstītie vārdi';
+  @override
+  String get statisticsNotes => 'Izveidotās piezīmes';
+  @override
+  String statisticsSince(String date) => 'kopš $date';
+  @override
+  String statisticsHours(int hours) => '$hours h';
+  @override
+  String get statisticsFromFiles =>
+      'Uzdevumi, dienasgrāmatas dienas un izlasītās grāmatas tiek '
+      'skaitītas no jūsu failiem, cik tālu tie sniedzas.';
+  @override
+  String get statisticsFromRecord =>
+      'Pārējie skaitļi tiek skaitīti no dienas, kad ieslēgta '
+      'reģistrēšana.';
+  @override
+  String get statisticsNothing => 'Šajā dienā nekā';
+  @override
+  String statisticsActiveDays(int days) => 'Aktīvās dienas: $days';
+  @override
+  String get statisticsLess => 'Mazāk';
+  @override
+  String get statisticsMore => 'Vairāk';
+  @override
+  String get statisticsRecorded => 'Kas tiek reģistrēts';
+  @override
+  String get statisticsAskTitle => 'Reģistrēt jūsu aktivitāti šajā bibliotēkā?';
+  @override
+  String get statisticsAskBody =>
+      'Niman jau skaita uzdevumus, dienasgrāmatas dienas un izlasītās '
+      'grāmatas no jūsu failiem. Šo var skaitīt tikai no šī brīža:';
+  @override
+  String get statisticsReadingHint =>
+      'Minūtes dienā, grāmatās, PDF un komiksos';
+  @override
+  String get statisticsStudyHint => 'Minūtes un kartītes dienā';
+  @override
+  String get statisticsWordsHint =>
+      'Uzrakstītie vārdi un izveidotās piezīmes dienā, visās piezīmēs';
+  @override
+  String get statisticsAskPrivacy =>
+      'Tiek glabātas tikai dienas summas, bibliotēkas mapē: bez '
+      'nosaukumiem un bez teksta. Tās tiek sinhronizētas ar '
+      'bibliotēku. Koplietotā bibliotēkā tās ir visu kopā, bez vārdiem.';
+  @override
+  String get statisticsRecord => 'Reģistrēt';
+  @override
+  String get statisticsPrevious => 'Iepriekšējais periods';
+  @override
+  String get statisticsNext => 'Nākamais periods';
+  @override
+  String get featureAboutStatistics =>
+      'Paveiktie uzdevumi, dienasgrāmatas dienas, izlasītās grāmatas, '
+      'kā arī laiks un vārdi, kurus ļaujat skaitīt';
+  @override
+  String get featureOffStatistics =>
+      'Izslēgts: nav lapas un nekas netiek reģistrēts. Reģistrētais '
+      'paliek';
+  @override
+  String get settingsWordsStatistics =>
+      'aktivitāte, izsekošana, lasīšanas laiks, vārdi, privātums';
+  @override
   String get settingsNewCardsPerDay => 'Jaunas kartītes dienā';
   @override
   String get settingsNewCardsPerDayHint =>

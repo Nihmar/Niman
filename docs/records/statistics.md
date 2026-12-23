@@ -1,7 +1,8 @@
 # Personal statistics (#1570)
 
-The plan, written before the code (2026-12-23). Nothing is built yet. The
-screens are in [docs/design/statistics](../design/statistics/README.md).
+The plan, written before the code (2026-12-23), and what of it is built: the
+first phase (#1576), whose choices are under [As built](#as-built). The screens
+are in [docs/design/statistics](../design/statistics/README.md).
 
 ## What the files already say
 
@@ -81,11 +82,63 @@ nothing is recorded and nothing is deleted.
 - `done.txt` is parsed on an isolate; journal days and `finished:` come from the
   index. The result is kept while the page is open.
 
+## As built
+
+#1576, 2026-12-23. `lib/src/activity/` and `lib/src/ui/statistics/`; for the
+user, [statistics.md](../user/statistics.md).
+
+**Decided with the owner while building it**
+
+- The page is a **place**, visible from the start: in the rail, under More on a
+  phone, in the palette. Navigation moves or hides it.
+- Week and Month are the year's page **without the calendar**: the totals, and a
+  bar a day in the week, a bar a week in the month. Arrows go through the
+  stretches, the years too.
+- The page also shows the **words written and the notes created**, which the
+  mockups left out, and the study time. The notes follow the switch of the
+  words, and the question says so.
+- The switches are asked on the first opening and are then in **two places**: a
+  button of the page, and Settings → Statistics.
+
+**The record.** `ActivityStore` writes the file and `mergeActivityEntries` is its merge:
+the entries of both sides, and of one that both have the side that changed it.
+Where nothing says which did, each number is the larger. The answer to the
+question is `activity` in `settings.json`, which syncs; the device's id is in the device's own settings.
+A server's folders are walked afresh once (`kSyncScanRules` 2), so that a record
+an older version left unread is found.
+
+**The counting.** Nothing that counts knows the recorder: the readers, the
+review and the editor tell `ActivityFeed`, and `ActivityRecorder` listens for the
+library that is open. `StretchMeter` turns movements into time: it ends at the
+last one once three minutes have gone by, and at once when the app goes out of
+sight, unless something is being read aloud. A stretch over the end of a day is
+split there. The last write is part of `ExitWork`, which closing a window and the
+end of a session wait for.
+
+**Words.** `WrittenWords` follows the edits of one open note: it counts the words
+of the text around each edit before and after, so typing in a long note costs what
+a line does. An edit that is not writing — a paste, a template, a version restored
+— moves the base and not the count; undo and redo take each edit back with what it
+counted, and what is cut and pasted back is where it was.
+
+**The page.** `FileActivity.read` counts the files each time the page comes on
+screen: `done.txt` and `todo.txt` parsed on an isolate, the journal's days and
+`finished:` from the index. A file with several companion notes is counted once,
+by the first, the one its verdict is written to. A stretch before a number was
+recorded shows a dash and not a zero.
+
+**Presets.** Statistics is on in Everything, Writing and Tasks & journal, and off
+in Notes only.
+
+**Known limits.** A paste the platform's keyboard delivers as text is counted as
+typing. Words typed while a huge note is still being counted the first time are
+not. A crash loses what was not written, ten minutes at most.
+
 ## Phases
 
 | Issue | What |
 |---|---|
-| #1576 | The record, the question and the page |
+| #1576 | The record, the question and the page — built |
 | #1577 | The Activity tile of the Home; Study's days from the record |
 | #1578 | Optional goals: books a year, minutes a day |
 

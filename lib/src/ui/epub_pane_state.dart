@@ -348,6 +348,7 @@ final class EpubPaneState extends State<EpubPane> {
             document: document,
             view: () => _readKey.currentState,
             onSpoken: _spokenAt,
+            root: widget.positions?.root,
           )..addListener(_onAloud);
         }
         _find.attach(document);

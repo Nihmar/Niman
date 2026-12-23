@@ -6200,6 +6200,87 @@ final class SlovakStrings extends Strings {
   @override
   String get studyStatsToday => 'Dnes';
   @override
+  String get statisticsWeek => 'Týždeň';
+  @override
+  String get statisticsMonth => 'Mesiac';
+  @override
+  String get statisticsYear => 'Rok';
+  @override
+  String get statisticsTasks => 'Splnené úlohy';
+  @override
+  String get statisticsJournal => 'Dni v denníku';
+  @override
+  String get statisticsBooks => 'Dočítané knihy';
+  @override
+  String get statisticsReading => 'Čas čítania';
+  @override
+  String get statisticsStudy => 'Čas štúdia';
+  @override
+  String get statisticsCards => 'Zopakované karty';
+  @override
+  String get statisticsWords => 'Napísané slová';
+  @override
+  String get statisticsNotes => 'Vytvorené poznámky';
+  @override
+  String statisticsSince(String date) => 'od $date';
+  @override
+  String statisticsHours(int hours) => '$hours h';
+  @override
+  String get statisticsFromFiles =>
+      'Úlohy, dni v denníku a dočítané knihy sa počítajú z vašich '
+      'súborov, kam až siahajú.';
+  @override
+  String get statisticsFromRecord =>
+      'Ostatné čísla sa počítajú odo dňa, keď bolo zaznamenávanie '
+      'zapnuté.';
+  @override
+  String get statisticsNothing => 'V tento deň nič';
+  @override
+  String statisticsActiveDays(int days) => 'Aktívne dni: $days';
+  @override
+  String get statisticsLess => 'Menej';
+  @override
+  String get statisticsMore => 'Viac';
+  @override
+  String get statisticsRecorded => 'Čo sa zaznamenáva';
+  @override
+  String get statisticsAskTitle =>
+      'Zaznamenávať vašu aktivitu v tejto knižnici?';
+  @override
+  String get statisticsAskBody =>
+      'Niman už úlohy, dni v denníku a dočítané knihy počíta z vašich '
+      'súborov. Toto môže počítať až odteraz:';
+  @override
+  String get statisticsReadingHint =>
+      'Minúty denne, v knihách, PDF a komiksoch';
+  @override
+  String get statisticsStudyHint => 'Minúty a karty denne';
+  @override
+  String get statisticsWordsHint =>
+      'Napísané slová a vytvorené poznámky denne, za všetky poznámky';
+  @override
+  String get statisticsAskPrivacy =>
+      'Uchovávajú sa len denné súčty, v priečinku knižnice: žiadne '
+      'názvy, žiadny text. Synchronizujú sa s knižnicou. V zdieľanej '
+      'knižnici sú to súčty všetkých spolu, bez mien.';
+  @override
+  String get statisticsRecord => 'Zaznamenávať';
+  @override
+  String get statisticsPrevious => 'Predchádzajúce obdobie';
+  @override
+  String get statisticsNext => 'Ďalšie obdobie';
+  @override
+  String get featureAboutStatistics =>
+      'Splnené úlohy, dni v denníku, dočítané knihy a čas a slová, '
+      'ktoré necháte počítať';
+  @override
+  String get featureOffStatistics =>
+      'Vypnuté: žiadna stránka a nič sa nezaznamenáva. Čo bolo '
+      'zaznamenané, zostáva';
+  @override
+  String get settingsWordsStatistics =>
+      'aktivita, sledovanie, čas čítania, slová, súkromie';
+  @override
   String get settingsNewCardsPerDay => 'Nových kariet denne';
   @override
   String get settingsNewCardsPerDayHint =>

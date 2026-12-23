@@ -5515,6 +5515,73 @@ final class ChineseStrings extends Strings {
   @override
   String get studyStatsToday => '今天';
   @override
+  String get statisticsWeek => '周';
+  @override
+  String get statisticsMonth => '月';
+  @override
+  String get statisticsYear => '年';
+  @override
+  String get statisticsTasks => '完成的任务';
+  @override
+  String get statisticsJournal => '写日记的天数';
+  @override
+  String get statisticsBooks => '读完的书';
+  @override
+  String get statisticsReading => '阅读时间';
+  @override
+  String get statisticsStudy => '学习时间';
+  @override
+  String get statisticsCards => '复习的卡片';
+  @override
+  String get statisticsWords => '写下的字词';
+  @override
+  String get statisticsNotes => '新建的笔记';
+  @override
+  String statisticsSince(String date) => '自 $date 起';
+  @override
+  String statisticsHours(int hours) => '$hours 小时';
+  @override
+  String get statisticsFromFiles => '任务、写日记的天数和读完的书都从你的文件中统计，文件有多久就算多久。';
+  @override
+  String get statisticsFromRecord => '其他数字从开启记录的那天算起。';
+  @override
+  String get statisticsNothing => '这一天没有内容';
+  @override
+  String statisticsActiveDays(int days) => '活跃天数：$days';
+  @override
+  String get statisticsLess => '少';
+  @override
+  String get statisticsMore => '多';
+  @override
+  String get statisticsRecorded => '记录哪些内容';
+  @override
+  String get statisticsAskTitle => '要记录你在这个文库中的活动吗？';
+  @override
+  String get statisticsAskBody =>
+      'Niman 已经从你的文件中统计任务、写日记的天数和读完的书。以下内容只能从现在开始统计：';
+  @override
+  String get statisticsReadingHint => '每天的分钟数，包括图书、PDF 和漫画';
+  @override
+  String get statisticsStudyHint => '每天的分钟数和卡片数';
+  @override
+  String get statisticsWordsHint => '每天写下的字词和新建的笔记，所有笔记合计';
+  @override
+  String get statisticsAskPrivacy =>
+      '只保存每天的总数，放在文库自己的文件夹里：没有标题，也没有正文。它们'
+      '会随文库同步。在与他人共享的文库中，是所有人的合计，不含姓名。';
+  @override
+  String get statisticsRecord => '记录';
+  @override
+  String get statisticsPrevious => '上一个时段';
+  @override
+  String get statisticsNext => '下一个时段';
+  @override
+  String get featureAboutStatistics => '完成的任务、写日记的天数、读完的书，以及你允许统计的时间和字词';
+  @override
+  String get featureOffStatistics => '关闭：没有页面，也不记录任何内容。已记录的内容会保留';
+  @override
+  String get settingsWordsStatistics => '活动, 跟踪, 阅读时间, 字词, 隐私';
+  @override
   String get settingsNewCardsPerDay => '每日新卡片';
   @override
   String get settingsNewCardsPerDayHint => '每个牌组。0 表示不显示新卡片。';

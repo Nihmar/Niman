@@ -54,6 +54,7 @@ import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/shell_tree_menus.dart';
 import 'package:niman/src/ui/shell_windows.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
+import 'package:niman/src/ui/statistics/statistics_view.dart';
 import 'package:niman/src/ui/todo_column/todo_column.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 import 'package:niman/src/ui/trash.dart';
@@ -63,11 +64,10 @@ import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/workspace/workspace.dart';
 
 /// The tabs' bodies (#1256): Files, Todo, Search, the quick note's
-/// chooser, Home, Study, the Shelf and Settings, each made on its first
-/// visit and kept; the library's menu and the column's tools; and what Home and
-/// Search ask of the
-/// shell — a search shown, a hit stepped, an event or a task opened,
-/// Settings opened where it points.
+/// chooser, Home, Study, the Shelf, the Statistics and Settings, each made on
+/// its first visit and kept; the library's menu and the column's tools; and
+/// what Home and Search ask of the shell — a search shown, a hit stepped, an
+/// event or a task opened, Settings opened where it points.
 final class ShellTabBodies {
   /// The bodies of [controller]'s tabs.
   new({
@@ -399,6 +399,11 @@ final class ShellTabBodies {
       ),
       ShellTab.study => study().view(context()),
       ShellTab.shelf => shelf.page(),
+      ShellTab.statistics => StatisticsView(
+        session: controller,
+        tab: nav.tabListenable,
+        isShown: () => tabs.pageOn(ShellTab.statistics),
+      ),
       ShellTab.settings => SettingsTab(
         // A palette pick opens the tab where it points, once (#229).
         key: ValueKey(_settingsTarget),

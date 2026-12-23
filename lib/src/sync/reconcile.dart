@@ -9,6 +9,7 @@
 library;
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/activity/activity_store.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/home/home_file.dart';
@@ -32,6 +33,7 @@ const Set<String> libraryStateFiles = {
   BookOrigins.filePath,
   ReadingPositions.filePath,
   ReviewStore.filePath,
+  ActivityStore.filePath,
   HomeFile.filePath,
 };
 

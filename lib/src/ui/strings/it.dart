@@ -6237,6 +6237,88 @@ final class ItalianStrings extends Strings {
   @override
   String get studyStatsToday => 'Oggi';
   @override
+  String get statisticsWeek => 'Settimana';
+  @override
+  String get statisticsMonth => 'Mese';
+  @override
+  String get statisticsYear => 'Anno';
+  @override
+  String get statisticsTasks => 'Attività fatte';
+  @override
+  String get statisticsJournal => 'Giorni di diario';
+  @override
+  String get statisticsBooks => 'Libri finiti';
+  @override
+  String get statisticsReading => 'Tempo di lettura';
+  @override
+  String get statisticsStudy => 'Tempo di studio';
+  @override
+  String get statisticsCards => 'Carte ripassate';
+  @override
+  String get statisticsWords => 'Parole scritte';
+  @override
+  String get statisticsNotes => 'Note create';
+  @override
+  String statisticsSince(String date) => 'dal $date';
+  @override
+  String statisticsHours(int hours) => '$hours h';
+  @override
+  String get statisticsFromFiles =>
+      'Attività, giorni di diario e libri finiti sono contati dai tuoi '
+      'file, fin dove arrivano.';
+  @override
+  String get statisticsFromRecord =>
+      'Gli altri numeri sono contati dal giorno in cui la '
+      'registrazione è stata attivata.';
+  @override
+  String get statisticsNothing => 'Niente in questo giorno';
+  @override
+  String statisticsActiveDays(int days) => 'Giorni attivi: $days';
+  @override
+  String get statisticsLess => 'Meno';
+  @override
+  String get statisticsMore => 'Più';
+  @override
+  String get statisticsRecorded => 'Cosa viene registrato';
+  @override
+  String get statisticsAskTitle =>
+      'Registrare la tua attività in questa libreria?';
+  @override
+  String get statisticsAskBody =>
+      'Niman conta già attività, giorni di diario e libri finiti dai '
+      'tuoi file. Queste cose può contarle solo da ora in poi:';
+  @override
+  String get statisticsReadingHint =>
+      'Minuti al giorno, in libri, PDF e fumetti';
+  @override
+  String get statisticsStudyHint => 'Minuti e carte al giorno';
+  @override
+  String get statisticsWordsHint =>
+      'Parole scritte e note create al giorno, su tutte le note';
+  @override
+  String get statisticsAskPrivacy =>
+      'Si conservano solo i totali giornalieri, nella cartella della '
+      'libreria: niente titoli, niente testo. Si sincronizzano con la '
+      'libreria. In una libreria condivisa sono quelli di tutti '
+      'insieme, senza nomi.';
+  @override
+  String get statisticsRecord => 'Registra';
+  @override
+  String get statisticsPrevious => 'Periodo precedente';
+  @override
+  String get statisticsNext => 'Periodo successivo';
+  @override
+  String get featureAboutStatistics =>
+      'Attività fatte, giorni di diario, libri finiti, e il tempo e le '
+      'parole che gli lasci contare';
+  @override
+  String get featureOffStatistics =>
+      'Disattivato: niente pagina e niente viene registrato. Ciò che è '
+      'stato registrato resta';
+  @override
+  String get settingsWordsStatistics =>
+      'attività, monitoraggio, tempo di lettura, parole, privacy';
+  @override
   String get settingsNewCardsPerDay => 'Nuove carte al giorno';
   @override
   String get settingsNewCardsPerDayHint =>
