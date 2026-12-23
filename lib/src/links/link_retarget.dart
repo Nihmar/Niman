@@ -147,6 +147,9 @@ final class LinkRetarget {
         final folder = beside ? _folderOf(from ?? '') : '';
         if (folder.isNotEmpty) {
           candidates.add(('$folder/$cleaned', _Form.relative));
+        } else if (beside && dotted) {
+          // From a note at the root the two are one path: the `./` says which.
+          candidates.add((cleaned, _Form.relative));
         }
         candidates.add((cleaned, _Form.library));
       }

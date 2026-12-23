@@ -133,6 +133,15 @@ void main() {
     expect(out, '![](../media/pic.png) [a](./media/b.md) [r](/media/c.md)');
   });
 
+  test('a `./` is kept in a note at the root too', () {
+    final out = rewriteMovedLinks(
+      '![](./assets/pic.png) [a](assets/pic.png)',
+      from: 'Linker.md',
+      moves: LinkMoves({'assets/pic.png': 'media/pic.png'}),
+    );
+    expect(out, '![](./media/pic.png) [a](media/pic.png)');
+  });
+
   test('a tail the new path still ends with is left as written', () {
     // Written by the end of the path, found anywhere: the folder above it
     // changed, the tail did not, and the link finds the note as it did.
