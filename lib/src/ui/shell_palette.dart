@@ -282,21 +282,17 @@ final class ShellPalette {
       libraryRows: !wide(),
       commandRows: false,
     );
-    // What the palette already lists as a command: the actions of the
-    // library's settings that are commands too. A second line saying the same
-    // name would be noise. Nor an area that does not open here (the shortcuts
-    // without a keyboard).
+    // What the palette already lists as a command: the actions on the settings'
+    // pages that are commands too, which unlike a setting have no value. A
+    // second line saying the same name would be noise. Nor an area that does
+    // not open here (the shortcuts without a keyboard).
     final commands = {
       for (final command in shellCommands.handlers().keys)
         appCommandLabel(command),
     };
-    bool offered(SettingsSearchEntry entry) => switch (entry.areaId) {
-      _ when entry.isArea => entry.disabledNote == null,
-      null ||
-      SettingsAreaId.searchIndex ||
-      SettingsAreaId.transfer => !commands.contains(entry.title),
-      _ => true,
-    };
+    bool offered(SettingsSearchEntry entry) => entry.isArea
+        ? entry.disabledNote == null
+        : entry.value != null || !commands.contains(entry.title);
     return [
       for (final entry in entries)
         if (offered(entry))

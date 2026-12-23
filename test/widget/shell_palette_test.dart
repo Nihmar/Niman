@@ -149,10 +149,11 @@ void main() {
     await keys(tester, LogicalKeyboardKey.keyP, shift: true);
     await type(tester, AppStrings.reindexTitle);
     final palette = tester.widget<CommandPalette>(find.byType(CommandPalette));
-    expect(
-      palette.settings().map((setting) => setting.title),
-      isNot(contains(AppStrings.reindexTitle)),
-    );
+    final settings = palette.settings().map((setting) => setting.title);
+    expect(settings, isNot(contains(AppStrings.reindexTitle)));
+    expect(settings, isNot(contains(AppStrings.cheatsheetTitle)));
+    // A command too, but here it is the setting with its value.
+    expect(settings, contains(AppStrings.typewriterTitle));
     expect(offered(tester), contains(AppCommand.reindexLibrary));
   });
 
