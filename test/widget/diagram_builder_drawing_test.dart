@@ -363,6 +363,71 @@ void main() {
     });
   });
 
+  testWidgets("a pie's title emptied to be typed anew keeps its field", (
+    tester,
+  ) async {
+    await openBuilder(tester, DiagramKind.pie);
+    await tester.enterText(_key('pie-title'), 'Zoo');
+    await settlePreview(tester);
+    await _tapPart(tester, const DraftTitle());
+    await _tapPart(tester, const DraftTitle());
+    await tester.enterText(_key('drawing-text'), '');
+    await settlePreview(tester);
+    final field = tester.widget<TextField>(_key('drawing-text'));
+    expect(field.focusNode!.hasFocus, isTrue);
+    await tester.enterText(_key('drawing-text'), 'Pond');
+    await settlePreview(tester);
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await settlePreview(tester);
+    expect((_controller(tester).draft as PieDraft).title, 'Pond');
+    expect(_key('drawing-text'), findsNothing);
+  });
+
+  testWidgets('Enter opens no text on a part the drawing has no place for', (
+    tester,
+  ) async {
+    await openBuilder(tester, DiagramKind.pie);
+    await _tapPart(tester, const DraftRow(0));
+    final pie = _controller(tester).draft as PieDraft;
+    _controller(tester).update(pie.withTitle(null), select: const DraftTitle());
+    await settlePreview(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(_controller(tester).isEditingText, isFalse);
+  });
+
+  testWidgets(
+    'a look at another window leaves the text open, the focus in it, and '
+    'one step to undo',
+    (tester) async {
+      await openBuilder(tester, DiagramKind.flowchart);
+      final before = _controller(tester).draft;
+      await _tapPart(tester, const DraftBox('A'));
+      await _tapPart(tester, const DraftBox('A'));
+      await tester.enterText(_key('drawing-text'), 'Be');
+      await settlePreview(tester);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pumpAndSettle();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      final field = tester.widget<TextField>(_key('drawing-text'));
+      expect(field.focusNode!.hasFocus, isTrue);
+      await tester.enterText(_key('drawing-text'), 'Begin');
+      await settlePreview(tester);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await settlePreview(tester);
+      expect(_chart(tester).step('A')!.label, 'Begin');
+      _controller(tester).undo();
+      await settlePreview(tester);
+      expect(_controller(tester).draft, before);
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.windows,
+      TargetPlatform.linux,
+      TargetPlatform.macOS,
+    }),
+  );
+
   group('connecting', () {
     testWidgets('the + dragged to a step joins them, the arrow selected', (
       tester,

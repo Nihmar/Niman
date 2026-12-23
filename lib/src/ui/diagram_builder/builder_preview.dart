@@ -79,6 +79,10 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
   DraftPart? _seenPart;
   bool _wasEditing = false;
 
+  /// Where the text open on the drawing was last drawn, or null with none
+  /// open: a title emptied to be typed anew is drawn nowhere.
+  DraftTarget? _openAt;
+
   /// Where the selected line was tapped, on the drawing, or null.
   Offset? _tappedAt;
 
@@ -140,6 +144,7 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
     if (_wasEditing && !editing && _fitted) _viewKey = null;
     _seenPart = part;
     _wasEditing = editing;
+    _openAt = editing ? _target ?? _openAt : null;
     setState(() {});
   }
 
@@ -147,6 +152,7 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
     if (!mounted) return;
     final before = _target?.rect;
     setState(_draw);
+    if (_controller.isEditingText) _openAt = _target ?? _openAt;
     _tappedAt = null;
     if (!_showsWhole) _bringIntoView(before: before);
   }
@@ -241,6 +247,13 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
 
   bool _isLine(DraftPart part) =>
       draftTargetOf(_targets, part)?.line.isNotEmpty ?? false;
+
+  /// Opens the selected part's text, unless the drawing has no place for it:
+  /// a slice past the palette's colours, a title not given yet.
+  void _editText() {
+    if (_target == null && identical(_draft, _drawn)) return;
+    _controller.editText();
+  }
 
   void _delete() {
     final part = _controller.part;
@@ -350,15 +363,16 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
         animation: _transform,
         builder: (context, _) {
           final target = _target;
+          final over = target ?? _openAt;
           return Stack(
             children: [
               Positioned.fill(child: _drawing(drawing, target)),
-              if (target != null)
+              if (over != null)
                 Positioned.fill(
                   child: PreviewOverlay(
                     controller: _controller,
                     targets: _targets,
-                    target: target,
+                    target: over,
                     view: _transform.value,
                     viewport: viewport,
                     handles: widget.handlesFor?.call(_draft),
@@ -380,8 +394,8 @@ final class _DiagramBuilderPreviewState extends State<DiagramBuilderPreview> {
     final scale = _transform.value.getMaxScaleOnAxis();
     return CallbackShortcuts(
       bindings: {
-        const SingleActivator(LogicalKeyboardKey.enter): _controller.editText,
-        const SingleActivator(LogicalKeyboardKey.f2): _controller.editText,
+        const SingleActivator(LogicalKeyboardKey.enter): _editText,
+        const SingleActivator(LogicalKeyboardKey.f2): _editText,
         const SingleActivator(LogicalKeyboardKey.delete): _delete,
         const SingleActivator(LogicalKeyboardKey.backspace): _delete,
       },

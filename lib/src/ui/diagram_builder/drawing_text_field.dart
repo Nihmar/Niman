@@ -30,6 +30,13 @@ final class DrawingTextField extends StatelessWidget {
   /// Called after the person closed it.
   final VoidCallback onClosed;
 
+  /// Whether the person is in another window. The focus goes then, and is
+  /// given back to this same field when they return.
+  bool get _away => switch (WidgetsBinding.instance.lifecycleState) {
+    null || AppLifecycleState.resumed => false,
+    _ => true,
+  };
+
   void _close({bool restore = false}) {
     controller.endText(restore: restore);
     onClosed();
@@ -47,7 +54,7 @@ final class DrawingTextField extends StatelessWidget {
         canRequestFocus: false,
         skipTraversal: true,
         onFocusChange: (has) {
-          if (!has) controller.endText();
+          if (!has && !_away) controller.endText();
         },
         child: Material(
           color: Theme.of(context).colorScheme.surface,

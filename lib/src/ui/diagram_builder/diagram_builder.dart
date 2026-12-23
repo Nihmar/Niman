@@ -112,8 +112,11 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
   }
 
   /// A field left is a step of the history done: typing in it again is
-  /// another.
-  void _onFocusMoved() => _controller.seal();
+  /// another. The text open on the drawing is one until it is closed, also
+  /// across a look at another window.
+  void _onFocusMoved() {
+    if (!_controller.isEditingText) _controller.seal();
+  }
 
   @override
   void dispose() {
