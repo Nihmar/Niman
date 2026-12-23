@@ -6,6 +6,7 @@ library;
 import 'package:niman/src/links/block_anchors.dart' show withoutTrailingBlockId;
 import 'package:niman/src/links/parser.dart' show wikiDisplayText;
 import 'package:niman/src/markdown/block.dart';
+import 'package:niman/src/markdown/block_node.dart';
 import 'package:niman/src/markdown/inline/inline_node.dart';
 import 'package:niman/src/markdown/inline/link_references.dart';
 import 'package:niman/src/markdown/read_block.dart';
@@ -91,4 +92,95 @@ String _drawn(List<InlineNode> nodes, Map<String, int> numbers) {
     }
   }
   return out.toString();
+}
+
+/// [read], a block, as it is copied: its text as it is drawn, a paragraph
+/// under another on a line of its own, and what stands beside another — an
+/// item by its number, a row's cells — after a tab. Pictures and formulas
+/// leave nothing in it.
+String copiedTextOf(ReadBlock read) =>
+    // A definition's blocks are drawn with the footnotes.
+    read.block.footnote != 0 ? '' : (_Copied(read)..add(read.node, 0)).text;
+
+/// How many containers inside one another have their own mark drawn: past
+/// it a block is drawn as its blocks alone (`BlockView`).
+const int drawnNesting = 8;
+
+/// The writing of [copiedTextOf].
+final class _Copied {
+  new(this._read);
+
+  final ReadBlock _read;
+  final StringBuffer _out = StringBuffer();
+
+  /// What comes before the next text: it is under the last one, or beside it.
+  String _between = '\n';
+
+  String get text => _out.toString();
+
+  void _write(String drawn) {
+    final text = drawn.replaceAll(drawnPlaceholder, '');
+    if (text.isNotEmpty) {
+      if (_out.isNotEmpty) _out.write(_between);
+      _out.write(text);
+    }
+    _between = '\n';
+  }
+
+  /// Writes [node], [nesting] containers deep.
+  void add(BlockNode node, int nesting) {
+    void all(List<BlockNode> nodes, int nesting) {
+      for (final child in nodes) {
+        add(child, nesting);
+      }
+    }
+
+    switch (node) {
+      case QuoteNode(:final children, :final callout):
+        if (callout != null && nesting < drawnNesting) {
+          final title = _read.titleOf(node);
+          _write(title == null ? callout.title : _drawn(title.nodes, _numbers));
+        }
+        all(children, nesting + 1);
+      case ListNode(:final items):
+        all(items, nesting);
+      case ItemNode(:final children):
+        if (node.ordered &&
+            _read.taskOf(node) == null &&
+            nesting < drawnNesting) {
+          _write('${node.ordinal}${node.delimiter}');
+          _between = '\t';
+        }
+        all(children, nesting + 1);
+      case ColumnsNode(:final columns):
+        all(columns, nesting);
+      case ColumnNode(:final children):
+        all(children, nesting);
+      case FootnoteNode():
+        break;
+      case LeafNode():
+        _leaf(_read.leaf(node));
+    }
+  }
+
+  void _leaf(ReadLeaf leaf) {
+    if (leaf.rows.isEmpty) {
+      final text = _drawnLeaf(leaf, _numbers);
+      // The underline of a heading over one is an empty row of it.
+      final underlined =
+          leaf.node.kind == BlockKind.heading && leaf.lines.length > 1;
+      return _write(underlined && text.isNotEmpty ? '$text\n' : text);
+    }
+    for (final row in leaf.rows) {
+      for (final cell in row) {
+        final text = _drawn(cell.nodes, _numbers);
+        if (text.isEmpty) continue;
+        _write(text);
+        _between = '\t';
+      }
+      _between = '\n';
+    }
+  }
+
+  Map<String, int> get _numbers => _read.footnoteNumbers;
 }

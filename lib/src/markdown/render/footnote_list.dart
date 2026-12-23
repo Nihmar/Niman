@@ -12,9 +12,11 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderSliverList;
 import 'package:niman/src/markdown/block_parser.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/block_view.dart';
+import 'package:niman/src/markdown/render/kept_alive_place.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/preview/math_cache.dart';
 
@@ -112,14 +114,17 @@ final class FootnoteRow extends StatelessWidget {
           ),
           // The package's own arrow, so the two renderings say the same
           // thing to a reader and to the comparison.
-          Semantics(
-            button: true,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: onTapBack,
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: em * 0.5),
-                child: Text('\u21A9', style: theme.link),
+          // A button, not a word of the footnote: no selection takes it.
+          SelectionContainer.disabled(
+            child: Semantics(
+              button: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onTapBack,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: em * 0.5),
+                  child: Text('\u21A9', style: theme.link),
+                ),
               ),
             ),
           ),
@@ -132,7 +137,8 @@ final class FootnoteRow extends StatelessWidget {
 /// The footnotes a note ends with, as a lazy list: the rule, then a row per
 /// footnote, numbered from one — the read view's section and `live`'s, the
 /// same rows in both. [onTap] is called with a footnote whose body is
-/// tapped.
+/// tapped; [wrap] puts a row, by its number, in what the page has around
+/// its blocks.
 ///
 /// Lazy for the reason the note itself is: a section that lays out every
 /// footnote at the top of the frame costs the frame. Measured: appending it
@@ -145,12 +151,13 @@ Widget footnoteSliver({
   required MathCache mathCache,
   DocumentScope? scope,
   void Function(Footnote footnote)? onTap,
-}) => SliverList.builder(
-  itemCount: footnotes.isEmpty ? 0 : footnotes.length + 1,
-  itemBuilder: (context, index) {
+  Widget Function(int number, Widget row)? wrap,
+}) => _FootnoteSliver(
+  count: footnotes.isEmpty ? 0 : footnotes.length + 1,
+  builder: (context, index) {
     if (index == 0) return FootnoteDivider(theme: theme);
     final footnote = footnotes[index - 1];
-    return FootnoteRow(
+    final row = FootnoteRow(
       footnote: footnote,
       number: index,
       theme: theme,
@@ -159,8 +166,24 @@ Widget footnoteSliver({
       scope: scope,
       onTap: onTap == null ? null : () => onTap(footnote),
     );
+    return wrap == null ? row : wrap(index, row);
   },
 );
+
+/// The framework's lazy list, whose rows kept alive out of sight have a
+/// place ([KeptAlivePlace]).
+final class _FootnoteSliver extends SliverList {
+  new({required int count, required NullableIndexedWidgetBuilder builder})
+    : super(delegate: SliverChildBuilderDelegate(builder, childCount: count));
+
+  @override
+  RenderSliverList createRenderObject(BuildContext context) =>
+      _RenderFootnotes(childManager: context as SliverMultiBoxAdaptorElement);
+}
+
+final class _RenderFootnotes extends RenderSliverList with KeptAlivePlace {
+  new({required super.childManager});
+}
 
 /// The rule that separates a note from its footnotes.
 final class FootnoteDivider extends StatelessWidget {
