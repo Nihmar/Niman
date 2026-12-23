@@ -103,3 +103,7 @@ Iterable<String> flowStatements(String line) sync* {
     look: match.group(2)!.trim(),
   );
 }
+
+/// The ids [statement], a `click` line, is about.
+List<String> flowClickIds(String statement) =>
+    (statement.split(RegExp(r'\s+')).elementAtOrNull(1) ?? '').split(',');

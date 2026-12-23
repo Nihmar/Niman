@@ -372,6 +372,14 @@ void main() {
     expect(layoutFlowchart(chart, const DiagramStyle()).nodes, hasLength(4));
   });
 
+  test('a click before its node is one that meets nobody', () {
+    final chart = _chart(
+      'flowchart TD\nclick A "x.md"\nA\nclick A,B "x.md"\nB\nclick B "x.md"',
+    );
+    expect(chart.unmet, ['click A "x.md"', 'click A,B "x.md"']);
+    expect(chart.skipped, hasLength(3));
+  });
+
   test('a quoted subgraph title is text, whatever is in it', () {
     final chart = _chart(
       'flowchart TD\nsubgraph "Two words"\nA\nend\n'

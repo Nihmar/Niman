@@ -208,4 +208,26 @@ void main() {
       _error(1, 'needs a participant'),
     );
   });
+
+  test("a box's first word is its colour where a browser knows it", () {
+    // As Mermaid reads it: the word ends where its letters do.
+    expect(readSequenceBox('Aqua Us'), (color: 'Aqua', title: 'Us'));
+    expect(readSequenceBox('Blue/Green'), (color: 'Blue', title: '/Green'));
+    expect(readSequenceBox('Menu of it'), (color: 'Menu', title: 'of it'));
+    expect(readSequenceBox('Blues band'), (color: null, title: 'Blues band'));
+    expect(readSequenceBox('None'), (color: null, title: 'None'));
+    expect(readSequenceBox('#abc Us'), (color: '#abc', title: 'Us'));
+    expect(readSequenceBox('rgb(1, 2, 3) A (b)'), (
+      color: 'rgb(1, 2, 3)',
+      title: 'A (b)',
+    ));
+  });
+
+  test('a link of who is not there yet says after how many it comes', () {
+    final diagram = parseSequence(
+      'sequenceDiagram\nparticipant A\nlink B: x @ y\nlink A: x @ y\n'
+      'participant B',
+    );
+    expect(diagram.unmet, ['1 link B: x @ y']);
+  });
 }

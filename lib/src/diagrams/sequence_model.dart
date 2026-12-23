@@ -244,6 +244,7 @@ final class SequenceDiagram {
     required this.items,
     this.boxes = const [],
     this.skipped = const [],
+    this.unmet = const [],
   });
 
   /// Every participant, in the order they first appear.
@@ -258,4 +259,9 @@ final class SequenceDiagram {
   /// The statements the parser stepped over, as they were written: a title,
   /// a link, the `create` and `destroy` it draws as if they always were.
   final List<String> skipped;
+
+  /// Those of [skipped] that name a participant not read yet, each after how
+  /// many were: with a `link` another Mermaid adds them there, before the
+  /// ones that follow.
+  final List<String> unmet;
 }

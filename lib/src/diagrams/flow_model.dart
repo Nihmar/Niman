@@ -304,6 +304,7 @@ final class Flowchart {
     required this.subgraphs,
     this.looks,
     this.skipped = const [],
+    this.unmet = const [],
   });
 
   /// The direction ranks run in.
@@ -326,4 +327,8 @@ final class Flowchart {
   /// The statements the parser stepped over, as they were written: a
   /// `click`, a `linkStyle`, a `direction` outside every subgraph.
   final List<String> skipped;
+
+  /// Those of [skipped] that name a node not read yet: a `click` another
+  /// Mermaid does nothing with, where after its node it is a link.
+  final List<String> unmet;
 }

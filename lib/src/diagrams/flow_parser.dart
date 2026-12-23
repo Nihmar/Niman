@@ -37,6 +37,9 @@ final class _FlowParser {
 
   /// The ids given to subgraphs so far, and the name each is written with.
   final Set<String> _subgraphIds = {};
+
+  /// How many subgraphs have a name that more than one has.
+  final Map<String, int> _sameName = {};
   final Map<String, String> _nameOf = {};
   int? _subgraphStartLine;
 
@@ -56,6 +59,7 @@ final class _FlowParser {
 
   /// The statements that draw nothing.
   final List<String> _skipped = [];
+  final List<String> _unmet = [];
 
   /// Runs the parse and returns the chart.
   Flowchart parse() {
@@ -141,6 +145,7 @@ final class _FlowParser {
       ]),
       looks: _looks,
       skipped: List.unmodifiable(_skipped),
+      unmet: List.unmodifiable(_unmet),
     );
   }
 
@@ -180,6 +185,10 @@ final class _FlowParser {
           _looks.assign(directive.rest, number);
         case _:
           _skipped.add(line);
+          if (directive.keyword == 'click' &&
+              !flowClickIds(line).every(_byId.containsKey)) {
+            _unmet.add(line);
+          }
       }
       return;
     }
@@ -195,7 +204,8 @@ final class _FlowParser {
     // be inside itself, and following parents would never end. No edge can
     // name what is added, so the name stays the first one's.
     var id = name;
-    for (var n = 2; !_subgraphIds.add(id); n++) {
+    while (!_subgraphIds.add(id)) {
+      final n = _sameName[name] = (_sameName[name] ?? 1) + 1;
       id = '$name#$n';
     }
     _subgraphStartLine ??= number;

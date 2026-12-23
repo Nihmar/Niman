@@ -55,11 +55,37 @@ final RegExp _numbering = RegExp(
   caseSensitive: false,
 );
 
-/// The colour a `box` may start with: a function, or a word.
+/// The colour a `box` may start with: a function, a `#` and its digits, or
+/// a word, which ends where its letters do.
 final RegExp _boxColor = RegExp(
-  r'^((?:rgb|hsl)a?\s*\([^)]*\)|[^\s]+)(?:\s+(.*))?$',
+  r'^((?:rgb|hsl)a?\s*\([^)]*\)|#[0-9a-f]+(?!\S)|\w+)(.*)$',
   caseSensitive: false,
 );
+
+/// The words that are a colour in CSS and none of their own: another
+/// Mermaid, asking its browser, takes them for the box's.
+final Set<String> _systemColors =
+    'accentcolor accentcolortext activeborder activecaption activetext '
+            'appworkspace background buttonborder buttonface buttonhighlight '
+            'buttonshadow buttontext canvas canvastext captiontext '
+            'currentcolor field fieldtext graytext highlight highlighttext '
+            'inactiveborder inactivecaption inactivecaptiontext infobackground '
+            'infotext inherit initial linktext mark marktext menu menutext '
+            'revert scrollbar selecteditem selecteditemtext threeddarkshadow '
+            'threedface threedhighlight threedlightshadow threedshadow unset '
+            'visitedtext window windowframe windowtext'
+        .split(' ')
+        .toSet();
+
+/// `link A: …` and the like, with the participant they are about.
+final RegExp _linked = RegExp(
+  '^(?:links?|properties|details)\\s+($_name)\\s*:',
+  caseSensitive: false,
+);
+
+/// The participant [line] gives a link or a property, or null when it is no
+/// such statement.
+String? sequenceLinkedId(String line) => _linked.firstMatch(line)?.group(1);
 
 final RegExp _colorCall = RegExp(r'^(?:rgb|hsl)a?\s*\(', caseSensitive: false);
 
@@ -68,8 +94,12 @@ final RegExp _colorCall = RegExp(r'^(?:rgb|hsl)a?\s*\(', caseSensitive: false);
 ({String? color, String title}) readSequenceBox(String text) {
   final match = _boxColor.firstMatch(text);
   final first = match?.group(1);
+  final word = first?.toLowerCase();
   if (first == null ||
-      !(first.contains(_colorCall) || parseCssColor(first) != null)) {
+      word == 'none' ||
+      !(first.contains(_colorCall) ||
+          _systemColors.contains(word) ||
+          parseCssColor(first) != null)) {
     return (color: null, title: text);
   }
   return (color: first, title: match!.group(2)?.trim() ?? '');
@@ -129,6 +159,7 @@ final class _SequenceParser {
   final List<_OpenBlock> _stack = [];
   final List<SequenceBox> _boxes = [];
   final List<String> _skipped = [];
+  final List<String> _unmet = [];
 
   /// Which of [_boxes] is open, or null.
   int? _box;
@@ -163,6 +194,7 @@ final class _SequenceParser {
       items: List.unmodifiable(_items),
       boxes: List.unmodifiable(_boxes),
       skipped: List.unmodifiable(_skipped),
+      unmet: List.unmodifiable(_unmet),
     );
   }
 
@@ -170,6 +202,9 @@ final class _SequenceParser {
     final word = _firstWord(line).toLowerCase();
     if (word == 'end') return _close(number);
     if (_ignored.contains(word) || word == 'create') _skipped.add(line);
+    if (sequenceLinkedId(line) case final id? when !_byId.containsKey(id)) {
+      _unmet.add('${_participants.length} $line');
+    }
     if (_ignored.contains(word)) return;
     final declaration = _participant.firstMatch(line);
     if (declaration != null) {
