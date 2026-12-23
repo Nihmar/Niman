@@ -6778,6 +6778,18 @@ final class BulgarianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Добави стъпка след тази';
   @override
   String get diagramBuilderAddBeside => 'Добави стъпка до тази';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Чертеж';
+
+  @override
+  String get diagramBuilderListTab => 'Списък';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Плъзнете, за да свържете';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Добави участник след този';
   @override
   String get diagramBuilderParticipants => 'Кой участва';
   @override

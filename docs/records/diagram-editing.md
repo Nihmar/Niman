@@ -1,9 +1,10 @@
 # The diagram builder, next (#1572)
 
-The plan, written before the code (2026-12-23). Nothing of it is built yet. The
-screens are in [docs/design/diagram-editing](../design/diagram-editing/README.md).
+The plan, written before the code (2026-12-23), and how each phase was built.
+Phase 1 is built; the others are not. The screens are in
+[docs/design/diagram-editing](../design/diagram-editing/README.md).
 
-## Where it stands
+## Where it stood
 
 The builder of #1415 makes and reopens a pie, a flowchart and a sequence
 diagram, from forms with a drawing beside them. Niman draws 22 kinds.
@@ -44,6 +45,38 @@ diagram, from forms with a drawing beside them. Niman draws 22 kinds.
 
 Colour comes with phase 2, which reads it back: until then the bar has no
 colour, since a diagram the builder wrote must always open in it.
+
+### As built
+
+- **A part, not an id.** What is selected is a `DraftPart`: a box by its id, a
+  row (an arrow, a message, a note, a slice) by its place, or a pie's title. A
+  row's place changes under it, so `followPart` finds it again in the next
+  draft, by identity.
+- **The history** keeps drafts with their selection
+  (`DiagramBuilderController`). Edits given the same `typing` key are one step
+  until `seal`, which a focus that moves calls. Text typed back to what it was
+  leaves no step.
+- **Targets.** `draftTargets` turns the engine's layout into the parts and
+  where they are drawn; taps, the outline, the field and the connecting all
+  ask it. A line is taken from 22 px away by a finger and 8 by a pointer,
+  whatever the zoom, and a box wins over a line.
+- **The drawing lags behind the draft** by the preview's pause. A tap is read
+  against the draft that was drawn and carried to the present one.
+- **The + never covers the box.** Where the preview ends before it, it stands on
+  the opposite side. Kept in sight on its own side it took the second tap of a
+  double one.
+- **The view** is held while the text is open, so that the field stays over it,
+  and otherwise either shows the whole drawing or follows the selection.
+- **On a phone** the bar is always there, off with nothing selected, so nothing
+  moves when a tap selects. With the keyboard up the switch and the bar make
+  room. A pie keeps its drawing over its form: its values are only there.
+- **The confirmations stay** before a step goes with its arrows, or a
+  participant with their messages, though both can now be undone.
+
+What it leaves out: an arrow from a step to itself is made in the form, since a
+**+** let go on its own step is a change of mind; and the view does not scroll
+under a **+** dragged to its edge, so on a zoomed drawing a step out of sight is
+joined from the form, or after the fit button.
 
 ## Phase 2: reopen almost everything (#1584)
 

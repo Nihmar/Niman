@@ -6814,6 +6814,19 @@ final class ItalianStrings extends Strings {
   String get diagramBuilderAddAfter => 'Aggiungi un passo dopo questo';
   @override
   String get diagramBuilderAddBeside => 'Aggiungi un passo accanto a questo';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Disegno';
+
+  @override
+  String get diagramBuilderListTab => 'Elenco';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Trascina per collegare';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Aggiungi un partecipante dopo questo';
   @override
   String get diagramBuilderParticipants => 'Chi partecipa';
   @override

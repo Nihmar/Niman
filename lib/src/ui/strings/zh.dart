@@ -6054,6 +6054,18 @@ final class ChineseStrings extends Strings {
   String get diagramBuilderAddAfter => '在此步骤之后添加步骤';
   @override
   String get diagramBuilderAddBeside => '在此步骤旁添加步骤';
+
+  @override
+  String get diagramBuilderDrawingTab => '图形';
+
+  @override
+  String get diagramBuilderListTab => '列表';
+
+  @override
+  String get diagramBuilderDragToConnect => '拖动以连接';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => '在此参与者之后添加参与者';
   @override
   String get diagramBuilderParticipants => '参与者';
   @override

@@ -10,7 +10,8 @@ import 'package:niman/src/ui/diagram_builder/row_menu.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
-String _placementLabel(NotePlacement placement) => switch (placement) {
+/// The name a person knows a note's [placement] by.
+String notePlacementLabel(NotePlacement placement) => switch (placement) {
   NotePlacement.leftOf => AppStrings.diagramBuilderNoteLeft,
   NotePlacement.rightOf => AppStrings.diagramBuilderNoteRight,
   NotePlacement.over => AppStrings.diagramBuilderNoteOver,
@@ -23,8 +24,11 @@ final class SequenceNoteRow extends StatelessWidget {
     required this.index,
     required this.note,
     required this.participants,
+    required this.onSelect,
     required this.onChanged,
+    required this.onText,
     required this.onDelete,
+    this.selected = false,
     this.autofocus = false,
     super.key,
   });
@@ -38,26 +42,23 @@ final class SequenceNoteRow extends StatelessWidget {
   /// The participants to choose from.
   final List<SequenceParticipantDraft> participants;
 
-  /// Called with the note after an edit.
+  /// Whether it is the selected one.
+  final bool selected;
+
+  /// Called when the row is chosen.
+  final VoidCallback onSelect;
+
+  /// Called with the note after a choice.
   final ValueChanged<NoteDraft> onChanged;
+
+  /// Called with the note after each edit of its text.
+  final ValueChanged<NoteDraft> onText;
 
   /// Called to delete it.
   final VoidCallback onDelete;
 
   /// Whether the text takes the focus when the row shows.
   final bool autofocus;
-
-  void _placement(NotePlacement placement) {
-    final first = note.participants.first;
-    onChanged(
-      note.copyWith(
-        placement: placement,
-        participants: placement == NotePlacement.over
-            ? note.participants
-            : [first],
-      ),
-    );
-  }
 
   void _across(String? second) {
     final first = note.participants.first;
@@ -76,6 +77,8 @@ final class SequenceNoteRow extends StatelessWidget {
     final over = note.placement == NotePlacement.over;
     final second = note.participants.length > 1 ? note.participants.last : null;
     return RowFrame(
+      selected: selected,
+      onTap: onSelect,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -95,9 +98,9 @@ final class SequenceNoteRow extends StatelessWidget {
                   ),
                   options: [
                     for (final placement in NotePlacement.values)
-                      (placement, _placementLabel(placement)),
+                      (placement, notePlacementLabel(placement)),
                   ],
-                  onChanged: _placement,
+                  onChanged: (placement) => onChanged(note.placed(placement)),
                 ),
               ),
               RowMenu(
@@ -151,7 +154,8 @@ final class SequenceNoteRow extends StatelessWidget {
               value: note.text,
               label: AppStrings.diagramBuilderText,
               autofocus: autofocus,
-              onChanged: (text) => onChanged(note.copyWith(text: text)),
+              onFocus: onSelect,
+              onChanged: (text) => onText(note.copyWith(text: text)),
             ),
           ),
         ],

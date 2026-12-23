@@ -2,9 +2,11 @@
 // opens the builder, on a phone or the desktop, and keeps what it answered.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/draft_targets.dart';
 import 'package:niman/src/diagrams/diagram_painter.dart';
 import 'package:niman/src/editor/diagram_kind.dart';
+import 'package:niman/src/ui/diagram_builder/builder_preview.dart';
 import 'package:niman/src/ui/diagram_builder/diagram_builder.dart';
 
 const Size phoneSize = Size(400, 800);
@@ -55,14 +57,41 @@ Future<void> settlePreview(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// Where, on screen, the preview draws the step or participant [id]: the
-/// drawing's own box, taken through the fit transform it is shown with.
-Offset previewPoint(WidgetTester tester, String id) {
-  final canvas = find.byKey(const Key('builder-preview-canvas'));
+/// Shows a phone's forms, under **List**.
+Future<void> showList(WidgetTester tester) async {
+  await tester.tap(find.text('List'));
+  await tester.pumpAndSettle();
+}
+
+/// Where, on screen, the preview draws the step or participant [id].
+Offset previewPoint(WidgetTester tester, String id) =>
+    previewPartPoint(tester, DraftBox(id));
+
+/// Where, on screen, the preview draws [part]: the middle of its box or of
+/// its line, taken through the view it is shown in.
+Offset previewPartPoint(WidgetTester tester, DraftPart part) {
+  final target = draftTargetOf(previewTargets(tester), part)!;
+  return tester
+      .renderObject<RenderBox>(_canvas)
+      .localToGlobal(
+        target.line.isEmpty ? target.rect.center : _middle(target.line),
+      );
+}
+
+/// Halfway along [line], whose points are evenly apart.
+Offset _middle(List<Offset> line) =>
+    (line[(line.length - 1) ~/ 2] + line[line.length ~/ 2]) / 2;
+
+/// The parts of what the preview draws.
+List<DraftTarget> previewTargets(WidgetTester tester) {
   final paint = tester.widget<CustomPaint>(
-    find.descendant(of: canvas, matching: find.byType(CustomPaint)).first,
+    find.descendant(of: _canvas, matching: find.byType(CustomPaint)).first,
   );
   final drawing = (paint.painter! as DiagramPainter).drawing;
-  final rect = draftTargetRect(draftTargets(drawing), id)!;
-  return tester.renderObject<RenderBox>(canvas).localToGlobal(rect.center);
+  final preview = tester.widget<DiagramBuilderPreview>(
+    find.byType(DiagramBuilderPreview),
+  );
+  return draftTargets(preview.controller.draft, drawing);
 }
+
+final Finder _canvas = find.byKey(const Key('builder-preview-canvas'));

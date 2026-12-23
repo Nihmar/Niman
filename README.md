@@ -78,7 +78,8 @@ Full guides live in [`docs/`](docs/):
   charts and mind maps — by an engine of Niman's own in Dart, on every
   platform, and exported as SVG. A list turns into a mind map in one step.
   A **diagram builder** makes a pie, a flowchart or a sequence diagram from
-  a form, and a drawn diagram can be saved as an SVG, PNG or JPG.
+  a form or on the drawing itself, and a drawn diagram can be saved as an
+  SVG, PNG or JPG.
 - **One Markdown surface, three modes.** The source editor, the live
   (WYSIWYG) editor and the read view are one widget of Niman's own: the
   note on disk is the same text whichever you write in, and switching
@@ -355,8 +356,8 @@ asked. See [building](docs/dev/building.md).
 - **Credentials:** `flutter_secure_storage` (the WebDAV password, and
   whatever secrets a feature needs).
 - **Testing:** `flutter_test` + `integration_test`.
-- **CI:** GitHub Actions — `check.yml` (the checks) runs on every pull request
-  and on `main`, `mac-suite.yml` runs the whole suite on a Mac, in three parts,
+- **CI:** GitHub Actions — `check.yml` (the checks) runs on every pull request,
+  `mac-suite.yml` runs the whole suite on a Mac, in three parts,
   on every pull request, `site.yml` builds the documentation site on every pull
   request, `pages.yml` publishes it from `main`; only `release.yml` is
   triggered by version tags.

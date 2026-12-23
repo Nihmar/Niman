@@ -102,8 +102,8 @@ dart format lib test tool
 - **Windows**: `scripts\niman.bat check`, and `pwsh scripts/newfail.ps1` prints
   only the failures that are not already in `scripts/known-failures.txt`.
 
-CI (`.github/workflows/check.yml`) runs on every pull request and on `main`: the
-formatting gate, analyze and the integration files, the WebDAV flow included;
+CI (`.github/workflows/check.yml`) runs on every pull request: the formatting
+gate, analyze and the integration files, the WebDAV flow included;
 the unit, widget and perf suites, in four parts; the Android module's Kotlin
 unit tests and API-level lint; the tests a Mac can answer differently, a beta
 build and the integration files on a Mac; and an iOS beta build with the

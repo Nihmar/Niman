@@ -1,6 +1,9 @@
+import 'package:niman/src/diagrams/builder/arrow_draft.dart';
+import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/preview_handles.dart';
+import 'package:niman/src/ui/strings.dart';
 
 /// The **+** handles of a flowchart's selected step (#1415).
 ///
@@ -19,12 +22,21 @@ PreviewHandles flowchartHandles(DiagramBuilderController controller) {
 
   void addAfter(String from) {
     final next = chart().addStepAfter(from);
-    controller.update(next, select: next.steps.last.id, reveal: true);
+    controller.update(next, select: DraftBox(next.steps.last.id), reveal: true);
   }
 
   return PreviewHandles(
     direction: chart().direction,
+    afterLabel: AppStrings.diagramBuilderAddAfter,
     onAfter: addAfter,
+    onConnect: (from, to) {
+      final next = chart().addArrow(ArrowDraft(from: from, to: to));
+      controller.update(
+        next,
+        select: DraftRow(next.arrows.length - 1),
+        reveal: true,
+      );
+    },
     onBeside: (id) {
       final from = leadsTo(id);
       if (from != null) addAfter(from);

@@ -1,18 +1,20 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
 import 'package:niman/src/ui/diagram_builder/add_button.dart';
 import 'package:niman/src/ui/diagram_builder/builder_action_bar.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
+import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
 import 'package:niman/src/ui/diagram_builder/builder_empty.dart';
-import 'package:niman/src/ui/diagram_builder/confirm_builder_dialog.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_arrow_row.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_arrow_sheet.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_step_row.dart';
 import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_keys.dart';
+import 'package:niman/src/ui/diagram_builder/row_revealer.dart';
 import 'package:niman/src/ui/strings.dart';
 
 enum _Tab { steps, arrows }
@@ -32,9 +34,9 @@ final class FlowchartForm extends StatefulWidget {
 
 final class _FlowchartFormState extends State<FlowchartForm> {
   _Tab _tab = _Tab.steps;
-  late RowKeys _arrowKeys = RowKeys(_chart.arrows.length);
-  final Map<String, GlobalKey> _stepKeys = {};
-  final ScrollController _scroll = ScrollController();
+  late final RowKeys _arrowKeys = RowKeys(_chart.arrows);
+  final RowRevealer _stepRows = RowRevealer();
+  final RowRevealer _arrowRows = RowRevealer();
   int _seenReveal = 0;
   String? _fresh;
 
@@ -52,42 +54,43 @@ final class _FlowchartFormState extends State<FlowchartForm> {
   @override
   void dispose() {
     _controller.removeListener(_onController);
-    _scroll.dispose();
+    _stepRows.dispose();
+    _arrowRows.dispose();
     super.dispose();
   }
 
   void _onController() {
+    final chart = _chart;
+    _arrowKeys.follow(chart.arrows);
+    _stepRows.keepOnly(chart.steps.map((step) => step.id));
+    _arrowRows.keepOnly(_arrowIds);
     if (_controller.revealTick == _seenReveal) return;
     _seenReveal = _controller.revealTick;
-    if (_tab != _Tab.steps) setState(() => _tab = _Tab.steps);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _reveal());
-  }
-
-  /// Brings the selected step's row into view; a row not built yet (the
-  /// list is lazy) is reached by a jump to where it should be.
-  void _reveal({bool retry = true}) {
-    final id = _controller.selected;
-    if (!mounted || id == null) return;
-    final context = _stepKeys[id]?.currentContext;
-    if (context != null) {
-      Scrollable.ensureVisible(context, alignment: 0.3);
-      return;
+    switch (_controller.part) {
+      case DraftBox(:final id):
+        _show(_Tab.steps);
+        final ids = [for (final step in chart.steps) step.id];
+        _stepRows.reveal(ids, ids.indexOf(id));
+      case DraftRow(:final index):
+        _show(_Tab.arrows);
+        _arrowRows.reveal(_arrowIds, index);
+      case _:
     }
-    if (!retry || !_scroll.hasClients) return;
-    final index = _chart.steps.indexWhere((s) => s.id == id);
-    if (index < 0) return;
-    _scroll.jumpTo((index * 84.0).clamp(0, _scroll.position.maxScrollExtent));
-    WidgetsBinding.instance.addPostFrameCallback((_) => _reveal(retry: false));
   }
 
-  void _set(FlowchartDraft chart, {String? select, bool reveal = false}) =>
-      _controller.update(chart, select: select, reveal: reveal);
+  List<Object> get _arrowIds => [
+    for (var i = 0; i < _arrowKeys.length; i++) _arrowKeys[i],
+  ];
+
+  void _show(_Tab tab) {
+    if (_tab != tab) setState(() => _tab = tab);
+  }
 
   void _addStep(StepShape shape) {
     final next = _chart.addStep(shape: shape);
-    _fresh = next.steps.last.id;
-    _tab = _Tab.steps;
-    _set(next, select: _fresh, reveal: true);
+    final id = next.steps.last.id;
+    _fresh = id;
+    _controller.update(next, select: DraftBox(id), reveal: true);
   }
 
   Future<void> _addArrow() async {
@@ -99,12 +102,16 @@ final class _FlowchartFormState extends State<FlowchartForm> {
       from: _controller.selected,
     );
     if (arrow == null || !mounted) return;
-    _arrowKeys.add();
-    setState(() => _tab = _Tab.arrows);
-    _set(_chart.addArrow(arrow));
+    final next = _chart.addArrow(arrow);
+    _controller.update(
+      next,
+      select: DraftRow(next.arrows.length - 1),
+      reveal: true,
+    );
   }
 
   Future<void> _editArrow(int index) async {
+    _controller.select(DraftRow(index));
     final chart = _chart;
     final arrow = await showArrowEditor(
       context,
@@ -112,37 +119,19 @@ final class _FlowchartFormState extends State<FlowchartForm> {
       initial: chart.arrows[index],
     );
     if (arrow == null || !mounted) return;
-    _set(_chart.updateArrow(index, arrow));
+    _controller.update(_chart.updateArrow(index, arrow));
   }
 
-  void _deleteArrow(int index) {
-    _arrowKeys.removeAt(index);
-    _set(_chart.removeArrow(index));
-  }
-
-  Future<void> _deleteStep(StepDraft step) async {
-    final touching = _chart.arrows
-        .where((a) => a.from == step.id || a.to == step.id)
-        .length;
-    if (touching > 0) {
-      final go = await confirmBuilderDialog(
-        context,
-        title: AppStrings.diagramBuilderDeleteStepTitle,
-        body: AppStrings.diagramBuilderDeleteStepBody(touching),
-        confirm: AppStrings.actionDelete,
-      );
-      if (!go || !mounted) return;
-    }
-    final next = _chart.removeStep(step.id);
-    _stepKeys.remove(step.id);
-    _arrowKeys = RowKeys(next.arrows.length);
-    if (_controller.selected == step.id) _controller.select(null);
-    _set(next);
-  }
+  void _delete(DraftPart part) =>
+      unawaited(deletePart(context, _controller, part));
 
   void _duplicate(StepDraft step) {
     final next = _chart.addStep(label: step.label, shape: step.shape);
-    _set(next, select: next.steps.last.id, reveal: true);
+    _controller.update(
+      next,
+      select: DraftBox(next.steps.last.id),
+      reveal: true,
+    );
   }
 
   @override
@@ -185,7 +174,7 @@ final class _FlowchartFormState extends State<FlowchartForm> {
                 ),
               ],
               selected: {_tab},
-              onSelectionChanged: (set) => setState(() => _tab = set.first),
+              onSelectionChanged: (set) => _show(set.first),
             ),
           ),
           Expanded(child: _tab == _Tab.steps ? _steps(chart) : _arrows(chart)),
@@ -242,7 +231,8 @@ final class _FlowchartFormState extends State<FlowchartForm> {
           ),
         ],
         selected: {chart.direction},
-        onSelectionChanged: (set) => _set(chart.withDirection(set.first)),
+        onSelectionChanged: (set) =>
+            _controller.update(chart.withDirection(set.first)),
       );
 
   Widget _steps(FlowchartDraft chart) {
@@ -253,24 +243,29 @@ final class _FlowchartFormState extends State<FlowchartForm> {
     _fresh = null;
     return ReorderableListView.builder(
       key: const Key('flowchart-steps'),
-      scrollController: _scroll,
+      scrollController: _stepRows.scroll,
       buildDefaultDragHandles: false,
       padding: const EdgeInsets.only(bottom: 8),
       itemCount: chart.steps.length,
-      onReorderItem: (from, to) => _set(_chart.moveStep(from, to)),
+      onReorderItem: (from, to) =>
+          _controller.update(_chart.moveStep(from, to)),
       itemBuilder: (context, index) {
         final step = chart.steps[index];
         return FlowchartStepRow(
-          key: _stepKeys.putIfAbsent(step.id, GlobalKey.new),
+          key: _stepRows.keyOf(step.id),
           index: index,
           step: step,
           selected: _controller.selected == step.id,
           autofocus: fresh == step.id,
-          onSelect: () => _controller.select(step.id),
-          onLabel: (label) => _set(_chart.updateStep(step.id, label: label)),
-          onShape: (shape) => _set(_chart.updateStep(step.id, shape: shape)),
+          onSelect: () => _controller.select(DraftBox(step.id)),
+          onLabel: (label) => _controller.update(
+            _chart.updateStep(step.id, label: label),
+            typing: DraftBox(step.id),
+          ),
+          onShape: (shape) =>
+              _controller.update(_chart.updateStep(step.id, shape: shape)),
           onAction: (action) => action == RowAction.delete
-              ? unawaited(_deleteStep(step))
+              ? _delete(DraftBox(step.id))
               : _duplicate(step),
         );
       },
@@ -283,20 +278,20 @@ final class _FlowchartFormState extends State<FlowchartForm> {
     }
     return ReorderableListView.builder(
       key: const Key('flowchart-arrows'),
+      scrollController: _arrowRows.scroll,
       buildDefaultDragHandles: false,
       padding: const EdgeInsets.only(bottom: 8),
       itemCount: chart.arrows.length,
-      onReorderItem: (from, to) {
-        _arrowKeys.move(from, to);
-        _set(_chart.moveArrow(from, to));
-      },
+      onReorderItem: (from, to) =>
+          _controller.update(_chart.moveArrow(from, to)),
       itemBuilder: (context, index) => FlowchartArrowRow(
-        key: ValueKey(_arrowKeys[index]),
+        key: _arrowRows.keyOf(_arrowKeys[index]),
         index: index,
         arrow: chart.arrows[index],
         chart: chart,
+        selected: _controller.part == DraftRow(index),
         onEdit: () => unawaited(_editArrow(index)),
-        onDelete: () => _deleteArrow(index),
+        onDelete: () => _delete(DraftRow(index)),
       ),
     );
   }

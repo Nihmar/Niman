@@ -181,6 +181,7 @@ void main() {
     tester,
   ) async {
     await openBuilder(tester, DiagramKind.sequence, size: phoneSize);
+    await showList(tester);
     expect(find.byType(Scaffold), findsWidgets);
     for (var i = 0; i < 6; i++) {
       await tester.tap(_key('sequence-add-message'));

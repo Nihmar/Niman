@@ -1,26 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 
-/// What the preview offers on the selected step of a flowchart (#1415): the
-/// two **+** handles.
+/// What the preview offers on the selected step or participant (#1415): the
+/// **+** handles, of which the one after it is also dragged to another one
+/// to join them (#1583).
 final class PreviewHandles {
-  /// Handles for a chart running [direction].
+  /// Handles for a drawing that runs [direction].
   const new({
     required this.direction,
+    required this.afterLabel,
     required this.onAfter,
-    required this.onBeside,
-    required this.canBeside,
+    required this.onConnect,
+    this.onBeside,
+    this.canBeside,
   });
 
-  /// Which way the chart runs, which says where the handles stand.
+  /// Which way the drawing runs, which says where the handles stand.
   final FlowchartDirection direction;
 
-  /// Adds a step joined after the step with the id.
+  /// What the handle after it is called.
+  final String afterLabel;
+
+  /// Adds one joined after the one with the id.
   final ValueChanged<String> onAfter;
 
-  /// Adds a step beside the step with the id.
-  final ValueChanged<String> onBeside;
+  /// Joins the first to the second.
+  final void Function(String from, String to) onConnect;
 
-  /// Whether the step with the id has a place to add beside it.
-  final bool Function(String id) canBeside;
+  /// Adds one beside the one with the id, or null where the kind has no
+  /// such thing.
+  final ValueChanged<String>? onBeside;
+
+  /// Whether the one with the id has a place to add beside it.
+  final bool Function(String id)? canBeside;
 }

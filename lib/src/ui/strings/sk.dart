@@ -6795,6 +6795,18 @@ final class SlovakStrings extends Strings {
   String get diagramBuilderAddAfter => 'Pridať krok za tento';
   @override
   String get diagramBuilderAddBeside => 'Pridať krok vedľa tohto';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Kresba';
+
+  @override
+  String get diagramBuilderListTab => 'Zoznam';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Potiahnutím prepojíte';
+
+  @override
+  String get diagramBuilderAddParticipantAfter => 'Pridať účastníka za tohto';
   @override
   String get diagramBuilderParticipants => 'Kto sa zúčastňuje';
   @override

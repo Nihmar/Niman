@@ -6847,6 +6847,19 @@ final class CatalanStrings extends Strings {
   String get diagramBuilderAddAfter => 'Afegeix un pas després d’aquest';
   @override
   String get diagramBuilderAddBeside => 'Afegeix un pas al costat d’aquest';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Dibuix';
+
+  @override
+  String get diagramBuilderListTab => 'Llista';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Arrossega per connectar';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Afegeix un participant després d’aquest';
   @override
   String get diagramBuilderParticipants => 'Qui hi participa';
   @override

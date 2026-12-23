@@ -19,6 +19,8 @@ final class DraftTextField extends StatefulWidget {
     this.hint,
     this.inputFormatters,
     this.fieldKey,
+    this.onSubmitted,
+    this.onTapOutside,
     super.key,
   });
 
@@ -51,6 +53,12 @@ final class DraftTextField extends StatefulWidget {
 
   /// The key of the text field itself, for a test.
   final Key? fieldKey;
+
+  /// Called on Enter; without it Enter goes to the next field.
+  final VoidCallback? onSubmitted;
+
+  /// Called on a tap anywhere else.
+  final VoidCallback? onTapOutside;
 
   @override
   State<DraftTextField> createState() => _DraftTextFieldState();
@@ -103,7 +111,15 @@ final class _DraftTextFieldState extends State<DraftTextField> {
     focusNode: _focus,
     keyboardType: widget.keyboardType,
     inputFormatters: widget.inputFormatters,
-    textInputAction: TextInputAction.next,
+    textInputAction: widget.onSubmitted == null
+        ? TextInputAction.next
+        : TextInputAction.done,
+    onSubmitted: widget.onSubmitted == null
+        ? null
+        : (_) => widget.onSubmitted!(),
+    onTapOutside: widget.onTapOutside == null
+        ? null
+        : (_) => widget.onTapOutside!(),
     onChanged: widget.onChanged,
     decoration: InputDecoration(
       labelText: widget.label,

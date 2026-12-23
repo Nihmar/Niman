@@ -6668,6 +6668,19 @@ final class EnglishStrings extends Strings {
   String get diagramBuilderAddAfter => 'Add a step after this one';
   @override
   String get diagramBuilderAddBeside => 'Add a step beside this one';
+
+  @override
+  String get diagramBuilderDrawingTab => 'Drawing';
+
+  @override
+  String get diagramBuilderListTab => 'List';
+
+  @override
+  String get diagramBuilderDragToConnect => 'Drag to connect';
+
+  @override
+  String get diagramBuilderAddParticipantAfter =>
+      'Add a participant after this one';
   @override
   String get diagramBuilderParticipants => 'Who takes part';
   @override
