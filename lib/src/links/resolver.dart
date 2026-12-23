@@ -374,7 +374,15 @@ final class LinkResolver implements LinkSource, QueryResolver {
       return ResolvedNote(note: qualified.single, heading: heading);
     }
     if (qualified.length > 1) {
-      return AmbiguousNote(candidates: qualified);
+      // A file named by its whole path from the root is that one, as it is
+      // drawn (`resolveEmbedPath`): others only end the same way (#1579).
+      final whole = <Note>[
+        for (final n in qualified)
+          if (n.path.toLowerCase() == t) n,
+      ];
+      return whole.length == 1
+          ? ResolvedNote(note: whole.single, heading: heading)
+          : AmbiguousNote(candidates: qualified);
     }
     // A path-qualified target that matches no note is a dead link; a bare
     // stem target still gets the picker over all of its candidates.
