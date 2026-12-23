@@ -2,12 +2,17 @@
 // arrows are on has to stay in view — Enter runs the row, so a row nobody
 // can see is a choice nobody made. The quick pick and the command palette
 // share the scroll.
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/palette/command_palette.dart';
+import 'package:niman/src/ui/palette/heading_palette.dart';
 import 'package:niman/src/ui/palette/palette_command.dart';
+import 'package:niman/src/ui/palette/palette_row.dart';
 import 'package:niman/src/ui/palette/quick_pick.dart';
 
 void main() {
@@ -44,6 +49,22 @@ void main() {
     final rect = tester.getRect(row);
     return rect.top >= list.top - 0.5 && rect.bottom <= list.bottom + 0.5;
   }
+
+  /// The keys of the selected rows on screen: one, or the arrows lost it.
+  List<Key?> selected(WidgetTester tester) => [
+    for (final row in tester.widgetList<PaletteRow>(find.byType(PaletteRow)))
+      if (row.selected) row.key,
+  ];
+
+  double offset(WidgetTester tester) => tester
+      .state<ScrollableState>(
+        find.descendant(
+          of: find.byType(ListView),
+          matching: find.byType(Scrollable),
+        ),
+      )
+      .position
+      .pixels;
 
   Future<void> down(WidgetTester tester, int times) async {
     for (var i = 0; i < times; i++) {
@@ -154,6 +175,74 @@ void main() {
       final last = built.where((i) => i < built.last).last;
       expect(last, greaterThan(20));
       expect(inView(tester, find.byKey(Key('palette-item-$last'))), isTrue);
+    });
+
+    // The list ran under a pointer left lying on it, and the row that came
+    // under it took the selection from the arrows.
+    testWidgets('a pointer at rest never takes the row from the arrows', (
+      tester,
+    ) async {
+      await openPalette(tester);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(mouse.removePointer);
+      await mouse.addPointer(
+        location: tester.getCenter(find.byKey(const Key('palette-item-3'))),
+      );
+      await tester.pumpAndSettle();
+      expect(selected(tester), [const Key('palette-item-0')]);
+      for (var i = 1; i <= 25; i++) {
+        await down(tester, 1);
+        expect(selected(tester), [Key('palette-item-$i')]);
+      }
+      for (var i = 24; i >= 0; i--) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+        await tester.pumpAndSettle();
+        expect(selected(tester), [Key('palette-item-$i')]);
+      }
+
+      // Moved, it is the hand's again.
+      final row = tester.getCenter(find.byKey(const Key('palette-item-2')));
+      await mouse.moveTo(row);
+      await tester.pumpAndSettle();
+      expect(selected(tester), [const Key('palette-item-2')]);
+    });
+
+    testWidgets('a row in view is walked to without moving the list', (
+      tester,
+    ) async {
+      await openPalette(tester);
+      await down(tester, 4);
+      expect(inView(tester, find.byKey(const Key('palette-item-4'))), isTrue);
+      expect(offset(tester), 0);
+    });
+  });
+
+  group('heading palette', () {
+    testWidgets('a pointer at rest never takes the row from the arrows', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: HeadingPalette(
+            caretLine: 0,
+            headings: [
+              for (var i = 0; i < 40; i++)
+                OutlineEntry(level: 1, text: 'Heading $i', line: i),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(mouse.removePointer);
+      await mouse.addPointer(
+        location: tester.getCenter(find.byKey(const Key('heading-palette-3'))),
+      );
+      await tester.pumpAndSettle();
+      for (var i = 1; i <= 25; i++) {
+        await down(tester, 1);
+        expect(selected(tester), [Key('heading-palette-$i')]);
+      }
     });
   });
 }

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone, attachments as a grid</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14161a}
+.app{background:#1b1d21;color:#f2ede5;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;position:relative;overflow:hidden}
+.p{width:390px;height:844px;display:flex;flex-direction:column;font-size:15px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.m{color:#a6a29a}
+.s{font-size:13px}
+.a{color:#8fb0f0}
+.b{font-weight:600}
+.grow{flex:1}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{font-variant-numeric:tabular-nums}
+.f{display:flex;align-items:center;gap:10px}
+.chips{display:flex;gap:8px;padding:0 16px 12px;flex:none;align-items:center}
+.p .chips{overflow:hidden}
+.chip{height:30px;padding:0 12px;border-radius:8px;border:1px solid #4a4f59;display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;flex:none}
+.chip.on{background:#33415f;border-color:#587cd3;color:#cfdcf8;font-weight:600}
+.th{display:block;border-radius:6px;overflow:hidden;width:44px;height:36px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:4px 16px 16px;overflow:hidden}
+.p .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border-radius:10px;background:#2c3037;overflow:hidden;position:relative;border:2px solid transparent}
+.tile.on{border-color:#587cd3;background:#2f3a54}
+.tile .th{width:100%;height:116px;border-radius:0}
+.p .tile .th{height:112px}
+.tile .c{padding:8px 10px 9px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="app p">
+<div class="f" style="height:64px;padding:0 14px;flex:none"><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="grow"><span class="b" style="font-size:18px">Attachments</span><br><span class="m s">412 files, 1.8 GB</span></span><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.600-4.600"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14M4 12h10M4 17h6"/></svg></div><div class="chips"><span class="chip on">All</span><span class="chip">Unused 37</span><span class="chip">Duplicates 6</span><span class="chip">Images</span><span class="chip">Audio</span></div><div class="grid"><div class="tile"><svg class="th" viewBox="0 0 88 72" preserveAspectRatio="xMidYMid slice"><path fill="#8fb9d8" d="M0 0h88v72H0z"/><circle cx="66" cy="18" r="8" fill="#f0d9a8"/><path fill="#3f6b86" d="M0 72V48l24-20 20 20 14-12 30 24v12z"/></svg><div class="c"><div class="el">ferry-harbour.jpg</div><div class="f s" style="justify-content:space-between"><span class="num m">4.1 MB</span><span class="a">3 notes</span></div></div></div><div class="tile"><svg class="th" viewBox="0 0 88 72" preserveAspectRatio="xMidYMid slice"><path fill="#e9a56a" d="M0 0h88v72H0z"/><circle cx="66" cy="18" r="8" fill="#f7dfa4"/><path fill="#6f3f3a" d="M0 72V48l24-20 20 20 14-12 30 24v12z"/></svg><div class="c"><div class="el">sunset-pier.png</div><div class="f s" style="justify-content:space-between"><span class="num m">3.8 MB</span><span class="a">1 note</span></div></div></div><div class="tile"><svg class="th" viewBox="0 0 88 72" preserveAspectRatio="xMidYMid slice"><path fill="#a9c7a0" d="M0 0h88v72H0z"/><circle cx="66" cy="18" r="8" fill="#e8edc8"/><path fill="#3d5e48" d="M0 72V48l24-20 20 20 14-12 30 24v12z"/></svg><div class="c"><div class="el">path-in-the-wood.jpg</div><div class="f s" style="justify-content:space-between"><span class="num m">3.3 MB</span><span class="a">1 note</span></div></div></div><div class="tile"><svg class="th" viewBox="0 0 88 72" preserveAspectRatio="xMidYMid slice"><path fill="#39456b" d="M0 0h88v72H0z"/><circle cx="66" cy="18" r="8" fill="#e6e2c8"/><path fill="#1e2436" d="M0 72V48l24-20 20 20 14-12 30 24v12z"/></svg><div class="c"><div class="el">lighthouse.jpg</div><div class="f s" style="justify-content:space-between"><span class="num m">980 KB</span><span class="a">2 notes</span></div></div></div><div class="tile"><svg class="th" viewBox="0 0 88 72" preserveAspectRatio="xMidYMid slice"><path fill="#cfd6de" d="M0 0h88v72H0z"/><circle cx="66" cy="18" r="8" fill="#ffffff"/><path fill="#6d7a8c" d="M0 72V48l24-20 20 20 14-12 30 24v12z"/></svg><div class="c"><div class="el">IMG_2041.jpg</div><div class="f s" style="justify-content:space-between"><span class="num m">2.4 MB</span><span class="m">Not used</span></div></div></div><div class="tile"><svg class="th" viewBox="0 0 88 72" preserveAspectRatio="xMidYMid slice"><path fill="#ebe5db" d="M0 0h88v72H0z"/><g fill="none" stroke="#4762be" stroke-width="2.500"><path d="M12 14h22v14H12zM54 14h22v14H54zM33 44h22v14H33zM34 21h20M23 28v23h10M65 28v23H55"/></g></svg><div class="c"><div class="el">layers.png</div><div class="f s" style="justify-content:space-between"><span class="num m">1.1 MB</span><span class="a">1 note</span></div></div></div><div class="tile"><svg class="th" viewBox="0 0 88 72" preserveAspectRatio="xMidYMid slice"><path fill="#33415f" d="M0 0h88v72H0z"/><path stroke="#8fb0f0" stroke-width="4" stroke-linecap="round" d="M20 30v12M32 22v28M44 14v44M56 26v20M68 32v8"/></svg><div class="c"><div class="el">meeting-march.wav</div><div class="f s" style="justify-content:space-between"><span class="num m">18.2 MB</span><span class="a">1 note</span></div></div></div><div class="tile"><svg class="th" viewBox="0 0 88 72" preserveAspectRatio="xMidYMid slice"><path fill="#3a3f48" d="M0 0h88v72H0z"/><path fill="#ebe5db" d="M27 9h25l10 10v44H27z"/><text x="44.500" y="46" font-size="11" font-weight="700" text-anchor="middle" fill="#4762be" font-family="Inter,sans-serif">PDF</text></svg><div class="c"><div class="el">Lease 2026.pdf</div><div class="f s" style="justify-content:space-between"><span class="num m">9.6 MB</span><span class="a">2 notes</span></div></div></div></div>
+</div>
+</body>
+</html>

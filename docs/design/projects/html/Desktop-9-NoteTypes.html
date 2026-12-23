@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changing a note type</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1B1D21}
+a{color:#8FB0F0}
+.app{width:1440px;height:900px;box-sizing:border-box;overflow:hidden;background:#1B1D21;color:#F2EDE5;font:14px/1.45 Inter, 'Segoe UI', system-ui, sans-serif}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.s1{background: none; color: #B0ACA4; width: 36px; height: 36px; border: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0}
+.s2{flex: 0 0 auto; display: block}
+.s3{flex: 1}
+.s4{background: none; color: #F2EDE5; border: 1px solid #4A4F59; height: 32px; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 500 13px Inter, 'Segoe UI', system-ui, sans-serif; white-space: nowrap}
+.s5{height: 40px; border-radius: 8px; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 14px; background: none; color: #B0ACA4}
+.s6{text-align: left; font-weight: 500; padding: 0 12px; height: 48px; border-bottom: 1px solid #363B44}
+.s7{display: flex; align-items: center; gap: 8px}
+.s8{color: #B0ACA4}
+.s9{padding: 0 12px; border-bottom: 1px solid #363B44; font: 400 12px 'JetBrains Mono', Consolas, monospace; color: #B0ACA4}
+.s10{padding: 0 12px; border-bottom: 1px solid #363B44}
+.s11{padding: 0 12px; border-bottom: 1px solid #363B44; color: #B0ACA4}
+</style>
+</head>
+<body>
+<div class="app">
+<div style="display: flex; width: 100%; height: 100%"><nav aria-label="Places" style="width: 48px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 44px 0 10px; box-sizing: border-box"><button class="s1" aria-label="Home"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"></path></svg></button>
+<button class="s1" aria-label="Notes"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"></path></svg></button>
+<button class="s1" aria-label="Projects"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z"></path></svg></button>
+<button class="s1" aria-label="Todo"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"></path></svg></button>
+<button class="s1" aria-label="Journal"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"></path></svg></button>
+<button class="s1" aria-label="Books"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v13"></path></svg></button>
+<button class="s1" aria-label="Search"><svg class="s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5a6 6 0 1 0 0 12a6 6 0 0 0 0-12zM20 20l-4.6-4.6"></path></svg></button>
+</nav>
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 4px 4px"><div style="height: 38px; flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 6px"><div style="border: 1px solid #587CD3; background: #23262B; color: #F2EDE5; height: 30px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 7px; font-size: 13px; white-space: nowrap">Project types<svg class="s2" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></div><span style="color: #B0ACA4; padding: 0 6px"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></div><div style="flex: 1; min-height: 0; background: #23262B; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column"><div style="height: 56px; flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid #363B44"><h1 style="margin: 0; font-size: 17px; font-weight: 600">Project type: Novel</h1>
+<span class="s3"></span><button class="s4"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Duplicate as a type of your own</button>
+</div><div style="flex: 1; min-height: 0; display: flex"><div style="width: 216px; flex: 0 0 auto; padding: 16px 12px; box-sizing: border-box; border-right: 1px solid #363B44"><div style="font-size: 12px; color: #B0ACA4; padding: 0 12px 8px">Notes of the project</div><div class="s5"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM9 12h6M9 16h6"></path></svg><span class="s3">Scene</span></div><div style="height: 40px; border-radius: 8px; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 14px; background: #363B44; color: #F2EDE5"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM4 20c1-4 4-6 8-6s7 2 8 6"></path></svg><span class="s3">Character</span></div><div class="s5"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11zM12 8a2 2 0 1 0 0 4a2 2 0 0 0 0-4z"></path></svg><span class="s3">Place</span></div><div class="s5"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 5h12l-2.5 4L17 13H5"></path></svg><span class="s3">Event</span></div><div class="s5"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z"></path></svg><span class="s3">Overview</span></div><div class="s5"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v12h-4z"></path></svg><span class="s3">Manuscript</span></div><div style="height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; color: #8FB0F0; font-size: 14px"><svg class="s2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New note type</div></div>
+<div style="flex: 1; min-width: 0; padding: 24px 28px; box-sizing: border-box"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Character</h2>
+<p style="margin: 4px 0 16px; font-size: 13px; color: #B0ACA4">Drag to change the order on the sheet. The notes already written are not rewritten.</p><table class="t" style="width: 100%; font-size: 13px; table-layout: fixed"><thead><tr><th scope="col" style="width: 23%; text-align: left; padding: 0 12px; height: 36px; font-size: 12px; font-weight: 500; color: #B0ACA4; border-bottom: 1px solid #4A4F59">Label</th><th scope="col" style="width: 17%; text-align: left; padding: 0 12px; height: 36px; font-size: 12px; font-weight: 500; color: #B0ACA4; border-bottom: 1px solid #4A4F59">In the file</th><th scope="col" style="width: 38%; text-align: left; padding: 0 12px; height: 36px; font-size: 12px; font-weight: 500; color: #B0ACA4; border-bottom: 1px solid #4A4F59">Kind</th><th scope="col" style="width: 22%; text-align: left; padding: 0 12px; height: 36px; font-size: 12px; font-weight: 500; color: #B0ACA4; border-bottom: 1px solid #4A4F59">Shown in</th></tr>
+</thead><tbody><tr><th class="s6" scope="row"><span class="s7"><span class="s8"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01"></path></svg></span>Portrait</span></th><td class="s9">portrait</td><td class="s10">Picture</td><td class="s11">Sheet</td></tr>
+<tr><th class="s6" scope="row"><span class="s7"><span class="s8"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01"></path></svg></span>Role</span></th><td class="s9">role</td><td class="s10">Choice: protagonist, ally, antagonist</td><td class="s11">Sheet, list</td></tr>
+<tr><th class="s6" scope="row"><span class="s7"><span class="s8"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01"></path></svg></span>Age</span></th><td class="s9">age</td><td class="s10">Number</td><td class="s11">Sheet</td></tr>
+<tr><th class="s6" scope="row"><span class="s7"><span class="s8"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01"></path></svg></span>Born</span></th><td class="s9">born</td><td class="s10">Story date</td><td class="s11">Sheet, timeline</td></tr>
+<tr><th class="s6" scope="row"><span class="s7"><span class="s8"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01"></path></svg></span>Lives at</span></th><td class="s9">home</td><td class="s10">Link to a place</td><td class="s11">Sheet, list</td></tr>
+<tr><th class="s6" scope="row"><span class="s7"><span class="s8"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01"></path></svg></span>Wants</span></th><td class="s9">wants</td><td class="s10">Text</td><td class="s11">Sheet</td></tr>
+<tr><th class="s6" scope="row"><span class="s7"><span class="s8"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01"></path></svg></span>Fears</span></th><td class="s9">fears</td><td class="s10">Text</td><td class="s11">Sheet</td></tr>
+<tr><th class="s6" scope="row"><span class="s7"><span class="s8"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v.01M15 6v.01M9 12v.01M15 12v.01M9 18v.01M15 18v.01"></path></svg></span>Ties</span></th><td class="s9">ties</td><td class="s10">Links to characters</td><td class="s11">Sheet</td></tr>
+</tbody></table>
+<div style="margin-top: 14px; display: flex"><button class="s4"><svg class="s2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a field</button>
+</div></div>
+<aside style="width: 340px; flex: 0 0 auto; padding: 24px; box-sizing: border-box; border-left: 1px solid #363B44; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 14px; font-weight: 600">It is a template like the others</h2>
+<div style="font: 400 11px/1.5 'JetBrains Mono', Consolas, monospace; color: #B0ACA4">Templates/Projects/Novel/<br>Character.md</div><div style="background: #1B1D21; border-radius: 10px; padding: 14px; font: 400 12px/1.6 'JetBrains Mono', Consolas, monospace; color: #B0ACA4; white-space: pre">---
+<span style="color: #F2EDE5">niman:</span>
+  folder: "{{project}}/Characters"
+  fields:
+    role:
+      label: Role
+      choice: [protagonist,
+        ally, antagonist]
+    born:
+      label: Born
+      type: story-date
+    home:
+      label: Lives at
+      link: place
+type: character
+role:
+born:
+home:
+---
+## How they speak
+
+## What changes</div></aside>
+</div></div></main>
+</div>
+</div>
+</body>
+</html>

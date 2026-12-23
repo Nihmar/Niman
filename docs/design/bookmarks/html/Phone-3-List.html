@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone, the bookmarks in the contents sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14161a}
+.app{background:#1b1d21;color:#f2ede5;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;position:relative;overflow:hidden}
+.p{width:390px;height:844px;display:flex;flex-direction:column;font-size:15px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.m{color:#a6a29a}
+.s{font-size:13px}
+.b{font-weight:600}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dim{position:absolute;inset:0;background:#0f1012a6}
+.field{height:34px;border-radius:8px;background:#2c3037;color:#a6a29a;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px}
+.lit{font:18px/1.75 Literata,Georgia,serif;color:#e8e3da}
+.lit p{margin:0 0 18px;position:relative}
+.lit h1{font-size:28px;margin:0 0 20px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid #4a4f59;border-radius:8px;overflow:hidden;text-align:center;font-size:13px;line-height:32px}
+.seg .on{background:#33415f;color:#cfdcf8;font-weight:600}
+.bm{padding:11px 10px;border-radius:8px}
+.bm.on{background:#2f3a54}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#2c3037;border-radius:18px 18px 0 0;padding:10px 16px 20px}
+.grab{width:36px;height:4px;border-radius:2px;background:#6b7079;margin:0 auto 14px}
+</style>
+</head>
+<body>
+<div class="app p">
+<div class="lit" style="flex:1;padding:44px 24px 0 52px;overflow:hidden;font-size:17px"><h1>The second island</h1><p>The ferry came in two hours late, and nobody on the pier was surprised.</p><p>Marta counted the crates one by one. One was missing, the smallest, the one with her grandfather's charts.</p><p>“It must still be on board,” said the sailor, without looking at her.</p><p>She did not answer. She was watching the wake, almost closed already.</p></div><div class="dim"></div><div class="sheet" style="height:560px"><div class="grab"></div><div class="seg"><span>Contents</span><span class="on">Bookmarks</span></div><div class="field" style="margin:12px 0;height:42px"><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.600-4.600"/></svg>Filter</div><div class="bm "><div class="b el">The harbour</div><div class="s">“The house at the end of the road had been…”</div><div class="m s">Chapter 1, 8%</div></div><div class="bm on"><div class="b el">Grandfather's charts</div><div class="s">“Marta counted the crates one by one. One…”</div><div class="m s">The second island, 42%</div></div><div class="bm "><div class="b el">The dark lighthouse</div><div class="s">“That night the light did not turn, and the…”</div><div class="m s">Chapter 9, 67%</div></div><div class="bm "><div class="b el">Chapter 12</div><div class="s">“They left before dawn, with the tide, and…”</div><div class="m s">Chapter 12, 88%</div></div></div>
+</div>
+</body>
+</html>
