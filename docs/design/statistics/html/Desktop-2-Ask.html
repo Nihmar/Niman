@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics, the question on the first opening</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14161a}
+.app{background:#1b1d21;color:#f2ede5;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;position:relative;overflow:hidden}
+.d{width:1240px;height:780px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.m{color:#a6a29a}
+.s{font-size:13px}
+.b{font-weight:600}
+.grow{flex:1}
+.f{display:flex;align-items:center;gap:10px}
+.rail{position:absolute;inset:0 auto 0 0;width:48px;padding:44px 0 12px;display:flex;flex-direction:column;align-items:center;gap:20px;color:#a6a29a}
+.side{position:absolute;left:48px;top:38px;bottom:8px;width:210px;background:#2c3037;border-radius:10px;padding:12px;color:#a6a29a;font-size:13px;line-height:28px}
+.page{position:absolute;left:266px;right:8px;top:38px;bottom:8px;background:#23262b;border-radius:10px;overflow:hidden}
+.dim{position:absolute;inset:0;background:#0f1012a6}
+.win{position:absolute;left:130px;right:130px;top:50px;bottom:44px;background:#23262b;border:1px solid #4a4f59;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px #0009}
+.btn{height:34px;padding:0 14px;border-radius:8px;border:1px solid #4a4f59;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;white-space:nowrap}
+.btn.go{background:#587cd3;border-color:#587cd3;color:#fff}
+.sw{width:42px;height:24px;border-radius:12px;background:#4a4f59;position:relative;flex:none}
+.sw:after{content:"";position:absolute;width:18px;height:18px;border-radius:9px;background:#f2ede5;left:3px;top:3px}
+.sw.on{background:#587cd3}
+.sw.on:after{left:21px}
+</style>
+</head>
+<body>
+<div class="app d">
+<nav class="rail" aria-label="Sections"><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 4 4.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.600-4.600"/></svg><span class="grow"></span><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></nav><div class="side">Journal<br>Projects<br>Recipes<br>Travel<br>Books<br><span style="color:#f2ede5">The harbour</span><br>Shopping</div><div class="page" style="padding:22px 26px"><span class="b" style="font-size:22px">Statistics</span></div><div class="dim"></div><section class="win" style="left:380px;right:380px;top:150px;bottom:auto;padding:24px;display:block"><div class="b" style="font-size:19px;margin-bottom:8px">Record your activity in this library?</div><p class="m" style="margin:0 0 16px">Niman already counts tasks, journal days and finished books from your files. These it can only count from now on:</p><div class="f" style="padding:12px 0;border-top:1px solid #4a4f59"><span class="grow">Reading time<br><span class="m s">Minutes a day, in books, PDFs and comics</span></span><span class="sw on"></span></div><div class="f" style="padding:12px 0;border-top:1px solid #4a4f59"><span class="grow">Study<br><span class="m s">Minutes and cards a day</span></span><span class="sw on"></span></div><div class="f" style="padding:12px 0;border-top:1px solid #4a4f59"><span class="grow">Words written<br><span class="m s">A day’s total, over all notes</span></span><span class="sw on"></span></div><p class="m s" style="margin:12px 0 20px">Only daily totals are kept, in the library’s own folder. No titles, no text. They sync with the library.</p><div class="f" style="justify-content:flex-end"><span class="btn">Not now</span><span class="btn go">Record</span></div></section>
+</div>
+</body>
+</html>

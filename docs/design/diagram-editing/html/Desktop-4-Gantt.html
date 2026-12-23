@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Gantt chart: a task and what it follows</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14161a}
+.app{background:#1b1d21;color:#f2ede5;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;position:relative;overflow:hidden}
+.d{width:1240px;height:780px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.m{color:#a6a29a}
+.s{font-size:13px}
+.b{font-weight:600}
+.grow{flex:1}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail{position:absolute;inset:0 auto 0 0;width:48px;padding:44px 0 12px;display:flex;flex-direction:column;align-items:center;gap:20px;color:#a6a29a}
+.side{position:absolute;left:48px;top:38px;bottom:8px;width:210px;background:#2c3037;border-radius:10px;padding:12px;color:#a6a29a;font-size:13px;line-height:28px}
+.page{position:absolute;left:266px;right:8px;top:38px;bottom:8px;background:#23262b;border-radius:10px;overflow:hidden}
+.dim{position:absolute;inset:0;background:#0f1012a6}
+.win{position:absolute;left:130px;right:130px;top:50px;bottom:44px;background:#23262b;border:1px solid #4a4f59;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px #0009}
+.bar{height:52px;padding:0 16px;display:flex;align-items:center;gap:12px;flex:none}
+.btn{height:34px;padding:0 14px;border-radius:8px;border:1px solid #4a4f59;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;white-space:nowrap}
+.btn.go{background:#587cd3;border-color:#587cd3;color:#fff}
+.lit{font:18px/1.75 Literata,Georgia,serif;color:#e8e3da}
+.lit p{margin:0 0 18px;position:relative}
+.lit h1{font-size:28px;margin:0 0 20px;font-weight:600}
+.card{background:#2c3037;border-radius:12px;padding:16px}
+.inp{border:1px solid #4a4f59;border-radius:8px;min-height:38px;padding:0 10px;display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:8px}
+.inp.on{border-color:#587cd3;background:#2f3a54}
+</style>
+</head>
+<body>
+<div class="app d">
+<nav class="rail" aria-label="Sections"><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 4 4.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.600-4.600"/></svg><span class="grow"></span><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></nav><div class="side">Journal<br>Projects<br>Recipes<br>Travel<br>Books<br><span style="color:#f2ede5">The harbour</span><br>Shopping</div><div class="page"><div class="lit" style="padding:50px 90px"><h1>The harbour</h1><p>The ferry came in two hours late.</p></div></div><div class="dim"></div><section class="win" style="left:90px;right:90px" aria-label="Edit Gantt chart"><div class="bar" style="border-bottom:1px solid #363b44"><span class="b" style="font-size:17px">Edit Gantt chart</span><span class="grow"></span><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg><svg class="i " style="opacity:.4" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></svg><span class="btn">Cancel</span><span class="btn go">Save</span></div><div style="flex:1;display:flex"><div style="width:310px;border-right:1px solid #363b44;padding:14px 16px;overflow:hidden"><div class="m s b" style="margin:6px 0 8px">Tasks</div><div class="inp b"><svg class="i m" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/></svg><span class="el grow">Planning</span></div><div class="inp on"><svg class="i m" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/></svg><span class="el grow">Choose the boat</span></div><div class="card" style="padding:12px;margin:0 0 8px"><div class="s m">Starts</div><div class="inp "><svg class="i m" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span class="el grow">1 May 2026</span></div><div class="s m">Lasts</div><div class="inp "><svg class="i m" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span class="el grow">8 days</span></div><div class="s m">After</div><div class="inp "><svg class="i m" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="el grow">Nothing</span></div></div><div class="inp "><svg class="i m" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/></svg><span class="el grow">Book the rooms, after Choose the boat</span></div><div class="inp b"><svg class="i m" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/></svg><span class="el grow">Trip</span></div><div class="inp "><svg class="i m" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/></svg><span class="el grow">Ferry out</span></div></div><div style="flex:1;position:relative;background:#1f2226;overflow:hidden"><svg viewBox="0 0 690 560" width="690" height="560" font-family="Inter,sans-serif" font-size="14" fill="#f2ede5" style="display:block" role="img" aria-label="The Gantt chart being edited"><path d="M150 70V440" stroke="#363b44"/><text x="150" y="56" text-anchor="middle" fill="#a6a29a" font-size="13">1 May</text><path d="M255 70V440" stroke="#363b44"/><text x="255" y="56" text-anchor="middle" fill="#a6a29a" font-size="13">8 May</text><path d="M360 70V440" stroke="#363b44"/><text x="360" y="56" text-anchor="middle" fill="#a6a29a" font-size="13">15 May</text><path d="M465 70V440" stroke="#363b44"/><text x="465" y="56" text-anchor="middle" fill="#a6a29a" font-size="13">22 May</text><path d="M570 70V440" stroke="#363b44"/><text x="570" y="56" text-anchor="middle" fill="#a6a29a" font-size="13">29 May</text><text x="22" y="104" font-weight="600">Planning</text><text x="22" y="160" fill="#a6a29a" font-size="13">Choose the boat</text><rect x="150" y="142" width="120" height="28" rx="5" fill="#587cd3" stroke="#cfdcf8" stroke-width="2"/><text x="22" y="214" fill="#a6a29a" font-size="13">Book the rooms</text><rect x="270" y="196" width="90" height="28" rx="5" fill="#4c5f8c" stroke="none" stroke-width="2"/><text x="22" y="266" font-weight="600">Trip</text><text x="22" y="322" fill="#a6a29a" font-size="13">Ferry out</text><rect x="420" y="304" width="40" height="28" rx="5" fill="#4c5f8c" stroke="none" stroke-width="2"/><text x="22" y="376" fill="#a6a29a" font-size="13">Three islands</text><rect x="460" y="358" width="190" height="28" rx="5" fill="#4c5f8c" stroke="none" stroke-width="2"/></svg></div></div></section>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone, the Activity tile on the Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14161a}
+.app{background:#1b1d21;color:#f2ede5;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;position:relative;overflow:hidden}
+.p{width:390px;height:844px;display:flex;flex-direction:column;font-size:15px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.m{color:#a6a29a}
+.s{font-size:13px}
+.b{font-weight:600}
+.grow{flex:1}
+.num{font-variant-numeric:tabular-nums}
+.f{display:flex;align-items:center;gap:10px}
+.box{width:18px;height:18px;border-radius:4px;border:1.6px solid #a6a29a;display:grid;place-items:center}
+.box .i{width:14px;height:14px;stroke-width:3}
+.track{height:4px;border-radius:2px;background:#4a4f59;position:relative;flex:1}
+.track i{position:absolute;inset:0 auto 0 0;background:#587cd3;border-radius:2px}
+.track u{position:absolute;top:-4px;width:3px;height:12px;background:#d8a56b}
+.card{background:#2c3037;border-radius:12px;padding:16px}
+.big{font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<div class="app p">
+<div class="f" style="height:64px;padding:0 16px;flex:none"><span class="b grow" style="font-size:20px">Home</span><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.600-4.600"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/></svg></div><div style="padding:0 16px;display:grid;gap:14px"><div class="card"><div class="f"><span class="b grow">Activity</span><span class="m s">This week</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 16px"><div><div class="big num" style="font-size:26px">9</div><div class="m s">tasks</div></div><div><div class="big num" style="font-size:26px">3 h 10</div><div class="m s">reading</div></div><div><div class="big num" style="font-size:26px">5</div><div class="m s">journal days</div></div></div><div class="f s"><span class="m">Books in 2026</span><span class="track"><i style="width:70%"></i></span><span class="num">14 of 20</span></div></div><div class="card"><div class="b" style="margin-bottom:10px">Today</div><div class="f" style="height:36px"><span class="box"></span>Call the harbour office</div><div class="f" style="height:36px"><span class="box"></span>Return the library books</div></div><div class="card"><div class="b" style="margin-bottom:10px">Recent notes</div><div style="line-height:34px">The harbour<br>Islands<br>Shopping</div></div></div>
+</div>
+</body>
+</html>

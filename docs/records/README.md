@@ -31,19 +31,23 @@ block-parser plans followed on 2026-11-26.
 | [epub-reader.md](epub-reader.md) | Reading an EPUB into Markdown (#280) |
 | [comic-reader.md](comic-reader.md) | Reading comic archives (CBZ, CBR, CB7, CBT): RAR in pure Dart, the costly archives and their cache, the look, the hints and the choice per comic, spreads (#1420) |
 | [annotations.md](annotations.md) | Annotating a PDF or a book in a companion note (#284) |
+| [bookmarks.md](bookmarks.md) | Bookmarks in EPUBs, PDFs and comics, kept in the companion note as a highlight is: the plan and its phases (#1569) |
 | [dictionary.md](dictionary.md) | Looking up a selected word's meaning in packs built from Wiktionary, downloaded per language: the sources weighed, the owner's decisions, the 35 packs, the engine, the pipeline, the phases (#1379) |
 | [search-rework.md](search-rework.md) | What the search could not do and the plan to fix it in three phases; phase 1, one query language — the grammar's decisions, the filters left out, and what each filter costs at a million notes (#1511, #1502) |
 | [sync.md](sync.md) | Note history and WebDAV sync: the decisions, settled before the code |
 | [history-store.md](history-store.md) | The history as objects, deltas and an append-only log, with nothing flushed on a save's path (#1148) |
+| [attachments.md](attachments.md) | The attachment manager: every use of a file in the index, a list and a grid, unused files removed safely, duplicates merged — the plan (#1571) |
 | [home-phone-sizes.md](home-phone-sizes.md) | The Home on a phone: a tile's own width and height, where the two columns put it, the least each kind is useful at, editing in place, what an older build does to the sizes (#535) |
 | [index-reconcile.md](index-reconcile.md) | The index scan, a directory at a time with bounded memory (#302) |
 | [transcription.md](transcription.md) | On-device speech-to-text with `whisper_ggml` |
 | [ocr.md](ocr.md) | Text recognition with Tesseract, engine and languages downloaded on demand (#532) |
 | [web-capture.md](web-capture.md) | Capturing a web page or a selection as Markdown, with a Dart port of Readability (#531) |
 | [flashcards.md](flashcards.md) | Decks of flashcards in notes, reviewed with SM-2, the review state in `.niman/review.json` (#533) |
+| [statistics.md](statistics.md) | Personal statistics: what the files already say, the record of daily totals for the rest, how time is measured — the plan (#1570) |
 | [export.md](export.md) | The working plan for exporting a note, a folder or the library as Markdown, HTML, PDF and EPUB (#24, #63, #303) |
 | [convert.md](convert.md) | Several notes converted into one file each: the plan, the relay, the failure that belongs to its note, the stop (#1547) |
 | [diagram-image.md](diagram-image.md) | A drawn diagram saved alone as SVG, PNG or JPG: how each file is made, and why it looks as the note shows it |
+| [diagram-editing.md](diagram-editing.md) | The diagram builder after #1415: undo and editing on the drawing, reopening almost every diagram, mind map, Gantt, timeline and state — the plan (#1572) |
 | [flowchart-layout.md](flowchart-layout.md) | Why a flowchart with subgraphs drew them in one row, and the compound layered layout after dagre that replaced the first one (#530) |
 | [kanban.md](kanban.md) | A note as a board of columns and cards, shown and edited as a board on a phone, a tablet and the desktop (#1154) — built in 0.3.0 |
 | [calendar-txt.md](calendar-txt.md) | Reading and writing `calendar.txt` beside `todo.txt`: the journal's events, the line-wise sync merge, reminders on an event (#730) |

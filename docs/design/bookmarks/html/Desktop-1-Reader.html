@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A bookmark in the reader, and the list beside the text</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14161a}
+.app{background:#1b1d21;color:#f2ede5;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;position:relative;overflow:hidden}
+.d{width:1240px;height:780px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.fi{fill:#8fb0f0;stroke:#8fb0f0}
+.m{color:#a6a29a}
+.s{font-size:13px}
+.a{color:#8fb0f0}
+.b{font-weight:600}
+.grow{flex:1}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{font-variant-numeric:tabular-nums}
+.rail{position:absolute;inset:0 auto 0 0;width:48px;padding:44px 0 12px;display:flex;flex-direction:column;align-items:center;gap:20px;color:#a6a29a}
+.side{position:absolute;left:48px;top:38px;bottom:8px;width:210px;background:#2c3037;border-radius:10px;padding:12px;color:#a6a29a;font-size:13px;line-height:28px}
+.page{position:absolute;left:266px;right:8px;top:38px;bottom:8px;background:#23262b;border-radius:10px;overflow:hidden}
+.field{height:34px;border-radius:8px;background:#2c3037;color:#a6a29a;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px}
+.foot{border-top:1px solid #363b44;padding:0 16px;height:48px;display:flex;align-items:center;gap:14px;flex:none;color:#a6a29a;font-size:13px}
+.menu{position:absolute;background:#363b44;border:1px solid #4a4f59;border-radius:10px;padding:6px;box-shadow:0 14px 34px #0008;font-size:14px}
+.menu div{height:34px;padding:0 12px;display:flex;align-items:center;gap:10px;border-radius:6px}
+.menu hr{border:0;border-top:1px solid #4a4f59;margin:5px 0}
+.lit{font:18px/1.75 Literata,Georgia,serif;color:#e8e3da}
+.lit p{margin:0 0 18px;position:relative}
+.lit h1{font-size:28px;margin:0 0 20px;font-weight:600}
+.rib{position:absolute;left:-34px;top:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid #4a4f59;border-radius:8px;overflow:hidden;text-align:center;font-size:13px;line-height:32px}
+.seg .on{background:#33415f;color:#cfdcf8;font-weight:600}
+.bm{padding:11px 10px;border-radius:8px}
+.bm.on{background:#2f3a54}
+.track{height:4px;border-radius:2px;background:#4a4f59;position:relative;flex:1}
+.track i{position:absolute;inset:0 auto 0 0;background:#587cd3;border-radius:2px}
+.track u{position:absolute;top:-4px;width:3px;height:12px;background:#d8a56b}
+</style>
+</head>
+<body>
+<div class="app d">
+<nav class="rail" aria-label="Sections"><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 4 4.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.600-4.600"/></svg><span class="grow"></span><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></nav><div class="side">Journal<br>Projects<br>Recipes<br>Travel<br>Books<br><span style="color:#f2ede5">The harbour</span><br>Shopping</div><div class="page"><div class="lit" style="position:absolute;left:0;right:300px;top:0;bottom:56px;padding:56px 70px 0 100px"><h1>The second island</h1><p>The ferry came in two hours late, and nobody on the pier was surprised.</p><p><span class="rib"><svg class="i fi" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></span>Marta counted the crates one by one. One was missing, the smallest, the one with her grandfather's charts.</p><p>“It must still be on board,” said the sailor, without looking at her.</p><p>She did not answer. She was watching the wake, almost closed already.</p></div><div style="position:absolute;right:0;top:0;bottom:56px;width:300px;border-left:1px solid #363b44;padding:14px"><div class="seg"><span>Contents</span><span class="on">Bookmarks</span></div><div class="field" style="margin:12px 0"><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.600-4.600"/></svg>Filter</div><div class="bm "><div class="b el">The harbour</div><div class="s">“The house at the end of the road had been…”</div><div class="m s">Chapter 1, 8%</div></div><div class="bm on"><div class="b el">Grandfather's charts</div><div class="s">“Marta counted the crates one by one. One…”</div><div class="m s">The second island, 42%</div></div><div class="bm "><div class="b el">The dark lighthouse</div><div class="s">“That night the light did not turn, and the…”</div><div class="m s">Chapter 9, 67%</div></div></div><div class="menu" style="right:26px;top:300px;width:180px"><div><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>Rename</div><div><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8zM16 8V4H4v12h4"/></svg>Copy link</div><hr><div style="color:#e0687a"><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>Delete</div></div><div class="foot" style="position:absolute;left:0;right:0;bottom:0;height:56px;background:#23262b"><span class="b" style="color:#f2ede5">The Archipelago</span><span class="track"><i style="width:42%"></i><u style="left:8%"></u><u style="left:42%"></u><u style="left:67%"></u></span><span class="num">42%</span><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h12"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19L8 6l5 13M5 15h6M15 19l3-8 3 8M16 16h4"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9c1.500 1.500 1.500 4.500 0 6"/></svg><span style="width:1px;height:22px;background:#4a4f59"></span><span class="a"><svg class="i fi" style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg></span><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M9 9l2-2a4 4 0 0 1 6 6l-2 2M15 15l-2 2a4 4 0 0 1-6-6l2-2"/></svg><span style="width:1px;height:22px;background:#4a4f59"></span><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i " style="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/></svg></div></div>
+</div>
+</body>
+</html>
