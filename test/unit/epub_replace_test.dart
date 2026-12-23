@@ -1,20 +1,33 @@
 // Replacing in the whole book (#1537): the hits of a book as it is edited
 // now, and what each becomes in the Markdown and in the chapter written back.
+//
+// XHTML is written in pieces, and a space between two would be a word
+// of the book: its literals run on without one.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/disk_stamp.dart';
+import 'package:niman/src/epub/draft/epub_draft.dart';
+import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_source.dart';
+import 'package:niman/src/epub/editing/epub_edit_session.dart';
+import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/replace/replace_chapter.dart';
 import 'package:niman/src/epub/replace/replace_hits.dart';
+import 'package:niman/src/epub/replace/replace_locks.dart';
 import 'package:niman/src/epub/replace/replace_plan.dart';
 import 'package:niman/src/epub/replace/replace_reading.dart';
 import 'package:niman/src/epub/replace/replace_refusal.dart';
+import 'package:niman/src/epub/replace/replace_run.dart';
 import 'package:niman/src/markdown/edit/find_options.dart';
+import 'package:path/path.dart' as p;
 
+import '../fakes/epub_builder.dart';
 import '../fakes/epub_chapter_edit.dart';
 import '../fakes/epub_chapter_gen.dart';
 
@@ -41,7 +54,7 @@ import '../fakes/epub_chapter_gen.dart';
   final plan = planReplacements(
     ReplaceRequest(
       markdown: markdown,
-      searched: [for (var i = 0; i < text.count; i++) text.paragraph(i)],
+      searched: text.paragraphs,
       leaves: Int32List.fromList([for (final i in chosen) hits.leaves[i]]),
       starts: Int32List.fromList([for (final i in chosen) hits.starts[i]]),
       ends: Int32List.fromList([for (final i in chosen) hits.ends[i]]),
@@ -444,6 +457,201 @@ void main() {
     }
   });
 
+  group('in the edits of a book', () {
+    const one = 'OEBPS/one.xhtml';
+    const two = 'OEBPS/two.xhtml';
+    late Directory dir;
+    late EpubDrafts drafts;
+    final sessions = <EpubEditSession>[];
+    setUp(() {
+      dir = Directory.systemTemp.createTempSync('niman_replace_');
+      drafts = EpubDrafts(() async => p.join(dir.path, 'device'));
+      writeTestEpub(
+        p.join(dir.path, 'novel.epub'),
+        chapters: [
+          (
+            path: 'one.xhtml',
+            body:
+                '<h1>The wolf</h1><p>A <b>wo</b>lf, a wolf.</p>'
+                '<p>The wolf in <math xmlns="http://www.w3.org/1998/Math/'
+                'MathML"><mi>x</mi></math> stays.</p>',
+          ),
+          (path: 'two.xhtml', body: '<p>No animal.</p><p>A wolf.</p>'),
+        ],
+      );
+    });
+    tearDown(() async {
+      for (final s in sessions) {
+        s.dispose();
+      }
+      await Future.wait([for (final s in sessions) s.kept]);
+      sessions.clear();
+      dir.deleteSync(recursive: true);
+    });
+
+    EpubEditSession session({EpubDraft? draft}) {
+      final session = EpubEditSession(
+        path: p.join(dir.path, 'novel.epub'),
+        root: dir.path,
+        relativePath: 'novel.epub',
+        chapters: const [one, two],
+        cacheDir: p.join(dir.path, 'cache'),
+        drafts: drafts,
+        draft: draft,
+      );
+      sessions.add(session);
+      return session;
+    }
+
+    /// Every hit of [find] in the book as the reader has it and [s] edits it.
+    Future<List<ReplaceChoice>> choices(EpubEditSession s, String find) async {
+      final document = readEpub(s.path, '', pictures: false);
+      final chapters = await readReplaceChaptersInBackground(
+        book: document.markdown,
+        chapters: document.chapters,
+        edited: {
+          for (final MapEntry(:key, :value)
+              in (s.draft?.chapters ?? const <String, DraftChapter>{}).entries)
+            key: value.edited,
+          for (final MapEntry(:key, :value) in s.opened.entries)
+            key: value.text,
+        },
+      );
+      final hits = await findToReplaceInBackground(chapters, find);
+      return [
+        for (var c = 0; c < chapters.length; c++)
+          if (hits.firsts[c + 1] > hits.firsts[c])
+            (
+              file: chapters[c].file,
+              searched: chapters[c].text.paragraphs,
+              leaves: hits.leaves.sublist(hits.firsts[c], hits.firsts[c + 1]),
+              starts: hits.starts.sublist(hits.firsts[c], hits.firsts[c + 1]),
+              ends: hits.ends.sublist(hits.firsts[c], hits.firsts[c + 1]),
+            ),
+      ];
+    }
+
+    test('goes in the draft, and says what it left and why', () async {
+      final s = session();
+      var done = 0;
+      final outcome = await replaceInBook(
+        s,
+        await choices(s, 'wolf'),
+        'fox',
+        onProgress: (chapters) => done = chapters,
+      );
+      expect(done, 2);
+      expect(outcome.replaced, 4);
+      expect(outcome.refused, {ReplaceRefusal.locked: 1});
+      expect(outcome.places.keys, [one, two]);
+      final first = s.chapter(one)!;
+      expect(first.buffer.lineAt(outcome.places[one]!), '# The fox');
+      expect(first.text, contains('A **fox**, a fox.'));
+      expect(first.text, contains('The wolf in '));
+      expect(s.changedParagraphs, 3);
+      // It is in the draft kept: another session finds it.
+      final kept = await drafts.read(dir.path, 'novel.epub');
+      final again = session(draft: kept);
+      expect((await again.open(two)).text, contains('A fox.'));
+      expect(await choices(again, 'fox'), hasLength(2));
+    });
+
+    test('is one step of each chapter, undone at once', () async {
+      final s = session();
+      final before = (await s.open(one)).text;
+      await replaceInBook(s, await choices(s, 'wolf'), 'fox');
+      final editing = s.chapter(one)!;
+      expect(editing.text, isNot(before));
+      expect(editing.surface.undo(), isTrue);
+      expect(editing.text, before);
+      expect(editing.guard.blocks, hasLength(1));
+      expect(editing.surface.undo(), isFalse);
+      expect(editing.surface.redo(), isTrue);
+      expect(editing.text, contains('a fox.'));
+      await s.settle();
+      expect(s.changedParagraphs, 3);
+    });
+
+    test('is of the text as it is edited', () async {
+      final s = session();
+      final editing = await s.open(two);
+      editing.surface.replaceRange(0, 0, 'A wolf more. ');
+      final outcome = await replaceInBook(s, await choices(s, 'wolf'), 'fox');
+      expect(editing.text, startsWith('A fox more. No animal.'));
+      expect(outcome.replaced, 5);
+    });
+
+    test('a paragraph written over meanwhile is left alone', () async {
+      final s = session();
+      final chosen = await choices(s, 'wolf');
+      final editing = await s.open(two);
+      final at = editing.text.indexOf('A wolf');
+      editing.surface.replaceRange(at, at, 'Not ');
+      final outcome = await replaceInBook(s, chosen, 'fox');
+      expect(editing.text, contains('Not A wolf.'));
+      expect(outcome.refused[ReplaceRefusal.changed], 1);
+    });
+
+    test('stopped, it changes nothing', () async {
+      final s = session();
+      var chapters = 0;
+      final outcome = await replaceInBook(
+        s,
+        await choices(s, 'wolf'),
+        'fox',
+        onProgress: (done) => chapters = done,
+        cancelled: () => chapters > 0,
+      );
+      expect(outcome.cancelled, isTrue);
+      expect(s.chapter(one)!.isChanged, isFalse);
+      expect(s.hasUnsavedChanges, isFalse);
+    });
+
+    test(
+      'a chapter the book has no more is counted, the rest is made',
+      () async {
+        final s = session();
+        final chosen = await choices(s, 'wolf');
+        final outcome = await replaceInBook(s, [
+          (
+            file: 'OEBPS/gone.xhtml',
+            searched: chosen.last.searched,
+            leaves: chosen.last.leaves,
+            starts: chosen.last.starts,
+            ends: chosen.last.ends,
+          ),
+          chosen.last,
+        ], 'fox');
+        expect(outcome.replaced, 1);
+        expect(outcome.refused, {ReplaceRefusal.unopened: 1});
+      },
+    );
+
+    test('what is locked is known before', () async {
+      final s = session();
+      final chosen = await choices(s, 'wolf');
+      final locks = await readReplaceLocks(
+        path: s.path,
+        file: one,
+        searched: chosen.first.searched,
+      );
+      expect(locks!.whole, isNull);
+      expect(locks.leaves.keys, [2]);
+      expect(locks.of(2)?.reason, ChapterLockReason.mathml);
+      final stamp = DiskStamp.of(s.path);
+      File(s.path).writeAsBytesSync([1, 2, 3]);
+      expect(
+        await readReplaceLocks(
+          path: s.path,
+          file: one,
+          searched: chosen.first.searched,
+          expected: stamp,
+        ),
+        isNull,
+      );
+    });
+  });
+
   // Whatever is replaced reads back as the words asked for, with the rest of
   // the chapter as it was. NIMAN_EDIT_SEQUENCES and NIMAN_EDIT_SEED run more.
   group('at random', () {
@@ -501,9 +709,13 @@ void main() {
             if (result.changes.isNotEmpty) written++;
           } on ChapterWriteFailure catch (e) {
             // A paragraph changed almost whole is another paragraph to the
-            // write-back, and a term of a definition list is not taken out
-            // alone; the review says so.
-            if (e.lock?.reason == ChapterLockReason.term) continue;
+            // write-back: one taken out and one added, which a figure, a
+            // definition list and bare text cannot have. The review says so.
+            if (e.lock?.reason == ChapterLockReason.term ||
+                e.reason == ChapterFailureReason.noPlace ||
+                e.reason == ChapterFailureReason.runsMerge) {
+              continue;
+            }
             failures.add('$what: $e');
           } on TestFailure catch (e) {
             failures.add('$what: ${e.message}');

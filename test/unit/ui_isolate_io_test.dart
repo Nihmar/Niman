@@ -67,6 +67,7 @@ const Map<String, String> _offTheUiIsolate = {
   'epub/editing/chapter_load.dart': 'loadChapterToEditNow, in Isolate.run',
   'epub/editing/draft_reconcile.dart': 'reconcileDraftNow, in Isolate.run',
   'epub/editing/epub_edit_review.dart': 'reviewEditsNow, in Isolate.run',
+  'epub/replace/replace_locks.dart': 'readReplaceLocks, in its Isolate.run',
   'epub/rewrite/epub_rewrite.dart': "_prepare, in _prepared's Isolate.run",
   'epub/epub_document.dart': 'readEpub, in its Isolate.run',
   'epub/epub_document_cache.dart':

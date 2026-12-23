@@ -117,20 +117,13 @@ ChapterLoad loadChapterToEditNow({
   try {
     input = File(path).openSync();
     final layout = ZipLayout.read(input);
-    final entry = layout.named(file);
-    if (entry == null) return ChapterUnreadable('no $file in the book');
-    final bytes = readZipEntry(input, layout, entry, limit: epubMaxTextBytes);
-    final resolve = chapterPictureResolver(layout, file);
-    final source = EpubChapterSource.read(
-      fileName: file,
-      bytes: bytes,
-      pictureInBook: (src) => resolve(src) != null,
-    );
+    final source = readChapterSource(input, layout, file);
+    if (source == null) return ChapterUnreadable('no $file in the book');
     final pictures = _extract(
       input,
       layout,
       source.markdown,
-      resolve,
+      chapterPictureResolver(layout, file),
       pictureDirOf(path, cacheDir),
     );
     final after = DiskStamp.of(path);
@@ -155,6 +148,23 @@ ChapterLoad loadChapterToEditNow({
   } finally {
     input?.closeSync();
   }
+}
+
+/// The chapter [file] of the book open at [input], ready to be edited; null
+/// when the book has none of that name.
+EpubChapterSource? readChapterSource(
+  RandomAccessFile input,
+  ZipLayout layout,
+  String file,
+) {
+  final entry = layout.named(file);
+  if (entry == null) return null;
+  final resolve = chapterPictureResolver(layout, file);
+  return EpubChapterSource.read(
+    fileName: file,
+    bytes: readZipEntry(input, layout, entry, limit: epubMaxTextBytes),
+    pictureInBook: (src) => resolve(src) != null,
+  );
 }
 
 String _digestOf(String path) {
