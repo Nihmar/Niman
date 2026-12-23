@@ -1007,6 +1007,99 @@ Tests: `epub_details_write_test.dart` (the package),
 `test/widget/edit_details_flow_test.dart` (the form),
 `shelf_book_pages_test.dart` for the page and the grid after it.
 
+## Editing a book's contents list (#1539)
+
+`lib/src/epub/contents/` and `lib/src/ui/epub_edit/contents/`. A list being
+edited is a flat one of `ContentsEntry`: a title, a level, a target as the
+book writes it, and which item of the navigation document and which point of
+the NCX it came from. `contents_tree.dart` has every operation on it, pure, and
+none can make an entry more than one level deeper than the one before.
+
+**What is read** is what the reader reads (`contents_lists.dart`, now shared
+with it): the navigation document, and the NCX when that has no contents.
+Nothing is left out: an entry with no title or no place in the book is in the
+editor, marked. Sharing it fixed two faults of the reader: a navigation
+document with only landmarks or pages gave those as the contents, and a title
+in a CDATA section was lost. `epubConversionVersion` is 2 for it, so converted
+books are converted once more. An entry of the navigation document is paired
+with the point of the NCX that says the same (`contents_match.dart`), and the
+editor says when the two lists differ.
+
+**The write** is `rewriteEpub` with `planEpubContents`. Both documents are
+patched as text, in their encoding:
+
+- A **rename** changes the text of the label and nothing else, and only the
+  run that differs where the label has markup.
+- When the **structure** changes the list is put together again from the
+  entries' own markup, with the indentation of the document around it
+  (`contents_rebuild.dart`). Outside the list every byte stays: the landmarks,
+  the page list, the headings.
+- A **label with no link** stays one in the navigation document. A point of
+  the NCX must have a target: it takes the one of its first entry.
+- **One document only** is written when the book has one. With neither, an
+  EPUB 3 gets a navigation document and an EPUB 2 an NCX, beside the package
+  and listed in it.
+- An NCX that is not well-formed, beside a navigation document, is left as it
+  is. Where the list being read is in such a file, the book is refused
+  (`contentsDamaged`).
+
+The plan is read back before the zip is written, and the copy once more, with
+the reader's own parse: titles, order, levels and targets in both documents,
+and the text of every chapter as it was.
+
+**`playOrder`.** The numbers of an NCX run through all its lists, the page list
+too. epubcheck (`ncx.sch`) asks for a 1, no gaps, and the same number for two
+targets only when they are the same place; and for the same number when they
+are. The attribute is optional on a point.
+
+- With **no numbered page list** the entries are counted again, a place that
+  comes back keeping its number.
+- With one, **the page list is not touched**, so its numbers are given. An
+  entry that stays keeps its number, one at the place of a page takes the
+  page's, a new one takes a number free between its neighbours', or has none
+  when there is none. The other way was to number the page list again too,
+  which changes a list nobody asked to change. The price: a number that only a
+  removed entry had leaves a gap, which epubcheck reports.
+- An NCX whose points had no number gets none.
+
+`dtb:depth` is set to the depth there is.
+
+**Anchors.** A new entry opens at the `id` of the element at its line, or at
+one right beside it. When there is none the start tag gets `id="toc-N"`, unique
+in the file: the one change of the chapter, whose Markdown must come out
+identical (`chapter_anchors.dart`). The start of a chapter needs none. Where a
+chapter cannot be patched, an entry opens at an `id` that is there already or
+at the start, and the editor says so. The navigation document as a page of the
+spine is never marked: it is written anew by the same save.
+
+**The editor.** One set of commands (`ContentsCommand`) is behind the row's
+buttons, its menu, the keys and the actions of a screen reader. The row's
+height is one for all, so that a list of thousands is built as it is seen and
+can still be scrolled to an entry that is not built. A list with no entry
+cannot be saved: neither format allows it.
+
+A book that changed on disk is read again. What was done goes over what it
+says now (`contents_rebase.dart`): an entry not renamed here takes the title it
+has there, one gone there goes, a new one comes in after the one it follows. A
+place that had no `id` yet is found again by the text of its line. The undo
+stops there.
+
+**The command** is `ReaderContents.edit`, in the head of the panel and of the
+sheet; its reason is `EpubEditHost.rewriteBar`. The button of the contents of a
+book that has none is enabled when the book can be given some, and shows them
+only when asked: the window's side-panel button goes on opening the notes'
+panel for it.
+
+Highlights, links and the place read are kept by chapter and text, and no text
+changes. The exception is a navigation document that is also a page of the
+book: its page says the new list.
+
+Tests: `epub_contents_edit_test.dart` (the plan, with a randomised one),
+`epub_contents_save_test.dart` (a real library),
+`test/widget/edit_contents_view_test.dart` (the editor),
+`reader_contents_test.dart` and `epub_contents_test.dart` (the command). They
+do not run epubcheck: its rules above were read from its sources.
+
 ## Later, maybe
 
 - A chapter-per-scan cache is not needed once the converted book is kept

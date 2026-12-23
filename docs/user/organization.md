@@ -916,7 +916,10 @@ library.
   arrows move over the entries, **Enter** goes to the one they are on, and
   **Esc** clears the filter, then goes back to the text.
 
-A book or a PDF without a table of contents has the button greyed.
+A PDF without a table of contents has the button greyed. An EPUB without one
+opens an empty panel that offers to [give it
+some](#editing-a-books-contents-list); where the book cannot be edited, its
+button is greyed too.
 
 **Pages**, on the row of a PDF and of a [comic](#comics), is the other thing
 the same panel shows: every page as a thumbnail, built as it comes into view.
@@ -1234,9 +1237,9 @@ Nothing is written to a PDF, a picture or a comic, ever — it is never
 reported as saved, because there is nothing of it in the editor to save. An
 EPUB is the exception: [its text can be edited](#editing-a-books-text), and
 the book is written when you save; and it can be given
-[another cover](shelf.md#setting-a-books-cover) and [other
-details](shelf.md#editing-a-books-details): title, authors, series, year and
-the rest. A picture, a PDF or a book is shown, not
+[another cover](shelf.md#setting-a-books-cover), [other
+details](shelf.md#editing-a-books-details) — title, authors, series, year and
+the rest — and [another contents list](#editing-a-books-contents-list). A picture, a PDF or a book is shown, not
 edited as a note, so the editor's controls are not offered around it: no editor/preview switch, and its ⋮ menu (on a phone) keeps
 the file's own actions — rename, move, delete — without the outline,
 tags, typewriter, **Tidy Markdown**, cheatsheet or history. The palette
@@ -1580,6 +1583,58 @@ as it was and as it will be, with the words that differ marked. Each has an
 - **In a library that syncs**, the whole file is sent again. A book edited on
   two devices before they sync is a conflict between two files, as for any
   attachment: the two texts are not merged.
+
+## Editing a book's contents list
+
+The **pencil** at the head of [a book's
+contents](#the-contents-of-a-book-or-a-pdf) — **Edit the contents** — changes
+the list itself, in a dialog, or on a page of its own on a phone.
+
+- **A tap on a title** changes it where it stands: **Enter** keeps it, **Esc**
+  takes it back. An empty title is not kept.
+- **The handle** before a title drags the entry, with what is nested in it.
+- **Outdent** and **Indent** change how deep it is nested, with what is
+  nested in it. They are greyed where the entry can go no further.
+- **Remove** takes the entry out. What was nested in it stays, one level up.
+- On a phone, and with large text, these are in the **⋮** of the row, with
+  **Move up** and **Move down**.
+- **Undo** takes the changes back, one at a time.
+
+Under the list:
+
+- **Add an entry here** puts one at the place you are reading, titled as the
+  heading there or as the first words of the paragraph, and lets you type
+  another title.
+- **Find the headings in the text…** lists the headings of every chapter that
+  the contents do not have. Take the tick from those you do not want; the
+  others go in where they are read, nested as their headings are.
+
+New entries say **From the text** until you save. An entry with a crossed-out
+eye is one the book has and readers do not show, because it has no title or
+opens nothing: it stays unless you remove it.
+
+**Save to the book** writes the list into the EPUB.
+
+- **Removing an entry does not remove the chapter**, and the order the
+  chapters are read in does not change. The text, your highlights, the links
+  and your place in the book stay as they are.
+- A book may have **two lists**, one for newer readers and one for older
+  ones. Both are written and say the same. If they did not, the dialog says
+  so.
+- An entry inside a chapter needs a mark in the text to open at. When there is
+  none Niman adds one, which does not show. In a chapter that cannot be marked
+  the entry opens at the start, and the dialog says so.
+- **The book as it was goes to the trash**, as with every change of a book.
+  With the trash off there is no way back, and the dialog says so.
+- If the book changed meanwhile, on another device say, nothing is written:
+  the dialog says so and goes on from the book as it is now, with what you
+  did. Save again.
+
+The pencil is greyed, with the reason, for a book that is protected or signed,
+one opened from outside any library, and one whose text is being edited or has
+a draft not saved yet. A PDF does not have it.
+
+The [keys](shortcuts.md#keyboard-desktop) do all of it too.
 
 ## Converting a book into notes
 
