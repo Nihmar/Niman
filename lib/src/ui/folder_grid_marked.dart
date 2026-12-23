@@ -33,10 +33,6 @@ final class FolderGridMarked {
   /// Deletes the one tile.
   final ValueChanged<String>? onDelete;
 
-  /// Whether a menu asked of the tile at [path] is the marked tiles'.
-  bool _among(String path) =>
-      marks != null && onMarkedMenu != null && marks!.isAmongSeveral(path);
-
   /// A right click on [note]: the marked tiles' menu when it is one of
   /// several marked; else its own through [own], the marks let go — unless
   /// the boxes are shown, where a menu is no click elsewhere.
@@ -45,19 +41,24 @@ final class FolderGridMarked {
     TapDownDetails details,
     void Function(Note note, TapDownDetails details) own,
   ) {
-    if (_among(note.path)) {
-      onMarkedMenu!(marks!.toList(), menuAnchorAt(details.globalPosition));
+    final marks = this.marks;
+    final marked = onMarkedMenu;
+    if (marks != null && marked != null && marks.isAmongSeveral(note.path)) {
+      marked(marks.toList(), menuAnchorAt(details.globalPosition));
       return;
     }
     _letGo();
     own(note, details);
   }
 
-  /// The menu key on [note], at [anchor] — its tile: the marked tiles' or its
-  /// own. False when there is no menu to open.
+  /// The menu key on [note], at [anchor] — its tile: the marked tiles' when
+  /// the key is theirs ([TreeMarks.actsFrom]), or its own. False when there
+  /// is no menu to open.
   bool menu(Note note, Rect anchor) {
-    if (_among(note.path)) {
-      onMarkedMenu!(marks!.toList(), anchor);
+    final marks = this.marks;
+    final marked = onMarkedMenu;
+    if (marks != null && marked != null && marks.actsFrom(note.path)) {
+      marked(marks.toList(), anchor);
       return true;
     }
     final own = onMenu;
@@ -67,18 +68,21 @@ final class FolderGridMarked {
     return true;
   }
 
-  /// `Delete` on the tile at [path]: the marked tiles' when it is one of
-  /// several marked, else that tile alone, and the marks let go.
-  void delete(String path) {
+  /// `Delete` on the tile at [path], null while the cursor is on none: the
+  /// marked tiles' when the key is theirs ([TreeMarks.actsFrom]), else that
+  /// tile alone, and the marks let go. False when there is nothing to delete.
+  bool delete(String? path) {
     final marks = this.marks;
     final marked = onDeleteMarked;
-    if (marks != null && marked != null && marks.isAmongSeveral(path)) {
+    if (marks != null && marked != null && marks.actsFrom(path)) {
       marked(marks.toList());
       marks.clear();
-      return;
+      return true;
     }
+    if (path == null) return false;
     marks?.clear();
     onDelete?.call(path);
+    return true;
   }
 
   void _letGo() {

@@ -51,6 +51,20 @@ void main() {
     expect(marks.isEmpty, isTrue, reason: 'the delete lets them go');
   });
 
+  test('a tile just let go of, or none under the cursor: the marked ones', () {
+    marks
+      ..range(['alpha.md', 'b.md'], from: 'alpha.md')
+      ..toggle('alpha.md');
+    expect(rules().menu(alpha, Rect.zero), isTrue);
+    expect(rules().delete('alpha.md'), isTrue);
+    expect(calls, ['marked menu 1', 'marked delete 1']);
+
+    marks.range(['alpha.md', 'b.md'], from: 'alpha.md');
+    expect(rules().delete(null), isTrue);
+    expect(calls.last, 'marked delete 2');
+    expect(rules().delete(null), isFalse, reason: 'nothing to delete');
+  });
+
   test('any other tile: its own, the marks let go', () {
     marks.addAll(['b.md', 'c.md']);
     rules().menu(alpha, Rect.zero);
