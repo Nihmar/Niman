@@ -101,6 +101,21 @@ jobs:
           fi
 
       - run: flutter pub get
+      # What android-unit.yml keeps on main, so that the build asks Maven
+      # Central for little: downloading everything, it was refused halfway
+      # (429, 0.5.5). Any cache of the same Flutter is a start; nothing is
+      # saved here, since no other tag could read it. The paths are part of
+      # what a cache is found by: the same as there.
+      - name: Gradle's dependencies, from main
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.gradle/sdk-packages
+          key: gradle-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-release
+          restore-keys: |
+            gradle-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
       # The official flavor (issue #106): AGP drops the no-flavor
       # variant once the channel dimension has a flavor, so the
       # official APK is built from the explicit flavor.

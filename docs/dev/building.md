@@ -91,8 +91,9 @@ longer than running it, and that option loads every file in every part. CI
 installs hunspell there so the live spell-check cases run instead of skipping
 (issue #363).
 
-The third, `android-unit`, runs the JVM unit tests of the Android app
-module (`android/app/src/test`, e.g. `LaunchIntentTest`, `ShareCopyTest`):
+The third, `android-unit`, is a workflow of its own that `check` calls
+(`.github/workflows/android-unit.yml`). It runs the JVM unit tests of the
+Android app module (`android/app/src/test`, e.g. `LaunchIntentTest`, `ShareCopyTest`):
 `flutter build apk --config-only` writes the Gradle project
 (`android/gradlew` and `android/local.properties` are not in the
 repository), then `./gradlew :app:testBetaDebugUnitTest` compiles the
@@ -104,8 +105,8 @@ and `JAVA_HOME` set (Android Studio's `jbr` will do).
 
 That job keeps what Gradle downloads between runs, under a key made of
 everything that decides the downloads: the Flutter version, the Android
-plugins with the versions pub resolved, the Gradle files and `check.yml`
-itself, which names the tasks. On an exact match both tasks run with
+plugins with the versions pub resolved, the Gradle files and
+`android-unit.yml` itself, which names the tasks. On an exact match both tasks run with
 `--offline`, so no repository is asked for anything. Gradle does not install
 SDK packages offline either, so the cache carries the list of the ones its
 run ended with, and the missing ones are installed first. Anything else
@@ -118,6 +119,14 @@ missing from the key: add it there, do not drop `--offline`. Without the
 flag Gradle asks again, after a day, for every file a repository once said
 it does not have, and one `429 Too Many Requests` from Maven Central fails
 the build.
+
+A pull request can read the caches of its own runs and of `main`, not another
+pull request's, and a release's tag can read `main`'s. So `main` runs that
+workflow by itself, on Linux, only to keep a cache there: when a push changes
+what decides the downloads (`pubspec.yaml` is one of those files, so a
+release's commit starts it too), twice a week, and by hand (*Run workflow*).
+When the cache is complete it stops after finding it. The release's Android
+build starts from that cache and saves none.
 
 The fourth, `macos` (on `macos-26`), builds the OCR engine the app bundles,
 runs the tests a Mac can answer differently (the live OCR case against that
