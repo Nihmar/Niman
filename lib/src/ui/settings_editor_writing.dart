@@ -17,6 +17,7 @@ final class SettingsEditorWriting extends StatelessWidget {
     required this.cascadeChecklist,
     required this.linkPreview,
     required this.frontmatterPanel,
+    required this.frontmatterPanelInSource,
     required this.convertHtmlOnPaste,
     required this.smartTypography,
     required this.autofocusEditor,
@@ -24,6 +25,7 @@ final class SettingsEditorWriting extends StatelessWidget {
     required this.onCascadeChecklist,
     required this.onLinkPreview,
     required this.onFrontmatterPanel,
+    required this.onFrontmatterPanelInSource,
     required this.onConvertHtmlOnPaste,
     required this.onSmartTypography,
     required this.onAutofocusEditor,
@@ -41,6 +43,9 @@ final class SettingsEditorWriting extends StatelessWidget {
 
   /// Whether a note's properties show in a panel above it.
   final bool frontmatterPanel;
+
+  /// Whether that panel shows in source mode too.
+  final bool frontmatterPanelInSource;
 
   /// Whether a plain paste of a web page's HTML goes in as Markdown.
   final bool convertHtmlOnPaste;
@@ -62,6 +67,9 @@ final class SettingsEditorWriting extends StatelessWidget {
 
   /// Persists the properties panel.
   final ValueChanged<bool> onFrontmatterPanel;
+
+  /// Persists the properties panel in source mode.
+  final ValueChanged<bool> onFrontmatterPanelInSource;
 
   /// Persists converting HTML on paste.
   final ValueChanged<bool> onConvertHtmlOnPaste;
@@ -112,6 +120,16 @@ final class SettingsEditorWriting extends StatelessWidget {
             description: AppStrings.frontmatterPanelSubtitle,
             value: frontmatterPanel,
             onChanged: onFrontmatterPanel,
+          ),
+        ),
+        HighlightRow(
+          key: SettingsKeys.frontmatterPanelInSource,
+          child: SettingsSwitchRow(
+            title: AppStrings.frontmatterPanelInSourceTitle,
+            description: AppStrings.frontmatterPanelInSourceSubtitle,
+            value: frontmatterPanel && frontmatterPanelInSource,
+            // No panel anywhere is none in source mode either.
+            onChanged: frontmatterPanel ? onFrontmatterPanelInSource : null,
           ),
         ),
         HighlightRow(

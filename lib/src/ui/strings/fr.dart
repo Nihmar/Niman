@@ -2573,7 +2573,15 @@ final class FrenchStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Affiche les propriétés de la note au-dessus. Fermé jusqu’à '
-      'son ouverture, et s’efface au défilement.';
+      'son ouverture.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Panneau des propriétés en mode source';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'L’afficher aussi au-dessus du texte source, où le bloc '
+      'frontmatter est déjà visible.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Convertir le HTML au collage';

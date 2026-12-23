@@ -2508,7 +2508,14 @@ final class SwedishStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Visar anteckningens egenskaper ovanför den. Stängt tills du '
-      'öppnar det, och viker undan när du rullar.';
+      'öppnar det.';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'Egenskapspanel i källäge';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Visa det även ovanför källtexten, där frontmatter-blocket '
+      'redan syns.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Konvertera HTML vid inklistring';

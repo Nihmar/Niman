@@ -2505,8 +2505,15 @@ final class AlbanianStrings extends Strings {
   String get frontmatterPanelTitle => 'Paneli i vetive';
   @override
   String get frontmatterPanelSubtitle =>
-      'Shfaq vetitë e shënimit sipër tij. I mbyllur derisa ta '
-      'hapësh, dhe tërhiqet kur lëviz.';
+      'Shfaq vetitë e shënimit sipër tij. I mbyllur derisa ta hapësh.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Paneli i vetive në mënyrën burim';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Shfaqe edhe sipër tekstit burim, ku blloku frontmatter duket '
+      'tashmë.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Konverto HTML gjatë ngjitjes';

@@ -2444,7 +2444,15 @@ final class TurkishStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Notun özelliklerini üstünde gösterir. Siz açana kadar '
-      'kapalıdır ve kaydırınca çekilir.';
+      'kapalıdır.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Kaynak modunda özellikler paneli';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Frontmatter bloğunun zaten göründüğü kaynak metnin üstünde de '
+      'göster.';
 
   @override
   String get convertHtmlOnPasteTitle => "Yapıştırırken HTML'yi dönüştür";

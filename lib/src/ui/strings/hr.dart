@@ -2548,7 +2548,15 @@ final class CroatianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Prikazuje svojstva bilješke iznad nje. Zatvorena dok je ne '
-      'otvorite, a sklanja se pri pomicanju.';
+      'otvorite.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Ploča svojstava u izvornom načinu';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Prikaži je i iznad izvornog teksta, gdje se blok frontmatter '
+      'već vidi.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Pretvori HTML pri lijepljenju';

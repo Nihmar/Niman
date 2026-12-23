@@ -2510,7 +2510,15 @@ final class PortugueseStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Mostra as propriedades da nota por cima. Fechado até o '
-      'abrires, e sai da frente ao deslocares.';
+      'abrires.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Painel de propriedades no modo fonte';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Mostrá-lo também por cima do texto fonte, onde o bloco '
+      'frontmatter já se vê.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Converter HTML ao colar';

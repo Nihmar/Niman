@@ -147,7 +147,11 @@ final class NoteSourcePane extends StatelessWidget {
       // first line: the widget the read pane shows, in the same place (#157).
       child: NoteHeaded(
         note: parts.view.path,
-        head: parts.frontmatter.head(parts.view.options.noteColumn),
+        head:
+            parts.view.options.frontmatterPanelInSource ||
+                NoteViewParts.wysiwygIn(parts.view)
+            ? parts.frontmatter.head(parts.view.options.noteColumn)
+            : null,
         scroll: parts.sourceScroll,
         builder: (context, headExtent) => dropping(headExtent),
       ),

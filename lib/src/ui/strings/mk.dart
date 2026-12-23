@@ -2520,7 +2520,15 @@ final class MacedonianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Ги прикажува својствата на белешката над неа. Затворен додека '
-      'не го отворите, и се повлекува при лизгање.';
+      'не го отворите.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Панел со својства во изворен режим';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Прикажи го и над изворниот текст, каде што блокот frontmatter '
+      'веќе се гледа.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Претвори го HTML при залепување';

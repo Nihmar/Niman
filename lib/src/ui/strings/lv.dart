@@ -2470,8 +2470,14 @@ final class LatvianStrings extends Strings {
   String get frontmatterPanelTitle => 'Rekvizītu panelis';
   @override
   String get frontmatterPanelSubtitle =>
-      'Rāda piezīmes rekvizītus virs tās. Aizvērts, līdz to atverat, '
-      'un aiziet, kad ritina.';
+      'Rāda piezīmes rekvizītus virs tās. Aizvērts, līdz to atverat.';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'Rekvizītu panelis avota režīmā';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Rādīt to arī virs avota teksta, kur frontmatter bloks jau ir '
+      'redzams.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Pārvērst HTML ielīmējot';

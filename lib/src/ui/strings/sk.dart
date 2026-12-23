@@ -2514,7 +2514,15 @@ final class SlovakStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Zobrazuje vlastnosti poznámky nad ňou. Zatvorený, kým ho '
-      'neotvoríte, a ustúpi pri posúvaní.';
+      'neotvoríte.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Panel vlastností v režime zdroja';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Zobraziť ho aj nad zdrojovým textom, kde blok frontmatter už '
+      'vidno.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Previesť HTML pri vkladaní';

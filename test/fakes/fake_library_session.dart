@@ -629,6 +629,15 @@ final class FakeLibrarySession
   }
 
   @override
+  Future<bool> get frontmatterPanelInSource async =>
+      _config.frontmatterPanelInSource;
+
+  @override
+  Future<void> setFrontmatterPanelInSource({required bool enabled}) async {
+    _config = _config.copyWith(frontmatterPanelInSource: enabled);
+  }
+
+  @override
   Future<double> get noteColumnWidth async => _config.noteColumnWidth;
 
   @override

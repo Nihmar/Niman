@@ -1384,6 +1384,10 @@ abstract base class Strings {
   String get frontmatterPanelTitle;
   String get frontmatterPanelSubtitle;
 
+  /// The Editor row under it: whether source mode shows the panel too.
+  String get frontmatterPanelInSourceTitle;
+  String get frontmatterPanelInSourceSubtitle;
+
   /// The Editor row that converts a web page's HTML to Markdown on paste
   /// (issue #1397).
   String get convertHtmlOnPasteTitle;

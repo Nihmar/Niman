@@ -151,6 +151,7 @@ const Set<String> _knownKeys = {
   'linkPreview',
   'searchBooks',
   'frontmatterPanel',
+  'frontmatterPanelInSource',
   'lintRulesOff',
   'lintRulesOn',
   'treeSort',
@@ -265,6 +266,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     linkPreview: _boolOr(json['linkPreview'], true),
     searchBooks: _boolOr(json['searchBooks'], false),
     frontmatterPanel: _boolOr(json['frontmatterPanel'], true),
+    frontmatterPanelInSource: _boolOr(json['frontmatterPanelInSource'], true),
     lintRulesOff: _lintRulesOffFrom(json['lintRulesOff'], json['lintRulesOn']),
     // The enum's name is the stored id (#726): a value a later build
     // added reads back as the default here, which is what the setting
@@ -386,6 +388,7 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
     'linkPreview': config.linkPreview,
     'searchBooks': config.searchBooks,
     'frontmatterPanel': config.frontmatterPanel,
+    'frontmatterPanelInSource': config.frontmatterPanelInSource,
     'treeSort': config.treeSort.name,
     // Sorted, so the file does not churn on a set rebuilt in another
     // order; written even when empty, which is "all open" rather than

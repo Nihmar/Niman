@@ -27,7 +27,13 @@ const String _note =
     'Body text.\n';
 
 /// A note view over [note] with the **editor** on stage, not the read pane.
-Widget _app(String note, {bool typewriter = false}) => MaterialApp(
+Widget _app(
+  String note, {
+  bool typewriter = false,
+  bool panelInSource = true,
+  bool live = false,
+  bool read = false,
+}) => MaterialApp(
   home: Scaffold(
     body: NoteView(
       path: '/tmp/niman-frontmatter-editor-test.md',
@@ -35,7 +41,10 @@ Widget _app(String note, {bool typewriter = false}) => MaterialApp(
         showLineNumbers: true,
         autofocusEditor: false,
         typewriter: typewriter,
+        frontmatterPanelInSource: panelInSource,
       ),
+      showWysiwyg: live,
+      showPreview: read,
       services: NoteServices(
         readNote: (_) async => note,
         writeNote: (_, _) async {},
@@ -245,6 +254,30 @@ void main() {
     // Nothing the panel draws changed the note: the YAML is left as written.
     expect(_text(tester), malformed);
     await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a library that wants no panel in source mode has it in the '
+      'others', (tester) async {
+    final panel = find.byKey(const Key('frontmatter-fields'));
+    await tester.pumpWidget(_app(_note, panelInSource: false));
+    await tester.pumpAndSettle();
+    expect(panel, findsNothing);
+    final top = _lineTop(tester, 0);
+    expect(top, lessThan(40), reason: 'the text takes the room');
+
+    await tester.pumpWidget(_app(_note, panelInSource: false, live: true));
+    await tester.pumpAndSettle();
+    expect(panel, findsOneWidget);
+
+    await tester.pumpWidget(_app(_note, panelInSource: false, read: true));
+    await tester.pumpAndSettle();
+    expect(panel, findsOneWidget);
+
+    await tester.pumpWidget(_app(_note, panelInSource: false));
+    await tester.pumpAndSettle();
+    expect(panel, findsNothing);
+    expect(_lineTop(tester, 0), top);
     expect(tester.takeException(), isNull);
   });
 

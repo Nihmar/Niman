@@ -125,6 +125,10 @@ final class _CountedReads implements LibrarySession, LibraryPreferences {
       _read(_inner.librarySettings.frontmatterPanel);
 
   @override
+  Future<bool> get frontmatterPanelInSource =>
+      _read(_inner.librarySettings.frontmatterPanelInSource);
+
+  @override
   Future<bool> get linkPreview => _read(_inner.librarySettings.linkPreview);
 
   @override
@@ -286,7 +290,7 @@ void main() {
     expect(settings, ShellEditorSettings.defaults);
     expect(
       session.reads,
-      25,
+      26,
       reason: 'every setting the session answers; the two folders ride on ops',
     );
     expect(

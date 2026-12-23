@@ -211,7 +211,9 @@ handle. It scrolls with the note, as its first lines do: read on and it goes
 off the top, go back to the start and it is there as you left it. It never
 shows or hides by itself, so the text under it stays where it is. A library
 that would rather have no panel at all turns it off in **Settings › Editor ›
-Properties panel**; off, a note is its own text in both surfaces.
+Properties panel**; off, a note is its own text in both surfaces. **Properties
+panel in source mode**, under it, turned off keeps the panel in the live editor
+and the read pane and leaves source mode to the text alone.
 
 A date is picked, not typed: a `date:` field opens the platform's own calendar,
 and the file gets back the `YYYY-MM-DD` the parser reads as a date.
