@@ -838,18 +838,17 @@ void main() {
 
     testWidgets('are not found by the search', (tester) async {
       await pumpPage(tester, null);
-      final context = tester.element(
-        find.byKey(const Key('settings-search-field')),
+      final areas = settingsAreas(
+        controller: controller,
+        spellCheck: null,
+        transcription: null,
+        keyboardAttached: true,
       );
       Set<Key> found() => {
         for (final entry in settingsSearchEntries(
           controller: controller,
-          transcription: null,
-          spellCheck: null,
+          areas: areas,
           libraryName: 'Notes',
-          context: context,
-          flashHome: (_) {},
-          openArea: (_, _) {},
           convert: convert,
         ))
           entry.rowKey,
