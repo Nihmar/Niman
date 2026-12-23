@@ -8,7 +8,9 @@ import 'dart:typed_data';
 
 import 'package:archive/archive_io.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/capture/capture_pictures.dart';
 import 'package:niman/src/export/epub_book.dart';
+import 'package:niman/src/export/epub_container.dart';
 import 'package:niman/src/export/epub_note.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_tree.dart';
@@ -246,7 +248,7 @@ void main() {
         },
       );
       addTearDown(web.close);
-      final book = await _book(root);
+      final book = await _book(EpubMemoryContainer());
       final images = await web.carry(book, 'OEBPS/text', [
         'http://h/1.png',
         'http://h/2.png',
@@ -260,13 +262,58 @@ void main() {
       expect(images, isNot(contains('http://h/3.png')));
     });
 
+    test(
+      "the book numbers them in the note's order, whichever comes first",
+      () async {
+        final asked = <String, Completer<FetchedPicture?>>{};
+        final all = Completer<void>();
+        final web = EpubWebPictures(
+          isCancelled: () => false,
+          fetch: (url) {
+            final answer = asked[url] = Completer();
+            if (asked.length == 3) all.complete();
+            return answer.future;
+          },
+        );
+        addTearDown(web.close);
+        final container = EpubMemoryContainer();
+        final book = await _book(container);
+        final urls = ['http://h/1.png', 'http://h/2.png', 'http://h/3.png'];
+        final carried = web.carry(book, 'OEBPS/text', urls);
+        await all.future;
+        for (final (at, url) in urls.indexed.toList().reversed) {
+          asked[url]!.complete((
+            bytes: Uint8List.fromList([..._png, at]),
+            extension: '.png',
+          ));
+          await asked[url]!.future;
+        }
+        expect(await carried, {
+          'http://h/1.png': '../images/img-1.png',
+          'http://h/2.png': '../images/img-2.png',
+          'http://h/3.png': '../images/img-3.png',
+        });
+        await book.close();
+        final archive = ZipDecoder().decodeBytes(
+          container.take().materialize().asUint8List(),
+        );
+        expect(
+          [
+            for (var at = 1; at <= 3; at++)
+              archive.findFile('OEBPS/images/img-$at.png')!.content.last,
+          ],
+          [0, 1, 2],
+        );
+      },
+    );
+
     test('a download past its timeout is left out', () async {
       final web = EpubWebPictures(
         isCancelled: () => false,
         fetch: (url) => Future<Never>.error(TimeoutException('slow')),
       );
       addTearDown(web.close);
-      final book = await _book(root);
+      final book = await _book(EpubMemoryContainer());
       final images = await web.carry(book, 'OEBPS/text', ['http://h/a.png']);
       await book.close();
       expect(images, isEmpty);
@@ -288,7 +335,6 @@ void main() {
 
   group('a stop', () {
     test("cuts a note's download and writes no book", () async {
-      final scratch = await Directory(p.join(root.path, 's')).create();
       var stop = false;
       final run = exportNoteEpub(
         text: '# T\n\n![w]($base/slow)\n',
@@ -296,7 +342,6 @@ void main() {
         path: 'T.md',
         root: root.path,
         language: 'en',
-        scratch: scratch,
         isCancelled: () => stop,
       );
       final outcome = expectLater(run, throwsA(isA<EpubExportCancelled>()));
@@ -327,8 +372,8 @@ void main() {
   });
 }
 
-Future<EpubBook> _book(Directory root) => EpubBook.start(
-  path: p.join(root.path, 'unit.epub'),
+Future<EpubBook> _book(EpubContainer container) => EpubBook.start(
+  container: container,
   title: 'T',
   language: 'en',
   libraryPath: 'T.md',

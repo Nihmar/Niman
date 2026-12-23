@@ -11,10 +11,14 @@
 /// whole. Pictures are copied in once, whatever a chapter's own path is,
 /// and the OPF and nav are written last, when the manifest is complete.
 ///
-/// The strings it writes are `epub_package.dart`'s; this file is the zip.
+/// The strings it writes are `epub_package.dart`'s and the zip is
+/// `epub_container.dart`'s; this file is the book.
 library;
 
+import 'dart:typed_data';
+
 import 'package:archive/archive_io.dart';
+import 'package:niman/src/export/epub_container.dart';
 import 'package:niman/src/export/epub_identifier.dart';
 import 'package:niman/src/export/epub_nav.dart';
 import 'package:niman/src/export/epub_package.dart';
@@ -42,14 +46,20 @@ const String _containerXml =
 
 /// An EPUB 3 book taking shape.
 final class EpubBook {
-  new _(this._title, this._language, this._metadata, this._identifier);
+  new _(
+    this._container,
+    this._title,
+    this._language,
+    this._metadata,
+    this._identifier,
+  );
 
+  final EpubContainer _container;
   final String _title;
   final String _language;
   final EpubMetadata _metadata;
   final String _identifier;
 
-  late final ZipFileEncoder _encoder = ZipFileEncoder();
   final List<EpubChapterEntry> _chapters = <EpubChapterEntry>[];
   final Map<String, EpubPictureEntry> _pictures = <String, EpubPictureEntry>{};
   final List<EpubPictureEntry> _picturesInOrder = <EpubPictureEntry>[];
@@ -58,11 +68,13 @@ final class EpubBook {
   bool _hasBoard = false;
   EpubPictureEntry? _cover;
 
-  /// Starts a book at [path], titled [title], in [language] (a BCP 47 code).
+  /// Starts a book in [container], titled [title], in [language] (a BCP 47
+  /// code).
   ///
   /// [metadata] is the frontmatter's own metadata (#303): its title and
   /// language override [title] and [language] when they name one. [cover]
-  /// is the picture the metadata's `cover:` resolved to, or null.
+  /// is the picture the metadata's `cover:` resolved to, or null: a file, or
+  /// only the name of one when [coverBytes] are what it holds.
   /// [libraryPath] is where the exported note or folder is in its library,
   /// relative to the library's root: it names the book when the metadata
   /// gives no identifier, so the same note exported twice is one book
@@ -70,40 +82,43 @@ final class EpubBook {
   /// first; every other entry follows in whatever order the chapters are
   /// ready.
   static Future<EpubBook> start({
-    required String path,
+    required EpubContainer container,
     required String title,
     required String language,
     required String libraryPath,
     EpubMetadata metadata = const EpubMetadata(),
     String? cover,
+    Uint8List? coverBytes,
   }) async {
     final book = EpubBook._(
+      container,
       metadata.title ?? title,
       metadata.language ?? language,
       metadata,
       epubIdentifierOf(metadata, libraryPath),
     );
-    book._encoder.create(path);
     final mimetype = ArchiveFile.string('mimetype', 'application/epub+zip')
       ..compression = CompressionType.none;
-    book._encoder.addArchiveFile(mimetype);
-    book._encoder.addArchiveFile(
-      ArchiveFile.string('META-INF/container.xml', _containerXml),
-    );
-    if (cover != null) await book._addCover(cover);
+    container
+      ..add(mimetype)
+      ..add(ArchiveFile.string('META-INF/container.xml', _containerXml));
+    if (cover != null) await book._addCover(cover, coverBytes);
     return book;
   }
 
   /// Copies the cover in and names it in the package.
   ///
   /// A type an EPUB cannot carry is no cover, not a failed book.
-  Future<void> _addCover(String absolutePath) async {
-    final type = epubPictureMime(p.extension(absolutePath).toLowerCase());
-    if (type == null) return;
-    final extension = p.extension(absolutePath).toLowerCase();
+  Future<void> _addCover(String path, Uint8List? bytes) async {
+    final extension = p.extension(path).toLowerCase();
+    if (epubPictureMime(extension) == null) return;
     final href = '$epubImageDir/cover$extension';
-    await _store(absolutePath, href);
-    _cover = (id: 'cover-image', href: href, path: absolutePath);
+    if (bytes == null) {
+      await _container.addStored(href, path);
+    } else {
+      _storeBytes(bytes, href);
+    }
+    _cover = (id: 'cover-image', href: href, path: path);
   }
 
   /// Copies [absolutePath] into the book once, and answers the URL to use
@@ -112,36 +127,54 @@ final class EpubBook {
   /// Answers null — the picture stays out — when its type is not one an
   /// EPUB carries.
   Future<String?> imageHref(String fromDir, String absolutePath) async {
-    final existing = _pictures[absolutePath];
-    if (existing != null) {
-      return p.posix.relative(existing.href, from: fromDir);
-    }
-    final type = epubPictureMime(p.extension(absolutePath).toLowerCase());
-    if (type == null) return null;
-    final at = _picturesInOrder.length + 1;
-    final extension = p.extension(absolutePath).toLowerCase();
-    final href = '$epubImageDir/img-$at$extension';
-    final picture = (id: 'img-$at', href: href, path: absolutePath);
-    _pictures[absolutePath] = picture;
-    _picturesInOrder.add(picture);
-    await _store(absolutePath, href);
+    final existing = hrefOf(fromDir, absolutePath);
+    if (existing != null) return existing;
+    final href = _numbered(absolutePath);
+    if (href == null) return null;
+    await _container.addStored(href, absolutePath);
     return p.posix.relative(href, from: fromDir);
   }
 
-  /// Writes the picture at [absolutePath] into the container as [href],
-  /// stored, not deflated (#1305): a PNG, a JPEG, a GIF or a WebP is
-  /// compressed already, and deflating it again costs the time it takes and
-  /// saves nothing. Text entries stay deflated.
-  Future<void> _store(String absolutePath, String href) async {
-    final input = InputFileStream(absolutePath);
-    try {
-      _encoder.addArchiveFile(
-        ArchiveFile.stream(href, input)..compression = CompressionType.none,
-      );
-    } finally {
-      await input.close();
-    }
+  /// [imageHref] for a picture that is no file: [bytes], named [name], which
+  /// the book knows it by.
+  String? imageBytesHref(String fromDir, String name, Uint8List bytes) {
+    final existing = hrefOf(fromDir, name);
+    if (existing != null) return existing;
+    final href = _numbered(name);
+    if (href == null) return null;
+    _storeBytes(bytes, href);
+    return p.posix.relative(href, from: fromDir);
   }
+
+  /// The URL, from a chapter in [fromDir], of the picture at [path] — or
+  /// named so — when the book has it already.
+  String? hrefOf(String fromDir, String path) {
+    final existing = _pictures[path];
+    return existing == null
+        ? null
+        : p.posix.relative(existing.href, from: fromDir);
+  }
+
+  /// The place of the next picture, the one at [path], entered in the
+  /// manifest; null when its type is not one an EPUB carries.
+  String? _numbered(String path) {
+    final extension = p.extension(path).toLowerCase();
+    if (epubPictureMime(extension) == null) return null;
+    final at = _picturesInOrder.length + 1;
+    final href = '$epubImageDir/img-$at$extension';
+    final picture = (id: 'img-$at', href: href, path: path);
+    _pictures[path] = picture;
+    _picturesInOrder.add(picture);
+    return href;
+  }
+
+  /// Writes the picture [bytes] into the container as [href], stored, not
+  /// deflated (#1305), as one on the disk is: a PNG, a JPEG, a GIF or a WebP
+  /// is compressed already, and deflating it again costs the time it takes and
+  /// saves nothing. Text entries stay deflated.
+  void _storeBytes(Uint8List bytes, String href) => _container.add(
+    ArchiveFile.bytes(href, bytes)..compression = CompressionType.none,
+  );
 
   /// Adds one chapter, in spine order. [href] is container-relative (its
   /// folder, normally `text/`, mirrors the tree, so the links between
@@ -175,7 +208,7 @@ final class EpubBook {
       body: body,
       language: _language,
     );
-    _encoder.addArchiveFile(ArchiveFile.string(href, xhtml));
+    _container.add(ArchiveFile.string(href, xhtml));
     _chapters.add((
       id: id,
       href: href,
@@ -190,17 +223,15 @@ final class EpubBook {
   Future<void> close() async {
     if (_closed) return;
     _closed = true;
-    _encoder.addArchiveFile(
+    _container.add(
       ArchiveFile.string(
         '$epubOpfDir/style.css',
         _hasBoard ? '$pageStyle$kanbanEpubStyle' : pageStyle,
       ),
     );
-    _encoder.addArchiveFile(
-      ArchiveFile.string('$epubOpfDir/fonts.css', _fonts ?? ''),
-    );
+    _container.add(ArchiveFile.string('$epubOpfDir/fonts.css', _fonts ?? ''));
     if (_cover != null) {
-      _encoder.addArchiveFile(
+      _container.add(
         ArchiveFile.string(
           '$epubOpfDir/cover.xhtml',
           epubCoverXhtml(
@@ -211,13 +242,13 @@ final class EpubBook {
         ),
       );
     }
-    _encoder.addArchiveFile(
+    _container.add(
       ArchiveFile.string(
         '$epubOpfDir/nav.xhtml',
         epubNavXhtml(chapters: _chapters, title: _title, language: _language),
       ),
     );
-    _encoder.addArchiveFile(
+    _container.add(
       ArchiveFile.string(
         '$epubOpfDir/content.opf',
         epubContentOpf(
@@ -231,6 +262,6 @@ final class EpubBook {
         ),
       ),
     );
-    await _encoder.close();
+    await _container.close();
   }
 }

@@ -34,6 +34,7 @@ import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/process_run.dart';
 import 'package:niman/src/export/epub_book.dart';
+import 'package:niman/src/export/epub_container.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_tree_book.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
@@ -511,7 +512,7 @@ Future<void> _exportTree(TreeExportRequest request) async {
   }
   final book = request.format == ExportTreeFormat.epub
       ? await EpubBook.start(
-          path: request.zipPath,
+          container: EpubFileContainer(request.zipPath),
           title: p.basename(request.dir),
           language: request.language,
           libraryPath: request.libraryPath,
@@ -637,7 +638,7 @@ Future<void> _exportTree(TreeExportRequest request) async {
   } finally {
     stop.close();
     cancel.close();
-    await web?.close();
+    web?.close();
     try {
       scratch?.deleteSync(recursive: true);
     } on FileSystemException {

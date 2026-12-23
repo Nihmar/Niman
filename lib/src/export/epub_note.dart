@@ -8,7 +8,6 @@
 /// to point at, exactly as on a page exported on its own.
 library;
 
-import 'dart:io';
 import 'dart:isolate';
 
 import 'package:meta/meta.dart';
@@ -18,6 +17,7 @@ import 'package:niman/src/export/epub_note_writer.dart';
 import 'package:niman/src/export/export_note.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:path/path.dart' as p;
 
@@ -30,15 +30,17 @@ const AppLogger _log = AppLogger(name: 'export');
 ///
 /// What only the UI isolate can do happens here — resolving the cover and
 /// the pictures against the link index ([linkSource]) — and the container is
-/// written on a background isolate (#1305): the pictures are read and
-/// stored, the page typeset and cut into chapters, and the book read back
-/// there, never here.
+/// made on a background isolate (#1305), in memory: the pictures are read and
+/// stored and the page typeset and cut into chapters there, never here.
 ///
-/// [scratch] is where the container is built, a temp directory of its own
-/// when null. [isCancelled] is asked before the pictures are resolved and
-/// again while the container is written, at the stages a stop can land
-/// between — before the book, between its pictures, after the page is
-/// built — and answers with [EpubExportCancelled] rather than a file.
+/// [held] are the pictures of a note that is on no disk (a web page made a
+/// book, #1548): they are its only ones, and [root] and [linkSource] are not
+/// looked in. The export spends them.
+///
+/// [isCancelled] is asked before the pictures are resolved and again while
+/// the container is made, at the stages a stop can land between — before the
+/// book, between its pictures, after the page is built — and answers with
+/// [EpubExportCancelled] rather than a file.
 /// [todoBlocks] are the lists the note's `todo` fences are at this moment
 /// (#1152). [writerProbe] is told, by a test, which isolate writes.
 Future<ExportPayload> exportNoteEpub({
@@ -48,67 +50,56 @@ Future<ExportPayload> exportNoteEpub({
   required String root,
   required String language,
   LinkSource? linkSource,
-  Directory? scratch,
+  HeldPictures? held,
   bool Function()? isCancelled,
   PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
   bool kanban = false,
   @visibleForTesting SendPort? writerProbe,
 }) async {
   if (isCancelled?.call() ?? false) throw const EpubExportCancelled();
-  final dir = scratch ?? await Directory.systemTemp.createTemp('niman-epub-');
-  try {
-    final file = p.join(dir.path, '${p.basenameWithoutExtension(path)}.epub');
-    final coverTarget = epubMetadataOf(text).cover;
-    final cover = coverTarget == null
-        ? null
-        : await ExportSources.picturePath(
-            target: coverTarget,
-            notePath: p.join(root, path),
-            root: root,
-            linkSource: linkSource,
-          );
-    if (isCancelled?.call() ?? false) throw const EpubExportCancelled();
-    final pictures = await ExportSources.imagePaths(
+  final coverTarget = epubMetadataOf(text).cover;
+  final cover = coverTarget == null
+      ? null
+      : await ExportSources.picturePath(
+          target: coverTarget,
+          notePath: p.join(root, path),
+          root: root,
+          linkSource: linkSource,
+          held: held,
+        );
+  if (isCancelled?.call() ?? false) throw const EpubExportCancelled();
+  final pictures = await ExportSources.imagePaths(
+    text: text,
+    notePath: p.join(root, path),
+    root: root,
+    linkSource: linkSource,
+    held: held,
+  );
+  final written = await writeNoteEpubInBackground(
+    (
       text: text,
-      notePath: p.join(root, path),
-      root: root,
-      linkSource: linkSource,
-    );
-    final written = await writeNoteEpubInBackground(
-      (
-        file: file,
-        text: text,
-        title: title,
-        libraryPath: path,
-        language: language,
-        cover: cover,
-        pictures: pictures,
-        todoBlocks: todoBlocks,
-        kanban: kanban,
-      ),
-      isCancelled: isCancelled,
-      probe: writerProbe,
-    );
-    // A diagnostic for a formula that never shows (#303): what the chapter
-    // written into the container carries.
-    _log.info(
-      'epub "$title": ${written.formulas} formulas drawn, '
-      '${written.sources} left as source',
-    );
-    if (isCancelled?.call() ?? false) throw const EpubExportCancelled();
-    return (
-      name: '${p.basenameWithoutExtension(path)}.epub',
-      bytes: written.bytes.materialize().asUint8List(),
-      mimeType: 'application/epub+zip',
-    );
-  } finally {
-    if (scratch == null) {
-      try {
-        await dir.delete(recursive: true);
-      } on FileSystemException {
-        // The scratch is a temp directory: a failed sweep is not the
-        // export's failure.
-      }
-    }
-  }
+      title: title,
+      libraryPath: path,
+      language: language,
+      cover: cover,
+      pictures: pictures,
+      held: held,
+      todoBlocks: todoBlocks,
+      kanban: kanban,
+    ),
+    isCancelled: isCancelled,
+    probe: writerProbe,
+  );
+  // A diagnostic for a formula that never shows (#303): what the chapter
+  // written into the container carries.
+  _log.info(
+    'epub "$title": ${written.formulas} formulas drawn, '
+    '${written.sources} left as source',
+  );
+  if (isCancelled?.call() ?? false) throw const EpubExportCancelled();
+  return (
+    name: '${p.basenameWithoutExtension(path)}.epub',
+    bytes: written.bytes.materialize().asUint8List(),
+    mimeType: 'application/epub+zip',
+  );
 }

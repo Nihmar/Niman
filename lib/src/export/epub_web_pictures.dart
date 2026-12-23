@@ -7,9 +7,10 @@
 /// address once, with the capture's own download and limits
 /// (`capture_pictures.dart`): at most [maxCapturedPictures] pictures a book,
 /// each under [maxCapturedPictureBytes], [parallelPictureDownloads] at a
-/// time, each given `timeout`. What came is kept in a scratch folder, named
-/// by its bytes' SHA-256, and handed to the book as a file; the type is read
-/// from the bytes, so a server's wrong `Content-Type` makes no wrong entry.
+/// time, each given `timeout`. What came goes into the book as bytes, named
+/// by their SHA-256, so the same picture from two addresses is there once; the
+/// type is read from the bytes, so a server's wrong `Content-Type` makes no
+/// wrong entry. No file is written but the book.
 ///
 /// A picture that does not come — offline, an error status, too large, not a
 /// type an EPUB carries — is simply absent from the answer: the page draws
@@ -28,7 +29,6 @@ import 'package:niman/src/capture/capture_pictures.dart';
 import 'package:niman/src/epub/epub_picture_type.dart';
 import 'package:niman/src/export/epub_book.dart';
 import 'package:niman/src/export/picture_mime.dart';
-import 'package:path/path.dart' as p;
 
 const Duration _poll = Duration(milliseconds: 25);
 
@@ -68,9 +68,10 @@ final class EpubWebPictures {
 
   final PictureFetcher? _fetch;
   HttpClient? _client;
-  Future<Directory>? _scratch;
-  final Map<String, Future<void>> _written = <String, Future<void>>{};
-  final Map<String, Future<String?>> _paths = <String, Future<String?>>{};
+
+  /// The name each address that came is in the book by; null for one that
+  /// did not come. An address is tried once a book.
+  final Map<String, String?> _names = <String, String?>{};
 
   /// The addresses among [targets] a book downloads: web pictures, as the
   /// note wrote them. A local file, a `data:` address or an `ftp:` one is
@@ -91,51 +92,72 @@ final class EpubWebPictures {
     Iterable<String> targets,
   ) async {
     final urls = webTargets(targets).toSet().toList();
-    final files = <String, String>{};
+    // The book numbers its pictures as they are added, which is the note's
+    // order: one that comes before those above it waits for them, and is let
+    // go once it is in the book.
+    final waiting = <int, FetchedPicture?>{};
+    final images = <String, String>{};
     var next = 0;
+    var placed = 0;
+    void place() {
+      _check();
+      while (waiting.containsKey(placed)) {
+        final picture = waiting.remove(placed);
+        final url = urls[placed++];
+        final href = picture == null
+            ? _known(book, fromDir, url)
+            : _put(book, fromDir, url, picture);
+        if (href != null) images[url] = href;
+      }
+    }
+
     Future<void> worker() async {
       while (next < urls.length) {
-        final url = urls[next++];
-        final path = await _pathOf(url);
-        if (path != null) files[url] = path;
+        final at = next++;
+        waiting[at] = await _fetchOnce(urls[at]);
+        place();
       }
     }
 
     await Future.wait([
       for (var i = 0; i < parallelPictureDownloads; i++) worker(),
     ]);
-    // Added in the note's order: the book numbers its pictures as they come.
-    final images = <String, String>{};
-    for (final url in urls) {
-      final path = files[url];
-      if (path == null) continue;
-      final href = await book.imageHref(fromDir, path);
-      if (href != null) images[url] = href;
-    }
     return images;
   }
 
-  /// Ends the downloads: a connection still open is dropped and the scratch
-  /// folder is deleted.
-  Future<void> close() async {
-    _client?.close(force: true);
-    final scratch = _scratch;
-    if (scratch == null) return;
-    try {
-      await (await scratch).delete(recursive: true);
-    } on Object {
-      // A temp folder left behind is not the export's failure.
-    }
-  }
+  /// Ends the downloads: a connection still open is dropped.
+  void close() => _client?.close(force: true);
 
-  Future<String?> _pathOf(String url) {
+  void _check() {
     if (isCancelled()) throw const EpubPicturesStopped();
-    return _paths[url] ??= _paths.length >= maxDownloads
-        ? Future<String?>.value()
-        : _download(url);
   }
 
-  Future<String?> _download(String url) async {
+  /// The picture of [url] as it is in [book] from an earlier chapter.
+  String? _known(EpubBook book, String fromDir, String url) {
+    final name = _names[url];
+    return name == null ? null : book.hrefOf(fromDir, name);
+  }
+
+  String? _put(
+    EpubBook book,
+    String fromDir,
+    String url,
+    FetchedPicture picture,
+  ) {
+    final name = '${sha256.convert(picture.bytes)}${picture.extension}';
+    _names[url] = name;
+    return book.imageBytesHref(fromDir, name, picture.bytes);
+  }
+
+  /// The picture at [url], the first time it is asked for; null when it was
+  /// asked for before, when the book has tried all it may, and when it does
+  /// not come or is of a type an EPUB does not carry.
+  Future<FetchedPicture?> _fetchOnce(String url) async {
+    _check();
+    if (_names.containsKey(url)) return null;
+    final full = _names.length >= maxDownloads;
+    _names[url] = null;
+    if (full) return null;
     final FetchedPicture? picture;
     try {
       picture = await _stoppable(
@@ -150,16 +172,7 @@ final class EpubWebPictures {
     if (picture == null) return null;
     final extension = epubPictureExtension('', picture.bytes);
     if (epubPictureMime(extension) == null) return null;
-    final scratch = await (_scratch ??= Directory.systemTemp.createTemp(
-      'niman-epub-web-',
-    ));
-    final file = File(
-      p.join(scratch.path, '${sha256.convert(picture.bytes)}$extension'),
-    );
-    // Downloads run side by side: the same bytes from two addresses are
-    // written once, and the second waits for the first.
-    await (_written[file.path] ??= file.writeAsBytes(picture.bytes));
-    return file.path;
+    return (bytes: picture.bytes, extension: extension);
   }
 
   /// [download]'s answer, or [EpubPicturesStopped] as soon as the export is

@@ -21,6 +21,7 @@ import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/picture_mime.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/links/embed_path.dart';
+import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:path/path.dart' as p;
 
@@ -80,12 +81,13 @@ abstract final class ExportSources {
   /// The pictures [text] shows, resolved to the file each one is, by the
   /// target as written: what a container that carries the pictures
   /// themselves (the EPUB, #303) copies in, and the one resolution every
-  /// page paths its pictures from.
+  /// page paths its pictures from. With [held] each is a path in it.
   static Future<Map<String, String>> imagePaths({
     required String text,
     required String notePath,
     required String root,
     LinkSource? linkSource,
+    HeldPictures? held,
   }) async {
     final paths = <String, String>{};
     for (final target in pictureTargets(text)) {
@@ -94,6 +96,7 @@ abstract final class ExportSources {
         notePath: notePath,
         root: root,
         linkSource: linkSource,
+        held: held,
       );
       if (path == null) {
         _log.warning('picture not found: "$target" in $notePath');
@@ -293,13 +296,16 @@ abstract final class ExportSources {
   /// One picture target resolved to the file it is, or null.
   ///
   /// The rule every page resolves its pictures with, for a caller that
-  /// needs a single one: the cover a note's frontmatter named (#303).
+  /// needs a single one: the cover a note's frontmatter named (#303). With
+  /// [held], the note's pictures are those and no file is one.
   static Future<String?> picturePath({
     required String target,
     required String notePath,
     required String root,
     LinkSource? linkSource,
+    HeldPictures? held,
   }) async {
+    if (held != null) return held.pathOf(target);
     final path = await resolveEmbedPath(target, notePath, root, linkSource);
     if (path != null) return path;
     try {
