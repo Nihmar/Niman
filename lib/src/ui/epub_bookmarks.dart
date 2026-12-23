@@ -319,6 +319,7 @@ final class EpubBookmarks extends ChangeNotifier implements ReaderBookmarks {
       ..showSnackBar(
         SnackBar(
           key: const Key('bookmark-removed'),
+          persist: false,
           content: Text(AppStrings.bookmarkRemoved),
           action: SnackBarAction(
             label: AppStrings.actionUndo,

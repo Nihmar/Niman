@@ -1578,6 +1578,18 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    testWidgets('what says one was taken away goes by itself', (tester) async {
+      marks.marks = [at(one, 0)];
+      await open(tester);
+      await tester.tap(button());
+      await tester.pumpAndSettle();
+      expect(removed(), findsOneWidget);
+      await tester.pump(tester.widget<SnackBar>(removed()).duration);
+      await tester.pumpAndSettle();
+      expect(removed(), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('the button is filled while a bookmark is on screen', (
       tester,
     ) async {
