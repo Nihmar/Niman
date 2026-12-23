@@ -50,7 +50,8 @@ It landed alone, as schema 15: #1529 and the links to notes in properties
   it, so a date or a version is none.
 - **A path is read beside the note, then in the library**, as a Markdown href
   is. **`[[…]]` in a property is read as a wikilink**, as the notes about a
-  file read theirs (`CompanionNotes.queryOf`): the index, the rename and the
+  file read theirs (`CompanionNotes.queryOf`), and so is a path on its own in
+  `annotates:`: the index, the rename and the
   readers have to agree on the file. An edge of these three kinds never
   points at a note.
 - **A file's name before a note's.** `map.png` is the file even with a

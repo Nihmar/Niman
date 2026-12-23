@@ -123,7 +123,10 @@ final class LinkRetarget {
   String? property(PropertyFile file) {
     switch (file.link) {
       case final WikiLink link:
-        return wikiLink(link);
+        final moved = wikiLink(link);
+        return moved == null || !file.bare
+            ? moved
+            : moved.substring(2, moved.length - 2);
       case final MarkdownLink link:
         final moved = destination(link);
         final span = link.hrefSpan;

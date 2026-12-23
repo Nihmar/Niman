@@ -20,8 +20,8 @@ enum LinkKind {
   prop,
 
   /// A file a property names by a wikilink, `ocr: "[[Lease.pdf]]"` (#1579):
-  /// a name, looked for as any wikilink is, as the readers of `ocr:` and
-  /// `annotates:` do.
+  /// a name, looked for as any wikilink is. A path on its own in `annotates:`
+  /// is one too, as its reader has it.
   propWiki;
 
   /// The kind stored as [name].

@@ -41,8 +41,12 @@ final class PropertyFile {
   final String target;
 
   /// The link the value is — `[[…]]`, `![[…]]`, `[t](p)` — or null for a
-  /// path written on its own.
+  /// path written on its own. One in a property of [_byName] is a wikilink
+  /// without its brackets ([bare]).
   final ParsedLink? link;
+
+  /// Whether [link] is a wikilink written without its brackets.
+  bool get bare => link is WikiLink && !text.contains('[[');
 
   /// How the index tells its edge.
   LinkKind get kind => link is WikiLink ? LinkKind.propWiki : LinkKind.prop;
@@ -97,6 +101,11 @@ final class PropertyFile {
 /// not a use of the picture.
 const Set<String> _names = {'title', 'aliases', 'tags'};
 
+/// The keys whose path, written on its own, is read as `[[…]]` is: the one
+/// `CompanionNotes.queryOf` reads. Its reader, the index and a rename have to
+/// mean the same file.
+const Set<String> _byName = {'annotates'};
+
 /// The files named in the properties of the note [text], their offsets in
 /// it; none when it has no frontmatter, or one that does not parse.
 List<PropertyFile> propertyFilesOf(String text) {
@@ -117,6 +126,7 @@ List<PropertyFile> propertyFilesIn(YamlMap document, {int offset = 0}) {
     String text,
     ScalarStyle? style, {
     required bool inFlow,
+    required bool byName,
   }) {
     final raw = node.span.text;
     // The `&anchor` and the `!tag` before a scalar stay where they are.
@@ -132,28 +142,29 @@ List<PropertyFile> propertyFilesIn(YamlMap document, {int offset = 0}) {
       written: raw.substring(skipped),
       style: style,
       inFlow: inFlow,
+      byName: byName,
     );
     if (file != null) found[start] = file;
   }
 
-  void walk(YamlNode node, {required bool inFlow}) {
+  void walk(YamlNode node, {required bool inFlow, required bool byName}) {
     switch (node) {
       case YamlMap(:final nodes, :final style):
         final flow = inFlow || style == CollectionStyle.FLOW;
         for (final child in nodes.values) {
-          walk(child, inFlow: flow);
+          walk(child, inFlow: flow, byName: byName);
         }
       case YamlList(:final nodes, :final style):
         if (_unquotedLink(node) case final link?) {
-          add(node, link, null, inFlow: inFlow);
+          add(node, link, null, inFlow: inFlow, byName: byName);
           return;
         }
         final flow = inFlow || style == CollectionStyle.FLOW;
         for (final child in nodes) {
-          walk(child, inFlow: flow);
+          walk(child, inFlow: flow, byName: byName);
         }
       case YamlScalar(:final String value, :final style):
-        add(node, value, style, inFlow: inFlow);
+        add(node, value, style, inFlow: inFlow, byName: byName);
       case YamlNode():
         break;
     }
@@ -161,7 +172,8 @@ List<PropertyFile> propertyFilesIn(YamlMap document, {int offset = 0}) {
 
   for (final MapEntry(key: name, value: node) in document.nodes.entries) {
     final key = '${name is YamlNode ? name.value : name}'.trim().toLowerCase();
-    if (!_names.contains(key)) walk(node, inFlow: false);
+    if (_names.contains(key)) continue;
+    walk(node, inFlow: false, byName: _byName.contains(key));
   }
   return found.values.toList();
 }
@@ -182,12 +194,13 @@ PropertyFile? _fileOf(
   required String written,
   required ScalarStyle? style,
   required bool inFlow,
+  required bool byName,
 }) {
   if (text.isEmpty || text.contains('\n')) return null;
   final block = style == ScalarStyle.LITERAL || style == ScalarStyle.FOLDED;
   // A block's line folded over several is not written as it reads.
   if (block && !written.endsWith(text)) return null;
-  final link = _linkOf(text);
+  final link = _linkOf(text) ?? (byName ? _bareLinkOf(text) : null);
   final target = switch (link) {
     null => _hrefOfPath(text),
     WikiLink(:final ref) => _hasExtension(ref.target) ? ref.target : null,
@@ -214,6 +227,12 @@ ParsedLink? _linkOf(String text) {
   final link = links.single;
   return link.start == 0 && link.end == text.length ? link : null;
 }
+
+/// The wikilink the path [text], written on its own, stands for; null for an
+/// address.
+WikiLink? _bareLinkOf(String text) => LinkPaths.hasScheme(text)
+    ? null
+    : WikiLink(start: 0, end: text.length, ref: parseWikiRef(text));
 
 /// The path [text], written on its own, as a href; null when it is no path of
 /// a file: an address, a number, a date, a word.
