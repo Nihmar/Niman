@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/calendar/calendar_source.dart';
+import 'package:niman/src/convert/page_epub_job.dart';
 import 'package:niman/src/core/app_theme.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/launch_requests.dart';
@@ -307,6 +308,7 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
                     // root.
                     epubMetadataProblem: ref.read(epubMetadataProblemProvider),
                     epubExport: ref.read(epubNoteExportProvider),
+                    pageEpub: exportPageEpub,
                     outsideFiles: ref.read(outsideFilesProvider),
                     launchRequests: ref.read(launchRequestsProvider),
                     targets: ref.read(widgetTargetServiceProvider),

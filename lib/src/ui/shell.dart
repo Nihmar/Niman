@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/calendar/calendar_source.dart';
+import 'package:niman/src/convert/page_epub_export.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/frame_cost.dart';
 import 'package:niman/src/core/launch_requests.dart';
@@ -142,6 +143,7 @@ final class LibraryShell extends ConsumerStatefulWidget {
     required this.pdfEngineLookup,
     required this.epubMetadataProblem,
     required this.epubExport,
+    required this.pageEpub,
     required this.outsideFiles,
     required this.launchRequests,
     required this.targets,
@@ -225,6 +227,10 @@ final class LibraryShell extends ConsumerStatefulWidget {
   /// Builds a note's EPUB book (#303); a seam, so a widget test can watch
   /// the working dialog without the real builder's isolate.
   final EpubNoteExport epubExport;
+
+  /// Builds a web page directly into its EPUB in one worker; null keeps the
+  /// generic note-then-EPUB path.
+  final PageEpubExport? pageEpub;
 
   /// The files open outside any library (#77).
   final OutsideFiles outsideFiles;
@@ -566,6 +572,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     seams: ExportSeams(
       pdfPrinter: widget.pdfPrinter,
       epubExport: widget.epubExport,
+      pageEpub: widget.pageEpub,
       saveExportFile: widget.saveExportFile,
       pickExportFolder: widget.pickExportFolder,
       wide: () => _wide,
