@@ -831,6 +831,9 @@ final class JapaneseStrings extends Strings {
   String get epubDetailsLanguageWrong => 'ja、en、pt-BR のような言語コードを入力してください。';
 
   @override
+  String epubDetailsIdentifier(String id) => '識別子: $id';
+
+  @override
   String get epubDetailsSubjects => '件名';
 
   @override

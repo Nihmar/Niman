@@ -934,6 +934,9 @@ final class DanishStrings extends Strings {
       'Skriv en sprogkode, for eksempel da, en eller pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Emner';
 
   @override

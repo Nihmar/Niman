@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:niman/src/epub/details/epub_details.dart';
 import 'package:niman/src/ui/dictionaries/dictionary_names.dart';
 import 'package:niman/src/ui/shelf/details/author_fields.dart';
 import 'package:niman/src/ui/shelf/details/details_draft.dart';
@@ -78,17 +79,25 @@ final class DetailsForm extends StatelessWidget {
       ),
       _gap,
       SubjectFields(draft: draft),
-      if (draft.was.isbn.isNotEmpty) ...[
+      if (_identifier case final identifier?) ...[
         _gap,
         SelectableText(
-          'ISBN ${draft.was.isbn}',
-          key: const Key('details-isbn'),
+          identifier,
+          key: const Key('details-identifier'),
           style: Theme.of(context).textTheme.bodyMedium
               ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
       ],
     ],
   );
+
+  /// What identifies the book, which is shown and not changed.
+  String? get _identifier => switch (draft.was) {
+    EpubDetails(:final isbn) when isbn.isNotEmpty => 'ISBN $isbn',
+    EpubDetails(:final identifier) when identifier.isNotEmpty =>
+      AppStrings.epubDetailsIdentifier(identifier),
+    _ => null,
+  };
 
   Widget _series() => _suggested(
     key: 'details-series',

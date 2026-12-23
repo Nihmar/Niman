@@ -998,6 +998,9 @@ final class CroatianStrings extends Strings {
       'Upišite kôd jezika, na primjer hr, en ili pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Teme';
 
   @override

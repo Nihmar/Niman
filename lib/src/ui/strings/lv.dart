@@ -923,6 +923,9 @@ final class LatvianStrings extends Strings {
       'Ierakstiet valodas kodu, piemēram, lv, en vai pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikators: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temati';
 
   @override

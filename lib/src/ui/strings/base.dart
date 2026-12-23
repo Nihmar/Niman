@@ -387,6 +387,7 @@ abstract base class Strings {
   String get epubDetailsYearWrong;
   String get epubDetailsPublisher;
   String get epubDetailsLanguageWrong;
+  String epubDetailsIdentifier(String id);
   String get epubDetailsSubjects;
   String get epubDetailsAddSubject;
   String get epubDetailsDescriptionNote;

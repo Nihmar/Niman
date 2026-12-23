@@ -122,6 +122,7 @@ final class DetailsDraft extends ChangeNotifier {
     descriptionHasMarkup: _was.descriptionHasMarkup,
     subjects: [..._subjects, subject.text],
     isbn: _was.isbn,
+    identifier: _was.identifier,
   ).tidied;
 
   /// The fields that say something else than the book.

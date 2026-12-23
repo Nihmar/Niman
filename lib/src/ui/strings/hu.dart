@@ -920,6 +920,9 @@ final class HungarianStrings extends Strings {
       'Írj egy nyelvkódot, például hu, en vagy pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Azonosító: $id';
+
+  @override
   String get epubDetailsSubjects => 'Témák';
 
   @override

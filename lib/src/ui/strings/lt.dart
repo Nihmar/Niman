@@ -966,6 +966,9 @@ final class LithuanianStrings extends Strings {
       'Įrašykite kalbos kodą, pavyzdžiui, lt, en arba pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikatorius: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temos';
 
   @override

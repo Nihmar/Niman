@@ -977,6 +977,9 @@ final class RomanianStrings extends Strings {
       'Scrie un cod de limbă, de exemplu ro, en sau pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Subiecte';
 
   @override

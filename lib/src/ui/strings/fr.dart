@@ -973,6 +973,9 @@ final class FrenchStrings extends Strings {
       'Écrivez un code de langue, par exemple fr, en ou pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifiant : $id';
+
+  @override
   String get epubDetailsSubjects => 'Sujets';
 
   @override

@@ -968,6 +968,9 @@ final class GreekStrings extends Strings {
       'Γράψτε έναν κωδικό γλώσσας, για παράδειγμα el, en ή pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Αναγνωριστικό: $id';
+
+  @override
   String get epubDetailsSubjects => 'Θέματα';
 
   @override

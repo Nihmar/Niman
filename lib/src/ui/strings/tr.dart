@@ -897,6 +897,9 @@ final class TurkishStrings extends Strings {
       'tr, en veya pt-BR gibi bir dil kodu yazın.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Tanımlayıcı: $id';
+
+  @override
   String get epubDetailsSubjects => 'Konular';
 
   @override

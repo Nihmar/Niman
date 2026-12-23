@@ -986,6 +986,9 @@ final class SerbianStrings extends Strings {
       'Упишите код језика, на пример sr, en или pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Идентификатор: $id';
+
+  @override
   String get epubDetailsSubjects => 'Теме';
 
   @override

@@ -993,6 +993,9 @@ final class PolishStrings extends Strings {
       'Wpisz kod języka, na przykład pl, en lub pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identyfikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Tematy';
 
   @override

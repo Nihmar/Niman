@@ -929,6 +929,9 @@ final class EnglishStrings extends Strings {
       'Write a language code, such as en, it or pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifier: $id';
+
+  @override
   String get epubDetailsSubjects => 'Subjects';
 
   @override

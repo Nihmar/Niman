@@ -495,6 +495,8 @@ final class AppStrings {
   static String get epubDetailsYearWrong => _s.epubDetailsYearWrong;
   static String get epubDetailsPublisher => _s.epubDetailsPublisher;
   static String get epubDetailsLanguageWrong => _s.epubDetailsLanguageWrong;
+  static String epubDetailsIdentifier(String id) =>
+      _s.epubDetailsIdentifier(id);
   static String get epubDetailsSubjects => _s.epubDetailsSubjects;
   static String get epubDetailsAddSubject => _s.epubDetailsAddSubject;
   static String get epubDetailsDescriptionNote => _s.epubDetailsDescriptionNote;

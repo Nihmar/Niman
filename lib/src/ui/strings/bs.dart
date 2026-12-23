@@ -988,6 +988,9 @@ final class BosnianStrings extends Strings {
       'Upišite kod jezika, na primjer bs, en ili pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Teme';
 
   @override

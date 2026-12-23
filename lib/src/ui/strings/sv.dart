@@ -945,6 +945,9 @@ final class SwedishStrings extends Strings {
       'Skriv en språkkod, till exempel sv, en eller pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifierare: $id';
+
+  @override
   String get epubDetailsSubjects => 'Ämnen';
 
   @override

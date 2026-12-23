@@ -950,6 +950,9 @@ final class SpanishStrings extends Strings {
       'Escribe un código de idioma, por ejemplo es, en o pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificador: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temas';
 
   @override

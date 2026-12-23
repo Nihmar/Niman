@@ -945,6 +945,9 @@ final class GalicianStrings extends Strings {
       'Escribe un código de lingua, por exemplo gl, en ou pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificador: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temas';
 
   @override

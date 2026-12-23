@@ -933,6 +933,9 @@ final class NorwegianStrings extends Strings {
       'Skriv en språkkode, for eksempel nb, en eller pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Emner';
 
   @override

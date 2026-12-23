@@ -941,6 +941,9 @@ final class BasqueStrings extends Strings {
       'Idatzi hizkuntza-kode bat, adibidez eu, en edo pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikatzailea: $id';
+
+  @override
   String get epubDetailsSubjects => 'Gaiak';
 
   @override

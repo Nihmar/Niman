@@ -937,6 +937,9 @@ final class AlbanianStrings extends Strings {
       'Shkruani një kod gjuhe, për shembull sq, en ose pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikuesi: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temat';
 
   @override

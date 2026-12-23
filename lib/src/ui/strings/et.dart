@@ -929,6 +929,9 @@ final class EstonianStrings extends Strings {
       'Kirjuta keelekood, näiteks et, en või pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikaator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Teemad';
 
   @override

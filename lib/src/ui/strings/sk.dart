@@ -961,6 +961,9 @@ final class SlovakStrings extends Strings {
       'Napíšte kód jazyka, napríklad sk, en alebo pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikátor: $id';
+
+  @override
   String get epubDetailsSubjects => 'Témy';
 
   @override

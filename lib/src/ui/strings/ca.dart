@@ -951,6 +951,9 @@ final class CatalanStrings extends Strings {
       'Escriviu un codi de llengua, per exemple ca, en o pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificador: $id';
+
+  @override
   String get epubDetailsSubjects => 'Temes';
 
   @override

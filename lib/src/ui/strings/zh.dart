@@ -822,6 +822,9 @@ final class ChineseStrings extends Strings {
   String get epubDetailsLanguageWrong => '请输入语言代码，例如 zh、en 或 pt-BR。';
 
   @override
+  String epubDetailsIdentifier(String id) => '标识符：$id';
+
+  @override
   String get epubDetailsSubjects => '主题';
 
   @override

@@ -948,6 +948,9 @@ final class IcelandicStrings extends Strings {
       'Skrifaðu tungumálakóða, til dæmis is, en eða pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Auðkenni: $id';
+
+  @override
   String get epubDetailsSubjects => 'Efnisorð';
 
   @override

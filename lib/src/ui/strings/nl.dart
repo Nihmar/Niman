@@ -962,6 +962,9 @@ final class DutchStrings extends Strings {
       'Schrijf een taalcode, bijvoorbeeld nl, en of pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identificatie: $id';
+
+  @override
   String get epubDetailsSubjects => 'Onderwerpen';
 
   @override

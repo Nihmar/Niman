@@ -955,6 +955,9 @@ final class CzechStrings extends Strings {
       'Napište kód jazyka, například cs, en nebo pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikátor: $id';
+
+  @override
   String get epubDetailsSubjects => 'Témata';
 
   @override

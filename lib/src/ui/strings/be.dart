@@ -984,6 +984,9 @@ final class BelarusianStrings extends Strings {
       'Напішыце код мовы, напрыклад be, en або pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Ідэнтыфікатар: $id';
+
+  @override
   String get epubDetailsSubjects => 'Тэмы';
 
   @override

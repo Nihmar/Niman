@@ -961,6 +961,9 @@ final class GermanStrings extends Strings {
       'Schreibe einen Sprachcode, zum Beispiel de, en oder pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Kennung: $id';
+
+  @override
   String get epubDetailsSubjects => 'Themen';
 
   @override

@@ -956,6 +956,9 @@ final class SlovenianStrings extends Strings {
       'Vpišite kodo jezika, na primer sl, en ali pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Identifikator: $id';
+
+  @override
   String get epubDetailsSubjects => 'Teme';
 
   @override

@@ -988,6 +988,9 @@ final class UkrainianStrings extends Strings {
       'Напишіть код мови, наприклад uk, en або pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Ідентифікатор: $id';
+
+  @override
   String get epubDetailsSubjects => 'Теми';
 
   @override

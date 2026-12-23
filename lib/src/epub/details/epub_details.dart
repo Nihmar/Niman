@@ -21,6 +21,7 @@ final class EpubDetails {
     this.descriptionHasMarkup = false,
     this.subjects = const [],
     this.isbn = '',
+    this.identifier = '',
   });
 
   /// The title.
@@ -58,6 +59,10 @@ final class EpubDetails {
   /// Its ISBN, which is only read.
   final String isbn;
 
+  /// What identifies a book without an ISBN, as it writes it: a UUID, an
+  /// address. Only read: the fonts a book scrambles are scrambled with it.
+  final String identifier;
+
   /// These details with the [fields] of [other] in the place of their own.
   EpubDetails taking(EpubDetails other, Set<EpubDetailsField> fields) {
     EpubDetails of(EpubDetailsField field) =>
@@ -75,6 +80,7 @@ final class EpubDetails {
           .descriptionHasMarkup,
       subjects: of(EpubDetailsField.subjects).subjects,
       isbn: isbn,
+      identifier: identifier,
     );
   }
 
@@ -102,6 +108,7 @@ final class EpubDetails {
           if (_line(subject) case final text when text.isNotEmpty) text,
       }.toList(),
       isbn: isbn,
+      identifier: identifier,
     );
   }
 

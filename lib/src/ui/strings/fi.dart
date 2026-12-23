@@ -939,6 +939,9 @@ final class FinnishStrings extends Strings {
       'Kirjoita kielikoodi, esimerkiksi fi, en tai pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Tunniste: $id';
+
+  @override
   String get epubDetailsSubjects => 'Aiheet';
 
   @override

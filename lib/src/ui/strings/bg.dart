@@ -954,6 +954,9 @@ final class BulgarianStrings extends Strings {
       'Напишете код на език, например bg, en или pt-BR.';
 
   @override
+  String epubDetailsIdentifier(String id) => 'Идентификатор: $id';
+
+  @override
   String get epubDetailsSubjects => 'Теми';
 
   @override

@@ -916,6 +916,9 @@ final class HindiStrings extends Strings {
       'भाषा का कोड लिखें, जैसे hi, en या pt-BR।';
 
   @override
+  String epubDetailsIdentifier(String id) => 'पहचानकर्ता: $id';
+
+  @override
   String get epubDetailsSubjects => 'विषय';
 
   @override
