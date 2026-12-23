@@ -888,6 +888,9 @@ final class ItalianStrings extends Strings {
   String get epubCoverChoose => 'Scegli un’immagine…';
 
   @override
+  String get epubCoverFromLibrary => 'Dalla libreria…';
+
+  @override
   String get epubCoverPaste => 'Incolla un’immagine';
 
   @override

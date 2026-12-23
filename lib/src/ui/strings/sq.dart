@@ -868,6 +868,9 @@ final class AlbanianStrings extends Strings {
   String get epubCoverChoose => 'Zgjidh një imazh…';
 
   @override
+  String get epubCoverFromLibrary => 'Nga biblioteka…';
+
+  @override
   String get epubCoverPaste => 'Ngjit një imazh';
 
   @override

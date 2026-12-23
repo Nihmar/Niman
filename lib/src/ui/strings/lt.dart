@@ -898,6 +898,9 @@ final class LithuanianStrings extends Strings {
   String get epubCoverChoose => 'Pasirinkti paveikslėlį…';
 
   @override
+  String get epubCoverFromLibrary => 'Iš bibliotekos…';
+
+  @override
   String get epubCoverPaste => 'Įklijuoti paveikslėlį';
 
   @override

@@ -873,6 +873,9 @@ final class BasqueStrings extends Strings {
   String get epubCoverChoose => 'Aukeratu irudi bat…';
 
   @override
+  String get epubCoverFromLibrary => 'Liburutegitik…';
+
+  @override
   String get epubCoverPaste => 'Itsatsi irudi bat';
 
   @override

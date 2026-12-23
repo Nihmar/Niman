@@ -877,6 +877,9 @@ final class SwedishStrings extends Strings {
   String get epubCoverChoose => 'Välj en bild…';
 
   @override
+  String get epubCoverFromLibrary => 'Från biblioteket…';
+
+  @override
   String get epubCoverPaste => 'Klistra in en bild';
 
   @override

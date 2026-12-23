@@ -18,6 +18,7 @@ import 'package:niman/src/shelf/covers/epub_cover.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/shelf/cover/cover_picture_from_clipboard.dart';
 import 'package:niman/src/ui/shelf/cover/cover_picture_from_file.dart';
+import 'package:niman/src/ui/shelf/cover/cover_picture_from_library.dart';
 import 'package:niman/src/ui/shelf/cover/cover_picture_source.dart';
 import 'package:niman/src/ui/shelf/cover/set_cover_flow.dart';
 import 'package:niman/src/ui/shelf/cover/set_cover_seams.dart';
@@ -26,6 +27,7 @@ import 'package:path/path.dart' as p;
 
 import '../fakes/cover_pictures.dart';
 import '../fakes/epub_library.dart';
+import '../fakes/fake_library_session.dart';
 import '../fakes/fake_opds_server.dart';
 
 /// What the flow asks of a session: the library's folder and operations.
@@ -230,6 +232,51 @@ void main() {
     await tester.tap(paste);
     await until(tester, () => picture.evaluate().isNotEmpty);
     expect(error, findsNothing);
+  });
+
+  testWidgets('a picture of the library is chosen in its tree', (tester) async {
+    final session = FakeLibrarySession();
+    await session.open('library', create: true);
+    addTearDown(session.dispose);
+    await session.seedFile('Cover.png');
+    final read = <String>[];
+    await open(
+      tester,
+      more: [
+        CoverPictureFromLibrary(
+          session,
+          read: (path) async {
+            read.add(path);
+            return solidJpeg(30, 48);
+          },
+        ),
+      ],
+    );
+    await tester.tap(find.byKey(const Key('set-cover-library')));
+    final row = find.descendant(
+      of: find.byKey(const Key('note-picker')),
+      matching: find.textContaining('Cover'),
+    );
+    await until(tester, () => row.evaluate().isNotEmpty);
+    await tester.tap(row);
+    await until(tester, () => picture.evaluate().isNotEmpty);
+    expect(read, [p.join('library', 'Cover.png')]);
+    expect(enabled(tester), isTrue);
+  });
+
+  testWidgets('the app offers the device, the library and the clipboard', (
+    tester,
+  ) async {
+    final session = FakeLibrarySession();
+    addTearDown(session.dispose);
+    expect(
+      [for (final source in SetCoverSeams.of(session).sources) source.key],
+      const [
+        Key('set-cover-choose'),
+        Key('set-cover-library'),
+        Key('set-cover-paste'),
+      ],
+    );
   });
 
   testWidgets('another source is one more button', (tester) async {

@@ -367,6 +367,7 @@ abstract base class Strings {
   String get epubCoverCurrent;
   String get epubCoverNew;
   String get epubCoverChoose;
+  String get epubCoverFromLibrary;
   String get epubCoverPaste;
   String get epubCoverLink;
   String get epubCoverClipboardEmpty;

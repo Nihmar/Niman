@@ -899,6 +899,9 @@ final class GreekStrings extends Strings {
   String get epubCoverChoose => 'Επιλογή εικόνας…';
 
   @override
+  String get epubCoverFromLibrary => 'Από τη βιβλιοθήκη…';
+
+  @override
   String get epubCoverPaste => 'Επικόλληση εικόνας';
 
   @override

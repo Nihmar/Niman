@@ -850,6 +850,9 @@ final class HindiStrings extends Strings {
   String get epubCoverChoose => 'तस्वीर चुनें…';
 
   @override
+  String get epubCoverFromLibrary => 'लाइब्रेरी से…';
+
+  @override
   String get epubCoverPaste => 'तस्वीर चिपकाएँ';
 
   @override

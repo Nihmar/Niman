@@ -863,6 +863,9 @@ final class EnglishStrings extends Strings {
   String get epubCoverChoose => 'Choose a picture…';
 
   @override
+  String get epubCoverFromLibrary => 'From the library…';
+
+  @override
   String get epubCoverPaste => 'Paste a picture';
 
   @override

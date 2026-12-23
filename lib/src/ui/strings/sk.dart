@@ -894,6 +894,9 @@ final class SlovakStrings extends Strings {
   String get epubCoverChoose => 'Vybrať obrázok…';
 
   @override
+  String get epubCoverFromLibrary => 'Z knižnice…';
+
+  @override
   String get epubCoverPaste => 'Vložiť obrázok';
 
   @override

@@ -865,6 +865,9 @@ final class NorwegianStrings extends Strings {
   String get epubCoverChoose => 'Velg et bilde…';
 
   @override
+  String get epubCoverFromLibrary => 'Fra biblioteket…';
+
+  @override
   String get epubCoverPaste => 'Lim inn et bilde';
 
   @override

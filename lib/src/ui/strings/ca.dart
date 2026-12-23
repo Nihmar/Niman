@@ -882,6 +882,9 @@ final class CatalanStrings extends Strings {
   String get epubCoverChoose => 'Trieu una imatge…';
 
   @override
+  String get epubCoverFromLibrary => 'De la biblioteca…';
+
+  @override
   String get epubCoverPaste => 'Enganxa una imatge';
 
   @override

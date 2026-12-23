@@ -865,6 +865,9 @@ final class DanishStrings extends Strings {
   String get epubCoverChoose => 'Vælg et billede…';
 
   @override
+  String get epubCoverFromLibrary => 'Fra biblioteket…';
+
+  @override
   String get epubCoverPaste => 'Indsæt et billede';
 
   @override

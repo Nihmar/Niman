@@ -888,6 +888,9 @@ final class CzechStrings extends Strings {
   String get epubCoverChoose => 'Vybrat obrázek…';
 
   @override
+  String get epubCoverFromLibrary => 'Z knihovny…';
+
+  @override
   String get epubCoverPaste => 'Vložit obrázek';
 
   @override

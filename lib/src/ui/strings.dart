@@ -475,6 +475,7 @@ final class AppStrings {
   static String get epubCoverCurrent => _s.epubCoverCurrent;
   static String get epubCoverNew => _s.epubCoverNew;
   static String get epubCoverChoose => _s.epubCoverChoose;
+  static String get epubCoverFromLibrary => _s.epubCoverFromLibrary;
   static String get epubCoverPaste => _s.epubCoverPaste;
   static String get epubCoverLink => _s.epubCoverLink;
   static String get epubCoverClipboardEmpty => _s.epubCoverClipboardEmpty;

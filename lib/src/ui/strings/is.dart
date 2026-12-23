@@ -881,6 +881,9 @@ final class IcelandicStrings extends Strings {
   String get epubCoverChoose => 'Velja mynd…';
 
   @override
+  String get epubCoverFromLibrary => 'Úr safninu…';
+
+  @override
   String get epubCoverPaste => 'Líma mynd';
 
   @override

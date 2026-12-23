@@ -921,6 +921,9 @@ final class UkrainianStrings extends Strings {
   String get epubCoverChoose => 'Вибрати зображення…';
 
   @override
+  String get epubCoverFromLibrary => 'З бібліотеки…';
+
+  @override
   String get epubCoverPaste => 'Вставити зображення';
 
   @override

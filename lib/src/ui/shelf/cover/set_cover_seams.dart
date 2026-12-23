@@ -4,8 +4,10 @@ import 'package:niman/src/capture/paste/platform_clipboard_files.dart';
 import 'package:niman/src/epub/cover/epub_cover_fetch.dart';
 import 'package:niman/src/epub/cover/epub_cover_picture.dart';
 import 'package:niman/src/epub/cover/epub_cover_prepare.dart';
+import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/shelf/cover/cover_picture_from_clipboard.dart';
 import 'package:niman/src/ui/shelf/cover/cover_picture_from_file.dart';
+import 'package:niman/src/ui/shelf/cover/cover_picture_from_library.dart';
 import 'package:niman/src/ui/shelf/cover/cover_picture_source.dart';
 
 /// What the Set cover dialog asks of the world; a test gives its own.
@@ -16,6 +18,15 @@ final class SetCoverSeams {
     this.fetch = fetchCoverPicture,
     this.prepare = prepareEpubCover,
   });
+
+  /// The app's own, with the pictures of the library [session] has open.
+  factory of(LibrarySession session) => SetCoverSeams(
+    sources: [
+      _sources.first,
+      CoverPictureFromLibrary(session),
+      ..._sources.skip(1),
+    ],
+  );
 
   static const List<CoverPictureSource> _sources = [
     CoverPictureFromFile(),

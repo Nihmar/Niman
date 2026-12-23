@@ -888,6 +888,9 @@ final class SlovenianStrings extends Strings {
   String get epubCoverChoose => 'Izberi sliko…';
 
   @override
+  String get epubCoverFromLibrary => 'Iz knjižnice…';
+
+  @override
   String get epubCoverPaste => 'Prilepi sliko';
 
   @override

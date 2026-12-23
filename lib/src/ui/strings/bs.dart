@@ -921,6 +921,9 @@ final class BosnianStrings extends Strings {
   String get epubCoverChoose => 'Odaberi sliku…';
 
   @override
+  String get epubCoverFromLibrary => 'Iz biblioteke…';
+
+  @override
   String get epubCoverPaste => 'Zalijepi sliku';
 
   @override

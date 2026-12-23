@@ -917,6 +917,9 @@ final class BelarusianStrings extends Strings {
   String get epubCoverChoose => 'Выбраць малюнак…';
 
   @override
+  String get epubCoverFromLibrary => 'З бібліятэкі…';
+
+  @override
   String get epubCoverPaste => 'Уставіць малюнак';
 
   @override

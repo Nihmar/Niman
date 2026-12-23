@@ -903,6 +903,9 @@ final class FrenchStrings extends Strings {
   String get epubCoverChoose => 'Choisir une image…';
 
   @override
+  String get epubCoverFromLibrary => 'Depuis la bibliothèque…';
+
+  @override
   String get epubCoverPaste => 'Coller une image';
 
   @override

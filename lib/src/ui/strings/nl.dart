@@ -892,6 +892,9 @@ final class DutchStrings extends Strings {
   String get epubCoverChoose => 'Een afbeelding kiezen…';
 
   @override
+  String get epubCoverFromLibrary => 'Uit de bibliotheek…';
+
+  @override
   String get epubCoverPaste => 'Een afbeelding plakken';
 
   @override

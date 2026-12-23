@@ -929,6 +929,9 @@ final class CroatianStrings extends Strings {
   String get epubCoverChoose => 'Odaberi sliku…';
 
   @override
+  String get epubCoverFromLibrary => 'Iz knjižnice…';
+
+  @override
   String get epubCoverPaste => 'Zalijepi sliku';
 
   @override

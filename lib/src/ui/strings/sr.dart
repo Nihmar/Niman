@@ -919,6 +919,9 @@ final class SerbianStrings extends Strings {
   String get epubCoverChoose => 'Изабери слику…';
 
   @override
+  String get epubCoverFromLibrary => 'Из библиотеке…';
+
+  @override
   String get epubCoverPaste => 'Налепи слику';
 
   @override

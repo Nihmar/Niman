@@ -855,6 +855,9 @@ final class LatvianStrings extends Strings {
   String get epubCoverChoose => 'Izvēlēties attēlu…';
 
   @override
+  String get epubCoverFromLibrary => 'No bibliotēkas…';
+
+  @override
   String get epubCoverPaste => 'Ielīmēt attēlu';
 
   @override

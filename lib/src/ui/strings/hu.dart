@@ -853,6 +853,9 @@ final class HungarianStrings extends Strings {
   String get epubCoverChoose => 'Kép kiválasztása…';
 
   @override
+  String get epubCoverFromLibrary => 'A könyvtárból…';
+
+  @override
   String get epubCoverPaste => 'Kép beillesztése';
 
   @override

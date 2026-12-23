@@ -926,6 +926,9 @@ final class PolishStrings extends Strings {
   String get epubCoverChoose => 'Wybierz obraz…';
 
   @override
+  String get epubCoverFromLibrary => 'Z biblioteki…';
+
+  @override
   String get epubCoverPaste => 'Wklej obraz';
 
   @override

@@ -883,6 +883,9 @@ final class MacedonianStrings extends Strings {
   String get epubCoverChoose => 'Избери слика…';
 
   @override
+  String get epubCoverFromLibrary => 'Од библиотеката…';
+
+  @override
   String get epubCoverPaste => 'Залепи слика';
 
   @override

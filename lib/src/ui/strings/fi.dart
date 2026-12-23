@@ -871,6 +871,9 @@ final class FinnishStrings extends Strings {
   String get epubCoverChoose => 'Valitse kuva…';
 
   @override
+  String get epubCoverFromLibrary => 'Kirjastosta…';
+
+  @override
   String get epubCoverPaste => 'Liitä kuva';
 
   @override

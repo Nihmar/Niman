@@ -886,6 +886,9 @@ final class BulgarianStrings extends Strings {
   String get epubCoverChoose => 'Избери изображение…';
 
   @override
+  String get epubCoverFromLibrary => 'От библиотеката…';
+
+  @override
   String get epubCoverPaste => 'Постави изображение';
 
   @override

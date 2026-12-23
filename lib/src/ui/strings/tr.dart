@@ -831,6 +831,9 @@ final class TurkishStrings extends Strings {
   String get epubCoverChoose => 'Bir resim seç…';
 
   @override
+  String get epubCoverFromLibrary => 'Kitaplıktan…';
+
+  @override
   String get epubCoverPaste => 'Bir resim yapıştır';
 
   @override

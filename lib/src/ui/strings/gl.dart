@@ -875,6 +875,9 @@ final class GalicianStrings extends Strings {
   String get epubCoverChoose => 'Escoller unha imaxe…';
 
   @override
+  String get epubCoverFromLibrary => 'Da biblioteca…';
+
+  @override
   String get epubCoverPaste => 'Pegar unha imaxe';
 
   @override

@@ -863,6 +863,9 @@ final class EstonianStrings extends Strings {
   String get epubCoverChoose => 'Vali pilt…';
 
   @override
+  String get epubCoverFromLibrary => 'Raamatukogust…';
+
+  @override
   String get epubCoverPaste => 'Kleebi pilt';
 
   @override

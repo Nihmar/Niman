@@ -762,6 +762,9 @@ final class ChineseStrings extends Strings {
   String get epubCoverChoose => '选择图片…';
 
   @override
+  String get epubCoverFromLibrary => '从资料库…';
+
+  @override
   String get epubCoverPaste => '粘贴图片';
 
   @override

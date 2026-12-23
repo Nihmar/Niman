@@ -910,6 +910,9 @@ final class RomanianStrings extends Strings {
   String get epubCoverChoose => 'Alege o imagine…';
 
   @override
+  String get epubCoverFromLibrary => 'Din bibliotecă…';
+
+  @override
   String get epubCoverPaste => 'Lipește o imagine';
 
   @override

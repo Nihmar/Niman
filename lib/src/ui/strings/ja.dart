@@ -769,6 +769,9 @@ final class JapaneseStrings extends Strings {
   String get epubCoverChoose => '画像を選択…';
 
   @override
+  String get epubCoverFromLibrary => 'ライブラリから…';
+
+  @override
   String get epubCoverPaste => '画像を貼り付け';
 
   @override

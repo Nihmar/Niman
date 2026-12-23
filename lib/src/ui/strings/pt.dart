@@ -878,6 +878,9 @@ final class PortugueseStrings extends Strings {
   String get epubCoverChoose => 'Escolher uma imagem…';
 
   @override
+  String get epubCoverFromLibrary => 'Da biblioteca…';
+
+  @override
   String get epubCoverPaste => 'Colar uma imagem';
 
   @override

@@ -893,6 +893,9 @@ final class GermanStrings extends Strings {
   String get epubCoverChoose => 'Bild auswählen…';
 
   @override
+  String get epubCoverFromLibrary => 'Aus der Bibliothek…';
+
+  @override
   String get epubCoverPaste => 'Bild einfügen';
 
   @override
