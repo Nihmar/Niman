@@ -222,6 +222,10 @@ final class HindiStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'निदान';
   @override
+  String get settingsAreaJournal => 'डायरी और कैलेंडर';
+  @override
+  String get settingsJournalHint => 'प्रविष्टियाँ, इवेंट, रिमाइंडर';
+  @override
   String get settingsScopeDevice => 'केवल इस डिवाइस पर';
   @override
   String get settingsScopeLibrary => 'इस लाइब्रेरी के लिए, हर डिवाइस पर';

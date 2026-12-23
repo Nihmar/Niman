@@ -241,6 +241,10 @@ final class PolishStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostyka';
   @override
+  String get settingsAreaJournal => 'Dziennik i kalendarz';
+  @override
+  String get settingsJournalHint => 'Wpisy, wydarzenia, przypomnienia';
+  @override
   String get settingsScopeDevice => 'tylko na tym urządzeniu';
   @override
   String get settingsScopeLibrary =>

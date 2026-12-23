@@ -1,4 +1,4 @@
-// #7: Settings → Library → Journal — the folder, the entry name with
+// #7: Settings → Journal and calendar — the folder, the entry name with
 // today's entry shown as it is typed, the template, and the day's start.
 import 'dart:io';
 

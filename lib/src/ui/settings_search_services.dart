@@ -9,8 +9,8 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_labels.dart';
 import 'package:niman/src/ui/transcription/transcription_settings_section.dart';
 
-/// The settings search's rows of Reminders, Text recognition,
-/// Transcription and Sync (#104), in the order the search lists them:
+/// The settings search's rows of Text recognition, Transcription and
+/// Sync (#104), in the order the search lists them:
 /// text recognition's only with an [ocr], transcription's only with
 /// [transcription] models, and sync's only when the library syncs.
 List<SettingsSearchRow> serviceSearchRows(
@@ -20,13 +20,6 @@ List<SettingsSearchRow> serviceSearchRows(
 }) {
   final controller = scope.controller;
   return [
-    SettingsSearchRow(
-      title: AppStrings.reminderShowTokensTitle,
-      rowKey: SettingsKeys.reminderShowTokens,
-      value: () async =>
-          scope.onOff(on: await controller.librarySettings.reminderShowTokens),
-      areaId: SettingsAreaId.reminders,
-    ),
     if (ocr case final ocr?) ...[
       SettingsSearchRow(
         title: AppStrings.ocrQualityTitle,

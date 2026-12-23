@@ -235,6 +235,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostikk';
   @override
+  String get settingsAreaJournal => 'Dagbok og kalender';
+  @override
+  String get settingsJournalHint => 'Innlegg, hendelser, påminnelser';
+  @override
   String get settingsScopeDevice => 'bare på denne enheten';
   @override
   String get settingsScopeLibrary => 'for dette biblioteket, på alle enheter';

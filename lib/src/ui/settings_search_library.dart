@@ -10,8 +10,8 @@ import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The settings search's rows of the library's own areas (#104):
-/// Folders, Navigation, Features, Journal, Trash and history, Study and
-/// Catalogs, in the order the search lists them.
+/// Folders, Navigation, Features, Journal and calendar, Trash and history,
+/// Study and Catalogs, in the order the search lists them.
 List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
   final controller = scope.controller;
   final ops = controller.ops;
@@ -151,6 +151,28 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
           : (await ops.journal).clockTimes
           ? AppStrings.journalEventTimesClock
           : AppStrings.journalEventTimesWritten,
+      areaId: SettingsAreaId.journal,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.icsImportTitle,
+      keywords: 'ICS',
+      rowKey: SettingsKeys.icsImport,
+      areaId: SettingsAreaId.journal,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.icsExportTitle,
+      keywords: 'ICS',
+      rowKey: SettingsKeys.icsExport,
+      areaId: SettingsAreaId.journal,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.reminderShowTokensTitle,
+      keywords:
+          '${AppStrings.settingsSectionReminders}, '
+          '${AppStrings.settingsWordsReminders}',
+      rowKey: SettingsKeys.reminderShowTokens,
+      value: () async =>
+          scope.onOff(on: await controller.librarySettings.reminderShowTokens),
       areaId: SettingsAreaId.journal,
     ),
     SettingsSearchRow(

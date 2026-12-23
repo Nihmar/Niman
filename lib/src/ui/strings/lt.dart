@@ -240,6 +240,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
+  String get settingsAreaJournal => 'Dienoraštis ir kalendorius';
+  @override
+  String get settingsJournalHint => 'Įrašai, įvykiai, priminimai';
+  @override
   String get settingsScopeDevice => 'tik šiame įrenginyje';
   @override
   String get settingsScopeLibrary => 'šiai bibliotekai, visuose įrenginiuose';

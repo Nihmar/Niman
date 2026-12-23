@@ -13,9 +13,9 @@ library.
 Settings is split into areas, grouped by what they change: **App**
 (general, look, themes, editor, keyboard shortcuts, text recognition,
 dictionaries, export, help and info),
-the open **Library** (features, folders, journal, study, catalogs, navigation, search, trash and history, sync,
-transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
-export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert a book or a saved web page picked there (**Convert a book…**, **Convert a web page…**), switch
+the open **Library** (features, folders, journal and calendar, study, catalogs, navigation, search,
+trash and history, sync, transcription), and **Maintenance** (re-index, rebuild the index, import a Notion
+export or a folder, convert a book or a saved web page picked there (**Convert a book…**, **Convert a web page…**), switch
 or close the library; in the settings window only the two library rows,
 switch and close, are left out, since the rail's library menu switches
 and closes).
@@ -68,10 +68,19 @@ templates, web capture, todo, journal, calendar, the note kinds, the PDF,
 EPUB and comic readers, annotations, text recognition, Home and the Android
 widgets. Four presets (Everything, Writing, Notes only, Tasks & journal)
 set the switches in one tap. An area of a feature that is off is not listed
-here, nor found by the search at the top (Reminders goes only when Todo
-and Calendar are both off), and neither is a row of it inside an area that
+here, nor found by the search at the top (Journal and calendar goes only
+when Todo is off as well as the two it is named after), and neither is a row of it inside an area that
 stays, such as the templates folder. Nothing in the library's files is changed by a
 switch. The whole story is in [features.md](features.md).
+
+### Journal and calendar
+
+**Settings → Journal and calendar** is three sections, each there while what it
+serves is on: **Journal** (the entries' folder, their name, their template and
+when a new day begins), **Calendar** (which tab an entry opens in, how the times
+of the events read, and the import and the export of the events as `.ics`), and
+**Reminders** (the tags in a notification), which Todo and Calendar share. See
+[journal](journal.md) and [tasks](tasks.md#reminders).
 
 ### Catalogs
 
@@ -218,8 +227,8 @@ sync) in `.niman/settings.json`.
 | `journalEntryName` | `YYYY/MM/YYYY-MM-DD` | An entry's name: `YYYY` `MM` `M` `DD` `D`, `/` for a folder, `'quoted'` text |
 | `journalTemplate` | none (= a heading with the date) | The template an entry is made from, library-relative |
 | `journalDayStart` | 0 | The hour a new day begins (0–6): at 4, until four in the morning is still yesterday |
-| `journalCalendarNewTab` | false | Whether an entry opened from the calendar gets a tab of its own instead of taking the open note's place (**Settings → Journal → Calendar → Open entries in a new tab**); a phone has no tabs, so it changes nothing there (see [journal](journal.md#which-tab-an-entry-opens-in)) |
-| `journalClockTimes` | false | Read an event's time as a clock (`09:00–12:00`, in the device's zone) rather than as `calendar.txt` writes it (`9-12`); the file is never touched by it (**Settings → Journal → Calendar → Event times**) |
+| `journalCalendarNewTab` | false | Whether an entry opened from the calendar gets a tab of its own instead of taking the open note's place (**Settings → Journal and calendar → Calendar → Open entries in a new tab**); a phone has no tabs, so it changes nothing there (see [journal](journal.md#which-tab-an-entry-opens-in)) |
+| `journalClockTimes` | false | Read an event's time as a clock (`09:00–12:00`, in the device's zone) rather than as `calendar.txt` writes it (`9-12`); the file is never touched by it (**Settings → Journal and calendar → Calendar → Event times**) |
 | `features` | none (= every feature on) | The switches that are off, by id: `{"todo": false}` (**Settings → Features**); an absent id reads as on, so a feature a later build adds is born on, and an id this build does not know is kept. Written only once a switch has been flipped (see [features](features.md)) |
 | `savedSearches` | [] (key absent) | The searches saved in Search (#1462), in the order they are listed: `[{"query": "#work in:Projects", "name": "Work"}]`, the `name` optional. The query is the text of the search box. An entry may be written as the bare query text; an entry this build cannot read (no query) is dropped, and the keys of an entry it does not know are kept. Written only once there is one (see [search](search.md#recent-and-saved-searches)) |
 | `featuresReviewed` | false | Whether the Features introduction has been through its screen: written when the screen is left, never when it opens, and synced with the library |

@@ -239,6 +239,10 @@ final class CroatianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Dijagnostika';
   @override
+  String get settingsAreaJournal => 'Dnevnik i kalendar';
+  @override
+  String get settingsJournalHint => 'Unosi, događaji, podsjetnici';
+  @override
   String get settingsScopeDevice => 'samo na ovom uređaju';
   @override
   String get settingsScopeLibrary => 'za ovu biblioteku, na svim uređajima';

@@ -28,16 +28,6 @@ List<SettingsSearchRow> maintenanceSearchRows({
       rowKey: SettingsKeys.notionImport,
     ),
     SettingsSearchRow.onHome(
-      title: AppStrings.icsImportTitle,
-      keywords: 'ICS',
-      rowKey: SettingsKeys.icsImport,
-    ),
-    SettingsSearchRow.onHome(
-      title: AppStrings.icsExportTitle,
-      keywords: 'ICS',
-      rowKey: SettingsKeys.icsExport,
-    ),
-    SettingsSearchRow.onHome(
       title: AppStrings.importFolderSettingsTitle,
       rowKey: SettingsKeys.importFolder,
     ),

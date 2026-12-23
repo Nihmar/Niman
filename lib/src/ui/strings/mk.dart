@@ -239,6 +239,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Дијагностика';
   @override
+  String get settingsAreaJournal => 'Дневник и календар';
+  @override
+  String get settingsJournalHint => 'Записи, настани, потсетници';
+  @override
   String get settingsScopeDevice => 'само на овој уред';
   @override
   String get settingsScopeLibrary => 'за оваа библиотека, на сите уреди';

@@ -236,6 +236,10 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnosztika';
   @override
+  String get settingsAreaJournal => 'Napló és naptár';
+  @override
+  String get settingsJournalHint => 'Bejegyzések, események, emlékeztetők';
+  @override
   String get settingsScopeDevice => 'csak ezen az eszközön';
   @override
   String get settingsScopeLibrary => 'ehhez a könyvtárhoz, minden eszközön';

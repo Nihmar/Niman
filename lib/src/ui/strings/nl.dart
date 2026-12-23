@@ -238,6 +238,11 @@ final class DutchStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostiek';
   @override
+  String get settingsAreaJournal => 'Dagboek en kalender';
+  @override
+  String get settingsJournalHint =>
+      'Notities per dag, afspraken, herinneringen';
+  @override
   String get settingsScopeDevice => 'alleen op dit apparaat';
   @override
   String get settingsScopeLibrary => 'voor deze bibliotheek, op elk apparaat';

@@ -231,6 +231,10 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
+  String get settingsAreaJournal => 'Päevik ja kalender';
+  @override
+  String get settingsJournalHint => 'Sissekanded, sündmused, meeldetuletused';
+  @override
   String get settingsScopeDevice => 'ainult selles seadmes';
   @override
   String get settingsScopeLibrary => 'selle kogu jaoks, kõigis seadmetes';

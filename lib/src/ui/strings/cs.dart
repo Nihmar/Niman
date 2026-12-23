@@ -238,6 +238,10 @@ final class CzechStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
+  String get settingsAreaJournal => 'Deník a kalendář';
+  @override
+  String get settingsJournalHint => 'Záznamy, události, připomínky';
+  @override
   String get settingsScopeDevice => 'jen na tomto zařízení';
   @override
   String get settingsScopeLibrary => 'pro tuto knihovnu, na všech zařízeních';

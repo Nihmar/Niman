@@ -108,6 +108,10 @@ abstract base class Strings {
   /// Under Help and info in the list: what is in it.
   String get settingsHelpHint;
   String get settingsSectionDiagnostics;
+  String get settingsAreaJournal;
+
+  /// Under Journal and calendar in the list, with all it is about on.
+  String get settingsJournalHint;
 
   // Under a settings section: where its rows are kept.
   String get settingsScopeDevice;

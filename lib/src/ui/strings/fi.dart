@@ -234,6 +234,10 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostiikka';
   @override
+  String get settingsAreaJournal => 'Päiväkirja ja kalenteri';
+  @override
+  String get settingsJournalHint => 'Merkinnät, tapahtumat, muistutukset';
+  @override
   String get settingsScopeDevice => 'vain tällä laitteella';
   @override
   String get settingsScopeLibrary => 'tälle kirjastolle, kaikilla laitteilla';

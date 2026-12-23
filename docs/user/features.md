@@ -93,16 +93,14 @@ a preset and selected when they match none.
   row stands apart at the end, greyed, under *Off in this library*, with
   **Features ›** at its right. The settings areas of a
   feature that is off are not listed, and the settings search does not find
-  their rows: Journal, Study, Transcription and Text recognition each
-  follow their own switch, and Reminders goes only when Todo and Calendar
-  are both off. So does a row inside an area that stays: in **Folders and
+  their rows: Study, Transcription and Text recognition each follow their own
+  switch, and Journal and calendar goes only when Journal, Calendar and Todo
+  are all off: until then it has the sections of those that are on. So does a row inside an area that stays: in **Folders and
   paths** the folders of the lists, the templates (with their placeholders),
   the annotations and the captures, and the quick note; in **Appearance** the
   look of the books and of the comics, with the full-screen clock and battery;
   in **Editor** *Convert HTML on paste* (Web capture's); in **Dictionaries**
-  the language of a PDF; in **Journal** the template of an entry and, with
-  Calendar off, how the times of the events read; in **Maintenance** the
-  import and the export of `.ics` files. The settings themselves are kept.
+  the language of a PDF; in **Journal and calendar** the template of an entry. The settings themselves are kept.
 - **Home.** A tile or button of a feature that is off is not drawn, and the
   Home's file is not touched. With Home off there is no Home.
 - **Reminders.** Turning Todo or Calendar off cancels the alarms already

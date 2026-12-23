@@ -7,6 +7,8 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
@@ -29,7 +31,6 @@ import 'package:niman/src/ui/settings_general.dart';
 import 'package:niman/src/ui/settings_help.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_navigation_layout.dart';
-import 'package:niman/src/ui/settings_reminders.dart';
 import 'package:niman/src/ui/settings_themes.dart';
 import 'package:niman/src/ui/settings_transcription.dart';
 import 'package:niman/src/ui/settings_trash_history.dart';
@@ -70,7 +71,7 @@ enum SettingsAreaId {
   /// The library's folders.
   folders,
 
-  /// The journal (#7).
+  /// The journal (#7), its calendar and the reminders.
   journal,
 
   /// Study: the flashcards' daily new cards and their reviews (#533).
@@ -96,9 +97,6 @@ enum SettingsAreaId {
 
   /// Text recognition: the OCR engine and languages (#593).
   textRecognition,
-
-  /// Reminder notifications.
-  reminders,
 
   /// Dictionaries: the packs Look up reads, downloaded per language (#1382).
   dictionaries,
@@ -187,6 +185,7 @@ List<SettingsArea> settingsAreas({
   void Function(SettingsAreaId area, Key? row)? openArea,
 }) {
   final sync = controller.sync;
+  final features = controller.librarySettings.features.value;
   final all = <SettingsArea>[
     SettingsArea(
       id: SettingsAreaId.general,
@@ -338,7 +337,8 @@ List<SettingsArea> settingsAreas({
       group: SettingsGroup.library,
       rowKey: const Key('settings-area-journal'),
       icon: () => Icons.calendar_today_outlined,
-      title: AppStrings.paletteGroupJournal,
+      title: AppStrings.settingsAreaJournal,
+      subtitle: () => _journalHint(features),
       build: (highlight) =>
           SettingsJournalScreen(controller: controller, highlight: highlight),
     ),
@@ -442,21 +442,21 @@ List<SettingsArea> settingsAreas({
           highlight: highlight,
         ),
       ),
-    SettingsArea(
-      id: SettingsAreaId.reminders,
-      group: SettingsGroup.library,
-      rowKey: const Key('settings-area-reminders'),
-      icon: () => Icons.notifications_outlined,
-      title: AppStrings.settingsSectionReminders,
-      build: (highlight) =>
-          SettingsRemindersScreen(controller: controller, highlight: highlight),
-    ),
   ];
   // The area of a feature that is off is not listed (#1109): the list and
   // the search read this one answer.
-  final features = controller.librarySettings.features.value;
   return [
     for (final area in all)
       if (areaShown(area.id, features)) area,
   ];
+}
+
+/// What is under Journal and calendar's name: all it is about, or, where only
+/// the reminders are left in it, those.
+String? _journalHint(Features features) {
+  final journal = features.isOn(LibraryFeature.journal);
+  final calendar = features.isOn(LibraryFeature.calendar);
+  if (!journal && !calendar) return AppStrings.settingsSectionReminders;
+  final all = journal && calendar && features.isOn(LibraryFeature.todo);
+  return all ? AppStrings.settingsJournalHint : null;
 }

@@ -235,6 +235,11 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostik';
   @override
+  String get settingsAreaJournal => 'Dagbok och kalender';
+  @override
+  String get settingsJournalHint =>
+      'Dagboksanteckningar, händelser, påminnelser';
+  @override
   String get settingsScopeDevice => 'bara på den här enheten';
   @override
   String get settingsScopeLibrary => 'för det här biblioteket, på alla enheter';

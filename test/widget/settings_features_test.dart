@@ -765,6 +765,30 @@ void main() {
       ),
       (
         SettingsAreaId.journal,
+        SettingsKeys.journalFolder,
+        AppStrings.journalFolderTitle,
+        LibraryFeature.journal,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.journalEntryName,
+        AppStrings.journalEntryNameTitle,
+        LibraryFeature.journal,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.journalDayStart,
+        AppStrings.journalDayStartTitle,
+        LibraryFeature.journal,
+      ),
+      (
+        SettingsAreaId.journal,
+        SettingsKeys.journalCalendarNewTab,
+        AppStrings.journalCalendarNewTabTitle,
+        LibraryFeature.journal,
+      ),
+      (
+        SettingsAreaId.journal,
         SettingsKeys.journalTemplate,
         AppStrings.journalTemplateTitle,
         LibraryFeature.templates,
@@ -776,13 +800,13 @@ void main() {
         LibraryFeature.calendar,
       ),
       (
-        null,
+        SettingsAreaId.journal,
         SettingsKeys.icsImport,
         AppStrings.icsImportTitle,
         LibraryFeature.calendar,
       ),
       (
-        null,
+        SettingsAreaId.journal,
         SettingsKeys.icsExport,
         AppStrings.icsExportTitle,
         LibraryFeature.calendar,
@@ -838,18 +862,16 @@ void main() {
 
     testWidgets('are not found by the search', (tester) async {
       await pumpPage(tester, null);
-      final context = tester.element(
-        find.byKey(const Key('settings-search-field')),
-      );
       Set<Key> found() => {
         for (final entry in settingsSearchEntries(
           controller: controller,
-          transcription: null,
-          spellCheck: null,
+          areas: settingsAreas(
+            controller: controller,
+            spellCheck: null,
+            transcription: null,
+            keyboardAttached: true,
+          ),
           libraryName: 'Notes',
-          context: context,
-          flashHome: (_) {},
-          openArea: (_, _) {},
           convert: convert,
         ))
           entry.rowKey,

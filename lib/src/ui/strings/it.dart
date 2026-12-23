@@ -241,6 +241,10 @@ final class ItalianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostica';
   @override
+  String get settingsAreaJournal => 'Diario e calendario';
+  @override
+  String get settingsJournalHint => 'Voci, eventi, promemoria';
+  @override
   String get settingsScopeDevice => 'solo su questo dispositivo';
   @override
   String get settingsScopeLibrary => 'per questa libreria, su ogni dispositivo';

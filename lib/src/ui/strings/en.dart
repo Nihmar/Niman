@@ -233,6 +233,10 @@ final class EnglishStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostics';
   @override
+  String get settingsAreaJournal => 'Journal and calendar';
+  @override
+  String get settingsJournalHint => 'Entries, events, reminders';
+  @override
   String get settingsScopeDevice => 'only on this device';
   @override
   String get settingsScopeLibrary => 'for this library, on every device';

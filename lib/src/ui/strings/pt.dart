@@ -239,6 +239,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnóstico';
   @override
+  String get settingsAreaJournal => 'Diário e calendário';
+  @override
+  String get settingsJournalHint => 'Entradas, eventos, lembretes';
+  @override
   String get settingsScopeDevice => 'apenas neste dispositivo';
   @override
   String get settingsScopeLibrary =>

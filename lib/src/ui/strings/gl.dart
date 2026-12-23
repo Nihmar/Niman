@@ -239,6 +239,10 @@ final class GalicianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnóstico';
   @override
+  String get settingsAreaJournal => 'Diario e calendario';
+  @override
+  String get settingsJournalHint => 'Entradas, eventos, lembranzas';
+  @override
   String get settingsScopeDevice => 'só neste dispositivo';
   @override
   String get settingsScopeLibrary =>

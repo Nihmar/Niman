@@ -95,7 +95,7 @@ void main() {
       AppStrings.settingsSectionEditor,
       AppStrings.settingsAreaFolders,
       AppStrings.settingsAreaTrashHistory,
-      AppStrings.settingsSectionReminders,
+      AppStrings.settingsAreaJournal,
       AppStrings.settingsAreaHelp,
       AppStrings.settingsGroupMaintenance,
     ]) {
@@ -348,7 +348,7 @@ void main() {
     // Restored from the single-column settings: the split dropped the
     // section with no UI at all (issue #104).
     await pump(tester);
-    await openArea(tester, const Key('settings-area-reminders'));
+    await openArea(tester, const Key('settings-area-journal'));
     final row = find.byKey(const Key('reminder-show-tokens'));
     expect(switchOf(tester, row).value, isFalse);
     await tester.tap(row);
@@ -743,43 +743,57 @@ void main() {
 
     const journalArea = Key('settings-area-journal');
     const studyArea = Key('settings-area-study');
-    const remindersArea = Key('settings-area-reminders');
 
     testWidgets('the home drops the area of an off feature, and brings it '
         'back', (tester) async {
       await pump(tester);
-      expect(find.byKey(journalArea), findsOne);
       expect(find.byKey(studyArea), findsOne);
 
-      controller.features.value = off([
-        LibraryFeature.journal,
-        LibraryFeature.kindFlashcards,
-      ]);
+      controller.features.value = off([LibraryFeature.kindFlashcards]);
       await tester.pumpAndSettle();
-      expect(find.byKey(journalArea), findsNothing);
       expect(find.byKey(studyArea), findsNothing);
       expect(find.byKey(const Key('settings-area-folders')), findsOne);
 
       controller.features.value = const Features();
       await tester.pumpAndSettle();
-      expect(find.byKey(journalArea), findsOne);
       expect(find.byKey(studyArea), findsOne);
     });
 
-    testWidgets('Reminders goes only with todo and the calendar both', (
-      tester,
-    ) async {
+    testWidgets('Journal and calendar keeps the sections of what is on, and '
+        'goes with the last', (tester) async {
       await pump(tester);
-      controller.features.value = off([LibraryFeature.todo]);
-      await tester.pumpAndSettle();
-      expect(find.byKey(remindersArea), findsOne);
+      expect(find.text(AppStrings.settingsJournalHint), findsOne);
 
+      // With the tasks alone, the reminders are all there is: the name of the
+      // area does not say so, the line under it does.
       controller.features.value = off([
-        LibraryFeature.todo,
+        LibraryFeature.journal,
         LibraryFeature.calendar,
       ]);
       await tester.pumpAndSettle();
-      expect(find.byKey(remindersArea), findsNothing);
+      expect(find.text(AppStrings.settingsJournalHint), findsNothing);
+      expect(find.text(AppStrings.settingsSectionReminders), findsOne);
+      await openArea(tester, journalArea);
+      expect(find.byKey(SettingsKeys.reminderShowTokens), findsOne);
+      expect(find.text(AppStrings.journalFolderTitle), findsNothing);
+      expect(find.text(AppStrings.paletteGroupJournal), findsNothing);
+      expect(find.text(AppStrings.journalCalendarTitle), findsNothing);
+
+      controller.features.value = off([LibraryFeature.todo]);
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.journalFolderTitle), findsOne);
+      expect(find.text(AppStrings.icsImportTitle), findsOne);
+      expect(find.text(AppStrings.reminderShowTokensTitle), findsOne);
+      await tester.tap(find.backButton());
+      await tester.pumpAndSettle();
+
+      controller.features.value = off([
+        LibraryFeature.journal,
+        LibraryFeature.calendar,
+        LibraryFeature.todo,
+      ]);
+      await tester.pumpAndSettle();
+      expect(find.byKey(journalArea), findsNothing);
     });
 
     testWidgets('the search does not find the rows of an off feature', (

@@ -236,6 +236,10 @@ final class LatvianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
+  String get settingsAreaJournal => 'Dienasgrāmata un kalendārs';
+  @override
+  String get settingsJournalHint => 'Ieraksti, notikumi, atgādinājumi';
+  @override
   String get settingsScopeDevice => 'tikai šajā ierīcē';
   @override
   String get settingsScopeLibrary => 'šai bibliotēkai, visās ierīcēs';

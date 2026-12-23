@@ -242,6 +242,10 @@ final class GermanStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnose';
   @override
+  String get settingsAreaJournal => 'Tagebuch und Kalender';
+  @override
+  String get settingsJournalHint => 'Einträge, Termine, Erinnerungen';
+  @override
   String get settingsScopeDevice => 'nur auf diesem Gerät';
   @override
   String get settingsScopeLibrary => 'für diese Bibliothek, auf allen Geräten';

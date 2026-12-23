@@ -241,6 +241,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
+  String get settingsAreaJournal => 'Dnevnik in koledar';
+  @override
+  String get settingsJournalHint => 'Vnosi, dogodki, opomniki';
+  @override
   String get settingsScopeDevice => 'samo v tej napravi';
   @override
   String get settingsScopeLibrary => 'za to knjižnico, v vseh napravah';

@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/import/notion.dart';
 import 'package:niman/src/library/session.dart';
-import 'package:niman/src/ui/calendar_ics_flow.dart';
 import 'package:niman/src/ui/folder_import_flow.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
@@ -187,29 +186,6 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
                 leading: const Icon(Icons.archive_outlined),
                 title: Text(AppStrings.notionImportTitle),
                 onTap: () => _importNotion(context),
-              ),
-            ),
-            // The calendar's events to and from an .ics file (#1491).
-            HighlightRow(
-              key: SettingsKeys.icsImport,
-              child: ListTile(
-                dense: compact,
-                visualDensity: compact ? VisualDensity.compact : null,
-                leading: const Icon(Icons.event_available_outlined),
-                title: Text(AppStrings.icsImportTitle),
-                onTap: () =>
-                    unawaited(CalendarIcsFlow(controller).import(context)),
-              ),
-            ),
-            HighlightRow(
-              key: SettingsKeys.icsExport,
-              child: ListTile(
-                dense: compact,
-                visualDensity: compact ? VisualDensity.compact : null,
-                leading: const Icon(Icons.event_outlined),
-                title: Text(AppStrings.icsExportTitle),
-                onTap: () =>
-                    unawaited(CalendarIcsFlow(controller).export(context)),
               ),
             ),
             // A folder of Markdown files and web pages outside the library,

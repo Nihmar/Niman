@@ -240,6 +240,10 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
+  String get settingsAreaJournal => 'Denník a kalendár';
+  @override
+  String get settingsJournalHint => 'Záznamy, udalosti, pripomienky';
+  @override
   String get settingsScopeDevice => 'len v tomto zariadení';
   @override
   String get settingsScopeLibrary =>

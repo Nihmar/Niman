@@ -241,6 +241,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Диагностика';
   @override
+  String get settingsAreaJournal => 'Дневник и календар';
+  @override
+  String get settingsJournalHint => 'Записи, събития, напомняния';
+  @override
   String get settingsScopeDevice => 'само на това устройство';
   @override
   String get settingsScopeLibrary => 'за тази библиотека, на всички устройства';

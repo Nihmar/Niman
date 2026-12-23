@@ -239,6 +239,10 @@ final class SerbianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Дијагностика';
   @override
+  String get settingsAreaJournal => 'Дневник и календар';
+  @override
+  String get settingsJournalHint => 'Уноси, догађаји, подсећања';
+  @override
   String get settingsScopeDevice => 'само на овом уређају';
   @override
   String get settingsScopeLibrary => 'за ову библиотеку, на свим уређајима';

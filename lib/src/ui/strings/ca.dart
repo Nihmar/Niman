@@ -235,6 +235,10 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnòstic';
   @override
+  String get settingsAreaJournal => 'Diari i calendari';
+  @override
+  String get settingsJournalHint => 'Entrades, esdeveniments, recordatoris';
+  @override
   String get settingsScopeDevice => 'només en aquest dispositiu';
   @override
   String get settingsScopeLibrary =>

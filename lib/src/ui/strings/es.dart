@@ -240,6 +240,10 @@ final class SpanishStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnóstico';
   @override
+  String get settingsAreaJournal => 'Diario y calendario';
+  @override
+  String get settingsJournalHint => 'Entradas, eventos, recordatorios';
+  @override
   String get settingsScopeDevice => 'solo en este dispositivo';
   @override
   String get settingsScopeLibrary =>

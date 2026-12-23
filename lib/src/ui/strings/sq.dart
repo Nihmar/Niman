@@ -236,6 +236,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostika';
   @override
+  String get settingsAreaJournal => 'Ditari dhe kalendari';
+  @override
+  String get settingsJournalHint => 'Hyrjet, ngjarjet, kujtesat';
+  @override
   String get settingsScopeDevice => 'vetëm në këtë pajisje';
   @override
   String get settingsScopeLibrary => 'për këtë bibliotekë, në çdo pajisje';

@@ -209,6 +209,10 @@ final class ChineseStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => '诊断';
   @override
+  String get settingsAreaJournal => '日记和日历';
+  @override
+  String get settingsJournalHint => '条目、日程、提醒';
+  @override
   String get settingsScopeDevice => '仅在此设备上';
   @override
   String get settingsScopeLibrary => '适用于此文库，所有设备通用';

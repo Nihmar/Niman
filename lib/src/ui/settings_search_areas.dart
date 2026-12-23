@@ -32,7 +32,6 @@ String areaSearchWords(SettingsAreaId area) => switch (area) {
     'WebDAV, Nextcloud, server, ${AppStrings.settingsWordsSync}',
   SettingsAreaId.transcription =>
     'Whisper, ${AppStrings.settingsWordsTranscription}',
-  SettingsAreaId.reminders => AppStrings.settingsWordsReminders,
   // Their rows are what is looked for, and carry the words.
   SettingsAreaId.appearance ||
   SettingsAreaId.editor ||

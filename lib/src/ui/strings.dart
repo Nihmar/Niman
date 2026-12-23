@@ -207,6 +207,8 @@ final class AppStrings {
   static String get settingsAreaHelp => _s.settingsAreaHelp;
   static String get settingsHelpHint => _s.settingsHelpHint;
   static String get settingsSectionDiagnostics => _s.settingsSectionDiagnostics;
+  static String get settingsAreaJournal => _s.settingsAreaJournal;
+  static String get settingsJournalHint => _s.settingsJournalHint;
   static String get settingsScopeDevice => _s.settingsScopeDevice;
   static String get settingsScopeLibrary => _s.settingsScopeLibrary;
 

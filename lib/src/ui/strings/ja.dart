@@ -210,6 +210,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => '診断';
   @override
+  String get settingsAreaJournal => '日記とカレンダー';
+  @override
+  String get settingsJournalHint => 'エントリ、予定、リマインダー';
+  @override
   String get settingsScopeDevice => 'このデバイスのみ';
   @override
   String get settingsScopeLibrary => 'このライブラリ用、すべてのデバイスで共通';

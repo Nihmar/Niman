@@ -235,6 +235,10 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostikoa';
   @override
+  String get settingsAreaJournal => 'Egunkaria eta egutegia';
+  @override
+  String get settingsJournalHint => 'Sarrerak, gertaerak, gogorapenak';
+  @override
   String get settingsScopeDevice => 'gailu honetan soilik';
   @override
   String get settingsScopeLibrary => 'biblioteka honetarako, gailu guztietan';

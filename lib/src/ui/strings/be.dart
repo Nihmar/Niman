@@ -238,6 +238,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Дыягностыка';
   @override
+  String get settingsAreaJournal => 'Дзённік і каляндар';
+  @override
+  String get settingsJournalHint => 'Запісы, падзеі, напаміны';
+  @override
   String get settingsScopeDevice => 'толькі на гэтай прыладзе';
   @override
   String get settingsScopeLibrary => 'для гэтай бібліятэкі, на ўсіх прыладах';

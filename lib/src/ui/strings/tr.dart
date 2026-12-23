@@ -233,6 +233,10 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Teşhis';
   @override
+  String get settingsAreaJournal => 'Günlük ve takvim';
+  @override
+  String get settingsJournalHint => 'Girdiler, etkinlikler, hatırlatıcılar';
+  @override
   String get settingsScopeDevice => 'yalnızca bu cihazda';
   @override
   String get settingsScopeLibrary => 'bu kütüphane için, tüm cihazlarda';

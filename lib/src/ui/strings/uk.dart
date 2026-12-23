@@ -241,6 +241,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Діагностика';
   @override
+  String get settingsAreaJournal => 'Щоденник і календар';
+  @override
+  String get settingsJournalHint => 'Записи, події, нагадування';
+  @override
   String get settingsScopeDevice => 'лише на цьому пристрої';
   @override
   String get settingsScopeLibrary => 'для цієї бібліотеки, на всіх пристроях';

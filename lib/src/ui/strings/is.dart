@@ -237,6 +237,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Greining';
   @override
+  String get settingsAreaJournal => 'Dagbók og dagatal';
+  @override
+  String get settingsJournalHint => 'Færslur, viðburðir, áminningar';
+  @override
   String get settingsScopeDevice => 'aðeins á þessu tæki';
   @override
   String get settingsScopeLibrary => 'fyrir þetta bókasafn, á öllum tækjum';

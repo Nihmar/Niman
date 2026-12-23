@@ -237,6 +237,10 @@ final class DanishStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostik';
   @override
+  String get settingsAreaJournal => 'Dagbog og kalender';
+  @override
+  String get settingsJournalHint => 'Indlæg, begivenheder, påmindelser';
+  @override
   String get settingsScopeDevice => 'kun på denne enhed';
   @override
   String get settingsScopeLibrary => 'for dette bibliotek, på alle enheder';

@@ -242,6 +242,10 @@ final class RomanianStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Diagnostic';
   @override
+  String get settingsAreaJournal => 'Jurnal și calendar';
+  @override
+  String get settingsJournalHint => 'Intrări, evenimente, mementouri';
+  @override
   String get settingsScopeDevice => 'numai pe acest dispozitiv';
   @override
   String get settingsScopeLibrary =>

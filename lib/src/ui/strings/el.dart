@@ -244,6 +244,10 @@ final class GreekStrings extends Strings {
   @override
   String get settingsSectionDiagnostics => 'Διάγνωση';
   @override
+  String get settingsAreaJournal => 'Ημερολόγιο και συμβάντα';
+  @override
+  String get settingsJournalHint => 'Καταχωρίσεις, συμβάντα, υπενθυμίσεις';
+  @override
   String get settingsScopeDevice => 'μόνο σε αυτή τη συσκευή';
   @override
   String get settingsScopeLibrary => 'για αυτή τη βιβλιοθήκη, σε κάθε συσκευή';

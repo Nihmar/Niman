@@ -214,8 +214,6 @@ void main() {
       SettingsKeys.reindex,
       SettingsKeys.rebuildIndex,
       SettingsKeys.notionImport,
-      SettingsKeys.icsImport,
-      SettingsKeys.icsExport,
       SettingsKeys.importFolder,
       SettingsKeys.switchLibrary,
       SettingsKeys.closeLibrary,
