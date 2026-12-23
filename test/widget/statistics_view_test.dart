@@ -46,10 +46,12 @@ void main() {
   late ValueNotifier<ShellTab> tab;
 
   setUp(() async {
-    AppWeekStart.choice = WeekStart.monday;
     tab = ValueNotifier(ShellTab.statistics);
     session = FakeLibrarySession();
     await session.open('/lib', create: true);
+    // After the opening, which sets the library's own: the system's day is
+    // another on another machine.
+    AppWeekStart.choice = WeekStart.monday;
   });
   tearDown(() async {
     AppWeekStart.choice = WeekStart.system;
