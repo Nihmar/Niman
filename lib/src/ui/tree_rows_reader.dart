@@ -47,8 +47,9 @@ final class TreeRowsReader {
   /// The order the rows come in, as the tree has it now.
   final TreeSort Function() sort;
 
-  /// Lets go of the marks on rows a read found gone; runs once per read.
-  final Future<void> Function() dropMarks;
+  /// Lets go of the marks on rows a read found gone; runs once per read, and
+  /// is told whether a row may have gone since the last one.
+  final Future<void> Function({required bool mayBeGone}) dropMarks;
 
   /// Draws the rows again: a page asked for after a frame has landed.
   final VoidCallback onPageLanded;
@@ -90,6 +91,11 @@ final class TreeRowsReader {
   bool get collapsed => _pinnedCollapsed ?? false;
   set collapsed(bool collapsed) => _pinnedCollapsed = collapsed;
 
+  /// Whether a row may have left the tree since the marks were last looked
+  /// after: true unless every change since named the folders it moved rows
+  /// in, which one that took a row away does not.
+  bool _mayBeGone = true;
+
   /// The row height the next read works the window out with, with
   /// [viewportHint], before the list has been laid out to say: the pages it
   /// reads are the ones the first frame draws.
@@ -112,6 +118,7 @@ final class TreeRowsReader {
   void reset() {
     _rows = null;
     pages.clear();
+    _mayBeGone = true;
     _pinnedCollapsed = null;
   }
 
@@ -149,12 +156,14 @@ final class TreeRowsReader {
     final since = _rowsRevision;
     if (_rowsFollowContents != followsContents || _rowsSort != sort()) {
       pages.clear();
+      _mayBeGone = true;
     } else if (since != revision) {
       final moved = since == null
           ? null
           : session().foldersMovedSince(since, tree: !followsContents);
       if (moved == null) {
         pages.clear();
+        _mayBeGone = true;
       } else {
         pages.forget(moved);
       }
@@ -237,13 +246,23 @@ final class TreeRowsReader {
     ).fold<double>(0, (total, height) => total + height);
     await _loadWindow(listing, header);
     final pagesMs = DateTime.now().difference(pagesAt).inMilliseconds;
-    await dropMarks();
+    final marksAt = DateTime.now();
+    final mayBeGone = _mayBeGone;
+    _mayBeGone = false;
+    try {
+      await dropMarks(mayBeGone: mayBeGone);
+    } on Object {
+      // Not looked after: the next read asks after every mark.
+      _mayBeGone = true;
+      rethrow;
+    }
+    final marksMs = DateTime.now().difference(marksAt).inMilliseconds;
 
     const AppLogger(name: 'tree.ui').debug(
       'flatten: ${DateTime.now().difference(started).inMilliseconds}ms '
       '(${model.length} rows, ${pinned.length} pinned) '
       '[tree $treeMs, pinned $pinnedMs, settings $settingsMs, '
-      'pages $pagesMs]',
+      'pages $pagesMs, marks $marksMs]',
     );
     return TreeRows(pinned: pinned, listing: listing);
   }

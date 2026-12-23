@@ -1123,8 +1123,12 @@ final class FakeLibrarySession
     if (paths.isNotEmpty && !_removals.isClosed) _removals.add(paths);
   }
 
+  /// The paths [missingPaths] was asked of, one list per call.
+  final List<List<String>> missingAsked = [];
+
   @override
   Future<Set<String>> missingPaths(Iterable<String> paths) async {
+    missingAsked.add(paths.toList());
     final have = <String>{
       for (final row in _rows)
         if (!row.trashed) row.path,

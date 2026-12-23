@@ -16,6 +16,11 @@ import 'package:niman/src/ui/lazy_drag_paths.dart';
 final class TreeMarks extends ChangeNotifier {
   final Set<String> _paths = {};
 
+  /// The paths marked since the index was last asked after the marks: the
+  /// only ones a read that lost no row has to ask of. It may hold some that
+  /// were let go of meanwhile.
+  Set<String> _unasked = {};
+
   /// Told when the selection starts or ends and of nothing else: what only
   /// the mode changes — a bar, the system's Back — does not follow every
   /// mark.
@@ -96,7 +101,7 @@ final class TreeMarks extends ChangeNotifier {
   /// Starts the selection with the row at [path] marked.
   void start(String path) {
     _anchored(path);
-    _paths.add(path);
+    _add([path]);
     _selecting.value = true;
     _changed();
   }
@@ -105,14 +110,14 @@ final class TreeMarks extends ChangeNotifier {
   /// let go ends the selection.
   void toggle(String path) {
     _anchored(path);
-    if (!_paths.remove(path)) _paths.add(path);
+    if (!_paths.remove(path)) _add([path]);
     _changed();
   }
 
   /// Marks the row at [path], whether it was marked or not.
   void mark(String path) {
     _anchored(path);
-    if (_paths.add(path)) _changed();
+    if (_add([path])) _changed();
   }
 
   /// Marks the rows at [paths], a range that starts [from] one of them, and
@@ -121,7 +126,7 @@ final class TreeMarks extends ChangeNotifier {
   void range(Iterable<String> paths, {required String from, bool add = false}) {
     _anchored(from);
     if (!add) _paths.clear();
-    _paths.addAll(paths);
+    _add(paths);
     _changed();
   }
 
@@ -141,9 +146,18 @@ final class TreeMarks extends ChangeNotifier {
 
   /// Marks the rows at [paths].
   void addAll(Iterable<String> paths) {
-    final before = _paths.length;
-    _paths.addAll(paths);
-    if (_paths.length != before) _changed();
+    if (_add(paths)) _changed();
+  }
+
+  /// Marks [paths]; answers whether one of them was not marked.
+  bool _add(Iterable<String> paths) {
+    var added = false;
+    for (final path in paths) {
+      if (!_paths.add(path)) continue;
+      _unasked.add(path);
+      added = true;
+    }
+    return added;
   }
 
   /// Lets go of every mark that is not in [paths].
@@ -176,7 +190,11 @@ final class TreeMarks extends ChangeNotifier {
   /// per frame.
   ///
   /// A row is folded away when a folder above it is not in [expanded]; one
-  /// that is gone is asked of [session]'s index, whatever page it was in. In
+  /// that is gone is asked of [session]'s index, whatever page it was in —
+  /// every marked row when rows [mayBeGone], and otherwise those marked since
+  /// the index was last asked: a file made while thousands of rows are marked
+  /// takes none of them away, and asking after them all held the tree for
+  /// 127 ms at each file a conversion wrote. In
   /// the selection a folded row stays marked: the count says so. With
   /// [folded] false — the grid holds the pane, and the tree under it is not
   /// the list on screen — only the rows that are gone go.
@@ -184,11 +202,14 @@ final class TreeMarks extends ChangeNotifier {
     Set<String> expanded,
     LibrarySession session, {
     bool folded = true,
+    bool mayBeGone = true,
   }) async {
     if (_paths.isEmpty) return;
     var dropped = folded && _dropFolded(expanded);
-    if (_paths.isNotEmpty) {
-      final gone = await session.tree.missingPaths(_paths.toList());
+    final asked = [...mayBeGone ? _paths : _unasked.where(_paths.contains)];
+    _unasked = {};
+    if (asked.isNotEmpty) {
+      final gone = await session.tree.missingPaths(asked);
       final before = _paths.length;
       _paths.removeWhere(gone.contains);
       dropped = dropped || _paths.length != before;

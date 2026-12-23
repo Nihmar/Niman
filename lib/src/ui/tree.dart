@@ -213,10 +213,11 @@ final class _NoteTreeState extends State<NoteTree> {
     sort: () => widget.sort,
     // Folded away is the list's notion: under the grid it is the grid's
     // marks, in folders the tree does not show, that must not be dropped.
-    dropMarks: () => _marks.dropOutside(
+    dropMarks: ({required mayBeGone}) => _marks.dropOutside(
       widget.expanded,
       widget.controller,
       folded: widget.active,
+      mayBeGone: mayBeGone,
     ),
     onPageLanded: () => setState(() {}),
   );
