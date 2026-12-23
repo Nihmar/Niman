@@ -2,6 +2,7 @@
 // kept so an edit rewrites only what it touches; a file that is not JSON
 // Canvas says why and where.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/library/note_sync_writes.dart';
 import 'package:niman/src/whiteboard/json_spans.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
@@ -24,6 +25,16 @@ const _obsidian = '''
 ''';
 
 void main() {
+  test('a whiteboard keeps history and never merges by lines', () {
+    expect(NoteSyncWrites.hasHistory('Ideas/Board.canvas'), isTrue);
+    expect(NoteSyncWrites.keepsHistory('Ideas/Board.canvas'), isTrue);
+    expect(NoteSyncWrites.mergesByLine('Ideas/Board.canvas'), isFalse);
+    expect(NoteSyncWrites.isWhiteboard('Ideas/Board.CANVAS'), isTrue);
+    expect(NoteSyncWrites.hasHistory('note.md'), isTrue);
+    expect(NoteSyncWrites.mergesByLine('note.md'), isTrue);
+    expect(NoteSyncWrites.hasHistory('picture.png'), isFalse);
+  });
+
   group('the reader', () {
     test('reads the nodes and edges Obsidian writes, unknown fields kept', () {
       final doc = WhiteboardDocument.parse(_obsidian);

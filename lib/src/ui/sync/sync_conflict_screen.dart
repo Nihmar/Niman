@@ -62,7 +62,7 @@ final class _SyncConflictScreenState extends State<SyncConflictScreen> {
   bool _failed = false;
   bool _resolving = false;
 
-  bool get _isText => NoteOps.keepsHistory(widget.path);
+  bool get _isText => NoteOps.mergesByLine(widget.path);
 
   /// Whether both sides were read and a merge is ready to save.
   bool get _canSaveMerge =>

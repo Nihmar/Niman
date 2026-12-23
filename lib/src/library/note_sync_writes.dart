@@ -71,11 +71,26 @@ final class NoteSyncWrites {
   /// The absolute path for library-relative [rel] ('' = root).
   String _abs(String rel) => p.join(root, rel);
 
-  /// Whether [path] keeps history: the text notes the editor saves.
-  static bool keepsHistory(String path) {
+  /// Whether [path] keeps history: the text notes the editor saves and
+  /// whiteboards.
+  static bool hasHistory(String path) {
+    final lower = path.toLowerCase();
+    return mergesByLine(path) || lower.endsWith('.canvas');
+  }
+
+  /// Whether [path] keeps history: the old name of [hasHistory].
+  static bool keepsHistory(String path) => hasHistory(path);
+
+  /// Whether [path]'s history is merged line by line: a note's and a plain
+  /// text's, never a whiteboard's JSON.
+  static bool mergesByLine(String path) {
     final lower = path.toLowerCase();
     return lower.endsWith('.md') || lower.endsWith('.txt');
   }
+
+  /// Whether [path] is a whiteboard file (`.canvas`).
+  static bool isWhiteboard(String path) =>
+      path.toLowerCase().endsWith('.canvas');
 
   void _markSyncWrite(String path) {
     final now = DateTime.now();
@@ -128,7 +143,7 @@ final class NoteSyncWrites {
     await writer.replaceFromFile(
       path,
       tempAbs,
-      forced: keepsHistory(path) ? HistoryReason.sync : null,
+      forced: hasHistory(path) ? HistoryReason.sync : null,
     );
     if (path == settingsFilePath) await config.reload();
   }

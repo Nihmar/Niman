@@ -105,7 +105,7 @@ final class SyncResolver {
   Future<String?> _baseText(String path) async {
     final row = await store.item(root, path);
     final version = row?.baseVersion;
-    if (version == null || !NoteOps.keepsHistory(path)) return null;
+    if (version == null || !NoteOps.hasHistory(path)) return null;
     try {
       return await ops.readNoteVersion(path, version);
     } on Object catch (e) {

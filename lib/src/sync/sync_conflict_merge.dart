@@ -23,6 +23,7 @@ import 'package:niman/src/sync/sync_step_outcome.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/todo/todo_store.dart';
+import 'package:niman/src/whiteboard/whiteboard_merge.dart';
 import 'package:path/path.dart' as p;
 
 /// Carries out a run's conflict decisions: a path both sides changed is
@@ -297,7 +298,7 @@ final class SyncConflictMerger {
   }) async {
     final base = d.baseVersion;
     final records = _isRecordFile(d.path);
-    if (!NoteOps.keepsHistory(d.path)) return null;
+    if (!NoteOps.hasHistory(d.path)) return null;
     if (base == null && !records) return null;
     var baseText = '';
     if (base != null) {
@@ -328,6 +329,27 @@ final class SyncConflictMerger {
     } else if (records) {
       text = await _mergeRecordTexts(baseText, localText, remoteText);
       how = 'task lines, ${base == null ? 'no base: union' : 'base v$base'}';
+    } else if (_isWhiteboard(d.path)) {
+      final merge = mergeWhiteboards(
+        base: base == null ? null : baseText,
+        local: localText,
+        remote: remoteText,
+      );
+      if (!merge.merged) {
+        _log.info('merge ${d.path}: whiteboard not merged (${merge.reason})');
+        return null;
+      }
+      for (final conflict in merge.duplicated) {
+        _log.info(
+          'merge ${d.path}: text of ${conflict.nodeId} kept twice '
+          'as ${conflict.copyId}',
+        );
+      }
+      text = merge.text!;
+      final conflicts = merge.duplicated.length;
+      how =
+          'whiteboard cards, '
+          '${conflicts == 0 ? 'clean' : '$conflicts text conflict(s)'}';
     } else {
       final merge = await _mergeTexts(baseText, localText, remoteText);
       if (!merge.clean) {
@@ -426,6 +448,9 @@ final class SyncConflictMerger {
   /// Whether [path] is the calendar file, whose lines merge
   /// calendar-aware ([mergeCalendar], #730).
   static bool _isCalendarFile(String path) => path == calendarFileName;
+
+  /// Whether [path] is a whiteboard, merged card by card (#1613).
+  static bool _isWhiteboard(String path) => NoteOps.isWhiteboard(path);
 
   /// Texts up to this many characters (all three together) are merged on
   /// the calling isolate; an isolate costs more than the merge itself.

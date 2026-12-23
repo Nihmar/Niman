@@ -683,8 +683,18 @@ final class NoteOps implements NoteOperations {
 
   // -- sync (docs/records/sync.md) -------------------------------------------
 
-  /// Whether [path] keeps history: the text notes the editor saves.
-  static bool keepsHistory(String path) => NoteSyncWrites.keepsHistory(path);
+  /// Whether [path] keeps history: the text notes the editor saves and
+  /// whiteboards.
+  static bool hasHistory(String path) => NoteSyncWrites.hasHistory(path);
+
+  /// Whether [path] keeps history: the old name of [hasHistory].
+  static bool keepsHistory(String path) => hasHistory(path);
+
+  /// Whether [path]'s history merges line by line, as a note's does.
+  static bool mergesByLine(String path) => NoteSyncWrites.mergesByLine(path);
+
+  /// Whether [path] is a whiteboard file (`.canvas`).
+  static bool isWhiteboard(String path) => NoteSyncWrites.isWhiteboard(path);
 
   /// Swaps the verified sync download at [tempAbs] in for the file at
   /// [path] (new or existing), as a `sync` version of a note.
@@ -719,7 +729,7 @@ final class NoteOps implements NoteOperations {
   /// Pins the sync base of [path] to the version holding content [sha];
   /// null for files without history, or when the content is gone.
   Future<int?> pinSyncBase(String path, String sha) async {
-    if (!keepsHistory(path)) return null;
+    if (!hasHistory(path)) return null;
     return await history.pinSyncBase(path, sha);
   }
 
