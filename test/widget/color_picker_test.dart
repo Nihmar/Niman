@@ -47,6 +47,25 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets("over a phone's keyboard it scrolls, and still answers", (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(400, 800)
+      ..devicePixelRatio = 1
+      ..viewInsets = const FakeViewPadding(bottom: 400);
+    addTearDown(tester.view.reset);
+    final picked = await pick(tester, const Color(0xFF3366CC), (tester) async {
+      expect(tester.takeException(), isNull);
+      await tester.enterText(
+        find.byKey(const Key('color-picker-hex')),
+        '#123456',
+      );
+      await tester.pumpAndSettle();
+    });
+    expect(picked, const Color(0xFF123456));
+  });
+
   testWidgets('the square takes saturation and value', (tester) async {
     final picked = await pick(tester, const Color(0xFF3366CC), (tester) async {
       // The bottom-left corner is no saturation and no value: black.
