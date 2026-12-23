@@ -1,11 +1,14 @@
 /// A note's EPUB container, written on a background isolate (#1305).
 ///
 /// Writing the zip is the slow part of a note's export: every picture is
-/// opened and read, the page is typeset, and the whole `.epub` is read back
-/// for the save. On a phone with fifty photos that is seconds, and none of it
-/// belongs on the UI isolate (AGENTS.md: no disk I/O there). What the UI
-/// isolate keeps is what only it can do — resolving the pictures' paths,
-/// where the link index is — and it hands the writer plain strings and maps.
+/// opened and read, and the page is typeset. On a phone with fifty photos that
+/// is seconds, and none of it belongs on the UI isolate (AGENTS.md: no disk
+/// I/O there). What the UI isolate keeps is what only it can do — resolving
+/// the pictures' paths, where the link index is — and it hands the writer
+/// plain strings and maps.
+///
+/// The book is made in memory, since it is handed on as bytes for the save:
+/// no file is written here.
 ///
 /// The writer is cooperative about a stop, as the folder export is: the
 /// parent asks, the isolate looks between its stages — before the book,
@@ -14,18 +17,18 @@
 library;
 
 import 'dart:async';
-import 'dart:io';
 import 'dart:isolate';
-import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/export/epub_book.dart';
+import 'package:niman/src/export/epub_container.dart';
 import 'package:niman/src/export/epub_note_chapters.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/note_html.dart';
 import 'package:niman/src/export/note_html_source.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/links/held_pictures.dart';
 
 /// The folder the book's chapters sit in, in the container.
 const String _chapterDir = 'OEBPS/text';
@@ -57,18 +60,18 @@ final class EpubExportFailed implements Exception {
 /// What the writer is asked: everything resolved already, plain strings,
 /// lists and records.
 ///
-/// `file` is where the container is written (a scratch file); `pictures` are
-/// the absolute paths of the pictures the note shows, by the target as the
-/// note writes it; `cover` the cover's path, or null. `libraryPath` names
-/// the book (`EpubBook.start`).
+/// `pictures` are the absolute paths of the pictures the note shows, by the
+/// target as the note writes it; `cover` the cover's path, or null. With
+/// `held`, they are paths in it instead, and nothing is read from the disk.
+/// `libraryPath` names the book (`EpubBook.start`).
 typedef NoteEpubJob = ({
-  String file,
   String text,
   String title,
   String libraryPath,
   String language,
   String? cover,
   Map<String, String> pictures,
+  HeldPictures? held,
   PrintedTodoBlocks todoBlocks,
   bool kanban,
 });
@@ -177,24 +180,34 @@ Future<NoteEpubWritten> _write(
   NoteEpubJob job,
   bool Function() isCancelled,
 ) async {
-  final drawn = await writeNoteEpubFile(job, isCancelled);
-  final bytes = await File(job.file).readAsBytes();
+  final container = EpubMemoryContainer();
+  final drawn = await _writeBook(job, container, isCancelled);
   return NoteEpubWritten(
-    TransferableTypedData.fromList(<Uint8List>[bytes]),
+    container.take(),
     formulas: drawn.formulas,
     sources: drawn.sources,
   );
 }
 
-/// Writes [job]'s container to its `file`, on the isolate that calls this,
-/// and says what the page did with the formulas.
+/// Writes [job]'s container to [file], on the isolate that calls this, and
+/// says what the page did with the formulas.
 ///
-/// What [writeNoteEpub] does on its own isolate, and a run that already is
-/// on one — the conversion of many notes — calls directly rather than
-/// spawning another. [isCancelled] is asked between the stages; a stop
-/// throws [EpubExportCancelled], and the file is left as far as it got.
+/// For a run that already is on an isolate and has the file's place — the
+/// conversion of many notes — and calls this rather than spawning another.
+/// [isCancelled] is asked between the stages; a stop throws
+/// [EpubExportCancelled], and the file is left as far as it got.
 Future<({int formulas, int sources})> writeNoteEpubFile(
   NoteEpubJob job,
+  String file,
+  bool Function() isCancelled,
+) async {
+  if (isCancelled()) throw const EpubExportCancelled();
+  return await _writeBook(job, EpubFileContainer(file), isCancelled);
+}
+
+Future<({int formulas, int sources})> _writeBook(
+  NoteEpubJob job,
+  EpubContainer container,
   bool Function() isCancelled,
 ) async {
   void check() {
@@ -202,13 +215,15 @@ Future<({int formulas, int sources})> writeNoteEpubFile(
   }
 
   check();
+  final held = job.held?.take();
   final book = await EpubBook.start(
-    path: job.file,
+    container: container,
     title: job.title,
     language: job.language,
     libraryPath: job.libraryPath,
     metadata: epubMetadataOf(job.text),
     cover: job.cover,
+    coverBytes: held?[job.cover],
   );
   var formulas = 0;
   var sources = 0;
@@ -222,7 +237,9 @@ Future<({int formulas, int sources})> writeNoteEpubFile(
       // The picture copies are asynchronous: a stop that arrived while one
       // was being written is seen here.
       check();
-      final href = await book.imageHref(_chapterDir, entry.value);
+      final href = held == null
+          ? await book.imageHref(_chapterDir, entry.value)
+          : book.imageBytesHref(_chapterDir, entry.value, held[entry.value]!);
       if (href != null) images[entry.key] = href;
     }
     images.addAll(
@@ -259,7 +276,7 @@ Future<({int formulas, int sources})> writeNoteEpubFile(
       );
     }
   } finally {
-    await web.close();
+    web.close();
     await book.close();
   }
   check();

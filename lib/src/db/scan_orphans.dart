@@ -52,7 +52,7 @@ final class ScanOrphans {
   /// directory of this scan found gone. Asked only when the listing itself
   /// has no candidate; the answer is consumed, so one row pairs once.
   ///
-  /// None or several matches pair nothing, exactly as `IndexTree.applyDiff`
+  /// None or several matches pair nothing, exactly as `IndexDiff.applyDiff`
   /// treats its local candidates: two identical orphans and one new note
   /// make the move ambiguous, and guessing would repoint the wrong id.
   Future<Note?> lookup(DiskEntry e, String sha) async {

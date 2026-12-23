@@ -86,6 +86,7 @@ void main() {
               isCancelled,
               todoBlocks = const {},
               kanban = false,
+              held,
             }) async {
               handed = todoBlocks;
               return (

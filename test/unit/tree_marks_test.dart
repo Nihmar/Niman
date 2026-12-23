@@ -206,6 +206,24 @@ void main() {
       expect(marks.toList(), ['Zulu/inner.md']);
     });
 
+    test('that lost no row asks of the marks made since, once', () async {
+      marks.addAll(['Zulu/inner.md', 'alpha.md']);
+      await marks.dropOutside({'Zulu'}, session);
+      expect(session.missingAsked.single, ['Zulu/inner.md', 'alpha.md']);
+
+      await marks.dropOutside({'Zulu'}, session, mayBeGone: false);
+      expect(session.missingAsked, hasLength(1), reason: 'all asked of');
+
+      // Marked from rows on screen that a read had already found gone.
+      marks.mark('gone.md');
+      await marks.dropOutside({'Zulu'}, session, mayBeGone: false);
+      expect(session.missingAsked.last, ['gone.md']);
+      expect(marks.toList(), ['Zulu/inner.md', 'alpha.md']);
+
+      await marks.dropOutside({'Zulu'}, session);
+      expect(session.missingAsked.last, ['Zulu/inner.md', 'alpha.md']);
+    });
+
     test('ends the selection when what it held is all gone', () async {
       marks.start('gone.md');
       await marks.dropOutside(<String>{}, session);

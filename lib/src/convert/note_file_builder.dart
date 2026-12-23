@@ -14,6 +14,7 @@ import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/preview/math_cache.dart';
@@ -79,6 +80,9 @@ final class NoteFileBuilder {
   /// [isCancelled] is asked between the stages; null comes back when it
   /// answers true. [onPdfProgress] hears the drawing of a PDF. [slides] makes a
   /// PDF of a slides note's slides (#534): one 16:9 sheet a slide.
+  ///
+  /// [held] are the pictures of a note that is on no disk, for an EPUB or a
+  /// PDF: [root] is then not looked in. The build spends them.
   Future<ConvertBuilt?> build({
     required ExportFormat format,
     required String path,
@@ -88,6 +92,7 @@ final class NoteFileBuilder {
     required bool Function() isCancelled,
     PdfProgressListener? onPdfProgress,
     bool slides = false,
+    HeldPictures? held,
   }) async {
     final title = p.basenameWithoutExtension(path);
     if (format == ExportFormat.markdown) {
@@ -133,6 +138,7 @@ final class NoteFileBuilder {
               todoBlocks: todo,
               isCancelled: isCancelled,
               kanban: kanban,
+              held: held,
             ),
             selectable: true,
             engineFailure: null,
@@ -161,6 +167,7 @@ final class NoteFileBuilder {
                 : null,
             kanban: kanban,
             paper: paper,
+            held: held,
           );
           return (
             payload: printed.payload,

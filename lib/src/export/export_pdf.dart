@@ -3,22 +3,28 @@
 ///
 /// The engine wants a file to read (`file:///…`) and writes a file, so
 /// the page and the PDF live in a scratch directory for the run and are
-/// removed afterwards. When no engine answers, the note is drawn by
+/// removed afterwards — the one part of an export that is not in memory, and
+/// only where an engine prints. When no engine answers, the note is drawn by
 /// [rasterPdf] — a picture of the pages, which is the price of a machine
 /// without a browser — and the caller says so.
 library;
 
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/export/export_board.dart';
 import 'package:niman/src/export/export_note.dart';
 import 'package:niman/src/export/export_sources.dart';
+import 'package:niman/src/export/held_print_page.dart';
+import 'package:niman/src/export/note_html_source.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_raster.dart';
+import 'package:niman/src/export/picture_mime.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/preview/math_cache.dart';
@@ -69,6 +75,11 @@ typedef PdfProgressListener = void Function(PdfExportProgress progress);
 ///
 /// [todoBlocks] are the lists the note's `todo` fences are at this moment
 /// (#1152), printed in place of their source whichever way the page is made.
+///
+/// [held] are the pictures of a note that is on no disk (a web page made a
+/// PDF, #1548): they are its only ones, and [root] and [linkSource] are not
+/// looked in. The export spends them. An engine is given one page with them
+/// inside; drawn here, no file is written at all.
 Future<PdfExport> exportNotePdf({
   required String text,
   required String title,
@@ -80,6 +91,7 @@ Future<PdfExport> exportNotePdf({
   MarkdownTheme? theme,
   MathCache? mathCache,
   Directory? scratch,
+  HeldPictures? held,
   PdfProgressListener? onProgress,
   bool Function()? isCancelled,
   List<String>? slides,
@@ -88,34 +100,71 @@ Future<PdfExport> exportNotePdf({
   PaperSize paper = PaperSize.a4,
 }) async {
   final chosen = printer ?? ProcessPdfPrinter();
+  final notePath = p.join(root, path);
+  // Where each picture the note shows is in [held], by its target.
+  final heldPaths = held == null
+      ? null
+      : await ExportSources.imagePaths(
+          text: text,
+          notePath: notePath,
+          root: root,
+          held: held,
+        );
+  Map<String, Uint8List>? drawable(Map<String, Uint8List>? bytes) =>
+      heldPaths == null || bytes == null
+      ? null
+      : {
+          for (final entry in heldPaths.entries)
+            if (pictureMime(p.extension(entry.value).toLowerCase()) != null)
+              entry.key: bytes[entry.value]!,
+        };
+  Future<PdfExport> draw({
+    required String? engineFailure,
+    required Map<String, Uint8List>? images,
+  }) => _draw(
+    engineFailure: engineFailure,
+    images: images,
+    path: path,
+    text: text,
+    root: root,
+    linkSource: linkSource,
+    theme: theme,
+    mathCache: mathCache,
+    // The note is drawn page by page, whether there was no engine or it
+    // failed, and the dialog's cancel must be heard either way (P2).
+    onProgress: onProgress,
+    isCancelled: isCancelled,
+    slides: slides,
+    todoBlocks: todoBlocks,
+    kanban: kanban,
+    paper: paper,
+  );
   // Nothing to print with: the note is drawn, and its page — the reads,
   // the parse, the highlighting — is never built.
   if (!await chosen.canPrint) {
-    return await _draw(
-      engineFailure: null,
-      path: path,
-      text: text,
-      root: root,
-      linkSource: linkSource,
-      theme: theme,
-      mathCache: mathCache,
-      onProgress: onProgress,
-      isCancelled: isCancelled,
-      slides: slides,
-      todoBlocks: todoBlocks,
-      kanban: kanban,
-      paper: paper,
-    );
+    return await draw(engineFailure: null, images: drawable(held?.take()));
   }
-  final source = await ExportSources.forPrint(
-    text: text,
-    title: title,
-    notePath: p.join(root, path),
-    root: root,
-    linkSource: linkSource,
-    todoBlocks: todoBlocks,
-    kanban: kanban,
-  );
+  final marks = heldPaths == null ? null : HeldPictureMarks(heldPaths.values);
+  final source = marks == null
+      ? await ExportSources.forPrint(
+          text: text,
+          title: title,
+          notePath: notePath,
+          root: root,
+          linkSource: linkSource,
+          todoBlocks: todoBlocks,
+          kanban: kanban,
+        )
+      : NoteHtmlSource(
+          text: text,
+          title: title,
+          images: {
+            for (final entry in heldPaths!.entries)
+              entry.key: marks.of(entry.value),
+          },
+          todoBlocks: todoBlocks,
+          kanban: kanban,
+        );
   // The sheet follows the page: slides on their own, a board on the sheet
   // its columns fit, any other note on A4 (#1170).
   final page = slides == null
@@ -132,7 +181,11 @@ Future<PdfExport> exportNotePdf({
   try {
     final htmlPath = p.join(dir.path, 'page.html');
     final pdfPath = p.join(dir.path, 'page.pdf');
-    await File(htmlPath).writeAsString(page.html);
+    // Kept for the drawing an engine that fails falls back to.
+    final bytes = held == null || marks == null
+        ? null
+        : await _writeHeldPage(marks, page.html, htmlPath, held);
+    if (bytes == null) await File(htmlPath).writeAsString(page.html);
     onProgress?.call(const PdfExportProgress(stage: PdfExportStage.printing));
     final outcome = await chosen.print(htmlPath, pdfPath, paper: page.paper);
     // A cancel during the print cannot stop a running engine, but its
@@ -147,42 +200,12 @@ Future<PdfExport> exportNotePdf({
         );
       case PdfNoEngine():
         _log.warning('no PDF engine: drawing the note instead');
-        return await _draw(
-          engineFailure: null,
-          path: path,
-          text: text,
-          root: root,
-          linkSource: linkSource,
-          theme: theme,
-          mathCache: mathCache,
-          onProgress: onProgress,
-          isCancelled: isCancelled,
-          slides: slides,
-          todoBlocks: todoBlocks,
-          kanban: kanban,
-          paper: paper,
-        );
+        return await draw(engineFailure: null, images: drawable(bytes));
       case PdfFailed(:final message):
         _log.warning('the PDF engine failed ($message): drawing the note');
-        return await _draw(
-          // The engine was there and could not print: the caller says so
-          // rather than handing over a picture of the pages in silence.
-          engineFailure: message,
-          path: path,
-          text: text,
-          root: root,
-          linkSource: linkSource,
-          theme: theme,
-          mathCache: mathCache,
-          // As on the no-engine branch: the note is drawn page by page,
-          // and the dialog's cancel must be heard (P2).
-          onProgress: onProgress,
-          isCancelled: isCancelled,
-          slides: slides,
-          todoBlocks: todoBlocks,
-          kanban: kanban,
-          paper: paper,
-        );
+        // The engine was there and could not print: the caller says so
+        // rather than handing over a picture of the pages in silence.
+        return await draw(engineFailure: message, images: drawable(bytes));
     }
   } finally {
     if (scratch == null) {
@@ -196,9 +219,25 @@ Future<PdfExport> exportNotePdf({
   }
 }
 
+/// Writes [page], made with [marks], to [file] with the pictures of [held] in
+/// it, off the UI isolate, and answers them: they come back as they went,
+/// without a copy.
+Future<Map<String, Uint8List>> _writeHeldPage(
+  HeldPictureMarks marks,
+  String page,
+  String file,
+  HeldPictures held,
+) => Isolate.run(() {
+  final bytes = held.take();
+  marks.writePage(page, file, bytes);
+  return bytes;
+});
+
 /// The raster fallback: the note drawn as page pictures, or the failure of
-/// a machine that has neither an engine nor a theme to draw with.
+/// a machine that has neither an engine nor a theme to draw with. [images] are
+/// the note's pictures when they are in memory; null reads them.
 Future<PdfExport> _draw({
+  required Map<String, Uint8List>? images,
   required String path,
   required String text,
   required String root,
@@ -217,12 +256,14 @@ Future<PdfExport> _draw({
   // The pictures are read here, off the UI isolate, and drawn by the
   // raster pass: there is no browser to embed them, and without them the
   // note would print with its pictures silently missing (H3).
-  final images = await ExportSources.imageBytes(
-    text: text,
-    notePath: p.join(root, path),
-    root: root,
-    linkSource: linkSource,
-  );
+  final pictures =
+      images ??
+      await ExportSources.imageBytes(
+        text: text,
+        notePath: p.join(root, path),
+        root: root,
+        linkSource: linkSource,
+      );
   void Function(int done, int total)? drawn(PdfProgressListener? listener) =>
       listener == null
       ? null
@@ -238,7 +279,7 @@ Future<PdfExport> _draw({
           text: text,
           theme: theme,
           mathCache: mathCache,
-          images: images,
+          images: pictures,
           onProgress: drawn(onProgress),
           isCancelled: isCancelled,
           todoBlocks: todoBlocks,
@@ -249,7 +290,7 @@ Future<PdfExport> _draw({
           slides: slides,
           theme: theme,
           mathCache: mathCache,
-          images: images,
+          images: pictures,
           onProgress: drawn(onProgress),
           isCancelled: isCancelled,
           todoBlocks: todoBlocks,

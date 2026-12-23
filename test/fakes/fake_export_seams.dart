@@ -5,6 +5,7 @@ import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/export_note.dart' show ExportPayload;
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/ui/export_seams.dart';
 
@@ -56,6 +57,7 @@ final class FakeEpubExport {
     bool Function()? isCancelled,
     PrintedTodoBlocks todoBlocks = const {},
     bool kanban = false,
+    HeldPictures? held,
   }) async {
     this.text = text;
     this.title = title;

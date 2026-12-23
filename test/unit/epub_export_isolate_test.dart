@@ -7,8 +7,11 @@ import 'dart:isolate';
 import 'package:archive/archive_io.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/export/epub_note.dart';
+import 'package:niman/src/export/epub_note_writer.dart';
 import 'package:niman/src/export/export_tree.dart';
 import 'package:path/path.dart' as p;
+
+import '../support/no_temp_folder.dart';
 
 void main() {
   late Directory root;
@@ -73,6 +76,27 @@ void main() {
     );
   });
 
+  test("a note's book is made with no temp file, its pictures whole", () async {
+    // Past the size an entry is written in one go at.
+    final large = List.generate((1 << 20) + 4321, (at) => at * 31 % 253);
+    await File(p.join(root.path, 'large.jpg')).writeAsBytes(large);
+    final payload = await withoutTempFolder(
+      () => exportNoteEpub(
+        text: '# T\n\n![p](photo.png)\n\n![l](large.jpg)\n',
+        title: 'T',
+        path: 'T.md',
+        root: root.path,
+        language: 'en',
+      ),
+    );
+    final archive = ZipDecoder().decodeBytes(payload.bytes, verify: true);
+    expect(archive.findFile('OEBPS/images/img-1.png')!.content, [
+      for (var i = 0; i < 4096; i++) 7,
+    ]);
+    expect(archive.findFile('OEBPS/images/img-2.jpg')!.content, large);
+    expect(archive.findFile('OEBPS/content.opf'), isNotNull);
+  });
+
   test('the container is written off the UI isolate', () async {
     final probe = ReceivePort();
     final seen = probe.first;
@@ -111,19 +135,20 @@ void main() {
   });
 
   test('a failed writer is a failure, not a hang', () async {
-    // The book's own file name is a folder here: the container cannot be
-    // created, and the isolate's error comes back as a failure.
-    final scratch = Directory(p.join(root.path, 'scratch'))..createSync();
-    Directory(p.join(scratch.path, 'T.epub')).createSync();
+    // A picture gone since it was resolved: the isolate's error comes back as
+    // a failure.
     await expectLater(
-      exportNoteEpub(
-        text: '# T\n',
+      writeNoteEpubInBackground((
+        text: '# T\n\n![p](photo.png)\n',
         title: 'T',
-        path: 'T.md',
-        root: root.path,
+        libraryPath: 'T.md',
         language: 'en',
-        scratch: scratch,
-      ),
+        cover: null,
+        pictures: {'photo.png': p.join(root.path, 'gone.png')},
+        held: null,
+        todoBlocks: const {},
+        kanban: false,
+      )),
       throwsA(isA<EpubExportFailed>()),
     );
   });

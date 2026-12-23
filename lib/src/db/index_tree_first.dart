@@ -70,7 +70,7 @@ final class IndexTreeFirst {
           ...listing.entries,
         ];
         await _db.transaction(() async {
-          final result = await _tree.applyDiff(
+          final result = await _tree.diff.applyDiff(
             entries: listingEntries,
             old: old,
             shas: const <String, String>{},

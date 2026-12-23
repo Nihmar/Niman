@@ -144,7 +144,15 @@ the folder's order.
   marked paths. Marking a million rows is the user's choice, and so is
   deleting them, which reads them anyway.
 - **Drop the marks that left:** one query for which marked paths still exist
-  under expanded folders. The marks are few.
+  under expanded folders. The marks were taken to be few, and the query ran
+  at every read. In a conversion of a large selection, 127 of the 189 ms of
+  each read were in no part the log named (Windows log, 2026-12-23); asking
+  after 5 900 marks measures 102 to 123 ms on that machine. It asks after every mark only when a row may have gone, and
+  otherwise after the ones made since it last asked.
+- **A file made names its folder.** So does the folder's own new time, which
+  is no change to the tree at all in a name order. Only a row that left its
+  place (a rename, a removal) or a scan answers "anywhere", and drops every
+  page.
 - **Text recognition sidecars:** nested within a page, as they are within a
   2 000-row load today. A sidecar whose file falls in another page stays
   where it sorts, as a plain note, which is today's behaviour at a page

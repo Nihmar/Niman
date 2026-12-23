@@ -17,6 +17,7 @@ import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/import/html/html_conversion.dart';
 import 'package:niman/src/import/html/html_convert_job.dart';
+import 'package:niman/src/import/html/html_memory_job.dart';
 import 'package:path/path.dart' as p;
 
 const List<int> _png = [137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3];
@@ -57,21 +58,23 @@ void main() {
     String? name,
     String staging = '.html.niman-tmp-1',
   }) => (
-    source: source,
-    name: name,
+    page: (
+      source: source,
+      name: name,
+      parent: parent,
+      attachments: 'assets',
+      linkType: linkType,
+      extent: HtmlExtent.article,
+      importedOn: DateTime(2026, 11, 20),
+      book: null,
+      words: defaultBookWords,
+    ),
     libraryRoot: library,
-    parent: parent,
     staging: p.joinAll([
       library,
       if (parent.isNotEmpty) ...parent.split('/'),
       staging,
     ]),
-    attachments: 'assets',
-    linkType: linkType,
-    extent: HtmlExtent.article,
-    importedOn: DateTime(2026, 11, 20),
-    book: null,
-    words: defaultBookWords,
   );
 
   String read(String relative) =>
@@ -417,6 +420,101 @@ void main() {
     });
   });
 
+  group('in memory', () {
+    test('is the note it would be in a library, its pictures bytes', () async {
+      picture('a.png', _png);
+      picture('b.jpg', _jpg);
+      final source = page(
+        'p.html',
+        '<title>Page</title><p>Text <img src="a.png" alt="a"> '
+            '<img src="b.jpg"> <img src="gone.png"> '
+            '<img src="data:image/gif;base64,${base64.encode(_gif)}"> '
+            '<img src="https://example.org/web.png"></p>',
+      );
+      Future<FetchedPicture?> fetch(String url) async =>
+          (bytes: Uint8List.fromList(_jpg), extension: '.jpg');
+      final opened = <String>[];
+      final note = await IOOverrides.runZoned(
+        () => convertHtmlInMemory(request(source).page, fetch: fetch),
+        createFile: (path) {
+          opened.add(p.basename(path));
+          return _realFile(path);
+        },
+        createDirectory: (path) => throw StateError('a folder: $path'),
+      );
+      // The page and what is beside it, read; no file of its own.
+      expect(opened.toSet(), {'p.html', 'a.png', 'b.jpg', 'gone.png'});
+      expect(tree(), isEmpty);
+
+      final converted = await convertHtml(request(source), fetch: fetch);
+      expect(note.path, converted.made);
+      expect(note.text, read(converted.made));
+      final pictures = note.pictures.take();
+      expect(pictures, {
+        'assets/${_name(_png, '.png')}': _png,
+        'assets/${_name(_jpg, '.jpg')}': _jpg,
+        'assets/${_name(_gif, '.gif')}': _gif,
+      });
+      expect(converted.pictures, 3);
+    });
+
+    test('finds a picture as a link of the note writes it', () async {
+      picture('a.png', _png);
+      final note = await convertHtmlInMemory((
+        source: page('p.html', '<title>P</title><p><img src="a.png"></p>'),
+        name: null,
+        parent: '',
+        attachments: 'My files',
+        linkType: LinkType.markdown,
+        extent: HtmlExtent.article,
+        importedOn: null,
+        book: null,
+        words: defaultBookWords,
+      ), fetch: noFetch);
+      final kept = 'My files/${_name(_png, '.png')}';
+      expect(note.text, contains('My%20files/'));
+      expect(note.pictures.pathOf('My%20files/${_name(_png, '.png')}'), kept);
+      expect(note.pictures.pathOf(kept), kept);
+      expect(note.pictures.pathOf('../$kept'), isNull);
+      expect(note.pictures.pathOf(''), isNull);
+    });
+
+    test('stopped, ends at its next step', () async {
+      var asked = 0;
+      await expectLater(
+        convertHtmlInMemory(
+          request(page('p.html', '<title>P</title><p>Text</p>')).page,
+          fetch: noFetch,
+          stopped: () => ++asked > 2,
+        ),
+        throwsA(isA<HtmlConvertStopped>()),
+      );
+    });
+
+    test('on its isolate, answers, refuses and is cancelled', () async {
+      picture('a.png', _png);
+      final source = page('p.html', '<title>P</title><p><img src="a.png"></p>');
+      Future<HtmlConversion<HtmlNoteInMemory>> start(String source) =>
+          HtmlConversion.inMemory(
+            source: source,
+            attachments: 'assets',
+            linkType: LinkType.wikilink,
+          );
+      final note = await (await start(source)).done;
+      expect(note.path, 'P.md');
+      expect(note.pictures.take().values.single, _png);
+
+      final refused = await start(p.join(tmp.path, 'gone.html'));
+      await expectLater(refused.done, throwsA(isA<HtmlRefused>()));
+
+      final before = IsolateGauge.inFlight;
+      final cancelled = await start(source);
+      expect(await cancelled.cancel(), isTrue);
+      await expectLater(cancelled.done, throwsA(isA<HtmlConvertCancelled>()));
+      expect(IsolateGauge.inFlight, before);
+    });
+  });
+
   group('on its isolate', () {
     test('answers what it wrote, and says how far it got', () async {
       picture('a.png', _png);
@@ -515,3 +613,6 @@ void main() {
     );
   });
 }
+
+/// The file at [path], out of the zone whose `IOOverrides` ask for it.
+File _realFile(String path) => Zone.root.run(() => File(path));

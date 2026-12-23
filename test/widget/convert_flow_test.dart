@@ -158,6 +158,7 @@ void main() {
             isCancelled,
             todoBlocks = const {},
             kanban = false,
+            held,
           }) async => (
             name: 'n.epub',
             bytes: Uint8List(0),

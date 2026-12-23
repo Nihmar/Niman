@@ -115,17 +115,21 @@ final class ConvertNote {
       case ExportFormat.epub:
         return await _writer.write(
           entry.target,
-          (temp) => writeNoteEpubFile((
-            file: temp,
-            text: text,
-            title: title,
-            libraryPath: entry.note,
-            language: _settings.language,
-            cover: answer.cover,
-            pictures: answer.pictures,
-            todoBlocks: answer.todo,
-            kanban: _settings.kanban,
-          ), () => _stop.requested),
+          (temp) => writeNoteEpubFile(
+            (
+              text: text,
+              title: title,
+              libraryPath: entry.note,
+              language: _settings.language,
+              cover: answer.cover,
+              pictures: answer.pictures,
+              held: null,
+              todoBlocks: answer.todo,
+              kanban: _settings.kanban,
+            ),
+            temp,
+            () => _stop.requested,
+          ),
         );
     }
   }

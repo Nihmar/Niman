@@ -1,7 +1,8 @@
 /// What an HTML page's conversion is asked, what it answers and how it reads
-/// its file (#1293, #1294): shared by the job that makes a note of a page
-/// (`html_convert_job.dart`) and the one that makes notes of a book
-/// (`html_book_job.dart`).
+/// its file (#1293, #1294): shared by the jobs that write a page
+/// (`html_convert_job.dart`) and a book (`html_book_job.dart`) into the
+/// library, and by the one that keeps either in memory
+/// (`html_memory_job.dart`).
 library;
 
 import 'dart:io';
@@ -33,8 +34,9 @@ enum HtmlBookSplit {
   oneNote,
 }
 
-/// What a conversion is asked to do.
-typedef HtmlConvertRequest = ({
+/// Which page is converted, and how its text is written: all of a conversion
+/// but where what it makes goes.
+typedef HtmlPageRequest = ({
   /// The `.html`, `.htm` or `.xhtml`, absolute.
   String source,
 
@@ -43,14 +45,9 @@ typedef HtmlConvertRequest = ({
   /// as it is.
   String? name,
 
-  /// The library, absolute.
-  String libraryRoot,
-
-  /// The folder the note goes in, library-relative ('' for the top).
+  /// The folder the note goes in, library-relative ('' for the top): its
+  /// Markdown links to the pictures are written from there.
   String parent,
-
-  /// The hidden folder it is written in first, absolute.
-  String staging,
 
   /// The library's attachments folder's name.
   String attachments,
@@ -71,6 +68,22 @@ typedef HtmlConvertRequest = ({
   /// The words a book's notes are written with.
   BookWords words,
 });
+
+/// What a conversion into notes of a library is asked to do.
+typedef HtmlConvertRequest = ({
+  /// The page, and how it is written.
+  HtmlPageRequest page,
+
+  /// The library, absolute.
+  String libraryRoot,
+
+  /// The hidden folder everything is written in first, absolute.
+  String staging,
+});
+
+/// The one note a page became, not written anywhere yet: its file's name
+/// without the extension, and its text.
+typedef HtmlPageNote = ({String stem, String text});
 
 /// What a conversion wrote: the note or the folder (`made`,
 /// library-relative), the note to open, how many notes and pictures, and

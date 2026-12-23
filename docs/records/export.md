@@ -205,22 +205,26 @@ demands; the container is `mimetype` (stored, first),
   (`downloadPicture`, `pictureHttpClient`, now in `capture_pictures.dart`
   with the HTML import still reaching them from its store): http and https
   only, at most 60 addresses a book, 15 MB and 30 s a picture, four at a
-  time, each address once. What came is kept in a scratch folder by its
-  SHA-256 and added through `EpubBook.imageHref`, so two addresses of the
-  same bytes are one item; the type is read from the bytes
+  time, each address once. What came goes into the book as bytes, named by
+  their SHA-256 (`EpubBook.imageBytesHref`), so two addresses of the
+  same bytes are one item, and is let go once it is there: the book numbers
+  its pictures in the note's order, so one that comes early waits; the type is read from the bytes
   (`epubPictureExtension`) and must be one of `epubPictureTypes`. The
   chapter's `images` map then holds the address, and the hook only draws
   the link for what did not come. A stop is looked for before each picture
   and every 25 ms while one comes: the note's writer answers
   `EpubExportCancelled`, the folder's loop stops as between two entries.
-  The scratch folder is deleted with the book's writer. The note's text
-  and the library are never written.
+  No file is written but the book. The note's text and the library are never
+  written.
 - [x] A note's book is written off the UI isolate (#1305,
   `epub_note_writer.dart`): the UI side resolves the cover and the pictures
   against the link index — the one thing only it can do — and sends plain
   strings and maps; the isolate stores the pictures, typesets the page,
-  cuts the chapters, closes the zip and reads it back, handing the bytes
-  over without a copy. A stop is asked for over a port and seen between the
+  cuts the chapters and closes the zip, handing the bytes over without a
+  copy. The zip is made in memory (`epub_container.dart`), where a stored
+  picture is the bytes that were read rather than a copy in a growing
+  buffer; a folder's book, which can be a library, is written to its file
+  as it is made. A stop is asked for over a port and seen between the
   writer's stages, as the folder export's is. Pictures are stored
   (`CompressionType.none`, they are compressed already), `mimetype` first
   and stored, text entries deflated — for the folder export too

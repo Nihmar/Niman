@@ -1,7 +1,12 @@
 // The steps of a run on their real engines (#1548): a library on disk, the
 // files each step makes, where they land, what the index is told, and what a
 // retry runs again.
+//
+// HTML is written in pieces, and a space between two would be a word of
+// the page: its literals run on without one.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:archive/archive_io.dart';
@@ -20,14 +25,18 @@ import 'package:niman/src/convert/steps/book_step.dart';
 import 'package:niman/src/convert/steps/build_cut_by_pause.dart';
 import 'package:niman/src/convert/steps/loose_notes_step.dart';
 import 'package:niman/src/convert/steps/one_note_step.dart';
+import 'package:niman/src/convert/steps/page_file_step.dart';
 import 'package:niman/src/convert/steps/tree_step.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/export/epub_note.dart';
+import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
+import 'package:niman/src/import/html/html_conversion.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
+import '../support/no_temp_folder.dart';
 import '../support/unreadable_note.dart';
 
 final class _Prints implements PdfPrinter {
@@ -122,14 +131,17 @@ void main() {
 
   tearDown(() => tmp.delete(recursive: true));
 
-  ConvertEnv env({String? outsideFolder}) => ConvertEnv(
+  ConvertEnv env({
+    String? outsideFolder,
+    EpubNoteExport epub = exportNoteEpub,
+  }) => ConvertEnv(
     root: root,
     libraryName: 'Lib',
     language: 'en',
     words: (chapter: 'Chapter {n}', opening: 'Opening', contents: 'Contents'),
     builder: NoteFileBuilder(
       pdfPrinter: _Prints(),
-      epubExport: exportNoteEpub,
+      epubExport: epub,
       language: 'en',
       paper: PaperSize.a4,
       kanban: false,
@@ -569,6 +581,231 @@ void main() {
         {'A Test Book', 'A Test Book 2'},
       );
     });
+  });
+
+  group('a page made an EPUB, in memory', () {
+    const png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3];
+    const jpg = [0xFF, 0xD8, 0xFF, 0xE0, 4, 5, 6];
+    const gif = [0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 7, 8, 9];
+
+    /// Writes [html] and its pictures as a browser saves a page.
+    String save(String name, String html) {
+      final folder = Directory(p.join(tmp.path, 'saved', 'my files'))
+        ..createSync(recursive: true);
+      File(p.join(folder.path, 'a b.png')).writeAsBytesSync(png);
+      File(p.join(folder.path, 'copy.png')).writeAsBytesSync(png);
+      File(p.join(folder.path, 'c.jpg')).writeAsBytesSync(jpg);
+      final page = File(p.join(tmp.path, 'saved', name))
+        ..writeAsStringSync(html);
+      return page.path;
+    }
+
+    final pictures =
+        '<p><img src="my%20files/a%20b.png" alt="local"> '
+        '<img src="my%20files/copy.png" alt="shared"> '
+        '<img src="my%20files/a%20b.png" alt="again"> '
+        '<img src="data:image/gif;base64,${base64.encode(gif)}" alt="data"> '
+        '<img src="my%20files/c.jpg" alt="other"> '
+        '<img src="gone.png" alt="gone"></p>';
+    String article() => save(
+      'article.html',
+      '<html><head><title>Citt\u00e0 vista</title>'
+          '<link rel="canonical" href="https://example.org/x">'
+          '<meta name="author" content="Ada"></head><body><article>'
+          '<h1>Citt\u00e0 vista</h1><p>See <a href="#end">the end</a>.</p>'
+          '<h2>First</h2>$pictures<h2 id="end">Last</h2><p>Done.</p>'
+          '</article></body></html>',
+    );
+    String novel() {
+      final text = '<p>${'lorem ipsum dolor ' * 500}</p>';
+      return save(
+        'novel.html',
+        '<html lang="en"><head><title>The Novel</title>'
+            '<meta name="author" content="Ada"></head><body>'
+            '<h1>The Novel</h1><ul><li><a href="#c1">Chapter 1</a></li>'
+            '<li><a href="#c2">Chapter 2</a></li>'
+            '<li><a href="#c3">Chapter 3</a></li></ul>'
+            '<h2 id="c1">Chapter 1</h2>$text'
+            '<h2 id="c2">Chapter 2</h2>$pictures$text'
+            '<h2 id="c3">Chapter 3</h2>$text</body></html>',
+      );
+    }
+
+    PageFileStep step(String page, {bool asBook = false, ConvertEnv? with_}) =>
+        PageFileStep(
+          PageFileSpec(
+            source: ConvertSources.fromFiles([page], root: root).pages.single,
+            format: ConvertNoteFormat.epub,
+            where: ConvertWhere.outside,
+            folder: '',
+            oneOfSeveral: false,
+            asBook: asBook,
+          ),
+          with_ ?? env(),
+        );
+
+    /// The container's entries, but for the moment it was made at.
+    Map<String, List<int>> entries(List<int> epub) => {
+      for (final file in ZipDecoder().decodeBytes(epub).files)
+        file.name: file.name.endsWith('.opf')
+            ? utf8.encode(
+                utf8
+                    .decode(file.content)
+                    .replaceFirst(RegExp('modified">[^<]*<'), 'modified"><'),
+              )
+            : file.content,
+    };
+
+    /// The book the page made when it was converted into a note on the disk
+    /// first, and the note exported.
+    Future<Map<String, List<int>>> onDisk(
+      String page, {
+      required bool asBook,
+    }) async {
+      final library = Directory(p.join(tmp.path, 'scratch'))..createSync();
+      final conversion = await HtmlConversion.start(
+        source: page,
+        libraryRoot: library.path,
+        parent: '',
+        attachments: 'attachments',
+        linkType: LinkType.wikilink,
+        book: asBook ? HtmlBookSplit.oneNote : null,
+      );
+      final note = (await conversion.done).made;
+      final built = await exportNoteEpub(
+        text: File(p.join(library.path, note)).readAsStringSync(),
+        title: p.basenameWithoutExtension(note),
+        path: note,
+        root: library.path,
+        language: 'en',
+      );
+      return entries(built.bytes);
+    }
+
+    for (final asBook in [false, true]) {
+      final kind = asBook ? 'a book' : 'an article';
+      test(
+        '$kind: no temp file, and the book the note on the disk made',
+        () async {
+          final page = asBook ? novel() : article();
+          final before = await onDisk(page, asBook: asBook);
+          final result = await withoutTempFolder(
+            () => step(page, asBook: asBook).run(_Host()),
+          );
+          expect(result.failures.map((failure) => failure.detail), isEmpty);
+          expect(result.converted, 1);
+          final book = File(saved.single);
+          expect(
+            p.basename(book.path),
+            asBook ? 'The Novel.epub' : 'Citt\u00e0 vista.epub',
+          );
+          final made = entries(book.readAsBytesSync());
+          expect(made.keys, before.keys);
+          for (final name in before.keys) {
+            expect(made[name], before[name], reason: name);
+          }
+          // Each picture once, in the page's order; a missing one is left out.
+          expect(made['OEBPS/images/img-1.png'], png);
+          expect(made['OEBPS/images/img-2.gif'], gif);
+          expect(made['OEBPS/images/img-3.jpg'], jpg);
+          expect(
+            made.keys.where((name) => name.startsWith('OEBPS/images/')),
+            hasLength(3),
+          );
+          final text = [
+            for (final name in made.keys)
+              if (name.startsWith('OEBPS/text/')) utf8.decode(made[name]!),
+          ].join();
+          expect('<img '.allMatches(text), hasLength(5));
+          expect(text, contains(asBook ? 'lorem ipsum' : 'See '));
+          final package = utf8.decode(made['OEBPS/content.opf']!);
+          expect(package, contains('Ada'));
+          expect(Directory(outside).listSync(), hasLength(1));
+        },
+      );
+    }
+
+    test('a build cut short by a pause is made again, pictures too', () async {
+      final host = _Host();
+      var builds = 0;
+      final result = await step(
+        article(),
+        with_: env(
+          epub:
+              ({
+                required text,
+                required title,
+                required path,
+                required root,
+                required language,
+                linkSource,
+                isCancelled,
+                todoBlocks = const {},
+                kanban = false,
+                held,
+              }) {
+                if (builds++ == 0) {
+                  // The pictures were already handed over.
+                  held!.take();
+                  host.pauses++;
+                  throw StateError('the system took the work away');
+                }
+                return exportNoteEpub(
+                  text: text,
+                  title: title,
+                  path: path,
+                  root: root,
+                  language: language,
+                  held: held,
+                );
+              },
+        ),
+      ).run(host);
+      expect(result.failures.map((failure) => failure.detail), isEmpty);
+      expect(builds, 2);
+      final made = entries(File(saved.single).readAsBytesSync());
+      expect(made['OEBPS/images/img-1.png'], png);
+      expect(made['OEBPS/images/img-3.jpg'], jpg);
+    });
+
+    // The page's own fetch of the picture, then the one the book tries when
+    // the page kept its address.
+    for (final (fetch, during) in [
+      (1, 'the page is read'),
+      (2, 'the book is built'),
+    ]) {
+      test('stopped while $during, leaves nothing', () async {
+        final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+        addTearDown(() => server.close(force: true));
+        final asked = Completer<void>();
+        var asks = 0;
+        server.listen((request) async {
+          if (++asks == fetch) {
+            // Never answered: a download that has to be cut.
+            asked.complete();
+            return;
+          }
+          request.response.statusCode = HttpStatus.notFound;
+          await request.response.close();
+        });
+        final page = save(
+          'web.html',
+          '<title>Web</title><p>Text '
+              '<img src="http://127.0.0.1:${server.port}/a.png" alt="w"></p>',
+        );
+        final running = step(page);
+        await withoutTempFolder(() async {
+          final result = running.run(_Host());
+          await asked.future.timeout(const Duration(seconds: 30));
+          await running.stop();
+          final stopped = await result;
+          expect(stopped.converted, 0);
+          expect(stopped.failures, isEmpty);
+        });
+        expect(saved, isEmpty);
+        expect(Directory(outside).listSync(), isEmpty);
+      });
+    }
   });
 
   group('a save that fails', () {

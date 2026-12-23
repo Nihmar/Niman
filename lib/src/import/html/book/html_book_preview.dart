@@ -4,7 +4,7 @@
 library;
 
 import 'package:niman/src/import/book/book_plan.dart';
-import 'package:niman/src/import/html/book/html_book_job.dart';
+import 'package:niman/src/import/html/book/html_book_note.dart';
 import 'package:niman/src/import/html/book/html_book_reader.dart';
 import 'package:niman/src/import/html/book/html_book_text.dart';
 import 'package:niman/src/import/html/html_convert_types.dart';

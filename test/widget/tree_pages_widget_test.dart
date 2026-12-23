@@ -12,6 +12,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/tree.dart';
+import 'package:niman/src/ui/tree_marks.dart';
 
 import '../fakes/fake_library_session.dart';
 
@@ -129,6 +130,57 @@ void main() {
     expect(find.text('Renamed by its title'), findsOneWidget);
     expect(find.text('beside.md'), findsOneWidget);
     expect(rowReads() - before, 1, reason: 'docs alone');
+  });
+
+  // A conversion writes its files into a folder while the pages it reads are
+  // still marked: each file asked the index after every mark, and read every
+  // open folder again.
+  testWidgets('files made in a folder read it alone, and ask of no mark', (
+    tester,
+  ) async {
+    await controller.createFolder(parentPath: '', name: 'books');
+    await controller.createFolder(parentPath: '', name: 'pages');
+    for (var i = 0; i < 5; i++) {
+      await controller.createNote(parentPath: 'pages', name: 'page$i');
+    }
+    final marks = TreeMarks();
+    addTearDown(marks.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: NoteTree(
+            controller: controller,
+            selectedPath: null,
+            expanded: const {'books', 'pages'},
+            marks: marks,
+            onToggle: (_) {},
+            onSelect: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    marks.addAll([for (var i = 0; i < 5; i++) 'pages/page$i.md']);
+    final books = (await controller.ops!.find('books'))!.id;
+    // The first read after the marks were made asks after them.
+    controller.bumpTree(folders: {books});
+    await tester.pumpAndSettle();
+    final reads = rowReads();
+    final asked = controller.missingAsked.length;
+
+    for (var i = 0; i < 4; i++) {
+      controller.bumpTree(folders: {books});
+      await tester.pumpAndSettle();
+    }
+    expect(controller.missingAsked.length, asked, reason: 'no row went');
+    expect(rowReads() - reads, lessThanOrEqualTo(4), reason: 'books alone');
+    expect(marks.length, 5);
+
+    // A marked row that goes is still let go of.
+    await controller.delete('pages/page3.md');
+    await tester.pumpAndSettle();
+    expect(marks.contains('pages/page3.md'), isFalse);
+    expect(marks.length, 4);
   });
 
   testWidgets('a big folder is read a page at a time as the list scrolls', (

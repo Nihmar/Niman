@@ -16,6 +16,7 @@ import 'package:niman/src/import/html/book/html_book_job.dart';
 import 'package:niman/src/import/html/book/html_book_preview.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
 import 'package:niman/src/import/html/html_convert_types.dart';
+import 'package:niman/src/import/html/html_memory_job.dart';
 import 'package:path/path.dart' as p;
 
 const List<int> _png = [137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3];
@@ -67,21 +68,23 @@ void main() {
     String parent = '',
     LinkType linkType = LinkType.wikilink,
   }) => (
-    source: source,
-    name: null,
+    page: (
+      source: source,
+      name: null,
+      parent: parent,
+      attachments: 'assets',
+      linkType: linkType,
+      extent: HtmlExtent.body,
+      importedOn: DateTime(2026, 11, 20),
+      book: split,
+      words: defaultBookWords,
+    ),
     libraryRoot: library,
-    parent: parent,
     staging: p.joinAll([
       library,
       if (parent.isNotEmpty) ...parent.split('/'),
       '.html.niman-tmp-1',
     ]),
-    attachments: 'assets',
-    linkType: linkType,
-    extent: HtmlExtent.body,
-    importedOn: DateTime(2026, 11, 20),
-    book: split,
-    words: defaultBookWords,
   );
 
   String read(String relative) =>
@@ -470,6 +473,22 @@ void main() {
     });
   });
 
+  test('in memory it is the one note it would be in a library', () async {
+    final asked = request(fixture('ao3.html'), split: HtmlBookSplit.oneNote);
+    final note = await convertHtmlInMemory(asked.page, fetch: noFetch);
+    expect(tree(), isEmpty);
+    final converted = await convertHtmlBook(asked, fetch: noFetch);
+    expect(note.path, converted.made);
+    expect(note.text, read(converted.made));
+    await expectLater(
+      convertHtmlInMemory(
+        request(page('Short.html', '<h1>Short</h1><p>Text.</p>')).page,
+        fetch: noFetch,
+      ),
+      throwsA(isA<HtmlRefused>()),
+    );
+  });
+
   test('a page that is no book is refused, and nothing is left', () async {
     final source = page('Short.html', '<h1>Short</h1><p>Text.</p>');
     await expectLater(
@@ -578,16 +597,8 @@ void main() {
 extension on HtmlConvertRequest {
   /// The same request staged in the hidden folder [staging].
   HtmlConvertRequest copyWithStaging(String staging) => (
-    source: source,
-    name: name,
+    page: page,
     libraryRoot: libraryRoot,
-    parent: parent,
     staging: p.join(p.dirname(this.staging), staging),
-    attachments: attachments,
-    linkType: linkType,
-    extent: extent,
-    importedOn: importedOn,
-    book: book,
-    words: words,
   );
 }
