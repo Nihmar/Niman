@@ -48,7 +48,7 @@ block-parser plans followed on 2026-11-26.
 | [export.md](export.md) | The working plan for exporting a note, a folder or the library as Markdown, HTML, PDF and EPUB (#24, #63, #303) |
 | [convert.md](convert.md) | Several notes converted into one file each: the plan, the relay, the failure that belongs to its note, the stop (#1547) |
 | [diagram-image.md](diagram-image.md) | A drawn diagram saved alone as SVG, PNG or JPG: how each file is made, and why it looks as the note shows it |
-| [diagram-editing.md](diagram-editing.md) | The diagram builder after #1415: undo and editing on the drawing, reopening almost every diagram, mind map, Gantt, timeline and state — the plan (#1572) |
+| [diagram-editing.md](diagram-editing.md) | The diagram builder after #1415: undo and editing on the drawing, reopening almost every diagram, mind map, Gantt, timeline and state — the plan, phase 1 built (#1572) |
 | [flowchart-layout.md](flowchart-layout.md) | Why a flowchart with subgraphs drew them in one row, and the compound layered layout after dagre that replaced the first one (#530) |
 | [projects.md](projects.md) | Projects: folders whose notes work together, the novel first — scenes, characters, events, the Manuscript, a timeline over invented calendars, the `view` block, types of your own — the plan and its phases (#1587) |
 | [whiteboard.md](whiteboard.md) | Whiteboards: cards, groups and arrows in the open JSON Canvas format, links that follow renames, a merge card by card, and their place in a project — the plan (#1607) |
