@@ -128,7 +128,8 @@ final class SourceEditorLayout {
     heights: () => heights,
     folds: editor.folds,
     hosts: hosts,
-    padding: () => editor.look.padding,
+    topInset: () => editor.look.topInset,
+    bottomInset: () => editor.look.padding.bottom,
     band: () => metrics.band,
     gap: () => metrics.gap,
     columnsLeft: metrics.columnsLeft,
@@ -188,6 +189,7 @@ final class SourceEditorLayout {
     anchorLine: () => editor.buffer.lineOf(editor.selection.anchor),
     rowOf: editor.folds.rowOf,
     lineBounds: geometry.lineBounds,
+    topPadding: () => editor.look.padding.top,
     bottomInsetNow: () => View.of(editor.context()).viewInsets.bottom,
     typing: () => editor.controls.focus.hasFocus && editor.input.isAttached,
   );
@@ -403,7 +405,7 @@ final class SourceEditorLayout {
   /// ([ScrollAnchor]). Null while there is nothing drawn to ask.
   ScrollAnchor? get topAnchor {
     if (!scroll.hasClients || heights.length == 0) return null;
-    final y = scroll.offset - editor.look.padding.top;
+    final y = scroll.offset - editor.look.topInset;
     if (y <= 0) return (line: 0, fraction: 0.0);
     final line = geometry.lineAtY(scroll.offset);
     final box = geometry.lineBox(line);

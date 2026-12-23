@@ -2629,7 +2629,14 @@ final class FinnishStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Näyttää muistiinpanon ominaisuudet sen yläpuolella. Kiinni, '
-      'kunnes avaat sen, ja väistyy vieritettäessä.';
+      'kunnes avaat sen.';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'Ominaisuuspaneeli lähdetilassa';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Näytä se myös lähdetekstin yläpuolella, jossa '
+      'frontmatter-lohko on jo näkyvissä.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Muunna HTML liitettäessä';

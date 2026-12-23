@@ -8,7 +8,8 @@ import 'package:niman/src/ui/strings.dart';
 
 /// The Editor area's Writing section, what the library writes the same way
 /// on every device: the spaces per indent level, smart typography (#1469),
-/// the cascading checklist (#326) and the properties panel (#157).
+/// the cascading checklist (#326) and the properties panel (#157), in source
+/// mode too or not.
 final class SettingsEditorWriting extends StatelessWidget {
   /// Creates the section for the current values.
   const new({
@@ -16,10 +17,12 @@ final class SettingsEditorWriting extends StatelessWidget {
     required this.smartTypography,
     required this.cascadeChecklist,
     required this.frontmatterPanel,
+    required this.frontmatterPanelInSource,
     required this.onIndentWidth,
     required this.onSmartTypography,
     required this.onCascadeChecklist,
     required this.onFrontmatterPanel,
+    required this.onFrontmatterPanelInSource,
     super.key,
   });
 
@@ -35,6 +38,9 @@ final class SettingsEditorWriting extends StatelessWidget {
   /// Whether a note's properties show in a panel above it.
   final bool frontmatterPanel;
 
+  /// Whether source mode shows that panel too.
+  final bool frontmatterPanelInSource;
+
   /// Persists the indent width chosen.
   final ValueChanged<int> onIndentWidth;
 
@@ -46,6 +52,9 @@ final class SettingsEditorWriting extends StatelessWidget {
 
   /// Persists the properties panel.
   final ValueChanged<bool> onFrontmatterPanel;
+
+  /// Persists the panel in source mode.
+  final ValueChanged<bool> onFrontmatterPanelInSource;
 
   @override
   Widget build(BuildContext context) {
@@ -91,6 +100,21 @@ final class SettingsEditorWriting extends StatelessWidget {
             description: AppStrings.frontmatterPanelSubtitle,
             value: frontmatterPanel,
             onChanged: onFrontmatterPanel,
+          ),
+        ),
+        HighlightRow(
+          key: SettingsKeys.frontmatterPanelInSource,
+          child: SettingsSwitchRow(
+            title: AppStrings.frontmatterPanelInSourceTitle,
+            description: AppStrings.frontmatterPanelInSourceSubtitle,
+            // No panel anywhere is none in source mode either.
+            value: frontmatterPanel && frontmatterPanelInSource,
+            disabledNote: frontmatterPanel
+                ? null
+                : AppStrings.settingTurnOnFirst(
+                    AppStrings.frontmatterPanelTitle,
+                  ),
+            onChanged: onFrontmatterPanelInSource,
           ),
         ),
       ],

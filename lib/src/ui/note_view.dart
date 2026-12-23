@@ -409,10 +409,6 @@ final class _NoteViewState extends State<NoteView>
     // The pane opened the note before this editor was mounted (#727): the
     // surface is built this frame, so the caret is asked for after it.
     _parts.caretPending = widget.caretRequest != 0;
-    // The fields panel rides the note's head (#157), in whichever pane is on
-    // stage: both scrolls are watched, and the panel reads the one that is.
-    _parts.previewScroll.addListener(_parts.frontmatter.scrolled);
-    _parts.sourceScroll.addListener(_parts.frontmatter.scrolled);
     // The formatting keys, while this editor is the focused one (#205).
     _parts.formatKeys.attach();
     _kindHost = NoteKindHostAdapter(
@@ -468,7 +464,7 @@ final class _NoteViewState extends State<NoteView>
     }
     if (oldWidget.path != widget.path && !moved) {
       // Another note's head is not this one's (#157): the panel opens closed
-      // again, and the note on screen is taken at its head until it scrolls.
+      // again.
       _parts.frontmatter.reset();
     }
     if (oldWidget.showPreview != widget.showPreview) {
@@ -610,8 +606,6 @@ final class _NoteViewState extends State<NoteView>
     _parts.formatPanel.dispose();
     _parts.formatPopover.dispose();
     _parts.focus.dispose();
-    _parts.previewScroll.removeListener(_parts.frontmatter.scrolled);
-    _parts.sourceScroll.removeListener(_parts.frontmatter.scrolled);
     _parts.sourceScroll.dispose();
     _parts.previewScroll.dispose();
     _parts.mathCache.dispose();
@@ -721,10 +715,6 @@ final class _NoteViewState extends State<NoteView>
   Widget build(BuildContext context) {
     final error = _parts.session.error;
     final showPreview = NoteViewParts.previewIn(widget);
-    // The head the fields panel follows, measured for the pane about to be
-    // built (#157): the panel reads it on every scroll tick, and building a
-    // theme there would cost a frame's worth on each one.
-    _parts.frontmatter.measure(context, showPreview: showPreview);
     // The toolbar formats the editor: it hides while the preview holds
     // the pane, which has nothing to format. On the phone it also rides
     // the keyboard (it shows only while the keyboard is up); on desktop

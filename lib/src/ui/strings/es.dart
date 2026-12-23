@@ -2652,7 +2652,15 @@ final class SpanishStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Muestra las propiedades de la nota encima. Cerrado hasta que '
-      'lo abras, y se aparta al desplazarte.';
+      'lo abras.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Panel de propiedades en modo fuente';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Mostrarlo también sobre el texto fuente, donde el bloque '
+      'frontmatter ya se ve.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Convertir HTML al pegar';

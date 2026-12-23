@@ -116,6 +116,16 @@ final class OpenLibraryPreferences implements LibraryPreferences {
   }
 
   @override
+  Future<bool> get frontmatterPanelInSource async =>
+      (await _settings.config).frontmatterPanelInSource;
+
+  @override
+  Future<void> setFrontmatterPanelInSource({required bool enabled}) async {
+    _log.info('frontmatter panel in source mode set to $enabled');
+    await _settings.edit((c) => c.copyWith(frontmatterPanelInSource: enabled));
+  }
+
+  @override
   Future<double> get noteColumnWidth async =>
       (await _settings.config).noteColumnWidth;
 

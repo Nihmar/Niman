@@ -2387,8 +2387,13 @@ final class JapaneseStrings extends Strings {
   @override
   String get frontmatterPanelTitle => 'プロパティパネル';
   @override
-  String get frontmatterPanelSubtitle =>
-      'ノートのプロパティを上に表示します。開くまで閉じており、スクロールすると引っ込みます。';
+  String get frontmatterPanelSubtitle => 'ノートのプロパティを上に表示します。開くまで閉じています。';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'ソースモードのプロパティパネル';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'frontmatter ブロックがすでに見えているソーステキストの上にも表示します。';
 
   @override
   String get convertHtmlOnPasteTitle => '貼り付け時に HTML を変換';

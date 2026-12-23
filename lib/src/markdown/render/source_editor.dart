@@ -727,6 +727,7 @@ final class SourceEditor extends ChangeNotifier {
     matches: () => services.findMatches,
     spelling: () => rulerScans.spelling,
     heights: () => layout.heights,
+    headExtent: () => look.headExtent,
   );
 
   /// The line commands: move, duplicate, delete, insert and select lines

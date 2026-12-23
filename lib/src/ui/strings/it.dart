@@ -2655,7 +2655,15 @@ final class ItalianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Mostra le proprietà della nota sopra di essa. Chiuso finché '
-      'non lo apri, e si ritira quando scorri.';
+      'non lo apri.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Pannello delle proprietà nel sorgente';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Mostralo anche sopra il testo sorgente, dove il blocco '
+      'frontmatter si vede già.';
 
   @override
   String get convertHtmlOnPasteTitle => "Converti l'HTML all'incolla";

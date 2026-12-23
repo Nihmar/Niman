@@ -2657,7 +2657,15 @@ final class BelarusianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Паказвае ўласцівасці нататкі над ёй. Згорнуты, пакуль вы яго '
-      'не адкрыеце, і сыходзіць, калі пракруціць.';
+      'не адкрыеце.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Панэль уласцівасцей у рэжыме крыніцы';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Паказваць яе і над зыходным тэкстам, дзе блок frontmatter ужо '
+      'бачны.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Пераўтвараць HTML пры ўстаўцы';

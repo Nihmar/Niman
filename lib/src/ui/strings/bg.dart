@@ -2633,7 +2633,15 @@ final class BulgarianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Показва свойствата на бележката над нея. Затворен, докато не '
-      'го отворите, и се отдръпва при превъртане.';
+      'го отворите.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Панел със свойства в режим „Изходник“';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Да се показва и над изходния текст, където блокът frontmatter '
+      'вече се вижда.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Преобразуване на HTML при поставяне';

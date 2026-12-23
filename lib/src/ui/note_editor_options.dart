@@ -26,6 +26,7 @@ final class NoteEditorOptions {
     this.typewriter = false,
     this.cascadeChecklist = true,
     this.frontmatterPanel = true,
+    this.frontmatterPanelInSource = true,
     this.linkPreview = true,
     this.findOptions = '',
     this.convertHtmlOnPaste = false,
@@ -81,6 +82,9 @@ final class NoteEditorOptions {
   /// it (settings toggle, #157). Off, the note is its own text in both
   /// surfaces.
   final bool frontmatterPanel;
+
+  /// Whether source mode shows that panel too, over the block as text.
+  final bool frontmatterPanelInSource;
 
   /// Whether hovering a link — with Ctrl (⌘) held in the editor — or
   /// pressing and holding it in the read view on a touch screen previews

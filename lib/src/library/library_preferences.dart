@@ -106,6 +106,13 @@ abstract interface class LibraryPreferences {
   /// Sets (and persists) the properties panel's visibility.
   Future<void> setFrontmatterPanel({required bool enabled});
 
+  /// Whether the properties panel stands over the note in source mode too
+  /// (default true).
+  Future<bool> get frontmatterPanelInSource;
+
+  /// Sets (and persists) the properties panel's place in source mode.
+  Future<void> setFrontmatterPanelInSource({required bool enabled});
+
   /// The note column's text width, in logical pixels.
   Future<double> get noteColumnWidth;
 

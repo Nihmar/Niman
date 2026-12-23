@@ -2658,7 +2658,15 @@ final class DutchStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Toont de eigenschappen van de notitie erboven. Gesloten tot '
-      'je het opent, en het wijkt bij scrollen.';
+      'je het opent.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Eigenschappenpaneel in bronmodus';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Toon het ook boven de brontekst, waar het frontmatter-blok al '
+      'te zien is.';
 
   @override
   String get convertHtmlOnPasteTitle => 'HTML omzetten bij plakken';

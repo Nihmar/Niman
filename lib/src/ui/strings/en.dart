@@ -2591,8 +2591,14 @@ final class EnglishStrings extends Strings {
   String get frontmatterPanelTitle => 'Properties panel';
   @override
   String get frontmatterPanelSubtitle =>
-      'Shows a note’s fields above it: closed until you open it, and out of '
-      'the way once you scroll.';
+      'Shows a note’s fields above it: closed until you open it.';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'Properties panel in source mode';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Show it above the source text too, where the frontmatter '
+      'block is already in view.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Convert HTML on paste';

@@ -37,4 +37,44 @@ void main() {
     // The shell hears of it, so an open note takes it on the spot.
     expect(notified, greaterThan(before));
   });
+
+  testWidgets('source mode has a switch of its own, off with the panel', (
+    tester,
+  ) async {
+    final controller = FakeLibrarySession();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SettingsEditorScreen(controller: controller, spellCheck: null),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final row = find.byKey(SettingsKeys.frontmatterPanelInSource);
+    await tester.scrollUntilVisible(row, 200);
+    await tester.ensureVisible(row);
+    await tester.pumpAndSettle();
+    final toggle = find.descendant(of: row, matching: find.byType(Switch));
+    expect(tester.widget<Switch>(toggle).value, isTrue);
+
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(await controller.frontmatterPanelInSource, isFalse);
+    expect(await controller.frontmatterPanel, isTrue);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(await controller.frontmatterPanelInSource, isTrue);
+
+    // No panel anywhere is none in source mode, and nothing to switch; what
+    // the library chose for it is kept.
+    final panel = find.descendant(
+      of: find.byKey(SettingsKeys.frontmatterPanel),
+      matching: find.byType(Switch),
+    );
+    await tester.ensureVisible(panel);
+    await tester.pumpAndSettle();
+    await tester.tap(panel);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Switch>(toggle).value, isFalse);
+    expect(tester.widget<Switch>(toggle).onChanged, isNull);
+    expect(await controller.frontmatterPanelInSource, isTrue);
+  });
 }

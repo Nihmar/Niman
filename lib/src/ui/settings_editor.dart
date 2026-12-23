@@ -59,6 +59,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
   bool _cascadeChecklist = false;
   bool _linkPreview = true;
   bool _frontmatterPanel = true;
+  bool _frontmatterPanelInSource = true;
   bool _convertHtmlOnPaste = false;
   bool _smartTypography = false;
   bool _tidyOnClose = true;
@@ -86,6 +87,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     final cascadeChecklist = await settings.cascadeChecklist;
     final linkPreview = await settings.linkPreview;
     final frontmatterPanel = await settings.frontmatterPanel;
+    final frontmatterPanelInSource = await settings.frontmatterPanelInSource;
     final convertHtmlOnPaste = await settings.convertHtmlOnPaste;
     final smartTypography = await settings.smartTypography;
     final tidyOnClose = await settings.tidyOnClose;
@@ -107,6 +109,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
       _cascadeChecklist = cascadeChecklist;
       _linkPreview = linkPreview;
       _frontmatterPanel = frontmatterPanel;
+      _frontmatterPanelInSource = frontmatterPanelInSource;
       _convertHtmlOnPaste = convertHtmlOnPaste;
       _smartTypography = smartTypography;
       _tidyOnClose = tidyOnClose;
@@ -260,6 +263,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
             smartTypography: _smartTypography,
             cascadeChecklist: _cascadeChecklist,
             frontmatterPanel: _frontmatterPanel,
+            frontmatterPanelInSource: _frontmatterPanelInSource,
             onIndentWidth: (value) => _keep(
               (s) => s.setIndentWidth(value),
               () => _indentWidth = value,
@@ -275,6 +279,10 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
             onFrontmatterPanel: (value) => _keep(
               (s) => s.setFrontmatterPanel(enabled: value),
               () => _frontmatterPanel = value,
+            ),
+            onFrontmatterPanelInSource: (value) => _keep(
+              (s) => s.setFrontmatterPanelInSource(enabled: value),
+              () => _frontmatterPanelInSource = value,
             ),
           ),
           SettingsEditorLinks(

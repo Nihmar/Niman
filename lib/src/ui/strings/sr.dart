@@ -2657,7 +2657,15 @@ final class SerbianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Приказује својства белешке изнад ње. Затворен док га не '
-      'отворите, и склања се при померању.';
+      'отворите.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Панел својстава у изворном режиму';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Прикажи га и изнад изворног текста, где се блок frontmatter '
+      'већ види.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Претвори HTML при налепљивању';

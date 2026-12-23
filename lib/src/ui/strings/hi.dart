@@ -2562,7 +2562,14 @@ final class HindiStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'नोट के गुण उसके ऊपर दिखाता है। जब तक आप इसे न खोलें बंद रहता '
-      'है, और स्क्रॉल करने पर हट जाता है।';
+      'है।';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'स्रोत मोड में गुण पैनल';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'इसे स्रोत पाठ के ऊपर भी दिखाएँ, जहाँ frontmatter ब्लॉक पहले '
+      'से दिखता है।';
 
   @override
   String get convertHtmlOnPasteTitle => 'चिपकाते समय HTML बदलें';

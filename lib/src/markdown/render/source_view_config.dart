@@ -34,6 +34,7 @@ final class SourceLook {
     this.syntax,
     this.dark = false,
     this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    this.headExtent = 0,
     this.column = NoteColumn.off,
     this.showLineNumbers = true,
     this.hideMarkers = false,
@@ -52,6 +53,13 @@ final class SourceLook {
 
   /// The page margins.
   final EdgeInsets padding;
+
+  /// The room left above the note, over [padding], for what the pane lays
+  /// there and scrolls with it: the properties panel (#157).
+  final double headExtent;
+
+  /// How far below the top of the scroll view the first line is.
+  double get topInset => headExtent + padding.top;
 
   /// Where the note's text sits across the pane.
   ///
@@ -90,7 +98,8 @@ final class SourceLook {
       theme != other.theme ||
       showLineNumbers != other.showLineNumbers ||
       column != other.column ||
-      padding != other.padding;
+      padding != other.padding ||
+      headExtent != other.headExtent;
 
   @override
   bool operator ==(Object other) =>
@@ -99,6 +108,7 @@ final class SourceLook {
       other.syntax == syntax &&
       other.dark == dark &&
       other.padding == padding &&
+      other.headExtent == headExtent &&
       other.column == column &&
       other.showLineNumbers == showLineNumbers &&
       other.hideMarkers == hideMarkers &&
@@ -111,6 +121,7 @@ final class SourceLook {
     syntax,
     dark,
     padding,
+    headExtent,
     column,
     showLineNumbers,
     hideMarkers,

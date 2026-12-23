@@ -2629,7 +2629,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Sýnir eiginleika skjalsins fyrir ofan það. Lokað þar til þú '
-      'opnar það, og víkur þegar skrollað er.';
+      'opnar það.';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'Eiginleikaspjald í kóðaham';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Sýna það líka fyrir ofan frumtextann, þar sem '
+      'frontmatter-blokkin sést þegar.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Umbreyta HTML við límingu';

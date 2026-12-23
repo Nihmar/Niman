@@ -2671,7 +2671,15 @@ final class RomanianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Arată proprietățile notei deasupra ei. Închis până îl '
-      'deschizi, și se retrage când derulezi.';
+      'deschizi.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Panoul de proprietăți în modul sursă';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Arată-l și deasupra textului sursă, unde blocul frontmatter '
+      'se vede deja.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Convertește HTML la lipire';

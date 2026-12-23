@@ -2630,8 +2630,15 @@ final class GalicianStrings extends Strings {
   String get frontmatterPanelTitle => 'Panel de propiedades';
   @override
   String get frontmatterPanelSubtitle =>
-      'Amosa as propiedades da nota enriba. Pechado ata que o abras, '
-      'e retírase ao desprazarte.';
+      'Amosa as propiedades da nota enriba. Pechado ata que o abras.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Panel de propiedades en modo fonte';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Amosalo tamén sobre o texto fonte, onde o bloque frontmatter '
+      'xa se ve.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Converter o HTML ao pegar';

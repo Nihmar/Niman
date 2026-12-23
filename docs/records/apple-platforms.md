@@ -216,7 +216,7 @@ panes and tabs. What changes is where the Mac puts things.
   (`niman/window`) has no Mac counterpart; nothing is needed.
 - **The menu bar**: a Mac app is expected to have one, and Flutter has
   `PlatformMenuBar`. It is **built from the command registry**, the one
-  Settings → Commands lists, so a command has one definition and appears
+  Settings → Help and info → Commands lists, so a command has one definition and appears
   in the palette, the keymap and the menu: Niman (About, Settings… `⌘,`,
   Hide, Quit), File, Edit, View, Note, Window, Help.
 - **Keys**: the defaults use `Ctrl` in about 75 `SingleActivator`s

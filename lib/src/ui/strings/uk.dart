@@ -2665,7 +2665,15 @@ final class UkrainianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Показує властивості нотатки над нею. Закрито, доки ви його не '
-      'відкриєте, і він відступає під час прокручування.';
+      'відкриєте.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Панель властивостей у режимі джерела';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Показувати її й над вихідним текстом, де блок frontmatter уже '
+      'видно.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Перетворювати HTML під час вставлення';

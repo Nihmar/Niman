@@ -2704,7 +2704,15 @@ final class GreekStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Δείχνει τις ιδιότητες της σημείωσης από πάνω. Κλειστός μέχρι '
-      'να τον ανοίξετε, και αποσύρεται με την κύλιση.';
+      'να τον ανοίξετε.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Πίνακας ιδιοτήτων στη λειτουργία πηγής';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Εμφάνιση και πάνω από το πηγαίο κείμενο, όπου το μπλοκ '
+      'frontmatter φαίνεται ήδη.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Μετατροπή HTML κατά την επικόλληση';

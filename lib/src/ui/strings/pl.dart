@@ -2692,7 +2692,15 @@ final class PolishStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Pokazuje właściwości notatki nad nią. Zamknięty, dopóki go '
-      'nie otworzysz, i ustępuje przy przewijaniu.';
+      'nie otworzysz.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Panel właściwości w trybie źródła';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Pokazuj go też nad tekstem źródłowym, gdzie blok frontmatter '
+      'już widać.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Konwertuj HTML przy wklejaniu';

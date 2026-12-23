@@ -2597,8 +2597,14 @@ final class DanishStrings extends Strings {
   String get frontmatterPanelTitle => 'Egenskabspanel';
   @override
   String get frontmatterPanelSubtitle =>
-      'Viser notens egenskaber over den. Lukket indtil du åbner det, '
-      'og væk når du ruller.';
+      'Viser notens egenskaber over den. Lukket, indtil du åbner det.';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'Egenskabspanel i kildetilstand';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Vis det også over kildeteksten, hvor frontmatter-blokken '
+      'allerede ses.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Konvertér HTML ved indsættelse';

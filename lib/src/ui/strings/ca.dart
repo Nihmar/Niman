@@ -2656,7 +2656,15 @@ final class CatalanStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Mostra les propietats de la nota a sobre. Tancat fins que '
-      'l’obriu, i s’aparta en desplaçar-vos.';
+      'l’obriu.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Tauler de propietats en mode font';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Mostra’l també sobre el text font, on el bloc frontmatter ja '
+      'es veu.';
 
   @override
   String get convertHtmlOnPasteTitle => "Converteix l'HTML en enganxar";

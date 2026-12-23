@@ -2606,7 +2606,14 @@ final class HungarianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'A jegyzet tulajdonságait mutatja felette. Csukva, amíg ki nem '
-      'nyitod, és elhúzódik görgetéskor.';
+      'nyitod.';
+
+  @override
+  String get frontmatterPanelInSourceTitle => 'Tulajdonságpanel forrás módban';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Megjelenítés a forrásszöveg felett is, ahol a frontmatter '
+      'blokk már látszik.';
 
   @override
   String get convertHtmlOnPasteTitle => 'HTML átalakítása beillesztéskor';

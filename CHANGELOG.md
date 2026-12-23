@@ -6,6 +6,25 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Diagnostics
 and info). Update it in the release commit, before the tag.
 
+## [0.5.3] - 2026-12-23
+
+The note stays still.
+
+The **properties panel** used to disappear once you scrolled past it and
+come back when you returned, and the text jumped by its height each time —
+on a short note, over and over. It now scrolls with the note, as its first
+lines do, in both editors and in the read view.
+
+### Added
+- **Settings → Editor → Properties panel in source mode** (#1586): turned off, source mode shows the note's text alone, and the live editor and the read view keep the panel. It is on by default. Both panel settings can now be found by searching the settings.
+
+### Changed
+- **The note's ⋮ menu** (#1586) is in groups with a line between them: what is around the note, reading and writing, what it can become, its file, and *Delete*.
+
+### Fixed
+- The text no longer jumps up and down as the properties panel comes and goes, while scrolling or while writing in typewriter mode (#1586).
+- **Command palette** (#1568): the arrow keys move from the entry you are on; they went back to the one under a mouse that was not moving.
+
 ## [0.5.2] - 2026-12-22
 
 Your books, in your hands.

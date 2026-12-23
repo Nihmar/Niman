@@ -127,6 +127,16 @@ List<SettingsSearchRow> editorSearchRows(
       value: () async => scope.onOff(on: await settings.frontmatterPanel),
     ),
     SettingsSearchRow(
+      title: AppStrings.frontmatterPanelInSourceTitle,
+      areaId: SettingsAreaId.editor,
+      rowKey: SettingsKeys.frontmatterPanelInSource,
+      value: () async => scope.onOff(
+        on:
+            await settings.frontmatterPanel &&
+            await settings.frontmatterPanelInSource,
+      ),
+    ),
+    SettingsSearchRow(
       title: AppStrings.linkPreviewTitle,
       rowKey: SettingsKeys.linkPreview,
       value: () async => scope.onOff(on: await settings.linkPreview),

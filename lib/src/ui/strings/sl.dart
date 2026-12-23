@@ -2620,7 +2620,15 @@ final class SlovenianStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'Prikaže lastnosti zapiska nad njim. Zaprta, dokler je ne '
-      'odprete, in se umakne ob drsenju.';
+      'odprete.';
+
+  @override
+  String get frontmatterPanelInSourceTitle =>
+      'Plošča lastnosti v izvornem načinu';
+  @override
+  String get frontmatterPanelInSourceSubtitle =>
+      'Prikaži jo tudi nad izvornim besedilom, kjer je blok '
+      'frontmatter že viden.';
 
   @override
   String get convertHtmlOnPasteTitle => 'Pretvori HTML pri lepljenju';

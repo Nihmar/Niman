@@ -16,6 +16,7 @@ final class SourceCaretReveal {
     required this._anchorLine,
     required this._rowOf,
     required this._lineBounds,
+    required this._topPadding,
     required this._bottomInsetNow,
     required this._typing,
   });
@@ -37,6 +38,9 @@ final class SourceCaretReveal {
 
   /// A line as the scroll view sees it: its top and its bottom.
   final ({double top, double bottom}) Function(int line) _lineBounds;
+
+  /// The note's padding above its first row.
+  final double Function() _topPadding;
 
   /// The view's bottom inset now, in physical pixels.
   final double Function() _bottomInsetNow;
@@ -192,7 +196,9 @@ final class SourceCaretReveal {
       // The first row takes the top padding with it. Only the row actually
       // kept says so: a too-long selection that starts at the note's top
       // keeps its caret, not the top of the note (#764).
-      target = firstRow == 0 ? 0 : edgeTop;
+      // The padding and no more: what the pane lays above the note
+      // (`SourceLook.headExtent`) is not the caret's to bring back.
+      target = math.max(0, edgeTop - (firstRow == 0 ? _topPadding() : 0));
     } else if (edgeBottom > scroll.offset + viewport) {
       target = (edgeBottom - viewport).clamp(
         0.0,

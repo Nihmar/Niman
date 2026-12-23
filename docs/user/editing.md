@@ -1018,9 +1018,10 @@ changeable in Settings → Keyboard shortcuts → Formatting (see
 On the desktop the toolbar and the note's own controls share **one row**
 above the note, in both editors. The formatting is on the left, grouped
 (text, lines, insertions) with a thin divider between groups, and the
-note's **⋮** menu (history, rename, move, delete) is at the right end,
-next to the list or voice-note switch when the note has one. On a list
-note the same menu carries the **Shopping list** entry, and on a
+note's **⋮** menu — what is around the note, reading and writing, what the
+note can become, its file, *Delete* last, a line between one and the next —
+is at the right end, next to the list or voice-note switch when the note
+has one. On a list note the same menu carries the **Shopping list** entry, and on a
 shopping list the **Checklist** one, which is how the two are turned
 into each other (see [list notes](lists.md)). The row
 keeps to the note's column, so its first button sits over the start of
