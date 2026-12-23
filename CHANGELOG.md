@@ -6,6 +6,51 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.5.6] - 2026-12-23
+
+Your year in the library, and a bookmark in every book.
+
+**Statistics** is a new place: the week, month or year of what you did in a
+library. Tasks done, journal days and books finished are counted from your
+files, with their whole past; reading time, study and the cards you reviewed,
+the words you wrote and the notes you created are recorded from the day you
+say yes, as daily totals that sync with the library and keep no title, path or
+text. The first opening asks what to record, and nothing is recorded until you
+answer.
+
+An **EPUB** keeps **bookmarks**: the paragraph at the top of the page, with a
+ribbon beside it and a list in the contents panel. A bookmark lives in the
+book's companion note, so it syncs and follows a rename of the book or an edit
+of its chapter. **Renaming or moving a file** now also updates the pictures in
+HTML and the files named in properties, and a book's companion note moves with
+it.
+
+The **diagram builder** reopens almost every flowchart and sequence: nested
+groups, blocks, colours, boxes, activations, numbers and comments are edited
+as a drawing and written back as Mermaid wrote them. A **web page or a single
+note** is turned into its book in memory, writing only the finished file, and
+the notes tree no longer re-reads itself as files arrive.
+
+### Added
+- **Statistics** (#1576): a new place, in the rail, under More on a phone and in the palette (*Go to: Statistics*), with **Week**, **Month** and **Year** views; tasks done, journal days and books finished counted from the files as far back as they go; reading time, study, cards reviewed, words written and notes created recorded from the day each is turned on; a calendar of the year and bars for each day, week or month; a screen-reader summary a month at a time; a first-opening question of what to record, with the switches in **Settings → Statistics** and a **Statistics** switch in **Features**.
+- **Bookmarks in a book** (#1573): the bookmark button on an EPUB's row and `Ctrl/⌘+Shift+D` keep the paragraph at the top of the page, a ribbon beside it shows it, and pressing the button again removes it with **Undo**; the **Outline | Bookmarks** switch in the contents panel or the phone's sheet lists them with a filter and a menu to rename, copy the link or delete; a bookmark is a mark of the book's companion note (`bookmark=1`), follows a rename or move of the book and an edit of its text, and is off with *Annotations*.
+- **Diagram builder** (#1584): reopens almost every flowchart and sequence — subgraphs, `style`, `classDef`, `class`, `:::`, `alt`, `opt`, `loop`, `par`, `critical`, `break`, `rect`, `box`, `activate`/`deactivate`, `autonumber`; colour on the bar and in the forms (none, eight ready, the diagram's classes, or any other); **Move up** / **Move down** in a row's menu; comments, `click`, links, titles, accessibility texts, directives and front matter kept as written rows; sequences draw actors, boxes, rects, activations and message numbers, in notes too.
+- **Books** (#1641): an EPUB shows its chapters on its cover — *52 ch.*, or *7 / 23* once begun; `Page Up` and `Page Down` scroll the library's books from when the page opens; a count of four digits in the Books and Todo columns is whole.
+- **Attachments and links** (#1579): renaming or moving a picture or file updates it where it is used in HTML (`<img src>`) and in a property (`cover:`, `ocr:`, list items), keeping quotes, brackets and the rest; a book's companion note follows the book when it is renamed or moved; an `annotates:` property follows too.
+
+### Changed
+- **Convert…** (#1548, #1305): a web page or a single note made into an EPUB or PDF is built in memory, with the finished file the only one written (a PDF printed by a browser engine or the system's web view still uses the system's temporary files).
+- **Diagram builder** (#1584): a sequence's `%%` after a message is text, as Mermaid reads it, so a trailing comment that was hidden now shows; a comment at the end of another line goes on its own line when saved; what still cannot be written back unchanged opens as text with the line named.
+- **Features** (#1576, #1634): *Statistics* is on in the *Everything*, *Writing* and *Tasks & journal* presets; *Annotations* off hides bookmarks too.
+- **Sync** (#1576): the first sync after the update walks the server's folders once, to find the activity records older versions passed over.
+
+### Fixed
+- **Tree and index** (#1548): a file made by a conversion no longer makes the notes tree re-read itself (160–200 ms) and ask after every marked row; more than 32,766 marked rows no longer makes the lookup fail; a folder's new time no longer counts as a change of its rows.
+- **Attachments** (#1579): a picture inside a link to the same file no longer makes the rewrite fail; `cover: assets/dune.jpg` is no longer read as another file with the same name; `map.png` is the file beside a note `map.png.md`; a link at the library's root keeps its `./`.
+- **Statistics** (#1576): a file that cannot be read keeps the page's figures instead of hiding them.
+- **Books** (#1639, #1641): a book given a new cover shows it even when the old cover was still being read.
+- **Diagrams** (#1584): a subgraph inside another of the same name no longer freezes the app; a quoted group title is drawn as written; the colour dialog fits with a phone's keyboard up.
+
 ## [0.5.5] - 2026-12-23
 
 A book put right, from cover to contents.
