@@ -7,6 +7,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:niman/src/editor/find_option_toggle.dart';
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -144,18 +145,19 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
   /// The option keys: `Alt+C` case, `Alt+W` whole word, `Alt+R` regular
   /// expression, `Alt+L` in selection and `Alt+P` preserve case — `⌥⌘` on a
   /// Mac, where `⌥` alone types a letter.
-  Map<ShortcutActivator, VoidCallback> _optionKeys() {
-    final apple = _isApple(null);
-    SingleActivator key(LogicalKeyboardKey letter) =>
-        SingleActivator(letter, alt: true, meta: apple);
-    return <ShortcutActivator, VoidCallback>{
-      key(LogicalKeyboardKey.keyC): controller.toggleCaseSensitive,
-      key(LogicalKeyboardKey.keyW): controller.toggleWholeWord,
-      key(LogicalKeyboardKey.keyR): controller.toggleRegex,
-      key(LogicalKeyboardKey.keyL): controller.toggleInSelection,
-      key(LogicalKeyboardKey.keyP): controller.togglePreserveCase,
-    };
-  }
+  Map<ShortcutActivator, VoidCallback> _optionKeys() =>
+      <ShortcutActivator, VoidCallback>{
+        optionKey(LogicalKeyboardKey.keyC): controller.toggleCaseSensitive,
+        optionKey(LogicalKeyboardKey.keyW): controller.toggleWholeWord,
+        optionKey(LogicalKeyboardKey.keyR): controller.toggleRegex,
+        optionKey(LogicalKeyboardKey.keyL): controller.toggleInSelection,
+        optionKey(LogicalKeyboardKey.keyP): controller.togglePreserveCase,
+      };
+
+  /// The key of an option toggle: [letter] with the modifiers [keyLabel]
+  /// names.
+  static SingleActivator optionKey(LogicalKeyboardKey letter) =>
+      SingleActivator(letter, alt: true, meta: _isApple(null));
 
   @override
   Widget build(BuildContext context) {
@@ -333,7 +335,6 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
       letter: 'C',
       icon: Icons.text_fields,
       active: controller.caseSensitive,
-      theme: theme,
       onPressed: controller.toggleCaseSensitive,
     ),
     _toggle(
@@ -342,7 +343,6 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
       letter: 'W',
       icon: Icons.abc,
       active: controller.wholeWord,
-      theme: theme,
       onPressed: controller.toggleWholeWord,
     ),
     _toggle(
@@ -351,7 +351,6 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
       letter: 'R',
       glyph: '.*',
       active: controller.regex,
-      theme: theme,
       onPressed: controller.toggleRegex,
     ),
     _toggle(
@@ -360,7 +359,6 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
       letter: 'L',
       icon: Icons.select_all,
       active: controller.inSelection,
-      theme: theme,
       onPressed: controller.toggleInSelection,
     ),
   ];
@@ -405,7 +403,6 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
           letter: 'P',
           glyph: 'Ab',
           active: controller.preserveCase,
-          theme: theme,
           onPressed: controller.togglePreserveCase,
         ),
         _iconButton(
@@ -482,48 +479,26 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
     ),
   );
 
-  /// A toggle: an [icon] or a [glyph] written out, in the primary colour on a
-  /// tint while it is on, with its key (`Alt+[letter]`) in the tooltip.
+  /// A toggle of the bar ([FindOptionToggle]).
   Widget _toggle({
     required Key key,
     required String tooltip,
     required String letter,
     required bool active,
-    required ThemeData theme,
     required VoidCallback onPressed,
     IconData? icon,
     String? glyph,
-  }) {
-    final colour = active ? theme.colorScheme.primary : null;
-    return _unfocusable(
-      Semantics(
-        toggled: active,
-        child: IconButton(
-          key: key,
-          tooltip: '$tooltip (${keyLabel(letter)})',
-          isSelected: active,
-          icon: icon != null
-              ? Icon(icon, size: 18, color: colour)
-              : Text(
-                  glyph!,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: 'monospace',
-                    color: colour,
-                  ),
-                ),
-          style: IconButton.styleFrom(
-            backgroundColor: active
-                ? theme.colorScheme.primary.withAlpha(36)
-                : null,
-          ),
-          visualDensity: VisualDensity.compact,
-          onPressed: onPressed,
-        ),
-      ),
-    );
-  }
+  }) => _unfocusable(
+    FindOptionToggle(
+      buttonKey: key,
+      tooltip: tooltip,
+      letter: letter,
+      active: active,
+      onPressed: onPressed,
+      icon: icon,
+      glyph: glyph,
+    ),
+  );
 
   /// [button], left out of the Tab order: Tab goes from the query to the
   /// replacement and back, the fields a keyboard types in, and the buttons
