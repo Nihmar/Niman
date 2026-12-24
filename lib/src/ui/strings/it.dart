@@ -6403,6 +6403,53 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardConnectPrompt => 'Tap the card it leads to';
   @override
+  String get whiteboardModeSurface => 'Lavagna';
+  @override
+  String get whiteboardAddCard => 'Aggiungi';
+  @override
+  String get whiteboardAddFromLibrary => 'Nota o file della libreria';
+  @override
+  String get whiteboardAddPictureOrFile => 'Immagine o file';
+  @override
+  String get whiteboardAddWebPage => 'Pagina web';
+  @override
+  String get whiteboardAddGroup => 'Gruppo';
+  @override
+  String get whiteboardGroupName => 'Nome del gruppo';
+  @override
+  String get whiteboardArrowLabel => 'Etichetta della freccia';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Freccia da «$from» a «$to»';
+  @override
+  String get whiteboardArrowHeadStart => 'Punta all’inizio';
+  @override
+  String get whiteboardArrowHeadEnd => 'Punta alla fine';
+  @override
+  String get whiteboardConnect => 'Collega';
+  @override
+  String whiteboardConnectFrom(String name) => 'Da «$name»';
+  @override
+  String get whiteboardBringToFront => 'Porta in primo piano';
+  @override
+  String get whiteboardSendToBack => 'Porta in secondo piano';
+  @override
+  String get whiteboardTurnIntoNote => 'Trasforma in nota';
+  @override
+  String get whiteboardCopyCards => 'Copia le schede';
+  @override
+  String get whiteboardPaste => 'Incolla';
+  @override
+  String get whiteboardColorCyan => 'Ciano';
+  @override
+  String get whiteboardZoomTo100 => 'Zoom al 100%';
+  @override
+  String get whiteboardNameNewNote => 'Nome della nota';
+  @override
+  String get whiteboardWebAddress => 'Indirizzo della pagina';
+  @override
+  String get whiteboardSelectionLabel => 'Elementi selezionati';
+  @override
   String get kanbanColumnTodo => 'Da fare';
   @override
   String get kanbanColumnDoing => 'In corso';
