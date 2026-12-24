@@ -12,6 +12,7 @@ import 'package:niman/src/ui/quick_note_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/whiteboard/whiteboard_content.dart';
 
 import '../fakes/fake_library_session.dart';
 
@@ -207,7 +208,7 @@ void main() {
       expect(created.single.hasKind, isFalse);
       expect(
         await session.readNote('Projects/Niman/My whiteboard.canvas'),
-        contains('"nodes": []'),
+        emptyWhiteboardText,
       );
 
       location = NewItemLocation.libraryRoot;

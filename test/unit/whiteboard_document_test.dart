@@ -1,9 +1,14 @@
 // The JSON Canvas reader (#1608): the places of nodes, edges and fields are
 // kept so an edit rewrites only what it touches; a file that is not JSON
 // Canvas says why and where.
+// The long lines of JSON are cut anywhere:
+// ignore_for_file: missing_whitespace_between_adjacent_strings
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/library/note_sync_writes.dart';
 import 'package:niman/src/whiteboard/json_spans.dart';
+import 'package:niman/src/whiteboard/whiteboard_content.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 
@@ -115,6 +120,12 @@ void main() {
       );
     });
 
+    test('a field written as null is a field left out', () {
+      final text = _obsidian.replaceFirst('"color":"2"', '"color":null');
+      expect(WhiteboardDocument.parse(text).node('a1')!.color, isNull);
+      expect(moveNode(text, 'a1', x: 52, y: 384), text);
+    });
+
     test('repeated ids are kept and told, for the merge to refuse them', () {
       final doc = WhiteboardDocument.parse('''
 {"nodes":[
@@ -173,10 +184,7 @@ void main() {
       expect(frontDoc.nodes.map((n) => n.id), ['b7', 'a1']);
       expect(front, contains('"another-app":"cloud"'));
       final back = orderNode(front, 'a1', front: false);
-      expect(WhiteboardDocument.parse(back).nodes.map((n) => n.id), [
-        'a1',
-        'b7',
-      ]);
+      expect(back, colored);
     });
 
     test(
@@ -294,6 +302,231 @@ void main() {
       );
     });
   });
+  group('a file as Obsidian writes it', () {
+    test('a card added goes on its own line, laid out as the others', () {
+      final text = addNode(_tabs, _textNode('n', 'New'));
+      expect(
+        text,
+        _tabs.replaceFirst(
+          '"x":360,"y":-400,"width":400,"height":400}\n',
+          '"x":360,"y":-400,"width":400,"height":400},\n'
+              '\t\t{"id":"n","type":"text","text":"New",'
+              '"x":10,"y":20,"width":30,"height":40}\n',
+        ),
+      );
+      final arrow = addEdge(
+        _tabs,
+        const WhiteboardEdge(id: 'e', fromNode: 'a', toNode: 'b'),
+      );
+      expect(
+        arrow,
+        contains(
+          '"toSide":"left"},\n'
+          '\t\t{"id":"e","fromNode":"a","toNode":"b"}\n\t]',
+        ),
+      );
+    });
+
+    test('a file of one line stays one line, spaced as it was', () {
+      const compact =
+          '{"nodes":[{"id":"a","type":"text","text":"A","x":0,"y":0,'
+          '"width":1,"height":1}],"edges":[]}';
+      expect(
+        addNode(compact, _textNode('n', 'New')),
+        compact.replaceFirst(
+          '"height":1}]',
+          '"height":1},{"id":"n","type":"text","text":"New",'
+              '"x":10,"y":20,"width":30,"height":40}]',
+        ),
+      );
+      final spaced = compact.replaceAll(':', ': ').replaceAll(',', ', ');
+      expect(
+        addEdge(
+          spaced,
+          const WhiteboardEdge(id: 'e', fromNode: 'a', toNode: 'a'),
+        ),
+        spaced.replaceFirst(
+          '"edges": []',
+          '"edges": [{"id": "e", "fromNode": "a", "toNode": "a"}]',
+        ),
+      );
+    });
+
+    test('a file with one field a line gets its new card so', () {
+      final pretty = const JsonEncoder.withIndent('  ').convert({
+        'nodes': [_textNode('a', 'A').toJson()],
+        'edges': <Object?>[],
+      });
+      final expected = const JsonEncoder.withIndent('  ').convert({
+        'nodes': [_textNode('a', 'A').toJson(), _textNode('n', 'New').toJson()],
+        'edges': <Object?>[],
+      });
+      expect(addNode(pretty, _textNode('n', 'New')), _wholeNumbers(expected));
+    });
+
+    test('the first card of an empty whiteboard goes on its own line', () {
+      const empty = '{\n\t"nodes":[],\n\t"edges":[]\n}';
+      expect(
+        addNode(empty, _textNode('n', 'New')),
+        '{\n\t"nodes":[\n\t\t{"id":"n","type":"text","text":"New",'
+        '"x":10,"y":20,"width":30,"height":40}\n\t],\n\t"edges":[]\n}',
+      );
+      final bare = addNode('{}', _textNode('n', 'New'));
+      expect(WhiteboardDocument.parse(bare).nodes.single.id, 'n');
+      expect(
+        WhiteboardDocument.parse(
+          addNode(emptyWhiteboardText, _textNode('n', 'New')),
+        ).nodes.single.text,
+        'New',
+      );
+    });
+
+    test('every line added to a CRLF file ends with CRLF', () {
+      final crlf = _tabs.replaceAll('\n', '\r\n');
+      var text = addNode(crlf, _textNode('n', 'New'));
+      text = addEdge(
+        text,
+        const WhiteboardEdge(id: 'e', fromNode: 'n', toNode: 'a'),
+      );
+      text = setNodeFields(text, 'n', {'color': '3'});
+      text = removeNode(text, 'b');
+      expect(text.replaceAll('\r\n', ''), isNot(contains('\n')));
+
+      final pretty = _obsidian.replaceAll('\n', '\r\n');
+      final field = setNodeFields(pretty, 'a1', {'more': 1});
+      expect(field.replaceAll('\r\n', ''), isNot(contains('\n')));
+      expect(field, contains('\r\n     "more":1}'));
+    });
+
+    test('a byte order mark is part of the text, and stays', () {
+      const mark = '\u{FEFF}';
+      final doc = WhiteboardDocument.parse('$mark$_tabs');
+      expect(doc.nodes, hasLength(2));
+      final moved = moveNode('$mark$_tabs', 'a', x: 1, y: 2);
+      expect(moved, startsWith('$mark{'));
+      expect(moved.substring(1), moveNode(_tabs, 'a', x: 1, y: 2));
+    });
+  });
+
+  group('an edit is one step', () {
+    test('a text card becomes a note whatever the order of the fields', () {
+      const text =
+          '{"nodes":[{"id":"a","type":"text","text":"A","x":0,"y":0,'
+          '"width":1,"height":1}]}';
+      final changes = <String, Object?>{
+        'type': 'file',
+        'file': 'A.md',
+        'text': null,
+      };
+      for (final order in [
+        ['type', 'file', 'text'],
+        ['text', 'type', 'file'],
+        ['file', 'text', 'type'],
+        ['type', 'text', 'file'],
+      ]) {
+        final next = setNodeFields(text, 'a', {
+          for (final key in order) key: changes[key],
+        });
+        final node = WhiteboardDocument.parse(next).node('a')!;
+        expect((node.type, node.file, node.text), ('file', 'A.md', null));
+      }
+    });
+
+    test('an edit that would leave a card without its field is refused', () {
+      expect(
+        () => setNodeFields(_tabs, 'a', {'text': null}),
+        throwsA(isA<WhiteboardEditException>()),
+      );
+      expect(
+        () => setNodeFields(_tabs, 'a', {'type': 'file'}),
+        throwsA(isA<WhiteboardEditException>()),
+      );
+      expect(
+        () => setNodeFields(_tabs, 'a', {'id': 'b'}),
+        throwsA(isA<WhiteboardEditException>()),
+      );
+    });
+  });
+
+  group('the numbers written', () {
+    test('a place and a size are whole numbers', () {
+      final moved = moveNode(_tabs, 'a', x: 10.4, y: -20.6);
+      expect(moved, contains('"x":10,"y":-21,'));
+      final sized = resizeNode(_tabs, 'a', width: 99.5, height: 40.2);
+      expect(sized, contains('"width":100,"height":40'));
+      final added = addNode(
+        _tabs,
+        const WhiteboardNode(
+          id: 'n',
+          type: 'text',
+          text: '',
+          x: 0.6,
+          y: 0.4,
+          width: 10.2,
+          height: 10.8,
+        ),
+      );
+      expect(added, contains('"x":1,"y":0,"width":10,"height":11'));
+    });
+
+    test('a number nobody changed is never written again', () {
+      final odd = _tabs
+          .replaceFirst('"x":40', '"x":40.5')
+          .replaceFirst('"y":-160', '"y":-1.6e2');
+      expect(moveNode(odd, 'a', x: 40.5, y: -160), odd);
+      expect(
+        moveNode(odd, 'a', x: 40.5, y: 7),
+        odd.replaceFirst('"y":-1.6e2', '"y":7'),
+      );
+      // Larger than a double holds to the unit.
+      final wide = _tabs.replaceFirst('"x":40', '"x":9007199254740993');
+      final x = WhiteboardDocument.parse(wide).node('a')!.x;
+      expect(
+        moveNode(wide, 'a', x: x, y: 7),
+        wide.replaceFirst('"y":-160', '"y":7'),
+      );
+    });
+
+    test('a huge number is written as it is, not as the largest integer', () {
+      final far = moveNode(_tabs, 'a', x: 1e19, y: 1e300);
+      final node = WhiteboardDocument.parse(far).node('a')!;
+      expect((node.x, node.y), (1e19, 1e300));
+      expect(
+        () => moveNode(_tabs, 'a', x: double.nan, y: 0),
+        throwsA(isA<WhiteboardEditException>()),
+      );
+    });
+  });
+}
+
+/// A `.canvas` as Obsidian leaves it: tabs, one card a line, no last break.
+const _tabs =
+    '{\n\t"nodes":[\n'
+    '\t\t{"id":"a","type":"text","text":"Learn more:\\n\\n- [Apps](/docs)",'
+    '"x":40,"y":-160,"width":250,"height":160},\n'
+    '\t\t{"id":"b","type":"file","file":"spec/1.0.md",'
+    '"x":360,"y":-400,"width":400,"height":400}\n'
+    '\t],\n\t"edges":[\n'
+    '\t\t{"id":"f","fromNode":"a","fromSide":"right",'
+    '"toNode":"b","toSide":"left"}\n'
+    '\t]\n}';
+
+WhiteboardNode _textNode(String id, String text) => WhiteboardNode(
+  id: id,
+  type: 'text',
+  text: text,
+  x: 10,
+  y: 20,
+  width: 30,
+  height: 40,
+);
+
+/// [json] with its `10.0` written `10`, as an edit writes them. The card
+/// that was there keeps the numbers it had.
+String _wholeNumbers(String json) {
+  final last = json.lastIndexOf('"id"');
+  return json.substring(0, last) +
+      json.substring(last).replaceAll(RegExp(r'\.0\b'), '');
 }
 
 String _moveA1(String text) => moveNode(text, 'a1', x: 100, y: 420);

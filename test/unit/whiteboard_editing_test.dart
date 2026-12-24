@@ -86,9 +86,52 @@ void main() {
     expect(orderWhiteboardNode(_board, 'a', front: false), _board);
   });
 
-  test('fresh ids skip ids already used by nodes and edges', () {
-    final doc = WhiteboardDocument.parse(_board);
-    expect(freshWhiteboardId(doc, 'edge'), 'edge-2');
-    expect(freshWhiteboardId(doc, 'text'), 'text-1');
+  test('a card moved freely lands on whole numbers', () {
+    final moved = moveWhiteboardNodes(_board, {'a': const Offset(64.4, 95.6)});
+    expect(moved, contains('"x":64,"y":96,'));
+    final sized = resizeWhiteboardNode(
+      _board,
+      'a',
+      WhiteboardCorner.bottomRight,
+      const Offset(0.4, 10.6),
+    );
+    expect(sized, contains('"width":160,"height":107'));
+  });
+
+  test('many cards change in one step, the missing ones left out', () {
+    final next = changeWhiteboardNodes(_board, {
+      'a': {'color': '2', 'text': 'Changed'},
+      'b': {'type': 'file', 'file': 'B.md', 'text': null},
+      'gone': {'color': '1'},
+    });
+    final doc = WhiteboardDocument.parse(next);
+    expect((doc.node('a')!.color, doc.node('a')!.text), ('2', 'Changed'));
+    expect((doc.node('b')!.type, doc.node('b')!.file), ('file', 'B.md'));
+    expect(
+      changeWhiteboardNodes(_board, {
+        'gone': {'color': '1'},
+      }),
+      _board,
+    );
+    expect(
+      changeWhiteboardNodes(_board, {
+        'a': {'unknown': 1},
+      }),
+      _board,
+    );
+  });
+
+  test('a card whose id is written twice is left as it is', () {
+    final twice = _board.replaceFirst('"id":"b"', '"id":"a"');
+    expect(moveWhiteboardNodes(twice, {'a': const Offset(1, 1)}), twice);
+    expect(deleteWhiteboardNodes(twice, {'a'}), twice);
+  });
+
+  test('deleting every card leaves a whiteboard that can be added to', () {
+    final empty = deleteWhiteboardNodes(_board, {'a', 'b'});
+    final doc = WhiteboardDocument.parse(empty);
+    expect(doc.nodes, isEmpty);
+    expect(doc.edges, isEmpty);
+    expect(empty, contains('"nodes": []'));
   });
 }
