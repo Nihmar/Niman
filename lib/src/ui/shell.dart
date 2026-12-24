@@ -636,8 +636,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     features: () => _features,
     offersOcr: () => _ocr.offers,
     wide: () => _wide,
-    startSelection: _selecting.start,
-    selectAllInFolder: (folder) => _selecting.selectAllInFolder(folder: folder),
+    selecting: _selecting,
   );
 
   late final ShellRowActions _rowActions = ShellRowActions(

@@ -19,6 +19,7 @@ import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/shell_row_menu.dart';
+import 'package:niman/src/ui/tree_selection_flow.dart';
 
 /// The menus over the Files pane, run through the shell's row actions.
 final class ShellTreeMenus {
@@ -34,8 +35,7 @@ final class ShellTreeMenus {
     required this.features,
     required this.offersOcr,
     required this.wide,
-    required this.startSelection,
-    required this.selectAllInFolder,
+    required this.selecting,
   });
 
   /// The actions on one row, and the creation flows they hold.
@@ -59,11 +59,9 @@ final class ShellTreeMenus {
   /// Whether the shell is the wide one: a row's menu offers a new tab.
   final bool Function() wide;
 
-  /// Starts the selection with the row at the path marked (#1549).
-  final void Function(String path) startSelection;
-
-  /// Marks every file under the folder and starts the selection (#1549).
-  final Future<void> Function(String folder) selectAllInFolder;
+  /// The selection (#1549), which a row's menu starts, and which a folder's
+  /// gives or takes its files.
+  final TreeSelectionFlow selecting;
 
   /// Shows Search scoped to a folder (#1462), which a folder's menu offers;
   /// set by the tab bodies, which own the Search tab's requests.
@@ -145,11 +143,11 @@ final class ShellTreeMenus {
       return;
     }
     if (action == selectRowAction) {
-      startSelection(note.path);
+      selecting.start(note.path);
       return;
     }
     if (action == selectAllInFolderAction) {
-      await selectAllInFolder(note.path);
+      await selecting.selectAllInFolder(folder: note.path);
       return;
     }
     await rows.run(context, action, note, here, anchor: anchor);
