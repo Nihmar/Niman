@@ -96,7 +96,15 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Delete'));
+    final delete = find.text('Delete').last;
+    final scheme = Theme.of(tester.element(delete)).colorScheme;
+    expect(tester.widget<Text>(delete).style?.color, scheme.error);
+    final icon = find.descendant(
+      of: find.ancestor(of: delete, matching: find.byType(Row)).first,
+      matching: find.byIcon(Icons.delete_outline),
+    );
+    expect(IconTheme.of(tester.element(icon)).color, scheme.error);
+    await tester.tap(delete);
     await tester.pumpAndSettle();
     expect(newest, findsNothing);
     expect(mermaidText(tester), isNot(contains('Newts')));

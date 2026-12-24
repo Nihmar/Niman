@@ -3596,6 +3596,8 @@ final class RomanianStrings extends Strings {
   @override
   String get selectRowAction => 'Selectează';
   @override
+  String get selectAllInFolderAction => 'Selectează toate fișierele din folder';
+  @override
   String get selectionCloseTooltip => 'Închide selecția';
   @override
   String get deletedMessage => 'Șters';
@@ -7611,6 +7613,8 @@ final class RomanianStrings extends Strings {
   String get shelfSortTitle => 'Titlu';
   @override
   String get shelfSortAdded => 'Data adăugării';
+  @override
+  String get shelfSortChapters => 'Capitole';
   @override
   String get shelfFilters => 'Filtre';
   @override

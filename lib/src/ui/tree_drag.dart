@@ -43,9 +43,11 @@ List<String> treeDropPaths(Iterable<String> paths, String folder) => [
 /// listed them.
 List<String> treeOutermost(Iterable<String> paths) {
   final all = paths.toList();
+  if (all.length < 2) return all;
+  final chosen = all.toSet();
   return [
     for (final path in all)
-      if (!all.any((other) => other != path && isUnder(other, path))) path,
+      if (!isUnderAny(chosen, path)) path,
   ];
 }
 

@@ -21,6 +21,8 @@ import 'package:niman/src/convert/convert_spec.dart';
 import 'package:niman/src/convert/convert_step.dart';
 import 'package:niman/src/convert/convert_steps.dart';
 import 'package:niman/src/convert/note_file_builder.dart';
+import 'package:niman/src/convert/page_epub_export.dart';
+import 'package:niman/src/convert/page_epub_job.dart';
 import 'package:niman/src/convert/steps/book_step.dart';
 import 'package:niman/src/convert/steps/build_cut_by_pause.dart';
 import 'package:niman/src/convert/steps/loose_notes_step.dart';
@@ -134,6 +136,7 @@ void main() {
   ConvertEnv env({
     String? outsideFolder,
     EpubNoteExport epub = exportNoteEpub,
+    PageEpubExport? pageEpub,
   }) => ConvertEnv(
     root: root,
     libraryName: 'Lib',
@@ -145,6 +148,7 @@ void main() {
       language: 'en',
       paper: PaperSize.a4,
       kanban: false,
+      pageEpub: pageEpub,
     ),
     engine: null,
     attachments: 'attachments',
@@ -724,6 +728,27 @@ void main() {
         },
       );
     }
+
+    test(
+      'the single worker makes the same book as the separate steps',
+      () async {
+        final page = article();
+        final before = await onDisk(page, asBook: false);
+        final result = await withoutTempFolder(
+          () => step(page, with_: env(pageEpub: exportPageEpub)).run(_Host()),
+        );
+        expect(result.failures.map((failure) => failure.detail), isEmpty);
+        expect(result.converted, 1);
+        final book = File(saved.single);
+        expect(p.basename(book.path), 'Citt\u00e0 vista.epub');
+        final made = entries(book.readAsBytesSync());
+        expect(made.keys, before.keys);
+        for (final name in before.keys) {
+          expect(made[name], before[name], reason: name);
+        }
+        expect(Directory(outside).listSync(), hasLength(1));
+      },
+    );
 
     test('a build cut short by a pause is made again, pictures too', () async {
       final host = _Host();

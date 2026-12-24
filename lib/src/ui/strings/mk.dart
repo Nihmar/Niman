@@ -3560,6 +3560,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get selectRowAction => 'Избери';
   @override
+  String get selectAllInFolderAction => 'Избери ги сите датотеки во папката';
+  @override
   String get selectionCloseTooltip => 'Затвори го изборот';
   @override
   String get deletedMessage => 'Избришано';
@@ -7534,6 +7536,8 @@ final class MacedonianStrings extends Strings {
   String get shelfSortTitle => 'Наслов';
   @override
   String get shelfSortAdded => 'Датум на додавање';
+  @override
+  String get shelfSortChapters => 'Поглавја';
   @override
   String get shelfFilters => 'Филтри';
   @override

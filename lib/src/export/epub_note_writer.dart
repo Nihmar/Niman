@@ -164,7 +164,9 @@ Future<void> writeNoteEpub(NoteEpubRequest request) async {
   cancel.listen((_) => cancelled = true);
   request.events.send(cancel.sendPort);
   try {
-    request.events.send(await _write(request.job, () => cancelled));
+    request.events.send(
+      await writeNoteEpubInMemory(request.job, () => cancelled),
+    );
   } on EpubExportCancelled {
     request.events.send(const EpubExportCancelled());
   } on EpubPicturesStopped {
@@ -176,7 +178,12 @@ Future<void> writeNoteEpub(NoteEpubRequest request) async {
   }
 }
 
-Future<NoteEpubWritten> _write(
+/// Writes [job]'s container in memory on the isolate that calls this.
+///
+/// The shared body of the note export's worker and the page-to-EPUB worker:
+/// the caller already is off the UI isolate, so it runs there without
+/// spawning another one.
+Future<NoteEpubWritten> writeNoteEpubInMemory(
   NoteEpubJob job,
   bool Function() isCancelled,
 ) async {

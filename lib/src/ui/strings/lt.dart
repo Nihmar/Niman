@@ -3554,6 +3554,9 @@ final class LithuanianStrings extends Strings {
   @override
   String get selectRowAction => 'Pažymėti';
   @override
+  String get selectAllInFolderAction =>
+      'Pažymėti visus aplanke esančius failus';
+  @override
   String get selectionCloseTooltip => 'Uždaryti pasirinkimą';
   @override
   String get deletedMessage => 'Ištrintas';
@@ -7580,6 +7583,8 @@ final class LithuanianStrings extends Strings {
   String get shelfSortTitle => 'Pavadinimas';
   @override
   String get shelfSortAdded => 'Pridėjimo data';
+  @override
+  String get shelfSortChapters => 'Skyriai';
   @override
   String get shelfFilters => 'Filtrai';
   @override

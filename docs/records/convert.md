@@ -136,10 +136,13 @@ Code: the pure model and the run in `lib/src/convert/`, the widgets in
   failure, Retry — is shown over the screen it was asked from while that is
   there, and over the root navigator's after (`ConvertUi`): Settings' floating
   window, a sheet or a pane may be closed minutes before the end. The same
-  holds for Export slides as PDF. The system Back does not close a progress
-  dialog that is modal, which has the run's only Stop; and the run's progress
-  is left to the collector, not disposed as the run ends, for a dialog not yet
-  built.
+  holds for Export slides as PDF. The system Back does not close the progress
+  sheet of a phone, which has the run's only Stop, and the sheet has no drag
+  handle: to a screen reader a handle is a button that closes it. The run's
+  progress is left to the collector, not disposed as the run ends, for a sheet
+  not yet built.
+- **The progress panel is one size** (`ConvertRunDialog`), card and sheet: every
+  line keeps its place, and Stop is as wide as the longer of its two labels.
 
 ## A web page made a file, in memory (#1548)
 
@@ -158,11 +161,14 @@ renamed, is the only one.
   into the hidden folder, `PicturesInMemory` keeps bytes. Names, limits and
   counts are the store's, over either.
 - **`HeldPictures`** (`links/held_pictures.dart`) are a note's pictures that are
-  on no disk, by the path its text names. They go from the page's isolate to
-  the one that builds the file as `TransferableTypedData`, through the UI
-  isolate and never read there. That spends them, so a build a pause cut short
-  starts from the page again.
-- **The EPUB** takes them as bytes (`NoteEpubJob.held`).
+  on no disk, by the path its text names. For a PDF they go from the page's
+  isolate to the one that builds the file as `TransferableTypedData`, through
+  the UI isolate and never read there. That spends them, so a build a pause cut
+  short starts from the page again.
+- **The EPUB** is built on the page's own isolate (`exportPageEpub`,
+  `page_epub_job.dart`), which takes them as bytes (`NoteEpubJob.held`): one
+  isolate a page, and only the progress and the finished book cross to the UI
+  isolate. A `todo` fence is asked of the UI isolate, where the tasks are.
 - **The PDF, drawn** (no engine) takes them as bytes, and writes nothing.
 - **The PDF, printed** still has a scratch folder (`niman-pdf-*`): an engine
   takes a `file:` page and `--print-to-pdf=<path>`, Android's and Apple's web

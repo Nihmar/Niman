@@ -3573,6 +3573,8 @@ final class BosnianStrings extends Strings {
   @override
   String get selectRowAction => 'Odaberi';
   @override
+  String get selectAllInFolderAction => 'Odaberi sve datoteke u mapi';
+  @override
   String get selectionCloseTooltip => 'Zatvori odabir';
   @override
   String get deletedMessage => 'Obrisano';
@@ -7545,6 +7547,8 @@ final class BosnianStrings extends Strings {
   String get shelfSortTitle => 'Naslov';
   @override
   String get shelfSortAdded => 'Datum dodavanja';
+  @override
+  String get shelfSortChapters => 'Poglavlja';
   @override
   String get shelfFilters => 'Filteri';
   @override

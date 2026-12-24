@@ -3580,6 +3580,8 @@ final class ItalianStrings extends Strings {
   @override
   String get selectRowAction => 'Seleziona';
   @override
+  String get selectAllInFolderAction => 'Seleziona tutti i file nella cartella';
+  @override
   String get selectionCloseTooltip => 'Chiudi la selezione';
   @override
   String get deletedMessage => 'Eliminato';
@@ -7555,6 +7557,8 @@ final class ItalianStrings extends Strings {
   String get shelfSortTitle => 'Titolo';
   @override
   String get shelfSortAdded => 'Data di aggiunta';
+  @override
+  String get shelfSortChapters => 'Capitoli';
   @override
   String get shelfFilters => 'Filtri';
   @override

@@ -38,6 +38,7 @@ final class ShelfFiltersSheet extends StatefulWidget {
 final class _ShelfFiltersSheetState extends State<ShelfFiltersSheet> {
   late ShelfFilter _filter = widget.controls.filter;
   late ShelfSort _sort = widget.controls.sort;
+  late bool _descending = widget.controls.descending;
 
   void _onFilter(ShelfFilter filter) {
     setState(() => _filter = filter);
@@ -45,8 +46,16 @@ final class _ShelfFiltersSheetState extends State<ShelfFiltersSheet> {
   }
 
   void _onSort(ShelfSort sort) {
-    setState(() => _sort = sort);
+    setState(() {
+      if (sort != _sort) _descending = sort.descending;
+      _sort = sort;
+    });
     widget.controls.onSort(sort);
+  }
+
+  void _onDescending(bool descending) {
+    setState(() => _descending = descending);
+    widget.controls.onDescending(descending);
   }
 
   @override
@@ -57,6 +66,8 @@ final class _ShelfFiltersSheetState extends State<ShelfFiltersSheet> {
       onFilter: _onFilter,
       sort: _sort,
       onSort: _onSort,
+      descending: _descending,
+      onDescending: _onDescending,
       counts: widget.controls.counts,
       catalogs: widget.controls.catalogs,
       catalogsOn: widget.controls.catalogsOn,

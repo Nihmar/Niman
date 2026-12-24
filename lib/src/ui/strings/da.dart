@@ -3507,6 +3507,8 @@ final class DanishStrings extends Strings {
   @override
   String get selectRowAction => 'Vælg';
   @override
+  String get selectAllInFolderAction => 'Vælg alle filer i mappen';
+  @override
   String get selectionCloseTooltip => 'Afslut valg';
   @override
   String get deletedMessage => 'Slettet';
@@ -7438,6 +7440,8 @@ final class DanishStrings extends Strings {
   String get shelfSortTitle => 'Titel';
   @override
   String get shelfSortAdded => 'Dato for tilføjelse';
+  @override
+  String get shelfSortChapters => 'Kapitler';
   @override
   String get shelfFilters => 'Filtre';
   @override

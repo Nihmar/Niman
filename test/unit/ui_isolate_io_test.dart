@@ -81,6 +81,7 @@ const Map<String, String> _offTheUiIsolate = {
   'export/export_tree_book.dart': "the metadata check's Isolate.run",
   'export/export_tree_pages.dart': "the export's spawned isolate",
   'export/export_tree_printer.dart': "the export's spawned isolate",
+  'export/held_print_page.dart': "writePage, in export_pdf's Isolate.run",
   'flashcards/deck_catalog.dart': 'the deck reads, in Isolate.run',
   'flashcards/review_store.dart': 'the reads its Isolate.run calls',
   'frontmatter/edit_in_file.dart': 'editFrontmatterKeyInFile, in Isolate.run',
@@ -103,6 +104,7 @@ const Map<String, String> _offTheUiIsolate = {
   'import/folder/folder_scan.dart': 'the walk, in IsolateGauge.run',
   'import/html/book/html_book_job.dart': "the conversion's spawned isolate",
   'import/html/html_convert_job.dart': "the conversion's spawned isolate",
+  'import/html/html_picture_sink.dart': "the staged and in-memory sinks, in the conversion jobs' spawned isolates",
   'import/html/html_picture_store.dart':
       "the pictures' keeping, in the conversion's isolate",
   'library/attachment_store.dart': 'the copy its Isolate.run calls',

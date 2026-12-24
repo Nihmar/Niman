@@ -3470,6 +3470,8 @@ final class TurkishStrings extends Strings {
   @override
   String get selectRowAction => 'Seç';
   @override
+  String get selectAllInFolderAction => 'Klasördeki tüm dosyaları seç';
+  @override
   String get selectionCloseTooltip => 'Seçimi kapat';
   @override
   String get deletedMessage => 'Silindi';
@@ -7396,6 +7398,8 @@ final class TurkishStrings extends Strings {
   String get shelfSortTitle => 'Başlık';
   @override
   String get shelfSortAdded => 'Eklenme tarihi';
+  @override
+  String get shelfSortChapters => 'Bölümler';
   @override
   String get shelfFilters => 'Filtreler';
   @override

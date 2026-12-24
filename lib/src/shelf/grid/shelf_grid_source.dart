@@ -44,11 +44,13 @@ final class ShelfGridCursor {
 /// The books of the open library, for the grid, its filters and its counts.
 /// Nothing here opens a book.
 abstract interface class ShelfGridSource {
-  /// At most [limit] books that pass [filter], in the order of [sort], from
-  /// where the page before ended ([after], its `next`).
+  /// At most [limit] books that pass [filter], in the order of [sort],
+  /// reversed when [descending] is given to; null keeps the order's own
+  /// direction. From where the page before ended ([after], its `next`).
   Future<ShelfGridPage> page({
     ShelfFilter filter = ShelfFilter.none,
     ShelfSort sort = ShelfSort.lastRead,
+    bool? descending,
     ShelfGridCursor? after,
     int limit = 60,
   });

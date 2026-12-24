@@ -3579,6 +3579,9 @@ final class SpanishStrings extends Strings {
   @override
   String get selectRowAction => 'Seleccionar';
   @override
+  String get selectAllInFolderAction =>
+      'Seleccionar todos los archivos de la carpeta';
+  @override
   String get selectionCloseTooltip => 'Cerrar la selección';
   @override
   String get deletedMessage => 'Eliminado';
@@ -7581,6 +7584,8 @@ final class SpanishStrings extends Strings {
   String get shelfSortTitle => 'Título';
   @override
   String get shelfSortAdded => 'Fecha de adición';
+  @override
+  String get shelfSortChapters => 'Capítulos';
   @override
   String get shelfFilters => 'Filtros';
   @override

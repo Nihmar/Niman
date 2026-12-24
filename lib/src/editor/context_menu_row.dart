@@ -18,6 +18,7 @@ final class ContextMenuRow extends StatelessWidget {
     this.shortcut,
     this.onHover,
     this.tooltip,
+    this.destructive = false,
     super.key,
   });
 
@@ -50,12 +51,29 @@ final class ContextMenuRow extends StatelessWidget {
   /// The keys that do the same without the menu, written at the row's end.
   final String? shortcut;
 
+  /// Whether the row destroys what it acts on: drawn in the error colour.
+  final bool destructive;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final enabled = onPressed != null;
     final dim = scheme.onSurface.withValues(alpha: 0.38);
+    final iconColor = !enabled
+        ? dim
+        : active
+        ? scheme.onPrimaryContainer
+        : destructive
+        ? scheme.error
+        : scheme.onSurfaceVariant;
+    final labelColor = !enabled
+        ? dim
+        : active
+        ? scheme.onPrimaryContainer
+        : destructive
+        ? scheme.error
+        : null;
     final trailing = this.trailing;
     final hover = onHover;
     final row = Semantics(
@@ -72,15 +90,7 @@ final class ContextMenuRow extends StatelessWidget {
           child: Row(
             children: [
               if (icon case final icon?)
-                Icon(
-                  icon,
-                  size: theme.menuIconSize,
-                  color: !enabled
-                      ? dim
-                      : active
-                      ? scheme.onPrimaryContainer
-                      : scheme.onSurfaceVariant,
-                )
+                Icon(icon, size: theme.menuIconSize, color: iconColor)
               else
                 SizedBox.square(dimension: theme.menuIconSize),
               SizedBox(width: theme.menuIconGap),
@@ -89,11 +99,7 @@ final class ContextMenuRow extends StatelessWidget {
                   label,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: !enabled
-                        ? dim
-                        : active
-                        ? scheme.onPrimaryContainer
-                        : null,
+                    color: labelColor,
                   ),
                 ),
               ),

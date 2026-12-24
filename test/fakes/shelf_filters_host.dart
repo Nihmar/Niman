@@ -41,6 +41,7 @@ const ShelfName shelfTestSeries = ShelfName('Dune', 'dune', books: 6);
 final class ShelfHeaderLog {
   final List<ShelfFilter> filters = [];
   final List<ShelfSort> sorts = [];
+  final List<bool> descendings = [];
   int catalogsOpened = 0;
 }
 
@@ -49,6 +50,7 @@ final class ShelfHeaderHost extends StatelessWidget {
   const new({
     required this.filter,
     required this.sort,
+    required this.descending,
     required this.log,
     this.catalogs = const [shelfTestCatalog],
     this.catalogsOn = true,
@@ -63,6 +65,7 @@ final class ShelfHeaderHost extends StatelessWidget {
   /// The page's filters: an edit of them from outside is a write here.
   final ValueNotifier<ShelfFilter> filter;
   final ValueNotifier<ShelfSort> sort;
+  final ValueNotifier<bool> descending;
   final ShelfHeaderLog log;
   final List<Catalog> catalogs;
   final bool catalogsOn;
@@ -74,7 +77,7 @@ final class ShelfHeaderHost extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([filter, sort]),
+    listenable: Listenable.merge([filter, sort, descending]),
     builder: (context, _) => ShelfHeader(
       title: ShelfLabels.title(filter.value),
       columnBeside: columnBeside,
@@ -86,7 +89,13 @@ final class ShelfHeaderHost extends StatelessWidget {
       sort: sort.value,
       onSort: (value) {
         log.sorts.add(value);
+        if (value != sort.value) descending.value = value.descending;
         sort.value = value;
+      },
+      descending: descending.value,
+      onDescending: (value) {
+        log.descendings.add(value);
+        descending.value = value;
       },
       counts: shelfTestCounts,
       catalogs: catalogs,

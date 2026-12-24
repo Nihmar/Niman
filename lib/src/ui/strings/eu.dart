@@ -3556,6 +3556,8 @@ final class BasqueStrings extends Strings {
   @override
   String get selectRowAction => 'Hautatu';
   @override
+  String get selectAllInFolderAction => 'Hautatu karpetako fitxategi guztiak';
+  @override
   String get selectionCloseTooltip => 'Itxi hautapena';
   @override
   String get deletedMessage => 'Ezabatua';
@@ -7571,6 +7573,8 @@ final class BasqueStrings extends Strings {
   String get shelfSortTitle => 'Izenburua';
   @override
   String get shelfSortAdded => 'Gehitze-data';
+  @override
+  String get shelfSortChapters => 'Kapituluak';
   @override
   String get shelfFilters => 'Iragazkiak';
   @override

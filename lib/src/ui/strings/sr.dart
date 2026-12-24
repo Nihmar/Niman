@@ -3569,6 +3569,8 @@ final class SerbianStrings extends Strings {
   @override
   String get selectRowAction => 'Изабери';
   @override
+  String get selectAllInFolderAction => 'Изабери све датотеке у фасцикли';
+  @override
   String get selectionCloseTooltip => 'Затвори избор';
   @override
   String get deletedMessage => 'Обрисано';
@@ -7532,6 +7534,8 @@ final class SerbianStrings extends Strings {
   String get shelfSortTitle => 'Наслов';
   @override
   String get shelfSortAdded => 'Датум додавања';
+  @override
+  String get shelfSortChapters => 'Поглавља';
   @override
   String get shelfFilters => 'Филтери';
   @override

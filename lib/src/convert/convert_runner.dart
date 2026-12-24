@@ -122,6 +122,7 @@ final class ConvertRunner {
   Future<ConvertReport> _runSteps() async {
     final outcomes = <ConvertOutcome>[];
     var ended = ConvertRunEnd.finished;
+    var remaining = steps.fold(0, (sum, step) => sum + step.units);
     for (var at = 0; at < steps.length; at++) {
       final step = steps[at];
       if (_stopRequested || ended != ConvertRunEnd.finished) {
@@ -140,7 +141,8 @@ final class ConvertRunner {
         at--;
         continue;
       }
-      _remaining = steps.skip(at + 1).fold(0, (sum, s) => sum + s.units);
+      remaining -= step.units;
+      _remaining = remaining < 0 ? 0 : remaining;
       _current = step;
       _stepKnown = step.units;
       if (_paused) step.pause();
