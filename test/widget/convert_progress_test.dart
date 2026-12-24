@@ -3,8 +3,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/convert/convert_runner.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/export/export_progress_host.dart';
 import 'package:niman/src/ui/convert/convert_run_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -143,6 +145,25 @@ void main() {
     }
     expect(find.text(AppStrings.convertStopping), findsOne);
     expect(find.byKey(const Key('convert-current')), findsOne);
+    await close(tester, done);
+  });
+
+  testWidgets('Stop has the room for the longer label of the language', (
+    tester,
+  ) async {
+    AppLanguages.choice = AppLanguage.italian;
+    addTearDown(() => AppLanguages.choice = AppLanguage.system);
+    final (runner, done) = await open(tester, dense: true, sheet: false);
+    final button = find.byKey(const Key('convert-stop'));
+    final before = tester.getRect(button);
+    setProgress(runner, done: 1, total: 9, current: 'a.md', stopping: true);
+    await tester.pump();
+    final label = find.text(AppStrings.convertStopping);
+    expect(
+      tester.renderObject<RenderParagraph>(label).didExceedMaxLines,
+      isFalse,
+    );
+    expect(tester.getRect(button), before);
     await close(tester, done);
   });
 

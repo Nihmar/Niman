@@ -101,7 +101,8 @@ final class _ProgressPanel extends StatelessWidget {
     final scaler = MediaQuery.textScalerOf(context);
     double slot(double font, double minimum) =>
         math.max(minimum, scaler.scale(font) * 1.45);
-    final headHeight = slot(16, 32);
+    // On the phone's sheet the button is a finger's.
+    final headHeight = slot(16, card ? 32 : 48);
     final statusHeight = slot(14, 20);
     final fileHeight = slot(12, 18);
     // "n of m" says something only past one file; for one, the name of the
@@ -114,47 +115,40 @@ final class _ProgressPanel extends StatelessWidget {
         ? AppStrings.convertPreparing
         : AppStrings.convertProgress(progress.done, progress.total);
     final content = Padding(
-      padding: EdgeInsets.fromLTRB(18, card ? 16 : 12, 18, card ? 14 : 18),
+      padding: EdgeInsets.fromLTRB(18, card ? 16 : 14, 18, card ? 14 : 18),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
             height: headHeight,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    AppStrings.convertStart,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                SizedBox(
-                  width: 84,
-                  height: headHeight,
-                  child: TextButton(
-                    key: const Key('convert-stop'),
-                    onPressed: onStop,
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: Size(84, headHeight),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
+            child: LayoutBuilder(
+              builder: (context, box) => Row(
+                children: [
+                  Expanded(
                     child: Text(
-                      progress.stopping
-                          ? AppStrings.convertStopping
-                          : AppStrings.convertStop,
+                      AppStrings.convertStart,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minWidth: 84,
+                      maxWidth: math.max(84, box.maxWidth * 0.75),
+                    ),
+                    child: _StopButton(
+                      stopping: progress.stopping,
+                      height: headHeight,
+                      onStop: onStop,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -223,4 +217,40 @@ final class _ProgressPanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Stop, as wide as the longer of its two labels, so that the panel does not
+/// move when one takes the other's place, in whatever language.
+final class _StopButton extends StatelessWidget {
+  const new({
+    required this.stopping,
+    required this.height,
+    required this.onStop,
+  });
+
+  final bool stopping;
+  final double height;
+  final VoidCallback? onStop;
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    key: const Key('convert-stop'),
+    onPressed: onStop,
+    style: TextButton.styleFrom(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      minimumSize: Size(84, height),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    ),
+    child: IndexedStack(
+      alignment: Alignment.center,
+      index: stopping ? 1 : 0,
+      children: [
+        for (final label in [
+          AppStrings.convertStop,
+          AppStrings.convertStopping,
+        ])
+          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      ],
+    ),
+  );
 }
