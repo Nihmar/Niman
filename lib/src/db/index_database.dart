@@ -482,6 +482,26 @@ class IndexDatabase extends _$IndexDatabase {
   /// answers.
   Future<void> ensurePinnedIndex() => customStatement(_createPinnedIndex);
 
+  /// Builds the `notes_files` index (#1579) as [filesWhere] has it now, on a
+  /// file from before it or from before its rows changed: the whiteboards
+  /// left it (#1612). `IF NOT EXISTS` keeps the old one, which would answer
+  /// from more rows than a query asks for; one SQLite kept word for word is
+  /// left alone.
+  Future<void> ensureFilesIndex() async {
+    final kept = await customSelect(
+      "SELECT sql FROM sqlite_master WHERE type = 'index' "
+      "AND name = 'notes_files'",
+    ).getSingleOrNull();
+    if (kept?.read<String?>('sql') ==
+        _createFilesIndex.replaceFirst('IF NOT EXISTS ', '')) {
+      return;
+    }
+    await transaction(() async {
+      await customStatement('DROP INDEX IF EXISTS notes_files');
+      await customStatement(_createFilesIndex);
+    });
+  }
+
   /// Builds the tag counts (#692) on a file from before them, the way
   /// [ensureRecentIndex] builds its index, and for the same reason.
   Future<void> ensureTagCounts() => tag_counts.ensureTagCounts(this);
@@ -539,7 +559,7 @@ class IndexDatabase extends _$IndexDatabase {
     await tag_counts.createTagCounts(db);
     await stem_trigrams.createStemTrigrams(db);
     await shelf.createShelfBooks(db);
-    await whiteboard.ensureWhiteboardIndex(db);
+    await whiteboard.createWhiteboardIndex(db);
   }
 
   @override

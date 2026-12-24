@@ -156,7 +156,9 @@ and the note's own `[[#Old]]`. A link by a name another note shares is
 followed only if it names this note, and a link to a block, to a place in a
 PDF or to another heading is left as it is. A Markdown link keeps its text
 and title, and its fragment its form: percent-encoded text stays text, a
-fragment written as a slug becomes the slug of the new text. A new heading
+fragment written as a slug becomes the slug of the new text. The cards of a
+[whiteboard](whiteboard.md) follow too: the part of the note a card shows, and
+the links in the text of a card. A new heading
 holding a `|` or a bracket cannot be written in a link and is left out.
 
 The links are rewritten as a rename's are: each note keeps the text it had
@@ -247,7 +249,11 @@ on, cut to two rows of the list (a long line is a window around the link, with
 `…` where it was cut; a list or quote mark is taken off its head). A tap opens
 the note that holds the link. A note that links to this one in more than one
 way is one row, shown by its link; one that only **embeds** it (`![[note]]`,
-`![](note.md)`) is one row too, marked *embed*. The list is in path order and
+`![](note.md)`) is one row too, marked *embed*. A [whiteboard](whiteboard.md)
+is a row as well: when the note has a card on it, the row says the group the
+card is in, or the note's name when it is in none with a name; when a text card
+links to the note, the text around the link. A tap opens the whiteboard on that
+card. The list is in path order and
 holds the first 200 notes; the count says `200+` past that.
 
 What is listed is what the index records as a link: a wikilink or a Markdown
@@ -376,6 +382,15 @@ When two files have the name, the one at the root or beside the note is meant;
 if neither is there, the note names neither of them, and a rename of one leaves
 it as it is. A `[[…]]` cannot name a file with a `#` in its name: write the
 path without brackets.
+
+The cards of a [whiteboard](whiteboard.md) are followed too. The path of a card,
+or of the picture behind a group, is written anew from the library's root when
+the file it named moved; the links in a text card follow as a note's do. A
+card's path is looked for from the library's root, then as the end of a path —
+the nearest to the whiteboard first — and then without the folders the library
+itself is in, so a whiteboard made in Obsidian finds its notes when the library
+is a folder above its vault, or one inside it. It is never relative to the
+whiteboard.
 
 **Settings →
 Editor → Update links after rename or move** chooses what happens:

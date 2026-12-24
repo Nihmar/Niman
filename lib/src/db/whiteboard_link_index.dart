@@ -1,57 +1,93 @@
-/// Reads the whiteboards waiting in `whiteboard_index` for their links
-/// (#1612), as the Shelf reads its books: queued, one at a time, each written
-/// through the content store's link resolver and dangling-link store.
+/// Reads the whiteboards waiting in the queue for their links (#1612).
 library;
 
-import 'package:drift/drift.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_content_store.dart';
-import 'package:niman/src/db/index_database.dart';
-import 'package:niman/src/db/whiteboard_index_table.dart';
+import 'package:niman/src/db/index_work.dart';
+import 'package:niman/src/db/whiteboard_queue.dart';
 import 'package:niman/src/whiteboard/whiteboard_links.dart';
-import 'package:path/path.dart' as p;
 
 /// The link index of the library's whiteboards.
+///
+/// They are read a few at a time, on another isolate and outside the index's
+/// mutex, which only the writing takes: a library with hundreds of them to
+/// read holds up no save.
 final class WhiteboardLinkIndex {
-  /// Creates the reader over [_db], with the content store's link writer.
-  new(this._db, this._store, this._dao);
+  /// Creates the reader over the content store [_store], which writes the
+  /// links, taking its steps in [_work].
+  new(this._store, this._dao, this._work);
 
-  final IndexDatabase _db;
+  static const _log = AppLogger(name: 'indexer');
+
+  /// The most whiteboards read at once, and the most bytes of them: past
+  /// either, the rest go in the next batch.
+  static const int _batch = 32;
+  static const int _batchBytes = 2 * 1024 * 1024;
+
   final IndexContentStore _store;
   final NoteDao _dao;
+  final IndexWork _work;
 
-  /// Reads every waiting whiteboard whose path is in [only] (all when null),
-  /// newest first as the files' rows stand. Call inside the indexer's mutex.
-  Future<void> refresh(String root, {Iterable<String>? only}) async {
-    await ensureWhiteboardIndex(_db);
-    final wanted = only?.toSet();
-    final rows = await _db
-        .customSelect(
-          'SELECT n.id AS id, n.path AS path FROM $whiteboardIndexTable w '
-          'JOIN notes n ON n.id = w.id '
-          'WHERE w.state = $whiteboardWaiting '
-          'ORDER BY n.modified DESC, n.id DESC',
-        )
-        .get();
-    for (final row in rows) {
-      final path = row.read<String>('path');
-      if (wanted != null && !wanted.contains(path)) continue;
-      final note = await _dao.find(path);
-      if (note == null) {
-        await _db.customUpdate(
-          'DELETE FROM $whiteboardIndexTable WHERE id = ?',
-          variables: [Variable<int>(row.read<int>('id'))],
-        );
+  WhiteboardQueue get _queue => _store.dangling.whiteboards;
+
+  /// Makes the queue where the index file is from before it.
+  Future<void> ensure() => _work.step(_queue.ensure);
+
+  /// Reads the whiteboards that wait, or those of [only], each once, and
+  /// answers whether it wrote the links of any. One that could not be read
+  /// waits for the next time.
+  ///
+  /// Not from inside a step of the index: it takes its own.
+  Future<bool> refresh(String root, {Iterable<String>? only}) async {
+    final waiting = await _work.step(() => _queue.waiting(only: only));
+    var wrote = false;
+    for (var at = 0; at < waiting.length && !_work.stopping;) {
+      final batch = _batchFrom(waiting, at);
+      at += batch.length;
+      final read = await readWhiteboardLinks(root, batch);
+      if (_work.stopping) break;
+      wrote |= await _work.step(() => _write(root, batch, read));
+    }
+    return wrote;
+  }
+
+  static List<String> _batchFrom(List<WaitingWhiteboard> waiting, int at) {
+    final batch = <String>[];
+    var bytes = 0;
+    for (final whiteboard in waiting.skip(at).take(_batch)) {
+      bytes += whiteboard.size;
+      if (batch.isNotEmpty && bytes > _batchBytes) break;
+      batch.add(whiteboard.path);
+    }
+    return batch;
+  }
+
+  /// Writes what was [read] of [paths]. One that is not waiting any more was
+  /// read by another write meanwhile, a later text of it: it is left alone.
+  Future<bool> _write(
+    String root,
+    List<String> paths,
+    List<List<WhiteboardLink>?> read,
+  ) async {
+    final still = {
+      for (final whiteboard in await _queue.waiting(only: paths))
+        whiteboard.path,
+    };
+    var wrote = false;
+    for (final (i, path) in paths.indexed) {
+      final links = read[i];
+      if (links == null) {
+        _log.debug('whiteboard "$path" could not be read: it waits');
         continue;
       }
-      final read = await readWhiteboardLinks(p.join(root, path), path);
-      await _store.writeWhiteboardLinks(note, read.links);
-      await _db.customUpdate(
-        'UPDATE $whiteboardIndexTable SET state = $whiteboardRead WHERE id = ?',
-        variables: [Variable<int>(note.id)],
-        updates: {_db.notes},
-      );
+      if (!still.contains(path)) continue;
+      final row = await _dao.find(path);
+      if (row == null) continue;
+      await _store.writeWhiteboardLinks(row, links, root: root);
+      await _queue.read(row.id);
+      wrote = true;
     }
-    await _store.dangling.flush();
+    return wrote;
   }
 }

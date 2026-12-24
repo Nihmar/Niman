@@ -622,6 +622,78 @@ void main() {
     expect(doc.edges.last.fromNode, 'a');
     expect(doc.edges.last.toNode, 'b');
   });
+
+  group('what the shell asks of an open whiteboard', () {
+    Offset middleOf(WidgetTester tester, String card) =>
+        tester.getCenter(find.byKey(Key('whiteboard-card-$card')));
+
+    testWidgets('the same link followed again goes back to its card', (
+      tester,
+    ) async {
+      final h = _Services();
+      addTearDown(h.tracker.dispose);
+      WhiteboardPane pane(int requests) => WhiteboardPane(
+        path: '/lib/Board.canvas',
+        libraryPath: 'Board.canvas',
+        root: '/lib',
+        services: h.services,
+        initialAnchor: 'b',
+        anchorRequests: requests,
+        load: () async => WhiteboardRead.read(WhiteboardDocument.parse(_board)),
+      );
+      await tester.pumpWidget(_host(pane(1)));
+      await tester.pumpAndSettle();
+      final landed = middleOf(tester, 'b');
+      await tester.dragFrom(const Offset(30, 560), const Offset(120, -90));
+      await tester.pumpAndSettle();
+      expect(middleOf(tester, 'b'), isNot(landed));
+      await tester.pumpWidget(_host(pane(2)));
+      await tester.pumpAndSettle();
+      expect(middleOf(tester, 'b'), landed);
+    });
+
+    testWidgets('a version restored is read again', (tester) async {
+      final h = _Services();
+      addTearDown(h.tracker.dispose);
+      var text = _board;
+      WhiteboardPane pane(int token) => WhiteboardPane(
+        path: '/lib/Board.canvas',
+        libraryPath: 'Board.canvas',
+        root: '/lib',
+        services: h.services,
+        reloadToken: token,
+        load: () async => WhiteboardRead.read(WhiteboardDocument.parse(text)),
+      );
+      await tester.pumpWidget(_host(pane(0)));
+      await tester.pumpAndSettle();
+      text = _board.replaceFirst('First card', 'An older card');
+      await tester.pumpWidget(_host(pane(1)));
+      await tester.pumpAndSettle();
+      expect(find.text('An older card'), findsOne);
+      expect(h.saved, isEmpty);
+    });
+
+    testWidgets('a broken whiteboard has a way to its history', (tester) async {
+      final h = _Services();
+      addTearDown(h.tracker.dispose);
+      var opened = 0;
+      await tester.pumpWidget(
+        _host(
+          WhiteboardPane(
+            path: '/lib/Broken.canvas',
+            libraryPath: 'Broken.canvas',
+            root: '/lib',
+            services: h.services,
+            onHistory: () => opened++,
+            load: () async => const WhiteboardRead.failed('bad', text: '{bad'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('whiteboard-unreadable-history')));
+      expect(opened, 1);
+    });
+  });
 }
 
 final class _MissingLinks extends Fake implements LibraryLinks {

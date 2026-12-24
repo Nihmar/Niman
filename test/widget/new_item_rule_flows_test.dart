@@ -215,6 +215,26 @@ void main() {
       expect(created.last.path, 'My whiteboard.canvas');
     });
 
+    testWidgets('a whiteboard is numbered as a note is, and takes the place of '
+        'no other', (tester) async {
+      await pumpHost(tester);
+      await session.seedFile(
+        'Projects/Niman/My whiteboard.canvas',
+        content: '{"nodes":[{"id":"kept"}]}',
+      );
+      await confirmName(tester, () => creates.createWhiteboard(context));
+      expect(created.single.path, 'Projects/Niman/My whiteboard_1.canvas');
+      expect(
+        await session.readNote('Projects/Niman/My whiteboard.canvas'),
+        contains('kept'),
+      );
+      // The first text of a file is no version of it.
+      expect(
+        (await session.noteHistory(created.single.path)).versions,
+        isEmpty,
+      );
+    });
+
     testWidgets('"Create here" names its folder and bypasses the rule', (
       tester,
     ) async {

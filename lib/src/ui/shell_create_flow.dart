@@ -22,6 +22,8 @@ import 'package:niman/src/ui/kinds/slides/slides_kind.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/whiteboard/whiteboard_content.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
+import 'package:path/path.dart' as p;
 
 /// What a finished create hands back: the row's path, whether it is a
 /// folder, and whether the note carries a kind the editor has a GUI for
@@ -231,19 +233,17 @@ final class ShellCreateFlow {
       initial: AppStrings.newWhiteboardDefault,
     );
     if (name == null) return;
+    // Typed with its extension, it is not written twice.
+    final typed = name.trim();
+    final base = isWhiteboardPath(typed) ? p.withoutExtension(typed) : typed;
     await guard(() async {
-      final ops = controller.ops!;
-      var base = sanitizeName(name, fallback: AppStrings.newWhiteboardDefault);
-      if (base.toLowerCase().endsWith('.canvas')) {
-        base = base.substring(0, base.length - 7).trim();
-      }
-      if (base.isEmpty) base = AppStrings.newWhiteboardDefault;
-      var rel = resolvePath(folder, '$base.canvas');
-      for (var n = 2; await ops.find(rel) != null; n++) {
-        rel = resolvePath(folder, '$base $n.canvas');
-      }
-      await ops.saveNote(rel, emptyWhiteboardText, editSession: 0);
-      _made((path: rel, isDir: false, hasKind: false));
+      final row = await controller.ops!.createNote(
+        parentPath: folder,
+        name: base.trim().isEmpty ? AppStrings.newWhiteboardDefault : base,
+        content: emptyWhiteboardText,
+        extension: '.canvas',
+      );
+      _made((path: row.path, isDir: false, hasKind: false));
     });
   }
 

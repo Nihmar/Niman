@@ -6381,6 +6381,36 @@ final class ItalianStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'La mia lavagna';
   @override
+  String get whiteboardChangedSize => 'Ridimensionata';
+  @override
+  String get whiteboardChangedText => 'Testo cambiato';
+  @override
+  String get whiteboardChangedColor => 'Colore cambiato';
+  @override
+  String get whiteboardChangedName => 'Rinominata';
+  @override
+  String get whiteboardChangedFile => 'Un altro file';
+  @override
+  String get whiteboardChangedPart => 'Un’altra parte del file';
+  @override
+  String get whiteboardChangedAddress => 'Un altro indirizzo';
+  @override
+  String get whiteboardChangedBackground => 'Sfondo cambiato';
+  @override
+  String get whiteboardChangedKind => 'Un altro tipo di scheda';
+  @override
+  String get whiteboardChangedOther => 'Altri dettagli cambiati';
+  @override
+  String get whiteboardChangedLabel => 'Etichetta cambiata';
+  @override
+  String get whiteboardChangedCards => 'Tra altre schede';
+  @override
+  String get whiteboardChangedEnds => 'Lati o estremità cambiati';
+  @override
+  String get whiteboardEmptyCard => 'Scheda vuota';
+  @override
+  String get whiteboardUnnamedGroup => 'Gruppo senza nome';
+  @override
   String get whiteboardEmpty => 'Questa lavagna è vuota.';
   @override
   String get whiteboardUnreadable =>

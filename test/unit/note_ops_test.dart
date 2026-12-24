@@ -76,6 +76,22 @@ void main() {
       expect(b.path, 'Same_1.md');
     });
 
+    test('a whiteboard is made by the rules of a note, over no file the '
+        'index has not seen', () async {
+      File(p.join(root.path, 'Plan.canvas')).writeAsStringSync('kept');
+      final row = await ops.createNote(
+        parentPath: '',
+        name: 'Pl?an',
+        content: '{}',
+        extension: '.canvas',
+      );
+      expect(row.path, 'Plan_1.canvas');
+      expect(File(p.join(root.path, 'Plan.canvas')).readAsStringSync(), 'kept');
+      expect(File(p.join(root.path, row.path)).readAsStringSync(), '{}');
+      // Nothing was replaced: no version is kept.
+      expect((await ops.noteHistory(row.path)).versions, isEmpty);
+    });
+
     test('sanitizes illegal characters in names', () async {
       final row = await ops.createNote(parentPath: '', name: 'a/b?c');
       expect(row.path, 'abc.md');

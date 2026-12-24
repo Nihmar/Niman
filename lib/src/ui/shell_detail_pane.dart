@@ -49,6 +49,7 @@ final class ShellDetailPane extends StatelessWidget {
     this.onInsertTemplate,
     this.reloadToken = 0,
     this.linksFollowed = 0,
+    this.onOpenHistory,
     this.onAnnotate,
     this.onConvertBook,
     this.onRewriteBook,
@@ -201,6 +202,10 @@ final class ShellDetailPane extends StatelessWidget {
   /// place when the same link is followed again (#282).
   final int linksFollowed;
 
+  /// Opens the history of the file at a library-relative path, for a
+  /// whiteboard that cannot be read (#1608).
+  final void Function(String path)? onOpenHistory;
+
   /// Annotates a place of a book or a PDF in its companion note (#284).
   final void Function(Annotation annotation)? onAnnotate;
 
@@ -285,6 +290,11 @@ final class ShellDetailPane extends StatelessWidget {
         active: tab.active,
         initialMemento: tab.memento,
         initialAnchor: tab.anchor,
+        anchorRequests: linksFollowed,
+        reloadToken: reloadToken,
+        onHistory: onOpenHistory == null
+            ? null
+            : () => onOpenHistory!(tab.path),
         onMemento: onMemento == null
             ? null
             : (memento) => onMemento!(tab.path, memento),

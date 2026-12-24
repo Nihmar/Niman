@@ -24,6 +24,7 @@ import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
 /// Carries out a run's conflict decisions: a path both sides changed is
@@ -329,7 +330,8 @@ final class SyncConflictMerger {
     } else if (records) {
       text = await _mergeRecordTexts(baseText, localText, remoteText);
       how = 'task lines, ${base == null ? 'no base: union' : 'base v$base'}';
-    } else if (_isWhiteboard(d.path)) {
+    } else if (isWhiteboardPath(d.path)) {
+      // Card by card (#1613).
       final merge = mergeWhiteboards(
         base: base == null ? null : baseText,
         local: localText,
@@ -448,9 +450,6 @@ final class SyncConflictMerger {
   /// Whether [path] is the calendar file, whose lines merge
   /// calendar-aware ([mergeCalendar], #730).
   static bool _isCalendarFile(String path) => path == calendarFileName;
-
-  /// Whether [path] is a whiteboard, merged card by card (#1613).
-  static bool _isWhiteboard(String path) => NoteOps.isWhiteboard(path);
 
   /// Texts up to this many characters (all three together) are merged on
   /// the calling isolate; an isolate costs more than the merge itself.

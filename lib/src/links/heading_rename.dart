@@ -150,6 +150,18 @@ String? rewriteHeadingLinks(
   return buffer.toString();
 }
 
+/// The [fragment] of a link written as plain text — the `subpath` of a
+/// whiteboard's card without its `#` (#1612) — written anew when it named a
+/// renamed heading; null when it did not. [outline] and [renames] are as for
+/// [rewriteHeadingLinks], and the fragment is read as a link's is.
+String? renamedHeadingFragment(
+  String fragment, {
+  required List<OutlineEntry> outline,
+  required List<HeadingRename> renames,
+}) => _renamedFragment(fragment, outline, {
+  for (final r in renames) r.index: r.to,
+}, plain: true);
+
 /// The Markdown [href] written to follow a renamed heading, or null when it
 /// names none.
 String? _hrefFollowing(
@@ -182,12 +194,13 @@ String? _hrefFollowing(
 ///
 /// [markdown] is the fragment as a Markdown href wrote it, to write the new
 /// text in the same form: the slug of it when that is what was written,
-/// percent-encoded otherwise.
+/// percent-encoded otherwise. [plain] says no link's brackets are around it.
 String? _renamedFragment(
   String heading,
   List<OutlineEntry> outline,
   Map<int, String> renamed, {
   String? markdown,
+  bool plain = false,
 }) {
   final anchor = parseAnchor(heading);
   if (anchor is! HeadingAnchor) return null;
@@ -211,9 +224,10 @@ String? _renamedFragment(
     return null;
   }
   // A level that would read as two, or end the link, is not written.
-  if (levels.any(
-    (l) => l.contains('|') || l.contains('[') || l.contains(']'),
-  )) {
+  if (!plain &&
+      levels.any(
+        (l) => l.contains('|') || l.contains('[') || l.contains(']'),
+      )) {
     return null;
   }
   if (markdown == null) {

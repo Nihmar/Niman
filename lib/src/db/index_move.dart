@@ -93,6 +93,9 @@ final class IndexMove {
       );
     });
     _log.debug('moveFolder: "$fromRel" -> "$toRel" (rows rewritten in place)');
+    // The stems are the ones they were: nothing else says that the paths of
+    // a whiteboard may name a file here now (#1612).
+    await _store.dangling.whiteboards.cameWith(toRel);
 
     final relink = await _notesToRelink(to);
     if (relink.isNotEmpty) {
@@ -119,7 +122,8 @@ final class IndexMove {
   /// The moved notes (by their new path, under [range]) whose links may read
   /// differently from where they are now: those with an edge to a note
   /// outside the moved folder, and those with a dead link that reads from
-  /// the note's own folder.
+  /// the note's own folder. Notes only: a whiteboard, whose row changed, is
+  /// queued to be read by its own reader (#1612).
   Future<List<String>> _notesToRelink(({String from, String to}) range) async {
     final args = [
       Variable<String>(range.from),
@@ -149,12 +153,14 @@ final class IndexMove {
         )
         .get();
     return {
-      for (final row in edges) row.read<String>('path'),
+      for (final row in edges)
+        if (isMarkdownNote(row.read<String>('path'))) row.read<String>('path'),
       for (final row in dead)
-        if (LinkPaths.dependsOnLocation(
-          row.read<String>('target'),
-          markdown: LinkKind.stored(row.read<String>('kind')).markdown,
-        ))
+        if (isMarkdownNote(row.read<String>('path')) &&
+            LinkPaths.dependsOnLocation(
+              row.read<String>('target'),
+              markdown: LinkKind.stored(row.read<String>('kind')).markdown,
+            ))
           row.read<String>('path'),
     }.toList();
   }

@@ -8,6 +8,7 @@ import 'package:niman/src/links/block_anchors.dart';
 import 'package:niman/src/links/link_preview.dart';
 import 'package:niman/src/links/link_spot_slices.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
+import 'package:niman/src/whiteboard/whiteboard_mentions.dart';
 import 'package:path/path.dart' as p;
 
 /// Reads the notes of the library: the text and the bytes whole, and the
@@ -123,5 +124,12 @@ final class NoteReads {
       () => linkSpotSliceOfFile(abs, from),
       'link spots "$path"',
     );
+  }
+
+  /// What the whiteboard at [path] names, card by card, for the same list
+  /// (#1612), read off the UI isolate.
+  Future<List<WhiteboardSpot>> whiteboardSpots(String path) async {
+    await find(path);
+    return await readWhiteboardSpots(_abs(path));
   }
 }

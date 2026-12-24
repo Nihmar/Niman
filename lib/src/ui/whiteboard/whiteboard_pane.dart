@@ -18,6 +18,7 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_chrome.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_fit.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_list_view.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_note_picker.dart';
@@ -48,6 +49,9 @@ final class WhiteboardPane extends StatefulWidget {
     this.active = true,
     this.initialMemento,
     this.initialAnchor,
+    this.anchorRequests = 0,
+    this.reloadToken = 0,
+    this.onHistory,
     this.onMemento,
     this.load,
     super.key,
@@ -73,6 +77,17 @@ final class WhiteboardPane extends StatefulWidget {
 
   /// The card to select and centre when opened from a link (#1612).
   final String? initialAnchor;
+
+  /// Counts the links followed: a change puts a whiteboard already open back
+  /// on [initialAnchor], as a note goes back to its heading.
+  final int anchorRequests;
+
+  /// A change reads the file again: a version of it was restored.
+  final int reloadToken;
+
+  /// Opens the file's history, the way out of one that cannot be read
+  /// (#1608); null offers none.
+  final VoidCallback? onHistory;
 
   /// Receives the tab's place and zoom as they change.
   final void Function(NoteMemento memento)? onMemento;
@@ -169,8 +184,12 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   void didUpdateWidget(WhiteboardPane oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.initialAnchor != null &&
-        widget.initialAnchor != oldWidget.initialAnchor) {
+        (widget.initialAnchor != oldWidget.initialAnchor ||
+            widget.anchorRequests != oldWidget.anchorRequests)) {
       _pendingFocus = widget.initialAnchor;
+    }
+    if (widget.reloadToken != oldWidget.reloadToken && !_session.dirty) {
+      unawaited(_session.load(widget.load));
     }
   }
 
@@ -203,29 +222,9 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   void _fit(Size viewport) {
     final doc = _session.document;
     if (doc == null) return;
-    final nodes = doc.nodes.where((node) => !node.isGroup).toList();
-    if (nodes.isEmpty) {
-      _view = Offset.zero;
-      _zoom = 1;
-      return;
-    }
-    var left = double.infinity;
-    var top = double.infinity;
-    var right = -double.infinity;
-    var bottom = -double.infinity;
-    for (final node in nodes) {
-      left = math.min(left, node.x);
-      top = math.min(top, node.y);
-      right = math.max(right, node.x + node.width);
-      bottom = math.max(bottom, node.y + node.height);
-    }
-    const padding = 48.0;
-    final width = math.max(1, right - left + padding * 2);
-    final height = math.max(1, bottom - top + padding * 2);
-    _zoom = math
-        .min(viewport.width / width, viewport.height / height)
-        .clamp(_minZoom, 1.0);
-    _view = Offset(left - padding, top - padding);
+    final fit = whiteboardFit(doc.nodes, viewport, least: _minZoom);
+    _view = fit.view;
+    _zoom = fit.zoom;
   }
 
   void _onScaleStart(ScaleStartDetails details) {
@@ -336,7 +335,10 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
       return const SizedBox.shrink();
     }
     if (_session.unread case final unread?) {
-      return WhiteboardUnreadableView(unread: unread);
+      return WhiteboardUnreadableView(
+        unread: unread,
+        onHistory: widget.onHistory,
+      );
     }
     final doc = _session.document;
     if (doc == null) {
