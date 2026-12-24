@@ -1,8 +1,8 @@
 // What a whiteboard of 1,000 cards and 500 arrows costs (#1609): reading it,
 // moving one card, finding what a viewport shows, and the frames of a pan at
-// each of the distances it is drawn for. The target is 60 frames a second, 16 ms a frame; as every
-// benchmark (AGENTS.md) the numbers are printed, the backstop gates on any
-// host and the ceiling only under NIMAN_PERF=1.
+// each of the distances it is drawn for. The target is 60 frames a second,
+// 16 ms a frame; as every benchmark (AGENTS.md) the numbers are printed, the
+// backstop gates on any host and the ceiling only under NIMAN_PERF=1.
 // ignore_for_file: avoid_print
 import 'dart:convert';
 import 'dart:io';
