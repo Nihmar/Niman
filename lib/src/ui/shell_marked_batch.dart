@@ -62,21 +62,28 @@ final class ShellMarkedBatch {
 
   /// What [paths] are, as the menu offers by it.
   Future<MarkedFacts> facts(List<String> paths) async {
-    final ops = rows.controller.ops;
-    if (ops == null) return const MarkedFacts([]);
-    return MarkedFacts([for (final path in paths) ?await ops.find(path)]);
+    if (rows.controller.ops == null) return const MarkedFacts([]);
+    final found = await rows.controller.tree.byPaths(paths);
+    return MarkedFacts([for (final path in paths) ?found[path]]);
   }
 
-  /// Converts [paths], whatever they are — notes, folders, books, pages — as
+  /// Converts the outermost of [facts] — notes, folders, books, pages — as
   /// one conversion. True once it started, false when the user turned back
   /// from the dialog or a question: the selection (#1549) ends with the one
   /// and stays through the other.
-  Future<bool> convert(BuildContext context, List<String> paths) async {
-    final found = await facts(treeOutermost(paths));
-    if (found.notes.isEmpty || !context.mounted) return false;
+  Future<bool> convert(BuildContext context, MarkedFacts facts) async {
+    final outermost = treeOutermost([
+      for (final note in facts.notes) note.path,
+    ]);
+    final kept = outermost.toSet();
+    final found = [
+      for (final note in facts.notes)
+        if (kept.contains(note.path)) note,
+    ];
+    if (found.isEmpty || !context.mounted) return false;
     return await startedOrEnded(
       (onStarted) => convertSelection(context, [
-        for (final note in found.notes) (path: note.path, isDir: note.isDir),
+        for (final note in found) (path: note.path, isDir: note.isDir),
       ], onStarted),
     );
   }

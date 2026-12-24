@@ -14,6 +14,7 @@ import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/shelf/shelf_book_order.dart';
 import 'package:niman/src/shelf/shelf_book_page.dart';
+import 'package:niman/src/shelf/shelf_book_page_query.dart';
 import 'package:niman/src/shelf/shelf_book_queries.dart';
 import 'package:niman/src/shelf/shelf_book_store.dart';
 import 'package:niman/src/shelf/shelf_book_where.dart';
@@ -70,6 +71,19 @@ void main() {
     ShelfBookOrder order = ShelfBookOrder.title,
     BookKind? kind,
   ]) async => [for (final book in await all(order, kind)) book.name];
+
+  /// [names] with the order's own direction turned over.
+  Future<List<String>> namesOver([
+    ShelfBookOrder order = ShelfBookOrder.title,
+    BookKind? kind,
+  ]) async => [
+    for (final book in (await queries.page(
+      order: order,
+      descending: !order.descending,
+      where: ShelfBookWhere(kind: kind),
+    )).books)
+      book.name,
+  ];
 
   Future<int> authorRows() async =>
       (await db
@@ -272,6 +286,39 @@ void main() {
     expect((await queries.byPaths(['a.epub']))['a.epub']!.chapters, 23);
   });
 
+  test(
+    'a table from before the chapter key gets it backfilled and indexed',
+    () async {
+      await addFile('a.epub');
+      await addFile('b.epub');
+      await addFile('c.pdf');
+      await readAll({
+        'a.epub': const BookDetails(title: 'A', chapters: 4),
+        'b.epub': const BookDetails(title: 'B', chapters: 9),
+      });
+      for (final statement in [
+        'DROP INDEX shelf_books_chapters',
+        'DROP INDEX shelf_books_kind_chapters',
+        'ALTER TABLE $shelfBooksTable DROP COLUMN chapters_key',
+      ]) {
+        await db.customStatement(statement);
+      }
+      await db.ensureShelfBooks();
+      expect(await store.waiting(), 0, reason: 'no book had to be read again');
+      expect(await names(ShelfBookOrder.chapters), ['B', 'A', 'c']);
+      final plan = await db
+          .customSelect(
+            'EXPLAIN QUERY PLAN SELECT * FROM $shelfBooksTable '
+            'ORDER BY chapters_key, title_key, id LIMIT 10',
+          )
+          .get();
+      expect(
+        plan.map((row) => row.read<String>('detail')).join('; '),
+        contains('shelf_books_chapters'),
+      );
+    },
+  );
+
   group('what was read', () {
     test('is kept whole', () async {
       await addFile('a.epub');
@@ -363,6 +410,7 @@ void main() {
         '1.epub': const BookDetails(
           title: 'Zeno',
           authors: [BookAuthor('Italo Svevo')],
+          chapters: 10,
         ),
         '2.cbz': const BookDetails(
           title: 'Issue B',
@@ -405,6 +453,32 @@ void main() {
       ]);
     });
 
+    test(
+      'by chapters, the most first, and the books without a count last',
+      () async {
+        await addFile('4.epub', created: 5);
+        await addFile('5.epub', created: 6);
+        await readAll({
+          '1.epub': const BookDetails(title: 'Zeno', chapters: 10),
+          '4.epub': const BookDetails(title: 'Long', chapters: 30),
+          '5.epub': const BookDetails(title: 'Short', chapters: 10),
+        });
+        expect(await names(ShelfBookOrder.chapters), [
+          'Long',
+          'Short',
+          'Zeno',
+          'anon',
+          'Issue A',
+          'Issue B',
+        ]);
+        expect(await namesOver(ShelfBookOrder.chapters, BookKind.epub), [
+          'Zeno',
+          'Short',
+          'Long',
+        ]);
+      },
+    );
+
     test('page by page are the same, each read from its index', () async {
       for (final order in ShelfBookOrder.values) {
         for (final kind in [null, BookKind.comic]) {
@@ -422,6 +496,30 @@ void main() {
           } while (after != null);
           expect(paged, await names(order, kind), reason: '$order $kind');
         }
+      }
+    });
+
+    test('turned over, the books without what it goes by stay last', () async {
+      expect(await namesOver(ShelfBookOrder.chapters), [
+        'Zeno',
+        ...(await names()).where((name) => name != 'Zeno'),
+      ]);
+      for (final order in ShelfBookOrder.values) {
+        final whole = await namesOver(order);
+        expect(whole.toSet(), (await names(order)).toSet(), reason: '$order');
+        final paged = <String>[];
+        ShelfBookCursor? after;
+        do {
+          final page = await queries.page(
+            order: order,
+            descending: !order.descending,
+            after: after,
+            limit: 1,
+          );
+          paged.addAll(page.books.map((book) => book.name));
+          after = page.next;
+        } while (after != null);
+        expect(paged, whole, reason: '$order');
       }
     });
   });
@@ -454,6 +552,36 @@ void main() {
         final text = plan.map((row) => row.read<String>('detail')).join('; ');
         expect(text, contains('SEARCH'), reason: '$order $kind: $text');
         expect(text, isNot(contains('TEMP B-TREE')), reason: '$order: $text');
+      }
+    }
+  });
+
+  test('nor does a page of an order turned over', () async {
+    for (final order in ShelfBookOrder.values) {
+      for (final kind in [null, BookKind.comic]) {
+        final query = ShelfBookPageQuery(
+          order: order,
+          descending: !order.descending,
+          where: ShelfBookWhere(kind: kind),
+        );
+        final after = ShelfBookCursor([for (final _ in order.columns) '']);
+        for (final stretch in query.stretches(null)) {
+          final (statement, variables) = query.read(
+            stretch,
+            after: after,
+            limit: 10,
+          );
+          final plan = await db
+              .customSelect(
+                'EXPLAIN QUERY PLAN $statement',
+                variables: variables,
+              )
+              .get();
+          final text = plan.map((row) => row.read<String>('detail')).join('; ');
+          final reason = '$order $kind $stretch: $text';
+          expect(text, isNot(contains('SCAN')), reason: reason);
+          expect(text, isNot(contains('TEMP B-TREE')), reason: reason);
+        }
       }
     }
   });

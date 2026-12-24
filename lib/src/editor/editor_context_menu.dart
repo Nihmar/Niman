@@ -163,6 +163,7 @@ final class EditorContextMenu extends StatelessWidget {
       icon: action.icon,
       label: action.label,
       active: action.active,
+      destructive: action.destructive,
       tooltip: action.hint,
       shortcut: action.shortcut,
       onPressed: pressed == null ? null : () => _run(pressed),
@@ -323,7 +324,13 @@ final class EditorContextMenu extends StatelessWidget {
     ContextMenuItem item,
   ) => switch (item) {
     ContextMenuAction(:final onPressed?) => (
-      Text(item.label, key: Key(item.id)),
+      Text(
+        item.label,
+        key: Key(item.id),
+        style: item.destructive
+            ? TextStyle(color: Theme.of(context).colorScheme.error)
+            : null,
+      ),
       () => _run(onPressed),
     ),
     // An action that cannot run but says why keeps its place, dimmed, and

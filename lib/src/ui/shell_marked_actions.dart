@@ -49,21 +49,25 @@ final class ShellMarkedActions {
       context,
       anchor: anchor,
       title: AppStrings.treeMarkedCount(paths.length),
-      items: (context) => [
-        for (final entry in markedEntries(facts))
-          if (entry.enabled)
-            ListTile(
-              key: Key('marked-menu-${entry.action.name}'),
-              leading: Icon(
-                entry.icon,
-                color: entry.destructive
-                    ? Theme.of(context).colorScheme.error
-                    : null,
+      items: (context) {
+        final error = Theme.of(context).colorScheme.error;
+        return [
+          for (final entry in markedEntries(facts))
+            if (entry.enabled)
+              ListTile(
+                key: Key('marked-menu-${entry.action.name}'),
+                leading: Icon(
+                  entry.icon,
+                  color: entry.destructive ? error : null,
+                ),
+                title: Text(
+                  entry.label,
+                  style: entry.destructive ? TextStyle(color: error) : null,
+                ),
+                onTap: () => Navigator.pop(context, entry.action),
               ),
-              title: Text(entry.label),
-              onTap: () => Navigator.pop(context, entry.action),
-            ),
-      ],
+        ];
+      },
     );
     if (action == null || !context.mounted) return;
     await run(context, action, paths, facts, anchor);
@@ -85,7 +89,7 @@ final class ShellMarkedActions {
       case MarkedAction.pin:
         done = await batch.pin(facts, unpin: facts.unpins);
       case MarkedAction.convert:
-        done = await batch.convert(context, paths);
+        done = await batch.convert(context, facts);
       case MarkedAction.duplicate:
         done = await batch.duplicate(context, facts);
       case MarkedAction.move:
@@ -105,8 +109,9 @@ final class ShellMarkedActions {
     if (ops == null) return false;
     final folders = await rows.controller.tree.folders();
     if (!context.mounted) return false;
+    final marked = paths.toSet();
     bool moving(String folder) =>
-        paths.any((path) => folder == path || isUnder(path, folder));
+        marked.contains(folder) || isUnderAny(marked, folder);
     final target = await showFolderPicker(
       context,
       title: AppStrings.moveTitle(AppStrings.treeMarkedCount(paths.length)),

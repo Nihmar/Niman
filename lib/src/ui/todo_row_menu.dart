@@ -43,14 +43,25 @@ enum TodoMenuPick {
 }
 
 /// The menu's rows.
-List<Widget> todoRowMenuItems({required ValueChanged<TodoMenuPick> onPick}) {
-  Widget item(TodoMenuPick pick, String label, {IconData? icon}) =>
-      MenuItemButton(
-        key: Key('todo-menu-${pick.name}'),
-        leadingIcon: icon == null ? null : Icon(icon),
-        onPressed: () => onPick(pick),
-        child: Text(label),
-      );
+List<Widget> todoRowMenuItems(
+  BuildContext context, {
+  required ValueChanged<TodoMenuPick> onPick,
+}) {
+  Widget item(
+    TodoMenuPick pick,
+    String label, {
+    IconData? icon,
+    bool destructive = false,
+  }) {
+    final color = destructive ? Theme.of(context).colorScheme.error : null;
+    return MenuItemButton(
+      key: Key('todo-menu-${pick.name}'),
+      leadingIcon: icon == null ? null : Icon(icon, color: color),
+      onPressed: () => onPick(pick),
+      child: Text(label, style: color == null ? null : TextStyle(color: color)),
+    );
+  }
+
   final due = [
     item(TodoMenuPick.dueToday, AppStrings.todoDueToday),
     item(TodoMenuPick.dueTomorrow, AppStrings.todoDueTomorrow),
@@ -86,6 +97,7 @@ List<Widget> todoRowMenuItems({required ValueChanged<TodoMenuPick> onPick}) {
       TodoMenuPick.delete,
       AppStrings.todoDeleteAction,
       icon: Icons.delete_outline,
+      destructive: true,
     ),
   ];
 }

@@ -3589,6 +3589,8 @@ final class DutchStrings extends Strings {
   @override
   String get selectRowAction => 'Selecteren';
   @override
+  String get selectAllInFolderAction => 'Alle bestanden in de map selecteren';
+  @override
   String get selectionCloseTooltip => 'Selectie sluiten';
   @override
   String get deletedMessage => 'Verwijderd';
@@ -7586,6 +7588,8 @@ final class DutchStrings extends Strings {
   String get shelfSortTitle => 'Titel';
   @override
   String get shelfSortAdded => 'Datum toegevoegd';
+  @override
+  String get shelfSortChapters => 'Hoofdstukken';
   @override
   String get shelfFilters => 'Filters';
   @override

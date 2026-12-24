@@ -279,6 +279,14 @@ final class ShellPhoneChrome {
     backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
     leading: TreeSelectionClose(marks: selecting.marks),
     title: TreeSelectionCount(marks: selecting.marks),
+    actions: [
+      IconButton(
+        key: const Key('selection-select-all'),
+        tooltip: AppStrings.selectAllInFolderAction,
+        icon: const Icon(Icons.select_all),
+        onPressed: () => unawaited(selecting.selectAllInFolder()),
+      ),
+    ],
   );
 
   /// The app bar's title on each tab: the tab's own name, matching the

@@ -59,6 +59,7 @@ abstract final class ShelfLabels {
     ShelfSort.rating => AppStrings.shelfRating,
     ShelfSort.added => AppStrings.shelfSortAdded,
     ShelfSort.year => AppStrings.epubDetailsYear,
+    ShelfSort.chapters => AppStrings.shelfSortChapters,
   };
 
   /// An origin: the catalog's name, which a catalog taken off since leaves

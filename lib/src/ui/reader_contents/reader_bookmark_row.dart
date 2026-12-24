@@ -94,12 +94,17 @@ final class ReaderBookmarkRow extends StatelessWidget {
     ReaderBookmarkAct act,
     IconData icon,
     String label,
-  ) => ListTile(
-    key: Key('reader-bookmark-${act.name}'),
-    leading: Icon(icon),
-    title: Text(label),
-    onTap: () => Navigator.pop(context, act),
-  );
+  ) {
+    final color = act == ReaderBookmarkAct.remove
+        ? Theme.of(context).colorScheme.error
+        : null;
+    return ListTile(
+      key: Key('reader-bookmark-${act.name}'),
+      leading: Icon(icon, color: color),
+      title: Text(label, style: color == null ? null : TextStyle(color: color)),
+      onTap: () => Navigator.pop(context, act),
+    );
+  }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(

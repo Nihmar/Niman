@@ -77,6 +77,7 @@ final class RowMenu extends StatelessWidget {
           RowAction.delete,
           Icon(_icon(RowAction.delete), size: 20),
           _label(RowAction.delete),
+          destructive: true,
         ),
     ],
   );
@@ -100,16 +101,31 @@ final class RowMenu extends StatelessWidget {
     Widget icon,
     String label, {
     bool isOn = true,
-  }) => menuItem<Object>(
-    context,
-    value: value,
-    enabled: isOn,
-    child: Row(
-      children: [
-        icon,
-        const SizedBox(width: 12),
-        Flexible(child: Text(label)),
-      ],
-    ),
-  );
+    bool destructive = false,
+  }) {
+    final color = destructive ? Theme.of(context).colorScheme.error : null;
+    return menuItem<Object>(
+      context,
+      value: value,
+      enabled: isOn,
+      child: Row(
+        children: [
+          if (color == null)
+            icon
+          else
+            IconTheme.merge(
+              data: IconThemeData(color: color),
+              child: icon,
+            ),
+          const SizedBox(width: 12),
+          Flexible(
+            child: Text(
+              label,
+              style: color == null ? null : TextStyle(color: color),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

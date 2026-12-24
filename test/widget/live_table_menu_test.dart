@@ -8,6 +8,7 @@ import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface.dart';
+import 'package:niman/src/ui/strings.dart';
 
 const String _note =
     'caret\n\n| a | b |\n| --- | --- |\n| uno | 2 |\n| due | 1 |\n\nafter';
@@ -163,7 +164,32 @@ void main() {
     await _menuOn(tester, 'uno');
     await tester.tap(find.byKey(const Key('table-column')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('table-column-delete')));
+    final delete = find.byKey(const Key('table-column-delete'));
+    final scheme = Theme.of(tester.element(delete)).colorScheme;
+    expect(
+      tester
+          .widget<Text>(
+            find.descendant(
+              of: delete,
+              matching: find.text(AppStrings.tableDeleteColumn),
+            ),
+          )
+          .style
+          ?.color,
+      scheme.error,
+    );
+    expect(
+      tester
+          .widget<Icon>(
+            find.descendant(
+              of: delete,
+              matching: find.byIcon(Icons.delete_outline),
+            ),
+          )
+          .color,
+      scheme.error,
+    );
+    await tester.tap(delete);
     await tester.pumpAndSettle();
     expect(
       view.widget.buffer.text,
@@ -192,7 +218,32 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('table-row')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('table-row-delete')));
+    final delete = find.byKey(const Key('table-row-delete'));
+    final scheme = Theme.of(tester.element(delete)).colorScheme;
+    expect(
+      tester
+          .widget<Text>(
+            find.descendant(
+              of: delete,
+              matching: find.text(AppStrings.tableDeleteRow),
+            ),
+          )
+          .style
+          ?.color,
+      scheme.error,
+    );
+    expect(
+      tester
+          .widget<Icon>(
+            find.descendant(
+              of: delete,
+              matching: find.byIcon(Icons.delete_outline),
+            ),
+          )
+          .color,
+      scheme.error,
+    );
+    await tester.tap(delete);
     await tester.pumpAndSettle();
     expect(
       view.widget.buffer.text,

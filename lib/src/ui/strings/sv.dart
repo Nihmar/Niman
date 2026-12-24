@@ -3547,6 +3547,8 @@ final class SwedishStrings extends Strings {
   @override
   String get selectRowAction => 'Markera';
   @override
+  String get selectAllInFolderAction => 'Markera alla filer i mappen';
+  @override
   String get selectionCloseTooltip => 'Stäng markeringen';
   @override
   String get deletedMessage => 'Togs bort';
@@ -7520,6 +7522,8 @@ final class SwedishStrings extends Strings {
   String get shelfSortTitle => 'Titel';
   @override
   String get shelfSortAdded => 'Datum tillagd';
+  @override
+  String get shelfSortChapters => 'Kapitel';
   @override
   String get shelfFilters => 'Filter';
   @override

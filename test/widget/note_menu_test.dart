@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/note_menu.dart';
+import 'package:niman/src/ui/strings.dart';
 
 /// Opens [menu] and gives its entries' names, a list for each group.
 Future<List<List<String>>> _groups(
@@ -90,5 +91,38 @@ void main() {
         ['delete'],
       ],
     );
+  });
+
+  testWidgets('Delete is the error colour in the note menu and a deck’s', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(800, 1600)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final deck in [false, true]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Align(
+            alignment: Alignment.topRight,
+            child: NoteMenuButton(deck: deck, onSelected: (_) {}),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const Key('note-menu')));
+      await tester.pumpAndSettle();
+      final item = find.byKey(const Key('note-menu-delete'));
+      final scheme = Theme.of(tester.element(item)).colorScheme;
+      final label = tester.widget<Text>(
+        find.descendant(of: item, matching: find.text(AppStrings.actionDelete)),
+      );
+      final icon = tester.widget<Icon>(
+        find.descendant(of: item, matching: find.byIcon(Icons.delete_outline)),
+      );
+      expect(label.style?.color, scheme.error, reason: 'deck: $deck');
+      expect(icon.color, scheme.error, reason: 'deck: $deck');
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    }
   });
 }

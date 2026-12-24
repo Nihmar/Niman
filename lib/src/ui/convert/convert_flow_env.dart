@@ -5,6 +5,7 @@ library;
 
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/convert/convert_env.dart';
+import 'package:niman/src/convert/convert_todo_sources.dart';
 import 'package:niman/src/convert/note_file_builder.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/library_features.dart';
@@ -51,6 +52,7 @@ Future<ConvertEnv> convertEnvOf(
       kanban: settings.features.value.isOn(LibraryFeature.kindKanban),
       linkSource: linkSource,
       todoBlocks: todoBlocks,
+      pageEpub: seams.pageEpub,
     ),
     engine: engine,
     attachments: await ops.attachmentsFolder,

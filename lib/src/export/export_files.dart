@@ -6,6 +6,8 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:niman/src/convert/page_epub_export.dart';
+import 'package:niman/src/convert/page_epub_job.dart';
 import 'package:niman/src/core/saved_file.dart';
 import 'package:niman/src/export/epub_note.dart';
 import 'package:niman/src/export/export_note.dart';
@@ -95,6 +97,11 @@ final epubMetadataProblemProvider = Provider<EpubMetadataLookup>(
 /// One note as an EPUB book (#303).
 final epubNoteExportProvider = Provider<EpubNoteExport>(
   (ref) => exportNoteEpub,
+);
+
+/// Builds a web page directly into its EPUB in one worker.
+final pageEpubExportProvider = Provider<PageEpubExport?>(
+  (ref) => exportPageEpub,
 );
 
 /// Builds one note's EPUB book (#303): the seam the shell exporting a note

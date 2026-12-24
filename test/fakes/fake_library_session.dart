@@ -1139,6 +1139,23 @@ final class FakeLibrarySession
     };
   }
 
+  /// The paths [byPaths] was asked of, one list per call.
+  final List<List<String>> byPathsAsked = [];
+
+  /// How many times [find] was asked for one path.
+  int findCalls = 0;
+
+  @override
+  Future<Map<String, Note>> byPaths(Iterable<String> paths) async {
+    final asked = paths.toList();
+    byPathsAsked.add(asked);
+    final wanted = asked.toSet();
+    return <String, Note>{
+      for (final row in _rows)
+        if (!row.trashed && wanted.contains(row.path)) row.path: _toNote(row),
+    };
+  }
+
   /// The tree's order over two rows, as the DAO reads it (#726): folders
   /// first, then the field in its direction, the name breaking ties.
   static int _byTreeSort(_Row a, _Row b, TreeSort sort) {
@@ -1353,6 +1370,7 @@ final class FakeLibrarySession
 
   @override
   Future<Note?> find(String path) {
+    findCalls++;
     final row = _findRow(path);
     return Future<Note?>.value(row == null ? null : _toNote(row));
   }
@@ -1632,14 +1650,20 @@ final class FakeLibrarySession
   @override
   Future<void> clearDeviceHome() async => deviceHome = null;
 
+  /// What [notePathsUnder] waits for before it answers, to hold a read.
+  Future<void>? pathsHeld;
+
   @override
-  Future<List<String>> notePathsUnder(String folder) async => [
-    for (final row in _rows)
-      if (!row.isDir &&
-          !row.trashed &&
-          (folder.isEmpty || row.path.startsWith('$folder/')))
-        row.path,
-  ];
+  Future<List<String>> notePathsUnder(String folder) async {
+    await pathsHeld;
+    return [
+      for (final row in _rows)
+        if (!row.isDir &&
+            !row.trashed &&
+            (folder.isEmpty || row.path.startsWith('$folder/')))
+          row.path,
+    ];
+  }
 
   /// The stored content of the note at [path], or null (test aid).
   String? contentOf(String path) => _findRow(path)?.content;

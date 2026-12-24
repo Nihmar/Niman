@@ -6,6 +6,8 @@ library;
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:niman/src/convert/convert_todo_sources.dart';
+import 'package:niman/src/convert/page_epub_export.dart';
 import 'package:niman/src/export/epub_note.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/export_note.dart';
@@ -29,12 +31,6 @@ typedef ConvertBuilt = ({
   String? engineFailure,
 });
 
-/// The lists a note's `todo` fences are, for their sources.
-typedef ConvertTodoSources = Future<PrintedTodoBlocks> Function(
-  List<String> sources,
-  String note,
-);
-
 /// Builds notes into files.
 final class NoteFileBuilder {
   /// Builds with [pdfPrinter] and [epubExport]; [theme] draws the PDF a
@@ -48,6 +44,7 @@ final class NoteFileBuilder {
     this.theme,
     this.linkSource,
     this.todoBlocks,
+    this.pageEpub,
   });
 
   /// Prints a page to PDF with an engine, when there is one.
@@ -73,6 +70,10 @@ final class NoteFileBuilder {
 
   /// What the tasks say a `todo` fence is.
   final ConvertTodoSources? todoBlocks;
+
+  /// Builds a web page directly into an EPUB in one worker; null keeps the
+  /// generic note-then-EPUB path.
+  final PageEpubExport? pageEpub;
 
   /// Builds the note at [path] — library-relative, or relative to [root] — as
   /// [format]. [readText] and [readBytes] read it as it stands.

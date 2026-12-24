@@ -3541,6 +3541,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get selectRowAction => 'Velja';
   @override
+  String get selectAllInFolderAction => 'Velja allar skrár í möppunni';
+  @override
   String get selectionCloseTooltip => 'Loka vali';
   @override
   String get deletedMessage => 'Eytt';
@@ -7484,6 +7486,8 @@ final class IcelandicStrings extends Strings {
   String get shelfSortTitle => 'Titill';
   @override
   String get shelfSortAdded => 'Dagsetning viðbótar';
+  @override
+  String get shelfSortChapters => 'Kaflar';
   @override
   String get shelfFilters => 'Síur';
   @override

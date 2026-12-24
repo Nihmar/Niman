@@ -169,6 +169,7 @@ final class TodoPhoneList extends StatelessWidget {
 
   /// Long-press bottom sheet (the app's menu pattern): edit or delete.
   Future<void> _showRowMenu(BuildContext context, TodoRowItem row) async {
+    final scheme = Theme.of(context).colorScheme;
     final action = await showModalBottomSheet<String>(
       context: context,
       builder: (context) => SafeArea(
@@ -182,8 +183,11 @@ final class TodoPhoneList extends StatelessWidget {
             ),
             ListTile(
               key: const Key('todo-menu-delete'),
-              leading: const Icon(Icons.delete_outline),
-              title: Text(AppStrings.todoDeleteAction),
+              leading: Icon(Icons.delete_outline, color: scheme.error),
+              title: Text(
+                AppStrings.todoDeleteAction,
+                style: TextStyle(color: scheme.error),
+              ),
               onTap: () => Navigator.pop(context, 'delete'),
             ),
           ],

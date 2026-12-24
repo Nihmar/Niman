@@ -3546,6 +3546,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get selectRowAction => 'Zgjidh';
   @override
+  String get selectAllInFolderAction => 'Zgjidh të gjitha skedarët në dosje';
+  @override
   String get selectionCloseTooltip => 'Mbyll përzgjedhjen';
   @override
   String get deletedMessage => 'U fshi';
@@ -7530,6 +7532,8 @@ final class AlbanianStrings extends Strings {
   String get shelfSortTitle => 'Titulli';
   @override
   String get shelfSortAdded => 'Data e shtimit';
+  @override
+  String get shelfSortChapters => 'Kapitujt';
   @override
   String get shelfFilters => 'Filtrat';
   @override

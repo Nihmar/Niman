@@ -373,7 +373,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// (issue #100 moved the how of them into [ShellSyncActions]).
   late final ShellSyncActions _syncActions = ShellSyncActions(
     unsaved: widget.unsavedTracker,
-    onShowTrash: _openTrash,
+    onShowTrash: (controller) => unawaited(openTrash(context, controller)),
   );
 
   /// What a way in from outside asks before it opens a screen: a shortcut,
@@ -566,6 +566,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     seams: ExportSeams(
       pdfPrinter: widget.pdfPrinter,
       epubExport: widget.epubExport,
+      pageEpub: ref.read(pageEpubExportProvider),
       saveExportFile: widget.saveExportFile,
       pickExportFolder: widget.pickExportFolder,
       wide: () => _wide,
@@ -620,6 +621,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     actions: _markedActions,
     nav: _nav,
     selection: _selection,
+    gridFolder: () => _files.gridOn ? _files.gridStart : null,
     context: () => context,
     mounted: () => mounted,
   );
@@ -635,6 +637,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     offersOcr: () => _ocr.offers,
     wide: () => _wide,
     startSelection: _selecting.start,
+    selectAllInFolder: (folder) => _selecting.selectAllInFolder(folder: folder),
   );
 
   late final ShellRowActions _rowActions = ShellRowActions(
@@ -1613,9 +1616,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     features: () => _features,
     ocrQueue: widget.ocrQueue,
   );
-
-  void _openTrash(LibrarySession controller) =>
-      unawaited(openTrash(context, controller));
 
   /// The title bar's text: the app, and the open note when there is one.
   String get _windowTitle {

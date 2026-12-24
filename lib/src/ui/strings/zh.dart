@@ -3160,6 +3160,8 @@ final class ChineseStrings extends Strings {
   @override
   String get selectRowAction => '选择';
   @override
+  String get selectAllInFolderAction => '选择文件夹中的所有文件';
+  @override
   String get selectionCloseTooltip => '关闭选择';
   @override
   String get deletedMessage => '已删除';
@@ -6702,6 +6704,8 @@ final class ChineseStrings extends Strings {
   String get shelfSortTitle => '书名';
   @override
   String get shelfSortAdded => '添加日期';
+  @override
+  String get shelfSortChapters => '章节';
   @override
   String get shelfFilters => '筛选';
   @override
