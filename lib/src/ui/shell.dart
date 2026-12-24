@@ -1043,7 +1043,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     // All versions: the page, whatever the window.
     onOpenHistory: (path) => unawaited(_openHistoryPage(path)),
     onOpenNoteFromLink: _opener.fromLink,
-    onOpenNoteAt: (path, anchor) => _opener.fromLink(path, anchor),
     onOpenVersion: (path, version) => unawaited(_compare.open(path, version)),
     onChanged: _rebuild,
     covered: () => _tabs.pageCoversNotes,
