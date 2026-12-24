@@ -3496,7 +3496,7 @@ final class LatvianStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Atlasīt visus mapes esošos failus';
   @override
-  String get selectionCloseTooltip => 'Aizvērt atlasi';
+  String get selectionCloseTooltip => 'Noņemt visu atlasi';
   @override
   String get deletedMessage => 'Dzēsts';
   @override

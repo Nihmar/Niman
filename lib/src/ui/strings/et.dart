@@ -3489,7 +3489,7 @@ final class EstonianStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Vali kõik kaustas olevad failid';
   @override
-  String get selectionCloseTooltip => 'Sulge valik';
+  String get selectionCloseTooltip => 'Tühista kogu valik';
   @override
   String get deletedMessage => 'Kustutatud';
   @override

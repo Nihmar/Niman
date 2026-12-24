@@ -3509,7 +3509,7 @@ final class DanishStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Vælg alle filer i mappen';
   @override
-  String get selectionCloseTooltip => 'Afslut valg';
+  String get selectionCloseTooltip => 'Fravælg alle';
   @override
   String get deletedMessage => 'Slettet';
   @override

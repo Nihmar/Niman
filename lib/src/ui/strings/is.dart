@@ -3543,7 +3543,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Velja allar skrár í möppunni';
   @override
-  String get selectionCloseTooltip => 'Loka vali';
+  String get selectionCloseTooltip => 'Afvelja allt';
   @override
   String get deletedMessage => 'Eytt';
   @override

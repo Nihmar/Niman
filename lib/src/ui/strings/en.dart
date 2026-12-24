@@ -3491,7 +3491,7 @@ final class EnglishStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Select all files in folder';
   @override
-  String get selectionCloseTooltip => 'Close selection';
+  String get selectionCloseTooltip => 'Deselect all';
   @override
   String get deletedMessage => 'Deleted';
   @override

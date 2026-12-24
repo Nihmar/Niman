@@ -3550,7 +3550,7 @@ final class SlovakStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Vybrať všetky súbory v priečinku';
   @override
-  String get selectionCloseTooltip => 'Zavrieť výber';
+  String get selectionCloseTooltip => 'Zrušiť celý výber';
   @override
   String get deletedMessage => 'Vymazané';
   @override

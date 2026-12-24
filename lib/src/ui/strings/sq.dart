@@ -3548,7 +3548,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Zgjidh të gjitha skedarët në dosje';
   @override
-  String get selectionCloseTooltip => 'Mbyll përzgjedhjen';
+  String get selectionCloseTooltip => 'Hiq të gjithë zgjedhjen';
   @override
   String get deletedMessage => 'U fshi';
   @override

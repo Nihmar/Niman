@@ -3575,7 +3575,7 @@ final class BosnianStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Odaberi sve datoteke u mapi';
   @override
-  String get selectionCloseTooltip => 'Zatvori odabir';
+  String get selectionCloseTooltip => 'Poništi odabir svega';
   @override
   String get deletedMessage => 'Obrisano';
   @override
