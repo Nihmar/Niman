@@ -275,6 +275,7 @@ final class ShellNotePanes {
               .where((tab) => tab.path == selectedPath)
               .firstOrNull
               ?.memento,
+          initialAnchor: selection.request.anchor,
           onMemento: (memento) => workspace.remember(selectedPath, memento),
         ),
       );

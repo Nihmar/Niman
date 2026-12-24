@@ -22,21 +22,39 @@ enum LinkKind {
   /// A file a property names by a wikilink, `ocr: "[[Lease.pdf]]"` (#1579):
   /// a name, looked for as any wikilink is. A path on its own in `annotates:`
   /// is one too, as its reader has it.
-  propWiki;
+  propWiki,
+
+  /// A whiteboard card's `file`, or a group's `background`: a path from the
+  /// library root (#1612).
+  canvasFile,
+
+  /// A group's `background` picture, a file only (#1612).
+  canvasBackground,
+
+  /// A wikilink written in a whiteboard text card (#1612).
+  canvasWiki,
+
+  /// A Markdown link or image written in a whiteboard text card (#1612).
+  canvasMd;
 
   /// The kind stored as [name].
   factory stored(String name) => LinkKind.values.byName(name);
 
   /// Whether its target is read as a Markdown href is — percent-decoded,
   /// beside the note first — rather than as a wiki target.
-  bool get markdown => this != wiki && this != propWiki;
+  bool get markdown => this != wiki && this != propWiki && this != canvasWiki;
 
   /// Whether it can only name a file that is not a note.
-  bool get filesOnly => this != wiki && this != md;
+  bool get filesOnly =>
+      this == html ||
+      this == prop ||
+      this == propWiki ||
+      this == canvasBackground;
 
   /// The kinds a note links with, as an SQL list: what *Links to this note*
   /// and the search read — `has:link`, `linksto:`, the ranking. A picture in
   /// HTML and a file in a property are uses of the file, no link of the
   /// note's.
-  static const String linksSql = "('wiki', 'md')";
+  static const String linksSql =
+      "('wiki', 'md', 'canvasFile', 'canvasWiki', 'canvasMd')";
 }

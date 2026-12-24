@@ -4,6 +4,7 @@ import 'package:niman/src/db/shelf_books_table.dart' as shelf;
 import 'package:niman/src/db/stem_state.dart';
 import 'package:niman/src/db/stem_trigrams.dart' as stem_trigrams;
 import 'package:niman/src/db/tag_counts.dart' as tag_counts;
+import 'package:niman/src/db/whiteboard_index_table.dart' as whiteboard;
 import 'package:niman/src/links/link_kind.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite3;
 
@@ -440,7 +441,8 @@ class IndexDatabase extends _$IndexDatabase {
   /// has to say it in these words for the planner to prove the index covers
   /// it.
   static const String filesWhere =
-      "is_dir = 0 AND lower(substr(name, -3)) <> '.md'";
+      "is_dir = 0 AND lower(substr(name, -3)) <> '.md' "
+      "AND lower(substr(name, -7)) <> '.canvas'";
 
   /// The files that are not notes, the largest first: a partial index, so
   /// the attachments of a library are paged and counted without reading its
@@ -494,6 +496,10 @@ class IndexDatabase extends _$IndexDatabase {
   /// Shelf has no grid to draw.
   Future<void> ensureShelfBooks() => shelf.ensureShelfBooks(this);
 
+  /// Builds the whiteboards' link queue (#1612) on a file from before it;
+  /// nothing where it has it. Until it exists whiteboards have no links.
+  Future<void> ensureWhiteboards() => whiteboard.ensureWhiteboardIndex(this);
+
   /// The tables an upgrade drops, dependents before the rows they key on.
   static const List<String> _allTables = [
     'notes_fts',
@@ -506,6 +512,7 @@ class IndexDatabase extends _$IndexDatabase {
     tag_counts.tagCountsTable,
     shelf.shelfAuthorsTable,
     shelf.shelfBooksTable,
+    whiteboard.whiteboardIndexTable,
     'pending_links',
     'dangling_links',
     'frontmatter_fields',
@@ -532,6 +539,7 @@ class IndexDatabase extends _$IndexDatabase {
     await tag_counts.createTagCounts(db);
     await stem_trigrams.createStemTrigrams(db);
     await shelf.createShelfBooks(db);
+    await whiteboard.ensureWhiteboardIndex(db);
   }
 
   @override

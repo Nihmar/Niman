@@ -223,6 +223,15 @@ final class LibrarySources {
                 return null;
               }
             },
+      readNoteText: reader == null
+          ? null
+          : (path) async {
+              try {
+                return await reader.readNote(path);
+              } on Object {
+                return null;
+              }
+            },
     );
   }
 

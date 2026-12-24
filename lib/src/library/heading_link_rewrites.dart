@@ -9,6 +9,8 @@ import 'package:niman/src/links/link_definitions.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
+import 'package:niman/src/whiteboard/whiteboard_rewrite.dart';
 
 /// The links to a renamed heading, found and ready to be rewritten (#1460):
 /// which headings were renamed, in which notes the links to them change, and
@@ -83,6 +85,20 @@ final class HeadingLinkRewrites {
       // One note that cannot be read does not stop the others.
       try {
         final text = await readNote(candidate);
+        if (isWhiteboardPath(candidate)) {
+          final next = await rewriteWhiteboardHeadingLinksAsync(
+            text,
+            whiteboardPath: candidate,
+            targetPath: path,
+            outline: before,
+            renames: renames,
+            resolver: resolver,
+          );
+          if (next == null) continue;
+          changing.add(candidate);
+          resolvedIn[candidate] = const {};
+          continue;
+        }
         final resolved = await _namingLinks(text, candidate, path);
         final next = rewriteHeadingLinks(
           text,
@@ -105,13 +121,22 @@ final class HeadingLinkRewrites {
       paths: changing,
       apply: ({flushOpen, onProgress}) => rewrites.apply(
         changing,
-        (candidate, text) => rewriteHeadingLinks(
-          text,
-          outline: before,
-          renames: renames,
-          resolved: resolvedIn[candidate] ?? const {},
-          self: candidate == path,
-        ),
+        (candidate, text) => isWhiteboardPath(candidate)
+            ? rewriteWhiteboardHeadingLinksAsync(
+                text,
+                whiteboardPath: candidate,
+                targetPath: path,
+                outline: before,
+                renames: renames,
+                resolver: resolver,
+              )
+            : rewriteHeadingLinks(
+                text,
+                outline: before,
+                renames: renames,
+                resolved: resolvedIn[candidate] ?? const {},
+                self: candidate == path,
+              ),
         flushOpen: flushOpen,
         progress: onProgress,
       ),

@@ -38,6 +38,7 @@ final class IndexLibraryLinks implements LibraryLinks {
     IndexDatabase db, {
     Stream<void>? changes,
     Future<SpotSlice?> Function(String path, SpotCursor from)? readSpots,
+    Future<String?> Function(String path)? readNoteText,
     Future<NotePreviewText?> Function(String path)? readPreview,
     Future<List<String?>> Function(List<String> paths, List<String> names)?
     readUnlinked,
@@ -50,6 +51,7 @@ final class IndexLibraryLinks implements LibraryLinks {
         db,
         resolver,
         readSpots: readSpots,
+        readNoteText: readNoteText,
         changes: changes,
       ),
       unlinked: UnlinkedMentionReader(db, read: readUnlinked),

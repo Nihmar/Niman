@@ -24,6 +24,9 @@ import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/todo/task_link_rewrites.dart';
+import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
+import 'package:niman/src/whiteboard/whiteboard_rewrite.dart';
 import 'package:path/path.dart' as p;
 
 /// Asks whether the links in [notes] notes, which pointed at what has just
@@ -92,6 +95,7 @@ final class _LinksToMove {
     required this.moves,
     required this.referrers,
     required this.followed,
+    required this.whiteboards,
     this.tasks,
   });
 
@@ -100,6 +104,7 @@ final class _LinksToMove {
     moves: LinkMoves(const <String, String>{}),
     referrers: const <String>[],
     followed: null,
+    whiteboards: const {},
   );
 
   /// Every file that moved, old path -> new.
@@ -118,6 +123,9 @@ final class _LinksToMove {
   /// The rewrite of the tasks' links that named a moved file, planned
   /// before the move; null when none did (#1152).
   final PendingTaskRewrite? tasks;
+
+  /// The whiteboard referrers' moved cards and links, by path (#1612).
+  final Map<String, WhiteboardMoved> whiteboards;
 }
 
 /// Moves a note or a folder on disk and carries along everything that
@@ -293,6 +301,13 @@ final class NoteRelocator {
     required bool follow,
     TaskLinkRewrites? taskLinks,
   }) async {
+    try {
+      await indexer.refreshWhiteboards(root);
+    } on Object catch (error) {
+      const AppLogger(
+        name: 'links',
+      ).warning('could not read whiteboards before "$from" -> "$to": $error');
+    }
     final oldPaths = isDir ? await dao.filePathsUnder(from) : <String>[from];
     final rows = oldPaths.isEmpty
         ? const <String, Note>{}
@@ -335,6 +350,23 @@ final class NoteRelocator {
         }
       }
     }
+    final whiteboards = <String, WhiteboardMoved>{};
+    if (follow) {
+      for (final oldReferrer in referrers) {
+        if (!isWhiteboardPath(oldReferrer)) continue;
+        try {
+          whiteboards[oldReferrer] = await WhiteboardMoved.of(
+            WhiteboardDocument.parse(await readNote(oldReferrer)),
+            oldReferrer,
+            moves,
+            resolver,
+          );
+        } on Object catch (error) {
+          const AppLogger(name: 'links')
+              .warning('could not read whiteboard "$oldReferrer": $error');
+        }
+      }
+    }
     // The tasks' links are asked the same way, while the index still says
     // what each named (#1152).
     final tasks = follow
@@ -352,6 +384,7 @@ final class NoteRelocator {
       referrers: referrers,
       followed: followed,
       tasks: tasks,
+      whiteboards: whiteboards,
     );
   }
 
@@ -403,19 +436,32 @@ final class NoteRelocator {
     final followed = links.followed;
     Future<String?> rewritten(String oldReferrer, String path) async {
       final text = await readNote(path);
-      final next = rewriteMovedLinks(
-        text,
-        // Its links were written where it stood; a relative one is
-        // written back from where it stands now.
-        from: oldReferrer,
-        at: path,
-        moves: links.moves,
-        renamedFrom: renamedFrom,
-        renamedTo: renamedTo,
-        resolved: followed == null
-            ? null
-            : (followed[oldReferrer] ?? MovedLinks.none),
-      );
+      final String? next;
+      if (isWhiteboardPath(path)) {
+        next = rewriteWhiteboardMovedLinks(
+          text,
+          whiteboardPath: path,
+          oldWhiteboardPath: oldReferrer,
+          moves: links.moves,
+          renamedFrom: renamedFrom,
+          renamedTo: renamedTo,
+          moved: links.whiteboards[oldReferrer],
+        );
+      } else {
+        next = rewriteMovedLinks(
+          text,
+          // Its links were written where it stood; a relative one is
+          // written back from where it stands now.
+          from: oldReferrer,
+          at: path,
+          moves: links.moves,
+          renamedFrom: renamedFrom,
+          renamedTo: renamedTo,
+          resolved: followed == null
+              ? null
+              : (followed[oldReferrer] ?? MovedLinks.none),
+        );
+      }
       return next == text ? null : next;
     }
 

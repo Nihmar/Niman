@@ -22,9 +22,11 @@ import 'package:niman/src/db/index_tree.dart';
 import 'package:niman/src/db/index_work.dart';
 import 'package:niman/src/db/moved_rows.dart';
 import 'package:niman/src/db/read_cancel.dart';
+import 'package:niman/src/db/whiteboard_link_index.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:niman/src/search/tokens/stem_languages.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
 /// Builds and maintains the notes index so it mirrors the library on disk.
@@ -54,6 +56,17 @@ final class Indexer {
 
   /// The rewrite of a folder's rows to its new path (#1063).
   late final IndexMove _move = IndexMove(_db, _dao, _store, _tree);
+
+  /// The link index of the library's whiteboards (#1612).
+  late final WhiteboardLinkIndex _whiteboards = WhiteboardLinkIndex(
+    _db,
+    _store,
+    _dao,
+  );
+
+  /// Reads the whiteboards waiting in the queue, all or those at [only].
+  Future<void> refreshWhiteboards(String root, {Iterable<String>? only}) =>
+      _synchronized(() => _whiteboards.refresh(root, only: only));
 
   /// The writes of this index and its long passes, ended by [close].
   final IndexWork _work = IndexWork();
@@ -219,18 +232,27 @@ final class Indexer {
   /// note made, renamed or deleted meanwhile is written at once (#697), on
   /// a phone's first index as on a million notes' rescan. Two scans still
   /// run one after the other. [close] ends it between two directories.
-  Future<void> fullScan(String root) => _work.pass(() {
-    final next = _scans.then(
-      (_) => _scan.fullScan(
-        root,
-        step: _scanStep,
-        onChanged: onChanged,
-        onRemoved: onRemoved,
-      ),
-    );
-    _scans = next.then<void>((_) {}, onError: (Object _) {});
-    return next;
-  });
+  Future<void> fullScan(String root) async {
+    await _work.pass(() {
+      final next = _scans.then(
+        (_) => _scan.fullScan(
+          root,
+          step: _scanStep,
+          onChanged: onChanged,
+          onRemoved: onRemoved,
+        ),
+      );
+      _scans = next.then<void>((_) {}, onError: (Object _) {});
+      return next;
+    });
+    if (!closing) {
+      try {
+        await refreshWhiteboards(root);
+      } on Object catch (error) {
+        _log.warning('whiteboards not read after the scan: $error');
+      }
+    }
+  }
 
   /// The scans, one after the other: each takes the mutex a step at a
   /// time, so the mutex alone no longer keeps two apart.
@@ -470,6 +492,8 @@ final class Indexer {
       // The notes this batch made answer the links that were waiting for
       // them (#974).
       await _store.dangling.flush();
+      // A whiteboard made or changed has its links read now (#1612).
+      await _whiteboards.refresh(root);
       if (wrote) _changedIn(moved.change, moved.folders);
       if (removed.isNotEmpty) {
         final cb = onRemoved;
@@ -546,8 +570,23 @@ final class Indexer {
       final changed = <NoteContent>[];
       for (final entry in live.entries) {
         final content = contents[entry.key];
-        if (content == null) continue;
         final probe = entry.value;
+        if (content == null) {
+          if (!isWhiteboardPath(entry.key)) continue;
+          final updated =
+              await (_db.update(
+                _db.notes,
+              )..where((t) => t.path.equals(entry.key))).write(
+                NotesCompanion(
+                  size: Value(probe.size),
+                  modified: Value(probe.modified),
+                  created: Value(probe.created),
+                  sha256: const Value(null),
+                ),
+              );
+          wrote |= updated > 0;
+          continue;
+        }
         final updated =
             await (_db.update(
               _db.notes,
@@ -562,7 +601,10 @@ final class Indexer {
         wrote |= updated > 0;
         changed.add(content);
       }
-      if (changed.isEmpty) return true;
+      if (changed.isEmpty) {
+        if (_anyWhiteboard(live.keys)) await _whiteboards.refresh(root);
+        return true;
+      }
       // Content rows (FTS, tags, stems, links) follow the forced read; a
       // new title, date or pin among them is drawn by the tree (#760).
       final drawn = await _store.applyContent({
@@ -570,6 +612,7 @@ final class Indexer {
       }, paired: const {});
       // A new alias answers the links waiting for it (#974).
       await _store.dangling.flush();
+      if (_anyWhiteboard(live.keys)) await _whiteboards.refresh(root);
       // Which half of a reindex is the cost — the note's read and parse
       // on an isolate, or the rows — is what the device log of 2026-10-20
       // could not say of its 894 ms.
@@ -693,3 +736,5 @@ final class Indexer {
     return (wrote: false, removed: const <String>{});
   }
 }
+
+bool _anyWhiteboard(Iterable<String> paths) => paths.any(isWhiteboardPath);

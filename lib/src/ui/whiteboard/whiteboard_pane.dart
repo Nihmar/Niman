@@ -38,6 +38,7 @@ final class WhiteboardPane extends StatefulWidget {
     this.services = const NoteServices(),
     this.active = true,
     this.initialMemento,
+    this.initialAnchor,
     this.onMemento,
     this.load,
     super.key,
@@ -60,6 +61,9 @@ final class WhiteboardPane extends StatefulWidget {
 
   /// Where the tab was left: its whiteboard place and zoom.
   final NoteMemento? initialMemento;
+
+  /// The card to select and centre when opened from a link (#1612).
+  final String? initialAnchor;
 
   /// Receives the tab's place and zoom as they change.
   final void Function(NoteMemento memento)? onMemento;
@@ -89,6 +93,8 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   Offset _startFocal = Offset.zero;
 
   final Set<String> _fullReady = {};
+  String? _selected;
+  String? _pendingFocus;
   bool _layoutBudgetScheduled = false;
   final Map<String, WhiteboardNode> _nodesById = {};
 
@@ -112,6 +118,7 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     _zoom = memento?.canvasZoom ?? 1;
     _fitted = memento?.canvasZoom != null;
     _unsaved = _WhiteboardUnsaved(this);
+    _pendingFocus = widget.initialAnchor;
     widget.services.unsavedTracker?.register(_unsaved!);
     unawaited(_load());
   }
@@ -146,6 +153,15 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
 
   bool get _isEditing =>
       widget.services.features?.value.isOn(LibraryFeature.whiteboards) ?? true;
+
+  @override
+  void didUpdateWidget(WhiteboardPane oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialAnchor != null &&
+        widget.initialAnchor != oldWidget.initialAnchor) {
+      _pendingFocus = widget.initialAnchor;
+    }
+  }
 
   @override
   void dispose() {
@@ -398,6 +414,18 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
           _fitted = true;
           _fit(size);
         }
+        if (_pendingFocus case final id?) {
+          final node = _nodesById[id];
+          if (node != null) {
+            _selected = id;
+            _view = Offset(
+              node.x + node.width / 2 - size.width / _zoom / 2,
+              node.y + node.height / 2 - size.height / _zoom / 2,
+            );
+            _rememberSoon();
+          }
+          _pendingFocus = null;
+        }
         final visibleWorld = Rect.fromLTWH(
           _view.dx,
           _view.dy,
@@ -451,7 +479,9 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
                     onOpen: () => _openNode(group),
                     root: widget.root,
                     services: widget.services,
+                    selected: _selected == group.id,
                   ),
+                  selected: _selected == group.id,
                 ),
               Positioned.fill(
                 child: IgnorePointer(
@@ -494,7 +524,9 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
                               preview: card.isFile && _isNote(card.file ?? '')
                                   ? _previewOf(card.file!)
                                   : null,
+                              selected: _selected == card.id,
                             ),
+                            selected: _selected == card.id,
                           ),
                       ],
                     ),
@@ -576,8 +608,9 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   Widget _placed(
     WhiteboardNode node,
     WhiteboardCardDetail detail,
-    Widget child,
-  ) {
+    Widget child, {
+    bool selected = false,
+  }) {
     final left = (node.x - _view.dx) * _zoom;
     final top = (node.y - _view.dy) * _zoom;
     final scaledWidth = node.width * _zoom;

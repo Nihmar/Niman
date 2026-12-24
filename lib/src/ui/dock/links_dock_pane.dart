@@ -21,6 +21,7 @@ final class LinksDockPane extends StatefulWidget {
     required this.links,
     required this.libraryRoot,
     required this.onOpenNote,
+    this.onOpenNoteAt,
     this.ops,
     this.saveOpen,
     this.onRewritten,
@@ -38,6 +39,9 @@ final class LinksDockPane extends StatefulWidget {
 
   /// Opens one of the notes that link here, by its library-relative path.
   final ValueChanged<String> onOpenNote;
+
+  /// Opens a whiteboard that links here on the card that names the note.
+  final void Function(String path, String anchor)? onOpenNoteAt;
 
   /// Writes a link where a note only names this one (#1461); null offers
   /// none.
@@ -106,6 +110,7 @@ final class _LinksDockPaneState extends State<LinksDockPane> {
     return LinksToNoteList(
       controller: _controller,
       onOpenNote: widget.onOpenNote,
+      onOpenAt: widget.onOpenNoteAt,
       footer: path == null || unlinked == null
           ? null
           : UnlinkedMentionsSection(

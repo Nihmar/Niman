@@ -560,7 +560,7 @@ final class LibraryController implements LibrarySession {
     // What a file from before the Home lacks (#671, #692) is built here,
     // with the reconciliation and behind the tree, not on open.
     _reconcileTimer = Timer(resumeReconcileDelay, () async {
-      await _indexFiles.ensureDerived(indexDb);
+      await _indexFiles.ensureDerived(indexDb, root: abs);
       // A first index is a full walk already, running behind the tree.
       if (!contentOwed) await _safeRescan(abs);
       await _restem(abs);

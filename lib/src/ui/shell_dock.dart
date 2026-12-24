@@ -60,6 +60,7 @@ final class ShellDock {
     required this.onChanged,
     required this.covered,
     required this.uncover,
+    this.onOpenNoteAt,
     this.unsaved,
     this.onOpenVersion,
   }) {
@@ -95,6 +96,9 @@ final class ShellDock {
 
   /// Opens the note at a path, from a link in the tags pane.
   final void Function(String path) onOpenNoteFromLink;
+
+  /// Opens a whiteboard at one of its cards, from "Links to this note".
+  final void Function(String path, String anchor)? onOpenNoteAt;
 
   /// Called when what the dock shows changed without the workspace
   /// saying so: the overlay opened or closed.
@@ -236,6 +240,13 @@ final class ShellDock {
       links: controller.linkSource,
       libraryRoot: controller.root,
       onOpenNote: open,
+      onOpenNoteAt: (path, anchor) {
+        if (onOpenNoteAt case final at?) {
+          at(path, anchor);
+        } else {
+          open(path);
+        }
+      },
       // The unlinked mentions it can link (#1461).
       ops: controller.ops,
       saveOpen: unsaved?.saveAll,
