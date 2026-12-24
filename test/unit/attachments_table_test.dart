@@ -100,9 +100,12 @@ void main() {
   });
 
   group('the rows', () {
-    test('are the files that are no notes, and not the app’s own', () async {
+    test('are the files that are no notes and no whiteboards, and not the '
+        'app’s own', () async {
       await addFile('note.md');
       await addFile('Other.MD');
+      await addFile('Plan.canvas');
+      await addFile('a/Old.CANVAS');
       await addFile('folder.png', isDir: true);
       await addFile('todo.txt');
       await addFile('done.txt');

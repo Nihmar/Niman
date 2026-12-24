@@ -3,6 +3,7 @@ import 'package:niman/src/attachments/attachment_kind.dart';
 import 'package:niman/src/attachments/unused/library_texts.dart';
 import 'package:niman/src/attachments/unused/texts_that_name.dart';
 import 'package:niman/src/db/attachments_table.dart';
+import 'package:niman/src/db/whiteboard_index_table.dart';
 import 'package:niman/src/search/tokens/index_bounds.dart';
 
 /// The texts to read for their names, by what the index knows of them, and
@@ -10,7 +11,7 @@ import 'package:niman/src/search/tokens/index_bounds.dart';
 typedef ListedTexts = ({List<IndexedText> texts, bool complete});
 
 /// The texts of a library whose words are not in its index (#1581): the files
-/// that are no notes, the notes that could not be read when they were indexed
+/// that are no notes, whiteboards among them, the notes that could not be read when they were indexed
 /// and those too long for their ideograms to be parted.
 ///
 /// Listed again only when the index was written.
@@ -47,6 +48,9 @@ final class TextsListed {
           'WHERE a.kind <> ${AttachmentKind.audio.stored} '
           'AND (a.kind <> ${AttachmentKind.image.stored} '
           "OR lower(substr(n.name, -4)) = '.svg') "
+          'UNION ALL SELECT n.path, n.size, n.modified '
+          'FROM $whiteboardIndexTable AS w '
+          'CROSS JOIN notes AS n ON n.id = w.id '
           'UNION ALL SELECT path, size, modified FROM notes '
           'WHERE is_dir = 0 AND parent = 0 '
           'AND lower(path) IN ($_kept)',

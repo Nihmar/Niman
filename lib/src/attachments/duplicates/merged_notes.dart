@@ -1,10 +1,11 @@
-/// The notes of a merge of identical files (#1582): their links rewritten, and
-/// put back.
+/// The notes of a merge of identical files (#1582), and the whiteboards
+/// (#1612): their links rewritten, and put back.
 library;
 
 import 'dart:math' as math;
 
 import 'package:niman/src/attachments/duplicates/file_reads.dart';
+import 'package:niman/src/attachments/duplicates/kept_in_whiteboard.dart';
 import 'package:niman/src/attachments/duplicates/kept_instead.dart';
 import 'package:niman/src/attachments/duplicates/text_before.dart';
 import 'package:niman/src/core/logging.dart';
@@ -13,7 +14,9 @@ import 'package:niman/src/library/note_op_seams.dart';
 import 'package:niman/src/library/note_relocation.dart'
     show FlushOpenNotes, LinkRewriteProgress, linkRewriteBatch;
 import 'package:niman/src/library/note_writer.dart';
+import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/sync/sync_store.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
 /// One note rewritten: the copies it named, the digest of its file since, and
@@ -34,6 +37,7 @@ final class MergedNotes {
     required this.root,
     required this.writer,
     required this.readNote,
+    required this.resolver,
     required this.serialize,
     required this.hint,
   });
@@ -46,6 +50,9 @@ final class MergedNotes {
 
   /// The text of the note at a library-relative path.
   final Future<String> Function(String path) readNote;
+
+  /// Resolves links against the index.
+  final LinkResolver resolver;
 
   /// The op chain, a batch of notes to a turn of it.
   final Serializer serialize;
@@ -73,7 +80,13 @@ final class MergedNotes {
     try {
       await flushOpen?.call();
       final text = await readNote(path);
-      final next = await instead.rewrite(text, from: path);
+      final next = isWhiteboardPath(path)
+          ? await KeptInWhiteboard(
+              instead,
+              resolver: resolver,
+              root: root,
+            ).rewrite(text, from: path)
+          : await instead.rewrite(text, from: path);
       if (next == null) {
         _log.warning('a link of "$path" cannot name "${instead.kept}"');
         return;

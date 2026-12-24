@@ -1,6 +1,7 @@
 # Attachments
 
-Every file of a library that is not a note, in one place: pictures, recordings,
+Every file of a library that is not a note or a [whiteboard](whiteboard.md),
+in one place: pictures, recordings,
 documents, whatever was pasted, dropped, imported or synced in. The attachment
 manager says what each one takes, which notes use it, and lets you act on many
 at once.
@@ -42,7 +43,9 @@ while it is open shows up by itself.
 ## Used in N notes
 
 Next to each file is how many notes use it: a link, an embed, an `<img>` in
-HTML, a file named in a property, or the note that annotates it. Click it (on a
+HTML, a file named in a property, or the note that annotates it. A
+[whiteboard](whiteboard.md) that shows the file, has it behind a group or links
+to it in a text card counts as a note does. Click it (on a
 phone, **Used in** in the file's menu) for the notes, and one of them to open
 it. *Not used* means that no note does. A book, a PDF or a comic never says so,
 since being read is its use.
@@ -52,7 +55,7 @@ since being read is its use.
 The **Unused** filter lists the files nothing uses, with how many there are and
 what they take. A file is used by:
 
-- any note, by any of the links above;
+- any note or whiteboard, by any of the links above;
 - `todo.txt`, `done.txt` and `calendar.txt`;
 - a tile of the Home, the library's or this device's;
 - a note in the trash, since you may restore it.
@@ -64,7 +67,7 @@ Nothing is listed until Niman has read every note, nor when a file it has to
 look in cannot be read: the list then says so.
 
 **Check first** has the files that no link names, but whose name is written
-somewhere: in a sentence, a `<video>`, a canvas, a note in the trash. The row
+somewhere: in a sentence, a `<video>`, a whiteboard's text, a note in the trash. The row
 says in which note, and a click opens it (on a phone, from the file's menu). They may be used after all, so
 **Select all** leaves them out; select one yourself and it goes with the others.
 
@@ -87,7 +90,7 @@ Each group says how many copies there are and what keeping one frees. The one
 most notes use is picked; pick another if you like, then **Keep one**:
 
 1. every link to the other copies is pointed at the one you keep: in the notes,
-   in HTML, in properties, in the notes about a book or a picture, in the tasks,
+   on the whiteboards, in HTML, in properties, in the notes about a book or a picture, in the tasks,
    the calendar and the Home;
 2. only then do the copies go to the trash.
 

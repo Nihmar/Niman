@@ -45,7 +45,7 @@ final class WhiteboardMoved {
     final resolved = await resolveCanvasFiles(
       {
         for (final node in doc.nodes)
-          if (_pathOf(node) case final path?
+          if (whiteboardFileOf(node) case final path?
               when moves.mayName(
                 canvasFileQuery(path)?.target ?? '',
                 markdown: true,
@@ -92,11 +92,11 @@ String? rewriteWhiteboardMovedLinks(
   if (doc == null) return null;
   final changes = <String, Map<String, Object?>>{};
   for (final node in doc.nodes) {
-    final old = moved.files[_pathOf(node)];
+    final old = moved.files[whiteboardFileOf(node)];
     final now = old == null
         ? null
         : moves.find(old, tail: false, only: old)?.path;
-    if (now != null && now != _pathOf(node)) {
+    if (now != null && now != whiteboardFileOf(node)) {
       changes[node.id] = {node.isFile ? 'file' : 'background': now};
     }
     if (!node.isText) continue;
@@ -112,7 +112,7 @@ String? rewriteWhiteboardMovedLinks(
     );
     if (next != written) changes[node.id] = {'text': next};
   }
-  return _applied(text, changes);
+  return withWhiteboardFields(text, changes);
 }
 
 /// Rewrites in [text], a whiteboard at [whiteboardPath], what names a renamed
@@ -168,7 +168,7 @@ Future<String?> rewriteWhiteboardHeadingLinks(
     );
     if (next != null) changes[node.id] = {'text': next};
   }
-  return _applied(text, changes);
+  return withWhiteboardFields(text, changes);
 }
 
 WhiteboardDocument? _parsed(String text) {
@@ -179,8 +179,9 @@ WhiteboardDocument? _parsed(String text) {
   }
 }
 
-/// The path [node] names a file by, as it is written.
-String? _pathOf(WhiteboardNode node) => node.isFile
+/// The path [node] names a file by, as it is written: what a card shows, what
+/// a group has behind it.
+String? whiteboardFileOf(WhiteboardNode node) => node.isFile
     ? node.file
     : node.isGroup
     ? node.background
@@ -199,7 +200,10 @@ Iterable<String> _textsOf(WhiteboardDocument doc) => [
 
 /// [text] with the fields of [changes], by the id of their card; null when
 /// nothing changed. The one place the edits are made.
-String? _applied(String text, Map<String, Map<String, Object?>> changes) {
+String? withWhiteboardFields(
+  String text,
+  Map<String, Map<String, Object?>> changes,
+) {
   var result = text;
   for (final MapEntry(key: id, value: fields) in changes.entries) {
     try {

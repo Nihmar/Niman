@@ -208,7 +208,9 @@ throw one copy away.
 - A note that is gone leaves its card, which says *Note not found* and offers to
   look for it.
 - **For the attachments** (#1571): a file on a whiteboard is a use, so it is
-  never *unused*, and a `.canvas` is not an attachment to list.
+  never *unused*, and a `.canvas` is not an attachment to list. Keeping one of
+  several identical files rewrites the whiteboards that name the others, or
+  leaves the copy where it is (`attachments/duplicates/kept_in_whiteboard.dart`).
 
 ### Two devices (#1613)
 

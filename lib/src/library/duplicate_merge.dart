@@ -144,6 +144,7 @@ final class _Merge {
     root: _of.root,
     writer: _of.writer,
     readNote: _of.readNote,
+    resolver: _of.resolver,
     serialize: _of.serialize,
     hint: _of.hint,
   );
@@ -245,6 +246,8 @@ final class _Merge {
     Map<String, Note> rows,
     LinkRewriteProgress? onProgress,
   ) async {
+    // The whiteboards written since are read first: they name files too.
+    await _of.indexer.refreshWhiteboards(_of.root);
     final notes = await _of.dao.referrers.pathsOf([
       for (final copy in instead.copies) rows[copy]!.id,
     ]);
@@ -323,6 +326,7 @@ final class _Merge {
   Future<bool> _isLinked(String path, KeptInstead instead) async {
     await _flushOpen?.call();
     await _of.writer.indexed;
+    await _of.indexer.refreshWhiteboards(_of.root);
     final row = await _of.dao.find(path);
     // Without its row the index says nothing of who names it.
     if (row == null) return true;

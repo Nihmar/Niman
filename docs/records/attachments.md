@@ -209,7 +209,9 @@ Books, PDFs and comics are never in the list: being read is their use.
   the full-text index, in every way the name can be written (percent and HTML
   escapes, JSON, accents composed or not, ideograms), and a link or a property
   that has the name without its extension counts. The library's other text files,
-  canvases included, are read once and again when they change.
+  whiteboards included, are read once and again when they change.
+- **A whiteboard is no attachment** (#1612): `.canvas` files are not rows of the
+  table, and what one names is a use, through the edges the index has of it.
 - **What cannot be told is not offered.** An index that is behind, or a text
   that cannot be read, empties the list and says so. A name with no word the
   index could hold goes to *Check first*, *Its name could not be looked for*.
