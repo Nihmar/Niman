@@ -6469,10 +6469,12 @@ final class RomanianStrings extends Strings {
   String get whiteboardUnreadable => 'Acest tablou alb nu a putut fi citit.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '„$name”: un text a fost schimbat în două locuri. Sunt păstrate ambele, unul lângă altul.';
+      '„$name”: un text a fost schimbat în două locuri. Sunt păstrate ambele, '
+      'unul lângă altul.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Alt program a schimbat acest tablou alb. Acea versiune este păstrată în istoric.';
+      'Alt program a schimbat acest tablou alb. Acea versiune este păstrată în '
+      'istoric.';
   @override
   String get whiteboardSaveFailed =>
       'Tabloul alb nu a putut fi salvat. Niman va încerca din nou.';

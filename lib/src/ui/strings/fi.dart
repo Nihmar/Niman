@@ -6383,10 +6383,12 @@ final class FinnishStrings extends Strings {
   String get whiteboardUnreadable => 'Tätä whiteboardia ei voitu lukea.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '”$name”: tekstiä muutettiin kahdessa paikassa. Molemmat säilytetään vierekkäin.';
+      '”$name”: tekstiä muutettiin kahdessa paikassa. Molemmat säilytetään '
+      'vierekkäin.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Toinen ohjelma muutti tätä whiteboardia. Se versio on tallessa historiassa.';
+      'Toinen ohjelma muutti tätä whiteboardia. Se versio on tallessa '
+      'historiassa.';
   @override
   String get whiteboardSaveFailed =>
       'Whiteboardia ei voitu tallentaa. Niman yrittää uudelleen.';

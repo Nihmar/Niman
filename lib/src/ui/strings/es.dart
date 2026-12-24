@@ -6441,10 +6441,12 @@ final class SpanishStrings extends Strings {
   String get whiteboardUnreadable => 'No se pudo leer esta pizarra.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '«$name»: un texto se cambió en dos sitios. Se conservan los dos, uno al lado del otro.';
+      '«$name»: un texto se cambió en dos sitios. Se conservan los dos, uno al '
+      'lado del otro.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Otro programa cambió esta pizarra. Esa versión se conserva en el historial.';
+      'Otro programa cambió esta pizarra. Esa versión se conserva en el '
+      'historial.';
   @override
   String get whiteboardSaveFailed =>
       'No se pudo guardar la pizarra. Niman lo intentará de nuevo.';

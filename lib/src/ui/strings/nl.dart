@@ -6442,16 +6442,19 @@ final class DutchStrings extends Strings {
   String get whiteboardUnreadable => 'Dit whiteboard kon niet worden gelezen.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '‘$name’: een tekst is op twee plaatsen gewijzigd. Beide zijn bewaard, naast elkaar.';
+      '‘$name’: een tekst is op twee plaatsen gewijzigd. Beide zijn bewaard, '
+      'naast elkaar.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Een ander programma heeft dit whiteboard gewijzigd. Die versie is bewaard in de geschiedenis.';
+      'Een ander programma heeft dit whiteboard gewijzigd. Die versie is '
+      'bewaard in de geschiedenis.';
   @override
   String get whiteboardSaveFailed =>
       'Dit whiteboard kon niet worden opgeslagen. Niman probeert het opnieuw.';
   @override
   String get whiteboardGone =>
-      'Dit whiteboard staat niet meer op de schijf. De inhoud blijft hier bewaard.';
+      'Dit whiteboard staat niet meer op de schijf. De inhoud blijft hier '
+      'bewaard.';
   @override
   String get whiteboardSaveAgain => 'Opnieuw opslaan';
   @override

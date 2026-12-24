@@ -6551,16 +6551,19 @@ final class FrenchStrings extends Strings {
   String get whiteboardUnreadable => 'Ce tableau blanc n’a pas pu être lu.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '« $name » : un texte a été modifié à deux endroits. Les deux sont conservés, côte à côte.';
+      '« $name » : un texte a été modifié à deux endroits. Les deux sont '
+      'conservés, côte à côte.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Un autre programme a modifié ce tableau blanc. Cette version est conservée dans l’historique.';
+      'Un autre programme a modifié ce tableau blanc. Cette version est '
+      'conservée dans l’historique.';
   @override
   String get whiteboardSaveFailed =>
       'Ce tableau blanc n’a pas pu être enregistré. Niman réessaiera.';
   @override
   String get whiteboardGone =>
-      'Ce tableau blanc n’est plus sur le disque. Son contenu est conservé ici.';
+      'Ce tableau blanc n’est plus sur le disque. Son contenu est conservé '
+      'ici.';
   @override
   String get whiteboardSaveAgain => 'Enregistrer à nouveau';
   @override

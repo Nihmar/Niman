@@ -6395,10 +6395,12 @@ final class MacedonianStrings extends Strings {
   String get whiteboardUnreadable => 'Оваа табла не можеше да се прочита.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '„$name“: еден текст е променет на две места. Зачувани се и двата, еден до друг.';
+      '„$name“: еден текст е променет на две места. Зачувани се и двата, еден '
+      'до друг.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Друга програма ја промени оваа табла. Таа верзија е зачувана во историјата.';
+      'Друга програма ја промени оваа табла. Таа верзија е зачувана во '
+      'историјата.';
   @override
   String get whiteboardSaveFailed =>
       'Таблата не можеше да се зачува. Niman ќе се обиде повторно.';

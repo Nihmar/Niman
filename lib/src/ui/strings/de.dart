@@ -6489,16 +6489,20 @@ final class GermanStrings extends Strings {
       'Dieses Whiteboard konnte nicht gelesen werden.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '„$name“: Ein Text wurde an zwei Stellen geändert. Beide bleiben erhalten, nebeneinander.';
+      '„$name“: Ein Text wurde an zwei Stellen geändert. Beide bleiben '
+      'erhalten, nebeneinander.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Ein anderes Programm hat dieses Whiteboard geändert. Jene Version ist im Verlauf aufbewahrt.';
+      'Ein anderes Programm hat dieses Whiteboard geändert. Jene Version ist '
+      'im Verlauf aufbewahrt.';
   @override
   String get whiteboardSaveFailed =>
-      'Dieses Whiteboard konnte nicht gespeichert werden. Niman versucht es erneut.';
+      'Dieses Whiteboard konnte nicht gespeichert werden. Niman versucht es '
+      'erneut.';
   @override
   String get whiteboardGone =>
-      'Dieses Whiteboard ist nicht mehr auf dem Datenträger. Sein Inhalt bleibt hier erhalten.';
+      'Dieses Whiteboard ist nicht mehr auf dem Datenträger. Sein Inhalt '
+      'bleibt hier erhalten.';
   @override
   String get whiteboardSaveAgain => 'Erneut speichern';
   @override

@@ -6377,7 +6377,8 @@ final class BulgarianStrings extends Strings {
   String get whiteboardUnreadable => 'Тази дъска не можа да бъде прочетена.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '„$name“: един текст е променен на две места. Запазени са и двата, един до друг.';
+      '„$name“: един текст е променен на две места. Запазени са и двата, един '
+      'до друг.';
   @override
   String get whiteboardChangedOnDisk =>
       'Друга програма промени тази дъска. Онази версия е запазена в историята.';

@@ -6310,7 +6310,8 @@ final class LatvianStrings extends Strings {
   String get whiteboardUnreadable => 'Šo tāfeli nevarēja nolasīt.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '“$name”: teksts mainīts divās vietās. Saglabāti abi, blakus viens otram.';
+      '“$name”: teksts mainīts divās vietās. Saglabāti abi, blakus viens '
+      'otram.';
   @override
   String get whiteboardChangedOnDisk =>
       'Cita programma mainīja šo tāfeli. Tā versija ir saglabāta vēsturē.';

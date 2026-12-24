@@ -6271,7 +6271,8 @@ final class TurkishStrings extends Strings {
       '“$name”: bir metin iki yerde değiştirildi. İkisi de yan yana korundu.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Başka bir program bu beyaz tahtayı değiştirdi. O sürüm geçmişte saklanıyor.';
+      'Başka bir program bu beyaz tahtayı değiştirdi. O sürüm geçmişte '
+      'saklanıyor.';
   @override
   String get whiteboardSaveFailed =>
       'Bu beyaz tahta kaydedilemedi. Niman yeniden deneyecek.';

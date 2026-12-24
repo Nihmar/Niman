@@ -6418,7 +6418,8 @@ final class LithuanianStrings extends Strings {
   String get whiteboardUnreadable => 'Šios lentos nepavyko perskaityti.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '„$name“: tekstas pakeistas dviejose vietose. Išsaugoti abu, vienas šalia kito.';
+      '„$name“: tekstas pakeistas dviejose vietose. Išsaugoti abu, vienas '
+      'šalia kito.';
   @override
   String get whiteboardChangedOnDisk =>
       'Kita programa pakeitė šią lentą. Ta versija išsaugota istorijoje.';

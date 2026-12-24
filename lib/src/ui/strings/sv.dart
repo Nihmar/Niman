@@ -6382,7 +6382,8 @@ final class SwedishStrings extends Strings {
       '”$name”: en text ändrades på två ställen. Båda är kvar, sida vid sida.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Ett annat program ändrade denna whiteboard. Den versionen finns kvar i historiken.';
+      'Ett annat program ändrade denna whiteboard. Den versionen finns kvar i '
+      'historiken.';
   @override
   String get whiteboardSaveFailed =>
       'Denna whiteboard kunde inte sparas. Niman försöker igen.';

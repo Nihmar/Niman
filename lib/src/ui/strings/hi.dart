@@ -6266,7 +6266,8 @@ final class HindiStrings extends Strings {
       '“$name”: एक टेक्स्ट दो जगह बदला गया। दोनों साथ-साथ रखे गए हैं।';
   @override
   String get whiteboardChangedOnDisk =>
-      'किसी दूसरे प्रोग्राम ने यह व्हाइटबोर्ड बदला। वह संस्करण इतिहास में रखा गया है।';
+      'किसी दूसरे प्रोग्राम ने यह व्हाइटबोर्ड बदला। वह संस्करण इतिहास में रखा '
+      'गया है।';
   @override
   String get whiteboardSaveFailed =>
       'यह व्हाइटबोर्ड सहेजा नहीं जा सका। Niman फिर से कोशिश करेगा।';

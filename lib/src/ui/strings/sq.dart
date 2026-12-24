@@ -6387,7 +6387,8 @@ final class AlbanianStrings extends Strings {
       '«$name»: një tekst u ndryshua në dy vende. Ruhen të dy, krah për krah.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Një program tjetër e ndryshoi këtë tabelë të bardhë. Ai version ruhet te historiku.';
+      'Një program tjetër e ndryshoi këtë tabelë të bardhë. Ai version ruhet '
+      'te historiku.';
   @override
   String get whiteboardSaveFailed =>
       'Kjo tabelë e bardhë nuk mund të ruhej. Niman do të provojë sërish.';

@@ -6428,10 +6428,12 @@ final class BasqueStrings extends Strings {
   String get whiteboardUnreadable => 'Ezin izan da arbel zuri hau irakurri.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '«$name»: testu bat bi lekutan aldatu da. Biak gorde dira, bata bestearen ondoan.';
+      '«$name»: testu bat bi lekutan aldatu da. Biak gorde dira, bata '
+      'bestearen ondoan.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Beste programa batek arbel zuri hau aldatu du. Bertsio hura historian gorde da.';
+      'Beste programa batek arbel zuri hau aldatu du. Bertsio hura historian '
+      'gorde da.';
   @override
   String get whiteboardSaveFailed =>
       'Ezin izan da arbel zuria gorde. Niman berriro saiatuko da.';

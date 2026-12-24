@@ -6363,10 +6363,12 @@ final class HungarianStrings extends Strings {
   String get whiteboardUnreadable => 'Ez a tábla nem olvasható.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '„$name”: egy szöveg két helyen módosult. Mindkettő megmaradt, egymás mellett.';
+      '„$name”: egy szöveg két helyen módosult. Mindkettő megmaradt, egymás '
+      'mellett.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Egy másik program módosította ezt a táblát. Az a változat megmaradt az előzményekben.';
+      'Egy másik program módosította ezt a táblát. Az a változat megmaradt az '
+      'előzményekben.';
   @override
   String get whiteboardSaveFailed =>
       'A táblát nem sikerült menteni. A Niman újra megpróbálja.';

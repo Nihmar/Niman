@@ -6316,10 +6316,12 @@ final class DanishStrings extends Strings {
   String get whiteboardUnreadable => 'Denne whiteboard kunne ikke læses.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '„$name“: en tekst blev ændret to steder. Begge er bevaret, side om side.';
+      '„$name“: en tekst blev ændret to steder. Begge er bevaret, side om '
+      'side.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Et andet program ændrede denne whiteboard. Den version er gemt i historikken.';
+      'Et andet program ændrede denne whiteboard. Den version er gemt i '
+      'historikken.';
   @override
   String get whiteboardSaveFailed =>
       'Denne whiteboard kunne ikke gemmes. Niman prøver igen.';

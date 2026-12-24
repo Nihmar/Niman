@@ -6371,10 +6371,12 @@ final class SlovenianStrings extends Strings {
   String get whiteboardUnreadable => 'Te table ni bilo mogoče prebrati.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '»$name«: besedilo je bilo spremenjeno na dveh mestih. Ohranjeni sta obe različici, druga ob drugi.';
+      '»$name«: besedilo je bilo spremenjeno na dveh mestih. Ohranjeni sta obe '
+      'različici, druga ob drugi.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Drug program je spremenil to tablo. Tista različica je shranjena v zgodovini.';
+      'Drug program je spremenil to tablo. Tista različica je shranjena v '
+      'zgodovini.';
   @override
   String get whiteboardSaveFailed =>
       'Table ni bilo mogoče shraniti. Niman bo poskusil znova.';

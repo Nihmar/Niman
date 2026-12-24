@@ -6399,7 +6399,8 @@ final class SerbianStrings extends Strings {
   String get whiteboardUnreadable => 'Ову таблу није било могуће прочитати.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '„$name“: текст је промењен на два места. Задржана су оба, један поред другог.';
+      '„$name“: текст је промењен на два места. Задржана су оба, један поред '
+      'другог.';
   @override
   String get whiteboardChangedOnDisk =>
       'Други програм је променио ову таблу. Та верзија је сачувана у историји.';

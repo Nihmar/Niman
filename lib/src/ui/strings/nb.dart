@@ -6330,7 +6330,8 @@ final class NorwegianStrings extends Strings {
       '«$name»: en tekst ble endret to steder. Begge er beholdt, side om side.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Et annet program endret denne whiteboarden. Den versjonen er beholdt i historikken.';
+      'Et annet program endret denne whiteboarden. Den versjonen er beholdt i '
+      'historikken.';
   @override
   String get whiteboardSaveFailed =>
       'Denne whiteboarden kunne ikke lagres. Niman prøver igjen.';

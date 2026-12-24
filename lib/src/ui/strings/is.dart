@@ -6356,7 +6356,8 @@ final class IcelandicStrings extends Strings {
   String get whiteboardUnreadable => 'Ekki tókst að lesa þessa töflu.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '„$name“: texta var breytt á tveimur stöðum. Báðir eru geymdir, hlið við hlið.';
+      '„$name“: texta var breytt á tveimur stöðum. Báðir eru geymdir, hlið við '
+      'hlið.';
   @override
   String get whiteboardChangedOnDisk =>
       'Annað forrit breytti þessari töflu. Sú útgáfa er geymd í ferlinum.';

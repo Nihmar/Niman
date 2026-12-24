@@ -6447,10 +6447,12 @@ final class CatalanStrings extends Strings {
   String get whiteboardUnreadable => 'No s’ha pogut llegir aquesta pissarra.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '«$name»: un text s’ha canviat en dos llocs. Es conserven tots dos, l’un al costat de l’altre.';
+      '«$name»: un text s’ha canviat en dos llocs. Es conserven tots dos, l’un '
+      'al costat de l’altre.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Un altre programa ha canviat aquesta pissarra. Aquella versió es conserva a l’historial.';
+      'Un altre programa ha canviat aquesta pissarra. Aquella versió es '
+      'conserva a l’historial.';
   @override
   String get whiteboardSaveFailed =>
       'No s’ha pogut desar la pissarra. Niman ho tornarà a provar.';

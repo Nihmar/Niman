@@ -6424,10 +6424,12 @@ final class CroatianStrings extends Strings {
   String get whiteboardUnreadable => 'Ovu ploču nije bilo moguće pročitati.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '„$name”: tekst je promijenjen na dva mjesta. Zadržana su oba, jedan pokraj drugoga.';
+      '„$name”: tekst je promijenjen na dva mjesta. Zadržana su oba, jedan '
+      'pokraj drugoga.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Drugi je program promijenio ovu ploču. Ta je verzija sačuvana u povijesti.';
+      'Drugi je program promijenio ovu ploču. Ta je verzija sačuvana u '
+      'povijesti.';
   @override
   String get whiteboardSaveFailed =>
       'Ploču nije bilo moguće spremiti. Niman će pokušati ponovno.';

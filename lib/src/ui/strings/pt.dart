@@ -6398,13 +6398,16 @@ final class PortugueseStrings extends Strings {
   String get whiteboardUnreadable => 'Não foi possível ler este quadro branco.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '«$name»: um texto foi alterado em dois sítios. Ambos foram mantidos, lado a lado.';
+      '«$name»: um texto foi alterado em dois sítios. Ambos foram mantidos, '
+      'lado a lado.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Outro programa alterou este quadro branco. Essa versão está guardada no histórico.';
+      'Outro programa alterou este quadro branco. Essa versão está guardada no '
+      'histórico.';
   @override
   String get whiteboardSaveFailed =>
-      'Não foi possível guardar este quadro branco. O Niman vai tentar novamente.';
+      'Não foi possível guardar este quadro branco. O Niman vai tentar '
+      'novamente.';
   @override
   String get whiteboardGone =>
       'Este quadro branco já não está no disco. O seu conteúdo mantém-se aqui.';

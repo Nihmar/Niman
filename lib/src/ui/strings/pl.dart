@@ -6479,7 +6479,8 @@ final class PolishStrings extends Strings {
       '„$name”: tekst zmieniono w dwóch miejscach. Zachowano oba, obok siebie.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Inny program zmienił tę tablicę. Tamta wersja jest zachowana w historii.';
+      'Inny program zmienił tę tablicę. Tamta wersja jest zachowana w '
+      'historii.';
   @override
   String get whiteboardSaveFailed =>
       'Nie udało się zapisać tablicy. Niman spróbuje ponownie.';

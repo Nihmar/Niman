@@ -6393,10 +6393,12 @@ final class GalicianStrings extends Strings {
   String get whiteboardUnreadable => 'Non foi posible ler este encerado.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '«$name»: un texto cambiouse en dous sitios. Consérvanse os dous, un a carón do outro.';
+      '«$name»: un texto cambiouse en dous sitios. Consérvanse os dous, un a '
+      'carón do outro.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Outro programa cambiou este encerado. Esa versión consérvase no historial.';
+      'Outro programa cambiou este encerado. Esa versión consérvase no '
+      'historial.';
   @override
   String get whiteboardSaveFailed =>
       'Non foi posible gardar o encerado. Niman tentarao de novo.';
