@@ -2,15 +2,26 @@
 /// group drawn at its place, by how near the view is.
 library;
 
-import 'dart:io';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/links/note_preview_text.dart';
+import 'package:niman/src/markdown/render/embed_view.dart';
+import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/note_services.dart';
-import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_card_file.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_card_header.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_card_sources.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_colors.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_file_body.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_group_view.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_markdown.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_missing_card.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_picture.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
-import 'package:path/path.dart' as p;
+import 'package:niman/src/whiteboard/whiteboard_note_content.dart';
+import 'package:niman/src/whiteboard/whiteboard_outline.dart';
 
 /// How much of a card the zoom shows.
 enum WhiteboardCardDetail {
@@ -36,6 +47,8 @@ final class WhiteboardCardView extends StatelessWidget {
     this.preview,
     this.selected = false,
     this.onLookFor,
+    this.sources,
+    this.zoom = 1,
     super.key,
   });
 
@@ -48,278 +61,250 @@ final class WhiteboardCardView extends StatelessWidget {
   /// Tapped: opens a note's card, or selects a card.
   final VoidCallback onOpen;
 
-  /// The library's absolute root, for a picture card.
+  /// The library's absolute root.
   final String? root;
 
   /// What the library lends: links, previews, opening a note.
   final NoteServices services;
 
-  /// The note's first lines, for a file card that is a Markdown note.
+  /// The note's first lines, where the card has no [sources] to ask.
   final Future<NotePreviewText?>? preview;
 
-  /// Whether the card is selected.
+  /// Whether the card is selected: the links of its text are then followed,
+  /// where a tap on a card that is not selects it.
   final bool selected;
 
-  /// Asked to find a missing note's card again; falls back to [onOpen].
+  /// Asked to look for the card's file, which the library does not have.
   final VoidCallback? onLookFor;
 
-  Color? get _tint => whiteboardColor(node.color);
+  /// Where the cards of the surface find their files; without, a file is
+  /// taken to be where it is written, and no picture is drawn.
+  final WhiteboardCardSources? sources;
+
+  /// How much the surface scales the card: a picture is decoded for it.
+  final double zoom;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final tint = _tint;
     if (node.isGroup) {
-      return _group(context, scheme, tint);
-    }
-    final border = selected ? scheme.primary : scheme.outlineVariant;
-    return Material(
-      key: Key('whiteboard-card-${node.id}'),
-      color: tint == null
-          ? scheme.surfaceContainerHighest
-          : Color.alphaBlend(tint.withValues(alpha: 0.22), scheme.surface),
-      elevation: selected ? 3 : 1,
-      surfaceTintColor: Colors.transparent,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-        side: BorderSide(color: border, width: selected ? 2 : 1),
-      ),
-      child: InkWell(
+      return WhiteboardGroupView(
+        node: node,
+        showsName: detail != WhiteboardCardDetail.patch,
+        selected: selected,
         onTap: onOpen,
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: switch (detail) {
-            WhiteboardCardDetail.patch => const SizedBox.expand(),
-            WhiteboardCardDetail.title => _title(theme),
-            WhiteboardCardDetail.full => _full(context, theme, scheme),
+        sources: sources,
+        zoom: zoom,
+      );
+    }
+    if (!node.isFile || detail == WhiteboardCardDetail.patch) {
+      return _card(context, null);
+    }
+    final files = sources;
+    if (files != null) {
+      return ValueListenableBuilder<WhiteboardCardFile>(
+        valueListenable: files.fileOf(
+          node.file ?? '',
+          subpath: node.subpath,
+          content: detail == WhiteboardCardDetail.full,
+        ),
+        builder: (context, file, _) => _card(context, file),
+      );
+    }
+    return FutureBuilder<NotePreviewText?>(
+      future: preview,
+      builder: (context, read) => _card(
+        context,
+        WhiteboardCardFile.found(
+          node.file ?? '',
+          note: switch (read.data) {
+            final text? => WhiteboardNoteContent.of(
+              text.text,
+              path: node.file ?? '',
+            ),
+            null => null,
           },
         ),
       ),
     );
   }
 
-  Widget _group(BuildContext context, ColorScheme scheme, Color? tint) {
-    final label = node.label ?? '';
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onOpen,
-      child: Container(
-        key: Key('whiteboard-group-${node.id}'),
-        decoration: BoxDecoration(
-          color: tint == null
-              ? scheme.surfaceContainerLow.withValues(alpha: 0.55)
-              : tint.withValues(alpha: 0.16),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: selected
-                ? scheme.primary
-                : tint?.withValues(alpha: 0.65) ?? scheme.outlineVariant,
-            width: selected ? 2 : 1.2,
-          ),
-        ),
-        padding: const EdgeInsets.all(10),
-        child: detail == WhiteboardCardDetail.patch || label.isEmpty
-            ? const SizedBox.shrink()
-            : Align(
-                alignment: AlignmentDirectional.topStart,
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: scheme.onSurfaceVariant,
+  Widget _card(BuildContext context, WhiteboardCardFile? file) {
+    final scheme = Theme.of(context).colorScheme;
+    final tint = whiteboardColor(node.color);
+    final border = selected
+        ? scheme.primary
+        : tint?.withValues(alpha: 0.75) ?? scheme.outlineVariant;
+    final missing = file?.missing ?? false;
+    final picture = file == null ? null : _picture(file);
+    return Material(
+      key: Key('whiteboard-card-${node.id}'),
+      color: tint == null
+          ? scheme.surfaceContainerHighest
+          : Color.alphaBlend(tint.withValues(alpha: 0.22), scheme.surface),
+      elevation: missing
+          ? 0
+          : selected
+          ? 3
+          : 1,
+      surfaceTintColor: Colors.transparent,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: missing
+            ? BorderSide.none
+            : BorderSide(color: border, width: selected ? 2 : 1),
+      ),
+      child: InkWell(
+        onTap: onOpen,
+        child: missing
+            ? WhiteboardMissingCard(
+                id: node.id,
+                written: node.file ?? '',
+                border: selected ? scheme.primary : scheme.error,
+                full: detail == WhiteboardCardDetail.full,
+                onLookFor: onLookFor,
+              )
+            : picture ??
+                  Padding(
+                    padding: const EdgeInsets.all(10),
+                    child: switch (detail) {
+                      WhiteboardCardDetail.patch => const SizedBox.expand(),
+                      WhiteboardCardDetail.title => _title(file, tint),
+                      WhiteboardCardDetail.full => _full(context, file, tint),
+                    },
                   ),
-                ),
-              ),
       ),
     );
   }
 
-  Widget _title(ThemeData theme) {
-    final title = switch (node.type) {
-      'text' => _firstLine(node.text ?? ''),
-      'file' => _fileName(node.file ?? ''),
-      'link' => node.url ?? '',
-      _ => '',
+  /// The card of a picture is the picture, near or far.
+  Widget? _picture(WhiteboardCardFile file) {
+    final path = file.path;
+    if (path == null || !EmbedView.imageExtensions.hasMatch(path)) return null;
+    final absolute = sources?.absolute(path);
+    if (absolute == null) return null;
+    return WhiteboardPicture(
+      path: absolute,
+      zoom: zoom,
+      label: whiteboardFileName(path),
+      placeholder: Padding(
+        padding: const EdgeInsets.all(10),
+        child: WhiteboardFileBody(written: path, file: file),
+      ),
+    );
+  }
+
+  Widget _title(WhiteboardCardFile? file, Color? tint) {
+    final title = switch (file?.note?.title) {
+      final title? => title,
+      null when node.isLink => _pageTitle,
+      null => whiteboardNodeName(node),
     };
-    if (title.isEmpty) return const SizedBox.shrink();
+    if (title.isEmpty) return const SizedBox.expand();
     return Align(
       alignment: AlignmentDirectional.topStart,
-      child: Text(
-        title,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: theme.textTheme.titleSmall?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-
-  Widget _full(BuildContext context, ThemeData theme, ColorScheme scheme) =>
-      switch (node.type) {
-        'text' => _textCard(theme, scheme),
-        'file' => _fileCard(context, theme, scheme),
-        'link' => _linkCard(theme, scheme),
-        _ => const SizedBox.shrink(),
-      };
-
-  Widget _textCard(ThemeData theme, ColorScheme scheme) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Expanded(
-        child: Text(
-          node.text ?? '',
-          maxLines: 8,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.bodyMedium?.copyWith(height: 1.3),
-        ),
-      ),
-    ],
-  );
-
-  Widget _fileCard(BuildContext context, ThemeData theme, ColorScheme scheme) {
-    final file = node.file ?? '';
-    final lower = file.toLowerCase();
-    final title = _fileName(file);
-    if (root != null && _isPicture(lower)) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(6),
-        child: Image.file(
-          File(p.join(root!, file)),
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stack) => _fileMissing(theme, scheme),
-        ),
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(
-              _isNote(lower)
-                  ? Icons.description_outlined
-                  : Icons.insert_drive_file_outlined,
-              size: 16,
-              color: scheme.onSurfaceVariant,
-            ),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
-        if (_isNote(lower)) ...[
-          const SizedBox(height: 6),
-          Expanded(child: _notePreview(theme, scheme)),
-        ],
-      ],
-    );
-  }
-
-  Widget _notePreview(ThemeData theme, ColorScheme scheme) {
-    final future = preview;
-    if (future == null) return const SizedBox.shrink();
-    return FutureBuilder<NotePreviewText?>(
-      future: future,
-      builder: (context, snapshot) {
-        final value = snapshot.data;
-        if (value == null) {
-          if (snapshot.connectionState == ConnectionState.done) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  AppStrings.whiteboardNoteMissing,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: scheme.error,
-                  ),
-                ),
-                TextButton(
-                  key: Key('whiteboard-look-for-${node.id}'),
-                  onPressed: onLookFor ?? onOpen,
-                  style: TextButton.styleFrom(
-                    padding: EdgeInsets.zero,
-                    minimumSize: const Size(0, 24),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  child: Text(AppStrings.whiteboardLookFor),
-                ),
-              ],
-            );
-          }
-          return const SizedBox.shrink();
-        }
-        return Text(
-          value.text.trim(),
-          maxLines: 6,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: scheme.onSurfaceVariant,
-            height: 1.3,
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _linkCard(ThemeData theme, ColorScheme scheme) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Row(
-        children: [
-          Icon(Icons.link, size: 16, color: scheme.onSurfaceVariant),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(
-              node.url ?? '',
+      child: node.isText
+          ? _TextTitle(title)
+          : WhiteboardCardHeader(
+              icon: node.isLink
+                  ? Icons.public_outlined
+                  : fileIconFor(file?.path ?? node.file ?? ''),
+              iconColor: tint,
+              title: title,
               maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall,
+            ),
+    );
+  }
+
+  Widget _full(BuildContext context, WhiteboardCardFile? file, Color? tint) {
+    if (node.isText) return _text(context);
+    if (node.isLink) return _page(context, tint);
+    if (file == null) return const SizedBox.expand();
+    return WhiteboardFileBody(
+      written: node.file ?? '',
+      file: file,
+      sources: sources,
+      tint: tint,
+    );
+  }
+
+  Widget _text(BuildContext context) {
+    final files = sources;
+    final follows = selected && files != null;
+    return WhiteboardMarkdown(
+      text: node.text ?? '',
+      mathCache: files?.mathCache,
+      embedResolver: files?.embedOf,
+      onLink: follows
+          ? (href) => unawaited(
+              openWhiteboardHref(
+                context,
+                href,
+                sources: files,
+                services: services,
+              ),
+            )
+          : null,
+      onWikiLink: follows
+          ? (inner) => unawaited(
+              openWhiteboardWikiLink(
+                context,
+                inner,
+                sources: files,
+                services: services,
+              ),
+            )
+          : null,
+    );
+  }
+
+  /// What a page is called: the title the file has for it, else its host.
+  /// Nothing is downloaded to find one.
+  String get _pageTitle => switch (node.extra['title']) {
+    final String title when title.trim().isNotEmpty => title.trim(),
+    _ => whiteboardHostOf(node.url ?? ''),
+  };
+
+  Widget _page(BuildContext context, Color? tint) {
+    final theme = Theme.of(context);
+    return SingleChildScrollView(
+      // Cut at the end of the card, however small, rather than scrolled.
+      physics: const NeverScrollableScrollPhysics(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          WhiteboardCardHeader(
+            icon: Icons.public_outlined,
+            iconColor: tint,
+            title: _pageTitle,
+          ),
+          const SizedBox(height: 6),
+          Text(
+            node.url ?? '',
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            textDirection: TextDirection.ltr,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],
       ),
-    ],
-  );
-
-  Widget _fileMissing(ThemeData theme, ColorScheme scheme) =>
-      Center(child: Icon(Icons.broken_image_outlined, color: scheme.error));
-
-  static bool _isPicture(String path) => const [
-    '.png',
-    '.jpg',
-    '.jpeg',
-    '.gif',
-    '.webp',
-    '.bmp',
-  ].any(path.endsWith);
-
-  static bool _isNote(String path) =>
-      path.endsWith('.md') || path.endsWith('.markdown');
-
-  static String _fileName(String file) =>
-      p.posix.basenameWithoutExtension(file);
-
-  static String _firstLine(String text) {
-    for (final line in text.split('\n')) {
-      final clean = line.trim();
-      if (clean.isNotEmpty) return clean;
-    }
-    return '';
+    );
   }
+}
+
+final class _TextTitle extends StatelessWidget {
+  const new(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    title,
+    maxLines: 2,
+    overflow: TextOverflow.ellipsis,
+    style: Theme.of(context).textTheme.titleSmall
+        ?.copyWith(fontWeight: FontWeight.w600),
+  );
 }

@@ -6428,6 +6428,45 @@ final class SpanishStrings extends Strings {
   @override
   String get whiteboardLookFor => 'Look for it';
   @override
+  String get whiteboardEditText => 'Edit the text';
+  @override
+  String get whiteboardFileMissing => 'File not found';
+  @override
+  String get whiteboardKindText => 'Text';
+  @override
+  String get whiteboardKindNote => 'Note';
+  @override
+  String get whiteboardKindPicture => 'Picture';
+  @override
+  String get whiteboardKindBook => 'Book';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Comic';
+  @override
+  String get whiteboardKindAudio => 'Audio';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Whiteboard';
+  @override
+  String get whiteboardKindFile => 'File';
+  @override
+  String get whiteboardKindPage => 'Web page';
+  @override
+  String get whiteboardKindGroup => 'Group';
+  @override
+  String get whiteboardKindOther => 'Card';
+  @override
+  String get whiteboardEmptyText => 'Empty text';
+  @override
+  String get whiteboardUnnamedGroup => 'Group without a name';
+  @override
+  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'This address is not a web page. Another app will open it:';
+  @override
   String get whiteboardConnectPrompt => 'Tap the card it leads to';
   @override
   String get kanbanColumnTodo => 'Por hacer';

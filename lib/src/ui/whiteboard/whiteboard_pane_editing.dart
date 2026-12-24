@@ -121,14 +121,13 @@ extension _WhiteboardEditing on _WhiteboardPaneState {
   Future<void> _activateNode(WhiteboardNode node) async {
     if (node.isText) {
       await _editText(node);
-    } else if (node.isLink) {
-      final url = Uri.tryParse(node.url ?? '');
-      if (url != null && url.hasScheme) await launchUrl(url);
-    } else if (node.isFile) {
-      final file = node.file ?? '';
-      if (file.isEmpty) return;
-      final anchor = node.subpath?.replaceFirst('#', '');
-      widget.services.onOpenNote?.call(file, anchor);
+    } else {
+      await openWhiteboardNode(
+        context,
+        node,
+        sources: _sources,
+        services: widget.services,
+      );
     }
   }
 

@@ -8,12 +8,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/links/library_links.dart';
-import 'package:niman/src/links/note_preview_text.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/workspace/note_memento.dart';
+
+import '../fakes/fake_link_source.dart';
 
 const _board = '''
 {
@@ -41,7 +42,7 @@ final class _Services {
       onOpenNote: (path, anchor) => opened.add(path),
       findNotes: findNotes,
       createMissingNote: createMissingNote,
-      linkSource: linkSource ?? _Links(),
+      linkSource: linkSource ?? _links(),
       saveNote: (path, content, {required editSession, expected}) async {
         saved.add((path, content));
         return null;
@@ -60,11 +61,10 @@ final class _Services {
   late final NoteServices services;
 }
 
-final class _Links extends Fake implements LibraryLinks {
-  @override
-  Future<NotePreviewText?> previewText(String path) async =>
-      NotePreviewText.of('# Other\n\nThe rest of the note.');
-}
+/// The library of the whiteboard: one note.
+FakeLinkSource _links() =>
+    FakeLinkSource(notes: ['Notes/Other.md'])
+      ..previews['Notes/Other.md'] = '# Other\n\nThe rest of the note.';
 
 Widget _host(WhiteboardPane pane) => MaterialApp(
   home: Scaffold(body: SizedBox(width: 900, height: 600, child: pane)),
@@ -93,8 +93,11 @@ void main() {
     expect(find.byKey(const Key('whiteboard-card-a')), findsOne);
     expect(find.byKey(const Key('whiteboard-card-b')), findsOne);
     expect(find.byKey(const Key('whiteboard-group-g')), findsOne);
-    expect(find.text('First card'), findsOne);
-    expect(find.textContaining('The rest of the note'), findsOne);
+    expect(find.text('First card', findRichText: true), findsOne);
+    expect(
+      find.textContaining('The rest of the note', findRichText: true),
+      findsOne,
+    );
     expect(find.byKey(const Key('whiteboard-arrows')), findsOne);
     // A tap selects the card; a second tap opens its note.
     await tester.tap(find.byKey(const Key('whiteboard-card-b')));
@@ -460,7 +463,7 @@ void main() {
   testWidgets('a missing note card says so and offers to look for it', (
     tester,
   ) async {
-    final h = _Services(linkSource: _MissingLinks());
+    final h = _Services(linkSource: FakeLinkSource());
     addTearDown(h.tracker.dispose);
     await tester.pumpWidget(
       _host(
@@ -622,9 +625,4 @@ void main() {
     expect(doc.edges.last.fromNode, 'a');
     expect(doc.edges.last.toNode, 'b');
   });
-}
-
-final class _MissingLinks extends Fake implements LibraryLinks {
-  @override
-  Future<NotePreviewText?> previewText(String path) async => null;
 }

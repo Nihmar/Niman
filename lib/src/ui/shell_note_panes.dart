@@ -375,6 +375,8 @@ final class ShellNotePanes {
     onOpenNote: openNote,
     findNotes: (query) =>
         controller.ops?.notesNamed(query) ?? Future.value(const <String>[]),
+    bookAt: controller.librarySettings.shelf?.bookAt,
+    bookCovers: controller.librarySettings.shelf?.covers.request,
     features: controller.librarySettings.features,
     unsavedTracker: unsaved,
     closedHistories: ClosedNoteHistories.shared,
@@ -384,6 +386,7 @@ final class ShellNotePanes {
     createNote: noteSaverFor(controller),
     createNoteStream: noteStreamSaverFor(controller),
     createMissingNote: missingNoteCreatorFor(controller),
+    newItemLocation: settings.editor.newItemLocation,
     keepFindOptions: settings.setFindOptions,
     saveDiagram: _diagrams.save,
   );

@@ -6401,6 +6401,45 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardLookFor => 'Look for it';
   @override
+  String get whiteboardEditText => 'Modifica il testo';
+  @override
+  String get whiteboardFileMissing => 'File non trovato';
+  @override
+  String get whiteboardKindText => 'Testo';
+  @override
+  String get whiteboardKindNote => 'Nota';
+  @override
+  String get whiteboardKindPicture => 'Immagine';
+  @override
+  String get whiteboardKindBook => 'Libro';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Fumetto';
+  @override
+  String get whiteboardKindAudio => 'Audio';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Lavagna';
+  @override
+  String get whiteboardKindFile => 'File';
+  @override
+  String get whiteboardKindPage => 'Pagina web';
+  @override
+  String get whiteboardKindGroup => 'Gruppo';
+  @override
+  String get whiteboardKindOther => 'Scheda';
+  @override
+  String get whiteboardEmptyText => 'Testo vuoto';
+  @override
+  String get whiteboardUnnamedGroup => 'Gruppo senza nome';
+  @override
+  String get whiteboardOpenAddressTitle => "Aprire con un'altra app?";
+  @override
+  String get whiteboardOpenAddressBody =>
+      "Questo indirizzo non è una pagina web. Lo aprirà un'altra app:";
+  @override
   String get whiteboardConnectPrompt => 'Tap the card it leads to';
   @override
   String get kanbanColumnTodo => 'Da fare';
