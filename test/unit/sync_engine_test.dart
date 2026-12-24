@@ -34,6 +34,21 @@ import '../fakes/fake_sync_secret_store.dart';
 import '../fakes/fake_webdav_server.dart';
 import '../fakes/undetachable_http_client.dart';
 
+/// Counts the connections the test's own isolate opens: the one that stands
+/// for the app's. A worker isolate has overrides of its own, so its
+/// connections do not count.
+final class _ConnectionCounter extends HttpOverrides {
+  int opened = 0;
+
+  @override
+  HttpClient createHttpClient(SecurityContext? context) =>
+      super.createHttpClient(context)
+        ..connectionFactory = (uri, proxyHost, proxyPort) {
+          opened++;
+          return Socket.startConnect(uri.host, uri.port);
+        };
+}
+
 /// One device: its own library folder, index, app database and engine,
 /// all pointed at the same server.
 final class _Device {
@@ -238,6 +253,23 @@ void main() {
       expect((await a.store.destination(a.path))!.lastError, isNull);
     },
   );
+
+  test('a run asks and reads the listings on a worker isolate', () async {
+    final counter = _ConnectionCounter();
+    final saved = HttpOverrides.current;
+    HttpOverrides.global = counter;
+    addTearDown(() => HttpOverrides.global = saved);
+    a.write('Notes/Plan.md', 'plan');
+    await a.sync();
+    expect(counter.opened, greaterThan(0), reason: 'the probe is asked here');
+
+    counter.opened = 0;
+    server.requests.clear();
+    final second = await a.sync();
+    expect(second.summary(), 'nothing to do');
+    expect(server.requests.map((r) => r.method), contains('PROPFIND'));
+    expect(counter.opened, 0, reason: 'nothing of the run was asked here');
+  });
 
   test(
     'an edit travels to the other device, keeping history and the base',
@@ -655,6 +687,35 @@ void main() {
       expect((await b.sync()).summary(), 'nothing to do');
     },
   );
+
+  // The walk asks for the state files by name when the listing hides their
+  // folder. Finding the first made the folder count as listed, so the others
+  // were never asked for: each read as gone from the server, was planned as an
+  // upload, and was skipped by the look before the PUT, on every run.
+  test('every library state file is found on a server whose listing hides dot '
+      'folders', () async {
+    server
+      ..hideDotEntries = true
+      ..preconditions = false;
+    const reading = '.niman/reading.json';
+    const home = '.niman/home.json';
+    a
+      ..write('.niman/settings.json', '{"historyVersions": 3}')
+      ..write(reading, '{"Books/a.epub": {"at": 1, "progress": 0.1}}')
+      ..write(home, '{"tiles": {}}');
+    expect((await a.sync()).skipped, isEmpty);
+
+    final again = await a.sync();
+    expect(again.skipped, isEmpty, reason: again.summary());
+    expect(again.summary(), 'nothing to do');
+
+    // A device that has a copy of its own of one, and none of the other.
+    b.write(home, '{"tiles": {}}');
+    final other = await b.sync();
+    expect(other.skipped, isEmpty, reason: other.summary());
+    expect(b.read(reading), a.read(reading));
+    expect((await b.sync()).summary(), 'nothing to do');
+  });
 
   // #723: a note rewritten while the run reads it — after the scan hashed
   // it, with the same size and the same mtime, so the state guard cannot

@@ -5,13 +5,10 @@ library;
 import 'dart:io';
 
 import 'package:drift/native.dart';
-// A connection on its own isolate reports what failed over there wrapped in
-// DriftRemoteException, with the sqlite error behind it.
-// ignore: experimental_member_use
-import 'package:drift/remote.dart' show DriftRemoteException;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/book_index_database.dart';
 import 'package:niman/src/db/index_database.dart' show indexDatabaseSetup;
+import 'package:niman/src/db/sqlite_cause.dart';
 import 'package:path/path.dart' as p;
 
 /// The books' file beside [indexFile], the library's index: the same name,
@@ -41,15 +38,8 @@ Future<BookIndexDatabase> openBookIndexFile(File file) async {
   try {
     return await open();
   } on Object catch (error) {
-    final cause = switch (error) {
-      final SqliteException sqlite => sqlite,
-      final DriftRemoteException remote
-          when remote.remoteCause is SqliteException =>
-        remote.remoteCause as SqliteException,
-      _ => null,
-    };
-    // SQLITE_CORRUPT and SQLITE_NOTADB.
-    if (cause == null || (cause.resultCode != 11 && cause.resultCode != 26)) {
+    final cause = sqliteCauseOf(error);
+    if (cause == null || !isDamagedFile(cause)) {
       rethrow;
     }
     const AppLogger(name: 'books')

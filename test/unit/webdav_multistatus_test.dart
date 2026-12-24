@@ -177,6 +177,47 @@ void main() {
     );
   });
 
+  test('only what is named where it belongs is read', () {
+    const body = '''
+<d:multistatus xmlns:d="DAV:" xmlns:z="urn:z" xmlns:o="http://owncloud.org/ns">
+<d:sync-token>t</d:sync-token>
+<d:response>
+<z:href>/webdav/My%20Notes/wrong.md</z:href>
+<d:href>/webdav/My%20Notes/a.md</d:href>
+<d:href>/webdav/My%20Notes/second.md</d:href>
+<d:propstat><d:prop>
+<z:getetag>"other"</z:getetag>
+<z:box><d:getetag>"nested"</d:getetag></z:box>
+<d:getetag><![CDATA["a&b"]]></d:getetag><d:getetag>"twice"</d:getetag>
+<d:fileid>7</d:fileid><o:fileid> 8 </o:fileid>
+<d:resourcetype><z:collection/><d:principal><d:collection/></d:principal></d:resourcetype>
+</d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat>
+<d:propstat><d:prop><d:getetag>"later"</d:getetag>
+<d:getcontentlength>5</d:getcontentlength></d:prop></d:propstat>
+</d:response></d:multistatus>''';
+    final item = parseMultistatus(body, base).single;
+    expect(item.path, 'a.md');
+    expect(item.etag, '"a&b"');
+    expect(item.fileId, '8');
+    expect(item.size, 5);
+    expect(item.isCollection, isFalse);
+  });
+
+  test('a document cut short is a protocol failure, not a short listing', () {
+    const whole = '''
+<d:multistatus xmlns:d="DAV:"><d:response><d:href>/webdav/My%20Notes/a</d:href>
+</d:response><d:response><d:href>/webdav/My%20Notes/b</d:href></d:response>
+</d:multistatus>''';
+    expect(parseMultistatus(whole, base), hasLength(2));
+    for (final end in ['<d:response><d:href>/webdav/My%20Notes/b', '</d:mul']) {
+      expect(
+        () =>
+            parseMultistatus(whole.substring(0, whole.indexOf(end) + 3), base),
+        throwsA(isA<WebDavProtocolFailure>()),
+      );
+    }
+  });
+
   // #163: some servers answer a PROPFIND for a missing path with a 207.
   test('a response that answers for nothing is not an item', () {
     const body = '''

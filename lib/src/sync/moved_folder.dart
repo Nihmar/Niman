@@ -1,4 +1,4 @@
-import 'package:niman/src/sync/sync_run_context.dart';
+import 'package:niman/src/sync/sync_scanner.dart' show SyncScan;
 
 /// The folder a remote move of the file [from] to [to] took with it, when
 /// the run's scan shows that folder emptied out: null when the move says
@@ -22,10 +22,11 @@ import 'package:niman/src/sync/sync_run_context.dart';
 /// note moved elsewhere reads the same as its rename, and is carried as
 /// one.
 ({String from, String to})? movedFolder(
-  SyncRunContext c,
+  SyncScan scan,
   String from,
-  String to,
-) {
+  String to, {
+  Map<String, String> localSha = const {},
+}) {
   final source = from.split('/');
   final target = to.split('/');
   if (source.last != target.last) return null;
@@ -45,12 +46,12 @@ import 'package:niman/src/sync/sync_run_context.dart';
     return null;
   }
   final under = '$folder/';
-  if (c.remote.keys.any((path) => path.startsWith(under))) return null;
-  for (final MapEntry(key: path, value: state) in c.local.entries) {
+  if (scan.remote.keys.any((path) => path.startsWith(under))) return null;
+  for (final MapEntry(key: path, value: state) in scan.local.entries) {
     if (!path.startsWith(under)) continue;
-    final row = c.rows[path];
+    final row = scan.rows[path];
     if (row == null) return null;
-    final sha = state.sha256 ?? c.localSha[path];
+    final sha = state.sha256 ?? localSha[path];
     final unchanged =
         (state.size == row.localSize && state.mtimeMs == row.localMtimeMs) ||
         sha == row.localSha256;

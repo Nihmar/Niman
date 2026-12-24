@@ -1,14 +1,10 @@
 import 'dart:io' show HttpDate, HttpException;
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/sync/webdav/multistatus_reader.dart';
+import 'package:niman/src/sync/webdav/multistatus_response.dart';
 import 'package:niman/src/sync/webdav/webdav_failure.dart';
-import 'package:xml/xml.dart';
-
-/// The `DAV:` namespace.
-const String davNamespace = 'DAV:';
-
-/// The ownCloud / Nextcloud namespace (`oc:fileid`, `oc:checksums`).
-const String ocNamespace = 'http://owncloud.org/ns';
+import 'package:xml/xml.dart' show XmlException;
 
 /// The PROPFIND body the client sends: the properties the sync reads, by
 /// name. Never `allprop`, which makes some servers compute expensive
@@ -156,101 +152,77 @@ List<WebDavResource> parseMultistatus(
   Uri base, {
   void Function(String href)? onSkipped,
 }) {
-  final XmlDocument document;
+  final List<MultistatusResponse> responses;
   try {
-    document = XmlDocument.parse(body);
+    responses = MultistatusReader.read(
+      body,
+      onWrongRoot: (name) =>
+          throw WebDavProtocolFailure('expected a multistatus, got <$name>'),
+    );
   } on XmlException catch (e) {
     throw WebDavProtocolFailure('unparsable multistatus: ${e.message}');
   }
-  final root = document.rootElement;
-  if (!_isDav(root, 'multistatus')) {
-    throw WebDavProtocolFailure(
-      'expected a multistatus, got <${root.localName}>',
-    );
-  }
+  final hrefs = [for (final response in responses) response.href?.trim() ?? ''];
+  // Resolved once each: which prefix the server leaves off is asked of all of
+  // them, once per segment of the base.
+  final paths = [for (final href in hrefs) _hrefSegments(href, base)];
   final baseSegments = _segments(base);
-  final responses = _children(root, 'response').toList();
-  final hrefs = <String?>[
-    for (final response in responses)
-      _children(response, 'href').firstOrNull?.innerText.trim(),
-  ];
-  final expected = baseSegments.sublist(_prefixDrop(hrefs, base, baseSegments));
+  final expected = baseSegments.sublist(_prefixDrop(paths, baseSegments));
   final resources = <WebDavResource>[];
   for (var i = 0; i < responses.length; i++) {
     final response = responses[i];
     final href = hrefs[i];
-    if (href == null || href.isEmpty) continue;
-    final relative = _relativePath(href, base, expected);
+    if (href.isEmpty) continue;
+    final relative = _relativePath(paths[i], expected);
     if (relative == null) {
       onSkipped?.call(href);
       continue;
     }
     if (!_answers(response)) continue;
-    final props = <XmlElement>[
-      for (final propstat in _children(response, 'propstat'))
-        if (_isOk(propstat))
-          for (final prop in _children(propstat, 'prop')) ...prop.childElements,
-    ];
-    XmlElement? find(String local, [String namespace = davNamespace]) {
-      for (final prop in props) {
-        if (prop.localName == local &&
-            (prop.namespaceUri == namespace || prop.namespaceUri == null)) {
-          return prop;
-        }
-      }
-      return null;
+    final answered = response.propstats.where((p) => _isOk(p.status));
+    // The first propstat that has the property, as the server ordered them.
+    MultistatusPropstat? holding(String name) => answered
+        .where((propstat) => propstat.properties.containsKey(name))
+        .firstOrNull;
+    String? text(String name) {
+      final value = holding(name)?.properties[name]?.trim();
+      return value == null || value.isEmpty ? null : value;
     }
 
-    final resourceType = find('resourcetype');
-    final isCollection =
-        (resourceType != null &&
-            _children(resourceType, 'collection').isNotEmpty) ||
-        href.endsWith('/');
     resources.add(
       WebDavResource(
         path: relative,
-        isCollection: isCollection,
-        etag: _text(find('getetag')),
-        size: int.tryParse(_text(find('getcontentlength')) ?? ''),
-        modified: _date(_text(find('getlastmodified'))),
-        fileId: _text(find('fileid', ocNamespace)),
-        checksums: _checksums(find('checksums', ocNamespace)),
+        isCollection:
+            (holding('resourcetype')?.isCollection ?? false) ||
+            href.endsWith('/'),
+        etag: text('getetag'),
+        size: int.tryParse(text('getcontentlength') ?? ''),
+        modified: _date(text('getlastmodified')),
+        fileId: text('fileid'),
+        checksums: _checksums(text('checksums')),
       ),
     );
   }
   return resources;
 }
 
-bool _isDav(XmlElement element, String local) =>
-    element.localName == local &&
-    (element.namespaceUri == davNamespace || element.namespaceUri == null);
+/// The three digits of a `status` line (`HTTP/1.1 200 OK`).
+final _statusCode = RegExp(r'\s(\d{3})\b');
 
-Iterable<XmlElement> _children(XmlElement parent, String local) =>
-    parent.childElements.where((e) => _isDav(e, local));
-
-/// Whether a propstat's `status` is a 2xx (most say `HTTP/1.1 200 OK`).
-bool _isOk(XmlElement propstat) => _okStatus(propstat);
-
-/// Whether [element]'s own `status`, when it has one, is a 2xx.
-bool _okStatus(XmlElement element) {
-  final status = _children(element, 'status').firstOrNull?.innerText;
+/// Whether a `status` line, when there is one, is a 2xx.
+bool _isOk(String? status) {
   if (status == null) return true;
-  final code = RegExp(r'\s(\d{3})\b').firstMatch(' $status')?.group(1);
+  final code = _statusCode.firstMatch(' $status')?.group(1);
   return code != null && code.startsWith('2');
 }
 
 /// Whether a `response` answers for a resource that is there: its own
 /// status (RFC 4918 lets a response carry one instead of propstats) is a
 /// 2xx, and when it has propstats, at least one of them succeeded.
-bool _answers(XmlElement response) {
-  if (!_okStatus(response)) return false;
-  final propstats = _children(response, 'propstat').toList();
-  return propstats.isEmpty || propstats.any(_isOk);
-}
-
-String? _text(XmlElement? element) {
-  final text = element?.innerText.trim();
-  return text == null || text.isEmpty ? null : text;
+bool _answers(MultistatusResponse response) {
+  if (!_isOk(response.status)) return false;
+  final propstats = response.propstats;
+  return propstats.isEmpty || propstats.any((p) => _isOk(p.status));
 }
 
 DateTime? _date(String? text) {
@@ -262,11 +234,13 @@ DateTime? _date(String? text) {
   }
 }
 
-/// `<oc:checksum>SHA1:ab MD5:cd</oc:checksum>` → `{sha1: ab, md5: cd}`.
-Map<String, String> _checksums(XmlElement? element) {
-  if (element == null) return const {};
+final _whitespace = RegExp(r'\s+');
+
+/// `SHA1:ab MD5:cd` → `{sha1: ab, md5: cd}`.
+Map<String, String> _checksums(String? text) {
+  if (text == null) return const {};
   final result = <String, String>{};
-  for (final token in element.innerText.split(RegExp(r'\s+'))) {
+  for (final token in text.split(_whitespace)) {
     final colon = token.indexOf(':');
     if (colon <= 0 || colon == token.length - 1) continue;
     result[token.substring(0, colon).toLowerCase()] = token
@@ -293,19 +267,18 @@ final _badEscape = RegExp('%(?![0-9a-fA-F]{2})');
 /// Chosen as the drop that places the most hrefs inside the
 /// destination, ties going to the smallest — so a server that needs no
 /// allowance keeps the exact match, and one href cannot move the
-/// mapping for the rest. The last segment of [base] is never dropped:
+/// mapping for the rest. The last segment of the base is never dropped:
 /// the destination folder's own name always has to appear, so this
 /// widens what counts as inside the destination by a known prefix
 /// rather than accepting anything the server cares to name.
-int _prefixDrop(List<String?> hrefs, Uri base, List<String> baseSegments) {
+int _prefixDrop(List<List<String>?> paths, List<String> baseSegments) {
   var best = 0;
   var bestMatches = -1;
   for (var drop = 0; drop < baseSegments.length; drop++) {
     final expected = baseSegments.sublist(drop);
     var matches = 0;
-    for (final href in hrefs) {
-      if (href == null || href.isEmpty) continue;
-      if (_relativePath(href, base, expected) != null) matches++;
+    for (final path in paths) {
+      if (_isUnder(path, expected)) matches++;
     }
     if (matches > bestMatches) {
       bestMatches = matches;
@@ -315,18 +288,26 @@ int _prefixDrop(List<String?> hrefs, Uri base, List<String> baseSegments) {
   return best;
 }
 
-String? _relativePath(String href, Uri base, List<String> expected) {
-  if (_badEscape.hasMatch(href)) return null;
-  final Uri resolved;
+/// The decoded path segments [href] names, seen from [base], or null for an
+/// href that is empty or no URL.
+List<String>? _hrefSegments(String href, Uri base) {
+  if (href.isEmpty || _badEscape.hasMatch(href)) return null;
   try {
-    resolved = base.resolve(href);
+    return _segments(base.resolve(href));
   } on FormatException {
     return null;
   }
-  final segments = _segments(resolved);
-  if (segments.length < expected.length) return null;
-  for (var i = 0; i < expected.length; i++) {
-    if (segments[i] != expected[i]) return null;
-  }
-  return segments.sublist(expected.length).join('/');
 }
+
+/// Whether [path] is [folder] or lies in it.
+bool _isUnder(List<String>? path, List<String> folder) {
+  if (path == null || path.length < folder.length) return false;
+  for (var i = 0; i < folder.length; i++) {
+    if (path[i] != folder[i]) return false;
+  }
+  return true;
+}
+
+/// [path] below the [expected] segments, or null when it is elsewhere.
+String? _relativePath(List<String>? path, List<String> expected) =>
+    _isUnder(path, expected) ? path!.sublist(expected.length).join('/') : null;

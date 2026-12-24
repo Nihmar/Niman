@@ -408,7 +408,11 @@ on).
 `dart:io` `HttpClient`, no WebDAV package. The `xml` package (already
 in the lock file through other packages) becomes a direct dependency
 for multistatus parsing: servers pick their own namespace prefixes
-(`D:`, `d:`, `lp1:`), which a hand parser gets wrong. The client:
+(`D:`, `d:`, `lp1:`), which a hand parser gets wrong. The answer is read by
+its events (`multistatus_reader.dart`), never as a document tree: a folder of
+6,000 files is over 2 MB of XML, and the tree of it took more than twice the
+time (270 ms against 120 ms on the development PC, compiled) and all the
+garbage. The client:
 
 - takes a base URL, user and password; Basic auth sent preemptively
   (no challenge round trip per request), never logged;
@@ -489,8 +493,9 @@ it, upload a local file — and the counters and the cancel that go with them.
 - **Cancel.** A run that stops cancels the transfers: the worker closes its
   client, the requests in flight fail as retryable, and the downloads among
   them remove their temp files.
-- The small requests (`PROPFIND`, `MKCOL`, `DELETE`, `MOVE`, the probe) stay
-  on the run's own client.
+- The small requests of a step (`PROPFIND` of one path, `MKCOL`, `DELETE`,
+  `MOVE`, the probe) stay on the run's own client. The listings of a scan are
+  not small: they belong to the survey below.
 
 ### The engine (`lib/src/sync/sync_engine.dart`)
 
@@ -502,7 +507,22 @@ one runs joins it and gets the same report, saying that it joined.
    older than 30 days, the probe runs and stores them. Then, before
    anything looks at the files, the downloads an earlier run left
    unfinished are settled ("How a new file is written").
-2. **Scan:** the local tree off the UI isolate (size + mtime, dot
+2. **Survey** (`lib/src/sync/survey/`): steps 3 and 4, with the reading of the
+   agreed rows, run on **one worker isolate per run** (`surveyOnWorker`),
+   full or quick. Their cost grows with the library and not with what
+   changed, and on the UI isolate it was paid once a minute and at each
+   pause of the typing: on a phone with 12,800 files each listing of a folder
+   of 6,000 held the frames for 600 ms, reading the rows for 146, each
+   planning for about 50, and the text the user was typing had to catch up
+   (2026-12-24). The worker builds a client of its own from
+   `WebDavClientConfig` and reads the sync state over the app's one database
+   connection (`SyncStore.shareConnection`). What comes back is the plan and,
+   of both sides, only the entries at the plan's paths (`SyncSurvey`), so a
+   run with nothing to do brings back next to nothing. A failure crosses as
+   the same `WebDavFailure`, the times and bytes spent are told also then,
+   and the log lines are forwarded. A client over an injected `HttpClient`
+   (a test's) surveys inline, through the same `SyncSurveyor`.
+3. **Scan:** the local tree off the UI isolate (size + mtime, dot
    folders skipped except `.niman`), the remote tree with `Depth: 1` per
    folder. A missing remote folder stops the run — it never reads as an
    empty one. Some servers (or the proxy in front of them) leave dot
@@ -510,15 +530,17 @@ one runs joins it and gets the same report, saying that it joined.
    that did not see `.niman/` asks for the library state files
    by name (`Depth: 0`): otherwise the look before the upload finds a file
    the scan said was not there, and the upload is skipped as "changed
-   during the sync" on every run.
-3. **Plan:** `planSync`, then up to three hashing passes (local files
+   during the sync" on every run. Each of them is asked for: finding one
+   once made the walk take `.niman/` for listed and leave the others out,
+   so only `settings.json` ever synced on such a server (2026-12-24).
+4. **Plan:** `planSync`, then up to three hashing passes (local files
    hashed streamed in an isolate; remote ones downloaded to a discarding
-   sink, by the transfer worker) until nothing waits for a hash.
-4. **Confirm:** a first sync (no rows, never synced) and a plan that
+   sink, by the survey's worker) until nothing waits for a hash.
+5. **Confirm:** a first sync (no rows, never synced) and a plan that
    looks like a mass deletion go through the caller's `confirm`. Without
    one, a first sync goes ahead — it cannot delete — and a mass deletion
    is refused.
-5. **Apply**, the plan's decisions in order, except that **transfers
+6. **Apply**, the plan's decisions in order, except that **transfers
    overlap** (`sync_applier.dart`, `sync_step_pool.dart`, #1107): up to
    `kSyncTransferConcurrency` (4) uploads and downloads of distinct paths
    run at once, which is what hides the round trips between a library's
@@ -531,7 +553,7 @@ one runs joins it and gets the same report, saying that it joined.
    either, ends the run, cancels the transfers in flight (their temp files
    go with them) and leaves the report and the phase times as they were
    reached. Two uploads into one new folder send one `MKCOL`. The remote
-   hashing of step 3 is bounded the same way. Before touching a side, the engine
+   hashing of step 4 is bounded the same way. Before touching a side, the engine
    checks it still is what the scan saw (local size + mtime; the remote
    with a PROPFIND when the decision has no precondition): a path that
    moved meanwhile is skipped and decided again next run. A listing
@@ -754,6 +776,8 @@ listing as JSON.
 The engine keeps the lock, the connection and the run loop; the rest is
 in collaborators it owns, all in `lib/src/sync/` (#710):
 `SyncScanner` (`sync_scanner.dart`: capabilities, scans, hashing),
+`SyncSurveyor` (`survey/sync_surveyor.dart`: rows, scan and plan, on the
+survey's worker),
 `SyncStepRunner` (`sync_steps.dart`: one decision at a time),
 `SyncConflictMerger` (`sync_conflict_merge.dart`: the conflict step and
 its merges), `SyncResolver` (`sync_resolver.dart`: conflict texts and
@@ -1068,6 +1092,12 @@ conflict:
   step at a time) and the new (worker isolate, four at once); also with the
   client's isolate kept busy and with a pause per transfer. The numbers are
   printed; `NIMAN_PERF=1` holds the bars.
+- **What a run costs the app's isolate** (`test/perf/sync_scan_perf_test.dart`):
+  the longest time the calling isolate goes without a turn while a library of
+  12,000 files syncs with nothing to do. On the development PC, debug: a full
+  run 283 ms before the survey had its worker and 9 after, a quick one 47 and
+  3. `sync_engine_test.dart` holds the reason without a clock: such a run
+  opens no connection from the calling isolate.
 - **On a device** (`integration_test/sync_e2e_test.dart`): the real app
   against a server in its own process — set the destination up from the
   settings screen, first sync, an edit that leaves by itself, then a

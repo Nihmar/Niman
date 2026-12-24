@@ -10,11 +10,13 @@ import 'package:niman/src/sync/local/local_destination.dart';
 import 'package:niman/src/sync/local/local_folder_host.dart';
 import 'package:niman/src/sync/local/local_folder_server.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/survey/survey_worker.dart';
+import 'package:niman/src/sync/survey/sync_survey.dart';
+import 'package:niman/src/sync/survey/sync_surveyor.dart';
 import 'package:niman/src/sync/sync_applier.dart';
 import 'package:niman/src/sync/sync_conflict_merge.dart';
 import 'package:niman/src/sync/sync_download_recovery.dart';
 import 'package:niman/src/sync/sync_failure.dart';
-import 'package:niman/src/sync/sync_folder_memory.dart';
 import 'package:niman/src/sync/sync_report.dart';
 import 'package:niman/src/sync/sync_resolver.dart';
 import 'package:niman/src/sync/sync_run_context.dart';
@@ -159,13 +161,7 @@ final class SyncEngine {
   );
 
   /// Looks at both sides before a run plans.
-  late final _scanner = SyncScanner(
-    root: root,
-    store: store,
-    sides: _sides,
-    now: _now,
-    transferConcurrency: transferConcurrency,
-  );
+  late final _scanner = SyncScanner(root: root, store: store, now: _now);
 
   /// Resolves conflicts one file at a time, in the run's turn.
   late final _resolver = SyncResolver(
@@ -388,7 +384,8 @@ final class SyncEngine {
       report
         ..bytesUp = client.bytesSent + transfers.bytesSent
         ..bytesDown = client.bytesReceived + transfers.bytesReceived
-        ..bytesHashed = client.bytesHashed + transfers.bytesHashed;
+        // What the survey's worker hashed is in the report already.
+        ..bytesHashed += client.bytesHashed + transfers.bytesHashed;
       client.close();
     }
     return await _finish(
@@ -535,8 +532,8 @@ final class SyncEngine {
     SyncProgress? onProgress, {
     List<SyncOp> held = const [],
   }) async {
-    final allRows = await store.items(root);
-    final firstSync = allRows.isEmpty && destination.lastSyncAtMs == null;
+    final firstSync =
+        destination.lastSyncAtMs == null && !await store.hasItems(root);
     if (report.quick && firstSync) {
       _abort(report, SyncAbort.notConfirmed, 'no quick sync before the first');
       return;
@@ -548,79 +545,23 @@ final class SyncEngine {
     await _recovery.recover(client, transfers);
 
     onProgress?.call(SyncStage.scanning, 0, 0);
-    final scanClock = Stopwatch()..start();
-    final SyncScan scan;
-    // A phase the run leaves by an exception still took its time: the
-    // report keeps it, or an aborted run says it spent none (#1107).
-    try {
-      if (report.quick) {
-        scan = await _scanner.scanQuick(client, hints, allRows);
-      } else {
-        final local = await _scanner.scanLocal();
-        // A server whose collection ETags change with the subtree lets the
-        // walk skip the folders that have not changed (#1492).
-        final memory = capabilities.collectionEtags
-            ? SyncFolderMemory(
-                store: store.folders,
-                root: root,
-                url: destination.url,
-              )
-            : null;
-        final remoteScan = await _scanner.scanRemote(client, memory: memory);
-        if (memory != null) {
-          _log.info(
-            'scan: ${memory.listed} remote folders listed, '
-            '${memory.skipped} skipped (collection ETag unchanged)',
-          );
-        }
-        scan = (
-          local: local,
-          remote: remoteScan.files,
-          folders: remoteScan.folders,
-          rows: allRows,
-        );
-      }
-    } finally {
-      report.scanMs = scanClock.elapsedMilliseconds;
-    }
-    final local = scan.local;
-    final remote = scan.remote;
-    final rows = scan.rows;
-    _log.info(
-      'scan: ${report.quick ? 'quick, ' : ''}${local.length} local files, '
-      '${remote.length} remote files, ${scan.folders.length} remote folders '
-      'known, ${rows.length} of ${allRows.length} agreed rows '
-      '(${scanClock.elapsedMilliseconds} ms)',
+    final survey = await _survey(
+      SyncSurveyRequest(
+        root: root,
+        destinationUrl: destination.url,
+        capabilities: capabilities,
+        quick: report.quick,
+        hints: hints,
+        hashPasses: _hashPasses,
+        concurrency: transferConcurrency,
+      ),
+      client,
+      transfers,
+      report,
+      onComparing: () => onProgress?.call(SyncStage.comparing, 0, 0),
     );
-
-    onProgress?.call(SyncStage.comparing, 0, 0);
-    final localSha = <String, String>{};
-    final remoteSha = <String, String>{};
-    final rowCount = allRows.keys.where(isSyncablePath).length;
-    var plan = planSync(
-      local: local,
-      remote: remote,
-      rows: rows,
-      capabilities: capabilities,
-      rowCount: rowCount,
-    );
-    final hashClock = Stopwatch()..start();
-    try {
-      for (var pass = 1; plan.needsHashes && pass <= _hashPasses; pass++) {
-        await _scanner.hash(transfers, plan, localSha, remoteSha);
-        plan = planSync(
-          local: local,
-          remote: remote,
-          rows: rows,
-          capabilities: capabilities,
-          localSha256: localSha,
-          remoteSha256: remoteSha,
-          rowCount: rowCount,
-        );
-      }
-    } finally {
-      report.hashMs = hashClock.elapsedMilliseconds;
-    }
+    client.heardServerDate(survey.serverDate);
+    var plan = survey.plan;
     if (report.quick) {
       final kept = <SyncDecision>[];
       for (final decision in plan.decisions) {
@@ -692,12 +633,13 @@ final class SyncEngine {
       client: client,
       transfers: transfers,
       capabilities: capabilities,
-      local: local,
-      remote: remote,
-      rows: rows,
-      localSha: localSha,
-      remoteSha: remoteSha,
-      folders: scan.folders,
+      local: survey.local,
+      remote: survey.remote,
+      rows: survey.rows,
+      localSha: survey.localSha,
+      remoteSha: survey.remoteSha,
+      folders: survey.folders,
+      movedFolders: survey.movedFolders,
       report: report,
     );
     final applyClock = Stopwatch()..start();
@@ -710,6 +652,45 @@ final class SyncEngine {
       );
     } finally {
       report.applyMs = applyClock.elapsedMilliseconds;
+    }
+  }
+
+  /// Looks at both sides and plans: on a worker isolate, unless the client is
+  /// over an injected transport, which cannot cross one. [report] is given
+  /// what it cost, however it ends.
+  Future<SyncSurvey> _survey(
+    SyncSurveyRequest request,
+    WebDavClient client,
+    SyncTransfers transfers,
+    SyncReport report, {
+    required void Function() onComparing,
+  }) async {
+    final config = client.config;
+    if (config != null) {
+      return await surveyOnWorker(
+        request,
+        config: config,
+        database: await store.shareConnection(),
+        onComparing: onComparing,
+        onCost: (cost) => report
+          ..scanMs = cost.scanMs
+          ..hashMs = cost.hashMs
+          ..bytesHashed = cost.bytesHashed,
+      );
+    }
+    final surveyor = SyncSurveyor(
+      request: request,
+      store: store,
+      client: client,
+      transfers: transfers,
+    );
+    try {
+      return await surveyor.run(onComparing: onComparing);
+    } finally {
+      final cost = surveyor.cost;
+      report
+        ..scanMs = cost.scanMs
+        ..hashMs = cost.hashMs;
     }
   }
 

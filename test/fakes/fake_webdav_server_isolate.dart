@@ -58,6 +58,13 @@ final class IsolatedWebDavServer {
   Future<void> putGenerated(String path, int length, {int seed = 0}) =>
       _ask(['put', path, length, seed]);
 
+  /// Takes away every convenience a plain server lacks: ETags of files and of
+  /// folders, preconditions and `MOVE`.
+  Future<void> strip() => _ask(['strip']);
+
+  /// Puts a file of one byte at each of [paths].
+  Future<void> putMany(List<String> paths) => _ask(['many', paths]);
+
   /// The size of the file at [path], or null when there is none.
   Future<int?> length(String path) async =>
       await _ask(['length', path]) as int?;
@@ -109,6 +116,18 @@ Future<void> _serve(SendPort out) async {
           command[1]! as String,
           generatedBytes(command[2]! as int, seed: command[3]! as int),
         );
+        out.send(null);
+      case 'strip':
+        server
+          ..etags = false
+          ..collectionEtags = false
+          ..preconditions = false
+          ..supportMove = false;
+        out.send(null);
+      case 'many':
+        for (final path in command[1]! as List<String>) {
+          server.putFile(path, const [120]);
+        }
         out.send(null);
       case 'length':
         out.send(server.file(command[1]! as String)?.length);

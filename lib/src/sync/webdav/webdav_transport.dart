@@ -69,6 +69,10 @@ final class WebDavTransport {
   /// null before one carried it.
   DateTime? get serverDate => _serverDate;
 
+  /// Takes [date], which another client of the same server heard, for the
+  /// clock of the latest response; null changes nothing.
+  void heardServerDate(DateTime? date) => _serverDate = date ?? _serverDate;
+
   static const _maxRedirects = 5;
   static const _log = AppLogger(name: 'webdav');
 
