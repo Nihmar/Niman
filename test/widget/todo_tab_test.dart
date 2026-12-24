@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/todo/todo_controller.dart';
 import 'package:niman/src/todo/todo_list_view.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_edit_dialog.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 
@@ -214,7 +215,32 @@ void main() {
     await tester.longPress(find.text('doomed'));
     await settle(tester);
     expect(find.byType(BottomSheet), findsOneWidget);
-    await tester.tap(find.byKey(const Key('todo-menu-delete')));
+    final sheetDelete = find.byKey(const Key('todo-menu-delete'));
+    final scheme = Theme.of(tester.element(sheetDelete)).colorScheme;
+    expect(
+      tester
+          .widget<Text>(
+            find.descendant(
+              of: sheetDelete,
+              matching: find.text(AppStrings.todoDeleteAction),
+            ),
+          )
+          .style
+          ?.color,
+      scheme.error,
+    );
+    expect(
+      tester
+          .widget<Icon>(
+            find.descendant(
+              of: sheetDelete,
+              matching: find.byIcon(Icons.delete_outline),
+            ),
+          )
+          .color,
+      scheme.error,
+    );
+    await tester.tap(sheetDelete);
     await settle(tester);
     expect(find.text('doomed'), findsNothing);
     expect(find.text('kept'), findsOneWidget);
@@ -251,7 +277,32 @@ void main() {
     await settle(tester);
     // A pointer's shape: a menu at the cursor, not a sheet (#712).
     expect(find.byType(BottomSheet), findsNothing);
-    await tester.tap(find.byKey(const Key('todo-menu-delete')));
+    final menuDelete = find.byKey(const Key('todo-menu-delete'));
+    final scheme = Theme.of(tester.element(menuDelete)).colorScheme;
+    expect(
+      tester
+          .widget<Text>(
+            find.descendant(
+              of: menuDelete,
+              matching: find.text(AppStrings.todoDeleteAction),
+            ),
+          )
+          .style
+          ?.color,
+      scheme.error,
+    );
+    expect(
+      tester
+          .widget<Icon>(
+            find.descendant(
+              of: menuDelete,
+              matching: find.byIcon(Icons.delete_outline),
+            ),
+          )
+          .color,
+      scheme.error,
+    );
+    await tester.tap(menuDelete);
     await settle(tester);
     expect(source.todoLines, ['kept']);
   });

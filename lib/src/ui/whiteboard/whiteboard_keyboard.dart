@@ -4,7 +4,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show KeyEventResult;
+import 'package:flutter/widgets.dart' show BuildContext, KeyEventResult;
 import 'package:niman/src/ui/whiteboard/whiteboard_add_sheet.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_adding.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_controller.dart';
@@ -24,6 +24,7 @@ final class WhiteboardKeyboard {
     required this.flows,
     required this.onFit,
     required this.openMenu,
+    required this.tools,
     required this.toBars,
   });
 
@@ -41,6 +42,9 @@ final class WhiteboardKeyboard {
 
   /// Opens the menu of what is selected.
   final bool Function() openMenu;
+
+  /// The toolbar, which what can be added opens from.
+  final BuildContext? Function() tools;
 
   /// Moves the keyboard to the bars.
   final bool Function() toBars;
@@ -125,7 +129,7 @@ final class WhiteboardKeyboard {
       case WhiteboardKeyCommand.bars:
         return toBars();
       case WhiteboardKeyCommand.add:
-        unawaited(adding.askWhatToAdd(desktop: true));
+        unawaited(adding.askWhatToAdd(from: tools()));
       case WhiteboardKeyCommand.addText:
         unawaited(adding.add(WhiteboardAddKind.text));
       case WhiteboardKeyCommand.addFile:

@@ -417,7 +417,10 @@ void main() {
         buttons: kSecondaryButton,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text(AppStrings.actionDelete));
+      final delete = find.text(AppStrings.actionDelete);
+      final scheme = Theme.of(tester.element(delete)).colorScheme;
+      expect(tester.widget<Text>(delete).style?.color, scheme.error);
+      await tester.tap(delete);
       await tester.pumpAndSettle();
       expect(host.text, _table.replaceFirst('| choose | chose |\n', ''));
     });

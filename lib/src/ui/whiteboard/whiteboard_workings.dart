@@ -7,19 +7,19 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_adding.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_ask.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_card_sources.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_controller.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_files.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_flows.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_previews.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
 
 /// The collaborators of one open whiteboard.
 final class WhiteboardWorkings {
   /// Opens the file at [path], looked at through [viewport]. [write] opens a
-  /// new text card to be written in, and [onNotice] says what became of the
-  /// file.
+  /// new text card to be written in, [onNotice] says what became of the
+  /// file, and [openPanel] shows the library's files beside the surface.
   new({
     required String path,
     required this.viewport,
@@ -30,12 +30,15 @@ final class WhiteboardWorkings {
     required BuildContext? Function() context,
     required void Function(String id) write,
     required void Function(WhiteboardNotice notice) onNotice,
+    required bool Function() openPanel,
   }) : session = WhiteboardSession(
          path: path,
          services: services(),
          onNotice: onNotice,
-       ),
-       previews = WhiteboardPreviews(source: () => services().linkSource) {
+       ) {
+    _newSources = () =>
+        WhiteboardCardSources(whiteboard: libraryPath(), services: services());
+    sources = _newSources();
     controller = WhiteboardController(
       session: session,
       viewport: viewport,
@@ -47,11 +50,13 @@ final class WhiteboardWorkings {
       context: context,
       services: services,
       libraryPath: libraryPath,
+      sources: () => sources,
     );
     adding = WhiteboardAdding(
       controller: controller,
       ask: ask,
       write: write,
+      openPanel: openPanel,
       files: WhiteboardFiles(
         root: root,
         services: services,
@@ -71,8 +76,25 @@ final class WhiteboardWorkings {
   /// Where it is looked at.
   final WhiteboardViewport viewport;
 
-  /// The notes' first lines.
-  final WhiteboardPreviews previews;
+  late final WhiteboardCardSources Function() _newSources;
+
+  /// Where the cards find their files.
+  late WhiteboardCardSources sources;
+
+  /// The toolbar of a desktop, which what can be added opens from.
+  final GlobalKey toolsKey = GlobalKey();
+
+  /// The file moved, and what its cards name is looked for from there.
+  void moved(String path) {
+    session.moved(path);
+    lookAnew();
+  }
+
+  /// The library changed what it lends: the files are looked for in it.
+  void lookAnew() {
+    sources.dispose();
+    sources = _newSources();
+  }
 
   /// The cards and what is selected.
   late final WhiteboardController controller;
@@ -87,5 +109,6 @@ final class WhiteboardWorkings {
   void close() {
     controller.dispose();
     session.close();
+    sources.dispose();
   }
 }

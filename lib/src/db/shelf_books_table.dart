@@ -42,6 +42,10 @@ const String shelfNoKey = '\u{10FFFF}';
 /// zero, so that the newest is first and these are last.
 const int shelfNoYearKey = 1;
 
+/// The key of a book of no known chapter count. The others have their count
+/// below zero, so that the most chapters are first and these are last.
+const int shelfNoChaptersKey = 1;
+
 /// The columns that tables made before them lack, with their types.
 const Map<String, String> _addedColumns = {
   'year': 'INTEGER',
@@ -49,10 +53,12 @@ const Map<String, String> _addedColumns = {
   'publisher': 'TEXT',
   'publisher_key': 'TEXT',
   _chapters: 'INTEGER',
+  _chaptersKey: 'INTEGER NOT NULL DEFAULT $shelfNoChaptersKey',
 };
 
 // The one added column a comic says nothing for.
 const String _chapters = 'chapters';
+const String _chaptersKey = 'chapters_key';
 
 Iterable<String> _added(Iterable<String> columns) =>
     columns.map((column) => '$column ${_addedColumns[column]}');
@@ -100,6 +106,8 @@ final List<String> _createIndexes = [
   _books('kind_series', 'kind, series_key, series_index_key, title_key, id'),
   _books('year', 'year_key, title_key, id'),
   _books('kind_year', 'kind, year_key, title_key, id'),
+  _books('chapters', 'chapters_key, title_key, id'),
+  _books('kind_chapters', 'kind, chapters_key, title_key, id'),
   _books('publisher', 'publisher_key, publisher', 'publisher_key IS NOT NULL'),
   _books('waiting', 'modified, id', 'state = $shelfBookWaiting'),
   _createAuthorsIndex,
@@ -112,6 +120,19 @@ const String _createAuthorsIndex =
 String _books(String name, String columns, [String? where]) =>
     'CREATE INDEX IF NOT EXISTS shelf_books_$name ON $shelfBooksTable '
     '($columns)${where == null ? '' : ' WHERE $where'}';
+
+/// Creates every index the tables lack: a file from before an index still
+/// answers without it, only slower, and gets it when the tables are ensured.
+Future<void> _ensureIndexes(DatabaseConnectionUser db) async {
+  final rows = await db
+      .customSelect("SELECT name FROM sqlite_master WHERE type = 'index'")
+      .get();
+  final have = {for (final row in rows) row.read<String>('name')};
+  for (final statement in _createIndexes) {
+    final name = RegExp('INDEX IF NOT EXISTS ([^ ]+)').firstMatch(statement)!;
+    if (!have.contains(name[1])) await db.customStatement(statement);
+  }
+}
 
 // `BookKind.stored`.
 const int _epub = 0;
@@ -212,7 +233,10 @@ Future<List<String>?> _missingOf(DatabaseConnectionUser db) async {
 /// the covers they have. A PDF says nothing of the kind, and a comic has no
 /// chapters.
 Future<void> ensureShelfBooks(GeneratedDatabase db) async {
-  if ((await _missingOf(db))?.isEmpty ?? false) return;
+  if ((await _missingOf(db))?.isEmpty ?? false) {
+    await _ensureIndexes(db);
+    return;
+  }
   await db.transaction(() async {
     final missing = await _missingOf(db);
     if (missing == null) {
@@ -223,18 +247,33 @@ Future<void> ensureShelfBooks(GeneratedDatabase db) async {
       );
       return;
     }
-    if (missing.isEmpty) return;
+    if (missing.isEmpty) {
+      await _ensureIndexes(db);
+      return;
+    }
     for (final column in _added(missing)) {
       await db.customStatement(
         'ALTER TABLE $shelfBooksTable ADD COLUMN $column',
       );
     }
     await createShelfBooks(db);
-    final comics = missing.any((column) => column != _chapters);
-    await db.customStatement(
-      'UPDATE $shelfBooksTable SET state = $shelfBookWaiting '
-      'WHERE state = $shelfBookRead '
-      'AND kind IN (${[_epub, if (comics) _comic].join(', ')})',
+    if (missing.contains(_chaptersKey)) {
+      await db.customStatement(
+        'UPDATE $shelfBooksTable SET $_chaptersKey = '
+        'CASE WHEN $_chapters IS NULL THEN $shelfNoChaptersKey '
+        'ELSE -$_chapters END',
+      );
+    }
+    final chapters = missing.contains(_chapters);
+    final older = missing.any(
+      (column) => column != _chapters && column != _chaptersKey,
     );
+    if (chapters || older) {
+      await db.customStatement(
+        'UPDATE $shelfBooksTable SET state = $shelfBookWaiting '
+        'WHERE state = $shelfBookRead '
+        'AND kind IN (${[_epub, if (older) _comic].join(', ')})',
+      );
+    }
   });
 }

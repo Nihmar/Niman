@@ -47,16 +47,18 @@ final class NoteCreation {
   String _abs(String rel) => p.join(root, rel);
 
   /// Creates a `<name>.md` note in [parentPath] with [content] as its
-  /// initial content, uniquifying the name. Returns the indexed row.
+  /// initial content, uniquifying the name; a file of another kind by its
+  /// [extension]. Returns the indexed row.
   Future<Note> createNote({
     required String parentPath,
     required String name,
     String content = '',
+    String extension = '.md',
   }) {
     return serialize(() async {
       final clean = sanitizeName(name, fallback: defaultNoteName);
       final dir = Directory(_abs(parentPath));
-      final unique = await uniqueFileName(dir, clean, '.md');
+      final unique = await uniqueFileName(dir, clean, extension);
       final file = File(_abs(resolvePath(parentPath, unique)));
       await writeFileAtomically(file, utf8.encode(content));
       hint(resolvePath(parentPath, unique), SyncOpKind.changed);

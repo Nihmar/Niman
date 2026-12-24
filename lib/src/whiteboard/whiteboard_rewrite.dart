@@ -1,90 +1,72 @@
-/// Rewriting a whiteboard's cards after a rename or a move (#1612), with the
-/// edits of #1608: only the fields that followed change, every other byte of
-/// the JSON stays.
+/// Rewriting a whiteboard after a rename or a move (#1612), with the edits of
+/// #1608: only the fields that followed change, every other byte of the JSON
+/// stays.
+///
+/// What followed is told by the index, asked before the move
+/// ([WhiteboardMoved]): a card whose path only looks like the moved file's is
+/// left as it is.
 library;
 
 import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/links/heading_naming.dart';
 import 'package:niman/src/links/heading_rename.dart';
-import 'package:niman/src/links/link_definitions.dart';
 import 'package:niman/src/links/link_moves.dart';
-import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/moved_links.dart';
-import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/links/rewrite.dart';
-import 'package:niman/src/links/slug.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 
-/// The links of a whiteboard that resolved to moved files before a move:
-/// each card by its id, and the text links by target and form.
+/// What a whiteboard names that is about to move.
 final class WhiteboardMoved {
-  /// The moved targets, resolved against the moves.
-  const new({this.cards = const {}, this.backgrounds = const {}, this.links});
+  /// The moved files, by the paths and the links that named them.
+  const new({this.files = const {}, this.links = MovedLinks.none});
 
-  /// Card id -> old path it pointed at.
-  final Map<String, String> cards;
+  /// The path of a card or a background as it is written -> the old path of
+  /// the file it named.
+  final Map<String, String> files;
 
-  /// Group id -> old path its background pointed at.
-  final Map<String, String> backgrounds;
+  /// The links of the text cards that named one.
+  final MovedLinks links;
 
-  /// The text cards' links, as [MovedLinks].
-  final MovedLinks? links;
-
-  /// Resolves what [doc] names in [moves] through [resolver].
+  /// What the whiteboard [text] at [whiteboardPath] names in [moves], as
+  /// [resolver] answers over the index as it was before the move. [root] is
+  /// the absolute path of the library. Nothing when it is no JSON Canvas.
   static Future<WhiteboardMoved> of(
-    WhiteboardDocument doc,
-    String whiteboardPath,
-    LinkMoves moves,
-    LinkResolver resolver,
-  ) async {
-    final cards = <String, String>{};
-    final backgrounds = <String, String>{};
-    final textQueries = <(String, bool), LinkQuery>{};
-    for (final node in doc.nodes) {
-      if (node.isFile && node.file != null) {
-        final query = canvasFileQuery(node.file);
-        if (query != null) textQueries[('file:${node.id}', false)] = query;
-      }
-      if (node.isGroup && node.background != null) {
-        final query = canvasFileQuery(node.background);
-        if (query != null) {
-          textQueries[('bg:${node.id}', false)] = query;
-        }
-      }
-      if (node.isText) {
-        for (final link in [
-          ...parseLinks(node.text ?? '', includeEmbeds: true),
-          ...linkDefinitionsOf(node.text ?? ''),
-        ]) {
-          final query = link is WikiLink
-              ? linkQueryOf(link, whiteboardPath)
-              : linkQueryOf(link, whiteboardPath);
-          if (query == null) continue;
-          textQueries[(query.target, query.markdown)] = query;
-        }
-      }
-    }
-    if (textQueries.isEmpty) return const WhiteboardMoved();
-    final resolved = await resolver.resolveQueries(textQueries.values.toSet());
-    final movedLinks = <(String, bool), String>{};
-    for (final MapEntry(:key, value: query) in textQueries.entries) {
-      final outcome = resolved[query];
-      if (outcome is! ResolvedNote) continue;
-      if (!moves.moved(outcome.note.path)) continue;
-      if (key.$1.startsWith('file:')) {
-        cards[key.$1.substring(5)] = outcome.note.path;
-      } else if (key.$1.startsWith('bg:')) {
-        backgrounds[key.$1.substring(3)] = outcome.note.path;
-      } else {
-        movedLinks[key] = outcome.note.path;
-      }
-    }
+    String text, {
+    required String whiteboardPath,
+    required LinkMoves moves,
+    required LinkResolver resolver,
+    required String root,
+  }) async {
+    final doc = _parsed(text);
+    if (doc == null) return const WhiteboardMoved();
+    final resolved = await resolveCanvasFiles(
+      {
+        for (final node in doc.nodes)
+          if (_pathOf(node) case final path?
+              when moves.mayName(
+                canvasFileQuery(path)?.target ?? '',
+                markdown: true,
+              ))
+            path,
+      },
+      resolver,
+      root: root,
+      whiteboardPath: whiteboardPath,
+    );
     return WhiteboardMoved(
-      cards: cards,
-      backgrounds: backgrounds,
-      links: MovedLinks.resolved(movedLinks),
+      files: {
+        for (final MapEntry(key: written, value: path) in resolved.entries)
+          if (moves.moved(path)) written: path,
+      },
+      links: await MovedLinks.ofCards(
+        _textsOf(doc),
+        from: whiteboardPath,
+        moves: moves,
+        resolver: resolver,
+      ),
     );
   }
 }
@@ -92,190 +74,133 @@ final class WhiteboardMoved {
 /// Rewrites [text] after [moves], with [oldWhiteboardPath] where the
 /// whiteboard stood and [whiteboardPath] where it stands now.
 ///
-/// A file card's or group's path becomes the new path from the library root,
-/// as a move writes it; the links in a text card follow the note rules. Null
-/// when nothing changed, or when [text] is not a whiteboard.
+/// What named a moved file ([moved]) follows it: the path of a card or a
+/// background becomes the new path from the root of the library, whatever it
+/// was read from before, and the links of a text card follow the rules of a
+/// note's. Null when nothing changed, or when [text] is no JSON Canvas.
 String? rewriteWhiteboardMovedLinks(
   String text, {
   required String whiteboardPath,
-  required String? oldWhiteboardPath,
+  required String oldWhiteboardPath,
   required LinkMoves moves,
+  required WhiteboardMoved moved,
   String? renamedFrom,
   String? renamedTo,
-  WhiteboardMoved? moved,
 }) {
   if (moves.isEmpty) return null;
-  final WhiteboardDocument doc;
-  try {
-    doc = WhiteboardDocument.parse(text);
-  } on WhiteboardParseException {
-    return null;
-  }
-  var result = text;
-  var changed = false;
+  final doc = _parsed(text);
+  if (doc == null) return null;
+  final changes = <String, Map<String, Object?>>{};
   for (final node in doc.nodes) {
-    if (node.isFile || node.isGroup) {
-      final target = node.isFile ? node.file : node.background;
-      if (target == null) continue;
-      final oldPath = node.isFile
-          ? moved?.cards[node.id]
-          : moved?.backgrounds[node.id];
-      final found = oldPath != null
-          ? moves.find(oldPath, tail: false, only: oldPath)
-          : moves.find(target);
-      if (found == null) continue;
-      if (found.path == target) continue;
-      final fields = node.isFile
-          ? {'file': found.path}
-          : {'background': found.path};
-      try {
-        result = setNodeFields(result, node.id, fields);
-        changed = true;
-      } on WhiteboardEditException {
-        // The card is repeated or gone: leave it.
-      }
+    final old = moved.files[_pathOf(node)];
+    final now = old == null
+        ? null
+        : moves.find(old, tail: false, only: old)?.path;
+    if (now != null && now != _pathOf(node)) {
+      changes[node.id] = {node.isFile ? 'file' : 'background': now};
     }
-    if (node.isText) {
-      final next = rewriteMovedLinks(
-        node.text ?? '',
-        from: oldWhiteboardPath ?? whiteboardPath,
-        at: whiteboardPath,
-        moves: moves,
-        renamedFrom: renamedFrom,
-        renamedTo: renamedTo,
-        resolved: moved?.links,
-      );
-      if (next != node.text) {
-        try {
-          result = setNodeFields(result, node.id, {'text': next});
-          changed = true;
-        } on WhiteboardEditException {
-          // Leave a repeated card as it is.
-        }
-      }
-    }
+    if (!node.isText) continue;
+    final written = node.text ?? '';
+    final next = rewriteMovedLinks(
+      written,
+      from: oldWhiteboardPath,
+      at: whiteboardPath,
+      moves: moves,
+      renamedFrom: renamedFrom,
+      renamedTo: renamedTo,
+      resolved: moved.links,
+    );
+    if (next != written) changes[node.id] = {'text': next};
   }
-  return changed ? result : null;
+  return _applied(text, changes);
 }
 
-/// Rewrites the headings of [text], a whiteboard at [whiteboardPath], that
-/// name a renamed heading of the note at [targetPath]: the `subpath` of its
-/// file cards and the links of its text cards. Null when none changed.
-Future<String?> rewriteWhiteboardHeadingLinksAsync(
+/// Rewrites in [text], a whiteboard at [whiteboardPath], what names a renamed
+/// heading of the note at [targetPath]: the `subpath` of its cards and the
+/// links of its text cards, by the rules of a note's links
+/// ([rewriteHeadingLinks]). [root] is the absolute path of the library. Null
+/// when nothing changed, or when [text] is no JSON Canvas.
+Future<String?> rewriteWhiteboardHeadingLinks(
   String text, {
   required String whiteboardPath,
   required String targetPath,
   required List<OutlineEntry> outline,
   required List<HeadingRename> renames,
   required LinkResolver resolver,
+  required String root,
 }) async {
   if (renames.isEmpty) return null;
-  final WhiteboardDocument doc;
+  final doc = _parsed(text);
+  if (doc == null) return null;
+  final files = await resolveCanvasFiles(
+    {
+      for (final node in doc.nodes)
+        if (node.isFile && _headingOf(node) != null) node.file!,
+    },
+    resolver,
+    root: root,
+    whiteboardPath: whiteboardPath,
+  );
+  final naming = await headingLinksNaming(
+    _textsOf(doc),
+    from: whiteboardPath,
+    target: targetPath,
+    resolver: resolver,
+  );
+  final changes = <String, Map<String, Object?>>{};
+  for (final node in doc.nodes) {
+    if (_headingOf(node) case final heading?
+        when node.isFile && files[node.file] == targetPath) {
+      final next = renamedHeadingFragment(
+        heading,
+        outline: outline,
+        renames: renames,
+      );
+      if (next != null) changes[node.id] = {'subpath': '#$next'};
+    }
+    if (!node.isText) continue;
+    final next = rewriteHeadingLinks(
+      node.text ?? '',
+      outline: outline,
+      renames: renames,
+      resolved: naming,
+      self: false,
+    );
+    if (next != null) changes[node.id] = {'text': next};
+  }
+  return _applied(text, changes);
+}
+
+WhiteboardDocument? _parsed(String text) {
   try {
-    doc = WhiteboardDocument.parse(text);
+    return WhiteboardDocument.parse(text);
   } on WhiteboardParseException {
     return null;
   }
-  final oldMap = _linkSlugMap(renames);
-  var result = text;
-  var changed = false;
-  final queries = <LinkQuery>[];
-  for (final node in doc.nodes) {
-    if (node.isFile && node.file != null) {
-      final q = canvasFileQuery(node.file);
-      if (q != null) queries.add(q);
-    }
-  }
-  final resolved = queries.isEmpty
-      ? const <LinkQuery, ResolveResult>{}
-      : await resolver.resolveQueries(queries.toSet());
-  for (final node in doc.nodes) {
-    if (node.isFile && node.file != null) {
-      final query = canvasFileQuery(node.file);
-      if (query == null) continue;
-      final outcome = resolved[query];
-      if (outcome is! ResolvedNote || outcome.note.path != targetPath) {
-        continue;
-      }
-      final subpath = node.subpath;
-      if (subpath == null || !subpath.startsWith('#')) continue;
-      final next = _renamedSubpath(subpath, oldMap);
-      if (next == null || next == subpath) continue;
-      try {
-        result = setNodeFields(result, node.id, {'subpath': next});
-        changed = true;
-      } on WhiteboardEditException {
-        // Leave a repeated card.
-      }
-    }
-    if (node.isText) {
-      final textNode = node.text ?? '';
-      final naming = await _namingLinks(
-        textNode,
-        whiteboardPath,
-        targetPath,
-        resolver,
-      );
-      final next = rewriteHeadingLinks(
-        textNode,
-        outline: outline,
-        renames: renames,
-        resolved: naming,
-        self: whiteboardPath == targetPath,
-      );
-      if (next != null && next != textNode) {
-        try {
-          result = setNodeFields(result, node.id, {'text': next});
-          changed = true;
-        } on WhiteboardEditException {
-          // Leave a repeated card.
-        }
-      }
-    }
-  }
-  return changed ? result : null;
 }
 
-Map<String, String> _linkSlugMap(List<HeadingRename> renames) => {
-  for (final r in renames) headingSlug(r.from): r.to,
+/// The path [node] names a file by, as it is written.
+String? _pathOf(WhiteboardNode node) => node.isFile
+    ? node.file
+    : node.isGroup
+    ? node.background
+    : null;
+
+/// The heading or block the card [node] shows, without its `#`.
+String? _headingOf(WhiteboardNode node) => switch (node.subpath) {
+  final subpath? when subpath.startsWith('#') => subpath.substring(1),
+  _ => null,
 };
 
-String? _renamedSubpath(String subpath, Map<String, String> oldMap) {
-  final without = subpath.substring(1);
-  if (without.startsWith('^')) return null;
-  final levels = without.split('#');
-  var changed = false;
-  for (var i = 0; i < levels.length; i++) {
-    final to = oldMap[headingSlug(levels[i])];
-    if (to != null) {
-      levels[i] = to;
-      changed = true;
-    }
-  }
-  return changed ? '#${levels.join('#')}' : null;
-}
+Iterable<String> _textsOf(WhiteboardDocument doc) => [
+  for (final node in doc.nodes)
+    if (node.isText) node.text ?? '',
+];
 
-Future<Set<(String, bool)>> _namingLinks(
-  String text,
-  String from,
-  String targetPath,
-  LinkResolver resolver,
-) async {
-  final asked = <LinkQuery>{};
-  for (final link in parseLinks(text, includeEmbeds: true)) {
-    if (link is! WikiLink || link.ref.target.isEmpty) continue;
-    asked.add((
-      target: link.ref.target,
-      from: from,
-      markdown: link is MarkdownLink,
-    ));
-  }
-  if (asked.isEmpty) return const {};
-  final resolved = await resolver.resolveQueries(asked);
-  return {
-    for (final entry in resolved.entries)
-      if (entry.value case ResolvedNote(:final note)
-          when note.path == targetPath)
-        (entry.key.target, entry.key.markdown),
-  };
+/// [text] with the fields of [changes], by the id of their card; null when
+/// nothing changed. An id written twice says neither which card it is: both
+/// stay.
+String? _applied(String text, Map<String, Map<String, Object?>> changes) {
+  final result = setNodesFields(text, changes);
+  return result == text ? null : result;
 }

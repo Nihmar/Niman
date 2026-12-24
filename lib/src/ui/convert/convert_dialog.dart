@@ -163,6 +163,13 @@ final class _ConvertDialogState extends State<ConvertDialog> {
     }
   }
 
+  /// The left-out names, bounded: a huge selection cannot make a page-long
+  /// line, and the count of the rest is still said.
+  static String _leftOutNames(List<String> names) {
+    if (names.length <= 6) return names.join(', ');
+    return '${names.take(5).join(', ')} +${names.length - 5}';
+  }
+
   /// What is being read: the folders' notes, a book, or a page.
   String get _readingText => widget.sources.counting
       ? AppStrings.convertCounting
@@ -232,8 +239,10 @@ final class _ConvertDialogState extends State<ConvertDialog> {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-              AppStrings.convertLeftOut(sources.leftOut.join(', ')),
+              AppStrings.convertLeftOut(_leftOutNames(sources.leftOut)),
               key: const Key('convert-left-out'),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodySmall,
             ),
           ),

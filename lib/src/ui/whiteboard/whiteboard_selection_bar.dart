@@ -111,7 +111,7 @@ final class WhiteboardSelectionBar extends StatelessWidget {
       _button(
         name: 'group',
         icon: Icons.select_all_outlined,
-        label: AppStrings.whiteboardAddGroup,
+        label: AppStrings.whiteboardKindGroup,
         onPressed: open.adding.addGroup,
       ),
       _button(
@@ -207,6 +207,11 @@ final class WhiteboardSelectionBar extends StatelessWidget {
         ],
       );
 
+  /// Whether the library has no file for [node].
+  bool _missing(WhiteboardNode node) =>
+      node.isFile &&
+      open.sources.fileOf(node.file ?? '', subpath: node.subpath).value.missing;
+
   Widget _more(BuildContext context, WhiteboardNode? node) {
     final commands = open.controller.commands;
     PopupMenuItem<VoidCallback> item(
@@ -268,7 +273,7 @@ final class WhiteboardSelectionBar extends StatelessWidget {
             'menu-look-for',
             Icons.search,
             AppStrings.whiteboardLookFor,
-            node == null || !open.previews.isMissing(node)
+            node == null || !_missing(node)
                 ? null
                 : () => unawaited(open.flows.lookFor(node)),
           ),

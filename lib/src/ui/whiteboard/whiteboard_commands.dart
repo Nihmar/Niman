@@ -60,7 +60,8 @@ final class WhiteboardCommands {
       for (final id in ids)
         if (scene.nodes[id] case final node?) ...[
           id,
-          if (node.isGroup) ...scene.contentsOf(node),
+          if (node.isGroup)
+            for (final member in scene.outline.membersOf(id)) member.id,
         ],
     };
   }
@@ -290,7 +291,7 @@ final class WhiteboardCommands {
     if (scene == null || node == null) return;
     final box = whiteboardRectOf(node);
     if (group == null) {
-      final from = scene.groupOf(node);
+      final from = scene.outline.groupOf(node.id);
       if (from == null) return;
       final beside = Offset(from.x + from.width + 48, from.y + 48);
       return move(carried([id]), beside - box.topLeft);

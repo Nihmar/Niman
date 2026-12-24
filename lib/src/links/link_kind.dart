@@ -24,11 +24,12 @@ enum LinkKind {
   /// is one too, as its reader has it.
   propWiki,
 
-  /// A whiteboard card's `file`, or a group's `background`: a path from the
-  /// library root (#1612).
+  /// The `file` of a whiteboard's card: a path, looked for as
+  /// `whiteboard_targets.dart` says (#1612).
   canvasFile,
 
-  /// A group's `background` picture, a file only (#1612).
+  /// The `background` picture of a whiteboard's group: a path as
+  /// [canvasFile] is, of a file only (#1612).
   canvasBackground,
 
   /// A wikilink written in a whiteboard text card (#1612).
@@ -50,6 +51,17 @@ enum LinkKind {
       this == prop ||
       this == propWiki ||
       this == canvasBackground;
+
+  /// Whether its target is a path of a whiteboard, which neither rule of the
+  /// links reads: `resolveCanvasUses` does (#1612).
+  bool get canvasPath => this == canvasFile || this == canvasBackground;
+
+  /// The kinds that are a path of a whiteboard ([canvasPath]), as an SQL list.
+  static const String canvasPathsSql = "('canvasFile', 'canvasBackground')";
+
+  /// The kinds a whiteboard's edges have, as an SQL list.
+  static const String canvasSql =
+      "('canvasFile', 'canvasBackground', 'canvasWiki', 'canvasMd')";
 
   /// The kinds a note links with, as an SQL list: what *Links to this note*
   /// and the search read — `has:link`, `linksto:`, the ranking. A picture in

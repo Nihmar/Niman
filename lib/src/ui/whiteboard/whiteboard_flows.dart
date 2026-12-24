@@ -6,14 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/ui/note_save_pipeline.dart' show NoteSavePipeline;
 import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_adding.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_ask.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_controller.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_node_words.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_text_dialog.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_outline.dart';
 import 'package:path/path.dart' as p;
-import 'package:url_launcher/url_launcher.dart';
 
 /// The commands of one open whiteboard that take more than the file.
 final class WhiteboardFlows {
@@ -50,27 +50,16 @@ final class WhiteboardFlows {
         controller.startWriting(node.id);
       case 'group':
         await nameGroup(node);
-      case 'file':
-        final file = node.file ?? '';
-        if (file.isEmpty) return;
-        ask.services().onOpenNote?.call(
-          file,
-          node.subpath?.replaceFirst('#', ''),
+      case _:
+        final context = ask.context();
+        if (context == null) return;
+        await openWhiteboardNode(
+          context,
+          node,
+          sources: ask.sources(),
+          services: ask.services(),
         );
-      case 'link':
-        await _launch(node.url ?? '');
     }
-  }
-
-  Future<void> _launch(String url) async {
-    try {
-      if (WhiteboardAdding.opens(url) && await launchUrl(Uri.parse(url))) {
-        return;
-      }
-    } on Object catch (error) {
-      _log.warning('page not opened: $error');
-    }
-    ask.say('whiteboard-page-failed', AppStrings.openLinkFailed);
   }
 
   /// Asks the name of the group [node].
@@ -99,7 +88,10 @@ final class WhiteboardFlows {
     if (context == null || !node.isText) return;
     final text = await showDialog<String>(
       context: context,
-      builder: (_) => WhiteboardTextCardDialog(text: node.text ?? ''),
+      builder: (_) => WhiteboardTextCardDialog(
+        text: node.text ?? '',
+        suggester: ask.services().wikilinkSuggester,
+      ),
     );
     if (text != null && !ask.gone) {
       controller.commands.write(node.id, text, remember: true);
@@ -108,7 +100,7 @@ final class WhiteboardFlows {
 
   /// Chooses again the note of a card whose note has gone.
   Future<void> lookFor(WhiteboardNode node) async {
-    final path = await ask.note();
+    final path = await ask.file(title: AppStrings.whiteboardLookFor);
     if (path != null) {
       controller.commands.setFile(node.id, path);
     }
@@ -123,7 +115,7 @@ final class WhiteboardFlows {
     if (create == null || (save == null && write == null)) return;
     controller.selection.stopEditing();
     final text = controller.scene?.nodes[node.id]?.text ?? '';
-    final title = whiteboardCardName(node);
+    final title = whiteboardNodeName(node);
     try {
       final path = await create(
         ask.beside(title.isEmpty ? AppStrings.newNoteTitle : title),
@@ -166,7 +158,7 @@ final class WhiteboardFlows {
               SimpleDialogOption(
                 key: Key('whiteboard-move-group-${group.id}'),
                 onPressed: () => Navigator.pop(context, group.id),
-                child: Text(group.label ?? AppStrings.whiteboardAddGroup),
+                child: Text(whiteboardNodeTitle(group)),
               ),
           SimpleDialogOption(
             key: const Key('whiteboard-move-outside'),

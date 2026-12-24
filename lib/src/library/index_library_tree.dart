@@ -88,4 +88,8 @@ final class IndexLibraryTree implements LibraryTree {
   @override
   Future<Set<String>> missingPaths(Iterable<String> paths) async =>
       await _dao?.missingAmong(paths) ?? const <String>{};
+
+  @override
+  Future<Map<String, Note>> byPaths(Iterable<String> paths) async =>
+      await _dao?.byPaths(paths) ?? const <String, Note>{};
 }

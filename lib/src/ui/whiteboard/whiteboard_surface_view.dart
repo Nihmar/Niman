@@ -10,6 +10,7 @@ import 'package:niman/src/ui/tree_drag.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_bars.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_beside.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_focus.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_node_words.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_overlays.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_selection_bar.dart';
@@ -128,7 +129,7 @@ final class _WhiteboardSurfaceViewState extends State<WhiteboardSurfaceView> {
                 child: Semantics(
                   container: true,
                   liveRegion: true,
-                  label: AppStrings.whiteboardModeSurface,
+                  label: AppStrings.whiteboardKindWhiteboard,
                   value: _spoken(scene),
                   child: LayoutBuilder(
                     key: _surfaceKey,
@@ -177,7 +178,7 @@ final class _WhiteboardSurfaceViewState extends State<WhiteboardSurfaceView> {
   String _spoken(WhiteboardScene scene) {
     final selection = _open.controller.selection;
     String nameOf(WhiteboardNode? node) =>
-        node == null ? '' : whiteboardCardName(node);
+        node == null ? '' : whiteboardNodeTitle(node);
     if (selection.connecting?.target case final target?) {
       return nameOf(scene.nodes[target]);
     }
@@ -194,7 +195,7 @@ final class _WhiteboardSurfaceViewState extends State<WhiteboardSurfaceView> {
     final node = scene.nodes[selection.current ?? selection.single];
     final name = nameOf(node);
     return node != null && node.isGroup
-        ? '${AppStrings.whiteboardAddGroup} $name'.trim()
+        ? '${AppStrings.whiteboardKindGroup} $name'
         : name;
   }
 

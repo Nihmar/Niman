@@ -37,7 +37,10 @@ is #1524.
   again. The number is of the spine's files the zip holds: which of them have no
   text is known only by converting each, which is the reader's. The reader's own
   count is written with the place (`chapterNumber` and `chapters` in
-  `.niman/reading.json`) and wins over this one.
+  `.niman/reading.json`) and wins over this one. The order's key
+  (`chapters_key`, the count negated with a sentinel for none) is filled from
+  the count where the column is already there, so nothing is read again for it;
+  its indexes are added where the tables lack them.
 - **The description is not here.** It is one or two kilobytes against a row of a
   few hundred bytes, every page of the grid would carry it, and only the page of
   one book shows it. `BookDescriptions` reads it off the file when that page
@@ -59,11 +62,15 @@ others. The place in a series is ordered as file names are, so `2` comes before
 
 ### The orders
 
-Title, author, series, year and date added, each over every kind or one. The
-year is kept negated beside itself (`year_key`), so that the latest come first
-and the books without one last while the index is read forwards. Each has an
-index that ends in the id, and a page starts where the one before ended (a
-cursor of the last row's values), so a page costs the page wherever it is.
+Title, author, series, year, date added and chapters, each over every kind or
+one. The year and the chapter count are kept negated beside themselves
+(`year_key`, `chapters_key`), so that the latest and the most come first and
+the books without one last while the index is read forwards. Each has an index
+that ends in the id, and a page starts where the one before ended (a cursor of
+the last row's values), so a page costs the page wherever it is. An order can
+also be read the other way round: the direction turns its index around, as the
+grid asks, and the books without what it goes by are read after the others, forwards
+(`ShelfBookPageQuery`).
 
 Measured on the development machine, 200 000 notes and 50 000 or 100 000 books
 (`test/perf/shelf_books_perf_test.dart`):

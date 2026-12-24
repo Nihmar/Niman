@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_connect_banner.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_focus.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_node_words.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 
@@ -32,7 +33,7 @@ final class WhiteboardConnecting extends StatelessWidget {
         child: WhiteboardFocus.ordered(
           2,
           WhiteboardConnectBanner(
-            from: whiteboardCardName(from),
+            from: whiteboardNodeTitle(from),
             onCancel: selection.stopConnecting,
           ),
         ),
@@ -60,7 +61,7 @@ final class WhiteboardAddButton extends StatelessWidget {
           key: const Key('whiteboard-add'),
           heroTag: null,
           tooltip: AppStrings.whiteboardAddCard,
-          onPressed: () => open.adding.askWhatToAdd(desktop: false),
+          onPressed: () => open.adding.askWhatToAdd(),
           child: const Icon(Icons.add),
         ),
       ),

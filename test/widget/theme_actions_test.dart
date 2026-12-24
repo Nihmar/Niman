@@ -187,6 +187,31 @@ void main() {
     await openThemes(tester);
 
     await openMenu(tester, 'custom:mine');
+    final delete = find.byKey(const Key('theme-menu-delete'));
+    final scheme = Theme.of(tester.element(delete)).colorScheme;
+    expect(
+      tester
+          .widget<Text>(
+            find.descendant(
+              of: delete,
+              matching: find.text(AppStrings.actionDelete),
+            ),
+          )
+          .style
+          ?.color,
+      scheme.error,
+    );
+    expect(
+      tester
+          .widget<Icon>(
+            find.descendant(
+              of: delete,
+              matching: find.byIcon(Icons.delete_outline),
+            ),
+          )
+          .color,
+      scheme.error,
+    );
     await tapAction(tester, 'delete');
     // The dialog says what is about to go.
     expect(find.text(AppStrings.themeDeleteBody('Mine')), findsOneWidget);

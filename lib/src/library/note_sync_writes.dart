@@ -7,6 +7,7 @@ import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/library/device_home_carry.dart';
 import 'package:niman/src/library/note_op_seams.dart';
 import 'package:niman/src/library/note_writer.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
 /// The writes the sync makes to the library (docs/records/sync.md): a
@@ -73,13 +74,8 @@ final class NoteSyncWrites {
 
   /// Whether [path] keeps history: the text notes the editor saves and
   /// whiteboards.
-  static bool hasHistory(String path) {
-    final lower = path.toLowerCase();
-    return mergesByLine(path) || lower.endsWith('.canvas');
-  }
-
-  /// Whether [path] keeps history: the old name of [hasHistory].
-  static bool keepsHistory(String path) => hasHistory(path);
+  static bool hasHistory(String path) =>
+      mergesByLine(path) || isWhiteboardPath(path);
 
   /// Whether [path]'s history is merged line by line: a note's and a plain
   /// text's, never a whiteboard's JSON.
@@ -87,10 +83,6 @@ final class NoteSyncWrites {
     final lower = path.toLowerCase();
     return lower.endsWith('.md') || lower.endsWith('.txt');
   }
-
-  /// Whether [path] is a whiteboard file (`.canvas`).
-  static bool isWhiteboard(String path) =>
-      path.toLowerCase().endsWith('.canvas');
 
   void _markSyncWrite(String path) {
     final now = DateTime.now();

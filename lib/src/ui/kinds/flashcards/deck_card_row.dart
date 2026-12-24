@@ -125,6 +125,7 @@ final class _DeckCardRowState extends State<DeckCardRow> {
 
   Future<void> _menu(TapUpDetails details) async {
     final position = details.globalPosition;
+    final error = Theme.of(context).colorScheme.error;
     final choice = await showMenu<String>(
       context: context,
       position: RelativeRect.fromLTRB(
@@ -157,7 +158,7 @@ final class _DeckCardRowState extends State<DeckCardRow> {
         menuItem(
           context,
           value: 'delete',
-          child: Text(AppStrings.actionDelete),
+          child: Text(AppStrings.actionDelete, style: TextStyle(color: error)),
         ),
       ],
     );

@@ -59,14 +59,31 @@ final class Indexer {
 
   /// The link index of the library's whiteboards (#1612).
   late final WhiteboardLinkIndex _whiteboards = WhiteboardLinkIndex(
-    _db,
     _store,
     _dao,
+    _work,
   );
 
-  /// Reads the whiteboards waiting in the queue, all or those at [only].
-  Future<void> refreshWhiteboards(String root, {Iterable<String>? only}) =>
-      _synchronized(() => _whiteboards.refresh(root, only: only));
+  /// Reads the links of the whiteboards that wait for it, those of an index
+  /// file from before they were read too, in the library at [root].
+  Future<void> refreshWhiteboards(String root) async {
+    await _whiteboards.ensure();
+    await _readWhiteboards(root);
+  }
+
+  /// Reads the links of the whiteboards a write has left waiting, or of those
+  /// at [only], once it is out of the mutex, and tells of it: *Links to this
+  /// note* lists them. The write stands whatever comes of this.
+  Future<void> _readWhiteboards(String root, {Iterable<String>? only}) =>
+      _work.pass(() async {
+        try {
+          if (await _whiteboards.refresh(root, only: only)) {
+            _changedIn(IndexChange.contents, const {});
+          }
+        } on Object catch (error) {
+          _log.warning('whiteboards not read: $error');
+        }
+      });
 
   /// The writes of this index and its long passes, ended by [close].
   final IndexWork _work = IndexWork();
@@ -245,13 +262,7 @@ final class Indexer {
       _scans = next.then<void>((_) {}, onError: (Object _) {});
       return next;
     });
-    if (!closing) {
-      try {
-        await refreshWhiteboards(root);
-      } on Object catch (error) {
-        _log.warning('whiteboards not read after the scan: $error');
-      }
-    }
+    await _readWhiteboards(root);
   }
 
   /// The scans, one after the other: each takes the mutex a step at a
@@ -304,8 +315,8 @@ final class Indexer {
   /// or the disk does not show the move, in which case the caller hands both
   /// paths to [applyEvents], which indexes whatever it finds.
   /// [onChanged] fires once, as a tree change.
-  Future<bool> relocateFolder(String root, String fromAbs, String toAbs) {
-    return _synchronized(() async {
+  Future<bool> relocateFolder(String root, String fromAbs, String toAbs) async {
+    final carried = await _synchronized(() async {
       final from = _tree.safeRel(fromAbs, root);
       final to = _tree.safeRel(toAbs, root);
       if (from == null || to == null) return false;
@@ -317,6 +328,8 @@ final class Indexer {
       if (cb != null) cb(IndexChange.tree);
       return true;
     });
+    if (carried) await _readWhiteboards(root);
+    return carried;
   }
 
   /// Applies a batch of changed absolute paths incrementally.
@@ -329,8 +342,8 @@ final class Indexer {
   /// in it. Dot components (`.trash/`, `.history/`, dotfiles) are ignored.
   /// [onChanged] fires once per call, after the writes, and only when the
   /// batch actually changed the index.
-  Future<void> applyEvents(String root, List<String> paths) {
-    return _synchronized(() async {
+  Future<void> applyEvents(String root, List<String> paths) async {
+    await _synchronized(() async {
       var wrote = false;
       final moved = MovedRows();
       final seen = <String>{};
@@ -492,14 +505,15 @@ final class Indexer {
       // The notes this batch made answer the links that were waiting for
       // them (#974).
       await _store.dangling.flush();
-      // A whiteboard made or changed has its links read now (#1612).
-      await _whiteboards.refresh(root);
       if (wrote) _changedIn(moved.change, moved.folders);
       if (removed.isNotEmpty) {
         final cb = onRemoved;
         if (cb != null) cb(removed);
       }
     });
+    // A whiteboard made or changed, or one whose cards name what came or went
+    // (#1612).
+    await _readWhiteboards(root);
   }
 
   /// Re-indexes [paths] (absolute, files) even when their `(size, mtime)`
@@ -523,8 +537,9 @@ final class Indexer {
     List<String> paths, {
     Map<String, KnownContent> known = const {},
     ReadCancel? cancel,
-  }) {
-    return _synchronized(() async {
+  }) async {
+    final whiteboards = <String>[];
+    final done = await _synchronized(() async {
       if (cancel?.isCancelled ?? false) return false;
       final seen = <String>{};
       final absList = <String>[];
@@ -573,6 +588,7 @@ final class Indexer {
         final probe = entry.value;
         if (content == null) {
           if (!isWhiteboardPath(entry.key)) continue;
+          whiteboards.add(entry.key);
           final updated =
               await (_db.update(
                 _db.notes,
@@ -602,7 +618,9 @@ final class Indexer {
         changed.add(content);
       }
       if (changed.isEmpty) {
-        if (_anyWhiteboard(live.keys)) await _whiteboards.refresh(root);
+        if (wrote) {
+          _changedIn(IndexChange.contents, await _parentsOf(whiteboards));
+        }
         return true;
       }
       // Content rows (FTS, tags, stems, links) follow the forced read; a
@@ -612,7 +630,6 @@ final class Indexer {
       }, paired: const {});
       // A new alias answers the links waiting for it (#974).
       await _store.dangling.flush();
-      if (_anyWhiteboard(live.keys)) await _whiteboards.refresh(root);
       // Which half of a reindex is the cost — the note's read and parse
       // on an isolate, or the rows — is what the device log of 2026-10-20
       // could not say of its 894 ms.
@@ -623,11 +640,16 @@ final class Indexer {
       if ((wrote || drawn) && onChanged != null) {
         _changedIn(
           drawn ? IndexChange.tree : IndexChange.contents,
-          await _parentsOf([for (final c in changed) c.rel]),
+          await _parentsOf([for (final c in changed) c.rel, ...whiteboards]),
         );
       }
       return true;
     });
+    // Only those written: a save waits for no other whiteboard (#1612).
+    if (whiteboards.isNotEmpty) {
+      await _readWhiteboards(root, only: whiteboards);
+    }
+    return done;
   }
 
   /// Records the frontmatter [head] of the note at [rel] (library-relative)
@@ -665,8 +687,8 @@ final class Indexer {
   /// whole, as is a subfolder it has none for. Dot components are ignored.
   /// [onChanged] fires after the writes, and only when the index actually
   /// changed; [onRemoved] fires with the paths the reconcile pruned.
-  Future<void> resync(String root, String abs) {
-    return _synchronized(() async {
+  Future<void> resync(String root, String abs) async {
+    await _synchronized(() async {
       final rel = _tree.safeRel(abs, root);
       if (rel == null) {
         _log.debug(
@@ -684,6 +706,7 @@ final class Indexer {
         if (cb != null) cb(result.removed);
       }
     });
+    await _readWhiteboards(root);
   }
 
   /// Reconciles one absolute path against disk and the index, returning
@@ -736,5 +759,3 @@ final class Indexer {
     return (wrote: false, removed: const <String>{});
   }
 }
-
-bool _anyWhiteboard(Iterable<String> paths) => paths.any(isWhiteboardPath);

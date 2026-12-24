@@ -9,30 +9,11 @@ import 'dart:ui' show Offset, Rect;
 import 'package:niman/src/ui/whiteboard/whiteboard_arrow_shape.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_index.dart';
-import 'package:path/path.dart' as p;
+import 'package:niman/src/whiteboard/whiteboard_outline.dart';
 
 /// The box [node] takes, in whiteboard units.
 Rect whiteboardRectOf(WhiteboardNode node) =>
     Rect.fromLTWH(node.x, node.y, node.width, node.height);
-
-/// What the card [node] is called: the first line of a text, a file's name, a
-/// page's address, a group's label. Empty for one that has none.
-String whiteboardCardName(WhiteboardNode node) => switch (node.type) {
-  'text' =>
-    (node.text ?? '')
-            .split('\n')
-            .map((line) => line.replaceFirst(_marks, '').trim())
-            .where((line) => line.isNotEmpty)
-            .firstOrNull ??
-        '',
-  'file' => p.posix.basenameWithoutExtension(node.file ?? ''),
-  'link' => node.url ?? '',
-  _ => node.label ?? '',
-};
-
-/// What starts a line of Markdown and is not read: a heading's hashes, a
-/// quote's or a list's mark.
-final RegExp _marks = RegExp(r'^\s*(?:#{1,6}|>|[-*+])\s+');
 
 /// An arrow with both its cards there, and its line where they rest.
 typedef WhiteboardArrow = ({
@@ -99,6 +80,9 @@ final class WhiteboardScene {
         ),
   ];
 
+  /// Which card is in which group, worked out when something asks.
+  late final WhiteboardOutline outline = WhiteboardOutline.of(document.nodes);
+
   /// The box around every card and group, or null when there is none.
   late final Rect? bounds = boundsOf(document.nodes);
 
@@ -161,38 +145,6 @@ final class WhiteboardScene {
       if (arrow.edge.id == id) return arrow;
     }
     return null;
-  }
-
-  /// What [group] holds: the cards and the smaller groups whose middle lies in
-  /// it, the ones inside those groups included.
-  Set<String> contentsOf(WhiteboardNode group) {
-    final held = <String>{};
-    final waiting = [group];
-    while (waiting.isNotEmpty) {
-      final outer = waiting.removeLast();
-      final box = whiteboardRectOf(outer);
-      for (final node in _index.visible(box)) {
-        if (node.id == group.id || held.contains(node.id)) continue;
-        if (!box.contains(whiteboardRectOf(node).center)) continue;
-        if (node.isGroup && _area(node) >= _area(outer)) continue;
-        held.add(node.id);
-        if (node.isGroup) waiting.add(node);
-      }
-    }
-    return held;
-  }
-
-  /// The innermost group that holds [node], or null.
-  WhiteboardNode? groupOf(WhiteboardNode node) {
-    final middle = whiteboardRectOf(node).center;
-    return groupsIn(_around(middle))
-        .where(
-          (group) =>
-              group.id != node.id &&
-              _holds(group, middle) &&
-              (!node.isGroup || _area(group) > _area(node)),
-        )
-        .lastOrNull;
   }
 
   static double _area(WhiteboardNode node) => node.width * node.height;

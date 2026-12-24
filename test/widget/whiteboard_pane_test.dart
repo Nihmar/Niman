@@ -12,16 +12,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
-import 'package:niman/src/links/library_links.dart';
-import 'package:niman/src/links/note_preview_text.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_file_row.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
+import 'package:niman/src/whiteboard/whiteboard_outline.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:path/path.dart' as p;
+
+import '../fakes/fake_link_source.dart';
 
 const _board = '''
 {
@@ -73,16 +75,6 @@ String _file(
   List<Map<String, Object?>> edges = const [],
 ]) => jsonEncode({'nodes': nodes, 'edges': edges});
 
-final class _Links extends Fake implements LibraryLinks {
-  new({this.missing = false});
-
-  final bool missing;
-
-  @override
-  Future<NotePreviewText?> previewText(String path) async =>
-      missing ? null : NotePreviewText.of('# Other\n\nThe rest of the note.');
-}
-
 /// A whiteboard open in a window of its own, looked at one to one from its
 /// origin unless told otherwise.
 final class _Board {
@@ -102,11 +94,20 @@ final class _Board {
       unsavedTracker: tracker,
       onOpenNote: (path, anchor) => opened.add(path),
       findNotes: (query) async => ['Notes/Other.md'],
+      recentFiles: () async => [
+        'Trips/Board.canvas',
+        'Notes/Costs.md',
+        'Notes/Other.md',
+      ],
       createMissingNote: (path) async {
         created.add(path);
         return path;
       },
-      linkSource: _Links(missing: missingNotes),
+      linkSource: missingNotes
+          ? FakeLinkSource()
+          : (FakeLinkSource(
+              notes: ['Notes/Other.md', 'Notes/Costs.md'],
+            )..previews['Notes/Other.md'] = '# Other\n\nThe rest of the note.'),
       readClipboardFiles: () async => copiedFiles,
       importImage: (root, path) async => 'assets/${p.basename(path)}',
       saveNote: (path, content, {required editSession, expected}) async {
@@ -898,7 +899,7 @@ void main() {
       final surface = tester.getSize(
         find.byKey(const Key('whiteboard-background')),
       );
-      await board.press('add-text');
+      await board.press('tool-text');
       expect(board.writing, findsOne);
       await tester.enterText(board.writing, 'Two more days');
       final node = (await board.read()).nodes.single;
@@ -932,12 +933,12 @@ void main() {
     testWidgets('a note of the library, a new note and a page', (tester) async {
       final board = _Board(tester, _file([]));
       await board.open();
-      await board.press('add-note');
+      await board.press('tool-note');
       await tester.tap(find.byKey(const Key('whiteboard-note-Notes/Other.md')));
       await tester.pumpAndSettle();
-      await board.press('add-new-note');
+      await board.press('tool-new-note');
       await board.answer('new-note', 'Costs');
-      await board.press('add-link');
+      await board.press('tool-link');
       await board.answer('link', 'roads.example');
       final doc = await board.read();
       expect(board.created, ['Trips/Costs.md']);
@@ -947,6 +948,105 @@ void main() {
       );
       // None is under another.
       expect({for (final node in doc.nodes) (node.x, node.y)}, hasLength(3));
+    });
+
+    testWidgets("the library's files open beside a desktop's surface", (
+      tester,
+    ) async {
+      final board = _Board(tester, _file([]));
+      await board.open();
+      await board.press('tool-note');
+      final panel = find.byKey(const Key('whiteboard-side-panel'));
+      expect(panel, findsOne);
+      // The files changed last, without the whiteboard itself.
+      expect(find.byType(WhiteboardFileRow), findsNWidgets(2));
+      Finder rowOf(String path) => find.ancestor(
+        of: find.byKey(Key('whiteboard-note-$path')),
+        matching: find.byType(WhiteboardFileRow),
+      );
+      final gesture = await tester.startGesture(
+        tester.getCenter(rowOf('Notes/Costs.md')),
+      );
+      // A finger holds the row first, and so does the test's platform.
+      await tester.pump(kLongPressTimeout);
+      await gesture.moveTo(board.at(300, 200));
+      await tester.pump();
+      await gesture.moveTo(board.at(304, 208));
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+      final node = (await board.read()).nodes.single;
+      expect(node.file, 'Notes/Costs.md');
+      expect(
+        Rect.fromLTWH(node.x, node.y, node.width, node.height),
+        predicate<Rect>((box) => box.contains(const Offset(304, 208))),
+      );
+      // It is marked as there, and the other is chosen with a click.
+      expect(
+        tester.widget<WhiteboardFileRow>(rowOf('Notes/Costs.md')).here,
+        isTrue,
+      );
+      expect(
+        tester.widget<WhiteboardFileRow>(rowOf('Notes/Other.md')).here,
+        isFalse,
+      );
+      await tester.tap(rowOf('Notes/Other.md'));
+      await tester.pumpAndSettle();
+      expect((await board.read()).nodes, hasLength(2));
+      expect(panel, findsOne);
+      await board.press('side-panel-close');
+      expect(panel, findsNothing);
+    });
+
+    testWidgets('where there is no room beside, a dialog asks for the file', (
+      tester,
+    ) async {
+      final board = _Board(
+        tester,
+        _file([
+          {
+            'id': 'n',
+            'type': 'file',
+            // Its name alone, as Obsidian may write it: found, it is marked.
+            'file': 'Other.md',
+            'x': 32,
+            'y': 32,
+            'width': 160,
+            'height': 96,
+          },
+        ]),
+        size: const Size(560, 700),
+      );
+      await board.open();
+      await board.press('tool-note');
+      expect(find.byKey(const Key('whiteboard-side-panel')), findsNothing);
+      expect(find.byKey(const Key('whiteboard-note-picker')), findsOne);
+      final rows = tester.widgetList<WhiteboardFileRow>(
+        find.byType(WhiteboardFileRow),
+      );
+      expect(
+        [for (final row in rows) (row.path, row.here)],
+        [('Notes/Costs.md', false), ('Notes/Other.md', true)],
+      );
+    });
+
+    testWidgets('a pasted address of another kind stays a text', (
+      tester,
+    ) async {
+      final board = _Board(tester, _file([]));
+      await board.open();
+      for (final (address, isLink) in [
+        ('https://roads.example', true),
+        ('mailto:teo@roads.example', true),
+        ('ftp://roads.example', false),
+        ('file:///C:/secret.txt', false),
+      ]) {
+        clipboard = address;
+        await board.key(LogicalKeyboardKey.keyV, hold: _ctrl);
+        final node = (await board.read()).nodes.last;
+        expect(node.isLink, isLink, reason: address);
+        expect(node.isLink ? node.url : node.text, address);
+      }
     });
 
     testWidgets('a row of the tree lands where it is let go', (tester) async {
@@ -1190,9 +1290,12 @@ void main() {
       await board.key(LogicalKeyboardKey.keyW);
       await board.answer('link', 'roads.example');
       await board.key(LogicalKeyboardKey.keyN);
-      await board.key(LogicalKeyboardKey.tab);
-      await board.key(LogicalKeyboardKey.enter);
-      expect(find.byKey(const Key('whiteboard-note-picker')), findsNothing);
+      await board.key(LogicalKeyboardKey.arrowDown);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      // Back from the library's files.
+      await board.key(LogicalKeyboardKey.escape);
+      expect(find.byKey(const Key('whiteboard-side-panel')), findsNothing);
       // From the note to the first card before it, and that arrow's label.
       await board.key(LogicalKeyboardKey.keyC);
       await board.key(LogicalKeyboardKey.tab);
@@ -1230,10 +1333,10 @@ void main() {
       await board.click(700, 200);
       await board.press('color');
       await board.press('color-6');
-      await board.press('add-link');
+      await board.press('tool-link');
       await board.answer('link', 'roads.example');
       await board.drag(const Offset(500, 330), const Offset(700, 450));
-      await board.press('add-note');
+      await board.press('tool-note');
       await tester.tap(find.byKey(const Key('whiteboard-note-Notes/Other.md')));
       await tester.pumpAndSettle();
       // The note's top point, to the text above on the right.
@@ -1371,7 +1474,7 @@ void main() {
       await board.press('connect-cancel');
       await board.click(300, 500);
       await board.press('add');
-      await board.press('add-sheet-text');
+      await board.press('add-text');
       expect(board.writing, findsOne);
       expect((await board.read()).nodes, hasLength(2));
     });
@@ -1390,7 +1493,7 @@ void main() {
       expect(
         names,
         containsAll([
-          'Add text card',
+          'Text',
           'Note or file of the library',
           'New note',
           'Picture or file',
@@ -1489,6 +1592,59 @@ void main() {
       expect((await board.read()).node('a')!.x, greaterThan(600));
       await board.press('surface');
       expect(find.byKey(const Key('whiteboard-pane')), findsOne);
+    });
+
+    testWidgets('a group is renamed, added to and deleted from the List', (
+      tester,
+    ) async {
+      final board = _Board(tester, _file([_group('g', 32, 32, 640, 480)]));
+      await board.open();
+      await board.press('list-toggle');
+      await board.press('list-menu-g');
+      await board.press('list-rename-g');
+      await board.answer('group', 'Costs');
+      expect((await board.read()).node('g')!.label, 'Costs');
+
+      await board.press('list-menu-g');
+      await board.press('list-add-g');
+      await board.press('add-webPage');
+      await board.answer('link', 'roads.example');
+      final doc = await board.read();
+      final page = doc.nodes.last;
+      expect(page.url, 'https://roads.example');
+      expect(WhiteboardOutline.of(doc.nodes).groupOf(page.id)?.id, 'g');
+
+      await board.press('list-menu-g');
+      await board.press('list-delete-g');
+      expect((await board.read()).nodes.single.id, page.id);
+    });
+
+    testWidgets('a text written from the List outlives a tap outside', (
+      tester,
+    ) async {
+      final board = _Board(tester, _board);
+      await board.open();
+      await board.press('list-toggle');
+      Future<void> write(String text) async {
+        await board.press('list-menu-a');
+        await board.press('list-edit-a');
+        await tester.enterText(
+          find.byKey(const Key('whiteboard-text-field')),
+          text,
+        );
+        await tester.pump();
+      }
+
+      await write('Rewritten');
+      await tester.tapAt(const Offset(4, 4));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('whiteboard-text-dialog')), findsNothing);
+      expect((await board.read()).node('a')!.text, 'Rewritten');
+
+      await write('Given up');
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect((await board.read()).node('a')!.text, 'Rewritten');
     });
   });
 }

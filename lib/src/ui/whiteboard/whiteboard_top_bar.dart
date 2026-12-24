@@ -150,7 +150,7 @@ final class _ViewSwitch extends StatelessWidget {
               context,
               name: 'surface',
               icon: Icons.dashboard_outlined,
-              label: AppStrings.whiteboardModeSurface,
+              label: AppStrings.whiteboardKindWhiteboard,
               value: false,
             ),
             _half(

@@ -5,6 +5,7 @@ library;
 import 'package:meta/meta.dart';
 import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/convert/convert_source.dart';
+import 'package:niman/src/core/files.dart';
 import 'package:path/path.dart' as p;
 
 /// A row of the tree, or a file handed in: where it is and whether it is a
@@ -30,11 +31,12 @@ final class ConvertSources {
   /// dropped; a file that is not a note, a book or a page is named in
   /// [leftOut]; what a folder holds that is not a note is not.
   factory fromLibrary(List<ConvertPick> picks, {required String root}) {
-    final folders = <ConvertSource>[];
+    final folders = <String, ConvertSource>{};
     for (final pick in picks) {
       if (pick.isDir) {
-        folders.add(
-          ConvertSource(
+        folders.putIfAbsent(
+          pick.path,
+          () => ConvertSource(
             kind: ConvertKind.note,
             path: pick.path,
             isFolder: true,
@@ -42,14 +44,18 @@ final class ConvertSources {
         );
       }
     }
-    final kept = _outermost(folders);
+    final folderPaths = folders.keys.toSet();
+    final kept = [
+      for (final entry in folders.entries)
+        if (!isUnderAny(folderPaths, entry.key)) entry.value,
+    ];
     final notes = <ConvertSource>[];
     final books = <ConvertSource>[];
     final pages = <ConvertSource>[];
     final leftOut = <String>[];
     for (final pick in picks) {
       if (pick.isDir) continue;
-      if (kept.any((folder) => _inside(folder.path, pick.path))) continue;
+      if (isUnderAny(folderPaths, pick.path)) continue;
       final kind = convertKindOf(pick.path);
       switch (kind) {
         case ConvertKind.note:
@@ -231,20 +237,4 @@ final class ConvertSources {
     for (final folder in folders) folder.path,
     for (final note in notes) note.path,
   ];
-
-  static List<ConvertSource> _outermost(List<ConvertSource> folders) {
-    final once = {for (final folder in folders) folder.path: folder}.values;
-    return [
-      for (final folder in once)
-        if (!once.any(
-          (other) =>
-              other.path != folder.path && _inside(other.path, folder.path),
-        ))
-          folder,
-    ];
-  }
-
-  /// Whether [path] is [folder] itself's content: under it, at any depth.
-  static bool _inside(String folder, String path) =>
-      folder.isEmpty || path.startsWith('$folder/');
 }

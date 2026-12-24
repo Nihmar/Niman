@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/editor/link_paste.dart' show clipboardUrl;
 import 'package:niman/src/ui/strings.dart';
@@ -14,6 +15,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_ask.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_clipboard.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_controller.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_files.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:path/path.dart' as p;
 
@@ -26,6 +28,7 @@ final class WhiteboardAdding {
     required this.ask,
     required this.files,
     required this.write,
+    required this.openPanel,
   });
 
   /// The whiteboard.
@@ -40,6 +43,10 @@ final class WhiteboardAdding {
   /// Opens a new text card to be written in.
   final void Function(String id) write;
 
+  /// Shows the library's files beside the surface: false where there is no
+  /// room for them.
+  final bool Function() openPanel;
+
   static const _log = AppLogger(name: 'whiteboard');
 
   static const Size _textSize = Size(224, 128);
@@ -47,30 +54,25 @@ final class WhiteboardAdding {
   static const Size _pictureSize = Size(256, 192);
   static const Size _pageSize = Size(256, 96);
 
-  /// Whether [url] is one a browser or the mail opens: a file that came from
-  /// someone else says what a card opens, and it does not get to run anything.
-  static bool opens(String url) => const {
-    'http',
-    'https',
-    'mailto',
-  }.contains(Uri.tryParse(url)?.scheme.toLowerCase());
-
-  /// Offers everything that can be added, then adds it.
-  Future<void> askWhatToAdd({required bool desktop}) async {
-    final context = ask.context();
+  /// Offers everything that can be added, in a menu growing from [from] or in
+  /// a sheet, then adds it: in the group [into], or in the middle of the view.
+  Future<void> askWhatToAdd({BuildContext? from, WhiteboardNode? into}) async {
+    final context = from ?? ask.context();
     if (context == null) return;
-    final kind = await showWhiteboardAddSheet(context, desktop: desktop);
-    if (kind != null) await add(kind);
+    final kind = await showWhiteboardAddSheet(context, desktop: from != null);
+    if (kind == null) return;
+    await add(kind, at: into == null ? null : whiteboardRectOf(into).center);
   }
 
-  /// Adds a card of [kind], asking what it takes, in the middle of the view.
-  Future<void> add(WhiteboardAddKind kind) => switch (kind) {
-    WhiteboardAddKind.text => Future.sync(addText),
-    WhiteboardAddKind.libraryFile => _addFromLibrary(),
-    WhiteboardAddKind.newNote => _addNewNote(),
-    WhiteboardAddKind.systemFile => _addFromSystem(),
-    WhiteboardAddKind.webPage => _addPage(),
-    WhiteboardAddKind.group => addGroup(),
+  /// Adds a card of [kind], asking what it takes, with its middle [at] a
+  /// point, or in the middle of the view.
+  Future<void> add(WhiteboardAddKind kind, {Offset? at}) => switch (kind) {
+    WhiteboardAddKind.text => Future.sync(() => addText(at: at)),
+    WhiteboardAddKind.libraryFile => _addFromLibrary(at),
+    WhiteboardAddKind.newNote => _addNewNote(at),
+    WhiteboardAddKind.systemFile => _addFromSystem(at),
+    WhiteboardAddKind.webPage => _addPage(at),
+    WhiteboardAddKind.group => addGroup(at: at),
   };
 
   /// Adds a text card with its middle [at] a point, or in the middle of the
@@ -143,7 +145,7 @@ final class WhiteboardAdding {
     '.svg',
   }.contains(p.posix.extension(path).toLowerCase());
 
-  void _addPageAt(String url) => controller.commands.add(
+  void _addPageAt(String url, [Offset? at]) => controller.commands.add(
     (id, corner) => WhiteboardNode(
       id: id,
       type: 'link',
@@ -154,16 +156,18 @@ final class WhiteboardAdding {
       height: _pageSize.height,
     ),
     size: _pageSize,
-    center: controller.viewport.center,
+    center: at ?? controller.viewport.center,
     prefix: 'link',
   );
 
-  Future<void> _addFromLibrary() async {
-    final path = await ask.note();
-    if (path != null) addFiles([path]);
+  Future<void> _addFromLibrary(Offset? at) async {
+    // Beside the surface where there is room; asked over it where there is not.
+    if (at == null && openPanel()) return;
+    final path = await ask.file();
+    if (path != null) addFiles([path], at: at);
   }
 
-  Future<void> _addNewNote() async {
+  Future<void> _addNewNote(Offset? at) async {
     final create = ask.services().createMissingNote;
     final name = await ask.line(
       name: 'new-note',
@@ -173,26 +177,26 @@ final class WhiteboardAdding {
     if (name == null || create == null) return;
     try {
       final path = await create(ask.beside(name));
-      if (!ask.gone) addFiles([path]);
+      if (!ask.gone) addFiles([path], at: at);
     } on Object catch (error) {
       _log.warning('note not made: $error');
       ask.say('whiteboard-note-failed', AppStrings.attachFailed(name));
     }
   }
 
-  Future<void> _addFromSystem() async {
-    await attach(await files.chosen());
+  Future<void> _addFromSystem(Offset? at) async {
+    await attach(await files.chosen(), at: at);
   }
 
   /// Copies the files at [paths] into the library and adds a card for each.
-  Future<bool> attach(List<String> paths) async {
+  Future<bool> attach(List<String> paths, {Offset? at}) async {
     if (paths.isEmpty) return false;
     final held = await files.bring(paths);
-    if (!ask.gone) addFiles(held);
+    if (!ask.gone) addFiles(held, at: at);
     return held.isNotEmpty;
   }
 
-  Future<void> _addPage() async {
+  Future<void> _addPage(Offset? at) async {
     final address = await ask.line(
       name: 'link',
       title: AppStrings.whiteboardWebAddress,
@@ -201,13 +205,13 @@ final class WhiteboardAdding {
     );
     if (address == null) return;
     // As it is typed in a browser: the scheme may be left out.
-    _addPageAt(clipboardUrl(address) ?? 'https://$address');
+    _addPageAt(clipboardUrl(address) ?? 'https://$address', at);
   }
 
   /// Puts a group around what is selected, or an empty one, asking its name
   /// first: it is one step of undo.
-  Future<void> addGroup() async {
-    final center = controller.viewport.center;
+  Future<void> addGroup({Offset? at}) async {
+    final center = at ?? controller.viewport.center;
     final name = await ask.line(
       name: 'group',
       title: AppStrings.whiteboardGroupName,
@@ -239,7 +243,14 @@ final class WhiteboardAdding {
       return;
     }
     final url = clipboardUrl(text);
-    if (url != null && opens(url)) return _addPageAt(url);
+    if (url != null && _isPage(url)) return _addPageAt(url);
     addText(text: text);
   }
+
+  /// Whether a pasted address is a page's: any other stays the text it is.
+  static bool _isPage(String url) => const {
+    'http',
+    'https',
+    'mailto',
+  }.contains(Uri.tryParse(url)?.scheme.toLowerCase());
 }

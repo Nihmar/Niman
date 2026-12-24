@@ -45,32 +45,39 @@ final class LibraryShelfGrid implements ShelfGridSource {
   Future<ShelfGridPage> page({
     ShelfFilter filter = ShelfFilter.none,
     ShelfSort sort = ShelfSort.lastRead,
+    bool? descending,
     ShelfGridCursor? after,
     int limit = 60,
   }) async {
+    final sortDescending = descending ?? sort.descending;
+    final flipped = sortDescending != sort.descending;
     final (:facts, :companions) = await _facts.read();
     final reading = facts.reading(readingFinished);
     final where = await _passing(filter, facts, companions, reading);
+    final order = _order(sort, filter);
     if (sort == ShelfSort.unread) {
+      final groups = [
+        where.without({...reading, ...facts.finished}),
+        where.within(reading),
+        where.within(facts.finished),
+      ];
       return await _grouped(
-        [
-          where.without({...reading, ...facts.finished}),
-          where.within(reading),
-          where.within(facts.finished),
-        ],
-        order: _order(sort, filter),
+        flipped ? groups.reversed.toList() : groups,
+        order: order,
+        descending: _sqlDescending(sort, order, sortDescending),
         after: after,
         limit: limit,
         itemOf: (book) => facts.itemOf(book, reading),
       );
     }
     final ShelfBookWhere(:among, :except) = where;
+    final rankedIds = switch (sort) {
+      ShelfSort.lastRead => facts.opened,
+      ShelfSort.rating => facts.rated,
+      _ => const <int>[],
+    };
     final first = [
-      for (final id in switch (sort) {
-        ShelfSort.lastRead => facts.opened,
-        ShelfSort.rating => facts.rated,
-        _ => const <int>[],
-      })
+      for (final id in flipped ? rankedIds.reversed : rankedIds)
         if ((among?.contains(id) ?? true) && !except.contains(id)) id,
     ];
     final items = <ShelfItem>[];
@@ -90,9 +97,20 @@ final class LibraryShelfGrid implements ShelfGridSource {
     if (items.length == limit) {
       return ShelfGridPage(items, next: ShelfGridCursor(ranked: ranked));
     }
+    // The books without what last-read or rating orders by stay last, by
+    // title, whichever way the books that have it are turned.
+    final restDescending =
+        sort == ShelfSort.lastRead || sort == ShelfSort.rating
+        ? order.descending
+        : _sqlDescending(sort, order, sortDescending);
     final rest = await _queries.page(
-      order: _order(sort, filter),
+      order: order,
+      descending: restDescending,
       where: where.without(first.toSet()),
+      counted: {
+        for (final MapEntry(:key, :value) in facts.chapters.entries)
+          key: value.of,
+      },
       after: after?.rest,
       limit: limit - items.length,
     );
@@ -109,6 +127,7 @@ final class LibraryShelfGrid implements ShelfGridSource {
   Future<ShelfGridPage> _grouped(
     List<ShelfBookWhere> groups, {
     required ShelfBookOrder order,
+    required bool descending,
     required ShelfGridCursor? after,
     required int limit,
     required ShelfItem Function(ShelfBook book) itemOf,
@@ -119,6 +138,7 @@ final class LibraryShelfGrid implements ShelfGridSource {
     while (group < groups.length && items.length < limit) {
       final page = await _queries.page(
         order: order,
+        descending: descending,
         where: groups[group],
         after: rest,
         limit: limit - items.length,
@@ -177,6 +197,7 @@ final class LibraryShelfGrid implements ShelfGridSource {
         ShelfSort.author => ShelfBookOrder.author,
         ShelfSort.added => ShelfBookOrder.added,
         ShelfSort.year => ShelfBookOrder.year,
+        ShelfSort.chapters => ShelfBookOrder.chapters,
         ShelfSort.title ||
         ShelfSort.lastRead ||
         ShelfSort.unread ||
@@ -184,6 +205,15 @@ final class LibraryShelfGrid implements ShelfGridSource {
           // The volumes of one series read in their order.
           filter.series == null ? ShelfBookOrder.title : ShelfBookOrder.series,
       };
+
+  /// The direction the index is read in: [descending] as the user asked,
+  /// made to the order's own key, which is stored negated for year and
+  /// chapters so that the latest and the most come first while read forwards.
+  static bool _sqlDescending(
+    ShelfSort sort,
+    ShelfBookOrder order,
+    bool descending,
+  ) => descending == sort.descending ? order.descending : !order.descending;
 
   @override
   Future<ShelfCounts> counts() async {

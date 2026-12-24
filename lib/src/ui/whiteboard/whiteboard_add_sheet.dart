@@ -1,75 +1,66 @@
-/// What can be added to a whiteboard, asked in a sheet (#1611).
+/// What can be added to a whiteboard (#1610): the sheet of the phone's *Add*
+/// and the desktop's menu.
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// A thing to add to a whiteboard.
+/// A kind of card to add.
 enum WhiteboardAddKind {
-  /// A text card.
-  text,
+  /// A text written on the whiteboard.
+  text(Icons.notes_outlined),
 
-  /// A note or a file of the library.
-  libraryFile,
+  /// A note, or another file, the library already has.
+  libraryFile(Icons.description_outlined),
 
-  /// A note made for the whiteboard.
-  newNote,
+  /// A note made for this whiteboard.
+  newNote(Icons.note_add_outlined),
 
-  /// A file of the system, copied into the library.
-  systemFile,
+  /// A picture or a file from outside the library.
+  systemFile(Icons.image_outlined),
 
-  /// A web page.
-  webPage,
+  /// The address of a web page.
+  webPage(Icons.public_outlined),
 
   /// A group.
-  group,
+  group(Icons.select_all_outlined);
+
+  new(this.icon);
+
+  /// The icon it is offered with.
+  final IconData icon;
+
+  /// The words it is offered with.
+  String get label => switch (this) {
+    text => AppStrings.whiteboardKindText,
+    libraryFile => AppStrings.whiteboardAddLibraryNote,
+    newNote => AppStrings.newNoteTitle,
+    systemFile => AppStrings.whiteboardAddSystemFile,
+    webPage => AppStrings.whiteboardKindPage,
+    group => AppStrings.whiteboardKindGroup,
+  };
 }
 
-/// Asks what to add; null when it is closed.
+/// Asks what to add in the middle of the screen: null when closed without an
+/// answer. A sheet from the bottom on a phone, a menu at [context]'s own
+/// widget, the button pressed, on a [desktop].
 Future<WhiteboardAddKind?> showWhiteboardAddSheet(
   BuildContext context, {
   required bool desktop,
-}) {
-  Widget list(BuildContext context) => ListView(
-    shrinkWrap: true,
-    children: [
-      for (final kind in WhiteboardAddKind.values)
-        ListTile(
-          key: Key('whiteboard-add-sheet-${kind.name}'),
-          leading: Icon(whiteboardAddIcon(kind)),
-          title: Text(whiteboardAddLabel(kind)),
-          onTap: () => Navigator.pop(context, kind),
-        ),
-    ],
-  );
-  return desktop
-      ? showDialog<WhiteboardAddKind>(
-          context: context,
-          builder: (context) =>
-              Dialog(child: SizedBox(width: 320, child: list(context))),
-        )
-      : showModalBottomSheet<WhiteboardAddKind>(
-          context: context,
-          builder: (context) => SafeArea(child: list(context)),
-        );
-}
-
-/// The icon of [kind].
-IconData whiteboardAddIcon(WhiteboardAddKind kind) => switch (kind) {
-  WhiteboardAddKind.text => Icons.title,
-  WhiteboardAddKind.libraryFile => Icons.description_outlined,
-  WhiteboardAddKind.newNote => Icons.note_add_outlined,
-  WhiteboardAddKind.systemFile => Icons.image_outlined,
-  WhiteboardAddKind.webPage => Icons.language,
-  WhiteboardAddKind.group => Icons.select_all_outlined,
-};
-
-/// The name of [kind].
-String whiteboardAddLabel(WhiteboardAddKind kind) => switch (kind) {
-  WhiteboardAddKind.text => AppStrings.whiteboardAddText,
-  WhiteboardAddKind.libraryFile => AppStrings.whiteboardAddFromLibrary,
-  WhiteboardAddKind.newNote => AppStrings.newNoteTitle,
-  WhiteboardAddKind.systemFile => AppStrings.whiteboardAddPictureOrFile,
-  WhiteboardAddKind.webPage => AppStrings.whiteboardAddWebPage,
-  WhiteboardAddKind.group => AppStrings.whiteboardAddGroup,
-};
+}) => showActionSheet<WhiteboardAddKind>(
+  context,
+  sheetKey: const Key('whiteboard-add-sheet'),
+  title: AppStrings.whiteboardAddHere,
+  anchored: desktop,
+  anchor: desktop ? menuAnchorOf(context) : null,
+  items: (context) => [
+    for (final kind in WhiteboardAddKind.values)
+      ListTile(
+        key: Key('whiteboard-add-${kind.name}'),
+        leading: Icon(kind.icon),
+        title: Text(kind.label),
+        onTap: () => Navigator.pop(context, kind),
+      ),
+  ],
+);

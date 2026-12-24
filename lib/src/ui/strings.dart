@@ -1987,6 +1987,7 @@ final class AppStrings {
   static String get treeBoxesTitle => _s.treeBoxesTitle;
   static String get treeBoxesSubtitle => _s.treeBoxesSubtitle;
   static String get selectRowAction => _s.selectRowAction;
+  static String get selectAllInFolderAction => _s.selectAllInFolderAction;
   static String get selectionCloseTooltip => _s.selectionCloseTooltip;
   static String get deletedMessage => _s.deletedMessage;
   static String deleteForeverConfirm(String name) =>
@@ -3020,6 +3021,20 @@ final class AppStrings {
   static String get newWhiteboardHere => _s.newWhiteboardHere;
   static String get newWhiteboardTitle => _s.newWhiteboardTitle;
   static String get newWhiteboardDefault => _s.newWhiteboardDefault;
+  static String get whiteboardChangedSize => _s.whiteboardChangedSize;
+  static String get whiteboardChangedText => _s.whiteboardChangedText;
+  static String get whiteboardChangedColor => _s.whiteboardChangedColor;
+  static String get whiteboardChangedName => _s.whiteboardChangedName;
+  static String get whiteboardChangedFile => _s.whiteboardChangedFile;
+  static String get whiteboardChangedPart => _s.whiteboardChangedPart;
+  static String get whiteboardChangedAddress => _s.whiteboardChangedAddress;
+  static String get whiteboardChangedBackground =>
+      _s.whiteboardChangedBackground;
+  static String get whiteboardChangedKind => _s.whiteboardChangedKind;
+  static String get whiteboardChangedOther => _s.whiteboardChangedOther;
+  static String get whiteboardChangedLabel => _s.whiteboardChangedLabel;
+  static String get whiteboardChangedCards => _s.whiteboardChangedCards;
+  static String get whiteboardChangedEnds => _s.whiteboardChangedEnds;
   static String get whiteboardEmpty => _s.whiteboardEmpty;
   static String get whiteboardUnreadable => _s.whiteboardUnreadable;
   static String whiteboardKeptTwice(String name) =>
@@ -3036,13 +3051,44 @@ final class AppStrings {
   static String get whiteboardOutsideGroups => _s.whiteboardOutsideGroups;
   static String get whiteboardNoteMissing => _s.whiteboardNoteMissing;
   static String get whiteboardLookFor => _s.whiteboardLookFor;
-  static String get whiteboardConnectPrompt => _s.whiteboardConnectPrompt;
-  static String get whiteboardModeSurface => _s.whiteboardModeSurface;
-  static String get whiteboardAddCard => _s.whiteboardAddCard;
+  static String whiteboardInGroup(String group) => _s.whiteboardInGroup(group);
+  static String whiteboardArrowTo(String names) => _s.whiteboardArrowTo(names);
+  static String whiteboardArrowFrom(String names) =>
+      _s.whiteboardArrowFrom(names);
+  static String whiteboardArrowBoth(String names) =>
+      _s.whiteboardArrowBoth(names);
+  static String whiteboardArrowLine(String names) =>
+      _s.whiteboardArrowLine(names);
+  static String get whiteboardConnectCard => _s.whiteboardConnectCard;
+  static String get whiteboardMoveToGroup => _s.whiteboardMoveToGroup;
+  static String get whiteboardAddToGroup => _s.whiteboardAddToGroup;
+  static String get whiteboardAddHere => _s.whiteboardAddHere;
+  static String get whiteboardAddLibraryNote => _s.whiteboardAddLibraryNote;
+  static String get whiteboardAddSystemFile => _s.whiteboardAddSystemFile;
   static String get whiteboardAddFromLibrary => _s.whiteboardAddFromLibrary;
-  static String get whiteboardAddPictureOrFile => _s.whiteboardAddPictureOrFile;
-  static String get whiteboardAddWebPage => _s.whiteboardAddWebPage;
-  static String get whiteboardAddGroup => _s.whiteboardAddGroup;
+  static String get whiteboardFindFile => _s.whiteboardFindFile;
+  static String get whiteboardAlreadyHere => _s.whiteboardAlreadyHere;
+  static String get whiteboardEditText => _s.whiteboardEditText;
+  static String get whiteboardFileMissing => _s.whiteboardFileMissing;
+  static String get whiteboardKindText => _s.whiteboardKindText;
+  static String get whiteboardKindNote => _s.whiteboardKindNote;
+  static String get whiteboardKindPicture => _s.whiteboardKindPicture;
+  static String get whiteboardKindBook => _s.whiteboardKindBook;
+  static String get whiteboardKindPdf => _s.whiteboardKindPdf;
+  static String get whiteboardKindComic => _s.whiteboardKindComic;
+  static String get whiteboardKindAudio => _s.whiteboardKindAudio;
+  static String get whiteboardKindVideo => _s.whiteboardKindVideo;
+  static String get whiteboardKindWhiteboard => _s.whiteboardKindWhiteboard;
+  static String get whiteboardKindFile => _s.whiteboardKindFile;
+  static String get whiteboardKindPage => _s.whiteboardKindPage;
+  static String get whiteboardKindGroup => _s.whiteboardKindGroup;
+  static String get whiteboardKindOther => _s.whiteboardKindOther;
+  static String get whiteboardEmptyText => _s.whiteboardEmptyText;
+  static String get whiteboardUnnamedGroup => _s.whiteboardUnnamedGroup;
+  static String get whiteboardOpenAddressTitle => _s.whiteboardOpenAddressTitle;
+  static String get whiteboardOpenAddressBody => _s.whiteboardOpenAddressBody;
+  static String get whiteboardConnectPrompt => _s.whiteboardConnectPrompt;
+  static String get whiteboardAddCard => _s.whiteboardAddCard;
   static String get whiteboardGroupName => _s.whiteboardGroupName;
   static String get whiteboardArrowLabel => _s.whiteboardArrowLabel;
   static String whiteboardArrowFromTo(String from, String to) =>
@@ -3638,6 +3684,7 @@ final class AppStrings {
   static String get shelfSortUnread => _s.shelfSortUnread;
   static String get shelfSortTitle => _s.shelfSortTitle;
   static String get shelfSortAdded => _s.shelfSortAdded;
+  static String get shelfSortChapters => _s.shelfSortChapters;
   static String get shelfFilters => _s.shelfFilters;
   static String get shelfClearFilters => _s.shelfClearFilters;
   static String get shelfNoBooks => _s.shelfNoBooks;

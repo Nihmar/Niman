@@ -44,6 +44,7 @@ import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/todo/task_link_rewrites.dart';
+import 'package:niman/src/whiteboard/whiteboard_mentions.dart';
 import 'package:path/path.dart' as p;
 
 export 'package:niman/src/library/note_op_seams.dart' show SyncHintSink;
@@ -84,6 +85,7 @@ final class NoteOps implements NoteOperations {
   static const String settingsFilePath = NoteSyncWrites.settingsFilePath;
 
   /// Absolute path of the library root.
+  @override
   final String root;
 
   /// The shared indexer; every op funnels its disk change through it.
@@ -396,10 +398,12 @@ final class NoteOps implements NoteOperations {
     required String parentPath,
     required String name,
     String content = '',
+    String extension = '.md',
   }) => _creation.createNote(
     parentPath: parentPath,
     name: name,
     content: content,
+    extension: extension,
   );
 
   /// Copies the file at [path] beside itself, under a unique name
@@ -527,6 +531,11 @@ final class NoteOps implements NoteOperations {
   Future<SpotSlice> noteLinkSpotSlice(String path, SpotCursor from) =>
       _reads.noteLinkSpotSlice(path, from);
 
+  /// What the whiteboard at [path] names, card by card (#1612), read off the
+  /// UI isolate.
+  Future<List<WhiteboardSpot>> whiteboardSpots(String path) =>
+      _reads.whiteboardSpots(path);
+
   /// Pins and unpins notes through their frontmatter.
   late final NotePins _pins = NotePins(
     root: root,
@@ -648,6 +657,7 @@ final class NoteOps implements NoteOperations {
 
   /// Finds the links to renamed headings (#1460).
   late final HeadingLinkRewrites _headingLinks = HeadingLinkRewrites(
+    root: root,
     dao: _dao,
     resolver: _resolver,
     rewrites: _rewrites,
@@ -687,14 +697,8 @@ final class NoteOps implements NoteOperations {
   /// whiteboards.
   static bool hasHistory(String path) => NoteSyncWrites.hasHistory(path);
 
-  /// Whether [path] keeps history: the old name of [hasHistory].
-  static bool keepsHistory(String path) => hasHistory(path);
-
   /// Whether [path]'s history merges line by line, as a note's does.
   static bool mergesByLine(String path) => NoteSyncWrites.mergesByLine(path);
-
-  /// Whether [path] is a whiteboard file (`.canvas`).
-  static bool isWhiteboard(String path) => NoteSyncWrites.isWhiteboard(path);
 
   /// Swaps the verified sync download at [tempAbs] in for the file at
   /// [path] (new or existing), as a `sync` version of a note.

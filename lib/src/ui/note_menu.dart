@@ -238,6 +238,7 @@ final class NoteMenuButton extends StatelessWidget {
           NoteMenuAction.delete,
           Icons.delete_outline,
           AppStrings.actionDelete,
+          destructive: true,
         ),
       ],
     ].where((group) => group.isNotEmpty);
@@ -495,6 +496,7 @@ final class NoteMenuButton extends StatelessWidget {
       NoteMenuAction.delete,
       Icons.delete_outline,
       AppStrings.actionDelete,
+      destructive: true,
     ),
   ];
 
@@ -504,13 +506,18 @@ final class NoteMenuButton extends StatelessWidget {
     IconData icon,
     String label, {
     bool enabled = true,
+    bool destructive = false,
   }) {
     return menuItem(
       context,
       key: Key('note-menu-${action.name}'),
       value: action,
       enabled: enabled,
-      child: MenuRow(icon: icon, label: label),
+      child: MenuRow(
+        icon: icon,
+        label: label,
+        color: destructive ? Theme.of(context).colorScheme.error : null,
+      ),
     );
   }
 }

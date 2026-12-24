@@ -156,7 +156,36 @@ void main() {
     controller.sort = ShelfSort.title;
     await pumpEventQueue();
     expect(source.calls.last.sort, ShelfSort.title);
+    expect(source.calls.last.descending, isFalse);
     expect(controller.sort, ShelfSort.title);
+  });
+
+  test('the direction asks again, and a new order starts its own', () async {
+    build();
+    await pumpEventQueue();
+    controller.sort = ShelfSort.title;
+    await pumpEventQueue();
+    controller.descending = true;
+    await pumpEventQueue();
+    expect(source.calls.last.sort, ShelfSort.title);
+    expect(source.calls.last.descending, isTrue);
+    expect(controller.descending, isTrue);
+    final calls = source.calls.length;
+    controller.descending = true;
+    await pumpEventQueue();
+    expect(
+      source.calls,
+      hasLength(calls),
+      reason: 'the same direction asks nothing',
+    );
+    controller.sort = ShelfSort.chapters;
+    await pumpEventQueue();
+    expect(controller.descending, isTrue);
+    controller.descending = false;
+    await pumpEventQueue();
+    controller.sort = ShelfSort.title;
+    await pumpEventQueue();
+    expect(controller.descending, isFalse);
   });
 
   test('changed reads again as many books as are loaded, in one go', () async {

@@ -21,6 +21,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_notice_bar.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_overlays.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_side_panel.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_surface.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_surface_view.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_top_bar.dart';
@@ -111,6 +112,9 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
   /// Narrower than this there is a phone's room.
   static const double _narrow = 600;
 
+  /// The least width for the library's files beside the surface.
+  static const double _besideRoom = 720;
+
   late WhiteboardWorkings _open;
   late WhiteboardKeyboard _keyboard;
 
@@ -118,6 +122,11 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
   GlobalKey<PopupMenuButtonState<VoidCallback>> _menuKey = GlobalKey();
 
   bool _list = false;
+
+  /// Whether the library's files are beside the surface, and whether there is
+  /// room for them.
+  bool _panel = false;
+  bool _roomBeside = false;
 
   /// Whether the view is where it should be: remembered, or fitted.
   bool _placed = false;
@@ -154,6 +163,7 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
       context: () => mounted ? context : null,
       write: _write,
       onNotice: _onNotice,
+      openPanel: _openPanel,
     );
     _menuKey = GlobalKey();
     _keyboard = WhiteboardKeyboard(
@@ -167,6 +177,7 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
         return menu != null;
       },
       toBars: _focus.toBars,
+      tools: () => _open.toolsKey.currentContext,
     );
     open.controller.addListener(_changed);
     open.controller.selection.addListener(_changed);
@@ -201,16 +212,19 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
     _open.session.services = widget.services;
     final from = widget.movedFrom;
     if (old.path != widget.path && from != null && p.equals(from, old.path)) {
-      _open.session.moved(widget.path);
+      _open.moved(widget.path);
     } else if (old.path != widget.path) {
       // The phone shows one file after another in the same pane.
       _stop(old.onMemento);
       _anchor = widget.initialAnchor;
       _list = false;
       _start(widget.initialMemento);
-    } else {
-      if (old.reloadToken != widget.reloadToken) _reload();
-      if (!old.active && widget.active) _open.previews.clear();
+    } else if (old.reloadToken != widget.reloadToken) {
+      _reload();
+    }
+    if (old.services.linkSource != widget.services.linkSource ||
+        old.services.libraryRoot != widget.services.libraryRoot) {
+      _open.lookAnew();
     }
     if (widget.initialAnchor != old.initialAnchor ||
         widget.anchorRequests != old.anchorRequests) {
@@ -232,11 +246,8 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
     if (mounted) setState(() {});
   }
 
-  /// Looks at the file and at the notes on the cards again.
-  void _reload() {
-    _open.previews.clear();
-    unawaited(_open.session.reload());
-  }
+  /// Looks at the file again.
+  void _reload() => unawaited(_open.session.reload());
 
   NoteMemento _memento() =>
       (widget.initialMemento ?? const NoteMemento()).copyWith(
@@ -258,6 +269,21 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
     margin: const EdgeInsets.fromLTRB(48, 48, 48, 96),
   );
 
+  /// Shows the library's files beside the surface, or puts them away: false
+  /// where they do not fit.
+  bool _openPanel() {
+    if (_list || !_roomBeside || widget.services.findNotes == null) {
+      return false;
+    }
+    _panel ? _closePanel() : setState(() => _panel = true);
+    return true;
+  }
+
+  void _closePanel() {
+    setState(() => _panel = false);
+    _focus.surface.requestFocus();
+  }
+
   // The shell's.
 
   @override
@@ -271,10 +297,14 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
 
   // The keyboard.
 
-  /// The keys that work wherever the keyboard is in the pane, the text being
-  /// written left out: that is the text's.
+  /// The keys that work wherever the keyboard is in the pane, but in a text
+  /// being written: there they are the text's.
   KeyEventResult _paneKey(FocusNode node, KeyEvent event) {
-    if (_focus.editor.hasFocus || _focus.surface.hasPrimaryFocus) {
+    final typing =
+        FocusManager.instance.primaryFocus?.context
+            ?.findAncestorWidgetOfExactType<EditableText>() !=
+        null;
+    if (typing || _focus.surface.hasPrimaryFocus) {
       return KeyEventResult.ignored;
     }
     final keys = HardwareKeyboard.instance;
@@ -331,6 +361,7 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
     return LayoutBuilder(
       builder: (context, constraints) {
         final narrow = constraints.maxWidth < _narrow;
+        _roomBeside = !touch && constraints.maxWidth >= _besideRoom;
         return Focus(
           focusNode: _focus.pane,
           onKeyEvent: _paneKey,
@@ -370,18 +401,20 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
                         )
                       : _list
                       ? _asList(scene, touch: touch)
-                      : WhiteboardSurfaceView(
-                          open: _open,
-                          scene: scene,
-                          surface: (size) =>
-                              _surface(scene, size, touch: touch),
-                          focus: _focus,
-                          onKey: _onSurfaceKey,
-                          onFit: _fit,
-                          menuKey: _menuKey,
-                          active: widget.active,
-                          touch: touch,
-                          narrow: narrow,
+                      : _besidePanel(
+                          WhiteboardSurfaceView(
+                            open: _open,
+                            scene: scene,
+                            surface: (size) =>
+                                _surface(scene, size, touch: touch),
+                            focus: _focus,
+                            onKey: _onSurfaceKey,
+                            onFit: _fit,
+                            menuKey: _menuKey,
+                            active: widget.active,
+                            touch: touch,
+                            narrow: narrow,
+                          ),
                         ),
                 ),
               ],
@@ -391,6 +424,19 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
       },
     );
   }
+
+  Widget _besidePanel(Widget surface) => Row(
+    children: [
+      Expanded(child: surface),
+      if (_panel && _roomBeside) ...[
+        const VerticalDivider(width: 1),
+        WhiteboardFocus.ordered(
+          6,
+          WhiteboardSidePanel(open: _open, onClose: _closePanel),
+        ),
+      ],
+    ],
+  );
 
   void _showList(bool list) {
     if (list == _list) return;
@@ -421,6 +467,13 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
                 ? controller.selection.connect(node.id)
                 : controller.finishConnecting(node.id),
             onMove: _open.flows.moveToGroup,
+            onRenameGroup: _open.flows.nameGroup,
+            onDeleteGroup: (group) => controller.commands.delete(group.id),
+            onAdd: (group) => _open.adding.askWhatToAdd(
+              from: touch ? null : _open.toolsKey.currentContext,
+              into: group,
+            ),
+            sources: _open.sources,
             connectFrom: connecting?.from,
           ),
         ),

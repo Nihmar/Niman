@@ -12,7 +12,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 /// What can be added, and undo and redo.
 final class WhiteboardToolbar extends StatelessWidget {
   /// The tools of [open].
-  const new({required this.open, super.key});
+  new({required this.open}) : super(key: open.toolsKey);
 
   /// The open whiteboard.
   final WhiteboardWorkings open;
@@ -33,9 +33,9 @@ final class WhiteboardToolbar extends StatelessWidget {
     children: [
       for (final MapEntry(key: kind, value: name) in _names.entries)
         IconButton(
-          key: Key('whiteboard-add-$name'),
-          tooltip: whiteboardAddLabel(kind),
-          icon: Icon(whiteboardAddIcon(kind)),
+          key: Key('whiteboard-tool-$name'),
+          tooltip: kind.label,
+          icon: Icon(kind.icon),
           onPressed: () => open.adding.add(kind),
         ),
       WhiteboardUndoButton(open: open),

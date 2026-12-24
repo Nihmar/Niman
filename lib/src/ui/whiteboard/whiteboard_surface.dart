@@ -11,12 +11,11 @@ import 'package:flutter/services.dart';
 import 'package:niman/src/ui/diagram_builder/connect_line_painter.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_arrows_painter.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_drawing.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_focus.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_handles.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_node_layer.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_painters.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pointer.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
@@ -63,7 +62,6 @@ final class WhiteboardSurface extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final direction = Directionality.of(context);
     final controller = open.controller;
     final selection = controller.selection;
     final viewport = open.viewport;
@@ -71,32 +69,6 @@ final class WhiteboardSurface extends StatelessWidget {
     final node = selection.editing == null && selection.connecting == null
         ? scene.nodes[selection.single]
         : null;
-    WhiteboardPatchesPainter patches({required bool groups}) =>
-        WhiteboardPatchesPainter(
-          scene: scene,
-          viewport: viewport,
-          preview: preview,
-          groups: groups,
-          scheme: scheme,
-          labels: controller.labels,
-          nameStyle: (theme.textTheme.labelMedium ?? const TextStyle())
-              .copyWith(color: scheme.onSurface),
-          direction: direction,
-        );
-    WhiteboardNodeLayer layer({required bool groups}) => WhiteboardNodeLayer(
-      scene: scene,
-      viewport: viewport,
-      preview: preview,
-      groups: groups,
-      always: {?selection.editing},
-      look: (node) => (
-        selection.nodes.contains(node.id),
-        selection.editing == node.id,
-        open.previews.reading,
-        root,
-      ),
-      builder: _card,
-    );
     return Listener(
       onPointerDown: _pressed,
       onPointerSignal: _signalled,
@@ -120,41 +92,20 @@ final class WhiteboardSurface extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              RepaintBoundary(
-                child: CustomPaint(
-                  key: const Key('whiteboard-background'),
-                  painter: WhiteboardBackgroundPainter(
-                    viewport: viewport,
-                    dots: scheme.outlineVariant.withValues(alpha: 0.6),
-                    surface: scheme.surface,
-                  ),
+              WhiteboardDrawing(
+                scene: scene,
+                viewport: viewport,
+                preview: preview,
+                labels: controller.labels,
+                selectedArrow: selection.arrow,
+                always: {?selection.editing},
+                look: (node) => (
+                  selection.nodes.contains(node.id),
+                  selection.editing == node.id,
+                  open.sources,
+                  viewport.pictureZoom,
                 ),
-              ),
-              IgnorePointer(
-                child: CustomPaint(
-                  painter: patches(groups: true),
-                  child: layer(groups: true),
-                ),
-              ),
-              IgnorePointer(
-                child: CustomPaint(
-                  key: const Key('whiteboard-arrows'),
-                  painter: WhiteboardArrowsPainter(
-                    scene: scene,
-                    viewport: viewport,
-                    preview: preview,
-                    labels: controller.labels,
-                    scheme: scheme,
-                    labelStyle: (theme.textTheme.bodySmall ?? const TextStyle())
-                        .copyWith(color: scheme.onSurface),
-                    direction: direction,
-                    selected: selection.arrow,
-                  ),
-                ),
-              ),
-              CustomPaint(
-                painter: patches(groups: false),
-                child: layer(groups: false),
+                builder: _card,
               ),
               IgnorePointer(
                 child: CustomPaint(
@@ -205,6 +156,7 @@ final class WhiteboardSurface extends StatelessWidget {
           initialText: node.text ?? '',
           onChanged: (text) => controller.write(node.id, text),
           onDone: onEditorDone,
+          suggester: services.wikilinkSuggester,
         ),
       );
     }
@@ -212,15 +164,12 @@ final class WhiteboardSurface extends StatelessWidget {
     return ExcludeFocus(
       child: WhiteboardCardView(
         node: node,
-        detail: node.isGroup && detail == WhiteboardCardDetail.full
-            ? WhiteboardCardDetail.title
-            : detail,
+        detail: detail,
         onOpen: () => controller.tapNode(node.id),
         root: root,
         services: services,
-        preview: detail == WhiteboardCardDetail.full
-            ? open.previews.of(node)
-            : null,
+        sources: open.sources,
+        zoom: open.viewport.pictureZoom,
         selected: controller.selection.nodes.contains(node.id),
         onLookFor: () => open.flows.lookFor(node),
       ),

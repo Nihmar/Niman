@@ -59,6 +59,16 @@ final class WhiteboardViewport extends ChangeNotifier {
       ? WhiteboardDistance.midway
       : WhiteboardDistance.near;
 
+  /// The zoom the pictures are decoded for: a few steps, so that zooming does
+  /// not decode them at every frame.
+  double get pictureZoom => _zoom <= 0.5
+      ? 0.5
+      : _zoom <= 1
+      ? 1
+      : _zoom <= 2
+      ? 2
+      : most;
+
   /// The part of the whiteboard in the window.
   Rect get world => _place & (_size / _zoom);
 

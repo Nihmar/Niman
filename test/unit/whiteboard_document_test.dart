@@ -11,6 +11,7 @@ import 'package:niman/src/whiteboard/json_spans.dart';
 import 'package:niman/src/whiteboard/whiteboard_content.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 
 const _obsidian = '''
 {
@@ -32,9 +33,9 @@ const _obsidian = '''
 void main() {
   test('a whiteboard keeps history and never merges by lines', () {
     expect(NoteSyncWrites.hasHistory('Ideas/Board.canvas'), isTrue);
-    expect(NoteSyncWrites.keepsHistory('Ideas/Board.canvas'), isTrue);
+    expect(NoteSyncWrites.hasHistory('Ideas/Board.CANVAS'), isTrue);
     expect(NoteSyncWrites.mergesByLine('Ideas/Board.canvas'), isFalse);
-    expect(NoteSyncWrites.isWhiteboard('Ideas/Board.CANVAS'), isTrue);
+    expect(isWhiteboardPath('Ideas/Board.CANVAS'), isTrue);
     expect(NoteSyncWrites.hasHistory('note.md'), isTrue);
     expect(NoteSyncWrites.mergesByLine('note.md'), isTrue);
     expect(NoteSyncWrites.hasHistory('picture.png'), isFalse);

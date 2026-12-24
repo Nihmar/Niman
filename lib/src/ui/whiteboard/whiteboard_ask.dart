@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_card_sources.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_controller.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_note_picker.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_prompt.dart';
@@ -19,6 +20,7 @@ final class WhiteboardAsk {
     required this.context,
     required this.services,
     required this.libraryPath,
+    required this.sources,
   });
 
   /// The whiteboard.
@@ -32,6 +34,9 @@ final class WhiteboardAsk {
 
   /// The whiteboard's own library-relative path.
   final String Function() libraryPath;
+
+  /// Where the cards find their files.
+  final WhiteboardCardSources Function() sources;
 
   /// Whether the whiteboard went while something was asked: the answer changes
   /// nothing then.
@@ -67,20 +72,28 @@ final class WhiteboardAsk {
     return this.context() == null ? null : line;
   }
 
-  /// Asks for a note of the library; null when given up.
-  Future<String?> note() async {
+  /// Asks for a file of the library; null when given up. [title] says what it
+  /// is for; by default, to be added.
+  Future<String?> file({String? title}) async {
+    final present = await this.present();
     final context = this.context();
-    if (context == null) return null;
+    if (context == null || !context.mounted) return null;
     final path = await showWhiteboardNotePicker(
       context,
       findNotes: services().findNotes,
-      present: {
-        for (final node in controller.scene?.cards ?? const <WhiteboardNode>[])
-          ?node.file,
-      },
+      recent: services().recentFiles,
+      exclude: libraryPath(),
+      title: title,
+      present: present,
     );
     return gone ? null : path;
   }
+
+  /// The files of the library the whiteboard has a card of.
+  Future<Set<String>> present() => sources().pathsOf({
+    for (final node in controller.scene?.cards ?? const <WhiteboardNode>[])
+      ?node.file,
+  });
 
   /// The library-relative path of a note called [name] beside the whiteboard.
   String beside(String name) => joinRel([

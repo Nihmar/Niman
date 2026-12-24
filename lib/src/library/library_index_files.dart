@@ -127,8 +127,9 @@ final class LibraryIndexFiles {
 
   /// [IndexDatabase.ensureRecentIndex], [IndexDatabase.ensureCreatedIndex],
   /// [IndexDatabase.ensureNameIndex], [IndexDatabase.ensurePinnedIndex],
-  /// [IndexDatabase.ensureTagCounts], [IndexDatabase.ensureStemTrigrams] and
-  /// [IndexDatabase.ensureShelfBooks],
+  /// [IndexDatabase.ensureFilesIndex], [IndexDatabase.ensureTagCounts],
+  /// [IndexDatabase.ensureStemTrigrams], [IndexDatabase.ensureShelfBooks] and
+  /// [IndexDatabase.ensureWhiteboards],
   /// logged rather than thrown: their readers answer without them, only
   /// slower. [close] waits for the one being built, and the next open builds
   /// the rest.
@@ -150,6 +151,7 @@ final class LibraryIndexFiles {
         db.ensureCreatedIndex,
         db.ensureNameIndex,
         db.ensurePinnedIndex,
+        db.ensureFilesIndex,
         db.ensureTagCounts,
         db.ensureStemTrigrams,
         db.ensureShelfBooks,

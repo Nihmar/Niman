@@ -3589,6 +3589,8 @@ final class DutchStrings extends Strings {
   @override
   String get selectRowAction => 'Selecteren';
   @override
+  String get selectAllInFolderAction => 'Alle bestanden in de map selecteren';
+  @override
   String get selectionCloseTooltip => 'Selectie sluiten';
   @override
   String get deletedMessage => 'Verwijderd';
@@ -6409,6 +6411,32 @@ final class DutchStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'Mijn whiteboard';
   @override
+  String get whiteboardChangedSize => 'Resized';
+  @override
+  String get whiteboardChangedText => 'Text changed';
+  @override
+  String get whiteboardChangedColor => 'Color changed';
+  @override
+  String get whiteboardChangedName => 'Renamed';
+  @override
+  String get whiteboardChangedFile => 'Another file';
+  @override
+  String get whiteboardChangedPart => 'Another part of the file';
+  @override
+  String get whiteboardChangedAddress => 'Another address';
+  @override
+  String get whiteboardChangedBackground => 'Background changed';
+  @override
+  String get whiteboardChangedKind => 'Another kind of card';
+  @override
+  String get whiteboardChangedOther => 'Other details changed';
+  @override
+  String get whiteboardChangedLabel => 'Label changed';
+  @override
+  String get whiteboardChangedCards => 'Between other cards';
+  @override
+  String get whiteboardChangedEnds => 'Sides or ends changed';
+  @override
   String get whiteboardEmpty => 'Dit whiteboard is leeg.';
   @override
   String get whiteboardUnreadable => 'Dit whiteboard kon niet worden gelezen.';
@@ -6446,19 +6474,76 @@ final class DutchStrings extends Strings {
   @override
   String get whiteboardLookFor => 'Look for it';
   @override
+  String whiteboardInGroup(String group) => 'In $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  @override
+  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Line to $names';
+  @override
+  String get whiteboardConnectCard => 'Connect to another card';
+  @override
+  String get whiteboardMoveToGroup => 'Move to another group';
+  @override
+  String get whiteboardAddToGroup => 'Add a card here';
+  @override
+  String get whiteboardAddHere => 'Add in the middle of the screen';
+  @override
+  String get whiteboardAddLibraryNote => 'Note or file of the library';
+  @override
+  String get whiteboardAddSystemFile => 'Picture or file';
+  @override
+  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  @override
+  String get whiteboardFindFile => 'Search notes and files';
+  @override
+  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  @override
+  String get whiteboardEditText => 'Edit the text';
+  @override
+  String get whiteboardFileMissing => 'File not found';
+  @override
+  String get whiteboardKindText => 'Text';
+  @override
+  String get whiteboardKindNote => 'Note';
+  @override
+  String get whiteboardKindPicture => 'Picture';
+  @override
+  String get whiteboardKindBook => 'Book';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Comic';
+  @override
+  String get whiteboardKindAudio => 'Audio';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Whiteboard';
+  @override
+  String get whiteboardKindFile => 'File';
+  @override
+  String get whiteboardKindPage => 'Web page';
+  @override
+  String get whiteboardKindGroup => 'Group';
+  @override
+  String get whiteboardKindOther => 'Card';
+  @override
+  String get whiteboardEmptyText => 'Empty text';
+  @override
+  String get whiteboardUnnamedGroup => 'Group without a name';
+  @override
+  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'This address is not a web page. Another app will open it:';
+  @override
   String get whiteboardConnectPrompt => 'Tap the card it leads to';
   @override
-  String get whiteboardModeSurface => 'Whiteboard';
-  @override
   String get whiteboardAddCard => 'Add';
-  @override
-  String get whiteboardAddFromLibrary => 'Note or file of the library';
-  @override
-  String get whiteboardAddPictureOrFile => 'Picture or file';
-  @override
-  String get whiteboardAddWebPage => 'Web page';
-  @override
-  String get whiteboardAddGroup => 'Group';
   @override
   String get whiteboardGroupName => 'Name of the group';
   @override
@@ -7683,6 +7768,8 @@ final class DutchStrings extends Strings {
   String get shelfSortTitle => 'Titel';
   @override
   String get shelfSortAdded => 'Datum toegevoegd';
+  @override
+  String get shelfSortChapters => 'Hoofdstukken';
   @override
   String get shelfFilters => 'Filters';
   @override

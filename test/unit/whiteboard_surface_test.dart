@@ -57,24 +57,6 @@ void main() {
       },
     );
 
-    test('a group holds its cards and the groups in it, with theirs', () {
-      final scene = _scene(
-        [
-          _node('outer', 'group', 0, 0, 1000, 1000),
-          _node('inner', 'group', 100, 100, 300, 300),
-          // Its middle is in the inner group, its corner out of the outer.
-          _node('card', 'text', 200, 200, 100, 100),
-          _node('beside', 'text', 1200, 0, 100, 100),
-        ].join(','),
-      );
-      expect(scene.contentsOf(scene.nodes['outer']!), {'inner', 'card'});
-      expect(scene.contentsOf(scene.nodes['inner']!), {'card'});
-      expect(scene.groupOf(scene.nodes['card']!)!.id, 'inner');
-      expect(scene.groupOf(scene.nodes['inner']!)!.id, 'outer');
-      expect(scene.groupOf(scene.nodes['outer']!), isNull);
-      expect(scene.groupOf(scene.nodes['beside']!), isNull);
-    });
-
     test('an arrow to a card that is not there is not drawn', () {
       final scene = _scene(
         _node('a', 'text', 0, 0, 100, 100),

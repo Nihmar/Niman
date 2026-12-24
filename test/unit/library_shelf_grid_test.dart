@@ -68,11 +68,13 @@ void main() {
       authors: [BookAuthor('Frank Herbert')],
       series: 'Dune',
       seriesIndex: '2',
+      chapters: 5,
     ),
     'Books/omens.epub': BookDetails(
       title: 'Good Omens',
       authors: [BookAuthor('Terry Pratchett'), BookAuthor('Neil Gaiman')],
       year: 1990,
+      chapters: 12,
     ),
     'Books/zola.pdf': BookDetails(
       title: 'Thérèse Raquin',
@@ -143,6 +145,28 @@ void main() {
     return read[0];
   }
 
+  /// [names] with the direction chosen, paged small so both pages are read.
+  Future<List<String>> namesInDirection(
+    ShelfFilter filter,
+    ShelfSort sort, {
+    required bool descending,
+  }) async {
+    final out = <String>[];
+    ShelfGridCursor? after;
+    do {
+      final page = await grid.page(
+        filter: filter,
+        sort: sort,
+        descending: descending,
+        after: after,
+        limit: 2,
+      );
+      out.addAll([for (final item in page.items) item.book.name]);
+      after = page.next;
+    } while (after != null);
+    return out;
+  }
+
   test('the paths are every book that passes, unpaged', () async {
     companion('Books/zola.pdf', 'rating: 3\n', 'A cold book.\n');
     await scan();
@@ -197,6 +221,73 @@ void main() {
     expect(
       await names(const ShelfFilter(kind: BookKind.epub), ShelfSort.year),
       [omens, dune, messiah],
+    );
+  });
+
+  test('by chapters, the most first, and turned over on request', () async {
+    await scan();
+    expect(await names(ShelfFilter.none, ShelfSort.chapters), [
+      dune,
+      omens,
+      messiah,
+      comic,
+      zola,
+    ]);
+    expect(
+      await namesInDirection(
+        const ShelfFilter(kind: BookKind.epub),
+        ShelfSort.chapters,
+        descending: false,
+      ),
+      [messiah, omens, dune],
+    );
+    expect(
+      await namesInDirection(
+        ShelfFilter.none,
+        ShelfSort.chapters,
+        descending: false,
+      ),
+      [messiah, omens, dune, comic, zola],
+      reason: 'the books of no known count are last either way',
+    );
+    expect(
+      await namesInDirection(
+        ShelfFilter.none,
+        ShelfSort.title,
+        descending: true,
+      ),
+      [zola, omens, dune, messiah, comic],
+    );
+  });
+
+  test('by the chapters the tile shows: the reader counted them', () async {
+    // The spine of the one has 5, and the other's says nothing.
+    state('reading', {
+      'Books/messiah.epub': {
+        ...place(3, 0.1),
+        'chapterNumber': 1,
+        'chapters': 14,
+      },
+      'Books/zola.pdf': {...place(4, 0.1), 'chapterNumber': 2, 'chapters': 20},
+    });
+    await scan();
+    const most = [dune, zola, messiah, omens, comic];
+    for (final limit in [1, 2, 60]) {
+      final read = await all(ShelfFilter.none, ShelfSort.chapters, limit);
+      expect([for (final item in read) item.book.name], most);
+      expect([for (final item in read) item.chapters], [23, 20, 14, 12, null]);
+    }
+    expect(
+      await namesInDirection(
+        ShelfFilter.none,
+        ShelfSort.chapters,
+        descending: false,
+      ),
+      [omens, messiah, zola, dune, comic],
+    );
+    expect(
+      await names(const ShelfFilter(kind: BookKind.epub), ShelfSort.chapters),
+      [dune, messiah, omens],
     );
   });
 
@@ -398,6 +489,33 @@ void main() {
         messiah,
         omens,
       ]);
+    });
+
+    test('turns the orders over on request', () async {
+      expect(
+        await namesInDirection(
+          ShelfFilter.none,
+          ShelfSort.lastRead,
+          descending: false,
+        ),
+        [dune, comic, zola, messiah, omens],
+      );
+      expect(
+        await namesInDirection(
+          ShelfFilter.none,
+          ShelfSort.rating,
+          descending: false,
+        ),
+        [zola, dune, comic, messiah, omens],
+      );
+      expect(
+        await namesInDirection(
+          ShelfFilter.none,
+          ShelfSort.unread,
+          descending: true,
+        ),
+        [zola, dune, omens, messiah, comic],
+      );
     });
 
     test('puts the books not read first, then those being read', () async {

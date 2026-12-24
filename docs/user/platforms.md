@@ -19,7 +19,7 @@ platform.
 What differs, for [Convert](export.md#convert):
 
 - **Its progress** is a card in the window's corner on the desktops, which
-  holds nothing, and a dialog on a phone or a tablet.
+  holds nothing, and a sheet at the bottom on a phone or a tablet.
 - **Leaving the app pauses the run** on Android and iOS: it holds between two
   files and goes on when you come back, as text recognition does. There is
   no foreground service, and iOS gives about half a minute in the background
@@ -54,6 +54,11 @@ card with its menu or the keys; a finger's drag there would take the
 column's scroll. A board exports as a board on every platform (#1170): a
 wide one prints on A4 landscape through Edge or Chromium, Android's
 WebView and WebKit alike, and through the drawn fallback.
+
+Whiteboards ([whiteboards](whiteboard.md)) are on every platform, with no
+platform code in them: the same surface under a mouse, a trackpad or fingers,
+and the same file. Their history, their merge in the sync and the links of
+their cards are the same everywhere.
 
 Slide notes ([slides](slides.md)) present on every platform, the screen
 kept on while they do: Android through the window's keep-screen-on flag,

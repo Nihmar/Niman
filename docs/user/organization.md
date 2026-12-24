@@ -110,6 +110,14 @@ changed from the older to the newer, as the same diff the version page
 shows against the current note. Nothing is written from there: to go back to
 a version, open it and restore it.
 
+**A whiteboard's versions.** A [whiteboard](whiteboard.md) has a history as a
+note has. Its version page draws the version you chose, to move and to zoom
+with no way to change it, and *Changes* says what became of each card and each
+arrow in words: added, removed, moved, resized, its text before and after. It
+goes back whole: there are no single changes to take, as a note has. A version
+that is no JSON Canvas is shown as its text. A whiteboard that cannot be read
+has **History** beside the reason, the way back to one that can.
+
 **Browse and restore.** Long-press a note in the tree (right-click on
 desktop) or open the note's ⋮ menu and pick **History**. Versions are
 listed newest first, grouped by day, each with why it was kept and how
@@ -408,7 +416,9 @@ tablet with a mouse or a keyboard, the clicks and keys above start it.
 
 **Selecting several rows (#1549).** A long press on a row opens its menu, and
 **Select** — the first entry, on a note and on a folder, in the list and in
-the grid — marks that row and starts the selection. A right click opens the
+the grid — marks that row and starts the selection. A folder's menu also has
+**Select all files in folder**, which marks every file in it and in the folders
+inside it, and none of the folders. A right click opens the
 same menu on a desktop, so a touch screen there starts it too. The pinned
 block's copies of a note are not markable, and their menu has no **Select**:
 select the note's own row.
@@ -428,7 +438,11 @@ While it is on:
   outline when not) in a slot of its own, so the names do not move but for
   the room they have; a marked row has the selected background too, and a
   screen reader hears the row as checked. A pinned note's copy has none.
-- The top bar says **Selected: N** with a close button, in the place and at
+- The top bar says **Selected: N** with a close button and, at its other end,
+  **Select all files in folder**: in the list the folder is the one of the last
+  row marked, or that row when it is a folder; in the grid it is the one on
+  screen. A folder marked before is let go of, so that what you do next is done
+  to its files. The bar is in the place and at
   the height of the Notes bar, and the bottom bar — **Convert…**, **Move…**,
   **Pin**/**Unpin**, **Duplicate**, **Delete**, the desktop menu's actions
   and the same code — takes the place of the navigation bar, at its height.
@@ -547,7 +561,7 @@ What does not ask the rule, because it already says where:
 - The Notes view's own **New** — the phone's **New** sheet, the rail's
   **New** on a desktop and on a tablet: what it
   makes (a note, a folder, a voice note, slides, flashcards, a kanban
-  board, a note from a template) goes in the **library root**, whatever
+  board, a whiteboard, a note from a template) goes in the **library root**, whatever
   note is open or selected in the tree.
   The view shows the whole library, so its New starts at the top of it;
   to make something inside a folder, use that folder's menu (below).
@@ -556,7 +570,8 @@ What does not ask the rule, because it already says where:
   menus on empty space: the note or folder goes in that folder (the
   library root, for the empty space of the tree). The same menus offer
   **New voice note here**, **New slides here**, **New flashcards here**
-  and **New Kanban board here** (#997): the kind is made right there
+  **New Kanban board here** (#997) and **New whiteboard here**: the kind is
+  made right there
   instead of where the setting says, with the content it always starts
   from. The list note, the journal and a capture keep folders of their
   own, so none of them is on a folder's menu.
@@ -2164,6 +2179,8 @@ else in it that is not Markdown is kept as a file.
 - **Kanban boards:** a note with `type: kanban` frontmatter is a board: a
   `##` heading per column, a list item per card. See
   [kanban boards](kanban.md).
+- **Whiteboards:** not a note but a `.canvas` file: cards, groups and arrows on
+  a free surface. See [whiteboards](whiteboard.md).
 - **Templates:** live under `templateFolder` (default `Templates`).
   See [templates](templates.md).
 

@@ -24,7 +24,6 @@ import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/todo/task_link_rewrites.dart';
-import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/whiteboard/whiteboard_rewrite.dart';
 import 'package:path/path.dart' as p;
@@ -124,7 +123,10 @@ final class _LinksToMove {
   /// before the move; null when none did (#1152).
   final PendingTaskRewrite? tasks;
 
-  /// The whiteboard referrers' moved cards and links, by path (#1612).
+  /// By a whiteboard's old path: what it names that moved (#1612). One with no
+  /// entry could not be read, and is left as written. Always asked of the
+  /// index: a card names a file by the end of its path too, and nothing in
+  /// the text says whether it named one at all.
   final Map<String, WhiteboardMoved> whiteboards;
 }
 
@@ -335,6 +337,7 @@ final class NoteRelocator {
         )) {
       followed = <String, MovedLinks>{};
       for (final oldReferrer in referrers) {
+        if (isWhiteboardPath(oldReferrer)) continue;
         // One referrer that cannot be read must not stop the rest; it is
         // left as written, as one that cannot be written is.
         try {
@@ -356,10 +359,11 @@ final class NoteRelocator {
         if (!isWhiteboardPath(oldReferrer)) continue;
         try {
           whiteboards[oldReferrer] = await WhiteboardMoved.of(
-            WhiteboardDocument.parse(await readNote(oldReferrer)),
-            oldReferrer,
-            moves,
-            resolver,
+            await readNote(oldReferrer),
+            whiteboardPath: oldReferrer,
+            moves: moves,
+            resolver: resolver,
+            root: root,
           );
         } on Object catch (error) {
           const AppLogger(name: 'links')
@@ -445,7 +449,7 @@ final class NoteRelocator {
           moves: links.moves,
           renamedFrom: renamedFrom,
           renamedTo: renamedTo,
-          moved: links.whiteboards[oldReferrer],
+          moved: links.whiteboards[oldReferrer] ?? const WhiteboardMoved(),
         );
       } else {
         next = rewriteMovedLinks(

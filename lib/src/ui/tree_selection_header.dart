@@ -51,14 +51,23 @@ final class TreeSelectionCount extends StatelessWidget {
 /// button and the count over the tree pane's own header, in its place and at
 /// its height, so that nothing below it moves.
 final class TreeSelectionHeader extends StatelessWidget {
-  /// A header [height] tall over [marks].
-  const new({required this.marks, required this.height, super.key});
+  /// A header [height] tall over [marks], its select-all button running
+  /// [onSelectAll].
+  const new({
+    required this.marks,
+    required this.height,
+    required this.onSelectAll,
+    super.key,
+  });
 
   /// The rows marked.
   final TreeMarks marks;
 
   /// The height of the header it covers.
   final double height;
+
+  /// Marks every file in the folder the selection is in.
+  final VoidCallback onSelectAll;
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +86,12 @@ final class TreeSelectionHeader extends StatelessWidget {
                 marks: marks,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
+            ),
+            IconButton(
+              key: const Key('selection-select-all'),
+              tooltip: AppStrings.selectAllInFolderAction,
+              icon: const Icon(Icons.select_all),
+              onPressed: onSelectAll,
             ),
           ],
         ),

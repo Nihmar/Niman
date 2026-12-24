@@ -2,9 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/capture/paste/clipboard_html.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/library/attachment_store.dart';
+import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/markdown/edit/closed_note_histories.dart';
+import 'package:niman/src/shelf/covers/cover_request.dart';
+import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/diagram_export_flow.dart';
 import 'package:niman/src/ui/note_save_pipeline.dart';
@@ -42,9 +45,13 @@ final class NoteServices {
     this.readClipboardHtml,
     this.onOpenNote,
     this.findNotes,
+    this.recentFiles,
+    this.bookAt,
+    this.bookCovers,
     this.keepFindOptions,
     this.saveDiagram,
     this.importsImages = true,
+    this.newItemLocation = NewItemLocation.openNoteFolder,
   });
 
   /// The library root (T-M2-09): relative image links in the preview
@@ -119,6 +126,10 @@ final class NoteServices {
   /// snackbar instead of the offer.
   final Future<String> Function(String path)? createMissingNote;
 
+  /// Where the library puts a new note, for a dead link followed from a
+  /// whiteboard's card; a note has its own from the editor's settings.
+  final NewItemLocation newItemLocation;
+
   /// Reads a note's content. Defaults to an off-isolate file read.
   final Future<String> Function(String path)? readNote;
 
@@ -150,9 +161,20 @@ final class NoteServices {
   /// heading; the shell implements it (T-M3-07).
   final void Function(String path, String? anchor)? onOpenNote;
 
-  /// Finds notes by name, alias or title for the whiteboard note picker
-  /// (#1610); null offers no picker.
+  /// Finds the library's files, notes and others, by name, alias or title for
+  /// the whiteboard's picker (#1610); null offers no picker.
   final Future<List<String>> Function(String query)? findNotes;
+
+  /// The files changed last, which that picker lists before anything is
+  /// typed; null lists none.
+  final Future<List<String>> Function()? recentFiles;
+
+  /// The book at a library-relative path as the Shelf knows it, for a
+  /// whiteboard's card (#1609); null where there is no Shelf.
+  final Future<ShelfBook?> Function(String path)? bookAt;
+
+  /// Where a book's cover is asked for; null where there is no Shelf.
+  final BookCoverSource? bookCovers;
 
   /// Keeps the find bar's toggles for this device (#1394); null keeps them
   /// for the note only.

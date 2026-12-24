@@ -63,6 +63,8 @@ final class ShelfView extends StatelessWidget {
           onFilter: (filter) => grid.filter = filter,
           sort: grid.sort,
           onSort: (sort) => grid.sort = sort,
+          descending: grid.descending,
+          onDescending: (descending) => grid.descending = descending,
           counts: grid.counts,
           catalogs: place.catalogs.catalogs,
           catalogsOn: place.catalogs.enabled,

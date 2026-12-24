@@ -32,11 +32,13 @@ final class _Page {
     this.columnBeside = false,
   }) : filter = ValueNotifier(filter),
        sort = ValueNotifier(ShelfSort.lastRead),
+       descending = ValueNotifier(ShelfSort.lastRead.descending),
        log = ShelfHeaderLog();
 
   final WidgetTester tester;
   final ValueNotifier<ShelfFilter> filter;
   final ValueNotifier<ShelfSort> sort;
+  final ValueNotifier<bool> descending;
   final ShelfHeaderLog log;
   final ShelfBack? back;
   final bool tickers;
@@ -51,6 +53,7 @@ final class _Page {
       child: ShelfHeaderHost(
         filter: filter,
         sort: sort,
+        descending: descending,
         log: log,
         back: back,
         onCatalogs: onCatalogs,
@@ -322,6 +325,7 @@ void main() {
               body: ShelfHeaderHost(
                 filter: page.filter,
                 sort: page.sort,
+                descending: page.descending,
                 log: page.log,
               ),
             ),

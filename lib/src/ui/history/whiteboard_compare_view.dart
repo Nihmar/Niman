@@ -3,32 +3,22 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/history/whiteboard_change_words.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_node_words.dart';
 import 'package:niman/src/whiteboard/whiteboard_compare.dart';
-import 'package:niman/src/whiteboard/whiteboard_document.dart';
-import 'package:path/path.dart' as p;
 
-/// The comparison of the whiteboard texts [oldText] and [newText].
+/// The cards and the arrows of [comparison] that differ, a row each.
 final class WhiteboardCompareView extends StatelessWidget {
-  /// Shows the differences between [oldText] and [newText].
-  const new({required this.oldText, required this.newText, super.key});
+  /// Shows [comparison].
+  const new({required this.comparison, super.key});
 
-  /// The older version's text.
-  final String oldText;
-
-  /// The newer version's text.
-  final String newText;
+  /// What differs between the two versions.
+  final WhiteboardComparison comparison;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final comparison = WhiteboardComparison.compare(oldText, newText);
-    if (comparison == null) {
-      return Center(
-        key: const Key('whiteboard-compare-unparsed'),
-        child: Text(AppStrings.whiteboardUnreadable),
-      );
-    }
     if (comparison.identical) {
       return Center(
         key: const Key('whiteboard-compare-same'),
@@ -40,117 +30,121 @@ final class WhiteboardCompareView extends StatelessWidget {
         ),
       );
     }
-    final names = <String, String>{};
-    final oldDoc = WhiteboardDocument.parse(oldText);
-    final newDoc = WhiteboardDocument.parse(newText);
-    for (final node in [...oldDoc.nodes, ...newDoc.nodes]) {
-      names[node.id] = _nameOf(node);
-    }
-    return ListView(
+    final cards = comparison.cards;
+    final edges = comparison.edges;
+    // One row for each, built as it is scrolled to: a whiteboard can hold
+    // thousands of cards.
+    final rows = <Widget Function()>[
+      if (cards.isNotEmpty) () => _heading(theme, AppStrings.whiteboardCards),
+      for (final change in cards) () => _card(theme, change),
+      if (edges.isNotEmpty) () => _heading(theme, AppStrings.whiteboardArrows),
+      for (final change in edges) () => _arrow(theme, change),
+    ];
+    return ListView.builder(
       key: const Key('whiteboard-compare'),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-      children: [
-        if (comparison.cards.isNotEmpty)
-          _heading(context, AppStrings.whiteboardCards),
-        for (final change in comparison.cards)
-          _CardChangeRow(
-            key: Key('whiteboard-compare-card-${change.id}'),
-            change: change,
-            theme: theme,
-          ),
-        if (comparison.edges.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          _heading(context, AppStrings.whiteboardArrows),
-          for (final change in comparison.edges)
-            ListTile(
-              key: Key('whiteboard-compare-edge-${change.id}'),
-              dense: true,
-              leading: Icon(
-                _icon(change.kind),
-                color: _color(theme, change.kind),
-              ),
-              title: Text(
-                '${names[change.edge.fromNode] ?? change.edge.fromNode} → '
-                '${names[change.edge.toNode] ?? change.edge.toNode}',
-              ),
-              subtitle: Text(
-                [
-                  _label(change.kind),
-                  if (change.edge.label case final label? when label.isNotEmpty)
-                    label,
-                  if (change.fields.isNotEmpty) change.fields.join(', '),
-                ].join(' · '),
-              ),
-            ),
-        ],
+      itemCount: rows.length,
+      itemBuilder: (context, index) => rows[index](),
+    );
+  }
+
+  Widget _heading(ThemeData theme, String text) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Text(
+      text,
+      style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+    ),
+  );
+
+  Widget _card(ThemeData theme, WhiteboardCardChange change) {
+    final rewording = whiteboardCardRewording(change);
+    return _row(
+      theme,
+      key: Key('whiteboard-compare-card-${change.id}'),
+      kind: change.kind,
+      title: whiteboardNodeTitle(change.node),
+      words: whiteboardCardWords(change),
+      below: [
+        if (rewording != null) ...[
+          _said(theme, AppStrings.epubReviewBefore, rewording.before),
+          _said(theme, AppStrings.epubReviewAfter, rewording.after),
+        ] else if (change.kind != WhiteboardChangeKind.changed &&
+            change.node.isText)
+          _said(theme, null, change.node.text ?? ''),
       ],
     );
   }
 
-  static Widget _heading(BuildContext context, String text) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 6),
-    child: Text(
-      text,
-      style: Theme.of(context).textTheme.titleSmall
-          ?.copyWith(fontWeight: FontWeight.w600),
+  Widget _arrow(ThemeData theme, WhiteboardEdgeChange change) {
+    final label = change.edge.label ?? '';
+    final was = change.before?.label ?? '';
+    final relabelled = change.fields.contains('label');
+    return _row(
+      theme,
+      key: Key('whiteboard-compare-edge-${change.id}'),
+      kind: change.kind,
+      title:
+          '${_nameOf(change.edge.fromNode)} → ${_nameOf(change.edge.toNode)}',
+      words: whiteboardArrowWords(change),
+      below: [
+        if (relabelled) ...[
+          _said(theme, AppStrings.epubReviewBefore, was),
+          _said(theme, AppStrings.epubReviewAfter, label),
+        ] else if (label.isNotEmpty)
+          _said(theme, null, label),
+      ],
+    );
+  }
+
+  /// The card with [id] by its name; one that is in neither version is only
+  /// its id in the file.
+  String _nameOf(String id) => switch (comparison.names[id]) {
+    final node? => whiteboardNodeTitle(node),
+    null => '?',
+  };
+
+  Widget _row(
+    ThemeData theme, {
+    required Key key,
+    required WhiteboardChangeKind kind,
+    required String title,
+    required List<String> words,
+    required List<Widget> below,
+  }) => ListTile(
+    key: key,
+    dense: true,
+    leading: Icon(_icon(kind), color: _color(theme, kind)),
+    title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
+    subtitle: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(words.isEmpty ? _label(kind) : words.join(' · ')),
+        ...below,
+      ],
     ),
   );
 
-  static String _nameOf(WhiteboardNode node) {
-    if (node.isText) {
-      final line = (node.text ?? '').split('\n').first.trim();
-      if (line.isNotEmpty) return line;
-    }
-    if (node.isFile) {
-      final file = node.file ?? '';
-      if (file.isNotEmpty) return p.posix.basenameWithoutExtension(file);
-    }
-    if (node.isLink) return node.url ?? node.id;
-    if (node.isGroup) return node.label ?? node.id;
-    return node.id;
-  }
-}
-
-final class _CardChangeRow extends StatelessWidget {
-  const new({required this.change, required this.theme, super.key});
-
-  final WhiteboardCardChange change;
-  final ThemeData theme;
-
-  @override
-  Widget build(BuildContext context) {
-    final node = change.node;
-    final title = WhiteboardCompareView._nameOf(node);
-    final details = <String>[
-      _label(change.kind),
-      if (node.type.isNotEmpty) node.type,
-      if (change.fields.isNotEmpty) change.fields.join(', '),
-    ];
-    final text = node.isText ? (node.text ?? '') : '';
-    return ListTile(
-      dense: true,
-      leading: Icon(_icon(change.kind), color: _color(theme, change.kind)),
-      title: Text(title),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  /// [text] as it is written, after [when] it was so.
+  Widget _said(ThemeData theme, String? when, String text) => Padding(
+    padding: const EdgeInsets.only(top: 4),
+    child: Text.rich(
+      TextSpan(
         children: [
-          Text(details.join(' · ')),
-          if (text.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                text,
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
+          if (when != null)
+            TextSpan(
+              text: '$when: ',
+              style: const TextStyle(fontWeight: FontWeight.w600),
             ),
+          TextSpan(text: text.trim().isEmpty ? '—' : text.trim()),
         ],
       ),
-    );
-  }
+      maxLines: 6,
+      overflow: TextOverflow.ellipsis,
+      style: theme.textTheme.bodySmall?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
+    ),
+  );
 }
 
 String _label(WhiteboardChangeKind kind) => switch (kind) {

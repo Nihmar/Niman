@@ -145,6 +145,19 @@ void main() {
     });
   });
 
+  testWidgets('a long list of left-out files is bounded', (tester) async {
+    final sources = ConvertSources.fromLibrary([
+      (path: 'a.md', isDir: false),
+      for (var i = 0; i < 40; i++) (path: 'p$i.png', isDir: false),
+    ], root: _root);
+    await open(tester, sources);
+    final text = tester.widget<Text>(key('convert-left-out'));
+    expect(text.data, contains('+35'));
+    expect(text.maxLines, 2);
+    expect(text.overflow, TextOverflow.ellipsis);
+    expect(text.data, isNot(contains('p39.png')));
+  });
+
   group('marked notes', () {
     testWidgets('offer a file a note and a zip; a book for an EPUB', (
       tester,
