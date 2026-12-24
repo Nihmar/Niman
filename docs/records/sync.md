@@ -510,7 +510,9 @@ one runs joins it and gets the same report, saying that it joined.
    that did not see `.niman/` asks for the library state files
    by name (`Depth: 0`): otherwise the look before the upload finds a file
    the scan said was not there, and the upload is skipped as "changed
-   during the sync" on every run.
+   during the sync" on every run. Each of them is asked for: finding one
+   once made the walk take `.niman/` for listed and leave the others out,
+   so only `settings.json` ever synced on such a server (2026-12-24).
 3. **Plan:** `planSync`, then up to three hashing passes (local files
    hashed streamed in an isolate; remote ones downloaded to a discarding
    sink, by the transfer worker) until nothing waits for a hash.

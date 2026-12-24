@@ -656,6 +656,35 @@ void main() {
     },
   );
 
+  // The walk asks for the state files by name when the listing hides their
+  // folder. Finding the first made the folder count as listed, so the others
+  // were never asked for: each read as gone from the server, was planned as an
+  // upload, and was skipped by the look before the PUT, on every run.
+  test('every library state file is found on a server whose listing hides dot '
+      'folders', () async {
+    server
+      ..hideDotEntries = true
+      ..preconditions = false;
+    const reading = '.niman/reading.json';
+    const home = '.niman/home.json';
+    a
+      ..write('.niman/settings.json', '{"historyVersions": 3}')
+      ..write(reading, '{"Books/a.epub": {"at": 1, "progress": 0.1}}')
+      ..write(home, '{"tiles": {}}');
+    expect((await a.sync()).skipped, isEmpty);
+
+    final again = await a.sync();
+    expect(again.skipped, isEmpty, reason: again.summary());
+    expect(again.summary(), 'nothing to do');
+
+    // A device that has a copy of its own of one, and none of the other.
+    b.write(home, '{"tiles": {}}');
+    final other = await b.sync();
+    expect(other.skipped, isEmpty, reason: other.summary());
+    expect(b.read(reading), a.read(reading));
+    expect((await b.sync()).summary(), 'nothing to do');
+  });
+
   // #723: a note rewritten while the run reads it — after the scan hashed
   // it, with the same size and the same mtime, so the state guard cannot
   // tell — must not be recorded as if the planned bytes had gone up. What

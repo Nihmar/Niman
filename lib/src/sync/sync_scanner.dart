@@ -234,13 +234,17 @@ final class SyncScanner {
     // while still serving them by path. The listing then says the file is not
     // there, the check before the upload finds it, and the upload is skipped
     // as "changed during the sync" on every run. So a walk from the root that
-    // did not see their folder asks for them by name: at most four `Depth: 0`
-    // requests, and only when the listing hid them.
+    // did not see their folder asks for them by name: one `Depth: 0` request
+    // each, and only when the listing hid them. What the listing showed is
+    // settled before the first is asked for: a file found by name makes its
+    // folder known, which says nothing of the others in it.
     if (from.isEmpty) {
-      for (final path in libraryStateFiles) {
-        if (files.containsKey(path) || folders.contains(_parentOf(path))) {
-          continue;
-        }
+      final hidden = [
+        for (final path in libraryStateFiles)
+          if (!files.containsKey(path) && !folders.contains(_parentOf(path)))
+            path,
+      ];
+      for (final path in hidden) {
         final item = await client.stat(path);
         if (item == null || item.isCollection) continue;
         files[path] = item;
