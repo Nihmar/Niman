@@ -23,8 +23,10 @@ import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_markdown.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_note_picker.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_picture.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/workspace/note_memento.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_link_source.dart';
@@ -71,6 +73,9 @@ void main() {
         libraryRoot: p.join('lib', 'root'),
         linkSource: links,
         onOpenNote: (path, anchor) => opened.add((path, anchor)),
+        // Nothing of a test is written to the disk.
+        saveNote: (path, content, {required editSession, expected}) async =>
+            null,
         bookAt: bookAt,
       );
 
@@ -353,6 +358,49 @@ void main() {
         ..notes = ['Loop.md']
         ..announceChange();
       await until(file, (file) => file.note?.body == 'two');
+    });
+
+    test('no more are remembered than kept, but the ones shown', () async {
+      links.notes = [for (var i = 0; i < 10; i++) 'n$i.md'];
+      final sources = WhiteboardCardSources(
+        whiteboard: 'A.canvas',
+        services: services(),
+        kept: 2,
+      );
+      addTearDown(sources.dispose);
+      final shown = follow(sources, 'n0.md');
+      await until(shown, (file) => file.path != null);
+      for (var i = 1; i < 10; i++) {
+        final file = follow(sources, 'n$i.md');
+        await until(file, (file) => file.path != null);
+      }
+      final batches = links.queryBatches;
+      // Still followed, so still known.
+      expect(sources.fileOf('n0.md').value.path, 'n0.md');
+      expect(links.queryBatches, batches);
+      expect(sources.remembered, 10);
+    });
+
+    test('one no card shows any more is let go of', () async {
+      links.notes = [for (var i = 0; i < 10; i++) 'n$i.md'];
+      final sources = WhiteboardCardSources(
+        whiteboard: 'A.canvas',
+        services: services(),
+        kept: 2,
+      );
+      addTearDown(sources.dispose);
+      for (var i = 0; i < 10; i++) {
+        final file = sources.fileOf('n$i.md');
+        final found = Completer<void>();
+        void look() {
+          if (file.value.path != null && !found.isCompleted) found.complete();
+        }
+
+        file.addListener(look);
+        await found.future;
+        file.removeListener(look);
+      }
+      expect(sources.remembered, lessThanOrEqualTo(3));
     });
 
     test('a far card does not read the note', () async {
@@ -766,6 +814,68 @@ void main() {
       expect(ended, 1);
       await edit(tester);
       expect(done, findsNothing);
+    });
+
+    testWidgets('another window in front does not end it', (tester) async {
+      await edit(tester, text: 'one');
+      final focus = tester.widget<TextField>(field).focusNode!;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      focus.unfocus();
+      await tester.pump();
+      expect(ended, 0);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      focus.requestFocus();
+      await tester.pump();
+      focus.unfocus();
+      await tester.pump();
+      expect(ended, 1);
+    });
+
+    testWidgets('on the surface itself, a tap in the text goes on with it', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: WhiteboardPane(
+              path: p.join('lib', 'A.canvas'),
+              libraryPath: 'A.canvas',
+              root: 'lib',
+              services: services(),
+              initialMemento: const NoteMemento(
+                canvasX: 0,
+                canvasY: 0,
+                canvasZoom: 1,
+              ),
+              load: () async => WhiteboardRead.read(
+                WhiteboardDocument.parse(
+                  '{"nodes":[{"id":"n","type":"text","text":"some words", '
+                  '"x":100,"y":100,"width":240,"height":120}],"edges":[]}',
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final card = find.byKey(const Key('whiteboard-card-n'));
+      await tester.tap(card);
+      await tester.pumpAndSettle();
+      if (field.evaluate().isEmpty) {
+        await tester.tap(card);
+        await tester.pumpAndSettle();
+      }
+      expect(field, findsOneWidget);
+      await tester.tapAt(tester.getCenter(field));
+      await tester.pumpAndSettle();
+      expect(field, findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+      await tester.pumpAndSettle();
+      // The key took a letter, not the card.
+      expect(field, findsOneWidget);
+      expect(shown(tester).length, 'some words'.length - 1);
+      await tester.pump(const Duration(seconds: 1));
     });
 
     testWidgets('a long text scrolls in its card', (tester) async {

@@ -58,6 +58,10 @@ final class WhiteboardCardSources {
 
   static const AppLogger _log = AppLogger(name: 'whiteboard-cards');
 
+  /// How many files are remembered now.
+  @visibleForTesting
+  int get remembered => _entries.length;
+
   /// The library's absolute root; null outside one.
   String? get root => _services.libraryRoot;
 
