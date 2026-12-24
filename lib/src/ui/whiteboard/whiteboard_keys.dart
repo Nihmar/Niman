@@ -27,7 +27,8 @@ enum WhiteboardKeyCommand {
   /// Remove what is selected.
   delete,
 
-  /// Leave one thing: the arrow being drawn, else the selection.
+  /// Leave one thing: what is being dragged, the arrow being drawn, else the
+  /// selection.
   leave,
 
   /// Go to the next card.

@@ -434,7 +434,34 @@ void main() {
       board.anchorRequests++;
       await board.open();
       expect((tester.getCenter(card) - surface.center).distance, lessThan(1));
+      // From the List it is the surface that shows it.
+      await board.press('list-toggle');
+      expect(card, findsNothing);
+      board.anchorRequests++;
+      await board.open();
+      expect((tester.getCenter(card) - surface.center).distance, lessThan(1));
     });
+
+    testWidgets(
+      'read again while a text is written, it goes on being written',
+      (tester) async {
+        final board = _Board(
+          tester,
+          _file([_text('a', 0, 0), _text('b', 320, 0)]),
+        );
+        await board.open();
+        await board.click(80, 48);
+        await board.click(80, 48);
+        board
+          ..file = _file([_text('a', 0, 0), _text('b', 320, 64)])
+          ..reloads += 1;
+        await board.open();
+        expect(board.writing, findsOne);
+        await tester.enterText(board.writing, 'Still here');
+        final doc = await board.read();
+        expect((doc.node('a')!.text, doc.node('b')!.y), ('Still here', 64));
+      },
+    );
 
     testWidgets('read again, it keeps what is selected and drops what went', (
       tester,
@@ -735,6 +762,34 @@ void main() {
       expect((b.x - a.x, b.y - a.y), (263, 17));
     });
 
+    testWidgets('Escape puts back what is being dragged, then deselects', (
+      tester,
+    ) async {
+      final board = _Board(tester, _file([_text('a', 32, 32)]));
+      await board.open();
+      final card = find.byKey(const Key('whiteboard-card-a'));
+      final rest = tester.getTopLeft(card);
+      final gesture = await tester.startGesture(
+        board.at(100, 80),
+        kind: PointerDeviceKind.mouse,
+      );
+      await gesture.moveBy(const Offset(40, 0));
+      await gesture.moveBy(const Offset(60, 0));
+      await tester.pump();
+      expect(tester.getTopLeft(card).dx, greaterThan(rest.dx + 60));
+      await board.key(LogicalKeyboardKey.escape);
+      expect(tester.getTopLeft(card), rest);
+      expect(board.handles, findsNWidgets(4));
+      await gesture.moveBy(const Offset(60, 0));
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(card), rest);
+      await board.read();
+      expect(board.saved, isEmpty);
+      await board.key(LogicalKeyboardKey.escape);
+      expect(board.handles, findsNothing);
+    });
+
     testWidgets('Alt frees the card from the grid', (tester) async {
       final board = _Board(tester, _file([_text('a', 40, 40)]));
       await board.open();
@@ -981,6 +1036,37 @@ void main() {
       expect((node.x, node.y), (40, 40));
       await board.key(LogicalKeyboardKey.keyY, hold: _ctrl);
       expect((await board.read()).node('a')!.x, 70);
+    });
+
+    testWidgets('Enter opens a note, and Shift+F10 the card’s menu', (
+      tester,
+    ) async {
+      final board = _Board(
+        tester,
+        _file([
+          {
+            'id': 'n',
+            'type': 'file',
+            'file': 'Notes/Other.md',
+            'x': 32,
+            'y': 32,
+            'width': 256,
+            'height': 128,
+          },
+          _text('a', 32, 320),
+        ]),
+      );
+      await board.open();
+      await board.key(LogicalKeyboardKey.tab);
+      await board.key(LogicalKeyboardKey.enter);
+      expect(board.opened, ['Notes/Other.md']);
+      await board.key(LogicalKeyboardKey.f10, hold: _shift);
+      expect(find.byKey(const Key('whiteboard-menu-delete')), findsOne);
+      await board.key(LogicalKeyboardKey.escape);
+      expect(find.byKey(const Key('whiteboard-menu-delete')), findsNothing);
+      // The menu gave the keyboard back to the surface.
+      await board.key(LogicalKeyboardKey.arrowRight);
+      expect((await board.read()).node('n')!.x, 42);
     });
 
     testWidgets('Tab goes in reading order and then out to the bars', (

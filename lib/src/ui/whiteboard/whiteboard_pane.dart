@@ -193,6 +193,8 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
     if (widget.initialAnchor != old.initialAnchor ||
         widget.anchorRequests != old.anchorRequests) {
       _anchor = widget.initialAnchor;
+      // The List has no place to show it.
+      if (_anchor != null) _list = false;
     }
   }
 

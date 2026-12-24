@@ -103,7 +103,9 @@ final class WhiteboardKeyboard {
         controller.commands.deleteSelected();
       case WhiteboardKeyCommand.leave:
         // One thing at a time.
-        if (selection.connecting != null) {
+        if (controller.preview.busy) {
+          controller.gestures.cancel();
+        } else if (selection.connecting != null) {
           selection.stopConnecting();
         } else if (selection.isEmpty) {
           return false;
