@@ -7560,103 +7560,101 @@ final class TurkishStrings extends Strings {
 
   // The attachment manager (#1580).
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => 'Ekler';
   @override
-  String get attachmentsManage => 'Manage attachments';
+  String get attachmentsManage => 'Ekleri yönet';
   @override
   String get attachmentsManageSubtitle =>
-      'Every file of the library, with its size and the notes that use it';
+      'Kütüphanedeki tüm dosyalar, boyutları ve onları kullanan notlarla '
+      'birlikte';
   @override
-  String attachmentsSummary(int count, String size) =>
-      '$count ${count == 1 ? 'file' : 'files'}, $size';
+  String attachmentsSummary(int count, String size) => '$count dosya, $size';
   @override
-  String get attachmentsNone => 'No attachments yet';
+  String get attachmentsNone => 'Henüz ek yok';
   @override
-  String get attachmentsImages => 'Images';
+  String get attachmentsImages => 'Resimler';
   @override
-  String get attachmentsAudio => 'Audio';
+  String get attachmentsAudio => 'Ses';
   @override
-  String get attachmentsDocuments => 'Documents';
+  String get attachmentsDocuments => 'Belgeler';
   @override
-  String get attachmentsOther => 'Other';
+  String get attachmentsOther => 'Diğer';
   @override
-  String get attachmentsUnused => 'Unused';
+  String get attachmentsUnused => 'Kullanılmayan';
   @override
-  String get attachmentsDuplicates => 'Duplicates';
+  String get attachmentsDuplicates => 'Yinelenen';
   @override
-  String attachmentUsedIn(int notes) =>
-      'Used in $notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentUsedIn(int notes) => '$notes notta kullanılıyor';
   @override
-  String attachmentNotes(int notes) =>
-      '$notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentNotes(int notes) => '$notes not';
   @override
-  String get attachmentNotUsed => 'Not used';
+  String get attachmentNotUsed => 'Kullanılmıyor';
   @override
   String attachmentsUnusedSummary(int count, String size) =>
-      '$count unused ${count == 1 ? 'file' : 'files'}, $size';
+      '$count kullanılmayan dosya, $size';
   @override
-  String get attachmentsUnusedNone => 'Every file is used';
+  String get attachmentsUnusedNone => 'Tüm dosyalar kullanılıyor';
   @override
   String get attachmentsUnusedWait =>
-      'The library is still being read. Unused files are listed once it is '
-      'done.';
+      'Kütüphane hâlâ okunuyor. Kullanılmayan dosyalar okuma bitince '
+      'listelenir.';
   @override
   String get attachmentsUnusedBooks =>
-      'Books, PDFs and comics are never listed here.';
+      'Kitaplar, PDF’ler ve çizgi romanlar burada hiç gösterilmez.';
   @override
-  String get attachmentNoUse => 'No use found';
+  String get attachmentNoUse => 'Kullanım bulunamadı';
   @override
-  String get attachmentsCheckFirst => 'Check first';
+  String get attachmentsCheckFirst => 'Önce kontrol edin';
   @override
   String get attachmentsCheckFirstHint =>
-      'No link points here, but a note has the name in its text.';
+      'Buraya giden bir bağlantı yok, ama bir notun metninde bu ad geçiyor.';
   @override
-  String attachmentNamedIn(String note) => 'Named in $note';
+  String attachmentNamedIn(String note) => 'Adının geçtiği not: $note';
   @override
-  String get attachmentNamedInTrash => 'Named in a note in the trash';
+  String get attachmentNamedInTrash => 'Adı çöp kutusundaki bir notta geçiyor';
   @override
-  String attachmentsTrashed(int count) => 'Moved to trash: $count';
+  String attachmentsTrashed(int count) => 'Çöp kutusuna taşındı: $count';
   @override
   String attachmentsDeleteTitle(int count, String size) =>
-      'Delete $count ${count == 1 ? 'file' : 'files'} for good ($size)?';
+      '$count dosya kalıcı olarak silinsin mi ($size)?';
   @override
   String get attachmentsDeleteBody =>
-      'The trash is off in this library, so they cannot be brought back. '
-      'Older versions of the notes are not looked at: one may still name them.';
+      'Bu kütüphanede çöp kutusu kapalı, bu yüzden dosyalar geri '
+      'getirilemez. Notların eski sürümlerine bakılmaz: birinde hâlâ adları '
+      'geçiyor olabilir.';
   @override
-  String attachmentsKept(int count) =>
-      'Kept, because something uses them: $count';
+  String attachmentsKept(int count) => 'Kullanıldığı için tutuldu: $count';
   @override
   String get attachmentsNotSaved =>
-      'An open note could not be saved, so nothing was moved.';
+      'Açık bir not kaydedilemedi, bu yüzden hiçbir şey taşınmadı.';
   @override
   String attachmentsDuplicatesSummary(int groups, String size) =>
-      '$groups ${groups == 1 ? 'group' : 'groups'}, $size to gain';
+      '$groups grup, $size kazanılabilir';
   @override
   String get attachmentsDuplicatesHint =>
-      'Files of the same size are read and compared.';
+      'Aynı boyuttaki dosyalar okunup karşılaştırılır.';
   @override
-  String get attachmentsDuplicatesFind => 'Find duplicates';
+  String get attachmentsDuplicatesFind => 'Yinelenenleri bul';
   @override
   String attachmentsDuplicatesReading(int done, int total) =>
-      'Reading $done of $total files';
+      'Dosyalar okunuyor: $done / $total';
   @override
-  String get attachmentsDuplicatesNone => 'No file is there twice';
+  String get attachmentsDuplicatesNone => 'Yinelenen dosya yok';
   @override
   String attachmentIdentical(int count, String size) =>
-      '$count identical files, $size each';
+      '$count aynı dosya, her biri $size';
   @override
-  String get attachmentKeepOne => 'Keep one';
+  String get attachmentKeepOne => 'Birini tut';
   @override
   String get attachmentsKeepOneHint =>
-      'The notes that use the other copies are pointed at the one you keep, '
-      'and the copies go to the trash.';
+      'Diğer kopyaları kullanan notlar tuttuğunuz dosyaya yönlendirilir, '
+      'kopyalar çöp kutusuna gider.';
   @override
-  String get attachmentsStayTitle => 'Some copies stay';
+  String get attachmentsStayTitle => 'Bazı kopyalar kalıyor';
   @override
   String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+      'Bu dosyalara giden bir bağlantı değiştirilemedi, bu yüzden çöp '
+      'kutusuna taşınmadılar:';
   @override
-  String attachmentsUnread(int count) => 'Could not be read: $count';
+  String attachmentsUnread(int count) => 'Okunamadı: $count';
 }

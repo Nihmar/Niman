@@ -7703,103 +7703,115 @@ final class MacedonianStrings extends Strings {
 
   // The attachment manager (#1580).
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => 'Прилози';
   @override
-  String get attachmentsManage => 'Manage attachments';
+  String get attachmentsManage => 'Управувај со прилозите';
   @override
   String get attachmentsManageSubtitle =>
-      'Every file of the library, with its size and the notes that use it';
+      'Сите датотеки во библиотеката, со големината и белешките што ги '
+      'користат';
   @override
   String attachmentsSummary(int count, String size) =>
-      '$count ${count == 1 ? 'file' : 'files'}, $size';
+      count % 10 == 1 && count % 100 != 11
+      ? '$count датотека, $size'
+      : '$count датотеки, $size';
   @override
-  String get attachmentsNone => 'No attachments yet';
+  String get attachmentsNone => 'Сè уште нема прилози';
   @override
-  String get attachmentsImages => 'Images';
+  String get attachmentsImages => 'Слики';
   @override
-  String get attachmentsAudio => 'Audio';
+  String get attachmentsAudio => 'Аудио';
   @override
-  String get attachmentsDocuments => 'Documents';
+  String get attachmentsDocuments => 'Документи';
   @override
-  String get attachmentsOther => 'Other';
+  String get attachmentsOther => 'Друго';
   @override
-  String get attachmentsUnused => 'Unused';
+  String get attachmentsUnused => 'Некористени';
   @override
-  String get attachmentsDuplicates => 'Duplicates';
+  String get attachmentsDuplicates => 'Дупликати';
   @override
-  String attachmentUsedIn(int notes) =>
-      'Used in $notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentUsedIn(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? 'Се користи во $notes белешка'
+      : 'Се користи во $notes белешки';
   @override
-  String attachmentNotes(int notes) =>
-      '$notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentNotes(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? '$notes белешка'
+      : '$notes белешки';
   @override
-  String get attachmentNotUsed => 'Not used';
+  String get attachmentNotUsed => 'Не се користи';
   @override
   String attachmentsUnusedSummary(int count, String size) =>
-      '$count unused ${count == 1 ? 'file' : 'files'}, $size';
+      count % 10 == 1 && count % 100 != 11
+      ? '$count некористена датотека, $size'
+      : '$count некористени датотеки, $size';
   @override
-  String get attachmentsUnusedNone => 'Every file is used';
+  String get attachmentsUnusedNone => 'Сите датотеки се користат';
   @override
   String get attachmentsUnusedWait =>
-      'The library is still being read. Unused files are listed once it is '
-      'done.';
+      'Библиотеката сè уште се чита. Некористените датотеки ќе се појават '
+      'кога читањето ќе заврши.';
   @override
   String get attachmentsUnusedBooks =>
-      'Books, PDFs and comics are never listed here.';
+      'Книгите, PDF и стриповите никогаш не се прикажуваат тука.';
   @override
-  String get attachmentNoUse => 'No use found';
+  String get attachmentNoUse => 'Не е најдена употреба';
   @override
-  String get attachmentsCheckFirst => 'Check first';
+  String get attachmentsCheckFirst => 'Прво проверете';
   @override
   String get attachmentsCheckFirstHint =>
-      'No link points here, but a note has the name in its text.';
+      'Ниедна врска не води овде, но името стои во текстот на некоја белешка.';
   @override
-  String attachmentNamedIn(String note) => 'Named in $note';
+  String attachmentNamedIn(String note) => 'Спомната во $note';
   @override
-  String get attachmentNamedInTrash => 'Named in a note in the trash';
+  String get attachmentNamedInTrash => 'Спомната во белешка во корпата';
   @override
-  String attachmentsTrashed(int count) => 'Moved to trash: $count';
+  String attachmentsTrashed(int count) => 'Преместени во корпата: $count';
   @override
   String attachmentsDeleteTitle(int count, String size) =>
-      'Delete $count ${count == 1 ? 'file' : 'files'} for good ($size)?';
+      count % 10 == 1 && count % 100 != 11
+      ? 'Да се избрише засекогаш $count датотека ($size)?'
+      : 'Да се избришат засекогаш $count датотеки ($size)?';
   @override
   String get attachmentsDeleteBody =>
-      'The trash is off in this library, so they cannot be brought back. '
-      'Older versions of the notes are not looked at: one may still name them.';
+      'Корпата е исклучена во оваа библиотека, па датотеките не може да се '
+      'вратат. Постарите верзии на белешките не се проверуваат: некоја '
+      'можеби сè уште ги спомнува.';
   @override
   String attachmentsKept(int count) =>
-      'Kept, because something uses them: $count';
+      'Задржани, бидејќи нешто ги користи: $count';
   @override
   String get attachmentsNotSaved =>
-      'An open note could not be saved, so nothing was moved.';
+      'Отворена белешка не можеше да се зачува, па ништо не е преместено.';
   @override
   String attachmentsDuplicatesSummary(int groups, String size) =>
-      '$groups ${groups == 1 ? 'group' : 'groups'}, $size to gain';
+      groups % 10 == 1 && groups % 100 != 11
+      ? '$groups група, може да се ослободат $size'
+      : '$groups групи, може да се ослободат $size';
   @override
   String get attachmentsDuplicatesHint =>
-      'Files of the same size are read and compared.';
+      'Датотеките со иста големина се читаат и се споредуваат.';
   @override
-  String get attachmentsDuplicatesFind => 'Find duplicates';
+  String get attachmentsDuplicatesFind => 'Најди дупликати';
   @override
   String attachmentsDuplicatesReading(int done, int total) =>
-      'Reading $done of $total files';
+      'Читање датотеки: $done од $total';
   @override
-  String get attachmentsDuplicatesNone => 'No file is there twice';
+  String get attachmentsDuplicatesNone => 'Ниедна датотека не се повторува';
   @override
   String attachmentIdentical(int count, String size) =>
-      '$count identical files, $size each';
+      'Идентични датотеки: $count, секоја по $size';
   @override
-  String get attachmentKeepOne => 'Keep one';
+  String get attachmentKeepOne => 'Задржи една';
   @override
   String get attachmentsKeepOneHint =>
-      'The notes that use the other copies are pointed at the one you keep, '
-      'and the copies go to the trash.';
+      'Белешките што ги користат другите копии ќе водат до онаа што ја '
+      'задржувате, а копиите одат во корпата.';
   @override
-  String get attachmentsStayTitle => 'Some copies stay';
+  String get attachmentsStayTitle => 'Некои копии остануваат';
   @override
   String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+      'Врска до овие датотеки не можеше да се промени, па тие не се '
+      'преместени во корпата:';
   @override
-  String attachmentsUnread(int count) => 'Could not be read: $count';
+  String attachmentsUnread(int count) => 'Не можеа да се прочитаат: $count';
 }

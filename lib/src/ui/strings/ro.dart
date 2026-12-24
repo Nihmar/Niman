@@ -7775,105 +7775,111 @@ final class RomanianStrings extends Strings {
 
   // The attachment manager (#1580).
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => 'Atașamente';
   @override
-  String get attachmentsManage => 'Manage attachments';
+  String get attachmentsManage => 'Gestionează atașamentele';
   @override
   String get attachmentsManageSubtitle =>
-      'Every file of the library, with its size and the notes that use it';
+      'Toate fișierele bibliotecii, cu dimensiunea și notele care le folosesc';
   @override
-  String attachmentsSummary(int count, String size) =>
-      '$count ${count == 1 ? 'file' : 'files'}, $size';
+  String attachmentsSummary(int count, String size) => count == 1
+      ? '$count fișier, $size'
+      : '$count ${_de(count)}fișiere, $size';
   @override
-  String get attachmentsNone => 'No attachments yet';
+  String get attachmentsNone => 'Încă nu există atașamente';
   @override
-  String get attachmentsImages => 'Images';
+  String get attachmentsImages => 'Imagini';
   @override
-  String get attachmentsAudio => 'Audio';
+  String get attachmentsAudio => 'Sunet';
   @override
-  String get attachmentsDocuments => 'Documents';
+  String get attachmentsDocuments => 'Documente';
   @override
-  String get attachmentsOther => 'Other';
+  String get attachmentsOther => 'Altele';
   @override
-  String get attachmentsUnused => 'Unused';
+  String get attachmentsUnused => 'Nefolosite';
   @override
-  String get attachmentsDuplicates => 'Duplicates';
+  String get attachmentsDuplicates => 'Duplicate';
   @override
-  String attachmentUsedIn(int notes) =>
-      'Used in $notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentUsedIn(int notes) => notes == 1
+      ? 'Folosit în $notes notă'
+      : 'Folosit în $notes ${_de(notes)}note';
   @override
   String attachmentNotes(int notes) =>
-      '$notes ${notes == 1 ? 'note' : 'notes'}';
+      notes == 1 ? '$notes notă' : '$notes ${_de(notes)}note';
   @override
-  String get attachmentNotUsed => 'Not used';
+  String get attachmentNotUsed => 'Nefolosit';
   @override
-  String attachmentsUnusedSummary(int count, String size) =>
-      '$count unused ${count == 1 ? 'file' : 'files'}, $size';
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count fișier nefolosit, $size'
+      : '$count ${_de(count)}fișiere nefolosite, $size';
   @override
-  String get attachmentsUnusedNone => 'Every file is used';
+  String get attachmentsUnusedNone => 'Toate fișierele sunt folosite';
   @override
   String get attachmentsUnusedWait =>
-      'The library is still being read. Unused files are listed once it is '
-      'done.';
+      'Biblioteca este încă în curs de citire. Fișierele nefolosite apar '
+      'când se termină.';
   @override
   String get attachmentsUnusedBooks =>
-      'Books, PDFs and comics are never listed here.';
+      'Cărțile, PDF-urile și benzile desenate nu apar niciodată aici.';
   @override
-  String get attachmentNoUse => 'No use found';
+  String get attachmentNoUse => 'Nicio utilizare găsită';
   @override
-  String get attachmentsCheckFirst => 'Check first';
+  String get attachmentsCheckFirst => 'De verificat';
   @override
   String get attachmentsCheckFirstHint =>
-      'No link points here, but a note has the name in its text.';
+      'Niciun link nu duce aici, dar o notă are numele în text.';
   @override
-  String attachmentNamedIn(String note) => 'Named in $note';
+  String attachmentNamedIn(String note) => 'Menționat în $note';
   @override
-  String get attachmentNamedInTrash => 'Named in a note in the trash';
+  String get attachmentNamedInTrash => 'Menționat într-o notă din coș';
   @override
-  String attachmentsTrashed(int count) => 'Moved to trash: $count';
+  String attachmentsTrashed(int count) => 'Mutate în coș: $count';
   @override
-  String attachmentsDeleteTitle(int count, String size) =>
-      'Delete $count ${count == 1 ? 'file' : 'files'} for good ($size)?';
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Ștergi definitiv $count fișier ($size)?'
+      : 'Ștergi definitiv $count ${_de(count)}fișiere ($size)?';
   @override
   String get attachmentsDeleteBody =>
-      'The trash is off in this library, so they cannot be brought back. '
-      'Older versions of the notes are not looked at: one may still name them.';
+      'Coșul este dezactivat în această bibliotecă, deci nu vor putea fi '
+      'recuperate. Versiunile vechi ale notelor nu sunt verificate: una '
+      'le-ar putea menționa încă.';
   @override
   String attachmentsKept(int count) =>
-      'Kept, because something uses them: $count';
+      'Păstrate, pentru că sunt folosite: $count';
   @override
   String get attachmentsNotSaved =>
-      'An open note could not be saved, so nothing was moved.';
+      'O notă deschisă nu a putut fi salvată, așa că nu s-a mutat nimic.';
   @override
-  String attachmentsDuplicatesSummary(int groups, String size) =>
-      '$groups ${groups == 1 ? 'group' : 'groups'}, $size to gain';
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups grup, $size de recuperat'
+      : '$groups ${_de(groups)}grupuri, $size de recuperat';
   @override
   String get attachmentsDuplicatesHint =>
-      'Files of the same size are read and compared.';
+      'Fișierele de aceeași dimensiune sunt citite și comparate.';
   @override
-  String get attachmentsDuplicatesFind => 'Find duplicates';
+  String get attachmentsDuplicatesFind => 'Caută duplicate';
   @override
   String attachmentsDuplicatesReading(int done, int total) =>
-      'Reading $done of $total files';
+      'Se citesc fișierele: $done din $total';
   @override
-  String get attachmentsDuplicatesNone => 'No file is there twice';
+  String get attachmentsDuplicatesNone => 'Niciun fișier nu se repetă';
   @override
   String attachmentIdentical(int count, String size) =>
-      '$count identical files, $size each';
+      'Fișiere identice: $count, câte $size fiecare';
   @override
-  String get attachmentKeepOne => 'Keep one';
+  String get attachmentKeepOne => 'Păstrează unul';
   @override
   String get attachmentsKeepOneHint =>
-      'The notes that use the other copies are pointed at the one you keep, '
-      'and the copies go to the trash.';
+      'Notele care folosesc celelalte copii vor trimite la cea păstrată, iar '
+      'copiile ajung în coș.';
   @override
-  String get attachmentsStayTitle => 'Some copies stay';
+  String get attachmentsStayTitle => 'Unele copii rămân';
   @override
   String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+      'Un link către aceste fișiere nu a putut fi schimbat, așa că nu au '
+      'fost mutate în coș:';
   @override
-  String attachmentsUnread(int count) => 'Could not be read: $count';
+  String attachmentsUnread(int count) => 'Nu au putut fi citite: $count';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

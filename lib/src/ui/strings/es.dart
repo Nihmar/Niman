@@ -7748,103 +7748,108 @@ final class SpanishStrings extends Strings {
 
   // The attachment manager (#1580).
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => 'Adjuntos';
   @override
-  String get attachmentsManage => 'Manage attachments';
+  String get attachmentsManage => 'Gestionar adjuntos';
   @override
   String get attachmentsManageSubtitle =>
-      'Every file of the library, with its size and the notes that use it';
+      'Todos los archivos de la biblioteca, con su tamaño y las notas que '
+      'los usan';
   @override
   String attachmentsSummary(int count, String size) =>
-      '$count ${count == 1 ? 'file' : 'files'}, $size';
+      count == 1 ? '$count archivo, $size' : '$count archivos, $size';
   @override
-  String get attachmentsNone => 'No attachments yet';
+  String get attachmentsNone => 'Aún no hay adjuntos';
   @override
-  String get attachmentsImages => 'Images';
+  String get attachmentsImages => 'Imágenes';
   @override
   String get attachmentsAudio => 'Audio';
   @override
-  String get attachmentsDocuments => 'Documents';
+  String get attachmentsDocuments => 'Documentos';
   @override
-  String get attachmentsOther => 'Other';
+  String get attachmentsOther => 'Otros';
   @override
-  String get attachmentsUnused => 'Unused';
+  String get attachmentsUnused => 'Sin usar';
   @override
-  String get attachmentsDuplicates => 'Duplicates';
+  String get attachmentsDuplicates => 'Duplicados';
   @override
   String attachmentUsedIn(int notes) =>
-      'Used in $notes ${notes == 1 ? 'note' : 'notes'}';
+      notes == 1 ? 'Usado en $notes nota' : 'Usado en $notes notas';
   @override
   String attachmentNotes(int notes) =>
-      '$notes ${notes == 1 ? 'note' : 'notes'}';
+      notes == 1 ? '$notes nota' : '$notes notas';
   @override
-  String get attachmentNotUsed => 'Not used';
+  String get attachmentNotUsed => 'Sin usar';
   @override
-  String attachmentsUnusedSummary(int count, String size) =>
-      '$count unused ${count == 1 ? 'file' : 'files'}, $size';
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count archivo sin usar, $size'
+      : '$count archivos sin usar, $size';
   @override
-  String get attachmentsUnusedNone => 'Every file is used';
+  String get attachmentsUnusedNone => 'Todos los archivos se usan';
   @override
   String get attachmentsUnusedWait =>
-      'The library is still being read. Unused files are listed once it is '
-      'done.';
+      'Aún se está leyendo la biblioteca. Los archivos sin usar aparecerán '
+      'cuando termine.';
   @override
   String get attachmentsUnusedBooks =>
-      'Books, PDFs and comics are never listed here.';
+      'Los libros, los PDF y los cómics nunca aparecen aquí.';
   @override
-  String get attachmentNoUse => 'No use found';
+  String get attachmentNoUse => 'No se encontró ningún uso';
   @override
-  String get attachmentsCheckFirst => 'Check first';
+  String get attachmentsCheckFirst => 'Por revisar';
   @override
   String get attachmentsCheckFirstHint =>
-      'No link points here, but a note has the name in its text.';
+      'Ningún enlace lleva aquí, pero una nota tiene el nombre en su texto.';
   @override
-  String attachmentNamedIn(String note) => 'Named in $note';
+  String attachmentNamedIn(String note) => 'Mencionado en $note';
   @override
-  String get attachmentNamedInTrash => 'Named in a note in the trash';
+  String get attachmentNamedInTrash => 'Mencionado en una nota de la papelera';
   @override
-  String attachmentsTrashed(int count) => 'Moved to trash: $count';
+  String attachmentsTrashed(int count) => 'Movidos a la papelera: $count';
   @override
-  String attachmentsDeleteTitle(int count, String size) =>
-      'Delete $count ${count == 1 ? 'file' : 'files'} for good ($size)?';
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? '¿Eliminar para siempre $count archivo ($size)?'
+      : '¿Eliminar para siempre $count archivos ($size)?';
   @override
   String get attachmentsDeleteBody =>
-      'The trash is off in this library, so they cannot be brought back. '
-      'Older versions of the notes are not looked at: one may still name them.';
+      'La papelera está desactivada en esta biblioteca, así que no se podrán '
+      'recuperar. Las versiones anteriores de las notas no se revisan: '
+      'alguna aún podría mencionarlos.';
   @override
   String attachmentsKept(int count) =>
-      'Kept, because something uses them: $count';
+      'Conservados, porque algo los usa: $count';
   @override
   String get attachmentsNotSaved =>
-      'An open note could not be saved, so nothing was moved.';
+      'No se pudo guardar una nota abierta, así que no se movió nada.';
   @override
-  String attachmentsDuplicatesSummary(int groups, String size) =>
-      '$groups ${groups == 1 ? 'group' : 'groups'}, $size to gain';
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups grupo, $size por recuperar'
+      : '$groups grupos, $size por recuperar';
   @override
   String get attachmentsDuplicatesHint =>
-      'Files of the same size are read and compared.';
+      'Los archivos del mismo tamaño se leen y se comparan.';
   @override
-  String get attachmentsDuplicatesFind => 'Find duplicates';
+  String get attachmentsDuplicatesFind => 'Buscar duplicados';
   @override
   String attachmentsDuplicatesReading(int done, int total) =>
-      'Reading $done of $total files';
+      'Leyendo archivos: $done de $total';
   @override
-  String get attachmentsDuplicatesNone => 'No file is there twice';
+  String get attachmentsDuplicatesNone => 'Ningún archivo está repetido';
   @override
   String attachmentIdentical(int count, String size) =>
-      '$count identical files, $size each';
+      '$count archivos idénticos, $size cada uno';
   @override
-  String get attachmentKeepOne => 'Keep one';
+  String get attachmentKeepOne => 'Conservar uno';
   @override
   String get attachmentsKeepOneHint =>
-      'The notes that use the other copies are pointed at the one you keep, '
-      'and the copies go to the trash.';
+      'Las notas que usan las otras copias pasan a la que conservas, y las '
+      'copias van a la papelera.';
   @override
-  String get attachmentsStayTitle => 'Some copies stay';
+  String get attachmentsStayTitle => 'Algunas copias se quedan';
   @override
   String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+      'No se pudo cambiar un enlace a estos archivos, así que no se movieron '
+      'a la papelera:';
   @override
-  String attachmentsUnread(int count) => 'Could not be read: $count';
+  String attachmentsUnread(int count) => 'No se pudieron leer: $count';
 }

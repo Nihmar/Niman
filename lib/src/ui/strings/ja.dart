@@ -6999,103 +6999,88 @@ final class JapaneseStrings extends Strings {
 
   // The attachment manager (#1580).
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => '添付ファイル';
   @override
-  String get attachmentsManage => 'Manage attachments';
+  String get attachmentsManage => '添付ファイルを管理';
   @override
-  String get attachmentsManageSubtitle =>
-      'Every file of the library, with its size and the notes that use it';
+  String get attachmentsManageSubtitle => 'ライブラリのすべてのファイルと、そのサイズ、使用しているノート';
   @override
-  String attachmentsSummary(int count, String size) =>
-      '$count ${count == 1 ? 'file' : 'files'}, $size';
+  String attachmentsSummary(int count, String size) => 'ファイル $count 件、$size';
   @override
-  String get attachmentsNone => 'No attachments yet';
+  String get attachmentsNone => '添付ファイルはまだありません';
   @override
-  String get attachmentsImages => 'Images';
+  String get attachmentsImages => '画像';
   @override
-  String get attachmentsAudio => 'Audio';
+  String get attachmentsAudio => '音声';
   @override
-  String get attachmentsDocuments => 'Documents';
+  String get attachmentsDocuments => 'ドキュメント';
   @override
-  String get attachmentsOther => 'Other';
+  String get attachmentsOther => 'その他';
   @override
-  String get attachmentsUnused => 'Unused';
+  String get attachmentsUnused => '未使用';
   @override
-  String get attachmentsDuplicates => 'Duplicates';
+  String get attachmentsDuplicates => '重複';
   @override
-  String attachmentUsedIn(int notes) =>
-      'Used in $notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentUsedIn(int notes) => 'ノート $notes 件で使用';
   @override
-  String attachmentNotes(int notes) =>
-      '$notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentNotes(int notes) => 'ノート $notes 件';
   @override
-  String get attachmentNotUsed => 'Not used';
+  String get attachmentNotUsed => '未使用';
   @override
   String attachmentsUnusedSummary(int count, String size) =>
-      '$count unused ${count == 1 ? 'file' : 'files'}, $size';
+      '未使用のファイル $count 件、$size';
   @override
-  String get attachmentsUnusedNone => 'Every file is used';
+  String get attachmentsUnusedNone => 'すべてのファイルが使用されています';
   @override
-  String get attachmentsUnusedWait =>
-      'The library is still being read. Unused files are listed once it is '
-      'done.';
+  String get attachmentsUnusedWait => 'ライブラリを読み込み中です。完了すると未使用のファイルが表示されます。';
   @override
-  String get attachmentsUnusedBooks =>
-      'Books, PDFs and comics are never listed here.';
+  String get attachmentsUnusedBooks => '本、PDF、コミックはここには表示されません。';
   @override
-  String get attachmentNoUse => 'No use found';
+  String get attachmentNoUse => '使用箇所なし';
   @override
-  String get attachmentsCheckFirst => 'Check first';
+  String get attachmentsCheckFirst => '先に確認';
   @override
-  String get attachmentsCheckFirstHint =>
-      'No link points here, but a note has the name in its text.';
+  String get attachmentsCheckFirstHint => 'ここへのリンクはありませんが、ノートの本文にこの名前があります。';
   @override
-  String attachmentNamedIn(String note) => 'Named in $note';
+  String attachmentNamedIn(String note) => '$note に名前あり';
   @override
-  String get attachmentNamedInTrash => 'Named in a note in the trash';
+  String get attachmentNamedInTrash => 'ごみ箱のノートに名前あり';
   @override
-  String attachmentsTrashed(int count) => 'Moved to trash: $count';
+  String attachmentsTrashed(int count) => 'ごみ箱に移動: $count';
   @override
   String attachmentsDeleteTitle(int count, String size) =>
-      'Delete $count ${count == 1 ? 'file' : 'files'} for good ($size)?';
+      'ファイル $count 件（$size）を完全に削除しますか？';
   @override
   String get attachmentsDeleteBody =>
-      'The trash is off in this library, so they cannot be brought back. '
-      'Older versions of the notes are not looked at: one may still name them.';
+      'このライブラリではごみ箱がオフのため、元に戻せません。ノートの以前のバージョンは確認されないため、まだ名前が残っている場合があります。';
   @override
-  String attachmentsKept(int count) =>
-      'Kept, because something uses them: $count';
+  String attachmentsKept(int count) => '使用中のため残したファイル: $count';
   @override
-  String get attachmentsNotSaved =>
-      'An open note could not be saved, so nothing was moved.';
+  String get attachmentsNotSaved => '開いているノートを保存できなかったため、何も移動していません。';
   @override
   String attachmentsDuplicatesSummary(int groups, String size) =>
-      '$groups ${groups == 1 ? 'group' : 'groups'}, $size to gain';
+      '$groups グループ、$size 節約可能';
   @override
-  String get attachmentsDuplicatesHint =>
-      'Files of the same size are read and compared.';
+  String get attachmentsDuplicatesHint => '同じサイズのファイルを読み込んで比較します。';
   @override
-  String get attachmentsDuplicatesFind => 'Find duplicates';
+  String get attachmentsDuplicatesFind => '重複を検索';
   @override
   String attachmentsDuplicatesReading(int done, int total) =>
-      'Reading $done of $total files';
+      'ファイルを読み込み中: $done / $total';
   @override
-  String get attachmentsDuplicatesNone => 'No file is there twice';
+  String get attachmentsDuplicatesNone => '重複しているファイルはありません';
   @override
   String attachmentIdentical(int count, String size) =>
-      '$count identical files, $size each';
+      '同一のファイル $count 件、各 $size';
   @override
-  String get attachmentKeepOne => 'Keep one';
+  String get attachmentKeepOne => '1 つだけ残す';
   @override
   String get attachmentsKeepOneHint =>
-      'The notes that use the other copies are pointed at the one you keep, '
-      'and the copies go to the trash.';
+      'ほかのコピーを使っているノートは残すファイルを参照するようになり、コピーはごみ箱に移動します。';
   @override
-  String get attachmentsStayTitle => 'Some copies stay';
+  String get attachmentsStayTitle => '一部のコピーが残ります';
   @override
-  String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+  String get attachmentsStayBody => '次のファイルへのリンクを変更できなかったため、ごみ箱に移動していません：';
   @override
-  String attachmentsUnread(int count) => 'Could not be read: $count';
+  String attachmentsUnread(int count) => '読み取れなかったもの: $count';
 }

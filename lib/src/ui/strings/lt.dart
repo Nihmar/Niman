@@ -7747,103 +7747,122 @@ final class LithuanianStrings extends Strings {
 
   // The attachment manager (#1580).
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => 'Priedai';
   @override
-  String get attachmentsManage => 'Manage attachments';
+  String get attachmentsManage => 'Tvarkyti priedus';
   @override
   String get attachmentsManageSubtitle =>
-      'Every file of the library, with its size and the notes that use it';
+      'Visi bibliotekos failai su dydžiu ir užrašais, kuriuose jie naudojami';
   @override
   String attachmentsSummary(int count, String size) =>
-      '$count ${count == 1 ? 'file' : 'files'}, $size';
+      count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
+      ? '$count failų, $size'
+      : count % 10 == 1
+      ? '$count failas, $size'
+      : '$count failai, $size';
   @override
-  String get attachmentsNone => 'No attachments yet';
+  String get attachmentsNone => 'Priedų dar nėra';
   @override
-  String get attachmentsImages => 'Images';
+  String get attachmentsImages => 'Vaizdai';
   @override
-  String get attachmentsAudio => 'Audio';
+  String get attachmentsAudio => 'Garsas';
   @override
-  String get attachmentsDocuments => 'Documents';
+  String get attachmentsDocuments => 'Dokumentai';
   @override
-  String get attachmentsOther => 'Other';
+  String get attachmentsOther => 'Kita';
   @override
-  String get attachmentsUnused => 'Unused';
+  String get attachmentsUnused => 'Nenaudojami';
   @override
-  String get attachmentsDuplicates => 'Duplicates';
+  String get attachmentsDuplicates => 'Dublikatai';
   @override
-  String attachmentUsedIn(int notes) =>
-      'Used in $notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentUsedIn(int notes) => 'Naudojama užrašuose: $notes';
   @override
   String attachmentNotes(int notes) =>
-      '$notes ${notes == 1 ? 'note' : 'notes'}';
+      notes % 10 == 0 || (notes % 100 >= 11 && notes % 100 <= 19)
+      ? '$notes užrašų'
+      : notes % 10 == 1
+      ? '$notes užrašas'
+      : '$notes užrašai';
   @override
-  String get attachmentNotUsed => 'Not used';
+  String get attachmentNotUsed => 'Nenaudojama';
   @override
   String attachmentsUnusedSummary(int count, String size) =>
-      '$count unused ${count == 1 ? 'file' : 'files'}, $size';
+      count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
+      ? '$count nenaudojamų failų, $size'
+      : count % 10 == 1
+      ? '$count nenaudojamas failas, $size'
+      : '$count nenaudojami failai, $size';
   @override
-  String get attachmentsUnusedNone => 'Every file is used';
+  String get attachmentsUnusedNone => 'Visi failai naudojami';
   @override
   String get attachmentsUnusedWait =>
-      'The library is still being read. Unused files are listed once it is '
-      'done.';
+      'Biblioteka dar skaitoma. Nenaudojami failai bus parodyti, kai '
+      'skaitymas baigsis.';
   @override
   String get attachmentsUnusedBooks =>
-      'Books, PDFs and comics are never listed here.';
+      'Knygos, PDF ir komiksai čia niekada nerodomi.';
   @override
-  String get attachmentNoUse => 'No use found';
+  String get attachmentNoUse => 'Naudojimo nerasta';
   @override
-  String get attachmentsCheckFirst => 'Check first';
+  String get attachmentsCheckFirst => 'Pirmiausia patikrinkite';
   @override
   String get attachmentsCheckFirstHint =>
-      'No link points here, but a note has the name in its text.';
+      'Jokia nuoroda čia neveda, bet pavadinimas yra užrašo tekste.';
   @override
-  String attachmentNamedIn(String note) => 'Named in $note';
+  String attachmentNamedIn(String note) => 'Paminėta užraše $note';
   @override
-  String get attachmentNamedInTrash => 'Named in a note in the trash';
+  String get attachmentNamedInTrash => 'Paminėta užraše, esančiame šiukšlinėje';
   @override
-  String attachmentsTrashed(int count) => 'Moved to trash: $count';
+  String attachmentsTrashed(int count) => 'Perkelta į šiukšlinę: $count';
   @override
   String attachmentsDeleteTitle(int count, String size) =>
-      'Delete $count ${count == 1 ? 'file' : 'files'} for good ($size)?';
+      count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
+      ? 'Visam laikui ištrinti $count failų ($size)?'
+      : count % 10 == 1
+      ? 'Visam laikui ištrinti $count failą ($size)?'
+      : 'Visam laikui ištrinti $count failus ($size)?';
   @override
   String get attachmentsDeleteBody =>
-      'The trash is off in this library, so they cannot be brought back. '
-      'Older versions of the notes are not looked at: one may still name them.';
+      'Šioje bibliotekoje šiukšlinė išjungta, todėl failų nebus galima '
+      'susigrąžinti. Senesnės užrašų versijos netikrinamos: kuri nors gali '
+      'juos dar minėti.';
   @override
-  String attachmentsKept(int count) =>
-      'Kept, because something uses them: $count';
+  String attachmentsKept(int count) => 'Palikta, nes naudojama: $count';
   @override
   String get attachmentsNotSaved =>
-      'An open note could not be saved, so nothing was moved.';
+      'Nepavyko išsaugoti atverto užrašo, todėl niekas neperkelta.';
   @override
   String attachmentsDuplicatesSummary(int groups, String size) =>
-      '$groups ${groups == 1 ? 'group' : 'groups'}, $size to gain';
+      groups % 10 == 0 || (groups % 100 >= 11 && groups % 100 <= 19)
+      ? '$groups grupių, galima atlaisvinti $size'
+      : groups % 10 == 1
+      ? '$groups grupė, galima atlaisvinti $size'
+      : '$groups grupės, galima atlaisvinti $size';
   @override
   String get attachmentsDuplicatesHint =>
-      'Files of the same size are read and compared.';
+      'Vienodo dydžio failai perskaitomi ir palyginami.';
   @override
-  String get attachmentsDuplicatesFind => 'Find duplicates';
+  String get attachmentsDuplicatesFind => 'Rasti dublikatus';
   @override
   String attachmentsDuplicatesReading(int done, int total) =>
-      'Reading $done of $total files';
+      'Skaitomi failai: $done iš $total';
   @override
-  String get attachmentsDuplicatesNone => 'No file is there twice';
+  String get attachmentsDuplicatesNone => 'Nė vienas failas nesikartoja';
   @override
   String attachmentIdentical(int count, String size) =>
-      '$count identical files, $size each';
+      'Vienodi failai: $count, kiekvienas $size';
   @override
-  String get attachmentKeepOne => 'Keep one';
+  String get attachmentKeepOne => 'Palikti vieną';
   @override
   String get attachmentsKeepOneHint =>
-      'The notes that use the other copies are pointed at the one you keep, '
-      'and the copies go to the trash.';
+      'Užrašai, kuriuose naudojamos kitos kopijos, bus nukreipti į '
+      'paliktąją, o kopijos bus perkeltos į šiukšlinę.';
   @override
-  String get attachmentsStayTitle => 'Some copies stay';
+  String get attachmentsStayTitle => 'Kai kurios kopijos lieka';
   @override
   String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+      'Nuorodos į šiuos failus pakeisti nepavyko, todėl jie neperkelti į '
+      'šiukšlinę:';
   @override
-  String attachmentsUnread(int count) => 'Could not be read: $count';
+  String attachmentsUnread(int count) => 'Nepavyko perskaityti: $count';
 }

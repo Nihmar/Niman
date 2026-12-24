@@ -7887,103 +7887,112 @@ final class GreekStrings extends Strings {
 
   // The attachment manager (#1580).
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => 'Συνημμένα';
   @override
-  String get attachmentsManage => 'Manage attachments';
+  String get attachmentsManage => 'Διαχείριση συνημμένων';
   @override
   String get attachmentsManageSubtitle =>
-      'Every file of the library, with its size and the notes that use it';
+      'Όλα τα αρχεία της βιβλιοθήκης, με το μέγεθος και τις σημειώσεις που '
+      'τα χρησιμοποιούν';
   @override
   String attachmentsSummary(int count, String size) =>
-      '$count ${count == 1 ? 'file' : 'files'}, $size';
+      count == 1 ? '$count αρχείο, $size' : '$count αρχεία, $size';
   @override
-  String get attachmentsNone => 'No attachments yet';
+  String get attachmentsNone => 'Δεν υπάρχουν ακόμη συνημμένα';
   @override
-  String get attachmentsImages => 'Images';
+  String get attachmentsImages => 'Εικόνες';
   @override
-  String get attachmentsAudio => 'Audio';
+  String get attachmentsAudio => 'Ήχος';
   @override
-  String get attachmentsDocuments => 'Documents';
+  String get attachmentsDocuments => 'Έγγραφα';
   @override
-  String get attachmentsOther => 'Other';
+  String get attachmentsOther => 'Άλλα';
   @override
-  String get attachmentsUnused => 'Unused';
+  String get attachmentsUnused => 'Αχρησιμοποίητα';
   @override
-  String get attachmentsDuplicates => 'Duplicates';
+  String get attachmentsDuplicates => 'Διπλότυπα';
   @override
-  String attachmentUsedIn(int notes) =>
-      'Used in $notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentUsedIn(int notes) => notes == 1
+      ? 'Χρησιμοποιείται σε $notes σημείωση'
+      : 'Χρησιμοποιείται σε $notes σημειώσεις';
   @override
   String attachmentNotes(int notes) =>
-      '$notes ${notes == 1 ? 'note' : 'notes'}';
+      notes == 1 ? '$notes σημείωση' : '$notes σημειώσεις';
   @override
-  String get attachmentNotUsed => 'Not used';
+  String get attachmentNotUsed => 'Δεν χρησιμοποιείται';
   @override
-  String attachmentsUnusedSummary(int count, String size) =>
-      '$count unused ${count == 1 ? 'file' : 'files'}, $size';
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count αχρησιμοποίητο αρχείο, $size'
+      : '$count αχρησιμοποίητα αρχεία, $size';
   @override
-  String get attachmentsUnusedNone => 'Every file is used';
+  String get attachmentsUnusedNone => 'Όλα τα αρχεία χρησιμοποιούνται';
   @override
   String get attachmentsUnusedWait =>
-      'The library is still being read. Unused files are listed once it is '
-      'done.';
+      'Η βιβλιοθήκη διαβάζεται ακόμη. Τα αχρησιμοποίητα αρχεία θα '
+      'εμφανιστούν όταν ολοκληρωθεί.';
   @override
   String get attachmentsUnusedBooks =>
-      'Books, PDFs and comics are never listed here.';
+      'Τα βιβλία, τα PDF και τα κόμικς δεν εμφανίζονται ποτέ εδώ.';
   @override
-  String get attachmentNoUse => 'No use found';
+  String get attachmentNoUse => 'Δεν βρέθηκε χρήση';
   @override
-  String get attachmentsCheckFirst => 'Check first';
+  String get attachmentsCheckFirst => 'Για έλεγχο';
   @override
   String get attachmentsCheckFirstHint =>
-      'No link points here, but a note has the name in its text.';
+      'Κανένας σύνδεσμος δεν οδηγεί εδώ, αλλά μια σημείωση έχει το όνομα στο '
+      'κείμενό της.';
   @override
-  String attachmentNamedIn(String note) => 'Named in $note';
+  String attachmentNamedIn(String note) => 'Αναφέρεται σε: $note';
   @override
-  String get attachmentNamedInTrash => 'Named in a note in the trash';
+  String get attachmentNamedInTrash => 'Αναφέρεται σε σημείωση στη σκουπιδιέρα';
   @override
-  String attachmentsTrashed(int count) => 'Moved to trash: $count';
+  String attachmentsTrashed(int count) =>
+      'Μετακινήθηκαν στη σκουπιδιέρα: $count';
   @override
-  String attachmentsDeleteTitle(int count, String size) =>
-      'Delete $count ${count == 1 ? 'file' : 'files'} for good ($size)?';
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Μόνιμη διαγραφή $count αρχείου ($size);'
+      : 'Μόνιμη διαγραφή $count αρχείων ($size);';
   @override
   String get attachmentsDeleteBody =>
-      'The trash is off in this library, so they cannot be brought back. '
-      'Older versions of the notes are not looked at: one may still name them.';
+      'Η σκουπιδιέρα είναι απενεργοποιημένη σε αυτή τη βιβλιοθήκη, οπότε δεν '
+      'θα μπορούν να ανακτηθούν. Οι παλιότερες εκδόσεις των σημειώσεων δεν '
+      'ελέγχονται: κάποια μπορεί να τα αναφέρει ακόμη.';
   @override
   String attachmentsKept(int count) =>
-      'Kept, because something uses them: $count';
+      'Διατηρήθηκαν, επειδή χρησιμοποιούνται: $count';
   @override
   String get attachmentsNotSaved =>
-      'An open note could not be saved, so nothing was moved.';
+      'Δεν ήταν δυνατή η αποθήκευση μιας ανοιχτής σημείωσης, οπότε δεν '
+      'μετακινήθηκε τίποτα.';
   @override
-  String attachmentsDuplicatesSummary(int groups, String size) =>
-      '$groups ${groups == 1 ? 'group' : 'groups'}, $size to gain';
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups ομάδα, εξοικονόμηση $size'
+      : '$groups ομάδες, εξοικονόμηση $size';
   @override
   String get attachmentsDuplicatesHint =>
-      'Files of the same size are read and compared.';
+      'Τα αρχεία ίδιου μεγέθους διαβάζονται και συγκρίνονται.';
   @override
-  String get attachmentsDuplicatesFind => 'Find duplicates';
+  String get attachmentsDuplicatesFind => 'Εύρεση διπλοτύπων';
   @override
   String attachmentsDuplicatesReading(int done, int total) =>
-      'Reading $done of $total files';
+      'Ανάγνωση αρχείων: $done από $total';
   @override
-  String get attachmentsDuplicatesNone => 'No file is there twice';
+  String get attachmentsDuplicatesNone => 'Κανένα αρχείο δεν υπάρχει δύο φορές';
   @override
   String attachmentIdentical(int count, String size) =>
-      '$count identical files, $size each';
+      '$count πανομοιότυπα αρχεία, $size το καθένα';
   @override
-  String get attachmentKeepOne => 'Keep one';
+  String get attachmentKeepOne => 'Διατήρηση ενός';
   @override
   String get attachmentsKeepOneHint =>
-      'The notes that use the other copies are pointed at the one you keep, '
-      'and the copies go to the trash.';
+      'Οι σημειώσεις που χρησιμοποιούν τα άλλα αντίγραφα θα οδηγούν σε αυτό '
+      'που κρατάτε, και τα αντίγραφα πηγαίνουν στη σκουπιδιέρα.';
   @override
-  String get attachmentsStayTitle => 'Some copies stay';
+  String get attachmentsStayTitle => 'Ορισμένα αντίγραφα μένουν';
   @override
   String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+      'Δεν ήταν δυνατή η αλλαγή ενός συνδέσμου προς αυτά τα αρχεία, οπότε '
+      'δεν μετακινήθηκαν στη σκουπιδιέρα:';
   @override
-  String attachmentsUnread(int count) => 'Could not be read: $count';
+  String attachmentsUnread(int count) => 'Δεν ήταν δυνατή η ανάγνωση: $count';
 }

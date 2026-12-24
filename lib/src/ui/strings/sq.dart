@@ -7697,103 +7697,108 @@ final class AlbanianStrings extends Strings {
 
   // The attachment manager (#1580).
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => 'Bashkëngjitjet';
   @override
-  String get attachmentsManage => 'Manage attachments';
+  String get attachmentsManage => 'Menaxho bashkëngjitjet';
   @override
   String get attachmentsManageSubtitle =>
-      'Every file of the library, with its size and the notes that use it';
+      'Të gjithë skedarët e bibliotekës, me madhësinë dhe shënimet që i '
+      'përdorin';
   @override
   String attachmentsSummary(int count, String size) =>
-      '$count ${count == 1 ? 'file' : 'files'}, $size';
+      count == 1 ? '$count skedar, $size' : '$count skedarë, $size';
   @override
-  String get attachmentsNone => 'No attachments yet';
+  String get attachmentsNone => 'Ende pa bashkëngjitje';
   @override
-  String get attachmentsImages => 'Images';
+  String get attachmentsImages => 'Imazhe';
   @override
   String get attachmentsAudio => 'Audio';
   @override
-  String get attachmentsDocuments => 'Documents';
+  String get attachmentsDocuments => 'Dokumente';
   @override
-  String get attachmentsOther => 'Other';
+  String get attachmentsOther => 'Të tjera';
   @override
-  String get attachmentsUnused => 'Unused';
+  String get attachmentsUnused => 'Të papërdorur';
   @override
-  String get attachmentsDuplicates => 'Duplicates';
+  String get attachmentsDuplicates => 'Dublikatë';
   @override
   String attachmentUsedIn(int notes) =>
-      'Used in $notes ${notes == 1 ? 'note' : 'notes'}';
+      notes == 1 ? 'Përdoret në $notes shënim' : 'Përdoret në $notes shënime';
   @override
   String attachmentNotes(int notes) =>
-      '$notes ${notes == 1 ? 'note' : 'notes'}';
+      notes == 1 ? '$notes shënim' : '$notes shënime';
   @override
-  String get attachmentNotUsed => 'Not used';
+  String get attachmentNotUsed => 'Nuk përdoret';
   @override
-  String attachmentsUnusedSummary(int count, String size) =>
-      '$count unused ${count == 1 ? 'file' : 'files'}, $size';
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count skedar i papërdorur, $size'
+      : '$count skedarë të papërdorur, $size';
   @override
-  String get attachmentsUnusedNone => 'Every file is used';
+  String get attachmentsUnusedNone => 'Të gjithë skedarët përdoren';
   @override
   String get attachmentsUnusedWait =>
-      'The library is still being read. Unused files are listed once it is '
-      'done.';
+      'Biblioteka ende po lexohet. Skedarët e papërdorur shfaqen kur të '
+      'mbarojë.';
   @override
   String get attachmentsUnusedBooks =>
-      'Books, PDFs and comics are never listed here.';
+      'Librat, PDF-të dhe komiksat nuk shfaqen kurrë këtu.';
   @override
-  String get attachmentNoUse => 'No use found';
+  String get attachmentNoUse => 'Nuk u gjet asnjë përdorim';
   @override
-  String get attachmentsCheckFirst => 'Check first';
+  String get attachmentsCheckFirst => 'Kontrolloji më parë';
   @override
   String get attachmentsCheckFirstHint =>
-      'No link points here, but a note has the name in its text.';
+      'Asnjë lidhje nuk të sjell këtu, por një shënim e ka emrin në tekst.';
   @override
-  String attachmentNamedIn(String note) => 'Named in $note';
+  String attachmentNamedIn(String note) => 'Përmendet te $note';
   @override
-  String get attachmentNamedInTrash => 'Named in a note in the trash';
+  String get attachmentNamedInTrash => 'Përmendet në një shënim në kosh';
   @override
-  String attachmentsTrashed(int count) => 'Moved to trash: $count';
+  String attachmentsTrashed(int count) => 'U zhvendosën në kosh: $count';
   @override
-  String attachmentsDeleteTitle(int count, String size) =>
-      'Delete $count ${count == 1 ? 'file' : 'files'} for good ($size)?';
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Të fshihet përgjithmonë $count skedar ($size)?'
+      : 'Të fshihen përgjithmonë $count skedarë ($size)?';
   @override
   String get attachmentsDeleteBody =>
-      'The trash is off in this library, so they cannot be brought back. '
-      'Older versions of the notes are not looked at: one may still name them.';
+      'Koshi është çaktivizuar në këtë bibliotekë, ndaj nuk mund të kthehen '
+      'më. Versionet e vjetra të shënimeve nuk kontrollohen: ndonjëri mund '
+      't’i përmendë ende.';
   @override
   String attachmentsKept(int count) =>
-      'Kept, because something uses them: $count';
+      'U mbajtën, sepse diçka i përdor: $count';
   @override
   String get attachmentsNotSaved =>
-      'An open note could not be saved, so nothing was moved.';
+      'Një shënim i hapur nuk u ruajt dot, ndaj nuk u zhvendos asgjë.';
   @override
-  String attachmentsDuplicatesSummary(int groups, String size) =>
-      '$groups ${groups == 1 ? 'group' : 'groups'}, $size to gain';
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups grup, $size për t’u liruar'
+      : '$groups grupe, $size për t’u liruar';
   @override
   String get attachmentsDuplicatesHint =>
-      'Files of the same size are read and compared.';
+      'Skedarët me të njëjtën madhësi lexohen dhe krahasohen.';
   @override
-  String get attachmentsDuplicatesFind => 'Find duplicates';
+  String get attachmentsDuplicatesFind => 'Gjej dublikatët';
   @override
   String attachmentsDuplicatesReading(int done, int total) =>
-      'Reading $done of $total files';
+      'Po lexohen skedarët: $done nga $total';
   @override
-  String get attachmentsDuplicatesNone => 'No file is there twice';
+  String get attachmentsDuplicatesNone => 'Asnjë skedar nuk përsëritet';
   @override
   String attachmentIdentical(int count, String size) =>
-      '$count identical files, $size each';
+      '$count skedarë identikë, $size secili';
   @override
-  String get attachmentKeepOne => 'Keep one';
+  String get attachmentKeepOne => 'Mbaj një';
   @override
   String get attachmentsKeepOneHint =>
-      'The notes that use the other copies are pointed at the one you keep, '
-      'and the copies go to the trash.';
+      'Shënimet që përdorin kopjet e tjera do të çojnë te ajo që mbani, dhe '
+      'kopjet shkojnë në kosh.';
   @override
-  String get attachmentsStayTitle => 'Some copies stay';
+  String get attachmentsStayTitle => 'Disa kopje mbeten';
   @override
   String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+      'Një lidhje me këta skedarë nuk u ndryshua dot, ndaj nuk u zhvendosën '
+      'në kosh:';
   @override
-  String attachmentsUnread(int count) => 'Could not be read: $count';
+  String attachmentsUnread(int count) => 'Nuk u lexuan: $count';
 }

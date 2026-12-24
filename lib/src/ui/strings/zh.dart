@@ -6854,103 +6854,87 @@ final class ChineseStrings extends Strings {
 
   // The attachment manager (#1580).
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => '附件';
   @override
-  String get attachmentsManage => 'Manage attachments';
+  String get attachmentsManage => '管理附件';
   @override
-  String get attachmentsManageSubtitle =>
-      'Every file of the library, with its size and the notes that use it';
+  String get attachmentsManageSubtitle => '文库中的所有文件，附大小和使用它们的笔记';
   @override
-  String attachmentsSummary(int count, String size) =>
-      '$count ${count == 1 ? 'file' : 'files'}, $size';
+  String attachmentsSummary(int count, String size) => '$count 个文件，$size';
   @override
-  String get attachmentsNone => 'No attachments yet';
+  String get attachmentsNone => '还没有附件';
   @override
-  String get attachmentsImages => 'Images';
+  String get attachmentsImages => '图片';
   @override
-  String get attachmentsAudio => 'Audio';
+  String get attachmentsAudio => '音频';
   @override
-  String get attachmentsDocuments => 'Documents';
+  String get attachmentsDocuments => '文档';
   @override
-  String get attachmentsOther => 'Other';
+  String get attachmentsOther => '其他';
   @override
-  String get attachmentsUnused => 'Unused';
+  String get attachmentsUnused => '未使用';
   @override
-  String get attachmentsDuplicates => 'Duplicates';
+  String get attachmentsDuplicates => '重复';
   @override
-  String attachmentUsedIn(int notes) =>
-      'Used in $notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentUsedIn(int notes) => '在 $notes 篇笔记中使用';
   @override
-  String attachmentNotes(int notes) =>
-      '$notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentNotes(int notes) => '$notes 篇笔记';
   @override
-  String get attachmentNotUsed => 'Not used';
+  String get attachmentNotUsed => '未使用';
   @override
   String attachmentsUnusedSummary(int count, String size) =>
-      '$count unused ${count == 1 ? 'file' : 'files'}, $size';
+      '$count 个未使用的文件，$size';
   @override
-  String get attachmentsUnusedNone => 'Every file is used';
+  String get attachmentsUnusedNone => '所有文件都在使用';
   @override
-  String get attachmentsUnusedWait =>
-      'The library is still being read. Unused files are listed once it is '
-      'done.';
+  String get attachmentsUnusedWait => '仍在读取文库，完成后会列出未使用的文件。';
   @override
-  String get attachmentsUnusedBooks =>
-      'Books, PDFs and comics are never listed here.';
+  String get attachmentsUnusedBooks => '书籍、PDF 和漫画不会列在这里。';
   @override
-  String get attachmentNoUse => 'No use found';
+  String get attachmentNoUse => '未发现使用';
   @override
-  String get attachmentsCheckFirst => 'Check first';
+  String get attachmentsCheckFirst => '请先检查';
   @override
-  String get attachmentsCheckFirstHint =>
-      'No link points here, but a note has the name in its text.';
+  String get attachmentsCheckFirstHint => '没有链接指向这里，但有笔记的正文中出现了该名称。';
   @override
-  String attachmentNamedIn(String note) => 'Named in $note';
+  String attachmentNamedIn(String note) => '在 $note 中提到';
   @override
-  String get attachmentNamedInTrash => 'Named in a note in the trash';
+  String get attachmentNamedInTrash => '在回收站的笔记中提到';
   @override
-  String attachmentsTrashed(int count) => 'Moved to trash: $count';
+  String attachmentsTrashed(int count) => '已移入回收站：$count';
   @override
   String attachmentsDeleteTitle(int count, String size) =>
-      'Delete $count ${count == 1 ? 'file' : 'files'} for good ($size)?';
+      '永久删除 $count 个文件（$size）？';
   @override
   String get attachmentsDeleteBody =>
-      'The trash is off in this library, so they cannot be brought back. '
-      'Older versions of the notes are not looked at: one may still name them.';
+      '此文库的回收站已关闭，因此无法恢复这些文件。笔记的旧版本不会被检查，其中可能仍提到它们。';
   @override
-  String attachmentsKept(int count) =>
-      'Kept, because something uses them: $count';
+  String attachmentsKept(int count) => '因仍在使用而保留：$count';
   @override
-  String get attachmentsNotSaved =>
-      'An open note could not be saved, so nothing was moved.';
+  String get attachmentsNotSaved => '有一篇打开的笔记无法保存，因此未移动任何文件。';
   @override
   String attachmentsDuplicatesSummary(int groups, String size) =>
-      '$groups ${groups == 1 ? 'group' : 'groups'}, $size to gain';
+      '$groups 组，可节省 $size';
   @override
-  String get attachmentsDuplicatesHint =>
-      'Files of the same size are read and compared.';
+  String get attachmentsDuplicatesHint => '读取并比较大小相同的文件。';
   @override
-  String get attachmentsDuplicatesFind => 'Find duplicates';
+  String get attachmentsDuplicatesFind => '查找重复文件';
   @override
   String attachmentsDuplicatesReading(int done, int total) =>
-      'Reading $done of $total files';
+      '正在读取文件：$done / $total';
   @override
-  String get attachmentsDuplicatesNone => 'No file is there twice';
+  String get attachmentsDuplicatesNone => '没有重复的文件';
   @override
   String attachmentIdentical(int count, String size) =>
-      '$count identical files, $size each';
+      '$count 个相同的文件，每个 $size';
   @override
-  String get attachmentKeepOne => 'Keep one';
+  String get attachmentKeepOne => '保留一个';
   @override
-  String get attachmentsKeepOneHint =>
-      'The notes that use the other copies are pointed at the one you keep, '
-      'and the copies go to the trash.';
+  String get attachmentsKeepOneHint => '使用其他副本的笔记会改为指向你保留的文件，其他副本会移入回收站。';
   @override
-  String get attachmentsStayTitle => 'Some copies stay';
+  String get attachmentsStayTitle => '部分副本未移动';
   @override
-  String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+  String get attachmentsStayBody => '指向以下文件的链接无法更改，因此未将它们移入回收站：';
   @override
-  String attachmentsUnread(int count) => 'Could not be read: $count';
+  String attachmentsUnread(int count) => '无法读取：$count';
 }

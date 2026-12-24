@@ -7648,103 +7648,114 @@ final class IcelandicStrings extends Strings {
 
   // The attachment manager (#1580).
   @override
-  String get attachmentsTitle => 'Attachments';
+  String get attachmentsTitle => 'Viðhengi';
   @override
-  String get attachmentsManage => 'Manage attachments';
+  String get attachmentsManage => 'Sýsla með viðhengi';
   @override
   String get attachmentsManageSubtitle =>
-      'Every file of the library, with its size and the notes that use it';
+      'Allar skrár bókasafnsins, með stærð og minnisblöðunum sem nota þær';
   @override
   String attachmentsSummary(int count, String size) =>
-      '$count ${count == 1 ? 'file' : 'files'}, $size';
+      count % 10 == 1 && count % 100 != 11
+      ? '$count skrá, $size'
+      : '$count skrár, $size';
   @override
-  String get attachmentsNone => 'No attachments yet';
+  String get attachmentsNone => 'Engin viðhengi enn';
   @override
-  String get attachmentsImages => 'Images';
+  String get attachmentsImages => 'Myndir';
   @override
-  String get attachmentsAudio => 'Audio';
+  String get attachmentsAudio => 'Hljóð';
   @override
-  String get attachmentsDocuments => 'Documents';
+  String get attachmentsDocuments => 'Skjöl';
   @override
-  String get attachmentsOther => 'Other';
+  String get attachmentsOther => 'Annað';
   @override
-  String get attachmentsUnused => 'Unused';
+  String get attachmentsUnused => 'Ónotaðar';
   @override
-  String get attachmentsDuplicates => 'Duplicates';
+  String get attachmentsDuplicates => 'Tvítök';
   @override
-  String attachmentUsedIn(int notes) =>
-      'Used in $notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentUsedIn(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? 'Notuð í $notes minnisblaði'
+      : 'Notuð í $notes minnisblöðum';
   @override
-  String attachmentNotes(int notes) =>
-      '$notes ${notes == 1 ? 'note' : 'notes'}';
+  String attachmentNotes(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? '$notes minnisblað'
+      : '$notes minnisblöð';
   @override
-  String get attachmentNotUsed => 'Not used';
+  String get attachmentNotUsed => 'Ekki notuð';
   @override
   String attachmentsUnusedSummary(int count, String size) =>
-      '$count unused ${count == 1 ? 'file' : 'files'}, $size';
+      count % 10 == 1 && count % 100 != 11
+      ? '$count ónotuð skrá, $size'
+      : '$count ónotaðar skrár, $size';
   @override
-  String get attachmentsUnusedNone => 'Every file is used';
+  String get attachmentsUnusedNone => 'Allar skrár eru í notkun';
   @override
   String get attachmentsUnusedWait =>
-      'The library is still being read. Unused files are listed once it is '
-      'done.';
+      'Enn er verið að lesa bókasafnið. Ónotaðar skrár birtast þegar því er '
+      'lokið.';
   @override
   String get attachmentsUnusedBooks =>
-      'Books, PDFs and comics are never listed here.';
+      'Bækur, PDF-skrár og teiknimyndasögur birtast aldrei hér.';
   @override
-  String get attachmentNoUse => 'No use found';
+  String get attachmentNoUse => 'Engin notkun fannst';
   @override
-  String get attachmentsCheckFirst => 'Check first';
+  String get attachmentsCheckFirst => 'Athuga fyrst';
   @override
   String get attachmentsCheckFirstHint =>
-      'No link points here, but a note has the name in its text.';
+      'Enginn tengill vísar hingað, en nafnið er í texta minnisblaðs.';
   @override
-  String attachmentNamedIn(String note) => 'Named in $note';
+  String attachmentNamedIn(String note) => 'Nefnd í $note';
   @override
-  String get attachmentNamedInTrash => 'Named in a note in the trash';
+  String get attachmentNamedInTrash => 'Nefnd í minnisblaði í korpunni';
   @override
-  String attachmentsTrashed(int count) => 'Moved to trash: $count';
+  String attachmentsTrashed(int count) => 'Fært í korpu: $count';
   @override
   String attachmentsDeleteTitle(int count, String size) =>
-      'Delete $count ${count == 1 ? 'file' : 'files'} for good ($size)?';
+      count % 10 == 1 && count % 100 != 11
+      ? 'Eyða $count skrá varanlega ($size)?'
+      : 'Eyða $count skrám varanlega ($size)?';
   @override
   String get attachmentsDeleteBody =>
-      'The trash is off in this library, so they cannot be brought back. '
-      'Older versions of the notes are not looked at: one may still name them.';
+      'Slökkt er á korpunni í þessu bókasafni og því er ekki hægt að '
+      'endurheimta skrárnar. Eldri útgáfur minnisblaðanna eru ekki skoðaðar: '
+      'einhver þeirra gæti enn nefnt þær.';
   @override
   String attachmentsKept(int count) =>
-      'Kept, because something uses them: $count';
+      'Haldið eftir, því eitthvað notar þær: $count';
   @override
   String get attachmentsNotSaved =>
-      'An open note could not be saved, so nothing was moved.';
+      'Ekki tókst að vista opið minnisblað og því var ekkert fært.';
   @override
   String attachmentsDuplicatesSummary(int groups, String size) =>
-      '$groups ${groups == 1 ? 'group' : 'groups'}, $size to gain';
+      groups % 10 == 1 && groups % 100 != 11
+      ? '$groups hópur, hægt að losa $size'
+      : '$groups hópar, hægt að losa $size';
   @override
   String get attachmentsDuplicatesHint =>
-      'Files of the same size are read and compared.';
+      'Skrár af sömu stærð eru lesnar og bornar saman.';
   @override
-  String get attachmentsDuplicatesFind => 'Find duplicates';
+  String get attachmentsDuplicatesFind => 'Finna tvítök';
   @override
   String attachmentsDuplicatesReading(int done, int total) =>
-      'Reading $done of $total files';
+      'Les skrár: $done af $total';
   @override
-  String get attachmentsDuplicatesNone => 'No file is there twice';
+  String get attachmentsDuplicatesNone => 'Engin skrá er til tvisvar';
   @override
   String attachmentIdentical(int count, String size) =>
-      '$count identical files, $size each';
+      'Eins skrár: $count, $size hver';
   @override
-  String get attachmentKeepOne => 'Keep one';
+  String get attachmentKeepOne => 'Halda einni';
   @override
   String get attachmentsKeepOneHint =>
-      'The notes that use the other copies are pointed at the one you keep, '
-      'and the copies go to the trash.';
+      'Minnisblöðin sem nota hin eintökin vísa eftirleiðis á það sem þú '
+      'heldur, og hin fara í korpuna.';
   @override
-  String get attachmentsStayTitle => 'Some copies stay';
+  String get attachmentsStayTitle => 'Sum eintök verða eftir';
   @override
   String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+      'Ekki tókst að breyta tengli á þessar skrár og því voru þær ekki '
+      'færðar í korpuna:';
   @override
-  String attachmentsUnread(int count) => 'Could not be read: $count';
+  String attachmentsUnread(int count) => 'Ekki læsilegt: $count';
 }
