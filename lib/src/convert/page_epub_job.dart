@@ -9,6 +9,7 @@ import 'dart:isolate';
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/convert/convert_todo_sources.dart';
+import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/export/epub_book.dart';
 import 'package:niman/src/export/epub_note_writer.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
@@ -32,6 +33,10 @@ Future<ExportPayload?> exportPageEpub({
   @visibleForTesting SendPort? probe,
 }) async {
   if (isCancelled()) return null;
+  final gauge = IsolateGauge.begin(
+    'convert "${p.basename(page.source)}" to an EPUB',
+  );
+  Object? ended;
   final events = ReceivePort();
   final errors = ReceivePort();
   final exits = ReceivePort();
@@ -74,14 +79,12 @@ Future<ExportPayload?> exportPageEpub({
         if (!answer.isCompleted) {
           answer.complete((written: written, path: path));
         }
-      case ('stopped'):
+      case ('stopped',):
         settle(const EpubExportCancelled());
       case ('refused', final String reason, final String detail):
         settle(HtmlRefused(HtmlRefusal.values.byName(reason), detail));
       case ('failed', final String error):
         settle(EpubExportFailed(error));
-      case ('cancelled'):
-        settle(const EpubExportCancelled());
     }
   });
   void died(Object? message) {
@@ -115,11 +118,12 @@ Future<ExportPayload?> exportPageEpub({
       onError: errors.sendPort,
       onExit: exits.sendPort,
     );
-  } on Object {
+  } on Object catch (error) {
     stop.cancel();
     events.close();
     errors.close();
     exits.close();
+    IsolateGauge.finishJob(gauge, error: error);
     rethrow;
   }
   try {
@@ -131,14 +135,16 @@ Future<ExportPayload?> exportPageEpub({
       bytes: result.written.bytes.materialize().asUint8List(),
       mimeType: 'application/epub+zip',
     );
-  } on EpubPicturesStopped {
-    throw const EpubExportCancelled();
+  } on Object catch (error) {
+    ended = error;
+    rethrow;
   } finally {
     stop.cancel();
     isolate.kill();
     events.close();
     errors.close();
     exits.close();
+    IsolateGauge.finishJob(gauge, error: ended);
   }
 }
 

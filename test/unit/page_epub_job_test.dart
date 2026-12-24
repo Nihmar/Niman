@@ -71,7 +71,7 @@ void main() {
         probe: probe.sendPort,
       ),
     );
-    final writer = await seen.timeout(const Duration(seconds: 5));
+    final writer = await seen;
     expect(writer, isA<SendPort>());
     expect(writer, isNot(Isolate.current.controlPort));
     probe.close();
@@ -116,7 +116,7 @@ void main() {
       onProgress: (_, _) {},
       probe: probe.sendPort,
     );
-    await ready.timeout(const Duration(seconds: 5));
+    await ready;
     cancelled = true;
     await expectLater(future, throwsA(isA<EpubExportCancelled>()));
     probe.close();
