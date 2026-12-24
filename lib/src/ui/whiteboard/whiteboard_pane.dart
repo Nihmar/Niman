@@ -355,6 +355,7 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
               onConnect: _connectFromList,
               onMove: (node) => unawaited(_moveToGroupPrompt(node)),
               connectFrom: _connectFrom,
+              sources: _sources,
             ),
           ),
           if (_connectFrom != null) _connectPrompt(),

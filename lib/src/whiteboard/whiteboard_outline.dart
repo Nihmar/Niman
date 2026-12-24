@@ -6,6 +6,8 @@
 /// List, the surface, the links and a comparison alike.
 library;
 
+import 'dart:math' as math;
+
 import 'package:niman/src/markdown/inline/inline_parser.dart';
 import 'package:niman/src/markdown/read_block.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
@@ -144,7 +146,7 @@ List<WhiteboardNode> whiteboardReadingOrder(Iterable<WhiteboardNode> nodes) {
 
 /// What the card or group [node] is called: a text's first line without its
 /// marks, a note's name, any other file's name with its extension, a page's
-/// host, a group's label.
+/// title if the file has one for it, else its host, a group's label.
 ///
 /// Empty for one that has none — a text card with nothing in it, a group
 /// without a label, a kind this version does not know — which the reader of
@@ -152,7 +154,10 @@ List<WhiteboardNode> whiteboardReadingOrder(Iterable<WhiteboardNode> nodes) {
 String whiteboardNodeName(WhiteboardNode node) => switch (node.type) {
   'text' => whiteboardTextLines(node.text ?? '').firstOrNull ?? '',
   'file' => whiteboardFileName(node.file ?? ''),
-  'link' => whiteboardHostOf(node.url ?? ''),
+  'link' => switch (node.extra['title']) {
+    final String title when title.trim().isNotEmpty => title.trim(),
+    _ => whiteboardHostOf(node.url ?? ''),
+  },
   'group' => (node.label ?? '').trim(),
   _ => '',
 };
@@ -188,7 +193,9 @@ Iterable<String> whiteboardTextLines(String text) sync* {
   while (start < text.length) {
     var end = text.indexOf('\n', start);
     if (end < 0) end = text.length;
-    final line = text.substring(start, end).trim();
+    final line = text
+        .substring(start, math.min(end, start + _longestLine))
+        .trim();
     start = end + 1;
     if (line.isEmpty || _onlyMarks.hasMatch(line)) continue;
     final written = line.replaceFirst(_lineMarks, '').trim();
@@ -197,6 +204,9 @@ Iterable<String> whiteboardTextLines(String text) sync* {
     if (read.isNotEmpty) yield read;
   }
 }
+
+/// As much of a line as a name is read from: a chapter may be one line.
+const int _longestLine = 500;
 
 /// A rule, a fence, or a table's second line: marks with no words.
 final RegExp _onlyMarks = RegExp(

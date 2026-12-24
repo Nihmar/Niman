@@ -197,7 +197,6 @@ final class WhiteboardCardView extends StatelessWidget {
   Widget _title(WhiteboardCardFile? file, Color? tint) {
     final title = switch (file?.note?.title) {
       final title? => title,
-      null when node.isLink => _pageTitle,
       null => whiteboardNodeName(node),
     };
     if (title.isEmpty) return const SizedBox.expand();
@@ -258,13 +257,6 @@ final class WhiteboardCardView extends StatelessWidget {
     );
   }
 
-  /// What a page is called: the title the file has for it, else its host.
-  /// Nothing is downloaded to find one.
-  String get _pageTitle => switch (node.extra['title']) {
-    final String title when title.trim().isNotEmpty => title.trim(),
-    _ => whiteboardHostOf(node.url ?? ''),
-  };
-
   Widget _page(BuildContext context, Color? tint) {
     final theme = Theme.of(context);
     return SingleChildScrollView(
@@ -276,7 +268,7 @@ final class WhiteboardCardView extends StatelessWidget {
           WhiteboardCardHeader(
             icon: Icons.public_outlined,
             iconColor: tint,
-            title: _pageTitle,
+            title: whiteboardNodeName(node),
           ),
           const SizedBox(height: 6),
           Text(
