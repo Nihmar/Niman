@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/ui/shell_marked_actions.dart';
@@ -27,6 +28,7 @@ final class TreeSelectionFlow {
     required this.nav,
     required this.selection,
     required this.gridFolder,
+    required this.shown,
     required this.context,
     required this.mounted,
   });
@@ -46,6 +48,9 @@ final class TreeSelectionFlow {
   /// The folder the grid shows, or null while the tree holds the pane.
   final String? Function() gridFolder;
 
+  /// Whether the Notes pane is on screen, with the rows it marks.
+  final bool Function() shown;
+
   /// The shell's context, which an action runs on: the bar's own goes with
   /// the selection the moment the last marked row leaves the index, and an
   /// action still under way — a delete's Undo, a move's report — must reach
@@ -59,12 +64,40 @@ final class TreeSelectionFlow {
   void attach() {
     nav.tabListenable.addListener(end);
     selection.addListener(_selectionMoved);
+    FocusManager.instance.addLateKeyEventHandler(_lateKey);
   }
 
   /// Stops listening.
   void detach() {
     nav.tabListenable.removeListener(end);
     selection.removeListener(_selectionMoved);
+    FocusManager.instance.removeLateKeyEventHandler(_lateKey);
+  }
+
+  /// `Esc` lets every mark go while the pane shows them, wherever the keyboard
+  /// is: the tree and the grid hear the key only while they hold it, and they
+  /// lose it to the note, to another place of the rail, and to the shell each
+  /// time the window is left.
+  ///
+  /// Late: what holds the keyboard — a field, the find bar, a menu, Zen —
+  /// was offered the key first and left it. A dialog or a screen over the
+  /// shell has it to itself.
+  KeyEventResult _lateKey(KeyEvent event) {
+    final keys = HardwareKeyboard.instance;
+    if (event is! KeyDownEvent ||
+        event.logicalKey != LogicalKeyboardKey.escape ||
+        marks.isEmpty ||
+        keys.isShiftPressed ||
+        keys.isControlPressed ||
+        keys.isAltPressed ||
+        keys.isMetaPressed ||
+        !mounted() ||
+        !shown() ||
+        !(ModalRoute.of(context())?.isCurrent ?? true)) {
+      return KeyEventResult.ignored;
+    }
+    marks.clear();
+    return KeyEventResult.handled;
   }
 
   /// Starts the selection with the row at [path] marked.

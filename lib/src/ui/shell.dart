@@ -622,6 +622,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     nav: _nav,
     selection: _selection,
     gridFolder: () => _files.gridOn ? _files.gridStart : null,
+    shown: () =>
+        _wide ? _wideLayout.notesTreeInView : _phoneChrome.notesTreeInView,
     context: () => context,
     mounted: () => mounted,
   );

@@ -125,6 +125,11 @@ final class ShellPhoneChrome {
     features: features,
   );
 
+  /// Whether the notes' tree is on screen: its place is, with neither a note
+  /// nor the More sheet over it.
+  bool get notesTreeInView =>
+      nav.tab == ShellTab.files && selection.treeVisible && !phone.more.value;
+
   /// The narrow shell's place: its app bar over [bodies], in [context], the
   /// shell's, with the More sheet over it while More is up. What sits under
   /// it is [bottom], in the layout.

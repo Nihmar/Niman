@@ -1,6 +1,9 @@
 // #1549: the desktop's setting "Checkboxes always visible" — a box at the end
 // of every row, a click on it marks, a click on the row opens the note and
 // leaves the marks, `Esc` lets them go; off, a plain click lets them go.
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,11 +12,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/folder_grid.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/tree_row_metrics.dart';
 import 'package:niman/src/ui/window_controller.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
@@ -34,7 +39,13 @@ void main() {
     await session.dispose();
   });
 
-  Future<void> openShell(WidgetTester tester, {required bool boxes}) async {
+  /// The app over a folder, `Zulu`, and three notes. With [onDisk] the notes
+  /// are files too, which the editor reads.
+  Future<void> openShell(
+    WidgetTester tester, {
+    required bool boxes,
+    bool onDisk = false,
+  }) async {
     setSurfaceSize(tester, const Size(1400, 900));
     await tester.pumpWidget(
       ProviderScope(
@@ -49,7 +60,17 @@ void main() {
       ),
     );
     await tester.pump();
-    await openLibrary(tester, filePicker);
+    if (onDisk) {
+      final dir = Directory.systemTemp.createTempSync('niman_boxes_');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      for (final name in ['alpha', 'bravo', 'charlie']) {
+        File(p.join(dir.path, '$name.md')).writeAsStringSync('Some words\n');
+      }
+      await session.open(dir.path, create: false);
+      await settle(tester);
+    } else {
+      await openLibrary(tester, filePicker);
+    }
     await session.setTreeBoxes(enabled: boxes);
     await session.createFolder(parentPath: '', name: 'Zulu');
     for (final name in ['alpha', 'bravo', 'charlie']) {
@@ -103,6 +124,157 @@ void main() {
     await settle(tester);
     expect(find.byIcon(Icons.check_box), findsNothing);
     expect(find.byIcon(Icons.check_box_outline_blank), findsNWidgets(4));
+  }, variant: linux);
+
+  /// Ticks alpha's box and takes the rows down to charlie, with a mouse.
+  Future<void> tickThree(WidgetTester tester) async {
+    await tester.tap(key('row-box-alpha.md'), kind: PointerDeviceKind.mouse);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.tap(noteRow('charlie.md'), kind: PointerDeviceKind.mouse);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await settle(tester);
+    expect(find.byIcon(Icons.check_box), findsNWidgets(3));
+  }
+
+  Future<void> press(
+    WidgetTester tester,
+    LogicalKeyboardKey key, [
+    List<LogicalKeyboardKey> held = const [],
+  ]) async {
+    await sendWithModifiers(tester, key, held);
+    await settle(tester);
+  }
+
+  /// The open note's text once it is read off the disk, and a click in it,
+  /// which takes the keyboard.
+  Future<void> clickText(WidgetTester tester) async {
+    final text = find.byType(MarkdownSourceView);
+    final reading = Stopwatch()..start();
+    while (text.evaluate().isEmpty) {
+      expect(reading.elapsed, lessThan(const Duration(minutes: 1)));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+      await tester.pump();
+    }
+    await tester.tap(text, kind: PointerDeviceKind.mouse);
+    await settle(tester);
+    expect(
+      tester
+          .state<MarkdownSourceViewState>(find.byType(MarkdownSourceView))
+          .focusNode
+          .hasFocus,
+      isTrue,
+    );
+  }
+
+  final elsewhere = <String, Future<void> Function(WidgetTester tester)>{
+    'the window was left': (tester) async {
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+        await settle(tester);
+      }
+    },
+    'another place was shown': (tester) async {
+      await click(tester, key('rail-todo'));
+      await click(tester, key('rail-files'));
+    },
+    'the caret went to a note': (tester) async {
+      await click(tester, noteRow('bravo.md'));
+      await clickText(tester);
+    },
+  };
+  for (final MapEntry(key: what, value: leave) in elsewhere.entries) {
+    testWidgets('Esc lets the marks go after $what', (tester) async {
+      await openShell(tester, boxes: true, onDisk: true);
+      await tickThree(tester);
+      await leave(tester);
+      expect(find.byIcon(Icons.check_box), findsNWidgets(3));
+
+      await press(tester, LogicalKeyboardKey.escape);
+      expect(find.byIcon(Icons.check_box), findsNothing);
+    }, variant: linux);
+  }
+
+  testWidgets('Esc lets the marks of the grid go from the note too', (
+    tester,
+  ) async {
+    await openShell(tester, boxes: true, onDisk: true);
+    await session.setTreeView(TreeView.grid);
+    session.notify();
+    await settle(tester);
+    await click(tester, key('tile-box-alpha.md'));
+    await click(tester, key('grid-tile-bravo.md'));
+    await clickText(tester);
+
+    await press(tester, LogicalKeyboardKey.escape);
+    expect(find.byIcon(Icons.check_box), findsNothing);
+  }, variant: linux);
+
+  testWidgets('Esc is first of what holds the keyboard or lies over the '
+      'pane: the find bar, the format panel, a dialog, a menu', (tester) async {
+    await openShell(tester, boxes: true, onDisk: true);
+    await tickThree(tester);
+    await click(tester, noteRow('bravo.md'));
+    await clickText(tester);
+
+    await press(tester, LogicalKeyboardKey.keyF, [
+      LogicalKeyboardKey.controlLeft,
+    ]);
+    expect(key('source-find-input'), findsOne);
+    await press(tester, LogicalKeyboardKey.escape);
+    expect(key('source-find-input'), findsNothing);
+    expect(find.byIcon(Icons.check_box), findsNWidgets(3));
+
+    await click(tester, key('format-panel-button'));
+    expect(key('format-popover'), findsOne);
+    await press(tester, LogicalKeyboardKey.escape);
+    expect(key('format-popover'), findsNothing);
+    expect(find.byIcon(Icons.check_box), findsNWidgets(3));
+
+    // A dialog that Esc does not close keeps the key from the pane under it.
+    final context = tester.element(find.byType(NoteView));
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => const AlertDialog(key: Key('asking')),
+      ),
+    );
+    await settle(tester);
+    await press(tester, LogicalKeyboardKey.escape);
+    expect(key('asking'), findsOne);
+    expect(find.byIcon(Icons.check_box), findsNWidgets(3));
+    Navigator.of(tester.element(key('asking'))).pop();
+    await settle(tester);
+
+    await tester.tap(noteRow('Zulu'), buttons: kSecondaryButton);
+    await settle(tester);
+    expect(key('menu-rename'), findsOne);
+    await press(tester, LogicalKeyboardKey.escape);
+    expect(key('menu-rename'), findsNothing);
+    expect(find.byIcon(Icons.check_box), findsNWidgets(3));
+
+    await press(tester, LogicalKeyboardKey.escape);
+    expect(find.byIcon(Icons.check_box), findsNothing);
+  }, variant: linux);
+
+  testWidgets('Esc leaves Zen, and the marks the pane did not show stand', (
+    tester,
+  ) async {
+    await openShell(tester, boxes: true, onDisk: true);
+    await tickThree(tester);
+    await click(tester, noteRow('bravo.md'));
+    await clickText(tester);
+    await press(tester, LogicalKeyboardKey.f11);
+    expect(key('zen-title-bar'), findsOne);
+
+    await press(tester, LogicalKeyboardKey.escape);
+    expect(key('zen-title-bar'), findsNothing);
+    expect(find.byIcon(Icons.check_box), findsNWidgets(3));
   }, variant: linux);
 
   testWidgets('Shift+click and Space still mark; the boxes show them', (
