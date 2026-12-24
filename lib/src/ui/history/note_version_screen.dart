@@ -7,9 +7,13 @@ import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/diff/diff_view.dart';
 import 'package:niman/src/ui/history/history_labels.dart';
+import 'package:niman/src/ui/history/whiteboard_compare_view.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_read_only_view.dart';
 import 'package:niman/src/ui/window_controller.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
+import 'package:niman/src/whiteboard/whiteboard_versions.dart';
 import 'package:path/path.dart' as p;
 
 /// One history version of a note against the note as it is now (mockups
@@ -19,6 +23,10 @@ import 'package:path/path.dart' as p;
 /// The whole version goes back by default. Picking single changes turns
 /// the action into a restore of those alone (issue #67): the note keeps
 /// everything written since, except where the version was chosen.
+///
+/// A whiteboard's version is drawn, and its changes are told card by card
+/// (#1608): it goes back whole, never by regions of its JSON. One that is no
+/// JSON Canvas is shown as the text it is.
 ///
 /// Pops with `true` once the version has been restored — or, as a pane's
 /// compare tab on a desktop (#712), calls [onRestored] instead.
@@ -69,6 +77,9 @@ final class _NoteVersionScreenState extends State<NoteVersionScreen> {
   String? _versionText;
   String? _currentText;
   Object? _error;
+
+  /// A whiteboard's version and what it is now, read; null for a note.
+  WhiteboardVersions? _whiteboard;
   bool _showText = false;
   bool _restoring = false;
 
@@ -93,8 +104,10 @@ final class _NoteVersionScreenState extends State<NoteVersionScreen> {
         widget.version.number,
       );
       final current = await widget.ops.readNote(widget.path);
+      final whiteboard = await _readWhiteboard(version, current);
       if (!mounted) return;
       setState(() {
+        _whiteboard = whiteboard;
         _versionText = version;
         _currentText = current;
       });
@@ -103,6 +116,13 @@ final class _NoteVersionScreenState extends State<NoteVersionScreen> {
       if (mounted) setState(() => _error = e);
     }
   }
+
+  Future<WhiteboardVersions?> _readWhiteboard(
+    String version,
+    String current,
+  ) async => isWhiteboardPath(widget.path)
+      ? await WhiteboardVersions.read(version, current)
+      : null;
 
   /// Re-reads the note and, when it no longer matches what the diff was
   /// made from, refreshes the screen instead of writing over it.
@@ -116,7 +136,10 @@ final class _NoteVersionScreenState extends State<NoteVersionScreen> {
     if (current == _currentText) return true;
     if (!mounted) return false;
     _log.info('"${widget.path}" changed under the version screen');
+    final whiteboard = await _readWhiteboard(_versionText ?? '', current);
+    if (!mounted) return false;
     setState(() {
+      _whiteboard = whiteboard;
       _currentText = current;
       _summary = null;
       _taken.clear();
@@ -260,7 +283,18 @@ final class _NoteVersionScreenState extends State<NoteVersionScreen> {
                   ),
                 ),
                 Expanded(
-                  child: _showText
+                  child: _showText && _whiteboard?.older != null
+                      ? WhiteboardReadOnlyView(
+                          key: const Key('history-version-whiteboard'),
+                          document: _whiteboard!.older!,
+                          root: widget.ops.root,
+                        )
+                      : !_showText && _whiteboard?.comparison != null
+                      ? WhiteboardCompareView(
+                          key: const Key('history-whiteboard-compare'),
+                          comparison: _whiteboard!.comparison!,
+                        )
+                      : _showText
                       ? SingleChildScrollView(
                           key: const Key('history-version-text'),
                           padding: const EdgeInsets.all(16),
@@ -281,21 +315,23 @@ final class _NoteVersionScreenState extends State<NoteVersionScreen> {
                           onSummary: (summary) {
                             if (mounted) setState(() => _summary = summary);
                           },
-                          hunkAction: (context, hunk) => FilterChip(
-                            key: ValueKey('history-take-$hunk'),
-                            label: Text(AppStrings.historyTakeHunk),
-                            selected: _taken.contains(hunk),
-                            visualDensity: VisualDensity.compact,
-                            onSelected: _restoring
-                                ? null
-                                : (on) => setState(() {
-                                    if (on) {
-                                      _taken.add(hunk);
-                                    } else {
-                                      _taken.remove(hunk);
-                                    }
-                                  }),
-                          ),
+                          hunkAction: _whiteboard != null
+                              ? null
+                              : (context, hunk) => FilterChip(
+                                  key: ValueKey('history-take-$hunk'),
+                                  label: Text(AppStrings.historyTakeHunk),
+                                  selected: _taken.contains(hunk),
+                                  visualDensity: VisualDensity.compact,
+                                  onSelected: _restoring
+                                      ? null
+                                      : (on) => setState(() {
+                                          if (on) {
+                                            _taken.add(hunk);
+                                          } else {
+                                            _taken.remove(hunk);
+                                          }
+                                        }),
+                                ),
                         ),
                 ),
               ],

@@ -53,6 +53,9 @@ typedef DiskNoteStamp = ({String path, int size, DateTime modified});
 /// exercised against the fake while the real implementation is covered
 /// by unit tests.
 abstract interface class NoteOperations {
+  /// Absolute path of the library the operations are on.
+  String? get root;
+
   /// Creates a `<name>.md` note in [parentPath]; [content] is the
   /// initial file content (default empty).
   Future<Note> createNote({

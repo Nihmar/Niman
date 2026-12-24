@@ -85,6 +85,7 @@ final class NoteOps implements NoteOperations {
   static const String settingsFilePath = NoteSyncWrites.settingsFilePath;
 
   /// Absolute path of the library root.
+  @override
   final String root;
 
   /// The shared indexer; every op funnels its disk change through it.

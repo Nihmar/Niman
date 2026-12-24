@@ -74,20 +74,11 @@ final class WhiteboardEdgeChange {
 
 /// The differences between two whiteboard versions.
 final class WhiteboardComparison {
-  /// The comparison of [cards] and [edges].
-  const new({required this.cards, required this.edges});
+  /// The comparison of [cards] and [edges], between the cards [names].
+  const new({required this.cards, required this.edges, this.names = const {}});
 
-  /// Compares [oldText] with [newText]; when either does not parse, the
-  /// comparison is not available.
-  static WhiteboardComparison? compare(String oldText, String newText) {
-    final WhiteboardDocument older;
-    final WhiteboardDocument newer;
-    try {
-      older = WhiteboardDocument.parse(oldText);
-      newer = WhiteboardDocument.parse(newText);
-    } on WhiteboardParseException {
-      return null;
-    }
+  /// Compares [older] with [newer], both read already.
+  factory of(WhiteboardDocument older, WhiteboardDocument newer) {
     final oldNodes = {for (final node in older.nodes) node.id: node};
     final newNodes = {for (final node in newer.nodes) node.id: node};
     final cards = <WhiteboardCardChange>[];
@@ -167,7 +158,25 @@ final class WhiteboardComparison {
         ),
       );
     }
-    return WhiteboardComparison(cards: cards, edges: edges);
+    return WhiteboardComparison(
+      cards: cards,
+      edges: edges,
+      names: {...oldNodes, ...newNodes},
+    );
+  }
+
+  /// Compares [oldText] with [newText]; when either does not parse, the
+  /// comparison is not available.
+  static WhiteboardComparison? compare(String oldText, String newText) {
+    final WhiteboardDocument older;
+    final WhiteboardDocument newer;
+    try {
+      older = WhiteboardDocument.parse(oldText);
+      newer = WhiteboardDocument.parse(newText);
+    } on WhiteboardParseException {
+      return null;
+    }
+    return WhiteboardComparison.of(older, newer);
   }
 
   /// The cards that were added, removed or changed.
@@ -175,6 +184,10 @@ final class WhiteboardComparison {
 
   /// The arrows that were added, removed or changed.
   final List<WhiteboardEdgeChange> edges;
+
+  /// Every card of the two versions by its id, the newer one's first: what an
+  /// arrow is told by.
+  final Map<String, WhiteboardNode> names;
 
   /// Whether the two versions are the same cards and arrows.
   bool get identical => cards.isEmpty && edges.isEmpty;

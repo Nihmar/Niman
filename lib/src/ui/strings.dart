@@ -3020,6 +3020,22 @@ final class AppStrings {
   static String get newWhiteboardHere => _s.newWhiteboardHere;
   static String get newWhiteboardTitle => _s.newWhiteboardTitle;
   static String get newWhiteboardDefault => _s.newWhiteboardDefault;
+  static String get whiteboardChangedSize => _s.whiteboardChangedSize;
+  static String get whiteboardChangedText => _s.whiteboardChangedText;
+  static String get whiteboardChangedColor => _s.whiteboardChangedColor;
+  static String get whiteboardChangedName => _s.whiteboardChangedName;
+  static String get whiteboardChangedFile => _s.whiteboardChangedFile;
+  static String get whiteboardChangedPart => _s.whiteboardChangedPart;
+  static String get whiteboardChangedAddress => _s.whiteboardChangedAddress;
+  static String get whiteboardChangedBackground =>
+      _s.whiteboardChangedBackground;
+  static String get whiteboardChangedKind => _s.whiteboardChangedKind;
+  static String get whiteboardChangedOther => _s.whiteboardChangedOther;
+  static String get whiteboardChangedLabel => _s.whiteboardChangedLabel;
+  static String get whiteboardChangedCards => _s.whiteboardChangedCards;
+  static String get whiteboardChangedEnds => _s.whiteboardChangedEnds;
+  static String get whiteboardEmptyCard => _s.whiteboardEmptyCard;
+  static String get whiteboardUnnamedGroup => _s.whiteboardUnnamedGroup;
   static String get whiteboardEmpty => _s.whiteboardEmpty;
   static String get whiteboardUnreadable => _s.whiteboardUnreadable;
   static String get whiteboardAddText => _s.whiteboardAddText;

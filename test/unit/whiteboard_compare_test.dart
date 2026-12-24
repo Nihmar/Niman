@@ -3,6 +3,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/whiteboard/whiteboard_compare.dart';
+import 'package:niman/src/whiteboard/whiteboard_versions.dart';
 
 const _board = '''
 {
@@ -51,5 +52,21 @@ void main() {
   test('a file that is not JSON Canvas cannot be compared by cards', () {
     expect(WhiteboardComparison.compare('{', _board), isNull);
     expect(WhiteboardComparison.compare(_board, '['), isNull);
+  });
+
+  test('two versions are read once, on either side of the size that takes an '
+      'isolate', () async {
+    final long = _board.replaceFirst('Moves', 'Moves ${'x' * (64 * 1024)}');
+    for (final newer in [_board.replaceFirst('Moves', 'Left'), long]) {
+      final read = await WhiteboardVersions.read(_board, newer);
+      expect(read.older!.nodes, hasLength(2));
+      expect(read.newer!.nodes, hasLength(2));
+      expect(read.comparison!.cards.single.fields, ['text']);
+      expect(read.comparison!.names['a']!.text, 'Edges');
+    }
+    final broken = await WhiteboardVersions.read(_board, '{');
+    expect(broken.older, isNotNull);
+    expect(broken.newer, isNull);
+    expect(broken.comparison, isNull);
   });
 }

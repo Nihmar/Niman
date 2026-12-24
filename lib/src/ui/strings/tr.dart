@@ -6235,6 +6235,36 @@ final class TurkishStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'Beyaz tahtam';
   @override
+  String get whiteboardChangedSize => 'Resized';
+  @override
+  String get whiteboardChangedText => 'Text changed';
+  @override
+  String get whiteboardChangedColor => 'Color changed';
+  @override
+  String get whiteboardChangedName => 'Renamed';
+  @override
+  String get whiteboardChangedFile => 'Another file';
+  @override
+  String get whiteboardChangedPart => 'Another part of the file';
+  @override
+  String get whiteboardChangedAddress => 'Another address';
+  @override
+  String get whiteboardChangedBackground => 'Background changed';
+  @override
+  String get whiteboardChangedKind => 'Another kind of card';
+  @override
+  String get whiteboardChangedOther => 'Other details changed';
+  @override
+  String get whiteboardChangedLabel => 'Label changed';
+  @override
+  String get whiteboardChangedCards => 'Between other cards';
+  @override
+  String get whiteboardChangedEnds => 'Sides or ends changed';
+  @override
+  String get whiteboardEmptyCard => 'Empty card';
+  @override
+  String get whiteboardUnnamedGroup => 'Group with no name';
+  @override
   String get whiteboardEmpty => 'Bu beyaz tahta boş.';
   @override
   String get whiteboardUnreadable => 'Bu beyaz tahta okunamadı.';
