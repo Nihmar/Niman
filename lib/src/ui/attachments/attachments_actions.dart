@@ -4,10 +4,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/attachments/attachment.dart';
+import 'package:niman/src/attachments/attachment_filter.dart';
 import 'package:niman/src/ui/attachments/attachment_menu.dart';
 import 'package:niman/src/ui/attachments/attachment_uses.dart';
 import 'package:niman/src/ui/attachments/attachments_host.dart';
 import 'package:niman/src/ui/attachments/attachments_selection.dart';
+import 'package:niman/src/ui/attachments/attachments_unused_removal.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/note_reference_copy.dart';
@@ -38,10 +40,14 @@ final class AttachmentsActions {
   final bool Function() mounted;
 
   final ValueNotifier<bool> _busy = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> _checking = ValueNotifier<bool>(false);
   bool _disposed = false;
 
   /// Whether an action is running: another one waits for it to end.
   ValueListenable<bool> get busy => _busy;
+
+  /// Whether the unused files are being looked at again before they go.
+  ValueListenable<bool> get checking => _checking;
 
   bool get _there => !_disposed && mounted();
 
@@ -107,8 +113,31 @@ final class AttachmentsActions {
       case AttachmentAction.move:
         await _run(() => host.rows.move(context(), file.path));
       case AttachmentAction.delete:
-        await _run(() => host.rows.delete(context(), file.path));
+        await _run(() async {
+          // One of the unused is pressed knowing whether it is to check first.
+          if (_unused case final removal?) {
+            await removal.run(context(), [file.path], checked: {file.path});
+          } else {
+            await host.rows.delete(context(), file.path);
+          }
+        });
     }
+  }
+
+  /// How a file of the *Unused* list goes; null in the others.
+  AttachmentsUnusedRemoval? get _unused {
+    final files = selection.list.unused.files;
+    return files == null || selection.list.filter != AttachmentFilter.unused
+        ? null
+        : AttachmentsUnusedRemoval(
+            library: selection.list.library,
+            files: files,
+            marked: host.marked,
+            refuse: say,
+            onChecking: (on) {
+              if (!_disposed) _checking.value = on;
+            },
+          );
   }
 
   /// Moves or deletes the files selected; the selection ends once they went.
@@ -117,7 +146,14 @@ final class AttachmentsActions {
     if (paths.isEmpty) return;
     final done = switch (action) {
       AttachmentAction.move => await host.marked.move(context(), paths),
-      AttachmentAction.delete => await host.marked.delete(context(), paths),
+      AttachmentAction.delete => switch (_unused) {
+        final removal? => await removal.run(
+          context(),
+          paths,
+          checked: paths.where(selection.wasChecked).toSet(),
+        ),
+        null => await host.marked.delete(context(), paths),
+      },
       _ => false,
     };
     if (done && !_disposed) selection.end();
@@ -156,6 +192,9 @@ final class AttachmentsActions {
     }
   }
 
+  /// Opens the note, or the other text, at [path].
+  void openText(String path) => host.open(path);
+
   /// Says [text] in the manager.
   void say(String text, {SnackBarAction? action}) {
     if (!_there) return;
@@ -173,5 +212,6 @@ final class AttachmentsActions {
   void dispose() {
     _disposed = true;
     _busy.dispose();
+    _checking.dispose();
   }
 }

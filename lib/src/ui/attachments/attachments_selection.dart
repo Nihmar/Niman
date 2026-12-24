@@ -22,6 +22,9 @@ final class AttachmentsSelection {
   final TreeMarks marks = TreeMarks();
 
   final Map<String, int> _sizes = {};
+
+  /// The files to check first that were selected by a press on them.
+  final Set<String> _checked = {};
   String? _anchor;
   int _landings = 0;
   int _asks = 0;
@@ -37,16 +40,26 @@ final class AttachmentsSelection {
   int get bytes =>
       marks.toList().fold(0, (sum, path) => sum + (_sizes[path] ?? 0));
 
+  /// Whether the file at [path], one to check first, was selected knowing
+  /// that: by itself or in a stretch, not with everything (#1581).
+  bool wasChecked(String path) => _checked.contains(path);
+
   void _learn() {
     for (final file in list.files) {
       _sizes[file.path] = file.size;
     }
   }
 
+  void _check(Iterable<String> paths) => _checked.addAll([
+    for (final path in paths)
+      if (list.mentionOf(path) != null) path,
+  ]);
+
   /// Starts with the file at [path], or adds it.
   void start(String path) {
     _anchor = path;
     _learn();
+    _check([path]);
     if (selecting) return marks.mark(path);
     _landings = list.landings;
     marks.start(path);
@@ -57,6 +70,7 @@ final class AttachmentsSelection {
     if (!selecting) return start(path);
     _anchor = path;
     _learn();
+    _check([path]);
     marks.toggle(path);
   }
 
@@ -69,15 +83,18 @@ final class AttachmentsSelection {
     final a = files.indexWhere((file) => file.path == from);
     final b = files.indexWhere((file) => file.path == path);
     if (a < 0 || b < 0) return;
-    marks.addAll([
+    final stretch = [
       for (final file in files.sublist(a < b ? a : b, (a < b ? b : a) + 1))
         file.path,
-    ]);
+    ];
+    _check(stretch);
+    marks.addAll(stretch);
     // The other end stays: another range is from the same file.
     _anchor = from;
   }
 
-  /// Takes every file listed, those not read yet too.
+  /// Takes every file listed, those not read yet too, but the ones to check
+  /// first: each of these is chosen by itself.
   Future<void> selectAll() async {
     final (filter, text) = (list.filter, list.text);
     final all = await list.everyOne();
@@ -87,14 +104,20 @@ final class AttachmentsSelection {
     for (final (:path, :size) in all) {
       _sizes[path] = size;
     }
-    if (!selecting) start(all.first.path);
-    marks.addAll([for (final file in all) file.path]);
+    final free = [
+      for (final file in all)
+        if (list.mentionOf(file.path) == null) file.path,
+    ];
+    if (free.isEmpty) return;
+    if (!selecting) start(free.first);
+    marks.addAll(free);
   }
 
   /// Ends the selection.
   void end() {
     _anchor = null;
     _sizes.clear();
+    _checked.clear();
     marks.clear();
   }
 

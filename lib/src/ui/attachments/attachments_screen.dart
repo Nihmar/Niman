@@ -1,18 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/attachments/attachment_filter.dart';
 import 'package:niman/src/attachments/library_attachments.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/ui/attachments/attachment_words.dart';
 import 'package:niman/src/ui/attachments/attachments_actions.dart';
 import 'package:niman/src/ui/attachments/attachments_bar.dart';
+import 'package:niman/src/ui/attachments/attachments_body.dart';
 import 'package:niman/src/ui/attachments/attachments_chips.dart';
 import 'package:niman/src/ui/attachments/attachments_controller.dart';
 import 'package:niman/src/ui/attachments/attachments_host.dart';
 import 'package:niman/src/ui/attachments/attachments_selection.dart';
-import 'package:niman/src/ui/attachments/attachments_selection_area.dart';
-import 'package:niman/src/ui/attachments/attachments_selection_bar.dart';
-import 'package:niman/src/ui/attachments/attachments_sliver.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The attachment manager (#1580): every file of the library that is not a
@@ -56,7 +55,7 @@ final class _AttachmentsScreenState extends State<AttachmentsScreen> {
   }
 
   void _open(LibraryAttachments library) {
-    final files = _files = AttachmentsController(library)
+    final files = _files = AttachmentsController(library, widget.host.session)
       ..addListener(_changed);
     _selection = AttachmentsSelection(files);
     _actions = AttachmentsActions(
@@ -185,6 +184,8 @@ final class _AttachmentsScreenState extends State<AttachmentsScreen> {
   Widget _chips(AttachmentsController files) => AttachmentsChips(
     filter: files.filter,
     onFilter: (filter) => files.filter = filter,
+    unused: files.unused,
+    inWindow: widget.embedded,
   );
 
   /// How many files are listed and what they take; its line is there before
@@ -193,12 +194,17 @@ final class _AttachmentsScreenState extends State<AttachmentsScreen> {
     final theme = Theme.of(context);
     final total = files.total;
     return Text(
-      total == null
-          ? ''
-          : AppStrings.attachmentsSummary(
-              total.files,
-              attachmentSize(total.bytes),
-            ),
+      switch (files.filter) {
+        _ when total == null => '',
+        AttachmentFilter.unused => AppStrings.attachmentsUnusedSummary(
+          total.files,
+          attachmentSize(total.bytes),
+        ),
+        _ => AppStrings.attachmentsSummary(
+          total.files,
+          attachmentSize(total.bytes),
+        ),
+      },
       key: const Key('attachments-summary'),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -208,66 +214,10 @@ final class _AttachmentsScreenState extends State<AttachmentsScreen> {
     );
   }
 
-  Widget _body(AttachmentsController files) => AttachmentsSelectionArea(
+  Widget _body(AttachmentsController files) => AttachmentsBody(
+    list: files,
+    view: _view,
     actions: _actions,
-    child: files.files.isEmpty
-        ? _nothing(files)
-        : Scrollbar(
-            controller: _scroll,
-            child: CustomScrollView(
-              key: const Key('attachments-list'),
-              controller: _scroll,
-              slivers: [
-                AttachmentsSliver(
-                  files: files.files,
-                  view: _view,
-                  actions: _actions,
-                  onNearEnd: files.hasMore ? files.loadMore : null,
-                ),
-                if (files.hasFailed) SliverToBoxAdapter(child: _failure(files)),
-                // The last file is not under the selection's bar.
-                SliverToBoxAdapter(
-                  child: SizedBox(
-                    height: AttachmentsSelectionBar.heightFor(context) + 8,
-                  ),
-                ),
-              ],
-            ),
-          ),
-  );
-
-  Widget _nothing(AttachmentsController files) {
-    if (files.hasFailed) return Center(child: _failure(files));
-    if (files.isLoading) {
-      return const Center(child: CircularProgressIndicator());
-    }
-    final theme = Theme.of(context);
-    return Center(
-      child: Text(
-        files.text.trim().isEmpty
-            ? AppStrings.attachmentsNone
-            : AppStrings.trashNoMatches,
-        key: const Key('attachments-empty'),
-        style: theme.textTheme.bodyMedium?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
-    );
-  }
-
-  Widget _failure(AttachmentsController files) => Padding(
-    padding: const EdgeInsets.all(24),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(AppStrings.shellActionFailed, textAlign: TextAlign.center),
-        const SizedBox(height: 12),
-        OutlinedButton(
-          key: const Key('attachments-retry'),
-          onPressed: files.retry,
-          child: Text(AppStrings.actionRetry),
-        ),
-      ],
-    ),
+    scroll: _scroll,
   );
 }

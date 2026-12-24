@@ -89,6 +89,20 @@ final class _AttachmentsSelectionAreaState
           child: Stack(
             children: [
               Positioned.fill(child: files!),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                child: ValueListenableBuilder(
+                  valueListenable: widget.actions.checking,
+                  builder: (context, checking, _) => checking
+                      ? const LinearProgressIndicator(
+                          key: Key('attachments-checking'),
+                          minHeight: 3,
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ),
               if (selecting)
                 Positioned(
                   left: 0,

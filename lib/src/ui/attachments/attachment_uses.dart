@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/attachments/attachment.dart';
 import 'package:niman/src/attachments/library_attachments.dart';
 import 'package:niman/src/ui/action_sheet.dart';
+import 'package:niman/src/ui/attachments/attachment_words.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Lists the notes that use [file], at [anchor], and answers the path of the
@@ -39,10 +40,3 @@ Future<String?> showAttachmentUses(
     ],
   );
 }
-
-/// The note at [path] as the manager names it: its folder too, and no
-/// extension.
-String attachmentNoteName(String path) =>
-    path.toLowerCase().endsWith('.md') && !path.toLowerCase().endsWith('/.md')
-    ? path.substring(0, path.length - 3)
-    : path;

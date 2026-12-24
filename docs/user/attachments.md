@@ -47,6 +47,35 @@ phone, **Used in** in the file's menu) for the notes, and one of them to open
 it. *Not used* means that no note does. A book, a PDF or a comic never says so,
 since being read is its use.
 
+## Unused files
+
+The **Unused** filter lists the files nothing uses, with how many there are and
+what they take. A file is used by:
+
+- any note, by any of the links above;
+- `todo.txt`, `done.txt` and `calendar.txt`;
+- a tile of the Home, the library's or this device's;
+- a note in the trash, since you may restore it.
+
+In the other lists such a file, used by something that is no note, says *Used
+outside the notes*. Books, PDFs and comics are never here.
+
+Nothing is listed until Niman has read every note, nor when a file it has to
+look in cannot be read: the list then says so.
+
+**Check first** has the files that no link names, but whose name is written
+somewhere: in a sentence, a `<video>`, a canvas, a note in the trash. The row
+says in which note, and a click opens it. They may be used after all, so
+**Select all** leaves them out; select one yourself and it goes with the others.
+
+When you delete, the open notes are saved, the library is read again and every
+file is checked once more. One that turns out to be used, or named, stays, and
+you are told how many did. The rest goes to the trash, with one **Undo**. With
+the trash off, one question says how many files are lost for good.
+
+Nothing is ever removed by itself. What another program uses, or what a note
+used to say in its history, Niman cannot tell: look before you delete.
+
 ## Acting on files
 
 A click or a tap opens the file, as from the tree. The rest is in its menu —

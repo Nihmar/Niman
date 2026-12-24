@@ -197,6 +197,33 @@ used only by another program looks unused from here.
 
 Books, PDFs and comics are never in the list: being read is their use.
 
+### As built (2026-12-24)
+
+- **What is outside the notes** is read off the disk when the list is asked for,
+  and kept until it changes: `todo.txt`, `done.txt`, `calendar.txt`, the Home of
+  the library and the device's, every path of the settings, and the notes in the
+  trash. They are matched by name alone, so two files of one name are both kept.
+  `attachments/unused/outside_uses.dart`.
+- **The name is looked for before the list is shown, too**, not only before the
+  trash: a file under *Check first* is there from the start. The words come from
+  the full-text index, in every way the name can be written (percent and HTML
+  escapes, JSON, accents composed or not, ideograms), and a link or a property
+  that has the name without its extension counts. The library's other text files,
+  canvases included, are read once and again when they change.
+- **What cannot be told is not offered.** An index that is behind, or a text
+  that cannot be read, empties the list and says so. A name with no word the
+  index could hold goes to *Check first*, *Its name could not be looked for*.
+- **Before a removal the library is walked**, since a note another program wrote
+  may not have been told of by the watch. Then the files are checked twice, at
+  the beginning and at the end of the reading.
+- *Select all* leaves out the files to check first. One chosen by itself goes.
+- **Not seen:** a name inside an office file, an archive or a book, and what is
+  in hidden folders other than the trash.
+- Measured on 100 000 notes and 100 000 attachments, half of them with names
+  that are hard to look for, a debug build: 40 ms for what is outside the notes,
+  1 s for a page of sixty names, 8 s for the check of 500 files, under a progress
+  bar.
+
 ## Phase 4: duplicates (#1582)
 
 Pictures pasted into Niman are named by their content, so they do not repeat.

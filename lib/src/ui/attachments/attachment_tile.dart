@@ -47,7 +47,7 @@ final class AttachmentTile extends StatelessWidget {
     );
     return AttachmentInk(
       file: file,
-      label: attachmentLabel(file),
+      label: attachmentLabel(actions.selection.list, file),
       actions: actions,
       borderRadius: corners,
       builder: (context, {required selected}) => ExcludeSemantics(
@@ -112,7 +112,7 @@ final class AttachmentTile extends StatelessWidget {
                   const SizedBox(width: _gap),
                   Expanded(
                     child: Text(
-                      attachmentUse(file, short: true),
+                      attachmentUse(actions.selection.list, file, short: true),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.end,

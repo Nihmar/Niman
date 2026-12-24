@@ -46,11 +46,11 @@ final class AttachmentRow extends StatelessWidget {
     final quiet = theme.textTheme.bodySmall?.copyWith(
       color: scheme.onSurfaceVariant,
     );
-    final use = attachmentUse(file);
+    final use = attachmentUse(actions.selection.list, file);
     final under = wide ? file.folder : use;
     return AttachmentInk(
       file: file,
-      label: attachmentLabel(file),
+      label: attachmentLabel(actions.selection.list, file),
       actions: actions,
       builder: (context, {required selected}) => ColoredBox(
         color: selected ?? false
@@ -145,29 +145,47 @@ final class AttachmentRow extends StatelessWidget {
 
   Widget _uses(String use, TextStyle? quiet) => Align(
     alignment: AlignmentDirectional.centerStart,
-    child: file.uses == 0
-        ? ExcludeSemantics(
-            child: Text(
-              use,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: quiet,
-            ),
-          )
-        : Builder(
-            builder: (context) => TextButton(
-              key: Key('attachment-uses-${file.path}'),
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
-                minimumSize: const Size(0, 28),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                textStyle: quiet,
-              ),
-              onPressed: () =>
-                  actions.showUses(file, anchor: menuAnchorOf(context)),
-              child: Text(use, maxLines: 1, overflow: TextOverflow.ellipsis),
-            ),
-          ),
+    child: switch (actions.selection.list.mentionOf(file.path)?.path) {
+      _ when file.uses > 0 => Builder(
+        builder: (context) => _link(
+          Key('attachment-uses-${file.path}'),
+          use,
+          quiet,
+          () => actions.showUses(file, anchor: menuAnchorOf(context)),
+        ),
+      ),
+      final text? => _link(
+        Key('attachment-named-${file.path}'),
+        use,
+        quiet,
+        () => actions.openText(text),
+      ),
+      null => ExcludeSemantics(
+        child: Text(
+          use,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: quiet,
+        ),
+      ),
+    },
+  );
+
+  static Widget _link(
+    Key key,
+    String text,
+    TextStyle? style,
+    VoidCallback onPressed,
+  ) => TextButton(
+    key: key,
+    style: TextButton.styleFrom(
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      minimumSize: const Size(0, 28),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      textStyle: style,
+    ),
+    onPressed: onPressed,
+    child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis),
   );
 }
 

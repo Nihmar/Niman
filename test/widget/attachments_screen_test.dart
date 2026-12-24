@@ -12,21 +12,91 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/attachments/attachment.dart';
+import 'package:niman/src/attachments/attachment_queries.dart';
 import 'package:niman/src/attachments/library_attachments.dart';
 import 'package:niman/src/attachments/thumbnails/attachment_thumbnails.dart';
+import 'package:niman/src/attachments/unused/attachment_mention.dart';
+import 'package:niman/src/attachments/unused/attachment_mentions.dart';
+import 'package:niman/src/attachments/unused/outside_uses.dart';
+import 'package:niman/src/attachments/unused/unused_files.dart';
+import 'package:niman/src/attachments/unused/unused_verdict.dart';
 import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/library/indexing_status.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/attachments/attachment_row.dart';
 import 'package:niman/src/ui/attachments/attachment_tile.dart';
 import 'package:niman/src/ui/attachments/attachments_screen.dart';
 import 'package:niman/src/ui/settings_keys.dart';
+import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
 import '../fakes/shell_harness.dart';
+
+/// What tells the unused files, as a test has it.
+final class _Unused implements UnusedFiles {
+  new(this._db);
+
+  final IndexDatabase Function() _db;
+
+  /// The files used by something that is no note.
+  Set<String> elsewhere = {};
+
+  /// The files a text names, and those a check finds used.
+  Map<String, AttachmentMention> named = {};
+  Set<String> usedNow = {};
+  bool complete = true;
+
+  /// How often it was asked, and the paths of each check.
+  int asked = 0;
+  final List<List<String>> checks = [];
+
+  @override
+  Future<OutsideFiles> outside() async {
+    asked++;
+    final files = await AttachmentQueries(_db()).byPaths(elsewhere);
+    return (
+      ids: {for (final file in files.values) file.id},
+      complete: complete,
+    );
+  }
+
+  @override
+  Future<MentionsFound> mentions(List<Attachment> files) async => (
+    byPath: {for (final file in files) file.path: ?named[file.path]},
+    complete: complete,
+  );
+
+  @override
+  Future<UnusedVerdict> check(List<String> paths) async {
+    checks.add(paths);
+    final files = await AttachmentQueries(_db()).byPaths(paths);
+    final free = [
+      for (final file in files.values)
+        if (!usedNow.contains(file.path)) file,
+    ];
+    return UnusedVerdict(
+      unused: [
+        for (final file in free)
+          if (!named.containsKey(file.path)) file,
+      ],
+      used: usedNow.toList(),
+      mentioned: {for (final file in free) file.path: ?named[file.path]},
+      complete: complete,
+    );
+  }
+
+  @override
+  Future<bool> stillNamed(String path, {required String instead}) async =>
+      false;
+
+  @override
+  void dispose() {}
+}
 
 const _desktop = Size(1400, 900);
 const _phone = Size(390, 844);
@@ -39,6 +109,7 @@ void main() {
   late FakeFilePicker filePicker;
   late IndexDatabase db;
   late StreamController<void> changes;
+  late _Unused unused;
 
   Finder key(String name) => find.byKey(Key(name));
   Finder row(String path) => key('attachment-$path');
@@ -48,6 +119,7 @@ void main() {
     filePicker = useFakeFilePicker();
     db = IndexDatabase(NativeDatabase.memory());
     changes = StreamController<void>.broadcast();
+    unused = _Unused(() => db);
   });
   tearDown(() async {
     session.attachments?.dispose();
@@ -95,6 +167,7 @@ void main() {
     session.attachments = LibraryAttachments(
       root: session.root!,
       index: (index: db, beside: (write) => write(), changes: changes.stream),
+      unused: unused,
       thumbnails: AttachmentThumbnails(
         root: session.root!,
         cacheDirectory: () async => throw const FileSystemException('none'),
@@ -417,6 +490,211 @@ void main() {
     await settle(tester);
     expect(rows(tester).first, 'assets/old.png');
   }, variant: _linux);
+
+  group('the unused files', () {
+    Future<void> openUnused(WidgetTester tester) async {
+      await openOnDesktop(tester);
+      await tap(tester, key('attachments-filter-unused'));
+    }
+
+    testWidgets(
+      'are those nothing uses, counted on their chip; a book never '
+      'is, and one the tasks use says so',
+      variant: _linux,
+      (tester) async {
+        unused.elsewhere = {'assets/fonts.zip'};
+        await openOnDesktop(tester);
+        expect(find.text('Unused 1'), findsOne);
+        expect(find.text('Used outside the notes'), findsOne);
+        expect(find.text('Not used'), findsOne);
+
+        await tap(tester, key('attachments-filter-unused'));
+        expect(rows(tester), ['assets/old.png']);
+        expect(find.text('No use found'), findsOne);
+        expect(find.text('1 unused file, 640 KB'), findsOne);
+        expect(key('attachments-unused-foot'), findsOne);
+        expect(key('attachments-check-first'), findsNothing);
+      },
+    );
+
+    testWidgets('that a text names are apart, with the note, which opens', (
+      tester,
+    ) async {
+      unused.named = {
+        'assets/fonts.zip': const AttachmentMention.inText('Travel/Islands.md'),
+      };
+      await openUnused(tester);
+      expect(rows(tester), ['assets/old.png', 'assets/fonts.zip']);
+      expect(
+        tester.getTopLeft(key('attachments-check-first')).dy,
+        greaterThan(tester.getTopLeft(row('assets/old.png')).dy),
+      );
+      expect(find.text('Named in Travel/Islands'), findsOne);
+      await tap(tester, key('attachment-named-assets/fonts.zip'));
+      expect(find.byType(AttachmentsScreen), findsNothing);
+      expect(find.text('Islands'), findsWidgets);
+    }, variant: _linux);
+
+    testWidgets(
+      'are not told while the library is being read, and are as '
+      'soon as it was',
+      variant: _linux,
+      (tester) async {
+        IndexingStatus.contentOwed.value = true;
+        addTearDown(() => IndexingStatus.contentOwed.value = false);
+        await openUnused(tester);
+        expect(find.text('Unused'), findsOne);
+        expect(rows(tester), isEmpty);
+        expect(find.text(AppStrings.attachmentsUnusedWait), findsOne);
+        expect(unused.asked, 0);
+
+        IndexingStatus.contentOwed.value = false;
+        await settle(tester);
+        expect(rows(tester), hasLength(2));
+        expect(find.text('Unused 2'), findsOne);
+      },
+    );
+
+    testWidgets('are not told when something could not be read', (
+      tester,
+    ) async {
+      unused.complete = false;
+      await openUnused(tester);
+      expect(rows(tester), isEmpty);
+      expect(find.text(AppStrings.attachmentsUnusedUnread), findsOne);
+    }, variant: _linux);
+
+    testWidgets(
+      'go to the trash together with one Undo, once looked at '
+      'again',
+      variant: _linux,
+      (tester) async {
+        await openUnused(tester);
+        await tapWith(
+          tester,
+          LogicalKeyboardKey.controlLeft,
+          row('assets/fonts.zip'),
+        );
+        await tap(tester, key('attachments-select-all'));
+        expect(find.text('Selected: 2 · 1.4 MB'), findsOne);
+        final walked = session.rescanGate = Completer<void>();
+        await tester.tap(key('attachments-selected-delete'));
+        await notice(tester);
+        // The library is walked first: a note may have changed unseen.
+        expect(key('attachments-checking'), findsOne);
+        expect(unused.checks, isEmpty);
+        walked.complete();
+        await notice(tester);
+        expect(key('attachments-checking'), findsNothing);
+        expect(unused.checks, [
+          unorderedEquals(['assets/fonts.zip', 'assets/old.png']),
+        ]);
+        expect(await session.find('assets/fonts.zip'), isNull);
+        expect(await session.find('assets/old.png'), isNull);
+        final undo = tester
+            .widget<SnackBarAction>(find.byType(SnackBarAction))
+            .onPressed;
+        await follow(tester);
+        expect(find.text(AppStrings.attachmentsUnusedNone), findsOne);
+        undo();
+        await settle(tester);
+        expect(await session.find('assets/fonts.zip'), isNotNull);
+        expect(await session.find('assets/old.png'), isNotNull);
+      },
+    );
+
+    testWidgets(
+      'that got a use since, or that a text turns out to name, are '
+      'kept and counted',
+      variant: _linux,
+      (tester) async {
+        await index('assets/third.bin', size: 10);
+        await openUnused(tester);
+        await tapWith(
+          tester,
+          LogicalKeyboardKey.controlLeft,
+          row('assets/fonts.zip'),
+        );
+        await tap(tester, key('attachments-select-all'));
+        unused
+          ..usedNow = {'assets/fonts.zip'}
+          ..named = {'assets/third.bin': const AttachmentMention.inTrash()};
+        await tester.tap(key('attachments-selected-delete'));
+        await notice(tester);
+        expect(await session.find('assets/old.png'), isNull);
+        expect(await session.find('assets/fonts.zip'), isNotNull);
+        expect(find.textContaining(AppStrings.attachmentsKept(2)), findsOne);
+      },
+    );
+
+    testWidgets(
+      'to check first are left out of Select all, and go when '
+      'chosen themselves',
+      variant: _linux,
+      (tester) async {
+        unused.named = {'assets/fonts.zip': const AttachmentMention.inTrash()};
+        await openUnused(tester);
+        expect(find.text('Named in a note in the trash'), findsOne);
+        await tapWith(
+          tester,
+          LogicalKeyboardKey.controlLeft,
+          row('assets/old.png'),
+        );
+        await tap(tester, key('attachments-select-all'));
+        expect(find.text('Selected: 1 · 640 KB'), findsOne);
+        await tap(tester, row('assets/fonts.zip'));
+        await tester.tap(key('attachments-selected-delete'));
+        await notice(tester);
+        expect(await session.find('assets/fonts.zip'), isNull);
+        expect(await session.find('assets/old.png'), isNull);
+      },
+    );
+
+    testWidgets('stay when the check could not be made whole', (tester) async {
+      await openUnused(tester);
+      unused.complete = false;
+      await tap(tester, key('attachment-more-assets/old.png'));
+      await tester.tap(key('attachment-menu-delete'));
+      await notice(tester);
+      expect(
+        find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.text(AppStrings.attachmentsUnusedUnread),
+        ),
+        findsOne,
+      );
+      expect(await session.find('assets/old.png'), isNotNull);
+    }, variant: _linux);
+
+    testWidgets(
+      'are lost with the trash off, once one question said how '
+      'many',
+      variant: _linux,
+      (tester) async {
+        await openUnused(tester);
+        await session.setTrashEnabled(enabled: false);
+        await tapWith(
+          tester,
+          LogicalKeyboardKey.controlLeft,
+          row('assets/old.png'),
+        );
+        await tap(tester, key('attachments-select-all'));
+        await tap(tester, key('attachments-selected-delete'));
+        expect(find.text('Delete 2 files for good (1.4 MB)?'), findsOne);
+        await tap(tester, find.text(AppStrings.actionCancel));
+        expect(await session.find('assets/old.png'), isNotNull);
+
+        await tap(tester, key('attachments-selected-delete'));
+        unused.usedNow = {'assets/fonts.zip'};
+        await tester.tap(key('attachments-delete-confirm'));
+        await notice(tester);
+        expect(await session.find('assets/old.png'), isNull);
+        // Used by the time the question was answered.
+        expect(await session.find('assets/fonts.zip'), isNotNull);
+        expect(find.byType(SnackBarAction), findsNothing);
+      },
+    );
+  });
 
   group('on a phone', () {
     testWidgets('is a page, opened from More', (tester) async {
