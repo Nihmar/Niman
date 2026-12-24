@@ -3,12 +3,12 @@
 /// the link.
 library;
 
-import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/mentions.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 import 'package:path/path.dart' as p;
 
 /// The first mention of the note at [targetPath] in the whiteboard [text] at
@@ -29,7 +29,7 @@ Future<Mention?> whiteboardMentionOf({
   final records = <_Occurrence>[];
   for (final node in doc.nodes) {
     if (node.isFile && node.file != null) {
-      final query = _pathQuery(node.file!);
+      final query = canvasFileQuery(node.file);
       if (query != null) {
         asked.add(query);
         records.add(_Occurrence.file(node, query, _groupLabelOf(doc, node)));
@@ -144,12 +144,4 @@ String? _groupLabelOf(WhiteboardDocument doc, WhiteboardNode node) {
 String _fileLabel(WhiteboardNode node) {
   final file = node.file ?? '';
   return p.posix.basenameWithoutExtension(file);
-}
-
-LinkQuery? _pathQuery(String target) {
-  final written = target.trim();
-  if (written.isEmpty || written.startsWith('#')) return null;
-  if (LinkPaths.hasScheme(written)) return null;
-  if (LinkPaths.markdownTarget(written) == null) return null;
-  return (target: written, from: null, markdown: true);
 }

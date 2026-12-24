@@ -7,7 +7,6 @@ import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/links/heading_rename.dart';
 import 'package:niman/src/links/link_definitions.dart';
 import 'package:niman/src/links/link_moves.dart';
-import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/moved_links.dart';
 import 'package:niman/src/links/parser.dart';
@@ -16,6 +15,7 @@ import 'package:niman/src/links/rewrite.dart';
 import 'package:niman/src/links/slug.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
+import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 
 /// The links of a whiteboard that resolved to moved files before a move:
 /// each card by its id, and the text links by target and form.
@@ -44,11 +44,11 @@ final class WhiteboardMoved {
     final textQueries = <(String, bool), LinkQuery>{};
     for (final node in doc.nodes) {
       if (node.isFile && node.file != null) {
-        final query = _pathQuery(node.file!);
+        final query = canvasFileQuery(node.file);
         if (query != null) textQueries[('file:${node.id}', false)] = query;
       }
       if (node.isGroup && node.background != null) {
-        final query = _pathQuery(node.background!);
+        final query = canvasFileQuery(node.background);
         if (query != null) {
           textQueries[('bg:${node.id}', false)] = query;
         }
@@ -182,7 +182,7 @@ Future<String?> rewriteWhiteboardHeadingLinksAsync(
   final queries = <LinkQuery>[];
   for (final node in doc.nodes) {
     if (node.isFile && node.file != null) {
-      final q = _pathQuery(node.file!);
+      final q = canvasFileQuery(node.file);
       if (q != null) queries.add(q);
     }
   }
@@ -191,7 +191,7 @@ Future<String?> rewriteWhiteboardHeadingLinksAsync(
       : await resolver.resolveQueries(queries.toSet());
   for (final node in doc.nodes) {
     if (node.isFile && node.file != null) {
-      final query = _pathQuery(node.file!);
+      final query = canvasFileQuery(node.file);
       if (query == null) continue;
       final outcome = resolved[query];
       if (outcome is! ResolvedNote || outcome.note.path != targetPath) {
@@ -278,12 +278,4 @@ Future<Set<(String, bool)>> _namingLinks(
           when note.path == targetPath)
         (entry.key.target, entry.key.markdown),
   };
-}
-
-LinkQuery? _pathQuery(String target) {
-  final written = target.trim();
-  if (written.isEmpty || written.startsWith('#')) return null;
-  if (LinkPaths.hasScheme(written)) return null;
-  if (LinkPaths.markdownTarget(written) == null) return null;
-  return (target: written, from: null, markdown: true);
 }

@@ -7,11 +7,11 @@ import 'dart:io';
 import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/links/link_definitions.dart' show linkDefinitionsOf;
 import 'package:niman/src/links/link_kind.dart';
-import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/resolver.dart' show LinkQuery;
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 
 /// One edge a whiteboard makes: the query it asks the resolver and the kind
 /// its `note_links` row is kept under.
@@ -25,13 +25,13 @@ List<WhiteboardLink> whiteboardLinksOf(
   final links = <WhiteboardLink>[];
   for (final node in doc.nodes) {
     if (node.isFile) {
-      final query = _canvasPathQuery(node.file);
+      final query = canvasFileQuery(node.file);
       if (query != null) {
         links.add((query: query, kind: LinkKind.canvasFile));
       }
     }
     if (node.isGroup) {
-      final query = _canvasPathQuery(node.background);
+      final query = canvasFileQuery(node.background);
       if (query != null) {
         links.add((query: query, kind: LinkKind.canvasBackground));
       }
@@ -63,16 +63,6 @@ List<WhiteboardLink> whiteboardLinksOf(
     }
   }
   return links;
-}
-
-/// The query a file card's `file` or a group's `background` names, from the
-/// library root; null when it names no file of the library.
-LinkQuery? _canvasPathQuery(String? target) {
-  final written = target?.trim() ?? '';
-  if (written.isEmpty || written.startsWith('#')) return null;
-  if (LinkPaths.hasScheme(written)) return null;
-  if (LinkPaths.markdownTarget(written) == null) return null;
-  return (target: written, from: null, markdown: true);
 }
 
 /// What reading one whiteboard for its links answered: whether it parsed and

@@ -15,6 +15,7 @@ import 'package:niman/src/links/mention_reader.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
+import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 import 'package:path/path.dart' as p;
 
 const _board = '''
@@ -211,5 +212,29 @@ void main() {
       'Board.canvas canvasFile',
       'Notes/Other.canvas canvasFile',
     ]);
+  });
+
+  test('a card finds a file with a # or a % in its name', () async {
+    write('Notes/C# tips 100%.md', '# Tips\n');
+    write('Sharp.canvas', '''
+{"nodes":[
+ {"id":"f","type":"file","file":"Notes/C# tips 100%.md","x":0,"y":0,"width":10,"height":10}
+],"edges":[]}
+''');
+    await indexer.fullScan(root.path);
+    expect(await linksTo('Notes/C# tips 100%.md'), ['Sharp.canvas canvasFile']);
+    expect(
+      await resolveCanvasFiles([
+        'Notes/C# tips 100%.md',
+        'Notes/Gone.md',
+        '',
+      ], LinkResolver(db)),
+      {'Notes/C# tips 100%.md': 'Notes/C# tips 100%.md'},
+    );
+    await ops.rename('Notes/C# tips 100%.md', 'C# tricks');
+    await ops.linkQuestion;
+    await ops.writer.indexed;
+    final doc = WhiteboardDocument.parse(read('Sharp.canvas'));
+    expect(doc.node('f')!.file, 'Notes/C# tricks.md');
   });
 }
