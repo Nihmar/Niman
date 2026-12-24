@@ -12,6 +12,7 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/spinning_sync_icon.dart';
 import 'package:niman/src/ui/sync/sync_labels.dart';
+import 'package:path/path.dart' as p;
 
 /// The progress strip under the tree while a sync runs (mockup S6).
 final class SyncProgressStrip extends StatelessWidget {
@@ -290,6 +291,21 @@ final class _SyncPanelState extends State<_SyncPanel> {
                     ),
                   ),
               ],
+              for (final path in status.keptTwice)
+                ListTile(
+                  key: Key('sync-kept-twice-$path'),
+                  dense: true,
+                  leading: Icon(
+                    Icons.content_copy_outlined,
+                    color: scheme.tertiary,
+                  ),
+                  title: Text(path),
+                  subtitle: Text(
+                    AppStrings.whiteboardKeptTwice(
+                      p.basenameWithoutExtension(path),
+                    ),
+                  ),
+                ),
               if (status.failures.isNotEmpty) ...[
                 header(AppStrings.syncFailuresHeader(status.failures.length)),
                 for (final failure in status.failures)

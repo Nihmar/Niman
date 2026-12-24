@@ -142,6 +142,7 @@ final class SyncConflictMerger {
       if (merge != null) {
         c.report
           ..merged.add(d.path)
+          ..keptTwice.addAll(merge.keptTwice ? [d.path] : const [])
           ..changedLocally.addAll(merge.changedLocally ? [d.path] : const []);
         return SyncStepOutcome.done;
       }
@@ -291,7 +292,7 @@ final class SyncConflictMerger {
   ///
   /// The task files always merge: their lines are records, merged one by
   /// one ([mergeRecords]), and without a base they are the union of both.
-  Future<({bool changedLocally})?> _tryMerge(
+  Future<({bool changedLocally, bool keptTwice})?> _tryMerge(
     SyncRunContext c,
     SyncDecision d,
     File remoteCopy,
@@ -321,6 +322,7 @@ final class SyncConflictMerger {
     }
     final String text;
     final String how;
+    var keptTwice = false;
     if (_isCalendarFile(d.path)) {
       // The calendar's own merge (#730): day lines paired by their date,
       // their events merged as a set, so two devices that each add an
@@ -349,6 +351,7 @@ final class SyncConflictMerger {
       }
       text = merge.text!;
       final conflicts = merge.duplicated.length;
+      keptTwice = conflicts > 0;
       how =
           'whiteboard cards, '
           '${conflicts == 0 ? 'clean' : '$conflicts text conflict(s)'}';
@@ -385,7 +388,7 @@ final class SyncConflictMerger {
       modified: DateTime.fromMillisecondsSinceEpoch(local.mtimeMs),
     );
     _log.info('merge ${d.path}: $how, both sides now agree');
-    return (changedLocally: changedLocally);
+    return (changedLocally: changedLocally, keptTwice: keptTwice);
   }
 
   /// [bytes] as UTF-8, or null when they are not valid UTF-8: merging a

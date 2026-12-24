@@ -88,6 +88,10 @@ final class SyncStatus {
   List<({String path, String error})> get failures =>
       lastReport?.failures ?? const [];
 
+  /// Whiteboards where a sync kept a text twice, since the last sync the user
+  /// asked for.
+  List<String> get keptTwice => lastReport?.keptTwice ?? const [];
+
   /// Whether the status has something the user should look at.
   bool get needsAttention =>
       conflicts.isNotEmpty ||
