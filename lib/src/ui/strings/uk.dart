@@ -7863,9 +7863,25 @@ final class UkrainianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Деякі копії залишаються';
   @override
-  String get attachmentsStayBody =>
-      'Посилання на ці файли не вдалося змінити, тому їх не переміщено в '
-      'кошик:';
+  String get attachmentUsedElsewhere => 'Використовується поза нотатками';
+  @override
+  String get attachmentNameUnsure => 'Цю назву неможливо шукати';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Не всі файли вдалося прочитати, тому не можна визначити, які з них не '
+      'використовуються. Нічого не переміщено.';
+  @override
+  String attachmentFrees(String size) => 'Звільнить $size';
+  @override
+  String get attachmentStayLink => 'Не вдалося змінити посилання на файл';
+  @override
+  String get attachmentStayNamed => 'Назва ще є в тексті';
+  @override
+  String get attachmentStayChanged => 'Це вже інший файл';
+  @override
+  String get attachmentStayFile => 'Не вдалося перемістити файл';
+  @override
+  String attachmentsUndoLeft(int count) => 'Не вдалося повернути: $count';
   @override
   String attachmentsUnread(int count) => 'Не вдалося прочитати: $count';
 }

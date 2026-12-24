@@ -7767,9 +7767,27 @@ final class HungarianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Néhány példány marad';
   @override
-  String get attachmentsStayBody =>
-      'Egy ezekre mutató hivatkozást nem sikerült módosítani, ezért nem '
-      'kerültek a kukába:';
+  String get attachmentUsedElsewhere => 'A jegyzeteken kívül használva';
+  @override
+  String get attachmentNameUnsure => 'A nevére nem lehet keresni';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Nem sikerült minden fájlt beolvasni, ezért nem tudni, melyek '
+      'nincsenek használatban. Semmi sem lett áthelyezve.';
+  @override
+  String attachmentFrees(String size) => '$size szabadul fel';
+  @override
+  String get attachmentStayLink =>
+      'Egy rá mutató hivatkozást nem sikerült módosítani';
+  @override
+  String get attachmentStayNamed => 'Egy szövegben még szerepel a neve';
+  @override
+  String get attachmentStayChanged => 'Ez már nem ugyanaz a fájl';
+  @override
+  String get attachmentStayFile => 'A fájlt nem sikerült áthelyezni';
+  @override
+  String attachmentsUndoLeft(int count) =>
+      'Nem sikerült visszaállítani: $count';
   @override
   String attachmentsUnread(int count) => 'Nem olvasható: $count';
 }

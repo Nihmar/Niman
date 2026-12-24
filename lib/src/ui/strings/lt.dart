@@ -7865,9 +7865,25 @@ final class LithuanianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Kai kurios kopijos lieka';
   @override
-  String get attachmentsStayBody =>
-      'Nuorodos į šiuos failus pakeisti nepavyko, todėl jie neperkelti į '
-      'šiukšlinę:';
+  String get attachmentUsedElsewhere => 'Naudojama ne užrašuose';
+  @override
+  String get attachmentNameUnsure => 'Šio pavadinimo ieškoti negalima';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ne visus failus pavyko perskaityti, todėl negalima nustatyti, kurie '
+      'nenaudojami. Niekas neperkelta.';
+  @override
+  String attachmentFrees(String size) => 'Atlaisvins $size';
+  @override
+  String get attachmentStayLink => 'Nepavyko pakeisti nuorodos į failą';
+  @override
+  String get attachmentStayNamed => 'Pavadinimas dar yra kažkuriame tekste';
+  @override
+  String get attachmentStayChanged => 'Tai jau nebe tas pats failas';
+  @override
+  String get attachmentStayFile => 'Failo perkelti nepavyko';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nepavyko grąžinti: $count';
   @override
   String attachmentsUnread(int count) => 'Nepavyko perskaityti: $count';
 }

@@ -7716,9 +7716,25 @@ final class NorwegianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Noen kopier blir værende';
   @override
-  String get attachmentsStayBody =>
-      'En lenke til disse filene kunne ikke endres, så de ble ikke flyttet '
-      'til papirkorgen:';
+  String get attachmentUsedElsewhere => 'Brukt utenfor notatene';
+  @override
+  String get attachmentNameUnsure => 'Navnet kan ikke søkes etter';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ikke alle filene kunne leses, så det er ikke mulig å si hvilke som er '
+      'ubrukte. Ingenting ble flyttet.';
+  @override
+  String attachmentFrees(String size) => 'Frigjør $size';
+  @override
+  String get attachmentStayLink => 'En lenke til filen kunne ikke endres';
+  @override
+  String get attachmentStayNamed => 'En tekst inneholder fortsatt navnet';
+  @override
+  String get attachmentStayChanged => 'Det er ikke lenger den samme filen';
+  @override
+  String get attachmentStayFile => 'Filen kunne ikke flyttes';
+  @override
+  String attachmentsUndoLeft(int count) => 'Kunne ikke gjenopprettes: $count';
   @override
   String attachmentsUnread(int count) => 'Kunne ikke leses: $count';
 }

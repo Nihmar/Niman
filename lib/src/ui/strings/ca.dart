@@ -7859,9 +7859,25 @@ final class CatalanStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Algunes còpies es queden';
   @override
-  String get attachmentsStayBody =>
-      'No s’ha pogut canviar un enllaç a aquests fitxers i no s’han mogut a '
-      'la paperera:';
+  String get attachmentUsedElsewhere => 'En ús fora de les notes';
+  @override
+  String get attachmentNameUnsure => 'El seu nom no es pot cercar';
+  @override
+  String get attachmentsUnusedUnread =>
+      'No s’han pogut llegir tots els fitxers i no es pot saber quins no es '
+      'fan servir. No s’ha mogut res.';
+  @override
+  String attachmentFrees(String size) => 'Allibera $size';
+  @override
+  String get attachmentStayLink => 'No s’ha pogut canviar un enllaç al fitxer';
+  @override
+  String get attachmentStayNamed => 'Un text encara en conté el nom';
+  @override
+  String get attachmentStayChanged => 'Ja no és el mateix fitxer';
+  @override
+  String get attachmentStayFile => 'No s’ha pogut moure el fitxer';
+  @override
+  String attachmentsUndoLeft(int count) => 'No s’han pogut restaurar: $count';
   @override
   String attachmentsUnread(int count) => 'No s’han pogut llegir: $count';
 }

@@ -7727,9 +7727,25 @@ final class LatvianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Dažas kopijas paliek';
   @override
-  String get attachmentsStayBody =>
-      'Saiti uz šiem failiem neizdevās mainīt, tāpēc tie netika pārvietoti '
-      'konteinerā:';
+  String get attachmentUsedElsewhere => 'Izmantots ārpus piezīmēm';
+  @override
+  String get attachmentNameUnsure => 'Šo nosaukumu nevar meklēt';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ne visus failus izdevās nolasīt, tāpēc nevar pateikt, kuri ir '
+      'neizmantoti. Nekas netika pārvietots.';
+  @override
+  String attachmentFrees(String size) => 'Atbrīvo $size';
+  @override
+  String get attachmentStayLink => 'Saiti uz failu neizdevās mainīt';
+  @override
+  String get attachmentStayNamed => 'Nosaukums vēl ir kādā tekstā';
+  @override
+  String get attachmentStayChanged => 'Tas vairs nav tas pats fails';
+  @override
+  String get attachmentStayFile => 'Failu neizdevās pārvietot';
+  @override
+  String attachmentsUndoLeft(int count) => 'Neizdevās atjaunot: $count';
   @override
   String attachmentsUnread(int count) => 'Nevarēja nolasīt: $count';
 }

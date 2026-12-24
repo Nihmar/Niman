@@ -7852,9 +7852,25 @@ final class SpanishStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Algunas copias se quedan';
   @override
-  String get attachmentsStayBody =>
-      'No se pudo cambiar un enlace a estos archivos, así que no se movieron '
-      'a la papelera:';
+  String get attachmentUsedElsewhere => 'Usado fuera de las notas';
+  @override
+  String get attachmentNameUnsure => 'Su nombre no se puede buscar';
+  @override
+  String get attachmentsUnusedUnread =>
+      'No se pudieron leer todos los archivos, así que no se puede saber '
+      'cuáles están sin usar. No se movió nada.';
+  @override
+  String attachmentFrees(String size) => 'Libera $size';
+  @override
+  String get attachmentStayLink => 'No se pudo cambiar un enlace al archivo';
+  @override
+  String get attachmentStayNamed => 'Un texto aún contiene su nombre';
+  @override
+  String get attachmentStayChanged => 'Ya no es el mismo archivo';
+  @override
+  String get attachmentStayFile => 'No se pudo mover el archivo';
+  @override
+  String attachmentsUndoLeft(int count) => 'No se pudieron restaurar: $count';
   @override
   String attachmentsUnread(int count) => 'No se pudieron leer: $count';
 }

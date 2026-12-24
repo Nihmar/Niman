@@ -7844,9 +7844,26 @@ final class BasqueStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Kopia batzuk gelditzen dira';
   @override
-  String get attachmentsStayBody =>
-      'Ezin izan da fitxategi hauetarako esteka bat aldatu, beraz ez dira '
-      'zakarrontzira mugitu:';
+  String get attachmentUsedElsewhere => 'Oharretatik kanpo erabilia';
+  @override
+  String get attachmentNameUnsure => 'Ezin da izena bilatu';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ezin izan dira fitxategi guztiak irakurri, beraz ezin da jakin zein '
+      'dauden erabili gabe. Ez da ezer mugitu.';
+  @override
+  String attachmentFrees(String size) => '$size askatzen ditu';
+  @override
+  String get attachmentStayLink =>
+      'Ezin izan da fitxategirako esteka bat aldatu';
+  @override
+  String get attachmentStayNamed => 'Testu batek oraindik izena du';
+  @override
+  String get attachmentStayChanged => 'Jada ez da fitxategi bera';
+  @override
+  String get attachmentStayFile => 'Ezin izan da fitxategia mugitu';
+  @override
+  String attachmentsUndoLeft(int count) => 'Leheneratu ezin direnak: $count';
   @override
   String attachmentsUnread(int count) => 'Irakurri ezin direnak: $count';
 }

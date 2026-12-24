@@ -7799,9 +7799,26 @@ final class GalicianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Algunhas copias quedan';
   @override
-  String get attachmentsStayBody =>
-      'Non se puido cambiar unha ligazón a estes ficheiros, así que non se '
-      'moveron ao paperilleiro:';
+  String get attachmentUsedElsewhere => 'Usado fóra das notas';
+  @override
+  String get attachmentNameUnsure => 'O seu nome non se pode buscar';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Non se puideron ler todos os ficheiros, así que non se pode saber '
+      'cales están sen usar. Non se moveu nada.';
+  @override
+  String attachmentFrees(String size) => 'Libera $size';
+  @override
+  String get attachmentStayLink =>
+      'Non se puido cambiar unha ligazón ao ficheiro';
+  @override
+  String get attachmentStayNamed => 'Un texto aínda contén o seu nome';
+  @override
+  String get attachmentStayChanged => 'Xa non é o mesmo ficheiro';
+  @override
+  String get attachmentStayFile => 'Non se puido mover o ficheiro';
+  @override
+  String attachmentsUndoLeft(int count) => 'Non se puideron restaurar: $count';
   @override
   String attachmentsUnread(int count) => 'Non se puideron ler: $count';
 }

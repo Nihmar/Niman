@@ -7656,9 +7656,25 @@ final class TurkishStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Bazı kopyalar kalıyor';
   @override
-  String get attachmentsStayBody =>
-      'Bu dosyalara giden bir bağlantı değiştirilemedi, bu yüzden çöp '
-      'kutusuna taşınmadılar:';
+  String get attachmentUsedElsewhere => 'Notların dışında kullanılıyor';
+  @override
+  String get attachmentNameUnsure => 'Adı aranamıyor';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Tüm dosyalar okunamadı, bu yüzden hangilerinin kullanılmadığı '
+      'söylenemez. Hiçbir şey taşınmadı.';
+  @override
+  String attachmentFrees(String size) => '$size yer açar';
+  @override
+  String get attachmentStayLink => 'Dosyaya giden bir bağlantı değiştirilemedi';
+  @override
+  String get attachmentStayNamed => 'Adı hâlâ bir metinde geçiyor';
+  @override
+  String get attachmentStayChanged => 'Artık aynı dosya değil';
+  @override
+  String get attachmentStayFile => 'Dosya taşınamadı';
+  @override
+  String attachmentsUndoLeft(int count) => 'Geri getirilemedi: $count';
   @override
   String attachmentsUnread(int count) => 'Okunamadı: $count';
 }

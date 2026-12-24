@@ -7994,9 +7994,28 @@ final class GreekStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Ορισμένα αντίγραφα μένουν';
   @override
-  String get attachmentsStayBody =>
-      'Δεν ήταν δυνατή η αλλαγή ενός συνδέσμου προς αυτά τα αρχεία, οπότε '
-      'δεν μετακινήθηκαν στη σκουπιδιέρα:';
+  String get attachmentUsedElsewhere => 'Χρησιμοποιείται εκτός σημειώσεων';
+  @override
+  String get attachmentNameUnsure =>
+      'Δεν είναι δυνατή η αναζήτηση του ονόματος';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Δεν ήταν δυνατή η ανάγνωση όλων των αρχείων, οπότε δεν είναι γνωστό '
+      'ποια είναι αχρησιμοποίητα. Δεν μετακινήθηκε τίποτα.';
+  @override
+  String attachmentFrees(String size) => 'Ελευθερώνει $size';
+  @override
+  String get attachmentStayLink =>
+      'Δεν ήταν δυνατή η αλλαγή ενός συνδέσμου προς το αρχείο';
+  @override
+  String get attachmentStayNamed => 'Ένα κείμενο περιέχει ακόμη το όνομά του';
+  @override
+  String get attachmentStayChanged => 'Δεν είναι πλέον το ίδιο αρχείο';
+  @override
+  String get attachmentStayFile => 'Δεν ήταν δυνατή η μετακίνηση του αρχείου';
+  @override
+  String attachmentsUndoLeft(int count) =>
+      'Δεν ήταν δυνατή η επαναφορά: $count';
   @override
   String attachmentsUnread(int count) => 'Δεν ήταν δυνατή η ανάγνωση: $count';
 }

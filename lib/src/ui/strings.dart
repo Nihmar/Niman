@@ -3719,6 +3719,14 @@ final class AppStrings {
   static String get attachmentKeepOne => _s.attachmentKeepOne;
   static String get attachmentsKeepOneHint => _s.attachmentsKeepOneHint;
   static String get attachmentsStayTitle => _s.attachmentsStayTitle;
-  static String get attachmentsStayBody => _s.attachmentsStayBody;
+  static String get attachmentUsedElsewhere => _s.attachmentUsedElsewhere;
+  static String get attachmentNameUnsure => _s.attachmentNameUnsure;
+  static String get attachmentsUnusedUnread => _s.attachmentsUnusedUnread;
+  static String attachmentFrees(String size) => _s.attachmentFrees(size);
+  static String get attachmentStayLink => _s.attachmentStayLink;
+  static String get attachmentStayNamed => _s.attachmentStayNamed;
+  static String get attachmentStayChanged => _s.attachmentStayChanged;
+  static String get attachmentStayFile => _s.attachmentStayFile;
+  static String attachmentsUndoLeft(int count) => _s.attachmentsUndoLeft(count);
   static String attachmentsUnread(int count) => _s.attachmentsUnread(count);
 }

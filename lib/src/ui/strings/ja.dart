@@ -7084,7 +7084,24 @@ final class JapaneseStrings extends Strings {
   @override
   String get attachmentsStayTitle => '一部のコピーが残ります';
   @override
-  String get attachmentsStayBody => '次のファイルへのリンクを変更できなかったため、ごみ箱に移動していません：';
+  String get attachmentUsedElsewhere => 'ノート以外で使用';
+  @override
+  String get attachmentNameUnsure => 'この名前は検索できません';
+  @override
+  String get attachmentsUnusedUnread =>
+      '読み取れないファイルがあるため、どれが未使用か判断できません。何も移動していません。';
+  @override
+  String attachmentFrees(String size) => '$size の空きができます';
+  @override
+  String get attachmentStayLink => 'このファイルへのリンクを変更できませんでした';
+  @override
+  String get attachmentStayNamed => '本文にまだこの名前があります';
+  @override
+  String get attachmentStayChanged => 'すでに別のファイルになっています';
+  @override
+  String get attachmentStayFile => 'ファイルを移動できませんでした';
+  @override
+  String attachmentsUndoLeft(int count) => '元に戻せなかったもの: $count';
   @override
   String attachmentsUnread(int count) => '読み取れなかったもの: $count';
 }

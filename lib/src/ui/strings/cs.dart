@@ -7762,8 +7762,25 @@ final class CzechStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Některé kopie zůstávají';
   @override
-  String get attachmentsStayBody =>
-      'Odkaz na tyto soubory nešlo změnit, proto nebyly přesunuty do koše:';
+  String get attachmentUsedElsewhere => 'Použito mimo poznámky';
+  @override
+  String get attachmentNameUnsure => 'Název nelze vyhledat';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Některé soubory se nepodařilo přečíst, takže nelze určit, které jsou '
+      'nepoužité. Nic se nepřesunulo.';
+  @override
+  String attachmentFrees(String size) => 'Uvolní $size';
+  @override
+  String get attachmentStayLink => 'Odkaz na soubor nešlo změnit';
+  @override
+  String get attachmentStayNamed => 'Název je stále v některém textu';
+  @override
+  String get attachmentStayChanged => 'Už to není stejný soubor';
+  @override
+  String get attachmentStayFile => 'Soubor se nepodařilo přesunout';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nepodařilo se vrátit: $count';
   @override
   String attachmentsUnread(int count) => 'Nelze přečíst: $count';
 }

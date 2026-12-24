@@ -7842,9 +7842,25 @@ final class BosnianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Neke kopije ostaju';
   @override
-  String get attachmentsStayBody =>
-      'Veza na ove datoteke se nije mogla promijeniti, pa nisu premještene u '
-      'korpu:';
+  String get attachmentUsedElsewhere => 'Koristi se izvan bilješki';
+  @override
+  String get attachmentNameUnsure => 'Naziv se ne može tražiti';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Nisu se sve datoteke mogle pročitati, pa se ne može reći koje su '
+      'nekorištene. Ništa nije premješteno.';
+  @override
+  String attachmentFrees(String size) => 'Oslobađa $size';
+  @override
+  String get attachmentStayLink => 'Veza na datoteku nije se mogla promijeniti';
+  @override
+  String get attachmentStayNamed => 'Naziv je još u nekom tekstu';
+  @override
+  String get attachmentStayChanged => 'Ovo više nije ista datoteka';
+  @override
+  String get attachmentStayFile => 'Datoteka se nije mogla premjestiti';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nije moguće vratiti: $count';
   @override
   String attachmentsUnread(int count) => 'Nije moguće pročitati: $count';
 }

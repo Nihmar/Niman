@@ -7805,8 +7805,25 @@ final class SlovakStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Niektoré kópie zostávajú';
   @override
-  String get attachmentsStayBody =>
-      'Odkaz na tieto súbory sa nedal zmeniť, preto neboli presunuté do koša:';
+  String get attachmentUsedElsewhere => 'Použité mimo poznámok';
+  @override
+  String get attachmentNameUnsure => 'Názov sa nedá vyhľadať';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Niektoré súbory sa nepodarilo prečítať, takže sa nedá určiť, ktoré sú '
+      'nepoužité. Nič sa nepresunulo.';
+  @override
+  String attachmentFrees(String size) => 'Uvoľní $size';
+  @override
+  String get attachmentStayLink => 'Odkaz na súbor sa nedal zmeniť';
+  @override
+  String get attachmentStayNamed => 'Názov je stále v niektorom texte';
+  @override
+  String get attachmentStayChanged => 'Už to nie je ten istý súbor';
+  @override
+  String get attachmentStayFile => 'Súbor sa nepodarilo presunúť';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nepodarilo sa vrátiť: $count';
   @override
   String attachmentsUnread(int count) => 'Nedá sa prečítať: $count';
 }

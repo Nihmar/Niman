@@ -7800,9 +7800,25 @@ final class AlbanianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Disa kopje mbeten';
   @override
-  String get attachmentsStayBody =>
-      'Një lidhje me këta skedarë nuk u ndryshua dot, ndaj nuk u zhvendosën '
-      'në kosh:';
+  String get attachmentUsedElsewhere => 'Përdoret jashtë shënimeve';
+  @override
+  String get attachmentNameUnsure => 'Emri i tij nuk mund të kërkohet';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Nuk u lexuan dot të gjithë skedarët, ndaj nuk dihet cilët janë të '
+      'papërdorur. Nuk u zhvendos asgjë.';
+  @override
+  String attachmentFrees(String size) => 'Liron $size';
+  @override
+  String get attachmentStayLink => 'Një lidhje me skedarin nuk u ndryshua dot';
+  @override
+  String get attachmentStayNamed => 'Një tekst e ka ende emrin e tij';
+  @override
+  String get attachmentStayChanged => 'Nuk është më i njëjti skedar';
+  @override
+  String get attachmentStayFile => 'Skedari nuk u zhvendos dot';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nuk u rikthyen: $count';
   @override
   String attachmentsUnread(int count) => 'Nuk u lexuan: $count';
 }

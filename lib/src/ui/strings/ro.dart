@@ -7879,9 +7879,26 @@ final class RomanianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Unele copii rămân';
   @override
-  String get attachmentsStayBody =>
-      'Un link către aceste fișiere nu a putut fi schimbat, așa că nu au '
-      'fost mutate în coș:';
+  String get attachmentUsedElsewhere => 'Folosit în afara notelor';
+  @override
+  String get attachmentNameUnsure => 'Numele nu poate fi căutat';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Nu toate fișierele au putut fi citite, așa că nu se poate spune care '
+      'sunt nefolosite. Nu s-a mutat nimic.';
+  @override
+  String attachmentFrees(String size) => 'Eliberează $size';
+  @override
+  String get attachmentStayLink =>
+      'Un link către fișier nu a putut fi schimbat';
+  @override
+  String get attachmentStayNamed => 'Un text îi conține încă numele';
+  @override
+  String get attachmentStayChanged => 'Nu mai este același fișier';
+  @override
+  String get attachmentStayFile => 'Fișierul nu a putut fi mutat';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nu au putut fi restaurate: $count';
   @override
   String attachmentsUnread(int count) => 'Nu au putut fi citite: $count';
 }

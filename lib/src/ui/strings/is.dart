@@ -7757,9 +7757,25 @@ final class IcelandicStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Sum eintök verða eftir';
   @override
-  String get attachmentsStayBody =>
-      'Ekki tókst að breyta tengli á þessar skrár og því voru þær ekki '
-      'færðar í korpuna:';
+  String get attachmentUsedElsewhere => 'Notuð utan minnisblaða';
+  @override
+  String get attachmentNameUnsure => 'Ekki er hægt að leita að nafninu';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ekki tókst að lesa allar skrár og því er ekki hægt að segja hverjar '
+      'eru ónotaðar. Ekkert var fært.';
+  @override
+  String attachmentFrees(String size) => 'Losar $size';
+  @override
+  String get attachmentStayLink => 'Ekki tókst að breyta tengli á skrána';
+  @override
+  String get attachmentStayNamed => 'Nafnið er enn í einhverjum texta';
+  @override
+  String get attachmentStayChanged => 'Þetta er ekki lengur sama skráin';
+  @override
+  String get attachmentStayFile => 'Ekki tókst að færa skrána';
+  @override
+  String attachmentsUndoLeft(int count) => 'Ekki tókst að endurheimta: $count';
   @override
   String attachmentsUnread(int count) => 'Ekki læsilegt: $count';
 }

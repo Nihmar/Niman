@@ -7810,9 +7810,26 @@ final class PortugueseStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Algumas cópias ficam';
   @override
-  String get attachmentsStayBody =>
-      'Não foi possível alterar um link para estes arquivos, por isso não '
-      'foram movidos para a lixeira:';
+  String get attachmentUsedElsewhere => 'Usado fora das notas';
+  @override
+  String get attachmentNameUnsure => 'Não é possível procurar o nome';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Não foi possível ler todos os arquivos, por isso não dá para saber '
+      'quais não são usados. Nada foi movido.';
+  @override
+  String attachmentFrees(String size) => 'Libera $size';
+  @override
+  String get attachmentStayLink =>
+      'Não foi possível alterar um link para o arquivo';
+  @override
+  String get attachmentStayNamed => 'Um texto ainda contém o nome';
+  @override
+  String get attachmentStayChanged => 'Já não é o mesmo arquivo';
+  @override
+  String get attachmentStayFile => 'Não foi possível mover o arquivo';
+  @override
+  String attachmentsUndoLeft(int count) => 'Não foi possível restaurar: $count';
   @override
   String attachmentsUnread(int count) => 'Ilegíveis: $count';
 }

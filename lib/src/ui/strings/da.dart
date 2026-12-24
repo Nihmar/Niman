@@ -7700,9 +7700,25 @@ final class DanishStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Nogle kopier bliver';
   @override
-  String get attachmentsStayBody =>
-      'Et link til disse filer kunne ikke ændres, så de blev ikke flyttet '
-      'til affald:';
+  String get attachmentUsedElsewhere => 'Brugt uden for noterne';
+  @override
+  String get attachmentNameUnsure => 'Navnet kan ikke søges frem';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ikke alle filer kunne læses, så det kan ikke afgøres, hvilke der er '
+      'ubrugte. Intet blev flyttet.';
+  @override
+  String attachmentFrees(String size) => 'Frigør $size';
+  @override
+  String get attachmentStayLink => 'Et link til filen kunne ikke ændres';
+  @override
+  String get attachmentStayNamed => 'En tekst indeholder stadig navnet';
+  @override
+  String get attachmentStayChanged => 'Det er ikke længere den samme fil';
+  @override
+  String get attachmentStayFile => 'Filen kunne ikke flyttes';
+  @override
+  String attachmentsUndoLeft(int count) => 'Kunne ikke gendannes: $count';
   @override
   String attachmentsUnread(int count) => 'Kunne ikke læses: $count';
 }

@@ -6938,7 +6938,23 @@ final class ChineseStrings extends Strings {
   @override
   String get attachmentsStayTitle => '部分副本未移动';
   @override
-  String get attachmentsStayBody => '指向以下文件的链接无法更改，因此未将它们移入回收站：';
+  String get attachmentUsedElsewhere => '在笔记之外使用';
+  @override
+  String get attachmentNameUnsure => '无法搜索此名称';
+  @override
+  String get attachmentsUnusedUnread => '部分文件无法读取，因此无法判断哪些未使用。未移动任何文件。';
+  @override
+  String attachmentFrees(String size) => '可释放 $size';
+  @override
+  String get attachmentStayLink => '指向该文件的链接无法更改';
+  @override
+  String get attachmentStayNamed => '仍有文本包含此名称';
+  @override
+  String get attachmentStayChanged => '已不是同一个文件';
+  @override
+  String get attachmentStayFile => '无法移动该文件';
+  @override
+  String attachmentsUndoLeft(int count) => '无法恢复：$count';
   @override
   String attachmentsUnread(int count) => '无法读取：$count';
 }

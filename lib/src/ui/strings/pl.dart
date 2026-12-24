@@ -7914,9 +7914,25 @@ final class PolishStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Niektóre kopie zostają';
   @override
-  String get attachmentsStayBody =>
-      'Nie udało się zmienić linku do tych plików, więc nie przeniesiono ich '
-      'do kosza:';
+  String get attachmentUsedElsewhere => 'Używany poza notatkami';
+  @override
+  String get attachmentNameUnsure => 'Tej nazwy nie da się wyszukać';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Nie udało się odczytać wszystkich plików, więc nie wiadomo, które są '
+      'nieużywane. Niczego nie przeniesiono.';
+  @override
+  String attachmentFrees(String size) => 'Zwalnia $size';
+  @override
+  String get attachmentStayLink => 'Nie udało się zmienić linku do pliku';
+  @override
+  String get attachmentStayNamed => 'Nazwa nadal występuje w tekście';
+  @override
+  String get attachmentStayChanged => 'To już nie jest ten sam plik';
+  @override
+  String get attachmentStayFile => 'Nie udało się przenieść pliku';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nie udało się przywrócić: $count';
   @override
   String attachmentsUnread(int count) => 'Nie udało się odczytać: $count';
 }

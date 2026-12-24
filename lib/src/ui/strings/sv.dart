@@ -7788,9 +7788,25 @@ final class SwedishStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Några kopior blir kvar';
   @override
-  String get attachmentsStayBody =>
-      'En länk till de här filerna kunde inte ändras, så de flyttades inte '
-      'till papperskorgen:';
+  String get attachmentUsedElsewhere => 'Används utanför anteckningarna';
+  @override
+  String get attachmentNameUnsure => 'Det går inte att söka efter namnet';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Alla filer kunde inte läsas, så det går inte att säga vilka som är '
+      'oanvända. Inget flyttades.';
+  @override
+  String attachmentFrees(String size) => 'Frigör $size';
+  @override
+  String get attachmentStayLink => 'En länk till filen kunde inte ändras';
+  @override
+  String get attachmentStayNamed => 'En text innehåller fortfarande namnet';
+  @override
+  String get attachmentStayChanged => 'Det är inte längre samma fil';
+  @override
+  String get attachmentStayFile => 'Filen kunde inte flyttas';
+  @override
+  String attachmentsUndoLeft(int count) => 'Kunde inte återställas: $count';
   @override
   String attachmentsUnread(int count) => 'Kunde inte läsas: $count';
 }

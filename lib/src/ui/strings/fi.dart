@@ -7788,9 +7788,25 @@ final class FinnishStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Jotkin kopiot jäävät';
   @override
-  String get attachmentsStayBody =>
-      'Linkkiä näihin tiedostoihin ei voitu muuttaa, joten niitä ei '
-      'siirretty roskakoriin:';
+  String get attachmentUsedElsewhere => 'Käytössä muistiinpanojen ulkopuolella';
+  @override
+  String get attachmentNameUnsure => 'Nimeä ei voi hakea';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Kaikkia tiedostoja ei voitu lukea, joten ei tiedetä, mitkä ovat '
+      'käyttämättömiä. Mitään ei siirretty.';
+  @override
+  String attachmentFrees(String size) => 'Vapauttaa $size';
+  @override
+  String get attachmentStayLink => 'Linkkiä tiedostoon ei voitu muuttaa';
+  @override
+  String get attachmentStayNamed => 'Nimi on yhä jossakin tekstissä';
+  @override
+  String get attachmentStayChanged => 'Se ei ole enää sama tiedosto';
+  @override
+  String get attachmentStayFile => 'Tiedostoa ei voitu siirtää';
+  @override
+  String attachmentsUndoLeft(int count) => 'Ei voitu palauttaa: $count';
   @override
   String attachmentsUnread(int count) => 'Ei voitu lukea: $count';
 }

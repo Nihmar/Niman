@@ -7646,9 +7646,25 @@ final class EnglishStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Some copies stay';
   @override
-  String get attachmentsStayBody =>
-      'A link to these could not be changed, so they were not moved to the '
-      'trash:';
+  String get attachmentUsedElsewhere => 'Used outside the notes';
+  @override
+  String get attachmentNameUnsure => 'Its name could not be looked for';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Not every file could be read, so it cannot be told which ones are '
+      'unused. Nothing was moved.';
+  @override
+  String attachmentFrees(String size) => 'Frees $size';
+  @override
+  String get attachmentStayLink => 'A link to it could not be changed';
+  @override
+  String get attachmentStayNamed => 'A text still has its name';
+  @override
+  String get attachmentStayChanged => 'It is no longer the same file';
+  @override
+  String get attachmentStayFile => 'The file could not be moved';
+  @override
+  String attachmentsUndoLeft(int count) => 'Could not be put back: $count';
   @override
   String attachmentsUnread(int count) => 'Could not be read: $count';
 }

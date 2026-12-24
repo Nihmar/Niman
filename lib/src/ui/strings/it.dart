@@ -7819,9 +7819,25 @@ final class ItalianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Alcune copie restano';
   @override
-  String get attachmentsStayBody =>
-      'Un link a questi file non si è potuto cambiare, quindi non sono stati '
-      'spostati nel cestino:';
+  String get attachmentUsedElsewhere => 'Usato fuori dalle note';
+  @override
+  String get attachmentNameUnsure => 'Il suo nome non si può cercare';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Non tutti i file si sono potuti leggere, quindi non si può dire quali '
+      'siano inutilizzati. Non è stato spostato niente.';
+  @override
+  String attachmentFrees(String size) => 'Libera $size';
+  @override
+  String get attachmentStayLink => 'Un link al file non si è potuto modificare';
+  @override
+  String get attachmentStayNamed => 'Un testo contiene ancora il suo nome';
+  @override
+  String get attachmentStayChanged => 'Non è più lo stesso file';
+  @override
+  String get attachmentStayFile => 'Il file non si è potuto spostare';
+  @override
+  String attachmentsUndoLeft(int count) => 'Non ripristinati: $count';
   @override
   String attachmentsUnread(int count) => 'Non leggibili: $count';
 }

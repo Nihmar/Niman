@@ -7863,9 +7863,26 @@ final class DutchStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Sommige kopieën blijven';
   @override
-  String get attachmentsStayBody =>
-      'Een link naar deze bestanden kon niet worden gewijzigd, dus ze zijn '
-      'niet naar de prullenbak verplaatst:';
+  String get attachmentUsedElsewhere => 'Gebruikt buiten de notities';
+  @override
+  String get attachmentNameUnsure => 'Naar de naam kan niet worden gezocht';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Niet alle bestanden konden worden gelezen, dus het is niet te zeggen '
+      'welke ongebruikt zijn. Er is niets verplaatst.';
+  @override
+  String attachmentFrees(String size) => 'Maakt $size vrij';
+  @override
+  String get attachmentStayLink =>
+      'Een link naar het bestand kon niet worden gewijzigd';
+  @override
+  String get attachmentStayNamed => 'De naam staat nog in een tekst';
+  @override
+  String get attachmentStayChanged => 'Het is niet meer hetzelfde bestand';
+  @override
+  String get attachmentStayFile => 'Het bestand kon niet worden verplaatst';
+  @override
+  String attachmentsUndoLeft(int count) => 'Niet teruggezet: $count';
   @override
   String attachmentsUnread(int count) => 'Niet leesbaar: $count';
 }

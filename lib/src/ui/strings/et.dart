@@ -7657,9 +7657,25 @@ final class EstonianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Mõni koopia jääb alles';
   @override
-  String get attachmentsStayBody =>
-      'Linki nendele failidele ei õnnestunud muuta, seega neid ei liigutatud '
-      'prügikasti:';
+  String get attachmentUsedElsewhere => 'Kasutusel väljaspool märkmeid';
+  @override
+  String get attachmentNameUnsure => 'Selle nime ei saa otsida';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Kõiki faile ei õnnestunud lugeda, seega pole teada, millised on '
+      'kasutamata. Midagi ei liigutatud.';
+  @override
+  String attachmentFrees(String size) => 'Vabastab $size';
+  @override
+  String get attachmentStayLink => 'Linki sellele failile ei õnnestunud muuta';
+  @override
+  String get attachmentStayNamed => 'Nimi on veel ühes tekstis';
+  @override
+  String get attachmentStayChanged => 'See pole enam sama fail';
+  @override
+  String get attachmentStayFile => 'Faili ei õnnestunud liigutada';
+  @override
+  String attachmentsUndoLeft(int count) => 'Ei õnnestunud taastada: $count';
   @override
   String attachmentsUnread(int count) => 'Ei õnnestunud lugeda: $count';
 }

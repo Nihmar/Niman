@@ -7777,9 +7777,25 @@ final class BulgarianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Някои копия остават';
   @override
-  String get attachmentsStayBody =>
-      'Връзка към тези файлове не можа да бъде променена, затова те не са '
-      'преместени в коша:';
+  String get attachmentUsedElsewhere => 'Използва се извън бележките';
+  @override
+  String get attachmentNameUnsure => 'Името му не може да се търси';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Не всички файлове можаха да бъдат прочетени, затова не може да се '
+      'каже кои са неизползвани. Нищо не е преместено.';
+  @override
+  String attachmentFrees(String size) => 'Освобождава $size';
+  @override
+  String get attachmentStayLink => 'Връзка към файла не можа да бъде променена';
+  @override
+  String get attachmentStayNamed => 'Името му още се среща в текст';
+  @override
+  String get attachmentStayChanged => 'Вече не е същият файл';
+  @override
+  String get attachmentStayFile => 'Файлът не можа да бъде преместен';
+  @override
+  String attachmentsUndoLeft(int count) => 'Не можаха да бъдат върнати: $count';
   @override
   String attachmentsUnread(int count) => 'Не можаха да бъдат прочетени: $count';
 }

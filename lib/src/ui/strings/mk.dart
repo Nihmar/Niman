@@ -7813,9 +7813,26 @@ final class MacedonianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Некои копии остануваат';
   @override
-  String get attachmentsStayBody =>
-      'Врска до овие датотеки не можеше да се промени, па тие не се '
-      'преместени во корпата:';
+  String get attachmentUsedElsewhere => 'Се користи надвор од белешките';
+  @override
+  String get attachmentNameUnsure => 'Името не може да се пребара';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Не можеа да се прочитаат сите датотеки, па не може да се каже кои се '
+      'некористени. Ништо не е преместено.';
+  @override
+  String attachmentFrees(String size) => 'Ослободува $size';
+  @override
+  String get attachmentStayLink =>
+      'Врска до датотеката не можеше да се промени';
+  @override
+  String get attachmentStayNamed => 'Името сè уште стои во некој текст';
+  @override
+  String get attachmentStayChanged => 'Ова веќе не е истата датотека';
+  @override
+  String get attachmentStayFile => 'Датотеката не можеше да се премести';
+  @override
+  String attachmentsUndoLeft(int count) => 'Не можеше да се врати: $count';
   @override
   String attachmentsUnread(int count) => 'Не можеа да се прочитаат: $count';
 }

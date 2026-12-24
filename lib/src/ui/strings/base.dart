@@ -3985,7 +3985,15 @@ abstract base class Strings {
   String get attachmentKeepOne;
   String get attachmentsKeepOneHint;
   String get attachmentsStayTitle;
-  String get attachmentsStayBody;
+  String get attachmentUsedElsewhere;
+  String get attachmentNameUnsure;
+  String get attachmentsUnusedUnread;
+  String attachmentFrees(String size);
+  String get attachmentStayLink;
+  String get attachmentStayNamed;
+  String get attachmentStayChanged;
+  String get attachmentStayFile;
+  String attachmentsUndoLeft(int count);
 
   /// Files the search for duplicates left out.
   String attachmentsUnread(int count);

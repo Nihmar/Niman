@@ -7915,9 +7915,26 @@ final class GermanStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Einige Kopien bleiben';
   @override
-  String get attachmentsStayBody =>
-      'Ein Link auf diese Dateien ließ sich nicht ändern, daher wurden sie '
-      'nicht in den Papierkorb verschoben:';
+  String get attachmentUsedElsewhere => 'Außerhalb der Notizen verwendet';
+  @override
+  String get attachmentNameUnsure => 'Nach dem Namen lässt sich nicht suchen';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Nicht alle Dateien waren lesbar, daher lässt sich nicht sagen, welche '
+      'unbenutzt sind. Es wurde nichts verschoben.';
+  @override
+  String attachmentFrees(String size) => 'Gibt $size frei';
+  @override
+  String get attachmentStayLink =>
+      'Ein Link auf die Datei ließ sich nicht ändern';
+  @override
+  String get attachmentStayNamed => 'Der Name steht noch in einem Text';
+  @override
+  String get attachmentStayChanged => 'Es ist nicht mehr dieselbe Datei';
+  @override
+  String get attachmentStayFile => 'Die Datei ließ sich nicht verschieben';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nicht wiederhergestellt: $count';
   @override
   String attachmentsUnread(int count) => 'Nicht lesbar: $count';
 }

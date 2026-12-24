@@ -7873,9 +7873,25 @@ final class BelarusianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Некаторыя копіі застаюцца';
   @override
-  String get attachmentsStayBody =>
-      'Спасылку на гэтыя файлы не ўдалося змяніць, таму яны не перамешчаны ў '
-      'кошык:';
+  String get attachmentUsedElsewhere => 'Выкарыстоўваецца па-за нататкамі';
+  @override
+  String get attachmentNameUnsure => 'Гэту назву немагчыма шукаць';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Не ўсе файлы ўдалося прачытаць, таму нельга вызначыць, якія з іх не '
+      'выкарыстоўваюцца. Нічога не перамешчана.';
+  @override
+  String attachmentFrees(String size) => 'Вызваліць $size';
+  @override
+  String get attachmentStayLink => 'Не ўдалося змяніць спасылку на файл';
+  @override
+  String get attachmentStayNamed => 'Назва яшчэ ёсць у тэксце';
+  @override
+  String get attachmentStayChanged => 'Гэта ўжо іншы файл';
+  @override
+  String get attachmentStayFile => 'Не ўдалося перамясціць файл';
+  @override
+  String attachmentsUndoLeft(int count) => 'Не ўдалося вярнуць: $count';
   @override
   String attachmentsUnread(int count) => 'Не ўдалося прачытаць: $count';
 }

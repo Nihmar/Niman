@@ -7986,9 +7986,26 @@ final class FrenchStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Certaines copies restent';
   @override
-  String get attachmentsStayBody =>
-      'Un lien vers ces fichiers n’a pas pu être modifié, ils n’ont donc pas '
-      'été mis à la corbeille :';
+  String get attachmentUsedElsewhere => 'Utilisé hors des notes';
+  @override
+  String get attachmentNameUnsure => 'Son nom ne peut pas être recherché';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Certains fichiers n’ont pas pu être lus : impossible de savoir '
+      'lesquels sont inutilisés. Rien n’a été déplacé.';
+  @override
+  String attachmentFrees(String size) => 'Libère $size';
+  @override
+  String get attachmentStayLink =>
+      'Un lien vers le fichier n’a pas pu être modifié';
+  @override
+  String get attachmentStayNamed => 'Un texte contient encore son nom';
+  @override
+  String get attachmentStayChanged => 'Ce n’est plus le même fichier';
+  @override
+  String get attachmentStayFile => 'Le fichier n’a pas pu être déplacé';
+  @override
+  String attachmentsUndoLeft(int count) => 'Non rétablis : $count';
   @override
   String attachmentsUnread(int count) => 'Illisibles : $count';
 }

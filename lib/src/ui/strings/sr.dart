@@ -7827,9 +7827,25 @@ final class SerbianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Неке копије остају';
   @override
-  String get attachmentsStayBody =>
-      'Веза ка овим датотекама није могла да се промени, па нису премештене '
-      'у кош:';
+  String get attachmentUsedElsewhere => 'Користи се изван белешки';
+  @override
+  String get attachmentNameUnsure => 'Назив не може да се тражи';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Нису све датотеке могле да се прочитају, па се не може рећи које су '
+      'некоришћене. Ништа није премештено.';
+  @override
+  String attachmentFrees(String size) => 'Ослобађа $size';
+  @override
+  String get attachmentStayLink => 'Веза ка датотеци није могла да се промени';
+  @override
+  String get attachmentStayNamed => 'Назив је још у неком тексту';
+  @override
+  String get attachmentStayChanged => 'Ово више није иста датотека';
+  @override
+  String get attachmentStayFile => 'Датотека није могла да се премести';
+  @override
+  String attachmentsUndoLeft(int count) => 'Није могуће вратити: $count';
   @override
   String attachmentsUnread(int count) => 'Није могуће прочитати: $count';
 }

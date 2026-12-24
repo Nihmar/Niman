@@ -7819,9 +7819,26 @@ final class SlovenianStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'Nekatere kopije ostanejo';
   @override
-  String get attachmentsStayBody =>
-      'Povezave na te datoteke ni bilo mogoče spremeniti, zato niso bile '
-      'premaknjene v koš:';
+  String get attachmentUsedElsewhere => 'Uporabljeno zunaj zapiskov';
+  @override
+  String get attachmentNameUnsure => 'Imena ni mogoče iskati';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Vseh datotek ni bilo mogoče prebrati, zato ni znano, katere so '
+      'neuporabljene. Nič ni bilo premaknjeno.';
+  @override
+  String attachmentFrees(String size) => 'Sprosti $size';
+  @override
+  String get attachmentStayLink =>
+      'Povezave na datoteko ni bilo mogoče spremeniti';
+  @override
+  String get attachmentStayNamed => 'Ime je še v nekem besedilu';
+  @override
+  String get attachmentStayChanged => 'To ni več ista datoteka';
+  @override
+  String get attachmentStayFile => 'Datoteke ni bilo mogoče premakniti';
+  @override
+  String attachmentsUndoLeft(int count) => 'Ni bilo mogoče povrniti: $count';
   @override
   String attachmentsUnread(int count) => 'Ni bilo mogoče prebrati: $count';
 }

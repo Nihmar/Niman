@@ -7648,9 +7648,25 @@ final class HindiStrings extends Strings {
   @override
   String get attachmentsStayTitle => 'कुछ कॉपियाँ रह गईं';
   @override
-  String get attachmentsStayBody =>
-      'इन फ़ाइलों का एक लिंक बदला नहीं जा सका, इसलिए इन्हें ट्रैश में नहीं '
-      'भेजा गया:';
+  String get attachmentUsedElsewhere => 'नोट्स के बाहर इस्तेमाल';
+  @override
+  String get attachmentNameUnsure => 'इसका नाम खोजा नहीं जा सकता';
+  @override
+  String get attachmentsUnusedUnread =>
+      'सभी फ़ाइलें पढ़ी नहीं जा सकीं, इसलिए यह नहीं बताया जा सकता कि कौन-सी '
+      'अप्रयुक्त हैं। कुछ भी ट्रैश में नहीं भेजा गया।';
+  @override
+  String attachmentFrees(String size) => '$size जगह खाली होगी';
+  @override
+  String get attachmentStayLink => 'इस फ़ाइल का एक लिंक बदला नहीं जा सका';
+  @override
+  String get attachmentStayNamed => 'किसी टेक्स्ट में अब भी इसका नाम है';
+  @override
+  String get attachmentStayChanged => 'यह अब वही फ़ाइल नहीं है';
+  @override
+  String get attachmentStayFile => 'फ़ाइल ट्रैश में नहीं भेजी जा सकी';
+  @override
+  String attachmentsUndoLeft(int count) => 'वापस नहीं लाए जा सके: $count';
   @override
   String attachmentsUnread(int count) => 'पढ़ी नहीं जा सकीं: $count';
 }
