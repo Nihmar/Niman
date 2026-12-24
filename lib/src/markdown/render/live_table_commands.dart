@@ -146,12 +146,14 @@ final class LiveTableCommands {
       String id,
       String label,
       IconData icon,
-      TableEdit? edit,
-    ) => ContextMenuAction(
+      TableEdit? edit, {
+      bool destructive = false,
+    }) => ContextMenuAction(
       id: 'table-$id',
       label: label,
       icon: icon,
       onPressed: edit == null ? null : () => run(edit),
+      destructive: destructive,
     );
 
     final at = cell;
@@ -202,6 +204,7 @@ final class LiveTableCommands {
                 AppStrings.tableDeleteRow,
                 Icons.delete_outline,
                 TableEdits.deleteRow(table, at),
+                destructive: true,
               ),
             ],
           ],
@@ -271,6 +274,7 @@ final class LiveTableCommands {
                 AppStrings.tableDeleteColumn,
                 Icons.delete_outline,
                 TableEdits.deleteColumn(table, at),
+                destructive: true,
               ),
             ],
           ],

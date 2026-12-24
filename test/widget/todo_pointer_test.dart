@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/todo/todo_controller.dart';
 import 'package:niman/src/todo/todo_list_view.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_pointer_row.dart';
 import 'package:niman/src/ui/todo_section_header.dart';
 import 'package:niman/src/ui/todo_tab.dart';
@@ -240,6 +241,37 @@ void main() {
     expect(source.todoLines, ['a', 'b', 'c']);
     expect(source.doneLines.last, 'x 2026-09-01 d3, fixed');
     expect(source.doneLines, hasLength(3));
+  });
+
+  testWidgets('Delete in the row menu is the error colour', (tester) async {
+    await pumpTab(tester, ['alpha']);
+    await tester.tap(row0, buttons: kSecondaryButton);
+    await settle(tester);
+    final delete = find.byKey(const Key('todo-menu-delete'));
+    final scheme = Theme.of(tester.element(delete)).colorScheme;
+    expect(
+      tester
+          .widget<Text>(
+            find.descendant(
+              of: delete,
+              matching: find.text(AppStrings.todoDeleteAction),
+            ),
+          )
+          .style
+          ?.color,
+      scheme.error,
+    );
+    expect(
+      tester
+          .widget<Icon>(
+            find.descendant(
+              of: delete,
+              matching: find.byIcon(Icons.delete_outline),
+            ),
+          )
+          .color,
+      scheme.error,
+    );
   });
 
   testWidgets('a row menu left open across the removal of its row closes '

@@ -3582,6 +3582,9 @@ final class CatalanStrings extends Strings {
   @override
   String get selectRowAction => 'Selecciona';
   @override
+  String get selectAllInFolderAction =>
+      'Selecciona tots els fitxers de la carpeta';
+  @override
   String get selectionCloseTooltip => 'Tanca la selecció';
   @override
   String get deletedMessage => 'Esborrat';
@@ -7621,6 +7624,8 @@ final class CatalanStrings extends Strings {
   String get shelfSortTitle => 'Títol';
   @override
   String get shelfSortAdded => "Data d'addició";
+  @override
+  String get shelfSortChapters => 'Capítols';
   @override
   String get shelfFilters => 'Filtres';
   @override

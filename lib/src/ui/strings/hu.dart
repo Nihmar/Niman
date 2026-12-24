@@ -3527,6 +3527,8 @@ final class HungarianStrings extends Strings {
   @override
   String get selectRowAction => 'Kijelölés';
   @override
+  String get selectAllInFolderAction => 'A mappa összes fájljának kijelölése';
+  @override
   String get selectionCloseTooltip => 'Kijelölés bezárása';
   @override
   String get deletedMessage => 'Törölve';
@@ -7537,6 +7539,8 @@ final class HungarianStrings extends Strings {
   String get shelfSortTitle => 'Cím';
   @override
   String get shelfSortAdded => 'Hozzáadás dátuma';
+  @override
+  String get shelfSortChapters => 'Fejezetek';
   @override
   String get shelfFilters => 'Szűrők';
   @override

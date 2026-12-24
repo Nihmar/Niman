@@ -3,6 +3,7 @@
 /// so a test answers for them and the shell wires them once.
 library;
 
+import 'package:niman/src/convert/page_epub_export.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 
@@ -15,6 +16,7 @@ final class ExportSeams {
     required this.saveExportFile,
     required this.pickExportFolder,
     required this.wide,
+    this.pageEpub,
   });
 
   /// Prints a page to PDF with a browser engine, when there is one.
@@ -31,4 +33,8 @@ final class ExportSeams {
 
   /// Whether the window is wide: a dialog asks there, a sheet on a phone.
   final bool Function() wide;
+
+  /// Builds a web page directly into its EPUB in one worker; null keeps the
+  /// generic note-then-EPUB path, for a test's fake EPUB seam.
+  final PageEpubExport? pageEpub;
 }

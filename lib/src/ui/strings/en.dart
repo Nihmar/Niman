@@ -3489,6 +3489,8 @@ final class EnglishStrings extends Strings {
   @override
   String get selectRowAction => 'Select';
   @override
+  String get selectAllInFolderAction => 'Select all files in folder';
+  @override
   String get selectionCloseTooltip => 'Close selection';
   @override
   String get deletedMessage => 'Deleted';
@@ -7420,6 +7422,8 @@ final class EnglishStrings extends Strings {
   String get shelfSortTitle => 'Title';
   @override
   String get shelfSortAdded => 'Date added';
+  @override
+  String get shelfSortChapters => 'Chapters';
   @override
   String get shelfFilters => 'Filters';
   @override

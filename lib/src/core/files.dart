@@ -543,6 +543,19 @@ bool isUnder(String parent, String path) {
   return path.startsWith(prefix) && path.length > prefix.length;
 }
 
+/// Whether [path] is strictly inside one of [folders], at any depth (the
+/// root, '', holds every path but itself): a look at each folder above it,
+/// however many [folders] there are.
+bool isUnderAny(Set<String> folders, String path) {
+  if (path.isEmpty) return false;
+  if (folders.contains('')) return true;
+  for (var cut = path.lastIndexOf('/'); cut > 0;) {
+    if (folders.contains(path.substring(0, cut))) return true;
+    cut = path.lastIndexOf('/', cut - 1);
+  }
+  return false;
+}
+
 /// The longest prefix of [path] that is a library-relative directory path,
 /// i.e. its parent path.
 String parentOf(String path) {

@@ -24,14 +24,14 @@ enum TreeSelectionBarShape {
 /// Files pane (#1549). They are [markedBarEntries]: the ones that do not
 /// apply to what is marked are grey, in their places, never left out.
 final class TreeSelectionBar extends StatefulWidget {
-  /// A bar over [marks] whose buttons call [onAction]; [find] reads a marked
-  /// row from the index, to know what can be done to it.
+  /// A bar over [marks] whose buttons call [onAction]; [findAll] reads the
+  /// marked rows from the index, to know what can be done to them.
   ///
   /// With [withCount] — a pane with no header of its own to carry it — the bar
   /// begins with the close button and the count.
   const new({
     required this.marks,
-    required this.find,
+    required this.findAll,
     required this.onAction,
     required this.shape,
     this.withCount = false,
@@ -41,8 +41,8 @@ final class TreeSelectionBar extends StatefulWidget {
   /// The rows marked.
   final TreeMarks marks;
 
-  /// A row as the index has it, or null when it is gone.
-  final Future<Note?> Function(String path) find;
+  /// The marked rows the index holds, by path, read in one batch.
+  final Future<Map<String, Note>> Function(Iterable<String> paths) findAll;
 
   /// Carries out an action on the marked rows, a dialog of it growing from
   /// the anchor. It runs on the shell's context, not the bar's: the bar goes
@@ -112,17 +112,16 @@ final class _TreeSelectionBarState extends State<TreeSelectionBar> {
       for (final path in paths)
         if (!_known.containsKey(path)) path,
     ];
-    final notes = await Future.wait([
-      for (final path in unread) widget.find(path),
-    ]);
-    if (!mounted) return;
-    for (final (index, note) in notes.indexed) {
-      if (note != null) _known[unread[index]] = note;
+    if (unread.isNotEmpty) {
+      final notes = await widget.findAll(unread);
+      if (!mounted) return;
+      for (final path in unread) {
+        if (notes[path] case final note?) _known[path] = note;
+      }
     }
+    final current = widget.marks.toList();
     setState(() {
-      _facts = MarkedFacts([
-        for (final path in widget.marks.toList()) ?_known[path],
-      ]);
+      _facts = MarkedFacts([for (final path in current) ?_known[path]]);
     });
   }
 

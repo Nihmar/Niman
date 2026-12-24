@@ -3487,6 +3487,8 @@ final class EstonianStrings extends Strings {
   @override
   String get selectRowAction => 'Vali';
   @override
+  String get selectAllInFolderAction => 'Vali kõik kaustas olevad failid';
+  @override
   String get selectionCloseTooltip => 'Sulge valik';
   @override
   String get deletedMessage => 'Kustutatud';
@@ -7426,6 +7428,8 @@ final class EstonianStrings extends Strings {
   String get shelfSortTitle => 'Pealkiri';
   @override
   String get shelfSortAdded => 'Lisamise kuupäev';
+  @override
+  String get shelfSortChapters => 'Peatükid';
   @override
   String get shelfFilters => 'Filtrid';
   @override

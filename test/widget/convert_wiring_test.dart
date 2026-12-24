@@ -277,6 +277,26 @@ void main() {
       await dismiss(tester);
     });
 
+    testWidgets('a marked selection is read in one batch, not row by row', (
+      tester,
+    ) async {
+      await openShell(tester, _phone);
+      await tester.longPress(noteRow('alpha.md'));
+      await settle(tester);
+      await tester.tap(key('menu-select'));
+      await settle(tester);
+      await tester.tap(noteRow('bravo.md'));
+      await settle(tester);
+      final finds = session.findCalls;
+      final batches = session.byPathsAsked.length;
+      await tester.tap(key('selection-bar-convert'));
+      await settle(tester);
+      expect(what(tester), AppStrings.convertKindNotes(2));
+      expect(session.findCalls, finds, reason: 'no per-row lookup');
+      expect(session.byPathsAsked.length, greaterThan(batches));
+      await dismiss(tester);
+    });
+
     testWidgets('the selection ends only when the run does start: a dialog '
         'turned back from keeps it', (tester) async {
       await openShell(tester, _phone);

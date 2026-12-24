@@ -35,6 +35,8 @@ final class ShelfHeader extends StatefulWidget {
     required this.onFilter,
     required this.sort,
     required this.onSort,
+    required this.descending,
+    required this.onDescending,
     required this.counts,
     required this.catalogs,
     required this.catalogsOn,
@@ -69,6 +71,12 @@ final class ShelfHeader extends StatefulWidget {
 
   /// Takes the order chosen.
   final ValueChanged<ShelfSort> onSort;
+
+  /// Whether the order runs the other way round.
+  final bool descending;
+
+  /// Takes the direction chosen.
+  final ValueChanged<bool> onDescending;
 
   /// The library's books counted.
   final ShelfCounts counts;
@@ -159,6 +167,8 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
       onFilter: widget.onFilter,
       sort: widget.sort,
       onSort: widget.onSort,
+      descending: widget.descending,
+      onDescending: widget.onDescending,
       counts: widget.counts,
       catalogs: widget.catalogs,
       catalogsOn: widget.catalogsOn,

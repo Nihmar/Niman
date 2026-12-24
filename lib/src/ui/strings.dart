@@ -1987,6 +1987,7 @@ final class AppStrings {
   static String get treeBoxesTitle => _s.treeBoxesTitle;
   static String get treeBoxesSubtitle => _s.treeBoxesSubtitle;
   static String get selectRowAction => _s.selectRowAction;
+  static String get selectAllInFolderAction => _s.selectAllInFolderAction;
   static String get selectionCloseTooltip => _s.selectionCloseTooltip;
   static String get deletedMessage => _s.deletedMessage;
   static String deleteForeverConfirm(String name) =>
@@ -3607,6 +3608,7 @@ final class AppStrings {
   static String get shelfSortUnread => _s.shelfSortUnread;
   static String get shelfSortTitle => _s.shelfSortTitle;
   static String get shelfSortAdded => _s.shelfSortAdded;
+  static String get shelfSortChapters => _s.shelfSortChapters;
   static String get shelfFilters => _s.shelfFilters;
   static String get shelfClearFilters => _s.shelfClearFilters;
   static String get shelfNoBooks => _s.shelfNoBooks;

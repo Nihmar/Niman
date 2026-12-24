@@ -9,12 +9,18 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:niman/src/convert/convert_env.dart';
+import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/convert/convert_reasons.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/convert/convert_spec.dart';
 import 'package:niman/src/convert/convert_step.dart';
+import 'package:niman/src/convert/note_file_builder.dart' show ConvertBuilt;
+import 'package:niman/src/convert/page_epub_export.dart';
 import 'package:niman/src/convert/steps/build_cut_by_pause.dart';
 import 'package:niman/src/convert/steps/file_delivery.dart';
+import 'package:niman/src/export/epub_note_writer.dart'
+    show EpubExportCancelled;
+import 'package:niman/src/export/export_note.dart';
 import 'package:niman/src/export/files/export_failure.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
 
@@ -63,24 +69,38 @@ final class PageFileStep implements ConvertStep {
   }
 
   Future<ConvertStepResult> _convert(ConvertStepHost host) async {
-    HtmlNoteInMemory? ready = await _note(host);
-    final built = await buildCutByPause(host, () async {
-      // A build spends the note's pictures: one cut short by a pause is
-      // made again from the page.
-      final note = ready ?? await _note(host);
-      ready = null;
-      return await env.builder.build(
-        format: spec.format.export,
-        path: note.path,
-        root: env.root,
-        readText: () async => note.text,
-        readBytes: () async => utf8.encode(note.text),
-        held: note.pictures,
-        isCancelled: () => _stopped,
-        onPdfProgress: (report) =>
-            host.progress(0, 1, spec.source.label, part: secondHalfOf(report)),
+    final ConvertBuilt? built;
+    final pageEpub = env.builder.pageEpub;
+    if (spec.format == ConvertNoteFormat.epub && pageEpub != null) {
+      built = await buildCutByPause(
+        host,
+        () => _buildPageEpub(host, pageEpub),
+        stopped: () => _stopped,
       );
-    }, stopped: () => _stopped);
+    } else {
+      HtmlNoteInMemory? ready = await _note(host);
+      built = await buildCutByPause(host, () async {
+        // A build spends the note's pictures: one cut short by a pause is
+        // made again from the page.
+        final note = ready ?? await _note(host);
+        ready = null;
+        return await env.builder.build(
+          format: spec.format.export,
+          path: note.path,
+          root: env.root,
+          readText: () async => note.text,
+          readBytes: () async => utf8.encode(note.text),
+          held: note.pictures,
+          isCancelled: () => _stopped,
+          onPdfProgress: (report) => host.progress(
+            0,
+            1,
+            spec.source.label,
+            part: secondHalfOf(report),
+          ),
+        );
+      }, stopped: () => _stopped);
+    }
     if (built == null || _stopped) {
       return ConvertStepResult.notRun(names, units);
     }
@@ -98,6 +118,37 @@ final class PageFileStep implements ConvertStep {
       drawn: !built.selectable,
       engineFailure: built.engineFailure,
     );
+  }
+
+  Future<ConvertBuilt?> _buildPageEpub(
+    ConvertStepHost host,
+    PageEpubExport pageEpub,
+  ) async {
+    final ExportPayload? payload;
+    try {
+      payload = await pageEpub(
+        page: (
+          source: spec.source.path,
+          name: spec.source.name,
+          parent: '',
+          attachments: env.attachments,
+          linkType: env.linkType,
+          extent: HtmlExtent.article,
+          importedOn: null,
+          book: spec.asBook ? HtmlBookSplit.oneNote : null,
+          words: env.words,
+        ),
+        language: env.language,
+        kanban: env.builder.kanban,
+        isCancelled: () => _stopped,
+        todoBlocks: env.builder.todoBlocks,
+        onProgress: (what, part) => host.progress(0, 1, what, part: part),
+      );
+    } on EpubExportCancelled {
+      return null;
+    }
+    if (payload == null) return null;
+    return (payload: payload, selectable: true, engineFailure: null);
   }
 
   /// The page as a note in memory; throws [HtmlConvertCancelled] when the

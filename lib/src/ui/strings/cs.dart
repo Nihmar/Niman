@@ -3532,6 +3532,8 @@ final class CzechStrings extends Strings {
   @override
   String get selectRowAction => 'Vybrat';
   @override
+  String get selectAllInFolderAction => 'Vybrat všechny soubory ve složce';
+  @override
   String get selectionCloseTooltip => 'Zavřít výběr';
   @override
   String get deletedMessage => 'Smazáno';
@@ -7522,6 +7524,8 @@ final class CzechStrings extends Strings {
   String get shelfSortTitle => 'Název';
   @override
   String get shelfSortAdded => 'Datum přidání';
+  @override
+  String get shelfSortChapters => 'Kapitoly';
   @override
   String get shelfFilters => 'Filtry';
   @override

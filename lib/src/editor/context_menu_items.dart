@@ -34,6 +34,7 @@ final class ContextMenuAction extends ContextMenuItem {
     this.leads = false,
     this.word = false,
     this.shortcut,
+    this.destructive = false,
   });
 
   /// What it does, or null when it does not apply.
@@ -58,6 +59,9 @@ final class ContextMenuAction extends ContextMenuItem {
   /// The keys that do the same without the menu, written at the desktop
   /// row's end.
   final String? shortcut;
+
+  /// Whether it destroys what it acts on: drawn in the error colour.
+  final bool destructive;
 }
 
 /// A submenu: its actions, in sections set apart.

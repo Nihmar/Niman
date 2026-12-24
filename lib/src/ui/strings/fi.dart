@@ -3547,6 +3547,9 @@ final class FinnishStrings extends Strings {
   @override
   String get selectRowAction => 'Valitse';
   @override
+  String get selectAllInFolderAction =>
+      'Valitse kaikki kansiossa olevat tiedostot';
+  @override
   String get selectionCloseTooltip => 'Sulje valinta';
   @override
   String get deletedMessage => 'Poistettu';
@@ -7551,6 +7554,8 @@ final class FinnishStrings extends Strings {
   String get shelfSortTitle => 'Nimeke';
   @override
   String get shelfSortAdded => 'Lisäyspäivä';
+  @override
+  String get shelfSortChapters => 'Luvut';
   @override
   String get shelfFilters => 'Suodattimet';
   @override

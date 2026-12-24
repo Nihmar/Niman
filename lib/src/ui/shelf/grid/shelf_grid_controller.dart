@@ -41,6 +41,7 @@ final class ShelfGridController extends ChangeNotifier {
 
   ShelfFilter _filter = ShelfFilter.none;
   ShelfSort _sort = ShelfSort.lastRead;
+  bool _descending = ShelfSort.lastRead.descending;
   List<ShelfItem> _items = const [];
   List<ShelfItem> _reading = const [];
   ShelfCounts _counts = ShelfCounts.none;
@@ -78,6 +79,16 @@ final class ShelfGridController extends ChangeNotifier {
   set sort(ShelfSort value) {
     if (value == _sort) return;
     _sort = value;
+    // Each order starts in its own direction; the toggle turns it over.
+    _descending = value.descending;
+    _restart();
+  }
+
+  /// Whether the order runs the other way round.
+  bool get descending => _descending;
+  set descending(bool value) {
+    if (value == _descending) return;
+    _descending = value;
     _restart();
   }
 
@@ -168,7 +179,12 @@ final class ShelfGridController extends ChangeNotifier {
           ? pageSize
           : _items.length;
       final (page, counts, reading) = await (
-        source.page(filter: _filter, sort: _sort, limit: limit),
+        source.page(
+          filter: _filter,
+          sort: _sort,
+          descending: _descending,
+          limit: limit,
+        ),
         source.counts(),
         _readingOf(source),
       ).wait;
@@ -253,6 +269,7 @@ final class ShelfGridController extends ChangeNotifier {
         final page = await source.page(
           filter: _filter,
           sort: _sort,
+          descending: _descending,
           after: after,
         );
         if (_disposed || epoch != _epoch) return;

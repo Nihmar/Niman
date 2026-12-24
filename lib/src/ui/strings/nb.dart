@@ -3510,6 +3510,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get selectRowAction => 'Velg';
   @override
+  String get selectAllInFolderAction => 'Velg alle filer i mappen';
+  @override
   String get selectionCloseTooltip => 'Lukk utvalg';
   @override
   String get deletedMessage => 'Slettet';
@@ -7485,6 +7487,8 @@ final class NorwegianStrings extends Strings {
   String get shelfSortTitle => 'Tittel';
   @override
   String get shelfSortAdded => 'Dato lagt til';
+  @override
+  String get shelfSortChapters => 'Kapitler';
   @override
   String get shelfFilters => 'Filtre';
   @override

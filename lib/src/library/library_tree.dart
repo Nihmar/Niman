@@ -68,4 +68,9 @@ abstract interface class LibraryTree {
   /// it. What a tab holds open on one closes when the workspace loads
   /// (#289).
   Future<Set<String>> missingPaths(Iterable<String> paths);
+
+  /// The indexed rows at [paths], keyed by path, read in batches: a path
+  /// the index does not hold is absent from the map. One query per batch of
+  /// paths instead of one per path, so marking thousands of rows stays fast.
+  Future<Map<String, Note>> byPaths(Iterable<String> paths);
 }

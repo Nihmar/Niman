@@ -3494,6 +3494,8 @@ final class LatvianStrings extends Strings {
   @override
   String get selectRowAction => 'Atlasīt';
   @override
+  String get selectAllInFolderAction => 'Atlasīt visus mapes esošos failus';
+  @override
   String get selectionCloseTooltip => 'Aizvērt atlasi';
   @override
   String get deletedMessage => 'Dzēsts';
@@ -7487,6 +7489,8 @@ final class LatvianStrings extends Strings {
   String get shelfSortTitle => 'Nosaukums';
   @override
   String get shelfSortAdded => 'Pievienošanas datums';
+  @override
+  String get shelfSortChapters => 'Nodaļas';
   @override
   String get shelfFilters => 'Filtri';
   @override

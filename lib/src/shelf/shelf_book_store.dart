@@ -88,64 +88,68 @@ final class ShelfBookStore {
 
   /// Writes [details] for the file of [job]; false when the row is not as the
   /// job found it, and nothing was written.
-  Future<bool> write(ShelfBookJob job, BookDetails details) =>
-      _db.transaction(() async {
-        final authors = _authorsOf(details);
-        final title = _text(details.title);
-        final series = _text(details.series);
-        final index = series == null ? null : _text(details.seriesIndex);
-        final publisher = _text(details.publisher);
-        final year = details.year;
-        final written = await _db.customUpdate(
-          'UPDATE $shelfBooksTable SET state = $shelfBookRead, title = ?, '
-          'title_key = coalesce(?, '
-          '(SELECT name_key FROM notes WHERE notes.id = $shelfBooksTable.id)), '
-          'authors = ?, author_key = ?, series = ?, series_key = ?, '
-          'series_index = ?, series_index_key = ?, language = ?, '
-          'identifier = ?, fingerprint = ?, year = ?, year_key = ?, '
-          'publisher = ?, publisher_key = ?, chapters = ? $_asFound',
-          variables: [
-            Variable<String>(title),
-            Variable<String>(title == null ? null : nameSortKey(title)),
-            Variable<String>(
-              authors.isEmpty
-                  ? null
-                  : jsonEncode([for (final author in authors) author.name]),
-            ),
-            Variable.withString(
-              authors.isEmpty ? shelfNoKey : authors.first.sortKey,
-            ),
-            Variable<String>(series),
-            Variable.withString(
-              series == null ? shelfNoKey : nameSortKey(series),
-            ),
-            Variable<String>(index),
-            Variable.withString(index == null ? '' : nameSortKey(index)),
-            Variable<String>(_text(details.language)),
-            Variable<String>(_text(details.identifier)),
-            Variable<String>(details.fingerprint),
-            Variable<int>(year),
-            Variable.withInt(year == null ? shelfNoYearKey : -year),
-            Variable<String>(publisher),
-            Variable<String>(publisher == null ? null : nameSortKey(publisher)),
-            Variable<int>(details.chapters),
-            ..._asFoundArgs(job),
-          ],
-        );
-        if (written == 0) return false;
-        await _db.customStatement(
-          'DELETE FROM $shelfAuthorsTable WHERE book_id = ?',
-          [job.id],
-        );
-        for (final (place, author) in authors.indexed) {
-          await _db.customStatement(
-            'INSERT INTO $shelfAuthorsTable (book_id, place, name, name_key) '
-            'VALUES (?, ?, ?, ?)',
-            [job.id, place, author.name, author.sortKey],
-          );
-        }
-        return true;
-      });
+  Future<bool> write(
+    ShelfBookJob job,
+    BookDetails details,
+  ) => _db.transaction(() async {
+    final authors = _authorsOf(details);
+    final title = _text(details.title);
+    final series = _text(details.series);
+    final index = series == null ? null : _text(details.seriesIndex);
+    final publisher = _text(details.publisher);
+    final year = details.year;
+    final written = await _db.customUpdate(
+      'UPDATE $shelfBooksTable SET state = $shelfBookRead, title = ?, '
+      'title_key = coalesce(?, '
+      '(SELECT name_key FROM notes WHERE notes.id = $shelfBooksTable.id)), '
+      'authors = ?, author_key = ?, series = ?, series_key = ?, '
+      'series_index = ?, series_index_key = ?, language = ?, '
+      'identifier = ?, fingerprint = ?, year = ?, year_key = ?, '
+      'publisher = ?, publisher_key = ?, chapters = ?, '
+      'chapters_key = ? $_asFound',
+      variables: [
+        Variable<String>(title),
+        Variable<String>(title == null ? null : nameSortKey(title)),
+        Variable<String>(
+          authors.isEmpty
+              ? null
+              : jsonEncode([for (final author in authors) author.name]),
+        ),
+        Variable.withString(
+          authors.isEmpty ? shelfNoKey : authors.first.sortKey,
+        ),
+        Variable<String>(series),
+        Variable.withString(series == null ? shelfNoKey : nameSortKey(series)),
+        Variable<String>(index),
+        Variable.withString(index == null ? '' : nameSortKey(index)),
+        Variable<String>(_text(details.language)),
+        Variable<String>(_text(details.identifier)),
+        Variable<String>(details.fingerprint),
+        Variable<int>(year),
+        Variable.withInt(year == null ? shelfNoYearKey : -year),
+        Variable<String>(publisher),
+        Variable<String>(publisher == null ? null : nameSortKey(publisher)),
+        Variable<int>(details.chapters),
+        Variable.withInt(
+          details.chapters == null ? shelfNoChaptersKey : -details.chapters!,
+        ),
+        ..._asFoundArgs(job),
+      ],
+    );
+    if (written == 0) return false;
+    await _db.customStatement(
+      'DELETE FROM $shelfAuthorsTable WHERE book_id = ?',
+      [job.id],
+    );
+    for (final (place, author) in authors.indexed) {
+      await _db.customStatement(
+        'INSERT INTO $shelfAuthorsTable (book_id, place, name, name_key) '
+        'VALUES (?, ?, ?, ?)',
+        [job.id, place, author.name, author.sortKey],
+      );
+    }
+    return true;
+  });
 
   /// Says the file of [job] cannot be read: it is not tried again until it
   /// changes, and keeps what was read of it before. False as in [write].

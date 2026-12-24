@@ -3581,6 +3581,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get selectRowAction => 'Вибрати';
   @override
+  String get selectAllInFolderAction => 'Вибрати всі файли в папці';
+  @override
   String get selectionCloseTooltip => 'Закрити вибір';
   @override
   String get deletedMessage => 'Видалено';
@@ -7605,6 +7607,8 @@ final class UkrainianStrings extends Strings {
   String get shelfSortTitle => 'Назва';
   @override
   String get shelfSortAdded => 'Дата додавання';
+  @override
+  String get shelfSortChapters => 'Розділи';
   @override
   String get shelfFilters => 'Фільтри';
   @override
