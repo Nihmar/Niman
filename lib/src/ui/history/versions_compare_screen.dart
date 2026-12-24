@@ -6,9 +6,12 @@ import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/diff/diff_view.dart';
 import 'package:niman/src/ui/history/history_labels.dart';
+import 'package:niman/src/ui/history/whiteboard_compare_view.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/ui/window_controller.dart';
+import 'package:niman/src/whiteboard/whiteboard_compare.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
 /// Two versions of a note against each other (#1467): what changed from the
@@ -130,6 +133,13 @@ final class _VersionsCompareScreenState extends State<VersionsCompareScreen> {
           ? Center(child: Text(AppStrings.historyLoadFailed))
           : oldText == null || newText == null
           ? const Center(child: CircularProgressIndicator())
+          : isWhiteboardPath(widget.path) &&
+                WhiteboardComparison.compare(oldText, newText) != null
+          ? WhiteboardCompareView(
+              key: const Key('history-whiteboard-compare'),
+              oldText: oldText,
+              newText: newText,
+            )
           : DiffView(
               key: const Key('history-versions-diff'),
               oldText: oldText,

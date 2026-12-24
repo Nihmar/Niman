@@ -6385,6 +6385,10 @@ final class BosnianStrings extends Strings {
   @override
   String get whiteboardFit => 'Prilagodi ekranu';
   @override
+  String get whiteboardCards => 'Cards';
+  @override
+  String get whiteboardArrows => 'Arrows';
+  @override
   String get whiteboardTurnUndoNotice =>
       'The card is text again; the note stays in the library.';
   @override

@@ -6238,6 +6238,10 @@ final class HindiStrings extends Strings {
   @override
   String get whiteboardFit => 'स्क्रीन में फ़िट करें';
   @override
+  String get whiteboardCards => 'Cards';
+  @override
+  String get whiteboardArrows => 'Arrows';
+  @override
   String get whiteboardTurnUndoNotice =>
       'The card is text again; the note stays in the library.';
   @override

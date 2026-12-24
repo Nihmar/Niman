@@ -3024,6 +3024,8 @@ final class AppStrings {
   static String get whiteboardUnreadable => _s.whiteboardUnreadable;
   static String get whiteboardAddText => _s.whiteboardAddText;
   static String get whiteboardFit => _s.whiteboardFit;
+  static String get whiteboardCards => _s.whiteboardCards;
+  static String get whiteboardArrows => _s.whiteboardArrows;
   static String get whiteboardTurnUndoNotice => _s.whiteboardTurnUndoNotice;
   static String get whiteboardOutsideGroups => _s.whiteboardOutsideGroups;
   static String get whiteboardNoteMissing => _s.whiteboardNoteMissing;

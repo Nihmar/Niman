@@ -1,0 +1,55 @@
+// How two versions of a whiteboard differ (#1608, #1610): cards and arrows
+// added, removed and changed, not lines of JSON.
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/whiteboard/whiteboard_compare.dart';
+
+const _board = '''
+{
+  "nodes": [
+    {"id":"a","type":"text","text":"Edges","x":32,"y":32,"width":160,"height":96,"unknown":1},
+    {"id":"b","type":"text","text":"Moves","x":256,"y":128,"width":192,"height":128}
+  ],
+  "edges": [
+    {"id":"edge-1","fromNode":"a","toNode":"b","label":"so"}
+  ]
+}
+''';
+
+void main() {
+  test('two whiteboard versions are compared by cards and arrows', () {
+    const newer = '''
+{
+  "nodes": [
+    {"id":"a","type":"text","text":"Changed","x":32,"y":32,"width":160,"height":96},
+    {"id":"c","type":"text","text":"New","x":100,"y":100,"width":100,"height":80}
+  ],
+  "edges": [
+    {"id":"edge-1","fromNode":"a","toNode":"b","label":"there"}
+  ]
+}
+''';
+    final comparison = WhiteboardComparison.compare(_board, newer)!;
+    expect(comparison.identical, isFalse);
+    final a = comparison.cards.singleWhere((c) => c.id == 'a');
+    expect(a.kind, WhiteboardChangeKind.changed);
+    expect(a.fields, ['text', 'unknown']);
+    final b = comparison.cards.singleWhere((c) => c.id == 'b');
+    expect(b.kind, WhiteboardChangeKind.removed);
+    final c = comparison.cards.singleWhere((c) => c.id == 'c');
+    expect(c.kind, WhiteboardChangeKind.added);
+    final edge = comparison.edges.single;
+    expect(edge.kind, WhiteboardChangeKind.changed);
+    expect(edge.fields, contains('label'));
+    expect(WhiteboardComparison.compare(_board, _board)!.identical, isTrue);
+    expect(WhiteboardComparison.compare('{', _board), isNull);
+  });
+  test('a whiteboard compared with itself has no changes', () {
+    expect(WhiteboardComparison.compare(_board, _board)!.identical, isTrue);
+  });
+
+  test('a file that is not JSON Canvas cannot be compared by cards', () {
+    expect(WhiteboardComparison.compare('{', _board), isNull);
+    expect(WhiteboardComparison.compare(_board, '['), isNull);
+  });
+}

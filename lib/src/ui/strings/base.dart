@@ -3324,6 +3324,8 @@ abstract base class Strings {
   String get whiteboardUnreadable;
   String get whiteboardAddText;
   String get whiteboardFit;
+  String get whiteboardCards;
+  String get whiteboardArrows;
   String get whiteboardTurnUndoNotice;
   String get whiteboardOutsideGroups;
   String get whiteboardNoteMissing;
