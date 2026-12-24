@@ -20,6 +20,7 @@ final class LinksToNoteList extends StatelessWidget {
   const new({
     required this.controller,
     required this.onOpenNote,
+    this.onOpenAt,
     this.footer,
     super.key,
   });
@@ -29,6 +30,9 @@ final class LinksToNoteList extends StatelessWidget {
 
   /// Opens the note at a library-relative path.
   final ValueChanged<String> onOpenNote;
+
+  /// Opens the referrer at a card of a whiteboard, when it is one (#1612).
+  final void Function(String path, String anchor)? onOpenAt;
 
   /// What follows the rows, in the same scroll: the unlinked mentions
   /// (#1461).
@@ -95,7 +99,14 @@ final class LinksToNoteList extends StatelessWidget {
               key: ValueKey('$path|${referrer.revision}'),
               referrer: referrer,
               read: () => source.mentionIn(referrer.path, path),
-              onTap: () => onOpenNote(referrer.path),
+              onTap: (anchor) {
+                final at = onOpenAt;
+                if (anchor != null && at != null) {
+                  at(referrer.path, anchor);
+                } else {
+                  onOpenNote(referrer.path);
+                }
+              },
             );
           },
         );
@@ -118,7 +129,7 @@ final class _ReferrerRow extends StatefulWidget {
 
   /// Reads what the referrer says: called once, when the row is built.
   final Future<Mention> Function() read;
-  final VoidCallback onTap;
+  final void Function(String? anchor) onTap;
 
   @override
   State<_ReferrerRow> createState() => _ReferrerRowState();
@@ -154,7 +165,7 @@ final class _ReferrerRowState extends State<_ReferrerRow> {
     final mention = _mention;
     return InkWell(
       key: Key('links-to-note-row-$path'),
-      onTap: widget.onTap,
+      onTap: () => widget.onTap(_mention?.anchor),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: Column(

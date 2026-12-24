@@ -6402,6 +6402,190 @@ final class DutchStrings extends Strings {
   @override
   String get newKanbanDefault => 'Mijn bord';
   @override
+  String get featureNameWhiteboards => 'Whiteboards';
+  @override
+  String get featureAboutWhiteboards =>
+      'Een vrij oppervlak van kaarten en pijlen';
+  @override
+  String get newWhiteboardHere => 'Nieuw whiteboard hier';
+  @override
+  String get newWhiteboardTitle => 'Nieuw whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Mijn whiteboard';
+  @override
+  String get whiteboardChangedSize => 'Formaat gewijzigd';
+  @override
+  String get whiteboardChangedText => 'Tekst gewijzigd';
+  @override
+  String get whiteboardChangedColor => 'Kleur gewijzigd';
+  @override
+  String get whiteboardChangedName => 'Hernoemd';
+  @override
+  String get whiteboardChangedFile => 'Een ander bestand';
+  @override
+  String get whiteboardChangedPart => 'Een ander deel van het bestand';
+  @override
+  String get whiteboardChangedAddress => 'Een ander adres';
+  @override
+  String get whiteboardChangedBackground => 'Achtergrond gewijzigd';
+  @override
+  String get whiteboardChangedKind => 'Een ander soort kaart';
+  @override
+  String get whiteboardChangedOther => 'Andere gegevens gewijzigd';
+  @override
+  String get whiteboardChangedLabel => 'Label gewijzigd';
+  @override
+  String get whiteboardChangedCards => 'Tussen andere kaarten';
+  @override
+  String get whiteboardChangedEnds => 'Zijden of uiteinden gewijzigd';
+  @override
+  String get whiteboardEmpty => 'Dit whiteboard is leeg.';
+  @override
+  String get whiteboardUnreadable => 'Dit whiteboard kon niet worden gelezen.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '‘$name’: een tekst is op twee plaatsen gewijzigd. Beide zijn bewaard, '
+      'naast elkaar.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Een ander programma heeft dit whiteboard gewijzigd. Die versie is '
+      'bewaard in de geschiedenis.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Dit whiteboard kon niet worden opgeslagen. Niman probeert het opnieuw.';
+  @override
+  String get whiteboardGone =>
+      'Dit whiteboard staat niet meer op de schijf. De inhoud blijft hier '
+      'bewaard.';
+  @override
+  String get whiteboardSaveAgain => 'Opnieuw opslaan';
+  @override
+  String get whiteboardAddText => 'Tekstkaart toevoegen';
+  @override
+  String get whiteboardFit => 'Passend maken';
+  @override
+  String get whiteboardCards => 'Kaarten';
+  @override
+  String get whiteboardArrows => 'Pijlen';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'De kaart is weer tekst; de notitie blijft in de bibliotheek.';
+  @override
+  String get whiteboardOutsideGroups => 'Buiten de groepen';
+  @override
+  String get whiteboardNoteMissing => 'Notitie niet gevonden';
+  @override
+  String get whiteboardLookFor => 'Zoeken';
+  @override
+  String whiteboardInGroup(String group) => 'In $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Pijl naar $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Pijl vanaf $names';
+  @override
+  String whiteboardArrowBoth(String names) =>
+      'Pijl in beide richtingen met $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Lijn naar $names';
+  @override
+  String get whiteboardConnectCard => 'Verbinden met een andere kaart';
+  @override
+  String get whiteboardMoveToGroup => 'Naar een andere groep verplaatsen';
+  @override
+  String get whiteboardAddToGroup => 'Hier een kaart toevoegen';
+  @override
+  String get whiteboardAddHere => 'In het midden van het scherm toevoegen';
+  @override
+  String get whiteboardAddLibraryNote =>
+      'Notitie of bestand uit de bibliotheek';
+  @override
+  String get whiteboardAddSystemFile => 'Afbeelding of bestand';
+  @override
+  String get whiteboardAddFromLibrary => 'Notitie of bestand toevoegen';
+  @override
+  String get whiteboardFindFile => 'Notities en bestanden zoeken';
+  @override
+  String get whiteboardAlreadyHere => 'Staat al op dit whiteboard';
+  @override
+  String get whiteboardEditText => 'Tekst bewerken';
+  @override
+  String get whiteboardFileMissing => 'Bestand niet gevonden';
+  @override
+  String get whiteboardKindText => 'Tekst';
+  @override
+  String get whiteboardKindNote => 'Notitie';
+  @override
+  String get whiteboardKindPicture => 'Afbeelding';
+  @override
+  String get whiteboardKindBook => 'Boek';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Strip';
+  @override
+  String get whiteboardKindAudio => 'Audio';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Whiteboard';
+  @override
+  String get whiteboardKindFile => 'Bestand';
+  @override
+  String get whiteboardKindPage => 'Webpagina';
+  @override
+  String get whiteboardKindGroup => 'Groep';
+  @override
+  String get whiteboardKindOther => 'Kaart';
+  @override
+  String get whiteboardEmptyText => 'Lege tekst';
+  @override
+  String get whiteboardUnnamedGroup => 'Groep zonder naam';
+  @override
+  String get whiteboardOpenAddressTitle => 'Openen met een andere app?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Dit adres is geen webpagina. Een andere app opent het:';
+  @override
+  String get whiteboardConnectPrompt =>
+      'Tik op de kaart waar hij naartoe leidt';
+  @override
+  String get whiteboardAddCard => 'Toevoegen';
+  @override
+  String get whiteboardGroupName => 'Naam van de groep';
+  @override
+  String get whiteboardArrowLabel => 'Label van de pijl';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Pijl van ‘$from’ naar ‘$to’';
+  @override
+  String get whiteboardArrowHeadStart => 'Punt aan het begin';
+  @override
+  String get whiteboardArrowHeadEnd => 'Punt aan het einde';
+  @override
+  String get whiteboardConnect => 'Verbinden';
+  @override
+  String whiteboardConnectFrom(String name) => 'Vanaf ‘$name’';
+  @override
+  String get whiteboardBringToFront => 'Naar voren halen';
+  @override
+  String get whiteboardSendToBack => 'Naar achteren sturen';
+  @override
+  String get whiteboardTurnIntoNote => 'Omzetten in een notitie';
+  @override
+  String get whiteboardCopyCards => 'Kaarten kopiëren';
+  @override
+  String get whiteboardPaste => 'Plakken';
+  @override
+  String get whiteboardColorCyan => 'Cyaan';
+  @override
+  String get whiteboardZoomTo100 => 'Zoomen naar 100%';
+  @override
+  String get whiteboardNameNewNote => 'Naam van de notitie';
+  @override
+  String get whiteboardWebAddress => 'Adres van de pagina';
+  @override
+  String get whiteboardSelectionLabel => 'Wat geselecteerd is';
+  @override
   String get kanbanColumnTodo => 'Te doen';
   @override
   String get kanbanColumnDoing => 'Bezig';

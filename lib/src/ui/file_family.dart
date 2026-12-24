@@ -50,6 +50,9 @@ enum FileFamily {
   /// A word processor's document.
   document(Icons.article_outlined, Icons.article),
 
+  /// A whiteboard: a JSON Canvas file (`.canvas`).
+  whiteboard(Icons.dashboard_outlined, Icons.dashboard),
+
   /// A presentation.
   slides(Icons.slideshow_outlined, Icons.slideshow),
 

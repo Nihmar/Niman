@@ -5,6 +5,7 @@ import 'package:niman/src/db/shelf_books_table.dart' as shelf;
 import 'package:niman/src/db/stem_state.dart';
 import 'package:niman/src/db/stem_trigrams.dart' as stem_trigrams;
 import 'package:niman/src/db/tag_counts.dart' as tag_counts;
+import 'package:niman/src/db/whiteboard_index_table.dart' as whiteboard;
 import 'package:niman/src/links/link_kind.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite3;
 
@@ -441,7 +442,8 @@ class IndexDatabase extends _$IndexDatabase {
   /// has to say it in these words for the planner to prove the index covers
   /// it.
   static const String filesWhere =
-      "is_dir = 0 AND lower(substr(name, -3)) <> '.md'";
+      "is_dir = 0 AND lower(substr(name, -3)) <> '.md' "
+      "AND lower(substr(name, -7)) <> '.canvas'";
 
   /// The files that are not notes, the largest first: a partial index, so
   /// the attachments of a library are paged and counted without reading its
@@ -481,6 +483,26 @@ class IndexDatabase extends _$IndexDatabase {
   /// answers.
   Future<void> ensurePinnedIndex() => customStatement(_createPinnedIndex);
 
+  /// Builds the `notes_files` index (#1579) as [filesWhere] has it now, on a
+  /// file from before it or from before its rows changed: the whiteboards
+  /// left it (#1612). `IF NOT EXISTS` keeps the old one, which would answer
+  /// from more rows than a query asks for; one SQLite kept word for word is
+  /// left alone.
+  Future<void> ensureFilesIndex() async {
+    final kept = await customSelect(
+      "SELECT sql FROM sqlite_master WHERE type = 'index' "
+      "AND name = 'notes_files'",
+    ).getSingleOrNull();
+    if (kept?.read<String?>('sql') ==
+        _createFilesIndex.replaceFirst('IF NOT EXISTS ', '')) {
+      return;
+    }
+    await transaction(() async {
+      await customStatement('DROP INDEX IF EXISTS notes_files');
+      await customStatement(_createFilesIndex);
+    });
+  }
+
   /// Builds the tag counts (#692) on a file from before them, the way
   /// [ensureRecentIndex] builds its index, and for the same reason.
   Future<void> ensureTagCounts() => tag_counts.ensureTagCounts(this);
@@ -494,6 +516,10 @@ class IndexDatabase extends _$IndexDatabase {
   /// from the files on hand; nothing when it has them. Until they exist the
   /// Shelf has no grid to draw.
   Future<void> ensureShelfBooks() => shelf.ensureShelfBooks(this);
+
+  /// Builds the whiteboards' link queue (#1612) on a file from before it;
+  /// nothing where it has it. Until it exists whiteboards have no links.
+  Future<void> ensureWhiteboards() => whiteboard.ensureWhiteboardIndex(this);
 
   /// Builds the attachments of the manager (#1580) on a file from before them,
   /// filled from the files on hand; nothing when it has them.
@@ -511,6 +537,7 @@ class IndexDatabase extends _$IndexDatabase {
     tag_counts.tagCountsTable,
     shelf.shelfAuthorsTable,
     shelf.shelfBooksTable,
+    whiteboard.whiteboardIndexTable,
     attachments.attachmentsTable,
     'pending_links',
     'dangling_links',
@@ -538,6 +565,7 @@ class IndexDatabase extends _$IndexDatabase {
     await tag_counts.createTagCounts(db);
     await stem_trigrams.createStemTrigrams(db);
     await shelf.createShelfBooks(db);
+    await whiteboard.createWhiteboardIndex(db);
     await attachments.createAttachments(db);
   }
 

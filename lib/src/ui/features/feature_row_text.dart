@@ -27,6 +27,7 @@ IconData featureIcon(LibraryFeature feature) => switch (feature) {
   LibraryFeature.kindSlides => Icons.slideshow_outlined,
   LibraryFeature.kindFlashcards => Icons.style_outlined,
   LibraryFeature.kindKanban => Icons.view_kanban_outlined,
+  LibraryFeature.whiteboards => Icons.dashboard_outlined,
   LibraryFeature.readers => Icons.menu_book_outlined,
   LibraryFeature.annotations => Icons.border_color_outlined,
   LibraryFeature.catalogs => Icons.cloud_outlined,
@@ -52,6 +53,7 @@ String featureAbout(LibraryFeature feature) => switch (feature) {
   LibraryFeature.kindSlides => AppStrings.featureAboutSlides,
   LibraryFeature.kindFlashcards => AppStrings.featureAboutFlashcards,
   LibraryFeature.kindKanban => AppStrings.featureAboutKanban,
+  LibraryFeature.whiteboards => AppStrings.featureAboutWhiteboards,
   LibraryFeature.readers => AppStrings.featureAboutReaders,
   LibraryFeature.annotations => AppStrings.featureAboutAnnotations,
   LibraryFeature.catalogs => AppStrings.featureAboutCatalogs,
@@ -77,7 +79,8 @@ String featureOffLine(LibraryFeature feature) => switch (feature) {
   LibraryFeature.kindAudio ||
   LibraryFeature.kindSlides ||
   LibraryFeature.kindFlashcards ||
-  LibraryFeature.kindKanban => AppStrings.featureOffKind,
+  LibraryFeature.kindKanban ||
+  LibraryFeature.whiteboards => AppStrings.featureOffKind,
   LibraryFeature.transcription => AppStrings.featureOffTranscription,
   LibraryFeature.readers => AppStrings.featureOffReaders,
   LibraryFeature.annotations => AppStrings.featureOffAnnotations,

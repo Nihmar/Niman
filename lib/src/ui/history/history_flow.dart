@@ -37,12 +37,18 @@ Future<void> openNoteHistory(
     _log.warning('open history "$path": saving open notes failed: $e');
   }
   final limit = await session.librarySettings.historyVersions;
+  final links = await session.linkSource;
   if (!context.mounted) return;
   final restored = await Navigator.push<HistoryVersion>(
     context,
     MaterialPageRoute(
-      builder: (context) =>
-          NoteHistoryScreen(ops: ops, path: path, limit: limit, window: window),
+      builder: (context) => NoteHistoryScreen(
+        ops: ops,
+        path: path,
+        limit: limit,
+        links: links,
+        window: window,
+      ),
     ),
   );
   if (restored == null || !context.mounted) return;

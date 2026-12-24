@@ -9,6 +9,8 @@ import 'package:niman/src/links/index_changes.dart';
 import 'package:niman/src/links/link_spot_slices.dart';
 import 'package:niman/src/links/mentions.dart';
 import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/whiteboard/whiteboard_mentions.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 
 /// Lists who links to a note and reads what they say.
 abstract interface class MentionSource implements IndexChanges {
@@ -28,13 +30,23 @@ abstract interface class MentionSource implements IndexChanges {
 /// [MentionSource] over the `note_links` edges and the referrers' files.
 final class MentionReader implements MentionSource {
   /// Reads the edges of [_db], finds mentions with [_resolver] in the links
-  /// [_readSpots] gives for a slice of a note (off the UI isolate; null reads
-  /// none), and forwards the library's [_changes].
-  new(this._db, this._resolver, {this._readSpots, this._changes});
+  /// [_readSpots] gives for a slice of a note, and in what [_readWhiteboard]
+  /// gives of a whiteboard of the library at [_root] (both off the UI isolate;
+  /// null reads none), and forwards the library's [_changes].
+  new(
+    this._db,
+    this._resolver, {
+    this._readSpots,
+    this._readWhiteboard,
+    this._root,
+    this._changes,
+  });
 
   final IndexDatabase _db;
   final LinkResolver _resolver;
   final Future<SpotSlice?> Function(String path, SpotCursor from)? _readSpots;
+  final Future<List<WhiteboardSpot>?> Function(String path)? _readWhiteboard;
+  final String? _root;
   final Stream<void>? _changes;
 
   /// How many mentions are kept: a list scrolled through a long way, once
@@ -95,13 +107,25 @@ final class MentionReader implements MentionSource {
     final dao = NoteDao(_db);
     final referrer = await dao.find(referrerPath);
     final target = await dao.find(path);
-    if (read == null || referrer == null || target == null) {
-      return Mention.unread;
-    }
+    if (referrer == null || target == null) return Mention.unread;
     final key = (referrer.id, target.id, referrer.modified, referrer.size);
     final kept = _mentions[key];
     if (kept != null) return kept;
-    final mention = await _firstMention(read, referrerPath, target.id);
+    final Mention? mention;
+    if (isWhiteboardPath(referrerPath)) {
+      final spots = await _readWhiteboard?.call(referrerPath);
+      if (spots == null) return Mention.unread;
+      mention = await whiteboardMentionOf(
+        spots,
+        whiteboardPath: referrerPath,
+        targetId: target.id,
+        resolver: _resolver,
+        root: _root,
+      );
+    } else {
+      if (read == null) return Mention.unread;
+      mention = await _firstMention(read, referrerPath, target.id);
+    }
     if (mention != null) _mentions[key] = mention;
     return mention ?? Mention.unread;
   }

@@ -6402,6 +6402,187 @@ final class SpanishStrings extends Strings {
   @override
   String get newKanbanDefault => 'Mi tablero';
   @override
+  String get featureNameWhiteboards => 'Pizarras';
+  @override
+  String get featureAboutWhiteboards =>
+      'Una superficie libre de tarjetas y flechas';
+  @override
+  String get newWhiteboardHere => 'Nueva pizarra aquí';
+  @override
+  String get newWhiteboardTitle => 'Nueva pizarra';
+  @override
+  String get newWhiteboardDefault => 'Mi pizarra';
+  @override
+  String get whiteboardChangedSize => 'Tamaño cambiado';
+  @override
+  String get whiteboardChangedText => 'Texto cambiado';
+  @override
+  String get whiteboardChangedColor => 'Color cambiado';
+  @override
+  String get whiteboardChangedName => 'Nombre cambiado';
+  @override
+  String get whiteboardChangedFile => 'Otro archivo';
+  @override
+  String get whiteboardChangedPart => 'Otra parte del archivo';
+  @override
+  String get whiteboardChangedAddress => 'Otra dirección';
+  @override
+  String get whiteboardChangedBackground => 'Fondo cambiado';
+  @override
+  String get whiteboardChangedKind => 'Otro tipo de tarjeta';
+  @override
+  String get whiteboardChangedOther => 'Otros detalles cambiados';
+  @override
+  String get whiteboardChangedLabel => 'Etiqueta cambiada';
+  @override
+  String get whiteboardChangedCards => 'Entre otras tarjetas';
+  @override
+  String get whiteboardChangedEnds => 'Lados o extremos cambiados';
+  @override
+  String get whiteboardEmpty => 'Esta pizarra está vacía.';
+  @override
+  String get whiteboardUnreadable => 'No se pudo leer esta pizarra.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '«$name»: un texto se cambió en dos sitios. Se conservan los dos, uno al '
+      'lado del otro.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Otro programa cambió esta pizarra. Esa versión se conserva en el '
+      'historial.';
+  @override
+  String get whiteboardSaveFailed =>
+      'No se pudo guardar la pizarra. Niman lo intentará de nuevo.';
+  @override
+  String get whiteboardGone =>
+      'Esta pizarra ya no está en el disco. Su contenido se conserva aquí.';
+  @override
+  String get whiteboardSaveAgain => 'Guardar de nuevo';
+  @override
+  String get whiteboardAddText => 'Añadir tarjeta de texto';
+  @override
+  String get whiteboardFit => 'Ajustar a la pantalla';
+  @override
+  String get whiteboardCards => 'Tarjetas';
+  @override
+  String get whiteboardArrows => 'Flechas';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'La tarjeta vuelve a ser texto; la nota se queda en la biblioteca.';
+  @override
+  String get whiteboardOutsideGroups => 'Fuera de los grupos';
+  @override
+  String get whiteboardNoteMissing => 'Nota no encontrada';
+  @override
+  String get whiteboardLookFor => 'Buscarla';
+  @override
+  String whiteboardInGroup(String group) => 'En $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Flecha hacia $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Flecha desde $names';
+  @override
+  String whiteboardArrowBoth(String names) =>
+      'Flecha en ambos sentidos con $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Línea hasta $names';
+  @override
+  String get whiteboardConnectCard => 'Conectar con otra tarjeta';
+  @override
+  String get whiteboardMoveToGroup => 'Mover a otro grupo';
+  @override
+  String get whiteboardAddToGroup => 'Añadir una tarjeta aquí';
+  @override
+  String get whiteboardAddHere => 'Añadir en el centro de la pantalla';
+  @override
+  String get whiteboardAddLibraryNote => 'Nota o archivo de la biblioteca';
+  @override
+  String get whiteboardAddSystemFile => 'Imagen o archivo';
+  @override
+  String get whiteboardAddFromLibrary => 'Añadir una nota o un archivo';
+  @override
+  String get whiteboardFindFile => 'Buscar notas y archivos';
+  @override
+  String get whiteboardAlreadyHere => 'Ya está en esta pizarra';
+  @override
+  String get whiteboardEditText => 'Editar el texto';
+  @override
+  String get whiteboardFileMissing => 'Archivo no encontrado';
+  @override
+  String get whiteboardKindText => 'Texto';
+  @override
+  String get whiteboardKindNote => 'Nota';
+  @override
+  String get whiteboardKindPicture => 'Imagen';
+  @override
+  String get whiteboardKindBook => 'Libro';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Cómic';
+  @override
+  String get whiteboardKindAudio => 'Audio';
+  @override
+  String get whiteboardKindVideo => 'Vídeo';
+  @override
+  String get whiteboardKindWhiteboard => 'Pizarra';
+  @override
+  String get whiteboardKindFile => 'Archivo';
+  @override
+  String get whiteboardKindPage => 'Página web';
+  @override
+  String get whiteboardKindGroup => 'Grupo';
+  @override
+  String get whiteboardKindOther => 'Tarjeta';
+  @override
+  String get whiteboardEmptyText => 'Texto vacío';
+  @override
+  String get whiteboardUnnamedGroup => 'Grupo sin nombre';
+  @override
+  String get whiteboardOpenAddressTitle => '¿Abrir con otra aplicación?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Esta dirección no es una página web. La abrirá otra aplicación:';
+  @override
+  String get whiteboardConnectPrompt => 'Toca la tarjeta a la que lleva';
+  @override
+  String get whiteboardAddCard => 'Añadir';
+  @override
+  String get whiteboardGroupName => 'Nombre del grupo';
+  @override
+  String get whiteboardArrowLabel => 'Etiqueta de la flecha';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Flecha de «$from» a «$to»';
+  @override
+  String get whiteboardArrowHeadStart => 'Punta al principio';
+  @override
+  String get whiteboardArrowHeadEnd => 'Punta al final';
+  @override
+  String get whiteboardConnect => 'Conectar';
+  @override
+  String whiteboardConnectFrom(String name) => 'Desde «$name»';
+  @override
+  String get whiteboardBringToFront => 'Traer al frente';
+  @override
+  String get whiteboardSendToBack => 'Enviar al fondo';
+  @override
+  String get whiteboardTurnIntoNote => 'Convertir en nota';
+  @override
+  String get whiteboardCopyCards => 'Copiar las tarjetas';
+  @override
+  String get whiteboardPaste => 'Pegar';
+  @override
+  String get whiteboardColorCyan => 'Cian';
+  @override
+  String get whiteboardZoomTo100 => 'Zoom al 100 %';
+  @override
+  String get whiteboardNameNewNote => 'Nombre de la nota';
+  @override
+  String get whiteboardWebAddress => 'Dirección de la página';
+  @override
+  String get whiteboardSelectionLabel => 'Elementos seleccionados';
+  @override
   String get kanbanColumnTodo => 'Por hacer';
   @override
   String get kanbanColumnDoing => 'En curso';

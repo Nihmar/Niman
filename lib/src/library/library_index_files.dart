@@ -122,18 +122,23 @@ final class LibraryIndexFiles {
 
   /// [IndexDatabase.ensureRecentIndex], [IndexDatabase.ensureCreatedIndex],
   /// [IndexDatabase.ensureNameIndex], [IndexDatabase.ensurePinnedIndex],
-  /// [IndexDatabase.ensureTagCounts], [IndexDatabase.ensureStemTrigrams],
-  /// [IndexDatabase.ensureShelfBooks] and [IndexDatabase.ensureAttachments],
+  /// [IndexDatabase.ensureFilesIndex], [IndexDatabase.ensureTagCounts],
+  /// [IndexDatabase.ensureStemTrigrams], [IndexDatabase.ensureShelfBooks],
+  /// [IndexDatabase.ensureWhiteboards] and [IndexDatabase.ensureAttachments],
   /// logged rather than thrown: their readers answer without them, only
   /// slower. [close] waits for the one being built, and the next open builds
   /// the rest.
-  Future<void> ensureDerived(IndexDatabase db) async {
+  Future<void> ensureDerived(IndexDatabase db, {String? root}) async {
     final indexer = _indexers[db];
     if (indexer == null) return;
-    await indexer.beside(() => _ensureDerived(db, indexer));
+    await indexer.beside(() => _ensureDerived(db, indexer, root));
   }
 
-  Future<void> _ensureDerived(IndexDatabase db, Indexer indexer) async {
+  Future<void> _ensureDerived(
+    IndexDatabase db,
+    Indexer indexer,
+    String? root,
+  ) async {
     final clock = Stopwatch()..start();
     try {
       for (final ensure in [
@@ -141,13 +146,18 @@ final class LibraryIndexFiles {
         db.ensureCreatedIndex,
         db.ensureNameIndex,
         db.ensurePinnedIndex,
+        db.ensureFilesIndex,
         db.ensureTagCounts,
         db.ensureStemTrigrams,
         db.ensureShelfBooks,
+        db.ensureWhiteboards,
         db.ensureAttachments,
       ]) {
         if (indexer.closing) return;
         await ensure();
+      }
+      if (root != null && !indexer.closing) {
+        await indexer.refreshWhiteboards(root);
       }
       _log.debug(
         'notes_recent, tag counts, name trigrams, books and attachments '

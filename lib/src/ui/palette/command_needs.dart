@@ -19,6 +19,9 @@ enum CommandNeed {
   /// the pane shows rather than edits.
   textNote,
 
+  /// The file on screen keeps its versions: a note's text or a whiteboard.
+  versions,
+
   /// The window is wide enough for tabs and panes.
   wideWindow,
 
@@ -99,8 +102,8 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.markdownCheck ||
   AppCommand.exportNote ||
   AppCommand.newTaskForNote ||
-  AppCommand.moveToTasks ||
-  AppCommand.noteHistory => const {CommandNeed.textNote},
+  AppCommand.moveToTasks => const {CommandNeed.textNote},
+  AppCommand.noteHistory => const {CommandNeed.versions},
   AppCommand.closeTab ||
   AppCommand.nextTab ||
   AppCommand.previousTab => const {CommandNeed.wideWindow},
@@ -174,6 +177,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.newSlides ||
   AppCommand.newFlashcards ||
   AppCommand.newKanban ||
+  AppCommand.newWhiteboard ||
   AppCommand.newTodo ||
   AppCommand.captureWebPage ||
   AppCommand.quickNote ||
@@ -219,6 +223,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
 String commandNeedLabel(CommandNeed need) => switch (need) {
   CommandNeed.openNote => AppStrings.commandNeedOpenNote,
   CommandNeed.textNote => AppStrings.commandNeedTextNote,
+  CommandNeed.versions => AppStrings.commandNeedTextNote,
   CommandNeed.wideWindow => AppStrings.commandNeedWideWindow,
   CommandNeed.desktop => AppStrings.commandNeedDesktop,
   CommandNeed.notInZen => AppStrings.commandNeedNotInZen,

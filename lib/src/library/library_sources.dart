@@ -223,6 +223,16 @@ final class LibrarySources {
                 return null;
               }
             },
+      root: reader?.root,
+      readWhiteboard: reader == null
+          ? null
+          : (path) async {
+              try {
+                return await reader.whiteboardSpots(path);
+              } on Object {
+                return null;
+              }
+            },
     );
   }
 

@@ -8,6 +8,8 @@ import 'package:niman/src/ui/note_view_memento.dart';
 import 'package:niman/src/ui/shell_selection.dart';
 import 'package:niman/src/ui/shell_settings.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_handle.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 
 /// The note on screen, as the shell's commands, menus and panels ask
@@ -55,9 +57,20 @@ final class ShellShownNote {
   /// Whether the note on screen is a picture, a PDF or a book: shown by
   /// the pane rather than edited, so none of the editor's controls apply.
   bool get isAttachment => switch (path) {
-    final path? => isShownAttachment(path, features()),
+    final path? =>
+      isShownAttachment(path, features()) || isWhiteboardFile(path, features()),
     null => false,
   };
+
+  /// Whether the note on screen is a whiteboard, shown on its own surface.
+  bool get isWhiteboard => switch (path) {
+    final path? => isWhiteboardFile(path, features()),
+    null => false,
+  };
+
+  /// Whether the file on screen keeps its versions: a note's text, or a
+  /// whiteboard, which is no text to edit but has a history all the same.
+  bool get keepsVersions => path != null && (!isAttachment || isWhiteboard);
 
   /// Which editor [memento]'s tab shows: its own, while the library
   /// still offers it; otherwise the library's.
@@ -109,12 +122,21 @@ final class ShellShownNote {
   /// The view of the note on screen, which the dock and the sheets speak
   /// for: the focused pane's on a wide window, the phone's on a phone.
   NoteViewHandle? get handle {
+    final state = _state;
+    return state is NoteViewHandle ? state : null;
+  }
+
+  /// The whiteboard on screen, or null when it is anything else (#1610).
+  WhiteboardHandle? get whiteboard {
+    final state = _state;
+    return state is WhiteboardHandle ? state : null;
+  }
+
+  Object? get _state {
     final wide = this.wide();
     final path = wide ? workspace.value.activePath : selection.noteOnScreen;
     if (path == null) return null;
-    final key = wide ? keys[path] : phoneKey;
-    final Object? state = key?.currentState;
-    return state is NoteViewHandle ? state : null;
+    return (wide ? keys[path] : phoneKey)?.currentState;
   }
 
   /// Back, offered to the note on screen first: whether it took it (#1413).

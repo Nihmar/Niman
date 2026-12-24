@@ -240,6 +240,7 @@ final class ShellNoteActions {
     kindToggle: phone && !kind.showsDeck ? kind.toggle : null,
     typewriter: settings.editor.typewriter,
     textNote: !shown.isAttachment,
+    versions: shown.keepsVersions,
     // An audio note's body is the clip document, not prose (#840).
     tidy: kind.type != 'audio',
     recognize:
@@ -465,12 +466,17 @@ final class ShellNoteActions {
 
   /// Whether a note is on screen that takes attachments dropped on the
   /// window (#1250): what [attachDropped] would answer, before any file.
-  bool get canAttachDropped => shown.handle?.canInsert ?? false;
+  bool get canAttachDropped =>
+      shown.whiteboard?.canAttach ?? shown.handle?.canInsert ?? false;
 
   /// Attaches files dropped on the window to the note on screen (#1250):
   /// false when there is none that takes text — no note open, a kind's view
   /// in front of it, a note outside the library.
   Future<bool> attachDropped(List<String> paths) async {
+    // On a whiteboard each is a card (#1610).
+    if (shown.whiteboard case final board?) {
+      return board.canAttach && await board.attachFiles(paths);
+    }
     final note = shown.handle;
     if (note == null || !note.canInsert) return false;
     return await note.attachFiles(paths);

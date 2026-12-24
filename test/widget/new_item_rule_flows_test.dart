@@ -12,6 +12,7 @@ import 'package:niman/src/ui/quick_note_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/whiteboard/whiteboard_content.dart';
 
 import '../fakes/fake_library_session.dart';
 
@@ -196,6 +197,43 @@ void main() {
       location = NewItemLocation.libraryRoot;
       await confirmName(tester, () => creates.createKanban(context));
       expect(created.last.path, 'My board.md');
+    });
+
+    testWidgets('a whiteboard is a .canvas file and follows the rule too', (
+      tester,
+    ) async {
+      await pumpHost(tester);
+      await confirmName(tester, () => creates.createWhiteboard(context));
+      expect(created.single.path, 'Projects/Niman/My whiteboard.canvas');
+      expect(created.single.hasKind, isFalse);
+      expect(
+        await session.readNote('Projects/Niman/My whiteboard.canvas'),
+        emptyWhiteboardText,
+      );
+
+      location = NewItemLocation.libraryRoot;
+      await confirmName(tester, () => creates.createWhiteboard(context));
+      expect(created.last.path, 'My whiteboard.canvas');
+    });
+
+    testWidgets('a whiteboard is numbered as a note is, and takes the place of '
+        'no other', (tester) async {
+      await pumpHost(tester);
+      await session.seedFile(
+        'Projects/Niman/My whiteboard.canvas',
+        content: '{"nodes":[{"id":"kept"}]}',
+      );
+      await confirmName(tester, () => creates.createWhiteboard(context));
+      expect(created.single.path, 'Projects/Niman/My whiteboard_1.canvas');
+      expect(
+        await session.readNote('Projects/Niman/My whiteboard.canvas'),
+        contains('kept'),
+      );
+      // The first text of a file is no version of it.
+      expect(
+        (await session.noteHistory(created.single.path)).versions,
+        isEmpty,
+      );
     });
 
     testWidgets('"Create here" names its folder and bypasses the rule', (

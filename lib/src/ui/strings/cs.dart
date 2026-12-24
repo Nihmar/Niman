@@ -6310,6 +6310,183 @@ final class CzechStrings extends Strings {
   @override
   String get newKanbanDefault => 'Moje tabule';
   @override
+  String get featureNameWhiteboards => 'Tabule';
+  @override
+  String get featureAboutWhiteboards => 'Volná plocha karet a šipek';
+  @override
+  String get newWhiteboardHere => 'Nová tabule zde';
+  @override
+  String get newWhiteboardTitle => 'Nová tabule';
+  @override
+  String get newWhiteboardDefault => 'Moje tabule';
+  @override
+  String get whiteboardChangedSize => 'Změněná velikost';
+  @override
+  String get whiteboardChangedText => 'Změněný text';
+  @override
+  String get whiteboardChangedColor => 'Změněná barva';
+  @override
+  String get whiteboardChangedName => 'Přejmenováno';
+  @override
+  String get whiteboardChangedFile => 'Jiný soubor';
+  @override
+  String get whiteboardChangedPart => 'Jiná část souboru';
+  @override
+  String get whiteboardChangedAddress => 'Jiná adresa';
+  @override
+  String get whiteboardChangedBackground => 'Změněné pozadí';
+  @override
+  String get whiteboardChangedKind => 'Jiný druh karty';
+  @override
+  String get whiteboardChangedOther => 'Změněny další údaje';
+  @override
+  String get whiteboardChangedLabel => 'Změněný popisek';
+  @override
+  String get whiteboardChangedCards => 'Mezi jinými kartami';
+  @override
+  String get whiteboardChangedEnds => 'Změněné strany nebo konce';
+  @override
+  String get whiteboardEmpty => 'Tato tabule je prázdná.';
+  @override
+  String get whiteboardUnreadable => 'Tuto tabuli se nepodařilo přečíst.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '„$name“: text byl změněn na dvou místech. Zůstávají oba, vedle sebe.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Jiný program změnil tuto tabuli. Jeho verze je uložena v historii.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Tabuli se nepodařilo uložit. Niman to zkusí znovu.';
+  @override
+  String get whiteboardGone =>
+      'Tato tabule už není na disku. Její obsah zůstává zde.';
+  @override
+  String get whiteboardSaveAgain => 'Uložit znovu';
+  @override
+  String get whiteboardAddText => 'Přidat textovou kartu';
+  @override
+  String get whiteboardFit => 'Přizpůsobit obrazovce';
+  @override
+  String get whiteboardCards => 'Karty';
+  @override
+  String get whiteboardArrows => 'Šipky';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'Karta je znovu text; poznámka zůstává v knihovně.';
+  @override
+  String get whiteboardOutsideGroups => 'Mimo skupiny';
+  @override
+  String get whiteboardNoteMissing => 'Poznámka nenalezena';
+  @override
+  String get whiteboardLookFor => 'Vyhledat';
+  @override
+  String whiteboardInGroup(String group) => 'Ve skupině: $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Šipka k: $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Šipka od: $names';
+  @override
+  String whiteboardArrowBoth(String names) => 'Šipka oběma směry: $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Čára k: $names';
+  @override
+  String get whiteboardConnectCard => 'Propojit s jinou kartou';
+  @override
+  String get whiteboardMoveToGroup => 'Přesunout do jiné skupiny';
+  @override
+  String get whiteboardAddToGroup => 'Přidat kartu sem';
+  @override
+  String get whiteboardAddHere => 'Přidat doprostřed obrazovky';
+  @override
+  String get whiteboardAddLibraryNote => 'Poznámka nebo soubor z knihovny';
+  @override
+  String get whiteboardAddSystemFile => 'Obrázek nebo soubor';
+  @override
+  String get whiteboardAddFromLibrary => 'Přidat poznámku nebo soubor';
+  @override
+  String get whiteboardFindFile => 'Hledat poznámky a soubory';
+  @override
+  String get whiteboardAlreadyHere => 'Už je na této tabuli';
+  @override
+  String get whiteboardEditText => 'Upravit text';
+  @override
+  String get whiteboardFileMissing => 'Soubor nenalezen';
+  @override
+  String get whiteboardKindText => 'Text';
+  @override
+  String get whiteboardKindNote => 'Poznámka';
+  @override
+  String get whiteboardKindPicture => 'Obrázek';
+  @override
+  String get whiteboardKindBook => 'Kniha';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Komiks';
+  @override
+  String get whiteboardKindAudio => 'Zvuk';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Tabule';
+  @override
+  String get whiteboardKindFile => 'Soubor';
+  @override
+  String get whiteboardKindPage => 'Webová stránka';
+  @override
+  String get whiteboardKindGroup => 'Skupina';
+  @override
+  String get whiteboardKindOther => 'Karta';
+  @override
+  String get whiteboardEmptyText => 'Prázdný text';
+  @override
+  String get whiteboardUnnamedGroup => 'Skupina bez názvu';
+  @override
+  String get whiteboardOpenAddressTitle => 'Otevřít v jiné aplikaci?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Tato adresa není webová stránka. Otevře ji jiná aplikace:';
+  @override
+  String get whiteboardConnectPrompt => 'Klepněte na kartu, ke které vede';
+  @override
+  String get whiteboardAddCard => 'Přidat';
+  @override
+  String get whiteboardGroupName => 'Název skupiny';
+  @override
+  String get whiteboardArrowLabel => 'Popisek šipky';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Šipka: „$from“ → „$to“';
+  @override
+  String get whiteboardArrowHeadStart => 'Hrot na začátku';
+  @override
+  String get whiteboardArrowHeadEnd => 'Hrot na konci';
+  @override
+  String get whiteboardConnect => 'Propojit';
+  @override
+  String whiteboardConnectFrom(String name) => 'Od: „$name“';
+  @override
+  String get whiteboardBringToFront => 'Přenést do popředí';
+  @override
+  String get whiteboardSendToBack => 'Přenést do pozadí';
+  @override
+  String get whiteboardTurnIntoNote => 'Změnit na poznámku';
+  @override
+  String get whiteboardCopyCards => 'Kopírovat karty';
+  @override
+  String get whiteboardPaste => 'Vložit';
+  @override
+  String get whiteboardColorCyan => 'Azurová';
+  @override
+  String get whiteboardZoomTo100 => 'Přiblížení na 100 %';
+  @override
+  String get whiteboardNameNewNote => 'Název poznámky';
+  @override
+  String get whiteboardWebAddress => 'Adresa stránky';
+  @override
+  String get whiteboardSelectionLabel => 'Co je vybráno';
+  @override
   String get kanbanColumnTodo => 'K udělání';
   @override
   String get kanbanColumnDoing => 'Rozpracováno';

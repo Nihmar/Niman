@@ -6,8 +6,10 @@ import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/db/dao.dart' show subtreePathRange;
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/link_edge.dart';
+import 'package:niman/src/db/whiteboard_queue.dart';
 import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 
 /// A link target a note holds that no note answered: the note it is written
 /// in, the target text as written, the link form, and where the note sits
@@ -40,11 +42,19 @@ typedef WaitingLink = ({
 /// to it; a file has none, so its row goes and another is made, and the edges
 /// to it with them. The note, unchanged, is not read again: the text kept here
 /// is what says it named the file.
+///
+/// The path of a whiteboard's card is kept in either case too, and never
+/// turned into an edge here: what it names is not told by its own text alone
+/// (#1612). The stems that appear are handed to [whiteboards], which queues
+/// the whiteboards to be read again.
 final class DanglingLinkStore {
   /// Creates the store over [_db].
-  new(this._db);
+  new(this._db) : whiteboards = WhiteboardQueue(_db);
 
   final IndexDatabase _db;
+
+  /// The whiteboards whose links have to be read.
+  final WhiteboardQueue whiteboards;
 
   /// How many stems are collected before [flush] settles everything instead.
   static const _stemBound = 256;
@@ -56,6 +66,21 @@ final class DanglingLinkStore {
 
   /// Whether more stems appeared than [_stemBound] holds.
   bool _overflowed = false;
+
+  /// The same two for the names of the files that came, for [whiteboards].
+  final Set<String> _came = <String>{};
+  bool _cameMany = false;
+
+  /// A file came to be, or to be elsewhere, whose stem is [stem]. Not said for
+  /// a note written again in its place, which [appeared] is told of too.
+  void came(String stem) {
+    if (_cameMany) return;
+    _came.add(stem);
+    if (_came.length > _stemBound) {
+      _came.clear();
+      _cameMany = true;
+    }
+  }
 
   /// Notes that appeared under [stem] (a note's file stem or one of its
   /// aliases, as `note_stems` has it) since the last [flush].
@@ -79,9 +104,11 @@ final class DanglingLinkStore {
       Variable<String>(range.from),
       Variable<String>(range.to),
     ];
+    // A whiteboard is among them: its row is a new one after a move, as a
+    // picture's is.
     const files =
         'SELECT id FROM notes WHERE (path = ?1 OR (path >= ?2 AND path < ?3)) '
-        'AND ${IndexDatabase.filesWhere}';
+        "AND is_dir = 0 AND lower(substr(name, -3)) <> '.md'";
     await _db.customUpdate(
       'UPDATE dangling_links SET found = 0 WHERE rowid IN '
       '(SELECT d.rowid FROM note_links l '
@@ -109,6 +136,14 @@ final class DanglingLinkStore {
   /// call: by the stems themselves, or — when too many appeared to keep —
   /// all of them.
   Future<void> flush() async {
+    if (_cameMany) {
+      _cameMany = false;
+      await whiteboards.cameMany();
+    } else if (_came.isNotEmpty) {
+      final stems = _came.toList(growable: false);
+      _came.clear();
+      await whiteboards.came(stems);
+    }
     if (!_overflowed && _appeared.isEmpty) return;
     if (_overflowed) {
       _overflowed = false;
@@ -133,7 +168,7 @@ final class DanglingLinkStore {
   Future<void> keep(Iterable<WaitingLink> links) async {
     final rows = <DanglingLinksCompanion>[
       for (final link in links)
-        for (final stem in LinkResolver.stemsOf(link.query))
+        for (final stem in _stemsOf(link))
           DanglingLinksCompanion.insert(
             noteId: link.noteId,
             stem: stem,
@@ -146,6 +181,13 @@ final class DanglingLinkStore {
     await _db.batch((batch) {
       batch.insertAll(_db.danglingLinks, rows, mode: InsertMode.insertOrIgnore);
     });
+  }
+
+  static Set<String> _stemsOf(WaitingLink link) {
+    final query = link.kind.canvasPath
+        ? canvasFileQuery(link.query.target)
+        : link.query;
+    return query == null ? const {} : LinkResolver.stemsOf(query);
   }
 
   /// Writes the edges of the links waiting for [stems] that a note now
@@ -184,7 +226,7 @@ final class DanglingLinkStore {
             'FROM dangling_links d JOIN notes n ON n.id = d.note_id '
             'WHERE d.rowid > ?1 AND EXISTS '
             '(SELECT 1 FROM note_stems s WHERE s.stem = d.stem) '
-            'AND d.found = 0 '
+            'AND d.found = 0 AND d.kind NOT IN ${LinkKind.canvasPathsSql} '
             'ORDER BY d.rowid LIMIT $_page',
             variables: [Variable<int>(after)],
             readsFrom: {_db.danglingLinks, _db.notes, _db.noteStems},
@@ -204,6 +246,7 @@ final class DanglingLinkStore {
       'd.kind AS kind, n.path AS path '
       'FROM dangling_links d JOIN notes n ON n.id = d.note_id '
       'WHERE d.stem = ?1 AND d.rowid > ?2 AND d.found = 0 '
+      'AND d.kind NOT IN ${LinkKind.canvasPathsSql} '
       'ORDER BY d.rowid LIMIT $_page';
 
   /// Resolves [rows] and writes the edge of each that a note answers now.

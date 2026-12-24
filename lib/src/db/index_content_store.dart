@@ -23,6 +23,7 @@ import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:niman/src/search/tokens/stem_languages.dart';
+import 'package:niman/src/whiteboard/whiteboard_links.dart';
 import 'package:path/path.dart' as p;
 
 /// A link edge whose target is resolved later than it was parsed: the note
@@ -88,10 +89,14 @@ final class IndexContentStore {
   /// keeps its id, so `[[nickname]]` must keep resolving (#352). Deleting
   /// them here dropped every alias of a renamed note — the rename-pair path
   /// skips the content pass, so nothing rewrote them.
+  ///
+  /// [stays] says the file is where it was, and only read again: no path of a
+  /// whiteboard names another file for it (#1612).
   Future<void> replaceFileStems(
     int noteId,
     String name, {
     bool isDir = false,
+    bool stays = false,
   }) async {
     await (_db.delete(
       _db.noteStems,
@@ -105,12 +110,15 @@ final class IndexContentStore {
           mode: InsertMode.insertOrIgnore,
         );
     dangling.appeared(stem);
+    if (!stays) dangling.came(stem);
   }
 
   /// Deletes the row at [path] and all under it ([NoteDao.deleteSubtree]),
   /// and has the uses of the files among them asked about again: another
-  /// file of the name may be the one they name now (#1579).
+  /// file of the name may be the one they name now (#1579). So have the
+  /// whiteboards that name any of them (#1612).
   Future<int> prune(String path) async {
+    await dangling.whiteboards.going(path);
     await dangling.filesGo(path);
     return await _dao.deleteSubtree(path);
   }
@@ -415,7 +423,7 @@ final class IndexContentStore {
     // The file stem (and the alias stems) are content-derived too: a
     // v7-era restore has no stems at all, so the content pass rebuilds
     // them instead of relying on the insert path alone.
-    await replaceFileStems(row.id, row.name);
+    await replaceFileStems(row.id, row.name, stays: true);
     await _writeAliasStems(row.id, c);
     await _writeTags(row.id, c);
     await _writeAnchors(row.id, c);
@@ -629,6 +637,26 @@ final class IndexContentStore {
     NoteContent c,
     LinkEdges edges,
     void Function(QueuedLink link)? pendingLink,
+  ) => _writeLinkQueries(note, _queriesOf(c, note.path), edges, pendingLink);
+
+  /// Writes the links of a whiteboard at [note]: the file cards, the group
+  /// backgrounds and the links of its text cards (#1612). [root] is the
+  /// absolute path of the library.
+  Future<void> writeWhiteboardLinks(
+    Note note,
+    Iterable<WhiteboardLink> links, {
+    required String root,
+  }) async {
+    final asked = [for (final link in links) (link.query, link.kind)];
+    final edges = await LinkEdges.of(LinkResolver(_db), asked, root: root);
+    await _writeLinkQueries(note, asked, edges, null);
+  }
+
+  Future<void> _writeLinkQueries(
+    Note note,
+    Iterable<(LinkQuery, LinkKind)> queries,
+    LinkEdges edges,
+    void Function(QueuedLink link)? pendingLink,
   ) async {
     final noteId = note.id;
     await (_db.delete(
@@ -641,7 +669,7 @@ final class IndexContentStore {
     final pending = <QueuedLink>[];
     final waiting = <WaitingLink>[];
     await _db.batch((batch) {
-      for (final (query, kind) in _queriesOf(c, note.path)) {
+      for (final (query, kind) in queries) {
         if (pendingLink != null) {
           pending.add((fromNote: noteId, target: query.target, kind: kind));
           continue;

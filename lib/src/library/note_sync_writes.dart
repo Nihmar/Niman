@@ -7,6 +7,7 @@ import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/library/device_home_carry.dart';
 import 'package:niman/src/library/note_op_seams.dart';
 import 'package:niman/src/library/note_writer.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
 /// The writes the sync makes to the library (docs/records/sync.md): a
@@ -71,8 +72,14 @@ final class NoteSyncWrites {
   /// The absolute path for library-relative [rel] ('' = root).
   String _abs(String rel) => p.join(root, rel);
 
-  /// Whether [path] keeps history: the text notes the editor saves.
-  static bool keepsHistory(String path) {
+  /// Whether [path] keeps history: the text notes the editor saves and
+  /// whiteboards.
+  static bool hasHistory(String path) =>
+      mergesByLine(path) || isWhiteboardPath(path);
+
+  /// Whether [path]'s history is merged line by line: a note's and a plain
+  /// text's, never a whiteboard's JSON.
+  static bool mergesByLine(String path) {
     final lower = path.toLowerCase();
     return lower.endsWith('.md') || lower.endsWith('.txt');
   }
@@ -128,7 +135,7 @@ final class NoteSyncWrites {
     await writer.replaceFromFile(
       path,
       tempAbs,
-      forced: keepsHistory(path) ? HistoryReason.sync : null,
+      forced: hasHistory(path) ? HistoryReason.sync : null,
     );
     if (path == settingsFilePath) await config.reload();
   }

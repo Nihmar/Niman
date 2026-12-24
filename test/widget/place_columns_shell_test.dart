@@ -559,6 +559,17 @@ void main() {
         expect(find.byKey(const Key('sync-progress-strip')), findsOne);
       }, variant: desktopDensity);
 
+      testWidgets('a whiteboard text a sync kept twice is told, by name '
+          '(#1613)', (tester) async {
+        final sync = FakeSyncService();
+        controller.syncService = sync;
+        await pumpWide(tester);
+        sync.emitKeptTwice('Work/Plan.canvas');
+        await tester.pump();
+        await tester.pump();
+        expect(find.text(AppStrings.whiteboardKeptTwice('Plan')), findsOne);
+      }, variant: desktopDensity);
+
       testWidgets('a setting the Todo page draws from builds it, and not '
           'the others', (tester) async {
         final built = await visited(tester);

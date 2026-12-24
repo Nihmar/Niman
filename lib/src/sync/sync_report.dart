@@ -40,6 +40,10 @@ final class SyncReport {
   /// Paths both sides changed that the run merged by itself.
   final List<String> merged = [];
 
+  /// Whiteboards among [merged] where a text both sides rewrote was kept
+  /// twice, as two cards (#1613): merged, and still the user's to look at.
+  final List<String> keptTwice = [];
+
   /// Paths that failed, with the reason; retried on the next run.
   final List<({String path, String error})> failures = [];
 
@@ -120,6 +124,7 @@ final class SyncReport {
     final parts = [
       for (final entry in done.entries) '${entry.key.name} ${entry.value}',
       if (merged.isNotEmpty) '${merged.length} merged',
+      if (keptTwice.isNotEmpty) '${keptTwice.length} with a text kept twice',
       if (conflicts.isNotEmpty) '${conflicts.length} conflicts',
       if (skipped.isNotEmpty) '${skipped.length} skipped',
       if (failures.isNotEmpty) '${failures.length} failed',

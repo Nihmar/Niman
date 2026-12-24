@@ -37,6 +37,9 @@ enum NewSheetItem {
   /// A board.
   board,
 
+  /// A whiteboard.
+  whiteboard,
+
   /// A flashcard deck.
   flashcards,
 
@@ -71,6 +74,7 @@ const Map<NewSheetItem, String> _keys = {
   NewSheetItem.list: 'new-list-note-action',
   NewSheetItem.voice: 'new-audio-note-action',
   NewSheetItem.board: 'new-kanban-action',
+  NewSheetItem.whiteboard: 'new-whiteboard-action',
   NewSheetItem.flashcards: 'new-flashcards-action',
   NewSheetItem.slides: 'new-slides-action',
   NewSheetItem.webPage: 'capture-web-page-action',
@@ -151,6 +155,14 @@ List<NewSheetEntry> newSheetEntries(Features features) {
         key: _keys[NewSheetItem.board]!,
         icon: Icons.view_kanban_outlined,
         label: AppStrings.newKanbanTitle,
+        tile: false,
+      ),
+    if (on(LibraryFeature.whiteboards))
+      (
+        item: NewSheetItem.whiteboard,
+        key: _keys[NewSheetItem.whiteboard]!,
+        icon: Icons.dashboard_outlined,
+        label: AppStrings.newWhiteboardTitle,
         tile: false,
       ),
     if (on(LibraryFeature.kindFlashcards))

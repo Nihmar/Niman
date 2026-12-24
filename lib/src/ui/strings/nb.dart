@@ -6288,6 +6288,184 @@ final class NorwegianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Min tavle';
   @override
+  String get featureNameWhiteboards => 'Whiteboards';
+  @override
+  String get featureAboutWhiteboards => 'En fri flate av kort og piler';
+  @override
+  String get newWhiteboardHere => 'Ny whiteboard her';
+  @override
+  String get newWhiteboardTitle => 'Ny whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Min whiteboard';
+  @override
+  String get whiteboardChangedSize => 'Størrelse endret';
+  @override
+  String get whiteboardChangedText => 'Tekst endret';
+  @override
+  String get whiteboardChangedColor => 'Farge endret';
+  @override
+  String get whiteboardChangedName => 'Omdøpt';
+  @override
+  String get whiteboardChangedFile => 'En annen fil';
+  @override
+  String get whiteboardChangedPart => 'En annen del av filen';
+  @override
+  String get whiteboardChangedAddress => 'En annen adresse';
+  @override
+  String get whiteboardChangedBackground => 'Bakgrunn endret';
+  @override
+  String get whiteboardChangedKind => 'En annen type kort';
+  @override
+  String get whiteboardChangedOther => 'Andre detaljer endret';
+  @override
+  String get whiteboardChangedLabel => 'Etikett endret';
+  @override
+  String get whiteboardChangedCards => 'Mellom andre kort';
+  @override
+  String get whiteboardChangedEnds => 'Sider eller ender endret';
+  @override
+  String get whiteboardEmpty => 'Denne whiteboarden er tom.';
+  @override
+  String get whiteboardUnreadable => 'Denne whiteboarden kunne ikke leses.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '«$name»: en tekst ble endret to steder. Begge er beholdt, side om side.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Et annet program endret denne whiteboarden. Den versjonen er beholdt i '
+      'historikken.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Denne whiteboarden kunne ikke lagres. Niman prøver igjen.';
+  @override
+  String get whiteboardGone =>
+      'Denne whiteboarden er ikke lenger på disken. Innholdet beholdes her.';
+  @override
+  String get whiteboardSaveAgain => 'Lagre på nytt';
+  @override
+  String get whiteboardAddText => 'Legg til tekstkort';
+  @override
+  String get whiteboardFit => 'Tilpass til skjermen';
+  @override
+  String get whiteboardCards => 'Kort';
+  @override
+  String get whiteboardArrows => 'Piler';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'Kortet er tekst igjen; notatet blir i biblioteket.';
+  @override
+  String get whiteboardOutsideGroups => 'Utenfor gruppene';
+  @override
+  String get whiteboardNoteMissing => 'Fant ikke notatet';
+  @override
+  String get whiteboardLookFor => 'Finn det';
+  @override
+  String whiteboardInGroup(String group) => 'I $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Pil til $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Pil fra $names';
+  @override
+  String whiteboardArrowBoth(String names) => 'Pil begge veier med $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Linje til $names';
+  @override
+  String get whiteboardConnectCard => 'Koble til et annet kort';
+  @override
+  String get whiteboardMoveToGroup => 'Flytt til en annen gruppe';
+  @override
+  String get whiteboardAddToGroup => 'Legg til et kort her';
+  @override
+  String get whiteboardAddHere => 'Legg til midt på skjermen';
+  @override
+  String get whiteboardAddLibraryNote => 'Notat eller fil fra biblioteket';
+  @override
+  String get whiteboardAddSystemFile => 'Bilde eller fil';
+  @override
+  String get whiteboardAddFromLibrary => 'Legg til et notat eller en fil';
+  @override
+  String get whiteboardFindFile => 'Søk i notater og filer';
+  @override
+  String get whiteboardAlreadyHere => 'Allerede på denne whiteboarden';
+  @override
+  String get whiteboardEditText => 'Rediger teksten';
+  @override
+  String get whiteboardFileMissing => 'Fant ikke filen';
+  @override
+  String get whiteboardKindText => 'Tekst';
+  @override
+  String get whiteboardKindNote => 'Notat';
+  @override
+  String get whiteboardKindPicture => 'Bilde';
+  @override
+  String get whiteboardKindBook => 'Bok';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Tegneserie';
+  @override
+  String get whiteboardKindAudio => 'Lyd';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Whiteboard';
+  @override
+  String get whiteboardKindFile => 'Fil';
+  @override
+  String get whiteboardKindPage => 'Nettside';
+  @override
+  String get whiteboardKindGroup => 'Gruppe';
+  @override
+  String get whiteboardKindOther => 'Kort';
+  @override
+  String get whiteboardEmptyText => 'Tom tekst';
+  @override
+  String get whiteboardUnnamedGroup => 'Gruppe uten navn';
+  @override
+  String get whiteboardOpenAddressTitle => 'Åpne med en annen app?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Denne adressen er ikke en nettside. En annen app åpner den:';
+  @override
+  String get whiteboardConnectPrompt => 'Trykk på kortet den fører til';
+  @override
+  String get whiteboardAddCard => 'Legg til';
+  @override
+  String get whiteboardGroupName => 'Navn på gruppen';
+  @override
+  String get whiteboardArrowLabel => 'Etikett på pilen';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Pil fra «$from» til «$to»';
+  @override
+  String get whiteboardArrowHeadStart => 'Spiss i starten';
+  @override
+  String get whiteboardArrowHeadEnd => 'Spiss i slutten';
+  @override
+  String get whiteboardConnect => 'Koble til';
+  @override
+  String whiteboardConnectFrom(String name) => 'Fra «$name»';
+  @override
+  String get whiteboardBringToFront => 'Plasser fremst';
+  @override
+  String get whiteboardSendToBack => 'Plasser bakerst';
+  @override
+  String get whiteboardTurnIntoNote => 'Gjør om til et notat';
+  @override
+  String get whiteboardCopyCards => 'Kopier kortene';
+  @override
+  String get whiteboardPaste => 'Lim inn';
+  @override
+  String get whiteboardColorCyan => 'Cyan';
+  @override
+  String get whiteboardZoomTo100 => 'Zoom til 100 %';
+  @override
+  String get whiteboardNameNewNote => 'Navn på notatet';
+  @override
+  String get whiteboardWebAddress => 'Adressen til siden';
+  @override
+  String get whiteboardSelectionLabel => 'Det som er valgt';
+  @override
   String get kanbanColumnTodo => 'Å gjøre';
   @override
   String get kanbanColumnDoing => 'Pågår';

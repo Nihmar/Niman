@@ -37,6 +37,9 @@ enum NewShellItem {
   /// A Kanban board (frontmatter type: kanban) in the current folder.
   kanban,
 
+  /// A whiteboard (`.canvas`) file in the current folder.
+  whiteboard,
+
   /// A note copied from a template.
   template,
 
@@ -121,6 +124,14 @@ List<PopupMenuEntry<NewShellItem>> newShellItemEntries(
         Icons.view_kanban_outlined,
         AppStrings.newKanbanTitle,
         key: const Key('new-kanban-action'),
+      ),
+    if (offers(AppCommand.newWhiteboard))
+      _item(
+        context,
+        NewShellItem.whiteboard,
+        Icons.dashboard_outlined,
+        AppStrings.newWhiteboardTitle,
+        key: const Key('new-whiteboard-action'),
       ),
     if (features.isOn(LibraryFeature.templates))
       _item(

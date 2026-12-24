@@ -26,6 +26,10 @@ abstract interface class SyncService implements Listenable {
   /// them has to be re-read).
   Stream<Set<String>> get localChanges;
 
+  /// Whiteboards a run merged keeping a text twice, one path at a time: the
+  /// user has two cards to look at (#1613).
+  Stream<String> get textsKeptTwice;
+
   /// Reads the stored destination into [status].
   Future<void> load();
 

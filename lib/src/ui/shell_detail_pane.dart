@@ -22,6 +22,9 @@ import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/reader_contents/reader_column.dart';
 import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_handle.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
 import 'package:path/path.dart' as p;
@@ -39,6 +42,8 @@ final class ShellDetailPane extends StatelessWidget {
     required this.onNoteKindChanged,
     required this.statusActions,
     required this.launcher,
+    this.fileActions = const [],
+    this.onHistory,
     this.services = const NoteServices(),
     this.caretPath,
     this.caretRequest = 0,
@@ -143,6 +148,13 @@ final class ShellDetailPane extends StatelessWidget {
 
   /// The note's own controls at the end of its top row (#173).
   final List<Widget> barActions;
+
+  /// The ones of [barActions] that are the file's rather than the text's: what
+  /// a whiteboard has at its head (#1610).
+  final List<Widget> fileActions;
+
+  /// Opens the history of the file at the library-relative path.
+  final ValueChanged<String>? onHistory;
 
   /// The note the Files pane last opened (#727): only that tab's note view
   /// is asked, so a tab kept alive behind, or the other pane, is left
@@ -252,6 +264,7 @@ final class ShellDetailPane extends StatelessWidget {
             takeFocus: () {
               final Object? state = tab.key?.currentState;
               if (state is NoteViewHandle) state.takeFocus();
+              if (state is WhiteboardHandle) state.takeFocus();
             },
           ),
       ],
@@ -271,36 +284,59 @@ final class ShellDetailPane extends StatelessWidget {
     );
   }
 
-  Widget _view(String root, DetailTab tab) =>
-      isShownAttachment(tab.path, services.features?.value ?? const Features())
-      // A picture, a PDF or a book, shown rather than read as a note.
-      ? ReaderColumnFile(
-          path: p.join(root, tab.path),
-          child: AttachmentView(
-            key: tab.key,
+  Widget _view(String root, DetailTab tab) {
+    final features = services.features?.value ?? const Features();
+    if (isWhiteboardFile(tab.path, features)) {
+      return WhiteboardPane(
+        key: tab.key,
+        path: p.join(root, tab.path),
+        libraryPath: tab.path,
+        root: root,
+        services: services,
+        active: tab.active,
+        attachmentsFolder: options.attachmentsFolder,
+        movedFrom: tab.movedFrom == null ? null : p.join(root, tab.movedFrom),
+        reloadToken: reloadToken,
+        initialMemento: tab.memento,
+        initialAnchor: tab.anchor,
+        anchorRequests: linksFollowed,
+        onHistory: onHistory == null ? null : () => onHistory!(tab.path),
+        actions: zen ? const [] : fileActions,
+        onMemento: onMemento == null
+            ? null
+            : (memento) => onMemento!(tab.path, memento),
+      );
+    }
+    return isShownAttachment(tab.path, features)
+        // A picture, a PDF or a book, shown rather than read as a note.
+        ? ReaderColumnFile(
             path: p.join(root, tab.path),
-            column: options.noteColumn,
-            onEditEpubLook: onEditEpubLook,
-            onEditComicLook: onEditComicLook,
-            onEpubTextScale: onEpubTextScale,
-            onEpubProgressView: onEpubProgressView,
-            positions: ReadingPositions(root),
-            anchor: tab.anchor,
-            find: tab.find,
-            reloadToken: linksFollowed,
-            linkType: options.linkType,
-            onAnnotate: onAnnotate,
-            onConvertBook: onConvertBook,
-            onRewriteBook: onRewriteBook,
-            ocr: ocr,
-            marks: marks,
-            fullScreen: epubFullScreen,
-            spellCheck: services.spellCheck,
-            saveSeams: epubSave,
-            fileChanges: externalChanges,
-          ),
-        )
-      : _noteView(root, tab);
+            child: AttachmentView(
+              key: tab.key,
+              path: p.join(root, tab.path),
+              column: options.noteColumn,
+              onEditEpubLook: onEditEpubLook,
+              onEditComicLook: onEditComicLook,
+              onEpubTextScale: onEpubTextScale,
+              onEpubProgressView: onEpubProgressView,
+              positions: ReadingPositions(root),
+              anchor: tab.anchor,
+              find: tab.find,
+              reloadToken: linksFollowed,
+              linkType: options.linkType,
+              onAnnotate: onAnnotate,
+              onConvertBook: onConvertBook,
+              onRewriteBook: onRewriteBook,
+              ocr: ocr,
+              marks: marks,
+              fullScreen: epubFullScreen,
+              spellCheck: services.spellCheck,
+              saveSeams: epubSave,
+              fileChanges: externalChanges,
+            ),
+          )
+        : _noteView(root, tab);
+  }
 
   Widget _noteView(String root, DetailTab tab) => NoteView(
     // On the view itself, so the dock reaches its state (#175), and a tab

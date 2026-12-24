@@ -1,6 +1,7 @@
 // *Keep one* of some identical files (#1582), through a library's real
 // operations: every use of a copy names the file kept, and only then the copy
 // goes to the trash; an undo brings both back.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -286,6 +287,65 @@ void main() {
       expect(await usersOf(copy), [note]);
     });
   }
+
+  group('on a whiteboard (#1612)', () {
+    // Every way a whiteboard names a file, in a layout of its own: a merge
+    // changes the names and not a byte more.
+    const text =
+        '{"nodes":[\n'
+        '  {"id":"a","type":"file","file":"A/one.png","x":0,"y":0,'
+        '"width":10,"height":10,"mine":[1, 2]},\n'
+        '  {"id":"b","type":"group","background":"A/one.png","x":0,"y":0,'
+        '"width":90,"height":90},\n'
+        r'  {"id":"c","type":"text","text":"a \"pic\"\n![[one.png]]","x":0,'
+        '"y":0,"width":10,"height":10},\n'
+        '  {"id":"d","type":"file","file":"Other.md","x":0,"y":0,"width":10,'
+        '"height":10}\n'
+        '],"edges":[]}\n';
+    final after = text
+        .replaceAll('"A/one.png"', '"B/two.png"')
+        .replaceAll('[[one.png]]', '[[two.png]]');
+
+    Future<void> seedWith(String whiteboard) => seed({
+      'A/one.png': 'same',
+      'B/two.png': 'same',
+      'Other.md': 'Other.\n',
+      'Plan.canvas': whiteboard,
+    });
+
+    test('its cards, a background and the links of its text follow, and come '
+        'back', () async {
+      await seedWith(text);
+      expect(await usersOf('A/one.png'), ['Plan.canvas']);
+      final report = await ops.mergeDuplicates(
+        await groupOf(['A/one.png', 'B/two.png']),
+        'B/two.png',
+      );
+      expect(report.stayed, isEmpty);
+      expect(report.trashed, ['A/one.png']);
+      expect(report.rewritten, ['Plan.canvas']);
+      expect(await file('Plan.canvas').readAsString(), after);
+      expect(await usersOf('B/two.png'), ['Plan.canvas']);
+
+      final undone = await report.undo();
+      expect(undone.restored, ['A/one.png']);
+      expect(undone.left, isEmpty);
+      expect(await file('Plan.canvas').readAsString(), text);
+      expect(await usersOf('A/one.png'), ['Plan.canvas']);
+    });
+
+    test('a card that cannot be told from another keeps the copy', () async {
+      final twice = text.replaceAll('"id":"b"', '"id":"a"');
+      await seedWith(twice);
+      final report = await ops.mergeDuplicates(
+        await groupOf(['A/one.png', 'B/two.png']),
+        'B/two.png',
+      );
+      expect(report.stayed, {'A/one.png': MergeStay.linkNotRewritten});
+      expect(await file('Plan.canvas').readAsString(), twice);
+      expect(await file('A/one.png').exists(), isTrue);
+    });
+  });
 
   test('two copies in one note, and a third file of the same name', () async {
     await seed({

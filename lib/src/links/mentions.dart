@@ -66,7 +66,12 @@ final class Referrers {
 /// What one referrer says about the note it links to.
 final class Mention {
   /// Creates a mention.
-  const new({required this.context, required this.embed, this.further = false});
+  const new({
+    required this.context,
+    required this.embed,
+    this.further = false,
+    this.anchor,
+  });
 
   /// The referrer says nothing readable about the note: its text changed
   /// since the index read it, or it cannot be read now.
@@ -92,6 +97,10 @@ final class Mention {
   /// Whether the mention lies past what the reader reads of a referrer
   /// ([MentionReader.byteBudget]); [context] is empty then.
   final bool further;
+
+  /// The card of a whiteboard that names the note, when the referrer is one
+  /// (#1612): what opening the row lands on.
+  final String? anchor;
 }
 
 /// One link of a note, as the list of mentions reads it: what it targets (as

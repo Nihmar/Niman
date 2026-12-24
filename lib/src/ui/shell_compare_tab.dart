@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/ui/history/history_flow.dart';
 import 'package:niman/src/ui/history/history_labels.dart';
 import 'package:niman/src/ui/history/note_version_screen.dart';
@@ -147,12 +148,14 @@ final class ShellCompareTab {
     );
   }
 
-  /// The compare tab's page, in its pane, over the notes: a restore
+  /// The compare tab's page, in its pane, over the notes, a whiteboard's
+  /// cards finding their files through [links]: a restore
   /// closes it, offers its undo in [context] and has the note re-read
   /// through [onRestored].
   Widget page(
     BuildContext context,
     LibrarySession controller, {
+    required LibraryLinks? links,
     required VoidCallback onRestored,
   }) {
     final compare = _open!;
@@ -163,6 +166,7 @@ final class ShellCompareTab {
       ops: ops,
       path: compare.path,
       version: compare.version,
+      links: links,
       onRestored: () {
         close();
         offerRestoreUndo(

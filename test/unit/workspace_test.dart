@@ -245,6 +245,15 @@ void main() {
       expect(back.scrollFraction, 0.25);
     });
 
+    test('a whiteboard left above or to the left of its origin comes back', () {
+      const memento = NoteMemento(canvasX: -320.5, canvasY: -48, canvasZoom: 2);
+      final back = NoteMemento.fromJson(
+        jsonDecode(jsonEncode(memento.toJson())),
+      );
+      expect(back, memento);
+      expect(NoteMemento.fromJson(const {'canvasX': 'far'}).canvasX, isNull);
+    });
+
     test('a memento written with pixels still decodes, and says so', () {
       final old = NoteMemento.fromJson(const {
         'base': 3,

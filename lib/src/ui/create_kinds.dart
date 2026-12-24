@@ -92,6 +92,15 @@ final List<CreateKind> createKinds = <CreateKind>[
     create: (flow, context, {required parent}) =>
         flow.createKanban(context, parent: parent),
   ),
+  CreateKind(
+    value: 'whiteboard',
+    command: AppCommand.newWhiteboard,
+    keySuffix: 'new-whiteboard',
+    icon: Icons.dashboard_outlined,
+    label: () => AppStrings.newWhiteboardHere,
+    create: (flow, context, {required parent}) =>
+        flow.createWhiteboard(context, parent: parent),
+  ),
 ];
 
 /// The kind a menu's [action] chose, or null when it is not one of them.

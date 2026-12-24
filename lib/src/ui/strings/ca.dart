@@ -6408,6 +6408,188 @@ final class CatalanStrings extends Strings {
   @override
   String get newKanbanDefault => 'El meu tauler';
   @override
+  String get featureNameWhiteboards => 'Pissarres';
+  @override
+  String get featureAboutWhiteboards =>
+      'Una superfície lliure de targetes i fletxes';
+  @override
+  String get newWhiteboardHere => 'Nova pissarra aquí';
+  @override
+  String get newWhiteboardTitle => 'Nova pissarra';
+  @override
+  String get newWhiteboardDefault => 'La meva pissarra';
+  @override
+  String get whiteboardChangedSize => 'Mida canviada';
+  @override
+  String get whiteboardChangedText => 'Text canviat';
+  @override
+  String get whiteboardChangedColor => 'Color canviat';
+  @override
+  String get whiteboardChangedName => 'Nom canviat';
+  @override
+  String get whiteboardChangedFile => 'Un altre fitxer';
+  @override
+  String get whiteboardChangedPart => 'Una altra part del fitxer';
+  @override
+  String get whiteboardChangedAddress => 'Una altra adreça';
+  @override
+  String get whiteboardChangedBackground => 'Fons canviat';
+  @override
+  String get whiteboardChangedKind => 'Un altre tipus de targeta';
+  @override
+  String get whiteboardChangedOther => 'Altres detalls canviats';
+  @override
+  String get whiteboardChangedLabel => 'Etiqueta canviada';
+  @override
+  String get whiteboardChangedCards => 'Entre altres targetes';
+  @override
+  String get whiteboardChangedEnds => 'Costats o extrems canviats';
+  @override
+  String get whiteboardEmpty => 'Aquesta pissarra és buida.';
+  @override
+  String get whiteboardUnreadable => 'No s’ha pogut llegir aquesta pissarra.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '«$name»: un text s’ha canviat en dos llocs. Es conserven tots dos, l’un '
+      'al costat de l’altre.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Un altre programa ha canviat aquesta pissarra. Aquella versió es '
+      'conserva a l’historial.';
+  @override
+  String get whiteboardSaveFailed =>
+      'No s’ha pogut desar la pissarra. Niman ho tornarà a provar.';
+  @override
+  String get whiteboardGone =>
+      'Aquesta pissarra ja no és al disc. El seu contingut es conserva aquí.';
+  @override
+  String get whiteboardSaveAgain => 'Torna a desar';
+  @override
+  String get whiteboardAddText => 'Afegeix una targeta de text';
+  @override
+  String get whiteboardFit => 'Ajusta a la pantalla';
+  @override
+  String get whiteboardCards => 'Targetes';
+  @override
+  String get whiteboardArrows => 'Fletxes';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'La targeta torna a ser text; la nota es queda a la biblioteca.';
+  @override
+  String get whiteboardOutsideGroups => 'Fora dels grups';
+  @override
+  String get whiteboardNoteMissing => 'Nota no trobada';
+  @override
+  String get whiteboardLookFor => 'Cerca-la';
+  @override
+  String whiteboardInGroup(String group) => 'A $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Fletxa cap a $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Fletxa des de $names';
+  @override
+  String whiteboardArrowBoth(String names) =>
+      'Fletxa en els dos sentits amb $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Línia fins a $names';
+  @override
+  String get whiteboardConnectCard => 'Connecta amb una altra targeta';
+  @override
+  String get whiteboardMoveToGroup => 'Mou a un altre grup';
+  @override
+  String get whiteboardAddToGroup => 'Afegeix una targeta aquí';
+  @override
+  String get whiteboardAddHere => 'Afegeix al centre de la pantalla';
+  @override
+  String get whiteboardAddLibraryNote => 'Nota o fitxer de la biblioteca';
+  @override
+  String get whiteboardAddSystemFile => 'Imatge o fitxer';
+  @override
+  String get whiteboardAddFromLibrary => 'Afegeix una nota o un fitxer';
+  @override
+  String get whiteboardFindFile => 'Cerca notes i fitxers';
+  @override
+  String get whiteboardAlreadyHere => 'Ja és en aquesta pissarra';
+  @override
+  String get whiteboardEditText => 'Edita el text';
+  @override
+  String get whiteboardFileMissing => 'Fitxer no trobat';
+  @override
+  String get whiteboardKindText => 'Text';
+  @override
+  String get whiteboardKindNote => 'Nota';
+  @override
+  String get whiteboardKindPicture => 'Imatge';
+  @override
+  String get whiteboardKindBook => 'Llibre';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Còmic';
+  @override
+  String get whiteboardKindAudio => 'Àudio';
+  @override
+  String get whiteboardKindVideo => 'Vídeo';
+  @override
+  String get whiteboardKindWhiteboard => 'Pissarra';
+  @override
+  String get whiteboardKindFile => 'Fitxer';
+  @override
+  String get whiteboardKindPage => 'Pàgina web';
+  @override
+  String get whiteboardKindGroup => 'Grup';
+  @override
+  String get whiteboardKindOther => 'Targeta';
+  @override
+  String get whiteboardEmptyText => 'Text buit';
+  @override
+  String get whiteboardUnnamedGroup => 'Grup sense nom';
+  @override
+  String get whiteboardOpenAddressTitle =>
+      'Vols obrir-ho amb una altra aplicació?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Aquesta adreça no és una pàgina web. L’obrirà una altra aplicació:';
+  @override
+  String get whiteboardConnectPrompt => 'Toca la targeta on porta';
+  @override
+  String get whiteboardAddCard => 'Afegeix';
+  @override
+  String get whiteboardGroupName => 'Nom del grup';
+  @override
+  String get whiteboardArrowLabel => 'Etiqueta de la fletxa';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Fletxa de «$from» a «$to»';
+  @override
+  String get whiteboardArrowHeadStart => 'Punta a l’inici';
+  @override
+  String get whiteboardArrowHeadEnd => 'Punta al final';
+  @override
+  String get whiteboardConnect => 'Connecta';
+  @override
+  String whiteboardConnectFrom(String name) => 'Des de «$name»';
+  @override
+  String get whiteboardBringToFront => 'Porta al davant';
+  @override
+  String get whiteboardSendToBack => 'Envia al darrere';
+  @override
+  String get whiteboardTurnIntoNote => 'Converteix en nota';
+  @override
+  String get whiteboardCopyCards => 'Copia les targetes';
+  @override
+  String get whiteboardPaste => 'Enganxa';
+  @override
+  String get whiteboardColorCyan => 'Cian';
+  @override
+  String get whiteboardZoomTo100 => 'Zoom al 100%';
+  @override
+  String get whiteboardNameNewNote => 'Nom de la nota';
+  @override
+  String get whiteboardWebAddress => 'Adreça de la pàgina';
+  @override
+  String get whiteboardSelectionLabel => 'Elements seleccionats';
+  @override
   String get kanbanColumnTodo => 'Per fer';
   @override
   String get kanbanColumnDoing => 'En curs';

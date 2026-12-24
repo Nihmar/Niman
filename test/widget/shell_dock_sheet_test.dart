@@ -48,9 +48,11 @@ void main() {
   late FakeLibrarySession session;
   late ShellDock dock;
   late NoteTasksHost tasks;
+  late List<(String, String?)> opened;
   final note = _Note();
 
   setUp(() {
+    opened = [];
     session = FakeLibrarySession();
     dock = ShellDock(
       workspace: ShellWorkspace(session),
@@ -62,7 +64,7 @@ void main() {
       journalBrowser: (_) => const Text('journal-browser'),
       tasks: () => tasks,
       onOpenHistory: (_) {},
-      onOpenNoteFromLink: (_) {},
+      onOpenNoteFromLink: (path, [anchor]) => opened.add((path, anchor)),
       onChanged: () {},
       covered: () => false,
       uncover: () {},
@@ -118,6 +120,18 @@ void main() {
     await show(tester, DockPane.links);
     expect(find.byType(LinksDockPane), findsOneWidget);
     expect(find.byType(TagsDockPane), findsNothing);
+  });
+
+  testWidgets('a whiteboard is opened at its card, the sheet closed first '
+      '(#1612)', (tester) async {
+    await show(tester, DockPane.links);
+    tester.widget<LinksDockPane>(find.byType(LinksDockPane)).onOpenNoteAt!(
+      'Plan.canvas',
+      'a1b2',
+    );
+    await tester.pumpAndSettle();
+    expect(opened, [('Plan.canvas', 'a1b2')]);
+    expect(find.byType(LinksDockPane), findsNothing);
   });
 
   testWidgets('the tasks request opens the tasks of the note in a sheet', (

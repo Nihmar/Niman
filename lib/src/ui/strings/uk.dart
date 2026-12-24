@@ -6384,6 +6384,183 @@ final class UkrainianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Моя дошка';
   @override
+  String get featureNameWhiteboards => 'Дошки';
+  @override
+  String get featureAboutWhiteboards => 'Вільна поверхня з карток і стрілок';
+  @override
+  String get newWhiteboardHere => 'Нова дошка тут';
+  @override
+  String get newWhiteboardTitle => 'Нова дошка';
+  @override
+  String get newWhiteboardDefault => 'Моя дошка';
+  @override
+  String get whiteboardChangedSize => 'Розмір змінено';
+  @override
+  String get whiteboardChangedText => 'Текст змінено';
+  @override
+  String get whiteboardChangedColor => 'Колір змінено';
+  @override
+  String get whiteboardChangedName => 'Перейменовано';
+  @override
+  String get whiteboardChangedFile => 'Інший файл';
+  @override
+  String get whiteboardChangedPart => 'Інша частина файлу';
+  @override
+  String get whiteboardChangedAddress => 'Інша адреса';
+  @override
+  String get whiteboardChangedBackground => 'Тло змінено';
+  @override
+  String get whiteboardChangedKind => 'Інший вид картки';
+  @override
+  String get whiteboardChangedOther => 'Змінено інші відомості';
+  @override
+  String get whiteboardChangedLabel => 'Підпис змінено';
+  @override
+  String get whiteboardChangedCards => 'Між іншими картками';
+  @override
+  String get whiteboardChangedEnds => 'Змінено сторони або кінці';
+  @override
+  String get whiteboardEmpty => 'Ця дошка порожня.';
+  @override
+  String get whiteboardUnreadable => 'Не вдалося прочитати цю дошку.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '«$name»: текст змінено у двох місцях. Збережено обидва, поруч.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Інша програма змінила цю дошку. Та версія збережена в історії.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Не вдалося зберегти дошку. Niman спробує ще раз.';
+  @override
+  String get whiteboardGone =>
+      'Цієї дошки вже немає на диску. Її вміст залишається тут.';
+  @override
+  String get whiteboardSaveAgain => 'Зберегти ще раз';
+  @override
+  String get whiteboardAddText => 'Додати текстову картку';
+  @override
+  String get whiteboardFit => 'Вмістити на екрані';
+  @override
+  String get whiteboardCards => 'Картки';
+  @override
+  String get whiteboardArrows => 'Стрілки';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'Картка знову стала текстом; нотатка залишається в бібліотеці.';
+  @override
+  String get whiteboardOutsideGroups => 'Поза групами';
+  @override
+  String get whiteboardNoteMissing => 'Нотатку не знайдено';
+  @override
+  String get whiteboardLookFor => 'Знайти її';
+  @override
+  String whiteboardInGroup(String group) => 'У групі: $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Стрілка до: $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Стрілка від: $names';
+  @override
+  String whiteboardArrowBoth(String names) => 'Стрілка в обидва боки: $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Лінія до: $names';
+  @override
+  String get whiteboardConnectCard => 'З’єднати з іншою карткою';
+  @override
+  String get whiteboardMoveToGroup => 'Перемістити до іншої групи';
+  @override
+  String get whiteboardAddToGroup => 'Додати картку сюди';
+  @override
+  String get whiteboardAddHere => 'Додати посередині екрана';
+  @override
+  String get whiteboardAddLibraryNote => 'Нотатка або файл із бібліотеки';
+  @override
+  String get whiteboardAddSystemFile => 'Зображення або файл';
+  @override
+  String get whiteboardAddFromLibrary => 'Додати нотатку або файл';
+  @override
+  String get whiteboardFindFile => 'Пошук нотаток і файлів';
+  @override
+  String get whiteboardAlreadyHere => 'Уже на цій дошці';
+  @override
+  String get whiteboardEditText => 'Редагувати текст';
+  @override
+  String get whiteboardFileMissing => 'Файл не знайдено';
+  @override
+  String get whiteboardKindText => 'Текст';
+  @override
+  String get whiteboardKindNote => 'Нотатка';
+  @override
+  String get whiteboardKindPicture => 'Зображення';
+  @override
+  String get whiteboardKindBook => 'Книга';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Комікс';
+  @override
+  String get whiteboardKindAudio => 'Аудіо';
+  @override
+  String get whiteboardKindVideo => 'Відео';
+  @override
+  String get whiteboardKindWhiteboard => 'Дошка';
+  @override
+  String get whiteboardKindFile => 'Файл';
+  @override
+  String get whiteboardKindPage => 'Вебсторінка';
+  @override
+  String get whiteboardKindGroup => 'Група';
+  @override
+  String get whiteboardKindOther => 'Картка';
+  @override
+  String get whiteboardEmptyText => 'Порожній текст';
+  @override
+  String get whiteboardUnnamedGroup => 'Група без назви';
+  @override
+  String get whiteboardOpenAddressTitle => 'Відкрити в іншому застосунку?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Ця адреса не є вебсторінкою. Її відкриє інший застосунок:';
+  @override
+  String get whiteboardConnectPrompt => 'Торкніться картки, до якої вона веде';
+  @override
+  String get whiteboardAddCard => 'Додати';
+  @override
+  String get whiteboardGroupName => 'Назва групи';
+  @override
+  String get whiteboardArrowLabel => 'Підпис стрілки';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Стрілка: «$from» → «$to»';
+  @override
+  String get whiteboardArrowHeadStart => 'Вістря на початку';
+  @override
+  String get whiteboardArrowHeadEnd => 'Вістря в кінці';
+  @override
+  String get whiteboardConnect => 'З’єднати';
+  @override
+  String whiteboardConnectFrom(String name) => 'Від: «$name»';
+  @override
+  String get whiteboardBringToFront => 'На передній план';
+  @override
+  String get whiteboardSendToBack => 'На задній план';
+  @override
+  String get whiteboardTurnIntoNote => 'Перетворити на нотатку';
+  @override
+  String get whiteboardCopyCards => 'Копіювати картки';
+  @override
+  String get whiteboardPaste => 'Вставити';
+  @override
+  String get whiteboardColorCyan => 'Блакитний';
+  @override
+  String get whiteboardZoomTo100 => 'Масштаб 100%';
+  @override
+  String get whiteboardNameNewNote => 'Назва нотатки';
+  @override
+  String get whiteboardWebAddress => 'Адреса сторінки';
+  @override
+  String get whiteboardSelectionLabel => 'Що вибрано';
+  @override
   String get kanbanColumnTodo => 'Зробити';
   @override
   String get kanbanColumnDoing => 'У роботі';

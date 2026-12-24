@@ -30,6 +30,7 @@ void main() {
     test('web pages, books, PDFs and comics (#1420)', () {
       expectFamily(FileFamily.web, ['a.html', 'a.htm', 'a.XHTML']);
       expectFamily(FileFamily.book, ['Dune.epub']);
+      expectFamily(FileFamily.whiteboard, ['Ideas.canvas', 'b.CANVAS']);
       expectFamily(FileFamily.pdf, ['paper.pdf']);
       expectFamily(FileFamily.comic, ['a.cbz', 'a.CBR', 'a.cb7', 'a.cbt']);
     });

@@ -38,6 +38,7 @@ List<FeatureSection> featureSections() => [
       LibraryFeature.kindSlides,
       LibraryFeature.kindFlashcards,
       LibraryFeature.kindKanban,
+      LibraryFeature.whiteboards,
     ],
   ),
   (

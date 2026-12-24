@@ -6344,6 +6344,186 @@ final class AlbanianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Tabela ime';
   @override
+  String get featureNameWhiteboards => 'Tabela të bardha';
+  @override
+  String get featureAboutWhiteboards =>
+      'Një sipërfaqe e lirë me karta dhe shigjeta';
+  @override
+  String get newWhiteboardHere => 'Tabelë e re e bardhë këtu';
+  @override
+  String get newWhiteboardTitle => 'Tabelë e re e bardhë';
+  @override
+  String get newWhiteboardDefault => 'Tabela ime e bardhë';
+  @override
+  String get whiteboardChangedSize => 'Madhësia u ndryshua';
+  @override
+  String get whiteboardChangedText => 'Teksti u ndryshua';
+  @override
+  String get whiteboardChangedColor => 'Ngjyra u ndryshua';
+  @override
+  String get whiteboardChangedName => 'U riemërtua';
+  @override
+  String get whiteboardChangedFile => 'Skedar tjetër';
+  @override
+  String get whiteboardChangedPart => 'Pjesë tjetër e skedarit';
+  @override
+  String get whiteboardChangedAddress => 'Adresë tjetër';
+  @override
+  String get whiteboardChangedBackground => 'Sfondi u ndryshua';
+  @override
+  String get whiteboardChangedKind => 'Lloj tjetër karte';
+  @override
+  String get whiteboardChangedOther => 'U ndryshuan hollësi të tjera';
+  @override
+  String get whiteboardChangedLabel => 'Etiketa u ndryshua';
+  @override
+  String get whiteboardChangedCards => 'Midis kartave të tjera';
+  @override
+  String get whiteboardChangedEnds => 'Anët ose skajet u ndryshuan';
+  @override
+  String get whiteboardEmpty => 'Kjo tabelë e bardhë është bosh.';
+  @override
+  String get whiteboardUnreadable => 'Kjo tabelë e bardhë nuk mund të lexohej.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '«$name»: një tekst u ndryshua në dy vende. Ruhen të dy, krah për krah.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Një program tjetër e ndryshoi këtë tabelë të bardhë. Ai version ruhet '
+      'te historiku.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Kjo tabelë e bardhë nuk mund të ruhej. Niman do të provojë sërish.';
+  @override
+  String get whiteboardGone =>
+      'Kjo tabelë e bardhë nuk është më në disk. Përmbajtja e saj mbetet këtu.';
+  @override
+  String get whiteboardSaveAgain => 'Ruaj sërish';
+  @override
+  String get whiteboardAddText => 'Shto kartë teksti';
+  @override
+  String get whiteboardFit => 'Përshtat në ekran';
+  @override
+  String get whiteboardCards => 'Karta';
+  @override
+  String get whiteboardArrows => 'Shigjeta';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'Karta është sërish tekst; shënimi mbetet në bibliotekë.';
+  @override
+  String get whiteboardOutsideGroups => 'Jashtë grupeve';
+  @override
+  String get whiteboardNoteMissing => 'Shënimi nuk u gjet';
+  @override
+  String get whiteboardLookFor => 'Kërkoje';
+  @override
+  String whiteboardInGroup(String group) => 'Në grupin: $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Shigjetë drejt: $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Shigjetë nga: $names';
+  @override
+  String whiteboardArrowBoth(String names) =>
+      'Shigjetë në të dy drejtimet: $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Vijë deri te: $names';
+  @override
+  String get whiteboardConnectCard => 'Lidh me një kartë tjetër';
+  @override
+  String get whiteboardMoveToGroup => 'Zhvendos në një grup tjetër';
+  @override
+  String get whiteboardAddToGroup => 'Shto një kartë këtu';
+  @override
+  String get whiteboardAddHere => 'Shto në mes të ekranit';
+  @override
+  String get whiteboardAddLibraryNote => 'Shënim ose skedar i bibliotekës';
+  @override
+  String get whiteboardAddSystemFile => 'Figurë ose skedar';
+  @override
+  String get whiteboardAddFromLibrary => 'Shto një shënim ose një skedar';
+  @override
+  String get whiteboardFindFile => 'Kërko shënime dhe skedarë';
+  @override
+  String get whiteboardAlreadyHere => 'Tashmë në këtë tabelë të bardhë';
+  @override
+  String get whiteboardEditText => 'Ndrysho tekstin';
+  @override
+  String get whiteboardFileMissing => 'Skedari nuk u gjet';
+  @override
+  String get whiteboardKindText => 'Tekst';
+  @override
+  String get whiteboardKindNote => 'Shënim';
+  @override
+  String get whiteboardKindPicture => 'Figurë';
+  @override
+  String get whiteboardKindBook => 'Libër';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Komik';
+  @override
+  String get whiteboardKindAudio => 'Audio';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Tabelë e bardhë';
+  @override
+  String get whiteboardKindFile => 'Skedar';
+  @override
+  String get whiteboardKindPage => 'Faqe uebi';
+  @override
+  String get whiteboardKindGroup => 'Grup';
+  @override
+  String get whiteboardKindOther => 'Kartë';
+  @override
+  String get whiteboardEmptyText => 'Tekst bosh';
+  @override
+  String get whiteboardUnnamedGroup => 'Grup pa emër';
+  @override
+  String get whiteboardOpenAddressTitle => 'Ta hap me një aplikacion tjetër?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Kjo adresë nuk është faqe uebi. Do ta hapë një aplikacion tjetër:';
+  @override
+  String get whiteboardConnectPrompt => 'Prek kartën ku të çon';
+  @override
+  String get whiteboardAddCard => 'Shto';
+  @override
+  String get whiteboardGroupName => 'Emri i grupit';
+  @override
+  String get whiteboardArrowLabel => 'Etiketa e shigjetës';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Shigjetë nga «$from» te «$to»';
+  @override
+  String get whiteboardArrowHeadStart => 'Majë në fillim';
+  @override
+  String get whiteboardArrowHeadEnd => 'Majë në fund';
+  @override
+  String get whiteboardConnect => 'Lidh';
+  @override
+  String whiteboardConnectFrom(String name) => 'Nga «$name»';
+  @override
+  String get whiteboardBringToFront => 'Sill përpara';
+  @override
+  String get whiteboardSendToBack => 'Dërgo prapa';
+  @override
+  String get whiteboardTurnIntoNote => 'Ktheje në shënim';
+  @override
+  String get whiteboardCopyCards => 'Kopjo kartat';
+  @override
+  String get whiteboardPaste => 'Ngjit';
+  @override
+  String get whiteboardColorCyan => 'Cian';
+  @override
+  String get whiteboardZoomTo100 => 'Zmadho në 100%';
+  @override
+  String get whiteboardNameNewNote => 'Emri i shënimit';
+  @override
+  String get whiteboardWebAddress => 'Adresa e faqes';
+  @override
+  String get whiteboardSelectionLabel => 'Çfarë është zgjedhur';
+  @override
   String get kanbanColumnTodo => 'Për të bërë';
   @override
   String get kanbanColumnDoing => 'Në proces';

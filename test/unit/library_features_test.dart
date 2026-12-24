@@ -35,6 +35,7 @@ void main() {
           'kinds.slides',
           'kinds.flashcards',
           'kinds.kanban',
+          'whiteboards',
           'readers',
           'annotations',
           'catalogs',

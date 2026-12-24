@@ -6237,6 +6237,183 @@ final class EstonianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Minu tahvel';
   @override
+  String get featureNameWhiteboards => 'Whiteboardid';
+  @override
+  String get featureAboutWhiteboards => 'Vaba pind kaartidest ja nooltest';
+  @override
+  String get newWhiteboardHere => 'Uus whiteboard siia';
+  @override
+  String get newWhiteboardTitle => 'Uus whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Minu whiteboard';
+  @override
+  String get whiteboardChangedSize => 'Suurus muudetud';
+  @override
+  String get whiteboardChangedText => 'Tekst muudetud';
+  @override
+  String get whiteboardChangedColor => 'Värv muudetud';
+  @override
+  String get whiteboardChangedName => 'Ümber nimetatud';
+  @override
+  String get whiteboardChangedFile => 'Teine fail';
+  @override
+  String get whiteboardChangedPart => 'Faili teine osa';
+  @override
+  String get whiteboardChangedAddress => 'Teine aadress';
+  @override
+  String get whiteboardChangedBackground => 'Taust muudetud';
+  @override
+  String get whiteboardChangedKind => 'Teist liiki kaart';
+  @override
+  String get whiteboardChangedOther => 'Muud andmed muudetud';
+  @override
+  String get whiteboardChangedLabel => 'Silt muudetud';
+  @override
+  String get whiteboardChangedCards => 'Teiste kaartide vahel';
+  @override
+  String get whiteboardChangedEnds => 'Küljed või otsad muudetud';
+  @override
+  String get whiteboardEmpty => 'See whiteboard on tühi.';
+  @override
+  String get whiteboardUnreadable => 'Seda whiteboardi ei saanud lugeda.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '„$name“: üht teksti muudeti kahes kohas. Mõlemad on alles, kõrvuti.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Teine programm muutis seda whiteboardi. See versioon on alles ajaloos.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Whiteboardi ei saanud salvestada. Niman proovib uuesti.';
+  @override
+  String get whiteboardGone =>
+      'Seda whiteboardi pole enam kettal. Selle sisu on siin alles.';
+  @override
+  String get whiteboardSaveAgain => 'Salvesta uuesti';
+  @override
+  String get whiteboardAddText => 'Lisa tekstikaart';
+  @override
+  String get whiteboardFit => 'Sobita ekraanile';
+  @override
+  String get whiteboardCards => 'Kaardid';
+  @override
+  String get whiteboardArrows => 'Nooled';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'Kaart on jälle tekst; märge jääb kogusse.';
+  @override
+  String get whiteboardOutsideGroups => 'Väljaspool rühmi';
+  @override
+  String get whiteboardNoteMissing => 'Märget ei leitud';
+  @override
+  String get whiteboardLookFor => 'Otsi see üles';
+  @override
+  String whiteboardInGroup(String group) => 'Rühmas: $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Nool kaardile: $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Nool kaardilt: $names';
+  @override
+  String whiteboardArrowBoth(String names) => 'Kahesuunaline nool: $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Joon kaardini: $names';
+  @override
+  String get whiteboardConnectCard => 'Ühenda teise kaardiga';
+  @override
+  String get whiteboardMoveToGroup => 'Teisalda teise rühma';
+  @override
+  String get whiteboardAddToGroup => 'Lisa siia kaart';
+  @override
+  String get whiteboardAddHere => 'Lisa ekraani keskele';
+  @override
+  String get whiteboardAddLibraryNote => 'Kogu märge või fail';
+  @override
+  String get whiteboardAddSystemFile => 'Pilt või fail';
+  @override
+  String get whiteboardAddFromLibrary => 'Lisa märge või fail';
+  @override
+  String get whiteboardFindFile => 'Otsi märkmeid ja faile';
+  @override
+  String get whiteboardAlreadyHere => 'Juba sellel whiteboardil';
+  @override
+  String get whiteboardEditText => 'Muuda teksti';
+  @override
+  String get whiteboardFileMissing => 'Faili ei leitud';
+  @override
+  String get whiteboardKindText => 'Tekst';
+  @override
+  String get whiteboardKindNote => 'Märge';
+  @override
+  String get whiteboardKindPicture => 'Pilt';
+  @override
+  String get whiteboardKindBook => 'Raamat';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Koomiks';
+  @override
+  String get whiteboardKindAudio => 'Heli';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Whiteboard';
+  @override
+  String get whiteboardKindFile => 'Fail';
+  @override
+  String get whiteboardKindPage => 'Veebileht';
+  @override
+  String get whiteboardKindGroup => 'Rühm';
+  @override
+  String get whiteboardKindOther => 'Kaart';
+  @override
+  String get whiteboardEmptyText => 'Tühi tekst';
+  @override
+  String get whiteboardUnnamedGroup => 'Nimeta rühm';
+  @override
+  String get whiteboardOpenAddressTitle => 'Kas avada teise rakendusega?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'See aadress ei ole veebileht. Selle avab teine rakendus:';
+  @override
+  String get whiteboardConnectPrompt => 'Puuduta kaarti, milleni see viib';
+  @override
+  String get whiteboardAddCard => 'Lisa';
+  @override
+  String get whiteboardGroupName => 'Rühma nimi';
+  @override
+  String get whiteboardArrowLabel => 'Noole silt';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Nool: „$from“ → „$to“';
+  @override
+  String get whiteboardArrowHeadStart => 'Nooleots alguses';
+  @override
+  String get whiteboardArrowHeadEnd => 'Nooleots lõpus';
+  @override
+  String get whiteboardConnect => 'Ühenda';
+  @override
+  String whiteboardConnectFrom(String name) => 'Kaardilt: „$name“';
+  @override
+  String get whiteboardBringToFront => 'Too ette';
+  @override
+  String get whiteboardSendToBack => 'Vii taha';
+  @override
+  String get whiteboardTurnIntoNote => 'Muuda märkmeks';
+  @override
+  String get whiteboardCopyCards => 'Kopeeri kaardid';
+  @override
+  String get whiteboardPaste => 'Kleebi';
+  @override
+  String get whiteboardColorCyan => 'Tsüaan';
+  @override
+  String get whiteboardZoomTo100 => 'Suum 100%';
+  @override
+  String get whiteboardNameNewNote => 'Märkme nimi';
+  @override
+  String get whiteboardWebAddress => 'Lehe aadress';
+  @override
+  String get whiteboardSelectionLabel => 'Mis on valitud';
+  @override
   String get kanbanColumnTodo => 'Tegemata';
   @override
   String get kanbanColumnDoing => 'Tegemisel';

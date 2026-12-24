@@ -93,8 +93,9 @@ final class ShellDock {
   /// Opens a version of a note compared with it, as a pane's tab (#712).
   final void Function(String path, HistoryVersion version)? onOpenVersion;
 
-  /// Opens the note at a path, from a link in the tags pane.
-  final void Function(String path) onOpenNoteFromLink;
+  /// Opens the note at a path a pane names, at an anchor when it has one: a
+  /// whiteboard's card, from *Links to this note* (#1612).
+  final void Function(String path, [String? anchor]) onOpenNoteFromLink;
 
   /// Called when what the dock shows changed without the workspace
   /// saying so: the overlay opened or closed.
@@ -196,9 +197,9 @@ final class ShellDock {
       if (overlay) closeOverlay();
     }
 
-    void open(String path) {
+    void open(String path, [String? anchor]) {
       shut();
-      workspace.show(path);
+      anchor == null ? workspace.show(path) : onOpenNoteFromLink(path, anchor);
     }
 
     return RightDock(
@@ -221,7 +222,7 @@ final class ShellDock {
   Widget _paneBody(
     BuildContext context,
     DockPane pane, {
-    required void Function(String path) open,
+    required void Function(String path, [String? anchor]) open,
     required VoidCallback shut,
     required String? path,
   }) => switch (pane) {
@@ -236,6 +237,7 @@ final class ShellDock {
       links: controller.linkSource,
       libraryRoot: controller.root,
       onOpenNote: open,
+      onOpenNoteAt: open,
       // The unlinked mentions it can link (#1461).
       ops: controller.ops,
       saveOpen: unsaved?.saveAll,
@@ -347,9 +349,9 @@ final class ShellDock {
         child: _paneBody(
           sheet,
           pane,
-          open: (path) {
+          open: (path, [anchor]) {
             Navigator.pop(sheet);
-            onOpenNoteFromLink(path);
+            onOpenNoteFromLink(path, anchor);
           },
           shut: () => Navigator.pop(sheet),
           path: note?.notePath,

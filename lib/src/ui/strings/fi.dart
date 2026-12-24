@@ -6344,6 +6344,185 @@ final class FinnishStrings extends Strings {
   @override
   String get newKanbanDefault => 'Oma taulu';
   @override
+  String get featureNameWhiteboards => 'Whiteboardit';
+  @override
+  String get featureAboutWhiteboards => 'Vapaa pinta korteista ja nuolista';
+  @override
+  String get newWhiteboardHere => 'Uusi whiteboard tähän';
+  @override
+  String get newWhiteboardTitle => 'Uusi whiteboard';
+  @override
+  String get newWhiteboardDefault => 'Oma whiteboard';
+  @override
+  String get whiteboardChangedSize => 'Kokoa muutettu';
+  @override
+  String get whiteboardChangedText => 'Tekstiä muutettu';
+  @override
+  String get whiteboardChangedColor => 'Väriä muutettu';
+  @override
+  String get whiteboardChangedName => 'Nimetty uudelleen';
+  @override
+  String get whiteboardChangedFile => 'Toinen tiedosto';
+  @override
+  String get whiteboardChangedPart => 'Toinen kohta tiedostosta';
+  @override
+  String get whiteboardChangedAddress => 'Toinen osoite';
+  @override
+  String get whiteboardChangedBackground => 'Taustaa muutettu';
+  @override
+  String get whiteboardChangedKind => 'Toisenlainen kortti';
+  @override
+  String get whiteboardChangedOther => 'Muita tietoja muutettu';
+  @override
+  String get whiteboardChangedLabel => 'Selitettä muutettu';
+  @override
+  String get whiteboardChangedCards => 'Toisten korttien välissä';
+  @override
+  String get whiteboardChangedEnds => 'Reunoja tai päitä muutettu';
+  @override
+  String get whiteboardEmpty => 'Tämä whiteboard on tyhjä.';
+  @override
+  String get whiteboardUnreadable => 'Tätä whiteboardia ei voitu lukea.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '”$name”: tekstiä muutettiin kahdessa paikassa. Molemmat säilytetään '
+      'vierekkäin.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Toinen ohjelma muutti tätä whiteboardia. Se versio on tallessa '
+      'historiassa.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Whiteboardia ei voitu tallentaa. Niman yrittää uudelleen.';
+  @override
+  String get whiteboardGone =>
+      'Tätä whiteboardia ei ole enää levyllä. Sen sisältö säilyy tässä.';
+  @override
+  String get whiteboardSaveAgain => 'Tallenna uudelleen';
+  @override
+  String get whiteboardAddText => 'Lisää tekstikortti';
+  @override
+  String get whiteboardFit => 'Sovita näyttöön';
+  @override
+  String get whiteboardCards => 'Kortit';
+  @override
+  String get whiteboardArrows => 'Nuolet';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'Kortti on taas tekstiä; muistiinpano jää kirjastoon.';
+  @override
+  String get whiteboardOutsideGroups => 'Ryhmien ulkopuolella';
+  @override
+  String get whiteboardNoteMissing => 'Muistiinpanoa ei löytynyt';
+  @override
+  String get whiteboardLookFor => 'Etsi se';
+  @override
+  String whiteboardInGroup(String group) => 'Ryhmässä: $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Nuoli korttiin: $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Nuoli kortista: $names';
+  @override
+  String whiteboardArrowBoth(String names) => 'Kaksisuuntainen nuoli: $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Viiva korttiin: $names';
+  @override
+  String get whiteboardConnectCard => 'Yhdistä toiseen korttiin';
+  @override
+  String get whiteboardMoveToGroup => 'Siirrä toiseen ryhmään';
+  @override
+  String get whiteboardAddToGroup => 'Lisää kortti tähän';
+  @override
+  String get whiteboardAddHere => 'Lisää näytön keskelle';
+  @override
+  String get whiteboardAddLibraryNote => 'Kirjaston muistiinpano tai tiedosto';
+  @override
+  String get whiteboardAddSystemFile => 'Kuva tai tiedosto';
+  @override
+  String get whiteboardAddFromLibrary => 'Lisää muistiinpano tai tiedosto';
+  @override
+  String get whiteboardFindFile => 'Etsi muistiinpanoja ja tiedostoja';
+  @override
+  String get whiteboardAlreadyHere => 'Jo tällä whiteboardilla';
+  @override
+  String get whiteboardEditText => 'Muokkaa tekstiä';
+  @override
+  String get whiteboardFileMissing => 'Tiedostoa ei löytynyt';
+  @override
+  String get whiteboardKindText => 'Teksti';
+  @override
+  String get whiteboardKindNote => 'Muistiinpano';
+  @override
+  String get whiteboardKindPicture => 'Kuva';
+  @override
+  String get whiteboardKindBook => 'Kirja';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Sarjakuva';
+  @override
+  String get whiteboardKindAudio => 'Ääni';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Whiteboard';
+  @override
+  String get whiteboardKindFile => 'Tiedosto';
+  @override
+  String get whiteboardKindPage => 'Verkkosivu';
+  @override
+  String get whiteboardKindGroup => 'Ryhmä';
+  @override
+  String get whiteboardKindOther => 'Kortti';
+  @override
+  String get whiteboardEmptyText => 'Tyhjä teksti';
+  @override
+  String get whiteboardUnnamedGroup => 'Nimetön ryhmä';
+  @override
+  String get whiteboardOpenAddressTitle => 'Avataanko toisella sovelluksella?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Tämä osoite ei ole verkkosivu. Toinen sovellus avaa sen:';
+  @override
+  String get whiteboardConnectPrompt => 'Napauta korttia, johon se johtaa';
+  @override
+  String get whiteboardAddCard => 'Lisää';
+  @override
+  String get whiteboardGroupName => 'Ryhmän nimi';
+  @override
+  String get whiteboardArrowLabel => 'Nuolen selite';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Nuoli: ”$from” → ”$to”';
+  @override
+  String get whiteboardArrowHeadStart => 'Kärki alussa';
+  @override
+  String get whiteboardArrowHeadEnd => 'Kärki lopussa';
+  @override
+  String get whiteboardConnect => 'Yhdistä';
+  @override
+  String whiteboardConnectFrom(String name) => 'Kortista: ”$name”';
+  @override
+  String get whiteboardBringToFront => 'Tuo eteen';
+  @override
+  String get whiteboardSendToBack => 'Vie taakse';
+  @override
+  String get whiteboardTurnIntoNote => 'Muuta muistiinpanoksi';
+  @override
+  String get whiteboardCopyCards => 'Kopioi kortit';
+  @override
+  String get whiteboardPaste => 'Liitä';
+  @override
+  String get whiteboardColorCyan => 'Syaani';
+  @override
+  String get whiteboardZoomTo100 => 'Zoomaa 100 prosenttiin';
+  @override
+  String get whiteboardNameNewNote => 'Muistiinpanon nimi';
+  @override
+  String get whiteboardWebAddress => 'Sivun osoite';
+  @override
+  String get whiteboardSelectionLabel => 'Valitut kohteet';
+  @override
   String get kanbanColumnTodo => 'Tehtävänä';
   @override
   String get kanbanColumnDoing => 'Työn alla';

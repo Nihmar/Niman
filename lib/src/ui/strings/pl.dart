@@ -6437,6 +6437,184 @@ final class PolishStrings extends Strings {
   @override
   String get newKanbanDefault => 'Moja tablica';
   @override
+  String get featureNameWhiteboards => 'Tablice';
+  @override
+  String get featureAboutWhiteboards => 'Wolna powierzchnia kart i strzałek';
+  @override
+  String get newWhiteboardHere => 'Nowa tablica tutaj';
+  @override
+  String get newWhiteboardTitle => 'Nowa tablica';
+  @override
+  String get newWhiteboardDefault => 'Moja tablica';
+  @override
+  String get whiteboardChangedSize => 'Zmieniono rozmiar';
+  @override
+  String get whiteboardChangedText => 'Zmieniono tekst';
+  @override
+  String get whiteboardChangedColor => 'Zmieniono kolor';
+  @override
+  String get whiteboardChangedName => 'Zmieniono nazwę';
+  @override
+  String get whiteboardChangedFile => 'Inny plik';
+  @override
+  String get whiteboardChangedPart => 'Inna część pliku';
+  @override
+  String get whiteboardChangedAddress => 'Inny adres';
+  @override
+  String get whiteboardChangedBackground => 'Zmieniono tło';
+  @override
+  String get whiteboardChangedKind => 'Inny rodzaj karty';
+  @override
+  String get whiteboardChangedOther => 'Zmieniono inne szczegóły';
+  @override
+  String get whiteboardChangedLabel => 'Zmieniono etykietę';
+  @override
+  String get whiteboardChangedCards => 'Między innymi kartami';
+  @override
+  String get whiteboardChangedEnds => 'Zmieniono boki lub końce';
+  @override
+  String get whiteboardEmpty => 'Ta tablica jest pusta.';
+  @override
+  String get whiteboardUnreadable => 'Nie udało się odczytać tej tablicy.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '„$name”: tekst zmieniono w dwóch miejscach. Zachowano oba, obok siebie.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Inny program zmienił tę tablicę. Tamta wersja jest zachowana w '
+      'historii.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Nie udało się zapisać tablicy. Niman spróbuje ponownie.';
+  @override
+  String get whiteboardGone =>
+      'Tej tablicy nie ma już na dysku. Jej zawartość pozostaje tutaj.';
+  @override
+  String get whiteboardSaveAgain => 'Zapisz ponownie';
+  @override
+  String get whiteboardAddText => 'Dodaj kartę tekstową';
+  @override
+  String get whiteboardFit => 'Dopasuj do ekranu';
+  @override
+  String get whiteboardCards => 'Karty';
+  @override
+  String get whiteboardArrows => 'Strzałki';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'Karta jest znowu tekstem; notatka zostaje w bibliotece.';
+  @override
+  String get whiteboardOutsideGroups => 'Poza grupami';
+  @override
+  String get whiteboardNoteMissing => 'Nie znaleziono notatki';
+  @override
+  String get whiteboardLookFor => 'Wyszukaj';
+  @override
+  String whiteboardInGroup(String group) => 'W grupie: $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Strzałka do: $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Strzałka od: $names';
+  @override
+  String whiteboardArrowBoth(String names) => 'Strzałka w obie strony: $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Linia do: $names';
+  @override
+  String get whiteboardConnectCard => 'Połącz z inną kartą';
+  @override
+  String get whiteboardMoveToGroup => 'Przenieś do innej grupy';
+  @override
+  String get whiteboardAddToGroup => 'Dodaj kartę tutaj';
+  @override
+  String get whiteboardAddHere => 'Dodaj na środku ekranu';
+  @override
+  String get whiteboardAddLibraryNote => 'Notatka lub plik z biblioteki';
+  @override
+  String get whiteboardAddSystemFile => 'Obraz lub plik';
+  @override
+  String get whiteboardAddFromLibrary => 'Dodaj notatkę lub plik';
+  @override
+  String get whiteboardFindFile => 'Szukaj notatek i plików';
+  @override
+  String get whiteboardAlreadyHere => 'Już jest na tej tablicy';
+  @override
+  String get whiteboardEditText => 'Edytuj tekst';
+  @override
+  String get whiteboardFileMissing => 'Nie znaleziono pliku';
+  @override
+  String get whiteboardKindText => 'Tekst';
+  @override
+  String get whiteboardKindNote => 'Notatka';
+  @override
+  String get whiteboardKindPicture => 'Obraz';
+  @override
+  String get whiteboardKindBook => 'Książka';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Komiks';
+  @override
+  String get whiteboardKindAudio => 'Dźwięk';
+  @override
+  String get whiteboardKindVideo => 'Wideo';
+  @override
+  String get whiteboardKindWhiteboard => 'Tablica';
+  @override
+  String get whiteboardKindFile => 'Plik';
+  @override
+  String get whiteboardKindPage => 'Strona internetowa';
+  @override
+  String get whiteboardKindGroup => 'Grupa';
+  @override
+  String get whiteboardKindOther => 'Karta';
+  @override
+  String get whiteboardEmptyText => 'Pusty tekst';
+  @override
+  String get whiteboardUnnamedGroup => 'Grupa bez nazwy';
+  @override
+  String get whiteboardOpenAddressTitle => 'Otworzyć w innej aplikacji?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Ten adres nie jest stroną internetową. Otworzy go inna aplikacja:';
+  @override
+  String get whiteboardConnectPrompt => 'Dotknij karty, do której prowadzi';
+  @override
+  String get whiteboardAddCard => 'Dodaj';
+  @override
+  String get whiteboardGroupName => 'Nazwa grupy';
+  @override
+  String get whiteboardArrowLabel => 'Etykieta strzałki';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Strzałka: „$from” → „$to”';
+  @override
+  String get whiteboardArrowHeadStart => 'Grot na początku';
+  @override
+  String get whiteboardArrowHeadEnd => 'Grot na końcu';
+  @override
+  String get whiteboardConnect => 'Połącz';
+  @override
+  String whiteboardConnectFrom(String name) => 'Od: „$name”';
+  @override
+  String get whiteboardBringToFront => 'Przesuń na wierzch';
+  @override
+  String get whiteboardSendToBack => 'Przesuń na spód';
+  @override
+  String get whiteboardTurnIntoNote => 'Zmień w notatkę';
+  @override
+  String get whiteboardCopyCards => 'Kopiuj karty';
+  @override
+  String get whiteboardPaste => 'Wklej';
+  @override
+  String get whiteboardColorCyan => 'Cyjan';
+  @override
+  String get whiteboardZoomTo100 => 'Powiększenie 100%';
+  @override
+  String get whiteboardNameNewNote => 'Nazwa notatki';
+  @override
+  String get whiteboardWebAddress => 'Adres strony';
+  @override
+  String get whiteboardSelectionLabel => 'Co jest zaznaczone';
+  @override
   String get kanbanColumnTodo => 'Do zrobienia';
   @override
   String get kanbanColumnDoing => 'W toku';

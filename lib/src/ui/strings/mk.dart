@@ -6356,6 +6356,186 @@ final class MacedonianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Мојата табла';
   @override
+  String get featureNameWhiteboards => 'Табли';
+  @override
+  String get featureAboutWhiteboards =>
+      'Слободна површина од картички и стрелки';
+  @override
+  String get newWhiteboardHere => 'Нова табла тука';
+  @override
+  String get newWhiteboardTitle => 'Нова табла';
+  @override
+  String get newWhiteboardDefault => 'Мојата табла';
+  @override
+  String get whiteboardChangedSize => 'Променета големина';
+  @override
+  String get whiteboardChangedText => 'Променет текст';
+  @override
+  String get whiteboardChangedColor => 'Променета боја';
+  @override
+  String get whiteboardChangedName => 'Преименувано';
+  @override
+  String get whiteboardChangedFile => 'Друга датотека';
+  @override
+  String get whiteboardChangedPart => 'Друг дел од датотеката';
+  @override
+  String get whiteboardChangedAddress => 'Друга адреса';
+  @override
+  String get whiteboardChangedBackground => 'Променета позадина';
+  @override
+  String get whiteboardChangedKind => 'Друг вид картичка';
+  @override
+  String get whiteboardChangedOther => 'Променети други детали';
+  @override
+  String get whiteboardChangedLabel => 'Променета ознака';
+  @override
+  String get whiteboardChangedCards => 'Меѓу други картички';
+  @override
+  String get whiteboardChangedEnds => 'Променети страни или краеви';
+  @override
+  String get whiteboardEmpty => 'Оваа табла е празна.';
+  @override
+  String get whiteboardUnreadable => 'Оваа табла не можеше да се прочита.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '„$name“: еден текст е променет на две места. Зачувани се и двата, еден '
+      'до друг.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Друга програма ја промени оваа табла. Таа верзија е зачувана во '
+      'историјата.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Таблата не можеше да се зачува. Niman ќе се обиде повторно.';
+  @override
+  String get whiteboardGone =>
+      'Оваа табла повеќе не е на дискот. Нејзината содржина останува тука.';
+  @override
+  String get whiteboardSaveAgain => 'Зачувај повторно';
+  @override
+  String get whiteboardAddText => 'Додај текстуална картичка';
+  @override
+  String get whiteboardFit => 'Прилагоди на екранот';
+  @override
+  String get whiteboardCards => 'Картички';
+  @override
+  String get whiteboardArrows => 'Стрелки';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'Картичката повторно е текст; белешката останува во библиотеката.';
+  @override
+  String get whiteboardOutsideGroups => 'Надвор од групите';
+  @override
+  String get whiteboardNoteMissing => 'Белешката не е најдена';
+  @override
+  String get whiteboardLookFor => 'Побарај ја';
+  @override
+  String whiteboardInGroup(String group) => 'Во група: $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Стрелка кон: $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Стрелка од: $names';
+  @override
+  String whiteboardArrowBoth(String names) => 'Стрелка во двете насоки: $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Линија до: $names';
+  @override
+  String get whiteboardConnectCard => 'Поврзи со друга картичка';
+  @override
+  String get whiteboardMoveToGroup => 'Премести во друга група';
+  @override
+  String get whiteboardAddToGroup => 'Додај картичка тука';
+  @override
+  String get whiteboardAddHere => 'Додај во средината на екранот';
+  @override
+  String get whiteboardAddLibraryNote => 'Белешка или датотека од библиотеката';
+  @override
+  String get whiteboardAddSystemFile => 'Слика или датотека';
+  @override
+  String get whiteboardAddFromLibrary => 'Додај белешка или датотека';
+  @override
+  String get whiteboardFindFile => 'Барај белешки и датотеки';
+  @override
+  String get whiteboardAlreadyHere => 'Веќе е на оваа табла';
+  @override
+  String get whiteboardEditText => 'Уреди го текстот';
+  @override
+  String get whiteboardFileMissing => 'Датотеката не е најдена';
+  @override
+  String get whiteboardKindText => 'Текст';
+  @override
+  String get whiteboardKindNote => 'Белешка';
+  @override
+  String get whiteboardKindPicture => 'Слика';
+  @override
+  String get whiteboardKindBook => 'Книга';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Стрип';
+  @override
+  String get whiteboardKindAudio => 'Аудио';
+  @override
+  String get whiteboardKindVideo => 'Видео';
+  @override
+  String get whiteboardKindWhiteboard => 'Табла';
+  @override
+  String get whiteboardKindFile => 'Датотека';
+  @override
+  String get whiteboardKindPage => 'Веб-страница';
+  @override
+  String get whiteboardKindGroup => 'Група';
+  @override
+  String get whiteboardKindOther => 'Картичка';
+  @override
+  String get whiteboardEmptyText => 'Празен текст';
+  @override
+  String get whiteboardUnnamedGroup => 'Група без име';
+  @override
+  String get whiteboardOpenAddressTitle => 'Да се отвори со друга апликација?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Оваа адреса не е веб-страница. Ќе ја отвори друга апликација:';
+  @override
+  String get whiteboardConnectPrompt => 'Допрете ја картичката до која води';
+  @override
+  String get whiteboardAddCard => 'Додај';
+  @override
+  String get whiteboardGroupName => 'Име на групата';
+  @override
+  String get whiteboardArrowLabel => 'Ознака на стрелката';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Стрелка од „$from“ до „$to“';
+  @override
+  String get whiteboardArrowHeadStart => 'Врв на почетокот';
+  @override
+  String get whiteboardArrowHeadEnd => 'Врв на крајот';
+  @override
+  String get whiteboardConnect => 'Поврзи';
+  @override
+  String whiteboardConnectFrom(String name) => 'Од „$name“';
+  @override
+  String get whiteboardBringToFront => 'Стави најнапред';
+  @override
+  String get whiteboardSendToBack => 'Стави најназад';
+  @override
+  String get whiteboardTurnIntoNote => 'Претвори во белешка';
+  @override
+  String get whiteboardCopyCards => 'Копирај ги картичките';
+  @override
+  String get whiteboardPaste => 'Залепи';
+  @override
+  String get whiteboardColorCyan => 'Цијан';
+  @override
+  String get whiteboardZoomTo100 => 'Зумирај на 100%';
+  @override
+  String get whiteboardNameNewNote => 'Име на белешката';
+  @override
+  String get whiteboardWebAddress => 'Адреса на страницата';
+  @override
+  String get whiteboardSelectionLabel => 'Што е избрано';
+  @override
   String get kanbanColumnTodo => 'За правење';
   @override
   String get kanbanColumnDoing => 'Во тек';

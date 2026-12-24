@@ -6271,6 +6271,185 @@ final class LatvianStrings extends Strings {
   @override
   String get newKanbanDefault => 'Mans dēlis';
   @override
+  String get featureNameWhiteboards => 'Tāfeles';
+  @override
+  String get featureAboutWhiteboards => 'Brīva virsma ar kartītēm un bultiņām';
+  @override
+  String get newWhiteboardHere => 'Jauna tāfele šeit';
+  @override
+  String get newWhiteboardTitle => 'Jauna tāfele';
+  @override
+  String get newWhiteboardDefault => 'Mana tāfele';
+  @override
+  String get whiteboardChangedSize => 'Mainīts izmērs';
+  @override
+  String get whiteboardChangedText => 'Mainīts teksts';
+  @override
+  String get whiteboardChangedColor => 'Mainīta krāsa';
+  @override
+  String get whiteboardChangedName => 'Pārdēvēts';
+  @override
+  String get whiteboardChangedFile => 'Cits fails';
+  @override
+  String get whiteboardChangedPart => 'Cita faila daļa';
+  @override
+  String get whiteboardChangedAddress => 'Cita adrese';
+  @override
+  String get whiteboardChangedBackground => 'Mainīts fons';
+  @override
+  String get whiteboardChangedKind => 'Cita veida kartīte';
+  @override
+  String get whiteboardChangedOther => 'Mainītas citas ziņas';
+  @override
+  String get whiteboardChangedLabel => 'Mainīta etiķete';
+  @override
+  String get whiteboardChangedCards => 'Starp citām kartītēm';
+  @override
+  String get whiteboardChangedEnds => 'Mainītas malas vai gali';
+  @override
+  String get whiteboardEmpty => 'Šī tāfele ir tukša.';
+  @override
+  String get whiteboardUnreadable => 'Šo tāfeli nevarēja nolasīt.';
+  @override
+  String whiteboardKeptTwice(String name) =>
+      '“$name”: teksts mainīts divās vietās. Saglabāti abi, blakus viens '
+      'otram.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Cita programma mainīja šo tāfeli. Tā versija ir saglabāta vēsturē.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Tāfeli neizdevās saglabāt. Niman mēģinās vēlreiz.';
+  @override
+  String get whiteboardGone =>
+      'Šīs tāfeles diskā vairs nav. Tās saturs paliek šeit.';
+  @override
+  String get whiteboardSaveAgain => 'Saglabāt vēlreiz';
+  @override
+  String get whiteboardAddText => 'Pievienot teksta kartīti';
+  @override
+  String get whiteboardFit => 'Pielāgot ekrānam';
+  @override
+  String get whiteboardCards => 'Kartītes';
+  @override
+  String get whiteboardArrows => 'Bultiņas';
+  @override
+  String get whiteboardTurnUndoNotice =>
+      'Kartīte atkal ir teksts; piezīme paliek bibliotēkā.';
+  @override
+  String get whiteboardOutsideGroups => 'Ārpus grupām';
+  @override
+  String get whiteboardNoteMissing => 'Piezīme nav atrasta';
+  @override
+  String get whiteboardLookFor => 'Meklēt to';
+  @override
+  String whiteboardInGroup(String group) => 'Grupā: $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Bultiņa uz: $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Bultiņa no: $names';
+  @override
+  String whiteboardArrowBoth(String names) => 'Bultiņa abos virzienos: $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Līnija uz: $names';
+  @override
+  String get whiteboardConnectCard => 'Savienot ar citu kartīti';
+  @override
+  String get whiteboardMoveToGroup => 'Pārvietot uz citu grupu';
+  @override
+  String get whiteboardAddToGroup => 'Pievienot kartīti šeit';
+  @override
+  String get whiteboardAddHere => 'Pievienot ekrāna vidū';
+  @override
+  String get whiteboardAddLibraryNote => 'Bibliotēkas piezīme vai fails';
+  @override
+  String get whiteboardAddSystemFile => 'Attēls vai fails';
+  @override
+  String get whiteboardAddFromLibrary => 'Pievienot piezīmi vai failu';
+  @override
+  String get whiteboardFindFile => 'Meklēt piezīmes un failus';
+  @override
+  String get whiteboardAlreadyHere => 'Jau ir uz šīs tāfeles';
+  @override
+  String get whiteboardEditText => 'Rediģēt tekstu';
+  @override
+  String get whiteboardFileMissing => 'Fails nav atrasts';
+  @override
+  String get whiteboardKindText => 'Teksts';
+  @override
+  String get whiteboardKindNote => 'Piezīme';
+  @override
+  String get whiteboardKindPicture => 'Attēls';
+  @override
+  String get whiteboardKindBook => 'Grāmata';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Komikss';
+  @override
+  String get whiteboardKindAudio => 'Audio';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Tāfele';
+  @override
+  String get whiteboardKindFile => 'Fails';
+  @override
+  String get whiteboardKindPage => 'Tīmekļa lapa';
+  @override
+  String get whiteboardKindGroup => 'Grupa';
+  @override
+  String get whiteboardKindOther => 'Kartīte';
+  @override
+  String get whiteboardEmptyText => 'Tukšs teksts';
+  @override
+  String get whiteboardUnnamedGroup => 'Grupa bez nosaukuma';
+  @override
+  String get whiteboardOpenAddressTitle => 'Vai atvērt ar citu lietotni?';
+  @override
+  String get whiteboardOpenAddressBody =>
+      'Šī adrese nav tīmekļa lapa. To atvērs cita lietotne:';
+  @override
+  String get whiteboardConnectPrompt =>
+      'Pieskarieties kartītei, uz kuru tā ved';
+  @override
+  String get whiteboardAddCard => 'Pievienot';
+  @override
+  String get whiteboardGroupName => 'Grupas nosaukums';
+  @override
+  String get whiteboardArrowLabel => 'Bultiņas etiķete';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Bultiņa: “$from” → “$to”';
+  @override
+  String get whiteboardArrowHeadStart => 'Smaile sākumā';
+  @override
+  String get whiteboardArrowHeadEnd => 'Smaile beigās';
+  @override
+  String get whiteboardConnect => 'Savienot';
+  @override
+  String whiteboardConnectFrom(String name) => 'No: “$name”';
+  @override
+  String get whiteboardBringToFront => 'Pārvietot priekšplānā';
+  @override
+  String get whiteboardSendToBack => 'Pārvietot fonā';
+  @override
+  String get whiteboardTurnIntoNote => 'Pārvērst par piezīmi';
+  @override
+  String get whiteboardCopyCards => 'Kopēt kartītes';
+  @override
+  String get whiteboardPaste => 'Ielīmēt';
+  @override
+  String get whiteboardColorCyan => 'Ciāna';
+  @override
+  String get whiteboardZoomTo100 => 'Tālummaiņa 100 %';
+  @override
+  String get whiteboardNameNewNote => 'Piezīmes nosaukums';
+  @override
+  String get whiteboardWebAddress => 'Lapas adrese';
+  @override
+  String get whiteboardSelectionLabel => 'Kas ir atlasīts';
+  @override
   String get kanbanColumnTodo => 'Darāmie';
   @override
   String get kanbanColumnDoing => 'Procesā';

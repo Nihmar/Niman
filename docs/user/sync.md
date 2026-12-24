@@ -193,6 +193,12 @@ written on Windows and Linux comes back with each line as it was. A goal
 line is prose, not a set of items: two devices that edit the same goal
 differently keep both lines, as two edits of one task do.
 
+A [whiteboard](whiteboard.md) merges card by card and arrow by arrow, never by
+lines: what the two devices did to different cards is all kept, and when both
+rewrote the same text, both texts stay, on two cards. Where there is no
+version in common, or a copy that is no JSON Canvas, you keep one whole copy, as
+of an attachment.
+
 Library settings (`.niman/settings.json`) never conflict: they merge
 setting by setting. A setting changed on one device only is kept; the
 same setting changed differently on both takes the device that saved

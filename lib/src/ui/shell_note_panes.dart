@@ -8,6 +8,7 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/text_scale.dart';
+import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/export/export_folder.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/markdown/edit/closed_note_histories.dart';
@@ -64,7 +65,9 @@ import 'package:niman/src/ui/text_zoom_pinch.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/ui/window_controller.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/workspace.dart';
 import 'package:path/path.dart' as p;
 
@@ -259,11 +262,31 @@ final class ShellNotePanes {
   }
 
   Widget _phoneNote(LibrarySession controller, String selectedPath) {
+    final features = controller.librarySettings.features.value;
+    if (isWhiteboardFile(selectedPath, features)) {
+      return TourTarget(
+        id: TourTargets.note,
+        child: WhiteboardPane(
+          key: shown.phoneKey,
+          path: p.join(controller.root ?? '', selectedPath),
+          libraryPath: selectedPath,
+          root: controller.root,
+          services: _services(controller),
+          initialMemento: workspace.value.tabs
+              .where((tab) => tab.path == selectedPath)
+              .firstOrNull
+              ?.memento,
+          attachmentsFolder: settings.editor.noteOptions.attachmentsFolder,
+          initialAnchor: selection.request.anchor,
+          anchorRequests: selection.linksFollowed,
+          reloadToken: selection.reloadToken,
+          onHistory: () => unawaited(noteActions.openHistory(selectedPath)),
+          onMemento: (memento) => workspace.remember(selectedPath, memento),
+        ),
+      );
+    }
     // A picture, a PDF or a book, shown rather than read as a note.
-    if (isShownAttachment(
-      selectedPath,
-      controller.librarySettings.features.value,
-    )) {
+    if (isShownAttachment(selectedPath, features)) {
       return TourTarget(
         id: TourTargets.note,
         child: AttachmentView(
@@ -355,6 +378,16 @@ final class ShellNotePanes {
     wikilinkSuggester: settings.wikilinkSuggester,
     tasks: tasks.notes,
     onOpenNote: openNote,
+    findNotes: (query) =>
+        controller.ops?.notesNamed(query) ?? Future.value(const <String>[]),
+    recentFiles: () async => [
+      for (final note
+          in await controller.ops?.recentlyModified(limit: 20) ??
+              const <Note>[])
+        note.path,
+    ],
+    bookAt: controller.librarySettings.shelf?.bookAt,
+    bookCovers: controller.librarySettings.shelf?.covers.request,
     features: controller.librarySettings.features,
     unsavedTracker: unsaved,
     closedHistories: ClosedNoteHistories.shared,
@@ -364,6 +397,7 @@ final class ShellNotePanes {
     createNote: noteSaverFor(controller),
     createNoteStream: noteStreamSaverFor(controller),
     createMissingNote: missingNoteCreatorFor(controller),
+    newItemLocation: settings.editor.newItemLocation,
     keepFindOptions: settings.setFindOptions,
     saveDiagram: _diagrams.save,
   );
@@ -561,6 +595,7 @@ final class ShellNotePanes {
           compare.page(
             context(),
             controller,
+            links: settings.linkSource,
             onRestored: () {
               final path = selection.path;
               final root = controller.root;
@@ -621,6 +656,8 @@ final class ShellNotePanes {
       if (window.customTitleBar) dockToggle(),
       noteActions.menu(),
     ],
+    fileActions: [if (window.customTitleBar) dockToggle(), noteActions.menu()],
+    onHistory: (path) => unawaited(noteActions.openHistory(path)),
     // The Files pane opened a note (#727): that tab's own
     // view is asked for the caret, and no other.
     caretPath: selection.caretPath,

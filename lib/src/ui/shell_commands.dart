@@ -267,6 +267,7 @@ final class ShellCommands {
   bool _meets(CommandNeed need) => switch (need) {
     CommandNeed.openNote => shown.path != null,
     CommandNeed.textNote => shown.path != null && !shown.isAttachment,
+    CommandNeed.versions => shown.keepsVersions,
     CommandNeed.wideWindow => wide(),
     CommandNeed.desktop => HostPlatform.isDesktop,
     CommandNeed.notInZen => !immersive.inZen,
@@ -311,6 +312,8 @@ final class ShellCommands {
       AppCommand.newFlashcards: () =>
           unawaited(createFlow.createFlashcards(context())),
       AppCommand.newKanban: () => unawaited(createFlow.createKanban(context())),
+      AppCommand.newWhiteboard: () =>
+          unawaited(createFlow.createWhiteboard(context())),
       AppCommand.studyDeck: () => unawaited(noteActions.studyDeck()),
       AppCommand.deckColumns: () => unawaited(noteActions.chooseDeckColumns()),
       AppCommand.deckReset: () => unawaited(noteActions.resetDeckReview()),
