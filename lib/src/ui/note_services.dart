@@ -41,6 +41,7 @@ final class NoteServices {
     this.readClipboardFiles,
     this.readClipboardHtml,
     this.onOpenNote,
+    this.findNotes,
     this.keepFindOptions,
     this.saveDiagram,
     this.importsImages = true,
@@ -148,6 +149,10 @@ final class NoteServices {
   /// Opens a note by library-relative path, then (optionally) jumps to a
   /// heading; the shell implements it (T-M3-07).
   final void Function(String path, String? anchor)? onOpenNote;
+
+  /// Finds notes by name, alias or title for the whiteboard note picker
+  /// (#1610); null offers no picker.
+  final Future<List<String>> Function(String query)? findNotes;
 
   /// Keeps the find bar's toggles for this device (#1394); null keeps them
   /// for the note only.

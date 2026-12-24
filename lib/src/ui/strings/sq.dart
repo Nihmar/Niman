@@ -6359,6 +6359,17 @@ final class AlbanianStrings extends Strings {
   @override
   String get whiteboardFit => 'Përshtat në ekran';
   @override
+  String get whiteboardTurnUndoNotice =>
+      'The card is text again; the note stays in the library.';
+  @override
+  String get whiteboardOutsideGroups => 'Outside the groups';
+  @override
+  String get whiteboardNoteMissing => 'Note not found';
+  @override
+  String get whiteboardLookFor => 'Look for it';
+  @override
+  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  @override
   String get kanbanColumnTodo => 'Për të bërë';
   @override
   String get kanbanColumnDoing => 'Në proces';

@@ -6531,6 +6531,17 @@ final class GreekStrings extends Strings {
   @override
   String get whiteboardFit => 'Προσαρμογή στην οθόνη';
   @override
+  String get whiteboardTurnUndoNotice =>
+      'The card is text again; the note stays in the library.';
+  @override
+  String get whiteboardOutsideGroups => 'Outside the groups';
+  @override
+  String get whiteboardNoteMissing => 'Note not found';
+  @override
+  String get whiteboardLookFor => 'Look for it';
+  @override
+  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  @override
   String get kanbanColumnTodo => 'Προς εκτέλεση';
   @override
   String get kanbanColumnDoing => 'Σε εξέλιξη';

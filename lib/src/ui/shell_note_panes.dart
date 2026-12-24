@@ -373,6 +373,8 @@ final class ShellNotePanes {
     wikilinkSuggester: settings.wikilinkSuggester,
     tasks: tasks.notes,
     onOpenNote: openNote,
+    findNotes: (query) =>
+        controller.ops?.notesNamed(query) ?? Future.value(const <String>[]),
     features: controller.librarySettings.features,
     unsavedTracker: unsaved,
     closedHistories: ClosedNoteHistories.shared,

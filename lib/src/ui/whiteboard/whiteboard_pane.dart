@@ -3,29 +3,38 @@
 library;
 
 import 'dart:async';
-import 'dart:io';
-import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/lru_cache.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/links/note_preview_text.dart';
 import 'package:niman/src/ui/note_services.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_chrome.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_list_view.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_note_picker.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_painters.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_text_dialog.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_editing.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/whiteboard/whiteboard_index.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
+import 'package:path/path.dart' as p;
+import 'package:url_launcher/url_launcher.dart';
+
+part 'whiteboard_pane_editing.dart';
+part 'whiteboard_pane_commands.dart';
 
 /// A whiteboard file's surface, reading and saving it as the library's notes
 /// do.
@@ -79,10 +88,11 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   static const double _minZoom = 0.15;
   static const double _maxZoom = 4;
 
-  WhiteboardDocument? _document;
+  late final WhiteboardSession _session = WhiteboardSession(
+    path: widget.path,
+    services: widget.services,
+  );
   WhiteboardIndex? _index;
-  WhiteboardUnreadable? _unread;
-  String? _text;
 
   Offset _view = Offset.zero;
   double _zoom = 1;
@@ -93,21 +103,35 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   Offset _startFocal = Offset.zero;
 
   final Set<String> _fullReady = {};
-  String? _selected;
+  Set<String> _selection = {};
   String? _pendingFocus;
+  Set<String> _dragIds = {};
+  Offset _dragDelta = Offset.zero;
+  String? _resizeId;
+  WhiteboardCorner? _resizeCorner;
+  Offset _resizeDelta = Offset.zero;
+  String? _connectFrom;
+  String? _editingId;
+  bool _inlineRemember = true;
+  Duration? _lastBackgroundDown;
+  Offset _lastBackgroundPoint = Offset.zero;
+  bool _suppressClear = false;
+  bool _pendingBackgroundTap = false;
+  WhiteboardNode? _dragCandidate;
+  int? _dragPointer;
+  Offset _dragStart = Offset.zero;
+  int? _resizePointer;
+  int? _connectPointer;
+  int _pointerCount = 0;
+  int? _turnUndoDepth;
+  bool _listMode = false;
+  final FocusNode _focusNode = FocusNode();
   bool _layoutBudgetScheduled = false;
   final Map<String, WhiteboardNode> _nodesById = {};
 
   final LruCache<String, Future<NotePreviewText?>> _previews = LruCache(48);
   Timer? _rememberTimer;
-  Timer? _saveTimer;
-  Future<void>? _saving;
-  bool _dirty = false;
-  final int _session = 1;
   NoteMemento? _memento;
-  final List<String> _undo = [];
-  final List<String> _redo = [];
-  _WhiteboardUnsaved? _unsaved;
 
   @override
   void initState() {
@@ -117,38 +141,25 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     _view = Offset(memento?.canvasX ?? 0, memento?.canvasY ?? 0);
     _zoom = memento?.canvasZoom ?? 1;
     _fitted = memento?.canvasZoom != null;
-    _unsaved = _WhiteboardUnsaved(this);
     _pendingFocus = widget.initialAnchor;
-    widget.services.unsavedTracker?.register(_unsaved!);
-    unawaited(_load());
+    _session.addListener(_onSession);
+    unawaited(_session.load(widget.load));
   }
 
-  Future<void> _load() async {
-    final read = widget.load != null
-        ? await widget.load!()
-        : await readWhiteboard(widget.path);
+  void _onSession() {
     if (!mounted) return;
-    switch (read) {
-      case WhiteboardLoaded(:final document):
-        _takeText(document.text);
-        setState(() {});
-      case WhiteboardUnreadable():
-        setState(() {
-          _unread = read;
-          _text = read.text;
-        });
+    final doc = _session.document;
+    if (doc != null) {
+      _index = WhiteboardIndex(doc.nodes);
+      _nodesById
+        ..clear()
+        ..addEntries(doc.nodes.map((node) => MapEntry(node.id, node)));
+      _fullReady.retainAll(doc.nodes.map((node) => node.id));
+      if (_editingId != null && doc.node(_editingId!) == null) {
+        _editingId = null;
+      }
     }
-  }
-
-  void _takeText(String text) {
-    final document = WhiteboardDocument.parse(text);
-    _document = document;
-    _text = text;
-    _index = WhiteboardIndex(document.nodes);
-    _nodesById
-      ..clear()
-      ..addEntries(document.nodes.map((node) => MapEntry(node.id, node)));
-    _fullReady.retainAll(document.nodes.map((node) => node.id));
+    setState(() {});
   }
 
   bool get _isEditing =>
@@ -166,20 +177,10 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   @override
   void dispose() {
     _rememberTimer?.cancel();
-    _saveTimer?.cancel();
-    if (_unsaved != null) {
-      widget.services.unsavedTracker?.unregister(_unsaved!);
-    }
-    if (_dirty && _text != null) {
-      final text = _text!;
-      final tracker = widget.services.unsavedTracker;
-      if (tracker != null) {
-        unawaited(tracker.hold(widget.path, () => text, _saveNow));
-      } else {
-        unawaited(_saveNow());
-      }
-    }
+    _session.removeListener(_onSession);
     widget.onMemento?.call(_currentMemento());
+    _focusNode.dispose();
+    _session.close();
     super.dispose();
   }
 
@@ -197,63 +198,10 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     });
   }
 
-  Future<void> _saveNow() async {
-    final text = _text;
-    if (text == null) return;
-    _saveTimer?.cancel();
-    final previous = _saving;
-    final next = () async {
-      if (previous != null) {
-        try {
-          await previous;
-        } on Object {
-          // A failed earlier save does not hold this one.
-        }
-      }
-      final save = widget.services.saveNote;
-      if (save != null) {
-        await save(widget.path, text, editSession: _session);
-      } else if (widget.services.writeNote != null) {
-        await widget.services.writeNote!(widget.path, text);
-      } else {
-        await Isolate.run(() async {
-          await File(widget.path).writeAsString(text);
-        });
-      }
-      if (_text == text) _dirty = false;
-      if (_unsaved != null) widget.services.unsavedTracker?.noteChanged();
-    }();
-    _saving = next;
-    await next;
-  }
-
-  void _edit(String next, {bool remember = true}) {
-    if (_text == next) return;
-    if (remember) {
-      _undo.add(_text!);
-      if (_undo.length > 100) _undo.removeAt(0);
-      _redo.clear();
-    }
-    _text = next;
-    _takeText(next);
-    _dirty = true;
-    if (_unsaved != null) widget.services.unsavedTracker?.noteChanged();
-    setState(() {});
-    _saveTimer?.cancel();
-    _saveTimer = Timer(const Duration(milliseconds: 500), () {
-      unawaited(_saveNow());
-    });
-  }
-
-  Future<void> _undoEdit() async {
-    if (_undo.isEmpty) return;
-    final previous = _undo.removeLast();
-    _redo.add(_text!);
-    _edit(previous, remember: false);
-  }
+  void _refresh(VoidCallback fn) => setState(fn);
 
   void _fit(Size viewport) {
-    final doc = _document;
+    final doc = _session.document;
     if (doc == null) return;
     final nodes = doc.nodes.where((node) => !node.isGroup).toList();
     if (nodes.isEmpty) {
@@ -287,6 +235,12 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   }
 
   void _onScaleUpdate(ScaleUpdateDetails details) {
+    if (_dragCandidate != null ||
+        _resizeId != null ||
+        _dragIds.isNotEmpty ||
+        _connectPointer != null) {
+      return;
+    }
     final zoom = (_startZoom * details.scale).clamp(_minZoom, _maxZoom);
     final world = _startView + _startFocal / _startZoom;
     final view = world - details.localFocalPoint / zoom;
@@ -328,50 +282,34 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     return future;
   }
 
-  Future<void> _openNode(WhiteboardNode node) async {
-    if (!_isEditing) return;
-    if (node.isText) {
-      await _editText(node);
-      return;
-    }
-    if (node.isFile) {
-      final file = node.file ?? '';
-      if (file.isEmpty) return;
-      final anchor = node.subpath?.replaceFirst('#', '');
-      widget.services.onOpenNote?.call(file, anchor);
-    }
+  Future<void> _editText(WhiteboardNode node) async {
+    if (!node.isText) return;
+    _fullReady.add(node.id);
+    _startInlineEditor(node);
   }
 
-  Future<void> _editText(WhiteboardNode node) async {
+  Future<void> _editTextDialog(WhiteboardNode node) async {
     final value = await showDialog<String>(
       context: context,
       builder: (context) => WhiteboardTextCardDialog(text: node.text ?? ''),
     );
     if (value == null || !mounted) return;
     try {
-      _edit(setNodeFields(_text!, node.id, {'text': value}));
+      _session.edit(setNodeFields(_session.text!, node.id, {'text': value}));
     } on WhiteboardEditException {
       // The card went or is repeated: nothing to change.
     }
   }
 
-  Future<void> _addTextCard() async {
-    final doc = _document;
+  Future<void> _addTextCard({Offset? at}) async {
+    final doc = _session.document;
     final index = _index;
     if (doc == null || index == null) return;
-    final taken = {
-      for (final node in doc.nodes) node.id,
-      for (final edge in doc.edges) edge.id,
-    };
-    var n = 1;
-    while (taken.contains('text-$n')) {
-      n++;
-    }
-    final id = 'text-$n';
-    final center = _view + const Offset(200, 140);
+    final id = freshWhiteboardId(doc, 'text');
+    final center = at ?? _view + const Offset(200, 140);
     try {
       final next = addNode(
-        _text!,
+        _session.text!,
         WhiteboardNode(
           id: id,
           type: 'text',
@@ -382,8 +320,8 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
           height: 110,
         ),
       );
-      _edit(next);
-      final node = _document?.node(id);
+      _session.edit(next);
+      final node = _session.document?.node(id);
       if (node != null && mounted) await _editText(node);
     } on WhiteboardEditException {
       // Nothing added.
@@ -397,14 +335,41 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     if (!isWhiteboardFile(widget.libraryPath, features)) {
       return const SizedBox.shrink();
     }
-    if (_unread != null) {
-      return WhiteboardUnreadableView(unread: _unread!);
+    if (_session.unread case final unread?) {
+      return WhiteboardUnreadableView(unread: unread);
     }
-    final doc = _document;
+    final doc = _session.document;
     if (doc == null) {
       return const Center(
         key: Key('whiteboard-loading'),
         child: CircularProgressIndicator(),
+      );
+    }
+    if (_listMode) {
+      return Stack(
+        key: const Key('whiteboard-list-mode'),
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(
+            child: WhiteboardListView(
+              doc: doc,
+              onOpen: _openFromList,
+              onEdit: (node) => unawaited(_editTextDialog(node)),
+              onDelete: _deleteNode,
+              onConnect: _connectFromList,
+              onMove: (node) => unawaited(_moveToGroupPrompt(node)),
+              connectFrom: _connectFrom,
+            ),
+          ),
+          if (_connectFrom != null) _connectPrompt(),
+          if (_isEditing)
+            Positioned(
+              left: 12,
+              right: 12,
+              bottom: 12,
+              child: Center(child: _buildToolbar()),
+            ),
+        ],
       );
     }
     return LayoutBuilder(
@@ -417,7 +382,7 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
         if (_pendingFocus case final id?) {
           final node = _nodesById[id];
           if (node != null) {
-            _selected = id;
+            _selection = {id};
             _view = Offset(
               node.x + node.width / 2 - size.width / _zoom / 2,
               node.y + node.height / 2 - size.height / _zoom / 2,
@@ -434,6 +399,9 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
         ).inflate(64 / _zoom);
         final visible = _index?.visible(visibleWorld) ?? const [];
         _scheduleFullLayout(visible);
+        final order = {
+          for (var i = 0; i < doc.nodes.length; i++) doc.nodes[i].id: i,
+        };
         final groups = [
           for (final node in visible)
             if (node.isGroup) node,
@@ -441,134 +409,154 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
         final cards = [
           for (final node in visible)
             if (!node.isGroup) node,
-        ];
+        ]..sort((a, b) => (order[b.id] ?? 0).compareTo(order[a.id] ?? 0));
         final detail = _zoom < 0.35
             ? WhiteboardCardDetail.patch
             : _zoom < 0.75
             ? WhiteboardCardDetail.title
             : WhiteboardCardDetail.full;
-        return KeyedSubtree(
-          key: const Key('whiteboard-pane'),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Positioned.fill(
-                child: CustomPaint(
-                  key: const Key('whiteboard-background'),
-                  painter: WhiteboardBackgroundPainter(
-                    view: _view,
-                    zoom: _zoom,
-                    grid: theme.colorScheme.outlineVariant.withValues(
-                      alpha: 0.45,
-                    ),
-                    surface: theme.colorScheme.surface,
-                  ),
-                ),
-              ),
-              for (final group in _orderedGroups(groups))
-                _placed(
-                  group,
-                  detail,
-                  WhiteboardCardView(
-                    node: group,
-                    detail: group.height * _zoom < 60
-                        ? WhiteboardCardDetail.patch
-                        : detail == WhiteboardCardDetail.patch
-                        ? WhiteboardCardDetail.patch
-                        : WhiteboardCardDetail.title,
-                    onOpen: () => _openNode(group),
-                    root: widget.root,
-                    services: widget.services,
-                    selected: _selected == group.id,
-                  ),
-                  selected: _selected == group.id,
-                ),
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    key: const Key('whiteboard-arrows'),
-                    painter: WhiteboardArrowsPainter(
-                      edges: doc.edges,
-                      nodes: {
-                        ..._nodesById,
-                        for (final node in doc.nodes) node.id: node,
-                      },
-                      view: _view,
-                      zoom: _zoom,
-                      defaultColor: theme.colorScheme.onSurfaceVariant,
-                      labelColor: theme.colorScheme.onSurface,
-                    ),
-                  ),
-                ),
-              ),
-              Positioned.fill(
-                child: Listener(
-                  onPointerSignal: _onPointerSignal,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onScaleStart: _onScaleStart,
-                    onScaleUpdate: _onScaleUpdate,
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        for (final card in cards)
-                          _placed(
-                            card,
-                            detail,
-                            WhiteboardCardView(
-                              node: card,
-                              detail: _cardDetail(card, detail),
-                              onOpen: () => unawaited(_openNode(card)),
-                              root: widget.root,
-                              services: widget.services,
-                              preview: card.isFile && _isNote(card.file ?? '')
-                                  ? _previewOf(card.file!)
-                                  : null,
-                              selected: _selected == card.id,
-                            ),
-                            selected: _selected == card.id,
+        return DragTarget<List<String>>(
+          onWillAcceptWithDetails: (details) => details.data.isNotEmpty,
+          onAcceptWithDetails: (details) => _acceptDropped(details.data),
+          builder: (context, _, _) => Focus(
+            focusNode: _focusNode,
+            autofocus: true,
+            onKeyEvent: _onKey,
+            child: Listener(
+              onPointerDown: (_) => _focusNode.requestFocus(),
+              child: KeyedSubtree(
+                key: const Key('whiteboard-pane'),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Positioned.fill(
+                      child: CustomPaint(
+                        key: const Key('whiteboard-background'),
+                        painter: WhiteboardBackgroundPainter(
+                          view: _view,
+                          zoom: _zoom,
+                          grid: theme.colorScheme.outlineVariant.withValues(
+                            alpha: 0.45,
                           ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              if (doc.nodes.isEmpty)
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: Center(
-                      child: Text(
-                        AppStrings.whiteboardEmpty,
-                        key: const Key('whiteboard-empty'),
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
+                          surface: theme.colorScheme.surface,
                         ),
                       ),
                     ),
-                  ),
-                ),
-              if (_isEditing)
-                Positioned(
-                  left: 12,
-                  right: 12,
-                  bottom: 12,
-                  child: Center(
-                    child: WhiteboardToolbar(
-                      canUndo: _undo.isNotEmpty,
-                      onAddText: () => unawaited(_addTextCard()),
-                      onUndo: () => unawaited(_undoEdit()),
-                      onZoomOut: () => _zoomBy(1 / 1.25),
-                      onZoomIn: () => _zoomBy(1.25),
-                      onFit: () {
-                        final box = context.findRenderObject() as RenderBox?;
-                        if (box == null) return;
-                        setState(() => _fit(box.size));
-                        _rememberSoon();
-                      },
+                    for (final group in _orderedGroups(groups))
+                      _placed(
+                        group,
+                        detail,
+                        WhiteboardCardView(
+                          node: group,
+                          detail: group.height * _zoom < 60
+                              ? WhiteboardCardDetail.patch
+                              : detail == WhiteboardCardDetail.patch
+                              ? WhiteboardCardDetail.patch
+                              : WhiteboardCardDetail.title,
+                          onOpen: () => unawaited(_onCardTap(group)),
+                          root: widget.root,
+                          services: widget.services,
+                          selected: _selection.contains(group.id),
+                        ),
+                        selected: _selection.contains(group.id),
+                      ),
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: CustomPaint(
+                          key: const Key('whiteboard-arrows'),
+                          painter: WhiteboardArrowsPainter(
+                            edges: doc.edges,
+                            nodes: {
+                              ..._nodesById,
+                              for (final node in doc.nodes) node.id: node,
+                            },
+                            view: _view,
+                            zoom: _zoom,
+                            defaultColor: theme.colorScheme.onSurfaceVariant,
+                            labelColor: theme.colorScheme.onSurface,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                    Positioned.fill(
+                      child: Listener(
+                        onPointerSignal: _onPointerSignal,
+                        onPointerDown: _onSurfacePointerDown,
+                        onPointerMove: _onSurfacePointerMove,
+                        onPointerUp: _onSurfacePointerUp,
+                        onPointerCancel: _onSurfacePointerCancel,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: _clearSelection,
+                          onScaleStart: _onScaleStart,
+                          onScaleUpdate: _onScaleUpdate,
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              for (final card in cards)
+                                _placed(
+                                  card,
+                                  detail,
+                                  card.id == _editingId && card.isText
+                                      ? WhiteboardInlineEditor(
+                                          nodeId: card.id,
+                                          initialText: card.text ?? '',
+                                          onChanged: (value) =>
+                                              _inlineChanged(card.id, value),
+                                          onDone: _endInlineEditing,
+                                        )
+                                      : WhiteboardCardView(
+                                          node: card,
+                                          detail: _cardDetail(card, detail),
+                                          onOpen: () =>
+                                              unawaited(_onCardTap(card)),
+                                          root: widget.root,
+                                          services: widget.services,
+                                          preview:
+                                              card.isFile &&
+                                                  _isNote(card.file ?? '')
+                                              ? _previewOf(card.file!)
+                                              : null,
+                                          selected: _selection.contains(
+                                            card.id,
+                                          ),
+                                          onLookFor: () =>
+                                              unawaited(_lookForCard(card)),
+                                        ),
+                                  selected: _selection.contains(card.id),
+                                ),
+                              ..._resizeHandles(theme),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (doc.nodes.isEmpty)
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: Center(
+                            child: Text(
+                              AppStrings.whiteboardEmpty,
+                              key: const Key('whiteboard-empty'),
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    if (_connectFrom != null) _connectPrompt(),
+                    if (_isEditing)
+                      Positioned(
+                        left: 12,
+                        right: 12,
+                        bottom: 12,
+                        child: Center(child: _buildToolbar()),
+                      ),
+                  ],
                 ),
-            ],
+              ),
+            ),
           ),
         );
       },
@@ -611,37 +599,35 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     Widget child, {
     bool selected = false,
   }) {
-    final left = (node.x - _view.dx) * _zoom;
-    final top = (node.y - _view.dy) * _zoom;
-    final scaledWidth = node.width * _zoom;
-    final scaledHeight = node.height * _zoom;
+    final geo = _previewGeometry(node);
+    final left = (geo.x - _view.dx) * _zoom;
+    final top = (geo.y - _view.dy) * _zoom;
+    final scaledWidth = geo.width * _zoom;
+    final scaledHeight = geo.height * _zoom;
     final width = scaledWidth < 1 ? 1.0 : scaledWidth;
     final height = scaledHeight < 1 ? 1.0 : scaledHeight;
+    final Widget body = detail == WhiteboardCardDetail.patch
+        ? DecoratedBox(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: child is WhiteboardCardView && child.node.isGroup
+                ? child
+                : const SizedBox.expand(),
+          )
+        : FittedBox(
+            fit: BoxFit.fill,
+            alignment: AlignmentDirectional.topStart,
+            child: SizedBox(width: geo.width, height: geo.height, child: child),
+          );
     return Positioned(
       key: ValueKey('placed-${node.id}'),
       left: left,
       top: top,
       width: width,
       height: height,
-      child: detail == WhiteboardCardDetail.patch
-          ? DecoratedBox(
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: child is WhiteboardCardView && child.node.isGroup
-                  ? child
-                  : const SizedBox.expand(),
-            )
-          : FittedBox(
-              fit: BoxFit.fill,
-              alignment: AlignmentDirectional.topStart,
-              child: SizedBox(
-                width: node.width,
-                height: node.height,
-                child: child,
-              ),
-            ),
+      child: body,
     );
   }
 
@@ -658,24 +644,6 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     });
     _rememberSoon();
   }
-}
-
-final class _WhiteboardUnsaved implements UnsavedNote {
-  new(this._pane);
-
-  final _WhiteboardPaneState _pane;
-
-  @override
-  String get path => _pane.widget.path;
-
-  @override
-  bool get unsaved => _pane._dirty;
-
-  @override
-  String get text => _pane._text ?? '';
-
-  @override
-  Future<void> save() => _pane._saveNow();
 }
 
 bool _isNote(String path) {

@@ -6396,6 +6396,17 @@ final class BelarusianStrings extends Strings {
   @override
   String get whiteboardFit => 'Змясціць на экране';
   @override
+  String get whiteboardTurnUndoNotice =>
+      'The card is text again; the note stays in the library.';
+  @override
+  String get whiteboardOutsideGroups => 'Outside the groups';
+  @override
+  String get whiteboardNoteMissing => 'Note not found';
+  @override
+  String get whiteboardLookFor => 'Look for it';
+  @override
+  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  @override
   String get kanbanColumnTodo => 'Трэба зрабіць';
   @override
   String get kanbanColumnDoing => 'У працы';

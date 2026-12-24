@@ -35,6 +35,7 @@ final class WhiteboardCardView extends StatelessWidget {
     this.services = const NoteServices(),
     this.preview,
     this.selected = false,
+    this.onLookFor,
     super.key,
   });
 
@@ -58,6 +59,9 @@ final class WhiteboardCardView extends StatelessWidget {
 
   /// Whether the card is selected.
   final bool selected;
+
+  /// Asked to find a missing note's card again; falls back to [onOpen].
+  final VoidCallback? onLookFor;
 
   Color? get _tint => whiteboardColor(node.color);
 
@@ -98,35 +102,39 @@ final class WhiteboardCardView extends StatelessWidget {
 
   Widget _group(BuildContext context, ColorScheme scheme, Color? tint) {
     final label = node.label ?? '';
-    return Container(
-      key: Key('whiteboard-group-${node.id}'),
-      decoration: BoxDecoration(
-        color: tint == null
-            ? scheme.surfaceContainerLow.withValues(alpha: 0.55)
-            : tint.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: selected
-              ? scheme.primary
-              : tint?.withValues(alpha: 0.65) ?? scheme.outlineVariant,
-          width: selected ? 2 : 1.2,
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onOpen,
+      child: Container(
+        key: Key('whiteboard-group-${node.id}'),
+        decoration: BoxDecoration(
+          color: tint == null
+              ? scheme.surfaceContainerLow.withValues(alpha: 0.55)
+              : tint.withValues(alpha: 0.16),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: selected
+                ? scheme.primary
+                : tint?.withValues(alpha: 0.65) ?? scheme.outlineVariant,
+            width: selected ? 2 : 1.2,
+          ),
         ),
-      ),
-      padding: const EdgeInsets.all(10),
-      child: detail == WhiteboardCardDetail.patch || label.isEmpty
-          ? const SizedBox.shrink()
-          : Align(
-              alignment: AlignmentDirectional.topStart,
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: scheme.onSurfaceVariant,
+        padding: const EdgeInsets.all(10),
+        child: detail == WhiteboardCardDetail.patch || label.isEmpty
+            ? const SizedBox.shrink()
+            : Align(
+                alignment: AlignmentDirectional.topStart,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ),
-            ),
+      ),
     );
   }
 
@@ -229,11 +237,29 @@ final class WhiteboardCardView extends StatelessWidget {
         final value = snapshot.data;
         if (value == null) {
           if (snapshot.connectionState == ConnectionState.done) {
-            return Text(
-              AppStrings.unresolvedLinkTitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall?.copyWith(color: scheme.error),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  AppStrings.whiteboardNoteMissing,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.error,
+                  ),
+                ),
+                TextButton(
+                  key: Key('whiteboard-look-for-${node.id}'),
+                  onPressed: onLookFor ?? onOpen,
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(0, 24),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(AppStrings.whiteboardLookFor),
+                ),
+              ],
             );
           }
           return const SizedBox.shrink();

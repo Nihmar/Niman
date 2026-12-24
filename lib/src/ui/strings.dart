@@ -3024,6 +3024,11 @@ final class AppStrings {
   static String get whiteboardUnreadable => _s.whiteboardUnreadable;
   static String get whiteboardAddText => _s.whiteboardAddText;
   static String get whiteboardFit => _s.whiteboardFit;
+  static String get whiteboardTurnUndoNotice => _s.whiteboardTurnUndoNotice;
+  static String get whiteboardOutsideGroups => _s.whiteboardOutsideGroups;
+  static String get whiteboardNoteMissing => _s.whiteboardNoteMissing;
+  static String get whiteboardLookFor => _s.whiteboardLookFor;
+  static String get whiteboardConnectPrompt => _s.whiteboardConnectPrompt;
   static String get kanbanColumnTodo => _s.kanbanColumnTodo;
   static String get kanbanColumnDoing => _s.kanbanColumnDoing;
   static String get kanbanColumnDone => _s.kanbanColumnDone;

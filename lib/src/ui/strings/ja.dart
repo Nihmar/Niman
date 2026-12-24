@@ -5766,6 +5766,17 @@ final class JapaneseStrings extends Strings {
   @override
   String get whiteboardFit => '画面に合わせる';
   @override
+  String get whiteboardTurnUndoNotice =>
+      'The card is text again; the note stays in the library.';
+  @override
+  String get whiteboardOutsideGroups => 'Outside the groups';
+  @override
+  String get whiteboardNoteMissing => 'Note not found';
+  @override
+  String get whiteboardLookFor => 'Look for it';
+  @override
+  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  @override
   String get kanbanColumnTodo => '未着手';
   @override
   String get kanbanColumnDoing => '進行中';

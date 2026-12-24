@@ -3324,6 +3324,11 @@ abstract base class Strings {
   String get whiteboardUnreadable;
   String get whiteboardAddText;
   String get whiteboardFit;
+  String get whiteboardTurnUndoNotice;
+  String get whiteboardOutsideGroups;
+  String get whiteboardNoteMissing;
+  String get whiteboardLookFor;
+  String get whiteboardConnectPrompt;
   String get kanbanColumnTodo;
   String get kanbanColumnDoing;
   String get kanbanColumnDone;
