@@ -31,9 +31,9 @@ final class AttachmentsDuplicates extends ChangeNotifier {
   bool _following = false;
   bool _followAgain = false;
 
-  /// The path to keep of each group, by its first file's, where it is not the
-  /// one proposed.
-  final Map<String, String> _kept = {};
+  /// The files picked to be kept, one of a group at most: by themselves, since
+  /// the order of a group changes with the uses of its files.
+  final Set<String> _picked = {};
 
   /// The last search: its groups, those gone since taken out; null before the
   /// first.
@@ -77,16 +77,18 @@ final class AttachmentsDuplicates extends ChangeNotifier {
 
   /// The path of the file of [group] to keep: the most used one unless another
   /// was picked.
-  String keptOf(DuplicateGroup group) {
-    final picked = _kept[group.files.first.path];
-    return group.files.any((file) => file.path == picked)
-        ? picked!
-        : group.files.first.path;
-  }
+  String keptOf(DuplicateGroup group) => group.files
+      .firstWhere(
+        (file) => _picked.contains(file.path),
+        orElse: () => group.files.first,
+      )
+      .path;
 
   /// Picks the file at [path] as the one of [group] to keep.
   void keep(DuplicateGroup group, String path) {
-    _kept[group.files.first.path] = path;
+    _picked
+      ..removeAll([for (final file in group.files) file.path])
+      ..add(path);
     notifyListeners();
   }
 

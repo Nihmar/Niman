@@ -15,6 +15,7 @@ import 'package:niman/src/attachments/attachment_filter.dart';
 import 'package:niman/src/attachments/attachment_order.dart';
 import 'package:niman/src/attachments/attachment_page.dart';
 import 'package:niman/src/attachments/attachment_queries.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_candidates.dart';
 import 'package:niman/src/db/attachments_table.dart';
 import 'package:niman/src/db/index_database.dart';
 
@@ -151,6 +152,14 @@ void main() {
         _say('count of ${filter.name}: ${ms.round()} ms');
         expect(ms, lessThan(_bar(300)));
       }
+    });
+
+    test('the files of one length are told by the index', () async {
+      final candidates = DuplicateCandidates(db);
+      late List<SharedSize> sizes;
+      final ms = await timed(() async => sizes = await candidates.sizes());
+      _say('lengths more than one file has: ${sizes.length}, ${ms.round()} ms');
+      expect(ms, lessThan(_bar(1000)));
     });
 
     test('a name is looked for in every file', () async {

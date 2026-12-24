@@ -59,7 +59,8 @@ final class AttachmentsUnusedRemoval {
       refuse(AppStrings.attachmentsKept(paths.length));
       return false;
     }
-    if (!await ops.trashEnabled) {
+    final forGood = !await ops.trashEnabled;
+    if (forGood) {
       if (!context.mounted || !await _agreed(context, going)) return false;
       // The question took its time, and nothing brings these back.
       going = await _stillUnused(going, checked);
@@ -74,7 +75,7 @@ final class AttachmentsUnusedRemoval {
     return await marked.delete(
       context,
       going,
-      asked: true,
+      asked: forGood,
       also: kept == 0 ? null : AppStrings.attachmentsKept(kept),
     );
   }

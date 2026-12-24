@@ -658,6 +658,30 @@ void main() {
       },
     );
 
+    testWidgets(
+      'deleted from its menu, one a text turns out to name is told of first',
+      variant: _linux,
+      (tester) async {
+        await openUnused(tester);
+        expect(key('attachments-check-first'), findsNothing);
+        unused.named = {
+          'assets/old.png': const AttachmentMention.inText('Harbour.md'),
+        };
+        await tap(tester, key('attachment-more-assets/old.png'));
+        await tester.tap(key('attachment-menu-delete'));
+        await notice(tester);
+        expect(find.text(AppStrings.attachmentsKept(1)), findsOne);
+        expect(await session.find('assets/old.png'), isNotNull);
+        expect(key('attachments-check-first'), findsOne);
+        await settle(tester);
+
+        await tap(tester, key('attachment-more-assets/old.png'));
+        await tester.tap(key('attachment-menu-delete'));
+        await notice(tester);
+        expect(await session.find('assets/old.png'), isNull);
+      },
+    );
+
     testWidgets('stay when the check could not be made whole', (tester) async {
       await openUnused(tester);
       unused.complete = false;
@@ -796,6 +820,17 @@ void main() {
         expect(kept(), 'assets/ferry.jpg');
         await tap(tester, key('duplicate-file-ferry 3.jpg'));
         expect(kept(), 'ferry 3.jpg');
+        // A note comes to use another of them: it is first, and not the pick.
+        final second = (await AttachmentQueries(
+          db,
+        ).byPaths(['Travel/ferry 2.jpg'])).values.single.id;
+        for (final name in ['One.md', 'Two.md', 'Three.md']) {
+          await session.seedFile(name);
+          await link(await index(name), second);
+        }
+        await follow(tester);
+        expect(key('duplicate-Travel/ferry 2.jpg'), findsOne);
+        expect(kept(), 'ferry 3.jpg');
 
         var undone = 0;
         session.mergeReport = MergeReport(
@@ -809,7 +844,7 @@ void main() {
             );
           },
         );
-        await tester.tap(key('duplicate-keep-assets/ferry.jpg'));
+        await tester.tap(key('duplicate-keep-Travel/ferry 2.jpg'));
         await notice(tester);
         expect(session.merges.single.$2, 'ferry 3.jpg');
         expect(session.merges.single.$1, hasLength(3));
@@ -822,7 +857,7 @@ void main() {
         await session.delete('assets/ferry.jpg');
         await session.delete('Travel/ferry 2.jpg');
         await follow(tester);
-        expect(key('duplicate-assets/ferry.jpg'), findsNothing);
+        expect(find.byType(RadioGroup<String>), findsNothing);
         expect(find.text('Duplicates 0'), findsOne);
 
         undo();

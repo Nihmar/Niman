@@ -125,9 +125,17 @@ final class AttachmentsActions {
         await _run(() => host.rows.move(context(), file.path));
       case AttachmentAction.delete:
         await _run(() async {
-          // One of the unused is pressed knowing whether it is to check first.
           if (_unused case final removal?) {
-            await removal.run(context(), [file.path], checked: {file.path});
+            await removal.run(
+              context(),
+              [file.path],
+              // Knowing it only if the list says it: a name found just now is
+              // told of first.
+              checked: {
+                if (selection.list.mentionOf(file.path) != null) file.path,
+              },
+            );
+            selection.list.readAgain();
           } else {
             await host.rows.delete(context(), file.path);
           }
@@ -167,7 +175,12 @@ final class AttachmentsActions {
       },
       _ => false,
     };
-    if (done && !_disposed) selection.end();
+    if (_disposed) return;
+    if (done) selection.end();
+    // What was kept may be one to check first now.
+    if (selection.list.filter == AttachmentFilter.unused) {
+      selection.list.readAgain();
+    }
   });
 
   /// Keeps one of [group], the one picked in [duplicates], in the place of the

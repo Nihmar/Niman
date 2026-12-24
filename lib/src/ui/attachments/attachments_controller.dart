@@ -162,6 +162,9 @@ final class AttachmentsController extends ChangeNotifier {
     unawaited(paging ? loadMore() : _replace(first: _files.isEmpty));
   }
 
+  /// Reads the files shown again.
+  void readAgain() => _onChanged();
+
   void _onChanged() {
     if (_disposed) return;
     if (_replacing > 0) {
