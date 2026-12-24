@@ -276,6 +276,9 @@ final class ShellNotePanes {
               .firstOrNull
               ?.memento,
           initialAnchor: selection.request.anchor,
+          anchorRequests: selection.linksFollowed,
+          reloadToken: selection.reloadToken,
+          onOpenHistory: () => unawaited(noteActions.openHistory(selectedPath)),
           onMemento: (memento) => workspace.remember(selectedPath, memento),
         ),
       );
@@ -660,6 +663,7 @@ final class ShellNotePanes {
     onInsertTemplate: noteActions.insertTemplateOffer,
     reloadToken: selection.reloadToken,
     linksFollowed: selection.linksFollowed,
+    onOpenHistory: (path) => unawaited(noteActions.openHistory(path)),
     onAnnotate: annotating() ? annotate : null,
     onConvertBook: convertBook,
     onRewriteBook: _rewriteBook,
