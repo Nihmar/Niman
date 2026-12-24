@@ -582,4 +582,51 @@ void main() {
     );
     expect(total, contains('COVERING INDEX notes_files'));
   });
+
+  test('an index file from before the whiteboards left the files gets the '
+      'index of now, once', () async {
+    write('Board.canvas', '{}');
+    write('map.png');
+    await indexer.fullScan(root.path);
+    Future<String> sql() async =>
+        (await db
+                .customSelect(
+                  "SELECT sql FROM sqlite_master WHERE name = 'notes_files'",
+                )
+                .getSingle())
+            .read<String>('sql');
+    final wanted = await sql();
+    await db.customStatement('DROP INDEX notes_files');
+    await db.customStatement(
+      'CREATE INDEX notes_files ON notes '
+      '(is_dir, size DESC, name_key, name) '
+      "WHERE is_dir = 0 AND lower(substr(name, -3)) <> '.md'",
+    );
+    await db.ensureFilesIndex();
+    expect(await sql(), wanted);
+    expect(wanted, contains(IndexDatabase.filesWhere));
+
+    final page = await db
+        .customSelect(
+          'EXPLAIN QUERY PLAN SELECT count(*), sum(size) FROM notes '
+          'WHERE ${IndexDatabase.filesWhere}',
+        )
+        .getSingle();
+    expect(page.read<String>('detail'), contains('COVERING INDEX notes_files'));
+    final files = await db
+        .customSelect(
+          'SELECT path FROM notes WHERE ${IndexDatabase.filesWhere}',
+        )
+        .get();
+    expect([for (final row in files) row.read<String>('path')], ['map.png']);
+
+    // Asked again it writes nothing: the schema keeps its version.
+    Future<int> version() async =>
+        (await db.customSelect('PRAGMA schema_version').getSingle()).read<int>(
+          'schema_version',
+        );
+    final before = await version();
+    await db.ensureFilesIndex();
+    expect(await version(), before);
+  });
 }
