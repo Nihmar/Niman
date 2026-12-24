@@ -1,0 +1,57 @@
+name: bundle-trial
+
+# A trial, not a check: the same commit's tests, loaded file by file as
+# check.yml does and loaded in bundles (scripts/ci-tests.sh bundle), side by
+# side on the same kind of runner. It runs on its own branch only and goes
+# away with the answer.
+on:
+  push:
+    branches: [ci/bundled-tests]
+
+concurrency:
+  group: bundle-trial
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: '3.47.2'
+
+jobs:
+  suite:
+    name: ${{ matrix.mode }} (${{ matrix.part }} of 4)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [shard, bundle]
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install what the live cases use
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            hunspell hunspell-en-us hunspell-it tesseract-ocr tesseract-ocr-eng
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Tests
+        run: |
+          files="$(./scripts/ci-tests.sh ${{ matrix.mode }} ${{ matrix.part }} 4)"
+          flutter test --file-reporter "json:$RUNNER_TEMP/tests.json" $files
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: ${{ matrix.mode }}-${{ matrix.part }}
+          path: ${{ runner.temp }}/tests.json
+          retention-days: 7
