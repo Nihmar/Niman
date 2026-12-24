@@ -398,10 +398,12 @@ final class NoteOps implements NoteOperations {
     required String parentPath,
     required String name,
     String content = '',
+    String extension = '.md',
   }) => _creation.createNote(
     parentPath: parentPath,
     name: name,
     content: content,
+    extension: extension,
   );
 
   /// Copies the file at [path] beside itself, under a unique name

@@ -57,11 +57,13 @@ abstract interface class NoteOperations {
   String? get root;
 
   /// Creates a `<name>.md` note in [parentPath]; [content] is the
-  /// initial file content (default empty).
+  /// initial file content (default empty). Another [extension] makes a file
+  /// that is no note, a whiteboard's `.canvas`, by the same rules (#1609).
   Future<Note> createNote({
     required String parentPath,
     required String name,
     String content = '',
+    String extension = '.md',
   });
 
   /// Creates a folder in [parentPath].

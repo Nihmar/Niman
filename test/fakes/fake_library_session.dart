@@ -1944,12 +1944,13 @@ final class FakeLibrarySession
     required String parentPath,
     required String name,
     String content = '',
+    String extension = '.md',
   }) async {
     final failure = createNoteError;
     if (failure != null) throw failure;
     _checkParent(parentPath);
     final clean = sanitizeName(name, fallback: defaultNoteName);
-    final unique = _uniqueInParent(parentPath, clean, '.md');
+    final unique = _uniqueInParent(parentPath, clean, extension);
     final rel = resolvePath(parentPath, unique);
     _addRow(rel, isDir: false).content = content;
     _bump();
