@@ -284,7 +284,10 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   Future<void> _editTextDialog(WhiteboardNode node) async {
     final value = await showDialog<String>(
       context: context,
-      builder: (context) => WhiteboardTextCardDialog(text: node.text ?? ''),
+      builder: (context) => WhiteboardTextCardDialog(
+        text: node.text ?? '',
+        suggester: widget.services.wikilinkSuggester,
+      ),
     );
     if (value == null || !mounted) return;
     try {
@@ -499,6 +502,8 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
                                           onChanged: (value) =>
                                               _inlineChanged(card.id, value),
                                           onDone: _endInlineEditing,
+                                          suggester:
+                                              widget.services.wikilinkSuggester,
                                         )
                                       : WhiteboardCardView(
                                           node: card,

@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/preview/cover_resize_image.dart';
 import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
@@ -15,6 +16,7 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_file.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_sources.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_markdown.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_picture.dart';
@@ -22,6 +24,7 @@ import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_link_source.dart';
+import '../fakes/fake_wikilink_suggester.dart';
 
 WhiteboardNode _node(
   String type, {
@@ -569,6 +572,205 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('whiteboard-open-address')), findsNothing);
       expect(launched, contains('https://roads.example'));
+    });
+  });
+
+  group('writing in a card', () {
+    late List<String> written;
+    late int ended;
+    late List<LogicalKeyboardKey> outside;
+    late FocusNode surface;
+
+    setUp(() {
+      written = [];
+      ended = 0;
+      outside = [];
+      surface = FocusNode();
+    });
+    tearDown(() => surface.dispose());
+
+    /// The editor as the surface holds it: the surface takes the focus at
+    /// every press, and single keys are its commands.
+    Future<void> edit(
+      WidgetTester tester, {
+      String text = '',
+      WikilinkSuggester? suggester,
+      double scale = 1,
+      VisualDensity density = VisualDensity.compact,
+      Size size = const Size(220, 110),
+      Offset at = const Offset(100, 200),
+    }) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(visualDensity: density),
+          home: Scaffold(
+            body: Focus(
+              focusNode: surface,
+              onKeyEvent: (_, event) {
+                if (event is! KeyDownEvent) return KeyEventResult.ignored;
+                outside.add(event.logicalKey);
+                return KeyEventResult.handled;
+              },
+              child: Listener(
+                behavior: HitTestBehavior.opaque,
+                onPointerDown: (_) => surface.requestFocus(),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      left: at.dx,
+                      top: at.dy,
+                      width: size.width * scale,
+                      height: size.height * scale,
+                      child: FittedBox(
+                        fit: BoxFit.fill,
+                        child: SizedBox.fromSize(
+                          size: size,
+                          child: WhiteboardInlineEditor(
+                            nodeId: 'n',
+                            initialText: text,
+                            suggester: suggester,
+                            onChanged: written.add,
+                            onDone: () => ended++,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    final field = find.byKey(const Key('whiteboard-inline-field-n'));
+    String shown(WidgetTester tester) =>
+        tester.widget<TextField>(field).controller!.text;
+
+    testWidgets('a tap inside does not end it, one outside does', (
+      tester,
+    ) async {
+      await edit(tester, text: 'some words here');
+      await tester.tapAt(tester.getCenter(field));
+      await tester.pumpAndSettle();
+      expect(ended, 0);
+      await tester.enterText(field, 'more');
+      expect(written, ['more']);
+      await tester.tapAt(const Offset(600, 500));
+      await tester.pumpAndSettle();
+      expect(ended, greaterThan(0));
+    });
+
+    testWidgets('its keys act on the text, not on the cards', (tester) async {
+      await edit(tester, text: 'abc');
+      tester.widget<TextField>(field).controller!.selection =
+          const TextSelection.collapsed(offset: 3);
+      await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyH);
+      await tester.pump();
+      expect(shown(tester), 'ab');
+      expect(written, ['ab']);
+      expect(
+        tester.widget<TextField>(field).controller!.selection.extentOffset,
+        1,
+      );
+      expect(outside, isEmpty);
+    });
+
+    testWidgets('undo is of the text while it is written', (tester) async {
+      await edit(tester, text: 'one');
+      // The field keeps a step once the typing pauses: its own timer.
+      await tester.pump(const Duration(seconds: 1));
+      await tester.enterText(field, 'one two');
+      await tester.pump(const Duration(seconds: 1));
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+      await tester.pump();
+      expect(shown(tester), 'one');
+      expect(written.last, 'one');
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyY);
+      await tester.pump();
+      expect(shown(tester), 'one two');
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+      expect(outside, isNot(contains(LogicalKeyboardKey.keyZ)));
+      expect(outside, isNot(contains(LogicalKeyboardKey.keyY)));
+    });
+
+    testWidgets('a `[[` offers the notes, readable at any zoom', (
+      tester,
+    ) async {
+      final suggester = FakeWikilinkSuggester(
+        notes: const [
+          NoteSuggestion(name: 'Teo Varga', target: 'Teo Varga', folder: ''),
+          NoteSuggestion(name: 'Tide', target: 'Tide', folder: 'Sea'),
+        ],
+      );
+      await edit(tester, suggester: suggester, scale: 0.5);
+      await tester.enterText(field, 'Ask [[T');
+      await tester.pumpAndSettle();
+      final row = find.byKey(const Key('todo-link-option-0'));
+      expect(row, findsOneWidget);
+      // Not scaled with the card.
+      expect(tester.getSize(row).width, greaterThan(300));
+      expect(tester.getRect(row).top, greaterThanOrEqualTo(255));
+
+      // Escape closes the list, and only then the card.
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(row, findsNothing);
+      expect(ended, 0);
+
+      await tester.enterText(field, 'Ask [[Ti');
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(shown(tester), 'Ask [[Tide]]');
+      expect(written.last, 'Ask [[Tide]]');
+
+      await tester.enterText(field, '[[Te');
+      await tester.pumpAndSettle();
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(written.last, '[[Teo Varga]]');
+      expect(ended, 0);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      expect(ended, 1);
+    });
+
+    testWidgets('a phone has a Done, on screen wherever the card is', (
+      tester,
+    ) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = const Size(360, 640);
+      addTearDown(tester.view.reset);
+      final done = find.byKey(const Key('whiteboard-inline-done'));
+      await edit(
+        tester,
+        density: VisualDensity.standard,
+        at: const Offset(200, -20),
+      );
+      const screen = Rect.fromLTWH(0, 0, 360, 640);
+      expect(screen.contains(tester.getTopLeft(done)), isTrue);
+      expect(screen.contains(tester.getBottomRight(done)), isTrue);
+      await tester.tap(done);
+      expect(ended, 1);
+      await edit(tester);
+      expect(done, findsNothing);
+    });
+
+    testWidgets('a long text scrolls in its card', (tester) async {
+      await edit(tester, text: [for (var i = 0; i < 60; i++) '$i'].join('\n'));
+      expect(tester.takeException(), isNull);
+      final scroll = tester.state<ScrollableState>(
+        find.descendant(of: field, matching: find.byType(Scrollable)).first,
+      );
+      expect(scroll.position.maxScrollExtent, greaterThan(200));
     });
   });
 
