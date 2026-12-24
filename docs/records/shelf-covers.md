@@ -53,6 +53,12 @@ wherever a book is: first the Reading row of the Shelf, later its grid.
 
 ## Making them (`BookCovers`)
 
+The rules below are `CoverQueue`'s (`shelf/covers/cover_queue.dart`), which
+the attachment manager's thumbnails share ([attachments](attachments.md)).
+`BookCovers` says what is a book's own: its fingerprint, its maker, and which
+files are slow. Each has its folder in the cache, so neither pushes the other's
+pictures out; `coverFormat` is common to both.
+
 - A cover kept is read first, and the file is not opened.
 - At most two are made at a time, and a comic in a RAR or a 7z (`.cbr`,
   `.cb7`), which is read from its start, alone. The request made last goes
