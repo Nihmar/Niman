@@ -76,6 +76,27 @@ the trash off, one question says how many files are lost for good.
 Nothing is ever removed by itself. What another program uses, or what a note
 used to say in its history, Niman cannot tell: look before you delete.
 
+## Duplicates
+
+**Duplicates** finds the files that are there more than once. **Find
+duplicates** reads the ones of the same size and compares their content,
+whatever their names; it says how far it got, and **Stop** ends it with what was
+found so far.
+
+Each group says how many copies there are and what keeping one frees. The one
+most notes use is picked; pick another if you like, then **Keep one**:
+
+1. every link to the other copies is pointed at the one you keep: in the notes,
+   in HTML, in properties, in the notes about a book or a picture, in the tasks,
+   the calendar and the Home;
+2. only then do the copies go to the trash.
+
+One **Undo** brings the copies back and the links with them; a note you have
+edited meanwhile is left as it is, and you are told. A copy that something still
+names after that stays where it is, and the report says why.
+
+Two copies of a book become one the same way; where you were reading is kept.
+
 ## Acting on files
 
 A click or a tap opens the file, as from the tree. The rest is in its menu —

@@ -3,6 +3,7 @@ library;
 
 import 'package:niman/src/attachments/attachment.dart';
 import 'package:niman/src/attachments/attachment_filter.dart';
+import 'package:niman/src/attachments/duplicates/merge_report.dart';
 import 'package:niman/src/attachments/unused/attachment_mention.dart';
 import 'package:niman/src/ui/attachments/attachments_controller.dart';
 import 'package:niman/src/ui/shelf/catalog_format_text.dart';
@@ -40,6 +41,14 @@ String attachmentUse(
     null => AppStrings.attachmentNotUsed,
   };
 }
+
+/// Why a copy of a file kept stays in its place (#1582).
+String attachmentStay(MergeStay why) => switch (why) {
+  MergeStay.linkNotRewritten => AppStrings.attachmentStayLink,
+  MergeStay.stillNamed => AppStrings.attachmentStayNamed,
+  MergeStay.changed => AppStrings.attachmentStayChanged,
+  MergeStay.notTrashed || MergeStay.trashOff => AppStrings.attachmentStayFile,
+};
 
 /// The note at [path] as the manager names it: its folder too, and no
 /// extension.

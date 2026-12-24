@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/attachments/attachment_filter.dart';
+import 'package:niman/src/ui/attachments/attachments_duplicates.dart';
 import 'package:niman/src/ui/attachments/attachments_unused.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_chip.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -11,6 +12,7 @@ final class AttachmentsChips extends StatelessWidget {
     required this.filter,
     required this.onFilter,
     required this.unused,
+    required this.duplicates,
     required this.inWindow,
     super.key,
   });
@@ -23,6 +25,10 @@ final class AttachmentsChips extends StatelessWidget {
 
   /// How many files are unused, for their chip (#1581).
   final AttachmentsUnused unused;
+
+  /// The groups of identical files, for theirs once they were looked for
+  /// (#1582).
+  final AttachmentsDuplicates duplicates;
 
   /// Whether it is a window's row, with room for all and the kinds first; a
   /// phone has them past its edge.
@@ -60,6 +66,7 @@ final class AttachmentsChips extends StatelessWidget {
     final tidying = [
       if (unused.files != null)
         _chip(AttachmentFilter.unused, unused.total?.files),
+      _chip(AttachmentFilter.duplicates, duplicates.report?.groups.length),
     ];
     final all = _chip(AttachmentFilter.all);
     return inWindow

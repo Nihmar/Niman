@@ -10,6 +10,7 @@ import 'package:niman/src/ui/attachments/attachments_bar.dart';
 import 'package:niman/src/ui/attachments/attachments_body.dart';
 import 'package:niman/src/ui/attachments/attachments_chips.dart';
 import 'package:niman/src/ui/attachments/attachments_controller.dart';
+import 'package:niman/src/ui/attachments/attachments_duplicates_body.dart';
 import 'package:niman/src/ui/attachments/attachments_host.dart';
 import 'package:niman/src/ui/attachments/attachments_selection.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -127,9 +128,9 @@ final class _AttachmentsScreenState extends State<AttachmentsScreen> {
       AttachmentsBar(
         name: AttachmentsNameField(text: _name, onChanged: _setName),
         order: files.order,
-        onOrder: (order) => files.order = order,
+        onOrder: _arranged(files) ? (order) => files.order = order : null,
         view: _view,
-        onView: _setView,
+        onView: _arranged(files) ? _setView : null,
       ),
       Row(
         children: [
@@ -167,9 +168,12 @@ final class _AttachmentsScreenState extends State<AttachmentsScreen> {
           ),
         AttachmentsSortButton(
           order: files.order,
-          onOrder: (order) => files.order = order,
+          onOrder: _arranged(files) ? (order) => files.order = order : null,
         ),
-        AttachmentsViewButton(view: _view, onView: _setView),
+        AttachmentsViewButton(
+          view: _view,
+          onView: _arranged(files) ? _setView : null,
+        ),
       ],
     ),
     body: Column(
@@ -185,6 +189,7 @@ final class _AttachmentsScreenState extends State<AttachmentsScreen> {
     filter: files.filter,
     onFilter: (filter) => files.filter = filter,
     unused: files.unused,
+    duplicates: files.duplicates,
     inWindow: widget.embedded,
   );
 
@@ -193,8 +198,16 @@ final class _AttachmentsScreenState extends State<AttachmentsScreen> {
   Widget _summary(AttachmentsController files) {
     final theme = Theme.of(context);
     final total = files.total;
+    final found = files.duplicates.report;
     return Text(
       switch (files.filter) {
+        AttachmentFilter.duplicates =>
+          found == null || found.groups.isEmpty
+              ? ''
+              : AppStrings.attachmentsDuplicatesSummary(
+                  found.groups.length,
+                  attachmentSize(found.gain),
+                ),
         _ when total == null => '',
         AttachmentFilter.unused => AppStrings.attachmentsUnusedSummary(
           total.files,
@@ -214,10 +227,22 @@ final class _AttachmentsScreenState extends State<AttachmentsScreen> {
     );
   }
 
-  Widget _body(AttachmentsController files) => AttachmentsBody(
-    list: files,
-    view: _view,
-    actions: _actions,
-    scroll: _scroll,
-  );
+  Widget _body(AttachmentsController files) =>
+      files.filter == AttachmentFilter.duplicates
+      ? AttachmentsDuplicatesBody(
+          duplicates: files.duplicates,
+          actions: _actions,
+          scroll: _scroll,
+        )
+      : AttachmentsBody(
+          list: files,
+          view: _view,
+          actions: _actions,
+          scroll: _scroll,
+        );
+
+  /// Whether the files are in an order and a view of the user's: the groups of
+  /// duplicates have their own.
+  static bool _arranged(AttachmentsController files) =>
+      files.filter != AttachmentFilter.duplicates;
 }

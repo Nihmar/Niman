@@ -9,6 +9,7 @@ import 'package:niman/src/attachments/library_attachments.dart';
 import 'package:niman/src/attachments/unused/attachment_mention.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/attachments/attachments_duplicates.dart';
 import 'package:niman/src/ui/attachments/attachments_unused.dart';
 
 /// The files listed, where those to check first begin, and why each of these
@@ -26,8 +27,10 @@ final class AttachmentsController extends ChangeNotifier {
   /// The files of [library], open in [session]. The first page is asked for
   /// at once.
   new(this.library, LibrarySession session)
-    : unused = AttachmentsUnused(library: library, session: session) {
+    : unused = AttachmentsUnused(library: library, session: session),
+      duplicates = AttachmentsDuplicates(library) {
     library.addListener(_onChanged);
+    duplicates.addListener(notifyListeners);
     unused.addListener(_onUnused);
     unawaited(_replace(first: true));
   }
@@ -42,6 +45,10 @@ final class AttachmentsController extends ChangeNotifier {
 
   /// Which files are unused, and whether that can be told.
   final AttachmentsUnused unused;
+
+  /// The groups of identical files, listed in the place of [files] under
+  /// their filter.
+  final AttachmentsDuplicates duplicates;
 
   AttachmentFilter _filter = AttachmentFilter.all;
   AttachmentOrder _order = AttachmentOrder.size;
@@ -93,6 +100,7 @@ final class AttachmentsController extends ChangeNotifier {
   set text(String value) {
     if (value == _text) return;
     _text = value;
+    duplicates.text = value;
     _restart();
   }
 
@@ -214,6 +222,9 @@ final class AttachmentsController extends ChangeNotifier {
       await library.ready();
       if (_disposed || epoch != _epoch) return;
       final asked = unused.refresh();
+      if (_filter == AttachmentFilter.duplicates) {
+        return _showNone(first: first);
+      }
       if (_filter == AttachmentFilter.unused) {
         await asked;
         if (_disposed || epoch != _epoch) return;
@@ -321,6 +332,9 @@ final class AttachmentsController extends ChangeNotifier {
     library.removeListener(_onChanged);
     unused
       ..removeListener(_onUnused)
+      ..dispose();
+    duplicates
+      ..removeListener(notifyListeners)
       ..dispose();
     super.dispose();
   }

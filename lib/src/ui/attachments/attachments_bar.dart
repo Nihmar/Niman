@@ -18,8 +18,8 @@ final class AttachmentsSortButton extends StatelessWidget {
   /// The order in force.
   final AttachmentOrder order;
 
-  /// Applies the order chosen.
-  final ValueChanged<AttachmentOrder> onOrder;
+  /// Applies the order chosen; null while the list has its own.
+  final ValueChanged<AttachmentOrder>? onOrder;
 
   /// Whether the order is written on the button: where there is room.
   final bool named;
@@ -34,6 +34,7 @@ final class AttachmentsSortButton extends StatelessWidget {
   Widget build(BuildContext context) => PopupMenuButton<AttachmentOrder>(
     key: const Key('attachments-sort'),
     tooltip: AppStrings.todoSortTooltip,
+    enabled: onOrder != null,
     onSelected: onOrder,
     icon: named ? null : const Icon(Icons.sort),
     itemBuilder: (context) => [
@@ -47,16 +48,20 @@ final class AttachmentsSortButton extends StatelessWidget {
         ),
     ],
     child: named
-        ? Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.sort, size: 18),
-                const SizedBox(width: 6),
-                Text(_label(order)),
-                const Icon(Icons.arrow_drop_down, size: 18),
-              ],
+        ? Opacity(
+            // Material's own for what is off.
+            opacity: onOrder == null ? 0.38 : 1,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.sort, size: 18),
+                  const SizedBox(width: 6),
+                  Text(_label(order)),
+                  const Icon(Icons.arrow_drop_down, size: 18),
+                ],
+              ),
             ),
           )
         : null,
@@ -72,8 +77,8 @@ final class AttachmentsViewButton extends StatelessWidget {
   /// The view in force.
   final TreeView view;
 
-  /// Applies the other one.
-  final ValueChanged<TreeView> onView;
+  /// Applies the other one; null while the list has its own.
+  final ValueChanged<TreeView>? onView;
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +87,10 @@ final class AttachmentsViewButton extends StatelessWidget {
       key: const Key('attachments-view'),
       tooltip: list ? AppStrings.viewGrid : AppStrings.viewList,
       icon: Icon(list ? Icons.grid_view_outlined : Icons.view_list_outlined),
-      onPressed: () => onView(list ? TreeView.grid : TreeView.list),
+      onPressed: switch (onView) {
+        final onView? => () => onView(list ? TreeView.grid : TreeView.list),
+        null => null,
+      },
     );
   }
 }
@@ -158,14 +166,14 @@ final class AttachmentsBar extends StatelessWidget {
   /// The order in force.
   final AttachmentOrder order;
 
-  /// Applies the order chosen.
-  final ValueChanged<AttachmentOrder> onOrder;
+  /// Applies the order chosen; null while the list has its own.
+  final ValueChanged<AttachmentOrder>? onOrder;
 
   /// The view in force.
   final TreeView view;
 
-  /// Applies the view chosen.
-  final ValueChanged<TreeView> onView;
+  /// Applies the view chosen; null while the list has its own.
+  final ValueChanged<TreeView>? onView;
 
   @override
   Widget build(BuildContext context) => Padding(

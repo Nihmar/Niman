@@ -5,15 +5,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/attachments/attachment.dart';
 import 'package:niman/src/attachments/attachment_filter.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_group.dart';
 import 'package:niman/src/ui/attachments/attachment_menu.dart';
 import 'package:niman/src/ui/attachments/attachment_uses.dart';
+import 'package:niman/src/ui/attachments/attachments_duplicates.dart';
 import 'package:niman/src/ui/attachments/attachments_host.dart';
+import 'package:niman/src/ui/attachments/attachments_merge.dart';
 import 'package:niman/src/ui/attachments/attachments_selection.dart';
 import 'package:niman/src/ui/attachments/attachments_unused_removal.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/note_reference_copy.dart';
 import 'package:niman/src/ui/strings.dart';
+
+/// A group being made one file, and how many of the notes were gone through.
+typedef Merging = ({DuplicateGroup group, int done, int of});
 
 /// What the attachment manager does to its files (#1580), one or those
 /// selected: the tree's own actions, asked for and told of in the manager.
@@ -40,6 +46,7 @@ final class AttachmentsActions {
   final bool Function() mounted;
 
   final ValueNotifier<bool> _busy = ValueNotifier<bool>(false);
+  final ValueNotifier<Merging?> _merging = ValueNotifier<Merging?>(null);
   final ValueNotifier<bool> _checking = ValueNotifier<bool>(false);
   bool _disposed = false;
 
@@ -48,6 +55,10 @@ final class AttachmentsActions {
 
   /// Whether the unused files are being looked at again before they go.
   ValueListenable<bool> get checking => _checking;
+
+  /// The group being made one file, and how many notes were gone through;
+  /// null when none is.
+  ValueListenable<Merging?> get merging => _merging;
 
   bool get _there => !_disposed && mounted();
 
@@ -159,6 +170,30 @@ final class AttachmentsActions {
     if (done && !_disposed) selection.end();
   });
 
+  /// Keeps one of [group], the one picked in [duplicates], in the place of the
+  /// others (#1582).
+  Future<void> keepOne(
+    DuplicateGroup group,
+    AttachmentsDuplicates duplicates,
+  ) => _run(() async {
+    _merging.value = (group: group, done: 0, of: 0);
+    try {
+      await AttachmentsMerge(
+        rows: host.rows,
+        unused: selection.list.unused.files,
+      ).run(
+        context(),
+        group,
+        duplicates.keptOf(group),
+        onProgress: (done, of) {
+          if (!_disposed) _merging.value = (group: group, done: done, of: of);
+        },
+      );
+    } finally {
+      if (!_disposed) _merging.value = null;
+    }
+  });
+
   /// Lists the notes that use [file], each to be opened.
   void showUses(Attachment file, {required Rect? anchor}) => unawaited(
     showAttachmentUses(
@@ -212,6 +247,7 @@ final class AttachmentsActions {
   void dispose() {
     _disposed = true;
     _busy.dispose();
+    _merging.dispose();
     _checking.dispose();
   }
 }

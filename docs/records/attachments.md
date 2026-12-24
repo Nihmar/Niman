@@ -236,6 +236,28 @@ Imported and synced files do.
   pointed at it. Only then do the copies go to the trash. One **Undo** for all.
 - A copy whose link could not be rewritten stays, and the report names it.
 
+### As built (2026-12-24)
+
+- **The search** (`attachments/duplicates/`) compares the first and the last
+  4 KiB, then a sha256 of the whole, the largest files first; a stopped one
+  keeps the groups it ended. What was read is remembered while the library is
+  open. Symbolic links are left out, and two names of one file on the disk count
+  once: removing one frees nothing. An operation on a file being read has it at
+  once, and the search goes on after it.
+- **Keep one** (`library/duplicate_merge.dart`) walks the library, saves the open
+  notes and compares the files byte by byte again. A bare `[[name]]` stays bare
+  only when nothing else has the name of the file kept; else it gets the whole
+  path. Each link is resolved again as it is now written before the note is
+  saved: one that does not mean the file kept leaves the note as it was.
+- The tasks, the calendar, the Home, the quick note, the reading position and
+  where a book came from follow too.
+- **A copy goes last**, once no edge of the index, no line, no tile and no text
+  names it, and both files are what they were when compared. Else it stays, with
+  the reason in the report.
+- **Undo** puts back the notes nobody edited since, and says how many things it
+  could not. Several merges are undone last first.
+- With the trash off, one question, and no Undo.
+
 ## Platforms
 
 Everything is Dart, on all five. *Show in the file manager* is for the desktops:

@@ -14,6 +14,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/attachments/attachment.dart';
 import 'package:niman/src/attachments/attachment_queries.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_group.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_report.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_stop.dart';
+import 'package:niman/src/attachments/duplicates/merge_report.dart';
 import 'package:niman/src/attachments/library_attachments.dart';
 import 'package:niman/src/attachments/thumbnails/attachment_thumbnails.dart';
 import 'package:niman/src/attachments/unused/attachment_mention.dart';
@@ -110,6 +114,7 @@ void main() {
   late IndexDatabase db;
   late StreamController<void> changes;
   late _Unused unused;
+  late FindDuplicates search;
 
   Finder key(String name) => find.byKey(Key(name));
   Finder row(String path) => key('attachment-$path');
@@ -120,6 +125,7 @@ void main() {
     db = IndexDatabase(NativeDatabase.memory());
     changes = StreamController<void>.broadcast();
     unused = _Unused(() => db);
+    search = ({onProgress, stop}) async => DuplicateReport(groups: const []);
   });
   tearDown(() async {
     session.attachments?.dispose();
@@ -168,6 +174,8 @@ void main() {
       root: session.root!,
       index: (index: db, beside: (write) => write(), changes: changes.stream),
       unused: unused,
+      findDuplicates: ({onProgress, stop}) =>
+          search(onProgress: onProgress, stop: stop),
       thumbnails: AttachmentThumbnails(
         root: session.root!,
         cacheDirectory: () async => throw const FileSystemException('none'),
@@ -696,7 +704,210 @@ void main() {
     );
   });
 
+  group('the duplicates', () {
+    /// The three old pictures, one of them in two notes, as a search has them.
+    Future<DuplicateReport> threeAlike({int unread = 0}) async {
+      final files = await AttachmentQueries(db)
+          .byPaths(['assets/ferry.jpg', 'Travel/ferry 2.jpg', 'ferry 3.jpg']);
+      return DuplicateReport(
+        groups: [DuplicateGroup(files.values)],
+        unread: unread,
+      );
+    }
+
+    Future<void> openDuplicates(WidgetTester tester) async {
+      await openOnDesktop(tester);
+      for (final path in ['Travel/ferry 2.jpg', 'ferry 3.jpg']) {
+        await index(path, size: 4100000, modified: 9);
+        await session.seedFile(path);
+      }
+      await tap(tester, key('attachments-filter-duplicates'));
+    }
+
+    testWidgets(
+      'are looked for by hand, with the files read so far and a '
+      'Stop',
+      variant: _linux,
+      (tester) async {
+        final found = Completer<DuplicateReport>();
+        late void Function(int, int) progress;
+        late DuplicateStop asked;
+        search = ({onProgress, stop}) {
+          progress = onProgress!;
+          asked = stop!;
+          return found.future;
+        };
+        await openDuplicates(tester);
+        expect(find.text('Duplicates'), findsOne);
+        expect(find.text(AppStrings.attachmentsDuplicatesHint), findsOne);
+        // The groups have an order and a shape of their own.
+        expect(
+          tester
+              .widget<PopupMenuButton<Object?>>(
+                find.byWidgetPredicate(
+                  (widget) =>
+                      widget is PopupMenuButton &&
+                      widget.key == const Key('attachments-sort'),
+                ),
+              )
+              .enabled,
+          isFalse,
+        );
+
+        await tester.tap(key('duplicates-find'));
+        await tester.pump();
+        progress(12, 60);
+        await tester.pump();
+        expect(find.text('Reading 12 of 60 files'), findsOne);
+        await tester.tap(key('duplicates-stop'));
+        expect(asked.isAsked, isTrue);
+        found.complete(await threeAlike(unread: 2));
+        await settle(tester);
+        expect(find.text('Duplicates 1'), findsOne);
+        expect(find.text('1 group, 8.2 MB to gain'), findsOne);
+        expect(find.text('3 identical files, 4.1 MB each'), findsOne);
+        expect(find.text('Frees 8.2 MB'), findsOne);
+        expect(find.text(AppStrings.attachmentsUnread(2)), findsOne);
+      },
+    );
+
+    testWidgets('may be none, or not be found', (tester) async {
+      await openDuplicates(tester);
+      await tap(tester, key('duplicates-find'));
+      expect(find.text(AppStrings.attachmentsDuplicatesNone), findsOne);
+      expect(find.text('Duplicates 0'), findsOne);
+
+      search = ({onProgress, stop}) async => throw StateError('gone');
+      await tap(tester, key('duplicates-find'));
+      expect(find.text(AppStrings.shellActionFailed), findsOne);
+    }, variant: _linux);
+
+    testWidgets(
+      'become one file: the most used unless another is picked; '
+      'the group goes, and one Undo has it all back',
+      variant: _linux,
+      (tester) async {
+        search = ({onProgress, stop}) => threeAlike();
+        await openDuplicates(tester);
+        await tap(tester, key('duplicates-find'));
+        String kept() => tester
+            .widget<RadioGroup<String>>(find.byType(RadioGroup<String>))
+            .groupValue!;
+        expect(kept(), 'assets/ferry.jpg');
+        await tap(tester, key('duplicate-file-ferry 3.jpg'));
+        expect(kept(), 'ferry 3.jpg');
+
+        var undone = 0;
+        session.mergeReport = MergeReport(
+          trashed: const ['assets/ferry.jpg', 'Travel/ferry 2.jpg'],
+          rewritten: const ['Harbour.md'],
+          undo: () async {
+            undone++;
+            return const MergeUndone(
+              restored: ['assets/ferry.jpg'],
+              lost: ['Travel/ferry 2.jpg'],
+            );
+          },
+        );
+        await tester.tap(key('duplicate-keep-assets/ferry.jpg'));
+        await notice(tester);
+        expect(session.merges.single.$2, 'ferry 3.jpg');
+        expect(session.merges.single.$1, hasLength(3));
+        expect(session.rescans, 1);
+        expect(find.text('Moved to trash: 2'), findsOne);
+        final undo = tester
+            .widget<SnackBarAction>(find.byType(SnackBarAction))
+            .onPressed;
+
+        await session.delete('assets/ferry.jpg');
+        await session.delete('Travel/ferry 2.jpg');
+        await follow(tester);
+        expect(key('duplicate-assets/ferry.jpg'), findsNothing);
+        expect(find.text('Duplicates 0'), findsOne);
+
+        undo();
+        await notice(tester);
+        expect(undone, 1);
+        expect(find.text(AppStrings.attachmentsUndoLeft(1)), findsOne);
+      },
+    );
+
+    testWidgets('that something still names stay, and it is said why', (
+      tester,
+    ) async {
+      search = ({onProgress, stop}) => threeAlike();
+      await openDuplicates(tester);
+      await tap(tester, key('duplicates-find'));
+      session.mergeReport = MergeReport(
+        stayed: const {
+          'ferry 3.jpg': MergeStay.linkNotRewritten,
+          'Travel/ferry 2.jpg': MergeStay.stillNamed,
+        },
+      );
+      await tap(tester, key('duplicate-keep-assets/ferry.jpg'));
+      expect(key('attachments-stayed'), findsOne);
+      expect(find.text(AppStrings.attachmentStayLink), findsOne);
+      expect(find.text(AppStrings.attachmentStayNamed), findsOne);
+      expect(find.byType(SnackBar), findsNothing);
+      await tap(tester, find.text(AppStrings.actionOk));
+      expect(key('duplicate-assets/ferry.jpg'), findsOne);
+    }, variant: _linux);
+
+    testWidgets('are lost with the trash off, once asked', (tester) async {
+      search = ({onProgress, stop}) => threeAlike();
+      await openDuplicates(tester);
+      await session.setTrashEnabled(enabled: false);
+      await tap(tester, key('duplicates-find'));
+      await tap(tester, key('duplicate-keep-assets/ferry.jpg'));
+      expect(find.text('Delete 2 files for good (8.2 MB)?'), findsOne);
+      await tap(tester, find.text(AppStrings.actionCancel));
+      expect(session.merges, isEmpty);
+
+      await tap(tester, key('duplicate-keep-assets/ferry.jpg'));
+      await tester.tap(key('attachments-delete-confirm'));
+      await notice(tester);
+      expect(session.merges, hasLength(1));
+      expect(find.byType(SnackBarAction), findsNothing);
+    }, variant: _linux);
+
+    testWidgets('are searched by name, the picked one still picked', (
+      tester,
+    ) async {
+      search = ({onProgress, stop}) => threeAlike();
+      await openDuplicates(tester);
+      await tap(tester, key('duplicates-find'));
+      await tester.enterText(key('attachments-name'), 'march');
+      await tester.pump(const Duration(milliseconds: 250));
+      await settle(tester);
+      expect(key('duplicate-assets/ferry.jpg'), findsNothing);
+      await tester.enterText(key('attachments-name'), 'ferry 3');
+      await tester.pump(const Duration(milliseconds: 250));
+      await settle(tester);
+      expect(key('duplicate-assets/ferry.jpg'), findsOne);
+    }, variant: _linux);
+  });
+
   group('on a phone', () {
+    testWidgets('has the unused and the duplicates before the kinds, and '
+        'room for a group', (tester) async {
+      await openOnPhone(tester);
+      double at(String filter) =>
+          tester.getTopLeft(key('attachments-filter-$filter')).dx;
+      expect(at('unused'), lessThan(at('duplicates')));
+      expect(at('duplicates'), lessThan(at('images')));
+      final files = await AttachmentQueries(db)
+          .byPaths(['assets/ferry.jpg', 'assets/old.png']);
+      search = ({onProgress, stop}) async =>
+          DuplicateReport(groups: [DuplicateGroup(files.values)]);
+      await tap(tester, key('attachments-filter-duplicates'));
+      await tap(tester, key('duplicates-find'));
+      expect(key('duplicate-assets/ferry.jpg'), findsOne);
+      expect(tester.takeException(), isNull);
+      await tap(tester, key('attachments-filter-unused'));
+      expect(rows(tester), ['assets/fonts.zip', 'assets/old.png']);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('is a page, opened from More', (tester) async {
       await openOnPhone(tester);
       expect(find.byType(AttachmentsScreen), findsOne);
