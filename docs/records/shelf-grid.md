@@ -54,10 +54,18 @@ many of the first were given, or where in the rest it is.
 Each order has its own direction, and the user can turn it over: ascending and
 descending are passed to the index with the order, the ranked lists turned
 around, and the unread states' groups and each group's title order reversed.
-The books without the value an order goes by keep their place after the others
-for **last read** and **rating**; for the index orders they are part of the key
-(a sentinel at the end of its ascending order), so turning the order over
-turns them too. **Chapters** goes by the file's spine count, the most first.
+The books without the value an order goes by come after the others either way.
+In the index their key is a sentinel, greater than any other
+(`ShelfBookOrder.unknown`), so an order turned over is read in two stretches
+(`ShelfBookPageQuery`): the books below the sentinel backwards, then the ones at
+it forwards. Both are seeks of the same index, and a cursor's own key says
+which one it is in.
+
+**Chapters** goes by the number the tile shows, the most first. The index has
+the spine's count and the facts the reader's own, of the few books opened: the
+page is read from the index without those books, the same page of those books
+is read by their ids, and the two are merged by SQLite, which sorts two pages at
+most and never the library.
 
 **Unread first** is three pages one after the other: the unread books, those
 being read, the read ones, each by title (chosen by the user, 2026-12-23). The

@@ -27,8 +27,8 @@ enum ShelfSort {
   /// year last.
   year(descending: true),
 
-  /// By the number of chapters, the most first; the books whose count is not
-  /// known last.
+  /// By the number of chapters, as the tile says it, the most first; the
+  /// books whose count is not known last.
   chapters(descending: true);
 
   new({this.descending = false});

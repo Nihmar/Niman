@@ -244,10 +244,50 @@ void main() {
     expect(
       await namesInDirection(
         ShelfFilter.none,
+        ShelfSort.chapters,
+        descending: false,
+      ),
+      [messiah, omens, dune, comic, zola],
+      reason: 'the books of no known count are last either way',
+    );
+    expect(
+      await namesInDirection(
+        ShelfFilter.none,
         ShelfSort.title,
         descending: true,
       ),
       [zola, omens, dune, messiah, comic],
+    );
+  });
+
+  test('by the chapters the tile shows: the reader counted them', () async {
+    // The spine of the one has 5, and the other's says nothing.
+    state('reading', {
+      'Books/messiah.epub': {
+        ...place(3, 0.1),
+        'chapterNumber': 1,
+        'chapters': 14,
+      },
+      'Books/zola.pdf': {...place(4, 0.1), 'chapterNumber': 2, 'chapters': 20},
+    });
+    await scan();
+    const most = [dune, zola, messiah, omens, comic];
+    for (final limit in [1, 2, 60]) {
+      final read = await all(ShelfFilter.none, ShelfSort.chapters, limit);
+      expect([for (final item in read) item.book.name], most);
+      expect([for (final item in read) item.chapters], [23, 20, 14, 12, null]);
+    }
+    expect(
+      await namesInDirection(
+        ShelfFilter.none,
+        ShelfSort.chapters,
+        descending: false,
+      ),
+      [omens, messiah, zola, dune, comic],
+    );
+    expect(
+      await names(const ShelfFilter(kind: BookKind.epub), ShelfSort.chapters),
+      [dune, messiah, omens],
     );
   });
 

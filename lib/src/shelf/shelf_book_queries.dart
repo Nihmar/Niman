@@ -12,6 +12,7 @@ import 'package:niman/src/shelf/grid/shelf_name.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/shelf/shelf_book_order.dart';
 import 'package:niman/src/shelf/shelf_book_page.dart';
+import 'package:niman/src/shelf/shelf_book_page_query.dart';
 import 'package:niman/src/shelf/shelf_book_where.dart';
 
 /// The queries over the books of one library's index.
@@ -26,50 +27,45 @@ final class ShelfBookQueries {
 
   /// At most [limit] books in [order] that pass [where], from where the page
   /// before ended ([after], its `next`). [descending] reverses the order's
-  /// own direction; null keeps it.
+  /// own direction, but for the books without what it goes by, which stay
+  /// last; null keeps it. [counted] are the reader's counts of chapters
+  /// (`ShelfBookPageQuery.counted`).
   Future<ShelfBookPage> page({
     required ShelfBookOrder order,
     bool? descending,
     ShelfBookWhere where = const ShelfBookWhere(),
+    Map<int, int> counted = const {},
     ShelfBookCursor? after,
     int limit = 60,
   }) async {
     if (where.isEmpty) return const ShelfBookPage([]);
-    final descendingHere = descending ?? order.descending;
-    final columns = [for (final column in order.columns) 'b.$column'];
-    final direction = descendingHere ? ' DESC' : '';
-    final than = descendingHere ? '<' : '>';
-    final marks = columns.map((_) => '?').join(', ');
-    final beyond = after == null
-        ? null
-        : '(${columns.join(', ')}) $than ($marks)';
-    final (from, sources) = where.from;
-    final (conditions, values) = where.conditions;
-    final rows = await _db
-        .customSelect(
-          'SELECT b.*, n.path $from${_where([...conditions, ?beyond])}'
-          'ORDER BY ${[for (final c in columns) '$c$direction'].join(', ')} '
-          'LIMIT ?',
-          variables: [
-            ...sources,
-            ...values,
-            for (final value in after?.values ?? const <Object>[])
-              Variable(value),
-            // One more than asked for says whether there is a page after.
-            Variable.withInt(limit + 1),
-          ],
-        )
-        .get();
-    final shown = rows.take(limit).toList();
-    return ShelfBookPage(
-      [for (final row in shown) _book(row)],
-      next: rows.length <= limit
-          ? null
-          : ShelfBookCursor([
-              for (final column in order.columns)
-                shown.last.data[column]! as Object,
-            ]),
+    final query = ShelfBookPageQuery(
+      order: order,
+      descending: descending ?? order.descending,
+      where: where,
+      counted: counted,
     );
+    final rows = <QueryRow>[];
+    // The cursor is of the first stretch still to read; the next is read
+    // from its start.
+    var from = after;
+    for (final stretch in query.stretches(after)) {
+      // One more than asked for says whether there is a page after.
+      final (statement, variables) = query.read(
+        stretch,
+        after: from,
+        limit: limit + 1 - rows.length,
+      );
+      rows.addAll(
+        await _db.customSelect(statement, variables: variables).get(),
+      );
+      if (rows.length > limit) break;
+      from = null;
+    }
+    final shown = rows.take(limit).toList();
+    return ShelfBookPage([
+      for (final row in shown) _book(row),
+    ], next: rows.length <= limit ? null : query.cursorOf(shown.last));
   }
 
   /// The paths of all the books that pass [where], in no order.

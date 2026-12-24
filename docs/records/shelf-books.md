@@ -69,7 +69,8 @@ the books without one last while the index is read forwards. Each has an index
 that ends in the id, and a page starts where the one before ended (a cursor of
 the last row's values), so a page costs the page wherever it is. An order can
 also be read the other way round: the direction turns its index around, as the
-grid asks.
+grid asks, and the books without what it goes by are read after the others, forwards
+(`ShelfBookPageQuery`).
 
 Measured on the development machine, 200 000 notes and 50 000 or 100 000 books
 (`test/perf/shelf_books_perf_test.dart`):

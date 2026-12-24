@@ -14,6 +14,7 @@ import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/shelf/shelf_book_order.dart';
 import 'package:niman/src/shelf/shelf_book_page.dart';
+import 'package:niman/src/shelf/shelf_book_page_query.dart';
 import 'package:niman/src/shelf/shelf_book_queries.dart';
 import 'package:niman/src/shelf/shelf_book_store.dart';
 import 'package:niman/src/shelf/shelf_book_where.dart';
@@ -497,6 +498,30 @@ void main() {
         }
       }
     });
+
+    test('turned over, the books without what it goes by stay last', () async {
+      expect(await namesOver(ShelfBookOrder.chapters), [
+        'Zeno',
+        ...(await names()).where((name) => name != 'Zeno'),
+      ]);
+      for (final order in ShelfBookOrder.values) {
+        final whole = await namesOver(order);
+        expect(whole.toSet(), (await names(order)).toSet(), reason: '$order');
+        final paged = <String>[];
+        ShelfBookCursor? after;
+        do {
+          final page = await queries.page(
+            order: order,
+            descending: !order.descending,
+            after: after,
+            limit: 1,
+          );
+          paged.addAll(page.books.map((book) => book.name));
+          after = page.next;
+        } while (after != null);
+        expect(paged, whole, reason: '$order');
+      }
+    });
   });
 
   test('an author is ordered by the surname', () {
@@ -527,6 +552,36 @@ void main() {
         final text = plan.map((row) => row.read<String>('detail')).join('; ');
         expect(text, contains('SEARCH'), reason: '$order $kind: $text');
         expect(text, isNot(contains('TEMP B-TREE')), reason: '$order: $text');
+      }
+    }
+  });
+
+  test('nor does a page of an order turned over', () async {
+    for (final order in ShelfBookOrder.values) {
+      for (final kind in [null, BookKind.comic]) {
+        final query = ShelfBookPageQuery(
+          order: order,
+          descending: !order.descending,
+          where: ShelfBookWhere(kind: kind),
+        );
+        final after = ShelfBookCursor([for (final _ in order.columns) '']);
+        for (final stretch in query.stretches(null)) {
+          final (statement, variables) = query.read(
+            stretch,
+            after: after,
+            limit: 10,
+          );
+          final plan = await db
+              .customSelect(
+                'EXPLAIN QUERY PLAN $statement',
+                variables: variables,
+              )
+              .get();
+          final text = plan.map((row) => row.read<String>('detail')).join('; ');
+          final reason = '$order $kind $stretch: $text';
+          expect(text, isNot(contains('SCAN')), reason: reason);
+          expect(text, isNot(contains('TEMP B-TREE')), reason: reason);
+        }
       }
     }
   });

@@ -97,16 +97,18 @@ title), unread first, title, author, rating, year, date added or chapters.
 **Unread first** has the books you have not read, then the ones you are
 reading, then the ones you have read, each group by title. **Year** starts from
 the latest, and a book that does not say one, as no PDF does here, comes after
-the others. **Chapters** starts from the book with the most chapters, as its file counts
-them (an EPUB's spine); PDFs, comics and EPUBs not read yet have none and come
-after the others. The date added is
-the file's date of creation; on Linux and Android, which do not report one, it
-is its last change (see [platforms](platforms.md#date-created)).
+the others. **Chapters** starts from the book with the most chapters, by the
+number its cover shows: the reader's own count for a book you opened, its
+file's (an EPUB's spine) for the others. PDFs, comics and EPUBs not read yet
+have none and come after the others. The date added is the file's date of
+creation; on Linux and Android, which do not report one, it is its last change
+(see [platforms](platforms.md#date-created)).
 
 **Ascending** and **Descending** are under the orders in the same menu: each
 order starts the way round it says above (last read, rating, date added, year
 and chapters newest or most first, title and author A–Z, unread first), and
-the direction turns that order over.
+the direction turns that order over. The books without what an order goes by —
+no author, no year, no chapters, no stars, never opened — come last either way.
 
 On a computer and on a tablet the filters are above the grid. On a tablet held
 upright and on a phone the reading states are there, and **Filters** opens the

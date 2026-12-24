@@ -107,6 +107,10 @@ final class LibraryShelfGrid implements ShelfGridSource {
       order: order,
       descending: restDescending,
       where: where.without(first.toSet()),
+      counted: {
+        for (final MapEntry(:key, :value) in facts.chapters.entries)
+          key: value.of,
+      },
       after: after?.rest,
       limit: limit - items.length,
     );
