@@ -284,8 +284,8 @@ void main() {
 
   group('the page the reader is on', () {
     test('is served ahead of the pages asked for before it', () async {
-      // A page that takes a while to unpack holds the worker while the rest
-      // are asked for, so they wait together.
+      // Page 0 is too large to be read in one turn of the worker, so the
+      // requests waiting behind it are all heard before it is served.
       final session = await open(
         writeTestComic(p.join(dir.path, 'f.cbz'), {
           'p000.bin': Uint8List(40 << 20),
@@ -297,6 +297,10 @@ void main() {
       // them all in before the focus, and the newest is then served first,
       // as it should be. A worker at rest takes page 0 the moment it comes.
       await settles(session);
+      // Paused while it is asked: a loaded machine can stop this isolate
+      // between two requests for longer than page 0 takes, and the worker
+      // would go on to page 1 before it is told of the focus.
+      final paused = session.worker.pause();
       final done = <int>[];
       Future<void> ask(int index) =>
           session.page(index).then<void>((_) => done.add(index));
@@ -304,6 +308,7 @@ void main() {
       // Neither the first asked nor the last: first in first out would serve
       // it late, and so would last in first out.
       session.focus(10, 11);
+      session.worker.resume(paused);
       await Future.wait(all);
       expect(done, hasLength(21));
       expect(done.indexOf(10), lessThan(done.indexOf(1)));

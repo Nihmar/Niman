@@ -154,6 +154,11 @@ final class ComicSession implements ComicSource {
   @visibleForTesting
   bool get holdsArchive => _holdsArchive;
 
+  /// The isolate that reads the comic: a test pauses it to have several
+  /// requests waiting together, however slowly it sends them.
+  @visibleForTesting
+  Isolate get worker => _isolate;
+
   @override
   bool get isClosed => _closing || _ended_;
 
