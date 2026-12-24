@@ -41,6 +41,7 @@ final class NoteMemento {
     int? integer(Object? raw) => raw is int && raw >= 0 ? raw : null;
     double? fraction(Object? raw) =>
         raw is num && raw.isFinite && raw >= 0 ? raw.toDouble() : null;
+    // A whiteboard goes on to the left and above its origin too.
     double? place(Object? raw) =>
         raw is num && raw.isFinite ? raw.toDouble() : null;
     final scroll = json['scroll'];
@@ -65,7 +66,6 @@ final class NoteMemento {
       folds: folds is List
           ? [for (final raw in folds) ?FoldAnchor.fromJson(raw)]
           : null,
-      // A whiteboard has no edges: its place may be below zero.
       canvasX: place(json['canvasX']),
       canvasY: place(json['canvasY']),
       canvasZoom: switch (json['canvasZoom']) {
