@@ -2709,6 +2709,10 @@ final class FinnishStrings extends Strings {
   String get templateHelpFolderValueBody =>
       'Kansio, jossa muistiinpano joutui.';
   @override
+  String get templateHelpProjectBody =>
+      'Sen projektin kansio, jossa muistiinpano luodaan; tyhjä projektin '
+      'ulkopuolella.';
+  @override
   String get templateHelpClipboardBody =>
       'Mitä leikepöydällä on ja muokkainnin valinta, kun muistiinpano '
       'alkoi siitä.';
@@ -6347,6 +6351,83 @@ final class FinnishStrings extends Strings {
   String get featureNameWhiteboards => 'Whiteboardit';
   @override
   String get featureAboutWhiteboards => 'Vapaa pinta korteista ja nuolista';
+  @override
+  String get featureNameProjects => 'Projektit';
+  @override
+  String get featureAboutProjects =>
+      'Romaanit ja muut työt, joilla on omat muistiinpanotyyppinsä';
+  @override
+  String get novelType => 'Romaani';
+  @override
+  String get novelManuscript => 'Käsikirjoitus';
+  @override
+  String get novelScenes => 'Kohtaukset';
+  @override
+  String get novelCharacters => 'Hahmot';
+  @override
+  String get novelWorld => 'Maailma';
+  @override
+  String get novelScene => 'Kohtaus';
+  @override
+  String get novelCharacter => 'Hahmo';
+  @override
+  String get novelPlace => 'Paikka';
+  @override
+  String get novelEvent => 'Tapahtuma';
+  @override
+  String get novelWhen => 'Milloin';
+  @override
+  String get novelPov => 'Näkökulma';
+  @override
+  String get novelStatus => 'Tila';
+  @override
+  String get novelPortrait => 'Muotokuva';
+  @override
+  String get novelRole => 'Rooli';
+  @override
+  String get novelAge => 'Ikä';
+  @override
+  String get novelBorn => 'Syntynyt';
+  @override
+  String get novelHome => 'Asuinpaikka';
+  @override
+  String get novelWants => 'Haluaa';
+  @override
+  String get novelFears => 'Pelkää';
+  @override
+  String get novelTies => 'Siteet';
+  @override
+  String get novelPicture => 'Kuva';
+  @override
+  String get novelIdea => 'Idea';
+  @override
+  String get novelDraft => 'Luonnos';
+  @override
+  String get novelRevision => 'Muokkaus';
+  @override
+  String get novelDone => 'Valmis';
+  @override
+  String get novelProtagonist => 'Päähenkilö';
+  @override
+  String get novelAlly => 'Liittolainen';
+  @override
+  String get novelAntagonist => 'Vastustaja';
+  @override
+  String get novelSpeaks => 'Puhetapa';
+  @override
+  String get novelChanges => 'Mikä muuttuu';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” tarvitsee asetuksensa alleen, esimerkiksi label: Nimi';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'tuntematon kentän tyyppi “$name”; tyypit ovat: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'tuntematon asetus “$name”; kentällä on: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: tarvitsee luettelon, esimerkiksi [a, b]';
   @override
   String get newWhiteboardHere => 'Uusi whiteboard tähän';
   @override

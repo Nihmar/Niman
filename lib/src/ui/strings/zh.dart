@@ -2409,6 +2409,8 @@ final class ChineseStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => '笔记最终所在的文件夹。';
   @override
+  String get templateHelpProjectBody => '创建笔记所在项目的文件夹；不在项目中时为空。';
+  @override
   String get templateHelpClipboardBody => '剪贴板里的内容，以及笔记从另一篇发起时的编辑器选区。';
   @override
   String get templateHelpIncludeTitle => '复用一段内容';
@@ -5631,6 +5633,81 @@ final class ChineseStrings extends Strings {
   String get featureNameWhiteboards => '白板';
   @override
   String get featureAboutWhiteboards => '自由排列卡片与箭头的画布';
+  @override
+  String get featureNameProjects => '项目';
+  @override
+  String get featureAboutProjects => '小说和其他作品，带有自己的笔记类型';
+  @override
+  String get novelType => '小说';
+  @override
+  String get novelManuscript => '书稿';
+  @override
+  String get novelScenes => '场景集';
+  @override
+  String get novelCharacters => '人物集';
+  @override
+  String get novelWorld => '世界';
+  @override
+  String get novelScene => '场景';
+  @override
+  String get novelCharacter => '人物';
+  @override
+  String get novelPlace => '地点';
+  @override
+  String get novelEvent => '事件';
+  @override
+  String get novelWhen => '时间';
+  @override
+  String get novelPov => '视角';
+  @override
+  String get novelStatus => '状态';
+  @override
+  String get novelPortrait => '肖像';
+  @override
+  String get novelRole => '角色';
+  @override
+  String get novelAge => '年龄';
+  @override
+  String get novelBorn => '出生';
+  @override
+  String get novelHome => '住处';
+  @override
+  String get novelWants => '渴望';
+  @override
+  String get novelFears => '恐惧';
+  @override
+  String get novelTies => '关系';
+  @override
+  String get novelPicture => '图片';
+  @override
+  String get novelIdea => '构思';
+  @override
+  String get novelDraft => '草稿';
+  @override
+  String get novelRevision => '修订';
+  @override
+  String get novelDone => '完成';
+  @override
+  String get novelProtagonist => '主角';
+  @override
+  String get novelAlly => '盟友';
+  @override
+  String get novelAntagonist => '反派';
+  @override
+  String get novelSpeaks => '说话方式';
+  @override
+  String get novelChanges => '什么会改变';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '「$name」 下面需要写它的设置，例如 label: 名称';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      '未知的字段类型 「$name」；可用的类型有: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      '未知的设置 「$name」；字段可以有: $settings';
+  @override
+  String get templateProblemFieldChoice => 'choice: 需要一个列表，例如 [a, b]';
   @override
   String get newWhiteboardHere => '在此新建白板';
   @override

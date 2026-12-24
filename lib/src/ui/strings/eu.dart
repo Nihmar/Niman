@@ -2715,6 +2715,9 @@ final class BasqueStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'Oharra geratu den biltegia.';
   @override
+  String get templateHelpProjectBody =>
+      'Oharra sortzen den proiektuaren karpeta; hutsik proiektu batetik kanpo.';
+  @override
   String get templateHelpClipboardBody =>
       'Ordezkaritik zer dagoen, eta oharra hasi aurreko erreditor '
       'hautapena.';
@@ -6392,6 +6395,83 @@ final class BasqueStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'Karta eta geziz osatutako gainazal librea';
+  @override
+  String get featureNameProjects => 'Proiektuak';
+  @override
+  String get featureAboutProjects =>
+      'Eleberriak eta beste lan batzuk, beren ohar motekin';
+  @override
+  String get novelType => 'Eleberria';
+  @override
+  String get novelManuscript => 'Eskuizkribua';
+  @override
+  String get novelScenes => 'Eszenak';
+  @override
+  String get novelCharacters => 'Pertsonaiak';
+  @override
+  String get novelWorld => 'Mundua';
+  @override
+  String get novelScene => 'Eszena';
+  @override
+  String get novelCharacter => 'Pertsonaia';
+  @override
+  String get novelPlace => 'Lekua';
+  @override
+  String get novelEvent => 'Gertaera';
+  @override
+  String get novelWhen => 'Noiz';
+  @override
+  String get novelPov => 'Ikuspuntua';
+  @override
+  String get novelStatus => 'Egoera';
+  @override
+  String get novelPortrait => 'Erretratua';
+  @override
+  String get novelRole => 'Rola';
+  @override
+  String get novelAge => 'Adina';
+  @override
+  String get novelBorn => 'Jaiotza';
+  @override
+  String get novelHome => 'Bizilekua';
+  @override
+  String get novelWants => 'Nahi du';
+  @override
+  String get novelFears => 'Beldur dio';
+  @override
+  String get novelTies => 'Loturak';
+  @override
+  String get novelPicture => 'Irudia';
+  @override
+  String get novelIdea => 'Ideia';
+  @override
+  String get novelDraft => 'Zirriborroa';
+  @override
+  String get novelRevision => 'Berrikuspena';
+  @override
+  String get novelDone => 'Amaituta';
+  @override
+  String get novelProtagonist => 'Protagonista';
+  @override
+  String get novelAlly => 'Aliatua';
+  @override
+  String get novelAntagonist => 'Antagonista';
+  @override
+  String get novelSpeaks => 'Nola hitz egiten duen';
+  @override
+  String get novelChanges => 'Zer aldatzen den';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” eremuak bere ezarpenak behar ditu azpian, adibidez label: Izena';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'eremu mota ezezaguna: “$name”; motak hauek dira: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'ezarpen ezezaguna: “$name”; eremu batek hauek ditu: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: eremuak zerrenda bat behar du, adibidez [a, b]';
   @override
   String get newWhiteboardHere => 'Arbel zuri berria hemen';
   @override

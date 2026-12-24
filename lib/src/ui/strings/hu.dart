@@ -2687,6 +2687,10 @@ final class HungarianStrings extends Strings {
   String get templateHelpFolderValueBody =>
       'A mappa, amelybe a jegyzet került.';
   @override
+  String get templateHelpProjectBody =>
+      'Annak a projektnek a mappája, amelyben a jegyzet készül; projekten '
+      'kívül üres.';
+  @override
   String get templateHelpClipboardBody =>
       'Amit a vágólap tart, és a szerkesztő kijelölése, amikor a jegyzet '
       'onnan indult.';
@@ -6327,6 +6331,82 @@ final class HungarianStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'Szabad felület kártyákkal és nyilakkal';
+  @override
+  String get featureNameProjects => 'Projektek';
+  @override
+  String get featureAboutProjects =>
+      'Regények és más munkák, saját jegyzetfajtákkal';
+  @override
+  String get novelType => 'Regény';
+  @override
+  String get novelManuscript => 'Kézirat';
+  @override
+  String get novelScenes => 'Jelenetek';
+  @override
+  String get novelCharacters => 'Szereplők';
+  @override
+  String get novelWorld => 'Világ';
+  @override
+  String get novelScene => 'Jelenet';
+  @override
+  String get novelCharacter => 'Szereplő';
+  @override
+  String get novelPlace => 'Helyszín';
+  @override
+  String get novelEvent => 'Esemény';
+  @override
+  String get novelWhen => 'Mikor';
+  @override
+  String get novelPov => 'Nézőpont';
+  @override
+  String get novelStatus => 'Állapot';
+  @override
+  String get novelPortrait => 'Arckép';
+  @override
+  String get novelRole => 'Szerep';
+  @override
+  String get novelAge => 'Életkor';
+  @override
+  String get novelBorn => 'Születés';
+  @override
+  String get novelHome => 'Lakóhely';
+  @override
+  String get novelWants => 'Vágya';
+  @override
+  String get novelFears => 'Félelme';
+  @override
+  String get novelTies => 'Kapcsolatok';
+  @override
+  String get novelPicture => 'Kép';
+  @override
+  String get novelIdea => 'Ötlet';
+  @override
+  String get novelDraft => 'Vázlat';
+  @override
+  String get novelRevision => 'Átdolgozás';
+  @override
+  String get novelDone => 'Kész';
+  @override
+  String get novelProtagonist => 'Főhős';
+  @override
+  String get novelAlly => 'Szövetséges';
+  @override
+  String get novelAntagonist => 'Ellenfél';
+  @override
+  String get novelSpeaks => 'Hogyan beszél';
+  @override
+  String get novelChanges => 'Mi változik';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” alatt meg kell adni a beállításait, például label: Név';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'ismeretlen mezőfajta: „$name”; a fajták: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'ismeretlen beállítás: „$name”; egy mezőé lehet: $settings';
+  @override
+  String get templateProblemFieldChoice => 'choice: listát vár, például [a, b]';
   @override
   String get newWhiteboardHere => 'Új tábla itt';
   @override

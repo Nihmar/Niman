@@ -2722,6 +2722,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'Папката во која белешката заврши.';
   @override
+  String get templateHelpProjectBody =>
+      'Папката на проектот во кој се создава белешката; празна надвор од '
+      'проект.';
+  @override
   String get templateHelpClipboardBody =>
       'Што е на меѓуспој, и селекцијата на уредник кога белешката е '
       'започната од неа.';
@@ -6360,6 +6364,83 @@ final class MacedonianStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'Слободна површина од картички и стрелки';
+  @override
+  String get featureNameProjects => 'Проекти';
+  @override
+  String get featureAboutProjects =>
+      'Романи и други дела со свои видови белешки';
+  @override
+  String get novelType => 'Роман';
+  @override
+  String get novelManuscript => 'Ракопис';
+  @override
+  String get novelScenes => 'Сцени';
+  @override
+  String get novelCharacters => 'Ликови';
+  @override
+  String get novelWorld => 'Свет';
+  @override
+  String get novelScene => 'Сцена';
+  @override
+  String get novelCharacter => 'Лик';
+  @override
+  String get novelPlace => 'Место';
+  @override
+  String get novelEvent => 'Настан';
+  @override
+  String get novelWhen => 'Кога';
+  @override
+  String get novelPov => 'Гледна точка';
+  @override
+  String get novelStatus => 'Состојба';
+  @override
+  String get novelPortrait => 'Портрет';
+  @override
+  String get novelRole => 'Улога';
+  @override
+  String get novelAge => 'Возраст';
+  @override
+  String get novelBorn => 'Раѓање';
+  @override
+  String get novelHome => 'Живее во';
+  @override
+  String get novelWants => 'Сака';
+  @override
+  String get novelFears => 'Се плаши од';
+  @override
+  String get novelTies => 'Врски';
+  @override
+  String get novelPicture => 'Слика';
+  @override
+  String get novelIdea => 'Идеја';
+  @override
+  String get novelDraft => 'Нацрт';
+  @override
+  String get novelRevision => 'Ревизија';
+  @override
+  String get novelDone => 'Готово';
+  @override
+  String get novelProtagonist => 'Протагонист';
+  @override
+  String get novelAlly => 'Сојузник';
+  @override
+  String get novelAntagonist => 'Антагонист';
+  @override
+  String get novelSpeaks => 'Како зборува';
+  @override
+  String get novelChanges => 'Што се менува';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name" треба свои поставки под себе, на пример label: Име';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'непознат вид поле „$name"; видовите се: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'непозната поставка „$name"; полето има: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: треба список, на пример [a, b]';
   @override
   String get newWhiteboardHere => 'Нова табла тука';
   @override

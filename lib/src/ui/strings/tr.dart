@@ -2644,6 +2644,9 @@ final class TurkishStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'Notun gittiği klasör.';
   @override
+  String get templateHelpProjectBody =>
+      'Notun oluşturulduğu projenin klasörü; proje dışında boştur.';
+  @override
   String get templateHelpClipboardBody =>
       'Pano da ne var ve not oradan başlarsa düzenleyicinin seçimi.';
   @override
@@ -6232,6 +6235,83 @@ final class TurkishStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'Kartlar ve oklardan oluşan serbest bir yüzey';
+  @override
+  String get featureNameProjects => 'Projeler';
+  @override
+  String get featureAboutProjects =>
+      'Romanlar ve kendi not türleri olan başka işler';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Taslak metin';
+  @override
+  String get novelScenes => 'Sahneler';
+  @override
+  String get novelCharacters => 'Karakterler';
+  @override
+  String get novelWorld => 'Dünya';
+  @override
+  String get novelScene => 'Sahne';
+  @override
+  String get novelCharacter => 'Karakter';
+  @override
+  String get novelPlace => 'Yer';
+  @override
+  String get novelEvent => 'Olay';
+  @override
+  String get novelWhen => 'Ne zaman';
+  @override
+  String get novelPov => 'Bakış açısı';
+  @override
+  String get novelStatus => 'Durum';
+  @override
+  String get novelPortrait => 'Portre';
+  @override
+  String get novelRole => 'Rol';
+  @override
+  String get novelAge => 'Yaş';
+  @override
+  String get novelBorn => 'Doğum';
+  @override
+  String get novelHome => 'Yaşadığı yer';
+  @override
+  String get novelWants => 'İstediği';
+  @override
+  String get novelFears => 'Korktuğu';
+  @override
+  String get novelTies => 'Bağlar';
+  @override
+  String get novelPicture => 'Resim';
+  @override
+  String get novelIdea => 'Fikir';
+  @override
+  String get novelDraft => 'Taslak';
+  @override
+  String get novelRevision => 'Düzeltme';
+  @override
+  String get novelDone => 'Bitti';
+  @override
+  String get novelProtagonist => 'Başkahraman';
+  @override
+  String get novelAlly => 'Müttefik';
+  @override
+  String get novelAntagonist => 'Karşıt';
+  @override
+  String get novelSpeaks => 'Nasıl konuşur';
+  @override
+  String get novelChanges => 'Ne değişir';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” altında kendi ayarlarını ister, örneğin label: Ad';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'bilinmeyen alan türü “$name”; türler: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'bilinmeyen ayar “$name”; bir alanın ayarları: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: bir liste ister, örneğin [a, b]';
   @override
   String get newWhiteboardHere => 'Buraya yeni beyaz tahta';
   @override

@@ -2719,6 +2719,9 @@ final class SlovakStrings extends Strings {
   String get templateHelpFolderValueBody =>
       'Priečinok, do ktorého poznámka prišla.';
   @override
+  String get templateHelpProjectBody =>
+      'Priečinok projektu, v ktorom poznámka vzniká; mimo projektu prázdny.';
+  @override
   String get templateHelpClipboardBody =>
       'Čo je v schránke a výber v editore, keď poznámka začala odtiaľ.';
   @override
@@ -6337,6 +6340,83 @@ final class SlovakStrings extends Strings {
   String get featureNameWhiteboards => 'Tabule';
   @override
   String get featureAboutWhiteboards => 'Voľná plocha kariet a šípok';
+  @override
+  String get featureNameProjects => 'Projekty';
+  @override
+  String get featureAboutProjects =>
+      'Romány a iná práca s vlastnými druhmi poznámok';
+  @override
+  String get novelType => 'Román';
+  @override
+  String get novelManuscript => 'Rukopis';
+  @override
+  String get novelScenes => 'Scény';
+  @override
+  String get novelCharacters => 'Postavy';
+  @override
+  String get novelWorld => 'Svet';
+  @override
+  String get novelScene => 'Scéna';
+  @override
+  String get novelCharacter => 'Postava';
+  @override
+  String get novelPlace => 'Miesto';
+  @override
+  String get novelEvent => 'Udalosť';
+  @override
+  String get novelWhen => 'Kedy';
+  @override
+  String get novelPov => 'Uhol pohľadu';
+  @override
+  String get novelStatus => 'Stav';
+  @override
+  String get novelPortrait => 'Portrét';
+  @override
+  String get novelRole => 'Úloha';
+  @override
+  String get novelAge => 'Vek';
+  @override
+  String get novelBorn => 'Narodenie';
+  @override
+  String get novelHome => 'Bydlisko';
+  @override
+  String get novelWants => 'Chce';
+  @override
+  String get novelFears => 'Bojí sa';
+  @override
+  String get novelTies => 'Väzby';
+  @override
+  String get novelPicture => 'Obrázok';
+  @override
+  String get novelIdea => 'Nápad';
+  @override
+  String get novelDraft => 'Koncept';
+  @override
+  String get novelRevision => 'Revízia';
+  @override
+  String get novelDone => 'Hotová';
+  @override
+  String get novelProtagonist => 'Protagonista';
+  @override
+  String get novelAlly => 'Spojenec';
+  @override
+  String get novelAntagonist => 'Antagonista';
+  @override
+  String get novelSpeaks => 'Ako hovorí';
+  @override
+  String get novelChanges => 'Čo sa mení';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” potrebuje pod sebou nastavenia, napríklad label: Meno';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'neznámy druh poľa „$name”; druhy sú: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'neznáme nastavenie „$name”; pole má: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: potrebuje zoznam, napríklad [a, b]';
   @override
   String get newWhiteboardHere => 'Nová tabuľa tu';
   @override

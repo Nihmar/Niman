@@ -54,6 +54,9 @@ enum LibraryFeature {
   /// Whiteboards: free surfaces of cards and arrows (`.canvas`).
   whiteboards('whiteboards'),
 
+  /// Projects: a folder of notes with kinds and fields of their own (#1587).
+  projects('projects'),
+
   /// Reading: the PDF, EPUB and comic readers.
   readers('readers'),
 

@@ -12,6 +12,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/templates/counters.dart';
 import 'package:niman/src/templates/directives.dart';
 import 'package:niman/src/templates/engine.dart';
@@ -125,7 +126,7 @@ final class ShellTemplateFlow {
       if (given == null) return;
       answers = given;
     }
-    final surroundings = await surroundingsOf(template, answers);
+    final surroundings = await surroundingsOf(template, answers, from: parent);
     // Read once with no title, only to find out whether the template
     // names the note itself; the real read happens below, once the name
     // is known, so a folder may be built from it. No counter is reserved
@@ -218,13 +219,20 @@ final class ShellTemplateFlow {
   /// out of [answers]. The clipboard is read once, here, rather than per
   /// occurrence — two `{{clipboard}}` in one template must not be able to
   /// disagree — and only for a template that asks for it, so using any
-  /// other template never reaches into what the user copied.
+  /// other template never reaches into what the user copied. The project is
+  /// the one [from] is in — the open note, when it is not given.
   Future<TemplateContext> surroundingsOf(
     String template,
-    Map<String, String> answers,
-  ) async => TemplateContext(
+    Map<String, String> answers, {
+    String? from,
+  }) async => TemplateContext(
     parent: answers.remove(parentFieldLabel) ?? '',
     clipboard: templateUses(template, 'clipboard') ? await clipboardText() : '',
+    project: templateUses(template, 'project')
+        ? (await libraryProjects(controller))
+              .of(from ?? newItemRule.activeNote() ?? '')
+              ?.folder
+        : null,
   );
 
   /// Makes the note [template] describes, answered by [answers], and opens

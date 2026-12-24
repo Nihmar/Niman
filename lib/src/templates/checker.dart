@@ -46,6 +46,8 @@ library;
 import 'dart:math';
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/projects/project_field.dart';
+import 'package:niman/src/projects/project_fields_reader.dart';
 import 'package:niman/src/templates/engine.dart';
 
 /// How far a written name may be from a known one — insertions, deletions
@@ -195,6 +197,19 @@ enum TemplateProblem {
 
   /// A filter the engine does not answer: the name written.
   unknownFilter,
+
+  /// A field declared for a note type with no settings where they go: its
+  /// name.
+  fieldEmpty,
+
+  /// A field of no kind there is: the kind written, then the kinds.
+  fieldKind,
+
+  /// A setting no field has: the setting written, then the settings.
+  fieldSetting,
+
+  /// A `choice:` with nothing to choose from. No pieces.
+  fieldChoice,
 }
 
 /// Every syntax mistake in [source], in the order they appear.
@@ -211,7 +226,50 @@ List<TemplateSyntaxError> checkTemplateSyntax(String source) {
     cursor = match.end;
   }
   _checkBraces(source, cursor, source.length, errors);
-  return errors;
+  final fields = _fieldErrors(source);
+  if (fields.isEmpty) return errors;
+  return [...errors, ...fields]..sort((a, b) => a.offset.compareTo(b.offset));
+}
+
+/// The mistakes of the fields [source] declares under `niman: fields:`
+/// (#1589), read by the reader the sheet of a note uses.
+Iterable<TemplateSyntaxError> _fieldErrors(String source) {
+  if (!source.contains('fields')) return const [];
+  return readProjectFields(source).mistakes.map((mistake) {
+    final (kind, problem, known) = switch (mistake.problem) {
+      ProjectFieldProblem.notSettings => (
+        TemplateSyntaxErrorKind.structural,
+        TemplateProblem.fieldEmpty,
+        const <String>[],
+      ),
+      ProjectFieldProblem.unknownKind => (
+        TemplateSyntaxErrorKind.unknown,
+        TemplateProblem.fieldKind,
+        ProjectFieldKind.named.keys,
+      ),
+      ProjectFieldProblem.unknownSetting => (
+        TemplateSyntaxErrorKind.unknown,
+        TemplateProblem.fieldSetting,
+        projectFieldSettings,
+      ),
+      ProjectFieldProblem.choiceNotAList => (
+        TemplateSyntaxErrorKind.argument,
+        TemplateProblem.fieldChoice,
+        const <String>[],
+      ),
+    };
+    return TemplateSyntaxError(
+      offset: mistake.offset,
+      length: mistake.end - mistake.offset,
+      kind: kind,
+      problem: problem,
+      parameters: [
+        if (problem != TemplateProblem.fieldChoice) mistake.written,
+        if (known.isNotEmpty) known.join(', '),
+      ],
+      suggestion: _closest(mistake.written.toLowerCase(), known),
+    );
+  });
 }
 
 /// The `{{` of `[from], [to)` — the text between two placeholders, or

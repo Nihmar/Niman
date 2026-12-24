@@ -2712,6 +2712,9 @@ final class IcelandicStrings extends Strings {
   String get templateHelpFolderValueBody =>
       'Mappan þar sem minnisblaðið lendir.';
   @override
+  String get templateHelpProjectBody =>
+      'Mappa verkefnisins sem minnismiðinn verður til í; tóm utan verkefnis.';
+  @override
   String get templateHelpClipboardBody =>
       'Það sem er á klemmuspjaldinu, og val ritilsins þegar minnisblaðið '
       'er búið til út frá því.';
@@ -6320,6 +6323,83 @@ final class IcelandicStrings extends Strings {
   String get featureNameWhiteboards => 'Töflur';
   @override
   String get featureAboutWhiteboards => 'Frjálst borð af spjöldum og örvum';
+  @override
+  String get featureNameProjects => 'Verkefni';
+  @override
+  String get featureAboutProjects =>
+      'Skáldsögur og önnur verk, með eigin gerðum minnismiða';
+  @override
+  String get novelType => 'Skáldsaga';
+  @override
+  String get novelManuscript => 'Handrit';
+  @override
+  String get novelScenes => 'Senur';
+  @override
+  String get novelCharacters => 'Persónur';
+  @override
+  String get novelWorld => 'Heimur';
+  @override
+  String get novelScene => 'Sena';
+  @override
+  String get novelCharacter => 'Persóna';
+  @override
+  String get novelPlace => 'Staður';
+  @override
+  String get novelEvent => 'Atburður';
+  @override
+  String get novelWhen => 'Hvenær';
+  @override
+  String get novelPov => 'Sjónarhorn';
+  @override
+  String get novelStatus => 'Staða';
+  @override
+  String get novelPortrait => 'Andlitsmynd';
+  @override
+  String get novelRole => 'Hlutverk';
+  @override
+  String get novelAge => 'Aldur';
+  @override
+  String get novelBorn => 'Fæðing';
+  @override
+  String get novelHome => 'Býr í';
+  @override
+  String get novelWants => 'Vill';
+  @override
+  String get novelFears => 'Óttast';
+  @override
+  String get novelTies => 'Tengsl';
+  @override
+  String get novelPicture => 'Mynd';
+  @override
+  String get novelIdea => 'Hugmynd';
+  @override
+  String get novelDraft => 'Uppkast';
+  @override
+  String get novelRevision => 'Endurskoðun';
+  @override
+  String get novelDone => 'Lokið';
+  @override
+  String get novelProtagonist => 'Aðalpersóna';
+  @override
+  String get novelAlly => 'Bandamaður';
+  @override
+  String get novelAntagonist => 'Andstæðingur';
+  @override
+  String get novelSpeaks => 'Talsmáti';
+  @override
+  String get novelChanges => 'Hvað breytist';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name" þarf stillingar sínar undir sér, til dæmis label: Nafn';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'óþekkt gerð reits „$name"; gerðirnar eru: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'óþekkt stilling „$name"; reitur hefur: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: þarf lista, til dæmis [a, b]';
   @override
   String get newWhiteboardHere => 'Ný tafla hér';
   @override

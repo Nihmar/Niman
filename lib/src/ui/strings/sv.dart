@@ -2712,6 +2712,9 @@ final class SwedishStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'Mappen anteckningen hamnade i.';
   @override
+  String get templateHelpProjectBody =>
+      'Mappen för projektet där anteckningen skapas; tom utanför ett projekt.';
+  @override
   String get templateHelpClipboardBody =>
       'Vad som ligger i klippbordet, och editorvalen när anteckningen '
       'startades från en.';
@@ -6343,6 +6346,83 @@ final class SwedishStrings extends Strings {
   String get featureNameWhiteboards => 'Whiteboards';
   @override
   String get featureAboutWhiteboards => 'En fri yta av kort och pilar';
+  @override
+  String get featureNameProjects => 'Projekt';
+  @override
+  String get featureAboutProjects =>
+      'Romaner och annat arbete, med egna sorters anteckningar';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Manuskript';
+  @override
+  String get novelScenes => 'Scener';
+  @override
+  String get novelCharacters => 'Karaktärer';
+  @override
+  String get novelWorld => 'Värld';
+  @override
+  String get novelScene => 'Scen';
+  @override
+  String get novelCharacter => 'Karaktär';
+  @override
+  String get novelPlace => 'Plats';
+  @override
+  String get novelEvent => 'Händelse';
+  @override
+  String get novelWhen => 'När';
+  @override
+  String get novelPov => 'Perspektiv';
+  @override
+  String get novelStatus => 'Status';
+  @override
+  String get novelPortrait => 'Porträtt';
+  @override
+  String get novelRole => 'Roll';
+  @override
+  String get novelAge => 'Ålder';
+  @override
+  String get novelBorn => 'Född';
+  @override
+  String get novelHome => 'Bor i';
+  @override
+  String get novelWants => 'Vill';
+  @override
+  String get novelFears => 'Fruktar';
+  @override
+  String get novelTies => 'Band';
+  @override
+  String get novelPicture => 'Bild';
+  @override
+  String get novelIdea => 'Idé';
+  @override
+  String get novelDraft => 'Utkast';
+  @override
+  String get novelRevision => 'Bearbetning';
+  @override
+  String get novelDone => 'Klar';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Bundsförvant';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Sätt att tala';
+  @override
+  String get novelChanges => 'Vad som förändras';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” behöver sina inställningar under sig, till exempel label: Namn';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'okänd fälttyp “$name”; typerna är: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'okänd inställning “$name”; ett fält har: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: behöver en lista, till exempel [a, b]';
   @override
   String get newWhiteboardHere => 'Ny whiteboard här';
   @override

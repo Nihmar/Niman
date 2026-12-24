@@ -2739,6 +2739,9 @@ final class CatalanStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'La carpeta on ha caigut la nota.';
   @override
+  String get templateHelpProjectBody =>
+      'La carpeta del projecte on es crea la nota; buida fora d’un projecte.';
+  @override
   String get templateHelpClipboardBody =>
       'Què hi ha al porta-retalls, i la selecció de l’editor quan '
       'la nota ha començat des d’una.';
@@ -6412,6 +6415,83 @@ final class CatalanStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'Una superfície lliure de targetes i fletxes';
+  @override
+  String get featureNameProjects => 'Projectes';
+  @override
+  String get featureAboutProjects =>
+      'Novel·les i altres treballs, amb tipus de nota propis';
+  @override
+  String get novelType => 'Novel·la';
+  @override
+  String get novelManuscript => 'Manuscrit';
+  @override
+  String get novelScenes => 'Escenes';
+  @override
+  String get novelCharacters => 'Personatges';
+  @override
+  String get novelWorld => 'Món';
+  @override
+  String get novelScene => 'Escena';
+  @override
+  String get novelCharacter => 'Personatge';
+  @override
+  String get novelPlace => 'Lloc';
+  @override
+  String get novelEvent => 'Esdeveniment';
+  @override
+  String get novelWhen => 'Quan';
+  @override
+  String get novelPov => 'Punt de vista';
+  @override
+  String get novelStatus => 'Estat';
+  @override
+  String get novelPortrait => 'Retrat';
+  @override
+  String get novelRole => 'Paper';
+  @override
+  String get novelAge => 'Edat';
+  @override
+  String get novelBorn => 'Naixement';
+  @override
+  String get novelHome => 'Viu a';
+  @override
+  String get novelWants => 'Vol';
+  @override
+  String get novelFears => 'Tem';
+  @override
+  String get novelTies => 'Vincles';
+  @override
+  String get novelPicture => 'Imatge';
+  @override
+  String get novelIdea => 'Idea';
+  @override
+  String get novelDraft => 'Esborrany';
+  @override
+  String get novelRevision => 'Revisió';
+  @override
+  String get novelDone => 'Acabada';
+  @override
+  String get novelProtagonist => 'Protagonista';
+  @override
+  String get novelAlly => 'Aliat';
+  @override
+  String get novelAntagonist => 'Antagonista';
+  @override
+  String get novelSpeaks => 'Com parla';
+  @override
+  String get novelChanges => 'Què canvia';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” necessita a sota la seva configuració, per exemple label: Nom';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'tipus de camp desconegut “$name”; els tipus són: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'opció desconeguda “$name”; un camp té: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: necessita una llista, per exemple [a, b]';
   @override
   String get newWhiteboardHere => 'Nova pissarra aquí';
   @override

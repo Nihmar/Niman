@@ -2675,6 +2675,9 @@ final class EnglishStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'The folder the note ended up in.';
   @override
+  String get templateHelpProjectBody =>
+      'The folder of the project the note is made in; empty outside a project.';
+  @override
   String get templateHelpClipboardBody =>
       'What is on the clipboard, and the editor selection when the note was '
       'started from one.';
@@ -6233,6 +6236,83 @@ final class EnglishStrings extends Strings {
   String get featureNameWhiteboards => 'Whiteboards';
   @override
   String get featureAboutWhiteboards => 'A free surface of cards and arrows';
+  @override
+  String get featureNameProjects => 'Projects';
+  @override
+  String get featureAboutProjects =>
+      'Novels and other work, with notes of their own kinds';
+  @override
+  String get novelType => 'Novel';
+  @override
+  String get novelManuscript => 'Manuscript';
+  @override
+  String get novelScenes => 'Scenes';
+  @override
+  String get novelCharacters => 'Characters';
+  @override
+  String get novelWorld => 'World';
+  @override
+  String get novelScene => 'Scene';
+  @override
+  String get novelCharacter => 'Character';
+  @override
+  String get novelPlace => 'Place';
+  @override
+  String get novelEvent => 'Event';
+  @override
+  String get novelWhen => 'When';
+  @override
+  String get novelPov => 'Point of view';
+  @override
+  String get novelStatus => 'Status';
+  @override
+  String get novelPortrait => 'Portrait';
+  @override
+  String get novelRole => 'Role';
+  @override
+  String get novelAge => 'Age';
+  @override
+  String get novelBorn => 'Born';
+  @override
+  String get novelHome => 'Lives at';
+  @override
+  String get novelWants => 'Wants';
+  @override
+  String get novelFears => 'Fears';
+  @override
+  String get novelTies => 'Ties';
+  @override
+  String get novelPicture => 'Picture';
+  @override
+  String get novelIdea => 'Idea';
+  @override
+  String get novelDraft => 'Draft';
+  @override
+  String get novelRevision => 'Revision';
+  @override
+  String get novelDone => 'Done';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Ally';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'How they speak';
+  @override
+  String get novelChanges => 'What changes';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” needs its settings under it, such as label: Name';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'unknown kind of field “$name”; the kinds are: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'unknown setting “$name”; a field has: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: needs a list, such as [a, b]';
   @override
   String get newWhiteboardHere => 'New whiteboard here';
   @override

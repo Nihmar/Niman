@@ -25,6 +25,7 @@ String featureName(LibraryFeature feature) => switch (feature) {
   LibraryFeature.kindFlashcards => AppStrings.featureNameFlashcards,
   LibraryFeature.kindKanban => AppStrings.featureNameKanban,
   LibraryFeature.whiteboards => AppStrings.featureNameWhiteboards,
+  LibraryFeature.projects => AppStrings.featureNameProjects,
   LibraryFeature.readers => AppStrings.featureNameReaders,
   LibraryFeature.annotations => AppStrings.featureNameAnnotations,
   LibraryFeature.catalogs => AppStrings.shelfCatalogs,

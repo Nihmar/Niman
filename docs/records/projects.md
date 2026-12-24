@@ -187,6 +187,28 @@ values for files, and with tasks (#1529): whoever starts first does all of it.
 above; the Novel type; the *Projects* switch in Features. Off is inert, as for
 every feature.
 
+### As built: the model (#1589, 2026-12-24)
+
+- **A library's projects are two reads of the index**, the notes of `type:
+  project` and the values of `project:`; the nearest one up a path is found in
+  memory. A project note among the templates makes no project.
+- **A type is a folder of templates**, `Templates/Projects/<name>/`, and its name
+  is the folder's. Which template a kind of note has is told by its `type:`, so
+  the files can be renamed. The project note and the Manuscript are templates of
+  the type like the others.
+- The keys of the fields and the `type:` of the notes are in English in every
+  language; the labels, the choices, the names of the folders and of the
+  templates are in the app's.
+- **`{{project}}`** outside a project is empty, and a `folder:` that names it is
+  left out: the note goes where other notes do.
+- `show:` keeps a name this build does not know, for the ones to come.
+- The template checker says what is wrong with a declaration through the reader
+  the sheet uses. A declaration with one mistake is not used at all.
+- **A note is told its fields are missing** only for the kinds the app's own
+  types are made of. A `type: kanban` in a novel is a board, and nothing is
+  missing from it.
+- The switch is on, as proposed.
+
 **The place (#1590).** *Projects* in the rail and in Navigation, with the
 projects and what is in them in the left column on a wide window, a page of
 projects on a phone. *New project* asks the type, the name and the folder, and
@@ -370,7 +392,7 @@ These were not put to the owner; each has a proposal.
 | Question | Proposal | Before |
 |---|---|---|
 | Are links real only in declared fields, as decided, or in every property? | Settled (#1588): in every property whose value is a link. An index that depends on the templates has to be redone when a template changes, and the attachments (#1579) already read every property | #1588 |
-| Is the Projects switch on in a library that never had a project? | On, as every feature is born, with the place under **More** on a phone | #1589 |
+| Is the Projects switch on in a library that never had a project? | Settled (#1589): on, as every feature is born, with the place under **More** on a phone | #1589 |
 | Do scene titles appear in the exported book? | No, with a switch in the dialog | #1594 |
 | Parts above chapters (`#`) | Read them, in the Manuscript and in the book | #1592 |
 | An event that lasts, such as a war | `until:` beside `when:`, drawn as a bar | #1596 |

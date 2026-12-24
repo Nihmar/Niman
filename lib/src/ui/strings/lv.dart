@@ -2671,6 +2671,9 @@ final class LatvianStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'Katalogs, kurā piezīme nonāk.';
   @override
+  String get templateHelpProjectBody =>
+      'Tā projekta mape, kurā piezīme tiek izveidota; ārpus projekta tukša.';
+  @override
   String get templateHelpClipboardBody =>
       'Kas ir starpliktuvē un kas ir izvēlēts redaktorā, ja piezīme sāka '
       'turienes.';
@@ -6274,6 +6277,83 @@ final class LatvianStrings extends Strings {
   String get featureNameWhiteboards => 'Tāfeles';
   @override
   String get featureAboutWhiteboards => 'Brīva virsma ar kartītēm un bultiņām';
+  @override
+  String get featureNameProjects => 'Projekti';
+  @override
+  String get featureAboutProjects =>
+      'Romāni un citi darbi ar saviem piezīmju veidiem';
+  @override
+  String get novelType => 'Romāns';
+  @override
+  String get novelManuscript => 'Manuskripts';
+  @override
+  String get novelScenes => 'Ainas';
+  @override
+  String get novelCharacters => 'Tēli';
+  @override
+  String get novelWorld => 'Pasaule';
+  @override
+  String get novelScene => 'Aina';
+  @override
+  String get novelCharacter => 'Tēls';
+  @override
+  String get novelPlace => 'Vieta';
+  @override
+  String get novelEvent => 'Notikums';
+  @override
+  String get novelWhen => 'Kad';
+  @override
+  String get novelPov => 'Skatpunkts';
+  @override
+  String get novelStatus => 'Statuss';
+  @override
+  String get novelPortrait => 'Portrets';
+  @override
+  String get novelRole => 'Loma';
+  @override
+  String get novelAge => 'Vecums';
+  @override
+  String get novelBorn => 'Dzimšana';
+  @override
+  String get novelHome => 'Dzīvesvieta';
+  @override
+  String get novelWants => 'Vēlas';
+  @override
+  String get novelFears => 'Baidās no';
+  @override
+  String get novelTies => 'Saites';
+  @override
+  String get novelPicture => 'Attēls';
+  @override
+  String get novelIdea => 'Ideja';
+  @override
+  String get novelDraft => 'Melnraksts';
+  @override
+  String get novelRevision => 'Pārstrāde';
+  @override
+  String get novelDone => 'Pabeigta';
+  @override
+  String get novelProtagonist => 'Galvenais varonis';
+  @override
+  String get novelAlly => 'Sabiedrotais';
+  @override
+  String get novelAntagonist => 'Pretinieks';
+  @override
+  String get novelSpeaks => 'Runas veids';
+  @override
+  String get novelChanges => 'Kas mainās';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” zem sevis vajag savus iestatījumus, piemēram, label: Vārds';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'nezināms lauka veids „$name”; veidi ir: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'nezināms iestatījums „$name”; laukam ir: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: vajag sarakstu, piemēram, [a, b]';
   @override
   String get newWhiteboardHere => 'Jauna tāfele šeit';
   @override

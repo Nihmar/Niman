@@ -1502,6 +1502,7 @@ final class AppStrings {
   static String get templateHelpParentBody => _s.templateHelpParentBody;
   static String get templateHelpFolderValueBody =>
       _s.templateHelpFolderValueBody;
+  static String get templateHelpProjectBody => _s.templateHelpProjectBody;
   static String get templateHelpClipboardBody => _s.templateHelpClipboardBody;
 
   static String get templateHelpIncludeTitle => _s.templateHelpIncludeTitle;
@@ -3019,6 +3020,45 @@ final class AppStrings {
   static String get newKanbanDefault => _s.newKanbanDefault;
   static String get featureNameWhiteboards => _s.featureNameWhiteboards;
   static String get featureAboutWhiteboards => _s.featureAboutWhiteboards;
+  static String get featureNameProjects => _s.featureNameProjects;
+  static String get featureAboutProjects => _s.featureAboutProjects;
+  static String get novelType => _s.novelType;
+  static String get novelManuscript => _s.novelManuscript;
+  static String get novelScenes => _s.novelScenes;
+  static String get novelCharacters => _s.novelCharacters;
+  static String get novelWorld => _s.novelWorld;
+  static String get novelScene => _s.novelScene;
+  static String get novelCharacter => _s.novelCharacter;
+  static String get novelPlace => _s.novelPlace;
+  static String get novelEvent => _s.novelEvent;
+  static String get novelWhen => _s.novelWhen;
+  static String get novelPov => _s.novelPov;
+  static String get novelStatus => _s.novelStatus;
+  static String get novelPortrait => _s.novelPortrait;
+  static String get novelRole => _s.novelRole;
+  static String get novelAge => _s.novelAge;
+  static String get novelBorn => _s.novelBorn;
+  static String get novelHome => _s.novelHome;
+  static String get novelWants => _s.novelWants;
+  static String get novelFears => _s.novelFears;
+  static String get novelTies => _s.novelTies;
+  static String get novelPicture => _s.novelPicture;
+  static String get novelIdea => _s.novelIdea;
+  static String get novelDraft => _s.novelDraft;
+  static String get novelRevision => _s.novelRevision;
+  static String get novelDone => _s.novelDone;
+  static String get novelProtagonist => _s.novelProtagonist;
+  static String get novelAlly => _s.novelAlly;
+  static String get novelAntagonist => _s.novelAntagonist;
+  static String get novelSpeaks => _s.novelSpeaks;
+  static String get novelChanges => _s.novelChanges;
+  static String templateProblemFieldEmpty(String name) =>
+      _s.templateProblemFieldEmpty(name);
+  static String templateProblemFieldKind(String name, String kinds) =>
+      _s.templateProblemFieldKind(name, kinds);
+  static String templateProblemFieldSetting(String name, String settings) =>
+      _s.templateProblemFieldSetting(name, settings);
+  static String get templateProblemFieldChoice => _s.templateProblemFieldChoice;
   static String get newWhiteboardHere => _s.newWhiteboardHere;
   static String get newWhiteboardTitle => _s.newWhiteboardTitle;
   static String get newWhiteboardDefault => _s.newWhiteboardDefault;

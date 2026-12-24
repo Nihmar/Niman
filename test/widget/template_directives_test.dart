@@ -70,6 +70,30 @@ void main() {
     expect(find.byType(NoteView), findsOneWidget);
   });
 
+  testWidgets('a folder in the project is the one the note is made from', (
+    tester,
+  ) async {
+    await openWith(
+      tester,
+      '---\nniman:\n  folder: "{{project}}/Scenes"\n  filename: One\n---\n',
+    );
+    await controller.createFolder(parentPath: '', name: 'Saga');
+    await controller.createNote(
+      parentPath: 'Saga',
+      name: 'Book',
+      content: '---\ntype: project\n---\n',
+    );
+    await settle(tester);
+    await tester.longPress(noteRow('Saga'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('menu-new-from-template')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('template-Templates/Filed.md')));
+    await settle(tester);
+
+    expect(controller.contentOf('Saga/Scenes/One.md'), isNotNull);
+  });
+
   testWidgets('on the desktop the note opens with the caret on {{cursor}}', (
     tester,
   ) async {

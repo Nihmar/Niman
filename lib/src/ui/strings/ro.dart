@@ -2756,6 +2756,9 @@ final class RomanianStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'Dosarul în care a ajuns nota.';
   @override
+  String get templateHelpProjectBody =>
+      'Dosarul proiectului în care se face nota; gol în afara unui proiect.';
+  @override
   String get templateHelpClipboardBody =>
       'Ce este în clipboard și selecția din editor când nota a pornit de '
       'acolo.';
@@ -6433,6 +6436,83 @@ final class RomanianStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'O suprafață liberă de carduri și săgeți';
+  @override
+  String get featureNameProjects => 'Proiecte';
+  @override
+  String get featureAboutProjects =>
+      'Romane și alte lucrări, cu propriile tipuri de note';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Manuscris';
+  @override
+  String get novelScenes => 'Scene';
+  @override
+  String get novelCharacters => 'Personaje';
+  @override
+  String get novelWorld => 'Lume';
+  @override
+  String get novelScene => 'Scenă';
+  @override
+  String get novelCharacter => 'Personaj';
+  @override
+  String get novelPlace => 'Loc';
+  @override
+  String get novelEvent => 'Eveniment';
+  @override
+  String get novelWhen => 'Când';
+  @override
+  String get novelPov => 'Punct de vedere';
+  @override
+  String get novelStatus => 'Stare';
+  @override
+  String get novelPortrait => 'Portret';
+  @override
+  String get novelRole => 'Rol';
+  @override
+  String get novelAge => 'Vârstă';
+  @override
+  String get novelBorn => 'Naștere';
+  @override
+  String get novelHome => 'Locuiește în';
+  @override
+  String get novelWants => 'Vrea';
+  @override
+  String get novelFears => 'Se teme de';
+  @override
+  String get novelTies => 'Legături';
+  @override
+  String get novelPicture => 'Imagine';
+  @override
+  String get novelIdea => 'Idee';
+  @override
+  String get novelDraft => 'Ciornă';
+  @override
+  String get novelRevision => 'Revizuire';
+  @override
+  String get novelDone => 'Gata';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Aliat';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Cum vorbește';
+  @override
+  String get novelChanges => 'Ce se schimbă';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” are nevoie dedesubt de setările sale, de exemplu label: Nume';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'tip de câmp necunoscut “$name”; tipurile sunt: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'setare necunoscută “$name”; un câmp are: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: are nevoie de o listă, de exemplu [a, b]';
   @override
   String get newWhiteboardHere => 'Tablou alb nou aici';
   @override

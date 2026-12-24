@@ -2736,6 +2736,10 @@ final class SpanishStrings extends Strings {
   String get templateHelpFolderValueBody =>
       'La carpeta en la que ha acabado la nota.';
   @override
+  String get templateHelpProjectBody =>
+      'La carpeta del proyecto en que se crea la nota; vacía fuera de un '
+      'proyecto.';
+  @override
   String get templateHelpClipboardBody =>
       'Lo que hay en el portapapeles, y la selección del editor cuando la '
       'nota se inició desde una.';
@@ -6406,6 +6410,83 @@ final class SpanishStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'Una superficie libre de tarjetas y flechas';
+  @override
+  String get featureNameProjects => 'Proyectos';
+  @override
+  String get featureAboutProjects =>
+      'Novelas y otros trabajos, con sus propios tipos de nota';
+  @override
+  String get novelType => 'Novela';
+  @override
+  String get novelManuscript => 'Manuscrito';
+  @override
+  String get novelScenes => 'Escenas';
+  @override
+  String get novelCharacters => 'Personajes';
+  @override
+  String get novelWorld => 'Mundo';
+  @override
+  String get novelScene => 'Escena';
+  @override
+  String get novelCharacter => 'Personaje';
+  @override
+  String get novelPlace => 'Lugar';
+  @override
+  String get novelEvent => 'Evento';
+  @override
+  String get novelWhen => 'Cuándo';
+  @override
+  String get novelPov => 'Punto de vista';
+  @override
+  String get novelStatus => 'Estado';
+  @override
+  String get novelPortrait => 'Retrato';
+  @override
+  String get novelRole => 'Papel';
+  @override
+  String get novelAge => 'Edad';
+  @override
+  String get novelBorn => 'Nacimiento';
+  @override
+  String get novelHome => 'Vive en';
+  @override
+  String get novelWants => 'Quiere';
+  @override
+  String get novelFears => 'Teme';
+  @override
+  String get novelTies => 'Vínculos';
+  @override
+  String get novelPicture => 'Imagen';
+  @override
+  String get novelIdea => 'Idea';
+  @override
+  String get novelDraft => 'Borrador';
+  @override
+  String get novelRevision => 'Revisión';
+  @override
+  String get novelDone => 'Terminada';
+  @override
+  String get novelProtagonist => 'Protagonista';
+  @override
+  String get novelAlly => 'Aliado';
+  @override
+  String get novelAntagonist => 'Antagonista';
+  @override
+  String get novelSpeaks => 'Cómo habla';
+  @override
+  String get novelChanges => 'Qué cambia';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '«$name» necesita debajo sus ajustes, por ejemplo label: Nombre';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'tipo de campo desconocido «$name»; los tipos son: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'ajuste desconocido «$name»; un campo tiene: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: necesita una lista, por ejemplo [a, b]';
   @override
   String get newWhiteboardHere => 'Nueva pizarra aquí';
   @override

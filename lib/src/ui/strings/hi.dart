@@ -2647,6 +2647,9 @@ final class HindiStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'वो फ़ोल्डर जहाँ नोट आ गया।';
   @override
+  String get templateHelpProjectBody =>
+      'उस प्रोजेक्ट का फ़ोल्डर जिसमें नोट बनता है; प्रोजेक्ट के बाहर खाली।';
+  @override
   String get templateHelpClipboardBody =>
       'क्लिपबोर्ड में क्या है, और एडिटर-चयन जब नोट किसी और से शुरू हो।';
   @override
@@ -6227,6 +6230,82 @@ final class HindiStrings extends Strings {
   String get featureNameWhiteboards => 'व्हाइटबोर्ड';
   @override
   String get featureAboutWhiteboards => 'कार्ड और तीरों की मुक्त सतह';
+  @override
+  String get featureNameProjects => 'प्रोजेक्ट';
+  @override
+  String get featureAboutProjects =>
+      'उपन्यास और दूसरे काम, अपनी तरह के नोट्स के साथ';
+  @override
+  String get novelType => 'उपन्यास';
+  @override
+  String get novelManuscript => 'पांडुलिपि';
+  @override
+  String get novelScenes => 'दृश्य सूची';
+  @override
+  String get novelCharacters => 'पात्र सूची';
+  @override
+  String get novelWorld => 'दुनिया';
+  @override
+  String get novelScene => 'दृश्य';
+  @override
+  String get novelCharacter => 'पात्र';
+  @override
+  String get novelPlace => 'स्थान';
+  @override
+  String get novelEvent => 'घटना';
+  @override
+  String get novelWhen => 'कब';
+  @override
+  String get novelPov => 'दृष्टिकोण';
+  @override
+  String get novelStatus => 'स्थिति';
+  @override
+  String get novelPortrait => 'चित्र';
+  @override
+  String get novelRole => 'भूमिका';
+  @override
+  String get novelAge => 'उम्र';
+  @override
+  String get novelBorn => 'जन्म';
+  @override
+  String get novelHome => 'निवास';
+  @override
+  String get novelWants => 'चाहत';
+  @override
+  String get novelFears => 'डर';
+  @override
+  String get novelTies => 'रिश्ते';
+  @override
+  String get novelPicture => 'तस्वीर';
+  @override
+  String get novelIdea => 'विचार';
+  @override
+  String get novelDraft => 'मसौदा';
+  @override
+  String get novelRevision => 'संशोधन';
+  @override
+  String get novelDone => 'पूरा';
+  @override
+  String get novelProtagonist => 'नायक';
+  @override
+  String get novelAlly => 'सहयोगी';
+  @override
+  String get novelAntagonist => 'प्रतिनायक';
+  @override
+  String get novelSpeaks => 'बोलने का ढंग';
+  @override
+  String get novelChanges => 'क्या बदलता है';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '«$name» के नीचे उसकी सेटिंग चाहिए, जैसे label: नाम';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'फ़ील्ड का अज्ञात प्रकार «$name»; प्रकार हैं: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'अज्ञात सेटिंग «$name»; फ़ील्ड में होती हैं: $settings';
+  @override
+  String get templateProblemFieldChoice => 'choice: को सूची चाहिए, जैसे [a, b]';
   @override
   String get newWhiteboardHere => 'यहाँ नया व्हाइटबोर्ड';
   @override

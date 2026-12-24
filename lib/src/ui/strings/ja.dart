@@ -2457,6 +2457,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'ノートの行き先になったフォルダ。';
   @override
+  String get templateHelpProjectBody => 'ノートを作るプロジェクトのフォルダー。プロジェクトの外では空です。';
+  @override
   String get templateHelpClipboardBody =>
       'クリップボードの中身と、ノートが別のノートから始まったときのエディタの選択範囲。';
   @override
@@ -5755,6 +5757,81 @@ final class JapaneseStrings extends Strings {
   String get featureNameWhiteboards => 'ホワイトボード';
   @override
   String get featureAboutWhiteboards => 'カードと矢印の自由な面';
+  @override
+  String get featureNameProjects => 'プロジェクト';
+  @override
+  String get featureAboutProjects => '小説などの作品と、その専用のノート';
+  @override
+  String get novelType => '小説';
+  @override
+  String get novelManuscript => '原稿';
+  @override
+  String get novelScenes => 'シーン一覧';
+  @override
+  String get novelCharacters => '登場人物一覧';
+  @override
+  String get novelWorld => '世界';
+  @override
+  String get novelScene => 'シーン';
+  @override
+  String get novelCharacter => '登場人物';
+  @override
+  String get novelPlace => '場所';
+  @override
+  String get novelEvent => '出来事';
+  @override
+  String get novelWhen => 'いつ';
+  @override
+  String get novelPov => '視点';
+  @override
+  String get novelStatus => '状態';
+  @override
+  String get novelPortrait => '肖像';
+  @override
+  String get novelRole => '役割';
+  @override
+  String get novelAge => '年齢';
+  @override
+  String get novelBorn => '生まれ';
+  @override
+  String get novelHome => '住まい';
+  @override
+  String get novelWants => '望み';
+  @override
+  String get novelFears => '恐れ';
+  @override
+  String get novelTies => '関係';
+  @override
+  String get novelPicture => '画像';
+  @override
+  String get novelIdea => 'アイデア';
+  @override
+  String get novelDraft => '下書き';
+  @override
+  String get novelRevision => '推敲';
+  @override
+  String get novelDone => '完成';
+  @override
+  String get novelProtagonist => '主人公';
+  @override
+  String get novelAlly => '味方';
+  @override
+  String get novelAntagonist => '敵対者';
+  @override
+  String get novelSpeaks => '話し方';
+  @override
+  String get novelChanges => '何が変わるか';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '「$name」 の下に設定が必要です。例: label: 名前';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      '不明な項目の種類 「$name」。使える種類: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      '不明な設定 「$name」。使える設定: $settings';
+  @override
+  String get templateProblemFieldChoice => 'choice: にはリストが必要です。例: [a, b]';
   @override
   String get newWhiteboardHere => 'ここに新しいホワイトボード';
   @override

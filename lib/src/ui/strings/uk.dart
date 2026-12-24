@@ -2751,6 +2751,9 @@ final class UkrainianStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'Папка, куди йде нотатка.';
   @override
+  String get templateHelpProjectBody =>
+      'Тека проєкту, у якому створюється нотатка; порожня поза проєктом.';
+  @override
   String get templateHelpClipboardBody =>
       'Що в буфері обміну та виділено в редакторі, якщо нотатка почалася '
       'там.';
@@ -6387,6 +6390,83 @@ final class UkrainianStrings extends Strings {
   String get featureNameWhiteboards => 'Дошки';
   @override
   String get featureAboutWhiteboards => 'Вільна поверхня з карток і стрілок';
+  @override
+  String get featureNameProjects => 'Проєкти';
+  @override
+  String get featureAboutProjects =>
+      'Романи та інша робота з власними видами нотаток';
+  @override
+  String get novelType => 'Роман';
+  @override
+  String get novelManuscript => 'Рукопис';
+  @override
+  String get novelScenes => 'Сцени';
+  @override
+  String get novelCharacters => 'Персонажі';
+  @override
+  String get novelWorld => 'Світ';
+  @override
+  String get novelScene => 'Сцена';
+  @override
+  String get novelCharacter => 'Персонаж';
+  @override
+  String get novelPlace => 'Місце';
+  @override
+  String get novelEvent => 'Подія';
+  @override
+  String get novelWhen => 'Коли';
+  @override
+  String get novelPov => 'Точка зору';
+  @override
+  String get novelStatus => 'Стан';
+  @override
+  String get novelPortrait => 'Портрет';
+  @override
+  String get novelRole => 'Роль';
+  @override
+  String get novelAge => 'Вік';
+  @override
+  String get novelBorn => 'Народження';
+  @override
+  String get novelHome => 'Живе в';
+  @override
+  String get novelWants => 'Хоче';
+  @override
+  String get novelFears => 'Боїться';
+  @override
+  String get novelTies => 'Зв’язки';
+  @override
+  String get novelPicture => 'Зображення';
+  @override
+  String get novelIdea => 'Ідея';
+  @override
+  String get novelDraft => 'Чернетка';
+  @override
+  String get novelRevision => 'Редагування';
+  @override
+  String get novelDone => 'Готово';
+  @override
+  String get novelProtagonist => 'Протагоніст';
+  @override
+  String get novelAlly => 'Союзник';
+  @override
+  String get novelAntagonist => 'Антагоніст';
+  @override
+  String get novelSpeaks => 'Як говорить';
+  @override
+  String get novelChanges => 'Що змінюється';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” потребує під собою налаштувань, наприклад label: Ім’я';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'невідомий вид поля „$name”; види: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'невідоме налаштування „$name”; поле має: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: потребує списку, наприклад [a, b]';
   @override
   String get newWhiteboardHere => 'Нова дошка тут';
   @override

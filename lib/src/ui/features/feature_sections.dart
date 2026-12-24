@@ -39,6 +39,7 @@ List<FeatureSection> featureSections() => [
       LibraryFeature.kindFlashcards,
       LibraryFeature.kindKanban,
       LibraryFeature.whiteboards,
+      LibraryFeature.projects,
     ],
   ),
   (

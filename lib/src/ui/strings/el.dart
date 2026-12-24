@@ -2793,6 +2793,9 @@ final class GreekStrings extends Strings {
   String get templateHelpFolderValueBody =>
       'Ο φάκελος όπου καταλήγει η σημείωση.';
   @override
+  String get templateHelpProjectBody =>
+      'Ο φάκελος του έργου όπου δημιουργείται η σημείωση· κενός έξω από έργο.';
+  @override
   String get templateHelpClipboardBody =>
       'Τι υπάρχει στο πρόχειρο, και η επιλογή του επεξεργαστή όταν η '
       'σημείωση ξεκινά από αυτή.';
@@ -6519,6 +6522,84 @@ final class GreekStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'Μια ελεύθερη επιφάνεια με κάρτες και βέλη';
+  @override
+  String get featureNameProjects => 'Έργα';
+  @override
+  String get featureAboutProjects =>
+      'Μυθιστορήματα και άλλες δουλειές, με δικά τους είδη σημειώσεων';
+  @override
+  String get novelType => 'Μυθιστόρημα';
+  @override
+  String get novelManuscript => 'Χειρόγραφο';
+  @override
+  String get novelScenes => 'Σκηνές';
+  @override
+  String get novelCharacters => 'Χαρακτήρες';
+  @override
+  String get novelWorld => 'Κόσμος';
+  @override
+  String get novelScene => 'Σκηνή';
+  @override
+  String get novelCharacter => 'Χαρακτήρας';
+  @override
+  String get novelPlace => 'Τόπος';
+  @override
+  String get novelEvent => 'Γεγονός';
+  @override
+  String get novelWhen => 'Πότε';
+  @override
+  String get novelPov => 'Οπτική γωνία';
+  @override
+  String get novelStatus => 'Κατάσταση';
+  @override
+  String get novelPortrait => 'Πορτρέτο';
+  @override
+  String get novelRole => 'Ρόλος';
+  @override
+  String get novelAge => 'Ηλικία';
+  @override
+  String get novelBorn => 'Γέννηση';
+  @override
+  String get novelHome => 'Ζει σε';
+  @override
+  String get novelWants => 'Θέλει';
+  @override
+  String get novelFears => 'Φοβάται';
+  @override
+  String get novelTies => 'Δεσμοί';
+  @override
+  String get novelPicture => 'Εικόνα';
+  @override
+  String get novelIdea => 'Ιδέα';
+  @override
+  String get novelDraft => 'Προσχέδιο';
+  @override
+  String get novelRevision => 'Αναθεώρηση';
+  @override
+  String get novelDone => 'Έτοιμη';
+  @override
+  String get novelProtagonist => 'Πρωταγωνιστής';
+  @override
+  String get novelAlly => 'Σύμμαχος';
+  @override
+  String get novelAntagonist => 'Ανταγωνιστής';
+  @override
+  String get novelSpeaks => 'Πώς μιλά';
+  @override
+  String get novelChanges => 'Τι αλλάζει';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '«$name» χρειάζεται από κάτω τις ρυθμίσεις του, για παράδειγμα label: '
+      'Όνομα';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'άγνωστο είδος πεδίου «$name»· τα είδη είναι: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'άγνωστη ρύθμιση «$name»· ένα πεδίο έχει: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: χρειάζεται μια λίστα, για παράδειγμα [a, b]';
   @override
   String get newWhiteboardHere => 'Νέος πίνακας εδώ';
   @override

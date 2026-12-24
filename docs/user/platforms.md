@@ -61,6 +61,9 @@ and the same file. Their history, their merge in the sync and the links of
 their cards are the same everywhere, and so are the picture and the PDF made
 of one.
 
+[Projects](projects.md) are the same on every platform: they are read from the
+notes, with no platform code in them.
+
 Slide notes ([slides](slides.md)) present on every platform, the screen
 kept on while they do: Android through the window's keep-screen-on flag,
 Linux through GTK's idle inhibit (the desktop's own screen saver and

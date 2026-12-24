@@ -2743,6 +2743,10 @@ final class DutchStrings extends Strings {
   String get templateHelpFolderValueBody =>
       'De map waar de notitie uiteindelijk belandde.';
   @override
+  String get templateHelpProjectBody =>
+      'De map van het project waarin de notitie wordt gemaakt; leeg buiten '
+      'een project.';
+  @override
   String get templateHelpClipboardBody =>
       'Wat op het klembord ligt, en de selectie in de editor wanneer de '
       'notitie eruit werd gestart.';
@@ -6406,6 +6410,83 @@ final class DutchStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'Een vrij oppervlak van kaarten en pijlen';
+  @override
+  String get featureNameProjects => 'Projecten';
+  @override
+  String get featureAboutProjects =>
+      'Romans en ander werk, met eigen soorten notities';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Manuscript';
+  @override
+  String get novelScenes => 'Scènes';
+  @override
+  String get novelCharacters => 'Personages';
+  @override
+  String get novelWorld => 'Wereld';
+  @override
+  String get novelScene => 'Scène';
+  @override
+  String get novelCharacter => 'Personage';
+  @override
+  String get novelPlace => 'Plaats';
+  @override
+  String get novelEvent => 'Gebeurtenis';
+  @override
+  String get novelWhen => 'Wanneer';
+  @override
+  String get novelPov => 'Perspectief';
+  @override
+  String get novelStatus => 'Status';
+  @override
+  String get novelPortrait => 'Portret';
+  @override
+  String get novelRole => 'Rol';
+  @override
+  String get novelAge => 'Leeftijd';
+  @override
+  String get novelBorn => 'Geboren';
+  @override
+  String get novelHome => 'Woont in';
+  @override
+  String get novelWants => 'Wil';
+  @override
+  String get novelFears => 'Vreest';
+  @override
+  String get novelTies => 'Banden';
+  @override
+  String get novelPicture => 'Afbeelding';
+  @override
+  String get novelIdea => 'Idee';
+  @override
+  String get novelDraft => 'Concept';
+  @override
+  String get novelRevision => 'Revisie';
+  @override
+  String get novelDone => 'Klaar';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Bondgenoot';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Manier van spreken';
+  @override
+  String get novelChanges => 'Wat verandert';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” heeft eigen instellingen eronder nodig, zoals label: Naam';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'onbekende veldsoort “$name”; de soorten zijn: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'onbekende instelling “$name”; een veld heeft: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: heeft een lijst nodig, zoals [a, b]';
   @override
   String get newWhiteboardHere => 'Nieuw whiteboard hier';
   @override

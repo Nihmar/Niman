@@ -2707,6 +2707,9 @@ final class AlbanianStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'Tresë ku përfundon shënimi.';
   @override
+  String get templateHelpProjectBody =>
+      'Dosja e projektit ku krijohet shënimi; bosh jashtë një projekti.';
+  @override
   String get templateHelpClipboardBody =>
       'Çfarë është në clipboard, dhe përzgjedhja e redaktorit kur '
       'shënimi fillon nga ajo.';
@@ -6348,6 +6351,83 @@ final class AlbanianStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'Një sipërfaqe e lirë me karta dhe shigjeta';
+  @override
+  String get featureNameProjects => 'Projektet';
+  @override
+  String get featureAboutProjects =>
+      'Romane dhe punë të tjera, me lloje të vetat shënimesh';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Dorëshkrimi';
+  @override
+  String get novelScenes => 'Skenat';
+  @override
+  String get novelCharacters => 'Personazhet';
+  @override
+  String get novelWorld => 'Bota';
+  @override
+  String get novelScene => 'Skenë';
+  @override
+  String get novelCharacter => 'Personazh';
+  @override
+  String get novelPlace => 'Vend';
+  @override
+  String get novelEvent => 'Ngjarje';
+  @override
+  String get novelWhen => 'Kur';
+  @override
+  String get novelPov => 'Këndvështrimi';
+  @override
+  String get novelStatus => 'Gjendja';
+  @override
+  String get novelPortrait => 'Portreti';
+  @override
+  String get novelRole => 'Roli';
+  @override
+  String get novelAge => 'Mosha';
+  @override
+  String get novelBorn => 'Lindja';
+  @override
+  String get novelHome => 'Jeton në';
+  @override
+  String get novelWants => 'Dëshiron';
+  @override
+  String get novelFears => 'Ka frikë nga';
+  @override
+  String get novelTies => 'Lidhjet';
+  @override
+  String get novelPicture => 'Figura';
+  @override
+  String get novelIdea => 'Ide';
+  @override
+  String get novelDraft => 'Skicë';
+  @override
+  String get novelRevision => 'Rishikim';
+  @override
+  String get novelDone => 'Gati';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Aleat';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Si flet';
+  @override
+  String get novelChanges => 'Çfarë ndryshon';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name" kërkon cilësimet e veta poshtë, për shembull label: Emri';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'lloj fushe i panjohur „$name"; llojet janë: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'cilësim i panjohur „$name"; një fushë ka: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: kërkon një listë, për shembull [a, b]';
   @override
   String get newWhiteboardHere => 'Tabelë e re e bardhë këtu';
   @override

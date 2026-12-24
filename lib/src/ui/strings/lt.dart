@@ -2726,6 +2726,9 @@ final class LithuanianStrings extends Strings {
   String get templateHelpFolderValueBody =>
       'Katalogas, kuriame pastaba patenka.';
   @override
+  String get templateHelpProjectBody =>
+      'Projekto, kuriame kuriamas užrašas, aplankas; už projekto ribų tuščias.';
+  @override
   String get templateHelpClipboardBody =>
       'Kas yra tarpinėje atmintyje ir kas pasirinkta redaktoriuje, jei '
       'pastaba prasidėjo ten.';
@@ -6382,6 +6385,83 @@ final class LithuanianStrings extends Strings {
   @override
   String get featureAboutWhiteboards =>
       'Laisvas kortelių ir rodyklių paviršius';
+  @override
+  String get featureNameProjects => 'Projektai';
+  @override
+  String get featureAboutProjects =>
+      'Romanai ir kiti darbai su savo užrašų rūšimis';
+  @override
+  String get novelType => 'Romanas';
+  @override
+  String get novelManuscript => 'Rankraštis';
+  @override
+  String get novelScenes => 'Scenos';
+  @override
+  String get novelCharacters => 'Veikėjai';
+  @override
+  String get novelWorld => 'Pasaulis';
+  @override
+  String get novelScene => 'Scena';
+  @override
+  String get novelCharacter => 'Veikėjas';
+  @override
+  String get novelPlace => 'Vieta';
+  @override
+  String get novelEvent => 'Įvykis';
+  @override
+  String get novelWhen => 'Kada';
+  @override
+  String get novelPov => 'Požiūrio taškas';
+  @override
+  String get novelStatus => 'Būsena';
+  @override
+  String get novelPortrait => 'Portretas';
+  @override
+  String get novelRole => 'Vaidmuo';
+  @override
+  String get novelAge => 'Amžius';
+  @override
+  String get novelBorn => 'Gimimas';
+  @override
+  String get novelHome => 'Gyvena';
+  @override
+  String get novelWants => 'Nori';
+  @override
+  String get novelFears => 'Bijo';
+  @override
+  String get novelTies => 'Ryšiai';
+  @override
+  String get novelPicture => 'Paveikslėlis';
+  @override
+  String get novelIdea => 'Idėja';
+  @override
+  String get novelDraft => 'Juodraštis';
+  @override
+  String get novelRevision => 'Taisymas';
+  @override
+  String get novelDone => 'Baigta';
+  @override
+  String get novelProtagonist => 'Pagrindinis veikėjas';
+  @override
+  String get novelAlly => 'Sąjungininkas';
+  @override
+  String get novelAntagonist => 'Priešininkas';
+  @override
+  String get novelSpeaks => 'Kalbėjimo būdas';
+  @override
+  String get novelChanges => 'Kas keičiasi';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” po savimi reikia nuostatų, pavyzdžiui, label: Vardas';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'nežinoma lauko rūšis „$name”; rūšys yra: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'nežinoma nuostata „$name”; laukas turi: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: reikia sąrašo, pavyzdžiui, [a, b]';
   @override
   String get newWhiteboardHere => 'Nauja lenta čia';
   @override

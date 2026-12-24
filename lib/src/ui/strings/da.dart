@@ -2684,6 +2684,9 @@ final class DanishStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'Mappen, noten havnede i.';
   @override
+  String get templateHelpProjectBody =>
+      'Mappen for det projekt, noten laves i; tom uden for et projekt.';
+  @override
   String get templateHelpClipboardBody =>
       'Hvad der ligger på udklippet, og editorvalget, når noten startedes '
       'fra en.';
@@ -6280,6 +6283,83 @@ final class DanishStrings extends Strings {
   String get featureNameWhiteboards => 'Whiteboards';
   @override
   String get featureAboutWhiteboards => 'En fri flade af kort og pile';
+  @override
+  String get featureNameProjects => 'Projekter';
+  @override
+  String get featureAboutProjects =>
+      'Romaner og andet arbejde med egne slags noter';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Manuskript';
+  @override
+  String get novelScenes => 'Scener';
+  @override
+  String get novelCharacters => 'Figurer';
+  @override
+  String get novelWorld => 'Verden';
+  @override
+  String get novelScene => 'Scene';
+  @override
+  String get novelCharacter => 'Figur';
+  @override
+  String get novelPlace => 'Sted';
+  @override
+  String get novelEvent => 'Begivenhed';
+  @override
+  String get novelWhen => 'Hvornår';
+  @override
+  String get novelPov => 'Synsvinkel';
+  @override
+  String get novelStatus => 'Status';
+  @override
+  String get novelPortrait => 'Portræt';
+  @override
+  String get novelRole => 'Rolle';
+  @override
+  String get novelAge => 'Alder';
+  @override
+  String get novelBorn => 'Født';
+  @override
+  String get novelHome => 'Bor i';
+  @override
+  String get novelWants => 'Vil';
+  @override
+  String get novelFears => 'Frygter';
+  @override
+  String get novelTies => 'Bånd';
+  @override
+  String get novelPicture => 'Billede';
+  @override
+  String get novelIdea => 'Idé';
+  @override
+  String get novelDraft => 'Kladde';
+  @override
+  String get novelRevision => 'Revision';
+  @override
+  String get novelDone => 'Færdig';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Allieret';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Måde at tale på';
+  @override
+  String get novelChanges => 'Hvad ændrer sig';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” skal have sine indstillinger under sig, f.eks. label: Navn';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'ukendt felttype “$name”; typerne er: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'ukendt indstilling “$name”; et felt har: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: skal have en liste, f.eks. [a, b]';
   @override
   String get newWhiteboardHere => 'Ny whiteboard her';
   @override

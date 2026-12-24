@@ -2744,6 +2744,9 @@ final class BosnianStrings extends Strings {
   String get templateHelpFolderValueBody =>
       'Mapa u kojoj se bilješka završila.';
   @override
+  String get templateHelpProjectBody =>
+      'Folder projekta u kojem nastaje bilješka; prazan izvan projekta.';
+  @override
   String get templateHelpClipboardBody =>
       'Što je na međuspoju, i selekcija uređivača kada je bilješka '
       'započeta iz nje.';
@@ -6374,6 +6377,83 @@ final class BosnianStrings extends Strings {
   String get featureNameWhiteboards => 'Ploče';
   @override
   String get featureAboutWhiteboards => 'Slobodna površina kartica i strelica';
+  @override
+  String get featureNameProjects => 'Projekti';
+  @override
+  String get featureAboutProjects =>
+      'Romani i drugi radovi s vlastitim vrstama bilješki';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Rukopis';
+  @override
+  String get novelScenes => 'Scene';
+  @override
+  String get novelCharacters => 'Likovi';
+  @override
+  String get novelWorld => 'Svijet';
+  @override
+  String get novelScene => 'Scena';
+  @override
+  String get novelCharacter => 'Lik';
+  @override
+  String get novelPlace => 'Mjesto';
+  @override
+  String get novelEvent => 'Događaj';
+  @override
+  String get novelWhen => 'Kada';
+  @override
+  String get novelPov => 'Tačka gledišta';
+  @override
+  String get novelStatus => 'Stanje';
+  @override
+  String get novelPortrait => 'Portret';
+  @override
+  String get novelRole => 'Uloga';
+  @override
+  String get novelAge => 'Dob';
+  @override
+  String get novelBorn => 'Rođenje';
+  @override
+  String get novelHome => 'Živi u';
+  @override
+  String get novelWants => 'Želi';
+  @override
+  String get novelFears => 'Boji se';
+  @override
+  String get novelTies => 'Veze';
+  @override
+  String get novelPicture => 'Slika';
+  @override
+  String get novelIdea => 'Ideja';
+  @override
+  String get novelDraft => 'Skica';
+  @override
+  String get novelRevision => 'Revizija';
+  @override
+  String get novelDone => 'Gotovo';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Saveznik';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Kako govori';
+  @override
+  String get novelChanges => 'Šta se mijenja';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '"$name" treba svoje postavke ispod sebe, naprimjer label: Ime';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'nepoznata vrsta polja "$name"; vrste su: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'nepoznata postavka "$name"; polje ima: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: treba listu, naprimjer [a, b]';
   @override
   String get newWhiteboardHere => 'Nova ploča ovdje';
   @override

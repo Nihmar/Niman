@@ -1460,6 +1460,9 @@ abstract base class Strings {
   String get templateHelpAroundTitle;
   String get templateHelpParentBody;
   String get templateHelpFolderValueBody;
+
+  /// What {{project}} answers.
+  String get templateHelpProjectBody;
   String get templateHelpClipboardBody;
   String get templateHelpIncludeTitle;
   String get templateHelpIncludeBody;
@@ -3319,6 +3322,50 @@ abstract base class Strings {
   String get newKanbanDefault;
   String get featureNameWhiteboards;
   String get featureAboutWhiteboards;
+
+  /// The switch, and the place, of the projects (#1587).
+  String get featureNameProjects;
+  String get featureAboutProjects;
+
+  /// The app's own project type, and the names of its notes, folders and
+  /// fields: written into the library's templates once, in the language in use
+  /// (#1589).
+  String get novelType;
+  String get novelManuscript;
+  String get novelScenes;
+  String get novelCharacters;
+  String get novelWorld;
+  String get novelScene;
+  String get novelCharacter;
+  String get novelPlace;
+  String get novelEvent;
+  String get novelWhen;
+  String get novelPov;
+  String get novelStatus;
+  String get novelPortrait;
+  String get novelRole;
+  String get novelAge;
+  String get novelBorn;
+  String get novelHome;
+  String get novelWants;
+  String get novelFears;
+  String get novelTies;
+  String get novelPicture;
+  String get novelIdea;
+  String get novelDraft;
+  String get novelRevision;
+  String get novelDone;
+  String get novelProtagonist;
+  String get novelAlly;
+  String get novelAntagonist;
+  String get novelSpeaks;
+  String get novelChanges;
+
+  /// What the template checker says of a field declared for a note type.
+  String templateProblemFieldEmpty(String name);
+  String templateProblemFieldKind(String name, String kinds);
+  String templateProblemFieldSetting(String name, String settings);
+  String get templateProblemFieldChoice;
   String get newWhiteboardHere;
   String get newWhiteboardTitle;
   String get newWhiteboardDefault;

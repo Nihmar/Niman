@@ -2662,6 +2662,9 @@ final class EstonianStrings extends Strings {
   @override
   String get templateHelpFolderValueBody => 'Kaust, kuhu märge jõuab.';
   @override
+  String get templateHelpProjectBody =>
+      'Projekti kaust, milles märge luuakse; väljaspool projekti tühi.';
+  @override
   String get templateHelpClipboardBody =>
       'Mis on lõikepuhvris ja valik redaktoris, kui märge sealt alustas.';
   @override
@@ -6240,6 +6243,83 @@ final class EstonianStrings extends Strings {
   String get featureNameWhiteboards => 'Whiteboardid';
   @override
   String get featureAboutWhiteboards => 'Vaba pind kaartidest ja nooltest';
+  @override
+  String get featureNameProjects => 'Projektid';
+  @override
+  String get featureAboutProjects =>
+      'Romaanid ja muud tööd oma märkmeliikidega';
+  @override
+  String get novelType => 'Romaan';
+  @override
+  String get novelManuscript => 'Käsikiri';
+  @override
+  String get novelScenes => 'Stseenid';
+  @override
+  String get novelCharacters => 'Tegelased';
+  @override
+  String get novelWorld => 'Maailm';
+  @override
+  String get novelScene => 'Stseen';
+  @override
+  String get novelCharacter => 'Tegelane';
+  @override
+  String get novelPlace => 'Koht';
+  @override
+  String get novelEvent => 'Sündmus';
+  @override
+  String get novelWhen => 'Millal';
+  @override
+  String get novelPov => 'Vaatepunkt';
+  @override
+  String get novelStatus => 'Olek';
+  @override
+  String get novelPortrait => 'Portree';
+  @override
+  String get novelRole => 'Roll';
+  @override
+  String get novelAge => 'Vanus';
+  @override
+  String get novelBorn => 'Sünd';
+  @override
+  String get novelHome => 'Elukoht';
+  @override
+  String get novelWants => 'Tahab';
+  @override
+  String get novelFears => 'Kardab';
+  @override
+  String get novelTies => 'Sidemed';
+  @override
+  String get novelPicture => 'Pilt';
+  @override
+  String get novelIdea => 'Idee';
+  @override
+  String get novelDraft => 'Mustand';
+  @override
+  String get novelRevision => 'Toimetamine';
+  @override
+  String get novelDone => 'Valmis';
+  @override
+  String get novelProtagonist => 'Peategelane';
+  @override
+  String get novelAlly => 'Liitlane';
+  @override
+  String get novelAntagonist => 'Vastane';
+  @override
+  String get novelSpeaks => 'Kõneviis';
+  @override
+  String get novelChanges => 'Mis muutub';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” vajab enda all seadeid, näiteks label: Nimi';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'tundmatu välja liik „$name”; liigid on: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'tundmatu seade „$name”; väljal on: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: vajab loendit, näiteks [a, b]';
   @override
   String get newWhiteboardHere => 'Uus whiteboard siia';
   @override
