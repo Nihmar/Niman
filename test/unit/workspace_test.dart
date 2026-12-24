@@ -316,6 +316,13 @@ void main() {
   });
 
   group('where a note was left', () {
+    test('a whiteboard left above and to the left of its origin comes back '
+        'there', () {
+      const left = NoteMemento(canvasX: -640, canvasY: -48.5, canvasZoom: 0.5);
+      final stored = jsonDecode(jsonEncode(left.toJson()));
+      expect(NoteMemento.fromJson(stored), left);
+    });
+
     // #1075: an editor torn down before it was laid out hands in a memento
     // that cannot say where it was scrolled.
     test('a memento without a scroll keeps the one the tab had', () {
