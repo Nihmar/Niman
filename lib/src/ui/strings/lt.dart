@@ -6387,174 +6387,172 @@ final class LithuanianStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'Mano lenta';
   @override
-  String get whiteboardChangedSize => 'Resized';
+  String get whiteboardChangedSize => 'Pakeistas dydis';
   @override
-  String get whiteboardChangedText => 'Text changed';
+  String get whiteboardChangedText => 'Pakeistas tekstas';
   @override
-  String get whiteboardChangedColor => 'Color changed';
+  String get whiteboardChangedColor => 'Pakeista spalva';
   @override
-  String get whiteboardChangedName => 'Renamed';
+  String get whiteboardChangedName => 'Pervadinta';
   @override
-  String get whiteboardChangedFile => 'Another file';
+  String get whiteboardChangedFile => 'Kitas failas';
   @override
-  String get whiteboardChangedPart => 'Another part of the file';
+  String get whiteboardChangedPart => 'Kita failo dalis';
   @override
-  String get whiteboardChangedAddress => 'Another address';
+  String get whiteboardChangedAddress => 'Kitas adresas';
   @override
-  String get whiteboardChangedBackground => 'Background changed';
+  String get whiteboardChangedBackground => 'Pakeistas fonas';
   @override
-  String get whiteboardChangedKind => 'Another kind of card';
+  String get whiteboardChangedKind => 'Kitos rūšies kortelė';
   @override
-  String get whiteboardChangedOther => 'Other details changed';
+  String get whiteboardChangedOther => 'Pakeista kita informacija';
   @override
-  String get whiteboardChangedLabel => 'Label changed';
+  String get whiteboardChangedLabel => 'Pakeista etiketė';
   @override
-  String get whiteboardChangedCards => 'Between other cards';
+  String get whiteboardChangedCards => 'Tarp kitų kortelių';
   @override
-  String get whiteboardChangedEnds => 'Sides or ends changed';
+  String get whiteboardChangedEnds => 'Pakeistos kraštinės arba galai';
   @override
   String get whiteboardEmpty => 'Ši lenta tuščia.';
   @override
   String get whiteboardUnreadable => 'Šios lentos nepavyko perskaityti.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '"$name": a text was changed in two places. Both are kept, side by '
-      'side.';
+      '„$name“: tekstas pakeistas dviejose vietose. Išsaugoti abu, vienas šalia kito.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Another program changed this whiteboard. That version is kept in '
-      'History.';
+      'Kita programa pakeitė šią lentą. Ta versija išsaugota istorijoje.';
   @override
   String get whiteboardSaveFailed =>
-      'This whiteboard could not be saved. Niman will try again.';
+      'Lentos nepavyko išsaugoti. Niman bandys dar kartą.';
   @override
   String get whiteboardGone =>
-      'This whiteboard is no longer on disk. What it holds is kept here.';
+      'Šios lentos diske nebėra. Jos turinys lieka čia.';
   @override
-  String get whiteboardSaveAgain => 'Save again';
+  String get whiteboardSaveAgain => 'Išsaugoti dar kartą';
   @override
   String get whiteboardAddText => 'Pridėti teksto kortelę';
   @override
   String get whiteboardFit => 'Talpinti į ekraną';
   @override
-  String get whiteboardCards => 'Cards';
+  String get whiteboardCards => 'Kortelės';
   @override
-  String get whiteboardArrows => 'Arrows';
+  String get whiteboardArrows => 'Rodyklės';
   @override
   String get whiteboardTurnUndoNotice =>
-      'The card is text again; the note stays in the library.';
+      'Kortelė vėl yra tekstas; pastaba lieka bibliotekoje.';
   @override
-  String get whiteboardOutsideGroups => 'Outside the groups';
+  String get whiteboardOutsideGroups => 'Už grupių ribų';
   @override
-  String get whiteboardNoteMissing => 'Note not found';
+  String get whiteboardNoteMissing => 'Pastaba nerasta';
   @override
-  String get whiteboardLookFor => 'Look for it';
+  String get whiteboardLookFor => 'Ieškoti jos';
   @override
-  String whiteboardInGroup(String group) => 'In $group';
+  String whiteboardInGroup(String group) => 'Grupėje: $group';
   @override
-  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  String whiteboardArrowTo(String names) => 'Rodyklė į: $names';
   @override
-  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  String whiteboardArrowFrom(String names) => 'Rodyklė iš: $names';
   @override
-  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  String whiteboardArrowBoth(String names) => 'Dvikryptė rodyklė: $names';
   @override
-  String whiteboardArrowLine(String names) => 'Line to $names';
+  String whiteboardArrowLine(String names) => 'Linija į: $names';
   @override
-  String get whiteboardConnectCard => 'Connect to another card';
+  String get whiteboardConnectCard => 'Sujungti su kita kortele';
   @override
-  String get whiteboardMoveToGroup => 'Move to another group';
+  String get whiteboardMoveToGroup => 'Perkelti į kitą grupę';
   @override
-  String get whiteboardAddToGroup => 'Add a card here';
+  String get whiteboardAddToGroup => 'Pridėti kortelę čia';
   @override
-  String get whiteboardAddHere => 'Add in the middle of the screen';
+  String get whiteboardAddHere => 'Pridėti ekrano viduryje';
   @override
-  String get whiteboardAddLibraryNote => 'Note or file of the library';
+  String get whiteboardAddLibraryNote => 'Bibliotekos pastaba arba failas';
   @override
-  String get whiteboardAddSystemFile => 'Picture or file';
+  String get whiteboardAddSystemFile => 'Paveikslėlis arba failas';
   @override
-  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  String get whiteboardAddFromLibrary => 'Pridėti pastabą arba failą';
   @override
-  String get whiteboardFindFile => 'Search notes and files';
+  String get whiteboardFindFile => 'Ieškoti pastabų ir failų';
   @override
-  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  String get whiteboardAlreadyHere => 'Jau yra šioje lentoje';
   @override
-  String get whiteboardEditText => 'Edit the text';
+  String get whiteboardEditText => 'Redaguoti tekstą';
   @override
-  String get whiteboardFileMissing => 'File not found';
+  String get whiteboardFileMissing => 'Failas nerastas';
   @override
-  String get whiteboardKindText => 'Text';
+  String get whiteboardKindText => 'Tekstas';
   @override
-  String get whiteboardKindNote => 'Note';
+  String get whiteboardKindNote => 'Pastaba';
   @override
-  String get whiteboardKindPicture => 'Picture';
+  String get whiteboardKindPicture => 'Paveikslėlis';
   @override
-  String get whiteboardKindBook => 'Book';
+  String get whiteboardKindBook => 'Knyga';
   @override
   String get whiteboardKindPdf => 'PDF';
   @override
-  String get whiteboardKindComic => 'Comic';
+  String get whiteboardKindComic => 'Komiksas';
   @override
-  String get whiteboardKindAudio => 'Audio';
+  String get whiteboardKindAudio => 'Garsas';
   @override
-  String get whiteboardKindVideo => 'Video';
+  String get whiteboardKindVideo => 'Vaizdo įrašas';
   @override
-  String get whiteboardKindWhiteboard => 'Whiteboard';
+  String get whiteboardKindWhiteboard => 'Lenta';
   @override
-  String get whiteboardKindFile => 'File';
+  String get whiteboardKindFile => 'Failas';
   @override
-  String get whiteboardKindPage => 'Web page';
+  String get whiteboardKindPage => 'Tinklalapis';
   @override
-  String get whiteboardKindGroup => 'Group';
+  String get whiteboardKindGroup => 'Grupė';
   @override
-  String get whiteboardKindOther => 'Card';
+  String get whiteboardKindOther => 'Kortelė';
   @override
-  String get whiteboardEmptyText => 'Empty text';
+  String get whiteboardEmptyText => 'Tuščias tekstas';
   @override
-  String get whiteboardUnnamedGroup => 'Group without a name';
+  String get whiteboardUnnamedGroup => 'Grupė be pavadinimo';
   @override
-  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  String get whiteboardOpenAddressTitle => 'Atidaryti kita programa?';
   @override
   String get whiteboardOpenAddressBody =>
-      'This address is not a web page. Another app will open it:';
+      'Šis adresas nėra tinklalapis. Jį atidarys kita programa:';
   @override
-  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  String get whiteboardConnectPrompt => 'Palieskite kortelę, į kurią ji veda';
   @override
-  String get whiteboardAddCard => 'Add';
+  String get whiteboardAddCard => 'Pridėti';
   @override
-  String get whiteboardGroupName => 'Name of the group';
+  String get whiteboardGroupName => 'Grupės pavadinimas';
   @override
-  String get whiteboardArrowLabel => 'Label of the arrow';
+  String get whiteboardArrowLabel => 'Rodyklės etiketė';
   @override
   String whiteboardArrowFromTo(String from, String to) =>
-      'Arrow from “$from” to “$to”';
+      'Rodyklė: „$from“ → „$to“';
   @override
-  String get whiteboardArrowHeadStart => 'Head at the start';
+  String get whiteboardArrowHeadStart => 'Smaigalys pradžioje';
   @override
-  String get whiteboardArrowHeadEnd => 'Head at the end';
+  String get whiteboardArrowHeadEnd => 'Smaigalys pabaigoje';
   @override
-  String get whiteboardConnect => 'Connect';
+  String get whiteboardConnect => 'Sujungti';
   @override
-  String whiteboardConnectFrom(String name) => 'From “$name”';
+  String whiteboardConnectFrom(String name) => 'Iš: „$name“';
   @override
-  String get whiteboardBringToFront => 'Bring to front';
+  String get whiteboardBringToFront => 'Perkelti į priekį';
   @override
-  String get whiteboardSendToBack => 'Send to back';
+  String get whiteboardSendToBack => 'Perkelti į galą';
   @override
-  String get whiteboardTurnIntoNote => 'Turn into a note';
+  String get whiteboardTurnIntoNote => 'Paversti pastaba';
   @override
-  String get whiteboardCopyCards => 'Copy the cards';
+  String get whiteboardCopyCards => 'Kopijuoti korteles';
   @override
-  String get whiteboardPaste => 'Paste';
+  String get whiteboardPaste => 'Įklijuoti';
   @override
-  String get whiteboardColorCyan => 'Cyan';
+  String get whiteboardColorCyan => 'Žydra';
   @override
-  String get whiteboardZoomTo100 => 'Zoom to 100%';
+  String get whiteboardZoomTo100 => 'Mastelis 100 %';
   @override
-  String get whiteboardNameNewNote => 'Name of the note';
+  String get whiteboardNameNewNote => 'Pastabos pavadinimas';
   @override
-  String get whiteboardWebAddress => 'Address of the page';
+  String get whiteboardWebAddress => 'Puslapio adresas';
   @override
-  String get whiteboardSelectionLabel => 'What is selected';
+  String get whiteboardSelectionLabel => 'Kas pasirinkta';
   @override
   String get kanbanColumnTodo => 'Planuojama';
   @override

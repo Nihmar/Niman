@@ -5636,174 +5636,166 @@ final class ChineseStrings extends Strings {
   @override
   String get newWhiteboardDefault => '我的白板';
   @override
-  String get whiteboardChangedSize => 'Resized';
+  String get whiteboardChangedSize => '已调整大小';
   @override
-  String get whiteboardChangedText => 'Text changed';
+  String get whiteboardChangedText => '文本已更改';
   @override
-  String get whiteboardChangedColor => 'Color changed';
+  String get whiteboardChangedColor => '颜色已更改';
   @override
-  String get whiteboardChangedName => 'Renamed';
+  String get whiteboardChangedName => '已重命名';
   @override
-  String get whiteboardChangedFile => 'Another file';
+  String get whiteboardChangedFile => '另一个文件';
   @override
-  String get whiteboardChangedPart => 'Another part of the file';
+  String get whiteboardChangedPart => '文件的另一部分';
   @override
-  String get whiteboardChangedAddress => 'Another address';
+  String get whiteboardChangedAddress => '另一个地址';
   @override
-  String get whiteboardChangedBackground => 'Background changed';
+  String get whiteboardChangedBackground => '背景已更改';
   @override
-  String get whiteboardChangedKind => 'Another kind of card';
+  String get whiteboardChangedKind => '另一种卡片';
   @override
-  String get whiteboardChangedOther => 'Other details changed';
+  String get whiteboardChangedOther => '其他详情已更改';
   @override
-  String get whiteboardChangedLabel => 'Label changed';
+  String get whiteboardChangedLabel => '标签已更改';
   @override
-  String get whiteboardChangedCards => 'Between other cards';
+  String get whiteboardChangedCards => '连接其他卡片';
   @override
-  String get whiteboardChangedEnds => 'Sides or ends changed';
+  String get whiteboardChangedEnds => '连接边或端点已更改';
   @override
   String get whiteboardEmpty => '此白板为空。';
   @override
   String get whiteboardUnreadable => '无法读取此白板。';
   @override
   String whiteboardKeptTwice(String name) =>
-      '"$name": a text was changed in two places. Both are kept, side by '
-      'side.';
+      '“$name”：一段文本在两处被更改。两个版本都已保留，并排显示。';
   @override
-  String get whiteboardChangedOnDisk =>
-      'Another program changed this whiteboard. That version is kept in '
-      'History.';
+  String get whiteboardChangedOnDisk => '另一个程序更改了此白板。该版本保留在历史记录中。';
   @override
-  String get whiteboardSaveFailed =>
-      'This whiteboard could not be saved. Niman will try again.';
+  String get whiteboardSaveFailed => '无法保存此白板。Niman 会再试一次。';
   @override
-  String get whiteboardGone =>
-      'This whiteboard is no longer on disk. What it holds is kept here.';
+  String get whiteboardGone => '此白板已不在磁盘上，其内容保留在这里。';
   @override
-  String get whiteboardSaveAgain => 'Save again';
+  String get whiteboardSaveAgain => '重新保存';
   @override
   String get whiteboardAddText => '添加文本卡片';
   @override
   String get whiteboardFit => '适应屏幕';
   @override
-  String get whiteboardCards => 'Cards';
+  String get whiteboardCards => '卡片';
   @override
-  String get whiteboardArrows => 'Arrows';
+  String get whiteboardArrows => '箭头';
   @override
-  String get whiteboardTurnUndoNotice =>
-      'The card is text again; the note stays in the library.';
+  String get whiteboardTurnUndoNotice => '卡片已恢复为文本；笔记仍保留在文库中。';
   @override
-  String get whiteboardOutsideGroups => 'Outside the groups';
+  String get whiteboardOutsideGroups => '不在分组中';
   @override
-  String get whiteboardNoteMissing => 'Note not found';
+  String get whiteboardNoteMissing => '未找到笔记';
   @override
-  String get whiteboardLookFor => 'Look for it';
+  String get whiteboardLookFor => '查找';
   @override
-  String whiteboardInGroup(String group) => 'In $group';
+  String whiteboardInGroup(String group) => '分组：$group';
   @override
-  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  String whiteboardArrowTo(String names) => '箭头指向：$names';
   @override
-  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  String whiteboardArrowFrom(String names) => '箭头来自：$names';
   @override
-  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  String whiteboardArrowBoth(String names) => '双向箭头：$names';
   @override
-  String whiteboardArrowLine(String names) => 'Line to $names';
+  String whiteboardArrowLine(String names) => '连线至：$names';
   @override
-  String get whiteboardConnectCard => 'Connect to another card';
+  String get whiteboardConnectCard => '连接到其他卡片';
   @override
-  String get whiteboardMoveToGroup => 'Move to another group';
+  String get whiteboardMoveToGroup => '移动到其他分组';
   @override
-  String get whiteboardAddToGroup => 'Add a card here';
+  String get whiteboardAddToGroup => '在此添加卡片';
   @override
-  String get whiteboardAddHere => 'Add in the middle of the screen';
+  String get whiteboardAddHere => '添加到屏幕中央';
   @override
-  String get whiteboardAddLibraryNote => 'Note or file of the library';
+  String get whiteboardAddLibraryNote => '文库中的笔记或文件';
   @override
-  String get whiteboardAddSystemFile => 'Picture or file';
+  String get whiteboardAddSystemFile => '图片或文件';
   @override
-  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  String get whiteboardAddFromLibrary => '添加笔记或文件';
   @override
-  String get whiteboardFindFile => 'Search notes and files';
+  String get whiteboardFindFile => '搜索笔记和文件';
   @override
-  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  String get whiteboardAlreadyHere => '已在此白板上';
   @override
-  String get whiteboardEditText => 'Edit the text';
+  String get whiteboardEditText => '编辑文本';
   @override
-  String get whiteboardFileMissing => 'File not found';
+  String get whiteboardFileMissing => '未找到文件';
   @override
-  String get whiteboardKindText => 'Text';
+  String get whiteboardKindText => '文本';
   @override
-  String get whiteboardKindNote => 'Note';
+  String get whiteboardKindNote => '笔记';
   @override
-  String get whiteboardKindPicture => 'Picture';
+  String get whiteboardKindPicture => '图片';
   @override
-  String get whiteboardKindBook => 'Book';
+  String get whiteboardKindBook => '图书';
   @override
   String get whiteboardKindPdf => 'PDF';
   @override
-  String get whiteboardKindComic => 'Comic';
+  String get whiteboardKindComic => '漫画';
   @override
-  String get whiteboardKindAudio => 'Audio';
+  String get whiteboardKindAudio => '音频';
   @override
-  String get whiteboardKindVideo => 'Video';
+  String get whiteboardKindVideo => '视频';
   @override
-  String get whiteboardKindWhiteboard => 'Whiteboard';
+  String get whiteboardKindWhiteboard => '白板';
   @override
-  String get whiteboardKindFile => 'File';
+  String get whiteboardKindFile => '文件';
   @override
-  String get whiteboardKindPage => 'Web page';
+  String get whiteboardKindPage => '网页';
   @override
-  String get whiteboardKindGroup => 'Group';
+  String get whiteboardKindGroup => '分组';
   @override
-  String get whiteboardKindOther => 'Card';
+  String get whiteboardKindOther => '卡片';
   @override
-  String get whiteboardEmptyText => 'Empty text';
+  String get whiteboardEmptyText => '空文本';
   @override
-  String get whiteboardUnnamedGroup => 'Group without a name';
+  String get whiteboardUnnamedGroup => '未命名分组';
   @override
-  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  String get whiteboardOpenAddressTitle => '用其他应用打开？';
   @override
-  String get whiteboardOpenAddressBody =>
-      'This address is not a web page. Another app will open it:';
+  String get whiteboardOpenAddressBody => '此地址不是网页，将由其他应用打开：';
   @override
-  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  String get whiteboardConnectPrompt => '点按箭头要指向的卡片';
   @override
-  String get whiteboardAddCard => 'Add';
+  String get whiteboardAddCard => '添加';
   @override
-  String get whiteboardGroupName => 'Name of the group';
+  String get whiteboardGroupName => '分组名称';
   @override
-  String get whiteboardArrowLabel => 'Label of the arrow';
+  String get whiteboardArrowLabel => '箭头标签';
   @override
-  String whiteboardArrowFromTo(String from, String to) =>
-      'Arrow from “$from” to “$to”';
+  String whiteboardArrowFromTo(String from, String to) => '从“$from”到“$to”的箭头';
   @override
-  String get whiteboardArrowHeadStart => 'Head at the start';
+  String get whiteboardArrowHeadStart => '起点带箭头';
   @override
-  String get whiteboardArrowHeadEnd => 'Head at the end';
+  String get whiteboardArrowHeadEnd => '终点带箭头';
   @override
-  String get whiteboardConnect => 'Connect';
+  String get whiteboardConnect => '连接';
   @override
-  String whiteboardConnectFrom(String name) => 'From “$name”';
+  String whiteboardConnectFrom(String name) => '从“$name”';
   @override
-  String get whiteboardBringToFront => 'Bring to front';
+  String get whiteboardBringToFront => '移到最前';
   @override
-  String get whiteboardSendToBack => 'Send to back';
+  String get whiteboardSendToBack => '移到最后';
   @override
-  String get whiteboardTurnIntoNote => 'Turn into a note';
+  String get whiteboardTurnIntoNote => '转换为笔记';
   @override
-  String get whiteboardCopyCards => 'Copy the cards';
+  String get whiteboardCopyCards => '复制卡片';
   @override
-  String get whiteboardPaste => 'Paste';
+  String get whiteboardPaste => '粘贴';
   @override
-  String get whiteboardColorCyan => 'Cyan';
+  String get whiteboardColorCyan => '青色';
   @override
-  String get whiteboardZoomTo100 => 'Zoom to 100%';
+  String get whiteboardZoomTo100 => '缩放到 100%';
   @override
-  String get whiteboardNameNewNote => 'Name of the note';
+  String get whiteboardNameNewNote => '笔记名称';
   @override
-  String get whiteboardWebAddress => 'Address of the page';
+  String get whiteboardWebAddress => '网页地址';
   @override
-  String get whiteboardSelectionLabel => 'What is selected';
+  String get whiteboardSelectionLabel => '所选内容';
   @override
   String get kanbanColumnTodo => '待办';
   @override

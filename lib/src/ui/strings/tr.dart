@@ -6237,174 +6237,171 @@ final class TurkishStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'Beyaz tahtam';
   @override
-  String get whiteboardChangedSize => 'Resized';
+  String get whiteboardChangedSize => 'Boyutu değişti';
   @override
-  String get whiteboardChangedText => 'Text changed';
+  String get whiteboardChangedText => 'Metni değişti';
   @override
-  String get whiteboardChangedColor => 'Color changed';
+  String get whiteboardChangedColor => 'Rengi değişti';
   @override
-  String get whiteboardChangedName => 'Renamed';
+  String get whiteboardChangedName => 'Yeniden adlandırıldı';
   @override
-  String get whiteboardChangedFile => 'Another file';
+  String get whiteboardChangedFile => 'Başka bir dosya';
   @override
-  String get whiteboardChangedPart => 'Another part of the file';
+  String get whiteboardChangedPart => 'Dosyanın başka bir bölümü';
   @override
-  String get whiteboardChangedAddress => 'Another address';
+  String get whiteboardChangedAddress => 'Başka bir adres';
   @override
-  String get whiteboardChangedBackground => 'Background changed';
+  String get whiteboardChangedBackground => 'Arka planı değişti';
   @override
-  String get whiteboardChangedKind => 'Another kind of card';
+  String get whiteboardChangedKind => 'Başka tür bir kart';
   @override
-  String get whiteboardChangedOther => 'Other details changed';
+  String get whiteboardChangedOther => 'Diğer ayrıntılar değişti';
   @override
-  String get whiteboardChangedLabel => 'Label changed';
+  String get whiteboardChangedLabel => 'Etiketi değişti';
   @override
-  String get whiteboardChangedCards => 'Between other cards';
+  String get whiteboardChangedCards => 'Başka kartlar arasında';
   @override
-  String get whiteboardChangedEnds => 'Sides or ends changed';
+  String get whiteboardChangedEnds => 'Kenarları veya uçları değişti';
   @override
   String get whiteboardEmpty => 'Bu beyaz tahta boş.';
   @override
   String get whiteboardUnreadable => 'Bu beyaz tahta okunamadı.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '"$name": a text was changed in two places. Both are kept, side by '
-      'side.';
+      '“$name”: bir metin iki yerde değiştirildi. İkisi de yan yana korundu.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Another program changed this whiteboard. That version is kept in '
-      'History.';
+      'Başka bir program bu beyaz tahtayı değiştirdi. O sürüm geçmişte saklanıyor.';
   @override
   String get whiteboardSaveFailed =>
-      'This whiteboard could not be saved. Niman will try again.';
+      'Bu beyaz tahta kaydedilemedi. Niman yeniden deneyecek.';
   @override
   String get whiteboardGone =>
-      'This whiteboard is no longer on disk. What it holds is kept here.';
+      'Bu beyaz tahta artık diskte değil. İçeriği burada korunuyor.';
   @override
-  String get whiteboardSaveAgain => 'Save again';
+  String get whiteboardSaveAgain => 'Yeniden kaydet';
   @override
   String get whiteboardAddText => 'Metin kartı ekle';
   @override
   String get whiteboardFit => 'Ekrana sığdır';
   @override
-  String get whiteboardCards => 'Cards';
+  String get whiteboardCards => 'Kartlar';
   @override
-  String get whiteboardArrows => 'Arrows';
+  String get whiteboardArrows => 'Oklar';
   @override
   String get whiteboardTurnUndoNotice =>
-      'The card is text again; the note stays in the library.';
+      'Kart yeniden metin oldu; not kütüphanede kalıyor.';
   @override
-  String get whiteboardOutsideGroups => 'Outside the groups';
+  String get whiteboardOutsideGroups => 'Grupların dışında';
   @override
-  String get whiteboardNoteMissing => 'Note not found';
+  String get whiteboardNoteMissing => 'Not bulunamadı';
   @override
-  String get whiteboardLookFor => 'Look for it';
+  String get whiteboardLookFor => 'Bul';
   @override
-  String whiteboardInGroup(String group) => 'In $group';
+  String whiteboardInGroup(String group) => 'Grup: $group';
   @override
-  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  String whiteboardArrowTo(String names) => 'Ok, hedef: $names';
   @override
-  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  String whiteboardArrowFrom(String names) => 'Ok, kaynak: $names';
   @override
-  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  String whiteboardArrowBoth(String names) => 'İki yönlü ok: $names';
   @override
-  String whiteboardArrowLine(String names) => 'Line to $names';
+  String whiteboardArrowLine(String names) => 'Çizgi: $names';
   @override
-  String get whiteboardConnectCard => 'Connect to another card';
+  String get whiteboardConnectCard => 'Başka bir karta bağla';
   @override
-  String get whiteboardMoveToGroup => 'Move to another group';
+  String get whiteboardMoveToGroup => 'Başka bir gruba taşı';
   @override
-  String get whiteboardAddToGroup => 'Add a card here';
+  String get whiteboardAddToGroup => 'Buraya kart ekle';
   @override
-  String get whiteboardAddHere => 'Add in the middle of the screen';
+  String get whiteboardAddHere => 'Ekranın ortasına ekle';
   @override
-  String get whiteboardAddLibraryNote => 'Note or file of the library';
+  String get whiteboardAddLibraryNote => 'Kütüphaneden not veya dosya';
   @override
-  String get whiteboardAddSystemFile => 'Picture or file';
+  String get whiteboardAddSystemFile => 'Resim veya dosya';
   @override
-  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  String get whiteboardAddFromLibrary => 'Not veya dosya ekle';
   @override
-  String get whiteboardFindFile => 'Search notes and files';
+  String get whiteboardFindFile => 'Not ve dosya ara';
   @override
-  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  String get whiteboardAlreadyHere => 'Zaten bu beyaz tahtada';
   @override
-  String get whiteboardEditText => 'Edit the text';
+  String get whiteboardEditText => 'Metni düzenle';
   @override
-  String get whiteboardFileMissing => 'File not found';
+  String get whiteboardFileMissing => 'Dosya bulunamadı';
   @override
-  String get whiteboardKindText => 'Text';
+  String get whiteboardKindText => 'Metin';
   @override
-  String get whiteboardKindNote => 'Note';
+  String get whiteboardKindNote => 'Not';
   @override
-  String get whiteboardKindPicture => 'Picture';
+  String get whiteboardKindPicture => 'Resim';
   @override
-  String get whiteboardKindBook => 'Book';
+  String get whiteboardKindBook => 'Kitap';
   @override
   String get whiteboardKindPdf => 'PDF';
   @override
-  String get whiteboardKindComic => 'Comic';
+  String get whiteboardKindComic => 'Çizgi roman';
   @override
-  String get whiteboardKindAudio => 'Audio';
+  String get whiteboardKindAudio => 'Ses';
   @override
   String get whiteboardKindVideo => 'Video';
   @override
-  String get whiteboardKindWhiteboard => 'Whiteboard';
+  String get whiteboardKindWhiteboard => 'Beyaz tahta';
   @override
-  String get whiteboardKindFile => 'File';
+  String get whiteboardKindFile => 'Dosya';
   @override
-  String get whiteboardKindPage => 'Web page';
+  String get whiteboardKindPage => 'Web sayfası';
   @override
-  String get whiteboardKindGroup => 'Group';
+  String get whiteboardKindGroup => 'Grup';
   @override
-  String get whiteboardKindOther => 'Card';
+  String get whiteboardKindOther => 'Kart';
   @override
-  String get whiteboardEmptyText => 'Empty text';
+  String get whiteboardEmptyText => 'Boş metin';
   @override
-  String get whiteboardUnnamedGroup => 'Group without a name';
+  String get whiteboardUnnamedGroup => 'Adsız grup';
   @override
-  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  String get whiteboardOpenAddressTitle => 'Başka bir uygulamayla açılsın mı?';
   @override
   String get whiteboardOpenAddressBody =>
-      'This address is not a web page. Another app will open it:';
+      'Bu adres bir web sayfası değil. Başka bir uygulama açacak:';
   @override
-  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  String get whiteboardConnectPrompt => 'Okun gittiği karta dokunun';
   @override
-  String get whiteboardAddCard => 'Add';
+  String get whiteboardAddCard => 'Ekle';
   @override
-  String get whiteboardGroupName => 'Name of the group';
+  String get whiteboardGroupName => 'Grubun adı';
   @override
-  String get whiteboardArrowLabel => 'Label of the arrow';
+  String get whiteboardArrowLabel => 'Okun etiketi';
   @override
-  String whiteboardArrowFromTo(String from, String to) =>
-      'Arrow from “$from” to “$to”';
+  String whiteboardArrowFromTo(String from, String to) => 'Ok: “$from” → “$to”';
   @override
-  String get whiteboardArrowHeadStart => 'Head at the start';
+  String get whiteboardArrowHeadStart => 'Başta ok ucu';
   @override
-  String get whiteboardArrowHeadEnd => 'Head at the end';
+  String get whiteboardArrowHeadEnd => 'Sonda ok ucu';
   @override
-  String get whiteboardConnect => 'Connect';
+  String get whiteboardConnect => 'Bağla';
   @override
-  String whiteboardConnectFrom(String name) => 'From “$name”';
+  String whiteboardConnectFrom(String name) => 'Kaynak: “$name”';
   @override
-  String get whiteboardBringToFront => 'Bring to front';
+  String get whiteboardBringToFront => 'En öne getir';
   @override
-  String get whiteboardSendToBack => 'Send to back';
+  String get whiteboardSendToBack => 'En arkaya gönder';
   @override
-  String get whiteboardTurnIntoNote => 'Turn into a note';
+  String get whiteboardTurnIntoNote => 'Nota dönüştür';
   @override
-  String get whiteboardCopyCards => 'Copy the cards';
+  String get whiteboardCopyCards => 'Kartları kopyala';
   @override
-  String get whiteboardPaste => 'Paste';
+  String get whiteboardPaste => 'Yapıştır';
   @override
-  String get whiteboardColorCyan => 'Cyan';
+  String get whiteboardColorCyan => 'Camgöbeği';
   @override
-  String get whiteboardZoomTo100 => 'Zoom to 100%';
+  String get whiteboardZoomTo100 => '%100 yakınlaştır';
   @override
-  String get whiteboardNameNewNote => 'Name of the note';
+  String get whiteboardNameNewNote => 'Notun adı';
   @override
-  String get whiteboardWebAddress => 'Address of the page';
+  String get whiteboardWebAddress => 'Sayfanın adresi';
   @override
-  String get whiteboardSelectionLabel => 'What is selected';
+  String get whiteboardSelectionLabel => 'Seçili olanlar';
   @override
   String get kanbanColumnTodo => 'Yapılacak';
   @override

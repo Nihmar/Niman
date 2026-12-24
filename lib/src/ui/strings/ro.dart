@@ -6438,174 +6438,173 @@ final class RomanianStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'Tabloul meu alb';
   @override
-  String get whiteboardChangedSize => 'Resized';
+  String get whiteboardChangedSize => 'Dimensiune schimbată';
   @override
-  String get whiteboardChangedText => 'Text changed';
+  String get whiteboardChangedText => 'Text schimbat';
   @override
-  String get whiteboardChangedColor => 'Color changed';
+  String get whiteboardChangedColor => 'Culoare schimbată';
   @override
-  String get whiteboardChangedName => 'Renamed';
+  String get whiteboardChangedName => 'Redenumit';
   @override
-  String get whiteboardChangedFile => 'Another file';
+  String get whiteboardChangedFile => 'Alt fișier';
   @override
-  String get whiteboardChangedPart => 'Another part of the file';
+  String get whiteboardChangedPart => 'Altă parte a fișierului';
   @override
-  String get whiteboardChangedAddress => 'Another address';
+  String get whiteboardChangedAddress => 'Altă adresă';
   @override
-  String get whiteboardChangedBackground => 'Background changed';
+  String get whiteboardChangedBackground => 'Fundal schimbat';
   @override
-  String get whiteboardChangedKind => 'Another kind of card';
+  String get whiteboardChangedKind => 'Alt fel de card';
   @override
-  String get whiteboardChangedOther => 'Other details changed';
+  String get whiteboardChangedOther => 'Alte detalii schimbate';
   @override
-  String get whiteboardChangedLabel => 'Label changed';
+  String get whiteboardChangedLabel => 'Etichetă schimbată';
   @override
-  String get whiteboardChangedCards => 'Between other cards';
+  String get whiteboardChangedCards => 'Între alte carduri';
   @override
-  String get whiteboardChangedEnds => 'Sides or ends changed';
+  String get whiteboardChangedEnds => 'Laturi sau capete schimbate';
   @override
   String get whiteboardEmpty => 'Acest tablou alb este gol.';
   @override
   String get whiteboardUnreadable => 'Acest tablou alb nu a putut fi citit.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '"$name": a text was changed in two places. Both are kept, side by '
-      'side.';
+      '„$name”: un text a fost schimbat în două locuri. Sunt păstrate ambele, unul lângă altul.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Another program changed this whiteboard. That version is kept in '
-      'History.';
+      'Alt program a schimbat acest tablou alb. Acea versiune este păstrată în istoric.';
   @override
   String get whiteboardSaveFailed =>
-      'This whiteboard could not be saved. Niman will try again.';
+      'Tabloul alb nu a putut fi salvat. Niman va încerca din nou.';
   @override
   String get whiteboardGone =>
-      'This whiteboard is no longer on disk. What it holds is kept here.';
+      'Acest tablou alb nu mai este pe disc. Conținutul lui rămâne aici.';
   @override
-  String get whiteboardSaveAgain => 'Save again';
+  String get whiteboardSaveAgain => 'Salvează din nou';
   @override
   String get whiteboardAddText => 'Adaugă un card de text';
   @override
   String get whiteboardFit => 'Potrivește la ecran';
   @override
-  String get whiteboardCards => 'Cards';
+  String get whiteboardCards => 'Carduri';
   @override
-  String get whiteboardArrows => 'Arrows';
+  String get whiteboardArrows => 'Săgeți';
   @override
   String get whiteboardTurnUndoNotice =>
-      'The card is text again; the note stays in the library.';
+      'Cardul este din nou text; nota rămâne în bibliotecă.';
   @override
-  String get whiteboardOutsideGroups => 'Outside the groups';
+  String get whiteboardOutsideGroups => 'În afara grupurilor';
   @override
-  String get whiteboardNoteMissing => 'Note not found';
+  String get whiteboardNoteMissing => 'Nota nu a fost găsită';
   @override
-  String get whiteboardLookFor => 'Look for it';
+  String get whiteboardLookFor => 'Caut-o';
   @override
-  String whiteboardInGroup(String group) => 'In $group';
+  String whiteboardInGroup(String group) => 'În $group';
   @override
-  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  String whiteboardArrowTo(String names) => 'Săgeată spre $names';
   @override
-  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  String whiteboardArrowFrom(String names) => 'Săgeată dinspre $names';
   @override
-  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  String whiteboardArrowBoth(String names) =>
+      'Săgeată în ambele sensuri cu $names';
   @override
-  String whiteboardArrowLine(String names) => 'Line to $names';
+  String whiteboardArrowLine(String names) => 'Linie spre $names';
   @override
-  String get whiteboardConnectCard => 'Connect to another card';
+  String get whiteboardConnectCard => 'Leagă de alt card';
   @override
-  String get whiteboardMoveToGroup => 'Move to another group';
+  String get whiteboardMoveToGroup => 'Mută în alt grup';
   @override
-  String get whiteboardAddToGroup => 'Add a card here';
+  String get whiteboardAddToGroup => 'Adaugă un card aici';
   @override
-  String get whiteboardAddHere => 'Add in the middle of the screen';
+  String get whiteboardAddHere => 'Adaugă în mijlocul ecranului';
   @override
-  String get whiteboardAddLibraryNote => 'Note or file of the library';
+  String get whiteboardAddLibraryNote => 'Notă sau fișier din bibliotecă';
   @override
-  String get whiteboardAddSystemFile => 'Picture or file';
+  String get whiteboardAddSystemFile => 'Imagine sau fișier';
   @override
-  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  String get whiteboardAddFromLibrary => 'Adaugă o notă sau un fișier';
   @override
-  String get whiteboardFindFile => 'Search notes and files';
+  String get whiteboardFindFile => 'Caută note și fișiere';
   @override
-  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  String get whiteboardAlreadyHere => 'Este deja pe acest tablou alb';
   @override
-  String get whiteboardEditText => 'Edit the text';
+  String get whiteboardEditText => 'Editează textul';
   @override
-  String get whiteboardFileMissing => 'File not found';
+  String get whiteboardFileMissing => 'Fișierul nu a fost găsit';
   @override
   String get whiteboardKindText => 'Text';
   @override
-  String get whiteboardKindNote => 'Note';
+  String get whiteboardKindNote => 'Notă';
   @override
-  String get whiteboardKindPicture => 'Picture';
+  String get whiteboardKindPicture => 'Imagine';
   @override
-  String get whiteboardKindBook => 'Book';
+  String get whiteboardKindBook => 'Carte';
   @override
   String get whiteboardKindPdf => 'PDF';
   @override
-  String get whiteboardKindComic => 'Comic';
+  String get whiteboardKindComic => 'Benzi desenate';
   @override
   String get whiteboardKindAudio => 'Audio';
   @override
   String get whiteboardKindVideo => 'Video';
   @override
-  String get whiteboardKindWhiteboard => 'Whiteboard';
+  String get whiteboardKindWhiteboard => 'Tablou alb';
   @override
-  String get whiteboardKindFile => 'File';
+  String get whiteboardKindFile => 'Fișier';
   @override
-  String get whiteboardKindPage => 'Web page';
+  String get whiteboardKindPage => 'Pagină web';
   @override
-  String get whiteboardKindGroup => 'Group';
+  String get whiteboardKindGroup => 'Grup';
   @override
   String get whiteboardKindOther => 'Card';
   @override
-  String get whiteboardEmptyText => 'Empty text';
+  String get whiteboardEmptyText => 'Text gol';
   @override
-  String get whiteboardUnnamedGroup => 'Group without a name';
+  String get whiteboardUnnamedGroup => 'Grup fără nume';
   @override
-  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  String get whiteboardOpenAddressTitle => 'Deschizi cu altă aplicație?';
   @override
   String get whiteboardOpenAddressBody =>
-      'This address is not a web page. Another app will open it:';
+      'Această adresă nu este o pagină web. O va deschide altă aplicație:';
   @override
-  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  String get whiteboardConnectPrompt => 'Atinge cardul spre care duce';
   @override
-  String get whiteboardAddCard => 'Add';
+  String get whiteboardAddCard => 'Adaugă';
   @override
-  String get whiteboardGroupName => 'Name of the group';
+  String get whiteboardGroupName => 'Numele grupului';
   @override
-  String get whiteboardArrowLabel => 'Label of the arrow';
+  String get whiteboardArrowLabel => 'Eticheta săgeții';
   @override
   String whiteboardArrowFromTo(String from, String to) =>
-      'Arrow from “$from” to “$to”';
+      'Săgeată de la „$from” la „$to”';
   @override
-  String get whiteboardArrowHeadStart => 'Head at the start';
+  String get whiteboardArrowHeadStart => 'Vârf la început';
   @override
-  String get whiteboardArrowHeadEnd => 'Head at the end';
+  String get whiteboardArrowHeadEnd => 'Vârf la sfârșit';
   @override
-  String get whiteboardConnect => 'Connect';
+  String get whiteboardConnect => 'Leagă';
   @override
-  String whiteboardConnectFrom(String name) => 'From “$name”';
+  String whiteboardConnectFrom(String name) => 'De la „$name”';
   @override
-  String get whiteboardBringToFront => 'Bring to front';
+  String get whiteboardBringToFront => 'Adu în față';
   @override
-  String get whiteboardSendToBack => 'Send to back';
+  String get whiteboardSendToBack => 'Trimite în spate';
   @override
-  String get whiteboardTurnIntoNote => 'Turn into a note';
+  String get whiteboardTurnIntoNote => 'Transformă în notă';
   @override
-  String get whiteboardCopyCards => 'Copy the cards';
+  String get whiteboardCopyCards => 'Copiază cardurile';
   @override
-  String get whiteboardPaste => 'Paste';
+  String get whiteboardPaste => 'Lipește';
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
-  String get whiteboardZoomTo100 => 'Zoom to 100%';
+  String get whiteboardZoomTo100 => 'Zoom la 100%';
   @override
-  String get whiteboardNameNewNote => 'Name of the note';
+  String get whiteboardNameNewNote => 'Numele notei';
   @override
-  String get whiteboardWebAddress => 'Address of the page';
+  String get whiteboardWebAddress => 'Adresa paginii';
   @override
-  String get whiteboardSelectionLabel => 'What is selected';
+  String get whiteboardSelectionLabel => 'Ce este selectat';
   @override
   String get kanbanColumnTodo => 'De făcut';
   @override

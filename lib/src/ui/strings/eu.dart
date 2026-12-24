@@ -6397,174 +6397,173 @@ final class BasqueStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'Nire arbel zuria';
   @override
-  String get whiteboardChangedSize => 'Resized';
+  String get whiteboardChangedSize => 'Tamaina aldatuta';
   @override
-  String get whiteboardChangedText => 'Text changed';
+  String get whiteboardChangedText => 'Testua aldatuta';
   @override
-  String get whiteboardChangedColor => 'Color changed';
+  String get whiteboardChangedColor => 'Kolorea aldatuta';
   @override
-  String get whiteboardChangedName => 'Renamed';
+  String get whiteboardChangedName => 'Izena aldatuta';
   @override
-  String get whiteboardChangedFile => 'Another file';
+  String get whiteboardChangedFile => 'Beste fitxategi bat';
   @override
-  String get whiteboardChangedPart => 'Another part of the file';
+  String get whiteboardChangedPart => 'Fitxategiaren beste zati bat';
   @override
-  String get whiteboardChangedAddress => 'Another address';
+  String get whiteboardChangedAddress => 'Beste helbide bat';
   @override
-  String get whiteboardChangedBackground => 'Background changed';
+  String get whiteboardChangedBackground => 'Atzeko planoa aldatuta';
   @override
-  String get whiteboardChangedKind => 'Another kind of card';
+  String get whiteboardChangedKind => 'Beste txartel mota bat';
   @override
-  String get whiteboardChangedOther => 'Other details changed';
+  String get whiteboardChangedOther => 'Beste xehetasun batzuk aldatuta';
   @override
-  String get whiteboardChangedLabel => 'Label changed';
+  String get whiteboardChangedLabel => 'Etiketa aldatuta';
   @override
-  String get whiteboardChangedCards => 'Between other cards';
+  String get whiteboardChangedCards => 'Beste txartel batzuen artean';
   @override
-  String get whiteboardChangedEnds => 'Sides or ends changed';
+  String get whiteboardChangedEnds => 'Aldeak edo muturrak aldatuta';
   @override
   String get whiteboardEmpty => 'Arbel zuri hau hutsik dago.';
   @override
   String get whiteboardUnreadable => 'Ezin izan da arbel zuri hau irakurri.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '"$name": a text was changed in two places. Both are kept, side by '
-      'side.';
+      '«$name»: testu bat bi lekutan aldatu da. Biak gorde dira, bata bestearen ondoan.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Another program changed this whiteboard. That version is kept in '
-      'History.';
+      'Beste programa batek arbel zuri hau aldatu du. Bertsio hura historian gorde da.';
   @override
   String get whiteboardSaveFailed =>
-      'This whiteboard could not be saved. Niman will try again.';
+      'Ezin izan da arbel zuria gorde. Niman berriro saiatuko da.';
   @override
   String get whiteboardGone =>
-      'This whiteboard is no longer on disk. What it holds is kept here.';
+      'Arbel zuri hau ez dago jada diskoan. Edukia hemen gordetzen da.';
   @override
-  String get whiteboardSaveAgain => 'Save again';
+  String get whiteboardSaveAgain => 'Gorde berriro';
   @override
   String get whiteboardAddText => 'Gehitu testu-txartela';
   @override
   String get whiteboardFit => 'Doitu pantailara';
   @override
-  String get whiteboardCards => 'Cards';
+  String get whiteboardCards => 'Txartelak';
   @override
-  String get whiteboardArrows => 'Arrows';
+  String get whiteboardArrows => 'Geziak';
   @override
   String get whiteboardTurnUndoNotice =>
-      'The card is text again; the note stays in the library.';
+      'Txartela testua da berriro; oharra liburutegian geratzen da.';
   @override
-  String get whiteboardOutsideGroups => 'Outside the groups';
+  String get whiteboardOutsideGroups => 'Taldeetatik kanpo';
   @override
-  String get whiteboardNoteMissing => 'Note not found';
+  String get whiteboardNoteMissing => 'Ez da oharra aurkitu';
   @override
-  String get whiteboardLookFor => 'Look for it';
+  String get whiteboardLookFor => 'Bilatu';
   @override
-  String whiteboardInGroup(String group) => 'In $group';
+  String whiteboardInGroup(String group) => 'Taldea: $group';
   @override
-  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  String whiteboardArrowTo(String names) => 'Gezia hona: $names';
   @override
-  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  String whiteboardArrowFrom(String names) => 'Gezia hemendik: $names';
   @override
-  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  String whiteboardArrowBoth(String names) => 'Bi noranzkoko gezia: $names';
   @override
-  String whiteboardArrowLine(String names) => 'Line to $names';
+  String whiteboardArrowLine(String names) => 'Marra hona: $names';
   @override
-  String get whiteboardConnectCard => 'Connect to another card';
+  String get whiteboardConnectCard => 'Konektatu beste txartel batekin';
   @override
-  String get whiteboardMoveToGroup => 'Move to another group';
+  String get whiteboardMoveToGroup => 'Eraman beste talde batera';
   @override
-  String get whiteboardAddToGroup => 'Add a card here';
+  String get whiteboardAddToGroup => 'Gehitu txartel bat hemen';
   @override
-  String get whiteboardAddHere => 'Add in the middle of the screen';
+  String get whiteboardAddHere => 'Gehitu pantailaren erdian';
   @override
-  String get whiteboardAddLibraryNote => 'Note or file of the library';
+  String get whiteboardAddLibraryNote => 'Liburutegiko oharra edo fitxategia';
   @override
-  String get whiteboardAddSystemFile => 'Picture or file';
+  String get whiteboardAddSystemFile => 'Irudia edo fitxategia';
   @override
-  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  String get whiteboardAddFromLibrary => 'Gehitu oharra edo fitxategia';
   @override
-  String get whiteboardFindFile => 'Search notes and files';
+  String get whiteboardFindFile => 'Bilatu oharrak eta fitxategiak';
   @override
-  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  String get whiteboardAlreadyHere => 'Arbel zuri honetan dago jada';
   @override
-  String get whiteboardEditText => 'Edit the text';
+  String get whiteboardEditText => 'Editatu testua';
   @override
-  String get whiteboardFileMissing => 'File not found';
+  String get whiteboardFileMissing => 'Ez da fitxategia aurkitu';
   @override
-  String get whiteboardKindText => 'Text';
+  String get whiteboardKindText => 'Testua';
   @override
-  String get whiteboardKindNote => 'Note';
+  String get whiteboardKindNote => 'Oharra';
   @override
-  String get whiteboardKindPicture => 'Picture';
+  String get whiteboardKindPicture => 'Irudia';
   @override
-  String get whiteboardKindBook => 'Book';
+  String get whiteboardKindBook => 'Liburua';
   @override
   String get whiteboardKindPdf => 'PDF';
   @override
-  String get whiteboardKindComic => 'Comic';
+  String get whiteboardKindComic => 'Komikia';
   @override
-  String get whiteboardKindAudio => 'Audio';
+  String get whiteboardKindAudio => 'Audioa';
   @override
-  String get whiteboardKindVideo => 'Video';
+  String get whiteboardKindVideo => 'Bideoa';
   @override
-  String get whiteboardKindWhiteboard => 'Whiteboard';
+  String get whiteboardKindWhiteboard => 'Arbel zuria';
   @override
-  String get whiteboardKindFile => 'File';
+  String get whiteboardKindFile => 'Fitxategia';
   @override
-  String get whiteboardKindPage => 'Web page';
+  String get whiteboardKindPage => 'Web orria';
   @override
-  String get whiteboardKindGroup => 'Group';
+  String get whiteboardKindGroup => 'Taldea';
   @override
-  String get whiteboardKindOther => 'Card';
+  String get whiteboardKindOther => 'Txartela';
   @override
-  String get whiteboardEmptyText => 'Empty text';
+  String get whiteboardEmptyText => 'Testu hutsa';
   @override
-  String get whiteboardUnnamedGroup => 'Group without a name';
+  String get whiteboardUnnamedGroup => 'Izenik gabeko taldea';
   @override
-  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  String get whiteboardOpenAddressTitle => 'Beste aplikazio batekin ireki?';
   @override
   String get whiteboardOpenAddressBody =>
-      'This address is not a web page. Another app will open it:';
+      'Helbide hau ez da web orri bat. Beste aplikazio batek irekiko du:';
   @override
-  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  String get whiteboardConnectPrompt =>
+      'Ukitu geziak seinalatzen duen txartela';
   @override
-  String get whiteboardAddCard => 'Add';
+  String get whiteboardAddCard => 'Gehitu';
   @override
-  String get whiteboardGroupName => 'Name of the group';
+  String get whiteboardGroupName => 'Taldearen izena';
   @override
-  String get whiteboardArrowLabel => 'Label of the arrow';
+  String get whiteboardArrowLabel => 'Geziaren etiketa';
   @override
   String whiteboardArrowFromTo(String from, String to) =>
-      'Arrow from “$from” to “$to”';
+      'Gezia: «$from» → «$to»';
   @override
-  String get whiteboardArrowHeadStart => 'Head at the start';
+  String get whiteboardArrowHeadStart => 'Punta hasieran';
   @override
-  String get whiteboardArrowHeadEnd => 'Head at the end';
+  String get whiteboardArrowHeadEnd => 'Punta amaieran';
   @override
-  String get whiteboardConnect => 'Connect';
+  String get whiteboardConnect => 'Konektatu';
   @override
-  String whiteboardConnectFrom(String name) => 'From “$name”';
+  String whiteboardConnectFrom(String name) => 'Hemendik: «$name»';
   @override
-  String get whiteboardBringToFront => 'Bring to front';
+  String get whiteboardBringToFront => 'Ekarri aurrera';
   @override
-  String get whiteboardSendToBack => 'Send to back';
+  String get whiteboardSendToBack => 'Eraman atzera';
   @override
-  String get whiteboardTurnIntoNote => 'Turn into a note';
+  String get whiteboardTurnIntoNote => 'Bihurtu ohar';
   @override
-  String get whiteboardCopyCards => 'Copy the cards';
+  String get whiteboardCopyCards => 'Kopiatu txartelak';
   @override
-  String get whiteboardPaste => 'Paste';
+  String get whiteboardPaste => 'Itsatsi';
   @override
-  String get whiteboardColorCyan => 'Cyan';
+  String get whiteboardColorCyan => 'Ziana';
   @override
-  String get whiteboardZoomTo100 => 'Zoom to 100%';
+  String get whiteboardZoomTo100 => 'Zooma % 100era';
   @override
-  String get whiteboardNameNewNote => 'Name of the note';
+  String get whiteboardNameNewNote => 'Oharraren izena';
   @override
-  String get whiteboardWebAddress => 'Address of the page';
+  String get whiteboardWebAddress => 'Orriaren helbidea';
   @override
-  String get whiteboardSelectionLabel => 'What is selected';
+  String get whiteboardSelectionLabel => 'Hautatutakoa';
   @override
   String get kanbanColumnTodo => 'Egiteko';
   @override

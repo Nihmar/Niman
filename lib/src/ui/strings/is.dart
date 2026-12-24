@@ -6325,174 +6325,171 @@ final class IcelandicStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'Taflan mín';
   @override
-  String get whiteboardChangedSize => 'Resized';
+  String get whiteboardChangedSize => 'Stærð breytt';
   @override
-  String get whiteboardChangedText => 'Text changed';
+  String get whiteboardChangedText => 'Texta breytt';
   @override
-  String get whiteboardChangedColor => 'Color changed';
+  String get whiteboardChangedColor => 'Lit breytt';
   @override
-  String get whiteboardChangedName => 'Renamed';
+  String get whiteboardChangedName => 'Endurnefnt';
   @override
-  String get whiteboardChangedFile => 'Another file';
+  String get whiteboardChangedFile => 'Önnur skrá';
   @override
-  String get whiteboardChangedPart => 'Another part of the file';
+  String get whiteboardChangedPart => 'Annar hluti skrárinnar';
   @override
-  String get whiteboardChangedAddress => 'Another address';
+  String get whiteboardChangedAddress => 'Annað veffang';
   @override
-  String get whiteboardChangedBackground => 'Background changed';
+  String get whiteboardChangedBackground => 'Bakgrunni breytt';
   @override
-  String get whiteboardChangedKind => 'Another kind of card';
+  String get whiteboardChangedKind => 'Önnur gerð spjalds';
   @override
-  String get whiteboardChangedOther => 'Other details changed';
+  String get whiteboardChangedOther => 'Öðrum atriðum breytt';
   @override
-  String get whiteboardChangedLabel => 'Label changed';
+  String get whiteboardChangedLabel => 'Merkingu breytt';
   @override
-  String get whiteboardChangedCards => 'Between other cards';
+  String get whiteboardChangedCards => 'Á milli annarra spjalda';
   @override
-  String get whiteboardChangedEnds => 'Sides or ends changed';
+  String get whiteboardChangedEnds => 'Hliðum eða endum breytt';
   @override
   String get whiteboardEmpty => 'Þessi tafla er tóm.';
   @override
   String get whiteboardUnreadable => 'Ekki tókst að lesa þessa töflu.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '"$name": a text was changed in two places. Both are kept, side by '
-      'side.';
+      '„$name“: texta var breytt á tveimur stöðum. Báðir eru geymdir, hlið við hlið.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Another program changed this whiteboard. That version is kept in '
-      'History.';
+      'Annað forrit breytti þessari töflu. Sú útgáfa er geymd í ferlinum.';
   @override
   String get whiteboardSaveFailed =>
-      'This whiteboard could not be saved. Niman will try again.';
+      'Ekki tókst að vista þessa töflu. Niman reynir aftur.';
   @override
   String get whiteboardGone =>
-      'This whiteboard is no longer on disk. What it holds is kept here.';
+      'Þessi tafla er ekki lengur á diskinum. Innihald hennar er geymt hér.';
   @override
-  String get whiteboardSaveAgain => 'Save again';
+  String get whiteboardSaveAgain => 'Vista aftur';
   @override
   String get whiteboardAddText => 'Bæta við textaspjaldi';
   @override
   String get whiteboardFit => 'Laga að skjánum';
   @override
-  String get whiteboardCards => 'Cards';
+  String get whiteboardCards => 'Spjöld';
   @override
-  String get whiteboardArrows => 'Arrows';
+  String get whiteboardArrows => 'Örvar';
   @override
   String get whiteboardTurnUndoNotice =>
-      'The card is text again; the note stays in the library.';
+      'Spjaldið er aftur texti; minnisblaðið er áfram í safninu.';
   @override
-  String get whiteboardOutsideGroups => 'Outside the groups';
+  String get whiteboardOutsideGroups => 'Utan hópa';
   @override
-  String get whiteboardNoteMissing => 'Note not found';
+  String get whiteboardNoteMissing => 'Minnisblað fannst ekki';
   @override
-  String get whiteboardLookFor => 'Look for it';
+  String get whiteboardLookFor => 'Leita að því';
   @override
-  String whiteboardInGroup(String group) => 'In $group';
+  String whiteboardInGroup(String group) => 'Í hópi: $group';
   @override
-  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  String whiteboardArrowTo(String names) => 'Ör að: $names';
   @override
-  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  String whiteboardArrowFrom(String names) => 'Ör frá: $names';
   @override
-  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  String whiteboardArrowBoth(String names) => 'Ör í báðar áttir: $names';
   @override
-  String whiteboardArrowLine(String names) => 'Line to $names';
+  String whiteboardArrowLine(String names) => 'Lína að: $names';
   @override
-  String get whiteboardConnectCard => 'Connect to another card';
+  String get whiteboardConnectCard => 'Tengja við annað spjald';
   @override
-  String get whiteboardMoveToGroup => 'Move to another group';
+  String get whiteboardMoveToGroup => 'Færa í annan hóp';
   @override
-  String get whiteboardAddToGroup => 'Add a card here';
+  String get whiteboardAddToGroup => 'Bæta við spjaldi hér';
   @override
-  String get whiteboardAddHere => 'Add in the middle of the screen';
+  String get whiteboardAddHere => 'Bæta við á miðjan skjáinn';
   @override
-  String get whiteboardAddLibraryNote => 'Note or file of the library';
+  String get whiteboardAddLibraryNote => 'Minnisblað eða skrá úr safninu';
   @override
-  String get whiteboardAddSystemFile => 'Picture or file';
+  String get whiteboardAddSystemFile => 'Mynd eða skrá';
   @override
-  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  String get whiteboardAddFromLibrary => 'Bæta við minnisblaði eða skrá';
   @override
-  String get whiteboardFindFile => 'Search notes and files';
+  String get whiteboardFindFile => 'Leita að minnisblöðum og skrám';
   @override
-  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  String get whiteboardAlreadyHere => 'Þegar á þessari töflu';
   @override
-  String get whiteboardEditText => 'Edit the text';
+  String get whiteboardEditText => 'Breyta textanum';
   @override
-  String get whiteboardFileMissing => 'File not found';
+  String get whiteboardFileMissing => 'Skrá fannst ekki';
   @override
-  String get whiteboardKindText => 'Text';
+  String get whiteboardKindText => 'Texti';
   @override
-  String get whiteboardKindNote => 'Note';
+  String get whiteboardKindNote => 'Minnisblað';
   @override
-  String get whiteboardKindPicture => 'Picture';
+  String get whiteboardKindPicture => 'Mynd';
   @override
-  String get whiteboardKindBook => 'Book';
+  String get whiteboardKindBook => 'Bók';
   @override
   String get whiteboardKindPdf => 'PDF';
   @override
-  String get whiteboardKindComic => 'Comic';
+  String get whiteboardKindComic => 'Myndasaga';
   @override
-  String get whiteboardKindAudio => 'Audio';
+  String get whiteboardKindAudio => 'Hljóð';
   @override
-  String get whiteboardKindVideo => 'Video';
+  String get whiteboardKindVideo => 'Myndband';
   @override
-  String get whiteboardKindWhiteboard => 'Whiteboard';
+  String get whiteboardKindWhiteboard => 'Tafla';
   @override
-  String get whiteboardKindFile => 'File';
+  String get whiteboardKindFile => 'Skrá';
   @override
-  String get whiteboardKindPage => 'Web page';
+  String get whiteboardKindPage => 'Vefsíða';
   @override
-  String get whiteboardKindGroup => 'Group';
+  String get whiteboardKindGroup => 'Hópur';
   @override
-  String get whiteboardKindOther => 'Card';
+  String get whiteboardKindOther => 'Spjald';
   @override
-  String get whiteboardEmptyText => 'Empty text';
+  String get whiteboardEmptyText => 'Tómur texti';
   @override
-  String get whiteboardUnnamedGroup => 'Group without a name';
+  String get whiteboardUnnamedGroup => 'Hópur án nafns';
   @override
-  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  String get whiteboardOpenAddressTitle => 'Opna með öðru forriti?';
   @override
   String get whiteboardOpenAddressBody =>
-      'This address is not a web page. Another app will open it:';
+      'Þetta veffang er ekki vefsíða. Annað forrit opnar það:';
   @override
-  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  String get whiteboardConnectPrompt => 'Ýttu á spjaldið sem örin liggur að';
   @override
-  String get whiteboardAddCard => 'Add';
+  String get whiteboardAddCard => 'Bæta við';
   @override
-  String get whiteboardGroupName => 'Name of the group';
+  String get whiteboardGroupName => 'Nafn hópsins';
   @override
-  String get whiteboardArrowLabel => 'Label of the arrow';
+  String get whiteboardArrowLabel => 'Merking örvarinnar';
   @override
-  String whiteboardArrowFromTo(String from, String to) =>
-      'Arrow from “$from” to “$to”';
+  String whiteboardArrowFromTo(String from, String to) => 'Ör: „$from“ → „$to“';
   @override
-  String get whiteboardArrowHeadStart => 'Head at the start';
+  String get whiteboardArrowHeadStart => 'Oddur í upphafi';
   @override
-  String get whiteboardArrowHeadEnd => 'Head at the end';
+  String get whiteboardArrowHeadEnd => 'Oddur í enda';
   @override
-  String get whiteboardConnect => 'Connect';
+  String get whiteboardConnect => 'Tengja';
   @override
-  String whiteboardConnectFrom(String name) => 'From “$name”';
+  String whiteboardConnectFrom(String name) => 'Frá: „$name“';
   @override
-  String get whiteboardBringToFront => 'Bring to front';
+  String get whiteboardBringToFront => 'Færa fremst';
   @override
-  String get whiteboardSendToBack => 'Send to back';
+  String get whiteboardSendToBack => 'Færa aftast';
   @override
-  String get whiteboardTurnIntoNote => 'Turn into a note';
+  String get whiteboardTurnIntoNote => 'Breyta í minnisblað';
   @override
-  String get whiteboardCopyCards => 'Copy the cards';
+  String get whiteboardCopyCards => 'Afrita spjöldin';
   @override
-  String get whiteboardPaste => 'Paste';
+  String get whiteboardPaste => 'Líma';
   @override
-  String get whiteboardColorCyan => 'Cyan';
+  String get whiteboardColorCyan => 'Blágrænn';
   @override
-  String get whiteboardZoomTo100 => 'Zoom to 100%';
+  String get whiteboardZoomTo100 => 'Aðdráttur í 100%';
   @override
-  String get whiteboardNameNewNote => 'Name of the note';
+  String get whiteboardNameNewNote => 'Nafn minnisblaðsins';
   @override
-  String get whiteboardWebAddress => 'Address of the page';
+  String get whiteboardWebAddress => 'Veffang síðunnar';
   @override
-  String get whiteboardSelectionLabel => 'What is selected';
+  String get whiteboardSelectionLabel => 'Það sem er valið';
   @override
   String get kanbanColumnTodo => 'Á döfinni';
   @override

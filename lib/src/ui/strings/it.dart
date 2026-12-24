@@ -6432,18 +6432,18 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardFit => 'Adatta allo schermo';
   @override
-  String get whiteboardCards => 'Cards';
+  String get whiteboardCards => 'Schede';
   @override
-  String get whiteboardArrows => 'Arrows';
+  String get whiteboardArrows => 'Frecce';
   @override
   String get whiteboardTurnUndoNotice =>
-      'The card is text again; the note stays in the library.';
+      'La scheda è di nuovo testo; la nota resta nella libreria.';
   @override
-  String get whiteboardOutsideGroups => 'Outside the groups';
+  String get whiteboardOutsideGroups => 'Fuori dai gruppi';
   @override
-  String get whiteboardNoteMissing => 'Note not found';
+  String get whiteboardNoteMissing => 'Nota non trovata';
   @override
-  String get whiteboardLookFor => 'Look for it';
+  String get whiteboardLookFor => 'Cercala';
   @override
   String whiteboardInGroup(String group) => 'In $group';
   @override
@@ -6513,7 +6513,7 @@ final class ItalianStrings extends Strings {
   String get whiteboardOpenAddressBody =>
       "Questo indirizzo non è una pagina web. Lo aprirà un'altra app:";
   @override
-  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  String get whiteboardConnectPrompt => 'Tocca la scheda a cui porta';
   @override
   String get whiteboardAddCard => 'Aggiungi';
   @override

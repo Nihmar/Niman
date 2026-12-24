@@ -5760,174 +5760,167 @@ final class JapaneseStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'マイホワイトボード';
   @override
-  String get whiteboardChangedSize => 'Resized';
+  String get whiteboardChangedSize => 'サイズを変更';
   @override
-  String get whiteboardChangedText => 'Text changed';
+  String get whiteboardChangedText => 'テキストを変更';
   @override
-  String get whiteboardChangedColor => 'Color changed';
+  String get whiteboardChangedColor => '色を変更';
   @override
-  String get whiteboardChangedName => 'Renamed';
+  String get whiteboardChangedName => '名前を変更';
   @override
-  String get whiteboardChangedFile => 'Another file';
+  String get whiteboardChangedFile => '別のファイル';
   @override
-  String get whiteboardChangedPart => 'Another part of the file';
+  String get whiteboardChangedPart => 'ファイルの別の部分';
   @override
-  String get whiteboardChangedAddress => 'Another address';
+  String get whiteboardChangedAddress => '別のアドレス';
   @override
-  String get whiteboardChangedBackground => 'Background changed';
+  String get whiteboardChangedBackground => '背景を変更';
   @override
-  String get whiteboardChangedKind => 'Another kind of card';
+  String get whiteboardChangedKind => '別の種類のカード';
   @override
-  String get whiteboardChangedOther => 'Other details changed';
+  String get whiteboardChangedOther => 'その他の詳細を変更';
   @override
-  String get whiteboardChangedLabel => 'Label changed';
+  String get whiteboardChangedLabel => 'ラベルを変更';
   @override
-  String get whiteboardChangedCards => 'Between other cards';
+  String get whiteboardChangedCards => '別のカードの間';
   @override
-  String get whiteboardChangedEnds => 'Sides or ends changed';
+  String get whiteboardChangedEnds => '辺または端を変更';
   @override
   String get whiteboardEmpty => 'このホワイトボードは空です。';
   @override
   String get whiteboardUnreadable => 'このホワイトボードを読み込めませんでした。';
   @override
   String whiteboardKeptTwice(String name) =>
-      '"$name": a text was changed in two places. Both are kept, side by '
-      'side.';
+      '「$name」: テキストが2か所で変更されました。両方を並べて残しています。';
   @override
   String get whiteboardChangedOnDisk =>
-      'Another program changed this whiteboard. That version is kept in '
-      'History.';
+      '別のプログラムがこのホワイトボードを変更しました。そのバージョンは履歴に残っています。';
   @override
-  String get whiteboardSaveFailed =>
-      'This whiteboard could not be saved. Niman will try again.';
+  String get whiteboardSaveFailed => 'このホワイトボードを保存できませんでした。Nimanがもう一度試します。';
   @override
-  String get whiteboardGone =>
-      'This whiteboard is no longer on disk. What it holds is kept here.';
+  String get whiteboardGone => 'このホワイトボードはディスク上にありません。内容はここに残っています。';
   @override
-  String get whiteboardSaveAgain => 'Save again';
+  String get whiteboardSaveAgain => 'もう一度保存';
   @override
   String get whiteboardAddText => 'テキストカードを追加';
   @override
   String get whiteboardFit => '画面に合わせる';
   @override
-  String get whiteboardCards => 'Cards';
+  String get whiteboardCards => 'カード';
   @override
-  String get whiteboardArrows => 'Arrows';
+  String get whiteboardArrows => '矢印';
   @override
-  String get whiteboardTurnUndoNotice =>
-      'The card is text again; the note stays in the library.';
+  String get whiteboardTurnUndoNotice => 'カードはテキストに戻りました。ノートはライブラリに残ります。';
   @override
-  String get whiteboardOutsideGroups => 'Outside the groups';
+  String get whiteboardOutsideGroups => 'グループの外';
   @override
-  String get whiteboardNoteMissing => 'Note not found';
+  String get whiteboardNoteMissing => 'ノートが見つかりません';
   @override
-  String get whiteboardLookFor => 'Look for it';
+  String get whiteboardLookFor => '探す';
   @override
-  String whiteboardInGroup(String group) => 'In $group';
+  String whiteboardInGroup(String group) => 'グループ: $group';
   @override
-  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  String whiteboardArrowTo(String names) => '矢印の先: $names';
   @override
-  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  String whiteboardArrowFrom(String names) => '矢印の元: $names';
   @override
-  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  String whiteboardArrowBoth(String names) => '双方向の矢印: $names';
   @override
-  String whiteboardArrowLine(String names) => 'Line to $names';
+  String whiteboardArrowLine(String names) => '線でつながる先: $names';
   @override
-  String get whiteboardConnectCard => 'Connect to another card';
+  String get whiteboardConnectCard => '別のカードとつなぐ';
   @override
-  String get whiteboardMoveToGroup => 'Move to another group';
+  String get whiteboardMoveToGroup => '別のグループへ移動';
   @override
-  String get whiteboardAddToGroup => 'Add a card here';
+  String get whiteboardAddToGroup => 'ここにカードを追加';
   @override
-  String get whiteboardAddHere => 'Add in the middle of the screen';
+  String get whiteboardAddHere => '画面の中央に追加';
   @override
-  String get whiteboardAddLibraryNote => 'Note or file of the library';
+  String get whiteboardAddLibraryNote => 'ライブラリのノートまたはファイル';
   @override
-  String get whiteboardAddSystemFile => 'Picture or file';
+  String get whiteboardAddSystemFile => '画像またはファイル';
   @override
-  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  String get whiteboardAddFromLibrary => 'ノートまたはファイルを追加';
   @override
-  String get whiteboardFindFile => 'Search notes and files';
+  String get whiteboardFindFile => 'ノートとファイルを検索';
   @override
-  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  String get whiteboardAlreadyHere => 'すでにこのホワイトボードにあります';
   @override
-  String get whiteboardEditText => 'Edit the text';
+  String get whiteboardEditText => 'テキストを編集';
   @override
-  String get whiteboardFileMissing => 'File not found';
+  String get whiteboardFileMissing => 'ファイルが見つかりません';
   @override
-  String get whiteboardKindText => 'Text';
+  String get whiteboardKindText => 'テキスト';
   @override
-  String get whiteboardKindNote => 'Note';
+  String get whiteboardKindNote => 'ノート';
   @override
-  String get whiteboardKindPicture => 'Picture';
+  String get whiteboardKindPicture => '画像';
   @override
-  String get whiteboardKindBook => 'Book';
+  String get whiteboardKindBook => '本';
   @override
   String get whiteboardKindPdf => 'PDF';
   @override
-  String get whiteboardKindComic => 'Comic';
+  String get whiteboardKindComic => 'コミック';
   @override
-  String get whiteboardKindAudio => 'Audio';
+  String get whiteboardKindAudio => '音声';
   @override
-  String get whiteboardKindVideo => 'Video';
+  String get whiteboardKindVideo => '動画';
   @override
-  String get whiteboardKindWhiteboard => 'Whiteboard';
+  String get whiteboardKindWhiteboard => 'ホワイトボード';
   @override
-  String get whiteboardKindFile => 'File';
+  String get whiteboardKindFile => 'ファイル';
   @override
-  String get whiteboardKindPage => 'Web page';
+  String get whiteboardKindPage => 'ウェブページ';
   @override
-  String get whiteboardKindGroup => 'Group';
+  String get whiteboardKindGroup => 'グループ';
   @override
-  String get whiteboardKindOther => 'Card';
+  String get whiteboardKindOther => 'カード';
   @override
-  String get whiteboardEmptyText => 'Empty text';
+  String get whiteboardEmptyText => '空のテキスト';
   @override
-  String get whiteboardUnnamedGroup => 'Group without a name';
+  String get whiteboardUnnamedGroup => '名前のないグループ';
   @override
-  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  String get whiteboardOpenAddressTitle => '別のアプリで開きますか？';
   @override
-  String get whiteboardOpenAddressBody =>
-      'This address is not a web page. Another app will open it:';
+  String get whiteboardOpenAddressBody => 'このアドレスはウェブページではありません。別のアプリで開きます:';
   @override
-  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  String get whiteboardConnectPrompt => '矢印の先のカードをタップ';
   @override
-  String get whiteboardAddCard => 'Add';
+  String get whiteboardAddCard => '追加';
   @override
-  String get whiteboardGroupName => 'Name of the group';
+  String get whiteboardGroupName => 'グループの名前';
   @override
-  String get whiteboardArrowLabel => 'Label of the arrow';
+  String get whiteboardArrowLabel => '矢印のラベル';
   @override
-  String whiteboardArrowFromTo(String from, String to) =>
-      'Arrow from “$from” to “$to”';
+  String whiteboardArrowFromTo(String from, String to) => '「$from」から「$to」への矢印';
   @override
-  String get whiteboardArrowHeadStart => 'Head at the start';
+  String get whiteboardArrowHeadStart => '始点に矢じり';
   @override
-  String get whiteboardArrowHeadEnd => 'Head at the end';
+  String get whiteboardArrowHeadEnd => '終点に矢じり';
   @override
-  String get whiteboardConnect => 'Connect';
+  String get whiteboardConnect => 'つなぐ';
   @override
-  String whiteboardConnectFrom(String name) => 'From “$name”';
+  String whiteboardConnectFrom(String name) => '「$name」から';
   @override
-  String get whiteboardBringToFront => 'Bring to front';
+  String get whiteboardBringToFront => '最前面へ移動';
   @override
-  String get whiteboardSendToBack => 'Send to back';
+  String get whiteboardSendToBack => '最背面へ移動';
   @override
-  String get whiteboardTurnIntoNote => 'Turn into a note';
+  String get whiteboardTurnIntoNote => 'ノートに変換';
   @override
-  String get whiteboardCopyCards => 'Copy the cards';
+  String get whiteboardCopyCards => 'カードをコピー';
   @override
-  String get whiteboardPaste => 'Paste';
+  String get whiteboardPaste => '貼り付け';
   @override
-  String get whiteboardColorCyan => 'Cyan';
+  String get whiteboardColorCyan => 'シアン';
   @override
-  String get whiteboardZoomTo100 => 'Zoom to 100%';
+  String get whiteboardZoomTo100 => '100%にズーム';
   @override
-  String get whiteboardNameNewNote => 'Name of the note';
+  String get whiteboardNameNewNote => 'ノートの名前';
   @override
-  String get whiteboardWebAddress => 'Address of the page';
+  String get whiteboardWebAddress => 'ページのアドレス';
   @override
-  String get whiteboardSelectionLabel => 'What is selected';
+  String get whiteboardSelectionLabel => '選択中の項目';
   @override
   String get kanbanColumnTodo => '未着手';
   @override

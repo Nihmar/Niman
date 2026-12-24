@@ -6524,31 +6524,31 @@ final class GreekStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'Ο πίνακας μου';
   @override
-  String get whiteboardChangedSize => 'Resized';
+  String get whiteboardChangedSize => 'Άλλαξε το μέγεθος';
   @override
-  String get whiteboardChangedText => 'Text changed';
+  String get whiteboardChangedText => 'Άλλαξε το κείμενο';
   @override
-  String get whiteboardChangedColor => 'Color changed';
+  String get whiteboardChangedColor => 'Άλλαξε το χρώμα';
   @override
-  String get whiteboardChangedName => 'Renamed';
+  String get whiteboardChangedName => 'Μετονομάστηκε';
   @override
-  String get whiteboardChangedFile => 'Another file';
+  String get whiteboardChangedFile => 'Άλλο αρχείο';
   @override
-  String get whiteboardChangedPart => 'Another part of the file';
+  String get whiteboardChangedPart => 'Άλλο μέρος του αρχείου';
   @override
-  String get whiteboardChangedAddress => 'Another address';
+  String get whiteboardChangedAddress => 'Άλλη διεύθυνση';
   @override
-  String get whiteboardChangedBackground => 'Background changed';
+  String get whiteboardChangedBackground => 'Άλλαξε το φόντο';
   @override
-  String get whiteboardChangedKind => 'Another kind of card';
+  String get whiteboardChangedKind => 'Άλλο είδος κάρτας';
   @override
-  String get whiteboardChangedOther => 'Other details changed';
+  String get whiteboardChangedOther => 'Άλλαξαν άλλα στοιχεία';
   @override
-  String get whiteboardChangedLabel => 'Label changed';
+  String get whiteboardChangedLabel => 'Άλλαξε η ετικέτα';
   @override
-  String get whiteboardChangedCards => 'Between other cards';
+  String get whiteboardChangedCards => 'Ανάμεσα σε άλλες κάρτες';
   @override
-  String get whiteboardChangedEnds => 'Sides or ends changed';
+  String get whiteboardChangedEnds => 'Άλλαξαν οι πλευρές ή τα άκρα';
   @override
   String get whiteboardEmpty => 'Αυτός ο πίνακας είναι άδειος.';
   @override
@@ -6556,143 +6556,142 @@ final class GreekStrings extends Strings {
       'Αυτός ο πίνακας δεν μπόρεσε να διαβαστεί.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '"$name": a text was changed in two places. Both are kept, side by '
-      'side.';
+      '«$name»: ένα κείμενο άλλαξε σε δύο σημεία. Διατηρούνται και τα δύο, το ένα δίπλα στο άλλο.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Another program changed this whiteboard. That version is kept in '
-      'History.';
+      'Άλλο πρόγραμμα άλλαξε αυτόν τον πίνακα. Εκείνη η έκδοση διατηρείται στο ιστορικό.';
   @override
   String get whiteboardSaveFailed =>
-      'This whiteboard could not be saved. Niman will try again.';
+      'Δεν ήταν δυνατή η αποθήκευση του πίνακα. Το Niman θα προσπαθήσει ξανά.';
   @override
   String get whiteboardGone =>
-      'This whiteboard is no longer on disk. What it holds is kept here.';
+      'Αυτός ο πίνακας δεν υπάρχει πια στον δίσκο. Το περιεχόμενό του διατηρείται εδώ.';
   @override
-  String get whiteboardSaveAgain => 'Save again';
+  String get whiteboardSaveAgain => 'Αποθήκευση ξανά';
   @override
   String get whiteboardAddText => 'Προσθήκη κάρτας κειμένου';
   @override
   String get whiteboardFit => 'Προσαρμογή στην οθόνη';
   @override
-  String get whiteboardCards => 'Cards';
+  String get whiteboardCards => 'Κάρτες';
   @override
-  String get whiteboardArrows => 'Arrows';
+  String get whiteboardArrows => 'Βέλη';
   @override
   String get whiteboardTurnUndoNotice =>
-      'The card is text again; the note stays in the library.';
+      'Η κάρτα είναι ξανά κείμενο· η σημείωση μένει στη βιβλιοθήκη.';
   @override
-  String get whiteboardOutsideGroups => 'Outside the groups';
+  String get whiteboardOutsideGroups => 'Εκτός ομάδων';
   @override
-  String get whiteboardNoteMissing => 'Note not found';
+  String get whiteboardNoteMissing => 'Η σημείωση δεν βρέθηκε';
   @override
-  String get whiteboardLookFor => 'Look for it';
+  String get whiteboardLookFor => 'Αναζήτησέ την';
   @override
-  String whiteboardInGroup(String group) => 'In $group';
+  String whiteboardInGroup(String group) => 'Στην ομάδα: $group';
   @override
-  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  String whiteboardArrowTo(String names) => 'Βέλος προς: $names';
   @override
-  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  String whiteboardArrowFrom(String names) => 'Βέλος από: $names';
   @override
-  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  String whiteboardArrowBoth(String names) =>
+      'Βέλος και προς τις δύο κατευθύνσεις: $names';
   @override
-  String whiteboardArrowLine(String names) => 'Line to $names';
+  String whiteboardArrowLine(String names) => 'Γραμμή προς: $names';
   @override
-  String get whiteboardConnectCard => 'Connect to another card';
+  String get whiteboardConnectCard => 'Σύνδεση με άλλη κάρτα';
   @override
-  String get whiteboardMoveToGroup => 'Move to another group';
+  String get whiteboardMoveToGroup => 'Μετακίνηση σε άλλη ομάδα';
   @override
-  String get whiteboardAddToGroup => 'Add a card here';
+  String get whiteboardAddToGroup => 'Προσθήκη κάρτας εδώ';
   @override
-  String get whiteboardAddHere => 'Add in the middle of the screen';
+  String get whiteboardAddHere => 'Προσθήκη στο κέντρο της οθόνης';
   @override
-  String get whiteboardAddLibraryNote => 'Note or file of the library';
+  String get whiteboardAddLibraryNote => 'Σημείωση ή αρχείο της βιβλιοθήκης';
   @override
-  String get whiteboardAddSystemFile => 'Picture or file';
+  String get whiteboardAddSystemFile => 'Εικόνα ή αρχείο';
   @override
-  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  String get whiteboardAddFromLibrary => 'Προσθήκη σημείωσης ή αρχείου';
   @override
-  String get whiteboardFindFile => 'Search notes and files';
+  String get whiteboardFindFile => 'Αναζήτηση σημειώσεων και αρχείων';
   @override
-  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  String get whiteboardAlreadyHere => 'Υπάρχει ήδη σε αυτόν τον πίνακα';
   @override
-  String get whiteboardEditText => 'Edit the text';
+  String get whiteboardEditText => 'Επεξεργασία του κειμένου';
   @override
-  String get whiteboardFileMissing => 'File not found';
+  String get whiteboardFileMissing => 'Το αρχείο δεν βρέθηκε';
   @override
-  String get whiteboardKindText => 'Text';
+  String get whiteboardKindText => 'Κείμενο';
   @override
-  String get whiteboardKindNote => 'Note';
+  String get whiteboardKindNote => 'Σημείωση';
   @override
-  String get whiteboardKindPicture => 'Picture';
+  String get whiteboardKindPicture => 'Εικόνα';
   @override
-  String get whiteboardKindBook => 'Book';
+  String get whiteboardKindBook => 'Βιβλίο';
   @override
   String get whiteboardKindPdf => 'PDF';
   @override
-  String get whiteboardKindComic => 'Comic';
+  String get whiteboardKindComic => 'Κόμικ';
   @override
-  String get whiteboardKindAudio => 'Audio';
+  String get whiteboardKindAudio => 'Ήχος';
   @override
-  String get whiteboardKindVideo => 'Video';
+  String get whiteboardKindVideo => 'Βίντεο';
   @override
-  String get whiteboardKindWhiteboard => 'Whiteboard';
+  String get whiteboardKindWhiteboard => 'Πίνακας';
   @override
-  String get whiteboardKindFile => 'File';
+  String get whiteboardKindFile => 'Αρχείο';
   @override
-  String get whiteboardKindPage => 'Web page';
+  String get whiteboardKindPage => 'Ιστοσελίδα';
   @override
-  String get whiteboardKindGroup => 'Group';
+  String get whiteboardKindGroup => 'Ομάδα';
   @override
-  String get whiteboardKindOther => 'Card';
+  String get whiteboardKindOther => 'Κάρτα';
   @override
-  String get whiteboardEmptyText => 'Empty text';
+  String get whiteboardEmptyText => 'Κενό κείμενο';
   @override
-  String get whiteboardUnnamedGroup => 'Group without a name';
+  String get whiteboardUnnamedGroup => 'Ομάδα χωρίς όνομα';
   @override
-  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  String get whiteboardOpenAddressTitle => 'Άνοιγμα με άλλη εφαρμογή;';
   @override
   String get whiteboardOpenAddressBody =>
-      'This address is not a web page. Another app will open it:';
+      'Αυτή η διεύθυνση δεν είναι ιστοσελίδα. Θα την ανοίξει άλλη εφαρμογή:';
   @override
-  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  String get whiteboardConnectPrompt => 'Πάτησε την κάρτα στην οποία οδηγεί';
   @override
-  String get whiteboardAddCard => 'Add';
+  String get whiteboardAddCard => 'Προσθήκη';
   @override
-  String get whiteboardGroupName => 'Name of the group';
+  String get whiteboardGroupName => 'Όνομα της ομάδας';
   @override
-  String get whiteboardArrowLabel => 'Label of the arrow';
+  String get whiteboardArrowLabel => 'Ετικέτα του βέλους';
   @override
   String whiteboardArrowFromTo(String from, String to) =>
-      'Arrow from “$from” to “$to”';
+      'Βέλος: «$from» → «$to»';
   @override
-  String get whiteboardArrowHeadStart => 'Head at the start';
+  String get whiteboardArrowHeadStart => 'Αιχμή στην αρχή';
   @override
-  String get whiteboardArrowHeadEnd => 'Head at the end';
+  String get whiteboardArrowHeadEnd => 'Αιχμή στο τέλος';
   @override
-  String get whiteboardConnect => 'Connect';
+  String get whiteboardConnect => 'Σύνδεση';
   @override
-  String whiteboardConnectFrom(String name) => 'From “$name”';
+  String whiteboardConnectFrom(String name) => 'Από: «$name»';
   @override
-  String get whiteboardBringToFront => 'Bring to front';
+  String get whiteboardBringToFront => 'Μεταφορά μπροστά';
   @override
-  String get whiteboardSendToBack => 'Send to back';
+  String get whiteboardSendToBack => 'Μεταφορά πίσω';
   @override
-  String get whiteboardTurnIntoNote => 'Turn into a note';
+  String get whiteboardTurnIntoNote => 'Μετατροπή σε σημείωση';
   @override
-  String get whiteboardCopyCards => 'Copy the cards';
+  String get whiteboardCopyCards => 'Αντιγραφή των καρτών';
   @override
-  String get whiteboardPaste => 'Paste';
+  String get whiteboardPaste => 'Επικόλληση';
   @override
-  String get whiteboardColorCyan => 'Cyan';
+  String get whiteboardColorCyan => 'Κυανό';
   @override
-  String get whiteboardZoomTo100 => 'Zoom to 100%';
+  String get whiteboardZoomTo100 => 'Ζουμ στο 100%';
   @override
-  String get whiteboardNameNewNote => 'Name of the note';
+  String get whiteboardNameNewNote => 'Όνομα της σημείωσης';
   @override
-  String get whiteboardWebAddress => 'Address of the page';
+  String get whiteboardWebAddress => 'Διεύθυνση της σελίδας';
   @override
-  String get whiteboardSelectionLabel => 'What is selected';
+  String get whiteboardSelectionLabel => 'Τι είναι επιλεγμένο';
   @override
   String get kanbanColumnTodo => 'Προς εκτέλεση';
   @override

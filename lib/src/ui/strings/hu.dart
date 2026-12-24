@@ -6332,174 +6332,172 @@ final class HungarianStrings extends Strings {
   @override
   String get newWhiteboardDefault => 'Az én táblám';
   @override
-  String get whiteboardChangedSize => 'Resized';
+  String get whiteboardChangedSize => 'Átméretezve';
   @override
-  String get whiteboardChangedText => 'Text changed';
+  String get whiteboardChangedText => 'Szöveg módosítva';
   @override
-  String get whiteboardChangedColor => 'Color changed';
+  String get whiteboardChangedColor => 'Szín módosítva';
   @override
-  String get whiteboardChangedName => 'Renamed';
+  String get whiteboardChangedName => 'Átnevezve';
   @override
-  String get whiteboardChangedFile => 'Another file';
+  String get whiteboardChangedFile => 'Másik fájl';
   @override
-  String get whiteboardChangedPart => 'Another part of the file';
+  String get whiteboardChangedPart => 'A fájl másik része';
   @override
-  String get whiteboardChangedAddress => 'Another address';
+  String get whiteboardChangedAddress => 'Másik cím';
   @override
-  String get whiteboardChangedBackground => 'Background changed';
+  String get whiteboardChangedBackground => 'Háttér módosítva';
   @override
-  String get whiteboardChangedKind => 'Another kind of card';
+  String get whiteboardChangedKind => 'Másfajta kártya';
   @override
-  String get whiteboardChangedOther => 'Other details changed';
+  String get whiteboardChangedOther => 'Egyéb adatok módosítva';
   @override
-  String get whiteboardChangedLabel => 'Label changed';
+  String get whiteboardChangedLabel => 'Felirat módosítva';
   @override
-  String get whiteboardChangedCards => 'Between other cards';
+  String get whiteboardChangedCards => 'Más kártyák között';
   @override
-  String get whiteboardChangedEnds => 'Sides or ends changed';
+  String get whiteboardChangedEnds => 'Oldalak vagy végek módosítva';
   @override
   String get whiteboardEmpty => 'Ez a tábla üres.';
   @override
   String get whiteboardUnreadable => 'Ez a tábla nem olvasható.';
   @override
   String whiteboardKeptTwice(String name) =>
-      '"$name": a text was changed in two places. Both are kept, side by '
-      'side.';
+      '„$name”: egy szöveg két helyen módosult. Mindkettő megmaradt, egymás mellett.';
   @override
   String get whiteboardChangedOnDisk =>
-      'Another program changed this whiteboard. That version is kept in '
-      'History.';
+      'Egy másik program módosította ezt a táblát. Az a változat megmaradt az előzményekben.';
   @override
   String get whiteboardSaveFailed =>
-      'This whiteboard could not be saved. Niman will try again.';
+      'A táblát nem sikerült menteni. A Niman újra megpróbálja.';
   @override
   String get whiteboardGone =>
-      'This whiteboard is no longer on disk. What it holds is kept here.';
+      'Ez a tábla már nincs a lemezen. A tartalma itt megmarad.';
   @override
-  String get whiteboardSaveAgain => 'Save again';
+  String get whiteboardSaveAgain => 'Mentés újra';
   @override
   String get whiteboardAddText => 'Szövegkártya hozzáadása';
   @override
   String get whiteboardFit => 'Illesztés a képernyőhöz';
   @override
-  String get whiteboardCards => 'Cards';
+  String get whiteboardCards => 'Kártyák';
   @override
-  String get whiteboardArrows => 'Arrows';
+  String get whiteboardArrows => 'Nyilak';
   @override
   String get whiteboardTurnUndoNotice =>
-      'The card is text again; the note stays in the library.';
+      'A kártya ismét szöveg; a jegyzet a könyvtárban marad.';
   @override
-  String get whiteboardOutsideGroups => 'Outside the groups';
+  String get whiteboardOutsideGroups => 'Csoportokon kívül';
   @override
-  String get whiteboardNoteMissing => 'Note not found';
+  String get whiteboardNoteMissing => 'A jegyzet nem található';
   @override
-  String get whiteboardLookFor => 'Look for it';
+  String get whiteboardLookFor => 'Megkeresés';
   @override
-  String whiteboardInGroup(String group) => 'In $group';
+  String whiteboardInGroup(String group) => 'Csoport: $group';
   @override
-  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  String whiteboardArrowTo(String names) => 'Nyíl ide: $names';
   @override
-  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  String whiteboardArrowFrom(String names) => 'Nyíl innen: $names';
   @override
-  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  String whiteboardArrowBoth(String names) => 'Kétirányú nyíl: $names';
   @override
-  String whiteboardArrowLine(String names) => 'Line to $names';
+  String whiteboardArrowLine(String names) => 'Vonal ide: $names';
   @override
-  String get whiteboardConnectCard => 'Connect to another card';
+  String get whiteboardConnectCard => 'Összekötés másik kártyával';
   @override
-  String get whiteboardMoveToGroup => 'Move to another group';
+  String get whiteboardMoveToGroup => 'Áthelyezés másik csoportba';
   @override
-  String get whiteboardAddToGroup => 'Add a card here';
+  String get whiteboardAddToGroup => 'Kártya hozzáadása ide';
   @override
-  String get whiteboardAddHere => 'Add in the middle of the screen';
+  String get whiteboardAddHere => 'Hozzáadás a képernyő közepére';
   @override
-  String get whiteboardAddLibraryNote => 'Note or file of the library';
+  String get whiteboardAddLibraryNote => 'Jegyzet vagy fájl a könyvtárból';
   @override
-  String get whiteboardAddSystemFile => 'Picture or file';
+  String get whiteboardAddSystemFile => 'Kép vagy fájl';
   @override
-  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  String get whiteboardAddFromLibrary => 'Jegyzet vagy fájl hozzáadása';
   @override
-  String get whiteboardFindFile => 'Search notes and files';
+  String get whiteboardFindFile => 'Jegyzetek és fájlok keresése';
   @override
-  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  String get whiteboardAlreadyHere => 'Már ezen a táblán van';
   @override
-  String get whiteboardEditText => 'Edit the text';
+  String get whiteboardEditText => 'Szöveg szerkesztése';
   @override
-  String get whiteboardFileMissing => 'File not found';
+  String get whiteboardFileMissing => 'A fájl nem található';
   @override
-  String get whiteboardKindText => 'Text';
+  String get whiteboardKindText => 'Szöveg';
   @override
-  String get whiteboardKindNote => 'Note';
+  String get whiteboardKindNote => 'Jegyzet';
   @override
-  String get whiteboardKindPicture => 'Picture';
+  String get whiteboardKindPicture => 'Kép';
   @override
-  String get whiteboardKindBook => 'Book';
+  String get whiteboardKindBook => 'Könyv';
   @override
   String get whiteboardKindPdf => 'PDF';
   @override
-  String get whiteboardKindComic => 'Comic';
+  String get whiteboardKindComic => 'Képregény';
   @override
-  String get whiteboardKindAudio => 'Audio';
+  String get whiteboardKindAudio => 'Hang';
   @override
-  String get whiteboardKindVideo => 'Video';
+  String get whiteboardKindVideo => 'Videó';
   @override
-  String get whiteboardKindWhiteboard => 'Whiteboard';
+  String get whiteboardKindWhiteboard => 'Tábla';
   @override
-  String get whiteboardKindFile => 'File';
+  String get whiteboardKindFile => 'Fájl';
   @override
-  String get whiteboardKindPage => 'Web page';
+  String get whiteboardKindPage => 'Weboldal';
   @override
-  String get whiteboardKindGroup => 'Group';
+  String get whiteboardKindGroup => 'Csoport';
   @override
-  String get whiteboardKindOther => 'Card';
+  String get whiteboardKindOther => 'Kártya';
   @override
-  String get whiteboardEmptyText => 'Empty text';
+  String get whiteboardEmptyText => 'Üres szöveg';
   @override
-  String get whiteboardUnnamedGroup => 'Group without a name';
+  String get whiteboardUnnamedGroup => 'Névtelen csoport';
   @override
-  String get whiteboardOpenAddressTitle => 'Open with another app?';
+  String get whiteboardOpenAddressTitle => 'Megnyitás másik alkalmazással?';
   @override
   String get whiteboardOpenAddressBody =>
-      'This address is not a web page. Another app will open it:';
+      'Ez a cím nem weboldal. Egy másik alkalmazás nyitja meg:';
   @override
-  String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  String get whiteboardConnectPrompt => 'Koppints a kártyára, amelyhez vezet';
   @override
-  String get whiteboardAddCard => 'Add';
+  String get whiteboardAddCard => 'Hozzáadás';
   @override
-  String get whiteboardGroupName => 'Name of the group';
+  String get whiteboardGroupName => 'A csoport neve';
   @override
-  String get whiteboardArrowLabel => 'Label of the arrow';
+  String get whiteboardArrowLabel => 'A nyíl felirata';
   @override
   String whiteboardArrowFromTo(String from, String to) =>
-      'Arrow from “$from” to “$to”';
+      'Nyíl: „$from” → „$to”';
   @override
-  String get whiteboardArrowHeadStart => 'Head at the start';
+  String get whiteboardArrowHeadStart => 'Nyílhegy az elején';
   @override
-  String get whiteboardArrowHeadEnd => 'Head at the end';
+  String get whiteboardArrowHeadEnd => 'Nyílhegy a végén';
   @override
-  String get whiteboardConnect => 'Connect';
+  String get whiteboardConnect => 'Összekötés';
   @override
-  String whiteboardConnectFrom(String name) => 'From “$name”';
+  String whiteboardConnectFrom(String name) => 'Innen: „$name”';
   @override
-  String get whiteboardBringToFront => 'Bring to front';
+  String get whiteboardBringToFront => 'Előtérbe hozás';
   @override
-  String get whiteboardSendToBack => 'Send to back';
+  String get whiteboardSendToBack => 'Háttérbe küldés';
   @override
-  String get whiteboardTurnIntoNote => 'Turn into a note';
+  String get whiteboardTurnIntoNote => 'Jegyzetté alakítás';
   @override
-  String get whiteboardCopyCards => 'Copy the cards';
+  String get whiteboardCopyCards => 'Kártyák másolása';
   @override
-  String get whiteboardPaste => 'Paste';
+  String get whiteboardPaste => 'Beillesztés';
   @override
-  String get whiteboardColorCyan => 'Cyan';
+  String get whiteboardColorCyan => 'Cián';
   @override
-  String get whiteboardZoomTo100 => 'Zoom to 100%';
+  String get whiteboardZoomTo100 => 'Nagyítás 100%-ra';
   @override
-  String get whiteboardNameNewNote => 'Name of the note';
+  String get whiteboardNameNewNote => 'A jegyzet neve';
   @override
-  String get whiteboardWebAddress => 'Address of the page';
+  String get whiteboardWebAddress => 'Az oldal címe';
   @override
-  String get whiteboardSelectionLabel => 'What is selected';
+  String get whiteboardSelectionLabel => 'Kijelölt elemek';
   @override
   String get kanbanColumnTodo => 'Teendő';
   @override
