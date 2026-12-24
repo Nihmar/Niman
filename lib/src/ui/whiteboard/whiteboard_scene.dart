@@ -9,10 +9,30 @@ import 'dart:ui' show Offset, Rect;
 import 'package:niman/src/ui/whiteboard/whiteboard_arrow_shape.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_index.dart';
+import 'package:path/path.dart' as p;
 
 /// The box [node] takes, in whiteboard units.
 Rect whiteboardRectOf(WhiteboardNode node) =>
     Rect.fromLTWH(node.x, node.y, node.width, node.height);
+
+/// What the card [node] is called: the first line of a text, a file's name, a
+/// page's address, a group's label. Empty for one that has none.
+String whiteboardCardName(WhiteboardNode node) => switch (node.type) {
+  'text' =>
+    (node.text ?? '')
+            .split('\n')
+            .map((line) => line.replaceFirst(_marks, '').trim())
+            .where((line) => line.isNotEmpty)
+            .firstOrNull ??
+        '',
+  'file' => p.posix.basenameWithoutExtension(node.file ?? ''),
+  'link' => node.url ?? '',
+  _ => node.label ?? '',
+};
+
+/// What starts a line of Markdown and is not read: a heading's hashes, a
+/// quote's or a list's mark.
+final RegExp _marks = RegExp(r'^\s*(?:#{1,6}|>|[-*+])\s+');
 
 /// An arrow with both its cards there, and its line where they rest.
 typedef WhiteboardArrow = ({

@@ -1,0 +1,181 @@
+/// What is done to a card or an arrow through a question or the library
+/// (#1610): opening it, naming it, making a note of it.
+library;
+
+import 'package:flutter/material.dart';
+import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_adding.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_ask.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_controller.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_text_dialog.dart';
+import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:path/path.dart' as p;
+import 'package:url_launcher/url_launcher.dart';
+
+/// The commands of one open whiteboard that take more than the file.
+final class WhiteboardFlows {
+  /// Works on [controller], asking through [ask], in the library at [root].
+  const new({required this.controller, required this.ask, required this.root});
+
+  /// The whiteboard.
+  final WhiteboardController controller;
+
+  /// The questions.
+  final WhiteboardAsk ask;
+
+  /// The library's folder, or null outside one.
+  final String? Function() root;
+
+  static const _log = AppLogger(name: 'whiteboard');
+
+  /// Opens or edits what is selected, by what it is.
+  Future<void> activate() async {
+    final scene = controller.scene;
+    if (scene == null) return;
+    if (controller.selection.arrow case final arrow?) {
+      return await labelArrow(arrow);
+    }
+    final node = scene.nodes[controller.selection.single];
+    if (node != null) await open(node);
+  }
+
+  /// Opens the note, the file or the page of [node]; edits a text; names a
+  /// group.
+  Future<void> open(WhiteboardNode node) async {
+    switch (node.type) {
+      case 'text':
+        controller.startWriting(node.id);
+      case 'group':
+        await nameGroup(node);
+      case 'file':
+        final file = node.file ?? '';
+        if (file.isEmpty) return;
+        ask.services().onOpenNote?.call(
+          file,
+          node.subpath?.replaceFirst('#', ''),
+        );
+      case 'link':
+        await _launch(node.url ?? '');
+    }
+  }
+
+  Future<void> _launch(String url) async {
+    try {
+      if (WhiteboardAdding.opens(url) && await launchUrl(Uri.parse(url))) {
+        return;
+      }
+    } on Object catch (error) {
+      _log.warning('page not opened: $error');
+    }
+    ask.say('whiteboard-page-failed', AppStrings.openLinkFailed);
+  }
+
+  /// Asks the name of the group [node].
+  Future<void> nameGroup(WhiteboardNode node) async {
+    final name = await ask.line(
+      name: 'group',
+      title: AppStrings.whiteboardGroupName,
+      initial: node.label ?? '',
+    );
+    if (name != null) controller.commands.nameGroup(node.id, name);
+  }
+
+  /// Asks the label of the arrow [id].
+  Future<void> labelArrow(String id) async {
+    final label = await ask.line(
+      name: 'arrow',
+      title: AppStrings.whiteboardArrowLabel,
+      initial: controller.scene?.arrow(id)?.edge.label ?? '',
+    );
+    if (label != null) controller.commands.labelArrow(id, label);
+  }
+
+  /// Edits the text of [node] in a dialog: the List's way.
+  Future<void> editText(WhiteboardNode node) async {
+    final context = ask.context();
+    if (context == null || !node.isText) return;
+    final text = await showDialog<String>(
+      context: context,
+      builder: (_) => WhiteboardTextCardDialog(text: node.text ?? ''),
+    );
+    if (text != null && !ask.gone) {
+      controller.commands.write(node.id, text, remember: true);
+    }
+  }
+
+  /// Chooses again the note of a card whose note has gone.
+  Future<void> lookFor(WhiteboardNode node) async {
+    final path = await ask.note();
+    if (path != null) {
+      controller.commands.setFile(node.id, path);
+    }
+  }
+
+  /// Makes a note of the text card [node], beside the whiteboard, and shows it
+  /// on the card.
+  Future<void> turnIntoNote(WhiteboardNode node) async {
+    final create = ask.services().createMissingNote;
+    final save = ask.services().saveNote;
+    final write = ask.services().writeNote;
+    if (create == null || (save == null && write == null)) return;
+    controller.selection.stopEditing();
+    final text = controller.scene?.nodes[node.id]?.text ?? '';
+    final title = whiteboardCardName(node);
+    try {
+      final path = await create(
+        ask.beside(title.isEmpty ? AppStrings.newNoteTitle : title),
+      );
+      final root = this.root();
+      final at = root == null ? path : p.join(root, p.joinAll(path.split('/')));
+      // Written before the card gives its text up: a note that could not be
+      // saved loses nothing.
+      if (save != null) {
+        await save(at, text, editSession: 2);
+      } else {
+        await write!(at, text);
+      }
+      if (!ask.gone) controller.commands.turnIntoFile(node.id, path);
+    } on Object catch (error) {
+      _log.warning('text not made a note: $error');
+      ask.say('whiteboard-note-failed', AppStrings.attachFailed(title));
+    }
+  }
+
+  /// Takes back the last edit, saying what it leaves behind.
+  void undo() {
+    if (!controller.commands.undo()) return;
+    ask.say('whiteboard-turn-undo-notice', AppStrings.whiteboardTurnUndoNotice);
+  }
+
+  /// Asks which group the card [node] goes to.
+  Future<void> moveToGroup(WhiteboardNode node) async {
+    final context = ask.context();
+    final groups = controller.scene?.groups;
+    if (context == null || groups == null) return;
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        key: const Key('whiteboard-move-dialog'),
+        title: Text(AppStrings.actionMove),
+        children: [
+          for (final group in groups)
+            if (group.id != node.id)
+              SimpleDialogOption(
+                key: Key('whiteboard-move-group-${group.id}'),
+                onPressed: () => Navigator.pop(context, group.id),
+                child: Text(group.label ?? AppStrings.whiteboardAddGroup),
+              ),
+          SimpleDialogOption(
+            key: const Key('whiteboard-move-outside'),
+            onPressed: () => Navigator.pop(context, ''),
+            child: Text(AppStrings.whiteboardOutsideGroups),
+          ),
+        ],
+      ),
+    );
+    if (picked == null || ask.gone) return;
+    controller.commands.moveInto(node.id, picked.isEmpty ? null : picked);
+  }
+}

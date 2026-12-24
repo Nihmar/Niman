@@ -147,3 +147,6 @@ final class WhiteboardViewport extends ChangeNotifier {
     if (by != Offset.zero) panBy(by);
   }
 }
+
+/// How much nearer one press of a zoom button or key goes.
+const double whiteboardZoomStep = 1.25;

@@ -113,8 +113,8 @@ WhiteboardKeyCommand? whiteboardKeyCommand(
       _ => null,
     };
   }
-  if (whiteboardArrowKey(key) != null) return WhiteboardKeyCommand.move;
   if (alt) return null;
+  if (whiteboardArrowKey(key) != null) return WhiteboardKeyCommand.move;
   return switch (key) {
     LogicalKeyboardKey.tab when shift => WhiteboardKeyCommand.previous,
     LogicalKeyboardKey.tab => WhiteboardKeyCommand.next,

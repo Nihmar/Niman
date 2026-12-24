@@ -2,7 +2,8 @@
 /// and `#RRGGBB`.
 library;
 
-import 'dart:ui' show Color;
+import 'package:flutter/material.dart' show Color, ColorScheme;
+import 'package:niman/src/ui/strings.dart';
 
 /// The colour [value] names, or null for none or one this version does not
 /// know. The presets are JSON Canvas's: 1 red, 2 orange, 3 yellow, 4 green,
@@ -28,4 +29,28 @@ Color? whiteboardColor(String? value) {
     if (rgb != null) return Color(0xFF000000 | rgb);
   }
   return null;
+}
+
+/// The names of the presets, in their order: what a menu lists and a screen
+/// reader says.
+Map<String, String> get whiteboardColorNames => {
+  '1': AppStrings.diagramBuilderColourRed,
+  '2': AppStrings.diagramBuilderColourOrange,
+  '3': AppStrings.diagramBuilderColourYellow,
+  '4': AppStrings.diagramBuilderColourGreen,
+  '5': AppStrings.whiteboardColorCyan,
+  '6': AppStrings.diagramBuilderColourPurple,
+};
+
+/// What a card or a group of the colour [value] is filled with.
+Color whiteboardFill(String? value, ColorScheme scheme, {required bool group}) {
+  final tint = whiteboardColor(value);
+  if (group) {
+    return tint == null
+        ? scheme.surfaceContainerLow.withValues(alpha: 0.55)
+        : tint.withValues(alpha: 0.16);
+  }
+  return tint == null
+      ? scheme.surfaceContainerHighest
+      : Color.alphaBlend(tint.withValues(alpha: 0.22), scheme.surface);
 }
