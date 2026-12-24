@@ -121,14 +121,13 @@ extension _WhiteboardEditing on _WhiteboardPaneState {
   Future<void> _activateNode(WhiteboardNode node) async {
     if (node.isText) {
       await _editText(node);
-    } else if (node.isLink) {
-      final url = Uri.tryParse(node.url ?? '');
-      if (url != null && url.hasScheme) await launchUrl(url);
-    } else if (node.isFile) {
-      final file = node.file ?? '';
-      if (file.isEmpty) return;
-      final anchor = node.subpath?.replaceFirst('#', '');
-      widget.services.onOpenNote?.call(file, anchor);
+    } else {
+      await openWhiteboardNode(
+        context,
+        node,
+        sources: _sources,
+        services: widget.services,
+      );
     }
   }
 
@@ -297,6 +296,8 @@ extension _WhiteboardEditing on _WhiteboardPaneState {
     final path = await showWhiteboardNotePicker(
       context,
       findNotes: widget.services.findNotes,
+      recent: widget.services.recentFiles,
+      exclude: widget.libraryPath,
       present: {
         for (final node in doc?.nodes ?? const <WhiteboardNode>[])
           if (node.isFile && node.file != null) node.file!,
@@ -418,6 +419,9 @@ extension _WhiteboardEditing on _WhiteboardPaneState {
     final path = await showWhiteboardNotePicker(
       context,
       findNotes: widget.services.findNotes,
+      recent: widget.services.recentFiles,
+      exclude: widget.libraryPath,
+      title: AppStrings.whiteboardLookFor,
     );
     if (path == null || !mounted) return;
     final text = _session.text;

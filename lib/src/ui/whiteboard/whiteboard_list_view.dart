@@ -3,15 +3,20 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_card_sources.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_list_command.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_list_row_view.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
-import 'package:path/path.dart' as p;
+import 'package:niman/src/whiteboard/whiteboard_list_rows.dart';
 
-/// The List of the whiteboard: cards grouped by the group that holds them,
-/// arrows written out, each row tapping to open and with a menu to edit,
-/// connect or delete.
-final class WhiteboardListView extends StatelessWidget {
+/// The List of the whiteboard: its cards under the group that holds them, in
+/// the order they are read, each with its arrows, tapped to open and with a
+/// menu of what else can be done.
+///
+/// Only the rows on screen are built, and the rows are worked out again only
+/// for another document. A command whose callback is null is not offered.
+final class WhiteboardListView extends StatefulWidget {
   /// The list of the document.
   const new({
     required this.doc,
@@ -20,7 +25,11 @@ final class WhiteboardListView extends StatelessWidget {
     required this.onDelete,
     required this.onConnect,
     this.onMove,
+    this.onRenameGroup,
+    this.onDeleteGroup,
+    this.onAdd,
     this.connectFrom,
+    this.sources,
     super.key,
   });
 
@@ -36,267 +45,138 @@ final class WhiteboardListView extends StatelessWidget {
   /// Removes a card.
   final ValueChanged<WhiteboardNode> onDelete;
 
-  /// Starts connecting a card to another card.
+  /// Starts connecting a card or a group to another, and ends it at the one
+  /// tapped while [connectFrom] is set.
   final ValueChanged<WhiteboardNode> onConnect;
 
-  /// Moves a card into another group or out of all of them; null hides the
-  /// command.
+  /// Moves a card into another group or out of all of them.
   final ValueChanged<WhiteboardNode>? onMove;
+
+  /// Renames a group.
+  final ValueChanged<WhiteboardNode>? onRenameGroup;
+
+  /// Deletes a group.
+  final ValueChanged<WhiteboardNode>? onDeleteGroup;
+
+  /// Adds a card in a group.
+  final ValueChanged<WhiteboardNode>? onAdd;
 
   /// The card waiting for the second end of an arrow, if any.
   final String? connectFrom;
 
+  /// Where the cards find their files: a note's first line, a missing file.
+  final WhiteboardCardSources? sources;
+
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final groups = [
-      for (final node in doc.nodes)
-        if (node.isGroup) node,
-    ];
-    final sections = <(String, List<WhiteboardNode>)>[];
-    final grouped = <String>{};
-    for (final group in groups) {
-      final inside = [
-        for (final node in doc.nodes)
-          if (!node.isGroup && _inGroup(group, node)) node,
-      ];
-      if (inside.isEmpty) continue;
-      grouped.addAll(inside.map((n) => n.id));
-      sections.add((group.label ?? '', inside));
-    }
-    final rest = [
-      for (final node in doc.nodes)
-        if (!node.isGroup && !grouped.contains(node.id)) node,
-    ];
-    if (rest.isNotEmpty) {
-      sections.add((AppStrings.whiteboardOutsideGroups, rest));
-    }
-
-    final names = {for (final node in doc.nodes) node.id: _nameOf(node)};
-    return ListView(
-      key: const Key('whiteboard-list'),
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
-      children: [
-        for (final (title, nodes) in sections) ...[
-          Padding(
-            padding: const EdgeInsets.only(top: 8, bottom: 4),
-            child: Text(
-              title,
-              style: theme.textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          for (final node in nodes)
-            _CardRow(
-              key: Key('whiteboard-list-card-${node.id}'),
-              node: node,
-              connecting: connectFrom == node.id,
-              onTap: () => connectFrom != null ? onConnect(node) : onOpen(node),
-              onEdit: node.isText ? () => onEdit(node) : null,
-              onDelete: () => onDelete(node),
-              onConnect: () => onConnect(node),
-              onMove: onMove == null ? null : () => onMove!(node),
-              links: [
-                for (final edge in doc.edges)
-                  if (edge.fromNode == node.id)
-                    _arrowText(edge, names, outgoing: true)
-                  else if (edge.toNode == node.id)
-                    _arrowText(edge, names, outgoing: false),
-              ],
-              theme: theme,
-            ),
-        ],
-      ],
-    );
-  }
-
-  static bool _inGroup(WhiteboardNode group, WhiteboardNode node) {
-    final cx = node.x + node.width / 2;
-    final cy = node.y + node.height / 2;
-    return cx >= group.x &&
-        cy >= group.y &&
-        cx <= group.x + group.width &&
-        cy <= group.y + group.height;
-  }
-
-  static String _nameOf(WhiteboardNode node) {
-    if (node.isText) {
-      final line = (node.text ?? '').split('\n').first.trim();
-      if (line.isNotEmpty) return line;
-    }
-    if (node.isFile) {
-      final file = node.file ?? '';
-      if (file.isNotEmpty) return p.posix.basenameWithoutExtension(file);
-    }
-    if (node.isLink) return node.url ?? '';
-    if (node.isGroup) return node.label ?? '';
-    return node.id;
-  }
-
-  static String _arrowText(
-    WhiteboardEdge edge,
-    Map<String, String> names, {
-    required bool outgoing,
-  }) {
-    final other = outgoing
-        ? (names[edge.toNode] ?? edge.toNode)
-        : (names[edge.fromNode] ?? edge.fromNode);
-    final label = edge.label;
-    return label == null || label.isEmpty ? other : '$label: $other';
-  }
+  State<WhiteboardListView> createState() => _WhiteboardListViewState();
 }
 
-final class _CardRow extends StatelessWidget {
-  const new({
-    required this.node,
-    required this.connecting,
-    required this.onTap,
-    required this.onEdit,
-    required this.onDelete,
-    required this.onConnect,
-    required this.onMove,
-    required this.links,
-    required this.theme,
-    super.key,
-  });
-
-  final WhiteboardNode node;
-  final bool connecting;
-  final VoidCallback onTap;
-  final VoidCallback? onEdit;
-  final VoidCallback onDelete;
-  final VoidCallback onConnect;
-  final VoidCallback? onMove;
-  final List<String> links;
-  final ThemeData theme;
+final class _WhiteboardListViewState extends State<WhiteboardListView> {
+  late List<WhiteboardListRow> _rows = whiteboardListRows(widget.doc);
 
   @override
-  Widget build(BuildContext context) {
-    final label = _label(node);
-    return Semantics(
-      button: true,
-      selected: connecting,
-      label: label,
-      child: Card(
-        margin: const EdgeInsets.symmetric(vertical: 3),
-        color: connecting
-            ? theme.colorScheme.secondaryContainer
-            : theme.colorScheme.surfaceContainerLow,
-        child: ListTile(
-          dense: true,
-          leading: Icon(_icon(node)),
-          title: Text(label),
-          subtitle: _subtitle(node) == null && links.isEmpty
-              ? null
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (_subtitle(node) case final subtitle?) Text(subtitle),
-                    for (final link in links)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.subdirectory_arrow_right,
-                            size: 13,
-                            color: theme.colorScheme.primary,
-                          ),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              link,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.primary,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                  ],
-                ),
-          onTap: onTap,
-          trailing: PopupMenuButton<String>(
-            key: Key('whiteboard-list-menu-${node.id}'),
-            tooltip: AppStrings.todoEditAction,
-            onSelected: (choice) {
-              switch (choice) {
-                case 'edit':
-                  onEdit?.call();
-                case 'connect':
-                  onConnect();
-                case 'move':
-                  onMove?.call();
-                case 'delete':
-                  onDelete();
-              }
-            },
-            itemBuilder: (context) => [
-              if (onEdit != null)
-                menuItem<String>(
-                  context,
-                  key: Key('whiteboard-list-edit-${node.id}'),
-                  value: 'edit',
-                  child: Text(AppStrings.todoEditAction),
-                ),
-              if (onMove != null)
-                menuItem<String>(
-                  context,
-                  key: Key('whiteboard-list-move-${node.id}'),
-                  value: 'move',
-                  child: Text(AppStrings.actionMove),
-                ),
-              menuItem<String>(
-                context,
-                key: Key('whiteboard-list-connect-${node.id}'),
-                value: 'connect',
-                child: Text(AppStrings.diagramBuilderDragToConnect),
-              ),
-              menuItem<String>(
-                context,
-                key: Key('whiteboard-list-delete-${node.id}'),
-                value: 'delete',
-                child: Text(
-                  AppStrings.actionDelete,
-                  style: TextStyle(color: theme.colorScheme.error),
-                ),
-              ),
-            ],
-          ),
-        ),
+  void didUpdateWidget(WhiteboardListView old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.doc, widget.doc)) _rows = whiteboardListRows(widget.doc);
+  }
+
+  List<WhiteboardListCommand> _cardCommands(WhiteboardNode node) => [
+    if (!node.isText)
+      WhiteboardListCommand(
+        id: 'open',
+        icon: Icons.open_in_new,
+        label: AppStrings.actionOpen,
+        run: () => widget.onOpen(node),
+      )
+    else
+      WhiteboardListCommand(
+        id: 'edit',
+        icon: Icons.edit_outlined,
+        label: AppStrings.todoEditAction,
+        run: () => widget.onEdit(node),
       ),
+    _connect(node),
+    if (widget.onMove case final move?)
+      WhiteboardListCommand(
+        id: 'move',
+        icon: Icons.drive_file_move_outlined,
+        label: AppStrings.whiteboardMoveToGroup,
+        run: () => move(node),
+      ),
+    _delete(node, widget.onDelete),
+  ];
+
+  List<WhiteboardListCommand> _groupCommands(WhiteboardNode group) => [
+    if (widget.onAdd case final add?)
+      WhiteboardListCommand(
+        id: 'add',
+        icon: Icons.add,
+        label: AppStrings.whiteboardAddToGroup,
+        run: () => add(group),
+      ),
+    if (widget.onRenameGroup case final rename?)
+      WhiteboardListCommand(
+        id: 'rename',
+        icon: Icons.drive_file_rename_outline,
+        label: AppStrings.actionRename,
+        run: () => rename(group),
+      ),
+    _connect(group),
+    if (widget.onDeleteGroup case final delete?) _delete(group, delete),
+  ];
+
+  WhiteboardListCommand _connect(WhiteboardNode node) => WhiteboardListCommand(
+    id: 'connect',
+    icon: Icons.arrow_outward,
+    label: AppStrings.whiteboardConnectCard,
+    run: () => widget.onConnect(node),
+  );
+
+  WhiteboardListCommand _delete(
+    WhiteboardNode node,
+    ValueChanged<WhiteboardNode> delete,
+  ) => WhiteboardListCommand(
+    id: 'delete',
+    icon: Icons.delete_outline,
+    label: AppStrings.actionDelete,
+    deletes: true,
+    run: () => delete(node),
+  );
+
+  @override
+  Widget build(BuildContext context) => ListView.builder(
+    key: const Key('whiteboard-list'),
+    padding: const EdgeInsets.fromLTRB(12, 0, 12, 96),
+    itemCount: _rows.length,
+    itemBuilder: (context, index) => switch (_rows[index]) {
+      final WhiteboardListSection section => _section(section),
+      final WhiteboardListCard card => WhiteboardListCardRow(
+        key: Key('whiteboard-list-card-${card.node.id}'),
+        card: card,
+        commands: _cardCommands(card.node),
+        connecting: widget.connectFrom == card.node.id,
+        sources: widget.sources,
+        onTap: () => widget.connectFrom != null
+            ? widget.onConnect(card.node)
+            : widget.onOpen(card.node),
+      ),
+    },
+  );
+
+  Widget _section(WhiteboardListSection section) {
+    final group = section.group;
+    return WhiteboardListSectionRow(
+      key: Key(
+        group == null
+            ? 'whiteboard-list-outside'
+            : 'whiteboard-list-group-${group.id}',
+      ),
+      section: section,
+      commands: group == null ? const [] : _groupCommands(group),
+      connecting: group != null && widget.connectFrom == group.id,
+      onTap: group == null || widget.connectFrom == null
+          ? null
+          : () => widget.onConnect(group),
     );
-  }
-
-  static IconData _icon(WhiteboardNode node) => switch (node.type) {
-    'text' => Icons.notes_outlined,
-    'file' => Icons.description_outlined,
-    'link' => Icons.link,
-    'group' => Icons.dashboard_outlined,
-    _ => Icons.insert_drive_file_outlined,
-  };
-
-  static String _label(WhiteboardNode node) {
-    if (node.isText) {
-      final line = (node.text ?? '').split('\n').first.trim();
-      return line.isEmpty ? node.id : line;
-    }
-    if (node.isFile) {
-      final file = node.file ?? '';
-      return file.isEmpty ? node.id : p.posix.basenameWithoutExtension(file);
-    }
-    if (node.isLink) return node.url ?? node.id;
-    if (node.isGroup) return node.label ?? node.id;
-    return node.id;
-  }
-
-  static String? _subtitle(WhiteboardNode node) {
-    if (node.isText) {
-      final lines = (node.text ?? '').split('\n');
-      return lines.length > 1 ? lines.skip(1).join(' ').trim() : null;
-    }
-    if (node.isFile) return node.file;
-    return null;
   }
 }

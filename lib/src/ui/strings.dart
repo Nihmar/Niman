@@ -3047,6 +3047,42 @@ final class AppStrings {
   static String get whiteboardOutsideGroups => _s.whiteboardOutsideGroups;
   static String get whiteboardNoteMissing => _s.whiteboardNoteMissing;
   static String get whiteboardLookFor => _s.whiteboardLookFor;
+  static String whiteboardInGroup(String group) => _s.whiteboardInGroup(group);
+  static String whiteboardArrowTo(String names) => _s.whiteboardArrowTo(names);
+  static String whiteboardArrowFrom(String names) =>
+      _s.whiteboardArrowFrom(names);
+  static String whiteboardArrowBoth(String names) =>
+      _s.whiteboardArrowBoth(names);
+  static String whiteboardArrowLine(String names) =>
+      _s.whiteboardArrowLine(names);
+  static String get whiteboardConnectCard => _s.whiteboardConnectCard;
+  static String get whiteboardMoveToGroup => _s.whiteboardMoveToGroup;
+  static String get whiteboardAddToGroup => _s.whiteboardAddToGroup;
+  static String get whiteboardAddHere => _s.whiteboardAddHere;
+  static String get whiteboardAddLibraryNote => _s.whiteboardAddLibraryNote;
+  static String get whiteboardAddSystemFile => _s.whiteboardAddSystemFile;
+  static String get whiteboardAddFromLibrary => _s.whiteboardAddFromLibrary;
+  static String get whiteboardFindFile => _s.whiteboardFindFile;
+  static String get whiteboardAlreadyHere => _s.whiteboardAlreadyHere;
+  static String get whiteboardEditText => _s.whiteboardEditText;
+  static String get whiteboardFileMissing => _s.whiteboardFileMissing;
+  static String get whiteboardKindText => _s.whiteboardKindText;
+  static String get whiteboardKindNote => _s.whiteboardKindNote;
+  static String get whiteboardKindPicture => _s.whiteboardKindPicture;
+  static String get whiteboardKindBook => _s.whiteboardKindBook;
+  static String get whiteboardKindPdf => _s.whiteboardKindPdf;
+  static String get whiteboardKindComic => _s.whiteboardKindComic;
+  static String get whiteboardKindAudio => _s.whiteboardKindAudio;
+  static String get whiteboardKindVideo => _s.whiteboardKindVideo;
+  static String get whiteboardKindWhiteboard => _s.whiteboardKindWhiteboard;
+  static String get whiteboardKindFile => _s.whiteboardKindFile;
+  static String get whiteboardKindPage => _s.whiteboardKindPage;
+  static String get whiteboardKindGroup => _s.whiteboardKindGroup;
+  static String get whiteboardKindOther => _s.whiteboardKindOther;
+  static String get whiteboardEmptyText => _s.whiteboardEmptyText;
+  static String get whiteboardUnnamedGroup => _s.whiteboardUnnamedGroup;
+  static String get whiteboardOpenAddressTitle => _s.whiteboardOpenAddressTitle;
+  static String get whiteboardOpenAddressBody => _s.whiteboardOpenAddressBody;
   static String get whiteboardConnectPrompt => _s.whiteboardConnectPrompt;
   static String get kanbanColumnTodo => _s.kanbanColumnTodo;
   static String get kanbanColumnDoing => _s.kanbanColumnDoing;

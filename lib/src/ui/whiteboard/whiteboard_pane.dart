@@ -9,19 +9,19 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/core/files.dart';
-import 'package:niman/src/core/lru_cache.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
-import 'package:niman/src/links/note_preview_text.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_card_sources.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_chrome.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_fit.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_list_view.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_note_picker.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_painters.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_text_dialog.dart';
@@ -32,7 +32,6 @@ import 'package:niman/src/whiteboard/whiteboard_index.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:path/path.dart' as p;
-import 'package:url_launcher/url_launcher.dart';
 
 part 'whiteboard_pane_editing.dart';
 part 'whiteboard_pane_commands.dart';
@@ -144,7 +143,10 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   bool _layoutBudgetScheduled = false;
   final Map<String, WhiteboardNode> _nodesById = {};
 
-  final LruCache<String, Future<NotePreviewText?>> _previews = LruCache(48);
+  late final WhiteboardCardSources _sources = WhiteboardCardSources(
+    whiteboard: widget.libraryPath,
+    services: widget.services,
+  );
   Timer? _rememberTimer;
   NoteMemento? _memento;
 
@@ -200,6 +202,7 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     widget.onMemento?.call(_currentMemento());
     _focusNode.dispose();
     _session.close();
+    _sources.dispose();
     super.dispose();
   }
 
@@ -271,16 +274,6 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     _rememberSoon();
   }
 
-  Future<NotePreviewText?> _previewOf(String path) {
-    final kept = _previews[path];
-    if (kept != null) return kept;
-    final source = widget.services.linkSource;
-    if (source == null) return Future.value();
-    final future = source.previewText(path);
-    _previews[path] = future;
-    return future;
-  }
-
   Future<void> _editText(WhiteboardNode node) async {
     if (!node.isText) return;
     _fullReady.add(node.id);
@@ -290,7 +283,10 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   Future<void> _editTextDialog(WhiteboardNode node) async {
     final value = await showDialog<String>(
       context: context,
-      builder: (context) => WhiteboardTextCardDialog(text: node.text ?? ''),
+      builder: (context) => WhiteboardTextCardDialog(
+        text: node.text ?? '',
+        suggester: widget.services.wikilinkSuggester,
+      ),
     );
     if (value == null || !mounted) return;
     try {
@@ -361,6 +357,7 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
               onConnect: _connectFromList,
               onMove: (node) => unawaited(_moveToGroupPrompt(node)),
               connectFrom: _connectFrom,
+              sources: _sources,
             ),
           ),
           if (_connectFrom != null) _connectPrompt(),
@@ -458,6 +455,8 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
                           onOpen: () => unawaited(_onCardTap(group)),
                           root: widget.root,
                           services: widget.services,
+                          sources: _sources,
+                          zoom: _zoom,
                           selected: _selection.contains(group.id),
                         ),
                         selected: _selection.contains(group.id),
@@ -506,6 +505,8 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
                                           onChanged: (value) =>
                                               _inlineChanged(card.id, value),
                                           onDone: _endInlineEditing,
+                                          suggester:
+                                              widget.services.wikilinkSuggester,
                                         )
                                       : WhiteboardCardView(
                                           node: card,
@@ -514,11 +515,8 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
                                               unawaited(_onCardTap(card)),
                                           root: widget.root,
                                           services: widget.services,
-                                          preview:
-                                              card.isFile &&
-                                                  _isNote(card.file ?? '')
-                                              ? _previewOf(card.file!)
-                                              : null,
+                                          sources: _sources,
+                                          zoom: _zoom,
                                           selected: _selection.contains(
                                             card.id,
                                           ),
@@ -646,9 +644,4 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     });
     _rememberSoon();
   }
-}
-
-bool _isNote(String path) {
-  final lower = path.toLowerCase();
-  return lower.endsWith('.md') || lower.endsWith('.markdown');
 }

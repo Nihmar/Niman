@@ -6433,6 +6433,74 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardLookFor => 'Look for it';
   @override
+  String whiteboardInGroup(String group) => 'In $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Freccia verso $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Freccia da $names';
+  @override
+  String whiteboardArrowBoth(String names) =>
+      'Freccia nei due sensi con $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Linea verso $names';
+  @override
+  String get whiteboardConnectCard => "Collega a un'altra scheda";
+  @override
+  String get whiteboardMoveToGroup => 'Sposta in un altro gruppo';
+  @override
+  String get whiteboardAddToGroup => 'Aggiungi una scheda qui';
+  @override
+  String get whiteboardAddHere => 'Aggiungi al centro dello schermo';
+  @override
+  String get whiteboardAddLibraryNote => 'Nota della libreria';
+  @override
+  String get whiteboardAddSystemFile => 'Immagine o file';
+  @override
+  String get whiteboardAddFromLibrary => 'Aggiungi una nota o un file';
+  @override
+  String get whiteboardFindFile => 'Cerca note e file';
+  @override
+  String get whiteboardAlreadyHere => 'Già su questa lavagna';
+  @override
+  String get whiteboardEditText => 'Modifica il testo';
+  @override
+  String get whiteboardFileMissing => 'File non trovato';
+  @override
+  String get whiteboardKindText => 'Testo';
+  @override
+  String get whiteboardKindNote => 'Nota';
+  @override
+  String get whiteboardKindPicture => 'Immagine';
+  @override
+  String get whiteboardKindBook => 'Libro';
+  @override
+  String get whiteboardKindPdf => 'PDF';
+  @override
+  String get whiteboardKindComic => 'Fumetto';
+  @override
+  String get whiteboardKindAudio => 'Audio';
+  @override
+  String get whiteboardKindVideo => 'Video';
+  @override
+  String get whiteboardKindWhiteboard => 'Lavagna';
+  @override
+  String get whiteboardKindFile => 'File';
+  @override
+  String get whiteboardKindPage => 'Pagina web';
+  @override
+  String get whiteboardKindGroup => 'Gruppo';
+  @override
+  String get whiteboardKindOther => 'Scheda';
+  @override
+  String get whiteboardEmptyText => 'Testo vuoto';
+  @override
+  String get whiteboardUnnamedGroup => 'Gruppo senza nome';
+  @override
+  String get whiteboardOpenAddressTitle => "Aprire con un'altra app?";
+  @override
+  String get whiteboardOpenAddressBody =>
+      "Questo indirizzo non è una pagina web. Lo aprirà un'altra app:";
+  @override
   String get whiteboardConnectPrompt => 'Tap the card it leads to';
   @override
   String get kanbanColumnTodo => 'Da fare';

@@ -32,15 +32,28 @@ Only the cards on screen are built, at three distances: text, previews and
 pictures when near; titles midway; patches of colour when far. A group is the
 area it covers, with its name at the corner.
 
-- **Text cards** show their Markdown. A tap selects one; a second tap edits its
-  text in place, saving through the library's write path. **Edit** in the bar
-  does the same.
-- **Note cards** show the note's name and the start of its text. A tap selects
-  one; a second tap opens the note. A picture card shows the picture. A card
-  whose note is gone says **Note not found** and **Look for it** chooses the
-  note again.
-- **Link cards** show their address and open it in the browser.
+- **Text cards** are drawn as Markdown, cut to the size of the card. A tap
+  selects one, and a link in a selected card is followed by a tap. A second
+  tap edits the text in place, saving through the library's write path, and
+  **Edit** in the bar does the same. While it is written, undo, the arrows and
+  `Backspace` act on the text; `[[` offers the library's notes; `Esc`, a tap
+  elsewhere or, on a phone, **Done** ends it.
+- **Note cards** show the note's title and the start of its text. A note with
+  a `type:` in its frontmatter shows its fields first, without its tags and
+  the keys Niman keeps for itself. A tap selects one; a second tap opens the
+  note. The card follows its note as it is edited or renamed.
+- **Pictures** fill their card. An SVG is a file with its name, as elsewhere
+  in Niman.
+- **Books** show their cover, title and authors, and any other **file** its
+  icon and name, another whiteboard included.
+- **Link cards** show the page's title or site and its address; nothing is
+  downloaded. The web, mail and telephone addresses open at once; any other
+  kind is shown whole and asked about first.
+- A card whose file the library does not have is dashed and says **Note not
+  found** or **File not found**; **Look for it** chooses the file again.
 - **Groups** sit behind the cards inside them; drag one to move its cards too.
+  A group can have a picture behind it, as the file says: filling it, shown
+  whole or repeated.
 - **Arrows** are drawn under the cards with their labels and colours. Select a
   card and drag from a point on its edge to another card, or use **Connect**
   in the bar and tap the second card; on the List the arrows are written out
@@ -62,8 +75,15 @@ them, `Ctrl`/`Cmd`+`Z` undoes and `Ctrl`/`Cmd`+`Shift`+`Z` (or `Y`) redoes.
 On a phone and a tablet a **tap selects** a card, and only the selected card is
 dragged; one finger on the bare surface moves the view and two fingers zoom.
 The commands of the selected card are in the bar at the bottom. The **List**
-button shows the same whiteboard by group, with the arrows written out; a card
-there can be opened, edited, connected, moved to another group or deleted.
+button shows the same whiteboard by group: each card once, under the innermost
+group it is in, in reading order, with the arrows that leave it and those that
+reach it written out. A card there can be opened, edited, connected, moved to
+another group or deleted.
+
+Choosing a file of the library, for a new card or for one whose file is gone,
+finds notes and any other file by name. The files changed last are listed
+before anything is typed, those already on the whiteboard are marked, and the
+arrow keys and `Enter` choose one.
 
 **Turn into a note** makes a note from a text card, keeping its place, its
 arrows and its `id`. Undoing it gives the text back to the card and leaves the
