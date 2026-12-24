@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+// ignore: experimental_member_use, what a connection on its own isolate throws
+import 'package:drift/remote.dart' show DriftRemoteException;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/db/app_database_recovery.dart';
 import 'package:path/path.dart' as p;
@@ -45,6 +48,43 @@ void main() {
   test('a healthy file is opened as it is and nothing is set aside', () async {
     await seed();
 
+    expect(await libraryPathOf(file), 'kept');
+    expect(asides(), isEmpty);
+  });
+
+  // sqlite is synchronous: on the app's own isolate the sync's reads and
+  // every queued hint held its frames. What fails there comes back as
+  // drift's remote exception, which is how this can tell where it ran.
+  test('sqlite runs on an isolate of its own', () async {
+    final db = await openAppDatabaseRecovering(file);
+    addTearDown(db.close);
+
+    await expectLater(
+      db.customSelect('SELECT nothing FROM nowhere').get(),
+      throwsA(isA<DriftRemoteException>()),
+    );
+  });
+
+  test('two opens of a file to upgrade wait for each other', () async {
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+    addTearDown(
+      () => driftRuntimeOptions.dontWarnAboutMultipleDatabases = false,
+    );
+    await seed();
+    final old = await openAppDatabaseRecovering(file);
+    // What the last migration adds, taken back.
+    await old.customStatement('DROP TABLE sync_folders');
+    await old.customStatement('PRAGMA user_version = 34');
+    await old.close();
+
+    final both = await Future.wait([
+      openAppDatabaseRecovering(file),
+      openAppDatabaseRecovering(file),
+    ]);
+    for (final db in both) {
+      expect(await db.select(db.syncFolders).get(), isEmpty);
+      await db.close();
+    }
     expect(await libraryPathOf(file), 'kept');
     expect(asides(), isEmpty);
   });

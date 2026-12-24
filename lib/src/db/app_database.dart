@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:niman/src/db/sqlite_cause.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 
@@ -904,8 +905,8 @@ class AppDatabase extends _$AppDatabase {
   /// the new columns under the old number and run steps that are already
   /// applied. Drift writes the same number again afterwards.
   ///
-  /// The waiting itself is in Dart, not in sqlite's busy handler: the two
-  /// connections of one Niman run on one isolate, so a blocking wait inside
+  /// The waiting itself is in Dart, not in sqlite's busy handler: two
+  /// connections may run on one isolate, where a blocking wait inside
   /// sqlite would starve the very migration it is waiting for (its lock
   /// attempt gives up after about sixty milliseconds). Sleeping here lets
   /// the other migration commit; the next attempt then reads the version it
@@ -920,8 +921,13 @@ class AppDatabase extends _$AppDatabase {
       try {
         await _migrateOnce(body);
         return;
-      } on SqliteException catch (error) {
-        if (attempt >= _migrationTries || !_isFileLocked(error)) rethrow;
+      } on Object catch (error) {
+        final cause = sqliteCauseOf(error);
+        if (attempt >= _migrationTries ||
+            cause == null ||
+            !_isFileLocked(cause)) {
+          rethrow;
+        }
         await Future<void>.delayed(_migrationWait);
       }
     }

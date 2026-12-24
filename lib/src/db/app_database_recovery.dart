@@ -3,11 +3,18 @@ import 'dart:io';
 import 'package:drift/native.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart';
+import 'package:niman/src/db/sqlite_cause.dart';
 
 const AppLogger _log = AppLogger(name: 'appdb');
 
-/// Opens the app settings database at [file], setting a damaged file aside
-/// and starting a fresh one when sqlite reports it unreadable.
+/// Opens the app settings database at [file], on drift's background isolate,
+/// setting a damaged file aside and starting a fresh one when sqlite reports
+/// it unreadable.
+///
+/// Off the UI isolate like the index: sqlite is synchronous, and the sync's
+/// tables are here. Reading the 12,800 agreed rows of a real library held a
+/// phone's frames for 146 ms at each run, and every queued hint was a commit
+/// between two keystrokes (2026-12-24).
 ///
 /// Unlike the library index, the settings database holds what disk cannot
 /// give back (the libraries, the sync destinations and their state), so the
@@ -30,15 +37,13 @@ Future<AppDatabase> openAppDatabaseRecovering(
   try {
     await _verify(db);
     return db;
-  } on SqliteException catch (error) {
+  } on Object catch (error) {
     await _closeQuietly(db);
-    if (!_isDamaged(error)) rethrow;
-    _log.warning('settings database ${file.path} is damaged: $error');
+    final cause = sqliteCauseOf(error);
+    if (cause == null || !isDamagedFile(cause)) rethrow;
+    _log.warning('settings database ${file.path} is damaged: $cause');
     final aside = await _setAside(file, now ?? DateTime.now());
     _log.warning('settings database set aside as $aside; starting a new one');
-  } on Object {
-    await _closeQuietly(db);
-    rethrow;
   }
   final fresh = _open(file);
   try {
@@ -50,8 +55,9 @@ Future<AppDatabase> openAppDatabaseRecovering(
   }
 }
 
-AppDatabase _open(File file) =>
-    AppDatabase(NativeDatabase(file, setup: appDatabaseSetup));
+AppDatabase _open(File file) => AppDatabase(
+  NativeDatabase.createInBackground(file, setup: appDatabaseSetup),
+);
 
 /// Fails with the sqlite error when the file is damaged.
 ///
@@ -67,10 +73,6 @@ Future<void> _verify(AppDatabase db) async {
     );
   }
 }
-
-/// sqlite's `SQLITE_CORRUPT` and `SQLITE_NOTADB` (sqlite.org/rescode.html).
-bool _isDamaged(SqliteException error) =>
-    error.resultCode == 11 || error.resultCode == 26;
 
 Future<void> _closeQuietly(AppDatabase db) async {
   try {

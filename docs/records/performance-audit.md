@@ -200,6 +200,15 @@ platform rule as the reason. The library picker's reachability check was
 a `statSync`, which never throws: an unreachable folder passed it, and now
 does not.
 
+One was missed, because it is no file call of ours: **the settings
+database** (`niman.db`) was opened with drift's executor on the calling
+isolate, and sqlite is synchronous. The sync keeps its agreed rows and its
+queue there, so on a phone with a library of 12,800 files every run, the
+quick ones after an edit included, held the frames for as long as reading
+them took: 146 ms in the median of 103 runs, 836 ms at worst (the log of
+2026-12-24), and each queued hint was a commit on the UI isolate. It opens on
+drift's background isolate now, like the index (`app_database_recovery.dart`).
+
 ## Background work
 
 The logs show at most two background isolates at once. The scan's content

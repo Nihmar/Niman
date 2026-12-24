@@ -1,15 +1,10 @@
 import 'dart:io';
 
-import 'package:drift/native.dart';
-// A connection on its own isolate reports what failed over there wrapped in
-// DriftRemoteException; the sqlite error behind it is how a damaged index is
-// told apart from a transient failure (#368).
-// ignore: experimental_member_use
-import 'package:drift/remote.dart' show DriftRemoteException;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/book_index_files.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/db/sqlite_cause.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 
 /// Opens, repairs, closes and deletes the index file of a library (T-ML-03,
@@ -58,8 +53,8 @@ final class LibraryIndexFiles {
       await _warmIndex(db);
       return db;
     } on Object catch (error) {
-      final damaged = _sqliteCause(error);
-      if (damaged == null || !_isDamagedIndex(damaged)) {
+      final damaged = sqliteCauseOf(error);
+      if (damaged == null || !isDamagedFile(damaged)) {
         await _closeIndex(db);
         rethrow;
       }
@@ -163,28 +158,6 @@ final class LibraryIndexFiles {
       );
     }
   }
-
-  /// The sqlite error behind [error], or null when it holds none.
-  ///
-  /// A connection on its own isolate (`defaultIndexDatabase`) reports what
-  /// failed over there as drift's remote exception, with the sqlite error
-  /// itself as its cause.
-  static SqliteException? _sqliteCause(Object error) => switch (error) {
-    final SqliteException sqlite => sqlite,
-    final DriftRemoteException remote
-        when remote.remoteCause is SqliteException =>
-      remote.remoteCause as SqliteException,
-    _ => null,
-  };
-
-  /// Whether [error] says the file is unreadable: sqlite's `SQLITE_CORRUPT`
-  /// and `SQLITE_NOTADB` (sqlite.org/rescode.html).
-  ///
-  /// What a disk that ran out of room or a killed migration leaves behind,
-  /// as against a transient I/O error, which is waited out by the rescan
-  /// instead of costing a full re-index.
-  static bool _isDamagedIndex(SqliteException error) =>
-      error.resultCode == 11 || error.resultCode == 26;
 
   /// Closes a connection whose open failed, so the file behind it can be
   /// deleted (Windows will not delete an open file).
