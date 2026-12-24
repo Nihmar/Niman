@@ -26,6 +26,20 @@ enum _Form {
   library,
 }
 
+/// How a wikilink by bare name is written when the file it named gives way to
+/// an identical one, the *Keep one* of the duplicates (#1582).
+///
+/// Nothing moved then: the copy is still in its place while the links are
+/// rewritten, so a name both files share, or the tail of a path both end with,
+/// does not say which is meant.
+enum StandIn {
+  /// By the name of the file kept, which no other file or note has.
+  byName,
+
+  /// By its whole path.
+  byPath,
+}
+
 /// Retargets the links of one note after a move.
 final class LinkRetarget {
   /// Retargets for [moves] the links of a note that stood at [from] and
@@ -41,6 +55,7 @@ final class LinkRetarget {
     this.renamedFrom,
     this.renamedTo,
     this.resolved,
+    this.standIn,
   });
 
   /// Every file that moved.
@@ -62,6 +77,10 @@ final class LinkRetarget {
   /// The links known to have resolved to a moved file, or null.
   final MovedLinks? resolved;
 
+  /// How a bare name is written when [moves] says which file stands in for
+  /// which, both there; null when the files moved. It needs [resolved].
+  final StandIn? standIn;
+
   /// This one for what can only name a file that is not a note: a picture in
   /// HTML, a property's value.
   LinkRetarget forFiles() => LinkRetarget(
@@ -71,6 +90,7 @@ final class LinkRetarget {
     renamedFrom: renamedFrom,
     renamedTo: renamedTo,
     resolved: resolved?.files,
+    standIn: standIn,
   );
 
   /// The whole text of the wikilink [link] after the move, or null when it
@@ -151,7 +171,9 @@ final class LinkRetarget {
     // A name or a path as the resolver reads it: `Docs\Note` is `Docs/Note`,
     // not a bare name (#973).
     if (_isBareName(LinkPaths.clean(target))) {
-      return _renamedBareName(target) ?? _leftBehind(only);
+      return standIn == null
+          ? _renamedBareName(target) ?? _leftBehind(only)
+          : _standInFor(only);
     }
     final keepMd = target.toLowerCase().endsWith('.md');
     final written = _movedPath(target, only: only);
@@ -171,6 +193,16 @@ final class LinkRetarget {
     if (moved == null) return null;
     final folder = _folderOf(moved);
     return folder.isEmpty || folder == _folderOf(here ?? '') ? null : moved;
+  }
+
+  /// What a bare wikilink that named the file at [only] is written as when
+  /// another stands in for it.
+  String? _standInFor(String? only) {
+    if (only == null) return null;
+    final kept = moves.find(only, tail: false, only: only)?.path;
+    return standIn == StandIn.byName
+        ? kept?.substring(kept.lastIndexOf('/') + 1)
+        : kept;
   }
 
   /// The new target of a bare wikilink that named a renamed file, or null.
@@ -226,9 +258,11 @@ final class LinkRetarget {
       if (found.match == MoveMatch.tail) {
         // Found by the end of its path: if the new path still ends that way,
         // the link finds it as it did, and stays as short as it was written.
+        // Not while the old one is there too: the link would still mean it.
         final lower = moved.toLowerCase();
         final tail = candidate.toLowerCase();
-        if (lower.endsWith('/$tail') || lower.endsWith('/$tail.md')) {
+        if (standIn == null &&
+            (lower.endsWith('/$tail') || lower.endsWith('/$tail.md'))) {
           return null;
         }
         return moved;

@@ -5,11 +5,20 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/attachments/attachment_queries.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_finder.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_report.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_stop.dart';
 import 'package:niman/src/attachments/thumbnails/attachment_thumbnails.dart';
 import 'package:niman/src/db/attachments_table.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/shelf/library_shelf.dart' show ShelfIndex;
 import 'package:niman/src/shelf/shelf_timer.dart';
+
+/// A search for the identical files of a library.
+typedef FindDuplicates = Future<DuplicateReport> Function({
+  void Function(int done, int total)? onProgress,
+  DuplicateStop? stop,
+});
 
 /// The attachments of one library.
 ///
@@ -21,8 +30,11 @@ final class LibraryAttachments extends ChangeNotifier {
     required this.root,
     required ShelfIndex index,
     AttachmentThumbnails? thumbnails,
+    FindDuplicates? findDuplicates,
     this._timer = Timer.new,
-  }) : _db = index.index,
+  }) : findDuplicates =
+           findDuplicates ?? DuplicateFinder(root: root, db: index.index).find,
+       _db = index.index,
        _beside = index.beside,
        queries = AttachmentQueries(index.index),
        thumbnails = thumbnails ?? AttachmentThumbnails(root: root) {
@@ -34,6 +46,10 @@ final class LibraryAttachments extends ChangeNotifier {
 
   /// What the manager reads from the index, once [ready] has completed.
   final AttachmentQueries queries;
+
+  /// Finds the identical files (#1582), reading only what it did not read
+  /// before.
+  final FindDuplicates findDuplicates;
 
   /// The pictures in small, made when a tile asks.
   final AttachmentThumbnails thumbnails;
