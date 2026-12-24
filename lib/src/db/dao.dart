@@ -416,6 +416,28 @@ final class NoteDao {
     return [for (final row in rows) row.read(_db.notes.path)!];
   }
 
+  /// How many files are under [folder], at any depth, counted no further than
+  /// [atMost]: what a folder of a million costs is what the asker can use.
+  Future<int> fileCountUnder(String folder, {required int atMost}) async {
+    final range = folder.isEmpty ? null : subtreePathRange(folder);
+    final row = await _db
+        .customSelect(
+          'SELECT COUNT(*) AS files FROM (SELECT 1 FROM notes '
+          'WHERE is_dir = 0 '
+          '${range == null ? '' : 'AND path >= ? AND path < ? '}'
+          'LIMIT ?)',
+          variables: [
+            if (range != null) ...[
+              Variable.withString(range.from),
+              Variable.withString(range.to),
+            ],
+            Variable.withInt(atMost),
+          ],
+        )
+        .getSingle();
+    return row.read<int>('files');
+  }
+
   /// Every indexed row: O(the library) in memory, a few hundred MB at a
   /// million notes. For the tests, which check what the index holds; the
   /// app reads rows a directory or a page at a time (#1201).

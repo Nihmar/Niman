@@ -1922,6 +1922,7 @@ abstract base class Strings {
   String get treeBoxesSubtitle;
   String get selectRowAction;
   String get selectAllInFolderAction;
+  String get deselectInFolderAction;
   String get selectionCloseTooltip;
   String get deletedMessage;
   String deleteForeverConfirm(String name);

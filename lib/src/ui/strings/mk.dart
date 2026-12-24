@@ -3562,7 +3562,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Избери ги сите датотеки во папката';
   @override
-  String get selectionCloseTooltip => 'Затвори го изборот';
+  String get deselectInFolderAction =>
+      'Поништи го изборот на датотеките во папката';
+  @override
+  String get selectionCloseTooltip => 'Поништи го целиот избор';
   @override
   String get deletedMessage => 'Избришано';
   @override

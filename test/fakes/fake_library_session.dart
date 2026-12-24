@@ -1670,8 +1670,12 @@ final class FakeLibrarySession
   /// What [notePathsUnder] waits for before it answers, to hold a read.
   Future<void>? pathsHeld;
 
+  /// How many times [notePathsUnder] was asked.
+  int pathsReads = 0;
+
   @override
   Future<List<String>> notePathsUnder(String folder) async {
+    pathsReads++;
     await pathsHeld;
     return [
       for (final row in _rows)
@@ -1680,6 +1684,17 @@ final class FakeLibrarySession
             (folder.isEmpty || row.path.startsWith('$folder/')))
           row.path,
     ];
+  }
+
+  @override
+  Future<int> fileCountUnder(String folder, {required int atMost}) async {
+    final files = _rows.where(
+      (row) =>
+          !row.isDir &&
+          !row.trashed &&
+          (folder.isEmpty || row.path.startsWith('$folder/')),
+    );
+    return files.take(atMost).length;
   }
 
   /// The stored content of the note at [path], or null (test aid).

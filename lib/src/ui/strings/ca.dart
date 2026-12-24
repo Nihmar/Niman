@@ -3585,7 +3585,10 @@ final class CatalanStrings extends Strings {
   String get selectAllInFolderAction =>
       'Selecciona tots els fitxers de la carpeta';
   @override
-  String get selectionCloseTooltip => 'Tanca la selecció';
+  String get deselectInFolderAction =>
+      'Desselecciona els fitxers de la carpeta';
+  @override
+  String get selectionCloseTooltip => 'Desselecciona-ho tot';
   @override
   String get deletedMessage => 'Esborrat';
   @override

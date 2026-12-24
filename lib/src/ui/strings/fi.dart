@@ -3550,7 +3550,9 @@ final class FinnishStrings extends Strings {
   String get selectAllInFolderAction =>
       'Valitse kaikki kansiossa olevat tiedostot';
   @override
-  String get selectionCloseTooltip => 'Sulje valinta';
+  String get deselectInFolderAction => 'Poista kansion tiedostojen valinta';
+  @override
+  String get selectionCloseTooltip => 'Poista kaikki valinnat';
   @override
   String get deletedMessage => 'Poistettu';
   @override

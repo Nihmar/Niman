@@ -384,7 +384,14 @@ system's file manager, in the list and in the grid alike (`⌘` stands for
   the folder, in the grid), and `Space` takes the cursor's row or lets it go.
 - **`Esc`**, a plain click on a row, which opens it, or a click on the empty
   space lets them all go — as does a row leaving the tree, a folder folded
-  over it, or, in the grid, another folder shown.
+  over it, or, in the grid, another folder shown. `Esc` does it wherever the
+  keyboard is, a note's text included, while the list is on screen; what is
+  open over it or holds the keyboard — a dialog, a menu, a name being edited,
+  the find bar, Zen — takes the key first.
+- With **several rows marked**, the header of the pane says **Selected: N**
+  with the **Deselect all** button (✕) and the button for the files of the
+  folder, both as in the selection below. It lies over the pane's own
+  header, and nothing below it moves.
 
 While rows are selected this way the open note is highlighted only if it is
 one of them. A note still opens in a new tab with a middle click, a double
@@ -410,7 +417,9 @@ tablet with a mouse or a keyboard, the clicks and keys above start it.
 **Select** — the first entry, on a note and on a folder, in the list and in
 the grid — marks that row and starts the selection. A folder's menu also has
 **Select all files in folder**, which marks every file in it and in the folders
-inside it, and none of the folders. A right click opens the
+inside it, and none of the folders. While files of the folder are marked, at any
+depth, the menu also has **Deselect files in folder**, which lets those go and
+leaves every other mark, marked folders included. A right click opens the
 same menu on a desktop, so a touch screen there starts it too. The pinned
 block's copies of a note are not markable, and their menu has no **Select**:
 select the note's own row.
@@ -430,11 +439,14 @@ While it is on:
   outline when not) in a slot of its own, so the names do not move but for
   the room they have; a marked row has the selected background too, and a
   screen reader hears the row as checked. A pinned note's copy has none.
-- The top bar says **Selected: N** with a close button and, at its other end,
-  **Select all files in folder**: in the list the folder is the one of the last
-  row marked, or that row when it is a folder; in the grid it is the one on
-  screen. A folder marked before is let go of, so that what you do next is done
-  to its files. The bar is in the place and at
+- The top bar says **Selected: N** with the **Deselect all** button (✕) and,
+  at its other end, **Select all files in folder**: in the list the folder is
+  the one of the last row marked, or that row when it is a folder; in the grid
+  it is the one on screen. A folder marked before is let go of, so that what you
+  do next is done to its files. Once every file of the folder is marked, the
+  same button is **Deselect files in folder**, with an icon of its own, and lets
+  them go. A long press marks here, so on a phone this button is the way to let
+  a folder's files go. The bar is in the place and at
   the height of the Notes bar, and the bottom bar — **Convert…**, **Move…**,
   **Pin**/**Unpin**, **Duplicate**, **Delete**, the desktop menu's actions
   and the same code — takes the place of the navigation bar, at its height.
@@ -452,7 +464,7 @@ While it is on:
   dialog turned back from — the folder to move into, the formats of a
   conversion — leaves it where it is.
 - The system's **Back** leaves the selection first, before anything else
-  Back does. So does the close button; the selection also ends when you
+  Back does. So do the ✕ and `Esc`; the selection also ends when you
   switch to another place, and when a note is opened any other
   way (the search, a link, the palette).
 - The marks are one set for the list and for the grid: switching between
@@ -467,8 +479,11 @@ every tile of the grid. A click on the box marks or unmarks the row; a plain
 click on the row opens the note as ever and **keeps** the marks (with the
 setting off, a plain click lets them go). The keys and clicks above mark here
 too, a range starting from the last box ticked, and only what is ticked is
-marked: `Ctrl`+click does not add the open note. `Esc` or a click on the empty
-space lets the marks go, and so does a folder folded over them. A right click on a marked row opens the marked rows'
+marked: `Ctrl`+click does not add the open note. From the first box ticked the
+header of the pane says **Selected: N**, with the ✕ that lets the marks go; so
+do `Esc`, a click on the empty space, and a folder folded over them. The bar
+of actions at the foot stays the selection's: **Select** or **Select all files
+in folder** starts it. A right click on a marked row opens the marked rows'
 menu when several are marked; when one is, it is the row's own menu, and the
 marks stay. The grid's tiles do the same: a box in the corner marks, a right
 click or the menu key on one of several marked tiles opens their menu, and

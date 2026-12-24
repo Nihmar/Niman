@@ -368,6 +368,15 @@ final class ShellWideLayout {
   bool get notesTreeShown =>
       column == PlaceColumn.notes && treeShown && filesSlotVisible;
 
+  /// Whether the notes' tree can be seen: [notesTreeShown], and neither Zen
+  /// nor a book in full screen is over it.
+  bool get notesTreeInView {
+    final screen = immersive.fullScreen.value;
+    return notesTreeShown &&
+        !immersive.inZen &&
+        (screen == null || screen.inPlace);
+  }
+
   /// What the toggle runs, or null where the place has no column: the
   /// controls show it disabled, in its place.
   VoidCallback? get sidebarToggle => column == null ? null : toggleTree;

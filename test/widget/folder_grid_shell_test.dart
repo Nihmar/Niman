@@ -346,7 +346,7 @@ void main() {
       buttons: kSecondaryButton,
     );
     await settle(tester);
-    expect(find.text('Selected: 2'), findsOne);
+    expect(find.text('Selected: 2'), findsNWidgets(2)); // And the header's.
   }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
   testWidgets('the background menu makes a folder in the folder shown', (

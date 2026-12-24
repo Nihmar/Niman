@@ -3582,7 +3582,10 @@ final class SpanishStrings extends Strings {
   String get selectAllInFolderAction =>
       'Seleccionar todos los archivos de la carpeta';
   @override
-  String get selectionCloseTooltip => 'Cerrar la selección';
+  String get deselectInFolderAction =>
+      'Deseleccionar los archivos de la carpeta';
+  @override
+  String get selectionCloseTooltip => 'Deseleccionar todo';
   @override
   String get deletedMessage => 'Eliminado';
   @override

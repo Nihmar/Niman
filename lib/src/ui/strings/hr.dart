@@ -3583,7 +3583,9 @@ final class CroatianStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Odaberi sve datoteke u mapi';
   @override
-  String get selectionCloseTooltip => 'Zatvori odabir';
+  String get deselectInFolderAction => 'Poništi odabir datoteka u mapi';
+  @override
+  String get selectionCloseTooltip => 'Poništi odabir svega';
   @override
   String get deletedMessage => 'Obrisano';
   @override

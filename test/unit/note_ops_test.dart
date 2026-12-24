@@ -152,6 +152,12 @@ void main() {
           'Journal/2026/09/2026-09-03.md',
         ]);
         expect(await ops.notePathsUnder(''), hasLength(4));
+
+        // Counted, and no further than asked.
+        expect(await ops.fileCountUnder('Journal', atMost: 10), 2);
+        expect(await ops.fileCountUnder('Journal', atMost: 1), 1);
+        expect(await ops.fileCountUnder('', atMost: 10), 4);
+        expect(await ops.fileCountUnder('Nowhere', atMost: 10), 0);
       },
     );
   });

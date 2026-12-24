@@ -3162,7 +3162,9 @@ final class ChineseStrings extends Strings {
   @override
   String get selectAllInFolderAction => '选择文件夹中的所有文件';
   @override
-  String get selectionCloseTooltip => '关闭选择';
+  String get deselectInFolderAction => '取消选择文件夹中的文件';
+  @override
+  String get selectionCloseTooltip => '取消全部选择';
   @override
   String get deletedMessage => '已删除';
   @override

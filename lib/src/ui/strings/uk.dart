@@ -3583,7 +3583,9 @@ final class UkrainianStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Вибрати всі файли в папці';
   @override
-  String get selectionCloseTooltip => 'Закрити вибір';
+  String get deselectInFolderAction => 'Зняти вибір із файлів у папці';
+  @override
+  String get selectionCloseTooltip => 'Зняти весь вибір';
   @override
   String get deletedMessage => 'Видалено';
   @override

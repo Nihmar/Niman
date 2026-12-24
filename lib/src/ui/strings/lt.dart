@@ -3557,7 +3557,9 @@ final class LithuanianStrings extends Strings {
   String get selectAllInFolderAction =>
       'Pažymėti visus aplanke esančius failus';
   @override
-  String get selectionCloseTooltip => 'Uždaryti pasirinkimą';
+  String get deselectInFolderAction => 'Atžymėti aplanke esančius failus';
+  @override
+  String get selectionCloseTooltip => 'Atžymėti viską';
   @override
   String get deletedMessage => 'Ištrintas';
   @override

@@ -3558,7 +3558,9 @@ final class BasqueStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Hautatu karpetako fitxategi guztiak';
   @override
-  String get selectionCloseTooltip => 'Itxi hautapena';
+  String get deselectInFolderAction => 'Deshautatu karpetako fitxategiak';
+  @override
+  String get selectionCloseTooltip => 'Deshautatu dena';
   @override
   String get deletedMessage => 'Ezabatua';
   @override

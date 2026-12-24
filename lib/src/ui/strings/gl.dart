@@ -3553,7 +3553,9 @@ final class GalicianStrings extends Strings {
   String get selectAllInFolderAction =>
       'Seleccionar todos os ficheiros da carpeta';
   @override
-  String get selectionCloseTooltip => 'Pechar a selección';
+  String get deselectInFolderAction => 'Deseleccionar os ficheiros da carpeta';
+  @override
+  String get selectionCloseTooltip => 'Deseleccionar todo';
   @override
   String get deletedMessage => 'Borrado';
   @override

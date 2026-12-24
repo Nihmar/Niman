@@ -3549,7 +3549,9 @@ final class SwedishStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Markera alla filer i mappen';
   @override
-  String get selectionCloseTooltip => 'Stäng markeringen';
+  String get deselectInFolderAction => 'Avmarkera filerna i mappen';
+  @override
+  String get selectionCloseTooltip => 'Avmarkera alla';
   @override
   String get deletedMessage => 'Togs bort';
   @override

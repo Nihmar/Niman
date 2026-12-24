@@ -427,6 +427,10 @@ abstract interface class NoteOperations {
   /// for the root): an index seek, not a walk of the disk.
   Future<List<String>> notePathsUnder(String folder);
 
+  /// How many files are under [folder], at any depth, counted no further than
+  /// [atMost].
+  Future<int> fileCountUnder(String folder, {required int atMost});
+
   /// Sets the trash toggle: `true` = deletes move into `.trash/`.
   Future<void> setTrashEnabled({required bool enabled});
 

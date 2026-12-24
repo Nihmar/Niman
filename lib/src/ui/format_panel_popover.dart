@@ -72,7 +72,7 @@ final class _FormatPanelPopoverState extends State<FormatPanelPopover>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    HardwareKeyboard.instance.removeHandler(_onKey);
+    FocusManager.instance.removeEarlyKeyEventHandler(_onKey);
     widget.state.removeListener(_sync);
     widget.state.detach();
     super.dispose();
@@ -89,20 +89,24 @@ final class _FormatPanelPopoverState extends State<FormatPanelPopover>
       _showing = open;
       if (open) {
         _portal.show();
-        HardwareKeyboard.instance.addHandler(_onKey);
+        FocusManager.instance.addEarlyKeyEventHandler(_onKey);
       } else {
         _portal.hide();
-        HardwareKeyboard.instance.removeHandler(_onKey);
+        FocusManager.instance.removeEarlyKeyEventHandler(_onKey);
       }
     }
     setState(() {});
   }
 
-  bool _onKey(KeyEvent event) {
-    if (event is! KeyDownEvent) return false;
-    if (event.logicalKey != LogicalKeyboardKey.escape) return false;
+  /// Esc closes the popover and does nothing else: it is heard before the
+  /// editor, which holds the keyboard, and before the rows marked in the tree.
+  KeyEventResult _onKey(KeyEvent event) {
+    if (event is! KeyDownEvent ||
+        event.logicalKey != LogicalKeyboardKey.escape) {
+      return KeyEventResult.ignored;
+    }
     widget.state.close();
-    return true;
+    return KeyEventResult.handled;
   }
 
   @override

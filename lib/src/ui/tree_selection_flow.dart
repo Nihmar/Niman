@@ -1,12 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/core/files.dart';
+import 'package:flutter/services.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/ui/shell_marked_actions.dart';
 import 'package:niman/src/ui/shell_marked_entries.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_selection.dart';
+import 'package:niman/src/ui/tree_folder_marks.dart';
 import 'package:niman/src/ui/tree_marks.dart';
 import 'package:niman/src/ui/tree_selection_bar.dart';
 import 'package:niman/src/ui/tree_selection_header.dart';
@@ -27,6 +28,7 @@ final class TreeSelectionFlow {
     required this.nav,
     required this.selection,
     required this.gridFolder,
+    required this.shown,
     required this.context,
     required this.mounted,
   });
@@ -46,6 +48,9 @@ final class TreeSelectionFlow {
   /// The folder the grid shows, or null while the tree holds the pane.
   final String? Function() gridFolder;
 
+  /// Whether the Notes pane is on screen, with the rows it marks.
+  final bool Function() shown;
+
   /// The shell's context, which an action runs on: the bar's own goes with
   /// the selection the moment the last marked row leaves the index, and an
   /// action still under way — a delete's Undo, a move's report — must reach
@@ -55,16 +60,61 @@ final class TreeSelectionFlow {
   /// Whether the shell is still on screen.
   final bool Function() mounted;
 
+  /// The marks by the folder they are in, which the header's button follows.
+  late final TreeFolderMarks folders = TreeFolderMarks(
+    marks: marks,
+    session: actions.rows.controller,
+    gridFolder: gridFolder,
+  );
+
   /// Starts listening to what ends the selection.
   void attach() {
+    folders.attach();
     nav.tabListenable.addListener(end);
     selection.addListener(_selectionMoved);
+    FocusManager.instance.addLateKeyEventHandler(_lateKey);
   }
 
   /// Stops listening.
   void detach() {
+    folders.dispose();
     nav.tabListenable.removeListener(end);
     selection.removeListener(_selectionMoved);
+    FocusManager.instance.removeLateKeyEventHandler(_lateKey);
+  }
+
+  /// Brings the header in line with the pane just built: its boxes, and the
+  /// folder the grid shows.
+  void settle() {
+    if (!mounted()) return;
+    marks.settle();
+    folders.settle();
+  }
+
+  /// `Esc` lets every mark go while the pane shows them, wherever the keyboard
+  /// is: the tree and the grid hear the key only while they hold it, and they
+  /// lose it to the note, to another place of the rail, and to the shell each
+  /// time the window is left.
+  ///
+  /// Late: what holds the keyboard — a field, the find bar, a menu, Zen —
+  /// was offered the key first and left it. A dialog or a screen over the
+  /// shell has it to itself.
+  KeyEventResult _lateKey(KeyEvent event) {
+    final keys = HardwareKeyboard.instance;
+    if (event is! KeyDownEvent ||
+        event.logicalKey != LogicalKeyboardKey.escape ||
+        marks.isEmpty ||
+        keys.isShiftPressed ||
+        keys.isControlPressed ||
+        keys.isAltPressed ||
+        keys.isMetaPressed ||
+        !mounted() ||
+        !shown() ||
+        !(ModalRoute.of(context())?.isCurrent ?? true)) {
+      return KeyEventResult.ignored;
+    }
+    marks.clear();
+    return KeyEventResult.handled;
   }
 
   /// Starts the selection with the row at [path] marked.
@@ -72,37 +122,44 @@ final class TreeSelectionFlow {
 
   /// Starts the selection with every file under [folder] marked — all of its
   /// files, at any depth, and no folders. Without [folder], it is the grid's
-  /// shown folder or the folder holding the anchored row in the tree.
+  /// shown folder or the folder holding the last row marked in the tree.
   ///
   /// The files are read from the index: when the selection was closed, a row
   /// was marked or the tab was left meanwhile, what was read is dropped.
   Future<void> selectAllInFolder({String? folder}) async {
+    final ops = actions.rows.controller.ops;
+    if (ops == null) return;
+    await _inFolder(folder, ops.notePathsUnder, marks.startAll);
+  }
+
+  /// Lets go of the marked files under [folder], at any depth, and of no other
+  /// mark; without [folder], the same one as [selectAllInFolder].
+  Future<void> letGoInFolder({String? folder}) =>
+      _inFolder(folder, folders.filesUnder, marks.letGo);
+
+  /// The header's button: lets go of the folder's files when they are all
+  /// marked, which is what the button says then, and marks them when not.
+  Future<void> toggleFolder() =>
+      folders.value ? letGoInFolder() : selectAllInFolder();
+
+  /// Has [then] what [read] finds in [folder], unless the marks or the tab
+  /// changed meanwhile.
+  Future<void> _inFolder(
+    String? folder,
+    Future<List<String>> Function(String folder) read,
+    void Function(List<String> paths, {required String folder}) then,
+  ) async {
     final edition = marks.edition;
     final tab = nav.tabListenable.value;
-    final controller = actions.rows.controller;
-    final ops = controller.ops;
-    if (ops == null) return;
-    var target = folder;
-    if (target == null) {
-      final grid = gridFolder();
-      if (grid != null) {
-        target = grid;
-      } else {
-        final anchor = marks.anchor;
-        if (anchor == null) return;
-        final found = await controller.tree.byPaths([anchor]);
-        final note = found[anchor];
-        if (note == null) return;
-        target = note.isDir ? note.path : parentOf(note.path);
-      }
-    }
-    final paths = await ops.notePathsUnder(target);
+    final target = folder ?? await folders.folder();
+    if (target == null) return;
+    final paths = await read(target);
     if (!mounted() ||
         marks.edition != edition ||
         nav.tabListenable.value != tab) {
       return;
     }
-    marks.startAll(paths, folder: target);
+    then(paths, folder: target);
   }
 
   /// Ends it: every mark goes. The desktop's plain marks are not its own to
@@ -118,15 +175,15 @@ final class TreeSelectionFlow {
     if (selection.shift == NoteShift.opened) end();
   }
 
-  /// [header] with the selection's header over it while the selection is on
-  /// (#1549), at its height: the pane below does not move.
+  /// [header] with the selection's header over it while the marks ask for one
+  /// ([TreeMarks.headed]), at its height: the pane below does not move.
   Widget overHeader(Widget header, {required double height}) =>
       ListenableBuilder(
-        listenable: marks.selectingListenable,
+        listenable: marks.headedListenable,
         builder: (context, _) => Stack(
           children: [
             header,
-            if (marks.selecting)
+            if (marks.headed)
               Positioned(
                 left: 0,
                 right: 0,
@@ -134,12 +191,19 @@ final class TreeSelectionFlow {
                 child: TreeSelectionHeader(
                   marks: marks,
                   height: height,
-                  onSelectAll: () => unawaited(selectAllInFolder()),
+                  folderButton: folderButton(),
                 ),
               ),
           ],
         ),
       );
+
+  /// The header's button over the folder's files, which says which of the two
+  /// it does.
+  Widget folderButton() => TreeSelectionFolderButton(
+    allMarked: folders,
+    onPressed: () => unawaited(toggleFolder()),
+  );
 
   /// The selection's bar, at the foot of the column while the selection is
   /// on and nothing while it is not (#1549). It takes its height from the
