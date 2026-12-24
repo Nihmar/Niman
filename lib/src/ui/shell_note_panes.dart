@@ -275,7 +275,11 @@ final class ShellNotePanes {
               .where((tab) => tab.path == selectedPath)
               .firstOrNull
               ?.memento,
+          attachmentsFolder: settings.editor.noteOptions.attachmentsFolder,
           initialAnchor: selection.request.anchor,
+          anchorRequests: selection.linksFollowed,
+          reloadToken: selection.reloadToken,
+          onHistory: () => unawaited(noteActions.openHistory(selectedPath)),
           onMemento: (memento) => workspace.remember(selectedPath, memento),
         ),
       );
@@ -641,6 +645,8 @@ final class ShellNotePanes {
       if (window.customTitleBar) dockToggle(),
       noteActions.menu(),
     ],
+    fileActions: [if (window.customTitleBar) dockToggle(), noteActions.menu()],
+    onHistory: (path) => unawaited(noteActions.openHistory(path)),
     // The Files pane opened a note (#727): that tab's own
     // view is asked for the caret, and no other.
     caretPath: selection.caretPath,

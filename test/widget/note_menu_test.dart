@@ -91,4 +91,30 @@ void main() {
       ],
     );
   });
+
+  testWidgets('a whiteboard has its versions and none of a text’s entries', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Align(
+          alignment: Alignment.topRight,
+          child: NoteMenuButton(
+            textNote: false,
+            versions: true,
+            readsAloud: true,
+            onSelected: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('note-menu')));
+    await tester.pumpAndSettle();
+    for (final name in ['history', 'keepVersion', 'rename', 'move', 'delete']) {
+      expect(find.byKey(Key('note-menu-$name')), findsOne);
+    }
+    for (final name in ['readAloud', 'typewriter', 'format', 'convert']) {
+      expect(find.byKey(Key('note-menu-$name')), findsNothing);
+    }
+  });
 }
