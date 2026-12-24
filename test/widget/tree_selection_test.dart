@@ -786,7 +786,7 @@ void main() {
       await settle(tester);
       await tester.tap(noteRow('inner.md'), buttons: kSecondaryButton);
       await settle(tester);
-      expect(find.text('Selected: 2'), findsOne);
+      expect(find.text('Selected: 2'), findsNWidgets(2)); // And the header's.
       await tester.tapAt(const Offset(5, 5));
       await settle(tester);
 

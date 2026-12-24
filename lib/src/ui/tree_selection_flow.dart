@@ -105,7 +105,7 @@ final class TreeSelectionFlow {
 
   /// Starts the selection with every file under [folder] marked — all of its
   /// files, at any depth, and no folders. Without [folder], it is the grid's
-  /// shown folder or the folder holding the anchored row in the tree.
+  /// shown folder or the folder holding the last row marked in the tree.
   ///
   /// The files are read from the index: when the selection was closed, a row
   /// was marked or the tab was left meanwhile, what was read is dropped.
@@ -121,12 +121,10 @@ final class TreeSelectionFlow {
       if (grid != null) {
         target = grid;
       } else {
-        final anchor = marks.anchor;
-        if (anchor == null) return;
-        final found = await controller.tree.byPaths([anchor]);
-        final note = found[anchor];
-        if (note == null) return;
-        target = note.isDir ? note.path : parentOf(note.path);
+        final place = marks.place;
+        if (place == null) return;
+        final note = (await controller.tree.byPaths([place]))[place];
+        target = note != null && note.isDir ? place : parentOf(place);
       }
     }
     final paths = await ops.notePathsUnder(target);
@@ -151,15 +149,15 @@ final class TreeSelectionFlow {
     if (selection.shift == NoteShift.opened) end();
   }
 
-  /// [header] with the selection's header over it while the selection is on
-  /// (#1549), at its height: the pane below does not move.
+  /// [header] with the selection's header over it while the marks ask for one
+  /// ([TreeMarks.headed]), at its height: the pane below does not move.
   Widget overHeader(Widget header, {required double height}) =>
       ListenableBuilder(
-        listenable: marks.selectingListenable,
+        listenable: marks.headedListenable,
         builder: (context, _) => Stack(
           children: [
             header,
-            if (marks.selecting)
+            if (marks.headed)
               Positioned(
                 left: 0,
                 right: 0,

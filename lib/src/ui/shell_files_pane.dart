@@ -240,6 +240,11 @@ final class ShellFilesPane extends ChangeNotifier {
     selecting.marks
       ..boxes = desktop() && settings().treeBoxes
       ..startsSelecting = !desktop();
+    // The header over the pane follows the boxes too, and is not built with
+    // them.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => selecting.marks.settle(),
+    );
     return TourTarget(
       id: TourTargets.tree,
       child: ReadingProgressScope(

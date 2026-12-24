@@ -56,7 +56,7 @@ void main() {
     await settle(tester);
     await tester.tap(noteRow('bravo.md'), buttons: kSecondaryButton);
     await settle(tester);
-    expect(find.text('Selected: 2'), findsOne);
+    expect(find.text('Selected: 2'), findsNWidgets(2)); // And the header's.
   }
 
   /// A row of the tree dragged with the mouse and let go on [to].

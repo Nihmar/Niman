@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_marks.dart';
 
-/// The button that ends the selection (#1549), at the head of its header.
+/// The button that lets every marked row go (#1549), and ends the selection
+/// with them, at the head of its header.
 final class TreeSelectionClose extends StatelessWidget {
   /// A button that lets go of [marks]' rows and the selection with them.
   const new({required this.marks, super.key});
@@ -47,7 +48,7 @@ final class TreeSelectionCount extends StatelessWidget {
   }
 }
 
-/// The wide layout's header while the selection is on (#1549): the close
+/// The wide layout's header while rows are marked (#1549): the close
 /// button and the count over the tree pane's own header, in its place and at
 /// its height, so that nothing below it moves.
 final class TreeSelectionHeader extends StatelessWidget {

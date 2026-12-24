@@ -150,6 +150,7 @@ final class ShellPhoneChrome {
       listenable: Listenable.merge([
         nav.tabListenable,
         selecting.marks.selectingListenable,
+        selecting.marks.headedListenable,
         this.bodies.homeEditing,
       ]),
       builder: (context, _) {
@@ -158,6 +159,9 @@ final class ShellPhoneChrome {
         // bottom, at their heights, and the FAB leaves: no row moves under a
         // thumb as it starts or ends.
         final picking = selecting.marks.selecting && tab == ShellTab.files;
+        // A desktop's own marks, in a narrow window, have the bar at the top
+        // alone.
+        final headed = selecting.marks.headed && tab == ShellTab.files;
         // Over a tile's corner, the FAB would take the drag that sizes it.
         final sizing = this.bodies.homeEditing.value && tab == ShellTab.home;
         final stack = TabBodyStack(
@@ -169,7 +173,7 @@ final class ShellPhoneChrome {
           phone: phone,
           host: _moreHost(controller),
           child: Scaffold(
-            appBar: picking
+            appBar: headed
                 ? _selectionAppBar(context)
                 : _appBar(shellContext, tab),
             // Bodies stay mounted once visited (see TabBodyStack): the switch
@@ -277,7 +281,7 @@ final class ShellPhoneChrome {
     ];
   }
 
-  /// Files' app bar while the selection is on (#1549): the close button and
+  /// Files' app bar while rows are marked (#1549): the close button and
   /// the count, in the bar's own place and height.
   AppBar _selectionAppBar(BuildContext context) => AppBar(
     key: const Key('selection-app-bar'),

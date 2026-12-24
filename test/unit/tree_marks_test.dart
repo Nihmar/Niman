@@ -73,6 +73,39 @@ void main() {
     expect(modes, [true, false]);
   });
 
+  test('the header is asked for by the selection, by a mark with the boxes '
+      'shown, and by several without', () {
+    marks.toggle('a.md');
+    expect(marks.headed, isFalse);
+    marks.toggle('b.md');
+    expect(marks.headed, isTrue);
+    expect(marks.selecting, isFalse);
+    marks.toggle('b.md');
+    expect(marks.headed, isFalse);
+
+    // The boxes tell nobody: the pane settles it after its frame.
+    marks
+      ..boxes = true
+      ..settle();
+    expect(marks.headed, isTrue);
+    marks.clear();
+    expect(marks.headed, isFalse);
+    marks
+      ..boxes = false
+      ..start('a.md');
+    expect(marks.headed, isTrue);
+  });
+
+  test('the place is the last row marked, wherever the cursor goes after', () {
+    marks
+      ..toggle('A/a.md')
+      ..moved();
+    expect(marks.anchor, isNull);
+    expect(marks.place, 'A/a.md');
+    marks.clear();
+    expect(marks.place, isNull);
+  });
+
   test('only the marks among those kept stay, and none ends it', () {
     marks
       ..start('a.md')

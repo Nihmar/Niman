@@ -45,8 +45,9 @@ void main() {
     WidgetTester tester, {
     required bool boxes,
     bool onDisk = false,
+    Size size = const Size(1400, 900),
   }) async {
-    setSurfaceSize(tester, const Size(1400, 900));
+    setSurfaceSize(tester, size);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -167,6 +168,85 @@ void main() {
       isTrue,
     );
   }
+
+  testWidgets('a box ticked puts the count and the close button over the '
+      'header, no row moves, and a click still opens', (tester) async {
+    await openShell(tester, boxes: true);
+    final header = tester.getRect(key('tree-header'));
+    final tree = tester.getRect(noteTree());
+    expect(key('selection-header'), findsNothing);
+
+    await click(tester, key('row-box-alpha.md'));
+    expect(find.text('Selected: 1'), findsOne);
+    expect(tester.getRect(key('selection-header')), header);
+    expect(tester.getRect(noteTree()), tree);
+
+    // The marks are the desktop's: no bar at the foot, and a click opens.
+    expect(key('selection-bar'), findsNothing);
+    await click(tester, noteRow('bravo.md'));
+    expect(noteOpen('bravo.md'), findsOne);
+    expect(find.text('Selected: 1'), findsOne);
+
+    await click(tester, key('selection-close'));
+    expect(find.byIcon(Icons.check_box), findsNothing);
+    expect(key('selection-header'), findsNothing);
+    expect(tester.getRect(noteTree()), tree);
+  }, variant: linux);
+
+  testWidgets('the grid has the same header', (tester) async {
+    await openShell(tester, boxes: true);
+    await session.setTreeView(TreeView.grid);
+    session.notify();
+    await settle(tester);
+    await click(tester, key('tile-box-alpha.md'));
+    expect(find.text('Selected: 1'), findsOne);
+    await click(tester, key('selection-close'));
+    expect(find.byIcon(Icons.check_box), findsNothing);
+    expect(key('selection-header'), findsNothing);
+  }, variant: linux);
+
+  testWidgets('a narrow window has them in its app bar, and Esc there needs '
+      'no focus', (tester) async {
+    await openShell(tester, boxes: true, size: const Size(420, 900));
+    await click(tester, key('row-box-alpha.md'));
+    expect(key('selection-app-bar'), findsOne);
+    expect(find.text('Selected: 1'), findsOne);
+    expect(key('selection-bar'), findsNothing);
+    await click(tester, key('selection-close'));
+    expect(find.byIcon(Icons.check_box), findsNothing);
+
+    await click(tester, key('row-box-alpha.md'));
+    FocusManager.instance.primaryFocus?.unfocus();
+    await press(tester, LogicalKeyboardKey.escape);
+    expect(find.byIcon(Icons.check_box), findsNothing);
+    expect(key('selection-app-bar'), findsNothing);
+  }, variant: linux);
+
+  testWidgets('without the boxes the header comes with the second mark; with '
+      'them turned on, for one', (tester) async {
+    await openShell(tester, boxes: false);
+    Future<void> pick(String row) async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.tap(noteRow(row), kind: PointerDeviceKind.mouse);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await settle(tester);
+    }
+
+    await pick('alpha.md');
+    expect(key('selection-header'), findsNothing);
+    await pick('charlie.md');
+    expect(find.text('Selected: 2'), findsOne);
+    await click(tester, key('selection-close'));
+    expect(key('selection-header'), findsNothing);
+
+    await pick('alpha.md');
+    await session.setTreeBoxes(enabled: true);
+    await settle(tester);
+    expect(find.text('Selected: 1'), findsOne);
+    await session.setTreeBoxes(enabled: false);
+    await settle(tester);
+    expect(key('selection-header'), findsNothing);
+  }, variant: linux);
 
   final elsewhere = <String, Future<void> Function(WidgetTester tester)>{
     'the window was left': (tester) async {
@@ -304,7 +384,7 @@ void main() {
     await click(tester, key('row-box-bravo.md'));
     await tester.tap(noteRow('bravo.md'), buttons: kSecondaryButton);
     await settle(tester);
-    expect(find.text('Selected: 2'), findsOne);
+    expect(find.text('Selected: 2'), findsNWidgets(2)); // And the header's.
     expect(key('marked-menu-delete'), findsOne);
   }, variant: linux);
 
@@ -351,7 +431,7 @@ void main() {
 
     await tester.tap(noteRow('bravo.md'), buttons: kSecondaryButton);
     await settle(tester);
-    expect(find.text('Selected: 3'), findsOne);
+    expect(find.text('Selected: 3'), findsNWidgets(2)); // And the header's.
     await tester.tapAt(const Offset(5, 5));
     await settle(tester);
 
@@ -466,7 +546,7 @@ void main() {
 
     await tester.tap(key('grid-tile-bravo.md'), buttons: kSecondaryButton);
     await settle(tester);
-    expect(find.text('Selected: 2'), findsOne);
+    expect(find.text('Selected: 2'), findsNWidgets(2)); // And the header's.
     expect(key('marked-menu-delete'), findsOne);
     await tester.tapAt(const Offset(5, 5));
     await settle(tester);
@@ -487,7 +567,7 @@ void main() {
 
     await tester.sendKeyEvent(LogicalKeyboardKey.contextMenu);
     await settle(tester);
-    expect(find.text('Selected: 2'), findsOne);
+    expect(find.text('Selected: 2'), findsNWidgets(2)); // And the header's.
     await tester.tapAt(const Offset(5, 5));
     await settle(tester);
 

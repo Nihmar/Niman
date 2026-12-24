@@ -26,9 +26,13 @@ final class TreeMarks extends ChangeNotifier {
   /// mark.
   final ValueNotifier<bool> _selecting = ValueNotifier<bool>(false);
 
+  /// Told when [headed] changes and of nothing else.
+  final ValueNotifier<bool> _headed = ValueNotifier<bool>(false);
+
   bool _disposed = false;
 
   String? _anchor;
+  String? _place;
   int _edition = 0;
 
   /// The row the next range starts from: the last one marked or let go of by
@@ -37,12 +41,27 @@ final class TreeMarks extends ChangeNotifier {
   /// starts from the cursor.
   String? get anchor => _anchor;
 
+  /// The last row a gesture on the marks was about, which stays when the
+  /// cursor moves on: the folder it is in is the one the header's button
+  /// marks. Null while nothing is marked.
+  String? get place => isEmpty ? null : _place;
+
   /// Changes with every gesture on the marks: a range whose rows had to be
   /// read is dropped when it is not the one it was asked in.
   int get edition => _edition;
 
   /// The selection's state, for what follows the mode alone.
   ValueListenable<bool> get selectingListenable => _selecting;
+
+  /// [headed], for the header that follows it.
+  ValueListenable<bool> get headedListenable => _headed;
+
+  /// Whether the pane's header says how many rows are marked and has the
+  /// button that lets them go: in the selection, with the boxes shown, where
+  /// a click elsewhere keeps the marks, and for several marks without them.
+  /// One mark without them is the row that looks selected, and the next click
+  /// lets it go.
+  bool get headed => _headed.value;
 
   /// Whether the selection is on: a tap marks, and every row has its box.
   bool get selecting => _selecting.value;
@@ -51,7 +70,8 @@ final class TreeMarks extends ChangeNotifier {
   ///
   /// Set by the Files pane as it is built, from the setting: the rows built
   /// after it read it, so it tells nobody — a listener redrawing in the
-  /// middle of a build would be an error.
+  /// middle of a build would be an error. The pane calls [settle] once the
+  /// frame is built.
   bool boxes = false;
 
   /// Whether a mark starts the selection: a phone or a tablet, whose bars are
@@ -160,6 +180,7 @@ final class TreeMarks extends ChangeNotifier {
 
   void _anchored(String? path) {
     _anchor = path;
+    _place = path ?? _place;
     _edition++;
   }
 
@@ -262,6 +283,13 @@ final class TreeMarks extends ChangeNotifier {
     return _paths.length != before;
   }
 
+  /// Brings [headed] in line with [boxes], which tells nobody.
+  void settle() {
+    if (_disposed) return;
+    _headed.value =
+        selecting || (_paths.isNotEmpty && (boxes || _paths.length > 1));
+  }
+
   /// Tells the listeners, and ends the selection when its last mark went.
   void _changed() {
     if (_disposed) return;
@@ -270,6 +298,7 @@ final class TreeMarks extends ChangeNotifier {
     } else if (startsSelecting) {
       _selecting.value = true;
     }
+    settle();
     notifyListeners();
   }
 
@@ -277,6 +306,7 @@ final class TreeMarks extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _selecting.dispose();
+    _headed.dispose();
     super.dispose();
   }
 
