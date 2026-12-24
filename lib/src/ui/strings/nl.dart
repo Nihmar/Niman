@@ -6434,6 +6434,35 @@ final class DutchStrings extends Strings {
   @override
   String get novelEvent => 'Gebeurtenis';
   @override
+  String get newProjectTitle => 'Nieuw project';
+  @override
+  String get projectMakeFolder => 'Van deze map een project maken';
+  @override
+  String get projectFolderTaken => 'Er is hier al iets met die naam';
+  @override
+  String get projectTypeEmpty => 'Leeg';
+  @override
+  String get projectTypeEmptyAbout => 'Een projectnotitie en verder niets';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scènes, personages, plaatsen, gebeurtenissen en een manuscript';
+  @override
+  String get projectTypeOwnAbout => 'Uit je eigen sjablonen';
+  @override
+  String get projectWillCreate => 'Dit wordt gemaakt';
+  @override
+  String projectWordsOf(int words, int goal) => '$words van $goal woorden';
+  @override
+  String get projectsEmpty => 'Nog geen projecten';
+  @override
+  String get projectsEmptyHint =>
+      'Een project houdt de notities van één werk bij elkaar: een roman met '
+      'zijn scènes, personages en plaatsen';
+  @override
+  String get projectsFolderTitle => 'Map voor projecten';
+  @override
+  String get projectsFolderSubtitle => 'Nieuwe projecten';
+  @override
   String get novelWhen => 'Wanneer';
   @override
   String get novelPov => 'Perspectief';

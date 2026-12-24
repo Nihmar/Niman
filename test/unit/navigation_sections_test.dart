@@ -52,7 +52,7 @@ void main() {
     test('of a library that chose nothing', () {
       expect(sectionsOf(const NavigationLayout()), [
         ['home', 'files', 'todo', 'journal'],
-        ['shelf', 'study', 'statistics', 'settings'],
+        ['shelf', 'study', 'projects', 'statistics', 'settings'],
         ['search', 'quicknote'],
       ]);
     });
@@ -102,7 +102,7 @@ void main() {
       expect(next.bar, ['home', 'files', 'todo']);
       expect(sectionsOf(next), [
         ['home', 'files', 'todo'],
-        ['journal', 'shelf', 'study', 'statistics', 'settings'],
+        ['journal', 'shelf', 'study', 'projects', 'statistics', 'settings'],
         ['search', 'quicknote'],
       ]);
     });
@@ -112,7 +112,7 @@ void main() {
       expect(next.bar, ['files', 'todo', 'journal']);
       expect(sectionsOf(next), [
         ['files', 'todo', 'journal'],
-        ['shelf', 'study', 'statistics', 'settings'],
+        ['shelf', 'study', 'projects', 'statistics', 'settings'],
         ['home', 'search', 'quicknote'],
       ]);
       // And one shown again under More stays there.
@@ -121,6 +121,7 @@ void main() {
       expect(sectionsOf(back)[1], [
         'shelf',
         'study',
+        'projects',
         'statistics',
         'home',
         'settings',
@@ -133,6 +134,7 @@ void main() {
         'shelf',
         'study',
         'journal',
+        'projects',
         'statistics',
         'settings',
       ]);
@@ -145,6 +147,7 @@ void main() {
         'shelf',
         'study',
         'journal',
+        'projects',
         'statistics',
       ]);
       next = moved(next, 'search', _more, index: 99);
@@ -159,6 +162,7 @@ void main() {
       expect(sectionsOf(moved(layout, 'search', _more))[1], [
         'shelf',
         'study',
+        'projects',
         'statistics',
         'search',
         'settings',
@@ -182,13 +186,14 @@ void main() {
         'todo',
         'shelf',
         'study',
+        'projects',
         'statistics',
         'settings',
         'search',
         'quicknote',
       ]);
       expect(next.hidden, {'search', 'quicknote'});
-      expect(names(visibleDestinations(next)), next.order.take(8));
+      expect(names(visibleDestinations(next)), next.order.take(9));
       expect(names(phonePlan(next).bar), next.order.take(4));
     });
 

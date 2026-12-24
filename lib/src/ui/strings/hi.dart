@@ -6254,6 +6254,35 @@ final class HindiStrings extends Strings {
   @override
   String get novelEvent => 'घटना';
   @override
+  String get newProjectTitle => 'नया प्रोजेक्ट';
+  @override
+  String get projectMakeFolder => 'इस फ़ोल्डर को प्रोजेक्ट बनाएँ';
+  @override
+  String get projectFolderTaken => 'यहाँ इस नाम से पहले से कुछ है';
+  @override
+  String get projectTypeEmpty => 'खाली';
+  @override
+  String get projectTypeEmptyAbout => 'एक प्रोजेक्ट नोट और कुछ नहीं';
+  @override
+  String get projectTypeNovelAbout =>
+      'दृश्य, पात्र, स्थान, घटनाएँ और एक पांडुलिपि';
+  @override
+  String get projectTypeOwnAbout => 'आपके अपने टेम्पलेट से';
+  @override
+  String get projectWillCreate => 'यह बनाया जाएगा';
+  @override
+  String projectWordsOf(int words, int goal) => '$goal में से $words शब्द';
+  @override
+  String get projectsEmpty => 'अभी कोई प्रोजेक्ट नहीं';
+  @override
+  String get projectsEmptyHint =>
+      'एक प्रोजेक्ट किसी एक काम के नोट्स साथ रखता है: एक उपन्यास अपने '
+      'दृश्यों, पात्रों और स्थानों के साथ';
+  @override
+  String get projectsFolderTitle => 'प्रोजेक्ट फ़ोल्डर';
+  @override
+  String get projectsFolderSubtitle => 'नए प्रोजेक्ट';
+  @override
   String get novelWhen => 'कब';
   @override
   String get novelPov => 'दृष्टिकोण';

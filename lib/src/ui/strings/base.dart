@@ -3339,6 +3339,33 @@ abstract base class Strings {
   String get novelCharacter;
   String get novelPlace;
   String get novelEvent;
+
+  /// The New project form and the ways to it (#1590).
+  String get newProjectTitle;
+
+  /// A folder's menu: it becomes a project where it is (#1590).
+  String get projectMakeFolder;
+  String get projectFolderTaken;
+
+  /// The types of the New project form, and what each is for.
+  String get projectTypeEmpty;
+  String get projectTypeEmptyAbout;
+  String get projectTypeNovelAbout;
+  String get projectTypeOwnAbout;
+
+  /// Above the list of the notes and folders a new project makes.
+  String get projectWillCreate;
+
+  /// How much of a project is written, against its goal.
+  String projectWordsOf(int words, int goal);
+
+  /// The Projects place in a library with none.
+  String get projectsEmpty;
+  String get projectsEmptyHint;
+
+  /// The library's folder for new projects.
+  String get projectsFolderTitle;
+  String get projectsFolderSubtitle;
   String get novelWhen;
   String get novelPov;
   String get novelStatus;

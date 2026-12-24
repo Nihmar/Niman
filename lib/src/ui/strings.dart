@@ -3031,6 +3031,20 @@ final class AppStrings {
   static String get novelCharacter => _s.novelCharacter;
   static String get novelPlace => _s.novelPlace;
   static String get novelEvent => _s.novelEvent;
+  static String get newProjectTitle => _s.newProjectTitle;
+  static String get projectMakeFolder => _s.projectMakeFolder;
+  static String get projectFolderTaken => _s.projectFolderTaken;
+  static String get projectTypeEmpty => _s.projectTypeEmpty;
+  static String get projectTypeEmptyAbout => _s.projectTypeEmptyAbout;
+  static String get projectTypeNovelAbout => _s.projectTypeNovelAbout;
+  static String get projectTypeOwnAbout => _s.projectTypeOwnAbout;
+  static String get projectWillCreate => _s.projectWillCreate;
+  static String projectWordsOf(int words, int goal) =>
+      _s.projectWordsOf(words, goal);
+  static String get projectsEmpty => _s.projectsEmpty;
+  static String get projectsEmptyHint => _s.projectsEmptyHint;
+  static String get projectsFolderTitle => _s.projectsFolderTitle;
+  static String get projectsFolderSubtitle => _s.projectsFolderSubtitle;
   static String get novelWhen => _s.novelWhen;
   static String get novelPov => _s.novelPov;
   static String get novelStatus => _s.novelStatus;

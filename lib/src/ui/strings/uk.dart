@@ -6414,6 +6414,35 @@ final class UkrainianStrings extends Strings {
   @override
   String get novelEvent => 'Подія';
   @override
+  String get newProjectTitle => 'Новий проєкт';
+  @override
+  String get projectMakeFolder => 'Зробити цю теку проєктом';
+  @override
+  String get projectFolderTaken => 'Тут уже є щось із такою назвою';
+  @override
+  String get projectTypeEmpty => 'Порожній';
+  @override
+  String get projectTypeEmptyAbout => 'Нотатка проєкту й більше нічого';
+  @override
+  String get projectTypeNovelAbout =>
+      'Сцени, персонажі, місця, події та рукопис';
+  @override
+  String get projectTypeOwnAbout => 'З ваших шаблонів';
+  @override
+  String get projectWillCreate => 'Буде створено';
+  @override
+  String projectWordsOf(int words, int goal) => '$words з $goal слів';
+  @override
+  String get projectsEmpty => 'Проєктів ще немає';
+  @override
+  String get projectsEmptyHint =>
+      'Проєкт тримає разом нотатки однієї роботи: роман із його сценами, '
+      'персонажами та місцями';
+  @override
+  String get projectsFolderTitle => 'Тека проєктів';
+  @override
+  String get projectsFolderSubtitle => 'Нові проєкти';
+  @override
   String get novelWhen => 'Коли';
   @override
   String get novelPov => 'Точка зору';

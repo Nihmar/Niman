@@ -5656,6 +5656,32 @@ final class ChineseStrings extends Strings {
   @override
   String get novelEvent => '事件';
   @override
+  String get newProjectTitle => '新建项目';
+  @override
+  String get projectMakeFolder => '将此文件夹设为项目';
+  @override
+  String get projectFolderTaken => '这里已有同名的内容';
+  @override
+  String get projectTypeEmpty => '空白';
+  @override
+  String get projectTypeEmptyAbout => '只有一篇项目笔记';
+  @override
+  String get projectTypeNovelAbout => '场景、人物、地点、事件和书稿';
+  @override
+  String get projectTypeOwnAbout => '来自你自己的模板';
+  @override
+  String get projectWillCreate => '将会创建';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal 字';
+  @override
+  String get projectsEmpty => '还没有项目';
+  @override
+  String get projectsEmptyHint => '项目把一部作品的笔记放在一起：一部小说，连同它的场景、人物和地点';
+  @override
+  String get projectsFolderTitle => '项目文件夹';
+  @override
+  String get projectsFolderSubtitle => '新项目';
+  @override
   String get novelWhen => '时间';
   @override
   String get novelPov => '视角';

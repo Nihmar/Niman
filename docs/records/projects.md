@@ -215,6 +215,29 @@ projects on a phone. *New project* asks the type, the name and the folder, and
 says what it will create before creating it. An existing folder can be made a
 project: it gets the project note, and nothing in it is moved.
 
+### As built: the place (#1590, 2026-12-24)
+
+- **It is a sidebar view**, as Study is: a column on a wide window, a page on a
+  phone. A project's screens are its notes, which open in the panes, so there is
+  nothing to put in a page beside the column.
+- **The bar** stands over every file of a project. Its entries after Overview
+  and Manuscript are the folders the type's templates name in `folder:`, the
+  scenes' left out, since the Manuscript is where they are. A type of one's own
+  has its own bar with nothing to declare. Each lists notes by kind, not by
+  folder: a character moved elsewhere in the project is still among them.
+- **One read of the index** gives the notes of a project with their properties
+  and their words (`FieldSource.typedNotes`); the bar, the page and the pickers
+  share it, and it is read again when the index changes.
+- **The words of a project** are those of its scenes.
+- *New project* offers the types of the library beside Novel and Empty: they are
+  folders, so finding them costs nothing. The mockup's Course, Research and
+  Software come with their phase.
+- **What will be created** and what is created are the same list: the plan is
+  made first and then written.
+- *Make this folder a project* is not offered on a folder that is one.
+- **An eleventh place** did not fit the rail of a common tablet with its names:
+  its items go down to 51 px, still a thumb's target, before the names go.
+
 **The sheet (#1591).** The declared fields of a scene, a character, a place or
 an event, instead of the generic panel: with labels, choices to pick from, and
 links picked from the notes of the right kind, or made on the spot. Fields the

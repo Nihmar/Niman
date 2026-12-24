@@ -78,6 +78,29 @@ final class LibraryProjects {
   /// The projects, by the path of their folder.
   Iterable<Project> get all => _byFolder.values;
 
+  /// The projects by name, each followed by the ones inside it, a step deeper.
+  List<({Project project, int depth})> get nested {
+    final inside = <String?, List<Project>>{};
+    for (final project in all) {
+      final outer = project.folder.isEmpty
+          ? null
+          : of(p.posix.dirname(project.folder));
+      (inside[outer?.folder] ??= []).add(project);
+    }
+    final out = <({Project project, int depth})>[];
+    void add(String? outer, int depth) {
+      final projects = [...?inside[outer]]
+        ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      for (final project in projects) {
+        out.add((project: project, depth: depth));
+        add(project.folder, depth + 1);
+      }
+    }
+
+    add(null, 0);
+    return out;
+  }
+
   /// Whether there is none.
   bool get isEmpty => _byFolder.isEmpty;
 
@@ -85,7 +108,7 @@ final class LibraryProjects {
   /// a project is in itself.
   Project? of(String path) {
     if (_byFolder.isEmpty) return null;
-    var folder = path;
+    var folder = path == '.' ? '' : path;
     while (true) {
       if (_byFolder[folder] case final project?) return project;
       if (folder.isEmpty) return null;

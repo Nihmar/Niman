@@ -6460,6 +6460,35 @@ final class RomanianStrings extends Strings {
   @override
   String get novelEvent => 'Eveniment';
   @override
+  String get newProjectTitle => 'Proiect nou';
+  @override
+  String get projectMakeFolder => 'Transformă acest dosar într-un proiect';
+  @override
+  String get projectFolderTaken => 'Există deja ceva cu acest nume aici';
+  @override
+  String get projectTypeEmpty => 'Gol';
+  @override
+  String get projectTypeEmptyAbout => 'O notă de proiect și nimic altceva';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scene, personaje, locuri, evenimente și un manuscris';
+  @override
+  String get projectTypeOwnAbout => 'Din șabloanele tale';
+  @override
+  String get projectWillCreate => 'Se vor crea';
+  @override
+  String projectWordsOf(int words, int goal) => '$words din $goal cuvinte';
+  @override
+  String get projectsEmpty => 'Niciun proiect încă';
+  @override
+  String get projectsEmptyHint =>
+      'Un proiect ține împreună notele unei lucrări: un roman cu scenele, '
+      'personajele și locurile lui';
+  @override
+  String get projectsFolderTitle => 'Dosarul proiectelor';
+  @override
+  String get projectsFolderSubtitle => 'Proiectele noi';
+  @override
   String get novelWhen => 'Când';
   @override
   String get novelPov => 'Punct de vedere';

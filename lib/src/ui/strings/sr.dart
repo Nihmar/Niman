@@ -6390,6 +6390,35 @@ final class SerbianStrings extends Strings {
   @override
   String get novelEvent => 'Догађај';
   @override
+  String get newProjectTitle => 'Нови пројекат';
+  @override
+  String get projectMakeFolder => 'Претвори ову фасциклу у пројекат';
+  @override
+  String get projectFolderTaken => 'Овде већ постоји нешто с тим именом';
+  @override
+  String get projectTypeEmpty => 'Празан';
+  @override
+  String get projectTypeEmptyAbout => 'Белешка пројекта и ништа друго';
+  @override
+  String get projectTypeNovelAbout =>
+      'Сцене, ликови, места, догађаји и рукопис';
+  @override
+  String get projectTypeOwnAbout => 'Из твојих шаблона';
+  @override
+  String get projectWillCreate => 'Биће направљено';
+  @override
+  String projectWordsOf(int words, int goal) => '$words од $goal речи';
+  @override
+  String get projectsEmpty => 'Још нема пројеката';
+  @override
+  String get projectsEmptyHint =>
+      'Пројекат држи на окупу белешке једног рада: роман са сценама, ликовима '
+      'и местима';
+  @override
+  String get projectsFolderTitle => 'Фасцикла за пројекте';
+  @override
+  String get projectsFolderSubtitle => 'Нови пројекти';
+  @override
   String get novelWhen => 'Када';
   @override
   String get novelPov => 'Тачка гледишта';

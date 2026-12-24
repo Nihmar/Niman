@@ -6419,6 +6419,35 @@ final class BasqueStrings extends Strings {
   @override
   String get novelEvent => 'Gertaera';
   @override
+  String get newProjectTitle => 'Proiektu berria';
+  @override
+  String get projectMakeFolder => 'Bihurtu karpeta hau proiektu';
+  @override
+  String get projectFolderTaken => 'Hemen badago izen hori duen zerbait';
+  @override
+  String get projectTypeEmpty => 'Hutsa';
+  @override
+  String get projectTypeEmptyAbout => 'Proiektu-ohar bat eta besterik ez';
+  @override
+  String get projectTypeNovelAbout =>
+      'Eszenak, pertsonaiak, lekuak, gertaerak eta eskuizkribu bat';
+  @override
+  String get projectTypeOwnAbout => 'Zure txantiloietatik';
+  @override
+  String get projectWillCreate => 'Hau sortuko da';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal hitz';
+  @override
+  String get projectsEmpty => 'Oraindik ez dago proiekturik';
+  @override
+  String get projectsEmptyHint =>
+      'Proiektu batek lan baten oharrak elkarrekin gordetzen ditu: eleberri '
+      'bat bere eszena, pertsonaia eta lekuekin';
+  @override
+  String get projectsFolderTitle => 'Proiektuen karpeta';
+  @override
+  String get projectsFolderSubtitle => 'Proiektu berriak';
+  @override
   String get novelWhen => 'Noiz';
   @override
   String get novelPov => 'Ikuspuntua';

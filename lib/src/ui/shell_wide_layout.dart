@@ -176,9 +176,8 @@ final class ShellWideLayout {
       for (final tab in ShellTab.values)
         if (tab != ShellTab.files &&
             tab != ShellTab.quickNote &&
-            !(tab == ShellTab.search && wide()) &&
-            // So has Study (#533).
-            !(tab == ShellTab.study && wide()) &&
+            // So have Study (#533) and the Projects (#1590).
+            !(wide() && sidebarViews.contains(tab)) &&
             // Home, Todo and the Journal are content destinations on a wide
             // window (#712): they live in a pane, not in a slot of their own.
             !(wide() && contentTabs.contains(tab)))
@@ -202,8 +201,7 @@ final class ShellWideLayout {
   /// (#712).
   bool get filesSlotVisible =>
       nav.tab == ShellTab.files ||
-      (wide() && nav.tab == ShellTab.search) ||
-      sidebarShowsStudy ||
+      sidebarShowsView ||
       tabs.contentTabShows ||
       (wide() && nav.journalEntryOpen) ||
       (nav.tab == ShellTab.quickNote && !quickNote.choosing);
@@ -213,12 +211,8 @@ final class ShellWideLayout {
   /// the dock stay beside it. A phone keeps Search as a destination.
   bool get sidebarShowsSearch => wide() && nav.tab == ShellTab.search;
 
-  /// Whether the left island shows the Study tree in place of the tree
-  /// (#533), as it shows the search.
-  bool get sidebarShowsStudy => wide() && nav.tab == ShellTab.study;
-
   /// Whether a sidebar view holds the left island instead of the tree.
-  bool get sidebarShowsView => sidebarShowsSearch || sidebarShowsStudy;
+  bool get sidebarShowsView => wide() && sidebarViews.contains(nav.tab);
 
   /// Whether the place on screen holds its own notes: a tab of one of them
   /// shown leaves it where it is, a sidebar view or the Journal on an entry
@@ -531,7 +525,7 @@ final class ShellWideLayout {
       tabs.closeContentTab();
     } else if (sidebarShowsSearch) {
       tabs.closeSearch();
-    } else if (sidebarShowsStudy) {
+    } else if (sidebarShowsView) {
       tabs.destinationSelected(ShellTab.files);
     } else if (!workspace.value.focusedPane.isEmpty) {
       // A new tab too: it goes as a note's tab does.

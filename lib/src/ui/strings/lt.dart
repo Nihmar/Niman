@@ -6409,6 +6409,35 @@ final class LithuanianStrings extends Strings {
   @override
   String get novelEvent => 'Įvykis';
   @override
+  String get newProjectTitle => 'Naujas projektas';
+  @override
+  String get projectMakeFolder => 'Paversti šį aplanką projektu';
+  @override
+  String get projectFolderTaken => 'Čia jau yra kažkas tokiu pavadinimu';
+  @override
+  String get projectTypeEmpty => 'Tuščias';
+  @override
+  String get projectTypeEmptyAbout => 'Projekto užrašas ir nieko daugiau';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scenos, veikėjai, vietos, įvykiai ir rankraštis';
+  @override
+  String get projectTypeOwnAbout => 'Iš jūsų šablonų';
+  @override
+  String get projectWillCreate => 'Bus sukurta';
+  @override
+  String projectWordsOf(int words, int goal) => '$words iš $goal žodžių';
+  @override
+  String get projectsEmpty => 'Projektų dar nėra';
+  @override
+  String get projectsEmptyHint =>
+      'Projektas laiko vieno darbo užrašus kartu: romaną su jo scenomis, '
+      'veikėjais ir vietomis';
+  @override
+  String get projectsFolderTitle => 'Projektų aplankas';
+  @override
+  String get projectsFolderSubtitle => 'Nauji projektai';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Požiūrio taškas';

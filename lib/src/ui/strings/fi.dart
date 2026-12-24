@@ -6375,6 +6375,35 @@ final class FinnishStrings extends Strings {
   @override
   String get novelEvent => 'Tapahtuma';
   @override
+  String get newProjectTitle => 'Uusi projekti';
+  @override
+  String get projectMakeFolder => 'Tee tästä kansiosta projekti';
+  @override
+  String get projectFolderTaken => 'Täällä on jo jotain tällä nimellä';
+  @override
+  String get projectTypeEmpty => 'Tyhjä';
+  @override
+  String get projectTypeEmptyAbout => 'Projektimuistiinpano eikä muuta';
+  @override
+  String get projectTypeNovelAbout =>
+      'Kohtauksia, henkilöitä, paikkoja, tapahtumia ja käsikirjoitus';
+  @override
+  String get projectTypeOwnAbout => 'Omista malleistasi';
+  @override
+  String get projectWillCreate => 'Tämä luodaan';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal sanaa';
+  @override
+  String get projectsEmpty => 'Ei vielä projekteja';
+  @override
+  String get projectsEmptyHint =>
+      'Projekti pitää yhden työn muistiinpanot yhdessä: romaanin '
+      'kohtauksineen, henkilöineen ja paikkoineen';
+  @override
+  String get projectsFolderTitle => 'Projektien kansio';
+  @override
+  String get projectsFolderSubtitle => 'Uudet projektit';
+  @override
   String get novelWhen => 'Milloin';
   @override
   String get novelPov => 'Näkökulma';

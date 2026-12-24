@@ -1,0 +1,158 @@
+/// The shell's side of the Projects (#1590): their state, made when first
+/// asked for and kept with the shell, and what draws from it — the column, the
+/// phone's page, the bar over a note — with what each of them does.
+library;
+
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/library/session.dart';
+import 'package:niman/src/projects/library_projects.dart';
+import 'package:niman/src/projects/new_project.dart';
+import 'package:niman/src/projects/project_sections.dart';
+import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/ui/projects/new_project_dialog.dart';
+import 'package:niman/src/ui/projects/project_bar.dart';
+import 'package:niman/src/ui/projects/project_note_picker.dart';
+import 'package:niman/src/ui/projects/projects_column.dart';
+import 'package:niman/src/ui/projects/projects_page.dart';
+import 'package:niman/src/ui/shell_template_flow.dart';
+import 'package:niman/src/ui/shell_workspace.dart';
+
+/// The projects of a library as the shell holds them.
+final class ShellProjects {
+  /// The projects of [session]'s library: [openFile] opens a file of one,
+  /// [context] and [mounted] say where the dialogs open.
+  new({
+    required this.session,
+    required this.templates,
+    required this.workspace,
+    required this.openFile,
+    required this.context,
+    required this.mounted,
+  });
+
+  /// The open library.
+  final LibrarySession session;
+
+  /// New notes from templates: a project's are made from its type's.
+  final ShellTemplateFlow templates;
+
+  /// The panes: the file on screen is the row the column marks.
+  final ShellWorkspace workspace;
+
+  /// Opens a file by its library-relative path.
+  final ValueChanged<String> openFile;
+
+  /// Where the dialogs open.
+  final BuildContext Function() context;
+
+  /// Whether the shell is still up.
+  final bool Function() mounted;
+
+  ProjectsState? _state;
+
+  /// The projects: read when first asked for, which is the first note shown
+  /// or the first visit to the place.
+  ProjectsState get state => _state ??= ProjectsState(session);
+
+  bool get _on =>
+      session.librarySettings.features.value.isOn(LibraryFeature.projects);
+
+  /// The bar over the file at [path], or null with the feature off.
+  Widget? bar(String path) => _on
+      ? ProjectBar(
+          state: state,
+          path: path,
+          onOpen: openFile,
+          onSection: (project, section) => unawaited(_pick(project, section)),
+        )
+      : null;
+
+  /// The column of the place, under a header [headerHeight] tall; [onPicked]
+  /// hears a file opened.
+  Widget column({
+    required double headerHeight,
+    required VoidCallback onPicked,
+  }) => ProjectsColumn(
+    state: state,
+    headerHeight: headerHeight,
+    shown: workspace.controller,
+    shownPath: () => workspace.value.activePath,
+    onOpen: (path) {
+      openFile(path);
+      onPicked();
+    },
+    onNew: () => unawaited(newProject()),
+  );
+
+  /// The page of the place, on a phone.
+  Widget page() => ProjectsPage(
+    state: state,
+    onOpen: openFile,
+    onNew: () => unawaited(newProject()),
+  );
+
+  /// Asks for a new project and makes it.
+  Future<void> newProject() async {
+    final parent = await session.ops?.projectsFolder;
+    if (parent == null || !mounted()) return;
+    final answer = await showNewProjectDialog(
+      context(),
+      session: session,
+      parent: parent,
+    );
+    if (answer != null) await _make(answer);
+  }
+
+  /// Whether [note] is a folder that can be made a project.
+  bool canBecome(Note note) =>
+      _on && note.isDir && state.projects.of(note.path)?.folder != note.path;
+
+  /// Makes the folder at [folder] a project: it gets the project note, and
+  /// nothing in it moves.
+  Future<void> makeFolder(String folder) async {
+    final answer = await showNewProjectDialog(
+      context(),
+      session: session,
+      folder: folder,
+    );
+    if (answer != null) await _make(answer);
+  }
+
+  Future<void> _make(NewProjectAnswer answer) => templates.guard(() async {
+    final path = await makeProject(session, answer.plan, type: answer.type);
+    session.notify();
+    if (mounted()) openFile(path);
+  });
+
+  /// Offers the notes of [section], and opens the one picked or made.
+  Future<void> _pick(Project project, ProjectSection section) async {
+    final notes = await state.notesOf(project);
+    if (!mounted()) return;
+    final pick = await showProjectNotePicker(
+      context(),
+      title: section.name,
+      notes: [
+        for (final note in notes)
+          if (section.kinds.contains(note.type)) note,
+      ],
+      templates: section.templates,
+    );
+    if (pick == null || !mounted()) return;
+    if (pick.note case final note?) return openFile(note.path);
+    final template = pick.make!;
+    await templates.createFrom(
+      context(),
+      path: template.path,
+      templateName: templateLabel(template),
+      parent: project.folder,
+      title: pick.typed.isEmpty ? null : pick.typed,
+    );
+  }
+
+  /// Lets go of the projects.
+  void dispose() => _state?.dispose();
+}

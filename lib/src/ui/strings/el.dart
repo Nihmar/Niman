@@ -6546,6 +6546,35 @@ final class GreekStrings extends Strings {
   @override
   String get novelEvent => 'Γεγονός';
   @override
+  String get newProjectTitle => 'Νέο έργο';
+  @override
+  String get projectMakeFolder => 'Μετατροπή αυτού του φακέλου σε έργο';
+  @override
+  String get projectFolderTaken => 'Υπάρχει ήδη κάτι με αυτό το όνομα εδώ';
+  @override
+  String get projectTypeEmpty => 'Κενό';
+  @override
+  String get projectTypeEmptyAbout => 'Μια σημείωση έργου και τίποτα άλλο';
+  @override
+  String get projectTypeNovelAbout =>
+      'Σκηνές, χαρακτήρες, τόποι, γεγονότα και ένα χειρόγραφο';
+  @override
+  String get projectTypeOwnAbout => 'Από τα δικά σας πρότυπα';
+  @override
+  String get projectWillCreate => 'Θα δημιουργηθούν';
+  @override
+  String projectWordsOf(int words, int goal) => '$words από $goal λέξεις';
+  @override
+  String get projectsEmpty => 'Δεν υπάρχουν έργα ακόμα';
+  @override
+  String get projectsEmptyHint =>
+      'Ένα έργο κρατά μαζί τις σημειώσεις μιας δουλειάς: ένα μυθιστόρημα με '
+      'τις σκηνές, τους χαρακτήρες και τους τόπους του';
+  @override
+  String get projectsFolderTitle => 'Φάκελος έργων';
+  @override
+  String get projectsFolderSubtitle => 'Τα νέα έργα';
+  @override
   String get novelWhen => 'Πότε';
   @override
   String get novelPov => 'Οπτική γωνία';

@@ -7,6 +7,8 @@
 /// ([RailMetrics]), and what still does not fit scrolls.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
@@ -54,11 +56,17 @@ final class ShellRail extends StatelessWidget {
   /// The open library's sync, for the library item's corner.
   final SyncService? sync;
 
-  /// The height a thumb's rail needs for the names: its head, then each
-  /// place, the trash and Settings. A 1280 by 800 tablet, its system bars
-  /// taken off, has to fit all ten.
-  static double _touchLabelledHeight(int items) =>
-      8 + 48 + 8 + 56 + 8 + items * RailMetrics.touchItemHeight + 8;
+  /// A thumb's rail [height] tall that shows [items], the trash among them:
+  /// the names where each place has the room for one, under its head. A 1280
+  /// by 800 tablet, its system bars taken off, has to fit all eleven places.
+  static RailMetrics _touchMetrics(double height, int items) {
+    final each = (height - (8 + 48 + 8 + 56 + 8 + 8)) / items;
+    return RailMetrics(
+      touch: true,
+      labelled: each >= RailMetrics.touchItemLeast,
+      touchItem: math.min(each, RailMetrics.touchItemHeight),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,12 +85,7 @@ final class ShellRail extends StatelessWidget {
       child: metrics.touch
           ? LayoutBuilder(
               builder: (context, constraints) => _scrolled(
-                RailMetrics(
-                  touch: true,
-                  labelled:
-                      constraints.maxHeight >=
-                      _touchLabelledHeight(destinations.length + 1),
-                ),
+                _touchMetrics(constraints.maxHeight, destinations.length + 1),
               ),
             )
           : _scrolled(metrics),

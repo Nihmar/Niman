@@ -14,6 +14,7 @@ library;
 import 'package:drift/drift.dart';
 import 'package:meta/meta.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/frontmatter/typed_note.dart';
 
 /// The frontmatter keys the app itself acts on.
 ///
@@ -61,6 +62,11 @@ abstract interface class FieldSource {
     int? limit,
     String? after,
   });
+
+  /// The notes whose `type:` is one of [types], lowercased, with all their
+  /// properties, in path order; with [folder], those under it alone (#1590).
+  /// One read for the lot, however many notes a project has.
+  Future<List<TypedNote>> typedNotes(Set<String> types, {String? folder});
 
   /// How many notes [notesWithField] lists for [key] and [value] in all.
   Future<int> countWithField(String key, String value);
@@ -126,6 +132,54 @@ final class FieldRepo implements FieldSource {
       ..orderBy([(n) => OrderingTerm.asc(n.path)]);
     if (limit != null) query.limit(limit);
     return query.get();
+  }
+
+  @override
+  Future<List<TypedNote>> typedNotes(
+    Set<String> types, {
+    String? folder,
+  }) async {
+    final notes = _db.notes;
+    final fields = _db.frontmatterFields;
+    final types_ = _db.alias(fields, 'types');
+    // Left to the primary key's own order the values of a list would come
+    // sorted: the rows are written in the order the note has them.
+    final rows =
+        await (_db.select(notes).join([
+                innerJoin(
+                  types_,
+                  types_.noteId.equalsExp(notes.id) &
+                      types_.key.equals('type') &
+                      types_.value.isIn(types),
+                ),
+                innerJoin(fields, fields.noteId.equalsExp(notes.id)),
+              ])
+              ..where(
+                folder == null || folder.isEmpty
+                    ? const Constant(true)
+                    // `0` follows `/`: the range is the folder's, off the
+                    // index of the paths.
+                    : notes.path.isBiggerThanValue('$folder/') &
+                          notes.path.isSmallerThanValue('${folder}0'),
+              )
+              ..orderBy([
+                OrderingTerm.asc(notes.path),
+                OrderingTerm.asc(fields.rowId),
+              ]))
+            .get();
+    final out = <TypedNote>[];
+    var held = <String, List<String>>{};
+    for (final row in rows) {
+      final note = row.readTable(notes);
+      if (out.isEmpty || out.last.row.id != note.id) {
+        held = {};
+        final type = row.readTable(types_).value.trim().toLowerCase();
+        out.add(TypedNote(row: note, type: type, fields: held));
+      }
+      final field = row.readTable(fields);
+      (held[field.key] ??= []).add(field.value);
+    }
+    return out;
   }
 
   @override

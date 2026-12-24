@@ -6467,6 +6467,35 @@ final class PolishStrings extends Strings {
   @override
   String get novelEvent => 'Wydarzenie';
   @override
+  String get newProjectTitle => 'Nowy projekt';
+  @override
+  String get projectMakeFolder => 'Zrób z tego folderu projekt';
+  @override
+  String get projectFolderTaken => 'Jest tu już coś o tej nazwie';
+  @override
+  String get projectTypeEmpty => 'Pusty';
+  @override
+  String get projectTypeEmptyAbout => 'Notatka projektu i nic więcej';
+  @override
+  String get projectTypeNovelAbout =>
+      'Sceny, postacie, miejsca, wydarzenia i rękopis';
+  @override
+  String get projectTypeOwnAbout => 'Z twoich szablonów';
+  @override
+  String get projectWillCreate => 'Zostanie utworzone';
+  @override
+  String projectWordsOf(int words, int goal) => '$words z $goal słów';
+  @override
+  String get projectsEmpty => 'Nie ma jeszcze projektów';
+  @override
+  String get projectsEmptyHint =>
+      'Projekt trzyma razem notatki jednej pracy: powieść z jej scenami, '
+      'postaciami i miejscami';
+  @override
+  String get projectsFolderTitle => 'Folder projektów';
+  @override
+  String get projectsFolderSubtitle => 'Nowe projekty';
+  @override
   String get novelWhen => 'Kiedy';
   @override
   String get novelPov => 'Punkt widzenia';

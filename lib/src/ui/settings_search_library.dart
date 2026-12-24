@@ -72,6 +72,12 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
       areaId: SettingsAreaId.folders,
     ),
     SettingsSearchRow(
+      title: AppStrings.projectsFolderTitle,
+      rowKey: SettingsKeys.projectsFolder,
+      value: () async => ops == null ? null : await ops.projectsFolder,
+      areaId: SettingsAreaId.folders,
+    ),
+    SettingsSearchRow(
       title: AppStrings.exportOpensInTitle,
       rowKey: SettingsKeys.exportFolder,
       value: () async => AppStrings.exportFolderName(

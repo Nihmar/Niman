@@ -6364,6 +6364,35 @@ final class SlovakStrings extends Strings {
   @override
   String get novelEvent => 'Udalosť';
   @override
+  String get newProjectTitle => 'Nový projekt';
+  @override
+  String get projectMakeFolder => 'Urobiť z tohto priečinka projekt';
+  @override
+  String get projectFolderTaken => 'Niečo s týmto názvom tu už je';
+  @override
+  String get projectTypeEmpty => 'Prázdny';
+  @override
+  String get projectTypeEmptyAbout => 'Poznámka projektu a nič iné';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scény, postavy, miesta, udalosti a rukopis';
+  @override
+  String get projectTypeOwnAbout => 'Z vašich šablón';
+  @override
+  String get projectWillCreate => 'Vytvorí sa';
+  @override
+  String projectWordsOf(int words, int goal) => '$words z $goal slov';
+  @override
+  String get projectsEmpty => 'Zatiaľ žiadne projekty';
+  @override
+  String get projectsEmptyHint =>
+      'Projekt drží pohromade poznámky jednej práce: román s jeho scénami, '
+      'postavami a miestami';
+  @override
+  String get projectsFolderTitle => 'Priečinok projektov';
+  @override
+  String get projectsFolderSubtitle => 'Nové projekty';
+  @override
   String get novelWhen => 'Kedy';
   @override
   String get novelPov => 'Uhol pohľadu';

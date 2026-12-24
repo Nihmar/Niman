@@ -6415,6 +6415,35 @@ final class CroatianStrings extends Strings {
   @override
   String get novelEvent => 'Događaj';
   @override
+  String get newProjectTitle => 'Novi projekt';
+  @override
+  String get projectMakeFolder => 'Pretvori ovu mapu u projekt';
+  @override
+  String get projectFolderTaken => 'Ovdje već postoji nešto s tim imenom';
+  @override
+  String get projectTypeEmpty => 'Prazan';
+  @override
+  String get projectTypeEmptyAbout => 'Bilješka projekta i ništa drugo';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scene, likovi, mjesta, događaji i rukopis';
+  @override
+  String get projectTypeOwnAbout => 'Iz tvojih predložaka';
+  @override
+  String get projectWillCreate => 'Bit će stvoreno';
+  @override
+  String projectWordsOf(int words, int goal) => '$words od $goal riječi';
+  @override
+  String get projectsEmpty => 'Još nema projekata';
+  @override
+  String get projectsEmptyHint =>
+      'Projekt drži na okupu bilješke jednog rada: roman sa scenama, likovima '
+      'i mjestima';
+  @override
+  String get projectsFolderTitle => 'Mapa za projekte';
+  @override
+  String get projectsFolderSubtitle => 'Novi projekti';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Točka gledišta';

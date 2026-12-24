@@ -58,7 +58,7 @@ void main() {
   }, variant: tabletPlatform);
 
   // 1280 by 800 less the status bar and the gesture bar.
-  testWidgets('a common tablet has the names of all ten places', (
+  testWidgets('a common tablet has the names of all eleven places', (
     tester,
   ) async {
     await pumpTabletShell(

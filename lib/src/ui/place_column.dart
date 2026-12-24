@@ -30,13 +30,24 @@ enum PlaceColumn {
 
   /// The Shelf's: the read states, the catalogs.
   books,
+
+  /// The projects, and what is in each.
+  projects,
 }
 
-/// Whether [tab] is its column: the notes, the search and the decks are the
-/// list in the left island, not a page with a list beside it. Where the
-/// island lies over the panes, arriving on one of them opens it.
+/// Whether [tab] is its column: the notes, the search, the decks and the
+/// projects are the list in the left island, not a page with a list beside it.
+/// Where the island lies over the panes, arriving on one of them opens it.
 bool opensItsColumn(ShellTab tab) =>
-    tab == ShellTab.files || tab == ShellTab.search || tab == ShellTab.study;
+    tab == ShellTab.files || sidebarViews.contains(tab);
+
+/// The places that show in the left island in place of the notes, with the
+/// panes and the dock beside them.
+const Set<ShellTab> sidebarViews = {
+  ShellTab.search,
+  ShellTab.study,
+  ShellTab.projects,
+};
 
 /// The column [tab] shows on a wide window, or null for a place that has
 /// none: its page takes the island's width.
@@ -47,6 +58,7 @@ PlaceColumn? placeColumnOf(ShellTab tab) => switch (tab) {
   ShellTab.todo => PlaceColumn.todo,
   ShellTab.journal => PlaceColumn.journal,
   ShellTab.shelf => PlaceColumn.books,
+  ShellTab.projects => PlaceColumn.projects,
   // Home and the Statistics are pages of their own; Settings floats over the
   // shell.
   ShellTab.home || ShellTab.statistics || ShellTab.settings => null,

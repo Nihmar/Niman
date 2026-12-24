@@ -7,10 +7,13 @@ import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/projects/library_projects.dart';
+import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_fields_reader.dart';
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/project_sections.dart';
+import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/templates/checker.dart';
 import 'package:niman/src/templates/directives.dart';
 import 'package:niman/src/templates/engine.dart';
@@ -48,6 +51,27 @@ void main() {
       ], templateFolder: 'Templates');
       expect(root.of('Notes/One.md')?.folder, '');
       expect(root.of('One.md')?.name, 'Thesis');
+    });
+
+    test('and the projects are listed one inside another', () {
+      expect(
+        [
+          for (final (:project, :depth) in projects.nested)
+            '$depth ${project.name}',
+        ],
+        ['0 Series', '1 Book'],
+      );
+      final root = LibraryProjects(const [
+        Project(notePath: 'A/A.md'),
+        Project(notePath: 'Thesis.md'),
+      ], templateFolder: '');
+      expect(
+        [
+          for (final (:project, :depth) in root.nested)
+            '$depth ${project.name}',
+        ],
+        ['0 Thesis', '1 A'],
+      );
     });
   });
 
@@ -257,6 +281,83 @@ void main() {
       final note = await character('Book/Ilde.md');
       expect(note?.fault, ProjectFieldsFault.broken);
       expect(note?.templatePath, 'Templates/Projects/Novel/Character.md');
+    });
+
+    test('a new novel is what the form said it would be', () async {
+      final plan = await planNewProject(
+        session,
+        folder: 'Projects/Orsa',
+        type: AppStrings.novelType,
+      );
+      expect(plan.notes.keys, [
+        'Projects/Orsa/Orsa.md',
+        'Projects/Orsa/Manuscript.md',
+      ]);
+      expect(plan.folders, [
+        'Projects/Orsa/Scenes',
+        'Projects/Orsa/Characters',
+        'Projects/Orsa/World',
+      ]);
+      // Saying it creates nothing.
+      expect(await session.ops!.find('Projects'), isNull);
+
+      final made = await makeProject(session, plan, type: AppStrings.novelType);
+      expect(made, 'Projects/Orsa/Orsa.md');
+      for (final MapEntry(:key, :value) in plan.notes.entries) {
+        expect(await session.ops!.readNote(key), value);
+      }
+      for (final folder in plan.folders) {
+        expect((await session.ops!.find(folder))?.isDir, isTrue);
+      }
+      final project = (await libraryProjects(session)).of(made);
+      expect(project?.type, AppStrings.novelType);
+      expect(
+        [
+          for (final section in projectSections(
+            project!,
+            await projectTemplates(session, project.type!),
+          ))
+            '${section.name} ${section.kinds.join(',')}',
+        ],
+        ['Characters character', 'World event,place'],
+      );
+    });
+
+    test('an empty project is its note, and a folder keeps its own', () async {
+      final empty = await planNewProject(session, folder: 'Bare', type: null);
+      expect(empty.notes.keys, ['Bare/Bare.md']);
+      expect(empty.folders, isEmpty);
+      await write('Old/World', 'Orsa', 'kept');
+      final plan = await planNewProject(
+        session,
+        folder: 'Old',
+        type: AppStrings.novelType,
+        noteOnly: true,
+      );
+      await makeProject(session, plan, type: AppStrings.novelType);
+      expect(plan.notes.keys, ['Old/Old.md']);
+      expect(await session.ops!.readNote('Old/World/Orsa.md'), 'kept');
+      expect(await session.ops!.find('Old/Scenes'), isNull);
+      expect(
+        (await libraryProjects(session)).of('Old/World/Orsa.md')?.name,
+        'Old',
+      );
+    });
+
+    test('a project moved or renamed is still that project', () async {
+      await write('Book', 'Book', '---\ntype: project\nproject: Novel\n---\n');
+      await write('Book/Scenes', 'One', '---\ntype: scene\n---\n');
+      final state = ProjectsState(session);
+      addTearDown(state.dispose);
+      await state.refresh();
+      await session.ops!.rename('Book', 'Tides');
+      await state.refresh();
+      final project = state.projects.of('Tides/Scenes/One.md');
+      expect(project?.folder, 'Tides');
+      expect(
+        [for (final note in await state.notesOf(project!)) note.path],
+        ['Tides/Book.md', 'Tides/Scenes/One.md'],
+      );
     });
 
     test('with the switch off there is no project', () async {

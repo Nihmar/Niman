@@ -102,6 +102,8 @@ the pane's launcher as before.
   `::` lines and highlights, studied with spaced repetition.
 - [Kanban boards](kanban.md) — a note as columns of cards, dragged on a
   computer, moved from a sheet on a phone.
+- [Projects](projects.md) — a novel, or work of your own, with notes of its
+  own kinds
 - [Whiteboards](whiteboard.md) — a surface of notes, texts and pictures
   joined by arrows, kept in the open JSON Canvas format.
 - [Books](shelf.md) — the library's books, and OPDS catalogs to browse.

@@ -6412,6 +6412,35 @@ final class BelarusianStrings extends Strings {
   @override
   String get novelEvent => 'Падзея';
   @override
+  String get newProjectTitle => 'Новы праект';
+  @override
+  String get projectMakeFolder => 'Зрабіць гэту папку праектам';
+  @override
+  String get projectFolderTaken => 'Тут ужо ёсць нешта з такой назвай';
+  @override
+  String get projectTypeEmpty => 'Пусты';
+  @override
+  String get projectTypeEmptyAbout => 'Нататка праекта і больш нічога';
+  @override
+  String get projectTypeNovelAbout =>
+      'Сцэны, персанажы, месцы, падзеі і рукапіс';
+  @override
+  String get projectTypeOwnAbout => 'З вашых шаблонаў';
+  @override
+  String get projectWillCreate => 'Будзе створана';
+  @override
+  String projectWordsOf(int words, int goal) => '$words з $goal слоў';
+  @override
+  String get projectsEmpty => 'Праектаў яшчэ няма';
+  @override
+  String get projectsEmptyHint =>
+      'Праект трымае разам нататкі адной працы: раман з яго сцэнамі, '
+      'персанажамі і месцамі';
+  @override
+  String get projectsFolderTitle => 'Папка праектаў';
+  @override
+  String get projectsFolderSubtitle => 'Новыя праекты';
+  @override
   String get novelWhen => 'Калі';
   @override
   String get novelPov => 'Пункт гледжання';

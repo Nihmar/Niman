@@ -6404,6 +6404,35 @@ final class ItalianStrings extends Strings {
   @override
   String get novelEvent => 'Evento';
   @override
+  String get newProjectTitle => 'Nuovo progetto';
+  @override
+  String get projectMakeFolder => 'Rendi questa cartella un progetto';
+  @override
+  String get projectFolderTaken => "Qui c'è già qualcosa con questo nome";
+  @override
+  String get projectTypeEmpty => 'Vuoto';
+  @override
+  String get projectTypeEmptyAbout => "Una nota di progetto e nient'altro";
+  @override
+  String get projectTypeNovelAbout =>
+      'Scene, personaggi, luoghi, eventi e un manoscritto';
+  @override
+  String get projectTypeOwnAbout => 'Dai tuoi modelli';
+  @override
+  String get projectWillCreate => 'Verranno creati';
+  @override
+  String projectWordsOf(int words, int goal) => '$words di $goal parole';
+  @override
+  String get projectsEmpty => 'Ancora nessun progetto';
+  @override
+  String get projectsEmptyHint =>
+      'Un progetto tiene insieme le note di un lavoro: un romanzo con le sue '
+      'scene, i personaggi e i luoghi';
+  @override
+  String get projectsFolderTitle => 'Cartella dei progetti';
+  @override
+  String get projectsFolderSubtitle => 'I nuovi progetti';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Punto di vista';

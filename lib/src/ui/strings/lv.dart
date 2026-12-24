@@ -6301,6 +6301,35 @@ final class LatvianStrings extends Strings {
   @override
   String get novelEvent => 'Notikums';
   @override
+  String get newProjectTitle => 'Jauns projekts';
+  @override
+  String get projectMakeFolder => 'Pārvērst šo mapi par projektu';
+  @override
+  String get projectFolderTaken => 'Šeit jau ir kaut kas ar šādu nosaukumu';
+  @override
+  String get projectTypeEmpty => 'Tukšs';
+  @override
+  String get projectTypeEmptyAbout => 'Projekta piezīme un nekas cits';
+  @override
+  String get projectTypeNovelAbout =>
+      'Ainas, tēli, vietas, notikumi un manuskripts';
+  @override
+  String get projectTypeOwnAbout => 'No jūsu veidnēm';
+  @override
+  String get projectWillCreate => 'Tiks izveidots';
+  @override
+  String projectWordsOf(int words, int goal) => '$words no $goal vārdiem';
+  @override
+  String get projectsEmpty => 'Projektu vēl nav';
+  @override
+  String get projectsEmptyHint =>
+      'Projekts tur kopā viena darba piezīmes: romānu ar tā ainām, tēliem un '
+      'vietām';
+  @override
+  String get projectsFolderTitle => 'Projektu mape';
+  @override
+  String get projectsFolderSubtitle => 'Jaunie projekti';
+  @override
   String get novelWhen => 'Kad';
   @override
   String get novelPov => 'Skatpunkts';

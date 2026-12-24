@@ -35,6 +35,7 @@ import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/frontmatter/parser.dart';
+import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
@@ -128,6 +129,7 @@ final class FakeLibrarySession
   String _attachmentsFolder = defaultAttachmentsFolder;
   String _annotationsFolder = defaultAnnotationsFolder;
   String _captureFolder = defaultCaptureFolder;
+  String _projectsFolder = defaultProjectsFolder;
 
   /// Search hits returned for every word query (empty = no results).
   ///
@@ -1975,6 +1977,14 @@ final class FakeLibrarySession
     _captureFolder = folder;
   }
 
+  @override
+  Future<String> get projectsFolder async => _projectsFolder;
+
+  @override
+  Future<void> setProjectsFolder({required String folder}) async {
+    _projectsFolder = folder;
+  }
+
   /// The colour last highlighted in (#626).
   String highlightColourId = defaultHighlightColour;
 
@@ -2631,6 +2641,21 @@ final class _FakeFieldSource implements FieldSource {
               if (note.path.compareTo(after) > 0) note,
           ];
     return limit == null ? past : past.take(limit).toList();
+  }
+
+  @override
+  Future<List<TypedNote>> typedNotes(
+    Set<String> types, {
+    String? folder,
+  }) async {
+    final out = <TypedNote>[];
+    for (final (note, fm) in _session._liveFrontmatter()) {
+      final type = fm?.fields['type']?.firstOrNull?.toLowerCase();
+      if (type == null || !types.contains(type)) continue;
+      if (folder != null && !isUnder(folder, note.path)) continue;
+      out.add(TypedNote(row: note, type: type, fields: fm!.fields));
+    }
+    return out..sort((a, b) => a.path.compareTo(b.path));
   }
 
   @override

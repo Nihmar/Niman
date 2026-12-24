@@ -43,6 +43,34 @@ void main() {
     File(p.join(root.path, name)).writeAsStringSync(content);
   }
 
+  test('typedNotes gives the notes of some kinds with their properties, '
+      'under a folder alone', () async {
+    Directory(p.join(root.path, 'Book')).createSync();
+    Directory(p.join(root.path, 'Book2')).createSync();
+    write(
+      p.join('Book', 'One.md'),
+      '---\ntype: Scene\ncharacters: ["[[Zoe]]", "[[Ann]]"]\n---\ntwo words',
+    );
+    write(p.join('Book', 'Two.md'), '---\ntype: kanban\n---\n');
+    write(p.join('Book2', 'Three.md'), '---\ntype: scene\n---\n');
+    write('Plain.md', 'none');
+    await indexer.fullScan(root.path);
+
+    final inBook = await repo.typedNotes({'scene', 'place'}, folder: 'Book');
+    expect(inBook.single.path, 'Book/One.md');
+    expect(inBook.single.type, 'scene');
+    expect(inBook.single.name, 'One');
+    expect(inBook.single.row.words, 2);
+    // As they are written, not in the order of the index's key.
+    expect(inBook.single.fields['characters'], ['[[Zoe]]', '[[Ann]]']);
+    expect(
+      [
+        for (final note in await repo.typedNotes({'scene'})) note.path,
+      ],
+      ['Book/One.md', 'Book2/Three.md'],
+    );
+  });
+
   group('pinnedNotes', () {
     test('lists the pinned notes in path order, folders excluded', () async {
       write('b.md', '---\npinned: true\n---\nb');

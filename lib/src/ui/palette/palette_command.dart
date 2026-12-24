@@ -143,7 +143,8 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.tabStudy ||
   AppCommand.tabShelf ||
   AppCommand.tabJournal ||
-  AppCommand.tabStatistics => PaletteGroup.goTo,
+  AppCommand.tabStatistics ||
+  AppCommand.tabProjects => PaletteGroup.goTo,
   AppCommand.openPalette ||
   AppCommand.goToNote ||
   AppCommand.welcomeTour ||

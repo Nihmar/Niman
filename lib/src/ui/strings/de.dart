@@ -6480,6 +6480,35 @@ final class GermanStrings extends Strings {
   @override
   String get novelEvent => 'Ereignis';
   @override
+  String get newProjectTitle => 'Neues Projekt';
+  @override
+  String get projectMakeFolder => 'Diesen Ordner zum Projekt machen';
+  @override
+  String get projectFolderTaken => 'Hier gibt es schon etwas mit diesem Namen';
+  @override
+  String get projectTypeEmpty => 'Leer';
+  @override
+  String get projectTypeEmptyAbout => 'Eine Projektnotiz und sonst nichts';
+  @override
+  String get projectTypeNovelAbout =>
+      'Szenen, Figuren, Orte, Ereignisse und ein Manuskript';
+  @override
+  String get projectTypeOwnAbout => 'Aus deinen eigenen Vorlagen';
+  @override
+  String get projectWillCreate => 'Das wird erstellt';
+  @override
+  String projectWordsOf(int words, int goal) => '$words von $goal Wörtern';
+  @override
+  String get projectsEmpty => 'Noch keine Projekte';
+  @override
+  String get projectsEmptyHint =>
+      'Ein Projekt hält die Notizen einer Arbeit zusammen: einen Roman mit '
+      'seinen Szenen, Figuren und Orten';
+  @override
+  String get projectsFolderTitle => 'Ordner für Projekte';
+  @override
+  String get projectsFolderSubtitle => 'Neue Projekte';
+  @override
   String get novelWhen => 'Wann';
   @override
   String get novelPov => 'Perspektive';

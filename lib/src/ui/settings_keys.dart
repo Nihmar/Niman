@@ -88,6 +88,9 @@ abstract final class SettingsKeys {
   static const attachmentsManage = Key('attachments-manage-setting');
   static const annotationsFolder = Key('annotations-folder-setting');
   static const captureFolder = Key('capture-folder-setting');
+
+  /// The folder new projects are made in (#1590).
+  static const projectsFolder = Key('projects-folder-setting');
   static const exportFolder = Key('export-folder-setting');
   static const libraryPath = Key('library-path');
   static const journalFolder = Key('journal-folder-setting');

@@ -6307,6 +6307,35 @@ final class DanishStrings extends Strings {
   @override
   String get novelEvent => 'Begivenhed';
   @override
+  String get newProjectTitle => 'Nyt projekt';
+  @override
+  String get projectMakeFolder => 'Gør denne mappe til et projekt';
+  @override
+  String get projectFolderTaken => 'Der er allerede noget med det navn her';
+  @override
+  String get projectTypeEmpty => 'Tomt';
+  @override
+  String get projectTypeEmptyAbout => 'En projektnote og intet andet';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scener, personer, steder, begivenheder og et manuskript';
+  @override
+  String get projectTypeOwnAbout => 'Fra dine egne skabeloner';
+  @override
+  String get projectWillCreate => 'Dette oprettes';
+  @override
+  String projectWordsOf(int words, int goal) => '$words af $goal ord';
+  @override
+  String get projectsEmpty => 'Ingen projekter endnu';
+  @override
+  String get projectsEmptyHint =>
+      'Et projekt holder noterne til ét arbejde samlet: en roman med dens '
+      'scener, personer og steder';
+  @override
+  String get projectsFolderTitle => 'Mappe til projekter';
+  @override
+  String get projectsFolderSubtitle => 'Nye projekter';
+  @override
   String get novelWhen => 'Hvornår';
   @override
   String get novelPov => 'Synsvinkel';

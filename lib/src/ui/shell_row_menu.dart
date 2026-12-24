@@ -45,6 +45,9 @@ RowMenuEntry _kindEntry(CreateKind kind, String prefix) => (
 /// The action a folder's *Search in this folder* resolves to (#1462).
 const String searchInFolderAction = 'searchfolder';
 
+/// The action *Make this folder a project* resolves to (#1590).
+const String makeProjectAction = 'makeproject';
+
 /// The action *Select* resolves to (#1549): the row is marked and the
 /// selection starts.
 const String selectRowAction = 'select';
@@ -67,6 +70,7 @@ Future<String?> showRowMenuSheet(
   bool offersRecognize = false,
   bool offersSelect = false,
   bool offersDeselect = false,
+  bool offersProject = false,
   Features features = const Features(),
   Rect? anchor,
 }) {
@@ -83,6 +87,7 @@ Future<String?> showRowMenuSheet(
           offersRecognize: offersRecognize,
           offersSelect: offersSelect,
           offersDeselect: offersDeselect,
+          offersProject: offersProject,
           features: features,
         ).indexed) ...[
           if (index > 0) const Divider(height: 1, indent: 16, endIndent: 16),
@@ -116,6 +121,7 @@ Future<String?> showRowMenuAt(
   bool offersRecognize = false,
   bool offersSelect = false,
   bool offersDeselect = false,
+  bool offersProject = false,
   Features features = const Features(),
 }) {
   return _showEntriesAt(
@@ -128,6 +134,7 @@ Future<String?> showRowMenuAt(
       offersRecognize: offersRecognize,
       offersSelect: offersSelect,
       offersDeselect: offersDeselect,
+      offersProject: offersProject,
       features: features,
     ),
   );
@@ -305,7 +312,8 @@ final class RowMenuHeader extends StatelessWidget {
 /// [offersSelect] puts **Select** first, alone in a group (#1549): the tree's
 /// rows and the grid's tiles start the selection with it, a pinned note's
 /// copy does not. [offersDeselect] adds a folder's way back from *Select all
-/// files in folder*, where it has marked files. An entry whose feature is off
+/// files in folder*, where it has marked files; [offersProject] the way to
+/// make a folder a project (#1590). An entry whose feature is off
 /// in [features] is left out (#1109).
 List<List<RowMenuEntry>> rowMenuGroups(
   Note note, {
@@ -314,6 +322,7 @@ List<List<RowMenuEntry>> rowMenuGroups(
   bool offersRecognize = false,
   bool offersSelect = false,
   bool offersDeselect = false,
+  bool offersProject = false,
   Features features = const Features(),
 }) {
   final parts = _rowMenuParts(
@@ -351,6 +360,16 @@ List<List<RowMenuEntry>> rowMenuGroups(
           ),
       ],
     if (note.isDir) parts.create,
+    if (offersProject)
+      [
+        (
+          key: const Key('menu-make-project'),
+          icon: Icons.account_tree_outlined,
+          label: AppStrings.projectMakeFolder,
+          value: makeProjectAction,
+          destructive: false,
+        ),
+      ],
     if (parts.roles.isNotEmpty) parts.roles,
     parts.file,
     if (!note.isDir) parts.create,

@@ -6368,6 +6368,34 @@ final class BulgarianStrings extends Strings {
   @override
   String get novelEvent => 'Събитие';
   @override
+  String get newProjectTitle => 'Нов проект';
+  @override
+  String get projectMakeFolder => 'Превръщане на тази папка в проект';
+  @override
+  String get projectFolderTaken => 'Тук вече има нещо с това име';
+  @override
+  String get projectTypeEmpty => 'Празен';
+  @override
+  String get projectTypeEmptyAbout => 'Бележка на проекта и нищо друго';
+  @override
+  String get projectTypeNovelAbout => 'Сцени, герои, места, събития и ръкопис';
+  @override
+  String get projectTypeOwnAbout => 'От вашите шаблони';
+  @override
+  String get projectWillCreate => 'Ще бъдат създадени';
+  @override
+  String projectWordsOf(int words, int goal) => '$words от $goal думи';
+  @override
+  String get projectsEmpty => 'Все още няма проекти';
+  @override
+  String get projectsEmptyHint =>
+      'Проектът държи заедно бележките на една работа: роман с неговите '
+      'сцени, герои и места';
+  @override
+  String get projectsFolderTitle => 'Папка за проекти';
+  @override
+  String get projectsFolderSubtitle => 'Новите проекти';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

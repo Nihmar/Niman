@@ -6439,6 +6439,35 @@ final class CatalanStrings extends Strings {
   @override
   String get novelEvent => 'Esdeveniment';
   @override
+  String get newProjectTitle => 'Projecte nou';
+  @override
+  String get projectMakeFolder => 'Converteix aquesta carpeta en un projecte';
+  @override
+  String get projectFolderTaken => 'Aquí ja hi ha alguna cosa amb aquest nom';
+  @override
+  String get projectTypeEmpty => 'Buit';
+  @override
+  String get projectTypeEmptyAbout => 'Una nota de projecte i res més';
+  @override
+  String get projectTypeNovelAbout =>
+      'Escenes, personatges, llocs, esdeveniments i un manuscrit';
+  @override
+  String get projectTypeOwnAbout => 'A partir de les teves plantilles';
+  @override
+  String get projectWillCreate => 'Es crearà';
+  @override
+  String projectWordsOf(int words, int goal) => '$words de $goal paraules';
+  @override
+  String get projectsEmpty => 'Encara no hi ha projectes';
+  @override
+  String get projectsEmptyHint =>
+      "Un projecte aplega les notes d'un treball: una novel·la amb les seves "
+      'escenes, personatges i llocs';
+  @override
+  String get projectsFolderTitle => 'Carpeta de projectes';
+  @override
+  String get projectsFolderSubtitle => 'Els projectes nous';
+  @override
   String get novelWhen => 'Quan';
   @override
   String get novelPov => 'Punt de vista';

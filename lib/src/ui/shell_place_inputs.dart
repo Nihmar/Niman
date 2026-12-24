@@ -60,7 +60,10 @@ final class ShellPlaceInputs {
         settings.editor.treeSort,
         settings.editor.treeBoxes,
       ),
-      PlaceColumn.search || PlaceColumn.todo || PlaceColumn.books => null,
+      PlaceColumn.search ||
+      PlaceColumn.todo ||
+      PlaceColumn.books ||
+      PlaceColumn.projects => null,
     },
   );
 

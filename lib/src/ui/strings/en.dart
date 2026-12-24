@@ -6260,6 +6260,35 @@ final class EnglishStrings extends Strings {
   @override
   String get novelEvent => 'Event';
   @override
+  String get newProjectTitle => 'New project';
+  @override
+  String get projectMakeFolder => 'Make this folder a project';
+  @override
+  String get projectFolderTaken => 'Something here already has that name';
+  @override
+  String get projectTypeEmpty => 'Empty';
+  @override
+  String get projectTypeEmptyAbout => 'A project note and nothing else';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scenes, characters, places, events and a manuscript';
+  @override
+  String get projectTypeOwnAbout => 'From your own templates';
+  @override
+  String get projectWillCreate => 'This will be created';
+  @override
+  String projectWordsOf(int words, int goal) => '$words of $goal words';
+  @override
+  String get projectsEmpty => 'No projects yet';
+  @override
+  String get projectsEmptyHint =>
+      'A project keeps the notes of one work together: a novel with its '
+      'scenes, characters and places';
+  @override
+  String get projectsFolderTitle => 'Projects folder';
+  @override
+  String get projectsFolderSubtitle => 'New projects';
+  @override
   String get novelWhen => 'When';
   @override
   String get novelPov => 'Point of view';

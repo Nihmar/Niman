@@ -371,7 +371,10 @@ final class ShellWideBody {
   ) => switch (column) {
     PlaceColumn.search => searchSlot(controller, headerHeight: headerHeight),
     PlaceColumn.study => Builder(builder: (context) => study().view(context)),
-    PlaceColumn.todo || PlaceColumn.journal || PlaceColumn.books => placeColumn(
+    PlaceColumn.todo ||
+    PlaceColumn.journal ||
+    PlaceColumn.books ||
+    PlaceColumn.projects => placeColumn(
       column,
       headerHeight: headerHeight,
       onPicked: _closeOver,

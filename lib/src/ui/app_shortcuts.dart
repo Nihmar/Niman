@@ -357,6 +357,9 @@ enum AppCommand {
   /// Select the Statistics tab (#1576).
   tabStatistics,
 
+  /// Show the projects (#1590).
+  tabProjects,
+
   /// Add an OPDS catalog to the library (#1520).
   addCatalog,
 

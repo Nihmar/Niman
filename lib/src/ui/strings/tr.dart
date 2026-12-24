@@ -6259,6 +6259,35 @@ final class TurkishStrings extends Strings {
   @override
   String get novelEvent => 'Olay';
   @override
+  String get newProjectTitle => 'Yeni proje';
+  @override
+  String get projectMakeFolder => 'Bu klasörü proje yap';
+  @override
+  String get projectFolderTaken => 'Burada bu adda bir şey zaten var';
+  @override
+  String get projectTypeEmpty => 'Boş';
+  @override
+  String get projectTypeEmptyAbout => 'Bir proje notu, başka bir şey yok';
+  @override
+  String get projectTypeNovelAbout =>
+      'Sahneler, karakterler, yerler, olaylar ve bir taslak metin';
+  @override
+  String get projectTypeOwnAbout => 'Kendi şablonlarınızdan';
+  @override
+  String get projectWillCreate => 'Şunlar oluşturulacak';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal sözcük';
+  @override
+  String get projectsEmpty => 'Henüz proje yok';
+  @override
+  String get projectsEmptyHint =>
+      'Bir proje, tek bir çalışmanın notlarını bir arada tutar: sahneleri, '
+      'karakterleri ve yerleriyle bir roman';
+  @override
+  String get projectsFolderTitle => 'Projeler klasörü';
+  @override
+  String get projectsFolderSubtitle => 'Yeni projeler';
+  @override
   String get novelWhen => 'Ne zaman';
   @override
   String get novelPov => 'Bakış açısı';

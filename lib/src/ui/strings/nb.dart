@@ -6318,6 +6318,35 @@ final class NorwegianStrings extends Strings {
   @override
   String get novelEvent => 'Hendelse';
   @override
+  String get newProjectTitle => 'Nytt prosjekt';
+  @override
+  String get projectMakeFolder => 'Gjør denne mappen til et prosjekt';
+  @override
+  String get projectFolderTaken => 'Det finnes allerede noe med det navnet her';
+  @override
+  String get projectTypeEmpty => 'Tomt';
+  @override
+  String get projectTypeEmptyAbout => 'Et prosjektnotat og ingenting annet';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scener, personer, steder, hendelser og et manuskript';
+  @override
+  String get projectTypeOwnAbout => 'Fra dine egne maler';
+  @override
+  String get projectWillCreate => 'Dette blir opprettet';
+  @override
+  String projectWordsOf(int words, int goal) => '$words av $goal ord';
+  @override
+  String get projectsEmpty => 'Ingen prosjekter ennå';
+  @override
+  String get projectsEmptyHint =>
+      'Et prosjekt holder notatene til ett arbeid samlet: en roman med '
+      'scenene, personene og stedene sine';
+  @override
+  String get projectsFolderTitle => 'Mappe for prosjekter';
+  @override
+  String get projectsFolderSubtitle => 'Nye prosjekter';
+  @override
   String get novelWhen => 'Når';
   @override
   String get novelPov => 'Synsvinkel';

@@ -6375,6 +6375,35 @@ final class AlbanianStrings extends Strings {
   @override
   String get novelEvent => 'Ngjarje';
   @override
+  String get newProjectTitle => 'Projekt i ri';
+  @override
+  String get projectMakeFolder => 'Bëje këtë dosje projekt';
+  @override
+  String get projectFolderTaken => 'Këtu ka tashmë diçka me këtë emër';
+  @override
+  String get projectTypeEmpty => 'Bosh';
+  @override
+  String get projectTypeEmptyAbout => 'Një shënim projekti dhe asgjë tjetër';
+  @override
+  String get projectTypeNovelAbout =>
+      'Skena, personazhe, vende, ngjarje dhe një dorëshkrim';
+  @override
+  String get projectTypeOwnAbout => 'Nga shabllonet e tua';
+  @override
+  String get projectWillCreate => 'Do të krijohen';
+  @override
+  String projectWordsOf(int words, int goal) => '$words nga $goal fjalë';
+  @override
+  String get projectsEmpty => 'Ende asnjë projekt';
+  @override
+  String get projectsEmptyHint =>
+      'Një projekt i mban bashkë shënimet e një pune: një roman me skenat, '
+      'personazhet dhe vendet e tij';
+  @override
+  String get projectsFolderTitle => 'Dosja e projekteve';
+  @override
+  String get projectsFolderSubtitle => 'Projektet e reja';
+  @override
   String get novelWhen => 'Kur';
   @override
   String get novelPov => 'Këndvështrimi';

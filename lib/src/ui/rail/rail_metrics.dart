@@ -13,7 +13,11 @@ import 'package:niman/src/ui/pointer_density.dart';
 final class RailMetrics {
   /// The rail for a thumb ([touch]) or a pointer, [labelled] when the names
   /// are on screen.
-  const new({required this.touch, required this.labelled});
+  const new({
+    required this.touch,
+    required this.labelled,
+    this.touchItem = touchItemHeight,
+  });
 
   /// The rail of [theme]'s surface in a window [windowHeight] tall that
   /// shows [destinations] places (Settings among them).
@@ -71,14 +75,21 @@ final class RailMetrics {
   /// when the names go, so the panes beside it never move under a keyboard.
   static const double touchWidth = 88;
 
-  /// The least height of a thumb's item with its name.
+  /// The height of a thumb's item with its name, where there is room.
   static const double touchItemHeight = 56;
+
+  /// The least height it can have: the icon and the name, and still a target
+  /// for a thumb.
+  static const double touchItemLeast = 51;
 
   /// Whether the rail is a thumb's.
   final bool touch;
 
   /// Whether the names are on screen.
   final bool labelled;
+
+  /// The height of a thumb's item with its name on this rail.
+  final double touchItem;
 
   /// The rail's width: the note column's first tax on the window.
   double get width {

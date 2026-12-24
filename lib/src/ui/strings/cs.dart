@@ -6340,6 +6340,35 @@ final class CzechStrings extends Strings {
   @override
   String get novelEvent => 'Událost';
   @override
+  String get newProjectTitle => 'Nový projekt';
+  @override
+  String get projectMakeFolder => 'Udělat z této složky projekt';
+  @override
+  String get projectFolderTaken => 'Něco s tímto názvem tu už je';
+  @override
+  String get projectTypeEmpty => 'Prázdný';
+  @override
+  String get projectTypeEmptyAbout => 'Poznámka projektu a nic jiného';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scény, postavy, místa, události a rukopis';
+  @override
+  String get projectTypeOwnAbout => 'Z vašich šablon';
+  @override
+  String get projectWillCreate => 'Vytvoří se';
+  @override
+  String projectWordsOf(int words, int goal) => '$words z $goal slov';
+  @override
+  String get projectsEmpty => 'Zatím žádné projekty';
+  @override
+  String get projectsEmptyHint =>
+      'Projekt drží pohromadě poznámky jedné práce: román s jeho scénami, '
+      'postavami a místy';
+  @override
+  String get projectsFolderTitle => 'Složka projektů';
+  @override
+  String get projectsFolderSubtitle => 'Nové projekty';
+  @override
   String get novelWhen => 'Kdy';
   @override
   String get novelPov => 'Úhel pohledu';

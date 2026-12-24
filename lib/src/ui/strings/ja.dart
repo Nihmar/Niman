@@ -5780,6 +5780,32 @@ final class JapaneseStrings extends Strings {
   @override
   String get novelEvent => '出来事';
   @override
+  String get newProjectTitle => '新しいプロジェクト';
+  @override
+  String get projectMakeFolder => 'このフォルダーをプロジェクトにする';
+  @override
+  String get projectFolderTaken => '同じ名前のものがすでにあります';
+  @override
+  String get projectTypeEmpty => '空';
+  @override
+  String get projectTypeEmptyAbout => 'プロジェクトのノートだけ';
+  @override
+  String get projectTypeNovelAbout => 'シーン、登場人物、場所、出来事、原稿';
+  @override
+  String get projectTypeOwnAbout => '自分のテンプレートから';
+  @override
+  String get projectWillCreate => '作成されるもの';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal 語';
+  @override
+  String get projectsEmpty => 'プロジェクトはまだありません';
+  @override
+  String get projectsEmptyHint => 'プロジェクトは一つの作品のノートをまとめます。小説なら、そのシーン、登場人物、場所です';
+  @override
+  String get projectsFolderTitle => 'プロジェクトのフォルダー';
+  @override
+  String get projectsFolderSubtitle => '新しいプロジェクト';
+  @override
   String get novelWhen => 'いつ';
   @override
   String get novelPov => '視点';

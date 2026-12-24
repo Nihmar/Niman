@@ -6347,6 +6347,35 @@ final class IcelandicStrings extends Strings {
   @override
   String get novelEvent => 'Atburður';
   @override
+  String get newProjectTitle => 'Nýtt verkefni';
+  @override
+  String get projectMakeFolder => 'Gera þessa möppu að verkefni';
+  @override
+  String get projectFolderTaken => 'Hér er þegar eitthvað með þessu nafni';
+  @override
+  String get projectTypeEmpty => 'Autt';
+  @override
+  String get projectTypeEmptyAbout => 'Einn verkefnismiði og ekkert annað';
+  @override
+  String get projectTypeNovelAbout =>
+      'Senur, persónur, staðir, atburðir og handrit';
+  @override
+  String get projectTypeOwnAbout => 'Úr þínum eigin sniðmátum';
+  @override
+  String get projectWillCreate => 'Þetta verður búið til';
+  @override
+  String projectWordsOf(int words, int goal) => '$words af $goal orðum';
+  @override
+  String get projectsEmpty => 'Engin verkefni enn';
+  @override
+  String get projectsEmptyHint =>
+      'Verkefni heldur minnismiðum eins verks saman: skáldsögu með senum '
+      'sínum, persónum og stöðum';
+  @override
+  String get projectsFolderTitle => 'Mappa fyrir verkefni';
+  @override
+  String get projectsFolderSubtitle => 'Ný verkefni';
+  @override
   String get novelWhen => 'Hvenær';
   @override
   String get novelPov => 'Sjónarhorn';

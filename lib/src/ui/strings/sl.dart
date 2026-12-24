@@ -6362,6 +6362,34 @@ final class SlovenianStrings extends Strings {
   @override
   String get novelEvent => 'Dogodek';
   @override
+  String get newProjectTitle => 'Nov projekt';
+  @override
+  String get projectMakeFolder => 'Spremeni to mapo v projekt';
+  @override
+  String get projectFolderTaken => 'Tu že obstaja nekaj s tem imenom';
+  @override
+  String get projectTypeEmpty => 'Prazen';
+  @override
+  String get projectTypeEmptyAbout => 'Zapisek projekta in nič drugega';
+  @override
+  String get projectTypeNovelAbout =>
+      'Prizori, liki, kraji, dogodki in rokopis';
+  @override
+  String get projectTypeOwnAbout => 'Iz vaših predlog';
+  @override
+  String get projectWillCreate => 'Ustvarjeno bo';
+  @override
+  String projectWordsOf(int words, int goal) => '$words od $goal besed';
+  @override
+  String get projectsEmpty => 'Projektov še ni';
+  @override
+  String get projectsEmptyHint =>
+      'Projekt drži skupaj zapiske enega dela: roman s prizori, liki in kraji';
+  @override
+  String get projectsFolderTitle => 'Mapa za projekte';
+  @override
+  String get projectsFolderSubtitle => 'Novi projekti';
+  @override
   String get novelWhen => 'Kdaj';
   @override
   String get novelPov => 'Zorni kot';

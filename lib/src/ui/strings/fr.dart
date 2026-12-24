@@ -6542,6 +6542,35 @@ final class FrenchStrings extends Strings {
   @override
   String get novelEvent => 'Événement';
   @override
+  String get newProjectTitle => 'Nouveau projet';
+  @override
+  String get projectMakeFolder => 'Faire de ce dossier un projet';
+  @override
+  String get projectFolderTaken => 'Ce nom est déjà pris ici';
+  @override
+  String get projectTypeEmpty => 'Vide';
+  @override
+  String get projectTypeEmptyAbout => "Une note de projet et rien d'autre";
+  @override
+  String get projectTypeNovelAbout =>
+      'Scènes, personnages, lieux, événements et un manuscrit';
+  @override
+  String get projectTypeOwnAbout => 'À partir de vos modèles';
+  @override
+  String get projectWillCreate => 'Seront créés';
+  @override
+  String projectWordsOf(int words, int goal) => '$words mots sur $goal';
+  @override
+  String get projectsEmpty => "Aucun projet pour l'instant";
+  @override
+  String get projectsEmptyHint =>
+      "Un projet réunit les notes d'un travail : un roman avec ses scènes, "
+      'ses personnages et ses lieux';
+  @override
+  String get projectsFolderTitle => 'Dossier des projets';
+  @override
+  String get projectsFolderSubtitle => 'Les nouveaux projets';
+  @override
   String get novelWhen => 'Quand';
   @override
   String get novelPov => 'Point de vue';

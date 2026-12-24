@@ -6388,6 +6388,34 @@ final class MacedonianStrings extends Strings {
   @override
   String get novelEvent => 'Настан';
   @override
+  String get newProjectTitle => 'Нов проект';
+  @override
+  String get projectMakeFolder => 'Претвори ја папкава во проект';
+  @override
+  String get projectFolderTaken => 'Овде веќе има нешто со тоа име';
+  @override
+  String get projectTypeEmpty => 'Празен';
+  @override
+  String get projectTypeEmptyAbout => 'Белешка на проектот и ништо друго';
+  @override
+  String get projectTypeNovelAbout => 'Сцени, ликови, места, настани и ракопис';
+  @override
+  String get projectTypeOwnAbout => 'Од твоите шаблони';
+  @override
+  String get projectWillCreate => 'Ќе се создаде';
+  @override
+  String projectWordsOf(int words, int goal) => '$words од $goal зборови';
+  @override
+  String get projectsEmpty => 'Сè уште нема проекти';
+  @override
+  String get projectsEmptyHint =>
+      'Проектот ги држи заедно белешките на едно дело: роман со неговите '
+      'сцени, ликови и места';
+  @override
+  String get projectsFolderTitle => 'Папка за проекти';
+  @override
+  String get projectsFolderSubtitle => 'Новите проекти';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

@@ -6355,6 +6355,35 @@ final class HungarianStrings extends Strings {
   @override
   String get novelEvent => 'Esemény';
   @override
+  String get newProjectTitle => 'Új projekt';
+  @override
+  String get projectMakeFolder => 'A mappa projektté alakítása';
+  @override
+  String get projectFolderTaken => 'Itt már van valami ezzel a névvel';
+  @override
+  String get projectTypeEmpty => 'Üres';
+  @override
+  String get projectTypeEmptyAbout => 'Egy projektjegyzet és semmi más';
+  @override
+  String get projectTypeNovelAbout =>
+      'Jelenetek, szereplők, helyszínek, események és egy kézirat';
+  @override
+  String get projectTypeOwnAbout => 'A saját sablonjaidból';
+  @override
+  String get projectWillCreate => 'Ez jön létre';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal szó';
+  @override
+  String get projectsEmpty => 'Még nincsenek projektek';
+  @override
+  String get projectsEmptyHint =>
+      'Egy projekt egy munka jegyzeteit tartja együtt: egy regényt a '
+      'jeleneteivel, szereplőivel és helyszíneivel';
+  @override
+  String get projectsFolderTitle => 'Projektek mappája';
+  @override
+  String get projectsFolderSubtitle => 'Az új projektek';
+  @override
   String get novelWhen => 'Mikor';
   @override
   String get novelPov => 'Nézőpont';

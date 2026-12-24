@@ -6267,6 +6267,35 @@ final class EstonianStrings extends Strings {
   @override
   String get novelEvent => 'Sündmus';
   @override
+  String get newProjectTitle => 'Uus projekt';
+  @override
+  String get projectMakeFolder => 'Muuda see kaust projektiks';
+  @override
+  String get projectFolderTaken => 'Siin on juba midagi selle nimega';
+  @override
+  String get projectTypeEmpty => 'Tühi';
+  @override
+  String get projectTypeEmptyAbout => 'Üks projektimärge ja ei midagi muud';
+  @override
+  String get projectTypeNovelAbout =>
+      'Stseenid, tegelased, kohad, sündmused ja käsikiri';
+  @override
+  String get projectTypeOwnAbout => 'Sinu enda mallidest';
+  @override
+  String get projectWillCreate => 'Luuakse';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal sõna';
+  @override
+  String get projectsEmpty => 'Projekte veel pole';
+  @override
+  String get projectsEmptyHint =>
+      'Projekt hoiab ühe töö märkmed koos: romaani koos stseenide, tegelaste '
+      'ja kohtadega';
+  @override
+  String get projectsFolderTitle => 'Projektide kaust';
+  @override
+  String get projectsFolderSubtitle => 'Uued projektid';
+  @override
   String get novelWhen => 'Millal';
   @override
   String get novelPov => 'Vaatepunkt';

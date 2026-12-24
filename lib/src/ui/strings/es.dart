@@ -6434,6 +6434,35 @@ final class SpanishStrings extends Strings {
   @override
   String get novelEvent => 'Evento';
   @override
+  String get newProjectTitle => 'Nuevo proyecto';
+  @override
+  String get projectMakeFolder => 'Convertir esta carpeta en un proyecto';
+  @override
+  String get projectFolderTaken => 'Aquí ya hay algo con ese nombre';
+  @override
+  String get projectTypeEmpty => 'Vacío';
+  @override
+  String get projectTypeEmptyAbout => 'Una nota de proyecto y nada más';
+  @override
+  String get projectTypeNovelAbout =>
+      'Escenas, personajes, lugares, eventos y un manuscrito';
+  @override
+  String get projectTypeOwnAbout => 'A partir de tus plantillas';
+  @override
+  String get projectWillCreate => 'Se creará';
+  @override
+  String projectWordsOf(int words, int goal) => '$words de $goal palabras';
+  @override
+  String get projectsEmpty => 'Aún no hay proyectos';
+  @override
+  String get projectsEmptyHint =>
+      'Un proyecto reúne las notas de un trabajo: una novela con sus escenas, '
+      'personajes y lugares';
+  @override
+  String get projectsFolderTitle => 'Carpeta de proyectos';
+  @override
+  String get projectsFolderSubtitle => 'Los proyectos nuevos';
+  @override
   String get novelWhen => 'Cuándo';
   @override
   String get novelPov => 'Punto de vista';

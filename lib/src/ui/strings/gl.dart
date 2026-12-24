@@ -6385,6 +6385,35 @@ final class GalicianStrings extends Strings {
   @override
   String get novelEvent => 'Evento';
   @override
+  String get newProjectTitle => 'Novo proxecto';
+  @override
+  String get projectMakeFolder => 'Facer deste cartafol un proxecto';
+  @override
+  String get projectFolderTaken => 'Xa hai algo con ese nome aquí';
+  @override
+  String get projectTypeEmpty => 'Baleiro';
+  @override
+  String get projectTypeEmptyAbout => 'Unha nota de proxecto e nada máis';
+  @override
+  String get projectTypeNovelAbout =>
+      'Escenas, personaxes, lugares, eventos e un manuscrito';
+  @override
+  String get projectTypeOwnAbout => 'A partir dos teus modelos';
+  @override
+  String get projectWillCreate => 'Crearase';
+  @override
+  String projectWordsOf(int words, int goal) => '$words de $goal palabras';
+  @override
+  String get projectsEmpty => 'Aínda non hai proxectos';
+  @override
+  String get projectsEmptyHint =>
+      'Un proxecto reúne as notas dun traballo: unha novela coas súas '
+      'escenas, personaxes e lugares';
+  @override
+  String get projectsFolderTitle => 'Cartafol de proxectos';
+  @override
+  String get projectsFolderSubtitle => 'Os proxectos novos';
+  @override
   String get novelWhen => 'Cando';
   @override
   String get novelPov => 'Punto de vista';

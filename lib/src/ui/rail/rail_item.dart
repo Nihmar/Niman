@@ -197,7 +197,7 @@ final class RailItem extends StatelessWidget {
           constraints: BoxConstraints(
             minWidth: RailMetrics.touchWidth,
             maxWidth: RailMetrics.touchWidth,
-            minHeight: named ? RailMetrics.touchItemHeight : 48,
+            minHeight: named ? metrics.touchItem : 48,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -213,7 +213,7 @@ final class RailItem extends StatelessWidget {
                 ),
                 child: glyph,
               ),
-              if (named) ...[const SizedBox(height: 4), _name(theme, ink)],
+              if (named) ...[const SizedBox(height: 3), _name(theme, ink)],
             ],
           ),
         ),

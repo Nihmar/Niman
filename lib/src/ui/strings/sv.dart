@@ -6370,6 +6370,35 @@ final class SwedishStrings extends Strings {
   @override
   String get novelEvent => 'Händelse';
   @override
+  String get newProjectTitle => 'Nytt projekt';
+  @override
+  String get projectMakeFolder => 'Gör den här mappen till ett projekt';
+  @override
+  String get projectFolderTaken => 'Det finns redan något med det namnet här';
+  @override
+  String get projectTypeEmpty => 'Tomt';
+  @override
+  String get projectTypeEmptyAbout => 'En projektanteckning och inget annat';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scener, personer, platser, händelser och ett manuskript';
+  @override
+  String get projectTypeOwnAbout => 'Från dina egna mallar';
+  @override
+  String get projectWillCreate => 'Detta skapas';
+  @override
+  String projectWordsOf(int words, int goal) => '$words av $goal ord';
+  @override
+  String get projectsEmpty => 'Inga projekt än';
+  @override
+  String get projectsEmptyHint =>
+      'Ett projekt håller ihop anteckningarna för ett arbete: en roman med '
+      'dess scener, personer och platser';
+  @override
+  String get projectsFolderTitle => 'Mapp för projekt';
+  @override
+  String get projectsFolderSubtitle => 'Nya projekt';
+  @override
   String get novelWhen => 'När';
   @override
   String get novelPov => 'Perspektiv';
