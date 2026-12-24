@@ -8,7 +8,6 @@ import 'dart:ui' show Offset, Rect, Size;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_arrow_shape.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_clipboard.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_edit_ops.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_grid.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_selection.dart';
@@ -16,6 +15,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_editing.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
+import 'package:niman/src/whiteboard/whiteboard_ids.dart';
 
 /// The edits of one open whiteboard.
 final class WhiteboardCommands {
@@ -86,7 +86,7 @@ final class WhiteboardCommands {
 
   /// Gives the card [id] the place and the size of [box].
   void setBox(String id, Rect box) => _edit(
-    (text) => setWhiteboardNodes(text, {
+    (text) => setNodesFields(text, {
       id: {
         'x': box.left,
         'y': box.top,
@@ -116,7 +116,7 @@ final class WhiteboardCommands {
       _edit((text) => setEdgeFields(text, arrow, {'color': color}));
     } else {
       _edit(
-        (text) => setWhiteboardNodes(text, {
+        (text) => setNodesFields(text, {
           for (final id in selection.nodes) id: {'color': color},
         }),
       );
@@ -126,23 +126,13 @@ final class WhiteboardCommands {
   /// Puts the selected cards on top of the others, or under them, their order
   /// among themselves kept.
   void stackSelected({required bool top}) {
-    final scene = this.scene();
-    if (scene == null) return;
-    final ids = [
-      for (final node in scene.document.nodes)
-        if (selection.nodes.contains(node.id)) node.id,
-    ];
-    _edit(
-      (text) => (top ? ids : ids.reversed).fold(
-        text,
-        (text, id) => stackWhiteboardNode(text, id, top: top),
-      ),
-    );
+    final ids = selection.nodes;
+    _edit((text) => orderNodes(text, ids, front: top));
   }
 
   /// Names the group [id]; an empty name leaves it without one.
   void nameGroup(String id, String name) => _edit(
-    (text) => setWhiteboardNodes(text, {
+    (text) => setNodesFields(text, {
       id: {'label': _named(name)},
     }),
   );
@@ -181,35 +171,46 @@ final class WhiteboardCommands {
     WhiteboardSide? toSide,
   }) {
     if (from == to) return;
-    String? id;
-    final done = _edit((text) {
-      final document = WhiteboardDocument.parse(text);
-      if (document.node(from) == null || document.node(to) == null) {
-        return text;
-      }
-      id = freshWhiteboardId(document, 'edge');
-      return addEdge(
+    final document = session.document;
+    if (document?.node(from) == null || document?.node(to) == null) return;
+    final id = newWhiteboardId(_taken());
+    final done = _edit(
+      (text) => addEdge(
         text,
         WhiteboardEdge(
-          id: id!,
+          id: id,
           fromNode: from,
           toNode: to,
           fromSide: fromSide?.name,
           toSide: toSide?.name,
         ),
-      );
-    });
-    if (done) selection.selectArrow(id!);
+      ),
+    );
+    if (done) selection.selectArrow(id);
   }
 
   /// Writes [value] in the text card [id]; the first change of a sitting is
   /// the one undo goes back to.
   void write(String id, String value, {required bool remember}) => _edit(
-    (text) => setWhiteboardNodes(text, {
+    (text) => setNodesFields(text, {
       id: {'text': value},
     }),
     remember: remember,
   );
+
+  /// The ids the file has, which a new card or arrow cannot have.
+  Set<String> _taken() => {
+    for (final node in session.document?.nodes ?? const <WhiteboardNode>[])
+      node.id,
+    for (final edge in session.document?.edges ?? const <WhiteboardEdge>[])
+      edge.id,
+  };
+
+  /// The corners the cards have: two in the same place would look like one.
+  Set<Offset> _corners() => {
+    for (final node in session.document?.nodes ?? const <WhiteboardNode>[])
+      Offset(node.x, node.y),
+  };
 
   /// Adds a card with [node]'s fields [size] large, its middle near [center],
   /// and selects it: its id, or null when it could not be added.
@@ -217,8 +218,7 @@ final class WhiteboardCommands {
     WhiteboardNode Function(String id, Offset corner) node, {
     required Size size,
     required Offset center,
-    String prefix = 'card',
-  }) => addAll([node], size: size, center: center, prefix: prefix).firstOrNull;
+  }) => addAll([node], size: size, center: center).firstOrNull;
 
   /// Adds a card for each of [nodes], one under the other from [center] down,
   /// as one step, and selects them.
@@ -226,28 +226,22 @@ final class WhiteboardCommands {
     List<WhiteboardNode Function(String id, Offset corner)> nodes, {
     required Size size,
     required Offset center,
-    String prefix = 'card',
   }) {
-    final added = <String>[];
-    final done = _edit((text) {
-      var next = text;
-      var corner = snapPoint(center - size.center(Offset.zero));
-      for (final node in nodes) {
-        final document = WhiteboardDocument.parse(next);
-        // Two cards added in the same place would look like one.
-        while (document.nodes.any(
-          (n) => n.x == corner.dx && n.y == corner.dy,
-        )) {
-          corner += const Offset(whiteboardGrid, whiteboardGrid);
-        }
-        final id = freshWhiteboardId(document, prefix);
-        next = addNode(next, node(id, corner));
-        added.add(id);
-        corner += Offset(0, snapToGrid(size.height) + whiteboardGrid);
+    final taken = _taken();
+    final corners = _corners();
+    var corner = snapPoint(center - size.center(Offset.zero));
+    final cards = <WhiteboardNode>[];
+    for (final node in nodes) {
+      while (!corners.add(corner)) {
+        corner += const Offset(whiteboardGrid, whiteboardGrid);
       }
-      return next;
-    });
-    if (!done) return const [];
+      final id = newWhiteboardId(taken);
+      taken.add(id);
+      cards.add(node(id, corner));
+      corner += Offset(0, snapToGrid(size.height) + whiteboardGrid);
+    }
+    if (!_edit((text) => addItems(text, nodes: cards))) return const [];
+    final added = [for (final card in cards) card.id];
     selection.selectAll(added);
     if (added.length == 1) selection.select(added.single);
     return added;
@@ -264,13 +258,12 @@ final class WhiteboardCommands {
     final box = around == null
         ? snapPoint(center - const Offset(192, 128)) & const Size(384, 256)
         : snapAround(around.inflate(whiteboardGrid));
-    String? id;
-    final done = _edit((text) {
-      id = freshWhiteboardId(WhiteboardDocument.parse(text), 'group');
-      return addNode(
+    final id = newWhiteboardId(_taken());
+    final done = _edit(
+      (text) => addNode(
         text,
         WhiteboardNode(
-          id: id!,
+          id: id,
           type: 'group',
           x: box.left,
           y: box.top,
@@ -278,9 +271,9 @@ final class WhiteboardCommands {
           height: box.height,
           label: _named(name),
         ),
-      );
-    });
-    if (done) selection.select(id!);
+      ),
+    );
+    if (done) selection.select(id);
   }
 
   /// Moves the card [id] to the middle of the group [group], or, with null,
@@ -321,30 +314,36 @@ final class WhiteboardCommands {
   void paste(WhiteboardDocument cards, {required Offset center}) {
     final bounds = WhiteboardScene.boundsOf(cards.nodes);
     if (bounds == null) return;
-    final names = <String, String>{};
-    final done = _edit((text) {
-      final before = WhiteboardDocument.parse(text);
-      var by = dragStep(bounds.topLeft, center - bounds.center, free: false);
-      while (before.nodes.any((n) => Offset(n.x, n.y) == bounds.topLeft + by)) {
-        by += const Offset(whiteboardGrid, whiteboardGrid);
-      }
-      var next = text;
-      for (final node in cards.nodes) {
-        final id = freshWhiteboardId(WhiteboardDocument.parse(next), node.type);
-        names[node.id] = id;
-        next = addNode(next, whiteboardNodeAs(node, id: id, by: by));
-      }
-      for (final edge in cards.edges) {
-        final (from, to) = (names[edge.fromNode], names[edge.toNode]);
-        if (from == null || to == null) continue;
-        final id = freshWhiteboardId(WhiteboardDocument.parse(next), 'edge');
-        next = addEdge(
-          next,
-          whiteboardEdgeAs(edge, id: id, from: from, to: to),
-        );
-      }
-      return next;
-    });
+    final corners = _corners();
+    var by = dragStep(bounds.topLeft, center - bounds.center, free: false);
+    while (corners.contains(bounds.topLeft + by)) {
+      by += const Offset(whiteboardGrid, whiteboardGrid);
+    }
+    final taken = _taken();
+    String fresh() {
+      final id = newWhiteboardId(taken);
+      taken.add(id);
+      return id;
+    }
+
+    final names = {for (final node in cards.nodes) node.id: fresh()};
+    final done = _edit(
+      (text) => addItems(
+        text,
+        nodes: [
+          for (final node in cards.nodes)
+            whiteboardNodeAs(node, id: names[node.id]!, by: by),
+        ],
+        edges: [
+          for (final edge in cards.edges)
+            if ((names[edge.fromNode], names[edge.toNode]) case (
+              final from?,
+              final to?,
+            ))
+              whiteboardEdgeAs(edge, id: fresh(), from: from, to: to),
+        ],
+      ),
+    );
     if (done) selection.selectAll(names.values);
   }
 
@@ -352,7 +351,7 @@ final class WhiteboardCommands {
   /// place, with the same arrows.
   void turnIntoFile(String id, String path) {
     final done = _edit(
-      (text) => setWhiteboardNodes(text, {
+      (text) => setNodesFields(text, {
         id: {'file': path, 'type': 'file', 'text': null},
       }),
     );
@@ -361,7 +360,7 @@ final class WhiteboardCommands {
 
   /// Shows another file on the card [id].
   void setFile(String id, String path) => _edit(
-    (text) => setWhiteboardNodes(text, {
+    (text) => setNodesFields(text, {
       id: {'file': path},
     }),
   );

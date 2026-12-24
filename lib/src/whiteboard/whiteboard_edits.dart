@@ -19,27 +19,37 @@ export 'package:niman/src/whiteboard/whiteboard_rewriting.dart'
 
 /// Adds [node] to the whiteboard [text], on top of the others, keeping every
 /// other byte.
-String addNode(String text, WhiteboardNode node) {
+String addNode(String text, WhiteboardNode node) =>
+    addItems(text, nodes: [node]);
+
+/// Adds [edge] to the whiteboard [text], keeping every other byte.
+String addEdge(String text, WhiteboardEdge edge) =>
+    addItems(text, edges: [edge]);
+
+/// Adds [nodes], in their order on top of the others, and [edges] to the
+/// whiteboard [text] in one step, keeping every other byte.
+String addItems(
+  String text, {
+  List<WhiteboardNode> nodes = const [],
+  List<WhiteboardEdge> edges = const [],
+}) {
+  if (nodes.isEmpty && edges.isEmpty) return text;
   final document = _read(text);
-  _requireFree(document, node.id);
+  for (final node in nodes) {
+    _requireFree(document, node.id);
+  }
+  for (final edge in edges) {
+    _requireFree(document, edge.id);
+  }
   return rewriteWhiteboard(
     document,
     nodes: [
       ..._kept(document.nodes.length),
-      WhiteboardItem.added(node.toJson()),
+      for (final node in nodes) WhiteboardItem.added(node.toJson()),
     ],
-  ).text;
-}
-
-/// Adds [edge] to the whiteboard [text], keeping every other byte.
-String addEdge(String text, WhiteboardEdge edge) {
-  final document = _read(text);
-  _requireFree(document, edge.id);
-  return rewriteWhiteboard(
-    document,
     edges: [
       ..._kept(document.edges.length),
-      WhiteboardItem.added(edge.toJson()),
+      for (final edge in edges) WhiteboardItem.added(edge.toJson()),
     ],
   ).text;
 }
@@ -158,7 +168,24 @@ String orderNode(String text, String id, {bool front = true}) {
   final at = _nodeAt(document, id);
   return rewriteWhiteboard(
     document,
-    nodes: _ordered(document.nodes.length, at, front: front),
+    nodes: _ordered(document.nodes.length, {at}, front: front),
+  ).text;
+}
+
+/// Brings the nodes [ids] of [text] to the front, or sends them to the back
+/// when [front] is false, in one step and in the order they had among
+/// themselves ([orderNode]). A node that is not there, or whose id is
+/// repeated, is left where it is.
+String orderNodes(String text, Iterable<String> ids, {bool front = true}) {
+  final document = _read(text);
+  final moved = {
+    for (final id in ids)
+      if (_single(document, id)) document.nodeIndex(id)!,
+  };
+  if (moved.isEmpty) return text;
+  return rewriteWhiteboard(
+    document,
+    nodes: _ordered(document.nodes.length, moved, front: front),
   ).text;
 }
 
@@ -169,7 +196,7 @@ String orderEdge(String text, String id, {bool front = true}) {
   final at = _edgeAt(document, id);
   return rewriteWhiteboard(
     document,
-    edges: _ordered(document.edges.length, at, front: front),
+    edges: _ordered(document.edges.length, {at}, front: front),
   ).text;
 }
 
@@ -199,12 +226,22 @@ List<WhiteboardItem> _changed(
     WhiteboardItem.kept(at, changes[at] ?? const {}),
 ];
 
-List<WhiteboardItem> _ordered(int count, int moved, {required bool front}) => [
-  if (!front) WhiteboardItem.kept(moved),
-  for (var at = 0; at < count; at++)
-    if (at != moved) WhiteboardItem.kept(at),
-  if (front) WhiteboardItem.kept(moved),
-];
+List<WhiteboardItem> _ordered(
+  int count,
+  Set<int> moved, {
+  required bool front,
+}) {
+  final chosen = [
+    for (var at = 0; at < count; at++)
+      if (moved.contains(at)) WhiteboardItem.kept(at),
+  ];
+  return [
+    if (!front) ...chosen,
+    for (var at = 0; at < count; at++)
+      if (!moved.contains(at)) WhiteboardItem.kept(at),
+    if (front) ...chosen,
+  ];
+}
 
 WhiteboardDocument _read(String text) {
   try {

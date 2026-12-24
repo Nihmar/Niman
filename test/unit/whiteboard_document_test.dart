@@ -273,6 +273,72 @@ void main() {
       },
     );
 
+    test('many cards and arrows are added in one step', () {
+      WhiteboardNode card(String id) => WhiteboardNode(
+        id: id,
+        type: 'text',
+        x: 10,
+        y: 20,
+        width: 30,
+        height: 40,
+        text: id,
+      );
+      final nodes = [for (var i = 0; i < 40; i++) card('new-$i')];
+      final edges = [
+        const WhiteboardEdge(id: 'to', fromNode: 'new-0', toNode: 'a1'),
+        const WhiteboardEdge(id: 'on', fromNode: 'new-0', toNode: 'new-1'),
+      ];
+      final before = WhiteboardDocument.parse(_obsidian);
+      final after = addItems(_obsidian, nodes: nodes, edges: edges);
+      // The same bytes as adding them one by one.
+      expect(after, edges.fold(nodes.fold(_obsidian, addNode), addEdge));
+      final doc = WhiteboardDocument.parse(after);
+      expect(
+        [for (final node in doc.nodes) node.id],
+        [...before.nodes.map((n) => n.id), ...nodes.map((n) => n.id)],
+      );
+      expect(doc.edges.skip(before.edges.length).map((e) => e.id), [
+        'to',
+        'on',
+      ]);
+      // Taken out again, the file is what it was.
+      expect(removeNodes(after, nodes.map((n) => n.id)), _obsidian);
+
+      expect(addItems(_obsidian), _obsidian);
+      for (final refused in [
+        [card('a1')],
+        [card('twice'), card('twice')],
+      ]) {
+        expect(
+          () => addItems(_obsidian, nodes: refused),
+          throwsA(isA<WhiteboardEditException>()),
+        );
+      }
+    });
+
+    test('many cards go to the front or the back in the order they had', () {
+      String line(String id) =>
+          '\t\t{"id":"$id","type":"text","text":"$id","x":0,"y":0,'
+          '"width":1,"height":1,"kept":  "$id"}';
+      String board(List<String> ids) =>
+          '{\n\t"nodes":[\n${ids.map(line).join(',\n')}\n\t],\n'
+          '\t"edges":[]\n}';
+      final text = board(['a', 'b', 'c', 'd', 'e']);
+      // Whatever the order they are named in, and every byte with its card.
+      expect(
+        orderNodes(text, ['d', 'gone', 'b']),
+        board(['a', 'c', 'e', 'b', 'd']),
+      );
+      expect(
+        orderNodes(text, ['d', 'b'], front: false),
+        board(['b', 'd', 'a', 'c', 'e']),
+      );
+      expect(orderNodes(text, ['d', 'e']), text);
+      expect(orderNodes(text, ['gone']), text);
+      final twice = board(['a', 'b', 'a', 'c']);
+      expect(orderNodes(twice, ['a']), twice);
+    });
+
     test('bad edits refuse and leave the file alone', () {
       expect(
         () => removeNode(_obsidian, 'nope'),

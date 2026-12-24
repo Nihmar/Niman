@@ -90,7 +90,6 @@ final class WhiteboardAdding {
       ),
       size: _textSize,
       center: at ?? controller.viewport.center,
-      prefix: 'text',
     );
     if (id != null && text.isEmpty) write(id);
   }
@@ -113,7 +112,6 @@ final class WhiteboardAdding {
       ],
       size: paths.any(_isPicture) ? _pictureSize : _fileSize,
       center: at ?? controller.viewport.center,
-      prefix: 'file',
     );
   }
 
@@ -157,7 +155,6 @@ final class WhiteboardAdding {
     ),
     size: _pageSize,
     center: at ?? controller.viewport.center,
-    prefix: 'link',
   );
 
   Future<void> _addFromLibrary(Offset? at) async {
