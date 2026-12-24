@@ -41,8 +41,28 @@ alone='^@|matchesGoldenFile|HttpOverrides'
 # request itself: the files that start it are kept from the ones that do not.
 binding='testWidgets\(|ensureInitialized\('
 
+# Reads paths and prints the ones that start the binding, by themselves or
+# through a helper they import.
+starts_binding() {
+  local all helpers names more
+  all="$(cat)"
+  helpers="$(find test -path "$bundles" -prune -o -name '*.dart' \
+    ! -name '*_test.dart' -print | xargs grep -lE "$binding" || true)"
+  names="$binding"
+  while [ -n "$helpers" ]; do
+    names="$names|$(echo "$helpers" | sed 's#.*/##; s/[.]/[.]/g' | sort -u |
+      sed "s#.*#^(import|export) .*[/']&'#" | paste -sd '|' -)"
+    more="$(find test -path "$bundles" -prune -o -name '*.dart' \
+      ! -name '*_test.dart' -print | xargs grep -lE "$names" || true)"
+    [ "$more" = "$helpers" ] && break
+    helpers="$more"
+  done
+  echo "$all" | xargs grep -lE "$names" || true
+}
+
 # Reads paths and writes bundles named after $1, printing their paths. Each
-# file is a group with its path, so a failure still says where it is.
+# file is a group with its path, so a failure still says where it is. A
+# "plain" bundle stops at a file that starts the binding, and names it.
 write_bundles() {
   awk -v name="$1" -v dir="$bundles" -v size="$bundle_size" '
     { path[NR] = $0 }
@@ -50,13 +70,23 @@ write_bundles() {
       count = int((NR + size - 1) / size)
       for (b = 1; b <= count; b++) {
         out = dir "/" name "_" b "_test.dart"
+        if (name == "plain")
+          print "import \047package:flutter/foundation.dart\047;" > out
         print "import \047package:flutter_test/flutter_test.dart\047;" > out
         for (i = b; i <= NR; i += count)
           print "import \047../" substr(path[i], 6) "\047 as t" i ";" > out
         print "void main() {" > out
-        for (i = b; i <= NR; i += count)
+        for (i = b; i <= NR; i += count) {
           print "  group(\047" path[i] "\047, t" i ".main);" > out
+          if (name == "plain")
+            print "  noBinding(\047" path[i] "\047);" > out
+        }
         print "}" > out
+        if (name == "plain")
+          print "void noBinding(String path) {\n" \
+            "  if (BindingBase.debugBindingType() == null) return;\n" \
+            "  throw StateError(\047$path starts the widget binding: " \
+            "scripts/ci-tests.sh has to know it\047);\n}" > out
         close(out)
         print out
       }
@@ -81,7 +111,7 @@ case "${1:-}" in
     apart="$( (echo "$files" | grep '^test/perf/'
       echo "$files" | xargs grep -lE "$alone") | LC_ALL=C sort -u || true)"
     rest="$(comm -23 <(echo "$files" | LC_ALL=C sort) <(echo "$apart"))"
-    widgets="$(echo "$rest" | xargs grep -lE "$binding" | LC_ALL=C sort || true)"
+    widgets="$(echo "$rest" | starts_binding | LC_ALL=C sort)"
     plain="$(comm -23 <(echo "$rest") <(echo "$widgets"))"
     if [ -n "$apart" ]; then echo "$apart"; fi
     if [ -n "$plain" ]; then echo "$plain" | write_bundles plain; fi
