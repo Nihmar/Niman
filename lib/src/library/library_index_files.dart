@@ -127,8 +127,8 @@ final class LibraryIndexFiles {
 
   /// [IndexDatabase.ensureRecentIndex], [IndexDatabase.ensureCreatedIndex],
   /// [IndexDatabase.ensureNameIndex], [IndexDatabase.ensurePinnedIndex],
-  /// [IndexDatabase.ensureTagCounts], [IndexDatabase.ensureStemTrigrams] and
-  /// [IndexDatabase.ensureShelfBooks],
+  /// [IndexDatabase.ensureTagCounts], [IndexDatabase.ensureStemTrigrams],
+  /// [IndexDatabase.ensureShelfBooks] and [IndexDatabase.ensureAttachments],
   /// logged rather than thrown: their readers answer without them, only
   /// slower. [close] waits for the one being built, and the next open builds
   /// the rest.
@@ -149,17 +149,19 @@ final class LibraryIndexFiles {
         db.ensureTagCounts,
         db.ensureStemTrigrams,
         db.ensureShelfBooks,
+        db.ensureAttachments,
       ]) {
         if (indexer.closing) return;
         await ensure();
       }
       _log.debug(
-        'notes_recent, tag counts, name trigrams and books ready in '
-        '${clock.elapsedMilliseconds} ms',
+        'notes_recent, tag counts, name trigrams, books and attachments '
+        'ready in ${clock.elapsedMilliseconds} ms',
       );
     } on Object catch (error) {
       _log.warning(
-        'notes_recent, tag counts, name trigrams or books not built: $error',
+        'notes_recent, tag counts, name trigrams, books or attachments '
+        'not built: $error',
       );
     }
   }
