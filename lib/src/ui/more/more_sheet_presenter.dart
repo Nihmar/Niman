@@ -108,6 +108,9 @@ final class _MoreSheetPresenterState extends State<MoreSheetPresenter> {
       case MoreMenuChoice(:final part):
         widget.phone.closeMore();
         await widget.host.openMenuPart(part);
+      case MoreAttachmentsChoice():
+        widget.phone.closeMore();
+        widget.host.openAttachments();
       case MoreTrashChoice():
         widget.phone.closeMore();
         widget.host.openTrash(widget.host.context());

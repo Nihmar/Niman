@@ -749,6 +749,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   late final SettingsHost _settingsHost = SettingsHost(
     featureReconcile: () => _tasks.todo.featureReconcile,
     convert: _flows.settings(() => _shown.isAttachment ? null : _shown.path),
+    attachments: () => _bodies.attachments,
   );
 
   /// The open notes' kinds as their views report them, and the raw editor

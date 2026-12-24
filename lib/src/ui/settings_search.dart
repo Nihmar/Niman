@@ -43,11 +43,15 @@ List<SettingsSearchEntry> settingsSearchEntries({
   TranscriptionModels? transcription,
   OcrInstallation? ocr,
   SettingsConvert? convert,
+  bool managesAttachments = false,
   bool keyboardAttached = true,
   bool libraryRows = true,
   bool commandRows = true,
 }) {
-  final scope = SettingsSearchScope(controller: controller);
+  final scope = SettingsSearchScope(
+    controller: controller,
+    managesAttachments: managesAttachments,
+  );
   final rows = <SettingsSearchRow>[
     ...generalSearchRows(scope),
     ...appearanceSearchRows(scope),

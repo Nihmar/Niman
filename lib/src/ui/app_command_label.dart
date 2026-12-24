@@ -82,6 +82,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.exportNote => AppStrings.convertStart,
   AppCommand.recognizeText => AppStrings.ocrRecognizeAction,
   AppCommand.exportLibrary => _plain(AppStrings.convertLibraryCommand),
+  AppCommand.manageAttachments => AppStrings.attachmentsManage,
   AppCommand.renameTag => AppStrings.tagRenameTitle,
   AppCommand.convertEpub => _plain(AppStrings.convertBookCommand),
   AppCommand.convertHtml => _plain(AppStrings.convertPageCommand),

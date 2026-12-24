@@ -178,6 +178,19 @@ final class AttachmentQueries {
     return {for (final row in rows) row.read<String>('path'): _attachment(row)};
   }
 
+  /// The notes that use the file [id], by path, at most [limit] of them.
+  Future<List<String>> usersOf(int id, {int limit = 100}) async {
+    final rows = await _db
+        .customSelect(
+          'SELECT path FROM notes WHERE id IN '
+          '(SELECT from_note FROM note_links WHERE to_note = ?) '
+          'ORDER BY path LIMIT ?',
+          variables: [Variable.withInt(id), Variable.withInt(limit)],
+        )
+        .get();
+    return [for (final row in rows) row.read<String>('path')];
+  }
+
   static Attachment _attachment(QueryRow row) => Attachment(
     id: row.read<int>('id'),
     path: row.read<String>('path'),

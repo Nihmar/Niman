@@ -1,0 +1,177 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:niman/src/attachments/attachment.dart';
+import 'package:niman/src/ui/attachments/attachment_menu.dart';
+import 'package:niman/src/ui/attachments/attachment_uses.dart';
+import 'package:niman/src/ui/attachments/attachments_host.dart';
+import 'package:niman/src/ui/attachments/attachments_selection.dart';
+import 'package:niman/src/ui/file_tree_context.dart';
+import 'package:niman/src/ui/name_dialog.dart';
+import 'package:niman/src/ui/note_reference_copy.dart';
+import 'package:niman/src/ui/strings.dart';
+
+/// What the attachment manager does to its files (#1580), one or those
+/// selected: the tree's own actions, asked for and told of in the manager.
+final class AttachmentsActions {
+  /// The actions on the files of [selection]'s list, in the manager at
+  /// [context] while it is [mounted].
+  new({
+    required this.host,
+    required this.selection,
+    required this.context,
+    required this.mounted,
+  });
+
+  /// The shell.
+  final AttachmentsHost host;
+
+  /// The files selected.
+  final AttachmentsSelection selection;
+
+  /// Where the questions and the notices show.
+  final BuildContext Function() context;
+
+  /// Whether the manager is still up.
+  final bool Function() mounted;
+
+  final ValueNotifier<bool> _busy = ValueNotifier<bool>(false);
+  bool _disposed = false;
+
+  /// Whether an action is running: another one waits for it to end.
+  ValueListenable<bool> get busy => _busy;
+
+  bool get _there => !_disposed && mounted();
+
+  /// A press on [file]: opens it, or, in a selection or with a modifier held,
+  /// selects it.
+  void pressed(Attachment file) {
+    final keys = HardwareKeyboard.instance;
+    if (keys.isShiftPressed) {
+      selection.extendTo(file.path);
+    } else if (keys.isControlPressed ||
+        keys.isMetaPressed ||
+        selection.selecting) {
+      selection.toggle(file.path);
+    } else {
+      host.open(file.path);
+    }
+  }
+
+  /// A long press on [file]: its menu, or one more file in a selection.
+  void held(Attachment file, {required Rect? anchor}) {
+    if (selection.selecting) return selection.start(file.path);
+    openMenu(file, anchor: anchor);
+  }
+
+  /// Opens the menu of [file], at [anchor]; in a selection it is of all the
+  /// files selected when [file] is one.
+  void openMenu(Attachment file, {required Rect? anchor}) =>
+      unawaited(_openMenu(file, anchor));
+
+  Future<void> _openMenu(Attachment file, Rect? anchor) async {
+    if (_busy.value || !_there) return;
+    final several = selection.contains(file.path);
+    final action = await showAttachmentMenu(
+      context(),
+      file: file,
+      selected: several ? selection.marks.length : null,
+      anchor: anchor,
+    );
+    if (action == null || !_there) return;
+    if (several) return await runSelected(action);
+    switch (action) {
+      case AttachmentAction.open:
+        host.open(file.path);
+      case AttachmentAction.uses:
+        showUses(file, anchor: anchor);
+      case AttachmentAction.copyLink:
+        await copyNoteWikilink(
+          file.path,
+          suggester: await host.session.wikilinkSuggester,
+        );
+      case AttachmentAction.reveal:
+        final row = await host.session.ops?.find(file.path);
+        if (row == null || !_there) return;
+        await host.rows.openOutside(
+          context(),
+          row,
+          TreeContextAction.openInFileManager,
+        );
+      case AttachmentAction.select:
+        selection.start(file.path);
+      case AttachmentAction.rename:
+        await _run(() => _rename(file));
+      case AttachmentAction.move:
+        await _run(() => host.rows.move(context(), file.path));
+      case AttachmentAction.delete:
+        await _run(() => host.rows.delete(context(), file.path));
+    }
+  }
+
+  /// Moves or deletes the files selected; the selection ends once they went.
+  Future<void> runSelected(AttachmentAction action) => _run(() async {
+    final paths = selection.marks.toList();
+    if (paths.isEmpty) return;
+    final done = switch (action) {
+      AttachmentAction.move => await host.marked.move(context(), paths),
+      AttachmentAction.delete => await host.marked.delete(context(), paths),
+      _ => false,
+    };
+    if (done && !_disposed) selection.end();
+  });
+
+  /// Lists the notes that use [file], each to be opened.
+  void showUses(Attachment file, {required Rect? anchor}) => unawaited(
+    showAttachmentUses(
+      context(),
+      file: file,
+      attachments: selection.list.library,
+      anchor: anchor,
+    ).then((note) {
+      if (note != null && _there) host.open(note);
+    }),
+  );
+
+  Future<void> _rename(Attachment file) async {
+    final name = await showNameDialog(
+      context(),
+      title: AppStrings.actionRename,
+      initial: file.name,
+    );
+    if (name == null || name == file.name || !_there) return;
+    final problem = await host.rows.renameTo(file.path, name);
+    if (problem != null) say(problem);
+  }
+
+  Future<void> _run(Future<void> Function() action) async {
+    if (_busy.value || !_there) return;
+    _busy.value = true;
+    try {
+      await action();
+    } finally {
+      if (!_disposed) _busy.value = false;
+    }
+  }
+
+  /// Says [text] in the manager.
+  void say(String text, {SnackBarAction? action}) {
+    if (!_there) return;
+    ScaffoldMessenger.maybeOf(context())?.showSnackBar(
+      SnackBar(
+        // An action would keep it up until it is dismissed by hand.
+        persist: false,
+        content: Text(text),
+        action: action,
+      ),
+    );
+  }
+
+  /// Ends the actions.
+  void dispose() {
+    _disposed = true;
+    _busy.dispose();
+  }
+}

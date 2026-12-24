@@ -244,6 +244,9 @@ enum AppCommand {
   /// Write the whole library out as one zip (#24).
   exportLibrary,
 
+  /// Open the attachment manager (#1580).
+  manageAttachments,
+
   /// Rename a tag, or merge it into another, across the library (#1459).
   renameTag,
 

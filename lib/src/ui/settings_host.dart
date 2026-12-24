@@ -1,5 +1,6 @@
 import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/todo/reminder_cancellation.dart';
+import 'package:niman/src/ui/attachments/attachments_host.dart';
 import 'package:niman/src/ui/settings_convert.dart';
 
 /// What the settings ask of the shell around them, given down through the
@@ -14,6 +15,7 @@ final class SettingsHost {
     this.featureReconcile,
     this.introduction = FeaturesIntroduction.none,
     this.convert,
+    this.attachments,
   });
 
   /// The answer to *how many reminders did that cancel*, once the
@@ -33,11 +35,16 @@ final class SettingsHost {
   /// the settings alone): the area then has no Convert section.
   final SettingsConvert? convert;
 
+  /// The attachment manager's side of the shell, which Settings opens it with
+  /// (#1580). Null where no shell is wired: there is then no way to it here.
+  final AttachmentsHost Function()? attachments;
+
   /// This host with [introduction] set.
   SettingsHost withIntroduction(FeaturesIntroduction introduction) =>
       SettingsHost(
         featureReconcile: featureReconcile,
         introduction: introduction,
         convert: convert,
+        attachments: attachments,
       );
 }

@@ -160,6 +160,7 @@ const Set<String> _knownKeys = {
   'savedSearches',
   'recentSearches',
   'treeView',
+  'attachmentsView',
   'treeBoxes',
   'linkType',
   'linkUpdate',
@@ -293,6 +294,10 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
       'grid' => TreeView.grid,
       _ => TreeView.list,
     },
+    attachmentsView: switch (json['attachmentsView']) {
+      'grid' => TreeView.grid,
+      _ => TreeView.list,
+    },
     treeBoxes: _boolOr(json['treeBoxes'], false),
     linkType: switch (json['linkType']) {
       'markdown' => LinkType.markdown,
@@ -405,6 +410,7 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
     // the default.
     'todoCollapsedSections': config.todoCollapsedSections.toList()..sort(),
     'treeView': config.treeView.name,
+    'attachmentsView': config.attachmentsView.name,
     'treeBoxes': config.treeBoxes,
     'linkType': config.linkType.name,
     'linkUpdate': config.linkUpdate.name,

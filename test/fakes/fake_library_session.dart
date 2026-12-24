@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:meta/meta.dart';
 import 'package:niman/src/activity/library_activity.dart';
+import 'package:niman/src/attachments/library_attachments.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/core/app_theme.dart';
@@ -188,6 +189,11 @@ final class FakeLibrarySession
   /// The fake library's Shelf: a test that reads books hands in one.
   @override
   LibraryShelf? shelf;
+
+  /// The fake library's attachments: null, or what a test hands in over an
+  /// index of its own.
+  @override
+  LibraryAttachments? attachments;
 
   @override
   Future<FeaturesIntroduction> get featuresIntroduction async =>
@@ -784,6 +790,14 @@ final class FakeLibrarySession
 
   @override
   Future<TreeView> get treeView async => _config.treeView;
+
+  @override
+  Future<TreeView> get attachmentsView async => _config.attachmentsView;
+
+  @override
+  Future<void> setAttachmentsView(TreeView view) async {
+    _config = _config.copyWith(attachmentsView: view);
+  }
 
   @override
   Future<void> setTreeView(TreeView view) async {

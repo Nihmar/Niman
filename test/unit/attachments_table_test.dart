@@ -203,6 +203,21 @@ void main() {
       expect(await usesOf('p.png'), 0);
     });
 
+    test(
+      'name the notes that use the file, each once, as many as asked for',
+      () async {
+        final b = await addFile('b.md');
+        final a = await addFile('a.md');
+        final file = await addFile('p.png');
+        await link(b, file);
+        await link(b, file, 'prop');
+        await link(a, file, 'html');
+        expect(await queries.usersOf(file), ['a.md', 'b.md']);
+        expect(await queries.usersOf(file, limit: 1), ['a.md']);
+        expect(await queries.usersOf(a), isEmpty);
+      },
+    );
+
     test('of an index from before them are made from what it holds', () async {
       final a = await addFile('a.md');
       final file = await addFile('p.png');

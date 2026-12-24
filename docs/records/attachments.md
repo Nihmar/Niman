@@ -129,6 +129,49 @@ every bar is: first page in 100 ms, a filter's count in
 300 ms. If the counts miss, they become counters kept by triggers, as the
 Shelf's rows are.
 
+### As built (2026-12-24)
+
+- **Where in the settings.** The issue said *Maintenance*, which the settings no
+  longer have; the plan's *Folders and paths* it is, right under the attachments
+  folder. The page opens over the settings, as the trash does there.
+- **A table of its own, with no schema bump.** Kind, uses and size could not be
+  paged from `notes` without reading every row, so `attachments`
+  (`db/attachments_table.dart`) has one row per file, kept by triggers on
+  `notes` and `note_links`. An index from before it is not
+  thrown away: the table is made and filled from what it holds, behind the tree,
+  as `ensureNameIndex` makes its index. The schema stays 15.
+- **The counts are aggregates**, as planned: the bars hold without counters.
+  Measured on Windows at a million files, the index on disk:
+
+  | | ms | bar |
+  |---|---|---|
+  | First page, the slowest order (all, by size) | 14 | 100 |
+  | First page, any filter in any other order | 4 | 100 |
+  | A page deep in the list | 5 | 100 |
+  | Count and total, all files | 48 | 300 |
+  | Count and total, one kind | 40 | 300 |
+  | Count and total, nothing using them | 39 | 300 |
+  | A name typed that every file has: page, count | 220, 210 | none |
+
+- **What it costs the rest.** Filling the table of a library of a million files
+  takes 6.6 s, once, on the database's own isolate; the manager, opened
+  meanwhile, waits for it.
+  Indexing 100 000 notes takes 619 ms against 601; a link each adds 172 ms
+  against 68.
+- **Pages follow a cursor**, the last file read, so a page deep in the list
+  costs what the first does and a file that comes or goes above it repeats and
+  skips none. A change of the index reads again what is on screen, no more often
+  than four times a second.
+- **Thumbnails** go through the book covers' queue, taken out of `BookCovers`
+  as `CoverQueue`. 640 px on the longest side, JPEG, on white, the first frame
+  of an animation; a narrow one (a page's screenshot) keeps 320 px of width as
+  far as 2048 px of height. A source over 32 MiB is not read. They are kept in
+  `attachment-thumbnails`, 128 MiB, by path, size and date as the disk has them.
+- **The selection is the tree's** (`TreeMarks`), and so are rename, move, delete
+  and their Undo: the manager calls the tree's actions. What a filter hides
+  leaves the selection.
+- **A book with no use says nothing**, not *Not used*.
+
 ## Phase 3: unused files (#1581)
 
 A file is unused when nothing uses it. What counts as a use:
