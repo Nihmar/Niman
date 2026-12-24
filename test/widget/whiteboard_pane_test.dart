@@ -1125,6 +1125,67 @@ void main() {
       expect(clipboard, contains('Fill up before the bridge.'));
     });
 
+    testWidgets('many cards are pasted at the cost of a few, as one step', (
+      tester,
+    ) async {
+      final board = _Board(tester, _file([]));
+      await board.open();
+      Future<int> paste(int cards) async {
+        clipboard = _file(
+          [
+            for (var i = 0; i < cards; i++)
+              _text('c$i', (i % 10) * 200, (i ~/ 10) * 120),
+          ],
+          [
+            for (var i = 0; i < cards ~/ 2; i++)
+              {'id': 'e$i', 'fromNode': 'c$i', 'toNode': 'c${i + cards ~/ 2}'},
+          ],
+        );
+        final before = WhiteboardDocument.reads;
+        await board.key(LogicalKeyboardKey.keyV, hold: _ctrl);
+        return WhiteboardDocument.reads - before;
+      }
+
+      final few = await paste(2);
+      await board.key(LogicalKeyboardKey.keyZ, hold: _ctrl);
+      expect((await board.read()).nodes, isEmpty);
+      expect(await paste(60), few);
+      var doc = await board.read();
+      expect(doc.nodes.map((n) => n.text), [
+        for (var i = 0; i < 60; i++) 'c$i',
+      ]);
+      expect(doc.hasRepeatedIds, isFalse);
+      expect(doc.edges, hasLength(30));
+      for (final (i, edge) in doc.edges.indexed) {
+        expect(edge.fromNode, doc.nodes[i].id);
+        expect(edge.toNode, doc.nodes[i + 30].id);
+      }
+      await board.key(LogicalKeyboardKey.keyZ, hold: _ctrl);
+      doc = await board.read();
+      expect(doc.nodes, isEmpty);
+      expect(doc.edges, isEmpty);
+    });
+
+    testWidgets('several brought to the front keep their order, as one step', (
+      tester,
+    ) async {
+      final file = _file([
+        for (final (i, id) in ['a', 'b', 'c', 'd'].indexed)
+          _text(id, 32 + i * 200, 96),
+      ]);
+      final board = _Board(tester, file);
+      await board.open();
+      await board.click(500, 140);
+      await tester.sendKeyDownEvent(_shift);
+      await board.click(100, 140);
+      await tester.sendKeyUpEvent(_shift);
+      await board.press('more');
+      await board.press('bring-front');
+      expect((await board.read()).nodes.map((n) => n.id), ['b', 'd', 'a', 'c']);
+      await board.key(LogicalKeyboardKey.keyZ, hold: _ctrl);
+      expect((await board.read()).text, file);
+    });
+
     testWidgets('a text becomes a note, keeping its place and arrows', (
       tester,
     ) async {

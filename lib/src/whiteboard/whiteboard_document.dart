@@ -6,6 +6,7 @@
 /// opens as text and nothing writes over it.
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:niman/src/whiteboard/json_spans.dart';
 import 'package:niman/src/whiteboard/whiteboard_edge.dart';
 import 'package:niman/src/whiteboard/whiteboard_items.dart';
@@ -47,6 +48,7 @@ final class WhiteboardDocument {
   }
 
   factory _parse(String text) {
+    reads++;
     final JsonSpanned root;
     try {
       root = parseJsonSpans(text);
@@ -98,6 +100,11 @@ final class WhiteboardDocument {
       Set.unmodifiable(duplicates),
     );
   }
+
+  /// How many texts were read, the one answered again left out: a gesture reads
+  /// as many whatever the cards it touches.
+  @visibleForTesting
+  static int reads = 0;
 
   static WeakReference<WhiteboardDocument>? _last;
 

@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_editing.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/whiteboard/whiteboard_index.dart';
 import 'package:niman/src/workspace/note_memento.dart';
@@ -85,6 +86,58 @@ void main() {
     _say('visible lookup of 1000 cards: ${lookup.toStringAsFixed(2)} ms');
     expect(seen, greaterThan(0));
     expect(lookup, lessThan(_bar(5)));
+  });
+
+  test('an edit of 100 cards of 1,000 reads the file once', () {
+    final fixture = _fixture();
+    final ids = [for (var i = 0; i < 100; i++) 'n${i * 9}'];
+    // What the surface does on each gesture: the edit, then the document of
+    // the text it answers.
+    double cost(String Function(String text) edit) {
+      WhiteboardDocument.parse(fixture);
+      final clock = Stopwatch()..start();
+      const rounds = 5;
+      for (var i = 0; i < rounds; i++) {
+        expect(WhiteboardDocument.parse(edit(fixture)).nodes, isNotEmpty);
+      }
+      return clock.elapsedMicroseconds / 1000 / rounds;
+    }
+
+    // Warm: the first parse of a run is the compiler's.
+    cost((text) => moveNode(text, 'n1', x: 1, y: 1));
+    final moved = cost(
+      (text) => moveWhiteboardNodes(text, {
+        for (final id in ids) id: const Offset(7, 9),
+      }),
+    );
+    _say('move 100 of 1000 cards: ${moved.toStringAsFixed(1)} ms');
+    final deleted = cost((text) => deleteWhiteboardNodes(text, ids.toSet()));
+    _say('delete 100 of 1000 cards: ${deleted.toStringAsFixed(1)} ms');
+    final added = cost(
+      (text) => addItems(
+        text,
+        nodes: [
+          for (final id in ids)
+            WhiteboardNode(
+              id: 'new-$id',
+              type: 'text',
+              x: 0,
+              y: 0,
+              width: 1,
+              height: 1,
+              text: id,
+            ),
+        ],
+      ),
+    );
+    _say('add 100 cards to 1000: ${added.toStringAsFixed(1)} ms');
+    final ordered = cost((text) => orderNodes(text, ids));
+    _say('bring 100 of 1000 cards on top: ${ordered.toStringAsFixed(1)} ms');
+    // Two frames on the reference host.
+    expect(moved, lessThan(_bar(32)));
+    expect(deleted, lessThan(_bar(32)));
+    expect(added, lessThan(_bar(32)));
+    expect(ordered, lessThan(_bar(32)));
   });
 
   testWidgets('the frames of a pan, near, at mid distance and from afar', (
