@@ -14,6 +14,8 @@ SnackBar whiteboardNoticeBar(
   required String path,
   required VoidCallback retry,
 }) => SnackBar(
+  // An action would keep it up until it is dismissed by hand (#508).
+  persist: false,
   content: Text(switch (notice) {
     .textKeptTwice => AppStrings.whiteboardKeptTwice(
       p.basenameWithoutExtension(path),
