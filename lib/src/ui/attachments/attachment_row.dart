@@ -161,15 +161,21 @@ final class AttachmentRow extends StatelessWidget {
         () => actions.openText(text),
       ),
       null => ExcludeSemantics(
-        child: Text(
-          use,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: quiet,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _linkInset),
+          child: Text(
+            use,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: quiet,
+          ),
         ),
       ),
     },
   );
+
+  /// Around the text of a link, and of what is no link, so that they line up.
+  static const double _linkInset = 6;
 
   static Widget _link(
     Key key,
@@ -179,7 +185,7 @@ final class AttachmentRow extends StatelessWidget {
   ) => TextButton(
     key: key,
     style: TextButton.styleFrom(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
+      padding: const EdgeInsets.symmetric(horizontal: _linkInset),
       minimumSize: const Size(0, 28),
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       textStyle: style,

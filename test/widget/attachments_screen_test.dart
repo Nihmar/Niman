@@ -34,6 +34,7 @@ import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/attachments/attachment_row.dart';
 import 'package:niman/src/ui/attachments/attachment_tile.dart';
 import 'package:niman/src/ui/attachments/attachments_screen.dart';
+import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -941,6 +942,31 @@ void main() {
       await tap(tester, key('attachments-filter-unused'));
       expect(rows(tester), ['assets/fonts.zip', 'assets/old.png']);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('opens the note that names a file from its menu', (
+      tester,
+    ) async {
+      unused.named = {
+        'assets/fonts.zip': const AttachmentMention.inText('Travel/Islands.md'),
+      };
+      await openOnPhone(tester);
+      await tap(tester, key('attachments-filter-unused'));
+      await tester.longPress(row('assets/fonts.zip'));
+      await settle(tester);
+      expect(
+        find.descendant(
+          of: key('attachment-menu-uses'),
+          matching: find.text('Named in Travel/Islands'),
+        ),
+        findsOne,
+      );
+      await tap(tester, key('attachment-menu-uses'));
+      expect(find.byType(AttachmentsScreen), findsNothing);
+      expect(
+        tester.widget<NoteView>(find.byType(NoteView)).path,
+        endsWith('Travel/Islands.md'),
+      );
     });
 
     testWidgets('is a page, opened from More', (tester) async {

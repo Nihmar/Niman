@@ -95,6 +95,7 @@ final class AttachmentsActions {
       context(),
       file: file,
       selected: several ? selection.marks.length : null,
+      named: selection.list.mentionOf(file.path)?.path,
       anchor: anchor,
     );
     if (action == null || !_there) return;
@@ -103,7 +104,11 @@ final class AttachmentsActions {
       case AttachmentAction.open:
         host.open(file.path);
       case AttachmentAction.uses:
-        showUses(file, anchor: anchor);
+        if (selection.list.mentionOf(file.path)?.path case final text?) {
+          openText(text);
+        } else {
+          showUses(file, anchor: anchor);
+        }
       case AttachmentAction.copyLink:
         await copyNoteWikilink(
           file.path,

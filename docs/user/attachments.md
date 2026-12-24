@@ -65,7 +65,7 @@ look in cannot be read: the list then says so.
 
 **Check first** has the files that no link names, but whose name is written
 somewhere: in a sentence, a `<video>`, a canvas, a note in the trash. The row
-says in which note, and a click opens it. They may be used after all, so
+says in which note, and a click opens it (on a phone, from the file's menu). They may be used after all, so
 **Select all** leaves them out; select one yourself and it goes with the others.
 
 When you delete, the open notes are saved, the library is read again and every

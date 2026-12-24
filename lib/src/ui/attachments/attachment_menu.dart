@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/attachments/attachment.dart';
 import 'package:niman/src/ui/action_sheet.dart';
+import 'package:niman/src/ui/attachments/attachment_words.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -13,7 +14,7 @@ enum AttachmentAction {
   /// Shows it in the note's place.
   open,
 
-  /// Lists the notes that use it.
+  /// Lists the notes that use it, or opens the text that has its name.
   uses,
 
   /// Gives it another name.
@@ -37,10 +38,12 @@ enum AttachmentAction {
 
 /// Asks what to do to [file], at [anchor]; to the [selected] files when it is
 /// one of a selection, of which only what can be done to several is offered.
+/// [named] is the text to look at first, that has its name and no link to it.
 Future<AttachmentAction?> showAttachmentMenu(
   BuildContext context, {
   required Attachment file,
   required int? selected,
+  required String? named,
   required Rect? anchor,
 }) => showActionSheet<AttachmentAction>(
   context,
@@ -61,6 +64,13 @@ Future<AttachmentAction?> showAttachmentMenu(
           AttachmentAction.uses,
           Icons.link_outlined,
           AppStrings.attachmentUsedIn(file.uses),
+        )
+      else if (named != null)
+        _entry(
+          context,
+          AttachmentAction.uses,
+          Icons.link_outlined,
+          AppStrings.attachmentNamedIn(attachmentNoteName(named)),
         ),
       Divider(height: Theme.of(context).menuDividerHeight),
       _entry(
