@@ -108,6 +108,12 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
   @override
   Stream<Set<String>> get localChanges => _changes.stream;
 
+  final StreamController<String> _keptTwice =
+      StreamController<String>.broadcast();
+
+  @override
+  Stream<String> get textsKeptTwice => _keptTwice.stream;
+
   void _set(SyncStatus next) {
     _status = next;
     if (!_disposed) notifyListeners();
@@ -470,13 +476,16 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
       if (report.changedLocally.isNotEmpty && !_changes.isClosed) {
         _changes.add(Set.unmodifiable(report.changedLocally));
       }
+      if (!run.joined && !_keptTwice.isClosed) {
+        report.keptTwice.forEach(_keptTwice.add);
+      }
       final idle = _runs == 1;
       _set(
         _status.copyWith(
           running: !idle,
           done: idle ? 0 : null,
           total: idle ? 0 : null,
-          lastReport: _reportToShow(report),
+          lastReport: _reportToShow(report, background: background),
         ),
       );
       return run;
@@ -494,9 +503,16 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
 
   /// What the panel shows after [report]: a quick sync that had nothing
   /// to do keeps the previous result, and one that ran keeps the earlier
-  /// conflicts it did not look at.
-  SyncReport? _reportToShow(SyncReport report) {
+  /// conflicts it did not look at. A text kept twice by a sync nobody asked
+  /// for stays until the user syncs: the next one that runs by itself would
+  /// take the notice away unseen.
+  SyncReport? _reportToShow(SyncReport report, {required bool background}) {
     final previous = _status.lastReport;
+    if (background && previous != null && !identical(previous, report)) {
+      report.keptTwice.addAll(
+        previous.keptTwice.where((path) => !report.keptTwice.contains(path)),
+      );
+    }
     if (!report.quick || previous == null) return report;
     if (report.plan == null && report.aborted == null) return previous;
     final looked = {
@@ -586,6 +602,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
     scheduler.dispose();
     unawaited(engine.close());
     unawaited(_changes.close());
+    unawaited(_keptTwice.close());
     super.dispose();
   }
 }

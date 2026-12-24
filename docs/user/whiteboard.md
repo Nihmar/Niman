@@ -112,3 +112,6 @@ starts again from there: a step back would take the other change away with it.
 
 A file deleted meanwhile is not brought back by itself: what the whiteboard
 holds stays on screen, and **Save again** writes it.
+
+A sync that keeps a text twice names the whiteboard in a message, and the sync
+panel lists it until the next sync you ask for.

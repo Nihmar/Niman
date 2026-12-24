@@ -342,6 +342,36 @@ void main() {
       expect(service.status.running, isFalse);
     });
 
+    // #1613: a sync nobody asked for says it, and the panel keeps saying it.
+    test('a whiteboard text kept twice is said, and stays on the panel until '
+        'the user syncs', () async {
+      String board(String text) =>
+          '{"nodes":[{"id":"a","type":"text","text":"$text",'
+          '"x":0,"y":0,"width":200,"height":80}],"edges":[]}';
+      final told = <String>[];
+      final sub = service.textsKeptTwice.listen(told.add);
+      addTearDown(sub.cancel);
+      await ops.saveNote('Plan.canvas', board('one'));
+      await eventually(() => remote('Plan.canvas') == board('one'));
+      await eventually(() async => (await store.pendingOps(path)).isEmpty);
+
+      server.putFile('Plan.canvas', utf8.encode(board('there')));
+      await ops.saveNote('Plan.canvas', board('here'));
+      await eventually(() => told.isNotEmpty, reason: 'told');
+      expect(told, ['Plan.canvas']);
+      await eventually(() => service.status.keptTwice.isNotEmpty);
+
+      await eventually(() async => (await store.pendingOps(path)).isEmpty);
+      await ops.saveNote('a.md', 'after');
+      await eventually(() => remote('a.md') == 'after');
+      await eventually(() => !service.status.running);
+      expect(service.status.keptTwice, ['Plan.canvas']);
+
+      await service.syncNow();
+      expect(service.status.keptTwice, isEmpty);
+      expect(told, ['Plan.canvas']);
+    });
+
     test('the watcher queues what changed behind the ops', () async {
       final abs = p.join(path, 'Notes', 'b.md');
       File(abs)

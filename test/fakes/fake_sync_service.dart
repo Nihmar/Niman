@@ -31,6 +31,15 @@ final class FakeSyncService extends ChangeNotifier implements SyncService {
   @override
   Stream<Set<String>> get localChanges => _changes.stream;
 
+  final StreamController<String> _keptTwice =
+      StreamController<String>.broadcast();
+
+  @override
+  Stream<String> get textsKeptTwice => _keptTwice.stream;
+
+  /// Emits [path] on [textsKeptTwice].
+  void emitKeptTwice(String path) => _keptTwice.add(path);
+
   /// Emits [paths] on [localChanges].
   void emitChanges(Set<String> paths) => _changes.add(paths);
 

@@ -743,6 +743,20 @@ void main() {
       expect(sync.status.conflicts, isEmpty);
     });
 
+    testWidgets('a whiteboard with a text kept twice is named (#1613)', (
+      tester,
+    ) async {
+      sync.status = SyncStatus(
+        destination: FakeSyncService.destination(lastSyncAtMs: 1),
+        lastReport: SyncReport()..keptTwice.add('Work/Plan.canvas'),
+      );
+      await tester.pumpWidget(harness());
+      await tester.tap(find.byKey(const Key('test-sync-panel')));
+      await tester.pumpAndSettle();
+      expect(find.text('Work/Plan.canvas'), findsOneWidget);
+      expect(find.text(AppStrings.whiteboardKeptTwice('Plan')), findsOneWidget);
+    });
+
     testWidgets('a pointer gets the panel at its control, not centred '
         '(#712)', (tester) async {
       sync.status = SyncStatus(
