@@ -380,7 +380,7 @@ void main() {
     }, testOn: 'vm');
 
     test('the order one device changed is kept, over cards added here', () {
-      final remote = addNode(orderNode(_base, 'a'), _card('r', 'right'));
+      final remote = addNode(orderNodes(_base, ['a']), _card('r', 'right'));
       final local = addNode(_base, _card('l', 'left'));
       List<String> ids(String? text) => [
         for (final node in WhiteboardDocument.parse(text!).nodes) node.id,
@@ -394,8 +394,8 @@ void main() {
         ids(
           mergeWhiteboards(
             base: _base,
-            local: orderNode(_base, 'b'),
-            remote: orderNode(_base, 'a'),
+            local: orderNodes(_base, ['b']),
+            remote: orderNodes(_base, ['a']),
           ).text,
         ),
         ['a', 'c', 'b'],
@@ -406,7 +406,7 @@ void main() {
           mergeWhiteboards(
             base: _base,
             local: _color(_base, 'a', '5'),
-            remote: orderNode(_base, 'c', front: false),
+            remote: orderNodes(_base, ['c'], front: false),
           ).text,
         ),
         ['c', 'a', 'b'],
@@ -659,7 +659,7 @@ final class _Device {
           'color': random.nextBool() ? '${random.nextInt(6)}' : null,
         });
       case 6:
-        text = orderNode(text, card.id, front: random.nextBool());
+        text = orderNodes(text, [card.id], front: random.nextBool());
       case 7 || 8:
         if (card.type == 'text') _rewrite(card);
       case 9:

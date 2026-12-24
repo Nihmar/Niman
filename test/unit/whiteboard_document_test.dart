@@ -180,11 +180,11 @@ void main() {
       );
 
       // The last node is the one on top (JSON Canvas 1.0).
-      final front = orderNode(colored, 'a1');
+      final front = orderNodes(colored, ['a1']);
       final frontDoc = WhiteboardDocument.parse(front);
       expect(frontDoc.nodes.map((n) => n.id), ['b7', 'a1']);
       expect(front, contains('"another-app":"cloud"'));
-      final back = orderNode(front, 'a1', front: false);
+      final back = orderNodes(front, ['a1'], front: false);
       expect(back, colored);
     });
 
@@ -259,8 +259,8 @@ void main() {
       'the same value or order is a no-op, and unknown fields can be set',
       () {
         expect(moveNode(_obsidian, 'a1', x: 52, y: 384), _obsidian);
-        expect(orderNode(_obsidian, 'b7'), _obsidian);
-        expect(orderNode(_obsidian, 'a1', front: false), _obsidian);
+        expect(orderNodes(_obsidian, ['b7']), _obsidian);
+        expect(orderNodes(_obsidian, ['a1'], front: false), _obsidian);
         final changed = setNodeFields(_obsidian, 'a1', {
           'another-app': 'cloud',
         });

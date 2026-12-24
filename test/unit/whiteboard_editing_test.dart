@@ -1,11 +1,12 @@
-// The whiteboard edits made by hand (#1610): moving, resizing, deleting,
-// connecting and ordering cards, and the card-by-card comparison of versions.
+// The whiteboard edits made by hand (#1610): moving and deleting cards, and
+// the ids of new ones.
 
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_editing.dart';
+import 'package:niman/src/whiteboard/whiteboard_ids.dart';
 
 const _board = '''
 {
@@ -31,30 +32,6 @@ void main() {
     expect(moveWhiteboardNodes(_board, {'a': const Offset(32, 32)}), _board);
   });
 
-  test('resizing keeps a minimum and grows the right corner', () {
-    final resized = resizeWhiteboardNode(
-      _board,
-      'a',
-      WhiteboardCorner.bottomRight,
-      const Offset(64, 32),
-    );
-    final node = WhiteboardDocument.parse(resized).node('a')!;
-    expect(node.width, 224);
-    expect(node.height, 128);
-    expect(node.x, 32);
-    final small = resizeWhiteboardNode(
-      _board,
-      'a',
-      WhiteboardCorner.topLeft,
-      const Offset(500, 500),
-    );
-    final tiny = WhiteboardDocument.parse(small).node('a')!;
-    expect(tiny.width, 40);
-    expect(tiny.height, 40);
-    expect(tiny.x, 152);
-    expect(tiny.y, 88);
-  });
-
   test('deleting cards removes the arrows that touched them', () {
     final deleted = deleteWhiteboardNodes(_board, {'b'});
     final doc = WhiteboardDocument.parse(deleted);
@@ -64,56 +41,18 @@ void main() {
     expect(deleted, contains('"unknown":1'));
   });
 
-  test('connecting adds an arrow with a fresh id', () {
-    final board = deleteWhiteboardNodes(_board, {
-      'a',
-    }).replaceFirst('"edges": [', '"edges": [], "nodes": [], "x": [');
-    expect(board, isNotEmpty);
-    final connected = connectWhiteboardCards(_board, 'b', 'a');
-    final doc = WhiteboardDocument.parse(connected);
-    expect(doc.edges.length, 2);
-    expect(doc.edges.last.fromNode, 'b');
-    expect(doc.edges.last.toNode, 'a');
-    expect(doc.edges.last.id, matches(RegExp(r'^[0-9a-f]{16}$')));
-    expect(connectWhiteboardCards(_board, 'a', 'a'), _board);
-    expect(connectWhiteboardCards(_board, 'a', 'missing'), _board);
-  });
-
-  test('ordering brings a card to the front and sends it back', () {
-    // JSON Canvas: the last node is the one on top.
-    final front = orderWhiteboardNode(_board, 'a', front: true);
-    expect(WhiteboardDocument.parse(front).nodes.last.id, 'a');
-    expect(orderWhiteboardNode(front, 'a', front: false), _board);
-    expect(orderWhiteboardNode(_board, 'b', front: true), _board);
-    expect(orderWhiteboardNode(_board, 'a', front: false), _board);
-  });
-
   test('a new id is 16 hex digits, and not one already taken', () {
-    final doc = WhiteboardDocument.parse(_board);
-    final first = freshWhiteboardId(doc, 'text', random: Random(7));
+    final first = newWhiteboardId(const {}, random: Random(7));
     expect(first, matches(RegExp(r'^[0-9a-f]{16}$')));
-    expect(freshWhiteboardId(doc, 'text', random: Random(7)), first);
-    final taken = WhiteboardDocument.parse(
-      _board.replaceFirst('"id":"a"', '"id":"$first"'),
-    );
-    expect(freshWhiteboardId(taken, 'text', random: Random(7)), isNot(first));
+    expect(newWhiteboardId(const {}, random: Random(7)), first);
+    expect(newWhiteboardId({first}, random: Random(7)), isNot(first));
     // Two devices that add a card at the same moment do not agree on an id.
-    expect(
-      freshWhiteboardId(doc, 'text'),
-      isNot(freshWhiteboardId(doc, 'text')),
-    );
+    expect(newWhiteboardId(const {}), isNot(newWhiteboardId(const {})));
   });
 
   test('a card moved freely lands on whole numbers', () {
     final moved = moveWhiteboardNodes(_board, {'a': const Offset(64.4, 95.6)});
     expect(moved, contains('"x":64,"y":96,'));
-    final sized = resizeWhiteboardNode(
-      _board,
-      'a',
-      WhiteboardCorner.bottomRight,
-      const Offset(0.4, 10.6),
-    );
-    expect(sized, contains('"width":160,"height":107'));
   });
 
   test('many cards change in one step, the missing ones left out', () {

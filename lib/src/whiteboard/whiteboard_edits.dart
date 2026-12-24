@@ -160,22 +160,11 @@ String removeEdge(String text, String id) {
   ).text;
 }
 
-/// Brings the node [id] to the front (on top) of [text], or sends it to the
-/// back when [front] is false. The nodes of a file go from the one at the
-/// back to the one on top (JSON Canvas 1.0), so the front is the last place.
-String orderNode(String text, String id, {bool front = true}) {
-  final document = _read(text);
-  final at = _nodeAt(document, id);
-  return rewriteWhiteboard(
-    document,
-    nodes: _ordered(document.nodes.length, {at}, front: front),
-  ).text;
-}
-
-/// Brings the nodes [ids] of [text] to the front, or sends them to the back
-/// when [front] is false, in one step and in the order they had among
-/// themselves ([orderNode]). A node that is not there, or whose id is
-/// repeated, is left where it is.
+/// Brings the nodes [ids] of [text] to the front (on top), or sends them to
+/// the back when [front] is false, in one step and in the order they had among
+/// themselves. The nodes of a file go from the one at the back to the one on
+/// top (JSON Canvas 1.0), so the front is the last place. A node that is not
+/// there, or whose id is repeated, is left where it is.
 String orderNodes(String text, Iterable<String> ids, {bool front = true}) {
   final document = _read(text);
   final moved = {
@@ -186,17 +175,6 @@ String orderNodes(String text, Iterable<String> ids, {bool front = true}) {
   return rewriteWhiteboard(
     document,
     nodes: _ordered(document.nodes.length, moved, front: front),
-  ).text;
-}
-
-/// Brings the arrow [id] to the front of [text], or sends it to the back
-/// when [front] is false, as [orderNode] does a node.
-String orderEdge(String text, String id, {bool front = true}) {
-  final document = _read(text);
-  final at = _edgeAt(document, id);
-  return rewriteWhiteboard(
-    document,
-    edges: _ordered(document.edges.length, {at}, front: front),
   ).text;
 }
 
