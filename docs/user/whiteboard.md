@@ -32,16 +32,42 @@ Only the cards on screen are built, at three distances: text, previews and
 pictures when near; titles midway; patches of colour when far. A group is the
 area it covers, with its name at the corner.
 
-- **Text cards** show their Markdown. Tap one to edit its text; the result is
-  saved through the library's write path.
-- **Note cards** show the note's name and the start of its text. A tap opens
-  the note. A picture card shows the picture.
-- **Link cards** show their address.
-- **Groups** sit behind the cards inside them.
-- **Arrows** are drawn under the cards with their labels and colours.
+- **Text cards** show their Markdown. A tap selects one; a second tap edits its
+  text in place, saving through the library's write path. **Edit** in the bar
+  does the same.
+- **Note cards** show the note's name and the start of its text. A tap selects
+  one; a second tap opens the note. A picture card shows the picture. A card
+  whose note is gone says **Note not found** and **Look for it** chooses the
+  note again.
+- **Link cards** show their address and open it in the browser.
+- **Groups** sit behind the cards inside them; drag one to move its cards too.
+- **Arrows** are drawn under the cards with their labels and colours. Select a
+  card and drag from a point on its edge to another card, or use **Connect**
+  in the bar and tap the second card; on the List the arrows are written out
+  under the card they touch.
 
-**Add text card** at the foot puts a new text card in the middle of the view.
-**Undo** takes back the last change.
+**Add text card**, **Add note**, **Add link** and **Add group** at the foot add
+cards in the middle of the view; a double tap on bare surface adds a text card
+there, dragging a row from the tree adds it, and pasting text adds a card with
+it. A selected card is dragged (snapping to the grid; hold `Alt` to move
+freely), resized from its corner points, coloured, brought to the front or
+sent to the back, copied into a note with **Turn into a note**, and deleted.
+Several cards are selected with `Ctrl`/`Cmd` and a tap.
+
+The **keyboard** does the same: `Tab` moves through the cards in reading order,
+the arrow keys move the selected cards (`Shift` for one unit), `Delete` removes
+them, `Ctrl`/`Cmd`+`Z` undoes and `Ctrl`/`Cmd`+`Shift`+`Z` (or `Y`) redoes.
+**Undo** and **Redo** in the bar do the same.
+
+On a phone and a tablet a **tap selects** a card, and only the selected card is
+dragged; one finger on the bare surface moves the view and two fingers zoom.
+The commands of the selected card are in the bar at the bottom. The **List**
+button shows the same whiteboard by group, with the arrows written out; a card
+there can be opened, edited, connected, moved to another group or deleted.
+
+**Turn into a note** makes a note from a text card, keeping its place, its
+arrows and its `id`. Undoing it gives the text back to the card and leaves the
+note in the library.
 
 ## A file that is not JSON Canvas
 
@@ -58,8 +84,9 @@ edges with `id`, `fromNode`, `toNode`, `fromSide`, `fromEnd`, `toSide`,
 
 An edit rewrites only what it touches: moving a card changes its `x` and `y`,
 and every other byte, spacing, unknown field and unknown node type stays.
-Whiteboards keep history as notes do, and two devices' whiteboards are merged
-card by card: different cards and arrows are both kept, different fields of one
+Whiteboards keep history as notes do, and comparing two versions shows which
+cards and arrows were added, removed and changed. Two devices' whiteboards are
+merged card by card: different cards and arrows are both kept, different fields of one
 card are both kept, a field both sides changed keeps this device's, and a text
 rewritten two ways is kept as two cards side by side with a notice. Without a
 common version, or with a side that does not parse or repeats an `id`, nothing
