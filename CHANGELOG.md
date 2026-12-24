@@ -6,6 +6,37 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.5.8] - 2026-12-24
+
+Every attachment in one place.
+
+The **attachment manager** lists every file of a library that is not a note,
+as a list or as a grid of thumbnails, with its size and the notes that use it.
+It finds the files **nothing uses** and the ones that are there **more than
+once**, and removes nothing by itself. Open it from the library's menu, from
+**More** on a phone, from the palette (*Manage attachments*) or from
+**Settings → Folders and paths**.
+
+The **sync** does its heavy work in the background, so it no longer holds the
+app while you type.
+
+### Added
+- **Attachments** (#1580, #1643): the attachment manager, with filters by kind, a search by name, three orders and the notes that use each file; open, rename, move, copy as wikilink, delete and, on the desktops, *Show in file manager*, on one file or, for moving and deleting, on several.
+- **Attachments** (#1581, #1643): **Unused** lists the files no note, task, calendar, Home tile or note in the trash uses. A file whose name is only written in a text is listed apart, under **Check first**. Every file is checked again before it goes, and one Undo brings them back.
+- **Attachments** (#1582, #1643): **Find duplicates** compares the files by their content. **Keep one** points every link at the copy you keep, then moves the others to the trash; one Undo brings back copies and links.
+- **Tree and grid** (#1645): **Deselect files in folder** in the menu of a folder that has marked files, and in the header once every file of the folder is marked.
+
+### Changed
+- **Sync** (#1644): listing, comparing and planning a run happen on a background worker, and so do the reads of the app's settings database, so the text keeps up with the keys while a library syncs.
+- **Tree and grid** (#1645): on a desktop the pane's header shows how many files are selected, with a ✕ that deselects them all, from the first box ticked or from two marked rows.
+
+### Fixed
+- **Links** (#1643): renaming or moving a note no longer splits the table cell that links to it with another text (`[[Note\|text]]`); renaming a heading no longer changes the label of a Markdown link.
+- **Sync** (#1644): on a server that leaves hidden folders out of its listings, the activity, the Home and the reading places are synced again.
+- **Tree and grid** (#1645): `Esc` deselects the files wherever the keyboard is, while the Notes pane is in view.
+- **Keyboard** (#1645): coming back to the window, the arrows work in the tree and `Esc` in Books, as before leaving it.
+- **Formatting panel** (#1645): `Esc` closes the panel and leaves the editor's selection as it was.
+
 ## [0.5.7] - 2026-12-24
 
 Large selections, from marking to converting.
