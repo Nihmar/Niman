@@ -17,6 +17,7 @@ import 'package:niman/src/links/mentions.dart';
 import 'package:niman/src/links/preview_reader.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/links/unlinked_mention_reader.dart';
+import 'package:niman/src/whiteboard/whiteboard_mentions.dart';
 
 /// The library's links: the four readers in one.
 abstract interface class LibraryLinks
@@ -33,12 +34,15 @@ abstract interface class LibraryLinks
 final class IndexLibraryLinks implements LibraryLinks {
   /// Bundles the readers over [db]. [changes] is the library's announcement
   /// that its index moved; [readSpots] and [readPreview] read a note's links
-  /// and its first bytes off the UI isolate (null reads none).
+  /// and its first bytes off the UI isolate, and [readWhiteboard] what a
+  /// whiteboard names (null reads none). [root] is the absolute path of the
+  /// library, which the paths of a whiteboard are read against (#1612).
   factory(
     IndexDatabase db, {
     Stream<void>? changes,
+    String? root,
     Future<SpotSlice?> Function(String path, SpotCursor from)? readSpots,
-    Future<String?> Function(String path)? readNoteText,
+    Future<List<WhiteboardSpot>?> Function(String path)? readWhiteboard,
     Future<NotePreviewText?> Function(String path)? readPreview,
     Future<List<String?>> Function(List<String> paths, List<String> names)?
     readUnlinked,
@@ -51,7 +55,8 @@ final class IndexLibraryLinks implements LibraryLinks {
         db,
         resolver,
         readSpots: readSpots,
-        readNoteText: readNoteText,
+        readWhiteboard: readWhiteboard,
+        root: root,
         changes: changes,
       ),
       unlinked: UnlinkedMentionReader(db, read: readUnlinked),

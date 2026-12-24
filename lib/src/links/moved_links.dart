@@ -49,26 +49,55 @@ final class MovedLinks {
     required String from,
     required LinkMoves moves,
     required LinkResolver resolver,
+  }) => _of(
+    [text],
+    from: from,
+    moves: moves,
+    resolver: resolver,
+    properties: propertyFilesOf,
+  );
+
+  /// The same for the [texts] of the cards of a whiteboard, which stood at
+  /// [from] (#1612): one question for all of them, and no properties, which
+  /// a card has none of.
+  static Future<MovedLinks> ofCards(
+    Iterable<String> texts, {
+    required String from,
+    required LinkMoves moves,
+    required LinkResolver resolver,
+  }) => _of(texts, from: from, moves: moves, resolver: resolver);
+
+  static Future<MovedLinks> _of(
+    Iterable<String> texts, {
+    required String from,
+    required LinkMoves moves,
+    required LinkResolver resolver,
+    List<PropertyFile> Function(String text)? properties,
   }) async {
     final asked = <LinkQuery>{};
     // A definition's destination is a link's href: what `[text][label]`
     // names (#972).
-    for (final link in [
-      ...parseLinks(text, includeEmbeds: true),
-      ...linkDefinitionsOf(text),
-    ]) {
-      final query = linkQueryOf(link, from);
-      if (query != null &&
-          moves.mayName(query.target, markdown: query.markdown)) {
-        asked.add(query);
+    for (final text in texts) {
+      for (final link in [
+        ...parseLinks(text, includeEmbeds: true),
+        ...linkDefinitionsOf(text),
+      ]) {
+        final query = linkQueryOf(link, from);
+        if (query != null &&
+            moves.mayName(query.target, markdown: query.markdown)) {
+          asked.add(query);
+        }
       }
     }
     // The pictures in HTML and the properties name files only (#1579).
     final uses = <LinkQuery>{};
     if (!moves.files.isEmpty) {
       for (final (target, kind) in [
-        for (final image in htmlImagesOf(text)) (image.src, LinkKind.html),
-        for (final file in propertyFilesOf(text)) (file.target, file.kind),
+        for (final text in texts) ...[
+          for (final image in htmlImagesOf(text)) (image.src, LinkKind.html),
+          for (final file in properties?.call(text) ?? const <PropertyFile>[])
+            (file.target, file.kind),
+        ],
       ]) {
         final query = fileQueryOf(target, kind, from);
         if (query != null &&

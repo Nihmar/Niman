@@ -4,10 +4,8 @@ import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/library/note_relocation.dart'
     show FlushOpenNotes, LinkRewriteProgress;
 import 'package:niman/src/library/note_rewrites.dart';
+import 'package:niman/src/links/heading_naming.dart';
 import 'package:niman/src/links/heading_rename.dart';
-import 'package:niman/src/links/link_definitions.dart';
-import 'package:niman/src/links/link_query.dart';
-import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/whiteboard/whiteboard_rewrite.dart';
@@ -40,11 +38,15 @@ final class HeadingLinkPlan {
 final class HeadingLinkRewrites {
   /// Creates the rewrites over the index [dao] and [resolver].
   new({
+    required this.root,
     required this.dao,
     required this.resolver,
     required this.rewrites,
     required this.readNote,
   });
+
+  /// Absolute path of the library root.
+  final String root;
 
   /// The library's index, which says which notes link to the renamed one.
   final NoteDao dao;
@@ -86,20 +88,26 @@ final class HeadingLinkRewrites {
       try {
         final text = await readNote(candidate);
         if (isWhiteboardPath(candidate)) {
-          final next = await rewriteWhiteboardHeadingLinksAsync(
+          final next = await rewriteWhiteboardHeadingLinks(
             text,
             whiteboardPath: candidate,
             targetPath: path,
             outline: before,
             renames: renames,
             resolver: resolver,
+            root: root,
           );
           if (next == null) continue;
           changing.add(candidate);
           resolvedIn[candidate] = const {};
           continue;
         }
-        final resolved = await _namingLinks(text, candidate, path);
+        final resolved = await headingLinksNaming(
+          [text],
+          from: candidate,
+          target: path,
+          resolver: resolver,
+        );
         final next = rewriteHeadingLinks(
           text,
           outline: before,
@@ -122,13 +130,14 @@ final class HeadingLinkRewrites {
       apply: ({flushOpen, onProgress}) => rewrites.apply(
         changing,
         (candidate, text) => isWhiteboardPath(candidate)
-            ? rewriteWhiteboardHeadingLinksAsync(
+            ? rewriteWhiteboardHeadingLinks(
                 text,
                 whiteboardPath: candidate,
                 targetPath: path,
                 outline: before,
                 renames: renames,
                 resolver: resolver,
+                root: root,
               )
             : rewriteHeadingLinks(
                 text,
@@ -141,34 +150,5 @@ final class HeadingLinkRewrites {
         progress: onProgress,
       ),
     );
-  }
-
-  /// The links of [text], written in the note at [from], that resolve to the
-  /// note at [target]: told by their target text and form.
-  Future<Set<(String, bool)>> _namingLinks(
-    String text,
-    String from,
-    String target,
-  ) async {
-    final asked = <LinkQuery>{};
-    for (final link in [
-      ...parseLinks(text, includeEmbeds: true),
-      ...linkDefinitionsOf(text),
-    ]) {
-      final named = switch (link) {
-        final WikiLink w => w.ref.heading != null,
-        final MarkdownLink m => m.href.contains('#'),
-      };
-      if (!named) continue;
-      final query = linkQueryOf(link, from);
-      if (query != null) asked.add(query);
-    }
-    if (asked.isEmpty) return const {};
-    final resolved = await resolver.resolveQueries(asked);
-    return {
-      for (final MapEntry(key: query, value: outcome) in resolved.entries)
-        if (outcome is ResolvedNote && outcome.note.path == target)
-          (query.target, query.markdown),
-    };
   }
 }

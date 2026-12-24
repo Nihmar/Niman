@@ -44,6 +44,7 @@ import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/todo/task_link_rewrites.dart';
+import 'package:niman/src/whiteboard/whiteboard_mentions.dart';
 import 'package:path/path.dart' as p;
 
 export 'package:niman/src/library/note_op_seams.dart' show SyncHintSink;
@@ -527,6 +528,11 @@ final class NoteOps implements NoteOperations {
   Future<SpotSlice> noteLinkSpotSlice(String path, SpotCursor from) =>
       _reads.noteLinkSpotSlice(path, from);
 
+  /// What the whiteboard at [path] names, card by card (#1612), read off the
+  /// UI isolate.
+  Future<List<WhiteboardSpot>> whiteboardSpots(String path) =>
+      _reads.whiteboardSpots(path);
+
   /// Pins and unpins notes through their frontmatter.
   late final NotePins _pins = NotePins(
     root: root,
@@ -648,6 +654,7 @@ final class NoteOps implements NoteOperations {
 
   /// Finds the links to renamed headings (#1460).
   late final HeadingLinkRewrites _headingLinks = HeadingLinkRewrites(
+    root: root,
     dao: _dao,
     resolver: _resolver,
     rewrites: _rewrites,

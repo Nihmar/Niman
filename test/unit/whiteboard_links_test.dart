@@ -12,10 +12,12 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/library/note_ops.dart';
+import 'package:niman/src/links/heading_rename.dart';
 import 'package:niman/src/links/mention_reader.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
+import 'package:niman/src/whiteboard/whiteboard_mentions.dart';
 import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 import 'package:path/path.dart' as p;
 
@@ -186,7 +188,7 @@ void main() {
     final reader = MentionReader(
       db,
       LinkResolver(db),
-      readNoteText: (path) async => read(path),
+      readWhiteboard: (path) async => whiteboardSpotsOf(read(path)),
     );
     final mention = await reader.mentionIn('Board.canvas', 'Notes/Other.md');
     expect(mention.context, contains('Cast'));
@@ -262,6 +264,9 @@ void main() {
       for (final link in await linksTo(target)) link.split(' ').first,
     ];
 
+    String? cardFile(String board, String id) =>
+        WhiteboardDocument.parse(read(board)).node(id)!.file;
+
     test('is the root of the library, before anything beside it', () async {
       write('notes/a.md', '# A\n');
       write('boards/notes/a.md', '# Another\n');
@@ -287,6 +292,73 @@ void main() {
         ),
         {'notes/a.md': 'Old/notes/a.md'},
       );
+    });
+
+    test('else without the folders the library sits in: a library that is '
+        'a folder inside the vault', () async {
+      final sub = p.join(root.path, 'Vault', 'Sub');
+      final inner = NoteOps(
+        root: sub,
+        db: db,
+        indexer: indexer,
+        config: LibraryConfigRepo(sub),
+      );
+      write('Vault/Sub/notes/a.md', '# A\n');
+      write('Vault/Sub/notes/b.md', '# B\n');
+      write('Vault/Sub/pictures/bg.png');
+      write(
+        'Vault/Sub/w.canvas',
+        jsonEncode({
+          'nodes': [
+            for (final (id, file) in [
+              ('one', 'Sub/notes/a.md'),
+              ('two', 'Vault/Sub/notes/a.md'),
+              ('blind', 'Elsewhere/notes/b.md'),
+              ('outside', 'Vault/notes/b.md'),
+            ])
+              {
+                'id': id,
+                'type': 'file',
+                'file': file,
+                'x': 0,
+                'y': 0,
+                'width': 1,
+                'height': 1,
+              },
+            {
+              'id': 'g',
+              'type': 'group',
+              'background': 'Sub/pictures/bg.png',
+              'x': 0,
+              'y': 0,
+              'width': 1,
+              'height': 1,
+            },
+          ],
+          'edges': <Object>[],
+        }),
+      );
+      await indexer.fullScan(sub);
+      expect(await namedBy('notes/a.md'), ['w.canvas']);
+      expect(await linksTo('pictures/bg.png'), ['w.canvas canvasBackground']);
+      // Never a blind strip: the first folder has to be the library's own.
+      expect(await namedBy('notes/b.md'), isEmpty);
+
+      // Trashed and restored, the card finds it again.
+      await inner.delete('notes/a.md');
+      final item = (await inner.trashItems()).single;
+      await inner.restoreTrash(item.name);
+      await inner.writer.indexed;
+      expect(await namedBy('notes/a.md'), ['w.canvas']);
+
+      // A rename writes the path from the root of the library.
+      await inner.rename('notes/a.md', 'c');
+      await inner.linkQuestion;
+      await inner.writer.indexed;
+      final doc = WhiteboardDocument.parse(read('Vault/Sub/w.canvas'));
+      expect(doc.node('one')!.file, 'notes/c.md');
+      expect(doc.node('two')!.file, 'notes/c.md');
+      expect(doc.node('blind')!.file, 'Elsewhere/notes/b.md');
     });
 
     test('is a path: an alias is no answer', () async {
@@ -348,6 +420,29 @@ void main() {
         containsAll(['Board.canvas', 'Notes/Other.canvas']),
       );
     });
+
+    test(
+      'a move leaves alone a card that named another file, or none',
+      () async {
+        write('a/x.md', '# One\n');
+        write('Vault/a/x.md', '# Two\n');
+        write('Vault/b/y.md', '# Y\n');
+        write('Vault/w.canvas', cards(['a/x.md', 'x.md', 'Gone/b/y.md']));
+        await indexer.fullScan(root.path);
+        // `a/x.md` is the one at the root; `x.md` is the nearest.
+        expect(await namedBy('a/x.md'), ['Vault/w.canvas']);
+        expect(await namedBy('Vault/a/x.md'), ['Vault/w.canvas']);
+        await ops.move('Vault/a/x.md', 'Vault/b');
+        await ops.linkQuestion;
+        await ops.writer.indexed;
+        expect(cardFile('Vault/w.canvas', 'c0'), 'a/x.md');
+        expect(cardFile('Vault/w.canvas', 'c1'), 'Vault/b/x.md');
+        await ops.rename('Vault/b/y.md', 'z');
+        await ops.linkQuestion;
+        await ops.writer.indexed;
+        expect(cardFile('Vault/w.canvas', 'c2'), 'Gone/b/y.md');
+      },
+    );
   });
 
   group('the queue of the whiteboards to read', () {
@@ -539,6 +634,36 @@ void main() {
     });
   });
 
+  test('a picture in the HTML of a text card is used, and follows', () async {
+    write('assets/map.png');
+    write(
+      'w.canvas',
+      jsonEncode({
+        'nodes': [
+          {
+            'id': 't',
+            'type': 'text',
+            'text': '<img src="assets/map.png" width="20">',
+            'x': 0,
+            'y': 0,
+            'width': 1,
+            'height': 1,
+          },
+        ],
+        'edges': <Object>[],
+      }),
+    );
+    await indexer.fullScan(root.path);
+    expect(await linksTo('assets/map.png'), ['w.canvas html']);
+    await ops.rename('assets', 'pictures');
+    await ops.linkQuestion;
+    await ops.writer.indexed;
+    expect(
+      WhiteboardDocument.parse(read('w.canvas')).node('t')!.text,
+      '<img src="pictures/map.png" width="20">',
+    );
+  });
+
   Map<String, Object> node(
     String id,
     String type,
@@ -556,6 +681,136 @@ void main() {
 
   String board(List<Map<String, Object>> nodes) =>
       jsonEncode({'nodes': nodes, 'edges': <Object>[]});
+
+  test('a renamed heading is followed as in a note: the one the card named, '
+      'by its level, in every form of link', () async {
+    const before = '# Trip\n\n## Plan\n\n# Winter\n\n## Plan\n\nText ^b1\n';
+    final after = before.replaceFirst(
+      '# Winter\n\n## Plan',
+      '# Winter\n\n## Route north',
+    );
+    const texts =
+        '[[Trip#Winter#Plan|x]] [y](Trip.md#winter#plan) '
+        '[y](Trip.md#Plan) [z][r]\n\n[r]: Trip.md#Winter#Plan "T"\n';
+    write('Trip.md', before);
+    write(
+      'w.canvas',
+      board([
+        node('first', 'file', {'file': 'Trip.md', 'subpath': '#Plan'}),
+        node('second', 'file', {'file': 'Trip.md', 'subpath': '#Winter#Plan'}),
+        node('block', 'file', {'file': 'Trip.md', 'subpath': '#^b1'}),
+        node('t', 'text', {'text': texts}),
+      ]),
+    );
+    write('Same.md', texts);
+    await indexer.fullScan(root.path);
+    final plan = await ops.planHeadingLinks(
+      'Trip.md',
+      outlineOfText(before),
+      outlineOfText(after),
+    );
+    write('Trip.md', after);
+    await plan!.apply();
+    await ops.writer.indexed;
+    final doc = WhiteboardDocument.parse(read('w.canvas'));
+    // The first heading of the name, which was not renamed.
+    expect(doc.node('first')!.subpath, '#Plan');
+    expect(doc.node('second')!.subpath, '#Winter#Route north');
+    expect(doc.node('block')!.subpath, '#^b1');
+    // The text card says what a note with the same text says.
+    expect(doc.node('t')!.text, read('Same.md'));
+    expect(read('Same.md'), isNot(texts));
+  });
+
+  test('the heading of a card takes a name no link could hold', () {
+    final outline = outlineOfText('# Plan\n');
+    expect(
+      renamedHeadingFragment(
+        'Plan',
+        outline: outline,
+        renames: headingRenames(outline, outlineOfText('# Route [north]\n')),
+      ),
+      'Route [north]',
+    );
+  });
+
+  group('Links to this note of a whiteboard says', () {
+    late MentionReader reader;
+    setUp(() {
+      reader = MentionReader(
+        db,
+        LinkResolver(db),
+        readWhiteboard: ops.whiteboardSpots,
+        root: root.path,
+      );
+    });
+
+    Future<(String, String?, bool)> said(
+      List<Map<String, Object>> nodes,
+    ) async {
+      write('a.md', '# A\n');
+      write('w.canvas', board(nodes));
+      await indexer.fullScan(root.path);
+      final mention = await reader.mentionIn('w.canvas', 'a.md');
+      return (mention.context, mention.anchor, mention.embed);
+    }
+
+    test('the inner group of the card, by its name', () async {
+      expect(
+        await said([
+          node('g1', 'group', {'label': 'Outer'}, box: [0, 0, 900, 900]),
+          node('g2', 'group', {'label': 'Inner'}, box: [0, 0, 500, 500]),
+          node('g3', 'group', {'label': ' '}, box: [0, 0, 200, 200]),
+          node('c', 'file', {'file': 'a.md'}, box: [10, 10, 50, 50]),
+        ]),
+        ('Inner', 'c', false),
+      );
+    });
+
+    test('the name of the note for a card in no named group', () async {
+      expect(
+        await said([
+          node('g', 'group', {}, box: [0, 0, 500, 500]),
+          node('c', 'file', {'file': 'a.md'}, box: [10, 10, 50, 50]),
+        ]),
+        ('a', 'c', false),
+      );
+    });
+
+    test('the text around the link, a reference one too', () async {
+      expect(
+        await said([
+          node('g', 'group', {'label': 'Cast'}, box: [0, 0, 500, 500]),
+          node('t', 'text', {
+            'text': '# Head\n\n- What if [she][r] put it out?\n\n[r]: a.md\n',
+          }),
+        ]),
+        ('What if [she][r] put it out?', 't', false),
+      );
+    });
+
+    test('of several places its own card first, an embed last', () async {
+      expect(
+        await said([
+          node('e', 'text', {'text': '![[a]]'}),
+          node('t', 'text', {'text': 'See [[a]]'}),
+          node('c1', 'file', {'file': 'a.md'}),
+          node('c2', 'file', {'file': 'a.md'}),
+        ]),
+        ('a', 'c1', false),
+      );
+      write(
+        'w.canvas',
+        board([
+          node('e', 'text', {'text': '![[a]]'}),
+          node('t', 'text', {'text': 'See [[a]] again'}),
+        ]),
+      );
+      await indexer.fullScan(root.path);
+      final mention = await reader.mentionIn('w.canvas', 'a.md');
+      expect((mention.context, mention.anchor), ('See [[a]] again', 't'));
+    });
+  });
 
   test('the links of a text card are those a note with its text has', () async {
     const text =
