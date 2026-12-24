@@ -19,7 +19,7 @@ platform.
 What differs, for [Convert](export.md#convert):
 
 - **Its progress** is a card in the window's corner on the desktops, which
-  holds nothing, and a dialog on a phone or a tablet.
+  holds nothing, and a sheet at the bottom on a phone or a tablet.
 - **Leaving the app pauses the run** on Android and iOS: it holds between two
   files and goes on when you come back, as text recognition does. There is
   no foreground service, and iOS gives about half a minute in the background

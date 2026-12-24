@@ -49,7 +49,9 @@ It asks three things, each only when there is a choice:
 **The run.** One run goes over everything chosen, a file at a time, with one
 progress: the bar, *n of m*, the name of the file in hand and **Stop**. On a
 desktop it is a card in the window's bottom-right corner, which holds nothing —
-you can keep writing while a long PDF is drawn — and on a phone a dialog. A
+you can keep writing while a long PDF is drawn — and on a phone or a tablet a
+sheet at the bottom, which stays until the run ends or you stop it. Neither
+changes size as the names and the counts go by. A
 folder is counted first on a background thread, so the dialog never freezes on
 a library of any size. Only one conversion runs at a time: asking for a second
 says so and does nothing.
