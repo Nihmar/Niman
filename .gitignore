@@ -162,3 +162,6 @@ test/**/failures/
 # Swift Package Manager's build folder, written when Xcode or SourceKit
 # opens a package (6013e124 committed 3246 of its files).
 **/.build/
+
+# The test files CI loads together (scripts/ci-tests.sh bundle).
+/test/bundle/
