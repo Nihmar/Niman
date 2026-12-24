@@ -12,6 +12,7 @@ import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/attachments/attachments_host.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart';
 import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/home/action_runner.dart';
@@ -612,6 +613,15 @@ final class ShellTabBodies {
 
   /// Where the Settings tab opens next, once (#229).
   SettingsTarget? _settingsTarget;
+
+  /// The attachment manager (#1580).
+  late final AttachmentsHost attachments = AttachmentsHost(
+    session: controller,
+    marked: marked,
+    show: showNote,
+    context: context,
+    showWindow: windows.show,
+  );
 
   /// The library's menu on the wide rail, and what the rail's own items do
   ///

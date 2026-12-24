@@ -125,6 +125,20 @@ void main() {
       expect(rewrite('[x](note.md#details)'), '[x](note.md#more-details)');
     });
 
+    test(r'a link in a table keeps the \| of its alias and its label', () {
+      expect(
+        rewrite(
+          '| a | b |\n|---|---|\n'
+          r'| [[Note#Details\|the part]] | [x\|y](note.md#details "T") |'
+          '\n',
+        ),
+        '| a | b |\n|---|---|\n'
+        r'| [[Note#More details\|the part]] '
+        r'| [x\|y](note.md#more-details "T") |'
+        '\n',
+      );
+    });
+
     test('a link definition follows, its label kept', () {
       expect(
         rewrite('[x][r]\n\n[r]: note.md#Details\n'),

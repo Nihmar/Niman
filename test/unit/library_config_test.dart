@@ -905,6 +905,22 @@ void main() {
       expect(LibraryConfig.fromJsonMap(const {}).treeView, TreeView.list);
     });
 
+    test('the attachment manager’s view is a device key (#1580)', () {
+      expect(LibraryConfig.defaults.attachmentsView, TreeView.list);
+      final grid = LibraryConfig.defaults.copyWith(
+        attachmentsView: TreeView.grid,
+      );
+      expect(grid.deviceJsonMap()['attachmentsView'], 'grid');
+      expect(grid.libraryJsonMap().containsKey('attachmentsView'), isFalse);
+      expect(LibraryConfig.fromJsonMap(grid.toJsonMap()), grid);
+      expect(grid, isNot(LibraryConfig.defaults));
+      expect(
+        LibraryConfig.fromJsonMap(const {'attachmentsView': 'mosaic'})
+            .attachmentsView,
+        TreeView.list,
+      );
+    });
+
     test('the folded todo sections are a device key, Done folded (#1003)', () {
       const config = LibraryConfig.defaults;
       expect(config.todoCollapsedSections, {'done'});

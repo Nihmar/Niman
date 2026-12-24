@@ -7744,4 +7744,123 @@ final class NorwegianStrings extends Strings {
   String get convertBookCommand => 'Konverter en bok…';
   @override
   String get convertPageCommand => 'Konverter en nettside…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Vedlegg';
+  @override
+  String get attachmentsManage => 'Administrer vedlegg';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Alle filene i biblioteket, med størrelse og notatene som bruker dem';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count == 1 ? '$count fil, $size' : '$count filer, $size';
+  @override
+  String get attachmentsNone => 'Ingen vedlegg ennå';
+  @override
+  String get attachmentsImages => 'Bilder';
+  @override
+  String get attachmentsAudio => 'Lyd';
+  @override
+  String get attachmentsDocuments => 'Dokumenter';
+  @override
+  String get attachmentsOther => 'Annet';
+  @override
+  String get attachmentsUnused => 'Ubrukte';
+  @override
+  String get attachmentsDuplicates => 'Duplikater';
+  @override
+  String attachmentUsedIn(int notes) =>
+      notes == 1 ? 'Brukt i $notes notat' : 'Brukt i $notes notater';
+  @override
+  String attachmentNotes(int notes) =>
+      notes == 1 ? '$notes notat' : '$notes notater';
+  @override
+  String get attachmentNotUsed => 'Ikke brukt';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      count == 1 ? '$count ubrukt fil, $size' : '$count ubrukte filer, $size';
+  @override
+  String get attachmentsUnusedNone => 'Alle filene er i bruk';
+  @override
+  String get attachmentsUnusedWait =>
+      'Biblioteket leses fortsatt. Ubrukte filer vises når det er ferdig.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Bøker, PDF-er og tegneserier vises aldri her.';
+  @override
+  String get attachmentNoUse => 'Ingen bruk funnet';
+  @override
+  String get attachmentsCheckFirst => 'Sjekk først';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Ingen lenke peker hit, men navnet står i teksten i et notat.';
+  @override
+  String attachmentNamedIn(String note) => 'Nevnt i $note';
+  @override
+  String get attachmentNamedInTrash => 'Nevnt i et notat i papirkorgen';
+  @override
+  String attachmentsTrashed(int count) => 'Flyttet til papirkorgen: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Slette $count fil for godt ($size)?'
+      : 'Slette $count filer for godt ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Papirkorgen er av i dette biblioteket, så de kan ikke hentes tilbake. '
+      'Eldre versjoner av notatene blir ikke sjekket: en av dem kan fortsatt '
+      'nevne dem.';
+  @override
+  String attachmentsKept(int count) => 'Beholdt fordi noe bruker dem: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Et åpent notat kunne ikke lagres, så ingenting ble flyttet.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups gruppe, $size å spare'
+      : '$groups grupper, $size å spare';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Filer med samme størrelse leses og sammenlignes.';
+  @override
+  String get attachmentsDuplicatesFind => 'Finn duplikater';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Leser filer: $done av $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Ingen fil finnes to ganger';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count identiske filer, $size hver';
+  @override
+  String get attachmentKeepOne => 'Behold én';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Notatene som bruker de andre kopiene, peker heretter til den du '
+      'beholder, og kopiene havner i papirkorgen.';
+  @override
+  String get attachmentsStayTitle => 'Noen kopier blir værende';
+  @override
+  String get attachmentUsedElsewhere => 'Brukt utenfor notatene';
+  @override
+  String get attachmentNameUnsure => 'Navnet kan ikke søkes etter';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ikke alle filene kunne leses, så det er ikke mulig å si hvilke som er '
+      'ubrukte. Ingenting ble flyttet.';
+  @override
+  String attachmentFrees(String size) => 'Frigjør $size';
+  @override
+  String get attachmentStayLink => 'En lenke til filen kunne ikke endres';
+  @override
+  String get attachmentStayNamed => 'En tekst inneholder fortsatt navnet';
+  @override
+  String get attachmentStayChanged => 'Det er ikke lenger den samme filen';
+  @override
+  String get attachmentStayFile => 'Filen kunne ikke flyttes';
+  @override
+  String attachmentsUndoLeft(int count) => 'Kunne ikke gjenopprettes: $count';
+  @override
+  String attachmentsUnread(int count) => 'Kunne ikke leses: $count';
 }

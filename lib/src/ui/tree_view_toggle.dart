@@ -23,8 +23,9 @@ final class TreeViewToggle extends StatelessWidget {
   /// The view in force.
   final TreeView view;
 
-  /// Applies the view chosen; the shell persists it.
-  final ValueChanged<TreeView> onView;
+  /// Applies the view chosen; the shell persists it. Null dims the pair in its
+  /// place, where what is shown has one shape only.
+  final ValueChanged<TreeView>? onView;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +55,7 @@ final class TreeViewToggle extends StatelessWidget {
                   ? Icons.view_list
                   : Icons.view_list_outlined,
               on: view == TreeView.list,
-              onTap: () => onView(TreeView.list),
+              onTap: onView == null ? null : () => onView!(TreeView.list),
             ),
             Container(
               width: 1,
@@ -69,7 +70,7 @@ final class TreeViewToggle extends StatelessWidget {
                   ? Icons.grid_view
                   : Icons.grid_view_outlined,
               on: view == TreeView.grid,
-              onTap: () => onView(TreeView.grid),
+              onTap: onView == null ? null : () => onView!(TreeView.grid),
             ),
           ],
         ),
@@ -84,7 +85,7 @@ final class TreeViewToggle extends StatelessWidget {
     required String tooltip,
     required IconData icon,
     required bool on,
-    required VoidCallback onTap,
+    required VoidCallback? onTap,
   }) {
     final theme = Theme.of(context);
     final touch = thumbDense(theme);
@@ -103,7 +104,9 @@ final class TreeViewToggle extends StatelessWidget {
             child: Icon(
               icon,
               size: 17,
-              color: on
+              color: onTap == null
+                  ? theme.disabledColor
+                  : on
                   ? theme.colorScheme.onSurface
                   : theme.colorScheme.onSurfaceVariant,
             ),

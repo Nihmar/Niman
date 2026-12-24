@@ -7684,4 +7684,124 @@ final class EstonianStrings extends Strings {
   String get convertBookCommand => 'Teisenda raamat…';
   @override
   String get convertPageCommand => 'Teisenda veebileht…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Manused';
+  @override
+  String get attachmentsManage => 'Halda manuseid';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Kõik kogu failid koos suuruse ja märkmetega, mis neid kasutavad';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count == 1 ? '$count fail, $size' : '$count faili, $size';
+  @override
+  String get attachmentsNone => 'Manuseid veel pole';
+  @override
+  String get attachmentsImages => 'Pildid';
+  @override
+  String get attachmentsAudio => 'Heli';
+  @override
+  String get attachmentsDocuments => 'Dokumendid';
+  @override
+  String get attachmentsOther => 'Muud';
+  @override
+  String get attachmentsUnused => 'Kasutamata';
+  @override
+  String get attachmentsDuplicates => 'Duplikaadid';
+  @override
+  String attachmentUsedIn(int notes) => 'Kasutusel $notes märkmes';
+  @override
+  String attachmentNotes(int notes) =>
+      notes == 1 ? '$notes märge' : '$notes märget';
+  @override
+  String get attachmentNotUsed => 'Pole kasutusel';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count kasutamata fail, $size'
+      : '$count kasutamata faili, $size';
+  @override
+  String get attachmentsUnusedNone => 'Kõik failid on kasutusel';
+  @override
+  String get attachmentsUnusedWait =>
+      'Kogu loetakse veel. Kasutamata failid ilmuvad, kui see on valmis.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Raamatuid, PDF-e ja koomikseid siin kunagi ei näidata.';
+  @override
+  String get attachmentNoUse => 'Kasutust ei leitud';
+  @override
+  String get attachmentsCheckFirst => 'Kontrolli enne';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Ükski link siia ei vii, kuid nimi on ühe märkme tekstis.';
+  @override
+  String attachmentNamedIn(String note) => 'Mainitud märkmes $note';
+  @override
+  String get attachmentNamedInTrash => 'Mainitud prügikastis olevas märkmes';
+  @override
+  String attachmentsTrashed(int count) => 'Liigutatud prügikasti: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Kas kustutada $count fail jäädavalt ($size)?'
+      : 'Kas kustutada $count faili jäädavalt ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Prügikast on selles kogus välja lülitatud, seega neid ei saa '
+      'taastada. Märkmete vanemaid versioone ei kontrollita: mõni neist võib '
+      'neid veel mainida.';
+  @override
+  String attachmentsKept(int count) =>
+      'Alles jäetud, sest miski kasutab neid: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Avatud märget ei õnnestunud salvestada, seega midagi ei liigutatud.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups rühm, vabastada saab $size'
+      : '$groups rühma, vabastada saab $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Sama suurusega failid loetakse läbi ja võrreldakse.';
+  @override
+  String get attachmentsDuplicatesFind => 'Otsi duplikaate';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Failide lugemine: $done / $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Ükski fail ei kordu';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count identset faili, igaüks $size';
+  @override
+  String get attachmentKeepOne => 'Jäta üks alles';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Märkmed, mis kasutavad teisi koopiaid, suunatakse alles jäetud '
+      'koopiale ja ülejäänud lähevad prügikasti.';
+  @override
+  String get attachmentsStayTitle => 'Mõni koopia jääb alles';
+  @override
+  String get attachmentUsedElsewhere => 'Kasutusel väljaspool märkmeid';
+  @override
+  String get attachmentNameUnsure => 'Selle nime ei saa otsida';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Kõiki faile ei õnnestunud lugeda, seega pole teada, millised on '
+      'kasutamata. Midagi ei liigutatud.';
+  @override
+  String attachmentFrees(String size) => 'Vabastab $size';
+  @override
+  String get attachmentStayLink => 'Linki sellele failile ei õnnestunud muuta';
+  @override
+  String get attachmentStayNamed => 'Nimi on veel ühes tekstis';
+  @override
+  String get attachmentStayChanged => 'See pole enam sama fail';
+  @override
+  String get attachmentStayFile => 'Faili ei õnnestunud liigutada';
+  @override
+  String attachmentsUndoLeft(int count) => 'Ei õnnestunud taastada: $count';
+  @override
+  String attachmentsUnread(int count) => 'Ei õnnestunud lugeda: $count';
 }

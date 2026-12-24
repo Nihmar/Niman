@@ -53,6 +53,12 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
       value: () async => ops == null ? null : await ops.attachmentsFolder,
       areaId: SettingsAreaId.folders,
     ),
+    if (scope.managesAttachments)
+      SettingsSearchRow(
+        title: AppStrings.attachmentsManage,
+        rowKey: SettingsKeys.attachmentsManage,
+        areaId: SettingsAreaId.folders,
+      ),
     SettingsSearchRow(
       title: AppStrings.annotationsFolderTitle,
       rowKey: SettingsKeys.annotationsFolder,

@@ -7825,4 +7825,127 @@ final class AlbanianStrings extends Strings {
   String get convertBookCommand => 'Shndërro një libër…';
   @override
   String get convertPageCommand => 'Shndërro një faqe uebi…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Bashkëngjitjet';
+  @override
+  String get attachmentsManage => 'Menaxho bashkëngjitjet';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Të gjithë skedarët e bibliotekës, me madhësinë dhe shënimet që i '
+      'përdorin';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count == 1 ? '$count skedar, $size' : '$count skedarë, $size';
+  @override
+  String get attachmentsNone => 'Ende pa bashkëngjitje';
+  @override
+  String get attachmentsImages => 'Imazhe';
+  @override
+  String get attachmentsAudio => 'Audio';
+  @override
+  String get attachmentsDocuments => 'Dokumente';
+  @override
+  String get attachmentsOther => 'Të tjera';
+  @override
+  String get attachmentsUnused => 'Të papërdorur';
+  @override
+  String get attachmentsDuplicates => 'Dublikatë';
+  @override
+  String attachmentUsedIn(int notes) =>
+      notes == 1 ? 'Përdoret në $notes shënim' : 'Përdoret në $notes shënime';
+  @override
+  String attachmentNotes(int notes) =>
+      notes == 1 ? '$notes shënim' : '$notes shënime';
+  @override
+  String get attachmentNotUsed => 'Nuk përdoret';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count skedar i papërdorur, $size'
+      : '$count skedarë të papërdorur, $size';
+  @override
+  String get attachmentsUnusedNone => 'Të gjithë skedarët përdoren';
+  @override
+  String get attachmentsUnusedWait =>
+      'Biblioteka ende po lexohet. Skedarët e papërdorur shfaqen kur të '
+      'mbarojë.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Librat, PDF-të dhe komiksat nuk shfaqen kurrë këtu.';
+  @override
+  String get attachmentNoUse => 'Nuk u gjet asnjë përdorim';
+  @override
+  String get attachmentsCheckFirst => 'Kontrolloji më parë';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Asnjë lidhje nuk të sjell këtu, por një shënim e ka emrin në tekst.';
+  @override
+  String attachmentNamedIn(String note) => 'Përmendet te $note';
+  @override
+  String get attachmentNamedInTrash => 'Përmendet në një shënim në kosh';
+  @override
+  String attachmentsTrashed(int count) => 'U zhvendosën në kosh: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Të fshihet përgjithmonë $count skedar ($size)?'
+      : 'Të fshihen përgjithmonë $count skedarë ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Koshi është çaktivizuar në këtë bibliotekë, ndaj nuk mund të kthehen '
+      'më. Versionet e vjetra të shënimeve nuk kontrollohen: ndonjëri mund '
+      't’i përmendë ende.';
+  @override
+  String attachmentsKept(int count) =>
+      'U mbajtën, sepse diçka i përdor: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Një shënim i hapur nuk u ruajt dot, ndaj nuk u zhvendos asgjë.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups grup, $size për t’u liruar'
+      : '$groups grupe, $size për t’u liruar';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Skedarët me të njëjtën madhësi lexohen dhe krahasohen.';
+  @override
+  String get attachmentsDuplicatesFind => 'Gjej dublikatët';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Po lexohen skedarët: $done nga $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Asnjë skedar nuk përsëritet';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count skedarë identikë, $size secili';
+  @override
+  String get attachmentKeepOne => 'Mbaj një';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Shënimet që përdorin kopjet e tjera do të çojnë te ajo që mbani, dhe '
+      'kopjet shkojnë në kosh.';
+  @override
+  String get attachmentsStayTitle => 'Disa kopje mbeten';
+  @override
+  String get attachmentUsedElsewhere => 'Përdoret jashtë shënimeve';
+  @override
+  String get attachmentNameUnsure => 'Emri i tij nuk mund të kërkohet';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Nuk u lexuan dot të gjithë skedarët, ndaj nuk dihet cilët janë të '
+      'papërdorur. Nuk u zhvendos asgjë.';
+  @override
+  String attachmentFrees(String size) => 'Liron $size';
+  @override
+  String get attachmentStayLink => 'Një lidhje me skedarin nuk u ndryshua dot';
+  @override
+  String get attachmentStayNamed => 'Një tekst e ka ende emrin e tij';
+  @override
+  String get attachmentStayChanged => 'Nuk është më i njëjti skedar';
+  @override
+  String get attachmentStayFile => 'Skedari nuk u zhvendos dot';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nuk u rikthyen: $count';
+  @override
+  String attachmentsUnread(int count) => 'Nuk u lexuan: $count';
 }

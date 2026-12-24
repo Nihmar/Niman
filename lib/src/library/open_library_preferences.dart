@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/activity/library_activity.dart';
+import 'package:niman/src/attachments/library_attachments.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
@@ -260,6 +261,9 @@ final class OpenLibraryPreferences implements LibraryPreferences {
   LibraryShelf? get shelf => _settings.shelf;
 
   @override
+  LibraryAttachments? get attachments => _settings.attachments;
+
+  @override
   Future<FeaturesIntroduction> get featuresIntroduction =>
       _settings.featuresIntroduction;
 
@@ -324,6 +328,17 @@ final class OpenLibraryPreferences implements LibraryPreferences {
   @override
   Future<void> setTreeView(TreeView view) async {
     await _settings.edit((c) => c.copyWith(treeView: view));
+  }
+
+  /// How the attachment manager shows the files on this device (#1580).
+  @override
+  Future<TreeView> get attachmentsView async =>
+      (await _settings.config).attachmentsView;
+
+  /// Sets (and persists) the attachment manager's view.
+  @override
+  Future<void> setAttachmentsView(TreeView view) async {
+    await _settings.edit((c) => c.copyWith(attachmentsView: view));
   }
 
   /// Whether the Files list shows a check box on every row (#1549).

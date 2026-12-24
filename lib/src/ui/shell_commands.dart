@@ -392,6 +392,8 @@ final class ShellCommands {
       AppCommand.highlightCards: () => unawaited(_highlightCards()),
       AppCommand.exportLibrary: () =>
           unawaited(convert.convertPicks(context(), [(path: '', isDir: true)])),
+      AppCommand.manageAttachments: () =>
+          unawaited(bodies.attachments.openManager()),
       AppCommand.renameTag: () => unawaited(
         TagRenameFlow(
           session: controller,

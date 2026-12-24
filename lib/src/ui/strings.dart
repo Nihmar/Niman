@@ -3740,4 +3740,59 @@ final class AppStrings {
   static String get convertLibraryCommand => _s.convertLibraryCommand;
   static String get convertBookCommand => _s.convertBookCommand;
   static String get convertPageCommand => _s.convertPageCommand;
+
+  // The attachment manager (#1580).
+  static String get attachmentsTitle => _s.attachmentsTitle;
+  static String get attachmentsManage => _s.attachmentsManage;
+  static String get attachmentsManageSubtitle => _s.attachmentsManageSubtitle;
+  static String attachmentsSummary(int count, String size) =>
+      _s.attachmentsSummary(count, size);
+  static String get attachmentsNone => _s.attachmentsNone;
+  static String get attachmentsImages => _s.attachmentsImages;
+  static String get attachmentsAudio => _s.attachmentsAudio;
+  static String get attachmentsDocuments => _s.attachmentsDocuments;
+  static String get attachmentsOther => _s.attachmentsOther;
+  static String get attachmentsUnused => _s.attachmentsUnused;
+  static String get attachmentsDuplicates => _s.attachmentsDuplicates;
+  static String attachmentUsedIn(int notes) => _s.attachmentUsedIn(notes);
+  static String attachmentNotes(int notes) => _s.attachmentNotes(notes);
+  static String get attachmentNotUsed => _s.attachmentNotUsed;
+  static String attachmentsUnusedSummary(int count, String size) =>
+      _s.attachmentsUnusedSummary(count, size);
+  static String get attachmentsUnusedNone => _s.attachmentsUnusedNone;
+  static String get attachmentsUnusedWait => _s.attachmentsUnusedWait;
+  static String get attachmentsUnusedBooks => _s.attachmentsUnusedBooks;
+  static String get attachmentNoUse => _s.attachmentNoUse;
+  static String get attachmentsCheckFirst => _s.attachmentsCheckFirst;
+  static String get attachmentsCheckFirstHint => _s.attachmentsCheckFirstHint;
+  static String attachmentNamedIn(String note) => _s.attachmentNamedIn(note);
+  static String get attachmentNamedInTrash => _s.attachmentNamedInTrash;
+  static String attachmentsTrashed(int count) => _s.attachmentsTrashed(count);
+  static String attachmentsDeleteTitle(int count, String size) =>
+      _s.attachmentsDeleteTitle(count, size);
+  static String get attachmentsDeleteBody => _s.attachmentsDeleteBody;
+  static String attachmentsKept(int count) => _s.attachmentsKept(count);
+  static String get attachmentsNotSaved => _s.attachmentsNotSaved;
+  static String attachmentsDuplicatesSummary(int groups, String size) =>
+      _s.attachmentsDuplicatesSummary(groups, size);
+  static String get attachmentsDuplicatesHint => _s.attachmentsDuplicatesHint;
+  static String get attachmentsDuplicatesFind => _s.attachmentsDuplicatesFind;
+  static String attachmentsDuplicatesReading(int done, int total) =>
+      _s.attachmentsDuplicatesReading(done, total);
+  static String get attachmentsDuplicatesNone => _s.attachmentsDuplicatesNone;
+  static String attachmentIdentical(int count, String size) =>
+      _s.attachmentIdentical(count, size);
+  static String get attachmentKeepOne => _s.attachmentKeepOne;
+  static String get attachmentsKeepOneHint => _s.attachmentsKeepOneHint;
+  static String get attachmentsStayTitle => _s.attachmentsStayTitle;
+  static String get attachmentUsedElsewhere => _s.attachmentUsedElsewhere;
+  static String get attachmentNameUnsure => _s.attachmentNameUnsure;
+  static String get attachmentsUnusedUnread => _s.attachmentsUnusedUnread;
+  static String attachmentFrees(String size) => _s.attachmentFrees(size);
+  static String get attachmentStayLink => _s.attachmentStayLink;
+  static String get attachmentStayNamed => _s.attachmentStayNamed;
+  static String get attachmentStayChanged => _s.attachmentStayChanged;
+  static String get attachmentStayFile => _s.attachmentStayFile;
+  static String attachmentsUndoLeft(int count) => _s.attachmentsUndoLeft(count);
+  static String attachmentsUnread(int count) => _s.attachmentsUnread(count);
 }

@@ -2,6 +2,8 @@ import 'dart:io' show File;
 
 import 'package:flutter/foundation.dart';
 import 'package:meta/meta.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_group.dart';
+import 'package:niman/src/attachments/duplicates/merge_report.dart';
 import 'package:niman/src/core/files.dart' show DiskStamp;
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
@@ -15,6 +17,7 @@ import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/app_preferences.dart';
 import 'package:niman/src/library/book_reading.dart';
+import 'package:niman/src/library/duplicate_merge.dart' show StillNamed;
 import 'package:niman/src/library/file_changed_on_disk.dart'
     show FileChangedOnDisk;
 import 'package:niman/src/library/heading_link_rewrites.dart';
@@ -281,6 +284,26 @@ abstract interface class NoteOperations {
 
   /// Deletes [path] (into `.trash/` while the trash toggle is on).
   Future<void> delete(String path);
+
+  /// Keeps the file at [kept], one of [group], and does away with the others,
+  /// identical to it (#1582): every link and use of a copy, in the notes, the
+  /// tasks, the calendar and the Home, is made to name the file kept, and only
+  /// then does the copy go to the trash. A copy something still names stays,
+  /// and the report says why. The report undoes it all.
+  ///
+  /// [flushOpen] saves the open notes first; when it throws nothing was done.
+  /// [stillNamed] looks for a use that is no link, for each copy, before it
+  /// goes. [onProgress] hears how many notes have been gone through. With the
+  /// trash off the copies are deleted for good, and only when [forGood] says
+  /// that the user agreed.
+  Future<MergeReport> mergeDuplicates(
+    DuplicateGroup group,
+    String kept, {
+    FlushOpenNotes? flushOpen,
+    StillNamed? stillNamed,
+    LinkRewriteProgress? onProgress,
+    bool forGood = false,
+  });
 
   /// Writes [bytes] in the place of the file at [path] (#1480, #1478): the
   /// old file goes to the trash under its own name while the toggle is on,

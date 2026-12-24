@@ -7852,4 +7852,157 @@ final class CroatianStrings extends Strings {
   String get convertBookCommand => 'Pretvori knjigu…';
   @override
   String get convertPageCommand => 'Pretvori web-stranicu…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Privitci';
+  @override
+  String get attachmentsManage => 'Upravljaj privitcima';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Sve datoteke biblioteke, s veličinom i bilješkama koje ih koriste';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count datoteka, $size'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count datoteke, $size'
+      : '$count datoteka, $size';
+  @override
+  String get attachmentsNone => 'Još nema privitaka';
+  @override
+  String get attachmentsImages => 'Slike';
+  @override
+  String get attachmentsAudio => 'Zvuk';
+  @override
+  String get attachmentsDocuments => 'Dokumenti';
+  @override
+  String get attachmentsOther => 'Ostalo';
+  @override
+  String get attachmentsUnused => 'Nekorištene';
+  @override
+  String get attachmentsDuplicates => 'Duplikati';
+  @override
+  String attachmentUsedIn(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? 'Koristi se u $notes bilješci'
+      : notes % 10 >= 2 &&
+            notes % 10 <= 4 &&
+            (notes % 100 < 12 || notes % 100 > 14)
+      ? 'Koristi se u $notes bilješke'
+      : 'Koristi se u $notes bilješki';
+  @override
+  String attachmentNotes(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? '$notes bilješka'
+      : notes % 10 >= 2 &&
+            notes % 10 <= 4 &&
+            (notes % 100 < 12 || notes % 100 > 14)
+      ? '$notes bilješke'
+      : '$notes bilješki';
+  @override
+  String get attachmentNotUsed => 'Ne koristi se';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count nekorištena datoteka, $size'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count nekorištene datoteke, $size'
+      : '$count nekorištenih datoteka, $size';
+  @override
+  String get attachmentsUnusedNone => 'Sve se datoteke koriste';
+  @override
+  String get attachmentsUnusedWait =>
+      'Biblioteka se još čita. Nekorištene datoteke pojavit će se kad '
+      'čitanje završi.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Knjige, PDF-ovi i stripovi ovdje se nikad ne prikazuju.';
+  @override
+  String get attachmentNoUse => 'Uporaba nije pronađena';
+  @override
+  String get attachmentsCheckFirst => 'Prvo provjeri';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Nijedna poveznica ne vodi ovamo, ali je naziv u tekstu neke bilješke.';
+  @override
+  String attachmentNamedIn(String note) => 'Spominje se u $note';
+  @override
+  String get attachmentNamedInTrash => 'Spominje se u bilješci u korpi';
+  @override
+  String attachmentsTrashed(int count) => 'Premješteno u korpu: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? 'Trajno obrisati $count datoteku ($size)?'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Trajno obrisati $count datoteke ($size)?'
+      : 'Trajno obrisati $count datoteka ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Korpa je isključena u ovoj biblioteci, pa se datoteke ne mogu '
+      'vratiti. Starije verzije bilješki ne provjeravaju se: neka ih možda '
+      'još spominje.';
+  @override
+  String attachmentsKept(int count) => 'Zadržano jer se koristi: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Otvorena bilješka nije se mogla spremiti, pa ništa nije premješteno.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      groups % 10 == 1 && groups % 100 != 11
+      ? '$groups grupa, može se osloboditi $size'
+      : groups % 10 >= 2 &&
+            groups % 10 <= 4 &&
+            (groups % 100 < 12 || groups % 100 > 14)
+      ? '$groups grupe, može se osloboditi $size'
+      : '$groups grupa, može se osloboditi $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Datoteke iste veličine čitaju se i uspoređuju.';
+  @override
+  String get attachmentsDuplicatesFind => 'Pronađi duplikate';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Čitanje datoteka: $done od $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Nijedna se datoteka ne ponavlja';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      'Istovjetne datoteke: $count, svaka po $size';
+  @override
+  String get attachmentKeepOne => 'Zadrži jednu';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Bilješke koje koriste druge kopije vodit će na onu koju zadržiš, a '
+      'kopije idu u korpu.';
+  @override
+  String get attachmentsStayTitle => 'Neke kopije ostaju';
+  @override
+  String get attachmentUsedElsewhere => 'Koristi se izvan bilješki';
+  @override
+  String get attachmentNameUnsure => 'Naziv se ne može tražiti';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Nisu se sve datoteke mogle pročitati, pa se ne može reći koje su '
+      'nekorištene. Ništa nije premješteno.';
+  @override
+  String attachmentFrees(String size) => 'Oslobađa $size';
+  @override
+  String get attachmentStayLink =>
+      'Poveznica na datoteku nije se mogla promijeniti';
+  @override
+  String get attachmentStayNamed => 'Naziv je još u nekom tekstu';
+  @override
+  String get attachmentStayChanged => 'Ovo više nije ista datoteka';
+  @override
+  String get attachmentStayFile => 'Datoteka se nije mogla premjestiti';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nije moguće vratiti: $count';
+  @override
+  String attachmentsUnread(int count) => 'Nije moguće pročitati: $count';
 }

@@ -39,3 +39,9 @@ final class MoreTrashChoice extends MoreChoice {
   /// Chose Trash.
   const new();
 }
+
+/// The attachment manager (#1580).
+final class MoreAttachmentsChoice extends MoreChoice {
+  /// The attachment manager's row.
+  const new();
+}

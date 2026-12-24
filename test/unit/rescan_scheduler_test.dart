@@ -191,6 +191,50 @@ void main() {
     });
   });
 
+  test('settled waits for the walk that is running, or for a first one', () {
+    fakeAsync((async) {
+      final t = build(async, length: const Duration(minutes: 1));
+      t.scheduler.start();
+      var told = 0;
+      Future<void> ask() => t.scheduler.settled().then((_) => told++);
+
+      unawaited(ask());
+      expect(t.starts[0], 1, reason: 'none was made since the start');
+      unawaited(ask());
+      async.elapse(const Duration(seconds: 59));
+      expect((told, t.starts[0]), (0, 1));
+      async.elapse(const Duration(seconds: 1));
+      expect((told, t.starts[0]), (2, 1), reason: 'one walk for both');
+
+      unawaited(ask());
+      async.flushMicrotasks();
+      expect((told, t.starts[0]), (3, 1), reason: 'the library was walked');
+    });
+  });
+
+  test('settled hands on the failure of the walk, and walks again', () {
+    fakeAsync((async) {
+      final t = build(
+        async,
+        length: const Duration(minutes: 1),
+        failWith: StateError('busy'),
+      );
+      t.scheduler.start();
+      for (var walk = 1; walk <= 2; walk++) {
+        Object? failure;
+        unawaited(
+          t.scheduler.settled().then<void>(
+            (_) {},
+            onError: (Object error) => failure = error,
+          ),
+        );
+        async.elapse(const Duration(minutes: 1));
+        expect(failure, isStateError);
+        expect(t.starts[0], walk);
+      }
+    });
+  });
+
   test('stop ends the timer', () {
     fakeAsync((async) {
       final t = build(async, length: const Duration(seconds: 1));

@@ -636,8 +636,8 @@ is always the last.
   A place in neither the bar nor More is **Hidden** there. Under the library's
   name are the library's own
   rows: **Sync**, its state at the right (a conflict in the warning colour;
-  it opens the sync panel), **Switch library**, **Import and convert** and the
-  **Trash**. A dot on More says the sync needs a look, as the corner of the
+  it opens the sync panel), **Switch library**, **Import and convert**,
+  **Attachments** and the **Trash**. A dot on More says the sync needs a look, as the corner of the
   rail's library item does. Back or a tap outside puts the sheet away;
   opening a row closes it first.
 - **Books, Study, Statistics, Search and Settings** are *pages*: they open with a back arrow
@@ -1319,6 +1319,23 @@ A library can have its exports' save dialog open in its own folder
 - On **macOS and iOS** the system chooses: the picker Niman opens there is
   not told where to start. This is a decision for now, not an omission,
   and it may change later.
+
+## Attachments
+
+The [attachment manager](attachments.md) is one feature on all five platforms,
+with the same filters, views and actions. What differs:
+
+- **Where it opens:** a window over the note on a wide window, a page on a
+  phone.
+- **Show in file manager** is on Windows, Linux and macOS. On Android and iOS a
+  file of the library cannot be shown selected in another app: the system has
+  no call for it, and no file manager promises one. This is a decision, not a
+  gap; the file's folder is written in the list and in the tree.
+- **Selecting several** starts from a file's menu on a touch screen, and from
+  `Ctrl`, `Shift` and `Ctrl+A` (`⌘` on a Mac) where there is a keyboard, a
+  tablet's too.
+- **The grid's pictures** are PNG, JPEG, GIF, WebP and BMP, which the app draws
+  by itself everywhere. The others keep an icon on every platform.
 
 ## Recording your activity
 

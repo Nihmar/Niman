@@ -8016,4 +8016,134 @@ final class GreekStrings extends Strings {
   String get convertBookCommand => 'Μετατροπή βιβλίου…';
   @override
   String get convertPageCommand => 'Μετατροπή ιστοσελίδας…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Συνημμένα';
+  @override
+  String get attachmentsManage => 'Διαχείριση συνημμένων';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Όλα τα αρχεία της βιβλιοθήκης, με το μέγεθος και τις σημειώσεις που '
+      'τα χρησιμοποιούν';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count == 1 ? '$count αρχείο, $size' : '$count αρχεία, $size';
+  @override
+  String get attachmentsNone => 'Δεν υπάρχουν ακόμη συνημμένα';
+  @override
+  String get attachmentsImages => 'Εικόνες';
+  @override
+  String get attachmentsAudio => 'Ήχος';
+  @override
+  String get attachmentsDocuments => 'Έγγραφα';
+  @override
+  String get attachmentsOther => 'Άλλα';
+  @override
+  String get attachmentsUnused => 'Αχρησιμοποίητα';
+  @override
+  String get attachmentsDuplicates => 'Διπλότυπα';
+  @override
+  String attachmentUsedIn(int notes) => notes == 1
+      ? 'Χρησιμοποιείται σε $notes σημείωση'
+      : 'Χρησιμοποιείται σε $notes σημειώσεις';
+  @override
+  String attachmentNotes(int notes) =>
+      notes == 1 ? '$notes σημείωση' : '$notes σημειώσεις';
+  @override
+  String get attachmentNotUsed => 'Δεν χρησιμοποιείται';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count αχρησιμοποίητο αρχείο, $size'
+      : '$count αχρησιμοποίητα αρχεία, $size';
+  @override
+  String get attachmentsUnusedNone => 'Όλα τα αρχεία χρησιμοποιούνται';
+  @override
+  String get attachmentsUnusedWait =>
+      'Η βιβλιοθήκη διαβάζεται ακόμη. Τα αχρησιμοποίητα αρχεία θα '
+      'εμφανιστούν όταν ολοκληρωθεί.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Τα βιβλία, τα PDF και τα κόμικς δεν εμφανίζονται ποτέ εδώ.';
+  @override
+  String get attachmentNoUse => 'Δεν βρέθηκε χρήση';
+  @override
+  String get attachmentsCheckFirst => 'Για έλεγχο';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Κανένας σύνδεσμος δεν οδηγεί εδώ, αλλά μια σημείωση έχει το όνομα στο '
+      'κείμενό της.';
+  @override
+  String attachmentNamedIn(String note) => 'Αναφέρεται σε: $note';
+  @override
+  String get attachmentNamedInTrash => 'Αναφέρεται σε σημείωση στη σκουπιδιέρα';
+  @override
+  String attachmentsTrashed(int count) =>
+      'Μετακινήθηκαν στη σκουπιδιέρα: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Μόνιμη διαγραφή $count αρχείου ($size);'
+      : 'Μόνιμη διαγραφή $count αρχείων ($size);';
+  @override
+  String get attachmentsDeleteBody =>
+      'Η σκουπιδιέρα είναι απενεργοποιημένη σε αυτή τη βιβλιοθήκη, οπότε δεν '
+      'θα μπορούν να ανακτηθούν. Οι παλιότερες εκδόσεις των σημειώσεων δεν '
+      'ελέγχονται: κάποια μπορεί να τα αναφέρει ακόμη.';
+  @override
+  String attachmentsKept(int count) =>
+      'Διατηρήθηκαν, επειδή χρησιμοποιούνται: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Δεν ήταν δυνατή η αποθήκευση μιας ανοιχτής σημείωσης, οπότε δεν '
+      'μετακινήθηκε τίποτα.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups ομάδα, εξοικονόμηση $size'
+      : '$groups ομάδες, εξοικονόμηση $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Τα αρχεία ίδιου μεγέθους διαβάζονται και συγκρίνονται.';
+  @override
+  String get attachmentsDuplicatesFind => 'Εύρεση διπλοτύπων';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Ανάγνωση αρχείων: $done από $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Κανένα αρχείο δεν υπάρχει δύο φορές';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count πανομοιότυπα αρχεία, $size το καθένα';
+  @override
+  String get attachmentKeepOne => 'Διατήρηση ενός';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Οι σημειώσεις που χρησιμοποιούν τα άλλα αντίγραφα θα οδηγούν σε αυτό '
+      'που κρατάτε, και τα αντίγραφα πηγαίνουν στη σκουπιδιέρα.';
+  @override
+  String get attachmentsStayTitle => 'Ορισμένα αντίγραφα μένουν';
+  @override
+  String get attachmentUsedElsewhere => 'Χρησιμοποιείται εκτός σημειώσεων';
+  @override
+  String get attachmentNameUnsure =>
+      'Δεν είναι δυνατή η αναζήτηση του ονόματος';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Δεν ήταν δυνατή η ανάγνωση όλων των αρχείων, οπότε δεν είναι γνωστό '
+      'ποια είναι αχρησιμοποίητα. Δεν μετακινήθηκε τίποτα.';
+  @override
+  String attachmentFrees(String size) => 'Ελευθερώνει $size';
+  @override
+  String get attachmentStayLink =>
+      'Δεν ήταν δυνατή η αλλαγή ενός συνδέσμου προς το αρχείο';
+  @override
+  String get attachmentStayNamed => 'Ένα κείμενο περιέχει ακόμη το όνομά του';
+  @override
+  String get attachmentStayChanged => 'Δεν είναι πλέον το ίδιο αρχείο';
+  @override
+  String get attachmentStayFile => 'Δεν ήταν δυνατή η μετακίνηση του αρχείου';
+  @override
+  String attachmentsUndoLeft(int count) =>
+      'Δεν ήταν δυνατή η επαναφορά: $count';
+  @override
+  String attachmentsUnread(int count) => 'Δεν ήταν δυνατή η ανάγνωση: $count';
 }

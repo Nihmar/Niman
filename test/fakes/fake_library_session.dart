@@ -5,6 +5,9 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:meta/meta.dart';
 import 'package:niman/src/activity/library_activity.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_group.dart';
+import 'package:niman/src/attachments/duplicates/merge_report.dart';
+import 'package:niman/src/attachments/library_attachments.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/core/app_theme.dart';
@@ -37,6 +40,7 @@ import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/app_preferences.dart';
 import 'package:niman/src/library/book_reading.dart';
+import 'package:niman/src/library/duplicate_merge.dart' show StillNamed;
 import 'package:niman/src/library/folder_spelling.dart';
 import 'package:niman/src/library/heading_link_rewrites.dart';
 import 'package:niman/src/library/library_preferences.dart';
@@ -188,6 +192,11 @@ final class FakeLibrarySession
   /// The fake library's Shelf: a test that reads books hands in one.
   @override
   LibraryShelf? shelf;
+
+  /// The fake library's attachments: null, or what a test hands in over an
+  /// index of its own.
+  @override
+  LibraryAttachments? attachments;
 
   @override
   Future<FeaturesIntroduction> get featuresIntroduction async =>
@@ -784,6 +793,14 @@ final class FakeLibrarySession
 
   @override
   Future<TreeView> get treeView async => _config.treeView;
+
+  @override
+  Future<TreeView> get attachmentsView async => _config.attachmentsView;
+
+  @override
+  Future<void> setAttachmentsView(TreeView view) async {
+    _config = _config.copyWith(attachmentsView: view);
+  }
 
   @override
   Future<void> setTreeView(TreeView view) async {
@@ -2157,6 +2174,33 @@ final class FakeLibrarySession
 
   /// The paths [delete] fails on, like a file another process holds.
   final Set<String> failDeletes = {};
+
+  /// Every [mergeDuplicates] call: the paths of the group, and the one kept.
+  final List<(List<String>, String)> merges = [];
+
+  /// What [mergeDuplicates] answers; null sends the copies to the trash and
+  /// says so.
+  MergeReport? mergeReport;
+
+  @override
+  Future<MergeReport> mergeDuplicates(
+    DuplicateGroup group,
+    String kept, {
+    FlushOpenNotes? flushOpen,
+    StillNamed? stillNamed,
+    LinkRewriteProgress? onProgress,
+    bool forGood = false,
+  }) async {
+    final paths = [for (final file in group.files) file.path];
+    merges.add((paths, kept));
+    await flushOpen?.call();
+    if (mergeReport case final report?) return report;
+    final copies = paths.where((path) => path != kept).toList();
+    for (final copy in copies) {
+      await delete(copy);
+    }
+    return MergeReport(trashed: copies);
+  }
 
   @override
   Future<void> delete(String path) async {

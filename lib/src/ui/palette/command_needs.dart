@@ -191,6 +191,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.exportLibrary ||
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
+  AppCommand.manageAttachments ||
   AppCommand.highlightCards ||
   AppCommand.switchLibrary ||
   AppCommand.tabFiles ||

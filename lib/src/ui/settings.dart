@@ -185,6 +185,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
       keyboardAttached: _keyboard.attached,
       libraryRows: widget.libraryRows,
       convert: widget.host.convert,
+      managesAttachments: widget.host.attachments != null,
     );
     final results = await Future.wait([
       for (final entry in matchSettings(entries, query))

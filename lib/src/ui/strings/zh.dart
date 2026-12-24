@@ -6981,4 +6981,106 @@ final class ChineseStrings extends Strings {
   String get convertBookCommand => '转换一本书…';
   @override
   String get convertPageCommand => '转换网页…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => '附件';
+  @override
+  String get attachmentsManage => '管理附件';
+  @override
+  String get attachmentsManageSubtitle => '文库中的所有文件，附大小和使用它们的笔记';
+  @override
+  String attachmentsSummary(int count, String size) => '$count 个文件，$size';
+  @override
+  String get attachmentsNone => '还没有附件';
+  @override
+  String get attachmentsImages => '图片';
+  @override
+  String get attachmentsAudio => '音频';
+  @override
+  String get attachmentsDocuments => '文档';
+  @override
+  String get attachmentsOther => '其他';
+  @override
+  String get attachmentsUnused => '未使用';
+  @override
+  String get attachmentsDuplicates => '重复';
+  @override
+  String attachmentUsedIn(int notes) => '在 $notes 篇笔记中使用';
+  @override
+  String attachmentNotes(int notes) => '$notes 篇笔记';
+  @override
+  String get attachmentNotUsed => '未使用';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      '$count 个未使用的文件，$size';
+  @override
+  String get attachmentsUnusedNone => '所有文件都在使用';
+  @override
+  String get attachmentsUnusedWait => '仍在读取文库，完成后会列出未使用的文件。';
+  @override
+  String get attachmentsUnusedBooks => '书籍、PDF 和漫画不会列在这里。';
+  @override
+  String get attachmentNoUse => '未发现使用';
+  @override
+  String get attachmentsCheckFirst => '请先检查';
+  @override
+  String get attachmentsCheckFirstHint => '没有链接指向这里，但有笔记的正文中出现了该名称。';
+  @override
+  String attachmentNamedIn(String note) => '在 $note 中提到';
+  @override
+  String get attachmentNamedInTrash => '在回收站的笔记中提到';
+  @override
+  String attachmentsTrashed(int count) => '已移入回收站：$count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) =>
+      '永久删除 $count 个文件（$size）？';
+  @override
+  String get attachmentsDeleteBody =>
+      '此文库的回收站已关闭，因此无法恢复这些文件。笔记的旧版本不会被检查，其中可能仍提到它们。';
+  @override
+  String attachmentsKept(int count) => '因仍在使用而保留：$count';
+  @override
+  String get attachmentsNotSaved => '有一篇打开的笔记无法保存，因此未移动任何文件。';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      '$groups 组，可节省 $size';
+  @override
+  String get attachmentsDuplicatesHint => '读取并比较大小相同的文件。';
+  @override
+  String get attachmentsDuplicatesFind => '查找重复文件';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      '正在读取文件：$done / $total';
+  @override
+  String get attachmentsDuplicatesNone => '没有重复的文件';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count 个相同的文件，每个 $size';
+  @override
+  String get attachmentKeepOne => '保留一个';
+  @override
+  String get attachmentsKeepOneHint => '使用其他副本的笔记会改为指向你保留的文件，其他副本会移入回收站。';
+  @override
+  String get attachmentsStayTitle => '部分副本未移动';
+  @override
+  String get attachmentUsedElsewhere => '在笔记之外使用';
+  @override
+  String get attachmentNameUnsure => '无法搜索此名称';
+  @override
+  String get attachmentsUnusedUnread => '部分文件无法读取，因此无法判断哪些未使用。未移动任何文件。';
+  @override
+  String attachmentFrees(String size) => '可释放 $size';
+  @override
+  String get attachmentStayLink => '指向该文件的链接无法更改';
+  @override
+  String get attachmentStayNamed => '仍有文本包含此名称';
+  @override
+  String get attachmentStayChanged => '已不是同一个文件';
+  @override
+  String get attachmentStayFile => '无法移动该文件';
+  @override
+  String attachmentsUndoLeft(int count) => '无法恢复：$count';
+  @override
+  String attachmentsUnread(int count) => '无法读取：$count';
 }

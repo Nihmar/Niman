@@ -71,6 +71,19 @@ void _collect(
     );
   }
 
+  // The wikilink [node] is, which knows a separator a cell escapes: the
+  // cell's text is read without the `\` before its `|`, the note has it.
+  WikiRef wikiRef(WikiLinkNode node) {
+    final pipe = text.indexOf('|', node.start);
+    if (pipe == -1 || pipe >= node.end) return parseWikiRef(node.inner);
+    final (:line, :column) = inline.map.positionOf(pipe)!;
+    return parseWikiRef(
+      node.inner,
+      escapedPipe:
+          column > 0 && buffer.lineAt(line).codeUnitAt(column - 1) == 0x5C,
+    );
+  }
+
   /// The link [node] is, its label at `[open, labelEnd)`, when its
   /// destination is written between the parentheses after it; null for a node
   /// that is no inline link: a reference, or one the parser made of something
@@ -109,14 +122,14 @@ void _collect(
   while (stack.isNotEmpty) {
     final node = stack.removeLast();
     switch (node) {
-      case WikiLinkNode(:final inner, embed: true):
+      case WikiLinkNode(embed: true):
         // `![[…]]`: shown rather than linked, a reference a move carries.
-        final ref = parseWikiRef(inner);
+        final ref = wikiRef(node);
         if (!includeEmbeds || ref.target.isEmpty) continue;
         final (start, end) = placed(node.start, node.end);
         out.add(WikiLink(start: start, end: end, ref: ref, embed: true));
-      case WikiLinkNode(:final inner):
-        final ref = parseWikiRef(inner);
+      case WikiLinkNode():
+        final ref = wikiRef(node);
         // `[[]]`, `[[|]]` and `[[#]]` carry nothing to resolve or display.
         if (ref.target.isEmpty && ref.fragment == null && ref.alias == null) {
           continue;

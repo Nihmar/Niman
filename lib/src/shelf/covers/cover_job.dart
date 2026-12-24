@@ -7,24 +7,28 @@ import 'dart:typed_data';
 import 'package:niman/src/shelf/covers/cover_abort.dart';
 import 'package:niman/src/shelf/covers/cover_outcome.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
-import 'package:niman/src/shelf/shelf_book.dart';
-import 'package:path/path.dart' as p;
+import 'package:niman/src/shelf/covers/cover_subject.dart';
 
-/// The work of one book's cover, shared by every request for it.
+/// The work of one file's cover, shared by every request for it.
 final class CoverJob {
-  /// The job of [book], whose file is at [path] (absolute).
-  new(this.shareKey, this.book, this.path) : fingerprint = book.fingerprint;
+  /// The job of [subject].
+  new(this.subject)
+    : shareKey = subject.shareKey,
+      fingerprint = subject.fingerprint;
 
   /// What two requests for one cover have in common.
   final String shareKey;
 
-  /// The book.
-  final ShelfBook book;
+  /// What the cover is made for.
+  final CoverSubject subject;
 
   /// Its file's absolute path.
-  final String path;
+  String get path => subject.path;
 
-  /// What tells the file's content apart, once it is known: the book's own,
+  /// Whether the job runs alone among those as slow.
+  bool get heavy => subject.heavy;
+
+  /// What tells the file's content apart, once it is known: the subject's own,
   /// or the one it got while the cover waited to be made.
   String? fingerprint;
 
@@ -54,13 +58,6 @@ final class CoverJob {
 
   /// Completes when [isDone] is true, the cover kept by then if it was made.
   Future<void> get ended => _done.future;
-
-  /// Whether the work is slow to reach the picture: a comic in a RAR or a
-  /// 7z, which is read from its start. Such a job runs alone.
-  bool get heavy {
-    final extension = p.extension(path).toLowerCase();
-    return extension == '.cbr' || extension == '.cb7';
-  }
 
   /// A request for this job; [cancelled] is told when the last of them has
   /// given it up.

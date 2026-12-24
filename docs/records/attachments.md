@@ -129,6 +129,49 @@ every bar is: first page in 100 ms, a filter's count in
 300 ms. If the counts miss, they become counters kept by triggers, as the
 Shelf's rows are.
 
+### As built (2026-12-24)
+
+- **Where in the settings.** The issue said *Maintenance*, which the settings no
+  longer have; the plan's *Folders and paths* it is, right under the attachments
+  folder. The page opens over the settings, as the trash does there.
+- **A table of its own, with no schema bump.** Kind, uses and size could not be
+  paged from `notes` without reading every row, so `attachments`
+  (`db/attachments_table.dart`) has one row per file, kept by triggers on
+  `notes` and `note_links`. An index from before it is not
+  thrown away: the table is made and filled from what it holds, behind the tree,
+  as `ensureNameIndex` makes its index. The schema stays 15.
+- **The counts are aggregates**, as planned: the bars hold without counters.
+  Measured on Windows at a million files, the index on disk:
+
+  | | ms | bar |
+  |---|---|---|
+  | First page, the slowest order (all, by size) | 14 | 100 |
+  | First page, any filter in any other order | 4 | 100 |
+  | A page deep in the list | 5 | 100 |
+  | Count and total, all files | 48 | 300 |
+  | Count and total, one kind | 40 | 300 |
+  | Count and total, nothing using them | 39 | 300 |
+  | A name typed that every file has: page, count | 220, 210 | none |
+
+- **What it costs the rest.** Filling the table of a library of a million files
+  takes 6.6 s, once, on the database's own isolate; the manager, opened
+  meanwhile, waits for it.
+  Indexing 100 000 notes takes 619 ms against 601; a link each adds 172 ms
+  against 68.
+- **Pages follow a cursor**, the last file read, so a page deep in the list
+  costs what the first does and a file that comes or goes above it repeats and
+  skips none. A change of the index reads again what is on screen, no more often
+  than four times a second.
+- **Thumbnails** go through the book covers' queue, taken out of `BookCovers`
+  as `CoverQueue`. 640 px on the longest side, JPEG, on white, the first frame
+  of an animation; a narrow one (a page's screenshot) keeps 320 px of width as
+  far as 2048 px of height. A source over 32 MiB is not read. They are kept in
+  `attachment-thumbnails`, 128 MiB, by path, size and date as the disk has them.
+- **The selection is the tree's** (`TreeMarks`), and so are rename, move, delete
+  and their Undo: the manager calls the tree's actions. What a filter hides
+  leaves the selection.
+- **A book with no use says nothing**, not *Not used*.
+
 ## Phase 3: unused files (#1581)
 
 A file is unused when nothing uses it. What counts as a use:
@@ -154,6 +197,33 @@ used only by another program looks unused from here.
 
 Books, PDFs and comics are never in the list: being read is their use.
 
+### As built (2026-12-24)
+
+- **What is outside the notes** is read off the disk when the list is asked for,
+  and kept until it changes: `todo.txt`, `done.txt`, `calendar.txt`, the Home of
+  the library and the device's, every path of the settings, and the notes in the
+  trash. They are matched by name alone, so two files of one name are both kept.
+  `attachments/unused/outside_uses.dart`.
+- **The name is looked for before the list is shown, too**, not only before the
+  trash: a file under *Check first* is there from the start. The words come from
+  the full-text index, in every way the name can be written (percent and HTML
+  escapes, JSON, accents composed or not, ideograms), and a link or a property
+  that has the name without its extension counts. The library's other text files,
+  canvases included, are read once and again when they change.
+- **What cannot be told is not offered.** An index that is behind, or a text
+  that cannot be read, empties the list and says so. A name with no word the
+  index could hold goes to *Check first*, *Its name could not be looked for*.
+- **Before a removal the library is walked**, since a note another program wrote
+  may not have been told of by the watch. Then the files are checked twice, at
+  the beginning and at the end of the reading.
+- *Select all* leaves out the files to check first. One chosen by itself goes.
+- **Not seen:** a name inside an office file, an archive or a book, and what is
+  in hidden folders other than the trash.
+- Measured on 100 000 notes and 100 000 attachments, half of them with names
+  that are hard to look for, a debug build: 40 ms for what is outside the notes,
+  1 s for a page of sixty names, 8 s for the check of 500 files, under a progress
+  bar.
+
 ## Phase 4: duplicates (#1582)
 
 Pictures pasted into Niman are named by their content, so they do not repeat.
@@ -165,6 +235,28 @@ Imported and synced files do.
 - Links, uses in HTML and in properties, and `annotates:` of companion notes are
   pointed at it. Only then do the copies go to the trash. One **Undo** for all.
 - A copy whose link could not be rewritten stays, and the report names it.
+
+### As built (2026-12-24)
+
+- **The search** (`attachments/duplicates/`) compares the first and the last
+  4 KiB, then a sha256 of the whole, the largest files first; a stopped one
+  keeps the groups it ended. What was read is remembered while the library is
+  open. Symbolic links are left out, and two names of one file on the disk count
+  once: removing one frees nothing. An operation on a file being read has it at
+  once, and the search goes on after it.
+- **Keep one** (`library/duplicate_merge.dart`) walks the library, saves the open
+  notes and compares the files byte by byte again. A bare `[[name]]` stays bare
+  only when nothing else has the name of the file kept; else it gets the whole
+  path. Each link is resolved again as it is now written before the note is
+  saved: one that does not mean the file kept leaves the note as it was.
+- The tasks, the calendar, the Home, the quick note, the reading position and
+  where a book came from follow too.
+- **A copy goes last**, once no edge of the index, no line, no tile and no text
+  names it, and both files are what they were when compared. Else it stays, with
+  the reason in the report.
+- **Undo** puts back the notes nobody edited since, and says how many things it
+  could not. Several merges are undone last first.
+- With the trash off, one question, and no Undo.
 
 ## Platforms
 

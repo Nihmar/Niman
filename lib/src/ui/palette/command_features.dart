@@ -106,6 +106,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.exportLibrary ||
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
+  AppCommand.manageAttachments ||
   AppCommand.markdownCheatsheet ||
   AppCommand.welcomeTour ||
   AppCommand.welcomeDeck ||

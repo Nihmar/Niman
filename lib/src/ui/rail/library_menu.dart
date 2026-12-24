@@ -19,6 +19,9 @@ enum LibraryMenuAction {
   /// Opens the sync panel, where what needs a look is.
   syncDetails,
 
+  /// Opens the attachment manager (#1580).
+  attachments,
+
   /// Imports a folder from outside the library.
   importFolder,
 
@@ -113,6 +116,15 @@ final class LibraryMenuBody extends StatelessWidget {
       children: [
         if (all) _header(context),
         if (all && sync != null) _SyncRows(sync: sync),
+        if (all) ...[
+          const Divider(height: 1),
+          _row(
+            key: const Key('library-menu-attachments'),
+            icon: Icons.attach_file_outlined,
+            label: AppStrings.attachmentsManage,
+            action: LibraryMenuAction.attachments,
+          ),
+        ],
         if (part != LibraryMenuPart.libraries && offered.isNotEmpty) ...[
           if (all) const Divider(height: 1),
           for (final action in offered)
