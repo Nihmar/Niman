@@ -331,13 +331,17 @@ void main() {
 
     test('are found where the library has them now, not as written', () async {
       links
-        ..notes = ['Moved/Loop.md']
-        ..previews['Moved/Loop.md'] = 'here';
+        ..notes = ['Vault/Notes/Loop.md']
+        ..previews['Vault/Notes/Loop.md'] = 'here';
       final sources = sourcesOf(services());
-      final file = follow(sources, 'Old/loop.md');
+      final file = follow(sources, 'Notes/loop.md');
       await until(file, (file) => file.note != null);
-      expect(file.value.path, 'Moved/Loop.md');
+      expect(file.value.path, 'Vault/Notes/Loop.md');
       expect(file.value.note?.body, 'here');
+      // The same name in a folder the path does not say is another file, as
+      // it is for the index.
+      final other = follow(sources, 'Old/Loop.md');
+      await until(other, (file) => file.missing);
     });
 
     test('are followed: edited, deleted, brought back', () async {
@@ -565,16 +569,16 @@ void main() {
     }
 
     testWidgets('a file goes where the library has it', (tester) async {
-      links.notes = ['Moved/Loop.md'];
+      links.notes = ['Vault/Notes/Loop.md'];
       final lent = services();
       final context = await page(tester);
       await openWhiteboardNode(
         context,
-        _node('file', file: 'Old/Loop.md', subpath: '#Two'),
+        _node('file', file: 'Notes/Loop.md', subpath: '#Two'),
         sources: sourcesOf(lent),
         services: lent,
       );
-      expect(opened, [('Moved/Loop.md', 'Two')]);
+      expect(opened, [('Vault/Notes/Loop.md', 'Two')]);
     });
 
     testWidgets('a file the library does not have says so', (tester) async {
