@@ -8,11 +8,12 @@ import 'package:niman/src/shelf/shelf_book.dart';
 /// Asks for the cover of [ShelfBook]: `BookCovers.request`.
 typedef BookCoverSource = CoverRequest Function(ShelfBook book);
 
-/// A cover on its way: the bytes of its JPEG when they come, null when the
-/// book has none, could not be read just now, or the request was cancelled.
+/// A picture on its way (a book's cover, an attachment's thumbnail): the bytes
+/// of its JPEG when they come, null when the file has none, could not be read
+/// just now, or the request was cancelled.
 ///
-/// A tile that leaves the screen [cancel]s: a cover that has not begun to be
-/// made then never is.
+/// A tile that leaves the screen [cancel]s: a picture that has not begun to
+/// be made then never is.
 final class CoverRequest {
   /// A request answered by [bytes]; `onCancel` is told when it is cancelled.
   const new(this.bytes, [this._onCancel]);

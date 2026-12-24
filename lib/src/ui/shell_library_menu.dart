@@ -150,6 +150,8 @@ final class ShellLibraryMenu {
         await syncActions.run(context, controller);
       case LibraryMenuAction.syncDetails:
         await syncActions.openPanel(context, controller, anchor: anchor);
+      case LibraryMenuAction.attachments:
+        available[AppCommand.manageAttachments]?.call();
       case LibraryMenuAction.importFolder:
         await importFolder(context);
       case LibraryMenuAction.convertBook:

@@ -3,6 +3,9 @@
 // hrefs, a folder's subtree, the fragment and the alias carried through.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/links/link_moves.dart';
+import 'package:niman/src/links/link_query.dart';
+import 'package:niman/src/links/moved_links.dart';
+import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/rewrite.dart';
 
 void main() {
@@ -256,6 +259,32 @@ void main() {
       renamedTo: 'New.md',
     );
     expect(out, r'| [[New\|the doc]] | [[Docs/New#H\|x]] | [[New|plain]] |');
+  });
+
+  test(r'a link in a real table keeps its \| when its note is renamed or '
+      'its file moves', () {
+    expect(
+      rewriteMovedLinks(
+        '| a | b |\n|---|---|\n'
+        '| [[Old\\|the doc]] | [[Docs/Old#H\\|x\\|y]] [[Old]] |\n\n'
+        '[[Old|plain]]\n',
+        from: 'root.md',
+        moves: LinkMoves({'Docs/Old.md': 'Docs/New.md'}),
+        renamedFrom: 'Old.md',
+        renamedTo: 'New.md',
+      ),
+      '| a | b |\n|---|---|\n'
+      '| [[New\\|the doc]] | [[Docs/New#H\\|x\\|y]] [[New]] |\n\n'
+      '[[New|plain]]\n',
+    );
+    expect(
+      rewriteMovedLinks(
+        '> | a |\n> |---|\n> | ![[A/x.png\\|200]] |\n',
+        from: 'root.md',
+        moves: LinkMoves({'A/x.png': 'B/x.png'}),
+      ),
+      '> | a |\n> |---|\n> | ![[B/x.png\\|200]] |\n',
+    );
   });
 
   test('a link known to name one moved file is not carried to another of '
@@ -561,6 +590,73 @@ void main() {
       ]) {
         expect(renamed(source), source, reason: source);
       }
+    });
+  });
+
+  group('a file that gives way to an identical one (#1582)', () {
+    String kept(
+      String source, {
+      required String copy,
+      required String kept,
+      required StandIn standIn,
+    }) => rewriteMovedLinks(
+      source,
+      from: 'A/n.md',
+      moves: LinkMoves({copy: kept}),
+      resolved: MovedLinks.resolved({
+        for (final link in parseLinks(source, includeEmbeds: true))
+          if (linkQueryOf(link, 'A/n.md') case final query?)
+            (query.target, query.markdown): copy,
+      }),
+      standIn: standIn,
+    );
+
+    test('a bare name both have says which is meant', () {
+      expect(
+        kept(
+          '![[x.png|200]] [[x.png#a]]',
+          copy: 'A/x.png',
+          kept: 'B/x.png',
+          standIn: StandIn.byPath,
+        ),
+        '![[B/x.png|200]] [[B/x.png#a]]',
+      );
+    });
+
+    test('a pipe escaped in a table stays so', () {
+      expect(
+        kept(
+          '| a |\n|---|\n| ![[x.png\\|200]] |\n',
+          copy: 'A/x.png',
+          kept: 'B/x.png',
+          standIn: StandIn.byPath,
+        ),
+        '| a |\n|---|\n| ![[B/x.png\\|200]] |\n',
+      );
+    });
+
+    test('a name of its own stays a bare one', () {
+      expect(
+        kept(
+          '![[x.png]]',
+          copy: 'A/x.png',
+          kept: 'B/y.png',
+          standIn: StandIn.byName,
+        ),
+        '![[y.png]]',
+      );
+    });
+
+    test('the tail both paths end with is written anew', () {
+      expect(
+        kept(
+          '[[Img/x.png]] ![](Img/x.png)',
+          copy: 'A/Img/x.png',
+          kept: 'B/Img/x.png',
+          standIn: StandIn.byName,
+        ),
+        '[[B/Img/x.png]] ![](../B/Img/x.png)',
+      );
     });
   });
 }

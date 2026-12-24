@@ -207,12 +207,20 @@ final class ShellMarkedActions {
   /// back; for good only once asked. Their own notes (#717) stay: that
   /// question is one file's, not a selection's.
   /// True once some were deleted, false when the question was answered no.
-  Future<bool> delete(BuildContext context, List<String> paths) async {
+  ///
+  /// [asked] says the question was asked already; [also] is a line more for
+  /// the notice.
+  Future<bool> delete(
+    BuildContext context,
+    List<String> paths, {
+    bool asked = false,
+    String? also,
+  }) async {
     final ops = rows.controller.ops;
     if (ops == null) return false;
     final trash = await ops.trashEnabled;
     if (!context.mounted) return false;
-    if (!trash) {
+    if (!trash && !asked) {
       final sure = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
@@ -273,6 +281,7 @@ final class ShellMarkedActions {
             if (gone.isNotEmpty)
               '$said · ${AppStrings.treeMarkedCount(gone.length)}',
             if (failed > 0) '${AppStrings.shellActionFailed} · $failedLine',
+            ?also,
           ].join('\n'),
         ),
         action: trash && gone.isNotEmpty

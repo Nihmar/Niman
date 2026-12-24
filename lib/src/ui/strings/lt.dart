@@ -7749,4 +7749,141 @@ final class LithuanianStrings extends Strings {
   String get convertBookCommand => 'Konvertuoti knygą…';
   @override
   String get convertPageCommand => 'Konvertuoti tinklalapį…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Priedai';
+  @override
+  String get attachmentsManage => 'Tvarkyti priedus';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Visi bibliotekos failai su dydžiu ir užrašais, kuriuose jie naudojami';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
+      ? '$count failų, $size'
+      : count % 10 == 1
+      ? '$count failas, $size'
+      : '$count failai, $size';
+  @override
+  String get attachmentsNone => 'Priedų dar nėra';
+  @override
+  String get attachmentsImages => 'Vaizdai';
+  @override
+  String get attachmentsAudio => 'Garsas';
+  @override
+  String get attachmentsDocuments => 'Dokumentai';
+  @override
+  String get attachmentsOther => 'Kita';
+  @override
+  String get attachmentsUnused => 'Nenaudojami';
+  @override
+  String get attachmentsDuplicates => 'Dublikatai';
+  @override
+  String attachmentUsedIn(int notes) => 'Naudojama užrašuose: $notes';
+  @override
+  String attachmentNotes(int notes) =>
+      notes % 10 == 0 || (notes % 100 >= 11 && notes % 100 <= 19)
+      ? '$notes užrašų'
+      : notes % 10 == 1
+      ? '$notes užrašas'
+      : '$notes užrašai';
+  @override
+  String get attachmentNotUsed => 'Nenaudojama';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
+      ? '$count nenaudojamų failų, $size'
+      : count % 10 == 1
+      ? '$count nenaudojamas failas, $size'
+      : '$count nenaudojami failai, $size';
+  @override
+  String get attachmentsUnusedNone => 'Visi failai naudojami';
+  @override
+  String get attachmentsUnusedWait =>
+      'Biblioteka dar skaitoma. Nenaudojami failai bus parodyti, kai '
+      'skaitymas baigsis.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Knygos, PDF ir komiksai čia niekada nerodomi.';
+  @override
+  String get attachmentNoUse => 'Naudojimo nerasta';
+  @override
+  String get attachmentsCheckFirst => 'Pirmiausia patikrinkite';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Jokia nuoroda čia neveda, bet pavadinimas yra užrašo tekste.';
+  @override
+  String attachmentNamedIn(String note) => 'Paminėta užraše $note';
+  @override
+  String get attachmentNamedInTrash => 'Paminėta užraše, esančiame šiukšlinėje';
+  @override
+  String attachmentsTrashed(int count) => 'Perkelta į šiukšlinę: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) =>
+      count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
+      ? 'Visam laikui ištrinti $count failų ($size)?'
+      : count % 10 == 1
+      ? 'Visam laikui ištrinti $count failą ($size)?'
+      : 'Visam laikui ištrinti $count failus ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Šioje bibliotekoje šiukšlinė išjungta, todėl failų nebus galima '
+      'susigrąžinti. Senesnės užrašų versijos netikrinamos: kuri nors gali '
+      'juos dar minėti.';
+  @override
+  String attachmentsKept(int count) => 'Palikta, nes naudojama: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Nepavyko išsaugoti atverto užrašo, todėl niekas neperkelta.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      groups % 10 == 0 || (groups % 100 >= 11 && groups % 100 <= 19)
+      ? '$groups grupių, galima atlaisvinti $size'
+      : groups % 10 == 1
+      ? '$groups grupė, galima atlaisvinti $size'
+      : '$groups grupės, galima atlaisvinti $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Vienodo dydžio failai perskaitomi ir palyginami.';
+  @override
+  String get attachmentsDuplicatesFind => 'Rasti dublikatus';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Skaitomi failai: $done iš $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Nė vienas failas nesikartoja';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      'Vienodi failai: $count, kiekvienas $size';
+  @override
+  String get attachmentKeepOne => 'Palikti vieną';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Užrašai, kuriuose naudojamos kitos kopijos, bus nukreipti į '
+      'paliktąją, o kopijos bus perkeltos į šiukšlinę.';
+  @override
+  String get attachmentsStayTitle => 'Kai kurios kopijos lieka';
+  @override
+  String get attachmentUsedElsewhere => 'Naudojama ne užrašuose';
+  @override
+  String get attachmentNameUnsure => 'Šio pavadinimo ieškoti negalima';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ne visus failus pavyko perskaityti, todėl negalima nustatyti, kurie '
+      'nenaudojami. Niekas neperkelta.';
+  @override
+  String attachmentFrees(String size) => 'Atlaisvins $size';
+  @override
+  String get attachmentStayLink => 'Nepavyko pakeisti nuorodos į failą';
+  @override
+  String get attachmentStayNamed => 'Pavadinimas dar yra kažkuriame tekste';
+  @override
+  String get attachmentStayChanged => 'Tai jau nebe tas pats failas';
+  @override
+  String get attachmentStayFile => 'Failo perkelti nepavyko';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nepavyko grąžinti: $count';
+  @override
+  String attachmentsUnread(int count) => 'Nepavyko perskaityti: $count';
 }

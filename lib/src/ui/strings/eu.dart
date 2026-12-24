@@ -7742,4 +7742,128 @@ final class BasqueStrings extends Strings {
   String get convertBookCommand => 'Bihurtu liburu bat…';
   @override
   String get convertPageCommand => 'Bihurtu web-orri bat…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Eranskinak';
+  @override
+  String get attachmentsManage => 'Kudeatu eranskinak';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Liburutegiko fitxategi guztiak, tamainarekin eta erabiltzen dituzten '
+      'oharrekin';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count == 1 ? 'Fitxategi $count, $size' : '$count fitxategi, $size';
+  @override
+  String get attachmentsNone => 'Oraindik ez dago eranskinik';
+  @override
+  String get attachmentsImages => 'Irudiak';
+  @override
+  String get attachmentsAudio => 'Audioa';
+  @override
+  String get attachmentsDocuments => 'Dokumentuak';
+  @override
+  String get attachmentsOther => 'Bestelakoak';
+  @override
+  String get attachmentsUnused => 'Erabili gabeak';
+  @override
+  String get attachmentsDuplicates => 'Bikoiztuak';
+  @override
+  String attachmentUsedIn(int notes) =>
+      notes == 1 ? 'Ohar batek erabilia' : '$notes oharrek erabilia';
+  @override
+  String attachmentNotes(int notes) =>
+      notes == 1 ? 'Ohar $notes' : '$notes ohar';
+  @override
+  String get attachmentNotUsed => 'Erabili gabe';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? 'Erabili gabeko fitxategi $count, $size'
+      : 'Erabili gabeko $count fitxategi, $size';
+  @override
+  String get attachmentsUnusedNone => 'Fitxategi guztiak erabiltzen dira';
+  @override
+  String get attachmentsUnusedWait =>
+      'Liburutegia oraindik irakurtzen ari da. Erabili gabeko fitxategiak '
+      'amaitzean agertuko dira.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Liburuak, PDFak eta komikiak ez dira inoiz hemen agertzen.';
+  @override
+  String get attachmentNoUse => 'Ez da erabilerarik aurkitu';
+  @override
+  String get attachmentsCheckFirst => 'Egiaztatu lehenik';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Ez dago hona dakarren estekarik, baina ohar batek izena du testuan.';
+  @override
+  String attachmentNamedIn(String note) => 'Ohar honetan aipatua: $note';
+  @override
+  String get attachmentNamedInTrash => 'Zakarrontziko ohar batean aipatua';
+  @override
+  String attachmentsTrashed(int count) => 'Zakarrontzira mugituak: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Fitxategi $count betiko ezabatu ($size)?'
+      : '$count fitxategi betiko ezabatu ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Liburutegi honetan zakarrontzia desaktibatuta dago, beraz ezingo dira '
+      'berreskuratu. Oharren bertsio zaharrak ez dira egiaztatzen: batek '
+      'oraindik aipa ditzake.';
+  @override
+  String attachmentsKept(int count) =>
+      'Gordeak, zerbaitek erabiltzen dituelako: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Ezin izan da ireki dagoen ohar bat gorde, beraz ez da ezer mugitu.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? 'Talde $groups, $size berreskuratzeko'
+      : '$groups talde, $size berreskuratzeko';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Tamaina bereko fitxategiak irakurri eta alderatu egiten dira.';
+  @override
+  String get attachmentsDuplicatesFind => 'Bilatu bikoiztuak';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Fitxategiak irakurtzen: $done / $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Ez dago fitxategi errepikaturik';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count fitxategi berdin, $size bakoitza';
+  @override
+  String get attachmentKeepOne => 'Gorde bat';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Beste kopiak erabiltzen dituzten oharrek gordetzen duzuna erabiliko '
+      'dute, eta kopiak zakarrontzira joango dira.';
+  @override
+  String get attachmentsStayTitle => 'Kopia batzuk gelditzen dira';
+  @override
+  String get attachmentUsedElsewhere => 'Oharretatik kanpo erabilia';
+  @override
+  String get attachmentNameUnsure => 'Ezin da izena bilatu';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ezin izan dira fitxategi guztiak irakurri, beraz ezin da jakin zein '
+      'dauden erabili gabe. Ez da ezer mugitu.';
+  @override
+  String attachmentFrees(String size) => '$size askatzen ditu';
+  @override
+  String get attachmentStayLink =>
+      'Ezin izan da fitxategirako esteka bat aldatu';
+  @override
+  String get attachmentStayNamed => 'Testu batek oraindik izena du';
+  @override
+  String get attachmentStayChanged => 'Jada ez da fitxategi bera';
+  @override
+  String get attachmentStayFile => 'Ezin izan da fitxategia mugitu';
+  @override
+  String attachmentsUndoLeft(int count) => 'Leheneratu ezin direnak: $count';
+  @override
+  String attachmentsUnread(int count) => 'Irakurri ezin direnak: $count';
 }

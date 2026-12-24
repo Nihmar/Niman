@@ -694,7 +694,8 @@ was.
 
 ### Files that are not notes
 
-The tree also shows the files that are not text — the images and audio
+[Attachments](attachments.md) lists them all, with their size and the notes that
+use them. The tree also shows the files that are not text — the images and audio
 clips in the attachments folder, a PDF or an e-book dropped into the
 library.
 

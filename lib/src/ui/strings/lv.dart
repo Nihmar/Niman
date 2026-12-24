@@ -7619,4 +7619,133 @@ final class LatvianStrings extends Strings {
   String get convertBookCommand => 'Pārvērst grāmatu…';
   @override
   String get convertPageCommand => 'Pārvērst tīmekļa lapu…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Pielikumi';
+  @override
+  String get attachmentsManage => 'Pārvaldīt pielikumus';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Visi bibliotēkas faili ar izmēru un piezīmēm, kurās tie izmantoti';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count fails, $size'
+      : '$count faili, $size';
+  @override
+  String get attachmentsNone => 'Pielikumu vēl nav';
+  @override
+  String get attachmentsImages => 'Attēli';
+  @override
+  String get attachmentsAudio => 'Audio';
+  @override
+  String get attachmentsDocuments => 'Dokumenti';
+  @override
+  String get attachmentsOther => 'Citi';
+  @override
+  String get attachmentsUnused => 'Neizmantotie';
+  @override
+  String get attachmentsDuplicates => 'Dublikāti';
+  @override
+  String attachmentUsedIn(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? 'Izmantots $notes piezīmē'
+      : 'Izmantots $notes piezīmēs';
+  @override
+  String attachmentNotes(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? '$notes piezīme'
+      : '$notes piezīmes';
+  @override
+  String get attachmentNotUsed => 'Nav izmantots';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count neizmantots fails, $size'
+      : '$count neizmantoti faili, $size';
+  @override
+  String get attachmentsUnusedNone => 'Visi faili tiek izmantoti';
+  @override
+  String get attachmentsUnusedWait =>
+      'Bibliotēka vēl tiek lasīta. Neizmantotie faili parādīsies, kad tas '
+      'būs pabeigts.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Grāmatas, PDF un komiksi šeit nekad netiek rādīti.';
+  @override
+  String get attachmentNoUse => 'Lietojums nav atrasts';
+  @override
+  String get attachmentsCheckFirst => 'Vispirms pārbaudiet';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Neviena saite uz šejieni neved, bet nosaukums ir kādas piezīmes '
+      'tekstā.';
+  @override
+  String attachmentNamedIn(String note) => 'Minēts piezīmē $note';
+  @override
+  String get attachmentNamedInTrash => 'Minēts piezīmē konteinerā';
+  @override
+  String attachmentsTrashed(int count) => 'Pārvietoti konteinerā: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? 'Neatgriezeniski dzēst $count failu ($size)?'
+      : 'Neatgriezeniski dzēst $count failus ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Konteiners šajā bibliotēkā ir izslēgts, tāpēc failus nevarēs atgūt. '
+      'Vecākas piezīmju versijas netiek pārbaudītas: kāda tos vēl var '
+      'pieminēt.';
+  @override
+  String attachmentsKept(int count) => 'Paturēti, jo tiek izmantoti: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Atvērtu piezīmi neizdevās saglabāt, tāpēc nekas netika pārvietots.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      groups % 10 == 1 && groups % 100 != 11
+      ? '$groups grupa, var atbrīvot $size'
+      : '$groups grupas, var atbrīvot $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Vienāda izmēra faili tiek nolasīti un salīdzināti.';
+  @override
+  String get attachmentsDuplicatesFind => 'Meklēt dublikātus';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Failu lasīšana: $done no $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Neviens fails neatkārtojas';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      'Vienādi faili: $count, katrs $size';
+  @override
+  String get attachmentKeepOne => 'Paturēt vienu';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Piezīmes, kurās izmantotas citas kopijas, norādīs uz paturēto, un '
+      'kopijas nonāks konteinerā.';
+  @override
+  String get attachmentsStayTitle => 'Dažas kopijas paliek';
+  @override
+  String get attachmentUsedElsewhere => 'Izmantots ārpus piezīmēm';
+  @override
+  String get attachmentNameUnsure => 'Šo nosaukumu nevar meklēt';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ne visus failus izdevās nolasīt, tāpēc nevar pateikt, kuri ir '
+      'neizmantoti. Nekas netika pārvietots.';
+  @override
+  String attachmentFrees(String size) => 'Atbrīvo $size';
+  @override
+  String get attachmentStayLink => 'Saiti uz failu neizdevās mainīt';
+  @override
+  String get attachmentStayNamed => 'Nosaukums vēl ir kādā tekstā';
+  @override
+  String get attachmentStayChanged => 'Tas vairs nav tas pats fails';
+  @override
+  String get attachmentStayFile => 'Failu neizdevās pārvietot';
+  @override
+  String attachmentsUndoLeft(int count) => 'Neizdevās atjaunot: $count';
+  @override
+  String attachmentsUnread(int count) => 'Nevarēja nolasīt: $count';
 }

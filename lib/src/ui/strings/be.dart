@@ -7746,4 +7746,152 @@ final class BelarusianStrings extends Strings {
   String get convertBookCommand => 'Пераўтварыць кнігу…';
   @override
   String get convertPageCommand => 'Пераўтварыць вэб-старонку…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Укладанні';
+  @override
+  String get attachmentsManage => 'Кіраваць укладаннямі';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Усе файлы бібліятэкі з памерам і нататкамі, якія іх выкарыстоўваюць';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count файл, $size'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count файлы, $size'
+      : '$count файлаў, $size';
+  @override
+  String get attachmentsNone => 'Укладанняў пакуль няма';
+  @override
+  String get attachmentsImages => 'Малюнкі';
+  @override
+  String get attachmentsAudio => 'Аўдыё';
+  @override
+  String get attachmentsDocuments => 'Дакументы';
+  @override
+  String get attachmentsOther => 'Іншае';
+  @override
+  String get attachmentsUnused => 'Невыкарыстаныя';
+  @override
+  String get attachmentsDuplicates => 'Дублікаты';
+  @override
+  String attachmentUsedIn(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? 'Выкарыстоўваецца ў $notes нататцы'
+      : 'Выкарыстоўваецца ў $notes нататках';
+  @override
+  String attachmentNotes(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? '$notes нататка'
+      : notes % 10 >= 2 &&
+            notes % 10 <= 4 &&
+            (notes % 100 < 12 || notes % 100 > 14)
+      ? '$notes нататкі'
+      : '$notes нататак';
+  @override
+  String get attachmentNotUsed => 'Не выкарыстоўваецца';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count невыкарыстаны файл, $size'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count невыкарыстаныя файлы, $size'
+      : '$count невыкарыстаных файлаў, $size';
+  @override
+  String get attachmentsUnusedNone => 'Усе файлы выкарыстоўваюцца';
+  @override
+  String get attachmentsUnusedWait =>
+      'Бібліятэка яшчэ чытаецца. Невыкарыстаныя файлы з’явяцца, калі чытанне '
+      'скончыцца.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Кнігі, PDF і коміксы тут ніколі не паказваюцца.';
+  @override
+  String get attachmentNoUse => 'Выкарыстання не знойдзена';
+  @override
+  String get attachmentsCheckFirst => 'Спачатку праверце';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Ніводная спасылка не вядзе сюды, але назва ёсць у тэксце нататкі.';
+  @override
+  String attachmentNamedIn(String note) => 'Згадваецца ў нататцы $note';
+  @override
+  String get attachmentNamedInTrash => 'Згадваецца ў нататцы ў кошыку';
+  @override
+  String attachmentsTrashed(int count) => 'Перамешчана ў кошык: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? 'Выдаліць назаўсёды $count файл ($size)?'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Выдаліць назаўсёды $count файлы ($size)?'
+      : 'Выдаліць назаўсёды $count файлаў ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Кошык у гэтай бібліятэцы выключаны, таму вярнуць іх будзе нельга. '
+      'Старыя версіі нататак не правяраюцца: у іх гэтыя файлы яшчэ могуць '
+      'згадвацца.';
+  @override
+  String attachmentsKept(int count) => 'Пакінута, бо выкарыстоўваецца: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Не ўдалося захаваць адкрытую нататку, таму нічога не перамешчана.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      groups % 10 == 1 && groups % 100 != 11
+      ? '$groups група, можна вызваліць $size'
+      : groups % 10 >= 2 &&
+            groups % 10 <= 4 &&
+            (groups % 100 < 12 || groups % 100 > 14)
+      ? '$groups групы, можна вызваліць $size'
+      : '$groups груп, можна вызваліць $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Файлы аднолькавага памеру чытаюцца і параўноўваюцца.';
+  @override
+  String get attachmentsDuplicatesFind => 'Знайсці дублікаты';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Чытанне файлаў: $done з $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Няма файлаў, якія паўтараюцца';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      'Аднолькавыя файлы: $count, кожны $size';
+  @override
+  String get attachmentKeepOne => 'Пакінуць адзін';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Нататкі, якія выкарыстоўваюць іншыя копіі, будуць спасылацца на '
+      'пакінуты файл, а копіі трапяць у кошык.';
+  @override
+  String get attachmentsStayTitle => 'Некаторыя копіі застаюцца';
+  @override
+  String get attachmentUsedElsewhere => 'Выкарыстоўваецца па-за нататкамі';
+  @override
+  String get attachmentNameUnsure => 'Гэту назву немагчыма шукаць';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Не ўсе файлы ўдалося прачытаць, таму нельга вызначыць, якія з іх не '
+      'выкарыстоўваюцца. Нічога не перамешчана.';
+  @override
+  String attachmentFrees(String size) => 'Вызваліць $size';
+  @override
+  String get attachmentStayLink => 'Не ўдалося змяніць спасылку на файл';
+  @override
+  String get attachmentStayNamed => 'Назва яшчэ ёсць у тэксце';
+  @override
+  String get attachmentStayChanged => 'Гэта ўжо іншы файл';
+  @override
+  String get attachmentStayFile => 'Не ўдалося перамясціць файл';
+  @override
+  String attachmentsUndoLeft(int count) => 'Не ўдалося вярнуць: $count';
+  @override
+  String attachmentsUnread(int count) => 'Не ўдалося прачытаць: $count';
 }

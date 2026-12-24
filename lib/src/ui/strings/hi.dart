@@ -7547,4 +7547,126 @@ final class HindiStrings extends Strings {
   String get convertBookCommand => 'किताब बदलें…';
   @override
   String get convertPageCommand => 'वेब पेज बदलें…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'अनुलग्नक';
+  @override
+  String get attachmentsManage => 'अनुलग्नक प्रबंधित करें';
+  @override
+  String get attachmentsManageSubtitle =>
+      'लाइब्रेरी की हर फ़ाइल, उसके आकार और उसे इस्तेमाल करने वाले नोट्स के '
+      'साथ';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count == 1 ? '$count फ़ाइल, $size' : '$count फ़ाइलें, $size';
+  @override
+  String get attachmentsNone => 'अभी कोई अनुलग्नक नहीं';
+  @override
+  String get attachmentsImages => 'छवियाँ';
+  @override
+  String get attachmentsAudio => 'ऑडियो';
+  @override
+  String get attachmentsDocuments => 'दस्तावेज़';
+  @override
+  String get attachmentsOther => 'अन्य';
+  @override
+  String get attachmentsUnused => 'अप्रयुक्त';
+  @override
+  String get attachmentsDuplicates => 'डुप्लिकेट';
+  @override
+  String attachmentUsedIn(int notes) =>
+      notes == 1 ? '$notes नोट में इस्तेमाल' : '$notes नोट्स में इस्तेमाल';
+  @override
+  String attachmentNotes(int notes) =>
+      notes == 1 ? '$notes नोट' : '$notes नोट्स';
+  @override
+  String get attachmentNotUsed => 'इस्तेमाल में नहीं';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count अप्रयुक्त फ़ाइल, $size'
+      : '$count अप्रयुक्त फ़ाइलें, $size';
+  @override
+  String get attachmentsUnusedNone => 'सभी फ़ाइलें इस्तेमाल में हैं';
+  @override
+  String get attachmentsUnusedWait =>
+      'लाइब्रेरी अभी पढ़ी जा रही है। काम पूरा होने पर अप्रयुक्त फ़ाइलें '
+      'दिखेंगी।';
+  @override
+  String get attachmentsUnusedBooks =>
+      'किताबें, PDF और कॉमिक्स यहाँ कभी नहीं दिखाई जातीं।';
+  @override
+  String get attachmentNoUse => 'कोई इस्तेमाल नहीं मिला';
+  @override
+  String get attachmentsCheckFirst => 'पहले जाँचें';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'कोई लिंक यहाँ नहीं आता, लेकिन एक नोट के टेक्स्ट में यह नाम है।';
+  @override
+  String attachmentNamedIn(String note) => '$note में उल्लेख';
+  @override
+  String get attachmentNamedInTrash => 'ट्रैश के एक नोट में उल्लेख';
+  @override
+  String attachmentsTrashed(int count) => 'ट्रैश में भेजी गईं: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? '$count फ़ाइल हमेशा के लिए हटाएँ ($size)?'
+      : '$count फ़ाइलें हमेशा के लिए हटाएँ ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'इस लाइब्रेरी में ट्रैश बंद है, इसलिए इन्हें वापस नहीं लाया जा सकेगा। '
+      'नोट्स के पुराने संस्करण नहीं जाँचे जाते: किसी में अब भी इनका नाम हो '
+      'सकता है।';
+  @override
+  String attachmentsKept(int count) =>
+      'रखी गईं, क्योंकि ये इस्तेमाल में हैं: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'एक खुला नोट सहेजा नहीं जा सका, इसलिए कुछ भी ट्रैश में नहीं भेजा गया।';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      '$groups समूह, $size बच सकता है';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'एक ही आकार की फ़ाइलें पढ़कर मिलाई जाती हैं।';
+  @override
+  String get attachmentsDuplicatesFind => 'डुप्लिकेट खोजें';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'फ़ाइलें पढ़ी जा रही हैं: $done / $total';
+  @override
+  String get attachmentsDuplicatesNone => 'कोई फ़ाइल दो बार नहीं है';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count एक जैसी फ़ाइलें, हर एक $size';
+  @override
+  String get attachmentKeepOne => 'एक रखें';
+  @override
+  String get attachmentsKeepOneHint =>
+      'बाकी कॉपियाँ इस्तेमाल करने वाले नोट्स आपकी रखी हुई कॉपी से जुड़ '
+      'जाएँगे, और बाकी कॉपियाँ ट्रैश में जाएँगी।';
+  @override
+  String get attachmentsStayTitle => 'कुछ कॉपियाँ रह गईं';
+  @override
+  String get attachmentUsedElsewhere => 'नोट्स के बाहर इस्तेमाल';
+  @override
+  String get attachmentNameUnsure => 'इसका नाम खोजा नहीं जा सकता';
+  @override
+  String get attachmentsUnusedUnread =>
+      'सभी फ़ाइलें पढ़ी नहीं जा सकीं, इसलिए यह नहीं बताया जा सकता कि कौन-सी '
+      'अप्रयुक्त हैं। कुछ भी ट्रैश में नहीं भेजा गया।';
+  @override
+  String attachmentFrees(String size) => '$size जगह खाली होगी';
+  @override
+  String get attachmentStayLink => 'इस फ़ाइल का एक लिंक बदला नहीं जा सका';
+  @override
+  String get attachmentStayNamed => 'किसी टेक्स्ट में अब भी इसका नाम है';
+  @override
+  String get attachmentStayChanged => 'यह अब वही फ़ाइल नहीं है';
+  @override
+  String get attachmentStayFile => 'फ़ाइल ट्रैश में नहीं भेजी जा सकी';
+  @override
+  String attachmentsUndoLeft(int count) => 'वापस नहीं लाए जा सके: $count';
+  @override
+  String attachmentsUnread(int count) => 'पढ़ी नहीं जा सकीं: $count';
 }

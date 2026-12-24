@@ -3925,4 +3925,76 @@ abstract base class Strings {
   String get convertLibraryCommand;
   String get convertBookCommand;
   String get convertPageCommand;
+
+  // The attachment manager (#1580).
+  /// The attachment manager's window, and what opens it.
+  String get attachmentsTitle;
+
+  /// The settings' row that opens the manager.
+  String get attachmentsManage;
+  String get attachmentsManageSubtitle;
+
+  /// What the filter lists, and the space it takes.
+  String attachmentsSummary(int count, String size);
+  String get attachmentsNone;
+  String get attachmentsImages;
+  String get attachmentsAudio;
+  String get attachmentsDocuments;
+
+  /// The filter of the files of no other kind.
+  String get attachmentsOther;
+
+  /// The filter of the files nothing uses.
+  String get attachmentsUnused;
+
+  /// The filter of the files that are there more than once.
+  String get attachmentsDuplicates;
+  String attachmentUsedIn(int notes);
+
+  /// The same under a picture of the grid, where there is less room.
+  String attachmentNotes(int notes);
+  String get attachmentNotUsed;
+  String attachmentsUnusedSummary(int count, String size);
+  String get attachmentsUnusedNone;
+  String get attachmentsUnusedWait;
+  String get attachmentsUnusedBooks;
+  String get attachmentNoUse;
+
+  /// The files no link points to, but whose name a note has in its text.
+  String get attachmentsCheckFirst;
+  String get attachmentsCheckFirstHint;
+  String attachmentNamedIn(String note);
+  String get attachmentNamedInTrash;
+  String attachmentsTrashed(int count);
+
+  /// Asked with the library's trash off.
+  String attachmentsDeleteTitle(int count, String size);
+  String get attachmentsDeleteBody;
+
+  /// Files that got a use between the list and the trash.
+  String attachmentsKept(int count);
+  String get attachmentsNotSaved;
+  String attachmentsDuplicatesSummary(int groups, String size);
+  String get attachmentsDuplicatesHint;
+  String get attachmentsDuplicatesFind;
+  String attachmentsDuplicatesReading(int done, int total);
+  String get attachmentsDuplicatesNone;
+  String attachmentIdentical(int count, String size);
+
+  /// Merges a group of identical files into the one picked.
+  String get attachmentKeepOne;
+  String get attachmentsKeepOneHint;
+  String get attachmentsStayTitle;
+  String get attachmentUsedElsewhere;
+  String get attachmentNameUnsure;
+  String get attachmentsUnusedUnread;
+  String attachmentFrees(String size);
+  String get attachmentStayLink;
+  String get attachmentStayNamed;
+  String get attachmentStayChanged;
+  String get attachmentStayFile;
+  String attachmentsUndoLeft(int count);
+
+  /// Files the search for duplicates left out.
+  String attachmentsUnread(int count);
 }

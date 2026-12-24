@@ -7000,4 +7000,108 @@ final class JapaneseStrings extends Strings {
   String get convertBookCommand => '本を変換…';
   @override
   String get convertPageCommand => 'ウェブページを変換…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => '添付ファイル';
+  @override
+  String get attachmentsManage => '添付ファイルを管理';
+  @override
+  String get attachmentsManageSubtitle => 'ライブラリのすべてのファイルと、そのサイズ、使用しているノート';
+  @override
+  String attachmentsSummary(int count, String size) => 'ファイル $count 件、$size';
+  @override
+  String get attachmentsNone => '添付ファイルはまだありません';
+  @override
+  String get attachmentsImages => '画像';
+  @override
+  String get attachmentsAudio => '音声';
+  @override
+  String get attachmentsDocuments => 'ドキュメント';
+  @override
+  String get attachmentsOther => 'その他';
+  @override
+  String get attachmentsUnused => '未使用';
+  @override
+  String get attachmentsDuplicates => '重複';
+  @override
+  String attachmentUsedIn(int notes) => 'ノート $notes 件で使用';
+  @override
+  String attachmentNotes(int notes) => 'ノート $notes 件';
+  @override
+  String get attachmentNotUsed => '未使用';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      '未使用のファイル $count 件、$size';
+  @override
+  String get attachmentsUnusedNone => 'すべてのファイルが使用されています';
+  @override
+  String get attachmentsUnusedWait => 'ライブラリを読み込み中です。完了すると未使用のファイルが表示されます。';
+  @override
+  String get attachmentsUnusedBooks => '本、PDF、コミックはここには表示されません。';
+  @override
+  String get attachmentNoUse => '使用箇所なし';
+  @override
+  String get attachmentsCheckFirst => '先に確認';
+  @override
+  String get attachmentsCheckFirstHint => 'ここへのリンクはありませんが、ノートの本文にこの名前があります。';
+  @override
+  String attachmentNamedIn(String note) => '$note に名前あり';
+  @override
+  String get attachmentNamedInTrash => 'ごみ箱のノートに名前あり';
+  @override
+  String attachmentsTrashed(int count) => 'ごみ箱に移動: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) =>
+      'ファイル $count 件（$size）を完全に削除しますか？';
+  @override
+  String get attachmentsDeleteBody =>
+      'このライブラリではごみ箱がオフのため、元に戻せません。ノートの以前のバージョンは確認されないため、まだ名前が残っている場合があります。';
+  @override
+  String attachmentsKept(int count) => '使用中のため残したファイル: $count';
+  @override
+  String get attachmentsNotSaved => '開いているノートを保存できなかったため、何も移動していません。';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      '$groups グループ、$size 節約可能';
+  @override
+  String get attachmentsDuplicatesHint => '同じサイズのファイルを読み込んで比較します。';
+  @override
+  String get attachmentsDuplicatesFind => '重複を検索';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'ファイルを読み込み中: $done / $total';
+  @override
+  String get attachmentsDuplicatesNone => '重複しているファイルはありません';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '同一のファイル $count 件、各 $size';
+  @override
+  String get attachmentKeepOne => '1 つだけ残す';
+  @override
+  String get attachmentsKeepOneHint =>
+      'ほかのコピーを使っているノートは残すファイルを参照するようになり、コピーはごみ箱に移動します。';
+  @override
+  String get attachmentsStayTitle => '一部のコピーが残ります';
+  @override
+  String get attachmentUsedElsewhere => 'ノート以外で使用';
+  @override
+  String get attachmentNameUnsure => 'この名前は検索できません';
+  @override
+  String get attachmentsUnusedUnread =>
+      '読み取れないファイルがあるため、どれが未使用か判断できません。何も移動していません。';
+  @override
+  String attachmentFrees(String size) => '$size の空きができます';
+  @override
+  String get attachmentStayLink => 'このファイルへのリンクを変更できませんでした';
+  @override
+  String get attachmentStayNamed => '本文にまだこの名前があります';
+  @override
+  String get attachmentStayChanged => 'すでに別のファイルになっています';
+  @override
+  String get attachmentStayFile => 'ファイルを移動できませんでした';
+  @override
+  String attachmentsUndoLeft(int count) => '元に戻せなかったもの: $count';
+  @override
+  String attachmentsUnread(int count) => '読み取れなかったもの: $count';
 }

@@ -5,6 +5,8 @@ import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/library/folder_troubles.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/attachments/attachments_host.dart';
+import 'package:niman/src/ui/attachments/attachments_screen.dart';
 import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/note_picker.dart';
 import 'package:niman/src/ui/settings_area.dart';
@@ -21,10 +23,18 @@ import 'package:niman/src/ui/template_help.dart';
 /// library itself.
 final class SettingsFoldersPathsScreen extends StatefulWidget {
   /// Creates the screen for [controller]'s library session.
-  const new({required this.controller, this.highlight, super.key});
+  const new({
+    required this.controller,
+    this.attachments,
+    this.highlight,
+    super.key,
+  });
 
   /// The session holding the settings.
   final LibrarySession controller;
+
+  /// What the attachment manager is opened with (#1580); null hides its row.
+  final AttachmentsHost Function()? attachments;
 
   /// The row the settings search landed on, flashed once.
   final Key? highlight;
@@ -333,6 +343,22 @@ final class _SettingsFoldersPathsScreenState
             value: attachmentsFolder,
             onTap: _pickAttachmentsFolder,
           ),
+          // Next to the folder, as the trash is next to its setting.
+          if (widget.attachments case final attachments?)
+            HighlightRow(
+              key: SettingsKeys.attachmentsManage,
+              child: SettingsValueRow(
+                title: AppStrings.attachmentsManage,
+                subtitle: AppStrings.attachmentsManageSubtitle,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (context) =>
+                        AttachmentsScreen(host: attachments()),
+                  ),
+                ),
+              ),
+            ),
           _folderRow(
             key: SettingsKeys.annotationsFolder,
             title: AppStrings.annotationsFolderTitle,

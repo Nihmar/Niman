@@ -126,6 +126,18 @@ final class WikiRef {
   /// as a table cell needs it; a rewrite writes it back that way.
   final bool escapedPipe;
 
+  /// The alias as a rewrite writes it back, its separator with it, or
+  /// nothing when there is none: where the separator is escaped, so is
+  /// every other `|`, which would split the cell as well.
+  String get aliasSuffix {
+    final alias = this.alias;
+    if (alias == null) return '';
+    if (!escapedPipe) return '|$alias';
+    return '\\|${alias.replaceAll(_barePipe, r'\|')}';
+  }
+
+  static final RegExp _barePipe = RegExp(r'(?<!\\)\|');
+
   /// The words an embed (`![[target|alias]]`) shows when it cannot draw its
   /// file: the alias, else the target.
   String get embedLabel => alias ?? target;
@@ -214,7 +226,10 @@ String? _titleOf(String rest) {
 /// (`H1#H2`) and are kept as written. Parts are trimmed; an absent or empty
 /// fragment/alias is null. This is the single parse rule — the indexer, the
 /// editor Ctrl+click and the preview all call it.
-WikiRef parseWikiRef(String inner) {
+///
+/// [escapedPipe] says that the note writes the separator `\|` where [inner]
+/// has a bare one: the text of a table's cell is read without the backslash.
+WikiRef parseWikiRef(String inner, {bool escapedPipe = false}) {
   final s = inner.trim();
   final pipe = s.indexOf('|');
   final before = pipe == -1 ? s : _beforePipe(s, pipe);
@@ -229,7 +244,7 @@ WikiRef parseWikiRef(String inner) {
     heading: fragment.isEmpty || isBlock ? null : fragment,
     block: isBlock ? fragment.substring(1) : null,
     alias: aliasText == null || aliasText.isEmpty ? null : aliasText,
-    escapedPipe: pipe != -1 && _isEscapedPipe(s, pipe),
+    escapedPipe: pipe != -1 && (escapedPipe || _isEscapedPipe(s, pipe)),
   );
 }
 

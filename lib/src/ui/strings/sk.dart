@@ -7693,4 +7693,137 @@ final class SlovakStrings extends Strings {
   String get convertBookCommand => 'Previesť knihu…';
   @override
   String get convertPageCommand => 'Previesť webovú stránku…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Prílohy';
+  @override
+  String get attachmentsManage => 'Spravovať prílohy';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Všetky súbory knižnice s veľkosťou a poznámkami, ktoré ich používajú';
+  @override
+  String attachmentsSummary(int count, String size) => count == 1
+      ? '$count súbor, $size'
+      : count >= 2 && count <= 4
+      ? '$count súbory, $size'
+      : '$count súborov, $size';
+  @override
+  String get attachmentsNone => 'Zatiaľ žiadne prílohy';
+  @override
+  String get attachmentsImages => 'Obrázky';
+  @override
+  String get attachmentsAudio => 'Zvuk';
+  @override
+  String get attachmentsDocuments => 'Dokumenty';
+  @override
+  String get attachmentsOther => 'Ostatné';
+  @override
+  String get attachmentsUnused => 'Nepoužité';
+  @override
+  String get attachmentsDuplicates => 'Duplikáty';
+  @override
+  String attachmentUsedIn(int notes) =>
+      notes == 1 ? 'Použité v $notes poznámke' : 'Použité v $notes poznámkach';
+  @override
+  String attachmentNotes(int notes) => notes == 1
+      ? '$notes poznámka'
+      : notes >= 2 && notes <= 4
+      ? '$notes poznámky'
+      : '$notes poznámok';
+  @override
+  String get attachmentNotUsed => 'Nepoužité';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count nepoužitý súbor, $size'
+      : count >= 2 && count <= 4
+      ? '$count nepoužité súbory, $size'
+      : '$count nepoužitých súborov, $size';
+  @override
+  String get attachmentsUnusedNone => 'Všetky súbory sa používajú';
+  @override
+  String get attachmentsUnusedWait =>
+      'Knižnica sa ešte načítava. Nepoužité súbory sa zobrazia, keď sa to '
+      'skončí.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Knihy, PDF a komiksy sa tu nikdy nezobrazujú.';
+  @override
+  String get attachmentNoUse => 'Nenašlo sa žiadne použitie';
+  @override
+  String get attachmentsCheckFirst => 'Najprv skontrolujte';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Nevedie sem žiadny odkaz, ale názov je v texte niektorej poznámky.';
+  @override
+  String attachmentNamedIn(String note) => 'Spomenuté v poznámke $note';
+  @override
+  String get attachmentNamedInTrash => 'Spomenuté v poznámke v koši';
+  @override
+  String attachmentsTrashed(int count) => 'Presunuté do koša: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Trvalo vymazať $count súbor ($size)?'
+      : count >= 2 && count <= 4
+      ? 'Trvalo vymazať $count súbory ($size)?'
+      : 'Trvalo vymazať $count súborov ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Kôš je v tejto knižnici vypnutý, takže súbory sa nebudú dať vrátiť. '
+      'Staršie verzie poznámok sa nekontrolujú: niektorá ich ešte môže '
+      'spomínať.';
+  @override
+  String attachmentsKept(int count) => 'Ponechané, lebo sa používajú: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Otvorenú poznámku sa nepodarilo uložiť, takže sa nič nepresunulo.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups skupina, dá sa uvoľniť $size'
+      : groups >= 2 && groups <= 4
+      ? '$groups skupiny, dá sa uvoľniť $size'
+      : '$groups skupín, dá sa uvoľniť $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Súbory rovnakej veľkosti sa prečítajú a porovnajú.';
+  @override
+  String get attachmentsDuplicatesFind => 'Nájsť duplikáty';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Čítanie súborov: $done z $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Žiadny súbor tu nie je dvakrát';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      'Totožné súbory: $count, každý $size';
+  @override
+  String get attachmentKeepOne => 'Ponechať jeden';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Poznámky, ktoré používajú ostatné kópie, budú odkazovať na tú '
+      'ponechanú a kópie sa presunú do koša.';
+  @override
+  String get attachmentsStayTitle => 'Niektoré kópie zostávajú';
+  @override
+  String get attachmentUsedElsewhere => 'Použité mimo poznámok';
+  @override
+  String get attachmentNameUnsure => 'Názov sa nedá vyhľadať';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Niektoré súbory sa nepodarilo prečítať, takže sa nedá určiť, ktoré sú '
+      'nepoužité. Nič sa nepresunulo.';
+  @override
+  String attachmentFrees(String size) => 'Uvoľní $size';
+  @override
+  String get attachmentStayLink => 'Odkaz na súbor sa nedal zmeniť';
+  @override
+  String get attachmentStayNamed => 'Názov je stále v niektorom texte';
+  @override
+  String get attachmentStayChanged => 'Už to nie je ten istý súbor';
+  @override
+  String get attachmentStayFile => 'Súbor sa nepodarilo presunúť';
+  @override
+  String attachmentsUndoLeft(int count) => 'Nepodarilo sa vrátiť: $count';
+  @override
+  String attachmentsUnread(int count) => 'Nedá sa prečítať: $count';
 }

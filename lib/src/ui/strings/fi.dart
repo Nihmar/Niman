@@ -7686,4 +7686,127 @@ final class FinnishStrings extends Strings {
   String get convertBookCommand => 'Muunna kirja…';
   @override
   String get convertPageCommand => 'Muunna verkkosivu…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Liitteet';
+  @override
+  String get attachmentsManage => 'Hallitse liitteitä';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Kaikki kirjaston tiedostot, niiden koko ja niitä käyttävät '
+      'muistiinpanot';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count == 1 ? '$count tiedosto, $size' : '$count tiedostoa, $size';
+  @override
+  String get attachmentsNone => 'Ei vielä liitteitä';
+  @override
+  String get attachmentsImages => 'Kuvat';
+  @override
+  String get attachmentsAudio => 'Ääni';
+  @override
+  String get attachmentsDocuments => 'Asiakirjat';
+  @override
+  String get attachmentsOther => 'Muut';
+  @override
+  String get attachmentsUnused => 'Käyttämättömät';
+  @override
+  String get attachmentsDuplicates => 'Kaksoiskappaleet';
+  @override
+  String attachmentUsedIn(int notes) => 'Käytössä $notes muistiinpanossa';
+  @override
+  String attachmentNotes(int notes) =>
+      notes == 1 ? '$notes muistiinpano' : '$notes muistiinpanoa';
+  @override
+  String get attachmentNotUsed => 'Ei käytössä';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count käyttämätön tiedosto, $size'
+      : '$count käyttämätöntä tiedostoa, $size';
+  @override
+  String get attachmentsUnusedNone => 'Kaikki tiedostot ovat käytössä';
+  @override
+  String get attachmentsUnusedWait =>
+      'Kirjastoa luetaan vielä. Käyttämättömät tiedostot näkyvät, kun se on '
+      'valmis.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Kirjat, PDF:t ja sarjakuvat eivät koskaan näy tässä.';
+  @override
+  String get attachmentNoUse => 'Käyttöä ei löytynyt';
+  @override
+  String get attachmentsCheckFirst => 'Tarkista ensin';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Mikään linkki ei osoita tänne, mutta nimi on muistiinpanon tekstissä.';
+  @override
+  String attachmentNamedIn(String note) => 'Mainittu muistiinpanossa $note';
+  @override
+  String get attachmentNamedInTrash =>
+      'Mainittu roskakorissa olevassa muistiinpanossa';
+  @override
+  String attachmentsTrashed(int count) => 'Siirretty roskakoriin: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Poistetaanko $count tiedosto pysyvästi ($size)?'
+      : 'Poistetaanko $count tiedostoa pysyvästi ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Roskakori on pois päältä tässä kirjastossa, joten niitä ei voi '
+      'palauttaa. Muistiinpanojen vanhempia versioita ei tarkisteta: jokin '
+      'niistä voi yhä mainita ne.';
+  @override
+  String attachmentsKept(int count) =>
+      'Säilytetty, koska jokin käyttää niitä: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Avointa muistiinpanoa ei voitu tallentaa, joten mitään ei siirretty.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups ryhmä, vapautettavissa $size'
+      : '$groups ryhmää, vapautettavissa $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Samankokoiset tiedostot luetaan ja niitä verrataan.';
+  @override
+  String get attachmentsDuplicatesFind => 'Etsi kaksoiskappaleet';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Luetaan tiedostoja: $done / $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Yksikään tiedosto ei toistu';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count samanlaista tiedostoa, kukin $size';
+  @override
+  String get attachmentKeepOne => 'Säilytä yksi';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Muita kopioita käyttävät muistiinpanot ohjataan säilytettävään, ja '
+      'kopiot siirretään roskakoriin.';
+  @override
+  String get attachmentsStayTitle => 'Jotkin kopiot jäävät';
+  @override
+  String get attachmentUsedElsewhere => 'Käytössä muistiinpanojen ulkopuolella';
+  @override
+  String get attachmentNameUnsure => 'Nimeä ei voi hakea';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Kaikkia tiedostoja ei voitu lukea, joten ei tiedetä, mitkä ovat '
+      'käyttämättömiä. Mitään ei siirretty.';
+  @override
+  String attachmentFrees(String size) => 'Vapauttaa $size';
+  @override
+  String get attachmentStayLink => 'Linkkiä tiedostoon ei voitu muuttaa';
+  @override
+  String get attachmentStayNamed => 'Nimi on yhä jossakin tekstissä';
+  @override
+  String get attachmentStayChanged => 'Se ei ole enää sama tiedosto';
+  @override
+  String get attachmentStayFile => 'Tiedostoa ei voitu siirtää';
+  @override
+  String attachmentsUndoLeft(int count) => 'Ei voitu palauttaa: $count';
+  @override
+  String attachmentsUnread(int count) => 'Ei voitu lukea: $count';
 }

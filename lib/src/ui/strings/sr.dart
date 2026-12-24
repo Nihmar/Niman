@@ -7697,4 +7697,155 @@ final class SerbianStrings extends Strings {
   String get convertBookCommand => 'Претвори књигу…';
   @override
   String get convertPageCommand => 'Претвори веб-страницу…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Прилози';
+  @override
+  String get attachmentsManage => 'Управљај прилозима';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Све датотеке библиотеке, са величином и белешкама које их користе';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count датотека, $size'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count датотеке, $size'
+      : '$count датотека, $size';
+  @override
+  String get attachmentsNone => 'Још нема прилога';
+  @override
+  String get attachmentsImages => 'Слике';
+  @override
+  String get attachmentsAudio => 'Звук';
+  @override
+  String get attachmentsDocuments => 'Документи';
+  @override
+  String get attachmentsOther => 'Остало';
+  @override
+  String get attachmentsUnused => 'Некоришћене';
+  @override
+  String get attachmentsDuplicates => 'Дупликати';
+  @override
+  String attachmentUsedIn(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? 'Користи се у $notes белешци'
+      : notes % 10 >= 2 &&
+            notes % 10 <= 4 &&
+            (notes % 100 < 12 || notes % 100 > 14)
+      ? 'Користи се у $notes белешке'
+      : 'Користи се у $notes белешака';
+  @override
+  String attachmentNotes(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? '$notes белешка'
+      : notes % 10 >= 2 &&
+            notes % 10 <= 4 &&
+            (notes % 100 < 12 || notes % 100 > 14)
+      ? '$notes белешке'
+      : '$notes белешака';
+  @override
+  String get attachmentNotUsed => 'Не користи се';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count некоришћена датотека, $size'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count некоришћене датотеке, $size'
+      : '$count некоришћених датотека, $size';
+  @override
+  String get attachmentsUnusedNone => 'Све датотеке се користе';
+  @override
+  String get attachmentsUnusedWait =>
+      'Библиотека се још чита. Некоришћене датотеке ће се појавити када се '
+      'читање заврши.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Књиге, PDF и стрипови се овде никада не приказују.';
+  @override
+  String get attachmentNoUse => 'Употреба није пронађена';
+  @override
+  String get attachmentsCheckFirst => 'Прво проверите';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Ниједна веза не води овде, али је назив у тексту неке белешке.';
+  @override
+  String attachmentNamedIn(String note) => 'Помиње се у $note';
+  @override
+  String get attachmentNamedInTrash => 'Помиње се у белешци у кошу';
+  @override
+  String attachmentsTrashed(int count) => 'Премештено у кош: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? 'Трајно обрисати $count датотеку ($size)?'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Трајно обрисати $count датотеке ($size)?'
+      : 'Трајно обрисати $count датотека ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Кош је искључен у овој библиотеци, па датотеке не могу да се врате. '
+      'Старије верзије белешки се не проверавају: нека их можда још помиње.';
+  @override
+  String attachmentsKept(int count) => 'Задржано јер се користи: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Отворена белешка није могла да се сачува, па ништа није премештено.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      groups % 10 == 1 && groups % 100 != 11
+      ? '$groups група, може се ослободити $size'
+      : groups % 10 >= 2 &&
+            groups % 10 <= 4 &&
+            (groups % 100 < 12 || groups % 100 > 14)
+      ? '$groups групе, може се ослободити $size'
+      : '$groups група, може се ослободити $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Датотеке исте величине се читају и упоређују.';
+  @override
+  String get attachmentsDuplicatesFind => 'Пронађи дупликате';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Читање датотека: $done од $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Ниједна датотека се не понавља';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      'Истоветне датотеке: $count, свака по $size';
+  @override
+  String get attachmentKeepOne => 'Задржи једну';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Белешке које користе друге копије водиће ка оној коју задржите, а '
+      'копије иду у кош.';
+  @override
+  String get attachmentsStayTitle => 'Неке копије остају';
+  @override
+  String get attachmentUsedElsewhere => 'Користи се изван белешки';
+  @override
+  String get attachmentNameUnsure => 'Назив не може да се тражи';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Нису све датотеке могле да се прочитају, па се не може рећи које су '
+      'некоришћене. Ништа није премештено.';
+  @override
+  String attachmentFrees(String size) => 'Ослобађа $size';
+  @override
+  String get attachmentStayLink => 'Веза ка датотеци није могла да се промени';
+  @override
+  String get attachmentStayNamed => 'Назив је још у неком тексту';
+  @override
+  String get attachmentStayChanged => 'Ово више није иста датотека';
+  @override
+  String get attachmentStayFile => 'Датотека није могла да се премести';
+  @override
+  String attachmentsUndoLeft(int count) => 'Није могуће вратити: $count';
+  @override
+  String attachmentsUnread(int count) => 'Није могуће прочитати: $count';
 }

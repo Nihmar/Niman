@@ -125,6 +125,19 @@ void main() {
       expect(link.ref.alias, 'Alias');
     });
 
+    test('a wikilink knows whether its cell escapes the pipe', () {
+      final links = parseLinks(
+        '| a | b |\n|---|---|\n| x [[N\\|A]] | ![[p.png\\|200]] |\n\n'
+        '[[N|A]] [[N]]\n',
+        includeEmbeds: true,
+      ).cast<WikiLink>();
+      expect(
+        [for (final link in links) (link.ref.target, link.ref.escapedPipe)],
+        [('N', true), ('p.png', true), ('N', false), ('N', false)],
+      );
+      expect(links.first.ref.alias, 'A');
+    });
+
     test('unicode target and heading', () {
       final ref = parseWikiRef('日本語#見出し|表示');
       expect(ref.target, '日本語');

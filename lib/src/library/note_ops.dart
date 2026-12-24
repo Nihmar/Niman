@@ -4,6 +4,8 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_group.dart';
+import 'package:niman/src/attachments/duplicates/merge_report.dart';
 import 'package:niman/src/core/file_holds.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/library_config.dart';
@@ -17,6 +19,7 @@ import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
+import 'package:niman/src/library/duplicate_merge.dart';
 import 'package:niman/src/library/heading_link_rewrites.dart';
 import 'package:niman/src/library/library_journal.dart';
 import 'package:niman/src/library/library_layouts.dart';
@@ -666,6 +669,38 @@ final class NoteOps implements NoteOperations {
   @override
   Future<void> delete(String path) =>
       _released(path, () => _trash.delete(path));
+
+  /// Keeps one of some identical files, its copies to the trash (#1582).
+  late final DuplicateMerges _merges = DuplicateMerges(
+    root: root,
+    dao: _dao,
+    resolver: _resolver,
+    indexer: indexer,
+    config: config,
+    writer: writer,
+    trash: _trash,
+    holds: holds,
+    serialize: _synchronized,
+    hint: _hint,
+    readNote: readNote,
+  );
+
+  @override
+  Future<MergeReport> mergeDuplicates(
+    DuplicateGroup group,
+    String kept, {
+    FlushOpenNotes? flushOpen,
+    StillNamed? stillNamed,
+    LinkRewriteProgress? onProgress,
+    bool forGood = false,
+  }) => _merges.keep(
+    group,
+    kept,
+    flushOpen: flushOpen,
+    stillNamed: stillNamed,
+    onProgress: onProgress,
+    forGood: forGood,
+  );
 
   @override
   Future<void> replaceFile(String path, List<int> bytes) =>

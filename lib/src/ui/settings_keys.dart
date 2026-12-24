@@ -85,6 +85,7 @@ abstract final class SettingsKeys {
   static const templateFolder = Key('template-folder-setting');
   static const templateHelp = Key('template-help-setting');
   static const attachmentsFolder = Key('attachments-folder-setting');
+  static const attachmentsManage = Key('attachments-manage-setting');
   static const annotationsFolder = Key('annotations-folder-setting');
   static const captureFolder = Key('capture-folder-setting');
   static const exportFolder = Key('export-folder-setting');

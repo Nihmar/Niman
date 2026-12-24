@@ -36,6 +36,10 @@
 ///   follow a file that is not a note and keep the quotes and the brackets
 ///   they were written with. A path is read as a Markdown href is; a
 ///   `[[…]]` in a property is the wikilink it looks like.
+/// * **A file that gives way to an identical one** (#1582, [StandIn]) is no
+///   move: both are there. Its links are written so that they mean the one
+///   kept while the other still stands: a bare name or a tail both have
+///   becomes the whole path.
 /// * A `#fragment` and a `|alias` are carried through untouched; only the
 ///   target is rewritten.
 library;
@@ -48,7 +52,7 @@ import 'package:niman/src/links/moved_links.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_files.dart';
 
-export 'package:niman/src/links/link_retarget.dart' show hrefFrom;
+export 'package:niman/src/links/link_retarget.dart' show StandIn, hrefFrom;
 
 /// The links of [source] retargeted for a move.
 ///
@@ -67,6 +71,9 @@ export 'package:niman/src/links/link_retarget.dart' show hrefFrom;
 /// Null knows nothing of the index: every link that names a moved file by
 /// its text is followed — a rewrite of the text alone.
 ///
+/// [standIn], when no file moved and [moves] says which one stands in for
+/// which, is how a bare name is written; it needs [resolved].
+///
 /// Answers [source] itself when no link moved, so a caller can compare for
 /// equality and skip the write.
 String rewriteMovedLinks(
@@ -77,7 +84,12 @@ String rewriteMovedLinks(
   String? renamedFrom,
   String? renamedTo,
   MovedLinks? resolved,
+  StandIn? standIn,
 }) {
+  assert(
+    standIn == null || resolved != null,
+    'a file standing in for another needs what each link resolved to',
+  );
   if (moves.isEmpty) return source;
   final retarget = LinkRetarget(
     moves: moves,
@@ -86,6 +98,7 @@ String rewriteMovedLinks(
     renamedFrom: renamedFrom,
     renamedTo: renamedTo,
     resolved: resolved,
+    standIn: standIn,
   );
   final replacements = <(int, int, String)>[];
   for (final link in [

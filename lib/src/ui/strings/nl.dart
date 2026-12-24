@@ -7757,4 +7757,132 @@ final class DutchStrings extends Strings {
   String get convertBookCommand => 'Een boek omzetten…';
   @override
   String get convertPageCommand => 'Een webpagina omzetten…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Bijlagen';
+  @override
+  String get attachmentsManage => 'Bijlagen beheren';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Alle bestanden van de bibliotheek, met de grootte en de notities die '
+      'ze gebruiken';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count == 1 ? '$count bestand, $size' : '$count bestanden, $size';
+  @override
+  String get attachmentsNone => 'Nog geen bijlagen';
+  @override
+  String get attachmentsImages => 'Afbeeldingen';
+  @override
+  String get attachmentsAudio => 'Audio';
+  @override
+  String get attachmentsDocuments => 'Documenten';
+  @override
+  String get attachmentsOther => 'Overige';
+  @override
+  String get attachmentsUnused => 'Ongebruikt';
+  @override
+  String get attachmentsDuplicates => 'Duplicaten';
+  @override
+  String attachmentUsedIn(int notes) =>
+      notes == 1 ? 'Gebruikt in $notes notitie' : 'Gebruikt in $notes notities';
+  @override
+  String attachmentNotes(int notes) =>
+      notes == 1 ? '$notes notitie' : '$notes notities';
+  @override
+  String get attachmentNotUsed => 'Niet gebruikt';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count ongebruikt bestand, $size'
+      : '$count ongebruikte bestanden, $size';
+  @override
+  String get attachmentsUnusedNone => 'Alle bestanden worden gebruikt';
+  @override
+  String get attachmentsUnusedWait =>
+      'De bibliotheek wordt nog gelezen. Ongebruikte bestanden verschijnen '
+      'zodra dat klaar is.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Boeken, pdf’s en strips staan hier nooit bij.';
+  @override
+  String get attachmentNoUse => 'Geen gebruik gevonden';
+  @override
+  String get attachmentsCheckFirst => 'Eerst controleren';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Er wijst geen link hierheen, maar de naam staat in de tekst van een '
+      'notitie.';
+  @override
+  String attachmentNamedIn(String note) => 'Genoemd in $note';
+  @override
+  String get attachmentNamedInTrash =>
+      'Genoemd in een notitie in de prullenbak';
+  @override
+  String attachmentsTrashed(int count) =>
+      'Naar de prullenbak verplaatst: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? '$count bestand definitief verwijderen ($size)?'
+      : '$count bestanden definitief verwijderen ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'De prullenbak staat uit in deze bibliotheek, dus ze zijn niet terug '
+      'te halen. Oudere versies van de notities worden niet nagekeken: een '
+      'ervan kan ze nog noemen.';
+  @override
+  String attachmentsKept(int count) =>
+      'Gehouden, omdat iets ze gebruikt: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Een open notitie kon niet worden opgeslagen, dus er is niets '
+      'verplaatst.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups groep, $size terug te winnen'
+      : '$groups groepen, $size terug te winnen';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Bestanden van dezelfde grootte worden gelezen en vergeleken.';
+  @override
+  String get attachmentsDuplicatesFind => 'Duplicaten zoeken';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Bestanden lezen: $done van $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Geen enkel bestand is dubbel';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count identieke bestanden, elk $size';
+  @override
+  String get attachmentKeepOne => 'Eén houden';
+  @override
+  String get attachmentsKeepOneHint =>
+      'De notities die de andere kopieën gebruiken, verwijzen voortaan naar '
+      'de kopie die je houdt. De andere gaan naar de prullenbak.';
+  @override
+  String get attachmentsStayTitle => 'Sommige kopieën blijven';
+  @override
+  String get attachmentUsedElsewhere => 'Gebruikt buiten de notities';
+  @override
+  String get attachmentNameUnsure => 'Naar de naam kan niet worden gezocht';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Niet alle bestanden konden worden gelezen, dus het is niet te zeggen '
+      'welke ongebruikt zijn. Er is niets verplaatst.';
+  @override
+  String attachmentFrees(String size) => 'Maakt $size vrij';
+  @override
+  String get attachmentStayLink =>
+      'Een link naar het bestand kon niet worden gewijzigd';
+  @override
+  String get attachmentStayNamed => 'De naam staat nog in een tekst';
+  @override
+  String get attachmentStayChanged => 'Het is niet meer hetzelfde bestand';
+  @override
+  String get attachmentStayFile => 'Het bestand kon niet worden verplaatst';
+  @override
+  String attachmentsUndoLeft(int count) => 'Niet teruggezet: $count';
+  @override
+  String attachmentsUnread(int count) => 'Niet leesbaar: $count';
 }

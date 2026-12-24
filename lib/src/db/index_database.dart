@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:niman/src/db/attachments_table.dart' as attachments;
 import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/db/shelf_books_table.dart' as shelf;
 import 'package:niman/src/db/stem_state.dart';
@@ -494,6 +495,10 @@ class IndexDatabase extends _$IndexDatabase {
   /// Shelf has no grid to draw.
   Future<void> ensureShelfBooks() => shelf.ensureShelfBooks(this);
 
+  /// Builds the attachments of the manager (#1580) on a file from before them,
+  /// filled from the files on hand; nothing when it has them.
+  Future<void> ensureAttachments() => attachments.ensureAttachments(this);
+
   /// The tables an upgrade drops, dependents before the rows they key on.
   static const List<String> _allTables = [
     'notes_fts',
@@ -506,6 +511,7 @@ class IndexDatabase extends _$IndexDatabase {
     tag_counts.tagCountsTable,
     shelf.shelfAuthorsTable,
     shelf.shelfBooksTable,
+    attachments.attachmentsTable,
     'pending_links',
     'dangling_links',
     'frontmatter_fields',
@@ -532,6 +538,7 @@ class IndexDatabase extends _$IndexDatabase {
     await tag_counts.createTagCounts(db);
     await stem_trigrams.createStemTrigrams(db);
     await shelf.createShelfBooks(db);
+    await attachments.createAttachments(db);
   }
 
   @override
