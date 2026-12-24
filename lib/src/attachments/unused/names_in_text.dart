@@ -10,7 +10,7 @@ import 'package:niman/src/attachments/unused/unicode_forms.dart';
 import 'package:niman/src/core/percent.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/links/link_query.dart';
-import 'package:niman/src/links/property_files.dart';
+import 'package:niman/src/links/property_links.dart';
 import 'package:niman/src/markdown/inline/inline_scanners.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/search/tokens/cjk_bigrams.dart';
@@ -25,7 +25,7 @@ Set<String> namesUsedIn(String text) {
     for (final link in references.links.followedBy(references.embeds))
       ..._namesOf(linkTargetOf(link) ?? ''),
     for (final image in references.images) ..._namesOf(image),
-    for (final file in propertyFilesOf(text)) ..._namesOf(file.target),
+    for (final file in propertyLinksOf(text)) ..._namesOf(file.target),
     ...namesLinkedIn(text),
   };
 }
@@ -166,7 +166,7 @@ Set<String> propertyValuesIn(String text) {
 }
 
 /// The properties whose values are names of the note, never files, as
-/// `property_files.dart` has them.
+/// `property_links.dart` has them.
 const Set<String> _naming = {'title', 'aliases', 'tags'};
 
 /// [name] as the index keeps the names of files: lowercase, and in both of the

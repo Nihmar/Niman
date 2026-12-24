@@ -371,7 +371,7 @@ final class IndexContentStore {
   /// Everything [c] names, asked as written in the note at [from], with the
   /// kind its edge is written under: the links, the embeds and images, which
   /// a rename or move has to find the note by as well (#507), the pictures in
-  /// HTML and the files in properties (#1579).
+  /// HTML (#1579), and the notes and files in properties (#1588, #1579).
   static Iterable<(LinkQuery, LinkKind)> _queriesOf(
     NoteContent c,
     String from,
@@ -385,9 +385,9 @@ final class IndexContentStore {
       final query = fileQueryOf(src, LinkKind.html, from);
       if (query != null) yield (query, LinkKind.html);
     }
-    for (final file in c.propertyFiles) {
-      final query = fileQueryOf(file.target, file.kind, from);
-      if (query != null) yield (query, file.kind);
+    for (final link in c.propertyLinks) {
+      final query = fileQueryOf(link.target, link.kind, from);
+      if (query != null) yield (query, link.kind);
     }
   }
 
@@ -423,7 +423,13 @@ final class IndexContentStore {
       inline: c.inlineTags,
     );
     await _writeAnchors(row.id, c);
-    await writeFields(row.id, fields: c.fields, date: c.date, pinned: c.pinned);
+    await writeFields(
+      row.id,
+      fields: c.fields,
+      date: c.date,
+      pinned: c.pinned,
+      words: Value(c.words),
+    );
     await _writeLinks(row, c, edges, pendingLink);
   }
 
@@ -545,17 +551,22 @@ final class IndexContentStore {
   /// what a `key = value` filter reads. A note whose block was removed —
   /// or never parsed — writes them back as null/false, so a title that is
   /// gone stops overriding the filename.
+  ///
+  /// [words] is what the note's text counts, left as it is by a write that
+  /// has read the frontmatter alone.
   Future<void> writeFields(
     int noteId, {
     required Map<String, List<String>> fields,
     required DateTime? date,
     required bool pinned,
+    Value<int?> words = const Value.absent(),
   }) async {
     await (_db.update(_db.notes)..where((t) => t.id.equals(noteId))).write(
       NotesCompanion(
         title: Value(fields['title']?.first),
         date: Value(date),
         pinned: Value(pinned),
+        words: words,
       ),
     );
     await (_db.delete(

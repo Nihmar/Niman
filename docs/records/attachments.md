@@ -40,7 +40,7 @@ It landed alone, as schema 15: #1529 and the links to notes in properties
   to this note*, `has:link` and `linksto:` read the first two; a rename asks
   for all.
 - **One reading for the index and the rename**: `links/html_images.dart` for `<img src>`, over the read view's
-  own parse, and `links/property_files.dart` for the properties, over the
+  own parse, and `links/property_links.dart` for the properties, over the
   YAML the frontmatter is parsed into.
 - **What a property has to be.** The whole value is the file: a path,
   `[[…]]`, `![[…]]` or `[t](p)`, on one line, with an extension that is not

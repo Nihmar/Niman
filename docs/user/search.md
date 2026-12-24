@@ -254,7 +254,8 @@ and macOS it is the last change.
 note of the library: a link to a web address, or to a note that is not there,
 does not count. `linksto:[[Note]]` finds the notes that link to *Note* — by its name,
 or by its path when it is in a folder (`linksto:[[Projects/Plan]]`) — and
-sees an alias as the note's name. The cards and the texts of a
+sees an alias as the note's name. A link in a
+[property](links.md#links-in-properties) counts too. The cards and the texts of a
 [whiteboard](whiteboard.md) link too, so both list the whiteboards.
 
 **Leaving out.** A minus in front of a word, a phrase or a filter leaves its

@@ -12,11 +12,12 @@ import 'package:niman/src/db/index_columns.dart';
 import 'package:niman/src/db/killable_note_read.dart';
 import 'package:niman/src/db/read_cancel.dart';
 import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/editor/word_count_index.dart';
 import 'package:niman/src/frontmatter/note_language.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/links/block_anchors.dart';
 import 'package:niman/src/links/parser.dart';
-import 'package:niman/src/links/property_files.dart';
+import 'package:niman/src/links/property_links.dart';
 import 'package:niman/src/markdown/block_scanner.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_references.dart';
@@ -42,12 +43,13 @@ final class NoteContent {
     required this.links,
     this.embeds = const <ParsedLink>[],
     this.images = const <String>[],
-    this.propertyFiles = const <PropertyFile>[],
+    this.propertyLinks = const <PropertyLink>[],
     this.headings = const <OutlineEntry>[],
     this.blocks = const <BlockAnchor>[],
     this.fields = const {},
     this.date,
     this.pinned = false,
+    this.words = 0,
     this.frontmatterError,
   });
 
@@ -87,8 +89,9 @@ final class NoteContent {
   /// uses of a file a rename or move must carry too (#1579).
   final List<String> images;
 
-  /// The files the note's properties name (`cover:`), uses too (#1579).
-  final List<PropertyFile> propertyFiles;
+  /// What the note's properties name: the notes they link to (#1588), and the
+  /// files (`cover:`), uses too (#1579).
+  final List<PropertyLink> propertyLinks;
 
   /// The note's headings, in line order: what the `note_headings` rows are
   /// written from (#845).
@@ -107,6 +110,9 @@ final class NoteContent {
 
   /// Whether the frontmatter says `pinned: true`.
   final bool pinned;
+
+  /// How many words the note has, as the editor counts them ([WordCount]).
+  final int words;
 
   /// Why the frontmatter block did not parse, or null when it did.
   ///
@@ -323,9 +329,9 @@ NoteContent _extractContent(
     links: references.links,
     embeds: references.embeds,
     images: references.images,
-    propertyFiles: switch (head?.document) {
-      final document? => propertyFilesIn(document),
-      null => const <PropertyFile>[],
+    propertyLinks: switch (head?.document) {
+      final document? => propertyLinksIn(document),
+      null => const <PropertyLink>[],
     },
     // The headings come off the scan the pass already made (the outline's own
     // reading, `outlineOfBlocks`), the block ids off the lines.
@@ -334,6 +340,7 @@ NoteContent _extractContent(
     fields: fm?.fields ?? const {},
     date: fm?.date,
     pinned: fm?.pinned ?? false,
+    words: WordCount.wordsIn(buffer),
     frontmatterError: fm?.error,
   );
 }

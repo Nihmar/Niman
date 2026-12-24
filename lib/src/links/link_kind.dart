@@ -24,6 +24,13 @@ enum LinkKind {
   /// is one too, as its reader has it.
   propWiki,
 
+  /// A note a property links to, `place: "[[Port Cinder]]"` (#1588): a
+  /// wikilink of the note's, as one in its text is.
+  propNote,
+
+  /// The same as a Markdown link, `place: "[t](Port%20Cinder.md)"` (#1588).
+  propNoteMd,
+
   /// The `file` of a whiteboard's card: a path, looked for as
   /// `whiteboard_targets.dart` says (#1612).
   canvasFile,
@@ -43,7 +50,11 @@ enum LinkKind {
 
   /// Whether its target is read as a Markdown href is — percent-decoded,
   /// beside the note first — rather than as a wiki target.
-  bool get markdown => this != wiki && this != propWiki && this != canvasWiki;
+  bool get markdown =>
+      this != wiki &&
+      this != propWiki &&
+      this != propNote &&
+      this != canvasWiki;
 
   /// Whether it can only name a file that is not a note.
   bool get filesOnly =>
@@ -66,7 +77,8 @@ enum LinkKind {
   /// The kinds a note links with, as an SQL list: what *Links to this note*
   /// and the search read — `has:link`, `linksto:`, the ranking. A picture in
   /// HTML and a file in a property are uses of the file, no link of the
-  /// note's.
+  /// note's; a note in a property is linked to (#1588).
   static const String linksSql =
-      "('wiki', 'md', 'canvasFile', 'canvasWiki', 'canvasMd')";
+      "('wiki', 'md', 'propNote', 'propNoteMd', "
+      "'canvasFile', 'canvasWiki', 'canvasMd')";
 }

@@ -1,10 +1,12 @@
-/// The files a note names in its properties (#1579): `cover: assets/dune.jpg`,
-/// `ocr: "[[Lease (scan).pdf]]"`.
+/// What a note names in its properties: the notes it links to,
+/// `place: "[[Port Cinder]]"` (#1588), and the files it uses,
+/// `cover: assets/dune.jpg`, `ocr: "[[Lease (scan).pdf]]"` (#1579).
 ///
-/// A property is no link the note offers, but its value is a use of the file
-/// it names: the index keeps an edge for it and a rename or a move rewrites
-/// it. One reading for both, off the YAML the frontmatter is parsed into, so
-/// a value is written back in the form — quotes, brackets, list — it has.
+/// A link to a note is one wherever it is written; the name of a file is a
+/// use of it, no link the note offers. The index keeps an edge for both and a
+/// rename or a move rewrites them. One reading for all, off the YAML the
+/// frontmatter is parsed into, so a value is written back in the form —
+/// quotes, brackets, list — it has.
 library;
 
 import 'package:niman/src/core/files.dart' show isMarkdownNote;
@@ -17,9 +19,10 @@ import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:yaml/yaml.dart';
 
-/// One value of a property that can name a file.
-final class PropertyFile {
+/// One value of a property that links to a note or can name a file.
+final class PropertyLink {
   const new _({
+    required this.key,
     required this.start,
     required this.end,
     required this.target,
@@ -29,6 +32,10 @@ final class PropertyFile {
     required this._style,
     required this._inFlow,
   });
+
+  /// The property it is a value of, as written; one inside another is told
+  /// after a dot, `author.name`.
+  final String key;
 
   /// Where the value starts in the note, its quotes included.
   final int start;
@@ -49,7 +56,14 @@ final class PropertyFile {
   bool get bare => link is WikiLink && !text.contains('[[');
 
   /// How the index tells its edge.
-  LinkKind get kind => link is WikiLink ? LinkKind.propWiki : LinkKind.prop;
+  LinkKind get kind => switch (link) {
+    WikiLink(:final ref) =>
+      bare || _namesFile(ref.target) ? LinkKind.propWiki : LinkKind.propNote,
+    MarkdownLink(:final href)
+        when isMarkdownNote(LinkPaths.markdownTarget(href)!.path) =>
+      LinkKind.propNoteMd,
+    _ => LinkKind.prop,
+  };
 
   /// The value as written.
   final String _written;
@@ -97,8 +111,8 @@ final class PropertyFile {
       );
 }
 
-/// The keys whose values are names, never files: a note titled `map.png` is
-/// not a use of the picture.
+/// The keys whose values are names, never links or files: a note titled
+/// `map.png` is not a use of the picture.
 const Set<String> _names = {'title', 'aliases', 'tags'};
 
 /// The keys whose path, written on its own, is read as `[[…]]` is: the one
@@ -106,27 +120,27 @@ const Set<String> _names = {'title', 'aliases', 'tags'};
 /// mean the same file.
 const Set<String> _byName = {'annotates'};
 
-/// The files named in the properties of the note [text], their offsets in
+/// What the properties of the note [text] name, their offsets in
 /// it; none when it has no frontmatter, or one that does not parse.
-List<PropertyFile> propertyFilesOf(String text) {
+List<PropertyLink> propertyLinksOf(String text) {
   final block = frontmatterBlock(text);
-  if (block == null) return const <PropertyFile>[];
+  if (block == null) return const <PropertyLink>[];
   final document = readFrontmatterBlock(block.text).document;
   return document == null
-      ? const <PropertyFile>[]
-      : propertyFilesIn(document, offset: text.indexOf('\n') + 1);
+      ? const <PropertyLink>[]
+      : propertyLinksIn(document, offset: text.indexOf('\n') + 1);
 }
 
-/// The files named in the frontmatter [document], whose text starts at
+/// What the frontmatter [document] names, whose text starts at
 /// [offset] of the note.
-List<PropertyFile> propertyFilesIn(YamlMap document, {int offset = 0}) {
-  final found = <int, PropertyFile>{};
+List<PropertyLink> propertyLinksIn(YamlMap document, {int offset = 0}) {
+  final found = <int, PropertyLink>{};
   void add(
     YamlNode node,
     String text,
     ScalarStyle? style, {
+    required String key,
     required bool inFlow,
-    required bool byName,
   }) {
     final raw = node.span.text;
     // The `&anchor` and the `!tag` before a scalar stay where they are.
@@ -136,47 +150,50 @@ List<PropertyFile> propertyFilesIn(YamlMap document, {int offset = 0}) {
     final start = offset + node.span.start.offset + skipped;
     // An alias is the value its anchor names, met twice.
     if (found.containsKey(start)) return;
-    final file = _fileOf(
+    final link = _propertyLinkOf(
       text.trim(),
+      key: key,
       start: start,
       written: raw.substring(skipped),
       style: style,
       inFlow: inFlow,
-      byName: byName,
     );
-    if (file != null) found[start] = file;
+    if (link != null) found[start] = link;
   }
 
-  void walk(YamlNode node, {required bool inFlow, required bool byName}) {
+  void walk(YamlNode node, {required String key, required bool inFlow}) {
     switch (node) {
       case YamlMap(:final nodes, :final style):
         final flow = inFlow || style == CollectionStyle.FLOW;
-        for (final child in nodes.values) {
-          walk(child, inFlow: flow, byName: byName);
+        for (final MapEntry(key: name, value: child) in nodes.entries) {
+          walk(child, key: '$key.${_keyOf(name)}', inFlow: flow);
         }
       case YamlList(:final nodes, :final style):
         if (_unquotedLink(node) case final link?) {
-          add(node, link, null, inFlow: inFlow, byName: byName);
+          add(node, link, null, key: key, inFlow: inFlow);
           return;
         }
         final flow = inFlow || style == CollectionStyle.FLOW;
         for (final child in nodes) {
-          walk(child, inFlow: flow, byName: byName);
+          walk(child, key: key, inFlow: flow);
         }
       case YamlScalar(:final String value, :final style):
-        add(node, value, style, inFlow: inFlow, byName: byName);
+        add(node, value, style, key: key, inFlow: inFlow);
       case YamlNode():
         break;
     }
   }
 
   for (final MapEntry(key: name, value: node) in document.nodes.entries) {
-    final key = '${name is YamlNode ? name.value : name}'.trim().toLowerCase();
-    if (_names.contains(key)) continue;
-    walk(node, inFlow: false, byName: _byName.contains(key));
+    final key = _keyOf(name);
+    if (_names.contains(key.toLowerCase())) continue;
+    walk(node, key: key, inFlow: false);
   }
   return found.values.toList();
 }
+
+/// The key [name] of a map, as text.
+String _keyOf(Object? name) => '${name is YamlNode ? name.value : name}'.trim();
 
 /// The text of `[[…]]` or `![[…]]` written without quotes, which YAML reads
 /// as a list in a list — of several items when the name has a comma; null for
@@ -188,26 +205,36 @@ String? _unquotedLink(YamlList list) {
   return _brackets.hasMatch(written) ? written : null;
 }
 
-PropertyFile? _fileOf(
+PropertyLink? _propertyLinkOf(
   String text, {
+  required String key,
   required int start,
   required String written,
   required ScalarStyle? style,
   required bool inFlow,
-  required bool byName,
 }) {
   if (text.isEmpty || text.contains('\n')) return null;
   final block = style == ScalarStyle.LITERAL || style == ScalarStyle.FOLDED;
   // A block's line folded over several is not written as it reads.
   if (block && !written.endsWith(text)) return null;
-  final link = _linkOf(text) ?? (byName ? _bareLinkOf(text) : null);
+  final whole = wholeLinkOf(text);
+  final link =
+      whole ??
+      (_byName.contains(key.split('.').first.toLowerCase())
+          ? _bareLinkOf(text)
+          : null);
   final target = switch (link) {
     null => _hrefOfPath(text),
-    WikiLink(:final ref) => _hasExtension(ref.target) ? ref.target : null,
-    MarkdownLink(:final href) => _hrefToFile(href),
+    // Without its brackets a word is no link: only a file is one.
+    WikiLink(:final ref) when whole == null =>
+      _extension.hasMatch(ref.target) && !isMarkdownNote(ref.target)
+          ? ref.target
+          : null,
+    final ParsedLink link => linkTargetOf(link),
   };
   if (target == null) return null;
-  return PropertyFile._(
+  return PropertyLink._(
+    key: key,
     start: start,
     end: start + written.length,
     target: target,
@@ -220,7 +247,7 @@ PropertyFile? _fileOf(
 }
 
 /// The link [text] is from its first character to its last, or null.
-ParsedLink? _linkOf(String text) {
+ParsedLink? wholeLinkOf(String text) {
   if (!text.startsWith('[') && !text.startsWith('![')) return null;
   final links = parseLinks(text, includeEmbeds: true);
   if (links.length != 1) return null;
@@ -257,15 +284,10 @@ int _placeAt(String text) {
   return place == null ? -1 : text.indexOf('#', place.start);
 }
 
-/// [href], when it can name a file that is not a note.
-String? _hrefToFile(String href) {
-  final path = LinkPaths.markdownTarget(href)?.path;
-  return namesPath(href) && !isMarkdownNote(path!) ? href : null;
-}
-
-/// Whether the wikilink target [path] can be a file that is not a note.
-bool _hasExtension(String path) =>
-    _extension.hasMatch(path) && !isMarkdownNote(path);
+/// Whether the wikilink target [path] is a file that is not a note, by its
+/// extension. One without a letter is of a note's name: `[[2026.12.23]]`.
+bool _namesFile(String path) =>
+    _wordExtension.hasMatch(path) && !isMarkdownNote(path);
 
 final RegExp _extension = RegExp(r'\.[^\s./\\]+$');
 

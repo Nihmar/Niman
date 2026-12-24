@@ -143,6 +143,15 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _wordsMeta = const VerificationMeta('words');
+  @override
+  late final GeneratedColumn<int> words = GeneratedColumn<int>(
+    'words',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -158,6 +167,7 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     title,
     date,
     pinned,
+    words,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -262,6 +272,12 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
         pinned.isAcceptableOrUnknown(data['pinned']!, _pinnedMeta),
       );
     }
+    if (data.containsKey('words')) {
+      context.handle(
+        _wordsMeta,
+        words.isAcceptableOrUnknown(data['words']!, _wordsMeta),
+      );
+    }
     return context;
   }
 
@@ -323,6 +339,10 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
         DriftSqlType.bool,
         data['${effectivePrefix}pinned'],
       )!,
+      words: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}words'],
+      ),
     );
   }
 
@@ -381,6 +401,10 @@ class Note extends DataClass implements Insertable<Note> {
 
   /// Whether the frontmatter says `pinned: true`.
   final bool pinned;
+
+  /// How many words the note has, as the editor counts them (#1588). Null for
+  /// what is not a note, and until the note is read.
+  final int? words;
   const Note({
     required this.id,
     required this.path,
@@ -395,6 +419,7 @@ class Note extends DataClass implements Insertable<Note> {
     this.title,
     this.date,
     required this.pinned,
+    this.words,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -418,6 +443,9 @@ class Note extends DataClass implements Insertable<Note> {
       map['date'] = Variable<DateTime>(date);
     }
     map['pinned'] = Variable<bool>(pinned);
+    if (!nullToAbsent || words != null) {
+      map['words'] = Variable<int>(words);
+    }
     return map;
   }
 
@@ -440,6 +468,9 @@ class Note extends DataClass implements Insertable<Note> {
           : Value(title),
       date: date == null && nullToAbsent ? const Value.absent() : Value(date),
       pinned: Value(pinned),
+      words: words == null && nullToAbsent
+          ? const Value.absent()
+          : Value(words),
     );
   }
 
@@ -462,6 +493,7 @@ class Note extends DataClass implements Insertable<Note> {
       title: serializer.fromJson<String?>(json['title']),
       date: serializer.fromJson<DateTime?>(json['date']),
       pinned: serializer.fromJson<bool>(json['pinned']),
+      words: serializer.fromJson<int?>(json['words']),
     );
   }
   @override
@@ -481,6 +513,7 @@ class Note extends DataClass implements Insertable<Note> {
       'title': serializer.toJson<String?>(title),
       'date': serializer.toJson<DateTime?>(date),
       'pinned': serializer.toJson<bool>(pinned),
+      'words': serializer.toJson<int?>(words),
     };
   }
 
@@ -498,6 +531,7 @@ class Note extends DataClass implements Insertable<Note> {
     Value<String?> title = const Value.absent(),
     Value<DateTime?> date = const Value.absent(),
     bool? pinned,
+    Value<int?> words = const Value.absent(),
   }) => Note(
     id: id ?? this.id,
     path: path ?? this.path,
@@ -512,6 +546,7 @@ class Note extends DataClass implements Insertable<Note> {
     title: title.present ? title.value : this.title,
     date: date.present ? date.value : this.date,
     pinned: pinned ?? this.pinned,
+    words: words.present ? words.value : this.words,
   );
   Note copyWithCompanion(NotesCompanion data) {
     return Note(
@@ -528,6 +563,7 @@ class Note extends DataClass implements Insertable<Note> {
       title: data.title.present ? data.title.value : this.title,
       date: data.date.present ? data.date.value : this.date,
       pinned: data.pinned.present ? data.pinned.value : this.pinned,
+      words: data.words.present ? data.words.value : this.words,
     );
   }
 
@@ -546,7 +582,8 @@ class Note extends DataClass implements Insertable<Note> {
           ..write('sha256: $sha256, ')
           ..write('title: $title, ')
           ..write('date: $date, ')
-          ..write('pinned: $pinned')
+          ..write('pinned: $pinned, ')
+          ..write('words: $words')
           ..write(')'))
         .toString();
   }
@@ -566,6 +603,7 @@ class Note extends DataClass implements Insertable<Note> {
     title,
     date,
     pinned,
+    words,
   );
   @override
   bool operator ==(Object other) =>
@@ -583,7 +621,8 @@ class Note extends DataClass implements Insertable<Note> {
           other.sha256 == this.sha256 &&
           other.title == this.title &&
           other.date == this.date &&
-          other.pinned == this.pinned);
+          other.pinned == this.pinned &&
+          other.words == this.words);
 }
 
 class NotesCompanion extends UpdateCompanion<Note> {
@@ -600,6 +639,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
   final Value<String?> title;
   final Value<DateTime?> date;
   final Value<bool> pinned;
+  final Value<int?> words;
   const NotesCompanion({
     this.id = const Value.absent(),
     this.path = const Value.absent(),
@@ -614,6 +654,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.title = const Value.absent(),
     this.date = const Value.absent(),
     this.pinned = const Value.absent(),
+    this.words = const Value.absent(),
   });
   NotesCompanion.insert({
     this.id = const Value.absent(),
@@ -629,6 +670,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.title = const Value.absent(),
     this.date = const Value.absent(),
     this.pinned = const Value.absent(),
+    this.words = const Value.absent(),
   }) : path = Value(path),
        parent = Value(parent),
        name = Value(name),
@@ -651,6 +693,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Expression<String>? title,
     Expression<DateTime>? date,
     Expression<bool>? pinned,
+    Expression<int>? words,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -666,6 +709,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
       if (title != null) 'title': title,
       if (date != null) 'date': date,
       if (pinned != null) 'pinned': pinned,
+      if (words != null) 'words': words,
     });
   }
 
@@ -683,6 +727,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Value<String?>? title,
     Value<DateTime?>? date,
     Value<bool>? pinned,
+    Value<int?>? words,
   }) {
     return NotesCompanion(
       id: id ?? this.id,
@@ -698,6 +743,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
       title: title ?? this.title,
       date: date ?? this.date,
       pinned: pinned ?? this.pinned,
+      words: words ?? this.words,
     );
   }
 
@@ -743,6 +789,9 @@ class NotesCompanion extends UpdateCompanion<Note> {
     if (pinned.present) {
       map['pinned'] = Variable<bool>(pinned.value);
     }
+    if (words.present) {
+      map['words'] = Variable<int>(words.value);
+    }
     return map;
   }
 
@@ -761,7 +810,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
           ..write('sha256: $sha256, ')
           ..write('title: $title, ')
           ..write('date: $date, ')
-          ..write('pinned: $pinned')
+          ..write('pinned: $pinned, ')
+          ..write('words: $words')
           ..write(')'))
         .toString();
   }
@@ -1569,7 +1619,8 @@ class NoteLink extends DataClass implements Insertable<NoteLink> {
   /// The id of the linked note, or of the file.
   final int toNote;
 
-  /// How it is named ([LinkKind]): `wiki` (`[[…]]`) or `md` (`[t](p)`), and
+  /// How it is named ([LinkKind]): `wiki` (`[[…]]`) or `md` (`[t](p)`),
+  /// `propNote` or `propNoteMd` for the same in a property (#1588), and
   /// for a file also `html` (`<img src>`), `prop` or `propWiki` (a
   /// property's value).
   final String kind;
@@ -2419,8 +2470,8 @@ class DanglingLink extends DataClass implements Insertable<DanglingLink> {
   /// How the target is named ([LinkKind]), as in [NoteLinks].
   final String kind;
 
-  /// Whether the target was there when the note was read: a file, whose uses
-  /// are kept all the same (#1579).
+  /// Whether it names a file and has an edge to it: kept for when the file
+  /// goes, and not asked about until then (#1579).
   final bool found;
   const DanglingLink({
     required this.noteId,
@@ -3330,6 +3381,7 @@ typedef $$NotesTableCreateCompanionBuilder = NotesCompanion Function({
   Value<String?> title,
   Value<DateTime?> date,
   Value<bool> pinned,
+  Value<int?> words,
 });
 typedef $$NotesTableUpdateCompanionBuilder = NotesCompanion Function({
   Value<int> id,
@@ -3345,6 +3397,7 @@ typedef $$NotesTableUpdateCompanionBuilder = NotesCompanion Function({
   Value<String?> title,
   Value<DateTime?> date,
   Value<bool> pinned,
+  Value<int?> words,
 });
 
 class $$NotesTableFilterComposer
@@ -3418,6 +3471,11 @@ class $$NotesTableFilterComposer
 
   ColumnFilters<bool> get pinned => $composableBuilder(
     column: $table.pinned,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get words => $composableBuilder(
+    column: $table.words,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3495,6 +3553,11 @@ class $$NotesTableOrderingComposer
     column: $table.pinned,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get words => $composableBuilder(
+    column: $table.words,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$NotesTableAnnotationComposer
@@ -3544,6 +3607,9 @@ class $$NotesTableAnnotationComposer
 
   GeneratedColumn<bool> get pinned =>
       $composableBuilder(column: $table.pinned, builder: (column) => column);
+
+  GeneratedColumn<int> get words =>
+      $composableBuilder(column: $table.words, builder: (column) => column);
 }
 
 class $$NotesTableTableManager
@@ -3587,6 +3653,7 @@ class $$NotesTableTableManager
                 Value<String?> title = const Value.absent(),
                 Value<DateTime?> date = const Value.absent(),
                 Value<bool> pinned = const Value.absent(),
+                Value<int?> words = const Value.absent(),
               }) => NotesCompanion(
                 id: id,
                 path: path,
@@ -3601,6 +3668,7 @@ class $$NotesTableTableManager
                 title: title,
                 date: date,
                 pinned: pinned,
+                words: words,
               ),
           createCompanionCallback:
               ({
@@ -3617,6 +3685,7 @@ class $$NotesTableTableManager
                 Value<String?> title = const Value.absent(),
                 Value<DateTime?> date = const Value.absent(),
                 Value<bool> pinned = const Value.absent(),
+                Value<int?> words = const Value.absent(),
               }) => NotesCompanion.insert(
                 id: id,
                 path: path,
@@ -3631,6 +3700,7 @@ class $$NotesTableTableManager
                 title: title,
                 date: date,
                 pinned: pinned,
+                words: words,
               ),
           withReferenceMapper: (p0) => p0
               .map(

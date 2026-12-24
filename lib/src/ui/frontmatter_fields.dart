@@ -27,6 +27,9 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/frontmatter/typed_fields.dart';
+import 'package:niman/src/links/dead_links.dart';
+import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/ui/frontmatter_field_dialog.dart';
 import 'package:niman/src/ui/frontmatter_inline.dart';
 import 'package:niman/src/ui/pointer_density.dart';
@@ -42,12 +45,17 @@ final class FrontmatterFields extends StatefulWidget {
     required this.onRemove,
     required this.open,
     required this.onToggle,
+    this.deadLinks = DeadLinks.none,
     super.key,
   });
 
   /// The note's head — from its first line through the frontmatter block —
   /// which the panel reads the block out of.
   final String note;
+
+  /// The note's links that name nothing: a value that is one is muted, as the
+  /// link is in the text (#1588).
+  final DeadLinks deadLinks;
 
   /// Called with a key and the YAML value to write on its line.
   final void Function(String key, String yamlValue) onSet;
@@ -444,7 +452,10 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
             for (var i = 0; i < field.values.length; i++)
               InputChip(
                 key: _chipKey(field, i),
-                label: Text(field.values[i]),
+                label: Text(
+                  field.values[i],
+                  style: _deadStyle(context, field.values[i]),
+                ),
                 visualDensity: VisualDensity.compact,
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 labelStyle: Theme.of(context).textTheme.bodySmall,
@@ -504,6 +515,7 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
           return FrontmatterInlineValue(
             key: Key('frontmatter-value-${field.key}'),
             value: field.value ?? '',
+            style: _deadStyle(context, field.value),
             date: field.type == FrontmatterFieldType.date,
             startEditing: opens,
             onCommit: (text) => widget.onSet(
@@ -521,11 +533,26 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
               field.value ?? '',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.merge(_deadStyle(context, field.value)),
             ),
           ),
         );
     }
+  }
+
+  /// The colour of a [value] that is a link to nothing, the one the text draws
+  /// it in; null for any other value.
+  TextStyle? _deadStyle(BuildContext context, String? value) {
+    if (value == null || widget.deadLinks.isEmpty) return null;
+    final dead = switch (wholeLinkOf(value)) {
+      WikiLink(:final ref) => widget.deadLinks.wikiIsDead(ref),
+      MarkdownLink(:final href) => widget.deadLinks.hrefIsDead(href),
+      null => false,
+    };
+    return dead
+        ? TextStyle(color: Theme.of(context).colorScheme.outline)
+        : null;
   }
 
   /// [field] written as [type]: a list's items joined into one value, a

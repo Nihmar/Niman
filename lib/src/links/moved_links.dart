@@ -20,7 +20,7 @@ import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_moves.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
-import 'package:niman/src/links/property_files.dart';
+import 'package:niman/src/links/property_links.dart';
 import 'package:niman/src/links/resolver.dart';
 
 /// The links of a note that resolved to a moved file, each with the old path
@@ -54,7 +54,7 @@ final class MovedLinks {
     from: from,
     moves: moves,
     resolver: resolver,
-    properties: propertyFilesOf,
+    properties: propertyLinksOf,
   );
 
   /// The same for the [texts] of the cards of a whiteboard, which stood at
@@ -72,7 +72,7 @@ final class MovedLinks {
     required String from,
     required LinkMoves moves,
     required LinkResolver resolver,
-    List<PropertyFile> Function(String text)? properties,
+    List<PropertyLink> Function(String text)? properties,
   }) async {
     final asked = <LinkQuery>{};
     // A definition's destination is a link's href: what `[text][label]`
@@ -89,15 +89,27 @@ final class MovedLinks {
         }
       }
     }
-    // The pictures in HTML and the properties name files only (#1579).
+    final named = <PropertyLink>[
+      if (properties != null)
+        for (final text in texts) ...properties(text),
+    ];
+    // A property links to a note as the text does (#1588).
+    for (final link in named) {
+      if (link.kind.filesOnly) continue;
+      final query = fileQueryOf(link.target, link.kind, from);
+      if (query != null &&
+          moves.mayName(query.target, markdown: query.markdown)) {
+        asked.add(query);
+      }
+    }
+    // The pictures in HTML and the files of the properties (#1579).
     final uses = <LinkQuery>{};
     if (!moves.files.isEmpty) {
       for (final (target, kind) in [
-        for (final text in texts) ...[
+        for (final text in texts)
           for (final image in htmlImagesOf(text)) (image.src, LinkKind.html),
-          for (final file in properties?.call(text) ?? const <PropertyFile>[])
-            (file.target, file.kind),
-        ],
+        for (final link in named)
+          if (link.kind.filesOnly) (link.target, link.kind),
       ]) {
         final query = fileQueryOf(target, kind, from);
         if (query != null &&
@@ -122,8 +134,9 @@ final class MovedLinks {
     );
   }
 
-  /// The same for what can only name a file — a picture in HTML, a property
-  /// (#1579) — which the same text can name otherwise than a link does.
+  /// The same for what can only name a file — a picture in HTML, a file in a
+  /// property (#1579) — which the same text can name otherwise than a link
+  /// does.
   MovedLinks get files => _files ?? none;
   final MovedLinks? _files;
 

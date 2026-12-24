@@ -35,9 +35,9 @@ LinkQuery? linkQueryOf(ParsedLink link, String from) {
       : (target: target, from: from, markdown: link is MarkdownLink);
 }
 
-/// The file a use of [kind] names by [target] — an `<img src>`, a property's
+/// What an edge of [kind] names by [target] — an `<img src>`, a property's
 /// value — as the resolver is asked about it, written in the note at [from];
-/// null when it is no file of the library (#1579).
+/// null when it is no path of the library (#1579).
 LinkQuery? fileQueryOf(String target, LinkKind kind, String from) =>
     kind.markdown && !namesPath(target)
     ? null

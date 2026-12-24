@@ -36,7 +36,7 @@ fields) — it stores nothing that cannot be reconstructed from disk.
 | `markdown/` | The one Markdown surface ([unified-surface.md](../records/unified-surface.md)): `SourceBuffer`, the block scanner and parser (over the `markdown` AST), the styler, the surface controller, and under `render/` the source view (modes `source` and `live`, the WYSIWYG) and the read view (the preview); `edit/` holds selection, caret motion, input, history and find; `from_html/` turns HTML into Markdown (an EPUB's chapters, captured pages) |
 | `editor/` | What the surface is driven by: the incremental tokenizer (`highlighting.dart`), the Markdown commands (`md_editing.dart`), toolbar and its layout, context menu, find bar, outline, word count, list tally, typewriter and note column |
 | `preview/` | KaTeX math (typesetting, cache, rasterizing), code highlight, image aspect — what the surface draws with |
-| `links/` | Wikilink/Markdown-link parse + resolve (single parse rule shared by editor, preview, indexer) |
+| `links/` | Wikilink/Markdown-link parse + resolve (single parse rule shared by editor, preview, indexer), in properties too |
 | `search/` | FTS query builder (user text is never raw FTS), field/tag queries, excerpts and the contains scan read from the notes, replace |
 | `frontmatter/` | YAML parse, known fields (`title tags date pinned aliases`), field repo |
 | `templates/` | Substitution engine (`engine.dart`), directives, includes, `ask`/`choice` prompts, counters |

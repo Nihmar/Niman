@@ -425,6 +425,7 @@ final class NoteViewParts {
   late final NoteFrontmatterPanel frontmatter = NoteFrontmatterPanel(
     enabled: () => view.options.frontmatterPanel,
     surface: () => session.surface,
+    deadLinks: deadLinks,
     onChanged: () => update(() {}),
     onEdited: () {
       refreshPreview();

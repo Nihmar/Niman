@@ -36,6 +36,9 @@
 ///   follow a file that is not a note and keep the quotes and the brackets
 ///   they were written with. A path is read as a Markdown href is; a
 ///   `[[…]]` in a property is the wikilink it looks like.
+/// * **A link to a note in a property** (`place: "[[Port Cinder]]"`, #1588)
+///   follows as one in the text does, in the quotes it has, or without them
+///   while YAML still reads it.
 /// * **A file that gives way to an identical one** (#1582, [StandIn]) is no
 ///   move: both are there. Its links are written so that they mean the one
 ///   kept while the other still stands: a bare name or a tail both have
@@ -50,7 +53,7 @@ import 'package:niman/src/links/link_moves.dart';
 import 'package:niman/src/links/link_retarget.dart';
 import 'package:niman/src/links/moved_links.dart';
 import 'package:niman/src/links/parser.dart';
-import 'package:niman/src/links/property_files.dart';
+import 'package:niman/src/links/property_links.dart';
 
 export 'package:niman/src/links/link_retarget.dart' show StandIn, hrefFrom;
 
@@ -119,18 +122,24 @@ String rewriteMovedLinks(
     }
   }
   // What only a file can be named by: nothing to look for when notes moved.
-  if (!moves.files.isEmpty) {
-    final files = retarget.forFiles();
+  final files = moves.files.isEmpty ? null : retarget.forFiles();
+  for (final property in propertyLinksOf(source)) {
+    final value = (property.kind.filesOnly ? files : retarget)?.property(
+      property,
+    );
+    if (value != null) {
+      replacements.add((
+        property.start,
+        property.end,
+        property.rewritten(value),
+      ));
+    }
+  }
+  if (files != null) {
     for (final image in htmlImagesOf(source)) {
       final src = files.href(image.src, typed: image.typed);
       if (src != null) {
         replacements.add((image.start, image.end, image.withSrc(src)));
-      }
-    }
-    for (final file in propertyFilesOf(source)) {
-      final value = files.property(file);
-      if (value != null) {
-        replacements.add((file.start, file.end, file.rewritten(value)));
       }
     }
   }

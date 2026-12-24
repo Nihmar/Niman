@@ -1,7 +1,7 @@
 # Projects (#1587)
 
-The plan, written before the code (2026-12-23). Nothing is built yet. The
-screens are in [docs/design/projects](../design/projects/README.md).
+The plan, written before the code (2026-12-23). What is built is told under its
+phase, as *As built*: so far the index (#1588). The screens are in [docs/design/projects](../design/projects/README.md).
 
 A **project** is a folder whose notes work together: a novel with its scenes,
 its characters, its places and its timeline; later a course, a piece of
@@ -50,13 +50,12 @@ is a folder of Markdown that still reads.
   says where a note goes and what it is called (`templates/directives.dart`).
 - The search already filters by `type:`, by any field, by folder (`in:`) and by
   link (`linksto:`).
-- **A link in frontmatter is never a link today**, on purpose and everywhere
-  ([links](../user/links.md)). `pov: "[[Ilde]]"` is text: not indexed, not
-  followed by a rename.
+- **A link in frontmatter was never a link**, on purpose and everywhere, until
+  #1588 ([links](../user/links.md#links-in-properties)).
 - Field values are stored as text (`FrontmatterFields.value`), so numbers and
   dates do not compare.
-- The index does not know how many words a note has; the editor counts them
-  live, and reads `goal:` (#1471).
+- The index did not know how many words a note has until #1588; the editor
+  counts them live, and reads `goal:` (#1471).
 - *One book* makes an EPUB of a folder in **name** order, with its metadata from
   `index.md` ([export](../user/export.md)). A manuscript needs its own order.
 - The `todo` block (#1152) is a fenced query drawn in place: the pattern for
@@ -161,6 +160,28 @@ in, as the ones in the text do, and show in *Links to this note* with the name
 of the field. Words are counted as the editor counts them. It is one schema bump
 and one rescan, **shared with the attachments** (#1579), which read the same
 values for files, and with tasks (#1529): whoever starts first does all of it.
+
+### As built: the index (#1588, 2026-12-24)
+
+- **Every property whose value is a link**, as proposed, not only the declared
+  ones: the index does not depend on the templates. `title`, `aliases` and `tags`
+  stay names.
+- One reader for the notes and the files of the properties,
+  `links/property_links.dart`, which #1579 made for the files. A note has two
+  kinds of edge of its own, `propNote` and `propNoteMd`: they resolve, wait for a
+  missing note and are rewritten by the rules of the links in the text, while a
+  file in a property is still looked for among the files alone.
+- A `[[name.ext]]` is a file by its extension, as in #1579, so a note called
+  `Dr.Who` is written `[[Dr.Who.md]]` there. An extension without a letter is
+  none: `[[2026.12.23]]` is a note.
+- *Links to this note* says the property in the line it shows,
+  `place: [[Port Cinder]]`, so an item of a list has it too, and no row changed.
+- A renamed heading is followed as well: the plan named only the rename and the
+  move of the note.
+- The words are `notes.words`, by the editor's own count (`WordCount.wordsIn`):
+  about 2.5% of the time a note takes to parse.
+- The bump is schema 16. #1579 had landed alone as 15, and the tasks (#1529) are
+  still to do.
 
 **The model and the types (#1589).** The project note, the types and the fields
 above; the Novel type; the *Projects* switch in Features. Off is inert, as for
@@ -348,7 +369,7 @@ These were not put to the owner; each has a proposal.
 
 | Question | Proposal | Before |
 |---|---|---|
-| Are links real only in declared fields, as decided, or in every property? | In every property whose value is a link. An index that depends on the templates has to be redone when a template changes, and the attachments (#1579) already read every property | #1588 |
+| Are links real only in declared fields, as decided, or in every property? | Settled (#1588): in every property whose value is a link. An index that depends on the templates has to be redone when a template changes, and the attachments (#1579) already read every property | #1588 |
 | Is the Projects switch on in a library that never had a project? | On, as every feature is born, with the place under **More** on a phone | #1589 |
 | Do scene titles appear in the exported book? | No, with a switch in the dialog | #1594 |
 | Parts above chapters (`#`) | Read them, in the Manuscript and in the book | #1592 |

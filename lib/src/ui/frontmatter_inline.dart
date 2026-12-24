@@ -21,6 +21,7 @@ final class FrontmatterInlineValue extends StatefulWidget {
     required this.onCommit,
     this.date = false,
     this.startEditing = false,
+    this.style,
     super.key,
   });
 
@@ -35,6 +36,9 @@ final class FrontmatterInlineValue extends StatefulWidget {
 
   /// Whether the field opens at once: a key just added waits for its value.
   final bool startEditing;
+
+  /// What the value's text is drawn with over the row's own style, or null.
+  final TextStyle? style;
 
   @override
   State<FrontmatterInlineValue> createState() => _FrontmatterInlineValueState();
@@ -89,7 +93,7 @@ final class _FrontmatterInlineValueState extends State<FrontmatterInlineValue> {
           widget.value,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: style,
+          style: style?.merge(widget.style),
         ),
       ),
     );

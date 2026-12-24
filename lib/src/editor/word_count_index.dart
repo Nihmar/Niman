@@ -69,6 +69,16 @@ final class WordCount {
     return end < 0 ? 0 : end + 1;
   }
 
+  /// How many words [buffer] holds, the count of [adopt] with nothing kept for
+  /// an edit to follow: what the index records of a note (#1588).
+  static int wordsIn(SourceBuffer buffer) {
+    var words = 0;
+    for (var line = _frontLines(buffer); line < buffer.lineCount; line++) {
+      words += wordsOfLine(buffer.lineAt(line));
+    }
+    return words;
+  }
+
   /// The word count of [buffer], worked out line by line.
   ///
   /// Called on a buffer nothing edits meanwhile: the lines are read once, in
