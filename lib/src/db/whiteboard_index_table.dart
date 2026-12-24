@@ -49,18 +49,39 @@ const String _fill =
     'INSERT OR IGNORE INTO $whiteboardIndexTable (id, state) '
     'SELECT id, $whiteboardWaiting FROM notes WHERE $_isWhiteboard';
 
-const List<String> _statements = [
-  _createTable,
-  _addTrigger,
-  _dropTrigger,
-  _changeTrigger,
-  _fill,
-];
+/// Whether the file has the queue.
+Future<bool> hasWhiteboardIndex(DatabaseConnectionUser db) async {
+  final rows = await db
+      .customSelect(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' "
+        "AND name = '$whiteboardIndexTable'",
+      )
+      .get();
+  return rows.isNotEmpty;
+}
 
-/// Makes the queue and its triggers, and queues every whiteboard of a file
-/// from before them. A no-op where they exist.
-Future<void> ensureWhiteboardIndex(DatabaseConnectionUser db) async {
-  for (final statement in _statements) {
+/// Makes the queue and its triggers on a file whose `notes` is empty: a new
+/// one. Each statement is a no-op where its object exists.
+Future<void> createWhiteboardIndex(DatabaseConnectionUser db) async {
+  for (final statement in [
+    _createTable,
+    _addTrigger,
+    _dropTrigger,
+    _changeTrigger,
+  ]) {
     await db.customStatement(statement);
   }
+}
+
+/// Makes the queue and its triggers on a file from before them, and queues
+/// every whiteboard it holds, in one transaction, so no write falls between
+/// the two; nothing where they are. The rows on hand are read once in the life
+/// of a file: finding the whiteboards among them reads all of them.
+Future<void> ensureWhiteboardIndex(GeneratedDatabase db) async {
+  if (await hasWhiteboardIndex(db)) return;
+  await db.transaction(() async {
+    if (await hasWhiteboardIndex(db)) return;
+    await createWhiteboardIndex(db);
+    await db.customStatement(_fill);
+  });
 }

@@ -1,5 +1,6 @@
 // #1612: whiteboards are read into the link index, follow a rename or a
 // move through their byte-preserving edits, and say what they mention.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show Variable;
@@ -236,5 +237,343 @@ void main() {
     await ops.writer.indexed;
     final doc = WhiteboardDocument.parse(read('Sharp.canvas'));
     expect(doc.node('f')!.file, 'Notes/C# tricks.md');
+  });
+
+  group('where the path of a card is looked up', () {
+    /// A whiteboard whose cards name [files], in order: `c0`, `c1`…
+    String cards(List<String> files) => jsonEncode({
+      'nodes': [
+        for (final (i, file) in files.indexed)
+          {
+            'id': 'c$i',
+            'type': 'file',
+            'file': file,
+            'x': i * 100,
+            'y': 0,
+            'width': 90,
+            'height': 60,
+          },
+      ],
+      'edges': <Object>[],
+    });
+
+    /// Who the file at [target] is named by, whatever the kind.
+    Future<List<String>> namedBy(String target) async => [
+      for (final link in await linksTo(target)) link.split(' ').first,
+    ];
+
+    test('is the root of the library, before anything beside it', () async {
+      write('notes/a.md', '# A\n');
+      write('boards/notes/a.md', '# Another\n');
+      write('boards/w.canvas', cards(['notes/a.md']));
+      await indexer.fullScan(root.path);
+      expect(await namedBy('notes/a.md'), ['boards/w.canvas']);
+      expect(await namedBy('boards/notes/a.md'), isEmpty);
+    });
+
+    test('else the file nearest to the whiteboard that ends with it: a '
+        'library that is a folder above the vault', () async {
+      write('Old/notes/a.md', '# Old\n');
+      write('Vault/notes/a.md', '# A\n');
+      write('Vault/boards/w.canvas', cards(['notes/a.md', 'a.md']));
+      await indexer.fullScan(root.path);
+      expect(await namedBy('Vault/notes/a.md'), ['Vault/boards/w.canvas']);
+      expect(await namedBy('Old/notes/a.md'), isEmpty);
+      expect(
+        await resolveCanvasFiles(
+          ['notes/a.md'],
+          LinkResolver(db),
+          whiteboardPath: 'Old/w.canvas',
+        ),
+        {'notes/a.md': 'Old/notes/a.md'},
+      );
+    });
+
+    test('is a path: an alias is no answer', () async {
+      write('notes/b.md', '---\naliases: [a]\n---\n# B\n');
+      write('w.canvas', cards(['a.md']));
+      await indexer.fullScan(root.path);
+      expect(await namedBy('notes/b.md'), isEmpty);
+    });
+
+    test('a waiting card is never looked for beside its whiteboard', () async {
+      write('boards/w.canvas', cards(['notes/a.md']));
+      await indexer.fullScan(root.path);
+      write('notes/a.md', '# A\n');
+      write('boards/notes/a.md', '# Another\n');
+      await indexer.applyEvents(root.path, [
+        p.join(root.path, 'boards', 'notes'),
+        p.join(root.path, 'notes'),
+      ]);
+      expect(await namedBy('notes/a.md'), ['boards/w.canvas']);
+      expect(await namedBy('boards/notes/a.md'), isEmpty);
+    });
+
+    test('a file made at the very path takes the card from one that only '
+        'ends with it', () async {
+      write('Vault/notes/a.md', '# A\n');
+      write('Vault/w.canvas', cards(['notes/a.md']));
+      await indexer.fullScan(root.path);
+      expect(await namedBy('Vault/notes/a.md'), ['Vault/w.canvas']);
+      write('notes/a.md', '# The one\n');
+      await indexer.applyEvents(root.path, [p.join(root.path, 'notes')]);
+      expect(await namedBy('notes/a.md'), ['Vault/w.canvas']);
+      expect(await namedBy('Vault/notes/a.md'), isEmpty);
+      // And gives it back when it goes.
+      await ops.delete('notes/a.md');
+      await ops.writer.indexed;
+      expect(await namedBy('Vault/notes/a.md'), ['Vault/w.canvas']);
+    });
+
+    test('a note restored from the trash finds its cards and the links in '
+        'the texts again', () async {
+      await setUpBoard();
+      final before = await linksTo('Notes/Other.md');
+      await ops.delete('Notes/Other.md');
+      await ops.writer.indexed;
+      final item = (await ops.trashItems()).single;
+      await ops.restoreTrash(item.name);
+      await ops.writer.indexed;
+      expect(await linksTo('Notes/Other.md'), before);
+    });
+
+    test('a whole folder restored from the trash finds its cards', () async {
+      await setUpBoard();
+      await ops.delete('Notes');
+      final item = (await ops.trashItems()).single;
+      await ops.restoreTrash(item.name);
+      await ops.writer.indexed;
+      expect(
+        await namedBy('Notes/Other.md'),
+        containsAll(['Board.canvas', 'Notes/Other.canvas']),
+      );
+    });
+  });
+
+  group('the queue of the whiteboards to read', () {
+    Future<List<String>> waiting() async => [
+      for (final row
+          in await db
+              .customSelect(
+                'SELECT n.path AS path FROM whiteboard_index w '
+                'JOIN notes n ON n.id = w.id WHERE w.state = 0 ORDER BY n.path',
+              )
+              .get())
+        row.read<String>('path'),
+    ];
+
+    /// A whiteboard with one card, of [file].
+    String card(String file) =>
+        '{"nodes":[{"id":"f","type":"file","file":"$file",'
+        '"x":0,"y":0,"width":10,"height":10}],"edges":[]}';
+
+    test('keeps one that could not be read, and its links', () async {
+      await setUpBoard();
+      final before = await linksTo('Notes/Other.md');
+      await db.customStatement('UPDATE whiteboard_index SET state = 0');
+      // A folder where the file was: it cannot be read, as one that another
+      // program holds.
+      final file = File(p.join(root.path, 'Board.canvas'))..deleteSync();
+      final folder = Directory(file.path)..createSync();
+      await indexer.refreshWhiteboards(root.path);
+      expect(await waiting(), ['Board.canvas']);
+      expect(await linksTo('Notes/Other.md'), before);
+      folder.deleteSync();
+      write('Board.canvas', card('Notes/Other.md'));
+      await indexer.refreshWhiteboards(root.path);
+      expect(await waiting(), isEmpty);
+      expect(await linksTo('Notes/Other.md'), [
+        'Board.canvas canvasFile',
+        'Notes/Other.canvas canvasFile',
+      ]);
+    });
+
+    test('is done with a file that is no JSON Canvas', () async {
+      write('Bad.canvas', '{"nodes": [');
+      File(p.join(root.path, 'Bytes.canvas')).writeAsBytesSync([0xFF, 0x00]);
+      await indexer.fullScan(root.path);
+      expect(await waiting(), isEmpty);
+    });
+
+    test('is made on an index file from before it', () async {
+      await setUpBoard();
+      for (final trigger in ['add', 'drop', 'change']) {
+        await db.customStatement('DROP TRIGGER whiteboard_index_$trigger');
+      }
+      await db.customStatement('DROP TABLE whiteboard_index');
+      await db.customStatement("DELETE FROM note_links WHERE kind <> 'wiki'");
+      // A write before the library has made the queue is no failure.
+      final fresh = Indexer(db);
+      write('New.md', '# New\n');
+      await fresh.applyEvents(root.path, [p.join(root.path, 'New.md')]);
+      await fresh.refreshWhiteboards(root.path);
+      expect(await waiting(), isEmpty);
+      expect(await linksTo('Notes/Other.md'), hasLength(4));
+      write('Later.canvas', card('New.md'));
+      await fresh.applyEvents(root.path, [p.join(root.path, 'Later.canvas')]);
+      expect(await linksTo('New.md'), ['Later.canvas canvasFile']);
+    });
+
+    test('follows a whiteboard renamed, trashed and restored, and one that '
+        'becomes a text', () async {
+      await setUpBoard();
+      await ops.rename('Board.canvas', 'Plan');
+      await ops.writer.indexed;
+      expect(
+        await linksTo('Notes/Other.md'),
+        contains('Plan.canvas canvasFile'),
+      );
+      expect(
+        await linksTo('Notes/Other.md'),
+        isNot(contains(startsWith('Board'))),
+      );
+      await ops.delete('Plan.canvas');
+      expect(await linksTo('Notes/Other.md'), [
+        'Notes/Other.canvas canvasFile',
+      ]);
+      await ops.restoreTrash((await ops.trashItems()).single.name);
+      expect(
+        await linksTo('Notes/Other.md'),
+        contains('Plan.canvas canvasFile'),
+      );
+      File(p.join(root.path, 'Plan.canvas'))
+          .renameSync(p.join(root.path, 'Plan.txt'));
+      await indexer.applyEvents(root.path, [
+        p.join(root.path, 'Plan.canvas'),
+        p.join(root.path, 'Plan.txt'),
+      ]);
+      expect(await linksTo('Notes/Other.md'), [
+        'Notes/Other.canvas canvasFile',
+      ]);
+      final rows = await db
+          .customSelect('SELECT count(*) AS c FROM whiteboard_index')
+          .getSingle();
+      expect(rows.read<int>('c'), 1);
+    });
+
+    test(
+      'a folder that moves keeps its whiteboards out of the notes',
+      () async {
+        write('a.md', '# A\n');
+        write('In/w.canvas', card('a.md'));
+        write('In/Deep/v.canvas', card('Gone.md'));
+        await indexer.fullScan(root.path);
+        await ops.rename('In', 'Out');
+        await ops.writer.indexed;
+        expect(await linksTo('a.md'), ['Out/w.canvas canvasFile']);
+        expect(await waiting(), isEmpty);
+        final fts = await db
+            .customSelect(
+              'SELECT n.path AS path FROM notes_fts f '
+              'JOIN notes n ON n.id = f.rowid ORDER BY n.path',
+            )
+            .get();
+        expect([for (final row in fts) row.read<String>('path')], ['a.md']);
+      },
+    );
+
+    test('a folder that takes the name a card waits for answers it', () async {
+      write('Old/a.md', '# A\n');
+      write('w.canvas', card('New/a.md'));
+      await indexer.fullScan(root.path);
+      expect(await linksTo('New/a.md'), isEmpty);
+      await ops.rename('Old', 'New');
+      await ops.writer.indexed;
+      expect(await linksTo('New/a.md'), ['w.canvas canvasFile']);
+    });
+
+    test('a note that moves where a card waits for it answers it', () async {
+      write('b/other.md', '# O\n');
+      write('x.md', '# X\n');
+      write('w.canvas', card('b/x.md'));
+      await indexer.fullScan(root.path);
+      await ops.move('x.md', 'b');
+      await ops.writer.indexed;
+      expect(await linksTo('b/x.md'), ['w.canvas canvasFile']);
+    });
+
+    test('what names a whiteboard finds it again when it comes back', () async {
+      write('Note.md', '![[Board.canvas]]\n');
+      await setUpBoard();
+      expect(await linksTo('Board.canvas'), ['Note.md wiki']);
+      await ops.delete('Board.canvas');
+      await ops.restoreTrash((await ops.trashItems()).single.name);
+      expect(await linksTo('Board.canvas'), ['Note.md wiki']);
+    });
+
+    test('tells of the links it wrote', () async {
+      write('a.md', '# A\n');
+      write('w.canvas', card('a.md'));
+      await indexer.fullScan(root.path);
+      var told = 0;
+      indexer.onChanged = (_) => told++;
+      write('w.canvas', '{"nodes":[],"edges":[]}');
+      await indexer.rescanFiles(root.path, [p.join(root.path, 'w.canvas')]);
+      expect(told, greaterThan(0));
+      expect(await linksTo('a.md'), isEmpty);
+    });
+
+    test('a save waits for its own whiteboard and no other', () async {
+      write('a.md', '# A\n');
+      for (var i = 0; i < 40; i++) {
+        write('w$i.canvas', card('a.md'));
+      }
+      await indexer.fullScan(root.path);
+      await db.customStatement('UPDATE whiteboard_index SET state = 0');
+      await indexer.rescanFiles(root.path, [p.join(root.path, 'w3.canvas')]);
+      expect(await waiting(), hasLength(39));
+      await indexer.rescanFiles(root.path, [p.join(root.path, 'a.md')]);
+      expect(await waiting(), hasLength(39));
+      await indexer.refreshWhiteboards(root.path);
+      expect(await waiting(), isEmpty);
+    });
+
+    test('a note saved in its place reads no whiteboard again', () async {
+      await setUpBoard();
+      await ops.saveNote('Notes/Other.md', '# Other\n\nMore\n', editSession: 1);
+      await ops.writer.indexed;
+      final states = await db
+          .customSelect('SELECT id FROM whiteboard_index WHERE state = 0')
+          .get();
+      expect(states, isEmpty);
+    });
+  });
+
+  Map<String, Object> node(
+    String id,
+    String type,
+    Map<String, Object> fields, {
+    List<int> box = const [0, 0, 10, 10],
+  }) => {
+    'id': id,
+    'type': type,
+    ...fields,
+    'x': box[0],
+    'y': box[1],
+    'width': box[2],
+    'height': box[3],
+  };
+
+  String board(List<Map<String, Object>> nodes) =>
+      jsonEncode({'nodes': nodes, 'edges': <Object>[]});
+
+  test('the links of a text card are those a note with its text has', () async {
+    const text =
+        'See [[a]] and `[[b]]`\r\n\r\n```\r\n[[b]]\r\n```\r\n'
+        '[c][r]\r\n\r\n[r]: c.md';
+    for (final name in ['a', 'b', 'c']) {
+      write('$name.md', '# $name\n');
+    }
+    write('Same.md', text);
+    write(
+      'w.canvas',
+      board([
+        node('t', 'text', {'text': text}),
+      ]),
+    );
+    await indexer.fullScan(root.path);
+    expect(await linksTo('a.md'), ['Same.md wiki', 'w.canvas canvasWiki']);
+    expect(await linksTo('b.md'), isEmpty);
+    expect(await linksTo('c.md'), ['Same.md md', 'w.canvas canvasMd']);
   });
 }

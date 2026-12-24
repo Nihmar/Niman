@@ -559,7 +559,7 @@ class IndexDatabase extends _$IndexDatabase {
     await tag_counts.createTagCounts(db);
     await stem_trigrams.createStemTrigrams(db);
     await shelf.createShelfBooks(db);
-    await whiteboard.ensureWhiteboardIndex(db);
+    await whiteboard.createWhiteboardIndex(db);
   }
 
   @override
