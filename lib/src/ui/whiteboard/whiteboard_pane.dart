@@ -15,12 +15,12 @@ import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_card_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_sources.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_chrome.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_list_view.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_note_picker.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_painters.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_text_dialog.dart';
@@ -32,8 +32,8 @@ import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:path/path.dart' as p;
 
-part 'whiteboard_pane_editing.dart';
 part 'whiteboard_pane_commands.dart';
+part 'whiteboard_pane_editing.dart';
 
 /// A whiteboard file's surface, reading and saving it as the library's notes
 /// do.
