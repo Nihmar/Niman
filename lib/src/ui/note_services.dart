@@ -45,6 +45,7 @@ final class NoteServices {
     this.readClipboardHtml,
     this.onOpenNote,
     this.findNotes,
+    this.recentFiles,
     this.bookAt,
     this.bookCovers,
     this.keepFindOptions,
@@ -160,9 +161,13 @@ final class NoteServices {
   /// heading; the shell implements it (T-M3-07).
   final void Function(String path, String? anchor)? onOpenNote;
 
-  /// Finds notes by name, alias or title for the whiteboard note picker
-  /// (#1610); null offers no picker.
+  /// Finds the library's files, notes and others, by name, alias or title for
+  /// the whiteboard's picker (#1610); null offers no picker.
   final Future<List<String>> Function(String query)? findNotes;
+
+  /// The files changed last, which that picker lists before anything is
+  /// typed; null lists none.
+  final Future<List<String>> Function()? recentFiles;
 
   /// The book at a library-relative path as the Shelf knows it, for a
   /// whiteboard's card (#1609); null where there is no Shelf.

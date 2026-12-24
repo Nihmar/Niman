@@ -3,6 +3,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,11 +14,14 @@ import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/file_family.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_add_sheet.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_file.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_sources.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_file_panel.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_markdown.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_note_picker.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_picture.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
@@ -772,6 +776,259 @@ void main() {
       );
       expect(scroll.position.maxScrollExtent, greaterThan(200));
     });
+  });
+
+  group('adding a card', () {
+    Future<void> panel(
+      WidgetTester tester, {
+      required List<String> found,
+      required List<String> picked,
+      List<String> recent = const [],
+      Set<String> present = const {},
+      String? exclude,
+      bool draggable = false,
+      List<String>? asked,
+      List<String>? dropped,
+      Size size = const Size(360, 400),
+      double textScale = 1,
+    }) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: MediaQuery.withClampedTextScaling(
+              minScaleFactor: textScale,
+              maxScaleFactor: textScale,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox.fromSize(
+                    size: size,
+                    child: WhiteboardFilePanel(
+                      find: (query) async {
+                        asked?.add(query);
+                        return query.isEmpty ? const [] : found;
+                      },
+                      recent: () async => recent,
+                      present: present,
+                      exclude: exclude,
+                      draggable: draggable,
+                      onPicked: picked.add,
+                    ),
+                  ),
+                  if (dropped != null)
+                    Expanded(
+                      child: DragTarget<List<String>>(
+                        onAcceptWithDetails: (details) =>
+                            dropped.addAll(details.data),
+                        builder: (_, _, _) => const SizedBox(
+                          key: Key('surface'),
+                          width: 300,
+                          height: 100,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    final search = find.byKey(const Key('whiteboard-note-search'));
+    Future<void> type(WidgetTester tester, String text) async {
+      await tester.enterText(search, text);
+      // The pause the panel waits for before it asks.
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('notes and files are found, the open whiteboard is not', (
+      tester,
+    ) async {
+      final picked = <String>[];
+      await panel(
+        tester,
+        found: ['Travel/Loop.md', 'pics/loop.jpg', 'My.canvas', 'Loop.canvas'],
+        recent: ['Diary.md'],
+        exclude: 'My.canvas',
+        picked: picked,
+      );
+      expect(find.text('Diary'), findsOneWidget);
+      await type(tester, 'loop');
+      expect(find.text('Diary'), findsNothing);
+      expect(find.text('Loop'), findsOneWidget);
+      expect(find.text('Travel'), findsOneWidget);
+      expect(find.text('Loop.canvas'), findsOneWidget);
+      expect(find.text('My.canvas'), findsNothing);
+      expect(find.byIcon(FileFamily.image.outline), findsOneWidget);
+      await tester.tap(find.text('loop.jpg'));
+      expect(picked, ['pics/loop.jpg']);
+    });
+
+    testWidgets('one already here is said in words', (tester) async {
+      final handle = tester.ensureSemantics();
+      await panel(
+        tester,
+        found: ['Loop.md', 'Costs.md'],
+        present: {'Loop.md'},
+        picked: [],
+      );
+      await type(tester, 'xx');
+      expect(
+        tester.getSemantics(find.text('Loop')).label,
+        contains(AppStrings.whiteboardAlreadyHere),
+      );
+      expect(
+        tester.getSemantics(find.text('Costs')).label,
+        isNot(contains(AppStrings.whiteboardAlreadyHere)),
+      );
+      handle.dispose();
+    });
+
+    testWidgets('the arrows and Enter choose, the field keeps the focus', (
+      tester,
+    ) async {
+      final picked = <String>[];
+      final asked = <String>[];
+      await panel(
+        tester,
+        found: [for (var i = 0; i < 40; i++) 'n$i.md'],
+        picked: picked,
+        asked: asked,
+      );
+      await type(tester, 'nn');
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pumpAndSettle();
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(picked, ['n2.md']);
+      expect(tester.testTextInput.hasAnyClients, isTrue);
+      // Up from the first is the last, brought into view.
+      for (var i = 0; i < 3; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('n39'), findsOneWidget);
+      // Enter before the pause is over is about the text just typed.
+      asked.clear();
+      await tester.enterText(search, 'other');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(asked, ['other']);
+      expect(picked.last, 'n0.md');
+    });
+
+    testWidgets('nothing found says so', (tester) async {
+      await panel(tester, found: const [], picked: []);
+      expect(find.byKey(const Key('whiteboard-note-none')), findsNothing);
+      await type(tester, 'xx');
+      expect(find.text(AppStrings.searchNoMatches), findsOneWidget);
+    });
+
+    testWidgets('beside the surface a row is dragged as a tree row is', (
+      tester,
+    ) async {
+      final dropped = <String>[];
+      final picked = <String>[];
+      await panel(
+        tester,
+        found: const [],
+        recent: ['Travel/Loop.md'],
+        draggable: true,
+        picked: picked,
+        dropped: dropped,
+      );
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.text('Loop')),
+        kind: PointerDeviceKind.mouse,
+      );
+      await gesture.moveBy(const Offset(0, 40));
+      await gesture.moveTo(tester.getCenter(find.byKey(const Key('surface'))));
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(dropped, ['Travel/Loop.md']);
+      expect(picked, isEmpty);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('fits a phone with large text', (tester) async {
+      await panel(
+        tester,
+        found: ['${'long ' * 30}.pdf', 'a/${'deep/' * 30}b.md'],
+        present: {'${'long ' * 30}.pdf'},
+        picked: [],
+        textScale: 2.5,
+      );
+      await type(tester, 'xx');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('the dialog says what it is for and answers', (tester) async {
+      late BuildContext context;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (inner) {
+              context = inner;
+              return const Scaffold();
+            },
+          ),
+        ),
+      );
+      final answer = showWhiteboardNotePicker(
+        context,
+        findNotes: (_) async => ['Loop.md'],
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.whiteboardAddFromLibrary), findsOneWidget);
+      await tester.tap(find.text('Loop'));
+      await tester.pumpAndSettle();
+      expect(await answer, 'Loop.md');
+    });
+
+    for (final desktop in [true, false]) {
+      testWidgets('is chosen by kind, desktop $desktop', (tester) async {
+        tester.view
+          ..devicePixelRatio = 1
+          ..physicalSize = const Size(360, 640);
+        addTearDown(tester.view.reset);
+        WhiteboardAddKind? chosen;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(visualDensity: VisualDensity.standard),
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () async => chosen = await showWhiteboardAddSheet(
+                    context,
+                    desktop: desktop,
+                  ),
+                  child: const Text('Add'),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Add'));
+        await tester.pumpAndSettle();
+        expect(
+          find.byType(BottomSheet),
+          desktop ? findsNothing : findsOneWidget,
+        );
+        expect(find.text(AppStrings.whiteboardAddHere), findsOneWidget);
+        for (final kind in WhiteboardAddKind.values) {
+          expect(
+            find.byKey(Key('whiteboard-add-${kind.name}')),
+            findsOneWidget,
+          );
+        }
+        await tester.tap(find.byKey(const Key('whiteboard-add-newNote')));
+        await tester.pumpAndSettle();
+        expect(chosen, WhiteboardAddKind.newNote);
+      });
+    }
   });
 
   group('sizes', () {

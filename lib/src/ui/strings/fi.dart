@@ -6370,6 +6370,34 @@ final class FinnishStrings extends Strings {
   @override
   String get whiteboardLookFor => 'Look for it';
   @override
+  String whiteboardInGroup(String group) => 'In $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Arrow to $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Arrow from $names';
+  @override
+  String whiteboardArrowBoth(String names) => 'Arrow both ways with $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Line to $names';
+  @override
+  String get whiteboardConnectCard => 'Connect to another card';
+  @override
+  String get whiteboardMoveToGroup => 'Move to another group';
+  @override
+  String get whiteboardAddToGroup => 'Add a card here';
+  @override
+  String get whiteboardAddHere => 'Add in the middle of the screen';
+  @override
+  String get whiteboardAddLibraryNote => 'Note of the library';
+  @override
+  String get whiteboardAddSystemFile => 'Picture or file';
+  @override
+  String get whiteboardAddFromLibrary => 'Add a note or a file';
+  @override
+  String get whiteboardFindFile => 'Search notes and files';
+  @override
+  String get whiteboardAlreadyHere => 'Already on this whiteboard';
+  @override
   String get whiteboardEditText => 'Edit the text';
   @override
   String get whiteboardFileMissing => 'File not found';

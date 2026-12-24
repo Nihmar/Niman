@@ -296,6 +296,8 @@ extension _WhiteboardEditing on _WhiteboardPaneState {
     final path = await showWhiteboardNotePicker(
       context,
       findNotes: widget.services.findNotes,
+      recent: widget.services.recentFiles,
+      exclude: widget.libraryPath,
       present: {
         for (final node in doc?.nodes ?? const <WhiteboardNode>[])
           if (node.isFile && node.file != null) node.file!,
@@ -417,6 +419,9 @@ extension _WhiteboardEditing on _WhiteboardPaneState {
     final path = await showWhiteboardNotePicker(
       context,
       findNotes: widget.services.findNotes,
+      recent: widget.services.recentFiles,
+      exclude: widget.libraryPath,
+      title: AppStrings.whiteboardLookFor,
     );
     if (path == null || !mounted) return;
     final text = _session.text;

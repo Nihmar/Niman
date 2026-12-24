@@ -6401,6 +6401,35 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardLookFor => 'Look for it';
   @override
+  String whiteboardInGroup(String group) => 'In $group';
+  @override
+  String whiteboardArrowTo(String names) => 'Freccia verso $names';
+  @override
+  String whiteboardArrowFrom(String names) => 'Freccia da $names';
+  @override
+  String whiteboardArrowBoth(String names) =>
+      'Freccia nei due sensi con $names';
+  @override
+  String whiteboardArrowLine(String names) => 'Linea verso $names';
+  @override
+  String get whiteboardConnectCard => "Collega a un'altra scheda";
+  @override
+  String get whiteboardMoveToGroup => 'Sposta in un altro gruppo';
+  @override
+  String get whiteboardAddToGroup => 'Aggiungi una scheda qui';
+  @override
+  String get whiteboardAddHere => 'Aggiungi al centro dello schermo';
+  @override
+  String get whiteboardAddLibraryNote => 'Nota della libreria';
+  @override
+  String get whiteboardAddSystemFile => 'Immagine o file';
+  @override
+  String get whiteboardAddFromLibrary => 'Aggiungi una nota o un file';
+  @override
+  String get whiteboardFindFile => 'Cerca note e file';
+  @override
+  String get whiteboardAlreadyHere => 'Già su questa lavagna';
+  @override
   String get whiteboardEditText => 'Modifica il testo';
   @override
   String get whiteboardFileMissing => 'File non trovato';

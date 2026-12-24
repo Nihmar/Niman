@@ -3030,6 +3030,23 @@ final class AppStrings {
   static String get whiteboardOutsideGroups => _s.whiteboardOutsideGroups;
   static String get whiteboardNoteMissing => _s.whiteboardNoteMissing;
   static String get whiteboardLookFor => _s.whiteboardLookFor;
+  static String whiteboardInGroup(String group) => _s.whiteboardInGroup(group);
+  static String whiteboardArrowTo(String names) => _s.whiteboardArrowTo(names);
+  static String whiteboardArrowFrom(String names) =>
+      _s.whiteboardArrowFrom(names);
+  static String whiteboardArrowBoth(String names) =>
+      _s.whiteboardArrowBoth(names);
+  static String whiteboardArrowLine(String names) =>
+      _s.whiteboardArrowLine(names);
+  static String get whiteboardConnectCard => _s.whiteboardConnectCard;
+  static String get whiteboardMoveToGroup => _s.whiteboardMoveToGroup;
+  static String get whiteboardAddToGroup => _s.whiteboardAddToGroup;
+  static String get whiteboardAddHere => _s.whiteboardAddHere;
+  static String get whiteboardAddLibraryNote => _s.whiteboardAddLibraryNote;
+  static String get whiteboardAddSystemFile => _s.whiteboardAddSystemFile;
+  static String get whiteboardAddFromLibrary => _s.whiteboardAddFromLibrary;
+  static String get whiteboardFindFile => _s.whiteboardFindFile;
+  static String get whiteboardAlreadyHere => _s.whiteboardAlreadyHere;
   static String get whiteboardEditText => _s.whiteboardEditText;
   static String get whiteboardFileMissing => _s.whiteboardFileMissing;
   static String get whiteboardKindText => _s.whiteboardKindText;
