@@ -5,6 +5,9 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/activity/activity_recorder.dart';
 import 'package:niman/src/attachments/library_attachments.dart';
+import 'package:niman/src/attachments/unused/unused_attachments.dart';
+import 'package:niman/src/attachments/unused/unused_check.dart'
+    show IndexSettled;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
@@ -111,13 +114,14 @@ final class OpenLibrarySettings {
   /// their reader; [opening] is false for a rebuild of the index, which is
   /// not an open. [shelf] is the library's index for the books of the
   /// Shelf (#1522) and for the attachments (#1580); without it the library
-  /// has neither.
+  /// has neither. [settled] waits for that index to be up with the disk.
   Future<LibraryConfigRepo> attach(
     String abs,
     AppDatabase appDb, {
     required bool opening,
     Future<void> Function(String root, List<String> files) wrote = _told,
     ShelfIndex? shelf,
+    IndexSettled? settled,
   }) async {
     // Whether this open is a library being created: a folder with no
     // settings file, asked before the seed below can write one (#1109). A
@@ -173,7 +177,18 @@ final class OpenLibrarySettings {
           );
     _attachments = shelf == null
         ? null
-        : LibraryAttachments(root: abs, index: shelf);
+        : LibraryAttachments(
+            root: abs,
+            index: shelf,
+            unused: settled == null
+                ? null
+                : UnusedAttachments(
+                    root: abs,
+                    db: shelf.index,
+                    config: config,
+                    settled: settled,
+                  ),
+          );
     _catalogs?.close();
     final catalogs = _catalogs = CatalogService(
       libraryPath: abs,

@@ -9,6 +9,7 @@ import 'package:niman/src/attachments/duplicates/duplicate_finder.dart';
 import 'package:niman/src/attachments/duplicates/duplicate_report.dart';
 import 'package:niman/src/attachments/duplicates/duplicate_stop.dart';
 import 'package:niman/src/attachments/thumbnails/attachment_thumbnails.dart';
+import 'package:niman/src/attachments/unused/unused_files.dart';
 import 'package:niman/src/db/attachments_table.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/shelf/library_shelf.dart' show ShelfIndex;
@@ -30,6 +31,7 @@ final class LibraryAttachments extends ChangeNotifier {
     required this.root,
     required ShelfIndex index,
     AttachmentThumbnails? thumbnails,
+    this.unused,
     FindDuplicates? findDuplicates,
     this._timer = Timer.new,
   }) : findDuplicates =
@@ -46,6 +48,10 @@ final class LibraryAttachments extends ChangeNotifier {
 
   /// What the manager reads from the index, once [ready] has completed.
   final AttachmentQueries queries;
+
+  /// What tells the files nothing uses (#1581); null where they are not
+  /// offered.
+  final UnusedFiles? unused;
 
   /// Finds the identical files (#1582), reading only what it did not read
   /// before.
@@ -87,6 +93,7 @@ final class LibraryAttachments extends ChangeNotifier {
     _announcing?.cancel();
     unawaited(_changed.cancel());
     thumbnails.close();
+    unused?.dispose();
     super.dispose();
   }
 }
