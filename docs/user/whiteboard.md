@@ -33,37 +33,80 @@ pictures when near; titles midway; patches of colour when far. A group is the
 area it covers, with its name at the corner.
 
 - **Text cards** show their Markdown. A tap selects one; a second tap edits its
-  text in place, saving through the library's write path. **Edit** in the bar
-  does the same.
+  text in place, saving through the library's write path.
 - **Note cards** show the note's name and the start of its text. A tap selects
   one; a second tap opens the note. A picture card shows the picture. A card
   whose note is gone says **Note not found** and **Look for it** chooses the
   note again.
-- **Link cards** show their address and open it in the browser.
-- **Groups** sit behind the cards inside them; drag one to move its cards too.
-- **Arrows** are drawn under the cards with their labels and colours. Select a
-  card and drag from a point on its edge to another card, or use **Connect**
-  in the bar and tap the second card; on the List the arrows are written out
-  under the card they touch.
+- **Web pages** show their address; a second tap opens it in the browser.
+- **Groups** lie under the cards, the larger ones lower. A tap on a group's name
+  or on its bare area selects it. A group moves with everything inside it, the
+  groups within it too.
+- **Arrows** run from the side of a card to the side of another and follow the
+  cards while they are dragged. A tap near the line selects one, to give it a
+  **label**, a **colour** and a **head** at the start or at the end, or to
+  delete it.
 
-**Add text card**, **Add note**, **Add link** and **Add group** at the foot add
-cards in the middle of the view; a double tap on bare surface adds a text card
-there, dragging a row from the tree adds it, and pasting text adds a card with
-it. A selected card is dragged (snapping to the grid; hold `Alt` to move
-freely), resized from its corner points, coloured, brought to the front or
-sent to the back, copied into a note with **Turn into a note**, and deleted.
-Several cards are selected with `Ctrl`/`Cmd` and a tap.
+### Adding cards
 
-The **keyboard** does the same: `Tab` moves through the cards in reading order,
-the arrow keys move the selected cards (`Shift` for one unit), `Delete` removes
-them, `Ctrl`/`Cmd`+`Z` undoes and `Ctrl`/`Cmd`+`Shift`+`Z` (or `Y`) redoes.
-**Undo** and **Redo** in the bar do the same.
+The bar at the foot — the **Add** button on a phone and a tablet — adds a text
+card, a note or a file of the library, a new note, a picture or a file of the
+device, a web page and a group. The card goes in the middle of what is on
+screen, on the grid. A group is put around the cards that are selected and asks
+its name.
 
-On a phone and a tablet a **tap selects** a card, and only the selected card is
-dragged; one finger on the bare surface moves the view and two fingers zoom.
-The commands of the selected card are in the bar at the bottom. The **List**
-button shows the same whiteboard by group, with the arrows written out; a card
-there can be opened, edited, connected, moved to another group or deleted.
+Two taps on the bare surface write a text card there. A row of the tree dropped
+on the whiteboard is a card where it lands; folders are left out. A file of the
+system dropped on the window is copied into the library and its card goes in the
+middle. **Paste** takes files and pictures, a web address, a text, and cards
+copied from a whiteboard: Niman copies them as JSON Canvas, with the arrows
+between them.
+
+### Changing them
+
+The commands of what is selected are beside it on a desktop, in a bar at the
+bottom on a phone and a tablet; on a phone the bar takes the place of the
+**Add** button. **More actions** has the rest: bring to the front, send to the
+back, turn into a note, copy, delete.
+
+Drag a selected card to move it and one of its corners to resize it; both keep
+to the grid, and `Alt` frees them. Several cards dragged together keep their
+distances. Drag from the point on a side of a card to another card for an arrow,
+or use **Connect** and choose the second card. `Escape` gives up what is being
+dragged.
+
+`Shift` or `Ctrl`/`Cmd` with a click selects several cards.
+
+### Keys
+
+| Key | What it does |
+| --- | --- |
+| `Tab`, `Shift`+`Tab` | the next and the previous card or arrow, in reading order; past the last one, the bars |
+| `Space` | keeps the card selected while going to others |
+| `Enter` | edits the text, opens the note or the page, names the group, labels the arrow |
+| Arrow keys | move the selected cards by ten, with `Shift` by one; with nothing selected, the view |
+| `T`, `N`, `W`, `G` | a text card, a note or a file of the library, a web page, a group |
+| `A` or `Insert` | everything that can be added |
+| `C` | an arrow from the selected card: `Tab` to the other card, then `Enter` |
+| `Delete` | deletes what is selected |
+| `Shift`+`F10` | the menu of the selected card |
+| `F6` | to the bars, and back |
+| `Escape` | leaves one thing at a time: the text, the arrow, the selection |
+| `Ctrl`/`Cmd`+`A`, `C`, `X`, `V` | select all, copy, cut, paste |
+| `Ctrl`/`Cmd`+`Z`, `Ctrl`/`Cmd`+`Shift`+`Z` or `Y` | undo, redo |
+| `Ctrl`/`Cmd`+`+`, `-`, `0`, and `Home` | zoom in, out, to 100%, and fit to screen |
+
+While a text is written in a card the keys are the text's.
+
+### By touch
+
+One finger moves the view, also from a card that is not selected; a tap selects,
+and only the selected card is dragged. Two fingers zoom and never move a card: a
+second finger put down while a card is dragged puts the card back.
+
+The **List** button shows the same whiteboard by group, with the arrows written
+out; a card there can be opened, edited, connected, moved to another group or
+deleted.
 
 **Turn into a note** makes a note from a text card, keeping its place, its
 arrows and its `id`. Undoing it gives the text back to the card and leaves the
@@ -72,7 +115,8 @@ note in the library.
 ## A file that is not JSON Canvas
 
 A file that does not parse is shown as its text, with the reason in a line
-above it, and nothing writes over it.
+above it, and nothing writes over it. **History** there brings back an older
+version.
 
 ## On disk
 
