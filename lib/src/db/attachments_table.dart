@@ -1,5 +1,6 @@
 /// The attachments in the index (#1580): one row for every file of `notes`
-/// that is neither a note nor a whiteboard, with what the attachment manager filters and orders by.
+/// that is neither a note nor a whiteboard, with what the attachment manager
+/// filters and orders by.
 ///
 /// SQLite keeps the rows, through triggers on `notes` and on `note_links`, so
 /// every writer of those — a walk, a save, a move, a delete — keeps them
@@ -70,8 +71,8 @@ String _kindOf(String name) {
   return 'CASE ${kinds.join()}ELSE ${AttachmentKind.other.stored} END';
 }
 
-/// A file that is no note and no whiteboard, and not one Niman keeps at the root for itself:
-/// the tasks and the events.
+/// A file that is no note and no whiteboard, and not one Niman keeps at the
+/// root for itself: the tasks and the events.
 String _isAttachment(String row) =>
     "$row.is_dir = 0 AND lower(substr($row.name, -3)) <> '.md' "
     "AND lower(substr($row.name, -7)) <> '.canvas' "

@@ -11,8 +11,8 @@ import 'package:niman/src/ui/file_family.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 
-/// Lists the notes and the whiteboards that use [file], at [anchor], and answers the path of the
-/// one chosen.
+/// Lists the notes and the whiteboards that use [file], at [anchor], and
+/// answers the path of the one chosen.
 Future<String?> showAttachmentUses(
   BuildContext context, {
   required Attachment file,

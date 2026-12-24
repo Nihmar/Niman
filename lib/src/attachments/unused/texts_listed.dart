@@ -11,8 +11,8 @@ import 'package:niman/src/search/tokens/index_bounds.dart';
 typedef ListedTexts = ({List<IndexedText> texts, bool complete});
 
 /// The texts of a library whose words are not in its index (#1581): the files
-/// that are no notes, whiteboards among them, the notes that could not be read when they were indexed
-/// and those too long for their ideograms to be parted.
+/// that are no notes, whiteboards among them, the notes that could not be read
+/// when they were indexed and those too long for their ideograms to be parted.
 ///
 /// Listed again only when the index was written.
 final class TextsListed {

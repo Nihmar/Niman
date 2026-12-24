@@ -1,6 +1,7 @@
 // *Keep one* of some identical files (#1582), through a library's real
 // operations: every use of a copy names the file kept, and only then the copy
 // goes to the trash; an undo brings both back.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:io';
 
 import 'package:drift/native.dart';
