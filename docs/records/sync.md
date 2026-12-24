@@ -408,7 +408,11 @@ on).
 `dart:io` `HttpClient`, no WebDAV package. The `xml` package (already
 in the lock file through other packages) becomes a direct dependency
 for multistatus parsing: servers pick their own namespace prefixes
-(`D:`, `d:`, `lp1:`), which a hand parser gets wrong. The client:
+(`D:`, `d:`, `lp1:`), which a hand parser gets wrong. The answer is read by
+its events (`multistatus_reader.dart`), never as a document tree: a folder of
+6,000 files is over 2 MB of XML, and the tree of it took more than twice the
+time (270 ms against 120 ms on the development PC, compiled) and all the
+garbage. The client:
 
 - takes a base URL, user and password; Basic auth sent preemptively
   (no challenge round trip per request), never logged;
