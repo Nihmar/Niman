@@ -124,6 +124,9 @@ One finger moves the view, also from a card that is not selected; a tap selects,
 and only the selected card is dragged. Two fingers zoom and never move a card: a
 second finger put down while a card is dragged puts the card back.
 
+Fingers select one thing at a time. To move several cards together, put them in
+a group: it moves with everything inside it.
+
 The **List** button shows the same whiteboard by group: each card once, under
 the innermost group it is in, in reading order, with the arrows that leave it
 and those that reach it written out. A card there can be opened, edited,
