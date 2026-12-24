@@ -114,13 +114,21 @@ final class TreeMarks extends ChangeNotifier {
     _changed();
   }
 
-  /// Starts the selection with every row at [paths] marked; nothing happens
-  /// for none. The first is the anchor.
-  void startAll(Iterable<String> paths) {
-    final list = paths.toList();
-    if (list.isEmpty) return;
-    _anchored(list.first);
-    _add(list);
+  /// Starts the selection with the rows at [paths] marked, every file of
+  /// [folder]; nothing happens for none. The first is the anchor.
+  ///
+  /// [folder] and the folders in it are let go of when they were marked: the
+  /// files are what was asked for, and an action must not take the folders
+  /// that hold them.
+  void startAll(Iterable<String> paths, {required String folder}) {
+    final files = paths.toSet();
+    if (files.isEmpty) return;
+    _anchored(files.first);
+    _paths.removeWhere(
+      (path) =>
+          path == folder || (isUnder(folder, path) && !files.contains(path)),
+    );
+    _add(files);
     _selecting.value = true;
     _changed();
   }

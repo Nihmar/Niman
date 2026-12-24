@@ -408,7 +408,9 @@ tablet with a mouse or a keyboard, the clicks and keys above start it.
 
 **Selecting several rows (#1549).** A long press on a row opens its menu, and
 **Select** — the first entry, on a note and on a folder, in the list and in
-the grid — marks that row and starts the selection. A right click opens the
+the grid — marks that row and starts the selection. A folder's menu also has
+**Select all files in folder**, which marks every file in it and in the folders
+inside it, and none of the folders. A right click opens the
 same menu on a desktop, so a touch screen there starts it too. The pinned
 block's copies of a note are not markable, and their menu has no **Select**:
 select the note's own row.
@@ -428,7 +430,11 @@ While it is on:
   outline when not) in a slot of its own, so the names do not move but for
   the room they have; a marked row has the selected background too, and a
   screen reader hears the row as checked. A pinned note's copy has none.
-- The top bar says **Selected: N** with a close button, in the place and at
+- The top bar says **Selected: N** with a close button and, at its other end,
+  **Select all files in folder**: in the list the folder is the one of the last
+  row marked, or that row when it is a folder; in the grid it is the one on
+  screen. A folder marked before is let go of, so that what you do next is done
+  to its files. The bar is in the place and at
   the height of the Notes bar, and the bottom bar — **Convert…**, **Move…**,
   **Pin**/**Unpin**, **Duplicate**, **Delete**, the desktop menu's actions
   and the same code — takes the place of the navigation bar, at its height.

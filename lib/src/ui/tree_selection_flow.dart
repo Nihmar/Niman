@@ -73,7 +73,12 @@ final class TreeSelectionFlow {
   /// Starts the selection with every file under [folder] marked — all of its
   /// files, at any depth, and no folders. Without [folder], it is the grid's
   /// shown folder or the folder holding the anchored row in the tree.
+  ///
+  /// The files are read from the index: when the selection was closed, a row
+  /// was marked or the tab was left meanwhile, what was read is dropped.
   Future<void> selectAllInFolder({String? folder}) async {
+    final edition = marks.edition;
+    final tab = nav.tabListenable.value;
     final controller = actions.rows.controller;
     final ops = controller.ops;
     if (ops == null) return;
@@ -92,8 +97,12 @@ final class TreeSelectionFlow {
       }
     }
     final paths = await ops.notePathsUnder(target);
-    if (!mounted() || paths.isEmpty) return;
-    marks.startAll(paths);
+    if (!mounted() ||
+        marks.edition != edition ||
+        nav.tabListenable.value != tab) {
+      return;
+    }
+    marks.startAll(paths, folder: target);
   }
 
   /// Ends it: every mark goes. The desktop's plain marks are not its own to

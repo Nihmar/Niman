@@ -1650,14 +1650,20 @@ final class FakeLibrarySession
   @override
   Future<void> clearDeviceHome() async => deviceHome = null;
 
+  /// What [notePathsUnder] waits for before it answers, to hold a read.
+  Future<void>? pathsHeld;
+
   @override
-  Future<List<String>> notePathsUnder(String folder) async => [
-    for (final row in _rows)
-      if (!row.isDir &&
-          !row.trashed &&
-          (folder.isEmpty || row.path.startsWith('$folder/')))
-        row.path,
-  ];
+  Future<List<String>> notePathsUnder(String folder) async {
+    await pathsHeld;
+    return [
+      for (final row in _rows)
+        if (!row.isDir &&
+            !row.trashed &&
+            (folder.isEmpty || row.path.startsWith('$folder/')))
+          row.path,
+    ];
+  }
 
   /// The stored content of the note at [path], or null (test aid).
   String? contentOf(String path) => _findRow(path)?.content;

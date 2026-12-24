@@ -313,6 +313,31 @@ void main() {
       expect(find.text('Selected: 4'), findsOne);
     });
 
+    testWidgets('the files of a folder that was marked are selected without '
+        'it', (tester) async {
+      await openShell(tester, _phone);
+      await startOn(tester, 'Zulu');
+      await tester.tap(key('selection-select-all'));
+      await settle(tester);
+      expect(find.text('Selected: 1'), findsOne);
+    });
+
+    testWidgets('a selection closed while its files are read stays closed', (
+      tester,
+    ) async {
+      await openShell(tester, _phone);
+      await startOn(tester, 'alpha.md');
+      final held = Completer<void>();
+      session.pathsHeld = held.future;
+      await tester.tap(key('selection-select-all'));
+      await tester.pump();
+      await tester.tap(key('selection-close'));
+      await settle(tester);
+      held.complete();
+      await settle(tester);
+      expect(key('selection-count'), findsNothing);
+    });
+
     testWidgets('a hold marks a row and opens no menu', (tester) async {
       await openShell(tester, _phone);
       await startOn(tester, 'alpha.md');
