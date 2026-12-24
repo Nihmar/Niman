@@ -1,7 +1,9 @@
 # Whiteboards (#1607)
 
-The plan, written before the code (2026-12-23). Nothing is built yet. The
-screens are in [docs/design/whiteboard](../design/whiteboard/README.md).
+The plan, written before the code (2026-12-23), and how phase 1 was built
+([below](#as-built-phase-1-2026-12-24)). Phases 2 to 4 are not started. The
+screens are in [docs/design/whiteboard](../design/whiteboard/README.md), and the
+user's page is [whiteboard](../user/whiteboard.md).
 
 A **whiteboard** is a surface without edges where notes, short texts, pictures
 and web pages are laid out as cards, gathered in groups and joined by arrows.
@@ -40,18 +42,7 @@ ideas the diagram builder ([diagram-editing](diagram-editing.md)) is enough.
 11. **It comes after phase 1 of the projects** (#1587). It does not depend on it
     until phase 3, so the order can change.
 
-## Where things stand
-
-- **Built so far** (#1608, #1609, #1610, #1611, #1612 and #1613): the JSON
-  Canvas reader with spans and the byte-preserving edits, history with
-  card-by-card comparison and merge, the whiteboard file opening on a
-  lazily-built surface with pan, zoom, previews, selection, dragging, resizing,
-  connecting, groups, colour, inline text editing, turning a text into a note,
-  undo and redo, the keyboard, adding by bar, double tap, tree drop and paste,
-  the phone's List, New whiteboard, the Whiteboards feature switch and the
-  file's icon, and the links: indexed file cards, group backgrounds and text
-  links, dangling cards, rename and heading rewrites, *Links to this note* and
-  missing-note cards.
+## Where things stood before the code
 
 - **A `.canvas` file already opens, as text.** It is not a shown attachment
   (`isShownAttachment`, `lib/src/ui/attachment_view.dart`), so it falls to the
@@ -244,6 +235,59 @@ can do better.
 - The conflict screen offers whole copies for a whiteboard, never regions of
   JSON.
 
+### As built: phase 1 (2026-12-24)
+
+All six pieces are in. What differs from the plan, or was settled on the way:
+
+**The file.**
+
+- The model is `lib/src/whiteboard/`: the reader, the edits, the merge and the
+  comparison, with no widget. An edit of many cards is one pass over the text.
+- **The last node of the file is the one on top**, as JSON Canvas says, so *Bring
+  to the front* moves it to the end. A new line has the file's own line ending
+  and indentation.
+- **New ids are random**, 16 hex digits as Obsidian's. Ids that count up would
+  be the same on two devices, and the merge would take two cards for one.
+- A card's fields change together: a text that becomes a note is never, not even
+  between two steps, a file without a path.
+- An open whiteboard saves through the notes' pipeline
+  (`lib/src/ui/note_save_pipeline.dart`). `WhiteboardDisk` looks at the file in
+  the turn of the write, and merges what somebody else put there. What cannot
+  be merged goes to the history, with a notice. After such a merge the steps of
+  undo are gone: each is a whole text, and one from before would silently take
+  the other's change back.
+
+**The surface.**
+
+- The groups, the arrows and the cards are three layers over one viewport. The
+  cards are a `Flow`: a pan inside the margin already built only paints.
+- A frame gives at most 24 cards their title and 4 their text.
+- A note with a `type:` shows its fields, then its text if there is room.
+- The bars are those of the design: at the foot on a desktop, an **Add** button
+  and a bar for the selected card on a phone.
+- One machine reads the pointers (`whiteboard_gestures.dart`), with no widget in
+  it, so what each finger does is tested without a device.
+
+**The links.**
+
+- The edges have the kinds `canvasFile`, `canvasBackground`, `canvasWiki` and
+  `canvasMd` (`lib/src/links/link_kind.dart`). A table of the index, `whiteboard_index`, holds the whiteboards
+  waiting to be read, and triggers on `notes` fill it.
+- *Links to this note* follows a whiteboard to its card. `linksto:` and
+  `has:link` in the search count whiteboards too.
+
+**Two devices.**
+
+- The place and the size of a card are one thing: the merge never makes a box
+  that neither device had.
+- When both rewrote a text, the copy kept beside it has an id worked out from
+  what it holds, so merging the same files again gives the same whiteboard.
+- An arrow whose card went on the other device keeps the card, as a changed card
+  does.
+
+**Not verified**: the gestures and the screen readers on a device, and a file
+taken to Obsidian and back. Neither is promised in the user's page.
+
 ## Phase 2: find it and show it
 
 Medium. Its three pieces are independent.
@@ -324,18 +368,15 @@ where the order lives. A project type can bring whiteboards along, with
 - **It is not Markdown.** The price of a free surface. The format is open, the
   texts in it are Markdown and the notes stay `.md`.
 
-## To settle before the code that needs it
+## Settled, and to settle
 
-The first two are to be tried, the others were not put to the owner; each has a
-proposal.
-
-| Question | Proposal | Before |
+| Question | Answer | For |
 |---|---|---|
-| Does Obsidian keep the unknown fields of cards and arrows? The specification does not say | Nothing here depends on it, since Niman adds none. Try a file there and back before promising it in the docs | #1608 |
-| A library that is a folder inside a vault: Obsidian's paths start higher up | Find the file by the end of its path, as a link is; write the path from the library's root only for the cards Niman adds or a rename moves | #1612 |
+| Does Obsidian keep the unknown fields of cards and arrows? The specification does not say | **Still to try**, with a file there and back. Nothing here depends on it, since Niman adds none, and the docs do not promise it | #1608 |
+| A library that is a folder inside a vault: Obsidian's paths start higher up | The file is looked for from the library's root, then by the end of its path, then without the folders the library itself is in (`lib/src/whiteboard/whiteboard_targets.dart`). The path is written from the library's root for the cards Niman adds; a rename keeps the start the other app wrote. To be tried with a real vault | #1612 |
 | Does a note's card show the start of the text, or only the title and the fields? | The first lines for a note without a type; the fields for one with a type, then the text if there is room | #1609 |
-| Do cards snap to the grid of dots? | Yes, and a key held down frees them | #1610 |
-| Does a card take the colour of its note's type? | No: the colour in the file is the user's. The type shows in the icon | #1617 |
+| Do cards snap to the grid of dots? | Yes, and `Alt` held down frees them. Cards dragged together keep their distances | #1610 |
+| Does a card take the colour of its note's type? | Proposed: no, the colour in the file is the user's. The type shows in the icon. **Not put to the owner yet** | #1617 |
 
 ## Not planned
 
