@@ -6337,6 +6337,41 @@ final class LatvianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Atvērt veidni';
   @override
+  String get manuscriptColumns => 'Kolonnas';
+  @override
+  String get manuscriptList => 'Saraksts';
+  @override
+  String get manuscriptFilter => 'Filtrēt ainas';
+  @override
+  String get manuscriptOrder => 'Kārtot pēc';
+  @override
+  String get manuscriptGroup => 'Grupēt pēc';
+  @override
+  String get manuscriptNoGroup => 'Bez grupām';
+  @override
+  String get manuscriptChapter => 'Nodaļa';
+  @override
+  String get manuscriptWords => 'Vārdi';
+  @override
+  String get manuscriptAddScene => 'Pievienot ainu';
+  @override
+  String get manuscriptSceneHint => 'Ainas nosaukums';
+  @override
+  String get manuscriptAddChapter => 'Pievienot nodaļu';
+  @override
+  String get manuscriptChapterHint => 'Nodaļas nosaukums';
+  @override
+  String get manuscriptDeleteChapter => 'Dzēst nodaļu';
+  @override
+  String get manuscriptTakeOut => 'Izņemt no grāmatas';
+  @override
+  String get manuscriptNotPlaced => 'Nav ievietotas';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projekta ainas, ko nemin neviena nodaļa';
+  @override
+  String get showManuscriptTooltip => 'Rādīt manuskriptu';
+  @override
   String get novelWhen => 'Kad';
   @override
   String get novelPov => 'Skatpunkts';

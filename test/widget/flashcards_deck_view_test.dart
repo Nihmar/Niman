@@ -16,6 +16,7 @@ import 'package:niman/src/ui/kinds/flashcards/deck_note_view.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_review_source.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_study.dart';
 import 'package:niman/src/ui/kinds/flashcards/flashcard_kind.dart';
+import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -63,6 +64,9 @@ final class _Host implements NoteKindHost {
 
   @override
   VoidCallback? get showMarkdown => null;
+
+  @override
+  ProjectSheets? get projects => null;
 }
 
 const String _table = '''

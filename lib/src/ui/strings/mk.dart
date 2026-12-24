@@ -6424,6 +6424,41 @@ final class MacedonianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Отвори го шаблонот';
   @override
+  String get manuscriptColumns => 'Колони';
+  @override
+  String get manuscriptList => 'Список';
+  @override
+  String get manuscriptFilter => 'Филтрирај ги сцените';
+  @override
+  String get manuscriptOrder => 'Подреди по';
+  @override
+  String get manuscriptGroup => 'Групирај по';
+  @override
+  String get manuscriptNoGroup => 'Без групи';
+  @override
+  String get manuscriptChapter => 'Поглавје';
+  @override
+  String get manuscriptWords => 'Зборови';
+  @override
+  String get manuscriptAddScene => 'Додај сцена';
+  @override
+  String get manuscriptSceneHint => 'Наслов на сцената';
+  @override
+  String get manuscriptAddChapter => 'Додај поглавје';
+  @override
+  String get manuscriptChapterHint => 'Наслов на поглавјето';
+  @override
+  String get manuscriptDeleteChapter => 'Избриши поглавје';
+  @override
+  String get manuscriptTakeOut => 'Извади од книгата';
+  @override
+  String get manuscriptNotPlaced => 'Нераспоредени';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Сцени на проектот што ниедно поглавје не ги наведува';
+  @override
+  String get showManuscriptTooltip => 'Прикажи го ракописот';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

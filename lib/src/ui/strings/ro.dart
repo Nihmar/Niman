@@ -6497,6 +6497,41 @@ final class RomanianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Deschide șablonul';
   @override
+  String get manuscriptColumns => 'Coloane';
+  @override
+  String get manuscriptList => 'Listă';
+  @override
+  String get manuscriptFilter => 'Filtrează scenele';
+  @override
+  String get manuscriptOrder => 'Ordonează după';
+  @override
+  String get manuscriptGroup => 'Grupează după';
+  @override
+  String get manuscriptNoGroup => 'Fără grupuri';
+  @override
+  String get manuscriptChapter => 'Capitol';
+  @override
+  String get manuscriptWords => 'Cuvinte';
+  @override
+  String get manuscriptAddScene => 'Adaugă o scenă';
+  @override
+  String get manuscriptSceneHint => 'Titlul scenei';
+  @override
+  String get manuscriptAddChapter => 'Adaugă un capitol';
+  @override
+  String get manuscriptChapterHint => 'Titlul capitolului';
+  @override
+  String get manuscriptDeleteChapter => 'Șterge capitolul';
+  @override
+  String get manuscriptTakeOut => 'Scoate din carte';
+  @override
+  String get manuscriptNotPlaced => 'Neașezate';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scenele proiectului pe care niciun capitol nu le numește';
+  @override
+  String get showManuscriptTooltip => 'Arată manuscrisul';
+  @override
   String get novelWhen => 'Când';
   @override
   String get novelPov => 'Punct de vedere';

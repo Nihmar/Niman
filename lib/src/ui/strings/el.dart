@@ -6583,6 +6583,41 @@ final class GreekStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Άνοιγμα προτύπου';
   @override
+  String get manuscriptColumns => 'Στήλες';
+  @override
+  String get manuscriptList => 'Λίστα';
+  @override
+  String get manuscriptFilter => 'Φιλτράρισμα σκηνών';
+  @override
+  String get manuscriptOrder => 'Ταξινόμηση κατά';
+  @override
+  String get manuscriptGroup => 'Ομαδοποίηση κατά';
+  @override
+  String get manuscriptNoGroup => 'Χωρίς ομάδες';
+  @override
+  String get manuscriptChapter => 'Κεφάλαιο';
+  @override
+  String get manuscriptWords => 'Λέξεις';
+  @override
+  String get manuscriptAddScene => 'Προσθήκη σκηνής';
+  @override
+  String get manuscriptSceneHint => 'Τίτλος σκηνής';
+  @override
+  String get manuscriptAddChapter => 'Προσθήκη κεφαλαίου';
+  @override
+  String get manuscriptChapterHint => 'Τίτλος κεφαλαίου';
+  @override
+  String get manuscriptDeleteChapter => 'Διαγραφή κεφαλαίου';
+  @override
+  String get manuscriptTakeOut => 'Αφαίρεση από το βιβλίο';
+  @override
+  String get manuscriptNotPlaced => 'Χωρίς θέση';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Σκηνές του έργου που δεν αναφέρει κανένα κεφάλαιο';
+  @override
+  String get showManuscriptTooltip => 'Εμφάνιση χειρογράφου';
+  @override
   String get novelWhen => 'Πότε';
   @override
   String get novelPov => 'Οπτική γωνία';

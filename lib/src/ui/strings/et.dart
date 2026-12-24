@@ -6303,6 +6303,41 @@ final class EstonianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Ava mall';
   @override
+  String get manuscriptColumns => 'Veerud';
+  @override
+  String get manuscriptList => 'Loend';
+  @override
+  String get manuscriptFilter => 'Filtreeri stseene';
+  @override
+  String get manuscriptOrder => 'Järjesta';
+  @override
+  String get manuscriptGroup => 'Rühmita';
+  @override
+  String get manuscriptNoGroup => 'Rühmadeta';
+  @override
+  String get manuscriptChapter => 'Peatükk';
+  @override
+  String get manuscriptWords => 'Sõnad';
+  @override
+  String get manuscriptAddScene => 'Lisa stseen';
+  @override
+  String get manuscriptSceneHint => 'Stseeni pealkiri';
+  @override
+  String get manuscriptAddChapter => 'Lisa peatükk';
+  @override
+  String get manuscriptChapterHint => 'Peatüki pealkiri';
+  @override
+  String get manuscriptDeleteChapter => 'Kustuta peatükk';
+  @override
+  String get manuscriptTakeOut => 'Võta raamatust välja';
+  @override
+  String get manuscriptNotPlaced => 'Paigutamata';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projekti stseenid, mida ükski peatükk ei nimeta';
+  @override
+  String get showManuscriptTooltip => 'Näita käsikirja';
+  @override
   String get novelWhen => 'Millal';
   @override
   String get novelPov => 'Vaatepunkt';

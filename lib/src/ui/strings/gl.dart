@@ -6422,6 +6422,41 @@ final class GalicianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Abrir o modelo';
   @override
+  String get manuscriptColumns => 'Columnas';
+  @override
+  String get manuscriptList => 'Lista';
+  @override
+  String get manuscriptFilter => 'Filtrar as escenas';
+  @override
+  String get manuscriptOrder => 'Ordenar por';
+  @override
+  String get manuscriptGroup => 'Agrupar por';
+  @override
+  String get manuscriptNoGroup => 'Sen grupos';
+  @override
+  String get manuscriptChapter => 'Capítulo';
+  @override
+  String get manuscriptWords => 'Palabras';
+  @override
+  String get manuscriptAddScene => 'Engadir unha escena';
+  @override
+  String get manuscriptSceneHint => 'Título da escena';
+  @override
+  String get manuscriptAddChapter => 'Engadir un capítulo';
+  @override
+  String get manuscriptChapterHint => 'Título do capítulo';
+  @override
+  String get manuscriptDeleteChapter => 'Eliminar capítulo';
+  @override
+  String get manuscriptTakeOut => 'Quitar do libro';
+  @override
+  String get manuscriptNotPlaced => 'Sen colocar';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Escenas do proxecto que ningún capítulo nomea';
+  @override
+  String get showManuscriptTooltip => 'Amosar o manuscrito';
+  @override
   String get novelWhen => 'Cando';
   @override
   String get novelPov => 'Punto de vista';

@@ -3372,6 +3372,28 @@ abstract base class Strings {
   String sheetNoTemplate(String kind);
   String get sheetBrokenTemplate;
   String get sheetOpenTemplate;
+
+  /// The Manuscript of a project: its two views, its actions, its words
+  /// (#1592).
+  String get manuscriptColumns;
+  String get manuscriptList;
+  String get manuscriptFilter;
+  String get manuscriptOrder;
+  String get manuscriptGroup;
+  String get manuscriptNoGroup;
+  String get manuscriptChapter;
+  String get manuscriptWords;
+  String get manuscriptAddScene;
+  String get manuscriptSceneHint;
+  String get manuscriptAddChapter;
+  String get manuscriptChapterHint;
+  String get manuscriptDeleteChapter;
+  String get manuscriptTakeOut;
+
+  /// The scenes of a project that no chapter names.
+  String get manuscriptNotPlaced;
+  String get manuscriptNotPlacedAbout;
+  String get showManuscriptTooltip;
   String get novelWhen;
   String get novelPov;
   String get novelStatus;

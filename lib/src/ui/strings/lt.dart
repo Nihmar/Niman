@@ -6446,6 +6446,41 @@ final class LithuanianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Atverti šabloną';
   @override
+  String get manuscriptColumns => 'Stulpeliai';
+  @override
+  String get manuscriptList => 'Sąrašas';
+  @override
+  String get manuscriptFilter => 'Filtruoti scenas';
+  @override
+  String get manuscriptOrder => 'Rikiuoti pagal';
+  @override
+  String get manuscriptGroup => 'Grupuoti pagal';
+  @override
+  String get manuscriptNoGroup => 'Be grupių';
+  @override
+  String get manuscriptChapter => 'Skyrius';
+  @override
+  String get manuscriptWords => 'Žodžiai';
+  @override
+  String get manuscriptAddScene => 'Pridėti sceną';
+  @override
+  String get manuscriptSceneHint => 'Scenos pavadinimas';
+  @override
+  String get manuscriptAddChapter => 'Pridėti skyrių';
+  @override
+  String get manuscriptChapterHint => 'Skyriaus pavadinimas';
+  @override
+  String get manuscriptDeleteChapter => 'Ištrinti skyrių';
+  @override
+  String get manuscriptTakeOut => 'Išimti iš knygos';
+  @override
+  String get manuscriptNotPlaced => 'Nepriskirtos';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projekto scenos, kurių nemini joks skyrius';
+  @override
+  String get showManuscriptTooltip => 'Rodyti rankraštį';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Požiūrio taškas';

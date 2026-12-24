@@ -6412,6 +6412,41 @@ final class AlbanianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Hap modelin';
   @override
+  String get manuscriptColumns => 'Shtylla';
+  @override
+  String get manuscriptList => 'Listë';
+  @override
+  String get manuscriptFilter => 'Filtro skenat';
+  @override
+  String get manuscriptOrder => 'Rendit sipas';
+  @override
+  String get manuscriptGroup => 'Grupo sipas';
+  @override
+  String get manuscriptNoGroup => 'Pa grupe';
+  @override
+  String get manuscriptChapter => 'Kapitull';
+  @override
+  String get manuscriptWords => 'Fjalë';
+  @override
+  String get manuscriptAddScene => 'Shto një skenë';
+  @override
+  String get manuscriptSceneHint => 'Titulli i skenës';
+  @override
+  String get manuscriptAddChapter => 'Shto një kapitull';
+  @override
+  String get manuscriptChapterHint => 'Titulli i kapitullit';
+  @override
+  String get manuscriptDeleteChapter => 'Fshi kapitullin';
+  @override
+  String get manuscriptTakeOut => 'Hiqe nga libri';
+  @override
+  String get manuscriptNotPlaced => 'Të pavendosura';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Skena të projektit që asnjë kapitull nuk i përmend';
+  @override
+  String get showManuscriptTooltip => 'Shfaq dorëshkrimin';
+  @override
   String get novelWhen => 'Kur';
   @override
   String get novelPov => 'Këndvështrimi';

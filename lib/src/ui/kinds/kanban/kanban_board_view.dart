@@ -6,6 +6,7 @@ import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/kanban/board_parser.dart';
 import 'package:niman/src/kanban/kanban_board.dart';
 import 'package:niman/src/preview/math_cache.dart';
+import 'package:niman/src/ui/kinds/kanban/board_dress.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_add_field.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_board_controller.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_column_view.dart';
@@ -20,13 +21,25 @@ import 'package:niman/src/ui/strings.dart';
 /// every change, and every action is one edit of it through the host.
 final class KanbanBoardView extends StatefulWidget {
   /// The board of [text], the note [host] holds.
-  const new({required this.text, required this.host, super.key});
+  const new({
+    required this.text,
+    required this.host,
+    this.dress,
+    this.below,
+    super.key,
+  });
 
   /// The full note text.
   final String text;
 
   /// The note's window: its text, its edits, its links.
   final NoteKindHost host;
+
+  /// What makes it another thing than a kanban, when it is (#1592).
+  final BoardDress? dress;
+
+  /// What stands under the columns, over the board's [KanbanBoardController].
+  final Widget Function(KanbanBoardController controller)? below;
 
   @override
   State<KanbanBoardView> createState() => _KanbanBoardViewState();
@@ -60,6 +73,7 @@ final class _KanbanBoardViewState extends State<KanbanBoardView> {
             announce: _announce,
             board: _board,
             edits: KanbanEdits(text: widget.text, host: widget.host),
+            dress: widget.dress,
           )
           ..dragUpdate = _onDragUpdate
           ..dragging.addListener(_onDragging);
@@ -208,6 +222,7 @@ final class _KanbanBoardViewState extends State<KanbanBoardView> {
   Widget build(BuildContext context) {
     _controller
       ..host = widget.host
+      ..dress = widget.dress
       ..board = _board
       ..edits = KanbanEdits(text: widget.text, host: widget.host);
     final columns = _board.columns;
@@ -217,7 +232,8 @@ final class _KanbanBoardViewState extends State<KanbanBoardView> {
     if (_columnKeys.length > columns.length) {
       _columnKeys.removeRange(columns.length, _columnKeys.length);
     }
-    return Container(
+    final words = widget.dress?.words;
+    final board = Container(
       key: _viewportKey,
       child: Scrollbar(
         controller: _scroll,
@@ -243,8 +259,8 @@ final class _KanbanBoardViewState extends State<KanbanBoardView> {
                 child: SizedBox(
                   width: KanbanColumnView.width,
                   child: KanbanAddField(
-                    label: AppStrings.kanbanAddColumn,
-                    hint: AppStrings.kanbanColumnHint,
+                    label: words?.addColumn ?? AppStrings.kanbanAddColumn,
+                    hint: words?.columnHint ?? AppStrings.kanbanColumnHint,
                     onAdd: (name) {
                       _controller.edits.addColumn(name);
                       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -265,5 +281,15 @@ final class _KanbanBoardViewState extends State<KanbanBoardView> {
         ),
       ),
     );
+    final below = widget.below;
+    return below == null
+        ? board
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: board),
+              below(_controller),
+            ],
+          );
   }
 }

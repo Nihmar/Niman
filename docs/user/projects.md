@@ -150,6 +150,67 @@ A kind of note the type has no template for, or whose template has a mistake,
 keeps its ordinary properties, with a line that says so and, for the mistake,
 opens the template.
 
+## The Manuscript
+
+The **Manuscript** of a project is a note with `type: manuscript`: the order of
+the book, chapter by chapter.
+
+```markdown
+---
+type: manuscript
+---
+
+# Part one
+
+## The keeper
+
+- [[Arrival]]
+- [[The lamp]]
+
+## The harbour
+
+- [[Port Cinder]]
+```
+
+- **`##`** is a chapter, and a list item that is one link is **a scene**.
+- **`#`** over the chapters is a part, for a book that has them.
+- Anything else — a line of your own under a chapter, an item that is no link —
+  is shown where it is and stays in the file.
+
+A new novel has one already. The note is ordinary Markdown: the button of its
+bar shows the text, and what is changed there is in the views at once.
+
+**On a wide window** it is seen in two ways:
+
+- **Columns**: a chapter each, a scene a card, with its number in the book, what
+  its note says of itself and its words. A press opens the scene. Cards are
+  dragged, or moved with the keys and the menu of a
+  [Kanban board](kanban.md)'s; a chapter is moved from the menu of its name.
+- **List**: the scenes in a table, with a filter. A press on a head orders by
+  it, and *Group by* puts together the scenes with the same status, the same
+  point of view or another field. In the order of the book a scene is moved by
+  its handle; filtered, ordered or grouped the list changes nothing in the note.
+
+**On a phone** it is the list, two lines a scene. A scene is moved by its handle,
+or with a long press, which lists the chapters; the menu of a chapter renames it,
+moves it and deletes it.
+
+What a scene says of itself is what its type declares with `show: list` or
+`show: timeline`; the words of each chapter and of the book are added up.
+
+- **Add a scene**, in a chapter, makes the note from the scene template, in the
+  folder the template names, and its line in the chapter.
+- **Not placed** lists the scenes of the project that no chapter names. Drag one
+  into a chapter, or pick the chapter from its **+**.
+- **Take out of the book** removes the line: the note stays, and the scene is
+  among those not placed. Deleting a chapter does the same with all of its
+  scenes.
+- A scene whose note is gone is drawn as a dead link; pressing it offers to make
+  the note.
+
+Every action is one edit of the note, and one undo. Two devices that move
+different scenes merge as two edits of a text do.
+
 A mistake in a declaration is underlined in the template as the others are, with
 [the hint](templates.md#checking-a-template) that says what is wrong. Until it is
 right the notes keep their ordinary properties.

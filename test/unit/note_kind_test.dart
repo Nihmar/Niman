@@ -52,6 +52,7 @@ void main() {
         'slides',
         'flashcard',
         'kanban',
+        'manuscript',
       ]);
       expect(featureOfKind('list'), LibraryFeature.kindList);
       expect(featureOfKind('shopping-list'), LibraryFeature.kindShopping);
@@ -59,6 +60,7 @@ void main() {
       expect(featureOfKind('slides'), LibraryFeature.kindSlides);
       expect(featureOfKind('flashcard'), LibraryFeature.kindFlashcards);
       expect(featureOfKind('kanban'), LibraryFeature.kindKanban);
+      expect(featureOfKind('manuscript'), LibraryFeature.projects);
       expect(featureOfKind('recipe'), isNull);
       expect(featureOfKind(null), isNull);
       for (final type in NoteKinds.types) {

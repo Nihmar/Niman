@@ -6441,6 +6441,41 @@ final class ItalianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Apri il modello';
   @override
+  String get manuscriptColumns => 'Colonne';
+  @override
+  String get manuscriptList => 'Elenco';
+  @override
+  String get manuscriptFilter => 'Filtra le scene';
+  @override
+  String get manuscriptOrder => 'Ordina per';
+  @override
+  String get manuscriptGroup => 'Raggruppa per';
+  @override
+  String get manuscriptNoGroup => 'Nessun gruppo';
+  @override
+  String get manuscriptChapter => 'Capitolo';
+  @override
+  String get manuscriptWords => 'Parole';
+  @override
+  String get manuscriptAddScene => 'Aggiungi una scena';
+  @override
+  String get manuscriptSceneHint => 'Titolo della scena';
+  @override
+  String get manuscriptAddChapter => 'Aggiungi un capitolo';
+  @override
+  String get manuscriptChapterHint => 'Titolo del capitolo';
+  @override
+  String get manuscriptDeleteChapter => 'Elimina capitolo';
+  @override
+  String get manuscriptTakeOut => 'Togli dal libro';
+  @override
+  String get manuscriptNotPlaced => 'Non collocate';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scene del progetto che nessun capitolo nomina';
+  @override
+  String get showManuscriptTooltip => 'Mostra il manoscritto';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Punto di vista';

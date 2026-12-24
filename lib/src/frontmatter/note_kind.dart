@@ -8,6 +8,8 @@ import 'package:niman/src/ui/kinds/kanban/kanban_kind.dart';
 import 'package:niman/src/ui/kinds/list_note.dart';
 import 'package:niman/src/ui/kinds/shopping_list_note.dart';
 import 'package:niman/src/ui/kinds/slides/slides_kind.dart';
+import 'package:niman/src/ui/projects/manuscript/manuscript_kind.dart';
+import 'package:niman/src/ui/projects/project_sheets.dart';
 
 /// The note text as seen and edited by a kind GUI.
 abstract interface class NoteKindHost {
@@ -44,6 +46,10 @@ abstract interface class NoteKindHost {
   /// Shows the note's Markdown preview in place of the kind's view, or
   /// null where the screen has no such switch to make.
   VoidCallback? get showMarkdown;
+
+  /// The projects of the library (#1592), or null where there are none: a
+  /// kind that shows the notes of one reads them through it.
+  ProjectSheets? get projects;
 }
 
 /// A note-kind GUI: the dedicated UI for notes whose frontmatter declares
@@ -76,6 +82,7 @@ final class NoteKinds {
     SlidesKindGui(),
     FlashcardKindGui(),
     KanbanKindGui(),
+    ManuscriptKindGui(),
   ];
 
   /// The `type` of every registered kind.

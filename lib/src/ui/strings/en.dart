@@ -6297,6 +6297,41 @@ final class EnglishStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Open the template';
   @override
+  String get manuscriptColumns => 'Columns';
+  @override
+  String get manuscriptList => 'List';
+  @override
+  String get manuscriptFilter => 'Filter the scenes';
+  @override
+  String get manuscriptOrder => 'Order by';
+  @override
+  String get manuscriptGroup => 'Group by';
+  @override
+  String get manuscriptNoGroup => 'No groups';
+  @override
+  String get manuscriptChapter => 'Chapter';
+  @override
+  String get manuscriptWords => 'Words';
+  @override
+  String get manuscriptAddScene => 'Add a scene';
+  @override
+  String get manuscriptSceneHint => 'Scene title';
+  @override
+  String get manuscriptAddChapter => 'Add a chapter';
+  @override
+  String get manuscriptChapterHint => 'Chapter title';
+  @override
+  String get manuscriptDeleteChapter => 'Delete chapter';
+  @override
+  String get manuscriptTakeOut => 'Take out of the book';
+  @override
+  String get manuscriptNotPlaced => 'Not placed';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scenes of the project that no chapter names';
+  @override
+  String get showManuscriptTooltip => 'Show the manuscript';
+  @override
   String get novelWhen => 'When';
   @override
   String get novelPov => 'Point of view';

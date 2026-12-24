@@ -6504,6 +6504,41 @@ final class PolishStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Otwórz szablon';
   @override
+  String get manuscriptColumns => 'Kolumny';
+  @override
+  String get manuscriptList => 'Lista';
+  @override
+  String get manuscriptFilter => 'Filtruj sceny';
+  @override
+  String get manuscriptOrder => 'Sortuj według';
+  @override
+  String get manuscriptGroup => 'Grupuj według';
+  @override
+  String get manuscriptNoGroup => 'Bez grup';
+  @override
+  String get manuscriptChapter => 'Rozdział';
+  @override
+  String get manuscriptWords => 'Słowa';
+  @override
+  String get manuscriptAddScene => 'Dodaj scenę';
+  @override
+  String get manuscriptSceneHint => 'Tytuł sceny';
+  @override
+  String get manuscriptAddChapter => 'Dodaj rozdział';
+  @override
+  String get manuscriptChapterHint => 'Tytuł rozdziału';
+  @override
+  String get manuscriptDeleteChapter => 'Usuń rozdział';
+  @override
+  String get manuscriptTakeOut => 'Wyjmij z książki';
+  @override
+  String get manuscriptNotPlaced => 'Nieumieszczone';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Sceny projektu, których nie wymienia żaden rozdział';
+  @override
+  String get showManuscriptTooltip => 'Pokaż rękopis';
+  @override
   String get novelWhen => 'Kiedy';
   @override
   String get novelPov => 'Punkt widzenia';

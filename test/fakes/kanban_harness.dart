@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_kind.dart';
+import 'package:niman/src/ui/projects/project_sheets.dart';
 
 /// A note window over a text the board edits; it rebuilds the board as the
 /// shell does.
@@ -56,6 +57,9 @@ final class KanbanTestHost implements NoteKindHost {
 
   @override
   VoidCallback? get showMarkdown => null;
+
+  @override
+  ProjectSheets? get projects => null;
 }
 
 final class _Harness extends StatefulWidget {

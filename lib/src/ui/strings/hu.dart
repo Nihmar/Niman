@@ -6392,6 +6392,41 @@ final class HungarianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Sablon megnyitása';
   @override
+  String get manuscriptColumns => 'Oszlopok';
+  @override
+  String get manuscriptList => 'Lista';
+  @override
+  String get manuscriptFilter => 'Jelenetek szűrése';
+  @override
+  String get manuscriptOrder => 'Rendezés';
+  @override
+  String get manuscriptGroup => 'Csoportosítás';
+  @override
+  String get manuscriptNoGroup => 'Csoportok nélkül';
+  @override
+  String get manuscriptChapter => 'Fejezet';
+  @override
+  String get manuscriptWords => 'Szavak';
+  @override
+  String get manuscriptAddScene => 'Jelenet hozzáadása';
+  @override
+  String get manuscriptSceneHint => 'A jelenet címe';
+  @override
+  String get manuscriptAddChapter => 'Fejezet hozzáadása';
+  @override
+  String get manuscriptChapterHint => 'A fejezet címe';
+  @override
+  String get manuscriptDeleteChapter => 'Fejezet törlése';
+  @override
+  String get manuscriptTakeOut => 'Kivétel a könyvből';
+  @override
+  String get manuscriptNotPlaced => 'Nincs elhelyezve';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'A projekt jelenetei, amelyeket egy fejezet sem nevez meg';
+  @override
+  String get showManuscriptTooltip => 'A kézirat megjelenítése';
+  @override
   String get novelWhen => 'Mikor';
   @override
   String get novelPov => 'Nézőpont';

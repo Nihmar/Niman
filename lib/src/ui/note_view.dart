@@ -428,6 +428,7 @@ final class _NoteViewState extends State<NoteView>
         openWiki(context, parseWikiRef(inner), _parts.links.targets()),
       ),
       markdownShower: () => widget.onKindMarkdown,
+      projectSheets: () => widget.services.projects,
     );
     _parts.unsaved = widget.services.unsavedTracker;
     _parts.unsaved?.register(_parts.unsavedNote);

@@ -6449,6 +6449,41 @@ final class BelarusianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Адкрыць шаблон';
   @override
+  String get manuscriptColumns => 'Слупкі';
+  @override
+  String get manuscriptList => 'Спіс';
+  @override
+  String get manuscriptFilter => 'Фільтраваць сцэны';
+  @override
+  String get manuscriptOrder => 'Упарадкаваць па';
+  @override
+  String get manuscriptGroup => 'Групаваць па';
+  @override
+  String get manuscriptNoGroup => 'Без груп';
+  @override
+  String get manuscriptChapter => 'Раздзел';
+  @override
+  String get manuscriptWords => 'Словы';
+  @override
+  String get manuscriptAddScene => 'Дадаць сцэну';
+  @override
+  String get manuscriptSceneHint => 'Назва сцэны';
+  @override
+  String get manuscriptAddChapter => 'Дадаць раздзел';
+  @override
+  String get manuscriptChapterHint => 'Назва раздзела';
+  @override
+  String get manuscriptDeleteChapter => 'Выдаліць раздзел';
+  @override
+  String get manuscriptTakeOut => 'Выняць з кнігі';
+  @override
+  String get manuscriptNotPlaced => 'Не размешчаныя';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Сцэны праекта, якіх не называе ніводны раздзел';
+  @override
+  String get showManuscriptTooltip => 'Паказаць рукапіс';
+  @override
   String get novelWhen => 'Калі';
   @override
   String get novelPov => 'Пункт гледжання';

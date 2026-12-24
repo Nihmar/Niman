@@ -6451,6 +6451,41 @@ final class UkrainianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Відкрити шаблон';
   @override
+  String get manuscriptColumns => 'Стовпці';
+  @override
+  String get manuscriptList => 'Список';
+  @override
+  String get manuscriptFilter => 'Фільтрувати сцени';
+  @override
+  String get manuscriptOrder => 'Упорядкувати за';
+  @override
+  String get manuscriptGroup => 'Групувати за';
+  @override
+  String get manuscriptNoGroup => 'Без груп';
+  @override
+  String get manuscriptChapter => 'Розділ';
+  @override
+  String get manuscriptWords => 'Слова';
+  @override
+  String get manuscriptAddScene => 'Додати сцену';
+  @override
+  String get manuscriptSceneHint => 'Назва сцени';
+  @override
+  String get manuscriptAddChapter => 'Додати розділ';
+  @override
+  String get manuscriptChapterHint => 'Назва розділу';
+  @override
+  String get manuscriptDeleteChapter => 'Видалити розділ';
+  @override
+  String get manuscriptTakeOut => 'Вийняти з книги';
+  @override
+  String get manuscriptNotPlaced => 'Не розміщені';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Сцени проєкту, яких не називає жоден розділ';
+  @override
+  String get showManuscriptTooltip => 'Показати рукопис';
+  @override
   String get novelWhen => 'Коли';
   @override
   String get novelPov => 'Точка зору';

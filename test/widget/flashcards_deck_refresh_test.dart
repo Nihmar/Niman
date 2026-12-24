@@ -16,6 +16,7 @@ import 'package:niman/src/ui/kinds/flashcards/deck_note_view.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_review_source.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_study.dart';
 import 'package:niman/src/ui/kinds/flashcards/study_day_watch.dart';
+import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
@@ -23,6 +24,8 @@ import '../fakes/fake_sync_service.dart';
 
 final class _Host implements NoteKindHost {
   const new();
+  @override
+  ProjectSheets? get projects => null;
 
   @override
   String get notePath => p.join('library', 'Deck.md');

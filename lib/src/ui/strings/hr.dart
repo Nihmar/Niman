@@ -6452,6 +6452,41 @@ final class CroatianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Otvori predložak';
   @override
+  String get manuscriptColumns => 'Stupci';
+  @override
+  String get manuscriptList => 'Popis';
+  @override
+  String get manuscriptFilter => 'Filtriraj prizore';
+  @override
+  String get manuscriptOrder => 'Poredaj po';
+  @override
+  String get manuscriptGroup => 'Grupiraj po';
+  @override
+  String get manuscriptNoGroup => 'Bez grupa';
+  @override
+  String get manuscriptChapter => 'Poglavlje';
+  @override
+  String get manuscriptWords => 'Riječi';
+  @override
+  String get manuscriptAddScene => 'Dodaj prizor';
+  @override
+  String get manuscriptSceneHint => 'Naslov prizora';
+  @override
+  String get manuscriptAddChapter => 'Dodaj poglavlje';
+  @override
+  String get manuscriptChapterHint => 'Naslov poglavlja';
+  @override
+  String get manuscriptDeleteChapter => 'Izbriši poglavlje';
+  @override
+  String get manuscriptTakeOut => 'Izvadi iz knjige';
+  @override
+  String get manuscriptNotPlaced => 'Neraspoređeni';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Prizori projekta koje ne navodi nijedno poglavlje';
+  @override
+  String get showManuscriptTooltip => 'Prikaži rukopis';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Točka gledišta';

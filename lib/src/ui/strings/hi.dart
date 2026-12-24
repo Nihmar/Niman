@@ -6291,6 +6291,41 @@ final class HindiStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'टेम्पलेट खोलें';
   @override
+  String get manuscriptColumns => 'स्तंभ';
+  @override
+  String get manuscriptList => 'सूची';
+  @override
+  String get manuscriptFilter => 'दृश्य फ़िल्टर करें';
+  @override
+  String get manuscriptOrder => 'क्रम का आधार';
+  @override
+  String get manuscriptGroup => 'समूह का आधार';
+  @override
+  String get manuscriptNoGroup => 'कोई समूह नहीं';
+  @override
+  String get manuscriptChapter => 'अध्याय';
+  @override
+  String get manuscriptWords => 'शब्द';
+  @override
+  String get manuscriptAddScene => 'दृश्य जोड़ें';
+  @override
+  String get manuscriptSceneHint => 'दृश्य का शीर्षक';
+  @override
+  String get manuscriptAddChapter => 'अध्याय जोड़ें';
+  @override
+  String get manuscriptChapterHint => 'अध्याय का शीर्षक';
+  @override
+  String get manuscriptDeleteChapter => 'अध्याय हटाएँ';
+  @override
+  String get manuscriptTakeOut => 'किताब से निकालें';
+  @override
+  String get manuscriptNotPlaced => 'जगह नहीं दी गई';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'प्रोजेक्ट के वे दृश्य जिनका नाम किसी अध्याय में नहीं है';
+  @override
+  String get showManuscriptTooltip => 'पांडुलिपि दिखाएँ';
+  @override
   String get novelWhen => 'कब';
   @override
   String get novelPov => 'दृष्टिकोण';

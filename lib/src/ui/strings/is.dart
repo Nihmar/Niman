@@ -6384,6 +6384,41 @@ final class IcelandicStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Opna sniðmátið';
   @override
+  String get manuscriptColumns => 'Dálkar';
+  @override
+  String get manuscriptList => 'Listi';
+  @override
+  String get manuscriptFilter => 'Sía senurnar';
+  @override
+  String get manuscriptOrder => 'Raða eftir';
+  @override
+  String get manuscriptGroup => 'Flokka eftir';
+  @override
+  String get manuscriptNoGroup => 'Engir hópar';
+  @override
+  String get manuscriptChapter => 'Kafli';
+  @override
+  String get manuscriptWords => 'Orð';
+  @override
+  String get manuscriptAddScene => 'Bæta við senu';
+  @override
+  String get manuscriptSceneHint => 'Titill senunnar';
+  @override
+  String get manuscriptAddChapter => 'Bæta við kafla';
+  @override
+  String get manuscriptChapterHint => 'Titill kaflans';
+  @override
+  String get manuscriptDeleteChapter => 'Eyða kafla';
+  @override
+  String get manuscriptTakeOut => 'Taka úr bókinni';
+  @override
+  String get manuscriptNotPlaced => 'Óraðað';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Senur verkefnisins sem enginn kafli nefnir';
+  @override
+  String get showManuscriptTooltip => 'Sýna handritið';
+  @override
   String get novelWhen => 'Hvenær';
   @override
   String get novelPov => 'Sjónarhorn';

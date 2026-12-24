@@ -6471,6 +6471,41 @@ final class SpanishStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Abrir la plantilla';
   @override
+  String get manuscriptColumns => 'Columnas';
+  @override
+  String get manuscriptList => 'Lista';
+  @override
+  String get manuscriptFilter => 'Filtrar las escenas';
+  @override
+  String get manuscriptOrder => 'Ordenar por';
+  @override
+  String get manuscriptGroup => 'Agrupar por';
+  @override
+  String get manuscriptNoGroup => 'Sin grupos';
+  @override
+  String get manuscriptChapter => 'Capítulo';
+  @override
+  String get manuscriptWords => 'Palabras';
+  @override
+  String get manuscriptAddScene => 'Añadir una escena';
+  @override
+  String get manuscriptSceneHint => 'Título de la escena';
+  @override
+  String get manuscriptAddChapter => 'Añadir un capítulo';
+  @override
+  String get manuscriptChapterHint => 'Título del capítulo';
+  @override
+  String get manuscriptDeleteChapter => 'Eliminar capítulo';
+  @override
+  String get manuscriptTakeOut => 'Sacar del libro';
+  @override
+  String get manuscriptNotPlaced => 'Sin colocar';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Escenas del proyecto que ningún capítulo nombra';
+  @override
+  String get showManuscriptTooltip => 'Mostrar el manuscrito';
+  @override
   String get novelWhen => 'Cuándo';
   @override
   String get novelPov => 'Punto de vista';

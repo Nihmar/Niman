@@ -16,6 +16,7 @@ final class KanbanBoard {
     required this.settingsLine,
     required this.frontmatterEnd,
     required this.lineEnding,
+    this.titles = const [],
     this.settings = KanbanSettings.none,
   }) : lines = List<String>.unmodifiable(lines);
 
@@ -47,6 +48,11 @@ final class KanbanBoard {
   /// What the frontmatter says of the columns: limits and collapsed ones
   /// (#1489).
   final KanbanSettings settings;
+
+  /// The headings above the columns' own (`# Part one`), outside of the cards,
+  /// each with its line: a board does not show them, and what adds to a column
+  /// stays before them.
+  final List<({int line, String text})> titles;
 
   /// Whether the note ends with Obsidian's settings footer.
   bool get hasSettings => settingsLine != null;

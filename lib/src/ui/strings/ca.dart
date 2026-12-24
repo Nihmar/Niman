@@ -6476,6 +6476,41 @@ final class CatalanStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Obre la plantilla';
   @override
+  String get manuscriptColumns => 'Columnes';
+  @override
+  String get manuscriptList => 'Llista';
+  @override
+  String get manuscriptFilter => 'Filtra les escenes';
+  @override
+  String get manuscriptOrder => 'Ordena per';
+  @override
+  String get manuscriptGroup => 'Agrupa per';
+  @override
+  String get manuscriptNoGroup => 'Sense grups';
+  @override
+  String get manuscriptChapter => 'Capítol';
+  @override
+  String get manuscriptWords => 'Paraules';
+  @override
+  String get manuscriptAddScene => 'Afegeix una escena';
+  @override
+  String get manuscriptSceneHint => "Títol de l'escena";
+  @override
+  String get manuscriptAddChapter => 'Afegeix un capítol';
+  @override
+  String get manuscriptChapterHint => 'Títol del capítol';
+  @override
+  String get manuscriptDeleteChapter => 'Suprimeix el capítol';
+  @override
+  String get manuscriptTakeOut => 'Treu del llibre';
+  @override
+  String get manuscriptNotPlaced => 'Sense col·locar';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Escenes del projecte que cap capítol anomena';
+  @override
+  String get showManuscriptTooltip => 'Mostra el manuscrit';
+  @override
   String get novelWhen => 'Quan';
   @override
   String get novelPov => 'Punt de vista';

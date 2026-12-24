@@ -267,6 +267,27 @@ phone, as a board's cards are. *Add a scene* makes the note and its line. A
 scene of the project that no chapter names is under **Not placed**. A line whose
 note is gone is shown as a dead link, not dropped.
 
+### As built: the Manuscript (#1592, 2026-12-24)
+
+- **It is a board.** The reader, the moves of the cards, the drag and the keys
+  are the kanban's; what makes it the Manuscript is a `BoardDress` that says how
+  a card reads, what opening it does and what adding one is. So a move writes
+  what a move on a board writes: the lines, elsewhere.
+- **Parts are read.** `#` headings stay where they are. The board's parser now
+  knows them, so what is added to the last chapter of a part goes before the
+  title of the next, in an ordinary board too.
+- A chapter moves with all that is under its heading and the blank lines that
+  set it off: the file has the same lines after. A step past the start of a part
+  changes the part and not the order.
+- **The first press on a scene opens it.** On a board the first press takes a
+  card and the second edits it, but the title of a scene is not text of the
+  Manuscript.
+- **The list is the phone's only view**; the choice between columns and list
+  lasts for the session, as the filter and the order do for the note on screen.
+- The words shown are those of the index, as elsewhere.
+- *Add a scene* writes its line once its note is made. If the note changed in the
+  meantime, the chapter is found again by its name, and the line goes at its end.
+
 **The Overview (#1593).** What the project note opens on: the words against
 the goal, the scene worked on last, the chapters, the scenes by status, the
 characters, the project's tasks, and what needs sorting out (a scene in no
@@ -434,7 +455,7 @@ These were not put to the owner; each has a proposal.
 | Are links real only in declared fields, as decided, or in every property? | Settled (#1588): in every property whose value is a link. An index that depends on the templates has to be redone when a template changes, and the attachments (#1579) already read every property | #1588 |
 | Is the Projects switch on in a library that never had a project? | Settled (#1589): on, as every feature is born, with the place under **More** on a phone | #1589 |
 | Do scene titles appear in the exported book? | No, with a switch in the dialog | #1594 |
-| Parts above chapters (`#`) | Read them, in the Manuscript and in the book | #1592 |
+| Parts above chapters (`#`) | Settled (#1592) for the Manuscript: read, shown and never moved. In the book: #1594 | #1594 |
 | An event that lasts, such as a war | `until:` beside `when:`, drawn as a bar | #1596 |
 | Years before the first | A negative year, with a name for that era | #1595 |
 | Leap days in an invented calendar | Not at first | #1595 |

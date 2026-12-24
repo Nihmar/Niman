@@ -6438,6 +6438,41 @@ final class BosnianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Otvori predložak';
   @override
+  String get manuscriptColumns => 'Kolone';
+  @override
+  String get manuscriptList => 'Lista';
+  @override
+  String get manuscriptFilter => 'Filtriraj scene';
+  @override
+  String get manuscriptOrder => 'Poredaj po';
+  @override
+  String get manuscriptGroup => 'Grupiraj po';
+  @override
+  String get manuscriptNoGroup => 'Bez grupa';
+  @override
+  String get manuscriptChapter => 'Poglavlje';
+  @override
+  String get manuscriptWords => 'Riječi';
+  @override
+  String get manuscriptAddScene => 'Dodaj scenu';
+  @override
+  String get manuscriptSceneHint => 'Naslov scene';
+  @override
+  String get manuscriptAddChapter => 'Dodaj poglavlje';
+  @override
+  String get manuscriptChapterHint => 'Naslov poglavlja';
+  @override
+  String get manuscriptDeleteChapter => 'Izbriši poglavlje';
+  @override
+  String get manuscriptTakeOut => 'Izvadi iz knjige';
+  @override
+  String get manuscriptNotPlaced => 'Neraspoređene';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scene projekta koje ne navodi nijedno poglavlje';
+  @override
+  String get showManuscriptTooltip => 'Prikaži rukopis';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Tačka gledišta';

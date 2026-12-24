@@ -6296,6 +6296,41 @@ final class TurkishStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Şablonu aç';
   @override
+  String get manuscriptColumns => 'Sütunlar';
+  @override
+  String get manuscriptList => 'Liste';
+  @override
+  String get manuscriptFilter => 'Sahneleri süz';
+  @override
+  String get manuscriptOrder => 'Sıralama ölçütü';
+  @override
+  String get manuscriptGroup => 'Gruplama ölçütü';
+  @override
+  String get manuscriptNoGroup => 'Grup yok';
+  @override
+  String get manuscriptChapter => 'Bölüm';
+  @override
+  String get manuscriptWords => 'Sözcükler';
+  @override
+  String get manuscriptAddScene => 'Sahne ekle';
+  @override
+  String get manuscriptSceneHint => 'Sahne başlığı';
+  @override
+  String get manuscriptAddChapter => 'Bölüm ekle';
+  @override
+  String get manuscriptChapterHint => 'Bölüm başlığı';
+  @override
+  String get manuscriptDeleteChapter => 'Bölümü sil';
+  @override
+  String get manuscriptTakeOut => 'Kitaptan çıkar';
+  @override
+  String get manuscriptNotPlaced => 'Yerleştirilmemiş';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projenin hiçbir bölümde geçmeyen sahneleri';
+  @override
+  String get showManuscriptTooltip => 'Taslak metni göster';
+  @override
   String get novelWhen => 'Ne zaman';
   @override
   String get novelPov => 'Bakış açısı';

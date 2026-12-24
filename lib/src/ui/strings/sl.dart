@@ -6398,6 +6398,41 @@ final class SlovenianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Odpri predlogo';
   @override
+  String get manuscriptColumns => 'Stolpci';
+  @override
+  String get manuscriptList => 'Seznam';
+  @override
+  String get manuscriptFilter => 'Filtriraj prizore';
+  @override
+  String get manuscriptOrder => 'Razvrsti po';
+  @override
+  String get manuscriptGroup => 'Združi po';
+  @override
+  String get manuscriptNoGroup => 'Brez skupin';
+  @override
+  String get manuscriptChapter => 'Poglavje';
+  @override
+  String get manuscriptWords => 'Besede';
+  @override
+  String get manuscriptAddScene => 'Dodaj prizor';
+  @override
+  String get manuscriptSceneHint => 'Naslov prizora';
+  @override
+  String get manuscriptAddChapter => 'Dodaj poglavje';
+  @override
+  String get manuscriptChapterHint => 'Naslov poglavja';
+  @override
+  String get manuscriptDeleteChapter => 'Izbriši poglavje';
+  @override
+  String get manuscriptTakeOut => 'Vzemi iz knjige';
+  @override
+  String get manuscriptNotPlaced => 'Neumeščeni';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Prizori projekta, ki jih ne navaja nobeno poglavje';
+  @override
+  String get showManuscriptTooltip => 'Pokaži rokopis';
+  @override
   String get novelWhen => 'Kdaj';
   @override
   String get novelPov => 'Zorni kot';

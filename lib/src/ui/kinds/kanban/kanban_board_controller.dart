@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/kanban/kanban_board.dart';
 import 'package:niman/src/preview/math_cache.dart';
+import 'package:niman/src/ui/kinds/kanban/board_dress.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_edits.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_places.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -23,6 +24,7 @@ final class KanbanBoardController {
     required this.announce,
     required this.board,
     required this.edits,
+    this.dress,
   });
 
   /// The note's window, for following links.
@@ -39,6 +41,9 @@ final class KanbanBoardController {
 
   /// The edits over the text [board] was read from.
   KanbanEdits edits;
+
+  /// What makes the board another thing than a kanban, when it is (#1592).
+  BoardDress? dress;
 
   /// The card being dragged, if any.
   final ValueNotifier<CardPos?> dragging = ValueNotifier<CardPos?>(null);
@@ -90,6 +95,8 @@ final class KanbanBoardController {
   }
 
   void _moveTo(CardPos from, CardPos to) {
+    // From outside of the board: a scene in no chapter.
+    if (from.column < 0) return dress?.place(from.card, to);
     final moved = edits.move(
       fromColumn: from.column,
       fromCard: from.card,

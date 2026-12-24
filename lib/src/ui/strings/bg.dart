@@ -6404,6 +6404,41 @@ final class BulgarianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Отваряне на шаблона';
   @override
+  String get manuscriptColumns => 'Колони';
+  @override
+  String get manuscriptList => 'Списък';
+  @override
+  String get manuscriptFilter => 'Филтриране на сцените';
+  @override
+  String get manuscriptOrder => 'Подреждане по';
+  @override
+  String get manuscriptGroup => 'Групиране по';
+  @override
+  String get manuscriptNoGroup => 'Без групи';
+  @override
+  String get manuscriptChapter => 'Глава';
+  @override
+  String get manuscriptWords => 'Думи';
+  @override
+  String get manuscriptAddScene => 'Добавяне на сцена';
+  @override
+  String get manuscriptSceneHint => 'Заглавие на сцената';
+  @override
+  String get manuscriptAddChapter => 'Добавяне на глава';
+  @override
+  String get manuscriptChapterHint => 'Заглавие на главата';
+  @override
+  String get manuscriptDeleteChapter => 'Изтриване на главата';
+  @override
+  String get manuscriptTakeOut => 'Изваждане от книгата';
+  @override
+  String get manuscriptNotPlaced => 'Неподредени';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Сцени от проекта, които никоя глава не назовава';
+  @override
+  String get showManuscriptTooltip => 'Покажи ръкописа';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

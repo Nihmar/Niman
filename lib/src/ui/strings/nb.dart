@@ -6355,6 +6355,41 @@ final class NorwegianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Åpne malen';
   @override
+  String get manuscriptColumns => 'Kolonner';
+  @override
+  String get manuscriptList => 'Liste';
+  @override
+  String get manuscriptFilter => 'Filtrer scenene';
+  @override
+  String get manuscriptOrder => 'Sorter etter';
+  @override
+  String get manuscriptGroup => 'Grupper etter';
+  @override
+  String get manuscriptNoGroup => 'Ingen grupper';
+  @override
+  String get manuscriptChapter => 'Kapittel';
+  @override
+  String get manuscriptWords => 'Ord';
+  @override
+  String get manuscriptAddScene => 'Legg til en scene';
+  @override
+  String get manuscriptSceneHint => 'Scenens tittel';
+  @override
+  String get manuscriptAddChapter => 'Legg til et kapittel';
+  @override
+  String get manuscriptChapterHint => 'Kapittelets tittel';
+  @override
+  String get manuscriptDeleteChapter => 'Slett kapittel';
+  @override
+  String get manuscriptTakeOut => 'Ta ut av boken';
+  @override
+  String get manuscriptNotPlaced => 'Ikke plassert';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scener i prosjektet som ingen kapitler nevner';
+  @override
+  String get showManuscriptTooltip => 'Vis manuskriptet';
+  @override
   String get novelWhen => 'Når';
   @override
   String get novelPov => 'Synsvinkel';

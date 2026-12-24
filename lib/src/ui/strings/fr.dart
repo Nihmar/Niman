@@ -6579,6 +6579,41 @@ final class FrenchStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Ouvrir le modèle';
   @override
+  String get manuscriptColumns => 'Colonnes';
+  @override
+  String get manuscriptList => 'Liste';
+  @override
+  String get manuscriptFilter => 'Filtrer les scènes';
+  @override
+  String get manuscriptOrder => 'Trier par';
+  @override
+  String get manuscriptGroup => 'Grouper par';
+  @override
+  String get manuscriptNoGroup => 'Sans groupes';
+  @override
+  String get manuscriptChapter => 'Chapitre';
+  @override
+  String get manuscriptWords => 'Mots';
+  @override
+  String get manuscriptAddScene => 'Ajouter une scène';
+  @override
+  String get manuscriptSceneHint => 'Titre de la scène';
+  @override
+  String get manuscriptAddChapter => 'Ajouter un chapitre';
+  @override
+  String get manuscriptChapterHint => 'Titre du chapitre';
+  @override
+  String get manuscriptDeleteChapter => 'Supprimer le chapitre';
+  @override
+  String get manuscriptTakeOut => 'Retirer du livre';
+  @override
+  String get manuscriptNotPlaced => 'Non placées';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      "Scènes du projet qu'aucun chapitre ne nomme";
+  @override
+  String get showManuscriptTooltip => 'Afficher le manuscrit';
+  @override
   String get novelWhen => 'Quand';
   @override
   String get novelPov => 'Point de vue';

@@ -6456,6 +6456,41 @@ final class BasqueStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Ireki txantiloia';
   @override
+  String get manuscriptColumns => 'Zutabeak';
+  @override
+  String get manuscriptList => 'Zerrenda';
+  @override
+  String get manuscriptFilter => 'Iragazi eszenak';
+  @override
+  String get manuscriptOrder => 'Ordenatu honela';
+  @override
+  String get manuscriptGroup => 'Taldekatu honela';
+  @override
+  String get manuscriptNoGroup => 'Talderik gabe';
+  @override
+  String get manuscriptChapter => 'Kapitulua';
+  @override
+  String get manuscriptWords => 'Hitzak';
+  @override
+  String get manuscriptAddScene => 'Gehitu eszena';
+  @override
+  String get manuscriptSceneHint => 'Eszenaren izenburua';
+  @override
+  String get manuscriptAddChapter => 'Gehitu kapitulua';
+  @override
+  String get manuscriptChapterHint => 'Kapituluaren izenburua';
+  @override
+  String get manuscriptDeleteChapter => 'Ezabatu kapitulua';
+  @override
+  String get manuscriptTakeOut => 'Kendu liburutik';
+  @override
+  String get manuscriptNotPlaced => 'Kokatu gabe';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Inongo kapitulutan ageri ez diren proiektuko eszenak';
+  @override
+  String get showManuscriptTooltip => 'Erakutsi eskuizkribua';
+  @override
   String get novelWhen => 'Noiz';
   @override
   String get novelPov => 'Ikuspuntua';

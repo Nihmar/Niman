@@ -143,6 +143,8 @@ final class KanbanColumnViewState extends State<KanbanColumnView> {
     final column = widget.column;
     final cards = column.cards;
     final settings = widget.controller.board.settings;
+    final dress = widget.controller.dress;
+    final words = dress?.words;
     final limit = settings.limitOf(column.name);
     if (settings.isCollapsed(column.name)) {
       return KanbanCollapsedLane(
@@ -170,18 +172,24 @@ final class KanbanColumnViewState extends State<KanbanColumnView> {
               count: cards.length,
               limit: limit,
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 2, 8, 0),
-              child: KanbanAddField(
-                label: AppStrings.kanbanAddCard,
-                hint: AppStrings.kanbanCardHint,
-                keepOpen: true,
-                onAdd: (title) {
-                  _scrollToEnd = true;
-                  widget.controller.edits.addCard(widget.index, title);
-                },
+            ?dress?.under(context, widget.index),
+            if (dress?.canAdd ?? true)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 2, 8, 0),
+                child: KanbanAddField(
+                  label: words?.addCard ?? AppStrings.kanbanAddCard,
+                  hint: words?.cardHint ?? AppStrings.kanbanCardHint,
+                  keepOpen: dress == null,
+                  onAdd: (title) {
+                    _scrollToEnd = true;
+                    if (dress == null) {
+                      widget.controller.edits.addCard(widget.index, title);
+                    } else {
+                      dress.add(context, widget.index, title);
+                    }
+                  },
+                ),
               ),
-            ),
             Expanded(
               child: cards.isEmpty
                   ? _empty()

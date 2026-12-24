@@ -6377,6 +6377,41 @@ final class CzechStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Otevřít šablonu';
   @override
+  String get manuscriptColumns => 'Sloupce';
+  @override
+  String get manuscriptList => 'Seznam';
+  @override
+  String get manuscriptFilter => 'Filtrovat scény';
+  @override
+  String get manuscriptOrder => 'Řadit podle';
+  @override
+  String get manuscriptGroup => 'Seskupit podle';
+  @override
+  String get manuscriptNoGroup => 'Bez skupin';
+  @override
+  String get manuscriptChapter => 'Kapitola';
+  @override
+  String get manuscriptWords => 'Slova';
+  @override
+  String get manuscriptAddScene => 'Přidat scénu';
+  @override
+  String get manuscriptSceneHint => 'Název scény';
+  @override
+  String get manuscriptAddChapter => 'Přidat kapitolu';
+  @override
+  String get manuscriptChapterHint => 'Název kapitoly';
+  @override
+  String get manuscriptDeleteChapter => 'Smazat kapitolu';
+  @override
+  String get manuscriptTakeOut => 'Vyjmout z knihy';
+  @override
+  String get manuscriptNotPlaced => 'Nezařazené';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scény projektu, které žádná kapitola neuvádí';
+  @override
+  String get showManuscriptTooltip => 'Zobrazit rukopis';
+  @override
   String get novelWhen => 'Kdy';
   @override
   String get novelPov => 'Úhel pohledu';

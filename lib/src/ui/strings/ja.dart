@@ -5812,6 +5812,40 @@ final class JapaneseStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'テンプレートを開く';
   @override
+  String get manuscriptColumns => '列';
+  @override
+  String get manuscriptList => '一覧';
+  @override
+  String get manuscriptFilter => 'シーンを絞り込む';
+  @override
+  String get manuscriptOrder => '並べ替え';
+  @override
+  String get manuscriptGroup => 'グループ化';
+  @override
+  String get manuscriptNoGroup => 'グループなし';
+  @override
+  String get manuscriptChapter => '章';
+  @override
+  String get manuscriptWords => '語数';
+  @override
+  String get manuscriptAddScene => 'シーンを追加';
+  @override
+  String get manuscriptSceneHint => 'シーンの題名';
+  @override
+  String get manuscriptAddChapter => '章を追加';
+  @override
+  String get manuscriptChapterHint => '章の題名';
+  @override
+  String get manuscriptDeleteChapter => '章を削除';
+  @override
+  String get manuscriptTakeOut => '本から外す';
+  @override
+  String get manuscriptNotPlaced => '未配置';
+  @override
+  String get manuscriptNotPlacedAbout => 'どの章にも入っていないプロジェクトのシーン';
+  @override
+  String get showManuscriptTooltip => '原稿を表示';
+  @override
   String get novelWhen => 'いつ';
   @override
   String get novelPov => '視点';

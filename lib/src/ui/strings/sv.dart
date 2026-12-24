@@ -6407,6 +6407,41 @@ final class SwedishStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Öppna mallen';
   @override
+  String get manuscriptColumns => 'Kolumner';
+  @override
+  String get manuscriptList => 'Lista';
+  @override
+  String get manuscriptFilter => 'Filtrera scenerna';
+  @override
+  String get manuscriptOrder => 'Sortera efter';
+  @override
+  String get manuscriptGroup => 'Gruppera efter';
+  @override
+  String get manuscriptNoGroup => 'Inga grupper';
+  @override
+  String get manuscriptChapter => 'Kapitel';
+  @override
+  String get manuscriptWords => 'Ord';
+  @override
+  String get manuscriptAddScene => 'Lägg till en scen';
+  @override
+  String get manuscriptSceneHint => 'Scenens titel';
+  @override
+  String get manuscriptAddChapter => 'Lägg till ett kapitel';
+  @override
+  String get manuscriptChapterHint => 'Kapitlets titel';
+  @override
+  String get manuscriptDeleteChapter => 'Ta bort kapitel';
+  @override
+  String get manuscriptTakeOut => 'Ta ut ur boken';
+  @override
+  String get manuscriptNotPlaced => 'Inte placerade';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projektets scener som inget kapitel nämner';
+  @override
+  String get showManuscriptTooltip => 'Visa manuskriptet';
+  @override
   String get novelWhen => 'När';
   @override
   String get novelPov => 'Perspektiv';

@@ -6472,6 +6472,41 @@ final class DutchStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Sjabloon openen';
   @override
+  String get manuscriptColumns => 'Kolommen';
+  @override
+  String get manuscriptList => 'Lijst';
+  @override
+  String get manuscriptFilter => 'Scènes filteren';
+  @override
+  String get manuscriptOrder => 'Sorteren op';
+  @override
+  String get manuscriptGroup => 'Groeperen op';
+  @override
+  String get manuscriptNoGroup => 'Geen groepen';
+  @override
+  String get manuscriptChapter => 'Hoofdstuk';
+  @override
+  String get manuscriptWords => 'Woorden';
+  @override
+  String get manuscriptAddScene => 'Scène toevoegen';
+  @override
+  String get manuscriptSceneHint => 'Titel van de scène';
+  @override
+  String get manuscriptAddChapter => 'Hoofdstuk toevoegen';
+  @override
+  String get manuscriptChapterHint => 'Titel van het hoofdstuk';
+  @override
+  String get manuscriptDeleteChapter => 'Hoofdstuk verwijderen';
+  @override
+  String get manuscriptTakeOut => 'Uit het boek halen';
+  @override
+  String get manuscriptNotPlaced => 'Niet geplaatst';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scènes van het project die in geen hoofdstuk staan';
+  @override
+  String get showManuscriptTooltip => 'Manuscript tonen';
+  @override
   String get novelWhen => 'Wanneer';
   @override
   String get novelPov => 'Perspectief';

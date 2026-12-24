@@ -5688,6 +5688,40 @@ final class ChineseStrings extends Strings {
   @override
   String get sheetOpenTemplate => '打开模板';
   @override
+  String get manuscriptColumns => '列';
+  @override
+  String get manuscriptList => '列表';
+  @override
+  String get manuscriptFilter => '筛选场景';
+  @override
+  String get manuscriptOrder => '排序方式';
+  @override
+  String get manuscriptGroup => '分组方式';
+  @override
+  String get manuscriptNoGroup => '不分组';
+  @override
+  String get manuscriptChapter => '章';
+  @override
+  String get manuscriptWords => '字数';
+  @override
+  String get manuscriptAddScene => '添加场景';
+  @override
+  String get manuscriptSceneHint => '场景标题';
+  @override
+  String get manuscriptAddChapter => '添加章';
+  @override
+  String get manuscriptChapterHint => '章标题';
+  @override
+  String get manuscriptDeleteChapter => '删除章';
+  @override
+  String get manuscriptTakeOut => '从书中移出';
+  @override
+  String get manuscriptNotPlaced => '未安排';
+  @override
+  String get manuscriptNotPlacedAbout => '项目中没有任何章提到的场景';
+  @override
+  String get showManuscriptTooltip => '显示书稿';
+  @override
   String get novelWhen => '时间';
   @override
   String get novelPov => '视角';

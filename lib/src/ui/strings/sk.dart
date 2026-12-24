@@ -6401,6 +6401,41 @@ final class SlovakStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Otvoriť šablónu';
   @override
+  String get manuscriptColumns => 'Stĺpce';
+  @override
+  String get manuscriptList => 'Zoznam';
+  @override
+  String get manuscriptFilter => 'Filtrovať scény';
+  @override
+  String get manuscriptOrder => 'Zoradiť podľa';
+  @override
+  String get manuscriptGroup => 'Zoskupiť podľa';
+  @override
+  String get manuscriptNoGroup => 'Bez skupín';
+  @override
+  String get manuscriptChapter => 'Kapitola';
+  @override
+  String get manuscriptWords => 'Slová';
+  @override
+  String get manuscriptAddScene => 'Pridať scénu';
+  @override
+  String get manuscriptSceneHint => 'Názov scény';
+  @override
+  String get manuscriptAddChapter => 'Pridať kapitolu';
+  @override
+  String get manuscriptChapterHint => 'Názov kapitoly';
+  @override
+  String get manuscriptDeleteChapter => 'Vymazať kapitolu';
+  @override
+  String get manuscriptTakeOut => 'Vybrať z knihy';
+  @override
+  String get manuscriptNotPlaced => 'Nezaradené';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scény projektu, ktoré žiadna kapitola neuvádza';
+  @override
+  String get showManuscriptTooltip => 'Zobraziť rukopis';
+  @override
   String get novelWhen => 'Kedy';
   @override
   String get novelPov => 'Uhol pohľadu';

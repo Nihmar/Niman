@@ -14,6 +14,7 @@ import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/kinds/slides/slide_frame.dart';
 import 'package:niman/src/ui/kinds/slides/slide_place.dart';
 import 'package:niman/src/ui/kinds/slides/slides_view.dart';
+import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
@@ -21,6 +22,8 @@ import '../fakes/fake_window_controller.dart';
 
 final class _Host implements NoteKindHost {
   new(this.notePath, {this.showMarkdown});
+  @override
+  ProjectSheets? get projects => null;
 
   @override
   final String notePath;

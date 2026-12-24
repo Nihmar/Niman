@@ -6427,6 +6427,41 @@ final class SerbianStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Отвори шаблон';
   @override
+  String get manuscriptColumns => 'Колоне';
+  @override
+  String get manuscriptList => 'Листа';
+  @override
+  String get manuscriptFilter => 'Филтрирај сцене';
+  @override
+  String get manuscriptOrder => 'Поређај по';
+  @override
+  String get manuscriptGroup => 'Групиши по';
+  @override
+  String get manuscriptNoGroup => 'Без група';
+  @override
+  String get manuscriptChapter => 'Поглавље';
+  @override
+  String get manuscriptWords => 'Речи';
+  @override
+  String get manuscriptAddScene => 'Додај сцену';
+  @override
+  String get manuscriptSceneHint => 'Наслов сцене';
+  @override
+  String get manuscriptAddChapter => 'Додај поглавље';
+  @override
+  String get manuscriptChapterHint => 'Наслов поглавља';
+  @override
+  String get manuscriptDeleteChapter => 'Избриши поглавље';
+  @override
+  String get manuscriptTakeOut => 'Извади из књиге';
+  @override
+  String get manuscriptNotPlaced => 'Нераспоређене';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Сцене пројекта које не наводи ниједно поглавље';
+  @override
+  String get showManuscriptTooltip => 'Прикажи рукопис';
+  @override
   String get novelWhen => 'Када';
   @override
   String get novelPov => 'Тачка гледишта';

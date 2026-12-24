@@ -6518,6 +6518,41 @@ final class GermanStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Vorlage öffnen';
   @override
+  String get manuscriptColumns => 'Spalten';
+  @override
+  String get manuscriptList => 'Liste';
+  @override
+  String get manuscriptFilter => 'Szenen filtern';
+  @override
+  String get manuscriptOrder => 'Sortieren nach';
+  @override
+  String get manuscriptGroup => 'Gruppieren nach';
+  @override
+  String get manuscriptNoGroup => 'Keine Gruppen';
+  @override
+  String get manuscriptChapter => 'Kapitel';
+  @override
+  String get manuscriptWords => 'Wörter';
+  @override
+  String get manuscriptAddScene => 'Szene hinzufügen';
+  @override
+  String get manuscriptSceneHint => 'Titel der Szene';
+  @override
+  String get manuscriptAddChapter => 'Kapitel hinzufügen';
+  @override
+  String get manuscriptChapterHint => 'Titel des Kapitels';
+  @override
+  String get manuscriptDeleteChapter => 'Kapitel löschen';
+  @override
+  String get manuscriptTakeOut => 'Aus dem Buch nehmen';
+  @override
+  String get manuscriptNotPlaced => 'Nicht eingeordnet';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Szenen des Projekts, die kein Kapitel nennt';
+  @override
+  String get showManuscriptTooltip => 'Manuskript zeigen';
+  @override
   String get novelWhen => 'Wann';
   @override
   String get novelPov => 'Perspektive';

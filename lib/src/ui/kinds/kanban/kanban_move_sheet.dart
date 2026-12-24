@@ -45,6 +45,9 @@ final class KanbanDeleteChoice extends KanbanSheetChoice {
 /// A move with nowhere to go is disabled, not removed, so the entries keep
 /// their places. There is no drag on a phone: this is how a card changes
 /// column.
+///
+/// A card that is not [editable] has no entry to change its words, and
+/// [deleteLabel] is what deleting it is called.
 Future<KanbanSheetChoice?> showKanbanMoveSheet(
   BuildContext context, {
   required String cardTitle,
@@ -52,6 +55,8 @@ Future<KanbanSheetChoice?> showKanbanMoveSheet(
   required int column,
   required bool canMoveUp,
   required bool canMoveDown,
+  bool editable = true,
+  String? deleteLabel,
 }) => showModalBottomSheet<KanbanSheetChoice>(
   context: context,
   isScrollControlled: true,
@@ -62,6 +67,8 @@ Future<KanbanSheetChoice?> showKanbanMoveSheet(
     column: column,
     canMoveUp: canMoveUp,
     canMoveDown: canMoveDown,
+    editable: editable,
+    deleteLabel: deleteLabel,
   ),
 );
 
@@ -72,6 +79,8 @@ final class _KanbanMoveSheet extends StatelessWidget {
     required this.column,
     required this.canMoveUp,
     required this.canMoveDown,
+    required this.editable,
+    required this.deleteLabel,
   });
 
   final String cardTitle;
@@ -79,6 +88,8 @@ final class _KanbanMoveSheet extends StatelessWidget {
   final int column;
   final bool canMoveUp;
   final bool canMoveDown;
+  final bool editable;
+  final String? deleteLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -150,17 +161,18 @@ final class _KanbanMoveSheet extends StatelessWidget {
                 onTap: () => close(KanbanMoveWithin(direction)),
               ),
             const Divider(height: 1),
-            ListTile(
-              key: const Key('kanban-card-edit'),
-              leading: const Icon(Icons.edit_outlined),
-              title: Text(AppStrings.kanbanEditCard),
-              onTap: () => close(const KanbanEditChoice()),
-            ),
+            if (editable)
+              ListTile(
+                key: const Key('kanban-card-edit'),
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(AppStrings.kanbanEditCard),
+                onTap: () => close(const KanbanEditChoice()),
+              ),
             ListTile(
               key: const Key('kanban-card-delete'),
               leading: Icon(Icons.delete_outline, color: scheme.error),
               title: Text(
-                AppStrings.actionDelete,
+                deleteLabel ?? AppStrings.actionDelete,
                 style: TextStyle(color: scheme.error),
               ),
               onTap: () => close(const KanbanDeleteChoice()),

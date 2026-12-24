@@ -6412,6 +6412,41 @@ final class FinnishStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Avaa malli';
   @override
+  String get manuscriptColumns => 'Sarakkeet';
+  @override
+  String get manuscriptList => 'Luettelo';
+  @override
+  String get manuscriptFilter => 'Suodata kohtauksia';
+  @override
+  String get manuscriptOrder => 'Järjestä';
+  @override
+  String get manuscriptGroup => 'Ryhmittele';
+  @override
+  String get manuscriptNoGroup => 'Ei ryhmiä';
+  @override
+  String get manuscriptChapter => 'Luku';
+  @override
+  String get manuscriptWords => 'Sanat';
+  @override
+  String get manuscriptAddScene => 'Lisää kohtaus';
+  @override
+  String get manuscriptSceneHint => 'Kohtauksen otsikko';
+  @override
+  String get manuscriptAddChapter => 'Lisää luku';
+  @override
+  String get manuscriptChapterHint => 'Luvun otsikko';
+  @override
+  String get manuscriptDeleteChapter => 'Poista luku';
+  @override
+  String get manuscriptTakeOut => 'Ota pois kirjasta';
+  @override
+  String get manuscriptNotPlaced => 'Sijoittamatta';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projektin kohtaukset, joita mikään luku ei mainitse';
+  @override
+  String get showManuscriptTooltip => 'Näytä käsikirjoitus';
+  @override
   String get novelWhen => 'Milloin';
   @override
   String get novelPov => 'Näkökulma';

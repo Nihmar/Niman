@@ -6426,6 +6426,41 @@ final class PortugueseStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Abrir o modelo';
   @override
+  String get manuscriptColumns => 'Colunas';
+  @override
+  String get manuscriptList => 'Lista';
+  @override
+  String get manuscriptFilter => 'Filtrar as cenas';
+  @override
+  String get manuscriptOrder => 'Ordenar por';
+  @override
+  String get manuscriptGroup => 'Agrupar por';
+  @override
+  String get manuscriptNoGroup => 'Sem grupos';
+  @override
+  String get manuscriptChapter => 'Capítulo';
+  @override
+  String get manuscriptWords => 'Palavras';
+  @override
+  String get manuscriptAddScene => 'Adicionar uma cena';
+  @override
+  String get manuscriptSceneHint => 'Título da cena';
+  @override
+  String get manuscriptAddChapter => 'Adicionar um capítulo';
+  @override
+  String get manuscriptChapterHint => 'Título do capítulo';
+  @override
+  String get manuscriptDeleteChapter => 'Eliminar capítulo';
+  @override
+  String get manuscriptTakeOut => 'Tirar do livro';
+  @override
+  String get manuscriptNotPlaced => 'Por colocar';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Cenas do projeto que nenhum capítulo nomeia';
+  @override
+  String get showManuscriptTooltip => 'Mostrar o manuscrito';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Ponto de vista';

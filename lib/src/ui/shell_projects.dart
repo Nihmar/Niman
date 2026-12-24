@@ -12,6 +12,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/projects/project_field.dart';
+import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/new_project_dialog.dart';
@@ -160,6 +161,9 @@ final class ShellProjects {
   late final ProjectSheets sheets = ProjectSheets(
     state: state,
     pickLink: _pickLink,
+    make: _makeNote,
+    linkTo: linkTo,
+    openNote: openFile,
   );
 
   /// Asks for a note of [project] that [field] can link to, or makes one
@@ -188,16 +192,23 @@ final class ShellProjects {
     if (pick == null || !context.mounted) return null;
     final path =
         pick.note?.path ??
-        await templates.createFrom(
-          context,
-          path: pick.make!.path,
-          templateName: templateLabel(pick.make!),
-          parent: project.folder,
-          title: pick.typed.isEmpty ? null : pick.typed,
-          open: false,
-        );
+        await _makeNote(context, project, pick.make!, pick.typed);
     return path == null ? null : await linkTo(path);
   }
+
+  Future<String?> _makeNote(
+    BuildContext context,
+    Project project,
+    ProjectTemplate template,
+    String title,
+  ) => templates.createFrom(
+    context,
+    path: template.path,
+    templateName: templateLabel(template),
+    parent: project.folder,
+    title: title.isEmpty ? null : title,
+    open: false,
+  );
 
   /// The link to the note at [path], as short as the library lets it be.
   Future<String> linkTo(String path) async {

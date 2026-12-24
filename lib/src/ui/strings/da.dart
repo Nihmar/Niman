@@ -6344,6 +6344,41 @@ final class DanishStrings extends Strings {
   @override
   String get sheetOpenTemplate => 'Åbn skabelonen';
   @override
+  String get manuscriptColumns => 'Kolonner';
+  @override
+  String get manuscriptList => 'Liste';
+  @override
+  String get manuscriptFilter => 'Filtrer scenerne';
+  @override
+  String get manuscriptOrder => 'Sortér efter';
+  @override
+  String get manuscriptGroup => 'Gruppér efter';
+  @override
+  String get manuscriptNoGroup => 'Ingen grupper';
+  @override
+  String get manuscriptChapter => 'Kapitel';
+  @override
+  String get manuscriptWords => 'Ord';
+  @override
+  String get manuscriptAddScene => 'Tilføj en scene';
+  @override
+  String get manuscriptSceneHint => 'Scenens titel';
+  @override
+  String get manuscriptAddChapter => 'Tilføj et kapitel';
+  @override
+  String get manuscriptChapterHint => 'Kapitlets titel';
+  @override
+  String get manuscriptDeleteChapter => 'Slet kapitel';
+  @override
+  String get manuscriptTakeOut => 'Tag ud af bogen';
+  @override
+  String get manuscriptNotPlaced => 'Ikke placeret';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scener i projektet, som intet kapitel nævner';
+  @override
+  String get showManuscriptTooltip => 'Vis manuskriptet';
+  @override
   String get novelWhen => 'Hvornår';
   @override
   String get novelPov => 'Synsvinkel';
