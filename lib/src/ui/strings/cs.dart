@@ -3534,6 +3534,8 @@ final class CzechStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Vybrat všechny soubory ve složce';
   @override
+  String get deselectInFolderAction => 'Zrušit výběr souborů ve složce';
+  @override
   String get selectionCloseTooltip => 'Zrušit celý výběr';
   @override
   String get deletedMessage => 'Smazáno';

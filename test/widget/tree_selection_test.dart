@@ -16,6 +16,7 @@ import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/folder_grid.dart';
 import 'package:niman/src/ui/palette/palette_swipe.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -311,6 +312,39 @@ void main() {
       // The four files of the library, under the root and Zulu; the folder
       // itself is not marked.
       expect(find.text('Selected: 4'), findsOne);
+    });
+
+    testWidgets("the header's button lets the folder's files go once they are "
+        'all marked, in its place, and says so', (tester) async {
+      await openShell(tester, _phone);
+      IconButton button() =>
+          tester.widget<IconButton>(key('selection-select-all'));
+      await startOn(tester, 'alpha.md');
+      final place = tester.getRect(key('selection-select-all'));
+      expect(button().tooltip, AppStrings.selectAllInFolderAction);
+
+      // Zulu, marked, is the folder: its one file takes its place.
+      await tapRow(tester, 'Zulu');
+      await tester.tap(key('selection-select-all'));
+      await settle(tester);
+      expect(find.text('Selected: 2'), findsOne);
+      expect(button().tooltip, AppStrings.deselectInFolderAction);
+      expect((button().icon as Icon).icon, Icons.deselect);
+      expect(tester.getRect(key('selection-select-all')), place);
+
+      await tester.tap(key('selection-select-all'));
+      await settle(tester);
+      expect(find.text('Selected: 1'), findsOne, reason: 'alpha stays');
+      expect(button().tooltip, AppStrings.selectAllInFolderAction);
+      expect((button().icon as Icon).icon, Icons.select_all);
+
+      await tester.tap(key('selection-select-all'));
+      await settle(tester);
+      expect(find.text('Selected: 2'), findsOne, reason: 'and back');
+      expect(
+        tester.widget<IconButton>(key('selection-close')).tooltip,
+        'Deselect all',
+      );
     });
 
     testWidgets('the files of a folder that was marked are selected without '

@@ -2,6 +2,7 @@
 // rides on them — what notifies, what ends it, and what a read of the tree
 // lets go of.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/ui/tree_folder_marks.dart';
 import 'package:niman/src/ui/tree_marks.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -289,6 +290,136 @@ void main() {
       await marks.dropOutside(<String>{}, session);
       expect(marks.selecting, isFalse);
       expect(marks.isEmpty, isTrue);
+    });
+  });
+
+  test('letting a folder go takes the paths given and no other mark', () {
+    marks
+      ..startAll(['Zulu/Deep/b.md', 'Zulu/a.md'], folder: 'Zulu')
+      ..mark('Zulu/Deep')
+      ..mark('top.md');
+    expect(marks.under('Zulu').toSet(), {
+      'Zulu/Deep/b.md',
+      'Zulu/a.md',
+      'Zulu/Deep',
+    });
+    marks.letGo(['Zulu/Deep/b.md', 'Zulu/a.md'], folder: 'Zulu');
+    expect(marks.toList(), ['Zulu/Deep', 'top.md']);
+    expect(marks.place, 'Zulu');
+    expect(marks.selecting, isTrue);
+
+    marks.letGo(['Zulu/Deep', 'top.md'], folder: '');
+    expect(marks.selecting, isFalse);
+  });
+
+  group('by folder', () {
+    late FakeLibrarySession session;
+    late TreeFolderMarks folders;
+    String? grid;
+
+    setUp(() async {
+      grid = null;
+      session = FakeLibrarySession();
+      await session.open('/lib', create: false);
+      await session.createFolder(parentPath: '', name: 'Zulu');
+      await session.createFolder(parentPath: 'Zulu', name: 'Deep');
+      await session.createNote(parentPath: 'Zulu', name: 'a');
+      await session.createNote(parentPath: 'Zulu/Deep', name: 'b');
+      await session.createNote(parentPath: '', name: 'top');
+      folders = TreeFolderMarks(
+        marks: marks,
+        session: session,
+        gridFolder: () => grid,
+      )..attach();
+    });
+    tearDown(() async {
+      folders.dispose();
+      await session.close();
+      await session.dispose();
+    });
+
+    test('a folder is all marked once its last file is, and no longer when '
+        'one is let go', () async {
+      marks
+        ..startAll(['Zulu/a.md'], folder: 'Zulu')
+        ..mark('Zulu/Deep');
+      await pumpEventQueue();
+      expect(await folders.folder(), 'Zulu/Deep');
+      expect(folders.value, isFalse, reason: 'Deep is marked, b is not');
+
+      marks.startAll(['Zulu/Deep/b.md', 'Zulu/a.md'], folder: 'Zulu');
+      await pumpEventQueue();
+      expect(await folders.folder(), 'Zulu', reason: 'not its first file');
+      expect(folders.value, isTrue);
+
+      marks.toggle('Zulu/a.md');
+      await pumpEventQueue();
+      expect(folders.value, isFalse);
+      marks.toggle('Zulu/a.md');
+      await pumpEventQueue();
+      expect(folders.value, isTrue);
+      marks.clear();
+      await pumpEventQueue();
+      expect(folders.value, isFalse);
+    });
+
+    test('a file made in the folder is one that is not marked', () async {
+      marks.startAll(['Zulu/Deep/b.md', 'Zulu/a.md'], folder: 'Zulu');
+      await pumpEventQueue();
+      expect(folders.value, isTrue);
+      await session.createNote(parentPath: 'Zulu', name: 'c');
+      await pumpEventQueue();
+      expect(folders.value, isFalse);
+
+      // Marked in its turn: what was read before it does not stand.
+      marks.mark('Zulu/c.md');
+      await pumpEventQueue();
+      expect(folders.value, isTrue);
+    });
+
+    test("in the grid it is the folder shown, wherever the marks' last row "
+        'is', () async {
+      grid = 'Zulu/Deep';
+      marks
+        ..start('Zulu/Deep/b.md')
+        ..mark('top.md');
+      await pumpEventQueue();
+      expect(folders.value, isTrue);
+      grid = '';
+      folders.refresh();
+      await pumpEventQueue();
+      expect(folders.value, isFalse);
+    });
+
+    test('the paths of a folder are read only when as many are marked, and '
+        'once', () async {
+      session.pathsReads = 0;
+      marks.start('top.md');
+      await pumpEventQueue();
+      expect(await folders.folder(), '');
+      expect(session.pathsReads, 0, reason: 'three files, one mark');
+
+      marks.startAll(['top.md', 'Zulu/a.md', 'Zulu/Deep/b.md'], folder: '');
+      await pumpEventQueue();
+      expect(folders.value, isTrue);
+      expect(session.pathsReads, 1);
+      marks
+        ..toggle('Zulu/a.md')
+        ..startAll(['Zulu/a.md'], folder: '');
+      await pumpEventQueue();
+      expect(session.pathsReads, 1);
+    });
+
+    test('the marked files under a folder leave its marked folders out, and '
+        'a folder with none has nothing to let go', () async {
+      marks
+        ..start('Zulu/Deep')
+        ..mark('top.md');
+      expect(await folders.holdsFiles('Zulu'), isFalse);
+      expect(await folders.filesUnder('Zulu'), isEmpty);
+      marks.mark('Zulu/Deep/b.md');
+      expect(await folders.holdsFiles('Zulu'), isTrue);
+      expect(await folders.filesUnder('Zulu'), ['Zulu/Deep/b.md']);
     });
   });
 }

@@ -3473,6 +3473,8 @@ final class HindiStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'फ़ोल्डर की सभी फ़ाइलें चुनें';
   @override
+  String get deselectInFolderAction => 'फ़ोल्डर की फ़ाइलों का चयन हटाएँ';
+  @override
   String get selectionCloseTooltip => 'सभी का चयन हटाएँ';
   @override
   String get deletedMessage => 'हटाया गया';

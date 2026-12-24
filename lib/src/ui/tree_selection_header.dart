@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_marks.dart';
@@ -48,16 +49,42 @@ final class TreeSelectionCount extends StatelessWidget {
   }
 }
 
+/// The button that marks every file of the folder the selection is in, or —
+/// when they are all marked — lets them go. It keeps its place and says by its
+/// icon and its tooltip which of the two it does.
+final class TreeSelectionFolderButton extends StatelessWidget {
+  /// A button that follows [allMarked] and runs [onPressed].
+  const new({required this.allMarked, required this.onPressed, super.key});
+
+  /// Whether every file of the folder is marked.
+  final ValueListenable<bool> allMarked;
+
+  /// Marks the files, or lets them go.
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: allMarked,
+    builder: (context, all, _) => IconButton(
+      key: const Key('selection-select-all'),
+      tooltip: all
+          ? AppStrings.deselectInFolderAction
+          : AppStrings.selectAllInFolderAction,
+      icon: Icon(all ? Icons.deselect : Icons.select_all),
+      onPressed: onPressed,
+    ),
+  );
+}
+
 /// The wide layout's header while rows are marked (#1549): the close
 /// button and the count over the tree pane's own header, in its place and at
 /// its height, so that nothing below it moves.
 final class TreeSelectionHeader extends StatelessWidget {
-  /// A header [height] tall over [marks], its select-all button running
-  /// [onSelectAll].
+  /// A header [height] tall over [marks], ending with [folderButton].
   const new({
     required this.marks,
     required this.height,
-    required this.onSelectAll,
+    required this.folderButton,
     super.key,
   });
 
@@ -67,8 +94,8 @@ final class TreeSelectionHeader extends StatelessWidget {
   /// The height of the header it covers.
   final double height;
 
-  /// Marks every file in the folder the selection is in.
-  final VoidCallback onSelectAll;
+  /// The button over the files of the folder the selection is in.
+  final Widget folderButton;
 
   @override
   Widget build(BuildContext context) {
@@ -88,12 +115,7 @@ final class TreeSelectionHeader extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
-            IconButton(
-              key: const Key('selection-select-all'),
-              tooltip: AppStrings.selectAllInFolderAction,
-              icon: const Icon(Icons.select_all),
-              onPressed: onSelectAll,
-            ),
+            folderButton,
           ],
         ),
       ),

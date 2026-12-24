@@ -3529,6 +3529,8 @@ final class HungarianStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'A mappa összes fájljának kijelölése';
   @override
+  String get deselectInFolderAction => 'A mappa fájljai kijelölésének törlése';
+  @override
   String get selectionCloseTooltip => 'Összes kijelölés törlése';
   @override
   String get deletedMessage => 'Törölve';

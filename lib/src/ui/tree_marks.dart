@@ -41,9 +41,9 @@ final class TreeMarks extends ChangeNotifier {
   /// starts from the cursor.
   String? get anchor => _anchor;
 
-  /// The last row a gesture on the marks was about, which stays when the
-  /// cursor moves on: the folder it is in is the one the header's button
-  /// marks. Null while nothing is marked.
+  /// The last row a gesture on the marks was about — the folder, when it was
+  /// about a folder's files — which stays when the cursor moves on: where the
+  /// header's button acts. Null while nothing is marked.
   String? get place => isEmpty ? null : _place;
 
   /// Changes with every gesture on the marks: a range whose rows had to be
@@ -149,9 +149,26 @@ final class TreeMarks extends ChangeNotifier {
           path == folder || (isUnder(folder, path) && !files.contains(path)),
     );
     _add(files);
+    _place = folder;
     _selecting.value = true;
     _changed();
   }
+
+  /// Lets go of [paths], files of [folder], and of no other mark; the last
+  /// one let go ends the selection. The next range starts from [folder].
+  void letGo(Iterable<String> paths, {required String folder}) {
+    _anchored(folder.isEmpty ? null : folder);
+    _place = folder;
+    final before = _paths.length;
+    _paths.removeAll(paths);
+    if (_paths.length != before) _changed();
+  }
+
+  /// The marked rows under [folder], at any depth.
+  List<String> under(String folder) => [
+    for (final path in _paths)
+      if (isUnder(folder, path)) path,
+  ];
 
   /// Marks the row at [path], whether it was marked or not.
   void mark(String path) {

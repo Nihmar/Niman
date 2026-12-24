@@ -87,6 +87,7 @@ final class ShellTreeMenus {
   }) async {
     final here = note.isDir ? note.path : parentOf(note.path);
     final isQuickNote = await rows.controller.ops?.quickNotePath == note.path;
+    final deselects = await _deselects(note, markable: markable);
     if (!context.mounted) return;
     final action = await showRowMenuSheet(
       context,
@@ -94,6 +95,7 @@ final class ShellTreeMenus {
       isQuickNote: isQuickNote,
       offersRecognize: offersOcr(),
       offersSelect: markable,
+      offersDeselect: deselects,
       features: features(),
       anchor: anchor,
     );
@@ -112,6 +114,7 @@ final class ShellTreeMenus {
     _treeMenuLog.debug('row menu asked: "${note.path}"');
     final here = note.isDir ? note.path : parentOf(note.path);
     final isQuickNote = await rows.controller.ops?.quickNotePath == note.path;
+    final deselects = await _deselects(note, markable: markable);
     if (!context.mounted) return;
     final action = await showRowMenuAt(
       context,
@@ -121,6 +124,7 @@ final class ShellTreeMenus {
       offersNewTab: wide(),
       offersRecognize: offersOcr(),
       offersSelect: markable,
+      offersDeselect: deselects,
       features: features(),
     );
     _treeMenuLog.debug('row menu closed: "${note.path}" -> $action');
@@ -128,6 +132,11 @@ final class ShellTreeMenus {
     await _run(context, action, note, here, anchor: menuAnchorAt(position));
     _treeMenuLog.debug('row menu action done: "${note.path}" $action');
   }
+
+  /// Whether [note]'s menu offers to let its marked files go: a folder's, when
+  /// it has any.
+  Future<bool> _deselects(Note note, {required bool markable}) async =>
+      markable && note.isDir && await selecting.folders.holdsFiles(note.path);
 
   /// Runs a row menu's [action]: the search in a folder is the shell's, the
   /// rest is the row actions'.
@@ -148,6 +157,10 @@ final class ShellTreeMenus {
     }
     if (action == selectAllInFolderAction) {
       await selecting.selectAllInFolder(folder: note.path);
+      return;
+    }
+    if (action == deselectInFolderAction) {
+      await selecting.letGoInFolder(folder: note.path);
       return;
     }
     await rows.run(context, action, note, here, anchor: anchor);

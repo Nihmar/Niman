@@ -379,6 +379,10 @@ final class NoteOps implements NoteOperations {
   Future<List<String>> notePathsUnder(String folder) =>
       _dao.filePathsUnder(folder);
 
+  @override
+  Future<int> fileCountUnder(String folder, {required int atMost}) =>
+      _dao.fileCountUnder(folder, atMost: atMost);
+
   /// Makes notes and folders, copies of files and additions to notes.
   late final NoteCreation _creation = NoteCreation(
     root: root,

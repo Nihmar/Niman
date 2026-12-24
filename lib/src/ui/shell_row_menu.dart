@@ -53,6 +53,10 @@ const String selectRowAction = 'select';
 /// are marked and the selection starts.
 const String selectAllInFolderAction = 'selectallfolder';
 
+/// The action *Deselect files in folder* resolves to: the folder's marked
+/// files are let go of, and no other mark.
+const String deselectInFolderAction = 'deselectfolder';
+
 /// The phone's long-press sheet (T-UI-05): the note actions, scoped to
 /// the pressed row. Resolves to the chosen action, or null. A pointer's
 /// menu grows from [anchor], the row held.
@@ -62,6 +66,7 @@ Future<String?> showRowMenuSheet(
   required bool isQuickNote,
   bool offersRecognize = false,
   bool offersSelect = false,
+  bool offersDeselect = false,
   Features features = const Features(),
   Rect? anchor,
 }) {
@@ -77,6 +82,7 @@ Future<String?> showRowMenuSheet(
           isQuickNote: isQuickNote,
           offersRecognize: offersRecognize,
           offersSelect: offersSelect,
+          offersDeselect: offersDeselect,
           features: features,
         ).indexed) ...[
           if (index > 0) const Divider(height: 1, indent: 16, endIndent: 16),
@@ -109,6 +115,7 @@ Future<String?> showRowMenuAt(
   bool offersNewTab = false,
   bool offersRecognize = false,
   bool offersSelect = false,
+  bool offersDeselect = false,
   Features features = const Features(),
 }) {
   return _showEntriesAt(
@@ -120,6 +127,7 @@ Future<String?> showRowMenuAt(
       offersNewTab: offersNewTab,
       offersRecognize: offersRecognize,
       offersSelect: offersSelect,
+      offersDeselect: offersDeselect,
       features: features,
     ),
   );
@@ -296,14 +304,16 @@ final class RowMenuHeader extends StatelessWidget {
 /// [offersNewTab] adds Open in new tab first, where tabs exist (#23).
 /// [offersSelect] puts **Select** first, alone in a group (#1549): the tree's
 /// rows and the grid's tiles start the selection with it, a pinned note's
-/// copy does not. An entry whose feature is off in [features] is left out
-/// (#1109).
+/// copy does not. [offersDeselect] adds a folder's way back from *Select all
+/// files in folder*, where it has marked files. An entry whose feature is off
+/// in [features] is left out (#1109).
 List<List<RowMenuEntry>> rowMenuGroups(
   Note note, {
   required bool isQuickNote,
   bool offersNewTab = false,
   bool offersRecognize = false,
   bool offersSelect = false,
+  bool offersDeselect = false,
   Features features = const Features(),
 }) {
   final parts = _rowMenuParts(
@@ -329,6 +339,14 @@ List<List<RowMenuEntry>> rowMenuGroups(
             icon: Icons.select_all,
             label: AppStrings.selectAllInFolderAction,
             value: selectAllInFolderAction,
+            destructive: false,
+          ),
+        if (note.isDir && offersDeselect)
+          (
+            key: const Key('menu-deselect-folder'),
+            icon: Icons.deselect,
+            label: AppStrings.deselectInFolderAction,
+            value: deselectInFolderAction,
             destructive: false,
           ),
       ],

@@ -16,6 +16,7 @@ import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/folder_grid.dart';
 import 'package:niman/src/ui/note_view.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_row_metrics.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
@@ -245,6 +246,61 @@ void main() {
     expect(find.text('Selected: 1'), findsOne);
     await session.setTreeBoxes(enabled: false);
     await settle(tester);
+    expect(key('selection-header'), findsNothing);
+  }, variant: linux);
+
+  testWidgets("a folder's menu lets its marked files go, at any depth, and "
+      'leaves the other marks; with none it does not offer to', (tester) async {
+    await openShell(tester, boxes: true);
+    await session.createNote(parentPath: 'Zulu', name: 'inner');
+    await session.createFolder(parentPath: 'Zulu', name: 'Deep');
+    await session.createNote(parentPath: 'Zulu/Deep', name: 'nested');
+    await settle(tester);
+    await click(tester, key('row-box-alpha.md'));
+
+    Future<void> menu() async {
+      await tester.tap(noteRow('Zulu'), buttons: kSecondaryButton);
+      await settle(tester);
+    }
+
+    await menu();
+    expect(key('menu-deselect-folder'), findsNothing);
+    await click(tester, key('menu-select-all-folder'));
+    expect(find.text('Selected: 3'), findsOne);
+
+    await menu();
+    expect(find.text(AppStrings.deselectInFolderAction), findsOne);
+    await click(tester, key('menu-deselect-folder'));
+    expect(find.text('Selected: 1'), findsOne);
+    expect(find.byIcon(Icons.check_box), findsOne);
+  }, variant: linux);
+
+  testWidgets("the header's button goes on with the folder after a note was "
+      'opened', (tester) async {
+    await openShell(tester, boxes: true);
+    await click(tester, key('row-box-alpha.md'));
+    await click(tester, noteRow('bravo.md'));
+    await click(tester, key('selection-select-all'));
+    expect(find.text('Selected: 3'), findsOne);
+  }, variant: linux);
+
+  testWidgets("a tile's menu in the grid lets the folder's files go", (
+    tester,
+  ) async {
+    await openShell(tester, boxes: true);
+    await session.createNote(parentPath: 'Zulu', name: 'inner');
+    await session.setTreeView(TreeView.grid);
+    session.notify();
+    await settle(tester);
+    Future<void> menu(String entry) async {
+      await tester.tap(key('grid-tile-Zulu'), buttons: kSecondaryButton);
+      await settle(tester);
+      await click(tester, key(entry));
+    }
+
+    await menu('menu-select-all-folder');
+    expect(find.text('Selected: 1'), findsOne);
+    await menu('menu-deselect-folder');
     expect(key('selection-header'), findsNothing);
   }, variant: linux);
 

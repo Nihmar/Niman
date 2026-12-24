@@ -3582,6 +3582,8 @@ final class ItalianStrings extends Strings {
   @override
   String get selectAllInFolderAction => 'Seleziona tutti i file nella cartella';
   @override
+  String get deselectInFolderAction => 'Deseleziona i file nella cartella';
+  @override
   String get selectionCloseTooltip => 'Deseleziona tutto';
   @override
   String get deletedMessage => 'Eliminato';
