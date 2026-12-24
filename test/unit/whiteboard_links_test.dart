@@ -872,9 +872,7 @@ void main() {
         db,
         read: (paths, names) async {
           read.addAll(paths);
-          return [
-            for (final path in paths) read.contains(path) ? 'line' : null,
-          ];
+          return [for (final _ in paths) 'line'];
         },
       );
       final mentions = await unlinked.unlinkedMentionsOf('Celestia.md');
