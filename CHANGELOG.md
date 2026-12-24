@@ -6,6 +6,31 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.5.7] - 2026-12-24
+
+Large selections, from marking to converting.
+
+**Select all files in folder** marks every file of a folder and of the folders
+inside it, from the folder's menu or from the bar of a selection. **Convert…**
+opens and runs on thousands of files without slowing down as they grow, and
+its progress keeps one size while the names and the counts go by.
+
+The **books** can be ordered by their number of **chapters**, and every order
+can be turned over with **Ascending** and **Descending**.
+
+### Added
+- **Tree and grid** (#1642): **Select all files in folder** in a folder's menu and in the bar of a selection marks every file in the folder, at any depth, and none of the folders; in the list the folder is the one of the last row marked, in the grid the one on screen.
+- **Books** (#1642): **Chapters** among the orders, the most first, by the number the cover shows; **Ascending** and **Descending** in the same menu turn any order over, and the books without what it goes by (no author, no year, no chapters, no stars, never opened) come last either way.
+
+### Changed
+- **Convert…** (#1642): the progress has a fixed size, so it no longer changes width at every file; on a phone or a tablet it is a sheet at the bottom, which stays until the run ends or you stop it.
+- **Convert…** (#1642): thousands of marked rows are read together instead of one at a time, and counting what is left no longer slows the run; a web page is made into its EPUB by one background worker, from the page to the finished book.
+- **Menus** (#1642): *Delete* has the error colour in every menu: notes, decks and flashcards, tasks, bookmarks, themes, the diagram builder's rows, a table's rows and columns, and several rows at once.
+
+### Fixed
+- **Convert…** (#1642): a long list of files left out no longer fills the dialog with their names.
+- **Tree** (#1642): choosing where to move a large selection no longer compares every folder with every marked row.
+
 ## [0.5.6] - 2026-12-23
 
 Your year in the library, and a bookmark in every book.
