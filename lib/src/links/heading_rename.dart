@@ -95,28 +95,22 @@ String? rewriteHeadingLinks(
         if (!names) continue;
         final fragment = _renamedFragment(ref.heading!, outline, renamed);
         if (fragment == null) continue;
-        final pipe = ref.escapedPipe ? r'\|' : '|';
-        final alias = ref.alias == null ? '' : '$pipe${ref.alias}';
         replacements.add((
           start,
           end,
-          '${embed ? '!' : ''}[[${ref.target}#$fragment$alias]]',
+          '${embed ? '!' : ''}[[${ref.target}#$fragment${ref.aliasSuffix}]]',
         ));
       case MarkdownLink(
-        :final start,
-        :final end,
-        :final text,
         :final href,
-        :final embed,
         :final angled,
-        :final title,
+        hrefSpan: (final start, final end),
       ):
+        // Only the destination: the label and the title stay as written.
         final next = _hrefFollowing(href, outline, renamed, resolved, self);
         if (next == null) continue;
-        final bang = embed ? '!' : '';
-        final destination = angled ? '<$next>' : next;
-        final titled = title == null ? destination : '$destination $title';
-        replacements.add((start, end, '$bang[$text]($titled)'));
+        replacements.add((start, end, angled ? '<$next>' : next));
+      case MarkdownLink():
+        break;
     }
   }
   // A definition's destination is what `[text][label]` names (#972): only

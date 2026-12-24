@@ -108,18 +108,7 @@ String rewriteMovedLinks(
     switch (link) {
       case WikiLink():
         final text = retarget.wikiLink(link);
-        if (text == null) break;
-        // The cell of a table is read without the `\` of its pipes: the link
-        // does not know it had one. A rename still loses it.
-        final written = source.substring(link.start, link.end);
-        final escaped = standIn != null && written.contains(r'\|');
-        replacements.add((
-          link.start,
-          link.end,
-          escaped && !text.contains(r'\|')
-              ? text.replaceFirst('|', r'\|')
-              : text,
-        ));
+        if (text != null) replacements.add((link.start, link.end, text));
       case MarkdownLink(hrefSpan: (final start, final end)):
         // Only the destination: the title stays as written, and the label,
         // which can hold a picture that moved too.

@@ -261,6 +261,32 @@ void main() {
     expect(out, r'| [[New\|the doc]] | [[Docs/New#H\|x]] | [[New|plain]] |');
   });
 
+  test(r'a link in a real table keeps its \| when its note is renamed or '
+      'its file moves', () {
+    expect(
+      rewriteMovedLinks(
+        '| a | b |\n|---|---|\n'
+        '| [[Old\\|the doc]] | [[Docs/Old#H\\|x\\|y]] [[Old]] |\n\n'
+        '[[Old|plain]]\n',
+        from: 'root.md',
+        moves: LinkMoves({'Docs/Old.md': 'Docs/New.md'}),
+        renamedFrom: 'Old.md',
+        renamedTo: 'New.md',
+      ),
+      '| a | b |\n|---|---|\n'
+      '| [[New\\|the doc]] | [[Docs/New#H\\|x\\|y]] [[New]] |\n\n'
+      '[[New|plain]]\n',
+    );
+    expect(
+      rewriteMovedLinks(
+        '> | a |\n> |---|\n> | ![[A/x.png\\|200]] |\n',
+        from: 'root.md',
+        moves: LinkMoves({'A/x.png': 'B/x.png'}),
+      ),
+      '> | a |\n> |---|\n> | ![[B/x.png\\|200]] |\n',
+    );
+  });
+
   test('a link known to name one moved file is not carried to another of '
       'the same name (#919)', () {
     final moves = LinkMoves({'a/b.md': 'a/c.md', 'z/b.md': 'z/c.md'});
