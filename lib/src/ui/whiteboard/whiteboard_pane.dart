@@ -409,7 +409,7 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
         final cards = [
           for (final node in visible)
             if (!node.isGroup) node,
-        ]..sort((a, b) => (order[b.id] ?? 0).compareTo(order[a.id] ?? 0));
+        ]..sort((a, b) => (order[a.id] ?? 0).compareTo(order[b.id] ?? 0));
         final detail = _zoom < 0.35
             ? WhiteboardCardDetail.patch
             : _zoom < 0.75

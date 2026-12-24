@@ -11,7 +11,8 @@ extension _WhiteboardEditingChrome on _WhiteboardPaneState {
     final doc = _session.document;
     if (doc == null) return null;
     WhiteboardNode? group;
-    for (final node in doc.nodes) {
+    // The last node is the one on top.
+    for (final node in doc.nodes.reversed) {
       if (world.dx < node.x ||
           world.dy < node.y ||
           world.dx > node.x + node.width ||

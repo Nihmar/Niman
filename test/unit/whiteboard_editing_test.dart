@@ -78,22 +78,12 @@ void main() {
   });
 
   test('ordering brings a card to the front and sends it back', () {
-    final front = WhiteboardDocument.parse(
-      orderWhiteboardNode(_board, 'a', front: true),
-    );
-    expect(front.nodes.first.id, 'a');
-    final back = WhiteboardDocument.parse(
-      orderWhiteboardNode(
-        front.nodes.map((n) => n.id).contains('a')
-            ? orderWhiteboardNode(_board, 'a', front: true)
-            : _board,
-        'a',
-        front: false,
-      ),
-    );
-    expect(back.nodes.last.id, 'a');
-    expect(orderWhiteboardNode(_board, 'a', front: true), _board);
-    expect(orderWhiteboardNode(_board, 'b', front: false), _board);
+    // JSON Canvas: the last node is the one on top.
+    final front = orderWhiteboardNode(_board, 'a', front: true);
+    expect(WhiteboardDocument.parse(front).nodes.last.id, 'a');
+    expect(orderWhiteboardNode(front, 'a', front: false), _board);
+    expect(orderWhiteboardNode(_board, 'b', front: true), _board);
+    expect(orderWhiteboardNode(_board, 'a', front: false), _board);
   });
 
   test('fresh ids skip ids already used by nodes and edges', () {

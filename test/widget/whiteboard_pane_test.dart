@@ -622,6 +622,43 @@ void main() {
     expect(doc.edges.last.fromNode, 'a');
     expect(doc.edges.last.toNode, 'b');
   });
+
+  testWidgets('of two cards over each other the last one is on top', (
+    tester,
+  ) async {
+    final h = _Services();
+    addTearDown(h.tracker.dispose);
+    const over =
+        '{"nodes":['
+        '{"id":"under","type":"text","text":"Under","x":0,"y":0,'
+        '"width":320,"height":160},'
+        '{"id":"over","type":"text","text":"Over","x":32,"y":32,'
+        '"width":320,"height":160}]}';
+    await tester.pumpWidget(
+      _host(
+        WhiteboardPane(
+          path: '/lib/Board.canvas',
+          libraryPath: 'Board.canvas',
+          root: '/lib',
+          services: h.services,
+          load: () async => WhiteboardRead.read(WhiteboardDocument.parse(over)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // A place both cards cover: what is seen there is what is taken.
+    final place = tester.getCenter(
+      find.byKey(const Key('whiteboard-card-under')),
+    );
+    await tester.tapAt(place);
+    await tester.pump();
+    await tester.dragFrom(place, const Offset(64, 64));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 600));
+    final doc = WhiteboardDocument.parse(h.saved.last.$2);
+    expect(doc.node('under')!.x, 0);
+    expect(doc.node('over')!.x, greaterThan(32));
+  });
 }
 
 final class _MissingLinks extends Fake implements LibraryLinks {

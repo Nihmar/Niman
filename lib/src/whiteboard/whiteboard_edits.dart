@@ -486,13 +486,15 @@ String _orderItem(String text, String key, String id, {required bool front}) {
   final items = array.items;
   final index = items.indexOf(object);
   if (items.length < 2) return text;
-  if (front && index == 0) return text;
-  if (!front && index == items.length - 1) return text;
+  if (!front && index == 0) return text;
+  if (front && index == items.length - 1) return text;
   final order = [for (var i = 0; i < items.length; i++) i]..removeAt(index);
+  // The nodes of a file go from the one at the back to the one on top
+  // (JSON Canvas 1.0): the front is the last place.
   if (front) {
-    order.insert(0, index);
-  } else {
     order.add(index);
+  } else {
+    order.insert(0, index);
   }
   final itemTexts = [
     for (final item in items) text.substring(item.start, item.end),

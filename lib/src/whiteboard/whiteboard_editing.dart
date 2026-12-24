@@ -137,8 +137,8 @@ String connectWhiteboardCards(String text, String from, String to) {
   }
 }
 
-/// Brings the card [id] to the front or back of its array; [text] unchanged
-/// when it is already there or gone.
+/// Brings the card [id] on top of the others, or under them; [text]
+/// unchanged when it is already there or gone.
 String orderWhiteboardNode(String text, String id, {required bool front}) {
   try {
     return orderNode(text, id, front: front);
