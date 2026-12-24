@@ -333,6 +333,24 @@ the sync up: until then the two cards are there.
 - An arrow's label opens the card the arrow leaves. A search of a tag alone has
   no words to look for on the cards, so it opens the whiteboard where it was.
 
+### As built: in a note, as a picture and as a PDF (#1615, 2026-12-24)
+
+- **No SVG target.** The plan followed the diagrams, which are shapes and
+  labels. A card is Markdown, with tables, math and pictures: an SVG would need
+  a second renderer that says something else than the screen. One drawing
+  (`whiteboard_image.dart`) lays the surface's own widgets out with no window
+  and takes their picture, for the PNG, the PDF and the exports alike.
+- One frame has to have everything, so what the cards show is read and decoded
+  first (`whiteboard_held.dart`): pictures, embeds and covers.
+- The picture keeps the diagrams' limits, three pixels a point and 4096 a side.
+  Below the zoom at which the surface draws patches the picture draws them too.
+- The PDF holds that picture, on one page of the paper chosen, in light colours.
+- The embed is `whiteboard_embed.dart`, handed to the Markdown renderer by
+  `whiteboard_embed_scope.dart`, which knows nothing of the surface.
+- An export of a folder runs on an isolate, which cannot draw: it asks the UI
+  isolate for each whiteboard (`export_tree_whiteboards.dart`), as it asks it
+  for a print. The pictures are files of a folder the export deletes.
+
 ## Phase 3: in a project
 
 Medium. After phase 1 of the projects: the fields (#1589), the place (#1590),

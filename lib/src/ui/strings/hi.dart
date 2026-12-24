@@ -6394,6 +6394,8 @@ final class HindiStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'सियान';
   @override
+  String get whiteboardExportPdf => 'PDF के रूप में निर्यात करें';
+  @override
   String get whiteboardZoomTo100 => '100% ज़ूम';
   @override
   String get whiteboardNameNewNote => 'नोट का नाम';

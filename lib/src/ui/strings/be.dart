@@ -6552,6 +6552,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Блакітны';
   @override
+  String get whiteboardExportPdf => 'Экспартаваць як PDF';
+  @override
   String get whiteboardZoomTo100 => 'Маштаб 100%';
   @override
   String get whiteboardNameNewNote => 'Назва заўвагі';

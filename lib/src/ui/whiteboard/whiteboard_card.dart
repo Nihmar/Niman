@@ -187,6 +187,7 @@ final class WhiteboardCardView extends StatelessWidget {
       path: absolute,
       zoom: zoom,
       label: whiteboardFileName(path),
+      held: sources?.held,
       placeholder: Padding(
         padding: const EdgeInsets.all(10),
         child: WhiteboardFileBody(written: path, file: file),
@@ -233,7 +234,9 @@ final class WhiteboardCardView extends StatelessWidget {
     return WhiteboardMarkdown(
       text: node.text ?? '',
       mathCache: files?.mathCache,
-      embedResolver: files?.embedOf,
+      // A drawing of one frame has what it could decode, and waits for none.
+      embedResolver: files?.held == null ? files?.embedOf : null,
+      held: files?.held,
       onLink: follows
           ? (href) => unawaited(
               openWhiteboardHref(

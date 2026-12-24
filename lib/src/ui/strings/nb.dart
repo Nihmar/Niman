@@ -6458,6 +6458,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardExportPdf => 'Eksporter som PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom til 100 %';
   @override
   String get whiteboardNameNewNote => 'Navn på notatet';

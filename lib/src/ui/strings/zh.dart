@@ -5791,6 +5791,8 @@ final class ChineseStrings extends Strings {
   @override
   String get whiteboardColorCyan => '青色';
   @override
+  String get whiteboardExportPdf => '导出为 PDF';
+  @override
   String get whiteboardZoomTo100 => '缩放到 100%';
   @override
   String get whiteboardNameNewNote => '笔记名称';

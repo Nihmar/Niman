@@ -6532,6 +6532,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Ciano';
   @override
+  String get whiteboardExportPdf => 'Exportar como PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom a 100%';
   @override
   String get whiteboardNameNewNote => 'Nome da nota';

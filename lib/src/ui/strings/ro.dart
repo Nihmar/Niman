@@ -6602,6 +6602,8 @@ final class RomanianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardExportPdf => 'Exportă ca PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom la 100%';
   @override
   String get whiteboardNameNewNote => 'Numele notei';

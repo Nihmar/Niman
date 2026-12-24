@@ -6515,6 +6515,8 @@ final class FinnishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Syaani';
   @override
+  String get whiteboardExportPdf => 'Vie PDF:nä';
+  @override
   String get whiteboardZoomTo100 => 'Zoomaa 100 prosenttiin';
   @override
   String get whiteboardNameNewNote => 'Muistiinpanon nimi';

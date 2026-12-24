@@ -5916,6 +5916,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'シアン';
   @override
+  String get whiteboardExportPdf => 'PDF に書き出す';
+  @override
   String get whiteboardZoomTo100 => '100%にズーム';
   @override
   String get whiteboardNameNewNote => 'ノートの名前';

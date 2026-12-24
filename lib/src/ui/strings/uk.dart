@@ -6553,6 +6553,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Блакитний';
   @override
+  String get whiteboardExportPdf => 'Експортувати як PDF';
+  @override
   String get whiteboardZoomTo100 => 'Масштаб 100%';
   @override
   String get whiteboardNameNewNote => 'Назва нотатки';

@@ -6607,6 +6607,8 @@ final class PolishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyjan';
   @override
+  String get whiteboardExportPdf => 'Eksportuj jako PDF';
+  @override
   String get whiteboardZoomTo100 => 'Powiększenie 100%';
   @override
   String get whiteboardNameNewNote => 'Nazwa notatki';

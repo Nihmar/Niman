@@ -6508,6 +6508,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Циан';
   @override
+  String get whiteboardExportPdf => 'Експортиране като PDF';
+  @override
   String get whiteboardZoomTo100 => 'Мащаб 100%';
   @override
   String get whiteboardNameNewNote => 'Име на бележката';

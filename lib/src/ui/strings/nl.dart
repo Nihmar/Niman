@@ -6578,6 +6578,8 @@ final class DutchStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyaan';
   @override
+  String get whiteboardExportPdf => 'Exporteren als pdf';
+  @override
   String get whiteboardZoomTo100 => 'Zoomen naar 100%';
   @override
   String get whiteboardNameNewNote => 'Naam van de notitie';

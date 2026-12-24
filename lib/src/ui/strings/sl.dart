@@ -6503,6 +6503,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cijan';
   @override
+  String get whiteboardExportPdf => 'Izvozi kot PDF';
+  @override
   String get whiteboardZoomTo100 => 'Povečava na 100 %';
   @override
   String get whiteboardNameNewNote => 'Ime opombe';

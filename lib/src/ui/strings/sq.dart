@@ -6516,6 +6516,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cian';
   @override
+  String get whiteboardExportPdf => 'Eksporto si PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zmadho në 100%';
   @override
   String get whiteboardNameNewNote => 'Emri i shënimit';

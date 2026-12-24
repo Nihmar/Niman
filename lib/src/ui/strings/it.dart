@@ -6546,6 +6546,8 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Ciano';
   @override
+  String get whiteboardExportPdf => 'Esporta come PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom al 100%';
   @override
   String get whiteboardNameNewNote => 'Nome della nota';

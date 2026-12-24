@@ -6687,6 +6687,8 @@ final class FrenchStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardExportPdf => 'Exporter en PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom à 100 %';
   @override
   String get whiteboardNameNewNote => 'Nom de la note';

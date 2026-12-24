@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:path/path.dart' as p;
 
@@ -70,6 +71,7 @@ Future<ExportPayload> exportNote({
   required String language,
   required ExportFileFormat format,
   LinkSource? linkSource,
+  WhiteboardPictures? whiteboards,
   PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
   bool kanban = false,
   PaperSize paper = PaperSize.a4,
@@ -87,6 +89,7 @@ Future<ExportPayload> exportNote({
         notePath: p.join(root, path),
         root: root,
         linkSource: linkSource,
+        whiteboards: whiteboards,
         todoBlocks: todoBlocks,
         kanban: kanban,
       );

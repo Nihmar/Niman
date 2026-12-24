@@ -6575,6 +6575,8 @@ final class SpanishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cian';
   @override
+  String get whiteboardExportPdf => 'Exportar como PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom al 100 %';
   @override
   String get whiteboardNameNewNote => 'Nombre de la nota';

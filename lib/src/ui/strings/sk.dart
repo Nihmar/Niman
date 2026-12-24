@@ -6503,6 +6503,8 @@ final class SlovakStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Azúrová';
   @override
+  String get whiteboardExportPdf => 'Exportovať ako PDF';
+  @override
   String get whiteboardZoomTo100 => 'Priblíženie na 100 %';
   @override
   String get whiteboardNameNewNote => 'Názov poznámky';

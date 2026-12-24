@@ -65,6 +65,7 @@ final class WhiteboardArrowShape {
     required this._end,
     required this.tips,
     required this.bounds,
+    required this._labelled,
   });
 
   /// The line of [edge] between the boxes [from] and [to]. A side the file
@@ -117,6 +118,7 @@ final class WhiteboardArrowShape {
       end: end,
       tips: tips,
       bounds: bounds,
+      labelled: (edge.label ?? '').isNotEmpty,
     );
   }
 
@@ -149,6 +151,8 @@ final class WhiteboardArrowShape {
   /// The point of each head, and the direction from it back along the line.
   final List<({Offset at, Offset back})> tips;
 
+  final bool _labelled;
+
   /// The box it is drawn in, its label included.
   final Rect bounds;
 
@@ -177,6 +181,21 @@ final class WhiteboardArrowShape {
 
   /// The middle of the line, where its label goes.
   Offset get middle => _pointAt(0.5);
+
+  /// The box its line, its heads and its label take: closer than [bounds],
+  /// which has room for the line's control points too.
+  Rect get extent {
+    var box = Rect.fromCircle(center: _start, radius: headLength);
+    for (var i = 1; i <= _steps; i++) {
+      box = box.expandToInclude(
+        Rect.fromCircle(center: _pointAt(i / _steps), radius: headLength),
+      );
+    }
+    if (!_labelled) return box;
+    return box.expandToInclude(
+      Rect.fromCenter(center: middle, width: labelWidth, height: 40),
+    );
+  }
 
   /// How far [point] is from the line.
   double distanceTo(Offset point) {

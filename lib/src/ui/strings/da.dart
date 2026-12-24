@@ -6448,6 +6448,8 @@ final class DanishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardExportPdf => 'Eksportér som PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom til 100 %';
   @override
   String get whiteboardNameNewNote => 'Notens navn';

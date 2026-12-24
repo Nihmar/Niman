@@ -6561,6 +6561,8 @@ final class BasqueStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Ziana';
   @override
+  String get whiteboardExportPdf => 'Esportatu PDF gisa';
+  @override
   String get whiteboardZoomTo100 => 'Zooma % 100era';
   @override
   String get whiteboardNameNewNote => 'Oharraren izena';

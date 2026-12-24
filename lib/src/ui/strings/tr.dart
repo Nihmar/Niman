@@ -6398,6 +6398,8 @@ final class TurkishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Camgöbeği';
   @override
+  String get whiteboardExportPdf => 'PDF olarak dışa aktar';
+  @override
   String get whiteboardZoomTo100 => '%100 yakınlaştır';
   @override
   String get whiteboardNameNewNote => 'Notun adı';

@@ -6549,6 +6549,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Žydra';
   @override
+  String get whiteboardExportPdf => 'Eksportuoti kaip PDF';
+  @override
   String get whiteboardZoomTo100 => 'Mastelis 100 %';
   @override
   String get whiteboardNameNewNote => 'Pastabos pavadinimas';

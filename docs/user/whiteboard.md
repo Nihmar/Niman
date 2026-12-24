@@ -158,6 +158,27 @@ whiteboard on its card. A `#tag` in a text counts as a tag: the whiteboard is
 in the tag list, and [renaming the tag](organization.md#renaming-or-merging-a-tag)
 changes the card's text and nothing else of the file.
 
+## In a note
+
+`![[Trip.canvas]]` draws the whiteboard in the note, whole and still; a tap
+opens it. It follows the file when it changes. Exported or converted, the note
+carries the drawing: in a web page, a PDF, an EPUB and a folder of them
+([convert](convert.md)). With **Whiteboards** off, or a file that cannot be
+read, the note shows the words of the embed.
+
+## As a picture and as a PDF
+
+**Save as image** and **Export as PDF** are in the `…` menu of the whiteboard,
+for all of it, and under **More actions** of what is selected, for that alone.
+Both take what is on screen, saved or not.
+
+- The picture is a PNG in the colours of the app, up to 4096 pixels a side. A
+  whiteboard too wide for its texts to be read at that size is drawn as it is
+  seen from afar, in patches of colour: save a selection of it instead.
+- The PDF is one page of the paper chosen in Settings, on its side for a
+  whiteboard wider than it is tall, and always in light colours. The drawing in
+  it is a picture: its text cannot be selected.
+
 ## On disk
 
 The nodes and edges are the JSON Canvas 1.0 kinds: `text`, `file`, `link` and

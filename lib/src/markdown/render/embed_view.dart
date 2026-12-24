@@ -23,7 +23,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/picture_changes.dart';
+import 'package:niman/src/markdown/render/whiteboard_embed_scope.dart';
 import 'package:niman/src/preview/aspect_image.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 
 /// An embed, resolved and drawn.
 final class EmbedView extends StatefulWidget {
@@ -123,6 +125,11 @@ final class EmbedViewState extends State<EmbedView> {
     final image = widget.image;
     if (image != null) return _picture(context, image);
     final path = _path;
+    if (path != null && isWhiteboardPath(path)) {
+      final placeholder = _placeholder(context);
+      return WhiteboardEmbedScope.of(context)?.call(path, placeholder) ??
+          placeholder;
+    }
     // The file the target resolved to says whether it is a picture: an
     // EPUB's `epub-picture:0` has no extension, its `…/0.png` does.
     if (path == null || !EmbedView.imageExtensions.hasMatch(path)) {

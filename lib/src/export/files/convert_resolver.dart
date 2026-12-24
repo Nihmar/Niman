@@ -10,6 +10,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/files/convert_messages.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:path/path.dart' as p;
 
@@ -27,10 +28,11 @@ typedef ConvertTodoBlocks = Future<PrintedTodoBlocks> Function(
 /// Pictures and cover resolve against [linkSource], as the single note's
 /// export resolves them, not against the notes converted. [todoBlocks] asks
 /// the tasks (`ExportTodoBlocks.ofSources`); without it a fence is printed as
-/// the code it is.
+/// the code it is; without [whiteboards] an embedded one is its words.
 ConvertResolver convertResolver({
   required String root,
   LinkSource? linkSource,
+  WhiteboardPictures? whiteboards,
   ConvertTodoBlocks? todoBlocks,
 }) => (ask) async {
   final notePath = p.joinAll([root, ...ask.note.split('/')]);
@@ -40,6 +42,7 @@ ConvertResolver convertResolver({
       notePath: notePath,
       root: root,
       linkSource: linkSource,
+      whiteboards: whiteboards,
     );
     if (path == null) {
       _log.warning('picture not found: "$target" in ${ask.note}');

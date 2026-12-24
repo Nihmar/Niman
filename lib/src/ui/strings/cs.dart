@@ -6479,6 +6479,8 @@ final class CzechStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Azurová';
   @override
+  String get whiteboardExportPdf => 'Exportovat jako PDF';
+  @override
   String get whiteboardZoomTo100 => 'Přiblížení na 100 %';
   @override
   String get whiteboardNameNewNote => 'Název poznámky';

@@ -6624,6 +6624,8 @@ final class GermanStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardExportPdf => 'Als PDF exportieren';
+  @override
   String get whiteboardZoomTo100 => 'Zoom auf 100 %';
   @override
   String get whiteboardNameNewNote => 'Name der Notiz';

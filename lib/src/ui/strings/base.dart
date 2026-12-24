@@ -3398,6 +3398,9 @@ abstract base class Strings {
   String get whiteboardCopyCards;
   String get whiteboardPaste;
   String get whiteboardColorCyan;
+
+  /// Saves the whiteboard, or its selected cards, as a PDF of one page.
+  String get whiteboardExportPdf;
   String get whiteboardZoomTo100;
   String get whiteboardNameNewNote;
   String get whiteboardWebAddress;

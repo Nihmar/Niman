@@ -6582,6 +6582,8 @@ final class CatalanStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cian';
   @override
+  String get whiteboardExportPdf => 'Exporta com a PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom al 100%';
   @override
   String get whiteboardNameNewNote => 'Nom de la nota';

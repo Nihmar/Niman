@@ -3,6 +3,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:archive/archive_io.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:niman/src/export/export_tree.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
 import 'package:niman/src/export/files/convert_messages.dart' show ConvertHold;
 import 'package:niman/src/export/pdf_webview.dart';
+import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:path/path.dart' as p;
 
 import '../support/unreadable_note.dart';
@@ -201,6 +203,42 @@ void main() {
     expect(files.keys, containsAll(<String>['a.md', 'b.md', 'sub/c.md']));
     expect(files.keys.any((name) => name.contains('.niman')), isFalse);
     expect(files['a.md'], contains('[[b]]'));
+  });
+
+  // #1615: the isolate that writes the archive draws nothing, and asks.
+  test('a folder carries the whiteboards its notes embed', () async {
+    await File(p.join(notes, 'Trip.canvas')).writeAsString('{}');
+    await File(p.join(notes, 'd.md')).writeAsString('![[Trip.canvas]]\n');
+    final whiteboards = WhiteboardPictures(
+      (path) async => Uint8List.fromList([1, 2, 3]),
+    );
+    addTearDown(whiteboards.dispose);
+    await TreeExport.run(
+      dir: notes,
+      zipPath: zip,
+      format: ExportTreeFormat.html,
+      language: 'en',
+      whiteboards: whiteboards,
+    );
+    expect(
+      (await contents())['d.html'],
+      contains('data:image/png;base64,AQID'),
+    );
+
+    final book = p.join(lib.path, 'book.epub');
+    await TreeExport.run(
+      dir: notes,
+      zipPath: book,
+      format: ExportTreeFormat.epub,
+      language: 'en',
+      whiteboards: whiteboards,
+    );
+    final entries = ZipDecoder().decodeBytes(await File(book).readAsBytes());
+    final chapter = entries.files.firstWhere(
+      (f) => f.name.endsWith('/d.xhtml'),
+    );
+    expect(utf8.decode(chapter.content as List<int>), contains('<img'));
+    expect(entries.files.where((f) => f.name.endsWith('.png')), isNotEmpty);
   });
 
   // #1455: the marked rows, notes and folders from several places, in one

@@ -17,6 +17,7 @@ import 'package:niman/src/export/epub_note_writer.dart';
 import 'package:niman/src/export/export_note.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:path/path.dart' as p;
@@ -50,6 +51,7 @@ Future<ExportPayload> exportNoteEpub({
   required String root,
   required String language,
   LinkSource? linkSource,
+  WhiteboardPictures? whiteboards,
   HeldPictures? held,
   bool Function()? isCancelled,
   PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
@@ -65,6 +67,7 @@ Future<ExportPayload> exportNoteEpub({
           notePath: p.join(root, path),
           root: root,
           linkSource: linkSource,
+          whiteboards: whiteboards,
           held: held,
         );
   if (isCancelled?.call() ?? false) throw const EpubExportCancelled();
@@ -73,6 +76,7 @@ Future<ExportPayload> exportNoteEpub({
     notePath: p.join(root, path),
     root: root,
     linkSource: linkSource,
+    whiteboards: whiteboards,
     held: held,
   );
   final written = await writeNoteEpubInBackground(

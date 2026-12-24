@@ -6542,6 +6542,8 @@ final class BosnianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cijan';
   @override
+  String get whiteboardExportPdf => 'Izvezi kao PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zumiraj na 100%';
   @override
   String get whiteboardNameNewNote => 'Ime bilješke';

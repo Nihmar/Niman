@@ -7,6 +7,7 @@
 /// a run goes on past a note it cannot make.
 library;
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
@@ -14,10 +15,12 @@ import 'package:archive/archive_io.dart';
 import 'package:niman/src/core/process_run.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
 import 'package:niman/src/export/export_tree_printer.dart';
+import 'package:niman/src/export/export_tree_whiteboards.dart';
 import 'package:niman/src/export/files/convert_hold.dart';
 import 'package:niman/src/export/files/convert_stop.dart';
 import 'package:niman/src/export/files/export_failure.dart';
 import 'package:niman/src/export/paper_size.dart';
+import 'package:path/path.dart' as p;
 
 /// What the zip's pages are built and printed with.
 typedef ExportTreeZipPages = ({
@@ -72,8 +75,15 @@ abstract final class ExportTreeZip {
     String? html;
     String? pdf;
     try {
+      final text = ExportTreePages.readNote(entry.abs);
+      final drawn = await drawnWhiteboards(
+        text,
+        p.dirname(entry.rel),
+        pages.tree,
+        events,
+      );
       final built = ExportTreePages.built(
-        ExportTreePages.readNote(entry.abs),
+        text,
         entry.rel,
         pages.tree,
         pages.language,
@@ -86,6 +96,15 @@ abstract final class ExportTreeZip {
         embedPictures: pages.pdf,
         kanban: pages.kanban,
         paper: pages.paper,
+        // In the zip a page carries its whiteboards inside it: they are no
+        // file of the folder.
+        drawn: {
+          for (final MapEntry(key: target, value: picture) in drawn.entries)
+            target: pages.pdf
+                ? Uri.file(picture).toString()
+                : 'data:image/png;base64,'
+                      '${base64Encode(await File(picture).readAsBytes())}',
+        },
       );
       if (pages.pdf) {
         pdf = await ExportTreePrinter.printTo(

@@ -6486,6 +6486,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Blágrænn';
   @override
+  String get whiteboardExportPdf => 'Flytja út sem PDF';
+  @override
   String get whiteboardZoomTo100 => 'Aðdráttur í 100%';
   @override
   String get whiteboardNameNewNote => 'Nafn minnisblaðsins';

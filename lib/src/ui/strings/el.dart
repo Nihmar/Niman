@@ -6690,6 +6690,8 @@ final class GreekStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Κυανό';
   @override
+  String get whiteboardExportPdf => 'Εξαγωγή σε PDF';
+  @override
   String get whiteboardZoomTo100 => 'Ζουμ στο 100%';
   @override
   String get whiteboardNameNewNote => 'Όνομα της σημείωσης';

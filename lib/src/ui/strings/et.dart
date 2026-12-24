@@ -6406,6 +6406,8 @@ final class EstonianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Tsüaan';
   @override
+  String get whiteboardExportPdf => 'Ekspordi PDF-ina';
+  @override
   String get whiteboardZoomTo100 => 'Suum 100%';
   @override
   String get whiteboardNameNewNote => 'Märkme nimi';

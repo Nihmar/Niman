@@ -6401,6 +6401,8 @@ final class EnglishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardExportPdf => 'Export as PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom to 100%';
   @override
   String get whiteboardNameNewNote => 'Name of the note';

@@ -30,6 +30,7 @@ final class WhiteboardNodeLayer extends StatefulWidget {
     required this.builder,
     required this.look,
     this.always = const {},
+    this.atOnce = false,
     super.key,
   });
 
@@ -55,6 +56,10 @@ final class WhiteboardNodeLayer extends StatefulWidget {
   /// The cards built whatever the zoom, and shown whole at once: the one being
   /// written.
   final Set<String> always;
+
+  /// Whether every card is whole in the first frame: for a drawing that has
+  /// one frame only.
+  final bool atOnce;
 
   @override
   State<WhiteboardNodeLayer> createState() => _WhiteboardNodeLayerState();
@@ -129,13 +134,15 @@ final class _WhiteboardNodeLayerState extends State<WhiteboardNodeLayer> {
     WhiteboardCardDetail wanted,
   ) {
     if (widget.always.contains(node.id)) return WhiteboardCardDetail.full;
+    if (widget.atOnce) return wanted;
     final ready = _ready[node.id] ?? WhiteboardCardDetail.patch;
     // The enum goes from the most to the least.
     return ready.index > wanted.index ? ready : wanted;
   }
 
   void _raise(List<WhiteboardNode> nodes, WhiteboardCardDetail wanted) {
-    if (_waiting || wanted == WhiteboardCardDetail.patch) return;
+    if (widget.atOnce || _waiting) return;
+    if (wanted == WhiteboardCardDetail.patch) return;
     final behind = [
       for (final node in nodes)
         if ((_ready[node.id] ?? WhiteboardCardDetail.patch).index >

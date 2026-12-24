@@ -17,6 +17,7 @@ import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/ui/convert_words.dart';
 import 'package:niman/src/ui/export_seams.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_export_pictures.dart';
 
 /// Reads what a run needs of [session]'s open library.
 ///
@@ -51,6 +52,7 @@ Future<ConvertEnv> convertEnvOf(
       paper: paper,
       kanban: settings.features.value.isOn(LibraryFeature.kindKanban),
       linkSource: linkSource,
+      whiteboards: whiteboardPicturesOf(session, root: root, links: linkSource),
       todoBlocks: todoBlocks,
       pageEpub: seams.pageEpub,
     ),

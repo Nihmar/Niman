@@ -12,6 +12,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_controller.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_files.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_flows.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_saving.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
 
@@ -68,6 +69,13 @@ final class WhiteboardWorkings {
       ),
     );
     flows = WhiteboardFlows(controller: controller, ask: ask, root: root);
+    saving = WhiteboardSaving(
+      controller: controller,
+      services: services,
+      path: () => session.path,
+      libraryPath: libraryPath,
+      context: context,
+    );
   }
 
   /// The file.
@@ -104,6 +112,9 @@ final class WhiteboardWorkings {
 
   /// What opens and names them.
   late final WhiteboardFlows flows;
+
+  /// What saves them as a picture or a PDF.
+  late final WhiteboardSaving saving;
 
   /// Closes the file, its unsaved edits held for the library to write.
   void close() {

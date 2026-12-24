@@ -6510,6 +6510,8 @@ final class SwedishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardExportPdf => 'Exportera som PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zooma till 100 %';
   @override
   String get whiteboardNameNewNote => 'Anteckningens namn';

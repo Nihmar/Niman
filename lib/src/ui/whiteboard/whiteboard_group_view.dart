@@ -112,6 +112,7 @@ final class WhiteboardGroupView extends StatelessWidget {
       path: path,
       fit: WhiteboardPictureFit.of(node.backgroundStyle),
       zoom: zoom,
+      held: files.held,
       // A group whose picture cannot be drawn is the group it is without.
       placeholder: const SizedBox.shrink(),
     );

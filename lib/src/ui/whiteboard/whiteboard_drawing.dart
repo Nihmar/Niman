@@ -26,6 +26,7 @@ final class WhiteboardDrawing extends StatelessWidget {
     required this.builder,
     this.always = const {},
     this.selectedArrow,
+    this.atOnce = false,
     super.key,
   });
 
@@ -52,6 +53,9 @@ final class WhiteboardDrawing extends StatelessWidget {
 
   /// The arrow drawn as selected.
   final String? selectedArrow;
+
+  /// Whether it is drawn whole in one frame ([WhiteboardNodeLayer.atOnce]).
+  final bool atOnce;
 
   @override
   Widget build(BuildContext context) {
@@ -116,6 +120,7 @@ final class WhiteboardDrawing extends StatelessWidget {
       preview: preview,
       groups: groups,
       always: always,
+      atOnce: atOnce,
       look: look,
       builder: builder,
     ),

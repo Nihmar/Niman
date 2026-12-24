@@ -3105,6 +3105,7 @@ final class AppStrings {
   static String get whiteboardCopyCards => _s.whiteboardCopyCards;
   static String get whiteboardPaste => _s.whiteboardPaste;
   static String get whiteboardColorCyan => _s.whiteboardColorCyan;
+  static String get whiteboardExportPdf => _s.whiteboardExportPdf;
   static String get whiteboardZoomTo100 => _s.whiteboardZoomTo100;
   static String get whiteboardNameNewNote => _s.whiteboardNameNewNote;
   static String get whiteboardWebAddress => _s.whiteboardWebAddress;

@@ -6495,6 +6495,8 @@ final class HungarianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cián';
   @override
+  String get whiteboardExportPdf => 'Exportálás PDF-be';
+  @override
   String get whiteboardZoomTo100 => 'Nagyítás 100%-ra';
   @override
   String get whiteboardNameNewNote => 'A jegyzet neve';
