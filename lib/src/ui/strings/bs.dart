@@ -6477,6 +6477,10 @@ final class BosnianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Samo ono čega ovdje nema';
   @override
+  String get whiteboardTurnInto => 'Pretvori u';
+  @override
+  String get whiteboardPlainNote => 'Obična bilješka';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Tačka gledišta';

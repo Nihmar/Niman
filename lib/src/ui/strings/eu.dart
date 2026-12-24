@@ -6495,6 +6495,10 @@ final class BasqueStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Hemen ez dagoena soilik';
   @override
+  String get whiteboardTurnInto => 'Bihurtu';
+  @override
+  String get whiteboardPlainNote => 'Ohar arrunta';
+  @override
   String get novelWhen => 'Noiz';
   @override
   String get novelPov => 'Ikuspuntua';

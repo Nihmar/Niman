@@ -6557,6 +6557,10 @@ final class GermanStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Nur was hier fehlt';
   @override
+  String get whiteboardTurnInto => 'Umwandeln in';
+  @override
+  String get whiteboardPlainNote => 'Einfache Notiz';
+  @override
   String get novelWhen => 'Wann';
   @override
   String get novelPov => 'Perspektive';

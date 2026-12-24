@@ -6463,6 +6463,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Само она што го нема тука';
   @override
+  String get whiteboardTurnInto => 'Претвори во';
+  @override
+  String get whiteboardPlainNote => 'Обична белешка';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

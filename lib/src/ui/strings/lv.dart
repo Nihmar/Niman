@@ -6376,6 +6376,10 @@ final class LatvianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Tikai tas, kā šeit nav';
   @override
+  String get whiteboardTurnInto => 'Pārvērst par';
+  @override
+  String get whiteboardPlainNote => 'Parasta piezīme';
+  @override
   String get novelWhen => 'Kad';
   @override
   String get novelPov => 'Skatpunkts';

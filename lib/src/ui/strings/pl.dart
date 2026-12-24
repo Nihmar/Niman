@@ -6543,6 +6543,10 @@ final class PolishStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Tylko to, czego tu nie ma';
   @override
+  String get whiteboardTurnInto => 'Zmień w';
+  @override
+  String get whiteboardPlainNote => 'Zwykła notatka';
+  @override
   String get novelWhen => 'Kiedy';
   @override
   String get novelPov => 'Punkt widzenia';

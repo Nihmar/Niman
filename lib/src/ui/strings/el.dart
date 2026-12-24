@@ -6622,6 +6622,10 @@ final class GreekStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Μόνο ό,τι δεν είναι εδώ';
   @override
+  String get whiteboardTurnInto => 'Μετατροπή σε';
+  @override
+  String get whiteboardPlainNote => 'Απλή σημείωση';
+  @override
   String get novelWhen => 'Πότε';
   @override
   String get novelPov => 'Οπτική γωνία';

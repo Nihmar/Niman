@@ -6451,6 +6451,10 @@ final class FinnishStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Vain se, mikä ei ole täällä';
   @override
+  String get whiteboardTurnInto => 'Muuta';
+  @override
+  String get whiteboardPlainNote => 'Tavallinen muistiinpano';
+  @override
   String get novelWhen => 'Milloin';
   @override
   String get novelPov => 'Näkökulma';

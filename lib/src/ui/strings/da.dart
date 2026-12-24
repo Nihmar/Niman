@@ -6383,6 +6383,10 @@ final class DanishStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Kun det, der ikke er her';
   @override
+  String get whiteboardTurnInto => 'Lav om til';
+  @override
+  String get whiteboardPlainNote => 'Almindelig note';
+  @override
   String get novelWhen => 'Hvornår';
   @override
   String get novelPov => 'Synsvinkel';

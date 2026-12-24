@@ -6488,6 +6488,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Толькі тое, чаго тут няма';
   @override
+  String get whiteboardTurnInto => 'Ператварыць у';
+  @override
+  String get whiteboardPlainNote => 'Звычайная заўвага';
+  @override
   String get novelWhen => 'Калі';
   @override
   String get novelPov => 'Пункт гледжання';

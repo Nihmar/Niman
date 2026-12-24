@@ -423,6 +423,22 @@ What a whiteboard can change:
 | Rename or move a note, anywhere | The card follows | As today |
 | Delete a note, anywhere | The card stays: *Note not found* | To the trash, as today |
 
+### As built: turn into, and the fields (#1618, 2026-12-24)
+
+- **One place in the bar for what the project has to do to a card**: *Turn into*
+  for a text, *Fields* for a note of the project. It is *Group*'s, which goes in
+  the menu there: six names are what fits on a phone.
+- The kinds are the templates of the project's type, by their names, so a type
+  of the user's own has its own; the Manuscript and the project note are left
+  out.
+- The text goes at the end of the note, after what the template wrote, and is
+  written before the card gives it up: a note that cannot be written loses
+  nothing.
+- **Fields** is the form of the sheet over a note that is not open. An edit is a
+  rewrite of one note, the path a renamed tag takes: the open notes are saved
+  first, the text it replaces is in the history, the index and the sync follow.
+  Undo on the whiteboard does not take it back, for it is not in the whiteboard.
+
 ## Phase 4: ready to start (#1619)
 
 Small, and only if phase 3 is used. *Lay out the scenes by chapter* makes a new

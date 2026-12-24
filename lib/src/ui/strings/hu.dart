@@ -6431,6 +6431,10 @@ final class HungarianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Csak ami nincs itt';
   @override
+  String get whiteboardTurnInto => 'Átalakítás';
+  @override
+  String get whiteboardPlainNote => 'Egyszerű jegyzet';
+  @override
   String get novelWhen => 'Mikor';
   @override
   String get novelPov => 'Nézőpont';

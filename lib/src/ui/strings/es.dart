@@ -6510,6 +6510,10 @@ final class SpanishStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Solo lo que no está aquí';
   @override
+  String get whiteboardTurnInto => 'Convertir en';
+  @override
+  String get whiteboardPlainNote => 'Nota simple';
+  @override
   String get novelWhen => 'Cuándo';
   @override
   String get novelPov => 'Punto de vista';

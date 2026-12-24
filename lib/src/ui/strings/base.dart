@@ -3398,6 +3398,10 @@ abstract base class Strings {
   /// The notes of the project a whiteboard is in, in its panel (#1617).
   String get whiteboardFromProject;
   String get whiteboardOnlyAbsent;
+
+  /// What a text card of a project's whiteboard can become (#1618).
+  String get whiteboardTurnInto;
+  String get whiteboardPlainNote;
   String get novelWhen;
   String get novelPov;
   String get novelStatus;

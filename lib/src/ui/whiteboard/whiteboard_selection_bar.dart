@@ -9,6 +9,7 @@ import 'package:niman/src/ui/menu_row.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_bar_button.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_card_kind.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_colors.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
@@ -108,12 +109,7 @@ final class WhiteboardSelectionBar extends StatelessWidget {
         label: AppStrings.whiteboardConnect,
         onPressed: node == null ? null : open.controller.toggleConnecting,
       ),
-      _button(
-        name: 'group',
-        icon: Icons.select_all_outlined,
-        label: AppStrings.whiteboardKindGroup,
-        onPressed: open.adding.addGroup,
-      ),
+      _fourth(node),
       _button(
         name: 'delete',
         icon: Icons.delete_outline,
@@ -122,6 +118,25 @@ final class WhiteboardSelectionBar extends StatelessWidget {
       ),
       _more(context, node),
     ];
+  }
+
+  /// *Group*, or what the project has for the card, which leaves *Group* in the
+  /// menu (#1618).
+  Widget _fourth(WhiteboardNode? node) {
+    Widget button() => node != null && whiteboardCardHasKind(open, node)
+        ? WhiteboardCardKind(open: open, node: node, named: _named)
+        : _button(
+            name: 'group',
+            icon: Icons.select_all_outlined,
+            label: AppStrings.whiteboardKindGroup,
+            onPressed: open.adding.addGroup,
+          );
+    final project = open.sources.project;
+    if (project == null) return button();
+    return ListenableBuilder(
+      listenable: project,
+      builder: (context, _) => button(),
+    );
   }
 
   List<Widget> _arrow(BuildContext context, String id) {
@@ -259,15 +274,24 @@ final class WhiteboardSelectionBar extends StatelessWidget {
             AppStrings.whiteboardConnect,
             node == null ? null : open.controller.toggleConnecting,
           ),
-          item(
-            context,
-            'turn-note',
-            Icons.note_add_outlined,
-            AppStrings.whiteboardTurnIntoNote,
-            node == null || !node.isText
-                ? null
-                : () => unawaited(open.flows.turnIntoNote(node)),
-          ),
+          if (whiteboardCardHasKind(open, node))
+            item(
+              context,
+              'menu-group',
+              Icons.select_all_outlined,
+              AppStrings.whiteboardKindGroup,
+              open.adding.addGroup,
+            )
+          else
+            item(
+              context,
+              'turn-note',
+              Icons.note_add_outlined,
+              AppStrings.whiteboardTurnIntoNote,
+              node == null || !node.isText
+                  ? null
+                  : () => unawaited(open.flows.turnIntoNote(node)),
+            ),
           item(
             context,
             'menu-look-for',

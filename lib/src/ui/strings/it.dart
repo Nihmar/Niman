@@ -6480,6 +6480,10 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Solo ciò che non è qui';
   @override
+  String get whiteboardTurnInto => 'Trasforma in';
+  @override
+  String get whiteboardPlainNote => 'Nota semplice';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Punto di vista';

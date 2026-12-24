@@ -6443,6 +6443,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Само това, което го няма тук';
   @override
+  String get whiteboardTurnInto => 'Превърни в';
+  @override
+  String get whiteboardPlainNote => 'Обикновена бележка';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

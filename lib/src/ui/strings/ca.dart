@@ -6515,6 +6515,10 @@ final class CatalanStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Només el que no és aquí';
   @override
+  String get whiteboardTurnInto => 'Converteix en';
+  @override
+  String get whiteboardPlainNote => 'Nota simple';
+  @override
   String get novelWhen => 'Quan';
   @override
   String get novelPov => 'Punt de vista';

@@ -6394,6 +6394,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Bare det som ikke er her';
   @override
+  String get whiteboardTurnInto => 'Gjør om til';
+  @override
+  String get whiteboardPlainNote => 'Vanlig notat';
+  @override
   String get novelWhen => 'Når';
   @override
   String get novelPov => 'Synsvinkel';

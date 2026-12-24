@@ -5850,6 +5850,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'ここにないものだけ';
   @override
+  String get whiteboardTurnInto => '変換';
+  @override
+  String get whiteboardPlainNote => '通常のノート';
+  @override
   String get novelWhen => 'いつ';
   @override
   String get novelPov => '視点';

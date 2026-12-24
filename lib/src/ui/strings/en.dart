@@ -6336,6 +6336,10 @@ final class EnglishStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Only what is not here';
   @override
+  String get whiteboardTurnInto => 'Turn into';
+  @override
+  String get whiteboardPlainNote => 'Plain note';
+  @override
   String get novelWhen => 'When';
   @override
   String get novelPov => 'Point of view';

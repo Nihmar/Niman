@@ -6461,6 +6461,10 @@ final class GalicianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Só o que non está aquí';
   @override
+  String get whiteboardTurnInto => 'Converter en';
+  @override
+  String get whiteboardPlainNote => 'Nota simple';
+  @override
   String get novelWhen => 'Cando';
   @override
   String get novelPov => 'Punto de vista';

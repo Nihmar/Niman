@@ -6437,6 +6437,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Samo tisto, česar tu ni';
   @override
+  String get whiteboardTurnInto => 'Spremeni v';
+  @override
+  String get whiteboardPlainNote => 'Navadna opomba';
+  @override
   String get novelWhen => 'Kdaj';
   @override
   String get novelPov => 'Zorni kot';

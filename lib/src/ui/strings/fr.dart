@@ -6618,6 +6618,10 @@ final class FrenchStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => "Seulement ce qui n'est pas ici";
   @override
+  String get whiteboardTurnInto => 'Transformer en';
+  @override
+  String get whiteboardPlainNote => 'Note simple';
+  @override
   String get novelWhen => 'Quand';
   @override
   String get novelPov => 'Point de vue';

@@ -6342,6 +6342,10 @@ final class EstonianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Ainult see, mida siin pole';
   @override
+  String get whiteboardTurnInto => 'Muuda';
+  @override
+  String get whiteboardPlainNote => 'Tavaline märge';
+  @override
   String get novelWhen => 'Millal';
   @override
   String get novelPov => 'Vaatepunkt';

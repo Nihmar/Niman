@@ -6465,6 +6465,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Só o que não está aqui';
   @override
+  String get whiteboardTurnInto => 'Transformar em';
+  @override
+  String get whiteboardPlainNote => 'Nota simples';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Ponto de vista';

@@ -4,6 +4,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/ui/note_save_pipeline.dart' show NoteSavePipeline;
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_ask.dart';
@@ -132,8 +133,13 @@ final class WhiteboardFlows {
   }
 
   /// Makes a note of the text card [node], beside the whiteboard, and shows it
-  /// on the card.
-  Future<void> turnIntoNote(WhiteboardNode node) async {
+  /// on the card. With [template], the note is one of the project's, made from
+  /// it and filed where it says (#1618).
+  Future<void> turnIntoNote(
+    WhiteboardNode node, {
+    ProjectTemplate? template,
+  }) async {
+    if (template != null) return await _turnIntoKind(node, template);
     final create = ask.services().createMissingNote;
     final save = ask.services().saveNote;
     final write = ask.services().writeNote;
@@ -158,6 +164,31 @@ final class WhiteboardFlows {
     } on Object catch (error) {
       _log.warning('text not made a note: $error');
       ask.say('whiteboard-note-failed', AppStrings.attachFailed(title));
+    }
+  }
+
+  Future<void> _turnIntoKind(
+    WhiteboardNode node,
+    ProjectTemplate template,
+  ) async {
+    final projects = ask.services().projects;
+    final project = ask.sources().project?.project;
+    final context = ask.context();
+    if (projects == null || project == null || context == null) return;
+    controller.selection.stopEditing();
+    final text = controller.scene?.nodes[node.id]?.text ?? '';
+    final title = whiteboardNodeName(node);
+    try {
+      final path = await projects.make(context, project, template, title);
+      if (path == null) return;
+      // Written before the card gives its text up, as above.
+      if (text.trim().isNotEmpty) {
+        final _ = await projects.state.session.ops!.appendToNote(path, text);
+      }
+      if (!ask.gone) controller.commands.turnIntoFile(node.id, path);
+    } on Object catch (error) {
+      _log.warning('text not made a note of the project: $error');
+      ask.say('whiteboard-note-failed', AppStrings.audioTranscriptNoteFailed);
     }
   }
 

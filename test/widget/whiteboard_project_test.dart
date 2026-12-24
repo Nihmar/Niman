@@ -12,11 +12,15 @@ import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_sources.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_file_panel.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/ui/window_controller.dart';
-import 'package:niman/src/whiteboard/whiteboard_node.dart';
+import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/workspace/note_memento.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
@@ -203,6 +207,145 @@ void main() {
       await tester.tap(find.text('Elsewhere'));
       expect(picked, ['Elsewhere.md']);
       expectNotesUntouched();
+    });
+  });
+
+  group('a card and its note (#1618)', () {
+    late List<String> saved;
+    late Set<String> changed;
+
+    const text = 'What if Teo put it out?\n\nTo cover for her.';
+    const board = r'''
+{"nodes":[
+{"id":"t","type":"text","text":"What if Teo put it out?\n\nTo cover for her.","x":20,"y":100,"width":200,"height":120},
+{"id":"n","type":"file","file":"Book/Characters/Ilde.md","x":400,"y":100,"width":200,"height":120}
+],"edges":[{"id":"e","fromNode":"t","toNode":"n"}]}''';
+
+    WhiteboardDocument last() => WhiteboardDocument.parse(saved.last);
+
+    Future<ProjectsState> open(WidgetTester tester) async {
+      setSurfaceSize(tester, const Size(1000, 800));
+      saved = [];
+      changed = {};
+      final tracker = UnsavedTracker();
+      addTearDown(tracker.dispose);
+      final heard = tracker.diskChanges.listen(changed.addAll);
+      addTearDown(heard.cancel);
+      final state = ProjectsState(controller);
+      addTearDown(state.dispose);
+      final services = NoteServices(
+        unsavedTracker: tracker,
+        libraryRoot: '/library',
+        linkSource: await controller.linkSource,
+        saveNote: (path, content, {required editSession, expected}) async {
+          saved.add(content);
+          return null;
+        },
+        projects: ProjectSheets(
+          state: state,
+          pickLink: (_, _, _) async => null,
+          make: (_, project, template, title) async {
+            final made = await controller.createNote(
+              parentPath: '${project.folder}/Scenes',
+              name: 'Teo',
+              content: '---\ntype: ${template.type}\n---\n',
+            );
+            return made.path;
+          },
+          linkTo: (path) async => path,
+          openNote: (_) {},
+        ),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: WhiteboardPane(
+              path: '/library/Book/Plot.canvas',
+              libraryPath: 'Book/Plot.canvas',
+              root: '/library',
+              services: services,
+              initialMemento: const NoteMemento(
+                canvasX: 0,
+                canvasY: 0,
+                canvasZoom: 1,
+              ),
+              onMemento: (_) {},
+              load: () async =>
+                  WhiteboardRead.read(WhiteboardDocument.parse(board)),
+            ),
+          ),
+        ),
+      );
+      await settle(tester);
+      return state;
+    }
+
+    Future<void> press(WidgetTester tester, String name) async {
+      await tester.tap(key('whiteboard-$name'));
+      await settle(tester);
+    }
+
+    testWidgets('a text becomes a scene in its place, not placed in the book, '
+        'and undo gives the text back', (tester) async {
+      final state = await open(tester);
+      await press(tester, 'card-t');
+      await press(tester, 'turn');
+      expect(key('whiteboard-turn-character'), findsOneWidget);
+      expect(key('whiteboard-turn-manuscript'), findsNothing);
+      expect(key('whiteboard-turn-note'), findsOneWidget);
+      await press(tester, 'turn-scene');
+      await tester.pump(const Duration(seconds: 1));
+      final card = last().node('t')!;
+      expect((card.type, card.file), ('file', 'Book/Scenes/Teo.md'));
+      expect((card.x, card.y, card.text), (20, 100, null));
+      expect(last().edge('e')!.fromNode, 't');
+      expect(
+        controller.contentOf('Book/Scenes/Teo.md'),
+        '---\ntype: scene\n---\n\n$text',
+      );
+      final project = state.projects.of('Book/Plot.canvas')!;
+      expect(
+        (await state.placesOf(project)).keys,
+        isNot(contains('Book/Scenes/Teo.md')),
+      );
+      expectNotesUntouched();
+
+      await press(tester, 'undo');
+      await tester.pump(const Duration(seconds: 1));
+      expect(last().node('t')!.text, text);
+      expect(controller.contentOf('Book/Scenes/Teo.md'), contains(text));
+    });
+
+    testWidgets('a field changed from the card is that line of the note', (
+      tester,
+    ) async {
+      final _ = await open(tester);
+      await press(tester, 'card-n');
+      await press(tester, 'fields');
+      expect(key('whiteboard-card-fields'), findsOneWidget);
+      Future<void> tap(String name) async {
+        await tester.tap(key('sheet-$name'));
+        await settle(tester);
+      }
+
+      await tap('value-role');
+      await tap('choice-role-${AppStrings.novelAlly}');
+      expect(
+        controller.contentOf('Book/Characters/Ilde.md'),
+        '---\ntype: character\nrole: ${AppStrings.novelAlly}\nage: 31\n---\n',
+      );
+      await tap('value-age');
+      await tester.enterText(find.byType(TextField).last, '32');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await settle(tester);
+      expect(
+        controller.contentOf('Book/Characters/Ilde.md'),
+        contains('role: ${AppStrings.novelAlly}\nage: 32\n'),
+      );
+      // A tab that has the note open is told, and nothing was saved here.
+      expect(changed, {p.join('/library', 'Book', 'Characters', 'Ilde.md')});
+      await tester.pump(const Duration(seconds: 1));
+      expect(saved, isEmpty);
     });
   });
 

@@ -6423,6 +6423,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Aðeins það sem er ekki hér';
   @override
+  String get whiteboardTurnInto => 'Breyta í';
+  @override
+  String get whiteboardPlainNote => 'Venjulegt minnisblað';
+  @override
   String get novelWhen => 'Hvenær';
   @override
   String get novelPov => 'Sjónarhorn';

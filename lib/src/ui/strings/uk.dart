@@ -6490,6 +6490,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Лише те, чого тут немає';
   @override
+  String get whiteboardTurnInto => 'Перетворити на';
+  @override
+  String get whiteboardPlainNote => 'Звичайна нотатка';
+  @override
   String get novelWhen => 'Коли';
   @override
   String get novelPov => 'Точка зору';

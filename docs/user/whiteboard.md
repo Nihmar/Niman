@@ -176,8 +176,22 @@ ones, in a *Whiteboards* folder of the project's.
 
 All of it is read from the notes at that moment, and none of it is written in
 the file: move the scene in the Manuscript and its card says the new chapter.
-**And nothing done here changes a note**: to move a card, join two or remove one
-is about the whiteboard, not about the story.
+**And nothing done to a card changes a note**: to move it, join it to another or
+remove it is about the whiteboard, not about the story.
+
+**Turn into**, in the bar of a text card, makes it a scene, a character, a place,
+an event, or whatever else the project's type has a template for; **Plain note**
+is the note of any other whiteboard. The note is made from its template, in the
+folder the template says, with the text of the card at its end; the card keeps
+its place, its arrows and its `id`, and undoing it gives the text back and leaves
+the note. A new scene is in no chapter: the Manuscript has it under *Not placed*.
+
+**Fields**, in the bar of a card of one of the project's notes, changes the
+note's [fields](projects.md#the-sheet) without opening it. A change is written in
+the note at once, and only in that line; what it was is in the note's history.
+
+In a project these two take the place of **Group**, which is then in **More
+actions**.
 
 The colour of a card is yours: the icon says the kind.
 

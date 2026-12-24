@@ -3,6 +3,9 @@
 library;
 
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/library/note_relocation.dart';
+import 'package:niman/src/library/note_rewrites.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_notes.dart';
@@ -46,6 +49,30 @@ final class ProjectSheets {
 
   /// Opens the note at a path.
   final void Function(String path) openNote;
+
+  /// Rewrites the note at [path], which need not be open, as a rename rewrites
+  /// a link in it: [flushOpen] saves what the open notes have not, and the text
+  /// it replaces goes in the note's history. False when it could not (#1618).
+  Future<bool> edit(
+    String path,
+    NoteTextRewrite rewrite, {
+    FlushOpenNotes? flushOpen,
+  }) async {
+    final ops = state.session.ops;
+    if (ops == null) return false;
+    try {
+      final report = await ops.rewriteNotes(
+        [path],
+        rewrite,
+        flushOpen: flushOpen,
+      );
+      if (report.changed > 0) state.session.notify();
+      return report.failed.isEmpty;
+    } on Object catch (error) {
+      const AppLogger(name: 'projects').warning('"$path" not edited: $error');
+      return false;
+    }
+  }
 
   /// Whether the sheets are open: one answer for them all, for as long as the
   /// library is open.

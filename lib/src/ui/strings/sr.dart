@@ -6466,6 +6466,10 @@ final class SerbianStrings extends Strings {
   @override
   String get whiteboardOnlyAbsent => 'Само оно чега овде нема';
   @override
+  String get whiteboardTurnInto => 'Претвори у';
+  @override
+  String get whiteboardPlainNote => 'Обична белешка';
+  @override
   String get novelWhen => 'Када';
   @override
   String get novelPov => 'Тачка гледишта';
