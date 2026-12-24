@@ -1,6 +1,8 @@
 // The whiteboard edits made by hand (#1610): moving, resizing, deleting,
 // connecting and ordering cards, and the card-by-card comparison of versions.
 
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_editing.dart';
@@ -72,33 +74,82 @@ void main() {
     expect(doc.edges.length, 2);
     expect(doc.edges.last.fromNode, 'b');
     expect(doc.edges.last.toNode, 'a');
-    expect(doc.edges.last.id, 'edge-2');
+    expect(doc.edges.last.id, matches(RegExp(r'^[0-9a-f]{16}$')));
     expect(connectWhiteboardCards(_board, 'a', 'a'), _board);
     expect(connectWhiteboardCards(_board, 'a', 'missing'), _board);
   });
 
   test('ordering brings a card to the front and sends it back', () {
-    final front = WhiteboardDocument.parse(
-      orderWhiteboardNode(_board, 'a', front: true),
-    );
-    expect(front.nodes.first.id, 'a');
-    final back = WhiteboardDocument.parse(
-      orderWhiteboardNode(
-        front.nodes.map((n) => n.id).contains('a')
-            ? orderWhiteboardNode(_board, 'a', front: true)
-            : _board,
-        'a',
-        front: false,
-      ),
-    );
-    expect(back.nodes.last.id, 'a');
-    expect(orderWhiteboardNode(_board, 'a', front: true), _board);
-    expect(orderWhiteboardNode(_board, 'b', front: false), _board);
+    // JSON Canvas: the last node is the one on top.
+    final front = orderWhiteboardNode(_board, 'a', front: true);
+    expect(WhiteboardDocument.parse(front).nodes.last.id, 'a');
+    expect(orderWhiteboardNode(front, 'a', front: false), _board);
+    expect(orderWhiteboardNode(_board, 'b', front: true), _board);
+    expect(orderWhiteboardNode(_board, 'a', front: false), _board);
   });
 
-  test('fresh ids skip ids already used by nodes and edges', () {
+  test('a new id is 16 hex digits, and not one already taken', () {
     final doc = WhiteboardDocument.parse(_board);
-    expect(freshWhiteboardId(doc, 'edge'), 'edge-2');
-    expect(freshWhiteboardId(doc, 'text'), 'text-1');
+    final first = freshWhiteboardId(doc, 'text', random: Random(7));
+    expect(first, matches(RegExp(r'^[0-9a-f]{16}$')));
+    expect(freshWhiteboardId(doc, 'text', random: Random(7)), first);
+    final taken = WhiteboardDocument.parse(
+      _board.replaceFirst('"id":"a"', '"id":"$first"'),
+    );
+    expect(freshWhiteboardId(taken, 'text', random: Random(7)), isNot(first));
+    // Two devices that add a card at the same moment do not agree on an id.
+    expect(
+      freshWhiteboardId(doc, 'text'),
+      isNot(freshWhiteboardId(doc, 'text')),
+    );
+  });
+
+  test('a card moved freely lands on whole numbers', () {
+    final moved = moveWhiteboardNodes(_board, {'a': const Offset(64.4, 95.6)});
+    expect(moved, contains('"x":64,"y":96,'));
+    final sized = resizeWhiteboardNode(
+      _board,
+      'a',
+      WhiteboardCorner.bottomRight,
+      const Offset(0.4, 10.6),
+    );
+    expect(sized, contains('"width":160,"height":107'));
+  });
+
+  test('many cards change in one step, the missing ones left out', () {
+    final next = changeWhiteboardNodes(_board, {
+      'a': {'color': '2', 'text': 'Changed'},
+      'b': {'type': 'file', 'file': 'B.md', 'text': null},
+      'gone': {'color': '1'},
+    });
+    final doc = WhiteboardDocument.parse(next);
+    expect((doc.node('a')!.color, doc.node('a')!.text), ('2', 'Changed'));
+    expect((doc.node('b')!.type, doc.node('b')!.file), ('file', 'B.md'));
+    expect(
+      changeWhiteboardNodes(_board, {
+        'gone': {'color': '1'},
+      }),
+      _board,
+    );
+    expect(
+      changeWhiteboardNodes(_board, {
+        'a': {'unknown': 1},
+      }),
+      _board,
+    );
+  });
+
+  test('a card whose id is written twice is left as it is', () {
+    final twice = _board.replaceFirst('"id":"b"', '"id":"a"');
+    expect(moveWhiteboardNodes(twice, {'a': const Offset(1, 1)}), twice);
+    expect(deleteWhiteboardNodes(twice, {'a'}), twice);
+  });
+
+  test('deleting every card leaves a whiteboard that can be added to', () {
+    final empty = deleteWhiteboardNodes(_board, {'a', 'b'});
+    final doc = WhiteboardDocument.parse(empty);
+    expect(doc.nodes, isEmpty);
+    expect(doc.edges, isEmpty);
+    expect(empty, contains('"nodes": []'));
   });
 }

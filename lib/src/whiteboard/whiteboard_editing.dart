@@ -3,44 +3,46 @@
 /// the whiteboard edits.
 library;
 
+import 'dart:math';
 import 'dart:ui' show Offset;
 
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
+import 'package:niman/src/whiteboard/whiteboard_ids.dart';
 
-/// The next free id with [prefix] among [doc]'s nodes and edges.
-String freshWhiteboardId(WhiteboardDocument doc, String prefix) {
-  final taken = {
-    for (final node in doc.nodes) node.id,
-    for (final edge in doc.edges) edge.id,
-  };
-  var n = 1;
-  while (taken.contains('$prefix-$n')) {
-    n++;
+/// A new id among [doc]'s nodes and edges, of 16 random hex digits. [kind]
+/// is not part of it: a card can become another kind, and keeps its id.
+String freshWhiteboardId(
+  WhiteboardDocument doc,
+  String kind, {
+  Random? random,
+}) => newWhiteboardId({
+  for (final node in doc.nodes) node.id,
+  for (final edge in doc.edges) edge.id,
+}, random: random);
+
+/// Changes many cards of [text] in one step: [changes] is the fields to
+/// change by the card's id, null taking a field out ([setNodesFields]). A
+/// card that is gone or repeated is left as it is, and [text] itself comes
+/// back when nothing changes or when a change cannot be made.
+String changeWhiteboardNodes(
+  String text,
+  Map<String, Map<String, Object?>> changes,
+) {
+  try {
+    return setNodesFields(text, changes);
+  } on WhiteboardEditException {
+    return text;
   }
-  return '$prefix-$n';
 }
 
-/// Moves each of [positions] (id -> new top-left) in [text]; unchanged cards
-/// are left alone. Returns [text] itself when nothing moved.
-String moveWhiteboardNodes(String text, Map<String, Offset> positions) {
-  var result = text;
-  final doc = WhiteboardDocument.parse(text);
-  for (final entry in positions.entries) {
-    final node = doc.node(entry.key);
-    if (node == null) continue;
-    if (node.x == entry.value.dx && node.y == entry.value.dy) continue;
-    try {
-      result = setNodeFields(result, entry.key, {
-        'x': entry.value.dx,
-        'y': entry.value.dy,
-      });
-    } on WhiteboardEditException {
-      // A repeated or vanished card is left as it is.
-    }
-  }
-  return result;
-}
+/// Moves each of [positions] (id -> new top-left) in [text], in one step;
+/// unchanged cards are left alone. Returns [text] itself when nothing moved.
+String moveWhiteboardNodes(String text, Map<String, Offset> positions) =>
+    changeWhiteboardNodes(text, {
+      for (final MapEntry(key: id, value: at) in positions.entries)
+        id: {'x': at.dx, 'y': at.dy},
+    });
 
 /// The corner of a card being resized.
 enum WhiteboardCorner {
@@ -107,20 +109,10 @@ String resizeWhiteboardNode(
   }
 }
 
-/// Removes every card of [ids] from [text] and the arrows that touched them.
-String deleteWhiteboardNodes(String text, Set<String> ids) {
-  var result = text;
-  final doc = WhiteboardDocument.parse(text);
-  for (final id in ids) {
-    if (doc.node(id) == null) continue;
-    try {
-      result = removeNode(result, id);
-    } on WhiteboardEditException {
-      // Already gone.
-    }
-  }
-  return result;
-}
+/// Removes every card of [ids] from [text] and the arrows that touched them,
+/// in one step.
+String deleteWhiteboardNodes(String text, Set<String> ids) =>
+    removeNodes(text, ids);
 
 /// Adds an arrow from [from] to [to] with a fresh id; [text] unchanged when
 /// either card is missing.
@@ -137,8 +129,8 @@ String connectWhiteboardCards(String text, String from, String to) {
   }
 }
 
-/// Brings the card [id] to the front or back of its array; [text] unchanged
-/// when it is already there or gone.
+/// Brings the card [id] on top of the others, or under them; [text]
+/// unchanged when it is already there or gone.
 String orderWhiteboardNode(String text, String id, {required bool front}) {
   try {
     return orderNode(text, id, front: front);

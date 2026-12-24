@@ -17,8 +17,8 @@ empty `.canvas` file with two empty arrays:
 
 ```json
 {
-  "nodes": [],
-  "edges": []
+	"nodes":[],
+	"edges":[]
 }
 ```
 
@@ -117,6 +117,13 @@ note in the library.
 A file that does not parse is shown as its text, with the reason in a line
 above it, and nothing writes over it. **History** there brings back an older
 version.
+
+## What Niman writes in the file
+
+Only what changed. The other cards and arrows, the fields Niman does not know,
+the spacing, the line endings and the order stay as they are, and a new card is
+laid out as the ones beside it: one a line with tabs in a file from Obsidian.
+Places and sizes are whole numbers.
 
 ## On disk
 

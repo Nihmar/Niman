@@ -24,6 +24,7 @@ import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
+import 'package:niman/src/whiteboard/whiteboard_read.dart';
 import 'package:path/path.dart' as p;
 
 /// Carries out a run's conflict decisions: a path both sides changed is
@@ -309,10 +310,10 @@ final class SyncConflictMerger {
         if (!records) return null;
       }
     }
-    final localText = _decodeUtf8(
-      await File(p.join(root, d.path)).readAsBytes(),
-    );
-    final remoteText = _decodeUtf8(await remoteCopy.readAsBytes());
+    // A whiteboard keeps its byte order mark, as it keeps every other byte.
+    final decode = _isWhiteboard(d.path) ? whiteboardTextOf : _decodeUtf8;
+    final localText = decode(await File(p.join(root, d.path)).readAsBytes());
+    final remoteText = decode(await remoteCopy.readAsBytes());
     if (localText == null || remoteText == null) {
       _log.info('merge ${d.path}: a side is not UTF-8, left for the user');
       return null;
@@ -330,7 +331,7 @@ final class SyncConflictMerger {
       text = await _mergeRecordTexts(baseText, localText, remoteText);
       how = 'task lines, ${base == null ? 'no base: union' : 'base v$base'}';
     } else if (_isWhiteboard(d.path)) {
-      final merge = mergeWhiteboards(
+      final merge = await mergeWhiteboardsAside(
         base: base == null ? null : baseText,
         local: localText,
         remote: remoteText,
