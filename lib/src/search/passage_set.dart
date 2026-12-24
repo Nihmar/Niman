@@ -11,6 +11,7 @@ final class PassageSet {
     required this.count,
     required this.atLeast,
     this.forms = const [],
+    this.place,
   });
 
   /// The passages, each with its matches between `<mark>` and `</mark>` and
@@ -33,6 +34,10 @@ final class PassageSet {
   /// of a word searched for (#1508): what the note is opened at, since the
   /// word as typed may not be in it.
   final List<String> forms;
+
+  /// Where in the file the best passage is, for one that opens at a place: the
+  /// card of a whiteboard (#1614). Null for a note, opened at its words.
+  final String? place;
 
   /// The best passage, or empty when there is none.
   String get best => passages.isEmpty ? '' : passages.first;

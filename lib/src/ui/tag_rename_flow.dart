@@ -29,7 +29,7 @@ final class TagRenameFlow {
     required this.saveOpen,
     required this.onRewritten,
     this.sourceOverride,
-    this.rename = renameTagInTextOffIsolate,
+    this.rename = renameTagInFileOffIsolate,
   });
 
   /// The open library.
@@ -44,8 +44,15 @@ final class TagRenameFlow {
   /// The tag source, when a test supplies one; the session's otherwise.
   final TagSource? sourceOverride;
 
-  /// Renames the tag in one note's text; null when it holds none.
-  final Future<String?> Function(String text, String from, String to) rename;
+  /// Renames the tag in the text of the note or whiteboard at a path; null
+  /// when it holds none.
+  final Future<String?> Function(
+    String path,
+    String text,
+    String from,
+    String to,
+  )
+  rename;
 
   /// Asks which tag to rename, then for its new name: the palette's way in.
   Future<void> runPicked(BuildContext context) async {
@@ -82,7 +89,7 @@ final class TagRenameFlow {
       run: (to, progress) async {
         final report = await ops.rewriteNotes(
           paths,
-          (path, text) => rename(text, tag, to),
+          (path, text) => rename(path, text, tag, to),
           flushOpen: saveOpen,
           onProgress: progress,
         );

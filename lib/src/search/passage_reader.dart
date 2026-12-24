@@ -75,7 +75,7 @@ Future<PassageSet?> passagesInFile(
     var text = read.toString();
     final matcher = PassageMatcher(
       needles,
-      stemmers: await _stemmersOf(path, text, needles, library),
+      stemmers: await stemmersOf(path, text, needles, library),
     );
     // What was read and not scanned, and so what the note goes on with.
     var carry = '';
@@ -154,7 +154,7 @@ PassageSet? passagesInText(
 /// read with: null when no needle has a stem, or the note is past the size
 /// the index stems; none when its language has no stemmer, the stems the index
 /// asks the exact columns for being found as words all the same.
-Future<List<WordStemmer>?> _stemmersOf(
+Future<List<WordStemmer>?> stemmersOf(
   String path,
   String text,
   List<PassageNeedle> needles,

@@ -58,15 +58,22 @@ Future<CompiledQuery> compileFor(
 /// filters narrow it, never the whole library listed at once. A left-out word
 /// is asked of the word index once per page.
 final class QueryNoteSource implements NoteSource {
-  /// The notes [_query] names in [_db].
-  new(this._db, this._query);
+  /// The notes [_query] names in [_db], and its [whiteboards] too for a scan
+  /// that reads their cards ([IndexNoteSource.whiteboards]).
+  new(this._db, this._query, {this.whiteboards = false});
+
+  /// Whether the whiteboards are among them.
+  final bool whiteboards;
 
   final IndexDatabase _db;
   final CompiledQuery _query;
 
   @override
   Future<int> count() async {
-    final rows = await runQueryStatement(_db, _query.count(markdownOnly: true));
+    final rows = await runQueryStatement(
+      _db,
+      _query.count(textOnly: true, whiteboards: whiteboards),
+    );
     return rows.single.read<int>('c');
   }
 
@@ -77,7 +84,8 @@ final class QueryNoteSource implements NoteSource {
       _query.listed(
         limit: limit,
         after: (id: 0, orderKey: after),
-        markdownOnly: true,
+        textOnly: true,
+        whiteboards: whiteboards,
       ),
     );
     return [

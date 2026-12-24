@@ -66,7 +66,7 @@ void main() {
     final seen = <(int, int)>[];
     final report = await ops.rewriteNotes(
       paths,
-      (path, text) => renameTagInTextOffIsolate(text, 'work', 'job'),
+      (path, text) => renameTagInFileOffIsolate(path, text, 'work', 'job'),
       onProgress: (done, total) => seen.add((done, total)),
     );
     await ops.writer.indexed;
@@ -103,7 +103,7 @@ void main() {
     await ops.writer.indexed;
     await ops.rewriteNotes(
       await tags.pathsUnderTag('work'),
-      (path, text) => renameTagInTextOffIsolate(text, 'work', 'job'),
+      (path, text) => renameTagInFileOffIsolate(path, text, 'work', 'job'),
     );
     await ops.writer.indexed;
     expect(await tags.pathsUnderTag('job'), ['A.md', 'B.md', 'E.md']);
@@ -114,7 +114,7 @@ void main() {
     final report = await ops.rewriteNotes([
       'Gone.md',
       'B.md',
-    ], (path, text) => renameTagInTextOffIsolate(text, 'work', 'job'));
+    ], (path, text) => renameTagInFileOffIsolate(path, text, 'work', 'job'));
     expect(report.changed, 1);
     expect(report.failed, ['Gone.md']);
     expect(await ops.readNote('B.md'), 'Only #job.\n');
@@ -125,7 +125,7 @@ void main() {
     var flushes = 0;
     await ops.rewriteNotes(
       ['A.md', 'B.md'],
-      (path, text) => renameTagInTextOffIsolate(text, 'work', 'job'),
+      (path, text) => renameTagInFileOffIsolate(path, text, 'work', 'job'),
       flushOpen: () async => flushes++,
     );
     expect(flushes, 2);

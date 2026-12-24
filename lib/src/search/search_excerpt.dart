@@ -89,6 +89,13 @@ Future<String?> excerptInFile(String path, ExcerptFinder find) async {
   return null;
 }
 
+/// The excerpt around the first match [find] makes in [text], a whole piece of
+/// text already read ([excerptInFile]); null when there is none.
+String? excerptInText(String text, ExcerptFinder find) {
+  final match = find(foldForSearch(text));
+  return match == null ? null : _cut(text, match, atStart: true);
+}
+
 String _cut(String text, ExcerptMatch match, {required bool atStart}) {
   var start = match.start - excerptRadius;
   var end = match.end + excerptRadius;

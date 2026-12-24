@@ -150,6 +150,14 @@ the spacing, the line endings and the order stay as they are, and a new card is
 laid out as the ones beside it: one a line with tabs in a file from Obsidian.
 Places and sizes are whole numbers.
 
+## In the search
+
+The texts of the cards, the names of the groups and the labels of the arrows
+are found by the [search](search.md#whiteboards), and a result opens the
+whiteboard on its card. A `#tag` in a text counts as a tag: the whiteboard is
+in the tag list, and [renaming the tag](organization.md#renaming-or-merging-a-tag)
+changes the card's text and nothing else of the file.
+
 ## On disk
 
 The nodes and edges are the JSON Canvas 1.0 kinds: `text`, `file`, `link` and

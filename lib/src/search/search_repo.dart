@@ -22,7 +22,6 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/search/contains_lookups.dart';
 import 'package:niman/src/search/note_scan.dart';
 import 'package:niman/src/search/passage_needle.dart';
-import 'package:niman/src/search/passage_reader.dart';
 import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/query/folder_index.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
@@ -43,6 +42,7 @@ import 'package:niman/src/search/vocab/vocabulary_cancelled.dart';
 import 'package:niman/src/search/vocab/vocabulary_job.dart';
 import 'package:niman/src/search/vocab/vocabulary_runner.dart';
 import 'package:niman/src/search/vocab/word_suggester.dart';
+import 'package:niman/src/search/whiteboard_passages.dart';
 import 'package:path/path.dart' as p;
 
 /// One ranked search hit.
@@ -62,7 +62,7 @@ final class SearchHit {
   /// Library-relative note path.
   final String path;
 
-  /// The frontmatter title, or the filename without `.md`.
+  /// The frontmatter title, or the name without its `.md` or `.canvas`.
   final String title;
 
   /// The text around the first match, with `<mark>`/`</mark>` around it;
@@ -589,10 +589,11 @@ final class SearchRepo implements SearchSource {
       final steps = scanNotes<String?>(
         // Every note, or those the filters name.
         within == null || !within.hasRestrictions
-            ? IndexNoteSource(_db)
+            ? IndexNoteSource(_db, whiteboards: true)
             : QueryNoteSource(
                 _db,
                 await compileFor(_db, within.withoutWords, folders: _folders),
+                whiteboards: true,
               ),
         // Every note only up to its first match, on an isolate.
         read: (rows) => _containsExcerpts([
@@ -778,15 +779,14 @@ final class SearchRepo implements SearchSource {
   }) => SearchHit(
     noteId: id,
     path: path,
-    title:
-        title ??
-        (name.toLowerCase().endsWith('.md')
-            ? name.substring(0, name.length - 3)
-            : name),
+    title: title ?? name.replaceFirst(_textExtension, ''),
     snippet: snippet,
     orderKey: orderKey,
   );
 }
+
+/// What a title leaves out of the name of a note or a whiteboard.
+final RegExp _textExtension = RegExp(r'\.(md|canvas)$', caseSensitive: false);
 
 // The isolate runs are top-level so each closure captures only the plain
 // values it is handed: inside a method it would capture the method's
@@ -797,12 +797,16 @@ Future<PassageSet?> _passagesOf(
   String abs,
   List<PassageNeedle> needles,
   Set<StemLanguage> library,
-) => Isolate.run(() => passagesInFile(abs, needles, library: library));
+) => Isolate.run(
+  () => passagesInNoteOrWhiteboard(abs, needles, library: library),
+);
 
 /// The contains excerpt of each note at [paths], null where it has none,
 /// on an isolate.
 Future<List<String?>> _containsExcerpts(List<String> paths, String pattern) =>
     Isolate.run(() async {
       final find = containsFinder(pattern);
-      return [for (final path in paths) await excerptInFile(path, find)];
+      return [
+        for (final path in paths) await excerptInNoteOrWhiteboard(path, find),
+      ];
     });

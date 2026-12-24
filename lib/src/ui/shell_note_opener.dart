@@ -5,6 +5,7 @@ import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_selection.dart';
 import 'package:niman/src/ui/shell_shown_note.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 
 /// The one way the shell opens a note, whoever asks (#709, #710): a link,
 /// a search, the journal, a note just made. A row of the tree has its own
@@ -116,9 +117,15 @@ final class ShellNoteOpener {
   ///
   /// With the [terms] it matched (#1045) the note shows the first of them
   /// it holds, selected, with the find bar marking the rest. A book or a PDF
-  /// opens at [anchor], the place of the hit (#1510).
+  /// opens at [anchor], the place of the hit (#1510), and a whiteboard on that
+  /// card (#1614), again if it is on screen already.
   void fromSearch(String path, [List<String>? terms, String? anchor]) {
-    open(path, anchor: anchor, find: terms);
+    open(
+      path,
+      anchor: anchor,
+      find: terms,
+      followsLink: anchor != null && isWhiteboardPath(path),
+    );
     logNextFrame('shell', 'search result open first frame');
   }
 

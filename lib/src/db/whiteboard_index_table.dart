@@ -1,18 +1,22 @@
-/// The whiteboards queued for the link index (#1612): no schema bump, the
+/// The whiteboards queued for the index (#1612, #1614): no schema bump, the
 /// table made where it is missing like the Shelf's books, and SQLite's
 /// triggers keep it in step with the canvas rows of `notes`.
 library;
 
 import 'package:drift/drift.dart';
 
-/// The table keeping each `.canvas` file's reading state: 0 waiting, 1 read.
+/// The table keeping each `.canvas` file's reading state.
 const String whiteboardIndexTable = 'whiteboard_index';
 
-/// A whiteboard waiting to be read for its links.
+/// A whiteboard waiting to be read.
 const int whiteboardWaiting = 0;
 
-/// A whiteboard whose links are in the index.
-const int whiteboardRead = 1;
+/// A whiteboard whose links, words and tags are in the index.
+///
+/// Any other state is one to read: a whiteboard read by a version that put less
+/// of it in the index has the number of that version (1: the links alone), and
+/// is read again. What the index keeps of a whiteboard grows with this number.
+const int whiteboardRead = 2;
 
 const String _isWhiteboard =
     "is_dir = 0 AND lower(substr(name, -7)) = '.canvas'";

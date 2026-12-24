@@ -483,6 +483,20 @@ quotes, and a text that is not a word or a filter is looked for as typed:
 `"x = y"` finds that text. With no words in the box, Contains lists the
 notes of the filters.
 
+## Whiteboards
+
+With [Whiteboards](whiteboard.md) in the library, a search looks in them as
+well: in the texts of the cards, the names of the groups and the labels of the
+arrows, and in the whiteboard's own name. What the file has around them, such
+as `width` or a colour, is not text and is never found. A `#tag` in a card's
+text is a tag of the whiteboard.
+
+A result shows the card with the most of the words searched for, and opens the
+whiteboard on it; a label opens the card its arrow leaves. A whiteboard found
+by its name, or by a filter alone (`#work`), opens where you left it.
+
+**Replace** leaves the whiteboards alone: it changes notes only.
+
 ## The order of the results
 
 With words in the box the best match comes first. What counts, from the most:

@@ -1,4 +1,4 @@
-/// Reads the whiteboards waiting in the queue for their links (#1612).
+/// Reads the whiteboards waiting in the queue (#1612, #1614).
 library;
 
 import 'package:niman/src/core/logging.dart';
@@ -8,14 +8,14 @@ import 'package:niman/src/db/index_work.dart';
 import 'package:niman/src/db/whiteboard_queue.dart';
 import 'package:niman/src/whiteboard/whiteboard_links.dart';
 
-/// The link index of the library's whiteboards.
+/// The links, the words and the tags of the library's whiteboards.
 ///
 /// They are read a few at a time, on another isolate and outside the index's
 /// mutex, which only the writing takes: a library with hundreds of them to
 /// read holds up no save.
 final class WhiteboardLinkIndex {
   /// Creates the reader over the content store [_store], which writes the
-  /// links, taking its steps in [_work].
+  /// rows, taking its steps in [_work].
   new(this._store, this._dao, this._work);
 
   static const _log = AppLogger(name: 'indexer');
@@ -35,7 +35,7 @@ final class WhiteboardLinkIndex {
   Future<void> ensure() => _work.step(_queue.ensure);
 
   /// Reads the whiteboards that wait, or those of [only], each once, and
-  /// answers whether it wrote the links of any. One that could not be read
+  /// answers whether it wrote any. One that could not be read
   /// waits for the next time.
   ///
   /// Not from inside a step of the index: it takes its own.
@@ -45,7 +45,11 @@ final class WhiteboardLinkIndex {
     for (var at = 0; at < waiting.length && !_work.stopping;) {
       final batch = _batchFrom(waiting, at);
       at += batch.length;
-      final read = await readWhiteboardLinks(root, batch);
+      final read = await readWhiteboardContents(
+        root,
+        batch,
+        _store.stemLanguages,
+      );
       if (_work.stopping) break;
       wrote |= await _work.step(() => _write(root, batch, read));
     }
@@ -68,7 +72,7 @@ final class WhiteboardLinkIndex {
   Future<bool> _write(
     String root,
     List<String> paths,
-    List<List<WhiteboardLink>?> read,
+    List<WhiteboardContent?> read,
   ) async {
     final still = {
       for (final whiteboard in await _queue.waiting(only: paths))
@@ -76,15 +80,15 @@ final class WhiteboardLinkIndex {
     };
     var wrote = false;
     for (final (i, path) in paths.indexed) {
-      final links = read[i];
-      if (links == null) {
+      final content = read[i];
+      if (content == null) {
         _log.debug('whiteboard "$path" could not be read: it waits');
         continue;
       }
       if (!still.contains(path)) continue;
       final row = await _dao.find(path);
       if (row == null) continue;
-      await _store.writeWhiteboardLinks(row, links, root: root);
+      await _store.writeWhiteboard(row, content, root: root);
       await _queue.read(row.id);
       wrote = true;
     }

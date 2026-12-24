@@ -312,6 +312,27 @@ diagrams', which already has a target for the screen and one for SVG
 this one, the other, or both, with a list of what was merged. It does not hold
 the sync up: until then the two cards are there.
 
+### As built: search and tags (#1614, 2026-12-24)
+
+- The reading that made the links makes the words and the tags too, in the same
+  transaction: `whiteboard_links.dart` answers all three, and the texts are
+  those of `whiteboard_texts.dart` for the index, the passages and Contains
+  alike, so what is found is what is shown.
+- **No schema bump.** The state of a whiteboard read is now 2. One read by
+  phase 1 has 1, is not what the index wants, and is read again: a later piece
+  that keeps more raises the number.
+- The check of a complete index takes the rows of the whiteboards out of the
+  count of the notes. A whiteboard not yet read is the queue's to find, not the
+  scan's.
+- When the library's languages change every whiteboard is queued: they are read
+  whole after the notes, not page by page.
+- **Only the search and the tag list see them.** The replace, the unlinked
+  mentions, a Kanban board over a tag and the unused attachments ask for notes
+  (`textFilesSql`), since each writes in a note's text or properties, or reads
+  the whiteboards by itself.
+- An arrow's label opens the card the arrow leaves. A search of a tag alone has
+  no words to look for on the cards, so it opens the whiteboard where it was.
+
 ## Phase 3: in a project
 
 Medium. After phase 1 of the projects: the fields (#1589), the place (#1590),

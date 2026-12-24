@@ -9,6 +9,7 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/links/note_names.dart';
 import 'package:niman/src/links/unlinked_mentions.dart';
+import 'package:niman/src/search/note_scan.dart' show textFilesSql;
 import 'package:niman/src/search/replace.dart' show ftsPhraseOf;
 import 'package:path/path.dart' as p;
 
@@ -94,9 +95,12 @@ final class UnlinkedMentionReader implements UnlinkedMentionSource {
     if (phrases.isEmpty) return UnlinkedMentions.none;
     final rows = await _db
         .customSelect(
-          'SELECT n.path AS path FROM notes_fts '
-          'JOIN notes n ON n.id = notes_fts.rowid '
-          'WHERE notes_fts MATCH ?1 AND n.id <> ?2 '
+          // Not the whiteboards, whose words are in the index too (#1614): the
+          // link offered is written into a note's text.
+          'SELECT notes.path AS path FROM notes_fts '
+          'JOIN notes ON notes.id = notes_fts.rowid '
+          'WHERE notes_fts MATCH ?1 AND notes.id <> ?2 '
+          'AND ${textFilesSql()} '
           'ORDER BY $notesBm25 LIMIT ?3',
           variables: [
             Variable.withString(phrases.join(' OR ')),

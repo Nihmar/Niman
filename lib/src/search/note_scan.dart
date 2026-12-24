@@ -22,6 +22,13 @@ import 'package:niman/src/db/index_database.dart';
 /// A note a scan reads: its library-relative path and what the index calls it.
 typedef ScanRow = ({int id, String path, String name, String? title});
 
+/// The condition on `notes` for the Markdown files, with the [whiteboards] or
+/// without.
+String textFilesSql({bool whiteboards = false}) => whiteboards
+    ? "(lower(substr(notes.name, -3)) = '.md' "
+          "OR lower(substr(notes.name, -7)) = '.canvas')"
+    : "lower(substr(notes.name, -3)) = '.md'";
+
 /// Where a scan gets the notes to read, in path order.
 abstract interface class NoteSource {
   /// How many notes the scan reads in all.
@@ -33,18 +40,22 @@ abstract interface class NoteSource {
 
 /// Every Markdown note of the library's index.
 final class IndexNoteSource implements NoteSource {
-  /// The notes of [_db].
-  const new(this._db);
+  /// The notes of [_db], and its [whiteboards] too for a scan that reads their
+  /// cards (#1614): a replace never does.
+  const new(this._db, {this.whiteboards = false});
 
   final IndexDatabase _db;
 
-  static const String _markdown =
-      "is_dir = 0 AND lower(substr(name, -3)) = '.md'";
+  /// Whether the whiteboards are among them.
+  final bool whiteboards;
+
+  String get _files =>
+      'is_dir = 0 AND ${textFilesSql(whiteboards: whiteboards)}';
 
   @override
   Future<int> count() async =>
       (await _db
-              .customSelect('SELECT count(*) AS c FROM notes WHERE $_markdown')
+              .customSelect('SELECT count(*) AS c FROM notes WHERE $_files')
               .getSingle())
           .read<int>('c');
 
@@ -52,7 +63,7 @@ final class IndexNoteSource implements NoteSource {
   Future<List<ScanRow>> page(String after, int limit) async {
     final rows = await _db
         .customSelect(
-          'SELECT id, path, name, title FROM notes WHERE $_markdown '
+          'SELECT id, path, name, title FROM notes WHERE $_files '
           'AND path > ?1 ORDER BY path LIMIT ?2',
           variables: [Variable<String>(after), Variable<int>(limit)],
         )

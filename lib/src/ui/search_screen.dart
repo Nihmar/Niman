@@ -581,8 +581,8 @@ final class _SearchScreenState extends State<SearchScreen> {
     _memory.meant();
     final open = widget.onOpenHit;
     final words = open == null ? const <String>[] : _hitTerms;
-    void opened(List<String> t) =>
-        t.isEmpty ? widget.onOpenNote(path) : open!(path, t);
+    void opened(List<String> t, String? place) =>
+        t.isEmpty ? widget.onOpenNote(path) : open!(path, t, place);
     unawaited(_passages.openAt(_hits, path, words, opened));
   }
 
