@@ -11,6 +11,7 @@ import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/note_preview_text.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/workspace/note_memento.dart';
@@ -424,10 +425,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
     await tester.tapAt(const Offset(750, 480));
     await tester.pumpAndSettle();
-    expect(
-      find.byKey(const ValueKey('whiteboard-inline-editor-text-1')),
-      findsOne,
-    );
+    expect(find.byType(WhiteboardInlineEditor), findsOne);
   });
 
   testWidgets('the keyboard moves the selected card with the arrows', (

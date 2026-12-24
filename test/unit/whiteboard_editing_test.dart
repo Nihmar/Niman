@@ -1,6 +1,8 @@
 // The whiteboard edits made by hand (#1610): moving, resizing, deleting,
 // connecting and ordering cards, and the card-by-card comparison of versions.
 
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_editing.dart';
@@ -72,7 +74,7 @@ void main() {
     expect(doc.edges.length, 2);
     expect(doc.edges.last.fromNode, 'b');
     expect(doc.edges.last.toNode, 'a');
-    expect(doc.edges.last.id, 'edge-2');
+    expect(doc.edges.last.id, matches(RegExp(r'^[0-9a-f]{16}$')));
     expect(connectWhiteboardCards(_board, 'a', 'a'), _board);
     expect(connectWhiteboardCards(_board, 'a', 'missing'), _board);
   });
@@ -84,6 +86,22 @@ void main() {
     expect(orderWhiteboardNode(front, 'a', front: false), _board);
     expect(orderWhiteboardNode(_board, 'b', front: true), _board);
     expect(orderWhiteboardNode(_board, 'a', front: false), _board);
+  });
+
+  test('a new id is 16 hex digits, and not one already taken', () {
+    final doc = WhiteboardDocument.parse(_board);
+    final first = freshWhiteboardId(doc, 'text', random: Random(7));
+    expect(first, matches(RegExp(r'^[0-9a-f]{16}$')));
+    expect(freshWhiteboardId(doc, 'text', random: Random(7)), first);
+    final taken = WhiteboardDocument.parse(
+      _board.replaceFirst('"id":"a"', '"id":"$first"'),
+    );
+    expect(freshWhiteboardId(taken, 'text', random: Random(7)), isNot(first));
+    // Two devices that add a card at the same moment do not agree on an id.
+    expect(
+      freshWhiteboardId(doc, 'text'),
+      isNot(freshWhiteboardId(doc, 'text')),
+    );
   });
 
   test('a card moved freely lands on whole numbers', () {

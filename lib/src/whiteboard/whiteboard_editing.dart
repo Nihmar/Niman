@@ -3,24 +3,23 @@
 /// the whiteboard edits.
 library;
 
+import 'dart:math';
 import 'dart:ui' show Offset;
 
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
+import 'package:niman/src/whiteboard/whiteboard_ids.dart';
 
-/// The next free id of a new card, `[prefix]-1`, `[prefix]-2`, … among [doc]'s
-/// nodes and edges, so a second device's additions rarely clash.
-String freshWhiteboardId(WhiteboardDocument doc, String prefix) {
-  final taken = {
-    for (final node in doc.nodes) node.id,
-    for (final edge in doc.edges) edge.id,
-  };
-  var n = 1;
-  while (taken.contains('$prefix-$n')) {
-    n++;
-  }
-  return '$prefix-$n';
-}
+/// A new id among [doc]'s nodes and edges, of 16 random hex digits. [kind]
+/// is not part of it: a card can become another kind, and keeps its id.
+String freshWhiteboardId(
+  WhiteboardDocument doc,
+  String kind, {
+  Random? random,
+}) => newWhiteboardId({
+  for (final node in doc.nodes) node.id,
+  for (final edge in doc.edges) edge.id,
+}, random: random);
 
 /// Changes many cards of [text] in one step: [changes] is the fields to
 /// change by the card's id, null taking a field out ([setNodesFields]). A
