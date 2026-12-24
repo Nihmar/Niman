@@ -292,7 +292,7 @@ final class ShellDetailPane extends StatelessWidget {
         initialAnchor: tab.anchor,
         anchorRequests: linksFollowed,
         reloadToken: reloadToken,
-        onOpenHistory: onOpenHistory == null
+        onHistory: onOpenHistory == null
             ? null
             : () => onOpenHistory!(tab.path),
         onMemento: onMemento == null

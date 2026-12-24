@@ -285,14 +285,14 @@ final class WhiteboardToolbar extends StatelessWidget {
 /// A file that is not JSON Canvas, shown as its text with the reason.
 final class WhiteboardUnreadableView extends StatelessWidget {
   /// The broken file as [unread] says.
-  const new({required this.unread, this.onOpenHistory, super.key});
+  const new({required this.unread, this.onHistory, super.key});
 
   /// What is wrong, and the file's text when it was read.
   final WhiteboardUnreadable unread;
 
   /// Opens the file's history, where a version that can be read may be; null
   /// offers none.
-  final VoidCallback? onOpenHistory;
+  final VoidCallback? onHistory;
 
   @override
   Widget build(BuildContext context) {
@@ -326,7 +326,7 @@ final class WhiteboardUnreadableView extends StatelessWidget {
               key: const Key('whiteboard-unreadable-reason'),
               style: theme.textTheme.bodySmall,
             ),
-            if (onOpenHistory case final open?)
+            if (onHistory case final open?)
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(

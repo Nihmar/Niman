@@ -684,7 +684,7 @@ void main() {
             libraryPath: 'Broken.canvas',
             root: '/lib',
             services: h.services,
-            onOpenHistory: () => opened++,
+            onHistory: () => opened++,
             load: () async => const WhiteboardRead.failed('bad', text: '{bad'),
           ),
         ),

@@ -278,7 +278,7 @@ final class ShellNotePanes {
           initialAnchor: selection.request.anchor,
           anchorRequests: selection.linksFollowed,
           reloadToken: selection.reloadToken,
-          onOpenHistory: () => unawaited(noteActions.openHistory(selectedPath)),
+          onHistory: () => unawaited(noteActions.openHistory(selectedPath)),
           onMemento: (memento) => workspace.remember(selectedPath, memento),
         ),
       );

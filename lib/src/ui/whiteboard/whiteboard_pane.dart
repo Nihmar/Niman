@@ -51,7 +51,7 @@ final class WhiteboardPane extends StatefulWidget {
     this.initialAnchor,
     this.anchorRequests = 0,
     this.reloadToken = 0,
-    this.onOpenHistory,
+    this.onHistory,
     this.onMemento,
     this.load,
     super.key,
@@ -87,7 +87,7 @@ final class WhiteboardPane extends StatefulWidget {
 
   /// Opens the file's history, the way out of one that cannot be read
   /// (#1608); null offers none.
-  final VoidCallback? onOpenHistory;
+  final VoidCallback? onHistory;
 
   /// Receives the tab's place and zoom as they change.
   final void Function(NoteMemento memento)? onMemento;
@@ -337,7 +337,7 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     if (_session.unread case final unread?) {
       return WhiteboardUnreadableView(
         unread: unread,
-        onOpenHistory: widget.onOpenHistory,
+        onHistory: widget.onHistory,
       );
     }
     final doc = _session.document;
