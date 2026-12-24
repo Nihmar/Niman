@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/activity/library_activity.dart';
+import 'package:niman/src/attachments/library_attachments.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/features.dart';
@@ -70,6 +71,11 @@ abstract interface class LibraryPreferences {
   /// has of them and the reading of what each says about itself; null while
   /// no library is open. Nothing is read until the Shelf asks (`want`).
   LibraryShelf? get shelf;
+
+  /// The open library's attachments (#1580): what the index has of the files
+  /// that are no notes, and their pictures in small; null while no library is
+  /// open.
+  LibraryAttachments? get attachments;
 
   /// Whether the note editor shows the row-number column (default true).
   Future<bool> get lineNumbersEnabled;
@@ -220,6 +226,13 @@ abstract interface class LibraryPreferences {
 
   /// Sets (and persists) the Files pane's view on this device.
   Future<void> setTreeView(TreeView view);
+
+  /// How the attachment manager shows the files on this device (default
+  /// [TreeView.list], #1580).
+  Future<TreeView> get attachmentsView;
+
+  /// Sets (and persists) the attachment manager's view on this device.
+  Future<void> setAttachmentsView(TreeView view);
 
   /// Whether a desktop's Files list shows a check box on every row (default
   /// false, #1549): kept on this device.

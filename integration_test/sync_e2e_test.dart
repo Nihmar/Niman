@@ -281,10 +281,20 @@ void main() {
       await tester.tap(find.backButton().first);
       await pumpFor(tester);
     }
-    // On a phone the sync's panel is under More, on its Sync row.
-    await tester.tap(find.byKey(const Key('tab-more')));
+    // On a phone the sync's panel is under More, on its Sync row. Settings
+    // was opened from More, and going back from it shows More again: its
+    // button is under the sheet then, where a tap takes one of its rows.
+    if (find.byKey(const Key('more-sheet')).evaluate().isEmpty) {
+      await tester.tap(find.byKey(const Key('tab-more')));
+    }
+    final syncRow = find.byKey(const Key('more-sync'));
+    await waitUntil(
+      tester,
+      () => syncRow.hitTestable().evaluate().isNotEmpty,
+      "the sync's row in More",
+    );
     await pumpFor(tester);
-    await tester.tap(find.byKey(const Key('more-sync')));
+    await tester.tap(syncRow);
     await pumpFor(tester);
     expect(find.byKey(const Key('sync-panel')), findsOneWidget);
     await tester.tap(find.byKey(const Key('sync-conflict-Plan.md')));

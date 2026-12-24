@@ -26,6 +26,7 @@ final class MoreHost {
     required this.libraryMenu,
     required this.openSyncPanel,
     required this.openTrash,
+    required this.openAttachments,
     required this.decks,
     required this.context,
   });
@@ -45,6 +46,9 @@ final class MoreHost {
 
   /// Opens the trash.
   final void Function(BuildContext context) openTrash;
+
+  /// Opens the attachment manager (#1580).
+  final VoidCallback openAttachments;
 
   /// The decks, or null while nothing has read them: asking never scans.
   final DeckCatalogController? Function() decks;

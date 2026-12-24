@@ -124,6 +124,7 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
   AppCommand.highlightCards ||
+  AppCommand.manageAttachments ||
   AppCommand.renameTag ||
   AppCommand.addCatalog ||
   AppCommand.switchLibrary => PaletteGroup.library,

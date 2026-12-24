@@ -4,6 +4,10 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/activity/activity_recorder.dart';
+import 'package:niman/src/attachments/library_attachments.dart';
+import 'package:niman/src/attachments/unused/unused_attachments.dart';
+import 'package:niman/src/attachments/unused/unused_check.dart'
+    show IndexSettled;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
@@ -56,6 +60,7 @@ final class OpenLibrarySettings {
   CatalogService? _catalogs;
   LibraryBooks? _books;
   LibraryShelf? _shelf;
+  LibraryAttachments? _attachments;
 
   /// The open library's catalogs (#1520), over the one reader of its
   /// settings; null while none is open.
@@ -69,6 +74,10 @@ final class OpenLibrarySettings {
   /// The open library's books as the Shelf shows them (#1522), over its
   /// index; null while none is open. Nothing is read until the Shelf asks.
   LibraryShelf? get shelf => _shelf;
+
+  /// The open library's attachments for their manager (#1580), over its index;
+  /// null while none is open. Nothing is read until the manager opens.
+  LibraryAttachments? get attachments => _attachments;
 
   /// The open library's activity record (#1576), which listens to what is
   /// done in it; null while none is open.
@@ -104,13 +113,15 @@ final class OpenLibrarySettings {
   /// Reads the settings of the library at [abs] from here on, and returns
   /// their reader; [opening] is false for a rebuild of the index, which is
   /// not an open. [shelf] is the library's index for the books of the
-  /// Shelf (#1522); without it the library has none.
+  /// Shelf (#1522) and for the attachments (#1580); without it the library
+  /// has neither. [settled] waits for that index to be up with the disk.
   Future<LibraryConfigRepo> attach(
     String abs,
     AppDatabase appDb, {
     required bool opening,
     Future<void> Function(String root, List<String> files) wrote = _told,
     ShelfIndex? shelf,
+    IndexSettled? settled,
   }) async {
     // Whether this open is a library being created: a folder with no
     // settings file, asked before the seed below can write one (#1109). A
@@ -148,6 +159,7 @@ final class OpenLibrarySettings {
     // over the old one goes (its downloads are cancelled).
     _books?.dispose();
     _shelf?.dispose();
+    _attachments?.dispose();
     await _activity?.close();
     _activity = ActivityRecorder(
       root: abs,
@@ -162,6 +174,20 @@ final class OpenLibrarySettings {
             db: shelf.index,
             beside: shelf.beside,
             indexChanges: shelf.changes,
+          );
+    _attachments = shelf == null
+        ? null
+        : LibraryAttachments(
+            root: abs,
+            index: shelf,
+            unused: settled == null
+                ? null
+                : UnusedAttachments(
+                    root: abs,
+                    db: shelf.index,
+                    config: config,
+                    settled: settled,
+                  ),
           );
     _catalogs?.close();
     final catalogs = _catalogs = CatalogService(
@@ -215,6 +241,8 @@ final class OpenLibrarySettings {
     // Reading stops here, before the library's index closes.
     _shelf?.dispose();
     _shelf = null;
+    _attachments?.dispose();
+    _attachments = null;
     _catalogs?.close();
     _catalogs = null;
     // Nothing is open: every feature reads as on until a library says

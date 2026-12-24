@@ -7671,4 +7671,125 @@ final class HungarianStrings extends Strings {
   String get convertBookCommand => 'Könyv átalakítása…';
   @override
   String get convertPageCommand => 'Weboldal átalakítása…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Mellékletek';
+  @override
+  String get attachmentsManage => 'Mellékletek kezelése';
+  @override
+  String get attachmentsManageSubtitle =>
+      'A könyvtár összes fájlja, a méretükkel és az őket használó '
+      'jegyzetekkel';
+  @override
+  String attachmentsSummary(int count, String size) => '$count fájl, $size';
+  @override
+  String get attachmentsNone => 'Még nincs melléklet';
+  @override
+  String get attachmentsImages => 'Képek';
+  @override
+  String get attachmentsAudio => 'Hang';
+  @override
+  String get attachmentsDocuments => 'Dokumentumok';
+  @override
+  String get attachmentsOther => 'Egyéb';
+  @override
+  String get attachmentsUnused => 'Nem használt';
+  @override
+  String get attachmentsDuplicates => 'Duplikátumok';
+  @override
+  String attachmentUsedIn(int notes) => '$notes jegyzet használja';
+  @override
+  String attachmentNotes(int notes) => '$notes jegyzet';
+  @override
+  String get attachmentNotUsed => 'Nincs használatban';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      '$count nem használt fájl, $size';
+  @override
+  String get attachmentsUnusedNone => 'Minden fájl használatban van';
+  @override
+  String get attachmentsUnusedWait =>
+      'A könyvtár beolvasása még tart. A nem használt fájlok a végén '
+      'jelennek meg.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'A könyvek, PDF-ek és képregények soha nem jelennek meg itt.';
+  @override
+  String get attachmentNoUse => 'Nem található használat';
+  @override
+  String get attachmentsCheckFirst => 'Előbb ellenőrizd';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Egyetlen hivatkozás sem mutat ide, de egy jegyzet szövegében szerepel '
+      'a név.';
+  @override
+  String attachmentNamedIn(String note) => 'Említi: $note';
+  @override
+  String get attachmentNamedInTrash => 'Egy kukában lévő jegyzet említi';
+  @override
+  String attachmentsTrashed(int count) => 'A kukába került: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) =>
+      'Véglegesen törölsz $count fájlt ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Ebben a könyvtárban a kuka ki van kapcsolva, ezért a fájlokat nem '
+      'lehet visszahozni. A jegyzetek régebbi verzióit a Niman nem '
+      'ellenőrzi: valamelyik még említheti őket.';
+  @override
+  String attachmentsKept(int count) =>
+      'Megtartva, mert valami használja: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Egy megnyitott jegyzetet nem sikerült menteni, ezért semmi sem lett '
+      'áthelyezve.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      '$groups csoport, $size szabadítható fel';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Az azonos méretű fájlokat a Niman beolvassa és összehasonlítja.';
+  @override
+  String get attachmentsDuplicatesFind => 'Duplikátumok keresése';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Fájlok beolvasása: $done / $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Egyetlen fájl sincs meg kétszer';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count azonos fájl, egyenként $size';
+  @override
+  String get attachmentKeepOne => 'Egy megtartása';
+  @override
+  String get attachmentsKeepOneHint =>
+      'A többi példányt használó jegyzetek a megtartottra fognak mutatni, a '
+      'példányok pedig a kukába kerülnek.';
+  @override
+  String get attachmentsStayTitle => 'Néhány példány marad';
+  @override
+  String get attachmentUsedElsewhere => 'A jegyzeteken kívül használva';
+  @override
+  String get attachmentNameUnsure => 'A nevére nem lehet keresni';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Nem sikerült minden fájlt beolvasni, ezért nem tudni, melyek '
+      'nincsenek használatban. Semmi sem lett áthelyezve.';
+  @override
+  String attachmentFrees(String size) => '$size szabadul fel';
+  @override
+  String get attachmentStayLink =>
+      'Egy rá mutató hivatkozást nem sikerült módosítani';
+  @override
+  String get attachmentStayNamed => 'Egy szövegben még szerepel a neve';
+  @override
+  String get attachmentStayChanged => 'Ez már nem ugyanaz a fájl';
+  @override
+  String get attachmentStayFile => 'A fájlt nem sikerült áthelyezni';
+  @override
+  String attachmentsUndoLeft(int count) =>
+      'Nem sikerült visszaállítani: $count';
+  @override
+  String attachmentsUnread(int count) => 'Nem olvasható: $count';
 }

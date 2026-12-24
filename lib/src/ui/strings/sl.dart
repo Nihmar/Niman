@@ -7696,4 +7696,151 @@ final class SlovenianStrings extends Strings {
   String get convertBookCommand => 'Pretvori knjigo…';
   @override
   String get convertPageCommand => 'Pretvori spletno stran…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Priloge';
+  @override
+  String get attachmentsManage => 'Upravljaj priloge';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Vse datoteke knjižnice z velikostjo in zapiski, ki jih uporabljajo';
+  @override
+  String attachmentsSummary(int count, String size) => count % 100 == 1
+      ? '$count datoteka, $size'
+      : count % 100 == 2
+      ? '$count datoteki, $size'
+      : count % 100 == 3 || count % 100 == 4
+      ? '$count datoteke, $size'
+      : '$count datotek, $size';
+  @override
+  String get attachmentsNone => 'Prilog še ni';
+  @override
+  String get attachmentsImages => 'Slike';
+  @override
+  String get attachmentsAudio => 'Zvok';
+  @override
+  String get attachmentsDocuments => 'Dokumenti';
+  @override
+  String get attachmentsOther => 'Drugo';
+  @override
+  String get attachmentsUnused => 'Neuporabljene';
+  @override
+  String get attachmentsDuplicates => 'Dvojniki';
+  @override
+  String attachmentUsedIn(int notes) => notes % 100 == 1
+      ? 'Uporabljeno v $notes zapisku'
+      : 'Uporabljeno v $notes zapiskih';
+  @override
+  String attachmentNotes(int notes) => notes % 100 == 1
+      ? '$notes zapisek'
+      : notes % 100 == 2
+      ? '$notes zapiska'
+      : notes % 100 == 3 || notes % 100 == 4
+      ? '$notes zapiski'
+      : '$notes zapiskov';
+  @override
+  String get attachmentNotUsed => 'Ni uporabljeno';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count % 100 == 1
+      ? '$count neuporabljena datoteka, $size'
+      : count % 100 == 2
+      ? '$count neuporabljeni datoteki, $size'
+      : count % 100 == 3 || count % 100 == 4
+      ? '$count neuporabljene datoteke, $size'
+      : '$count neuporabljenih datotek, $size';
+  @override
+  String get attachmentsUnusedNone => 'Vse datoteke so v uporabi';
+  @override
+  String get attachmentsUnusedWait =>
+      'Knjižnica se še bere. Neuporabljene datoteke se prikažejo, ko bo '
+      'branje končano.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Knjige, PDF-ji in stripi se tu nikoli ne prikažejo.';
+  @override
+  String get attachmentNoUse => 'Uporabe ni bilo mogoče najti';
+  @override
+  String get attachmentsCheckFirst => 'Najprej preverite';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Sem ne vodi nobena povezava, a ime je v besedilu nekega zapiska.';
+  @override
+  String attachmentNamedIn(String note) => 'Omenjeno v zapisku $note';
+  @override
+  String get attachmentNamedInTrash => 'Omenjeno v zapisku v košu';
+  @override
+  String attachmentsTrashed(int count) => 'Preneseno v koš: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count % 100 == 1
+      ? 'Trajno izbrisati $count datoteko ($size)?'
+      : count % 100 == 2
+      ? 'Trajno izbrisati $count datoteki ($size)?'
+      : count % 100 == 3 || count % 100 == 4
+      ? 'Trajno izbrisati $count datoteke ($size)?'
+      : 'Trajno izbrisati $count datotek ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Koš je v tej knjižnici izklopljen, zato datotek ne bo mogoče vrniti. '
+      'Starejše različice zapiskov se ne preverjajo: katera jih morda še '
+      'omenja.';
+  @override
+  String attachmentsKept(int count) => 'Ohranjeno, ker je v uporabi: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Odprtega zapiska ni bilo mogoče shraniti, zato ni bilo nič '
+      'premaknjeno.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      groups % 100 == 1
+      ? '$groups skupina, sprostiti je mogoče $size'
+      : groups % 100 == 2
+      ? '$groups skupini, sprostiti je mogoče $size'
+      : groups % 100 == 3 || groups % 100 == 4
+      ? '$groups skupine, sprostiti je mogoče $size'
+      : '$groups skupin, sprostiti je mogoče $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Datoteke enake velikosti se preberejo in primerjajo.';
+  @override
+  String get attachmentsDuplicatesFind => 'Poišči dvojnike';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Branje datotek: $done od $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Nobena datoteka se ne ponovi';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      'Enake datoteke: $count, vsaka $size';
+  @override
+  String get attachmentKeepOne => 'Obdrži eno';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Zapiski, ki uporabljajo druge kopije, bodo kazali na obdržano, kopije '
+      'pa gredo v koš.';
+  @override
+  String get attachmentsStayTitle => 'Nekatere kopije ostanejo';
+  @override
+  String get attachmentUsedElsewhere => 'Uporabljeno zunaj zapiskov';
+  @override
+  String get attachmentNameUnsure => 'Imena ni mogoče iskati';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Vseh datotek ni bilo mogoče prebrati, zato ni znano, katere so '
+      'neuporabljene. Nič ni bilo premaknjeno.';
+  @override
+  String attachmentFrees(String size) => 'Sprosti $size';
+  @override
+  String get attachmentStayLink =>
+      'Povezave na datoteko ni bilo mogoče spremeniti';
+  @override
+  String get attachmentStayNamed => 'Ime je še v nekem besedilu';
+  @override
+  String get attachmentStayChanged => 'To ni več ista datoteka';
+  @override
+  String get attachmentStayFile => 'Datoteke ni bilo mogoče premakniti';
+  @override
+  String attachmentsUndoLeft(int count) => 'Ni bilo mogoče povrniti: $count';
+  @override
+  String attachmentsUnread(int count) => 'Ni bilo mogoče prebrati: $count';
 }

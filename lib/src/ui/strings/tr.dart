@@ -7563,4 +7563,120 @@ final class TurkishStrings extends Strings {
   String get convertBookCommand => 'Bir kitabı dönüştür…';
   @override
   String get convertPageCommand => 'Bir web sayfasını dönüştür…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Ekler';
+  @override
+  String get attachmentsManage => 'Ekleri yönet';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Kütüphanedeki tüm dosyalar, boyutları ve onları kullanan notlarla '
+      'birlikte';
+  @override
+  String attachmentsSummary(int count, String size) => '$count dosya, $size';
+  @override
+  String get attachmentsNone => 'Henüz ek yok';
+  @override
+  String get attachmentsImages => 'Resimler';
+  @override
+  String get attachmentsAudio => 'Ses';
+  @override
+  String get attachmentsDocuments => 'Belgeler';
+  @override
+  String get attachmentsOther => 'Diğer';
+  @override
+  String get attachmentsUnused => 'Kullanılmayan';
+  @override
+  String get attachmentsDuplicates => 'Yinelenen';
+  @override
+  String attachmentUsedIn(int notes) => '$notes notta kullanılıyor';
+  @override
+  String attachmentNotes(int notes) => '$notes not';
+  @override
+  String get attachmentNotUsed => 'Kullanılmıyor';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      '$count kullanılmayan dosya, $size';
+  @override
+  String get attachmentsUnusedNone => 'Tüm dosyalar kullanılıyor';
+  @override
+  String get attachmentsUnusedWait =>
+      'Kütüphane hâlâ okunuyor. Kullanılmayan dosyalar okuma bitince '
+      'listelenir.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Kitaplar, PDF’ler ve çizgi romanlar burada hiç gösterilmez.';
+  @override
+  String get attachmentNoUse => 'Kullanım bulunamadı';
+  @override
+  String get attachmentsCheckFirst => 'Önce kontrol edin';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Buraya giden bir bağlantı yok, ama bir notun metninde bu ad geçiyor.';
+  @override
+  String attachmentNamedIn(String note) => 'Adının geçtiği not: $note';
+  @override
+  String get attachmentNamedInTrash => 'Adı çöp kutusundaki bir notta geçiyor';
+  @override
+  String attachmentsTrashed(int count) => 'Çöp kutusuna taşındı: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) =>
+      '$count dosya kalıcı olarak silinsin mi ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Bu kütüphanede çöp kutusu kapalı, bu yüzden dosyalar geri '
+      'getirilemez. Notların eski sürümlerine bakılmaz: birinde hâlâ adları '
+      'geçiyor olabilir.';
+  @override
+  String attachmentsKept(int count) => 'Kullanıldığı için tutuldu: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Açık bir not kaydedilemedi, bu yüzden hiçbir şey taşınmadı.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      '$groups grup, $size kazanılabilir';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Aynı boyuttaki dosyalar okunup karşılaştırılır.';
+  @override
+  String get attachmentsDuplicatesFind => 'Yinelenenleri bul';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Dosyalar okunuyor: $done / $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Yinelenen dosya yok';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count aynı dosya, her biri $size';
+  @override
+  String get attachmentKeepOne => 'Birini tut';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Diğer kopyaları kullanan notlar tuttuğunuz dosyaya yönlendirilir, '
+      'kopyalar çöp kutusuna gider.';
+  @override
+  String get attachmentsStayTitle => 'Bazı kopyalar kalıyor';
+  @override
+  String get attachmentUsedElsewhere => 'Notların dışında kullanılıyor';
+  @override
+  String get attachmentNameUnsure => 'Adı aranamıyor';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Tüm dosyalar okunamadı, bu yüzden hangilerinin kullanılmadığı '
+      'söylenemez. Hiçbir şey taşınmadı.';
+  @override
+  String attachmentFrees(String size) => '$size yer açar';
+  @override
+  String get attachmentStayLink => 'Dosyaya giden bir bağlantı değiştirilemedi';
+  @override
+  String get attachmentStayNamed => 'Adı hâlâ bir metinde geçiyor';
+  @override
+  String get attachmentStayChanged => 'Artık aynı dosya değil';
+  @override
+  String get attachmentStayFile => 'Dosya taşınamadı';
+  @override
+  String attachmentsUndoLeft(int count) => 'Geri getirilemedi: $count';
+  @override
+  String attachmentsUnread(int count) => 'Okunamadı: $count';
 }

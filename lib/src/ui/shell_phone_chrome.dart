@@ -211,6 +211,7 @@ final class ShellPhoneChrome {
     openSyncPanel: (context) =>
         unawaited(syncActions.openPanel(context, controller)),
     openTrash: (context) => unawaited(openTrash(context, controller)),
+    openAttachments: () => unawaited(bodies.attachments.openManager()),
     decks: () => bodies.study().decksIfRead,
     context: bodies.context,
   );

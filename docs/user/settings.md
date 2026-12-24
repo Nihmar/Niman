@@ -275,7 +275,7 @@ sync) in `.niman/settings.json`.
 | `quickNotePath` | null (= `Quick note.md` at root) | Quick-note target, library-relative |
 | `listNoteFolder` | `Lists` | Where new list notes go |
 | `templateFolder` | `Templates` | Where note templates live |
-| `attachmentsFolder` | `assets` | Where copied-in images and voice clips live, under the library root |
+| `attachmentsFolder` | `assets` | Where copied-in images and voice clips live, under the library root (**Settings → Folders and paths**; under it, **Manage attachments** opens the [attachment manager](attachments.md)) |
 | `annotationsFolder` | `Annotations` | Where a note annotating a PDF or a book is made, when the file has none yet (see [organization](organization.md)) |
 | `captureFolder` | `Clippings` | Where a web page or a quote captured as a new note goes (**Settings → Folders and paths → Web captures folder**), whatever `newItemLocation` says; the capture can still pick another folder for one page. Its pictures go in `attachmentsFolder` (see [web capture](web-capture.md)) |
 | `booksFolder` | none (= named by the first download) | Where books downloaded from a catalog go, one folder per author (**Settings → Catalogs → Download folder**, see [shelf](shelf.md#downloading)): the app's word for *Books* in its language the first time, kept from then on, and following the folder when it is renamed |
@@ -329,6 +329,7 @@ leave the file at its next write.
 | `recentSearches` | [] (key absent) | The last 20 searches meant on this device (#1462), newest first, as the text of the box: never in the library file (see [search](search.md#recent-and-saved-searches)) |
 | `todoCollapsedSections` | `{done}` | The todo list's sections folded on this device, by section id (#1003): Done starts folded, and an empty set leaves every section open |
 | `treeView` | `list` | How the Notes pane shows a folder: `list` (the tree) or `grid` |
+| `attachmentsView` | `list` | How the [attachment manager](attachments.md) shows the files: `list` or `grid` |
 | `treeBoxes` | false | A check box at the end of every row of the Notes list, on a desktop (**Settings → Look and reading → Checkboxes always visible**, #1549); kept on the device, and not offered on a phone or a tablet, which have the selection (see [organization](organization.md#the-tree)) |
 | `pinnedCollapsed` | false | Tree's pinned section rolled up |
 | `lineNumbers` | true | Editor row-number column |

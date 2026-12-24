@@ -94,6 +94,7 @@ final class LibraryConfig {
     this.savedSearches = const <SavedSearch>[],
     this.recentSearches = const <String>[],
     this.treeView = TreeView.list,
+    this.attachmentsView = TreeView.list,
     this.treeBoxes = false,
     this.linkType = LinkType.wikilink,
     this.linkUpdate = LinkUpdate.automatic,
@@ -304,6 +305,11 @@ final class LibraryConfig {
   /// answer per screen.
   final TreeView treeView;
 
+  /// How the attachment manager shows the files, a list or a grid of pictures
+  /// (default [TreeView.list], #1580). Kept on the device ([deviceKeys]), as
+  /// [treeView] is.
+  final TreeView attachmentsView;
+
   /// Whether the Files list shows a check box at the end of every row, on a
   /// desktop (default false, #1549): a click on the box marks the row, and a
   /// click on the row opens it and leaves the marks. Kept on the device: it
@@ -487,6 +493,7 @@ final class LibraryConfig {
     List<SavedSearch>? savedSearches,
     List<String>? recentSearches,
     TreeView? treeView,
+    TreeView? attachmentsView,
     bool? treeBoxes,
     LinkType? linkType,
     LinkUpdate? linkUpdate,
@@ -561,6 +568,7 @@ final class LibraryConfig {
       savedSearches: savedSearches ?? this.savedSearches,
       recentSearches: recentSearches ?? this.recentSearches,
       treeView: treeView ?? this.treeView,
+      attachmentsView: attachmentsView ?? this.attachmentsView,
       treeBoxes: treeBoxes ?? this.treeBoxes,
       linkType: linkType ?? this.linkType,
       linkUpdate: linkUpdate ?? this.linkUpdate,
@@ -638,6 +646,7 @@ final class LibraryConfig {
     'todoCollapsedSections',
     'recentSearches',
     'treeView',
+    'attachmentsView',
     'treeBoxes',
     'editorToolbar',
     'findOptions',
@@ -735,6 +744,7 @@ final class LibraryConfig {
         listEquals(savedSearches, other.savedSearches) &&
         jsonDeepEquals(recentSearches, other.recentSearches) &&
         treeView == other.treeView &&
+        attachmentsView == other.attachmentsView &&
         treeBoxes == other.treeBoxes &&
         linkType == other.linkType &&
         linkUpdate == other.linkUpdate &&

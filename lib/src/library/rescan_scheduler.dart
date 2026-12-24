@@ -75,6 +75,8 @@ final class RescanScheduler {
   DateTime? _lastEnd;
   Duration _lastDuration = Duration.zero;
   int _scans = 0;
+  Future<void>? _walk;
+  bool _walked = false;
 
   /// How many scans have run, periodic and requested together.
   @visibleForTesting
@@ -137,6 +139,14 @@ final class RescanScheduler {
     return _once();
   }
 
+  /// Completes once the library was walked: at once when it was and no walk is
+  /// running, with the one that is, or with a first one. A failure of it is
+  /// thrown.
+  Future<void> settled() async {
+    if (_running) return await _walk;
+    if (!_walked) await run();
+  }
+
   void _arm(Duration after) {
     _timer?.cancel();
     _timer = null;
@@ -156,7 +166,9 @@ final class RescanScheduler {
     );
   }
 
-  Future<void> _once() async {
+  Future<void> _once() => _walk = _walkNow();
+
+  Future<void> _walkNow() async {
     _running = true;
     _scans++;
     _timer?.cancel();
@@ -164,6 +176,7 @@ final class RescanScheduler {
     final started = _now();
     try {
       await scan();
+      _walked = true;
     } finally {
       _lastEnd = _now();
       _lastDuration = _lastEnd!.difference(started);

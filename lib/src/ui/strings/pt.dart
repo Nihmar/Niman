@@ -7712,4 +7712,126 @@ final class PortugueseStrings extends Strings {
   String get convertBookCommand => 'Converter um livro…';
   @override
   String get convertPageCommand => 'Converter uma página da web…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Anexos';
+  @override
+  String get attachmentsManage => 'Gerenciar anexos';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Todos os arquivos da biblioteca, com o tamanho e as notas que os usam';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count == 1 ? '$count arquivo, $size' : '$count arquivos, $size';
+  @override
+  String get attachmentsNone => 'Ainda não há anexos';
+  @override
+  String get attachmentsImages => 'Imagens';
+  @override
+  String get attachmentsAudio => 'Áudio';
+  @override
+  String get attachmentsDocuments => 'Documentos';
+  @override
+  String get attachmentsOther => 'Outros';
+  @override
+  String get attachmentsUnused => 'Não usados';
+  @override
+  String get attachmentsDuplicates => 'Duplicados';
+  @override
+  String attachmentUsedIn(int notes) =>
+      notes == 1 ? 'Usado em $notes nota' : 'Usado em $notes notas';
+  @override
+  String attachmentNotes(int notes) =>
+      notes == 1 ? '$notes nota' : '$notes notas';
+  @override
+  String get attachmentNotUsed => 'Não usado';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count arquivo não usado, $size'
+      : '$count arquivos não usados, $size';
+  @override
+  String get attachmentsUnusedNone => 'Todos os arquivos são usados';
+  @override
+  String get attachmentsUnusedWait =>
+      'A biblioteca ainda está sendo lida. Os arquivos não usados aparecem '
+      'quando a leitura terminar.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Livros, PDF e bandas desenhadas nunca aparecem aqui.';
+  @override
+  String get attachmentNoUse => 'Nenhum uso encontrado';
+  @override
+  String get attachmentsCheckFirst => 'A verificar';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Nenhum link aponta para aqui, mas uma nota tem o nome no texto.';
+  @override
+  String attachmentNamedIn(String note) => 'Mencionado em $note';
+  @override
+  String get attachmentNamedInTrash => 'Mencionado em uma nota na lixeira';
+  @override
+  String attachmentsTrashed(int count) => 'Movidos para a lixeira: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Excluir para sempre $count arquivo ($size)?'
+      : 'Excluir para sempre $count arquivos ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'A lixeira está desativada nesta biblioteca, por isso não será '
+      'possível recuperá-los. As versões antigas das notas não são '
+      'verificadas: alguma ainda pode mencioná-los.';
+  @override
+  String attachmentsKept(int count) => 'Mantidos, porque algo os usa: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Não foi possível guardar uma nota aberta, por isso nada foi movido.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups grupo, $size a recuperar'
+      : '$groups grupos, $size a recuperar';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Os arquivos do mesmo tamanho são lidos e comparados.';
+  @override
+  String get attachmentsDuplicatesFind => 'Procurar duplicados';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Lendo arquivos: $done de $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Nenhum arquivo está repetido';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count arquivos idênticos, $size cada';
+  @override
+  String get attachmentKeepOne => 'Manter um';
+  @override
+  String get attachmentsKeepOneHint =>
+      'As notas que usam as outras cópias passam a apontar para a que você '
+      'mantém, e as cópias vão para a lixeira.';
+  @override
+  String get attachmentsStayTitle => 'Algumas cópias ficam';
+  @override
+  String get attachmentUsedElsewhere => 'Usado fora das notas';
+  @override
+  String get attachmentNameUnsure => 'Não é possível procurar o nome';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Não foi possível ler todos os arquivos, por isso não dá para saber '
+      'quais não são usados. Nada foi movido.';
+  @override
+  String attachmentFrees(String size) => 'Libera $size';
+  @override
+  String get attachmentStayLink =>
+      'Não foi possível alterar um link para o arquivo';
+  @override
+  String get attachmentStayNamed => 'Um texto ainda contém o nome';
+  @override
+  String get attachmentStayChanged => 'Já não é o mesmo arquivo';
+  @override
+  String get attachmentStayFile => 'Não foi possível mover o arquivo';
+  @override
+  String attachmentsUndoLeft(int count) => 'Não foi possível restaurar: $count';
+  @override
+  String attachmentsUnread(int count) => 'Ilegíveis: $count';
 }

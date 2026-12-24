@@ -7760,4 +7760,127 @@ final class CatalanStrings extends Strings {
   String get convertBookCommand => 'Converteix un llibre…';
   @override
   String get convertPageCommand => 'Converteix una pàgina web…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Adjunts';
+  @override
+  String get attachmentsManage => 'Gestiona els adjunts';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Tots els fitxers de la biblioteca, amb la mida i les notes que els '
+      'fan servir';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count == 1 ? '$count fitxer, $size' : '$count fitxers, $size';
+  @override
+  String get attachmentsNone => 'Encara no hi ha cap adjunt';
+  @override
+  String get attachmentsImages => 'Imatges';
+  @override
+  String get attachmentsAudio => 'Àudio';
+  @override
+  String get attachmentsDocuments => 'Documents';
+  @override
+  String get attachmentsOther => 'Altres';
+  @override
+  String get attachmentsUnused => 'Sense ús';
+  @override
+  String get attachmentsDuplicates => 'Duplicats';
+  @override
+  String attachmentUsedIn(int notes) =>
+      notes == 1 ? 'En ús a $notes nota' : 'En ús a $notes notes';
+  @override
+  String attachmentNotes(int notes) =>
+      notes == 1 ? '$notes nota' : '$notes notes';
+  @override
+  String get attachmentNotUsed => 'Sense ús';
+  @override
+  String attachmentsUnusedSummary(int count, String size) => count == 1
+      ? '$count fitxer sense ús, $size'
+      : '$count fitxers sense ús, $size';
+  @override
+  String get attachmentsUnusedNone => 'Tots els fitxers es fan servir';
+  @override
+  String get attachmentsUnusedWait =>
+      'Encara s’està llegint la biblioteca. Els fitxers sense ús apareixeran '
+      'quan acabi.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Els llibres, els PDF i els còmics no apareixen mai aquí.';
+  @override
+  String get attachmentNoUse => 'No s’ha trobat cap ús';
+  @override
+  String get attachmentsCheckFirst => 'Per comprovar';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Cap enllaç no porta aquí, però una nota té el nom al text.';
+  @override
+  String attachmentNamedIn(String note) => 'Esmentat a $note';
+  @override
+  String get attachmentNamedInTrash => 'Esmentat en una nota de la paperera';
+  @override
+  String attachmentsTrashed(int count) => 'Moguts a la paperera: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) => count == 1
+      ? 'Vols eliminar per sempre $count fitxer ($size)?'
+      : 'Vols eliminar per sempre $count fitxers ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'La paperera està desactivada en aquesta biblioteca i no es podran '
+      'recuperar. Les versions anteriors de les notes no es comproven: '
+      'alguna encara els podria esmentar.';
+  @override
+  String attachmentsKept(int count) =>
+      'Conservats, perquè alguna cosa els fa servir: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'No s’ha pogut desar una nota oberta i no s’ha mogut res.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) => groups == 1
+      ? '$groups grup, $size per recuperar'
+      : '$groups grups, $size per recuperar';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Els fitxers de la mateixa mida es llegeixen i es comparen.';
+  @override
+  String get attachmentsDuplicatesFind => 'Cerca duplicats';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Lectura de fitxers: $done de $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Cap fitxer no està repetit';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      '$count fitxers idèntics, $size cadascun';
+  @override
+  String get attachmentKeepOne => 'Conserva’n un';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Les notes que fan servir les altres còpies passen a la que conserves, '
+      'i les còpies van a la paperera.';
+  @override
+  String get attachmentsStayTitle => 'Algunes còpies es queden';
+  @override
+  String get attachmentUsedElsewhere => 'En ús fora de les notes';
+  @override
+  String get attachmentNameUnsure => 'El seu nom no es pot cercar';
+  @override
+  String get attachmentsUnusedUnread =>
+      'No s’han pogut llegir tots els fitxers i no es pot saber quins no es '
+      'fan servir. No s’ha mogut res.';
+  @override
+  String attachmentFrees(String size) => 'Allibera $size';
+  @override
+  String get attachmentStayLink => 'No s’ha pogut canviar un enllaç al fitxer';
+  @override
+  String get attachmentStayNamed => 'Un text encara en conté el nom';
+  @override
+  String get attachmentStayChanged => 'Ja no és el mateix fitxer';
+  @override
+  String get attachmentStayFile => 'No s’ha pogut moure el fitxer';
+  @override
+  String attachmentsUndoLeft(int count) => 'No s’han pogut restaurar: $count';
+  @override
+  String attachmentsUnread(int count) => 'No s’han pogut llegir: $count';
 }

@@ -28,6 +28,8 @@ you need:
   frontmatter and tags; PDFs, books and comics, annotating them and looking
   up a word; voice notes and their transcription; importing HTML, Notion and
   Obsidian.
+- [Attachments](docs/user/attachments.md) — every file that is not a note: what
+  it takes, which notes use it.
 - [Export](docs/user/export.md) — a note, a folder or the library out as
   Markdown, HTML, PDF or EPUB.
 - [Journal](docs/user/journal.md) — one note per day, with a calendar.

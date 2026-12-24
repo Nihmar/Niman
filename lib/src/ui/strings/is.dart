@@ -7651,4 +7651,133 @@ final class IcelandicStrings extends Strings {
   String get convertBookCommand => 'Umbreyta bók…';
   @override
   String get convertPageCommand => 'Umbreyta vefsíðu…';
+
+  // The attachment manager (#1580).
+  @override
+  String get attachmentsTitle => 'Viðhengi';
+  @override
+  String get attachmentsManage => 'Sýsla með viðhengi';
+  @override
+  String get attachmentsManageSubtitle =>
+      'Allar skrár bókasafnsins, með stærð og minnisblöðunum sem nota þær';
+  @override
+  String attachmentsSummary(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count skrá, $size'
+      : '$count skrár, $size';
+  @override
+  String get attachmentsNone => 'Engin viðhengi enn';
+  @override
+  String get attachmentsImages => 'Myndir';
+  @override
+  String get attachmentsAudio => 'Hljóð';
+  @override
+  String get attachmentsDocuments => 'Skjöl';
+  @override
+  String get attachmentsOther => 'Annað';
+  @override
+  String get attachmentsUnused => 'Ónotaðar';
+  @override
+  String get attachmentsDuplicates => 'Tvítök';
+  @override
+  String attachmentUsedIn(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? 'Notuð í $notes minnisblaði'
+      : 'Notuð í $notes minnisblöðum';
+  @override
+  String attachmentNotes(int notes) => notes % 10 == 1 && notes % 100 != 11
+      ? '$notes minnisblað'
+      : '$notes minnisblöð';
+  @override
+  String get attachmentNotUsed => 'Ekki notuð';
+  @override
+  String attachmentsUnusedSummary(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count ónotuð skrá, $size'
+      : '$count ónotaðar skrár, $size';
+  @override
+  String get attachmentsUnusedNone => 'Allar skrár eru í notkun';
+  @override
+  String get attachmentsUnusedWait =>
+      'Enn er verið að lesa bókasafnið. Ónotaðar skrár birtast þegar því er '
+      'lokið.';
+  @override
+  String get attachmentsUnusedBooks =>
+      'Bækur, PDF-skrár og teiknimyndasögur birtast aldrei hér.';
+  @override
+  String get attachmentNoUse => 'Engin notkun fannst';
+  @override
+  String get attachmentsCheckFirst => 'Athuga fyrst';
+  @override
+  String get attachmentsCheckFirstHint =>
+      'Enginn tengill vísar hingað, en nafnið er í texta minnisblaðs.';
+  @override
+  String attachmentNamedIn(String note) => 'Nefnd í $note';
+  @override
+  String get attachmentNamedInTrash => 'Nefnd í minnisblaði í korpunni';
+  @override
+  String attachmentsTrashed(int count) => 'Fært í korpu: $count';
+  @override
+  String attachmentsDeleteTitle(int count, String size) =>
+      count % 10 == 1 && count % 100 != 11
+      ? 'Eyða $count skrá varanlega ($size)?'
+      : 'Eyða $count skrám varanlega ($size)?';
+  @override
+  String get attachmentsDeleteBody =>
+      'Slökkt er á korpunni í þessu bókasafni og því er ekki hægt að '
+      'endurheimta skrárnar. Eldri útgáfur minnisblaðanna eru ekki skoðaðar: '
+      'einhver þeirra gæti enn nefnt þær.';
+  @override
+  String attachmentsKept(int count) =>
+      'Haldið eftir, því eitthvað notar þær: $count';
+  @override
+  String get attachmentsNotSaved =>
+      'Ekki tókst að vista opið minnisblað og því var ekkert fært.';
+  @override
+  String attachmentsDuplicatesSummary(int groups, String size) =>
+      groups % 10 == 1 && groups % 100 != 11
+      ? '$groups hópur, hægt að losa $size'
+      : '$groups hópar, hægt að losa $size';
+  @override
+  String get attachmentsDuplicatesHint =>
+      'Skrár af sömu stærð eru lesnar og bornar saman.';
+  @override
+  String get attachmentsDuplicatesFind => 'Finna tvítök';
+  @override
+  String attachmentsDuplicatesReading(int done, int total) =>
+      'Les skrár: $done af $total';
+  @override
+  String get attachmentsDuplicatesNone => 'Engin skrá er til tvisvar';
+  @override
+  String attachmentIdentical(int count, String size) =>
+      'Eins skrár: $count, $size hver';
+  @override
+  String get attachmentKeepOne => 'Halda einni';
+  @override
+  String get attachmentsKeepOneHint =>
+      'Minnisblöðin sem nota hin eintökin vísa eftirleiðis á það sem þú '
+      'heldur, og hin fara í korpuna.';
+  @override
+  String get attachmentsStayTitle => 'Sum eintök verða eftir';
+  @override
+  String get attachmentUsedElsewhere => 'Notuð utan minnisblaða';
+  @override
+  String get attachmentNameUnsure => 'Ekki er hægt að leita að nafninu';
+  @override
+  String get attachmentsUnusedUnread =>
+      'Ekki tókst að lesa allar skrár og því er ekki hægt að segja hverjar '
+      'eru ónotaðar. Ekkert var fært.';
+  @override
+  String attachmentFrees(String size) => 'Losar $size';
+  @override
+  String get attachmentStayLink => 'Ekki tókst að breyta tengli á skrána';
+  @override
+  String get attachmentStayNamed => 'Nafnið er enn í einhverjum texta';
+  @override
+  String get attachmentStayChanged => 'Þetta er ekki lengur sama skráin';
+  @override
+  String get attachmentStayFile => 'Ekki tókst að færa skrána';
+  @override
+  String attachmentsUndoLeft(int count) => 'Ekki tókst að endurheimta: $count';
+  @override
+  String attachmentsUnread(int count) => 'Ekki læsilegt: $count';
 }

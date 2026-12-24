@@ -143,6 +143,20 @@ final class MoreSheet extends StatelessWidget {
                     SizedBox(
                       width: box.maxWidth / 2,
                       child: SheetRow(
+                        actionKey: const Key('more-attachments'),
+                        leading: Icon(
+                          Icons.attach_file_outlined,
+                          size: 20,
+                          color: glyph,
+                        ),
+                        label: AppStrings.attachmentsTitle,
+                        onTap: () =>
+                            _choose(context, const MoreAttachmentsChoice()),
+                      ),
+                    ),
+                    SizedBox(
+                      width: box.maxWidth / 2,
+                      child: SheetRow(
                         actionKey: const Key('more-trash'),
                         leading: Icon(
                           Icons.delete_outline,

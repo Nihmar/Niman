@@ -366,6 +366,7 @@ List<SettingsArea> settingsAreas({
       title: AppStrings.settingsAreaFolders,
       build: (highlight) => SettingsFoldersPathsScreen(
         controller: controller,
+        attachments: host.attachments,
         highlight: highlight,
       ),
     ),
