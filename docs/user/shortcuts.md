@@ -277,7 +277,7 @@ open** setting:
 - `Backspace` / `Alt+Up` — in the grid, up one folder
 - `Shift` with the keys that walk — select the rows or tiles on the way;
   `Ctrl/⌘+A` — select them all; `Space` — select the one under the cursor, or
-  let it go; `Esc` — let them all go (see
+  let it go; `Esc` — let them all go, wherever the keyboard is (see
   [organization](organization.md#the-tree))
 
 A modified key is left to the app's own shortcuts: `Alt+←` / `Alt+→` (`⌘[`
