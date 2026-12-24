@@ -109,8 +109,9 @@ final class ShellMarkedActions {
     if (ops == null) return false;
     final folders = await rows.controller.tree.folders();
     if (!context.mounted) return false;
+    final marked = paths.toSet();
     bool moving(String folder) =>
-        paths.any((path) => folder == path || isUnder(path, folder));
+        marked.contains(folder) || isUnderAny(marked, folder);
     final target = await showFolderPicker(
       context,
       title: AppStrings.moveTitle(AppStrings.treeMarkedCount(paths.length)),

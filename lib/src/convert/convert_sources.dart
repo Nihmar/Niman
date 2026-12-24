@@ -5,6 +5,7 @@ library;
 import 'package:meta/meta.dart';
 import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/convert/convert_source.dart';
+import 'package:niman/src/core/files.dart';
 import 'package:path/path.dart' as p;
 
 /// A row of the tree, or a file handed in: where it is and whether it is a
@@ -46,7 +47,7 @@ final class ConvertSources {
     final folderPaths = folders.keys.toSet();
     final kept = [
       for (final entry in folders.entries)
-        if (!_underAny(folderPaths, entry.key)) entry.value,
+        if (!isUnderAny(folderPaths, entry.key)) entry.value,
     ];
     final notes = <ConvertSource>[];
     final books = <ConvertSource>[];
@@ -54,7 +55,7 @@ final class ConvertSources {
     final leftOut = <String>[];
     for (final pick in picks) {
       if (pick.isDir) continue;
-      if (_underAny(folderPaths, pick.path)) continue;
+      if (isUnderAny(folderPaths, pick.path)) continue;
       final kind = convertKindOf(pick.path);
       switch (kind) {
         case ConvertKind.note:
@@ -236,16 +237,4 @@ final class ConvertSources {
     for (final folder in folders) folder.path,
     for (final note in notes) note.path,
   ];
-
-  /// Whether [path] is inside one of [folders], at any depth: the root ('')
-  /// holds every path but itself.
-  static bool _underAny(Set<String> folders, String path) {
-    if (path.isEmpty) return false;
-    if (folders.contains('')) return true;
-    for (var cut = path.lastIndexOf('/'); cut > 0;) {
-      if (folders.contains(path.substring(0, cut))) return true;
-      cut = path.lastIndexOf('/', cut - 1);
-    }
-    return false;
-  }
 }
