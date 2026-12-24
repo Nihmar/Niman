@@ -17,7 +17,6 @@ import 'package:niman/src/ui/whiteboard/whiteboard_handle.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_keyboard.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_keys.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_list_view.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_overlays.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_surface.dart';
@@ -25,6 +24,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_surface_view.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_top_bar.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_unreadable.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
@@ -108,7 +108,7 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
   /// Narrower than this there is a phone's room.
   static const double _narrow = 600;
 
-  late WhiteboardOpen _open;
+  late WhiteboardWorkings _open;
   late WhiteboardKeyboard _keyboard;
 
   final WhiteboardFocus _focus = WhiteboardFocus();
@@ -130,7 +130,7 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
 
   void _start(NoteMemento? memento) {
     _placed = memento?.canvasZoom != null;
-    final open = _open = WhiteboardOpen(
+    final open = _open = WhiteboardWorkings(
       path: widget.path,
       viewport: WhiteboardViewport(
         place: Offset(memento?.canvasX ?? 0, memento?.canvasY ?? 0),

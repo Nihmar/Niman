@@ -15,7 +15,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
 
 /// The collaborators of one open whiteboard.
-final class WhiteboardOpen {
+final class WhiteboardWorkings {
   /// Opens the file at [path], looked at through [viewport]. [write] opens a
   /// new text card to be written in.
   new({

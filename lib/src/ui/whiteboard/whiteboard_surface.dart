@@ -17,11 +17,11 @@ import 'package:niman/src/ui/whiteboard/whiteboard_focus.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_handles.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_node_layer.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_painters.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pointer.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 
 /// Draws [scene], the cards [open] has now.
@@ -39,7 +39,7 @@ final class WhiteboardSurface extends StatelessWidget {
   });
 
   /// The open whiteboard.
-  final WhiteboardOpen open;
+  final WhiteboardWorkings open;
 
   /// Its cards.
   final WhiteboardScene scene;

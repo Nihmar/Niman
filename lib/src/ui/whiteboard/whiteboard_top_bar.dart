@@ -9,8 +9,8 @@ import 'package:niman/src/ui/menu_row.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_bars.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 
 /// The head of a whiteboard: the surface or the List, and, for a thumb, undo
 /// and what the bars at the foot of a desktop's have.
@@ -28,7 +28,7 @@ final class WhiteboardTopBar extends StatelessWidget {
   });
 
   /// The open whiteboard.
-  final WhiteboardOpen open;
+  final WhiteboardWorkings open;
 
   /// Whether the List is shown.
   final bool list;

@@ -10,8 +10,8 @@ import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_bar_button.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_colors.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 
 /// How a bar shows its commands.
@@ -38,7 +38,7 @@ final class WhiteboardSelectionBar extends StatelessWidget {
   });
 
   /// The open whiteboard.
-  final WhiteboardOpen open;
+  final WhiteboardWorkings open;
 
   /// Its cards.
   final WhiteboardScene scene;

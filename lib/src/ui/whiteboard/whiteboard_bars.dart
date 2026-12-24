@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_add_sheet.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_focus.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 
 /// What can be added, and undo and redo.
 final class WhiteboardToolbar extends StatelessWidget {
@@ -15,7 +15,7 @@ final class WhiteboardToolbar extends StatelessWidget {
   const new({required this.open, super.key});
 
   /// The open whiteboard.
-  final WhiteboardOpen open;
+  final WhiteboardWorkings open;
 
   /// The name in its key of what each button adds.
   static const Map<WhiteboardAddKind, String> _names = {
@@ -55,7 +55,7 @@ final class WhiteboardUndoButton extends StatelessWidget {
   const new({required this.open, super.key});
 
   /// The open whiteboard.
-  final WhiteboardOpen open;
+  final WhiteboardWorkings open;
 
   @override
   Widget build(BuildContext context) => IconButton(
@@ -148,7 +148,7 @@ final class WhiteboardFoot extends StatelessWidget {
   const new({required this.open, this.onFit, super.key});
 
   /// The open whiteboard.
-  final WhiteboardOpen open;
+  final WhiteboardWorkings open;
 
   /// Shows everything.
   final VoidCallback? onFit;

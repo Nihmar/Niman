@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_connect_banner.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_focus.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 
 /// The question of the arrow [open] has half drawn, at the head.
 final class WhiteboardConnecting extends StatelessWidget {
@@ -15,7 +15,7 @@ final class WhiteboardConnecting extends StatelessWidget {
   const new({required this.open, required this.scene, super.key});
 
   /// The open whiteboard.
-  final WhiteboardOpen open;
+  final WhiteboardWorkings open;
 
   /// Its cards.
   final WhiteboardScene scene;
@@ -47,7 +47,7 @@ final class WhiteboardAddButton extends StatelessWidget {
   const new({required this.open, super.key});
 
   /// The open whiteboard.
-  final WhiteboardOpen open;
+  final WhiteboardWorkings open;
 
   @override
   Widget build(BuildContext context) => Align(

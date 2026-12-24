@@ -10,10 +10,10 @@ import 'package:niman/src/ui/tree_drag.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_bars.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_beside.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_focus.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_overlays.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_selection_bar.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 
 /// The surface and its bars.
@@ -34,7 +34,7 @@ final class WhiteboardSurfaceView extends StatefulWidget {
   });
 
   /// The open whiteboard.
-  final WhiteboardOpen open;
+  final WhiteboardWorkings open;
 
   /// Its cards.
   final WhiteboardScene scene;
@@ -70,7 +70,7 @@ final class WhiteboardSurfaceView extends StatefulWidget {
 final class _WhiteboardSurfaceViewState extends State<WhiteboardSurfaceView> {
   final GlobalKey _surfaceKey = GlobalKey();
 
-  WhiteboardOpen get _open => widget.open;
+  WhiteboardWorkings get _open => widget.open;
 
   // Dropping a row of the tree.
 
