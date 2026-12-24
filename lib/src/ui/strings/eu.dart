@@ -6491,6 +6491,10 @@ final class BasqueStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Erakutsi eskuizkribua';
   @override
+  String get whiteboardFromProject => 'Proiektutik';
+  @override
+  String get whiteboardOnlyAbsent => 'Hemen ez dagoena soilik';
+  @override
   String get novelWhen => 'Noiz';
   @override
   String get novelPov => 'Ikuspuntua';

@@ -3394,6 +3394,10 @@ abstract base class Strings {
   String get manuscriptNotPlaced;
   String get manuscriptNotPlacedAbout;
   String get showManuscriptTooltip;
+
+  /// The notes of the project a whiteboard is in, in its panel (#1617).
+  String get whiteboardFromProject;
+  String get whiteboardOnlyAbsent;
   String get novelWhen;
   String get novelPov;
   String get novelStatus;

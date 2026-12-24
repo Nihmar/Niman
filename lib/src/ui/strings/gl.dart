@@ -6457,6 +6457,10 @@ final class GalicianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Amosar o manuscrito';
   @override
+  String get whiteboardFromProject => 'Do proxecto';
+  @override
+  String get whiteboardOnlyAbsent => 'Só o que non está aquí';
+  @override
   String get novelWhen => 'Cando';
   @override
   String get novelPov => 'Punto de vista';

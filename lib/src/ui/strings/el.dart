@@ -6618,6 +6618,10 @@ final class GreekStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Εμφάνιση χειρογράφου';
   @override
+  String get whiteboardFromProject => 'Από το έργο';
+  @override
+  String get whiteboardOnlyAbsent => 'Μόνο ό,τι δεν είναι εδώ';
+  @override
   String get novelWhen => 'Πότε';
   @override
   String get novelPov => 'Οπτική γωνία';

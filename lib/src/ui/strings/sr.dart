@@ -6462,6 +6462,10 @@ final class SerbianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Прикажи рукопис';
   @override
+  String get whiteboardFromProject => 'Из пројекта';
+  @override
+  String get whiteboardOnlyAbsent => 'Само оно чега овде нема';
+  @override
   String get novelWhen => 'Када';
   @override
   String get novelPov => 'Тачка гледишта';

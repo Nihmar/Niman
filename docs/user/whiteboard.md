@@ -158,6 +158,29 @@ whiteboard on its card. A `#tag` in a text counts as a tag: the whiteboard is
 in the tag list, and [renaming the tag](organization.md#renaming-or-merging-a-tag)
 changes the card's text and nothing else of the file.
 
+## In a project
+
+A whiteboard anywhere in the folder of a [project](projects.md) is one of its
+whiteboards. **Whiteboards**, in the project's bar, lists them and makes new
+ones, in a *Whiteboards* folder of the project's.
+
+- **The panel** that adds a note or a file is then *From the project*: its
+  scenes in the order of the book, its characters, its world, each under its
+  part, which a press folds. **Only what is not here** leaves out the notes that
+  have a card already. What is typed looks in the whole library, as elsewhere.
+- **A card of the project's notes** has the icon of its kind and the fields its
+  type shows on whiteboards ([`show: whiteboard`](projects.md#fields)): when a
+  scene is, a character's role. A scene says its chapter and its number in the
+  [Manuscript](projects.md#the-manuscript), any other note how many scenes name
+  it.
+
+All of it is read from the notes at that moment, and none of it is written in
+the file: move the scene in the Manuscript and its card says the new chapter.
+**And nothing done here changes a note**: to move a card, join two or remove one
+is about the whiteboard, not about the story.
+
+The colour of a card is yours: the icon says the kind.
+
 ## In a note
 
 `![[Trip.canvas]]` draws the whiteboard in the note, whole and still; a tap

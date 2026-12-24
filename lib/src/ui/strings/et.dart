@@ -6338,6 +6338,10 @@ final class EstonianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Näita käsikirja';
   @override
+  String get whiteboardFromProject => 'Projektist';
+  @override
+  String get whiteboardOnlyAbsent => 'Ainult see, mida siin pole';
+  @override
   String get novelWhen => 'Millal';
   @override
   String get novelPov => 'Vaatepunkt';

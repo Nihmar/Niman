@@ -6507,6 +6507,10 @@ final class DutchStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Manuscript tonen';
   @override
+  String get whiteboardFromProject => 'Uit het project';
+  @override
+  String get whiteboardOnlyAbsent => 'Alleen wat hier niet staat';
+  @override
   String get novelWhen => 'Wanneer';
   @override
   String get novelPov => 'Perspectief';

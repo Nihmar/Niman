@@ -6532,6 +6532,10 @@ final class RomanianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Arată manuscrisul';
   @override
+  String get whiteboardFromProject => 'Din proiect';
+  @override
+  String get whiteboardOnlyAbsent => 'Doar ce nu este aici';
+  @override
   String get novelWhen => 'Când';
   @override
   String get novelPov => 'Punct de vedere';

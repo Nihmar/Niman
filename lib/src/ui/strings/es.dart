@@ -6506,6 +6506,10 @@ final class SpanishStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Mostrar el manuscrito';
   @override
+  String get whiteboardFromProject => 'Del proyecto';
+  @override
+  String get whiteboardOnlyAbsent => 'Solo lo que no está aquí';
+  @override
   String get novelWhen => 'Cuándo';
   @override
   String get novelPov => 'Punto de vista';

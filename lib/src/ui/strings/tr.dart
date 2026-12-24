@@ -6331,6 +6331,10 @@ final class TurkishStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Taslak metni göster';
   @override
+  String get whiteboardFromProject => 'Projeden';
+  @override
+  String get whiteboardOnlyAbsent => 'Yalnızca burada olmayanlar';
+  @override
   String get novelWhen => 'Ne zaman';
   @override
   String get novelPov => 'Bakış açısı';

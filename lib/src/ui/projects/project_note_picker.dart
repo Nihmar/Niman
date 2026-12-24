@@ -24,16 +24,21 @@ String templateLabel(ProjectTemplate template) =>
 
 /// Asks for one of [notes], or for a new one from [templates]. A sheet on a
 /// phone, a dialog elsewhere; null when it is dismissed.
+///
+/// [makes] is what else can be made, with no template: neither a `note` nor a
+/// `make` in the answer is that.
 Future<ProjectNotePick?> showProjectNotePicker(
   BuildContext context, {
   required String title,
   required List<TypedNote> notes,
-  required List<ProjectTemplate> templates,
+  List<ProjectTemplate> templates = const [],
+  String? makes,
 }) {
   final picker = ProjectNotePicker(
     title: title,
     notes: notes,
     templates: templates,
+    makes: makes,
   );
   if (thumbDense(Theme.of(context))) {
     return showModalBottomSheet<ProjectNotePick>(
@@ -72,6 +77,7 @@ final class ProjectNotePicker extends StatefulWidget {
     required this.title,
     required this.notes,
     required this.templates,
+    this.makes,
     super.key,
   });
 
@@ -83,6 +89,9 @@ final class ProjectNotePicker extends StatefulWidget {
 
   /// What makes a new one.
   final List<ProjectTemplate> templates;
+
+  /// What else can be made, with no template.
+  final String? makes;
 
   @override
   State<ProjectNotePicker> createState() => _ProjectNotePickerState();
@@ -110,7 +119,8 @@ final class _ProjectNotePickerState extends State<ProjectNotePicker> {
             for (final note in _sorted)
               if (note.name.toLowerCase().contains(wanted)) note,
           ];
-    final made = widget.templates.length;
+    final makes = widget.makes;
+    final made = widget.templates.length + (makes == null ? 0 : 1);
     return Material(
       type: MaterialType.transparency,
       child: Column(
@@ -138,8 +148,17 @@ final class _ProjectNotePickerState extends State<ProjectNotePicker> {
               shrinkWrap: true,
               itemCount: made + shown.length,
               itemBuilder: (context, index) {
+                if (makes != null && index == 0) {
+                  return ListTile(
+                    key: const Key('project-make'),
+                    leading: const Icon(Icons.add),
+                    title: Text(makes),
+                    onTap: _answer,
+                  );
+                }
                 if (index < made) {
-                  final template = widget.templates[index];
+                  final template =
+                      widget.templates[index - (makes == null ? 0 : 1)];
                   return ListTile(
                     key: Key('project-make-${template.type}'),
                     leading: const Icon(Icons.add),

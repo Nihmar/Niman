@@ -6436,6 +6436,10 @@ final class SlovakStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Zobraziť rukopis';
   @override
+  String get whiteboardFromProject => 'Z projektu';
+  @override
+  String get whiteboardOnlyAbsent => 'Len to, čo tu nie je';
+  @override
   String get novelWhen => 'Kedy';
   @override
   String get novelPov => 'Uhol pohľadu';

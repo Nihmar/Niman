@@ -6427,6 +6427,10 @@ final class HungarianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'A kézirat megjelenítése';
   @override
+  String get whiteboardFromProject => 'A projektből';
+  @override
+  String get whiteboardOnlyAbsent => 'Csak ami nincs itt';
+  @override
   String get novelWhen => 'Mikor';
   @override
   String get novelPov => 'Nézőpont';

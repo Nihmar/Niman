@@ -6511,6 +6511,10 @@ final class CatalanStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Mostra el manuscrit';
   @override
+  String get whiteboardFromProject => 'Del projecte';
+  @override
+  String get whiteboardOnlyAbsent => 'Només el que no és aquí';
+  @override
   String get novelWhen => 'Quan';
   @override
   String get novelPov => 'Punt de vista';

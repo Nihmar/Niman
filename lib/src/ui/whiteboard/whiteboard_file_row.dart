@@ -16,6 +16,9 @@ final class WhiteboardFileRow extends StatelessWidget {
     this.here = false,
     this.selected = false,
     this.draggable = false,
+    this.name,
+    this.icon,
+    this.about,
     super.key,
   });
 
@@ -34,27 +37,40 @@ final class WhiteboardFileRow extends StatelessWidget {
   /// Whether it can be dragged onto the whiteboard, as a row of the tree is.
   final bool draggable;
 
+  /// What it is called, when it is not its file's name.
+  final String? name;
+
+  /// Its icon, when it is not its file's.
+  final IconData? icon;
+
+  /// What is said of it under its name, in the place of its folder.
+  final String? about;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
-    final folder = folderOf(path);
+    final about = this.about ?? folderOf(path);
     final row = ListTile(
       key: Key('whiteboard-note-$path'),
       dense: true,
       selected: selected,
       selectedTileColor: theme.colorScheme.secondaryContainer,
       selectedColor: theme.colorScheme.onSecondaryContainer,
-      leading: Icon(fileIconFor(path), size: 20, color: here ? muted : null),
+      leading: Icon(
+        icon ?? fileIconFor(path),
+        size: 20,
+        color: here ? muted : null,
+      ),
       title: Text(
-        whiteboardFileName(path),
+        name ?? whiteboardFileName(path),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: here ? TextStyle(color: muted) : null,
       ),
-      subtitle: folder.isEmpty
+      subtitle: about.isEmpty
           ? null
-          : Text(folder, maxLines: 1, overflow: TextOverflow.ellipsis),
+          : Text(about, maxLines: 1, overflow: TextOverflow.ellipsis),
       trailing: here
           ? Tooltip(
               message: AppStrings.whiteboardAlreadyHere,

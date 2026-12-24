@@ -33,18 +33,21 @@ final class ProjectSection {
   Set<String> get kinds => {for (final template in templates) ?template.type};
 }
 
-/// The parts of [project] made from [templates], its type's, in their order.
+/// The parts of [project] made from [templates], its type's, in their order;
+/// with [scenes], the scenes' too, before the others.
 List<ProjectSection> projectSections(
   Project project,
-  List<ProjectTemplate> templates,
-) {
+  List<ProjectTemplate> templates, {
+  bool scenes = false,
+}) {
   final context = TemplateContext(
     project: project.folder,
     folder: project.folder,
   );
   final folders = <String, List<ProjectTemplate>>{};
   for (final template in templates) {
-    if (template.type == null || template.type == sceneNoteType) continue;
+    if (template.type == null) continue;
+    if (!scenes && template.type == sceneNoteType) continue;
     final folder = readTemplateDirectives(
       template.text,
       context: context,
@@ -52,8 +55,13 @@ List<ProjectSection> projectSections(
     if (folder == null || !isUnder(project.folder, folder)) continue;
     (folders[folder] ??= []).add(template);
   }
-  return [
+  final sections = [
     for (final MapEntry(:key, :value) in folders.entries)
       ProjectSection(folder: key, templates: value),
+  ];
+  return [
+    for (final first in [true, false])
+      for (final section in sections)
+        if (section.kinds.contains(sceneNoteType) == first) section,
   ];
 }

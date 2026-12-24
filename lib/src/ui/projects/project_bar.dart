@@ -12,6 +12,7 @@ import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/projects/project_icons.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 
 /// The bar over the file at a path; nothing outside a project.
 final class ProjectBar extends StatefulWidget {
@@ -21,6 +22,7 @@ final class ProjectBar extends StatefulWidget {
     required this.path,
     required this.onOpen,
     required this.onSection,
+    this.onWhiteboards,
     super.key,
   });
 
@@ -35,6 +37,9 @@ final class ProjectBar extends StatefulWidget {
 
   /// Offers the notes of a part of the project.
   final void Function(Project project, ProjectSection section) onSection;
+
+  /// Offers the whiteboards of the project (#1617); null with the feature off.
+  final ValueChanged<Project>? onWhiteboards;
 
   @override
   State<ProjectBar> createState() => _ProjectBarState();
@@ -140,6 +145,15 @@ final class _ProjectBarState extends State<ProjectBar> {
                   section.name,
                   selected: section.kinds.contains(type),
                   onTap: () => widget.onSection(project, section),
+                ),
+              if (widget.onWhiteboards case final open?)
+                _entry(
+                  'whiteboards',
+                  'x.canvas',
+                  '',
+                  AppStrings.featureNameWhiteboards,
+                  selected: isWhiteboardPath(widget.path),
+                  onTap: () => open(project),
                 ),
             ],
           ),

@@ -5846,6 +5846,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get showManuscriptTooltip => '原稿を表示';
   @override
+  String get whiteboardFromProject => 'プロジェクトから';
+  @override
+  String get whiteboardOnlyAbsent => 'ここにないものだけ';
+  @override
   String get novelWhen => 'いつ';
   @override
   String get novelPov => '視点';

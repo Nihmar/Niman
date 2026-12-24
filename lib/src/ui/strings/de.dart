@@ -6553,6 +6553,10 @@ final class GermanStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Manuskript zeigen';
   @override
+  String get whiteboardFromProject => 'Aus dem Projekt';
+  @override
+  String get whiteboardOnlyAbsent => 'Nur was hier fehlt';
+  @override
   String get novelWhen => 'Wann';
   @override
   String get novelPov => 'Perspektive';

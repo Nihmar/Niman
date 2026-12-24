@@ -34,7 +34,7 @@ Map<String, String> novelTemplates() {
       type: 'scene',
       folder: AppStrings.novelScenes,
       fields: [
-        (when, 'timeline'),
+        (when, '[timeline, whiteboard]'),
         (('pov', AppStrings.novelPov, 'link: character'), 'list'),
         (characters, null),
         (place, 'list'),
@@ -69,7 +69,7 @@ Map<String, String> novelTemplates() {
               AppStrings.novelAntagonist,
             ]),
           ),
-          'list',
+          '[list, whiteboard]',
         ),
         (('age', AppStrings.novelAge, 'type: number'), null),
         (('born', AppStrings.novelBorn, 'type: story-date'), 'timeline'),
@@ -87,13 +87,17 @@ Map<String, String> novelTemplates() {
       folder: AppStrings.novelWorld,
       fields: [
         (('picture', AppStrings.novelPicture, 'type: picture'), null),
-        (place, 'list'),
+        (place, '[list, whiteboard]'),
       ],
     ),
     AppStrings.novelEvent: _template(
       type: 'event',
       folder: AppStrings.novelWorld,
-      fields: [(when, 'timeline'), (place, 'list'), (characters, null)],
+      fields: [
+        (when, '[timeline, whiteboard]'),
+        (place, '[list, whiteboard]'),
+        (characters, null),
+      ],
     ),
   };
 }

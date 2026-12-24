@@ -6476,6 +6476,10 @@ final class ItalianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Mostra il manoscritto';
   @override
+  String get whiteboardFromProject => 'Dal progetto';
+  @override
+  String get whiteboardOnlyAbsent => 'Solo ciò che non è qui';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Punto di vista';

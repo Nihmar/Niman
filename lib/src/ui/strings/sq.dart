@@ -6447,6 +6447,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Shfaq dorëshkrimin';
   @override
+  String get whiteboardFromProject => 'Nga projekti';
+  @override
+  String get whiteboardOnlyAbsent => 'Vetëm ajo që nuk është këtu';
+  @override
   String get novelWhen => 'Kur';
   @override
   String get novelPov => 'Këndvështrimi';

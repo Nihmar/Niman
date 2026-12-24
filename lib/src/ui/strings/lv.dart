@@ -6372,6 +6372,10 @@ final class LatvianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Rādīt manuskriptu';
   @override
+  String get whiteboardFromProject => 'No projekta';
+  @override
+  String get whiteboardOnlyAbsent => 'Tikai tas, kā šeit nav';
+  @override
   String get novelWhen => 'Kad';
   @override
   String get novelPov => 'Skatpunkts';

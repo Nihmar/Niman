@@ -6390,6 +6390,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Vis manuskriptet';
   @override
+  String get whiteboardFromProject => 'Fra prosjektet';
+  @override
+  String get whiteboardOnlyAbsent => 'Bare det som ikke er her';
+  @override
   String get novelWhen => 'Når';
   @override
   String get novelPov => 'Synsvinkel';

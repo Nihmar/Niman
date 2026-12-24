@@ -6461,6 +6461,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Mostrar o manuscrito';
   @override
+  String get whiteboardFromProject => 'Do projeto';
+  @override
+  String get whiteboardOnlyAbsent => 'Só o que não está aqui';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Ponto de vista';

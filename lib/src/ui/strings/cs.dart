@@ -6412,6 +6412,10 @@ final class CzechStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Zobrazit rukopis';
   @override
+  String get whiteboardFromProject => 'Z projektu';
+  @override
+  String get whiteboardOnlyAbsent => 'Jen to, co tu není';
+  @override
   String get novelWhen => 'Kdy';
   @override
   String get novelPov => 'Úhel pohledu';

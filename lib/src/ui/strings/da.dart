@@ -6379,6 +6379,10 @@ final class DanishStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Vis manuskriptet';
   @override
+  String get whiteboardFromProject => 'Fra projektet';
+  @override
+  String get whiteboardOnlyAbsent => 'Kun det, der ikke er her';
+  @override
   String get novelWhen => 'Hvornår';
   @override
   String get novelPov => 'Synsvinkel';

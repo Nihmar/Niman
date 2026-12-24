@@ -6419,6 +6419,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Sýna handritið';
   @override
+  String get whiteboardFromProject => 'Úr verkefninu';
+  @override
+  String get whiteboardOnlyAbsent => 'Aðeins það sem er ekki hér';
+  @override
   String get novelWhen => 'Hvenær';
   @override
   String get novelPov => 'Sjónarhorn';

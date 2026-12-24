@@ -6,8 +6,10 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/new_project.dart';
@@ -23,6 +25,8 @@ import 'package:niman/src/ui/projects/projects_column.dart';
 import 'package:niman/src/ui/projects/projects_page.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/whiteboard/whiteboard_content.dart';
 import 'package:path/path.dart' as p;
 
 /// The projects of a library as the shell holds them.
@@ -72,6 +76,12 @@ final class ShellProjects {
           path: path,
           onOpen: openFile,
           onSection: (project, section) => unawaited(_pick(project, section)),
+          onWhiteboards:
+              session.librarySettings.features.value.isOn(
+                LibraryFeature.whiteboards,
+              )
+              ? (project) => unawaited(_pickWhiteboard(project))
+              : null,
         )
       : null;
 
@@ -155,6 +165,43 @@ final class ShellProjects {
       parent: project.folder,
       title: pick.typed.isEmpty ? null : pick.typed,
     );
+  }
+
+  /// Offers the whiteboards of [project], wherever in its folder they are, and
+  /// a new one, which goes in a folder of theirs (#1617).
+  Future<void> _pickWhiteboard(Project project) async {
+    final files = await (await session.fieldSource)?.filesUnder(
+      project.folder,
+      '.canvas',
+    );
+    if (!mounted()) return;
+    final pick = await showProjectNotePicker(
+      context(),
+      title: AppStrings.featureNameWhiteboards,
+      notes: [
+        for (final file in files ?? const <Note>[])
+          if (state.projects.of(file.path) == project)
+            TypedNote(row: file, type: '', fields: const {}),
+      ],
+      makes: AppStrings.newWhiteboardTitle,
+    );
+    final ops = session.ops;
+    if (pick == null || ops == null || !mounted()) return;
+    if (pick.note case final note?) return openFile(note.path);
+    await templates.guard(() async {
+      final folder = joinRel([
+        project.folder,
+        AppStrings.featureNameWhiteboards,
+      ]);
+      final _ = await ops.ensureFolder(folder);
+      final made = await ops.createNote(
+        parentPath: folder,
+        name: pick.typed.isEmpty ? AppStrings.newWhiteboardDefault : pick.typed,
+        content: emptyWhiteboardText,
+        extension: '.canvas',
+      );
+      openFile(made.path);
+    });
   }
 
   /// What a note is lent for its sheet (#1591).

@@ -3065,6 +3065,8 @@ final class AppStrings {
   static String get manuscriptNotPlaced => _s.manuscriptNotPlaced;
   static String get manuscriptNotPlacedAbout => _s.manuscriptNotPlacedAbout;
   static String get showManuscriptTooltip => _s.showManuscriptTooltip;
+  static String get whiteboardFromProject => _s.whiteboardFromProject;
+  static String get whiteboardOnlyAbsent => _s.whiteboardOnlyAbsent;
   static String get novelWhen => _s.novelWhen;
   static String get novelPov => _s.novelPov;
   static String get novelStatus => _s.novelStatus;

@@ -5722,6 +5722,10 @@ final class ChineseStrings extends Strings {
   @override
   String get showManuscriptTooltip => '显示书稿';
   @override
+  String get whiteboardFromProject => '来自项目';
+  @override
+  String get whiteboardOnlyAbsent => '仅限此处没有的';
+  @override
   String get novelWhen => '时间';
   @override
   String get novelPov => '视角';

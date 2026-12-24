@@ -6326,6 +6326,10 @@ final class HindiStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'पांडुलिपि दिखाएँ';
   @override
+  String get whiteboardFromProject => 'प्रोजेक्ट से';
+  @override
+  String get whiteboardOnlyAbsent => 'केवल वही जो यहाँ नहीं है';
+  @override
   String get novelWhen => 'कब';
   @override
   String get novelPov => 'दृष्टिकोण';

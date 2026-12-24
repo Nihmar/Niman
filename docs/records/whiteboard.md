@@ -387,6 +387,24 @@ the sheet (#1591) and the Manuscript (#1592).
   takes one more value, `whiteboard`. The chapter and the number of a scene are
   read from the Manuscript and never copied into the file.
 
+### As built: in a project (#1617, 2026-12-24)
+
+- **Settled: a card does not take the colour of its type.** The icon says it.
+- **Two more reads than a card had**: the project's notes with their properties,
+  which the bar and the pickers read too, and the Manuscript, kept until the
+  index changes. The cards of one whiteboard share them
+  (`whiteboard_project.dart`).
+- The labels are the type's and the values are read as the sheet reads them; a
+  type that shows nothing on whiteboards leaves its cards with a title and the
+  first lines.
+- *Scenes*, on a character or a place, counts the ones that name it in a
+  property: what its sheet lists.
+- **The panel's parts are the bar's**: the folders the templates name, with the
+  scenes first. The picker of a phone and of a narrow
+  window is the same list.
+- **The series' notes wait for #1602**, which says what a series is. A whiteboard
+  kept in the folder of the series is the series' own, and has its notes.
+
 **Turn into a scene, a character, a place, an event (#1618).** The note is made
 from its template, in the folder the template says. A new scene is in no
 chapter: the Manuscript shows it under *Not placed*. The fields of a note can be

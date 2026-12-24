@@ -68,6 +68,10 @@ abstract interface class FieldSource {
   /// One read for the lot, however many notes a project has.
   Future<List<TypedNote>> typedNotes(Set<String> types, {String? folder});
 
+  /// The files under [folder] whose name ends in [extension] (`.canvas`), in
+  /// path order (#1617).
+  Future<List<Note>> filesUnder(String folder, String extension);
+
   /// How many notes [notesWithField] lists for [key] and [value] in all.
   Future<int> countWithField(String key, String value);
 
@@ -154,14 +158,7 @@ final class FieldRepo implements FieldSource {
                 ),
                 innerJoin(fields, fields.noteId.equalsExp(notes.id)),
               ])
-              ..where(
-                folder == null || folder.isEmpty
-                    ? const Constant(true)
-                    // `0` follows `/`: the range is the folder's, off the
-                    // index of the paths.
-                    : notes.path.isBiggerThanValue('$folder/') &
-                          notes.path.isSmallerThanValue('${folder}0'),
-              )
+              ..where(_under(notes.path, folder))
               ..orderBy([
                 OrderingTerm.asc(notes.path),
                 OrderingTerm.asc(fields.rowId),
@@ -181,6 +178,25 @@ final class FieldRepo implements FieldSource {
     }
     return out;
   }
+
+  @override
+  Future<List<Note>> filesUnder(String folder, String extension) =>
+      (_db.select(_db.notes)
+            ..where(
+              (n) =>
+                  n.isDir.equals(false) &
+                  _under(n.path, folder) &
+                  n.name.lower().like('%${extension.toLowerCase()}'),
+            )
+            ..orderBy([(n) => OrderingTerm.asc(n.path)]))
+          .get();
+
+  /// `0` follows `/`: the range is the folder's, off the index of the paths.
+  static Expression<bool> _under(Expression<String> path, String? folder) =>
+      folder == null || folder.isEmpty
+      ? const Constant(true)
+      : path.isBiggerThanValue('$folder/') &
+            path.isSmallerThanValue('${folder}0');
 
   @override
   Future<int> countWithField(String key, String value) async {

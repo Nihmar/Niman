@@ -196,3 +196,25 @@ Future<Map<ManuscriptLine, ResolvedNote?>> scenesOf(
       },
   };
 }
+
+/// Where a scene is in the book: its chapter's title and its number, from 1.
+typedef ScenePlace = ({String chapter, int number});
+
+/// Where each scene of [manuscript] is, by the path of its note; a scene that
+/// is in it twice is where it comes first.
+Future<Map<String, ScenePlace>> scenePlaces(
+  Manuscript manuscript,
+  String path,
+  QueryResolver links,
+) async {
+  final found = await scenesOf(manuscript, path, links);
+  final out = <String, ScenePlace>{};
+  for (final MapEntry(key: scene, value: note) in found.entries) {
+    if (note == null) continue;
+    out[note.note.path] ??= (
+      chapter: manuscript.chapters[scene.chapter].name,
+      number: scene.number,
+    );
+  }
+  return out;
+}

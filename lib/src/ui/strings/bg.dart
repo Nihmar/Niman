@@ -6439,6 +6439,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Покажи ръкописа';
   @override
+  String get whiteboardFromProject => 'От проекта';
+  @override
+  String get whiteboardOnlyAbsent => 'Само това, което го няма тук';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

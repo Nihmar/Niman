@@ -71,6 +71,21 @@ void main() {
     );
   });
 
+  test('filesUnder gives the files of a folder by their extension', () async {
+    Directory(p.join(root.path, 'Book', 'Boards')).createSync(recursive: true);
+    Directory(p.join(root.path, 'Book2')).createSync();
+    write(p.join('Book', 'Boards', 'Plot.CANVAS'), '{}');
+    write(p.join('Book', 'One.canvas'), '{}');
+    write(p.join('Book', 'One.md'), 'canvas');
+    write(p.join('Book2', 'Other.canvas'), '{}');
+    await indexer.fullScan(root.path);
+
+    expect(
+      (await repo.filesUnder('Book', '.canvas')).map((note) => note.path),
+      ['Book/Boards/Plot.CANVAS', 'Book/One.canvas'],
+    );
+  });
+
   group('pinnedNotes', () {
     test('lists the pinned notes in path order, folders excluded', () async {
       write('b.md', '---\npinned: true\n---\nb');

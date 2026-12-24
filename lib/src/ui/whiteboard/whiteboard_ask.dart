@@ -85,6 +85,7 @@ final class WhiteboardAsk {
       exclude: libraryPath(),
       title: title,
       present: present,
+      project: sources().project,
     );
     return gone ? null : path;
   }

@@ -6487,6 +6487,10 @@ final class CroatianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Prikaži rukopis';
   @override
+  String get whiteboardFromProject => 'Iz projekta';
+  @override
+  String get whiteboardOnlyAbsent => 'Samo ono čega ovdje nema';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Točka gledišta';

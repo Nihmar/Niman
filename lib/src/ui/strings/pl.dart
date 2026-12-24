@@ -6539,6 +6539,10 @@ final class PolishStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Pokaż rękopis';
   @override
+  String get whiteboardFromProject => 'Z projektu';
+  @override
+  String get whiteboardOnlyAbsent => 'Tylko to, czego tu nie ma';
+  @override
   String get novelWhen => 'Kiedy';
   @override
   String get novelPov => 'Punkt widzenia';

@@ -2659,6 +2659,16 @@ final class _FakeFieldSource implements FieldSource {
   }
 
   @override
+  Future<List<Note>> filesUnder(String folder, String extension) async => [
+    for (final row in _session._rows)
+      if (!row.isDir &&
+          !row.trashed &&
+          isUnder(folder, row.path) &&
+          row.path.toLowerCase().endsWith(extension))
+        _session._noteAt(row.path),
+  ]..sort((a, b) => a.path.compareTo(b.path));
+
+  @override
   Future<int> countWithField(String key, String value) async =>
       (await notesWithField(key, value)).length;
 

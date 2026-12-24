@@ -30,7 +30,9 @@ project note; **Manuscript**, when there is one; and a button for each folder
 the type's templates file notes in — *Characters* and *World* in a novel. Such a
 button lists the notes of those kinds, wherever in the project they are, with a
 field to filter them; **+** at the top of the list makes a new one from its
-template, called what was typed.
+template, called what was typed. **Whiteboards** lists the
+[whiteboards](whiteboard.md#in-a-project) in the project's folder, and makes new
+ones in a folder of theirs.
 
 ## A new project
 
@@ -113,7 +115,7 @@ wants:
 | `choice` | One of a list: `[idea, draft, done]` |
 | `link` | A link to a note, of the kind named: `link: place` |
 | `links` | The same, for several notes |
-| `show` | Where it shows besides the note: `list`, `timeline` |
+| `show` | Where it shows besides the note: `list`, `timeline`, `whiteboard`, or several: `[list, whiteboard]` |
 
 The declaration stays in the template: it is not written into the notes, so
 changing it changes every note of the kind at once, and rewrites none of them.

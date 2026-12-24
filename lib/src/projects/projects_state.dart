@@ -8,6 +8,7 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/library_projects.dart';
+import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_scenes.dart';
 
@@ -36,6 +37,7 @@ final class ProjectsState extends ChangeNotifier {
   final Map<String, Future<List<ProjectTemplate>>> _templates = {};
   final Map<String, List<ProjectTemplate>> _templatesRead = {};
   final Map<String, Future<Map<String, List<TypedNote>>>> _scenes = {};
+  final Map<String, Future<Map<String, ScenePlace>>> _places = {};
   Future<void>? _running;
   bool _again = false;
   bool _disposed = false;
@@ -73,6 +75,7 @@ final class ProjectsState extends ChangeNotifier {
       _notes.clear();
       _templates.clear();
       _scenes.clear();
+      _places.clear();
       // A library with no project is told nothing by its every save.
       if (!nothing) notifyListeners();
     } while (_again);
@@ -138,9 +141,31 @@ final class ProjectsState extends ChangeNotifier {
   }
 
   /// The scenes of [project] that name the note at [path] in a property.
-  Future<List<TypedNote>> scenesOf(Project project, String path) async {
-    final scenes = await (_scenes[project.folder] ??= _readScenes(project));
-    return scenes[path] ?? const [];
+  Future<List<TypedNote>> scenesOf(Project project, String path) async =>
+      (await scenesByNoteOf(project))[path] ?? const [];
+
+  /// The scenes of [project] by the path of each note they name.
+  Future<Map<String, List<TypedNote>>> scenesByNoteOf(Project project) =>
+      _scenes[project.folder] ??= _readScenes(project);
+
+  /// Where the scenes of [project] are in its Manuscript, by path (#1617).
+  Future<Map<String, ScenePlace>> placesOf(Project project) =>
+      _places[project.folder] ??= _readPlaces(project);
+
+  Future<Map<String, ScenePlace>> _readPlaces(Project project) async {
+    final book = (await notesOf(project))
+        .where((note) => note.type == manuscriptNoteType)
+        .firstOrNull;
+    final ops = session.ops;
+    final links = await session.linkSource;
+    if (book == null || ops == null || links == null) return const {};
+    try {
+      final text = await ops.readNote(book.path);
+      return await scenePlaces(Manuscript.of(text), book.path, links);
+    } on Object {
+      // Gone since the index was read: the next read has it so.
+      return const {};
+    }
   }
 
   Future<Map<String, List<TypedNote>>> _readScenes(Project project) async {

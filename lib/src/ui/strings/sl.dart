@@ -6433,6 +6433,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Pokaži rokopis';
   @override
+  String get whiteboardFromProject => 'Iz projekta';
+  @override
+  String get whiteboardOnlyAbsent => 'Samo tisto, česar tu ni';
+  @override
   String get novelWhen => 'Kdaj';
   @override
   String get novelPov => 'Zorni kot';

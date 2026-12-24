@@ -6332,6 +6332,10 @@ final class EnglishStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Show the manuscript';
   @override
+  String get whiteboardFromProject => 'From the project';
+  @override
+  String get whiteboardOnlyAbsent => 'Only what is not here';
+  @override
   String get novelWhen => 'When';
   @override
   String get novelPov => 'Point of view';

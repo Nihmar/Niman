@@ -6442,6 +6442,10 @@ final class SwedishStrings extends Strings {
   @override
   String get showManuscriptTooltip => 'Visa manuskriptet';
   @override
+  String get whiteboardFromProject => 'Från projektet';
+  @override
+  String get whiteboardOnlyAbsent => 'Bara det som inte finns här';
+  @override
   String get novelWhen => 'När';
   @override
   String get novelPov => 'Perspektiv';

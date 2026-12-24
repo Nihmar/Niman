@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_file_panel.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_project.dart';
 
 /// Opens the picker over [findNotes], answering a library-relative path or
 /// null when closed; null [findNotes] offers no picker.
@@ -19,6 +20,7 @@ Future<String?> showWhiteboardNotePicker(
   Set<String> present = const {},
   String? exclude,
   String? title,
+  WhiteboardProject? project,
 }) {
   if (findNotes == null) return Future.value();
   return showDialog<String>(
@@ -34,6 +36,7 @@ Future<String?> showWhiteboardNotePicker(
           recent: recent,
           present: present,
           exclude: exclude,
+          project: project,
           onPicked: (path) => Navigator.pop(context, path),
         ),
       ),
