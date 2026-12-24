@@ -4,6 +4,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/ui/note_save_pipeline.dart' show NoteSavePipeline;
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_adding.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_ask.dart';
@@ -132,7 +133,7 @@ final class WhiteboardFlows {
       // Written before the card gives its text up: a note that could not be
       // saved loses nothing.
       if (save != null) {
-        await save(at, text, editSession: 2);
+        await save(at, text, editSession: NoteSavePipeline.freshEditSession());
       } else {
         await write!(at, text);
       }

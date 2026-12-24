@@ -10,6 +10,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_ask.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_controller.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_files.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_flows.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_previews.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
@@ -17,7 +18,8 @@ import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
 /// The collaborators of one open whiteboard.
 final class WhiteboardWorkings {
   /// Opens the file at [path], looked at through [viewport]. [write] opens a
-  /// new text card to be written in.
+  /// new text card to be written in, and [onNotice] says what became of the
+  /// file.
   new({
     required String path,
     required this.viewport,
@@ -27,7 +29,12 @@ final class WhiteboardWorkings {
     required String Function() attachmentsFolder,
     required BuildContext? Function() context,
     required void Function(String id) write,
-  }) : session = WhiteboardSession(path: path, services: services()),
+    required void Function(WhiteboardNotice notice) onNotice,
+  }) : session = WhiteboardSession(
+         path: path,
+         services: services(),
+         onNotice: onNotice,
+       ),
        previews = WhiteboardPreviews(source: () => services().linkSource) {
     controller = WhiteboardController(
       session: session,

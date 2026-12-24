@@ -6460,6 +6460,22 @@ final class GermanStrings extends Strings {
   String get whiteboardUnreadable =>
       'Dieses Whiteboard konnte nicht gelesen werden.';
   @override
+  String whiteboardKeptTwice(String name) =>
+      '"$name": a text was changed in two places. Both are kept, side by '
+      'side.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Another program changed this whiteboard. That version is kept in '
+      'History.';
+  @override
+  String get whiteboardSaveFailed =>
+      'This whiteboard could not be saved. Niman will try again.';
+  @override
+  String get whiteboardGone =>
+      'This whiteboard is no longer on disk. What it holds is kept here.';
+  @override
+  String get whiteboardSaveAgain => 'Save again';
+  @override
   String get whiteboardAddText => 'Textkarte hinzufügen';
   @override
   String get whiteboardFit => 'An den Bildschirm anpassen';

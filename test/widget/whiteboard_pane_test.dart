@@ -15,9 +15,11 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/note_preview_text.dart';
 import 'package:niman/src/ui/note_services.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:path/path.dart' as p;
 
@@ -134,6 +136,10 @@ final class _Board {
   final List<NoteMemento> mementos = [];
   late final NoteServices services;
   int reloads = 0;
+  String path = '/lib/Trips/Board.canvas';
+
+  /// The path it had, when it was just renamed.
+  String? movedFrom;
   String? anchor;
   int anchorRequests = 0;
 
@@ -169,8 +175,9 @@ final class _Board {
   );
 
   Widget get _pane => WhiteboardPane(
-    path: '/lib/Trips/Board.canvas',
-    libraryPath: 'Trips/Board.canvas',
+    path: path,
+    libraryPath: p.posix.relative(path, from: '/lib'),
+    movedFrom: movedFrom,
     root: '/lib',
     services: services,
     initialMemento: memento,
@@ -484,6 +491,66 @@ void main() {
       await board.open();
       expect(board.handles, findsNothing);
       expect(find.byKey(const Key('whiteboard-card-a')), findsNothing);
+    });
+
+    testWidgets('one pane shown another whiteboard reads that one', (
+      tester,
+    ) async {
+      // The phone has one place for the file on screen, whichever it is.
+      final board = _Board(tester, _file([_text('a', 0, 0)]));
+      await board.open();
+      await board.click(80, 48);
+      await board.key(LogicalKeyboardKey.arrowRight);
+      board
+        ..path = '/lib/Trips/Other.canvas'
+        ..file = _file([_text('z', 0, 0)]);
+      await board.open();
+      expect(find.byKey(const Key('whiteboard-card-a')), findsNothing);
+      expect(find.byKey(const Key('whiteboard-card-z')), findsOne);
+      expect(board.handles, findsNothing);
+      // The edit of the one before went to its own file.
+      expect(board.saved.single.$1, '/lib/Trips/Board.canvas');
+      expect(WhiteboardDocument.parse(board.saved.single.$2).node('z'), isNull);
+    });
+
+    testWidgets('renamed, it stays as it was, with its undo', (tester) async {
+      final board = _Board(tester, _file([_text('a', 0, 0)]));
+      await board.open();
+      await board.click(80, 48);
+      await board.key(LogicalKeyboardKey.arrowRight);
+      final before = await board.read();
+      expect(before.node('a')!.x, 10);
+      board
+        ..movedFrom = board.path
+        ..path = '/lib/Trips/Way.canvas'
+        ..file = board.saved.last.$2;
+      await board.open();
+      expect(board.handles, findsNWidgets(4));
+      await board.press('undo');
+      final after = await board.read();
+      expect(after.node('a')!.x, 0);
+      expect(board.saved.last.$1, '/lib/Trips/Way.canvas');
+    });
+
+    testWidgets('a text kept twice is told, with the whiteboard’s name', (
+      tester,
+    ) async {
+      final file = _file([_text('a', 0, 0)]);
+      final board = _Board(tester, file);
+      await board.open();
+      await board.click(80, 48);
+      await board.click(80, 48);
+      await tester.enterText(board.writing, 'mine');
+      await tester.pump();
+      board
+        ..file = setNodeFields(file, 'a', {'text': 'theirs'})
+        ..reloads += 1;
+      await board.open();
+      expect(find.text(AppStrings.whiteboardKeptTwice('Board')), findsOne);
+      expect(
+        (await board.read()).nodes.map((n) => n.text),
+        containsAll(['mine', 'theirs']),
+      );
     });
   });
 

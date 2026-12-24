@@ -17,6 +17,8 @@ import 'package:niman/src/ui/whiteboard/whiteboard_handle.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_keyboard.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_keys.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_list_view.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_notice_bar.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_overlays.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_surface.dart';
@@ -28,6 +30,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
+import 'package:path/path.dart' as p;
 
 /// One open whiteboard.
 final class WhiteboardPane extends StatefulWidget {
@@ -120,12 +123,20 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
   bool _placed = false;
   String? _anchor;
   Timer? _remembering;
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
     _anchor = widget.initialAnchor;
     _start(widget.initialMemento);
+    // Android may end the process in the background: what is not saved yet
+    // goes now, and the file is looked at again on the way back.
+    _lifecycle = AppLifecycleListener(
+      onHide: () => _open.session.saveInBackground(),
+      onPause: () => _open.session.saveInBackground(),
+      onResume: _reload,
+    );
   }
 
   void _start(NoteMemento? memento) {
@@ -142,6 +153,7 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
       attachmentsFolder: () => widget.attachmentsFolder,
       context: () => mounted ? context : null,
       write: _write,
+      onNotice: _onNotice,
     );
     _menuKey = GlobalKey();
     _keyboard = WhiteboardKeyboard(
@@ -162,6 +174,17 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
     unawaited(open.session.load(widget.load));
   }
 
+  void _onNotice(WhiteboardNotice notice) {
+    if (!mounted) return;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      whiteboardNoticeBar(
+        notice,
+        path: widget.path,
+        retry: _open.session.retry,
+      ),
+    );
+  }
+
   void _stop(void Function(NoteMemento memento)? onMemento) {
     _remembering?.cancel();
     onMemento?.call(_memento());
@@ -175,17 +198,16 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
   void didUpdateWidget(WhiteboardPane oldWidget) {
     super.didUpdateWidget(oldWidget);
     final old = oldWidget;
-    if (old.path != widget.path) {
-      // The phone shows one file after another in the same pane; a file
-      // renamed goes on as it was.
-      final moved = widget.movedFrom == old.path;
-      final kept = moved ? _memento() : widget.initialMemento;
+    _open.session.services = widget.services;
+    final from = widget.movedFrom;
+    if (old.path != widget.path && from != null && p.equals(from, old.path)) {
+      _open.session.moved(widget.path);
+    } else if (old.path != widget.path) {
+      // The phone shows one file after another in the same pane.
       _stop(old.onMemento);
-      if (!moved) {
-        _anchor = widget.initialAnchor;
-        _list = false;
-      }
-      _start(kept);
+      _anchor = widget.initialAnchor;
+      _list = false;
+      _start(widget.initialMemento);
     } else {
       if (old.reloadToken != widget.reloadToken) _reload();
       if (!old.active && widget.active) _open.previews.clear();
@@ -200,6 +222,7 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     _stop(widget.onMemento);
     _focus.dispose();
     super.dispose();
@@ -209,11 +232,10 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
     if (mounted) setState(() {});
   }
 
-  /// Reads the file again. With an edit not yet written the file is left to
-  /// the save, which finds what changed.
+  /// Looks at the file and at the notes on the cards again.
   void _reload() {
     _open.previews.clear();
-    if (!_open.session.dirty) unawaited(_open.session.load(widget.load));
+    unawaited(_open.session.reload());
   }
 
   NoteMemento _memento() =>

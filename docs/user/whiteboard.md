@@ -144,3 +144,15 @@ common version, or with a side that does not parse or repeats an `id`, nothing
 is merged and the choice is between the two whole files.
 
 Every platform ships whiteboards the same way; they are all Dart.
+
+## When the file changes under an open whiteboard
+
+A sync, a rename or another program can write the file while it is on screen.
+With nothing to save, the whiteboard shows the new file; with edits not saved
+yet, the two are merged card by card, as a sync merges them. A text written in
+two ways is kept twice, the second card beside the first, and Niman says so. A
+version that cannot be merged goes to **History**, and yours is saved. Undo
+starts again from there: a step back would take the other change away with it.
+
+A file deleted meanwhile is not brought back by itself: what the whiteboard
+holds stays on screen, and **Save again** writes it.
