@@ -56,6 +56,7 @@ import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_dock.dart';
 import 'package:niman/src/ui/shell_features_intro.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
+import 'package:niman/src/ui/shell_focus.dart';
 import 'package:niman/src/ui/shell_guard.dart';
 import 'package:niman/src/ui/shell_home_widgets.dart';
 import 'package:niman/src/ui/shell_import_flow.dart';
@@ -311,7 +312,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     compare: _compare,
     noteFade: _noteFade,
     fullScreen: _immersive.fullScreen,
-    shellFocus: _shellFocus,
+    shellFocus: _focus.node,
     wide: () => _wide,
     openQuickNote: () => _quickNote.openFromTile(),
     openSettings: () => unawaited(_windows.openSettings(context)),
@@ -474,24 +475,12 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     await _settings.setTreeView(next);
   }
 
-  /// Carries focus for the app accelerators (T-PP-10) when nothing else
-  /// wants it, so a keyboard-only tab switch is followed by a working next
-  /// one: [FocusManager] would otherwise leave nothing focused.
-  final FocusNode _shellFocus = FocusNode(debugLabel: 'app shortcuts');
-
-  /// Takes the focus back when it falls to nothing on a wide window.
-  ///
-  /// The preview's eye, a note closing, the preview opening: each lets
-  /// the focus go, and it lands on the route's scope, above the shell,
-  /// where no key reaches the bindings — not the next command, and not
-  /// the Esc that leaves Zen (#69). The phone is left alone: there,
-  /// focus is the software keyboard.
-  void _reclaimFocus() {
-    if (!mounted || !_wide || _shellFocus.hasFocus) return;
-    if (FocusManager.instance.primaryFocus is! FocusScopeNode) return;
-    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
-    _shellFocus.requestFocus();
-  }
+  /// Has the keyboard when nothing else wants it (T-PP-10).
+  late final ShellFocus _focus = ShellFocus(
+    wide: () => _wide,
+    context: () => context,
+    mounted: () => mounted,
+  );
 
   /// Whether the Search tab shows the Tags screen (T-M3-06) instead of
   /// the search box; the tabs button flips it and back.
@@ -873,7 +862,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     spellCheck: widget.spellCheck,
     window: widget.window,
     ocrQueue: widget.ocrQueue,
-    shellFocus: _shellFocus,
+    shellFocus: _focus.node,
     dockToggle: _dock.toggle,
     createFlow: _createFlow,
     templateFlow: _templateFlow,
@@ -1280,7 +1269,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     );
     AppKeyMap.current.addListener(_rebuild);
     _chosenKeys.attach();
-    FocusManager.instance.addListener(_reclaimFocus);
+    _focus.attach();
     HardwareKeyboard.instance.addHandler(_noteHistory.unfocusedKey);
     _immersive.addListener(_rebuild);
     unawaited(_restoreWorkspace());
@@ -1338,7 +1327,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       ..hosted = false;
     AppKeyMap.current.removeListener(_rebuild);
     _chosenKeys.detach();
-    FocusManager.instance.removeListener(_reclaimFocus);
     HardwareKeyboard.instance.removeHandler(_noteHistory.unfocusedKey);
     // A library switch tears the shell down: the window it maximized goes
     // back as it was.
@@ -1359,7 +1347,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     _tasks.todo.removeListener(_homeWidgets.pushTodos);
     _tasks.dispose();
     _personalDictionary.dispose();
-    _shellFocus.dispose();
+    _focus.dispose();
     _nav.dispose();
     _settings.dispose();
     super.dispose();
@@ -1529,7 +1517,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       sidebarVisible: () => _wideLayout.treeShown,
       onToggleSidebar: () => _wideLayout.sidebarToggle,
       sidebarChanges: _selection.layout,
-      shellFocus: _shellFocus,
+      shellFocus: _focus.node,
       tab: _nav.tabListenable,
       destinations: _nav.destinations,
       railPlace: _nav.railPlace,
