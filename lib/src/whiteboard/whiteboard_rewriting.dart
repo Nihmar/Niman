@@ -25,9 +25,9 @@ final class WhiteboardEditException implements Exception {
 
 /// A card or an arrow as it is to be written.
 final class WhiteboardItem {
-  /// The one at [index] of the file as it was, with [fields] changed: null
-  /// takes a field out.
-  const new kept(int this.index, [this.fields = const {}]) : source = null;
+  /// The one at [index] of the file as it was, with [fields] changed (null
+  /// takes a field out), or written as [source] in its place.
+  const new kept(int this.index, [this.fields = const {}, this.source]);
 
   /// A new one of [fields], or written as [source].
   const new added(this.fields, {this.source}) : index = null;
@@ -38,7 +38,7 @@ final class WhiteboardItem {
   /// What changes in it, or what it is.
   final Map<String, Object?> fields;
 
-  /// The JSON of a new one that is already written.
+  /// The JSON of one that is already written, or null.
   final String? source;
 }
 
@@ -129,12 +129,9 @@ String? _array(
       );
       continue;
     }
-    final next = _object(
-      text,
-      was[index] as JsonSpannedObject,
-      item.fields,
-      whole,
-    );
+    final next =
+        item.source ??
+        _object(text, was[index] as JsonSpannedObject, item.fields, whole);
     if (next != null || index != at) same = false;
     entries.add(JsonEntry.kept(index, next));
   }
