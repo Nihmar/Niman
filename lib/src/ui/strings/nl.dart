@@ -6578,6 +6578,18 @@ final class DutchStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyaan';
   @override
+  String get whiteboardChooseText => 'Tekst kiezen';
+  @override
+  String whiteboardTextsTwice(int count) => 'Dubbel bewaarde teksten: $count';
+  @override
+  String get whiteboardFirstText => 'Eerste tekst';
+  @override
+  String get whiteboardSecondText => 'Tweede tekst';
+  @override
+  String get whiteboardMergedAlready => 'Al samengevoegd';
+  @override
+  String get whiteboardFromElsewhere => 'Van elders';
+  @override
   String get whiteboardExportPdf => 'Exporteren als pdf';
   @override
   String get whiteboardZoomTo100 => 'Zoomen naar 100%';

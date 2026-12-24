@@ -6532,6 +6532,19 @@ final class PortugueseStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Ciano';
   @override
+  String get whiteboardChooseText => 'Escolher o texto';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Textos mantidos duas vezes: $count';
+  @override
+  String get whiteboardFirstText => 'Primeiro texto';
+  @override
+  String get whiteboardSecondText => 'Segundo texto';
+  @override
+  String get whiteboardMergedAlready => 'Já combinado';
+  @override
+  String get whiteboardFromElsewhere => 'De outro lugar';
+  @override
   String get whiteboardExportPdf => 'Exportar como PDF';
   @override
   String get whiteboardZoomTo100 => 'Zoom a 100%';

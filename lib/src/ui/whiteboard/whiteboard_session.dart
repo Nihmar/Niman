@@ -16,6 +16,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_disk.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
+import 'package:niman/src/whiteboard/whiteboard_merges.dart';
 import 'package:path/path.dart' as p;
 
 /// The open whiteboard's text, document, undo history and save state.
@@ -357,6 +358,13 @@ final class WhiteboardSession extends ChangeNotifier {
         // be merged is the save's to tell: it leaves the other version in the
         // history.
         if (both == null || _saves.saving) return;
+        WhiteboardMerges.keep(
+          _path,
+          merge,
+          base: _disk.base,
+          ours: mine,
+          theirs: document.text,
+        );
         _disk.adopt(read);
         if (both != mine) _replace(both);
         _changed();

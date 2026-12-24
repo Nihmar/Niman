@@ -6602,6 +6602,19 @@ final class RomanianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardChooseText => 'Alege textul';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Texte păstrate de două ori: $count';
+  @override
+  String get whiteboardFirstText => 'Primul text';
+  @override
+  String get whiteboardSecondText => 'Al doilea text';
+  @override
+  String get whiteboardMergedAlready => 'Deja îmbinat';
+  @override
+  String get whiteboardFromElsewhere => 'Din altă parte';
+  @override
   String get whiteboardExportPdf => 'Exportă ca PDF';
   @override
   String get whiteboardZoomTo100 => 'Zoom la 100%';

@@ -6406,6 +6406,19 @@ final class EstonianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Tsüaan';
   @override
+  String get whiteboardChooseText => 'Vali tekst';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Kahel kujul alles jäetud tekstid: $count';
+  @override
+  String get whiteboardFirstText => 'Esimene tekst';
+  @override
+  String get whiteboardSecondText => 'Teine tekst';
+  @override
+  String get whiteboardMergedAlready => 'Juba ühendatud';
+  @override
+  String get whiteboardFromElsewhere => 'Mujalt';
+  @override
   String get whiteboardExportPdf => 'Ekspordi PDF-ina';
   @override
   String get whiteboardZoomTo100 => 'Suum 100%';

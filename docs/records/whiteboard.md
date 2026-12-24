@@ -351,6 +351,26 @@ the sync up: until then the two cards are there.
   isolate for each whiteboard (`export_tree_whiteboards.dart`), as it asks it
   for a print. The pictures are files of a folder the export deletes.
 
+### As built: choosing between two texts (#1616, 2026-12-24)
+
+- **The file says which two are one card.** The copy a merge makes has the id
+  of its card and eight digits of the two texts, `a1b2~0c9d8e7f`: an id is any
+  text in JSON Canvas, so nothing of Niman's is added, and the choice is there
+  after a restart and on every device. The id is still worked out from what the
+  copy holds, so two devices that merge the same files make the same one.
+- Choosing the copy puts its text on the card, which keeps its place, its id and
+  what links to it. **Both** gives the copy a new id: that is all that says it
+  is settled.
+- The list of what was merged is the history's comparison, of each side with the
+  version they started from. It is kept in memory for the run of the app
+  (`whiteboard_merges.dart`); the texts to choose between are in the file.
+- The question is one dialog, two columns on a wide window and the whole screen
+  on a phone, where the texts are one under the other. A button at the head of
+  the whiteboard and the message of the merge open it.
+- The mockup names the devices and the hour. A `.canvas` says neither: a text is
+  *From this device* or *From elsewhere* while the merge is remembered, and the
+  first or the second after.
+
 ## Phase 3: in a project
 
 Medium. After phase 1 of the projects: the fields (#1589), the place (#1590),

@@ -6546,6 +6546,19 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Ciano';
   @override
+  String get whiteboardChooseText => 'Scegli il testo';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Testi conservati due volte: $count';
+  @override
+  String get whiteboardFirstText => 'Primo testo';
+  @override
+  String get whiteboardSecondText => 'Secondo testo';
+  @override
+  String get whiteboardMergedAlready => 'Già uniti';
+  @override
+  String get whiteboardFromElsewhere => 'Da altrove';
+  @override
   String get whiteboardExportPdf => 'Esporta come PDF';
   @override
   String get whiteboardZoomTo100 => 'Zoom al 100%';

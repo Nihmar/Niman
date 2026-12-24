@@ -6398,6 +6398,18 @@ final class TurkishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Camgöbeği';
   @override
+  String get whiteboardChooseText => 'Metni seç';
+  @override
+  String whiteboardTextsTwice(int count) => 'İki kez saklanan metinler: $count';
+  @override
+  String get whiteboardFirstText => 'İlk metin';
+  @override
+  String get whiteboardSecondText => 'İkinci metin';
+  @override
+  String get whiteboardMergedAlready => 'Zaten birleştirildi';
+  @override
+  String get whiteboardFromElsewhere => 'Başka yerden';
+  @override
   String get whiteboardExportPdf => 'PDF olarak dışa aktar';
   @override
   String get whiteboardZoomTo100 => '%100 yakınlaştır';

@@ -6528,6 +6528,18 @@ final class MacedonianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Цијан';
   @override
+  String get whiteboardChooseText => 'Избери текст';
+  @override
+  String whiteboardTextsTwice(int count) => 'Текстови зачувани двапати: $count';
+  @override
+  String get whiteboardFirstText => 'Прв текст';
+  @override
+  String get whiteboardSecondText => 'Втор текст';
+  @override
+  String get whiteboardMergedAlready => 'Веќе споено';
+  @override
+  String get whiteboardFromElsewhere => 'Од друго место';
+  @override
   String get whiteboardExportPdf => 'Извези како PDF';
   @override
   String get whiteboardZoomTo100 => 'Зумирај на 100%';

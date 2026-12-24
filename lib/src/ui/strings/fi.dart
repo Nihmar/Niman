@@ -6515,6 +6515,19 @@ final class FinnishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Syaani';
   @override
+  String get whiteboardChooseText => 'Valitse teksti';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Kahdesti säilytetyt tekstit: $count';
+  @override
+  String get whiteboardFirstText => 'Ensimmäinen teksti';
+  @override
+  String get whiteboardSecondText => 'Toinen teksti';
+  @override
+  String get whiteboardMergedAlready => 'Jo yhdistetty';
+  @override
+  String get whiteboardFromElsewhere => 'Muualta';
+  @override
   String get whiteboardExportPdf => 'Vie PDF:nä';
   @override
   String get whiteboardZoomTo100 => 'Zoomaa 100 prosenttiin';

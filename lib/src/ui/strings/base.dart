@@ -3399,6 +3399,24 @@ abstract base class Strings {
   String get whiteboardPaste;
   String get whiteboardColorCyan;
 
+  /// What settles a text a merge kept twice (#1616).
+  String get whiteboardChooseText;
+
+  /// How many texts a whiteboard has twice.
+  String whiteboardTextsTwice(int count);
+
+  /// The text on the card itself.
+  String get whiteboardFirstText;
+
+  /// The text on the card put beside it.
+  String get whiteboardSecondText;
+
+  /// The heading of what two versions had that was merged by itself.
+  String get whiteboardMergedAlready;
+
+  /// What came from another device or another program.
+  String get whiteboardFromElsewhere;
+
   /// Saves the whiteboard, or its selected cards, as a PDF of one page.
   String get whiteboardExportPdf;
   String get whiteboardZoomTo100;

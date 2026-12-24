@@ -6549,6 +6549,19 @@ final class LithuanianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Žydra';
   @override
+  String get whiteboardChooseText => 'Pasirinkti tekstą';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Du kartus išsaugoti tekstai: $count';
+  @override
+  String get whiteboardFirstText => 'Pirmas tekstas';
+  @override
+  String get whiteboardSecondText => 'Antras tekstas';
+  @override
+  String get whiteboardMergedAlready => 'Jau sulieta';
+  @override
+  String get whiteboardFromElsewhere => 'Iš kitur';
+  @override
   String get whiteboardExportPdf => 'Eksportuoti kaip PDF';
   @override
   String get whiteboardZoomTo100 => 'Mastelis 100 %';

@@ -6479,6 +6479,18 @@ final class CzechStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Azurová';
   @override
+  String get whiteboardChooseText => 'Vybrat text';
+  @override
+  String whiteboardTextsTwice(int count) => 'Texty zachované dvakrát: $count';
+  @override
+  String get whiteboardFirstText => 'První text';
+  @override
+  String get whiteboardSecondText => 'Druhý text';
+  @override
+  String get whiteboardMergedAlready => 'Už sloučeno';
+  @override
+  String get whiteboardFromElsewhere => 'Odjinud';
+  @override
   String get whiteboardExportPdf => 'Exportovat jako PDF';
   @override
   String get whiteboardZoomTo100 => 'Přiblížení na 100 %';

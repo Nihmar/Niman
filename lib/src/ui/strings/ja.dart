@@ -5916,6 +5916,18 @@ final class JapaneseStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'シアン';
   @override
+  String get whiteboardChooseText => 'テキストを選択';
+  @override
+  String whiteboardTextsTwice(int count) => '二重に残したテキスト: $count';
+  @override
+  String get whiteboardFirstText => '1つ目のテキスト';
+  @override
+  String get whiteboardSecondText => '2つ目のテキスト';
+  @override
+  String get whiteboardMergedAlready => '統合済み';
+  @override
+  String get whiteboardFromElsewhere => 'ほかの場所から';
+  @override
   String get whiteboardExportPdf => 'PDF に書き出す';
   @override
   String get whiteboardZoomTo100 => '100%にズーム';

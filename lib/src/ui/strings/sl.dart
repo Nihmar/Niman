@@ -6503,6 +6503,19 @@ final class SlovenianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cijan';
   @override
+  String get whiteboardChooseText => 'Izberi besedilo';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Dvakrat ohranjena besedila: $count';
+  @override
+  String get whiteboardFirstText => 'Prvo besedilo';
+  @override
+  String get whiteboardSecondText => 'Drugo besedilo';
+  @override
+  String get whiteboardMergedAlready => 'Že združeno';
+  @override
+  String get whiteboardFromElsewhere => 'Od drugod';
+  @override
   String get whiteboardExportPdf => 'Izvozi kot PDF';
   @override
   String get whiteboardZoomTo100 => 'Povečava na 100 %';

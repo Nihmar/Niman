@@ -6553,6 +6553,18 @@ final class UkrainianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Блакитний';
   @override
+  String get whiteboardChooseText => 'Вибрати текст';
+  @override
+  String whiteboardTextsTwice(int count) => 'Тексти, збережені двічі: $count';
+  @override
+  String get whiteboardFirstText => 'Перший текст';
+  @override
+  String get whiteboardSecondText => 'Другий текст';
+  @override
+  String get whiteboardMergedAlready => 'Уже об’єднано';
+  @override
+  String get whiteboardFromElsewhere => 'З іншого місця';
+  @override
   String get whiteboardExportPdf => 'Експортувати як PDF';
   @override
   String get whiteboardZoomTo100 => 'Масштаб 100%';

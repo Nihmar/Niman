@@ -6690,6 +6690,19 @@ final class GreekStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Κυανό';
   @override
+  String get whiteboardChooseText => 'Επιλογή κειμένου';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Κείμενα που κρατήθηκαν δύο φορές: $count';
+  @override
+  String get whiteboardFirstText => 'Πρώτο κείμενο';
+  @override
+  String get whiteboardSecondText => 'Δεύτερο κείμενο';
+  @override
+  String get whiteboardMergedAlready => 'Ήδη συγχωνευμένα';
+  @override
+  String get whiteboardFromElsewhere => 'Από αλλού';
+  @override
   String get whiteboardExportPdf => 'Εξαγωγή σε PDF';
   @override
   String get whiteboardZoomTo100 => 'Ζουμ στο 100%';

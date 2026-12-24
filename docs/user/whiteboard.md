@@ -213,3 +213,17 @@ holds stays on screen, and **Save again** writes it.
 
 A sync that keeps a text twice names the whiteboard in a message, and the sync
 panel lists it until the next sync you ask for.
+
+### Choosing between two texts
+
+While a whiteboard has texts kept twice, a button at its head says how many,
+also after the app is closed and on your other devices. It shows the two texts,
+the words that differ marked, and asks what to keep:
+
+- **First text** or **Second text**: the card holds that one, in its own place,
+  and the other card goes. Its arrows come to the one that stays.
+- **Both**: they stay as two cards, and nothing is asked again.
+
+Under them is what was **already merged** by itself, card by card, until the app
+is closed. **Later** leaves everything as it is; nothing waits for the choice,
+the sync least of all. Undo takes it back.

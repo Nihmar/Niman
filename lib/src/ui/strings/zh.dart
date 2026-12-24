@@ -5791,6 +5791,18 @@ final class ChineseStrings extends Strings {
   @override
   String get whiteboardColorCyan => '青色';
   @override
+  String get whiteboardChooseText => '选择文本';
+  @override
+  String whiteboardTextsTwice(int count) => '保留了两份的文本: $count';
+  @override
+  String get whiteboardFirstText => '第一份文本';
+  @override
+  String get whiteboardSecondText => '第二份文本';
+  @override
+  String get whiteboardMergedAlready => '已合并';
+  @override
+  String get whiteboardFromElsewhere => '来自其他位置';
+  @override
   String get whiteboardExportPdf => '导出为 PDF';
   @override
   String get whiteboardZoomTo100 => '缩放到 100%';

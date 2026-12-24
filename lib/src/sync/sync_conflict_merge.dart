@@ -24,6 +24,7 @@ import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
+import 'package:niman/src/whiteboard/whiteboard_merges.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/whiteboard/whiteboard_read.dart';
 import 'package:path/path.dart' as p;
@@ -349,6 +350,13 @@ final class SyncConflictMerger {
           'as ${conflict.copyId}',
         );
       }
+      WhiteboardMerges.keep(
+        p.join(root, d.path),
+        merge,
+        base: baseText,
+        ours: localText,
+        theirs: remoteText,
+      );
       text = merge.text!;
       final conflicts = merge.duplicated.length;
       keptTwice = conflicts > 0;

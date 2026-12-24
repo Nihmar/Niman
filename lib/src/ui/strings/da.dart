@@ -6448,6 +6448,18 @@ final class DanishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardChooseText => 'Vælg teksten';
+  @override
+  String whiteboardTextsTwice(int count) => 'Tekster bevaret to gange: $count';
+  @override
+  String get whiteboardFirstText => 'Første tekst';
+  @override
+  String get whiteboardSecondText => 'Anden tekst';
+  @override
+  String get whiteboardMergedAlready => 'Allerede flettet';
+  @override
+  String get whiteboardFromElsewhere => 'Andetstedsfra';
+  @override
   String get whiteboardExportPdf => 'Eksportér som PDF';
   @override
   String get whiteboardZoomTo100 => 'Zoom til 100 %';

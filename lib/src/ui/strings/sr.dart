@@ -6530,6 +6530,18 @@ final class SerbianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Цијан';
   @override
+  String get whiteboardChooseText => 'Изабери текст';
+  @override
+  String whiteboardTextsTwice(int count) => 'Текстови сачувани двапут: $count';
+  @override
+  String get whiteboardFirstText => 'Први текст';
+  @override
+  String get whiteboardSecondText => 'Други текст';
+  @override
+  String get whiteboardMergedAlready => 'Већ спојено';
+  @override
+  String get whiteboardFromElsewhere => 'С другог места';
+  @override
   String get whiteboardExportPdf => 'Извези као PDF';
   @override
   String get whiteboardZoomTo100 => 'Зумирај на 100%';

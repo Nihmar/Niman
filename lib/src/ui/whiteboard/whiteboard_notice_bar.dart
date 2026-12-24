@@ -8,11 +8,12 @@ import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
 import 'package:path/path.dart' as p;
 
 /// Says [notice] of the whiteboard at [path]; one that is gone can be saved
-/// again with [retry].
+/// again with [retry], and a text kept twice settled with [choose].
 SnackBar whiteboardNoticeBar(
   WhiteboardNotice notice, {
   required String path,
   required VoidCallback retry,
+  required VoidCallback choose,
 }) => SnackBar(
   // An action would keep it up until it is dismissed by hand (#508).
   persist: false,
@@ -24,7 +25,15 @@ SnackBar whiteboardNoticeBar(
     .saveFailed => AppStrings.whiteboardSaveFailed,
     .fileGone => AppStrings.whiteboardGone,
   }),
-  action: notice == WhiteboardNotice.fileGone
-      ? SnackBarAction(label: AppStrings.whiteboardSaveAgain, onPressed: retry)
-      : null,
+  action: switch (notice) {
+    .fileGone => SnackBarAction(
+      label: AppStrings.whiteboardSaveAgain,
+      onPressed: retry,
+    ),
+    .textKeptTwice => SnackBarAction(
+      label: AppStrings.whiteboardChooseText,
+      onPressed: choose,
+    ),
+    .otherVersionKept || .saveFailed => null,
+  },
 );

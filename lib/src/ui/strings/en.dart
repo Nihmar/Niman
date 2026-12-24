@@ -6401,6 +6401,18 @@ final class EnglishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardChooseText => 'Choose the text';
+  @override
+  String whiteboardTextsTwice(int count) => 'Texts kept twice: $count';
+  @override
+  String get whiteboardFirstText => 'First text';
+  @override
+  String get whiteboardSecondText => 'Second text';
+  @override
+  String get whiteboardMergedAlready => 'Already merged';
+  @override
+  String get whiteboardFromElsewhere => 'From elsewhere';
+  @override
   String get whiteboardExportPdf => 'Export as PDF';
   @override
   String get whiteboardZoomTo100 => 'Zoom to 100%';
