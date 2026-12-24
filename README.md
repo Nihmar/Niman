@@ -126,6 +126,11 @@ stays plain Markdown.
 - **Slide notes:** a note split by `---` into slides, presented full screen
   with speaker notes — see [slides](docs/user/slides.md).
 
+A **whiteboard** is a file of its own, not a note: a surface of notes, short
+texts and pictures in groups, joined by arrows, in the open
+[JSON Canvas](https://jsoncanvas.org) format Obsidian writes — see
+[whiteboards](docs/user/whiteboard.md).
+
 ### Libraries and the workspace
 
 - A **library** is just a folder. Its settings live inside it as

@@ -110,6 +110,14 @@ changed from the older to the newer, as the same diff the version page
 shows against the current note. Nothing is written from there: to go back to
 a version, open it and restore it.
 
+**A whiteboard's versions.** A [whiteboard](whiteboard.md) has a history as a
+note has. Its version page draws the version you chose, to move and to zoom
+with no way to change it, and *Changes* says what became of each card and each
+arrow in words: added, removed, moved, resized, its text before and after. It
+goes back whole: there are no single changes to take, as a note has. A version
+that is no JSON Canvas is shown as its text. A whiteboard that cannot be read
+has **History** beside the reason, the way back to one that can.
+
 **Browse and restore.** Long-press a note in the tree (right-click on
 desktop) or open the note's ⋮ menu and pick **History**. Versions are
 listed newest first, grouped by day, each with why it was kept and how
@@ -547,7 +555,7 @@ What does not ask the rule, because it already says where:
 - The Notes view's own **New** — the phone's **New** sheet, the rail's
   **New** on a desktop and on a tablet: what it
   makes (a note, a folder, a voice note, slides, flashcards, a kanban
-  board, a note from a template) goes in the **library root**, whatever
+  board, a whiteboard, a note from a template) goes in the **library root**, whatever
   note is open or selected in the tree.
   The view shows the whole library, so its New starts at the top of it;
   to make something inside a folder, use that folder's menu (below).
@@ -556,7 +564,8 @@ What does not ask the rule, because it already says where:
   menus on empty space: the note or folder goes in that folder (the
   library root, for the empty space of the tree). The same menus offer
   **New voice note here**, **New slides here**, **New flashcards here**
-  and **New Kanban board here** (#997): the kind is made right there
+  **New Kanban board here** (#997) and **New whiteboard here**: the kind is
+  made right there
   instead of where the setting says, with the content it always starts
   from. The list note, the journal and a capture keep folders of their
   own, so none of them is on a folder's menu.
@@ -2164,6 +2173,8 @@ else in it that is not Markdown is kept as a file.
 - **Kanban boards:** a note with `type: kanban` frontmatter is a board: a
   `##` heading per column, a list item per card. See
   [kanban boards](kanban.md).
+- **Whiteboards:** not a note but a `.canvas` file: cards, groups and arrows on
+  a free surface. See [whiteboards](whiteboard.md).
 - **Templates:** live under `templateFolder` (default `Templates`).
   See [templates](templates.md).
 

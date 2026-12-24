@@ -55,6 +55,11 @@ column's scroll. A board exports as a board on every platform (#1170): a
 wide one prints on A4 landscape through Edge or Chromium, Android's
 WebView and WebKit alike, and through the drawn fallback.
 
+Whiteboards ([whiteboards](whiteboard.md)) are on every platform, with no
+platform code in them: the same surface under a mouse, a trackpad or fingers,
+and the same file. Their history, their merge in the sync and the links of
+their cards are the same everywhere.
+
 Slide notes ([slides](slides.md)) present on every platform, the screen
 kept on while they do: Android through the window's keep-screen-on flag,
 Linux through GTK's idle inhibit (the desktop's own screen saver and
