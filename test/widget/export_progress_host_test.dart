@@ -70,6 +70,19 @@ void main() {
     expect(find.byKey(const Key('convert-progress')), findsNothing);
   });
 
+  testWidgets('nothing on the sheet closes it to a screen reader', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final done = await start(tester, dense: false, sheet: true);
+    expect(find.byKey(const Key('convert-stop')), findsOne);
+    // A drag handle is a button that dismisses, whatever the sheet says.
+    expect(find.bySemanticsLabel('Dismiss'), findsNothing);
+    done.complete();
+    await tester.pumpAndSettle();
+    semantics.dispose();
+  });
+
   testWidgets('a phone without the sheet option still gets a dialog', (
     tester,
   ) async {

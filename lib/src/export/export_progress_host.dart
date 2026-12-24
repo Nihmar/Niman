@@ -27,7 +27,9 @@ void showExportProgress(
           isScrollControlled: true,
           isDismissible: false,
           enableDrag: false,
-          showDragHandle: true,
+          // No handle: it drags nothing here, and to a screen reader it is a
+          // button that closes the sheet, with the run's only Stop.
+          showDragHandle: false,
           useSafeArea: true,
           useRootNavigator: true,
           backgroundColor: scheme.surface,
