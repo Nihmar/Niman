@@ -6379,10 +6379,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Kjo tabelë e bardhë është bosh.';
   @override
   String get whiteboardUnreadable => 'Kjo tabelë e bardhë nuk mund të lexohej.';

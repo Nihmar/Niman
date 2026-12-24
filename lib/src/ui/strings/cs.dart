@@ -6344,10 +6344,6 @@ final class CzechStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Tato tabule je prázdná.';
   @override
   String get whiteboardUnreadable => 'Tuto tabuli se nepodařilo přečíst.';

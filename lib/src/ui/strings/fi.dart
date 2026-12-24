@@ -6378,10 +6378,6 @@ final class FinnishStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Tämä whiteboard on tyhjä.';
   @override
   String get whiteboardUnreadable => 'Tätä whiteboardia ei voitu lukea.';

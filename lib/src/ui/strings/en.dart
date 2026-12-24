@@ -6264,10 +6264,6 @@ final class EnglishStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'This whiteboard is empty.';
   @override
   String get whiteboardUnreadable => 'This whiteboard could not be read.';

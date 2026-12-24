@@ -6394,10 +6394,6 @@ final class SerbianStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Ова табла је празна.';
   @override
   String get whiteboardUnreadable => 'Ову таблу није било могуће прочитати.';

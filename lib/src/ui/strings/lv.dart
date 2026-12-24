@@ -6305,10 +6305,6 @@ final class LatvianStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Šī tāfele ir tukša.';
   @override
   String get whiteboardUnreadable => 'Šo tāfeli nevarēja nolasīt.';

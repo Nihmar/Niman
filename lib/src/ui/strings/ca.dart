@@ -6442,10 +6442,6 @@ final class CatalanStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Aquesta pissarra és buida.';
   @override
   String get whiteboardUnreadable => 'No s’ha pogut llegir aquesta pissarra.';

@@ -6436,10 +6436,6 @@ final class SpanishStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Esta pizarra está vacía.';
   @override
   String get whiteboardUnreadable => 'No se pudo leer esta pizarra.';

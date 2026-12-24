@@ -6546,10 +6546,6 @@ final class FrenchStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Ce tableau blanc est vide.';
   @override
   String get whiteboardUnreadable => 'Ce tableau blanc n’a pas pu être lu.';

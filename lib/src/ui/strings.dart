@@ -3035,8 +3035,6 @@ final class AppStrings {
   static String get whiteboardChangedLabel => _s.whiteboardChangedLabel;
   static String get whiteboardChangedCards => _s.whiteboardChangedCards;
   static String get whiteboardChangedEnds => _s.whiteboardChangedEnds;
-  static String get whiteboardEmptyCard => _s.whiteboardEmptyCard;
-  static String get whiteboardUnnamedGroup => _s.whiteboardUnnamedGroup;
   static String get whiteboardEmpty => _s.whiteboardEmpty;
   static String get whiteboardUnreadable => _s.whiteboardUnreadable;
   static String get whiteboardAddText => _s.whiteboardAddText;

@@ -6437,10 +6437,6 @@ final class DutchStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Dit whiteboard is leeg.';
   @override
   String get whiteboardUnreadable => 'Dit whiteboard kon niet worden gelezen.';

@@ -6351,10 +6351,6 @@ final class IcelandicStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Þessi tafla er tóm.';
   @override
   String get whiteboardUnreadable => 'Ekki tókst að lesa þessa töflu.';

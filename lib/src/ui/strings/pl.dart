@@ -6471,10 +6471,6 @@ final class PolishStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Ta tablica jest pusta.';
   @override
   String get whiteboardUnreadable => 'Nie udało się odczytać tej tablicy.';

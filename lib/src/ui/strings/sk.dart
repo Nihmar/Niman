@@ -6368,10 +6368,6 @@ final class SlovakStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Táto tabuľa je prázdna.';
   @override
   String get whiteboardUnreadable => 'Túto tabuľu sa nepodarilo prečítať.';

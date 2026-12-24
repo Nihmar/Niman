@@ -6407,10 +6407,6 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Lati o estremità cambiati';
   @override
-  String get whiteboardEmptyCard => 'Scheda vuota';
-  @override
-  String get whiteboardUnnamedGroup => 'Gruppo senza nome';
-  @override
   String get whiteboardEmpty => 'Questa lavagna è vuota.';
   @override
   String get whiteboardUnreadable =>

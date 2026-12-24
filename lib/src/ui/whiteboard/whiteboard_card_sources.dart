@@ -98,8 +98,19 @@ final class WhiteboardCardSources {
   Future<String?> pathOf(String written) async {
     final links = _links;
     if (links == null) return written;
-    return (await resolveCanvasFiles([written], links))[written];
+    return (await _resolve({written}, links))[written];
   }
+
+  /// Looked for as the index does, so a card opens the file its link goes to.
+  Future<Map<String, String>> _resolve(
+    Set<String> written,
+    LibraryLinks links,
+  ) => resolveCanvasFiles(
+    written,
+    links,
+    root: root,
+    whiteboardPath: whiteboard,
+  );
 
   /// The absolute path of the library-relative [path].
   String? absolute(String path) {
@@ -184,9 +195,7 @@ final class WhiteboardCardSources {
   Future<void> _lookFor(List<_Entry> batch, LibraryLinks links) async {
     final Map<String, String> found;
     try {
-      found = await resolveCanvasFiles({
-        for (final entry in batch) entry.written,
-      }, links);
+      found = await _resolve({for (final entry in batch) entry.written}, links);
     } on Object catch (error) {
       // The library closed under the question: what is shown stays.
       _log.warning('card files not looked for: $error');

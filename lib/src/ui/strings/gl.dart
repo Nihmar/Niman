@@ -6388,10 +6388,6 @@ final class GalicianStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Este encerado está baleiro.';
   @override
   String get whiteboardUnreadable => 'Non foi posible ler este encerado.';

@@ -5,27 +5,6 @@ library;
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/whiteboard/whiteboard_compare.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
-import 'package:path/path.dart' as p;
-
-/// What [node] is called: the first line of a text, a file by its name, a
-/// page by its address, a group by its label.
-String whiteboardCardName(WhiteboardNode node) {
-  final name = switch (node.type) {
-    'text' =>
-      (node.text ?? '')
-          .split('\n')
-          .map((line) => line.trim())
-          .firstWhere((line) => line.isNotEmpty, orElse: () => ''),
-    'file' => p.posix.basenameWithoutExtension(node.file ?? ''),
-    'link' => (node.url ?? '').trim(),
-    'group' => (node.label ?? '').trim(),
-    _ => '',
-  };
-  if (name.isNotEmpty) return name;
-  return node.isGroup
-      ? AppStrings.whiteboardUnnamedGroup
-      : AppStrings.whiteboardEmptyCard;
-}
 
 /// What happened to a changed card, each thing once.
 List<String> whiteboardCardWords(WhiteboardCardChange change) => _words(

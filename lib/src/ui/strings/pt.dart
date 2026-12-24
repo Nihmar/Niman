@@ -6393,10 +6393,6 @@ final class PortugueseStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Este quadro branco está vazio.';
   @override
   String get whiteboardUnreadable => 'Não foi possível ler este quadro branco.';

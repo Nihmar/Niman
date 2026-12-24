@@ -6358,10 +6358,6 @@ final class HungarianStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Ez a tábla üres.';
   @override
   String get whiteboardUnreadable => 'Ez a tábla nem olvasható.';

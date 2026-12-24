@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/history/whiteboard_change_words.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_node_words.dart';
 import 'package:niman/src/whiteboard/whiteboard_compare.dart';
 
 /// The cards and the arrows of [comparison] that differ, a row each.
@@ -61,7 +62,7 @@ final class WhiteboardCompareView extends StatelessWidget {
       theme,
       key: Key('whiteboard-compare-card-${change.id}'),
       kind: change.kind,
-      title: whiteboardCardName(change.node),
+      title: whiteboardNodeTitle(change.node),
       words: whiteboardCardWords(change),
       below: [
         if (rewording != null) ...[
@@ -98,7 +99,7 @@ final class WhiteboardCompareView extends StatelessWidget {
   /// The card with [id] by its name; one that is in neither version is only
   /// its id in the file.
   String _nameOf(String id) => switch (comparison.names[id]) {
-    final node? => whiteboardCardName(node),
+    final node? => whiteboardNodeTitle(node),
     null => '?',
   };
 

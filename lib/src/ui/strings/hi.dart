@@ -6258,10 +6258,6 @@ final class HindiStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'यह व्हाइटबोर्ड खाली है।';
   @override
   String get whiteboardUnreadable => 'यह व्हाइटबोर्ड पढ़ा नहीं जा सका।';

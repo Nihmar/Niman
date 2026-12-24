@@ -6271,10 +6271,6 @@ final class EstonianStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'See whiteboard on tühi.';
   @override
   String get whiteboardUnreadable => 'Seda whiteboardi ei saanud lugeda.';

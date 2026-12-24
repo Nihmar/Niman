@@ -6405,10 +6405,6 @@ final class BosnianStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Ova ploča je prazna.';
   @override
   String get whiteboardUnreadable => 'Ovu ploču nije bilo moguće pročitati.';

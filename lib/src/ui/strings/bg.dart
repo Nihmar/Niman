@@ -6372,10 +6372,6 @@ final class BulgarianStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Тази дъска е празна.';
   @override
   String get whiteboardUnreadable => 'Тази дъска не можа да бъде прочетена.';

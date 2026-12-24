@@ -6311,10 +6311,6 @@ final class DanishStrings extends Strings {
   @override
   String get whiteboardChangedEnds => 'Sides or ends changed';
   @override
-  String get whiteboardEmptyCard => 'Empty card';
-  @override
-  String get whiteboardUnnamedGroup => 'Group with no name';
-  @override
   String get whiteboardEmpty => 'Denne whiteboard er tom.';
   @override
   String get whiteboardUnreadable => 'Denne whiteboard kunne ikke læses.';

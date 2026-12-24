@@ -3334,8 +3334,6 @@ abstract base class Strings {
   String get whiteboardChangedLabel;
   String get whiteboardChangedCards;
   String get whiteboardChangedEnds;
-  String get whiteboardEmptyCard;
-  String get whiteboardUnnamedGroup;
   String get whiteboardEmpty;
   String get whiteboardUnreadable;
   String get whiteboardAddText;
