@@ -1,32 +1,34 @@
-/// The painters of a whiteboard surface (#1609): the dotted background and
-/// the arrows under the cards.
+/// The painters of a whiteboard surface (#1609): its ground, the cards as
+/// patches from afar, and what is drawn around the cards.
+///
+/// They are told of the view and of the gesture under way, and paint again
+/// without a widget being built.
 library;
 
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_colors.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_grid.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_labels.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_preview.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 
-/// The whiteboard's ground and dotted grid.
+/// The whiteboard's ground and its grid of dots.
 final class WhiteboardBackgroundPainter extends CustomPainter {
-  /// The ground of [surface] at [view] and [zoom], with a dot grid in [grid].
-  const new({
-    required this.view,
-    required this.zoom,
-    required this.grid,
-    required this.surface,
-  });
+  /// The ground of [surface] with dots in [dots], where [viewport] looks.
+  new({required this.viewport, required this.dots, required this.surface})
+    : super(repaint: viewport);
 
-  /// The top left corner of the screen, in whiteboard units.
-  final Offset view;
-
-  /// How many screen pixels a whiteboard unit is.
-  final double zoom;
+  /// Where the surface is looked at.
+  final WhiteboardViewport viewport;
 
   /// The colour of the dots.
-  final Color grid;
+  final Color dots;
 
   /// The colour behind everything.
   final Color surface;
@@ -34,135 +36,162 @@ final class WhiteboardBackgroundPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = surface);
-    if (zoom < 0.3) return;
-    const step = 32.0;
-    final spacing = step * zoom;
-    if (spacing < 8) return;
-    final paint = Paint()..color = grid;
-    final startX = -(view.dx * zoom) % spacing;
-    final startY = -(view.dy * zoom) % spacing;
-    for (var x = startX; x < size.width; x += spacing) {
-      for (var y = startY; y < size.height; y += spacing) {
-        canvas.drawCircle(Offset(x, y), math.max(0.7, zoom), paint);
+    if (viewport.distance == WhiteboardDistance.far) return;
+    final zoom = viewport.zoom;
+    // From farther away every other dot, so that they stay dots.
+    final spacing = whiteboardGrid * zoom * (zoom < 0.6 ? 2 : 1);
+    final origin = viewport.toScreen(Offset.zero);
+    final points = <double>[];
+    for (var x = origin.dx % spacing; x < size.width; x += spacing) {
+      for (var y = origin.dy % spacing; y < size.height; y += spacing) {
+        points
+          ..add(x)
+          ..add(y);
       }
     }
+    canvas.drawRawPoints(
+      ui.PointMode.points,
+      Float32List.fromList(points),
+      Paint()
+        ..color = dots
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = math.max(1.4, 2 * math.min(zoom, 1.5)),
+    );
   }
 
   @override
   bool shouldRepaint(WhiteboardBackgroundPainter old) =>
-      old.view != view ||
-      old.zoom != zoom ||
-      old.grid != grid ||
-      old.surface != surface;
+      old.viewport != viewport || old.dots != dots || old.surface != surface;
 }
 
-/// The arrows of a whiteboard, painted under the cards.
-final class WhiteboardArrowsPainter extends CustomPainter {
-  /// The arrows of [edges] between [nodes], at [view] and [zoom].
-  const new({
-    required this.edges,
-    required this.nodes,
-    required this.view,
-    required this.zoom,
-    required this.defaultColor,
-    required this.labelColor,
-  });
+/// The groups or the cards of a whiteboard seen from afar: patches of colour,
+/// and the names of the groups.
+final class WhiteboardPatchesPainter extends CustomPainter {
+  /// The patches of [scene]'s groups, or of its cards.
+  new({
+    required this.scene,
+    required this.viewport,
+    required this.preview,
+    required this.groups,
+    required this.scheme,
+    required this.labels,
+    required this.nameStyle,
+    required this.direction,
+  }) : super(repaint: Listenable.merge([viewport, preview]));
 
-  /// The arrows to draw.
-  final List<WhiteboardEdge> edges;
+  /// What is drawn.
+  final WhiteboardScene scene;
 
-  /// The cards by id, where each arrow begins and ends.
-  final Map<String, WhiteboardNode> nodes;
+  /// Where the surface is looked at.
+  final WhiteboardViewport viewport;
 
-  /// The top left corner of the screen, in whiteboard units.
-  final Offset view;
+  /// Where a gesture has the cards.
+  final WhiteboardPreview preview;
 
-  /// How many screen pixels a whiteboard unit is.
-  final double zoom;
+  /// Whether to draw the groups, which the arrows go over, or the cards.
+  final bool groups;
 
-  /// The colour of an arrow with none of its own.
-  final Color defaultColor;
+  /// The theme's colours.
+  final ColorScheme scheme;
 
-  /// The colour of an arrow's label.
-  final Color labelColor;
+  /// The names already laid out.
+  final WhiteboardLabels labels;
+
+  /// How a group's name is written.
+  final TextStyle nameStyle;
+
+  /// Which way it runs.
+  final TextDirection direction;
 
   @override
   void paint(Canvas canvas, Size size) {
-    for (final edge in edges) {
-      final from = nodes[edge.fromNode];
-      final to = nodes[edge.toNode];
-      if (from == null || to == null) continue;
-      final a = _center(from, size);
-      final b = _center(to, size);
-      if (a == null || b == null) continue;
-      final color = whiteboardColor(edge.color) ?? defaultColor;
-      final paint = Paint()
-        ..color = color
-        ..strokeWidth = math.max(1.2, 1.6 * zoom)
-        ..style = PaintingStyle.stroke;
-      canvas.drawLine(a, b, paint);
-      _arrowHead(canvas, a, b, paint);
-      final label = edge.label;
-      if (label != null && label.isNotEmpty && zoom >= 0.55) {
-        final text = TextPainter(
-          text: TextSpan(
-            text: label,
-            style: TextStyle(
-              color: labelColor,
-              fontSize: (12 * zoom).clamp(8, 18),
-              backgroundColor: Color.alphaBlend(
-                const Color(0xCCFFFFFF),
-                labelColor.withValues(alpha: 0),
-              ),
-            ),
-          ),
-          textDirection: ui.TextDirection.ltr,
-        )..layout();
-        text.paint(
-          canvas,
-          (a + b) / 2 - Offset(text.width / 2, text.height / 2),
-        );
-        text.dispose();
-      }
+    if (viewport.distance != WhiteboardDistance.far) return;
+    final shown = viewport.world;
+    for (final node in groups ? scene.groups : scene.cards) {
+      final box = preview.rectOf(node);
+      if (!box.overlaps(shown)) continue;
+      final screen = viewport.rectToScreen(box);
+      final shape = RRect.fromRectAndRadius(
+        screen,
+        Radius.circular(math.min(4, screen.shortestSide / 4)),
+      );
+      canvas.drawRRect(
+        shape,
+        Paint()
+          ..color = whiteboardFill(node.color, scheme, group: node.isGroup),
+      );
+      if (!node.isGroup) continue;
+      canvas.drawRRect(
+        shape,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..color = whiteboardColor(node.color) ?? scheme.outlineVariant,
+      );
+      _name(canvas, node, screen);
     }
   }
 
-  Offset? _center(WhiteboardNode node, Size size) {
-    final x = (node.x + node.width / 2 - view.dx) * zoom;
-    final y = (node.y + node.height / 2 - view.dy) * zoom;
-    if (x < -200 || y < -200 || x > size.width + 200 || y > size.height + 200) {
-      return null;
-    }
-    return Offset(x, y);
-  }
-
-  void _arrowHead(Canvas canvas, Offset from, Offset to, Paint paint) {
-    final direction = to - from;
-    final length = direction.distance;
-    if (length < 1) return;
-    final unit = direction / length;
-    final side = Offset(-unit.dy, unit.dx);
-    const size = 8.0;
-    final path = Path()
-      ..moveTo(to.dx, to.dy)
-      ..lineTo(
-        to.dx - unit.dx * size * 1.6 + side.dx * size * 0.6,
-        to.dy - unit.dy * size * 1.6 + side.dy * size * 0.6,
-      )
-      ..lineTo(
-        to.dx - unit.dx * size * 1.6 - side.dx * size * 0.6,
-        to.dy - unit.dy * size * 1.6 - side.dy * size * 0.6,
-      )
-      ..close();
-    canvas.drawPath(path, Paint()..color = paint.color);
+  void _name(Canvas canvas, WhiteboardNode group, Rect screen) {
+    final name = group.label ?? '';
+    if (name.isEmpty || screen.width < 32 || screen.height < 14) return;
+    final text = labels.of(name, nameStyle, direction: direction);
+    canvas
+      ..save()
+      ..clipRect(screen.deflate(3));
+    text.paint(canvas, screen.topLeft + const Offset(5, 3));
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(WhiteboardArrowsPainter old) =>
-      old.edges != edges ||
-      old.nodes != nodes ||
-      old.view != view ||
-      old.zoom != zoom ||
-      old.defaultColor != defaultColor ||
-      old.labelColor != labelColor;
+  bool shouldRepaint(WhiteboardPatchesPainter old) =>
+      old.scene != scene ||
+      old.scheme != scheme ||
+      old.nameStyle != nameStyle ||
+      old.direction != direction;
+}
+
+/// The outlines drawn over the cards: the selected ones where a patch cannot
+/// show it, and the ones an arrow being drawn can lead to.
+final class WhiteboardRingsPainter extends CustomPainter {
+  /// Outlines [rings] of [scene].
+  new({
+    required this.scene,
+    required this.viewport,
+    required this.preview,
+    required this.rings,
+  }) : super(repaint: Listenable.merge([viewport, preview]));
+
+  /// Whose cards are outlined.
+  final WhiteboardScene scene;
+
+  /// Where the surface is looked at.
+  final WhiteboardViewport viewport;
+
+  /// Where a gesture has the cards.
+  final WhiteboardPreview preview;
+
+  /// The colour and the width of each card's outline, by its id.
+  final ({Color color, double width})? Function(WhiteboardNode node) rings;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final shown = viewport.world;
+    for (final node in scene.cardsIn(shown).followedBy(scene.groupsIn(shown))) {
+      final ring = rings(node);
+      if (ring == null) continue;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          viewport.rectToScreen(preview.rectOf(node)).inflate(ring.width / 2),
+          Radius.circular(math.max(3, 11 * viewport.zoom)),
+        ),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = ring.width
+          ..color = ring.color,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(WhiteboardRingsPainter old) => true;
 }

@@ -123,6 +123,7 @@ final class NoteMenuButton extends StatelessWidget {
     this.typewriter = false,
     this.palette = false,
     this.textNote = true,
+    bool? versions,
     this.tidy = true,
     this.recognize = false,
     this.kindSwitch,
@@ -135,7 +136,7 @@ final class NoteMenuButton extends StatelessWidget {
     this.readsAloud = false,
     this.kindToggle,
     super.key,
-  });
+  }) : versions = versions ?? textNote;
 
   /// The kind's toggle as an entry at the head of the menu, or null.
   final ({IconData icon, String label})? kindToggle;
@@ -190,6 +191,10 @@ final class NoteMenuButton extends StatelessWidget {
   /// headings, tags, Markdown or versions to offer: its menu keeps the
   /// file's own actions, and the palette where it is offered.
   final bool textNote;
+
+  /// Whether the file keeps its past versions: as [textNote] unless said, a
+  /// whiteboard being no text but having a history.
+  final bool versions;
 
   /// Whether *Tidy the Markdown* may be offered (#227, #840): false for a
   /// kind whose body is not prose (an audio note's clip document), the way
@@ -392,7 +397,7 @@ final class NoteMenuButton extends StatelessWidget {
 
   /// The note's file: its past versions, its name and its place.
   List<PopupMenuEntry<NoteMenuAction>> _fileItems(BuildContext context) => [
-    if (textNote) ...[
+    if (versions) ...[
       _item(
         context,
         NoteMenuAction.history,

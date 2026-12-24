@@ -173,6 +173,18 @@ final class ShellInboundRoutes {
       personalDictionary.synced(paths);
       if (mounted()) selection.reloadOpen(paths);
     });
+    // A whiteboard a sync merged keeping a text twice (#1613): nothing else
+    // on screen says there are two cards to choose from.
+    _inbound.listen(controller.sync?.textsKeptTwice, (path) {
+      if (!mounted()) return;
+      ScaffoldMessenger.maybeOf(context())?.showSnackBar(
+        SnackBar(
+          content: Text(
+            AppStrings.whiteboardKeptTwice(p.basenameWithoutExtension(path)),
+          ),
+        ),
+      );
+    });
     _inbound.listen(
       shortcuts.actions,
       (action) => unawaited(outside.runShortcut(context(), action)),

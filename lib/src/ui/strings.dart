@@ -3037,6 +3037,12 @@ final class AppStrings {
   static String get whiteboardChangedEnds => _s.whiteboardChangedEnds;
   static String get whiteboardEmpty => _s.whiteboardEmpty;
   static String get whiteboardUnreadable => _s.whiteboardUnreadable;
+  static String whiteboardKeptTwice(String name) =>
+      _s.whiteboardKeptTwice(name);
+  static String get whiteboardChangedOnDisk => _s.whiteboardChangedOnDisk;
+  static String get whiteboardSaveFailed => _s.whiteboardSaveFailed;
+  static String get whiteboardGone => _s.whiteboardGone;
+  static String get whiteboardSaveAgain => _s.whiteboardSaveAgain;
   static String get whiteboardAddText => _s.whiteboardAddText;
   static String get whiteboardFit => _s.whiteboardFit;
   static String get whiteboardCards => _s.whiteboardCards;
@@ -3082,6 +3088,26 @@ final class AppStrings {
   static String get whiteboardOpenAddressTitle => _s.whiteboardOpenAddressTitle;
   static String get whiteboardOpenAddressBody => _s.whiteboardOpenAddressBody;
   static String get whiteboardConnectPrompt => _s.whiteboardConnectPrompt;
+  static String get whiteboardAddCard => _s.whiteboardAddCard;
+  static String get whiteboardGroupName => _s.whiteboardGroupName;
+  static String get whiteboardArrowLabel => _s.whiteboardArrowLabel;
+  static String whiteboardArrowFromTo(String from, String to) =>
+      _s.whiteboardArrowFromTo(from, to);
+  static String get whiteboardArrowHeadStart => _s.whiteboardArrowHeadStart;
+  static String get whiteboardArrowHeadEnd => _s.whiteboardArrowHeadEnd;
+  static String get whiteboardConnect => _s.whiteboardConnect;
+  static String whiteboardConnectFrom(String name) =>
+      _s.whiteboardConnectFrom(name);
+  static String get whiteboardBringToFront => _s.whiteboardBringToFront;
+  static String get whiteboardSendToBack => _s.whiteboardSendToBack;
+  static String get whiteboardTurnIntoNote => _s.whiteboardTurnIntoNote;
+  static String get whiteboardCopyCards => _s.whiteboardCopyCards;
+  static String get whiteboardPaste => _s.whiteboardPaste;
+  static String get whiteboardColorCyan => _s.whiteboardColorCyan;
+  static String get whiteboardZoomTo100 => _s.whiteboardZoomTo100;
+  static String get whiteboardNameNewNote => _s.whiteboardNameNewNote;
+  static String get whiteboardWebAddress => _s.whiteboardWebAddress;
+  static String get whiteboardSelectionLabel => _s.whiteboardSelectionLabel;
   static String get kanbanColumnTodo => _s.kanbanColumnTodo;
   static String get kanbanColumnDoing => _s.kanbanColumnDoing;
   static String get kanbanColumnDone => _s.kanbanColumnDone;

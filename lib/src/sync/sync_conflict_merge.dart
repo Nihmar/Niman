@@ -25,6 +25,7 @@ import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
+import 'package:niman/src/whiteboard/whiteboard_read.dart';
 import 'package:path/path.dart' as p;
 
 /// Carries out a run's conflict decisions: a path both sides changed is
@@ -141,6 +142,7 @@ final class SyncConflictMerger {
       if (merge != null) {
         c.report
           ..merged.add(d.path)
+          ..keptTwice.addAll(merge.keptTwice ? [d.path] : const [])
           ..changedLocally.addAll(merge.changedLocally ? [d.path] : const []);
         return SyncStepOutcome.done;
       }
@@ -290,7 +292,7 @@ final class SyncConflictMerger {
   ///
   /// The task files always merge: their lines are records, merged one by
   /// one ([mergeRecords]), and without a base they are the union of both.
-  Future<({bool changedLocally})?> _tryMerge(
+  Future<({bool changedLocally, bool keptTwice})?> _tryMerge(
     SyncRunContext c,
     SyncDecision d,
     File remoteCopy,
@@ -310,16 +312,17 @@ final class SyncConflictMerger {
         if (!records) return null;
       }
     }
-    final localText = _decodeUtf8(
-      await File(p.join(root, d.path)).readAsBytes(),
-    );
-    final remoteText = _decodeUtf8(await remoteCopy.readAsBytes());
+    // A whiteboard keeps its byte order mark, as it keeps every other byte.
+    final decode = isWhiteboardPath(d.path) ? whiteboardTextOf : _decodeUtf8;
+    final localText = decode(await File(p.join(root, d.path)).readAsBytes());
+    final remoteText = decode(await remoteCopy.readAsBytes());
     if (localText == null || remoteText == null) {
       _log.info('merge ${d.path}: a side is not UTF-8, left for the user');
       return null;
     }
     final String text;
     final String how;
+    var keptTwice = false;
     if (_isCalendarFile(d.path)) {
       // The calendar's own merge (#730): day lines paired by their date,
       // their events merged as a set, so two devices that each add an
@@ -331,8 +334,7 @@ final class SyncConflictMerger {
       text = await _mergeRecordTexts(baseText, localText, remoteText);
       how = 'task lines, ${base == null ? 'no base: union' : 'base v$base'}';
     } else if (isWhiteboardPath(d.path)) {
-      // Card by card (#1613).
-      final merge = mergeWhiteboards(
+      final merge = await mergeWhiteboardsAside(
         base: base == null ? null : baseText,
         local: localText,
         remote: remoteText,
@@ -349,6 +351,7 @@ final class SyncConflictMerger {
       }
       text = merge.text!;
       final conflicts = merge.duplicated.length;
+      keptTwice = conflicts > 0;
       how =
           'whiteboard cards, '
           '${conflicts == 0 ? 'clean' : '$conflicts text conflict(s)'}';
@@ -385,7 +388,7 @@ final class SyncConflictMerger {
       modified: DateTime.fromMillisecondsSinceEpoch(local.mtimeMs),
     );
     _log.info('merge ${d.path}: $how, both sides now agree');
-    return (changedLocally: changedLocally);
+    return (changedLocally: changedLocally, keptTwice: keptTwice);
   }
 
   /// [bytes] as UTF-8, or null when they are not valid UTF-8: merging a

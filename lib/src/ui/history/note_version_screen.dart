@@ -5,9 +5,11 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/diff/line_diff.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/ui/diff/diff_view.dart';
 import 'package:niman/src/ui/history/history_labels.dart';
 import 'package:niman/src/ui/history/whiteboard_compare_view.dart';
+import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_read_only_view.dart';
@@ -36,6 +38,7 @@ final class NoteVersionScreen extends StatefulWidget {
     required this.ops,
     required this.path,
     required this.version,
+    this.links,
     this.window,
     this.onRestored,
     this.now = DateTime.now,
@@ -51,6 +54,9 @@ final class NoteVersionScreen extends StatefulWidget {
 
   /// The version shown.
   final HistoryVersion version;
+
+  /// Where the cards of a whiteboard find their files; null looks for none.
+  final LibraryLinks? links;
 
   /// The window this page runs in, when it has one (#712): a custom title
   /// bar is drawn over the page, so the window keeps its drag area and its
@@ -287,7 +293,11 @@ final class _NoteVersionScreenState extends State<NoteVersionScreen> {
                       ? WhiteboardReadOnlyView(
                           key: const Key('history-version-whiteboard'),
                           document: _whiteboard!.older!,
-                          root: widget.ops.root,
+                          path: widget.path,
+                          services: NoteServices(
+                            libraryRoot: widget.ops.root,
+                            linkSource: widget.links,
+                          ),
                         )
                       : !_showText && _whiteboard?.comparison != null
                       ? WhiteboardCompareView(

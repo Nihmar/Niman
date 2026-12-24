@@ -1,43 +1,39 @@
-/// The whiteboard surface (#1609): a `.canvas` file panned and zoomed, with
-/// only the cards on screen built, at three distances.
+/// A whiteboard in a tab (#1609): a `.canvas` file on its surface or as a
+/// List, with its bars, read and saved as the library's notes are.
 library;
 
 import 'dart:async';
-import 'dart:math' as math;
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/features.dart';
-import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/core/settings/library_settings.dart'
+    show defaultAttachmentsFolder;
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/pointer_density.dart';
-import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_card_open.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_card_sources.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_chrome.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_fit.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_bars.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_focus.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_handle.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_keyboard.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_keys.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_list_view.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_note_picker.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_painters.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
-import 'package:niman/src/ui/whiteboard/whiteboard_text_dialog.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_notice_bar.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_overlays.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_side_panel.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_surface.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_surface_view.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_top_bar.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_unreadable.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
-import 'package:niman/src/whiteboard/whiteboard_editing.dart';
-import 'package:niman/src/whiteboard/whiteboard_edits.dart';
-import 'package:niman/src/whiteboard/whiteboard_index.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:path/path.dart' as p;
 
-part 'whiteboard_pane_commands.dart';
-part 'whiteboard_pane_editing.dart';
-
-/// A whiteboard file's surface, reading and saving it as the library's notes
-/// do.
+/// One open whiteboard.
 final class WhiteboardPane extends StatefulWidget {
   /// The whiteboard at absolute [path], library-relative [libraryPath].
   const new({
@@ -45,13 +41,16 @@ final class WhiteboardPane extends StatefulWidget {
     required this.libraryPath,
     required this.root,
     this.services = const NoteServices(),
+    this.attachmentsFolder = defaultAttachmentsFolder,
     this.active = true,
+    this.movedFrom,
+    this.reloadToken = 0,
     this.initialMemento,
     this.initialAnchor,
     this.anchorRequests = 0,
-    this.reloadToken = 0,
-    this.onHistory,
     this.onMemento,
+    this.onHistory,
+    this.actions = const [],
     this.load,
     super.key,
   });
@@ -68,494 +67,357 @@ final class WhiteboardPane extends StatefulWidget {
   /// What the open library lends: saving, previews, opening notes.
   final NoteServices services;
 
+  /// The library's folder for the files brought in.
+  final String attachmentsFolder;
+
   /// Whether this pane is the one showing.
   final bool active;
+
+  /// The path the file had before it was renamed or moved: the same
+  /// whiteboard, looked at as it was.
+  final String? movedFrom;
+
+  /// Changes when the file may have changed on disk.
+  final int reloadToken;
 
   /// Where the tab was left: its whiteboard place and zoom.
   final NoteMemento? initialMemento;
 
-  /// The card to select and centre when opened from a link (#1612).
+  /// The card to select and put in the middle, when a link leads to it
+  /// (#1612).
   final String? initialAnchor;
 
-  /// Counts the links followed: a change puts a whiteboard already open back
-  /// on [initialAnchor], as a note goes back to its heading.
+  /// Counts the links followed: the same one twice goes to its card twice.
   final int anchorRequests;
-
-  /// A change reads the file again: a version of it was restored.
-  final int reloadToken;
-
-  /// Opens the file's history, the way out of one that cannot be read
-  /// (#1608); null offers none.
-  final VoidCallback? onHistory;
 
   /// Receives the tab's place and zoom as they change.
   final void Function(NoteMemento memento)? onMemento;
+
+  /// Opens the file's history, from a file that cannot be read.
+  final VoidCallback? onHistory;
+
+  /// The shell's buttons for the head of the pane.
+  final List<Widget> actions;
 
   /// Reads the file; null reads [path] off the UI isolate. A test seam.
   final Future<WhiteboardRead> Function()? load;
 
   @override
-  State<WhiteboardPane> createState() => _WhiteboardPaneState();
+  State<WhiteboardPane> createState() => WhiteboardPaneState();
 }
 
-final class _WhiteboardPaneState extends State<WhiteboardPane> {
-  static const double _minZoom = 0.15;
-  static const double _maxZoom = 4;
+/// The pane's state, which the shell reaches as a [WhiteboardHandle].
+final class WhiteboardPaneState extends State<WhiteboardPane>
+    implements WhiteboardHandle {
+  /// Narrower than this there is a phone's room.
+  static const double _narrow = 600;
 
-  late final WhiteboardSession _session = WhiteboardSession(
-    path: widget.path,
-    services: widget.services,
-  );
-  WhiteboardIndex? _index;
+  /// The least width for the library's files beside the surface.
+  static const double _besideRoom = 720;
 
-  Offset _view = Offset.zero;
-  double _zoom = 1;
-  bool _fitted = false;
+  late WhiteboardWorkings _open;
+  late WhiteboardKeyboard _keyboard;
 
-  Offset _startView = Offset.zero;
-  double _startZoom = 1;
-  Offset _startFocal = Offset.zero;
+  final WhiteboardFocus _focus = WhiteboardFocus();
+  GlobalKey<PopupMenuButtonState<VoidCallback>> _menuKey = GlobalKey();
 
-  final Set<String> _fullReady = {};
-  Set<String> _selection = {};
-  String? _pendingFocus;
-  Set<String> _dragIds = {};
-  Offset _dragDelta = Offset.zero;
-  String? _resizeId;
-  WhiteboardCorner? _resizeCorner;
-  Offset _resizeDelta = Offset.zero;
-  String? _connectFrom;
-  String? _editingId;
-  bool _inlineRemember = true;
-  Duration? _lastBackgroundDown;
-  Offset _lastBackgroundPoint = Offset.zero;
-  bool _suppressClear = false;
-  bool _pendingBackgroundTap = false;
-  WhiteboardNode? _dragCandidate;
-  int? _dragPointer;
-  Offset _dragStart = Offset.zero;
-  int? _resizePointer;
-  int? _connectPointer;
-  int _pointerCount = 0;
-  int? _turnUndoDepth;
-  bool _listMode = false;
-  final FocusNode _focusNode = FocusNode();
-  bool _layoutBudgetScheduled = false;
-  final Map<String, WhiteboardNode> _nodesById = {};
+  bool _list = false;
 
-  late final WhiteboardCardSources _sources = WhiteboardCardSources(
-    whiteboard: widget.libraryPath,
-    services: widget.services,
-  );
-  Timer? _rememberTimer;
-  NoteMemento? _memento;
+  /// Whether the library's files are beside the surface, and whether there is
+  /// room for them.
+  bool _panel = false;
+  bool _roomBeside = false;
+
+  /// Whether the view is where it should be: remembered, or fitted.
+  bool _placed = false;
+  String? _anchor;
+  Timer? _remembering;
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
-    final memento = widget.initialMemento;
-    _memento = memento;
-    _view = Offset(memento?.canvasX ?? 0, memento?.canvasY ?? 0);
-    _zoom = memento?.canvasZoom ?? 1;
-    _fitted = memento?.canvasZoom != null;
-    _pendingFocus = widget.initialAnchor;
-    _session.addListener(_onSession);
-    unawaited(_session.load(widget.load));
+    _anchor = widget.initialAnchor;
+    _start(widget.initialMemento);
+    // Android may end the process in the background: what is not saved yet
+    // goes now, and the file is looked at again on the way back.
+    _lifecycle = AppLifecycleListener(
+      onHide: () => _open.session.saveInBackground(),
+      onPause: () => _open.session.saveInBackground(),
+      onResume: _reload,
+    );
   }
 
-  void _onSession() {
+  void _start(NoteMemento? memento) {
+    _placed = memento?.canvasZoom != null;
+    final open = _open = WhiteboardWorkings(
+      path: widget.path,
+      viewport: WhiteboardViewport(
+        place: Offset(memento?.canvasX ?? 0, memento?.canvasY ?? 0),
+        zoom: memento?.canvasZoom ?? 1,
+      ),
+      services: () => widget.services,
+      root: () => widget.root,
+      libraryPath: () => widget.libraryPath,
+      attachmentsFolder: () => widget.attachmentsFolder,
+      context: () => mounted ? context : null,
+      write: _write,
+      onNotice: _onNotice,
+      openPanel: _openPanel,
+    );
+    _menuKey = GlobalKey();
+    _keyboard = WhiteboardKeyboard(
+      controller: open.controller,
+      adding: open.adding,
+      flows: open.flows,
+      onFit: _fit,
+      openMenu: () {
+        final menu = _menuKey.currentState;
+        menu?.showButtonMenu();
+        return menu != null;
+      },
+      toBars: _focus.toBars,
+      tools: () => _open.toolsKey.currentContext,
+    );
+    open.controller.addListener(_changed);
+    open.controller.selection.addListener(_changed);
+    open.viewport.addListener(_rememberSoon);
+    unawaited(open.session.load(widget.load));
+  }
+
+  void _onNotice(WhiteboardNotice notice) {
     if (!mounted) return;
-    final doc = _session.document;
-    if (doc != null) {
-      _index = WhiteboardIndex(doc.nodes);
-      _nodesById
-        ..clear()
-        ..addEntries(doc.nodes.map((node) => MapEntry(node.id, node)));
-      _fullReady.retainAll(doc.nodes.map((node) => node.id));
-      if (_editingId != null && doc.node(_editingId!) == null) {
-        _editingId = null;
-      }
-    }
-    setState(() {});
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      whiteboardNoticeBar(
+        notice,
+        path: widget.path,
+        retry: _open.session.retry,
+      ),
+    );
   }
 
-  bool get _isEditing =>
-      widget.services.features?.value.isOn(LibraryFeature.whiteboards) ?? true;
+  void _stop(void Function(NoteMemento memento)? onMemento) {
+    _remembering?.cancel();
+    onMemento?.call(_memento());
+    _open.close();
+    // Not yet in the middle of a build: what draws it may still listen.
+    final viewport = _open.viewport;
+    WidgetsBinding.instance.addPostFrameCallback((_) => viewport.dispose());
+  }
 
   @override
   void didUpdateWidget(WhiteboardPane oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.initialAnchor != null &&
-        (widget.initialAnchor != oldWidget.initialAnchor ||
-            widget.anchorRequests != oldWidget.anchorRequests)) {
-      _pendingFocus = widget.initialAnchor;
+    final old = oldWidget;
+    _open.session.services = widget.services;
+    final from = widget.movedFrom;
+    if (old.path != widget.path && from != null && p.equals(from, old.path)) {
+      _open.moved(widget.path);
+    } else if (old.path != widget.path) {
+      // The phone shows one file after another in the same pane.
+      _stop(old.onMemento);
+      _anchor = widget.initialAnchor;
+      _list = false;
+      _start(widget.initialMemento);
+    } else if (old.reloadToken != widget.reloadToken) {
+      _reload();
     }
-    if (widget.reloadToken != oldWidget.reloadToken && !_session.dirty) {
-      unawaited(_session.load(widget.load));
+    if (old.services.linkSource != widget.services.linkSource ||
+        old.services.libraryRoot != widget.services.libraryRoot) {
+      _open.lookAnew();
+    }
+    if (widget.initialAnchor != old.initialAnchor ||
+        widget.anchorRequests != old.anchorRequests) {
+      _anchor = widget.initialAnchor;
+      // The List has no place to show it.
+      if (_anchor != null) _list = false;
     }
   }
 
   @override
   void dispose() {
-    _rememberTimer?.cancel();
-    _session.removeListener(_onSession);
-    widget.onMemento?.call(_currentMemento());
-    _focusNode.dispose();
-    _session.close();
-    _sources.dispose();
+    _lifecycle.dispose();
+    _stop(widget.onMemento);
+    _focus.dispose();
     super.dispose();
   }
 
-  NoteMemento _currentMemento() => (_memento ?? const NoteMemento()).copyWith(
-    canvasX: _view.dx,
-    canvasY: _view.dy,
-    canvasZoom: _zoom,
-  );
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  /// Looks at the file again.
+  void _reload() => unawaited(_open.session.reload());
+
+  NoteMemento _memento() =>
+      (widget.initialMemento ?? const NoteMemento()).copyWith(
+        canvasX: _open.viewport.place.dx,
+        canvasY: _open.viewport.place.dy,
+        canvasZoom: _open.viewport.zoom,
+      );
 
   void _rememberSoon() {
-    _rememberTimer?.cancel();
-    _rememberTimer = Timer(const Duration(milliseconds: 250), () {
-      if (!mounted) return;
-      widget.onMemento?.call(_currentMemento());
+    _remembering?.cancel();
+    _remembering = Timer(const Duration(milliseconds: 250), () {
+      if (mounted) widget.onMemento?.call(_memento());
     });
   }
 
-  void _refresh(VoidCallback fn) => setState(fn);
+  void _fit() => _open.viewport.fit(
+    _open.controller.scene?.bounds,
+    // The bar at the foot covers nothing.
+    margin: const EdgeInsets.fromLTRB(48, 48, 48, 96),
+  );
 
-  void _fit(Size viewport) {
-    final doc = _session.document;
-    if (doc == null) return;
-    final fit = whiteboardFit(doc.nodes, viewport, least: _minZoom);
-    _view = fit.view;
-    _zoom = fit.zoom;
-  }
-
-  void _onScaleStart(ScaleStartDetails details) {
-    _startView = _view;
-    _startZoom = _zoom;
-    _startFocal = details.localFocalPoint;
-  }
-
-  void _onScaleUpdate(ScaleUpdateDetails details) {
-    if (_dragCandidate != null ||
-        _resizeId != null ||
-        _dragIds.isNotEmpty ||
-        _connectPointer != null) {
-      return;
+  /// Shows the library's files beside the surface, or puts them away: false
+  /// where they do not fit.
+  bool _openPanel() {
+    if (_list || !_roomBeside || widget.services.findNotes == null) {
+      return false;
     }
-    final zoom = (_startZoom * details.scale).clamp(_minZoom, _maxZoom);
-    final world = _startView + _startFocal / _startZoom;
-    final view = world - details.localFocalPoint / zoom;
-    setState(() {
-      _zoom = zoom;
-      _view = view;
-    });
-    _rememberSoon();
+    _panel ? _closePanel() : setState(() => _panel = true);
+    return true;
   }
 
-  void _onPointerSignal(PointerSignalEvent event) {
-    if (event is! PointerScrollEvent) return;
-    final pressed =
-        HardwareKeyboard.instance.isControlPressed ||
-        HardwareKeyboard.instance.isMetaPressed;
-    if (pressed) {
-      final world = _view + event.localPosition / _zoom;
-      final factor = math.exp(-event.scrollDelta.dy * 0.0015);
-      final zoom = (_zoom * factor).clamp(_minZoom, _maxZoom);
-      setState(() {
-        _zoom = zoom;
-        _view = world - event.localPosition / zoom;
-      });
-    } else {
-      setState(() {
-        _view += event.scrollDelta / _zoom;
-      });
+  void _closePanel() {
+    setState(() => _panel = false);
+    _focus.surface.requestFocus();
+  }
+
+  // The shell's.
+
+  @override
+  bool get canAttach => widget.root != null && _open.controller.scene != null;
+
+  @override
+  Future<bool> attachFiles(List<String> paths) => _open.adding.attach(paths);
+
+  @override
+  void takeFocus() => _focus.surface.requestFocus();
+
+  // The keyboard.
+
+  /// The keys that work wherever the keyboard is in the pane, but in a text
+  /// being written: there they are the text's.
+  KeyEventResult _paneKey(FocusNode node, KeyEvent event) {
+    final typing =
+        FocusManager.instance.primaryFocus?.context
+            ?.findAncestorWidgetOfExactType<EditableText>() !=
+        null;
+    if (typing || _focus.surface.hasPrimaryFocus) {
+      return KeyEventResult.ignored;
     }
-    _rememberSoon();
-  }
-
-  Future<void> _editText(WhiteboardNode node) async {
-    if (!node.isText) return;
-    _fullReady.add(node.id);
-    _startInlineEditor(node);
-  }
-
-  Future<void> _editTextDialog(WhiteboardNode node) async {
-    final value = await showDialog<String>(
-      context: context,
-      builder: (context) => WhiteboardTextCardDialog(
-        text: node.text ?? '',
-        suggester: widget.services.wikilinkSuggester,
-      ),
+    final keys = HardwareKeyboard.instance;
+    final command = whiteboardKeyCommand(
+      event,
+      control: keys.isControlPressed || keys.isMetaPressed,
+      shift: keys.isShiftPressed,
+      alt: keys.isAltPressed,
     );
-    if (value == null || !mounted) return;
-    try {
-      _session.edit(setNodeFields(_session.text!, node.id, {'text': value}));
-    } on WhiteboardEditException {
-      // The card went or is repeated: nothing to change.
+    switch (command) {
+      case WhiteboardKeyCommand.undo || WhiteboardKeyCommand.redo:
+        return _keyboard.handle(event);
+      case WhiteboardKeyCommand.leave || WhiteboardKeyCommand.bars:
+        if (_open.controller.selection.connecting != null) {
+          _open.controller.selection.stopConnecting();
+        }
+        if (_list) return KeyEventResult.ignored;
+        _focus.surface.requestFocus();
+        return KeyEventResult.handled;
+      case _:
+        return KeyEventResult.ignored;
     }
   }
 
-  Future<void> _addTextCard({Offset? at}) async {
-    final doc = _session.document;
-    final index = _index;
-    if (doc == null || index == null) return;
-    final id = freshWhiteboardId(doc, 'text');
-    final center = at ?? _view + const Offset(200, 140);
-    try {
-      final next = addNode(
-        _session.text!,
-        WhiteboardNode(
-          id: id,
-          type: 'text',
-          text: '',
-          x: center.dx.floorToDouble(),
-          y: center.dy.floorToDouble(),
-          width: 220,
-          height: 110,
-        ),
-      );
-      _session.edit(next);
-      final node = _session.document?.node(id);
-      if (node != null && mounted) await _editText(node);
-    } on WhiteboardEditException {
-      // Nothing added.
-    }
+  KeyEventResult _onSurfaceKey(FocusNode node, KeyEvent event) =>
+      node.hasPrimaryFocus ? _keyboard.handle(event) : KeyEventResult.ignored;
+
+  /// Opens a text card to be written in, where it is shown.
+  void _write(String id) {
+    if (!_list) return _open.controller.startWriting(id);
+    final node = _open.controller.scene?.nodes[id];
+    if (node != null) unawaited(_open.flows.editText(node));
   }
+
+  void _doneWriting() {
+    // Escape leaves the text for its card; a press elsewhere has already said
+    // where the keyboard goes.
+    final had = _focus.editor.hasFocus;
+    _open.controller.selection.stopEditing();
+    if (had) _focus.surface.requestFocus();
+  }
+
+  // The pane.
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final features = widget.services.features?.value ?? const Features();
     if (!isWhiteboardFile(widget.libraryPath, features)) {
       return const SizedBox.shrink();
     }
-    if (_session.unread case final unread?) {
-      return WhiteboardUnreadableView(
-        unread: unread,
-        onHistory: widget.onHistory,
-      );
-    }
-    final doc = _session.document;
-    if (doc == null) {
-      return const Center(
-        key: Key('whiteboard-loading'),
-        child: CircularProgressIndicator(),
-      );
-    }
-    if (_listMode) {
-      return Stack(
-        key: const Key('whiteboard-list-mode'),
-        fit: StackFit.expand,
-        children: [
-          Positioned.fill(
-            child: WhiteboardListView(
-              doc: doc,
-              onOpen: _openFromList,
-              onEdit: (node) => unawaited(_editTextDialog(node)),
-              onDelete: _deleteNode,
-              onConnect: _connectFromList,
-              onMove: (node) => unawaited(_moveToGroupPrompt(node)),
-              connectFrom: _connectFrom,
-              sources: _sources,
-            ),
-          ),
-          if (_connectFrom != null) _connectPrompt(),
-          if (_isEditing)
-            Positioned(
-              left: 12,
-              right: 12,
-              bottom: 12,
-              child: Center(child: _buildToolbar()),
-            ),
-        ],
-      );
-    }
+    final scene = _open.controller.scene;
+    final unread = _open.session.unread;
+    final touch = thumbDense(Theme.of(context));
     return LayoutBuilder(
       builder: (context, constraints) {
-        final size = Size(constraints.maxWidth, constraints.maxHeight);
-        if (!_fitted && size.width > 0 && size.height > 0) {
-          _fitted = true;
-          _fit(size);
-        }
-        if (_pendingFocus case final id?) {
-          final node = _nodesById[id];
-          if (node != null) {
-            _selection = {id};
-            _view = Offset(
-              node.x + node.width / 2 - size.width / _zoom / 2,
-              node.y + node.height / 2 - size.height / _zoom / 2,
-            );
-            _rememberSoon();
-          }
-          _pendingFocus = null;
-        }
-        final visibleWorld = Rect.fromLTWH(
-          _view.dx,
-          _view.dy,
-          size.width / _zoom,
-          size.height / _zoom,
-        ).inflate(64 / _zoom);
-        final visible = _index?.visible(visibleWorld) ?? const [];
-        _scheduleFullLayout(visible);
-        final order = {
-          for (var i = 0; i < doc.nodes.length; i++) doc.nodes[i].id: i,
-        };
-        final groups = [
-          for (final node in visible)
-            if (node.isGroup) node,
-        ];
-        final cards = [
-          for (final node in visible)
-            if (!node.isGroup) node,
-        ]..sort((a, b) => (order[b.id] ?? 0).compareTo(order[a.id] ?? 0));
-        final detail = _zoom < 0.35
-            ? WhiteboardCardDetail.patch
-            : _zoom < 0.75
-            ? WhiteboardCardDetail.title
-            : WhiteboardCardDetail.full;
-        return DragTarget<List<String>>(
-          onWillAcceptWithDetails: (details) => details.data.isNotEmpty,
-          onAcceptWithDetails: (details) => _acceptDropped(details.data),
-          builder: (context, _, _) => Focus(
-            focusNode: _focusNode,
-            autofocus: true,
-            onKeyEvent: _onKey,
-            child: Listener(
-              onPointerDown: (_) => _focusNode.requestFocus(),
-              child: KeyedSubtree(
-                key: const Key('whiteboard-pane'),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Positioned.fill(
-                      child: CustomPaint(
-                        key: const Key('whiteboard-background'),
-                        painter: WhiteboardBackgroundPainter(
-                          view: _view,
-                          zoom: _zoom,
-                          grid: theme.colorScheme.outlineVariant.withValues(
-                            alpha: 0.45,
-                          ),
-                          surface: theme.colorScheme.surface,
-                        ),
-                      ),
+        final narrow = constraints.maxWidth < _narrow;
+        _roomBeside = !touch && constraints.maxWidth >= _besideRoom;
+        return Focus(
+          focusNode: _focus.pane,
+          onKeyEvent: _paneKey,
+          child: FocusTraversalGroup(
+            policy: OrderedTraversalPolicy(),
+            child: Column(
+              children: [
+                if (unread != null || scene == null)
+                  // The file's menu stays within reach.
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: widget.actions,
+                  )
+                else
+                  WhiteboardFocus.ordered(
+                    5,
+                    WhiteboardTopBar(
+                      open: _open,
+                      list: _list,
+                      onList: _showList,
+                      touch: touch,
+                      narrow: narrow,
+                      onFit: _fit,
+                      actions: widget.actions,
                     ),
-                    for (final group in _orderedGroups(groups))
-                      _placed(
-                        group,
-                        detail,
-                        WhiteboardCardView(
-                          node: group,
-                          detail: group.height * _zoom < 60
-                              ? WhiteboardCardDetail.patch
-                              : detail == WhiteboardCardDetail.patch
-                              ? WhiteboardCardDetail.patch
-                              : WhiteboardCardDetail.title,
-                          onOpen: () => unawaited(_onCardTap(group)),
-                          root: widget.root,
-                          services: widget.services,
-                          sources: _sources,
-                          zoom: _zoom,
-                          selected: _selection.contains(group.id),
-                        ),
-                        selected: _selection.contains(group.id),
-                      ),
-                    Positioned.fill(
-                      child: IgnorePointer(
-                        child: CustomPaint(
-                          key: const Key('whiteboard-arrows'),
-                          painter: WhiteboardArrowsPainter(
-                            edges: doc.edges,
-                            nodes: {
-                              ..._nodesById,
-                              for (final node in doc.nodes) node.id: node,
-                            },
-                            view: _view,
-                            zoom: _zoom,
-                            defaultColor: theme.colorScheme.onSurfaceVariant,
-                            labelColor: theme.colorScheme.onSurface,
+                  ),
+                Expanded(
+                  child: unread != null
+                      ? WhiteboardUnreadableView(
+                          unread: unread,
+                          onHistory: widget.onHistory,
+                        )
+                      : scene == null
+                      ? const Center(
+                          key: Key('whiteboard-loading'),
+                          child: CircularProgressIndicator(),
+                        )
+                      : _list
+                      ? _asList(scene, touch: touch)
+                      : _besidePanel(
+                          WhiteboardSurfaceView(
+                            open: _open,
+                            scene: scene,
+                            surface: (size) =>
+                                _surface(scene, size, touch: touch),
+                            focus: _focus,
+                            onKey: _onSurfaceKey,
+                            onFit: _fit,
+                            menuKey: _menuKey,
+                            active: widget.active,
+                            touch: touch,
+                            narrow: narrow,
                           ),
                         ),
-                      ),
-                    ),
-                    Positioned.fill(
-                      child: Listener(
-                        onPointerSignal: _onPointerSignal,
-                        onPointerDown: _onSurfacePointerDown,
-                        onPointerMove: _onSurfacePointerMove,
-                        onPointerUp: _onSurfacePointerUp,
-                        onPointerCancel: _onSurfacePointerCancel,
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: _clearSelection,
-                          onScaleStart: _onScaleStart,
-                          onScaleUpdate: _onScaleUpdate,
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              for (final card in cards)
-                                _placed(
-                                  card,
-                                  detail,
-                                  card.id == _editingId && card.isText
-                                      ? WhiteboardInlineEditor(
-                                          nodeId: card.id,
-                                          initialText: card.text ?? '',
-                                          onChanged: (value) =>
-                                              _inlineChanged(card.id, value),
-                                          onDone: _endInlineEditing,
-                                          suggester:
-                                              widget.services.wikilinkSuggester,
-                                        )
-                                      : WhiteboardCardView(
-                                          node: card,
-                                          detail: _cardDetail(card, detail),
-                                          onOpen: () =>
-                                              unawaited(_onCardTap(card)),
-                                          root: widget.root,
-                                          services: widget.services,
-                                          sources: _sources,
-                                          zoom: _zoom,
-                                          selected: _selection.contains(
-                                            card.id,
-                                          ),
-                                          onLookFor: () =>
-                                              unawaited(_lookForCard(card)),
-                                        ),
-                                  selected: _selection.contains(card.id),
-                                ),
-                              ..._resizeHandles(theme),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (doc.nodes.isEmpty)
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: Center(
-                            child: Text(
-                              AppStrings.whiteboardEmpty,
-                              key: const Key('whiteboard-empty'),
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    if (_connectFrom != null) _connectPrompt(),
-                    if (_isEditing)
-                      Positioned(
-                        left: 12,
-                        right: 12,
-                        bottom: 12,
-                        child: Center(child: _buildToolbar()),
-                      ),
-                  ],
                 ),
-              ),
+              ],
             ),
           ),
         );
@@ -563,85 +425,97 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     );
   }
 
-  List<WhiteboardNode> _orderedGroups(List<WhiteboardNode> groups) =>
-      [...groups]
-        ..sort((a, b) => (b.width * b.height).compareTo(a.width * a.height));
+  Widget _besidePanel(Widget surface) => Row(
+    children: [
+      Expanded(child: surface),
+      if (_panel && _roomBeside) ...[
+        const VerticalDivider(width: 1),
+        WhiteboardFocus.ordered(
+          6,
+          WhiteboardSidePanel(open: _open, onClose: _closePanel),
+        ),
+      ],
+    ],
+  );
 
-  WhiteboardCardDetail _cardDetail(
-    WhiteboardNode card,
-    WhiteboardCardDetail detail,
-  ) {
-    if (detail != WhiteboardCardDetail.full) return detail;
-    if (_fullReady.contains(card.id)) return detail;
-    return WhiteboardCardDetail.title;
+  void _showList(bool list) {
+    if (list == _list) return;
+    _open.controller.selection
+      ..stopEditing()
+      ..stopConnecting();
+    setState(() => _list = list);
   }
 
-  void _scheduleFullLayout(List<WhiteboardNode> visible) {
-    if (_zoom < 0.75 || _layoutBudgetScheduled) return;
-    final waiting = [
-      for (final node in visible)
-        if (!node.isGroup && !_fullReady.contains(node.id)) node,
-    ];
-    if (waiting.isEmpty) return;
-    _layoutBudgetScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _layoutBudgetScheduled = false;
-      if (!mounted) return;
-      final add = waiting.take(4).map((node) => node.id).toList();
-      if (add.isEmpty) return;
-      setState(() => _fullReady.addAll(add));
-    });
-  }
-
-  Widget _placed(
-    WhiteboardNode node,
-    WhiteboardCardDetail detail,
-    Widget child, {
-    bool selected = false,
-  }) {
-    final geo = _previewGeometry(node);
-    final left = (geo.x - _view.dx) * _zoom;
-    final top = (geo.y - _view.dy) * _zoom;
-    final scaledWidth = geo.width * _zoom;
-    final scaledHeight = geo.height * _zoom;
-    final width = scaledWidth < 1 ? 1.0 : scaledWidth;
-    final height = scaledHeight < 1 ? 1.0 : scaledHeight;
-    final Widget body = detail == WhiteboardCardDetail.patch
-        ? DecoratedBox(
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(8),
+  Widget _asList(WhiteboardScene scene, {required bool touch}) {
+    final controller = _open.controller;
+    final connecting = controller.selection.connecting;
+    return Stack(
+      key: const Key('whiteboard-list-mode'),
+      fit: StackFit.expand,
+      children: [
+        Padding(
+          // The last row clears the bar.
+          padding: const EdgeInsets.only(bottom: 72),
+          child: WhiteboardListView(
+            doc: scene.document,
+            onOpen: (node) => node.isText
+                ? _open.flows.editText(node)
+                : _open.flows.open(node),
+            onEdit: _open.flows.editText,
+            onDelete: (node) => controller.commands.delete(node.id),
+            onConnect: (node) => connecting == null
+                ? controller.selection.connect(node.id)
+                : controller.finishConnecting(node.id),
+            onMove: _open.flows.moveToGroup,
+            onRenameGroup: _open.flows.nameGroup,
+            onDeleteGroup: (group) => controller.commands.delete(group.id),
+            onAdd: (group) => _open.adding.askWhatToAdd(
+              from: touch ? null : _open.toolsKey.currentContext,
+              into: group,
             ),
-            child: child is WhiteboardCardView && child.node.isGroup
-                ? child
-                : const SizedBox.expand(),
-          )
-        : FittedBox(
-            fit: BoxFit.fill,
-            alignment: AlignmentDirectional.topStart,
-            child: SizedBox(width: geo.width, height: geo.height, child: child),
-          );
-    return Positioned(
-      key: ValueKey('placed-${node.id}'),
-      left: left,
-      top: top,
-      width: width,
-      height: height,
-      child: body,
+            sources: _open.sources,
+            connectFrom: connecting?.from,
+          ),
+        ),
+        WhiteboardConnecting(open: _open, scene: scene),
+        if (touch)
+          WhiteboardAddButton(open: _open)
+        else
+          WhiteboardFoot(open: _open),
+      ],
     );
   }
 
-  void _zoomBy(double factor) {
-    final box = context.findRenderObject() as RenderBox?;
-    final center = box == null
-        ? const Offset(200, 200)
-        : box.size.center(Offset.zero);
-    final world = _view + center / _zoom;
-    final zoom = (_zoom * factor).clamp(_minZoom, _maxZoom);
-    setState(() {
-      _zoom = zoom;
-      _view = world - center / zoom;
-    });
-    _rememberSoon();
+  Widget _surface(WhiteboardScene scene, Size size, {required bool touch}) {
+    if (size.isEmpty) return const SizedBox.shrink();
+    final viewport = _open.viewport;
+    final resized = !viewport.size.isEmpty && viewport.size != size;
+    viewport.layOut(size);
+    // Nothing draws the view yet the first time it has a size.
+    if (!_placed) {
+      _placed = true;
+      _fit();
+    }
+    final writing = _open.controller.selection.editing != null;
+    if (_anchor != null || (resized && writing)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final anchor = _anchor;
+        _anchor = null;
+        // The keyboard of a phone came up over the text being written.
+        anchor == null
+            ? _open.controller.reveal()
+            : _open.controller.goTo(anchor);
+      });
+    }
+    return WhiteboardSurface(
+      open: _open,
+      scene: scene,
+      root: widget.root,
+      services: widget.services,
+      touch: touch,
+      focus: _focus,
+      onEditorDone: _doneWriting,
+    );
   }
 }

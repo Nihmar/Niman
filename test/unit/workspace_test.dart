@@ -245,6 +245,15 @@ void main() {
       expect(back.scrollFraction, 0.25);
     });
 
+    test('a whiteboard left above or to the left of its origin comes back', () {
+      const memento = NoteMemento(canvasX: -320.5, canvasY: -48, canvasZoom: 2);
+      final back = NoteMemento.fromJson(
+        jsonDecode(jsonEncode(memento.toJson())),
+      );
+      expect(back, memento);
+      expect(NoteMemento.fromJson(const {'canvasX': 'far'}).canvasX, isNull);
+    });
+
     test('a memento written with pixels still decodes, and says so', () {
       final old = NoteMemento.fromJson(const {
         'base': 3,
@@ -316,13 +325,6 @@ void main() {
   });
 
   group('where a note was left', () {
-    test('a whiteboard left above and to the left of its origin comes back '
-        'there', () {
-      const left = NoteMemento(canvasX: -640, canvasY: -48.5, canvasZoom: 0.5);
-      final stored = jsonDecode(jsonEncode(left.toJson()));
-      expect(NoteMemento.fromJson(stored), left);
-    });
-
     // #1075: an editor torn down before it was laid out hands in a memento
     // that cannot say where it was scrolled.
     test('a memento without a scroll keeps the one the tab had', () {

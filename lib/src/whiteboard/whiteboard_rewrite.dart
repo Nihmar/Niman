@@ -199,18 +199,12 @@ Iterable<String> _textsOf(WhiteboardDocument doc) => [
 ];
 
 /// [text] with the fields of [changes], by the id of their card; null when
-/// nothing changed. The one place the edits are made.
+/// nothing changed. An id written twice says neither which card it is: both
+/// stay.
 String? withWhiteboardFields(
   String text,
   Map<String, Map<String, Object?>> changes,
 ) {
-  var result = text;
-  for (final MapEntry(key: id, value: fields) in changes.entries) {
-    try {
-      result = setNodeFields(result, id, fields);
-    } on WhiteboardEditException {
-      // An id written twice says neither which card it is: both stay.
-    }
-  }
+  final result = setNodesFields(text, changes);
   return result == text ? null : result;
 }

@@ -6550,6 +6550,22 @@ final class FrenchStrings extends Strings {
   @override
   String get whiteboardUnreadable => 'Ce tableau blanc n’a pas pu être lu.';
   @override
+  String whiteboardKeptTwice(String name) =>
+      '"$name": a text was changed in two places. Both are kept, side by '
+      'side.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Another program changed this whiteboard. That version is kept in '
+      'History.';
+  @override
+  String get whiteboardSaveFailed =>
+      'This whiteboard could not be saved. Niman will try again.';
+  @override
+  String get whiteboardGone =>
+      'This whiteboard is no longer on disk. What it holds is kept here.';
+  @override
+  String get whiteboardSaveAgain => 'Save again';
+  @override
   String get whiteboardAddText => 'Ajouter une carte de texte';
   @override
   String get whiteboardFit => 'Ajuster à l’écran';
@@ -6585,7 +6601,7 @@ final class FrenchStrings extends Strings {
   @override
   String get whiteboardAddHere => 'Add in the middle of the screen';
   @override
-  String get whiteboardAddLibraryNote => 'Note of the library';
+  String get whiteboardAddLibraryNote => 'Note or file of the library';
   @override
   String get whiteboardAddSystemFile => 'Picture or file';
   @override
@@ -6635,6 +6651,43 @@ final class FrenchStrings extends Strings {
       'This address is not a web page. Another app will open it:';
   @override
   String get whiteboardConnectPrompt => 'Tap the card it leads to';
+  @override
+  String get whiteboardAddCard => 'Add';
+  @override
+  String get whiteboardGroupName => 'Name of the group';
+  @override
+  String get whiteboardArrowLabel => 'Label of the arrow';
+  @override
+  String whiteboardArrowFromTo(String from, String to) =>
+      'Arrow from “$from” to “$to”';
+  @override
+  String get whiteboardArrowHeadStart => 'Head at the start';
+  @override
+  String get whiteboardArrowHeadEnd => 'Head at the end';
+  @override
+  String get whiteboardConnect => 'Connect';
+  @override
+  String whiteboardConnectFrom(String name) => 'From “$name”';
+  @override
+  String get whiteboardBringToFront => 'Bring to front';
+  @override
+  String get whiteboardSendToBack => 'Send to back';
+  @override
+  String get whiteboardTurnIntoNote => 'Turn into a note';
+  @override
+  String get whiteboardCopyCards => 'Copy the cards';
+  @override
+  String get whiteboardPaste => 'Paste';
+  @override
+  String get whiteboardColorCyan => 'Cyan';
+  @override
+  String get whiteboardZoomTo100 => 'Zoom to 100%';
+  @override
+  String get whiteboardNameNewNote => 'Name of the note';
+  @override
+  String get whiteboardWebAddress => 'Address of the page';
+  @override
+  String get whiteboardSelectionLabel => 'What is selected';
   @override
   String get kanbanColumnTodo => 'À faire';
   @override

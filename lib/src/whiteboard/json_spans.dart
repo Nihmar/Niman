@@ -12,10 +12,10 @@ library;
 sealed class JsonSpanned {
   const new(this.start, this.end);
 
-  /// Offset of the first byte of the value.
+  /// Offset of the first character of the value.
   final int start;
 
-  /// Offset just past the last byte of the value.
+  /// Offset just past the last character of the value.
   final int end;
 }
 
@@ -135,6 +135,8 @@ final class _JsonSpanParser {
   static const int _maxDepth = 256;
 
   JsonSpanned parse() {
+    // A byte order mark is the file's, not the document's.
+    if (text.startsWith('\u{FEFF}')) _at = 1;
     _skipWhitespace();
     if (_at >= _length) _fail('empty JSON document');
     final value = _value(0);
@@ -277,8 +279,18 @@ final class _JsonSpanParser {
   JsonSpannedString _string() {
     final start = _at;
     _at++; // opening quote
-    final out = StringBuffer();
     var chunk = _at;
+    // Most strings have no escape: they are the text itself.
+    while (_at < _length) {
+      final code = text.codeUnitAt(_at);
+      if (code == 0x22) {
+        final plain = text.substring(chunk, _at++);
+        return JsonSpannedString(start, _at, plain);
+      }
+      if (code == 0x5C || code < 0x20) break;
+      _at++;
+    }
+    final out = StringBuffer();
     while (_at < _length) {
       final code = text.codeUnitAt(_at);
       if (code == 0x22) {
@@ -313,10 +325,11 @@ final class _JsonSpanParser {
           out.writeCharCode(0x09);
         case 0x75:
           if (_at + 4 > _length) _fail(r'a short \u escape');
-          final hex = text.substring(_at, _at + 4);
-          final value = int.tryParse(hex, radix: 16);
-          if (value == null || hex.contains(RegExp('[^0-9a-fA-F]'))) {
-            _fail(r'a bad \u escape');
+          var value = 0;
+          for (var i = _at; i < _at + 4; i++) {
+            final digit = _hexDigit(text.codeUnitAt(i));
+            if (digit < 0) _fail(r'a bad \u escape');
+            value = value << 4 | digit;
           }
           out.writeCharCode(value);
           _at += 4;
@@ -379,6 +392,13 @@ final class _JsonSpanParser {
     }
     return JsonSpannedNumber(start, _at, value);
   }
+
+  static int _hexDigit(int code) => switch (code) {
+    >= 0x30 && <= 0x39 => code - 0x30,
+    >= 0x41 && <= 0x46 => code - 0x37,
+    >= 0x61 && <= 0x66 => code - 0x57,
+    _ => -1,
+  };
 
   static bool _isDigit(int code) => code >= 0x30 && code <= 0x39;
 }

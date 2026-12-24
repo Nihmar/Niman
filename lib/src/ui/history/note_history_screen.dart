@@ -5,6 +5,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/theme_tokens.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/ui/diff/diff_view.dart';
 import 'package:niman/src/ui/history/history_labels.dart';
 import 'package:niman/src/ui/history/note_version_screen.dart';
@@ -29,6 +30,7 @@ final class NoteHistoryScreen extends StatefulWidget {
     required this.ops,
     required this.path,
     required this.limit,
+    this.links,
     this.window,
     this.now = DateTime.now,
     this.compute = computeDiff,
@@ -43,6 +45,9 @@ final class NoteHistoryScreen extends StatefulWidget {
 
   /// How many versions the library keeps.
   final int limit;
+
+  /// Where the cards of a whiteboard find their files; null looks for none.
+  final LibraryLinks? links;
 
   /// The window this page runs in, when it has one (#712): a custom title
   /// bar is drawn over the page, so the window keeps its drag area and its
@@ -141,6 +146,7 @@ final class _NoteHistoryScreenState extends State<NoteHistoryScreen> {
           ops: widget.ops,
           path: widget.path,
           version: version,
+          links: widget.links,
           window: widget.window,
           now: widget.now,
           compute: widget.compute,

@@ -137,6 +137,9 @@ throw one copy away.
   line*, and a whiteboard answers yes and no.
 - A file changed on disk while it is open is read again when nothing is unsaved.
   Otherwise the two are merged as [two devices are](#two-devices-1613).
+  Either way undo starts again: each step holds the whole text of before, so a
+  step back would take the other change away with it. A save looks at the file in
+  its own turn of writing, and never brings back one that was deleted.
 
 ### The surface (#1609)
 

@@ -105,6 +105,14 @@ final class WhiteboardCardSources {
     return (await _resolve({written}, links))[written];
   }
 
+  /// The library-relative paths of the files named as [written], those the
+  /// library has.
+  Future<Set<String>> pathsOf(Set<String> written) async {
+    final links = _links;
+    if (links == null || written.isEmpty) return written;
+    return {...(await _resolve(written, links)).values};
+  }
+
   /// Looked for as the index does, so a card opens the file its link goes to.
   Future<Map<String, String>> _resolve(
     Set<String> written,

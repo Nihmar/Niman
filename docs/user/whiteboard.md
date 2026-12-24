@@ -17,8 +17,8 @@ empty `.canvas` file with two empty arrays:
 
 ```json
 {
-  "nodes": [],
-  "edges": []
+	"nodes":[],
+	"edges":[]
 }
 ```
 
@@ -51,39 +51,84 @@ area it covers, with its name at the corner.
   kind is shown whole and asked about first.
 - A card whose file the library does not have is dashed and says **Note not
   found** or **File not found**; **Look for it** chooses the file again.
-- **Groups** sit behind the cards inside them; drag one to move its cards too.
-  A group can have a picture behind it, as the file says: filling it, shown
-  whole or repeated.
-- **Arrows** are drawn under the cards with their labels and colours. Select a
-  card and drag from a point on its edge to another card, or use **Connect**
-  in the bar and tap the second card; on the List the arrows are written out
-  under the card they touch.
+- **Groups** lie under the cards, the larger ones lower. A tap on a group's name
+  or on its bare area selects it, and it moves with everything inside it, the
+  groups within it too. A group can have a picture behind it, as the file says:
+  filling it, shown whole or repeated.
+- **Arrows** run from the side of a card to the side of another, under the
+  cards, and follow them while they are dragged. A tap near the line selects
+  one, to give it a **label**, a **colour** and a **head** at the start or at
+  the end, or to delete it.
 
-**Add text card**, **Add note**, **Add link** and **Add group** at the foot add
-cards in the middle of the view; a double tap on bare surface adds a text card
-there, dragging a row from the tree adds it, and pasting text adds a card with
-it. A selected card is dragged (snapping to the grid; hold `Alt` to move
-freely), resized from its corner points, coloured, brought to the front or
-sent to the back, copied into a note with **Turn into a note**, and deleted.
-Several cards are selected with `Ctrl`/`Cmd` and a tap.
+### Adding cards
 
-The **keyboard** does the same: `Tab` moves through the cards in reading order,
-the arrow keys move the selected cards (`Shift` for one unit), `Delete` removes
-them, `Ctrl`/`Cmd`+`Z` undoes and `Ctrl`/`Cmd`+`Shift`+`Z` (or `Y`) redoes.
-**Undo** and **Redo** in the bar do the same.
+The bar at the foot — the **Add** button on a phone and a tablet — adds a text
+card, a note or a file of the library, a new note, a picture or a file of the
+device, a web page and a group. The card goes in the middle of what is on
+screen, on the grid. A group is put around the cards that are selected and asks
+its name.
 
-On a phone and a tablet a **tap selects** a card, and only the selected card is
-dragged; one finger on the bare surface moves the view and two fingers zoom.
-The commands of the selected card are in the bar at the bottom. The **List**
-button shows the same whiteboard by group: each card once, under the innermost
-group it is in, in reading order, with the arrows that leave it and those that
-reach it written out. A card there can be opened, edited, connected, moved to
-another group or deleted.
+Two taps on the bare surface write a text card there. A row of the tree dropped
+on the whiteboard is a card where it lands; folders are left out. A file of the
+system dropped on the window is copied into the library and its card goes in the
+middle. **Paste** takes files and pictures, a web address, a text, and cards
+copied from a whiteboard: Niman copies them as JSON Canvas, with the arrows
+between them.
 
 Choosing a file of the library, for a new card or for one whose file is gone,
 finds notes and any other file by name. The files changed last are listed
 before anything is typed, those already on the whiteboard are marked, and the
-arrow keys and `Enter` choose one.
+arrow keys and `Enter` choose one. On a desktop the list stays open beside the
+surface, where there is room: a click on a file puts its card in the middle, and
+a file dragged from it goes where it is dropped.
+
+### Changing them
+
+The commands of what is selected are beside it on a desktop, in a bar at the
+bottom on a phone and a tablet; on a phone the bar takes the place of the
+**Add** button. **More actions** has the rest: bring to the front, send to the
+back, turn into a note, copy, delete.
+
+Drag a selected card to move it and one of its corners to resize it; both keep
+to the grid, and `Alt` frees them. Several cards dragged together keep their
+distances. Drag from the point on a side of a card to another card for an arrow,
+or use **Connect** and choose the second card. `Escape` gives up what is being
+dragged.
+
+`Shift` or `Ctrl`/`Cmd` with a click selects several cards.
+
+### Keys
+
+| Key | What it does |
+| --- | --- |
+| `Tab`, `Shift`+`Tab` | the next and the previous card or arrow, in reading order; past the last one, the bars |
+| `Space` | keeps the card selected while going to others |
+| `Enter` | edits the text, opens the note or the page, names the group, labels the arrow |
+| Arrow keys | move the selected cards by ten, with `Shift` by one; with nothing selected, the view |
+| `T`, `N`, `W`, `G` | a text card, a note or a file of the library, a web page, a group |
+| `A` or `Insert` | everything that can be added |
+| `C` | an arrow from the selected card: `Tab` to the other card, then `Enter` |
+| `Delete` | deletes what is selected |
+| `Shift`+`F10` | the menu of the selected card |
+| `F6` | to the bars, and back |
+| `Escape` | leaves one thing at a time: the text, the arrow, the selection |
+| `Ctrl`/`Cmd`+`A`, `C`, `X`, `V` | select all, copy, cut, paste |
+| `Ctrl`/`Cmd`+`Z`, `Ctrl`/`Cmd`+`Shift`+`Z` or `Y` | undo, redo |
+| `Ctrl`/`Cmd`+`+`, `-`, `0`, and `Home` | zoom in, out, to 100%, and fit to screen |
+
+While a text is written in a card the keys are the text's.
+
+### By touch
+
+One finger moves the view, also from a card that is not selected; a tap selects,
+and only the selected card is dragged. Two fingers zoom and never move a card: a
+second finger put down while a card is dragged puts the card back.
+
+The **List** button shows the same whiteboard by group: each card once, under
+the innermost group it is in, in reading order, with the arrows that leave it
+and those that reach it written out. A card there can be opened, edited,
+connected, moved to another group or deleted; a group can be renamed, deleted
+without its cards, and given a new one.
 
 **Turn into a note** makes a note from a text card, keeping its place, its
 arrows and its `id`. Undoing it gives the text back to the card and leaves the
@@ -92,7 +137,15 @@ note in the library.
 ## A file that is not JSON Canvas
 
 A file that does not parse is shown as its text, with the reason in a line
-above it, and nothing writes over it.
+above it, and nothing writes over it. **History** there brings back an older
+version.
+
+## What Niman writes in the file
+
+Only what changed. The other cards and arrows, the fields Niman does not know,
+the spacing, the line endings and the order stay as they are, and a new card is
+laid out as the ones beside it: one a line with tabs in a file from Obsidian.
+Places and sizes are whole numbers.
 
 ## On disk
 
@@ -113,3 +166,18 @@ common version, or with a side that does not parse or repeats an `id`, nothing
 is merged and the choice is between the two whole files.
 
 Every platform ships whiteboards the same way; they are all Dart.
+
+## When the file changes under an open whiteboard
+
+A sync, a rename or another program can write the file while it is on screen.
+With nothing to save, the whiteboard shows the new file; with edits not saved
+yet, the two are merged card by card, as a sync merges them. A text written in
+two ways is kept twice, the second card beside the first, and Niman says so. A
+version that cannot be merged goes to **History**, and yours is saved. Undo
+starts again from there: a step back would take the other change away with it.
+
+A file deleted meanwhile is not brought back by itself: what the whiteboard
+holds stays on screen, and **Save again** writes it.
+
+A sync that keeps a text twice names the whiteboard in a message, and the sync
+panel lists it until the next sync you ask for.

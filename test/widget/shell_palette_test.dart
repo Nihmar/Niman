@@ -237,6 +237,7 @@ void main() {
       expected({
         CommandNeed.openNote,
         CommandNeed.textNote,
+        CommandNeed.versions,
         CommandNeed.wideWindow,
         CommandNeed.notInZen,
         CommandNeed.desktop,

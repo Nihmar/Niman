@@ -10,6 +10,7 @@ import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/links/mentions.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_outline.dart';
 import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 import 'package:path/path.dart' as p;
 
@@ -39,17 +40,14 @@ List<WhiteboardSpot> whiteboardSpotsOf(String text) {
   final cards = <WhiteboardSpot>[];
   final links = <WhiteboardSpot>[];
   final embeds = <WhiteboardSpot>[];
-  final groups = [
-    for (final node in doc.nodes)
-      if (node.isGroup && (node.label ?? '').trim().isNotEmpty) node,
-  ];
+  final outline = WhiteboardOutline.of(doc.nodes);
   for (final node in doc.nodes) {
     if (node.isFile && canvasFileQuery(node.file) != null) {
       cards.add((
         card: node.id,
         file: node.file,
         link: null,
-        context: _groupNameOf(node, groups) ?? _nameOf(node.file!),
+        context: _groupNameOf(node, outline) ?? whiteboardNodeName(node),
       ));
     }
     if (!node.isText) continue;
@@ -120,25 +118,9 @@ Future<Mention?> whiteboardMentionOf(
   return null;
 }
 
-/// The name of the smallest of [groups] that holds the middle of [node]: of
-/// nested ones the inner, and one without a name is not among them.
-String? _groupNameOf(WhiteboardNode node, List<WhiteboardNode> groups) {
-  final x = node.x + node.width / 2;
-  final y = node.y + node.height / 2;
-  WhiteboardNode? inner;
-  for (final group in groups) {
-    if (x < group.x ||
-        y < group.y ||
-        x > group.x + group.width ||
-        y > group.y + group.height) {
-      continue;
-    }
-    if (inner == null ||
-        group.width * group.height < inner.width * inner.height) {
-      inner = group;
-    }
-  }
-  return inner?.label?.trim();
-}
-
-String _nameOf(String file) => p.posix.basenameWithoutExtension(file.trim());
+/// The name of the innermost group around [node] that has one.
+String? _groupNameOf(WhiteboardNode node, WhiteboardOutline outline) => outline
+    .groupsAround(node.id)
+    .map(whiteboardNodeName)
+    .where((name) => name.isNotEmpty)
+    .lastOrNull;

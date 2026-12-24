@@ -9,7 +9,8 @@ import 'package:niman/src/ui/todo_link_options.dart';
 import 'package:niman/src/ui/todo_link_suggestions.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_text_field.dart';
 
-/// Edits a text card's Markdown in a dialog, which closes with the text.
+/// Edits a text card's Markdown in a dialog, which closes with the text, or
+/// with null when nothing in it changed.
 final class WhiteboardTextCardDialog extends StatefulWidget {
   /// The dialog editing [text].
   const new({required this.text, this.suggester, super.key});
@@ -43,8 +44,22 @@ final class WhiteboardTextCardDialogState
     super.dispose();
   }
 
+  /// What was written; null when the text is as it was.
+  String? get _written =>
+      _controller.text == widget.text ? null : _controller.text;
+
+  // A tap outside or Escape keeps what was written, as leaving the text of a
+  // card on the surface does; only Cancel lets it go.
   @override
-  Widget build(BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => PopScope<String>(
+    canPop: false,
+    onPopInvokedWithResult: (popped, _) {
+      if (!popped) Navigator.pop(context, _written);
+    },
+    child: _dialog(context),
+  );
+
+  Widget _dialog(BuildContext context) => AlertDialog(
     key: const Key('whiteboard-text-dialog'),
     scrollable: true,
     title: Text(AppStrings.whiteboardEditText),
@@ -73,7 +88,7 @@ final class WhiteboardTextCardDialogState
       ),
       TextButton(
         key: const Key('whiteboard-text-save'),
-        onPressed: () => Navigator.pop(context, _controller.text),
+        onPressed: () => Navigator.pop(context, _written),
         child: Text(AppStrings.actionSave),
       ),
     ],

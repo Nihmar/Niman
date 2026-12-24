@@ -22,6 +22,7 @@ import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/reader_contents/reader_column.dart';
 import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_handle.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/note_memento.dart';
@@ -41,6 +42,8 @@ final class ShellDetailPane extends StatelessWidget {
     required this.onNoteKindChanged,
     required this.statusActions,
     required this.launcher,
+    this.fileActions = const [],
+    this.onHistory,
     this.services = const NoteServices(),
     this.caretPath,
     this.caretRequest = 0,
@@ -49,7 +52,6 @@ final class ShellDetailPane extends StatelessWidget {
     this.onInsertTemplate,
     this.reloadToken = 0,
     this.linksFollowed = 0,
-    this.onOpenHistory,
     this.onAnnotate,
     this.onConvertBook,
     this.onRewriteBook,
@@ -147,6 +149,13 @@ final class ShellDetailPane extends StatelessWidget {
   /// The note's own controls at the end of its top row (#173).
   final List<Widget> barActions;
 
+  /// The ones of [barActions] that are the file's rather than the text's: what
+  /// a whiteboard has at its head (#1610).
+  final List<Widget> fileActions;
+
+  /// Opens the history of the file at the library-relative path.
+  final ValueChanged<String>? onHistory;
+
   /// The note the Files pane last opened (#727): only that tab's note view
   /// is asked, so a tab kept alive behind, or the other pane, is left
   /// where it is.
@@ -202,10 +211,6 @@ final class ShellDetailPane extends StatelessWidget {
   /// place when the same link is followed again (#282).
   final int linksFollowed;
 
-  /// Opens the history of the file at a library-relative path, for a
-  /// whiteboard that cannot be read (#1608).
-  final void Function(String path)? onOpenHistory;
-
   /// Annotates a place of a book or a PDF in its companion note (#284).
   final void Function(Annotation annotation)? onAnnotate;
 
@@ -259,6 +264,7 @@ final class ShellDetailPane extends StatelessWidget {
             takeFocus: () {
               final Object? state = tab.key?.currentState;
               if (state is NoteViewHandle) state.takeFocus();
+              if (state is WhiteboardHandle) state.takeFocus();
             },
           ),
       ],
@@ -288,13 +294,14 @@ final class ShellDetailPane extends StatelessWidget {
         root: root,
         services: services,
         active: tab.active,
+        attachmentsFolder: options.attachmentsFolder,
+        movedFrom: tab.movedFrom == null ? null : p.join(root, tab.movedFrom),
+        reloadToken: reloadToken,
         initialMemento: tab.memento,
         initialAnchor: tab.anchor,
         anchorRequests: linksFollowed,
-        reloadToken: reloadToken,
-        onHistory: onOpenHistory == null
-            ? null
-            : () => onOpenHistory!(tab.path),
+        onHistory: onHistory == null ? null : () => onHistory!(tab.path),
+        actions: zen ? const [] : fileActions,
         onMemento: onMemento == null
             ? null
             : (memento) => onMemento!(tab.path, memento),

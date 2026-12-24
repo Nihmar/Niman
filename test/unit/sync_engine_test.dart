@@ -917,6 +917,42 @@ void main() {
       expect(remoteText('note.md'), '# Title\nUno\ntwo\nthree, mine\n');
     });
 
+    // #1613: two devices rewrote the same card. Neither text is lost, and the
+    // run says which whiteboard has two cards to look at.
+    test('a whiteboard text rewritten twice is kept twice, and said', () async {
+      String board(String text, {int x = 0}) =>
+          '\uFEFF{\n\t"nodes":[\n\t\t'
+          '{"id":"a","type":"text","text":"$text",'
+          '"x":$x,"y":0,"width":200,"height":80}\n'
+          '\t],\n\t"edges":[]\n}\n';
+      a.write('Plan.canvas', board('one'));
+      expect((await a.sync()).clean, isTrue);
+      expect((await a.sync()).clean, isTrue);
+      expect((await b.sync()).clean, isTrue);
+
+      // A card moved here and its text changed there: nothing to say.
+      b.write('Plan.canvas', board('two'));
+      expect((await b.sync()).clean, isTrue);
+      a.write('Plan.canvas', board('one', x: 40));
+      final quiet = await a.sync();
+      expect(quiet.merged, ['Plan.canvas'], reason: quiet.summary());
+      expect(quiet.keptTwice, isEmpty);
+      // Byte for byte, the byte order mark too.
+      expect(server.file('Plan.canvas'), utf8.encode(board('two', x: 40)));
+      expect((await b.sync()).clean, isTrue);
+
+      b.write('Plan.canvas', board('two, there', x: 40));
+      expect((await b.sync()).clean, isTrue);
+      a.write('Plan.canvas', board('two, here!', x: 40));
+      final report = await a.sync();
+      expect(report.clean, isTrue, reason: report.summary());
+      expect(report.merged, ['Plan.canvas']);
+      expect(report.keptTwice, ['Plan.canvas']);
+      final merged = remoteText('Plan.canvas');
+      expect(merged, allOf(contains('two, there'), contains('two, here!')));
+      expect(a.read('Plan.canvas'), merged);
+    });
+
     test('a rename becomes delete + upload', () async {
       a.write('x.md', 'x');
       await a.sync();

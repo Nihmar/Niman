@@ -213,24 +213,34 @@ void main() {
     );
     await tester.pumpAndSettle();
     int built() => find.byType(WhiteboardCardView).evaluate().length;
-    final first = find.byKey(const Key('whiteboard-card-n0'));
-    final from = tester.getTopLeft(first);
-    final width = tester.getSize(first);
-    expect(width.width, 200);
+    // All of it on screen is patches of colour, with no card built.
+    expect(built(), 0);
 
-    // Two fingers going apart from the first card: nearer, fewer cards.
-    final all = built();
-    final box = tester.getRect(first);
-    final one = await tester.startGesture(box.topLeft + const Offset(2, 2));
-    final two = await tester.startGesture(box.topLeft + const Offset(30, 2));
+    // Two fingers going apart in the middle: nearer, and only some cards.
+    const corner = Offset(400, 300);
+    final one = await tester.startGesture(corner);
+    final two = await tester.startGesture(corner + const Offset(30, 0));
     await one.moveBy(const Offset(1, 0));
     await two.moveBy(const Offset(600, 0));
     await tester.pump();
     await one.up();
     await two.up();
     await tester.pumpAndSettle();
-    expect(built(), lessThan(all));
-    expect(built(), lessThan(60));
+    expect(built(), inExclusiveRange(0, 60));
+    // One that is seen, not one of the margin around the view.
+    final first = find.byKey(
+      tester
+          .widgetList<WhiteboardCardView>(find.byType(WhiteboardCardView))
+          .map((card) => Key('whiteboard-card-${card.node.id}'))
+          .firstWhere(
+            (key) =>
+                (Offset.zero & const Size(800, 600)).contains(
+                  tester.getCenter(find.byKey(key)) - const Offset(1, 1),
+                ) &&
+                tester.getTopLeft(find.byKey(key)) != Offset.zero,
+          ),
+    );
+    final from = tester.getTopLeft(first);
 
     await tester.dragFrom(const Offset(400, 300), const Offset(-80, -40));
     await tester.pumpAndSettle();
