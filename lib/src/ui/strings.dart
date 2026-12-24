@@ -3022,6 +3022,12 @@ final class AppStrings {
   static String get newWhiteboardDefault => _s.newWhiteboardDefault;
   static String get whiteboardEmpty => _s.whiteboardEmpty;
   static String get whiteboardUnreadable => _s.whiteboardUnreadable;
+  static String whiteboardKeptTwice(String name) =>
+      _s.whiteboardKeptTwice(name);
+  static String get whiteboardChangedOnDisk => _s.whiteboardChangedOnDisk;
+  static String get whiteboardSaveFailed => _s.whiteboardSaveFailed;
+  static String get whiteboardGone => _s.whiteboardGone;
+  static String get whiteboardSaveAgain => _s.whiteboardSaveAgain;
   static String get whiteboardAddText => _s.whiteboardAddText;
   static String get whiteboardFit => _s.whiteboardFit;
   static String get whiteboardCards => _s.whiteboardCards;

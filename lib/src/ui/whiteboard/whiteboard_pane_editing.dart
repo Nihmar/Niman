@@ -467,7 +467,11 @@ extension _WhiteboardEditing on _WhiteboardPaneState {
     if (!mounted) return;
     final abs = widget.root == null ? path : p.join(widget.root!, path);
     if (save != null) {
-      await save(abs, node.text ?? '', editSession: 2);
+      await save(
+        abs,
+        node.text ?? '',
+        editSession: NoteSavePipeline.freshEditSession(),
+      );
     } else if (write != null) {
       await write(abs, node.text ?? '');
     }

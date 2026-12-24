@@ -3322,6 +3322,11 @@ abstract base class Strings {
   String get newWhiteboardDefault;
   String get whiteboardEmpty;
   String get whiteboardUnreadable;
+  String whiteboardKeptTwice(String name);
+  String get whiteboardChangedOnDisk;
+  String get whiteboardSaveFailed;
+  String get whiteboardGone;
+  String get whiteboardSaveAgain;
   String get whiteboardAddText;
   String get whiteboardFit;
   String get whiteboardCards;

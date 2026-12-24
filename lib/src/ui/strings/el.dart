@@ -6527,6 +6527,22 @@ final class GreekStrings extends Strings {
   String get whiteboardUnreadable =>
       'Αυτός ο πίνακας δεν μπόρεσε να διαβαστεί.';
   @override
+  String whiteboardKeptTwice(String name) =>
+      '"$name": a text was changed in two places. Both are kept, side by '
+      'side.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Another program changed this whiteboard. That version is kept in '
+      'History.';
+  @override
+  String get whiteboardSaveFailed =>
+      'This whiteboard could not be saved. Niman will try again.';
+  @override
+  String get whiteboardGone =>
+      'This whiteboard is no longer on disk. What it holds is kept here.';
+  @override
+  String get whiteboardSaveAgain => 'Save again';
+  @override
   String get whiteboardAddText => 'Προσθήκη κάρτας κειμένου';
   @override
   String get whiteboardFit => 'Προσαρμογή στην οθόνη';

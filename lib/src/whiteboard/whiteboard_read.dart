@@ -17,13 +17,13 @@ import 'package:path/path.dart' as p;
 Future<WhiteboardRead> readWhiteboard(String path) =>
     IsolateGauge.run(() => _read(path), 'whiteboard "${p.basename(path)}"');
 
-WhiteboardRead _read(String path) {
+Future<WhiteboardRead> _read(String path) async {
   // Before the read, not after it: a change that lands between the two leaves
   // a stamp older than the file, so the next look reads it again (#1060).
   var stamp = DiskStamp.of(path);
   final List<int> bytes;
   try {
-    bytes = File(path).readAsBytesSync();
+    bytes = await File(path).readAsBytes();
   } on FileSystemException catch (error) {
     return WhiteboardRead.failed(
       'the file could not be read: $error',

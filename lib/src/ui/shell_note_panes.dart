@@ -276,6 +276,7 @@ final class ShellNotePanes {
               .firstOrNull
               ?.memento,
           initialAnchor: selection.request.anchor,
+          reloadToken: selection.reloadToken,
           onMemento: (memento) => workspace.remember(selectedPath, memento),
         ),
       );

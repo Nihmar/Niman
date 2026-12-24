@@ -10,11 +10,14 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/note_preview_text.dart';
 import 'package:niman/src/ui/note_services.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/workspace/note_memento.dart';
+import 'package:path/path.dart' as p;
 
 const _board = '''
 {
@@ -656,6 +659,74 @@ void main() {
     final doc = WhiteboardDocument.parse(h.saved.last.$2);
     expect(doc.node('under')!.x, 0);
     expect(doc.node('over')!.x, greaterThan(32));
+  });
+
+  testWidgets('one pane shown another whiteboard reads that one', (
+    tester,
+  ) async {
+    // The phone has one place for the file on screen, whichever it is.
+    final h = _Services();
+    addTearDown(h.tracker.dispose);
+    final other = _board.replaceFirst('"id":"a"', '"id":"z"');
+    final files = {'/lib/Board.canvas': _board, '/lib/Other.canvas': other};
+    Widget pane(String path) => _host(
+      WhiteboardPane(
+        path: path,
+        libraryPath: p.basename(path),
+        root: '/lib',
+        services: h.services,
+        load: () async =>
+            WhiteboardRead.read(WhiteboardDocument.parse(files[path]!)),
+      ),
+    );
+    await tester.pumpWidget(pane('/lib/Board.canvas'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('whiteboard-card-a')));
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+
+    await tester.pumpWidget(pane('/lib/Other.canvas'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('whiteboard-card-a')), findsNothing);
+    expect(find.byKey(const Key('whiteboard-card-z')), findsOne);
+    // The edit of the one before went to its own file.
+    expect(h.saved.single.$1, '/lib/Board.canvas');
+    expect(WhiteboardDocument.parse(h.saved.single.$2).node('z'), isNull);
+  });
+
+  testWidgets('a text kept twice is told, with the name of the whiteboard', (
+    tester,
+  ) async {
+    final h = _Services();
+    addTearDown(h.tracker.dispose);
+    var file = _board;
+    Widget pane(int token) => _host(
+      WhiteboardPane(
+        path: '/lib/Board.canvas',
+        libraryPath: 'Board.canvas',
+        root: '/lib',
+        services: h.services,
+        reloadToken: token,
+        load: () async => WhiteboardRead.read(WhiteboardDocument.parse(file)),
+      ),
+    );
+    await tester.pumpWidget(pane(0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('whiteboard-card-a')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('whiteboard-card-a')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'mine');
+    await tester.pump();
+    file = setNodeFields(_board, 'a', {'text': 'theirs'});
+    await tester.pumpWidget(pane(1));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.whiteboardKeptTwice('Board')), findsOne);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(
+      WhiteboardDocument.parse(h.saved.last.$2).nodes.map((n) => n.text),
+      containsAll(['mine', 'theirs']),
+    );
   });
 }
 

@@ -285,6 +285,8 @@ final class ShellDetailPane extends StatelessWidget {
         active: tab.active,
         initialMemento: tab.memento,
         initialAnchor: tab.anchor,
+        reloadToken: reloadToken,
+        movedFrom: tab.movedFrom == null ? null : p.join(root, tab.movedFrom),
         onMemento: onMemento == null
             ? null
             : (memento) => onMemento!(tab.path, memento),

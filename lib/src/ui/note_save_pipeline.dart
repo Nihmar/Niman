@@ -355,7 +355,11 @@ final class NoteSavePipeline {
   }
 
   /// Starts a new editor session, and returns its id.
-  int newSession() => _editSession = ++_editSessions;
+  int newSession() => _editSession = freshEditSession();
+
+  /// An id no other editor session has, for a save that is made without an
+  /// editor (a card turned into a note).
+  static int freshEditSession() => ++_editSessions;
 
   /// Drops the save an edit scheduled.
   void cancel() => _cancelTimers();

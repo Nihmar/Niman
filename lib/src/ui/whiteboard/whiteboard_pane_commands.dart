@@ -226,6 +226,46 @@ extension _WhiteboardEditingChrome on _WhiteboardPaneState {
     });
   }
 
+  Future<void> _editTextDialog(WhiteboardNode node) async {
+    final value = await showDialog<String>(
+      context: context,
+      builder: (context) => WhiteboardTextCardDialog(text: node.text ?? ''),
+    );
+    if (value == null || !mounted) return;
+    try {
+      _session.edit(setNodeFields(_session.text!, node.id, {'text': value}));
+    } on WhiteboardEditException {
+      // The card went or is repeated: nothing to change.
+    }
+  }
+
+  Future<void> _addTextCard({Offset? at}) async {
+    final doc = _session.document;
+    final index = _index;
+    if (doc == null || index == null) return;
+    final id = freshWhiteboardId(doc, 'text');
+    final center = at ?? _view + const Offset(200, 140);
+    try {
+      final next = addNode(
+        _session.text!,
+        WhiteboardNode(
+          id: id,
+          type: 'text',
+          text: '',
+          x: center.dx.floorToDouble(),
+          y: center.dy.floorToDouble(),
+          width: 220,
+          height: 110,
+        ),
+      );
+      _session.edit(next);
+      final node = _session.document?.node(id);
+      if (node != null && mounted) await _editText(node);
+    } on WhiteboardEditException {
+      // Nothing added.
+    }
+  }
+
   void _deleteNode(WhiteboardNode node) {
     final text = _session.text;
     if (text == null) return;

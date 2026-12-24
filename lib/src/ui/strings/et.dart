@@ -6247,6 +6247,22 @@ final class EstonianStrings extends Strings {
   @override
   String get whiteboardUnreadable => 'Seda whiteboardi ei saanud lugeda.';
   @override
+  String whiteboardKeptTwice(String name) =>
+      '"$name": a text was changed in two places. Both are kept, side by '
+      'side.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Another program changed this whiteboard. That version is kept in '
+      'History.';
+  @override
+  String get whiteboardSaveFailed =>
+      'This whiteboard could not be saved. Niman will try again.';
+  @override
+  String get whiteboardGone =>
+      'This whiteboard is no longer on disk. What it holds is kept here.';
+  @override
+  String get whiteboardSaveAgain => 'Save again';
+  @override
   String get whiteboardAddText => 'Lisa tekstikaart';
   @override
   String get whiteboardFit => 'Sobita ekraanile';

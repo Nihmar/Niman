@@ -13,14 +13,18 @@ import 'package:niman/src/core/lru_cache.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/links/note_preview_text.dart';
+import 'package:niman/src/ui/note_save_pipeline.dart' show NoteSavePipeline;
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_chrome.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_fit.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_inline_editor.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_list_view.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_note_picker.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_notice_bar.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_painters.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_text_dialog.dart';
@@ -50,6 +54,8 @@ final class WhiteboardPane extends StatefulWidget {
     this.initialAnchor,
     this.onMemento,
     this.load,
+    this.reloadToken = 0,
+    this.movedFrom,
     super.key,
   });
 
@@ -77,6 +83,14 @@ final class WhiteboardPane extends StatefulWidget {
   /// Receives the tab's place and zoom as they change.
   final void Function(NoteMemento memento)? onMemento;
 
+  /// Counts up when the file may have changed on disk: the pane looks at it
+  /// again.
+  final int reloadToken;
+
+  /// The absolute path this whiteboard had, when its file was just moved: the
+  /// tab keeps it as it is, with its undo.
+  final String? movedFrom;
+
   /// Reads the file; null reads [path] off the UI isolate. A test seam.
   final Future<WhiteboardRead> Function()? load;
 
@@ -88,10 +102,8 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   static const double _minZoom = 0.15;
   static const double _maxZoom = 4;
 
-  late final WhiteboardSession _session = WhiteboardSession(
-    path: widget.path,
-    services: widget.services,
-  );
+  late WhiteboardSession _session;
+  late final AppLifecycleListener _lifecycle;
   WhiteboardIndex? _index;
 
   Offset _view = Offset.zero;
@@ -136,18 +148,42 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   @override
   void initState() {
     super.initState();
+    _openSession();
+    // Android may end the process in the background: what is not saved yet
+    // goes now, and the file is looked at again on the way back.
+    _lifecycle = AppLifecycleListener(
+      onHide: () => _session.saveInBackground(),
+      onPause: () => _session.saveInBackground(),
+      onResume: () => unawaited(_session.reload()),
+    );
+  }
+
+  void _openSession() {
     final memento = widget.initialMemento;
     _memento = memento;
     _view = Offset(memento?.canvasX ?? 0, memento?.canvasY ?? 0);
     _zoom = memento?.canvasZoom ?? 1;
     _fitted = memento?.canvasZoom != null;
     _pendingFocus = widget.initialAnchor;
-    _session.addListener(_onSession);
+    _session = WhiteboardSession(
+      path: widget.path,
+      services: widget.services,
+      onNotice: _onNotice,
+    )..addListener(_onSession);
     unawaited(_session.load(widget.load));
+  }
+
+  void _onNotice(WhiteboardNotice notice) {
+    if (!mounted) return;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      whiteboardNoticeBar(notice, path: widget.path, retry: _session.retry),
+    );
   }
 
   void _onSession() {
     if (!mounted) return;
+    // The steps went with a change of the file: none is the note's any more.
+    if (!_session.canUndo && !_session.canRedo) _turnUndoDepth = null;
     final doc = _session.document;
     if (doc != null) {
       _index = WhiteboardIndex(doc.nodes);
@@ -162,12 +198,43 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     setState(() {});
   }
 
+  /// Nothing of the whiteboard before is left on this one.
+  void _showAnother() {
+    _index = null;
+    _nodesById.clear();
+    _previews.clear();
+    _fullReady.clear();
+    _selection = {};
+    _connectFrom = null;
+    _editingId = null;
+    _turnUndoDepth = null;
+    _cancelDrag();
+    _openSession();
+  }
+
   bool get _isEditing =>
       widget.services.features?.value.isOn(LibraryFeature.whiteboards) ?? true;
 
   @override
   void didUpdateWidget(WhiteboardPane oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _session.services = widget.services;
+    if (widget.path != oldWidget.path) {
+      final from = widget.movedFrom;
+      if (from != null && p.equals(from, oldWidget.path)) {
+        _session.moved(widget.path);
+      } else {
+        // The phone shows every file in one place: another whiteboard.
+        _rememberTimer?.cancel();
+        oldWidget.onMemento?.call(_currentMemento());
+        _session
+          ..removeListener(_onSession)
+          ..close();
+        _showAnother();
+      }
+    } else if (widget.reloadToken != oldWidget.reloadToken) {
+      unawaited(_session.reload());
+    }
     if (widget.initialAnchor != null &&
         widget.initialAnchor != oldWidget.initialAnchor) {
       _pendingFocus = widget.initialAnchor;
@@ -177,6 +244,7 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   @override
   void dispose() {
     _rememberTimer?.cancel();
+    _lifecycle.dispose();
     _session.removeListener(_onSession);
     widget.onMemento?.call(_currentMemento());
     _focusNode.dispose();
@@ -203,29 +271,9 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
   void _fit(Size viewport) {
     final doc = _session.document;
     if (doc == null) return;
-    final nodes = doc.nodes.where((node) => !node.isGroup).toList();
-    if (nodes.isEmpty) {
-      _view = Offset.zero;
-      _zoom = 1;
-      return;
-    }
-    var left = double.infinity;
-    var top = double.infinity;
-    var right = -double.infinity;
-    var bottom = -double.infinity;
-    for (final node in nodes) {
-      left = math.min(left, node.x);
-      top = math.min(top, node.y);
-      right = math.max(right, node.x + node.width);
-      bottom = math.max(bottom, node.y + node.height);
-    }
-    const padding = 48.0;
-    final width = math.max(1, right - left + padding * 2);
-    final height = math.max(1, bottom - top + padding * 2);
-    _zoom = math
-        .min(viewport.width / width, viewport.height / height)
-        .clamp(_minZoom, 1.0);
-    _view = Offset(left - padding, top - padding);
+    final fit = fitWhiteboard(doc.nodes, viewport, minZoom: _minZoom);
+    _view = fit.$1;
+    _zoom = fit.$2;
   }
 
   void _onScaleStart(ScaleStartDetails details) {
@@ -286,46 +334,6 @@ final class _WhiteboardPaneState extends State<WhiteboardPane> {
     if (!node.isText) return;
     _fullReady.add(node.id);
     _startInlineEditor(node);
-  }
-
-  Future<void> _editTextDialog(WhiteboardNode node) async {
-    final value = await showDialog<String>(
-      context: context,
-      builder: (context) => WhiteboardTextCardDialog(text: node.text ?? ''),
-    );
-    if (value == null || !mounted) return;
-    try {
-      _session.edit(setNodeFields(_session.text!, node.id, {'text': value}));
-    } on WhiteboardEditException {
-      // The card went or is repeated: nothing to change.
-    }
-  }
-
-  Future<void> _addTextCard({Offset? at}) async {
-    final doc = _session.document;
-    final index = _index;
-    if (doc == null || index == null) return;
-    final id = freshWhiteboardId(doc, 'text');
-    final center = at ?? _view + const Offset(200, 140);
-    try {
-      final next = addNode(
-        _session.text!,
-        WhiteboardNode(
-          id: id,
-          type: 'text',
-          text: '',
-          x: center.dx.floorToDouble(),
-          y: center.dy.floorToDouble(),
-          width: 220,
-          height: 110,
-        ),
-      );
-      _session.edit(next);
-      final node = _session.document?.node(id);
-      if (node != null && mounted) await _editText(node);
-    } on WhiteboardEditException {
-      // Nothing added.
-    }
   }
 
   @override

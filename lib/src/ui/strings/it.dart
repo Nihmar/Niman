@@ -6384,6 +6384,22 @@ final class ItalianStrings extends Strings {
   String get whiteboardUnreadable =>
       'Non è stato possibile leggere questa lavagna.';
   @override
+  String whiteboardKeptTwice(String name) =>
+      '«$name»: un testo è stato modificato in due posti. Sono conservati '
+      'entrambi, uno accanto all’altro.';
+  @override
+  String get whiteboardChangedOnDisk =>
+      'Un altro programma ha modificato questa lavagna. Quella versione '
+      'è conservata nella cronologia.';
+  @override
+  String get whiteboardSaveFailed =>
+      'Impossibile salvare la lavagna. Niman riproverà.';
+  @override
+  String get whiteboardGone =>
+      'Questa lavagna non è più sul disco. Il suo contenuto resta qui.';
+  @override
+  String get whiteboardSaveAgain => 'Salva di nuovo';
+  @override
   String get whiteboardAddText => 'Aggiungi scheda di testo';
   @override
   String get whiteboardFit => 'Adatta allo schermo';
