@@ -687,14 +687,8 @@ final class NoteOps implements NoteOperations {
   /// whiteboards.
   static bool hasHistory(String path) => NoteSyncWrites.hasHistory(path);
 
-  /// Whether [path] keeps history: the old name of [hasHistory].
-  static bool keepsHistory(String path) => hasHistory(path);
-
   /// Whether [path]'s history merges line by line, as a note's does.
   static bool mergesByLine(String path) => NoteSyncWrites.mergesByLine(path);
-
-  /// Whether [path] is a whiteboard file (`.canvas`).
-  static bool isWhiteboard(String path) => NoteSyncWrites.isWhiteboard(path);
 
   /// Swaps the verified sync download at [tempAbs] in for the file at
   /// [path] (new or existing), as a `sync` version of a note.
