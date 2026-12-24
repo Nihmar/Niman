@@ -95,6 +95,11 @@ final class WebDavClient {
   /// never with this device's clock, which can be minutes off.
   DateTime? get serverDate => _transport.serverDate;
 
+  /// Takes [date], the [serverDate] of another client of this destination,
+  /// for this one's: a run's listings are asked on a worker's client, and
+  /// its steps compare their times here.
+  void heardServerDate(DateTime? date) => _transport.heardServerDate(date);
+
   int _bytesSent = 0;
   int _bytesReceived = 0;
   int _bytesHashed = 0;

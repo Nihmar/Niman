@@ -7,8 +7,8 @@ import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/sync/webdav/webdav_probe.dart';
 
 /// What one sync run — or one conflict resolution — works with: the
-/// connection, both sides as the scan saw them, the agreed rows, and the
-/// report it fills in. Every step of the run reads it.
+/// connection, both sides as the survey saw them and the agreed rows, at the
+/// plan's paths, and the report it fills in. Every step of the run reads it.
 final class SyncRunContext {
   /// A context over the scan's results.
   new({
@@ -22,6 +22,7 @@ final class SyncRunContext {
     required this.remoteSha,
     required this.folders,
     required this.report,
+    this.movedFolders = const {},
   });
 
   /// The client for the destination: the small requests go through it.
@@ -33,13 +34,13 @@ final class SyncRunContext {
   /// What the server can do.
   final WebDavCapabilities capabilities;
 
-  /// The local files the scan saw, by library-relative path.
+  /// The local files the survey saw at the plan's paths.
   final Map<String, LocalFileState> local;
 
-  /// The remote files the scan saw, by library-relative path.
+  /// The remote files the survey saw at the plan's paths.
   final Map<String, WebDavResource> remote;
 
-  /// The rows both sides last agreed on, in the run's scope.
+  /// The rows both sides last agreed on, at the plan's paths.
   final Map<String, SyncItem> rows;
 
   /// The local hashes the run computed.
@@ -47,6 +48,9 @@ final class SyncRunContext {
 
   /// The remote hashes the run computed.
   final Map<String, String> remoteSha;
+
+  /// The folder each local move took with it, by the move's target.
+  final Map<String, ({String from, String to})> movedFolders;
 
   /// The remote folders known to exist; grows as the run creates them.
   final Set<String> folders;

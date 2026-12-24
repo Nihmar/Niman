@@ -93,7 +93,9 @@ one select-all-and-delete of a novel still holds it once).
 
 There are **three connections**, not two:
 
-- `AppDatabase` — app settings, one row; the small one.
+- `AppDatabase` — app settings, one row, and the sync state, one row per
+  file of a synced library; on its **own background isolate** too
+  (`openAppDatabaseRecovering`, `app_database_recovery.dart`).
 - `IndexDatabase` — the library's index (tree rows, stems, tags, links,
   FTS5), on its **own background isolate** (`NativeDatabase.createInBackground`
   in `defaultIndexDatabase`, `library_databases.dart`).

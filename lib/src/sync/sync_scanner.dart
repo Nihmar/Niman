@@ -17,37 +17,36 @@ import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/sync/webdav/webdav_probe.dart';
 import 'package:path/path.dart' as p;
 
+/// The rows both sides last agreed on, by library-relative path.
+typedef SyncRows = Map<String, SyncItem>;
+
 /// What a scan found: files on both sides, the remote folders known to
 /// exist, and the agreed rows in scope.
 typedef SyncScan = ({
   Map<String, LocalFileState> local,
   Map<String, WebDavResource> remote,
   Set<String> folders,
-  Map<String, SyncItem> rows,
+  SyncRows rows,
 });
 
 /// Looks at both sides before a run plans: what the server can do, the
 /// files on either side — the whole trees, or only a quick sync's queued
 /// paths — and the hashes a plan asks for.
 final class SyncScanner {
-  /// A scanner for the library at [root]; [_now] is the device clock the
+  /// A scanner for the library at [root]; [now] is the device clock the
   /// capabilities are dated with.
   new({
     required this.root,
     required this.store,
-    required this.sides,
-    required this._now,
+    DateTime Function()? now,
     this.transferConcurrency = kSyncTransferConcurrency,
-  });
+  }) : _now = now ?? DateTime.now;
 
   /// Absolute path of the library root.
   final String root;
 
   /// The sync state, where probed capabilities are kept.
   final SyncStore store;
-
-  /// The local stat and both sides' hashes.
-  final SyncSides sides;
 
   /// How many remote files are downloaded to be hashed at once.
   final int transferConcurrency;
@@ -122,7 +121,7 @@ final class SyncScanner {
       if (localDir) {
         local.addAll(await scanLocal(under: path));
       } else {
-        final state = await sides.stat(path);
+        final state = await SyncSides.statIn(root, path);
         if (state != null && isSyncablePath(path)) local[path] = state;
       }
       final folderLike =
@@ -273,7 +272,7 @@ final class SyncScanner {
         if (d.kind == SyncActionKind.hashLocal) d.path,
     ];
     if (localPaths.isNotEmpty) {
-      localSha.addAll(await sides.hashLocal(localPaths));
+      localSha.addAll(await SyncSides.hashLocalIn(root, localPaths));
     }
     final remotePaths = [
       for (final d in plan.decisions)
@@ -290,7 +289,7 @@ final class SyncScanner {
     );
     await pool.run(remotePaths, (path) async {
       try {
-        remoteSha[path] = await sides.remoteSha(transfers, path);
+        remoteSha[path] = await transfers.hashRemote(path);
       } on WebDavNotFound {
         // Gone since the listing: it stays unhashed and fails as a path,
         // not as a missing destination.

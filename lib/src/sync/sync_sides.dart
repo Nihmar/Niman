@@ -51,7 +51,11 @@ final class SyncSides {
   static const _log = AppLogger(name: 'sync');
 
   /// The local file at [path], or null when there is no file there.
-  Future<LocalFileState?> stat(String path) async {
+  Future<LocalFileState?> stat(String path) => statIn(root, path);
+
+  /// The file at [path] of the library at [root], or null when there is no
+  /// file there.
+  static Future<LocalFileState?> statIn(String root, String path) async {
     final stat = await FileStat.stat(p.join(root, path));
     if (stat.type != FileSystemEntityType.file) return null;
     return LocalFileState(
@@ -63,9 +67,10 @@ final class SyncSides {
   /// The sha256 of each of the local [paths], off the UI isolate; a file
   /// that vanished is left out.
   Future<Map<String, String>> hashLocal(List<String> paths) =>
-      _hashLocal(root, paths);
+      hashLocalIn(root, paths);
 
-  static Future<Map<String, String>> _hashLocal(
+  /// [hashLocal] for the library at [root].
+  static Future<Map<String, String>> hashLocalIn(
     String root,
     List<String> paths,
   ) => Isolate.run(() => hashLocalFiles(root, paths));

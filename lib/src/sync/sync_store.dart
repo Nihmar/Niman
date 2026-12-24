@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:drift/drift.dart';
+import 'package:drift/isolate.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/pending_download_store.dart';
@@ -66,6 +67,10 @@ final class SyncStore {
 
   /// What a full run listed of each remote folder (#1492).
   late final SyncFolderStore folders = SyncFolderStore(_db);
+
+  /// The app's one connection to the sync state, for an isolate that opens a
+  /// store of its own over it.
+  Future<DriftIsolate> shareConnection() => _db.serializableConnection();
 
   int get _nowMs => _now().millisecondsSinceEpoch;
 
@@ -292,6 +297,19 @@ final class SyncStore {
       _db.syncItems,
     )..where((t) => t.libraryPath.equals(p.normalize(libraryPath)))).get();
     return {for (final row in rows) row.path: row};
+  }
+
+  /// Whether [libraryPath] has an agreed item at all.
+  Future<bool> hasItems(String libraryPath) async {
+    final any =
+        await (_db.selectOnly(_db.syncItems)
+              ..addColumns([_db.syncItems.path])
+              ..where(
+                _db.syncItems.libraryPath.equals(p.normalize(libraryPath)),
+              )
+              ..limit(1))
+            .get();
+    return any.isNotEmpty;
   }
 
   /// The agreed item at [path], or null.

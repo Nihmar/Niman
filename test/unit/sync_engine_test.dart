@@ -34,6 +34,21 @@ import '../fakes/fake_sync_secret_store.dart';
 import '../fakes/fake_webdav_server.dart';
 import '../fakes/undetachable_http_client.dart';
 
+/// Counts the connections the test's own isolate opens: the one that stands
+/// for the app's. A worker isolate has overrides of its own, so its
+/// connections do not count.
+final class _ConnectionCounter extends HttpOverrides {
+  int opened = 0;
+
+  @override
+  HttpClient createHttpClient(SecurityContext? context) =>
+      super.createHttpClient(context)
+        ..connectionFactory = (uri, proxyHost, proxyPort) {
+          opened++;
+          return Socket.startConnect(uri.host, uri.port);
+        };
+}
+
 /// One device: its own library folder, index, app database and engine,
 /// all pointed at the same server.
 final class _Device {
@@ -238,6 +253,23 @@ void main() {
       expect((await a.store.destination(a.path))!.lastError, isNull);
     },
   );
+
+  test('a run asks and reads the listings on a worker isolate', () async {
+    final counter = _ConnectionCounter();
+    final saved = HttpOverrides.current;
+    HttpOverrides.global = counter;
+    addTearDown(() => HttpOverrides.global = saved);
+    a.write('Notes/Plan.md', 'plan');
+    await a.sync();
+    expect(counter.opened, greaterThan(0), reason: 'the probe is asked here');
+
+    counter.opened = 0;
+    server.requests.clear();
+    final second = await a.sync();
+    expect(second.summary(), 'nothing to do');
+    expect(server.requests.map((r) => r.method), contains('PROPFIND'));
+    expect(counter.opened, 0, reason: 'nothing of the run was asked here');
+  });
 
   test(
     'an edit travels to the other device, keeping history and the base',

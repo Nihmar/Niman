@@ -9,10 +9,12 @@ import 'package:niman/src/sync/webdav/webdav_client.dart';
 /// isolate) is left with. The client's own counters hold every byte, so
 /// these report none.
 final class InlineSyncTransfers implements SyncTransfers {
-  /// Transfers over the run's client.
-  const new(this._client);
+  /// Transfers over the run's client; [_onCancel] stops the ones in flight
+  /// where the client can be spared, and without it they run to their end.
+  const new(this._client, {this._onCancel});
 
   final WebDavClient _client;
+  final void Function()? _onCancel;
 
   @override
   Future<WebDavDownload> download(String path, String tempPath) =>
@@ -63,7 +65,7 @@ final class InlineSyncTransfers implements SyncTransfers {
   int get bytesHashed => 0;
 
   @override
-  void cancel() {}
+  void cancel() => _onCancel?.call();
 
   @override
   Future<void> close() async {}
