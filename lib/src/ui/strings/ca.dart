@@ -6468,6 +6468,14 @@ final class CatalanStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Els projectes nous';
   @override
+  String sheetNoTemplate(String kind) =>
+      'El tipus del projecte no té plantilla per a “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      "Els camps d'aquesta mena de nota no es poden llegir de la plantilla";
+  @override
+  String get sheetOpenTemplate => 'Obre la plantilla';
+  @override
   String get novelWhen => 'Quan';
   @override
   String get novelPov => 'Punt de vista';

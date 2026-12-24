@@ -6336,6 +6336,14 @@ final class DanishStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Nye projekter';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Projekttypen har ingen skabelon til “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Felterne for denne slags note kan ikke læses fra skabelonen';
+  @override
+  String get sheetOpenTemplate => 'Åbn skabelonen';
+  @override
   String get novelWhen => 'Hvornår';
   @override
   String get novelPov => 'Synsvinkel';

@@ -118,6 +118,38 @@ wants:
 The declaration stays in the template: it is not written into the notes, so
 changing it changes every note of the kind at once, and rewrites none of them.
 
+## The sheet
+
+A scene, a character, a place or an event opens with its **sheet** in the place
+of the [properties panel](organization.md): the fields its type declares, by their
+labels, in the order of the template.
+
+- **With room beside the text** the sheet is a column at its left; a press on
+  its title folds it to a line above the text, and another brings it back. In a
+  narrower pane, and on a phone, it is above the text.
+- **Each field is changed as what it is**: a list to choose from, a calendar, a
+  switch, a picture from the device, text and numbers typed in place.
+- **A link** is picked among the project's notes of its kind, or made there:
+  type a name, and the note is made from its template, linked, and the one you
+  were writing stays open. A press on a link opens its note; one whose note is
+  not there is drawn as a dead link.
+- **A value that is not what its field says** — a word where a number goes, a
+  choice that is not in the list — is shown as it is written, and is changed as
+  text.
+- **The properties the type says nothing of** are under the fields, with
+  **Add property**. Nothing the note says is hidden.
+- **The scenes** that name the note in a property — a character's point of view,
+  a place — are listed at the end, with their *when*. A press opens one.
+
+A change writes that property and nothing else in the note, and undo takes it
+back. **Settings → Editor** has the switches of the properties panel
+(`frontmatterPanel` and `frontmatterPanelInSource` in
+[settings](settings.md)), and the sheet follows them.
+
+A kind of note the type has no template for, or whose template has a mistake,
+keeps its ordinary properties, with a line that says so and, for the mistake,
+opens the template.
+
 A mistake in a declaration is underlined in the template as the others are, with
 [the hint](templates.md#checking-a-template) that says what is wrong. Until it is
 right the notes keep their ordinary properties.

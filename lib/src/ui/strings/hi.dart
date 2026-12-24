@@ -6283,6 +6283,14 @@ final class HindiStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'नए प्रोजेक्ट';
   @override
+  String sheetNoTemplate(String kind) =>
+      'प्रोजेक्ट के प्रकार में «$kind» के लिए कोई टेम्पलेट नहीं है';
+  @override
+  String get sheetBrokenTemplate =>
+      'इस तरह के नोट के फ़ील्ड उसके टेम्पलेट से पढ़े नहीं जा सकते';
+  @override
+  String get sheetOpenTemplate => 'टेम्पलेट खोलें';
+  @override
   String get novelWhen => 'कब';
   @override
   String get novelPov => 'दृष्टिकोण';

@@ -244,6 +244,23 @@ links picked from the notes of the right kind, or made on the spot. Fields the
 note has and the type does not declare are under them, so nothing is hidden. A
 character also lists the scenes it is in, from the index's links.
 
+### As built: the sheet (#1591, 2026-12-24)
+
+- **It is the properties panel's stand-in**, under the same settings, and its
+  edits go through the panel's one function: a line of the frontmatter changes,
+  every other byte stays, one undo step each.
+- **Beside the text from 776 px of pane**, 296 for the sheet and 480 for the
+  text; above it below that. Folded, it is a line above the text either way. The
+  fold is one answer for the session, for every note.
+- `type:` is the sheet's title, not a row of it.
+- **A value is edited as its kind only when it is one.** Anything else is text,
+  as written; a list of lists can be cleared and not typed over.
+- **A note in several links is added to and taken from** without touching how the
+  others are written.
+- Clearing a field leaves its key, which the template put there.
+- The scenes listed are those that name the note in a property; a mention in the
+  text is a link like any other, and is in the Links pane.
+
 **The Manuscript (#1592).** Columns by chapter, and a list with filters,
 order and groups. Scenes are dragged on a desktop and moved from a sheet on a
 phone, as a board's cards are. *Add a scene* makes the note and its line. A

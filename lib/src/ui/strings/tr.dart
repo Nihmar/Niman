@@ -6288,6 +6288,14 @@ final class TurkishStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Yeni projeler';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Proje türünün “$kind” için şablonu yok';
+  @override
+  String get sheetBrokenTemplate =>
+      'Bu tür notun alanları şablonundan okunamıyor';
+  @override
+  String get sheetOpenTemplate => 'Şablonu aç';
+  @override
   String get novelWhen => 'Ne zaman';
   @override
   String get novelPov => 'Bakış açısı';

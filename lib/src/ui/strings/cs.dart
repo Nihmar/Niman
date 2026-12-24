@@ -6369,6 +6369,14 @@ final class CzechStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Nové projekty';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Typ projektu nemá šablonu pro „$kind“';
+  @override
+  String get sheetBrokenTemplate =>
+      'Pole tohoto druhu poznámky nelze z její šablony přečíst';
+  @override
+  String get sheetOpenTemplate => 'Otevřít šablonu';
+  @override
   String get novelWhen => 'Kdy';
   @override
   String get novelPov => 'Úhel pohledu';

@@ -9,6 +9,7 @@ import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/project_scenes.dart';
 
 /// The `type:` of the note that holds a project's chapters.
 const String manuscriptNoteType = 'manuscript';
@@ -33,6 +34,8 @@ final class ProjectsState extends ChangeNotifier {
   LibraryProjects _projects = LibraryProjects.none;
   final Map<String, Future<List<TypedNote>>> _notes = {};
   final Map<String, Future<List<ProjectTemplate>>> _templates = {};
+  final Map<String, List<ProjectTemplate>> _templatesRead = {};
+  final Map<String, Future<Map<String, List<TypedNote>>>> _scenes = {};
   Future<void>? _running;
   bool _again = false;
   bool _disposed = false;
@@ -69,6 +72,7 @@ final class ProjectsState extends ChangeNotifier {
       _loaded = true;
       _notes.clear();
       _templates.clear();
+      _scenes.clear();
       // A library with no project is told nothing by its every save.
       if (!nothing) notifyListeners();
     } while (_again);
@@ -100,7 +104,49 @@ final class ProjectsState extends ChangeNotifier {
   Future<List<ProjectTemplate>> templatesOf(Project project) {
     final type = project.type;
     if (type == null) return Future.value(const []);
-    return _templates[type.toLowerCase()] ??= projectTemplates(session, type);
+    return _templates[type.toLowerCase()] ??= _readTemplates(type);
+  }
+
+  Future<List<ProjectTemplate>> _readTemplates(String type) async {
+    final read = await projectTemplates(session, type);
+    final before = _templatesRead[type.toLowerCase()];
+    _templatesRead[type.toLowerCase()] = read;
+    final same =
+        before != null &&
+        listEquals(
+          [for (final it in before) (it.path, it.text)],
+          [for (final it in read) (it.path, it.text)],
+        );
+    if (!same && !_disposed) notifyListeners();
+    return read;
+  }
+
+  /// What the note at [path], of `type:` [type], is in its project, off what
+  /// was read; null when it is in none, and until the type's templates are
+  /// read, which is then told.
+  ProjectNote? noteAt(String path, String? type) {
+    final kind = type?.trim().toLowerCase() ?? '';
+    final project = kind.isEmpty ? null : _projects.of(path);
+    final projectType = project?.type;
+    if (project == null || projectType == null) return null;
+    // Read again after a change; what was read before serves meanwhile.
+    unawaited(templatesOf(project));
+    final templates = _templatesRead[projectType.toLowerCase()];
+    return templates == null
+        ? null
+        : projectNoteAmong(templates, project: project, kind: kind);
+  }
+
+  /// The scenes of [project] that name the note at [path] in a property.
+  Future<List<TypedNote>> scenesOf(Project project, String path) async {
+    final scenes = await (_scenes[project.folder] ??= _readScenes(project));
+    return scenes[path] ?? const [];
+  }
+
+  Future<Map<String, List<TypedNote>>> _readScenes(Project project) async {
+    final links = await session.linkSource;
+    if (links == null) return const {};
+    return await scenesByNote(await notesOf(project), links);
   }
 
   @override

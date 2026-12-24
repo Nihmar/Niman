@@ -6418,6 +6418,14 @@ final class PortugueseStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Os projetos novos';
   @override
+  String sheetNoTemplate(String kind) =>
+      'O tipo do projeto não tem modelo para “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Os campos deste tipo de nota não podem ser lidos do modelo';
+  @override
+  String get sheetOpenTemplate => 'Abrir o modelo';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Ponto de vista';

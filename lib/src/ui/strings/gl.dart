@@ -6414,6 +6414,14 @@ final class GalicianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Os proxectos novos';
   @override
+  String sheetNoTemplate(String kind) =>
+      'O tipo do proxecto non ten modelo para “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Os campos deste tipo de nota non se poden ler do seu modelo';
+  @override
+  String get sheetOpenTemplate => 'Abrir o modelo';
+  @override
   String get novelWhen => 'Cando';
   @override
   String get novelPov => 'Punto de vista';

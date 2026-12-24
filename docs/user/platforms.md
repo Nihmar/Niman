@@ -64,7 +64,8 @@ of one.
 [Projects](projects.md) are the same on every platform: they are read from the
 notes, with no platform code in them. Their place is a column on a wide window
 and a page on a phone, and picking a note of one is a dialog there and a sheet
-here.
+here. The [sheet](projects.md#the-sheet) of a note is beside its text where the
+pane is wide enough and above it elsewhere.
 
 Slide notes ([slides](slides.md)) present on every platform, the screen
 kept on while they do: Android through the window's keep-screen-on flag,

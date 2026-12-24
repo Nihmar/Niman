@@ -3366,6 +3366,12 @@ abstract base class Strings {
   /// The library's folder for new projects.
   String get projectsFolderTitle;
   String get projectsFolderSubtitle;
+
+  /// Over the properties of a project's note that has no sheet, and why
+  /// (#1591).
+  String sheetNoTemplate(String kind);
+  String get sheetBrokenTemplate;
+  String get sheetOpenTemplate;
   String get novelWhen;
   String get novelPov;
   String get novelStatus;

@@ -6390,6 +6390,14 @@ final class SlovenianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Novi projekti';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Vrsta projekta nima predloge za „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Polj te vrste zapiska ni mogoče prebrati iz predloge';
+  @override
+  String get sheetOpenTemplate => 'Odpri predlogo';
+  @override
   String get novelWhen => 'Kdaj';
   @override
   String get novelPov => 'Zorni kot';

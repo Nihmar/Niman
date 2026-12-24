@@ -10,6 +10,7 @@ import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 import 'package:niman/src/ui/frontmatter_fields.dart';
 import 'package:niman/src/ui/note_frontmatter_head.dart';
+import 'package:niman/src/ui/projects/note_sheet.dart';
 
 /// The **one** panel both surfaces show (#157): the read pane puts it above
 /// its preview, the live editor above its note, and neither keeps a copy of
@@ -25,6 +26,7 @@ final class NoteFrontmatterPanel {
   new({
     required this.enabled,
     required this.surface,
+    required this.sheet,
     required this.deadLinks,
     required this.onChanged,
     required this.onEdited,
@@ -36,6 +38,9 @@ final class NoteFrontmatterPanel {
 
   /// The note on the editor surface, or null before one is open.
   final MarkdownSurfaceController? Function() surface;
+
+  /// The sheet that stands in for the panel over a note of a project (#1591).
+  final NoteSheet Function() sheet;
 
   /// The links of the note that name nothing, those of its fields among them.
   final ValueListenable<DeadLinks> deadLinks;
@@ -80,14 +85,24 @@ final class NoteFrontmatterPanel {
   ///
   /// The inset is the note's own: a box with an edge of its own does not run
   /// to the pane's edge when there is no column to align to.
-  Widget? head(NoteColumn column) => switch (fields()) {
-    final panel? => NoteColumnPadding(
+  Widget? head(NoteColumn column) {
+    if (!enabled()) return null;
+    final sheet = this.sheet();
+    final panel = sheet.above() ?? fields();
+    if (panel == null) return null;
+    final fault = sheet.fault();
+    return NoteColumnPadding(
       column: column,
       minInset: NoteColumn.textInset,
-      child: panel,
-    ),
-    null => null,
-  };
+      child: fault == null
+          ? panel
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [fault, panel],
+            ),
+    );
+  }
 
   /// Opens the closed fields panel, or closes the open one (#157).
   void toggle() {

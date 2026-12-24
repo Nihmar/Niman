@@ -6496,6 +6496,14 @@ final class PolishStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Nowe projekty';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Typ projektu nie ma szablonu dla „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Pól tego rodzaju notatki nie można odczytać z jej szablonu';
+  @override
+  String get sheetOpenTemplate => 'Otwórz szablon';
+  @override
   String get novelWhen => 'Kiedy';
   @override
   String get novelPov => 'Punkt widzenia';

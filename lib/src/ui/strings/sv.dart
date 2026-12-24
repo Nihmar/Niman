@@ -6399,6 +6399,14 @@ final class SwedishStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Nya projekt';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Projekttypen har ingen mall för “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Fälten för den här sortens anteckning kan inte läsas från mallen';
+  @override
+  String get sheetOpenTemplate => 'Öppna mallen';
+  @override
   String get novelWhen => 'När';
   @override
   String get novelPov => 'Perspektiv';

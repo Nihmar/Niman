@@ -6438,6 +6438,14 @@ final class LithuanianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Nauji projektai';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Projekto tipas neturi šablono: „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Šios rūšies užrašo laukų nepavyksta perskaityti iš šablono';
+  @override
+  String get sheetOpenTemplate => 'Atverti šabloną';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Požiūrio taškas';

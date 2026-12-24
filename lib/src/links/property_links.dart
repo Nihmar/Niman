@@ -107,7 +107,7 @@ final class PropertyLink {
       !value.contains(',') &&
       yamlReadsBack(
         value,
-        (read) => read is YamlList && _unquotedLink(read) == value,
+        (read) => read is YamlList && unquotedLinkOf(read) == value,
       );
 }
 
@@ -169,7 +169,7 @@ List<PropertyLink> propertyLinksIn(YamlMap document, {int offset = 0}) {
           walk(child, key: '$key.${_keyOf(name)}', inFlow: flow);
         }
       case YamlList(:final nodes, :final style):
-        if (_unquotedLink(node) case final link?) {
+        if (unquotedLinkOf(node) case final link?) {
           add(node, link, null, key: key, inFlow: inFlow);
           return;
         }
@@ -198,7 +198,7 @@ String _keyOf(Object? name) => '${name is YamlNode ? name.value : name}'.trim();
 /// The text of `[[…]]` or `![[…]]` written without quotes, which YAML reads
 /// as a list in a list — of several items when the name has a comma; null for
 /// any other [list].
-String? _unquotedLink(YamlList list) {
+String? unquotedLinkOf(YamlList list) {
   if (list.style != CollectionStyle.FLOW || list.nodes.length != 1) return null;
   if (list.nodes.single is! YamlList) return null;
   final written = list.span.text;

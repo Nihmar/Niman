@@ -6489,6 +6489,14 @@ final class RomanianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Proiectele noi';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Tipul proiectului nu are un șablon pentru “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Câmpurile acestui fel de notă nu pot fi citite din șablonul ei';
+  @override
+  String get sheetOpenTemplate => 'Deschide șablonul';
+  @override
   String get novelWhen => 'Când';
   @override
   String get novelPov => 'Punct de vedere';

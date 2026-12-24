@@ -6289,6 +6289,14 @@ final class EnglishStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'New projects';
   @override
+  String sheetNoTemplate(String kind) =>
+      "The project's type has no template for “$kind”";
+  @override
+  String get sheetBrokenTemplate =>
+      'The fields of this kind of note cannot be read from its template';
+  @override
+  String get sheetOpenTemplate => 'Open the template';
+  @override
   String get novelWhen => 'When';
   @override
   String get novelPov => 'Point of view';

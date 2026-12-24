@@ -20,6 +20,8 @@ final class FrontmatterInlineValue extends StatefulWidget {
     required this.value,
     required this.onCommit,
     this.date = false,
+    this.maxLines = 1,
+    this.nothing = '',
     this.startEditing = false,
     this.style,
     super.key,
@@ -33,6 +35,12 @@ final class FrontmatterInlineValue extends StatefulWidget {
 
   /// Whether the value is a date, picked in a calendar.
   final bool date;
+
+  /// How many lines the value may take; null for all it needs.
+  final int? maxLines;
+
+  /// What an empty value reads as.
+  final String nothing;
 
   /// Whether the field opens at once: a key just added waits for its value.
   final bool startEditing;
@@ -90,9 +98,9 @@ final class _FrontmatterInlineValueState extends State<FrontmatterInlineValue> {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Text(
-          widget.value,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          widget.value.isEmpty ? widget.nothing : widget.value,
+          maxLines: widget.maxLines,
+          overflow: widget.maxLines == null ? null : TextOverflow.ellipsis,
           style: style?.merge(widget.style),
         ),
       ),

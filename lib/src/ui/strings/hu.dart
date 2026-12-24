@@ -6384,6 +6384,14 @@ final class HungarianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Az új projektek';
   @override
+  String sheetNoTemplate(String kind) =>
+      'A projekt típusának nincs sablonja ehhez: „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Az ilyen jegyzet mezői nem olvashatók ki a sablonjából';
+  @override
+  String get sheetOpenTemplate => 'Sablon megnyitása';
+  @override
   String get novelWhen => 'Mikor';
   @override
   String get novelPov => 'Nézőpont';

@@ -6393,6 +6393,14 @@ final class SlovakStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Nové projekty';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Typ projektu nemá šablónu pre „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Polia tohto druhu poznámky sa nedajú prečítať z jej šablóny';
+  @override
+  String get sheetOpenTemplate => 'Otvoriť šablónu';
+  @override
   String get novelWhen => 'Kedy';
   @override
   String get novelPov => 'Uhol pohľadu';

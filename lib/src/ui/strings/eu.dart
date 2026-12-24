@@ -6448,6 +6448,14 @@ final class BasqueStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Proiektu berriak';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Proiektuaren motak ez du txantiloirik honetarako: “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Ohar mota honen eremuak ezin dira txantiloitik irakurri';
+  @override
+  String get sheetOpenTemplate => 'Ireki txantiloia';
+  @override
   String get novelWhen => 'Noiz';
   @override
   String get novelPov => 'Ikuspuntua';

@@ -5806,6 +5806,12 @@ final class JapaneseStrings extends Strings {
   @override
   String get projectsFolderSubtitle => '新しいプロジェクト';
   @override
+  String sheetNoTemplate(String kind) => 'プロジェクトの種類に「$kind」のテンプレートがありません';
+  @override
+  String get sheetBrokenTemplate => 'この種類のノートの項目をテンプレートから読み取れません';
+  @override
+  String get sheetOpenTemplate => 'テンプレートを開く';
+  @override
   String get novelWhen => 'いつ';
   @override
   String get novelPov => '視点';

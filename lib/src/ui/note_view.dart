@@ -34,6 +34,7 @@ import 'package:niman/src/ui/note_view_chrome.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/note_view_parts.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/projects/note_sheet.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_embed.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -796,27 +797,30 @@ final class _NoteViewState extends State<NoteView>
                         // children skip layout, hit testing, painting and the
                         // default finders (#1079); the panes never show
                         // together.
-                        : Stack(
-                            children: [
-                              HiddenSlot(
-                                hidden: showPreview,
-                                child: KeyedSubtree(
-                                  key: ValueKey(
-                                    NoteViewParts.wysiwygIn(widget)
-                                        ? 'pane-wysiwyg'
-                                        : 'pane-editor',
+                        : NoteSheetFrame(
+                            parts: _parts,
+                            child: Stack(
+                              children: [
+                                HiddenSlot(
+                                  hidden: showPreview,
+                                  child: KeyedSubtree(
+                                    key: ValueKey(
+                                      NoteViewParts.wysiwygIn(widget)
+                                          ? 'pane-wysiwyg'
+                                          : 'pane-editor',
+                                    ),
+                                    child: NoteSourcePane(parts: _parts),
                                   ),
-                                  child: NoteSourcePane(parts: _parts),
                                 ),
-                              ),
-                              HiddenSlot(
-                                hidden: !showPreview,
-                                child: KeyedSubtree(
-                                  key: const ValueKey('pane-preview'),
-                                  child: NoteReadPane(parts: _parts),
+                                HiddenSlot(
+                                  hidden: !showPreview,
+                                  child: KeyedSubtree(
+                                    key: const ValueKey('pane-preview'),
+                                    child: NoteReadPane(parts: _parts),
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ))
                   : NoteLoadError(
                       message: error,

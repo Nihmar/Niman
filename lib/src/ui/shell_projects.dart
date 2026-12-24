@@ -11,15 +11,18 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/new_project.dart';
+import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/new_project_dialog.dart';
 import 'package:niman/src/ui/projects/project_bar.dart';
 import 'package:niman/src/ui/projects/project_note_picker.dart';
+import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/projects_column.dart';
 import 'package:niman/src/ui/projects/projects_page.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
+import 'package:path/path.dart' as p;
 
 /// The projects of a library as the shell holds them.
 final class ShellProjects {
@@ -153,6 +156,61 @@ final class ShellProjects {
     );
   }
 
+  /// What a note is lent for its sheet (#1591).
+  late final ProjectSheets sheets = ProjectSheets(
+    state: state,
+    pickLink: _pickLink,
+  );
+
+  /// Asks for a note of [project] that [field] can link to, or makes one
+  /// without leaving the note on screen, and answers the link.
+  Future<String?> _pickLink(
+    BuildContext context,
+    Project project,
+    ProjectField field,
+  ) async {
+    final kind = field.linksTo;
+    final notes = await state.notesOf(project);
+    final made = await state.templatesOf(project);
+    if (!context.mounted) return null;
+    final pick = await showProjectNotePicker(
+      context,
+      title: field.label,
+      notes: [
+        for (final note in notes)
+          if (kind == null || note.type == kind) note,
+      ],
+      templates: [
+        for (final template in made)
+          if (kind != null && template.type == kind) template,
+      ],
+    );
+    if (pick == null || !context.mounted) return null;
+    final path =
+        pick.note?.path ??
+        await templates.createFrom(
+          context,
+          path: pick.make!.path,
+          templateName: templateLabel(pick.make!),
+          parent: project.folder,
+          title: pick.typed.isEmpty ? null : pick.typed,
+          open: false,
+        );
+    return path == null ? null : await linkTo(path);
+  }
+
+  /// The link to the note at [path], as short as the library lets it be.
+  Future<String> linkTo(String path) async {
+    final names = await session.wikilinkSuggester;
+    final name =
+        await names?.targetOf(path) ?? p.posix.basenameWithoutExtension(path);
+    return '[[$name]]';
+  }
+
   /// Lets go of the projects.
-  void dispose() => _state?.dispose();
+  void dispose() {
+    if (_state == null) return;
+    sheets.dispose();
+    _state!.dispose();
+  }
 }

@@ -6296,6 +6296,13 @@ final class EstonianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Uued projektid';
   @override
+  String sheetNoTemplate(String kind) => 'Projekti tüübil pole malli: „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Seda liiki märkme välju ei saa mallist lugeda';
+  @override
+  String get sheetOpenTemplate => 'Ava mall';
+  @override
   String get novelWhen => 'Millal';
   @override
   String get novelPov => 'Vaatepunkt';

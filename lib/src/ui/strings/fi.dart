@@ -6404,6 +6404,14 @@ final class FinnishStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Uudet projektit';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Projektin tyypillä ei ole mallia kohteelle “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Tämänlaisen muistiinpanon kenttiä ei voi lukea sen mallista';
+  @override
+  String get sheetOpenTemplate => 'Avaa malli';
+  @override
   String get novelWhen => 'Milloin';
   @override
   String get novelPov => 'Näkökulma';

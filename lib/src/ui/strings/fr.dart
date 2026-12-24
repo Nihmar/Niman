@@ -6571,6 +6571,14 @@ final class FrenchStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Les nouveaux projets';
   @override
+  String sheetNoTemplate(String kind) =>
+      "Le type du projet n'a pas de modèle pour « $kind »";
+  @override
+  String get sheetBrokenTemplate =>
+      'Les champs de ce genre de note ne peuvent pas être lus dans son modèle';
+  @override
+  String get sheetOpenTemplate => 'Ouvrir le modèle';
+  @override
   String get novelWhen => 'Quand';
   @override
   String get novelPov => 'Point de vue';

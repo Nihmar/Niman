@@ -6441,6 +6441,14 @@ final class BelarusianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Новыя праекты';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Тып праекта не мае шаблона для „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Палі гэтага віду нататкі не ўдаецца прачытаць з шаблона';
+  @override
+  String get sheetOpenTemplate => 'Адкрыць шаблон';
+  @override
   String get novelWhen => 'Калі';
   @override
   String get novelPov => 'Пункт гледжання';

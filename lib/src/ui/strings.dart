@@ -3045,6 +3045,9 @@ final class AppStrings {
   static String get projectsEmptyHint => _s.projectsEmptyHint;
   static String get projectsFolderTitle => _s.projectsFolderTitle;
   static String get projectsFolderSubtitle => _s.projectsFolderSubtitle;
+  static String sheetNoTemplate(String kind) => _s.sheetNoTemplate(kind);
+  static String get sheetBrokenTemplate => _s.sheetBrokenTemplate;
+  static String get sheetOpenTemplate => _s.sheetOpenTemplate;
   static String get novelWhen => _s.novelWhen;
   static String get novelPov => _s.novelPov;
   static String get novelStatus => _s.novelStatus;

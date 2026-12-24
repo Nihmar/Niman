@@ -49,7 +49,7 @@ Future<LibraryProjects> libraryProjects(LibrarySession session) async {
 @immutable
 final class ProjectTemplate {
   /// Creates a template.
-  const new({required this.path, required this.text, required this.type});
+  new({required this.path, required this.text, required this.type});
 
   /// Its library-relative path.
   final String path;
@@ -59,6 +59,9 @@ final class ProjectTemplate {
 
   /// The `type:` of the notes it makes, lowercased; null for none.
   final String? type;
+
+  /// The fields it declares.
+  late final ProjectFieldDeclaration declaration = readProjectFields(text);
 }
 
 /// The templates of the project type called [type], by name.
@@ -134,9 +137,23 @@ Future<ProjectNote?> projectNoteOf(
   final project = (await libraryProjects(session)).of(path);
   final projectType = project?.type;
   if (project == null || projectType == null) return null;
-  for (final template in await projectTemplates(session, projectType)) {
+  return projectNoteAmong(
+    await projectTemplates(session, projectType),
+    project: project,
+    kind: kind,
+  );
+}
+
+/// What a note of [kind] is in [project], whose type has [templates]; null for
+/// a note the type says nothing of.
+ProjectNote? projectNoteAmong(
+  List<ProjectTemplate> templates, {
+  required Project project,
+  required String kind,
+}) {
+  for (final template in templates) {
     if (template.type != kind) continue;
-    final declaration = readProjectFields(template.text);
+    final declaration = template.declaration;
     final broken = declaration.error != null || declaration.mistakes.isNotEmpty;
     if (!broken && declaration.fields.isEmpty) return null;
     return ProjectNote(

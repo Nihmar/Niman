@@ -6416,6 +6416,14 @@ final class MacedonianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Новите проекти';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Видот на проектот нема шаблон за „$kind"';
+  @override
+  String get sheetBrokenTemplate =>
+      'Полињата на овој вид белешка не може да се прочитаат од шаблонот';
+  @override
+  String get sheetOpenTemplate => 'Отвори го шаблонот';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

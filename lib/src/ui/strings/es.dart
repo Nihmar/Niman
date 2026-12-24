@@ -6463,6 +6463,14 @@ final class SpanishStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Los proyectos nuevos';
   @override
+  String sheetNoTemplate(String kind) =>
+      'El tipo del proyecto no tiene plantilla para «$kind»';
+  @override
+  String get sheetBrokenTemplate =>
+      'Los campos de este tipo de nota no se pueden leer de su plantilla';
+  @override
+  String get sheetOpenTemplate => 'Abrir la plantilla';
+  @override
   String get novelWhen => 'Cuándo';
   @override
   String get novelPov => 'Punto de vista';

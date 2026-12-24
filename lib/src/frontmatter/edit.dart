@@ -58,7 +58,7 @@ String setFrontmatterKey(String text, String key, String value) {
       ..write(writtenKey)
       ..write(':');
     if (anchor.isNotEmpty) line.write(' $anchor');
-    line.write(' $value');
+    if (value.isNotEmpty) line.write(' $value');
     if (comment.isNotEmpty) line.write(' $comment');
     return eol == '\r\n' ? '$line\r' : '$line';
   }

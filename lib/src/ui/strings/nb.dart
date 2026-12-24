@@ -6347,6 +6347,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Nye prosjekter';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Prosjekttypen har ingen mal for “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Feltene for denne typen notat kan ikke leses fra malen';
+  @override
+  String get sheetOpenTemplate => 'Åpne malen';
+  @override
   String get novelWhen => 'Når';
   @override
   String get novelPov => 'Synsvinkel';

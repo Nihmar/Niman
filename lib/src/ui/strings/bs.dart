@@ -6430,6 +6430,14 @@ final class BosnianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Novi projekti';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Vrsta projekta nema predložak za "$kind"';
+  @override
+  String get sheetBrokenTemplate =>
+      'Polja ove vrste bilješke ne mogu se pročitati iz predloška';
+  @override
+  String get sheetOpenTemplate => 'Otvori predložak';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Tačka gledišta';

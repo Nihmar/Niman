@@ -5682,6 +5682,12 @@ final class ChineseStrings extends Strings {
   @override
   String get projectsFolderSubtitle => '新项目';
   @override
+  String sheetNoTemplate(String kind) => '该项目类型没有「$kind」的模板';
+  @override
+  String get sheetBrokenTemplate => '无法从模板中读取这类笔记的字段';
+  @override
+  String get sheetOpenTemplate => '打开模板';
+  @override
   String get novelWhen => '时间';
   @override
   String get novelPov => '视角';

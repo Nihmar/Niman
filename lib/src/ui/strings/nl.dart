@@ -6463,6 +6463,15 @@ final class DutchStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Nieuwe projecten';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Het projecttype heeft geen sjabloon voor “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'De velden van dit soort notitie kunnen niet uit het sjabloon worden '
+      'gelezen';
+  @override
+  String get sheetOpenTemplate => 'Sjabloon openen';
+  @override
   String get novelWhen => 'Wanneer';
   @override
   String get novelPov => 'Perspectief';

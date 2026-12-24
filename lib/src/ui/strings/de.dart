@@ -6509,6 +6509,15 @@ final class GermanStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Neue Projekte';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Der Projekttyp hat keine Vorlage für „$kind“';
+  @override
+  String get sheetBrokenTemplate =>
+      'Die Felder dieser Art von Notiz lassen sich aus ihrer Vorlage nicht '
+      'lesen';
+  @override
+  String get sheetOpenTemplate => 'Vorlage öffnen';
+  @override
   String get novelWhen => 'Wann';
   @override
   String get novelPov => 'Perspektive';

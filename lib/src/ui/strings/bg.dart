@@ -6396,6 +6396,14 @@ final class BulgarianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Новите проекти';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Видът на проекта няма шаблон за „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Полетата на този вид бележка не могат да се прочетат от шаблона ѝ';
+  @override
+  String get sheetOpenTemplate => 'Отваряне на шаблона';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

@@ -377,6 +377,7 @@ final class ShellNotePanes {
   /// each pane's alike.
   NoteServices _services(LibrarySession controller) => NoteServices(
     libraryRoot: controller.root,
+    projects: bodies().projects.sheets,
     linkSource: settings.linkSource,
     wikilinkSuggester: settings.wikilinkSuggester,
     tasks: tasks.notes,

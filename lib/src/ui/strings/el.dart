@@ -6575,6 +6575,14 @@ final class GreekStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Τα νέα έργα';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Ο τύπος του έργου δεν έχει πρότυπο για «$kind»';
+  @override
+  String get sheetBrokenTemplate =>
+      'Τα πεδία αυτού του είδους σημείωσης δεν διαβάζονται από το πρότυπό της';
+  @override
+  String get sheetOpenTemplate => 'Άνοιγμα προτύπου';
+  @override
   String get novelWhen => 'Πότε';
   @override
   String get novelPov => 'Οπτική γωνία';

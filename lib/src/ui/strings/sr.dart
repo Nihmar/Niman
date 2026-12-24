@@ -6419,6 +6419,14 @@ final class SerbianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Нови пројекти';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Врста пројекта нема шаблон за „$kind"';
+  @override
+  String get sheetBrokenTemplate =>
+      'Поља ове врсте белешке не могу се прочитати из шаблона';
+  @override
+  String get sheetOpenTemplate => 'Отвори шаблон';
+  @override
   String get novelWhen => 'Када';
   @override
   String get novelPov => 'Тачка гледишта';

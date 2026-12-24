@@ -6443,6 +6443,14 @@ final class UkrainianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Нові проєкти';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Тип проєкту не має шаблону для „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Поля цього виду нотатки не вдається прочитати з шаблону';
+  @override
+  String get sheetOpenTemplate => 'Відкрити шаблон';
+  @override
   String get novelWhen => 'Коли';
   @override
   String get novelPov => 'Точка зору';

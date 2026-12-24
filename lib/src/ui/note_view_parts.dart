@@ -64,6 +64,7 @@ import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/note_view_adapters.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/note_written_words.dart';
+import 'package:niman/src/ui/projects/note_sheet.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:path/path.dart' as p;
@@ -425,6 +426,7 @@ final class NoteViewParts {
   late final NoteFrontmatterPanel frontmatter = NoteFrontmatterPanel(
     enabled: () => view.options.frontmatterPanel,
     surface: () => session.surface,
+    sheet: () => sheet,
     deadLinks: deadLinks,
     onChanged: () => update(() {}),
     onEdited: () {
@@ -432,6 +434,9 @@ final class NoteViewParts {
       stats.refresh();
     },
   );
+
+  /// The sheet of a project's note (#1591).
+  late final NoteSheet sheet = NoteSheet(this);
 
   /// The source pane's state, for its headings: the outline is read off the
   /// blocks the colours are already drawn from.

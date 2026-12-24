@@ -6376,6 +6376,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Ný verkefni';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Gerð verkefnisins á ekkert sniðmát fyrir „$kind"';
+  @override
+  String get sheetBrokenTemplate =>
+      'Ekki er hægt að lesa reiti þessarar tegundar minnismiða úr sniðmátinu';
+  @override
+  String get sheetOpenTemplate => 'Opna sniðmátið';
+  @override
   String get novelWhen => 'Hvenær';
   @override
   String get novelPov => 'Sjónarhorn';

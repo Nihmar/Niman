@@ -6404,6 +6404,14 @@ final class AlbanianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Projektet e reja';
   @override
+  String sheetNoTemplate(String kind) =>
+      'Lloji i projektit nuk ka model për „$kind"';
+  @override
+  String get sheetBrokenTemplate =>
+      'Fushat e këtij lloji shënimi nuk lexohen dot nga modeli i tij';
+  @override
+  String get sheetOpenTemplate => 'Hap modelin';
+  @override
   String get novelWhen => 'Kur';
   @override
   String get novelPov => 'Këndvështrimi';

@@ -6330,6 +6330,13 @@ final class LatvianStrings extends Strings {
   @override
   String get projectsFolderSubtitle => 'Jaunie projekti';
   @override
+  String sheetNoTemplate(String kind) => 'Projekta tipam nav veidnes: „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Šāda veida piezīmes laukus nevar nolasīt no tās veidnes';
+  @override
+  String get sheetOpenTemplate => 'Atvērt veidni';
+  @override
   String get novelWhen => 'Kad';
   @override
   String get novelPov => 'Skatpunkts';
