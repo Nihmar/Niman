@@ -377,6 +377,17 @@ void main() {
       expect(folders.value, isTrue);
     });
 
+    test('a file put in the place of a marked one is not marked', () async {
+      marks.startAll(['Zulu/Deep/b.md', 'Zulu/a.md'], folder: 'Zulu');
+      await pumpEventQueue();
+      expect(folders.value, isTrue);
+      // As many files as before, and as many marks.
+      await session.ops!.rename('Zulu/a.md', 'z.md');
+      await pumpEventQueue();
+      expect(marks.length, 2);
+      expect(folders.value, isFalse);
+    });
+
     test("in the grid it is the folder shown, wherever the marks' last row "
         'is', () async {
       grid = 'Zulu/Deep';
@@ -386,7 +397,7 @@ void main() {
       await pumpEventQueue();
       expect(folders.value, isTrue);
       grid = '';
-      folders.refresh();
+      folders.settle();
       await pumpEventQueue();
       expect(folders.value, isFalse);
     });

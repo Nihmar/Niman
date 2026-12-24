@@ -35,6 +35,9 @@ final class TreeFolderMarks extends ValueNotifier<bool> {
   bool _again = false;
   bool _disposed = false;
 
+  /// The folder the grid showed at the last look.
+  String? _grid;
+
   /// The folder looked at, the tree's revision then, and how many files it has
   /// — or [_atMost], when it has that many or more.
   String? _folder;
@@ -70,27 +73,33 @@ final class TreeFolderMarks extends ValueNotifier<bool> {
     super.dispose();
   }
 
+  /// Looks again when the grid shows another folder than at the last look: the
+  /// pane is built for much else.
+  void settle() {
+    if (gridFolder() != _grid) refresh();
+  }
+
   /// Looks again: the marks, the tree or the grid's folder may have changed.
   void refresh() {
+    _grid = gridFolder();
     _again = true;
     if (!_looking) unawaited(_look());
   }
 
   Future<void> _look() async {
     _looking = true;
-    try {
-      while (_again && !_disposed) {
-        _again = false;
-        final all = await _allMarked();
-        if (!_again && !_disposed) value = all;
+    while (_again && !_disposed) {
+      _again = false;
+      var all = false;
+      try {
+        all = await _allMarked();
+      } on Object catch (error) {
+        // An index closed under the read: the button marks, as at first.
+        const AppLogger(name: 'tree.ui').debug('folder read failed ($error)');
       }
-    } on Object catch (error) {
-      // An index closed under the read: the button marks, as it does at first.
-      const AppLogger(name: 'tree.ui').debug('folder read failed ($error)');
-      if (!_disposed) value = false;
-    } finally {
-      _looking = false;
+      if (!_again && !_disposed) value = all;
     }
+    _looking = false;
   }
 
   /// The folder the header's button is about: the one the grid shows, or the
@@ -130,10 +139,7 @@ final class TreeFolderMarks extends ValueNotifier<bool> {
     }
     if (_count == 0 || marks.length < _count) return false;
     final held = _files;
-    if (held != null && held.length == _count) {
-      if (_marked(held)) return true;
-      if (_filesRevision == revision) return false;
-    }
+    if (held != null && _filesRevision == revision) return _marked(held);
     final files = await ops.notePathsUnder(folder);
     _files = files;
     _filesRevision = revision;

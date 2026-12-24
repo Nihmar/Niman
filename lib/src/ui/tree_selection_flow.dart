@@ -88,7 +88,7 @@ final class TreeSelectionFlow {
   void settle() {
     if (!mounted()) return;
     marks.settle();
-    folders.refresh();
+    folders.settle();
   }
 
   /// `Esc` lets every mark go while the pane shows them, wherever the keyboard
