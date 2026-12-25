@@ -6435,6 +6435,32 @@ final class CzechStrings extends Strings {
   @override
   String get viewNoProject => 'Tato poznámka není v žádném projektu.';
   @override
+  String get projectTypesTitle => 'Typy projektů';
+  @override
+  String get projectTypesAbout =>
+      'Už napsané poznámky se nepřepisují: vlastnost odebraná zde v nich '
+      'zůstává.';
+  @override
+  String get projectKindAdd => 'Přidat druh poznámky';
+  @override
+  String get fieldStoryDate => 'datum v příběhu';
+  @override
+  String get fieldPicture => 'obrázek';
+  @override
+  String get fieldChoice => 'výběr';
+  @override
+  String get fieldLink => 'odkaz na poznámku';
+  @override
+  String get fieldLinks => 'odkazy na poznámky';
+  @override
+  String get fieldChoices => 'Hodnoty, jedna na řádek';
+  @override
+  String get fieldLinkAny => 'Libovolná poznámka';
+  @override
+  String get fieldShownIn => 'Zobrazuje se také v';
+  @override
+  String get fieldRenameNotes => 'Přejmenovat ji i v poznámkách?';
+  @override
   String get overviewLoose => 'Scény mimo kapitoly';
   @override
   String get overviewAlone => 'Postavy bez scény';

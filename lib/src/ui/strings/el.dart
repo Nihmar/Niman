@@ -6643,6 +6643,32 @@ final class GreekStrings extends Strings {
   @override
   String get viewNoProject => 'Αυτή η σημείωση δεν ανήκει σε κανένα έργο.';
   @override
+  String get projectTypesTitle => 'Τύποι έργων';
+  @override
+  String get projectTypesAbout =>
+      'Οι σημειώσεις που έχουν ήδη γραφτεί δεν ξαναγράφονται: μια ιδιότητα που '
+      'αφαιρείται εδώ μένει σε αυτές.';
+  @override
+  String get projectKindAdd => 'Προσθήκη είδους σημείωσης';
+  @override
+  String get fieldStoryDate => 'ημερομηνία της ιστορίας';
+  @override
+  String get fieldPicture => 'εικόνα';
+  @override
+  String get fieldChoice => 'επιλογή';
+  @override
+  String get fieldLink => 'σύνδεσμος σε σημείωση';
+  @override
+  String get fieldLinks => 'σύνδεσμοι σε σημειώσεις';
+  @override
+  String get fieldChoices => 'Τιμές, μία ανά γραμμή';
+  @override
+  String get fieldLinkAny => 'Οποιαδήποτε σημείωση';
+  @override
+  String get fieldShownIn => 'Εμφανίζεται και σε';
+  @override
+  String get fieldRenameNotes => 'Μετονομασία και στις σημειώσεις;';
+  @override
   String get overviewLoose => 'Σκηνές εκτός κεφαλαίων';
   @override
   String get overviewAlone => 'Χαρακτήρες χωρίς σκηνή';

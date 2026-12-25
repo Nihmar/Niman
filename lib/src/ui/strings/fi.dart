@@ -6471,6 +6471,33 @@ final class FinnishStrings extends Strings {
   @override
   String get viewNoProject => 'Tämä muistiinpano ei ole missään projektissa.';
   @override
+  String get projectTypesTitle => 'Projektityypit';
+  @override
+  String get projectTypesAbout =>
+      'Jo kirjoitettuja muistiinpanoja ei kirjoiteta uudelleen: täältä '
+      'poistettu ominaisuus jää niihin.';
+  @override
+  String get projectKindAdd => 'Lisää muistiinpanolaji';
+  @override
+  String get fieldStoryDate => 'tarinan päivämäärä';
+  @override
+  String get fieldPicture => 'kuva';
+  @override
+  String get fieldChoice => 'valinta';
+  @override
+  String get fieldLink => 'linkki muistiinpanoon';
+  @override
+  String get fieldLinks => 'linkit muistiinpanoihin';
+  @override
+  String get fieldChoices => 'Arvot, yksi riviä kohti';
+  @override
+  String get fieldLinkAny => 'Mikä tahansa muistiinpano';
+  @override
+  String get fieldShownIn => 'Näytetään myös';
+  @override
+  String get fieldRenameNotes =>
+      'Nimetäänkö se uudelleen myös muistiinpanoissa?';
+  @override
   String get overviewLoose => 'Kohtaukset ilman lukua';
   @override
   String get overviewAlone => 'Hahmot ilman kohtausta';

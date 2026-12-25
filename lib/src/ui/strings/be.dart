@@ -6508,6 +6508,32 @@ final class BelarusianStrings extends Strings {
   @override
   String get viewNoProject => 'Гэтая нататка не ўваходзіць ні ў адзін праект.';
   @override
+  String get projectTypesTitle => 'Тыпы праектаў';
+  @override
+  String get projectTypesAbout =>
+      'Ужо напісаныя нататкі не перапісваюцца: уласцівасць, прыбраная тут, '
+      'застаецца ў іх.';
+  @override
+  String get projectKindAdd => 'Дадаць від нататкі';
+  @override
+  String get fieldStoryDate => 'дата ў гісторыі';
+  @override
+  String get fieldPicture => 'выява';
+  @override
+  String get fieldChoice => 'выбар';
+  @override
+  String get fieldLink => 'спасылка на нататку';
+  @override
+  String get fieldLinks => 'спасылкі на нататкі';
+  @override
+  String get fieldChoices => 'Значэнні, па адным у радку';
+  @override
+  String get fieldLinkAny => 'Любая нататка';
+  @override
+  String get fieldShownIn => 'Паказваецца таксама ў';
+  @override
+  String get fieldRenameNotes => 'Перайменаваць яе і ў нататках?';
+  @override
   String get overviewLoose => 'Сцэны па-за раздзеламі';
   @override
   String get overviewAlone => 'Персанажы без сцэн';

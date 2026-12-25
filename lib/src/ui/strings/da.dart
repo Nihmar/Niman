@@ -6403,6 +6403,32 @@ final class DanishStrings extends Strings {
   @override
   String get viewNoProject => 'Denne note er ikke i et projekt.';
   @override
+  String get projectTypesTitle => 'Projekttyper';
+  @override
+  String get projectTypesAbout =>
+      'Noter, der allerede er skrevet, bliver ikke omskrevet: en egenskab '
+      'fjernet her bliver i dem.';
+  @override
+  String get projectKindAdd => 'Tilføj en slags note';
+  @override
+  String get fieldStoryDate => 'dato i historien';
+  @override
+  String get fieldPicture => 'billede';
+  @override
+  String get fieldChoice => 'valg';
+  @override
+  String get fieldLink => 'link til en note';
+  @override
+  String get fieldLinks => 'links til noter';
+  @override
+  String get fieldChoices => 'Værdier, én pr. linje';
+  @override
+  String get fieldLinkAny => 'Enhver note';
+  @override
+  String get fieldShownIn => 'Vises også i';
+  @override
+  String get fieldRenameNotes => 'Omdøb den også i noterne?';
+  @override
   String get overviewLoose => 'Scener uden for kapitlerne';
   @override
   String get overviewAlone => 'Figurer uden scene';

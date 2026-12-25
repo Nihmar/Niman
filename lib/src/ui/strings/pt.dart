@@ -6485,6 +6485,32 @@ final class PortugueseStrings extends Strings {
   @override
   String get viewNoProject => 'Esta nota não está em nenhum projeto.';
   @override
+  String get projectTypesTitle => 'Tipos de projeto';
+  @override
+  String get projectTypesAbout =>
+      'As notas já escritas não são reescritas: uma propriedade retirada aqui '
+      'fica nelas.';
+  @override
+  String get projectKindAdd => 'Adicionar um tipo de nota';
+  @override
+  String get fieldStoryDate => 'data da história';
+  @override
+  String get fieldPicture => 'imagem';
+  @override
+  String get fieldChoice => 'escolha';
+  @override
+  String get fieldLink => 'ligação a uma nota';
+  @override
+  String get fieldLinks => 'ligações a notas';
+  @override
+  String get fieldChoices => 'Valores, um por linha';
+  @override
+  String get fieldLinkAny => 'Qualquer nota';
+  @override
+  String get fieldShownIn => 'Também mostrada em';
+  @override
+  String get fieldRenameNotes => 'Mudar o nome também nas notas?';
+  @override
   String get overviewLoose => 'Cenas sem capítulo';
   @override
   String get overviewAlone => 'Personagens sem cena';

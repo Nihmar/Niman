@@ -6504,6 +6504,31 @@ final class LithuanianStrings extends Strings {
   @override
   String get viewNoProject => 'Šis užrašas nėra jokiame projekte.';
   @override
+  String get projectTypesTitle => 'Projektų tipai';
+  @override
+  String get projectTypesAbout =>
+      'Jau parašyti užrašai neperrašomi: čia pašalinta savybė juose lieka.';
+  @override
+  String get projectKindAdd => 'Pridėti užrašo rūšį';
+  @override
+  String get fieldStoryDate => 'istorijos data';
+  @override
+  String get fieldPicture => 'paveikslėlis';
+  @override
+  String get fieldChoice => 'pasirinkimas';
+  @override
+  String get fieldLink => 'nuoroda į užrašą';
+  @override
+  String get fieldLinks => 'nuorodos į užrašus';
+  @override
+  String get fieldChoices => 'Reikšmės, po vieną eilutėje';
+  @override
+  String get fieldLinkAny => 'Bet kuris užrašas';
+  @override
+  String get fieldShownIn => 'Taip pat rodoma';
+  @override
+  String get fieldRenameNotes => 'Pervadinti ją ir užrašuose?';
+  @override
   String get overviewLoose => 'Scenos be skyriaus';
   @override
   String get overviewAlone => 'Veikėjai be scenos';

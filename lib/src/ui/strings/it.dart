@@ -6500,6 +6500,32 @@ final class ItalianStrings extends Strings {
   @override
   String get viewNoProject => 'Questa nota non è in un progetto.';
   @override
+  String get projectTypesTitle => 'Tipi di progetto';
+  @override
+  String get projectTypesAbout =>
+      'Le note già scritte non vengono riscritte: una proprietà tolta qui '
+      'resta in esse.';
+  @override
+  String get projectKindAdd => 'Aggiungi un tipo di nota';
+  @override
+  String get fieldStoryDate => 'data della storia';
+  @override
+  String get fieldPicture => 'immagine';
+  @override
+  String get fieldChoice => 'scelta';
+  @override
+  String get fieldLink => 'link a una nota';
+  @override
+  String get fieldLinks => 'link a note';
+  @override
+  String get fieldChoices => 'Valori, uno per riga';
+  @override
+  String get fieldLinkAny => 'Qualsiasi nota';
+  @override
+  String get fieldShownIn => 'Mostrata anche in';
+  @override
+  String get fieldRenameNotes => 'Rinominarla anche nelle note?';
+  @override
   String get overviewLoose => 'Scene in nessun capitolo';
   @override
   String get overviewAlone => 'Personaggi in nessuna scena';

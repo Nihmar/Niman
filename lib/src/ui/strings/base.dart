@@ -3418,6 +3418,21 @@ abstract base class Strings {
   /// (#1600).
   String get overviewCustomise;
   String get viewNoProject;
+
+  /// The screen of the project types: their kinds of note and their fields
+  /// (#1601).
+  String get projectTypesTitle;
+  String get projectTypesAbout;
+  String get projectKindAdd;
+  String get fieldStoryDate;
+  String get fieldPicture;
+  String get fieldChoice;
+  String get fieldLink;
+  String get fieldLinks;
+  String get fieldChoices;
+  String get fieldLinkAny;
+  String get fieldShownIn;
+  String get fieldRenameNotes;
   String get overviewLoose;
   String get overviewAlone;
 

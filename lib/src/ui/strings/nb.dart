@@ -6414,6 +6414,32 @@ final class NorwegianStrings extends Strings {
   @override
   String get viewNoProject => 'Dette notatet er ikke i et prosjekt.';
   @override
+  String get projectTypesTitle => 'Prosjekttyper';
+  @override
+  String get projectTypesAbout =>
+      'Notater som allerede er skrevet, blir ikke skrevet om: en egenskap '
+      'fjernet her blir værende i dem.';
+  @override
+  String get projectKindAdd => 'Legg til en type notat';
+  @override
+  String get fieldStoryDate => 'dato i historien';
+  @override
+  String get fieldPicture => 'bilde';
+  @override
+  String get fieldChoice => 'valg';
+  @override
+  String get fieldLink => 'lenke til et notat';
+  @override
+  String get fieldLinks => 'lenker til notater';
+  @override
+  String get fieldChoices => 'Verdier, én per linje';
+  @override
+  String get fieldLinkAny => 'Ethvert notat';
+  @override
+  String get fieldShownIn => 'Vises også i';
+  @override
+  String get fieldRenameNotes => 'Gi den nytt navn i notatene også?';
+  @override
   String get overviewLoose => 'Scener utenfor kapitlene';
   @override
   String get overviewAlone => 'Figurer uten scene';

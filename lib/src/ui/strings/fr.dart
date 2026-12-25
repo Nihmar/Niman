@@ -6638,6 +6638,32 @@ final class FrenchStrings extends Strings {
   @override
   String get viewNoProject => "Cette note n'est dans aucun projet.";
   @override
+  String get projectTypesTitle => 'Types de projet';
+  @override
+  String get projectTypesAbout =>
+      'Les notes déjà écrites ne sont pas réécrites : une propriété retirée '
+      'ici y reste.';
+  @override
+  String get projectKindAdd => 'Ajouter un type de note';
+  @override
+  String get fieldStoryDate => 'date du récit';
+  @override
+  String get fieldPicture => 'image';
+  @override
+  String get fieldChoice => 'choix';
+  @override
+  String get fieldLink => 'lien vers une note';
+  @override
+  String get fieldLinks => 'liens vers des notes';
+  @override
+  String get fieldChoices => 'Valeurs, une par ligne';
+  @override
+  String get fieldLinkAny => "N'importe quelle note";
+  @override
+  String get fieldShownIn => 'Aussi affichée dans';
+  @override
+  String get fieldRenameNotes => 'La renommer aussi dans les notes ?';
+  @override
   String get overviewLoose => 'Scènes hors chapitre';
   @override
   String get overviewAlone => 'Personnages sans scène';

@@ -28,6 +28,7 @@ import 'package:niman/src/ui/projects/project_note_picker.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/projects_column.dart';
 import 'package:niman/src/ui/projects/projects_page.dart';
+import 'package:niman/src/ui/projects/types/project_types_page.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -123,6 +124,7 @@ final class ShellProjects {
       onPicked();
     },
     onNew: () => unawaited(newProject()),
+    onTypes: () => unawaited(showProjectTypes(context(), sheets)),
   );
 
   /// The page of the place, on a phone.
@@ -130,6 +132,7 @@ final class ShellProjects {
     state: state,
     onOpen: openFile,
     onNew: () => unawaited(newProject()),
+    onTypes: () => unawaited(showProjectTypes(context(), sheets)),
   );
 
   /// Asks for a new project and makes it.

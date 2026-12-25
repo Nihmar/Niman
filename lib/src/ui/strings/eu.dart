@@ -6516,6 +6516,32 @@ final class BasqueStrings extends Strings {
   @override
   String get viewNoProject => 'Ohar hau ez dago proiektu batean.';
   @override
+  String get projectTypesTitle => 'Proiektu motak';
+  @override
+  String get projectTypesAbout =>
+      'Idatzita dauden oharrak ez dira berridazten: hemen kendutako '
+      'propietatea haietan geratzen da.';
+  @override
+  String get projectKindAdd => 'Gehitu ohar mota bat';
+  @override
+  String get fieldStoryDate => 'istorioaren data';
+  @override
+  String get fieldPicture => 'irudia';
+  @override
+  String get fieldChoice => 'aukera';
+  @override
+  String get fieldLink => 'ohar baterako esteka';
+  @override
+  String get fieldLinks => 'oharretarako estekak';
+  @override
+  String get fieldChoices => 'Balioak, bat lerroko';
+  @override
+  String get fieldLinkAny => 'Edozein ohar';
+  @override
+  String get fieldShownIn => 'Hemen ere erakusten da';
+  @override
+  String get fieldRenameNotes => 'Oharretan ere izena aldatu?';
+  @override
   String get overviewLoose => 'Kapitulurik gabeko eszenak';
   @override
   String get overviewAlone => 'Eszenarik gabeko pertsonaiak';

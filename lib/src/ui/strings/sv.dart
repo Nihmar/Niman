@@ -6466,6 +6466,32 @@ final class SwedishStrings extends Strings {
   @override
   String get viewNoProject => 'Den här anteckningen är inte i något projekt.';
   @override
+  String get projectTypesTitle => 'Projekttyper';
+  @override
+  String get projectTypesAbout =>
+      'Anteckningar som redan är skrivna skrivs inte om: en egenskap som tas '
+      'bort här finns kvar i dem.';
+  @override
+  String get projectKindAdd => 'Lägg till ett slags anteckning';
+  @override
+  String get fieldStoryDate => 'datum i berättelsen';
+  @override
+  String get fieldPicture => 'bild';
+  @override
+  String get fieldChoice => 'val';
+  @override
+  String get fieldLink => 'länk till en anteckning';
+  @override
+  String get fieldLinks => 'länkar till anteckningar';
+  @override
+  String get fieldChoices => 'Värden, ett per rad';
+  @override
+  String get fieldLinkAny => 'Valfri anteckning';
+  @override
+  String get fieldShownIn => 'Visas också i';
+  @override
+  String get fieldRenameNotes => 'Byta namn på den i anteckningarna också?';
+  @override
   String get overviewLoose => 'Scener utanför kapitlen';
   @override
   String get overviewAlone => 'Karaktärer utan scen';

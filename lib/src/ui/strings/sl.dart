@@ -6457,6 +6457,32 @@ final class SlovenianStrings extends Strings {
   @override
   String get viewNoProject => 'Ta zapisek ni v nobenem projektu.';
   @override
+  String get projectTypesTitle => 'Vrste projektov';
+  @override
+  String get projectTypesAbout =>
+      'Že napisani zapiski se ne prepišejo: lastnost, odstranjena tukaj, v '
+      'njih ostane.';
+  @override
+  String get projectKindAdd => 'Dodaj vrsto zapiska';
+  @override
+  String get fieldStoryDate => 'datum v zgodbi';
+  @override
+  String get fieldPicture => 'slika';
+  @override
+  String get fieldChoice => 'izbira';
+  @override
+  String get fieldLink => 'povezava do zapiska';
+  @override
+  String get fieldLinks => 'povezave do zapiskov';
+  @override
+  String get fieldChoices => 'Vrednosti, ena na vrstico';
+  @override
+  String get fieldLinkAny => 'Kateri koli zapisek';
+  @override
+  String get fieldShownIn => 'Prikazana tudi v';
+  @override
+  String get fieldRenameNotes => 'Jo preimenujem tudi v zapiskih?';
+  @override
   String get overviewLoose => 'Prizori zunaj poglavij';
   @override
   String get overviewAlone => 'Liki brez prizora';

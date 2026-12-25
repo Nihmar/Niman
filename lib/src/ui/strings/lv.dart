@@ -6395,6 +6395,32 @@ final class LatvianStrings extends Strings {
   @override
   String get viewNoProject => 'Šī piezīme nav nevienā projektā.';
   @override
+  String get projectTypesTitle => 'Projektu veidi';
+  @override
+  String get projectTypesAbout =>
+      'Jau uzrakstītās piezīmes netiek pārrakstītas: šeit noņemta īpašība '
+      'tajās paliek.';
+  @override
+  String get projectKindAdd => 'Pievienot piezīmes veidu';
+  @override
+  String get fieldStoryDate => 'stāsta datums';
+  @override
+  String get fieldPicture => 'attēls';
+  @override
+  String get fieldChoice => 'izvēle';
+  @override
+  String get fieldLink => 'saite uz piezīmi';
+  @override
+  String get fieldLinks => 'saites uz piezīmēm';
+  @override
+  String get fieldChoices => 'Vērtības, pa vienai rindā';
+  @override
+  String get fieldLinkAny => 'Jebkura piezīme';
+  @override
+  String get fieldShownIn => 'Rāda arī';
+  @override
+  String get fieldRenameNotes => 'Vai pārdēvēt to arī piezīmēs?';
+  @override
   String get overviewLoose => 'Ainas ārpus nodaļām';
   @override
   String get overviewAlone => 'Tēli bez ainas';

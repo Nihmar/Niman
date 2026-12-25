@@ -6356,6 +6356,32 @@ final class EnglishStrings extends Strings {
   @override
   String get viewNoProject => 'This note is in no project.';
   @override
+  String get projectTypesTitle => 'Project types';
+  @override
+  String get projectTypesAbout =>
+      'The notes already written are not rewritten: a property taken off here '
+      'stays in them.';
+  @override
+  String get projectKindAdd => 'Add a kind of note';
+  @override
+  String get fieldStoryDate => 'story date';
+  @override
+  String get fieldPicture => 'picture';
+  @override
+  String get fieldChoice => 'choice';
+  @override
+  String get fieldLink => 'link to a note';
+  @override
+  String get fieldLinks => 'links to notes';
+  @override
+  String get fieldChoices => 'Values, one to a line';
+  @override
+  String get fieldLinkAny => 'Any note';
+  @override
+  String get fieldShownIn => 'Also shown in';
+  @override
+  String get fieldRenameNotes => 'Rename it in the notes too?';
+  @override
   String get overviewLoose => 'Scenes in no chapter';
   @override
   String get overviewAlone => 'Characters in no scene';

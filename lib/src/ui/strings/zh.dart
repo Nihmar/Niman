@@ -5744,6 +5744,30 @@ final class ChineseStrings extends Strings {
   @override
   String get viewNoProject => '这篇笔记不在任何项目中。';
   @override
+  String get projectTypesTitle => '项目类型';
+  @override
+  String get projectTypesAbout => '已写好的笔记不会被改写：在这里移除的属性仍留在其中。';
+  @override
+  String get projectKindAdd => '添加笔记种类';
+  @override
+  String get fieldStoryDate => '故事日期';
+  @override
+  String get fieldPicture => '图片';
+  @override
+  String get fieldChoice => '选项';
+  @override
+  String get fieldLink => '指向一篇笔记的链接';
+  @override
+  String get fieldLinks => '指向多篇笔记的链接';
+  @override
+  String get fieldChoices => '值，每行一个';
+  @override
+  String get fieldLinkAny => '任意笔记';
+  @override
+  String get fieldShownIn => '同时显示于';
+  @override
+  String get fieldRenameNotes => '也在笔记中重命名吗？';
+  @override
   String get overviewLoose => '未归入章的场景';
   @override
   String get overviewAlone => '未出场的人物';

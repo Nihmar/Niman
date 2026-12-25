@@ -26,6 +26,7 @@ final class ProjectsColumn extends StatefulWidget {
     required this.shownPath,
     required this.onOpen,
     required this.onNew,
+    required this.onTypes,
     super.key,
   });
 
@@ -46,6 +47,9 @@ final class ProjectsColumn extends StatefulWidget {
 
   /// Makes a project.
   final VoidCallback onNew;
+
+  /// Shows the project types.
+  final VoidCallback onTypes;
 
   @override
   State<ProjectsColumn> createState() => _ProjectsColumnState();
@@ -157,13 +161,26 @@ final class _ProjectsColumnState extends State<ProjectsColumn> {
         name: 'projects',
         title: AppStrings.featureNameProjects,
         height: widget.headerHeight,
-        tools: IconButton(
-          key: const Key('projects-new'),
-          tooltip: AppStrings.newProjectTitle,
-          iconSize: 20,
-          visualDensity: VisualDensity.compact,
-          icon: const Icon(Icons.add),
-          onPressed: widget.onNew,
+        tools: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              key: const Key('projects-types'),
+              tooltip: AppStrings.projectTypesTitle,
+              iconSize: 20,
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(Icons.tune),
+              onPressed: widget.onTypes,
+            ),
+            IconButton(
+              key: const Key('projects-new'),
+              tooltip: AppStrings.newProjectTitle,
+              iconSize: 20,
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(Icons.add),
+              onPressed: widget.onNew,
+            ),
+          ],
         ),
       ),
       const Divider(height: 1),

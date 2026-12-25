@@ -6510,6 +6510,32 @@ final class UkrainianStrings extends Strings {
   @override
   String get viewNoProject => 'Ця нотатка не належить до жодного проєкту.';
   @override
+  String get projectTypesTitle => 'Типи проєктів';
+  @override
+  String get projectTypesAbout =>
+      'Уже написані нотатки не переписуються: властивість, прибрана тут, '
+      'лишається в них.';
+  @override
+  String get projectKindAdd => 'Додати вид нотатки';
+  @override
+  String get fieldStoryDate => 'дата в історії';
+  @override
+  String get fieldPicture => 'зображення';
+  @override
+  String get fieldChoice => 'вибір';
+  @override
+  String get fieldLink => 'посилання на нотатку';
+  @override
+  String get fieldLinks => 'посилання на нотатки';
+  @override
+  String get fieldChoices => 'Значення, по одному в рядку';
+  @override
+  String get fieldLinkAny => 'Будь-яка нотатка';
+  @override
+  String get fieldShownIn => 'Показується також у';
+  @override
+  String get fieldRenameNotes => 'Перейменувати її й у нотатках?';
+  @override
   String get overviewLoose => 'Сцени поза розділами';
   @override
   String get overviewAlone => 'Персонажі без сцен';

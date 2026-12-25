@@ -6556,6 +6556,32 @@ final class RomanianStrings extends Strings {
   @override
   String get viewNoProject => 'Această notă nu este în niciun proiect.';
   @override
+  String get projectTypesTitle => 'Tipuri de proiect';
+  @override
+  String get projectTypesAbout =>
+      'Notele deja scrise nu sunt rescrise: o proprietate scoasă aici rămâne '
+      'în ele.';
+  @override
+  String get projectKindAdd => 'Adaugă un fel de notă';
+  @override
+  String get fieldStoryDate => 'dată din poveste';
+  @override
+  String get fieldPicture => 'imagine';
+  @override
+  String get fieldChoice => 'alegere';
+  @override
+  String get fieldLink => 'link către o notă';
+  @override
+  String get fieldLinks => 'linkuri către note';
+  @override
+  String get fieldChoices => 'Valori, una pe rând';
+  @override
+  String get fieldLinkAny => 'Orice notă';
+  @override
+  String get fieldShownIn => 'Afișată și în';
+  @override
+  String get fieldRenameNotes => 'O redenumești și în note?';
+  @override
   String get overviewLoose => 'Scene în niciun capitol';
   @override
   String get overviewAlone => 'Personaje în nicio scenă';

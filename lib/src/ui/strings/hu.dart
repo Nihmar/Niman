@@ -6451,6 +6451,32 @@ final class HungarianStrings extends Strings {
   @override
   String get viewNoProject => 'Ez a jegyzet egyik projektben sincs.';
   @override
+  String get projectTypesTitle => 'Projekttípusok';
+  @override
+  String get projectTypesAbout =>
+      'A már megírt jegyzetek nem íródnak át: az itt eltávolított tulajdonság '
+      'bennük marad.';
+  @override
+  String get projectKindAdd => 'Jegyzetfajta hozzáadása';
+  @override
+  String get fieldStoryDate => 'a történet dátuma';
+  @override
+  String get fieldPicture => 'kép';
+  @override
+  String get fieldChoice => 'választás';
+  @override
+  String get fieldLink => 'hivatkozás egy jegyzetre';
+  @override
+  String get fieldLinks => 'hivatkozások jegyzetekre';
+  @override
+  String get fieldChoices => 'Értékek, soronként egy';
+  @override
+  String get fieldLinkAny => 'Bármelyik jegyzet';
+  @override
+  String get fieldShownIn => 'Itt is megjelenik';
+  @override
+  String get fieldRenameNotes => 'Átnevezed a jegyzetekben is?';
+  @override
   String get overviewLoose => 'Jelenetek fejezet nélkül';
   @override
   String get overviewAlone => 'Szereplők jelenet nélkül';

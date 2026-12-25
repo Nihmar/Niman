@@ -6459,6 +6459,32 @@ final class SlovakStrings extends Strings {
   @override
   String get viewNoProject => 'Táto poznámka nie je v žiadnom projekte.';
   @override
+  String get projectTypesTitle => 'Typy projektov';
+  @override
+  String get projectTypesAbout =>
+      'Už napísané poznámky sa neprepisujú: vlastnosť odobraná tu v nich '
+      'zostáva.';
+  @override
+  String get projectKindAdd => 'Pridať druh poznámky';
+  @override
+  String get fieldStoryDate => 'dátum v príbehu';
+  @override
+  String get fieldPicture => 'obrázok';
+  @override
+  String get fieldChoice => 'výber';
+  @override
+  String get fieldLink => 'odkaz na poznámku';
+  @override
+  String get fieldLinks => 'odkazy na poznámky';
+  @override
+  String get fieldChoices => 'Hodnoty, jedna na riadok';
+  @override
+  String get fieldLinkAny => 'Ľubovoľná poznámka';
+  @override
+  String get fieldShownIn => 'Zobrazuje sa aj v';
+  @override
+  String get fieldRenameNotes => 'Premenovať ju aj v poznámkach?';
+  @override
   String get overviewLoose => 'Scény mimo kapitol';
   @override
   String get overviewAlone => 'Postavy bez scény';

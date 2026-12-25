@@ -6350,6 +6350,32 @@ final class HindiStrings extends Strings {
   @override
   String get viewNoProject => 'यह नोट किसी प्रोजेक्ट में नहीं है।';
   @override
+  String get projectTypesTitle => 'प्रोजेक्ट के प्रकार';
+  @override
+  String get projectTypesAbout =>
+      'पहले से लिखे नोट दोबारा नहीं लिखे जाते: यहाँ हटाया गया गुण उनमें बना '
+      'रहता है।';
+  @override
+  String get projectKindAdd => 'नोट का प्रकार जोड़ें';
+  @override
+  String get fieldStoryDate => 'कहानी की तारीख';
+  @override
+  String get fieldPicture => 'चित्र';
+  @override
+  String get fieldChoice => 'विकल्प';
+  @override
+  String get fieldLink => 'एक नोट का लिंक';
+  @override
+  String get fieldLinks => 'नोटों के लिंक';
+  @override
+  String get fieldChoices => 'मान, हर पंक्ति में एक';
+  @override
+  String get fieldLinkAny => 'कोई भी नोट';
+  @override
+  String get fieldShownIn => 'यहाँ भी दिखता है';
+  @override
+  String get fieldRenameNotes => 'नोटों में भी नाम बदलें?';
+  @override
   String get overviewLoose => 'बिना अध्याय के दृश्य';
   @override
   String get overviewAlone => 'बिना दृश्य के पात्र';

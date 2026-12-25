@@ -6577,6 +6577,32 @@ final class GermanStrings extends Strings {
   @override
   String get viewNoProject => 'Diese Notiz gehört zu keinem Projekt.';
   @override
+  String get projectTypesTitle => 'Projekttypen';
+  @override
+  String get projectTypesAbout =>
+      'Schon geschriebene Notizen werden nicht umgeschrieben: Eine hier '
+      'entfernte Eigenschaft bleibt in ihnen.';
+  @override
+  String get projectKindAdd => 'Notizart hinzufügen';
+  @override
+  String get fieldStoryDate => 'Datum der Geschichte';
+  @override
+  String get fieldPicture => 'Bild';
+  @override
+  String get fieldChoice => 'Auswahl';
+  @override
+  String get fieldLink => 'Link zu einer Notiz';
+  @override
+  String get fieldLinks => 'Links zu Notizen';
+  @override
+  String get fieldChoices => 'Werte, einer pro Zeile';
+  @override
+  String get fieldLinkAny => 'Jede Notiz';
+  @override
+  String get fieldShownIn => 'Auch angezeigt in';
+  @override
+  String get fieldRenameNotes => 'Auch in den Notizen umbenennen?';
+  @override
   String get overviewLoose => 'Szenen in keinem Kapitel';
   @override
   String get overviewAlone => 'Figuren in keiner Szene';

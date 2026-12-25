@@ -6496,6 +6496,32 @@ final class BosnianStrings extends Strings {
   @override
   String get viewNoProject => 'Ova bilješka nije ni u jednom projektu.';
   @override
+  String get projectTypesTitle => 'Vrste projekata';
+  @override
+  String get projectTypesAbout =>
+      'Već napisane bilješke se ne prepisuju: svojstvo uklonjeno ovdje ostaje '
+      'u njima.';
+  @override
+  String get projectKindAdd => 'Dodaj vrstu bilješke';
+  @override
+  String get fieldStoryDate => 'datum u priči';
+  @override
+  String get fieldPicture => 'slika';
+  @override
+  String get fieldChoice => 'izbor';
+  @override
+  String get fieldLink => 'veza na bilješku';
+  @override
+  String get fieldLinks => 'veze na bilješke';
+  @override
+  String get fieldChoices => 'Vrijednosti, jedna po redu';
+  @override
+  String get fieldLinkAny => 'Bilo koja bilješka';
+  @override
+  String get fieldShownIn => 'Prikazuje se i u';
+  @override
+  String get fieldRenameNotes => 'Preimenovati ga i u bilješkama?';
+  @override
   String get overviewLoose => 'Scene izvan poglavlja';
   @override
   String get overviewAlone => 'Likovi bez scene';

@@ -6485,6 +6485,32 @@ final class SerbianStrings extends Strings {
   @override
   String get viewNoProject => 'Ова белешка није ни у једном пројекту.';
   @override
+  String get projectTypesTitle => 'Врсте пројеката';
+  @override
+  String get projectTypesAbout =>
+      'Већ написане белешке се не преписују: својство уклоњено овде остаје у '
+      'њима.';
+  @override
+  String get projectKindAdd => 'Додај врсту белешке';
+  @override
+  String get fieldStoryDate => 'датум у причи';
+  @override
+  String get fieldPicture => 'слика';
+  @override
+  String get fieldChoice => 'избор';
+  @override
+  String get fieldLink => 'веза ка белешци';
+  @override
+  String get fieldLinks => 'везе ка белешкама';
+  @override
+  String get fieldChoices => 'Вредности, једна по реду';
+  @override
+  String get fieldLinkAny => 'Било која белешка';
+  @override
+  String get fieldShownIn => 'Приказује се и у';
+  @override
+  String get fieldRenameNotes => 'Преименовати га и у белешкама?';
+  @override
   String get overviewLoose => 'Сцене ван поглавља';
   @override
   String get overviewAlone => 'Ликови без сцене';

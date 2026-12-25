@@ -6481,6 +6481,32 @@ final class GalicianStrings extends Strings {
   @override
   String get viewNoProject => 'Esta nota non está en ningún proxecto.';
   @override
+  String get projectTypesTitle => 'Tipos de proxecto';
+  @override
+  String get projectTypesAbout =>
+      'As notas xa escritas non se reescriben: unha propiedade quitada aquí '
+      'queda nelas.';
+  @override
+  String get projectKindAdd => 'Engadir un tipo de nota';
+  @override
+  String get fieldStoryDate => 'data da historia';
+  @override
+  String get fieldPicture => 'imaxe';
+  @override
+  String get fieldChoice => 'opción';
+  @override
+  String get fieldLink => 'ligazón a unha nota';
+  @override
+  String get fieldLinks => 'ligazóns a notas';
+  @override
+  String get fieldChoices => 'Valores, un por liña';
+  @override
+  String get fieldLinkAny => 'Calquera nota';
+  @override
+  String get fieldShownIn => 'Tamén se mostra en';
+  @override
+  String get fieldRenameNotes => 'Cambiarlle o nome tamén nas notas?';
+  @override
   String get overviewLoose => 'Escenas sen capítulo';
   @override
   String get overviewAlone => 'Personaxes sen escena';

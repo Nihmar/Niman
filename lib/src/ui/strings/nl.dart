@@ -6531,6 +6531,32 @@ final class DutchStrings extends Strings {
   @override
   String get viewNoProject => 'Deze notitie zit in geen project.';
   @override
+  String get projectTypesTitle => 'Projecttypen';
+  @override
+  String get projectTypesAbout =>
+      'Al geschreven notities worden niet herschreven: een eigenschap die je '
+      'hier weghaalt, blijft erin staan.';
+  @override
+  String get projectKindAdd => 'Notitiesoort toevoegen';
+  @override
+  String get fieldStoryDate => 'datum in het verhaal';
+  @override
+  String get fieldPicture => 'afbeelding';
+  @override
+  String get fieldChoice => 'keuze';
+  @override
+  String get fieldLink => 'link naar een notitie';
+  @override
+  String get fieldLinks => 'links naar notities';
+  @override
+  String get fieldChoices => 'Waarden, één per regel';
+  @override
+  String get fieldLinkAny => 'Elke notitie';
+  @override
+  String get fieldShownIn => 'Ook getoond in';
+  @override
+  String get fieldRenameNotes => 'Ook in de notities hernoemen?';
+  @override
   String get overviewLoose => 'Scènes in geen hoofdstuk';
   @override
   String get overviewAlone => 'Personages in geen scène';

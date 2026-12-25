@@ -5868,6 +5868,30 @@ final class JapaneseStrings extends Strings {
   @override
   String get viewNoProject => 'このノートはどのプロジェクトにも入っていません。';
   @override
+  String get projectTypesTitle => 'プロジェクトの種類';
+  @override
+  String get projectTypesAbout => 'すでに書いたノートは書き換えません。ここで外したプロパティはノートに残ります。';
+  @override
+  String get projectKindAdd => 'ノートの種類を追加';
+  @override
+  String get fieldStoryDate => '物語の日付';
+  @override
+  String get fieldPicture => '画像';
+  @override
+  String get fieldChoice => '選択肢';
+  @override
+  String get fieldLink => 'ノートへのリンク';
+  @override
+  String get fieldLinks => '複数のノートへのリンク';
+  @override
+  String get fieldChoices => '値（1行に1つ）';
+  @override
+  String get fieldLinkAny => 'すべてのノート';
+  @override
+  String get fieldShownIn => '表示する場所';
+  @override
+  String get fieldRenameNotes => 'ノートの中でも名前を変えますか？';
+  @override
   String get overviewLoose => '章に入っていないシーン';
   @override
   String get overviewAlone => 'シーンに登場しない人物';

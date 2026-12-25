@@ -6355,6 +6355,32 @@ final class TurkishStrings extends Strings {
   @override
   String get viewNoProject => 'Bu not hiçbir projede değil.';
   @override
+  String get projectTypesTitle => 'Proje türleri';
+  @override
+  String get projectTypesAbout =>
+      'Zaten yazılmış notlar yeniden yazılmaz: buradan kaldırılan bir özellik '
+      'onlarda kalır.';
+  @override
+  String get projectKindAdd => 'Not türü ekle';
+  @override
+  String get fieldStoryDate => 'hikâye tarihi';
+  @override
+  String get fieldPicture => 'resim';
+  @override
+  String get fieldChoice => 'seçim';
+  @override
+  String get fieldLink => 'bir nota bağlantı';
+  @override
+  String get fieldLinks => 'notlara bağlantılar';
+  @override
+  String get fieldChoices => 'Değerler, her satıra bir tane';
+  @override
+  String get fieldLinkAny => 'Herhangi bir not';
+  @override
+  String get fieldShownIn => 'Şurada da gösterilir';
+  @override
+  String get fieldRenameNotes => 'Notlarda da yeniden adlandırılsın mı?';
+  @override
   String get overviewLoose => 'Bölümü olmayan sahneler';
   @override
   String get overviewAlone => 'Sahnesi olmayan karakterler';

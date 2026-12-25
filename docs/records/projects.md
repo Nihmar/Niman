@@ -527,6 +527,17 @@ and remove fields, add a kind of note, copy a type as one's own. It writes the
 template, which stays readable and editable by hand. Notes already written are
 not rewritten: a removed field stays in them, shown among the undeclared ones.
 
+As built: a page of its own, *Project types*, opened from the Projects place. The
+edits (`lib/src/projects/type_edits.dart`) are made on the template's lines: a map
+inside the frontmatter is moved to the margin, edited by the functions that edit
+the frontmatter, and put back (`frontmatter/edit_nested.dart`). Each is read back
+before it is written, and one that does not read back as asked is refused, as is
+any edit of a template with a mistake in it. Adding or removing a field adds or
+removes the bare property of the template too. A property renamed is renamed in
+the notes only when the owner says so, after the count. The Novel is shown before
+the library has it, and copied at the first change. A type or a kind of note is
+renamed and deleted as a folder or a file: there is no button for it.
+
 ## Phase 4: series, and a second type
 
 **Linked projects (#1602).** `part_of: "[[The Orsa Cycle]]"`. The characters,

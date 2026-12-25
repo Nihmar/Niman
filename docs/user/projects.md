@@ -112,8 +112,34 @@ makes one kind of note, the one its own `type:` says.
 
 The **Novel** type comes with the app. It is copied into the library, in the
 language in use, when the first novel is made. From then on it is yours: change
-it, and an update of Niman does not write over it. Copy the folder under another
-name to have a type of your own.
+it, and an update of Niman does not write over it.
+
+### Changing a type
+
+**Project types**, beside *New project* in the Projects place (at the end of the
+list on a phone), shows the types, the kinds of note of each and the fields of
+each kind. There:
+
+- **Duplicate** makes a type of your own out of the one shown, under another
+  name: its templates and its whiteboards are copied, and the new type is in
+  *New project* from then on.
+- **Add a kind of note** makes a template for it. Its notes go in a folder of the
+  project called as the kind is.
+- **A field** is added with **Add a property**, changed with a press, dragged by its handle to another
+  place, and removed. A field has a name, a property, a type, the values to
+  choose from or the kind of note it links to, and the places it shows in
+  besides the note's sheet. These are the settings under [Fields](#fields).
+
+Every change is written in the template at once, and only its lines change: the
+comments and the rest of the template stay as they were. **Open the template**
+shows the file, which can always be changed by hand; one with a mistake in it can
+only be changed so.
+
+The notes already written are not rewritten. The property of a removed field
+stays in them, among the ones the template does not declare. When a field is
+given another property, Niman asks whether to rename it in the notes of that kind
+in every project of the type, and says how many have it; a note that has the new
+property already is left as it is.
 
 A type can bring [whiteboards](whiteboard.md) too: a `.canvas` file in its folder
 is copied into each new project, in its *Whiteboards* folder, or, if it is in a
@@ -161,6 +187,7 @@ wants:
 
 The declaration stays in the template: it is not written into the notes, so
 changing it changes every note of the kind at once, and rewrites none of them.
+It can be written by hand or [on the screen of the types](#changing-a-type).
 
 ## The sheet
 

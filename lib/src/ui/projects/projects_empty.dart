@@ -4,10 +4,13 @@ import 'package:niman/src/ui/strings.dart';
 /// What the Projects place shows while the library has none.
 final class ProjectsEmpty extends StatelessWidget {
   /// Creates it; [onNew] makes the first.
-  const new({required this.onNew, super.key});
+  const new({required this.onNew, this.onTypes, super.key});
 
   /// Makes a project.
   final VoidCallback onNew;
+
+  /// Shows the project types; null where they are over it.
+  final VoidCallback? onTypes;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +43,14 @@ final class ProjectsEmpty extends StatelessWidget {
               icon: const Icon(Icons.add),
               label: Text(AppStrings.newProjectTitle),
             ),
+            if (onTypes case final onTypes?) ...[
+              const SizedBox(height: 8),
+              TextButton(
+                key: const Key('projects-types'),
+                onPressed: onTypes,
+                child: Text(AppStrings.projectTypesTitle),
+              ),
+            ],
           ],
         ),
       ),

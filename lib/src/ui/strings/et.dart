@@ -6362,6 +6362,32 @@ final class EstonianStrings extends Strings {
   @override
   String get viewNoProject => 'See märge ei ole üheski projektis.';
   @override
+  String get projectTypesTitle => 'Projektitüübid';
+  @override
+  String get projectTypesAbout =>
+      'Juba kirjutatud märkmeid ei kirjutata ümber: siin eemaldatud omadus '
+      'jääb neisse alles.';
+  @override
+  String get projectKindAdd => 'Lisa märkme liik';
+  @override
+  String get fieldStoryDate => 'loo kuupäev';
+  @override
+  String get fieldPicture => 'pilt';
+  @override
+  String get fieldChoice => 'valik';
+  @override
+  String get fieldLink => 'link märkmele';
+  @override
+  String get fieldLinks => 'lingid märkmetele';
+  @override
+  String get fieldChoices => 'Väärtused, üks real';
+  @override
+  String get fieldLinkAny => 'Mis tahes märge';
+  @override
+  String get fieldShownIn => 'Näidatakse ka';
+  @override
+  String get fieldRenameNotes => 'Kas nimetada see ümber ka märkmetes?';
+  @override
   String get overviewLoose => 'Stseenid väljaspool peatükke';
   @override
   String get overviewAlone => 'Tegelased ilma stseenita';

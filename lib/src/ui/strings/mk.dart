@@ -6483,6 +6483,32 @@ final class MacedonianStrings extends Strings {
   @override
   String get viewNoProject => 'Оваа белешка не е во ниеден проект.';
   @override
+  String get projectTypesTitle => 'Видови проекти';
+  @override
+  String get projectTypesAbout =>
+      'Веќе напишаните белешки не се препишуваат: својство отстрането тука '
+      'останува во нив.';
+  @override
+  String get projectKindAdd => 'Додај вид белешка';
+  @override
+  String get fieldStoryDate => 'датум во приказната';
+  @override
+  String get fieldPicture => 'слика';
+  @override
+  String get fieldChoice => 'избор';
+  @override
+  String get fieldLink => 'врска до белешка';
+  @override
+  String get fieldLinks => 'врски до белешки';
+  @override
+  String get fieldChoices => 'Вредности, по една во ред';
+  @override
+  String get fieldLinkAny => 'Која било белешка';
+  @override
+  String get fieldShownIn => 'Се прикажува и во';
+  @override
+  String get fieldRenameNotes => 'Да се преименува и во белешките?';
+  @override
   String get overviewLoose => 'Сцени надвор од поглавјата';
   @override
   String get overviewAlone => 'Ликови без сцена';

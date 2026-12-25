@@ -18,6 +18,7 @@ final class ProjectsPage extends StatelessWidget {
     required this.state,
     required this.onOpen,
     required this.onNew,
+    required this.onTypes,
     super.key,
   });
 
@@ -30,6 +31,9 @@ final class ProjectsPage extends StatelessWidget {
   /// Makes a project.
   final VoidCallback onNew;
 
+  /// Shows the project types.
+  final VoidCallback onTypes;
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: state,
@@ -38,12 +42,14 @@ final class ProjectsPage extends StatelessWidget {
         return const Center(child: CircularProgressIndicator());
       }
       final projects = state.projects;
-      if (projects.isEmpty) return ProjectsEmpty(onNew: onNew);
+      if (projects.isEmpty) {
+        return ProjectsEmpty(onNew: onNew, onTypes: onTypes);
+      }
       final rows = projects.nested;
       return ListView.builder(
         key: const Key('projects-page'),
         padding: const EdgeInsets.symmetric(vertical: 8),
-        itemCount: rows.length + 1,
+        itemCount: rows.length + 2,
         itemBuilder: (context, index) {
           if (index == rows.length) {
             return ListTile(
@@ -51,6 +57,14 @@ final class ProjectsPage extends StatelessWidget {
               leading: const Icon(Icons.add),
               title: Text(AppStrings.newProjectTitle),
               onTap: onNew,
+            );
+          }
+          if (index > rows.length) {
+            return ListTile(
+              key: const Key('projects-types'),
+              leading: const Icon(Icons.tune),
+              title: Text(AppStrings.projectTypesTitle),
+              onTap: onTypes,
             );
           }
           final (:project, :depth) = rows[index];

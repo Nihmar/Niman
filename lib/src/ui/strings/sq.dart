@@ -6471,6 +6471,31 @@ final class AlbanianStrings extends Strings {
   @override
   String get viewNoProject => 'Ky shënim nuk është në asnjë projekt.';
   @override
+  String get projectTypesTitle => 'Llojet e projekteve';
+  @override
+  String get projectTypesAbout =>
+      'Shënimet e shkruara nuk rishkruhen: një veti e hequr këtu mbetet në to.';
+  @override
+  String get projectKindAdd => 'Shto një lloj shënimi';
+  @override
+  String get fieldStoryDate => 'datë e historisë';
+  @override
+  String get fieldPicture => 'figurë';
+  @override
+  String get fieldChoice => 'zgjedhje';
+  @override
+  String get fieldLink => 'lidhje te një shënim';
+  @override
+  String get fieldLinks => 'lidhje te shënime';
+  @override
+  String get fieldChoices => 'Vlerat, një për rresht';
+  @override
+  String get fieldLinkAny => 'Çdo shënim';
+  @override
+  String get fieldShownIn => 'Shfaqet edhe te';
+  @override
+  String get fieldRenameNotes => 'Të riemërtohet edhe te shënimet?';
+  @override
   String get overviewLoose => 'Skena jashtë kapitujve';
   @override
   String get overviewAlone => 'Personazhe pa skenë';

@@ -6530,6 +6530,32 @@ final class SpanishStrings extends Strings {
   @override
   String get viewNoProject => 'Esta nota no está en ningún proyecto.';
   @override
+  String get projectTypesTitle => 'Tipos de proyecto';
+  @override
+  String get projectTypesAbout =>
+      'Las notas ya escritas no se reescriben: una propiedad quitada aquí se '
+      'queda en ellas.';
+  @override
+  String get projectKindAdd => 'Añadir un tipo de nota';
+  @override
+  String get fieldStoryDate => 'fecha de la historia';
+  @override
+  String get fieldPicture => 'imagen';
+  @override
+  String get fieldChoice => 'opción';
+  @override
+  String get fieldLink => 'enlace a una nota';
+  @override
+  String get fieldLinks => 'enlaces a notas';
+  @override
+  String get fieldChoices => 'Valores, uno por línea';
+  @override
+  String get fieldLinkAny => 'Cualquier nota';
+  @override
+  String get fieldShownIn => 'También se muestra en';
+  @override
+  String get fieldRenameNotes => '¿Cambiarle el nombre también en las notas?';
+  @override
   String get overviewLoose => 'Escenas sin capítulo';
   @override
   String get overviewAlone => 'Personajes sin escena';

@@ -6535,6 +6535,32 @@ final class CatalanStrings extends Strings {
   @override
   String get viewNoProject => 'Aquesta nota no és a cap projecte.';
   @override
+  String get projectTypesTitle => 'Tipus de projecte';
+  @override
+  String get projectTypesAbout =>
+      "Les notes ja escrites no es reescriuen: una propietat treta d'aquí hi "
+      'roman.';
+  @override
+  String get projectKindAdd => 'Afegeix un tipus de nota';
+  @override
+  String get fieldStoryDate => 'data de la història';
+  @override
+  String get fieldPicture => 'imatge';
+  @override
+  String get fieldChoice => 'opció';
+  @override
+  String get fieldLink => 'enllaç a una nota';
+  @override
+  String get fieldLinks => 'enllaços a notes';
+  @override
+  String get fieldChoices => 'Valors, un per línia';
+  @override
+  String get fieldLinkAny => 'Qualsevol nota';
+  @override
+  String get fieldShownIn => 'També es mostra a';
+  @override
+  String get fieldRenameNotes => 'Voleu canviar-ne el nom també a les notes?';
+  @override
   String get overviewLoose => 'Escenes fora dels capítols';
   @override
   String get overviewAlone => 'Personatges sense escena';

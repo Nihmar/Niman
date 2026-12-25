@@ -6463,6 +6463,32 @@ final class BulgarianStrings extends Strings {
   @override
   String get viewNoProject => 'Тази бележка не е в никой проект.';
   @override
+  String get projectTypesTitle => 'Видове проекти';
+  @override
+  String get projectTypesAbout =>
+      'Вече написаните бележки не се пренаписват: свойство, махнато тук, '
+      'остава в тях.';
+  @override
+  String get projectKindAdd => 'Добавяне на вид бележка';
+  @override
+  String get fieldStoryDate => 'дата в историята';
+  @override
+  String get fieldPicture => 'изображение';
+  @override
+  String get fieldChoice => 'избор';
+  @override
+  String get fieldLink => 'връзка към бележка';
+  @override
+  String get fieldLinks => 'връзки към бележки';
+  @override
+  String get fieldChoices => 'Стойности, по една на ред';
+  @override
+  String get fieldLinkAny => 'Която и да е бележка';
+  @override
+  String get fieldShownIn => 'Показва се и в';
+  @override
+  String get fieldRenameNotes => 'Да се преименува ли и в бележките?';
+  @override
   String get overviewLoose => 'Сцени извън главите';
   @override
   String get overviewAlone => 'Герои без сцена';

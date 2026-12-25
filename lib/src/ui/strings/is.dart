@@ -6442,6 +6442,32 @@ final class IcelandicStrings extends Strings {
   @override
   String get viewNoProject => 'Þessi minnismiði er ekki í neinu verkefni.';
   @override
+  String get projectTypesTitle => 'Verkefnagerðir';
+  @override
+  String get projectTypesAbout =>
+      'Minnismiðum sem þegar eru skrifaðir er ekki breytt: eiginleiki sem er '
+      'fjarlægður hér verður eftir í þeim.';
+  @override
+  String get projectKindAdd => 'Bæta við gerð minnismiða';
+  @override
+  String get fieldStoryDate => 'dagsetning í sögunni';
+  @override
+  String get fieldPicture => 'mynd';
+  @override
+  String get fieldChoice => 'val';
+  @override
+  String get fieldLink => 'tengill á minnismiða';
+  @override
+  String get fieldLinks => 'tenglar á minnismiða';
+  @override
+  String get fieldChoices => 'Gildi, eitt í hverri línu';
+  @override
+  String get fieldLinkAny => 'Hvaða minnismiði sem er';
+  @override
+  String get fieldShownIn => 'Einnig sýnt í';
+  @override
+  String get fieldRenameNotes => 'Endurnefna hann líka í minnismiðunum?';
+  @override
   String get overviewLoose => 'Senur utan kafla';
   @override
   String get overviewAlone => 'Persónur án senu';

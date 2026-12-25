@@ -78,19 +78,27 @@ final class ProjectSheets {
     String path,
     NoteTextRewrite rewrite, {
     FlushOpenNotes? flushOpen,
+  }) => editAll([path], rewrite, flushOpen: flushOpen);
+
+  /// Rewrites every note of [paths], as [edit] does one.
+  Future<bool> editAll(
+    List<String> paths,
+    NoteTextRewrite rewrite, {
+    FlushOpenNotes? flushOpen,
   }) async {
     final ops = state.session.ops;
     if (ops == null) return false;
     try {
       final report = await ops.rewriteNotes(
-        [path],
+        paths,
         rewrite,
         flushOpen: flushOpen ?? saveOpen,
       );
       if (report.changed > 0) state.session.notify();
       return report.failed.isEmpty;
     } on Object catch (error) {
-      const AppLogger(name: 'projects').warning('"$path" not edited: $error');
+      const AppLogger(name: 'projects')
+          .warning('"${paths.join('", "')}" not edited: $error');
       return false;
     }
   }

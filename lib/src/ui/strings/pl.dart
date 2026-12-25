@@ -6563,6 +6563,32 @@ final class PolishStrings extends Strings {
   @override
   String get viewNoProject => 'Ta notatka nie należy do żadnego projektu.';
   @override
+  String get projectTypesTitle => 'Typy projektów';
+  @override
+  String get projectTypesAbout =>
+      'Notatki już napisane nie są zmieniane: właściwość usunięta tutaj '
+      'zostaje w nich.';
+  @override
+  String get projectKindAdd => 'Dodaj rodzaj notatki';
+  @override
+  String get fieldStoryDate => 'data w opowieści';
+  @override
+  String get fieldPicture => 'obraz';
+  @override
+  String get fieldChoice => 'wybór';
+  @override
+  String get fieldLink => 'link do notatki';
+  @override
+  String get fieldLinks => 'linki do notatek';
+  @override
+  String get fieldChoices => 'Wartości, po jednej w wierszu';
+  @override
+  String get fieldLinkAny => 'Dowolna notatka';
+  @override
+  String get fieldShownIn => 'Widoczna też w';
+  @override
+  String get fieldRenameNotes => 'Zmienić jej nazwę także w notatkach?';
+  @override
   String get overviewLoose => 'Sceny poza rozdziałami';
   @override
   String get overviewAlone => 'Postacie bez sceny';
