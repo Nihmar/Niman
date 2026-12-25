@@ -4434,63 +4434,42 @@ final class IcelandicStrings extends Strings {
   String get welcomeNotesTitle => 'Minnisblöðin þín eru skrár';
   @override
   String get welcomeNotesBody =>
-      'Niman heldur minnisblöðunum þínum sem venjulegum '
-      'Markdown-skrám í möppum sem þú velur. Eitt minnisblað er ein '
-      '.md-skrá, og allt sem forritið sýnir þér er byggt úr þeim. '
-      'Enginn aðgangur og ekkert okkar snið til að fara aftur í.';
+      'Eitt minnisblað er ein .md-skrá, í möppum sem þú velur. Enginn '
+      'aðgangur og ekkert okkar snið: þau eru þín líka án Niman og '
+      'samstillast við þinn eigin netþjón.';
   @override
-  String get welcomeModesTitle => 'Þrjár leiðir til að skrifa sama minnisblað';
+  String get welcomeModesTitle => 'Skrifaðu eins og þú vilt';
   @override
   String get welcomeModesBody =>
-      'Skrifaðu Markdown-upprunann, skrifaðu minnisblaðið eins og '
-      'það lesst (ritillinn í beinni), eða lestu það. Það er eitt '
-      'minnisblað hvað sem þú notar, og þú getur skipt eftir '
-      'minnisblaði eða fyrir allt bókasafnið.';
+      'Sjáðu minnisblaðið sniðið á meðan þú skrifar, eða skrifaðu '
+      'Markdown þess. Með [[ tengirðu annað minnisblað; formúlur og '
+      'skýringarmyndir teiknast sjálfar.';
   @override
-  String get welcomeLinksTitle => 'Allt tengist';
+  String get welcomeKindsTitle => 'Minnisblað getur verið meira';
   @override
-  String get welcomeLinksBody =>
-      'Wiki-tenglar eins og [[þessi]] finna minnisblaðið sitt á '
-      'meðan þú skrifar. Merki, frontmatter og sniðmát halda til '
-      'hliðar hlutunum sem þú skrifar aftur og aftur.';
+  String get welcomeKindsBody =>
+      'Innkaupalisti, tafla, stokkur af minniskortum, kynning. Aðeins '
+      'sýnin breytist: skráin er áfram minnisblað.';
   @override
-  String get welcomeFindTitle => 'Finndu það aftur';
+  String get welcomeWorkTitle => 'Taktu þér stórt verk fyrir hendur';
   @override
-  String get welcomeFindBody =>
-      'Leit í öllum texta bókasafnsins, skipanapallett fyrir allt '
-      'sem forritið getur, og flýtiminnisblaðið einn takka í burtu.';
+  String get welcomeWorkBody =>
+      'Verkefni heldur saman skáldsögu, námskeiði, lokaritgerð eða '
+      'hugbúnaði. Á töflu raðarðu minnisblöðum og myndum og tengir þau '
+      'með örvum.';
   @override
-  String get welcomeExportTitle => 'Það fer með þér';
+  String get welcomeReadTitle => 'Lestu og lærðu';
   @override
-  String get welcomeExportBody =>
-      'Flyttu út minnisblað eða alla möppu sem Markdown, HTML, PDF '
-      'eða EPUB-bók. Flyttu inn Notion-útflutning, eða opnaðu '
-      'Obsidian-hvelfingu þar sem hún er þegar.';
+  String get welcomeReadBody =>
+      'PDF-skjöl, bækur og myndasögur opnast þar sem þú hættir. Það sem '
+      'þú yfirstrikar fer í minnisblað og getur orðið að minniskortum.';
   @override
-  String get welcomeTasksTitle => 'Verk og áminningar';
+  String get welcomeDaysTitle => 'Hafðu yfirsýn yfir dagana';
   @override
-  String get welcomeTasksBody =>
-      'todo.txt-listi sem þú heldur sem skrá — forgangur, verkefni, '
-      'skiladagar — og rem:-viðvaranir sem vara þig við þegar '
-      'eitthvað er á skiladegi, í símanum og á skjáborðinu.';
-  @override
-  String get welcomeSyncTitle => 'Milli vélanna þinna';
-  @override
-  String get welcomeSyncBody =>
-      'Beindu bókasafni að WebDAV-möppu — Nextcloud, ownCloud, NAS '
-      '— og breytingar samstillast í báðar áttir, sameinaðar línu '
-      'fyrir línu þegar tvö tæki snertu sama minnisblað.';
-  @override
-  String get welcomeDeviceTitle => 'Niman á þessu tæki';
-  @override
-  String get welcomeAndroidBody =>
-      'Deildu texta eða skrá í Niman frá hvaða forriti sem er, '
-      'haltu minnisblaði á heimaskjánum, og taktu upp '
-      'raddminnisblað í stað þess að skrifa.';
-  @override
-  String get welcomeDesktopBody =>
-      'Flipar og skiptir gluggar, kerfisbakki, draga og sleppa á '
-      'gluggann, og .md-skrár sem opna Niman.';
+  String get welcomeDaysBody =>
+      'Verkefni með skiladögum og áminningum, minnisblað á dag í '
+      'dagbókinni, viðburðir í dagatalinu. Heim safnar því sem þú þarft '
+      'í dag.';
   @override
   String get welcomeQuestionTitle => 'Hefurðu skrifað Markdown áður?';
   @override

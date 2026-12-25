@@ -4497,63 +4497,40 @@ final class BelarusianStrings extends Strings {
   String get welcomeNotesTitle => 'Твае заўвагі — гэта файлы';
   @override
   String get welcomeNotesBody =>
-      'Niman трымае твае заўвагі як звычайныя файлы Markdown у '
-      'папках, якія ты выбіраеш. Адна заўвага — адзін .md файл, і '
-      'ўсё, што паказвае праграма, пабудавана з іх. Без акаўнта і '
-      'без нашага фармату, да якога давялося б вяртацца.';
+      'Адна заўвага — адзін .md файл у папках, якія ты выбіраеш. Без '
+      'акаўнта і без нашага фармату: яны твае і без Niman і '
+      'сінхранізуюцца з тваім серверам.';
   @override
-  String get welcomeModesTitle => 'Тры спосабы напісаць тую ж заўвагу';
+  String get welcomeModesTitle => 'Пішы так, як зручна';
   @override
   String get welcomeModesBody =>
-      'Пішы крыніцу Markdown, пішы заўвагу так, як яна чытаецца '
-      '(жывы рэдактар), або чытай яе. Гэта адна заўвага, якую б ты '
-      'ні ўзяў, і можна перамыкаць для заўвагі ці для ўсёй '
-      'бібліятэкі.';
+      'Бач заўвагу ўжо адфарматаванай, пакуль пішаш, або пішы яе '
+      'Markdown. Праз [[ дадаеш спасылку на іншую заўвагу; формулы і '
+      'дыяграмы малююцца самі.';
   @override
-  String get welcomeLinksTitle => 'Усё звязваецца';
+  String get welcomeKindsTitle => 'Заўвага можа быць чымсьці большым';
   @override
-  String get welcomeLinksBody =>
-      'Вікіспасылкі як [[гэтая]] знаходзяць сваю заўвагу, пакуль ты '
-      'пішаш. Мэткі, frontmatter і шаблоны трымаюць убаку тое, што '
-      'ты пішаш зноў і зноў.';
+  String get welcomeKindsBody =>
+      'Спіс пакупак, дошка, калода картачак, прэзентацыя. Мяняецца '
+      'толькі выгляд: файл застаецца заўвагай.';
   @override
-  String get welcomeFindTitle => 'Знайдзі яе зноў';
+  String get welcomeWorkTitle => 'Вазьміся за нешта вялікае';
   @override
-  String get welcomeFindBody =>
-      'Поўнатэкставы пошук у бібліятэцы, палітра каманд для ўсяго, '
-      'што ўмее праграма, і хуткая заўвага на адну клавішу.';
+  String get welcomeWorkBody =>
+      'Праект трымае разам раман, курс, дыпломную працу ці праграму. На '
+      'дошцы раскладаеш заўвагі і выявы і злучаеш іх стрэлкамі.';
   @override
-  String get welcomeExportTitle => 'Яна ідзе з табой';
+  String get welcomeReadTitle => 'Чытай і вучыся';
   @override
-  String get welcomeExportBody =>
-      'Экспартуй заўвагу або цэлую папку як Markdown, HTML, PDF ці '
-      'кнігу EPUB. Імпартуй экспарт з Notion або адкрый сховішча '
-      'Obsidian там, дзе яно ўжо ёсць.';
+  String get welcomeReadBody =>
+      'PDF, кнігі і коміксы адкрываюцца там, дзе спынілася чытанне. '
+      'Вылучанае трапляе ў заўвагу і можа стаць карткамі для паўтарэння.';
   @override
-  String get welcomeTasksTitle => 'Задачы і напаміны';
+  String get welcomeDaysTitle => 'Трымай дні пад кантролем';
   @override
-  String get welcomeTasksBody =>
-      'Спіс todo.txt, які ты трымаеш як файл — прыярытэты, праекты, '
-      'тэрміны — і сігналы rem:, што папярэджваюць, калі нешта на '
-      'часе, на тэлефоне і на камп’ютары.';
-  @override
-  String get welcomeSyncTitle => 'Паміж тваімі машынамі';
-  @override
-  String get welcomeSyncBody =>
-      'Накіруй бібліятэку на папку WebDAV — Nextcloud, ownCloud, '
-      'NAS — і змены сінхранізуюцца ў абодва бакі, злітыя радок за '
-      'радком, калі дзве прылады дакрануліся да той самай заўвагі.';
-  @override
-  String get welcomeDeviceTitle => 'Niman на гэтай прыладзе';
-  @override
-  String get welcomeAndroidBody =>
-      'Дзяліся тэкстам ці файлам у Niman з любой праграмы, трымай '
-      'заўвагу на галоўным экране і запісвай галасавую заўвагу '
-      'замест таго, каб друкаваць.';
-  @override
-  String get welcomeDesktopBody =>
-      'Укладкі і падзеленыя панэлі, сістэмны латок, перацягванне на '
-      'акно і .md файлы, што адкрываюць Niman.';
+  String get welcomeDaysBody =>
+      'Заданні з тэрмінамі і напамінамі, заўвага на дзень у дзённіку, '
+      'падзеі ў календары. Галоўная збірае тое, што патрэбна сёння.';
   @override
   String get welcomeQuestionTitle => 'Ты ўжо пісаў Markdown?';
   @override

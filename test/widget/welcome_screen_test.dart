@@ -1,14 +1,18 @@
 // #266: the first-run welcome deck — the pages, the Markdown question,
 // what leaves it, and the one thing it must never do (stand in front of
 // an install that has already been welcomed).
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/shortcuts.dart';
 import 'package:niman/src/core/welcome.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/ui/welcome/welcome_pages.dart';
 import 'package:niman/src/ui/welcome/welcome_screen.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -94,7 +98,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('welcome-next')));
     await tester.pumpAndSettle();
-    expect(find.text('Three ways to write the same note'), findsOne);
+    expect(find.text('Write the way you like'), findsOne);
 
     await tester.tap(find.byKey(const Key('welcome-back')));
     await tester.pumpAndSettle();
@@ -103,7 +107,7 @@ void main() {
     // Keys do the same.
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pumpAndSettle();
-    expect(find.text('Three ways to write the same note'), findsOne);
+    expect(find.text('Write the way you like'), findsOne);
 
     await reachQuestion(tester);
     expect(find.byKey(const Key('welcome-start')), findsOne);
@@ -117,14 +121,17 @@ void main() {
     await pumpDeck(tester);
     await reachQuestion(tester);
 
+    await tester.ensureVisible(find.byKey(const Key('welcome-answer-none')));
     await tester.tap(find.byKey(const Key('welcome-answer-none')));
     await tester.pumpAndSettle();
     expect(store.experience, MarkdownExperience.none);
 
+    await tester.ensureVisible(find.byKey(const Key('welcome-answer-fluent')));
     await tester.tap(find.byKey(const Key('welcome-answer-fluent')));
     await tester.pumpAndSettle();
     expect(store.experience, MarkdownExperience.fluent);
 
+    await tester.ensureVisible(find.byKey(const Key('welcome-tour-offer')));
     await tester.tap(find.byKey(const Key('welcome-tour-offer')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('welcome-start')));
@@ -242,7 +249,7 @@ void main() {
 
     // Through every page: no question, and the last page's primary
     // button closes — a Next there would be a control that does nothing.
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 10; i++) {
       expect(find.byKey(const Key('welcome-question')), findsNothing);
       final next = find.byKey(const Key('welcome-next'));
       if (next.evaluate().isEmpty) break;
@@ -252,6 +259,64 @@ void main() {
     expect(find.byKey(const Key('welcome-next')), findsNothing);
     await tester.tap(find.byKey(const Key('welcome-close-primary')));
     expect(closed, isTrue);
+  });
+
+  testWidgets('every page fits every language, on a phone and on a desktop', (
+    tester,
+  ) async {
+    addTearDown(tester.view.reset);
+    addTearDown(() => AppLanguages.choice = AppLanguage.english);
+    tester.view.devicePixelRatio = 1;
+    for (final size in const [Size(360, 640), Size(1024, 640)]) {
+      tester.view.physicalSize = size;
+      for (final language in AppLanguages.supported) {
+        AppLanguages.choice = language;
+        await tester.pumpWidget(
+          MaterialApp(
+            home: MediaQuery(
+              data: MediaQueryData(size: size, disableAnimations: true),
+              child: WelcomeScreen(key: UniqueKey()),
+            ),
+          ),
+        );
+        await reachQuestion(tester);
+        // An overflow on the way is an exception, and fails the test here.
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: '${language.name} at $size',
+        );
+        expect(find.byKey(const Key('welcome-start')).hitTestable(), findsOne);
+      }
+    }
+  });
+
+  testWidgets('the drawing is over the words on a phone, beside on a desktop', (
+    tester,
+  ) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 1;
+    final drawing = find.byKey(const Key('welcome-drawing'));
+    final title = find.byKey(const Key('welcome-title'));
+
+    tester.view.physicalSize = const Size(390, 844);
+    await tester.pumpWidget(const MaterialApp(home: WelcomeScreen()));
+    await tester.pumpAndSettle();
+    expect(tester.getCenter(drawing).dy, lessThan(tester.getTopLeft(title).dy));
+
+    tester.view.physicalSize = const Size(1280, 800);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getCenter(drawing).dx,
+      greaterThan(tester.getTopRight(title).dx),
+    );
+  });
+
+  test('every page has a drawing that ships', () {
+    for (final page in welcomePages()) {
+      expect(File(page.drawing).existsSync(), isTrue, reason: page.drawing);
+      expect(page.points, isNotEmpty);
+    }
   });
 
   testWidgets('Escape leaves the deck, and closes the read-only one', (

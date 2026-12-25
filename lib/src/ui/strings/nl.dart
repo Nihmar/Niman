@@ -4495,67 +4495,44 @@ final class DutchStrings extends Strings {
   String get welcomeNotesTitle => 'Je notities zijn bestanden';
   @override
   String get welcomeNotesBody =>
-      'Niman bewaart je notities als gewone Markdown-bestanden in '
-      'mappen die jij kiest. Eén notitie is één .md-bestand, en '
-      'alles wat de app je toont is daaruit opgebouwd. Geen account '
-      'en geen eigen formaat om naar terug te gaan.';
+      'Eén notitie is één .md-bestand, in mappen die jij kiest. Geen '
+      'account en geen eigen formaat: ze blijven van jou, ook zonder '
+      'Niman, en synchroniseren met je eigen server.';
   @override
-  String get welcomeModesTitle =>
-      'Drie manieren om dezelfde notitie te schrijven';
+  String get welcomeModesTitle => 'Schrijf zoals jij wilt';
   @override
   String get welcomeModesBody =>
-      'Schrijf de Markdown-brontekst, schrijf de notitie zoals ze '
-      'leest (de live-editor), of lees haar. Het is één notitie '
-      'welke je ook gebruikt, en je kunt per notitie of voor de '
-      'hele bibliotheek wisselen.';
+      'Zie de notitie opgemaakt terwijl je schrijft, of schrijf de '
+      'Markdown ervan. Met [[ koppel je een andere notitie; formules en '
+      'diagrammen tekenen zichzelf.';
   @override
-  String get welcomeLinksTitle => 'Alles hangt samen';
+  String get welcomeKindsTitle => 'Een notitie kan meer zijn';
   @override
-  String get welcomeLinksBody =>
-      'Wikilinks zoals [[deze]] vinden hun notitie terwijl je typt. '
-      'Tags, frontmatter en sjablonen houden de stukken die je '
-      'steeds opnieuw schrijft uit de weg.';
+  String get welcomeKindsBody =>
+      'Een boodschappenlijst, een bord, een stapel flashcards, een '
+      'presentatie. Alleen de weergave verandert: het bestand blijft een '
+      'notitie.';
   @override
-  String get welcomeFindTitle => 'Weer terugvinden';
+  String get welcomeWorkTitle => 'Pak iets groots aan';
   @override
-  String get welcomeFindBody =>
-      'Volledige-tekstzoekopdracht door de bibliotheek, een '
-      'opdrachtpalet voor alles wat de app kan, en de snelnotitie '
-      'op één toets.';
+  String get welcomeWorkBody =>
+      'Een project houdt een roman, een cursus, een scriptie of software '
+      'bij elkaar. Op een whiteboard leg je notities en afbeeldingen '
+      'neer en verbind je ze met pijlen.';
   @override
-  String get welcomeExportTitle => 'Het gaat met je mee';
+  String get welcomeReadTitle => 'Lees en studeer';
   @override
-  String get welcomeExportBody =>
-      'Exporteer een notitie of een hele map als Markdown, HTML, '
-      'een PDF of een EPUB-boek. Haal een Notion-export binnen, of '
-      'open een Obsidian-vault waar die al staat.';
+  String get welcomeReadBody =>
+      "Pdf's, boeken en strips openen waar je gebleven was. Wat je "
+      'markeert komt in een notitie en kan flashcards worden om te '
+      'herhalen.';
   @override
-  String get welcomeTasksTitle => 'Taken en herinneringen';
+  String get welcomeDaysTitle => 'Houd je dagen bij';
   @override
-  String get welcomeTasksBody =>
-      'Een todo.txt-lijst die je als bestand houdt — prioriteiten, '
-      'projecten, vervaldata — en rem:-alarmen die je waarschuwen '
-      'wanneer iets vervalt, op de telefoon en op de desktop.';
-  @override
-  String get welcomeSyncTitle => 'Over je machines heen';
-  @override
-  String get welcomeSyncBody =>
-      'Wijs een bibliotheek naar een WebDAV-map — Nextcloud, '
-      'ownCloud, een NAS — en bewerkingen synchroniseren beide '
-      'kanten op, regel voor regel samengevoegd wanneer twee '
-      'apparaten dezelfde notitie hebben aangeraakt.';
-  @override
-  String get welcomeDeviceTitle => 'Niman op dit apparaat';
-  @override
-  String get welcomeAndroidBody =>
-      'Deel tekst of een bestand naar Niman vanuit elke app, houd '
-      'een notitie op het beginscherm, en neem een spraaknotitie op '
-      'in plaats van te typen.';
-  @override
-  String get welcomeDesktopBody =>
-      'Tabbladen en gesplitste panelen, het systeemvak, slepen en '
-      'neerzetten op het venster, en .md-bestanden die Niman '
-      'openen.';
+  String get welcomeDaysBody =>
+      'Taken met deadlines en herinneringen, elke dag een notitie in het '
+      'dagboek, afspraken in de agenda. Start verzamelt wat je vandaag '
+      'nodig hebt.';
   @override
   String get welcomeQuestionTitle => 'Heb je eerder Markdown geschreven?';
   @override

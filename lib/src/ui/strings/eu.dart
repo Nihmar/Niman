@@ -4464,67 +4464,43 @@ final class BasqueStrings extends Strings {
   String get welcomeNotesTitle => 'Zure oharrak fitxategiak dira';
   @override
   String get welcomeNotesBody =>
-      'Nimanek zure oharrak Markdown fitxategi arrunt gisa '
-      'gordetzen ditu, zuk aukeratutako karpetetan. Ohar bat .md '
-      'fitxategi bat da, eta aplikazioak erakusten dizun guztia '
-      'haietatik eraikita dago. Konturik ez eta gure formaturik ez, '
-      'hara itzultzeko.';
+      'Ohar bat .md fitxategi bat da, zuk aukeratutako karpetetan. '
+      'Konturik ez eta gure formaturik ez: zureak dira Niman gabe ere, '
+      'eta zure zerbitzariarekin sinkronizatzen dira.';
   @override
-  String get welcomeModesTitle => 'Ohar bera idazteko hiru modu';
+  String get welcomeModesTitle => 'Idatzi nahi duzun bezala';
   @override
   String get welcomeModesBody =>
-      'Idatzi Markdown iturburua, idatzi oharra irakurtzen den '
-      'bezala (zuzenean editorea), edo irakurri. Ohar bat da, '
-      'edozein erabilita ere, eta oharrez ohar edo biblioteka osoan '
-      'alda dezakezu.';
+      'Ikusi oharra formatuarekin idazten duzun bitartean, edo idatzi '
+      'haren Markdowna. [[ idatzita beste ohar bat estekatzen duzu; '
+      'formulak eta diagramak berez marrazten dira.';
   @override
-  String get welcomeLinksTitle => 'Dena lotzen da';
+  String get welcomeKindsTitle => 'Ohar bat gehiago izan daiteke';
   @override
-  String get welcomeLinksBody =>
-      '[[hau]] bezalako wikilinkek beren oharra aurkitzen dute '
-      'idazten duzun bitartean. Etiketek, frontmatterrak eta '
-      'txantiloiek baztertzen dute behin eta berriz idazten duzuna.';
+  String get welcomeKindsBody =>
+      'Erosketa-zerrenda bat, taula bat, fitxa sorta bat, aurkezpen bat. '
+      'Ikusteko modua aldatzen da: fitxategiak ohar izaten jarraitzen du.';
   @override
-  String get welcomeFindTitle => 'Aurkitu berriro';
+  String get welcomeWorkTitle => 'Ekin lan handi bati';
   @override
-  String get welcomeFindBody =>
-      'Bilaketa osoa bibliotekan, aplikazioak dakioken guztirako '
-      'komando paleta bat, eta ohar azkarra tekla bakarrera.';
+  String get welcomeWorkBody =>
+      'Proiektu batek eleberri bat, ikastaro bat, tesi bat edo software '
+      'bat biltzen du. Arbel zuri batean oharrak eta irudiak jartzen '
+      'dituzu, eta geziekin lotzen dituzu.';
   @override
-  String get welcomeExportTitle => 'Zurekin doa';
+  String get welcomeReadTitle => 'Irakurri eta ikasi';
   @override
-  String get welcomeExportBody =>
-      'Esportatu ohar bat edo karpeta oso bat Markdown, HTML, PDF '
-      'edo EPUB liburu gisa. Ekarri Notion esportazio bat, edo '
-      'ireki Obsidian gordailu bat jada dagoen tokian.';
+  String get welcomeReadBody =>
+      'PDFak, liburuak eta komikiak utzi zenituen lekuan irekitzen dira. '
+      'Nabarmentzen duzuna ohar batera doa, eta errepasatzeko fitxa '
+      'bihur daiteke.';
   @override
-  String get welcomeTasksTitle => 'Zereginak eta oroigarriak';
+  String get welcomeDaysTitle => 'Jarraitu zure egunen haria';
   @override
-  String get welcomeTasksBody =>
-      'Fitxategi gisa gordetzen duzun todo.txt zerrenda bat — '
-      'lehentasunak, proiektuak, epeak — eta rem: alarmak, zerbait '
-      'epemugan dagoenean ohartarazten dutenak, telefonoan eta '
-      'mahaigainean.';
-  @override
-  String get welcomeSyncTitle => 'Zure makinen artean';
-  @override
-  String get welcomeSyncBody =>
-      'Zuzendu biblioteka bat WebDAV karpeta batera — Nextcloud, '
-      'ownCloud, NAS bat — eta aldaketak bi norabideetan '
-      'sinkronizatzen dira, lerroz lerro batuta bi gailuk ohar bera '
-      'ukitu dutenean.';
-  @override
-  String get welcomeDeviceTitle => 'Niman gailu honetan';
-  @override
-  String get welcomeAndroidBody =>
-      'Partekatu testua edo fitxategi bat Nimani edozein '
-      'aplikaziotatik, eduki ohar bat hasierako pantailan, eta '
-      'grabatu ahots ohar bat idatzi beharrean.';
-  @override
-  String get welcomeDesktopBody =>
-      'Fitxak eta panel zatituak, sistemaren erretilua, leihoan '
-      'arrastatu eta jaregin, eta Niman irekitzen duten .md '
-      'fitxategiak.';
+  String get welcomeDaysBody =>
+      'Epeak eta gogorarazpenak dituzten zereginak, egunean ohar bat '
+      'egunkarian, gertaerak egutegian. Hasierak gaur behar duzuna '
+      'biltzen du.';
   @override
   String get welcomeQuestionTitle => 'Idatzi duzu inoiz Markdown?';
   @override

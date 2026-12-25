@@ -4346,62 +4346,42 @@ final class TurkishStrings extends Strings {
   String get welcomeNotesTitle => 'Notların dosyadır';
   @override
   String get welcomeNotesBody =>
-      'Niman notlarını seçtiğin klasörlerde düz Markdown dosyaları '
-      'olarak tutar. Bir not bir .md dosyasıdır ve uygulamanın sana '
-      'gösterdiği her şey onlardan kuruludur. Hesap yok, geri '
-      'dönülecek bizim bir biçimimiz yok.';
+      'Bir not bir .md dosyasıdır, seçtiğin klasörlerde durur. Hesap '
+      'yok, bize özel bir biçim yok: Niman olmadan da senindir ve kendi '
+      'sunucunla eşitlenir.';
   @override
-  String get welcomeModesTitle => 'Aynı notu yazmanın üç yolu';
+  String get welcomeModesTitle => 'İstediğin gibi yaz';
   @override
   String get welcomeModesBody =>
-      'Markdown kaynağını yaz, notu okunduğu gibi yaz (canlı '
-      'düzenleyici) ya da oku. Hangisini kullanırsan kullan tek '
-      'not, ve not başına ya da tüm kütüphane için '
-      'değiştirebilirsin.';
+      'Notu yazarken biçimlenmiş hâliyle gör ya da Markdown olarak yaz. '
+      '[[ ile başka bir nota bağlantı verirsin; formüller ve diyagramlar '
+      'kendiliğinden çizilir.';
   @override
-  String get welcomeLinksTitle => 'Her şey bağlanır';
+  String get welcomeKindsTitle => 'Bir not daha fazlası olabilir';
   @override
-  String get welcomeLinksBody =>
-      '[[bunun]] gibi wiki bağlantıları sen yazarken notunu bulur. '
-      'Etiketler, frontmatter ve şablonlar tekrar tekrar yazdığın '
-      'kısımları ortadan kaldırır.';
+  String get welcomeKindsBody =>
+      'Bir alışveriş listesi, bir pano, bir deste kart, bir sunum. '
+      'Yalnızca görünümü değişir: dosya yine bir nottur.';
   @override
-  String get welcomeFindTitle => 'Yeniden bul';
+  String get welcomeWorkTitle => 'Büyük bir işe giriş';
   @override
-  String get welcomeFindBody =>
-      'Kütüphane genelinde tam metin arama, uygulamanın yapabildiği '
-      'her şey için bir komut paleti ve bir tuş ötede hızlı not.';
+  String get welcomeWorkBody =>
+      'Bir proje bir romanı, bir dersi, bir tezi ya da bir yazılımı bir '
+      'arada tutar. Beyaz tahtada notları ve resimleri yerleştirir, '
+      'oklarla bağlarsın.';
   @override
-  String get welcomeExportTitle => 'Seninle gelir';
+  String get welcomeReadTitle => 'Oku ve çalış';
   @override
-  String get welcomeExportBody =>
-      'Bir notu ya da bütün bir klasörü Markdown, HTML, PDF veya '
-      'EPUB kitap olarak dışa aktar. Bir Notion dışa aktarımını içe '
-      'al ya da zaten durduğu yerde bir Obsidian kasasını aç.';
+  String get welcomeReadBody =>
+      'PDF’ler, kitaplar ve çizgi romanlar bıraktığın yerden açılır. '
+      'Vurguladıkların bir nota gider ve tekrar edeceğin kartlara '
+      'dönüşebilir.';
   @override
-  String get welcomeTasksTitle => 'Görevler ve anımsatıcılar';
+  String get welcomeDaysTitle => 'Günlerinin izini sür';
   @override
-  String get welcomeTasksBody =>
-      'Dosya olarak tuttuğun bir todo.txt listesi — öncelikler, '
-      'projeler, teslim tarihleri — ve telefonda ve masaüstünde bir '
-      'şeyin vakti geldiğinde seni uyaran rem: alarmları.';
-  @override
-  String get welcomeSyncTitle => 'Makinelerin arasında';
-  @override
-  String get welcomeSyncBody =>
-      'Bir kütüphaneyi bir WebDAV klasörüne yönelt — Nextcloud, '
-      'ownCloud, bir NAS — ve değişiklikler iki yönde eşitlenir, '
-      'iki cihaz aynı nota dokunduğunda satır satır birleştirilir.';
-  @override
-  String get welcomeDeviceTitle => 'Bu cihazda Niman';
-  @override
-  String get welcomeAndroidBody =>
-      'Herhangi bir uygulamadan Niman’a metin ya da dosya paylaş, '
-      'ana ekranda bir not tut ve yazmak yerine sesli not kaydet.';
-  @override
-  String get welcomeDesktopBody =>
-      'Sekmeler ve bölünmüş paneller, sistem tepsisi, pencereye '
-      'sürükle bırak ve Niman’ı açan .md dosyaları.';
+  String get welcomeDaysBody =>
+      'Son tarihli ve hatırlatıcılı görevler, günlükte her gün bir not, '
+      'takvimde etkinlikler. Ana sayfa bugün gerekenleri toplar.';
   @override
   String get welcomeQuestionTitle => 'Daha önce Markdown yazdın mı?';
   @override

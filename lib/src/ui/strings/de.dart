@@ -4536,65 +4536,44 @@ final class GermanStrings extends Strings {
   String get welcomeNotesTitle => 'Deine Notizen sind Dateien';
   @override
   String get welcomeNotesBody =>
-      'Niman hält deine Notizen als einfache Markdown-Dateien in '
-      'Ordnern deiner Wahl. Eine Notiz ist eine .md-Datei, und '
-      'alles, was die App dir zeigt, wird daraus gebaut. Kein '
-      'Konto, kein eigenes Format.';
+      'Eine Notiz ist eine .md-Datei, in Ordnern deiner Wahl. Kein '
+      'Konto, kein eigenes Format: Sie gehören dir auch ohne Niman und '
+      'werden mit deinem eigenen Server synchronisiert.';
   @override
-  String get welcomeModesTitle => 'Drei Wege, dieselbe Notiz zu schreiben';
+  String get welcomeModesTitle => 'Schreib, wie du magst';
   @override
   String get welcomeModesBody =>
-      'Schreibe den Markdown-Quelltext, schreibe die Notiz so, wie '
-      'sie sich liest (der Live-Editor), oder lies sie. Es ist eine '
-      'Notiz, egal welchen du nimmst, und du kannst pro Notiz oder '
-      'für die ganze Bibliothek wechseln.';
+      'Sieh die Notiz beim Schreiben schon formatiert, oder schreib ihr '
+      'Markdown. Mit [[ verknüpfst du eine andere Notiz; Formeln und '
+      'Diagramme zeichnen sich von selbst.';
   @override
-  String get welcomeLinksTitle => 'Alles hängt zusammen';
+  String get welcomeKindsTitle => 'Eine Notiz kann mehr sein';
   @override
-  String get welcomeLinksBody =>
-      'Wikilinks wie [[dieser]] finden ihre Notiz während du '
-      'tippst. Tags, Frontmatter und Vorlagen halten aus dem Weg, '
-      'was du immer wieder schreibst.';
+  String get welcomeKindsBody =>
+      'Eine Einkaufsliste, ein Board, ein Stapel Karteikarten, eine '
+      'Präsentation. Nur die Ansicht ändert sich: Die Datei bleibt eine '
+      'Notiz.';
   @override
-  String get welcomeFindTitle => 'Wiederfinden';
+  String get welcomeWorkTitle => 'Nimm dir etwas Großes vor';
   @override
-  String get welcomeFindBody =>
-      'Volltextsuche über die Bibliothek, eine Befehlspalette für '
-      'alles, was die App kann, und die Schnellnotiz mit einem '
-      'Tastendruck.';
+  String get welcomeWorkBody =>
+      'Ein Projekt hält einen Roman, einen Kurs, eine Abschlussarbeit '
+      'oder eine Software zusammen. Auf einem Whiteboard ordnest du '
+      'Notizen und Bilder an und verbindest sie mit Pfeilen.';
   @override
-  String get welcomeExportTitle => 'Es geht mit dir';
+  String get welcomeReadTitle => 'Lesen und lernen';
   @override
-  String get welcomeExportBody =>
-      'Exportiere eine Notiz oder einen ganzen Ordner als Markdown, '
-      'HTML, PDF oder EPUB-Buch. Bring einen Notion-Export mit, '
-      'oder öffne einen Obsidian-Vault, wo er schon liegt.';
+  String get welcomeReadBody =>
+      'PDFs, Bücher und Comics öffnen sich dort, wo du aufgehört hast. '
+      'Was du markierst, landet in einer Notiz und kann zu Karteikarten '
+      'werden.';
   @override
-  String get welcomeTasksTitle => 'Aufgaben und Erinnerungen';
+  String get welcomeDaysTitle => 'Behalte deine Tage im Blick';
   @override
-  String get welcomeTasksBody =>
-      'Eine todo.txt-Liste, die du als Datei hältst — Prioritäten, '
-      'Projekte, Fälligkeiten — und rem:-Alarme, die dich warnen, '
-      'wenn etwas fällig ist, auf dem Handy und am Desktop.';
-  @override
-  String get welcomeSyncTitle => 'Über deine Geräte hinweg';
-  @override
-  String get welcomeSyncBody =>
-      'Richte eine Bibliothek auf einen WebDAV-Ordner — Nextcloud, '
-      'ownCloud, ein NAS — und Änderungen synchronisieren in beide '
-      'Richtungen, Zeile für Zeile zusammengeführt, wenn zwei '
-      'Geräte dieselbe Notiz berührt haben.';
-  @override
-  String get welcomeDeviceTitle => 'Niman auf diesem Gerät';
-  @override
-  String get welcomeAndroidBody =>
-      'Teile Text oder eine Datei aus jeder App an Niman, behalte '
-      'eine Notiz auf dem Startbildschirm, und nimm eine '
-      'Sprachnotiz auf statt zu tippen.';
-  @override
-  String get welcomeDesktopBody =>
-      'Tabs und geteilte Bereiche, das Infobereichssymbol, Ziehen '
-      'und Ablegen aufs Fenster, und .md-Dateien, die Niman öffnen.';
+  String get welcomeDaysBody =>
+      'Aufgaben mit Fälligkeit und Erinnerung, eine Notiz am Tag im '
+      'Tagebuch, Termine im Kalender. Der Start sammelt, was du heute '
+      'brauchst.';
   @override
   String get welcomeQuestionTitle => 'Hast du schon Markdown geschrieben?';
   @override

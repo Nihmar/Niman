@@ -4361,62 +4361,42 @@ final class EstonianStrings extends Strings {
   String get welcomeNotesTitle => 'Sinu märkmed on failid';
   @override
   String get welcomeNotesBody =>
-      'Niman hoiab sinu märkmeid tavaliste Markdown-failidena '
-      'kaustades, mille valid. Üks märge on üks .md-fail ja kõik, '
-      'mida rakendus sulle näitab, on nendest ehitatud. Kontot pole '
-      'ja meie oma vormingut, kuhu tagasi pöörduda, pole.';
+      'Üks märge on üks .md-fail sinu valitud kaustades. Pole kontot ega '
+      'meie oma vormingut: need jäävad sinu omaks ka ilma Nimanita ja '
+      'sünkroonitakse sinu enda serveriga.';
   @override
-  String get welcomeModesTitle => 'Kolm viisi sama märkme kirjutamiseks';
+  String get welcomeModesTitle => 'Kirjuta nii, nagu meeldib';
   @override
   String get welcomeModesBody =>
-      'Kirjuta Markdown-allikas, kirjuta märge nii, nagu seda '
-      'loetakse (otse-redaktor), või loe seda. See on üks märge, '
-      'mida iganes kasutad, ja saad vahetada märkme kaupa või kogu '
-      'kogu jaoks.';
+      'Näe märget kirjutamise ajal kohe vormindatuna või kirjuta selle '
+      'Markdowni. Märkidega [[ lingid teise märkme; valemid ja '
+      'diagrammid joonistuvad ise.';
   @override
-  String get welcomeLinksTitle => 'Kõik on seotud';
+  String get welcomeKindsTitle => 'Märge võib olla enamat';
   @override
-  String get welcomeLinksBody =>
-      'Wikilingid nagu [[see]] leiavad oma märkme kirjutamise ajal. '
-      'Sildid, frontmatter ja mallid hoiavad eemale need osad, mida '
-      'ikka ja jälle kirjutad.';
+  String get welcomeKindsBody =>
+      'Ostunimekiri, tahvel, kaardipakk, esitlus. Muutub vaid see, '
+      'kuidas sa seda näed: fail jääb märkmeks.';
   @override
-  String get welcomeFindTitle => 'Leia see uuesti';
+  String get welcomeWorkTitle => 'Võta ette midagi suurt';
   @override
-  String get welcomeFindBody =>
-      'Täistekstiotsing kogus, käsukataloog kõige jaoks, mida '
-      'rakendus oskab, ja kiirmärge ühe klahvi kaugusel.';
+  String get welcomeWorkBody =>
+      'Projekt hoiab koos romaani, kursust, lõputööd või tarkvara. '
+      'Whiteboardil paigutad märkmeid ja pilte ning ühendad need '
+      'nooltega.';
   @override
-  String get welcomeExportTitle => 'See tuleb sinuga kaasa';
+  String get welcomeReadTitle => 'Loe ja õpi';
   @override
-  String get welcomeExportBody =>
-      'Ekspordi märge või terve kaust Markdowni, HTML-i, PDF-i või '
-      'EPUB-raamatuna. Too sisse Notioni eksport või ava Obsidiani '
-      'hoidla seal, kus see juba on.';
+  String get welcomeReadBody =>
+      'PDF-id, raamatud ja koomiksid avanevad sealt, kus pooleli jäid. '
+      'See, mille esile tõstad, läheb märkmesse ja sellest võivad saada '
+      'kordamiskaardid.';
   @override
-  String get welcomeTasksTitle => 'Ülesanded ja meeldetuletused';
+  String get welcomeDaysTitle => 'Hoia oma päevadel silma peal';
   @override
-  String get welcomeTasksBody =>
-      'todo.txt-nimekiri, mida hoiad failina — prioriteedid, '
-      'projektid, tähtajad — ja rem:-alarmid, mis hoiatavad, kui '
-      'miski on tähtajaline, telefonis ja töölaual.';
-  @override
-  String get welcomeSyncTitle => 'Sinu masinate vahel';
-  @override
-  String get welcomeSyncBody =>
-      'Suuna kogu WebDAV-kausta — Nextcloud, ownCloud, NAS — ja '
-      'muudatused sünkroonitakse mõlemas suunas, rida rea haaval '
-      'ühendatud, kui kaks seadet puudutasid sama märget.';
-  @override
-  String get welcomeDeviceTitle => 'Niman selles seadmes';
-  @override
-  String get welcomeAndroidBody =>
-      'Jaga teksti või faili Nimani mis tahes rakendusest, hoia '
-      'märge avaekraanil ja salvesta häälemärge kirjutamise asemel.';
-  @override
-  String get welcomeDesktopBody =>
-      'Vahelehed ja poolitatud paneelid, süsteemisalv, lohistamine '
-      'aknale ja .md-failid, mis avavad Nimani.';
+  String get welcomeDaysBody =>
+      'Ülesanded tähtaegade ja meeldetuletustega, märge päevas päevikus, '
+      'sündmused kalendris. Avaleht koondab selle, mida täna vaja läheb.';
   @override
   String get welcomeQuestionTitle => 'Kas oled varem Markdowni kirjutanud?';
   @override

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" width="560" height="560">
+<rect x="50" y="112" width="480" height="360" rx="14" fill="#16181b" />
+<rect x="40" y="100" width="480" height="360" rx="14" fill="#f2ede5" />
+<path d="M54 100h226v360h-226a14 14 0 0 1-14-14v-332a14 14 0 0 1 14-14z" fill="#363b44"/>
+<text x="64" y="160" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="600" fill="#587cd3">#</text>
+<rect x="90" y="144" width="140" height="14" rx="7.0" fill="#f2ede5"/>
+<text x="64" y="212" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#d8a56b">**</text>
+<rect x="96" y="200" width="72" height="10" rx="5.0" fill="#f2ede5"/>
+<text x="178" y="212" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#d8a56b">**</text>
+<text x="64" y="262" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#587cd3">[[</text>
+<rect x="96" y="250" width="96" height="10" rx="5.0" fill="#7ca0e6"/>
+<text x="202" y="262" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#587cd3">]]</text>
+<text x="64" y="312" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#c08cd8">$x^2$</text>
+<text x="64" y="362" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#8fbf7f">```</text>
+<rect x="64" y="378" width="60" height="10" rx="5.0" fill="#4a4f59"/>
+<rect x="134" y="378" width="40" height="10" rx="5.0" fill="#4a4f59"/>
+<rect x="64" y="398" width="90" height="10" rx="5.0" fill="#4a4f59"/>
+<text x="64" y="436" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#8fbf7f">```</text>
+<rect x="310" y="138" width="176" height="22" rx="11.0" fill="#23262b"/>
+<rect x="310" y="198" width="92" height="14" rx="7.0" fill="#23262b"/>
+<rect x="310" y="248" width="120" height="10" rx="5.0" fill="#4762be"/>
+<path d="M312 266h116" fill="none" stroke="#4762be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="310" y="318" font-family="Georgia,serif" font-style="italic" font-size="32" fill="#23262b">x<tspan dy="-12" font-size="19" font-style="normal">2</tspan></text>
+<rect x="310" y="360" width="62" height="34" rx="8" fill="#587cd3" />
+<rect x="424" y="340" width="66" height="30" rx="15" fill="#d8a56b" />
+<rect x="424" y="396" width="66" height="30" rx="15" fill="#8fbf7f" />
+<path d="M372 377h26v-22h26M398 377v34h26" fill="none" stroke="#23262b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="277" y="84" width="6" height="392" rx="3" fill="#587cd3" />
+<circle cx="280" cy="280" r="20" fill="#587cd3"/>
+<path d="M274 272l-8 8 8 8M286 272l8 8-8 8" fill="none" stroke="#f2ede5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

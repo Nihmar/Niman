@@ -202,6 +202,8 @@ flutter:
   # Placeholder branding; replaced by the real asset pipeline in M7.
   assets:
     - assets/branding/
+    # The welcome deck's drawings, made from docs/design/welcome/drawings/.
+    - assets/welcome/
     - CHANGELOG.md
     # Literata's license travels with the font (SIL OFL 1.1).
     - assets/fonts/literata/OFL.txt

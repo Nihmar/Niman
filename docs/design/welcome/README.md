@@ -4,6 +4,35 @@ Issue #266 (a guided tour of the app's features), split into two acts.
 This file is the plan the round is built against; the mockups and the
 decisions that survive review move beside it as they are drawn.
 
+## Revision: seven pages with drawings (agreed 2026-12-25)
+
+The nine pages of prose of §4.2 were written before whiteboards, projects,
+the Books place, kanban, flashcards, text recognition and statistics, and
+named none of them. The deck is now **six pages and the question**, and this
+section rules where §2–§4 differ from it.
+
+- **Grouped by what one does**, not by feature: *Your notes are files*,
+  *Write the way you like*, *A note can be more*, *Take on something big*,
+  *Read and study*, *Keep track of your days*. A new feature joins the page it
+  belongs to, and does not get one of its own.
+- **Each page is a drawing, two or three sentences and three or four names.**
+  The names are the app's own labels, with the icons of Settings → Features,
+  so they can be looked for later.
+- **The drawings have no words**, so there is nothing to translate, and wear
+  the logo's three colours on its anthracite whatever the theme. The sources
+  are in `drawings/`; the app and the site use `assets/welcome/*.webp`, made
+  from them at 1120 px:
+
+  ```
+  rsvg-convert -w 1120 files.svg -o files.png
+  magick files.png -define webp:lossless=true files.webp
+  ```
+
+- **The same pages on every platform.** The device page is gone: what it said
+  is where the tour points, or in the guides. A window wider than it is tall
+  has the drawing at the right at full height; a phone has it above the words,
+  and leaves it out of the question, whose answers need the room.
+
 ## 1. What this is
 
 A **welcome deck** on a fresh install, before anything of the app is

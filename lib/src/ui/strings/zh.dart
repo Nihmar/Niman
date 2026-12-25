@@ -3922,48 +3922,39 @@ final class ChineseStrings extends Strings {
   String get welcomeNotesTitle => '你的笔记就是文件';
   @override
   String get welcomeNotesBody =>
-      'Niman 把你的笔记以纯 Markdown 文件保存在你选择的文件夹里。一条笔记就是一个 .md '
-      '文件，应用显示的一切都由它们构建。没有账号，也没有我们的专有格式要你去取回。';
+      '一条笔记就是一个 .md 文件，放在你选择的文件夹里。没有账号，'
+      '也没有我们的专有格式：没有 Niman，它们依然属于你，还能与你'
+      '自己的服务器同步。';
   @override
-  String get welcomeModesTitle => '同一条笔记，三种写法';
+  String get welcomeModesTitle => '用你喜欢的方式写';
   @override
   String get welcomeModesBody =>
-      '写 Markdown 源码，边写边看（实时编辑器），或直接阅读。用哪一种都是同一条笔记，可以按笔记或整个文库切换。';
+      '边写边看到排好版的笔记，或者直接写 Markdown。输入 [['
+      ' 即可链接另一条笔记；公式和图表会自动绘制。';
   @override
-  String get welcomeLinksTitle => '一切都连在一起';
+  String get welcomeKindsTitle => '笔记不只是笔记';
   @override
-  String get welcomeLinksBody =>
-      '像 [[这个]] 这样的 wikilink 会在你输入时找到对应的笔记。标签、frontmatter '
-      '和模板把反复书写的部分放到一边。';
+  String get welcomeKindsBody =>
+      '购物清单、看板、一叠卡片、一份演示。变的只是查看方式：文件仍是一'
+      '条笔记。';
   @override
-  String get welcomeFindTitle => '再次找到它';
+  String get welcomeWorkTitle => '着手做一件大事';
   @override
-  String get welcomeFindBody => '全库全文搜索，一个覆盖应用全部功能的命令面板，以及一键唤出的快速笔记。';
+  String get welcomeWorkBody =>
+      '一个项目可以装下一部小说、一门课程、一篇论文或一个软件。在白板上'
+      '摆放笔记和图片，再用箭头把它们连起来。';
   @override
-  String get welcomeExportTitle => '它跟着你走';
+  String get welcomeReadTitle => '阅读与学习';
   @override
-  String get welcomeExportBody =>
-      '把一条笔记或整个文件夹导出为 Markdown、HTML、PDF 或 EPUB 电子书。导入 Notion '
-      '导出，或直接在原处打开 Obsidian 仓库。';
+  String get welcomeReadBody =>
+      'PDF、书籍和漫画会从你上次停下的地方打开。你高亮的内容会进入一'
+      '条笔记，还能变成用来复习的卡片。';
   @override
-  String get welcomeTasksTitle => '任务与提醒';
+  String get welcomeDaysTitle => '把握每一天';
   @override
-  String get welcomeTasksBody =>
-      '一份你以文件保存的 todo.txt 清单——优先级、项目、截止日期——以及 rem: '
-      '闹钟，在到期时提醒你，手机和桌面都可以。';
-  @override
-  String get welcomeSyncTitle => '在你的设备之间';
-  @override
-  String get welcomeSyncBody =>
-      '把一个文库指向 WebDAV '
-      '文件夹——Nextcloud、ownCloud、NAS——编辑就会双向同步，两台设备改到同一条笔记时逐行合并。';
-  @override
-  String get welcomeDeviceTitle => '这台设备上的 Niman';
-  @override
-  String get welcomeAndroidBody =>
-      '从任何应用把文字或文件分享到 Niman，在主屏幕上放一条笔记，用语音记笔记而不必打字。';
-  @override
-  String get welcomeDesktopBody => '标签页与分栏、系统托盘、拖放到窗口，以及能打开 Niman 的 .md 文件。';
+  String get welcomeDaysBody =>
+      '带截止日期和提醒的任务、日记里每天一条笔记、日历上的事件。主页汇'
+      '集你今天需要的一切。';
   @override
   String get welcomeQuestionTitle => '你写过 Markdown 吗？';
   @override

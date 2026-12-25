@@ -4450,64 +4450,41 @@ final class SlovenianStrings extends Strings {
   String get welcomeNotesTitle => 'Tvoje opombe so datoteke';
   @override
   String get welcomeNotesBody =>
-      'Niman hrani tvoje opombe kot preproste datoteke Markdown v '
-      'mapah, ki jih izbereš. Ena opomba je ena datoteka .md, in '
-      'vse, kar ti aplikacija pokaže, je zgrajeno iz njih. Brez '
-      'računa in brez našega formata, h kateremu bi se vračal.';
+      'Ena opomba je ena datoteka .md v mapah, ki jih izbereš. Brez '
+      'računa in brez našega formata: tvoje ostanejo tudi brez Nimana in '
+      'se sinhronizirajo s tvojim strežnikom.';
   @override
-  String get welcomeModesTitle => 'Trije načini za isto opombo';
+  String get welcomeModesTitle => 'Piši, kakor ti ustreza';
   @override
   String get welcomeModesBody =>
-      'Piši vir Markdown, piši opombo tako, kot se bere (živi '
-      'urejevalnik), ali jo beri. To je ena opomba, katerikoli '
-      'način uporabiš, in lahko preklapljaš po opombi ali za '
-      'celotno knjižnico.';
+      'Glej opombo oblikovano že med pisanjem ali piši njen Markdown. Z '
+      '[[ povežeš drugo opombo; formule in diagrami se narišejo sami.';
   @override
-  String get welcomeLinksTitle => 'Vse se poveže';
+  String get welcomeKindsTitle => 'Opomba je lahko kaj več';
   @override
-  String get welcomeLinksBody =>
-      'Wiki povezave, kot je [[ta]], najdejo svojo opombo med '
-      'tipkanjem. Oznake, frontmatter in predloge držijo stran '
-      'dele, ki jih pišeš znova in znova.';
+  String get welcomeKindsBody =>
+      'Nakupovalni seznam, tabla, kup kartic, predstavitev. Spremeni se '
+      'le pogled: datoteka ostane opomba.';
   @override
-  String get welcomeFindTitle => 'Najdi jo spet';
+  String get welcomeWorkTitle => 'Loti se nečesa velikega';
   @override
-  String get welcomeFindBody =>
-      'Iskanje po celotnem besedilu v knjižnici, paleta ukazov za '
-      'vse, kar aplikacija zna, in hitra opomba na en pritisk.';
+  String get welcomeWorkBody =>
+      'Projekt drži skupaj roman, tečaj, zaključno delo ali programsko '
+      'opremo. Na tabli razporediš opombe in slike ter jih povežeš s '
+      'puščicami.';
   @override
-  String get welcomeExportTitle => 'Gre s tabo';
+  String get welcomeReadTitle => 'Beri in se uči';
   @override
-  String get welcomeExportBody =>
-      'Izvozi opombo ali celotno mapo kot Markdown, HTML, PDF ali '
-      'knjigo EPUB. Uvozi izvoz Notion ali odpri shrambo Obsidian '
-      'tam, kjer že je.';
+  String get welcomeReadBody =>
+      'PDF-ji, knjige in stripi se odprejo tam, kjer je bilo branje '
+      'prekinjeno. Kar označiš, gre v opombo in lahko postane kartice za '
+      'ponavljanje.';
   @override
-  String get welcomeTasksTitle => 'Naloge in opomniki';
+  String get welcomeDaysTitle => 'Imej pregled nad dnevi';
   @override
-  String get welcomeTasksBody =>
-      'Seznam todo.txt, ki ga držiš kot datoteko — prioritete, '
-      'projekti, roki — in alarmi rem:, ki te opozorijo, ko je kaj '
-      'zapadlo, v telefonu in na namizju.';
-  @override
-  String get welcomeSyncTitle => 'Med tvojimi napravami';
-  @override
-  String get welcomeSyncBody =>
-      'Usmeri knjižnico na mapo WebDAV — Nextcloud, ownCloud, NAS — '
-      'in spremembe se sinhronizirajo v obe smeri, združene vrstico '
-      'za vrstico, ko sta se dve napravi dotaknili iste opombe.';
-  @override
-  String get welcomeDeviceTitle => 'Niman na tej napravi';
-  @override
-  String get welcomeAndroidBody =>
-      'Deli besedilo ali datoteko v Niman iz katerekoli aplikacije, '
-      'obdrži opombo na domačem zaslonu in posnemi glasovno opombo '
-      'namesto tipkanja.';
-  @override
-  String get welcomeDesktopBody =>
-      'Zavihki in razdeljeni podokni, sistemska pladenjska, '
-      'vlečenje in spuščanje na okno ter datoteke .md, ki odprejo '
-      'Niman.';
+  String get welcomeDaysBody =>
+      'Naloge z roki in opomniki, ena opomba na dan v dnevniku, dogodki '
+      'v koledarju. Domov zbere, kar potrebuješ danes.';
   @override
   String get welcomeQuestionTitle => 'Si že kdaj pisal Markdown?';
   @override

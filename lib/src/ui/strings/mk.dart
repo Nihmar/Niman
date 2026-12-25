@@ -4461,64 +4461,41 @@ final class MacedonianStrings extends Strings {
   String get welcomeNotesTitle => 'Твоите белешки се датотеки';
   @override
   String get welcomeNotesBody =>
-      'Niman ги држи твоите белешки како обични Markdown датотеки '
-      'во папки што ги избираш. Една белешка е една .md датотека, и '
-      'сè што ти покажува апликацијата е изградено од нив. Без '
-      'сметка и без наш формат кон кој би се враќал.';
+      'Една белешка е една .md датотека, во папки што ги избираш. Без '
+      'сметка и без наш формат: твои се и без Niman, а се синхронизираат '
+      'со твојот сервер.';
   @override
-  String get welcomeModesTitle => 'Три начини да ја напишеш истата белешка';
+  String get welcomeModesTitle => 'Пишувај како што сакаш';
   @override
   String get welcomeModesBody =>
-      'Пишувај го Markdown изворот, пишувај ја белешката како што '
-      'се чита (живиот уредувач), или читај ја. Тоа е една белешка '
-      'која и да ја употребиш, и можеш да менуваш по белешка или за '
-      'целата библиотека.';
+      'Гледај ја белешката обликувана додека ја пишуваш или пишувај го '
+      'нејзиниот Markdown. Со [[ поврзуваш друга белешка; формулите и '
+      'дијаграмите се цртаат сами.';
   @override
-  String get welcomeLinksTitle => 'Сè се поврзува';
+  String get welcomeKindsTitle => 'Белешката може да биде и повеќе';
   @override
-  String get welcomeLinksBody =>
-      'Вики врски како [[оваа]] ја наоѓаат својата белешка додека '
-      'пишуваш. Ознаките, frontmatter и шаблоните ги држат настрана '
-      'деловите што ги пишуваш одново и одново.';
+  String get welcomeKindsBody =>
+      'Список за купување, табла, шпил картички, презентација. Се менува '
+      'само приказот: датотеката останува белешка.';
   @override
-  String get welcomeFindTitle => 'Најди ја повторно';
+  String get welcomeWorkTitle => 'Фати се за нешто големо';
   @override
-  String get welcomeFindBody =>
-      'Пребарување на целиот текст во библиотеката, палета со '
-      'команди за сè што може апликацијата, и брзата белешка на '
-      'едно копче.';
+  String get welcomeWorkBody =>
+      'Проект држи заедно роман, курс, дипломска работа или софтвер. На '
+      'табла распоредуваш белешки и слики и ги поврзуваш со стрелки.';
   @override
-  String get welcomeExportTitle => 'Оди со тебе';
+  String get welcomeReadTitle => 'Читај и учи';
   @override
-  String get welcomeExportBody =>
-      'Извези белешка или цела папка како Markdown, HTML, PDF или '
-      'EPUB книга. Внеси извоз од Notion или отвори склад на '
-      'Obsidian таму каде што веќе е.';
+  String get welcomeReadBody =>
+      'PDF-датотеките, книгите и стриповите се отвораат таму каде што '
+      'застана читањето. Она што ќе го истакнеш оди во белешка и може да '
+      'стане картички за повторување.';
   @override
-  String get welcomeTasksTitle => 'Задачи и потсетници';
+  String get welcomeDaysTitle => 'Држи ги деновите под око';
   @override
-  String get welcomeTasksBody =>
-      'Список todo.txt што го држиш како датотека — приоритети, '
-      'проекти, рокови — и rem: аларми што те предупредуваат кога '
-      'нешто е за рок, на телефон и на компјутер.';
-  @override
-  String get welcomeSyncTitle => 'Меѓу твоите машини';
-  @override
-  String get welcomeSyncBody =>
-      'Насочи библиотека кон папка WebDAV — Nextcloud, ownCloud, '
-      'NAS — и промените се синхронизираат во двете насоки, споени '
-      'ред по ред кога два уреда ја допреле истата белешка.';
-  @override
-  String get welcomeDeviceTitle => 'Niman на овој уред';
-  @override
-  String get welcomeAndroidBody =>
-      'Сподели текст или датотека во Niman од која било апликација, '
-      'држи белешка на почетниот екран и сними гласовна белешка '
-      'наместо да пишуваш.';
-  @override
-  String get welcomeDesktopBody =>
-      'Картички и поделени панели, системската лента, влечење и '
-      'пуштање на прозорецот, и .md датотеки што го отвораат Niman.';
+  String get welcomeDaysBody =>
+      'Задачи со рокови и потсетници, белешка на ден во дневникот, '
+      'настани во календарот. Почетна го собира она што ти треба денес.';
   @override
   String get welcomeQuestionTitle => 'Си пишувал претходно Markdown?';
   @override

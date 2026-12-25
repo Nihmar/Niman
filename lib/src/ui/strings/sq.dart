@@ -4443,65 +4443,41 @@ final class AlbanianStrings extends Strings {
   String get welcomeNotesTitle => 'Shënimet e tua janë skedarë';
   @override
   String get welcomeNotesBody =>
-      'Niman i mban shënimet e tua si skedarë të thjeshtë Markdown '
-      'në dosjet që zgjedh. Një shënim është një skedar .md, dhe '
-      'gjithçka që aplikacioni të tregon është ndërtuar prej tyre. '
-      'Pa llogari dhe pa një format tonin për t’u kthyer.';
+      'Një shënim është një skedar .md, në dosjet që zgjedh. Pa llogari '
+      'dhe pa një format tonin: mbeten të tutë edhe pa Niman, dhe '
+      'sinkronizohen me serverin tënd.';
   @override
-  String get welcomeModesTitle => 'Tri mënyra për të shkruar të njëjtin shënim';
+  String get welcomeModesTitle => 'Shkruaj si të pëlqen';
   @override
   String get welcomeModesBody =>
-      'Shkruaj burimin Markdown, shkruaj shënimin ashtu si lexohet '
-      '(redaktori i drejtpërdrejtë), ose lexoje. Është një shënim '
-      'sido që ta përdorësh, dhe mund të ndërrosh për shënim ose '
-      'për gjithë bibliotekën.';
+      'Shihe shënimin të formatuar ndërsa e shkruan, ose shkruaj '
+      'Markdown-in e tij. Me [[ lidh një shënim tjetër; formulat dhe '
+      'diagramet vizatohen vetë.';
   @override
-  String get welcomeLinksTitle => 'Gjithçka lidhet';
+  String get welcomeKindsTitle => 'Një shënim mund të jetë më shumë';
   @override
-  String get welcomeLinksBody =>
-      'Lidhjet wiki si [[kjo]] e gjejnë shënimin e tyre ndërsa '
-      'shkruan. Etiketat, frontmatter dhe shabllonët i mbajnë '
-      'mënjanë pjesët që i shkruan herë pas here.';
+  String get welcomeKindsBody =>
+      'Një listë blerjesh, një tabelë, një pako kartelash, një '
+      'prezantim. Ndryshon vetëm pamja: skedari mbetet shënim.';
   @override
-  String get welcomeFindTitle => 'Gjeje përsëri';
+  String get welcomeWorkTitle => 'Merr përsipër diçka të madhe';
   @override
-  String get welcomeFindBody =>
-      'Kërkim me tekst të plotë në bibliotekë, një paletë komandash '
-      'për gjithçka që bën aplikacioni, dhe shënimi i shpejtë një '
-      'tast larg.';
+  String get welcomeWorkBody =>
+      'Një projekt mban bashkë një roman, një kurs, një tezë ose një '
+      'softuer. Në një tabelë të bardhë vendos shënime dhe figura dhe i '
+      'lidh me shigjeta.';
   @override
-  String get welcomeExportTitle => 'Vjen me ty';
+  String get welcomeReadTitle => 'Lexo dhe studio';
   @override
-  String get welcomeExportBody =>
-      'Eksporto një shënim ose një dosje të tërë si Markdown, HTML, '
-      'PDF ose libër EPUB. Sill një eksport Notion, ose hap një '
-      'depo Obsidian aty ku është tashmë.';
+  String get welcomeReadBody =>
+      'PDF-të, librat dhe komiket hapen aty ku i le. Ajo që thekson '
+      'shkon në një shënim dhe mund të bëhet kartela për përsëritje.';
   @override
-  String get welcomeTasksTitle => 'Detyra dhe kujtesa';
+  String get welcomeDaysTitle => 'Mbaj fillin e ditëve';
   @override
-  String get welcomeTasksBody =>
-      'Një listë todo.txt që e mban si skedar — prioritete, '
-      'projekte, afate — dhe alarme rem: që të paralajmërojnë kur '
-      'diçka është për afat, në telefon dhe në desktop.';
-  @override
-  String get welcomeSyncTitle => 'Mes makinave të tua';
-  @override
-  String get welcomeSyncBody =>
-      'Drejto një bibliotekë nga një dosje WebDAV — Nextcloud, '
-      'ownCloud, një NAS — dhe ndryshimet sinkronizohen nga të dyja '
-      'anët, të bashkuara rresht për rresht kur dy pajisje prekën '
-      'të njëjtin shënim.';
-  @override
-  String get welcomeDeviceTitle => 'Niman në këtë pajisje';
-  @override
-  String get welcomeAndroidBody =>
-      'Ndaj tekst ose një skedar në Niman nga çdo aplikacion, mbaj '
-      'një shënim në ekranin bazë dhe regjistro një shënim zanor në '
-      'vend që të shkruash.';
-  @override
-  String get welcomeDesktopBody =>
-      'Skeda dhe panele të ndara, sirtari i sistemit, tërheqja dhe '
-      'lëshimi mbi dritare, dhe skedarë .md që hapin Niman.';
+  String get welcomeDaysBody =>
+      'Detyra me afate dhe kujtesa, një shënim në ditë te ditari, '
+      'ngjarjet në kalendar. Kreu mbledh atë që të duhet sot.';
   @override
   String get welcomeQuestionTitle => 'Ke shkruar ndonjëherë Markdown?';
   @override

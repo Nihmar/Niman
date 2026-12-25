@@ -4471,65 +4471,42 @@ final class LithuanianStrings extends Strings {
   String get welcomeNotesTitle => 'Tavo pastabos yra failai';
   @override
   String get welcomeNotesBody =>
-      'Niman laiko tavo pastabas kaip paprastus Markdown failus '
-      'tavo pasirinktuose kataloguose. Viena pastaba yra vienas .md '
-      'failas, ir viskas, ką programa tau rodo, yra iš jų sukurta. '
-      'Jokios paskyros ir jokio mūsų formato, prie kurio reikėtų '
-      'grįžti.';
+      'Viena pastaba yra vienas .md failas tavo pasirinktuose '
+      'kataloguose. Jokios paskyros ir jokio mūsų formato: jos lieka '
+      'tavo ir be Niman, o sinchronizuojamos su tavo serveriu.';
   @override
-  String get welcomeModesTitle => 'Trys būdai rašyti tą pačią pastabą';
+  String get welcomeModesTitle => 'Rašyk, kaip tau patogu';
   @override
   String get welcomeModesBody =>
-      'Rašyk Markdown šaltinį, rašyk pastabą taip, kaip ji skaitoma '
-      '(gyvasis redaktorius), arba skaityk ją. Tai viena pastaba, '
-      'kad ir kurią naudotum, ir gali keisti pagal pastabą arba '
-      'visai bibliotekai.';
+      'Matyk pastabą jau suformatuotą, kol rašai, arba rašyk jos '
+      'Markdown. Su [[ susiesi kitą pastabą; formulės ir diagramos '
+      'nusipiešia pačios.';
   @override
-  String get welcomeLinksTitle => 'Viskas susiję';
+  String get welcomeKindsTitle => 'Pastaba gali būti ir daugiau';
   @override
-  String get welcomeLinksBody =>
-      'Wiki nuorodos kaip [[ši]] randa savo pastabą tau rašant. '
-      'Žymos, frontmatter ir šablonai laiko nuošalyje dalis, kurias '
-      'rašai vėl ir vėl.';
+  String get welcomeKindsBody =>
+      'Pirkinių sąrašas, lenta, kortelių kaladė, pateiktis. Keičiasi tik '
+      'vaizdas: failas lieka pastaba.';
   @override
-  String get welcomeFindTitle => 'Rask ją vėl';
+  String get welcomeWorkTitle => 'Imkis ko nors didelio';
   @override
-  String get welcomeFindBody =>
-      'Viso teksto paieška bibliotekoje, komandų paletė viskam, ką '
-      'programa moka, ir greitoji pastaba per vieną klavišą.';
+  String get welcomeWorkBody =>
+      'Projektas laiko kartu romaną, kursą, baigiamąjį darbą ar '
+      'programinę įrangą. Lentoje išdėstai pastabas ir paveikslėlius ir '
+      'sujungi juos rodyklėmis.';
   @override
-  String get welcomeExportTitle => 'Ji keliauja su tavimi';
+  String get welcomeReadTitle => 'Skaityk ir mokykis';
   @override
-  String get welcomeExportBody =>
-      'Eksportuok pastabą ar visą katalogą kaip Markdown, HTML, PDF '
-      'ar EPUB knygą. Importuok Notion eksportą arba atidaryk '
-      'Obsidian saugyklą ten, kur ji jau yra.';
+  String get welcomeReadBody =>
+      'PDF, knygos ir komiksai atsiveria ten, kur baigei skaityti. Tai, '
+      'ką pažymi, patenka į pastabą ir gali virsti kortelėmis kartojimui.';
   @override
-  String get welcomeTasksTitle => 'Užduotys ir priminimai';
+  String get welcomeDaysTitle => 'Sek savo dienas';
   @override
-  String get welcomeTasksBody =>
-      'todo.txt sąrašas, kurį laikai kaip failą — prioritetai, '
-      'projektai, terminai — ir rem: signalai, perspėjantys, kai '
-      'kas nors sueina, telefone ir darbalaukyje.';
-  @override
-  String get welcomeSyncTitle => 'Tarp tavo mašinų';
-  @override
-  String get welcomeSyncBody =>
-      'Nukreipk biblioteką į WebDAV katalogą — Nextcloud, ownCloud, '
-      'NAS — ir pakeitimai sinchronizuojami abiem kryptimis, '
-      'sulieti eilutė po eilutės, kai du įrenginiai palietė tą '
-      'pačią pastabą.';
-  @override
-  String get welcomeDeviceTitle => 'Niman šiame įrenginyje';
-  @override
-  String get welcomeAndroidBody =>
-      'Bendrink tekstą ar failą su Niman iš bet kurios programos, '
-      'laikyk pastabą pradiniame ekrane ir įrašyk balso pastabą '
-      'vietoj rašymo.';
-  @override
-  String get welcomeDesktopBody =>
-      'Kortelės ir padalyti skydeliai, sistemos dėklas, vilkimas ir '
-      'numetimas ant lango, ir .md failai, atidarantys Niman.';
+  String get welcomeDaysBody =>
+      'Užduotys su terminais ir priminimais, po pastabą per dieną '
+      'dienoraštyje, įvykiai kalendoriuje. Pradžia surenka tai, ko '
+      'reikia šiandien.';
   @override
   String get welcomeQuestionTitle => 'Ar jau rašei Markdown?';
   @override

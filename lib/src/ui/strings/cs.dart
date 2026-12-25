@@ -4431,64 +4431,41 @@ final class CzechStrings extends Strings {
   String get welcomeNotesTitle => 'Tvoje poznámky jsou soubory';
   @override
   String get welcomeNotesBody =>
-      'Niman drží tvoje poznámky jako obyčejné soubory Markdown ve '
-      'složkách, které si vybereš. Jedna poznámka je jeden soubor '
-      '.md a všechno, co ti aplikace ukazuje, je z nich postavené. '
-      'Žádný účet a žádný náš formát, ke kterému by ses musel '
-      'vracet.';
+      'Jedna poznámka je jeden soubor .md ve složkách, které si vybereš. '
+      'Žádný účet a žádný náš formát: zůstávají tvoje i bez Nimanu a '
+      'synchronizují se s tvým serverem.';
   @override
-  String get welcomeModesTitle => 'Tři způsoby, jak psát tutéž poznámku';
+  String get welcomeModesTitle => 'Piš, jak ti vyhovuje';
   @override
   String get welcomeModesBody =>
-      'Piš zdroj Markdown, piš poznámku tak, jak se čte (živý '
-      'editor), nebo si ji přečti. Je to jedna poznámka, ať '
-      'použiješ cokoli, a přepínat můžeš po poznámkách nebo pro '
-      'celou knihovnu.';
+      'Vidíš poznámku naformátovanou už při psaní, nebo píšeš její '
+      'Markdown. Pomocí [[ odkážeš na jinou poznámku; vzorce a diagramy '
+      'se kreslí samy.';
   @override
-  String get welcomeLinksTitle => 'Všechno se propojuje';
+  String get welcomeKindsTitle => 'Poznámka může být i něco víc';
   @override
-  String get welcomeLinksBody =>
-      'Wiki odkazy jako [[tenhle]] najdou svoji poznámku, když '
-      'píšeš. Štítky, frontmatter a šablony drží stranou to, co '
-      'píšeš pořád dokola.';
+  String get welcomeKindsBody =>
+      'Nákupní seznam, tabule, balíček kartiček, prezentace. Mění se jen '
+      'pohled: soubor zůstává poznámkou.';
   @override
-  String get welcomeFindTitle => 'Najdi ji znovu';
+  String get welcomeWorkTitle => 'Pusť se do něčeho velkého';
   @override
-  String get welcomeFindBody =>
-      'Fulltextové hledání v knihovně, paleta příkazů pro všechno, '
-      'co aplikace umí, a rychlá poznámka na jeden stisk.';
+  String get welcomeWorkBody =>
+      'Projekt drží pohromadě román, kurz, závěrečnou práci nebo '
+      'software. Na tabuli rozmístíš poznámky a obrázky a propojíš je '
+      'šipkami.';
   @override
-  String get welcomeExportTitle => 'Jde s tebou';
+  String get welcomeReadTitle => 'Čti a uč se';
   @override
-  String get welcomeExportBody =>
-      'Vyvez poznámku nebo celou složku jako Markdown, HTML, PDF '
-      'nebo knihu EPUB. Naimportuj export z Notionu, nebo otevři '
-      'trezor Obsidian tam, kde už je.';
+  String get welcomeReadBody =>
+      'PDF, knihy a komiksy se otevřou tam, kde tvé čtení skončilo. Co '
+      'zvýrazníš, jde do poznámky a může se stát kartičkami k opakování.';
   @override
-  String get welcomeTasksTitle => 'Úkoly a připomínky';
+  String get welcomeDaysTitle => 'Měj přehled o svých dnech';
   @override
-  String get welcomeTasksBody =>
-      'Seznam todo.txt, který držíš jako soubor — priority, '
-      'projekty, termíny — a alarmy rem:, které tě varují, když je '
-      'něco po termínu, v telefonu i na počítači.';
-  @override
-  String get welcomeSyncTitle => 'Mezi tvými stroji';
-  @override
-  String get welcomeSyncBody =>
-      'Namiř knihovnu na složku WebDAV — Nextcloud, ownCloud, NAS — '
-      'a změny se synchronizují oběma směry, sloučené řádek po '
-      'řádku, když se dvě zařízení dotkla stejné poznámky.';
-  @override
-  String get welcomeDeviceTitle => 'Niman na tomto zařízení';
-  @override
-  String get welcomeAndroidBody =>
-      'Sdílej text nebo soubor do Nimana z jakékoli aplikace, drž '
-      'poznámku na domovské obrazovce a nahraj hlasovou poznámku '
-      'místo psaní.';
-  @override
-  String get welcomeDesktopBody =>
-      'Karty a dělené panely, systémová lišta, přetahování na okno '
-      'a soubory .md, které otevírají Nimana.';
+  String get welcomeDaysBody =>
+      'Úkoly s termíny a připomínkami, jedna poznámka denně v deníku, '
+      'události v kalendáři. Domů shromáždí, co dnes potřebuješ.';
   @override
   String get welcomeQuestionTitle => 'Psal jsi už někdy Markdown?';
   @override

@@ -4365,62 +4365,41 @@ final class EnglishStrings extends Strings {
   String get welcomeNotesTitle => 'Your notes are files';
   @override
   String get welcomeNotesBody =>
-      'Niman keeps your notes as plain Markdown files in folders '
-      'you choose. One note is one .md file, and everything the app '
-      'shows you is built from them. No account, and no format of '
-      'ours to get back in.';
+      'One note is one .md file, in folders you choose. No account and '
+      'no format of ours: they stay yours without Niman too, and sync '
+      'with your own server.';
   @override
-  String get welcomeModesTitle => 'Three ways to write the same note';
+  String get welcomeModesTitle => 'Write the way you like';
   @override
   String get welcomeModesBody =>
-      'Write the Markdown source, write the note as it reads (the '
-      'live editor), or read it. It is one note whichever you use, '
-      'and you can switch per note or for the whole library.';
+      'See the note formatted as you write it, or write its Markdown. '
+      'Type [[ to link another note; formulas and diagrams draw '
+      'themselves.';
   @override
-  String get welcomeLinksTitle => 'Everything connects';
+  String get welcomeKindsTitle => 'A note can be more';
   @override
-  String get welcomeLinksBody =>
-      'Wikilinks like [[this one]] find their note as you type. '
-      'Tags, frontmatter and templates keep the parts you write '
-      'over and over out of the way.';
+  String get welcomeKindsBody =>
+      'A shopping list, a board, a deck of cards, a presentation. The '
+      'way you see it changes: the file stays a note.';
   @override
-  String get welcomeFindTitle => 'Find it again';
+  String get welcomeWorkTitle => 'Take on something big';
   @override
-  String get welcomeFindBody =>
-      'Full-text search across the library, a command palette for '
-      'everything the app can do, and the quick note a keystroke '
-      'away.';
+  String get welcomeWorkBody =>
+      'A project holds together a novel, a course, a thesis or a piece '
+      'of software. On a whiteboard you lay out notes and pictures and '
+      'join them with arrows.';
   @override
-  String get welcomeExportTitle => 'It goes with you';
+  String get welcomeReadTitle => 'Read and study';
   @override
-  String get welcomeExportBody =>
-      'Export a note or a whole folder as Markdown, HTML, a PDF or '
-      'an EPUB book. Bring in a Notion export, or open an Obsidian '
-      'vault where it already is.';
+  String get welcomeReadBody =>
+      'PDFs, books and comics open where you left them. What you '
+      'highlight goes into a note, and can become cards to review.';
   @override
-  String get welcomeTasksTitle => 'Tasks and reminders';
+  String get welcomeDaysTitle => 'Keep track of your days';
   @override
-  String get welcomeTasksBody =>
-      'A todo.txt list you keep as a file — priorities, projects, '
-      'due dates — and rem: alarms that warn you when something is '
-      'due, on the phone and on the desktop.';
-  @override
-  String get welcomeSyncTitle => 'Across your machines';
-  @override
-  String get welcomeSyncBody =>
-      'Point a library at a WebDAV folder — Nextcloud, ownCloud, a '
-      'NAS — and edits sync both ways, merged line by line when two '
-      'devices touched the same note.';
-  @override
-  String get welcomeDeviceTitle => 'Niman on this device';
-  @override
-  String get welcomeAndroidBody =>
-      'Share text or a file into Niman from any app, keep a note on '
-      'the home screen, and record a voice note instead of typing.';
-  @override
-  String get welcomeDesktopBody =>
-      'Tabs and split panes, the system tray, drag and drop onto '
-      'the window, and .md files that open Niman.';
+  String get welcomeDaysBody =>
+      'Tasks with due dates and reminders, a note a day in the journal, '
+      'events on the calendar. Home gathers what you need today.';
   @override
   String get welcomeQuestionTitle => 'Have you written Markdown before?';
   @override

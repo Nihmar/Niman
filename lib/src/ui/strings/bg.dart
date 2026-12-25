@@ -4445,64 +4445,41 @@ final class BulgarianStrings extends Strings {
   String get welcomeNotesTitle => 'Бележките ти са файлове';
   @override
   String get welcomeNotesBody =>
-      'Niman държи бележките ти като обикновени Markdown файлове в '
-      'папки, които избираш. Една бележка е един .md файл, и '
-      'всичко, което приложението ти показва, е построено от тях. '
-      'Без акаунт и без наш формат, към който да се връщаш.';
+      'Една бележка е един .md файл, в папки, които избираш. Без акаунт '
+      'и без наш формат: остават твои и без Niman и се синхронизират с '
+      'твоя сървър.';
   @override
-  String get welcomeModesTitle => 'Три начина да напишеш същата бележка';
+  String get welcomeModesTitle => 'Пиши, както ти харесва';
   @override
   String get welcomeModesBody =>
-      'Пиши Markdown източника, пиши бележката както се чете '
-      '(живият редактор), или я чети. Това е една бележка, който и '
-      'да използваш, и можеш да сменяш за бележка или за цялата '
-      'библиотека.';
+      'Виж бележката оформена, докато я пишеш, или пиши нейния Markdown. '
+      'С [[ свързваш друга бележка; формулите и диаграмите се чертаят '
+      'сами.';
   @override
-  String get welcomeLinksTitle => 'Всичко се свързва';
+  String get welcomeKindsTitle => 'Бележката може да е и нещо повече';
   @override
-  String get welcomeLinksBody =>
-      'Уики връзки като [[тази]] намират бележката си, докато '
-      'пишеш. Етикетите, frontmatter и шаблоните държат настрана '
-      'частите, които пишеш отново и отново.';
+  String get welcomeKindsBody =>
+      'Списък за пазаруване, дъска, тесте карти, презентация. Променя се '
+      'само изгледът: файлът си остава бележка.';
   @override
-  String get welcomeFindTitle => 'Намери я отново';
+  String get welcomeWorkTitle => 'Захвани се с нещо голямо';
   @override
-  String get welcomeFindBody =>
-      'Пълнотекстово търсене в библиотеката, палитра с команди за '
-      'всичко, което приложението може, и бързата бележка на един '
-      'клавиш.';
+  String get welcomeWorkBody =>
+      'Проектът държи заедно роман, курс, дипломна работа или софтуер. '
+      'На дъска подреждаш бележки и картини и ги свързваш със стрелки.';
   @override
-  String get welcomeExportTitle => 'Върви с теб';
+  String get welcomeReadTitle => 'Чети и учи';
   @override
-  String get welcomeExportBody =>
-      'Експортирай бележка или цяла папка като Markdown, HTML, PDF '
-      'или EPUB книга. Внеси експорт от Notion или отвори хранилище '
-      'на Obsidian там, където вече е.';
+  String get welcomeReadBody =>
+      'PDF файловете, книгите и комиксите се отварят там, където е '
+      'спряло четенето. Каквото маркираш, отива в бележка и може да '
+      'стане карти за преговор.';
   @override
-  String get welcomeTasksTitle => 'Задачи и напомняния';
+  String get welcomeDaysTitle => 'Следи дните си';
   @override
-  String get welcomeTasksBody =>
-      'Списък todo.txt, който държиш като файл — приоритети, '
-      'проекти, срокове — и rem: аларми, които те предупреждават, '
-      'когато нещо е за срок, на телефона и на настолния.';
-  @override
-  String get welcomeSyncTitle => 'Между твоите машини';
-  @override
-  String get welcomeSyncBody =>
-      'Насочи библиотека към папка WebDAV — Nextcloud, ownCloud, '
-      'NAS — и промените се синхронизират в двете посоки, слети ред '
-      'по ред, когато две устройства са докоснали същата бележка.';
-  @override
-  String get welcomeDeviceTitle => 'Niman на това устройство';
-  @override
-  String get welcomeAndroidBody =>
-      'Споделяй текст или файл към Niman от всяко приложение, дръж '
-      'бележка на началния екран и записвай гласова бележка вместо '
-      'да пишеш.';
-  @override
-  String get welcomeDesktopBody =>
-      'Раздели и разделени панели, системната лента, плъзгане и '
-      'пускане върху прозореца, и .md файлове, които отварят Niman.';
+  String get welcomeDaysBody =>
+      'Задачи със срокове и напомняния, бележка на ден в дневника, '
+      'събития в календара. Начало събира каквото ти трябва днес.';
   @override
   String get welcomeQuestionTitle => 'Писал ли си вече Markdown?';
   @override
