@@ -1,6 +1,7 @@
 // Renaming a tag across the library (#1459): the notes come from the tag
 // index, are rewritten through the writer, and the index and the history
 // follow.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -129,5 +130,21 @@ void main() {
       flushOpen: () async => flushes++,
     );
     expect(flushes, 2);
+  });
+
+  test('an edit saved while a note is rewritten is kept (#1647)', () async {
+    await seed();
+    final edited = Completer<void>();
+    final report = await ops.rewriteNotes(['B.md'], (path, text) async {
+      if (!edited.isCompleted) {
+        await ops.saveNote(path, 'Only #work, edited.\n', editSession: 1);
+        edited.complete();
+      }
+      return await renameTagInFileOffIsolate(path, text, 'work', 'job');
+    });
+    expect(edited.isCompleted, isTrue);
+    expect(report.changed, 1);
+    expect(report.failed, isEmpty);
+    expect(await ops.readNote('B.md'), 'Only #job, edited.\n');
   });
 }
