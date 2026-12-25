@@ -6431,6 +6431,71 @@ final class LithuanianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Pamokos, užduotys, temos ir medžiaga';
   @override
+  String get researchType => 'Tyrimas';
+  @override
+  String get projectTypeResearchAbout =>
+      'Klausimai, šaltiniai, eksperimentai ir juodraščiai';
+  @override
+  String get researchBody => 'Ką nori išsiaiškinti, ir kodėl.';
+  @override
+  String get researchQuestions => 'Klausimai';
+  @override
+  String get researchSource => 'Šaltinis';
+  @override
+  String get researchSources => 'Šaltiniai';
+  @override
+  String get researchExperiment => 'Eksperimentas';
+  @override
+  String get researchExperiments => 'Eksperimentai';
+  @override
+  String get researchDraft => 'Juodraštis';
+  @override
+  String get researchDrafts => 'Juodraščiai';
+  @override
+  String get researchOpen => 'Atviras';
+  @override
+  String get researchPartly => 'Iš dalies';
+  @override
+  String get researchSettled => 'Išspręstas';
+  @override
+  String get researchAnswer => 'Atsakymas iki šiol';
+  @override
+  String get researchAgainst => 'Prieštarauja';
+  @override
+  String get researchToRead => 'Skaityti';
+  @override
+  String get researchRead => 'Perskaitytas';
+  @override
+  String get researchStart => 'Pradžia';
+  @override
+  String get researchEnd => 'Pabaiga';
+  @override
+  String get researchToPrepare => 'Paruošti';
+  @override
+  String get researchConcluded => 'Baigtas';
+  @override
+  String get researchResult => 'Rezultatas';
+  @override
+  String get researchCited => 'Cituoti šaltiniai';
+  @override
+  String get researchToWrite => 'Parašyti';
+  @override
+  String get researchWriting => 'Rašomas';
+  @override
+  String get researchRevising => 'Taisomas';
+  @override
+  String get researchFinished => 'Užbaigtas';
+  @override
+  String get researchMethod => 'Metodas';
+  @override
+  String get researchObservations => 'Stebėjimai';
+  @override
+  String get researchUnderWay => 'Vykstantys eksperimentai';
+  @override
+  String get researchOpposing => 'Prieštaraujantys šaltiniai';
+  @override
+  String get researchUnasked => 'Eksperimentai be klausimo';
+  @override
   String get courseBody => 'Apie ką kursas.';
   @override
   String get courseProgress => 'Eiga';

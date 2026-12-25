@@ -6437,6 +6437,71 @@ final class UkrainianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Заняття, завдання, теми та матеріали';
   @override
+  String get researchType => 'Дослідження';
+  @override
+  String get projectTypeResearchAbout =>
+      'Питання, джерела, експерименти та чернетки';
+  @override
+  String get researchBody => 'Що ви хочете з’ясувати, і чому.';
+  @override
+  String get researchQuestions => 'Усі питання';
+  @override
+  String get researchSource => 'Джерело';
+  @override
+  String get researchSources => 'Джерела';
+  @override
+  String get researchExperiment => 'Експеримент';
+  @override
+  String get researchExperiments => 'Експерименти';
+  @override
+  String get researchDraft => 'Чернетка';
+  @override
+  String get researchDrafts => 'Чернетки';
+  @override
+  String get researchOpen => 'Відкрите';
+  @override
+  String get researchPartly => 'Частково';
+  @override
+  String get researchSettled => 'Вирішене';
+  @override
+  String get researchAnswer => 'Відповідь на зараз';
+  @override
+  String get researchAgainst => 'Суперечить';
+  @override
+  String get researchToRead => 'Прочитати';
+  @override
+  String get researchRead => 'Прочитане';
+  @override
+  String get researchStart => 'Початок';
+  @override
+  String get researchEnd => 'Кінець';
+  @override
+  String get researchToPrepare => 'Підготувати';
+  @override
+  String get researchConcluded => 'Завершений';
+  @override
+  String get researchResult => 'Результат';
+  @override
+  String get researchCited => 'Цитовані джерела';
+  @override
+  String get researchToWrite => 'Написати';
+  @override
+  String get researchWriting => 'Пишеться';
+  @override
+  String get researchRevising => 'На доопрацюванні';
+  @override
+  String get researchFinished => 'Готова';
+  @override
+  String get researchMethod => 'Метод';
+  @override
+  String get researchObservations => 'Спостереження';
+  @override
+  String get researchUnderWay => 'Поточні експерименти';
+  @override
+  String get researchOpposing => 'Суперечливі джерела';
+  @override
+  String get researchUnasked => 'Експерименти без питання';
+  @override
   String get courseBody => 'Про що цей курс.';
   @override
   String get courseProgress => 'Поступ';

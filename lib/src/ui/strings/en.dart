@@ -6284,6 +6284,71 @@ final class EnglishStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Lessons, assignments, topics and materials';
   @override
+  String get researchType => 'Research';
+  @override
+  String get projectTypeResearchAbout =>
+      'Questions, sources, experiments and drafts';
+  @override
+  String get researchBody => 'What you want to find out, and why.';
+  @override
+  String get researchQuestions => 'Questions';
+  @override
+  String get researchSource => 'Source';
+  @override
+  String get researchSources => 'Sources';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Experiments';
+  @override
+  String get researchDraft => 'Draft';
+  @override
+  String get researchDrafts => 'Drafts';
+  @override
+  String get researchOpen => 'Open';
+  @override
+  String get researchPartly => 'Partly';
+  @override
+  String get researchSettled => 'Settled';
+  @override
+  String get researchAnswer => 'Answer so far';
+  @override
+  String get researchAgainst => 'Contradicts';
+  @override
+  String get researchToRead => 'To read';
+  @override
+  String get researchRead => 'Read';
+  @override
+  String get researchStart => 'Start';
+  @override
+  String get researchEnd => 'End';
+  @override
+  String get researchToPrepare => 'To prepare';
+  @override
+  String get researchConcluded => 'Concluded';
+  @override
+  String get researchResult => 'Result';
+  @override
+  String get researchCited => 'Sources cited';
+  @override
+  String get researchToWrite => 'To write';
+  @override
+  String get researchWriting => 'Writing';
+  @override
+  String get researchRevising => 'Revising';
+  @override
+  String get researchFinished => 'Finished';
+  @override
+  String get researchMethod => 'Method';
+  @override
+  String get researchObservations => 'Observations';
+  @override
+  String get researchUnderWay => 'Experiments under way';
+  @override
+  String get researchOpposing => 'Opposing sources';
+  @override
+  String get researchUnasked => 'Experiments with no question';
+  @override
   String get courseBody => 'What the course is about.';
   @override
   String get courseProgress => 'Progress';

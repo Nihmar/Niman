@@ -6463,6 +6463,71 @@ final class CatalanStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Classes, lliuraments, temes i materials';
   @override
+  String get researchType => 'Recerca';
+  @override
+  String get projectTypeResearchAbout =>
+      'Preguntes, fonts, experiments i esborranys';
+  @override
+  String get researchBody => 'Què vols esbrinar, i per què.';
+  @override
+  String get researchQuestions => 'Preguntes';
+  @override
+  String get researchSource => 'Font';
+  @override
+  String get researchSources => 'Fonts';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Experiments';
+  @override
+  String get researchDraft => 'Esborrany';
+  @override
+  String get researchDrafts => 'Esborranys';
+  @override
+  String get researchOpen => 'Oberta';
+  @override
+  String get researchPartly => 'En part';
+  @override
+  String get researchSettled => 'Resolta';
+  @override
+  String get researchAnswer => 'Resposta fins ara';
+  @override
+  String get researchAgainst => 'Contradiu';
+  @override
+  String get researchToRead => 'Per llegir';
+  @override
+  String get researchRead => 'Llegida';
+  @override
+  String get researchStart => 'Inici';
+  @override
+  String get researchEnd => 'Final';
+  @override
+  String get researchToPrepare => 'Per preparar';
+  @override
+  String get researchConcluded => 'Conclòs';
+  @override
+  String get researchResult => 'Resultat';
+  @override
+  String get researchCited => 'Fonts citades';
+  @override
+  String get researchToWrite => 'Per escriure';
+  @override
+  String get researchWriting => 'En redacció';
+  @override
+  String get researchRevising => 'En revisió';
+  @override
+  String get researchFinished => 'Acabat';
+  @override
+  String get researchMethod => 'Mètode';
+  @override
+  String get researchObservations => 'Observacions';
+  @override
+  String get researchUnderWay => 'Experiments en curs';
+  @override
+  String get researchOpposing => 'Fonts contràries';
+  @override
+  String get researchUnasked => 'Experiments sense pregunta';
+  @override
   String get courseBody => 'De què tracta el curs.';
   @override
   String get courseProgress => 'Progrés';

@@ -583,6 +583,20 @@ stay the story's: they are there when the type has those kinds.
 decisions, versions, problems and tasks. Designed when Course has taught what it
 can.
 
+*As built.* Templates and nothing else, each type in a file of its own, tried
+first as templates in a library. What the trial changed in the engine:
+
+- **A field of a file**, `type: file`: a link, picked among the files of the
+  library or of the device. The file of a source was text one could type over
+  and not open.
+- **The head of a block** says in words that a field is empty, or is not.
+- **The timeline** has no rows for the notes of a kind that link to their own
+  kind.
+
+A thesis was tried as Research with a Manuscript, its drafts being the scenes. It
+works, but the app then speaks of scenes and of a plot, and a Manuscript is in the
+way of a research that is not a book: it will be a type of its own.
+
 ## The whiteboard
 
 A free surface with notes, pictures and arrows is as large as all of this, and

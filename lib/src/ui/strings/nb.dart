@@ -6342,6 +6342,71 @@ final class NorwegianStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Leksjoner, oppgaver, emner og materiell';
   @override
+  String get researchType => 'Forskning';
+  @override
+  String get projectTypeResearchAbout =>
+      'Spørsmål, kilder, eksperimenter og utkast';
+  @override
+  String get researchBody => 'Hva du vil finne ut, og hvorfor.';
+  @override
+  String get researchQuestions => 'Alle spørsmål';
+  @override
+  String get researchSource => 'Kilde';
+  @override
+  String get researchSources => 'Kilder';
+  @override
+  String get researchExperiment => 'Eksperiment';
+  @override
+  String get researchExperiments => 'Eksperimenter';
+  @override
+  String get researchDraft => 'Utkast';
+  @override
+  String get researchDrafts => 'Alle utkast';
+  @override
+  String get researchOpen => 'Åpent';
+  @override
+  String get researchPartly => 'Delvis';
+  @override
+  String get researchSettled => 'Avklart';
+  @override
+  String get researchAnswer => 'Svar så langt';
+  @override
+  String get researchAgainst => 'Motsier';
+  @override
+  String get researchToRead => 'Å lese';
+  @override
+  String get researchRead => 'Lest';
+  @override
+  String get researchStart => 'Start';
+  @override
+  String get researchEnd => 'Slutt';
+  @override
+  String get researchToPrepare => 'Å forberede';
+  @override
+  String get researchConcluded => 'Avsluttet';
+  @override
+  String get researchResult => 'Resultat';
+  @override
+  String get researchCited => 'Siterte kilder';
+  @override
+  String get researchToWrite => 'Å skrive';
+  @override
+  String get researchWriting => 'Skrives';
+  @override
+  String get researchRevising => 'Revideres';
+  @override
+  String get researchFinished => 'Ferdig';
+  @override
+  String get researchMethod => 'Metode';
+  @override
+  String get researchObservations => 'Observasjoner';
+  @override
+  String get researchUnderWay => 'Pågående eksperimenter';
+  @override
+  String get researchOpposing => 'Motstridende kilder';
+  @override
+  String get researchUnasked => 'Eksperimenter uten spørsmål';
+  @override
   String get courseBody => 'Hva kurset handler om.';
   @override
   String get courseProgress => 'Fremdrift';

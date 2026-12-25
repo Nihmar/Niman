@@ -6394,6 +6394,71 @@ final class SwedishStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Lektioner, uppgifter, ämnen och material';
   @override
+  String get researchType => 'Forskning';
+  @override
+  String get projectTypeResearchAbout =>
+      'Frågor, källor, experiment och utkast';
+  @override
+  String get researchBody => 'Vad du vill ta reda på, och varför.';
+  @override
+  String get researchQuestions => 'Frågor';
+  @override
+  String get researchSource => 'Källa';
+  @override
+  String get researchSources => 'Källor';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Alla experiment';
+  @override
+  String get researchDraft => 'Utkast';
+  @override
+  String get researchDrafts => 'Alla utkast';
+  @override
+  String get researchOpen => 'Öppen';
+  @override
+  String get researchPartly => 'Delvis';
+  @override
+  String get researchSettled => 'Avgjord';
+  @override
+  String get researchAnswer => 'Svar hittills';
+  @override
+  String get researchAgainst => 'Motsäger';
+  @override
+  String get researchToRead => 'Att läsa';
+  @override
+  String get researchRead => 'Läst';
+  @override
+  String get researchStart => 'Start';
+  @override
+  String get researchEnd => 'Slut';
+  @override
+  String get researchToPrepare => 'Att förbereda';
+  @override
+  String get researchConcluded => 'Avslutat';
+  @override
+  String get researchResult => 'Resultat';
+  @override
+  String get researchCited => 'Citerade källor';
+  @override
+  String get researchToWrite => 'Att skriva';
+  @override
+  String get researchWriting => 'Skrivs';
+  @override
+  String get researchRevising => 'Revideras';
+  @override
+  String get researchFinished => 'Färdigt';
+  @override
+  String get researchMethod => 'Metod';
+  @override
+  String get researchObservations => 'Observationer';
+  @override
+  String get researchUnderWay => 'Pågående experiment';
+  @override
+  String get researchOpposing => 'Motstridiga källor';
+  @override
+  String get researchUnasked => 'Experiment utan fråga';
+  @override
   String get courseBody => 'Vad kursen handlar om.';
   @override
   String get courseProgress => 'Framsteg';

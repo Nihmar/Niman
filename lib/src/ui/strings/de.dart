@@ -6504,6 +6504,71 @@ final class GermanStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Lektionen, Aufgaben, Themen und Materialien';
   @override
+  String get researchType => 'Forschung';
+  @override
+  String get projectTypeResearchAbout =>
+      'Fragen, Quellen, Experimente und Entwürfe';
+  @override
+  String get researchBody => 'Was du herausfinden willst, und warum.';
+  @override
+  String get researchQuestions => 'Fragen';
+  @override
+  String get researchSource => 'Quelle';
+  @override
+  String get researchSources => 'Quellen';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Experimente';
+  @override
+  String get researchDraft => 'Entwurf';
+  @override
+  String get researchDrafts => 'Entwürfe';
+  @override
+  String get researchOpen => 'Offen';
+  @override
+  String get researchPartly => 'Teilweise';
+  @override
+  String get researchSettled => 'Geklärt';
+  @override
+  String get researchAnswer => 'Antwort bisher';
+  @override
+  String get researchAgainst => 'Widerspricht';
+  @override
+  String get researchToRead => 'Zu lesen';
+  @override
+  String get researchRead => 'Gelesen';
+  @override
+  String get researchStart => 'Beginn';
+  @override
+  String get researchEnd => 'Ende';
+  @override
+  String get researchToPrepare => 'Vorzubereiten';
+  @override
+  String get researchConcluded => 'Abgeschlossen';
+  @override
+  String get researchResult => 'Ergebnis';
+  @override
+  String get researchCited => 'Zitierte Quellen';
+  @override
+  String get researchToWrite => 'Zu schreiben';
+  @override
+  String get researchWriting => 'Im Schreiben';
+  @override
+  String get researchRevising => 'In Überarbeitung';
+  @override
+  String get researchFinished => 'Fertig';
+  @override
+  String get researchMethod => 'Methode';
+  @override
+  String get researchObservations => 'Beobachtungen';
+  @override
+  String get researchUnderWay => 'Laufende Experimente';
+  @override
+  String get researchOpposing => 'Widersprechende Quellen';
+  @override
+  String get researchUnasked => 'Experimente ohne Frage';
+  @override
   String get courseBody => 'Worum es im Kurs geht.';
   @override
   String get courseProgress => 'Fortschritt';

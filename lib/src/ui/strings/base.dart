@@ -3359,6 +3359,40 @@ abstract base class Strings {
   /// The Course type (#1603): its templates are written in these.
   String get courseType;
   String get projectTypeCourseAbout;
+
+  /// The Research type (#1604): its templates are written in these.
+  String get researchType;
+  String get projectTypeResearchAbout;
+  String get researchBody;
+  String get researchQuestions;
+  String get researchSource;
+  String get researchSources;
+  String get researchExperiment;
+  String get researchExperiments;
+  String get researchDraft;
+  String get researchDrafts;
+  String get researchOpen;
+  String get researchPartly;
+  String get researchSettled;
+  String get researchAnswer;
+  String get researchAgainst;
+  String get researchToRead;
+  String get researchRead;
+  String get researchStart;
+  String get researchEnd;
+  String get researchToPrepare;
+  String get researchConcluded;
+  String get researchResult;
+  String get researchCited;
+  String get researchToWrite;
+  String get researchWriting;
+  String get researchRevising;
+  String get researchFinished;
+  String get researchMethod;
+  String get researchObservations;
+  String get researchUnderWay;
+  String get researchOpposing;
+  String get researchUnasked;
   String get courseBody;
   String get courseProgress;
   String get courseNext;

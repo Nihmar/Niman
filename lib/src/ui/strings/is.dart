@@ -6370,6 +6370,71 @@ final class IcelandicStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Kennslustundir, verkefni, efnisatriði og námsgögn';
   @override
+  String get researchType => 'Rannsókn';
+  @override
+  String get projectTypeResearchAbout =>
+      'Spurningar, heimildir, tilraunir og drög';
+  @override
+  String get researchBody => 'Hvað þú vilt komast að, og hvers vegna.';
+  @override
+  String get researchQuestions => 'Spurningar';
+  @override
+  String get researchSource => 'Heimild';
+  @override
+  String get researchSources => 'Heimildir';
+  @override
+  String get researchExperiment => 'Tilraun';
+  @override
+  String get researchExperiments => 'Tilraunir';
+  @override
+  String get researchDraft => 'Uppkast';
+  @override
+  String get researchDrafts => 'Drög';
+  @override
+  String get researchOpen => 'Opin';
+  @override
+  String get researchPartly => 'Að hluta';
+  @override
+  String get researchSettled => 'Útkljáð';
+  @override
+  String get researchAnswer => 'Svar hingað til';
+  @override
+  String get researchAgainst => 'Andmælir';
+  @override
+  String get researchToRead => 'Ólesin';
+  @override
+  String get researchRead => 'Lesin';
+  @override
+  String get researchStart => 'Upphaf';
+  @override
+  String get researchEnd => 'Lok';
+  @override
+  String get researchToPrepare => 'Í undirbúningi';
+  @override
+  String get researchConcluded => 'Lokið';
+  @override
+  String get researchResult => 'Niðurstaða';
+  @override
+  String get researchCited => 'Heimildir sem vitnað er í';
+  @override
+  String get researchToWrite => 'Óskrifað';
+  @override
+  String get researchWriting => 'Í skrifum';
+  @override
+  String get researchRevising => 'Í endurskoðun';
+  @override
+  String get researchFinished => 'Fullbúið';
+  @override
+  String get researchMethod => 'Aðferð';
+  @override
+  String get researchObservations => 'Athuganir';
+  @override
+  String get researchUnderWay => 'Tilraunir í gangi';
+  @override
+  String get researchOpposing => 'Andstæðar heimildir';
+  @override
+  String get researchUnasked => 'Tilraunir án spurningar';
+  @override
   String get courseBody => 'Um hvað námskeiðið er.';
   @override
   String get courseProgress => 'Framvinda';

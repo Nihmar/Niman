@@ -6324,6 +6324,71 @@ final class LatvianStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Nodarbības, uzdevumi, temati un materiāli';
   @override
+  String get researchType => 'Pētījums';
+  @override
+  String get projectTypeResearchAbout =>
+      'Jautājumi, avoti, eksperimenti un melnraksti';
+  @override
+  String get researchBody => 'Ko vēlies noskaidrot, un kāpēc.';
+  @override
+  String get researchQuestions => 'Jautājumi';
+  @override
+  String get researchSource => 'Avots';
+  @override
+  String get researchSources => 'Avoti';
+  @override
+  String get researchExperiment => 'Eksperiments';
+  @override
+  String get researchExperiments => 'Eksperimenti';
+  @override
+  String get researchDraft => 'Melnraksts';
+  @override
+  String get researchDrafts => 'Melnraksti';
+  @override
+  String get researchOpen => 'Atklāts';
+  @override
+  String get researchPartly => 'Daļēji';
+  @override
+  String get researchSettled => 'Atrisināts';
+  @override
+  String get researchAnswer => 'Pašreizējā atbilde';
+  @override
+  String get researchAgainst => 'Ir pretrunā';
+  @override
+  String get researchToRead => 'Jāizlasa';
+  @override
+  String get researchRead => 'Izlasīts';
+  @override
+  String get researchStart => 'Sākums';
+  @override
+  String get researchEnd => 'Beigas';
+  @override
+  String get researchToPrepare => 'Jāsagatavo';
+  @override
+  String get researchConcluded => 'Noslēgts';
+  @override
+  String get researchResult => 'Rezultāts';
+  @override
+  String get researchCited => 'Citētie avoti';
+  @override
+  String get researchToWrite => 'Jāuzraksta';
+  @override
+  String get researchWriting => 'Tiek rakstīts';
+  @override
+  String get researchRevising => 'Tiek pārskatīts';
+  @override
+  String get researchFinished => 'Pabeigts';
+  @override
+  String get researchMethod => 'Metode';
+  @override
+  String get researchObservations => 'Novērojumi';
+  @override
+  String get researchUnderWay => 'Notiekošie eksperimenti';
+  @override
+  String get researchOpposing => 'Pretrunīgie avoti';
+  @override
+  String get researchUnasked => 'Eksperimenti bez jautājuma';
+  @override
   String get courseBody => 'Par ko ir kurss.';
   @override
   String get courseProgress => 'Progress';

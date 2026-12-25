@@ -6570,6 +6570,71 @@ final class GreekStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Διαλέξεις, εργασίες, θέματα και υλικό';
   @override
+  String get researchType => 'Έρευνα';
+  @override
+  String get projectTypeResearchAbout =>
+      'Ερωτήματα, πηγές, πειράματα και προσχέδια';
+  @override
+  String get researchBody => 'Τι θέλετε να μάθετε, και γιατί.';
+  @override
+  String get researchQuestions => 'Ερωτήματα';
+  @override
+  String get researchSource => 'Πηγή';
+  @override
+  String get researchSources => 'Πηγές';
+  @override
+  String get researchExperiment => 'Πείραμα';
+  @override
+  String get researchExperiments => 'Πειράματα';
+  @override
+  String get researchDraft => 'Προσχέδιο';
+  @override
+  String get researchDrafts => 'Προσχέδια';
+  @override
+  String get researchOpen => 'Ανοιχτό';
+  @override
+  String get researchPartly => 'Εν μέρει';
+  @override
+  String get researchSettled => 'Απαντημένο';
+  @override
+  String get researchAnswer => 'Απάντηση ως τώρα';
+  @override
+  String get researchAgainst => 'Αντικρούει';
+  @override
+  String get researchToRead => 'Για ανάγνωση';
+  @override
+  String get researchRead => 'Διαβασμένη';
+  @override
+  String get researchStart => 'Αρχή';
+  @override
+  String get researchEnd => 'Τέλος';
+  @override
+  String get researchToPrepare => 'Για προετοιμασία';
+  @override
+  String get researchConcluded => 'Ολοκληρωμένο';
+  @override
+  String get researchResult => 'Αποτέλεσμα';
+  @override
+  String get researchCited => 'Πηγές που παρατίθενται';
+  @override
+  String get researchToWrite => 'Για συγγραφή';
+  @override
+  String get researchWriting => 'Γράφεται';
+  @override
+  String get researchRevising => 'Σε αναθεώρηση';
+  @override
+  String get researchFinished => 'Έτοιμο';
+  @override
+  String get researchMethod => 'Μέθοδος';
+  @override
+  String get researchObservations => 'Παρατηρήσεις';
+  @override
+  String get researchUnderWay => 'Πειράματα σε εξέλιξη';
+  @override
+  String get researchOpposing => 'Αντίθετες πηγές';
+  @override
+  String get researchUnasked => 'Πειράματα χωρίς ερώτημα';
+  @override
   String get courseBody => 'Τι αφορά το μάθημα.';
   @override
   String get courseProgress => 'Πρόοδος';

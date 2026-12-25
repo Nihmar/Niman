@@ -6423,6 +6423,71 @@ final class BosnianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Lekcije, zadaci, teme i materijali';
   @override
+  String get researchType => 'Istraživanje';
+  @override
+  String get projectTypeResearchAbout =>
+      'Pitanja, izvori, eksperimenti i nacrti';
+  @override
+  String get researchBody => 'Šta želiš saznati, i zašto.';
+  @override
+  String get researchQuestions => 'Pitanja';
+  @override
+  String get researchSource => 'Izvor';
+  @override
+  String get researchSources => 'Izvori';
+  @override
+  String get researchExperiment => 'Eksperiment';
+  @override
+  String get researchExperiments => 'Eksperimenti';
+  @override
+  String get researchDraft => 'Nacrt';
+  @override
+  String get researchDrafts => 'Nacrti';
+  @override
+  String get researchOpen => 'Otvoreno';
+  @override
+  String get researchPartly => 'Djelimično';
+  @override
+  String get researchSettled => 'Riješeno';
+  @override
+  String get researchAnswer => 'Dosadašnji odgovor';
+  @override
+  String get researchAgainst => 'Protivrječi';
+  @override
+  String get researchToRead => 'Za čitanje';
+  @override
+  String get researchRead => 'Pročitan';
+  @override
+  String get researchStart => 'Početak';
+  @override
+  String get researchEnd => 'Kraj';
+  @override
+  String get researchToPrepare => 'Za pripremu';
+  @override
+  String get researchConcluded => 'Zaključen';
+  @override
+  String get researchResult => 'Rezultat';
+  @override
+  String get researchCited => 'Citirani izvori';
+  @override
+  String get researchToWrite => 'Za pisanje';
+  @override
+  String get researchWriting => 'U pisanju';
+  @override
+  String get researchRevising => 'U reviziji';
+  @override
+  String get researchFinished => 'Dovršen';
+  @override
+  String get researchMethod => 'Metoda';
+  @override
+  String get researchObservations => 'Zapažanja';
+  @override
+  String get researchUnderWay => 'Eksperimenti u toku';
+  @override
+  String get researchOpposing => 'Protivrječni izvori';
+  @override
+  String get researchUnasked => 'Eksperimenti bez pitanja';
+  @override
   String get courseBody => 'O čemu je kurs.';
   @override
   String get courseProgress => 'Napredak';

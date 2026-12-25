@@ -39,8 +39,8 @@ ones in a folder of theirs.
 **+** at the head of the column, or **New project** on the phone's page, asks
 for:
 
-- **the type** — Novel, [Course](#a-course), a [type of yours](#project-types), or *Empty*: the
-  project note and nothing else;
+- **the type** — Novel, [Course](#a-course), [Research](#a-research), a [type of
+  yours](#project-types), or *Empty*: the project note and nothing else;
 - **the name**, and **the folder** it goes in: the library's projects folder
   (**Settings → Folders and paths → Projects folder**, *Projects* until you
   choose), or another for this one.
@@ -150,8 +150,8 @@ A type is a folder of [templates](templates.md) in `Templates/Projects/`, called
 by its name: `Templates/Projects/Novel/` is the type *Novel*. Each template
 makes one kind of note, the one its own `type:` says.
 
-The **Novel** and [**Course**](#a-course) types come with the app. Each is copied
-into the library, in the language in use, when the first project of it is made.
+The **Novel**, [**Course**](#a-course) and [**Research**](#a-research) types come
+with the app. Each is copied into the library, in the language in use, when the first project of it is made.
 From then on it is yours: change it, and an update of Niman does not write over
 it.
 
@@ -183,6 +183,26 @@ note, or this one, for the decks kept in the course's folder:
     find: type:flashcard
     fields: title, deck
     ```
+
+### A research
+
+For a study, an inquiry, anything that starts from questions.
+
+| Kind | What it says |
+|---|---|
+| **Question** | whether it is open, partly answered or settled, and the answer so far |
+| **Source** | author, year, the [file](#the-sheet), the questions it is about, those whose answer it contradicts, and whether you read it |
+| **Experiment** | the days it starts and ends, its questions, how far it is, the result |
+| **Draft** | when it is due, its questions, the sources it cites, how far it is |
+
+The Overview, made of `view` blocks as a course's is, has the questions with the
+answer so far, the experiments under way, the drafts with their words, the sources
+by how far you read them, those that contradict an answer, and the experiments
+with no question. The sheet of a question lists the sources, the experiments and
+the drafts on it.
+
+The [timeline](#the-timeline) has the experiments, from the day they start to the
+one they end, and the days the drafts are due.
 
 ### Changing a type
 

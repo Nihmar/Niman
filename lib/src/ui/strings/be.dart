@@ -6435,6 +6435,71 @@ final class BelarusianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Заняткі, заданні, тэмы і матэрыялы';
   @override
+  String get researchType => 'Даследаванне';
+  @override
+  String get projectTypeResearchAbout =>
+      'Пытанні, крыніцы, эксперыменты і чарнавікі';
+  @override
+  String get researchBody => 'Што вы хочаце высветліць, і чаму.';
+  @override
+  String get researchQuestions => 'Пытанні';
+  @override
+  String get researchSource => 'Крыніца';
+  @override
+  String get researchSources => 'Крыніцы';
+  @override
+  String get researchExperiment => 'Эксперымент';
+  @override
+  String get researchExperiments => 'Эксперыменты';
+  @override
+  String get researchDraft => 'Чарнавік';
+  @override
+  String get researchDrafts => 'Чарнавікі';
+  @override
+  String get researchOpen => 'Адкрытае';
+  @override
+  String get researchPartly => 'Часткова';
+  @override
+  String get researchSettled => 'Вырашанае';
+  @override
+  String get researchAnswer => 'Адказ на цяпер';
+  @override
+  String get researchAgainst => 'Супярэчыць';
+  @override
+  String get researchToRead => 'Прачытаць';
+  @override
+  String get researchRead => 'Прачытаная';
+  @override
+  String get researchStart => 'Пачатак';
+  @override
+  String get researchEnd => 'Канец';
+  @override
+  String get researchToPrepare => 'Падрыхтаваць';
+  @override
+  String get researchConcluded => 'Завершаны';
+  @override
+  String get researchResult => 'Вынік';
+  @override
+  String get researchCited => 'Цытаваныя крыніцы';
+  @override
+  String get researchToWrite => 'Напісаць';
+  @override
+  String get researchWriting => 'Пішацца';
+  @override
+  String get researchRevising => 'На дапрацоўцы';
+  @override
+  String get researchFinished => 'Гатовы';
+  @override
+  String get researchMethod => 'Метад';
+  @override
+  String get researchObservations => 'Назіранні';
+  @override
+  String get researchUnderWay => 'Бягучыя эксперыменты';
+  @override
+  String get researchOpposing => 'Супярэчлівыя крыніцы';
+  @override
+  String get researchUnasked => 'Эксперыменты без пытання';
+  @override
   String get courseBody => 'Пра што гэты курс.';
   @override
   String get courseProgress => 'Прагрэс';

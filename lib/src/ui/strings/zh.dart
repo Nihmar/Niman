@@ -5676,6 +5676,70 @@ final class ChineseStrings extends Strings {
   @override
   String get projectTypeCourseAbout => '课、作业、主题和资料';
   @override
+  String get researchType => '研究';
+  @override
+  String get projectTypeResearchAbout => '问题、资料、实验和草稿';
+  @override
+  String get researchBody => '你想弄清什么，以及为什么。';
+  @override
+  String get researchQuestions => '全部问题';
+  @override
+  String get researchSource => '资料';
+  @override
+  String get researchSources => '全部资料';
+  @override
+  String get researchExperiment => '实验';
+  @override
+  String get researchExperiments => '全部实验';
+  @override
+  String get researchDraft => '草稿';
+  @override
+  String get researchDrafts => '全部草稿';
+  @override
+  String get researchOpen => '未解决';
+  @override
+  String get researchPartly => '部分';
+  @override
+  String get researchSettled => '已解决';
+  @override
+  String get researchAnswer => '目前的答案';
+  @override
+  String get researchAgainst => '与之矛盾';
+  @override
+  String get researchToRead => '待读';
+  @override
+  String get researchRead => '已读';
+  @override
+  String get researchStart => '开始';
+  @override
+  String get researchEnd => '结束';
+  @override
+  String get researchToPrepare => '待准备';
+  @override
+  String get researchConcluded => '已结束';
+  @override
+  String get researchResult => '结果';
+  @override
+  String get researchCited => '引用的资料';
+  @override
+  String get researchToWrite => '待写';
+  @override
+  String get researchWriting => '写作中';
+  @override
+  String get researchRevising => '修改中';
+  @override
+  String get researchFinished => '已完成';
+  @override
+  String get researchMethod => '方法';
+  @override
+  String get researchObservations => '观察';
+  @override
+  String get researchUnderWay => '进行中的实验';
+  @override
+  String get researchOpposing => '相反的资料';
+  @override
+  String get researchUnasked => '没有问题的实验';
+  @override
   String get courseBody => '这门课程讲什么。';
   @override
   String get courseProgress => '进度';

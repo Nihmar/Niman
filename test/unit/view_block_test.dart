@@ -6,8 +6,10 @@ import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/note_html.dart';
 import 'package:niman/src/export/note_html_source.dart';
 import 'package:niman/src/export/printed_fence.dart';
+import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/new_project.dart';
+import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/todo/todo_block_error.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -311,63 +313,147 @@ void main() {
     });
   });
 
-  test('the Overview of a course is what its own note asks (#1603)', () async {
-    addTearDown(() => AppLanguages.choice = AppLanguage.system);
-    for (final language in AppLanguages.supported) {
-      AppLanguages.choice = language;
-      final session = FakeLibrarySession();
-      await session.open('/library', create: true);
-      final type = AppStrings.courseType;
-      final plan = await planNewProject(session, folder: 'Physics', type: type);
-      expect(plan.folders, hasLength(4), reason: language.name);
-      final path = await makeProject(session, plan, type: type);
-      for (final MapEntry(key: name, value: text) in {
-        'One':
-            'lesson\nwhen: 2026-10-05\nstatus: "${AppStrings.courseReviewed}"',
-        'Two':
-            'lesson\nwhen: 2026-10-12\nstatus: "${AppStrings.courseAttended}"',
-        'Essay': 'assignment\ndue: 2026-11-20',
-        'Sheet': 'assignment\ndue: 2026-10-30',
-        'Past': 'assignment\nstatus: "${AppStrings.courseHandedIn}"',
-      }.entries) {
-        await session.createNote(
-          parentPath: 'Physics',
-          name: name,
-          content: '---\ntype: $text\n---\n',
+  group('the Overview of a type the app brings', () {
+    tearDown(() => AppLanguages.choice = AppLanguage.system);
+
+    /// What each block of the project note of a new [type] answers, in every
+    /// language, [notes] being in the project: the titles, or what it counts.
+    /// The properties of a note are written over those its template gives it.
+    Future<void> expectOverview(
+      String Function() type,
+      Map<String, String> Function() notes,
+      List<List<String>> Function() answers,
+    ) async {
+      for (final language in AppLanguages.supported) {
+        AppLanguages.choice = language;
+        final session = FakeLibrarySession();
+        await session.open('/library', create: true);
+        final plan = await planNewProject(
+          session,
+          folder: 'Mine',
+          type: type(),
         );
+        expect(plan.folders, hasLength(4), reason: language.name);
+        final path = await makeProject(session, plan, type: type());
+        final templates = {
+          for (final it in await projectTemplates(session, type())) it.type: it,
+        };
+        for (final MapEntry(key: name, value: text) in notes().entries) {
+          final [kind, ...values] = text.split('\n');
+          final template = await session.readNote(templates[kind]!.path);
+          var note = removeFrontmatterKey(template, 'niman');
+          for (final value in values) {
+            final colon = value.indexOf(': ');
+            note = setFrontmatterKey(
+              note,
+              value.substring(0, colon),
+              value.substring(colon + 2),
+            );
+          }
+          await session.createNote(
+            parentPath: 'Mine',
+            name: name,
+            content: note,
+          );
+        }
+        final index = IndexedLibrary(session);
+        await index.reindex();
+        final state = ProjectsState(session);
+        await state.refresh();
+        final reader = ViewReader(state);
+        final blocks = [
+          for (final fence in RegExp(
+            r'```view\n(.*?)```',
+            dotAll: true,
+          ).allMatches(await session.readNote(path)))
+            fence[1]!,
+        ];
+        expect([
+          for (final it in blocks) ...ViewBlock.parse(it).errors,
+        ], isEmpty);
+        final read = [
+          for (final block in blocks) (await reader.read(path, block))!,
+        ];
+        expect(
+          [
+            for (final answer in read)
+              [
+                for (final row in answer.rows) row.title,
+                if (answer.block.show == ViewShow.counts)
+                  for (final count in answer.groups)
+                    '${count.name}: ${count.count}',
+              ],
+          ],
+          answers(),
+          reason: language.name,
+        );
+        // Headed in words, never in the search's own grammar.
+        expect(
+          [for (final answer in read) answer.head],
+          everyElement(isNot(matches(RegExp('[:=*]')))),
+          reason: language.name,
+        );
+        state.dispose();
+        await session.close();
+        await session.dispose();
+        await index.db.close();
       }
-      final index = IndexedLibrary(session);
-      await index.reindex();
-      final state = ProjectsState(session);
-      await state.refresh();
-      final reader = ViewReader(state);
-      final blocks = [
-        for (final fence in RegExp(
-          r'```view\n(.*?)```',
-          dotAll: true,
-        ).allMatches(await session.readNote(path)))
-          fence[1]!,
-      ];
-      expect([for (final it in blocks) ...ViewBlock.parse(it).errors], isEmpty);
-      expect(
-        [
-          for (final block in blocks.skip(1))
-            [
-              for (final row in (await reader.read(path, block))!.rows)
-                row.title,
-            ],
-        ],
-        [
+    }
+
+    test(
+      'of a course (#1603)',
+      () => expectOverview(
+        () => AppStrings.courseType,
+        () => {
+          'One':
+              'lesson\nwhen: 2026-10-05\n'
+              'status: "${AppStrings.courseReviewed}"',
+          'Two':
+              'lesson\nwhen: 2026-10-12\n'
+              'status: "${AppStrings.courseAttended}"',
+          'Essay': 'assignment\ndue: 2026-11-20',
+          'Sheet': 'assignment\ndue: 2026-10-30',
+          'Past': 'assignment\nstatus: "${AppStrings.courseHandedIn}"',
+        },
+        () => [
+          [
+            '${AppStrings.courseAttended}: 1',
+            '${AppStrings.courseReviewed}: 1',
+          ],
           ['Sheet', 'Essay'],
           ['One', 'Two'],
           ['Two'],
         ],
-        reason: language.name,
-      );
-      state.dispose();
-      await session.close();
-      await session.dispose();
-      await index.db.close();
-    }
+      ),
+    );
+
+    test(
+      'of a research (#1604)',
+      () => expectOverview(
+        () => AppStrings.researchType,
+        () => {
+          'Why': 'question',
+          'How': 'question\nstatus: "${AppStrings.researchPartly}"',
+          'Reed': 'source\nquestions: ["[[How]]"]',
+          'Shaw':
+              'source\nagainst: ["[[How]]"]\n'
+              'status: "${AppStrings.researchRead}"',
+          'First':
+              'experiment\nwhen: 2026-10-05\nquestions: ["[[How]]"]\n'
+              'status: "${AppStrings.kanbanColumnDoing}"',
+          'Second': 'experiment',
+          'Paper': 'draft\ndue: 2026-12-01',
+          'Poster': 'draft\ndue: 2026-11-01',
+        },
+        () => [
+          ['How', 'Why'],
+          ['First'],
+          ['Poster', 'Paper'],
+          ['${AppStrings.researchToRead}: 1', '${AppStrings.researchRead}: 1'],
+          ['Shaw'],
+          ['Second'],
+        ],
+      ),
+    );
   });
 }

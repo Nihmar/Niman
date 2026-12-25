@@ -6331,6 +6331,71 @@ final class DanishStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Lektioner, opgaver, emner og materialer';
   @override
+  String get researchType => 'Forskning';
+  @override
+  String get projectTypeResearchAbout =>
+      'Spørgsmål, kilder, eksperimenter og udkast';
+  @override
+  String get researchBody => 'Hvad du vil finde ud af, og hvorfor.';
+  @override
+  String get researchQuestions => 'Alle spørgsmål';
+  @override
+  String get researchSource => 'Kilde';
+  @override
+  String get researchSources => 'Kilder';
+  @override
+  String get researchExperiment => 'Eksperiment';
+  @override
+  String get researchExperiments => 'Eksperimenter';
+  @override
+  String get researchDraft => 'Udkast';
+  @override
+  String get researchDrafts => 'Alle udkast';
+  @override
+  String get researchOpen => 'Åbent';
+  @override
+  String get researchPartly => 'Delvist';
+  @override
+  String get researchSettled => 'Afklaret';
+  @override
+  String get researchAnswer => 'Svar indtil nu';
+  @override
+  String get researchAgainst => 'Modsiger';
+  @override
+  String get researchToRead => 'Skal læses';
+  @override
+  String get researchRead => 'Læst';
+  @override
+  String get researchStart => 'Start';
+  @override
+  String get researchEnd => 'Slut';
+  @override
+  String get researchToPrepare => 'Skal forberedes';
+  @override
+  String get researchConcluded => 'Afsluttet';
+  @override
+  String get researchResult => 'Resultat';
+  @override
+  String get researchCited => 'Citerede kilder';
+  @override
+  String get researchToWrite => 'Skal skrives';
+  @override
+  String get researchWriting => 'Skrives';
+  @override
+  String get researchRevising => 'Revideres';
+  @override
+  String get researchFinished => 'Færdigt';
+  @override
+  String get researchMethod => 'Metode';
+  @override
+  String get researchObservations => 'Observationer';
+  @override
+  String get researchUnderWay => 'Igangværende eksperimenter';
+  @override
+  String get researchOpposing => 'Modstridende kilder';
+  @override
+  String get researchUnasked => 'Eksperimenter uden spørgsmål';
+  @override
   String get courseBody => 'Hvad kurset handler om.';
   @override
   String get courseProgress => 'Fremskridt';

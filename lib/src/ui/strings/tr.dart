@@ -6282,6 +6282,71 @@ final class TurkishStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Dersler, ödevler, konular ve kaynaklar';
   @override
+  String get researchType => 'Araştırma';
+  @override
+  String get projectTypeResearchAbout =>
+      'Sorular, kaynaklar, deneyler ve taslaklar';
+  @override
+  String get researchBody => 'Neyi öğrenmek istediğin, ve neden.';
+  @override
+  String get researchQuestions => 'Sorular';
+  @override
+  String get researchSource => 'Kaynak';
+  @override
+  String get researchSources => 'Kaynaklar';
+  @override
+  String get researchExperiment => 'Deney';
+  @override
+  String get researchExperiments => 'Deneyler';
+  @override
+  String get researchDraft => 'Taslak';
+  @override
+  String get researchDrafts => 'Taslaklar';
+  @override
+  String get researchOpen => 'Açık';
+  @override
+  String get researchPartly => 'Kısmen';
+  @override
+  String get researchSettled => 'Çözüldü';
+  @override
+  String get researchAnswer => 'Şimdiye kadarki yanıt';
+  @override
+  String get researchAgainst => 'Çelişiyor';
+  @override
+  String get researchToRead => 'Okunacak';
+  @override
+  String get researchRead => 'Okundu';
+  @override
+  String get researchStart => 'Başlangıç';
+  @override
+  String get researchEnd => 'Bitiş';
+  @override
+  String get researchToPrepare => 'Hazırlanacak';
+  @override
+  String get researchConcluded => 'Tamamlandı';
+  @override
+  String get researchResult => 'Sonuç';
+  @override
+  String get researchCited => 'Alıntılanan kaynaklar';
+  @override
+  String get researchToWrite => 'Yazılacak';
+  @override
+  String get researchWriting => 'Yazılıyor';
+  @override
+  String get researchRevising => 'Gözden geçiriliyor';
+  @override
+  String get researchFinished => 'Bitti';
+  @override
+  String get researchMethod => 'Yöntem';
+  @override
+  String get researchObservations => 'Gözlemler';
+  @override
+  String get researchUnderWay => 'Süren deneyler';
+  @override
+  String get researchOpposing => 'Çelişen kaynaklar';
+  @override
+  String get researchUnasked => 'Sorusu olmayan deneyler';
+  @override
   String get courseBody => 'Kursun konusu.';
   @override
   String get courseProgress => 'İlerleme';

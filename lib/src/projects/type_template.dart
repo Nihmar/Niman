@@ -1,7 +1,8 @@
-/// Writing the templates of the types the app brings (#1589, #1603).
+/// Writing the templates of the types the app brings (#1589, #1603, #1604).
 library;
 
 import 'package:niman/src/frontmatter/yaml_scalar.dart';
+import 'package:niman/src/ui/strings.dart';
 
 /// A field: its key, its label, and the line that says what it is.
 typedef TypeField = (String key, String label, String? kind);
@@ -11,6 +12,22 @@ String typeChoice(List<String> values) {
   final items = [for (final v in values) yamlString(v, inFlow: true)];
   return 'choice: [${items.join(', ')}]';
 }
+
+/// The property that says how far a note is, one of [values], and where it
+/// shows.
+(TypeField, String) typeStatus(List<String> values) => (
+  ('status', AppStrings.novelStatus, typeChoice(values)),
+  '[list, whiteboard]',
+);
+
+/// The text of an Overview: a `view` block of these lines under each title.
+String typeOverview(List<(String title, String lines)> blocks) =>
+    [for (final (title, lines) in blocks) '## $title\n\n```view\n$lines\n```\n']
+        .join('\n');
+
+/// The text of a note with nothing yet under [titles].
+String typeSections(List<String> titles) =>
+    [for (final title in titles) '\n## $title\n'].join();
 
 /// The template of the notes of a kind: `type:` [type], filed in the project's
 /// [folder] as [filename], with [fields], each with where it shows besides the

@@ -5800,6 +5800,70 @@ final class JapaneseStrings extends Strings {
   @override
   String get projectTypeCourseAbout => '授業、課題、テーマ、教材';
   @override
+  String get researchType => '研究';
+  @override
+  String get projectTypeResearchAbout => '問い、資料、実験、草稿';
+  @override
+  String get researchBody => '何を、なぜ知りたいのか。';
+  @override
+  String get researchQuestions => '問い一覧';
+  @override
+  String get researchSource => '資料';
+  @override
+  String get researchSources => '資料一覧';
+  @override
+  String get researchExperiment => '実験';
+  @override
+  String get researchExperiments => '実験一覧';
+  @override
+  String get researchDraft => '草稿';
+  @override
+  String get researchDrafts => '草稿一覧';
+  @override
+  String get researchOpen => '未解決';
+  @override
+  String get researchPartly => '一部';
+  @override
+  String get researchSettled => '解決済み';
+  @override
+  String get researchAnswer => 'これまでの答え';
+  @override
+  String get researchAgainst => '反する問い';
+  @override
+  String get researchToRead => '未読';
+  @override
+  String get researchRead => '読了';
+  @override
+  String get researchStart => '開始';
+  @override
+  String get researchEnd => '終了';
+  @override
+  String get researchToPrepare => '準備前';
+  @override
+  String get researchConcluded => '完了';
+  @override
+  String get researchResult => '結果';
+  @override
+  String get researchCited => '引用した資料';
+  @override
+  String get researchToWrite => '執筆前';
+  @override
+  String get researchWriting => '執筆中';
+  @override
+  String get researchRevising => '推敲中';
+  @override
+  String get researchFinished => '完成';
+  @override
+  String get researchMethod => '方法';
+  @override
+  String get researchObservations => '観察';
+  @override
+  String get researchUnderWay => '進行中の実験';
+  @override
+  String get researchOpposing => '反対する資料';
+  @override
+  String get researchUnasked => '問いのない実験';
+  @override
   String get courseBody => 'この講座の内容。';
   @override
   String get courseProgress => '進み具合';

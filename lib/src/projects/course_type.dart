@@ -9,10 +9,6 @@ import 'package:niman/src/ui/strings.dart';
 /// The Course type's templates: name, without the `.md`, and text.
 Map<String, String> courseTemplates() {
   final topics = ('topics', AppStrings.courseTopics, 'links: topic');
-  (TypeField, String) status(List<String> values) => (
-    ('status', AppStrings.novelStatus, typeChoice(values)),
-    '[list, whiteboard]',
-  );
   return {
     AppStrings.courseType: typeTemplate(
       type: 'project',
@@ -29,7 +25,7 @@ Map<String, String> courseTemplates() {
         ),
         (topics, 'list'),
         (('materials', AppStrings.courseMaterials, 'links: material'), null),
-        status([
+        typeStatus([
           AppStrings.courseToAttend,
           AppStrings.courseAttended,
           AppStrings.courseReviewed,
@@ -43,7 +39,7 @@ Map<String, String> courseTemplates() {
       fields: [
         (('due', AppStrings.courseDue, 'type: date'), '[timeline, whiteboard]'),
         (topics, 'list'),
-        status([
+        typeStatus([
           AppStrings.kanbanColumnTodo,
           AppStrings.courseDoing,
           AppStrings.courseHandedIn,
@@ -84,26 +80,20 @@ Map<String, String> courseTemplates() {
 }
 
 /// What the Overview asks, each under its title.
-String _overview() => [
-  for (final (title, lines) in [
-    (
-      AppStrings.courseProgress,
-      'find: type:lesson\nshow: counts\ngroup: status',
-    ),
-    (
-      AppStrings.courseNext,
-      'find: type:assignment -status:"${AppStrings.courseHandedIn}"\n'
-          'fields: title, due, status\nsort: due\nlimit: 5',
-    ),
-    (
-      AppStrings.courseLessons,
-      'find: type:lesson\nfields: title, when, topics, status\nsort: when',
-    ),
-    (
-      AppStrings.courseReview,
-      'find: type:lesson status:"${AppStrings.courseAttended}"\n'
-          'fields: title, when\nsort: when',
-    ),
-  ])
-    '## $title\n\n```view\n$lines\n```\n',
-].join('\n');
+String _overview() => typeOverview([
+  (AppStrings.courseProgress, 'find: type:lesson\nshow: counts\ngroup: status'),
+  (
+    AppStrings.courseNext,
+    'find: type:assignment -status:"${AppStrings.courseHandedIn}"\n'
+        'fields: title, due, status\nsort: due\nlimit: 5',
+  ),
+  (
+    AppStrings.courseLessons,
+    'find: type:lesson\nfields: title, when, topics, status\nsort: when',
+  ),
+  (
+    AppStrings.courseReview,
+    'find: type:lesson status:"${AppStrings.courseAttended}"\n'
+        'fields: title, when\nsort: when',
+  ),
+]);

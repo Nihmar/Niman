@@ -6443,6 +6443,71 @@ final class BasqueStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Ikasgaiak, lanak, gaiak eta materialak';
   @override
+  String get researchType => 'Ikerketa';
+  @override
+  String get projectTypeResearchAbout =>
+      'Galderak, iturriak, esperimentuak eta zirriborroak';
+  @override
+  String get researchBody => 'Zer jakin nahi duzun, eta zergatik.';
+  @override
+  String get researchQuestions => 'Galderak';
+  @override
+  String get researchSource => 'Iturria';
+  @override
+  String get researchSources => 'Iturriak';
+  @override
+  String get researchExperiment => 'Esperimentua';
+  @override
+  String get researchExperiments => 'Esperimentuak';
+  @override
+  String get researchDraft => 'Zirriborroa';
+  @override
+  String get researchDrafts => 'Zirriborroak';
+  @override
+  String get researchOpen => 'Irekia';
+  @override
+  String get researchPartly => 'Neurri batean';
+  @override
+  String get researchSettled => 'Argitua';
+  @override
+  String get researchAnswer => 'Oraingo erantzuna';
+  @override
+  String get researchAgainst => 'Kontra egiten dio';
+  @override
+  String get researchToRead => 'Irakurtzeko';
+  @override
+  String get researchRead => 'Irakurria';
+  @override
+  String get researchStart => 'Hasiera';
+  @override
+  String get researchEnd => 'Amaiera';
+  @override
+  String get researchToPrepare => 'Prestatzeko';
+  @override
+  String get researchConcluded => 'Bukatua';
+  @override
+  String get researchResult => 'Emaitza';
+  @override
+  String get researchCited => 'Aipatutako iturriak';
+  @override
+  String get researchToWrite => 'Idazteko';
+  @override
+  String get researchWriting => 'Idazten';
+  @override
+  String get researchRevising => 'Berrikusten';
+  @override
+  String get researchFinished => 'Amaitua';
+  @override
+  String get researchMethod => 'Metodoa';
+  @override
+  String get researchObservations => 'Behaketak';
+  @override
+  String get researchUnderWay => 'Abian diren esperimentuak';
+  @override
+  String get researchOpposing => 'Aurkako iturriak';
+  @override
+  String get researchUnasked => 'Galderarik gabeko esperimentuak';
+  @override
   String get courseBody => 'Zeri buruzkoa den ikastaroa.';
   @override
   String get courseProgress => 'Aurrerapena';

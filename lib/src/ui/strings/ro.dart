@@ -6483,6 +6483,71 @@ final class RomanianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Lecții, teme, subiecte și materiale';
   @override
+  String get researchType => 'Cercetare';
+  @override
+  String get projectTypeResearchAbout =>
+      'Întrebări, surse, experimente și ciorne';
+  @override
+  String get researchBody => 'Ce vrei să afli, și de ce.';
+  @override
+  String get researchQuestions => 'Întrebări';
+  @override
+  String get researchSource => 'Sursă';
+  @override
+  String get researchSources => 'Surse';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Experimente';
+  @override
+  String get researchDraft => 'Ciornă';
+  @override
+  String get researchDrafts => 'Ciorne';
+  @override
+  String get researchOpen => 'Deschisă';
+  @override
+  String get researchPartly => 'Parțial';
+  @override
+  String get researchSettled => 'Rezolvată';
+  @override
+  String get researchAnswer => 'Răspunsul de până acum';
+  @override
+  String get researchAgainst => 'Contrazice';
+  @override
+  String get researchToRead => 'De citit';
+  @override
+  String get researchRead => 'Citită';
+  @override
+  String get researchStart => 'Început';
+  @override
+  String get researchEnd => 'Sfârșit';
+  @override
+  String get researchToPrepare => 'De pregătit';
+  @override
+  String get researchConcluded => 'Încheiat';
+  @override
+  String get researchResult => 'Rezultat';
+  @override
+  String get researchCited => 'Surse citate';
+  @override
+  String get researchToWrite => 'De scris';
+  @override
+  String get researchWriting => 'În scriere';
+  @override
+  String get researchRevising => 'În revizuire';
+  @override
+  String get researchFinished => 'Terminată';
+  @override
+  String get researchMethod => 'Metodă';
+  @override
+  String get researchObservations => 'Observații';
+  @override
+  String get researchUnderWay => 'Experimente în curs';
+  @override
+  String get researchOpposing => 'Surse contrare';
+  @override
+  String get researchUnasked => 'Experimente fără întrebare';
+  @override
   String get courseBody => 'Despre ce este cursul.';
   @override
   String get courseProgress => 'Progres';

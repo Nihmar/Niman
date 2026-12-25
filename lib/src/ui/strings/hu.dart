@@ -6378,6 +6378,71 @@ final class HungarianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Órák, beadandók, témák és anyagok';
   @override
+  String get researchType => 'Kutatás';
+  @override
+  String get projectTypeResearchAbout =>
+      'Kérdések, források, kísérletek és vázlatok';
+  @override
+  String get researchBody => 'Mit szeretnél kideríteni, és miért.';
+  @override
+  String get researchQuestions => 'Kérdések';
+  @override
+  String get researchSource => 'Forrás';
+  @override
+  String get researchSources => 'Források';
+  @override
+  String get researchExperiment => 'Kísérlet';
+  @override
+  String get researchExperiments => 'Kísérletek';
+  @override
+  String get researchDraft => 'Vázlat';
+  @override
+  String get researchDrafts => 'Vázlatok';
+  @override
+  String get researchOpen => 'Nyitott';
+  @override
+  String get researchPartly => 'Részben';
+  @override
+  String get researchSettled => 'Megoldott';
+  @override
+  String get researchAnswer => 'Eddigi válasz';
+  @override
+  String get researchAgainst => 'Ellentmond';
+  @override
+  String get researchToRead => 'Olvasandó';
+  @override
+  String get researchRead => 'Elolvasva';
+  @override
+  String get researchStart => 'Kezdet';
+  @override
+  String get researchEnd => 'Vég';
+  @override
+  String get researchToPrepare => 'Előkészítendő';
+  @override
+  String get researchConcluded => 'Lezárva';
+  @override
+  String get researchResult => 'Eredmény';
+  @override
+  String get researchCited => 'Idézett források';
+  @override
+  String get researchToWrite => 'Megírandó';
+  @override
+  String get researchWriting => 'Írás alatt';
+  @override
+  String get researchRevising => 'Átdolgozás alatt';
+  @override
+  String get researchFinished => 'Kész';
+  @override
+  String get researchMethod => 'Módszer';
+  @override
+  String get researchObservations => 'Megfigyelések';
+  @override
+  String get researchUnderWay => 'Folyamatban lévő kísérletek';
+  @override
+  String get researchOpposing => 'Ellentmondó források';
+  @override
+  String get researchUnasked => 'Kísérletek kérdés nélkül';
+  @override
   String get courseBody => 'Miről szól a kurzus.';
   @override
   String get courseProgress => 'Haladás';

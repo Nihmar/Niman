@@ -6386,6 +6386,71 @@ final class SlovakStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Lekcie, úlohy, témy a materiály';
   @override
+  String get researchType => 'Výskum';
+  @override
+  String get projectTypeResearchAbout =>
+      'Otázky, zdroje, experimenty a koncepty';
+  @override
+  String get researchBody => 'Čo chceš zistiť, a prečo.';
+  @override
+  String get researchQuestions => 'Otázky';
+  @override
+  String get researchSource => 'Zdroj';
+  @override
+  String get researchSources => 'Zdroje';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Experimenty';
+  @override
+  String get researchDraft => 'Koncept';
+  @override
+  String get researchDrafts => 'Koncepty';
+  @override
+  String get researchOpen => 'Otvorená';
+  @override
+  String get researchPartly => 'Sčasti';
+  @override
+  String get researchSettled => 'Vyriešená';
+  @override
+  String get researchAnswer => 'Doterajšia odpoveď';
+  @override
+  String get researchAgainst => 'Protirečí';
+  @override
+  String get researchToRead => 'Na prečítanie';
+  @override
+  String get researchRead => 'Prečítaný';
+  @override
+  String get researchStart => 'Začiatok';
+  @override
+  String get researchEnd => 'Koniec';
+  @override
+  String get researchToPrepare => 'Na prípravu';
+  @override
+  String get researchConcluded => 'Uzavretý';
+  @override
+  String get researchResult => 'Výsledok';
+  @override
+  String get researchCited => 'Citované zdroje';
+  @override
+  String get researchToWrite => 'Na napísanie';
+  @override
+  String get researchWriting => 'Píše sa';
+  @override
+  String get researchRevising => 'V revízii';
+  @override
+  String get researchFinished => 'Hotový';
+  @override
+  String get researchMethod => 'Metóda';
+  @override
+  String get researchObservations => 'Pozorovania';
+  @override
+  String get researchUnderWay => 'Prebiehajúce experimenty';
+  @override
+  String get researchOpposing => 'Protirečiace zdroje';
+  @override
+  String get researchUnasked => 'Experimenty bez otázky';
+  @override
   String get courseBody => 'O čom kurz je.';
   @override
   String get courseProgress => 'Postup';

@@ -6277,6 +6277,70 @@ final class HindiStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'पाठ, असाइनमेंट, विषय और सामग्री';
   @override
+  String get researchType => 'शोध';
+  @override
+  String get projectTypeResearchAbout => 'प्रश्न, स्रोत, प्रयोग और मसौदे';
+  @override
+  String get researchBody => 'आप क्या जानना चाहते हैं, और क्यों।';
+  @override
+  String get researchQuestions => 'सभी प्रश्न';
+  @override
+  String get researchSource => 'स्रोत';
+  @override
+  String get researchSources => 'सभी स्रोत';
+  @override
+  String get researchExperiment => 'प्रयोग';
+  @override
+  String get researchExperiments => 'सभी प्रयोग';
+  @override
+  String get researchDraft => 'मसौदा';
+  @override
+  String get researchDrafts => 'मसौदे';
+  @override
+  String get researchOpen => 'खुला';
+  @override
+  String get researchPartly => 'आंशिक';
+  @override
+  String get researchSettled => 'सुलझा';
+  @override
+  String get researchAnswer => 'अब तक का उत्तर';
+  @override
+  String get researchAgainst => 'खंडन करता है';
+  @override
+  String get researchToRead => 'पढ़ना है';
+  @override
+  String get researchRead => 'पढ़ लिया';
+  @override
+  String get researchStart => 'आरंभ';
+  @override
+  String get researchEnd => 'अंत';
+  @override
+  String get researchToPrepare => 'तैयार करना है';
+  @override
+  String get researchConcluded => 'समाप्त';
+  @override
+  String get researchResult => 'परिणाम';
+  @override
+  String get researchCited => 'उद्धृत स्रोत';
+  @override
+  String get researchToWrite => 'लिखना है';
+  @override
+  String get researchWriting => 'लिखा जा रहा है';
+  @override
+  String get researchRevising => 'संशोधन में';
+  @override
+  String get researchFinished => 'पूरा';
+  @override
+  String get researchMethod => 'विधि';
+  @override
+  String get researchObservations => 'अवलोकन';
+  @override
+  String get researchUnderWay => 'चल रहे प्रयोग';
+  @override
+  String get researchOpposing => 'विरोधी स्रोत';
+  @override
+  String get researchUnasked => 'बिना प्रश्न के प्रयोग';
+  @override
   String get courseBody => 'पाठ्यक्रम किस बारे में है।';
   @override
   String get courseProgress => 'प्रगति';

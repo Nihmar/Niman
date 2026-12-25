@@ -6458,6 +6458,71 @@ final class DutchStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Lessen, opdrachten, onderwerpen en materiaal';
   @override
+  String get researchType => 'Onderzoek';
+  @override
+  String get projectTypeResearchAbout =>
+      'Vragen, bronnen, experimenten en concepten';
+  @override
+  String get researchBody => 'Wat je wilt uitzoeken, en waarom.';
+  @override
+  String get researchQuestions => 'Vragen';
+  @override
+  String get researchSource => 'Bron';
+  @override
+  String get researchSources => 'Bronnen';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Experimenten';
+  @override
+  String get researchDraft => 'Concept';
+  @override
+  String get researchDrafts => 'Concepten';
+  @override
+  String get researchOpen => 'Open';
+  @override
+  String get researchPartly => 'Deels';
+  @override
+  String get researchSettled => 'Opgelost';
+  @override
+  String get researchAnswer => 'Antwoord tot nu toe';
+  @override
+  String get researchAgainst => 'Spreekt tegen';
+  @override
+  String get researchToRead => 'Te lezen';
+  @override
+  String get researchRead => 'Gelezen';
+  @override
+  String get researchStart => 'Begin';
+  @override
+  String get researchEnd => 'Einde';
+  @override
+  String get researchToPrepare => 'Voor te bereiden';
+  @override
+  String get researchConcluded => 'Afgerond';
+  @override
+  String get researchResult => 'Resultaat';
+  @override
+  String get researchCited => 'Geciteerde bronnen';
+  @override
+  String get researchToWrite => 'Te schrijven';
+  @override
+  String get researchWriting => 'In de maak';
+  @override
+  String get researchRevising => 'In revisie';
+  @override
+  String get researchFinished => 'Klaar';
+  @override
+  String get researchMethod => 'Methode';
+  @override
+  String get researchObservations => 'Waarnemingen';
+  @override
+  String get researchUnderWay => 'Lopende experimenten';
+  @override
+  String get researchOpposing => 'Tegensprekende bronnen';
+  @override
+  String get researchUnasked => 'Experimenten zonder vraag';
+  @override
   String get courseBody => 'Waar de cursus over gaat.';
   @override
   String get courseProgress => 'Voortgang';
