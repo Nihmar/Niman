@@ -48,7 +48,7 @@ asked of the user, that
 
 And then, as the second act (the issue itself), a **guided tour**: the
 same ground again, but pointing at the real controls in a real library,
-one step at a time, with the [cheatsheet](../user/editing.md#markdown-support) (#265) as
+one step at a time, with the [cheatsheet](../../user/editing.md#markdown-support) (#265) as
 its playground — no sample notes are made in anyone's library.
 
 The two acts ship together: one round, one release.

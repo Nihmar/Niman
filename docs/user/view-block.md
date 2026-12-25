@@ -23,7 +23,7 @@ One `key: value` to a line, every line optional:
 
 | Line | What it says |
 |---|---|
-| `find:` | which notes, in the language of the [search box](search.md#searching): `type:scene -status:done`, `#work modified:2026-11`, `rating:>=4`, words. Left out, every note |
+| `find:` | which notes, in the language of the [search box](search.md#the-search-box): `type:scene -status:done`, `#work modified:2026-11`, `rating:>=4`, words. Left out, every note |
 | `show:` | `table` (the default), `cards`, `columns` or `counts`; or a [part of a project](#the-parts-of-a-project) |
 | `fields:` | what a row or a card shows, in order, with commas between. `title` when left out |
 | `group:` | a property: a heading over the notes of each value, the columns of `columns`, what `counts` counts. Those two take `status` when it is left out |
