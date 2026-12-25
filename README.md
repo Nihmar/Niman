@@ -4,10 +4,10 @@
 
 **Niman Is More (than) A Notebook.**
 
-A multiplatform Markdown note-taking app where your notes are just files.
-One note = one `.md` file on disk, organized in folders however you like.
-The app's database is only a rebuildable index — your files are always the
-source of truth. No lock-in, no proprietary format.
+Write, plan, read and study in one place, on Android, Linux, Windows and
+macOS, where your notes are just files. One note = one `.md` file on disk,
+organized in folders however you like. The app's database is only a
+rebuildable index — your files are always the source of truth. No lock-in, no proprietary format.
 
 > **Status:** the project is under active development.
 
@@ -41,21 +41,27 @@ From the app itself, in English, on a library of sample notes: a phone
 
 Full guides live in [`docs/`](docs/):
 
-- **User:** [getting started](docs/user/getting-started.md),
-  [home](docs/user/home.md), [editing](docs/user/editing.md),
-  [list notes](docs/user/lists.md), [slide notes](docs/user/slides.md),
-  [flashcards](docs/user/flashcards.md), [kanban](docs/user/kanban.md),
-  [organization](docs/user/organization.md),
-  [attachments](docs/user/attachments.md), [export](docs/user/export.md),
-  [journal](docs/user/journal.md), [statistics](docs/user/statistics.md),
-  [search](docs/user/search.md),
-  [text recognition](docs/user/text-recognition.md),
-  [web capture](docs/user/web-capture.md),
-  [links](docs/user/links.md), [templates](docs/user/templates.md),
-  [tasks & reminders](docs/user/tasks.md), [themes](docs/user/themes.md),
-  [features](docs/user/features.md),
-  [settings](docs/user/settings.md), [shortcuts](docs/user/shortcuts.md),
-  [sync](docs/user/sync.md), [home-screen widgets](docs/user/widgets.md),
+- **Start here:** [getting started](docs/user/getting-started.md).
+- **Your notes are files:** [organization](docs/user/organization.md),
+  [attachments](docs/user/attachments.md), [search](docs/user/search.md),
+  [export](docs/user/export.md), [sync](docs/user/sync.md).
+- **Writing:** [editing](docs/user/editing.md), [links](docs/user/links.md),
+  [templates](docs/user/templates.md), [web capture](docs/user/web-capture.md).
+- **Notes of other kinds:** [list notes](docs/user/lists.md),
+  [kanban](docs/user/kanban.md), [flashcards](docs/user/flashcards.md),
+  [slide notes](docs/user/slides.md).
+- **Something big:** [projects](docs/user/projects.md),
+  [whiteboards](docs/user/whiteboard.md),
+  [the view block](docs/user/view-block.md).
+- **Reading and studying:** [books](docs/user/shelf.md),
+  [text recognition](docs/user/text-recognition.md).
+- **Your days:** [home](docs/user/home.md),
+  [tasks & reminders](docs/user/tasks.md), [journal](docs/user/journal.md),
+  [statistics](docs/user/statistics.md),
+  [home-screen widgets](docs/user/widgets.md).
+- **Setting it up:** [features](docs/user/features.md),
+  [settings](docs/user/settings.md), [themes](docs/user/themes.md),
+  [shortcuts](docs/user/shortcuts.md),
   [platform notes](docs/user/platforms.md).
 - **Contributor:** [architecture](docs/dev/architecture.md),
   [building](docs/dev/building.md), [conventions](docs/dev/conventions.md),
@@ -67,7 +73,69 @@ Full guides live in [`docs/`](docs/):
 
 ## What you get today
 
-### Writing
+### Your notes are files
+
+- A **library** is just a folder. Its settings live inside it as
+  `.niman/settings.json` — copy the folder to another machine and
+  everything travels with it.
+- Each library is independent: its own editor preferences, trash policy,
+  template folder, journal, tree sort order, and so on.
+- Open multiple libraries from a remembered list; switch anytime, and
+  **forget** one from its row's menu without touching its files.
+- **Search** across titles, body and tags, powered by SQLite FTS5: words and
+  their other forms, `key = value` fields and `#tag`, in one box. Designed to
+  stay fast at scale — the target is 1,000,000 notes. See
+  [search](docs/user/search.md).
+- **Frontmatter:** any YAML key is indexed and searchable. Known fields
+  include `title`, `tags`, `date`, `pinned`, `aliases`.
+- **Tags:** in frontmatter or inline `#tags` — both searchable.
+- **History:** local `.history/` keeps past versions of each note; browse
+  them, compare with the current text and restore from the note's menu.
+- **Trash:** soft delete to `.trash/`, or hard delete — your choice per
+  library — with an optional automatic empty.
+- **Attachments:** every file that is not a note, with the notes that use it,
+  the unused ones and the duplicates — see
+  [attachments](docs/user/attachments.md).
+- **WebDAV sync** per library to Nextcloud, ownCloud, a NAS or any WebDAV
+  folder, `http://` over a VPN included: automatic syncing after edits,
+  on opening and every few minutes (Wi-Fi only if you like), an offline
+  queue that retries by itself, a first sync that deletes nothing, remote
+  deletions landing in the trash, and edits from two devices merged line
+  by line when they are in different places.
+- **Convert…** — one function, in the note's menu, the tree, the palette and
+  Settings. A note becomes Markdown, a self-contained HTML page, a print-ready
+  **PDF** or an **EPUB** book; several notes, a folder, the whole library or
+  the rows you mark become **one file a note**, **one zip**, or **one EPUB
+  book** with a chapter per note, its cover and metadata from `index.md`, with
+  the links between the notes rewritten to follow. The PDF is printed through
+  the machine's own browser — Edge on Windows, a Chromium-family browser on
+  Linux, the system WebView on Android — so its text stays selectable; where
+  there is none, the app says so before it starts and draws the pages itself
+  instead. A book (EPUB) or a saved web page becomes notes, in the same
+  dialog; one progress with a **Stop**, and a report with **Retry** at the end.
+- **Import a Notion export.** Notion's *Markdown & CSV* zip lands as a new
+  folder of the library: the page ids off every file name, the links
+  between pages rewritten to the names they now have, pictures and
+  attachments kept. From *Settings → Import, convert, export →
+  Import Notion export*,
+  from sharing the zip to Niman on Android, or by dropping it on the
+  desktop window.
+- **Open an Obsidian vault.** Pick the vault folder as the library and
+  Obsidian's own syntax reads as it stands — `[[wikilinks]]` and their
+  aliases, `![[image.png]]` embeds, frontmatter and tags — with
+  `.obsidian/` kept out of the tree.
+- **Convert HTML into notes.** An `.html` file becomes a note, a book saved as
+  HTML (Archive of Our Own first) becomes a note per chapter, and a folder's
+  pages are converted with the rest — see
+  [organization](docs/user/organization.md#converting-a-web-page-into-a-note).
+- **Capture a web page** as a note, or a passage of one, with its pictures —
+  see [web capture](docs/user/web-capture.md).
+- **Share into Niman on Android** from any app's share menu: text lands
+  at the end of the quick note (or waits for the choose/create screen
+  when none is set), and a Markdown file — or a Notion export — is
+  imported into the library and opened.
+
+### Write the way you like
 
 - **Markdown**, as CommonMark/GFM: tables, task lists, footnotes,
   strikethrough, `==highlight==`, callouts (`> [!note]`), fenced code
@@ -87,6 +155,9 @@ Full guides live in [`docs/`](docs/):
   (WYSIWYG) editor and the read view are one widget of Niman's own: the
   note on disk is the same text whichever you write in, and switching
   modes does not move the page.
+- **Templates:** `{{placeholders}}` and filters, frontmatter directives,
+  counters, includes and `{{ask}}`/`{{choice}}` prompts; the commands are
+  coloured in the template folder.
 - **Wikilinks** (`[[note]]`, `[[note|alias]]`, `[[note#heading]]`) and
   standard Markdown links — click to navigate, with a dialog to create a
   missing note. Links reach any file of the library, and can point at a
@@ -111,7 +182,7 @@ Full guides live in [`docs/`](docs/):
   (`:::`), editable in live mode — see [editing](docs/user/editing.md#columns).
 - The **command palette** and **remappable keyboard shortcuts**.
 
-### Notes of other kinds
+### A note can be more
 
 A note's `type:` frontmatter key turns it into a view of its own; the file
 stays plain Markdown.
@@ -127,45 +198,29 @@ stays plain Markdown.
 - **Slide notes:** a note split by `---` into slides, presented full screen
   with speaker notes — see [slides](docs/user/slides.md).
 
-A **whiteboard** is a file of its own, not a note: a surface of notes, short
-texts and pictures in groups, joined by arrows, in the open
-[JSON Canvas](https://jsoncanvas.org) format Obsidian writes — see
-[whiteboards](docs/user/whiteboard.md).
+### Take on something big
 
-A **project** is a folder whose notes belong together — a novel, with its
-scenes, characters, places and manuscript — each kind with fields of its own
-that you can change — see [projects](docs/user/projects.md).
+- **Projects:** a folder whose notes belong together — a novel, a course,
+  research, a thesis, a piece of software, or a type of your own — with notes of
+  its own kinds, each with fields you can change, and an overview. A novel has
+  its scenes on a timeline and its manuscript — see
+  [projects](docs/user/projects.md).
+- **Whiteboards:** files of their own, not notes: a surface of notes, short
+  texts and pictures in groups, joined by arrows, in the open
+  [JSON Canvas](https://jsoncanvas.org) format Obsidian writes — see
+  [whiteboards](docs/user/whiteboard.md).
+- A **`view` block** in any note draws the notes a search finds, as a table, cards,
+  a board or counts — see [the view block](docs/user/view-block.md).
 
-A **`view` block** in any note draws the notes a search finds, as a table, cards,
-a board or counts — see [the view block](docs/user/view-block.md).
-
-### Libraries and the workspace
-
-- A **library** is just a folder. Its settings live inside it as
-  `.niman/settings.json` — copy the folder to another machine and
-  everything travels with it.
-- Each library is independent: its own editor preferences, trash policy,
-  template folder, journal, tree sort order, and so on.
-- A per-library **Home**: a page of tiles (today's journal entry, the tasks
-  due, the notes you changed last) and the actions you set — see
-  [home](docs/user/home.md).
-- A **Features** switchboard (Settings → Features) turns a library's
-  features off, with nothing deleted — see
-  [features](docs/user/features.md).
-- Open multiple libraries from a remembered list; switch anytime, and
-  **forget** one from its row's menu without touching its files.
-- **Tabs and split panes** on the desktop, an open-notes switcher on a
-  phone, and a **tablet layout** with a labelled rail and the toolbar above
-  the keyboard. The notes you had open, and where each was left, come back.
-- A **side panel** with the note's outline, tags and history, and the
-  **journal** calendar.
-
-### Reading files
+### Read and study
 
 - **Pictures, PDFs, EPUB books and comics** (`.cbz`, `.cbr`, `.cb7`,
   `.cbt`) open in the note pane on every platform, zoomed and paged where
   they need it; a comic reads page by page, sideways or downwards, in
   spreads, or as one continuous stream.
+- **Books**, a place for the library's books with their covers, filters and
+  details, and for the **OPDS catalogs** it browses and downloads from: a
+  Calibre-Web, a Kavita, a Komga — see [books](docs/user/shelf.md).
 - A **book, a comic or a PDF opens where you left it**; that place is kept in the
   library and syncs with it.
 - **Annotate** a passage — or, in a comic, a page or an area of one — and it
@@ -182,81 +237,7 @@ a board or counts — see [the view block](docs/user/view-block.md).
   the device into a note beside it that search indexes — see
   [text recognition](docs/user/text-recognition.md).
 
-### Starting out
-
-- **A welcome on the first run**, before anything is asked of you: what
-  the app does, and one question — how much Markdown you know — that
-  decides how your first library opens (live editor, or the Markdown
-  source; change it whenever in Settings → Editor).
-- **A guided tour** that points at the real controls, offered by the
-  welcome and re-runnable from the command palette, ending in the
-  [Markdown cheatsheet](docs/user/editing.md#markdown-support).
-
-### Getting notes in and out
-
-- **Convert…** — one function, in the note's menu, the tree, the palette and
-  Settings. A note becomes Markdown, a self-contained HTML page, a print-ready
-  **PDF** or an **EPUB** book; several notes, a folder, the whole library or
-  the rows you mark become **one file a note**, **one zip**, or **one EPUB
-  book** with a chapter per note, its cover and metadata from `index.md`, with
-  the links between the notes rewritten to follow. The PDF is printed through
-  the machine's own browser — Edge on Windows, a Chromium-family browser on
-  Linux, the system WebView on Android — so its text stays selectable; where
-  there is none, the app says so before it starts and draws the pages itself
-  instead. A book (EPUB) or a saved web page becomes notes, in the same
-  dialog; one progress with a **Stop**, and a report with **Retry** at the end.
-- **Import a Notion export.** Notion's *Markdown & CSV* zip lands as a new
-  folder of the library: the page ids off every file name, the links
-  between pages rewritten to the names they now have, pictures and
-  attachments kept. From *Settings → Import, convert, export →
-  Import Notion export*,
-  from sharing the zip to Niman on Android, or by dropping it on the
-  desktop window.
-- **Capture a web page** as a note, or a passage of one, with its pictures —
-  see [web capture](docs/user/web-capture.md).
-- **Convert HTML into notes.** An `.html` file becomes a note, a book saved as
-  HTML (Archive of Our Own first) becomes a note per chapter, and a folder's
-  pages are converted with the rest — see
-  [organization](docs/user/organization.md#converting-a-web-page-into-a-note).
-- **Open an Obsidian vault.** Pick the vault folder as the library and
-  Obsidian's own syntax reads as it stands — `[[wikilinks]]` and their
-  aliases, `![[image.png]]` embeds, frontmatter and tags — with
-  `.obsidian/` kept out of the tree.
-- **Share into Niman on Android** from any app's share menu: text lands
-  at the end of the quick note (or waits for the choose/create screen
-  when none is set), and a Markdown file — or a Notion export — is
-  imported into the library and opened.
-
-### Organization
-
-- **Journal:** one note per day, made the first time you open that day,
-  with a folder-, name- and template-pattern you set.
-- **Trash:** soft delete to `.trash/`, or hard delete — your choice per
-  library — with an optional automatic empty.
-- **History:** local `.history/` keeps past versions of each note; browse
-  them, compare with the current text and restore from the note's menu.
-- **Templates:** `{{placeholders}}` and filters, frontmatter directives,
-  counters, includes and `{{ask}}`/`{{choice}}` prompts; the commands are
-  coloured in the template folder.
-- **Frontmatter:** any YAML key is indexed and searchable. Known fields
-  include `title`, `tags`, `date`, `pinned`, `aliases`.
-- **Tags:** in frontmatter or inline `#tags` — both searchable.
-
-### Search
-
-Full-text search across titles, body, and tags, powered by SQLite FTS5,
-with prefix word search, `key = value` field search and `#tag` search.
-Designed to stay fast at scale — the target is 1,000,000 notes.
-
-### Themes
-
-Brightness (day / night / system) and a palette: System (the device's
-own colours), Niman, Catppuccin, Solarized, Gruvbox or Sepia. Build a theme
-of your own, edit it colour by colour with the whole app wearing it as you
-move, and **export or import** one as a `.json` file to carry it to
-another installation.
-
-### Tasks and reminders
+### Keep track of your days
 
 - A **Todo tab** over `todo.txt`, with priorities, due dates, projects,
   contexts and tags; the files are coloured as task lists in the editor.
@@ -269,31 +250,50 @@ another installation.
 - **Tasks and notes link both ways:** a task can link a note with `[[`, a
   note lists the tasks that link it, and a `todo` block draws the tasks it
   asks for; see [tasks](docs/user/tasks.md#links-to-notes).
+- **Journal:** one note per day, made the first time you open that day,
+  with a folder-, name- and template-pattern you set.
 - **Calendar events**, recurring ones included, in the journal's calendar and
   the day's card — see [journal](docs/user/journal.md#the-days-events).
+- A per-library **Home**: a page of tiles (today's journal entry, the tasks
+  due, the notes you changed last) and the actions you set — see
+  [home](docs/user/home.md).
+- **Statistics** by week, month and year: what the library's own files tell,
+  and, only if you say so, what is recorded as you write — see
+  [statistics](docs/user/statistics.md).
 - **Home-screen widgets** on Android: the todo list, a pinned note and the
   flashcards to study.
 
-### Sync and the desktop
+### The app around them
 
-- **WebDAV sync** per library to Nextcloud, ownCloud, a NAS or any WebDAV
-  folder, `http://` over a VPN included: automatic syncing after edits,
-  on opening and every few minutes (Wi-Fi only if you like), an offline
-  queue that retries by itself, a first sync that deletes nothing, remote
-  deletions landing in the trash, and edits from two devices merged line
-  by line when they are in different places.
+- **A welcome on the first run**, before anything is asked of you: what
+  the app does, and one question — how much Markdown you know — that
+  decides how your first library opens (live editor, or the Markdown
+  source; change it whenever in Settings → Editor).
+- **A guided tour** that points at the real controls, offered by the
+  welcome and re-runnable from the command palette, ending in the
+  [Markdown cheatsheet](docs/user/editing.md#markdown-support).
+- A **Features** switchboard (Settings → Features) turns a library's
+  features off, with nothing deleted — see
+  [features](docs/user/features.md).
+- **Tabs and split panes** on the desktop, an open-notes switcher on a
+  phone, and a **tablet layout** with a labelled rail and the toolbar above
+  the keyboard. The notes you had open, and where each was left, come back.
+- A **side panel** with the note's outline, tags and history, and the
+  **journal** calendar.
+- **Themes:** brightness (day / night / system) and a palette: System (the
+  device's own colours), Niman, Catppuccin, Solarized, Gruvbox or Sepia. Build a theme
+  of your own, edit it colour by colour with the whole app wearing it as you
+  move, and **export or import** one as a `.json` file to carry it to
+  another installation.
 - **Close to tray** with a tray menu, **one Niman per desktop session**,
   **drag and drop** of files and folders onto the window, and *Open file*
   for a Markdown file outside any library.
 - **macOS and iOS in preview:** a Mac gets its own title bar, the menu bar's
   commands and a disk image in the release; an iPhone or an iPad keeps its
   libraries in the Files app — see [platform notes](docs/user/platforms.md).
-
-### Debug log
-
-An exportable debug log (last 5 000 lines in memory, mirrored to disk)
-that survives crashes, swipes, and reboots. Useful for diagnosing reminder
-delivery and other background behavior.
+- **Debug log:** exportable (last 5 000 lines in memory, mirrored to disk), it
+  survives crashes, swipes, and reboots. Useful for diagnosing reminder
+  delivery and other background behavior.
 
 ## What's coming
 
