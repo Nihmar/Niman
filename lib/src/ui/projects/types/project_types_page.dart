@@ -97,7 +97,9 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(text), action: action));
+      ..showSnackBar(
+        SnackBar(persist: false, content: Text(text), action: action),
+      );
   }
 
   /// Runs [act], which makes files, and reads the types again.
