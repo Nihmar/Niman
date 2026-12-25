@@ -7,6 +7,7 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/library/note_op_seams.dart';
+import 'package:niman/src/library/note_writer.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:path/path.dart' as p;
 
@@ -20,6 +21,7 @@ final class NoteCreation {
     required this.root,
     required this.dao,
     required this.indexer,
+    required this.writer,
     required this.serialize,
     required this.hint,
     required this.find,
@@ -33,6 +35,9 @@ final class NoteCreation {
 
   /// The shared indexer; every new file reaches the index through it.
   final Indexer indexer;
+
+  /// The note-text write path, whose turns the text added to a note waits for.
+  final NoteWriter writer;
 
   /// The op chain of the library's operations.
   final Serializer serialize;
@@ -138,15 +143,18 @@ final class NoteCreation {
   }
 
   /// Adds [content] to the end of the note at [path], creating it when it
-  /// is not there.
+  /// is not there. In the note's turn, so a save of it that is running is not
+  /// written beside (#1653).
   Future<Note> appendToNote(String path, String content) {
     return serialize(() async {
       final file = File(_abs(path));
-      final existing = await file.exists() ? await file.readAsString() : '';
-      final joined = existing.isEmpty
-          ? content
-          : '${_endingInABlankLine(existing)}$content';
-      await writeFileAtomically(file, utf8.encode(joined));
+      await writer.inTurns([path], () async {
+        final existing = await file.exists() ? await file.readAsString() : '';
+        final joined = existing.isEmpty
+            ? content
+            : '${_endingInABlankLine(existing)}$content';
+        await writeFileAtomically(file, utf8.encode(joined));
+      });
       hint(path, SyncOpKind.changed);
       await indexer.applyEvents(root, [file.path]);
       return await find(path);

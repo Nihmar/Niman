@@ -198,7 +198,13 @@ final class ReplaceRunner implements ReplaceSource {
   /// Creates a runner for the library root and index database given to it;
   /// [onNotesReindexed] is invoked with the absolute paths of every note
   /// this run rewrote, right after the batch that rewrote them.
-  new(this._db, this._root, {this.onNotesReindexed, this.historyRequest});
+  new(
+    this._db,
+    this._root, {
+    this.onNotesReindexed,
+    this.historyRequest,
+    this.inTurns,
+  });
 
   final IndexDatabase _db;
   final String _root;
@@ -211,6 +217,12 @@ final class ReplaceRunner implements ReplaceSource {
   /// request, so a library-wide replace is undoable note by note. Null
   /// keeps no versions.
   final Future<SnapshotRequest> Function()? historyRequest;
+
+  /// Runs the rewrite of some notes (library-relative) in their turn among
+  /// their saves (`NoteWriter.inTurns`, #1653), so one that is running is not
+  /// written beside. Null, where nothing else writes them, runs it as it is.
+  final Future<T> Function<T>(List<String> paths, Future<T> Function() write)?
+  inTurns;
 
   /// How many context characters a preview sample keeps around a match.
   static const int _sampleRadius = 30;
@@ -366,6 +378,28 @@ final class ReplaceRunner implements ReplaceSource {
     ),
   );
 
+  /// [replaceChunk] on an isolate of its own. Static: the closure must not
+  /// capture the runner (its drift database is unsendable), only plain values.
+  static Future<List<(bool, int, String?, String?)>> _replaceBatch(
+    String root,
+    List<String> rels,
+    String term,
+    String replacement,
+    SnapshotRequest? history,
+    ReplaceMode mode,
+    bool caseSensitive,
+  ) => Isolate.run(
+    () => replaceChunk(
+      root,
+      rels,
+      term,
+      replacement,
+      history,
+      mode: mode,
+      caseSensitive: caseSensitive,
+    ),
+  );
+
   @override
   Future<ReplaceReport> replaceAll({
     required String term,
@@ -428,25 +462,22 @@ final class ReplaceRunner implements ReplaceSource {
     var notesChanged = 0;
     var occurrences = 0;
     final failed = <String>[];
-    // The isolate closure must not capture the runner (its drift database
-    // is unsendable) — only plain values cross the boundary.
     final root = _root;
     final history = await historyRequest?.call();
     const historyLog = AppLogger(name: 'history');
     const chunk = 24;
     for (var i = 0; i < todo.length; i += chunk) {
       final rels = todo.sublist(i, math.min(i + chunk, todo.length));
-      final results = await Isolate.run(
-        () => replaceChunk(
-          root,
-          rels,
-          term,
-          replacement,
-          history,
-          mode: mode,
-          caseSensitive: caseSensitive,
-        ),
+      Future<List<(bool, int, String?, String?)>> write() => _replaceBatch(
+        root,
+        rels,
+        term,
+        replacement,
+        history,
+        mode,
+        caseSensitive,
       );
+      final results = await (inTurns?.call(rels, write) ?? write());
       final changed = <String>[];
       for (var j = 0; j < results.length; j++) {
         final (wasChanged, count, snapshotLog, failure) = results[j];

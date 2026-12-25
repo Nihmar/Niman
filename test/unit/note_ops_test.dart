@@ -1,4 +1,5 @@
 // On a Mac: APFS takes two cases of a name for one file.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -14,6 +15,7 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/note_ops.dart';
+import 'package:niman/src/search/replace.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -347,6 +349,56 @@ void main() {
       await indexer.fullScan(root.path);
       await ops.appendToNote('Log.md', '- two\n');
       expect(file.readAsStringSync(), '- one\r\n\r\n- two\n');
+    });
+  });
+
+  group('a write asked for while the note is being saved (#1653)', () {
+    /// `N.md` once a save that was under way and [write], asked for after it,
+    /// are both done.
+    Future<String> besideASave(Future<void> Function() write) async {
+      await ops.createNote(parentPath: '', name: 'N', content: 'one cat\n');
+      await ops.writer.indexed;
+      final started = Completer<void>();
+      final gate = Completer<void>();
+      final save = ops.saveNoteStream('N.md', (index) async {
+        if (index > 0) return null;
+        started.complete();
+        await gate.future;
+        return utf8.encode('one cat, edited\n');
+      }, editSession: 1);
+      await started.future;
+      final written = write();
+      // Room for a write that does not wait to land first, and be lost: a
+      // slow machine makes this test miss the fault, never fail without it.
+      await pumpEventQueue(times: 200);
+      gate.complete();
+      await save;
+      await written;
+      await ops.writer.indexed;
+      return await ops.readNote('N.md');
+    }
+
+    test('text added at its end', () async {
+      final text = await besideASave(() => ops.appendToNote('N.md', 'Added\n'));
+      expect(text, 'one cat, edited\n\nAdded\n');
+    });
+
+    test('a pin', () async {
+      final text = await besideASave(() => ops.setPinned('N.md', pinned: true));
+      expect(text, allOf(contains('pinned: true'), contains('cat, edited')));
+    });
+
+    test('a replace', () async {
+      final runner = ReplaceRunner(db, root.path, inTurns: ops.writer.inTurns);
+      final text = await besideASave(
+        () => runner.replaceNotes(
+          ['N.md'],
+          term: 'cat',
+          replacement: 'dog',
+          caseSensitive: false,
+        ),
+      );
+      expect(text, 'one dog, edited\n');
     });
   });
 
