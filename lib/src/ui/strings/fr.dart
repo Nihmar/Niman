@@ -6702,6 +6702,10 @@ final class FrenchStrings extends Strings {
   @override
   String get fieldPicture => 'image';
   @override
+  String get fieldFile => 'fichier';
+  @override
+  String get fileFromDevice => 'Depuis cet appareil…';
+  @override
   String get fieldChoice => 'choix';
   @override
   String get fieldLink => 'lien vers une note';

@@ -6499,6 +6499,10 @@ final class CzechStrings extends Strings {
   @override
   String get fieldPicture => 'obrázek';
   @override
+  String get fieldFile => 'soubor';
+  @override
+  String get fileFromDevice => 'Z tohoto zařízení…';
+  @override
   String get fieldChoice => 'výběr';
   @override
   String get fieldLink => 'odkaz na poznámku';

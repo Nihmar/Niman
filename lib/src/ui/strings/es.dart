@@ -6594,6 +6594,10 @@ final class SpanishStrings extends Strings {
   @override
   String get fieldPicture => 'imagen';
   @override
+  String get fieldFile => 'archivo';
+  @override
+  String get fileFromDevice => 'De este dispositivo…';
+  @override
   String get fieldChoice => 'opción';
   @override
   String get fieldLink => 'enlace a una nota';

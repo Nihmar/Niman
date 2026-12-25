@@ -6468,6 +6468,10 @@ final class DanishStrings extends Strings {
   @override
   String get fieldPicture => 'billede';
   @override
+  String get fieldFile => 'fil';
+  @override
+  String get fileFromDevice => 'Fra denne enhed…';
+  @override
   String get fieldChoice => 'valg';
   @override
   String get fieldLink => 'link til en note';

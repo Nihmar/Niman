@@ -9,6 +9,7 @@ String fieldKindText(ProjectFieldKind kind) => switch (kind) {
   ProjectFieldKind.storyDate => AppStrings.fieldStoryDate,
   ProjectFieldKind.boolean => AppStrings.frontmatterTypeBoolean,
   ProjectFieldKind.picture => AppStrings.fieldPicture,
+  ProjectFieldKind.file => AppStrings.fieldFile,
   ProjectFieldKind.choice => AppStrings.fieldChoice,
   ProjectFieldKind.link => AppStrings.fieldLink,
   ProjectFieldKind.links => AppStrings.fieldLinks,

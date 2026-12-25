@@ -6479,6 +6479,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get fieldPicture => 'bilde';
   @override
+  String get fieldFile => 'fil';
+  @override
+  String get fileFromDevice => 'Fra denne enheten…';
+  @override
   String get fieldChoice => 'valg';
   @override
   String get fieldLink => 'lenke til et notat';

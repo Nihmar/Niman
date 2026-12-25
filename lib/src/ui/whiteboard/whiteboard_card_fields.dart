@@ -22,6 +22,7 @@ import 'package:niman/src/ui/note_frontmatter_head.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/projects/note_sheet_form.dart';
 import 'package:niman/src/ui/projects/sheet_actions.dart';
+import 'package:niman/src/ui/projects/sheet_file.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
@@ -250,6 +251,13 @@ final class _WhiteboardCardFieldsState extends State<WhiteboardCardFields> {
                   pickLink: (context, field) =>
                       sheets.pickLink(context, widget.note.project, field),
                   pickPicture: _pickPicture,
+                  pickFile: (context, field) => pickSheetFile(
+                    context,
+                    title: field.label,
+                    note: _path,
+                    services: widget.open.adding.ask.services(),
+                    files: widget.open.adding.files,
+                  ),
                   findPicture: _findPicture,
                   calendars: calendars.data,
                   onNewCalendar: () {

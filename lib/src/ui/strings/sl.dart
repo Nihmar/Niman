@@ -6521,6 +6521,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get fieldPicture => 'slika';
   @override
+  String get fieldFile => 'datoteka';
+  @override
+  String get fileFromDevice => 'Iz te naprave…';
+  @override
   String get fieldChoice => 'izbira';
   @override
   String get fieldLink => 'povezava do zapiska';

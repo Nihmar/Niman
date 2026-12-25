@@ -6620,6 +6620,10 @@ final class RomanianStrings extends Strings {
   @override
   String get fieldPicture => 'imagine';
   @override
+  String get fieldFile => 'fișier';
+  @override
+  String get fileFromDevice => 'De pe acest dispozitiv…';
+  @override
   String get fieldChoice => 'alegere';
   @override
   String get fieldLink => 'link către o notă';

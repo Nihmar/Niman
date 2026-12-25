@@ -6707,6 +6707,10 @@ final class GreekStrings extends Strings {
   @override
   String get fieldPicture => 'εικόνα';
   @override
+  String get fieldFile => 'αρχείο';
+  @override
+  String get fileFromDevice => 'Από αυτή τη συσκευή…';
+  @override
   String get fieldChoice => 'επιλογή';
   @override
   String get fieldLink => 'σύνδεσμος σε σημείωση';

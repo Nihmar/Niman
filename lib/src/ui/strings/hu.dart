@@ -6515,6 +6515,10 @@ final class HungarianStrings extends Strings {
   @override
   String get fieldPicture => 'kép';
   @override
+  String get fieldFile => 'fájl';
+  @override
+  String get fileFromDevice => 'Erről az eszközről…';
+  @override
   String get fieldChoice => 'választás';
   @override
   String get fieldLink => 'hivatkozás egy jegyzetre';

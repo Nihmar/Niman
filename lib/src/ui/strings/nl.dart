@@ -6596,6 +6596,10 @@ final class DutchStrings extends Strings {
   @override
   String get fieldPicture => 'afbeelding';
   @override
+  String get fieldFile => 'bestand';
+  @override
+  String get fileFromDevice => 'Van dit apparaat…';
+  @override
   String get fieldChoice => 'keuze';
   @override
   String get fieldLink => 'link naar een notitie';

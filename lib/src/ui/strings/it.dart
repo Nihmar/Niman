@@ -6565,6 +6565,10 @@ final class ItalianStrings extends Strings {
   @override
   String get fieldPicture => 'immagine';
   @override
+  String get fieldFile => 'file';
+  @override
+  String get fileFromDevice => 'Da questo dispositivo…';
+  @override
   String get fieldChoice => 'scelta';
   @override
   String get fieldLink => 'link a una nota';

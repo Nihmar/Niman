@@ -6523,6 +6523,10 @@ final class SlovakStrings extends Strings {
   @override
   String get fieldPicture => 'obrázok';
   @override
+  String get fieldFile => 'súbor';
+  @override
+  String get fileFromDevice => 'Z tohto zariadenia…';
+  @override
   String get fieldChoice => 'výber';
   @override
   String get fieldLink => 'odkaz na poznámku';

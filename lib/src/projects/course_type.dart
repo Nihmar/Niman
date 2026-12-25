@@ -76,7 +76,7 @@ Map<String, String> courseTemplates() {
       type: 'material',
       folder: AppStrings.courseMaterials,
       fields: [
-        (('file', AppStrings.whiteboardKindFile, null), 'list'),
+        (('file', AppStrings.whiteboardKindFile, 'type: file'), 'list'),
         (('author', AppStrings.shelfAuthor, null), 'list'),
       ],
     ),

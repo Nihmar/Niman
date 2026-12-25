@@ -6547,6 +6547,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get fieldPicture => 'слика';
   @override
+  String get fieldFile => 'датотека';
+  @override
+  String get fileFromDevice => 'Од овој уред…';
+  @override
   String get fieldChoice => 'избор';
   @override
   String get fieldLink => 'врска до белешка';

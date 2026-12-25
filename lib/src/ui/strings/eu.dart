@@ -6580,6 +6580,10 @@ final class BasqueStrings extends Strings {
   @override
   String get fieldPicture => 'irudia';
   @override
+  String get fieldFile => 'fitxategia';
+  @override
+  String get fileFromDevice => 'Gailu honetatik…';
+  @override
   String get fieldChoice => 'aukera';
   @override
   String get fieldLink => 'ohar baterako esteka';

@@ -6421,6 +6421,10 @@ final class EnglishStrings extends Strings {
   @override
   String get fieldPicture => 'picture';
   @override
+  String get fieldFile => 'file';
+  @override
+  String get fileFromDevice => 'From this device…';
+  @override
   String get fieldChoice => 'choice';
   @override
   String get fieldLink => 'link to a note';

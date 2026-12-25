@@ -6414,6 +6414,10 @@ final class HindiStrings extends Strings {
   @override
   String get fieldPicture => 'चित्र';
   @override
+  String get fieldFile => 'फ़ाइल';
+  @override
+  String get fileFromDevice => 'इस डिवाइस से…';
+  @override
   String get fieldChoice => 'विकल्प';
   @override
   String get fieldLink => 'एक नोट का लिंक';

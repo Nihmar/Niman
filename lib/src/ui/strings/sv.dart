@@ -6531,6 +6531,10 @@ final class SwedishStrings extends Strings {
   @override
   String get fieldPicture => 'bild';
   @override
+  String get fieldFile => 'fil';
+  @override
+  String get fileFromDevice => 'Från den här enheten…';
+  @override
   String get fieldChoice => 'val';
   @override
   String get fieldLink => 'länk till en anteckning';

@@ -6419,6 +6419,10 @@ final class TurkishStrings extends Strings {
   @override
   String get fieldPicture => 'resim';
   @override
+  String get fieldFile => 'dosya';
+  @override
+  String get fileFromDevice => 'Bu cihazdan…';
+  @override
   String get fieldChoice => 'seçim';
   @override
   String get fieldLink => 'bir nota bağlantı';

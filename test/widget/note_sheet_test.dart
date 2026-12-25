@@ -10,13 +10,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/projects/note_sheet_form.dart';
 import 'package:niman/src/ui/projects/sheet_actions.dart';
+import 'package:niman/src/ui/projects/sheet_file.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_files.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
 
@@ -51,6 +56,7 @@ const List<ProjectField> _fields = [
     linksTo: 'character',
   ),
   ProjectField(key: 'portrait', label: 'P', kind: ProjectFieldKind.picture),
+  ProjectField(key: 'diary', label: 'Diary', kind: ProjectFieldKind.file),
 ];
 
 /// A frontmatter whose own shape an edit must not touch.
@@ -69,6 +75,7 @@ ties:
   - "[[Teo Varga|Teo]]"
   - [[Nerina]]
 portrait: assets/ilde.png
+diary: assets/ilde.pdf
 Mood: {today: grim}
 tags: [a, "b, c"]
 ---
@@ -113,6 +120,7 @@ void main() {
                     onOpenLink: (_, link) => opened.add(link),
                     pickLink: (_, field) async => link,
                     pickPicture: () async => 'assets/new.png',
+                    pickFile: (_, field) async => link,
                     findPicture: (_) async => null,
                   ),
                 ),
@@ -283,6 +291,43 @@ void main() {
       });
     }
 
+    testWidgets('is a file, opened, changed and cleared (#1604)', (
+      tester,
+    ) async {
+      const was = 'diary: assets/ilde.pdf';
+      Future<void> press() => tap(tester, 'sheet-link-diary-0');
+      // A path or an address written by hand opens as a link does.
+      await show(tester, pointer: true);
+      await press();
+      expect(opened, ['[[assets/ilde.pdf]]']);
+      const address = 'https://example.org/a_(b).pdf';
+      await show(
+        tester,
+        pointer: true,
+        text: _before.replaceFirst(was, 'diary: $address'),
+      );
+      await press();
+      expect(opened, hasLength(1));
+      expect(
+        wholeLinkOf(opened.single),
+        isA<MarkdownLink>().having((it) => it.href, 'href', address),
+      );
+
+      await show(tester, pointer: false);
+      link = '[[ab12.pdf|Diary, 1912.pdf]]';
+      await tap(tester, 'sheet-pick-diary');
+      expectLine(was, 'diary: "[[ab12.pdf|Diary, 1912.pdf]]"');
+      expect(find.text('Diary, 1912.pdf'), findsOneWidget);
+      await tester.tap(
+        find.descendant(
+          of: key('sheet-link-diary-0'),
+          matching: find.byTooltip(AppStrings.actionClear),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expectLine(was, 'diary:');
+    });
+
     testWidgets('that does not hold what is declared is shown as written', (
       tester,
     ) async {
@@ -337,6 +382,69 @@ home: by the sea
       await tap(tester, 'frontmatter-save');
       expect(head, contains('\neyes: grey\n---'));
     });
+  });
+
+  testWidgets('the file of a field is one of the library, or one of the '
+      'device copied in under its own name (#1604)', (tester) async {
+    late Directory dir;
+    late File outside;
+    await tester.runAsync(() async {
+      dir = await Directory.systemTemp.createTemp('niman_sheet_file_');
+      outside = File(p.join(dir.path, 'Diary.pdf'))..writeAsStringSync('x');
+    });
+    addTearDown(() => dir.delete(recursive: true));
+    final root = p.join(dir.path, 'library');
+    final services = NoteServices(
+      libraryRoot: root,
+      findNotes: (_) async => ['Books/Dune.epub', 'Arrakis.md'],
+      pickImagePath: () async => outside.path,
+      importImage: (_, _) async => 'assets/ab12.pdf',
+    );
+    String? link;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async => link = await pickSheetFile(
+                context,
+                title: 'Diary',
+                note: 'Arrakis.md',
+                services: services,
+                files: WhiteboardFiles(
+                  root: () => root,
+                  services: () => services,
+                  attachmentsFolder: () => 'assets',
+                  messenger: () => null,
+                ),
+              ),
+              child: const Text('pick'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('pick'));
+    await tester.pumpAndSettle();
+    // The note itself is not offered.
+    expect(find.textContaining('Arrakis'), findsNothing);
+    await tester.tap(find.textContaining('Dune'));
+    await tester.pumpAndSettle();
+    expect(link, '[[Dune.epub]]');
+
+    link = null;
+    await tester.tap(find.text('pick'));
+    await tester.pumpAndSettle();
+    await tester.tap(key('whiteboard-note-picker-device'));
+    // Whether it is there is asked of the disk.
+    for (var turn = 0; turn < 500 && link == null; turn++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pumpAndSettle();
+    }
+    expect(link, '[[ab12.pdf|Diary.pdf]]');
   });
 
   group('in the shell', () {

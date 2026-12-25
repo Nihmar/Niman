@@ -6549,6 +6549,10 @@ final class SerbianStrings extends Strings {
   @override
   String get fieldPicture => 'слика';
   @override
+  String get fieldFile => 'датотека';
+  @override
+  String get fileFromDevice => 'Са овог уређаја…';
+  @override
   String get fieldChoice => 'избор';
   @override
   String get fieldLink => 'веза ка белешци';

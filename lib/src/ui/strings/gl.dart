@@ -6545,6 +6545,10 @@ final class GalicianStrings extends Strings {
   @override
   String get fieldPicture => 'imaxe';
   @override
+  String get fieldFile => 'ficheiro';
+  @override
+  String get fileFromDevice => 'Deste dispositivo…';
+  @override
   String get fieldChoice => 'opción';
   @override
   String get fieldLink => 'ligazón a unha nota';

@@ -6427,6 +6427,10 @@ final class EstonianStrings extends Strings {
   @override
   String get fieldPicture => 'pilt';
   @override
+  String get fieldFile => 'fail';
+  @override
+  String get fileFromDevice => 'Sellest seadmest…';
+  @override
   String get fieldChoice => 'valik';
   @override
   String get fieldLink => 'link märkmele';

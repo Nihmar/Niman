@@ -5806,6 +5806,10 @@ final class ChineseStrings extends Strings {
   @override
   String get fieldPicture => '图片';
   @override
+  String get fieldFile => '文件';
+  @override
+  String get fileFromDevice => '从此设备…';
+  @override
   String get fieldChoice => '选项';
   @override
   String get fieldLink => '指向一篇笔记的链接';

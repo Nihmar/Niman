@@ -6534,6 +6534,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get fieldPicture => 'figurë';
   @override
+  String get fieldFile => 'skedar';
+  @override
+  String get fileFromDevice => 'Nga kjo pajisje…';
+  @override
   String get fieldChoice => 'zgjedhje';
   @override
   String get fieldLink => 'lidhje te një shënim';

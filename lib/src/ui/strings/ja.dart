@@ -5930,6 +5930,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get fieldPicture => '画像';
   @override
+  String get fieldFile => 'ファイル';
+  @override
+  String get fileFromDevice => 'この端末から…';
+  @override
   String get fieldChoice => '選択肢';
   @override
   String get fieldLink => 'ノートへのリンク';

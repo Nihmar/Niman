@@ -6527,6 +6527,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get fieldPicture => 'изображение';
   @override
+  String get fieldFile => 'файл';
+  @override
+  String get fileFromDevice => 'От това устройство…';
+  @override
   String get fieldChoice => 'избор';
   @override
   String get fieldLink => 'връзка към бележка';

@@ -6600,6 +6600,10 @@ final class CatalanStrings extends Strings {
   @override
   String get fieldPicture => 'imatge';
   @override
+  String get fieldFile => 'fitxer';
+  @override
+  String get fileFromDevice => 'D’aquest dispositiu…';
+  @override
   String get fieldChoice => 'opció';
   @override
   String get fieldLink => 'enllaç a una nota';

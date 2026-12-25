@@ -6575,6 +6575,10 @@ final class CroatianStrings extends Strings {
   @override
   String get fieldPicture => 'slika';
   @override
+  String get fieldFile => 'datoteka';
+  @override
+  String get fileFromDevice => 'S ovog uređaja…';
+  @override
   String get fieldChoice => 'izbor';
   @override
   String get fieldLink => 'poveznica na bilješku';

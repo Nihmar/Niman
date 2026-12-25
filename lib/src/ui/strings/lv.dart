@@ -6460,6 +6460,10 @@ final class LatvianStrings extends Strings {
   @override
   String get fieldPicture => 'attēls';
   @override
+  String get fieldFile => 'fails';
+  @override
+  String get fileFromDevice => 'No šīs ierīces…';
+  @override
   String get fieldChoice => 'izvēle';
   @override
   String get fieldLink => 'saite uz piezīmi';

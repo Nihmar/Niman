@@ -6572,6 +6572,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get fieldPicture => 'выява';
   @override
+  String get fieldFile => 'файл';
+  @override
+  String get fileFromDevice => 'З гэтай прылады…';
+  @override
   String get fieldChoice => 'выбар';
   @override
   String get fieldLink => 'спасылка на нататку';

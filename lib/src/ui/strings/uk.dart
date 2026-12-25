@@ -6574,6 +6574,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get fieldPicture => 'зображення';
   @override
+  String get fieldFile => 'файл';
+  @override
+  String get fileFromDevice => 'З цього пристрою…';
+  @override
   String get fieldChoice => 'вибір';
   @override
   String get fieldLink => 'посилання на нотатку';

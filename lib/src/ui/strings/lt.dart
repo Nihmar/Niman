@@ -6567,6 +6567,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get fieldPicture => 'paveikslėlis';
   @override
+  String get fieldFile => 'failas';
+  @override
+  String get fileFromDevice => 'Iš šio įrenginio…';
+  @override
   String get fieldChoice => 'pasirinkimas';
   @override
   String get fieldLink => 'nuoroda į užrašą';

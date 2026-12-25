@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
+import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_calendar.dart';
@@ -19,7 +20,9 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/projects/note_sheet_form.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/sheet_actions.dart';
+import 'package:niman/src/ui/projects/sheet_file.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_files.dart';
 import 'package:path/path.dart' as p;
 
 /// The sheet of the note [NoteViewParts] hold.
@@ -190,6 +193,7 @@ final class NoteSheet {
               pickLink: (context, field) =>
                   sheets!.pickLink(context, note.project, field),
               pickPicture: _pickPicture,
+              pickFile: _pickFile,
               findPicture: _findPicture,
               deadLinks: dead,
               calendars: calendars.data,
@@ -220,6 +224,21 @@ final class NoteSheet {
     if (source == null) return null;
     return await parts.commands.importImage(root, source);
   }
+
+  Future<String?> _pickFile(BuildContext context, ProjectField field) =>
+      pickSheetFile(
+        context,
+        title: field.label,
+        note: parts.libraryPath!,
+        services: parts.view.services,
+        files: WhiteboardFiles(
+          root: parts.commands.libraryRoot,
+          services: () => parts.view.services,
+          attachmentsFolder: () => parts.view.options.attachmentsFolder,
+          messenger: () =>
+              context.mounted ? ScaffoldMessenger.maybeOf(context) : null,
+        ),
+      );
 
   Future<String?> _findPicture(String value) =>
       parts.links.resolveEmbed(switch (wholeLinkOf(value)) {

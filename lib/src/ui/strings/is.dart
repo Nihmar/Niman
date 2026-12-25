@@ -6507,6 +6507,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get fieldPicture => 'mynd';
   @override
+  String get fieldFile => 'skrá';
+  @override
+  String get fileFromDevice => 'Úr þessu tæki…';
+  @override
   String get fieldChoice => 'val';
   @override
   String get fieldLink => 'tengill á minnismiða';

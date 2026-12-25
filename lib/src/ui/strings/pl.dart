@@ -6627,6 +6627,10 @@ final class PolishStrings extends Strings {
   @override
   String get fieldPicture => 'obraz';
   @override
+  String get fieldFile => 'plik';
+  @override
+  String get fileFromDevice => 'Z tego urządzenia…';
+  @override
   String get fieldChoice => 'wybór';
   @override
   String get fieldLink => 'link do notatki';

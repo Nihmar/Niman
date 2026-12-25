@@ -6536,6 +6536,10 @@ final class FinnishStrings extends Strings {
   @override
   String get fieldPicture => 'kuva';
   @override
+  String get fieldFile => 'tiedosto';
+  @override
+  String get fileFromDevice => 'Tältä laitteelta…';
+  @override
   String get fieldChoice => 'valinta';
   @override
   String get fieldLink => 'linkki muistiinpanoon';

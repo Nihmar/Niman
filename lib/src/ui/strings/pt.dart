@@ -6549,6 +6549,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get fieldPicture => 'imagem';
   @override
+  String get fieldFile => 'ficheiro';
+  @override
+  String get fileFromDevice => 'Deste dispositivo…';
+  @override
   String get fieldChoice => 'escolha';
   @override
   String get fieldLink => 'ligação a uma nota';

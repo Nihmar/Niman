@@ -165,7 +165,7 @@ in the order of their days.
 | **Lesson** | when, its topics, its materials, and whether it is to attend, attended or reviewed |
 | **Assignment** | when it is due, its topics, how far it is, the grade |
 | **Topic** | whether you understood it, and the topics it needs first |
-| **Material** | the file, and who wrote it |
+| **Material** | the file, which a press opens, and who wrote it |
 
 The Overview is made of [`view` blocks](view-block.md) in the project note: the
 lessons by how far they are, the next five assignments, every lesson, and the ones
@@ -249,7 +249,7 @@ wants:
 | Setting | What it says |
 |---|---|
 | `label` | What the field is called; its key when left out |
-| `type` | `text` (the default), `number`, `date`, `story-date`, `boolean`, `picture` |
+| `type` | `text` (the default), `number`, `date`, `story-date`, `boolean`, `picture`, `file` |
 | `choice` | One of a list: `[idea, draft, done]` |
 | `link` | A link to a note, of the kind named: `link: place` |
 | `links` | The same, for several notes |
@@ -274,6 +274,10 @@ labels, in the order of the template.
   type a name, and the note is made from its template, linked, and the one you
   were writing stays open. A press on a link opens its note; one whose note is
   not there is drawn as a dead link.
+- **A file** — the PDF or the book of a source — is picked among those of the
+  library, or with **From this device…**, which copies it into the attachments as
+  a file dropped on a note is. A press opens it. The path of a file or an address
+  of the web, written there by hand, opens as well.
 - **A value that is not what its field says** — a word where a number goes, a
   choice that is not in the list — is shown as it is written, and is changed as
   text.

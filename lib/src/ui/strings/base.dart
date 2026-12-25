@@ -3454,6 +3454,11 @@ abstract base class Strings {
   String get projectKindAdd;
   String get fieldStoryDate;
   String get fieldPicture;
+
+  /// A field that names a file (#1604), and picking one from outside the
+  /// library.
+  String get fieldFile;
+  String get fileFromDevice;
   String get fieldChoice;
   String get fieldLink;
   String get fieldLinks;

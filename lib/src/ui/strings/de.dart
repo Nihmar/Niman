@@ -6642,6 +6642,10 @@ final class GermanStrings extends Strings {
   @override
   String get fieldPicture => 'Bild';
   @override
+  String get fieldFile => 'Datei';
+  @override
+  String get fileFromDevice => 'Von diesem Gerät…';
+  @override
   String get fieldChoice => 'Auswahl';
   @override
   String get fieldLink => 'Link zu einer Notiz';

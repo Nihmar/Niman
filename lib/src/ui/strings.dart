@@ -3107,6 +3107,8 @@ final class AppStrings {
   static String get projectKindAdd => _s.projectKindAdd;
   static String get fieldStoryDate => _s.fieldStoryDate;
   static String get fieldPicture => _s.fieldPicture;
+  static String get fieldFile => _s.fieldFile;
+  static String get fileFromDevice => _s.fileFromDevice;
   static String get fieldChoice => _s.fieldChoice;
   static String get fieldLink => _s.fieldLink;
   static String get fieldLinks => _s.fieldLinks;
