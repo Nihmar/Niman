@@ -1917,6 +1917,8 @@ final class CatalanStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Té enllaços';
   @override
+  String get searchFilterHasTasks => 'Té tasques per fer';
+  @override
   String get searchFilterType => 'Tipus de nota';
   @override
   String get searchFilterLinksTo => 'Enllaça a';
@@ -1958,8 +1960,7 @@ final class CatalanStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR uneix dues paraules o dos filtres; entre una paraula i un filtre és '
-      "només la paraula OR. has:task encara no està disponible: l'índex no "
-      'coneix les tasques.';
+      'només la paraula OR.';
   @override
   String get searchInFolderAction => 'Cerca en aquesta carpeta';
   @override

@@ -1920,6 +1920,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Има врски';
   @override
+  String get searchFilterHasTasks => 'Има отворени задачи';
+  @override
   String get searchFilterType => 'Вид белешка';
   @override
   String get searchFilterLinksTo => 'Се врзува кон';
@@ -1960,7 +1962,7 @@ final class MacedonianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR спојува два збора или два филтри; помеѓу збор и филтер е само зборот '
-      'OR. has:task сè уште не е достапен: индексот не познава задачи.';
+      'OR.';
   @override
   String get searchInFolderAction => 'Барај во оваа папка';
   @override

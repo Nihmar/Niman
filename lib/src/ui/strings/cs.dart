@@ -1917,6 +1917,8 @@ final class CzechStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Má odkazy';
   @override
+  String get searchFilterHasTasks => 'Má otevřené úkoly';
+  @override
   String get searchFilterType => 'Druh poznámky';
   @override
   String get searchFilterLinksTo => 'Odkazuje na';
@@ -1955,7 +1957,7 @@ final class CzechStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR spojuje dvě slova nebo dva filtry; mezi slovem a filtrem je to jen '
-      'slovo OR. has:task zatím není k dispozici: index úkoly nezná.';
+      'slovo OR.';
   @override
   String get searchInFolderAction => 'Hledat v této složce';
   @override

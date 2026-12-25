@@ -1927,6 +1927,8 @@ final class SlovakStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Má odkazy';
   @override
+  String get searchFilterHasTasks => 'Má otvorené úlohy';
+  @override
   String get searchFilterType => 'Druh poznámky';
   @override
   String get searchFilterLinksTo => 'Odkazuje na';
@@ -1965,7 +1967,7 @@ final class SlovakStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR spája dve slová alebo dva filtre; medzi slovom a filtrom je to len '
-      'slovo OR. has:task zatiaľ nie je k dispozícii: index úlohy nepozná.';
+      'slovo OR.';
   @override
   String get searchInFolderAction => 'Hľadať v tomto priečinku';
   @override

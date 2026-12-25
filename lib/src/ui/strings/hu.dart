@@ -1884,6 +1884,8 @@ final class HungarianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Vannak hivatkozásai';
   @override
+  String get searchFilterHasTasks => 'Vannak nyitott feladatai';
+  @override
   String get searchFilterType => 'Jegyzet típusa';
   @override
   String get searchFilterLinksTo => 'Hivatkozik rá';
@@ -1924,7 +1926,7 @@ final class HungarianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'Az OR két szót vagy két szűrőt kapcsol; szó és szűrő között csak az OR '
-      'szó. A has:task még nem érhető el: az index nem ismeri a feladatokat.';
+      'szó.';
   @override
   String get searchInFolderAction => 'Keresés ebben a mappában';
   @override

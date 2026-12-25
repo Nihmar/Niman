@@ -1951,6 +1951,8 @@ final class SerbianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Има везе';
   @override
+  String get searchFilterHasTasks => 'Има отворене задатке';
+  @override
   String get searchFilterType => 'Врста белешке';
   @override
   String get searchFilterLinksTo => 'Повезује на';
@@ -1989,7 +1991,7 @@ final class SerbianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR спаја две речи или два филтера; између речи и филтера то је само реч '
-      'OR. has:task још није доступан: индекс не познаје задатке.';
+      'OR.';
   @override
   String get searchInFolderAction => 'Претражи у овој фасцикли';
   @override

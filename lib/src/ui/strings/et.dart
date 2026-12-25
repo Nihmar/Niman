@@ -1881,6 +1881,8 @@ final class EstonianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Sisaldab linke';
   @override
+  String get searchFilterHasTasks => 'Sisaldab avatud ülesandeid';
+  @override
   String get searchFilterType => 'Märkme liik';
   @override
   String get searchFilterLinksTo => 'Lingib märkmele';
@@ -1920,8 +1922,7 @@ final class EstonianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR ühendab kaks sõna või kaks filtrit; sõna ja filtri vahel on see '
-      'lihtsalt sõna OR. has:task pole veel saadaval: register ei tunne '
-      'ülesandeid.';
+      'lihtsalt sõna OR.';
   @override
   String get searchInFolderAction => 'Otsi sellest kaustast';
   @override

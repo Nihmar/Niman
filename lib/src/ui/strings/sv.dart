@@ -1910,6 +1910,8 @@ final class SwedishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Har länkar';
   @override
+  String get searchFilterHasTasks => 'Har öppna uppgifter';
+  @override
   String get searchFilterType => 'Anteckningstyp';
   @override
   String get searchFilterLinksTo => 'Länkar till';
@@ -1951,8 +1953,7 @@ final class SwedishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR förenar två ord eller två filter; mellan ett ord och ett filter är '
-      'det bara ordet OR. has:task finns inte än: indexet känner inte till '
-      'uppgifter.';
+      'det bara ordet OR.';
   @override
   String get searchInFolderAction => 'Sök i den här mappen';
   @override

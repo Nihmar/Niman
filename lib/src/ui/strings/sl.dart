@@ -1914,6 +1914,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ima povezave';
   @override
+  String get searchFilterHasTasks => 'Ima odprta opravila';
+  @override
   String get searchFilterType => 'Vrsta zapiska';
   @override
   String get searchFilterLinksTo => 'Povezuje na';
@@ -1953,7 +1955,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR združuje dve besedi ali dva filtra; med besedo in filtrom je samo '
-      'beseda OR. has:task še ni na voljo: kazalo ne pozna opravil.';
+      'beseda OR.';
   @override
   String get searchInFolderAction => 'Išči v tej mapi';
   @override

@@ -193,6 +193,7 @@ text.
 | `modified:>2026-11-01`, `created:2026` | notes by date |
 | `words:>1000`, `age:18..30`, `when:<312-08` | notes by the number or the date in a property |
 | `has:link` | notes that link to another note |
+| `has:task` | notes with a task still to do |
 | `type:kanban` | notes of that kind |
 | `linksto:[[Note]]` | notes that link to *Note* |
 | `sort:when`, `sort:-words` | nothing: it puts the results in that order |
@@ -278,6 +279,12 @@ sees an alias as the note's name. A link in a
 [property](links.md#links-in-properties) counts too. The cards and the texts of a
 [whiteboard](whiteboard.md) link too, so both list the whiteboards.
 
+**Tasks.** `has:task` finds the notes with a box still to tick, `- [ ]`, in a list
+or in a quote; one in a block of code does not count. A note whose boxes are all
+ticked is not found, and `-has:task #work` lists the notes tagged *work* with
+nothing left to do. The tasks of the [to-do list](tasks.md) are in files of their
+own and are searched there.
+
 **Leaving out.** A minus in front of a word, a phrase or a filter leaves its
 notes out: `budget -draft`, `-#archive`, `-in:Archive`, `-has:link`,
 `-status:done`. A search of nothing but exclusions lists the notes that do
@@ -292,8 +299,7 @@ a filter it is only the word *or*: `meeting OR #work` finds the notes tagged
 
 **What is text.** Anything the box does not recognise is searched as text,
 and a query never gives an error: a date that is not one
-(`modified:2026-13`), `has:` of something else (`has:task` is not available
-yet — it comes with #1529, once the index knows about tasks), a quote that is not closed, `*`, `^`, `NEAR(` and
+(`modified:2026-13`), `has:` of something else, a quote that is not closed, `*`, `^`, `NEAR(` and
 `title:` as a column. A word between quotes is always text: `"re:meeting"`
 is not a filter.
 
@@ -575,7 +581,7 @@ or a chapter: every word has to be on the same page or chapter, a phrase in
 quotes has to be there whole, `OR` and `-word` work, and another form of a word
 finds a page as it finds a note. A filter of the file works: `in:`, `modified:`
 and `created:`. A filter a file cannot answer — a tag, a field, `has:link`,
-`linksto:` — asks the notes alone: with one in the box there is no *In books*
+`has:task`, `linksto:` — asks the notes alone: with one in the box there is no *In books*
 group (and `-#draft` changes nothing for a book). Contains, the search inside
 words, the retry of a query that found nothing and *Did you mean…* are the
 notes' alone.

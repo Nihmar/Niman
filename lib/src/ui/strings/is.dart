@@ -1914,6 +1914,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Er með tengla';
   @override
+  String get searchFilterHasTasks => 'Er með opin verkefni';
+  @override
   String get searchFilterType => 'Tegund minnisblaðs';
   @override
   String get searchFilterLinksTo => 'Tengir á';
@@ -1954,7 +1956,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR tengir tvö orð eða tvær síur; milli orðs og síu er það bara orðið '
-      'OR. has:task er ekki tiltækt enn: skráin þekkir ekki verkefni.';
+      'OR.';
   @override
   String get searchInFolderAction => 'Leita í þessari möppu';
   @override

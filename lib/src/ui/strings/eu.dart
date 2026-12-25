@@ -1908,6 +1908,8 @@ final class BasqueStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Estekak ditu';
   @override
+  String get searchFilterHasTasks => 'Egiteko zereginak ditu';
+  @override
   String get searchFilterType => 'Ohar mota';
   @override
   String get searchFilterLinksTo => 'Honetara estekatzen du';
@@ -1949,8 +1951,7 @@ final class BasqueStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR-ek bi hitz edo bi iragazki lotzen ditu; hitz baten eta iragazki '
-      'baten artean OR hitza besterik ez da. has:task oraindik ez dago '
-      'eskuragarri: indizeak ez ditu zereginak ezagutzen.';
+      'baten artean OR hitza besterik ez da.';
   @override
   String get searchInFolderAction => 'Bilatu karpeta honetan';
   @override

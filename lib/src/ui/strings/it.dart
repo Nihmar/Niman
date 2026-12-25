@@ -1929,6 +1929,8 @@ final class ItalianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ha collegamenti';
   @override
+  String get searchFilterHasTasks => 'Ha attività da fare';
+  @override
   String get searchFilterType => 'Tipo di nota';
   @override
   String get searchFilterLinksTo => 'Collegate a';
@@ -1970,8 +1972,7 @@ final class ItalianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR unisce due parole o due filtri; tra una parola e un filtro è solo la '
-      "parola OR. has:task non è ancora disponibile: l'indice non conosce le "
-      'attività.';
+      'parola OR.';
   @override
   String get searchInFolderAction => 'Cerca in questa cartella';
   @override

@@ -1881,6 +1881,8 @@ final class LatvianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ir saites';
   @override
+  String get searchFilterHasTasks => 'Ir nepabeigti uzdevumi';
+  @override
   String get searchFilterType => 'Piezīmes veids';
   @override
   String get searchFilterLinksTo => 'Saistās ar';
@@ -1919,7 +1921,7 @@ final class LatvianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR savieno divus vārdus vai divus filtrus; starp vārdu un filtru tas ir '
-      'tikai vārds OR. has:task vēl nav pieejams: indekss nepazīst uzdevumus.';
+      'tikai vārds OR.';
   @override
   String get searchInFolderAction => 'Meklēt šajā mapē';
   @override

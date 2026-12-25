@@ -1912,6 +1912,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Има връзки';
   @override
+  String get searchFilterHasTasks => 'Има отворени задачи';
+  @override
   String get searchFilterType => 'Вид бележка';
   @override
   String get searchFilterLinksTo => 'Сочи към';
@@ -1951,7 +1953,7 @@ final class BulgarianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR свързва две думи или два филтъра; между дума и филтър е просто '
-      'думата OR. has:task още не е наличен: индексът не познава задачите.';
+      'думата OR.';
   @override
   String get searchInFolderAction => 'Търсене в тази папка';
   @override

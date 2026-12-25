@@ -1942,6 +1942,8 @@ final class GermanStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Hat Links';
   @override
+  String get searchFilterHasTasks => 'Hat offene Aufgaben';
+  @override
   String get searchFilterType => 'Notizart';
   @override
   String get searchFilterLinksTo => 'Verlinkt auf';
@@ -1981,8 +1983,7 @@ final class GermanStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR verbindet zwei Wörter oder zwei Filter; zwischen einem Wort und '
-      'einem Filter ist es nur das Wort OR. has:task gibt es noch nicht: Der '
-      'Index kennt keine Aufgaben.';
+      'einem Filter ist es nur das Wort OR.';
   @override
   String get searchInFolderAction => 'In diesem Ordner suchen';
   @override

@@ -1950,6 +1950,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Мае спасылкі';
   @override
+  String get searchFilterHasTasks => 'Мае нявыкананыя задачы';
+  @override
   String get searchFilterType => 'Тып нататкі';
   @override
   String get searchFilterLinksTo => 'Спасылаецца на';
@@ -1990,7 +1992,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR злучае два словы або два фільтры; паміж словам і фільтрам гэта '
-      'проста слова OR. has:task пакуль недаступны: індэкс не ведае задач.';
+      'проста слова OR.';
   @override
   String get searchInFolderAction => 'Шукаць у гэтай папцы';
   @override

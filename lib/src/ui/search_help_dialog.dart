@@ -48,6 +48,7 @@ final class _SearchHelp extends StatelessWidget {
       ('words:>1000', AppStrings.searchHelpCompare),
       ('sort:-words', AppStrings.searchHelpSort),
       ('has:link', AppStrings.searchHelpLinks),
+      ('has:task', AppStrings.searchFilterHasTasks),
       ('type:kanban', AppStrings.searchHelpType),
       ('linksto:[[Note]]', AppStrings.searchHelpLinksTo),
     ];

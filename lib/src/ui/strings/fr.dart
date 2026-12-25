@@ -1961,6 +1961,8 @@ final class FrenchStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'A des liens';
   @override
+  String get searchFilterHasTasks => 'A des tâches à faire';
+  @override
   String get searchFilterType => 'Type de note';
   @override
   String get searchFilterLinksTo => 'Pointe vers';
@@ -2002,8 +2004,7 @@ final class FrenchStrings extends Strings {
   @override
   String get searchHelpNotes =>
       "OR relie deux mots ou deux filtres ; entre un mot et un filtre, c'est "
-      "simplement le mot OR. has:task n'est pas encore disponible : l'index ne "
-      'connaît pas les tâches.';
+      'simplement le mot OR.';
   @override
   String get searchInFolderAction => 'Rechercher dans ce dossier';
   @override

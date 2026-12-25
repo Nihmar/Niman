@@ -55,6 +55,7 @@ final class BookQueries {
     FilterKind.tag ||
     FilterKind.field ||
     FilterKind.hasLinks ||
+    FilterKind.hasTasks ||
     FilterKind.linksTo => true,
     FilterKind.folder || FilterKind.modified || FilterKind.created => false,
   };

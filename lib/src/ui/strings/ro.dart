@@ -1953,6 +1953,8 @@ final class RomanianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Are legături';
   @override
+  String get searchFilterHasTasks => 'Are sarcini deschise';
+  @override
   String get searchFilterType => 'Tip de notă';
   @override
   String get searchFilterLinksTo => 'Face legătură la';
@@ -1993,8 +1995,7 @@ final class RomanianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR leagă două cuvinte sau două filtre; între un cuvânt și un filtru '
-      'este doar cuvântul OR. has:task nu este încă disponibil: indexul nu '
-      'cunoaște sarcinile.';
+      'este doar cuvântul OR.';
   @override
   String get searchInFolderAction => 'Caută în acest dosar';
   @override

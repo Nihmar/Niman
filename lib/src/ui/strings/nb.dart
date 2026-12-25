@@ -1893,6 +1893,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Har lenker';
   @override
+  String get searchFilterHasTasks => 'Har åpne oppgaver';
+  @override
   String get searchFilterType => 'Notattype';
   @override
   String get searchFilterLinksTo => 'Lenker til';
@@ -1934,8 +1936,7 @@ final class NorwegianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR forbinder to ord eller to filtre; mellom et ord og et filter er det '
-      'bare ordet OR. has:task finnes ikke ennå: indeksen kjenner ikke '
-      'oppgaver.';
+      'bare ordet OR.';
   @override
   String get searchInFolderAction => 'Søk i denne mappen';
   @override

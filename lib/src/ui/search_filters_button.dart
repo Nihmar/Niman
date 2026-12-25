@@ -21,6 +21,7 @@ enum _Entry {
   createdSince,
   createdBefore,
   hasLinks,
+  hasTasks,
   type,
   linksTo,
 
@@ -87,6 +88,7 @@ final class SearchFiltersButton extends StatelessWidget {
     _Entry.createdSince => AppStrings.searchFilterCreatedSince,
     _Entry.createdBefore => AppStrings.searchFilterCreatedBefore,
     _Entry.hasLinks => AppStrings.searchFilterHasLinks,
+    _Entry.hasTasks => AppStrings.searchFilterHasTasks,
     _Entry.type => AppStrings.searchFilterType,
     _Entry.linksTo => AppStrings.searchFilterLinksTo,
     _Entry.help => AppStrings.searchHelpTitle,
@@ -103,6 +105,7 @@ final class SearchFiltersButton extends StatelessWidget {
       _Entry.createdSince => _date(context, entry, 'created:>='),
       _Entry.createdBefore => _date(context, entry, 'created:<'),
       _Entry.hasLinks => Future.value('has:link'),
+      _Entry.hasTasks => Future.value('has:task'),
       _Entry.type => _type(context),
       _Entry.linksTo => _note(context),
       _Entry.help => showSearchHelp(context).then((_) => null),

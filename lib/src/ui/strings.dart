@@ -1095,6 +1095,7 @@ final class AppStrings {
   static String get searchFilterCreatedSince => _s.searchFilterCreatedSince;
   static String get searchFilterCreatedBefore => _s.searchFilterCreatedBefore;
   static String get searchFilterHasLinks => _s.searchFilterHasLinks;
+  static String get searchFilterHasTasks => _s.searchFilterHasTasks;
   static String get searchFilterType => _s.searchFilterType;
   static String get searchFilterLinksTo => _s.searchFilterLinksTo;
   static String get searchOrderRelevance => _s.searchOrderRelevance;

@@ -1883,6 +1883,8 @@ final class EnglishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Has links';
   @override
+  String get searchFilterHasTasks => 'Has open tasks';
+  @override
   String get searchFilterType => 'Kind of note';
   @override
   String get searchFilterLinksTo => 'Links to';
@@ -1923,8 +1925,7 @@ final class EnglishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR joins two words or two filters; between a word and a filter it is '
-      'just the word OR. has:task is not available yet: the index does not '
-      'know about tasks.';
+      'just the word OR.';
   @override
   String get searchInFolderAction => 'Search in this folder';
   @override

@@ -1957,6 +1957,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Має посилання';
   @override
+  String get searchFilterHasTasks => 'Має невиконані завдання';
+  @override
   String get searchFilterType => 'Тип нотатки';
   @override
   String get searchFilterLinksTo => 'Посилається на';
@@ -1996,7 +1998,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR поєднує два слова або два фільтри; між словом і фільтром це просто '
-      'слово OR. has:task ще недоступний: індекс не знає завдань.';
+      'слово OR.';
   @override
   String get searchInFolderAction => 'Шукати в цій теці';
   @override

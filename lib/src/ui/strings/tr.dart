@@ -1852,6 +1852,8 @@ final class TurkishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Bağlantıları var';
   @override
+  String get searchFilterHasTasks => 'Açık görevleri var';
+  @override
   String get searchFilterType => 'Not türü';
   @override
   String get searchFilterLinksTo => 'Şuna bağlanır';
@@ -1892,8 +1894,7 @@ final class TurkishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR iki sözcüğü veya iki filtreyi birleştirir; bir sözcük ile bir filtre '
-      'arasında yalnızca OR sözcüğüdür. has:task henüz yok: dizin görevleri '
-      'bilmiyor.';
+      'arasında yalnızca OR sözcüğüdür.';
   @override
   String get searchInFolderAction => 'Bu klasörde ara';
   @override

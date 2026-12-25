@@ -1030,6 +1030,9 @@ abstract base class Strings {
   String get searchFilterCreatedSince;
   String get searchFilterCreatedBefore;
   String get searchFilterHasLinks;
+
+  /// A note with a box still to tick, `has:task` (#1529).
+  String get searchFilterHasTasks;
   String get searchFilterType;
   String get searchFilterLinksTo;
 

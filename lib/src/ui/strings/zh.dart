@@ -1699,6 +1699,8 @@ final class ChineseStrings extends Strings {
   @override
   String get searchFilterHasLinks => '有链接';
   @override
+  String get searchFilterHasTasks => '有未完成的任务';
+  @override
   String get searchFilterType => '笔记类型';
   @override
   String get searchFilterLinksTo => '链接到';
@@ -1733,8 +1735,7 @@ final class ChineseStrings extends Strings {
   @override
   String get searchHelpLinksTo => '链接到该笔记的笔记';
   @override
-  String get searchHelpNotes =>
-      'OR 连接两个词或两个筛选；位于词和筛选之间时，它只是单词 OR。has:task 暂不可用：索引中没有任务信息。';
+  String get searchHelpNotes => 'OR 连接两个词或两个筛选；位于词和筛选之间时，它只是单词 OR。';
   @override
   String get searchInFolderAction => '在此文件夹中搜索';
   @override

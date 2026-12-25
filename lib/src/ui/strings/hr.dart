@@ -1963,6 +1963,8 @@ final class CroatianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ima poveznice';
   @override
+  String get searchFilterHasTasks => 'Ima otvorene zadatke';
+  @override
   String get searchFilterType => 'Vrsta bilješke';
   @override
   String get searchFilterLinksTo => 'Povezuje na';
@@ -2002,7 +2004,7 @@ final class CroatianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR spaja dvije riječi ili dva filtra; između riječi i filtra to je samo '
-      'riječ OR. has:task još nije dostupan: indeks ne poznaje zadatke.';
+      'riječ OR.';
   @override
   String get searchInFolderAction => 'Traži u ovoj mapi';
   @override

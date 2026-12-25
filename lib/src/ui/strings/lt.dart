@@ -1931,6 +1931,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Turi nuorodų';
   @override
+  String get searchFilterHasTasks => 'Turi neatliktų užduočių';
+  @override
   String get searchFilterType => 'Užrašo tipas';
   @override
   String get searchFilterLinksTo => 'Nurodo į';
@@ -1970,7 +1972,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR sujungia du žodžius arba du filtrus; tarp žodžio ir filtro tai tik '
-      'žodis OR. has:task dar nėra: indeksas nežino užduočių.';
+      'žodis OR.';
   @override
   String get searchInFolderAction => 'Ieškoti šiame aplanke';
   @override

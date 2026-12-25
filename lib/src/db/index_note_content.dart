@@ -11,6 +11,7 @@ import 'package:crypto/crypto.dart';
 import 'package:niman/src/db/index_columns.dart';
 import 'package:niman/src/db/killable_note_read.dart';
 import 'package:niman/src/db/read_cancel.dart';
+import 'package:niman/src/editor/list_item_head.dart' show taskBoxOffset;
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/editor/word_count_index.dart';
 import 'package:niman/src/frontmatter/note_language.dart';
@@ -18,6 +19,7 @@ import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/links/block_anchors.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart';
+import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/block_scanner.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_references.dart';
@@ -50,6 +52,7 @@ final class NoteContent {
     this.date,
     this.pinned = false,
     this.words = 0,
+    this.openTasks = 0,
     this.frontmatterError,
   });
 
@@ -113,6 +116,9 @@ final class NoteContent {
 
   /// How many words the note has, as the editor counts them ([WordCount]).
   final int words;
+
+  /// How many boxes are still to tick ([openTasksIn]).
+  final int openTasks;
 
   /// Why the frontmatter block did not parse, or null when it did.
   ///
@@ -341,8 +347,26 @@ NoteContent _extractContent(
     date: fm?.date,
     pinned: fm?.pinned ?? false,
     words: WordCount.wordsIn(buffer),
+    openTasks: text.contains('[ ]') ? openTasksIn(buffer, scan.blocks) : 0,
     frontmatterError: fm?.error,
   );
+}
+
+/// How many items of the lists of [buffer], whose blocks are [blocks], have a
+/// box still to tick: in a quote too, and never in code.
+int openTasksIn(SourceBuffer buffer, Iterable<Block> blocks) {
+  var open = 0;
+  for (final block in blocks) {
+    if (block.kind != BlockKind.listItem && block.kind != BlockKind.quote) {
+      continue;
+    }
+    for (var at = block.startLine; at < block.endLine; at++) {
+      final line = buffer.lineAt(at);
+      final box = taskBoxOffset(line);
+      if (box != null && line[box] == ' ') open++;
+    }
+  }
+  return open;
 }
 
 /// The filename without the `.md` extension, case preserved.

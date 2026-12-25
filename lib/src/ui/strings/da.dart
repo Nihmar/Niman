@@ -1891,6 +1891,8 @@ final class DanishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Har links';
   @override
+  String get searchFilterHasTasks => 'Har åbne opgaver';
+  @override
   String get searchFilterType => 'Notetype';
   @override
   String get searchFilterLinksTo => 'Linker til';
@@ -1931,8 +1933,7 @@ final class DanishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR forbinder to ord eller to filtre; mellem et ord og et filter er det '
-      'bare ordet OR. has:task findes endnu ikke: indekset kender ikke '
-      'opgaver.';
+      'bare ordet OR.';
   @override
   String get searchInFolderAction => 'Søg i denne mappe';
   @override

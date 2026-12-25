@@ -318,8 +318,13 @@ void main() {
       expect(parse('has:links').filters.single.kind, FilterKind.hasLinks);
     });
 
+    test('has:task', () {
+      final f = parse('-has:Tasks').filters.single;
+      expect(f.kind, FilterKind.hasTasks);
+      expect(f.label, '-has:task');
+    });
+
     test('has: of something the index does not know is text', () {
-      expect(parse('has:task').filters, isEmpty);
       expect(parse('has:banana').filters, isEmpty);
     });
 

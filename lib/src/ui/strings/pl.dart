@@ -1974,6 +1974,8 @@ final class PolishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ma łącza';
   @override
+  String get searchFilterHasTasks => 'Ma otwarte zadania';
+  @override
   String get searchFilterType => 'Rodzaj notatki';
   @override
   String get searchFilterLinksTo => 'Linkuje do';
@@ -2013,7 +2015,7 @@ final class PolishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR łączy dwa słowa lub dwa filtry; między słowem a filtrem to po prostu '
-      'słowo OR. has:task jeszcze nie jest dostępne: indeks nie zna zadań.';
+      'słowo OR.';
   @override
   String get searchInFolderAction => 'Szukaj w tym folderze';
   @override

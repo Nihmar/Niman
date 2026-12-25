@@ -43,6 +43,7 @@ final class SearchFilterChips extends StatelessWidget {
     FilterKind.modified => Icons.edit_calendar_outlined,
     FilterKind.created => Icons.event_outlined,
     FilterKind.hasLinks => Icons.link,
+    FilterKind.hasTasks => Icons.check_box_outlined,
     FilterKind.linksTo => Icons.call_made,
   };
 }

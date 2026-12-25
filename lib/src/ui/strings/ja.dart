@@ -1720,6 +1720,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'リンクあり';
   @override
+  String get searchFilterHasTasks => '未完了のタスクあり';
+  @override
   String get searchFilterType => 'ノートの種類';
   @override
   String get searchFilterLinksTo => 'リンク先';
@@ -1755,8 +1757,7 @@ final class JapaneseStrings extends Strings {
   String get searchHelpLinksTo => 'そのノートへリンクしているノート';
   @override
   String get searchHelpNotes =>
-      'OR は語と語、またはフィルターとフィルターをつなぎます。語とフィルターの間では、ただの語 OR です。has:task '
-      'はまだ使えません。インデックスがタスクを持っていないためです。';
+      'OR は語と語、またはフィルターとフィルターをつなぎます。語とフィルターの間では、ただの語 OR です。';
   @override
   String get searchInFolderAction => 'このフォルダ内を検索';
   @override

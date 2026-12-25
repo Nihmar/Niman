@@ -1897,6 +1897,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ka lidhje';
   @override
+  String get searchFilterHasTasks => 'Ka detyra të hapura';
+  @override
   String get searchFilterType => 'Lloji i shënimit';
   @override
   String get searchFilterLinksTo => 'Lidhet me';
@@ -1936,8 +1938,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR lidh dy fjalë ose dy filtra; mes një fjale dhe një filtri është '
-      'thjesht fjala OR. has:task nuk është ende i disponueshëm: indeksi nuk i '
-      'njeh detyrat.';
+      'thjesht fjala OR.';
   @override
   String get searchInFolderAction => 'Kërko në këtë dosje';
   @override

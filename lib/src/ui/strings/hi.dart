@@ -1865,6 +1865,8 @@ final class HindiStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'लिंक हैं';
   @override
+  String get searchFilterHasTasks => 'बाकी कार्य हैं';
+  @override
   String get searchFilterType => 'नोट का प्रकार';
   @override
   String get searchFilterLinksTo => 'इससे लिंक करता है';
@@ -1905,8 +1907,7 @@ final class HindiStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR दो शब्दों या दो फ़िल्टरों को जोड़ता है; शब्द और फ़िल्टर के बीच यह '
-      'केवल शब्द OR है। has:task अभी उपलब्ध नहीं है: इंडेक्स कार्यों को नहीं '
-      'जानता।';
+      'केवल शब्द OR है।';
   @override
   String get searchInFolderAction => 'इस फ़ोल्डर में खोजें';
   @override

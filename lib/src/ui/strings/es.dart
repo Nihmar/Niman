@@ -1916,6 +1916,8 @@ final class SpanishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Tiene enlaces';
   @override
+  String get searchFilterHasTasks => 'Tiene tareas pendientes';
+  @override
   String get searchFilterType => 'Tipo de nota';
   @override
   String get searchFilterLinksTo => 'Enlaza a';
@@ -1957,8 +1959,7 @@ final class SpanishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR une dos palabras o dos filtros; entre una palabra y un filtro es '
-      'solo la palabra OR. has:task aún no está disponible: el índice no '
-      'conoce las tareas.';
+      'solo la palabra OR.';
   @override
   String get searchInFolderAction => 'Buscar en esta carpeta';
   @override

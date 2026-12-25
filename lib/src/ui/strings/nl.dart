@@ -1934,6 +1934,8 @@ final class DutchStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Heeft links';
   @override
+  String get searchFilterHasTasks => 'Heeft open taken';
+  @override
   String get searchFilterType => 'Soort notitie';
   @override
   String get searchFilterLinksTo => 'Linkt naar';
@@ -1974,8 +1976,7 @@ final class DutchStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR verbindt twee woorden of twee filters; tussen een woord en een '
-      'filter is het gewoon het woord OR. has:task is er nog niet: de index '
-      'kent geen taken.';
+      'filter is het gewoon het woord OR.';
   @override
   String get searchInFolderAction => 'Zoeken in deze map';
   @override

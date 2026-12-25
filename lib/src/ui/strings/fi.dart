@@ -1902,6 +1902,8 @@ final class FinnishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Sisältää linkkejä';
   @override
+  String get searchFilterHasTasks => 'Sisältää avoimia tehtäviä';
+  @override
   String get searchFilterType => 'Muistiinpanon tyyppi';
   @override
   String get searchFilterLinksTo => 'Linkittää kohteeseen';
@@ -1942,8 +1944,7 @@ final class FinnishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR yhdistää kaksi sanaa tai kaksi suodatinta; sanan ja suodattimen '
-      'välissä se on vain sana OR. has:task ei ole vielä käytettävissä: '
-      'hakemisto ei tunne tehtäviä.';
+      'välissä se on vain sana OR.';
   @override
   String get searchInFolderAction => 'Hae tästä kansiosta';
   @override

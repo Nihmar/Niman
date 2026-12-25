@@ -1962,6 +1962,8 @@ final class GreekStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Έχει συνδέσμους';
   @override
+  String get searchFilterHasTasks => 'Έχει ανοιχτές εργασίες';
+  @override
   String get searchFilterType => 'Είδος σημείωσης';
   @override
   String get searchFilterLinksTo => 'Συνδέεται με';
@@ -2004,8 +2006,7 @@ final class GreekStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'Το OR ενώνει δύο λέξεις ή δύο φίλτρα· ανάμεσα σε λέξη και φίλτρο είναι '
-      'απλώς η λέξη OR. Το has:task δεν είναι ακόμη διαθέσιμο: το ευρετήριο '
-      'δεν γνωρίζει εργασίες.';
+      'απλώς η λέξη OR.';
   @override
   String get searchInFolderAction => 'Αναζήτηση σε αυτόν τον φάκελο';
   @override
