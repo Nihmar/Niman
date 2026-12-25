@@ -12,11 +12,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/spellcheck/editor_spell_check.dart';
+import 'package:niman/src/spellcheck/spell_checker.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_file_row.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_spelling.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/whiteboard/whiteboard_outline.dart';
@@ -75,6 +78,23 @@ String _file(
   List<Map<String, Object?>> edges = const [],
 ]) => jsonEncode({'nodes': nodes, 'edges': edges});
 
+/// Knows every word but one.
+final class _Wrold implements SpellChecker {
+  const new();
+
+  @override
+  bool get available => true;
+
+  @override
+  bool isCorrect(String word) => word != 'wrold';
+
+  @override
+  List<String> suggest(String word) => const ['world'];
+
+  @override
+  void dispose() {}
+}
+
 /// A whiteboard open in a window of its own, looked at one to one from its
 /// origin unless told otherwise.
 final class _Board {
@@ -87,9 +107,11 @@ final class _Board {
     this.missingNotes = false,
     this.memento = const NoteMemento(canvasX: 0, canvasY: 0, canvasZoom: 1),
     this.text = TextScaler.noScaling,
+    EditorSpellCheck? spell,
   }) {
     services = NoteServices(
       libraryRoot: '/lib',
+      spellCheck: spell,
       features: ValueNotifier(features),
       unsavedTracker: tracker,
       onOpenNote: (path, anchor) => opened.add(path),
@@ -657,6 +679,55 @@ void main() {
       await save(tester);
       expect((await board.read()).nodes, hasLength(3));
       expect(button, findsNothing);
+    });
+  });
+
+  group('the spelling of a card', () {
+    testWidgets('underlines what no dictionary has, and its menu mends '
+        'it', (tester) async {
+      final spell = EditorSpellCheck(createChecker: (_) => const _Wrold());
+      addTearDown(spell.dispose);
+      final board = _Board(
+        tester,
+        _file([
+          {
+            ..._text('a', 32, 128),
+            'text': 'The wrold `wrold`\n[[wrold]] wrold',
+          },
+        ]),
+        spell: spell,
+      );
+      await board.open();
+      await board.click(112, 176);
+      await board.click(112, 176);
+      final field = find.byKey(const Key('whiteboard-inline-field-a'));
+      final text =
+          tester.widget<TextField>(field).controller!
+                as WhiteboardTextController
+            ..selection = const TextSelection.collapsed(offset: 33);
+      // Neither the code nor the link; and the last word is still being typed.
+      expect(text.misspelled, const [TextRange(start: 4, end: 9)]);
+      text.selection = const TextSelection.collapsed(offset: 6);
+      expect(text.misspelled, hasLength(2));
+      await tester.pump();
+      final state = tester.state<EditableTextState>(
+        find.descendant(of: field, matching: find.byType(EditableText)),
+      );
+      final underlined = <String>[];
+      state.renderEditable.text!.visitChildren((span) {
+        if (span is TextSpan &&
+            span.style?.decorationStyle == TextDecorationStyle.wavy) {
+          underlined.add(span.text!);
+        }
+        return true;
+      });
+      expect(underlined, ['wrold', 'wrold']);
+
+      expect(state.showToolbar(), isTrue);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('world'));
+      await tester.pumpAndSettle();
+      expect(text.text, 'The world `wrold`\n[[wrold]] wrold');
     });
   });
 

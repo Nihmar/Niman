@@ -160,6 +160,7 @@ final class WhiteboardSurface extends StatelessWidget {
           onChanged: (text) => controller.write(node.id, text),
           onDone: onEditorDone,
           suggester: services.wikilinkSuggester,
+          spell: services.spellCheck,
         ),
       );
     }

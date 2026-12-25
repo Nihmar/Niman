@@ -4,22 +4,27 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/links/suggester.dart';
+import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_link_options.dart';
 import 'package:niman/src/ui/todo_link_suggestions.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_spelling.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_text_field.dart';
 
 /// Edits a text card's Markdown in a dialog, which closes with the text, or
 /// with null when nothing in it changed.
 final class WhiteboardTextCardDialog extends StatefulWidget {
   /// The dialog editing [text].
-  const new({required this.text, this.suggester, super.key});
+  const new({required this.text, this.suggester, this.spell, super.key});
 
   /// The card's text when it opens.
   final String text;
 
   /// The library the notes of a `[[` link come from; null offers none.
   final WikilinkSuggester? suggester;
+
+  /// The library's spelling; null checks none.
+  final EditorSpellCheck? spell;
 
   @override
   State<WhiteboardTextCardDialog> createState() =>
@@ -29,7 +34,8 @@ final class WhiteboardTextCardDialog extends StatefulWidget {
 /// The open dialog's state.
 final class WhiteboardTextCardDialogState
     extends State<WhiteboardTextCardDialog> {
-  late final TextEditingController _controller = TextEditingController(
+  late final WhiteboardTextController _controller = WhiteboardTextController(
+    spell: widget.spell,
     text: widget.text,
   );
   late final TodoLinkSuggestions _links = TodoLinkSuggestions(

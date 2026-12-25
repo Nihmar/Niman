@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_link_suggestions.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_spelling.dart';
 
 /// A plain field of Markdown whose keys are its own: undo, the arrows and
 /// `Backspace` act on the text, never on the cards around it.
@@ -28,8 +29,8 @@ final class WhiteboardTextField extends StatelessWidget {
     super.key,
   });
 
-  /// The text.
-  final TextEditingController controller;
+  /// The text, and its spelling.
+  final WhiteboardTextController controller;
 
   /// The notes offered while a `[[` link is typed.
   final TodoLinkSuggestions links;
@@ -94,6 +95,22 @@ final class WhiteboardTextField extends StatelessWidget {
   KeyEventResult _keep(FocusNode node, KeyEvent event) =>
       _command ? KeyEventResult.ignored : KeyEventResult.skipRemainingHandlers;
 
+  /// The field's menu, after what the word under the caret could be.
+  Widget _menu(BuildContext context, EditableTextState field) =>
+      AdaptiveTextSelectionToolbar.buttonItems(
+        anchors: field.contextMenuAnchors,
+        buttonItems: [
+          ...controller.menu(
+            replace: (word, by) => field.userUpdateTextEditingValue(
+              field.textEditingValue.replaced(word, by),
+              SelectionChangedCause.toolbar,
+            ),
+            close: field.hideToolbar,
+          ),
+          ...field.contextMenuButtonItems,
+        ],
+      );
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -131,6 +148,7 @@ final class WhiteboardTextField extends StatelessWidget {
                     hintText: AppStrings.whiteboardAddText,
                   ),
               onChanged: (_) => links.edited(),
+              contextMenuBuilder: _menu,
             ),
           ),
         ),

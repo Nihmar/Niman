@@ -5,10 +5,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/links/suggester.dart';
+import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_link_options.dart';
 import 'package:niman/src/ui/todo_link_suggestions.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_spelling.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_text_field.dart';
 
 /// The editor that takes the place of a text card while it is being written;
@@ -26,6 +28,7 @@ final class WhiteboardInlineEditor extends StatefulWidget {
     required this.onChanged,
     required this.onDone,
     this.suggester,
+    this.spell,
     super.key,
   });
 
@@ -44,12 +47,16 @@ final class WhiteboardInlineEditor extends StatefulWidget {
   /// The library the notes of a `[[` link come from; null offers none.
   final WikilinkSuggester? suggester;
 
+  /// The library's spelling; null checks none.
+  final EditorSpellCheck? spell;
+
   @override
   State<WhiteboardInlineEditor> createState() => _WhiteboardInlineEditorState();
 }
 
 final class _WhiteboardInlineEditorState extends State<WhiteboardInlineEditor> {
-  late final TextEditingController _controller = TextEditingController(
+  late final WhiteboardTextController _controller = WhiteboardTextController(
+    spell: widget.spell,
     text: widget.initialText,
   );
   late final TodoLinkSuggestions _links = TodoLinkSuggestions(

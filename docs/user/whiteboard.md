@@ -37,7 +37,9 @@ area it covers, with its name at the corner.
   tap edits the text in place, saving through the library's write path, and
   **Edit** in the bar does the same. While it is written, undo, the arrows and
   `Backspace` act on the text; `[[` offers the library's notes; `Esc`, a tap
-  elsewhere or, on a phone, **Done** ends it.
+  elsewhere or, on a phone, **Done** ends it. The words the library's
+  [spellcheck](editing.md#spellcheck) does not know are underlined, and the
+  menu on one has what it could be and **Add to dictionary**.
 - **Note cards** show the note's title and the start of its text. A note with
   a `type:` in its frontmatter shows its fields first, without its tags and
   the keys Niman keeps for itself. A tap selects one; a second tap opens the

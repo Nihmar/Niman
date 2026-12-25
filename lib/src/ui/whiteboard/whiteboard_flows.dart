@@ -95,6 +95,7 @@ final class WhiteboardFlows {
       builder: (_) => WhiteboardTextCardDialog(
         text: node.text ?? '',
         suggester: ask.services().wikilinkSuggester,
+        spell: ask.services().spellCheck,
       ),
     );
     if (text != null && !ask.gone) {
