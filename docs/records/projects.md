@@ -473,11 +473,13 @@ As built:
 - The templates are never found, nor the notes of a project inside the one asked.
 - The last answers are kept, so a note opened again is drawn at once and asked
   again behind it.
-- A row with two values is in both groups; on a board it is not moved, which would
-  lose the other. Moving a card is the board over a tag's own write.
+- A row with two values is in both groups; moved on a board, the value of the column
+  it leaves is the one that changes, and the others keep the YAML they had. Moving a
+  card is the board over a tag's own write.
 - Its columns are as tall as their cards: a board in a page has no height to
   scroll in.
-- Printed, every shape is a table, and a picture is its name.
+- Printed, every shape is a table. The pictures are read and made small where the
+  library is, before the page: 320 pixels wide, inside the HTML.
 - With Projects off a note is in no project, and a block looks in the library.
 - At a million notes a block of 50 or 500 rows is under a tenth of a second, and
   counts over every one of them under two.

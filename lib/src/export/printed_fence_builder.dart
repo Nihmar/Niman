@@ -2,6 +2,9 @@
 /// of the export, for the PDF drawn as pictures (#1152, #1599).
 library;
 
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
@@ -11,6 +14,7 @@ import 'package:niman/src/markdown/render/markdown_theme.dart';
 
 const String _openBox = '☐';
 const String _doneBox = '☑';
+const double _picture = 120;
 const Color _failed = Color(0xFFE45649);
 
 /// Draws a fence as its [PrintedFence]: the head, then what it lists — the page
@@ -18,13 +22,18 @@ const Color _failed = Color(0xFFE45649);
 /// on: the offscreen layout has none.
 final class PrintedFenceBuilder implements FenceBuilder {
   /// A builder of the fences called [language], over what the export found.
-  const new(this.language, this.fences);
+  /// [pictures] are those of the `view` blocks, decoded: the offscreen layout
+  /// has no frame to wait for one in.
+  const new(this.language, this.fences, {this.pictures = const {}});
 
   /// The name of the fences it draws.
   final String language;
 
   /// The answers, by `fenceKey`.
   final PrintedFences fences;
+
+  /// The pictures, by their bytes.
+  final Map<Uint8List, ui.Image> pictures;
 
   @override
   Widget? build(
@@ -101,27 +110,45 @@ final class PrintedFenceBuilder implements FenceBuilder {
   Widget _table(PrintedView view, MarkdownTheme theme) {
     final bold = theme.body.copyWith(fontWeight: FontWeight.w600);
     final columns = view.counts ? 2 : view.labels.length;
-    TableRow line(List<String> cells, TextStyle style) => TableRow(
+    TableRow line(List<Widget> cells) => TableRow(
       children: [
         for (var at = 0; at < columns; at++)
           Padding(
             padding: theme.tableCellPadding,
-            child: Text(at < cells.length ? cells[at] : '', style: style),
+            child: at < cells.length ? cells[at] : const SizedBox.shrink(),
           ),
       ],
     );
+    TableRow words(List<String> cells, TextStyle style) =>
+        line([for (final cell in cells) Text(cell, style: style)]);
     return Table(
       border: TableBorder(
         horizontalInside: BorderSide(color: theme.tableBorder),
       ),
       children: [
-        if (!view.counts) line(view.labels, bold),
+        if (!view.counts) words(view.labels, bold),
         for (final group in view.groups) ...[
           if (view.counts)
-            line([group.name ?? '', '${group.count}'], theme.body)
+            words([group.name ?? '', '${group.count}'], theme.body)
           else if (group.name case final name?)
-            line(['$name · ${group.count}'], bold),
-          for (final row in group.rows) line(row, theme.body),
+            words(['$name · ${group.count}'], bold),
+          for (final row in group.rows)
+            line([
+              for (final (:text, :picture) in row)
+                if (pictures[picture] case final image?)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: _picture,
+                        maxHeight: _picture,
+                      ),
+                      child: RawImage(image: image),
+                    ),
+                  )
+                else
+                  Text(text, style: theme.body),
+            ]),
         ],
       ],
     );

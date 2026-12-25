@@ -46,13 +46,13 @@ final class ViewRow {
   /// What it holds of the field the block groups by, as written.
   final List<String> groups;
 
-  /// It with [value] in the place of its [groups].
-  ViewRow inGroup(String value) => ViewRow(
+  /// It in [groups].
+  ViewRow inGroups(List<String> groups) => ViewRow(
     path: path,
     title: title,
     cells: cells,
     modified: modified,
-    groups: [value],
+    groups: groups,
   );
 }
 

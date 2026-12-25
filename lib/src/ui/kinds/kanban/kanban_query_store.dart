@@ -23,8 +23,14 @@ abstract interface class KanbanQueryStore {
   Future<QueryNotes> notes(KanbanQuery query);
 
   /// Writes [value] as the [field] of the note at [path], or takes the field
-  /// away when it is null: one note write, the history of the note kept.
-  Future<void> setField(String path, String field, String? value);
+  /// away when it is null: one note write, the history of the note kept. Of a
+  /// field with several values only the one written [from] changes.
+  Future<void> setField(
+    String path,
+    String field,
+    String? value, {
+    String? from,
+  });
 
   /// Fires when the index changed: the notes may have moved.
   Stream<void> get changes;
@@ -71,7 +77,12 @@ final class SessionQueryStore implements KanbanQueryStore {
   }
 
   @override
-  Future<void> setField(String path, String field, String? value) async {
+  Future<void> setField(
+    String path,
+    String field,
+    String? value, {
+    String? from,
+  }) async {
     final ops = session.ops;
     final root = session.root;
     if (ops == null || root == null) return;
@@ -83,7 +94,7 @@ final class SessionQueryStore implements KanbanQueryStore {
     await tracker?.saveUnder(absolute);
     final moved = await ops.editNote(
       path,
-      (text) => withQueryField(text, field, value),
+      (text) => withQueryField(text, field, value, from: from),
       editSession: ++_editSessions,
     );
     if (!moved) return;

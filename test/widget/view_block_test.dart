@@ -168,8 +168,28 @@ void main() {
     await drag.up();
     await tester.pumpAndSettle();
     expect(card(AppStrings.novelDraft), findsOneWidget);
-    // One with two values is in both, and stays.
+    // One with two values is in both, and only the one it is taken from goes.
+    Finder never(String name) => find.descendant(
+      of: column(name),
+      matching: key('view-card-Tides/Never.md'),
+    );
     expect(key('view-card-Tides/Never.md'), findsNWidgets(2));
+    await tester.tap(
+      find.descendant(
+        of: column(AppStrings.novelIdea),
+        matching: key('view-move-Tides/Never.md'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(key('view-move-to-${AppStrings.novelRevision}'));
+    await tester.pumpAndSettle();
+    expect(never(AppStrings.novelIdea), findsNothing);
+    expect(never(AppStrings.novelRevision), findsOneWidget);
+    expect(never(AppStrings.novelDraft), findsOneWidget);
+    expect(
+      await session.readNote('Tides/Never.md'),
+      contains('status: [${AppStrings.novelRevision}, Draft]'),
+    );
   }, variant: const TargetPlatformVariant({TargetPlatform.linux}));
 
   testWidgets('cards and counts', (tester) async {

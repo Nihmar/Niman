@@ -3,9 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/core/logging.dart';
-import 'package:niman/src/links/embed_path.dart';
-import 'package:niman/src/links/parser.dart';
-import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/ui/kinds/kanban/kanban_query_store.dart';
 import 'package:niman/src/ui/projects/overview/overview_parts.dart';
 import 'package:niman/src/ui/projects/overview/overview_series.dart';
@@ -20,7 +17,8 @@ import 'package:niman/src/ui/views/view_table.dart';
 import 'package:niman/src/ui/views/view_timeline.dart';
 import 'package:niman/src/views/view_answer.dart';
 import 'package:niman/src/views/view_block.dart';
-import 'package:path/path.dart' as p;
+import 'package:niman/src/views/view_grouping.dart';
+import 'package:niman/src/views/view_picture_path.dart';
 
 /// A `view` fence drawn as the notes it asks for (#1599).
 ///
@@ -70,7 +68,7 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
 
   /// The cards moved here that the index has not read again: where to, and
   /// when it had seen the note change. A card keeps its new place until then.
-  final Map<String, ({String value, DateTime was})> _moved = {};
+  final Map<String, ({List<String> groups, DateTime was})> _moved = {};
 
   ProjectSheets get _sheets => widget.sheets;
 
@@ -144,15 +142,21 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
     _reading = false;
   }
 
-  Future<void> _move(ViewRow row, String value) async {
+  Future<void> _move(ViewRow row, String from, String value) async {
     final store = ProviderScope.containerOf(
       context,
       listen: false,
     ).read(kanbanQueryStoreProvider);
     if (store == null) return;
-    setState(() => _moved[row.path] = (value: value, was: row.modified));
+    final groups = movedGroups(row.groups, from, value);
+    setState(() => _moved[row.path] = (groups: groups, was: row.modified));
     try {
-      await store.setField(row.path, _block.group!, value);
+      await store.setField(
+        row.path,
+        _block.group!,
+        value,
+        from: groupWritten(row.groups, from),
+      );
     } on Object catch (error) {
       const AppLogger(name: 'views').warning('"${row.path}" not moved: $error');
       _moved.remove(row.path);
@@ -164,19 +168,8 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
     if (mounted) _read();
   }
 
-  /// The file of the picture [value] names in the note of [row].
-  Future<String?> _picture(ViewRow row, String value) async {
-    final session = _sheets.state.session;
-    final root = session.root;
-    if (root == null) return null;
-    final target = switch (wholeLinkOf(value)) {
-      WikiLink(:final ref) => ref.target,
-      MarkdownLink(:final href) => href,
-      null => value,
-    };
-    final note = p.join(root, p.joinAll(row.path.split('/')));
-    return await resolveEmbedPath(target, note, root, await session.linkSource);
-  }
+  Future<String?> _picture(ViewRow row, String value) =>
+      viewPicturePath(_sheets.state.session, row, value);
 
   VoidCallback? _tapSource(int line) {
     final tap = widget.onTapSource;
@@ -189,7 +182,7 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
     final failed = _block.errors.isNotEmpty;
     final answer = _answer?.placed(
       (row) => switch (_moved[row.path]) {
-        final move? => row.inGroup(move.value),
+        final move? => row.inGroups(move.groups),
         null => row,
       },
     );
@@ -254,7 +247,7 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
       answer: answer,
       onOpen: _sheets.openNote,
       picture: _picture,
-      onMove: (row, value) => unawaited(_move(row, value)),
+      onMove: (row, from, value) => unawaited(_move(row, from, value)),
     ),
     ViewShow.counts => ViewCounts(answer: answer),
     ViewShow.progress => Padding(

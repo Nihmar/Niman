@@ -65,7 +65,12 @@ final class _FakeStore implements KanbanQueryStore {
   Stream<void> get changes => _changes.stream;
 
   @override
-  Future<void> setField(String path, String field, String? value) async {
+  Future<void> setField(
+    String path,
+    String field,
+    String? value, {
+    String? from,
+  }) async {
     if (failing) throw StateError('disk full');
     final error = failure;
     if (error != null) throw error;

@@ -5,6 +5,10 @@ import 'package:niman/src/ui/views/view_card.dart';
 import 'package:niman/src/ui/views/view_table.dart';
 import 'package:niman/src/views/view_answer.dart';
 
+/// A card in hand, and the column it was taken from: one with several values is
+/// in several.
+typedef _Taken = ({ViewRow row, ViewGroup from});
+
 /// The notes of a `view` block as a board (#1599): a column for each value of
 /// the field it groups by, side by side. A card is moved as on a board over a
 /// tag — held and dropped on another column, or from its ⋮ — and moving it
@@ -28,8 +32,9 @@ final class ViewColumns extends StatelessWidget {
   /// Finds a picture.
   final ViewPicture picture;
 
-  /// Writes a value in the note of a row.
-  final void Function(ViewRow row, String value) onMove;
+  /// Writes a value in the note of a row, in the place of the one the row has
+  /// in the column it was taken from.
+  final void Function(ViewRow row, String from, String value) onMove;
 
   static const double _width = 220;
 
@@ -53,10 +58,11 @@ final class ViewColumns extends StatelessWidget {
   Widget _column(BuildContext context, ViewGroup group) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return DragTarget<ViewRow>(
+    return DragTarget<_Taken>(
       onWillAcceptWithDetails: (details) =>
-          group.name.isNotEmpty && !group.rows.contains(details.data),
-      onAcceptWithDetails: (details) => onMove(details.data, group.value),
+          group.name.isNotEmpty && group.name != details.data.from.name,
+      onAcceptWithDetails: (details) =>
+          onMove(details.data.row, details.data.from.value, group.value),
       builder: (context, hovering, _) => Container(
         key: Key('view-column-${group.name}'),
         width: _width,
@@ -96,8 +102,6 @@ final class ViewColumns extends StatelessWidget {
   }
 
   Widget _card(BuildContext context, ViewGroup group, ViewRow row) {
-    // One of several values has no one place: moving it would lose the others.
-    final movable = row.groups.length < 2;
     final card = ViewCard(
       row: row,
       answer: answer,
@@ -106,9 +110,8 @@ final class ViewColumns extends StatelessWidget {
       trailing: PopupMenuButton<String>(
         key: Key('view-move-${row.path}'),
         tooltip: AppStrings.kanbanCardActions,
-        enabled: movable,
         icon: const Icon(Icons.more_vert, size: 18),
-        onSelected: (value) => onMove(row, value),
+        onSelected: (value) => onMove(row, group.value, value),
         itemBuilder: (context) => [
           menuItem<String>(
             context,
@@ -126,9 +129,8 @@ final class ViewColumns extends StatelessWidget {
         ],
       ),
     );
-    if (!movable) return card;
-    return LongPressDraggable<ViewRow>(
-      data: row,
+    return LongPressDraggable<_Taken>(
+      data: (row: row, from: group),
       feedback: Material(
         elevation: 6,
         borderRadius: BorderRadius.circular(12),

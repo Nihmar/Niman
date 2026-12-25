@@ -1,5 +1,7 @@
 // #1599: a `view` block — what its lines ask, what the index answers, and the
 // page it is printed on.
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/export/export_sources.dart';
@@ -267,7 +269,7 @@ void main() {
         expect(none.head, AppStrings.manuscriptWords);
         expect(printedView(none).empty, AppStrings.viewNoProject);
         expect(printedView(words).groups.single.rows.single, [
-          AppStrings.wordCount(1240),
+          (text: AppStrings.wordCount(1240), picture: null),
         ]);
         expect(printedView(days).labels, hasLength(2));
       },
@@ -277,7 +279,13 @@ void main() {
       final cards = await ask(
         'find: type:character\nshow: cards\nfields: portrait, role',
       );
-      expect(cards.rows.single.cells.first.picture, 'ilde.png');
+      final cell = cards.rows.single.cells.first;
+      expect(cell.picture, 'ilde.png');
+      final png = Uint8List.fromList([1, 2, 3]);
+      final printed = printedView(cards, pictures: {cell: png});
+      expect(printed.pictures, [png]);
+      expect(printed.toHtml(), contains('src="data:image/png;base64,AQID"'));
+      expect(printedView(cards).toHtml(), isNot(contains('<img')));
     });
 
     test('is kept for the next time it is drawn', () async {
