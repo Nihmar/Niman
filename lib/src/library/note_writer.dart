@@ -183,6 +183,39 @@ final class NoteWriter {
     return run;
   }
 
+  /// Runs [write], which writes the notes at [paths] by itself, in a turn of
+  /// each: after the saves of them asked for before it, and before the ones
+  /// asked for after (#1653). What it reads of them is what the last save left.
+  ///
+  /// The turns are all asked for at once, so two of these over the same notes
+  /// cannot wait on each other. [write] must not wait on a save of one of them:
+  /// that save waits for it.
+  Future<T> inTurns<T>(
+    Iterable<String> paths,
+    Future<T> Function() write,
+  ) async {
+    final done = Completer<void>();
+    final reached = <Future<void>>[];
+    for (final path in paths.toSet()) {
+      final mine = Completer<void>();
+      reached.add(mine.future);
+      unawaited(
+        _inTurn(path, () {
+          mine.complete();
+          return done.future;
+        }).onError<Object>((error, trace) {
+          if (!mine.isCompleted) mine.completeError(error, trace);
+        }),
+      );
+    }
+    try {
+      await Future.wait(reached);
+      return await write();
+    } finally {
+      done.complete();
+    }
+  }
+
   /// How many times [rewrite] starts over on a note that keeps changing.
   static const int rewriteTries = 5;
 

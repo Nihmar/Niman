@@ -393,6 +393,7 @@ final class NoteOps implements NoteOperations {
     root: root,
     dao: _dao,
     indexer: indexer,
+    writer: writer,
     serialize: _synchronized,
     hint: _hint,
     find: _mustFind,

@@ -61,7 +61,9 @@ short setup dialog: pick the library from the ones you have open
   shows its checklist (up to 100 rows, scrollable) and a
   `type: shopping-list` note the same, each row's quantity folded into
   its text. Tap a row to toggle the item — with the app closed. **"+"**
-  adds an item from a home-screen dialog.
+  adds an item from a home-screen dialog. A note saved by the app while a
+  row is written is read again, so the edit is kept; only a save in the
+  same instant as the write can still be lost.
 - **Tap the note:** opens it in the app.
 
 ## Niman Study

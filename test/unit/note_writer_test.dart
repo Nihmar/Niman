@@ -125,6 +125,54 @@ void main() {
     });
   });
 
+  group('inTurns (#1653)', () {
+    test('waits for the saves asked for before it, and holds the ones asked '
+        'for after', () async {
+      final gate = Completer<void>();
+      final before = writer.save('a.md', (int index) async {
+        if (index > 0) return null;
+        await gate.future;
+        return utf8.encode('saved');
+      });
+      final found = writer.inTurns(['a.md', 'b.md'], () async {
+        final text = read('a.md');
+        await File(p.join(root.path, 'a.md')).writeAsString('$text, added');
+        return text;
+      });
+      final after = writer.rewrite(
+        'a.md',
+        (text) => '$text, rewritten',
+        read: (rel) async {
+          await found;
+          return read(rel);
+        },
+      );
+      gate.complete();
+      await before;
+      expect(await found, 'saved');
+      await after;
+      expect(read('a.md'), 'saved, added, rewritten');
+    });
+
+    test('two over the same notes do not wait on each other', () async {
+      final order = <int>[];
+      await Future.wait([
+        writer.inTurns(['a.md', 'b.md'], () async => order.add(1)),
+        writer.inTurns(['b.md', 'a.md', 'b.md'], () async => order.add(2)),
+      ]);
+      expect(order, [1, 2]);
+    });
+
+    test('a write that fails lets the note go', () async {
+      await expectLater(
+        writer.inTurns(['a.md'], () async => throw StateError('disk full')),
+        throwsStateError,
+      );
+      await writer.save('a.md', 'later');
+      expect(read('a.md'), 'later');
+    });
+  });
+
   group('tidy', () {
     test('tidies the note as its last save left it', () async {
       await writer.save('a.md', '#  Heading   \n\n\n\ntext  ');

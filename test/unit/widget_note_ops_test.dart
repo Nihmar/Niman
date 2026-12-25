@@ -225,6 +225,74 @@ void main() {
       expect(saves, isEmpty);
     });
 
+    group('a note saved after the tap read it (#1653)', () {
+      late File list;
+
+      /// Reads the note, then has the app save [text] once.
+      Future<String?> Function(String, String) savedAfter(String text) {
+        var saved = false;
+        return (root, note) async {
+          final read = await readNoteText(root, note);
+          if (!saved) {
+            saved = true;
+            await list.writeAsString(text);
+          }
+          return read;
+        };
+      }
+
+      setUp(() {
+        list = File(p.join(root.path, 'List.md'))
+          ..writeAsStringSync('---\ntype: list\n---\n- [ ] milk\n');
+      });
+
+      test('a toggle keeps the edit', () async {
+        const edited = '---\ntype: list\n---\n- [ ] milk\n- [ ] bread\n';
+        expect(
+          await toggleWidgetNoteRow(
+            toggleUri(3),
+            readNote: savedAfter(edited),
+            updater: recorder(),
+          ),
+          isTrue,
+        );
+        expect(
+          list.readAsStringSync(),
+          '---\ntype: list\n---\n- [x] milk\n- [ ] bread\n',
+        );
+      });
+
+      test('a toggle leaves alone another item come to its line', () async {
+        const edited = '---\ntype: list\n---\n- [ ] bread\n- [ ] milk\n';
+        expect(
+          await toggleWidgetNoteRow(
+            toggleUri(3),
+            readNote: savedAfter(edited),
+            updater: recorder(),
+          ),
+          isFalse,
+        );
+        expect(list.readAsStringSync(), edited);
+      });
+
+      test('an item added keeps the edit', () async {
+        const edited = '---\ntype: list\n---\n- [ ] milk\n- [ ] bread\n';
+        final uri = toggleUri(3);
+        expect(
+          await addWidgetNoteRow(
+            uri.replace(
+              host: 'note-row-add',
+              queryParameters: {...uri.queryParameters, 'text': 'eggs'},
+            ),
+            readNote: savedAfter(edited),
+            updater: recorder(),
+          ),
+          isTrue,
+        );
+        expect(list.readAsStringSync(), '$edited- [ ] eggs\n');
+      });
+    });
+
     test('a stale line fails quiet', () async {
       File(p.join(root.path, 'List.md'))
           .writeAsStringSync('---\ntype: list\n---\n- [ ] milk\n');

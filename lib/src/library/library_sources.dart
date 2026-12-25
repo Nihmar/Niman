@@ -146,6 +146,7 @@ final class LibrarySources {
     return ReplaceRunner(
       db,
       root,
+      inTurns: ops()?.writer.inTurns,
       onNotesReindexed: (paths) => indexer.rescanFiles(root, paths),
       historyRequest: history == null
           ? null

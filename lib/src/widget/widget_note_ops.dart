@@ -77,6 +77,43 @@ Future<void> writeNoteText(String root, String notePath, String content) async {
   await writeFileAtomically(File(p.join(root, notePath)), utf8.encode(content));
 }
 
+/// How many times [_changeNote] starts over on a note that keeps changing.
+const int _changeTries = 3;
+
+/// Writes what [change] makes of the note at [notePath] in [root], and answers
+/// the text written; null when [change] refuses it, or the note is missing.
+///
+/// A widget's tap runs in an isolate of its own, away from the app's
+/// `NoteWriter`: the note is read again right before the write, and [change]
+/// asked anew when it is another (#1653). An app save that lands during the
+/// write itself is not seen.
+Future<String?> _changeNote(
+  String root,
+  String notePath,
+  Future<String?> Function(String content) change, {
+  required String op,
+  Future<String?> Function(String root, String notePath)? readNote,
+  Future<void> Function(String root, String notePath, String content)?
+  writeNote,
+}) async {
+  const log = AppLogger(name: 'widgets');
+  final read = readNote ?? readNoteText;
+  for (var tried = 0; tried < _changeTries; tried++) {
+    final content = await read(root, notePath);
+    if (content == null) {
+      log.warning('$op: note missing');
+      return null;
+    }
+    final updated = await change(content);
+    if (updated == null) return null;
+    if (await read(root, notePath) != content) continue;
+    await (writeNote ?? writeNoteText)(root, notePath, updated);
+    return updated;
+  }
+  log.warning('$op: the note kept changing');
+  return null;
+}
+
 /// The payload for the note at [notePath] in [root] from [content]
 /// (excerpt, checklist rows or `missing` when the file is gone).
 /// [theme] wears the app theme (absent in old callers: the widget
@@ -181,34 +218,40 @@ Future<bool> toggleWidgetNoteRow(
     return false;
   }
   try {
-    final read = readNote ?? readNoteText;
-    final content = await read(target.library, target.note);
-    if (content == null) {
-      const AppLogger(name: 'widgets').warning('note-row toggle: note missing');
-      return false;
-    }
-    final features = await (readFeatures ?? readWidgetFeatures)(target.library);
-    // A list whose kind is off is drawn as plain text: no row to flip.
-    if (isListNoteOff(content, features)) {
-      const AppLogger(name: 'widgets')
-          .warning('note-row toggle: the list kind is off');
-      return false;
-    }
-    ListItem? item;
-    for (final it in parseListItems(content)) {
-      if (it.line == target.line) {
-        item = it;
-        break;
-      }
-    }
-    if (item == null) {
-      const AppLogger(name: 'widgets')
-          .warning('note-row toggle: line ${target.line} is no longer an item');
-      return false;
-    }
-    final updated = flipListItem(content, item);
-    final write = writeNote ?? writeNoteText;
-    await write(target.library, target.note, updated);
+    late Features features;
+    ListItem? tapped;
+    final updated = await _changeNote(
+      target.library,
+      target.note,
+      (content) async {
+        features = await (readFeatures ?? readWidgetFeatures)(target.library);
+        // A list whose kind is off is drawn as plain text: no row to flip.
+        if (isListNoteOff(content, features)) {
+          const AppLogger(name: 'widgets')
+              .warning('note-row toggle: the list kind is off');
+          return null;
+        }
+        final item = parseListItems(content)
+            .where((item) => item.line == target.line)
+            .firstOrNull;
+        // Asked again of a note saved meanwhile, the line may hold another
+        // item by now: that one was not tapped.
+        final first = tapped ??= item;
+        if (item == null ||
+            item.text != first!.text ||
+            item.checked != first.checked) {
+          const AppLogger(name: 'widgets').warning(
+            'note-row toggle: line ${target.line} is no longer the item',
+          );
+          return null;
+        }
+        return flipListItem(content, item);
+      },
+      op: 'note-row toggle',
+      readNote: readNote,
+      writeNote: writeNote,
+    );
+    if (updated == null) return false;
     await _pushNoteWidget(
       target.id,
       target.library,
@@ -284,21 +327,24 @@ Future<bool> addWidgetNoteRow(
     return false;
   }
   try {
-    final read = readNote ?? readNoteText;
-    final content = await read(target.library, target.note);
-    if (content == null) {
-      const AppLogger(name: 'widgets').warning('note-row add: note missing');
-      return false;
-    }
-    final features = await (readFeatures ?? readWidgetFeatures)(target.library);
-    if (!isListNoteContent(content, features)) {
-      const AppLogger(name: 'widgets')
-          .warning('note-row add: note is no longer a list');
-      return false;
-    }
-    final updated = appendListItem(content, target.text.trim());
-    final write = writeNote ?? writeNoteText;
-    await write(target.library, target.note, updated);
+    late Features features;
+    final updated = await _changeNote(
+      target.library,
+      target.note,
+      (content) async {
+        features = await (readFeatures ?? readWidgetFeatures)(target.library);
+        if (!isListNoteContent(content, features)) {
+          const AppLogger(name: 'widgets')
+              .warning('note-row add: note is no longer a list');
+          return null;
+        }
+        return appendListItem(content, target.text.trim());
+      },
+      op: 'note-row add',
+      readNote: readNote,
+      writeNote: writeNote,
+    );
+    if (updated == null) return false;
     await _pushNoteWidget(
       target.id,
       target.library,

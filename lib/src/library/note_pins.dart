@@ -71,10 +71,14 @@ final class NotePins {
       final file = File(_abs(path));
       // The head of the note, not the note: off the UI isolate, the rest
       // of the file copied behind the edited frontmatter as it is.
-      final head = await editFrontmatterKeyOnIsolate(
-        file.path,
-        'pinned',
-        pinned ? 'true' : null,
+      // In the note's turn: a save of it that is running lands first (#1653).
+      final head = await writer.inTurns(
+        [path],
+        () => editFrontmatterKeyOnIsolate(
+          file.path,
+          'pinned',
+          pinned ? 'true' : null,
+        ),
       );
       if (head == null) return row;
       hint(path, SyncOpKind.changed);
