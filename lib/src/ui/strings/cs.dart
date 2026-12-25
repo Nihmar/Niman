@@ -1942,6 +1942,11 @@ final class CzechStrings extends Strings {
   String get searchHelpDates =>
       'Změněno nebo vytvořeno: rok, měsíc nebo den, s > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'poznámky podle čísla nebo data ve vlastnosti, také 18..30';
+  @override
+  String get searchHelpSort => 'v pořadí vlastnosti; s minusem největší první';
+  @override
   String get searchHelpLinks => 'Má odkaz na jinou poznámku';
   @override
   String get searchHelpType => 'Poznámky tohoto druhu';

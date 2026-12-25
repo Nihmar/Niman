@@ -1107,6 +1107,8 @@ final class AppStrings {
   static String get searchHelpField => _s.searchHelpField;
   static String get searchHelpFolder => _s.searchHelpFolder;
   static String get searchHelpDates => _s.searchHelpDates;
+  static String get searchHelpCompare => _s.searchHelpCompare;
+  static String get searchHelpSort => _s.searchHelpSort;
   static String get searchHelpLinks => _s.searchHelpLinks;
   static String get searchHelpType => _s.searchHelpType;
   static String get searchHelpLinksTo => _s.searchHelpLinksTo;

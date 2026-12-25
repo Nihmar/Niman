@@ -1934,6 +1934,13 @@ final class BasqueStrings extends Strings {
   String get searchHelpDates =>
       'Aldatua edo sortua: urtea, hilabetea edo eguna, > < >= <= erabiliz';
   @override
+  String get searchHelpCompare =>
+      'oharrak propietate bateko zenbakiaren edo dataren arabera, 18..30 ere '
+      'bai';
+  @override
+  String get searchHelpSort =>
+      'propietate baten ordenan; minusarekin, handienak lehenik';
+  @override
   String get searchHelpLinks => 'Beste ohar baterako esteka du';
   @override
   String get searchHelpType => 'Mota horretako oharrak';

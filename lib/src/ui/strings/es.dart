@@ -1943,6 +1943,12 @@ final class SpanishStrings extends Strings {
   String get searchHelpDates =>
       'Modificada o creada: un año, un mes o un día, con > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notas por el número o la fecha de una propiedad, también 18..30';
+  @override
+  String get searchHelpSort =>
+      'en el orden de una propiedad; con el menos, primero los mayores';
+  @override
   String get searchHelpLinks => 'Tiene un enlace a otra nota';
   @override
   String get searchHelpType => 'Notas de ese tipo';

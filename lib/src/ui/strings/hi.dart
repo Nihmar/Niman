@@ -1891,6 +1891,12 @@ final class HindiStrings extends Strings {
   String get searchHelpDates =>
       'बदला या बनाया गया: वर्ष, महीना या दिन, > < >= <= के साथ';
   @override
+  String get searchHelpCompare =>
+      'किसी गुण की संख्या या तारीख के अनुसार नोट, 18..30 भी';
+  @override
+  String get searchHelpSort =>
+      'किसी गुण के क्रम में; ऋण चिह्न के साथ सबसे बड़े पहले';
+  @override
   String get searchHelpLinks => 'दूसरे नोट का लिंक है';
   @override
   String get searchHelpType => 'उस प्रकार के नोट';

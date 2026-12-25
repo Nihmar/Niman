@@ -1909,6 +1909,12 @@ final class HungarianStrings extends Strings {
   String get searchHelpDates =>
       'Módosítva vagy létrehozva: év, hónap vagy nap, > < >= <= jelekkel';
   @override
+  String get searchHelpCompare =>
+      'jegyzetek egy tulajdonság száma vagy dátuma szerint, 18..30 is';
+  @override
+  String get searchHelpSort =>
+      'egy tulajdonság sorrendjében; mínusszal a legnagyobbak elöl';
+  @override
   String get searchHelpLinks => 'Hivatkozik egy másik jegyzetre';
   @override
   String get searchHelpType => 'Ilyen típusú jegyzetek';

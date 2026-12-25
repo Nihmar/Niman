@@ -1980,6 +1980,11 @@ final class BosnianStrings extends Strings {
   String get searchHelpDates =>
       'Promijenjeno ili kreirano: godina, mjesec ili dan, uz > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'bilješke prema broju ili datumu u svojstvu, i 18..30';
+  @override
+  String get searchHelpSort => 'redoslijedom svojstva; s minusom prvo najveće';
+  @override
   String get searchHelpLinks => 'Ima vezu na drugu bilješku';
   @override
   String get searchHelpType => 'Bilješke te vrste';

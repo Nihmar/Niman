@@ -1906,6 +1906,12 @@ final class EstonianStrings extends Strings {
   String get searchHelpDates =>
       'Muudetud või loodud: aasta, kuu või päev, märkidega > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'märkmed omaduse arvu või kuupäeva järgi, ka 18..30';
+  @override
+  String get searchHelpSort =>
+      'omaduse järjekorras; miinusega suurimad eespool';
+  @override
   String get searchHelpLinks => 'Sisaldab linki teisele märkmele';
   @override
   String get searchHelpType => 'Seda liiki märkmed';

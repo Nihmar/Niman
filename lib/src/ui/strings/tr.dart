@@ -1878,6 +1878,12 @@ final class TurkishStrings extends Strings {
   String get searchHelpDates =>
       'Değiştirilmiş veya oluşturulmuş: yıl, ay veya gün, > < >= <= ile';
   @override
+  String get searchHelpCompare =>
+      'bir özellikteki sayıya veya tarihe göre notlar, 18..30 da olur';
+  @override
+  String get searchHelpSort =>
+      'bir özelliğin sırasıyla; eksi ile önce en büyükler';
+  @override
   String get searchHelpLinks => 'Başka bir nota bağlantısı var';
   @override
   String get searchHelpType => 'Bu türdeki notlar';

@@ -1976,6 +1976,11 @@ final class SerbianStrings extends Strings {
   String get searchHelpDates =>
       'Измењено или направљено: година, месец или дан, уз > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'белешке према броју или датуму у својству, и 18..30';
+  @override
+  String get searchHelpSort => 'редоследом својства; са минусом прво највеће';
+  @override
   String get searchHelpLinks => 'Има везу на другу белешку';
   @override
   String get searchHelpType => 'Белешке те врсте';

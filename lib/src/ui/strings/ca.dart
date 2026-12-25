@@ -1944,6 +1944,12 @@ final class CatalanStrings extends Strings {
   String get searchHelpDates =>
       'Modificada o creada: un any, un mes o un dia, amb > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notes pel nombre o la data d’una propietat, també 18..30';
+  @override
+  String get searchHelpSort =>
+      'en l’ordre d’una propietat; amb el menys, primer els més grans';
+  @override
   String get searchHelpLinks => 'Té un enllaç a una altra nota';
   @override
   String get searchHelpType => "Notes d'aquest tipus";

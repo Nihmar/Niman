@@ -1045,6 +1045,10 @@ abstract base class Strings {
   String get searchHelpField;
   String get searchHelpFolder;
   String get searchHelpDates;
+
+  /// What a property is worth, in the search (#1598).
+  String get searchHelpCompare;
+  String get searchHelpSort;
   String get searchHelpLinks;
   String get searchHelpType;
   String get searchHelpLinksTo;

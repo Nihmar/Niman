@@ -1922,6 +1922,12 @@ final class AlbanianStrings extends Strings {
   String get searchHelpDates =>
       'Ndryshuar ose krijuar: një vit, një muaj ose një ditë, me > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'shënime sipas numrit ose datës në një veti, edhe 18..30';
+  @override
+  String get searchHelpSort =>
+      'sipas radhës së një vetie; me minus, më të mëdhatë të parat';
+  @override
   String get searchHelpLinks => 'Ka një lidhje me një shënim tjetër';
   @override
   String get searchHelpType => 'Shënime të këtij lloji';

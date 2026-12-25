@@ -207,16 +207,21 @@ final class CompiledQuery {
           'SELECT $_hitColumns '
           'FROM notes_fts CROSS JOIN notes ON notes.id = notes_fts.rowid '
           'WHERE notes_fts MATCH $matchRef$conditions '
-          'ORDER BY ${_by(order).sql} LIMIT ${args.add(limit)}',
+          'ORDER BY ${_over(order, args)} LIMIT ${args.add(limit)}',
       args: args.values,
     );
   }
+
+  /// The order over rows found by their words: the one the query asks for, or
+  /// else [order].
+  String _over(SearchOrder order, SqlArgs args) =>
+      query.sort?.over(args) ?? _by(order).sql;
 
   /// The notes that hold a form of each word, in [order], at most [limit]:
   /// what by date or by name stands for [ordered] when the query has stems
   /// ([stemmed]), the notes with the words as written among them.
   QueryStatement stemmedOrdered(SearchOrder order, {required int limit}) =>
-      stemmed!.ordered(_hitColumns, _by(order).sql, limit: limit);
+      stemmed!.ordered(_hitColumns, (args) => _over(order, args), limit: limit);
 
   static String _upTo(int? upTo, SqlArgs args) =>
       upTo == null ? '' : ' AND notes_fts.rowid <= ${args.add(upTo)}';
@@ -288,6 +293,44 @@ final class CompiledQuery {
           'WHERE notes.is_dir = 0'
           '$texts$conditions$cursor '
           'ORDER BY ${by.sql} LIMIT ${args.add(limit)}',
+      args: args.values,
+    );
+  }
+
+  /// The notes of a query of filters, in the order it asks for (`sort:`):
+  /// [limit] of those that have what it orders by, after the first [skip]; with
+  /// [lacking], of those that do not, by path, after the one at [path].
+  // ponytail: a page past the first walks those before it again; a keyset over
+  // the three columns of a value if lists of a hundred thousand are scrolled.
+  QueryStatement sorted({
+    required int limit,
+    bool lacking = false,
+    int skip = 0,
+    String? path,
+    bool textOnly = false,
+    bool whiteboards = false,
+  }) {
+    final args = SqlArgs();
+    final sort = query.sort!;
+    final texts = _texts(only: textOnly, whiteboards: whiteboards);
+    final conditions = _where(args);
+    if (lacking) {
+      final after = path == null ? '' : ' AND notes.path > ${args.add(path)}';
+      return (
+        sql:
+            'SELECT $_hitColumns FROM notes '
+            'WHERE notes.is_dir = 0 AND ${sort.lacking(args)}'
+            '$texts$conditions$after '
+            'ORDER BY notes.path LIMIT ${args.add(limit)}',
+        args: args.values,
+      );
+    }
+    final (:from, :where, :by) = sort.having(args);
+    return (
+      sql:
+          'SELECT $_hitColumns FROM $from '
+          'WHERE notes.is_dir = 0 AND $where$texts$conditions '
+          'ORDER BY $by LIMIT ${args.add(limit)} OFFSET ${args.add(skip)}',
       args: args.values,
     );
   }

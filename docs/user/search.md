@@ -191,9 +191,11 @@ text.
 | `status:draft` or `status = draft` | notes whose frontmatter says it |
 | `in:Projects/2026` | notes in that folder or under it |
 | `modified:>2026-11-01`, `created:2026` | notes by date |
+| `words:>1000`, `age:18..30`, `when:<312-08` | notes by the number or the date in a property |
 | `has:link` | notes that link to another note |
 | `type:kanban` | notes of that kind |
 | `linksto:[[Note]]` | notes that link to *Note* |
+| `sort:when`, `sort:-words` | nothing: it puts the results in that order |
 
 Words, filters, exclusions and phrases go together in any order:
 `#work in:Projects status:draft -old "agenda item" plan`.
@@ -246,9 +248,24 @@ was made. A day (`2026-11-03`), a month (`2026-11`) or a year (`2026`) names
 that whole span: `modified:2026-11` is November. In front of it, `>` is
 after the span, `>=` from its start, `<` before its start and `<=` up to its
 end: `modified:>2026-11-01` is from 2 November on, `created:<2025` before
-2025. Two dates make a range: `modified:>=2026-01 modified:<2026-07`.
+2025. Two dates make a range, both of them in it: `modified:2026-01..2026-06`;
+leave one out for no limit on that side.
 `created` is the file's creation time where the system keeps one; on Linux
 and macOS it is the last change.
+
+**Numbers and dates of a property.** The same signs, and the same range, work on
+any property of your notes: `rating:>=4`, `age:18..30`, `due:<2026-07`. A date of a
+[story](projects.md#story-dates-and-calendars) is compared the same way, by its
+year, its month and its day: `when:312-08-17..312-09`. A note whose property is
+not a number, or not a date, is not found and is no error. `=` in front is that
+whole span (`when:=312-08`), where without a sign the property has to say just
+that. `words:` is how many words the note has, with no property to write.
+
+**Order.** `sort:` and the name of a property put the results in its order,
+numbers by their size and dates by the calendar; with a minus, `sort:-rating`, the
+greatest come first. The notes without that property are last. `sort:words`,
+`sort:modified`, `sort:created` and `sort:name` need no property. It takes the
+place of the **Sort** button for that search.
 
 **Links.** `has:link` finds the notes with a link (or an embed) to another
 note of the library: a link to a web address, or to a note that is not there,

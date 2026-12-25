@@ -1931,6 +1931,12 @@ final class GalicianStrings extends Strings {
   String get searchHelpDates =>
       'Modificada ou creada: un ano, un mes ou un día, con > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notas polo número ou a data dunha propiedade, tamén 18..30';
+  @override
+  String get searchHelpSort =>
+      'na orde dunha propiedade; co menos, primeiro os maiores';
+  @override
   String get searchHelpLinks => 'Ten unha ligazón a outra nota';
   @override
   String get searchHelpType => 'Notas deste tipo';

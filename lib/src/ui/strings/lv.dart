@@ -1906,6 +1906,11 @@ final class LatvianStrings extends Strings {
   String get searchHelpDates =>
       'Mainīts vai izveidots: gads, mēnesis vai diena, ar > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'piezīmes pēc īpašības skaitļa vai datuma, arī 18..30';
+  @override
+  String get searchHelpSort => 'īpašības secībā; ar mīnusu lielākās vispirms';
+  @override
   String get searchHelpLinks => 'Ir saite uz citu piezīmi';
   @override
   String get searchHelpType => 'Šāda veida piezīmes';

@@ -1989,6 +1989,13 @@ final class GreekStrings extends Strings {
   String get searchHelpDates =>
       'Τροποποιήθηκε ή δημιουργήθηκε: έτος, μήνας ή ημέρα, με > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'σημειώσεις με βάση τον αριθμό ή την ημερομηνία μιας ιδιότητας, και '
+      '18..30';
+  @override
+  String get searchHelpSort =>
+      'με τη σειρά μιας ιδιότητας· με το μείον, πρώτα οι μεγαλύτερες';
+  @override
   String get searchHelpLinks => 'Έχει σύνδεσμο σε άλλη σημείωση';
   @override
   String get searchHelpType => 'Σημειώσεις αυτού του είδους';

@@ -1967,6 +1967,12 @@ final class GermanStrings extends Strings {
   String get searchHelpDates =>
       'Geändert oder erstellt: Jahr, Monat oder Tag, mit > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'Notizen nach der Zahl oder dem Datum einer Eigenschaft, auch 18..30';
+  @override
+  String get searchHelpSort =>
+      'in der Reihenfolge einer Eigenschaft; mit Minus die größten zuerst';
+  @override
   String get searchHelpLinks => 'Hat einen Link auf eine andere Notiz';
   @override
   String get searchHelpType => 'Notizen dieser Art';

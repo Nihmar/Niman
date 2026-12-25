@@ -2,6 +2,8 @@
 /// text so the UI can show it as a chip and take it out again (#1502).
 library;
 
+import 'package:niman/src/frontmatter/field_worth.dart';
+
 /// Where a token sits in the typed text: `start` inclusive, `end` exclusive.
 typedef QuerySpan = ({int start, int end});
 
@@ -44,6 +46,7 @@ final class QueryFilter {
     this.value = '',
     this.from,
     this.until,
+    this.range,
   });
 
   /// What the filter asks.
@@ -68,6 +71,10 @@ final class QueryFilter {
 
   /// The date the span of time ends on, exclusive; null for open-ended.
   final DateTime? until;
+
+  /// The numbers and the days the value of a [FilterKind.field] is asked to be
+  /// among, `words:>1000` (#1598); null when it is asked to be [value].
+  final FieldRange? range;
 
   /// The filter as it is typed: what a chip shows, and what the Filters menu
   /// writes into the box.

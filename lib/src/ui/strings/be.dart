@@ -1976,6 +1976,12 @@ final class BelarusianStrings extends Strings {
   String get searchHelpDates =>
       'Зменена або створана: год, месяц або дзень, з > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'нататкі паводле ліку або даты ва ўласцівасці, таксама 18..30';
+  @override
+  String get searchHelpSort =>
+      'у парадку ўласцівасці; з мінусам спачатку найбольшыя';
+  @override
   String get searchHelpLinks => 'Мае спасылку на іншую нататку';
   @override
   String get searchHelpType => 'Нататкі такога тыпу';

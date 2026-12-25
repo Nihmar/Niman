@@ -1988,6 +1988,12 @@ final class FrenchStrings extends Strings {
   String get searchHelpDates =>
       'Modifiée ou créée : année, mois ou jour, avec > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notes selon le nombre ou la date d’une propriété, aussi 18..30';
+  @override
+  String get searchHelpSort =>
+      'dans l’ordre d’une propriété ; avec le moins, les plus grands d’abord';
+  @override
   String get searchHelpLinks => 'A un lien vers une autre note';
   @override
   String get searchHelpType => 'Notes de ce type';

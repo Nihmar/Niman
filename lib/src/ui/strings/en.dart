@@ -1909,6 +1909,12 @@ final class EnglishStrings extends Strings {
   String get searchHelpDates =>
       'Modified or created: a year, a month or a day, with > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notes by the number or the date in a property, as 18..30 does';
+  @override
+  String get searchHelpSort =>
+      'in the order of a property; with the minus, the greatest first';
+  @override
   String get searchHelpLinks => 'Has a link to another note';
   @override
   String get searchHelpType => 'Notes of that kind';

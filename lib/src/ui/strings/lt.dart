@@ -1957,6 +1957,11 @@ final class LithuanianStrings extends Strings {
   String get searchHelpDates =>
       'Pakeista arba sukurta: metai, mėnuo ar diena, su > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'užrašai pagal savybės skaičių ar datą, taip pat 18..30';
+  @override
+  String get searchHelpSort => 'savybės tvarka; su minusu didžiausi pirmiau';
+  @override
   String get searchHelpLinks => 'Turi nuorodą į kitą užrašą';
   @override
   String get searchHelpType => 'Šio tipo užrašai';

@@ -1979,6 +1979,12 @@ final class RomanianStrings extends Strings {
   String get searchHelpDates =>
       'Modificată sau creată: un an, o lună sau o zi, cu > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'note după numărul sau data dintr-o proprietate, și 18..30';
+  @override
+  String get searchHelpSort =>
+      'în ordinea unei proprietăți; cu minus, întâi cele mai mari';
+  @override
   String get searchHelpLinks => 'Are o legătură la altă notă';
   @override
   String get searchHelpType => 'Note de acel tip';

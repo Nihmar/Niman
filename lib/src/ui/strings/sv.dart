@@ -1937,6 +1937,12 @@ final class SwedishStrings extends Strings {
   String get searchHelpDates =>
       'Ändrad eller skapad: ett år, en månad eller en dag, med > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'anteckningar efter talet eller datumet i en egenskap, även 18..30';
+  @override
+  String get searchHelpSort =>
+      'i en egenskaps ordning; med minus de största först';
+  @override
   String get searchHelpLinks => 'Har en länk till en annan anteckning';
   @override
   String get searchHelpType => 'Anteckningar av den typen';

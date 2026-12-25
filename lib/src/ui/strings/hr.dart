@@ -1988,6 +1988,12 @@ final class CroatianStrings extends Strings {
   String get searchHelpDates =>
       'Promijenjeno ili stvoreno: godina, mjesec ili dan, uz > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'bilješke prema broju ili datumu u svojstvu, i 18..30';
+  @override
+  String get searchHelpSort =>
+      'redoslijedom svojstva; s minusom najprije najveće';
+  @override
   String get searchHelpLinks => 'Ima poveznicu na drugu bilješku';
   @override
   String get searchHelpType => 'Bilješke te vrste';

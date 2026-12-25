@@ -1982,6 +1982,12 @@ final class UkrainianStrings extends Strings {
   String get searchHelpDates =>
       'Змінено або створено: рік, місяць або день, з > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'нотатки за числом або датою у властивості, також 18..30';
+  @override
+  String get searchHelpSort =>
+      'у порядку властивості; з мінусом спершу найбільші';
+  @override
   String get searchHelpLinks => 'Має посилання на іншу нотатку';
   @override
   String get searchHelpType => 'Нотатки такого типу';

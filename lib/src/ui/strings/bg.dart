@@ -1937,6 +1937,12 @@ final class BulgarianStrings extends Strings {
   String get searchHelpDates =>
       'Променена или създадена: година, месец или ден, с > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'бележки по числото или датата в свойство, също 18..30';
+  @override
+  String get searchHelpSort =>
+      'по реда на свойство; с минус първо най-големите';
+  @override
   String get searchHelpLinks => 'Има връзка към друга бележка';
   @override
   String get searchHelpType => 'Бележки от този вид';

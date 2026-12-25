@@ -1952,6 +1952,11 @@ final class SlovakStrings extends Strings {
   String get searchHelpDates =>
       'Zmenené alebo vytvorené: rok, mesiac alebo deň, s > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'poznámky podľa čísla alebo dátumu vo vlastnosti, aj 18..30';
+  @override
+  String get searchHelpSort => 'v poradí vlastnosti; s mínusom najväčšie prvé';
+  @override
   String get searchHelpLinks => 'Má odkaz na inú poznámku';
   @override
   String get searchHelpType => 'Poznámky tohto druhu';

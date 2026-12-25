@@ -1920,6 +1920,12 @@ final class NorwegianStrings extends Strings {
   String get searchHelpDates =>
       'Endret eller opprettet: et år, en måned eller en dag, med > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notater etter tallet eller datoen i en egenskap, også 18..30';
+  @override
+  String get searchHelpSort =>
+      'i rekkefølgen til en egenskap; med minus de største først';
+  @override
   String get searchHelpLinks => 'Har en lenke til et annet notat';
   @override
   String get searchHelpType => 'Notater av den typen';

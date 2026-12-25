@@ -17,6 +17,7 @@ import 'package:niman/src/db/link_edge.dart';
 import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/db/stem_state.dart';
 import 'package:niman/src/db/whiteboard_index_table.dart';
+import 'package:niman/src/frontmatter/field_worth.dart';
 import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/link_query.dart';
@@ -582,6 +583,8 @@ final class IndexContentStore {
               noteId: noteId,
               key: entry.key,
               value: value,
+              number: Value(fieldNumber(value)),
+              day: Value(fieldDay(value)),
             ),
             mode: InsertMode.insertOrIgnore,
           );

@@ -1939,6 +1939,12 @@ final class SlovenianStrings extends Strings {
   String get searchHelpDates =>
       'Spremenjeno ali ustvarjeno: leto, mesec ali dan, z > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'zapiski po številu ali datumu v lastnosti, tudi 18..30';
+  @override
+  String get searchHelpSort =>
+      'po vrstnem redu lastnosti; z minusom najprej največji';
+  @override
   String get searchHelpLinks => 'Ima povezavo na drug zapisek';
   @override
   String get searchHelpType => 'Zapiski te vrste';

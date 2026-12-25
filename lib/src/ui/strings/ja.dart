@@ -1744,6 +1744,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get searchHelpDates => '変更日または作成日：年・月・日。> < >= <= が使えます';
   @override
+  String get searchHelpCompare => 'プロパティの数や日付で絞ったノート。18..30 も使えます';
+  @override
+  String get searchHelpSort => 'プロパティの順。マイナスを付けると大きい順';
+  @override
   String get searchHelpLinks => '他のノートへのリンクがある';
   @override
   String get searchHelpType => 'その種類のノート';

@@ -3,9 +3,11 @@
 library;
 
 import 'package:niman/src/search/query/query_filter.dart';
+import 'package:niman/src/search/query/query_sort.dart';
 import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 
 export 'package:niman/src/search/query/query_filter.dart';
+export 'package:niman/src/search/query/query_sort.dart';
 
 /// One word or phrase of a query.
 final class QueryWord {
@@ -42,6 +44,7 @@ final class SearchQuery {
     this.excluded = const [],
     this.filterGroups = const [],
     this.containsText = '',
+    this.sort,
   });
 
   /// No query at all.
@@ -63,6 +66,10 @@ final class SearchQuery {
 
   /// The words as plain text, what a Contains search looks for.
   final String containsText;
+
+  /// The order it asks for, `sort:when` (#1598); null for the one the screen
+  /// has.
+  final QuerySort? sort;
 
   /// Every filter, in the order they were typed.
   List<QueryFilter> get filters =>
@@ -107,8 +114,12 @@ final class SearchQuery {
 
   /// The same filters and exclusions without the words: the notes a Contains
   /// search or a replace looks through.
-  SearchQuery get withoutWords =>
-      SearchQuery(text: text, excluded: excluded, filterGroups: filterGroups);
+  SearchQuery get withoutWords => SearchQuery(
+    text: text,
+    excluded: excluded,
+    filterGroups: filterGroups,
+    sort: sort,
+  );
 
   /// Whether the notes it names are decided by the filters and exclusions
   /// alone, with no word to match.

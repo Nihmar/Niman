@@ -1723,6 +1723,10 @@ final class ChineseStrings extends Strings {
   @override
   String get searchHelpDates => '修改或创建时间：年、月或日，可用 > < >= <=';
   @override
+  String get searchHelpCompare => '按属性中的数字或日期筛选笔记，也可用 18..30';
+  @override
+  String get searchHelpSort => '按属性排序；加减号则最大的在前';
+  @override
   String get searchHelpLinks => '含有指向其他笔记的链接';
   @override
   String get searchHelpType => '该类型的笔记';

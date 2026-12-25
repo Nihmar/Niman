@@ -466,6 +466,21 @@ gated by Projects.
 `age:18..30`, for any field. The index keeps the text of a value; it has to keep
 what the text is worth as a number or a date beside it.
 
+As built:
+
+- **Two columns beside the value**, `number` and `day`, and one index over both
+  (`fields_key_worth`), which answers a range of either and walks a property in its
+  order. A day is one number that grows with the calendar, whatever calendar: a year
+  counts as a hundred months of a hundred days.
+- `312` can be a number or a year: it is asked as both, and a value is only ever one.
+- **The order is in the query** (`sort:when`), so a saved search and the `view`
+  block have it with no setting of their own. A list walks the index and stops at its
+  page; the notes without the property come after, by path.
+- `words:` is the count the index has, whatever a note declares.
+- A schema bump (17), one wipe with 16 for who comes from a release.
+- At a million notes a comparison is under half a second and an order under a
+  millisecond a page (`test/perf/search_query_perf_test`).
+
 **An Overview made of blocks (#1600).** A project note with a `view` block in
 its text draws its text; one without keeps the standard Overview. *Customise*
 writes the standard one out as blocks, to move, change or delete. Four things a

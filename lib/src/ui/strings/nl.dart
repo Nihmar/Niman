@@ -1960,6 +1960,12 @@ final class DutchStrings extends Strings {
   String get searchHelpDates =>
       'Gewijzigd of gemaakt: een jaar, maand of dag, met > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notities op het getal of de datum in een eigenschap, ook 18..30';
+  @override
+  String get searchHelpSort =>
+      'op volgorde van een eigenschap; met het minteken de grootste eerst';
+  @override
   String get searchHelpLinks => 'Heeft een link naar een andere notitie';
   @override
   String get searchHelpType => 'Notities van die soort';

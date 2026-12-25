@@ -1956,6 +1956,12 @@ final class ItalianStrings extends Strings {
   String get searchHelpDates =>
       'Modificata o creata: anno, mese o giorno, con > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'note per il numero o la data in una proprietà, anche 18..30';
+  @override
+  String get searchHelpSort =>
+      'nell’ordine di una proprietà; con il meno, prima i maggiori';
+  @override
   String get searchHelpLinks => "Ha un collegamento a un'altra nota";
   @override
   String get searchHelpType => 'Note di quel tipo';

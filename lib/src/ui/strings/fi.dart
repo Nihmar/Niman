@@ -1927,6 +1927,12 @@ final class FinnishStrings extends Strings {
   String get searchHelpDates =>
       'Muokattu tai luotu: vuosi, kuukausi tai päivä, merkeillä > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'muistiinpanot ominaisuuden luvun tai päivän mukaan, myös 18..30';
+  @override
+  String get searchHelpSort =>
+      'ominaisuuden järjestyksessä; miinuksella suurimmat ensin';
+  @override
   String get searchHelpLinks => 'Sisältää linkin toiseen muistiinpanoon';
   @override
   String get searchHelpType => 'Tämän tyyppiset muistiinpanot';

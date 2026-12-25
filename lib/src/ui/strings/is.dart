@@ -1941,6 +1941,11 @@ final class IcelandicStrings extends Strings {
   String get searchHelpDates =>
       'Breytt eða búið til: ár, mánuður eða dagur, með > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'minnismiðar eftir tölu eða dagsetningu í eiginleika, einnig 18..30';
+  @override
+  String get searchHelpSort => 'í röð eiginleika; með mínus þeir stærstu fyrst';
+  @override
   String get searchHelpLinks => 'Er með tengil á annað minnisblað';
   @override
   String get searchHelpType => 'Minnisblöð af þeirri tegund';

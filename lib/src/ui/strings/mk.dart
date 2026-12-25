@@ -1946,6 +1946,12 @@ final class MacedonianStrings extends Strings {
   String get searchHelpDates =>
       'Изменето или создадено: година, месец или ден, со > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'белешки според бројот или датумот во својство, и 18..30';
+  @override
+  String get searchHelpSort =>
+      'по редот на својство; со минус прво најголемите';
+  @override
   String get searchHelpLinks => 'Има врска кон друга белешка';
   @override
   String get searchHelpType => 'Белешки од тој вид';

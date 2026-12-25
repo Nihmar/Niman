@@ -33,6 +33,7 @@ import 'package:niman/src/search/query/ranked_notes.dart';
 import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_excerpt.dart';
+import 'package:niman/src/search/search_source.dart';
 import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:niman/src/search/vocab/contains_expander.dart';
@@ -45,171 +46,7 @@ import 'package:niman/src/search/vocab/word_suggester.dart';
 import 'package:niman/src/search/whiteboard_passages.dart';
 import 'package:path/path.dart' as p;
 
-/// One ranked search hit.
-final class SearchHit {
-  /// Creates a hit.
-  const new({
-    required this.noteId,
-    required this.path,
-    required this.title,
-    required this.snippet,
-    this.orderKey,
-  });
-
-  /// The note row id (also the FTS rowid).
-  final int noteId;
-
-  /// Library-relative note path.
-  final String path;
-
-  /// The frontmatter title, or the name without its `.md` or `.canvas`.
-  final String title;
-
-  /// The text around the first match, with `<mark>`/`</mark>` around it;
-  /// empty when there is none to show, or none yet — a word result's
-  /// passage is read on demand ([SearchSource.passages]).
-  final String snippet;
-
-  /// The note's place in the list it was read from, for a list read a page
-  /// at a time: what the next page starts after (`SearchSource.search`).
-  final Object? orderKey;
-}
-
-/// How far a contains scan has got (#1038): the hits so far, in path
-/// order, and how many of the library's notes it has read.
-final class ContainsProgress {
-  /// A scan that has read [scanned] of [total] notes and found [hits].
-  const new({
-    required this.hits,
-    required this.scanned,
-    required this.total,
-    this.done = false,
-    this.looking = false,
-    this.needsScan = false,
-    this.ordered = false,
-  });
-
-  /// Every hit found so far, in path order.
-  final List<SearchHit> hits;
-
-  /// How many notes have been read.
-  final int scanned;
-
-  /// How many notes the scan reads in all.
-  final int total;
-
-  /// Whether the scan is over: it found enough hits, or read every note.
-  final bool done;
-
-  /// Whether the index's terms are still being looked up, before any note is
-  /// read (#1504): the answer is the index's, or else the scan starts.
-  final bool looking;
-
-  /// Whether the index could not answer, and nothing was read: only a scan of
-  /// the notes can (`SearchSource.searchInsideWords`, #1504). Always with
-  /// [done] and no hits.
-  final bool needsScan;
-
-  /// Whether [hits] are in the order asked for: the index's answer is, a scan
-  /// of the notes gives them in path order as it reads.
-  final bool ordered;
-}
-
-/// The search data source the UI talks to: FTS word search and the
-/// contains scan, both with the invocation-id guard.
-///
-/// [SearchRepo] is the production implementation over drift; widget tests
-/// inject a fake.
-abstract interface class SearchSource {
-  /// Starts a new query; the previous one's results are superseded.
-  int begin();
-
-  /// Whether [id] is still the latest query (results are still wanted).
-  bool isCurrent(int id);
-
-  /// The notes [query] names in [order]: with words, the first [limit] of
-  /// them; without, the filters' notes, [limit] of them after [after], the
-  /// last hit of the page before. [id] from [begin]; superseded queries return
-  /// no hits. A null [id] is a read outside the typed sequence — the Home's
-  /// search tile (#535) — which supersedes nothing and is never superseded.
-  Future<List<SearchHit>> search(
-    SearchQuery query, {
-    required int? id,
-    int limit = 200,
-    SearchOrder order = SearchOrder.relevance,
-    SearchHit? after,
-  });
-
-  /// How many notes a query of filters, without words, names in all; null
-  /// when [id] — from [begin], or null for a read outside the typed sequence
-  /// — is superseded before it runs or while it runs, or it fails.
-  Future<int?> count(SearchQuery query, {required int? id});
-
-  /// The frontmatter keys the notes of the library have, lowercased: the
-  /// names a `name:value` of the query box can be a filter of.
-  Future<Set<String>> fieldKeys();
-
-  /// The contains-mode hits: notes whose text contains [pattern]
-  /// (case- and accent-insensitive, a literal string), in path order, each
-  /// with an excerpt cut around the first match; with [within], only the
-  /// notes its filters and exclusions name. [id] from [begin]; superseded
-  /// queries return no hits.
-  Future<List<SearchHit>> searchContains(
-    String pattern, {
-    required int id,
-    int limit = 200,
-    SearchOrder order = SearchOrder.relevance,
-    SearchQuery? within,
-  });
-
-  /// The contains scan as it goes (#1038): an event after each step with the
-  /// hits found so far and how far the scan has read, the last one with
-  /// [ContainsProgress.done]. Ends without one when [id] is superseded —
-  /// by a new query, or by `begin()` as Stop — within a step of it.
-  Stream<ContainsProgress> searchContainsStream(
-    String pattern, {
-    required int id,
-    int limit = 200,
-    SearchOrder order = SearchOrder.relevance,
-    SearchQuery? within,
-  });
-
-  /// A word search that found nothing, run again inside words from the index
-  /// alone (#1504): each positive word of [query] is looked up as its own
-  /// piece among the index's terms, the notes holding all of them are ranked
-  /// like a word search's, and the filters and exclusions narrow them. A word
-  /// inside too many terms to list is looked for as typed beside the others. It
-  /// never
-  /// reads a note: when the index cannot answer for a word (punctuation, a
-  /// piece too short, an unreadable vocabulary…) the one event is
-  /// [ContainsProgress.needsScan], and the scan is the user's to ask for.
-  /// Ends without one when [id] is superseded — by a new query, or by
-  /// `begin()` as Stop — which also drops the lookup on.
-  Stream<ContainsProgress> searchInsideWords(
-    SearchQuery query, {
-    required int id,
-    int limit = 200,
-    SearchOrder order = SearchOrder.relevance,
-  });
-
-  /// The best passage of [hit] for [needles], and how many matches it holds
-  /// (#1505): read from the note when a row asks for it, so a search answers
-  /// with its list and reads only the notes whose rows are shown. Null when
-  /// the note has no match (the words are only in the title) or cannot be
-  /// read.
-  Future<PassageSet?> passages(SearchHit hit, List<PassageNeedle> needles);
-
-  /// Fires when the index changed: notes were written, renamed or deleted.
-  /// What was read of the notes for results on screen is old after it.
-  Stream<void> get changes;
-
-  /// The terms of the index's vocabulary near [word] (#1503), the nearest
-  /// first, for a query that found little: none when the notes hold the word
-  /// itself — as the start of a term when [prefix], the word still being
-  /// typed — when nothing lies near it, when the vocabulary cannot be read,
-  /// and when the question is dropped: a new `begin()` ends the ones on.
-  Future<List<Suggestion>> suggest(String word, {bool prefix = false});
-}
+export 'package:niman/src/search/search_source.dart';
 
 /// Runs the word search and drops the results of a superseded query.
 ///
@@ -366,6 +203,9 @@ final class SearchRepo implements SearchSource {
           folders: _folders,
           stems: await _languages.stems(),
         );
+        if (compiled.match == null && query.sort != null) {
+          return await _sorted(compiled, limit: limit, after: after);
+        }
         return compiled.match == null
             ? await runQueryStatement(
                 _db,
@@ -452,7 +292,7 @@ final class SearchRepo implements SearchSource {
     required int limit,
     required SearchOrder order,
     required String name,
-  }) => order == SearchOrder.relevance
+  }) => order == SearchOrder.relevance && compiled.query.sort == null
       ? rankedNotes(
           _db,
           compiled,
@@ -746,6 +586,40 @@ final class SearchRepo implements SearchSource {
             done: true,
             ordered: true,
           );
+  }
+
+  /// The next [limit] notes of [compiled], a query of filters with an order of
+  /// its own, after [after]: those that have what it orders by, whose place in
+  /// the list is their `order_key`, and then the others, whose is their path.
+  Future<List<QueryRow>> _sorted(
+    CompiledQuery compiled, {
+    required int limit,
+    required SearchHit? after,
+  }) async {
+    final place = after?.orderKey;
+    final skip = place is int ? place : 0;
+    final having = place is String
+        ? const <QueryRow>[]
+        : await runQueryStatement(
+            _db,
+            compiled.sorted(limit: limit, skip: skip),
+          );
+    final lacking = having.length == limit
+        ? const <QueryRow>[]
+        : await runQueryStatement(
+            _db,
+            compiled.sorted(
+              limit: limit - having.length,
+              lacking: true,
+              path: place is String ? place : null,
+            ),
+          );
+    return [
+      for (final (at, row) in having.indexed)
+        QueryRow({...row.data, 'order_key': skip + at + 1}, _db),
+      for (final row in lacking)
+        QueryRow({...row.data, 'order_key': row.data['path']}, _db),
+    ];
   }
 
   /// Where [hit] stands in the list it was read from.

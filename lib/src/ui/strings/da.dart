@@ -1917,6 +1917,12 @@ final class DanishStrings extends Strings {
   String get searchHelpDates =>
       'Ændret eller oprettet: et år, en måned eller en dag, med > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'noter efter tallet eller datoen i en egenskab, også 18..30';
+  @override
+  String get searchHelpSort =>
+      'i en egenskabs rækkefølge; med minus de største først';
+  @override
   String get searchHelpLinks => 'Har et link til en anden note';
   @override
   String get searchHelpType => 'Noter af den type';

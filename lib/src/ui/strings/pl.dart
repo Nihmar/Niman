@@ -1999,6 +1999,12 @@ final class PolishStrings extends Strings {
   String get searchHelpDates =>
       'Zmieniona lub utworzona: rok, miesiąc lub dzień, z > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notatki według liczby lub daty we właściwości, także 18..30';
+  @override
+  String get searchHelpSort =>
+      'w kolejności właściwości; z minusem najpierw największe';
+  @override
   String get searchHelpLinks => 'Ma link do innej notatki';
   @override
   String get searchHelpType => 'Notatki tego rodzaju';
