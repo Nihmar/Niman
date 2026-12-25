@@ -6319,6 +6319,59 @@ final class LatvianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Ainas, tēli, vietas, notikumi un manuskripts';
   @override
+  String get courseType => 'Kurss';
+  @override
+  String get projectTypeCourseAbout =>
+      'Nodarbības, uzdevumi, temati un materiāli';
+  @override
+  String get courseBody => 'Par ko ir kurss.';
+  @override
+  String get courseProgress => 'Progress';
+  @override
+  String get courseNext => 'Nākamie uzdevumi';
+  @override
+  String get courseReview => 'Jāatkārto';
+  @override
+  String get courseLesson => 'Nodarbība';
+  @override
+  String get courseLessons => 'Nodarbības';
+  @override
+  String get courseAssignment => 'Uzdevums';
+  @override
+  String get courseAssignments => 'Uzdevumi';
+  @override
+  String get courseTopic => 'Temats';
+  @override
+  String get courseTopics => 'Temati';
+  @override
+  String get courseMaterial => 'Materiāls';
+  @override
+  String get courseMaterials => 'Materiāli';
+  @override
+  String get courseDue => 'Termiņš';
+  @override
+  String get courseToAttend => 'Jāapmeklē';
+  @override
+  String get courseAttended => 'Apmeklēta';
+  @override
+  String get courseReviewed => 'Atkārtota';
+  @override
+  String get courseDoing => 'Procesā';
+  @override
+  String get courseHandedIn => 'Iesniegts';
+  @override
+  String get courseGrade => 'Atzīme';
+  @override
+  String get courseUnderstood => 'Saprasts';
+  @override
+  String get courseNo => 'Nē';
+  @override
+  String get coursePartly => 'Daļēji';
+  @override
+  String get courseYes => 'Jā';
+  @override
+  String get courseNeeds => 'Vispirms vajag';
+  @override
   String get projectTypeOwnAbout => 'No jūsu veidnēm';
   @override
   String get projectWillCreate => 'Tiks izveidots';

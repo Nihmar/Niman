@@ -6499,6 +6499,59 @@ final class GermanStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Szenen, Figuren, Orte, Ereignisse und ein Manuskript';
   @override
+  String get courseType => 'Kurs';
+  @override
+  String get projectTypeCourseAbout =>
+      'Lektionen, Aufgaben, Themen und Materialien';
+  @override
+  String get courseBody => 'Worum es im Kurs geht.';
+  @override
+  String get courseProgress => 'Fortschritt';
+  @override
+  String get courseNext => 'Nächste Aufgaben';
+  @override
+  String get courseReview => 'Zu wiederholen';
+  @override
+  String get courseLesson => 'Lektion';
+  @override
+  String get courseLessons => 'Lektionen';
+  @override
+  String get courseAssignment => 'Aufgabe';
+  @override
+  String get courseAssignments => 'Aufgaben';
+  @override
+  String get courseTopic => 'Thema';
+  @override
+  String get courseTopics => 'Themen';
+  @override
+  String get courseMaterial => 'Material';
+  @override
+  String get courseMaterials => 'Materialien';
+  @override
+  String get courseDue => 'Fällig';
+  @override
+  String get courseToAttend => 'Offen';
+  @override
+  String get courseAttended => 'Besucht';
+  @override
+  String get courseReviewed => 'Wiederholt';
+  @override
+  String get courseDoing => 'In Arbeit';
+  @override
+  String get courseHandedIn => 'Abgegeben';
+  @override
+  String get courseGrade => 'Note';
+  @override
+  String get courseUnderstood => 'Verstanden';
+  @override
+  String get courseNo => 'Nein';
+  @override
+  String get coursePartly => 'Teilweise';
+  @override
+  String get courseYes => 'Ja';
+  @override
+  String get courseNeeds => 'Setzt voraus';
+  @override
   String get projectTypeOwnAbout => 'Aus deinen eigenen Vorlagen';
   @override
   String get projectWillCreate => 'Das wird erstellt';

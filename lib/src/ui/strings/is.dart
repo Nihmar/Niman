@@ -6365,6 +6365,59 @@ final class IcelandicStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Senur, persónur, staðir, atburðir og handrit';
   @override
+  String get courseType => 'Námskeið';
+  @override
+  String get projectTypeCourseAbout =>
+      'Kennslustundir, verkefni, efnisatriði og námsgögn';
+  @override
+  String get courseBody => 'Um hvað námskeiðið er.';
+  @override
+  String get courseProgress => 'Framvinda';
+  @override
+  String get courseNext => 'Næstu verkefni';
+  @override
+  String get courseReview => 'Til upprifjunar';
+  @override
+  String get courseLesson => 'Kennslustund';
+  @override
+  String get courseLessons => 'Kennslustundir';
+  @override
+  String get courseAssignment => 'Verkefni';
+  @override
+  String get courseAssignments => 'Verkefnin';
+  @override
+  String get courseTopic => 'Efnisatriði';
+  @override
+  String get courseTopics => 'Efnisatriðin';
+  @override
+  String get courseMaterial => 'Námsgagn';
+  @override
+  String get courseMaterials => 'Námsgögn';
+  @override
+  String get courseDue => 'Skiladagur';
+  @override
+  String get courseToAttend => 'Ósótt';
+  @override
+  String get courseAttended => 'Sótt';
+  @override
+  String get courseReviewed => 'Rifjuð upp';
+  @override
+  String get courseDoing => 'Í vinnslu';
+  @override
+  String get courseHandedIn => 'Skilað';
+  @override
+  String get courseGrade => 'Einkunn';
+  @override
+  String get courseUnderstood => 'Skilið';
+  @override
+  String get courseNo => 'Nei';
+  @override
+  String get coursePartly => 'Að hluta';
+  @override
+  String get courseYes => 'Já';
+  @override
+  String get courseNeeds => 'Þarf fyrst';
+  @override
   String get projectTypeOwnAbout => 'Úr þínum eigin sniðmátum';
   @override
   String get projectWillCreate => 'Þetta verður búið til';

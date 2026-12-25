@@ -6374,6 +6374,58 @@ final class HungarianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Jelenetek, szereplők, helyszínek, események és egy kézirat';
   @override
+  String get courseType => 'Kurzus';
+  @override
+  String get projectTypeCourseAbout => 'Órák, beadandók, témák és anyagok';
+  @override
+  String get courseBody => 'Miről szól a kurzus.';
+  @override
+  String get courseProgress => 'Haladás';
+  @override
+  String get courseNext => 'Következő beadandók';
+  @override
+  String get courseReview => 'Átismétlendő';
+  @override
+  String get courseLesson => 'Óra';
+  @override
+  String get courseLessons => 'Órák';
+  @override
+  String get courseAssignment => 'Beadandó';
+  @override
+  String get courseAssignments => 'Beadandók';
+  @override
+  String get courseTopic => 'Téma';
+  @override
+  String get courseTopics => 'Témák';
+  @override
+  String get courseMaterial => 'Anyag';
+  @override
+  String get courseMaterials => 'Anyagok';
+  @override
+  String get courseDue => 'Határidő';
+  @override
+  String get courseToAttend => 'Hátravan';
+  @override
+  String get courseAttended => 'Megvolt';
+  @override
+  String get courseReviewed => 'Átismételve';
+  @override
+  String get courseDoing => 'Folyamatban';
+  @override
+  String get courseHandedIn => 'Beadva';
+  @override
+  String get courseGrade => 'Jegy';
+  @override
+  String get courseUnderstood => 'Megértve';
+  @override
+  String get courseNo => 'Nem';
+  @override
+  String get coursePartly => 'Részben';
+  @override
+  String get courseYes => 'Igen';
+  @override
+  String get courseNeeds => 'Előbb kell';
+  @override
   String get projectTypeOwnAbout => 'A saját sablonjaidból';
   @override
   String get projectWillCreate => 'Ez jön létre';

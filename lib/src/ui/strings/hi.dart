@@ -6273,6 +6273,58 @@ final class HindiStrings extends Strings {
   String get projectTypeNovelAbout =>
       'दृश्य, पात्र, स्थान, घटनाएँ और एक पांडुलिपि';
   @override
+  String get courseType => 'पाठ्यक्रम';
+  @override
+  String get projectTypeCourseAbout => 'पाठ, असाइनमेंट, विषय और सामग्री';
+  @override
+  String get courseBody => 'पाठ्यक्रम किस बारे में है।';
+  @override
+  String get courseProgress => 'प्रगति';
+  @override
+  String get courseNext => 'अगले असाइनमेंट';
+  @override
+  String get courseReview => 'दोहराने के लिए';
+  @override
+  String get courseLesson => 'पाठ';
+  @override
+  String get courseLessons => 'सभी पाठ';
+  @override
+  String get courseAssignment => 'असाइनमेंट';
+  @override
+  String get courseAssignments => 'सभी असाइनमेंट';
+  @override
+  String get courseTopic => 'विषय';
+  @override
+  String get courseTopics => 'सभी विषय';
+  @override
+  String get courseMaterial => 'सामग्री';
+  @override
+  String get courseMaterials => 'सभी सामग्री';
+  @override
+  String get courseDue => 'नियत तिथि';
+  @override
+  String get courseToAttend => 'बाकी';
+  @override
+  String get courseAttended => 'पूरा हुआ';
+  @override
+  String get courseReviewed => 'दोहराया गया';
+  @override
+  String get courseDoing => 'जारी';
+  @override
+  String get courseHandedIn => 'जमा किया';
+  @override
+  String get courseGrade => 'अंक';
+  @override
+  String get courseUnderstood => 'समझ आया';
+  @override
+  String get courseNo => 'नहीं';
+  @override
+  String get coursePartly => 'आंशिक';
+  @override
+  String get courseYes => 'हाँ';
+  @override
+  String get courseNeeds => 'पहले ज़रूरी';
+  @override
   String get projectTypeOwnAbout => 'आपके अपने टेम्पलेट से';
   @override
   String get projectWillCreate => 'यह बनाया जाएगा';

@@ -6427,6 +6427,58 @@ final class LithuanianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scenos, veikėjai, vietos, įvykiai ir rankraštis';
   @override
+  String get courseType => 'Kursas';
+  @override
+  String get projectTypeCourseAbout => 'Pamokos, užduotys, temos ir medžiaga';
+  @override
+  String get courseBody => 'Apie ką kursas.';
+  @override
+  String get courseProgress => 'Eiga';
+  @override
+  String get courseNext => 'Artimiausios užduotys';
+  @override
+  String get courseReview => 'Pakartoti';
+  @override
+  String get courseLesson => 'Pamoka';
+  @override
+  String get courseLessons => 'Pamokos';
+  @override
+  String get courseAssignment => 'Užduotis';
+  @override
+  String get courseAssignments => 'Užduotys';
+  @override
+  String get courseTopic => 'Tema';
+  @override
+  String get courseTopics => 'Temos';
+  @override
+  String get courseMaterial => 'Šaltinis';
+  @override
+  String get courseMaterials => 'Medžiaga';
+  @override
+  String get courseDue => 'Terminas';
+  @override
+  String get courseToAttend => 'Laukia';
+  @override
+  String get courseAttended => 'Išklausyta';
+  @override
+  String get courseReviewed => 'Pakartota';
+  @override
+  String get courseDoing => 'Vykdoma';
+  @override
+  String get courseHandedIn => 'Atiduota';
+  @override
+  String get courseGrade => 'Pažymys';
+  @override
+  String get courseUnderstood => 'Suprasta';
+  @override
+  String get courseNo => 'Ne';
+  @override
+  String get coursePartly => 'Iš dalies';
+  @override
+  String get courseYes => 'Taip';
+  @override
+  String get courseNeeds => 'Pirma reikia';
+  @override
   String get projectTypeOwnAbout => 'Iš jūsų šablonų';
   @override
   String get projectWillCreate => 'Bus sukurta';

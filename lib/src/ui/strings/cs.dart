@@ -6358,6 +6358,58 @@ final class CzechStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scény, postavy, místa, události a rukopis';
   @override
+  String get courseType => 'Kurz';
+  @override
+  String get projectTypeCourseAbout => 'Lekce, úkoly, témata a materiály';
+  @override
+  String get courseBody => 'O čem kurz je.';
+  @override
+  String get courseProgress => 'Postup';
+  @override
+  String get courseNext => 'Nejbližší úkoly';
+  @override
+  String get courseReview => 'K zopakování';
+  @override
+  String get courseLesson => 'Lekce';
+  @override
+  String get courseLessons => 'Všechny lekce';
+  @override
+  String get courseAssignment => 'Úkol';
+  @override
+  String get courseAssignments => 'Úkoly';
+  @override
+  String get courseTopic => 'Téma';
+  @override
+  String get courseTopics => 'Témata';
+  @override
+  String get courseMaterial => 'Materiál';
+  @override
+  String get courseMaterials => 'Materiály';
+  @override
+  String get courseDue => 'Termín';
+  @override
+  String get courseToAttend => 'Čeká';
+  @override
+  String get courseAttended => 'Absolvovaná';
+  @override
+  String get courseReviewed => 'Zopakovaná';
+  @override
+  String get courseDoing => 'Rozpracovaný';
+  @override
+  String get courseHandedIn => 'Odevzdaný';
+  @override
+  String get courseGrade => 'Známka';
+  @override
+  String get courseUnderstood => 'Pochopeno';
+  @override
+  String get courseNo => 'Ne';
+  @override
+  String get coursePartly => 'Zčásti';
+  @override
+  String get courseYes => 'Ano';
+  @override
+  String get courseNeeds => 'Nejdřív je třeba';
+  @override
   String get projectTypeOwnAbout => 'Z vašich šablon';
   @override
   String get projectWillCreate => 'Vytvoří se';

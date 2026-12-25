@@ -9,6 +9,7 @@ import 'package:niman/src/core/files.dart' show sanitizeName;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/new_project.dart' show projectTypeNames;
 import 'package:niman/src/projects/project_field.dart';
@@ -140,7 +141,7 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
     final name = sanitizeName(typed?.trim() ?? '', fallback: '');
     if (name.isEmpty) return;
     await _making(() async {
-      await ownProjectType(_session, type);
+      await ensureProjectType(_session, type);
       final made = await addNoteKind(_session, type, name);
       if (made == null) return _say(AppStrings.projectFolderTaken);
       await _read(shown: made);
@@ -152,7 +153,7 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
     ProjectTemplate template,
     String? Function(String text) edit,
   ) async {
-    await ownProjectType(_session, _type!);
+    await ensureProjectType(_session, _type!);
     var refused = false;
     final written = await widget.sheets.edit(template.path, (_, text) {
       final out = edit(text);
@@ -249,7 +250,7 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
   }
 
   Future<void> _openTemplate(ProjectTemplate template) async {
-    await ownProjectType(_session, _type!);
+    await ensureProjectType(_session, _type!);
     if (!mounted) return;
     Navigator.pop(context);
     widget.sheets.openNote(template.path);

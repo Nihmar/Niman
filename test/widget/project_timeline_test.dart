@@ -5,7 +5,8 @@ import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/built_in_types.dart';
+import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_body.dart';
@@ -28,7 +29,7 @@ void main() {
   setUp(() async {
     session = FakeLibrarySession();
     await session.open('/library', create: true);
-    await ensureNovelType(session);
+    await ensureProjectType(session, AppStrings.novelType);
     final notes = {
       'Tides': '---\ntype: project\nproject: ${AppStrings.novelType}\n---\n',
       'Book': _book,
@@ -51,7 +52,11 @@ void main() {
     await session.dispose();
   });
 
-  Future<void> show(WidgetTester tester, Size size) async {
+  Future<void> show(
+    WidgetTester tester,
+    Size size, {
+    String path = 'Tides.md',
+  }) async {
     setSurfaceSize(tester, size);
     // Made here, for its turns to be the test's.
     state = ProjectsState(session);
@@ -61,7 +66,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: TimelineBody(
-            path: 'Tides.md',
+            path: path,
             sheets: ProjectSheets(
               state: state,
               pickLink: (_, _, _) async => null,
@@ -369,4 +374,41 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  testWidgets('a course has one order, its own words, and a row for each '
+      'topic (#1603)', (tester) async {
+    final type = AppStrings.courseType;
+    final plan = await planNewProject(session, folder: 'Physics', type: type);
+    final path = await makeProject(session, plan, type: type);
+    for (final MapEntry(key: name, value: text) in {
+      'Motion': 'topic',
+      'One': 'lesson\nwhen: 2026-10-05\ntopics: "[[Motion]]"',
+      'Essay': 'assignment\ndue: 2026-10-09\ntopics: "[[Motion]]"',
+      'Two': 'lesson\nwhen: 2026-10-12',
+      'Later': 'lesson',
+    }.entries) {
+      await session.createNote(
+        parentPath: 'Physics',
+        name: name,
+        content: '---\ntype: $text\n---\n',
+      );
+    }
+    await show(tester, const Size(1400, 800), path: path);
+    expect(find.text(AppStrings.timelineChronology), findsOneWidget);
+    expect(find.text(AppStrings.timelineBoth), findsNothing);
+    expect(find.text(AppStrings.timelineOutOfOrder), findsNothing);
+    expect(find.text(AppStrings.novelEvent), findsNothing);
+    expect(find.text('Essay · ${AppStrings.courseDue}'), findsOneWidget);
+    expect(key('timeline-undated-Physics/Later.md'), findsOneWidget);
+
+    await tester.tap(find.text(AppStrings.courseTopics));
+    await tester.pumpAndSettle();
+    expect(key('timeline-lane-0-Physics/One.md#when'), findsOneWidget);
+    expect(key('timeline-lane-0-Physics/Essay.md#due'), findsOneWidget);
+    // In a row of its own, for it is on no topic.
+    expect(key('timeline-lane-1-Physics/Two.md#when'), findsOneWidget);
+
+    await show(tester, const Size(390, 780), path: path);
+    expect(find.text(AppStrings.courseLesson), findsWidgets);
+  }, variant: desktop);
 }

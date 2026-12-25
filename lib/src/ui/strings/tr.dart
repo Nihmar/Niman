@@ -6278,6 +6278,58 @@ final class TurkishStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Sahneler, karakterler, yerler, olaylar ve bir taslak metin';
   @override
+  String get courseType => 'Kurs';
+  @override
+  String get projectTypeCourseAbout => 'Dersler, ödevler, konular ve kaynaklar';
+  @override
+  String get courseBody => 'Kursun konusu.';
+  @override
+  String get courseProgress => 'İlerleme';
+  @override
+  String get courseNext => 'Sıradaki ödevler';
+  @override
+  String get courseReview => 'Tekrar edilecek';
+  @override
+  String get courseLesson => 'Ders';
+  @override
+  String get courseLessons => 'Dersler';
+  @override
+  String get courseAssignment => 'Ödev';
+  @override
+  String get courseAssignments => 'Ödevler';
+  @override
+  String get courseTopic => 'Konu';
+  @override
+  String get courseTopics => 'Konular';
+  @override
+  String get courseMaterial => 'Kaynak';
+  @override
+  String get courseMaterials => 'Kaynaklar';
+  @override
+  String get courseDue => 'Son tarih';
+  @override
+  String get courseToAttend => 'Alınacak';
+  @override
+  String get courseAttended => 'Alındı';
+  @override
+  String get courseReviewed => 'Tekrar edildi';
+  @override
+  String get courseDoing => 'Sürüyor';
+  @override
+  String get courseHandedIn => 'Teslim edildi';
+  @override
+  String get courseGrade => 'Not';
+  @override
+  String get courseUnderstood => 'Anlaşıldı';
+  @override
+  String get courseNo => 'Hayır';
+  @override
+  String get coursePartly => 'Kısmen';
+  @override
+  String get courseYes => 'Evet';
+  @override
+  String get courseNeeds => 'Önce gerekli';
+  @override
   String get projectTypeOwnAbout => 'Kendi şablonlarınızdan';
   @override
   String get projectWillCreate => 'Şunlar oluşturulacak';

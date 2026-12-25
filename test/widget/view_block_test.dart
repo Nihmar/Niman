@@ -13,7 +13,7 @@ import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 import 'package:niman/src/preview/math_cache.dart';
-import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_query_store.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
@@ -43,7 +43,7 @@ void main() {
   ) async {
     session = FakeLibrarySession();
     await session.open('/library', create: true);
-    await ensureNovelType(session);
+    await ensureProjectType(session, AppStrings.novelType);
     final _ = await session.ensureFolder('Tides');
     for (final MapEntry(key: name, value: text) in {
       'Tides': '---\ntype: project\nproject: ${AppStrings.novelType}\n---\n',

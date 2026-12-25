@@ -11,7 +11,7 @@ import 'package:niman/src/app.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
-import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/projects/note_sheet_form.dart';
@@ -375,7 +375,7 @@ home: by the sea
       );
       await tester.pump();
       await settle(tester);
-      await ensureNovelType(controller);
+      await ensureProjectType(controller, AppStrings.novelType);
       Future<void> note(String name, String content) async {
         File(p.join(dir.path, '$name.md')).writeAsStringSync(content);
         await controller.createNote(

@@ -39,7 +39,7 @@ ones in a folder of theirs.
 **+** at the head of the column, or **New project** on the phone's page, asks
 for:
 
-- **the type** — Novel, a [type of yours](#project-types), or *Empty*: the
+- **the type** — Novel, [Course](#a-course), a [type of yours](#project-types), or *Empty*: the
   project note and nothing else;
 - **the name**, and **the folder** it goes in: the library's projects folder
   (**Settings → Folders and paths → Projects folder**, *Projects* until you
@@ -150,9 +150,39 @@ A type is a folder of [templates](templates.md) in `Templates/Projects/`, called
 by its name: `Templates/Projects/Novel/` is the type *Novel*. Each template
 makes one kind of note, the one its own `type:` says.
 
-The **Novel** type comes with the app. It is copied into the library, in the
-language in use, when the first novel is made. From then on it is yours: change
-it, and an update of Niman does not write over it.
+The **Novel** and [**Course**](#a-course) types come with the app. Each is copied
+into the library, in the language in use, when the first project of it is made.
+From then on it is yours: change it, and an update of Niman does not write over
+it.
+
+### A course
+
+For a course you follow, or one you teach. It has no manuscript: its lessons are
+in the order of their days.
+
+| Kind | What it says |
+|---|---|
+| **Lesson** | when, its topics, its materials, and whether it is to attend, attended or reviewed |
+| **Assignment** | when it is due, its topics, how far it is, the grade |
+| **Topic** | whether you understood it, and the topics it needs first |
+| **Material** | the file, and who wrote it |
+
+The Overview is made of [`view` blocks](view-block.md) in the project note: the
+lessons by how far they are, the next five assignments, every lesson, and the ones
+to review. Change them, or take them off, as any text.
+
+The [timeline](#the-timeline) has the lessons and the days the assignments are
+due, and views with a row for each topic or each material. The sheet of a topic lists the lessons and the
+assignments on it.
+
+Tasks, appointments and flashcards stay where they are for every other note. To
+have them in the Overview too, write a [`todo` block](tasks.md) in the project
+note, or this one, for the decks kept in the course's folder:
+
+    ```view
+    find: type:flashcard
+    fields: title, deck
+    ```
 
 ### Changing a type
 

@@ -5672,6 +5672,58 @@ final class ChineseStrings extends Strings {
   @override
   String get projectTypeNovelAbout => '场景、人物、地点、事件和书稿';
   @override
+  String get courseType => '课程';
+  @override
+  String get projectTypeCourseAbout => '课、作业、主题和资料';
+  @override
+  String get courseBody => '这门课程讲什么。';
+  @override
+  String get courseProgress => '进度';
+  @override
+  String get courseNext => '接下来的作业';
+  @override
+  String get courseReview => '待复习';
+  @override
+  String get courseLesson => '课';
+  @override
+  String get courseLessons => '全部课';
+  @override
+  String get courseAssignment => '作业';
+  @override
+  String get courseAssignments => '全部作业';
+  @override
+  String get courseTopic => '主题';
+  @override
+  String get courseTopics => '全部主题';
+  @override
+  String get courseMaterial => '资料';
+  @override
+  String get courseMaterials => '全部资料';
+  @override
+  String get courseDue => '截止';
+  @override
+  String get courseToAttend => '待上';
+  @override
+  String get courseAttended => '已上';
+  @override
+  String get courseReviewed => '已复习';
+  @override
+  String get courseDoing => '进行中';
+  @override
+  String get courseHandedIn => '已提交';
+  @override
+  String get courseGrade => '成绩';
+  @override
+  String get courseUnderstood => '理解';
+  @override
+  String get courseNo => '否';
+  @override
+  String get coursePartly => '部分';
+  @override
+  String get courseYes => '是';
+  @override
+  String get courseNeeds => '先修';
+  @override
   String get projectTypeOwnAbout => '来自你自己的模板';
   @override
   String get projectWillCreate => '将会创建';

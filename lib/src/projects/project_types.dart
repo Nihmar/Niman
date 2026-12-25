@@ -9,12 +9,11 @@ import 'package:niman/src/frontmatter/parser.dart' show frontmatterTypeOf;
 import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/frontmatter/yaml_scalar.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/library_projects.dart';
-import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/type_edits.dart';
-import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
 /// The library-relative folder of the templates of [type].
@@ -25,17 +24,18 @@ Future<String> projectTypeFolder(LibrarySession session, String type) async =>
       type,
     ]);
 
-/// The templates of [type], the Novel's own while the library has not copied
-/// it: [ownProjectType] does.
+/// The templates of [type], the app's own while the library has not copied
+/// them: [ensureProjectType] does.
 Future<List<ProjectTemplate>> shownTemplates(
   LibrarySession session,
   String type,
 ) async {
   final own = await projectTemplates(session, type);
-  if (own.isNotEmpty || type != AppStrings.novelType) return own;
+  final builtIn = builtInType(type);
+  if (own.isNotEmpty || builtIn == null) return own;
   final folder = await projectTypeFolder(session, type);
   return [
-    for (final MapEntry(key: name, value: text) in novelTemplates().entries)
+    for (final MapEntry(key: name, value: text) in builtIn.templates().entries)
       ProjectTemplate(
         path: '$folder/$name.md',
         text: text,
@@ -43,10 +43,6 @@ Future<List<ProjectTemplate>> shownTemplates(
       ),
   ];
 }
-
-/// Has [type] in the library, to be changed.
-Future<void> ownProjectType(LibrarySession session, String type) =>
-    type == AppStrings.novelType ? ensureNovelType(session) : Future.value();
 
 /// Copies the project type [from] as [name]: its templates and its whiteboards.
 /// False when there is a type called so already.

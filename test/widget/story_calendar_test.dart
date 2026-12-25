@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/frontmatter/note_kind.dart';
-import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/projects/story_date.dart';
@@ -193,7 +193,7 @@ void main() {
         await session.dispose();
       });
       await session.open('/library', create: true);
-      await ensureNovelType(session);
+      await ensureProjectType(session, AppStrings.novelType);
       Future<void> write(String name, String content) =>
           session.createNote(parentPath: '', name: name, content: content);
       await write(

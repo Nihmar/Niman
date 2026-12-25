@@ -3,8 +3,8 @@
 import 'dart:ui' show Offset, Size;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/manuscript.dart';
-import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/timeline.dart';
@@ -23,7 +23,7 @@ void main() {
   Future<ProjectTimeline> timeline(Map<String, String> notes) async {
     session = FakeLibrarySession();
     await session.open('/library', create: true);
-    await ensureNovelType(session);
+    await ensureProjectType(session, AppStrings.novelType);
     for (final MapEntry(key: name, value: content) in {
       'Tides': '---\ntype: project\nproject: ${AppStrings.novelType}\n---\n',
       ...notes,

@@ -6423,6 +6423,59 @@ final class ItalianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scene, personaggi, luoghi, eventi e un manoscritto';
   @override
+  String get courseType => 'Corso';
+  @override
+  String get projectTypeCourseAbout =>
+      'Lezioni, consegne, argomenti e materiali';
+  @override
+  String get courseBody => 'Di cosa parla il corso.';
+  @override
+  String get courseProgress => 'Avanzamento';
+  @override
+  String get courseNext => 'Prossime consegne';
+  @override
+  String get courseReview => 'Da ripassare';
+  @override
+  String get courseLesson => 'Lezione';
+  @override
+  String get courseLessons => 'Lezioni';
+  @override
+  String get courseAssignment => 'Consegna';
+  @override
+  String get courseAssignments => 'Consegne';
+  @override
+  String get courseTopic => 'Argomento';
+  @override
+  String get courseTopics => 'Argomenti';
+  @override
+  String get courseMaterial => 'Materiale';
+  @override
+  String get courseMaterials => 'Materiali';
+  @override
+  String get courseDue => 'Scadenza';
+  @override
+  String get courseToAttend => 'Da seguire';
+  @override
+  String get courseAttended => 'Seguita';
+  @override
+  String get courseReviewed => 'Ripassata';
+  @override
+  String get courseDoing => 'In corso';
+  @override
+  String get courseHandedIn => 'Consegnata';
+  @override
+  String get courseGrade => 'Voto';
+  @override
+  String get courseUnderstood => 'Capito';
+  @override
+  String get courseNo => 'No';
+  @override
+  String get coursePartly => 'A metà';
+  @override
+  String get courseYes => 'Sì';
+  @override
+  String get courseNeeds => 'Serve prima';
+  @override
   String get projectTypeOwnAbout => 'Dai tuoi modelli';
   @override
   String get projectWillCreate => 'Verranno creati';

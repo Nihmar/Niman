@@ -6386,6 +6386,58 @@ final class BulgarianStrings extends Strings {
   @override
   String get projectTypeNovelAbout => 'Сцени, герои, места, събития и ръкопис';
   @override
+  String get courseType => 'Курс';
+  @override
+  String get projectTypeCourseAbout => 'Уроци, задания, теми и материали';
+  @override
+  String get courseBody => 'За какво е курсът.';
+  @override
+  String get courseProgress => 'Напредък';
+  @override
+  String get courseNext => 'Следващи задания';
+  @override
+  String get courseReview => 'За преговор';
+  @override
+  String get courseLesson => 'Урок';
+  @override
+  String get courseLessons => 'Уроци';
+  @override
+  String get courseAssignment => 'Задание';
+  @override
+  String get courseAssignments => 'Задания';
+  @override
+  String get courseTopic => 'Тема';
+  @override
+  String get courseTopics => 'Теми';
+  @override
+  String get courseMaterial => 'Материал';
+  @override
+  String get courseMaterials => 'Материали';
+  @override
+  String get courseDue => 'Срок';
+  @override
+  String get courseToAttend => 'Предстои';
+  @override
+  String get courseAttended => 'Посетен';
+  @override
+  String get courseReviewed => 'Преговорен';
+  @override
+  String get courseDoing => 'В процес';
+  @override
+  String get courseHandedIn => 'Предадено';
+  @override
+  String get courseGrade => 'Оценка';
+  @override
+  String get courseUnderstood => 'Разбрано';
+  @override
+  String get courseNo => 'Не';
+  @override
+  String get coursePartly => 'Отчасти';
+  @override
+  String get courseYes => 'Да';
+  @override
+  String get courseNeeds => 'Първо изисква';
+  @override
   String get projectTypeOwnAbout => 'От вашите шаблони';
   @override
   String get projectWillCreate => 'Ще бъдат създадени';

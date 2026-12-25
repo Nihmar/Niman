@@ -2,6 +2,7 @@
 // opening a file, everything it writes read back from the templates.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_notes.dart';
@@ -87,7 +88,11 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Saga');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    expect(await projectTypeNames(session), [AppStrings.novelType, 'Saga']);
+    expect(await projectTypeNames(session), [
+      AppStrings.novelType,
+      AppStrings.courseType,
+      'Saga',
+    ]);
     expect(
       await projectTemplates(session, 'Saga'),
       hasLength(novelTemplates().length),
@@ -219,7 +224,7 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    await ensureNovelType(session);
+    await ensureProjectType(session, AppStrings.novelType);
     final path =
         'Templates/Projects/${AppStrings.novelType}/'
         '${AppStrings.novelScene}.md';

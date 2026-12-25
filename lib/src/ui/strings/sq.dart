@@ -6394,6 +6394,58 @@ final class AlbanianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Skena, personazhe, vende, ngjarje dhe një dorëshkrim';
   @override
+  String get courseType => 'Kurs';
+  @override
+  String get projectTypeCourseAbout => 'Mësime, detyra, tema dhe materiale';
+  @override
+  String get courseBody => 'Për çfarë është kursi.';
+  @override
+  String get courseProgress => 'Përparimi';
+  @override
+  String get courseNext => 'Detyrat e ardhshme';
+  @override
+  String get courseReview => 'Për përsëritje';
+  @override
+  String get courseLesson => 'Mësim';
+  @override
+  String get courseLessons => 'Mësimet';
+  @override
+  String get courseAssignment => 'Detyrë';
+  @override
+  String get courseAssignments => 'Detyrat';
+  @override
+  String get courseTopic => 'Temë';
+  @override
+  String get courseTopics => 'Temat';
+  @override
+  String get courseMaterial => 'Material';
+  @override
+  String get courseMaterials => 'Materialet';
+  @override
+  String get courseDue => 'Afati';
+  @override
+  String get courseToAttend => 'Për t’u ndjekur';
+  @override
+  String get courseAttended => 'I ndjekur';
+  @override
+  String get courseReviewed => 'I përsëritur';
+  @override
+  String get courseDoing => 'Në punë';
+  @override
+  String get courseHandedIn => 'E dorëzuar';
+  @override
+  String get courseGrade => 'Nota';
+  @override
+  String get courseUnderstood => 'E kuptuar';
+  @override
+  String get courseNo => 'Jo';
+  @override
+  String get coursePartly => 'Pjesërisht';
+  @override
+  String get courseYes => 'Po';
+  @override
+  String get courseNeeds => 'Kërkon më parë';
+  @override
   String get projectTypeOwnAbout => 'Nga shabllonet e tua';
   @override
   String get projectWillCreate => 'Do të krijohen';

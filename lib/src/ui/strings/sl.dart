@@ -6381,6 +6381,58 @@ final class SlovenianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Prizori, liki, kraji, dogodki in rokopis';
   @override
+  String get courseType => 'Tečaj';
+  @override
+  String get projectTypeCourseAbout => 'Lekcije, naloge, teme in gradiva';
+  @override
+  String get courseBody => 'O čem je tečaj.';
+  @override
+  String get courseProgress => 'Napredek';
+  @override
+  String get courseNext => 'Naslednje naloge';
+  @override
+  String get courseReview => 'Za ponovitev';
+  @override
+  String get courseLesson => 'Lekcija';
+  @override
+  String get courseLessons => 'Lekcije';
+  @override
+  String get courseAssignment => 'Naloga';
+  @override
+  String get courseAssignments => 'Naloge';
+  @override
+  String get courseTopic => 'Tema';
+  @override
+  String get courseTopics => 'Teme';
+  @override
+  String get courseMaterial => 'Gradivo';
+  @override
+  String get courseMaterials => 'Gradiva';
+  @override
+  String get courseDue => 'Rok';
+  @override
+  String get courseToAttend => 'Še čaka';
+  @override
+  String get courseAttended => 'Opravljena';
+  @override
+  String get courseReviewed => 'Ponovljena';
+  @override
+  String get courseDoing => 'V teku';
+  @override
+  String get courseHandedIn => 'Oddana';
+  @override
+  String get courseGrade => 'Ocena';
+  @override
+  String get courseUnderstood => 'Razumljeno';
+  @override
+  String get courseNo => 'Ne';
+  @override
+  String get coursePartly => 'Delno';
+  @override
+  String get courseYes => 'Da';
+  @override
+  String get courseNeeds => 'Prej je treba';
+  @override
   String get projectTypeOwnAbout => 'Iz vaših predlog';
   @override
   String get projectWillCreate => 'Ustvarjeno bo';

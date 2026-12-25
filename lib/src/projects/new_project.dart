@@ -8,8 +8,8 @@ import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/frontmatter/yaml_scalar.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/library_projects.dart';
-import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_series.dart' show projectPartOfKey;
 import 'package:niman/src/projects/projects_state.dart';
@@ -21,10 +21,11 @@ import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:path/path.dart' as p;
 
-/// The project types [session]'s library can make, by name: the Novel, which
-/// the app brings, first, then the library's own.
+/// The project types [session]'s library can make, by name: the ones the app
+/// brings first, then the library's own.
 Future<List<String>> projectTypeNames(LibrarySession session) async {
-  final novel = AppStrings.novelType;
+  final own = [for (final type in builtInTypes()) type.name];
+  final known = {for (final name in own) name.toLowerCase()};
   final source = await session.templateSource;
   final names = <String>{};
   for (final entry in await source?.templates() ?? const <TemplateEntry>[]) {
@@ -34,8 +35,8 @@ Future<List<String>> projectTypeNames(LibrarySession session) async {
       names.add(parts[1]);
     }
   }
-  names.removeWhere((name) => name.toLowerCase() == novel.toLowerCase());
-  return [novel, ...names];
+  names.removeWhere((name) => known.contains(name.toLowerCase()));
+  return [...own, ...names];
 }
 
 /// What a new project puts in its folder.
@@ -66,8 +67,8 @@ Future<NewProjectPlan> planNewProject(
   var templates = type == null
       ? const <String>[]
       : [for (final t in await projectTemplates(session, type)) t.text];
-  if (templates.isEmpty && type == AppStrings.novelType) {
-    templates = novelTemplates().values.toList();
+  if (templates.isEmpty) {
+    templates = [...?builtInType(type)?.templates().values];
   }
   final context = TemplateContext(project: folder, folder: folder);
   String? template(String kind) => templates
@@ -183,7 +184,7 @@ Future<String> makeProject(
   NewProjectPlan plan, {
   required String? type,
 }) async {
-  if (type == AppStrings.novelType) await ensureNovelType(session);
+  if (type != null) await ensureProjectType(session, type);
   final ops = session.ops!;
   final folder = plan.folder.isEmpty
       ? ''

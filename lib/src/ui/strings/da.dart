@@ -6326,6 +6326,59 @@ final class DanishStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scener, personer, steder, begivenheder og et manuskript';
   @override
+  String get courseType => 'Kursus';
+  @override
+  String get projectTypeCourseAbout =>
+      'Lektioner, opgaver, emner og materialer';
+  @override
+  String get courseBody => 'Hvad kurset handler om.';
+  @override
+  String get courseProgress => 'Fremskridt';
+  @override
+  String get courseNext => 'Næste opgaver';
+  @override
+  String get courseReview => 'Skal repeteres';
+  @override
+  String get courseLesson => 'Lektion';
+  @override
+  String get courseLessons => 'Lektioner';
+  @override
+  String get courseAssignment => 'Opgave';
+  @override
+  String get courseAssignments => 'Opgaver';
+  @override
+  String get courseTopic => 'Emne';
+  @override
+  String get courseTopics => 'Emner';
+  @override
+  String get courseMaterial => 'Materiale';
+  @override
+  String get courseMaterials => 'Materialer';
+  @override
+  String get courseDue => 'Frist';
+  @override
+  String get courseToAttend => 'Skal følges';
+  @override
+  String get courseAttended => 'Fulgt';
+  @override
+  String get courseReviewed => 'Repeteret';
+  @override
+  String get courseDoing => 'I gang';
+  @override
+  String get courseHandedIn => 'Afleveret';
+  @override
+  String get courseGrade => 'Karakter';
+  @override
+  String get courseUnderstood => 'Forstået';
+  @override
+  String get courseNo => 'Nej';
+  @override
+  String get coursePartly => 'Delvist';
+  @override
+  String get courseYes => 'Ja';
+  @override
+  String get courseNeeds => 'Kræver først';
+  @override
   String get projectTypeOwnAbout => 'Fra dine egne skabeloner';
   @override
   String get projectWillCreate => 'Dette oprettes';

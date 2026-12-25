@@ -6408,6 +6408,58 @@ final class SerbianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Сцене, ликови, места, догађаји и рукопис';
   @override
+  String get courseType => 'Курс';
+  @override
+  String get projectTypeCourseAbout => 'Лекције, задаци, теме и материјали';
+  @override
+  String get courseBody => 'О чему је курс.';
+  @override
+  String get courseProgress => 'Напредак';
+  @override
+  String get courseNext => 'Следећи задаци';
+  @override
+  String get courseReview => 'За понављање';
+  @override
+  String get courseLesson => 'Лекција';
+  @override
+  String get courseLessons => 'Лекције';
+  @override
+  String get courseAssignment => 'Задатак';
+  @override
+  String get courseAssignments => 'Задаци';
+  @override
+  String get courseTopic => 'Тема';
+  @override
+  String get courseTopics => 'Теме';
+  @override
+  String get courseMaterial => 'Материјал';
+  @override
+  String get courseMaterials => 'Материјали';
+  @override
+  String get courseDue => 'Рок';
+  @override
+  String get courseToAttend => 'Предстоји';
+  @override
+  String get courseAttended => 'Одслушана';
+  @override
+  String get courseReviewed => 'Поновљена';
+  @override
+  String get courseDoing => 'У току';
+  @override
+  String get courseHandedIn => 'Предат';
+  @override
+  String get courseGrade => 'Оцена';
+  @override
+  String get courseUnderstood => 'Схваћено';
+  @override
+  String get courseNo => 'Не';
+  @override
+  String get coursePartly => 'Делимично';
+  @override
+  String get courseYes => 'Да';
+  @override
+  String get courseNeeds => 'Прво треба';
+  @override
   String get projectTypeOwnAbout => 'Из твојих шаблона';
   @override
   String get projectWillCreate => 'Биће направљено';

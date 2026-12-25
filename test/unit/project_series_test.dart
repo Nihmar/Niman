@@ -1,8 +1,8 @@
 // #1602: projects that are part of another — what a book has from its series,
 // what the series has of its books, and what is no series.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/library_projects.dart';
-import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/timeline.dart';
@@ -18,7 +18,7 @@ void main() {
   Future<void> library(Map<String, String> notes) async {
     session = FakeLibrarySession();
     await session.open('/library', create: true);
-    await ensureNovelType(session);
+    await ensureProjectType(session, AppStrings.novelType);
     for (final MapEntry(key: path, value: content) in notes.entries) {
       final cut = path.lastIndexOf('/');
       final _ = await session.ensureFolder(path.substring(0, cut));

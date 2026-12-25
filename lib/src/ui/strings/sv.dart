@@ -6389,6 +6389,59 @@ final class SwedishStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scener, personer, platser, händelser och ett manuskript';
   @override
+  String get courseType => 'Kurs';
+  @override
+  String get projectTypeCourseAbout =>
+      'Lektioner, uppgifter, ämnen och material';
+  @override
+  String get courseBody => 'Vad kursen handlar om.';
+  @override
+  String get courseProgress => 'Framsteg';
+  @override
+  String get courseNext => 'Nästa uppgifter';
+  @override
+  String get courseReview => 'Att repetera';
+  @override
+  String get courseLesson => 'Lektion';
+  @override
+  String get courseLessons => 'Lektioner';
+  @override
+  String get courseAssignment => 'Uppgift';
+  @override
+  String get courseAssignments => 'Uppgifter';
+  @override
+  String get courseTopic => 'Ämne';
+  @override
+  String get courseTopics => 'Ämnen';
+  @override
+  String get courseMaterial => 'Material';
+  @override
+  String get courseMaterials => 'Kursmaterial';
+  @override
+  String get courseDue => 'Förfaller';
+  @override
+  String get courseToAttend => 'Att följa';
+  @override
+  String get courseAttended => 'Följd';
+  @override
+  String get courseReviewed => 'Repeterad';
+  @override
+  String get courseDoing => 'Pågår';
+  @override
+  String get courseHandedIn => 'Inlämnad';
+  @override
+  String get courseGrade => 'Betyg';
+  @override
+  String get courseUnderstood => 'Förstått';
+  @override
+  String get courseNo => 'Nej';
+  @override
+  String get coursePartly => 'Delvis';
+  @override
+  String get courseYes => 'Ja';
+  @override
+  String get courseNeeds => 'Kräver först';
+  @override
   String get projectTypeOwnAbout => 'Från dina egna mallar';
   @override
   String get projectWillCreate => 'Detta skapas';

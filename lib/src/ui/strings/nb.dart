@@ -6337,6 +6337,59 @@ final class NorwegianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scener, personer, steder, hendelser og et manuskript';
   @override
+  String get courseType => 'Kurs';
+  @override
+  String get projectTypeCourseAbout =>
+      'Leksjoner, oppgaver, emner og materiell';
+  @override
+  String get courseBody => 'Hva kurset handler om.';
+  @override
+  String get courseProgress => 'Fremdrift';
+  @override
+  String get courseNext => 'Neste oppgaver';
+  @override
+  String get courseReview => 'Å repetere';
+  @override
+  String get courseLesson => 'Leksjon';
+  @override
+  String get courseLessons => 'Leksjoner';
+  @override
+  String get courseAssignment => 'Oppgave';
+  @override
+  String get courseAssignments => 'Oppgaver';
+  @override
+  String get courseTopic => 'Emne';
+  @override
+  String get courseTopics => 'Emner';
+  @override
+  String get courseMaterial => 'Materiell';
+  @override
+  String get courseMaterials => 'Materiellet';
+  @override
+  String get courseDue => 'Frist';
+  @override
+  String get courseToAttend => 'Å følge';
+  @override
+  String get courseAttended => 'Fulgt';
+  @override
+  String get courseReviewed => 'Repetert';
+  @override
+  String get courseDoing => 'Pågår';
+  @override
+  String get courseHandedIn => 'Levert';
+  @override
+  String get courseGrade => 'Karakter';
+  @override
+  String get courseUnderstood => 'Forstått';
+  @override
+  String get courseNo => 'Nei';
+  @override
+  String get coursePartly => 'Delvis';
+  @override
+  String get courseYes => 'Ja';
+  @override
+  String get courseNeeds => 'Krever først';
+  @override
   String get projectTypeOwnAbout => 'Fra dine egne maler';
   @override
   String get projectWillCreate => 'Dette blir opprettet';

@@ -6408,6 +6408,58 @@ final class PortugueseStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Cenas, personagens, lugares, eventos e um manuscrito';
   @override
+  String get courseType => 'Curso';
+  @override
+  String get projectTypeCourseAbout => 'Aulas, trabalhos, temas e materiais';
+  @override
+  String get courseBody => 'De que trata o curso.';
+  @override
+  String get courseProgress => 'Progresso';
+  @override
+  String get courseNext => 'Próximos trabalhos';
+  @override
+  String get courseReview => 'Para rever';
+  @override
+  String get courseLesson => 'Aula';
+  @override
+  String get courseLessons => 'Aulas';
+  @override
+  String get courseAssignment => 'Trabalho';
+  @override
+  String get courseAssignments => 'Trabalhos';
+  @override
+  String get courseTopic => 'Tema';
+  @override
+  String get courseTopics => 'Temas';
+  @override
+  String get courseMaterial => 'Material';
+  @override
+  String get courseMaterials => 'Materiais';
+  @override
+  String get courseDue => 'Prazo';
+  @override
+  String get courseToAttend => 'Por assistir';
+  @override
+  String get courseAttended => 'Assistida';
+  @override
+  String get courseReviewed => 'Revista';
+  @override
+  String get courseDoing => 'Em curso';
+  @override
+  String get courseHandedIn => 'Entregue';
+  @override
+  String get courseGrade => 'Nota';
+  @override
+  String get courseUnderstood => 'Compreendido';
+  @override
+  String get courseNo => 'Não';
+  @override
+  String get coursePartly => 'Em parte';
+  @override
+  String get courseYes => 'Sim';
+  @override
+  String get courseNeeds => 'Requer antes';
+  @override
   String get projectTypeOwnAbout => 'A partir dos seus modelos';
   @override
   String get projectWillCreate => 'Será criado';
