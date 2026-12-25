@@ -2,7 +2,7 @@
 /// called, and which of its dates is the day it happens.
 ///
 /// The one thing the app asks of a type is whether it tells a story, which is
-/// whether it has a Manuscript. No kind of any type is named here.
+/// whether it has a Manuscript of scenes that happen on a day of their own.
 library;
 
 import 'package:niman/src/projects/library_projects.dart';
@@ -15,10 +15,19 @@ import 'package:path/path.dart' as p;
 /// The property that says when a note happens, in a type that has one.
 const String happensKey = 'when';
 
-/// Whether what [templates] make tells a story: it is told in an order of its
-/// own, the Manuscript's, besides the one it happens in.
+/// Whether the scenes [templates] make have a day they happen on: not those of
+/// a thesis, whose drafts have only the day they are due.
+bool scenesHappen(List<ProjectTemplate> templates) =>
+    timelineFields(
+      templates,
+    )[sceneNoteType]?.any((field) => field.key.toLowerCase() == happensKey) ??
+    false;
+
+/// Whether what [templates] make tells a story: its scenes are told in an order
+/// of their own, the Manuscript's, besides the one they happen in.
 bool tellsStory(List<ProjectTemplate> templates) =>
-    templates.any((template) => template.type == manuscriptNoteType);
+    templates.any((template) => template.type == manuscriptNoteType) &&
+    scenesHappen(templates);
 
 /// What a note of each kind of [templates] is called: its template's name.
 Map<String, String> kindNames(List<ProjectTemplate> templates) => {

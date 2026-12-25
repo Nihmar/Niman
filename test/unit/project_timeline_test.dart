@@ -40,6 +40,30 @@ void main() {
     return await readTimeline(state, state.projects.of('Tides.md')!);
   }
 
+  /// The timeline of the project [of] a type of the library's own: the notes,
+  /// with their folders, are all there is.
+  Future<ProjectTimeline> ofLibrary(
+    String of,
+    List<(String folder, String name, String text)> notes,
+  ) async {
+    session = FakeLibrarySession();
+    await session.open('/library', create: true);
+    for (final folder in {for (final (folder, _, _) in notes) folder}) {
+      if (folder.isEmpty) continue;
+      final _ = await session.ensureFolder(folder);
+    }
+    for (final (folder, name, text) in notes) {
+      await session.createNote(parentPath: folder, name: name, content: text);
+    }
+    state = ProjectsState(session);
+    addTearDown(state.dispose);
+    await state.refresh();
+    return await readTimeline(state, state.projects.of(of)!);
+  }
+
+  String kind(String type, String fields) =>
+      '---\nniman:\n  fields:\n$fields\ntype: $type\n---\n';
+
   String scene(String when) => '---\ntype: scene\nwhen: $when\n---\n';
 
   test(
@@ -226,15 +250,34 @@ void main() {
     expect(places.clashes, isEmpty);
   });
 
+  test('a Manuscript whose notes only have a day they are due tells no '
+      'story', () async {
+    const templates = 'Templates/$projectTypesFolder/Tesi';
+    const due = '    entro: {type: date, show: timeline}';
+    final read = await ofLibrary('Venti.md', [
+      (templates, 'Tesi', '---\ntype: project\n---\n'),
+      (templates, 'Manoscritto', '---\ntype: manuscript\n---\n'),
+      (templates, 'Bozza', kind('scene', due)),
+      ('', 'Venti', '---\ntype: project\nproject: Tesi\n---\n'),
+      (
+        '',
+        'Libro',
+        '---\ntype: manuscript\n---\n\n## Uno\n\n- [[A]]\n- [[B]]\n',
+      ),
+      ('', 'A', '---\ntype: scene\nentro: 2027-03-01\n---\n'),
+      ('', 'B', '---\ntype: scene\nentro: 2027-02-01\n---\n'),
+    ]);
+    expect(read.story, isFalse);
+    expect(read.manuscript, isNull);
+    expect(read.told, isEmpty);
+    expect(read.outOfOrder, isEmpty);
+    expect([for (final item in read.dated) item.note.name], ['B', 'A']);
+  });
+
   test('a type with no Manuscript has no scenes and no events: the first date '
       'of a kind is the day it happens (#1603)', () async {
     const templates = 'Templates/$projectTypesFolder/Corso';
-    session = FakeLibrarySession();
-    await session.open('/library', create: true);
-    final _ = await session.ensureFolder(templates);
-    String kind(String type, String fields) =>
-        '---\nniman:\n  fields:\n$fields\ntype: $type\n---\n';
-    for (final (folder, name, text) in [
+    final read = await ofLibrary('Fisica.md', [
       (templates, 'Corso', '---\ntype: project\n---\n'),
       (
         templates,
@@ -263,13 +306,7 @@ void main() {
       ('', 'Seconda', '---\ntype: lezione\nquando: 2026-10-12\n---\n'),
       ('', 'Esercizi', '---\ntype: compito\nentro: 2026-10-08\n---\n'),
       ('', 'Relazione', '---\ntype: compito\n---\n'),
-    ]) {
-      await session.createNote(parentPath: folder, name: name, content: text);
-    }
-    state = ProjectsState(session);
-    addTearDown(state.dispose);
-    await state.refresh();
-    final read = await readTimeline(state, state.projects.of('Fisica.md')!);
+    ]);
     expect(read.story, isFalse);
     expect(
       [for (final item in read.dated) item.note.name],

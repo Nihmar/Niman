@@ -129,7 +129,8 @@ final class ProjectTimeline {
   /// What says no day, or one its calendar does not have.
   final List<TimelineItem> undated;
 
-  /// The Manuscript, and the path of its note; null without one.
+  /// The Manuscript, and the path of its note; null without one, or where it
+  /// tells no story.
   final ({String path, Manuscript manuscript})? manuscript;
 
   /// The scenes in the order they are told.
@@ -148,7 +149,7 @@ final class ProjectTimeline {
   /// The field that says when a note happens, by kind.
   final Map<String, ProjectField> happening;
 
-  /// Whether it is told besides happening: a type with a Manuscript.
+  /// Whether it is told besides happening.
   final bool story;
 
   /// Whether [item] is beside the story: it happens, and is no scene to tell.
@@ -255,7 +256,9 @@ Future<ProjectTimeline> readTimeline(
     // Each book is told in its own order.
     outOfOrder.addAll((await readTimeline(state, part)).outOfOrder);
   }
-  final book = await state.manuscriptOf(project);
+  final written = await state.manuscriptOf(project);
+  story = story || (written != null && scenesHappen(templates));
+  final book = story ? written : null;
   final links = await state.session.linkSource;
   final found = book == null || links == null
       ? null
@@ -300,7 +303,7 @@ Future<ProjectTimeline> readTimeline(
     fields: fields,
     names: names,
     happening: happening,
-    story: story || book != null,
+    story: story,
   );
 }
 

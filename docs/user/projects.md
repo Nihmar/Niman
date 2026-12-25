@@ -389,7 +389,8 @@ a flashback is a line that crosses the others, and it has a colour of its own:
 `show: timeline`: in a novel, *When* of the scenes and the events. A second date,
 such as the day a character is born, is on it under its own name.
 
-In a type with no Manuscript nothing is told, and there is the one order, that of
+In a type with no Manuscript, or whose scenes have no `when:`, nothing is told,
+and there is the one order, that of
 the days: every kind of note with a date on the timeline is on it alike, on its
 `when:` or else on the first of its dates, under its own name.
 
