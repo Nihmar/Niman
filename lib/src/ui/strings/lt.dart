@@ -6500,6 +6500,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get overviewChecks => 'Reikia sutvarkyti';
   @override
+  String get overviewCustomise => 'Tinkinti';
+  @override
+  String get viewNoProject => 'Šis užrašas nėra jokiame projekte.';
+  @override
   String get overviewLoose => 'Scenos be skyriaus';
   @override
   String get overviewAlone => 'Veikėjai be scenos';

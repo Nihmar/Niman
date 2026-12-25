@@ -6346,6 +6346,10 @@ final class HindiStrings extends Strings {
   @override
   String get overviewChecks => 'सुलझाने के लिए';
   @override
+  String get overviewCustomise => 'अपने अनुसार बनाएँ';
+  @override
+  String get viewNoProject => 'यह नोट किसी प्रोजेक्ट में नहीं है।';
+  @override
   String get overviewLoose => 'बिना अध्याय के दृश्य';
   @override
   String get overviewAlone => 'बिना दृश्य के पात्र';

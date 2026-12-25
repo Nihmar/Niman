@@ -335,20 +335,12 @@ final class OverviewChecks extends StatelessWidget {
   /// Opens a note.
   final ValueChanged<String> onOpen;
 
-  /// The checks [overview] does not pass: a name, what it says and the notes.
-  static List<(String, String, List<TypedNote>)> of(ProjectOverview overview) =>
-      [
-        ('loose', AppStrings.overviewLoose, overview.loose),
-        ('alone', AppStrings.overviewAlone, overview.alone),
-        ('outside', AppStrings.storyOutside, overview.outside),
-      ].where((check) => check.$3.isNotEmpty).toList();
-
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Column(
       children: [
-        for (final (name, says, notes) in of(overview))
+        for (final (:name, :says, :notes) in overview.checks)
           _Row(
             key: Key('overview-check-$name'),
             leading: Icon(

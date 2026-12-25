@@ -6453,6 +6453,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get overviewChecks => 'Za urediti';
   @override
+  String get overviewCustomise => 'Prilagodi';
+  @override
+  String get viewNoProject => 'Ta zapisek ni v nobenem projektu.';
+  @override
   String get overviewLoose => 'Prizori zunaj poglavij';
   @override
   String get overviewAlone => 'Liki brez prizora';

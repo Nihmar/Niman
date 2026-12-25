@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart' show pathInLibrary;
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/projects/library_projects.dart';
+import 'package:niman/src/projects/overview_blocks.dart';
 import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/overview/overview_parts.dart';
@@ -36,6 +37,9 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
   ProjectOverview? _overview;
   int _asked = 0;
 
+  /// Whether the note says itself what is here (#1600).
+  late bool _own = hasOwnOverview(widget.text);
+
   ProjectsState? get _state => widget.host.projects?.state;
 
   String? get _path =>
@@ -56,6 +60,12 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
 
   void _follow() => unawaited(_read());
 
+  @override
+  void didUpdateWidget(ProjectOverviewBody old) {
+    super.didUpdateWidget(old);
+    if (old.text != widget.text) _own = hasOwnOverview(widget.text);
+  }
+
   Future<void> _read() async {
     final state = _state;
     final path = _path;
@@ -70,12 +80,26 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
     setState(() => _overview = read);
   }
 
+  /// Writes what is here in the note, to be changed.
+  Future<void> _customise(ProjectOverview overview) async {
+    final templates = await _state!.templatesOf(overview.project);
+    if (!mounted) return;
+    widget.host.applyEdit(
+      withOverviewBlocks(
+        widget.host.text,
+        overview,
+        templates,
+        tasks: widget.host.projects?.tasks?.call() != null,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final wide = constraints.maxWidth >= 680;
       final overview = _overview;
-      final (first, second) = overview == null
+      final (first, second) = overview == null || _own
           ? (const <Widget>[], const <Widget>[])
           : _parts(overview);
       const gap = SizedBox(width: 16, height: 16);
@@ -93,7 +117,7 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
           children: [
             _head(context, overview, wide: wide),
             OverviewText(text: widget.text, host: widget.host),
-            gap,
+            if (!_own) gap,
             if (wide)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,6 +129,19 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
               )
             else
               column([...first, ...second]),
+            if (overview != null && !_own)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: TextButton.icon(
+                    key: const Key('overview-customise'),
+                    icon: const Icon(Icons.dashboard_customize_outlined),
+                    label: Text(AppStrings.overviewCustomise),
+                    onPressed: () => unawaited(_customise(overview)),
+                  ),
+                ),
+              ),
           ],
         ),
       );
@@ -136,7 +173,7 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
         ),
       ],
     );
-    if (overview == null) return name;
+    if (overview == null || _own) return name;
     final progress = OverviewProgress(overview: overview);
     return wide
         ? Row(
@@ -192,7 +229,7 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
             title: AppStrings.novelCharacters,
             child: OverviewCharacters(overview: overview, onOpen: open),
           ),
-        if (OverviewChecks.of(overview).isNotEmpty)
+        if (overview.checks.isNotEmpty)
           OverviewCard(
             title: AppStrings.overviewChecks,
             child: OverviewChecks(overview: overview, onOpen: open),

@@ -6506,6 +6506,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get overviewChecks => 'Потрібно впорядкувати';
   @override
+  String get overviewCustomise => 'Налаштувати';
+  @override
+  String get viewNoProject => 'Ця нотатка не належить до жодного проєкту.';
+  @override
   String get overviewLoose => 'Сцени поза розділами';
   @override
   String get overviewAlone => 'Персонажі без сцен';

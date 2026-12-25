@@ -6479,6 +6479,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get overviewChecks => 'За средување';
   @override
+  String get overviewCustomise => 'Приспособи';
+  @override
+  String get viewNoProject => 'Оваа белешка не е во ниеден проект.';
+  @override
   String get overviewLoose => 'Сцени надвор од поглавјата';
   @override
   String get overviewAlone => 'Ликови без сцена';

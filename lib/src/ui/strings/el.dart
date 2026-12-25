@@ -6639,6 +6639,10 @@ final class GreekStrings extends Strings {
   @override
   String get overviewChecks => 'Προς τακτοποίηση';
   @override
+  String get overviewCustomise => 'Προσαρμογή';
+  @override
+  String get viewNoProject => 'Αυτή η σημείωση δεν ανήκει σε κανένα έργο.';
+  @override
   String get overviewLoose => 'Σκηνές εκτός κεφαλαίων';
   @override
   String get overviewAlone => 'Χαρακτήρες χωρίς σκηνή';

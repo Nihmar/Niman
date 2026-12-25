@@ -6634,6 +6634,10 @@ final class FrenchStrings extends Strings {
   @override
   String get overviewChecks => 'À régler';
   @override
+  String get overviewCustomise => 'Personnaliser';
+  @override
+  String get viewNoProject => "Cette note n'est dans aucun projet.";
+  @override
   String get overviewLoose => 'Scènes hors chapitre';
   @override
   String get overviewAlone => 'Personnages sans scène';

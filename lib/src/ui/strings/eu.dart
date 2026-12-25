@@ -6512,6 +6512,10 @@ final class BasqueStrings extends Strings {
   @override
   String get overviewChecks => 'Konpontzeko';
   @override
+  String get overviewCustomise => 'Pertsonalizatu';
+  @override
+  String get viewNoProject => 'Ohar hau ez dago proiektu batean.';
+  @override
   String get overviewLoose => 'Kapitulurik gabeko eszenak';
   @override
   String get overviewAlone => 'Eszenarik gabeko pertsonaiak';

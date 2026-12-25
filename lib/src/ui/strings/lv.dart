@@ -6391,6 +6391,10 @@ final class LatvianStrings extends Strings {
   @override
   String get overviewChecks => 'Jāsakārto';
   @override
+  String get overviewCustomise => 'Pielāgot';
+  @override
+  String get viewNoProject => 'Šī piezīme nav nevienā projektā.';
+  @override
   String get overviewLoose => 'Ainas ārpus nodaļām';
   @override
   String get overviewAlone => 'Tēli bez ainas';

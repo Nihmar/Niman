@@ -2,6 +2,8 @@
 /// of the export, as plain words.
 library;
 
+import 'dart:math' as math;
+
 import 'package:meta/meta.dart';
 import 'package:niman/src/export/html_text.dart';
 import 'package:niman/src/export/printed_fence.dart';
@@ -28,7 +30,7 @@ final class PrintedView implements PrintedFence {
   /// `Scenes · not Done · 9`.
   final String head;
 
-  /// What the fields are called.
+  /// What the fields are called; none for a list that needs no head.
   final List<String> labels;
 
   /// The notes. A board's columns come one under the other: a page is no wider
@@ -73,15 +75,19 @@ final class PrintedView implements PrintedFence {
       }
       out.write('</tbody></table>');
     } else {
-      out.write('<table><thead><tr>');
-      for (final label in labels) {
-        out.write('<th>${escapeHtml(label)}</th>');
+      out.write('<table>');
+      if (labels.isNotEmpty) {
+        out.write('<thead><tr>');
+        for (final label in labels) {
+          out.write('<th>${escapeHtml(label)}</th>');
+        }
+        out.write('</tr></thead>');
       }
-      out.write('</tr></thead><tbody>');
+      out.write('<tbody>');
       for (final group in groups) {
         if (group.name case final name?) {
           out.write(
-            '<tr><th colspan="${labels.length}">'
+            '<tr><th colspan="${math.max(1, labels.length)}">'
             '${escapeHtml('$name · ${group.count}')}</th></tr>',
           );
         }

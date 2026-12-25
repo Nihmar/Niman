@@ -18,13 +18,28 @@ enum ViewShow {
 
   /// How many notes have each value of a field.
   counts,
+
+  /// The words of the project against its goal (#1600).
+  progress,
+
+  /// The chapters of its Manuscript, with their words.
+  chapters,
+
+  /// What happens in it, in the order it does.
+  timeline,
+
+  /// What is left to sort out in it.
+  checks;
+
+  /// Whether it shows the project the note is in, and not what a query finds.
+  bool get ofProject => index >= progress.index;
 }
 
 /// The keys of a `view` block, and what each takes, as it is written: syntax,
 /// not words, so the same in every language.
 const Map<String, String> viewBlockKeys = {
   'find': 'type:scene -status:done',
-  'show': 'table, cards, columns, counts',
+  'show': 'table, cards, columns, counts, progress, chapters, timeline, checks',
   'fields': 'title, status, words',
   'group': 'status',
   'sort': 'when, -words',
@@ -54,6 +69,7 @@ final class ViewBlock {
   /// lines and the spaces round a line are ignored; keys are read in any case.
   factory parse(String source) {
     final read = <String, String>{};
+    final lines = <String, int>{};
     final errors = <TodoBlockError>[];
     for (final (at, raw) in source.split('\n').indexed) {
       final text = raw.trim();
@@ -89,11 +105,27 @@ final class ViewBlock {
         fail(TodoBlockErrorKind.badValue, key, value);
       } else {
         read[key] = value;
+        lines[key] = at + 1;
       }
     }
     final show = read['show'] == null
         ? ViewShow.table
         : ViewShow.values.byName(read['show']!.toLowerCase());
+    if (show.ofProject) {
+      // They ask nothing: a question they left out unsaid would look answered.
+      for (final key in ['find', 'fields', 'group', 'sort']) {
+        if (lines[key] case final line?) {
+          errors.add(
+            TodoBlockError(
+              kind: TodoBlockErrorKind.unknownKey,
+              line: line,
+              key: key,
+            ),
+          );
+        }
+      }
+      errors.sort((a, b) => a.line.compareTo(b.line));
+    }
     return ViewBlock(
       find: read['find'] ?? '',
       show: show,

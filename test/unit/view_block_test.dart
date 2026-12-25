@@ -61,11 +61,21 @@ void main() {
       expect(block.errors.first.suggestion, 'fields');
       expect(block.errors[1].expected, contains('columns'));
     });
+
+    test('of a block that shows the project ask nothing (#1600)', () {
+      expect(ViewBlock.parse('show: timeline\nlimit: 9').errors, isEmpty);
+      final block = ViewBlock.parse('find: fog\nshow: checks\nsort: when');
+      expect(
+        [for (final it in block.errors) (it.line, it.key)],
+        [(1, 'find'), (3, 'sort')],
+      );
+    });
   });
 
   group('its answer', () {
     late FakeLibrarySession session;
     late ViewReader reader;
+    late IndexedLibrary index;
 
     setUp(() async {
       session = FakeLibrarySession();
@@ -93,7 +103,7 @@ void main() {
       await note('Tides/Second', 'Second', project);
       await note('Tides/Second', 'Theirs', _scene('1-01-01', 'Idea'));
       await note('Elsewhere', 'Alone', _scene('2-01-01', 'Idea'));
-      final index = IndexedLibrary(session);
+      index = IndexedLibrary(session);
       await index.reindex(words: {'Tides/Fog.md': 1200, 'Tides/Lamp.md': 40});
       final state = ProjectsState(session);
       await state.refresh();
@@ -179,6 +189,64 @@ void main() {
           counts.head,
           '${AppStrings.novelScene} · ${AppStrings.novelPov}',
         );
+      },
+    );
+
+    test('has the fields no note writes, and their order (#1600)', () async {
+      await session.createNote(
+        parentPath: 'Tides',
+        name: 'Book',
+        content:
+            '---\ntype: manuscript\n---\n\n## Low water\n\n- [[Lamp]]\n'
+            '- [[Fog]]\n',
+      );
+      await session.saveNote(
+        'Tides/Fog.md',
+        '${_scene('312-08-17', 'Draft', pov: 'Ilde')}\nShe *comes*.\n\nMore.',
+      );
+      await index.reindex();
+      await reader.state.refresh();
+      final scenes = await ask(
+        'find: type:scene\nfields: title, chapter, text\nsort: chapter',
+      );
+      expect(names(scenes).take(2), ['Lamp', 'Fog']);
+      expect(names(scenes), hasLength(4));
+      expect(
+        [for (final cell in scenes.rows[1].cells) cell.text],
+        ['Fog', 'Low water · 2', 'She comes.'],
+      );
+      expect(scenes.labels[1], AppStrings.manuscriptChapter);
+      final who = await ask(
+        'find: type:character\nfields: title, scenes\nsort: -scenes\nlimit: 1',
+      );
+      expect(
+        [for (final cell in who.rows.single.cells) cell.text],
+        ['Ilde', '1'],
+      );
+    });
+
+    test(
+      'shows the project it is in, and none outside of one (#1600)',
+      () async {
+        final days = await ask('show: timeline\nlimit: 2');
+        expect(days.head, '${AppStrings.timelineTitle} · 2+');
+        expect(
+          [for (final row in days.rows) row.cells.last.text],
+          ['Lamp', 'Fog'],
+        );
+        final checks = await ask('show: checks\nin: Tides');
+        expect(checks.overview!.alone, isEmpty);
+        final words = await ask('show: progress');
+        expect(words.overview!.words, 1240);
+        expect(words.isEmpty, isFalse);
+        final none = await ask('show: progress', from: 'Elsewhere/Alone.md');
+        expect(none.noProject, isTrue);
+        expect(none.head, AppStrings.manuscriptWords);
+        expect(printedView(none).empty, AppStrings.viewNoProject);
+        expect(printedView(words).groups.single.rows.single, [
+          AppStrings.wordCount(1240),
+        ]);
+        expect(printedView(days).labels, hasLength(2));
       },
     );
 

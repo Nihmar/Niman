@@ -6431,6 +6431,10 @@ final class CzechStrings extends Strings {
   @override
   String get overviewChecks => 'K vyřešení';
   @override
+  String get overviewCustomise => 'Přizpůsobit';
+  @override
+  String get viewNoProject => 'Tato poznámka není v žádném projektu.';
+  @override
   String get overviewLoose => 'Scény mimo kapitoly';
   @override
   String get overviewAlone => 'Postavy bez scény';

@@ -5864,6 +5864,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get overviewChecks => '整理が必要';
   @override
+  String get overviewCustomise => 'カスタマイズ';
+  @override
+  String get viewNoProject => 'このノートはどのプロジェクトにも入っていません。';
+  @override
   String get overviewLoose => '章に入っていないシーン';
   @override
   String get overviewAlone => 'シーンに登場しない人物';

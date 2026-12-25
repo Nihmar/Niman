@@ -6504,6 +6504,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get overviewChecks => 'Трэба ўпарадкаваць';
   @override
+  String get overviewCustomise => 'Наладзіць';
+  @override
+  String get viewNoProject => 'Гэтая нататка не ўваходзіць ні ў адзін праект.';
+  @override
   String get overviewLoose => 'Сцэны па-за раздзеламі';
   @override
   String get overviewAlone => 'Персанажы без сцэн';

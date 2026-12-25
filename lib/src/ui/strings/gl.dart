@@ -6477,6 +6477,10 @@ final class GalicianStrings extends Strings {
   @override
   String get overviewChecks => 'Por resolver';
   @override
+  String get overviewCustomise => 'Personalizar';
+  @override
+  String get viewNoProject => 'Esta nota non está en ningún proxecto.';
+  @override
   String get overviewLoose => 'Escenas sen capítulo';
   @override
   String get overviewAlone => 'Personaxes sen escena';

@@ -6358,6 +6358,10 @@ final class EstonianStrings extends Strings {
   @override
   String get overviewChecks => 'Vaja korrastada';
   @override
+  String get overviewCustomise => 'Kohanda';
+  @override
+  String get viewNoProject => 'See märge ei ole üheski projektis.';
+  @override
   String get overviewLoose => 'Stseenid väljaspool peatükke';
   @override
   String get overviewAlone => 'Tegelased ilma stseenita';

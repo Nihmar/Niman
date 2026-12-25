@@ -6531,6 +6531,10 @@ final class CatalanStrings extends Strings {
   @override
   String get overviewChecks => 'Per endreçar';
   @override
+  String get overviewCustomise => 'Personalitza';
+  @override
+  String get viewNoProject => 'Aquesta nota no és a cap projecte.';
+  @override
   String get overviewLoose => 'Escenes fora dels capítols';
   @override
   String get overviewAlone => 'Personatges sense escena';

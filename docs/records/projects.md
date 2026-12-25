@@ -507,6 +507,21 @@ writes the standard one out as blocks, to move, change or delete. Four things a
 query cannot draw get a `show:` of their own: `progress`, `chapters`,
 `timeline`, `checks`.
 
+As built:
+
+- **The note decides**: with a `view` block in it, its Overview is its text, drawn
+  by the same renderer; there is no setting and nothing to keep in step.
+- **The four shapes draw the Overview's own parts**, from the same reading, shared
+  by the blocks of a note; the timeline is a strip of days, and what is moved is
+  moved on the timeline itself.
+- The scene changed last and the characters are queries, for which the block has
+  three fields no note writes: `chapter`, `scenes` and `text`. Their order is made
+  of the first thousand notes found, not by the index.
+- *Customise* writes the blocks for the kinds its type has, in one column, as an
+  edit of the note, after its text.
+- A key a shape does not read is an error there: a `find:` with `show: timeline`
+  would otherwise look obeyed.
+
 **Editing the types (#1601).** A screen over the templates: add, order, rename
 and remove fields, add a kind of note, copy a type as one's own. It writes the
 template, which stays readable and editable by hand. Notes already written are

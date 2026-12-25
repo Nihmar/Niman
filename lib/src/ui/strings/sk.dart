@@ -6455,6 +6455,10 @@ final class SlovakStrings extends Strings {
   @override
   String get overviewChecks => 'Na vyriešenie';
   @override
+  String get overviewCustomise => 'Prispôsobiť';
+  @override
+  String get viewNoProject => 'Táto poznámka nie je v žiadnom projekte.';
+  @override
   String get overviewLoose => 'Scény mimo kapitol';
   @override
   String get overviewAlone => 'Postavy bez scény';

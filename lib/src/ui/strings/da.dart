@@ -6399,6 +6399,10 @@ final class DanishStrings extends Strings {
   @override
   String get overviewChecks => 'Skal ordnes';
   @override
+  String get overviewCustomise => 'Tilpas';
+  @override
+  String get viewNoProject => 'Denne note er ikke i et projekt.';
+  @override
   String get overviewLoose => 'Scener uden for kapitlerne';
   @override
   String get overviewAlone => 'Figurer uden scene';

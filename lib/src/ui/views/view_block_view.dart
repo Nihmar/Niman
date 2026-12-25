@@ -7,6 +7,7 @@ import 'package:niman/src/links/embed_path.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/ui/kinds/kanban/kanban_query_store.dart';
+import 'package:niman/src/ui/projects/overview/overview_parts.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_block_parts.dart';
@@ -15,6 +16,7 @@ import 'package:niman/src/ui/views/view_cards.dart';
 import 'package:niman/src/ui/views/view_columns.dart';
 import 'package:niman/src/ui/views/view_counts.dart';
 import 'package:niman/src/ui/views/view_table.dart';
+import 'package:niman/src/ui/views/view_timeline.dart';
 import 'package:niman/src/views/view_answer.dart';
 import 'package:niman/src/views/view_block.dart';
 import 'package:path/path.dart' as p;
@@ -211,9 +213,7 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
             TodoBlockHead(
               icon: viewShowIcon(_block.show),
               text: failed || answer == null
-                  ? _block.find.isEmpty
-                        ? AppStrings.paletteNotes
-                        : _block.find
+                  ? viewBlockName(_block)
                   : answer.head,
               onTap: _tapSource(1),
             ),
@@ -227,7 +227,7 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
             else if (answer != null)
               if (answer.isEmpty)
                 TodoBlockEmpty(
-                  text: AppStrings.homeSearchEmpty,
+                  text: viewEmptyText(answer),
                   onTap: _tapSource(1),
                 )
               else
@@ -256,6 +256,28 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
       onMove: (row, value) => unawaited(_move(row, value)),
     ),
     ViewShow.counts => ViewCounts(answer: answer),
+    ViewShow.progress => Padding(
+      padding: const EdgeInsets.all(12),
+      child: OverviewProgress(overview: answer.overview!),
+    ),
+    ViewShow.chapters => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: OverviewChapters(
+        overview: answer.overview!,
+        onOpen: switch (answer.overview!.manuscript) {
+          final path? => () => _sheets.openNote(path),
+          null => null,
+        },
+      ),
+    ),
+    ViewShow.timeline => ViewTimeline(answer: answer, onOpen: _sheets.openNote),
+    ViewShow.checks => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: OverviewChecks(
+        overview: answer.overview!,
+        onOpen: _sheets.openNote,
+      ),
+    ),
   };
 }
 
@@ -265,4 +287,22 @@ IconData viewShowIcon(ViewShow show) => switch (show) {
   ViewShow.cards => Icons.grid_view_outlined,
   ViewShow.columns => Icons.view_column_outlined,
   ViewShow.counts => Icons.bar_chart_outlined,
+  ViewShow.progress => Icons.flag_outlined,
+  ViewShow.chapters => Icons.menu_book_outlined,
+  ViewShow.timeline => Icons.timeline_outlined,
+  ViewShow.checks => Icons.rule_outlined,
 };
+
+/// What heads [block] while it has no answer: its query, as written.
+String viewBlockName(ViewBlock block) => block.show.ofProject
+    ? block.show.name
+    : block.find.isEmpty
+    ? AppStrings.paletteNotes
+    : block.find;
+
+/// What a block says when [answer] is empty.
+String viewEmptyText(ViewAnswer answer) => answer.noProject
+    ? AppStrings.viewNoProject
+    : answer.block.show.ofProject
+    ? AppStrings.catalogEmpty
+    : AppStrings.homeSearchEmpty;

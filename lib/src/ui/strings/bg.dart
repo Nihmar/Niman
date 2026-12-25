@@ -6459,6 +6459,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get overviewChecks => 'За оправяне';
   @override
+  String get overviewCustomise => 'Персонализиране';
+  @override
+  String get viewNoProject => 'Тази бележка не е в никой проект.';
+  @override
   String get overviewLoose => 'Сцени извън главите';
   @override
   String get overviewAlone => 'Герои без сцена';

@@ -30,7 +30,10 @@ final class ViewCards extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final room = constraints.maxWidth - 24;
-      final across = ((room + _gap) / (_width + _gap)).floor().clamp(1, 6);
+      // One card alone has the whole line for its words.
+      final across = answer.rows.length == 1
+          ? 1
+          : ((room + _gap) / (_width + _gap)).floor().clamp(1, 6);
       final width = ((room - _gap * (across - 1)) / across).floorToDouble();
       return Padding(
         padding: const EdgeInsets.all(12),

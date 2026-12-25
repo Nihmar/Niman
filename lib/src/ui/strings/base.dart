@@ -3413,6 +3413,11 @@ abstract base class Strings {
   /// The Overview of a project (#1593).
   String get overviewLast;
   String get overviewChecks;
+
+  /// The Overview written out as blocks, and a block of one outside a project
+  /// (#1600).
+  String get overviewCustomise;
+  String get viewNoProject;
   String get overviewLoose;
   String get overviewAlone;
 

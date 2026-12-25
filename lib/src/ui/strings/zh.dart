@@ -5740,6 +5740,10 @@ final class ChineseStrings extends Strings {
   @override
   String get overviewChecks => '待整理';
   @override
+  String get overviewCustomise => '自定义';
+  @override
+  String get viewNoProject => '这篇笔记不在任何项目中。';
+  @override
   String get overviewLoose => '未归入章的场景';
   @override
   String get overviewAlone => '未出场的人物';

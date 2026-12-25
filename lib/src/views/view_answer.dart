@@ -2,6 +2,7 @@
 library;
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/views/view_block.dart';
 import 'package:niman/src/views/view_grouping.dart';
 
@@ -91,6 +92,7 @@ final class ViewAnswer {
     this.choices = const [],
     this.counts = const [],
     this.more = false,
+    this.overview,
   });
 
   /// The block.
@@ -114,6 +116,12 @@ final class ViewAnswer {
   /// Whether there are more notes than [rows].
   final bool more;
 
+  /// The project, for a block that shows it; null when the note is in none.
+  final ProjectOverview? overview;
+
+  /// Whether it shows a project and there is none.
+  bool get noProject => block.show.ofProject && overview == null;
+
   /// The notes by the value of the field it groups by; one group, with no
   /// name, for a block that does not.
   late final List<ViewGroup> groups = switch (block) {
@@ -130,12 +138,25 @@ final class ViewAnswer {
   };
 
   /// Whether it found nothing.
-  bool get isEmpty => rows.isEmpty && counts.isEmpty;
+  bool get isEmpty => switch (block.show) {
+    _ when noProject => true,
+    ViewShow.progress => false,
+    ViewShow.chapters => overview!.chapters.isEmpty,
+    ViewShow.checks => overview!.checks.isEmpty,
+    _ => rows.isEmpty && counts.isEmpty,
+  };
 
   /// What it is headed: what it looks for, and how many it shows.
   String get head => [
     ...about,
-    if (block.show != ViewShow.counts) '${rows.length}${more ? '+' : ''}',
+    if (!noProject)
+      ?switch (block.show) {
+        ViewShow.counts || ViewShow.progress => null,
+        ViewShow.chapters => '${overview!.chapters.length}',
+        ViewShow.checks =>
+          '${overview!.checks.fold(0, (sum, it) => sum + it.notes.length)}',
+        _ => '${rows.length}${more ? '+' : ''}',
+      },
   ].join(' · ');
 
   /// The same answer with its rows as [place] puts them.
@@ -147,5 +168,6 @@ final class ViewAnswer {
     choices: choices,
     counts: counts,
     more: more,
+    overview: overview,
   );
 }

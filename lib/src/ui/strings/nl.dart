@@ -6527,6 +6527,10 @@ final class DutchStrings extends Strings {
   @override
   String get overviewChecks => 'Nog uit te zoeken';
   @override
+  String get overviewCustomise => 'Aanpassen';
+  @override
+  String get viewNoProject => 'Deze notitie zit in geen project.';
+  @override
   String get overviewLoose => 'Scènes in geen hoofdstuk';
   @override
   String get overviewAlone => 'Personages in geen scène';

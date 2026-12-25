@@ -6467,6 +6467,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get overviewChecks => 'Për t’u rregulluar';
   @override
+  String get overviewCustomise => 'Përshtat';
+  @override
+  String get viewNoProject => 'Ky shënim nuk është në asnjë projekt.';
+  @override
   String get overviewLoose => 'Skena jashtë kapitujve';
   @override
   String get overviewAlone => 'Personazhe pa skenë';

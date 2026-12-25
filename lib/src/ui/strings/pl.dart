@@ -6559,6 +6559,10 @@ final class PolishStrings extends Strings {
   @override
   String get overviewChecks => 'Do uporządkowania';
   @override
+  String get overviewCustomise => 'Dostosuj';
+  @override
+  String get viewNoProject => 'Ta notatka nie należy do żadnego projektu.';
+  @override
   String get overviewLoose => 'Sceny poza rozdziałami';
   @override
   String get overviewAlone => 'Postacie bez sceny';

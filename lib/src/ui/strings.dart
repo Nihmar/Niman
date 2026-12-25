@@ -3074,6 +3074,8 @@ final class AppStrings {
   static String get whiteboardLayOutScenes => _s.whiteboardLayOutScenes;
   static String get overviewLast => _s.overviewLast;
   static String get overviewChecks => _s.overviewChecks;
+  static String get overviewCustomise => _s.overviewCustomise;
+  static String get viewNoProject => _s.viewNoProject;
   static String get overviewLoose => _s.overviewLoose;
   static String get overviewAlone => _s.overviewAlone;
   static String get manuscriptSceneTitles => _s.manuscriptSceneTitles;

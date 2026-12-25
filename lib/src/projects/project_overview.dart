@@ -5,6 +5,7 @@ library;
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/frontmatter/typed_note.dart';
+import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/manuscript.dart';
@@ -13,8 +14,12 @@ import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_notes.dart';
 import 'package:niman/src/templates/insertion.dart' show insertableText;
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/whiteboard/whiteboard_outline.dart'
     show whiteboardTextLines;
+
+/// One thing left to sort out: its name, what it says and the notes it is of.
+typedef OverviewCheck = ({String name, String says, List<TypedNote> notes});
 
 /// The Overview of a project, as the index had it.
 @immutable
@@ -74,6 +79,13 @@ final class ProjectOverview {
 
   /// The notes with a date its calendar does not have.
   final List<TypedNote> outside;
+
+  /// What is left to sort out.
+  List<OverviewCheck> get checks => [
+    (name: 'loose', says: AppStrings.overviewLoose, notes: loose),
+    (name: 'alone', says: AppStrings.overviewAlone, notes: alone),
+    (name: 'outside', says: AppStrings.storyOutside, notes: outside),
+  ].where((check) => check.notes.isNotEmpty).toList();
 
   /// The words the project aims at, `goal:`; null for none.
   int? get goal => switch (int.tryParse(note?.first('goal') ?? '')) {
@@ -220,16 +232,20 @@ Future<({TypedNote note, ScenePlace? place, String line})?> _lastOf(
   final last = scenes.reduce(
     (a, b) => b.row.modified.isAfter(a.row.modified) ? b : a,
   );
-  var line = '';
-  try {
-    final text = await state.session.ops?.readNote(last.path) ?? '';
-    line = whiteboardTextLines(insertableText(text)).firstOrNull ?? '';
-  } on Object {
-    // Gone since the index was read: the next read has it so.
-  }
   return (
     note: last,
     place: (await state.placesOf(project))[last.path],
-    line: line,
+    line: await firstLineOf(state.session, last.path),
   );
+}
+
+/// The first line of the text of the note at [path]; empty for none.
+Future<String> firstLineOf(LibrarySession session, String path) async {
+  try {
+    final text = await session.ops?.readNote(path) ?? '';
+    return whiteboardTextLines(insertableText(text)).firstOrNull ?? '';
+  } on Object {
+    // Gone since the index was read: the next read has it so.
+    return '';
+  }
 }

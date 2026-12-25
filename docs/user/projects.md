@@ -84,7 +84,7 @@ something in it:
 - **Pick up here**: the scene you changed last, with where it is in the
   Manuscript and its first line. A press opens it;
 - **Chapters**, each with its words. A press opens the Manuscript;
-- **Tasks**: the tasks of your [to-do list](todo.md) that link the project note,
+- **Tasks**: the tasks of your [to-do list](tasks.md) that link the project note,
   and **Add task** for a new one;
 - **Scenes** by status: how many have each of the choices of the type;
 - **Characters**, with the number of scenes each is in;
@@ -93,6 +93,16 @@ something in it:
   is, or asks which.
 
 On a wide window it is in two columns, on a phone in one.
+
+**Customise**, under it, writes all of this in the note as
+[`view` blocks](view-block.md), one for each part, after the text there is. From
+then on the Overview is the text of the note: move the blocks, change what they
+ask, delete the ones you do not need, write between them. A project note with a
+`view` block in it shows its text and nothing else; delete the last one and the
+Overview is the standard one again.
+
+The project template of a [type](#project-types) can have the blocks in it, and
+then every new project starts with them.
 
 ## Project types
 

@@ -6467,6 +6467,10 @@ final class FinnishStrings extends Strings {
   @override
   String get overviewChecks => 'Selvitettävää';
   @override
+  String get overviewCustomise => 'Mukauta';
+  @override
+  String get viewNoProject => 'Tämä muistiinpano ei ole missään projektissa.';
+  @override
   String get overviewLoose => 'Kohtaukset ilman lukua';
   @override
   String get overviewAlone => 'Hahmot ilman kohtausta';

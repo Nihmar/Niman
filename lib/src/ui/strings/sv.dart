@@ -6462,6 +6462,10 @@ final class SwedishStrings extends Strings {
   @override
   String get overviewChecks => 'Att reda ut';
   @override
+  String get overviewCustomise => 'Anpassa';
+  @override
+  String get viewNoProject => 'Den här anteckningen är inte i något projekt.';
+  @override
   String get overviewLoose => 'Scener utanför kapitlen';
   @override
   String get overviewAlone => 'Karaktärer utan scen';

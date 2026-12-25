@@ -6447,6 +6447,10 @@ final class HungarianStrings extends Strings {
   @override
   String get overviewChecks => 'Rendezésre vár';
   @override
+  String get overviewCustomise => 'Testreszabás';
+  @override
+  String get viewNoProject => 'Ez a jegyzet egyik projektben sincs.';
+  @override
   String get overviewLoose => 'Jelenetek fejezet nélkül';
   @override
   String get overviewAlone => 'Szereplők jelenet nélkül';

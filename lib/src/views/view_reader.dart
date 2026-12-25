@@ -1,6 +1,8 @@
 /// Asks the index what a `view` block asks (#1599).
 library;
 
+import 'dart:async';
+
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/export/picture_mime.dart' show pictureExtension;
 import 'package:niman/src/frontmatter/typed_note.dart';
@@ -9,8 +11,10 @@ import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_calendar.dart';
+import 'package:niman/src/projects/timeline.dart';
 import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/ui/projects/story/story_text.dart';
@@ -70,6 +74,15 @@ final class ViewReader {
     final project = place == null || place == 'project'
         ? state.projects.of(notePath)
         : null;
+    if (block.show.ofProject) {
+      return await _ofProject(
+        block,
+        project ??
+            (block.place == null || place == 'library'
+                ? null
+                : state.projects.of(_folder(block.place!))),
+      );
+    }
     // The names of the fields are those of the project the note is in,
     // wherever the block looks.
     final names = project ?? state.projects.of(notePath);
@@ -78,6 +91,8 @@ final class ViewReader {
         : await state.templatesOf(names);
     final keys = await search.fieldKeys();
     final typed = parseQuery(block.find, fieldKeys: keys);
+    final known = _Fields(templates, typed);
+    final sort = _computed(block.sort?.replaceFirst('-', ''), known);
     final query = SearchQuery(
       text: typed.text,
       branches: typed.branches,
@@ -88,6 +103,7 @@ final class ViewReader {
       ],
       sort: switch (block.sort) {
         null => typed.sort,
+        _ when sort != null => null,
         final by => QuerySort(
           by.replaceFirst('-', '').toLowerCase(),
           down: by.startsWith('-'),
@@ -95,7 +111,6 @@ final class ViewReader {
         ),
       },
     );
-    final known = _Fields(templates, typed);
     final about = _about(typed, known);
     final group = block.group?.toLowerCase();
     if (block.show == ViewShow.counts) {
@@ -106,11 +121,34 @@ final class ViewReader {
         counts: await search.tally(query, group, limit: block.limit),
       );
     }
-    final hits = await search.search(query, id: null, limit: block.limit + 1);
-    final notes = await fields.notesOf(
-      [for (final hit in hits.take(block.limit)) hit.noteId],
+    // ponytail: an order the index does not have is made here, of the first
+    // thousand found; a column of the index if a project ever has more.
+    final hits = await search.search(
+      query,
+      id: null,
+      limit: sort == null ? block.limit + 1 : 1000,
+    );
+    var notes = await fields.notesOf(
+      [
+        for (final hit in sort == null ? hits.take(block.limit) : hits)
+          hit.noteId,
+      ],
       {for (final name in block.fields) name.toLowerCase(), ?group},
     );
+    if (sort != null) {
+      notes = (await _inOrder(
+        notes,
+        sort,
+        down: block.sort!.startsWith('-'),
+      )).take(block.limit).toList();
+    }
+    final asked = {for (final name in block.fields) ?_computed(name, known)};
+    final computed = {
+      for (final (at, values) in (await Future.wait([
+        for (final note in notes) _valuesOf(note, asked),
+      ])).indexed)
+        notes[at].path: values,
+    };
     final calendars = names == null ? null : await state.calendarsOf(names);
     return ViewAnswer(
       block: block,
@@ -126,13 +164,148 @@ final class ViewReader {
             modified: note.row.modified,
             cells: [
               for (final name in block.fields)
-                _cell(note, name.toLowerCase(), known, calendars),
+                switch (computed[note.path]?[name.toLowerCase()]) {
+                  final text? => ViewCell(text),
+                  null => _cell(note, name.toLowerCase(), known, calendars),
+                },
             ],
             groups: note.fields[group] ?? const [],
           ),
       ],
     );
   }
+
+  /// The projects being read: the blocks of one note ask for the same.
+  final Map<String, Future<ProjectOverview>> _reading = {};
+
+  /// The answer to a [block] that shows [project] and asks nothing.
+  Future<ViewAnswer> _ofProject(ViewBlock block, Project? project) async {
+    final about = [
+      switch (block.show) {
+        ViewShow.progress => AppStrings.manuscriptWords,
+        ViewShow.chapters => AppStrings.shelfSortChapters,
+        ViewShow.timeline => AppStrings.timelineTitle,
+        _ => AppStrings.overviewChecks,
+      },
+    ];
+    if (project == null) return ViewAnswer(block: block, about: about);
+    final ProjectOverview overview;
+    try {
+      overview = await (_reading[project.notePath] ??= readProjectOverview(
+        state,
+        project,
+      ));
+    } finally {
+      unawaited(_reading.remove(project.notePath));
+    }
+    if (block.show != ViewShow.timeline) {
+      return ViewAnswer(block: block, about: about, overview: overview);
+    }
+    final timeline = await readTimeline(state, project);
+    final calendar = timeline.calendars.main;
+    return ViewAnswer(
+      block: block,
+      about: about,
+      labels: [AppStrings.novelWhen, AppStrings.shelfSortTitle],
+      overview: overview,
+      more: timeline.dated.length > block.limit,
+      rows: [
+        for (final item in timeline.dated.take(block.limit))
+          ViewRow(
+            path: item.note.path,
+            title: item.note.name,
+            modified: item.note.row.modified,
+            cells: [
+              ViewCell(storyDateText(calendar, item.date!)),
+              ViewCell(
+                item.happens
+                    ? item.note.name
+                    : '${item.note.name} · ${item.field.label}',
+              ),
+            ],
+          ),
+      ],
+    );
+  }
+
+  /// [name], lowercased, when it is one of the fields no note writes: where a
+  /// scene is in the book, how many scenes name a note, and the first line of
+  /// its text. Null for any other, and for one the type has a field called so.
+  static String? _computed(String? name, _Fields known) {
+    final key = name?.toLowerCase();
+    return const {'chapter', 'scenes', 'text'}.contains(key) &&
+            known.of(key!) == null
+        ? key
+        : null;
+  }
+
+  Future<Map<String, String>> _valuesOf(
+    TypedNote note,
+    Set<String> keys,
+  ) async {
+    if (keys.isEmpty) return const {};
+    final project = state.projects.of(note.path);
+    return {
+      if (keys.contains('text'))
+        'text': await firstLineOf(state.session, note.path),
+      if (project != null && keys.contains('chapter'))
+        'chapter': switch ((await state.placesOf(project))[note.path]) {
+          (:final chapter, :final number) => '$chapter · $number',
+          null => '',
+        },
+      if (project != null && keys.contains('scenes'))
+        'scenes':
+            '${(await state.scenesByNoteOf(project))[note.path]?.length ?? 0}',
+    };
+  }
+
+  /// [notes] in the order of the computed field [key]: the chapters as the book
+  /// has them, the notes with nothing to be ordered by last.
+  Future<List<TypedNote>> _inOrder(
+    List<TypedNote> notes,
+    String key, {
+    required bool down,
+  }) async {
+    final worth = <TypedNote, num>{};
+    final order = <Project, Map<String, int>>{};
+    for (final note in notes) {
+      final project = state.projects.of(note.path);
+      if (project == null) continue;
+      if (key == 'scenes') {
+        final scenes = await state.scenesByNoteOf(project);
+        worth[note] = scenes[note.path]?.length ?? 0;
+      } else if (key == 'chapter') {
+        final places = order[project] ??= {
+          for (final (at, path) in (await state.placesOf(project)).keys.indexed)
+            path: at,
+        };
+        if (places[note.path] case final at?) worth[note] = at;
+      }
+    }
+    int name(TypedNote a, TypedNote b) =>
+        a.name.toLowerCase().compareTo(b.name.toLowerCase());
+    final placed =
+        [
+          for (final note in notes)
+            if (worth[note] != null) note,
+        ]..sort((a, b) {
+          final by = worth[a]!.compareTo(worth[b]!);
+          return by == 0
+              ? name(a, b)
+              : down
+              ? -by
+              : by;
+        });
+    return [
+      ...placed,
+      for (final note in notes)
+        if (worth[note] == null) note,
+    ];
+  }
+
+  /// The folder [written] in `in:`, without the slashes around it.
+  static String _folder(String written) =>
+      written.replaceAll(RegExp(r'^/+|/+$'), '');
 
   static const QuerySpan _nowhere = (start: 0, end: 0);
 
@@ -151,7 +324,7 @@ final class ViewReader {
     final inside = switch (place.toLowerCase()) {
       '' || 'project' => project?.folder ?? '',
       'library' => '',
-      _ => place.replaceAll(RegExp(r'^/+|/+$'), ''),
+      _ => _folder(place),
     };
     return [
       // Every note was changed after the epoch: a condition that holds, for a
@@ -294,6 +467,9 @@ final class _Fields {
     'words' => AppStrings.manuscriptWords,
     'modified' => AppStrings.sortLastModified,
     'created' => AppStrings.sortDateCreated,
+    'chapter' when of('chapter') == null => AppStrings.manuscriptChapter,
+    'scenes' when of('scenes') == null => AppStrings.novelScenes,
+    'text' when of('text') == null => AppStrings.whiteboardKindText,
     final key => of(key)?.label ?? name,
   };
 

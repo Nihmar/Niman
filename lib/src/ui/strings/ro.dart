@@ -6552,6 +6552,10 @@ final class RomanianStrings extends Strings {
   @override
   String get overviewChecks => 'De rezolvat';
   @override
+  String get overviewCustomise => 'Personalizează';
+  @override
+  String get viewNoProject => 'Această notă nu este în niciun proiect.';
+  @override
   String get overviewLoose => 'Scene în niciun capitol';
   @override
   String get overviewAlone => 'Personaje în nicio scenă';

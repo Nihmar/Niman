@@ -6410,6 +6410,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get overviewChecks => 'Må ordnes';
   @override
+  String get overviewCustomise => 'Tilpass';
+  @override
+  String get viewNoProject => 'Dette notatet er ikke i et prosjekt.';
+  @override
   String get overviewLoose => 'Scener utenfor kapitlene';
   @override
   String get overviewAlone => 'Figurer uten scene';

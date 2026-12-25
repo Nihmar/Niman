@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/overview_blocks.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -16,6 +17,7 @@ import 'package:path/path.dart' as p;
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_todo_source.dart';
 import '../fakes/fake_window_controller.dart';
+import '../fakes/indexed_library.dart';
 import '../fakes/phone_nav.dart';
 import '../fakes/shell_harness.dart';
 
@@ -35,6 +37,7 @@ const _notes = {
 void main() {
   late FakeLibrarySession controller;
   late Directory dir;
+  IndexedLibrary? index;
 
   Finder key(String name) => find.byKey(Key(name));
 
@@ -62,6 +65,8 @@ void main() {
   });
 
   tearDown(() async {
+    await index?.db.close();
+    index = null;
     await controller.close();
     await controller.dispose();
     dir.deleteSync(recursive: true);
@@ -150,6 +155,54 @@ void main() {
     expect(key('project-overview'), findsNothing);
     await tap(tester, 'kind-show-list');
     expect(key('project-overview'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 31));
+  });
+
+  testWidgets('customised, it is blocks of the note, and without them it is '
+      'back (#1600)', (tester) async {
+    index = IndexedLibrary(controller);
+    await index!.reindex();
+    // All the notes were made in the same second.
+    await index!.db.customStatement(
+      "UPDATE notes SET modified = modified + 9 WHERE name = 'Fog.md'",
+    );
+    await boot(tester, const Size(1500, 2400));
+    await tap(tester, 'rail-projects');
+    await tap(tester, 'project-row-Tides');
+    await comes(tester, key('overview-customise'));
+    final said = [
+      AppStrings.projectWordsOf(2, 20),
+      '1. Low water',
+      AppStrings.overviewLast,
+      AppStrings.overviewLoose,
+      AppStrings.overviewAlone,
+      AppStrings.novelIdea,
+      'She comes.',
+    ];
+    for (final text in said) {
+      expect(find.text(text), findsOneWidget, reason: text);
+    }
+
+    await tap(tester, 'overview-customise');
+    await comes(tester, key('overview-check-loose'));
+    expect(key('overview-customise'), findsNothing);
+    expect(key('view-block'), findsNWidgets(6));
+    for (final text in said) {
+      // The outline beside it has the title too.
+      expect(find.text(text, findRichText: true), findsWidgets, reason: text);
+    }
+    expect(key('view-row-Tides/Characters/Oste.md'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tap(tester, 'overview-check-alone');
+    expect(key('project-overview'), findsNothing);
+    await tester.pump(const Duration(seconds: 31));
+    final own = await controller.readNote('Tides/Tides.md');
+    expect(own, contains('```view\nshow: progress\n```'));
+    expect(own, contains('A light goes *out*.'));
+    expect(hasOwnOverview(own), isTrue);
+    expect(hasOwnOverview(own.replaceAll('```view', '```text')), isFalse);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 31));
   });

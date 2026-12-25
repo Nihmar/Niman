@@ -6526,6 +6526,10 @@ final class SpanishStrings extends Strings {
   @override
   String get overviewChecks => 'Por resolver';
   @override
+  String get overviewCustomise => 'Personalizar';
+  @override
+  String get viewNoProject => 'Esta nota no está en ningún proyecto.';
+  @override
   String get overviewLoose => 'Escenas sin capítulo';
   @override
   String get overviewAlone => 'Personajes sin escena';

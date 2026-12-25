@@ -6481,6 +6481,10 @@ final class SerbianStrings extends Strings {
   @override
   String get overviewChecks => 'За сређивање';
   @override
+  String get overviewCustomise => 'Прилагоди';
+  @override
+  String get viewNoProject => 'Ова белешка није ни у једном пројекту.';
+  @override
   String get overviewLoose => 'Сцене ван поглавља';
   @override
   String get overviewAlone => 'Ликови без сцене';

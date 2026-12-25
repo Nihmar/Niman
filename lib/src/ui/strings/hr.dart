@@ -6507,6 +6507,10 @@ final class CroatianStrings extends Strings {
   @override
   String get overviewChecks => 'Za srediti';
   @override
+  String get overviewCustomise => 'Prilagodi';
+  @override
+  String get viewNoProject => 'Ova bilješka nije ni u jednom projektu.';
+  @override
   String get overviewLoose => 'Prizori izvan poglavlja';
   @override
   String get overviewAlone => 'Likovi bez prizora';

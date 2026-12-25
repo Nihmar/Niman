@@ -6573,6 +6573,10 @@ final class GermanStrings extends Strings {
   @override
   String get overviewChecks => 'Zu klären';
   @override
+  String get overviewCustomise => 'Anpassen';
+  @override
+  String get viewNoProject => 'Diese Notiz gehört zu keinem Projekt.';
+  @override
   String get overviewLoose => 'Szenen in keinem Kapitel';
   @override
   String get overviewAlone => 'Figuren in keiner Szene';

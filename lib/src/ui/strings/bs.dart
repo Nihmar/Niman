@@ -6492,6 +6492,10 @@ final class BosnianStrings extends Strings {
   @override
   String get overviewChecks => 'Za srediti';
   @override
+  String get overviewCustomise => 'Prilagodi';
+  @override
+  String get viewNoProject => 'Ova bilješka nije ni u jednom projektu.';
+  @override
   String get overviewLoose => 'Scene izvan poglavlja';
   @override
   String get overviewAlone => 'Likovi bez scene';

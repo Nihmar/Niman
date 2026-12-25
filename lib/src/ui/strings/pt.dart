@@ -6481,6 +6481,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get overviewChecks => 'Por resolver';
   @override
+  String get overviewCustomise => 'Personalizar';
+  @override
+  String get viewNoProject => 'Esta nota não está em nenhum projeto.';
+  @override
   String get overviewLoose => 'Cenas sem capítulo';
   @override
   String get overviewAlone => 'Personagens sem cena';

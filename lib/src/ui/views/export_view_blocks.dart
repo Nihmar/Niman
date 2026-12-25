@@ -1,7 +1,9 @@
 import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/printed_view.dart';
+import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_block_text.dart';
+import 'package:niman/src/ui/views/view_block_view.dart';
 import 'package:niman/src/views/view_answer.dart';
 import 'package:niman/src/views/view_block.dart';
 import 'package:niman/src/views/view_reader.dart';
@@ -23,7 +25,7 @@ Future<PrintedFences> exportViewBlocks(
     final block = ViewBlock.parse(body);
     if (block.errors.isNotEmpty) {
       printed[key] = PrintedView(
-        head: block.find.isEmpty ? AppStrings.paletteNotes : block.find,
+        head: viewBlockName(block),
         problems: [
           for (final error in block.errors)
             [
@@ -42,22 +44,74 @@ Future<PrintedFences> exportViewBlocks(
 /// [answer] as words.
 PrintedView printedView(ViewAnswer answer) => PrintedView(
   head: answer.head,
-  labels: answer.labels,
+  labels: switch (answer.block.show) {
+    ViewShow.chapters => [
+      AppStrings.manuscriptChapter,
+      AppStrings.manuscriptWords,
+    ],
+    _ => answer.labels,
+  },
   counts: answer.block.show == ViewShow.counts,
-  empty: answer.isEmpty ? AppStrings.homeSearchEmpty : null,
-  groups: [
-    for (final group in answer.groups)
+  empty: answer.isEmpty ? viewEmptyText(answer) : null,
+  groups: switch (answer.overview) {
+    final overview? => _ofProject(answer, overview),
+    null => _groups(answer),
+  },
+);
+
+List<PrintedViewGroup> _ofProject(
+  ViewAnswer answer,
+  ProjectOverview overview,
+) => switch (answer.block.show) {
+  ViewShow.progress => [
+    (
+      name: null,
+      count: 1,
+      rows: [
+        [
+          if (overview.goal case final goal?) ...[
+            AppStrings.projectWordsOf(overview.words, goal),
+            '${overview.words * 100 ~/ goal}%',
+          ] else
+            AppStrings.wordCount(overview.words),
+        ],
+      ],
+    ),
+  ],
+  ViewShow.chapters => [
+    (
+      name: null,
+      count: overview.chapters.length,
+      rows: [
+        for (final (at, chapter) in overview.chapters.indexed)
+          ['${at + 1}. ${chapter.name}', '${chapter.words}'],
+      ],
+    ),
+  ],
+  ViewShow.checks => [
+    for (final check in overview.checks)
       (
-        name: answer.block.group == null
-            ? null
-            : group.name.isEmpty
-            ? '—'
-            : group.name,
-        count: group.count,
+        name: check.says,
+        count: check.notes.length,
         rows: [
-          for (final row in group.rows)
-            [for (final cell in row.cells) cell.text],
+          for (final note in check.notes) [note.name],
         ],
       ),
   ],
-);
+  _ => _groups(answer),
+};
+
+List<PrintedViewGroup> _groups(ViewAnswer answer) => [
+  for (final group in answer.groups)
+    (
+      name: answer.block.group == null
+          ? null
+          : group.name.isEmpty
+          ? '—'
+          : group.name,
+      count: group.count,
+      rows: [
+        for (final row in group.rows) [for (final cell in row.cells) cell.text],
+      ],
+    ),
+];

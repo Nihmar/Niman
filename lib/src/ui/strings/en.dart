@@ -6352,6 +6352,10 @@ final class EnglishStrings extends Strings {
   @override
   String get overviewChecks => 'To sort out';
   @override
+  String get overviewCustomise => 'Customise';
+  @override
+  String get viewNoProject => 'This note is in no project.';
+  @override
   String get overviewLoose => 'Scenes in no chapter';
   @override
   String get overviewAlone => 'Characters in no scene';

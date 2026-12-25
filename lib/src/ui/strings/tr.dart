@@ -6351,6 +6351,10 @@ final class TurkishStrings extends Strings {
   @override
   String get overviewChecks => 'Düzenlenecekler';
   @override
+  String get overviewCustomise => 'Özelleştir';
+  @override
+  String get viewNoProject => 'Bu not hiçbir projede değil.';
+  @override
   String get overviewLoose => 'Bölümü olmayan sahneler';
   @override
   String get overviewAlone => 'Sahnesi olmayan karakterler';

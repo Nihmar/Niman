@@ -6496,6 +6496,10 @@ final class ItalianStrings extends Strings {
   @override
   String get overviewChecks => 'Da sistemare';
   @override
+  String get overviewCustomise => 'Personalizza';
+  @override
+  String get viewNoProject => 'Questa nota non è in un progetto.';
+  @override
   String get overviewLoose => 'Scene in nessun capitolo';
   @override
   String get overviewAlone => 'Personaggi in nessuna scena';

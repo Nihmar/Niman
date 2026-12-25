@@ -6438,6 +6438,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get overviewChecks => 'Þarf að laga';
   @override
+  String get overviewCustomise => 'Sérsníða';
+  @override
+  String get viewNoProject => 'Þessi minnismiði er ekki í neinu verkefni.';
+  @override
   String get overviewLoose => 'Senur utan kafla';
   @override
   String get overviewAlone => 'Persónur án senu';

@@ -24,7 +24,7 @@ One `key: value` to a line, every line optional:
 | Line | What it says |
 |---|---|
 | `find:` | which notes, in the language of the [search box](search.md#searching): `type:scene -status:done`, `#work modified:2026-11`, `rating:>=4`, words. Left out, every note |
-| `show:` | `table` (the default), `cards`, `columns` or `counts` |
+| `show:` | `table` (the default), `cards`, `columns` or `counts`; or a [part of a project](#the-parts-of-a-project) |
 | `fields:` | what a row or a card shows, in order, with commas between. `title` when left out |
 | `group:` | a property: a heading over the notes of each value, the columns of `columns`, what `counts` counts. Those two take `status` when it is left out |
 | `sort:` | a property, numbers by size and dates by the calendar; a minus in front, `-rating`, puts the greatest first. The notes without it are last |
@@ -32,7 +32,11 @@ One `key: value` to a line, every line optional:
 | `in:` | where it looks: `project`, `library` or a folder |
 
 `fields:` and `sort:` take any property, and also `title`, `name` (the file's),
-`words`, `modified` and `created`.
+`words`, `modified` and `created`. Three more are worked out for you, unless the
+type has a field called so: `text`, the first line of the note, and in a project
+`chapter`, where a scene is in the [Manuscript](projects.md#the-manuscript), and
+`scenes`, how many scenes name a character, a place or an event. `sort: chapter`
+is the order of the book.
 
 **Where it looks.** In a note of a [project](projects.md) it looks inside that
 project, leaving out the projects inside it; anywhere else, in the whole library.
@@ -60,6 +64,22 @@ their columns and is not moved from here.
 
 With `group:`, a table and the cards have a heading for each value, with how many
 of the notes shown have it.
+
+## The parts of a project
+
+Four things no search can draw, for a note of a [project](projects.md):
+
+| `show:` | What it draws |
+|---|---|
+| `progress` | the words of the book, against `goal:` |
+| `chapters` | the chapters with their words |
+| `timeline` | the first days of the [timeline](projects.md#the-timeline), as many as `limit:` says; a press opens the scene |
+| `checks` | what is left to sort out |
+
+They ask nothing, so they take no `find:`, `fields:`, `group:` or `sort:`. With
+`in:` and a folder they show the project that folder is in, from any note.
+**Customise**, on a project's Overview, writes the whole of it with these: see
+[the Overview](projects.md#the-overview).
 
 ## When something is wrong
 
