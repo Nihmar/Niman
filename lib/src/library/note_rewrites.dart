@@ -11,7 +11,8 @@ import 'package:niman/src/sync/sync_store.dart';
 
 /// What a rewrite does to the text of one note: the new text, or null to
 /// leave the note as it is. Given the note's library-relative path and the
-/// text as the disk has it now.
+/// text as the disk has it now. Asked again, with the new text, when the note
+/// is saved before the rewrite is written (#1647).
 typedef NoteTextRewrite = FutureOr<String?> Function(String path, String text);
 
 /// What a library-wide rewrite did.
@@ -76,10 +77,13 @@ final class NoteRewrites {
         for (final path in paths.sublist(at, end)) {
           try {
             if (flushOpen != null) await flushOpen();
-            final text = await readNote(path);
-            final next = await rewrite(path, text);
-            if (next == null || next == text) continue;
-            await writer.save(path, next, forced: HistoryReason.replace);
+            final saved = await writer.rewrite(
+              path,
+              (text) => rewrite(path, text),
+              read: readNote,
+              forced: HistoryReason.replace,
+            );
+            if (saved == null) continue;
             hint(path, SyncOpKind.changed);
             changed++;
           } on Object catch (error) {

@@ -12,6 +12,8 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkUpdate;
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/library/note_ops.dart';
+import 'package:niman/src/library/note_relocation.dart';
+import 'package:niman/src/links/resolver.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -69,6 +71,78 @@ void main() {
   /// have yet: its [_Buffer.save] is what the autosave, and what the shell's
   /// `saveAll`, do (#913).
   _Buffer openBuffer(String path, String text) => _Buffer(ops, path, text);
+
+  group('a note saved between the read and the write (#1647)', () {
+    /// Renames `Old.md` to `New.md`; [between] runs once, when the rewrite has
+    /// read [referrer] and does not have the text yet.
+    Future<void> rename(
+      String referrer,
+      Future<void> Function() between,
+    ) async {
+      final read = Completer<void>();
+      final relocator = NoteRelocator(
+        root: root.path,
+        dao: indexer.dao,
+        resolver: LinkResolver(db),
+        indexer: indexer,
+        history: ops.history,
+        config: config,
+        writer: ops.writer,
+        hint: (_, _, {fromPath}) {},
+        find: (rel) async => (await ops.find(rel))!,
+        readNote: (rel) async {
+          final text = await ops.readNote(rel);
+          final moved = File(p.join(root.path, 'New.md')).existsSync();
+          if (rel == referrer && moved && !read.isCompleted) {
+            read.complete();
+            await between();
+          }
+          return text;
+        },
+      );
+      final row = (await ops.find('Old.md'))!;
+      final done = await relocator.relocate(row, 'Old.md', 'New.md');
+      await done.pending!.apply(<T>(fn) => fn());
+      expect(read.isCompleted, isTrue);
+    }
+
+    test('has the edit and the new links', () async {
+      await seed();
+      await rename(
+        'Ref.md',
+        () => ops.saveNote('Ref.md', 'Edited: [[Old]].\n', editSession: 1),
+      );
+      expect(await ops.readNote('Ref.md'), 'Edited: [[New]].\n');
+      expect(await ops.readNote('Second.md'), '[x](New.md)\n');
+    });
+
+    test('has them when another program wrote it', () async {
+      await seed();
+      await rename(
+        'Ref.md',
+        () =>
+            File(p.join(root.path, 'Ref.md'))
+                .writeAsString('Outside: [[Old]].\n'),
+      );
+      expect(await ops.readNote('Ref.md'), 'Outside: [[New]].\n');
+    });
+
+    test('has them when it is a whiteboard', () async {
+      String board(String file, String text) =>
+          '{"nodes":[{"id":"1","type":"file","file":"$file","x":0,"y":0,'
+          '"width":100,"height":100},{"id":"2","type":"text","text":"$text",'
+          '"x":0,"y":200,"width":100,"height":100}],"edges":[]}';
+      await seed();
+      final canvas = File(p.join(root.path, 'B.canvas'));
+      await canvas.writeAsString(board('Old.md', 'before'));
+      await indexer.applyEvents(root.path, [canvas.path]);
+      await rename(
+        'B.canvas',
+        () => ops.saveNote('B.canvas', board('Old.md', 'edited')),
+      );
+      expect(await canvas.readAsString(), board('New.md', 'edited'));
+    });
+  });
 
   group('automatic (the default)', () {
     test('rewrites the links, and asks nothing', () async {
