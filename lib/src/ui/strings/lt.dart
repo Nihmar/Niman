@@ -6692,6 +6692,12 @@ final class LithuanianStrings extends Strings {
   @override
   String get projectKindAdd => 'Pridėti užrašo rūšį';
   @override
+  String get projectTypeNews => 'Nauja programėlės tipe';
+  @override
+  String get projectTypeNewsAbout =>
+      'Šis tipas yra kopija. Pažymėti dalykai pridedami, ir niekas kitas '
+      'nesikeičia.';
+  @override
   String get fieldStoryDate => 'istorijos data';
   @override
   String get fieldPicture => 'paveikslėlis';

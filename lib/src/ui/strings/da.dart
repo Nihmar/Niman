@@ -6593,6 +6593,11 @@ final class DanishStrings extends Strings {
   @override
   String get projectKindAdd => 'Tilføj en slags note';
   @override
+  String get projectTypeNews => 'Nyt i appens type';
+  @override
+  String get projectTypeNewsAbout =>
+      'Denne type er en kopi. Det afkrydsede føjes til, og intet andet ændres.';
+  @override
   String get fieldStoryDate => 'dato i historien';
   @override
   String get fieldPicture => 'billede';

@@ -6551,6 +6551,11 @@ final class EstonianStrings extends Strings {
   @override
   String get projectKindAdd => 'Lisa märkme liik';
   @override
+  String get projectTypeNews => 'Uut rakenduse tüübis';
+  @override
+  String get projectTypeNewsAbout =>
+      'See tüüp on koopia. Märgitu lisatakse sellele ja midagi muud ei muutu.';
+  @override
   String get fieldStoryDate => 'loo kuupäev';
   @override
   String get fieldPicture => 'pilt';

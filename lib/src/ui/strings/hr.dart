@@ -6697,6 +6697,12 @@ final class CroatianStrings extends Strings {
   @override
   String get projectKindAdd => 'Dodaj vrstu bilješke';
   @override
+  String get projectTypeNews => 'Novo u vrsti aplikacije';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ova je vrsta kopija. Označeno joj se dodaje, a ništa se drugo ne '
+      'mijenja.';
+  @override
   String get fieldStoryDate => 'datum u priči';
   @override
   String get fieldPicture => 'slika';

@@ -6671,6 +6671,11 @@ final class MacedonianStrings extends Strings {
   @override
   String get projectKindAdd => 'Додај вид белешка';
   @override
+  String get projectTypeNews => 'Ново во типот на апликацијата';
+  @override
+  String get projectTypeNewsAbout =>
+      'Овој тип е копија. Означеното се додава, и ништо друго не се менува.';
+  @override
   String get fieldStoryDate => 'датум во приказната';
   @override
   String get fieldPicture => 'слика';

@@ -3521,6 +3521,10 @@ abstract base class Strings {
   String get projectTypesTitle;
   String get projectTypesAbout;
   String get projectKindAdd;
+
+  /// What the app's type has more than the library's copy (#1601).
+  String get projectTypeNews;
+  String get projectTypeNewsAbout;
   String get fieldStoryDate;
   String get fieldPicture;
 

@@ -6544,6 +6544,12 @@ final class TurkishStrings extends Strings {
   @override
   String get projectKindAdd => 'Not türü ekle';
   @override
+  String get projectTypeNews => 'Uygulamanın türündeki yenilikler';
+  @override
+  String get projectTypeNewsAbout =>
+      'Bu tür bir kopyadır. İşaretlenenler ona eklenir ve başka hiçbir şey '
+      'değişmez.';
+  @override
   String get fieldStoryDate => 'hikâye tarihi';
   @override
   String get fieldPicture => 'resim';

@@ -6656,6 +6656,12 @@ final class SwedishStrings extends Strings {
   @override
   String get projectKindAdd => 'Lägg till ett slags anteckning';
   @override
+  String get projectTypeNews => 'Nytt i appens typ';
+  @override
+  String get projectTypeNewsAbout =>
+      'Den här typen är en kopia. Det ikryssade läggs till, och inget annat '
+      'ändras.';
+  @override
   String get fieldStoryDate => 'datum i berättelsen';
   @override
   String get fieldPicture => 'bild';

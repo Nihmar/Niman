@@ -6536,6 +6536,12 @@ final class HindiStrings extends Strings {
   @override
   String get projectKindAdd => 'नोट का प्रकार जोड़ें';
   @override
+  String get projectTypeNews => 'ऐप के प्रकार में नया';
+  @override
+  String get projectTypeNewsAbout =>
+      'यह प्रकार एक प्रति है। चुनी गई चीज़ें इसमें जोड़ी जाती हैं, और कुछ नहीं '
+      'बदलता।';
+  @override
   String get fieldStoryDate => 'कहानी की तारीख';
   @override
   String get fieldPicture => 'चित्र';

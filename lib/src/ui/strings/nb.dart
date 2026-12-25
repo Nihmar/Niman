@@ -6604,6 +6604,12 @@ final class NorwegianStrings extends Strings {
   @override
   String get projectKindAdd => 'Legg til en type notat';
   @override
+  String get projectTypeNews => 'Nytt i appens type';
+  @override
+  String get projectTypeNewsAbout =>
+      'Denne typen er en kopi. Det avkryssede legges til, og ingenting annet '
+      'endres.';
+  @override
   String get fieldStoryDate => 'dato i historien';
   @override
   String get fieldPicture => 'bilde';

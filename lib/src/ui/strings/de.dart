@@ -6767,6 +6767,12 @@ final class GermanStrings extends Strings {
   @override
   String get projectKindAdd => 'Notizart hinzufügen';
   @override
+  String get projectTypeNews => 'Neu im Typ der App';
+  @override
+  String get projectTypeNewsAbout =>
+      'Dieser Typ ist eine Kopie. Das Angehakte wird hinzugefügt, sonst ändert '
+      'sich nichts.';
+  @override
   String get fieldStoryDate => 'Datum der Geschichte';
   @override
   String get fieldPicture => 'Bild';

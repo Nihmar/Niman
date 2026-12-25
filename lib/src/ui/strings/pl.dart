@@ -6751,6 +6751,12 @@ final class PolishStrings extends Strings {
   @override
   String get projectKindAdd => 'Dodaj rodzaj notatki';
   @override
+  String get projectTypeNews => 'Nowości w typie aplikacji';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ten typ jest kopią. Zaznaczone elementy zostaną dodane, a nic innego '
+      'się nie zmieni.';
+  @override
   String get fieldStoryDate => 'data w opowieści';
   @override
   String get fieldPicture => 'obraz';

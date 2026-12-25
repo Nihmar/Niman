@@ -6705,6 +6705,12 @@ final class BasqueStrings extends Strings {
   @override
   String get projectKindAdd => 'Gehitu ohar mota bat';
   @override
+  String get projectTypeNews => 'Berria aplikazioaren motan';
+  @override
+  String get projectTypeNewsAbout =>
+      'Mota hau kopia bat da. Markatutakoa gehitzen zaio, eta ez da beste ezer '
+      'aldatzen.';
+  @override
   String get fieldStoryDate => 'istorioaren data';
   @override
   String get fieldPicture => 'irudia';

@@ -6,8 +6,8 @@ import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/ui/file_icon.dart';
 
 /// The outline icon of a note of [type] in a project; [path] chooses for a
-/// kind the app does not know. A `scene` is what a Manuscript puts in order, the
-/// draft of a thesis as well: a sheet and a pen.
+/// kind the app does not know. A `scene` is what a Manuscript puts in order,
+/// the draft of a thesis as well: a sheet and a pen.
 IconData projectNoteIcon(String? type, String path) => switch (type) {
   projectNoteType => Icons.dashboard_outlined,
   manuscriptNoteType => Icons.menu_book_outlined,

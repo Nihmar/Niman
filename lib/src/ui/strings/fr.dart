@@ -6827,6 +6827,12 @@ final class FrenchStrings extends Strings {
   @override
   String get projectKindAdd => 'Ajouter un type de note';
   @override
+  String get projectTypeNews => "Nouveautés du type de l'application";
+  @override
+  String get projectTypeNewsAbout =>
+      "Ce type est une copie. Ce qui est coché y est ajouté, et rien d'autre "
+      'ne change.';
+  @override
   String get fieldStoryDate => 'date du récit';
   @override
   String get fieldPicture => 'image';

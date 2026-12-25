@@ -6832,6 +6832,12 @@ final class GreekStrings extends Strings {
   @override
   String get projectKindAdd => 'Προσθήκη είδους σημείωσης';
   @override
+  String get projectTypeNews => 'Νέα στον τύπο της εφαρμογής';
+  @override
+  String get projectTypeNewsAbout =>
+      'Αυτός ο τύπος είναι αντίγραφο. Προστίθεται ό,τι είναι επιλεγμένο και '
+      'τίποτε άλλο δεν αλλάζει.';
+  @override
   String get fieldStoryDate => 'ημερομηνία της ιστορίας';
   @override
   String get fieldPicture => 'εικόνα';

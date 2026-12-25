@@ -6721,6 +6721,12 @@ final class DutchStrings extends Strings {
   @override
   String get projectKindAdd => 'Notitiesoort toevoegen';
   @override
+  String get projectTypeNews => 'Nieuw in het type van de app';
+  @override
+  String get projectTypeNewsAbout =>
+      'Dit type is een kopie. Wat is aangevinkt wordt toegevoegd, en verder '
+      'verandert er niets.';
+  @override
   String get fieldStoryDate => 'datum in het verhaal';
   @override
   String get fieldPicture => 'afbeelding';

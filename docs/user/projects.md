@@ -256,6 +256,10 @@ each kind. There:
 - **Duplicate** makes a type of your own out of the one shown, under another
   name: its templates and its whiteboards are copied, and the new type is in
   *New project* from then on.
+- **New in the app's type**, on the types that come with the app, is there to press
+  when a version of the app has added something to a type after the library copied
+  it: a kind of note, a field, a place a field shows in. It lists what is new, and
+  adds what you leave ticked; what you changed or added yourself stays.
 - **Add a kind of note** makes a template for it. Its notes go in a folder of the
   project called as the kind is.
 - **A field** is added with **Add a property**, changed with a press, dragged by its handle to another

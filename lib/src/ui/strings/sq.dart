@@ -6658,6 +6658,12 @@ final class AlbanianStrings extends Strings {
   @override
   String get projectKindAdd => 'Shto një lloj shënimi';
   @override
+  String get projectTypeNews => 'Të reja në llojin e aplikacionit';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ky lloj është një kopje. Ajo që është zgjedhur i shtohet, dhe asgjë '
+      'tjetër nuk ndryshon.';
+  @override
   String get fieldStoryDate => 'datë e historisë';
   @override
   String get fieldPicture => 'figurë';

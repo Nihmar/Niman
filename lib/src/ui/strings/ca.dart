@@ -6725,6 +6725,12 @@ final class CatalanStrings extends Strings {
   @override
   String get projectKindAdd => 'Afegeix un tipus de nota';
   @override
+  String get projectTypeNews => "Novetats al tipus de l'aplicació";
+  @override
+  String get projectTypeNewsAbout =>
+      "Aquest tipus és una còpia. S'hi afegeix el que està marcat, i no canvia "
+      'res més.';
+  @override
   String get fieldStoryDate => 'data de la història';
   @override
   String get fieldPicture => 'imatge';

@@ -6052,6 +6052,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get projectKindAdd => 'ノートの種類を追加';
   @override
+  String get projectTypeNews => 'アプリの種類の新しい項目';
+  @override
+  String get projectTypeNewsAbout => 'この種類はコピーです。チェックした項目だけが追加され、ほかは変わりません。';
+  @override
   String get fieldStoryDate => '物語の日付';
   @override
   String get fieldPicture => '画像';

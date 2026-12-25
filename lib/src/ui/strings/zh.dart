@@ -5928,6 +5928,10 @@ final class ChineseStrings extends Strings {
   @override
   String get projectKindAdd => '添加笔记种类';
   @override
+  String get projectTypeNews => '应用类型中的新内容';
+  @override
+  String get projectTypeNewsAbout => '此类型是一份副本。勾选的内容会添加进来，其他都不变。';
+  @override
   String get fieldStoryDate => '故事日期';
   @override
   String get fieldPicture => '图片';

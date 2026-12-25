@@ -6546,6 +6546,12 @@ final class EnglishStrings extends Strings {
   @override
   String get projectKindAdd => 'Add a kind of note';
   @override
+  String get projectTypeNews => "New in the app's type";
+  @override
+  String get projectTypeNewsAbout =>
+      'This type is a copy. What is ticked is added to it, and nothing else '
+      'changes.';
+  @override
   String get fieldStoryDate => 'story date';
   @override
   String get fieldPicture => 'picture';

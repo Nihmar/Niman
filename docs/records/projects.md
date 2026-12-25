@@ -538,6 +538,11 @@ the notes only when the owner says so, after the count. The Novel is shown befor
 the library has it, and copied at the first change. A type or a kind of note is
 renamed and deleted as a folder or a file: there is no button for it.
 
+A type is copied once and never written over, so a library that copied one from an
+earlier version has less than the app. `typeAdditions`
+(`lib/src/projects/type_updates.dart`) is the difference, by `type:` and by
+property, and only ever something more; it is added when asked.
+
 ## Phase 4: series, and a second type
 
 **Linked projects (#1602).** `part_of: "[[The Orsa Cycle]]"`. The characters,

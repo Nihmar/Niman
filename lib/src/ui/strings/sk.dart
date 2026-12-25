@@ -6647,6 +6647,11 @@ final class SlovakStrings extends Strings {
   @override
   String get projectKindAdd => 'Pridať druh poznámky';
   @override
+  String get projectTypeNews => 'Novinky v type aplikácie';
+  @override
+  String get projectTypeNewsAbout =>
+      'Tento typ je kópia. Zaškrtnuté sa doň pridá a nič iné sa nezmení.';
+  @override
   String get fieldStoryDate => 'dátum v príbehu';
   @override
   String get fieldPicture => 'obrázok';

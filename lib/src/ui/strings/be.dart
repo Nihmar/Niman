@@ -6696,6 +6696,12 @@ final class BelarusianStrings extends Strings {
   @override
   String get projectKindAdd => 'Дадаць від нататкі';
   @override
+  String get projectTypeNews => 'Новае ў тыпе праграмы';
+  @override
+  String get projectTypeNewsAbout =>
+      'Гэты тып — копія. Адзначанае дадаецца да яго, і больш нічога не '
+      'мяняецца.';
+  @override
   String get fieldStoryDate => 'дата ў гісторыі';
   @override
   String get fieldPicture => 'выява';

@@ -6698,6 +6698,12 @@ final class UkrainianStrings extends Strings {
   @override
   String get projectKindAdd => 'Додати вид нотатки';
   @override
+  String get projectTypeNews => 'Нове в типі застосунку';
+  @override
+  String get projectTypeNewsAbout =>
+      'Цей тип — копія. Позначене додається до нього, і більше нічого не '
+      'змінюється.';
+  @override
   String get fieldStoryDate => 'дата в історії';
   @override
   String get fieldPicture => 'зображення';

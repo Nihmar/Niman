@@ -6584,6 +6584,11 @@ final class LatvianStrings extends Strings {
   @override
   String get projectKindAdd => 'Pievienot piezīmes veidu';
   @override
+  String get projectTypeNews => 'Jaunumi lietotnes tipā';
+  @override
+  String get projectTypeNewsAbout =>
+      'Šis tips ir kopija. Atzīmētais tiek pievienots, un nekas cits nemainās.';
+  @override
   String get fieldStoryDate => 'stāsta datums';
   @override
   String get fieldPicture => 'attēls';

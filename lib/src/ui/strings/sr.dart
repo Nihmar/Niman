@@ -6672,6 +6672,11 @@ final class SerbianStrings extends Strings {
   @override
   String get projectKindAdd => 'Додај врсту белешке';
   @override
+  String get projectTypeNews => 'Ново у типу апликације';
+  @override
+  String get projectTypeNewsAbout =>
+      'Овај тип је копија. Означено се додаје, и ништа друго се не мења.';
+  @override
   String get fieldStoryDate => 'датум у причи';
   @override
   String get fieldPicture => 'слика';

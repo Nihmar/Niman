@@ -6651,6 +6651,12 @@ final class BulgarianStrings extends Strings {
   @override
   String get projectKindAdd => 'Добавяне на вид бележка';
   @override
+  String get projectTypeNews => 'Ново в типа на приложението';
+  @override
+  String get projectTypeNewsAbout =>
+      'Този тип е копие. Отметнатото се добавя към него и нищо друго не се '
+      'променя.';
+  @override
   String get fieldStoryDate => 'дата в историята';
   @override
   String get fieldPicture => 'изображение';

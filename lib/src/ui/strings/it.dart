@@ -6689,6 +6689,12 @@ final class ItalianStrings extends Strings {
   @override
   String get projectKindAdd => 'Aggiungi un tipo di nota';
   @override
+  String get projectTypeNews => "Novità nel tipo dell'app";
+  @override
+  String get projectTypeNewsAbout =>
+      'Questo tipo è una copia. Ciò che è spuntato viene aggiunto, e '
+      "nient'altro cambia.";
+  @override
   String get fieldStoryDate => 'data della storia';
   @override
   String get fieldPicture => 'immagine';

@@ -6745,6 +6745,12 @@ final class RomanianStrings extends Strings {
   @override
   String get projectKindAdd => 'Adaugă un fel de notă';
   @override
+  String get projectTypeNews => 'Noutăți în tipul aplicației';
+  @override
+  String get projectTypeNewsAbout =>
+      'Acest tip este o copie. Ce este bifat i se adaugă și nimic altceva nu '
+      'se schimbă.';
+  @override
   String get fieldStoryDate => 'dată din poveste';
   @override
   String get fieldPicture => 'imagine';

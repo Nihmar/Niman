@@ -6660,6 +6660,11 @@ final class FinnishStrings extends Strings {
   @override
   String get projectKindAdd => 'Lisää muistiinpanolaji';
   @override
+  String get projectTypeNews => 'Uutta sovelluksen tyypissä';
+  @override
+  String get projectTypeNewsAbout =>
+      'Tämä tyyppi on kopio. Valitut lisätään siihen, eikä mikään muu muutu.';
+  @override
   String get fieldStoryDate => 'tarinan päivämäärä';
   @override
   String get fieldPicture => 'kuva';

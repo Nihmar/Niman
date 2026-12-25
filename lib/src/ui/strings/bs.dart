@@ -6684,6 +6684,12 @@ final class BosnianStrings extends Strings {
   @override
   String get projectKindAdd => 'Dodaj vrstu bilješke';
   @override
+  String get projectTypeNews => 'Novo u tipu aplikacije';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ovaj tip je kopija. Označeno se dodaje u njega, i ništa drugo se ne '
+      'mijenja.';
+  @override
   String get fieldStoryDate => 'datum u priči';
   @override
   String get fieldPicture => 'slika';

@@ -6670,6 +6670,11 @@ final class GalicianStrings extends Strings {
   @override
   String get projectKindAdd => 'Engadir un tipo de nota';
   @override
+  String get projectTypeNews => 'Novidades no tipo da aplicación';
+  @override
+  String get projectTypeNewsAbout =>
+      'Este tipo é unha copia. Engádeselle o marcado e non cambia nada máis.';
+  @override
   String get fieldStoryDate => 'data da historia';
   @override
   String get fieldPicture => 'imaxe';

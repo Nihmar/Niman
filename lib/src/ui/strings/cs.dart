@@ -6622,6 +6622,11 @@ final class CzechStrings extends Strings {
   @override
   String get projectKindAdd => 'Přidat druh poznámky';
   @override
+  String get projectTypeNews => 'Novinky v typu aplikace';
+  @override
+  String get projectTypeNewsAbout =>
+      'Tento typ je kopie. Zaškrtnuté se do něj přidá a nic jiného se nezmění.';
+  @override
   String get fieldStoryDate => 'datum v příběhu';
   @override
   String get fieldPicture => 'obrázek';

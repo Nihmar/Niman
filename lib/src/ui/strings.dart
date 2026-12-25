@@ -3168,6 +3168,8 @@ final class AppStrings {
   static String get projectTypesTitle => _s.projectTypesTitle;
   static String get projectTypesAbout => _s.projectTypesAbout;
   static String get projectKindAdd => _s.projectKindAdd;
+  static String get projectTypeNews => _s.projectTypeNews;
+  static String get projectTypeNewsAbout => _s.projectTypeNewsAbout;
   static String get fieldStoryDate => _s.fieldStoryDate;
   static String get fieldPicture => _s.fieldPicture;
   static String get fieldFile => _s.fieldFile;

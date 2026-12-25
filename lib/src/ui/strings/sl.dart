@@ -6643,6 +6643,11 @@ final class SlovenianStrings extends Strings {
   @override
   String get projectKindAdd => 'Dodaj vrsto zapiska';
   @override
+  String get projectTypeNews => 'Novo v vrsti aplikacije';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ta vrsta je kopija. Označeno se ji doda, nič drugega se ne spremeni.';
+  @override
   String get fieldStoryDate => 'datum v zgodbi';
   @override
   String get fieldPicture => 'slika';

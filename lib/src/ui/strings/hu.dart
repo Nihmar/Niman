@@ -6639,6 +6639,11 @@ final class HungarianStrings extends Strings {
   @override
   String get projectKindAdd => 'Jegyzetfajta hozzáadása';
   @override
+  String get projectTypeNews => 'Újdonságok az alkalmazás típusában';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ez a típus másolat. A bejelöltek belekerülnek, más nem változik.';
+  @override
   String get fieldStoryDate => 'a történet dátuma';
   @override
   String get fieldPicture => 'kép';

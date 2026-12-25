@@ -6719,6 +6719,11 @@ final class SpanishStrings extends Strings {
   @override
   String get projectKindAdd => 'Añadir un tipo de nota';
   @override
+  String get projectTypeNews => 'Novedades del tipo de la aplicación';
+  @override
+  String get projectTypeNewsAbout =>
+      'Este tipo es una copia. Se le añade lo marcado y no cambia nada más.';
+  @override
   String get fieldStoryDate => 'fecha de la historia';
   @override
   String get fieldPicture => 'imagen';

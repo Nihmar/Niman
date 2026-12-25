@@ -6632,6 +6632,12 @@ final class IcelandicStrings extends Strings {
   @override
   String get projectKindAdd => 'Bæta við gerð minnismiða';
   @override
+  String get projectTypeNews => 'Nýtt í tegund forritsins';
+  @override
+  String get projectTypeNewsAbout =>
+      'Þessi tegund er afrit. Það sem hakað er við bætist við og ekkert annað '
+      'breytist.';
+  @override
   String get fieldStoryDate => 'dagsetning í sögunni';
   @override
   String get fieldPicture => 'mynd';
