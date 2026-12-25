@@ -6394,6 +6394,136 @@ final class SwedishStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Lektioner, uppgifter, ämnen och material';
   @override
+  String get researchType => 'Forskning';
+  @override
+  String get projectTypeResearchAbout =>
+      'Frågor, källor, experiment och utkast';
+  @override
+  String get softwareType => 'Programvara';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Beslut, versioner, arbete och problem';
+  @override
+  String get softwareBody => 'Vad programmet gör, och för vem.';
+  @override
+  String get softwareDecision => 'Beslut';
+  @override
+  String get softwareDecisions => 'Alla beslut';
+  @override
+  String get softwareVersions => 'Versioner';
+  @override
+  String get softwareWork => 'Uppgift';
+  @override
+  String get softwareWorks => 'Arbete';
+  @override
+  String get softwareProblem => 'Problem';
+  @override
+  String get softwareProblems => 'Alla problem';
+  @override
+  String get softwareTaken => 'Fattat den';
+  @override
+  String get softwareWhy => 'Varför';
+  @override
+  String get softwareProposed => 'Föreslaget';
+  @override
+  String get softwareInForce => 'Gällande';
+  @override
+  String get softwareSuperseded => 'Inaktuellt';
+  @override
+  String get softwareReplaces => 'Ersätter';
+  @override
+  String get softwareReleaseDay => 'Utgivningsdag';
+  @override
+  String get softwarePlanned => 'Planerad';
+  @override
+  String get softwareReleased => 'Utgiven';
+  @override
+  String get softwareSeverity => 'Allvar';
+  @override
+  String get softwareSevere => 'Allvarligt';
+  @override
+  String get softwareMedium => 'Medel';
+  @override
+  String get softwareMinor => 'Lindrigt';
+  @override
+  String get softwareOpen => 'Öppet';
+  @override
+  String get softwareSolved => 'Löst';
+  @override
+  String get softwareRejected => 'Förkastade alternativ';
+  @override
+  String get softwareNews => 'Nyheter';
+  @override
+  String get softwareRepeat => 'Så upprepas det';
+  @override
+  String get softwareCause => 'Orsak';
+  @override
+  String get softwareOpenProblems => 'Öppna problem';
+  @override
+  String get softwareDecided => 'Gällande beslut';
+  @override
+  String get softwareUnexplained => 'Beslut utan ett varför';
+  @override
+  String get researchBody => 'Vad du vill ta reda på, och varför.';
+  @override
+  String get researchQuestions => 'Frågor';
+  @override
+  String get researchSource => 'Källa';
+  @override
+  String get researchSources => 'Källor';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Alla experiment';
+  @override
+  String get researchDraft => 'Utkast';
+  @override
+  String get researchDrafts => 'Alla utkast';
+  @override
+  String get researchOpen => 'Öppen';
+  @override
+  String get researchPartly => 'Delvis';
+  @override
+  String get researchSettled => 'Avgjord';
+  @override
+  String get researchAnswer => 'Svar hittills';
+  @override
+  String get researchAgainst => 'Motsäger';
+  @override
+  String get researchToRead => 'Att läsa';
+  @override
+  String get researchRead => 'Läst';
+  @override
+  String get researchStart => 'Start';
+  @override
+  String get researchEnd => 'Slut';
+  @override
+  String get researchToPrepare => 'Att förbereda';
+  @override
+  String get researchConcluded => 'Avslutat';
+  @override
+  String get researchResult => 'Resultat';
+  @override
+  String get researchCited => 'Citerade källor';
+  @override
+  String get researchToWrite => 'Att skriva';
+  @override
+  String get researchWriting => 'Skrivs';
+  @override
+  String get researchRevising => 'Revideras';
+  @override
+  String get researchFinished => 'Färdigt';
+  @override
+  String get researchMethod => 'Metod';
+  @override
+  String get researchObservations => 'Observationer';
+  @override
+  String get researchUnderWay => 'Pågående experiment';
+  @override
+  String get researchOpposing => 'Motstridiga källor';
+  @override
+  String get researchUnasked => 'Experiment utan fråga';
+  @override
   String get courseBody => 'Vad kursen handlar om.';
   @override
   String get courseProgress => 'Framsteg';
@@ -6530,6 +6660,10 @@ final class SwedishStrings extends Strings {
   String get fieldStoryDate => 'datum i berättelsen';
   @override
   String get fieldPicture => 'bild';
+  @override
+  String get fieldFile => 'fil';
+  @override
+  String get fileFromDevice => 'Från den här enheten…';
   @override
   String get fieldChoice => 'val';
   @override
@@ -6982,6 +7116,10 @@ final class SwedishStrings extends Strings {
   String todoBlockTag(String name) => 'tagg $name';
   @override
   String viewNot(String what) => 'inte $what';
+  @override
+  String viewWith(String what) => 'med $what';
+  @override
+  String viewWithout(String what) => 'utan $what';
   @override
   String get todoBlockDueOverdue => 'försenade';
   @override

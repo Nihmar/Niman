@@ -7,10 +7,8 @@ import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/projects/built_in_types.dart';
-import 'package:niman/src/projects/course_type.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/new_project.dart';
-import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_fields_reader.dart';
 import 'package:niman/src/projects/project_notes.dart';
@@ -182,24 +180,47 @@ void main() {
     test('reads back whole in every language', () {
       for (final language in AppLanguages.supported) {
         AppLanguages.choice = language;
-        final novel = novelTemplates();
-        final course = courseTemplates();
-        expect(novel, hasLength(7), reason: '$language: two names alike');
-        expect(course, hasLength(5), reason: '$language: two names alike');
-        for (final MapEntry(key: name, value: text)
-            in <MapEntry<String, String>>[
-              ...novel.entries,
-              ...course.entries,
-            ]) {
-          final read = readProjectFields(text);
-          final where = '$language $name\n$text';
-          expect(read.error, isNull, reason: where);
-          expect(read.mistakes, isEmpty, reason: where);
-          expect(checkTemplateSyntax(text), isEmpty, reason: where);
-          if (read.type != 'project' && course.containsKey(name) ||
-              projectNoteKinds.contains(read.type)) {
-            expect(read.usable, isTrue, reason: where);
+        expect(
+          {for (final type in builtInTypes()) type.name},
+          hasLength(builtInTypes().length),
+          reason: language.name,
+        );
+        for (final (name: type, about: _, :templates) in builtInTypes()) {
+          final folders = <String>[];
+          final written = templates();
+          expect(
+            written,
+            hasLength(type == AppStrings.novelType ? 7 : 5),
+            reason: '$language $type: two names alike',
+          );
+          for (final MapEntry(key: name, value: text) in written.entries) {
+            final read = readProjectFields(text);
+            final where = '$language $name\n$text';
+            expect(read.error, isNull, reason: where);
+            expect(read.mistakes, isEmpty, reason: where);
+            expect(checkTemplateSyntax(text), isEmpty, reason: where);
+            if (type != AppStrings.novelType && read.type != 'project' ||
+                projectNoteKinds.contains(read.type)) {
+              expect(read.usable, isTrue, reason: where);
+            }
+            // One value of a choice is told from another.
+            for (final ProjectField(:choices) in read.fields) {
+              expect(
+                {for (final choice in choices) choice.toLowerCase()},
+                hasLength(choices.length),
+                reason: where,
+              );
+            }
+            if (type != AppStrings.novelType && read.type != 'project') {
+              folders.add(
+                readTemplateDirectives(
+                  text,
+                  context: const TemplateContext(project: 'P'),
+                ).folder!,
+              );
+            }
           }
+          expect(folders.toSet(), hasLength(folders.length), reason: type);
         }
         expect(
           {
@@ -210,32 +231,6 @@ void main() {
           hasLength(3),
           reason: language.name,
         );
-        expect(
-          {
-            AppStrings.courseLessons,
-            AppStrings.courseAssignments,
-            AppStrings.courseTopics,
-            AppStrings.courseMaterials,
-          },
-          hasLength(4),
-          reason: language.name,
-        );
-        // One value of a choice is told from another.
-        for (final values in [
-          [
-            AppStrings.courseToAttend,
-            AppStrings.courseAttended,
-            AppStrings.courseReviewed,
-          ],
-          [
-            AppStrings.kanbanColumnTodo,
-            AppStrings.courseDoing,
-            AppStrings.courseHandedIn,
-          ],
-          [AppStrings.courseNo, AppStrings.coursePartly, AppStrings.courseYes],
-        ]) {
-          expect(values.toSet(), hasLength(3), reason: language.name);
-        }
       }
     });
   });

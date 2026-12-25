@@ -5800,6 +5800,134 @@ final class JapaneseStrings extends Strings {
   @override
   String get projectTypeCourseAbout => '授業、課題、テーマ、教材';
   @override
+  String get researchType => '研究';
+  @override
+  String get projectTypeResearchAbout => '問い、資料、実験、草稿';
+  @override
+  String get softwareType => 'ソフトウェア';
+  @override
+  String get projectTypeSoftwareAbout => '決定、バージョン、作業、問題';
+  @override
+  String get softwareBody => 'このプログラムは何を、誰のためにするのか。';
+  @override
+  String get softwareDecision => '決定';
+  @override
+  String get softwareDecisions => '決定一覧';
+  @override
+  String get softwareVersions => 'バージョン一覧';
+  @override
+  String get softwareWork => '作業';
+  @override
+  String get softwareWorks => '作業一覧';
+  @override
+  String get softwareProblem => '問題';
+  @override
+  String get softwareProblems => '問題一覧';
+  @override
+  String get softwareTaken => '決定日';
+  @override
+  String get softwareWhy => '理由';
+  @override
+  String get softwareProposed => '提案';
+  @override
+  String get softwareInForce => '有効';
+  @override
+  String get softwareSuperseded => '廃止';
+  @override
+  String get softwareReplaces => '置き換える決定';
+  @override
+  String get softwareReleaseDay => '公開日';
+  @override
+  String get softwarePlanned => '予定';
+  @override
+  String get softwareReleased => '公開済み';
+  @override
+  String get softwareSeverity => '深刻さ';
+  @override
+  String get softwareSevere => '重大';
+  @override
+  String get softwareMedium => '中程度';
+  @override
+  String get softwareMinor => '軽微';
+  @override
+  String get softwareOpen => '未解決';
+  @override
+  String get softwareSolved => '解決済み';
+  @override
+  String get softwareRejected => '採らなかった案';
+  @override
+  String get softwareNews => '新しい点';
+  @override
+  String get softwareRepeat => '再現の手順';
+  @override
+  String get softwareCause => '原因';
+  @override
+  String get softwareOpenProblems => '未解決の問題';
+  @override
+  String get softwareDecided => '有効な決定';
+  @override
+  String get softwareUnexplained => '理由のない決定';
+  @override
+  String get researchBody => '何を、なぜ知りたいのか。';
+  @override
+  String get researchQuestions => '問い一覧';
+  @override
+  String get researchSource => '資料';
+  @override
+  String get researchSources => '資料一覧';
+  @override
+  String get researchExperiment => '実験';
+  @override
+  String get researchExperiments => '実験一覧';
+  @override
+  String get researchDraft => '草稿';
+  @override
+  String get researchDrafts => '草稿一覧';
+  @override
+  String get researchOpen => '未解決';
+  @override
+  String get researchPartly => '一部';
+  @override
+  String get researchSettled => '解決済み';
+  @override
+  String get researchAnswer => 'これまでの答え';
+  @override
+  String get researchAgainst => '反する問い';
+  @override
+  String get researchToRead => '未読';
+  @override
+  String get researchRead => '読了';
+  @override
+  String get researchStart => '開始';
+  @override
+  String get researchEnd => '終了';
+  @override
+  String get researchToPrepare => '準備前';
+  @override
+  String get researchConcluded => '完了';
+  @override
+  String get researchResult => '結果';
+  @override
+  String get researchCited => '引用した資料';
+  @override
+  String get researchToWrite => '執筆前';
+  @override
+  String get researchWriting => '執筆中';
+  @override
+  String get researchRevising => '推敲中';
+  @override
+  String get researchFinished => '完成';
+  @override
+  String get researchMethod => '方法';
+  @override
+  String get researchObservations => '観察';
+  @override
+  String get researchUnderWay => '進行中の実験';
+  @override
+  String get researchOpposing => '反対する資料';
+  @override
+  String get researchUnasked => '問いのない実験';
+  @override
   String get courseBody => 'この講座の内容。';
   @override
   String get courseProgress => '進み具合';
@@ -5929,6 +6057,10 @@ final class JapaneseStrings extends Strings {
   String get fieldStoryDate => '物語の日付';
   @override
   String get fieldPicture => '画像';
+  @override
+  String get fieldFile => 'ファイル';
+  @override
+  String get fileFromDevice => 'この端末から…';
   @override
   String get fieldChoice => '選択肢';
   @override
@@ -6361,6 +6493,10 @@ final class JapaneseStrings extends Strings {
   String todoBlockTag(String name) => 'タグ $name';
   @override
   String viewNot(String what) => '$what 以外';
+  @override
+  String viewWith(String what) => '$what あり';
+  @override
+  String viewWithout(String what) => '$what なし';
   @override
   String get todoBlockDueOverdue => '期限切れ';
   @override

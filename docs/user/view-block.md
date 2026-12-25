@@ -46,7 +46,8 @@ In a project the fields have the names its type gives them, a story date is read
 by the project's calendar, and the values a field is picked from come in the
 type's order.
 
-The number in the head is how many notes it shows; `50+` says there are more.
+The head says in words what the block looks for, and how many notes it shows;
+`50+` says there are more.
 
 ## How it shows them
 

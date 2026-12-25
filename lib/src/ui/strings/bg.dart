@@ -6390,6 +6390,135 @@ final class BulgarianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Уроци, задания, теми и материали';
   @override
+  String get researchType => 'Изследване';
+  @override
+  String get projectTypeResearchAbout =>
+      'Въпроси, източници, експерименти и чернови';
+  @override
+  String get softwareType => 'Софтуер';
+  @override
+  String get projectTypeSoftwareAbout => 'Решения, версии, работа и проблеми';
+  @override
+  String get softwareBody => 'Какво прави програмата, и за кого.';
+  @override
+  String get softwareDecision => 'Решение';
+  @override
+  String get softwareDecisions => 'Решения';
+  @override
+  String get softwareVersions => 'Версии';
+  @override
+  String get softwareWork => 'Задача';
+  @override
+  String get softwareWorks => 'Работа';
+  @override
+  String get softwareProblem => 'Проблем';
+  @override
+  String get softwareProblems => 'Проблеми';
+  @override
+  String get softwareTaken => 'Взето на';
+  @override
+  String get softwareWhy => 'Защо';
+  @override
+  String get softwareProposed => 'Предложено';
+  @override
+  String get softwareInForce => 'В сила';
+  @override
+  String get softwareSuperseded => 'Отпаднало';
+  @override
+  String get softwareReplaces => 'Заменя';
+  @override
+  String get softwareReleaseDay => 'Ден на излизане';
+  @override
+  String get softwarePlanned => 'Планирана';
+  @override
+  String get softwareReleased => 'Излязла';
+  @override
+  String get softwareSeverity => 'Тежест';
+  @override
+  String get softwareSevere => 'Тежък';
+  @override
+  String get softwareMedium => 'Среден';
+  @override
+  String get softwareMinor => 'Лек';
+  @override
+  String get softwareOpen => 'Отворен';
+  @override
+  String get softwareSolved => 'Решен';
+  @override
+  String get softwareRejected => 'Отхвърлени варианти';
+  @override
+  String get softwareNews => 'Новости';
+  @override
+  String get softwareRepeat => 'Как да се повтори';
+  @override
+  String get softwareCause => 'Причина';
+  @override
+  String get softwareOpenProblems => 'Отворени проблеми';
+  @override
+  String get softwareDecided => 'Решения в сила';
+  @override
+  String get softwareUnexplained => 'Решения без причина';
+  @override
+  String get researchBody => 'Какво искаш да разбереш, и защо.';
+  @override
+  String get researchQuestions => 'Въпроси';
+  @override
+  String get researchSource => 'Източник';
+  @override
+  String get researchSources => 'Източници';
+  @override
+  String get researchExperiment => 'Експеримент';
+  @override
+  String get researchExperiments => 'Експерименти';
+  @override
+  String get researchDraft => 'Чернова';
+  @override
+  String get researchDrafts => 'Чернови';
+  @override
+  String get researchOpen => 'Отворен';
+  @override
+  String get researchPartly => 'Отчасти';
+  @override
+  String get researchSettled => 'Решен';
+  @override
+  String get researchAnswer => 'Отговор досега';
+  @override
+  String get researchAgainst => 'Противоречи';
+  @override
+  String get researchToRead => 'За четене';
+  @override
+  String get researchRead => 'Прочетен';
+  @override
+  String get researchStart => 'Начало';
+  @override
+  String get researchEnd => 'Край';
+  @override
+  String get researchToPrepare => 'За подготовка';
+  @override
+  String get researchConcluded => 'Приключен';
+  @override
+  String get researchResult => 'Резултат';
+  @override
+  String get researchCited => 'Цитирани източници';
+  @override
+  String get researchToWrite => 'За писане';
+  @override
+  String get researchWriting => 'Пише се';
+  @override
+  String get researchRevising => 'В редакция';
+  @override
+  String get researchFinished => 'Завършена';
+  @override
+  String get researchMethod => 'Метод';
+  @override
+  String get researchObservations => 'Наблюдения';
+  @override
+  String get researchUnderWay => 'Текущи експерименти';
+  @override
+  String get researchOpposing => 'Противоречащи източници';
+  @override
+  String get researchUnasked => 'Експерименти без въпрос';
+  @override
   String get courseBody => 'За какво е курсът.';
   @override
   String get courseProgress => 'Напредък';
@@ -6526,6 +6655,10 @@ final class BulgarianStrings extends Strings {
   String get fieldStoryDate => 'дата в историята';
   @override
   String get fieldPicture => 'изображение';
+  @override
+  String get fieldFile => 'файл';
+  @override
+  String get fileFromDevice => 'От това устройство…';
   @override
   String get fieldChoice => 'избор';
   @override
@@ -6974,6 +7107,10 @@ final class BulgarianStrings extends Strings {
   String todoBlockTag(String name) => 'етикет $name';
   @override
   String viewNot(String what) => 'не е $what';
+  @override
+  String viewWith(String what) => 'с „$what“';
+  @override
+  String viewWithout(String what) => 'без „$what“';
   @override
   String get todoBlockDueOverdue => 'просрочени';
   @override

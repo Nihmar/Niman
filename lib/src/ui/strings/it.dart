@@ -6428,6 +6428,135 @@ final class ItalianStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Lezioni, consegne, argomenti e materiali';
   @override
+  String get researchType => 'Ricerca';
+  @override
+  String get projectTypeResearchAbout => 'Domande, fonti, esperimenti e bozze';
+  @override
+  String get softwareType => 'Software';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Decisioni, versioni, lavori e problemi';
+  @override
+  String get softwareBody => 'Che cosa fa il programma, e per chi.';
+  @override
+  String get softwareDecision => 'Decisione';
+  @override
+  String get softwareDecisions => 'Decisioni';
+  @override
+  String get softwareVersions => 'Versioni';
+  @override
+  String get softwareWork => 'Lavoro';
+  @override
+  String get softwareWorks => 'Lavori';
+  @override
+  String get softwareProblem => 'Problema';
+  @override
+  String get softwareProblems => 'Problemi';
+  @override
+  String get softwareTaken => 'Presa il';
+  @override
+  String get softwareWhy => 'Perché';
+  @override
+  String get softwareProposed => 'Proposta';
+  @override
+  String get softwareInForce => 'In vigore';
+  @override
+  String get softwareSuperseded => 'Superata';
+  @override
+  String get softwareReplaces => 'Sostituisce';
+  @override
+  String get softwareReleaseDay => 'Data di uscita';
+  @override
+  String get softwarePlanned => 'In programma';
+  @override
+  String get softwareReleased => 'Uscita';
+  @override
+  String get softwareSeverity => 'Gravità';
+  @override
+  String get softwareSevere => 'Grave';
+  @override
+  String get softwareMedium => 'Medio';
+  @override
+  String get softwareMinor => 'Lieve';
+  @override
+  String get softwareOpen => 'Aperto';
+  @override
+  String get softwareSolved => 'Risolto';
+  @override
+  String get softwareRejected => 'Alternative scartate';
+  @override
+  String get softwareNews => 'Novità';
+  @override
+  String get softwareRepeat => 'Come si ripete';
+  @override
+  String get softwareCause => 'Causa';
+  @override
+  String get softwareOpenProblems => 'Problemi aperti';
+  @override
+  String get softwareDecided => 'Decisioni in vigore';
+  @override
+  String get softwareUnexplained => 'Decisioni senza un perché';
+  @override
+  String get researchBody => 'Che cosa vuoi capire, e perché.';
+  @override
+  String get researchQuestions => 'Domande';
+  @override
+  String get researchSource => 'Fonte';
+  @override
+  String get researchSources => 'Fonti';
+  @override
+  String get researchExperiment => 'Esperimento';
+  @override
+  String get researchExperiments => 'Esperimenti';
+  @override
+  String get researchDraft => 'Bozza';
+  @override
+  String get researchDrafts => 'Bozze';
+  @override
+  String get researchOpen => 'Aperta';
+  @override
+  String get researchPartly => 'In parte';
+  @override
+  String get researchSettled => 'Risolta';
+  @override
+  String get researchAnswer => 'Risposta finora';
+  @override
+  String get researchAgainst => 'Contraddice';
+  @override
+  String get researchToRead => 'Da leggere';
+  @override
+  String get researchRead => 'Letta';
+  @override
+  String get researchStart => 'Inizio';
+  @override
+  String get researchEnd => 'Fine';
+  @override
+  String get researchToPrepare => 'Da preparare';
+  @override
+  String get researchConcluded => 'Concluso';
+  @override
+  String get researchResult => 'Risultato';
+  @override
+  String get researchCited => 'Fonti citate';
+  @override
+  String get researchToWrite => 'Da scrivere';
+  @override
+  String get researchWriting => 'In scrittura';
+  @override
+  String get researchRevising => 'In revisione';
+  @override
+  String get researchFinished => 'Finita';
+  @override
+  String get researchMethod => 'Metodo';
+  @override
+  String get researchObservations => 'Osservazioni';
+  @override
+  String get researchUnderWay => 'Esperimenti in corso';
+  @override
+  String get researchOpposing => 'Fonti contrarie';
+  @override
+  String get researchUnasked => 'Esperimenti senza domanda';
+  @override
   String get courseBody => 'Di cosa parla il corso.';
   @override
   String get courseProgress => 'Avanzamento';
@@ -6564,6 +6693,10 @@ final class ItalianStrings extends Strings {
   String get fieldStoryDate => 'data della storia';
   @override
   String get fieldPicture => 'immagine';
+  @override
+  String get fieldFile => 'file';
+  @override
+  String get fileFromDevice => 'Da questo dispositivo…';
   @override
   String get fieldChoice => 'scelta';
   @override
@@ -7015,6 +7148,10 @@ final class ItalianStrings extends Strings {
   String todoBlockTag(String name) => 'tag $name';
   @override
   String viewNot(String what) => 'non $what';
+  @override
+  String viewWith(String what) => 'con $what';
+  @override
+  String viewWithout(String what) => 'senza $what';
   @override
   String get todoBlockDueOverdue => 'scadute';
   @override

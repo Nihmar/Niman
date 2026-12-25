@@ -6284,6 +6284,136 @@ final class EnglishStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Lessons, assignments, topics and materials';
   @override
+  String get researchType => 'Research';
+  @override
+  String get projectTypeResearchAbout =>
+      'Questions, sources, experiments and drafts';
+  @override
+  String get softwareType => 'Software';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Decisions, versions, work and problems';
+  @override
+  String get softwareBody => 'What the program does, and for whom.';
+  @override
+  String get softwareDecision => 'Decision';
+  @override
+  String get softwareDecisions => 'Decisions';
+  @override
+  String get softwareVersions => 'Versions';
+  @override
+  String get softwareWork => 'Work item';
+  @override
+  String get softwareWorks => 'Work';
+  @override
+  String get softwareProblem => 'Problem';
+  @override
+  String get softwareProblems => 'Problems';
+  @override
+  String get softwareTaken => 'Taken on';
+  @override
+  String get softwareWhy => 'Why';
+  @override
+  String get softwareProposed => 'Proposed';
+  @override
+  String get softwareInForce => 'In force';
+  @override
+  String get softwareSuperseded => 'Superseded';
+  @override
+  String get softwareReplaces => 'Replaces';
+  @override
+  String get softwareReleaseDay => 'Release day';
+  @override
+  String get softwarePlanned => 'Planned';
+  @override
+  String get softwareReleased => 'Released';
+  @override
+  String get softwareSeverity => 'Severity';
+  @override
+  String get softwareSevere => 'Severe';
+  @override
+  String get softwareMedium => 'Medium';
+  @override
+  String get softwareMinor => 'Minor';
+  @override
+  String get softwareOpen => 'Open';
+  @override
+  String get softwareSolved => 'Solved';
+  @override
+  String get softwareRejected => 'Rejected alternatives';
+  @override
+  String get softwareNews => 'What is new';
+  @override
+  String get softwareRepeat => 'How to repeat it';
+  @override
+  String get softwareCause => 'Cause';
+  @override
+  String get softwareOpenProblems => 'Open problems';
+  @override
+  String get softwareDecided => 'Decisions in force';
+  @override
+  String get softwareUnexplained => 'Decisions without a why';
+  @override
+  String get researchBody => 'What you want to find out, and why.';
+  @override
+  String get researchQuestions => 'Questions';
+  @override
+  String get researchSource => 'Source';
+  @override
+  String get researchSources => 'Sources';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Experiments';
+  @override
+  String get researchDraft => 'Draft';
+  @override
+  String get researchDrafts => 'Drafts';
+  @override
+  String get researchOpen => 'Open';
+  @override
+  String get researchPartly => 'Partly';
+  @override
+  String get researchSettled => 'Settled';
+  @override
+  String get researchAnswer => 'Answer so far';
+  @override
+  String get researchAgainst => 'Contradicts';
+  @override
+  String get researchToRead => 'To read';
+  @override
+  String get researchRead => 'Read';
+  @override
+  String get researchStart => 'Start';
+  @override
+  String get researchEnd => 'End';
+  @override
+  String get researchToPrepare => 'To prepare';
+  @override
+  String get researchConcluded => 'Concluded';
+  @override
+  String get researchResult => 'Result';
+  @override
+  String get researchCited => 'Sources cited';
+  @override
+  String get researchToWrite => 'To write';
+  @override
+  String get researchWriting => 'Writing';
+  @override
+  String get researchRevising => 'Revising';
+  @override
+  String get researchFinished => 'Finished';
+  @override
+  String get researchMethod => 'Method';
+  @override
+  String get researchObservations => 'Observations';
+  @override
+  String get researchUnderWay => 'Experiments under way';
+  @override
+  String get researchOpposing => 'Opposing sources';
+  @override
+  String get researchUnasked => 'Experiments with no question';
+  @override
   String get courseBody => 'What the course is about.';
   @override
   String get courseProgress => 'Progress';
@@ -6420,6 +6550,10 @@ final class EnglishStrings extends Strings {
   String get fieldStoryDate => 'story date';
   @override
   String get fieldPicture => 'picture';
+  @override
+  String get fieldFile => 'file';
+  @override
+  String get fileFromDevice => 'From this device…';
   @override
   String get fieldChoice => 'choice';
   @override
@@ -6865,6 +6999,10 @@ final class EnglishStrings extends Strings {
   String todoBlockTag(String name) => 'tag $name';
   @override
   String viewNot(String what) => 'not $what';
+  @override
+  String viewWith(String what) => 'with $what';
+  @override
+  String viewWithout(String what) => 'without $what';
   @override
   String get todoBlockDueOverdue => 'overdue';
   @override

@@ -6443,6 +6443,136 @@ final class BasqueStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Ikasgaiak, lanak, gaiak eta materialak';
   @override
+  String get researchType => 'Ikerketa';
+  @override
+  String get projectTypeResearchAbout =>
+      'Galderak, iturriak, esperimentuak eta zirriborroak';
+  @override
+  String get softwareType => 'Softwarea';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Erabakiak, bertsioak, lanak eta arazoak';
+  @override
+  String get softwareBody => 'Programak zer egiten duen, eta norentzat.';
+  @override
+  String get softwareDecision => 'Erabakia';
+  @override
+  String get softwareDecisions => 'Erabakiak';
+  @override
+  String get softwareVersions => 'Bertsioak';
+  @override
+  String get softwareWork => 'Lana';
+  @override
+  String get softwareWorks => 'Lanak';
+  @override
+  String get softwareProblem => 'Arazoa';
+  @override
+  String get softwareProblems => 'Arazoak';
+  @override
+  String get softwareTaken => 'Hartze-data';
+  @override
+  String get softwareWhy => 'Zergatik';
+  @override
+  String get softwareProposed => 'Proposatua';
+  @override
+  String get softwareInForce => 'Indarrean';
+  @override
+  String get softwareSuperseded => 'Gaindituta';
+  @override
+  String get softwareReplaces => 'Ordezkatzen du';
+  @override
+  String get softwareReleaseDay => 'Argitaratze-data';
+  @override
+  String get softwarePlanned => 'Aurreikusia';
+  @override
+  String get softwareReleased => 'Argitaratua';
+  @override
+  String get softwareSeverity => 'Larritasuna';
+  @override
+  String get softwareSevere => 'Larria';
+  @override
+  String get softwareMedium => 'Ertaina';
+  @override
+  String get softwareMinor => 'Arina';
+  @override
+  String get softwareOpen => 'Irekia';
+  @override
+  String get softwareSolved => 'Konpondua';
+  @override
+  String get softwareRejected => 'Baztertutako aukerak';
+  @override
+  String get softwareNews => 'Berritasunak';
+  @override
+  String get softwareRepeat => 'Nola errepikatu';
+  @override
+  String get softwareCause => 'Arrazoia';
+  @override
+  String get softwareOpenProblems => 'Arazo irekiak';
+  @override
+  String get softwareDecided => 'Indarrean dauden erabakiak';
+  @override
+  String get softwareUnexplained => 'Arrazoirik gabeko erabakiak';
+  @override
+  String get researchBody => 'Zer jakin nahi duzun, eta zergatik.';
+  @override
+  String get researchQuestions => 'Galderak';
+  @override
+  String get researchSource => 'Iturria';
+  @override
+  String get researchSources => 'Iturriak';
+  @override
+  String get researchExperiment => 'Esperimentua';
+  @override
+  String get researchExperiments => 'Esperimentuak';
+  @override
+  String get researchDraft => 'Zirriborroa';
+  @override
+  String get researchDrafts => 'Zirriborroak';
+  @override
+  String get researchOpen => 'Irekia';
+  @override
+  String get researchPartly => 'Neurri batean';
+  @override
+  String get researchSettled => 'Argitua';
+  @override
+  String get researchAnswer => 'Oraingo erantzuna';
+  @override
+  String get researchAgainst => 'Kontra egiten dio';
+  @override
+  String get researchToRead => 'Irakurtzeko';
+  @override
+  String get researchRead => 'Irakurria';
+  @override
+  String get researchStart => 'Hasiera';
+  @override
+  String get researchEnd => 'Amaiera';
+  @override
+  String get researchToPrepare => 'Prestatzeko';
+  @override
+  String get researchConcluded => 'Bukatua';
+  @override
+  String get researchResult => 'Emaitza';
+  @override
+  String get researchCited => 'Aipatutako iturriak';
+  @override
+  String get researchToWrite => 'Idazteko';
+  @override
+  String get researchWriting => 'Idazten';
+  @override
+  String get researchRevising => 'Berrikusten';
+  @override
+  String get researchFinished => 'Amaitua';
+  @override
+  String get researchMethod => 'Metodoa';
+  @override
+  String get researchObservations => 'Behaketak';
+  @override
+  String get researchUnderWay => 'Abian diren esperimentuak';
+  @override
+  String get researchOpposing => 'Aurkako iturriak';
+  @override
+  String get researchUnasked => 'Galderarik gabeko esperimentuak';
+  @override
   String get courseBody => 'Zeri buruzkoa den ikastaroa.';
   @override
   String get courseProgress => 'Aurrerapena';
@@ -6579,6 +6709,10 @@ final class BasqueStrings extends Strings {
   String get fieldStoryDate => 'istorioaren data';
   @override
   String get fieldPicture => 'irudia';
+  @override
+  String get fieldFile => 'fitxategia';
+  @override
+  String get fileFromDevice => 'Gailu honetatik…';
   @override
   String get fieldChoice => 'aukera';
   @override
@@ -7030,6 +7164,10 @@ final class BasqueStrings extends Strings {
   String todoBlockTag(String name) => '$name etiketa';
   @override
   String viewNot(String what) => 'ez $what';
+  @override
+  String viewWith(String what) => '«$what» duena';
+  @override
+  String viewWithout(String what) => '«$what» gabe';
   @override
   String get todoBlockDueOverdue => 'epez kanpo';
   @override

@@ -6291,6 +6291,136 @@ final class EstonianStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Tunnid, ülesanded, teemad ja materjalid';
   @override
+  String get researchType => 'Uurimus';
+  @override
+  String get projectTypeResearchAbout =>
+      'Küsimused, allikad, katsed ja mustandid';
+  @override
+  String get softwareType => 'Tarkvara';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Otsused, versioonid, tööd ja probleemid';
+  @override
+  String get softwareBody => 'Mida programm teeb, ja kellele.';
+  @override
+  String get softwareDecision => 'Otsus';
+  @override
+  String get softwareDecisions => 'Otsused';
+  @override
+  String get softwareVersions => 'Versioonid';
+  @override
+  String get softwareWork => 'Töö';
+  @override
+  String get softwareWorks => 'Tööd';
+  @override
+  String get softwareProblem => 'Probleem';
+  @override
+  String get softwareProblems => 'Probleemid';
+  @override
+  String get softwareTaken => 'Vastu võetud';
+  @override
+  String get softwareWhy => 'Miks';
+  @override
+  String get softwareProposed => 'Ettepanek';
+  @override
+  String get softwareInForce => 'Kehtiv';
+  @override
+  String get softwareSuperseded => 'Aegunud';
+  @override
+  String get softwareReplaces => 'Asendab';
+  @override
+  String get softwareReleaseDay => 'Väljalaskepäev';
+  @override
+  String get softwarePlanned => 'Kavandatud';
+  @override
+  String get softwareReleased => 'Välja antud';
+  @override
+  String get softwareSeverity => 'Raskus';
+  @override
+  String get softwareSevere => 'Raske';
+  @override
+  String get softwareMedium => 'Keskmine';
+  @override
+  String get softwareMinor => 'Kerge';
+  @override
+  String get softwareOpen => 'Lahtine';
+  @override
+  String get softwareSolved => 'Lahendatud';
+  @override
+  String get softwareRejected => 'Kõrvale jäetud valikud';
+  @override
+  String get softwareNews => 'Uuendused';
+  @override
+  String get softwareRepeat => 'Kuidas seda korrata';
+  @override
+  String get softwareCause => 'Põhjus';
+  @override
+  String get softwareOpenProblems => 'Lahtised probleemid';
+  @override
+  String get softwareDecided => 'Kehtivad otsused';
+  @override
+  String get softwareUnexplained => 'Põhjenduseta otsused';
+  @override
+  String get researchBody => 'Mida tahad teada saada, ja miks.';
+  @override
+  String get researchQuestions => 'Küsimused';
+  @override
+  String get researchSource => 'Allikas';
+  @override
+  String get researchSources => 'Allikad';
+  @override
+  String get researchExperiment => 'Katse';
+  @override
+  String get researchExperiments => 'Katsed';
+  @override
+  String get researchDraft => 'Mustand';
+  @override
+  String get researchDrafts => 'Mustandid';
+  @override
+  String get researchOpen => 'Lahtine';
+  @override
+  String get researchPartly => 'Osaliselt';
+  @override
+  String get researchSettled => 'Lahendatud';
+  @override
+  String get researchAnswer => 'Seni leitud vastus';
+  @override
+  String get researchAgainst => 'Räägib vastu';
+  @override
+  String get researchToRead => 'Lugeda';
+  @override
+  String get researchRead => 'Loetud';
+  @override
+  String get researchStart => 'Algus';
+  @override
+  String get researchEnd => 'Lõpp';
+  @override
+  String get researchToPrepare => 'Ette valmistada';
+  @override
+  String get researchConcluded => 'Lõpetatud';
+  @override
+  String get researchResult => 'Tulemus';
+  @override
+  String get researchCited => 'Viidatud allikad';
+  @override
+  String get researchToWrite => 'Kirjutada';
+  @override
+  String get researchWriting => 'Kirjutamisel';
+  @override
+  String get researchRevising => 'Läbivaatamisel';
+  @override
+  String get researchFinished => 'Valmis';
+  @override
+  String get researchMethod => 'Meetod';
+  @override
+  String get researchObservations => 'Vaatlused';
+  @override
+  String get researchUnderWay => 'Käimasolevad katsed';
+  @override
+  String get researchOpposing => 'Vasturääkivad allikad';
+  @override
+  String get researchUnasked => 'Katsed ilma küsimuseta';
+  @override
   String get courseBody => 'Millest kursus räägib.';
   @override
   String get courseProgress => 'Edenemine';
@@ -6426,6 +6556,10 @@ final class EstonianStrings extends Strings {
   String get fieldStoryDate => 'loo kuupäev';
   @override
   String get fieldPicture => 'pilt';
+  @override
+  String get fieldFile => 'fail';
+  @override
+  String get fileFromDevice => 'Sellest seadmest…';
   @override
   String get fieldChoice => 'valik';
   @override
@@ -6870,6 +7004,10 @@ final class EstonianStrings extends Strings {
   String todoBlockTag(String name) => 'silt $name';
   @override
   String viewNot(String what) => 'mitte $what';
+  @override
+  String viewWith(String what) => 'väljaga „$what“';
+  @override
+  String viewWithout(String what) => 'väljata „$what“';
   @override
   String get todoBlockDueOverdue => 'tähtaja ületanud';
   @override

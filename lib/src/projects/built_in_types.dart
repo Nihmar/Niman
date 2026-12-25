@@ -1,5 +1,5 @@
-/// The project types the app brings (#1589, #1603), each a set of templates in
-/// the app's language.
+/// The project types the app brings (#1589, #1603, #1604), each a set of
+/// templates in the app's language.
 ///
 /// They are copied into the library when the first project of theirs is made,
 /// and from then on they are the user's: nothing here is read again for a
@@ -10,6 +10,8 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/course_type.dart';
 import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/research_type.dart';
+import 'package:niman/src/projects/software_type.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A type: its name, what it is for, and its templates by name.
@@ -30,6 +32,16 @@ List<BuiltInType> builtInTypes() => [
     name: AppStrings.courseType,
     about: AppStrings.projectTypeCourseAbout,
     templates: courseTemplates,
+  ),
+  (
+    name: AppStrings.researchType,
+    about: AppStrings.projectTypeResearchAbout,
+    templates: researchTemplates,
+  ),
+  (
+    name: AppStrings.softwareType,
+    about: AppStrings.projectTypeSoftwareAbout,
+    templates: softwareTemplates,
   ),
 ];
 

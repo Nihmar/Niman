@@ -39,8 +39,8 @@ ones in a folder of theirs.
 **+** at the head of the column, or **New project** on the phone's page, asks
 for:
 
-- **the type** — Novel, [Course](#a-course), a [type of yours](#project-types), or *Empty*: the
-  project note and nothing else;
+- **the type** — Novel, [Course](#a-course), [Research](#a-research),
+  [Software](#a-software), a [type of yours](#project-types), or *Empty*: the project note and nothing else;
 - **the name**, and **the folder** it goes in: the library's projects folder
   (**Settings → Folders and paths → Projects folder**, *Projects* until you
   choose), or another for this one.
@@ -150,8 +150,8 @@ A type is a folder of [templates](templates.md) in `Templates/Projects/`, called
 by its name: `Templates/Projects/Novel/` is the type *Novel*. Each template
 makes one kind of note, the one its own `type:` says.
 
-The **Novel** and [**Course**](#a-course) types come with the app. Each is copied
-into the library, in the language in use, when the first project of it is made.
+The **Novel**, [**Course**](#a-course), [**Research**](#a-research) and
+[**Software**](#a-software) types come with the app. Each is copied into the library, in the language in use, when the first project of it is made.
 From then on it is yours: change it, and an update of Niman does not write over
 it.
 
@@ -165,7 +165,7 @@ in the order of their days.
 | **Lesson** | when, its topics, its materials, and whether it is to attend, attended or reviewed |
 | **Assignment** | when it is due, its topics, how far it is, the grade |
 | **Topic** | whether you understood it, and the topics it needs first |
-| **Material** | the file, and who wrote it |
+| **Material** | the file, which a press opens, and who wrote it |
 
 The Overview is made of [`view` blocks](view-block.md) in the project note: the
 lessons by how far they are, the next five assignments, every lesson, and the ones
@@ -183,6 +183,46 @@ note, or this one, for the decks kept in the course's folder:
     find: type:flashcard
     fields: title, deck
     ```
+
+### A research
+
+For a study, an inquiry, anything that starts from questions.
+
+| Kind | What it says |
+|---|---|
+| **Question** | whether it is open, partly answered or settled, and the answer so far |
+| **Source** | author, year, the [file](#the-sheet), the questions it is about, those whose answer it contradicts, and whether you read it |
+| **Experiment** | the days it starts and ends, its questions, how far it is, the result |
+| **Draft** | when it is due, its questions, the sources it cites, how far it is |
+
+The Overview, made of `view` blocks as a course's is, has the questions with the
+answer so far, the experiments under way, the drafts with their words, the sources
+by how far you read them, those that contradict an answer, and the experiments
+with no question. The sheet of a question lists the sources, the experiments and
+the drafts on it.
+
+The [timeline](#the-timeline) has the experiments, from the day they start to the
+one they end, and the days the drafts are due.
+
+### A software
+
+For a program, and above all for why it is as it is.
+
+| Kind | What it says |
+|---|---|
+| **Decision** | the day it was taken, why, whether it is proposed, in force or superseded, and which one it replaces; in the note, the alternatives rejected |
+| **Version** | the day it is out, and whether it is planned, in progress or released |
+| **Work item** | its version, the decisions behind it, and how far it is |
+| **Problem** | how severe it is, the version it is in, and whether it is solved; in the note, how to repeat it and its cause |
+
+The Overview, made of `view` blocks as a course's is, has the last versions, the
+work as a board whose cards are moved from a column to another, the problems still
+open by how severe they are, the decisions in force with their why, and those
+without one. The sheet of a version lists the work and the problems of it.
+
+The [timeline](#the-timeline) has the versions and the decisions. The project note
+has a line for the address of the `repository:`. What takes a line and not a note
+stays in your [to-do list](tasks.md).
 
 ### Changing a type
 
@@ -249,7 +289,7 @@ wants:
 | Setting | What it says |
 |---|---|
 | `label` | What the field is called; its key when left out |
-| `type` | `text` (the default), `number`, `date`, `story-date`, `boolean`, `picture` |
+| `type` | `text` (the default), `number`, `date`, `story-date`, `boolean`, `picture`, `file` |
 | `choice` | One of a list: `[idea, draft, done]` |
 | `link` | A link to a note, of the kind named: `link: place` |
 | `links` | The same, for several notes |
@@ -274,6 +314,10 @@ labels, in the order of the template.
   type a name, and the note is made from its template, linked, and the one you
   were writing stays open. A press on a link opens its note; one whose note is
   not there is drawn as a dead link.
+- **A file** — the PDF or the book of a source — is picked among those of the
+  library, or with **From this device…**, which copies it into the attachments as
+  a file dropped on a note is. A press opens it. The path of a file or an address
+  of the web, written there by hand, opens as well.
 - **A value that is not what its field says** — a word where a number goes, a
   choice that is not in the list — is shown as it is written, and is changed as
   text.
@@ -374,7 +418,8 @@ in the history of the note it changed.
 ### Who is where
 
 Beside *Chronology and plot* the timeline has a view for each kind of note that
-what happens links to: in a novel, **Characters** and **Place**. There is a
+what happens links to: in a novel, **Characters** and **Place**. A link to a note
+of the same kind, the one this takes the place of, makes no view. There is a
 row for each of them and a column for each thing that happens, in the order it
 does. A filled card is a scene told from that character's point of view, one with
 no fill a scene they are only in. An event that names nobody is for everyone, and

@@ -23,6 +23,9 @@ enum ProjectFieldKind {
   /// A picture of the library.
   picture('picture'),
 
+  /// A file of the library, a PDF or a book, as a link to it (#1604).
+  file('file'),
+
   /// One of a list, declared by `choice:`.
   choice('choice'),
 

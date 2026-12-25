@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/frontmatter/typed_fields.dart';
+import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/projects/project_field.dart';
@@ -88,10 +89,12 @@ final class SheetFieldRow extends StatelessWidget {
     ],
     ProjectFieldKind.date ||
     ProjectFieldKind.storyDate => [_clear(enabled: _text.isNotEmpty)],
-    ProjectFieldKind.link || ProjectFieldKind.links => [
+    ProjectFieldKind.link ||
+    ProjectFieldKind.links ||
+    ProjectFieldKind.file => [
       SheetRowButton(
         key: Key('sheet-pick-${field.key}'),
-        icon: field.kind == ProjectFieldKind.link && _text.isNotEmpty
+        icon: field.kind != ProjectFieldKind.links && _text.isNotEmpty
             ? Icons.edit_outlined
             : Icons.add,
         tooltip: AppStrings.actionChoose,
@@ -114,7 +117,9 @@ final class SheetFieldRow extends StatelessWidget {
         return _boolean(context);
       case ProjectFieldKind.choice:
         return _choice();
-      case ProjectFieldKind.link || ProjectFieldKind.links:
+      case ProjectFieldKind.link:
+      case ProjectFieldKind.links:
+      case ProjectFieldKind.file:
         return _links(context);
       case ProjectFieldKind.picture:
         return _text.isEmpty
@@ -270,22 +275,33 @@ final class SheetFieldRow extends StatelessWidget {
                 style: TextStyle(
                   color: _isDead(text)
                       ? theme.colorScheme.outline
-                      : wholeLinkOf(text) == null
+                      : _linkOf(text) == null
                       ? null
                       : theme.colorScheme.primary,
                 ),
               ),
               visualDensity: VisualDensity.compact,
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              onPressed: wholeLinkOf(text) == null
-                  ? null
-                  : () => actions.onOpenLink(context, text),
+              onPressed: switch (_linkOf(text)) {
+                final link? => () => actions.onOpenLink(context, link),
+                null => null,
+              },
               deleteButtonTooltipMessage: AppStrings.actionClear,
               onDeleted: () => _removeLink(index),
             ),
         ],
       ),
     );
+  }
+
+  /// The link that [text] is. The name of a file and an address, written in a
+  /// field of a file by hand, stand for the links to them; null for any other
+  /// words.
+  String? _linkOf(String text) {
+    if (wholeLinkOf(text) != null) return text;
+    if (field.kind != ProjectFieldKind.file) return null;
+    if (LinkPaths.hasScheme(text)) return '[$text](<$text>)';
+    return p.posix.extension(text).isEmpty ? null : '[[$text]]';
   }
 
   bool _isDead(String text) => switch (wholeLinkOf(text)) {
@@ -300,9 +316,11 @@ final class SheetFieldRow extends StatelessWidget {
   }
 
   Future<void> _pickLink(BuildContext context) async {
-    final link = await actions.pickLink(context, field);
+    final link = field.kind == ProjectFieldKind.file
+        ? await actions.pickFile(context, field)
+        : await actions.pickLink(context, field);
     if (link == null) return;
-    if (field.kind == ProjectFieldKind.link) return _set(link);
+    if (field.kind != ProjectFieldKind.links) return _set(link);
     // One that is there already is not written twice.
     if (value?.texts.contains(link) ?? false) return;
     actions.onSet(

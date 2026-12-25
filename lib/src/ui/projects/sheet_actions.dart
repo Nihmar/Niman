@@ -17,6 +17,7 @@ final class SheetActions {
     required this.onOpenLink,
     required this.pickLink,
     required this.pickPicture,
+    required this.pickFile,
     required this.findPicture,
     this.deadLinks = DeadLinks.none,
     this.calendars,
@@ -40,6 +41,11 @@ final class SheetActions {
   /// Asks for a picture and answers its path in the library; null when it was
   /// given up, and where there is no library to copy it into.
   final Future<String?> Function() pickPicture;
+
+  /// Asks for a file, of the library or of the device, and answers the link to
+  /// write; null when it was given up.
+  final Future<String?> Function(BuildContext context, ProjectField field)
+  pickFile;
 
   /// The file a picture's value names, absolute; null when there is none.
   final Future<String?> Function(String value) findPicture;

@@ -6437,6 +6437,135 @@ final class UkrainianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Заняття, завдання, теми та матеріали';
   @override
+  String get researchType => 'Дослідження';
+  @override
+  String get projectTypeResearchAbout =>
+      'Питання, джерела, експерименти та чернетки';
+  @override
+  String get softwareType => 'Програма';
+  @override
+  String get projectTypeSoftwareAbout => 'Рішення, версії, роботи та проблеми';
+  @override
+  String get softwareBody => 'Що робить програма, і для кого.';
+  @override
+  String get softwareDecision => 'Рішення';
+  @override
+  String get softwareDecisions => 'Усі рішення';
+  @override
+  String get softwareVersions => 'Версії';
+  @override
+  String get softwareWork => 'Робота';
+  @override
+  String get softwareWorks => 'Роботи';
+  @override
+  String get softwareProblem => 'Проблема';
+  @override
+  String get softwareProblems => 'Проблеми';
+  @override
+  String get softwareTaken => 'Прийнято';
+  @override
+  String get softwareWhy => 'Чому';
+  @override
+  String get softwareProposed => 'Запропоноване';
+  @override
+  String get softwareInForce => 'Чинне';
+  @override
+  String get softwareSuperseded => 'Застаріле';
+  @override
+  String get softwareReplaces => 'Замінює';
+  @override
+  String get softwareReleaseDay => 'День випуску';
+  @override
+  String get softwarePlanned => 'Запланована';
+  @override
+  String get softwareReleased => 'Випущена';
+  @override
+  String get softwareSeverity => 'Серйозність';
+  @override
+  String get softwareSevere => 'Серйозна';
+  @override
+  String get softwareMedium => 'Середня';
+  @override
+  String get softwareMinor => 'Незначна';
+  @override
+  String get softwareOpen => 'Відкрита';
+  @override
+  String get softwareSolved => 'Розв’язана';
+  @override
+  String get softwareRejected => 'Відхилені варіанти';
+  @override
+  String get softwareNews => 'Нове';
+  @override
+  String get softwareRepeat => 'Як повторити';
+  @override
+  String get softwareCause => 'Причина';
+  @override
+  String get softwareOpenProblems => 'Відкриті проблеми';
+  @override
+  String get softwareDecided => 'Чинні рішення';
+  @override
+  String get softwareUnexplained => 'Рішення без пояснення';
+  @override
+  String get researchBody => 'Що ви хочете з’ясувати, і чому.';
+  @override
+  String get researchQuestions => 'Усі питання';
+  @override
+  String get researchSource => 'Джерело';
+  @override
+  String get researchSources => 'Джерела';
+  @override
+  String get researchExperiment => 'Експеримент';
+  @override
+  String get researchExperiments => 'Експерименти';
+  @override
+  String get researchDraft => 'Чернетка';
+  @override
+  String get researchDrafts => 'Чернетки';
+  @override
+  String get researchOpen => 'Відкрите';
+  @override
+  String get researchPartly => 'Частково';
+  @override
+  String get researchSettled => 'Вирішене';
+  @override
+  String get researchAnswer => 'Відповідь на зараз';
+  @override
+  String get researchAgainst => 'Суперечить';
+  @override
+  String get researchToRead => 'Прочитати';
+  @override
+  String get researchRead => 'Прочитане';
+  @override
+  String get researchStart => 'Початок';
+  @override
+  String get researchEnd => 'Кінець';
+  @override
+  String get researchToPrepare => 'Підготувати';
+  @override
+  String get researchConcluded => 'Завершений';
+  @override
+  String get researchResult => 'Результат';
+  @override
+  String get researchCited => 'Цитовані джерела';
+  @override
+  String get researchToWrite => 'Написати';
+  @override
+  String get researchWriting => 'Пишеться';
+  @override
+  String get researchRevising => 'На доопрацюванні';
+  @override
+  String get researchFinished => 'Готова';
+  @override
+  String get researchMethod => 'Метод';
+  @override
+  String get researchObservations => 'Спостереження';
+  @override
+  String get researchUnderWay => 'Поточні експерименти';
+  @override
+  String get researchOpposing => 'Суперечливі джерела';
+  @override
+  String get researchUnasked => 'Експерименти без питання';
+  @override
   String get courseBody => 'Про що цей курс.';
   @override
   String get courseProgress => 'Поступ';
@@ -6573,6 +6702,10 @@ final class UkrainianStrings extends Strings {
   String get fieldStoryDate => 'дата в історії';
   @override
   String get fieldPicture => 'зображення';
+  @override
+  String get fieldFile => 'файл';
+  @override
+  String get fileFromDevice => 'З цього пристрою…';
   @override
   String get fieldChoice => 'вибір';
   @override
@@ -7018,6 +7151,10 @@ final class UkrainianStrings extends Strings {
   String todoBlockTag(String name) => 'тег $name';
   @override
   String viewNot(String what) => 'не $what';
+  @override
+  String viewWith(String what) => 'з полем «$what»';
+  @override
+  String viewWithout(String what) => 'без поля «$what»';
   @override
   String get todoBlockDueOverdue => 'прострочені';
   @override

@@ -6570,6 +6570,136 @@ final class GreekStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Διαλέξεις, εργασίες, θέματα και υλικό';
   @override
+  String get researchType => 'Έρευνα';
+  @override
+  String get projectTypeResearchAbout =>
+      'Ερωτήματα, πηγές, πειράματα και προσχέδια';
+  @override
+  String get softwareType => 'Λογισμικό';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Αποφάσεις, εκδόσεις, εργασίες και προβλήματα';
+  @override
+  String get softwareBody => 'Τι κάνει το πρόγραμμα, και για ποιον.';
+  @override
+  String get softwareDecision => 'Απόφαση';
+  @override
+  String get softwareDecisions => 'Αποφάσεις';
+  @override
+  String get softwareVersions => 'Εκδόσεις';
+  @override
+  String get softwareWork => 'Εργασία';
+  @override
+  String get softwareWorks => 'Εργασίες';
+  @override
+  String get softwareProblem => 'Πρόβλημα';
+  @override
+  String get softwareProblems => 'Προβλήματα';
+  @override
+  String get softwareTaken => 'Λήφθηκε στις';
+  @override
+  String get softwareWhy => 'Γιατί';
+  @override
+  String get softwareProposed => 'Προτεινόμενη';
+  @override
+  String get softwareInForce => 'Σε ισχύ';
+  @override
+  String get softwareSuperseded => 'Ξεπερασμένη';
+  @override
+  String get softwareReplaces => 'Αντικαθιστά';
+  @override
+  String get softwareReleaseDay => 'Ημέρα κυκλοφορίας';
+  @override
+  String get softwarePlanned => 'Προγραμματισμένη';
+  @override
+  String get softwareReleased => 'Κυκλοφόρησε';
+  @override
+  String get softwareSeverity => 'Σοβαρότητα';
+  @override
+  String get softwareSevere => 'Σοβαρό';
+  @override
+  String get softwareMedium => 'Μέτριο';
+  @override
+  String get softwareMinor => 'Ελαφρύ';
+  @override
+  String get softwareOpen => 'Ανοιχτό';
+  @override
+  String get softwareSolved => 'Λυμένο';
+  @override
+  String get softwareRejected => 'Εναλλακτικές που απορρίφθηκαν';
+  @override
+  String get softwareNews => 'Τι νέο υπάρχει';
+  @override
+  String get softwareRepeat => 'Πώς επαναλαμβάνεται';
+  @override
+  String get softwareCause => 'Αιτία';
+  @override
+  String get softwareOpenProblems => 'Ανοιχτά προβλήματα';
+  @override
+  String get softwareDecided => 'Αποφάσεις σε ισχύ';
+  @override
+  String get softwareUnexplained => 'Αποφάσεις χωρίς αιτιολογία';
+  @override
+  String get researchBody => 'Τι θέλετε να μάθετε, και γιατί.';
+  @override
+  String get researchQuestions => 'Ερωτήματα';
+  @override
+  String get researchSource => 'Πηγή';
+  @override
+  String get researchSources => 'Πηγές';
+  @override
+  String get researchExperiment => 'Πείραμα';
+  @override
+  String get researchExperiments => 'Πειράματα';
+  @override
+  String get researchDraft => 'Προσχέδιο';
+  @override
+  String get researchDrafts => 'Προσχέδια';
+  @override
+  String get researchOpen => 'Ανοιχτό';
+  @override
+  String get researchPartly => 'Εν μέρει';
+  @override
+  String get researchSettled => 'Απαντημένο';
+  @override
+  String get researchAnswer => 'Απάντηση ως τώρα';
+  @override
+  String get researchAgainst => 'Αντικρούει';
+  @override
+  String get researchToRead => 'Για ανάγνωση';
+  @override
+  String get researchRead => 'Διαβασμένη';
+  @override
+  String get researchStart => 'Αρχή';
+  @override
+  String get researchEnd => 'Τέλος';
+  @override
+  String get researchToPrepare => 'Για προετοιμασία';
+  @override
+  String get researchConcluded => 'Ολοκληρωμένο';
+  @override
+  String get researchResult => 'Αποτέλεσμα';
+  @override
+  String get researchCited => 'Πηγές που παρατίθενται';
+  @override
+  String get researchToWrite => 'Για συγγραφή';
+  @override
+  String get researchWriting => 'Γράφεται';
+  @override
+  String get researchRevising => 'Σε αναθεώρηση';
+  @override
+  String get researchFinished => 'Έτοιμο';
+  @override
+  String get researchMethod => 'Μέθοδος';
+  @override
+  String get researchObservations => 'Παρατηρήσεις';
+  @override
+  String get researchUnderWay => 'Πειράματα σε εξέλιξη';
+  @override
+  String get researchOpposing => 'Αντίθετες πηγές';
+  @override
+  String get researchUnasked => 'Πειράματα χωρίς ερώτημα';
+  @override
   String get courseBody => 'Τι αφορά το μάθημα.';
   @override
   String get courseProgress => 'Πρόοδος';
@@ -6706,6 +6836,10 @@ final class GreekStrings extends Strings {
   String get fieldStoryDate => 'ημερομηνία της ιστορίας';
   @override
   String get fieldPicture => 'εικόνα';
+  @override
+  String get fieldFile => 'αρχείο';
+  @override
+  String get fileFromDevice => 'Από αυτή τη συσκευή…';
   @override
   String get fieldChoice => 'επιλογή';
   @override
@@ -7164,6 +7298,10 @@ final class GreekStrings extends Strings {
   String todoBlockTag(String name) => 'ετικέτα $name';
   @override
   String viewNot(String what) => 'όχι $what';
+  @override
+  String viewWith(String what) => 'με «$what»';
+  @override
+  String viewWithout(String what) => 'χωρίς «$what»';
   @override
   String get todoBlockDueOverdue => 'εκπρόθεσμες';
   @override

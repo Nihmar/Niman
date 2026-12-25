@@ -6386,6 +6386,136 @@ final class SlovakStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Lekcie, úlohy, témy a materiály';
   @override
+  String get researchType => 'Výskum';
+  @override
+  String get projectTypeResearchAbout =>
+      'Otázky, zdroje, experimenty a koncepty';
+  @override
+  String get softwareType => 'Softvér';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Rozhodnutia, verzie, práce a problémy';
+  @override
+  String get softwareBody => 'Čo program robí, a pre koho.';
+  @override
+  String get softwareDecision => 'Rozhodnutie';
+  @override
+  String get softwareDecisions => 'Rozhodnutia';
+  @override
+  String get softwareVersions => 'Verzie';
+  @override
+  String get softwareWork => 'Práca';
+  @override
+  String get softwareWorks => 'Práce';
+  @override
+  String get softwareProblem => 'Problém';
+  @override
+  String get softwareProblems => 'Problémy';
+  @override
+  String get softwareTaken => 'Prijaté dňa';
+  @override
+  String get softwareWhy => 'Prečo';
+  @override
+  String get softwareProposed => 'Navrhnuté';
+  @override
+  String get softwareInForce => 'Platné';
+  @override
+  String get softwareSuperseded => 'Prekonané';
+  @override
+  String get softwareReplaces => 'Nahrádza';
+  @override
+  String get softwareReleaseDay => 'Deň vydania';
+  @override
+  String get softwarePlanned => 'Plánovaná';
+  @override
+  String get softwareReleased => 'Vydaná';
+  @override
+  String get softwareSeverity => 'Závažnosť';
+  @override
+  String get softwareSevere => 'Závažný';
+  @override
+  String get softwareMedium => 'Stredný';
+  @override
+  String get softwareMinor => 'Drobný';
+  @override
+  String get softwareOpen => 'Otvorený';
+  @override
+  String get softwareSolved => 'Vyriešený';
+  @override
+  String get softwareRejected => 'Zamietnuté možnosti';
+  @override
+  String get softwareNews => 'Novinky';
+  @override
+  String get softwareRepeat => 'Ako to zopakovať';
+  @override
+  String get softwareCause => 'Príčina';
+  @override
+  String get softwareOpenProblems => 'Otvorené problémy';
+  @override
+  String get softwareDecided => 'Platné rozhodnutia';
+  @override
+  String get softwareUnexplained => 'Rozhodnutia bez dôvodu';
+  @override
+  String get researchBody => 'Čo chceš zistiť, a prečo.';
+  @override
+  String get researchQuestions => 'Otázky';
+  @override
+  String get researchSource => 'Zdroj';
+  @override
+  String get researchSources => 'Zdroje';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Experimenty';
+  @override
+  String get researchDraft => 'Koncept';
+  @override
+  String get researchDrafts => 'Koncepty';
+  @override
+  String get researchOpen => 'Otvorená';
+  @override
+  String get researchPartly => 'Sčasti';
+  @override
+  String get researchSettled => 'Vyriešená';
+  @override
+  String get researchAnswer => 'Doterajšia odpoveď';
+  @override
+  String get researchAgainst => 'Protirečí';
+  @override
+  String get researchToRead => 'Na prečítanie';
+  @override
+  String get researchRead => 'Prečítaný';
+  @override
+  String get researchStart => 'Začiatok';
+  @override
+  String get researchEnd => 'Koniec';
+  @override
+  String get researchToPrepare => 'Na prípravu';
+  @override
+  String get researchConcluded => 'Uzavretý';
+  @override
+  String get researchResult => 'Výsledok';
+  @override
+  String get researchCited => 'Citované zdroje';
+  @override
+  String get researchToWrite => 'Na napísanie';
+  @override
+  String get researchWriting => 'Píše sa';
+  @override
+  String get researchRevising => 'V revízii';
+  @override
+  String get researchFinished => 'Hotový';
+  @override
+  String get researchMethod => 'Metóda';
+  @override
+  String get researchObservations => 'Pozorovania';
+  @override
+  String get researchUnderWay => 'Prebiehajúce experimenty';
+  @override
+  String get researchOpposing => 'Protirečiace zdroje';
+  @override
+  String get researchUnasked => 'Experimenty bez otázky';
+  @override
   String get courseBody => 'O čom kurz je.';
   @override
   String get courseProgress => 'Postup';
@@ -6522,6 +6652,10 @@ final class SlovakStrings extends Strings {
   String get fieldStoryDate => 'dátum v príbehu';
   @override
   String get fieldPicture => 'obrázok';
+  @override
+  String get fieldFile => 'súbor';
+  @override
+  String get fileFromDevice => 'Z tohto zariadenia…';
   @override
   String get fieldChoice => 'výber';
   @override
@@ -6967,6 +7101,10 @@ final class SlovakStrings extends Strings {
   String todoBlockTag(String name) => 'štítok $name';
   @override
   String viewNot(String what) => 'nie $what';
+  @override
+  String viewWith(String what) => 's poľom „$what“';
+  @override
+  String viewWithout(String what) => 'bez poľa „$what“';
   @override
   String get todoBlockDueOverdue => 'po termíne';
   @override

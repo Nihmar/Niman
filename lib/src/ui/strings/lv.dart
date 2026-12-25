@@ -6324,6 +6324,135 @@ final class LatvianStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Nodarbības, uzdevumi, temati un materiāli';
   @override
+  String get researchType => 'Pētījums';
+  @override
+  String get projectTypeResearchAbout =>
+      'Jautājumi, avoti, eksperimenti un melnraksti';
+  @override
+  String get softwareType => 'Programmatūra';
+  @override
+  String get projectTypeSoftwareAbout => 'Lēmumi, versijas, darbi un problēmas';
+  @override
+  String get softwareBody => 'Ko programma dara, un kam.';
+  @override
+  String get softwareDecision => 'Lēmums';
+  @override
+  String get softwareDecisions => 'Lēmumi';
+  @override
+  String get softwareVersions => 'Versijas';
+  @override
+  String get softwareWork => 'Darbs';
+  @override
+  String get softwareWorks => 'Darbi';
+  @override
+  String get softwareProblem => 'Problēma';
+  @override
+  String get softwareProblems => 'Problēmas';
+  @override
+  String get softwareTaken => 'Pieņemts';
+  @override
+  String get softwareWhy => 'Kāpēc';
+  @override
+  String get softwareProposed => 'Ierosināts';
+  @override
+  String get softwareInForce => 'Spēkā';
+  @override
+  String get softwareSuperseded => 'Novecojis';
+  @override
+  String get softwareReplaces => 'Aizstāj';
+  @override
+  String get softwareReleaseDay => 'Izlaišanas diena';
+  @override
+  String get softwarePlanned => 'Plānota';
+  @override
+  String get softwareReleased => 'Izlaista';
+  @override
+  String get softwareSeverity => 'Smagums';
+  @override
+  String get softwareSevere => 'Smaga';
+  @override
+  String get softwareMedium => 'Vidēja';
+  @override
+  String get softwareMinor => 'Viegla';
+  @override
+  String get softwareOpen => 'Atklāta';
+  @override
+  String get softwareSolved => 'Atrisināta';
+  @override
+  String get softwareRejected => 'Noraidītās alternatīvas';
+  @override
+  String get softwareNews => 'Jaunumi';
+  @override
+  String get softwareRepeat => 'Kā to atkārtot';
+  @override
+  String get softwareCause => 'Cēlonis';
+  @override
+  String get softwareOpenProblems => 'Atklātās problēmas';
+  @override
+  String get softwareDecided => 'Spēkā esošie lēmumi';
+  @override
+  String get softwareUnexplained => 'Lēmumi bez pamatojuma';
+  @override
+  String get researchBody => 'Ko vēlies noskaidrot, un kāpēc.';
+  @override
+  String get researchQuestions => 'Jautājumi';
+  @override
+  String get researchSource => 'Avots';
+  @override
+  String get researchSources => 'Avoti';
+  @override
+  String get researchExperiment => 'Eksperiments';
+  @override
+  String get researchExperiments => 'Eksperimenti';
+  @override
+  String get researchDraft => 'Melnraksts';
+  @override
+  String get researchDrafts => 'Melnraksti';
+  @override
+  String get researchOpen => 'Atklāts';
+  @override
+  String get researchPartly => 'Daļēji';
+  @override
+  String get researchSettled => 'Atrisināts';
+  @override
+  String get researchAnswer => 'Pašreizējā atbilde';
+  @override
+  String get researchAgainst => 'Ir pretrunā';
+  @override
+  String get researchToRead => 'Jāizlasa';
+  @override
+  String get researchRead => 'Izlasīts';
+  @override
+  String get researchStart => 'Sākums';
+  @override
+  String get researchEnd => 'Beigas';
+  @override
+  String get researchToPrepare => 'Jāsagatavo';
+  @override
+  String get researchConcluded => 'Noslēgts';
+  @override
+  String get researchResult => 'Rezultāts';
+  @override
+  String get researchCited => 'Citētie avoti';
+  @override
+  String get researchToWrite => 'Jāuzraksta';
+  @override
+  String get researchWriting => 'Tiek rakstīts';
+  @override
+  String get researchRevising => 'Tiek pārskatīts';
+  @override
+  String get researchFinished => 'Pabeigts';
+  @override
+  String get researchMethod => 'Metode';
+  @override
+  String get researchObservations => 'Novērojumi';
+  @override
+  String get researchUnderWay => 'Notiekošie eksperimenti';
+  @override
+  String get researchOpposing => 'Pretrunīgie avoti';
+  @override
+  String get researchUnasked => 'Eksperimenti bez jautājuma';
+  @override
   String get courseBody => 'Par ko ir kurss.';
   @override
   String get courseProgress => 'Progress';
@@ -6459,6 +6588,10 @@ final class LatvianStrings extends Strings {
   String get fieldStoryDate => 'stāsta datums';
   @override
   String get fieldPicture => 'attēls';
+  @override
+  String get fieldFile => 'fails';
+  @override
+  String get fileFromDevice => 'No šīs ierīces…';
   @override
   String get fieldChoice => 'izvēle';
   @override
@@ -6909,6 +7042,10 @@ final class LatvianStrings extends Strings {
   String todoBlockTag(String name) => 'birka $name';
   @override
   String viewNot(String what) => 'nav $what';
+  @override
+  String viewWith(String what) => 'ar lauku „$what”';
+  @override
+  String viewWithout(String what) => 'bez lauka „$what”';
   @override
   String get todoBlockDueOverdue => 'nokavēti';
   @override

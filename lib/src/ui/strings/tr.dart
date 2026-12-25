@@ -6282,6 +6282,136 @@ final class TurkishStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Dersler, ödevler, konular ve kaynaklar';
   @override
+  String get researchType => 'Araştırma';
+  @override
+  String get projectTypeResearchAbout =>
+      'Sorular, kaynaklar, deneyler ve taslaklar';
+  @override
+  String get softwareType => 'Yazılım';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Kararlar, sürümler, işler ve sorunlar';
+  @override
+  String get softwareBody => 'Programın ne yaptığı, ve kim için.';
+  @override
+  String get softwareDecision => 'Karar';
+  @override
+  String get softwareDecisions => 'Kararlar';
+  @override
+  String get softwareVersions => 'Sürümler';
+  @override
+  String get softwareWork => 'İş';
+  @override
+  String get softwareWorks => 'İşler';
+  @override
+  String get softwareProblem => 'Sorun';
+  @override
+  String get softwareProblems => 'Sorunlar';
+  @override
+  String get softwareTaken => 'Alındığı gün';
+  @override
+  String get softwareWhy => 'Neden';
+  @override
+  String get softwareProposed => 'Önerildi';
+  @override
+  String get softwareInForce => 'Yürürlükte';
+  @override
+  String get softwareSuperseded => 'Aşıldı';
+  @override
+  String get softwareReplaces => 'Yerine geçtiği';
+  @override
+  String get softwareReleaseDay => 'Çıkış günü';
+  @override
+  String get softwarePlanned => 'Planlandı';
+  @override
+  String get softwareReleased => 'Çıktı';
+  @override
+  String get softwareSeverity => 'Önem';
+  @override
+  String get softwareSevere => 'Ağır';
+  @override
+  String get softwareMedium => 'Orta';
+  @override
+  String get softwareMinor => 'Hafif';
+  @override
+  String get softwareOpen => 'Açık';
+  @override
+  String get softwareSolved => 'Çözüldü';
+  @override
+  String get softwareRejected => 'Elenen seçenekler';
+  @override
+  String get softwareNews => 'Yenilikler';
+  @override
+  String get softwareRepeat => 'Nasıl tekrarlanır';
+  @override
+  String get softwareCause => 'Sebep';
+  @override
+  String get softwareOpenProblems => 'Açık sorunlar';
+  @override
+  String get softwareDecided => 'Yürürlükteki kararlar';
+  @override
+  String get softwareUnexplained => 'Nedeni olmayan kararlar';
+  @override
+  String get researchBody => 'Neyi öğrenmek istediğin, ve neden.';
+  @override
+  String get researchQuestions => 'Sorular';
+  @override
+  String get researchSource => 'Kaynak';
+  @override
+  String get researchSources => 'Kaynaklar';
+  @override
+  String get researchExperiment => 'Deney';
+  @override
+  String get researchExperiments => 'Deneyler';
+  @override
+  String get researchDraft => 'Taslak';
+  @override
+  String get researchDrafts => 'Taslaklar';
+  @override
+  String get researchOpen => 'Açık';
+  @override
+  String get researchPartly => 'Kısmen';
+  @override
+  String get researchSettled => 'Çözüldü';
+  @override
+  String get researchAnswer => 'Şimdiye kadarki yanıt';
+  @override
+  String get researchAgainst => 'Çelişiyor';
+  @override
+  String get researchToRead => 'Okunacak';
+  @override
+  String get researchRead => 'Okundu';
+  @override
+  String get researchStart => 'Başlangıç';
+  @override
+  String get researchEnd => 'Bitiş';
+  @override
+  String get researchToPrepare => 'Hazırlanacak';
+  @override
+  String get researchConcluded => 'Tamamlandı';
+  @override
+  String get researchResult => 'Sonuç';
+  @override
+  String get researchCited => 'Alıntılanan kaynaklar';
+  @override
+  String get researchToWrite => 'Yazılacak';
+  @override
+  String get researchWriting => 'Yazılıyor';
+  @override
+  String get researchRevising => 'Gözden geçiriliyor';
+  @override
+  String get researchFinished => 'Bitti';
+  @override
+  String get researchMethod => 'Yöntem';
+  @override
+  String get researchObservations => 'Gözlemler';
+  @override
+  String get researchUnderWay => 'Süren deneyler';
+  @override
+  String get researchOpposing => 'Çelişen kaynaklar';
+  @override
+  String get researchUnasked => 'Sorusu olmayan deneyler';
+  @override
   String get courseBody => 'Kursun konusu.';
   @override
   String get courseProgress => 'İlerleme';
@@ -6418,6 +6548,10 @@ final class TurkishStrings extends Strings {
   String get fieldStoryDate => 'hikâye tarihi';
   @override
   String get fieldPicture => 'resim';
+  @override
+  String get fieldFile => 'dosya';
+  @override
+  String get fileFromDevice => 'Bu cihazdan…';
   @override
   String get fieldChoice => 'seçim';
   @override
@@ -6862,6 +6996,10 @@ final class TurkishStrings extends Strings {
   String todoBlockTag(String name) => 'etiket $name';
   @override
   String viewNot(String what) => '$what değil';
+  @override
+  String viewWith(String what) => '$what var';
+  @override
+  String viewWithout(String what) => '$what yok';
   @override
   String get todoBlockDueOverdue => 'gecikmiş';
   @override

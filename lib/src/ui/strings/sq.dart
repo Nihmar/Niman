@@ -6398,6 +6398,135 @@ final class AlbanianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Mësime, detyra, tema dhe materiale';
   @override
+  String get researchType => 'Kërkim';
+  @override
+  String get projectTypeResearchAbout =>
+      'Pyetje, burime, eksperimente dhe drafte';
+  @override
+  String get softwareType => 'Program kompjuterik';
+  @override
+  String get projectTypeSoftwareAbout => 'Vendime, versione, punë dhe probleme';
+  @override
+  String get softwareBody => 'Çfarë bën programi, dhe për kë.';
+  @override
+  String get softwareDecision => 'Vendim';
+  @override
+  String get softwareDecisions => 'Vendimet';
+  @override
+  String get softwareVersions => 'Versionet';
+  @override
+  String get softwareWork => 'Punë';
+  @override
+  String get softwareWorks => 'Punët';
+  @override
+  String get softwareProblem => 'Problem';
+  @override
+  String get softwareProblems => 'Problemet';
+  @override
+  String get softwareTaken => 'Marrë më';
+  @override
+  String get softwareWhy => 'Pse';
+  @override
+  String get softwareProposed => 'I propozuar';
+  @override
+  String get softwareInForce => 'Në fuqi';
+  @override
+  String get softwareSuperseded => 'I kapërcyer';
+  @override
+  String get softwareReplaces => 'Zëvendëson';
+  @override
+  String get softwareReleaseDay => 'Dita e daljes';
+  @override
+  String get softwarePlanned => 'I planifikuar';
+  @override
+  String get softwareReleased => 'I dalë';
+  @override
+  String get softwareSeverity => 'Rëndësia';
+  @override
+  String get softwareSevere => 'I rëndë';
+  @override
+  String get softwareMedium => 'Mesatar';
+  @override
+  String get softwareMinor => 'I lehtë';
+  @override
+  String get softwareOpen => 'I hapur';
+  @override
+  String get softwareSolved => 'I zgjidhur';
+  @override
+  String get softwareRejected => 'Alternativa të hedhura poshtë';
+  @override
+  String get softwareNews => 'Të rejat';
+  @override
+  String get softwareRepeat => 'Si përsëritet';
+  @override
+  String get softwareCause => 'Shkaku';
+  @override
+  String get softwareOpenProblems => 'Probleme të hapura';
+  @override
+  String get softwareDecided => 'Vendime në fuqi';
+  @override
+  String get softwareUnexplained => 'Vendime pa një pse';
+  @override
+  String get researchBody => 'Çfarë do të zbulosh, dhe pse.';
+  @override
+  String get researchQuestions => 'Pyetjet';
+  @override
+  String get researchSource => 'Burim';
+  @override
+  String get researchSources => 'Burimet';
+  @override
+  String get researchExperiment => 'Eksperiment';
+  @override
+  String get researchExperiments => 'Eksperimentet';
+  @override
+  String get researchDraft => 'Draft';
+  @override
+  String get researchDrafts => 'Draftet';
+  @override
+  String get researchOpen => 'E hapur';
+  @override
+  String get researchPartly => 'Pjesërisht';
+  @override
+  String get researchSettled => 'E zgjidhur';
+  @override
+  String get researchAnswer => 'Përgjigjja deri tani';
+  @override
+  String get researchAgainst => 'Kundërshton';
+  @override
+  String get researchToRead => 'Për t’u lexuar';
+  @override
+  String get researchRead => 'I lexuar';
+  @override
+  String get researchStart => 'Fillimi';
+  @override
+  String get researchEnd => 'Fundi';
+  @override
+  String get researchToPrepare => 'Për t’u përgatitur';
+  @override
+  String get researchConcluded => 'I përfunduar';
+  @override
+  String get researchResult => 'Rezultati';
+  @override
+  String get researchCited => 'Burimet e cituara';
+  @override
+  String get researchToWrite => 'Për t’u shkruar';
+  @override
+  String get researchWriting => 'Në shkrim';
+  @override
+  String get researchRevising => 'Në rishikim';
+  @override
+  String get researchFinished => 'I mbaruar';
+  @override
+  String get researchMethod => 'Metoda';
+  @override
+  String get researchObservations => 'Vëzhgime';
+  @override
+  String get researchUnderWay => 'Eksperimente në vazhdim';
+  @override
+  String get researchOpposing => 'Burime kundërshtuese';
+  @override
+  String get researchUnasked => 'Eksperimente pa pyetje';
+  @override
   String get courseBody => 'Për çfarë është kursi.';
   @override
   String get courseProgress => 'Përparimi';
@@ -6533,6 +6662,10 @@ final class AlbanianStrings extends Strings {
   String get fieldStoryDate => 'datë e historisë';
   @override
   String get fieldPicture => 'figurë';
+  @override
+  String get fieldFile => 'skedar';
+  @override
+  String get fileFromDevice => 'Nga kjo pajisje…';
   @override
   String get fieldChoice => 'zgjedhje';
   @override
@@ -6983,6 +7116,10 @@ final class AlbanianStrings extends Strings {
   String todoBlockTag(String name) => 'etiketa $name';
   @override
   String viewNot(String what) => 'jo $what';
+  @override
+  String viewWith(String what) => 'me «$what»';
+  @override
+  String viewWithout(String what) => 'pa «$what»';
   @override
   String get todoBlockDueOverdue => 'me afat të kaluar';
   @override

@@ -6277,6 +6277,134 @@ final class HindiStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'पाठ, असाइनमेंट, विषय और सामग्री';
   @override
+  String get researchType => 'शोध';
+  @override
+  String get projectTypeResearchAbout => 'प्रश्न, स्रोत, प्रयोग और मसौदे';
+  @override
+  String get softwareType => 'सॉफ़्टवेयर';
+  @override
+  String get projectTypeSoftwareAbout => 'निर्णय, संस्करण, काम और समस्याएँ';
+  @override
+  String get softwareBody => 'प्रोग्राम क्या करता है, और किसके लिए।';
+  @override
+  String get softwareDecision => 'निर्णय';
+  @override
+  String get softwareDecisions => 'सभी निर्णय';
+  @override
+  String get softwareVersions => 'सभी संस्करण';
+  @override
+  String get softwareWork => 'काम';
+  @override
+  String get softwareWorks => 'सभी काम';
+  @override
+  String get softwareProblem => 'समस्या';
+  @override
+  String get softwareProblems => 'समस्याएँ';
+  @override
+  String get softwareTaken => 'कब लिया गया';
+  @override
+  String get softwareWhy => 'क्यों';
+  @override
+  String get softwareProposed => 'प्रस्तावित';
+  @override
+  String get softwareInForce => 'लागू';
+  @override
+  String get softwareSuperseded => 'पुराना';
+  @override
+  String get softwareReplaces => 'किसकी जगह';
+  @override
+  String get softwareReleaseDay => 'जारी होने का दिन';
+  @override
+  String get softwarePlanned => 'नियोजित';
+  @override
+  String get softwareReleased => 'जारी हुआ';
+  @override
+  String get softwareSeverity => 'गंभीरता';
+  @override
+  String get softwareSevere => 'गंभीर';
+  @override
+  String get softwareMedium => 'मध्यम';
+  @override
+  String get softwareMinor => 'मामूली';
+  @override
+  String get softwareOpen => 'खुली';
+  @override
+  String get softwareSolved => 'सुलझी';
+  @override
+  String get softwareRejected => 'अस्वीकृत विकल्प';
+  @override
+  String get softwareNews => 'नया क्या है';
+  @override
+  String get softwareRepeat => 'इसे कैसे दोहराएँ';
+  @override
+  String get softwareCause => 'कारण';
+  @override
+  String get softwareOpenProblems => 'खुली समस्याएँ';
+  @override
+  String get softwareDecided => 'लागू निर्णय';
+  @override
+  String get softwareUnexplained => 'बिना कारण के निर्णय';
+  @override
+  String get researchBody => 'आप क्या जानना चाहते हैं, और क्यों।';
+  @override
+  String get researchQuestions => 'सभी प्रश्न';
+  @override
+  String get researchSource => 'स्रोत';
+  @override
+  String get researchSources => 'सभी स्रोत';
+  @override
+  String get researchExperiment => 'प्रयोग';
+  @override
+  String get researchExperiments => 'सभी प्रयोग';
+  @override
+  String get researchDraft => 'मसौदा';
+  @override
+  String get researchDrafts => 'मसौदे';
+  @override
+  String get researchOpen => 'खुला';
+  @override
+  String get researchPartly => 'आंशिक';
+  @override
+  String get researchSettled => 'सुलझा';
+  @override
+  String get researchAnswer => 'अब तक का उत्तर';
+  @override
+  String get researchAgainst => 'खंडन करता है';
+  @override
+  String get researchToRead => 'पढ़ना है';
+  @override
+  String get researchRead => 'पढ़ लिया';
+  @override
+  String get researchStart => 'आरंभ';
+  @override
+  String get researchEnd => 'अंत';
+  @override
+  String get researchToPrepare => 'तैयार करना है';
+  @override
+  String get researchConcluded => 'समाप्त';
+  @override
+  String get researchResult => 'परिणाम';
+  @override
+  String get researchCited => 'उद्धृत स्रोत';
+  @override
+  String get researchToWrite => 'लिखना है';
+  @override
+  String get researchWriting => 'लिखा जा रहा है';
+  @override
+  String get researchRevising => 'संशोधन में';
+  @override
+  String get researchFinished => 'पूरा';
+  @override
+  String get researchMethod => 'विधि';
+  @override
+  String get researchObservations => 'अवलोकन';
+  @override
+  String get researchUnderWay => 'चल रहे प्रयोग';
+  @override
+  String get researchOpposing => 'विरोधी स्रोत';
+  @override
+  String get researchUnasked => 'बिना प्रश्न के प्रयोग';
+  @override
   String get courseBody => 'पाठ्यक्रम किस बारे में है।';
   @override
   String get courseProgress => 'प्रगति';
@@ -6413,6 +6541,10 @@ final class HindiStrings extends Strings {
   String get fieldStoryDate => 'कहानी की तारीख';
   @override
   String get fieldPicture => 'चित्र';
+  @override
+  String get fieldFile => 'फ़ाइल';
+  @override
+  String get fileFromDevice => 'इस डिवाइस से…';
   @override
   String get fieldChoice => 'विकल्प';
   @override
@@ -6857,6 +6989,10 @@ final class HindiStrings extends Strings {
   String todoBlockTag(String name) => 'टैग $name';
   @override
   String viewNot(String what) => '$what नहीं';
+  @override
+  String viewWith(String what) => '$what के साथ';
+  @override
+  String viewWithout(String what) => '$what के बिना';
   @override
   String get todoBlockDueOverdue => 'समय-सीमा पार';
   @override

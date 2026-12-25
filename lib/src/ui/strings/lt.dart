@@ -6431,6 +6431,136 @@ final class LithuanianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Pamokos, užduotys, temos ir medžiaga';
   @override
+  String get researchType => 'Tyrimas';
+  @override
+  String get projectTypeResearchAbout =>
+      'Klausimai, šaltiniai, eksperimentai ir juodraščiai';
+  @override
+  String get softwareType => 'Programinė įranga';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Sprendimai, versijos, darbai ir problemos';
+  @override
+  String get softwareBody => 'Ką programa daro, ir kam.';
+  @override
+  String get softwareDecision => 'Sprendimas';
+  @override
+  String get softwareDecisions => 'Sprendimai';
+  @override
+  String get softwareVersions => 'Versijos';
+  @override
+  String get softwareWork => 'Darbas';
+  @override
+  String get softwareWorks => 'Darbai';
+  @override
+  String get softwareProblem => 'Problema';
+  @override
+  String get softwareProblems => 'Problemos';
+  @override
+  String get softwareTaken => 'Priimtas';
+  @override
+  String get softwareWhy => 'Kodėl';
+  @override
+  String get softwareProposed => 'Pasiūlytas';
+  @override
+  String get softwareInForce => 'Galioja';
+  @override
+  String get softwareSuperseded => 'Pasenęs';
+  @override
+  String get softwareReplaces => 'Pakeičia';
+  @override
+  String get softwareReleaseDay => 'Išleidimo diena';
+  @override
+  String get softwarePlanned => 'Planuojama';
+  @override
+  String get softwareReleased => 'Išleista';
+  @override
+  String get softwareSeverity => 'Rimtumas';
+  @override
+  String get softwareSevere => 'Rimta';
+  @override
+  String get softwareMedium => 'Vidutinė';
+  @override
+  String get softwareMinor => 'Lengva';
+  @override
+  String get softwareOpen => 'Atvira';
+  @override
+  String get softwareSolved => 'Išspręsta';
+  @override
+  String get softwareRejected => 'Atmestos alternatyvos';
+  @override
+  String get softwareNews => 'Naujovės';
+  @override
+  String get softwareRepeat => 'Kaip pakartoti';
+  @override
+  String get softwareCause => 'Priežastis';
+  @override
+  String get softwareOpenProblems => 'Atviros problemos';
+  @override
+  String get softwareDecided => 'Galiojantys sprendimai';
+  @override
+  String get softwareUnexplained => 'Sprendimai be priežasties';
+  @override
+  String get researchBody => 'Ką nori išsiaiškinti, ir kodėl.';
+  @override
+  String get researchQuestions => 'Klausimai';
+  @override
+  String get researchSource => 'Šaltinis';
+  @override
+  String get researchSources => 'Šaltiniai';
+  @override
+  String get researchExperiment => 'Eksperimentas';
+  @override
+  String get researchExperiments => 'Eksperimentai';
+  @override
+  String get researchDraft => 'Juodraštis';
+  @override
+  String get researchDrafts => 'Juodraščiai';
+  @override
+  String get researchOpen => 'Atviras';
+  @override
+  String get researchPartly => 'Iš dalies';
+  @override
+  String get researchSettled => 'Išspręstas';
+  @override
+  String get researchAnswer => 'Atsakymas iki šiol';
+  @override
+  String get researchAgainst => 'Prieštarauja';
+  @override
+  String get researchToRead => 'Skaityti';
+  @override
+  String get researchRead => 'Perskaitytas';
+  @override
+  String get researchStart => 'Pradžia';
+  @override
+  String get researchEnd => 'Pabaiga';
+  @override
+  String get researchToPrepare => 'Paruošti';
+  @override
+  String get researchConcluded => 'Baigtas';
+  @override
+  String get researchResult => 'Rezultatas';
+  @override
+  String get researchCited => 'Cituoti šaltiniai';
+  @override
+  String get researchToWrite => 'Parašyti';
+  @override
+  String get researchWriting => 'Rašomas';
+  @override
+  String get researchRevising => 'Taisomas';
+  @override
+  String get researchFinished => 'Užbaigtas';
+  @override
+  String get researchMethod => 'Metodas';
+  @override
+  String get researchObservations => 'Stebėjimai';
+  @override
+  String get researchUnderWay => 'Vykstantys eksperimentai';
+  @override
+  String get researchOpposing => 'Prieštaraujantys šaltiniai';
+  @override
+  String get researchUnasked => 'Eksperimentai be klausimo';
+  @override
   String get courseBody => 'Apie ką kursas.';
   @override
   String get courseProgress => 'Eiga';
@@ -6566,6 +6696,10 @@ final class LithuanianStrings extends Strings {
   String get fieldStoryDate => 'istorijos data';
   @override
   String get fieldPicture => 'paveikslėlis';
+  @override
+  String get fieldFile => 'failas';
+  @override
+  String get fileFromDevice => 'Iš šio įrenginio…';
   @override
   String get fieldChoice => 'pasirinkimas';
   @override
@@ -7016,6 +7150,10 @@ final class LithuanianStrings extends Strings {
   String todoBlockTag(String name) => 'žyma $name';
   @override
   String viewNot(String what) => 'ne $what';
+  @override
+  String viewWith(String what) => 'su lauku „$what“';
+  @override
+  String viewWithout(String what) => 'be lauko „$what“';
   @override
   String get todoBlockDueOverdue => 'pavėluotos';
   @override

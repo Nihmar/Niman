@@ -3359,6 +3359,74 @@ abstract base class Strings {
   /// The Course type (#1603): its templates are written in these.
   String get courseType;
   String get projectTypeCourseAbout;
+
+  /// The Research type (#1604): its templates are written in these.
+  String get researchType;
+  String get projectTypeResearchAbout;
+
+  /// The Software type (#1604): its templates are written in these.
+  String get softwareType;
+  String get projectTypeSoftwareAbout;
+  String get softwareBody;
+  String get softwareDecision;
+  String get softwareDecisions;
+  String get softwareVersions;
+  String get softwareWork;
+  String get softwareWorks;
+  String get softwareProblem;
+  String get softwareProblems;
+  String get softwareTaken;
+  String get softwareWhy;
+  String get softwareProposed;
+  String get softwareInForce;
+  String get softwareSuperseded;
+  String get softwareReplaces;
+  String get softwareReleaseDay;
+  String get softwarePlanned;
+  String get softwareReleased;
+  String get softwareSeverity;
+  String get softwareSevere;
+  String get softwareMedium;
+  String get softwareMinor;
+  String get softwareOpen;
+  String get softwareSolved;
+  String get softwareRejected;
+  String get softwareNews;
+  String get softwareRepeat;
+  String get softwareCause;
+  String get softwareOpenProblems;
+  String get softwareDecided;
+  String get softwareUnexplained;
+  String get researchBody;
+  String get researchQuestions;
+  String get researchSource;
+  String get researchSources;
+  String get researchExperiment;
+  String get researchExperiments;
+  String get researchDraft;
+  String get researchDrafts;
+  String get researchOpen;
+  String get researchPartly;
+  String get researchSettled;
+  String get researchAnswer;
+  String get researchAgainst;
+  String get researchToRead;
+  String get researchRead;
+  String get researchStart;
+  String get researchEnd;
+  String get researchToPrepare;
+  String get researchConcluded;
+  String get researchResult;
+  String get researchCited;
+  String get researchToWrite;
+  String get researchWriting;
+  String get researchRevising;
+  String get researchFinished;
+  String get researchMethod;
+  String get researchObservations;
+  String get researchUnderWay;
+  String get researchOpposing;
+  String get researchUnasked;
   String get courseBody;
   String get courseProgress;
   String get courseNext;
@@ -3454,6 +3522,11 @@ abstract base class Strings {
   String get projectKindAdd;
   String get fieldStoryDate;
   String get fieldPicture;
+
+  /// A field that names a file (#1604), and picking one from outside the
+  /// library.
+  String get fieldFile;
+  String get fileFromDevice;
   String get fieldChoice;
   String get fieldLink;
   String get fieldLinks;
@@ -3700,6 +3773,13 @@ abstract base class Strings {
 
   /// What a `view` block leaves out, in its head (#1599).
   String viewNot(String what);
+
+  /// What a `view` block looks for: the notes that say something in a field
+  /// (#1604).
+  String viewWith(String what);
+
+  /// The notes that say nothing in it.
+  String viewWithout(String what);
   String get todoBlockDueOverdue;
   String get todoBlockDueToday;
   String todoBlockDueWithin(int days);

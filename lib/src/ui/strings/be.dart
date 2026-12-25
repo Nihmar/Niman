@@ -6435,6 +6435,135 @@ final class BelarusianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Заняткі, заданні, тэмы і матэрыялы';
   @override
+  String get researchType => 'Даследаванне';
+  @override
+  String get projectTypeResearchAbout =>
+      'Пытанні, крыніцы, эксперыменты і чарнавікі';
+  @override
+  String get softwareType => 'Праграма';
+  @override
+  String get projectTypeSoftwareAbout => 'Рашэнні, версіі, працы і праблемы';
+  @override
+  String get softwareBody => 'Што робіць праграма, і для каго.';
+  @override
+  String get softwareDecision => 'Рашэнне';
+  @override
+  String get softwareDecisions => 'Рашэнні';
+  @override
+  String get softwareVersions => 'Версіі';
+  @override
+  String get softwareWork => 'Праца';
+  @override
+  String get softwareWorks => 'Працы';
+  @override
+  String get softwareProblem => 'Праблема';
+  @override
+  String get softwareProblems => 'Праблемы';
+  @override
+  String get softwareTaken => 'Прынята';
+  @override
+  String get softwareWhy => 'Чаму';
+  @override
+  String get softwareProposed => 'Прапанаванае';
+  @override
+  String get softwareInForce => 'Дзейнае';
+  @override
+  String get softwareSuperseded => 'Састарэлае';
+  @override
+  String get softwareReplaces => 'Замяняе';
+  @override
+  String get softwareReleaseDay => 'Дзень выпуску';
+  @override
+  String get softwarePlanned => 'Запланаваная';
+  @override
+  String get softwareReleased => 'Выпушчаная';
+  @override
+  String get softwareSeverity => 'Сур’ёзнасць';
+  @override
+  String get softwareSevere => 'Сур’ёзная';
+  @override
+  String get softwareMedium => 'Сярэдняя';
+  @override
+  String get softwareMinor => 'Нязначная';
+  @override
+  String get softwareOpen => 'Адкрытая';
+  @override
+  String get softwareSolved => 'Вырашаная';
+  @override
+  String get softwareRejected => 'Адхіленыя варыянты';
+  @override
+  String get softwareNews => 'Новае';
+  @override
+  String get softwareRepeat => 'Як паўтарыць';
+  @override
+  String get softwareCause => 'Прычына';
+  @override
+  String get softwareOpenProblems => 'Адкрытыя праблемы';
+  @override
+  String get softwareDecided => 'Дзейныя рашэнні';
+  @override
+  String get softwareUnexplained => 'Рашэнні без тлумачэння';
+  @override
+  String get researchBody => 'Што вы хочаце высветліць, і чаму.';
+  @override
+  String get researchQuestions => 'Пытанні';
+  @override
+  String get researchSource => 'Крыніца';
+  @override
+  String get researchSources => 'Крыніцы';
+  @override
+  String get researchExperiment => 'Эксперымент';
+  @override
+  String get researchExperiments => 'Эксперыменты';
+  @override
+  String get researchDraft => 'Чарнавік';
+  @override
+  String get researchDrafts => 'Чарнавікі';
+  @override
+  String get researchOpen => 'Адкрытае';
+  @override
+  String get researchPartly => 'Часткова';
+  @override
+  String get researchSettled => 'Вырашанае';
+  @override
+  String get researchAnswer => 'Адказ на цяпер';
+  @override
+  String get researchAgainst => 'Супярэчыць';
+  @override
+  String get researchToRead => 'Прачытаць';
+  @override
+  String get researchRead => 'Прачытаная';
+  @override
+  String get researchStart => 'Пачатак';
+  @override
+  String get researchEnd => 'Канец';
+  @override
+  String get researchToPrepare => 'Падрыхтаваць';
+  @override
+  String get researchConcluded => 'Завершаны';
+  @override
+  String get researchResult => 'Вынік';
+  @override
+  String get researchCited => 'Цытаваныя крыніцы';
+  @override
+  String get researchToWrite => 'Напісаць';
+  @override
+  String get researchWriting => 'Пішацца';
+  @override
+  String get researchRevising => 'На дапрацоўцы';
+  @override
+  String get researchFinished => 'Гатовы';
+  @override
+  String get researchMethod => 'Метад';
+  @override
+  String get researchObservations => 'Назіранні';
+  @override
+  String get researchUnderWay => 'Бягучыя эксперыменты';
+  @override
+  String get researchOpposing => 'Супярэчлівыя крыніцы';
+  @override
+  String get researchUnasked => 'Эксперыменты без пытання';
+  @override
   String get courseBody => 'Пра што гэты курс.';
   @override
   String get courseProgress => 'Прагрэс';
@@ -6571,6 +6700,10 @@ final class BelarusianStrings extends Strings {
   String get fieldStoryDate => 'дата ў гісторыі';
   @override
   String get fieldPicture => 'выява';
+  @override
+  String get fieldFile => 'файл';
+  @override
+  String get fileFromDevice => 'З гэтай прылады…';
   @override
   String get fieldChoice => 'выбар';
   @override
@@ -7019,6 +7152,10 @@ final class BelarusianStrings extends Strings {
   String todoBlockTag(String name) => 'тэг $name';
   @override
   String viewNot(String what) => 'не $what';
+  @override
+  String viewWith(String what) => 'з полем «$what»';
+  @override
+  String viewWithout(String what) => 'без поля «$what»';
   @override
   String get todoBlockDueOverdue => 'пратэрмінаваныя';
   @override

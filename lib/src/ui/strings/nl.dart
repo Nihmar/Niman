@@ -6458,6 +6458,136 @@ final class DutchStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Lessen, opdrachten, onderwerpen en materiaal';
   @override
+  String get researchType => 'Onderzoek';
+  @override
+  String get projectTypeResearchAbout =>
+      'Vragen, bronnen, experimenten en concepten';
+  @override
+  String get softwareType => 'Software';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Beslissingen, versies, werk en problemen';
+  @override
+  String get softwareBody => 'Wat het programma doet, en voor wie.';
+  @override
+  String get softwareDecision => 'Beslissing';
+  @override
+  String get softwareDecisions => 'Beslissingen';
+  @override
+  String get softwareVersions => 'Versies';
+  @override
+  String get softwareWork => 'Taak';
+  @override
+  String get softwareWorks => 'Werk';
+  @override
+  String get softwareProblem => 'Probleem';
+  @override
+  String get softwareProblems => 'Problemen';
+  @override
+  String get softwareTaken => 'Genomen op';
+  @override
+  String get softwareWhy => 'Waarom';
+  @override
+  String get softwareProposed => 'Voorgesteld';
+  @override
+  String get softwareInForce => 'Van kracht';
+  @override
+  String get softwareSuperseded => 'Achterhaald';
+  @override
+  String get softwareReplaces => 'Vervangt';
+  @override
+  String get softwareReleaseDay => 'Uitgavedatum';
+  @override
+  String get softwarePlanned => 'Gepland';
+  @override
+  String get softwareReleased => 'Uitgebracht';
+  @override
+  String get softwareSeverity => 'Ernst';
+  @override
+  String get softwareSevere => 'Ernstig';
+  @override
+  String get softwareMedium => 'Middel';
+  @override
+  String get softwareMinor => 'Licht';
+  @override
+  String get softwareOpen => 'Open';
+  @override
+  String get softwareSolved => 'Opgelost';
+  @override
+  String get softwareRejected => 'Afgewezen alternatieven';
+  @override
+  String get softwareNews => 'Wat is er nieuw';
+  @override
+  String get softwareRepeat => 'Hoe het te herhalen';
+  @override
+  String get softwareCause => 'Oorzaak';
+  @override
+  String get softwareOpenProblems => 'Open problemen';
+  @override
+  String get softwareDecided => 'Geldende beslissingen';
+  @override
+  String get softwareUnexplained => 'Beslissingen zonder waarom';
+  @override
+  String get researchBody => 'Wat je wilt uitzoeken, en waarom.';
+  @override
+  String get researchQuestions => 'Vragen';
+  @override
+  String get researchSource => 'Bron';
+  @override
+  String get researchSources => 'Bronnen';
+  @override
+  String get researchExperiment => 'Experiment';
+  @override
+  String get researchExperiments => 'Experimenten';
+  @override
+  String get researchDraft => 'Concept';
+  @override
+  String get researchDrafts => 'Concepten';
+  @override
+  String get researchOpen => 'Open';
+  @override
+  String get researchPartly => 'Deels';
+  @override
+  String get researchSettled => 'Opgelost';
+  @override
+  String get researchAnswer => 'Antwoord tot nu toe';
+  @override
+  String get researchAgainst => 'Spreekt tegen';
+  @override
+  String get researchToRead => 'Te lezen';
+  @override
+  String get researchRead => 'Gelezen';
+  @override
+  String get researchStart => 'Begin';
+  @override
+  String get researchEnd => 'Einde';
+  @override
+  String get researchToPrepare => 'Voor te bereiden';
+  @override
+  String get researchConcluded => 'Afgerond';
+  @override
+  String get researchResult => 'Resultaat';
+  @override
+  String get researchCited => 'Geciteerde bronnen';
+  @override
+  String get researchToWrite => 'Te schrijven';
+  @override
+  String get researchWriting => 'In de maak';
+  @override
+  String get researchRevising => 'In revisie';
+  @override
+  String get researchFinished => 'Klaar';
+  @override
+  String get researchMethod => 'Methode';
+  @override
+  String get researchObservations => 'Waarnemingen';
+  @override
+  String get researchUnderWay => 'Lopende experimenten';
+  @override
+  String get researchOpposing => 'Tegensprekende bronnen';
+  @override
+  String get researchUnasked => 'Experimenten zonder vraag';
+  @override
   String get courseBody => 'Waar de cursus over gaat.';
   @override
   String get courseProgress => 'Voortgang';
@@ -6595,6 +6725,10 @@ final class DutchStrings extends Strings {
   String get fieldStoryDate => 'datum in het verhaal';
   @override
   String get fieldPicture => 'afbeelding';
+  @override
+  String get fieldFile => 'bestand';
+  @override
+  String get fileFromDevice => 'Van dit apparaat…';
   @override
   String get fieldChoice => 'keuze';
   @override
@@ -7050,6 +7184,10 @@ final class DutchStrings extends Strings {
   String todoBlockTag(String name) => 'tag $name';
   @override
   String viewNot(String what) => 'niet $what';
+  @override
+  String viewWith(String what) => 'met $what';
+  @override
+  String viewWithout(String what) => 'zonder $what';
   @override
   String get todoBlockDueOverdue => 'te laat';
   @override

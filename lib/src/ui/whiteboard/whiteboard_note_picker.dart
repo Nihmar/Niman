@@ -13,6 +13,8 @@ import 'package:niman/src/ui/whiteboard/whiteboard_project.dart';
 /// [recent] is listed before anything is typed, the files [present] on the
 /// whiteboard are marked, and [exclude], the whiteboard itself, is not
 /// offered. [title] says what the file is for; by default, to be added.
+/// [fromDevice], when there is one, is a button that asks for a file outside
+/// the library, and answers the path it was brought in to.
 Future<String?> showWhiteboardNotePicker(
   BuildContext context, {
   required Future<List<String>> Function(String query)? findNotes,
@@ -21,6 +23,7 @@ Future<String?> showWhiteboardNotePicker(
   String? exclude,
   String? title,
   WhiteboardProject? project,
+  Future<String?> Function()? fromDevice,
 }) {
   if (findNotes == null) return Future.value();
   return showDialog<String>(
@@ -41,6 +44,15 @@ Future<String?> showWhiteboardNotePicker(
         ),
       ),
       actions: [
+        if (fromDevice != null)
+          TextButton(
+            key: const Key('whiteboard-note-picker-device'),
+            onPressed: () async {
+              final path = await fromDevice();
+              if (path != null && context.mounted) Navigator.pop(context, path);
+            },
+            child: Text(AppStrings.fileFromDevice),
+          ),
         TextButton(
           onPressed: () => Navigator.pop(context),
           child: Text(AppStrings.actionCancel),

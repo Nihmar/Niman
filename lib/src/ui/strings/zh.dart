@@ -5676,6 +5676,134 @@ final class ChineseStrings extends Strings {
   @override
   String get projectTypeCourseAbout => '课、作业、主题和资料';
   @override
+  String get researchType => '研究';
+  @override
+  String get projectTypeResearchAbout => '问题、资料、实验和草稿';
+  @override
+  String get softwareType => '软件';
+  @override
+  String get projectTypeSoftwareAbout => '决定、版本、工作和问题';
+  @override
+  String get softwareBody => '这个程序做什么，为谁而做。';
+  @override
+  String get softwareDecision => '决定';
+  @override
+  String get softwareDecisions => '全部决定';
+  @override
+  String get softwareVersions => '全部版本';
+  @override
+  String get softwareWork => '工作';
+  @override
+  String get softwareWorks => '全部工作';
+  @override
+  String get softwareProblem => '问题';
+  @override
+  String get softwareProblems => '全部问题';
+  @override
+  String get softwareTaken => '决定日期';
+  @override
+  String get softwareWhy => '原因';
+  @override
+  String get softwareProposed => '提议';
+  @override
+  String get softwareInForce => '有效';
+  @override
+  String get softwareSuperseded => '已被取代';
+  @override
+  String get softwareReplaces => '取代';
+  @override
+  String get softwareReleaseDay => '发布日期';
+  @override
+  String get softwarePlanned => '计划中';
+  @override
+  String get softwareReleased => '已发布';
+  @override
+  String get softwareSeverity => '严重程度';
+  @override
+  String get softwareSevere => '严重';
+  @override
+  String get softwareMedium => '中等';
+  @override
+  String get softwareMinor => '轻微';
+  @override
+  String get softwareOpen => '未解决';
+  @override
+  String get softwareSolved => '已解决';
+  @override
+  String get softwareRejected => '放弃的方案';
+  @override
+  String get softwareNews => '新内容';
+  @override
+  String get softwareRepeat => '如何重现';
+  @override
+  String get softwareCause => '起因';
+  @override
+  String get softwareOpenProblems => '未解决的问题';
+  @override
+  String get softwareDecided => '有效的决定';
+  @override
+  String get softwareUnexplained => '没有原因的决定';
+  @override
+  String get researchBody => '你想弄清什么，以及为什么。';
+  @override
+  String get researchQuestions => '全部问题';
+  @override
+  String get researchSource => '资料';
+  @override
+  String get researchSources => '全部资料';
+  @override
+  String get researchExperiment => '实验';
+  @override
+  String get researchExperiments => '全部实验';
+  @override
+  String get researchDraft => '草稿';
+  @override
+  String get researchDrafts => '全部草稿';
+  @override
+  String get researchOpen => '未解决';
+  @override
+  String get researchPartly => '部分';
+  @override
+  String get researchSettled => '已解决';
+  @override
+  String get researchAnswer => '目前的答案';
+  @override
+  String get researchAgainst => '与之矛盾';
+  @override
+  String get researchToRead => '待读';
+  @override
+  String get researchRead => '已读';
+  @override
+  String get researchStart => '开始';
+  @override
+  String get researchEnd => '结束';
+  @override
+  String get researchToPrepare => '待准备';
+  @override
+  String get researchConcluded => '已结束';
+  @override
+  String get researchResult => '结果';
+  @override
+  String get researchCited => '引用的资料';
+  @override
+  String get researchToWrite => '待写';
+  @override
+  String get researchWriting => '写作中';
+  @override
+  String get researchRevising => '修改中';
+  @override
+  String get researchFinished => '已完成';
+  @override
+  String get researchMethod => '方法';
+  @override
+  String get researchObservations => '观察';
+  @override
+  String get researchUnderWay => '进行中的实验';
+  @override
+  String get researchOpposing => '相反的资料';
+  @override
+  String get researchUnasked => '没有问题的实验';
+  @override
   String get courseBody => '这门课程讲什么。';
   @override
   String get courseProgress => '进度';
@@ -5805,6 +5933,10 @@ final class ChineseStrings extends Strings {
   String get fieldStoryDate => '故事日期';
   @override
   String get fieldPicture => '图片';
+  @override
+  String get fieldFile => '文件';
+  @override
+  String get fileFromDevice => '从此设备…';
   @override
   String get fieldChoice => '选项';
   @override
@@ -6235,6 +6367,10 @@ final class ChineseStrings extends Strings {
   String todoBlockTag(String name) => '标签 $name';
   @override
   String viewNot(String what) => '非 $what';
+  @override
+  String viewWith(String what) => '有 $what';
+  @override
+  String viewWithout(String what) => '无 $what';
   @override
   String get todoBlockDueOverdue => '已逾期';
   @override

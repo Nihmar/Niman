@@ -6342,6 +6342,136 @@ final class NorwegianStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Leksjoner, oppgaver, emner og materiell';
   @override
+  String get researchType => 'Forskning';
+  @override
+  String get projectTypeResearchAbout =>
+      'Spørsmål, kilder, eksperimenter og utkast';
+  @override
+  String get softwareType => 'Programvare';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Beslutninger, versjoner, arbeid og problemer';
+  @override
+  String get softwareBody => 'Hva programmet gjør, og for hvem.';
+  @override
+  String get softwareDecision => 'Beslutning';
+  @override
+  String get softwareDecisions => 'Beslutninger';
+  @override
+  String get softwareVersions => 'Versjoner';
+  @override
+  String get softwareWork => 'Oppgave';
+  @override
+  String get softwareWorks => 'Arbeid';
+  @override
+  String get softwareProblem => 'Problem';
+  @override
+  String get softwareProblems => 'Problemer';
+  @override
+  String get softwareTaken => 'Tatt den';
+  @override
+  String get softwareWhy => 'Hvorfor';
+  @override
+  String get softwareProposed => 'Foreslått';
+  @override
+  String get softwareInForce => 'Gjeldende';
+  @override
+  String get softwareSuperseded => 'Utdatert';
+  @override
+  String get softwareReplaces => 'Erstatter';
+  @override
+  String get softwareReleaseDay => 'Utgivelsesdag';
+  @override
+  String get softwarePlanned => 'Planlagt';
+  @override
+  String get softwareReleased => 'Utgitt';
+  @override
+  String get softwareSeverity => 'Alvor';
+  @override
+  String get softwareSevere => 'Alvorlig';
+  @override
+  String get softwareMedium => 'Middels';
+  @override
+  String get softwareMinor => 'Lett';
+  @override
+  String get softwareOpen => 'Åpent';
+  @override
+  String get softwareSolved => 'Løst';
+  @override
+  String get softwareRejected => 'Forkastede alternativer';
+  @override
+  String get softwareNews => 'Nyheter';
+  @override
+  String get softwareRepeat => 'Slik gjentas det';
+  @override
+  String get softwareCause => 'Årsak';
+  @override
+  String get softwareOpenProblems => 'Åpne problemer';
+  @override
+  String get softwareDecided => 'Gjeldende beslutninger';
+  @override
+  String get softwareUnexplained => 'Beslutninger uten et hvorfor';
+  @override
+  String get researchBody => 'Hva du vil finne ut, og hvorfor.';
+  @override
+  String get researchQuestions => 'Alle spørsmål';
+  @override
+  String get researchSource => 'Kilde';
+  @override
+  String get researchSources => 'Kilder';
+  @override
+  String get researchExperiment => 'Eksperiment';
+  @override
+  String get researchExperiments => 'Eksperimenter';
+  @override
+  String get researchDraft => 'Utkast';
+  @override
+  String get researchDrafts => 'Alle utkast';
+  @override
+  String get researchOpen => 'Åpent';
+  @override
+  String get researchPartly => 'Delvis';
+  @override
+  String get researchSettled => 'Avklart';
+  @override
+  String get researchAnswer => 'Svar så langt';
+  @override
+  String get researchAgainst => 'Motsier';
+  @override
+  String get researchToRead => 'Å lese';
+  @override
+  String get researchRead => 'Lest';
+  @override
+  String get researchStart => 'Start';
+  @override
+  String get researchEnd => 'Slutt';
+  @override
+  String get researchToPrepare => 'Å forberede';
+  @override
+  String get researchConcluded => 'Avsluttet';
+  @override
+  String get researchResult => 'Resultat';
+  @override
+  String get researchCited => 'Siterte kilder';
+  @override
+  String get researchToWrite => 'Å skrive';
+  @override
+  String get researchWriting => 'Skrives';
+  @override
+  String get researchRevising => 'Revideres';
+  @override
+  String get researchFinished => 'Ferdig';
+  @override
+  String get researchMethod => 'Metode';
+  @override
+  String get researchObservations => 'Observasjoner';
+  @override
+  String get researchUnderWay => 'Pågående eksperimenter';
+  @override
+  String get researchOpposing => 'Motstridende kilder';
+  @override
+  String get researchUnasked => 'Eksperimenter uten spørsmål';
+  @override
   String get courseBody => 'Hva kurset handler om.';
   @override
   String get courseProgress => 'Fremdrift';
@@ -6478,6 +6608,10 @@ final class NorwegianStrings extends Strings {
   String get fieldStoryDate => 'dato i historien';
   @override
   String get fieldPicture => 'bilde';
+  @override
+  String get fieldFile => 'fil';
+  @override
+  String get fileFromDevice => 'Fra denne enheten…';
   @override
   String get fieldChoice => 'valg';
   @override
@@ -6924,6 +7058,10 @@ final class NorwegianStrings extends Strings {
   String todoBlockTag(String name) => 'tagg $name';
   @override
   String viewNot(String what) => 'ikke $what';
+  @override
+  String viewWith(String what) => 'med $what';
+  @override
+  String viewWithout(String what) => 'uten $what';
   @override
   String get todoBlockDueOverdue => 'forfalt';
   @override

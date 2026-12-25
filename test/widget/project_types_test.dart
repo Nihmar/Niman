@@ -91,6 +91,8 @@ void main() {
     expect(await projectTypeNames(session), [
       AppStrings.novelType,
       AppStrings.courseType,
+      AppStrings.researchType,
+      AppStrings.softwareType,
       'Saga',
     ]);
     expect(

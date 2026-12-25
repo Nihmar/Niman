@@ -6399,6 +6399,135 @@ final class FinnishStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Oppitunnit, tehtävät, aiheet ja materiaalit';
   @override
+  String get researchType => 'Tutkimus';
+  @override
+  String get projectTypeResearchAbout =>
+      'Kysymykset, lähteet, kokeet ja luonnokset';
+  @override
+  String get softwareType => 'Ohjelmisto';
+  @override
+  String get projectTypeSoftwareAbout => 'Päätökset, versiot, työt ja ongelmat';
+  @override
+  String get softwareBody => 'Mitä ohjelma tekee, ja kenelle.';
+  @override
+  String get softwareDecision => 'Päätös';
+  @override
+  String get softwareDecisions => 'Päätökset';
+  @override
+  String get softwareVersions => 'Versiot';
+  @override
+  String get softwareWork => 'Työ';
+  @override
+  String get softwareWorks => 'Työt';
+  @override
+  String get softwareProblem => 'Ongelma';
+  @override
+  String get softwareProblems => 'Ongelmat';
+  @override
+  String get softwareTaken => 'Tehty';
+  @override
+  String get softwareWhy => 'Miksi';
+  @override
+  String get softwareProposed => 'Ehdotettu';
+  @override
+  String get softwareInForce => 'Voimassa';
+  @override
+  String get softwareSuperseded => 'Vanhentunut';
+  @override
+  String get softwareReplaces => 'Korvaa';
+  @override
+  String get softwareReleaseDay => 'Julkaisupäivä';
+  @override
+  String get softwarePlanned => 'Suunniteltu';
+  @override
+  String get softwareReleased => 'Julkaistu';
+  @override
+  String get softwareSeverity => 'Vakavuus';
+  @override
+  String get softwareSevere => 'Vakava';
+  @override
+  String get softwareMedium => 'Keskitaso';
+  @override
+  String get softwareMinor => 'Lievä';
+  @override
+  String get softwareOpen => 'Avoin';
+  @override
+  String get softwareSolved => 'Ratkaistu';
+  @override
+  String get softwareRejected => 'Hylätyt vaihtoehdot';
+  @override
+  String get softwareNews => 'Uutta';
+  @override
+  String get softwareRepeat => 'Miten sen saa toistettua';
+  @override
+  String get softwareCause => 'Syy';
+  @override
+  String get softwareOpenProblems => 'Avoimet ongelmat';
+  @override
+  String get softwareDecided => 'Voimassa olevat päätökset';
+  @override
+  String get softwareUnexplained => 'Päätökset ilman perustelua';
+  @override
+  String get researchBody => 'Mitä haluat selvittää, ja miksi.';
+  @override
+  String get researchQuestions => 'Kysymykset';
+  @override
+  String get researchSource => 'Lähde';
+  @override
+  String get researchSources => 'Lähteet';
+  @override
+  String get researchExperiment => 'Koe';
+  @override
+  String get researchExperiments => 'Kokeet';
+  @override
+  String get researchDraft => 'Luonnos';
+  @override
+  String get researchDrafts => 'Luonnokset';
+  @override
+  String get researchOpen => 'Avoin';
+  @override
+  String get researchPartly => 'Osittain';
+  @override
+  String get researchSettled => 'Ratkaistu';
+  @override
+  String get researchAnswer => 'Vastaus tähän mennessä';
+  @override
+  String get researchAgainst => 'On ristiriidassa';
+  @override
+  String get researchToRead => 'Lukematta';
+  @override
+  String get researchRead => 'Luettu';
+  @override
+  String get researchStart => 'Alku';
+  @override
+  String get researchEnd => 'Loppu';
+  @override
+  String get researchToPrepare => 'Valmisteltava';
+  @override
+  String get researchConcluded => 'Päättynyt';
+  @override
+  String get researchResult => 'Tulos';
+  @override
+  String get researchCited => 'Viitatut lähteet';
+  @override
+  String get researchToWrite => 'Kirjoittamatta';
+  @override
+  String get researchWriting => 'Kirjoitettavana';
+  @override
+  String get researchRevising => 'Muokattavana';
+  @override
+  String get researchFinished => 'Valmis';
+  @override
+  String get researchMethod => 'Menetelmä';
+  @override
+  String get researchObservations => 'Havainnot';
+  @override
+  String get researchUnderWay => 'Käynnissä olevat kokeet';
+  @override
+  String get researchOpposing => 'Ristiriitaiset lähteet';
+  @override
+  String get researchUnasked => 'Kokeet ilman kysymystä';
+  @override
   String get courseBody => 'Mistä kurssi kertoo.';
   @override
   String get courseProgress => 'Edistyminen';
@@ -6535,6 +6664,10 @@ final class FinnishStrings extends Strings {
   String get fieldStoryDate => 'tarinan päivämäärä';
   @override
   String get fieldPicture => 'kuva';
+  @override
+  String get fieldFile => 'tiedosto';
+  @override
+  String get fileFromDevice => 'Tältä laitteelta…';
   @override
   String get fieldChoice => 'valinta';
   @override
@@ -6988,6 +7121,10 @@ final class FinnishStrings extends Strings {
   String todoBlockTag(String name) => 'tunniste $name';
   @override
   String viewNot(String what) => 'ei $what';
+  @override
+  String viewWith(String what) => 'jossa on ”$what”';
+  @override
+  String viewWithout(String what) => 'ilman kenttää ”$what”';
   @override
   String get todoBlockDueOverdue => 'myöhässä';
   @override

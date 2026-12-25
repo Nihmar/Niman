@@ -6438,6 +6438,134 @@ final class CroatianStrings extends Strings {
   @override
   String get projectTypeCourseAbout => 'Lekcije, zadaci, teme i materijali';
   @override
+  String get researchType => 'Istraživanje';
+  @override
+  String get projectTypeResearchAbout => 'Pitanja, izvori, pokusi i nacrti';
+  @override
+  String get softwareType => 'Softver';
+  @override
+  String get projectTypeSoftwareAbout => 'Odluke, verzije, poslovi i problemi';
+  @override
+  String get softwareBody => 'Što program radi, i za koga.';
+  @override
+  String get softwareDecision => 'Odluka';
+  @override
+  String get softwareDecisions => 'Odluke';
+  @override
+  String get softwareVersions => 'Verzije';
+  @override
+  String get softwareWork => 'Posao';
+  @override
+  String get softwareWorks => 'Poslovi';
+  @override
+  String get softwareProblem => 'Problem';
+  @override
+  String get softwareProblems => 'Problemi';
+  @override
+  String get softwareTaken => 'Donesena dana';
+  @override
+  String get softwareWhy => 'Zašto';
+  @override
+  String get softwareProposed => 'Predložena';
+  @override
+  String get softwareInForce => 'Na snazi';
+  @override
+  String get softwareSuperseded => 'Nadiđena';
+  @override
+  String get softwareReplaces => 'Zamjenjuje';
+  @override
+  String get softwareReleaseDay => 'Dan izlaska';
+  @override
+  String get softwarePlanned => 'Planirana';
+  @override
+  String get softwareReleased => 'Izdana';
+  @override
+  String get softwareSeverity => 'Ozbiljnost';
+  @override
+  String get softwareSevere => 'Ozbiljan';
+  @override
+  String get softwareMedium => 'Srednji';
+  @override
+  String get softwareMinor => 'Lakši';
+  @override
+  String get softwareOpen => 'Otvoren';
+  @override
+  String get softwareSolved => 'Riješen';
+  @override
+  String get softwareRejected => 'Odbačene mogućnosti';
+  @override
+  String get softwareNews => 'Novosti';
+  @override
+  String get softwareRepeat => 'Kako ga ponoviti';
+  @override
+  String get softwareCause => 'Uzrok';
+  @override
+  String get softwareOpenProblems => 'Otvoreni problemi';
+  @override
+  String get softwareDecided => 'Odluke na snazi';
+  @override
+  String get softwareUnexplained => 'Odluke bez razloga';
+  @override
+  String get researchBody => 'Što želiš saznati, i zašto.';
+  @override
+  String get researchQuestions => 'Pitanja';
+  @override
+  String get researchSource => 'Izvor';
+  @override
+  String get researchSources => 'Izvori';
+  @override
+  String get researchExperiment => 'Pokus';
+  @override
+  String get researchExperiments => 'Pokusi';
+  @override
+  String get researchDraft => 'Nacrt';
+  @override
+  String get researchDrafts => 'Nacrti';
+  @override
+  String get researchOpen => 'Otvoreno';
+  @override
+  String get researchPartly => 'Djelomično';
+  @override
+  String get researchSettled => 'Riješeno';
+  @override
+  String get researchAnswer => 'Dosadašnji odgovor';
+  @override
+  String get researchAgainst => 'Proturječi';
+  @override
+  String get researchToRead => 'Za čitanje';
+  @override
+  String get researchRead => 'Pročitan';
+  @override
+  String get researchStart => 'Početak';
+  @override
+  String get researchEnd => 'Kraj';
+  @override
+  String get researchToPrepare => 'Za pripremu';
+  @override
+  String get researchConcluded => 'Zaključen';
+  @override
+  String get researchResult => 'Rezultat';
+  @override
+  String get researchCited => 'Citirani izvori';
+  @override
+  String get researchToWrite => 'Za pisanje';
+  @override
+  String get researchWriting => 'U pisanju';
+  @override
+  String get researchRevising => 'U reviziji';
+  @override
+  String get researchFinished => 'Dovršen';
+  @override
+  String get researchMethod => 'Metoda';
+  @override
+  String get researchObservations => 'Opažanja';
+  @override
+  String get researchUnderWay => 'Pokusi u tijeku';
+  @override
+  String get researchOpposing => 'Proturječni izvori';
+  @override
+  String get researchUnasked => 'Pokusi bez pitanja';
+  @override
   String get courseBody => 'O čemu je tečaj.';
   @override
   String get courseProgress => 'Napredak';
@@ -6574,6 +6702,10 @@ final class CroatianStrings extends Strings {
   String get fieldStoryDate => 'datum u priči';
   @override
   String get fieldPicture => 'slika';
+  @override
+  String get fieldFile => 'datoteka';
+  @override
+  String get fileFromDevice => 'S ovog uređaja…';
   @override
   String get fieldChoice => 'izbor';
   @override
@@ -7020,6 +7152,10 @@ final class CroatianStrings extends Strings {
   String todoBlockTag(String name) => 'oznaka $name';
   @override
   String viewNot(String what) => 'nije $what';
+  @override
+  String viewWith(String what) => 's poljem „$what”';
+  @override
+  String viewWithout(String what) => 'bez polja „$what”';
   @override
   String get todoBlockDueOverdue => 'zakašnjelo';
   @override

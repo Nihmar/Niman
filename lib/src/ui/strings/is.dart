@@ -6370,6 +6370,136 @@ final class IcelandicStrings extends Strings {
   String get projectTypeCourseAbout =>
       'Kennslustundir, verkefni, efnisatriði og námsgögn';
   @override
+  String get researchType => 'Rannsókn';
+  @override
+  String get projectTypeResearchAbout =>
+      'Spurningar, heimildir, tilraunir og drög';
+  @override
+  String get softwareType => 'Hugbúnaður';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Ákvarðanir, útgáfur, verk og vandamál';
+  @override
+  String get softwareBody => 'Hvað forritið gerir, og fyrir hvern.';
+  @override
+  String get softwareDecision => 'Ákvörðun';
+  @override
+  String get softwareDecisions => 'Ákvarðanir';
+  @override
+  String get softwareVersions => 'Útgáfur';
+  @override
+  String get softwareWork => 'Verk';
+  @override
+  String get softwareWorks => 'Verkin';
+  @override
+  String get softwareProblem => 'Vandamál';
+  @override
+  String get softwareProblems => 'Vandamálin';
+  @override
+  String get softwareTaken => 'Tekin þann';
+  @override
+  String get softwareWhy => 'Hvers vegna';
+  @override
+  String get softwareProposed => 'Tillaga';
+  @override
+  String get softwareInForce => 'Í gildi';
+  @override
+  String get softwareSuperseded => 'Úrelt';
+  @override
+  String get softwareReplaces => 'Kemur í stað';
+  @override
+  String get softwareReleaseDay => 'Útgáfudagur';
+  @override
+  String get softwarePlanned => 'Fyrirhuguð';
+  @override
+  String get softwareReleased => 'Útgefin';
+  @override
+  String get softwareSeverity => 'Alvarleiki';
+  @override
+  String get softwareSevere => 'Alvarlegt';
+  @override
+  String get softwareMedium => 'Miðlungs';
+  @override
+  String get softwareMinor => 'Smávægilegt';
+  @override
+  String get softwareOpen => 'Opið';
+  @override
+  String get softwareSolved => 'Leyst';
+  @override
+  String get softwareRejected => 'Valkostir sem var hafnað';
+  @override
+  String get softwareNews => 'Nýjungar';
+  @override
+  String get softwareRepeat => 'Hvernig á að endurtaka það';
+  @override
+  String get softwareCause => 'Orsök';
+  @override
+  String get softwareOpenProblems => 'Opin vandamál';
+  @override
+  String get softwareDecided => 'Ákvarðanir í gildi';
+  @override
+  String get softwareUnexplained => 'Ákvarðanir án ástæðu';
+  @override
+  String get researchBody => 'Hvað þú vilt komast að, og hvers vegna.';
+  @override
+  String get researchQuestions => 'Spurningar';
+  @override
+  String get researchSource => 'Heimild';
+  @override
+  String get researchSources => 'Heimildir';
+  @override
+  String get researchExperiment => 'Tilraun';
+  @override
+  String get researchExperiments => 'Tilraunir';
+  @override
+  String get researchDraft => 'Uppkast';
+  @override
+  String get researchDrafts => 'Drög';
+  @override
+  String get researchOpen => 'Opin';
+  @override
+  String get researchPartly => 'Að hluta';
+  @override
+  String get researchSettled => 'Útkljáð';
+  @override
+  String get researchAnswer => 'Svar hingað til';
+  @override
+  String get researchAgainst => 'Andmælir';
+  @override
+  String get researchToRead => 'Ólesin';
+  @override
+  String get researchRead => 'Lesin';
+  @override
+  String get researchStart => 'Upphaf';
+  @override
+  String get researchEnd => 'Lok';
+  @override
+  String get researchToPrepare => 'Í undirbúningi';
+  @override
+  String get researchConcluded => 'Lokið';
+  @override
+  String get researchResult => 'Niðurstaða';
+  @override
+  String get researchCited => 'Heimildir sem vitnað er í';
+  @override
+  String get researchToWrite => 'Óskrifað';
+  @override
+  String get researchWriting => 'Í skrifum';
+  @override
+  String get researchRevising => 'Í endurskoðun';
+  @override
+  String get researchFinished => 'Fullbúið';
+  @override
+  String get researchMethod => 'Aðferð';
+  @override
+  String get researchObservations => 'Athuganir';
+  @override
+  String get researchUnderWay => 'Tilraunir í gangi';
+  @override
+  String get researchOpposing => 'Andstæðar heimildir';
+  @override
+  String get researchUnasked => 'Tilraunir án spurningar';
+  @override
   String get courseBody => 'Um hvað námskeiðið er.';
   @override
   String get courseProgress => 'Framvinda';
@@ -6506,6 +6636,10 @@ final class IcelandicStrings extends Strings {
   String get fieldStoryDate => 'dagsetning í sögunni';
   @override
   String get fieldPicture => 'mynd';
+  @override
+  String get fieldFile => 'skrá';
+  @override
+  String get fileFromDevice => 'Úr þessu tæki…';
   @override
   String get fieldChoice => 'val';
   @override
@@ -6952,6 +7086,10 @@ final class IcelandicStrings extends Strings {
   String todoBlockTag(String name) => 'merki $name';
   @override
   String viewNot(String what) => 'ekki $what';
+  @override
+  String viewWith(String what) => 'með „$what“';
+  @override
+  String viewWithout(String what) => 'án „$what“';
   @override
   String get todoBlockDueOverdue => 'komin fram yfir skiladag';
   @override
