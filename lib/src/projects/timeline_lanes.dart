@@ -105,13 +105,16 @@ final class TimelineLanes {
 
 /// The kinds of note [timeline] can have rows of: those the fields of what
 /// happens link to.
+///
+/// A link to a note of the same kind, the decision another takes the place of,
+/// says which comes after which, not who is in it: it makes no rows (#1604).
 List<LaneKind> laneKindsOf(ProjectTimeline timeline) {
   final many = <String, String>{};
   final one = <String, String>{};
   for (final MapEntry(key: type, value: fields) in timeline.fields.entries) {
     if (!timeline.happening.containsKey(type)) continue;
     for (final field in fields) {
-      if (field.linksTo case final linked?) {
+      if (field.linksTo case final linked? when linked != type) {
         final to = field.kind == ProjectFieldKind.links ? many : one;
         to[linked] ??= field.label;
       }

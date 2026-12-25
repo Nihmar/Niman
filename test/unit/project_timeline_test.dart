@@ -242,7 +242,9 @@ void main() {
         kind(
           'lezione',
           '    quando: {label: Quando, type: date, show: timeline}\n'
-              '    temi: {label: Temi, links: tema}',
+              '    temi: {label: Temi, links: tema}\n'
+              // One that comes after another is no row of it (#1604).
+              '    segue: {label: Segue, link: lezione}',
         ),
       ),
       (

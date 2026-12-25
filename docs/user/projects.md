@@ -378,7 +378,8 @@ in the history of the note it changed.
 ### Who is where
 
 Beside *Chronology and plot* the timeline has a view for each kind of note that
-what happens links to: in a novel, **Characters** and **Place**. There is a
+what happens links to: in a novel, **Characters** and **Place**. A link to a note
+of the same kind, the one this takes the place of, makes no view. There is a
 row for each of them and a column for each thing that happens, in the order it
 does. A filled card is a scene told from that character's point of view, one with
 no fill a scene they are only in. An event that names nobody is for everyone, and
