@@ -6404,6 +6404,70 @@ final class FinnishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Kysymykset, lähteet, kokeet ja luonnokset';
   @override
+  String get softwareType => 'Ohjelmisto';
+  @override
+  String get projectTypeSoftwareAbout => 'Päätökset, versiot, työt ja ongelmat';
+  @override
+  String get softwareBody => 'Mitä ohjelma tekee, ja kenelle.';
+  @override
+  String get softwareDecision => 'Päätös';
+  @override
+  String get softwareDecisions => 'Päätökset';
+  @override
+  String get softwareVersions => 'Versiot';
+  @override
+  String get softwareWork => 'Työ';
+  @override
+  String get softwareWorks => 'Työt';
+  @override
+  String get softwareProblem => 'Ongelma';
+  @override
+  String get softwareProblems => 'Ongelmat';
+  @override
+  String get softwareTaken => 'Tehty';
+  @override
+  String get softwareWhy => 'Miksi';
+  @override
+  String get softwareProposed => 'Ehdotettu';
+  @override
+  String get softwareInForce => 'Voimassa';
+  @override
+  String get softwareSuperseded => 'Vanhentunut';
+  @override
+  String get softwareReplaces => 'Korvaa';
+  @override
+  String get softwareReleaseDay => 'Julkaisupäivä';
+  @override
+  String get softwarePlanned => 'Suunniteltu';
+  @override
+  String get softwareReleased => 'Julkaistu';
+  @override
+  String get softwareSeverity => 'Vakavuus';
+  @override
+  String get softwareSevere => 'Vakava';
+  @override
+  String get softwareMedium => 'Keskitaso';
+  @override
+  String get softwareMinor => 'Lievä';
+  @override
+  String get softwareOpen => 'Avoin';
+  @override
+  String get softwareSolved => 'Ratkaistu';
+  @override
+  String get softwareRejected => 'Hylätyt vaihtoehdot';
+  @override
+  String get softwareNews => 'Uutta';
+  @override
+  String get softwareRepeat => 'Miten sen saa toistettua';
+  @override
+  String get softwareCause => 'Syy';
+  @override
+  String get softwareOpenProblems => 'Avoimet ongelmat';
+  @override
+  String get softwareDecided => 'Voimassa olevat päätökset';
+  @override
+  String get softwareUnexplained => 'Päätökset ilman perustelua';
+  @override
   String get researchBody => 'Mitä haluat selvittää, ja miksi.';
   @override
   String get researchQuestions => 'Kysymykset';

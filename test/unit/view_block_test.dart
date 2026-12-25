@@ -455,5 +455,34 @@ void main() {
         ],
       ),
     );
+
+    test(
+      'of a software (#1604)',
+      () => expectOverview(
+        () => AppStrings.softwareType,
+        () => {
+          'v1':
+              'version\nwhen: 2026-10-05\n'
+              'status: "${AppStrings.softwareReleased}"',
+          'v2': 'version\nwhen: 2026-12-05',
+          'Search': 'work\nversion: "[[v2]]"',
+          'Crash':
+              'problem\nversion: "[[v1]]"\n'
+              'severity: "${AppStrings.softwareSevere}"',
+          'Slow': 'problem\nstatus: "${AppStrings.softwareSolved}"',
+          'Markdown':
+              'decision\nwhy: Any program reads it\n'
+              'status: "${AppStrings.softwareInForce}"',
+          'Rust': 'decision',
+        },
+        () => [
+          ['v2', 'v1'],
+          ['Search'],
+          ['Crash'],
+          ['Markdown'],
+          ['Rust'],
+        ],
+      ),
+    );
   });
 }

@@ -6367,6 +6367,70 @@ final class CzechStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Otázky, zdroje, experimenty a koncepty';
   @override
+  String get softwareType => 'Software';
+  @override
+  String get projectTypeSoftwareAbout => 'Rozhodnutí, verze, práce a problémy';
+  @override
+  String get softwareBody => 'Co program dělá, a pro koho.';
+  @override
+  String get softwareDecision => 'Rozhodnutí';
+  @override
+  String get softwareDecisions => 'Všechna rozhodnutí';
+  @override
+  String get softwareVersions => 'Verze';
+  @override
+  String get softwareWork => 'Práce';
+  @override
+  String get softwareWorks => 'Všechny práce';
+  @override
+  String get softwareProblem => 'Problém';
+  @override
+  String get softwareProblems => 'Problémy';
+  @override
+  String get softwareTaken => 'Přijato dne';
+  @override
+  String get softwareWhy => 'Proč';
+  @override
+  String get softwareProposed => 'Navržené';
+  @override
+  String get softwareInForce => 'Platné';
+  @override
+  String get softwareSuperseded => 'Překonané';
+  @override
+  String get softwareReplaces => 'Nahrazuje';
+  @override
+  String get softwareReleaseDay => 'Den vydání';
+  @override
+  String get softwarePlanned => 'Plánovaná';
+  @override
+  String get softwareReleased => 'Vydaná';
+  @override
+  String get softwareSeverity => 'Závažnost';
+  @override
+  String get softwareSevere => 'Závažný';
+  @override
+  String get softwareMedium => 'Střední';
+  @override
+  String get softwareMinor => 'Drobný';
+  @override
+  String get softwareOpen => 'Otevřený';
+  @override
+  String get softwareSolved => 'Vyřešený';
+  @override
+  String get softwareRejected => 'Zamítnuté možnosti';
+  @override
+  String get softwareNews => 'Novinky';
+  @override
+  String get softwareRepeat => 'Jak to zopakovat';
+  @override
+  String get softwareCause => 'Příčina';
+  @override
+  String get softwareOpenProblems => 'Otevřené problémy';
+  @override
+  String get softwareDecided => 'Platná rozhodnutí';
+  @override
+  String get softwareUnexplained => 'Rozhodnutí bez důvodu';
+  @override
   String get researchBody => 'Co chceš zjistit, a proč.';
   @override
   String get researchQuestions => 'Otázky';

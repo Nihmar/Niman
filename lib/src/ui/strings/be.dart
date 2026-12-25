@@ -6440,6 +6440,70 @@ final class BelarusianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Пытанні, крыніцы, эксперыменты і чарнавікі';
   @override
+  String get softwareType => 'Праграма';
+  @override
+  String get projectTypeSoftwareAbout => 'Рашэнні, версіі, працы і праблемы';
+  @override
+  String get softwareBody => 'Што робіць праграма, і для каго.';
+  @override
+  String get softwareDecision => 'Рашэнне';
+  @override
+  String get softwareDecisions => 'Рашэнні';
+  @override
+  String get softwareVersions => 'Версіі';
+  @override
+  String get softwareWork => 'Праца';
+  @override
+  String get softwareWorks => 'Працы';
+  @override
+  String get softwareProblem => 'Праблема';
+  @override
+  String get softwareProblems => 'Праблемы';
+  @override
+  String get softwareTaken => 'Прынята';
+  @override
+  String get softwareWhy => 'Чаму';
+  @override
+  String get softwareProposed => 'Прапанаванае';
+  @override
+  String get softwareInForce => 'Дзейнае';
+  @override
+  String get softwareSuperseded => 'Састарэлае';
+  @override
+  String get softwareReplaces => 'Замяняе';
+  @override
+  String get softwareReleaseDay => 'Дзень выпуску';
+  @override
+  String get softwarePlanned => 'Запланаваная';
+  @override
+  String get softwareReleased => 'Выпушчаная';
+  @override
+  String get softwareSeverity => 'Сур’ёзнасць';
+  @override
+  String get softwareSevere => 'Сур’ёзная';
+  @override
+  String get softwareMedium => 'Сярэдняя';
+  @override
+  String get softwareMinor => 'Нязначная';
+  @override
+  String get softwareOpen => 'Адкрытая';
+  @override
+  String get softwareSolved => 'Вырашаная';
+  @override
+  String get softwareRejected => 'Адхіленыя варыянты';
+  @override
+  String get softwareNews => 'Новае';
+  @override
+  String get softwareRepeat => 'Як паўтарыць';
+  @override
+  String get softwareCause => 'Прычына';
+  @override
+  String get softwareOpenProblems => 'Адкрытыя праблемы';
+  @override
+  String get softwareDecided => 'Дзейныя рашэнні';
+  @override
+  String get softwareUnexplained => 'Рашэнні без тлумачэння';
+  @override
   String get researchBody => 'Што вы хочаце высветліць, і чаму.';
   @override
   String get researchQuestions => 'Пытанні';

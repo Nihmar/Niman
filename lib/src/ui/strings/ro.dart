@@ -6488,6 +6488,71 @@ final class RomanianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Întrebări, surse, experimente și ciorne';
   @override
+  String get softwareType => 'Software';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Decizii, versiuni, lucrări și probleme';
+  @override
+  String get softwareBody => 'Ce face programul, și pentru cine.';
+  @override
+  String get softwareDecision => 'Decizie';
+  @override
+  String get softwareDecisions => 'Decizii';
+  @override
+  String get softwareVersions => 'Versiuni';
+  @override
+  String get softwareWork => 'Lucrare';
+  @override
+  String get softwareWorks => 'Lucrări';
+  @override
+  String get softwareProblem => 'Problemă';
+  @override
+  String get softwareProblems => 'Probleme';
+  @override
+  String get softwareTaken => 'Luată la';
+  @override
+  String get softwareWhy => 'De ce';
+  @override
+  String get softwareProposed => 'Propusă';
+  @override
+  String get softwareInForce => 'În vigoare';
+  @override
+  String get softwareSuperseded => 'Depășită';
+  @override
+  String get softwareReplaces => 'Înlocuiește';
+  @override
+  String get softwareReleaseDay => 'Ziua lansării';
+  @override
+  String get softwarePlanned => 'Planificată';
+  @override
+  String get softwareReleased => 'Lansată';
+  @override
+  String get softwareSeverity => 'Gravitate';
+  @override
+  String get softwareSevere => 'Gravă';
+  @override
+  String get softwareMedium => 'Medie';
+  @override
+  String get softwareMinor => 'Ușoară';
+  @override
+  String get softwareOpen => 'Deschisă';
+  @override
+  String get softwareSolved => 'Rezolvată';
+  @override
+  String get softwareRejected => 'Alternative respinse';
+  @override
+  String get softwareNews => 'Noutăți';
+  @override
+  String get softwareRepeat => 'Cum se repetă';
+  @override
+  String get softwareCause => 'Cauză';
+  @override
+  String get softwareOpenProblems => 'Probleme deschise';
+  @override
+  String get softwareDecided => 'Decizii în vigoare';
+  @override
+  String get softwareUnexplained => 'Decizii fără un motiv';
+  @override
   String get researchBody => 'Ce vrei să afli, și de ce.';
   @override
   String get researchQuestions => 'Întrebări';

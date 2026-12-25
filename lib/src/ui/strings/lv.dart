@@ -6329,6 +6329,70 @@ final class LatvianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Jautājumi, avoti, eksperimenti un melnraksti';
   @override
+  String get softwareType => 'Programmatūra';
+  @override
+  String get projectTypeSoftwareAbout => 'Lēmumi, versijas, darbi un problēmas';
+  @override
+  String get softwareBody => 'Ko programma dara, un kam.';
+  @override
+  String get softwareDecision => 'Lēmums';
+  @override
+  String get softwareDecisions => 'Lēmumi';
+  @override
+  String get softwareVersions => 'Versijas';
+  @override
+  String get softwareWork => 'Darbs';
+  @override
+  String get softwareWorks => 'Darbi';
+  @override
+  String get softwareProblem => 'Problēma';
+  @override
+  String get softwareProblems => 'Problēmas';
+  @override
+  String get softwareTaken => 'Pieņemts';
+  @override
+  String get softwareWhy => 'Kāpēc';
+  @override
+  String get softwareProposed => 'Ierosināts';
+  @override
+  String get softwareInForce => 'Spēkā';
+  @override
+  String get softwareSuperseded => 'Novecojis';
+  @override
+  String get softwareReplaces => 'Aizstāj';
+  @override
+  String get softwareReleaseDay => 'Izlaišanas diena';
+  @override
+  String get softwarePlanned => 'Plānota';
+  @override
+  String get softwareReleased => 'Izlaista';
+  @override
+  String get softwareSeverity => 'Smagums';
+  @override
+  String get softwareSevere => 'Smaga';
+  @override
+  String get softwareMedium => 'Vidēja';
+  @override
+  String get softwareMinor => 'Viegla';
+  @override
+  String get softwareOpen => 'Atklāta';
+  @override
+  String get softwareSolved => 'Atrisināta';
+  @override
+  String get softwareRejected => 'Noraidītās alternatīvas';
+  @override
+  String get softwareNews => 'Jaunumi';
+  @override
+  String get softwareRepeat => 'Kā to atkārtot';
+  @override
+  String get softwareCause => 'Cēlonis';
+  @override
+  String get softwareOpenProblems => 'Atklātās problēmas';
+  @override
+  String get softwareDecided => 'Spēkā esošie lēmumi';
+  @override
+  String get softwareUnexplained => 'Lēmumi bez pamatojuma';
+  @override
   String get researchBody => 'Ko vēlies noskaidrot, un kāpēc.';
   @override
   String get researchQuestions => 'Jautājumi';

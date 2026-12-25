@@ -6399,6 +6399,71 @@ final class SwedishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Frågor, källor, experiment och utkast';
   @override
+  String get softwareType => 'Programvara';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Beslut, versioner, arbete och problem';
+  @override
+  String get softwareBody => 'Vad programmet gör, och för vem.';
+  @override
+  String get softwareDecision => 'Beslut';
+  @override
+  String get softwareDecisions => 'Alla beslut';
+  @override
+  String get softwareVersions => 'Versioner';
+  @override
+  String get softwareWork => 'Uppgift';
+  @override
+  String get softwareWorks => 'Arbete';
+  @override
+  String get softwareProblem => 'Problem';
+  @override
+  String get softwareProblems => 'Alla problem';
+  @override
+  String get softwareTaken => 'Fattat den';
+  @override
+  String get softwareWhy => 'Varför';
+  @override
+  String get softwareProposed => 'Föreslaget';
+  @override
+  String get softwareInForce => 'Gällande';
+  @override
+  String get softwareSuperseded => 'Inaktuellt';
+  @override
+  String get softwareReplaces => 'Ersätter';
+  @override
+  String get softwareReleaseDay => 'Utgivningsdag';
+  @override
+  String get softwarePlanned => 'Planerad';
+  @override
+  String get softwareReleased => 'Utgiven';
+  @override
+  String get softwareSeverity => 'Allvar';
+  @override
+  String get softwareSevere => 'Allvarligt';
+  @override
+  String get softwareMedium => 'Medel';
+  @override
+  String get softwareMinor => 'Lindrigt';
+  @override
+  String get softwareOpen => 'Öppet';
+  @override
+  String get softwareSolved => 'Löst';
+  @override
+  String get softwareRejected => 'Förkastade alternativ';
+  @override
+  String get softwareNews => 'Nyheter';
+  @override
+  String get softwareRepeat => 'Så upprepas det';
+  @override
+  String get softwareCause => 'Orsak';
+  @override
+  String get softwareOpenProblems => 'Öppna problem';
+  @override
+  String get softwareDecided => 'Gällande beslut';
+  @override
+  String get softwareUnexplained => 'Beslut utan ett varför';
+  @override
   String get researchBody => 'Vad du vill ta reda på, och varför.';
   @override
   String get researchQuestions => 'Frågor';

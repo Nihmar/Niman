@@ -5804,6 +5804,70 @@ final class JapaneseStrings extends Strings {
   @override
   String get projectTypeResearchAbout => '問い、資料、実験、草稿';
   @override
+  String get softwareType => 'ソフトウェア';
+  @override
+  String get projectTypeSoftwareAbout => '決定、バージョン、作業、問題';
+  @override
+  String get softwareBody => 'このプログラムは何を、誰のためにするのか。';
+  @override
+  String get softwareDecision => '決定';
+  @override
+  String get softwareDecisions => '決定一覧';
+  @override
+  String get softwareVersions => 'バージョン一覧';
+  @override
+  String get softwareWork => '作業';
+  @override
+  String get softwareWorks => '作業一覧';
+  @override
+  String get softwareProblem => '問題';
+  @override
+  String get softwareProblems => '問題一覧';
+  @override
+  String get softwareTaken => '決定日';
+  @override
+  String get softwareWhy => '理由';
+  @override
+  String get softwareProposed => '提案';
+  @override
+  String get softwareInForce => '有効';
+  @override
+  String get softwareSuperseded => '廃止';
+  @override
+  String get softwareReplaces => '置き換える決定';
+  @override
+  String get softwareReleaseDay => '公開日';
+  @override
+  String get softwarePlanned => '予定';
+  @override
+  String get softwareReleased => '公開済み';
+  @override
+  String get softwareSeverity => '深刻さ';
+  @override
+  String get softwareSevere => '重大';
+  @override
+  String get softwareMedium => '中程度';
+  @override
+  String get softwareMinor => '軽微';
+  @override
+  String get softwareOpen => '未解決';
+  @override
+  String get softwareSolved => '解決済み';
+  @override
+  String get softwareRejected => '採らなかった案';
+  @override
+  String get softwareNews => '新しい点';
+  @override
+  String get softwareRepeat => '再現の手順';
+  @override
+  String get softwareCause => '原因';
+  @override
+  String get softwareOpenProblems => '未解決の問題';
+  @override
+  String get softwareDecided => '有効な決定';
+  @override
+  String get softwareUnexplained => '理由のない決定';
+  @override
   String get researchBody => '何を、なぜ知りたいのか。';
   @override
   String get researchQuestions => '問い一覧';

@@ -6296,6 +6296,71 @@ final class EstonianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Küsimused, allikad, katsed ja mustandid';
   @override
+  String get softwareType => 'Tarkvara';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Otsused, versioonid, tööd ja probleemid';
+  @override
+  String get softwareBody => 'Mida programm teeb, ja kellele.';
+  @override
+  String get softwareDecision => 'Otsus';
+  @override
+  String get softwareDecisions => 'Otsused';
+  @override
+  String get softwareVersions => 'Versioonid';
+  @override
+  String get softwareWork => 'Töö';
+  @override
+  String get softwareWorks => 'Tööd';
+  @override
+  String get softwareProblem => 'Probleem';
+  @override
+  String get softwareProblems => 'Probleemid';
+  @override
+  String get softwareTaken => 'Vastu võetud';
+  @override
+  String get softwareWhy => 'Miks';
+  @override
+  String get softwareProposed => 'Ettepanek';
+  @override
+  String get softwareInForce => 'Kehtiv';
+  @override
+  String get softwareSuperseded => 'Aegunud';
+  @override
+  String get softwareReplaces => 'Asendab';
+  @override
+  String get softwareReleaseDay => 'Väljalaskepäev';
+  @override
+  String get softwarePlanned => 'Kavandatud';
+  @override
+  String get softwareReleased => 'Välja antud';
+  @override
+  String get softwareSeverity => 'Raskus';
+  @override
+  String get softwareSevere => 'Raske';
+  @override
+  String get softwareMedium => 'Keskmine';
+  @override
+  String get softwareMinor => 'Kerge';
+  @override
+  String get softwareOpen => 'Lahtine';
+  @override
+  String get softwareSolved => 'Lahendatud';
+  @override
+  String get softwareRejected => 'Kõrvale jäetud valikud';
+  @override
+  String get softwareNews => 'Uuendused';
+  @override
+  String get softwareRepeat => 'Kuidas seda korrata';
+  @override
+  String get softwareCause => 'Põhjus';
+  @override
+  String get softwareOpenProblems => 'Lahtised probleemid';
+  @override
+  String get softwareDecided => 'Kehtivad otsused';
+  @override
+  String get softwareUnexplained => 'Põhjenduseta otsused';
+  @override
   String get researchBody => 'Mida tahad teada saada, ja miks.';
   @override
   String get researchQuestions => 'Küsimused';

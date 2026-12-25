@@ -6436,6 +6436,71 @@ final class LithuanianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Klausimai, šaltiniai, eksperimentai ir juodraščiai';
   @override
+  String get softwareType => 'Programinė įranga';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Sprendimai, versijos, darbai ir problemos';
+  @override
+  String get softwareBody => 'Ką programa daro, ir kam.';
+  @override
+  String get softwareDecision => 'Sprendimas';
+  @override
+  String get softwareDecisions => 'Sprendimai';
+  @override
+  String get softwareVersions => 'Versijos';
+  @override
+  String get softwareWork => 'Darbas';
+  @override
+  String get softwareWorks => 'Darbai';
+  @override
+  String get softwareProblem => 'Problema';
+  @override
+  String get softwareProblems => 'Problemos';
+  @override
+  String get softwareTaken => 'Priimtas';
+  @override
+  String get softwareWhy => 'Kodėl';
+  @override
+  String get softwareProposed => 'Pasiūlytas';
+  @override
+  String get softwareInForce => 'Galioja';
+  @override
+  String get softwareSuperseded => 'Pasenęs';
+  @override
+  String get softwareReplaces => 'Pakeičia';
+  @override
+  String get softwareReleaseDay => 'Išleidimo diena';
+  @override
+  String get softwarePlanned => 'Planuojama';
+  @override
+  String get softwareReleased => 'Išleista';
+  @override
+  String get softwareSeverity => 'Rimtumas';
+  @override
+  String get softwareSevere => 'Rimta';
+  @override
+  String get softwareMedium => 'Vidutinė';
+  @override
+  String get softwareMinor => 'Lengva';
+  @override
+  String get softwareOpen => 'Atvira';
+  @override
+  String get softwareSolved => 'Išspręsta';
+  @override
+  String get softwareRejected => 'Atmestos alternatyvos';
+  @override
+  String get softwareNews => 'Naujovės';
+  @override
+  String get softwareRepeat => 'Kaip pakartoti';
+  @override
+  String get softwareCause => 'Priežastis';
+  @override
+  String get softwareOpenProblems => 'Atviros problemos';
+  @override
+  String get softwareDecided => 'Galiojantys sprendimai';
+  @override
+  String get softwareUnexplained => 'Sprendimai be priežasties';
+  @override
   String get researchBody => 'Ką nori išsiaiškinti, ir kodėl.';
   @override
   String get researchQuestions => 'Klausimai';

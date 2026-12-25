@@ -5680,6 +5680,70 @@ final class ChineseStrings extends Strings {
   @override
   String get projectTypeResearchAbout => '问题、资料、实验和草稿';
   @override
+  String get softwareType => '软件';
+  @override
+  String get projectTypeSoftwareAbout => '决定、版本、工作和问题';
+  @override
+  String get softwareBody => '这个程序做什么，为谁而做。';
+  @override
+  String get softwareDecision => '决定';
+  @override
+  String get softwareDecisions => '全部决定';
+  @override
+  String get softwareVersions => '全部版本';
+  @override
+  String get softwareWork => '工作';
+  @override
+  String get softwareWorks => '全部工作';
+  @override
+  String get softwareProblem => '问题';
+  @override
+  String get softwareProblems => '全部问题';
+  @override
+  String get softwareTaken => '决定日期';
+  @override
+  String get softwareWhy => '原因';
+  @override
+  String get softwareProposed => '提议';
+  @override
+  String get softwareInForce => '有效';
+  @override
+  String get softwareSuperseded => '已被取代';
+  @override
+  String get softwareReplaces => '取代';
+  @override
+  String get softwareReleaseDay => '发布日期';
+  @override
+  String get softwarePlanned => '计划中';
+  @override
+  String get softwareReleased => '已发布';
+  @override
+  String get softwareSeverity => '严重程度';
+  @override
+  String get softwareSevere => '严重';
+  @override
+  String get softwareMedium => '中等';
+  @override
+  String get softwareMinor => '轻微';
+  @override
+  String get softwareOpen => '未解决';
+  @override
+  String get softwareSolved => '已解决';
+  @override
+  String get softwareRejected => '放弃的方案';
+  @override
+  String get softwareNews => '新内容';
+  @override
+  String get softwareRepeat => '如何重现';
+  @override
+  String get softwareCause => '起因';
+  @override
+  String get softwareOpenProblems => '未解决的问题';
+  @override
+  String get softwareDecided => '有效的决定';
+  @override
+  String get softwareUnexplained => '没有原因的决定';
+  @override
   String get researchBody => '你想弄清什么，以及为什么。';
   @override
   String get researchQuestions => '全部问题';

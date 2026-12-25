@@ -6413,6 +6413,71 @@ final class GalicianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Preguntas, fontes, experimentos e borradores';
   @override
+  String get softwareType => 'Software';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Decisións, versións, traballos e problemas';
+  @override
+  String get softwareBody => 'Que fai o programa, e para quen.';
+  @override
+  String get softwareDecision => 'Decisión';
+  @override
+  String get softwareDecisions => 'Decisións';
+  @override
+  String get softwareVersions => 'Versións';
+  @override
+  String get softwareWork => 'Traballo';
+  @override
+  String get softwareWorks => 'Traballos';
+  @override
+  String get softwareProblem => 'Problema';
+  @override
+  String get softwareProblems => 'Problemas';
+  @override
+  String get softwareTaken => 'Tomada o';
+  @override
+  String get softwareWhy => 'Por que';
+  @override
+  String get softwareProposed => 'Proposta';
+  @override
+  String get softwareInForce => 'En vigor';
+  @override
+  String get softwareSuperseded => 'Superada';
+  @override
+  String get softwareReplaces => 'Substitúe';
+  @override
+  String get softwareReleaseDay => 'Data de saída';
+  @override
+  String get softwarePlanned => 'Prevista';
+  @override
+  String get softwareReleased => 'Publicada';
+  @override
+  String get softwareSeverity => 'Gravidade';
+  @override
+  String get softwareSevere => 'Grave';
+  @override
+  String get softwareMedium => 'Medio';
+  @override
+  String get softwareMinor => 'Leve';
+  @override
+  String get softwareOpen => 'Aberto';
+  @override
+  String get softwareSolved => 'Resolto';
+  @override
+  String get softwareRejected => 'Alternativas descartadas';
+  @override
+  String get softwareNews => 'Novidades';
+  @override
+  String get softwareRepeat => 'Como se repite';
+  @override
+  String get softwareCause => 'Causa';
+  @override
+  String get softwareOpenProblems => 'Problemas abertos';
+  @override
+  String get softwareDecided => 'Decisións en vigor';
+  @override
+  String get softwareUnexplained => 'Decisións sen un porqué';
+  @override
   String get researchBody => 'Que queres descubrir, e por que.';
   @override
   String get researchQuestions => 'Preguntas';

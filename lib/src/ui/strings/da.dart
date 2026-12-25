@@ -6336,6 +6336,71 @@ final class DanishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Spørgsmål, kilder, eksperimenter og udkast';
   @override
+  String get softwareType => 'Software';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Beslutninger, versioner, arbejde og problemer';
+  @override
+  String get softwareBody => 'Hvad programmet gør, og for hvem.';
+  @override
+  String get softwareDecision => 'Beslutning';
+  @override
+  String get softwareDecisions => 'Beslutninger';
+  @override
+  String get softwareVersions => 'Versioner';
+  @override
+  String get softwareWork => 'Opgave';
+  @override
+  String get softwareWorks => 'Arbejde';
+  @override
+  String get softwareProblem => 'Problem';
+  @override
+  String get softwareProblems => 'Problemer';
+  @override
+  String get softwareTaken => 'Truffet den';
+  @override
+  String get softwareWhy => 'Hvorfor';
+  @override
+  String get softwareProposed => 'Foreslået';
+  @override
+  String get softwareInForce => 'Gældende';
+  @override
+  String get softwareSuperseded => 'Forældet';
+  @override
+  String get softwareReplaces => 'Erstatter';
+  @override
+  String get softwareReleaseDay => 'Udgivelsesdag';
+  @override
+  String get softwarePlanned => 'Planlagt';
+  @override
+  String get softwareReleased => 'Udgivet';
+  @override
+  String get softwareSeverity => 'Alvor';
+  @override
+  String get softwareSevere => 'Alvorligt';
+  @override
+  String get softwareMedium => 'Middel';
+  @override
+  String get softwareMinor => 'Let';
+  @override
+  String get softwareOpen => 'Åbent';
+  @override
+  String get softwareSolved => 'Løst';
+  @override
+  String get softwareRejected => 'Fravalgte alternativer';
+  @override
+  String get softwareNews => 'Nyheder';
+  @override
+  String get softwareRepeat => 'Sådan gentages det';
+  @override
+  String get softwareCause => 'Årsag';
+  @override
+  String get softwareOpenProblems => 'Åbne problemer';
+  @override
+  String get softwareDecided => 'Gældende beslutninger';
+  @override
+  String get softwareUnexplained => 'Beslutninger uden et hvorfor';
+  @override
   String get researchBody => 'Hvad du vil finde ud af, og hvorfor.';
   @override
   String get researchQuestions => 'Alle spørgsmål';

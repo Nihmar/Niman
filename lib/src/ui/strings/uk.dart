@@ -6442,6 +6442,70 @@ final class UkrainianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Питання, джерела, експерименти та чернетки';
   @override
+  String get softwareType => 'Програма';
+  @override
+  String get projectTypeSoftwareAbout => 'Рішення, версії, роботи та проблеми';
+  @override
+  String get softwareBody => 'Що робить програма, і для кого.';
+  @override
+  String get softwareDecision => 'Рішення';
+  @override
+  String get softwareDecisions => 'Усі рішення';
+  @override
+  String get softwareVersions => 'Версії';
+  @override
+  String get softwareWork => 'Робота';
+  @override
+  String get softwareWorks => 'Роботи';
+  @override
+  String get softwareProblem => 'Проблема';
+  @override
+  String get softwareProblems => 'Проблеми';
+  @override
+  String get softwareTaken => 'Прийнято';
+  @override
+  String get softwareWhy => 'Чому';
+  @override
+  String get softwareProposed => 'Запропоноване';
+  @override
+  String get softwareInForce => 'Чинне';
+  @override
+  String get softwareSuperseded => 'Застаріле';
+  @override
+  String get softwareReplaces => 'Замінює';
+  @override
+  String get softwareReleaseDay => 'День випуску';
+  @override
+  String get softwarePlanned => 'Запланована';
+  @override
+  String get softwareReleased => 'Випущена';
+  @override
+  String get softwareSeverity => 'Серйозність';
+  @override
+  String get softwareSevere => 'Серйозна';
+  @override
+  String get softwareMedium => 'Середня';
+  @override
+  String get softwareMinor => 'Незначна';
+  @override
+  String get softwareOpen => 'Відкрита';
+  @override
+  String get softwareSolved => 'Розв’язана';
+  @override
+  String get softwareRejected => 'Відхилені варіанти';
+  @override
+  String get softwareNews => 'Нове';
+  @override
+  String get softwareRepeat => 'Як повторити';
+  @override
+  String get softwareCause => 'Причина';
+  @override
+  String get softwareOpenProblems => 'Відкриті проблеми';
+  @override
+  String get softwareDecided => 'Чинні рішення';
+  @override
+  String get softwareUnexplained => 'Рішення без пояснення';
+  @override
   String get researchBody => 'Що ви хочете з’ясувати, і чому.';
   @override
   String get researchQuestions => 'Усі питання';

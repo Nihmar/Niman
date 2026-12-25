@@ -6415,6 +6415,70 @@ final class MacedonianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Прашања, извори, експерименти и нацрти';
   @override
+  String get softwareType => 'Софтвер';
+  @override
+  String get projectTypeSoftwareAbout => 'Одлуки, верзии, работи и проблеми';
+  @override
+  String get softwareBody => 'Што прави програмата, и за кого.';
+  @override
+  String get softwareDecision => 'Одлука';
+  @override
+  String get softwareDecisions => 'Одлуки';
+  @override
+  String get softwareVersions => 'Верзии';
+  @override
+  String get softwareWork => 'Работа';
+  @override
+  String get softwareWorks => 'Работи';
+  @override
+  String get softwareProblem => 'Проблем';
+  @override
+  String get softwareProblems => 'Проблеми';
+  @override
+  String get softwareTaken => 'Донесена на';
+  @override
+  String get softwareWhy => 'Зошто';
+  @override
+  String get softwareProposed => 'Предложена';
+  @override
+  String get softwareInForce => 'Во сила';
+  @override
+  String get softwareSuperseded => 'Надмината';
+  @override
+  String get softwareReplaces => 'Заменува';
+  @override
+  String get softwareReleaseDay => 'Ден на излегување';
+  @override
+  String get softwarePlanned => 'Планирана';
+  @override
+  String get softwareReleased => 'Издадена';
+  @override
+  String get softwareSeverity => 'Сериозност';
+  @override
+  String get softwareSevere => 'Сериозен';
+  @override
+  String get softwareMedium => 'Среден';
+  @override
+  String get softwareMinor => 'Лесен';
+  @override
+  String get softwareOpen => 'Отворен';
+  @override
+  String get softwareSolved => 'Решен';
+  @override
+  String get softwareRejected => 'Отфрлени можности';
+  @override
+  String get softwareNews => 'Новости';
+  @override
+  String get softwareRepeat => 'Како да се повтори';
+  @override
+  String get softwareCause => 'Причина';
+  @override
+  String get softwareOpenProblems => 'Отворени проблеми';
+  @override
+  String get softwareDecided => 'Одлуки во сила';
+  @override
+  String get softwareUnexplained => 'Одлуки без причина';
+  @override
   String get researchBody => 'Што сакаш да дознаеш, и зошто.';
   @override
   String get researchQuestions => 'Прашања';

@@ -39,8 +39,8 @@ ones in a folder of theirs.
 **+** at the head of the column, or **New project** on the phone's page, asks
 for:
 
-- **the type** — Novel, [Course](#a-course), [Research](#a-research), a [type of
-  yours](#project-types), or *Empty*: the project note and nothing else;
+- **the type** — Novel, [Course](#a-course), [Research](#a-research),
+  [Software](#a-software), a [type of yours](#project-types), or *Empty*: the project note and nothing else;
 - **the name**, and **the folder** it goes in: the library's projects folder
   (**Settings → Folders and paths → Projects folder**, *Projects* until you
   choose), or another for this one.
@@ -150,8 +150,8 @@ A type is a folder of [templates](templates.md) in `Templates/Projects/`, called
 by its name: `Templates/Projects/Novel/` is the type *Novel*. Each template
 makes one kind of note, the one its own `type:` says.
 
-The **Novel**, [**Course**](#a-course) and [**Research**](#a-research) types come
-with the app. Each is copied into the library, in the language in use, when the first project of it is made.
+The **Novel**, [**Course**](#a-course), [**Research**](#a-research) and
+[**Software**](#a-software) types come with the app. Each is copied into the library, in the language in use, when the first project of it is made.
 From then on it is yours: change it, and an update of Niman does not write over
 it.
 
@@ -203,6 +203,26 @@ the drafts on it.
 
 The [timeline](#the-timeline) has the experiments, from the day they start to the
 one they end, and the days the drafts are due.
+
+### A software
+
+For a program, and above all for why it is as it is.
+
+| Kind | What it says |
+|---|---|
+| **Decision** | the day it was taken, why, whether it is proposed, in force or superseded, and which one it replaces; in the note, the alternatives rejected |
+| **Version** | the day it is out, and whether it is planned, in progress or released |
+| **Work item** | its version, the decisions behind it, and how far it is |
+| **Problem** | how severe it is, the version it is in, and whether it is solved; in the note, how to repeat it and its cause |
+
+The Overview, made of `view` blocks as a course's is, has the last versions, the
+work as a board whose cards are moved from a column to another, the problems still
+open by how severe they are, the decisions in force with their why, and those
+without one. The sheet of a version lists the work and the problems of it.
+
+The [timeline](#the-timeline) has the versions and the decisions. The project note
+has a line for the address of the `repository:`. What takes a line and not a note
+stays in your [to-do list](tasks.md).
 
 ### Changing a type
 

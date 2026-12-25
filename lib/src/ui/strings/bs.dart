@@ -6428,6 +6428,70 @@ final class BosnianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Pitanja, izvori, eksperimenti i nacrti';
   @override
+  String get softwareType => 'Softver';
+  @override
+  String get projectTypeSoftwareAbout => 'Odluke, verzije, poslovi i problemi';
+  @override
+  String get softwareBody => 'Šta program radi, i za koga.';
+  @override
+  String get softwareDecision => 'Odluka';
+  @override
+  String get softwareDecisions => 'Odluke';
+  @override
+  String get softwareVersions => 'Verzije';
+  @override
+  String get softwareWork => 'Posao';
+  @override
+  String get softwareWorks => 'Poslovi';
+  @override
+  String get softwareProblem => 'Problem';
+  @override
+  String get softwareProblems => 'Problemi';
+  @override
+  String get softwareTaken => 'Donesena dana';
+  @override
+  String get softwareWhy => 'Zašto';
+  @override
+  String get softwareProposed => 'Predložena';
+  @override
+  String get softwareInForce => 'Na snazi';
+  @override
+  String get softwareSuperseded => 'Prevaziđena';
+  @override
+  String get softwareReplaces => 'Zamjenjuje';
+  @override
+  String get softwareReleaseDay => 'Dan izlaska';
+  @override
+  String get softwarePlanned => 'Planirana';
+  @override
+  String get softwareReleased => 'Izdana';
+  @override
+  String get softwareSeverity => 'Ozbiljnost';
+  @override
+  String get softwareSevere => 'Ozbiljan';
+  @override
+  String get softwareMedium => 'Srednji';
+  @override
+  String get softwareMinor => 'Lakši';
+  @override
+  String get softwareOpen => 'Otvoren';
+  @override
+  String get softwareSolved => 'Riješen';
+  @override
+  String get softwareRejected => 'Odbačene mogućnosti';
+  @override
+  String get softwareNews => 'Novosti';
+  @override
+  String get softwareRepeat => 'Kako ga ponoviti';
+  @override
+  String get softwareCause => 'Uzrok';
+  @override
+  String get softwareOpenProblems => 'Otvoreni problemi';
+  @override
+  String get softwareDecided => 'Odluke na snazi';
+  @override
+  String get softwareUnexplained => 'Odluke bez razloga';
+  @override
   String get researchBody => 'Šta želiš saznati, i zašto.';
   @override
   String get researchQuestions => 'Pitanja';

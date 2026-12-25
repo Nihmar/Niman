@@ -6375,6 +6375,71 @@ final class IcelandicStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Spurningar, heimildir, tilraunir og drög';
   @override
+  String get softwareType => 'Hugbúnaður';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Ákvarðanir, útgáfur, verk og vandamál';
+  @override
+  String get softwareBody => 'Hvað forritið gerir, og fyrir hvern.';
+  @override
+  String get softwareDecision => 'Ákvörðun';
+  @override
+  String get softwareDecisions => 'Ákvarðanir';
+  @override
+  String get softwareVersions => 'Útgáfur';
+  @override
+  String get softwareWork => 'Verk';
+  @override
+  String get softwareWorks => 'Verkin';
+  @override
+  String get softwareProblem => 'Vandamál';
+  @override
+  String get softwareProblems => 'Vandamálin';
+  @override
+  String get softwareTaken => 'Tekin þann';
+  @override
+  String get softwareWhy => 'Hvers vegna';
+  @override
+  String get softwareProposed => 'Tillaga';
+  @override
+  String get softwareInForce => 'Í gildi';
+  @override
+  String get softwareSuperseded => 'Úrelt';
+  @override
+  String get softwareReplaces => 'Kemur í stað';
+  @override
+  String get softwareReleaseDay => 'Útgáfudagur';
+  @override
+  String get softwarePlanned => 'Fyrirhuguð';
+  @override
+  String get softwareReleased => 'Útgefin';
+  @override
+  String get softwareSeverity => 'Alvarleiki';
+  @override
+  String get softwareSevere => 'Alvarlegt';
+  @override
+  String get softwareMedium => 'Miðlungs';
+  @override
+  String get softwareMinor => 'Smávægilegt';
+  @override
+  String get softwareOpen => 'Opið';
+  @override
+  String get softwareSolved => 'Leyst';
+  @override
+  String get softwareRejected => 'Valkostir sem var hafnað';
+  @override
+  String get softwareNews => 'Nýjungar';
+  @override
+  String get softwareRepeat => 'Hvernig á að endurtaka það';
+  @override
+  String get softwareCause => 'Orsök';
+  @override
+  String get softwareOpenProblems => 'Opin vandamál';
+  @override
+  String get softwareDecided => 'Ákvarðanir í gildi';
+  @override
+  String get softwareUnexplained => 'Ákvarðanir án ástæðu';
+  @override
   String get researchBody => 'Hvað þú vilt komast að, og hvers vegna.';
   @override
   String get researchQuestions => 'Spurningar';

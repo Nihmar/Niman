@@ -6448,6 +6448,71 @@ final class BasqueStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Galderak, iturriak, esperimentuak eta zirriborroak';
   @override
+  String get softwareType => 'Softwarea';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Erabakiak, bertsioak, lanak eta arazoak';
+  @override
+  String get softwareBody => 'Programak zer egiten duen, eta norentzat.';
+  @override
+  String get softwareDecision => 'Erabakia';
+  @override
+  String get softwareDecisions => 'Erabakiak';
+  @override
+  String get softwareVersions => 'Bertsioak';
+  @override
+  String get softwareWork => 'Lana';
+  @override
+  String get softwareWorks => 'Lanak';
+  @override
+  String get softwareProblem => 'Arazoa';
+  @override
+  String get softwareProblems => 'Arazoak';
+  @override
+  String get softwareTaken => 'Hartze-data';
+  @override
+  String get softwareWhy => 'Zergatik';
+  @override
+  String get softwareProposed => 'Proposatua';
+  @override
+  String get softwareInForce => 'Indarrean';
+  @override
+  String get softwareSuperseded => 'Gaindituta';
+  @override
+  String get softwareReplaces => 'Ordezkatzen du';
+  @override
+  String get softwareReleaseDay => 'Argitaratze-data';
+  @override
+  String get softwarePlanned => 'Aurreikusia';
+  @override
+  String get softwareReleased => 'Argitaratua';
+  @override
+  String get softwareSeverity => 'Larritasuna';
+  @override
+  String get softwareSevere => 'Larria';
+  @override
+  String get softwareMedium => 'Ertaina';
+  @override
+  String get softwareMinor => 'Arina';
+  @override
+  String get softwareOpen => 'Irekia';
+  @override
+  String get softwareSolved => 'Konpondua';
+  @override
+  String get softwareRejected => 'Baztertutako aukerak';
+  @override
+  String get softwareNews => 'Berritasunak';
+  @override
+  String get softwareRepeat => 'Nola errepikatu';
+  @override
+  String get softwareCause => 'Arrazoia';
+  @override
+  String get softwareOpenProblems => 'Arazo irekiak';
+  @override
+  String get softwareDecided => 'Indarrean dauden erabakiak';
+  @override
+  String get softwareUnexplained => 'Arrazoirik gabeko erabakiak';
+  @override
   String get researchBody => 'Zer jakin nahi duzun, eta zergatik.';
   @override
   String get researchQuestions => 'Galderak';

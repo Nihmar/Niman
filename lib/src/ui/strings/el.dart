@@ -6575,6 +6575,71 @@ final class GreekStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Ερωτήματα, πηγές, πειράματα και προσχέδια';
   @override
+  String get softwareType => 'Λογισμικό';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Αποφάσεις, εκδόσεις, εργασίες και προβλήματα';
+  @override
+  String get softwareBody => 'Τι κάνει το πρόγραμμα, και για ποιον.';
+  @override
+  String get softwareDecision => 'Απόφαση';
+  @override
+  String get softwareDecisions => 'Αποφάσεις';
+  @override
+  String get softwareVersions => 'Εκδόσεις';
+  @override
+  String get softwareWork => 'Εργασία';
+  @override
+  String get softwareWorks => 'Εργασίες';
+  @override
+  String get softwareProblem => 'Πρόβλημα';
+  @override
+  String get softwareProblems => 'Προβλήματα';
+  @override
+  String get softwareTaken => 'Λήφθηκε στις';
+  @override
+  String get softwareWhy => 'Γιατί';
+  @override
+  String get softwareProposed => 'Προτεινόμενη';
+  @override
+  String get softwareInForce => 'Σε ισχύ';
+  @override
+  String get softwareSuperseded => 'Ξεπερασμένη';
+  @override
+  String get softwareReplaces => 'Αντικαθιστά';
+  @override
+  String get softwareReleaseDay => 'Ημέρα κυκλοφορίας';
+  @override
+  String get softwarePlanned => 'Προγραμματισμένη';
+  @override
+  String get softwareReleased => 'Κυκλοφόρησε';
+  @override
+  String get softwareSeverity => 'Σοβαρότητα';
+  @override
+  String get softwareSevere => 'Σοβαρό';
+  @override
+  String get softwareMedium => 'Μέτριο';
+  @override
+  String get softwareMinor => 'Ελαφρύ';
+  @override
+  String get softwareOpen => 'Ανοιχτό';
+  @override
+  String get softwareSolved => 'Λυμένο';
+  @override
+  String get softwareRejected => 'Εναλλακτικές που απορρίφθηκαν';
+  @override
+  String get softwareNews => 'Τι νέο υπάρχει';
+  @override
+  String get softwareRepeat => 'Πώς επαναλαμβάνεται';
+  @override
+  String get softwareCause => 'Αιτία';
+  @override
+  String get softwareOpenProblems => 'Ανοιχτά προβλήματα';
+  @override
+  String get softwareDecided => 'Αποφάσεις σε ισχύ';
+  @override
+  String get softwareUnexplained => 'Αποφάσεις χωρίς αιτιολογία';
+  @override
   String get researchBody => 'Τι θέλετε να μάθετε, και γιατί.';
   @override
   String get researchQuestions => 'Ερωτήματα';

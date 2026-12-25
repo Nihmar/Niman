@@ -6403,6 +6403,70 @@ final class AlbanianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Pyetje, burime, eksperimente dhe drafte';
   @override
+  String get softwareType => 'Program kompjuterik';
+  @override
+  String get projectTypeSoftwareAbout => 'Vendime, versione, punë dhe probleme';
+  @override
+  String get softwareBody => 'Çfarë bën programi, dhe për kë.';
+  @override
+  String get softwareDecision => 'Vendim';
+  @override
+  String get softwareDecisions => 'Vendimet';
+  @override
+  String get softwareVersions => 'Versionet';
+  @override
+  String get softwareWork => 'Punë';
+  @override
+  String get softwareWorks => 'Punët';
+  @override
+  String get softwareProblem => 'Problem';
+  @override
+  String get softwareProblems => 'Problemet';
+  @override
+  String get softwareTaken => 'Marrë më';
+  @override
+  String get softwareWhy => 'Pse';
+  @override
+  String get softwareProposed => 'I propozuar';
+  @override
+  String get softwareInForce => 'Në fuqi';
+  @override
+  String get softwareSuperseded => 'I kapërcyer';
+  @override
+  String get softwareReplaces => 'Zëvendëson';
+  @override
+  String get softwareReleaseDay => 'Dita e daljes';
+  @override
+  String get softwarePlanned => 'I planifikuar';
+  @override
+  String get softwareReleased => 'I dalë';
+  @override
+  String get softwareSeverity => 'Rëndësia';
+  @override
+  String get softwareSevere => 'I rëndë';
+  @override
+  String get softwareMedium => 'Mesatar';
+  @override
+  String get softwareMinor => 'I lehtë';
+  @override
+  String get softwareOpen => 'I hapur';
+  @override
+  String get softwareSolved => 'I zgjidhur';
+  @override
+  String get softwareRejected => 'Alternativa të hedhura poshtë';
+  @override
+  String get softwareNews => 'Të rejat';
+  @override
+  String get softwareRepeat => 'Si përsëritet';
+  @override
+  String get softwareCause => 'Shkaku';
+  @override
+  String get softwareOpenProblems => 'Probleme të hapura';
+  @override
+  String get softwareDecided => 'Vendime në fuqi';
+  @override
+  String get softwareUnexplained => 'Vendime pa një pse';
+  @override
   String get researchBody => 'Çfarë do të zbulosh, dhe pse.';
   @override
   String get researchQuestions => 'Pyetjet';

@@ -6287,6 +6287,71 @@ final class TurkishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Sorular, kaynaklar, deneyler ve taslaklar';
   @override
+  String get softwareType => 'Yazılım';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Kararlar, sürümler, işler ve sorunlar';
+  @override
+  String get softwareBody => 'Programın ne yaptığı, ve kim için.';
+  @override
+  String get softwareDecision => 'Karar';
+  @override
+  String get softwareDecisions => 'Kararlar';
+  @override
+  String get softwareVersions => 'Sürümler';
+  @override
+  String get softwareWork => 'İş';
+  @override
+  String get softwareWorks => 'İşler';
+  @override
+  String get softwareProblem => 'Sorun';
+  @override
+  String get softwareProblems => 'Sorunlar';
+  @override
+  String get softwareTaken => 'Alındığı gün';
+  @override
+  String get softwareWhy => 'Neden';
+  @override
+  String get softwareProposed => 'Önerildi';
+  @override
+  String get softwareInForce => 'Yürürlükte';
+  @override
+  String get softwareSuperseded => 'Aşıldı';
+  @override
+  String get softwareReplaces => 'Yerine geçtiği';
+  @override
+  String get softwareReleaseDay => 'Çıkış günü';
+  @override
+  String get softwarePlanned => 'Planlandı';
+  @override
+  String get softwareReleased => 'Çıktı';
+  @override
+  String get softwareSeverity => 'Önem';
+  @override
+  String get softwareSevere => 'Ağır';
+  @override
+  String get softwareMedium => 'Orta';
+  @override
+  String get softwareMinor => 'Hafif';
+  @override
+  String get softwareOpen => 'Açık';
+  @override
+  String get softwareSolved => 'Çözüldü';
+  @override
+  String get softwareRejected => 'Elenen seçenekler';
+  @override
+  String get softwareNews => 'Yenilikler';
+  @override
+  String get softwareRepeat => 'Nasıl tekrarlanır';
+  @override
+  String get softwareCause => 'Sebep';
+  @override
+  String get softwareOpenProblems => 'Açık sorunlar';
+  @override
+  String get softwareDecided => 'Yürürlükteki kararlar';
+  @override
+  String get softwareUnexplained => 'Nedeni olmayan kararlar';
+  @override
   String get researchBody => 'Neyi öğrenmek istediğin, ve neden.';
   @override
   String get researchQuestions => 'Sorular';

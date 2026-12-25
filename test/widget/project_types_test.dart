@@ -92,6 +92,7 @@ void main() {
       AppStrings.novelType,
       AppStrings.courseType,
       AppStrings.researchType,
+      AppStrings.softwareType,
       'Saga',
     ]);
     expect(

@@ -6281,6 +6281,70 @@ final class HindiStrings extends Strings {
   @override
   String get projectTypeResearchAbout => 'प्रश्न, स्रोत, प्रयोग और मसौदे';
   @override
+  String get softwareType => 'सॉफ़्टवेयर';
+  @override
+  String get projectTypeSoftwareAbout => 'निर्णय, संस्करण, काम और समस्याएँ';
+  @override
+  String get softwareBody => 'प्रोग्राम क्या करता है, और किसके लिए।';
+  @override
+  String get softwareDecision => 'निर्णय';
+  @override
+  String get softwareDecisions => 'सभी निर्णय';
+  @override
+  String get softwareVersions => 'सभी संस्करण';
+  @override
+  String get softwareWork => 'काम';
+  @override
+  String get softwareWorks => 'सभी काम';
+  @override
+  String get softwareProblem => 'समस्या';
+  @override
+  String get softwareProblems => 'समस्याएँ';
+  @override
+  String get softwareTaken => 'कब लिया गया';
+  @override
+  String get softwareWhy => 'क्यों';
+  @override
+  String get softwareProposed => 'प्रस्तावित';
+  @override
+  String get softwareInForce => 'लागू';
+  @override
+  String get softwareSuperseded => 'पुराना';
+  @override
+  String get softwareReplaces => 'किसकी जगह';
+  @override
+  String get softwareReleaseDay => 'जारी होने का दिन';
+  @override
+  String get softwarePlanned => 'नियोजित';
+  @override
+  String get softwareReleased => 'जारी हुआ';
+  @override
+  String get softwareSeverity => 'गंभीरता';
+  @override
+  String get softwareSevere => 'गंभीर';
+  @override
+  String get softwareMedium => 'मध्यम';
+  @override
+  String get softwareMinor => 'मामूली';
+  @override
+  String get softwareOpen => 'खुली';
+  @override
+  String get softwareSolved => 'सुलझी';
+  @override
+  String get softwareRejected => 'अस्वीकृत विकल्प';
+  @override
+  String get softwareNews => 'नया क्या है';
+  @override
+  String get softwareRepeat => 'इसे कैसे दोहराएँ';
+  @override
+  String get softwareCause => 'कारण';
+  @override
+  String get softwareOpenProblems => 'खुली समस्याएँ';
+  @override
+  String get softwareDecided => 'लागू निर्णय';
+  @override
+  String get softwareUnexplained => 'बिना कारण के निर्णय';
+  @override
   String get researchBody => 'आप क्या जानना चाहते हैं, और क्यों।';
   @override
   String get researchQuestions => 'सभी प्रश्न';

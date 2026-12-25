@@ -6432,6 +6432,71 @@ final class ItalianStrings extends Strings {
   @override
   String get projectTypeResearchAbout => 'Domande, fonti, esperimenti e bozze';
   @override
+  String get softwareType => 'Software';
+  @override
+  String get projectTypeSoftwareAbout =>
+      'Decisioni, versioni, lavori e problemi';
+  @override
+  String get softwareBody => 'Che cosa fa il programma, e per chi.';
+  @override
+  String get softwareDecision => 'Decisione';
+  @override
+  String get softwareDecisions => 'Decisioni';
+  @override
+  String get softwareVersions => 'Versioni';
+  @override
+  String get softwareWork => 'Lavoro';
+  @override
+  String get softwareWorks => 'Lavori';
+  @override
+  String get softwareProblem => 'Problema';
+  @override
+  String get softwareProblems => 'Problemi';
+  @override
+  String get softwareTaken => 'Presa il';
+  @override
+  String get softwareWhy => 'Perché';
+  @override
+  String get softwareProposed => 'Proposta';
+  @override
+  String get softwareInForce => 'In vigore';
+  @override
+  String get softwareSuperseded => 'Superata';
+  @override
+  String get softwareReplaces => 'Sostituisce';
+  @override
+  String get softwareReleaseDay => 'Data di uscita';
+  @override
+  String get softwarePlanned => 'In programma';
+  @override
+  String get softwareReleased => 'Uscita';
+  @override
+  String get softwareSeverity => 'Gravità';
+  @override
+  String get softwareSevere => 'Grave';
+  @override
+  String get softwareMedium => 'Medio';
+  @override
+  String get softwareMinor => 'Lieve';
+  @override
+  String get softwareOpen => 'Aperto';
+  @override
+  String get softwareSolved => 'Risolto';
+  @override
+  String get softwareRejected => 'Alternative scartate';
+  @override
+  String get softwareNews => 'Novità';
+  @override
+  String get softwareRepeat => 'Come si ripete';
+  @override
+  String get softwareCause => 'Causa';
+  @override
+  String get softwareOpenProblems => 'Problemi aperti';
+  @override
+  String get softwareDecided => 'Decisioni in vigore';
+  @override
+  String get softwareUnexplained => 'Decisioni senza un perché';
+  @override
   String get researchBody => 'Che cosa vuoi capire, e perché.';
   @override
   String get researchQuestions => 'Domande';

@@ -11,6 +11,7 @@ import 'package:niman/src/projects/course_type.dart';
 import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/research_type.dart';
+import 'package:niman/src/projects/software_type.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A type: its name, what it is for, and its templates by name.
@@ -36,6 +37,11 @@ List<BuiltInType> builtInTypes() => [
     name: AppStrings.researchType,
     about: AppStrings.projectTypeResearchAbout,
     templates: researchTemplates,
+  ),
+  (
+    name: AppStrings.softwareType,
+    about: AppStrings.projectTypeSoftwareAbout,
+    templates: softwareTemplates,
   ),
 ];
 

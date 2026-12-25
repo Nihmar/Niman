@@ -6383,6 +6383,70 @@ final class HungarianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Kérdések, források, kísérletek és vázlatok';
   @override
+  String get softwareType => 'Szoftver';
+  @override
+  String get projectTypeSoftwareAbout => 'Döntések, verziók, munkák és hibák';
+  @override
+  String get softwareBody => 'Mit csinál a program, és kinek.';
+  @override
+  String get softwareDecision => 'Döntés';
+  @override
+  String get softwareDecisions => 'Döntések';
+  @override
+  String get softwareVersions => 'Verziók';
+  @override
+  String get softwareWork => 'Munka';
+  @override
+  String get softwareWorks => 'Munkák';
+  @override
+  String get softwareProblem => 'Hiba';
+  @override
+  String get softwareProblems => 'Hibák';
+  @override
+  String get softwareTaken => 'Meghozva';
+  @override
+  String get softwareWhy => 'Miért';
+  @override
+  String get softwareProposed => 'Javasolt';
+  @override
+  String get softwareInForce => 'Érvényben';
+  @override
+  String get softwareSuperseded => 'Túlhaladott';
+  @override
+  String get softwareReplaces => 'Felváltja';
+  @override
+  String get softwareReleaseDay => 'Megjelenés napja';
+  @override
+  String get softwarePlanned => 'Tervezett';
+  @override
+  String get softwareReleased => 'Megjelent';
+  @override
+  String get softwareSeverity => 'Súlyosság';
+  @override
+  String get softwareSevere => 'Súlyos';
+  @override
+  String get softwareMedium => 'Közepes';
+  @override
+  String get softwareMinor => 'Enyhe';
+  @override
+  String get softwareOpen => 'Nyitott';
+  @override
+  String get softwareSolved => 'Megoldott';
+  @override
+  String get softwareRejected => 'Elvetett lehetőségek';
+  @override
+  String get softwareNews => 'Újdonságok';
+  @override
+  String get softwareRepeat => 'Hogyan ismételhető meg';
+  @override
+  String get softwareCause => 'Ok';
+  @override
+  String get softwareOpenProblems => 'Nyitott hibák';
+  @override
+  String get softwareDecided => 'Érvényben lévő döntések';
+  @override
+  String get softwareUnexplained => 'Döntések indoklás nélkül';
+  @override
   String get researchBody => 'Mit szeretnél kideríteni, és miért.';
   @override
   String get researchQuestions => 'Kérdések';

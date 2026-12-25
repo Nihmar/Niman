@@ -6417,6 +6417,70 @@ final class SerbianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Питања, извори, експерименти и нацрти';
   @override
+  String get softwareType => 'Софтвер';
+  @override
+  String get projectTypeSoftwareAbout => 'Одлуке, верзије, послови и проблеми';
+  @override
+  String get softwareBody => 'Шта програм ради, и за кога.';
+  @override
+  String get softwareDecision => 'Одлука';
+  @override
+  String get softwareDecisions => 'Одлуке';
+  @override
+  String get softwareVersions => 'Верзије';
+  @override
+  String get softwareWork => 'Посао';
+  @override
+  String get softwareWorks => 'Послови';
+  @override
+  String get softwareProblem => 'Проблем';
+  @override
+  String get softwareProblems => 'Проблеми';
+  @override
+  String get softwareTaken => 'Донета дана';
+  @override
+  String get softwareWhy => 'Зашто';
+  @override
+  String get softwareProposed => 'Предложена';
+  @override
+  String get softwareInForce => 'На снази';
+  @override
+  String get softwareSuperseded => 'Превазиђена';
+  @override
+  String get softwareReplaces => 'Замењује';
+  @override
+  String get softwareReleaseDay => 'Дан изласка';
+  @override
+  String get softwarePlanned => 'Планирана';
+  @override
+  String get softwareReleased => 'Издата';
+  @override
+  String get softwareSeverity => 'Озбиљност';
+  @override
+  String get softwareSevere => 'Озбиљан';
+  @override
+  String get softwareMedium => 'Средњи';
+  @override
+  String get softwareMinor => 'Лакши';
+  @override
+  String get softwareOpen => 'Отворен';
+  @override
+  String get softwareSolved => 'Решен';
+  @override
+  String get softwareRejected => 'Одбачене могућности';
+  @override
+  String get softwareNews => 'Новости';
+  @override
+  String get softwareRepeat => 'Како га поновити';
+  @override
+  String get softwareCause => 'Узрок';
+  @override
+  String get softwareOpenProblems => 'Отворени проблеми';
+  @override
+  String get softwareDecided => 'Одлуке на снази';
+  @override
+  String get softwareUnexplained => 'Одлуке без разлога';
+  @override
   String get researchBody => 'Шта желиш да сазнаш, и зашто.';
   @override
   String get researchQuestions => 'Питања';

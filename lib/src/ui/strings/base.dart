@@ -3363,6 +3363,40 @@ abstract base class Strings {
   /// The Research type (#1604): its templates are written in these.
   String get researchType;
   String get projectTypeResearchAbout;
+
+  /// The Software type (#1604): its templates are written in these.
+  String get softwareType;
+  String get projectTypeSoftwareAbout;
+  String get softwareBody;
+  String get softwareDecision;
+  String get softwareDecisions;
+  String get softwareVersions;
+  String get softwareWork;
+  String get softwareWorks;
+  String get softwareProblem;
+  String get softwareProblems;
+  String get softwareTaken;
+  String get softwareWhy;
+  String get softwareProposed;
+  String get softwareInForce;
+  String get softwareSuperseded;
+  String get softwareReplaces;
+  String get softwareReleaseDay;
+  String get softwarePlanned;
+  String get softwareReleased;
+  String get softwareSeverity;
+  String get softwareSevere;
+  String get softwareMedium;
+  String get softwareMinor;
+  String get softwareOpen;
+  String get softwareSolved;
+  String get softwareRejected;
+  String get softwareNews;
+  String get softwareRepeat;
+  String get softwareCause;
+  String get softwareOpenProblems;
+  String get softwareDecided;
+  String get softwareUnexplained;
   String get researchBody;
   String get researchQuestions;
   String get researchSource;
