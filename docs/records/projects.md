@@ -551,8 +551,11 @@ and is followed upwards, so a series can be part of a wider one. What is shared
 is every kind of note but the scenes, the Manuscript and the project note. A
 shared note is written nowhere in the book, and its sheet is that of the type of
 the series: a series of no type has characters without fields. *Part of* is in
-*New project*; for a project that is there already the property is written by
-hand. The books are in the order of their names. Dates of a book with another
+*New project* and in the head of the Overview. The order of the books is a list of
+links in the series' note, `parts:`, as the order of the scenes is in the
+Manuscript: a number in every book would rewrite many notes to move one. It puts
+in order and nothing else; what makes a book part of a series is its own
+`part_of:`. Dates of a book with another
 calendar are converted where that calendar says a day the two have in common, and
 written back in the calendar of their note.
 

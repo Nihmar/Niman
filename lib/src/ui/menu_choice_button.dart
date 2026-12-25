@@ -32,6 +32,8 @@ final class MenuChoiceButton<T> extends StatelessWidget {
     required this.options,
     required this.onChanged,
     this.decoration,
+    this.tooltip = '',
+    this.child,
     this.menuMaxHeight,
     this.itemKey,
     super.key,
@@ -49,6 +51,12 @@ final class MenuChoiceButton<T> extends StatelessWidget {
   /// The field's frame, where this is a form's field; null draws it inline.
   final InputDecoration? decoration;
 
+  /// What the button is for, where nothing beside it says so.
+  final String tooltip;
+
+  /// What the button shows in the place of [value]'s label.
+  final Widget? child;
+
   /// How tall the menu may grow before it scrolls; null lets it take the
   /// window's height.
   final double? menuMaxHeight;
@@ -65,7 +73,7 @@ final class MenuChoiceButton<T> extends StatelessWidget {
     // reads a null pick as no pick, and null is often a choice here
     // ("the same as the app's").
     return PopupMenuButton<int>(
-      tooltip: '',
+      tooltip: tooltip,
       initialValue: current < 0 ? null : current,
       onSelected: (index) => onChanged(options[index].$1),
       constraints: menuMaxHeight == null
@@ -108,7 +116,9 @@ final class MenuChoiceButton<T> extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (label != null)
+                if (child case final child?)
+                  Flexible(child: child)
+                else if (label != null)
                   Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
                 Icon(Icons.arrow_drop_down, color: theme.colorScheme.onSurface),
               ],

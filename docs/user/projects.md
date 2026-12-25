@@ -107,9 +107,10 @@ then every new project starts with them.
 
 ## A series
 
-A project can be **part of** another: a book of its series. *Part of* in *New
-project* says which, and so does this line in the project note of a book that is
-there already:
+A project can be **part of** another: a book of its series. *Part of* says which:
+in *New project*, and under the name of a project in its Overview, where an arrow
+chooses another or none (it is there when the library has other projects). It is
+this line of the project note:
 
 ```yaml
 part_of: "[[The Orsa Cycle]]"
@@ -128,11 +129,14 @@ it is the line that counts, not the place.
   with the name of the book.
 - **The calendars** too: a book whose note names no `calendar:` is dated by the
   main calendar of the series.
-- **The Overview of the series** has its books, in the order of their names, with
-  the words of each against its own goal; its words are those of all of them. The
+- **The Overview of the series** has its books, with the words of each against its
+  own goal; its words are those of all of them. Drag a book by its handle to put
+  it in its place: the order is in the note of the series, in `parts:`, and a book
+  it does not name comes after the others, by name. The
   Overview of a book says what it is part of, and lists the characters of the
   series that are in its scenes.
-- **The timeline of the series** shows the days of all its books together, and
+- **The timeline of the series** shows the days of all its books together, told
+  in that order, and
   that of a book has the dated events of the series among its own. A book with a
   main calendar of its own is there only if that calendar says which day of the
   series' it starts on.

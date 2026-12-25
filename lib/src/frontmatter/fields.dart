@@ -82,7 +82,8 @@ abstract interface class FieldSource {
   /// Every key in use, most declared first (ties alphabetical).
   Future<List<FieldKeyCount>> fieldKeys();
 
-  /// Every value of [key], with the note holding it, in path order: the
+  /// Every value of [key], with the note holding it, in path order and, in a
+  /// note, in the order it has them: the
   /// notes that name the file they annotate (#284) ask it of `annotates`.
   Future<List<({Note note, String value})>> fieldValues(String key);
 
@@ -267,7 +268,11 @@ final class FieldRepo implements FieldSource {
                 innerJoin(fields, fields.noteId.equalsExp(notes.id)),
               ])
               ..where(fields.key.equals(key.trim().toLowerCase()))
-              ..orderBy([OrderingTerm.asc(notes.path)]))
+              // The rows are written in the order the note has them.
+              ..orderBy([
+                OrderingTerm.asc(notes.path),
+                OrderingTerm.asc(fields.rowId),
+              ]))
             .get();
     return [
       for (final row in rows)

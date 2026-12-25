@@ -8,6 +8,7 @@ import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/ui/kinds/kanban/kanban_query_store.dart';
 import 'package:niman/src/ui/projects/overview/overview_parts.dart';
+import 'package:niman/src/ui/projects/overview/overview_series.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_block_parts.dart';
@@ -262,10 +263,7 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
     ),
     ViewShow.projects => Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
-      child: OverviewProjects(
-        overview: answer.overview!,
-        onOpen: _sheets.openNote,
-      ),
+      child: OverviewProjects(overview: answer.overview!, sheets: _sheets),
     ),
     ViewShow.chapters => Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
