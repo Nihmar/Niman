@@ -4609,9 +4609,9 @@ final class SlovakStrings extends Strings {
       'túto.';
   @override
   String get tourPlacesBody =>
-      'Domov, Poznámky, Úlohy, Denník, Knihy a Štúdium, každé so svojím '
-      'názvom. Pravý klik na jedno otvorí jeho ponuku: otvoriť ho vedľa '
-      'poznámok, alebo ho skryť z panela.';
+      'Domov, Poznámky, Úlohy, Denník, Knihy, Štúdium, Projekty a '
+      'Štatistiky, každé so svojím názvom. Pravý klik na jedno otvorí '
+      'jeho ponuku: otvoriť ho vedľa poznámok, alebo ho skryť z panela.';
   @override
   String get tourBarBody =>
       'Štyri miesta, ktoré používaš najviac; vyberajú ich Nastavenia → '

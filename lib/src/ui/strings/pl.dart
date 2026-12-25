@@ -4693,9 +4693,9 @@ final class PolishStrings extends Strings {
       'katalog i zamyka tę.';
   @override
   String get tourPlacesBody =>
-      'Start, Notatki, Do zrobienia, Dziennik, Książki i Nauka, każde z '
-      'własną nazwą. Prawy klik na jednym otwiera jego menu: otwórz je '
-      'obok notatek albo ukryj z paska.';
+      'Start, Notatki, Do zrobienia, Dziennik, Książki, Nauka, Projekty '
+      'i Statystyki, każde z własną nazwą. Prawy klik na jednym otwiera '
+      'jego menu: otwórz je obok notatek albo ukryj z paska.';
   @override
   String get tourBarBody =>
       'Cztery miejsca, których używasz najczęściej; wybierają je '

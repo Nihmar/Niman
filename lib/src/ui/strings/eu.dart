@@ -4630,9 +4630,10 @@ final class BasqueStrings extends Strings {
       'du, karpeta bat inportatzen du eta hau ixten du.';
   @override
   String get tourPlacesBody =>
-      'Hasiera, Oharrak, Egin beharrekoa, Egunkaria, Liburuak eta '
-      'Ikasketa, bakoitza bere izenarekin. Eskuineko klikak bat irekitzen '
-      'du bere menua: ireki zure oharren alboan, edo ezkutatu barratik.';
+      'Hasiera, Oharrak, Egin beharrekoa, Egunkaria, Liburuak, Ikasketa, '
+      'Proiektuak eta Estatistikak, bakoitza bere izenarekin. Eskuineko '
+      'klikak bat irekitzen du bere menua: ireki zure oharren alboan, '
+      'edo ezkutatu barratik.';
   @override
   String get tourBarBody =>
       'Gehien erabiltzen dituzun lau lekuak; Ezarpenak → Nabigazioa '

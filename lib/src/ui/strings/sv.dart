@@ -4602,10 +4602,10 @@ final class SwedishStrings extends Strings {
       'mapp och stänger det här.';
   @override
   String get tourPlacesBody =>
-      'Hem, Anteckningar, Att göra, Dagbok, Böcker och Studera, var och '
-      'en med sitt namn. Ett högerklick på en plats öppnar dess meny: '
-      'öppna den vid sidan av dina anteckningar, eller dölj den från '
-      'fältet.';
+      'Hem, Anteckningar, Att göra, Dagbok, Böcker, Studera, Projekt och '
+      'Statistik, var och en med sitt namn. Ett högerklick på en plats '
+      'öppnar dess meny: öppna den vid sidan av dina anteckningar, eller '
+      'dölj den från fältet.';
   @override
   String get tourBarBody =>
       'De fyra platser du använder mest; Inställningar → Navigering '

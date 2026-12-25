@@ -4037,8 +4037,8 @@ final class ChineseStrings extends Strings {
       '导入文件夹，或关闭当前文库。';
   @override
   String get tourPlacesBody =>
-      '主页、笔记、待办、日记、书籍和学习，各有各的名字。右键点击其中一个会'
-      '打开它的菜单：在笔记旁边打开，或从侧栏隐藏。';
+      '主页、笔记、待办、日记、书籍、学习、项目和统计，各有各的名字。右'
+      '键点击其中一个会打开它的菜单：在笔记旁边打开，或从侧栏隐藏。';
   @override
   String get tourBarBody => '你最常用的四个位置，在“设置 → 导航”中选择。其余的在“更多”里。';
   @override

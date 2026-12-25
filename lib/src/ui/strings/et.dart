@@ -4518,9 +4518,9 @@ final class EstonianStrings extends Strings {
       'näitab sünkroonimist, impordib kausta ja sulgeb selle.';
   @override
   String get tourPlacesBody =>
-      'Avaleht, Märkmed, Ülesanded, Päevik, Raamatud ja Õppimine, igaüks '
-      'oma nimega. Paremklõps ühel avab selle menüü: ava see märkmete '
-      'kõrval või peida see ribalt.';
+      'Avaleht, Märkmed, Ülesanded, Päevik, Raamatud, Õppimine, '
+      'Projektid ja Statistika, igaüks oma nimega. Paremklõps ühel avab '
+      'selle menüü: ava see märkmete kõrval või peida see ribalt.';
   @override
   String get tourBarBody =>
       'Neli kohta, mida kasutad kõige rohkem; need valib Seaded → '

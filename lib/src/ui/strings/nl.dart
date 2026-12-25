@@ -4660,9 +4660,10 @@ final class DutchStrings extends Strings {
       'een map en sluit deze.';
   @override
   String get tourPlacesBody =>
-      'Start, Notities, Te doen, Dagboek, Boeken en Studeren, elk met '
-      'zijn naam. Een rechtsklik op een plaats opent het menu: ernaast '
-      'openen bij je notities, of verbergen in de balk.';
+      'Start, Notities, Te doen, Dagboek, Boeken, Studeren, Projecten en '
+      'Statistieken, elk met zijn naam. Een rechtsklik op een plaats '
+      'opent het menu: ernaast openen bij je notities, of verbergen in '
+      'de balk.';
   @override
   String get tourBarBody =>
       'De vier plaatsen die je het meest gebruikt; Instellingen → '

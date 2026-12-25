@@ -4700,9 +4700,10 @@ final class GermanStrings extends Strings {
       'Ordner und schließt diese.';
   @override
   String get tourPlacesBody =>
-      'Start, Notizen, Aufgaben, Tagebuch, Bücher und Lernen, jeweils mit '
-      'Namen. Ein Rechtsklick auf einen öffnet sein Menü: neben deinen '
-      'Notizen zeigen oder aus der Leiste ausblenden.';
+      'Start, Notizen, Aufgaben, Tagebuch, Bücher, Lernen, Projekte und '
+      'Statistik, jeweils mit Namen. Ein Rechtsklick auf einen öffnet '
+      'sein Menü: neben deinen Notizen zeigen oder aus der Leiste '
+      'ausblenden.';
   @override
   String get tourBarBody =>
       'Die vier Orte, die du am meisten nutzt; Einstellungen → Navigation '

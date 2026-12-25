@@ -4609,9 +4609,9 @@ final class GalicianStrings extends Strings {
       'pecha esta.';
   @override
   String get tourPlacesBody =>
-      'Inicio, Notas, Por facer, Diario, Libros e Estudo, cada un co seu '
-      'nome. Un clic dereito nun deles abre o seu menú: abrilo ao lado '
-      'das túas notas, ou agochalo da barra.';
+      'Inicio, Notas, Por facer, Diario, Libros, Estudo, Proxectos e '
+      'Estatísticas, cada un co seu nome. Un clic dereito nun deles abre '
+      'o seu menú: abrilo ao lado das túas notas, ou agochalo da barra.';
   @override
   String get tourBarBody =>
       'Os catro lugares que máis usas; Configuración → Navegación '

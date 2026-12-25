@@ -4542,9 +4542,10 @@ final class LatvianStrings extends Strings {
       'bibliotēku, parāda sinhronizāciju, importē mapi un aizver šo.';
   @override
   String get tourPlacesBody =>
-      'Sākums, Piezīmes, Uzdevumi, Dienasgrāmata, Grāmatas un Mācības, '
-      'katrs ar savu nosaukumu. Labais klikšķis uz viena atver tā '
-      'izvēlni: atver to blakus piezīmēm vai paslēp no joslas.';
+      'Sākums, Piezīmes, Uzdevumi, Dienasgrāmata, Grāmatas, Mācības, '
+      'Projekti un Statistika, katrs ar savu nosaukumu. Labais klikšķis '
+      'uz viena atver tā izvēlni: atver to blakus piezīmēm vai paslēp no '
+      'joslas.';
   @override
   String get tourBarBody =>
       'Četras vietas, ko lieto visvairāk; tās izvēlas Iestatījumi → '

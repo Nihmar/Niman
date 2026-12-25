@@ -4617,9 +4617,10 @@ final class PortugueseStrings extends Strings {
       'fecha esta.';
   @override
   String get tourPlacesBody =>
-      'Início, Notas, Tarefas, Diário, Livros e Estudo, cada um com o seu '
-      'nome. Um clique direito num deles abre o seu menu: abri-lo ao lado '
-      'das tuas notas, ou ocultá-lo da barra.';
+      'Início, Notas, Tarefas, Diário, Livros, Estudo, Projetos e '
+      'Estatísticas, cada um com o seu nome. Um clique direito num deles '
+      'abre o seu menu: abri-lo ao lado das tuas notas, ou ocultá-lo da '
+      'barra.';
   @override
   String get tourBarBody =>
       'Os quatro lugares que mais usas; Configurações → Navegação '

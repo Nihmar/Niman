@@ -4523,9 +4523,9 @@ final class EnglishStrings extends Strings {
       'one.';
   @override
   String get tourPlacesBody =>
-      'Home, Notes, Todo, Journal, Books and Study, each with its name. A '
-      'right click on one opens its menu: show it beside your notes, or '
-      'hide it from the rail.';
+      'Home, Notes, Todo, Journal, Books, Study, Projects and '
+      'Statistics, each with its name. A right click on one opens its '
+      'menu: show it beside your notes, or hide it from the rail.';
   @override
   String get tourBarBody =>
       'The four places you use most; Settings → Navigation chooses them. '

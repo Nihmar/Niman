@@ -4609,9 +4609,9 @@ final class SlovenianStrings extends Strings {
       'drugo knjižnico, pokaže sinhronizacijo, uvozi mapo in zapre to.';
   @override
   String get tourPlacesBody =>
-      'Domov, Zapiski, Naloge, Dnevnik, Knjige in Učenje, vsako s svojim '
-      'imenom. Desni klik na eno odpre njen meni: odpri jo ob zapiskih '
-      'ali jo skrij iz vrstice.';
+      'Domov, Zapiski, Naloge, Dnevnik, Knjige, Učenje, Projekti in '
+      'Statistika, vsako s svojim imenom. Desni klik na eno odpre njen '
+      'meni: odpri jo ob zapiskih ali jo skrij iz vrstice.';
   @override
   String get tourBarBody =>
       'Štiri mesta, ki jih uporabljaš največ; izbereš jih v Nastavitve → '

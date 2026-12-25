@@ -4739,9 +4739,10 @@ final class FrenchStrings extends Strings {
       'dossier et ferme celle-ci.';
   @override
   String get tourPlacesBody =>
-      'Accueil, Notes, Tâches, Journal, Livres et Révision, chacun avec '
-      "son nom. Un clic droit sur l'un d'eux ouvre son menu : l'afficher "
-      'à côté de vos notes, ou le masquer de la barre.';
+      'Accueil, Notes, Tâches, Journal, Livres, Révision, Projets et '
+      "Statistiques, chacun avec son nom. Un clic droit sur l'un d'eux "
+      "ouvre son menu : l'afficher à côté de vos notes, ou le masquer de "
+      'la barre.';
   @override
   String get tourBarBody =>
       'Les quatre lieux que vous utilisez le plus ; Paramètres → '

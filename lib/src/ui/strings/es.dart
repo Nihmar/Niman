@@ -4649,9 +4649,9 @@ final class SpanishStrings extends Strings {
       'carpeta y cierra esta.';
   @override
   String get tourPlacesBody =>
-      'Inicio, Notas, Tareas, Diario, Libros y Estudio, cada uno con su '
-      'nombre. Un clic derecho en uno abre su menú: abrirlo al lado de '
-      'tus notas, o ocultarlo de la barra.';
+      'Inicio, Notas, Tareas, Diario, Libros, Estudio, Proyectos y '
+      'Estadísticas, cada uno con su nombre. Un clic derecho en uno abre '
+      'su menú: abrirlo al lado de tus notas, o ocultarlo de la barra.';
   @override
   String get tourBarBody =>
       'Los cuatro lugares que más usas; Ajustes → Navegación los elige. '

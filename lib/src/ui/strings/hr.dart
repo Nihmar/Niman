@@ -4667,9 +4667,9 @@ final class CroatianStrings extends Strings {
       'zatvara ovu.';
   @override
   String get tourPlacesBody =>
-      'Početna, Bilješke, Zadaci, Dnevnik, Knjige i Učenje, svako sa '
-      'svojim imenom. Desni klik na jedno otvara njegov izbornik: otvori '
-      'ga uz bilješke ili ga sakrij iz trake.';
+      'Početna, Bilješke, Zadaci, Dnevnik, Knjige, Učenje, Projekti i '
+      'Statistika, svako sa svojim imenom. Desni klik na jedno otvara '
+      'njegov izbornik: otvori ga uz bilješke ili ga sakrij iz trake.';
   @override
   String get tourBarBody =>
       'Četiri mjesta koja najviše koristiš; biraju se u Postavke → '

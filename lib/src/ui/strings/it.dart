@@ -4634,9 +4634,10 @@ final class ItalianStrings extends Strings {
       'cartella e chiude questa.';
   @override
   String get tourPlacesBody =>
-      'Home, Note, Attività, Diario, Libri e Studio, ognuno con il suo '
-      'nome. Un clic destro su uno apre il suo menu: aprirlo di lato alle '
-      'tue note, o nasconderlo dalla barra.';
+      'Home, Note, Attività, Diario, Libri, Studio, Progetti e '
+      'Statistiche, ognuno con il suo nome. Un clic destro su uno apre '
+      'il suo menu: aprirlo di lato alle tue note, o nasconderlo dalla '
+      'barra.';
   @override
   String get tourBarBody =>
       'I quattro luoghi che usi di più; Impostazioni → Navigazione li '

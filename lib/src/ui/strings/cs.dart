@@ -4592,9 +4592,9 @@ final class CzechStrings extends Strings {
       'zavře tuto.';
   @override
   String get tourPlacesBody =>
-      'Domů, Poznámky, K udělání, Deník, Knihy a Studium, každé se svým '
-      'názvem. Pravé kliknutí na jedno otevře jeho nabídku: otevřít ho '
-      'vedle poznámek, nebo ho skrýt z lišty.';
+      'Domů, Poznámky, K udělání, Deník, Knihy, Studium, Projekty a '
+      'Statistiky, každé se svým názvem. Pravé kliknutí na jedno otevře '
+      'jeho nabídku: otevřít ho vedle poznámek, nebo ho skrýt z lišty.';
   @override
   String get tourBarBody =>
       'Čtyři místa, která používáš nejvíc; vybírá je Nastavení → '

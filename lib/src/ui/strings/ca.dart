@@ -4652,9 +4652,10 @@ final class CatalanStrings extends Strings {
       'carpeta i tanca aquesta.';
   @override
   String get tourPlacesBody =>
-      'Inici, Notes, Per fer, Diari, Llibres i Estudi, cadascun amb el '
-      'seu nom. Un clic dret en un d’ells obre el seu menú: obrir-lo al '
-      'costat de les teves notes, o amagar-lo de la barra.';
+      'Inici, Notes, Per fer, Diari, Llibres, Estudi, Projectes i '
+      'Estadístiques, cadascun amb el seu nom. Un clic dret en un d’ells '
+      'obre el seu menú: obrir-lo al costat de les teves notes, o '
+      'amagar-lo de la barra.';
   @override
   String get tourBarBody =>
       'Els quatre llocs que més fas servir; Configuració → Navegació els '

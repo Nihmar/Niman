@@ -4562,9 +4562,10 @@ final class NorwegianStrings extends Strings {
       'lukker dette.';
   @override
   String get tourPlacesBody =>
-      'Hjem, Notater, Å gjøre, Dagbok, Bøker og Studer, hver med sitt '
-      'navn. Et høyreklikk på et sted åpner menyen: åpne det ved siden av '
-      'notatene dine, eller skjul det fra linjen.';
+      'Hjem, Notater, Å gjøre, Dagbok, Bøker, Studer, Prosjekter og '
+      'Statistikk, hver med sitt navn. Et høyreklikk på et sted åpner '
+      'menyen: åpne det ved siden av notatene dine, eller skjul det fra '
+      'linjen.';
   @override
   String get tourBarBody =>
       'De fire stedene du bruker mest; Innstillinger → Navigasjon velger '

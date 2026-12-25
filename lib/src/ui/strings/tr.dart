@@ -4502,9 +4502,9 @@ final class TurkishStrings extends Strings {
       'açar, eşitlemeyi gösterir, bir klasör içe aktarır ve bunu kapatır.';
   @override
   String get tourPlacesBody =>
-      'Ana sayfa, Notlar, Görevler, Günlük, Kitaplar ve Çalışma, her biri '
-      'kendi adıyla. Birine sağ tıklamak menüsünü açar: notlarının '
-      'yanında aç ya da çubuktan gizle.';
+      'Ana sayfa, Notlar, Görevler, Günlük, Kitaplar, Çalışma, Projeler '
+      've İstatistikler, her biri kendi adıyla. Birine sağ tıklamak '
+      'menüsünü açar: notlarının yanında aç ya da çubuktan gizle.';
   @override
   String get tourBarBody =>
       'En çok kullandığın dört yer; bunları Ayarlar → Gezinme seçer. '

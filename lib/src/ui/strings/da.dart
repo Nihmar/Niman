@@ -4556,9 +4556,10 @@ final class DanishStrings extends Strings {
       'lukker dette.';
   @override
   String get tourPlacesBody =>
-      'Hjem, Noter, At gøre, Dagbog, Bøger og Studér, hver med sit navn. '
-      'Et højreklik på et sted åbner dets menu: åbn det ved siden af dine '
-      'noter, eller skjul det fra bjælken.';
+      'Hjem, Noter, At gøre, Dagbog, Bøger, Studér, Projekter og '
+      'Statistik, hver med sit navn. Et højreklik på et sted åbner dets '
+      'menu: åbn det ved siden af dine noter, eller skjul det fra '
+      'bjælken.';
   @override
   String get tourBarBody =>
       'De fire steder du bruger mest; Indstillinger → Navigation vælger '

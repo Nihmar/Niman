@@ -4593,9 +4593,10 @@ final class IcelandicStrings extends Strings {
       'bókasafn, sýnir samstillinguna, flytur inn möppu og lokar þessu.';
   @override
   String get tourPlacesBody =>
-      'Heim, Minnispunktar, Verkefni, Dagbók, Bækur og Nám, hvert með '
-      'sínu nafni. Hægrismellur á einn opnar valmynd hans: opna hann til '
-      'hliðar við minnispunktana þína eða fela hann úr stikunni.';
+      'Heim, Minnispunktar, Verkefni, Dagbók, Bækur, Nám, Verkefni og '
+      'Tölfræði, hvert með sínu nafni. Hægrismellur á einn opnar valmynd '
+      'hans: opna hann til hliðar við minnispunktana þína eða fela hann '
+      'úr stikunni.';
   @override
   String get tourBarBody =>
       'Staðirnir fjórir sem þú notar mest; Stillingar → Leiðsögn velur '

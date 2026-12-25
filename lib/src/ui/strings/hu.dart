@@ -4580,9 +4580,10 @@ final class HungarianStrings extends Strings {
       'bezárja ezt.';
   @override
   String get tourPlacesBody =>
-      'Kezdőlap, Jegyzetek, Teendők, Napló, Könyvek és Tanulás, mind a '
-      'saját nevével. Jobb kattintás az egyiken megnyitja a menüjét: '
-      'nyisd meg a jegyzeteid mellett, vagy rejtsd el a sávból.';
+      'Kezdőlap, Jegyzetek, Teendők, Napló, Könyvek, Tanulás, Projektek '
+      'és Statisztika, mind a saját nevével. Jobb kattintás az egyiken '
+      'megnyitja a menüjét: nyisd meg a jegyzeteid mellett, vagy rejtsd '
+      'el a sávból.';
   @override
   String get tourBarBody =>
       'A négy hely, amelyet a leggyakrabban használsz; a Beállítások → '

@@ -4633,9 +4633,10 @@ final class LithuanianStrings extends Strings {
       'šią.';
   @override
   String get tourPlacesBody =>
-      'Pradžia, Užrašai, Užduotys, Dienoraštis, Knygos ir Mokymasis, '
-      'kiekvienas su savo pavadinimu. Dešinysis paspaudimas ant vieno '
-      'atveria jo meniu: atverk jį šalia užrašų arba paslėpk iš juostos.';
+      'Pradžia, Užrašai, Užduotys, Dienoraštis, Knygos, Mokymasis, '
+      'Projektai ir Statistika, kiekvienas su savo pavadinimu. Dešinysis '
+      'paspaudimas ant vieno atveria jo meniu: atverk jį šalia užrašų '
+      'arba paslėpk iš juostos.';
   @override
   String get tourBarBody =>
       'Keturios vietos, kurias naudoji dažniausiai; jas parenka '

@@ -4681,9 +4681,10 @@ final class RomanianStrings extends Strings {
       'aceasta.';
   @override
   String get tourPlacesBody =>
-      'Acasă, Note, De făcut, Jurnal, Cărți și Studiu, fiecare cu numele '
-      'lui. Un clic dreapta pe unul deschide meniul lui: deschide-l lângă '
-      'notele tale sau ascunde-l din bară.';
+      'Acasă, Note, De făcut, Jurnal, Cărți, Studiu, Proiecte și '
+      'Statistici, fiecare cu numele lui. Un clic dreapta pe unul '
+      'deschide meniul lui: deschide-l lângă notele tale sau ascunde-l '
+      'din bară.';
   @override
   String get tourBarBody =>
       'Cele patru locuri pe care le folosești cel mai mult; le alege '

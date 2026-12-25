@@ -4605,9 +4605,10 @@ final class AlbanianStrings extends Strings {
       'mbyll këtë.';
   @override
   String get tourPlacesBody =>
-      'Kreu, Shënimet, Detyrat, Ditari, Libra dhe Studim, secili me emrin '
-      'e vet. Një klikim i djathtë mbi njërin hap menunë e tij: hapeni '
-      'pranë shënimeve të tua, ose fshihe nga shiriti.';
+      'Kreu, Shënimet, Detyrat, Ditari, Libra, Studim, Projektet dhe '
+      'Statistika, secili me emrin e vet. Një klikim i djathtë mbi '
+      'njërin hap menunë e tij: hapeni pranë shënimeve të tua, ose '
+      'fshihe nga shiriti.';
   @override
   String get tourBarBody =>
       'Katër vendet që përdor më shumë; i zgjedh Vendosjet → Navigimi. Të '

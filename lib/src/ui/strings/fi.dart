@@ -4602,9 +4602,10 @@ final class FinnishStrings extends Strings {
       'kirjaston, näyttää synkronoinnin, tuo kansion ja sulkee tämän.';
   @override
   String get tourPlacesBody =>
-      'Koti, Muistiinpanot, Tehtävät, Päiväkirja, Kirjat ja Opiskelu, '
-      'kukin omalla nimellään. Hiiren kakkospainike avaa paikan valikon: '
-      'avaa se muistiinpanojesi viereen tai piilota se palkista.';
+      'Koti, Muistiinpanot, Tehtävät, Päiväkirja, Kirjat, Opiskelu, '
+      'Projektit ja Tilastot, kukin omalla nimellään. Hiiren '
+      'kakkospainike avaa paikan valikon: avaa se muistiinpanojesi '
+      'viereen tai piilota se palkista.';
   @override
   String get tourBarBody =>
       'Neljä eniten käyttämääsi paikkaa; Asetukset → Navigointi valitsee '
