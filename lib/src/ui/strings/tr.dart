@@ -6415,6 +6415,18 @@ final class TurkishStrings extends Strings {
   @override
   String get timelineChanged => 'Yapılmadı: not değişmiş. Yeniden deneyin.';
   @override
+  String get timelineBoth => 'Kronoloji ve olay örgüsü';
+  @override
+  String get timelinePresent => 'Orada';
+  @override
+  String get timelineTwice => 'Aynı anda iki sahnede';
+  @override
+  String get timelineSetTime => 'Saat belirle';
+  @override
+  String get timelineRows => 'Satırlar…';
+  @override
+  String get timelineAllRows => 'Tümü';
+  @override
   String get novelUntil => 'Şu güne kadar';
   @override
   String get novelWhen => 'Ne zaman';

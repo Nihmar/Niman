@@ -6575,6 +6575,18 @@ final class BasqueStrings extends Strings {
   @override
   String get timelineChanged => 'Ez da egin: oharra aldatu da. Saiatu berriro.';
   @override
+  String get timelineBoth => 'Kronologia eta trama';
+  @override
+  String get timelinePresent => 'Bertan';
+  @override
+  String get timelineTwice => 'Bi eszenatan batera';
+  @override
+  String get timelineSetTime => 'Ezarri ordua';
+  @override
+  String get timelineRows => 'Errenkadak…';
+  @override
+  String get timelineAllRows => 'Guztiak';
+  @override
   String get novelUntil => 'Noiz arte';
   @override
   String get novelWhen => 'Noiz';

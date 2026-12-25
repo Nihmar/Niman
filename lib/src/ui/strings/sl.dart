@@ -6518,6 +6518,18 @@ final class SlovenianStrings extends Strings {
   String get timelineChanged =>
       'Ni izvedeno: zapisek se je spremenil. Poskusite znova.';
   @override
+  String get timelineBoth => 'Kronologija in zgodba';
+  @override
+  String get timelinePresent => 'Prisoten';
+  @override
+  String get timelineTwice => 'V dveh prizorih hkrati';
+  @override
+  String get timelineSetTime => 'Nastavi uro';
+  @override
+  String get timelineRows => 'Vrstice…';
+  @override
+  String get timelineAllRows => 'Vse';
+  @override
   String get novelUntil => 'Do';
   @override
   String get novelWhen => 'Kdaj';

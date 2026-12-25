@@ -6504,6 +6504,18 @@ final class IcelandicStrings extends Strings {
   String get timelineChanged =>
       'Ekki gert: minnismiðinn hefur breyst. Reyndu aftur.';
   @override
+  String get timelineBoth => 'Atburðarás og flétta';
+  @override
+  String get timelinePresent => 'Viðstödd';
+  @override
+  String get timelineTwice => 'Í tveimur senum í einu';
+  @override
+  String get timelineSetTime => 'Setja tíma';
+  @override
+  String get timelineRows => 'Raðir…';
+  @override
+  String get timelineAllRows => 'Allar';
+  @override
   String get novelUntil => 'Þar til';
   @override
   String get novelWhen => 'Hvenær';

@@ -6527,6 +6527,18 @@ final class SwedishStrings extends Strings {
   String get timelineChanged =>
       'Inte utfört: anteckningen har ändrats. Försök igen.';
   @override
+  String get timelineBoth => 'Kronologi och intrig';
+  @override
+  String get timelinePresent => 'Närvarande';
+  @override
+  String get timelineTwice => 'I två scener samtidigt';
+  @override
+  String get timelineSetTime => 'Ange en tid';
+  @override
+  String get timelineRows => 'Rader…';
+  @override
+  String get timelineAllRows => 'Alla';
+  @override
   String get novelUntil => 'Till';
   @override
   String get novelWhen => 'När';

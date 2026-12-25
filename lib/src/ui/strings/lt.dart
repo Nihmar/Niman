@@ -6566,6 +6566,18 @@ final class LithuanianStrings extends Strings {
   String get timelineChanged =>
       'Neatlikta: užrašas pasikeitė. Bandykite dar kartą.';
   @override
+  String get timelineBoth => 'Chronologija ir siužetas';
+  @override
+  String get timelinePresent => 'Dalyvauja';
+  @override
+  String get timelineTwice => 'Dviejose scenose vienu metu';
+  @override
+  String get timelineSetTime => 'Nurodyti laiką';
+  @override
+  String get timelineRows => 'Eilutės…';
+  @override
+  String get timelineAllRows => 'Visos';
+  @override
   String get novelUntil => 'Iki';
   @override
   String get novelWhen => 'Kada';

@@ -42,7 +42,13 @@ final class _Undated extends _Row {
 /// The list.
 final class TimelineList extends StatelessWidget {
   /// The days of [actions]' timeline, or its book with [plot].
-  const new({required this.actions, required this.plot, super.key});
+  const new({
+    required this.actions,
+    this.plot = false,
+    this.only,
+    this.say,
+    super.key,
+  });
 
   /// What is done to the timeline.
   final TimelineActions actions;
@@ -50,8 +56,20 @@ final class TimelineList extends StatelessWidget {
   /// Whether the list is the book.
   final bool plot;
 
+  /// The days it is about; null for all, and those without one.
+  final Set<TimelineItem>? only;
+
+  /// What more is said of a day.
+  final String? Function(TimelineItem item)? say;
+
   List<_Row> get _rows {
     final timeline = actions.timeline;
+    if (only case final only?) {
+      return [
+        for (final item in timeline.dated)
+          if (only.contains(item)) _Day(item),
+      ];
+    }
     if (!plot) {
       return [
         for (final item in timeline.dated) _Day(item),
@@ -201,7 +219,7 @@ final class TimelineList extends StatelessWidget {
         if (told != null) '${told.line.number}',
         if (date == null && item.written.isNotEmpty) item.written,
       ].join(' '),
-      other: timelineKindText(timeline, item),
+      other: say == null ? timelineKindText(timeline, item) : say!(item),
       onTap: () => _details(context, item),
     );
   }

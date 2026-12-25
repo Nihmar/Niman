@@ -7,6 +7,7 @@ import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/timeline.dart';
+import 'package:niman/src/projects/timeline_lanes.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_layout.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -162,5 +163,65 @@ void main() {
         '[[D]]',
       );
     });
+  });
+
+  // #1597: who is where.
+  test('a row for each character, with the scenes its sheet lists', () async {
+    final read = await timeline({
+      'Ilde': '---\ntype: character\n---\n',
+      'Teo': '---\ntype: character\n---\n',
+      'Extra': '---\ntype: character\n---\n',
+      'Harbour': '---\ntype: place\n---\n',
+      'One':
+          '---\ntype: scene\nwhen: 12-01-01\npov: "[[Ilde]]"\n'
+          'characters: ["[[Teo]]", "[[Ilde]]"]\nplace: "[[Harbour]]"\n---\n',
+      'Two':
+          '---\ntype: scene\nwhen: 12-01-01 09:00\npov: "[[Teo]]"\n'
+          'place: "[[Harbour]]"\n---\n',
+      'Three':
+          '---\ntype: scene\nwhen: 12-01-01 10:00\n'
+          'characters: ["[[Teo]]"]\n---\n',
+      'Empty': '---\ntype: scene\nwhen: 12-01-02\n---\n',
+      'Storm': '---\ntype: event\nwhen: 12-01-03\n---\n',
+    });
+    final kinds = laneKindsOf(read);
+    expect(
+      [for (final kind in kinds) (kind.type, kind.many)],
+      [('character', true), ('place', false)],
+    );
+    Future<TimelineLanes> lanes(LaneKind kind) async => await readLanes(
+      read,
+      kind,
+      await state.notesOf(read.project),
+      (await session.linkSource)!,
+    );
+    final people = await lanes(kinds.first);
+    List<String> names(Iterable<TimelineItem> items) => [
+      for (final item in items) item.note.name,
+    ];
+    expect(
+      [for (final lane in people.lanes) lane.note?.name],
+      ['Teo', 'Ilde', null],
+    );
+    expect(names(people.lanes[0].items), ['One', 'Two', 'Three']);
+    expect(names(people.lanes[0].leads), ['Two']);
+    expect(names(people.lanes[1].leads), ['One']);
+    expect(names(people.lanes[2].items), ['Empty']);
+    expect(names(people.crossing), ['Storm']);
+    expect(people.all, hasLength(3));
+    final scenes = await state.scenesByNoteOf(read.project);
+    expect(scenes['Teo.md'], hasLength(3));
+    // Two scenes with their times are one after the other.
+    expect(
+      [
+        for (final (lane, (a, b)) in people.clashes)
+          (lane.note!.name, a.note.name, b.note.name),
+      ],
+      [('Teo', 'One', 'Two')],
+    );
+    // A place can have two scenes at once.
+    final places = await lanes(kinds.last);
+    expect(names(places.lanes.first.items), ['One', 'Two']);
+    expect(places.clashes, isEmpty);
   });
 }

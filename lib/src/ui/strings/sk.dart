@@ -6521,6 +6521,18 @@ final class SlovakStrings extends Strings {
   String get timelineChanged =>
       'Nevykonané: poznámka sa zmenila. Skúste to znova.';
   @override
+  String get timelineBoth => 'Chronológia a dej';
+  @override
+  String get timelinePresent => 'Prítomný';
+  @override
+  String get timelineTwice => 'V dvoch scénach naraz';
+  @override
+  String get timelineSetTime => 'Nastaviť čas';
+  @override
+  String get timelineRows => 'Riadky…';
+  @override
+  String get timelineAllRows => 'Všetky';
+  @override
   String get novelUntil => 'Do';
   @override
   String get novelWhen => 'Kedy';

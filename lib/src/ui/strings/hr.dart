@@ -6572,6 +6572,18 @@ final class CroatianStrings extends Strings {
   String get timelineChanged =>
       'Nije učinjeno: bilješka se promijenila. Pokušajte ponovno.';
   @override
+  String get timelineBoth => 'Kronologija i radnja';
+  @override
+  String get timelinePresent => 'Prisutan';
+  @override
+  String get timelineTwice => 'U dva prizora istodobno';
+  @override
+  String get timelineSetTime => 'Postavi vrijeme';
+  @override
+  String get timelineRows => 'Redci…';
+  @override
+  String get timelineAllRows => 'Svi';
+  @override
   String get novelUntil => 'Do';
   @override
   String get novelWhen => 'Kada';

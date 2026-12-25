@@ -6624,6 +6624,18 @@ final class PolishStrings extends Strings {
   String get timelineChanged =>
       'Nie wykonano: notatka się zmieniła. Spróbuj ponownie.';
   @override
+  String get timelineBoth => 'Chronologia i fabuła';
+  @override
+  String get timelinePresent => 'Obecny';
+  @override
+  String get timelineTwice => 'W dwóch scenach naraz';
+  @override
+  String get timelineSetTime => 'Ustaw godzinę';
+  @override
+  String get timelineRows => 'Wiersze…';
+  @override
+  String get timelineAllRows => 'Wszystkie';
+  @override
   String get novelUntil => 'Do';
   @override
   String get novelWhen => 'Kiedy';

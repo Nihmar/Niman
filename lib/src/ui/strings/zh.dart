@@ -5802,6 +5802,18 @@ final class ChineseStrings extends Strings {
   @override
   String get timelineChanged => '未完成：笔记已更改。请重试。';
   @override
+  String get timelineBoth => '事件顺序与情节';
+  @override
+  String get timelinePresent => '在场';
+  @override
+  String get timelineTwice => '同时出现在两个场景';
+  @override
+  String get timelineSetTime => '设置时间';
+  @override
+  String get timelineRows => '行…';
+  @override
+  String get timelineAllRows => '全部';
+  @override
   String get novelUntil => '直到';
   @override
   String get novelWhen => '时间';

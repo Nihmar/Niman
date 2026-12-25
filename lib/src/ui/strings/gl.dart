@@ -6541,6 +6541,18 @@ final class GalicianStrings extends Strings {
   @override
   String get timelineChanged => 'Non se fixo: a nota cambiou. Téntao de novo.';
   @override
+  String get timelineBoth => 'Cronoloxía e trama';
+  @override
+  String get timelinePresent => 'Presente';
+  @override
+  String get timelineTwice => 'En dúas escenas á vez';
+  @override
+  String get timelineSetTime => 'Pór unha hora';
+  @override
+  String get timelineRows => 'Filas…';
+  @override
+  String get timelineAllRows => 'Todas';
+  @override
   String get novelUntil => 'Ata';
   @override
   String get novelWhen => 'Cando';

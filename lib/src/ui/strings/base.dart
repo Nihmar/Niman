@@ -3450,6 +3450,14 @@ abstract base class Strings {
   String get timelineNoDate;
   String get timelineAbout;
   String get timelineChanged;
+
+  /// The timeline by who is in it (#1597).
+  String get timelineBoth;
+  String get timelinePresent;
+  String get timelineTwice;
+  String get timelineSetTime;
+  String get timelineRows;
+  String get timelineAllRows;
   String get novelUntil;
   String get novelWhen;
   String get novelPov;

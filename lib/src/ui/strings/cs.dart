@@ -6497,6 +6497,18 @@ final class CzechStrings extends Strings {
   String get timelineChanged =>
       'Neprovedeno: poznámka se změnila. Zkuste to znovu.';
   @override
+  String get timelineBoth => 'Chronologie a děj';
+  @override
+  String get timelinePresent => 'Přítomen';
+  @override
+  String get timelineTwice => 'Ve dvou scénách zároveň';
+  @override
+  String get timelineSetTime => 'Nastavit čas';
+  @override
+  String get timelineRows => 'Řádky…';
+  @override
+  String get timelineAllRows => 'Všechny';
+  @override
   String get novelUntil => 'Do';
   @override
   String get novelWhen => 'Kdy';

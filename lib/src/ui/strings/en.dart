@@ -6416,6 +6416,18 @@ final class EnglishStrings extends Strings {
   @override
   String get timelineChanged => 'Not done: the note has changed. Try again.';
   @override
+  String get timelineBoth => 'Chronology and plot';
+  @override
+  String get timelinePresent => 'Present';
+  @override
+  String get timelineTwice => 'In two scenes at once';
+  @override
+  String get timelineSetTime => 'Set a time';
+  @override
+  String get timelineRows => 'Rows…';
+  @override
+  String get timelineAllRows => 'All';
+  @override
   String get novelUntil => 'Until';
   @override
   String get novelWhen => 'When';

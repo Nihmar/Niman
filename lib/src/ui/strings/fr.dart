@@ -6698,6 +6698,18 @@ final class FrenchStrings extends Strings {
   @override
   String get timelineChanged => 'Non effectué : la note a changé. Réessayez.';
   @override
+  String get timelineBoth => 'Faits et récit';
+  @override
+  String get timelinePresent => 'Présent';
+  @override
+  String get timelineTwice => 'Dans deux scènes à la fois';
+  @override
+  String get timelineSetTime => 'Indiquer une heure';
+  @override
+  String get timelineRows => 'Lignes…';
+  @override
+  String get timelineAllRows => 'Toutes';
+  @override
   String get novelUntil => 'Jusqu’à';
   @override
   String get novelWhen => 'Quand';

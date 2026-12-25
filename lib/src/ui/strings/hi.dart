@@ -6409,6 +6409,18 @@ final class HindiStrings extends Strings {
   @override
   String get timelineChanged => 'नहीं हुआ: नोट बदल गया है। फिर कोशिश करें।';
   @override
+  String get timelineBoth => 'कालक्रम और कथानक';
+  @override
+  String get timelinePresent => 'उपस्थित';
+  @override
+  String get timelineTwice => 'एक साथ दो दृश्यों में';
+  @override
+  String get timelineSetTime => 'समय सेट करें';
+  @override
+  String get timelineRows => 'पंक्तियाँ…';
+  @override
+  String get timelineAllRows => 'सभी';
+  @override
   String get novelUntil => 'तक';
   @override
   String get novelWhen => 'कब';

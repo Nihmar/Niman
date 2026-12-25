@@ -6532,6 +6532,18 @@ final class AlbanianStrings extends Strings {
   String get timelineChanged =>
       'Nuk u bë: shënimi ka ndryshuar. Provo përsëri.';
   @override
+  String get timelineBoth => 'Kronologjia dhe subjekti';
+  @override
+  String get timelinePresent => 'I pranishëm';
+  @override
+  String get timelineTwice => 'Në dy skena njëkohësisht';
+  @override
+  String get timelineSetTime => 'Cakto një orë';
+  @override
+  String get timelineRows => 'Rreshtat…';
+  @override
+  String get timelineAllRows => 'Të gjithë';
+  @override
   String get novelUntil => 'Deri më';
   @override
   String get novelWhen => 'Kur';

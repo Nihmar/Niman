@@ -10,7 +10,6 @@ import 'package:niman/src/projects/timeline.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_actions.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_card.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_layout.dart';
-import 'package:niman/src/ui/strings.dart';
 
 /// The rails, scrolled both ways; only the cards about the screen are built.
 final class TimelineRails extends StatefulWidget {
@@ -545,31 +544,4 @@ final class _LinesPainter extends CustomPainter {
   @override
   bool shouldRepaint(_LinesPainter old) =>
       old.lines != lines || old.plain != plain || old.other != other;
-}
-
-/// What the colours of a timeline mean.
-final class TimelineLegend extends StatelessWidget {
-  /// The legend.
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    Widget entry(Color color, String text) => Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(Icons.circle, size: 10, color: color),
-        const SizedBox(width: 5),
-        Text(text, style: theme.textTheme.labelSmall),
-      ],
-    );
-    return Wrap(
-      spacing: 14,
-      children: [
-        entry(scheme.outOfOrder, AppStrings.timelineOutOfOrder),
-        entry(scheme.happening, AppStrings.novelEvent),
-      ],
-    );
-  }
 }

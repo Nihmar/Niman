@@ -6617,6 +6617,18 @@ final class RomanianStrings extends Strings {
   String get timelineChanged =>
       'Nu s-a făcut: nota s-a schimbat. Încearcă din nou.';
   @override
+  String get timelineBoth => 'Fapte și intrigă';
+  @override
+  String get timelinePresent => 'Prezent';
+  @override
+  String get timelineTwice => 'În două scene deodată';
+  @override
+  String get timelineSetTime => 'Setează o oră';
+  @override
+  String get timelineRows => 'Rânduri…';
+  @override
+  String get timelineAllRows => 'Toate';
+  @override
   String get novelUntil => 'Până la';
   @override
   String get novelWhen => 'Când';

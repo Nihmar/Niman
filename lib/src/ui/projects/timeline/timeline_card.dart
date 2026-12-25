@@ -26,6 +26,7 @@ final class TimelineCard extends StatelessWidget {
     required this.onTap,
     this.accent,
     this.event = false,
+    this.hollow = false,
     super.key,
   });
 
@@ -41,6 +42,9 @@ final class TimelineCard extends StatelessWidget {
   /// Whether it is no scene: it has no fill.
   final bool event;
 
+  /// Whether it is drawn with no fill, as an event is, for what is only there.
+  final bool hollow;
+
   /// Whether it is the one the panel shows.
   final bool selected;
 
@@ -52,7 +56,7 @@ final class TimelineCard extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Material(
-      color: event
+      color: event || hollow && !selected
           ? scheme.surface
           : selected
           ? scheme.primaryContainer

@@ -6463,6 +6463,18 @@ final class DanishStrings extends Strings {
   @override
   String get timelineChanged => 'Ikke udført: noten er ændret. Prøv igen.';
   @override
+  String get timelineBoth => 'Kronologi og plot';
+  @override
+  String get timelinePresent => 'Til stede';
+  @override
+  String get timelineTwice => 'I to scener på én gang';
+  @override
+  String get timelineSetTime => 'Angiv et tidspunkt';
+  @override
+  String get timelineRows => 'Rækker…';
+  @override
+  String get timelineAllRows => 'Alle';
+  @override
   String get novelUntil => 'Indtil';
   @override
   String get novelWhen => 'Hvornår';

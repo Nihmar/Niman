@@ -6702,6 +6702,18 @@ final class GreekStrings extends Strings {
   @override
   String get timelineChanged => 'Δεν έγινε: η σημείωση άλλαξε. Δοκιμάστε ξανά.';
   @override
+  String get timelineBoth => 'Χρονολογία και πλοκή';
+  @override
+  String get timelinePresent => 'Παρών';
+  @override
+  String get timelineTwice => 'Σε δύο σκηνές ταυτόχρονα';
+  @override
+  String get timelineSetTime => 'Ορισμός ώρας';
+  @override
+  String get timelineRows => 'Γραμμές…';
+  @override
+  String get timelineAllRows => 'Όλες';
+  @override
   String get novelUntil => 'Έως';
   @override
   String get novelWhen => 'Πότε';

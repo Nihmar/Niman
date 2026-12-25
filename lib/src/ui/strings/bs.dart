@@ -6558,6 +6558,18 @@ final class BosnianStrings extends Strings {
   String get timelineChanged =>
       'Nije urađeno: bilješka se promijenila. Pokušajte ponovo.';
   @override
+  String get timelineBoth => 'Hronologija i radnja';
+  @override
+  String get timelinePresent => 'Prisutan';
+  @override
+  String get timelineTwice => 'U dvije scene istovremeno';
+  @override
+  String get timelineSetTime => 'Postavi vrijeme';
+  @override
+  String get timelineRows => 'Redovi…';
+  @override
+  String get timelineAllRows => 'Svi';
+  @override
   String get novelUntil => 'Do';
   @override
   String get novelWhen => 'Kada';

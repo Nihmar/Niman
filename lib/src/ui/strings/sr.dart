@@ -6547,6 +6547,18 @@ final class SerbianStrings extends Strings {
   String get timelineChanged =>
       'Није урађено: белешка се променила. Покушајте поново.';
   @override
+  String get timelineBoth => 'Хронологија и радња';
+  @override
+  String get timelinePresent => 'Присутан';
+  @override
+  String get timelineTwice => 'У две сцене истовремено';
+  @override
+  String get timelineSetTime => 'Постави време';
+  @override
+  String get timelineRows => 'Редови…';
+  @override
+  String get timelineAllRows => 'Сви';
+  @override
   String get novelUntil => 'До';
   @override
   String get novelWhen => 'Када';

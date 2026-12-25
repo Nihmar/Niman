@@ -6,12 +6,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/frontmatter/edit.dart';
+import 'package:niman/src/frontmatter/typed_fields.dart';
 import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/sheet_values.dart';
 import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/projects/story_date.dart';
 import 'package:niman/src/projects/timeline.dart';
+import 'package:niman/src/projects/timeline_lanes.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/story/story_date_dialog.dart';
 import 'package:niman/src/ui/projects/story/story_text.dart';
@@ -175,6 +177,38 @@ final class TimelineActions {
       context,
       item,
       spotBeside(beside, moved: scene.line, after: later == same),
+    );
+  }
+
+  /// Writes [paths] in the project note as the rows of the kind of [lanes], in
+  /// their order; none for them all.
+  Future<void> setLanes(
+    BuildContext context,
+    TimelineLanes lanes,
+    List<String> paths,
+  ) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final note = timeline.project.notePath;
+    final values = [
+      ...lanes.others,
+      for (final path in paths) await sheets.linkTo(path),
+    ];
+    String? before;
+    String? after;
+    await sheets.edit(note, (_, text) {
+      before = text;
+      return after = values.isEmpty
+          ? removeFrontmatterKey(text, projectLanesKey)
+          : setFrontmatterKey(
+              text,
+              projectLanesKey,
+              frontmatterFieldYaml(FrontmatterFieldType.list, values),
+            );
+    });
+    _tell(
+      messenger,
+      after == null ? null : lanes.kind.label,
+      undo: () => sheets.edit(note, (_, text) => text == after ? before : null),
     );
   }
 

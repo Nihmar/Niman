@@ -6569,6 +6569,18 @@ final class BelarusianStrings extends Strings {
   String get timelineChanged =>
       'Не зроблена: нататка змянілася. Паспрабуйце яшчэ раз.';
   @override
+  String get timelineBoth => 'Храналогія і сюжэт';
+  @override
+  String get timelinePresent => 'Прысутны';
+  @override
+  String get timelineTwice => 'У дзвюх сцэнах адначасова';
+  @override
+  String get timelineSetTime => 'Задаць час';
+  @override
+  String get timelineRows => 'Радкі…';
+  @override
+  String get timelineAllRows => 'Усе';
+  @override
   String get novelUntil => 'Да';
   @override
   String get novelWhen => 'Калі';

@@ -1,5 +1,6 @@
 /// The timeline of a project (#1596), in the place of its note's Overview: two
-/// rails and a panel on a wide window, one list on a phone.
+/// rails and a panel on a wide window, one list on a phone; or a row for each
+/// of who is in it (#1597).
 library;
 
 import 'dart:async';
@@ -9,10 +10,13 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/projects/timeline.dart';
+import 'package:niman/src/projects/timeline_lanes.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/story/story_text.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_actions.dart';
+import 'package:niman/src/ui/projects/timeline/timeline_lanes_view.dart';
+import 'package:niman/src/ui/projects/timeline/timeline_legend.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_list.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_panel.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_rails.dart';
@@ -36,7 +40,16 @@ final class TimelineBody extends StatefulWidget {
 final class _TimelineBodyState extends State<TimelineBody> {
   ProjectTimeline? _timeline;
   int _asked = 0;
-  bool _plot = false;
+  String _view = _days;
+  TimelineLanes? _lanes;
+
+  /// The path of the note whose row a phone shows.
+  String? _lane;
+
+  /// The orders the timeline opens on; the other views are the kinds of its
+  /// rows.
+  static const String _days = 'days';
+  static const String _plot = 'plot';
 
   /// How many times wider than the whole story on one screen; null for days
   /// all as wide.
@@ -77,7 +90,33 @@ final class _TimelineBodyState extends State<TimelineBody> {
     final asked = ++_asked;
     final project = _state.projects.of(widget.path);
     final read = project == null ? null : await readTimeline(_state, project);
-    if (mounted && asked == _asked) setState(() => _timeline = read);
+    final lanes = read == null ? null : await _readLanes(read);
+    if (!mounted || asked != _asked) return;
+    setState(() {
+      _timeline = read;
+      _lanes = lanes;
+    });
+  }
+
+  /// The rows the view asks for; null for none.
+  Future<TimelineLanes?> _readLanes(ProjectTimeline timeline) async {
+    final kind = laneKindsOf(timeline)
+        .where((kind) => kind.type == _view)
+        .firstOrNull;
+    final links = await _state.session.linkSource;
+    return kind == null || links == null
+        ? null
+        : await readLanes(
+            timeline,
+            kind,
+            await _state.notesOf(timeline.project),
+            links,
+          );
+  }
+
+  void _show(String view) {
+    _view = view;
+    _follow();
   }
 
   StoryCalendar _reading(ProjectTimeline timeline) =>
@@ -115,8 +154,8 @@ final class _TimelineBodyState extends State<TimelineBody> {
                       ),
                     )
                   : wide
-                  ? _rails(actions, constraints.maxWidth - 300)
-                  : TimelineList(actions: actions, plot: _plot),
+                  ? _wide(actions, constraints.maxWidth - 300)
+                  : _narrow(actions),
             ),
           ],
         );
@@ -137,7 +176,29 @@ final class _TimelineBodyState extends State<TimelineBody> {
         runSpacing: 6,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          if (wide) ...[
+          _views(timeline, wide: wide),
+          if (_lanes case final lanes?) ...[
+            if (!wide)
+              MenuChoiceButton<String?>(
+                key: const Key('timeline-lane'),
+                value: _laneOf(lanes)?.note?.path,
+                options: [
+                  for (final lane in lanes.all)
+                    (lane.note!.path, lane.note!.name),
+                ],
+                itemKey: (path) => Key('timeline-lane-$path'),
+                onChanged: (path) => setState(() => _lane = path),
+              )
+            else ...[
+              TextButton.icon(
+                key: const Key('timeline-rows'),
+                icon: const Icon(Icons.tune, size: 18),
+                label: Text(AppStrings.timelineRows),
+                onPressed: () => unawaited(_pickRows(timeline, lanes)),
+              ),
+              TimelineLegend(rows: true, lead: lanes.kind.lead),
+            ],
+          ] else if (wide) ...[
             SegmentedButton<bool>(
               key: const Key('timeline-scale'),
               showSelectedIcon: false,
@@ -168,24 +229,8 @@ final class _TimelineBodyState extends State<TimelineBody> {
                   _ => null,
                 },
               ),
-          ] else if (timeline.manuscript != null)
-            SegmentedButton<bool>(
-              key: const Key('timeline-which'),
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: false,
-                  label: Text(AppStrings.timelineChronology),
-                ),
-                ButtonSegment(
-                  value: true,
-                  label: Text(AppStrings.timelinePlot),
-                ),
-              ],
-              selected: {_plot},
-              onSelectionChanged: (picked) =>
-                  setState(() => _plot = picked.single),
-            ),
+            const TimelineLegend(),
+          ],
           if (calendars.length > 1)
             MenuChoiceButton<int>(
               key: const Key('timeline-calendar'),
@@ -197,13 +242,78 @@ final class _TimelineBodyState extends State<TimelineBody> {
               itemKey: (at) => Key('timeline-calendar-$at'),
               onChanged: (at) => setState(() => _calendar = calendars[at].path),
             ),
-          if (wide) const TimelineLegend(),
         ],
       ),
     );
   }
 
-  Widget _rails(TimelineActions actions, double width) {
+  /// Which way the timeline is shown.
+  Widget _views(ProjectTimeline timeline, {required bool wide}) {
+    final views = [
+      if (wide)
+        (_days, AppStrings.timelineBoth)
+      else ...[
+        (_days, AppStrings.timelineChronology),
+        if (timeline.manuscript != null) (_plot, AppStrings.timelinePlot),
+      ],
+      for (final kind in laneKindsOf(timeline)) (kind.type, kind.label),
+    ];
+    if (views.length < 2) return const SizedBox.shrink();
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: SegmentedButton<String>(
+        key: const Key('timeline-which'),
+        showSelectedIcon: false,
+        segments: [
+          for (final (view, label) in views)
+            ButtonSegment(value: view, label: Text(label)),
+        ],
+        selected: {if (views.any((view) => view.$1 == _view)) _view else _days},
+        onSelectionChanged: (picked) => _show(picked.single),
+      ),
+    );
+  }
+
+  Future<void> _pickRows(ProjectTimeline timeline, TimelineLanes lanes) async {
+    final rows = await showTimelineRowsDialog(context, lanes);
+    if (rows == null || !mounted) return;
+    await TimelineActions(
+      timeline: timeline,
+      sheets: widget.sheets,
+      reading: _reading(timeline),
+    ).setLanes(context, lanes, rows);
+  }
+
+  TimelineLane? _laneOf(TimelineLanes lanes) =>
+      lanes.all.where((lane) => lane.note!.path == _lane).firstOrNull ??
+      lanes.lanes.where((lane) => lane.note != null).firstOrNull ??
+      lanes.all.firstOrNull;
+
+  Widget _narrow(TimelineActions actions) {
+    final lanes = _lanes;
+    if (lanes == null) {
+      return TimelineList(actions: actions, plot: _view == _plot);
+    }
+    final lane = _laneOf(lanes);
+    final twice = {
+      if (lanes.kind.many)
+        for (final (one, two) in lane?.clashes ?? const <Never>[]) ...{
+          one,
+          two,
+        },
+    };
+    return TimelineList(
+      actions: actions,
+      only: {...?lane?.items, ...lanes.crossing},
+      say: (item) => twice.contains(item)
+          ? AppStrings.timelineTwice
+          : lane?.leads.contains(item) ?? false
+          ? lanes.kind.lead
+          : null,
+    );
+  }
+
+  Widget _wide(TimelineActions actions, double width) {
     final timeline = actions.timeline;
     final dated = timeline.dated;
     final selected = [
@@ -229,12 +339,19 @@ final class _TimelineBodyState extends State<TimelineBody> {
         Expanded(
           child: Padding(
             padding: const EdgeInsetsDirectional.only(start: 16),
-            child: TimelineRails(
-              actions: actions,
-              perDay: perDay,
-              selected: selected?.note.path,
-              onSelect: select,
-            ),
+            child: _lanes == null
+                ? TimelineRails(
+                    actions: actions,
+                    perDay: perDay,
+                    selected: selected?.note.path,
+                    onSelect: select,
+                  )
+                : TimelineLanesView(
+                    lanes: _lanes!,
+                    actions: actions,
+                    selected: selected?.note.path,
+                    onSelect: select,
+                  ),
           ),
         ),
         TimelinePanel(actions: actions, selected: selected, onSelect: select),

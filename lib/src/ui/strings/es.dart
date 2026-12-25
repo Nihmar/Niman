@@ -6591,6 +6591,18 @@ final class SpanishStrings extends Strings {
   String get timelineChanged =>
       'No se ha hecho: la nota ha cambiado. Inténtalo de nuevo.';
   @override
+  String get timelineBoth => 'Cronología y trama';
+  @override
+  String get timelinePresent => 'Presente';
+  @override
+  String get timelineTwice => 'En dos escenas a la vez';
+  @override
+  String get timelineSetTime => 'Poner una hora';
+  @override
+  String get timelineRows => 'Filas…';
+  @override
+  String get timelineAllRows => 'Todas';
+  @override
   String get novelUntil => 'Hasta';
   @override
   String get novelWhen => 'Cuándo';

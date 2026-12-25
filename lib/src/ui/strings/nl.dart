@@ -6592,6 +6592,18 @@ final class DutchStrings extends Strings {
   String get timelineChanged =>
       'Niet gedaan: de notitie is gewijzigd. Probeer het opnieuw.';
   @override
+  String get timelineBoth => 'Chronologie en plot';
+  @override
+  String get timelinePresent => 'Aanwezig';
+  @override
+  String get timelineTwice => 'In twee scènes tegelijk';
+  @override
+  String get timelineSetTime => 'Tijd instellen';
+  @override
+  String get timelineRows => 'Rijen…';
+  @override
+  String get timelineAllRows => 'Alle';
+  @override
   String get novelUntil => 'Tot';
   @override
   String get novelWhen => 'Wanneer';

@@ -6545,6 +6545,18 @@ final class PortugueseStrings extends Strings {
   @override
   String get timelineChanged => 'Não foi feito: a nota mudou. Tente novamente.';
   @override
+  String get timelineBoth => 'Cronologia e enredo';
+  @override
+  String get timelinePresent => 'Presente';
+  @override
+  String get timelineTwice => 'Em duas cenas ao mesmo tempo';
+  @override
+  String get timelineSetTime => 'Definir uma hora';
+  @override
+  String get timelineRows => 'Linhas…';
+  @override
+  String get timelineAllRows => 'Todas';
+  @override
   String get novelUntil => 'Até';
   @override
   String get novelWhen => 'Quando';

@@ -6524,6 +6524,18 @@ final class BulgarianStrings extends Strings {
   String get timelineChanged =>
       'Не е направено: бележката е променена. Опитайте отново.';
   @override
+  String get timelineBoth => 'Хронология и сюжет';
+  @override
+  String get timelinePresent => 'Присъства';
+  @override
+  String get timelineTwice => 'В две сцени едновременно';
+  @override
+  String get timelineSetTime => 'Задаване на час';
+  @override
+  String get timelineRows => 'Редове…';
+  @override
+  String get timelineAllRows => 'Всички';
+  @override
   String get novelUntil => 'До';
   @override
   String get novelWhen => 'Кога';

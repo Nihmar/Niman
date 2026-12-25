@@ -6596,6 +6596,18 @@ final class CatalanStrings extends Strings {
   String get timelineChanged =>
       'No s’ha fet: la nota ha canviat. Torna-ho a provar.';
   @override
+  String get timelineBoth => 'Cronologia i trama';
+  @override
+  String get timelinePresent => 'Present';
+  @override
+  String get timelineTwice => 'En dues escenes alhora';
+  @override
+  String get timelineSetTime => 'Posa una hora';
+  @override
+  String get timelineRows => 'Files…';
+  @override
+  String get timelineAllRows => 'Totes';
+  @override
   String get novelUntil => 'Fins a';
   @override
   String get novelWhen => 'Quan';

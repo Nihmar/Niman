@@ -6639,6 +6639,18 @@ final class GermanStrings extends Strings {
   String get timelineChanged =>
       'Nicht ausgeführt: Die Notiz hat sich geändert. Versuche es erneut.';
   @override
+  String get timelineBoth => 'Chronologie und Handlung';
+  @override
+  String get timelinePresent => 'Anwesend';
+  @override
+  String get timelineTwice => 'In zwei Szenen zugleich';
+  @override
+  String get timelineSetTime => 'Uhrzeit festlegen';
+  @override
+  String get timelineRows => 'Zeilen…';
+  @override
+  String get timelineAllRows => 'Alle';
+  @override
   String get novelUntil => 'Bis';
   @override
   String get novelWhen => 'Wann';

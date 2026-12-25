@@ -5926,6 +5926,18 @@ final class JapaneseStrings extends Strings {
   @override
   String get timelineChanged => '実行できませんでした。ノートが変更されています。もう一度お試しください。';
   @override
+  String get timelineBoth => '時系列と語りの順';
+  @override
+  String get timelinePresent => '居合わせる';
+  @override
+  String get timelineTwice => '同時に二つのシーンにいる';
+  @override
+  String get timelineSetTime => '時刻を設定';
+  @override
+  String get timelineRows => '行…';
+  @override
+  String get timelineAllRows => 'すべて';
+  @override
   String get novelUntil => '終わりの日';
   @override
   String get novelWhen => 'いつ';

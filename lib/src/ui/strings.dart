@@ -3105,6 +3105,12 @@ final class AppStrings {
   static String get timelineNoDate => _s.timelineNoDate;
   static String get timelineAbout => _s.timelineAbout;
   static String get timelineChanged => _s.timelineChanged;
+  static String get timelineBoth => _s.timelineBoth;
+  static String get timelinePresent => _s.timelinePresent;
+  static String get timelineTwice => _s.timelineTwice;
+  static String get timelineSetTime => _s.timelineSetTime;
+  static String get timelineRows => _s.timelineRows;
+  static String get timelineAllRows => _s.timelineAllRows;
   static String get novelUntil => _s.novelUntil;
   static String get novelWhen => _s.novelWhen;
   static String get novelPov => _s.novelPov;

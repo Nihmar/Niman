@@ -6544,6 +6544,18 @@ final class MacedonianStrings extends Strings {
   String get timelineChanged =>
       'Не е направено: белешката се смени. Обидете се повторно.';
   @override
+  String get timelineBoth => 'Хронологија и дејство';
+  @override
+  String get timelinePresent => 'Присутен';
+  @override
+  String get timelineTwice => 'Во две сцени истовремено';
+  @override
+  String get timelineSetTime => 'Постави време';
+  @override
+  String get timelineRows => 'Редови…';
+  @override
+  String get timelineAllRows => 'Сите';
+  @override
   String get novelUntil => 'До';
   @override
   String get novelWhen => 'Кога';

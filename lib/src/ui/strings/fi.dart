@@ -6532,6 +6532,18 @@ final class FinnishStrings extends Strings {
   String get timelineChanged =>
       'Ei tehty: muistiinpano on muuttunut. Yritä uudelleen.';
   @override
+  String get timelineBoth => 'Kronologia ja juoni';
+  @override
+  String get timelinePresent => 'Läsnä';
+  @override
+  String get timelineTwice => 'Kahdessa kohtauksessa yhtä aikaa';
+  @override
+  String get timelineSetTime => 'Aseta kellonaika';
+  @override
+  String get timelineRows => 'Rivit…';
+  @override
+  String get timelineAllRows => 'Kaikki';
+  @override
   String get novelUntil => 'Asti';
   @override
   String get novelWhen => 'Milloin';

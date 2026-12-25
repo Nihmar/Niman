@@ -36,6 +36,8 @@ void main() {
       'Lamp': '---\ntype: scene\nwhen: 0312-08-22 07:00\n---\n',
       'Return': '---\ntype: scene\nwhen: 0312-08-10 21:30\n---\n',
       'Loose': '---\ntype: scene\n---\n',
+      'Ilde': '---\ntype: character\n---\n',
+      'Teo': '---\ntype: character\n---\n',
       'War': '---\ntype: event\nwhen: 0312-08-15\nuntil: 0312-08-19\n---\n',
     };
     for (final MapEntry(key: name, value: content) in notes.entries) {
@@ -240,5 +242,87 @@ void main() {
     expect(key('timeline-details'), findsNothing);
     expect(await read('Return'), isNot(contains('312')));
     expect(tester.takeException(), isNull);
+  });
+
+  group('by who is in it', () {
+    setUp(() async {
+      Future<void> put(String name, String fields) => session.ops!.saveNote(
+        '$name.md',
+        '---\ntype: scene\nwhen: 0312-08-18\n$fields\n---\n',
+      );
+      await put('Fog', 'pov: "[[Ilde]]"');
+      await put('Lamp', 'pov: "[[Teo]]"\ncharacters: ["[[Ilde]]"]');
+    });
+
+    testWidgets('a row each; two scenes at once are told apart by a time', (
+      tester,
+    ) async {
+      await show(tester, const Size(1400, 800));
+      await tester.tap(find.text(AppStrings.novelCharacters));
+      await tester.pumpAndSettle();
+      expect(find.text('Ilde'), findsOneWidget);
+      expect(key('timeline-clash-Ilde.md-Lamp.md'), findsOneWidget);
+      // The war is for everyone.
+      expect(key('timeline-lane-0-War.md#when'), findsOneWidget);
+      expect(key('timeline-lane-1-Fog.md#when'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(find.text(AppStrings.timelineSetTime));
+      await tester.pumpAndSettle();
+      await tester.enterText(key('story-date-time'), '9:00');
+      await tester.pump();
+      await tester.tap(key('story-date-ok'));
+      await tester.pumpAndSettle();
+      expect(await read('Lamp'), contains('when: 312-08-18 09:00\n'));
+      // One of the two still says no time.
+      expect(find.text(AppStrings.timelineSetTime), findsOneWidget);
+      await tester.tap(find.text(AppStrings.timelineSetTime));
+      await tester.pumpAndSettle();
+      await tester.enterText(key('story-date-time'), '7:00');
+      await tester.pump();
+      await tester.tap(key('story-date-ok'));
+      await tester.pumpAndSettle();
+      expect(await read('Fog'), contains('when: 312-08-18 07:00\n'));
+      expect(find.text(AppStrings.timelineSetTime), findsNothing);
+    }, variant: desktop);
+
+    testWidgets('the rows chosen are kept in the project note', (tester) async {
+      await show(tester, const Size(1400, 800));
+      await tester.tap(find.text(AppStrings.novelCharacters));
+      await tester.pumpAndSettle();
+      await tester.tap(key('timeline-rows'));
+      await tester.pumpAndSettle();
+      await tester.tap(key('timeline-row-pick-Ilde.md'));
+      await tester.pump();
+      await tester.tap(key('timeline-rows-ok'));
+      await tester.pumpAndSettle();
+      expect(await read('Tides'), contains('lanes: ["[[Teo]]"]\n'));
+      expect(find.text('Ilde'), findsNothing);
+      expect(find.text('Teo'), findsOneWidget);
+      await tester.tap(key('timeline-rows'));
+      await tester.pumpAndSettle();
+      await tester.tap(key('timeline-rows-all'));
+      await tester.pumpAndSettle();
+      expect(await read('Tides'), isNot(contains('lanes')));
+      expect(find.text('Ilde'), findsOneWidget);
+    }, variant: desktop);
+
+    testWidgets('on a phone one of them at a time', (tester) async {
+      await show(tester, const Size(380, 800));
+      await tester.ensureVisible(find.text(AppStrings.novelCharacters));
+      await tester.tap(find.text(AppStrings.novelCharacters));
+      await tester.pumpAndSettle();
+      expect(find.text('Ilde'), findsOneWidget);
+      expect(key('timeline-row-Fog.md#when'), findsOneWidget);
+      expect(find.textContaining(AppStrings.timelineTwice), findsNWidgets(2));
+      await tester.tap(key('timeline-lane'));
+      await tester.pumpAndSettle();
+      await tester.tap(key('timeline-lane-Teo.md'));
+      await tester.pumpAndSettle();
+      expect(key('timeline-row-Fog.md#when'), findsNothing);
+      expect(key('timeline-row-Lamp.md#when'), findsOneWidget);
+      expect(find.textContaining(AppStrings.timelineTwice), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
   });
 }

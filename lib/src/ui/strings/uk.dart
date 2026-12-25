@@ -6571,6 +6571,18 @@ final class UkrainianStrings extends Strings {
   String get timelineChanged =>
       'Не виконано: нотатка змінилася. Спробуйте ще раз.';
   @override
+  String get timelineBoth => 'Хронологія і сюжет';
+  @override
+  String get timelinePresent => 'Присутній';
+  @override
+  String get timelineTwice => 'У двох сценах одночасно';
+  @override
+  String get timelineSetTime => 'Указати час';
+  @override
+  String get timelineRows => 'Рядки…';
+  @override
+  String get timelineAllRows => 'Усі';
+  @override
   String get novelUntil => 'До';
   @override
   String get novelWhen => 'Коли';

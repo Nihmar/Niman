@@ -6560,6 +6560,18 @@ final class ItalianStrings extends Strings {
   @override
   String get timelineChanged => 'Non fatto: la nota è cambiata. Riprova.';
   @override
+  String get timelineBoth => 'Cronologia e intreccio';
+  @override
+  String get timelinePresent => 'Presente';
+  @override
+  String get timelineTwice => 'In due scene insieme';
+  @override
+  String get timelineSetTime => 'Imposta un’ora';
+  @override
+  String get timelineRows => 'Righe…';
+  @override
+  String get timelineAllRows => 'Tutte';
+  @override
   String get novelUntil => 'Fino a';
   @override
   String get novelWhen => 'Quando';

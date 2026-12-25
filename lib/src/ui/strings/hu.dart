@@ -6512,6 +6512,18 @@ final class HungarianStrings extends Strings {
   String get timelineChanged =>
       'Nem történt meg: a jegyzet megváltozott. Próbáld újra.';
   @override
+  String get timelineBoth => 'Kronológia és cselekmény';
+  @override
+  String get timelinePresent => 'Jelen van';
+  @override
+  String get timelineTwice => 'Két jelenetben egyszerre';
+  @override
+  String get timelineSetTime => 'Időpont megadása';
+  @override
+  String get timelineRows => 'Sorok…';
+  @override
+  String get timelineAllRows => 'Mind';
+  @override
   String get novelUntil => 'Eddig';
   @override
   String get novelWhen => 'Mikor';

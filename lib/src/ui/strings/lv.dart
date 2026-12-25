@@ -6456,6 +6456,18 @@ final class LatvianStrings extends Strings {
   String get timelineChanged =>
       'Nav izdarīts: piezīme ir mainījusies. Mēģini vēlreiz.';
   @override
+  String get timelineBoth => 'Hronoloģija un sižets';
+  @override
+  String get timelinePresent => 'Klāt';
+  @override
+  String get timelineTwice => 'Divās ainās vienlaikus';
+  @override
+  String get timelineSetTime => 'Norādīt laiku';
+  @override
+  String get timelineRows => 'Rindas…';
+  @override
+  String get timelineAllRows => 'Visas';
+  @override
   String get novelUntil => 'Līdz';
   @override
   String get novelWhen => 'Kad';

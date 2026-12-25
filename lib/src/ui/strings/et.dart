@@ -6422,6 +6422,18 @@ final class EstonianStrings extends Strings {
   @override
   String get timelineChanged => 'Tegemata: märge on muutunud. Proovi uuesti.';
   @override
+  String get timelineBoth => 'Kronoloogia ja süžee';
+  @override
+  String get timelinePresent => 'Kohal';
+  @override
+  String get timelineTwice => 'Kahes stseenis korraga';
+  @override
+  String get timelineSetTime => 'Määra kellaaeg';
+  @override
+  String get timelineRows => 'Read…';
+  @override
+  String get timelineAllRows => 'Kõik';
+  @override
   String get novelUntil => 'Kuni';
   @override
   String get novelWhen => 'Millal';

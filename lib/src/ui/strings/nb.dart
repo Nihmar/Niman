@@ -6474,6 +6474,18 @@ final class NorwegianStrings extends Strings {
   @override
   String get timelineChanged => 'Ikke utført: notatet er endret. Prøv igjen.';
   @override
+  String get timelineBoth => 'Kronologi og plott';
+  @override
+  String get timelinePresent => 'Til stede';
+  @override
+  String get timelineTwice => 'I to scener samtidig';
+  @override
+  String get timelineSetTime => 'Angi et klokkeslett';
+  @override
+  String get timelineRows => 'Rader…';
+  @override
+  String get timelineAllRows => 'Alle';
+  @override
   String get novelUntil => 'Til';
   @override
   String get novelWhen => 'Når';
