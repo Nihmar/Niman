@@ -1961,6 +1961,8 @@ final class FrenchStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'A des liens';
   @override
+  String get searchFilterHasTasks => 'A des tâches à faire';
+  @override
   String get searchFilterType => 'Type de note';
   @override
   String get searchFilterLinksTo => 'Pointe vers';
@@ -2002,8 +2004,7 @@ final class FrenchStrings extends Strings {
   @override
   String get searchHelpNotes =>
       "OR relie deux mots ou deux filtres ; entre un mot et un filtre, c'est "
-      "simplement le mot OR. has:task n'est pas encore disponible : l'index ne "
-      'connaît pas les tâches.';
+      'simplement le mot OR.';
   @override
   String get searchInFolderAction => 'Rechercher dans ce dossier';
   @override
@@ -6827,6 +6828,12 @@ final class FrenchStrings extends Strings {
   @override
   String get projectKindAdd => 'Ajouter un type de note';
   @override
+  String get projectTypeNews => "Nouveautés du type de l'application";
+  @override
+  String get projectTypeNewsAbout =>
+      "Ce type est une copie. Ce qui est coché y est ajouté, et rien d'autre "
+      'ne change.';
+  @override
   String get fieldStoryDate => 'date du récit';
   @override
   String get fieldPicture => 'image';
@@ -6881,6 +6888,10 @@ final class FrenchStrings extends Strings {
   String get storyMonthBroken => 'Nombre de jours manquant';
   @override
   String get storyDays => 'Jours';
+  @override
+  String get storyLeapDays => 'Jours bissextiles';
+  @override
+  String get storyLeapEvery => 'Tous les combien d’ans';
   @override
   String get storyWeek => 'Jours de la semaine';
   @override
@@ -7166,6 +7177,8 @@ final class FrenchStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Textes conservés en double: $count';
+  @override
+  String whiteboardChosen(int count) => 'Sélection: $count';
   @override
   String get whiteboardFirstText => 'Premier texte';
   @override

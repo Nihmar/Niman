@@ -22,6 +22,7 @@ typedef _Note = ({
   List<String> tags,
   Map<String, String> fields,
   List<String> links,
+  int? openTasks,
 });
 
 _Note _note(
@@ -33,6 +34,7 @@ _Note _note(
   List<String> tags = const [],
   Map<String, String> fields = const {},
   List<String> links = const [],
+  int? openTasks = 0,
 }) => (
   path: path,
   title: title,
@@ -42,6 +44,7 @@ _Note _note(
   tags: tags,
   fields: fields,
   links: links,
+  openTasks: openTasks,
 );
 
 /// The frontmatter keys of the fixture library.
@@ -79,7 +82,8 @@ void main() {
     }
     await db.customStatement(
       'INSERT INTO notes (path, parent, name, name_key, is_dir, size, '
-      'modified, created, title) VALUES (?1, 0, ?2, ?3, 0, ?4, ?5, ?6, ?7)',
+      'modified, created, title, open_tasks) '
+      'VALUES (?1, 0, ?2, ?3, 0, ?4, ?5, ?6, ?7, ?8)',
       [
         n.path,
         name,
@@ -88,6 +92,7 @@ void main() {
         n.modified.millisecondsSinceEpoch ~/ 1000,
         n.created.millisecondsSinceEpoch ~/ 1000,
         n.title,
+        n.openTasks,
       ],
     );
     final id = await idOf(n.path);
@@ -165,6 +170,7 @@ void main() {
         'work/done.md',
         'Done plan',
         'budget review finished',
+        openTasks: 2,
         modified: DateTime(2026, 9),
         created: DateTime(2024, 2, 2),
         tags: ['work', 'work/review'],
@@ -176,6 +182,8 @@ void main() {
         'ideas/sea.md',
         'Sea',
         'sea hotel beach plan',
+        // Not read yet: it has none that is known.
+        openTasks: null,
         modified: DateTime(2026, 11, 20),
         created: DateTime(2026, 11, 20),
         tags: ['travel'],
@@ -492,6 +500,19 @@ void main() {
       ]);
       expect(await found('has:link sea'), ['ideas/mountain.md']);
       expect(await find('-has:link #travel'), ['ideas/sea.md']);
+    });
+
+    test('has:task is the notes with a task to do (#1529)', () async {
+      expect(await find('has:task'), ['work/done.md']);
+      expect(await find('has:task zebra'), isEmpty);
+      expect(await find('-has:task #travel'), hasLength(2));
+      final plan = await db
+          .customSelect(
+            'EXPLAIN QUERY PLAN SELECT id FROM notes '
+            'WHERE is_dir = 0 AND notes.open_tasks > 0',
+          )
+          .get();
+      expect(plan.single.read<String>('detail'), contains('notes_tasks'));
     });
 
     test('linksto: finds the notes that point at a note', () async {

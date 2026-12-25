@@ -9,6 +9,18 @@ String viewValueText(String value) => taskPlainText(value, markers: true);
 
 String _nameOf(String value) => viewValueText(value).trim().toLowerCase();
 
+/// The [groups] of a row when the one that reads as [from] becomes [to]: once,
+/// where it is there already.
+List<String> movedGroups(List<String> groups, String from, String to) => {
+  for (final value in groups)
+    if (_nameOf(value) != _nameOf(from) && _nameOf(value) != _nameOf(to)) value,
+  to,
+}.toList();
+
+/// The value of [groups] that reads as [name].
+String? groupWritten(List<String> groups, String name) =>
+    groups.where((value) => _nameOf(value) == _nameOf(name)).firstOrNull;
+
 /// [rows] by what they hold: a group for each value, the ones of [choices]
 /// first, in their order, then the others by name. A row with two values is in
 /// both. The rows with none are last; on a [board] they are first, and a choice

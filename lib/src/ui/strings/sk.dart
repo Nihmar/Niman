@@ -1927,6 +1927,8 @@ final class SlovakStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Má odkazy';
   @override
+  String get searchFilterHasTasks => 'Má otvorené úlohy';
+  @override
   String get searchFilterType => 'Druh poznámky';
   @override
   String get searchFilterLinksTo => 'Odkazuje na';
@@ -1965,7 +1967,7 @@ final class SlovakStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR spája dve slová alebo dva filtre; medzi slovom a filtrom je to len '
-      'slovo OR. has:task zatiaľ nie je k dispozícii: index úlohy nepozná.';
+      'slovo OR.';
   @override
   String get searchInFolderAction => 'Hľadať v tomto priečinku';
   @override
@@ -6647,6 +6649,11 @@ final class SlovakStrings extends Strings {
   @override
   String get projectKindAdd => 'Pridať druh poznámky';
   @override
+  String get projectTypeNews => 'Novinky v type aplikácie';
+  @override
+  String get projectTypeNewsAbout =>
+      'Tento typ je kópia. Zaškrtnuté sa doň pridá a nič iné sa nezmení.';
+  @override
   String get fieldStoryDate => 'dátum v príbehu';
   @override
   String get fieldPicture => 'obrázok';
@@ -6701,6 +6708,10 @@ final class SlovakStrings extends Strings {
   String get storyMonthBroken => 'Chýba počet dní';
   @override
   String get storyDays => 'Dni';
+  @override
+  String get storyLeapDays => 'Priestupné dni';
+  @override
+  String get storyLeapEvery => 'Raz za koľko rokov';
   @override
   String get storyWeek => 'Dni v týždni';
   @override
@@ -6980,6 +6991,8 @@ final class SlovakStrings extends Strings {
   String get whiteboardChooseText => 'Vybrať text';
   @override
   String whiteboardTextsTwice(int count) => 'Texty ponechané dvakrát: $count';
+  @override
+  String whiteboardChosen(int count) => 'Vybraté: $count';
   @override
   String get whiteboardFirstText => 'Prvý text';
   @override

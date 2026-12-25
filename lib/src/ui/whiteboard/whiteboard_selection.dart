@@ -30,6 +30,7 @@ final class WhiteboardSelection extends ChangeNotifier {
   String? _editing;
   WhiteboardConnection? _connecting;
   Set<String> _nodes = const {};
+  bool _choosing = false;
 
   /// The ids of the selected cards and groups.
   Set<String> get nodes => _nodes;
@@ -49,6 +50,10 @@ final class WhiteboardSelection extends ChangeNotifier {
   /// The one card selected, or null for none or several.
   String? get single => _nodes.length == 1 ? _nodes.first : null;
 
+  /// Whether each tap chooses one more card, or lets it go: what a finger has
+  /// in place of a key held down.
+  bool get choosing => _choosing;
+
   /// Whether several cards are being picked, so that Tab passes over the
   /// arrows.
   bool get picking => _kept.isNotEmpty;
@@ -56,18 +61,26 @@ final class WhiteboardSelection extends ChangeNotifier {
   /// Whether nothing is selected.
   bool get isEmpty => _nodes.isEmpty && _arrow == null;
 
-  void _set({Set<String> kept = const {}, String? current, String? arrow}) {
+  void _set({
+    Set<String> kept = const {},
+    String? current,
+    String? arrow,
+    bool choosing = false,
+  }) {
     final nodes = {...kept, ?current};
+    final goesOn = choosing && nodes.isNotEmpty;
     if (setEquals(nodes, _nodes) &&
         setEquals(kept, _kept) &&
         current == _current &&
-        arrow == _arrow) {
+        arrow == _arrow &&
+        goesOn == _choosing) {
       return;
     }
     _kept = Set.unmodifiable(kept);
     _current = current;
     _arrow = arrow;
     _nodes = Set.unmodifiable(nodes);
+    _choosing = goesOn;
     notifyListeners();
   }
 
@@ -80,11 +93,20 @@ final class WhiteboardSelection extends ChangeNotifier {
     _set(kept: all, current: all.contains(_current) ? _current : null);
   }
 
+  /// Chooses [id] with what is selected, and goes on choosing.
+  void hold(String id) => _set(kept: _nodes, current: id, choosing: true);
+
   /// Takes [id] in, or lets it go when it was selected.
   void toggle(String id) {
-    if (!_nodes.contains(id)) return _set(kept: _nodes, current: id);
+    if (!_nodes.contains(id)) {
+      return _set(kept: _nodes, current: id, choosing: _choosing);
+    }
     final left = {..._nodes}..remove(id);
-    _set(kept: left, current: id == _current ? left.lastOrNull : _current);
+    _set(
+      kept: left,
+      current: id == _current ? left.lastOrNull : _current,
+      choosing: _choosing,
+    );
   }
 
   /// Moves the keyboard to the card [id], the ones kept staying selected.
@@ -175,6 +197,7 @@ final class WhiteboardSelection extends ChangeNotifier {
       },
       current: there(_current) ? _current : null,
       arrow: arrow != null && scene.arrow(arrow) != null ? arrow : null,
+      choosing: _choosing,
     );
     if (stopped || dropped) notifyListeners();
   }

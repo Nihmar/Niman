@@ -152,6 +152,17 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _openTasksMeta = const VerificationMeta(
+    'openTasks',
+  );
+  @override
+  late final GeneratedColumn<int> openTasks = GeneratedColumn<int>(
+    'open_tasks',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -168,6 +179,7 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     date,
     pinned,
     words,
+    openTasks,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -278,6 +290,12 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
         words.isAcceptableOrUnknown(data['words']!, _wordsMeta),
       );
     }
+    if (data.containsKey('open_tasks')) {
+      context.handle(
+        _openTasksMeta,
+        openTasks.isAcceptableOrUnknown(data['open_tasks']!, _openTasksMeta),
+      );
+    }
     return context;
   }
 
@@ -343,6 +361,10 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
         DriftSqlType.int,
         data['${effectivePrefix}words'],
       ),
+      openTasks: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}open_tasks'],
+      ),
     );
   }
 
@@ -405,6 +427,9 @@ class Note extends DataClass implements Insertable<Note> {
   /// How many words the note has, as the editor counts them (#1588). Null for
   /// what is not a note, and until the note is read.
   final int? words;
+
+  /// How many boxes of the note are still to tick (#1529). Null as [words] is.
+  final int? openTasks;
   const Note({
     required this.id,
     required this.path,
@@ -420,6 +445,7 @@ class Note extends DataClass implements Insertable<Note> {
     this.date,
     required this.pinned,
     this.words,
+    this.openTasks,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -446,6 +472,9 @@ class Note extends DataClass implements Insertable<Note> {
     if (!nullToAbsent || words != null) {
       map['words'] = Variable<int>(words);
     }
+    if (!nullToAbsent || openTasks != null) {
+      map['open_tasks'] = Variable<int>(openTasks);
+    }
     return map;
   }
 
@@ -471,6 +500,9 @@ class Note extends DataClass implements Insertable<Note> {
       words: words == null && nullToAbsent
           ? const Value.absent()
           : Value(words),
+      openTasks: openTasks == null && nullToAbsent
+          ? const Value.absent()
+          : Value(openTasks),
     );
   }
 
@@ -494,6 +526,7 @@ class Note extends DataClass implements Insertable<Note> {
       date: serializer.fromJson<DateTime?>(json['date']),
       pinned: serializer.fromJson<bool>(json['pinned']),
       words: serializer.fromJson<int?>(json['words']),
+      openTasks: serializer.fromJson<int?>(json['openTasks']),
     );
   }
   @override
@@ -514,6 +547,7 @@ class Note extends DataClass implements Insertable<Note> {
       'date': serializer.toJson<DateTime?>(date),
       'pinned': serializer.toJson<bool>(pinned),
       'words': serializer.toJson<int?>(words),
+      'openTasks': serializer.toJson<int?>(openTasks),
     };
   }
 
@@ -532,6 +566,7 @@ class Note extends DataClass implements Insertable<Note> {
     Value<DateTime?> date = const Value.absent(),
     bool? pinned,
     Value<int?> words = const Value.absent(),
+    Value<int?> openTasks = const Value.absent(),
   }) => Note(
     id: id ?? this.id,
     path: path ?? this.path,
@@ -547,6 +582,7 @@ class Note extends DataClass implements Insertable<Note> {
     date: date.present ? date.value : this.date,
     pinned: pinned ?? this.pinned,
     words: words.present ? words.value : this.words,
+    openTasks: openTasks.present ? openTasks.value : this.openTasks,
   );
   Note copyWithCompanion(NotesCompanion data) {
     return Note(
@@ -564,6 +600,7 @@ class Note extends DataClass implements Insertable<Note> {
       date: data.date.present ? data.date.value : this.date,
       pinned: data.pinned.present ? data.pinned.value : this.pinned,
       words: data.words.present ? data.words.value : this.words,
+      openTasks: data.openTasks.present ? data.openTasks.value : this.openTasks,
     );
   }
 
@@ -583,7 +620,8 @@ class Note extends DataClass implements Insertable<Note> {
           ..write('title: $title, ')
           ..write('date: $date, ')
           ..write('pinned: $pinned, ')
-          ..write('words: $words')
+          ..write('words: $words, ')
+          ..write('openTasks: $openTasks')
           ..write(')'))
         .toString();
   }
@@ -604,6 +642,7 @@ class Note extends DataClass implements Insertable<Note> {
     date,
     pinned,
     words,
+    openTasks,
   );
   @override
   bool operator ==(Object other) =>
@@ -622,7 +661,8 @@ class Note extends DataClass implements Insertable<Note> {
           other.title == this.title &&
           other.date == this.date &&
           other.pinned == this.pinned &&
-          other.words == this.words);
+          other.words == this.words &&
+          other.openTasks == this.openTasks);
 }
 
 class NotesCompanion extends UpdateCompanion<Note> {
@@ -640,6 +680,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
   final Value<DateTime?> date;
   final Value<bool> pinned;
   final Value<int?> words;
+  final Value<int?> openTasks;
   const NotesCompanion({
     this.id = const Value.absent(),
     this.path = const Value.absent(),
@@ -655,6 +696,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.date = const Value.absent(),
     this.pinned = const Value.absent(),
     this.words = const Value.absent(),
+    this.openTasks = const Value.absent(),
   });
   NotesCompanion.insert({
     this.id = const Value.absent(),
@@ -671,6 +713,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.date = const Value.absent(),
     this.pinned = const Value.absent(),
     this.words = const Value.absent(),
+    this.openTasks = const Value.absent(),
   }) : path = Value(path),
        parent = Value(parent),
        name = Value(name),
@@ -694,6 +737,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Expression<DateTime>? date,
     Expression<bool>? pinned,
     Expression<int>? words,
+    Expression<int>? openTasks,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -710,6 +754,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
       if (date != null) 'date': date,
       if (pinned != null) 'pinned': pinned,
       if (words != null) 'words': words,
+      if (openTasks != null) 'open_tasks': openTasks,
     });
   }
 
@@ -728,6 +773,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Value<DateTime?>? date,
     Value<bool>? pinned,
     Value<int?>? words,
+    Value<int?>? openTasks,
   }) {
     return NotesCompanion(
       id: id ?? this.id,
@@ -744,6 +790,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
       date: date ?? this.date,
       pinned: pinned ?? this.pinned,
       words: words ?? this.words,
+      openTasks: openTasks ?? this.openTasks,
     );
   }
 
@@ -792,6 +839,9 @@ class NotesCompanion extends UpdateCompanion<Note> {
     if (words.present) {
       map['words'] = Variable<int>(words.value);
     }
+    if (openTasks.present) {
+      map['open_tasks'] = Variable<int>(openTasks.value);
+    }
     return map;
   }
 
@@ -811,7 +861,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
           ..write('title: $title, ')
           ..write('date: $date, ')
           ..write('pinned: $pinned, ')
-          ..write('words: $words')
+          ..write('words: $words, ')
+          ..write('openTasks: $openTasks')
           ..write(')'))
         .toString();
   }
@@ -3482,6 +3533,7 @@ typedef $$NotesTableCreateCompanionBuilder = NotesCompanion Function({
   Value<DateTime?> date,
   Value<bool> pinned,
   Value<int?> words,
+  Value<int?> openTasks,
 });
 typedef $$NotesTableUpdateCompanionBuilder = NotesCompanion Function({
   Value<int> id,
@@ -3498,6 +3550,7 @@ typedef $$NotesTableUpdateCompanionBuilder = NotesCompanion Function({
   Value<DateTime?> date,
   Value<bool> pinned,
   Value<int?> words,
+  Value<int?> openTasks,
 });
 
 class $$NotesTableFilterComposer
@@ -3576,6 +3629,11 @@ class $$NotesTableFilterComposer
 
   ColumnFilters<int> get words => $composableBuilder(
     column: $table.words,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get openTasks => $composableBuilder(
+    column: $table.openTasks,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3658,6 +3716,11 @@ class $$NotesTableOrderingComposer
     column: $table.words,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get openTasks => $composableBuilder(
+    column: $table.openTasks,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$NotesTableAnnotationComposer
@@ -3710,6 +3773,9 @@ class $$NotesTableAnnotationComposer
 
   GeneratedColumn<int> get words =>
       $composableBuilder(column: $table.words, builder: (column) => column);
+
+  GeneratedColumn<int> get openTasks =>
+      $composableBuilder(column: $table.openTasks, builder: (column) => column);
 }
 
 class $$NotesTableTableManager
@@ -3754,6 +3820,7 @@ class $$NotesTableTableManager
                 Value<DateTime?> date = const Value.absent(),
                 Value<bool> pinned = const Value.absent(),
                 Value<int?> words = const Value.absent(),
+                Value<int?> openTasks = const Value.absent(),
               }) => NotesCompanion(
                 id: id,
                 path: path,
@@ -3769,6 +3836,7 @@ class $$NotesTableTableManager
                 date: date,
                 pinned: pinned,
                 words: words,
+                openTasks: openTasks,
               ),
           createCompanionCallback:
               ({
@@ -3786,6 +3854,7 @@ class $$NotesTableTableManager
                 Value<DateTime?> date = const Value.absent(),
                 Value<bool> pinned = const Value.absent(),
                 Value<int?> words = const Value.absent(),
+                Value<int?> openTasks = const Value.absent(),
               }) => NotesCompanion.insert(
                 id: id,
                 path: path,
@@ -3801,6 +3870,7 @@ class $$NotesTableTableManager
                 date: date,
                 pinned: pinned,
                 words: words,
+                openTasks: openTasks,
               ),
           withReferenceMapper: (p0) => p0
               .map(

@@ -192,6 +192,67 @@ void main() {
     await tester.pump(const Duration(seconds: 31));
   });
 
+  testWidgets('a book is put in a series from its Overview, and the books in '
+      'their order', (tester) async {
+    await write({..._series, 'Ash/Ash.md': '---\ntype: project\n---\n'});
+    await boot(tester, const Size(1500, 1100));
+    await tap(tester, 'rail-projects');
+    await tap(tester, 'project-row-Ash');
+    await comes(tester, key('overview-part-of'));
+    expect(key('overview-whole'), findsNothing);
+    await tap(tester, 'overview-part-of');
+    // Not itself.
+    expect(key('overview-part-of-Ash'), findsNothing);
+    await tap(tester, 'overview-part-of-Cycle');
+    await comes(tester, key('overview-whole'));
+    expect(
+      await controller.readNote('Ash/Ash.md'),
+      contains('part_of: "[[Cycle]]"'),
+    );
+
+    await tap(tester, 'overview-whole');
+    await comes(tester, key('overview-part-Ash'));
+    double top(String name) => tester.getTopLeft(key('overview-part-$name')).dy;
+    expect(top('Ash'), lessThan(top('Salt')));
+    await tester.timedDrag(
+      key('overview-part-drag-Salt'),
+      const Offset(0, -80),
+      const Duration(milliseconds: 400),
+    );
+    await settle(tester);
+    expect(top('Salt'), lessThan(top('Ash')));
+    expect(
+      await controller.readNote('Cycle/Cycle.md'),
+      contains('parts: ["[[Salt]]", "[[Ash]]"]'),
+    );
+    expect(tester.takeException(), isNull);
+    // The open note has read what was written, and does not write over it.
+    await tap(tester, 'kind-edit-raw');
+    await comes(tester, find.textContaining('parts: [', findRichText: true));
+    await tap(tester, 'kind-show-list');
+    await tap(tester, 'overview-customise');
+    await comes(tester, key('overview-part-Salt'));
+    await tester.pump(const Duration(seconds: 31));
+    await settle(tester);
+    expect(
+      await controller.readNote('Cycle/Cycle.md'),
+      allOf(
+        contains('parts: ["[[Salt]]", "[[Ash]]"]'),
+        contains('show: projects'),
+      ),
+    );
+
+    // And out of it again.
+    await tap(tester, 'project-row-Ash');
+    await comes(tester, key('overview-whole'));
+    await tap(tester, 'overview-part-of');
+    await tap(tester, 'overview-part-of-');
+    expect(key('overview-whole'), findsNothing);
+    expect(await controller.readNote('Ash/Ash.md'), isNot(contains('part_of')));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 31));
+  });
+
   testWidgets('customised, it is blocks of the note, and without them it is '
       'back (#1600)', (tester) async {
     index = IndexedLibrary(controller);

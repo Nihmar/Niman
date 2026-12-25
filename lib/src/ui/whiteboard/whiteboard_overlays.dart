@@ -1,6 +1,6 @@
 /// What a whiteboard has over its surface and over its List alike (#1611): the
-/// button that adds a card, the question of an arrow half drawn, and the texts
-/// to choose between.
+/// button that adds a card, the question of an arrow half drawn, and what
+/// its head says.
 library;
 
 import 'package:flutter/material.dart';
@@ -44,9 +44,11 @@ final class WhiteboardConnecting extends StatelessWidget {
   }
 }
 
-/// The texts a merge kept twice, at the head until they are settled (#1616).
-final class WhiteboardTwiceButton extends StatelessWidget {
-  /// Nothing when [scene] has none.
+/// What a whiteboard has at its head: the file that is gone and can be saved
+/// again, else how many cards a finger has chosen, else the texts a merge kept
+/// twice until they are settled (#1616).
+final class WhiteboardHead extends StatelessWidget {
+  /// The head of [open], whose cards are those of [scene].
   const new({required this.open, required this.scene, super.key});
 
   /// The open whiteboard.
@@ -55,22 +57,52 @@ final class WhiteboardTwiceButton extends StatelessWidget {
   /// Its cards.
   final WhiteboardScene scene;
 
+  /// Whether the whiteboard [open] has something at its head for its file.
+  static bool saysOf(WhiteboardWorkings open, WhiteboardScene scene) =>
+      open.session.gone || whiteboardTextsTwice(scene.document).isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
-    final count = whiteboardTextsTwice(scene.document).length;
-    if (count == 0) return const SizedBox.shrink();
+    final selection = open.controller.selection;
+    final twice = whiteboardTextsTwice(scene.document).length;
+    final (key, icon, label, onPressed) = open.session.gone
+        ? (
+            'whiteboard-gone',
+            Icons.save_outlined,
+            AppStrings.whiteboardSaveAgain,
+            open.session.retry,
+          )
+        : selection.choosing
+        ? (
+            'whiteboard-chosen',
+            Icons.close,
+            AppStrings.whiteboardChosen(selection.nodes.length),
+            selection.clear,
+          )
+        : (
+            'whiteboard-texts-twice',
+            Icons.call_split_outlined,
+            AppStrings.whiteboardTextsTwice(twice),
+            open.flows.chooseTexts,
+          );
+    if (!open.session.gone && !selection.choosing && twice == 0) {
+      return const SizedBox.shrink();
+    }
+    final button = FilledButton.tonalIcon(
+      key: Key(key),
+      onPressed: onPressed,
+      icon: Icon(icon),
+      label: Text(label),
+    );
     return Align(
       alignment: Alignment.topCenter,
       child: Padding(
         padding: const EdgeInsets.all(8),
         child: WhiteboardFocus.ordered(
           2,
-          FilledButton.tonalIcon(
-            key: const Key('whiteboard-texts-twice'),
-            onPressed: open.flows.chooseTexts,
-            icon: const Icon(Icons.call_split_outlined),
-            label: Text(AppStrings.whiteboardTextsTwice(count)),
-          ),
+          open.session.gone
+              ? Tooltip(message: AppStrings.whiteboardGone, child: button)
+              : button,
         ),
       ),
     );

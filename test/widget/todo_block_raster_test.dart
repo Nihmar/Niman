@@ -4,6 +4,7 @@
 import 'dart:convert';
 import 'dart:io' show ZLibCodec;
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:niman/src/export/pdf_raster.dart';
 import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/printed_fence_builder.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_view.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/markdown_export.dart';
@@ -56,6 +58,16 @@ int _redPixels(Uint8List pdf) {
   return count;
 }
 
+/// A picture four pixels wide, all of it red.
+Future<Uint8List> _redPicture() async {
+  final recorder = ui.PictureRecorder();
+  Canvas(recorder).drawColor(const Color(0xFFFF0000), BlendMode.src);
+  final image = await recorder.endRecording().toImage(4, 4);
+  final data = await image.toByteData(format: ui.ImageByteFormat.png);
+  image.dispose();
+  return data!.buffer.asUint8List();
+}
+
 void main() {
   late MarkdownTheme theme;
   late MathCache cache;
@@ -75,6 +87,43 @@ void main() {
       ),
     );
   }
+
+  testWidgets('a picture of a view block is drawn, not named (#1599)', (
+    tester,
+  ) async {
+    await pumpTheme(tester);
+    Future<int> red(Uint8List? picture) async => _redPixels(
+      await rasterPdf(
+        text: 'Intro\n\n```view\nshow: cards\n```\n',
+        theme: theme,
+        mathCache: cache,
+        fences: {
+          fenceKey('view\nshow: cards'): PrintedView(
+            head: 'Characters · 1',
+            labels: const ['Portrait', 'Role'],
+            groups: [
+              (
+                name: null,
+                count: 1,
+                rows: [
+                  [
+                    (text: 'ilde.png', picture: picture),
+                    (text: 'Ally', picture: null),
+                  ],
+                ],
+              ),
+            ],
+          ),
+        },
+      ),
+    );
+    await tester.runAsync(() async {
+      expect(await red(null), 0);
+      expect(await red(await _redPicture()), greaterThan(0));
+      // One that does not decode is its name.
+      expect(await red(Uint8List.fromList([1, 2])), 0);
+    });
+  });
 
   testWidgets('the page draws the list where the fence was', (tester) async {
     await pumpTheme(tester);

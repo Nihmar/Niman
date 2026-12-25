@@ -223,6 +223,53 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a type copied by an earlier version gets what came later', (
+    tester,
+  ) async {
+    await pump(tester);
+    // Nothing is new in what the library has not copied, or has just copied.
+    TextButton news() => tester.widget<TextButton>(key('type-news'));
+    expect(news().onPressed, isNull);
+    final type = AppStrings.novelType;
+    final folder = 'Templates/$projectTypesFolder/$type';
+    await ensureProjectType(session, type);
+    // As it was: no calendar, no end of an event, nothing on whiteboards, and
+    // a label of the user's own.
+    await session.ops!.delete('$folder/${AppStrings.featureNameCalendar}.md');
+    final event = '$folder/${AppStrings.novelEvent}.md';
+    final before = (await session.readNote(event))
+        .replaceFirst(
+          '    until:\n      label: ${AppStrings.novelUntil}\n'
+              '      type: story-date\n',
+          '',
+        )
+        .replaceFirst('\nuntil:\n', '\n')
+        .replaceFirst('[timeline, whiteboard]', 'timeline')
+        .replaceFirst('label: ${AppStrings.novelWhen}', 'label: The day');
+    expect(before, isNot(contains('until')));
+    await session.saveNote(event, before);
+    await tap(tester, 'type-pick');
+    await tap(tester, 'type-pick-${AppStrings.courseType}');
+    expect(news().onPressed, isNull);
+    await tap(tester, 'type-pick');
+    await tap(tester, 'type-pick-$type');
+
+    await tap(tester, 'type-news');
+    expect(key('type-update-2'), findsOneWidget);
+    expect(key('type-update-3'), findsNothing);
+    await tap(tester, 'type-updates-add');
+    expect(await keys(type, 'event'), contains('until'));
+    final after = await session.readNote(event);
+    expect(after, contains('label: The day'));
+    expect(after, contains('show: [timeline, whiteboard]'));
+    expect(
+      await template(type, AppStrings.featureNameCalendar),
+      contains('type: story-calendar'),
+    );
+    expect(news().onPressed, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a template with a mistake is opened, not changed', (
     tester,
   ) async {

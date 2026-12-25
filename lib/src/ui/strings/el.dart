@@ -1962,6 +1962,8 @@ final class GreekStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Έχει συνδέσμους';
   @override
+  String get searchFilterHasTasks => 'Έχει ανοιχτές εργασίες';
+  @override
   String get searchFilterType => 'Είδος σημείωσης';
   @override
   String get searchFilterLinksTo => 'Συνδέεται με';
@@ -2004,8 +2006,7 @@ final class GreekStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'Το OR ενώνει δύο λέξεις ή δύο φίλτρα· ανάμεσα σε λέξη και φίλτρο είναι '
-      'απλώς η λέξη OR. Το has:task δεν είναι ακόμη διαθέσιμο: το ευρετήριο '
-      'δεν γνωρίζει εργασίες.';
+      'απλώς η λέξη OR.';
   @override
   String get searchInFolderAction => 'Αναζήτηση σε αυτόν τον φάκελο';
   @override
@@ -6832,6 +6833,12 @@ final class GreekStrings extends Strings {
   @override
   String get projectKindAdd => 'Προσθήκη είδους σημείωσης';
   @override
+  String get projectTypeNews => 'Νέα στον τύπο της εφαρμογής';
+  @override
+  String get projectTypeNewsAbout =>
+      'Αυτός ο τύπος είναι αντίγραφο. Προστίθεται ό,τι είναι επιλεγμένο και '
+      'τίποτε άλλο δεν αλλάζει.';
+  @override
   String get fieldStoryDate => 'ημερομηνία της ιστορίας';
   @override
   String get fieldPicture => 'εικόνα';
@@ -6886,6 +6893,10 @@ final class GreekStrings extends Strings {
   String get storyMonthBroken => 'Λείπει ο αριθμός ημερών';
   @override
   String get storyDays => 'Ημέρες';
+  @override
+  String get storyLeapDays => 'Δίσεκτες ημέρες';
+  @override
+  String get storyLeapEvery => 'Κάθε πόσα χρόνια';
   @override
   String get storyWeek => 'Ημέρες της εβδομάδας';
   @override
@@ -7172,6 +7183,8 @@ final class GreekStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Κείμενα που κρατήθηκαν δύο φορές: $count';
+  @override
+  String whiteboardChosen(int count) => 'Επιλεγμένες: $count';
   @override
   String get whiteboardFirstText => 'Πρώτο κείμενο';
   @override

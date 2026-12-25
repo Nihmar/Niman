@@ -27,6 +27,9 @@ enum FilterKind {
   /// Links to another note, `has:link`.
   hasLinks,
 
+  /// Has a task still to do, `has:task`.
+  hasTasks,
+
   /// Holds a link to a note, `linksto:[[Note]]`.
   linksTo,
 }
@@ -88,6 +91,7 @@ final class QueryFilter {
       FilterKind.modified => '${sign}modified:$value',
       FilterKind.created => '${sign}created:$value',
       FilterKind.hasLinks => '${sign}has:link',
+      FilterKind.hasTasks => '${sign}has:task',
       FilterKind.linksTo => '${sign}linksto:[[$value]]',
     };
   }

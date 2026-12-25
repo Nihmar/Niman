@@ -1720,6 +1720,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'リンクあり';
   @override
+  String get searchFilterHasTasks => '未完了のタスクあり';
+  @override
   String get searchFilterType => 'ノートの種類';
   @override
   String get searchFilterLinksTo => 'リンク先';
@@ -1755,8 +1757,7 @@ final class JapaneseStrings extends Strings {
   String get searchHelpLinksTo => 'そのノートへリンクしているノート';
   @override
   String get searchHelpNotes =>
-      'OR は語と語、またはフィルターとフィルターをつなぎます。語とフィルターの間では、ただの語 OR です。has:task '
-      'はまだ使えません。インデックスがタスクを持っていないためです。';
+      'OR は語と語、またはフィルターとフィルターをつなぎます。語とフィルターの間では、ただの語 OR です。';
   @override
   String get searchInFolderAction => 'このフォルダ内を検索';
   @override
@@ -6052,6 +6053,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get projectKindAdd => 'ノートの種類を追加';
   @override
+  String get projectTypeNews => 'アプリの種類の新しい項目';
+  @override
+  String get projectTypeNewsAbout => 'この種類はコピーです。チェックした項目だけが追加され、ほかは変わりません。';
+  @override
   String get fieldStoryDate => '物語の日付';
   @override
   String get fieldPicture => '画像';
@@ -6103,6 +6108,10 @@ final class JapaneseStrings extends Strings {
   String get storyMonthBroken => '日数がありません';
   @override
   String get storyDays => '日数';
+  @override
+  String get storyLeapDays => 'うるう日';
+  @override
+  String get storyLeapEvery => '何年ごと';
   @override
   String get storyWeek => '曜日';
   @override
@@ -6374,6 +6383,8 @@ final class JapaneseStrings extends Strings {
   String get whiteboardChooseText => 'テキストを選択';
   @override
   String whiteboardTextsTwice(int count) => '二重に残したテキスト: $count';
+  @override
+  String whiteboardChosen(int count) => '選択中: $count';
   @override
   String get whiteboardFirstText => '1つ目のテキスト';
   @override

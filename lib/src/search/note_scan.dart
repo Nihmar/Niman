@@ -41,7 +41,7 @@ abstract interface class NoteSource {
 /// Every Markdown note of the library's index.
 final class IndexNoteSource implements NoteSource {
   /// The notes of [_db], and its [whiteboards] too for a scan that reads their
-  /// cards (#1614): a replace never does.
+  /// texts (#1614).
   const new(this._db, {this.whiteboards = false});
 
   final IndexDatabase _db;

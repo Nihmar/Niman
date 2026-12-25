@@ -107,9 +107,10 @@ then every new project starts with them.
 
 ## A series
 
-A project can be **part of** another: a book of its series. *Part of* in *New
-project* says which, and so does this line in the project note of a book that is
-there already:
+A project can be **part of** another: a book of its series. *Part of* says which:
+in *New project*, and under the name of a project in its Overview, where an arrow
+chooses another or none (it is there when the library has other projects). It is
+this line of the project note:
 
 ```yaml
 part_of: "[[The Orsa Cycle]]"
@@ -128,11 +129,14 @@ it is the line that counts, not the place.
   with the name of the book.
 - **The calendars** too: a book whose note names no `calendar:` is dated by the
   main calendar of the series.
-- **The Overview of the series** has its books, in the order of their names, with
-  the words of each against its own goal; its words are those of all of them. The
+- **The Overview of the series** has its books, with the words of each against its
+  own goal; its words are those of all of them. Drag a book by its handle to put
+  it in its place: the order is in the note of the series, in `parts:`, and a book
+  it does not name comes after the others, by name. The
   Overview of a book says what it is part of, and lists the characters of the
   series that are in its scenes.
-- **The timeline of the series** shows the days of all its books together, and
+- **The timeline of the series** shows the days of all its books together, told
+  in that order, and
   that of a book has the dated events of the series among its own. A book with a
   main calendar of its own is there only if that calendar says which day of the
   series' it starts on.
@@ -252,6 +256,10 @@ each kind. There:
 - **Duplicate** makes a type of your own out of the one shown, under another
   name: its templates and its whiteboards are copied, and the new type is in
   *New project* from then on.
+- **New in the app's type**, on the types that come with the app, is there to press
+  when a version of the app has added something to a type after the library copied
+  it: a kind of note, a field, a place a field shows in. It lists what is new, and
+  adds what you leave ticked; what you changed or added yourself stays.
 - **Add a kind of note** makes a template for it. Its notes go in a folder of the
   project called as the kind is.
 - **A field** is added with **Add a property**, changed with a press, dragged by its handle to another
@@ -379,8 +387,13 @@ era_before: "before the Founding"
 
 It opens as a form: the months with their days, in order, the days of the week,
 if it has weeks, and what is written after the year. Every year has the same
-months: there are no leap days. **New calendar…**, in the picker and in the form,
+months. **New calendar…**, in the picker and in the form,
 makes one, and so does *World* in the bar of a novel.
+
+**Leap days** are days a month has more in some years. Tap the month and say how
+many, and every how many years: `4` is one year in four, and `4/100/400` is the
+rule of the real calendar, one year in four but not the hundreds, except the four
+hundreds. In the note the month reads `Wind 36 +1 every 4`.
 
 **The main calendar** is the one the project note names in `calendar:`; **Make it
 the main calendar**, in the form, writes it. The dates in the notes are always

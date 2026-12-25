@@ -1950,6 +1950,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Мае спасылкі';
   @override
+  String get searchFilterHasTasks => 'Мае нявыкананыя задачы';
+  @override
   String get searchFilterType => 'Тып нататкі';
   @override
   String get searchFilterLinksTo => 'Спасылаецца на';
@@ -1990,7 +1992,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR злучае два словы або два фільтры; паміж словам і фільтрам гэта '
-      'проста слова OR. has:task пакуль недаступны: індэкс не ведае задач.';
+      'проста слова OR.';
   @override
   String get searchInFolderAction => 'Шукаць у гэтай папцы';
   @override
@@ -6696,6 +6698,12 @@ final class BelarusianStrings extends Strings {
   @override
   String get projectKindAdd => 'Дадаць від нататкі';
   @override
+  String get projectTypeNews => 'Новае ў тыпе праграмы';
+  @override
+  String get projectTypeNewsAbout =>
+      'Гэты тып — копія. Адзначанае дадаецца да яго, і больш нічога не '
+      'мяняецца.';
+  @override
   String get fieldStoryDate => 'дата ў гісторыі';
   @override
   String get fieldPicture => 'выява';
@@ -6749,6 +6757,10 @@ final class BelarusianStrings extends Strings {
   String get storyMonthBroken => 'Няма колькасці дзён';
   @override
   String get storyDays => 'Дні';
+  @override
+  String get storyLeapDays => 'Высакосныя дні';
+  @override
+  String get storyLeapEvery => 'Раз на колькі гадоў';
   @override
   String get storyWeek => 'Дні тыдня';
   @override
@@ -7029,6 +7041,8 @@ final class BelarusianStrings extends Strings {
   String get whiteboardChooseText => 'Выбраць тэкст';
   @override
   String whiteboardTextsTwice(int count) => 'Тэксты, захаваныя двойчы: $count';
+  @override
+  String whiteboardChosen(int count) => 'Выбрана: $count';
   @override
   String get whiteboardFirstText => 'Першы тэкст';
   @override

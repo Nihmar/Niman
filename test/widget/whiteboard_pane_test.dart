@@ -12,11 +12,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/library/note_gone.dart';
+import 'package:niman/src/spellcheck/editor_spell_check.dart';
+import 'package:niman/src/spellcheck/spell_checker.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_file_row.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_spelling.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/whiteboard/whiteboard_outline.dart';
@@ -75,6 +79,23 @@ String _file(
   List<Map<String, Object?>> edges = const [],
 ]) => jsonEncode({'nodes': nodes, 'edges': edges});
 
+/// Knows every word but one.
+final class _Wrold implements SpellChecker {
+  const new();
+
+  @override
+  bool get available => true;
+
+  @override
+  bool isCorrect(String word) => word != 'wrold';
+
+  @override
+  List<String> suggest(String word) => const ['world'];
+
+  @override
+  void dispose() {}
+}
+
 /// A whiteboard open in a window of its own, looked at one to one from its
 /// origin unless told otherwise.
 final class _Board {
@@ -87,9 +108,11 @@ final class _Board {
     this.missingNotes = false,
     this.memento = const NoteMemento(canvasX: 0, canvasY: 0, canvasZoom: 1),
     this.text = TextScaler.noScaling,
+    EditorSpellCheck? spell,
   }) {
     services = NoteServices(
       libraryRoot: '/lib',
+      spellCheck: spell,
       features: ValueNotifier(features),
       unsavedTracker: tracker,
       onOpenNote: (path, anchor) => opened.add(path),
@@ -111,6 +134,7 @@ final class _Board {
       readClipboardFiles: () async => copiedFiles,
       importImage: (root, path) async => 'assets/${p.basename(path)}',
       saveNote: (path, content, {required editSession, expected}) async {
+        if (missing) throw NoteGoneException(path);
         saved.add((path, content));
         return null;
       },
@@ -128,6 +152,9 @@ final class _Board {
   final Size size;
   final Features features;
   final bool missingNotes;
+
+  /// The file is no longer there to be written.
+  bool missing = false;
   final NoteMemento? memento;
   final TextScaler text;
   final UnsavedTracker tracker = UnsavedTracker();
@@ -657,6 +684,141 @@ void main() {
       await save(tester);
       expect((await board.read()).nodes, hasLength(3));
       expect(button, findsNothing);
+    });
+  });
+
+  testWidgets('a file that is gone is said at the head, and saved '
+      'again', (tester) async {
+    final board = _Board(tester, _file([_text('a', 32, 128)]));
+    await board.open();
+    const gone = Key('whiteboard-gone');
+    board.missing = true;
+    await board.drag(const Offset(112, 176), const Offset(176, 176));
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(board.saved, isEmpty);
+    expect(find.byKey(gone), findsOne);
+    board.missing = false;
+    await tester.tap(find.byKey(gone));
+    await tester.pumpAndSettle();
+    expect(board.saved, hasLength(1));
+    expect(find.byKey(gone), findsNothing);
+  });
+
+  group('the spelling of a card', () {
+    testWidgets('underlines what no dictionary has, and its menu mends '
+        'it', (tester) async {
+      final spell = EditorSpellCheck(createChecker: (_) => const _Wrold());
+      addTearDown(spell.dispose);
+      final board = _Board(
+        tester,
+        _file([
+          {
+            ..._text('a', 32, 128),
+            'text': 'The wrold `wrold`\n[[wrold]] wrold',
+          },
+        ]),
+        spell: spell,
+      );
+      await board.open();
+      await board.click(112, 176);
+      await board.click(112, 176);
+      final field = find.byKey(const Key('whiteboard-inline-field-a'));
+      final text =
+          tester.widget<TextField>(field).controller!
+                as WhiteboardTextController
+            ..selection = const TextSelection.collapsed(offset: 33);
+      // Neither the code nor the link; and the last word is still being typed.
+      expect(text.misspelled, const [TextRange(start: 4, end: 9)]);
+      text.selection = const TextSelection.collapsed(offset: 6);
+      expect(text.misspelled, hasLength(2));
+      await tester.pump();
+      final state = tester.state<EditableTextState>(
+        find.descendant(of: field, matching: find.byType(EditableText)),
+      );
+      final underlined = <String>[];
+      state.renderEditable.text!.visitChildren((span) {
+        if (span is TextSpan &&
+            span.style?.decorationStyle == TextDecorationStyle.wavy) {
+          underlined.add(span.text!);
+        }
+        return true;
+      });
+      expect(underlined, ['wrold', 'wrold']);
+
+      // Nothing beside the card: no note is offered.
+      expect(
+        find.byWidgetPredicate((it) => it is Material && it.elevation == 6),
+        findsNothing,
+      );
+      expect(state.showToolbar(), isTrue);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('world'));
+      await tester.pumpAndSettle();
+      expect(text.text, 'The world `wrold`\n[[wrold]] wrold');
+    });
+  });
+
+  group('a finger held on a card', () {
+    final three = _file([
+      _text('a', 32, 128),
+      _text('b', 232, 128),
+      _text('c', 32, 328),
+    ]);
+    const chosen = Key('whiteboard-chosen');
+
+    Future<_Board> hold(WidgetTester tester) async {
+      final board = _Board(
+        tester,
+        three,
+        touch: true,
+        size: const Size(800, 700),
+      );
+      await board.open();
+      await tester.longPressAt(board.at(100, 176));
+      await tester.pumpAndSettle();
+      return board;
+    }
+
+    testWidgets('starts choosing: a tap takes one more, or lets it go', (
+      tester,
+    ) async {
+      final board = await hold(tester);
+      expect(find.text(AppStrings.whiteboardChosen(1)), findsOne);
+      await board.click(300, 176);
+      await board.click(100, 376);
+      expect(find.text(AppStrings.whiteboardChosen(3)), findsOne);
+      await board.click(100, 376);
+      expect(find.text(AppStrings.whiteboardChosen(2)), findsOne);
+
+      // The ones chosen move together, by any of them.
+      await board.drag(const Offset(300, 176), const Offset(364, 176));
+      final doc = await board.read();
+      // By the grid, their distance kept.
+      expect([for (final node in doc.nodes) node.x], [88, 288, 32]);
+
+      await board.press('delete');
+      expect((await board.read()).nodes.single.id, 'c');
+      expect(find.byKey(chosen), findsNothing);
+    });
+
+    testWidgets('and the count leaves it, as the last one let go', (
+      tester,
+    ) async {
+      final board = await hold(tester);
+      await tester.tap(find.byKey(chosen));
+      await tester.pumpAndSettle();
+      expect(find.byKey(chosen), findsNothing);
+      // A tap selects again, one at a time.
+      await board.click(100, 176);
+      await board.click(300, 176);
+      expect(find.byKey(chosen), findsNothing);
+      await tester.longPressAt(board.at(300, 176));
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.whiteboardChosen(1)), findsOne);
+      await board.click(300, 176);
+      expect(find.byKey(chosen), findsNothing);
+      expect(find.byKey(const Key('whiteboard-selection-bar')), findsNothing);
     });
   });
 

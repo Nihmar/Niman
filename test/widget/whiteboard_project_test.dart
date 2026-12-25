@@ -156,7 +156,7 @@ void main() {
       );
       await settle(tester);
       expect(find.text('Low water · 2'), findsOneWidget);
-      expect(find.byIcon(Icons.theaters_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.history_edu_outlined), findsOneWidget);
       // Not the ones its type keeps for the note.
       expect(find.text('status'), findsNothing);
       expectNotesUntouched();

@@ -106,6 +106,9 @@ abstract interface class WhiteboardGestureHost {
   /// A mouse began to drag the card [id], which was not selected: it is now.
   void grab(String id);
 
+  /// A finger was held on the card [id]: it is chosen with the others.
+  void held(String id);
+
   /// The cards that move when [id] is dragged, itself included, and where its
   /// corner is.
   ({Set<String> ids, Offset origin}) grabbed(String id);
@@ -202,6 +205,17 @@ final class WhiteboardGestures {
         );
     }
     return true;
+  }
+
+  /// The finger has stayed where it came down: true when it was on a card,
+  /// which is chosen, and may be dragged from there.
+  bool hold() {
+    if (_doing case _Pressed(press: PressNode(:final id), :final kind)
+        when _isFinger(kind)) {
+      host.held(id);
+      return true;
+    }
+    return false;
   }
 
   /// The pointer [pointer] was let go.

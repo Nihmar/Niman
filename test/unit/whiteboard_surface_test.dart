@@ -414,6 +414,25 @@ void main() {
       expect(preview.busy, isFalse);
     });
 
+    test('a finger held on a card chooses it, and may drag it from there', () {
+      host.press = const PressNode('a');
+      gestures.down(1, const Offset(100, 100), PointerDeviceKind.touch);
+      expect(gestures.hold(), isTrue);
+      expect(host.log, ['held a']);
+      host.selected = {'a'};
+      gestures.move(1, const Offset(140, 100));
+      expect(gestures.phase, WhiteboardPhase.dragging);
+      // A mouse has a key for it, and the bare surface nothing to choose.
+      gestures
+        ..up(1)
+        ..down(2, const Offset(100, 100), PointerDeviceKind.mouse);
+      expect(gestures.hold(), isFalse);
+      gestures.up(2);
+      host.press = const PressSurface();
+      gestures.down(3, const Offset(100, 100), PointerDeviceKind.touch);
+      expect(gestures.hold(), isFalse);
+    });
+
     test('a mouse takes the card it drags', () {
       host.press = const PressNode('a');
       gestures
@@ -533,6 +552,9 @@ final class _Host implements WhiteboardGestureHost {
 
   @override
   bool isSelected(String id) => selected.contains(id);
+
+  @override
+  void held(String id) => log.add('held $id');
 
   @override
   void grab(String id) {

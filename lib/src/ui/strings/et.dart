@@ -1881,6 +1881,8 @@ final class EstonianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Sisaldab linke';
   @override
+  String get searchFilterHasTasks => 'Sisaldab avatud ülesandeid';
+  @override
   String get searchFilterType => 'Märkme liik';
   @override
   String get searchFilterLinksTo => 'Lingib märkmele';
@@ -1920,8 +1922,7 @@ final class EstonianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR ühendab kaks sõna või kaks filtrit; sõna ja filtri vahel on see '
-      'lihtsalt sõna OR. has:task pole veel saadaval: register ei tunne '
-      'ülesandeid.';
+      'lihtsalt sõna OR.';
   @override
   String get searchInFolderAction => 'Otsi sellest kaustast';
   @override
@@ -6551,6 +6552,11 @@ final class EstonianStrings extends Strings {
   @override
   String get projectKindAdd => 'Lisa märkme liik';
   @override
+  String get projectTypeNews => 'Uut rakenduse tüübis';
+  @override
+  String get projectTypeNewsAbout =>
+      'See tüüp on koopia. Märgitu lisatakse sellele ja midagi muud ei muutu.';
+  @override
   String get fieldStoryDate => 'loo kuupäev';
   @override
   String get fieldPicture => 'pilt';
@@ -6604,6 +6610,10 @@ final class EstonianStrings extends Strings {
   String get storyMonthBroken => 'Päevade arv puudub';
   @override
   String get storyDays => 'Päevad';
+  @override
+  String get storyLeapDays => 'Liigpäevad';
+  @override
+  String get storyLeapEvery => 'Mitme aasta tagant';
   @override
   String get storyWeek => 'Nädalapäevad';
   @override
@@ -6883,6 +6893,8 @@ final class EstonianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Kahel kujul alles jäetud tekstid: $count';
+  @override
+  String whiteboardChosen(int count) => 'Valitud: $count';
   @override
   String get whiteboardFirstText => 'Esimene tekst';
   @override

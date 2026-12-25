@@ -1865,6 +1865,8 @@ final class HindiStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'लिंक हैं';
   @override
+  String get searchFilterHasTasks => 'बाकी कार्य हैं';
+  @override
   String get searchFilterType => 'नोट का प्रकार';
   @override
   String get searchFilterLinksTo => 'इससे लिंक करता है';
@@ -1905,8 +1907,7 @@ final class HindiStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR दो शब्दों या दो फ़िल्टरों को जोड़ता है; शब्द और फ़िल्टर के बीच यह '
-      'केवल शब्द OR है। has:task अभी उपलब्ध नहीं है: इंडेक्स कार्यों को नहीं '
-      'जानता।';
+      'केवल शब्द OR है।';
   @override
   String get searchInFolderAction => 'इस फ़ोल्डर में खोजें';
   @override
@@ -6536,6 +6537,12 @@ final class HindiStrings extends Strings {
   @override
   String get projectKindAdd => 'नोट का प्रकार जोड़ें';
   @override
+  String get projectTypeNews => 'ऐप के प्रकार में नया';
+  @override
+  String get projectTypeNewsAbout =>
+      'यह प्रकार एक प्रति है। चुनी गई चीज़ें इसमें जोड़ी जाती हैं, और कुछ नहीं '
+      'बदलता।';
+  @override
   String get fieldStoryDate => 'कहानी की तारीख';
   @override
   String get fieldPicture => 'चित्र';
@@ -6589,6 +6596,10 @@ final class HindiStrings extends Strings {
   String get storyMonthBroken => 'दिनों की संख्या नहीं है';
   @override
   String get storyDays => 'दिन';
+  @override
+  String get storyLeapDays => 'लीप दिन';
+  @override
+  String get storyLeapEvery => 'कितने वर्षों में एक बार';
   @override
   String get storyWeek => 'सप्ताह के दिन';
   @override
@@ -6868,6 +6879,8 @@ final class HindiStrings extends Strings {
   String get whiteboardChooseText => 'पाठ चुनें';
   @override
   String whiteboardTextsTwice(int count) => 'दो बार रखे गए पाठ: $count';
+  @override
+  String whiteboardChosen(int count) => 'चुने गए: $count';
   @override
   String get whiteboardFirstText => 'पहला पाठ';
   @override

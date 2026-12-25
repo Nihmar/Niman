@@ -293,7 +293,8 @@ enough for a name with Chinese, Japanese or Korean characters, which is found
 inside a sentence, where there is no space around it to be a boundary. What is running text is
 what the note draws as text: a name inside a link, an embed, a code span, a
 code block, a formula, the frontmatter or a link definition is not a
-mention. The list shows the first 30 notes found, in the order of the
+mention. The text cards of a [whiteboard](whiteboard.md) are read the same way,
+and **Link it** writes the link on the card. The list shows the first 30 notes found, in the order of the
 full-text match (the name in a note's title weighs more than in its text),
 reading at most 200 candidates and notes up to 8 MB.
 

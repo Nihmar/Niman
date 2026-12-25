@@ -1,11 +1,19 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/export/pdf_raster_support.dart' show decodePicture;
 import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/printed_view.dart';
+import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_block_text.dart';
 import 'package:niman/src/ui/views/view_block_view.dart';
 import 'package:niman/src/views/view_answer.dart';
 import 'package:niman/src/views/view_block.dart';
+import 'package:niman/src/views/view_picture_path.dart';
 import 'package:niman/src/views/view_reader.dart';
 
 /// What the `view` fences among [sources] ([fenceSource]) show at this moment,
@@ -35,14 +43,57 @@ Future<PrintedFences> exportViewBlocks(
         ],
       );
     } else if (await views.read(notePath, body) case final answer?) {
-      printed[key] = printedView(answer);
+      printed[key] = printedView(
+        answer,
+        pictures: await _pictures(views.state.session, answer),
+      );
     }
   }
   return printed;
 }
 
-/// [answer] as words.
-PrintedView printedView(ViewAnswer answer) => PrintedView(
+/// How wide a picture of a table is, in pixels: enough for a sheet, and no more
+/// than a list of fifty can carry.
+const int _pictureWidth = 320;
+
+/// The pictures of [answer], small. One that cannot be read is left out: its
+/// name is printed.
+Future<Map<ViewCell, Uint8List>> _pictures(
+  LibrarySession session,
+  ViewAnswer answer,
+) async {
+  final out = <ViewCell, Uint8List>{};
+  for (final row in answer.rows) {
+    for (final cell in row.cells) {
+      if (cell.picture == null) continue;
+      try {
+        final path = await viewPicturePath(session, row, cell.picture!);
+        if (path == null) continue;
+        final picture = await decodePicture(
+          await File(path).readAsBytes(),
+          _pictureWidth,
+        );
+        final png = await picture.toByteData(format: ui.ImageByteFormat.png);
+        picture.dispose();
+        if (png != null) out[cell] = png.buffer.asUint8List();
+      } on Object catch (error) {
+        const AppLogger(name: 'views').warning('picture not printed: $error');
+      }
+    }
+  }
+  return out;
+}
+
+/// A row of words alone.
+List<PrintedViewCell> _words(List<String> cells) => [
+  for (final cell in cells) (text: cell, picture: null),
+];
+
+/// [answer] as it is printed, with its [pictures].
+PrintedView printedView(
+  ViewAnswer answer, {
+  Map<ViewCell, Uint8List> pictures = const {},
+}) => PrintedView(
   head: answer.head,
   labels: switch (answer.block.show) {
     ViewShow.projects => [
@@ -59,7 +110,7 @@ PrintedView printedView(ViewAnswer answer) => PrintedView(
   empty: answer.isEmpty ? viewEmptyText(answer) : null,
   groups: switch (answer.overview) {
     final overview? => _ofProject(answer, overview),
-    null => _groups(answer),
+    null => _groups(answer, pictures),
   },
 );
 
@@ -72,13 +123,13 @@ List<PrintedViewGroup> _ofProject(
       name: null,
       count: 1,
       rows: [
-        [
+        _words([
           if (overview.goal case final goal?) ...[
             AppStrings.projectWordsOf(overview.words, goal),
             '${overview.words * 100 ~/ goal}%',
           ] else
             AppStrings.wordCount(overview.words),
-        ],
+        ]),
       ],
     ),
   ],
@@ -87,7 +138,8 @@ List<PrintedViewGroup> _ofProject(
       name: null,
       count: overview.parts.length,
       rows: [
-        for (final part in overview.parts) [part.project.name, '${part.words}'],
+        for (final part in overview.parts)
+          _words([part.project.name, '${part.words}']),
       ],
     ),
   ],
@@ -97,7 +149,7 @@ List<PrintedViewGroup> _ofProject(
       count: overview.chapters.length,
       rows: [
         for (final (at, chapter) in overview.chapters.indexed)
-          ['${at + 1}. ${chapter.name}', '${chapter.words}'],
+          _words(['${at + 1}. ${chapter.name}', '${chapter.words}']),
       ],
     ),
   ],
@@ -107,14 +159,17 @@ List<PrintedViewGroup> _ofProject(
         name: check.says,
         count: check.notes.length,
         rows: [
-          for (final note in check.notes) [note.name],
+          for (final note in check.notes) _words([note.name]),
         ],
       ),
   ],
-  _ => _groups(answer),
+  _ => _groups(answer, const {}),
 };
 
-List<PrintedViewGroup> _groups(ViewAnswer answer) => [
+List<PrintedViewGroup> _groups(
+  ViewAnswer answer,
+  Map<ViewCell, Uint8List> pictures,
+) => [
   for (final group in answer.groups)
     (
       name: answer.block.group == null
@@ -124,7 +179,11 @@ List<PrintedViewGroup> _groups(ViewAnswer answer) => [
           : group.name,
       count: group.count,
       rows: [
-        for (final row in group.rows) [for (final cell in row.cells) cell.text],
+        for (final row in group.rows)
+          [
+            for (final cell in row.cells)
+              (text: cell.text, picture: pictures[cell]),
+          ],
       ],
     ),
 ];

@@ -156,7 +156,7 @@ final class _StoryCalendarBodyState extends State<StoryCalendarBody> {
       context,
       title: at == null ? AppStrings.storyAddMonth : months[at].name,
       month: at == null
-          ? (name: '', days: months.lastOrNull?.days ?? 30)
+          ? (name: '', days: months.lastOrNull?.days ?? 30, leap: null)
           : months[at],
     );
     if (month == null || !mounted) return;
@@ -169,7 +169,7 @@ final class _StoryCalendarBodyState extends State<StoryCalendarBody> {
 
   Widget _month(BuildContext context, StoryCalendar calendar, int at) {
     final months = calendar.months;
-    final (:name, :days) = months[at];
+    final (:name, :days, :leap) = months[at];
     return ListTile(
       key: Key('story-month-$at'),
       dense: true,
@@ -179,7 +179,7 @@ final class _StoryCalendarBodyState extends State<StoryCalendarBody> {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('$days'),
+          Text(leap == null ? '$days' : '$days +${leap.days}'),
           PopupMenuButton<MonthsChange>(
             key: Key('story-month-menu-$at'),
             tooltip: name,
@@ -364,6 +364,8 @@ final class _StoryCalendarBodyState extends State<StoryCalendarBody> {
                 if (_isMain) AppStrings.storyMainCalendar,
                 '${AppStrings.storyMonths}: ${calendar.monthCount}',
                 '${AppStrings.storyDays}: ${calendar.yearLength}',
+                if (calendar.leapDays > 0)
+                  '${AppStrings.storyLeapDays}: ${calendar.leapDays}',
               ].join(' · '),
               style: muted,
             ),

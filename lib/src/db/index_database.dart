@@ -77,6 +77,9 @@ class Notes extends Table {
   /// How many words the note has, as the editor counts them (#1588). Null for
   /// what is not a note, and until the note is read.
   IntColumn get words => integer().nullable()();
+
+  /// How many boxes of the note are still to tick (#1529). Null as [words] is.
+  IntColumn get openTasks => integer().nullable()();
 }
 
 /// Every frontmatter key of every note: `title`, `tags`, `date`, `pinned`
@@ -412,8 +415,9 @@ class IndexDatabase extends _$IndexDatabase {
   /// words (#1588) — the same wipe and rescan.
   /// v17: a property's value keeps the number or the day it writes, and the
   /// words of a note an index (#1598) — the same wipe and rescan.
+  /// v18: a note has its open tasks (#1529) — the same wipe and rescan.
   @override
-  int get schemaVersion => 17;
+  int get schemaVersion => 18;
 
   /// The word index of every note's headings and block ids (#844, #845):
   /// raw SQL like `notes_fts`, one row per note (`rowid` = `notes.id`) whose
@@ -457,6 +461,13 @@ class IndexDatabase extends _$IndexDatabase {
   /// `words:>1000` and `sort:words` of the search read (#1598).
   static const String _createWordsIndex =
       'CREATE INDEX IF NOT EXISTS notes_words ON notes (is_dir, words)';
+
+  /// The notes with a task to do: what `has:task` reads (#1529), a partial
+  /// index as [_createPinnedIndex] is. `is_dir` is first, or the planner would
+  /// take an index of every note that has it.
+  static const String _createTasksIndex =
+      'CREATE INDEX IF NOT EXISTS notes_tasks ON notes (is_dir, path) '
+      'WHERE open_tasks > 0';
 
   /// The pinned notes by path: a partial index, one entry per pinned note,
   /// so `FieldRepo.pinnedNotes` reads the few rows it names, not the table
@@ -588,6 +599,7 @@ class IndexDatabase extends _$IndexDatabase {
     await db.customStatement(_createCreatedIndex);
     await db.customStatement(_createNameIndex);
     await db.customStatement(_createWordsIndex);
+    await db.customStatement(_createTasksIndex);
     await db.customStatement(_createPinnedIndex);
     await db.customStatement(_createFilesIndex);
     await db.customStatement(_createTreeIndex);

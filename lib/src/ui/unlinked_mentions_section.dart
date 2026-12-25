@@ -108,7 +108,7 @@ final class _UnlinkedMentionsSectionState
       final names = found.names;
       await ops.rewriteNotes(
         [mention.path],
-        (path, text) => linkFirstMentionOffIsolate(text, names, target),
+        (path, text) => linkFirstMentionOffIsolate(path, text, names, target),
         flushOpen: widget.saveOpen,
       );
       widget.onRewritten?.call();

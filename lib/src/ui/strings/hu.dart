@@ -1884,6 +1884,8 @@ final class HungarianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Vannak hivatkozásai';
   @override
+  String get searchFilterHasTasks => 'Vannak nyitott feladatai';
+  @override
   String get searchFilterType => 'Jegyzet típusa';
   @override
   String get searchFilterLinksTo => 'Hivatkozik rá';
@@ -1924,7 +1926,7 @@ final class HungarianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'Az OR két szót vagy két szűrőt kapcsol; szó és szűrő között csak az OR '
-      'szó. A has:task még nem érhető el: az index nem ismeri a feladatokat.';
+      'szó.';
   @override
   String get searchInFolderAction => 'Keresés ebben a mappában';
   @override
@@ -6639,6 +6641,11 @@ final class HungarianStrings extends Strings {
   @override
   String get projectKindAdd => 'Jegyzetfajta hozzáadása';
   @override
+  String get projectTypeNews => 'Újdonságok az alkalmazás típusában';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ez a típus másolat. A bejelöltek belekerülnek, más nem változik.';
+  @override
   String get fieldStoryDate => 'a történet dátuma';
   @override
   String get fieldPicture => 'kép';
@@ -6692,6 +6699,10 @@ final class HungarianStrings extends Strings {
   String get storyMonthBroken => 'Hiányzik a napok száma';
   @override
   String get storyDays => 'Napok';
+  @override
+  String get storyLeapDays => 'Szökőnapok';
+  @override
+  String get storyLeapEvery => 'Hány évente';
   @override
   String get storyWeek => 'A hét napjai';
   @override
@@ -6973,6 +6984,8 @@ final class HungarianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Kétszer megőrzött szövegek: $count';
+  @override
+  String whiteboardChosen(int count) => 'Kijelölve: $count';
   @override
   String get whiteboardFirstText => 'Első szöveg';
   @override

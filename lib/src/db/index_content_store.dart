@@ -430,6 +430,7 @@ final class IndexContentStore {
       date: c.date,
       pinned: c.pinned,
       words: Value(c.words),
+      openTasks: Value(c.openTasks),
     );
     await _writeLinks(row, c, edges, pendingLink);
   }
@@ -553,14 +554,15 @@ final class IndexContentStore {
   /// or never parsed — writes them back as null/false, so a title that is
   /// gone stops overriding the filename.
   ///
-  /// [words] is what the note's text counts, left as it is by a write that
-  /// has read the frontmatter alone.
+  /// [words] and [openTasks] are what the note's text counts, left as they are
+  /// by a write that has read the frontmatter alone.
   Future<void> writeFields(
     int noteId, {
     required Map<String, List<String>> fields,
     required DateTime? date,
     required bool pinned,
     Value<int?> words = const Value.absent(),
+    Value<int?> openTasks = const Value.absent(),
   }) async {
     await (_db.update(_db.notes)..where((t) => t.id.equals(noteId))).write(
       NotesCompanion(
@@ -568,6 +570,7 @@ final class IndexContentStore {
         date: Value(date),
         pinned: Value(pinned),
         words: words,
+        openTasks: openTasks,
       ),
     );
     await (_db.delete(
@@ -695,6 +698,9 @@ final class IndexContentStore {
     await _db.transaction(() async {
       await _writeWords(note.id, content.columns);
       await _writeTags(note.id, inline: content.tags);
+      await (_db.update(_db.notes)..where((t) => t.id.equals(note.id))).write(
+        NotesCompanion(openTasks: Value(content.openTasks)),
+      );
       await _writeLinkQueries(note, asked, edges, null);
     });
   }

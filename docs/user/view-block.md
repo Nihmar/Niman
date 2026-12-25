@@ -59,7 +59,8 @@ note it scrolls sideways.
 **Columns** are a board, like a [board over a tag](kanban.md): a card is moved by
 holding it and dropping it on another column, or from its **⋮**, and moving it
 writes the property in the card's note. A note with several values is in each of
-their columns and is not moved from here.
+their columns: moving it changes the value of the column it is taken from, and
+leaves the others.
 
 **Counts** say how many notes have each value, and list none.
 
@@ -92,5 +93,5 @@ shows half an answer.
 ## Printing and exporting
 
 A page exported or printed has what the block shows at that moment, as a table:
-cards and columns are its rows, with a line over each group, and a picture is its
-name.
+cards and columns are its rows, with a line over each group, and a picture is
+small in its cell.

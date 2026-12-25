@@ -383,8 +383,9 @@ era: "after the Founding"
   the dates are written again by it, and the old one becomes one to read by.
 - **A main calendar with no months, or with a line that says no days, counts
   nothing**, so the real one reads the dates until it is put right.
-- **A year before the first** is negative, with `era_before:` for its name. **No
-  leap days** in an invented calendar.
+- **A year before the first** is negative, with `era_before:` for its name.
+- **Leap days** are written on the month, `Wind 36 +1 every 4/100/400`: each
+  number a multiple of the one before it, or the line is one to put right.
 - The dates are read by their calendar in the sheets, in the Manuscript and on
   the cards of a whiteboard; they are ordered as days, not as text.
 
@@ -473,11 +474,13 @@ As built:
 - The templates are never found, nor the notes of a project inside the one asked.
 - The last answers are kept, so a note opened again is drawn at once and asked
   again behind it.
-- A row with two values is in both groups; on a board it is not moved, which would
-  lose the other. Moving a card is the board over a tag's own write.
+- A row with two values is in both groups; moved on a board, the value of the column
+  it leaves is the one that changes, and the others keep the YAML they had. Moving a
+  card is the board over a tag's own write.
 - Its columns are as tall as their cards: a board in a page has no height to
   scroll in.
-- Printed, every shape is a table, and a picture is its name.
+- Printed, every shape is a table. The pictures are read and made small where the
+  library is, before the page: 320 pixels wide, inside the HTML.
 - With Projects off a note is in no project, and a block looks in the library.
 - At a million notes a block of 50 or 500 rows is under a tenth of a second, and
   counts over every one of them under two.
@@ -538,6 +541,11 @@ the notes only when the owner says so, after the count. The Novel is shown befor
 the library has it, and copied at the first change. A type or a kind of note is
 renamed and deleted as a folder or a file: there is no button for it.
 
+A type is copied once and never written over, so a library that copied one from an
+earlier version has less than the app. `typeAdditions`
+(`lib/src/projects/type_updates.dart`) is the difference, by `type:` and by
+property, and only ever something more; it is added when asked.
+
 ## Phase 4: series, and a second type
 
 **Linked projects (#1602).** `part_of: "[[The Orsa Cycle]]"`. The characters,
@@ -551,8 +559,11 @@ and is followed upwards, so a series can be part of a wider one. What is shared
 is every kind of note but the scenes, the Manuscript and the project note. A
 shared note is written nowhere in the book, and its sheet is that of the type of
 the series: a series of no type has characters without fields. *Part of* is in
-*New project*; for a project that is there already the property is written by
-hand. The books are in the order of their names. Dates of a book with another
+*New project* and in the head of the Overview. The order of the books is a list of
+links in the series' note, `parts:`, as the order of the scenes is in the
+Manuscript: a number in every book would rewrite many notes to move one. It puts
+in order and nothing else; what makes a book part of a series is its own
+`part_of:`. Dates of a book with another
 calendar are converted where that calendar says a day the two have in common, and
 written back in the calendar of their note.
 
@@ -652,7 +663,7 @@ These were not put to the owner; each has a proposal.
 | Parts above chapters (`#`) | Settled (#1592) for the Manuscript: read, shown and never moved; in the book (#1594), the EPUB's contents have them over their chapters | #1594 |
 | An event that lasts, such as a war | Settled (#1596): `until:` beside `when:`, drawn as a bar | #1596 |
 | Years before the first | Settled (#1595): a negative year, with `era_before:` for the name of that era | #1595 |
-| Leap days in an invented calendar | Settled (#1595): not at first | #1595 |
+| Leap days in an invented calendar | Built: `Wind 36 +1 every 4/100/400`, on the month, so it is renamed and moved with it | #1595 |
 
 ## Not planned
 

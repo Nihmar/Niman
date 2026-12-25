@@ -1914,6 +1914,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ima povezave';
   @override
+  String get searchFilterHasTasks => 'Ima odprta opravila';
+  @override
   String get searchFilterType => 'Vrsta zapiska';
   @override
   String get searchFilterLinksTo => 'Povezuje na';
@@ -1953,7 +1955,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR združuje dve besedi ali dva filtra; med besedo in filtrom je samo '
-      'beseda OR. has:task še ni na voljo: kazalo ne pozna opravil.';
+      'beseda OR.';
   @override
   String get searchInFolderAction => 'Išči v tej mapi';
   @override
@@ -6643,6 +6645,11 @@ final class SlovenianStrings extends Strings {
   @override
   String get projectKindAdd => 'Dodaj vrsto zapiska';
   @override
+  String get projectTypeNews => 'Novo v vrsti aplikacije';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ta vrsta je kopija. Označeno se ji doda, nič drugega se ne spremeni.';
+  @override
   String get fieldStoryDate => 'datum v zgodbi';
   @override
   String get fieldPicture => 'slika';
@@ -6696,6 +6703,10 @@ final class SlovenianStrings extends Strings {
   String get storyMonthBroken => 'Manjka število dni';
   @override
   String get storyDays => 'Dnevi';
+  @override
+  String get storyLeapDays => 'Prestopni dnevi';
+  @override
+  String get storyLeapEvery => 'Na koliko let';
   @override
   String get storyWeek => 'Dnevi v tednu';
   @override
@@ -6978,6 +6989,8 @@ final class SlovenianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Dvakrat ohranjena besedila: $count';
+  @override
+  String whiteboardChosen(int count) => 'Izbrano: $count';
   @override
   String get whiteboardFirstText => 'Prvo besedilo';
   @override

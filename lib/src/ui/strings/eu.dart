@@ -1908,6 +1908,8 @@ final class BasqueStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Estekak ditu';
   @override
+  String get searchFilterHasTasks => 'Egiteko zereginak ditu';
+  @override
   String get searchFilterType => 'Ohar mota';
   @override
   String get searchFilterLinksTo => 'Honetara estekatzen du';
@@ -1949,8 +1951,7 @@ final class BasqueStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR-ek bi hitz edo bi iragazki lotzen ditu; hitz baten eta iragazki '
-      'baten artean OR hitza besterik ez da. has:task oraindik ez dago '
-      'eskuragarri: indizeak ez ditu zereginak ezagutzen.';
+      'baten artean OR hitza besterik ez da.';
   @override
   String get searchInFolderAction => 'Bilatu karpeta honetan';
   @override
@@ -6705,6 +6706,12 @@ final class BasqueStrings extends Strings {
   @override
   String get projectKindAdd => 'Gehitu ohar mota bat';
   @override
+  String get projectTypeNews => 'Berria aplikazioaren motan';
+  @override
+  String get projectTypeNewsAbout =>
+      'Mota hau kopia bat da. Markatutakoa gehitzen zaio, eta ez da beste ezer '
+      'aldatzen.';
+  @override
   String get fieldStoryDate => 'istorioaren data';
   @override
   String get fieldPicture => 'irudia';
@@ -6759,6 +6766,10 @@ final class BasqueStrings extends Strings {
   String get storyMonthBroken => 'Egun kopurua falta da';
   @override
   String get storyDays => 'Egunak';
+  @override
+  String get storyLeapDays => 'Bisurte-egunak';
+  @override
+  String get storyLeapEvery => 'Zenbat urtetik behin';
   @override
   String get storyWeek => 'Asteko egunak';
   @override
@@ -7042,6 +7053,8 @@ final class BasqueStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Bi aldiz gordetako testuak: $count';
+  @override
+  String whiteboardChosen(int count) => 'Hautatuta: $count';
   @override
   String get whiteboardFirstText => 'Lehen testua';
   @override

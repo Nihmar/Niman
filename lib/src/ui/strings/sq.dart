@@ -1897,6 +1897,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ka lidhje';
   @override
+  String get searchFilterHasTasks => 'Ka detyra të hapura';
+  @override
   String get searchFilterType => 'Lloji i shënimit';
   @override
   String get searchFilterLinksTo => 'Lidhet me';
@@ -1936,8 +1938,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR lidh dy fjalë ose dy filtra; mes një fjale dhe një filtri është '
-      'thjesht fjala OR. has:task nuk është ende i disponueshëm: indeksi nuk i '
-      'njeh detyrat.';
+      'thjesht fjala OR.';
   @override
   String get searchInFolderAction => 'Kërko në këtë dosje';
   @override
@@ -6658,6 +6659,12 @@ final class AlbanianStrings extends Strings {
   @override
   String get projectKindAdd => 'Shto një lloj shënimi';
   @override
+  String get projectTypeNews => 'Të reja në llojin e aplikacionit';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ky lloj është një kopje. Ajo që është zgjedhur i shtohet, dhe asgjë '
+      'tjetër nuk ndryshon.';
+  @override
   String get fieldStoryDate => 'datë e historisë';
   @override
   String get fieldPicture => 'figurë';
@@ -6712,6 +6719,10 @@ final class AlbanianStrings extends Strings {
   String get storyMonthBroken => 'Mungon numri i ditëve';
   @override
   String get storyDays => 'Ditë';
+  @override
+  String get storyLeapDays => 'Ditë të brishta';
+  @override
+  String get storyLeapEvery => 'Çdo sa vjet';
   @override
   String get storyWeek => 'Ditët e javës';
   @override
@@ -6995,6 +7006,8 @@ final class AlbanianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Tekste të ruajtura dy herë: $count';
+  @override
+  String whiteboardChosen(int count) => 'Zgjedhur: $count';
   @override
   String get whiteboardFirstText => 'Teksti i parë';
   @override

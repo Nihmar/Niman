@@ -1883,6 +1883,8 @@ final class EnglishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Has links';
   @override
+  String get searchFilterHasTasks => 'Has open tasks';
+  @override
   String get searchFilterType => 'Kind of note';
   @override
   String get searchFilterLinksTo => 'Links to';
@@ -1923,8 +1925,7 @@ final class EnglishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR joins two words or two filters; between a word and a filter it is '
-      'just the word OR. has:task is not available yet: the index does not '
-      'know about tasks.';
+      'just the word OR.';
   @override
   String get searchInFolderAction => 'Search in this folder';
   @override
@@ -6546,6 +6547,12 @@ final class EnglishStrings extends Strings {
   @override
   String get projectKindAdd => 'Add a kind of note';
   @override
+  String get projectTypeNews => "New in the app's type";
+  @override
+  String get projectTypeNewsAbout =>
+      'This type is a copy. What is ticked is added to it, and nothing else '
+      'changes.';
+  @override
   String get fieldStoryDate => 'story date';
   @override
   String get fieldPicture => 'picture';
@@ -6600,6 +6607,10 @@ final class EnglishStrings extends Strings {
   String get storyMonthBroken => 'No number of days';
   @override
   String get storyDays => 'Days';
+  @override
+  String get storyLeapDays => 'Leap days';
+  @override
+  String get storyLeapEvery => 'Every how many years';
   @override
   String get storyWeek => 'Days of the week';
   @override
@@ -6880,6 +6891,8 @@ final class EnglishStrings extends Strings {
   String get whiteboardChooseText => 'Choose the text';
   @override
   String whiteboardTextsTwice(int count) => 'Texts kept twice: $count';
+  @override
+  String whiteboardChosen(int count) => 'Selected: $count';
   @override
   String get whiteboardFirstText => 'First text';
   @override

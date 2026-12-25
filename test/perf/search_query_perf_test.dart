@@ -91,6 +91,7 @@ const List<(String, double)> _queries = [
   ('status:draft', 1000),
   ('type:note', 1000),
   ('has:link', 1000),
+  ('has:task', 1000),
   ('linksto:[[n7]]', 1000),
   ('-#big', 1000),
   ('#work status:draft modified:>2026-06', 1000),
@@ -123,6 +124,7 @@ const Map<String, String> _through = {
   'words:>4990': 'notes_words',
   'type:note sort:when': 'fields_key_worth',
   'has:link': 'sqlite_autoindex_note_links_1',
+  'has:task': 'notes_tasks',
   'linksto:[[n7]]': 'links_to',
   '#work alpha': 'sqlite_autoindex_note_tags_1',
   'zebra #big status:draft in:f0007': 'fields_key_value',
@@ -189,11 +191,12 @@ void main() {
       'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n '
       'WHERE i < $scale) '
       'INSERT INTO notes (id, path, parent, name, name_key, is_dir, size, '
-      'modified, created, title, words) '
+      'modified, created, title, words, open_tasks) '
       "SELECT i, 'f' || substr('0000' || (i / 1000), -4) || '/n' || i || '.md', "
       "0, 'n' || i || '.md', 'n' || i || '.md', 0, 100, "
       '1577836800 + $spread, 1577836800 + ($spread * 3 % 220752000), '
-      "'Note ' || i, i * 7919 % 5000 FROM n",
+      "'Note ' || i, i * 7919 % 5000, "
+      'CASE WHEN i % 50 = 0 THEN 2 ELSE 0 END FROM n',
     );
     await db.customStatement(
       'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n '

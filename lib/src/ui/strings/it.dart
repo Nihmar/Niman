@@ -1929,6 +1929,8 @@ final class ItalianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ha collegamenti';
   @override
+  String get searchFilterHasTasks => 'Ha attività da fare';
+  @override
   String get searchFilterType => 'Tipo di nota';
   @override
   String get searchFilterLinksTo => 'Collegate a';
@@ -1970,8 +1972,7 @@ final class ItalianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR unisce due parole o due filtri; tra una parola e un filtro è solo la '
-      "parola OR. has:task non è ancora disponibile: l'indice non conosce le "
-      'attività.';
+      'parola OR.';
   @override
   String get searchInFolderAction => 'Cerca in questa cartella';
   @override
@@ -6689,6 +6690,12 @@ final class ItalianStrings extends Strings {
   @override
   String get projectKindAdd => 'Aggiungi un tipo di nota';
   @override
+  String get projectTypeNews => "Novità nel tipo dell'app";
+  @override
+  String get projectTypeNewsAbout =>
+      'Questo tipo è una copia. Ciò che è spuntato viene aggiunto, e '
+      "nient'altro cambia.";
+  @override
   String get fieldStoryDate => 'data della storia';
   @override
   String get fieldPicture => 'immagine';
@@ -6743,6 +6750,10 @@ final class ItalianStrings extends Strings {
   String get storyMonthBroken => 'Manca il numero di giorni';
   @override
   String get storyDays => 'Giorni';
+  @override
+  String get storyLeapDays => 'Giorni bisestili';
+  @override
+  String get storyLeapEvery => 'Ogni quanti anni';
   @override
   String get storyWeek => 'Giorni della settimana';
   @override
@@ -7027,6 +7038,8 @@ final class ItalianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Testi conservati due volte: $count';
+  @override
+  String whiteboardChosen(int count) => 'Selezionate: $count';
   @override
   String get whiteboardFirstText => 'Primo testo';
   @override

@@ -1916,6 +1916,8 @@ final class SpanishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Tiene enlaces';
   @override
+  String get searchFilterHasTasks => 'Tiene tareas pendientes';
+  @override
   String get searchFilterType => 'Tipo de nota';
   @override
   String get searchFilterLinksTo => 'Enlaza a';
@@ -1957,8 +1959,7 @@ final class SpanishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR une dos palabras o dos filtros; entre una palabra y un filtro es '
-      'solo la palabra OR. has:task aún no está disponible: el índice no '
-      'conoce las tareas.';
+      'solo la palabra OR.';
   @override
   String get searchInFolderAction => 'Buscar en esta carpeta';
   @override
@@ -6719,6 +6720,11 @@ final class SpanishStrings extends Strings {
   @override
   String get projectKindAdd => 'Añadir un tipo de nota';
   @override
+  String get projectTypeNews => 'Novedades del tipo de la aplicación';
+  @override
+  String get projectTypeNewsAbout =>
+      'Este tipo es una copia. Se le añade lo marcado y no cambia nada más.';
+  @override
   String get fieldStoryDate => 'fecha de la historia';
   @override
   String get fieldPicture => 'imagen';
@@ -6773,6 +6779,10 @@ final class SpanishStrings extends Strings {
   String get storyMonthBroken => 'Falta el número de días';
   @override
   String get storyDays => 'Días';
+  @override
+  String get storyLeapDays => 'Días bisiestos';
+  @override
+  String get storyLeapEvery => 'Cada cuántos años';
   @override
   String get storyWeek => 'Días de la semana';
   @override
@@ -7057,6 +7067,8 @@ final class SpanishStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Textos conservados dos veces: $count';
+  @override
+  String whiteboardChosen(int count) => 'Seleccionadas: $count';
   @override
   String get whiteboardFirstText => 'Primer texto';
   @override

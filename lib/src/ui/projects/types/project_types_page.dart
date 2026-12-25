@@ -18,6 +18,7 @@ import 'package:niman/src/projects/project_types.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/projects/type_edits.dart';
+import 'package:niman/src/projects/type_updates.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/projects/project_icons.dart';
@@ -26,6 +27,7 @@ import 'package:niman/src/ui/projects/project_note_picker.dart'
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/types/field_dialog.dart';
 import 'package:niman/src/ui/projects/types/field_text.dart';
+import 'package:niman/src/ui/projects/types/type_updates_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Opens the types of the library of [sheets].
@@ -55,6 +57,9 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
   /// The templates of [_type] with fields of their own to have.
   List<ProjectTemplate> _kinds = const [];
 
+  /// What the app's own type has more than [_type].
+  List<TypeAddition> _news = const [];
+
   /// The path of the template on screen.
   String? _shown;
   int _asked = 0;
@@ -76,10 +81,12 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
     final types = await projectTypeNames(_session);
     final now = type ?? _type ?? types.first;
     final templates = await shownTemplates(_session, now);
+    final news = typeAdditions(now, templates);
     if (!mounted || asked != _asked) return;
     setState(() {
       _types = types;
       _type = now;
+      _news = news;
       _shown = shown ?? _shown;
       _kinds = [
         for (final template in templates)
@@ -128,6 +135,29 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
         return _say(AppStrings.projectFolderTaken);
       }
       await _read(type: name);
+    });
+  }
+
+  /// Adds to the library's copy what is picked of what the app's has more.
+  Future<void> _update() async {
+    final type = _type!;
+    final wanted = await showTypeUpdates(
+      context,
+      additions: _news,
+      kindName: _nameOf,
+    );
+    if (wanted == null || !mounted) return;
+    await _making(() async {
+      await addKinds(_session, await projectTemplates(_session, type), wanted);
+      for (final path in {for (final it in wanted) ?it.template?.path}) {
+        final its = wanted.where((it) => it.template?.path == path);
+        final done = await widget.sheets.edit(
+          path,
+          (_, text) => withAddedFields(text, its),
+        );
+        if (!done) _say(AppStrings.sheetBrokenTemplate);
+      }
+      await _read();
     });
   }
 
@@ -363,6 +393,14 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
                 label: Text(AppStrings.actionDuplicate),
                 onPressed: () => unawaited(_duplicate()),
               ),
+              // A type of the user's own has none to follow.
+              if (builtInType(_type) != null)
+                TextButton.icon(
+                  key: const Key('type-news'),
+                  icon: const Icon(Icons.playlist_add_outlined, size: 18),
+                  label: Text(AppStrings.projectTypeNews),
+                  onPressed: _news.isEmpty ? null : () => unawaited(_update()),
+                ),
             ],
           ),
           const SizedBox(height: 8),

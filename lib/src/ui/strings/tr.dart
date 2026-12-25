@@ -1852,6 +1852,8 @@ final class TurkishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Bağlantıları var';
   @override
+  String get searchFilterHasTasks => 'Açık görevleri var';
+  @override
   String get searchFilterType => 'Not türü';
   @override
   String get searchFilterLinksTo => 'Şuna bağlanır';
@@ -1892,8 +1894,7 @@ final class TurkishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR iki sözcüğü veya iki filtreyi birleştirir; bir sözcük ile bir filtre '
-      'arasında yalnızca OR sözcüğüdür. has:task henüz yok: dizin görevleri '
-      'bilmiyor.';
+      'arasında yalnızca OR sözcüğüdür.';
   @override
   String get searchInFolderAction => 'Bu klasörde ara';
   @override
@@ -6544,6 +6545,12 @@ final class TurkishStrings extends Strings {
   @override
   String get projectKindAdd => 'Not türü ekle';
   @override
+  String get projectTypeNews => 'Uygulamanın türündeki yenilikler';
+  @override
+  String get projectTypeNewsAbout =>
+      'Bu tür bir kopyadır. İşaretlenenler ona eklenir ve başka hiçbir şey '
+      'değişmez.';
+  @override
   String get fieldStoryDate => 'hikâye tarihi';
   @override
   String get fieldPicture => 'resim';
@@ -6598,6 +6605,10 @@ final class TurkishStrings extends Strings {
   String get storyMonthBroken => 'Gün sayısı eksik';
   @override
   String get storyDays => 'Günler';
+  @override
+  String get storyLeapDays => 'Artık günler';
+  @override
+  String get storyLeapEvery => 'Kaç yılda bir';
   @override
   String get storyWeek => 'Haftanın günleri';
   @override
@@ -6876,6 +6887,8 @@ final class TurkishStrings extends Strings {
   String get whiteboardChooseText => 'Metni seç';
   @override
   String whiteboardTextsTwice(int count) => 'İki kez saklanan metinler: $count';
+  @override
+  String whiteboardChosen(int count) => 'Seçili: $count';
   @override
   String get whiteboardFirstText => 'İlk metin';
   @override

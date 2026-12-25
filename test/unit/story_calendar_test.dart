@@ -92,10 +92,59 @@ void main() {
     test('with a month that says no days counts none, and says which', () {
       final broken = _read('months: [Sowing 36, Wind, Mist 0]\n');
       expect(broken.broken, ['Wind', 'Mist 0']);
-      expect(broken.months, [(name: 'Sowing', days: 36)]);
+      expect(broken.months, [(name: 'Sowing', days: 36, leap: null)]);
       expect(broken.counts, isFalse);
       expect(broken.dayOf(const StoryDate(1, 1, 1)), isNull);
       expect(_read('months:\n').counts, isFalse);
+    });
+
+    test('has the leap days its months say (#1595)', () {
+      // The real one, written as an invented one.
+      final ours = _read(
+        'months: [Jan 31, Feb 28 +1 every 4/100/400, Mar 31, Apr 30, May 31, '
+        'Jun 30, Jul 31, Aug 31, Sep 30, Oct 31, Nov 30, Dec 31]\n',
+      );
+      const real = StoryCalendar.real();
+      expect(ours.broken, isEmpty);
+      expect((ours.yearLength, ours.leapDays), (365, 1));
+      for (var day = -800000; day < 800000; day += 13) {
+        final date = real.at(day);
+        if (ours.at(day) != date || ours.dayOf(date) != day) {
+          fail('$date is ${ours.at(day)}, the day ${ours.dayOf(date)}');
+        }
+      }
+      expect(
+        [
+          for (final year in [1900, 2000, 2023, 0, -4]) ours.daysIn(year, 2),
+        ],
+        [28, 29, 28, 29, 29],
+      );
+      // A shorter February keeps nothing of the day it had more.
+      final change = MonthsChange.set(ours.months, 1, (
+        name: 'Feb',
+        days: 28,
+        leap: null,
+      ));
+      expect(
+        change.keep(const StoryDate(2024, 2, 29)),
+        const StoryDate(2024, 2, 28),
+      );
+      expect(
+        MonthsChange.set(ours.months, 1, (
+          name: 'February',
+          days: 28,
+          leap: ours.months[1].leap,
+        )).keep(const StoryDate(2024, 2, 29)),
+        const StoryDate(2024, 2, 29),
+      );
+      // What says no years is a line to put right.
+      const wrong = [
+        'Wind 36 +1 every',
+        'Wind 36 +1 every 4/6',
+        'Wind 36 +1',
+        'Wind 36 +0 every 4',
+      ];
+      expect(_read('months: [${wrong.join(', ')}]\n').broken, wrong);
     });
 
     test('is the real one, leap years included', () {
@@ -179,20 +228,36 @@ void main() {
     test('change, and the dates keep their day', () {
       // Another name, or a month at the end, moves nothing.
       expect(
-        MonthsChange.set(months, 1, (name: 'Gale', days: 25)).keep(date),
+        MonthsChange.set(months, 1, (
+          name: 'Gale',
+          days: 25,
+          leap: null,
+        )).keep(date),
         date,
       );
       expect(
-        MonthsChange.add(months, 3, (name: 'Mist', days: 9)).keep(date),
+        MonthsChange.add(months, 3, (
+          name: 'Mist',
+          days: 9,
+          leap: null,
+        )).keep(date),
         date,
       );
       expect(
-        '${MonthsChange.set(months, 1, (name: 'Wind', days: 12)).keep(date)}',
-        '5-02-12 01:00',
+        MonthsChange.set(months, 1, (
+          name: 'Wind',
+          days: 12,
+          leap: null,
+        )).keep(date),
+        const StoryDate(5, 2, 12, minutes: 60),
       );
       expect(
-        '${MonthsChange.add(months, 0, (name: 'Mist', days: 9)).keep(date)}',
-        '5-03-20 01:00',
+        MonthsChange.add(months, 0, (
+          name: 'Mist',
+          days: 9,
+          leap: null,
+        )).keep(date),
+        const StoryDate(5, 3, 20, minutes: 60),
       );
       final later = MonthsChange.move(months, 1, 1);
       expect(later.months.map((it) => it.name), ['Sowing', 'Rain', 'Wind']);
@@ -207,12 +272,16 @@ void main() {
     test('are written back in their note', () {
       final text = withMonths(
         '---\ntype: story-calendar\n$_tides---\nText.\n',
-        [(name: 'Sowing', days: 3), (name: 'Wind, late', days: 4)],
+        [
+          (name: 'Sowing', days: 3, leap: (days: 2, every: [4, 100])),
+          (name: 'Wind, late', days: 4, leap: null),
+        ],
       );
-      expect(StoryCalendar.read(text, path: 'C.md', name: '').months, [
-        (name: 'Sowing', days: 3),
-        (name: 'Wind, late', days: 4),
-      ]);
+      final read = StoryCalendar.read(text, path: 'C.md', name: '').months;
+      expect(read.first.leap?.days, 2);
+      expect(read.first.leap?.every, [4, 100]);
+      expect(read.last, (name: 'Wind, late', days: 4, leap: null));
+      expect(text, contains('Sowing 3 +2 every 4/100'));
       expect(text, contains('week: [First, High, Dead]'));
       expect(text, endsWith('---\nText.\n'));
     });

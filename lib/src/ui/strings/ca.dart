@@ -1917,6 +1917,8 @@ final class CatalanStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Té enllaços';
   @override
+  String get searchFilterHasTasks => 'Té tasques per fer';
+  @override
   String get searchFilterType => 'Tipus de nota';
   @override
   String get searchFilterLinksTo => 'Enllaça a';
@@ -1958,8 +1960,7 @@ final class CatalanStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR uneix dues paraules o dos filtres; entre una paraula i un filtre és '
-      "només la paraula OR. has:task encara no està disponible: l'índex no "
-      'coneix les tasques.';
+      'només la paraula OR.';
   @override
   String get searchInFolderAction => 'Cerca en aquesta carpeta';
   @override
@@ -6725,6 +6726,12 @@ final class CatalanStrings extends Strings {
   @override
   String get projectKindAdd => 'Afegeix un tipus de nota';
   @override
+  String get projectTypeNews => "Novetats al tipus de l'aplicació";
+  @override
+  String get projectTypeNewsAbout =>
+      "Aquest tipus és una còpia. S'hi afegeix el que està marcat, i no canvia "
+      'res més.';
+  @override
   String get fieldStoryDate => 'data de la història';
   @override
   String get fieldPicture => 'imatge';
@@ -6779,6 +6786,10 @@ final class CatalanStrings extends Strings {
   String get storyMonthBroken => 'Falta el nombre de dies';
   @override
   String get storyDays => 'Dies';
+  @override
+  String get storyLeapDays => 'Dies de traspàs';
+  @override
+  String get storyLeapEvery => 'Cada quants anys';
   @override
   String get storyWeek => 'Dies de la setmana';
   @override
@@ -7063,6 +7074,8 @@ final class CatalanStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Textos conservats dues vegades: $count';
+  @override
+  String whiteboardChosen(int count) => 'Seleccionades: $count';
   @override
   String get whiteboardFirstText => 'Primer text';
   @override

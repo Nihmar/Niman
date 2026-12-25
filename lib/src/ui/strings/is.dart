@@ -1914,6 +1914,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Er með tengla';
   @override
+  String get searchFilterHasTasks => 'Er með opin verkefni';
+  @override
   String get searchFilterType => 'Tegund minnisblaðs';
   @override
   String get searchFilterLinksTo => 'Tengir á';
@@ -1954,7 +1956,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR tengir tvö orð eða tvær síur; milli orðs og síu er það bara orðið '
-      'OR. has:task er ekki tiltækt enn: skráin þekkir ekki verkefni.';
+      'OR.';
   @override
   String get searchInFolderAction => 'Leita í þessari möppu';
   @override
@@ -6632,6 +6634,12 @@ final class IcelandicStrings extends Strings {
   @override
   String get projectKindAdd => 'Bæta við gerð minnismiða';
   @override
+  String get projectTypeNews => 'Nýtt í tegund forritsins';
+  @override
+  String get projectTypeNewsAbout =>
+      'Þessi tegund er afrit. Það sem hakað er við bætist við og ekkert annað '
+      'breytist.';
+  @override
   String get fieldStoryDate => 'dagsetning í sögunni';
   @override
   String get fieldPicture => 'mynd';
@@ -6686,6 +6694,10 @@ final class IcelandicStrings extends Strings {
   String get storyMonthBroken => 'Fjölda daga vantar';
   @override
   String get storyDays => 'Dagar';
+  @override
+  String get storyLeapDays => 'Hlaupdagar';
+  @override
+  String get storyLeapEvery => 'Á hve margra ára fresti';
   @override
   String get storyWeek => 'Vikudagar';
   @override
@@ -6966,6 +6978,8 @@ final class IcelandicStrings extends Strings {
   String get whiteboardChooseText => 'Velja textann';
   @override
   String whiteboardTextsTwice(int count) => 'Textar geymdir tvisvar: $count';
+  @override
+  String whiteboardChosen(int count) => 'Valið: $count';
   @override
   String get whiteboardFirstText => 'Fyrri texti';
   @override

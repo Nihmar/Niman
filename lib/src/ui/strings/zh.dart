@@ -1699,6 +1699,8 @@ final class ChineseStrings extends Strings {
   @override
   String get searchFilterHasLinks => '有链接';
   @override
+  String get searchFilterHasTasks => '有未完成的任务';
+  @override
   String get searchFilterType => '笔记类型';
   @override
   String get searchFilterLinksTo => '链接到';
@@ -1733,8 +1735,7 @@ final class ChineseStrings extends Strings {
   @override
   String get searchHelpLinksTo => '链接到该笔记的笔记';
   @override
-  String get searchHelpNotes =>
-      'OR 连接两个词或两个筛选；位于词和筛选之间时，它只是单词 OR。has:task 暂不可用：索引中没有任务信息。';
+  String get searchHelpNotes => 'OR 连接两个词或两个筛选；位于词和筛选之间时，它只是单词 OR。';
   @override
   String get searchInFolderAction => '在此文件夹中搜索';
   @override
@@ -5928,6 +5929,10 @@ final class ChineseStrings extends Strings {
   @override
   String get projectKindAdd => '添加笔记种类';
   @override
+  String get projectTypeNews => '应用类型中的新内容';
+  @override
+  String get projectTypeNewsAbout => '此类型是一份副本。勾选的内容会添加进来，其他都不变。';
+  @override
   String get fieldStoryDate => '故事日期';
   @override
   String get fieldPicture => '图片';
@@ -5979,6 +5984,10 @@ final class ChineseStrings extends Strings {
   String get storyMonthBroken => '缺少天数';
   @override
   String get storyDays => '天数';
+  @override
+  String get storyLeapDays => '闰日';
+  @override
+  String get storyLeapEvery => '每几年一次';
   @override
   String get storyWeek => '星期名称';
   @override
@@ -6249,6 +6258,8 @@ final class ChineseStrings extends Strings {
   String get whiteboardChooseText => '选择文本';
   @override
   String whiteboardTextsTwice(int count) => '保留了两份的文本: $count';
+  @override
+  String whiteboardChosen(int count) => '已选择: $count';
   @override
   String get whiteboardFirstText => '第一份文本';
   @override

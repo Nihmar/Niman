@@ -1942,6 +1942,8 @@ final class GermanStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Hat Links';
   @override
+  String get searchFilterHasTasks => 'Hat offene Aufgaben';
+  @override
   String get searchFilterType => 'Notizart';
   @override
   String get searchFilterLinksTo => 'Verlinkt auf';
@@ -1981,8 +1983,7 @@ final class GermanStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR verbindet zwei Wörter oder zwei Filter; zwischen einem Wort und '
-      'einem Filter ist es nur das Wort OR. has:task gibt es noch nicht: Der '
-      'Index kennt keine Aufgaben.';
+      'einem Filter ist es nur das Wort OR.';
   @override
   String get searchInFolderAction => 'In diesem Ordner suchen';
   @override
@@ -6767,6 +6768,12 @@ final class GermanStrings extends Strings {
   @override
   String get projectKindAdd => 'Notizart hinzufügen';
   @override
+  String get projectTypeNews => 'Neu im Typ der App';
+  @override
+  String get projectTypeNewsAbout =>
+      'Dieser Typ ist eine Kopie. Das Angehakte wird hinzugefügt, sonst ändert '
+      'sich nichts.';
+  @override
   String get fieldStoryDate => 'Datum der Geschichte';
   @override
   String get fieldPicture => 'Bild';
@@ -6821,6 +6828,10 @@ final class GermanStrings extends Strings {
   String get storyMonthBroken => 'Anzahl der Tage fehlt';
   @override
   String get storyDays => 'Tage';
+  @override
+  String get storyLeapDays => 'Schalttage';
+  @override
+  String get storyLeapEvery => 'Alle wie viele Jahre';
   @override
   String get storyWeek => 'Wochentage';
   @override
@@ -7108,6 +7119,8 @@ final class GermanStrings extends Strings {
   String get whiteboardChooseText => 'Text auswählen';
   @override
   String whiteboardTextsTwice(int count) => 'Doppelt behaltene Texte: $count';
+  @override
+  String whiteboardChosen(int count) => 'Ausgewählt: $count';
   @override
   String get whiteboardFirstText => 'Erster Text';
   @override

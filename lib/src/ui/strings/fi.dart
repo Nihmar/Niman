@@ -1902,6 +1902,8 @@ final class FinnishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Sisältää linkkejä';
   @override
+  String get searchFilterHasTasks => 'Sisältää avoimia tehtäviä';
+  @override
   String get searchFilterType => 'Muistiinpanon tyyppi';
   @override
   String get searchFilterLinksTo => 'Linkittää kohteeseen';
@@ -1942,8 +1944,7 @@ final class FinnishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR yhdistää kaksi sanaa tai kaksi suodatinta; sanan ja suodattimen '
-      'välissä se on vain sana OR. has:task ei ole vielä käytettävissä: '
-      'hakemisto ei tunne tehtäviä.';
+      'välissä se on vain sana OR.';
   @override
   String get searchInFolderAction => 'Hae tästä kansiosta';
   @override
@@ -6660,6 +6661,11 @@ final class FinnishStrings extends Strings {
   @override
   String get projectKindAdd => 'Lisää muistiinpanolaji';
   @override
+  String get projectTypeNews => 'Uutta sovelluksen tyypissä';
+  @override
+  String get projectTypeNewsAbout =>
+      'Tämä tyyppi on kopio. Valitut lisätään siihen, eikä mikään muu muutu.';
+  @override
   String get fieldStoryDate => 'tarinan päivämäärä';
   @override
   String get fieldPicture => 'kuva';
@@ -6714,6 +6720,10 @@ final class FinnishStrings extends Strings {
   String get storyMonthBroken => 'Päivien määrä puuttuu';
   @override
   String get storyDays => 'Päivät';
+  @override
+  String get storyLeapDays => 'Karkauspäivät';
+  @override
+  String get storyLeapEvery => 'Kuinka monen vuoden välein';
   @override
   String get storyWeek => 'Viikonpäivät';
   @override
@@ -6997,6 +7007,8 @@ final class FinnishStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Kahdesti säilytetyt tekstit: $count';
+  @override
+  String whiteboardChosen(int count) => 'Valittu: $count';
   @override
   String get whiteboardFirstText => 'Ensimmäinen teksti';
   @override

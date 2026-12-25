@@ -1974,6 +1974,8 @@ final class PolishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ma łącza';
   @override
+  String get searchFilterHasTasks => 'Ma otwarte zadania';
+  @override
   String get searchFilterType => 'Rodzaj notatki';
   @override
   String get searchFilterLinksTo => 'Linkuje do';
@@ -2013,7 +2015,7 @@ final class PolishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR łączy dwa słowa lub dwa filtry; między słowem a filtrem to po prostu '
-      'słowo OR. has:task jeszcze nie jest dostępne: indeks nie zna zadań.';
+      'słowo OR.';
   @override
   String get searchInFolderAction => 'Szukaj w tym folderze';
   @override
@@ -6751,6 +6753,12 @@ final class PolishStrings extends Strings {
   @override
   String get projectKindAdd => 'Dodaj rodzaj notatki';
   @override
+  String get projectTypeNews => 'Nowości w typie aplikacji';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ten typ jest kopią. Zaznaczone elementy zostaną dodane, a nic innego '
+      'się nie zmieni.';
+  @override
   String get fieldStoryDate => 'data w opowieści';
   @override
   String get fieldPicture => 'obraz';
@@ -6805,6 +6813,10 @@ final class PolishStrings extends Strings {
   String get storyMonthBroken => 'Brak liczby dni';
   @override
   String get storyDays => 'Dni';
+  @override
+  String get storyLeapDays => 'Dni przestępne';
+  @override
+  String get storyLeapEvery => 'Co ile lat';
   @override
   String get storyWeek => 'Dni tygodnia';
   @override
@@ -7087,6 +7099,8 @@ final class PolishStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Teksty zachowane dwukrotnie: $count';
+  @override
+  String whiteboardChosen(int count) => 'Zaznaczono: $count';
   @override
   String get whiteboardFirstText => 'Pierwszy tekst';
   @override

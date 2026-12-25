@@ -1920,6 +1920,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Има врски';
   @override
+  String get searchFilterHasTasks => 'Има отворени задачи';
+  @override
   String get searchFilterType => 'Вид белешка';
   @override
   String get searchFilterLinksTo => 'Се врзува кон';
@@ -1960,7 +1962,7 @@ final class MacedonianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR спојува два збора или два филтри; помеѓу збор и филтер е само зборот '
-      'OR. has:task сè уште не е достапен: индексот не познава задачи.';
+      'OR.';
   @override
   String get searchInFolderAction => 'Барај во оваа папка';
   @override
@@ -6671,6 +6673,11 @@ final class MacedonianStrings extends Strings {
   @override
   String get projectKindAdd => 'Додај вид белешка';
   @override
+  String get projectTypeNews => 'Ново во типот на апликацијата';
+  @override
+  String get projectTypeNewsAbout =>
+      'Овој тип е копија. Означеното се додава, и ништо друго не се менува.';
+  @override
   String get fieldStoryDate => 'датум во приказната';
   @override
   String get fieldPicture => 'слика';
@@ -6725,6 +6732,10 @@ final class MacedonianStrings extends Strings {
   String get storyMonthBroken => 'Недостига бројот на денови';
   @override
   String get storyDays => 'Денови';
+  @override
+  String get storyLeapDays => 'Престапни денови';
+  @override
+  String get storyLeapEvery => 'На колку години';
   @override
   String get storyWeek => 'Денови во неделата';
   @override
@@ -7007,6 +7018,8 @@ final class MacedonianStrings extends Strings {
   String get whiteboardChooseText => 'Избери текст';
   @override
   String whiteboardTextsTwice(int count) => 'Текстови зачувани двапати: $count';
+  @override
+  String whiteboardChosen(int count) => 'Избрани: $count';
   @override
   String get whiteboardFirstText => 'Прв текст';
   @override

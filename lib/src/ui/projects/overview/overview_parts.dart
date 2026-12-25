@@ -50,7 +50,8 @@ final class OverviewCard extends StatelessWidget {
 }
 
 /// A row of a part: what it is, and its number at the end.
-final class _Row extends StatelessWidget {
+final class OverviewRow extends StatelessWidget {
+  /// The row of [name], with [count] at its end.
   const new({
     required this.name,
     required this.count,
@@ -61,11 +62,22 @@ final class _Row extends StatelessWidget {
     super.key,
   });
 
+  /// What it is.
   final String name;
+
+  /// Its number.
   final String count;
+
+  /// What stands before the name.
   final Widget? leading;
+
+  /// A line under the name.
   final String? about;
+
+  /// What stands between the name and the number.
   final Widget? beside;
+
+  /// Opens what it says.
   final VoidCallback? onTap;
 
   @override
@@ -237,7 +249,7 @@ final class OverviewChapters extends StatelessWidget {
     return Column(
       children: [
         for (final (at, chapter) in overview.chapters.indexed)
-          _Row(
+          OverviewRow(
             key: Key('overview-chapter-$at'),
             name: '${at + 1}. ${chapter.name}',
             count: '${chapter.words}',
@@ -247,46 +259,6 @@ final class OverviewChapters extends StatelessWidget {
               borderRadius: BorderRadius.circular(3),
             ),
             onTap: onOpen,
-          ),
-      ],
-    );
-  }
-}
-
-/// The projects that are part of it, each with its words (#1602).
-final class OverviewProjects extends StatelessWidget {
-  /// The parts of [overview], whose notes are opened with [onOpen].
-  const new({required this.overview, required this.onOpen, super.key});
-
-  /// What was read.
-  final ProjectOverview overview;
-
-  /// Opens a note.
-  final ValueChanged<String> onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final longest = overview.parts.fold(
-      1,
-      (most, part) => part.words > most ? part.words : most,
-    );
-    return Column(
-      children: [
-        for (final (:project, :words, :goal) in overview.parts)
-          _Row(
-            key: Key('overview-part-${project.folder}'),
-            leading: const Icon(Icons.account_tree_outlined, size: 20),
-            name: project.name,
-            about: goal == null ? null : AppStrings.projectWordsOf(words, goal),
-            count: goal == null ? '$words' : '${words * 100 ~/ goal}%',
-            beside: LinearProgressIndicator(
-              value: goal == null
-                  ? words / longest
-                  : (words / goal).clamp(0, 1),
-              minHeight: 6,
-              borderRadius: BorderRadius.circular(3),
-            ),
-            onTap: () => onOpen(project.notePath),
           ),
       ],
     );
@@ -307,7 +279,7 @@ final class OverviewStatuses extends StatelessWidget {
     return Column(
       children: [
         for (final (:value, :count) in overview.statuses)
-          _Row(
+          OverviewRow(
             key: Key('overview-status-$value'),
             name: value.isEmpty ? '—' : value,
             count: '$count',
@@ -342,7 +314,7 @@ final class OverviewCharacters extends StatelessWidget {
     return Column(
       children: [
         for (final (:note, :scenes) in all.take(_most))
-          _Row(
+          OverviewRow(
             key: Key('overview-character-${note.path}'),
             leading: const Icon(Icons.person_outline, size: 20),
             name: note.name,
@@ -350,7 +322,7 @@ final class OverviewCharacters extends StatelessWidget {
             onTap: () => onOpen(note.path),
           ),
         if (all.length > _most)
-          _Row(
+          OverviewRow(
             key: const Key('overview-characters-more'),
             leading: const Icon(Icons.more_horiz, size: 20),
             name: AppStrings.novelCharacters,
@@ -381,7 +353,7 @@ final class OverviewChecks extends StatelessWidget {
     return Column(
       children: [
         for (final (:name, :says, :notes) in overview.checks)
-          _Row(
+          OverviewRow(
             key: Key('overview-check-$name'),
             leading: Icon(
               projectNoteIcon(notes.first.type, notes.first.path),

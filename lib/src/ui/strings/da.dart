@@ -1891,6 +1891,8 @@ final class DanishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Har links';
   @override
+  String get searchFilterHasTasks => 'Har åbne opgaver';
+  @override
   String get searchFilterType => 'Notetype';
   @override
   String get searchFilterLinksTo => 'Linker til';
@@ -1931,8 +1933,7 @@ final class DanishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR forbinder to ord eller to filtre; mellem et ord og et filter er det '
-      'bare ordet OR. has:task findes endnu ikke: indekset kender ikke '
-      'opgaver.';
+      'bare ordet OR.';
   @override
   String get searchInFolderAction => 'Søg i denne mappe';
   @override
@@ -6593,6 +6594,11 @@ final class DanishStrings extends Strings {
   @override
   String get projectKindAdd => 'Tilføj en slags note';
   @override
+  String get projectTypeNews => 'Nyt i appens type';
+  @override
+  String get projectTypeNewsAbout =>
+      'Denne type er en kopi. Det afkrydsede føjes til, og intet andet ændres.';
+  @override
   String get fieldStoryDate => 'dato i historien';
   @override
   String get fieldPicture => 'billede';
@@ -6647,6 +6653,10 @@ final class DanishStrings extends Strings {
   String get storyMonthBroken => 'Antal dage mangler';
   @override
   String get storyDays => 'Dage';
+  @override
+  String get storyLeapDays => 'Skuddage';
+  @override
+  String get storyLeapEvery => 'Hvert hvor mange år';
   @override
   String get storyWeek => 'Ugedage';
   @override
@@ -6927,6 +6937,8 @@ final class DanishStrings extends Strings {
   String get whiteboardChooseText => 'Vælg teksten';
   @override
   String whiteboardTextsTwice(int count) => 'Tekster bevaret to gange: $count';
+  @override
+  String whiteboardChosen(int count) => 'Valgt: $count';
   @override
   String get whiteboardFirstText => 'Første tekst';
   @override

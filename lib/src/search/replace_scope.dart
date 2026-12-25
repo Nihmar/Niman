@@ -21,7 +21,9 @@ Future<NoteSource> replaceScopeSource(
   required bool words,
 }) async {
   final compiled = await compileFor(db, words ? scope : scope.withoutWords);
-  if (compiled.match == null) return QueryNoteSource(db, compiled);
+  if (compiled.match == null) {
+    return QueryNoteSource(db, compiled, whiteboards: true);
+  }
   final rows = await runQueryStatement(db, compiled.paths());
   return ListNoteSource([for (final row in rows) row.read<String>('path')]);
 }

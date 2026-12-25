@@ -14,7 +14,9 @@ import 'package:niman/src/projects/overview_blocks.dart';
 import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/overview/overview_parts.dart';
+import 'package:niman/src/ui/projects/overview/overview_series.dart';
 import 'package:niman/src/ui/projects/overview/overview_text.dart';
+import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_block_view.dart';
 
@@ -40,7 +42,9 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
   /// Whether the note says itself what is here (#1600).
   late bool _own = hasOwnOverview(widget.text);
 
-  ProjectsState? get _state => widget.host.projects?.state;
+  ProjectSheets? get _sheets => widget.host.projects;
+
+  ProjectsState? get _state => _sheets?.state;
 
   String? get _path =>
       pathInLibrary(widget.host.libraryRoot, widget.host.notePath);
@@ -165,20 +169,8 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-        if (overview?.whole case final whole?)
-          InkWell(
-            key: const Key('overview-whole'),
-            onTap: () => widget.host.projects!.openNote(whole.notePath),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Text(
-                '${AppStrings.projectPartOf}: ${whole.name}',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.primary,
-                ),
-              ),
-            ),
-          ),
+        if (overview != null)
+          OverviewWhole(project: overview.project, sheets: _sheets!),
         Text(
           overview?.note?.name ??
               (path == null ? '' : Project(notePath: path).name),
@@ -214,7 +206,7 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
         if (overview.parts.isNotEmpty)
           OverviewCard(
             title: AppStrings.featureNameProjects,
-            child: OverviewProjects(overview: overview, onOpen: open),
+            child: OverviewProjects(overview: overview, sheets: _sheets!),
           ),
         if (overview.last != null)
           OverviewCard(

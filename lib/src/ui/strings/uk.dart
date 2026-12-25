@@ -1957,6 +1957,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Має посилання';
   @override
+  String get searchFilterHasTasks => 'Має невиконані завдання';
+  @override
   String get searchFilterType => 'Тип нотатки';
   @override
   String get searchFilterLinksTo => 'Посилається на';
@@ -1996,7 +1998,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR поєднує два слова або два фільтри; між словом і фільтром це просто '
-      'слово OR. has:task ще недоступний: індекс не знає завдань.';
+      'слово OR.';
   @override
   String get searchInFolderAction => 'Шукати в цій теці';
   @override
@@ -6698,6 +6700,12 @@ final class UkrainianStrings extends Strings {
   @override
   String get projectKindAdd => 'Додати вид нотатки';
   @override
+  String get projectTypeNews => 'Нове в типі застосунку';
+  @override
+  String get projectTypeNewsAbout =>
+      'Цей тип — копія. Позначене додається до нього, і більше нічого не '
+      'змінюється.';
+  @override
   String get fieldStoryDate => 'дата в історії';
   @override
   String get fieldPicture => 'зображення';
@@ -6752,6 +6760,10 @@ final class UkrainianStrings extends Strings {
   String get storyMonthBroken => 'Немає кількості днів';
   @override
   String get storyDays => 'Дні';
+  @override
+  String get storyLeapDays => 'Високосні дні';
+  @override
+  String get storyLeapEvery => 'Раз на скільки років';
   @override
   String get storyWeek => 'Дні тижня';
   @override
@@ -7032,6 +7044,8 @@ final class UkrainianStrings extends Strings {
   String get whiteboardChooseText => 'Вибрати текст';
   @override
   String whiteboardTextsTwice(int count) => 'Тексти, збережені двічі: $count';
+  @override
+  String whiteboardChosen(int count) => 'Вибрано: $count';
   @override
   String get whiteboardFirstText => 'Перший текст';
   @override

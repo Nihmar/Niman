@@ -1955,6 +1955,8 @@ final class BosnianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ima veze';
   @override
+  String get searchFilterHasTasks => 'Ima otvorene zadatke';
+  @override
   String get searchFilterType => 'Vrsta bilješke';
   @override
   String get searchFilterLinksTo => 'Povezuje na';
@@ -1993,7 +1995,7 @@ final class BosnianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR spaja dvije riječi ili dva filtera; između riječi i filtera to je '
-      'samo riječ OR. has:task još nije dostupan: indeks ne poznaje zadatke.';
+      'samo riječ OR.';
   @override
   String get searchInFolderAction => 'Traži u ovoj mapi';
   @override
@@ -6684,6 +6686,12 @@ final class BosnianStrings extends Strings {
   @override
   String get projectKindAdd => 'Dodaj vrstu bilješke';
   @override
+  String get projectTypeNews => 'Novo u tipu aplikacije';
+  @override
+  String get projectTypeNewsAbout =>
+      'Ovaj tip je kopija. Označeno se dodaje u njega, i ništa drugo se ne '
+      'mijenja.';
+  @override
   String get fieldStoryDate => 'datum u priči';
   @override
   String get fieldPicture => 'slika';
@@ -6737,6 +6745,10 @@ final class BosnianStrings extends Strings {
   String get storyMonthBroken => 'Nedostaje broj dana';
   @override
   String get storyDays => 'Dani';
+  @override
+  String get storyLeapDays => 'Prijestupni dani';
+  @override
+  String get storyLeapEvery => 'Svakih koliko godina';
   @override
   String get storyWeek => 'Dani u sedmici';
   @override
@@ -7018,6 +7030,8 @@ final class BosnianStrings extends Strings {
   String get whiteboardChooseText => 'Odaberi tekst';
   @override
   String whiteboardTextsTwice(int count) => 'Tekstovi sačuvani dvaput: $count';
+  @override
+  String whiteboardChosen(int count) => 'Odabrano: $count';
   @override
   String get whiteboardFirstText => 'Prvi tekst';
   @override

@@ -1931,6 +1931,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Turi nuorodų';
   @override
+  String get searchFilterHasTasks => 'Turi neatliktų užduočių';
+  @override
   String get searchFilterType => 'Užrašo tipas';
   @override
   String get searchFilterLinksTo => 'Nurodo į';
@@ -1970,7 +1972,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR sujungia du žodžius arba du filtrus; tarp žodžio ir filtro tai tik '
-      'žodis OR. has:task dar nėra: indeksas nežino užduočių.';
+      'žodis OR.';
   @override
   String get searchInFolderAction => 'Ieškoti šiame aplanke';
   @override
@@ -6692,6 +6694,12 @@ final class LithuanianStrings extends Strings {
   @override
   String get projectKindAdd => 'Pridėti užrašo rūšį';
   @override
+  String get projectTypeNews => 'Nauja programėlės tipe';
+  @override
+  String get projectTypeNewsAbout =>
+      'Šis tipas yra kopija. Pažymėti dalykai pridedami, ir niekas kitas '
+      'nesikeičia.';
+  @override
   String get fieldStoryDate => 'istorijos data';
   @override
   String get fieldPicture => 'paveikslėlis';
@@ -6745,6 +6753,10 @@ final class LithuanianStrings extends Strings {
   String get storyMonthBroken => 'Trūksta dienų skaičiaus';
   @override
   String get storyDays => 'Dienos';
+  @override
+  String get storyLeapDays => 'Keliamosios dienos';
+  @override
+  String get storyLeapEvery => 'Kas kiek metų';
   @override
   String get storyWeek => 'Savaitės dienos';
   @override
@@ -7026,6 +7038,8 @@ final class LithuanianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Du kartus išsaugoti tekstai: $count';
+  @override
+  String whiteboardChosen(int count) => 'Pasirinkta: $count';
   @override
   String get whiteboardFirstText => 'Pirmas tekstas';
   @override

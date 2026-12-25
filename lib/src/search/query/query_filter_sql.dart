@@ -46,6 +46,11 @@ String filterSql(
     FilterKind.hasLinks =>
       'EXISTS (SELECT 1 FROM note_links l '
           'WHERE l.from_note = notes.id AND l.kind IN ${LinkKind.linksSql})',
+    // In the words of the index `notes_tasks`; a note not read yet has none.
+    FilterKind.hasTasks =>
+      filter.negated
+          ? '(ifnull(notes.open_tasks, 0) > 0)'
+          : 'notes.open_tasks > 0',
     FilterKind.linksTo => _linksTo(filter, args),
   };
   return filter.negated ? 'NOT $condition' : condition;

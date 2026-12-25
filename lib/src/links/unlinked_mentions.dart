@@ -18,6 +18,8 @@ import 'package:niman/src/markdown/inline/inline_node.dart';
 import 'package:niman/src/markdown/inline_walk.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/search/tokens/cjk_bigrams.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
+import 'package:niman/src/whiteboard/whiteboard_written.dart';
 
 /// The shortest name that counts as one: a note called `A` or `of` would be
 /// mentioned by every other note. A name with CJK characters counts from two:
@@ -145,10 +147,17 @@ bool _inTableRow(String text, int at) {
 
 final RegExp _unlinkable = RegExp(r'[\[\]|#^\n]');
 
-/// [linkFirstMention] on a background isolate: reading a note's inline text
-/// is work the UI isolate does not do (#1461).
+/// [linkFirstMention] in the [text] of the note or whiteboard at [path], the
+/// first card of it that has one, on a background isolate: reading a note's
+/// inline text is work the UI isolate does not do (#1461).
 Future<String?> linkFirstMentionOffIsolate(
+  String path,
   String text,
   List<String> names,
   String target,
-) => Isolate.run(() => linkFirstMention(text, names, target));
+) => Isolate.run(() {
+  String? link(String text) => linkFirstMention(text, names, target);
+  return isWhiteboardPath(path)
+      ? changeWhiteboardWritten(text, link, cardsOnly: true, once: true)
+      : link(text);
+});

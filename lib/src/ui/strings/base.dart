@@ -1030,6 +1030,9 @@ abstract base class Strings {
   String get searchFilterCreatedSince;
   String get searchFilterCreatedBefore;
   String get searchFilterHasLinks;
+
+  /// A note with a box still to tick, `has:task` (#1529).
+  String get searchFilterHasTasks;
   String get searchFilterType;
   String get searchFilterLinksTo;
 
@@ -3521,6 +3524,10 @@ abstract base class Strings {
   String get projectTypesTitle;
   String get projectTypesAbout;
   String get projectKindAdd;
+
+  /// What the app's type has more than the library's copy (#1601).
+  String get projectTypeNews;
+  String get projectTypeNewsAbout;
   String get fieldStoryDate;
   String get fieldPicture;
 
@@ -3556,6 +3563,10 @@ abstract base class Strings {
   String get storyAddMonth;
   String get storyMonthBroken;
   String get storyDays;
+
+  /// The days a month has more in a leap year, and which years those are.
+  String get storyLeapDays;
+  String get storyLeapEvery;
   String get storyWeek;
   String get storyEra;
 
@@ -3701,6 +3712,9 @@ abstract base class Strings {
 
   /// How many texts a whiteboard has twice.
   String whiteboardTextsTwice(int count);
+
+  /// How many cards a finger has chosen on a whiteboard.
+  String whiteboardChosen(int count);
 
   /// The text on the card itself.
   String get whiteboardFirstText;

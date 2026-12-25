@@ -28,6 +28,7 @@ final class ProjectSheets {
     this.tasks,
     this.convert,
     this.saveOpen,
+    this.onWritten,
   });
 
   /// The projects.
@@ -71,6 +72,10 @@ final class ProjectSheets {
   /// Saves what the open notes have not.
   final FlushOpenNotes? saveOpen;
 
+  /// Hears that notes were rewritten: one that is open has to read its file
+  /// again, or its next save would write the old text over the change.
+  final VoidCallback? onWritten;
+
   /// Rewrites the note at [path], which need not be open, as a rename rewrites
   /// a link in it: [flushOpen] saves what the open notes have not, and the text
   /// it replaces goes in the note's history. False when it could not (#1618).
@@ -94,7 +99,10 @@ final class ProjectSheets {
         rewrite,
         flushOpen: flushOpen ?? saveOpen,
       );
-      if (report.changed > 0) state.session.notify();
+      if (report.changed > 0) {
+        onWritten?.call();
+        state.session.notify();
+      }
       return report.failed.isEmpty;
     } on Object catch (error) {
       const AppLogger(name: 'projects')

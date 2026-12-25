@@ -85,8 +85,8 @@ final class WhiteboardController extends ChangeNotifier
   void _read() {
     final document = session.document;
     if (document == null || identical(document, _scene?.document)) {
-      if (session.unread != null) notifyListeners();
-      return;
+      // The file, the steps or the reason it is not read have changed.
+      return notifyListeners();
     }
     final scene = _scene = WhiteboardScene(document);
     // A card under a gesture that went takes the gesture with it.
@@ -123,7 +123,7 @@ final class WhiteboardController extends ChangeNotifier
     }
     if (writesAt(at)) return const PressEditor();
     if (scene.nodes[selection.single] case final node?
-        when selection.editing == null) {
+        when selection.editing == null && !selection.choosing) {
       final handle = whiteboardHandleAt(
         node,
         viewport.rectToScreen(whiteboardRectOf(node)),
@@ -145,6 +145,14 @@ final class WhiteboardController extends ChangeNotifier
 
   @override
   void grab(String id) => selection.select(id);
+
+  @override
+  void held(String id) {
+    unawaited(HapticFeedback.mediumImpact());
+    selection
+      ..stopEditing()
+      ..hold(id);
+  }
 
   @override
   ({Set<String> ids, Offset origin}) grabbed(String id) {
@@ -191,7 +199,10 @@ final class WhiteboardController extends ChangeNotifier
     if (selection.editing == id) return;
     selection.stopEditing();
     final keys = HardwareKeyboard.instance;
-    if (keys.isShiftPressed || keys.isControlPressed || keys.isMetaPressed) {
+    if (selection.choosing ||
+        keys.isShiftPressed ||
+        keys.isControlPressed ||
+        keys.isMetaPressed) {
       return selection.toggle(id);
     }
     if (selection.single == id) return onActivate();
@@ -227,7 +238,11 @@ final class WhiteboardController extends ChangeNotifier
     }
     // The bare area of the selected group stays what it is: only its name is
     // opened by a second tap.
-    if (selection.single == group.id && !_onName(group, at)) return;
+    if (selection.single == group.id &&
+        !selection.choosing &&
+        !_onName(group, at)) {
+      return;
+    }
     tapNode(group.id);
   }
 

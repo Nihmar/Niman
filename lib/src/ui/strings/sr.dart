@@ -1951,6 +1951,8 @@ final class SerbianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Има везе';
   @override
+  String get searchFilterHasTasks => 'Има отворене задатке';
+  @override
   String get searchFilterType => 'Врста белешке';
   @override
   String get searchFilterLinksTo => 'Повезује на';
@@ -1989,7 +1991,7 @@ final class SerbianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR спаја две речи или два филтера; између речи и филтера то је само реч '
-      'OR. has:task још није доступан: индекс не познаје задатке.';
+      'OR.';
   @override
   String get searchInFolderAction => 'Претражи у овој фасцикли';
   @override
@@ -6672,6 +6674,11 @@ final class SerbianStrings extends Strings {
   @override
   String get projectKindAdd => 'Додај врсту белешке';
   @override
+  String get projectTypeNews => 'Ново у типу апликације';
+  @override
+  String get projectTypeNewsAbout =>
+      'Овај тип је копија. Означено се додаје, и ништа друго се не мења.';
+  @override
   String get fieldStoryDate => 'датум у причи';
   @override
   String get fieldPicture => 'слика';
@@ -6725,6 +6732,10 @@ final class SerbianStrings extends Strings {
   String get storyMonthBroken => 'Недостаје број дана';
   @override
   String get storyDays => 'Дани';
+  @override
+  String get storyLeapDays => 'Преступни дани';
+  @override
+  String get storyLeapEvery => 'На колико година';
   @override
   String get storyWeek => 'Дани у недељи';
   @override
@@ -7005,6 +7016,8 @@ final class SerbianStrings extends Strings {
   String get whiteboardChooseText => 'Изабери текст';
   @override
   String whiteboardTextsTwice(int count) => 'Текстови сачувани двапут: $count';
+  @override
+  String whiteboardChosen(int count) => 'Изабрано: $count';
   @override
   String get whiteboardFirstText => 'Први текст';
   @override

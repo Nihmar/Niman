@@ -1904,6 +1904,8 @@ final class GalicianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ten ligazóns';
   @override
+  String get searchFilterHasTasks => 'Ten tarefas pendentes';
+  @override
   String get searchFilterType => 'Tipo de nota';
   @override
   String get searchFilterLinksTo => 'Liga con';
@@ -1945,8 +1947,7 @@ final class GalicianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR une dúas palabras ou dous filtros; entre unha palabra e un filtro é '
-      'só a palabra OR. has:task aínda non está dispoñible: o índice non '
-      'coñece as tarefas.';
+      'só a palabra OR.';
   @override
   String get searchInFolderAction => 'Buscar neste cartafol';
   @override
@@ -6670,6 +6671,11 @@ final class GalicianStrings extends Strings {
   @override
   String get projectKindAdd => 'Engadir un tipo de nota';
   @override
+  String get projectTypeNews => 'Novidades no tipo da aplicación';
+  @override
+  String get projectTypeNewsAbout =>
+      'Este tipo é unha copia. Engádeselle o marcado e non cambia nada máis.';
+  @override
   String get fieldStoryDate => 'data da historia';
   @override
   String get fieldPicture => 'imaxe';
@@ -6724,6 +6730,10 @@ final class GalicianStrings extends Strings {
   String get storyMonthBroken => 'Falta o número de días';
   @override
   String get storyDays => 'Días';
+  @override
+  String get storyLeapDays => 'Días bisestos';
+  @override
+  String get storyLeapEvery => 'Cada cantos anos';
   @override
   String get storyWeek => 'Días da semana';
   @override
@@ -7006,6 +7016,8 @@ final class GalicianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Textos conservados dúas veces: $count';
+  @override
+  String whiteboardChosen(int count) => 'Seleccionadas: $count';
   @override
   String get whiteboardFirstText => 'Primeiro texto';
   @override

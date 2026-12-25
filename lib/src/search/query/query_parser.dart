@@ -388,13 +388,13 @@ final class _QueryParser {
           until: dates.until,
         );
       case 'has':
-        final what = value.toLowerCase();
-        if (what != 'link' && what != 'links') return null;
-        return QueryFilter(
-          kind: FilterKind.hasLinks,
-          span: span,
-          negated: negated,
-        );
+        final kind = switch (value.toLowerCase()) {
+          'link' || 'links' => FilterKind.hasLinks,
+          'task' || 'tasks' => FilterKind.hasTasks,
+          _ => null,
+        };
+        if (kind == null) return null;
+        return QueryFilter(kind: kind, span: span, negated: negated);
       case 'linksto':
         final target = _linkTarget(value);
         if (target.isEmpty) return null;

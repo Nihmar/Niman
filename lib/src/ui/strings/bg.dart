@@ -1912,6 +1912,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Има връзки';
   @override
+  String get searchFilterHasTasks => 'Има отворени задачи';
+  @override
   String get searchFilterType => 'Вид бележка';
   @override
   String get searchFilterLinksTo => 'Сочи към';
@@ -1951,7 +1953,7 @@ final class BulgarianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR свързва две думи или два филтъра; между дума и филтър е просто '
-      'думата OR. has:task още не е наличен: индексът не познава задачите.';
+      'думата OR.';
   @override
   String get searchInFolderAction => 'Търсене в тази папка';
   @override
@@ -6651,6 +6653,12 @@ final class BulgarianStrings extends Strings {
   @override
   String get projectKindAdd => 'Добавяне на вид бележка';
   @override
+  String get projectTypeNews => 'Ново в типа на приложението';
+  @override
+  String get projectTypeNewsAbout =>
+      'Този тип е копие. Отметнатото се добавя към него и нищо друго не се '
+      'променя.';
+  @override
   String get fieldStoryDate => 'дата в историята';
   @override
   String get fieldPicture => 'изображение';
@@ -6705,6 +6713,10 @@ final class BulgarianStrings extends Strings {
   String get storyMonthBroken => 'Липсва броят на дните';
   @override
   String get storyDays => 'Дни';
+  @override
+  String get storyLeapDays => 'Високосни дни';
+  @override
+  String get storyLeapEvery => 'На колко години';
   @override
   String get storyWeek => 'Дни от седмицата';
   @override
@@ -6986,6 +6998,8 @@ final class BulgarianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Текстове, запазени два пъти: $count';
+  @override
+  String whiteboardChosen(int count) => 'Избрани: $count';
   @override
   String get whiteboardFirstText => 'Първи текст';
   @override

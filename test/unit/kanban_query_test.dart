@@ -139,6 +139,19 @@ void main() {
     });
 
     test('a value YAML would misread is quoted', () {
+      const list = '---\nstatus: [Idea, "a, b", Draft]\n---\n';
+      expect(
+        withQueryField(list, 'status', 'Done', from: 'idea'),
+        '---\nstatus: [Done, "a, b", Draft]\n---\n',
+      );
+      expect(
+        withQueryField(list, 'status', 'draft', from: 'Idea'),
+        '---\nstatus: ["a, b", Draft]\n---\n',
+      );
+      expect(
+        withQueryField('---\nstatus: Idea\n---\n', 'status', 'x', from: 'Idea'),
+        '---\nstatus: x\n---\n',
+      );
       final out = withQueryField('---\nstatus: a\n---\n', 'status', 'yes: no');
       expect(out, '---\nstatus: "yes: no"\n---\n');
     });

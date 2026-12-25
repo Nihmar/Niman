@@ -46,6 +46,7 @@ final class ShellProjects {
     required this.workspace,
     required this.openFile,
     required this.saveOpen,
+    required this.onWritten,
     required this.tasks,
     required this.convert,
     required this.context,
@@ -66,6 +67,9 @@ final class ShellProjects {
 
   /// Saves the unsaved edits of the open notes.
   final Future<void> Function() saveOpen;
+
+  /// Tells the open notes that files changed under them.
+  final VoidCallback onWritten;
 
   /// The library's tasks; null with the Todo feature off.
   final NoteTasksHost? Function() tasks;
@@ -278,6 +282,7 @@ final class ShellProjects {
     tasks: tasks,
     convert: convert,
     saveOpen: saveOpen,
+    onWritten: onWritten,
   );
 
   /// Asks for a note of [project] that [field] can link to, or makes one

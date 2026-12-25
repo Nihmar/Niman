@@ -1934,6 +1934,8 @@ final class DutchStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Heeft links';
   @override
+  String get searchFilterHasTasks => 'Heeft open taken';
+  @override
   String get searchFilterType => 'Soort notitie';
   @override
   String get searchFilterLinksTo => 'Linkt naar';
@@ -1974,8 +1976,7 @@ final class DutchStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR verbindt twee woorden of twee filters; tussen een woord en een '
-      'filter is het gewoon het woord OR. has:task is er nog niet: de index '
-      'kent geen taken.';
+      'filter is het gewoon het woord OR.';
   @override
   String get searchInFolderAction => 'Zoeken in deze map';
   @override
@@ -6721,6 +6722,12 @@ final class DutchStrings extends Strings {
   @override
   String get projectKindAdd => 'Notitiesoort toevoegen';
   @override
+  String get projectTypeNews => 'Nieuw in het type van de app';
+  @override
+  String get projectTypeNewsAbout =>
+      'Dit type is een kopie. Wat is aangevinkt wordt toegevoegd, en verder '
+      'verandert er niets.';
+  @override
   String get fieldStoryDate => 'datum in het verhaal';
   @override
   String get fieldPicture => 'afbeelding';
@@ -6775,6 +6782,10 @@ final class DutchStrings extends Strings {
   String get storyMonthBroken => 'Aantal dagen ontbreekt';
   @override
   String get storyDays => 'Dagen';
+  @override
+  String get storyLeapDays => 'Schrikkeldagen';
+  @override
+  String get storyLeapEvery => 'Om de hoeveel jaar';
   @override
   String get storyWeek => 'Dagen van de week';
   @override
@@ -7061,6 +7072,8 @@ final class DutchStrings extends Strings {
   String get whiteboardChooseText => 'Tekst kiezen';
   @override
   String whiteboardTextsTwice(int count) => 'Dubbel bewaarde teksten: $count';
+  @override
+  String whiteboardChosen(int count) => 'Geselecteerd: $count';
   @override
   String get whiteboardFirstText => 'Eerste tekst';
   @override

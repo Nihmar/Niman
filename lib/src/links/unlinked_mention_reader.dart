@@ -95,12 +95,10 @@ final class UnlinkedMentionReader implements UnlinkedMentionSource {
     if (phrases.isEmpty) return UnlinkedMentions.none;
     final rows = await _db
         .customSelect(
-          // Not the whiteboards, whose words are in the index too (#1614): the
-          // link offered is written into a note's text.
           'SELECT notes.path AS path FROM notes_fts '
           'JOIN notes ON notes.id = notes_fts.rowid '
           'WHERE notes_fts MATCH ?1 AND notes.id <> ?2 '
-          'AND ${textFilesSql()} '
+          'AND ${textFilesSql(whiteboards: true)} '
           'ORDER BY $notesBm25 LIMIT ?3',
           variables: [
             Variable.withString(phrases.join(' OR ')),

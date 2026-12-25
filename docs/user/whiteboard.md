@@ -37,7 +37,9 @@ area it covers, with its name at the corner.
   tap edits the text in place, saving through the library's write path, and
   **Edit** in the bar does the same. While it is written, undo, the arrows and
   `Backspace` act on the text; `[[` offers the library's notes; `Esc`, a tap
-  elsewhere or, on a phone, **Done** ends it.
+  elsewhere or, on a phone, **Done** ends it. The words the library's
+  [spellcheck](editing.md#spellcheck) does not know are underlined, and the
+  menu on one has what it could be and **Add to dictionary**.
 - **Note cards** show the note's title and the start of its text. A note with
   a `type:` in its frontmatter shows its fields first, without its tags and
   the keys Niman keeps for itself. A tap selects one; a second tap opens the
@@ -124,8 +126,9 @@ One finger moves the view, also from a card that is not selected; a tap selects,
 and only the selected card is dragged. Two fingers zoom and never move a card: a
 second finger put down while a card is dragged puts the card back.
 
-Fingers select one thing at a time. To move several cards together, put them in
-a group: it moves with everything inside it.
+A finger held on a card starts choosing several: each tap then takes one more
+card, or lets it go. They are dragged, coloured, copied, grouped and deleted
+together. The count at the head ends it, and so does a tap on the bare surface.
 
 The **List** button shows the same whiteboard by group: each card once, under
 the innermost group it is in, in reading order, with the arrows that leave it
@@ -210,7 +213,7 @@ every new project of its kind.
 `![[Trip.canvas]]` draws the whiteboard in the note, whole and still; a tap
 opens it. It follows the file when it changes. Exported or converted, the note
 carries the drawing: in a web page, a PDF, an EPUB and a folder of them
-([convert](convert.md)). With **Whiteboards** off, or a file that cannot be
+([export](export.md)). With **Whiteboards** off, or a file that cannot be
 read, the note shows the words of the embed.
 
 ## As a picture and as a PDF
@@ -253,10 +256,11 @@ With nothing to save, the whiteboard shows the new file; with edits not saved
 yet, the two are merged card by card, as a sync merges them. A text written in
 two ways is kept twice, the second card beside the first, and Niman says so. A
 version that cannot be merged goes to **History**, and yours is saved. Undo
-starts again from there: a step back would take the other change away with it.
+goes on working: a step back takes away what you did, and leaves what was done
+elsewhere. A step whose card was changed there too is passed over.
 
 A file deleted meanwhile is not brought back by itself: what the whiteboard
-holds stays on screen, and **Save again** writes it.
+holds stays on screen, and **Save again**, at its head, writes it.
 
 A sync that keeps a text twice names the whiteboard in a message, and the sync
 panel lists it until the next sync you ask for.
@@ -271,6 +275,6 @@ the words that differ marked, and asks what to keep:
   and the other card goes. Its arrows come to the one that stays.
 - **Both**: they stay as two cards, and nothing is asked again.
 
-Under them is what was **already merged** by itself, card by card, until the app
-is closed. **Later** leaves everything as it is; nothing waits for the choice,
+Under them is what was **already merged** by itself, card by card, on the
+device that merged them. **Later** leaves everything as it is; nothing waits for the choice,
 the sync least of all. Undo takes it back.

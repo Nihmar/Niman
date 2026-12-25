@@ -31,6 +31,7 @@ import 'package:niman/src/export/pdf_raster_support.dart';
 import 'package:niman/src/export/pdf_writer.dart';
 import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/printed_fence_builder.dart';
+import 'package:niman/src/export/printed_view.dart';
 import 'package:niman/src/export/slide_page.dart';
 import 'package:niman/src/kanban/kanban_board.dart';
 import 'package:niman/src/markdown/read_parser.dart';
@@ -52,10 +53,31 @@ const double a4HeightPx = a4Height / pointsPerPixel;
 const double pdfPageMarginPx = 18 * 96 / 25.4;
 
 /// What draws the note's `todo` and `view` fences.
-Map<String, FenceBuilder> _printed(PrintedFences blocks) => {
+Map<String, FenceBuilder> _printed(
+  PrintedFences blocks,
+  Map<Uint8List, ui.Image> pictures,
+) => {
   if (blocks.isNotEmpty)
-    for (final name in askedFences) name: PrintedFenceBuilder(name, blocks),
+    for (final name in askedFences)
+      name: PrintedFenceBuilder(name, blocks, pictures: pictures),
 };
+
+/// The pictures of the `view` blocks among [blocks], decoded before the tree is
+/// built, as the note's own are. The caller disposes them.
+Future<Map<Uint8List, ui.Image>> _decoded(PrintedFences blocks) async {
+  final out = Map<Uint8List, ui.Image>.identity();
+  for (final block in blocks.values) {
+    if (block is! PrintedView) continue;
+    for (final picture in block.pictures) {
+      try {
+        out[picture] ??= await decodePicture(picture, 320);
+      } on Object {
+        // Its name is drawn.
+      }
+    }
+  }
+  return out;
+}
 
 /// Lays [text] out and draws its pages, answering the PDF's bytes.
 ///
@@ -118,6 +140,7 @@ Future<Uint8List> rasterPdf({
   // Decoded before the tree is built: the offscreen layout has no frame
   // loop, so an [EmbedView] that resolved and decoded on its own could not
   // be waited for.
+  final pictures = await _decoded(fences);
   final decoded = <String, ui.Image>{};
   final maxPicture = math.max(1, (contentWidth * pixelRatio).round());
   for (final entry in (images ?? const <String, Uint8List>{}).entries) {
@@ -135,7 +158,7 @@ Future<Uint8List> rasterPdf({
     child: KeyedSubtree(
       key: key,
       child: FenceScope(
-        builders: _printed(fences),
+        builders: _printed(fences, pictures),
         child: MarkdownExportView(
           buffer: SourceBuffer.fromText(text),
           parser: ReadParser(),
@@ -192,7 +215,7 @@ Future<Uint8List> rasterPdf({
     return writer.finish();
   } finally {
     layout.dispose();
-    for (final image in decoded.values) {
+    for (final image in [...decoded.values, ...pictures.values]) {
       image.dispose();
     }
   }
@@ -214,6 +237,7 @@ Future<Uint8List> rasterSlidesPdf({
 }) async {
   final width = slideSize.width;
   final height = slideSize.height;
+  final pictures = await _decoded(fences);
   final decoded = <String, ui.Image>{};
   for (final entry in (images ?? const <String, Uint8List>{}).entries) {
     try {
@@ -237,7 +261,7 @@ Future<Uint8List> rasterSlidesPdf({
         width: width,
         height: height,
         child: FenceScope(
-          builders: _printed(fences),
+          builders: _printed(fences, pictures),
           child: MarkdownExportView(
             buffer: SourceBuffer.fromText(slides[index]),
             parser: ReadParser(),
@@ -271,7 +295,7 @@ Future<Uint8List> rasterSlidesPdf({
     }
     return writer.finish();
   } finally {
-    for (final image in decoded.values) {
+    for (final image in [...decoded.values, ...pictures.values]) {
       image.dispose();
     }
   }

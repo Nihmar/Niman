@@ -159,6 +159,7 @@ void main() {
       'createdSince',
       'createdBefore',
       'hasLinks',
+      'hasTasks',
       'type',
       'linksTo',
     ]) {
@@ -209,7 +210,7 @@ void main() {
     ]) {
       expect(find.text(syntax), findsOne, reason: syntax);
     }
-    expect(find.textContaining('has:task is not available yet'), findsOne);
+    expect(find.text('has:task'), findsOne);
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('search-help-dialog')), findsNothing);

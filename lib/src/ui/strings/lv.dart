@@ -1881,6 +1881,8 @@ final class LatvianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Ir saites';
   @override
+  String get searchFilterHasTasks => 'Ir nepabeigti uzdevumi';
+  @override
   String get searchFilterType => 'Piezīmes veids';
   @override
   String get searchFilterLinksTo => 'Saistās ar';
@@ -1919,7 +1921,7 @@ final class LatvianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR savieno divus vārdus vai divus filtrus; starp vārdu un filtru tas ir '
-      'tikai vārds OR. has:task vēl nav pieejams: indekss nepazīst uzdevumus.';
+      'tikai vārds OR.';
   @override
   String get searchInFolderAction => 'Meklēt šajā mapē';
   @override
@@ -6584,6 +6586,11 @@ final class LatvianStrings extends Strings {
   @override
   String get projectKindAdd => 'Pievienot piezīmes veidu';
   @override
+  String get projectTypeNews => 'Jaunumi lietotnes tipā';
+  @override
+  String get projectTypeNewsAbout =>
+      'Šis tips ir kopija. Atzīmētais tiek pievienots, un nekas cits nemainās.';
+  @override
   String get fieldStoryDate => 'stāsta datums';
   @override
   String get fieldPicture => 'attēls';
@@ -6638,6 +6645,10 @@ final class LatvianStrings extends Strings {
   String get storyMonthBroken => 'Trūkst dienu skaita';
   @override
   String get storyDays => 'Dienas';
+  @override
+  String get storyLeapDays => 'Garā gada dienas';
+  @override
+  String get storyLeapEvery => 'Ik pēc cik gadiem';
   @override
   String get storyWeek => 'Nedēļas dienas';
   @override
@@ -6919,6 +6930,8 @@ final class LatvianStrings extends Strings {
   String get whiteboardChooseText => 'Izvēlēties tekstu';
   @override
   String whiteboardTextsTwice(int count) => 'Divreiz saglabātie teksti: $count';
+  @override
+  String whiteboardChosen(int count) => 'Atlasīts: $count';
   @override
   String get whiteboardFirstText => 'Pirmais teksts';
   @override

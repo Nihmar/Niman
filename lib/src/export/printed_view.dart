@@ -2,16 +2,26 @@
 /// of the export, as plain words.
 library;
 
+import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/export/html_text.dart';
 import 'package:niman/src/export/printed_fence.dart';
 
+/// One value of a row: what it says, and the picture it names as a PNG as small
+/// as a table wants it, null for one that names none there is.
+typedef PrintedViewCell = ({String text, Uint8List? picture});
+
 /// The notes with one value of the field a block groups by: what it is called,
 /// null for a block that has no groups, how many they are, and what each has of
 /// the block's fields.
-typedef PrintedViewGroup = ({String? name, int count, List<List<String>> rows});
+typedef PrintedViewGroup = ({
+  String? name,
+  int count,
+  List<List<PrintedViewCell>> rows,
+});
 
 /// What an exported page prints for a `view` fence instead of its source.
 @immutable
@@ -45,6 +55,21 @@ final class PrintedView implements PrintedFence {
 
   /// Whether only how many they are is told, and not which.
   final bool counts;
+
+  /// The pictures in it.
+  Iterable<Uint8List> get pictures => [
+    for (final group in groups)
+      for (final row in group.rows)
+        for (final cell in row) ?cell.picture,
+  ];
+
+  static String _cell(PrintedViewCell cell) => switch (cell.picture) {
+    final png? =>
+      '<img src="data:image/png;base64,${base64Encode(png)}" '
+          'alt="${escapeAttribute(cell.text)}" '
+          'style="max-width:8em;max-height:8em" />',
+    null => escapeHtml(cell.text),
+  };
 
   @override
   String toHtml() {
@@ -94,7 +119,7 @@ final class PrintedView implements PrintedFence {
         for (final row in group.rows) {
           out.write('<tr>');
           for (final cell in row) {
-            out.write('<td>${escapeHtml(cell)}</td>');
+            out.write('<td>${_cell(cell)}</td>');
           }
           out.write('</tr>');
         }

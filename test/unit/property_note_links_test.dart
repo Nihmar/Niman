@@ -285,6 +285,22 @@ void main() {
     );
   });
 
+  test('a note has its boxes still to tick (#1529)', () async {
+    write(
+      'List.md',
+      '---\nx: "- [ ] no"\n---\n- [ ] one\n- [x] done\n  1. [ ] two\n\n'
+          '> - [ ] three\n\n```\n- [ ] in code\n```\n\nand - [ ] not one\n',
+    );
+    write('map.png');
+    await indexer.fullScan(root.path);
+    expect((await ops.find('List.md'))!.openTasks, 3);
+    expect((await ops.find('map.png'))!.openTasks, isNull);
+
+    await ops.saveNote('List.md', '- [x] one\n');
+    await ops.writer.indexed;
+    expect((await ops.find('List.md'))!.openTasks, 0);
+  });
+
   test('a note has its words, as the editor counts them', () async {
     const text =
         '---\ngoal: 100\nnote: not counted\n---\n'

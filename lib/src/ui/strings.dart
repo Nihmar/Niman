@@ -1095,6 +1095,7 @@ final class AppStrings {
   static String get searchFilterCreatedSince => _s.searchFilterCreatedSince;
   static String get searchFilterCreatedBefore => _s.searchFilterCreatedBefore;
   static String get searchFilterHasLinks => _s.searchFilterHasLinks;
+  static String get searchFilterHasTasks => _s.searchFilterHasTasks;
   static String get searchFilterType => _s.searchFilterType;
   static String get searchFilterLinksTo => _s.searchFilterLinksTo;
   static String get searchOrderRelevance => _s.searchOrderRelevance;
@@ -3168,6 +3169,8 @@ final class AppStrings {
   static String get projectTypesTitle => _s.projectTypesTitle;
   static String get projectTypesAbout => _s.projectTypesAbout;
   static String get projectKindAdd => _s.projectKindAdd;
+  static String get projectTypeNews => _s.projectTypeNews;
+  static String get projectTypeNewsAbout => _s.projectTypeNewsAbout;
   static String get fieldStoryDate => _s.fieldStoryDate;
   static String get fieldPicture => _s.fieldPicture;
   static String get fieldFile => _s.fieldFile;
@@ -3194,6 +3197,8 @@ final class AppStrings {
   static String get storyAddMonth => _s.storyAddMonth;
   static String get storyMonthBroken => _s.storyMonthBroken;
   static String get storyDays => _s.storyDays;
+  static String get storyLeapDays => _s.storyLeapDays;
+  static String get storyLeapEvery => _s.storyLeapEvery;
   static String get storyWeek => _s.storyWeek;
   static String get storyEra => _s.storyEra;
   static String get storyEraBefore => _s.storyEraBefore;
@@ -3338,6 +3343,7 @@ final class AppStrings {
   static String get whiteboardChooseText => _s.whiteboardChooseText;
   static String whiteboardTextsTwice(int count) =>
       _s.whiteboardTextsTwice(count);
+  static String whiteboardChosen(int count) => _s.whiteboardChosen(count);
   static String get whiteboardFirstText => _s.whiteboardFirstText;
   static String get whiteboardSecondText => _s.whiteboardSecondText;
   static String get whiteboardMergedAlready => _s.whiteboardMergedAlready;

@@ -1953,6 +1953,8 @@ final class RomanianStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Are legături';
   @override
+  String get searchFilterHasTasks => 'Are sarcini deschise';
+  @override
   String get searchFilterType => 'Tip de notă';
   @override
   String get searchFilterLinksTo => 'Face legătură la';
@@ -1993,8 +1995,7 @@ final class RomanianStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR leagă două cuvinte sau două filtre; între un cuvânt și un filtru '
-      'este doar cuvântul OR. has:task nu este încă disponibil: indexul nu '
-      'cunoaște sarcinile.';
+      'este doar cuvântul OR.';
   @override
   String get searchInFolderAction => 'Caută în acest dosar';
   @override
@@ -6745,6 +6746,12 @@ final class RomanianStrings extends Strings {
   @override
   String get projectKindAdd => 'Adaugă un fel de notă';
   @override
+  String get projectTypeNews => 'Noutăți în tipul aplicației';
+  @override
+  String get projectTypeNewsAbout =>
+      'Acest tip este o copie. Ce este bifat i se adaugă și nimic altceva nu '
+      'se schimbă.';
+  @override
   String get fieldStoryDate => 'dată din poveste';
   @override
   String get fieldPicture => 'imagine';
@@ -6799,6 +6806,10 @@ final class RomanianStrings extends Strings {
   String get storyMonthBroken => 'Lipsește numărul de zile';
   @override
   String get storyDays => 'Zile';
+  @override
+  String get storyLeapDays => 'Zile bisecte';
+  @override
+  String get storyLeapEvery => 'La câți ani';
   @override
   String get storyWeek => 'Zilele săptămânii';
   @override
@@ -7083,6 +7094,8 @@ final class RomanianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Texte păstrate de două ori: $count';
+  @override
+  String whiteboardChosen(int count) => 'Selectate: $count';
   @override
   String get whiteboardFirstText => 'Primul text';
   @override

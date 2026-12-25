@@ -16,12 +16,31 @@ const String projectCalendarKey = 'calendar';
 /// day falls on.
 const String calendarDayOneKey = 'day_one';
 
-/// A month of an invented calendar: its name, and how many days it has.
-typedef StoryMonth = ({String name, int days});
+/// The days a month has more in a leap year, and which years those are: one in
+/// the first of `every`, but not one in the second, but one in the third, as
+/// the 4, 100 and 400 of the real calendar.
+typedef StoryLeap = ({int days, List<int> every});
+
+/// A month of an invented calendar: its name, how many days it has, and how
+/// many more in a leap year.
+typedef StoryMonth = ({String name, int days, StoryLeap? leap});
+
+/// The years a leap day comes, out of [text], `4` or `4/100/400`; null when
+/// they say nothing: each is a multiple of the one before it.
+List<int>? leapYearsOf(String text) {
+  final every = [for (final it in text.split('/')) int.tryParse(it.trim())];
+  var last = 1;
+  for (final years in every) {
+    if (years == null || years <= last || years % last != 0) return null;
+    last = years;
+  }
+  return every.nonNulls.toList();
+}
 
 /// A calendar: how many days its months have, and what they are called.
 ///
-/// An invented one has the same months every year: there are no leap days.
+/// An invented one has the same months every year, some of them longer in the
+/// leap ones.
 @immutable
 final class StoryCalendar {
   /// The calendar of the note at [path].
@@ -53,13 +72,8 @@ final class StoryCalendar {
     final months = <StoryMonth>[];
     final broken = <String>[];
     for (final written in values['months']?.texts ?? const <String>[]) {
-      final match = _month.firstMatch(written);
-      final days = int.tryParse(match?.group(2) ?? '') ?? 0;
-      if (days < 1 || days > 1000) {
-        broken.add(written);
-      } else {
-        months.add((name: match!.group(1)!, days: days));
-      }
+      final month = _monthOf(written);
+      month == null ? broken.add(written) : months.add(month);
     }
     return StoryCalendar(
       path: path,
@@ -73,7 +87,24 @@ final class StoryCalendar {
     );
   }
 
-  static final RegExp _month = RegExp(r'^(.*\S)\s+(\d{1,4})$');
+  static final RegExp _month = RegExp(
+    r'^([^+]*[^+\s])\s+(\d{1,4})(?:\s*\+\s*(\d{1,4})\s+every\s+([\d/ ]+))?$',
+  );
+
+  /// The month `Wind 36` or `Wind 36 +1 every 4` writes; null for one that
+  /// does not say its days.
+  static StoryMonth? _monthOf(String written) {
+    final match = _month.firstMatch(written);
+    final days = int.tryParse(match?.group(2) ?? '') ?? 0;
+    if (days < 1 || days > 1000) return null;
+    final more = match!.group(3);
+    if (more == null) return (name: match.group(1)!, days: days, leap: null);
+    final every = leapYearsOf(match.group(4)!);
+    final leap = int.parse(more);
+    return every == null || leap < 1 || leap > 1000
+        ? null
+        : (name: match.group(1)!, days: days, leap: (days: leap, every: every));
+  }
 
   /// The library-relative path of its note; null for the real one.
   final String? path;
@@ -113,15 +144,48 @@ final class StoryCalendar {
   /// How many days the week has; 0 for a calendar without weeks.
   int get weekLength => isReal ? 7 : week.length;
 
-  /// How many days the year of an invented calendar has.
+  /// How many days the year of an invented calendar has, when it is no leap
+  /// one.
   int get yearLength => months.fold(0, (sum, month) => sum + month.days);
+
+  /// How many more it can have in a leap one.
+  int get leapDays =>
+      months.fold(0, (sum, month) => sum + (month.leap?.days ?? 0));
+
+  /// How many leap years of [every] there are from the year 1 to [year]; less
+  /// than none before it.
+  static int _leapsTo(int year, List<int> every) {
+    var count = 0;
+    for (final (i, years) in every.indexed) {
+      final times = (year - year % years) ~/ years;
+      count += i.isEven ? times : -times;
+    }
+    return count;
+  }
+
+  /// How many days [month] of an invented calendar has in [year].
+  static int _daysOf(StoryMonth month, int year) => switch (month.leap) {
+    (:final days, :final every)
+        when _leapsTo(year, every) > _leapsTo(year - 1, every) =>
+      month.days + days,
+    _ => month.days,
+  };
+
+  /// The place in the count of the first day of [year] of an invented calendar.
+  int _firstOf(int year) => months.fold(
+    (year - 1) * yearLength,
+    (sum, month) => switch (month.leap) {
+      (:final days, :final every) => sum + days * _leapsTo(year - 1, every),
+      null => sum,
+    },
+  );
 
   /// How many days [month] of [year] has; 0 for one there is not.
   int daysIn(int year, int month) => month < 1 || month > monthCount
       ? 0
       : isReal
       ? DateTime.utc(year, month + 1, 0).day
-      : months[month - 1].days;
+      : _daysOf(months[month - 1], year);
 
   /// The place of [date] in the count of days, 0 for the first day of the
   /// first year; null for a day the calendar does not have.
@@ -135,9 +199,9 @@ final class StoryCalendar {
         date.day,
       ).difference(DateTime.utc(1)).inDays;
     }
-    var days = (date.year - 1) * yearLength + date.day - 1;
+    var days = _firstOf(date.year) + date.day - 1;
     for (final month in months.take(date.month - 1)) {
-      days += month.days;
+      days += _daysOf(month, date.year);
     }
     return days;
   }
@@ -148,13 +212,27 @@ final class StoryCalendar {
       final date = DateTime.utc(1).add(Duration(days: day));
       return StoryDate(date.year, date.month, date.day, minutes: minutes);
     }
-    final length = yearLength;
-    // The remainder of a negative number is not negative in Dart.
-    var rest = day % length;
-    final year = (day - rest) ~/ length + 1;
+    // The year by its mean length, then the one the day is in: a year or two
+    // from it at the most.
+    var mean = yearLength.toDouble();
+    for (final month in months) {
+      if (month.leap case (:final days, :final every)) {
+        for (final (i, years) in every.indexed) {
+          mean += (i.isEven ? days : -days) / years;
+        }
+      }
+    }
+    var year = (day / mean).floor() + 1;
+    while (_firstOf(year) > day) {
+      year--;
+    }
+    while (_firstOf(year + 1) <= day) {
+      year++;
+    }
+    var rest = day - _firstOf(year);
     var month = 0;
-    while (rest >= months[month].days) {
-      rest -= months[month].days;
+    while (rest >= _daysOf(months[month], year)) {
+      rest -= _daysOf(months[month], year);
       month++;
     }
     return StoryDate(year, month + 1, rest + 1, minutes: minutes);

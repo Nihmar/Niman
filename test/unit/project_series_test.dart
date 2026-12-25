@@ -193,6 +193,45 @@ void main() {
     expect([for (final note in cycled.alone) note.name], ['Oste']);
   });
 
+  test('the books are in the order the series says, then by name', () async {
+    await library({
+      'S/S': note(
+        'parts: ["[[Two]]", "[[Nowhere]]", "[[Other]]", "[[One]]"]\n',
+      ),
+      'One/One': note('part_of: "[[S]]"\n'),
+      'Two/Two': note('part_of: "[[S]]"\n'),
+      'Book 10/Book 10': note('part_of: "[[S]]"\n'),
+      'Book 9/Book 9': note('part_of: "[[S]]"\n'),
+      'Other/Other': note(''),
+    });
+    final series = project('S');
+    expect(
+      [for (final it in state.series.partsOf(series)) it.name],
+      // One the order names is not a book for that.
+      ['Two', 'One', 'Book 9', 'Book 10'],
+    );
+    final read = await readProjectOverview(state, series);
+    expect([for (final part in read.parts) part.project.name].first, 'Two');
+    // A series is not offered what is part of it, nor itself.
+    expect(
+      [
+        for (final it in state.series.offeredTo(series, state.projects.all))
+          it.name,
+      ],
+      ['Other'],
+    );
+    expect(
+      [
+        for (final it in state.series.offeredTo(
+          project('One'),
+          state.projects.all,
+        ))
+          it.name,
+      ],
+      ['Book 9', 'Book 10', 'Other', 'S', 'Two'],
+    );
+  });
+
   test('a loop is part of nothing, and says so', () async {
     await library({
       'A/A': note('part_of: "[[B]]"\n'),

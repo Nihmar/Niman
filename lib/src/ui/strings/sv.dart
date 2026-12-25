@@ -1910,6 +1910,8 @@ final class SwedishStrings extends Strings {
   @override
   String get searchFilterHasLinks => 'Har länkar';
   @override
+  String get searchFilterHasTasks => 'Har öppna uppgifter';
+  @override
   String get searchFilterType => 'Anteckningstyp';
   @override
   String get searchFilterLinksTo => 'Länkar till';
@@ -1951,8 +1953,7 @@ final class SwedishStrings extends Strings {
   @override
   String get searchHelpNotes =>
       'OR förenar två ord eller två filter; mellan ett ord och ett filter är '
-      'det bara ordet OR. has:task finns inte än: indexet känner inte till '
-      'uppgifter.';
+      'det bara ordet OR.';
   @override
   String get searchInFolderAction => 'Sök i den här mappen';
   @override
@@ -6656,6 +6657,12 @@ final class SwedishStrings extends Strings {
   @override
   String get projectKindAdd => 'Lägg till ett slags anteckning';
   @override
+  String get projectTypeNews => 'Nytt i appens typ';
+  @override
+  String get projectTypeNewsAbout =>
+      'Den här typen är en kopia. Det ikryssade läggs till, och inget annat '
+      'ändras.';
+  @override
   String get fieldStoryDate => 'datum i berättelsen';
   @override
   String get fieldPicture => 'bild';
@@ -6710,6 +6717,10 @@ final class SwedishStrings extends Strings {
   String get storyMonthBroken => 'Antal dagar saknas';
   @override
   String get storyDays => 'Dagar';
+  @override
+  String get storyLeapDays => 'Skottdagar';
+  @override
+  String get storyLeapEvery => 'Vart hur många år';
   @override
   String get storyWeek => 'Veckodagar';
   @override
@@ -6991,6 +7002,8 @@ final class SwedishStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) =>
       'Texter som sparats två gånger: $count';
+  @override
+  String whiteboardChosen(int count) => 'Valda: $count';
   @override
   String get whiteboardFirstText => 'Första texten';
   @override
