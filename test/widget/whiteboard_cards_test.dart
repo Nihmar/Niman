@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/preview/cover_resize_image.dart';
+import 'package:niman/src/preview/picture_file.dart';
 import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/file_family.dart';
@@ -458,6 +459,24 @@ void main() {
       expect((shown().width, shown().height), near);
     });
 
+    testWidgets('that is an SVG is drawn for its box, again when nearer', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      links.notes = ['pics/plan.svg'];
+      final node = _node('file', file: 'pics/plan.svg');
+      SvgFileImage shown() =>
+          tester.widget<Image>(find.byType(Image)).image as SvgFileImage;
+
+      await show(tester, node);
+      expect(shown().path, p.join('lib', 'root', 'pics', 'plan.svg'));
+      expect((shown().width, shown().height), (512, 256));
+      expect(shown().cover, isTrue);
+      await show(tester, node, zoom: 1.2);
+      expect((shown().width, shown().height), (768, 512));
+    });
+
     test('covers its box without being decoded larger than it is', () {
       final wide = CoverResizeImage.sizeFor(
         4000,
@@ -471,9 +490,9 @@ void main() {
     });
 
     testWidgets('of a kind the app does not draw is a file', (tester) async {
-      links.notes = ['pics/plan.svg'];
-      await show(tester, _node('file', file: 'pics/plan.svg'));
-      expect(find.text('plan.svg'), findsOneWidget);
+      links.notes = ['pics/plan.tiff'];
+      await show(tester, _node('file', file: 'pics/plan.tiff'));
+      expect(find.text('plan.tiff'), findsOneWidget);
       expect(find.byIcon(FileFamily.image.outline), findsOneWidget);
       expect(find.byType(Image), findsNothing);
     });

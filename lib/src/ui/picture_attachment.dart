@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/preview/picture_file.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/attachment_picture.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
@@ -105,7 +106,8 @@ final class _PictureAttachmentState extends State<PictureAttachment> {
           path: widget.path,
           launcher: widget.launcher,
           actions: [
-            if (widget.editable)
+            // Turning and cutting are done on pixels, which an SVG has not.
+            if (widget.editable && !isSvgFile(widget.path))
               IconButton(
                 key: const Key('picture-edit-button'),
                 tooltip: AppStrings.pictureEditAction,
@@ -113,7 +115,7 @@ final class _PictureAttachmentState extends State<PictureAttachment> {
                 visualDensity: VisualDensity.compact,
                 onPressed: () => unawaited(_edit()),
               ),
-            if (widget.ocr case final ocr?)
+            if (widget.ocr case final ocr? when isRecognizableFile(widget.path))
               OcrFileControls(
                 actions: ocr,
                 path: widget.path,

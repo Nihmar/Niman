@@ -8,6 +8,7 @@ import 'package:niman/src/attachments/attachment.dart';
 import 'package:niman/src/attachments/thumbnails/thumbnail_directory.dart';
 import 'package:niman/src/attachments/thumbnails/thumbnail_maker.dart';
 import 'package:niman/src/core/file_holds.dart';
+import 'package:niman/src/preview/picture_file.dart';
 import 'package:niman/src/shelf/covers/cover_queue.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/covers/cover_subject.dart';
@@ -45,12 +46,6 @@ final class AttachmentThumbnails {
          holds: holds,
        );
 
-  /// The pictures Flutter decodes on every platform: the ones the attachment
-  /// pane shows (`pictureExtensions`), and a test holds the two together.
-  static const Set<String> extensions = {
-    '.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', //
-  };
-
   /// The library's absolute path.
   final String root;
 
@@ -59,7 +54,7 @@ final class AttachmentThumbnails {
 
   /// Whether [file] is a picture the app can decode.
   static bool canShow(Attachment file) =>
-      extensions.contains(p.url.extension(file.path).toLowerCase());
+      drawnPictures.contains(p.url.extension(file.path).toLowerCase());
 
   /// How many pictures have no thumbnail kept and wait for their turn to have
   /// one made.

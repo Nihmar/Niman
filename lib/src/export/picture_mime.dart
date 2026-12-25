@@ -1,10 +1,9 @@
 /// The picture types an export carries (#24, #303): one table for a page
 /// and a book, so both agree on what a `.svg` is (S3).
 ///
-/// The read view's inline embeds carry no SVG (`EmbedView.imageExtensions`):
-/// Flutter has no decoder for it. An export has one — a browser draws a
-/// `data:` URI, an EPUB reader draws a container entry — so the export's own
-/// list is a superset, and it lives here alone (E8).
+/// The types are the ones the app draws (`drawnPictures`), each with what a
+/// browser or an EPUB reader calls it. An SVG goes in as it is written, a
+/// `data:` URI or a container entry, not as the picture the app draws of it.
 library;
 
 /// The media type of each picture type an export carries, lower case with

@@ -1,13 +1,12 @@
 /// A picture on a whiteboard (#1609): a card's, and a group's background.
 library;
 
-import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/picture_changes.dart';
-import 'package:niman/src/preview/cover_resize_image.dart';
 import 'package:niman/src/preview/decode_bound.dart';
+import 'package:niman/src/preview/picture_file.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_held.dart';
 
 /// How a picture fills its box: JSON Canvas's `backgroundStyle`.
@@ -113,24 +112,25 @@ final class WhiteboardPicture extends StatelessWidget {
         final box = constraints.biggest;
         final width = decodeBound(box.width, ratio);
         final height = decodeBound(box.height, ratio);
-        final file = FileImage(File(path));
+        final file = pictureFile(path);
         // A picture written anew under its name (#1480) is a new image.
         return ValueListenableBuilder<int>(
           valueListenable: PictureChanges.revision,
           builder: (context, revision, _) => Image(
             key: ValueKey(revision),
             image: switch (fit) {
-              WhiteboardPictureFit.cover => CoverResizeImage(
+              WhiteboardPictureFit.cover => pictureCovering(
                 file,
                 width: width,
                 height: height,
               ),
-              WhiteboardPictureFit.ratio => ResizeImage(
+              WhiteboardPictureFit.ratio => pictureWithin(
                 file,
                 width: width,
                 height: height,
-                policy: ResizeImagePolicy.fit,
               ),
+              // An SVG is drawn at its own size as it is.
+              WhiteboardPictureFit.repeat when file is SvgFileImage => file,
               WhiteboardPictureFit.repeat => ResizeImage(
                 file,
                 width: maxTile,

@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/preview/decode_bound.dart';
 import 'package:niman/src/preview/decode_width_probe.dart';
+import 'package:niman/src/preview/picture_file.dart';
 
 /// An [Image] that holds its aspect ratio from the first decoded frame on.
 ///
@@ -20,7 +21,7 @@ import 'package:niman/src/preview/decode_width_probe.dart';
 ///
 /// The picture is decoded at the size it is drawn at, not the file's
 /// (#1194): the box is bounded by the width it is given and by the height
-/// cap, so [provider] is wrapped in a `ResizeImage` fitting both (see
+/// cap, so [provider] is kept within both by [pictureWithin] (see
 /// [decodeBound]), and decoded again only when a bound moves past a
 /// [decodeStep].
 final class AspectImage extends StatefulWidget {
@@ -87,11 +88,10 @@ final class _AspectImageState extends State<AspectImage> {
         // width is known: a guess would be a decode thrown away.
         resized: width == null
             ? null
-            : ResizeImage(
+            : pictureWithin(
                 widget.provider,
                 width: width,
                 height: decodeBound(cap, ratio),
-                policy: ResizeImagePolicy.fit,
               ),
         fit: widget.fit,
         errorBuilder: widget.errorBuilder,

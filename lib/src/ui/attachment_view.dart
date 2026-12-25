@@ -20,6 +20,7 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/epub/epub_progress.dart';
+import 'package:niman/src/preview/picture_file.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/comic_look_target.dart';
@@ -34,19 +35,8 @@ import 'package:niman/src/ui/picture_attachment.dart';
 import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:path/path.dart' as p;
 
-/// The picture files the pane shows itself: the ones Flutter decodes on
-/// every platform.
-const Set<String> pictureExtensions = {
-  '.png',
-  '.jpg',
-  '.jpeg',
-  '.gif',
-  '.webp',
-  '.bmp',
-};
-
 /// Whether the file at [path] is an attachment the pane shows: a picture
-/// ([pictureExtensions]), a PDF, an EPUB or a comic archive.
+/// ([drawnPictures]), a PDF, an EPUB or a comic archive.
 ///
 /// With the readers off under [features] (#1109) a PDF, an EPUB and a comic
 /// are not: they take the path of any file the pane does not show — the
@@ -60,7 +50,7 @@ bool isShownAttachment(String path, [Features features = const Features()]) {
       comicExtensions.contains(extension)) {
     return features.isOn(LibraryFeature.readers);
   }
-  return pictureExtensions.contains(extension);
+  return drawnPictures.contains(extension);
 }
 
 /// Whether the file at [path] is a book, read by [EpubPane].

@@ -3,6 +3,7 @@
 // test: epub_pane_test.dart). (The PDF is drawn by PDFium, a
 // native library a widget test cannot load: its viewer is left to the
 // device, and only which files it takes is held here.)
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -10,11 +11,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/attachment_picture.dart';
 import 'package:niman/src/ui/attachment_view.dart';
+import 'package:niman/src/ui/file_tree_context.dart';
+import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
+import 'package:niman/src/ui/picture_attachment.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
   test('the files the pane shows itself', () {
-    for (final name in ['a.png', 'b.JPG', 'c.jpeg', 'd.gif', 'e.webp']) {
+    for (final name in [
+      'a.png',
+      'b.JPG',
+      'c.jpeg',
+      'd.gif',
+      'e.webp',
+      'f.svg',
+    ]) {
       expect(isShownAttachment(name), isTrue, reason: name);
     }
     expect(isShownAttachment('Docs/Paper.PDF'), isTrue);
@@ -61,6 +72,50 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
     expect(find.text('photo.png'), findsOneWidget);
     expect(find.byKey(const Key('attachment-unreadable')), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('an SVG is shown, with nothing that works on pixels', (
+    tester,
+  ) async {
+    final file = File(p.join(dir.path, 'plan.svg'))
+      ..writeAsStringSync(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"> '
+        '<rect width="4" height="3"/></svg>',
+      );
+    await tester.runAsync(() async {
+      // Made here: one of the test's fake time would never be heard.
+      final drawn = Completer<ImageInfo>();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: PictureAttachment(
+              path: file.path,
+              launcher: const OsLauncher(),
+              editable: true,
+            ),
+          ),
+        ),
+      );
+      tester
+          .widget<Image>(find.byType(Image))
+          .image
+          .resolve(ImageConfiguration.empty)
+          .addListener(
+            ImageStreamListener(
+              (info, _) => drawn.complete(info),
+              onError: drawn.completeError,
+            ),
+          );
+      final image = (await drawn.future).image;
+      expect(image.width / image.height, closeTo(4 / 3, 0.01));
+    });
+    await tester.pump();
+    expect(find.byKey(const Key('attachment-unreadable')), findsNothing);
+    expect(find.text('plan.svg'), findsOneWidget);
+    expect(find.byKey(const Key('picture-edit-button')), findsNothing);
+    expect(isRecognizableFile(file.path), isFalse);
+    expect(isRecognizableFile('scan.png'), isTrue);
     await unmount(tester);
   });
 

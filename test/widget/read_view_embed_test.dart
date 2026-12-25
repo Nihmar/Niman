@@ -18,6 +18,7 @@ import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/aspect_image.dart';
 import 'package:niman/src/preview/math_cache.dart';
+import 'package:niman/src/preview/picture_file.dart';
 
 import '../fakes/text_tops.dart';
 
@@ -83,6 +84,21 @@ void main() {
     );
     expect(find.byType(Image), findsOneWidget);
     expect(find.textContaining('![[img.png]]'), findsNothing);
+  });
+
+  testWidgets('an SVG embed is drawn as wide as the text', (tester) async {
+    final svg = File('${temp.path}${Platform.pathSeparator}plan.svg')
+      ..writeAsStringSync(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="2"/>',
+      );
+    await pump(tester, '![[plan.svg]]\n', resolve: (_) async => svg.path);
+    // The width is known after the first layout.
+    await tester.pump();
+    final image = tester.widget<Image>(find.byType(Image)).image;
+    expect(image, isA<SvgFileImage>());
+    expect((image as SvgFileImage).path, svg.path);
+    expect(image.width, greaterThanOrEqualTo(512));
+    expect(find.textContaining('![[plan.svg]]'), findsNothing);
   });
 
   testWidgets('a picture whose target has no extension draws by its file', (

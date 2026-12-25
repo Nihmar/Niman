@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/editor/link_paste.dart' show clipboardUrl;
+import 'package:niman/src/preview/picture_file.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_add_sheet.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_ask.dart';
@@ -133,15 +134,8 @@ final class WhiteboardAdding {
   static Size _sizeOf(String path) =>
       _isPicture(path) ? _pictureSize : _fileSize;
 
-  static bool _isPicture(String path) => const {
-    '.png',
-    '.jpg',
-    '.jpeg',
-    '.gif',
-    '.webp',
-    '.bmp',
-    '.svg',
-  }.contains(p.posix.extension(path).toLowerCase());
+  static bool _isPicture(String path) =>
+      drawnPictures.contains(p.posix.extension(path).toLowerCase());
 
   void _addPageAt(String url, [Offset? at]) => controller.commands.add(
     (id, corner) => WhiteboardNode(

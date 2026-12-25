@@ -18,13 +18,13 @@
 library;
 
 import 'dart:async';
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/picture_changes.dart';
 import 'package:niman/src/markdown/render/whiteboard_embed_scope.dart';
 import 'package:niman/src/preview/aspect_image.dart';
+import 'package:niman/src/preview/picture_file.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 
 /// An embed, resolved and drawn.
@@ -64,7 +64,7 @@ final class EmbedView extends StatefulWidget {
 
   /// Image extensions an embed renders inline.
   static final RegExp imageExtensions = RegExp(
-    r'\.(png|jpe?g|gif|webp|bmp)$',
+    '(${drawnPictures.map(RegExp.escape).join('|')})\$',
     caseSensitive: false,
   );
 
@@ -140,7 +140,7 @@ final class EmbedViewState extends State<EmbedView> {
       valueListenable: PictureChanges.revision,
       builder: (context, revision, _) => AspectImage(
         key: ValueKey(revision),
-        provider: FileImage(File(path)),
+        provider: pictureFile(path),
         fit: BoxFit.fitWidth,
         errorBuilder: (context, error, stack) => _placeholder(context),
       ),

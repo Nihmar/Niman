@@ -2,12 +2,12 @@
 /// at (#1194).
 library;
 
-import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/picture_changes.dart';
 import 'package:niman/src/preview/decode_bound.dart';
+import 'package:niman/src/preview/picture_file.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
 
 /// The most the viewer zooms in.
@@ -33,7 +33,9 @@ int zoomDecodeScale(double scale) {
 /// It is decoded at the viewport's size × the pixel ratio, not the file's,
 /// and again, larger, as soon as a zoom passes a scale that needs more of
 /// the file's pixels. The decode never goes past the file's own pixels,
-/// so at depth it is the whole file — the one place that needs it.
+/// so at depth it is the whole file — the one place that needs it. An SVG
+/// has no pixels of its own: it is drawn again for each scale, up to
+/// `maxSvgSide`.
 final class AttachmentPicture extends StatefulWidget {
   /// Shows the picture at [path], an absolute path.
   const new({required this.path, super.key});
@@ -110,11 +112,10 @@ final class _AttachmentPictureState extends State<AttachmentPicture> {
               valueListenable: PictureChanges.revision,
               builder: (context, revision, _) => Image(
                 key: ValueKey(revision),
-                image: ResizeImage(
-                  FileImage(File(widget.path)),
+                image: pictureWithin(
+                  pictureFile(widget.path),
                   width: decodeBound(width * _decodeScale, ratio),
                   height: decodeBound(height * _decodeScale, ratio),
-                  policy: ResizeImagePolicy.fit,
                 ),
                 fit: BoxFit.contain,
                 // A deeper zoom decodes again: the frame it has stays up

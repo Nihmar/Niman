@@ -1347,8 +1347,8 @@ with the same filters, views and actions. What differs:
 - **Selecting several** starts from a file's menu on a touch screen, and from
   `Ctrl`, `Shift` and `Ctrl+A` (`⌘` on a Mac) where there is a keyboard, a
   tablet's too.
-- **The grid's pictures** are PNG, JPEG, GIF, WebP and BMP, which the app draws
-  by itself everywhere. The others keep an icon on every platform.
+- **The grid's pictures** are PNG, JPEG, GIF, WebP, BMP and SVG, which the app
+  draws by itself everywhere. The others keep an icon on every platform.
 
 ## Recording your activity
 

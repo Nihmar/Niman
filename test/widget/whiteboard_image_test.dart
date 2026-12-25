@@ -51,10 +51,11 @@ void main() {
   });
   tearDown(() => root.deleteSync(recursive: true));
 
-  NoteServices services() => NoteServices(
-    libraryRoot: root.path,
-    linkSource: FakeLinkSource(notes: ['red.png']),
-  );
+  NoteServices services([List<String> files = const ['red.png']]) =>
+      NoteServices(
+        libraryRoot: root.path,
+        linkSource: FakeLinkSource(notes: files),
+      );
 
   /// The colour of [image] at the whiteboard point [at], its margin's corner
   /// being at `(-24, -24)`.
@@ -92,6 +93,29 @@ void main() {
         await colorAt(image, const Offset(250, 50)),
         theme.colorScheme.surface,
       );
+      image.dispose();
+    });
+  });
+
+  testWidgets('an SVG is on its card, in a note and behind a group', (
+    tester,
+  ) async {
+    File(p.join(root.path, 'red.svg')).writeAsStringSync(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 2"> '
+      '<rect width="4" height="2" fill="#ff0000"/></svg>',
+    );
+    await tester.runAsync(() async {
+      final image = (await whiteboardImage(
+        _board([
+          _card('a', 0, file: 'red.svg'),
+          _card('b', 300, text: '![[red.svg]]'),
+        ]),
+        theme: theme,
+        path: 'Trip.canvas',
+        services: services(['red.svg']),
+      ))!;
+      expect(await colorAt(image, const Offset(100, 50)), _red);
+      expect(await colorAt(image, const Offset(320, 20)), _red);
       image.dispose();
     });
   });

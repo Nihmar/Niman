@@ -1,7 +1,7 @@
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_language.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
-import 'package:niman/src/ui/attachment_view.dart' show pictureExtensions;
+import 'package:niman/src/preview/picture_file.dart';
 import 'package:path/path.dart' as p;
 
 /// What a file's view needs for text recognition (#594): the jobs, the
@@ -46,8 +46,10 @@ final class OcrFileActions {
       p.split(p.relative(absolute, from: root)).join('/');
 }
 
-/// Whether the file at [path] can be recognized: a PDF, or a picture.
+/// Whether the file at [path] can be recognized: a PDF, or a picture made of
+/// pixels. The engine reads no SVG, whose text is written in it anyway.
 bool isRecognizableFile(String path) {
   final extension = p.extension(path).toLowerCase();
-  return extension == '.pdf' || pictureExtensions.contains(extension);
+  return extension == '.pdf' ||
+      extension != '.svg' && drawnPictures.contains(extension);
 }
