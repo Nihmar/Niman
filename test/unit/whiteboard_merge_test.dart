@@ -2,6 +2,7 @@
 // other side's cards and arrows are added, a text rewritten in two ways is
 // kept twice, a card deleted on one side but changed or connected on the
 // other stays, and nothing that cannot merge is forced.
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/whiteboard/whiteboard_ids.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
+import 'package:niman/src/whiteboard/whiteboard_merges.dart';
 
 const _base = r'''
 {
@@ -32,6 +34,40 @@ String _color(String text, String id, String color) =>
     setNodeFields(text, id, {'color': color});
 
 void main() {
+  test('what was merged is listed after a restart, until it is '
+      'settled (#1616)', () async {
+    final root = await Directory.systemTemp.createTemp('niman_merges_');
+    addTearDown(() => root.delete(recursive: true));
+    final before = WhiteboardMerges.rootDir;
+    addTearDown(() => WhiteboardMerges.rootDir = before);
+    WhiteboardMerges.rootDir = () async => root.path;
+    final ours = setNodeFields(_base, 'b', {'text': 'mine'});
+    final theirs = setNodeFields(_base, 'b', {'text': 'theirs'});
+    final merge = mergeWhiteboards(base: _base, local: ours, remote: theirs);
+    WhiteboardMerges.keep(
+      '/lib/Board.canvas',
+      merge,
+      base: _base,
+      ours: ours,
+      theirs: theirs,
+    );
+    await WhiteboardMerges.written();
+    WhiteboardMerges.restart();
+
+    final read = (await WhiteboardMerges.of('/lib/Board.canvas'))!;
+    expect((read.base, read.ours, read.theirs), (_base, ours, theirs));
+    final (kept, was) = (read.twice.single, merge.duplicated.single);
+    expect(
+      (kept.nodeId, kept.copyId, kept.text, kept.copyIsOurs),
+      (was.nodeId, was.copyId, was.text, was.copyIsOurs),
+    );
+    expect(await WhiteboardMerges.of('/lib/Other.canvas'), isNull);
+
+    WhiteboardMerges.forget('/lib/Board.canvas');
+    await WhiteboardMerges.written();
+    expect(await WhiteboardMerges.of('/lib/Board.canvas'), isNull);
+  });
+
   group('merging two whiteboards', () {
     test('different cards and arrows are both kept', () {
       final local = addNode(

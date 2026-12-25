@@ -165,14 +165,55 @@ void main() {
 
     expect(session.document!.node('a')!.text, 'theirs');
     expect(session.dirty, isFalse);
-    // A step is the whole text as it was: it would take theirs back.
-    expect(session.canUndo, isFalse);
     expect(notices, isEmpty);
     // Of another file, it is not read again.
     final shown = session.document;
     tracker.notifyDiskChanged({p.join(root.path, 'Old.md')});
     await session.reload();
     expect(session.document, same(shown));
+
+    // What is taken back is the step, and never what the other device did.
+    session.undo();
+    final card = session.document!.node('a')!;
+    expect((card.x, card.text), (0, 'theirs'));
+    session.redo();
+    expect(session.document!.node('a')!.x, 10);
+    expect(session.document!.node('a')!.text, 'theirs');
+    expect(session.canRedo, isFalse);
+  });
+
+  test('every step goes on being taken back over a change of the '
+      'file', () async {
+    final session = await open();
+    session
+      ..edit(moveNode(session.text!, 'a', x: 10, y: 0))
+      ..edit(_write(session.text!, 'a', 'mine'))
+      ..edit(moveNode(session.text!, 'b', x: 300, y: 0));
+    await session.saveNow();
+    await outside(
+      (text) => moveNode(_write(text, 'a', 'theirs'), 'b', x: 200, y: 50),
+    );
+    await session.reload();
+    List<Object?> state() {
+      final (a, b) = (
+        session.document!.node('a')!,
+        session.document!.node('b')!,
+      );
+      return [a.x, a.text, b.x, b.y];
+    }
+
+    // Twice more, so that a step made again is taken back again.
+    for (var i = 0; i < 2; i++) {
+      expect(state(), [10, 'theirs', 200, 50]);
+      // The other device placed b, and wrote over the text: the step left is
+      // the first one.
+      session.undo();
+      expect(state(), [0, 'theirs', 200, 50]);
+      expect(session.canUndo, isFalse);
+      session.redo();
+    }
+    await session.saveNow();
+    expect(onDisk().node('a')!.x, 10);
   });
 
   test('a change of the file is merged with edits not saved yet', () async {
@@ -300,6 +341,7 @@ void main() {
     expect(file.existsSync(), isFalse);
     expect(notices, [WhiteboardNotice.fileGone]);
     expect(session.dirty, isTrue);
+    expect(session.gone, isTrue);
     // What it holds stays on screen when the file is looked at.
     await session.reload();
     expect(session.document!.node('a')!.x, 10);
@@ -312,6 +354,7 @@ void main() {
     });
     session.retry();
     await landed.future;
+    expect(session.gone, isFalse);
     expect(onDisk().node('a')!.x, 10);
   });
 

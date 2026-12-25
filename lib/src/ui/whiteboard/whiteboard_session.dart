@@ -14,6 +14,7 @@ import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_disk.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_steps.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
 import 'package:niman/src/whiteboard/whiteboard_merges.dart';
@@ -49,8 +50,7 @@ final class WhiteboardSession extends ChangeNotifier {
   WhiteboardDocument? _document;
   WhiteboardUnreadable? _unread;
   String? _text;
-  final List<String> _undo = [];
-  final List<String> _redo = [];
+  final WhiteboardSteps _steps = WhiteboardSteps();
   bool _closed = false;
 
   late final _WhiteboardUnsaved _unsaved = _WhiteboardUnsaved(this);
@@ -105,13 +105,14 @@ final class WhiteboardSession extends ChangeNotifier {
   ValueListenable<SaveFailure?> get failure => _saves.failure;
 
   /// Whether there is an edit to undo.
-  bool get canUndo => _undo.isNotEmpty;
+  bool get canUndo => _steps.canUndo;
 
   /// Whether an undone edit can be redone.
-  bool get canRedo => _redo.isNotEmpty;
+  bool get canRedo => _steps.canRedo;
 
-  /// How many edits are on the undo stack.
-  int get undoDepth => _undo.length;
+  /// Whether the file is no longer there to be written, and only [retry]
+  /// makes it again.
+  bool get gone => failure.value?.error is NoteGoneException;
 
   /// Whether the first read ended.
   final Completer<void> _loaded = Completer<void>();
@@ -163,16 +164,16 @@ final class WhiteboardSession extends ChangeNotifier {
     }
   }
 
-  /// What the file holds, on screen; the undo steps go.
+  /// What the file holds, on screen.
   void _show(WhiteboardRead read) {
     _disk.adopt(read);
-    _undo.clear();
-    _redo.clear();
     switch (read) {
       case WhiteboardLoaded(:final document):
+        if (_text case final before?) _steps.changedUnder(before);
         _document = document;
         _unread = null;
       case WhiteboardUnreadable():
+        _steps.clear();
         _document = null;
         _unread = read;
     }
@@ -202,9 +203,7 @@ final class WhiteboardSession extends ChangeNotifier {
   void edit(String next, {bool remember = true}) {
     if (_closed || _document == null || _text == next) return;
     if (remember) {
-      _undo.add(_text!);
-      if (_undo.length > 100) _undo.removeAt(0);
-      _redo.clear();
+      _steps.add(_text!);
     }
     _put(next);
     _changed();
@@ -227,18 +226,22 @@ final class WhiteboardSession extends ChangeNotifier {
 
   /// Takes back the last edit.
   void undo() {
-    if (_closed || _undo.isEmpty) return;
-    final previous = _undo.removeLast();
-    _redo.add(_text!);
-    edit(previous, remember: false);
+    if (_closed || _document == null) return;
+    if (_steps.undo(_text!) case final previous?) {
+      edit(previous, remember: false);
+    } else {
+      notifyListeners();
+    }
   }
 
   /// Repeats the edit taken back last.
   void redo() {
-    if (_closed || _redo.isEmpty) return;
-    final next = _redo.removeLast();
-    _undo.add(_text!);
-    edit(next, remember: false);
+    if (_closed || _document == null) return;
+    if (_steps.redo(_text!) case final next?) {
+      edit(next, remember: false);
+    } else {
+      notifyListeners();
+    }
   }
 
   /// Writes the text to disk through the library's save path; completes when
@@ -319,8 +322,7 @@ final class WhiteboardSession extends ChangeNotifier {
       case WhiteboardLoaded(:final document) when restored && _text != null:
         // The user's own act, on this whiteboard: undo takes it back.
         if (_document != null) {
-          _undo.add(_text!);
-          _redo.clear();
+          _steps.add(_text!);
         }
         _disk.adopt(read);
         _put(document.text);
@@ -329,8 +331,6 @@ final class WhiteboardSession extends ChangeNotifier {
         notifyListeners();
         return;
       case _:
-        // The steps go: each is a whole text, and one from before the change
-        // would silently take back what the other device did.
         _show(read);
     }
     _saves
@@ -393,11 +393,9 @@ final class WhiteboardSession extends ChangeNotifier {
     }
   }
 
-  /// [text] in the place of this one, with another's changes in it. The undo
-  /// steps go: they are whole texts, without those changes.
+  /// [text] in the place of this one, with another's changes in it.
   void _replace(String text) {
-    _undo.clear();
-    _redo.clear();
+    _steps.changedUnder(_text!);
     _put(text);
     if (!_closed) notifyListeners();
   }
@@ -410,6 +408,8 @@ final class WhiteboardSession extends ChangeNotifier {
   void _onFailure() {
     final failure = _saves.failure.value;
     _unsaved.changed();
+    // The head says a file that is gone, and stops when it is back.
+    if (!_closed) notifyListeners();
     if (failure == null || failure.attempts != 1) return;
     _notice(
       failure.error is NoteGoneException

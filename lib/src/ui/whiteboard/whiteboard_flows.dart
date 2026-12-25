@@ -111,10 +111,12 @@ final class WhiteboardFlows {
     if (twice.isEmpty) return;
     controller.selection.stopEditing();
     final path = controller.session.path;
+    final merged = await WhiteboardMerges.of(path);
+    if (!context.mounted || ask.gone) return;
     final choices = await showWhiteboardTextChooser(
       context,
       twice: twice,
-      merged: WhiteboardMerges.of(path),
+      merged: merged,
     );
     if (choices == null || ask.gone) return;
     controller.commands.settleTexts(choices);
