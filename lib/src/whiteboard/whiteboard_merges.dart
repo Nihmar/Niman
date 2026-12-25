@@ -145,7 +145,8 @@ abstract final class WhiteboardMerges {
 
   static Future<void> _write(String path, WhiteboardMerged merged) =>
       Isolate.run(() async {
-        final file = File(path)..parent.createSync(recursive: true);
+        final file = File(path);
+        await file.parent.create(recursive: true);
         await writeFileAtomically(file, utf8.encode(merged._json));
       });
 
@@ -162,19 +163,25 @@ abstract final class WhiteboardMerges {
     }
   }
 
-  static Future<WhiteboardMerged?> _readFile(String path) => Isolate.run(() {
-    final file = File(path);
-    return file.existsSync()
-        ? WhiteboardMerged._read(file.readAsStringSync())
-        : null;
-  });
+  static Future<WhiteboardMerged?> _readFile(String path) =>
+      Isolate.run(() async {
+        try {
+          return WhiteboardMerged._read(await File(path).readAsString());
+        } on PathNotFoundException {
+          return null;
+        }
+      });
 
   /// The texts of the whiteboard at [path] are settled.
   static void forget(String path) {
     final key = p.canonicalize(path);
     _last.remove(key);
     _queued(key, (file) async {
-      if (file.existsSync()) await file.delete();
+      try {
+        await file.delete();
+      } on PathNotFoundException {
+        // It was never written.
+      }
     });
   }
 
