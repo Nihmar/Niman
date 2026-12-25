@@ -125,7 +125,14 @@ final class _TimelineLanesViewState extends State<TimelineLanesView> {
         child: TimelineCard(
           key: Key('timeline-lane-${(y / high).round()}-${item.id}'),
           name: item.note.name,
-          about: widget.actions.dateText(item.date!, year: false),
+          about: widget.actions.dateText(
+            item.date!,
+            // Where it changes, and no more.
+            year: switch (column[item]!) {
+              0 => true,
+              final at => columns[at - 1].date!.year != item.date!.year,
+            },
+          ),
           accent: two ? scheme.error : null,
           event: !item.isScene,
           hollow: !lead,

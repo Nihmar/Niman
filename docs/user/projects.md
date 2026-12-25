@@ -259,6 +259,23 @@ in the history of the note it changed.
 **On a phone**, or in a narrow pane, it is one list at a time, *Chronology* or
 *Plot*: a row is moved by its handle, and pressing it opens the same details.
 
+### Who is where
+
+Beside *Chronology and plot* the timeline has a view for each kind of note the
+scenes and the events link to: in a novel, **Characters** and **Place**. There is a
+row for each of them and a column for each thing that happens, in the order it
+does. A filled card is a scene told from that character's point of view, one with
+no fill a scene they are only in. An event that names nobody is for everyone, and
+crosses all the rows; the scenes that name nobody are in a row of their own.
+
+- **A character in two scenes on one day**, with nothing that says which is first,
+  is pointed out over the rows: **Set a time** gives one of the two its hour.
+- **Rows…** chooses who has a row, and in what order; until then it is everyone
+  who is in something, the most present first. The choice is kept in the project
+  note, in `lanes:`, as a list of links; *All* takes it off.
+
+On a phone it is one character at a time, picked from the menu.
+
 ## The Manuscript
 
 The **Manuscript** of a project is a note with `type: manuscript`: the order of

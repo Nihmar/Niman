@@ -422,6 +422,20 @@ As built:
 where, and who is in two scenes at once. An event with no characters crosses all
 the rows.
 
+As built:
+
+- **The views are the kinds the scenes and events link to** in their declared
+  fields, so a type of one's own has its own rows. The field that holds one link
+  is the point of view, the one that holds several is who is there; a kind that is
+  only ever linked alone, as a place is, can have two scenes at once.
+- A row has the scenes the sheet of that note lists: the links of every property,
+  declared or not.
+- **The rows chosen are links in the project note** (`lanes:`), so they follow a
+  rename and the sync, and are the same on every device.
+- A column for each thing that happens and not for each day: two scenes of one day
+  are side by side, and *To scale* is not here.
+- The phone has one character at a time, in the list of the *Chronology*.
+
 ## Phase 3: views and sheets of your own
 
 **The `view` block (#1599).**
