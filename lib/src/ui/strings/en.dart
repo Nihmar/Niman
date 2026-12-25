@@ -6350,6 +6350,10 @@ final class EnglishStrings extends Strings {
   @override
   String get overviewAlone => 'Characters in no scene';
   @override
+  String get manuscriptSceneTitles => 'Scene titles';
+  @override
+  String get manuscriptGone => 'Scenes whose note is gone';
+  @override
   String get novelWhen => 'When';
   @override
   String get novelPov => 'Point of view';

@@ -3,6 +3,8 @@
 // what the index says of them.
 import 'dart:async';
 
+import 'dart:io';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,7 +40,9 @@ Slow, all fog.
 ''';
 
 final class _Host implements NoteKindHost {
-  new(this.value, this.projects);
+  new(this.value, this.projects, this.root);
+
+  final String root;
 
   String value;
   final List<String> edits = [];
@@ -59,10 +63,10 @@ final class _Host implements NoteKindHost {
   }
 
   @override
-  String? get libraryRoot => '/library';
+  String? get libraryRoot => root;
 
   @override
-  String get notePath => '/library/Manuscript.md';
+  String get notePath => '$root/Manuscript.md';
 
   @override
   String get attachmentsFolder => '';
@@ -102,6 +106,7 @@ void main() {
     WidgetTester tester, {
     Size size = const Size(1400, 900),
     String text = _book,
+    String root = '/library',
   }) async {
     setSurfaceSize(tester, size);
     controller = FakeLibrarySession();
@@ -110,7 +115,7 @@ void main() {
       await controller.close();
       await controller.dispose();
     });
-    await controller.open('/library', create: true);
+    await controller.open(root, create: true);
     await ensureNovelType(controller);
     await controller.createNote(
       parentPath: '',
@@ -138,6 +143,7 @@ void main() {
         linkTo: (path) async => '[[${path.replaceAll('.md', '')}]]',
         openNote: opened.add,
       ),
+      root,
     );
     await tester.pumpWidget(
       MaterialApp(
@@ -162,6 +168,67 @@ void main() {
 
   Finder column(int index) =>
       find.byKey(const Key('kanban-column-name')).at(index);
+
+  group('its book (#1594)', () {
+    late Directory dir;
+    setUp(() => dir = Directory.systemTemp.createTempSync('niman_read_'));
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    /// Gives the read of the scenes, on an isolate, its turns.
+    Future<void> comes(WidgetTester tester, Finder finder) async {
+      for (var turn = 0; turn < 500 && finder.evaluate().isEmpty; turn++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump();
+      }
+      await settle(tester);
+      expect(finder, findsOneWidget);
+    }
+
+    for (final wide in [true, false]) {
+      testWidgets('is read, with the names of its scenes when asked, '
+          '${wide ? 'on a wide window' : 'on a phone'}', (tester) async {
+        for (final (name, text) in [
+          ('Arrival', 'Fog.'),
+          ('The lamp', 'Dark.'),
+        ]) {
+          File('${dir.path}/$name.md')
+              .writeAsStringSync('---\na: b\n---\n$text');
+        }
+        await boot(
+          tester,
+          size: wide ? const Size(1400, 900) : const Size(400, 800),
+          root: dir.path,
+        );
+        await (wide
+            ? tester.tap(find.text(AppStrings.noteModeRead))
+            : tester.tap(key('manuscript-reads')));
+        final fog = find.textContaining('Fog.', findRichText: true);
+        await comes(tester, fog);
+        expect(
+          find.textContaining('The keeper', findRichText: true),
+          findsOneWidget,
+        );
+        // A line that is no scene is not in the book.
+        expect(find.textContaining('tide', findRichText: true), findsNothing);
+        final title = find.textContaining('Arrival', findRichText: true);
+        expect(title, findsNothing);
+        await tester.tap(key('manuscript-scene-titles'));
+        await comes(tester, title);
+        expect(host.value, contains('scene_titles: true'));
+        await tester.tap(key('manuscript-scene-titles'));
+        await settle(tester);
+        expect(host.value, isNot(contains('scene_titles')));
+        expect(tester.takeException(), isNull);
+        // The next test starts from the columns, as the session does.
+        await (wide
+            ? tester.tap(find.text(AppStrings.manuscriptColumns))
+            : tester.tap(key('manuscript-reads')));
+        await settle(tester);
+      });
+    }
+  });
 
   group('in columns', () {
     testWidgets('a chapter is a column and a scene a card, with what its note '

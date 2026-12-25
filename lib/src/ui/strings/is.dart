@@ -6437,6 +6437,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get overviewAlone => 'Persónur án senu';
   @override
+  String get manuscriptSceneTitles => 'Heiti sena';
+  @override
+  String get manuscriptGone => 'Senur án minnismiða';
+  @override
   String get novelWhen => 'Hvenær';
   @override
   String get novelPov => 'Sjónarhorn';

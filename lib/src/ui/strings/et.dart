@@ -6356,6 +6356,10 @@ final class EstonianStrings extends Strings {
   @override
   String get overviewAlone => 'Tegelased ilma stseenita';
   @override
+  String get manuscriptSceneTitles => 'Stseenide pealkirjad';
+  @override
+  String get manuscriptGone => 'Stseenid ilma märkmeta';
+  @override
   String get novelWhen => 'Millal';
   @override
   String get novelPov => 'Vaatepunkt';

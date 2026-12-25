@@ -27,6 +27,7 @@ import 'package:niman/src/export/pdf_webview.dart';
 import 'package:niman/src/import/html/html_file.dart' show htmlPickerExtensions;
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/projects/project_book.dart';
 import 'package:niman/src/ui/convert/convert_dialog.dart';
 import 'package:niman/src/ui/convert/convert_flow_env.dart';
 import 'package:niman/src/ui/convert/convert_flow_say.dart';
@@ -265,6 +266,21 @@ final class ConvertFlow {
       selectionName: AppStrings.exportSelectionName,
     );
     if (!await _questions(ui, specs, root)) return;
+    final read = await _bookOf(specs);
+    if (!ui.alive) return;
+    if (read != null &&
+        (read.loose.isNotEmpty || read.gone.isNotEmpty) &&
+        await ui.over<bool>((context) => confirmBookGaps(context, read)) !=
+            true) {
+      return;
+    }
+    final book = read == null
+        ? null
+        : (
+            note: read.path,
+            at: read.project.notePath,
+            text: await read.file(session),
+          );
     final outside = await _outsideFolder(specs);
     if (outside == null && _needsOutside(specs)) return;
     if (!ui.alive) return;
@@ -279,6 +295,7 @@ final class ConvertFlow {
         outsideFolder: outside,
         linkSource: linkSource(),
         todoBlocks: todoBlocks,
+        book: book,
       ),
     );
     if (env == null) return;
@@ -375,6 +392,13 @@ final class ConvertFlow {
     }
     return true;
   }
+
+  /// The book the one note converted is, when it is a project's Manuscript.
+  Future<ProjectBook?> _bookOf(List<ConvertSpec> specs) async =>
+      switch (specs) {
+        [OneNoteSpec(:final path)] => await libraryBookOf(session, path),
+        _ => null,
+      };
 
   static bool _needsOutside(List<ConvertSpec> specs) => specs.any(
     (spec) => switch (spec) {

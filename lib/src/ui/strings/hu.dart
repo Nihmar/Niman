@@ -6445,6 +6445,10 @@ final class HungarianStrings extends Strings {
   @override
   String get overviewAlone => 'Szereplők jelenet nélkül';
   @override
+  String get manuscriptSceneTitles => 'Jelenetek címei';
+  @override
+  String get manuscriptGone => 'Jelenetek jegyzet nélkül';
+  @override
   String get novelWhen => 'Mikor';
   @override
   String get novelPov => 'Nézőpont';

@@ -5,6 +5,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/export/export_tree_book.dart';
+import 'package:niman/src/projects/project_book.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Asks whether a book should go on when its folder has no metadata source
@@ -36,6 +37,25 @@ Future<bool> confirmPdfPicture(BuildContext context) => _confirm(
   title: AppStrings.exportPdfNoEngineTitle,
   message: AppStrings.exportPdfNoEngine,
 );
+
+/// Says what of a project is not in its [book] (#1594): the scenes in no
+/// chapter, and the lines whose note is gone. True when it is converted as it
+/// is.
+Future<bool> confirmBookGaps(BuildContext context, ProjectBook book) {
+  String named(String label, List<String> names) => names.isEmpty
+      ? ''
+      : '$label (${names.length}): ${names.take(12).join(', ')}'
+            '${names.length > 12 ? '…' : ''}';
+  return _confirm(
+    context,
+    key: const Key('convert-book-gaps'),
+    title: AppStrings.overviewChecks,
+    message: [
+      named(AppStrings.overviewLoose, book.loose),
+      named(AppStrings.manuscriptGone, book.gone),
+    ].where((line) => line.isNotEmpty).join('\n\n'),
+  );
+}
 
 Future<bool> _confirm(
   BuildContext context, {

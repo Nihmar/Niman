@@ -6525,6 +6525,10 @@ final class DutchStrings extends Strings {
   @override
   String get overviewAlone => 'Personages in geen scène';
   @override
+  String get manuscriptSceneTitles => 'Scènetitels';
+  @override
+  String get manuscriptGone => 'Scènes zonder notitie';
+  @override
   String get novelWhen => 'Wanneer';
   @override
   String get novelPov => 'Perspectief';

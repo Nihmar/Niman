@@ -8,7 +8,9 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:archive/archive_io.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/convert/convert_choices.dart';
@@ -36,6 +38,7 @@ import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
 import 'package:path/path.dart' as p;
+import 'package:xml/xml.dart' show XmlDocument;
 
 import '../fakes/epub_builder.dart';
 import '../support/no_temp_folder.dart';
@@ -137,6 +140,7 @@ void main() {
     String? outsideFolder,
     EpubNoteExport epub = exportNoteEpub,
     PageEpubExport? pageEpub,
+    ConvertBook? book,
   }) => ConvertEnv(
     root: root,
     libraryName: 'Lib',
@@ -175,6 +179,7 @@ void main() {
         },
     startFolder: null,
     outsideFolder: outsideFolder,
+    book: book,
   );
 
   Future<ConvertReport> run(
@@ -202,6 +207,63 @@ void main() {
         for (final path in paths) (path: path, isDir: false),
         for (final folder in folders) (path: folder, isDir: true),
       ], root: root);
+
+  group("a project's Manuscript is its book (#1594)", () {
+    const text =
+        '---\ntitle: The Tides\ntype: manuscript\n---\n'
+        '# Part one\n\n## The keeper\n\nShe comes[^1-1].\n\n* * *\n\n'
+        'Dark[^2-1].\n\n[^1-1]: one\n\n[^2-1]: two\n\n## The harbour\n\nEnd.\n';
+
+    Future<Uint8List> convert(ConvertNoteFormat format) async {
+      final report = await run(
+        choices(notes(['a.md']))
+            .withNoteFormat(format)
+            .withWhere(ConvertWhere.outside),
+        with_: env(book: (note: 'a.md', at: 'Tides/Tides.md', text: text)),
+      );
+      expect(report.failures, isEmpty);
+      return File(saved.single).readAsBytesSync();
+    }
+
+    test('an EPUB with its parts and chapters, named as the project', () async {
+      final zip = ZipDecoder().decodeBytes(
+        await convert(ConvertNoteFormat.epub),
+      );
+      expect(p.basename(saved.single), 'Tides.epub');
+      String file(String name) => utf8.decode(
+        zip.files.firstWhere((file) => file.name.endsWith(name)).content,
+      );
+      expect(file('content.opf'), contains('The Tides'));
+      final nav = file('nav.xhtml');
+      expect(RegExp(r'>([^<>\s][^<>]*)</a>').allMatches(nav).map((m) => m[1]), [
+        'Part one',
+        'The keeper',
+        'The harbour',
+      ]);
+      // The chapters are in the part's own list.
+      expect(
+        nav.indexOf('<ol>', nav.indexOf('Part one')),
+        lessThan(nav.indexOf('The keeper')),
+      );
+      final pages = [
+        for (final page in zip.files)
+          if (page.name.endsWith('.xhtml')) utf8.decode(page.content),
+      ];
+      for (final page in pages) {
+        XmlDocument.parse(page);
+        final ids = [
+          for (final id in RegExp(r'\sid="([^"]*)"').allMatches(page)) id[1],
+        ];
+        expect(ids.toSet(), hasLength(ids.length));
+      }
+      expect(pages.where((page) => page.contains('<hr')), hasLength(1));
+    });
+
+    test('Markdown, one text', () async {
+      expect(utf8.decode(await convert(ConvertNoteFormat.markdown)), text);
+      expect(p.basename(saved.single), 'Tides.md');
+    });
+  });
 
   group('several notes, loose', () {
     for (final where in [ConvertWhere.library, ConvertWhere.outside]) {

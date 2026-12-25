@@ -6349,6 +6349,10 @@ final class TurkishStrings extends Strings {
   @override
   String get overviewAlone => 'Sahnesi olmayan karakterler';
   @override
+  String get manuscriptSceneTitles => 'Sahne başlıkları';
+  @override
+  String get manuscriptGone => 'Notu olmayan sahneler';
+  @override
   String get novelWhen => 'Ne zaman';
   @override
   String get novelPov => 'Bakış açısı';

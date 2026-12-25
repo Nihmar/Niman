@@ -1,6 +1,7 @@
 // #1592: the Manuscript — what its Markdown reads as, and that a move writes
 // back the same lines in another order; two devices moving different scenes
 // merge without a question.
+import 'dart:io';
 import 'dart:ui' show Rect;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -9,12 +10,15 @@ import 'package:niman/src/diff/three_way.dart';
 import 'package:niman/src/kanban/card_edits.dart';
 import 'package:niman/src/kanban/column_edits.dart';
 import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/projects/book_text.dart';
 import 'package:niman/src/projects/chapter_edits.dart';
 import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/manuscript_whiteboard.dart';
+import 'package:niman/src/projects/project_book.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_list_rows.dart';
 import 'package:niman/src/whiteboard/whiteboard_outline.dart';
+import 'package:path/path.dart' as p;
 
 const _book = '''
 ---
@@ -51,6 +55,74 @@ List<String> _names(Manuscript book) => [
 ];
 
 void main() {
+  group('the book (#1594)', () {
+    String inBook(String text, {int under = 2}) => sceneInBook(
+      text,
+      number: 3,
+      under: under,
+      rebase: (href) => href == 'lamp.png' ? '../lamp.png' : null,
+    );
+
+    test('a scene keeps nothing that clashes in one text', () {
+      expect(
+        inBook(
+          '# Title\n\nA word[^1], ![lamp](lamp.png "Lamp") and [x](https://x.y).'
+          '\n\nUnderlined\n---\n\n- item\n---\n\n[^1]: a note\n\n'
+          '```\n# not a title [^1]\n',
+        ),
+        '### Title\n\nA word[^3-1], ![lamp](../lamp.png "Lamp") and '
+        '[x](https://x.y).\n\n#### Underlined\n\n- item\n---\n\n'
+        '[^3-1]: a note\n\n```\n# not a title [^1]\n```',
+      );
+      expect(inBook('###### Deep', under: 3), '###### Deep');
+    });
+
+    late Directory root;
+    setUp(() => root = Directory.systemTemp.createTempSync('niman_book_'));
+    tearDown(() => root.deleteSync(recursive: true));
+
+    void write(String path, String text) =>
+        File(p.joinAll([root.path, ...path.split('/')]))
+          ..createSync(recursive: true)
+          ..writeAsStringSync(text);
+
+    String book({bool titles = false}) => bookTextOf((
+      root: root.path,
+      at: 'Tides/Tides.md',
+      front: '',
+      titles: titles,
+      pieces: [
+        (heading: '# Part', scene: null, title: ''),
+        (heading: '## One', scene: null, title: ''),
+        (heading: null, scene: 'Tides/Scenes/a.md', title: 'a'),
+        (heading: null, scene: 'Tides/Scenes/gone.md', title: 'gone'),
+        (heading: null, scene: 'Tides/Scenes/b.md', title: 'b'),
+        (heading: '## Two', scene: null, title: ''),
+        (heading: null, scene: 'Tides/Scenes/b.md', title: 'b'),
+      ],
+    ));
+
+    test('its scenes follow one another, set apart in a chapter', () {
+      write('Tides/Scenes/a.md', '---\ntype: scene\n---\nFirst.\n');
+      write('Tides/Scenes/b.md', 'See ![](pic.png), ![](other.png).\n');
+      write('Tides/Scenes/pic.png', 'x');
+      const b = 'See ![](Scenes/pic.png), ![](other.png).';
+      expect(
+        book(),
+        '# Part\n\n## One\n\nFirst.\n\n* * *\n\n$b\n\n## Two\n\n$b\n',
+      );
+      expect(book(titles: true), contains('## One\n\n### a\n\nFirst.\n'));
+    });
+
+    test('its file has what the project note says of it', () {
+      expect(
+        bookFront('---\ntitle: The Tides\ntype: project\n---\nText\n'),
+        '---\ntitle: The Tides\ntype: manuscript\n---\n',
+      );
+      expect(bookFront('Text'), '---\ntype: manuscript\n---\n');
+    });
+  });
+
   group('laid out on a whiteboard (#1619)', () {
     ResolvedNote note(String path) => ResolvedNote(
       note: Note(

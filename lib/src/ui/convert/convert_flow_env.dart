@@ -34,6 +34,7 @@ Future<ConvertEnv> convertEnvOf(
   required String? outsideFolder,
   required LinkSource? linkSource,
   required ConvertTodoSources? todoBlocks,
+  ConvertBook? book,
 }) async {
   final ops = session.ops!;
   final settings = session.librarySettings;
@@ -73,5 +74,6 @@ Future<ConvertEnv> convertEnvOf(
     saveFile: seams.saveExportFile,
     startFolder: exportStartFolder(await settings.exportFolder, root),
     outsideFolder: outsideFolder,
+    book: book,
   );
 }

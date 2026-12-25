@@ -6430,6 +6430,10 @@ final class CzechStrings extends Strings {
   @override
   String get overviewAlone => 'Postavy bez scény';
   @override
+  String get manuscriptSceneTitles => 'Názvy scén';
+  @override
+  String get manuscriptGone => 'Scény bez poznámky';
+  @override
   String get novelWhen => 'Kdy';
   @override
   String get novelPov => 'Úhel pohledu';

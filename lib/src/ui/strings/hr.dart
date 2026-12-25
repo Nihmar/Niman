@@ -6505,6 +6505,10 @@ final class CroatianStrings extends Strings {
   @override
   String get overviewAlone => 'Likovi bez prizora';
   @override
+  String get manuscriptSceneTitles => 'Naslovi prizora';
+  @override
+  String get manuscriptGone => 'Prizori bez bilješke';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Točka gledišta';

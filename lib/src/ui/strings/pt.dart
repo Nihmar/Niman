@@ -6479,6 +6479,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get overviewAlone => 'Personagens sem cena';
   @override
+  String get manuscriptSceneTitles => 'Títulos das cenas';
+  @override
+  String get manuscriptGone => 'Cenas sem nota';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Ponto de vista';

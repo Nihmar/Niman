@@ -6524,6 +6524,10 @@ final class SpanishStrings extends Strings {
   @override
   String get overviewAlone => 'Personajes sin escena';
   @override
+  String get manuscriptSceneTitles => 'Títulos de las escenas';
+  @override
+  String get manuscriptGone => 'Escenas sin nota';
+  @override
   String get novelWhen => 'Cuándo';
   @override
   String get novelPov => 'Punto de vista';

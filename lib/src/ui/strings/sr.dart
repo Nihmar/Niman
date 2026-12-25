@@ -6480,6 +6480,10 @@ final class SerbianStrings extends Strings {
   @override
   String get overviewAlone => 'Ликови без сцене';
   @override
+  String get manuscriptSceneTitles => 'Наслови сцена';
+  @override
+  String get manuscriptGone => 'Сцене без белешке';
+  @override
   String get novelWhen => 'Када';
   @override
   String get novelPov => 'Тачка гледишта';

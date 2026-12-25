@@ -29,7 +29,16 @@ import 'package:xml/xml_events.dart';
 
 /// One chapter of a note's book: its file's name (in the chapters' folder),
 /// its title and its body.
-typedef EpubNoteChapter = ({String file, String title, String body});
+///
+/// `part` is the title of the part it is in, '' for none, and `opens` says it
+/// is the part's own page (#1594).
+typedef EpubNoteChapter = ({
+  String file,
+  String title,
+  String body,
+  String part,
+  bool opens,
+});
 
 /// The file a note's one chapter is, when it is not cut.
 const String epubNoteFile = 'note.xhtml';
@@ -48,10 +57,17 @@ typedef _Tag = ({int start, int stop});
 /// The chapters [body] — a note's XHTML page body — is cut into; [title]
 /// names the page before the first one, or the one chapter of a note that is
 /// not cut.
+///
+/// The page of a [manuscript] (#1594) says where it is cut: a `#` is a part
+/// and a `##` a chapter, however many there are.
 List<EpubNoteChapter> splitEpubNoteChapters(
   String body, {
   required String title,
+  bool manuscript = false,
 }) {
+  final whole = [
+    (file: epubNoteFile, title: title, body: body, part: '', opens: false),
+  ];
   final List<_Heading> headings;
   final List<_Tag> tags;
   try {
@@ -59,21 +75,34 @@ List<EpubNoteChapter> splitEpubNoteChapters(
   } on XmlException {
     // A page the reader cannot follow stays whole: cutting it blind could
     // split an element.
-    return [(file: epubNoteFile, title: title, body: body)];
+    return whole;
   }
-  final level = chapterLevelOf([for (final h in headings) h.level]);
-  if (level == null) return [(file: epubNoteFile, title: title, body: body)];
+  final level = manuscript
+      ? 2
+      : chapterLevelOf([for (final h in headings) h.level]);
+  if (level == null) return whole;
 
   final chapters = [
     for (final h in headings)
-      if (h.level == level) h,
+      if (h.level == level || manuscript && h.level < level) h,
   ];
+  if (chapters.isEmpty) return whole;
   final opening = body.substring(0, chapters.first.at);
   final starts = <int>[if (opening.trim().isNotEmpty) 0];
   final titles = <String>[if (opening.trim().isNotEmpty) title];
+  final parts = <String>[if (opening.trim().isNotEmpty) ''];
+  final opens = <bool>[if (opening.trim().isNotEmpty) false];
   for (final chapter in chapters) {
     starts.add(chapter.at);
     titles.add(chapter.text.isEmpty ? title : chapter.text);
+    opens.add(manuscript && chapter.level < level);
+    parts.add(
+      opens.last
+          ? titles.last
+          : manuscript && parts.isNotEmpty
+          ? parts.last
+          : '',
+    );
   }
   final count = starts.length;
 
@@ -117,6 +146,8 @@ List<EpubNoteChapter> splitEpubNoteChapters(
       (
         file: _fileOf(i, count),
         title: titles[i],
+        part: parts[i],
+        opens: opens[i],
         body:
             (texts[i]..write(
                   body.substring(

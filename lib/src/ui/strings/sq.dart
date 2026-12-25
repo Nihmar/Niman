@@ -6465,6 +6465,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get overviewAlone => 'Personazhe pa skenë';
   @override
+  String get manuscriptSceneTitles => 'Titujt e skenave';
+  @override
+  String get manuscriptGone => 'Skena pa shënim';
+  @override
   String get novelWhen => 'Kur';
   @override
   String get novelPov => 'Këndvështrimi';

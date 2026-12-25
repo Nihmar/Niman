@@ -6557,6 +6557,10 @@ final class PolishStrings extends Strings {
   @override
   String get overviewAlone => 'Postacie bez sceny';
   @override
+  String get manuscriptSceneTitles => 'Tytuły scen';
+  @override
+  String get manuscriptGone => 'Sceny bez notatki';
+  @override
   String get novelWhen => 'Kiedy';
   @override
   String get novelPov => 'Punkt widzenia';

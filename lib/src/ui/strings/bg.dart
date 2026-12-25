@@ -6457,6 +6457,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get overviewAlone => 'Герои без сцена';
   @override
+  String get manuscriptSceneTitles => 'Заглавия на сцените';
+  @override
+  String get manuscriptGone => 'Сцени без бележка';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

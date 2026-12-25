@@ -13,10 +13,13 @@ import 'package:niman/src/core/files.dart' show pathInLibrary;
 import 'package:niman/src/core/settings/library_settings.dart'
     show wideBreakpoint;
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/frontmatter/note_kind.dart';
+import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/manuscript.dart';
+import 'package:niman/src/projects/project_book.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/ui/device_shape.dart';
@@ -25,6 +28,7 @@ import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/projects/manuscript/manuscript_actions.dart';
 import 'package:niman/src/ui/projects/manuscript/manuscript_dress.dart';
 import 'package:niman/src/ui/projects/manuscript/manuscript_list.dart';
+import 'package:niman/src/ui/projects/manuscript/manuscript_read.dart';
 import 'package:niman/src/ui/projects/manuscript/manuscript_rows.dart';
 import 'package:niman/src/ui/projects/manuscript/manuscript_scenes.dart';
 import 'package:niman/src/ui/projects/manuscript/not_placed.dart';
@@ -54,9 +58,9 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
   ManuscriptView _view = bookView;
   int _asked = 0;
 
-  /// Whether the list is shown where the columns could be: one answer for the
-  /// session, as the board one left it.
-  static bool _asList = false;
+  /// How the book is shown: one answer for the session, as the board one left
+  /// it. A phone has no columns, and shows the list for them.
+  static _Shown _shown = _Shown.columns;
 
   @override
   void initState() {
@@ -131,21 +135,26 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
         sheets: widget.host.projects,
         project: _project,
       );
-      final columns = wide && !_asList;
+      final shown = wide || _shown != _Shown.columns ? _shown : _Shown.list;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _bar(context, scenes, wide: wide),
+          _bar(context, scenes, shown, wide: wide),
           Expanded(
-            child: columns
-                ? _columns(scenes, actions)
-                : ManuscriptList(
-                    scenes: scenes,
-                    actions: actions,
-                    view: _view,
-                    onView: (view) => setState(() => _view = view),
-                    wide: wide,
-                  ),
+            child: switch (shown) {
+              _Shown.columns => _columns(scenes, actions),
+              _Shown.list => ManuscriptList(
+                scenes: scenes,
+                actions: actions,
+                view: _view,
+                onView: (view) => setState(() => _view = view),
+                wide: wide,
+              ),
+              _Shown.read => ManuscriptRead(
+                text: widget.text,
+                host: widget.host,
+              ),
+            },
           ),
         ],
       );
@@ -178,11 +187,13 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
   /// Columns or list, what the list is read by, and the words of the book.
   Widget _bar(
     BuildContext context,
-    ManuscriptScenes scenes, {
+    ManuscriptScenes scenes,
+    _Shown shown, {
     required bool wide,
   }) {
     final theme = Theme.of(context);
-    final list = !wide || _asList;
+    final list = shown == _Shown.list;
+    final reads = _project != null;
     final words = Text(
       AppStrings.wordCount(scenes.words),
       key: const Key('manuscript-words'),
@@ -195,22 +206,36 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
       child: Row(
         children: [
           if (wide)
-            SegmentedButton<bool>(
+            SegmentedButton<_Shown>(
               key: const Key('manuscript-mode'),
               showSelectedIcon: false,
               segments: [
                 ButtonSegment(
-                  value: false,
+                  value: _Shown.columns,
                   label: Text(AppStrings.manuscriptColumns),
                 ),
                 ButtonSegment(
-                  value: true,
+                  value: _Shown.list,
                   label: Text(AppStrings.manuscriptList),
                 ),
+                if (reads)
+                  ButtonSegment(
+                    value: _Shown.read,
+                    label: Text(AppStrings.noteModeRead),
+                  ),
               ],
-              selected: {_asList},
-              onSelectionChanged: (picked) =>
-                  setState(() => _asList = picked.single),
+              selected: {shown},
+              onSelectionChanged: (picked) => _show(picked.single),
+            )
+          else if (reads)
+            IconButton(
+              key: const Key('manuscript-reads'),
+              isSelected: shown == _Shown.read,
+              icon: const Icon(Icons.chrome_reader_mode_outlined),
+              selectedIcon: const Icon(Icons.chrome_reader_mode),
+              tooltip: AppStrings.noteModeRead,
+              onPressed: () =>
+                  _show(shown == _Shown.read ? _Shown.columns : _Shown.read),
             ),
           if (list) ...[
             if (wide) const SizedBox(width: 16),
@@ -238,11 +263,46 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
             const Spacer(),
           const SizedBox(width: 8),
           words,
+          if (shown == _Shown.read)
+            IconButton(
+              key: const Key('manuscript-scene-titles'),
+              isSelected: _titled,
+              icon: const Icon(Icons.title_outlined),
+              tooltip: AppStrings.manuscriptSceneTitles,
+              onPressed: () => widget.host.applyEdit(
+                _titled
+                    ? removeFrontmatterKey(widget.host.text, sceneTitlesKey)
+                    : setFrontmatterKey(
+                        widget.host.text,
+                        sceneTitlesKey,
+                        'true',
+                      ),
+              ),
+            ),
+          if (widget.host.projects?.convert case final convert? when reads)
+            IconButton(
+              key: const Key('manuscript-convert'),
+              icon: const Icon(Icons.transform_outlined),
+              tooltip: AppStrings.convertCommand,
+              onPressed: () {
+                final path = pathInLibrary(
+                  widget.host.libraryRoot,
+                  widget.host.notePath,
+                );
+                if (path != null) unawaited(convert(context, path));
+              },
+            ),
           const SizedBox(width: 8),
         ],
       ),
     );
   }
+
+  void _show(_Shown shown) => setState(() => _shown = shown);
+
+  bool get _titled =>
+      parseFrontmatter(widget.text)?.fields[sceneTitlesKey]?.firstOrNull ==
+      'true';
 
   Widget _orderMenu(BuildContext context) => PopupMenuButton<SceneKey>(
     key: const Key('manuscript-order'),
@@ -351,3 +411,6 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
     ),
   );
 }
+
+/// How the book is shown: its chapters in columns, a list, or its text.
+enum _Shown { columns, list, read }

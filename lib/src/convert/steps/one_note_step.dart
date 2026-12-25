@@ -2,6 +2,8 @@
 /// note's export is, and written where it is told.
 library;
 
+import 'dart:convert';
+
 import 'package:niman/src/convert/convert_env.dart';
 import 'package:niman/src/convert/convert_reasons.dart';
 import 'package:niman/src/convert/convert_report.dart';
@@ -36,6 +38,10 @@ final class OneNoteStep implements ConvertStep {
   Future<ConvertStepResult> run(ConvertStepHost host) async {
     host.progress(0, 1, spec.path);
     final ConvertBuilt? built;
+    final book = switch (env.book) {
+      final book? when book.note == spec.path => book,
+      _ => null,
+    };
     try {
       // Only the build is tried again when a pause cut it short: the system's
       // save dialog may itself send the app away, and asking to save again
@@ -44,10 +50,12 @@ final class OneNoteStep implements ConvertStep {
         host,
         () => env.builder.build(
           format: spec.format.export,
-          path: spec.path,
+          path: book?.at ?? spec.path,
           root: env.root,
-          readText: () => env.readNote(spec.path),
-          readBytes: () => env.readNoteBytes(spec.path),
+          readText: () async => book?.text ?? await env.readNote(spec.path),
+          readBytes: () async => book == null
+              ? await env.readNoteBytes(spec.path)
+              : utf8.encode(book.text),
           isCancelled: () => _stopped,
           onPdfProgress: (report) =>
               host.progress(0, 1, spec.path, part: pdfPart(report)),

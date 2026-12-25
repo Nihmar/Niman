@@ -242,6 +242,26 @@ What a scene says of itself is what its type declares with `show: list` or
 Every action is one edit of the note, and one undo. Two devices that move
 different scenes merge as two edits of a text do.
 
+### Reading and converting the book
+
+**Read**, beside *Columns* and *List* — a button on a phone — shows the book as
+a reader finds it: the parts, the chapters, and the scenes one after the other,
+set apart by a break. **Convert…**, at the end of the same bar and in the menu of
+the Manuscript, makes that text an EPUB, a PDF, an HTML page or one Markdown
+file, named as the project. What you read and what you convert are the same text.
+
+- The properties of the scenes are left out, and so are the lines of the
+  Manuscript that are no scenes: they are notes to yourself.
+- The title, the author, the language and the cover are those of the
+  [project note](#the-project-note): the keys are the ones of
+  [any book you make](export.md).
+- The names of the scenes are not in the book. The button **Scene titles**, in
+  *Read*, puts them in, and writes `scene_titles: true` in the Manuscript.
+- A heading inside a scene goes under its chapter; the footnotes of two scenes
+  do not mix; pictures and links beside a scene are found from the book.
+- Before converting, the scenes in no chapter and the lines whose note is gone
+  are named, and you say whether to go on without them.
+
 A mistake in a declaration is underlined in the template as the others are, with
 [the hint](templates.md#checking-a-template) that says what is wrong. Until it is
 right the notes keep their ordinary properties.

@@ -6550,6 +6550,10 @@ final class RomanianStrings extends Strings {
   @override
   String get overviewAlone => 'Personaje în nicio scenă';
   @override
+  String get manuscriptSceneTitles => 'Titlurile scenelor';
+  @override
+  String get manuscriptGone => 'Scene fără notă';
+  @override
   String get novelWhen => 'Când';
   @override
   String get novelPov => 'Punct de vedere';

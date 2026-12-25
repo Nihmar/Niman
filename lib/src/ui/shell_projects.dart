@@ -43,6 +43,7 @@ final class ShellProjects {
     required this.openFile,
     required this.saveOpen,
     required this.tasks,
+    required this.convert,
     required this.context,
     required this.mounted,
   });
@@ -64,6 +65,9 @@ final class ShellProjects {
 
   /// The library's tasks; null with the Todo feature off.
   final NoteTasksHost? Function() tasks;
+
+  /// Converts the note at a path, asking what to.
+  final Future<void> Function(BuildContext context, String path) convert;
 
   /// Where the dialogs open.
   final BuildContext Function() context;
@@ -243,6 +247,7 @@ final class ShellProjects {
     linkTo: linkTo,
     openNote: openFile,
     tasks: tasks,
+    convert: convert,
   );
 
   /// Asks for a note of [project] that [field] can link to, or makes one

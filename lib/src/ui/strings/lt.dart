@@ -6499,6 +6499,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get overviewAlone => 'Veikėjai be scenos';
   @override
+  String get manuscriptSceneTitles => 'Scenų pavadinimai';
+  @override
+  String get manuscriptGone => 'Scenos be užrašo';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Požiūrio taškas';

@@ -6390,6 +6390,10 @@ final class LatvianStrings extends Strings {
   @override
   String get overviewAlone => 'Tēli bez ainas';
   @override
+  String get manuscriptSceneTitles => 'Ainu virsraksti';
+  @override
+  String get manuscriptGone => 'Ainas bez piezīmes';
+  @override
   String get novelWhen => 'Kad';
   @override
   String get novelPov => 'Skatpunkts';

@@ -6502,6 +6502,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get overviewAlone => 'Персанажы без сцэн';
   @override
+  String get manuscriptSceneTitles => 'Назвы сцэн';
+  @override
+  String get manuscriptGone => 'Сцэны без нататкі';
+  @override
   String get novelWhen => 'Калі';
   @override
   String get novelPov => 'Пункт гледжання';

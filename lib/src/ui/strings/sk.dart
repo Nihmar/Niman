@@ -6454,6 +6454,10 @@ final class SlovakStrings extends Strings {
   @override
   String get overviewAlone => 'Postavy bez scény';
   @override
+  String get manuscriptSceneTitles => 'Názvy scén';
+  @override
+  String get manuscriptGone => 'Scény bez poznámky';
+  @override
   String get novelWhen => 'Kedy';
   @override
   String get novelPov => 'Uhol pohľadu';

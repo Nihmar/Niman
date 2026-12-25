@@ -6571,6 +6571,10 @@ final class GermanStrings extends Strings {
   @override
   String get overviewAlone => 'Figuren in keiner Szene';
   @override
+  String get manuscriptSceneTitles => 'Szenentitel';
+  @override
+  String get manuscriptGone => 'Szenen ohne Notiz';
+  @override
   String get novelWhen => 'Wann';
   @override
   String get novelPov => 'Perspektive';

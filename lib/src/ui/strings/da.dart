@@ -6397,6 +6397,10 @@ final class DanishStrings extends Strings {
   @override
   String get overviewAlone => 'Figurer uden scene';
   @override
+  String get manuscriptSceneTitles => 'Scenetitler';
+  @override
+  String get manuscriptGone => 'Scener uden note';
+  @override
   String get novelWhen => 'Hvornår';
   @override
   String get novelPov => 'Synsvinkel';

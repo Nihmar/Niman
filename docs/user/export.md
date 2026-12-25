@@ -243,6 +243,8 @@ several notes, and **How** says what they become:
   single note's export. In an EPUB a link to another note stays text. Loose
   files are the notes only: attachments are not copied. A name already taken
   gets the next free one; nothing is overwritten.
+- The **Manuscript** of a [project](projects.md#reading-and-converting-the-book)
+  is converted as its book: its scenes, in its order.
 - **One book** (EPUB only) — the folder or the selection as **one book**: every
   Markdown note is a chapter, in name order (below), with a table of contents —
   nested by folder: a folder is an entry with its chapters under it, and a

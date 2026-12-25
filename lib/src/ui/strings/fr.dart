@@ -6632,6 +6632,10 @@ final class FrenchStrings extends Strings {
   @override
   String get overviewAlone => 'Personnages sans scène';
   @override
+  String get manuscriptSceneTitles => 'Titres des scènes';
+  @override
+  String get manuscriptGone => 'Scènes sans note';
+  @override
   String get novelWhen => 'Quand';
   @override
   String get novelPov => 'Point de vue';

@@ -349,6 +349,8 @@ final class ShellTabBodies {
         controller.librarySettings.features.value.isOn(LibraryFeature.todo)
         ? tasks.notes
         : null,
+    convert: (context, path) =>
+        treeMenus.convert.convertPicks(context, [(path: path, isDir: false)]),
     context: context,
     mounted: mounted,
   );

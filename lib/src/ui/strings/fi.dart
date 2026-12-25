@@ -6465,6 +6465,10 @@ final class FinnishStrings extends Strings {
   @override
   String get overviewAlone => 'Hahmot ilman kohtausta';
   @override
+  String get manuscriptSceneTitles => 'Kohtausten otsikot';
+  @override
+  String get manuscriptGone => 'Kohtaukset ilman muistiinpanoa';
+  @override
   String get novelWhen => 'Milloin';
   @override
   String get novelPov => 'Näkökulma';

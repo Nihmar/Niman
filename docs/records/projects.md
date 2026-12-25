@@ -315,6 +315,26 @@ frontmatter is left out, and the metadata comes from the project note. The two
 are built from the same assembly, so what is read is what is exported. PDF and
 HTML follow from it.
 
+### As built: the book (#1594, 2026-12-25)
+
+- **The assembly is a Markdown text.** The scenes are joined into one
+  (`bookTextOf`), and the reader and every format of *Convert…* take it as they
+  take a note. So no exporter knows of projects, *One book* keeps its folders,
+  and the two promised to be the same are one string.
+- **What would clash in one text is made the scene's own**: headings go under
+  the chapter's, footnotes get the scene's number, an open fence is closed, a
+  relative link that names a file is written against the book's note.
+- **Converting the Manuscript's note converts the book**, wherever it is asked
+  from; there is no second command. Its raw lines are in the note's text.
+- **The scene titles**: no, with a switch, as proposed. It is `scene_titles:` in
+  the Manuscript, so reading and converting cannot disagree.
+- **Parts are in the EPUB's contents**, their chapters under them. A manuscript
+  is cut at every `#` and `##`; an ordinary note still at the level that repeats.
+- *Read* makes the whole text at once, off the UI isolate, and the reader lays
+  out what is on screen, as for any long note. The plan had the notes read as
+  they came on screen; that would have been a second reader.
+- The lines that are no scenes are not in the book: they are the writer's notes.
+
 ## Phase 2: the timeline
 
 **Story dates and calendars (#1595).** `when: 312-08-17` is year, month and

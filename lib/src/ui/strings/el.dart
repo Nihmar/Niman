@@ -6636,6 +6636,10 @@ final class GreekStrings extends Strings {
   @override
   String get overviewAlone => 'Χαρακτήρες χωρίς σκηνή';
   @override
+  String get manuscriptSceneTitles => 'Τίτλοι σκηνών';
+  @override
+  String get manuscriptGone => 'Σκηνές χωρίς σημείωση';
+  @override
   String get novelWhen => 'Πότε';
   @override
   String get novelPov => 'Οπτική γωνία';

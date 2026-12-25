@@ -22,6 +22,7 @@ final class ProjectSheets {
     required this.linkTo,
     required this.openNote,
     this.tasks,
+    this.convert,
   });
 
   /// The projects.
@@ -55,6 +56,9 @@ final class ProjectSheets {
   /// The tasks of the library, for the ones of a project (#1593); null with
   /// none to show.
   final NoteTasksHost? Function()? tasks;
+
+  /// Asks what to make of the note at a path, and converts it (#1594).
+  final Future<void> Function(BuildContext context, String path)? convert;
 
   /// Rewrites the note at [path], which need not be open, as a rename rewrites
   /// a link in it: [flushOpen] saves what the open notes have not, and the text

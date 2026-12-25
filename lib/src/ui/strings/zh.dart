@@ -5740,6 +5740,10 @@ final class ChineseStrings extends Strings {
   @override
   String get overviewAlone => '未出场的人物';
   @override
+  String get manuscriptSceneTitles => '场景标题';
+  @override
+  String get manuscriptGone => '笔记已不存在的场景';
+  @override
   String get novelWhen => '时间';
   @override
   String get novelPov => '视角';

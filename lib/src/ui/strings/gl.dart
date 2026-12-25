@@ -6475,6 +6475,10 @@ final class GalicianStrings extends Strings {
   @override
   String get overviewAlone => 'Personaxes sen escena';
   @override
+  String get manuscriptSceneTitles => 'Títulos das escenas';
+  @override
+  String get manuscriptGone => 'Escenas sen nota';
+  @override
   String get novelWhen => 'Cando';
   @override
   String get novelPov => 'Punto de vista';

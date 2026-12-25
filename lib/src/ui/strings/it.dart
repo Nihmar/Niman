@@ -6494,6 +6494,10 @@ final class ItalianStrings extends Strings {
   @override
   String get overviewAlone => 'Personaggi in nessuna scena';
   @override
+  String get manuscriptSceneTitles => 'Titoli delle scene';
+  @override
+  String get manuscriptGone => 'Scene senza più la nota';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Punto di vista';

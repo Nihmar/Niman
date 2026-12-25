@@ -6491,6 +6491,10 @@ final class BosnianStrings extends Strings {
   @override
   String get overviewAlone => 'Likovi bez scene';
   @override
+  String get manuscriptSceneTitles => 'Naslovi scena';
+  @override
+  String get manuscriptGone => 'Scene bez bilješke';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Tačka gledišta';

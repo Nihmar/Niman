@@ -6529,6 +6529,10 @@ final class CatalanStrings extends Strings {
   @override
   String get overviewAlone => 'Personatges sense escena';
   @override
+  String get manuscriptSceneTitles => 'Títols de les escenes';
+  @override
+  String get manuscriptGone => 'Escenes sense nota';
+  @override
   String get novelWhen => 'Quan';
   @override
   String get novelPov => 'Punt de vista';

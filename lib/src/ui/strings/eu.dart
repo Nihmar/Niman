@@ -6509,6 +6509,10 @@ final class BasqueStrings extends Strings {
   @override
   String get overviewAlone => 'Eszenarik gabeko pertsonaiak';
   @override
+  String get manuscriptSceneTitles => 'Eszenen izenburuak';
+  @override
+  String get manuscriptGone => 'Oharrik gabeko eszenak';
+  @override
   String get novelWhen => 'Noiz';
   @override
   String get novelPov => 'Ikuspuntua';

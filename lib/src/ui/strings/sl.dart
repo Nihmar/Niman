@@ -6451,6 +6451,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get overviewAlone => 'Liki brez prizora';
   @override
+  String get manuscriptSceneTitles => 'Naslovi prizorov';
+  @override
+  String get manuscriptGone => 'Prizori brez zapiska';
+  @override
   String get novelWhen => 'Kdaj';
   @override
   String get novelPov => 'Zorni kot';

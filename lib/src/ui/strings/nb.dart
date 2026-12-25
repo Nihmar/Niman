@@ -6408,6 +6408,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get overviewAlone => 'Figurer uten scene';
   @override
+  String get manuscriptSceneTitles => 'Scenetitler';
+  @override
+  String get manuscriptGone => 'Scener uten notat';
+  @override
   String get novelWhen => 'Når';
   @override
   String get novelPov => 'Synsvinkel';

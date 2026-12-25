@@ -6477,6 +6477,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get overviewAlone => 'Ликови без сцена';
   @override
+  String get manuscriptSceneTitles => 'Наслови на сцените';
+  @override
+  String get manuscriptGone => 'Сцени без белешка';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

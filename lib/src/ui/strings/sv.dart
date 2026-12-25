@@ -6460,6 +6460,10 @@ final class SwedishStrings extends Strings {
   @override
   String get overviewAlone => 'Karaktärer utan scen';
   @override
+  String get manuscriptSceneTitles => 'Scentitlar';
+  @override
+  String get manuscriptGone => 'Scener utan anteckning';
+  @override
   String get novelWhen => 'När';
   @override
   String get novelPov => 'Perspektiv';

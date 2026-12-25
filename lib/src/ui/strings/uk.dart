@@ -6504,6 +6504,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get overviewAlone => 'Персонажі без сцен';
   @override
+  String get manuscriptSceneTitles => 'Назви сцен';
+  @override
+  String get manuscriptGone => 'Сцени без нотатки';
+  @override
   String get novelWhen => 'Коли';
   @override
   String get novelPov => 'Точка зору';

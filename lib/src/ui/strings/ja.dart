@@ -5864,6 +5864,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get overviewAlone => 'シーンに登場しない人物';
   @override
+  String get manuscriptSceneTitles => 'シーンの見出し';
+  @override
+  String get manuscriptGone => 'ノートがないシーン';
+  @override
   String get novelWhen => 'いつ';
   @override
   String get novelPov => '視点';

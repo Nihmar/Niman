@@ -3411,6 +3411,10 @@ abstract base class Strings {
   String get overviewChecks;
   String get overviewLoose;
   String get overviewAlone;
+
+  /// The book of a project (#1594).
+  String get manuscriptSceneTitles;
+  String get manuscriptGone;
   String get novelWhen;
   String get novelPov;
   String get novelStatus;

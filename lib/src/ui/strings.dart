@@ -3074,6 +3074,8 @@ final class AppStrings {
   static String get overviewChecks => _s.overviewChecks;
   static String get overviewLoose => _s.overviewLoose;
   static String get overviewAlone => _s.overviewAlone;
+  static String get manuscriptSceneTitles => _s.manuscriptSceneTitles;
+  static String get manuscriptGone => _s.manuscriptGone;
   static String get novelWhen => _s.novelWhen;
   static String get novelPov => _s.novelPov;
   static String get novelStatus => _s.novelStatus;

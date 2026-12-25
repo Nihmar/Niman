@@ -6344,6 +6344,10 @@ final class HindiStrings extends Strings {
   @override
   String get overviewAlone => 'बिना दृश्य के पात्र';
   @override
+  String get manuscriptSceneTitles => 'दृश्यों के शीर्षक';
+  @override
+  String get manuscriptGone => 'बिना नोट के दृश्य';
+  @override
   String get novelWhen => 'कब';
   @override
   String get novelPov => 'दृष्टिकोण';
