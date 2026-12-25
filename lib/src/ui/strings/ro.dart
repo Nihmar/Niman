@@ -6554,6 +6554,48 @@ final class RomanianStrings extends Strings {
   @override
   String get manuscriptGone => 'Scene fără notă';
   @override
+  String get storyRealCalendar => 'Calendar real';
+  @override
+  String get storyNewCalendar => 'Calendar nou';
+  @override
+  String get storyMainCalendar => 'Calendar principal';
+  @override
+  String get storyMakeMain => 'Fă-l calendarul principal';
+  @override
+  String get storyOtherCalendar =>
+      'Un mod de a citi o dată și de a o scrie: notele o păstrează pe cea a '
+      'calendarului principal.';
+  @override
+  String get storyMonths => 'Luni';
+  @override
+  String get storyAddMonth => 'Adaugă o lună';
+  @override
+  String get storyMonthBroken => 'Lipsește numărul de zile';
+  @override
+  String get storyDays => 'Zile';
+  @override
+  String get storyWeek => 'Zilele săptămânii';
+  @override
+  String get storyEra => 'După an';
+  @override
+  String get storyEraBefore => 'Înainte de primul an';
+  @override
+  String get storyFirstDay => 'Prima lui zi cade pe';
+  @override
+  String get storySharedDay => 'Indică o zi comună';
+  @override
+  String get storySameDays => 'Aceleași zile, în ambele';
+  @override
+  String get storyTime => 'Oră';
+  @override
+  String get storyOutside => 'Date pe care calendarul nu le are';
+  @override
+  String get storyDatesMoved => 'Aceste date ar însemna altă zi';
+  @override
+  String get storyDatesLeave => 'Lasă datele';
+  @override
+  String get storyDatesMove => 'Mută datele';
+  @override
   String get novelWhen => 'Când';
   @override
   String get novelPov => 'Punct de vedere';

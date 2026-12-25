@@ -11,6 +11,7 @@ import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/projects/story_notes.dart';
 import 'package:niman/src/templates/insertion.dart' show insertableText;
 import 'package:niman/src/whiteboard/whiteboard_outline.dart'
     show whiteboardTextLines;
@@ -31,6 +32,7 @@ final class ProjectOverview {
     this.characters = const [],
     this.loose = const [],
     this.alone = const [],
+    this.outside = const [],
   });
 
   /// The project.
@@ -69,6 +71,9 @@ final class ProjectOverview {
 
   /// The characters no scene names.
   final List<TypedNote> alone;
+
+  /// The notes with a date its calendar does not have.
+  final List<TypedNote> outside;
 
   /// The words the project aims at, `goal:`; null for none.
   int? get goal => switch (int.tryParse(note?.first('goal') ?? '')) {
@@ -125,6 +130,7 @@ Future<ProjectOverview> readProjectOverview(
             ? byScenes
             : a.note.name.toLowerCase().compareTo(b.note.name.toLowerCase());
       });
+  final calendars = await state.calendarsOf(project);
   return ProjectOverview(
     project: project,
     note: notes.where((note) => note.path == project.notePath).firstOrNull,
@@ -148,6 +154,15 @@ Future<ProjectOverview> readProjectOverview(
       for (final (:note, :scenes) in characters)
         if (scenes == 0) note,
     ],
+    outside: {
+      for (final (:note, :date, field: _, written: _) in storyDatesOf(
+        notes,
+        await state.templatesOf(project),
+      ))
+        // The main calendar starts where it starts.
+        if (note.path != calendars.named)
+          if (date == null || calendars.main.dayOf(date) == null) note,
+    }.toList(),
   );
 }
 

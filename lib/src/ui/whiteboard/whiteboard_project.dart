@@ -16,7 +16,9 @@ import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/ui/projects/sheet_field_row.dart' show sheetLinkName;
+import 'package:niman/src/ui/projects/story/story_text.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/whiteboard/whiteboard_note_content.dart';
 
@@ -42,6 +44,7 @@ final class WhiteboardProject extends ChangeNotifier {
   Map<String, List<ProjectField>> _shown = const {};
   Map<String, ScenePlace> _places = const {};
   Map<String, int> _scenes = const {};
+  StoryCalendar _calendar = const StoryCalendar.real();
   Future<void>? _reading;
   int _asked = 0;
   bool _disposed = false;
@@ -91,6 +94,7 @@ final class WhiteboardProject extends ChangeNotifier {
     final templates = await state.templatesOf(project);
     final places = await state.placesOf(project);
     final scenes = await state.scenesByNoteOf(project);
+    final calendars = await state.calendarsOf(project);
     if (_disposed || asked != _asked) return;
     _project = project;
     _templates = templates;
@@ -103,6 +107,7 @@ final class WhiteboardProject extends ChangeNotifier {
         ],
     };
     _places = places;
+    _calendar = calendars.main;
     _scenes = {
       for (final MapEntry(:key, :value) in scenes.entries) key: value.length,
     };
@@ -149,7 +154,8 @@ final class WhiteboardProject extends ChangeNotifier {
         if ([
               for (final value
                   in note.fields[field.key.toLowerCase()] ?? const <String>[])
-                if (value.trim().isNotEmpty) sheetLinkName(value),
+                if (value.trim().isNotEmpty)
+                  storyFieldText(_calendar, field, sheetLinkName(value)),
             ]
             case final values when values.isNotEmpty)
           (name: field.label, value: values.join(', ')),

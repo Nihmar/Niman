@@ -6360,6 +6360,48 @@ final class EstonianStrings extends Strings {
   @override
   String get manuscriptGone => 'Stseenid ilma märkmeta';
   @override
+  String get storyRealCalendar => 'Päris kalender';
+  @override
+  String get storyNewCalendar => 'Uus kalender';
+  @override
+  String get storyMainCalendar => 'Põhikalender';
+  @override
+  String get storyMakeMain => 'Tee põhikalendriks';
+  @override
+  String get storyOtherCalendar =>
+      'Viis kuupäeva lugeda ja kirjutada: märkmed hoiavad põhikalendri '
+      'kuupäeva.';
+  @override
+  String get storyMonths => 'Kuud';
+  @override
+  String get storyAddMonth => 'Lisa kuu';
+  @override
+  String get storyMonthBroken => 'Päevade arv puudub';
+  @override
+  String get storyDays => 'Päevad';
+  @override
+  String get storyWeek => 'Nädalapäevad';
+  @override
+  String get storyEra => 'Aasta järel';
+  @override
+  String get storyEraBefore => 'Enne esimest aastat';
+  @override
+  String get storyFirstDay => 'Selle esimene päev on';
+  @override
+  String get storySharedDay => 'Anna ühine päev';
+  @override
+  String get storySameDays => 'Samad päevad mõlemas';
+  @override
+  String get storyTime => 'Kellaaeg';
+  @override
+  String get storyOutside => 'Kuupäevad, mida kalendris pole';
+  @override
+  String get storyDatesMoved => 'Need kuupäevad tähendaksid teist päeva';
+  @override
+  String get storyDatesLeave => 'Jäta kuupäevad';
+  @override
+  String get storyDatesMove => 'Nihuta kuupäevad';
+  @override
   String get novelWhen => 'Millal';
   @override
   String get novelPov => 'Vaatepunkt';

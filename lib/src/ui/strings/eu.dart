@@ -6513,6 +6513,48 @@ final class BasqueStrings extends Strings {
   @override
   String get manuscriptGone => 'Oharrik gabeko eszenak';
   @override
+  String get storyRealCalendar => 'Benetako egutegia';
+  @override
+  String get storyNewCalendar => 'Egutegi berria';
+  @override
+  String get storyMainCalendar => 'Egutegi nagusia';
+  @override
+  String get storyMakeMain => 'Egin egutegi nagusi';
+  @override
+  String get storyOtherCalendar =>
+      'Data bat irakurtzeko eta idazteko modu bat: oharrek egutegi nagusikoa '
+      'gordetzen dute.';
+  @override
+  String get storyMonths => 'Hilabeteak';
+  @override
+  String get storyAddMonth => 'Gehitu hilabete bat';
+  @override
+  String get storyMonthBroken => 'Egun kopurua falta da';
+  @override
+  String get storyDays => 'Egunak';
+  @override
+  String get storyWeek => 'Asteko egunak';
+  @override
+  String get storyEra => 'Urtearen ondoren';
+  @override
+  String get storyEraBefore => 'Lehen urtearen aurretik';
+  @override
+  String get storyFirstDay => 'Lehen eguna noiz den';
+  @override
+  String get storySharedDay => 'Adierazi bien egun komun bat';
+  @override
+  String get storySameDays => 'Egun berak, bietan';
+  @override
+  String get storyTime => 'Ordua';
+  @override
+  String get storyOutside => 'Egutegiak ez dituen datak';
+  @override
+  String get storyDatesMoved => 'Data hauek beste egun bat adieraziko lukete';
+  @override
+  String get storyDatesLeave => 'Utzi datak';
+  @override
+  String get storyDatesMove => 'Mugitu datak';
+  @override
   String get novelWhen => 'Noiz';
   @override
   String get novelPov => 'Ikuspuntua';

@@ -6348,6 +6348,47 @@ final class HindiStrings extends Strings {
   @override
   String get manuscriptGone => 'बिना नोट के दृश्य';
   @override
+  String get storyRealCalendar => 'असली कैलेंडर';
+  @override
+  String get storyNewCalendar => 'नया कैलेंडर';
+  @override
+  String get storyMainCalendar => 'मुख्य कैलेंडर';
+  @override
+  String get storyMakeMain => 'इसे मुख्य कैलेंडर बनाएँ';
+  @override
+  String get storyOtherCalendar =>
+      'तारीख पढ़ने और लिखने का एक तरीका: नोट मुख्य कैलेंडर की तारीख रखते हैं।';
+  @override
+  String get storyMonths => 'महीने';
+  @override
+  String get storyAddMonth => 'महीना जोड़ें';
+  @override
+  String get storyMonthBroken => 'दिनों की संख्या नहीं है';
+  @override
+  String get storyDays => 'दिन';
+  @override
+  String get storyWeek => 'सप्ताह के दिन';
+  @override
+  String get storyEra => 'वर्ष के बाद';
+  @override
+  String get storyEraBefore => 'पहले वर्ष से पहले';
+  @override
+  String get storyFirstDay => 'इसका पहला दिन पड़ता है';
+  @override
+  String get storySharedDay => 'दोनों का एक साझा दिन बताएँ';
+  @override
+  String get storySameDays => 'वही दिन, दोनों में';
+  @override
+  String get storyTime => 'समय';
+  @override
+  String get storyOutside => 'तारीखें जो कैलेंडर में नहीं हैं';
+  @override
+  String get storyDatesMoved => 'ये तारीखें किसी और दिन की हो जाएँगी';
+  @override
+  String get storyDatesLeave => 'तारीखें रहने दें';
+  @override
+  String get storyDatesMove => 'तारीखें बदलें';
+  @override
   String get novelWhen => 'कब';
   @override
   String get novelPov => 'दृष्टिकोण';

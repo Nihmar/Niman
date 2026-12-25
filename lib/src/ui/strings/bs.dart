@@ -6495,6 +6495,48 @@ final class BosnianStrings extends Strings {
   @override
   String get manuscriptGone => 'Scene bez bilješke';
   @override
+  String get storyRealCalendar => 'Stvarni kalendar';
+  @override
+  String get storyNewCalendar => 'Novi kalendar';
+  @override
+  String get storyMainCalendar => 'Glavni kalendar';
+  @override
+  String get storyMakeMain => 'Postavi kao glavni kalendar';
+  @override
+  String get storyOtherCalendar =>
+      'Način čitanja i upisivanja datuma: bilješke zadržavaju datum glavnog '
+      'kalendara.';
+  @override
+  String get storyMonths => 'Mjeseci';
+  @override
+  String get storyAddMonth => 'Dodaj mjesec';
+  @override
+  String get storyMonthBroken => 'Nedostaje broj dana';
+  @override
+  String get storyDays => 'Dani';
+  @override
+  String get storyWeek => 'Dani u sedmici';
+  @override
+  String get storyEra => 'Nakon godine';
+  @override
+  String get storyEraBefore => 'Prije prve godine';
+  @override
+  String get storyFirstDay => 'Njegov prvi dan pada na';
+  @override
+  String get storySharedDay => 'Navedi zajednički dan';
+  @override
+  String get storySameDays => 'Isti dani u oba';
+  @override
+  String get storyTime => 'Vrijeme';
+  @override
+  String get storyOutside => 'Datumi kojih kalendar nema';
+  @override
+  String get storyDatesMoved => 'Ovi datumi bi značili drugi dan';
+  @override
+  String get storyDatesLeave => 'Ostavi datume';
+  @override
+  String get storyDatesMove => 'Pomjeri datume';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Tačka gledišta';

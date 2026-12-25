@@ -6506,6 +6506,48 @@ final class BelarusianStrings extends Strings {
   @override
   String get manuscriptGone => 'Сцэны без нататкі';
   @override
+  String get storyRealCalendar => 'Сапраўдны каляндар';
+  @override
+  String get storyNewCalendar => 'Новы каляндар';
+  @override
+  String get storyMainCalendar => 'Асноўны каляндар';
+  @override
+  String get storyMakeMain => 'Зрабіць асноўным календаром';
+  @override
+  String get storyOtherCalendar =>
+      'Спосаб чытаць і ўводзіць дату: нататкі захоўваюць дату асноўнага '
+      'календара.';
+  @override
+  String get storyMonths => 'Месяцы';
+  @override
+  String get storyAddMonth => 'Дадаць месяц';
+  @override
+  String get storyMonthBroken => 'Няма колькасці дзён';
+  @override
+  String get storyDays => 'Дні';
+  @override
+  String get storyWeek => 'Дні тыдня';
+  @override
+  String get storyEra => 'Пасля года';
+  @override
+  String get storyEraBefore => 'Да першага года';
+  @override
+  String get storyFirstDay => 'Яго першы дзень прыпадае на';
+  @override
+  String get storySharedDay => 'Указаць агульны дзень';
+  @override
+  String get storySameDays => 'Тыя ж дні ў абодвух';
+  @override
+  String get storyTime => 'Час';
+  @override
+  String get storyOutside => 'Даты, якіх няма ў календары';
+  @override
+  String get storyDatesMoved => 'Гэтыя даты азначалі б іншы дзень';
+  @override
+  String get storyDatesLeave => 'Пакінуць даты';
+  @override
+  String get storyDatesMove => 'Перанесці даты';
+  @override
   String get novelWhen => 'Калі';
   @override
   String get novelPov => 'Пункт гледжання';

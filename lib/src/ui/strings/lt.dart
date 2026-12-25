@@ -6503,6 +6503,48 @@ final class LithuanianStrings extends Strings {
   @override
   String get manuscriptGone => 'Scenos be užrašo';
   @override
+  String get storyRealCalendar => 'Tikrasis kalendorius';
+  @override
+  String get storyNewCalendar => 'Naujas kalendorius';
+  @override
+  String get storyMainCalendar => 'Pagrindinis kalendorius';
+  @override
+  String get storyMakeMain => 'Padaryti pagrindiniu kalendoriumi';
+  @override
+  String get storyOtherCalendar =>
+      'Būdas skaityti ir rašyti datą: užrašuose lieka pagrindinio kalendoriaus '
+      'data.';
+  @override
+  String get storyMonths => 'Mėnesiai';
+  @override
+  String get storyAddMonth => 'Pridėti mėnesį';
+  @override
+  String get storyMonthBroken => 'Trūksta dienų skaičiaus';
+  @override
+  String get storyDays => 'Dienos';
+  @override
+  String get storyWeek => 'Savaitės dienos';
+  @override
+  String get storyEra => 'Po metų';
+  @override
+  String get storyEraBefore => 'Prieš pirmuosius metus';
+  @override
+  String get storyFirstDay => 'Pirmoji jo diena yra';
+  @override
+  String get storySharedDay => 'Nurodyti bendrą dieną';
+  @override
+  String get storySameDays => 'Tos pačios dienos abiejuose';
+  @override
+  String get storyTime => 'Laikas';
+  @override
+  String get storyOutside => 'Datos, kurių kalendoriuje nėra';
+  @override
+  String get storyDatesMoved => 'Šios datos reikštų kitą dieną';
+  @override
+  String get storyDatesLeave => 'Palikti datas';
+  @override
+  String get storyDatesMove => 'Perkelti datas';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Požiūrio taškas';

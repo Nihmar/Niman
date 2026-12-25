@@ -6575,6 +6575,49 @@ final class GermanStrings extends Strings {
   @override
   String get manuscriptGone => 'Szenen ohne Notiz';
   @override
+  String get storyRealCalendar => 'Realer Kalender';
+  @override
+  String get storyNewCalendar => 'Neuer Kalender';
+  @override
+  String get storyMainCalendar => 'Hauptkalender';
+  @override
+  String get storyMakeMain => 'Zum Hauptkalender machen';
+  @override
+  String get storyOtherCalendar =>
+      'Eine Art, ein Datum zu lesen und einzugeben: Die Notizen behalten das '
+      'des Hauptkalenders.';
+  @override
+  String get storyMonths => 'Monate';
+  @override
+  String get storyAddMonth => 'Monat hinzufügen';
+  @override
+  String get storyMonthBroken => 'Anzahl der Tage fehlt';
+  @override
+  String get storyDays => 'Tage';
+  @override
+  String get storyWeek => 'Wochentage';
+  @override
+  String get storyEra => 'Nach dem Jahr';
+  @override
+  String get storyEraBefore => 'Vor dem ersten Jahr';
+  @override
+  String get storyFirstDay => 'Sein erster Tag fällt auf';
+  @override
+  String get storySharedDay => 'Einen gemeinsamen Tag angeben';
+  @override
+  String get storySameDays => 'Dieselben Tage in beiden';
+  @override
+  String get storyTime => 'Uhrzeit';
+  @override
+  String get storyOutside => 'Daten, die es im Kalender nicht gibt';
+  @override
+  String get storyDatesMoved =>
+      'Diese Daten würden einen anderen Tag bezeichnen';
+  @override
+  String get storyDatesLeave => 'Daten lassen';
+  @override
+  String get storyDatesMove => 'Daten verschieben';
+  @override
   String get novelWhen => 'Wann';
   @override
   String get novelPov => 'Perspektive';

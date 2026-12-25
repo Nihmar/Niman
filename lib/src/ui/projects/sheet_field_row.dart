@@ -10,6 +10,8 @@ import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/sheet_values.dart';
+import 'package:niman/src/projects/story_calendar.dart';
+import 'package:niman/src/projects/story_date.dart';
 import 'package:niman/src/ui/frontmatter_inline.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/name_dialog.dart';
@@ -18,6 +20,8 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/projects/sheet_actions.dart';
 import 'package:niman/src/ui/projects/sheet_picture.dart';
 import 'package:niman/src/ui/projects/sheet_row.dart';
+import 'package:niman/src/ui/projects/story/story_date_dialog.dart';
+import 'package:niman/src/ui/projects/story/story_text.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -82,7 +86,8 @@ final class SheetFieldRow extends StatelessWidget {
       ),
       _clear(enabled: _text.isNotEmpty),
     ],
-    ProjectFieldKind.date => [_clear(enabled: _text.isNotEmpty)],
+    ProjectFieldKind.date ||
+    ProjectFieldKind.storyDate => [_clear(enabled: _text.isNotEmpty)],
     ProjectFieldKind.link || ProjectFieldKind.links => [
       SheetRowButton(
         key: Key('sheet-pick-${field.key}'),
@@ -125,10 +130,11 @@ final class SheetFieldRow extends StatelessWidget {
                   ),
                 ),
               );
+      case ProjectFieldKind.storyDate:
+        return _storyDate(context);
       case ProjectFieldKind.date:
       case ProjectFieldKind.text:
       case ProjectFieldKind.number:
-      case ProjectFieldKind.storyDate:
         return _written(context, date: field.kind == ProjectFieldKind.date);
     }
   }
@@ -170,6 +176,31 @@ final class SheetFieldRow extends StatelessWidget {
       lastDate: DateTime(9999),
     );
     if (day != null) _set(day.toIso8601String().substring(0, 10));
+  }
+
+  ProjectCalendars get _calendars => actions.calendars ?? ProjectCalendars();
+
+  /// A day of the story: by the names of its calendar, and picked in a dialog.
+  Widget _storyDate(BuildContext context) => InkWell(
+    key: Key('sheet-value-${field.key}'),
+    onTap: () => unawaited(_pickStoryDate(context)),
+    child: _asWritten(
+      context,
+      _text.isEmpty
+          ? sheetNothing
+          : storyFieldText(_calendars.main, field, _text),
+    ),
+  );
+
+  Future<void> _pickStoryDate(BuildContext context) async {
+    final day = await showStoryDateDialog(
+      context,
+      title: field.label,
+      calendars: _calendars,
+      initial: StoryDate.tryParse(_text),
+      onNewCalendar: actions.onNewCalendar,
+    );
+    if (day != null && '$day' != _text) _set('$day');
   }
 
   Widget _boolean(BuildContext context) {

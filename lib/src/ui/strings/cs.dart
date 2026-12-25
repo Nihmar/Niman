@@ -6434,6 +6434,48 @@ final class CzechStrings extends Strings {
   @override
   String get manuscriptGone => 'Scény bez poznámky';
   @override
+  String get storyRealCalendar => 'Skutečný kalendář';
+  @override
+  String get storyNewCalendar => 'Nový kalendář';
+  @override
+  String get storyMainCalendar => 'Hlavní kalendář';
+  @override
+  String get storyMakeMain => 'Nastavit jako hlavní kalendář';
+  @override
+  String get storyOtherCalendar =>
+      'Způsob, jak datum číst a psát: poznámky si nechávají datum hlavního '
+      'kalendáře.';
+  @override
+  String get storyMonths => 'Měsíce';
+  @override
+  String get storyAddMonth => 'Přidat měsíc';
+  @override
+  String get storyMonthBroken => 'Chybí počet dnů';
+  @override
+  String get storyDays => 'Dny';
+  @override
+  String get storyWeek => 'Dny v týdnu';
+  @override
+  String get storyEra => 'Za rokem';
+  @override
+  String get storyEraBefore => 'Před prvním rokem';
+  @override
+  String get storyFirstDay => 'Jeho první den připadá na';
+  @override
+  String get storySharedDay => 'Zadat společný den';
+  @override
+  String get storySameDays => 'Stejné dny v obou';
+  @override
+  String get storyTime => 'Čas';
+  @override
+  String get storyOutside => 'Data, která kalendář nemá';
+  @override
+  String get storyDatesMoved => 'Tato data by znamenala jiný den';
+  @override
+  String get storyDatesLeave => 'Ponechat data';
+  @override
+  String get storyDatesMove => 'Posunout data';
+  @override
   String get novelWhen => 'Kdy';
   @override
   String get novelPov => 'Úhel pohledu';

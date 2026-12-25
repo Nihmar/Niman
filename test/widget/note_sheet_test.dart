@@ -158,12 +158,27 @@ void main() {
         await show(tester, pointer: pointer);
         await type(tester, 'age', '32');
         expectLine('age: 31', 'age: 32');
+      });
 
+      testWidgets('is a day of the story, picked and cleared, $shape', (
+        tester,
+      ) async {
         await show(tester, pointer: pointer);
-        await type(tester, 'born', '9 Smoke 281');
-        expectLine('born:', 'born: 9 Smoke 281');
-        await type(tester, 'born', '');
+        await tap(tester, 'sheet-value-born');
+        await tester.enterText(key('story-date-year'), '281');
+        await tester.pump();
+        await tap(tester, 'story-date-month');
+        await tap(tester, 'story-date-month-9');
+        await tap(tester, 'story-date-day-4');
+        await tap(tester, 'story-date-ok');
+        expectLine('born:', 'born: 281-09-04');
+        await tap(tester, 'sheet-clear-born');
         expect(head, _before);
+
+        // What is no day is shown as it is, until one is picked.
+        final vague = _before.replaceFirst('born:', 'born: 9 Smoke');
+        await show(tester, pointer: pointer, text: vague);
+        expect(find.text('9 Smoke'), findsOneWidget);
       });
 
       testWidgets('is a day, picked and cleared, $shape', (tester) async {

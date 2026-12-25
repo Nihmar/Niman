@@ -6455,6 +6455,48 @@ final class SlovenianStrings extends Strings {
   @override
   String get manuscriptGone => 'Prizori brez zapiska';
   @override
+  String get storyRealCalendar => 'Pravi koledar';
+  @override
+  String get storyNewCalendar => 'Nov koledar';
+  @override
+  String get storyMainCalendar => 'Glavni koledar';
+  @override
+  String get storyMakeMain => 'Nastavi kot glavni koledar';
+  @override
+  String get storyOtherCalendar =>
+      'Način za branje in vnos datuma: zapiski ohranijo datum glavnega '
+      'koledarja.';
+  @override
+  String get storyMonths => 'Meseci';
+  @override
+  String get storyAddMonth => 'Dodaj mesec';
+  @override
+  String get storyMonthBroken => 'Manjka število dni';
+  @override
+  String get storyDays => 'Dnevi';
+  @override
+  String get storyWeek => 'Dnevi v tednu';
+  @override
+  String get storyEra => 'Za letom';
+  @override
+  String get storyEraBefore => 'Pred prvim letom';
+  @override
+  String get storyFirstDay => 'Njegov prvi dan je';
+  @override
+  String get storySharedDay => 'Navedi skupni dan';
+  @override
+  String get storySameDays => 'Isti dnevi v obeh';
+  @override
+  String get storyTime => 'Čas';
+  @override
+  String get storyOutside => 'Datumi, ki jih koledar nima';
+  @override
+  String get storyDatesMoved => 'Ti datumi bi pomenili drug dan';
+  @override
+  String get storyDatesLeave => 'Pusti datume';
+  @override
+  String get storyDatesMove => 'Premakni datume';
+  @override
   String get novelWhen => 'Kdaj';
   @override
   String get novelPov => 'Zorni kot';

@@ -54,6 +54,7 @@ void main() {
         'kanban',
         'manuscript',
         'project',
+        'story-calendar',
       ]);
       expect(featureOfKind('list'), LibraryFeature.kindList);
       expect(featureOfKind('shopping-list'), LibraryFeature.kindShopping);

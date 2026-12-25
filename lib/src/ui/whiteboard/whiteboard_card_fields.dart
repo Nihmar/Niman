@@ -16,6 +16,7 @@ import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/ui/note_frontmatter_head.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/projects/note_sheet_form.dart';
@@ -229,22 +230,30 @@ final class _WhiteboardCardFieldsState extends State<WhiteboardCardFields> {
           if (_gone)
             Text(AppStrings.whiteboardFileMissing)
           else if (head != null && sheets != null)
-            NoteSheetForm(
-              head: head,
-              fields: widget.note.declaration.fields,
-              scenes: _scenes,
-              onOpenScene: (path) {
-                Navigator.pop(context);
-                sheets.openNote(path);
-              },
-              actions: SheetActions(
-                onSet: _edit,
-                onRemove: (key) => _edit(key, null),
-                onOpenLink: _follow,
-                pickLink: (context, field) =>
-                    sheets.pickLink(context, widget.note.project, field),
-                pickPicture: _pickPicture,
-                findPicture: _findPicture,
+            FutureBuilder<ProjectCalendars>(
+              future: sheets.state.calendarsOf(widget.note.project),
+              builder: (context, calendars) => NoteSheetForm(
+                head: head,
+                fields: widget.note.declaration.fields,
+                scenes: _scenes,
+                onOpenScene: (path) {
+                  Navigator.pop(context);
+                  sheets.openNote(path);
+                },
+                actions: SheetActions(
+                  onSet: _edit,
+                  onRemove: (key) => _edit(key, null),
+                  onOpenLink: _follow,
+                  pickLink: (context, field) =>
+                      sheets.pickLink(context, widget.note.project, field),
+                  pickPicture: _pickPicture,
+                  findPicture: _findPicture,
+                  calendars: calendars.data,
+                  onNewCalendar: () {
+                    Navigator.pop(context);
+                    unawaited(sheets.newCalendar(context, widget.note.project));
+                  },
+                ),
               ),
             ),
         ],

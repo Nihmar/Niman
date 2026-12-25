@@ -248,6 +248,7 @@ final class ShellProjects {
     openNote: openFile,
     tasks: tasks,
     convert: convert,
+    saveOpen: saveOpen,
   );
 
   /// Asks for a note of [project] that [field] can link to, or makes one

@@ -6412,6 +6412,48 @@ final class NorwegianStrings extends Strings {
   @override
   String get manuscriptGone => 'Scener uten notat';
   @override
+  String get storyRealCalendar => 'Virkelig kalender';
+  @override
+  String get storyNewCalendar => 'Ny kalender';
+  @override
+  String get storyMainCalendar => 'Hovedkalender';
+  @override
+  String get storyMakeMain => 'Gjør den til hovedkalender';
+  @override
+  String get storyOtherCalendar =>
+      'En måte å lese og skrive en dato på: notatene beholder '
+      'hovedkalenderens.';
+  @override
+  String get storyMonths => 'Måneder';
+  @override
+  String get storyAddMonth => 'Legg til en måned';
+  @override
+  String get storyMonthBroken => 'Antall dager mangler';
+  @override
+  String get storyDays => 'Dager';
+  @override
+  String get storyWeek => 'Ukedager';
+  @override
+  String get storyEra => 'Etter året';
+  @override
+  String get storyEraBefore => 'Før det første året';
+  @override
+  String get storyFirstDay => 'Den første dagen faller på';
+  @override
+  String get storySharedDay => 'Oppgi en felles dag';
+  @override
+  String get storySameDays => 'De samme dagene i begge';
+  @override
+  String get storyTime => 'Tid';
+  @override
+  String get storyOutside => 'Datoer kalenderen ikke har';
+  @override
+  String get storyDatesMoved => 'Disse datoene ville betydd en annen dag';
+  @override
+  String get storyDatesLeave => 'La datoene være';
+  @override
+  String get storyDatesMove => 'Flytt datoene';
+  @override
   String get novelWhen => 'Når';
   @override
   String get novelPov => 'Synsvinkel';

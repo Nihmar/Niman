@@ -368,6 +368,26 @@ era: "after the Founding"
 - A date outside its calendar (day 40 of a month of 36) is kept as written and
   listed in *To sort out*.
 
+### As built: story dates and calendars (#1595, 2026-12-25)
+
+- **A calendar is a note kind** whose body is a form, as the Manuscript's is; the
+  pencil shows its Markdown. The Novel type has a template for one.
+- **Days are counted from the first of the year 1** in every calendar, the real
+  one included, and `day_one:` is the distance between two counts. Four hundred
+  thousand days in a row go to another calendar and come back the same.
+- **Changing the main calendar's months tells every date it moves**, not only
+  those that would name no day: a month taken out or moved leaves the dates
+  valid and wrong. *Move the dates* writes each on the day it was, the last there
+  is in a shorter month; *Leave the dates* changes the calendar alone.
+- **Another main calendar** can keep the days too, when it says its first day:
+  the dates are written again by it, and the old one becomes one to read by.
+- **A main calendar with no months, or with a line that says no days, counts
+  nothing**, so the real one reads the dates until it is put right.
+- **A year before the first** is negative, with `era_before:` for its name. **No
+  leap days** in an invented calendar.
+- The dates are read by their calendar in the sheets, in the Manuscript and on
+  the cards of a whiteboard; they are ordered as days, not as text.
+
 **Chronology and plot (#1596).** Two rails: above, scenes and events in the
 order they happen; below, the scenes in the order they are told, by chapter. A
 line joins the two places of a scene, so a flashback is a line that crosses the
@@ -488,11 +508,11 @@ These were not put to the owner; each has a proposal.
 |---|---|---|
 | Are links real only in declared fields, as decided, or in every property? | Settled (#1588): in every property whose value is a link. An index that depends on the templates has to be redone when a template changes, and the attachments (#1579) already read every property | #1588 |
 | Is the Projects switch on in a library that never had a project? | Settled (#1589): on, as every feature is born, with the place under **More** on a phone | #1589 |
-| Do scene titles appear in the exported book? | No, with a switch in the dialog | #1594 |
-| Parts above chapters (`#`) | Settled (#1592) for the Manuscript: read, shown and never moved. In the book: #1594 | #1594 |
+| Do scene titles appear in the exported book? | Settled (#1594): no, with a switch in *Read* | #1594 |
+| Parts above chapters (`#`) | Settled (#1592) for the Manuscript: read, shown and never moved; in the book (#1594), the EPUB's contents have them over their chapters | #1594 |
 | An event that lasts, such as a war | `until:` beside `when:`, drawn as a bar | #1596 |
-| Years before the first | A negative year, with a name for that era | #1595 |
-| Leap days in an invented calendar | Not at first | #1595 |
+| Years before the first | Settled (#1595): a negative year, with `era_before:` for the name of that era | #1595 |
+| Leap days in an invented calendar | Settled (#1595): not at first | #1595 |
 
 ## Not planned
 

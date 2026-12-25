@@ -6458,6 +6458,48 @@ final class SlovakStrings extends Strings {
   @override
   String get manuscriptGone => 'Scény bez poznámky';
   @override
+  String get storyRealCalendar => 'Skutočný kalendár';
+  @override
+  String get storyNewCalendar => 'Nový kalendár';
+  @override
+  String get storyMainCalendar => 'Hlavný kalendár';
+  @override
+  String get storyMakeMain => 'Nastaviť ako hlavný kalendár';
+  @override
+  String get storyOtherCalendar =>
+      'Spôsob, ako dátum čítať a písať: poznámky si nechávajú dátum hlavného '
+      'kalendára.';
+  @override
+  String get storyMonths => 'Mesiace';
+  @override
+  String get storyAddMonth => 'Pridať mesiac';
+  @override
+  String get storyMonthBroken => 'Chýba počet dní';
+  @override
+  String get storyDays => 'Dni';
+  @override
+  String get storyWeek => 'Dni v týždni';
+  @override
+  String get storyEra => 'Za rokom';
+  @override
+  String get storyEraBefore => 'Pred prvým rokom';
+  @override
+  String get storyFirstDay => 'Jeho prvý deň pripadá na';
+  @override
+  String get storySharedDay => 'Zadať spoločný deň';
+  @override
+  String get storySameDays => 'Rovnaké dni v oboch';
+  @override
+  String get storyTime => 'Čas';
+  @override
+  String get storyOutside => 'Dátumy, ktoré kalendár nemá';
+  @override
+  String get storyDatesMoved => 'Tieto dátumy by znamenali iný deň';
+  @override
+  String get storyDatesLeave => 'Ponechať dátumy';
+  @override
+  String get storyDatesMove => 'Posunúť dátumy';
+  @override
   String get novelWhen => 'Kedy';
   @override
   String get novelPov => 'Uhol pohľadu';

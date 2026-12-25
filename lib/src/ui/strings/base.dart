@@ -3415,6 +3415,30 @@ abstract base class Strings {
   /// The book of a project (#1594).
   String get manuscriptSceneTitles;
   String get manuscriptGone;
+
+  /// The dates of a story, and its calendars (#1595).
+  String get storyRealCalendar;
+  String get storyNewCalendar;
+  String get storyMainCalendar;
+  String get storyMakeMain;
+  String get storyOtherCalendar;
+  String get storyMonths;
+  String get storyAddMonth;
+  String get storyMonthBroken;
+  String get storyDays;
+  String get storyWeek;
+  String get storyEra;
+
+  /// What is written after a year before the first (#1595).
+  String get storyEraBefore;
+  String get storyFirstDay;
+  String get storySharedDay;
+  String get storySameDays;
+  String get storyTime;
+  String get storyOutside;
+  String get storyDatesMoved;
+  String get storyDatesLeave;
+  String get storyDatesMove;
   String get novelWhen;
   String get novelPov;
   String get novelStatus;

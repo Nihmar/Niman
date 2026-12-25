@@ -5744,6 +5744,46 @@ final class ChineseStrings extends Strings {
   @override
   String get manuscriptGone => '笔记已不存在的场景';
   @override
+  String get storyRealCalendar => '真实历法';
+  @override
+  String get storyNewCalendar => '新建历法';
+  @override
+  String get storyMainCalendar => '主历法';
+  @override
+  String get storyMakeMain => '设为主历法';
+  @override
+  String get storyOtherCalendar => '一种读写日期的方式：笔记保留主历法的日期。';
+  @override
+  String get storyMonths => '月份';
+  @override
+  String get storyAddMonth => '添加月份';
+  @override
+  String get storyMonthBroken => '缺少天数';
+  @override
+  String get storyDays => '天数';
+  @override
+  String get storyWeek => '星期名称';
+  @override
+  String get storyEra => '年份之后';
+  @override
+  String get storyEraBefore => '第一年之前';
+  @override
+  String get storyFirstDay => '它的第一天是';
+  @override
+  String get storySharedDay => '指定两者共同的一天';
+  @override
+  String get storySameDays => '两种历法中的同一天';
+  @override
+  String get storyTime => '时间';
+  @override
+  String get storyOutside => '历法中不存在的日期';
+  @override
+  String get storyDatesMoved => '这些日期将指向另一天';
+  @override
+  String get storyDatesLeave => '保留日期';
+  @override
+  String get storyDatesMove => '移动日期';
+  @override
   String get novelWhen => '时间';
   @override
   String get novelPov => '视角';

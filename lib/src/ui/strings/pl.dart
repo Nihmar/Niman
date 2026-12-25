@@ -6561,6 +6561,48 @@ final class PolishStrings extends Strings {
   @override
   String get manuscriptGone => 'Sceny bez notatki';
   @override
+  String get storyRealCalendar => 'Prawdziwy kalendarz';
+  @override
+  String get storyNewCalendar => 'Nowy kalendarz';
+  @override
+  String get storyMainCalendar => 'Kalendarz główny';
+  @override
+  String get storyMakeMain => 'Ustaw jako kalendarz główny';
+  @override
+  String get storyOtherCalendar =>
+      'Sposób odczytywania i wpisywania daty: notatki zachowują datę '
+      'kalendarza głównego.';
+  @override
+  String get storyMonths => 'Miesiące';
+  @override
+  String get storyAddMonth => 'Dodaj miesiąc';
+  @override
+  String get storyMonthBroken => 'Brak liczby dni';
+  @override
+  String get storyDays => 'Dni';
+  @override
+  String get storyWeek => 'Dni tygodnia';
+  @override
+  String get storyEra => 'Po roku';
+  @override
+  String get storyEraBefore => 'Przed pierwszym rokiem';
+  @override
+  String get storyFirstDay => 'Jego pierwszy dzień przypada na';
+  @override
+  String get storySharedDay => 'Podaj wspólny dzień';
+  @override
+  String get storySameDays => 'Te same dni w obu';
+  @override
+  String get storyTime => 'Godzina';
+  @override
+  String get storyOutside => 'Daty, których kalendarz nie ma';
+  @override
+  String get storyDatesMoved => 'Te daty oznaczałyby inny dzień';
+  @override
+  String get storyDatesLeave => 'Zostaw daty';
+  @override
+  String get storyDatesMove => 'Przesuń daty';
+  @override
   String get novelWhen => 'Kiedy';
   @override
   String get novelPov => 'Punkt widzenia';

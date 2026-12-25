@@ -6529,6 +6529,48 @@ final class DutchStrings extends Strings {
   @override
   String get manuscriptGone => 'Scènes zonder notitie';
   @override
+  String get storyRealCalendar => 'Echte kalender';
+  @override
+  String get storyNewCalendar => 'Nieuwe kalender';
+  @override
+  String get storyMainCalendar => 'Hoofdkalender';
+  @override
+  String get storyMakeMain => 'Maak er de hoofdkalender van';
+  @override
+  String get storyOtherCalendar =>
+      'Een manier om een datum te lezen en in te voeren: de notities houden '
+      'die van de hoofdkalender.';
+  @override
+  String get storyMonths => 'Maanden';
+  @override
+  String get storyAddMonth => 'Maand toevoegen';
+  @override
+  String get storyMonthBroken => 'Aantal dagen ontbreekt';
+  @override
+  String get storyDays => 'Dagen';
+  @override
+  String get storyWeek => 'Dagen van de week';
+  @override
+  String get storyEra => 'Na het jaar';
+  @override
+  String get storyEraBefore => 'Vóór het eerste jaar';
+  @override
+  String get storyFirstDay => 'De eerste dag valt op';
+  @override
+  String get storySharedDay => 'Geef een gemeenschappelijke dag';
+  @override
+  String get storySameDays => 'Dezelfde dagen, in beide';
+  @override
+  String get storyTime => 'Tijd';
+  @override
+  String get storyOutside => 'Datums die de kalender niet heeft';
+  @override
+  String get storyDatesMoved => 'Deze datums zouden een andere dag aanduiden';
+  @override
+  String get storyDatesLeave => 'Laat de datums';
+  @override
+  String get storyDatesMove => 'Verplaats de datums';
+  @override
   String get novelWhen => 'Wanneer';
   @override
   String get novelPov => 'Perspectief';

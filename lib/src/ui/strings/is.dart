@@ -6441,6 +6441,48 @@ final class IcelandicStrings extends Strings {
   @override
   String get manuscriptGone => 'Senur án minnismiða';
   @override
+  String get storyRealCalendar => 'Raunverulegt dagatal';
+  @override
+  String get storyNewCalendar => 'Nýtt dagatal';
+  @override
+  String get storyMainCalendar => 'Aðaldagatal';
+  @override
+  String get storyMakeMain => 'Gera að aðaldagatali';
+  @override
+  String get storyOtherCalendar =>
+      'Leið til að lesa dagsetningu og skrifa hana: minnismiðarnir halda '
+      'dagsetningu aðaldagatalsins.';
+  @override
+  String get storyMonths => 'Mánuðir';
+  @override
+  String get storyAddMonth => 'Bæta við mánuði';
+  @override
+  String get storyMonthBroken => 'Fjölda daga vantar';
+  @override
+  String get storyDays => 'Dagar';
+  @override
+  String get storyWeek => 'Vikudagar';
+  @override
+  String get storyEra => 'Á eftir árinu';
+  @override
+  String get storyEraBefore => 'Fyrir fyrsta árið';
+  @override
+  String get storyFirstDay => 'Fyrsti dagur þess er';
+  @override
+  String get storySharedDay => 'Gefa upp sameiginlegan dag';
+  @override
+  String get storySameDays => 'Sömu dagar í báðum';
+  @override
+  String get storyTime => 'Tími';
+  @override
+  String get storyOutside => 'Dagsetningar sem dagatalið hefur ekki';
+  @override
+  String get storyDatesMoved => 'Þessar dagsetningar myndu eiga við annan dag';
+  @override
+  String get storyDatesLeave => 'Láta dagsetningarnar vera';
+  @override
+  String get storyDatesMove => 'Færa dagsetningarnar';
+  @override
   String get novelWhen => 'Hvenær';
   @override
   String get novelPov => 'Sjónarhorn';

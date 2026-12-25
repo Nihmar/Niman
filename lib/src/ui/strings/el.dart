@@ -6640,6 +6640,48 @@ final class GreekStrings extends Strings {
   @override
   String get manuscriptGone => 'Σκηνές χωρίς σημείωση';
   @override
+  String get storyRealCalendar => 'Πραγματικό ημερολόγιο';
+  @override
+  String get storyNewCalendar => 'Νέο ημερολόγιο';
+  @override
+  String get storyMainCalendar => 'Κύριο ημερολόγιο';
+  @override
+  String get storyMakeMain => 'Ορισμός ως κύριου ημερολογίου';
+  @override
+  String get storyOtherCalendar =>
+      'Ένας τρόπος ανάγνωσης και εισαγωγής μιας ημερομηνίας: οι σημειώσεις '
+      'κρατούν αυτήν του κύριου ημερολογίου.';
+  @override
+  String get storyMonths => 'Μήνες';
+  @override
+  String get storyAddMonth => 'Προσθήκη μήνα';
+  @override
+  String get storyMonthBroken => 'Λείπει ο αριθμός ημερών';
+  @override
+  String get storyDays => 'Ημέρες';
+  @override
+  String get storyWeek => 'Ημέρες της εβδομάδας';
+  @override
+  String get storyEra => 'Μετά το έτος';
+  @override
+  String get storyEraBefore => 'Πριν από το πρώτο έτος';
+  @override
+  String get storyFirstDay => 'Η πρώτη του ημέρα πέφτει στις';
+  @override
+  String get storySharedDay => 'Ορισμός κοινής ημέρας';
+  @override
+  String get storySameDays => 'Οι ίδιες ημέρες και στα δύο';
+  @override
+  String get storyTime => 'Ώρα';
+  @override
+  String get storyOutside => 'Ημερομηνίες που δεν έχει το ημερολόγιο';
+  @override
+  String get storyDatesMoved => 'Αυτές οι ημερομηνίες θα σήμαιναν άλλη ημέρα';
+  @override
+  String get storyDatesLeave => 'Να μείνουν οι ημερομηνίες';
+  @override
+  String get storyDatesMove => 'Μετακίνηση ημερομηνιών';
+  @override
   String get novelWhen => 'Πότε';
   @override
   String get novelPov => 'Οπτική γωνία';

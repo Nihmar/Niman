@@ -10,7 +10,10 @@ import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/projects/story_calendar.dart';
+import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/note_tasks_host.dart';
+import 'package:niman/src/ui/strings.dart';
 
 /// The sheets of a library's notes.
 final class ProjectSheets {
@@ -23,6 +26,7 @@ final class ProjectSheets {
     required this.openNote,
     this.tasks,
     this.convert,
+    this.saveOpen,
   });
 
   /// The projects.
@@ -60,6 +64,9 @@ final class ProjectSheets {
   /// Asks what to make of the note at a path, and converts it (#1594).
   final Future<void> Function(BuildContext context, String path)? convert;
 
+  /// Saves what the open notes have not.
+  final FlushOpenNotes? saveOpen;
+
   /// Rewrites the note at [path], which need not be open, as a rename rewrites
   /// a link in it: [flushOpen] saves what the open notes have not, and the text
   /// it replaces goes in the note's history. False when it could not (#1618).
@@ -74,13 +81,45 @@ final class ProjectSheets {
       final report = await ops.rewriteNotes(
         [path],
         rewrite,
-        flushOpen: flushOpen,
+        flushOpen: flushOpen ?? saveOpen,
       );
       if (report.changed > 0) state.session.notify();
       return report.failed.isEmpty;
     } on Object catch (error) {
       const AppLogger(name: 'projects').warning('"$path" not edited: $error');
       return false;
+    }
+  }
+
+  /// Makes a calendar for [project], from its type's template where it has one,
+  /// and opens it (#1595).
+  Future<void> newCalendar(BuildContext context, Project project) async {
+    final template = (await state.templatesOf(project))
+        .where((template) => template.type == storyCalendarNoteType)
+        .firstOrNull;
+    if (!context.mounted) return;
+    var name = await showNameDialog(
+      context,
+      title: AppStrings.storyNewCalendar,
+      initial: AppStrings.featureNameCalendar,
+    );
+    if (name == null || !context.mounted) return;
+    if (name.isEmpty) name = AppStrings.featureNameCalendar;
+    try {
+      final path = template != null
+          ? await make(context, project, template, name)
+          : (await state.session.ops?.createNote(
+              parentPath: project.folder,
+              name: name,
+              content:
+                  '---\ntype: $storyCalendarNoteType\nmonths:\nweek:\nera:\n'
+                  '$calendarDayOneKey:\n---\n',
+            ))?.path;
+      if (path == null) return;
+      state.session.notify();
+      openNote(path);
+    } on Object catch (error) {
+      const AppLogger(name: 'projects').warning('calendar not made: $error');
     }
   }
 

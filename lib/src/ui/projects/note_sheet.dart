@@ -11,6 +11,7 @@ import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/ui/note_frontmatter_head.dart';
 import 'package:niman/src/ui/note_links.dart';
 import 'package:niman/src/ui/note_view_parts.dart';
@@ -172,22 +173,28 @@ final class NoteSheet {
       if (note == null || head == null) return const SizedBox.shrink();
       return FutureBuilder<List<TypedNote>>(
         future: sheets!.state.scenesOf(note.project, parts.libraryPath!),
-        builder: (context, scenes) => NoteSheetForm(
-          head: head,
-          fields: note.declaration.fields,
-          pictureHeight: pictureHeight,
-          scenes: scenes.data ?? const [],
-          onOpenScene: (path) =>
-              parts.view.services.onOpenNote?.call(path, null),
-          actions: SheetActions(
-            onSet: parts.frontmatter.applyFieldEdit,
-            onRemove: (key) => parts.frontmatter.applyFieldEdit(key, null),
-            onOpenLink: _openLink,
-            pickLink: (context, field) =>
-                sheets!.pickLink(context, note.project, field),
-            pickPicture: _pickPicture,
-            findPicture: _findPicture,
-            deadLinks: dead,
+        builder: (context, scenes) => FutureBuilder<ProjectCalendars>(
+          future: sheets!.state.calendarsOf(note.project),
+          builder: (context, calendars) => NoteSheetForm(
+            head: head,
+            fields: note.declaration.fields,
+            pictureHeight: pictureHeight,
+            scenes: scenes.data ?? const [],
+            onOpenScene: (path) =>
+                parts.view.services.onOpenNote?.call(path, null),
+            actions: SheetActions(
+              onSet: parts.frontmatter.applyFieldEdit,
+              onRemove: (key) => parts.frontmatter.applyFieldEdit(key, null),
+              onOpenLink: _openLink,
+              pickLink: (context, field) =>
+                  sheets!.pickLink(context, note.project, field),
+              pickPicture: _pickPicture,
+              findPicture: _findPicture,
+              deadLinks: dead,
+              calendars: calendars.data,
+              onNewCalendar: () =>
+                  unawaited(sheets!.newCalendar(context, note.project)),
+            ),
           ),
         ),
       );

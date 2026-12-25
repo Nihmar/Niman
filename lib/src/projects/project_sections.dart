@@ -6,6 +6,7 @@ import 'package:meta/meta.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/templates/directives.dart';
 import 'package:niman/src/templates/engine.dart';
 import 'package:path/path.dart' as p;
@@ -45,7 +46,11 @@ List<ProjectSection> projectSections(
     folder: project.folder,
   );
   final folders = <String, List<ProjectTemplate>>{};
-  for (final template in templates) {
+  for (final template in [
+    // A calendar is not what its folder is for: it leaves it where it was.
+    ...templates.where((it) => it.type != storyCalendarNoteType),
+    ...templates.where((it) => it.type == storyCalendarNoteType),
+  ]) {
     if (template.type == null) continue;
     if (!scenes && template.type == sceneNoteType) continue;
     final folder = readTemplateDirectives(

@@ -6354,6 +6354,48 @@ final class EnglishStrings extends Strings {
   @override
   String get manuscriptGone => 'Scenes whose note is gone';
   @override
+  String get storyRealCalendar => 'Real calendar';
+  @override
+  String get storyNewCalendar => 'New calendar';
+  @override
+  String get storyMainCalendar => 'Main calendar';
+  @override
+  String get storyMakeMain => 'Make it the main calendar';
+  @override
+  String get storyOtherCalendar =>
+      'A way to read a date and to type it: the notes keep the main '
+      'calendar’s.';
+  @override
+  String get storyMonths => 'Months';
+  @override
+  String get storyAddMonth => 'Add a month';
+  @override
+  String get storyMonthBroken => 'No number of days';
+  @override
+  String get storyDays => 'Days';
+  @override
+  String get storyWeek => 'Days of the week';
+  @override
+  String get storyEra => 'After the year';
+  @override
+  String get storyEraBefore => 'Before the first year';
+  @override
+  String get storyFirstDay => 'Its first day falls on';
+  @override
+  String get storySharedDay => 'Give a day the two share';
+  @override
+  String get storySameDays => 'The same days, in both';
+  @override
+  String get storyTime => 'Time';
+  @override
+  String get storyOutside => 'Dates the calendar does not have';
+  @override
+  String get storyDatesMoved => 'These dates would name another day';
+  @override
+  String get storyDatesLeave => 'Leave the dates';
+  @override
+  String get storyDatesMove => 'Move the dates';
+  @override
   String get novelWhen => 'When';
   @override
   String get novelPov => 'Point of view';

@@ -6508,6 +6508,48 @@ final class UkrainianStrings extends Strings {
   @override
   String get manuscriptGone => 'Сцени без нотатки';
   @override
+  String get storyRealCalendar => 'Справжній календар';
+  @override
+  String get storyNewCalendar => 'Новий календар';
+  @override
+  String get storyMainCalendar => 'Основний календар';
+  @override
+  String get storyMakeMain => 'Зробити основним календарем';
+  @override
+  String get storyOtherCalendar =>
+      'Спосіб читати й вводити дату: нотатки зберігають дату основного '
+      'календаря.';
+  @override
+  String get storyMonths => 'Місяці';
+  @override
+  String get storyAddMonth => 'Додати місяць';
+  @override
+  String get storyMonthBroken => 'Немає кількості днів';
+  @override
+  String get storyDays => 'Дні';
+  @override
+  String get storyWeek => 'Дні тижня';
+  @override
+  String get storyEra => 'Після року';
+  @override
+  String get storyEraBefore => 'До першого року';
+  @override
+  String get storyFirstDay => 'Його перший день припадає на';
+  @override
+  String get storySharedDay => 'Вказати спільний день';
+  @override
+  String get storySameDays => 'Ті самі дні в обох';
+  @override
+  String get storyTime => 'Час';
+  @override
+  String get storyOutside => 'Дати, яких немає в календарі';
+  @override
+  String get storyDatesMoved => 'Ці дати означали б інший день';
+  @override
+  String get storyDatesLeave => 'Залишити дати';
+  @override
+  String get storyDatesMove => 'Перенести дати';
+  @override
   String get novelWhen => 'Коли';
   @override
   String get novelPov => 'Точка зору';

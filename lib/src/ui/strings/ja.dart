@@ -5868,6 +5868,46 @@ final class JapaneseStrings extends Strings {
   @override
   String get manuscriptGone => 'ノートがないシーン';
   @override
+  String get storyRealCalendar => '実際の暦';
+  @override
+  String get storyNewCalendar => '新しい暦';
+  @override
+  String get storyMainCalendar => '主な暦';
+  @override
+  String get storyMakeMain => '主な暦にする';
+  @override
+  String get storyOtherCalendar => '日付を読み書きするための別の暦です。ノートには主な暦の日付が残ります。';
+  @override
+  String get storyMonths => '月';
+  @override
+  String get storyAddMonth => '月を追加';
+  @override
+  String get storyMonthBroken => '日数がありません';
+  @override
+  String get storyDays => '日数';
+  @override
+  String get storyWeek => '曜日';
+  @override
+  String get storyEra => '年の後ろ';
+  @override
+  String get storyEraBefore => '元年より前';
+  @override
+  String get storyFirstDay => '最初の日にあたる日';
+  @override
+  String get storySharedDay => '共通の日を指定';
+  @override
+  String get storySameDays => '両方の暦での同じ日';
+  @override
+  String get storyTime => '時刻';
+  @override
+  String get storyOutside => '暦にない日付';
+  @override
+  String get storyDatesMoved => '次の日付は別の日を指すことになります';
+  @override
+  String get storyDatesLeave => '日付をそのままにする';
+  @override
+  String get storyDatesMove => '日付を移す';
+  @override
   String get novelWhen => 'いつ';
   @override
   String get novelPov => '視点';

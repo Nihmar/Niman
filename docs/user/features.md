@@ -51,7 +51,7 @@ library and per device, and off until a server is connected.
 | | Flashcards and Study | The same; there is no Study |
 | | Kanban boards | The same as the other kinds |
 | | Whiteboards | No *New whiteboard*, and a [whiteboard](whiteboard.md) opens as the text of its file, which stays as it is |
-| | Projects | There is no Projects place and no bar over the notes of a [project](projects.md): their notes open as ordinary ones, with the properties they have, and a Manuscript and a project note as Markdown. Converting a Manuscript converts its lines, not its scenes |
+| | Projects | There is no Projects place and no bar over the notes of a [project](projects.md): their notes open as ordinary ones, with the properties they have, and a Manuscript, a project note and a story's calendar as Markdown. Converting a Manuscript converts its lines, not its scenes |
 | Reading | PDF, EPUB and comic readers | A PDF, a book or a comic opens in the system's app |
 | | Annotations | No annotating, highlighting or bookmarks; the companion notes stay. Needs the readers |
 | | Catalogs | No OPDS catalogs in [Books](shelf.md), in Settings or in the palette (*Add catalog*); the library's own books stay in it. Needs the readers |

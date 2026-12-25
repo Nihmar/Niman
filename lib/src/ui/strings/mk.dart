@@ -6481,6 +6481,48 @@ final class MacedonianStrings extends Strings {
   @override
   String get manuscriptGone => 'Сцени без белешка';
   @override
+  String get storyRealCalendar => 'Вистински календар';
+  @override
+  String get storyNewCalendar => 'Нов календар';
+  @override
+  String get storyMainCalendar => 'Главен календар';
+  @override
+  String get storyMakeMain => 'Направи го главен календар';
+  @override
+  String get storyOtherCalendar =>
+      'Начин да се прочита и внесе датум: белешките го задржуваат датумот од '
+      'главниот календар.';
+  @override
+  String get storyMonths => 'Месеци';
+  @override
+  String get storyAddMonth => 'Додај месец';
+  @override
+  String get storyMonthBroken => 'Недостига бројот на денови';
+  @override
+  String get storyDays => 'Денови';
+  @override
+  String get storyWeek => 'Денови во неделата';
+  @override
+  String get storyEra => 'По годината';
+  @override
+  String get storyEraBefore => 'Пред првата година';
+  @override
+  String get storyFirstDay => 'Првиот ден му паѓа на';
+  @override
+  String get storySharedDay => 'Наведи заеднички ден';
+  @override
+  String get storySameDays => 'Истите денови, во двата';
+  @override
+  String get storyTime => 'Време';
+  @override
+  String get storyOutside => 'Датуми што ги нема календарот';
+  @override
+  String get storyDatesMoved => 'Овие датуми би значеле друг ден';
+  @override
+  String get storyDatesLeave => 'Остави ги датумите';
+  @override
+  String get storyDatesMove => 'Помести ги датумите';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

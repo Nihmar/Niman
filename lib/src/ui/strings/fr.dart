@@ -6636,6 +6636,48 @@ final class FrenchStrings extends Strings {
   @override
   String get manuscriptGone => 'Scènes sans note';
   @override
+  String get storyRealCalendar => 'Calendrier réel';
+  @override
+  String get storyNewCalendar => 'Nouveau calendrier';
+  @override
+  String get storyMainCalendar => 'Calendrier principal';
+  @override
+  String get storyMakeMain => 'En faire le calendrier principal';
+  @override
+  String get storyOtherCalendar =>
+      'Une façon de lire une date et de la saisir : les notes gardent celle du '
+      'calendrier principal.';
+  @override
+  String get storyMonths => 'Mois';
+  @override
+  String get storyAddMonth => 'Ajouter un mois';
+  @override
+  String get storyMonthBroken => 'Nombre de jours manquant';
+  @override
+  String get storyDays => 'Jours';
+  @override
+  String get storyWeek => 'Jours de la semaine';
+  @override
+  String get storyEra => 'Après l’année';
+  @override
+  String get storyEraBefore => 'Avant la première année';
+  @override
+  String get storyFirstDay => 'Son premier jour tombe le';
+  @override
+  String get storySharedDay => 'Indiquer un jour commun';
+  @override
+  String get storySameDays => 'Les mêmes jours, dans les deux';
+  @override
+  String get storyTime => 'Heure';
+  @override
+  String get storyOutside => 'Dates absentes du calendrier';
+  @override
+  String get storyDatesMoved => 'Ces dates désigneraient un autre jour';
+  @override
+  String get storyDatesLeave => 'Laisser les dates';
+  @override
+  String get storyDatesMove => 'Déplacer les dates';
+  @override
   String get novelWhen => 'Quand';
   @override
   String get novelPov => 'Point de vue';

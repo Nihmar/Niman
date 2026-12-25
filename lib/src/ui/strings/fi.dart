@@ -6469,6 +6469,48 @@ final class FinnishStrings extends Strings {
   @override
   String get manuscriptGone => 'Kohtaukset ilman muistiinpanoa';
   @override
+  String get storyRealCalendar => 'Todellinen kalenteri';
+  @override
+  String get storyNewCalendar => 'Uusi kalenteri';
+  @override
+  String get storyMainCalendar => 'Pääkalenteri';
+  @override
+  String get storyMakeMain => 'Tee siitä pääkalenteri';
+  @override
+  String get storyOtherCalendar =>
+      'Tapa lukea ja kirjoittaa päivämäärä: muistiinpanot säilyttävät '
+      'pääkalenterin päivän.';
+  @override
+  String get storyMonths => 'Kuukaudet';
+  @override
+  String get storyAddMonth => 'Lisää kuukausi';
+  @override
+  String get storyMonthBroken => 'Päivien määrä puuttuu';
+  @override
+  String get storyDays => 'Päivät';
+  @override
+  String get storyWeek => 'Viikonpäivät';
+  @override
+  String get storyEra => 'Vuoden jälkeen';
+  @override
+  String get storyEraBefore => 'Ennen ensimmäistä vuotta';
+  @override
+  String get storyFirstDay => 'Sen ensimmäinen päivä on';
+  @override
+  String get storySharedDay => 'Anna yhteinen päivä';
+  @override
+  String get storySameDays => 'Samat päivät molemmissa';
+  @override
+  String get storyTime => 'Aika';
+  @override
+  String get storyOutside => 'Päivät, joita kalenterissa ei ole';
+  @override
+  String get storyDatesMoved => 'Nämä päivät tarkoittaisivat toista päivää';
+  @override
+  String get storyDatesLeave => 'Jätä päivät';
+  @override
+  String get storyDatesMove => 'Siirrä päivät';
+  @override
   String get novelWhen => 'Milloin';
   @override
   String get novelPov => 'Näkökulma';

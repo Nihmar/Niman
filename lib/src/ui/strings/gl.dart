@@ -6479,6 +6479,48 @@ final class GalicianStrings extends Strings {
   @override
   String get manuscriptGone => 'Escenas sen nota';
   @override
+  String get storyRealCalendar => 'Calendario real';
+  @override
+  String get storyNewCalendar => 'Novo calendario';
+  @override
+  String get storyMainCalendar => 'Calendario principal';
+  @override
+  String get storyMakeMain => 'Facelo o calendario principal';
+  @override
+  String get storyOtherCalendar =>
+      'Un xeito de ler unha data e de escribila: as notas conservan a do '
+      'calendario principal.';
+  @override
+  String get storyMonths => 'Meses';
+  @override
+  String get storyAddMonth => 'Engadir un mes';
+  @override
+  String get storyMonthBroken => 'Falta o número de días';
+  @override
+  String get storyDays => 'Días';
+  @override
+  String get storyWeek => 'Días da semana';
+  @override
+  String get storyEra => 'Despois do ano';
+  @override
+  String get storyEraBefore => 'Antes do primeiro ano';
+  @override
+  String get storyFirstDay => 'O seu primeiro día cae o';
+  @override
+  String get storySharedDay => 'Indicar un día en común';
+  @override
+  String get storySameDays => 'Os mesmos días, nos dous';
+  @override
+  String get storyTime => 'Hora';
+  @override
+  String get storyOutside => 'Datas que o calendario non ten';
+  @override
+  String get storyDatesMoved => 'Estas datas indicarían outro día';
+  @override
+  String get storyDatesLeave => 'Deixar as datas';
+  @override
+  String get storyDatesMove => 'Mover as datas';
+  @override
   String get novelWhen => 'Cando';
   @override
   String get novelPov => 'Punto de vista';

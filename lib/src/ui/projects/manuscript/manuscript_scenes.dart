@@ -9,13 +9,22 @@ import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_sections.dart';
+import 'package:niman/src/projects/story_calendar.dart';
+import 'package:niman/src/projects/story_date.dart';
 import 'package:niman/src/ui/projects/sheet_field_row.dart' show sheetLinkName;
+import 'package:niman/src/ui/projects/story/story_text.dart';
 
 /// One scene, of the book or out of it.
 @immutable
 final class SceneEntry {
   /// Creates the scene.
-  const new({required this.name, this.line, this.note, this.typed});
+  const new({
+    required this.name,
+    this.line,
+    this.note,
+    this.typed,
+    this.calendar = const StoryCalendar.real(),
+  });
 
   /// Its item in the Manuscript; null for one no chapter names.
   final ManuscriptLine? line;
@@ -29,13 +38,20 @@ final class SceneEntry {
   /// What it is called.
   final String name;
 
+  /// The day of the story it says in [field]; null for none.
+  StoryDate? dateIn(ProjectField field) =>
+      StoryDate.tryParse(typed?.first(field.key.toLowerCase()));
+
   /// Its words, or null for a note that is not there.
   int? get words => note?.words;
+
+  /// The calendar its dates are read by.
+  final StoryCalendar calendar;
 
   /// What it says of [field], as one reads it; empty for nothing.
   String value(ProjectField field) =>
       [...?typed?.fields[field.key.toLowerCase()]]
-          .map(sheetLinkName)
+          .map((text) => storyFieldText(calendar, field, sheetLinkName(text)))
           .join(', ');
 }
 
@@ -49,12 +65,14 @@ final class ManuscriptScenes {
     required Map<String, Note?> linked,
     required List<TypedNote> notes,
     required List<ProjectField> fields,
+    StoryCalendar calendar = const StoryCalendar.real(),
   }) {
     final typed = {for (final note in notes) note.path: note};
     final entries = <ManuscriptLine, SceneEntry>{
       for (final line in manuscript.scenes)
         line: SceneEntry(
           line: line,
+          calendar: calendar,
           note: linked[line.text],
           typed: typed[linked[line.text]?.path],
           name:
@@ -70,7 +88,12 @@ final class ManuscriptScenes {
         if (manuscript.scenes.every((line) => linked.containsKey(line.text)))
           for (final note in notes)
             if (note.type == sceneNoteType && !placed.contains(note.path))
-              SceneEntry(note: note.row, typed: note, name: note.name),
+              SceneEntry(
+                note: note.row,
+                typed: note,
+                name: note.name,
+                calendar: calendar,
+              ),
       ],
       fields: fields,
     );

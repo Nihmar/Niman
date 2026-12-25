@@ -22,6 +22,7 @@ import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/project_book.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_sections.dart';
+import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_board_view.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
@@ -54,6 +55,7 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
   Map<String, Note?> _linked = const {};
   List<TypedNote> _notes = const [];
   List<ProjectField> _fields = const [];
+  StoryCalendar _calendar = const StoryCalendar.real();
   Project? _project;
   ManuscriptView _view = bookView;
   int _asked = 0;
@@ -104,6 +106,9 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
     final templates = project == null
         ? null
         : await sheets.state.templatesOf(project);
+    final calendars = project == null
+        ? null
+        : await sheets.state.calendarsOf(project);
     if (!mounted || asked != _asked) return;
     setState(() {
       _linked = {
@@ -112,6 +117,7 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
       };
       _project = project;
       _notes = notes;
+      _calendar = calendars?.main ?? _calendar;
       _fields = listedFields([
         for (final template in templates ?? const <Never>[])
           if (template.type == sceneNoteType) ...template.declaration.fields,
@@ -128,6 +134,7 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
         linked: _linked,
         notes: _notes,
         fields: _fields,
+        calendar: _calendar,
       );
       final actions = ManuscriptActions(
         manuscript: _manuscript,

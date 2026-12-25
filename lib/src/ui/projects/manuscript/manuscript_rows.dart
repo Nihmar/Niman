@@ -208,7 +208,7 @@ List<ManuscriptRow> manuscriptRows(
           final at = field.choices.indexOf(a);
           final bt = field.choices.indexOf(b);
           if (at >= 0 && bt >= 0) return at.compareTo(bt);
-          return a.toLowerCase().compareTo(b.toLowerCase());
+          return _compareIn(groups[a]!.first, groups[b]!.first, field);
         });
       return [
         for (final value in values) ...[
@@ -233,7 +233,7 @@ void _sort(List<SceneEntry> entries, ManuscriptView view) {
     ByBook() => 0,
     ByName() => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
     ByWords() => (a.words ?? 0).compareTo(b.words ?? 0),
-    ByField(:final field) => _compare(a.value(field), b.value(field), field),
+    ByField(:final field) => _compareIn(a, b, field),
   };
   entries.sort((a, b) {
     final order = view.descending ? by(b, a) : by(a, b);
@@ -242,6 +242,16 @@ void _sort(List<SceneEntry> entries, ManuscriptView view) {
     final book = a.line!.number.compareTo(b.line!.number);
     return view.order is ByBook && view.descending ? -book : book;
   });
+}
+
+int _compareIn(SceneEntry a, SceneEntry b, ProjectField field) {
+  if (field.kind == ProjectFieldKind.storyDate) {
+    final (at, bt) = (a.dateIn(field), b.dateIn(field));
+    if (at != null && bt != null) return at.compareTo(bt);
+    // One that says no day is before the first of them, as one that is empty.
+    if (at != null || bt != null) return at == null ? -1 : 1;
+  }
+  return _compare(a.value(field), b.value(field), field);
 }
 
 int _compare(String a, String b, ProjectField field) {

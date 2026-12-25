@@ -6464,6 +6464,48 @@ final class SwedishStrings extends Strings {
   @override
   String get manuscriptGone => 'Scener utan anteckning';
   @override
+  String get storyRealCalendar => 'Verklig kalender';
+  @override
+  String get storyNewCalendar => 'Ny kalender';
+  @override
+  String get storyMainCalendar => 'Huvudkalender';
+  @override
+  String get storyMakeMain => 'Gör den till huvudkalender';
+  @override
+  String get storyOtherCalendar =>
+      'Ett sätt att läsa och skriva ett datum: anteckningarna behåller '
+      'huvudkalenderns.';
+  @override
+  String get storyMonths => 'Månader';
+  @override
+  String get storyAddMonth => 'Lägg till en månad';
+  @override
+  String get storyMonthBroken => 'Antal dagar saknas';
+  @override
+  String get storyDays => 'Dagar';
+  @override
+  String get storyWeek => 'Veckodagar';
+  @override
+  String get storyEra => 'Efter året';
+  @override
+  String get storyEraBefore => 'Före det första året';
+  @override
+  String get storyFirstDay => 'Dess första dag infaller';
+  @override
+  String get storySharedDay => 'Ange en gemensam dag';
+  @override
+  String get storySameDays => 'Samma dagar i båda';
+  @override
+  String get storyTime => 'Tid';
+  @override
+  String get storyOutside => 'Datum som kalendern inte har';
+  @override
+  String get storyDatesMoved => 'Dessa datum skulle betyda en annan dag';
+  @override
+  String get storyDatesLeave => 'Låt datumen vara';
+  @override
+  String get storyDatesMove => 'Flytta datumen';
+  @override
   String get novelWhen => 'När';
   @override
   String get novelPov => 'Perspektiv';

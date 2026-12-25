@@ -60,13 +60,15 @@ type: project
 project: Novel
 goal: 80000
 author: Ada Rossi
+calendar: "[[Calendar of the Tides]]"
 ---
 A lighthouse goes dark, and the keeper's daughter goes to find out why.
 ```
 
 `project:` is the name of its [type](#project-types). A note belongs to the
 nearest folder up its path that holds a project note, so a project can be inside
-another: a book in the folder of its series.
+another: a book in the folder of its series. `calendar:` is the
+[calendar](#story-dates-and-calendars) its story is dated by.
 
 Of two project notes in one folder, the one named as the folder counts.
 
@@ -86,8 +88,9 @@ something in it:
   and **Add task** for a new one;
 - **Scenes** by status: how many have each of the choices of the type;
 - **Characters**, with the number of scenes each is in;
-- **To sort out**: the scenes in no chapter and the characters in no scene. A
-  press opens the one there is, or asks which.
+- **To sort out**: the scenes in no chapter, the characters in no scene and the
+  notes with a date their calendar does not have. A press opens the one there
+  is, or asks which.
 
 On a wide window it is in two columns, on a phone in one.
 
@@ -158,8 +161,8 @@ labels, in the order of the template.
 - **With room beside the text** the sheet is a column at its left; a press on
   its title folds it to a line above the text, and another brings it back. In a
   narrower pane, and on a phone, it is above the text.
-- **Each field is changed as what it is**: a list to choose from, a calendar, a
-  switch, a picture from the device, text and numbers typed in place.
+- **Each field is changed as what it is**: a list to choose from, a calendar
+  ([the story's](#story-dates-and-calendars) for its dates), a switch, a picture from the device, text and numbers typed in place.
 - **A link** is picked among the project's notes of its kind, or made there:
   type a name, and the note is made from its template, linked, and the one you
   were writing stays open. A press on a link opens its note; one whose note is
@@ -180,6 +183,49 @@ back. **Settings → Editor** has the switches of the properties panel
 A kind of note the type has no template for, or whose template has a mistake,
 keeps its ordinary properties, with a line that says so and, for the mistake,
 opens the template.
+
+## Story dates and calendars
+
+A field of type `story-date` holds a day of the story: `when: 312-08-17`, the
+year, the month and the day in numbers, and `when: 312-08-17 14:30` with a time.
+A year before the first is negative: `-12-03-01`. A press on the field opens a
+picker: the year is typed, the month is chosen by its name, the day pressed.
+
+Until you say otherwise the days are those of the real calendar. A story with a
+calendar of its own has a note for it:
+
+```yaml
+---
+type: story-calendar
+months:
+  - Sowing 36
+  - Wind 36
+week: [First, High, Dead]
+era: "after the Founding"
+era_before: "before the Founding"
+---
+```
+
+It opens as a form: the months with their days, in order, the days of the week,
+if it has weeks, and what is written after the year. Every year has the same
+months: there are no leap days. **New calendar…**, in the picker and in the form,
+makes one, and so does *World* in the bar of a novel.
+
+**The main calendar** is the one the project note names in `calendar:`; **Make it
+the main calendar**, in the form, writes it. The dates in the notes are always
+its, in numbers, so giving a month another name changes no note.
+
+**Another calendar** of the project is a way to read a date and to type it. It
+needs one thing more, the main calendar's day its own first day falls on
+(`day_one: 296-04-12`): pick it in the form, or give any day the two share and it
+is worked out. The picker then offers both, and writes the main one's day. The
+form shows the days of your notes in the two.
+
+**Changing the months of the main calendar** can make a date name another day, or
+none. The form lists those dates before it changes anything: leave them as they
+are, or have them written again on the day they were. No note is changed without
+that yes. A date the calendar does not have, and words where a day goes, are kept
+as written, and are in *To sort out* in the Overview.
 
 ## The Manuscript
 

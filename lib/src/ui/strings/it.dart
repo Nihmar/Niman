@@ -6498,6 +6498,48 @@ final class ItalianStrings extends Strings {
   @override
   String get manuscriptGone => 'Scene senza più la nota';
   @override
+  String get storyRealCalendar => 'Calendario reale';
+  @override
+  String get storyNewCalendar => 'Nuovo calendario';
+  @override
+  String get storyMainCalendar => 'Calendario principale';
+  @override
+  String get storyMakeMain => 'Rendilo il calendario principale';
+  @override
+  String get storyOtherCalendar =>
+      'Un modo di leggere una data e di scriverla: le note tengono quella del '
+      'calendario principale.';
+  @override
+  String get storyMonths => 'Mesi';
+  @override
+  String get storyAddMonth => 'Aggiungi un mese';
+  @override
+  String get storyMonthBroken => 'Manca il numero di giorni';
+  @override
+  String get storyDays => 'Giorni';
+  @override
+  String get storyWeek => 'Giorni della settimana';
+  @override
+  String get storyEra => 'Dopo l’anno';
+  @override
+  String get storyEraBefore => 'Prima dell’anno uno';
+  @override
+  String get storyFirstDay => 'Il suo primo giorno cade il';
+  @override
+  String get storySharedDay => 'Indica un giorno in comune';
+  @override
+  String get storySameDays => 'Gli stessi giorni, in entrambi';
+  @override
+  String get storyTime => 'Ora';
+  @override
+  String get storyOutside => 'Date che il calendario non ha';
+  @override
+  String get storyDatesMoved => 'Queste date indicherebbero un altro giorno';
+  @override
+  String get storyDatesLeave => 'Lascia le date';
+  @override
+  String get storyDatesMove => 'Sposta le date';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Punto di vista';

@@ -6469,6 +6469,48 @@ final class AlbanianStrings extends Strings {
   @override
   String get manuscriptGone => 'Skena pa shënim';
   @override
+  String get storyRealCalendar => 'Kalendar real';
+  @override
+  String get storyNewCalendar => 'Kalendar i ri';
+  @override
+  String get storyMainCalendar => 'Kalendari kryesor';
+  @override
+  String get storyMakeMain => 'Bëje kalendarin kryesor';
+  @override
+  String get storyOtherCalendar =>
+      'Një mënyrë për të lexuar dhe shkruar një datë: shënimet mbajnë atë të '
+      'kalendarit kryesor.';
+  @override
+  String get storyMonths => 'Muaj';
+  @override
+  String get storyAddMonth => 'Shto një muaj';
+  @override
+  String get storyMonthBroken => 'Mungon numri i ditëve';
+  @override
+  String get storyDays => 'Ditë';
+  @override
+  String get storyWeek => 'Ditët e javës';
+  @override
+  String get storyEra => 'Pas vitit';
+  @override
+  String get storyEraBefore => 'Para vitit të parë';
+  @override
+  String get storyFirstDay => 'Dita e tij e parë bie më';
+  @override
+  String get storySharedDay => 'Jep një ditë të përbashkët';
+  @override
+  String get storySameDays => 'Të njëjtat ditë, në të dy';
+  @override
+  String get storyTime => 'Ora';
+  @override
+  String get storyOutside => 'Data që kalendari nuk i ka';
+  @override
+  String get storyDatesMoved => 'Këto data do të tregonin një ditë tjetër';
+  @override
+  String get storyDatesLeave => 'Lëri datat';
+  @override
+  String get storyDatesMove => 'Zhvendosi datat';
+  @override
   String get novelWhen => 'Kur';
   @override
   String get novelPov => 'Këndvështrimi';

@@ -6353,6 +6353,48 @@ final class TurkishStrings extends Strings {
   @override
   String get manuscriptGone => 'Notu olmayan sahneler';
   @override
+  String get storyRealCalendar => 'Gerçek takvim';
+  @override
+  String get storyNewCalendar => 'Yeni takvim';
+  @override
+  String get storyMainCalendar => 'Ana takvim';
+  @override
+  String get storyMakeMain => 'Ana takvim yap';
+  @override
+  String get storyOtherCalendar =>
+      'Bir tarihi okumanın ve yazmanın bir yolu: notlar ana takvimdekini '
+      'korur.';
+  @override
+  String get storyMonths => 'Aylar';
+  @override
+  String get storyAddMonth => 'Ay ekle';
+  @override
+  String get storyMonthBroken => 'Gün sayısı eksik';
+  @override
+  String get storyDays => 'Günler';
+  @override
+  String get storyWeek => 'Haftanın günleri';
+  @override
+  String get storyEra => 'Yıldan sonra';
+  @override
+  String get storyEraBefore => 'İlk yıldan önce';
+  @override
+  String get storyFirstDay => 'İlk günü şuna denk gelir';
+  @override
+  String get storySharedDay => 'Ortak bir gün belirt';
+  @override
+  String get storySameDays => 'İkisinde de aynı günler';
+  @override
+  String get storyTime => 'Saat';
+  @override
+  String get storyOutside => 'Takvimde olmayan tarihler';
+  @override
+  String get storyDatesMoved => 'Bu tarihler başka bir günü gösterirdi';
+  @override
+  String get storyDatesLeave => 'Tarihleri bırak';
+  @override
+  String get storyDatesMove => 'Tarihleri taşı';
+  @override
   String get novelWhen => 'Ne zaman';
   @override
   String get novelPov => 'Bakış açısı';

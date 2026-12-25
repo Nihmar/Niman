@@ -6533,6 +6533,48 @@ final class CatalanStrings extends Strings {
   @override
   String get manuscriptGone => 'Escenes sense nota';
   @override
+  String get storyRealCalendar => 'Calendari real';
+  @override
+  String get storyNewCalendar => 'Calendari nou';
+  @override
+  String get storyMainCalendar => 'Calendari principal';
+  @override
+  String get storyMakeMain => 'Fes-lo el calendari principal';
+  @override
+  String get storyOtherCalendar =>
+      'Una manera de llegir una data i d’escriure-la: les notes conserven la '
+      'del calendari principal.';
+  @override
+  String get storyMonths => 'Mesos';
+  @override
+  String get storyAddMonth => 'Afegeix un mes';
+  @override
+  String get storyMonthBroken => 'Falta el nombre de dies';
+  @override
+  String get storyDays => 'Dies';
+  @override
+  String get storyWeek => 'Dies de la setmana';
+  @override
+  String get storyEra => 'Després de l’any';
+  @override
+  String get storyEraBefore => 'Abans del primer any';
+  @override
+  String get storyFirstDay => 'El seu primer dia cau el';
+  @override
+  String get storySharedDay => 'Indica un dia en comú';
+  @override
+  String get storySameDays => 'Els mateixos dies, en tots dos';
+  @override
+  String get storyTime => 'Hora';
+  @override
+  String get storyOutside => 'Dates que el calendari no té';
+  @override
+  String get storyDatesMoved => 'Aquestes dates indicarien un altre dia';
+  @override
+  String get storyDatesLeave => 'Deixa les dates';
+  @override
+  String get storyDatesMove => 'Mou les dates';
+  @override
   String get novelWhen => 'Quan';
   @override
   String get novelPov => 'Punt de vista';

@@ -5,6 +5,7 @@ library;
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/projects/project_field.dart';
+import 'package:niman/src/projects/story_calendar.dart';
 
 /// The doors a sheet goes through.
 @immutable
@@ -18,6 +19,8 @@ final class SheetActions {
     required this.pickPicture,
     required this.findPicture,
     this.deadLinks = DeadLinks.none,
+    this.calendars,
+    this.onNewCalendar,
   });
 
   /// Writes a property: its key and its value as YAML, empty for none.
@@ -40,6 +43,13 @@ final class SheetActions {
 
   /// The file a picture's value names, absolute; null when there is none.
   final Future<String?> Function(String value) findPicture;
+
+  /// The calendars the story's dates are read by (#1595); null for the real
+  /// one alone.
+  final ProjectCalendars? calendars;
+
+  /// Makes a calendar for the project; null where none can be made.
+  final VoidCallback? onNewCalendar;
 
   /// The links of the note that name nothing.
   final DeadLinks deadLinks;

@@ -6394,6 +6394,48 @@ final class LatvianStrings extends Strings {
   @override
   String get manuscriptGone => 'Ainas bez piezīmes';
   @override
+  String get storyRealCalendar => 'Īstais kalendārs';
+  @override
+  String get storyNewCalendar => 'Jauns kalendārs';
+  @override
+  String get storyMainCalendar => 'Galvenais kalendārs';
+  @override
+  String get storyMakeMain => 'Padarīt par galveno kalendāru';
+  @override
+  String get storyOtherCalendar =>
+      'Veids, kā lasīt un rakstīt datumu: piezīmes patur galvenā kalendāra '
+      'datumu.';
+  @override
+  String get storyMonths => 'Mēneši';
+  @override
+  String get storyAddMonth => 'Pievienot mēnesi';
+  @override
+  String get storyMonthBroken => 'Trūkst dienu skaita';
+  @override
+  String get storyDays => 'Dienas';
+  @override
+  String get storyWeek => 'Nedēļas dienas';
+  @override
+  String get storyEra => 'Aiz gada';
+  @override
+  String get storyEraBefore => 'Pirms pirmā gada';
+  @override
+  String get storyFirstDay => 'Tā pirmā diena ir';
+  @override
+  String get storySharedDay => 'Norādīt kopīgu dienu';
+  @override
+  String get storySameDays => 'Tās pašas dienas abos';
+  @override
+  String get storyTime => 'Laiks';
+  @override
+  String get storyOutside => 'Datumi, kuru kalendārā nav';
+  @override
+  String get storyDatesMoved => 'Šie datumi nozīmētu citu dienu';
+  @override
+  String get storyDatesLeave => 'Atstāt datumus';
+  @override
+  String get storyDatesMove => 'Pārcelt datumus';
+  @override
   String get novelWhen => 'Kad';
   @override
   String get novelPov => 'Skatpunkts';

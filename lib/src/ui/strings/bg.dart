@@ -6461,6 +6461,48 @@ final class BulgarianStrings extends Strings {
   @override
   String get manuscriptGone => 'Сцени без бележка';
   @override
+  String get storyRealCalendar => 'Истински календар';
+  @override
+  String get storyNewCalendar => 'Нов календар';
+  @override
+  String get storyMainCalendar => 'Основен календар';
+  @override
+  String get storyMakeMain => 'Направи го основен календар';
+  @override
+  String get storyOtherCalendar =>
+      'Начин да се чете и въвежда дата: бележките пазят датата по основния '
+      'календар.';
+  @override
+  String get storyMonths => 'Месеци';
+  @override
+  String get storyAddMonth => 'Добавяне на месец';
+  @override
+  String get storyMonthBroken => 'Липсва броят на дните';
+  @override
+  String get storyDays => 'Дни';
+  @override
+  String get storyWeek => 'Дни от седмицата';
+  @override
+  String get storyEra => 'След годината';
+  @override
+  String get storyEraBefore => 'Преди първата година';
+  @override
+  String get storyFirstDay => 'Първият му ден е на';
+  @override
+  String get storySharedDay => 'Посочване на общ ден';
+  @override
+  String get storySameDays => 'Същите дни в двата';
+  @override
+  String get storyTime => 'Час';
+  @override
+  String get storyOutside => 'Дати, които календарът няма';
+  @override
+  String get storyDatesMoved => 'Тези дати биха означавали друг ден';
+  @override
+  String get storyDatesLeave => 'Остави датите';
+  @override
+  String get storyDatesMove => 'Премести датите';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

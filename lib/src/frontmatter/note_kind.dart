@@ -11,6 +11,7 @@ import 'package:niman/src/ui/kinds/slides/slides_kind.dart';
 import 'package:niman/src/ui/projects/manuscript/manuscript_kind.dart';
 import 'package:niman/src/ui/projects/overview/overview_kind.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
+import 'package:niman/src/ui/projects/story/calendar_kind.dart';
 
 /// The note text as seen and edited by a kind GUI.
 abstract interface class NoteKindHost {
@@ -85,6 +86,7 @@ final class NoteKinds {
     KanbanKindGui(),
     ManuscriptKindGui(),
     ProjectKindGui(),
+    StoryCalendarKindGui(),
   ];
 
   /// The `type` of every registered kind.

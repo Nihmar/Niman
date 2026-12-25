@@ -181,7 +181,7 @@ void main() {
       for (final language in AppLanguages.supported) {
         AppLanguages.choice = language;
         final templates = novelTemplates();
-        expect(templates, hasLength(6), reason: '$language: two names alike');
+        expect(templates, hasLength(7), reason: '$language: two names alike');
         for (final MapEntry(key: name, value: text) in templates.entries) {
           final read = readProjectFields(text);
           final where = '$language $name\n$text';
@@ -320,7 +320,7 @@ void main() {
           ))
             '${section.name} ${section.kinds.join(',')}',
         ],
-        ['Characters character', 'World event,place'],
+        ['Characters character', 'World event,place,story-calendar'],
       );
     });
 
@@ -444,6 +444,69 @@ void main() {
       expect(after.note.name, 'Fog');
       expect(after.place, (chapter: 'One', number: 1));
       expect(after.line, 'She goes.');
+    });
+
+    test('its calendars read its dates, and the ones they have not are to '
+        'sort out (#1595)', () async {
+      await ensureNovelType(session);
+      await write(
+        'Book',
+        'Book',
+        '---\ntype: project\nproject: Novel\ncalendar: "[[Tides]]"\n---\n',
+      );
+      await write(
+        'Book/World',
+        'Tides',
+        '---\ntype: story-calendar\nmonths: [Sowing 36, Wind 36]\n---\n',
+      );
+      await write(
+        'Book/World',
+        'Nets',
+        '---\ntype: story-calendar\nmonths: [Heron 28]\nday_one: 2-01-01\n'
+            '---\n',
+      );
+      for (final (name, date) in [
+        ('Fog', '3-02-36'),
+        ('Late', '3-02-37'),
+        ('Vague', 'the third day'),
+        ('Undated', ''),
+      ]) {
+        await write(
+          'Book/Scenes',
+          name,
+          '---\ntype: scene\nwhen: $date\n---\n',
+        );
+      }
+      final state = ProjectsState(session);
+      addTearDown(state.dispose);
+      await state.refresh();
+      final project = state.projects.of('Book/Book.md')!;
+      final calendars = await state.calendarsOf(project);
+      expect(calendars.main.name, 'Tides');
+      expect(calendars.others.single.name, 'Nets');
+      Future<List<String>> outside() async => [
+        for (final note in (await readProjectOverview(state, project)).outside)
+          note.name,
+      ];
+      expect(await outside(), unorderedEquals(['Late', 'Vague']));
+
+      // By its name too, and the real one while it has no months.
+      await session.ops!.saveNote(
+        'Book/Book.md',
+        '---\ntype: project\nproject: Novel\ncalendar: nets\n---\n',
+      );
+      await state.refresh();
+      final now = await state.calendarsOf(project);
+      expect(now.main.name, 'Nets');
+      expect(now.others, isEmpty);
+      await session.ops!.saveNote(
+        'Book/World/Nets.md',
+        '---\ntype: story-calendar\n---\n',
+      );
+      await state.refresh();
+      final empty = await state.calendarsOf(project);
+      expect(empty.main.isReal, isTrue);
+      expect(empty.named, 'Book/World/Nets.md');
     });
 
     test('an empty project is its note, and a folder keeps its own', () async {

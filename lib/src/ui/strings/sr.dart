@@ -6484,6 +6484,48 @@ final class SerbianStrings extends Strings {
   @override
   String get manuscriptGone => 'Сцене без белешке';
   @override
+  String get storyRealCalendar => 'Стварни календар';
+  @override
+  String get storyNewCalendar => 'Нови календар';
+  @override
+  String get storyMainCalendar => 'Главни календар';
+  @override
+  String get storyMakeMain => 'Постави као главни календар';
+  @override
+  String get storyOtherCalendar =>
+      'Начин читања и уписивања датума: белешке задржавају датум главног '
+      'календара.';
+  @override
+  String get storyMonths => 'Месеци';
+  @override
+  String get storyAddMonth => 'Додај месец';
+  @override
+  String get storyMonthBroken => 'Недостаје број дана';
+  @override
+  String get storyDays => 'Дани';
+  @override
+  String get storyWeek => 'Дани у недељи';
+  @override
+  String get storyEra => 'После године';
+  @override
+  String get storyEraBefore => 'Пре прве године';
+  @override
+  String get storyFirstDay => 'Његов први дан пада на';
+  @override
+  String get storySharedDay => 'Наведи заједнички дан';
+  @override
+  String get storySameDays => 'Исти дани у оба';
+  @override
+  String get storyTime => 'Време';
+  @override
+  String get storyOutside => 'Датуми којих календар нема';
+  @override
+  String get storyDatesMoved => 'Ови датуми би значили други дан';
+  @override
+  String get storyDatesLeave => 'Остави датуме';
+  @override
+  String get storyDatesMove => 'Помери датуме';
+  @override
   String get novelWhen => 'Када';
   @override
   String get novelPov => 'Тачка гледишта';

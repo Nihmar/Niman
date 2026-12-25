@@ -6449,6 +6449,48 @@ final class HungarianStrings extends Strings {
   @override
   String get manuscriptGone => 'Jelenetek jegyzet nélkül';
   @override
+  String get storyRealCalendar => 'Valódi naptár';
+  @override
+  String get storyNewCalendar => 'Új naptár';
+  @override
+  String get storyMainCalendar => 'Fő naptár';
+  @override
+  String get storyMakeMain => 'Legyen ez a fő naptár';
+  @override
+  String get storyOtherCalendar =>
+      'Egy mód a dátum olvasására és beírására: a jegyzetek a fő naptár '
+      'dátumát őrzik.';
+  @override
+  String get storyMonths => 'Hónapok';
+  @override
+  String get storyAddMonth => 'Hónap hozzáadása';
+  @override
+  String get storyMonthBroken => 'Hiányzik a napok száma';
+  @override
+  String get storyDays => 'Napok';
+  @override
+  String get storyWeek => 'A hét napjai';
+  @override
+  String get storyEra => 'Az év után';
+  @override
+  String get storyEraBefore => 'Az első év előtt';
+  @override
+  String get storyFirstDay => 'Első napja erre esik';
+  @override
+  String get storySharedDay => 'Közös nap megadása';
+  @override
+  String get storySameDays => 'Ugyanazok a napok mindkettőben';
+  @override
+  String get storyTime => 'Idő';
+  @override
+  String get storyOutside => 'A naptárban nem létező dátumok';
+  @override
+  String get storyDatesMoved => 'Ezek a dátumok más napot jelentenének';
+  @override
+  String get storyDatesLeave => 'Dátumok meghagyása';
+  @override
+  String get storyDatesMove => 'Dátumok áthelyezése';
+  @override
   String get novelWhen => 'Mikor';
   @override
   String get novelPov => 'Nézőpont';

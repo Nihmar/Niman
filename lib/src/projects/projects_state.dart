@@ -11,6 +11,8 @@ import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_scenes.dart';
+import 'package:niman/src/projects/story_calendar.dart';
+import 'package:niman/src/projects/story_notes.dart';
 
 /// The `type:` of the note that holds a project's chapters.
 const String manuscriptNoteType = 'manuscript';
@@ -38,6 +40,7 @@ final class ProjectsState extends ChangeNotifier {
   final Map<String, List<ProjectTemplate>> _templatesRead = {};
   final Map<String, Future<Map<String, List<TypedNote>>>> _scenes = {};
   final Map<String, Future<Map<String, ScenePlace>>> _places = {};
+  final Map<String, Future<ProjectCalendars>> _calendars = {};
   Future<void>? _running;
   bool _again = false;
   bool _disposed = false;
@@ -76,6 +79,7 @@ final class ProjectsState extends ChangeNotifier {
       _templates.clear();
       _scenes.clear();
       _places.clear();
+      _calendars.clear();
       // A library with no project is told nothing by its every save.
       if (!nothing) notifyListeners();
     } while (_again);
@@ -94,6 +98,7 @@ final class ProjectsState extends ChangeNotifier {
       ...projectNoteKinds,
       manuscriptNoteType,
       projectNoteType,
+      storyCalendarNoteType,
       for (final template in await templatesOf(project)) ?template.type,
     };
     final projects = _projects;
@@ -164,6 +169,10 @@ final class ProjectsState extends ChangeNotifier {
       return const {};
     }
   }
+
+  /// The calendars the dates of [project] are read by (#1595).
+  Future<ProjectCalendars> calendarsOf(Project project) =>
+      _calendars[project.folder] ??= readProjectCalendars(this, project);
 
   /// The Manuscript of [project] as it is on the disk, and the path of its
   /// note; null for a project without one.

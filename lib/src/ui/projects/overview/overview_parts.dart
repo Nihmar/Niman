@@ -340,6 +340,7 @@ final class OverviewChecks extends StatelessWidget {
       [
         ('loose', AppStrings.overviewLoose, overview.loose),
         ('alone', AppStrings.overviewAlone, overview.alone),
+        ('outside', AppStrings.storyOutside, overview.outside),
       ].where((check) => check.$3.isNotEmpty).toList();
 
   @override

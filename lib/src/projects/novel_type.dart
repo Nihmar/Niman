@@ -9,6 +9,7 @@ library;
 import 'package:niman/src/frontmatter/yaml_scalar.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The Novel type's templates: name, without the `.md`, and text.
@@ -23,7 +24,12 @@ Map<String, String> novelTemplates() {
   return {
     AppStrings.novelType: _template(
       type: 'project',
-      keys: {'project': AppStrings.novelType, 'goal': '', 'author': ''},
+      keys: {
+        'project': AppStrings.novelType,
+        'goal': '',
+        'author': '',
+        projectCalendarKey: '',
+      },
     ),
     AppStrings.novelManuscript: _template(
       type: 'manuscript',
@@ -98,6 +104,11 @@ Map<String, String> novelTemplates() {
         (place, '[list, whiteboard]'),
         (characters, null),
       ],
+    ),
+    AppStrings.featureNameCalendar: _template(
+      type: storyCalendarNoteType,
+      folder: AppStrings.novelWorld,
+      keys: {'months': '', 'week': '', 'era': '', calendarDayOneKey: ''},
     ),
   };
 }
