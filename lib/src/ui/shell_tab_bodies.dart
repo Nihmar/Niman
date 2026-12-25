@@ -345,6 +345,7 @@ final class ShellTabBodies {
     workspace: workspace,
     openFile: openSearchNote,
     saveOpen: unsaved.saveAll,
+    onWritten: () => unsaved.notifyDiskChanged(const {}),
     tasks: () =>
         controller.librarySettings.features.value.isOn(LibraryFeature.todo)
         ? tasks.notes

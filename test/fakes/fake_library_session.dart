@@ -1961,6 +1961,9 @@ final class FakeLibrarySession
       final next = await rewrite(path, row.content);
       if (next == null || next == row.content) continue;
       _saved(path, next);
+      // A test that keeps the notes on a disk too has them read off it.
+      final file = File(p.joinAll([?root, ...path.split('/')]));
+      if (root != null && file.existsSync()) file.writeAsStringSync(next);
       changed++;
     }
     onProgress?.call(paths.length, paths.length);
