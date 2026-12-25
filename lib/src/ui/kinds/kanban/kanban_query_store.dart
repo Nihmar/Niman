@@ -81,10 +81,12 @@ final class SessionQueryStore implements KanbanQueryStore {
     // move (#1042's rule for a replace). A save that fails stops the move
     // before it touches the note.
     await tracker?.saveUnder(absolute);
-    final text = await ops.readNote(path);
-    final next = withQueryField(text, field, value);
-    if (next == text) return;
-    await ops.saveNote(path, next, editSession: ++_editSessions);
+    final moved = await ops.editNote(
+      path,
+      (text) => withQueryField(text, field, value),
+      editSession: ++_editSessions,
+    );
+    if (!moved) return;
     // The open editor of the note takes the text the move wrote; it holds
     // nothing the file does not, since it was saved above.
     tracker?.notifyDiskChanged({absolute});

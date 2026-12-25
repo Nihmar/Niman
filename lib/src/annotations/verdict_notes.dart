@@ -96,6 +96,7 @@ final class VerdictNotes {
       path,
       change: (note) async {
         if ((await Isolate.run(() => FileVerdict.parse(note))).isRead) {
+          wrote = false;
           return note;
         }
         wrote = true;

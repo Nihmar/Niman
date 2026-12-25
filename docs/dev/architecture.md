@@ -139,7 +139,9 @@ lines or when responsibilities mix.
   (temp + rename) in one isolate pass → the note is rescanned into the
   index, never beside a write of it: a reindex due while the note's saves
   run waits for them, and a save asked for while one reads the note cancels
-  it (`NoteWriter`, #1132). Every mode of the surface shares one tokenizer for links. Every
+  it (`NoteWriter`, #1132). A write that starts from the note's text goes
+  through `NoteOps.editNote`, which reads it again in the turn that writes it,
+  so an edit saved meanwhile is kept (#1647, #1652). Every mode of the surface shares one tokenizer for links. Every
   atomic write — the joined one and the streaming one alike — ends in
   `publishTempFile` (`core/files.dart`): the temp file is flushed to storage
   before the rename, so a power cut after it cannot bring the note back

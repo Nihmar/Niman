@@ -10,14 +10,12 @@ import 'package:niman/src/transcription/transcription_queue.dart';
 import 'package:niman/src/ui/kinds/audio_transcript_placement.dart';
 import 'package:path/path.dart' as p;
 
-/// Reads a note's text by absolute path, or null when it cannot be read
-/// through the open library.
-typedef TranscriptNoteReader = Future<String?> Function(String notePath);
-
-/// Saves a note's text by absolute path through the library.
-typedef TranscriptNoteSaver = Future<void> Function(
+/// Changes a note's text, by absolute path, through the open library
+/// (`NoteOperations.editNote`): `change` is not asked when the note is not in
+/// it, and asked again when the note is saved meanwhile.
+typedef TranscriptNoteEditor = Future<void> Function(
   String notePath,
-  String text,
+  String? Function(String text) change,
 );
 
 /// Writes finished transcripts into notes nobody has on screen.
@@ -31,12 +29,7 @@ typedef TranscriptNoteSaver = Future<void> Function(
 /// been read gets the job back, for its view to apply with an Undo.
 final class AudioTranscriptWriter {
   /// A writer taking [queue]'s finished jobs whose note is not in [open].
-  new({
-    required this.queue,
-    required this.open,
-    required this.read,
-    required this.save,
-  });
+  new({required this.queue, required this.open, required this.edit});
 
   /// The app's transcription queue.
   final TranscriptionQueue queue;
@@ -44,11 +37,8 @@ final class AudioTranscriptWriter {
   /// The notes currently on screen.
   final OpenAudioNotes open;
 
-  /// Reads a closed note.
-  final TranscriptNoteReader read;
-
-  /// Saves a closed note.
-  final TranscriptNoteSaver save;
+  /// Changes a closed note.
+  final TranscriptNoteEditor edit;
 
   bool _scheduled = false;
   Future<void> _writing = Future<void>.value();
@@ -102,26 +92,33 @@ final class AudioTranscriptWriter {
       return;
     }
     try {
-      final text = await read(job.notePath);
-      if (text == null) {
+      var read = false;
+      var reopened = false;
+      TranscriptEdit? placed;
+      await edit(job.notePath, (text) {
+        read = true;
+        reopened = open.isOpen(job.notePath);
+        placed = reopened ? null : placeTranscript(text, job);
+        return placed?.text;
+      });
+      if (!read) {
         _log.warning('$job: note not in the open library, text dropped');
         return;
       }
-      if (open.isOpen(job.notePath)) {
+      if (reopened) {
         // Reopened meanwhile: its view applies it, with an Undo.
         queue.putBack(job);
         return;
       }
-      final edit = placeTranscript(text, job);
-      if (edit == null) {
+      final written = placed;
+      if (written == null) {
         _log.warning('$job: the clip is no longer in the note, text dropped');
         return;
       }
-      await save(job.notePath, edit.text);
       _log.info(
         '$job: note closed, ${transcript.length} chars written to '
         '${p.basename(job.notePath)}'
-        '${edit.keptEdits ? ' below the description edited meanwhile' : ''} '
+        '${written.keptEdits ? ' below the description edited meanwhile' : ''} '
         'in ${clock.elapsedMilliseconds} ms',
       );
     } on Object catch (error) {
@@ -143,11 +140,10 @@ final audioTranscriptWriterProvider = Provider<AudioTranscriptWriter>((ref) {
   final writer = AudioTranscriptWriter(
     queue: ref.watch(transcriptionQueueProvider),
     open: ref.watch(openAudioNotesProvider),
-    read: (path) async => inLibrary(path)
-        ? await session.ops!.readNote(relPath(path, session.root!))
-        : null,
-    save: (path, text) =>
-        session.ops!.saveNote(relPath(path, session.root!), text),
+    edit: (path, change) async {
+      if (!inLibrary(path)) return;
+      await session.ops!.editNote(relPath(path, session.root!), change);
+    },
   )..start();
   ref.onDispose(writer.stop);
   return writer;

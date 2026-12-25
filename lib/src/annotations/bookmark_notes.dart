@@ -44,7 +44,8 @@ final class BookmarkNotes {
   /// ([putBack]).
   Future<RemovedBookmark> remove(AnnotationMark mark) async {
     _check(mark);
-    late final RemovedBookmark removed;
+    // Not final: the change is asked again when the note is saved meanwhile.
+    late RemovedBookmark removed;
     await companions.rewriteMark(mark, (text, start, end) {
       final after = withoutMark(text, start, end);
       removed = (
@@ -62,17 +63,15 @@ final class BookmarkNotes {
   /// else at the note's end, where a new one goes.
   Future<void> putBack(RemovedBookmark removed) async {
     final ops = companions.ops;
-    final raw = await ops.readNote(removed.note);
-    if (normalizedLineEndings(raw) != removed.after) {
-      await ops.appendToNote(removed.note, removed.section);
-      return;
-    }
-    await ops.saveNote(
+    final back = await ops.editNote(
       removed.note,
-      raw.contains('\r\n')
+      (raw) => normalizedLineEndings(raw) != removed.after
+          ? null
+          : raw.contains('\r\n')
           ? removed.before.replaceAll('\n', '\r\n')
           : removed.before,
     );
+    if (!back) await ops.appendToNote(removed.note, removed.section);
   }
 
   static void _check(AnnotationMark mark) {

@@ -1708,8 +1708,23 @@ final class FakeLibrarySession
     _listNoteFolder = folder;
   }
 
+  /// Runs once, after the next read of a note and before whoever asked has the
+  /// text: an edit saved in the meantime, for a test of a write that starts
+  /// from it.
+  Future<void> Function()? afterNextRead;
+
+  Future<void> _afterRead() async {
+    final then = afterNextRead;
+    afterNextRead = null;
+    await then?.call();
+  }
+
   @override
-  Future<String> readNote(String path) async => _requireRow(path).content;
+  Future<String> readNote(String path) async {
+    final text = _requireRow(path).content;
+    if (afterNextRead != null) await _afterRead();
+    return text;
+  }
 
   @override
   Future<Uint8List> readNoteBytes(String path) async =>
@@ -1778,6 +1793,22 @@ final class FakeLibrarySession
     streamedSaves.add((path, text, editSession));
     _saved(path, text);
     return null;
+  }
+
+  @override
+  Future<bool> editNote(
+    String path,
+    FutureOr<String?> Function(String text) change, {
+    int? editSession,
+  }) async {
+    while (true) {
+      final text = await readNote(path);
+      final next = await change(text);
+      if (next == null || next == text) return false;
+      if (_requireRow(path).content != text) continue;
+      await saveNote(path, next, editSession: editSession);
+      return true;
+    }
   }
 
   /// Every [tidyNote] call, in order.

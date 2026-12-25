@@ -1,6 +1,7 @@
 // The notes annotating a file (#284): found by the file their frontmatter
 // names, wherever they are; made in the annotations folder when the file
 // has none; appended to after.
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -12,6 +13,8 @@ import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/annotation_picture.dart';
 import 'package:niman/src/annotations/bookmark_notes.dart';
 import 'package:niman/src/annotations/companion_notes.dart';
+import 'package:niman/src/annotations/verdict_notes.dart';
+import 'package:niman/src/core/files.dart' show DiskStamp;
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/db/index_database.dart';
@@ -19,6 +22,8 @@ import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/editor/markdown_format.dart';
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/library/note_ops.dart';
+import 'package:niman/src/library/note_save_result.dart';
+import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/markdown/note_load.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
@@ -615,6 +620,67 @@ void main() {
     });
   });
 
+  group('an edit saved while a mark is changed is kept', () {
+    const typed = '\nTyped meanwhile.\n';
+    late String note;
+
+    /// The companions, whose next read of the note is followed by an edit of
+    /// it before the text is theirs.
+    CompanionNotes edited() => CompanionNotes(
+      fields: companions.fields,
+      links: companions.links,
+      ops: _EditedMeanwhile(
+        ops,
+        () => ops.saveNote(note, '${read(note)}$typed', editSession: 1),
+      ),
+    );
+
+    setUp(() async {
+      final written = await write(
+        const Annotation(
+          path: 'Books/Dune.pdf',
+          place: PdfLocation(page: 4, chars: (start: 0, end: 9)),
+          label: 'Spice',
+          quote: 'Passage.',
+          bookmark: true,
+        ),
+      );
+      note = written.path;
+    });
+
+    Future<AnnotationMark> mark() async =>
+        (await companions.marksOf('Books/Dune.pdf')).single;
+
+    test('a bookmark renamed', () async {
+      await BookmarkNotes(edited()).rename(await mark(), 'Sand');
+      expect(read(note), allOf(contains('|Sand]]'), endsWith(typed)));
+    });
+
+    test('a bookmark taken out', () async {
+      await BookmarkNotes(edited()).remove(await mark());
+      expect(read(note), allOf(isNot(contains('Spice')), endsWith(typed)));
+    });
+
+    test('a bookmark put back, which goes at the end', () async {
+      final removed = await BookmarkNotes(companions).remove(await mark());
+      await BookmarkNotes(edited()).putBack(removed);
+      expect(
+        read(note),
+        stringContainsInOrder(['Typed meanwhile.', '|Spice]]']),
+      );
+    });
+
+    test('a rating written in the companion', () async {
+      final verdicts = VerdictNotes(
+        companions: edited(),
+        folder: 'Annotations',
+        suffix: 'Annotation',
+      );
+      await verdicts.setRating('Books/Dune.pdf', 4);
+      expect(read(note), allOf(contains('rating: 4'), endsWith(typed)));
+    });
+  });
+
   group('highlights (#626)', () {
     Annotation highlight(int page, HighlightColour colour) => Annotation(
       path: 'Books/Dune.pdf',
@@ -875,4 +941,60 @@ void main() {
       expect(text, contains('> Passage 5.\r\n'));
     });
   });
+}
+
+/// The operations of [_ops], with [_edit] made once between a read of a note
+/// that is to be written and the write.
+final class _EditedMeanwhile implements NoteOperations {
+  new(this._ops, this._edit);
+
+  final NoteOps _ops;
+  final Future<void> Function() _edit;
+  bool _done = false;
+
+  Future<void> _once() async {
+    if (_done) return;
+    _done = true;
+    await _edit();
+  }
+
+  @override
+  String? get root => _ops.root;
+
+  @override
+  Future<String> readNote(String path) async {
+    final text = await _ops.readNote(path);
+    await _once();
+    return text;
+  }
+
+  @override
+  Future<bool> editNote(
+    String path,
+    FutureOr<String?> Function(String text) change, {
+    int? editSession,
+  }) => _ops.editNote(path, (text) async {
+    await _once();
+    return await change(text);
+  }, editSession: editSession);
+
+  @override
+  Future<Note> appendToNote(String path, String content) =>
+      _ops.appendToNote(path, content);
+
+  @override
+  Future<List<DiskNoteStamp>> markdownOnDisk(String folder) =>
+      _ops.markdownOnDisk(folder);
+
+  @override
+  Future<NoteSaveResult?> saveNote(
+    String path,
+    String content, {
+    int? editSession,
+    DiskStamp? expected,
+    bool mustExist = false,
+  }) => _ops.saveNote(path, content);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

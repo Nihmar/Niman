@@ -287,19 +287,19 @@ final class OcrQueue extends ChangeNotifier {
         );
         return note.path;
       }
-      final existing = await ops.readNote(path);
-      if (!isOcrSidecarOf(existing, fileName)) continue;
-      await ops.saveNote(
-        path,
-        mergeOcrSidecar(
+      var ours = false;
+      await ops.editNote(path, (existing) {
+        ours = isOcrSidecarOf(existing, fileName);
+        if (!ours) return null;
+        return mergeOcrSidecar(
           existing,
           read,
           paged: paged,
           languages: job.languageCodes,
           date: _now(),
-        ),
-      );
-      return path;
+        );
+      });
+      if (ours) return path;
     }
     throw StateError('no free sidecar name for ${job.path}');
   }

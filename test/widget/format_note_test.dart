@@ -73,6 +73,22 @@ void main() {
     expect(find.text(AppStrings.formatNoteDone), findsOne);
   });
 
+  testWidgets('an edit saved while it tidies is kept', (tester) async {
+    await pumpWithNote(tester, _untidy);
+    await tester.tap(find.byKey(const Key('note-menu')));
+    await settle(tester);
+    controller.afterNextRead = () =>
+        controller.saveNote('note.md', '${_untidy}3. from another program\n');
+    await tester.tap(find.byKey(const Key('note-menu-format')));
+    await settle(tester);
+
+    expect(controller.afterNextRead, isNull);
+    expect(
+      await controller.readNote('note.md'),
+      '${_tidy}3. from another program\n',
+    );
+  });
+
   testWidgets('a note already tidy is left alone', (tester) async {
     await pumpWithNote(tester, _tidy);
     final savesBefore = controller.saves.length;

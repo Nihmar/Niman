@@ -516,20 +516,21 @@ final class ShellNoteActions {
       // it stands, not the note as it was last written.
       await unsaved.saveAll();
       // The shell's paths are the library's own, relative to its root.
-      final text = await ops.readNote(path);
-      // The shell's kind as the bar last heard it can lag the file; the
-      // note's own frontmatter is the authority.
-      if (frontmatterTypeOf(text) == 'audio') return;
-      final tidied = formatMarkdown(text, rules: settings.editor.lintRules);
-      if (!mounted()) return;
-      if (tidied == text) {
+      var audio = false;
+      final changed = await ops.editNote(path, (text) {
+        // The shell's kind as the bar last heard it can lag the file; the
+        // note's own frontmatter is the authority.
+        audio = frontmatterTypeOf(text) == 'audio';
+        if (audio || !mounted()) return null;
+        return formatMarkdown(text, rules: settings.editor.lintRules);
+      });
+      if (audio || !mounted()) return;
+      if (!changed) {
         ScaffoldMessenger.of(context()).showSnackBar(
           SnackBar(content: Text(AppStrings.formatNoteAlreadyTidy)),
         );
         return;
       }
-      await ops.saveNote(path, tidied);
-      if (!mounted()) return;
       selection.reload();
       ScaffoldMessenger.of(context())
           .showSnackBar(SnackBar(content: Text(AppStrings.formatNoteDone)));
