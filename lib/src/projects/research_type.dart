@@ -7,18 +7,24 @@ import 'package:niman/src/projects/type_template.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The Research type's templates: name, without the `.md`, and text.
-Map<String, String> researchTemplates() {
+Map<String, String> researchTemplates() => {
+  AppStrings.researchType: typeTemplate(
+    type: 'project',
+    keys: {'project': AppStrings.researchType},
+    body: '${AppStrings.researchBody}\n\n${typeOverview(researchBlocks())}',
+  ),
+  ...researchNotes(),
+};
+
+/// The templates of the notes of a research, its drafts of `type:` [draft]: a
+/// thesis has them too.
+Map<String, String> researchNotes({String draft = 'draft'}) {
   final questions = (
     'questions',
     AppStrings.researchQuestions,
     'links: question',
   );
   return {
-    AppStrings.researchType: typeTemplate(
-      type: 'project',
-      keys: {'project': AppStrings.researchType},
-      body: '${AppStrings.researchBody}\n\n${_overview()}',
-    ),
     AppStrings.flashcardsQuestion: typeTemplate(
       type: 'question',
       folder: AppStrings.researchQuestions,
@@ -73,7 +79,7 @@ Map<String, String> researchTemplates() {
       ]),
     ),
     AppStrings.researchDraft: typeTemplate(
-      type: 'draft',
+      type: draft,
       folder: AppStrings.researchDrafts,
       fields: [
         (('due', AppStrings.courseDue, 'type: date'), '[timeline, whiteboard]'),
@@ -91,8 +97,9 @@ Map<String, String> researchTemplates() {
   };
 }
 
-/// What the Overview asks, each under its title.
-String _overview() => typeOverview([
+/// What the Overview asks, each under its title, with drafts of `type:`
+/// [draft].
+List<(String title, String lines)> researchBlocks({String draft = 'draft'}) => [
   (
     AppStrings.researchQuestions,
     'find: type:question\nfields: title, status, answer\nsort: title',
@@ -104,7 +111,7 @@ String _overview() => typeOverview([
   ),
   (
     AppStrings.researchDrafts,
-    'find: type:draft\nfields: title, words, due, status\nsort: due',
+    'find: type:$draft\nfields: title, words, due, status\nsort: due',
   ),
   (
     AppStrings.researchSources,
@@ -119,4 +126,4 @@ String _overview() => typeOverview([
     AppStrings.researchUnasked,
     'find: type:experiment -questions =\nfields: title, status',
   ),
-]);
+];

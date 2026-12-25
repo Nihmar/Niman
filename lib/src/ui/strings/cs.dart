@@ -6367,6 +6367,10 @@ final class CzechStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Otázky, zdroje, experimenty a koncepty';
   @override
+  String get thesisType => 'Závěrečná práce';
+  @override
+  String get projectTypeThesisAbout => 'Otázky, zdroje, experimenty a rukopis';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout => 'Rozhodnutí, verze, práce a problémy';

@@ -6495,6 +6495,11 @@ final class PolishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Pytania, źródła, eksperymenty i szkice';
   @override
+  String get thesisType => 'Praca dyplomowa';
+  @override
+  String get projectTypeThesisAbout =>
+      'Pytania, źródła, eksperymenty i rękopis';
+  @override
   String get softwareType => 'Oprogramowanie';
   @override
   String get projectTypeSoftwareAbout => 'Decyzje, wersje, prace i problemy';

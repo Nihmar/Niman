@@ -6391,6 +6391,10 @@ final class SlovakStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Otázky, zdroje, experimenty a koncepty';
   @override
+  String get thesisType => 'Záverečná práca';
+  @override
+  String get projectTypeThesisAbout => 'Otázky, zdroje, experimenty a rukopis';
+  @override
   String get softwareType => 'Softvér';
   @override
   String get projectTypeSoftwareAbout =>

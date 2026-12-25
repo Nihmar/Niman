@@ -40,7 +40,8 @@ ones in a folder of theirs.
 for:
 
 - **the type** — Novel, [Course](#a-course), [Research](#a-research),
-  [Software](#a-software), a [type of yours](#project-types), or *Empty*: the project note and nothing else;
+  [Thesis](#a-thesis), [Software](#a-software), a [type of yours](#project-types),
+  or *Empty*: the project note and nothing else;
 - **the name**, and **the folder** it goes in: the library's projects folder
   (**Settings → Folders and paths → Projects folder**, *Projects* until you
   choose), or another for this one.
@@ -150,10 +151,12 @@ A type is a folder of [templates](templates.md) in `Templates/Projects/`, called
 by its name: `Templates/Projects/Novel/` is the type *Novel*. Each template
 makes one kind of note, the one its own `type:` says.
 
-The **Novel**, [**Course**](#a-course), [**Research**](#a-research) and
-[**Software**](#a-software) types come with the app. Each is copied into the library, in the language in use, when the first project of it is made.
-From then on it is yours: change it, and an update of Niman does not write over
-it.
+The **Novel**, [**Course**](#a-course), [**Research**](#a-research),
+[**Thesis**](#a-thesis) and [**Software**](#a-software) types come with the app.
+Each is copied into the library, in the language in use, when the first project
+of it is made. From then on it is yours: change it, and an update of Niman does
+not write over it.
+
 
 ### A course
 
@@ -203,6 +206,22 @@ the drafts on it.
 
 The [timeline](#the-timeline) has the experiments, from the day they start to the
 one they end, and the days the drafts are due.
+
+### A thesis
+
+A research whose text is a book: a thesis, a dissertation, a long essay.
+
+Its notes are those of [a research](#a-research), and it has a
+[Manuscript](#the-manuscript): the drafts go under its chapters, in the order one
+reads them. What is said below of the scenes is true of the drafts
+here, whose template says `type: scene`.
+
+- **`goal:`** in the project note is the words you aim at, and the Overview has
+  the words written against it, then those of each chapter. After them comes what
+  a research has, and last *To sort out*, with the drafts in no chapter.
+- **The whole** is read and converted as [one book](#reading-and-converting-the-book).
+- **The timeline** is a research's: the experiments and the days the drafts are
+  due.
 
 ### A software
 

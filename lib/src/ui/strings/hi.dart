@@ -6281,6 +6281,10 @@ final class HindiStrings extends Strings {
   @override
   String get projectTypeResearchAbout => 'प्रश्न, स्रोत, प्रयोग और मसौदे';
   @override
+  String get thesisType => 'शोध-प्रबंध';
+  @override
+  String get projectTypeThesisAbout => 'प्रश्न, स्रोत, प्रयोग और एक पांडुलिपि';
+  @override
   String get softwareType => 'सॉफ़्टवेयर';
   @override
   String get projectTypeSoftwareAbout => 'निर्णय, संस्करण, काम और समस्याएँ';

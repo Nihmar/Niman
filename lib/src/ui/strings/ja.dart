@@ -5804,6 +5804,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get projectTypeResearchAbout => '問い、資料、実験、草稿';
   @override
+  String get thesisType => '論文';
+  @override
+  String get projectTypeThesisAbout => '問い、資料、実験、原稿';
+  @override
   String get softwareType => 'ソフトウェア';
   @override
   String get projectTypeSoftwareAbout => '決定、バージョン、作業、問題';

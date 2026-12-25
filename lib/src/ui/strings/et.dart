@@ -6296,6 +6296,10 @@ final class EstonianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Küsimused, allikad, katsed ja mustandid';
   @override
+  String get thesisType => 'Lõputöö';
+  @override
+  String get projectTypeThesisAbout => 'Küsimused, allikad, katsed ja käsikiri';
+  @override
   String get softwareType => 'Tarkvara';
   @override
   String get projectTypeSoftwareAbout =>

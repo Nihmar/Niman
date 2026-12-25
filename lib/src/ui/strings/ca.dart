@@ -6468,6 +6468,11 @@ final class CatalanStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Preguntes, fonts, experiments i esborranys';
   @override
+  String get thesisType => 'Tesi';
+  @override
+  String get projectTypeThesisAbout =>
+      'Preguntes, fonts, experiments i un manuscrit';
+  @override
   String get softwareType => 'Programari';
   @override
   String get projectTypeSoftwareAbout =>

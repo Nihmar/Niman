@@ -6399,6 +6399,11 @@ final class SwedishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Frågor, källor, experiment och utkast';
   @override
+  String get thesisType => 'Avhandling';
+  @override
+  String get projectTypeThesisAbout =>
+      'Frågor, källor, experiment och ett manuskript';
+  @override
   String get softwareType => 'Programvara';
   @override
   String get projectTypeSoftwareAbout =>

@@ -6395,6 +6395,11 @@ final class BulgarianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Въпроси, източници, експерименти и чернови';
   @override
+  String get thesisType => 'Дипломна работа';
+  @override
+  String get projectTypeThesisAbout =>
+      'Въпроси, източници, експерименти и ръкопис';
+  @override
   String get softwareType => 'Софтуер';
   @override
   String get projectTypeSoftwareAbout => 'Решения, версии, работа и проблеми';

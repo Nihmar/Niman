@@ -6347,6 +6347,11 @@ final class NorwegianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Spørsmål, kilder, eksperimenter og utkast';
   @override
+  String get thesisType => 'Avhandling';
+  @override
+  String get projectTypeThesisAbout =>
+      'Spørsmål, kilder, eksperimenter og et manuskript';
+  @override
   String get softwareType => 'Programvare';
   @override
   String get projectTypeSoftwareAbout =>

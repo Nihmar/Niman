@@ -3043,6 +3043,8 @@ final class AppStrings {
   static String get projectTypeCourseAbout => _s.projectTypeCourseAbout;
   static String get researchType => _s.researchType;
   static String get projectTypeResearchAbout => _s.projectTypeResearchAbout;
+  static String get thesisType => _s.thesisType;
+  static String get projectTypeThesisAbout => _s.projectTypeThesisAbout;
   static String get softwareType => _s.softwareType;
   static String get projectTypeSoftwareAbout => _s.projectTypeSoftwareAbout;
   static String get softwareBody => _s.softwareBody;

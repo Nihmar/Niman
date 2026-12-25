@@ -6463,6 +6463,11 @@ final class DutchStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Vragen, bronnen, experimenten en concepten';
   @override
+  String get thesisType => 'Scriptie';
+  @override
+  String get projectTypeThesisAbout =>
+      'Vragen, bronnen, experimenten en een manuscript';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout =>

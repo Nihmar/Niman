@@ -6448,6 +6448,11 @@ final class BasqueStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Galderak, iturriak, esperimentuak eta zirriborroak';
   @override
+  String get thesisType => 'Tesia';
+  @override
+  String get projectTypeThesisAbout =>
+      'Galderak, iturriak, esperimentuak eta eskuizkribu bat';
+  @override
   String get softwareType => 'Softwarea';
   @override
   String get projectTypeSoftwareAbout =>

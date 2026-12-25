@@ -6575,6 +6575,11 @@ final class GreekStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Ερωτήματα, πηγές, πειράματα και προσχέδια';
   @override
+  String get thesisType => 'Διατριβή';
+  @override
+  String get projectTypeThesisAbout =>
+      'Ερωτήματα, πηγές, πειράματα και ένα χειρόγραφο';
+  @override
   String get softwareType => 'Λογισμικό';
   @override
   String get projectTypeSoftwareAbout =>

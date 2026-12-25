@@ -6417,6 +6417,10 @@ final class SerbianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Питања, извори, експерименти и нацрти';
   @override
+  String get thesisType => 'Завршни рад';
+  @override
+  String get projectTypeThesisAbout => 'Питања, извори, експерименти и рукопис';
+  @override
   String get softwareType => 'Софтвер';
   @override
   String get projectTypeSoftwareAbout => 'Одлуке, верзије, послови и проблеми';

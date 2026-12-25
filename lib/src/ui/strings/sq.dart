@@ -6403,6 +6403,11 @@ final class AlbanianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Pyetje, burime, eksperimente dhe drafte';
   @override
+  String get thesisType => 'Tezë';
+  @override
+  String get projectTypeThesisAbout =>
+      'Pyetje, burime, eksperimente dhe një dorëshkrim';
+  @override
   String get softwareType => 'Program kompjuterik';
   @override
   String get projectTypeSoftwareAbout => 'Vendime, versione, punë dhe probleme';

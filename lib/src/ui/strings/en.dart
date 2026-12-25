@@ -6289,6 +6289,11 @@ final class EnglishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Questions, sources, experiments and drafts';
   @override
+  String get thesisType => 'Thesis';
+  @override
+  String get projectTypeThesisAbout =>
+      'Questions, sources, experiments and a manuscript';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout =>

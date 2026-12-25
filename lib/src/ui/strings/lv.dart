@@ -6329,6 +6329,11 @@ final class LatvianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Jautājumi, avoti, eksperimenti un melnraksti';
   @override
+  String get thesisType => 'Diplomdarbs';
+  @override
+  String get projectTypeThesisAbout =>
+      'Jautājumi, avoti, eksperimenti un manuskripts';
+  @override
   String get softwareType => 'Programmatūra';
   @override
   String get projectTypeSoftwareAbout => 'Lēmumi, versijas, darbi un problēmas';

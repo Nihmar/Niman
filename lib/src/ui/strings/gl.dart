@@ -6413,6 +6413,11 @@ final class GalicianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Preguntas, fontes, experimentos e borradores';
   @override
+  String get thesisType => 'Tese';
+  @override
+  String get projectTypeThesisAbout =>
+      'Preguntas, fontes, experimentos e un manuscrito';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout =>

@@ -6375,6 +6375,11 @@ final class IcelandicStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Spurningar, heimildir, tilraunir og drög';
   @override
+  String get thesisType => 'Lokaritgerð';
+  @override
+  String get projectTypeThesisAbout =>
+      'Spurningar, heimildir, tilraunir og handrit';
+  @override
   String get softwareType => 'Hugbúnaður';
   @override
   String get projectTypeSoftwareAbout =>

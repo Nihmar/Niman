@@ -6509,6 +6509,11 @@ final class GermanStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Fragen, Quellen, Experimente und Entwürfe';
   @override
+  String get thesisType => 'Abschlussarbeit';
+  @override
+  String get projectTypeThesisAbout =>
+      'Fragen, Quellen, Experimente und ein Manuskript';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout =>

@@ -6432,6 +6432,11 @@ final class ItalianStrings extends Strings {
   @override
   String get projectTypeResearchAbout => 'Domande, fonti, esperimenti e bozze';
   @override
+  String get thesisType => 'Tesi';
+  @override
+  String get projectTypeThesisAbout =>
+      'Domande, fonti, esperimenti e un manoscritto';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout =>

@@ -6287,6 +6287,11 @@ final class TurkishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Sorular, kaynaklar, deneyler ve taslaklar';
   @override
+  String get thesisType => 'Tez';
+  @override
+  String get projectTypeThesisAbout =>
+      'Sorular, kaynaklar, deneyler ve bir taslak metin';
+  @override
   String get softwareType => 'Yazılım';
   @override
   String get projectTypeSoftwareAbout =>

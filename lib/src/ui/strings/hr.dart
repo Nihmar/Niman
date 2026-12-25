@@ -6442,6 +6442,10 @@ final class CroatianStrings extends Strings {
   @override
   String get projectTypeResearchAbout => 'Pitanja, izvori, pokusi i nacrti';
   @override
+  String get thesisType => 'Završni rad';
+  @override
+  String get projectTypeThesisAbout => 'Pitanja, izvori, pokusi i rukopis';
+  @override
   String get softwareType => 'Softver';
   @override
   String get projectTypeSoftwareAbout => 'Odluke, verzije, poslovi i problemi';

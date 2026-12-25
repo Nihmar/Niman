@@ -6428,6 +6428,11 @@ final class BosnianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Pitanja, izvori, eksperimenti i nacrti';
   @override
+  String get thesisType => 'Završni rad';
+  @override
+  String get projectTypeThesisAbout =>
+      'Pitanja, izvori, eksperimenti i rukopis';
+  @override
   String get softwareType => 'Softver';
   @override
   String get projectTypeSoftwareAbout => 'Odluke, verzije, poslovi i problemi';

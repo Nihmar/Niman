@@ -3364,6 +3364,10 @@ abstract base class Strings {
   String get researchType;
   String get projectTypeResearchAbout;
 
+  /// The Thesis type: a research whose text is a book.
+  String get thesisType;
+  String get projectTypeThesisAbout;
+
   /// The Software type (#1604): its templates are written in these.
   String get softwareType;
   String get projectTypeSoftwareAbout;

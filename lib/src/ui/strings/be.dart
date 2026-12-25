@@ -6440,6 +6440,11 @@ final class BelarusianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Пытанні, крыніцы, эксперыменты і чарнавікі';
   @override
+  String get thesisType => 'Дыпломная праца';
+  @override
+  String get projectTypeThesisAbout =>
+      'Пытанні, крыніцы, эксперыменты і рукапіс';
+  @override
   String get softwareType => 'Праграма';
   @override
   String get projectTypeSoftwareAbout => 'Рашэнні, версіі, працы і праблемы';

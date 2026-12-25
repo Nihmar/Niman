@@ -6417,6 +6417,11 @@ final class PortugueseStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Perguntas, fontes, experiências e rascunhos';
   @override
+  String get thesisType => 'Tese';
+  @override
+  String get projectTypeThesisAbout =>
+      'Perguntas, fontes, experiências e um manuscrito';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout =>

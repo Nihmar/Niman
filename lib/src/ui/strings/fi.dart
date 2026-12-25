@@ -6404,6 +6404,11 @@ final class FinnishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Kysymykset, lähteet, kokeet ja luonnokset';
   @override
+  String get thesisType => 'Opinnäyte';
+  @override
+  String get projectTypeThesisAbout =>
+      'Kysymykset, lähteet, kokeet ja käsikirjoitus';
+  @override
   String get softwareType => 'Ohjelmisto';
   @override
   String get projectTypeSoftwareAbout => 'Päätökset, versiot, työt ja ongelmat';

@@ -6389,6 +6389,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get projectTypeResearchAbout => 'Vprašanja, viri, poskusi in osnutki';
   @override
+  String get thesisType => 'Zaključno delo';
+  @override
+  String get projectTypeThesisAbout => 'Vprašanja, viri, poskusi in rokopis';
+  @override
   String get softwareType => 'Programska oprema';
   @override
   String get projectTypeSoftwareAbout => 'Odločitve, različice, dela in težave';

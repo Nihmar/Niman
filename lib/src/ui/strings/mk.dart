@@ -6415,6 +6415,11 @@ final class MacedonianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Прашања, извори, експерименти и нацрти';
   @override
+  String get thesisType => 'Дипломска работа';
+  @override
+  String get projectTypeThesisAbout =>
+      'Прашања, извори, експерименти и ракопис';
+  @override
   String get softwareType => 'Софтвер';
   @override
   String get projectTypeSoftwareAbout => 'Одлуки, верзии, работи и проблеми';

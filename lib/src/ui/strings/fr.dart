@@ -6570,6 +6570,11 @@ final class FrenchStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Questions, sources, expériences et brouillons';
   @override
+  String get thesisType => 'Thèse';
+  @override
+  String get projectTypeThesisAbout =>
+      'Questions, sources, expériences et un manuscrit';
+  @override
   String get softwareType => 'Logiciel';
   @override
   String get projectTypeSoftwareAbout =>

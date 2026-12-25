@@ -5680,6 +5680,10 @@ final class ChineseStrings extends Strings {
   @override
   String get projectTypeResearchAbout => '问题、资料、实验和草稿';
   @override
+  String get thesisType => '论文';
+  @override
+  String get projectTypeThesisAbout => '问题、资料、实验和书稿';
+  @override
   String get softwareType => '软件';
   @override
   String get projectTypeSoftwareAbout => '决定、版本、工作和问题';

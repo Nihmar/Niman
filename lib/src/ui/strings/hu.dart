@@ -6383,6 +6383,11 @@ final class HungarianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Kérdések, források, kísérletek és vázlatok';
   @override
+  String get thesisType => 'Szakdolgozat';
+  @override
+  String get projectTypeThesisAbout =>
+      'Kérdések, források, kísérletek és egy kézirat';
+  @override
   String get softwareType => 'Szoftver';
   @override
   String get projectTypeSoftwareAbout => 'Döntések, verziók, munkák és hibák';

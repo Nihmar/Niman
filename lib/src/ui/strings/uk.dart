@@ -6442,6 +6442,11 @@ final class UkrainianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Питання, джерела, експерименти та чернетки';
   @override
+  String get thesisType => 'Дипломна робота';
+  @override
+  String get projectTypeThesisAbout =>
+      'Питання, джерела, експерименти та рукопис';
+  @override
   String get softwareType => 'Програма';
   @override
   String get projectTypeSoftwareAbout => 'Рішення, версії, роботи та проблеми';

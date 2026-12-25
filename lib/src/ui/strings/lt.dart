@@ -6436,6 +6436,11 @@ final class LithuanianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Klausimai, šaltiniai, eksperimentai ir juodraščiai';
   @override
+  String get thesisType => 'Baigiamasis darbas';
+  @override
+  String get projectTypeThesisAbout =>
+      'Klausimai, šaltiniai, eksperimentai ir rankraštis';
+  @override
   String get softwareType => 'Programinė įranga';
   @override
   String get projectTypeSoftwareAbout =>

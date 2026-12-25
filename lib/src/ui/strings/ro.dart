@@ -6488,6 +6488,11 @@ final class RomanianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Întrebări, surse, experimente și ciorne';
   @override
+  String get thesisType => 'Teză';
+  @override
+  String get projectTypeThesisAbout =>
+      'Întrebări, surse, experimente și un manuscris';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout =>

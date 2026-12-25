@@ -6336,6 +6336,11 @@ final class DanishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Spørgsmål, kilder, eksperimenter og udkast';
   @override
+  String get thesisType => 'Speciale';
+  @override
+  String get projectTypeThesisAbout =>
+      'Spørgsmål, kilder, eksperimenter og et manuskript';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout =>

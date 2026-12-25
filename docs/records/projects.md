@@ -565,7 +565,7 @@ called stable only after this.
 nothing else; its Overview is the text of its project note. What the engine had
 to unlearn:
 
-- **The timeline.** A type that has a Manuscript tells a story: its days are the
+- **The timeline.** A type that has a Manuscript of dated scenes tells a story: its days are the
   scenes' and the events' `when:`, and any other date is a day of a note. One that
   has none has a single order, no events and nothing told out of order, and a kind
   of note happens on its `when:` or else on the first of its dates
@@ -593,9 +593,17 @@ first as templates in a library. What the trial changed in the engine:
 - **The timeline** has no rows for the notes of a kind that link to their own
   kind.
 
-A thesis was tried as Research with a Manuscript, its drafts being the scenes. It
-works, but the app then speaks of scenes and of a plot, and a Manuscript is in the
-way of a research that is not a book: it will be a type of its own.
+**Thesis.** Tried first as Research with a Manuscript, its drafts being the
+scenes. It worked, but a Manuscript is in the way of a research that is not a book,
+so it is a type of its own (`thesis_type.dart`): the notes of Research, the same
+templates, with the Manuscript and `goal:`. What it changed in the engine:
+
+- **The words.** The Manuscript, its book and its checks spoke of scenes: they say
+  notes, and the Overview counts them under the name the type gives them.
+- **A story** is a type with a Manuscript whose scenes happen on a day, `when:`.
+  Drafts have only the day they are due, and so one order, as in a Course.
+
+`type: scene` is still what puts a note in the Manuscript, whatever it is called.
 
 ## The whiteboard
 
