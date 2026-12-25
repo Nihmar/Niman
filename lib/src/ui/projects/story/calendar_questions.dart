@@ -71,6 +71,7 @@ final class _MonthDialogState extends State<_MonthDialog> {
   Widget build(BuildContext context) => AlertDialog(
     key: const Key('story-month'),
     title: Text(widget.title),
+    scrollable: true,
     content: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -102,35 +103,25 @@ final class _MonthDialogState extends State<_MonthDialog> {
           ],
         ),
         const SizedBox(height: 8),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: TextField(
-                key: const Key('story-month-leap'),
-                controller: _leap,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: AppStrings.storyLeapDays,
-                ),
-                onChanged: (_) => setState(() {}),
-                onSubmitted: (_) => _submit(),
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: TextField(
-                key: const Key('story-month-every'),
-                controller: _every,
-                decoration: InputDecoration(
-                  labelText: AppStrings.storyLeapEvery,
-                  hintText: '4/100/400',
-                ),
-                onChanged: (_) => setState(() {}),
-                onSubmitted: (_) => _submit(),
-              ),
-            ),
-          ],
+        TextField(
+          key: const Key('story-month-leap'),
+          controller: _leap,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(labelText: AppStrings.storyLeapDays),
+          onChanged: (_) => setState(() {}),
+          onSubmitted: (_) => _submit(),
+        ),
+        const SizedBox(height: 8),
+        // The whole width: its name is a sentence in many languages.
+        TextField(
+          key: const Key('story-month-every'),
+          controller: _every,
+          decoration: InputDecoration(
+            labelText: AppStrings.storyLeapEvery,
+            hintText: '4/100/400',
+          ),
+          onChanged: (_) => setState(() {}),
+          onSubmitted: (_) => _submit(),
         ),
       ],
     ),
