@@ -11,6 +11,7 @@ import 'package:niman/src/app.dart';
 import 'package:niman/src/core/drop_in.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/search_screen.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
 
@@ -132,6 +133,23 @@ void main() {
     );
     final assets = Directory(p.join(controller.root!, 'assets'));
     expect(assets.listSync(), hasLength(1));
+  });
+
+  testWidgets('a search opens it on the card it found (#1614)', (tester) async {
+    await open(tester);
+    final handle = find.byKey(const Key('whiteboard-handle-bottomRight'));
+    expect(handle, findsNothing);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await settle(tester);
+    final search = tester.widget<SearchScreen>(find.byType(SearchScreen));
+    search.onOpenHit!('Trip.canvas', ['rope'], 'b');
+    await until(tester, () => handle.evaluate().isNotEmpty);
+    final rope = tester.getRect(find.byKey(const Key('whiteboard-card-b')));
+    expect(rope.inflate(12).contains(tester.getCenter(handle)), isTrue);
   });
 
   testWidgets('a file that cannot be read offers its history', (tester) async {

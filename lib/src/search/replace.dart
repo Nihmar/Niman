@@ -515,7 +515,8 @@ final class ReplaceRunner implements ReplaceSource {
         .customSelect(
           'SELECT notes.path FROM notes_fts '
           'JOIN notes ON notes.id = notes_fts.rowid '
-          'WHERE notes_fts MATCH ?1 ORDER BY notes.path',
+          'WHERE notes_fts MATCH ?1 AND ${textFilesSql()} '
+          'ORDER BY notes.path',
           variables: [Variable<String>(phrase)],
         )
         .get();

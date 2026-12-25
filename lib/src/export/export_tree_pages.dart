@@ -23,6 +23,7 @@ import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
 /// One entry of the subtree: its absolute path, its zip name, and whether
@@ -256,7 +257,8 @@ abstract final class ExportTreePages {
   /// [page], with the paper a printer must print it on (#1170): each note
   /// of a PDF folder is printed on the sheet of its own, [paper] on its
   /// side for a board whose columns fit one row of it and standing up for
-  /// any other note — A4 unless another is picked (#1285).
+  /// any other note — A4 unless another is picked (#1285). [drawn] are the
+  /// pictures of the whiteboards it embeds, by the target as written.
   static ({String html, PdfPaper paper}) built(
     String text,
     String rel,
@@ -266,6 +268,7 @@ abstract final class ExportTreePages {
     bool embedPictures = false,
     bool kanban = false,
     PaperSize paper = PaperSize.a4,
+    Map<String, String> drawn = const <String, String>{},
   }) {
     final noteDir = p.dirname(rel);
     final title = pageTitle(text, rel);
@@ -275,9 +278,12 @@ abstract final class ExportTreePages {
     final source = NoteHtmlSource(
       text: text,
       title: title,
-      images: embedPictures
-          ? imageFileUrls(text, noteDir, tree)
-          : imageUrls(text, noteDir, tree),
+      images: {
+        ...embedPictures
+            ? imageFileUrls(text, noteDir, tree)
+            : imageUrls(text, noteDir, tree),
+        ...drawn,
+      },
       links: {...files.links, ...linkUrls(text, noteDir, tree, linkExtension)},
       anchors: {...files.anchors, ...linkAnchors(text, noteDir, tree)},
       kanban: kanban,
@@ -323,7 +329,8 @@ abstract final class ExportTreePages {
     final out = <String, String>{};
     for (final target in ExportSources.pictureTargets(text)) {
       final picture = fileIn(target, noteDir, tree.files);
-      if (picture != null) out[target] = url(noteDir, picture);
+      if (picture == null || isWhiteboardPath(picture)) continue;
+      out[target] = url(noteDir, picture);
     }
     return out;
   }
@@ -343,7 +350,7 @@ abstract final class ExportTreePages {
     final out = <String, String>{};
     for (final target in ExportSources.pictureTargets(text)) {
       final picture = fileIn(target, noteDir, tree.files);
-      if (picture == null) continue;
+      if (picture == null || isWhiteboardPath(picture)) continue;
       out[target] = Uri.file(p.join(tree.root, picture)).toString();
     }
     return out;

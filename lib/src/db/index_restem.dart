@@ -68,6 +68,8 @@ final class IndexRestem {
     final total = await _work.step(() async {
       final pass = await state.pass;
       if (pass == null) return -1;
+      // The whiteboards are read by their queue, once the notes are done.
+      await _store.dangling.whiteboards.all();
       final row = await _db
           .customSelect(
             'SELECT count(*) AS c FROM notes WHERE id > ? AND $_notes',

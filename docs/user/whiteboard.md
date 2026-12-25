@@ -150,6 +150,35 @@ the spacing, the line endings and the order stay as they are, and a new card is
 laid out as the ones beside it: one a line with tabs in a file from Obsidian.
 Places and sizes are whole numbers.
 
+## In the search
+
+The texts of the cards, the names of the groups and the labels of the arrows
+are found by the [search](search.md#whiteboards), and a result opens the
+whiteboard on its card. A `#tag` in a text counts as a tag: the whiteboard is
+in the tag list, and [renaming the tag](organization.md#renaming-or-merging-a-tag)
+changes the card's text and nothing else of the file.
+
+## In a note
+
+`![[Trip.canvas]]` draws the whiteboard in the note, whole and still; a tap
+opens it. It follows the file when it changes. Exported or converted, the note
+carries the drawing: in a web page, a PDF, an EPUB and a folder of them
+([convert](convert.md)). With **Whiteboards** off, or a file that cannot be
+read, the note shows the words of the embed.
+
+## As a picture and as a PDF
+
+**Save as image** and **Export as PDF** are in the `…` menu of the whiteboard,
+for all of it, and under **More actions** of what is selected, for that alone.
+Both take what is on screen, saved or not.
+
+- The picture is a PNG in the colours of the app, up to 4096 pixels a side. A
+  whiteboard too wide for its texts to be read at that size is drawn as it is
+  seen from afar, in patches of colour: save a selection of it instead.
+- The PDF is one page of the paper chosen in Settings, on its side for a
+  whiteboard wider than it is tall, and always in light colours. The drawing in
+  it is a picture: its text cannot be selected.
+
 ## On disk
 
 The nodes and edges are the JSON Canvas 1.0 kinds: `text`, `file`, `link` and
@@ -184,3 +213,17 @@ holds stays on screen, and **Save again** writes it.
 
 A sync that keeps a text twice names the whiteboard in a message, and the sync
 panel lists it until the next sync you ask for.
+
+### Choosing between two texts
+
+While a whiteboard has texts kept twice, a button at its head says how many,
+also after the app is closed and on your other devices. It shows the two texts,
+the words that differ marked, and asks what to keep:
+
+- **First text** or **Second text**: the card holds that one, in its own place,
+  and the other card goes. Its arrows come to the one that stays.
+- **Both**: they stay as two cards, and nothing is asked again.
+
+Under them is what was **already merged** by itself, card by card, until the app
+is closed. **Later** leaves everything as it is; nothing waits for the choice,
+the sync least of all. Undo takes it back.

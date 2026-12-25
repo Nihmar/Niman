@@ -6,6 +6,7 @@ import 'package:niman/src/attachments/attachment.dart';
 import 'package:niman/src/attachments/unused/library_texts.dart';
 import 'package:niman/src/attachments/unused/unicode_forms.dart';
 import 'package:niman/src/attachments/unused/written_forms.dart';
+import 'package:niman/src/search/note_scan.dart' show textFilesSql;
 
 /// The notes whose text has the name of a file, by the words the index keeps
 /// (#1581).
@@ -106,9 +107,11 @@ final class NotesNaming {
     if (match.isEmpty) return const [];
     final rows = await _db
         .customSelect(
-          'SELECT n.path, n.size, n.modified FROM notes_fts AS f '
-          'CROSS JOIN notes AS n ON n.id = f.rowid '
-          'WHERE notes_fts MATCH ? LIMIT ?',
+          // The whiteboards are read whole, with the texts the index has no
+          // words of (`texts_listed.dart`): a name can be outside a card.
+          'SELECT notes.path, notes.size, notes.modified FROM notes_fts AS f '
+          'CROSS JOIN notes ON notes.id = f.rowid '
+          'WHERE notes_fts MATCH ? AND ${textFilesSql()} LIMIT ?',
           variables: [Variable.withString(match), Variable.withInt(limit)],
         )
         .get();

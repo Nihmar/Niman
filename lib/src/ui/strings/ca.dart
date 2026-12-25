@@ -6582,6 +6582,21 @@ final class CatalanStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cian';
   @override
+  String get whiteboardChooseText => 'Tria el text';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Textos conservats dues vegades: $count';
+  @override
+  String get whiteboardFirstText => 'Primer text';
+  @override
+  String get whiteboardSecondText => 'Segon text';
+  @override
+  String get whiteboardMergedAlready => 'Ja combinat';
+  @override
+  String get whiteboardFromElsewhere => 'D’un altre lloc';
+  @override
+  String get whiteboardExportPdf => 'Exporta com a PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom al 100%';
   @override
   String get whiteboardNameNewNote => 'Nom de la nota';

@@ -6516,6 +6516,21 @@ final class AlbanianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cian';
   @override
+  String get whiteboardChooseText => 'Zgjidh tekstin';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Tekste të ruajtura dy herë: $count';
+  @override
+  String get whiteboardFirstText => 'Teksti i parë';
+  @override
+  String get whiteboardSecondText => 'Teksti i dytë';
+  @override
+  String get whiteboardMergedAlready => 'Tashmë të bashkuara';
+  @override
+  String get whiteboardFromElsewhere => 'Nga diku tjetër';
+  @override
+  String get whiteboardExportPdf => 'Eksporto si PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zmadho në 100%';
   @override
   String get whiteboardNameNewNote => 'Emri i shënimit';

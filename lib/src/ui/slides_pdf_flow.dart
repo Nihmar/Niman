@@ -30,6 +30,7 @@ import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_row_tile.dart' show displayNameOf;
+import 'package:niman/src/ui/whiteboard/whiteboard_export_pictures.dart';
 import 'package:path/path.dart' as p;
 
 /// Saves a slides note as a PDF.
@@ -169,6 +170,8 @@ final class SlidesPdfFlow {
         },
       ),
     );
+    final links = linkSource();
+    final whiteboards = whiteboardPicturesOf(session, root: root, links: links);
     try {
       return await NoteFileBuilder(
         pdfPrinter: seams.pdfPrinter,
@@ -179,7 +182,8 @@ final class SlidesPdfFlow {
         kanban: session.librarySettings.features.value.isOn(
           LibraryFeature.kindKanban,
         ),
-        linkSource: linkSource(),
+        linkSource: links,
+        whiteboards: whiteboards,
         todoBlocks: todoBlocks,
       ).build(
         format: ExportFormat.pdf,
@@ -193,6 +197,7 @@ final class SlidesPdfFlow {
         slides: true,
       );
     } finally {
+      await whiteboards?.dispose();
       // The notifier is left to the collector: a modal dialog not built yet
       // would listen to one that is gone.
       if (!done.isCompleted) done.complete();

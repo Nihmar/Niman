@@ -24,6 +24,7 @@ import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_raster.dart';
 import 'package:niman/src/export/picture_mime.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
@@ -87,6 +88,7 @@ Future<PdfExport> exportNotePdf({
   required String root,
   required String language,
   LinkSource? linkSource,
+  WhiteboardPictures? whiteboards,
   PdfPrinter? printer,
   MarkdownTheme? theme,
   MathCache? mathCache,
@@ -128,6 +130,7 @@ Future<PdfExport> exportNotePdf({
     text: text,
     root: root,
     linkSource: linkSource,
+    whiteboards: whiteboards,
     theme: theme,
     mathCache: mathCache,
     // The note is drawn page by page, whether there was no engine or it
@@ -152,6 +155,7 @@ Future<PdfExport> exportNotePdf({
           notePath: notePath,
           root: root,
           linkSource: linkSource,
+          whiteboards: whiteboards,
           todoBlocks: todoBlocks,
           kanban: kanban,
         )
@@ -242,6 +246,7 @@ Future<PdfExport> _draw({
   required String text,
   required String root,
   required LinkSource? linkSource,
+  required WhiteboardPictures? whiteboards,
   required MarkdownTheme? theme,
   required MathCache? mathCache,
   required String? engineFailure,
@@ -263,6 +268,7 @@ Future<PdfExport> _draw({
         notePath: p.join(root, path),
         root: root,
         linkSource: linkSource,
+        whiteboards: whiteboards,
       );
   void Function(int done, int total)? drawn(PdfProgressListener? listener) =>
       listener == null

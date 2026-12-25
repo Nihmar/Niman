@@ -19,7 +19,12 @@ import 'package:niman/src/whiteboard/whiteboard_merger.dart';
 @immutable
 final class WhiteboardTextConflict {
   /// The conflict between [nodeId] and its new [copyId].
-  const new({required this.nodeId, required this.copyId, required this.text});
+  const new({
+    required this.nodeId,
+    required this.copyId,
+    required this.text,
+    this.copyIsOurs = false,
+  });
 
   /// The card both devices changed.
   final String nodeId;
@@ -29,6 +34,10 @@ final class WhiteboardTextConflict {
 
   /// The text the copy carries.
   final String text;
+
+  /// Whether that text is this device's: the card became something else on
+  /// the other.
+  final bool copyIsOurs;
 
   @override
   String toString() => 'text conflict on $nodeId (copy $copyId)';

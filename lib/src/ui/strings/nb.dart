@@ -6458,6 +6458,20 @@ final class NorwegianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardChooseText => 'Velg teksten';
+  @override
+  String whiteboardTextsTwice(int count) => 'Tekster beholdt to ganger: $count';
+  @override
+  String get whiteboardFirstText => 'Første tekst';
+  @override
+  String get whiteboardSecondText => 'Andre tekst';
+  @override
+  String get whiteboardMergedAlready => 'Allerede flettet';
+  @override
+  String get whiteboardFromElsewhere => 'Fra et annet sted';
+  @override
+  String get whiteboardExportPdf => 'Eksporter som PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom til 100 %';
   @override
   String get whiteboardNameNewNote => 'Navn på notatet';

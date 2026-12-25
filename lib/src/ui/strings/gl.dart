@@ -6526,6 +6526,21 @@ final class GalicianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cian';
   @override
+  String get whiteboardChooseText => 'Escoller o texto';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Textos conservados dúas veces: $count';
+  @override
+  String get whiteboardFirstText => 'Primeiro texto';
+  @override
+  String get whiteboardSecondText => 'Segundo texto';
+  @override
+  String get whiteboardMergedAlready => 'Xa combinado';
+  @override
+  String get whiteboardFromElsewhere => 'Doutro lugar';
+  @override
+  String get whiteboardExportPdf => 'Exportar como PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom ao 100 %';
   @override
   String get whiteboardNameNewNote => 'Nome da nota';

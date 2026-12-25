@@ -15,6 +15,7 @@ import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
+import 'package:niman/src/whiteboard/whiteboard_merges.dart';
 
 /// The whiteboard's file as the app last knew it.
 ///
@@ -123,6 +124,13 @@ final class WhiteboardDisk {
               );
         if (merge?.text case final both?) {
           keptTwice = merge!.duplicated.isNotEmpty;
+          WhiteboardMerges.keep(
+            path,
+            merge,
+            base: from,
+            ours: content,
+            theirs: theirs!,
+          );
           merged = both;
           over = found.stamp;
           _log.info('save merged with the disk: $path');

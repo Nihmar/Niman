@@ -1,19 +1,23 @@
-/// What a whiteboard names in the link index (#1612): each file card, each
-/// group's background, and the links, embeds and pictures of each text card.
+/// What a whiteboard puts in the index: what it names (#1612) — each file
+/// card, each group's background, and the links, embeds and pictures of each
+/// text card — and its words and tags (#1614).
 library;
 
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:niman/src/core/isolate_gauge.dart';
+import 'package:niman/src/db/index_columns.dart';
 import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/resolver.dart' show LinkQuery;
 import 'package:niman/src/markdown/note_load.dart';
 import 'package:niman/src/markdown/note_references.dart';
+import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_targets.dart';
+import 'package:niman/src/whiteboard/whiteboard_texts.dart';
 import 'package:path/path.dart' as p;
 
 /// One edge a whiteboard makes: the query it asks the resolver and the kind
@@ -21,12 +25,27 @@ import 'package:path/path.dart' as p;
 /// written ([LinkKind.canvasPath]).
 typedef WhiteboardLink = ({LinkQuery query, LinkKind kind});
 
-/// The links and uses of [doc], written in the whiteboard at [whiteboardPath].
-List<WhiteboardLink> whiteboardLinksOf(
+/// What the index keeps of a whiteboard: its links and uses, the tags of its
+/// text cards, and its words, null for a file that is no JSON Canvas.
+typedef WhiteboardContent = ({
+  List<WhiteboardLink> links,
+  Set<String> tags,
+  IndexColumns? columns,
+});
+
+const WhiteboardContent _nothing = (links: [], tags: {}, columns: null);
+
+/// What the index keeps of [doc], the whiteboard at [whiteboardPath], a file
+/// of [bytes] bytes. Its words are stemmed in the languages of the [library]:
+/// a whiteboard has no property to name one of its own.
+WhiteboardContent whiteboardContentOf(
   WhiteboardDocument doc,
-  String whiteboardPath,
-) {
+  String whiteboardPath, {
+  Set<StemLanguage> library = const {},
+  int bytes = 0,
+}) {
   final links = <WhiteboardLink>[];
+  final tags = <String>{};
   void path(String? written, LinkKind kind) {
     if (written == null || canvasFileQuery(written) == null) return;
     links.add((
@@ -42,6 +61,7 @@ List<WhiteboardLink> whiteboardLinksOf(
     final text = node.text ?? '';
     // Read as the index reads a note's, so a card says what a note would.
     final references = noteReferencesOf(normalizedLineEndings(text));
+    tags.addAll(references.tags);
     for (final link in [...references.links, ...references.embeds]) {
       final query = linkQueryOf(link, whiteboardPath);
       if (query == null) continue;
@@ -55,24 +75,43 @@ List<WhiteboardLink> whiteboardLinksOf(
       if (query != null) links.add((query: query, kind: LinkKind.html));
     }
   }
-  return links;
+  return (
+    links: links,
+    tags: tags,
+    columns: IndexColumns.of(
+      title: p.basenameWithoutExtension(whiteboardPath),
+      aliases: const [],
+      headings: const [],
+      tags: tags,
+      text: [for (final (card: _, :text) in whiteboardTextsOf(doc)) text]
+          .join('\n\n'),
+      library: library,
+      bytes: bytes,
+    ),
+  );
 }
 
-/// The links of the whiteboards at [paths], library-relative, in the library
-/// at [root], read off the UI isolate, all on one: null for one that could not
-/// be read, which another program may hold for a moment, and none for one that
-/// is no JSON Canvas.
-Future<List<List<WhiteboardLink>?>> readWhiteboardLinks(
+/// What the index keeps of the whiteboards at [paths], library-relative, in
+/// the library at [root], read off the UI isolate, all on one: null for one
+/// that could not be read, which another program may hold for a moment, and
+/// nothing for one that is no JSON Canvas.
+Future<List<WhiteboardContent?>> readWhiteboardContents(
   String root,
-  List<String> paths,
-) => IsolateGauge.run(
+  List<String> paths, [
+  Set<StemLanguage> library = const {},
+]) => IsolateGauge.run(
   () async => [
-    for (final path in paths) await _linksOf(p.join(root, path), path),
+    for (final path in paths)
+      await _contentOf(p.join(root, path), path, library),
   ],
-  'links of ${paths.length} whiteboard(s)',
+  'content of ${paths.length} whiteboard(s)',
 );
 
-Future<List<WhiteboardLink>?> _linksOf(String path, String rel) async {
+Future<WhiteboardContent?> _contentOf(
+  String path,
+  String rel,
+  Set<StemLanguage> library,
+) async {
   final List<int> bytes;
   try {
     bytes = await File(path).readAsBytes();
@@ -80,10 +119,15 @@ Future<List<WhiteboardLink>?> _linksOf(String path, String rel) async {
     return null;
   }
   try {
-    return whiteboardLinksOf(WhiteboardDocument.parse(utf8.decode(bytes)), rel);
+    return whiteboardContentOf(
+      WhiteboardDocument.parse(utf8.decode(bytes)),
+      rel,
+      library: library,
+      bytes: bytes.length,
+    );
   } on FormatException {
-    return const [];
+    return _nothing;
   } on WhiteboardParseException {
-    return const [];
+    return _nothing;
   }
 }

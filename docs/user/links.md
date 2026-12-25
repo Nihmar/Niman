@@ -30,7 +30,8 @@ there too (see *Updating the links to what moved* below).
 An embed follows the same way, modifier held: `![[photo.png]]` opens the
 file it names — the picture, the PDF or the book in the note pane, a
 `#page=` or `#chapter=` landing where it says — and `![[A note]]` opens
-the note, as its link would. This is the `![[…]]` embed's rule alone: a
+the note, as its link would. `![[Trip.canvas]]` draws a
+[whiteboard](whiteboard.md#in-a-note), and a tap opens it. This is the `![[…]]` embed's rule alone: a
 Markdown image, `![alt](img.png)`, is not a link, so a Ctrl+click on it
 follows nothing — by design, as *Markdown links* below says.
 

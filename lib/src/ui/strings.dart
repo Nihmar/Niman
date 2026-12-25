@@ -3105,6 +3105,14 @@ final class AppStrings {
   static String get whiteboardCopyCards => _s.whiteboardCopyCards;
   static String get whiteboardPaste => _s.whiteboardPaste;
   static String get whiteboardColorCyan => _s.whiteboardColorCyan;
+  static String get whiteboardChooseText => _s.whiteboardChooseText;
+  static String whiteboardTextsTwice(int count) =>
+      _s.whiteboardTextsTwice(count);
+  static String get whiteboardFirstText => _s.whiteboardFirstText;
+  static String get whiteboardSecondText => _s.whiteboardSecondText;
+  static String get whiteboardMergedAlready => _s.whiteboardMergedAlready;
+  static String get whiteboardFromElsewhere => _s.whiteboardFromElsewhere;
+  static String get whiteboardExportPdf => _s.whiteboardExportPdf;
   static String get whiteboardZoomTo100 => _s.whiteboardZoomTo100;
   static String get whiteboardNameNewNote => _s.whiteboardNameNewNote;
   static String get whiteboardWebAddress => _s.whiteboardWebAddress;

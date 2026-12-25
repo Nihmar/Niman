@@ -6486,6 +6486,20 @@ final class IcelandicStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Blágrænn';
   @override
+  String get whiteboardChooseText => 'Velja textann';
+  @override
+  String whiteboardTextsTwice(int count) => 'Textar geymdir tvisvar: $count';
+  @override
+  String get whiteboardFirstText => 'Fyrri texti';
+  @override
+  String get whiteboardSecondText => 'Seinni texti';
+  @override
+  String get whiteboardMergedAlready => 'Þegar sameinað';
+  @override
+  String get whiteboardFromElsewhere => 'Annars staðar frá';
+  @override
+  String get whiteboardExportPdf => 'Flytja út sem PDF';
+  @override
   String get whiteboardZoomTo100 => 'Aðdráttur í 100%';
   @override
   String get whiteboardNameNewNote => 'Nafn minnisblaðsins';

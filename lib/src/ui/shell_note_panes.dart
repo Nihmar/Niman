@@ -8,7 +8,6 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/text_scale.dart';
-import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/export/export_folder.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/markdown/edit/closed_note_histories.dart';
@@ -380,12 +379,7 @@ final class ShellNotePanes {
     onOpenNote: openNote,
     findNotes: (query) =>
         controller.ops?.notesNamed(query) ?? Future.value(const <String>[]),
-    recentFiles: () async => [
-      for (final note
-          in await controller.ops?.recentlyModified(limit: 20) ??
-              const <Note>[])
-        note.path,
-    ],
+    recentFiles: recentFilesOf(controller),
     bookAt: controller.librarySettings.shelf?.bookAt,
     bookCovers: controller.librarySettings.shelf?.covers.request,
     features: controller.librarySettings.features,
@@ -400,6 +394,8 @@ final class ShellNotePanes {
     newItemLocation: settings.editor.newItemLocation,
     keepFindOptions: settings.setFindOptions,
     saveDiagram: _diagrams.save,
+    saveFile: _diagrams.saveFile,
+    pdfPaper: () => controller.appSettings.pdfPaper,
   );
 
   /// A note's diagrams saved as images.

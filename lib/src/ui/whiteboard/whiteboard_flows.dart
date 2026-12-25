@@ -10,9 +10,12 @@ import 'package:niman/src/ui/whiteboard/whiteboard_ask.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_open.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_controller.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_node_words.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_text_chooser.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_text_dialog.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_merges.dart';
 import 'package:niman/src/whiteboard/whiteboard_outline.dart';
+import 'package:niman/src/whiteboard/whiteboard_twice.dart';
 import 'package:path/path.dart' as p;
 
 /// The commands of one open whiteboard that take more than the file.
@@ -95,6 +98,28 @@ final class WhiteboardFlows {
     );
     if (text != null && !ask.gone) {
       controller.commands.write(node.id, text, remember: true);
+    }
+  }
+
+  /// Asks what to keep of the texts a merge kept twice.
+  Future<void> chooseTexts() async {
+    final document = controller.scene?.document;
+    final context = ask.context();
+    if (document == null || context == null) return;
+    final twice = whiteboardTextsTwice(document);
+    if (twice.isEmpty) return;
+    controller.selection.stopEditing();
+    final path = controller.session.path;
+    final choices = await showWhiteboardTextChooser(
+      context,
+      twice: twice,
+      merged: WhiteboardMerges.of(path),
+    );
+    if (choices == null || ask.gone) return;
+    controller.commands.settleTexts(choices);
+    final now = controller.scene?.document;
+    if (now != null && whiteboardTextsTwice(now).isEmpty) {
+      WhiteboardMerges.forget(path);
     }
   }
 

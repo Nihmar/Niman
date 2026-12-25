@@ -5,6 +5,7 @@ library;
 
 import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/note_save_result.dart';
 import 'package:niman/src/library/note_writer.dart';
 import 'package:niman/src/library/session.dart';
@@ -103,3 +104,12 @@ Future<String> Function(String relPath)? missingNoteCreatorFor(
     return note.path;
   };
 }
+
+/// What offers the files of [controller]'s library changed last, by path.
+Future<List<String>> Function() recentFilesOf(LibrarySession controller) =>
+    () async => [
+      for (final note
+          in await controller.ops?.recentlyModified(limit: 20) ??
+              const <Note>[])
+        note.path,
+    ];

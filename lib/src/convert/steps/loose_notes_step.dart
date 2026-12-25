@@ -81,6 +81,7 @@ final class LooseNotesStep implements ConvertStep {
         resolve: convertResolver(
           root: env.root,
           linkSource: env.builder.linkSource,
+          whiteboards: env.builder.whiteboards,
           todoBlocks: env.builder.todoBlocks == null
               ? null
               : (sources, note) => env.builder.todoBlocks!(sources, note),

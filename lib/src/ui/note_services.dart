@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/capture/paste/clipboard_html.dart';
 import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/library/attachment_store.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/links/library_links.dart';
@@ -50,6 +51,8 @@ final class NoteServices {
     this.bookCovers,
     this.keepFindOptions,
     this.saveDiagram,
+    this.saveFile,
+    this.pdfPaper,
     this.importsImages = true,
     this.newItemLocation = NewItemLocation.openNoteFolder,
   });
@@ -183,4 +186,11 @@ final class NoteServices {
   /// Saves one of the note's diagrams as an image, into the library or
   /// outside it; null — no library — offers no Save as image button.
   final DiagramSaver? saveDiagram;
+
+  /// Saves a drawing of a whiteboard as a file, into the library or outside it
+  /// (#1615); null offers none.
+  final FileSaver? saveFile;
+
+  /// The paper a PDF is made for; null for A4.
+  final Future<PaperSize> Function()? pdfPaper;
 }

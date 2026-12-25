@@ -16,6 +16,7 @@ import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/link_edge.dart';
 import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/db/stem_state.dart';
+import 'package:niman/src/db/whiteboard_index_table.dart';
 import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/link_query.dart';
@@ -126,15 +127,23 @@ final class IndexContentStore {
   /// Whether every md note has a content row (`notes_fts.rowid`
   /// = `notes.id`, same for tags/links — they are written together).
   ///
+  /// The word index has the whiteboards too, written when they are read from
+  /// their queue (`whiteboard_queue.dart`) and not by a scan, so their rows are
+  /// counted apart: there are few of them (#1614).
+  ///
   /// Count-based; the join runs only when the counts differ. The mismatch
   /// is the migration case: a v7-era index has the tree but no content
   /// rows, and an unchanged rescan must still build them once.
   Future<bool> contentIndexComplete() async {
+    final whiteboards = await dangling.whiteboards.exists
+        ? '(SELECT count(*) FROM $whiteboardIndexTable AS w '
+              'JOIN notes_fts_docsize AS d ON d.id = w.id)'
+        : '0';
     final rows = await _db
         .customSelect(
           'SELECT (SELECT count(*) FROM notes WHERE is_dir = 0 '
           "AND lower(substr(name, -3)) = '.md') AS notes, "
-          '(SELECT count(*) FROM notes_fts) AS fts, '
+          '(SELECT count(*) FROM notes_fts) - $whiteboards AS fts, '
           '(SELECT count(*) FROM notes WHERE is_dir = 0) AS files, '
           "(SELECT count(*) FROM note_stems WHERE source = 'file') AS stems, "
           '(SELECT count(*) FROM notes WHERE is_dir = 0 '
@@ -402,16 +411,41 @@ final class IndexContentStore {
     LinkEdges edges,
     void Function(QueuedLink link)? pendingLink,
   ) async {
+    await _writeWords(row.id, c.columns);
+    // The file stem (and the alias stems) are content-derived too: a
+    // v7-era restore has no stems at all, so the content pass rebuilds
+    // them instead of relying on the insert path alone.
+    await replaceFileStems(row.id, row.name, stays: true);
+    await _writeAliasStems(row.id, c);
+    await _writeTags(
+      row.id,
+      frontmatter: c.frontmatterTags,
+      inline: c.inlineTags,
+    );
+    await _writeAnchors(row.id, c);
+    await writeFields(row.id, fields: c.fields, date: c.date, pinned: c.pinned);
+    await _writeLinks(row, c, edges, pendingLink);
+  }
+
+  /// Rewrites the rows of note [noteId] in the word index and in the stem table
+  /// to [columns] (null leaves them deleted).
+  Future<void> _writeWords(int noteId, IndexColumns? columns) async {
     await _db.customStatement(
       'DELETE FROM notes_fts WHERE rowid = ?',
-      <Object?>[row.id],
+      <Object?>[noteId],
     );
-    final columns = c.columns;
+    if (columns == null) {
+      await _db.customStatement(
+        'DELETE FROM stems_fts WHERE rowid = ?',
+        <Object?>[noteId],
+      );
+      return;
+    }
     await _db.customStatement(
       'INSERT INTO notes_fts (rowid, ${notesFtsColumns.join(', ')}) '
       'VALUES (?, ?, ?, ?, ?, ?)',
       <Object?>[
-        row.id,
+        noteId,
         columns.title,
         columns.aliases,
         columns.headings,
@@ -419,16 +453,7 @@ final class IndexContentStore {
         columns.body,
       ],
     );
-    await writeStems(row.id, columns);
-    // The file stem (and the alias stems) are content-derived too: a
-    // v7-era restore has no stems at all, so the content pass rebuilds
-    // them instead of relying on the insert path alone.
-    await replaceFileStems(row.id, row.name, stays: true);
-    await _writeAliasStems(row.id, c);
-    await _writeTags(row.id, c);
-    await _writeAnchors(row.id, c);
-    await writeFields(row.id, fields: c.fields, date: c.date, pinned: c.pinned);
-    await _writeLinks(row, c, edges, pendingLink);
+    await writeStems(noteId, columns);
   }
 
   /// Rewrites the row of note [noteId] in the stem table to the stems of
@@ -577,12 +602,16 @@ final class IndexContentStore {
   }
 
   /// Rewrites the `note_tags` rows (and the `tags` table) of note
-  /// [noteId] to match [c]'s frontmatter and inline tags.
-  Future<void> _writeTags(int noteId, NoteContent c) async {
+  /// [noteId] to match its [frontmatter] and [inline] tags.
+  Future<void> _writeTags(
+    int noteId, {
+    required Iterable<String> inline,
+    Iterable<String> frontmatter = const [],
+  }) async {
     await (_db.delete(
       _db.noteTags,
     )..where((t) => t.noteId.equals(noteId))).go();
-    for (final tag in c.frontmatterTags) {
+    for (final tag in frontmatter) {
       await _db
           .into(_db.tags)
           .insert(
@@ -600,7 +629,7 @@ final class IndexContentStore {
             mode: InsertMode.insertOrIgnore,
           );
     }
-    for (final tag in c.inlineTags) {
+    for (final tag in inline) {
       await _db
           .into(_db.tags)
           .insert(
@@ -639,17 +668,21 @@ final class IndexContentStore {
     void Function(QueuedLink link)? pendingLink,
   ) => _writeLinkQueries(note, _queriesOf(c, note.path), edges, pendingLink);
 
-  /// Writes the links of a whiteboard at [note]: the file cards, the group
-  /// backgrounds and the links of its text cards (#1612). [root] is the
-  /// absolute path of the library.
-  Future<void> writeWhiteboardLinks(
+  /// Writes the rows of the whiteboard at [note]: the edges of its file cards,
+  /// of its group backgrounds and of the links of its text cards (#1612), and
+  /// its words and tags (#1614). [root] is the absolute path of the library.
+  Future<void> writeWhiteboard(
     Note note,
-    Iterable<WhiteboardLink> links, {
+    WhiteboardContent content, {
     required String root,
   }) async {
-    final asked = [for (final link in links) (link.query, link.kind)];
+    final asked = [for (final link in content.links) (link.query, link.kind)];
     final edges = await LinkEdges.of(LinkResolver(_db), asked, root: root);
-    await _writeLinkQueries(note, asked, edges, null);
+    await _db.transaction(() async {
+      await _writeWords(note.id, content.columns);
+      await _writeTags(note.id, inline: content.tags);
+      await _writeLinkQueries(note, asked, edges, null);
+    });
   }
 
   Future<void> _writeLinkQueries(

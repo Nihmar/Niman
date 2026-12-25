@@ -6561,6 +6561,21 @@ final class BasqueStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Ziana';
   @override
+  String get whiteboardChooseText => 'Aukeratu testua';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Bi aldiz gordetako testuak: $count';
+  @override
+  String get whiteboardFirstText => 'Lehen testua';
+  @override
+  String get whiteboardSecondText => 'Bigarren testua';
+  @override
+  String get whiteboardMergedAlready => 'Dagoeneko bateratuta';
+  @override
+  String get whiteboardFromElsewhere => 'Beste nonbaitetik';
+  @override
+  String get whiteboardExportPdf => 'Esportatu PDF gisa';
+  @override
   String get whiteboardZoomTo100 => 'Zooma % 100era';
   @override
   String get whiteboardNameNewNote => 'Oharraren izena';

@@ -555,6 +555,111 @@ void main() {
     });
   });
 
+  group('a text kept twice (#1616)', () {
+    /// `a` rewritten here and in the file, `b` moved in the file.
+    Future<_Board> twice(
+      WidgetTester tester, {
+      bool touch = false,
+      Size size = const Size(1000, 700),
+    }) async {
+      final file = _file([_text('a', 0, 100), _text('b', 400, 100)]);
+      final board = _Board(tester, file, touch: touch, size: size);
+      await board.open();
+      if (touch) {
+        await tester.tapAt(board.at(80, 148));
+        await tester.pumpAndSettle();
+        await tester.tapAt(board.at(80, 148));
+        await tester.pumpAndSettle();
+      } else {
+        await board.click(80, 148);
+        await board.click(80, 148);
+      }
+      await tester.enterText(board.writing, 'mine');
+      await tester.pump();
+      board
+        ..file = setNodesFields(file, {
+          'a': {'text': 'theirs'},
+          'b': {'y': 300},
+        })
+        ..reloads += 1;
+      await board.open();
+      return board;
+    }
+
+    final chooser = find.byKey(const Key('whiteboard-text-chooser'));
+    final button = find.byKey(const Key('whiteboard-texts-twice'));
+    Finder option(String name) => find.byWidgetPredicate(
+      (widget) => switch (widget.key) {
+        ValueKey<String>(:final value) =>
+          value.startsWith('whiteboard-twice-a~') && value.endsWith(name),
+        _ => false,
+      },
+    );
+    Future<void> save(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('whiteboard-texts-save')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the notice asks, and undo gives both back', (tester) async {
+      final board = await twice(tester);
+      await tester.tap(find.byType(SnackBarAction));
+      await tester.pumpAndSettle();
+      expect(chooser, findsOne);
+      // Where each came from, and what was merged by itself.
+      expect(
+        find.textContaining(AppStrings.whiteboardFromElsewhere),
+        findsWidgets,
+      );
+      expect(find.text(AppStrings.whiteboardMergedAlready), findsOne);
+      expect(find.byKey(const Key('whiteboard-compare-card-b')), findsOne);
+      expect(find.byKey(const Key('whiteboard-compare-card-a')), findsNothing);
+
+      await tester.tap(option('second'));
+      await tester.pumpAndSettle();
+      await save(tester);
+      expect((await board.read()).nodes.map((n) => n.text), ['theirs', 'b']);
+      expect(button, findsNothing);
+      await board.press('undo');
+      expect((await board.read()).nodes, hasLength(3));
+      expect(button, findsOne);
+    });
+
+    testWidgets('left for later it stays at the head, in the List too', (
+      tester,
+    ) async {
+      final board = await twice(
+        tester,
+        touch: true,
+        size: const Size(390, 780),
+      );
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      // Nothing chosen, nothing to save.
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.byKey(const Key('whiteboard-texts-save')),
+            )
+            .onPressed,
+        isNull,
+      );
+      await tester.tap(find.byKey(const Key('whiteboard-texts-later')));
+      await tester.pumpAndSettle();
+      expect((await board.read()).nodes, hasLength(3));
+
+      await tester.tap(find.byIcon(Icons.view_list_outlined));
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(option('both'));
+      await tester.tap(option('both'));
+      await tester.pumpAndSettle();
+      await save(tester);
+      expect((await board.read()).nodes, hasLength(3));
+      expect(button, findsNothing);
+    });
+  });
+
   group('the order', () {
     testWidgets('the last card of the file is on top and hit first', (
       tester,

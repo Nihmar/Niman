@@ -16,6 +16,7 @@ import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_editing.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/whiteboard/whiteboard_ids.dart';
+import 'package:niman/src/whiteboard/whiteboard_twice.dart';
 
 /// The edits of one open whiteboard.
 final class WhiteboardCommands {
@@ -364,6 +365,10 @@ final class WhiteboardCommands {
       id: {'file': path},
     }),
   );
+
+  /// Settles the texts kept twice as [choices] says, by the copy's id.
+  void settleTexts(Map<String, WhiteboardTextChoice> choices) =>
+      _edit((text) => settleWhiteboardTexts(text, choices));
 
   /// Takes back the last edit: true when it was a text made a note, whose note
   /// stays in the library.

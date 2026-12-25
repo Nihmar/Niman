@@ -40,6 +40,7 @@ import 'package:niman/src/export/export_tree_book.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
 import 'package:niman/src/export/export_tree_printer.dart';
 import 'package:niman/src/export/export_tree_result.dart';
+import 'package:niman/src/export/export_tree_whiteboards.dart';
 import 'package:niman/src/export/export_tree_zip.dart';
 import 'package:niman/src/export/files/convert_hold.dart';
 import 'package:niman/src/export/files/convert_messages.dart'
@@ -48,6 +49,7 @@ import 'package:niman/src/export/files/convert_stop.dart';
 import 'package:niman/src/export/files/export_failure.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_webview.dart';
+import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:path/path.dart' as p;
 
 export 'package:niman/src/export/export_tree_printer.dart'
@@ -132,6 +134,7 @@ final class TreeExport {
     this._events,
     this._errors,
     this._exits,
+    this._whiteboards,
   ) : progress = ValueNotifier<ExportProgress?>(null);
 
   final Isolate _isolate;
@@ -140,6 +143,7 @@ final class TreeExport {
   final ReceivePort _events;
   final ReceivePort _errors;
   final ReceivePort _exits;
+  final WhiteboardPictures? _whiteboards;
 
   /// How far it has got; null until the first entry is written.
   final ValueNotifier<ExportProgress?> progress;
@@ -229,6 +233,8 @@ final class TreeExport {
   ///
   /// With [paths] — library-relative, [dir] being the library's root (#1455)
   /// — it is those notes and folders that are exported, not all of [dir].
+  ///
+  /// [whiteboards] draws the ones the notes embed (#1615), on this isolate.
   static Future<TreeExport> start({
     required String dir,
     required String zipPath,
@@ -240,6 +246,7 @@ final class TreeExport {
     PaperSize paper = PaperSize.a4,
     String? libraryPath,
     List<String>? paths,
+    WhiteboardPictures? whiteboards,
   }) async {
     if (format == ExportTreeFormat.pdf &&
         engine == null &&
@@ -267,8 +274,15 @@ final class TreeExport {
       onError: errors.sendPort,
       onExit: exits.sendPort,
     );
-    final export = TreeExport._(isolate, zipPath, format, events, errors, exits)
-      .._listen();
+    final export = TreeExport._(
+      isolate,
+      zipPath,
+      format,
+      events,
+      errors,
+      exits,
+      whiteboards,
+    ).._listen();
     return export;
   }
 
@@ -285,6 +299,7 @@ final class TreeExport {
     PaperSize paper = PaperSize.a4,
     String? libraryPath,
     List<String>? paths,
+    WhiteboardPictures? whiteboards,
   }) async {
     final export = await start(
       dir: dir,
@@ -297,6 +312,7 @@ final class TreeExport {
       paper: paper,
       libraryPath: libraryPath,
       paths: paths,
+      whiteboards: whiteboards,
     );
     return await export.done;
   }
@@ -328,6 +344,8 @@ final class TreeExport {
       } else if (message is TreeExportPrint) {
         // The isolate's page, printed here: see [TreeExportPrint].
         unawaited(message.serve());
+      } else if (message is TreeExportWhiteboard) {
+        unawaited(message.serve(_whiteboards));
       } else if (message is ExportFailure) {
         _failures.add(message);
       } else if (message is _TreeExportDone) {
@@ -567,6 +585,7 @@ Future<void> _exportTree(TreeExportRequest request) async {
             tree,
             entry,
             web: web!,
+            events: request.events,
             kanban: request.kanban,
           );
         } on EpubPicturesStopped {

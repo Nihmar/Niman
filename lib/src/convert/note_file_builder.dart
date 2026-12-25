@@ -16,6 +16,7 @@ import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
@@ -43,6 +44,7 @@ final class NoteFileBuilder {
     required this.kanban,
     this.theme,
     this.linkSource,
+    this.whiteboards,
     this.todoBlocks,
     this.pageEpub,
   });
@@ -67,6 +69,10 @@ final class NoteFileBuilder {
 
   /// The links an export resolves.
   final LinkSource? linkSource;
+
+  /// Draws the whiteboards the notes embed (#1615); null leaves the words of
+  /// the embed.
+  final WhiteboardPictures? whiteboards;
 
   /// What the tasks say a `todo` fence is.
   final ConvertTodoSources? todoBlocks;
@@ -119,6 +125,7 @@ final class NoteFileBuilder {
             language: language,
             format: ExportFileFormat.html,
             linkSource: linkSource,
+            whiteboards: whiteboards,
             todoBlocks: todo,
             kanban: kanban,
             paper: paper,
@@ -136,6 +143,7 @@ final class NoteFileBuilder {
               root: root,
               language: language,
               linkSource: linkSource,
+              whiteboards: whiteboards,
               todoBlocks: todo,
               isCancelled: isCancelled,
               kanban: kanban,
@@ -157,6 +165,7 @@ final class NoteFileBuilder {
             root: root,
             language: language,
             linkSource: linkSource,
+            whiteboards: whiteboards,
             todoBlocks: todo,
             printer: pdfPrinter,
             theme: theme,

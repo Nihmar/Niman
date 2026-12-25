@@ -30,6 +30,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
+import 'package:niman/src/whiteboard/whiteboard_twice.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:path/path.dart' as p;
 
@@ -192,6 +193,7 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
         notice,
         path: widget.path,
         retry: _open.session.retry,
+        choose: _open.flows.chooseTexts,
       ),
     );
   }
@@ -454,8 +456,11 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
       fit: StackFit.expand,
       children: [
         Padding(
-          // The last row clears the bar.
-          padding: const EdgeInsets.only(bottom: 72),
+          // The last row clears the bar, the first what is at the head.
+          padding: EdgeInsets.only(
+            top: whiteboardTextsTwice(scene.document).isEmpty ? 0 : 56,
+            bottom: 72,
+          ),
           child: WhiteboardListView(
             doc: scene.document,
             onOpen: (node) => node.isText
@@ -477,7 +482,10 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
             connectFrom: connecting?.from,
           ),
         ),
-        WhiteboardConnecting(open: _open, scene: scene),
+        if (connecting == null)
+          WhiteboardTwiceButton(open: _open, scene: scene)
+        else
+          WhiteboardConnecting(open: _open, scene: scene),
         if (touch)
           WhiteboardAddButton(open: _open)
         else

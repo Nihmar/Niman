@@ -6687,6 +6687,21 @@ final class FrenchStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardChooseText => 'Choisir le texte';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Textes conservés en double: $count';
+  @override
+  String get whiteboardFirstText => 'Premier texte';
+  @override
+  String get whiteboardSecondText => 'Second texte';
+  @override
+  String get whiteboardMergedAlready => 'Déjà fusionné';
+  @override
+  String get whiteboardFromElsewhere => 'D’ailleurs';
+  @override
+  String get whiteboardExportPdf => 'Exporter en PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zoom à 100 %';
   @override
   String get whiteboardNameNewNote => 'Nom de la note';

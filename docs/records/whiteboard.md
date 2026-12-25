@@ -312,6 +312,65 @@ diagrams', which already has a target for the screen and one for SVG
 this one, the other, or both, with a list of what was merged. It does not hold
 the sync up: until then the two cards are there.
 
+### As built: search and tags (#1614, 2026-12-24)
+
+- The reading that made the links makes the words and the tags too, in the same
+  transaction: `whiteboard_links.dart` answers all three, and the texts are
+  those of `whiteboard_texts.dart` for the index, the passages and Contains
+  alike, so what is found is what is shown.
+- **No schema bump.** The state of a whiteboard read is now 2. One read by
+  phase 1 has 1, is not what the index wants, and is read again: a later piece
+  that keeps more raises the number.
+- The check of a complete index takes the rows of the whiteboards out of the
+  count of the notes. A whiteboard not yet read is the queue's to find, not the
+  scan's.
+- When the library's languages change every whiteboard is queued: they are read
+  whole after the notes, not page by page.
+- **Only the search and the tag list see them.** The replace, the unlinked
+  mentions, a Kanban board over a tag and the unused attachments ask for notes
+  (`textFilesSql`), since each writes in a note's text or properties, or reads
+  the whiteboards by itself.
+- An arrow's label opens the card the arrow leaves. A search of a tag alone has
+  no words to look for on the cards, so it opens the whiteboard where it was.
+
+### As built: in a note, as a picture and as a PDF (#1615, 2026-12-24)
+
+- **No SVG target.** The plan followed the diagrams, which are shapes and
+  labels. A card is Markdown, with tables, math and pictures: an SVG would need
+  a second renderer that says something else than the screen. One drawing
+  (`whiteboard_image.dart`) lays the surface's own widgets out with no window
+  and takes their picture, for the PNG, the PDF and the exports alike.
+- One frame has to have everything, so what the cards show is read and decoded
+  first (`whiteboard_held.dart`): pictures, embeds and covers.
+- The picture keeps the diagrams' limits, three pixels a point and 4096 a side.
+  Below the zoom at which the surface draws patches the picture draws them too.
+- The PDF holds that picture, on one page of the paper chosen, in light colours.
+- The embed is `whiteboard_embed.dart`, handed to the Markdown renderer by
+  `whiteboard_embed_scope.dart`, which knows nothing of the surface.
+- An export of a folder runs on an isolate, which cannot draw: it asks the UI
+  isolate for each whiteboard (`export_tree_whiteboards.dart`), as it asks it
+  for a print. The pictures are files of a folder the export deletes.
+
+### As built: choosing between two texts (#1616, 2026-12-24)
+
+- **The file says which two are one card.** The copy a merge makes has the id
+  of its card and eight digits of the two texts, `a1b2~0c9d8e7f`: an id is any
+  text in JSON Canvas, so nothing of Niman's is added, and the choice is there
+  after a restart and on every device. The id is still worked out from what the
+  copy holds, so two devices that merge the same files make the same one.
+- Choosing the copy puts its text on the card, which keeps its place, its id and
+  what links to it. **Both** gives the copy a new id: that is all that says it
+  is settled.
+- The list of what was merged is the history's comparison, of each side with the
+  version they started from. It is kept in memory for the run of the app
+  (`whiteboard_merges.dart`); the texts to choose between are in the file.
+- The question is one dialog, two columns on a wide window and the whole screen
+  on a phone, where the texts are one under the other. A button at the head of
+  the whiteboard and the message of the merge open it.
+- The mockup names the devices and the hour. A `.canvas` says neither: a text is
+  *From this device* or *From elsewhere* while the merge is remembered, and the
+  first or the second after.
+
 ## Phase 3: in a project
 
 Medium. After phase 1 of the projects: the fields (#1589), the place (#1590),

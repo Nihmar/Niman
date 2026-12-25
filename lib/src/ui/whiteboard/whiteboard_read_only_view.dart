@@ -27,6 +27,7 @@ final class WhiteboardReadOnlyView extends StatefulWidget {
     required this.document,
     this.path = '',
     this.services = const NoteServices(),
+    this.still = false,
     super.key,
   });
 
@@ -38,6 +39,10 @@ final class WhiteboardReadOnlyView extends StatefulWidget {
 
   /// What the library lends its cards.
   final NoteServices services;
+
+  /// Whether it is always seen whole, whatever room it is given: it is then
+  /// neither panned nor zoomed.
+  final bool still;
 
   @override
   State<WhiteboardReadOnlyView> createState() => _WhiteboardReadOnlyViewState();
@@ -110,12 +115,17 @@ final class _WhiteboardReadOnlyViewState extends State<WhiteboardReadOnlyView> {
       builder: (context, constraints) {
         final size = constraints.biggest;
         if (size.isEmpty) return const SizedBox.shrink();
+        final resized = widget.still && _viewport.size != size;
         _viewport.layOut(size);
-        if (!_fitted) {
+        if (!_fitted || resized) {
           _fitted = true;
           // Its layers may listen already: they hear of it after this build.
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) _viewport.fit(_scene.bounds);
+            if (!mounted) return;
+            _viewport.fit(
+              _scene.bounds,
+              margin: EdgeInsets.all(widget.still ? 12 : 48),
+            );
           });
         }
         return Listener(

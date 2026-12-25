@@ -1,4 +1,4 @@
-/// The whiteboards whose links have to be read, or read again (#1612).
+/// The whiteboards that have to be read, or read again (#1612, #1614).
 library;
 
 import 'package:drift/drift.dart';
@@ -90,6 +90,13 @@ final class WhiteboardQueue {
     );
   }
 
+  /// Every whiteboard is read again: the languages their words are stemmed in
+  /// changed.
+  Future<void> all() async {
+    if (!await exists) return;
+    await _queue('SELECT id FROM $whiteboardIndexTable', const []);
+  }
+
   /// The whiteboards to read, the last changed first: those of [only], or all
   /// when null.
   Future<List<WaitingWhiteboard>> waiting({Iterable<String>? only}) async {
@@ -98,7 +105,7 @@ final class WhiteboardQueue {
         .customSelect(
           'SELECT n.path AS path, n.size AS size FROM $whiteboardIndexTable w '
           'JOIN notes n ON n.id = w.id '
-          'WHERE w.state = $whiteboardWaiting '
+          'WHERE w.state <> $whiteboardRead '
           'ORDER BY n.modified DESC, n.id DESC',
         )
         .get();
@@ -111,7 +118,7 @@ final class WhiteboardQueue {
     ];
   }
 
-  /// The whiteboard with row id [id] has its links in the index.
+  /// The whiteboard with row id [id] is in the index.
   Future<void> read(int id) => _db.customStatement(
     'UPDATE $whiteboardIndexTable SET state = $whiteboardRead WHERE id = ?',
     [id],

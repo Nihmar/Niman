@@ -83,6 +83,7 @@ void main() {
               required root,
               required language,
               linkSource,
+              whiteboards,
               isCancelled,
               todoBlocks = const {},
               kanban = false,

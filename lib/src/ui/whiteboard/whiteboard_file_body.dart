@@ -5,6 +5,7 @@ import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/shelf/book_cover.dart';
+import 'package:niman/src/ui/shelf/book_cover_frame.dart';
 import 'package:niman/src/ui/shelf/book_cover_tile.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_file.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_header.dart';
@@ -71,6 +72,7 @@ final class WhiteboardFileBody extends StatelessWidget {
             : WhiteboardMarkdown(
                 text: note.body,
                 mathCache: sources?.mathCache,
+                held: sources?.held,
               ),
         children: [
           for (final field in note.fields) _field(context, field),
@@ -130,7 +132,17 @@ final class WhiteboardFileBody extends StatelessWidget {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            BookCover(book: book, height: height, source: sources?.covers),
+            if (sources?.held?.covers[book.path] case final cover?)
+              BookCoverFrame(
+                height: height,
+                child: RawImage(image: cover, fit: BoxFit.cover),
+              )
+            else
+              BookCover(
+                book: book,
+                height: height,
+                source: sources?.held == null ? sources?.covers : null,
+              ),
             const SizedBox(width: 10),
             Expanded(
               child: _Clipped(

@@ -292,24 +292,28 @@ final class ConvertFlow {
     );
     var steps = stepFactory(specs, env);
     onStarted?.call();
-    while (true) {
-      // The caller's screen may be gone by now; the root's is there.
-      final report = await ui.over((context) => _run(context, steps));
-      if (report == null) return;
-      final again = await ui.over(
-        (context) => sayConvertReport(
-          context,
-          report: report,
-          session: session,
-          root: root,
-          delivery: delivery,
-          reveal: reveal,
-          open: open,
-        ),
-      );
-      if (again != true) return;
-      steps = report.retries;
-      if (steps.isEmpty) return;
+    try {
+      while (true) {
+        // The caller's screen may be gone by now; the root's is there.
+        final report = await ui.over((context) => _run(context, steps));
+        if (report == null) return;
+        final again = await ui.over(
+          (context) => sayConvertReport(
+            context,
+            report: report,
+            session: session,
+            root: root,
+            delivery: delivery,
+            reveal: reveal,
+            open: open,
+          ),
+        );
+        if (again != true) return;
+        steps = report.retries;
+        if (steps.isEmpty) return;
+      }
+    } finally {
+      await env.builder.whiteboards?.dispose();
     }
   }
 

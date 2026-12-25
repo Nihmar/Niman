@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/picture_changes.dart';
 import 'package:niman/src/preview/cover_resize_image.dart';
 import 'package:niman/src/preview/decode_bound.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_held.dart';
 
 /// How a picture fills its box: JSON Canvas's `backgroundStyle`.
 enum WhiteboardPictureFit {
@@ -51,6 +52,7 @@ final class WhiteboardPicture extends StatelessWidget {
     this.fit = WhiteboardPictureFit.cover,
     this.zoom = 1,
     this.label,
+    this.held,
     super.key,
   });
 
@@ -69,12 +71,41 @@ final class WhiteboardPicture extends StatelessWidget {
   /// What a screen reader calls it; null for one that only decorates.
   final String? label;
 
+  /// The pictures already decoded: then only those are shown, and nothing is
+  /// read.
+  final WhiteboardHeld? held;
+
   /// The longest side a repeated picture is decoded at: it is drawn at its
   /// own size whatever the box, so nothing else bounds it.
-  static const int _maxTile = 2048;
+  static const int maxTile = 2048;
+
+  BoxFit get _box => switch (fit) {
+    WhiteboardPictureFit.cover => BoxFit.cover,
+    WhiteboardPictureFit.ratio => BoxFit.contain,
+    WhiteboardPictureFit.repeat => BoxFit.none,
+  };
+
+  Alignment get _alignment =>
+      fit == WhiteboardPictureFit.repeat ? Alignment.topLeft : Alignment.center;
+
+  ImageRepeat get _repeat => fit == WhiteboardPictureFit.repeat
+      ? ImageRepeat.repeat
+      : ImageRepeat.noRepeat;
 
   @override
   Widget build(BuildContext context) {
+    if (held case final held?) {
+      final image = held.pictures[path];
+      if (image == null) return placeholder;
+      return SizedBox.expand(
+        child: RawImage(
+          image: image,
+          fit: _box,
+          alignment: _alignment,
+          repeat: _repeat,
+        ),
+      );
+    }
     final ratio =
         MediaQuery.devicePixelRatioOf(context) * whiteboardDecodeScale(zoom);
     return LayoutBuilder(
@@ -102,24 +133,16 @@ final class WhiteboardPicture extends StatelessWidget {
               ),
               WhiteboardPictureFit.repeat => ResizeImage(
                 file,
-                width: _maxTile,
-                height: _maxTile,
+                width: maxTile,
+                height: maxTile,
                 policy: ResizeImagePolicy.fit,
               ),
             },
             width: box.width,
             height: box.height,
-            fit: switch (fit) {
-              WhiteboardPictureFit.cover => BoxFit.cover,
-              WhiteboardPictureFit.ratio => BoxFit.contain,
-              WhiteboardPictureFit.repeat => BoxFit.none,
-            },
-            alignment: fit == WhiteboardPictureFit.repeat
-                ? Alignment.topLeft
-                : Alignment.center,
-            repeat: fit == WhiteboardPictureFit.repeat
-                ? ImageRepeat.repeat
-                : ImageRepeat.noRepeat,
+            fit: _box,
+            alignment: _alignment,
+            repeat: _repeat,
             semanticLabel: label,
             excludeFromSemantics: label == null,
             // Decoded again for a deeper zoom, it keeps the frame it has.

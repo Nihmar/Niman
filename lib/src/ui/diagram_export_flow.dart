@@ -5,6 +5,8 @@
 /// library.
 library;
 
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/diagrams/diagram_image.dart';
@@ -27,7 +29,18 @@ typedef DiagramSaver = Future<void> Function({
   required DiagramSaveRequest request,
 });
 
-/// The saving of diagrams as images, for one library.
+/// Saves the drawing [make] gives as a file named [name], of the media type
+/// [mimeType] and called [label] in the question, for the file at the absolute
+/// path [beside]. As [DiagramSaver], it does not throw.
+typedef FileSaver = Future<void> Function({
+  required String beside,
+  required String name,
+  required String label,
+  required String mimeType,
+  required Future<Uint8List> Function() make,
+});
+
+/// The saving of diagrams and other drawings, for one library.
 final class DiagramExportFlow {
   /// Saves into the library whose absolute root [root] answers, through
   /// [seams]; [context] is the shell's, which asks and says what happened
@@ -82,16 +95,35 @@ final class DiagramExportFlow {
     required String notePath,
     required String stem,
     required DiagramSaveRequest request,
+  }) => saveFile(
+    beside: notePath,
+    name: '$stem.${request.format.extension}',
+    label: request.format.label,
+    mimeType: request.format.mimeType,
+    make: () => diagramImageBytes(
+      request.drawing,
+      request.style,
+      format: request.format,
+      background: request.background,
+    ),
+  );
+
+  /// Asks where the file goes, [make]s it and writes it there, as [save] does
+  /// for a diagram (#1615).
+  Future<void> saveFile({
+    required String beside,
+    required String name,
+    required String label,
+    required String mimeType,
+    required Future<Uint8List> Function() make,
   }) async {
     final root = this.root();
     if (root == null || !context().mounted) return;
-    final format = request.format;
-    final name = '$stem.${format.extension}';
     final destination = await showExportDestinationDialog(
       context(),
-      what: AppStrings.exportDestinationWhat(format.label, name),
-      // The note's own folder: the picture beside the note it is from.
-      folder: _folderOf(notePath, root),
+      what: AppStrings.exportDestinationWhat(label, name),
+      // The file's own folder: the picture beside what it is from.
+      folder: _folderOf(beside, root),
       pickFolder: (current) => pickFolder(context(), current),
     );
     if (destination == null) return;
@@ -104,18 +136,13 @@ final class DiagramExportFlow {
       wrote: wrote,
     );
     try {
-      final bytes = await diagramImageBytes(
-        request.drawing,
-        request.style,
-        format: request.format,
-        background: request.background,
-      );
+      final bytes = await make();
       final start = await _startFolder(root);
       if (!context().mounted) return;
       await delivery.deliverNote(
         context(),
         (
-          payload: (name: name, bytes: bytes, mimeType: format.mimeType),
+          payload: (name: name, bytes: bytes, mimeType: mimeType),
           selectable: true,
           engineFailure: null,
         ),

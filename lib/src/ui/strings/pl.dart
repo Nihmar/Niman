@@ -6607,6 +6607,21 @@ final class PolishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyjan';
   @override
+  String get whiteboardChooseText => 'Wybierz tekst';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Teksty zachowane dwukrotnie: $count';
+  @override
+  String get whiteboardFirstText => 'Pierwszy tekst';
+  @override
+  String get whiteboardSecondText => 'Drugi tekst';
+  @override
+  String get whiteboardMergedAlready => 'Już scalone';
+  @override
+  String get whiteboardFromElsewhere => 'Z innego miejsca';
+  @override
+  String get whiteboardExportPdf => 'Eksportuj jako PDF';
+  @override
   String get whiteboardZoomTo100 => 'Powiększenie 100%';
   @override
   String get whiteboardNameNewNote => 'Nazwa notatki';

@@ -11,6 +11,7 @@ library;
 
 import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/links/link_kind.dart';
+import 'package:niman/src/search/note_scan.dart' show textFilesSql;
 import 'package:niman/src/search/query/query_filter_sql.dart';
 import 'package:niman/src/search/query/query_stems.dart';
 import 'package:niman/src/search/query/search_order.dart';
@@ -111,8 +112,6 @@ final class CompiledQuery {
     }
     return false;
   }
-
-  static const String _markdown = "lower(substr(notes.name, -3)) = '.md'";
 
   static const String _hitColumns =
       'notes.id, notes.path, notes.name, notes.title';
@@ -262,14 +261,16 @@ final class CompiledQuery {
   /// The notes of a query of filters, in [order] (`relevance` is path order,
   /// there being no words): [limit] of them after the row [after], the last
   /// of the page before. Each row has its place in the order as `order_key`.
-  /// With [markdownOnly], only the Markdown notes.
+  /// With [textOnly], only the Markdown notes, and the [whiteboards] if asked.
   QueryStatement listed({
     required int limit,
     SearchOrder order = SearchOrder.relevance,
     OrderedRow? after,
-    bool markdownOnly = false,
+    bool textOnly = false,
+    bool whiteboards = false,
   }) {
     final args = SqlArgs();
+    final texts = _texts(only: textOnly, whiteboards: whiteboards);
     final conditions = _where(args);
     final by = _by(order);
     // The place is what the row had when its page was read: a note edited
@@ -285,20 +286,24 @@ final class CompiledQuery {
       sql:
           'SELECT $_hitColumns, ${by.column} AS order_key FROM notes '
           'WHERE notes.is_dir = 0'
-          '${markdownOnly ? ' AND $_markdown' : ''}$conditions$cursor '
+          '$texts$conditions$cursor '
           'ORDER BY ${by.sql} LIMIT ${args.add(limit)}',
       args: args.values,
     );
   }
 
+  static String _texts({required bool only, required bool whiteboards}) =>
+      only ? ' AND ${textFilesSql(whiteboards: whiteboards)}' : '';
+
   /// How many notes a query of filters lists.
-  QueryStatement count({bool markdownOnly = false}) {
+  QueryStatement count({bool textOnly = false, bool whiteboards = false}) {
     final args = SqlArgs();
+    final texts = _texts(only: textOnly, whiteboards: whiteboards);
     final conditions = _where(args);
     return (
       sql:
           'SELECT count(*) AS c FROM notes WHERE notes.is_dir = 0'
-          '${markdownOnly ? ' AND $_markdown' : ''}$conditions',
+          '$texts$conditions',
       args: args.values,
     );
   }
@@ -313,7 +318,8 @@ final class CompiledQuery {
       sql:
           'SELECT notes.path AS path '
           'FROM notes_fts JOIN notes ON notes.id = notes_fts.rowid '
-          'WHERE notes_fts MATCH $matchRef AND $_markdown$conditions '
+          'WHERE notes_fts MATCH $matchRef AND ${textFilesSql()}'
+          '$conditions '
           'ORDER BY notes.path',
       args: args.values,
     );

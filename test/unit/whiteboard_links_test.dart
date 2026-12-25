@@ -550,7 +550,7 @@ void main() {
     });
 
     test(
-      'a folder that moves keeps its whiteboards out of the notes',
+      'a folder that moves keeps its whiteboards with their words',
       () async {
         write('a.md', '# A\n');
         write('In/w.canvas', card('a.md'));
@@ -566,7 +566,10 @@ void main() {
               'JOIN notes n ON n.id = f.rowid ORDER BY n.path',
             )
             .get();
-        expect([for (final row in fts) row.read<String>('path')], ['a.md']);
+        expect(
+          [for (final row in fts) row.read<String>('path')],
+          ['Out/Deep/v.canvas', 'Out/w.canvas', 'a.md'],
+        );
       },
     );
 

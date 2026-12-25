@@ -6442,6 +6442,20 @@ final class LatvianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Ciāna';
   @override
+  String get whiteboardChooseText => 'Izvēlēties tekstu';
+  @override
+  String whiteboardTextsTwice(int count) => 'Divreiz saglabātie teksti: $count';
+  @override
+  String get whiteboardFirstText => 'Pirmais teksts';
+  @override
+  String get whiteboardSecondText => 'Otrais teksts';
+  @override
+  String get whiteboardMergedAlready => 'Jau apvienots';
+  @override
+  String get whiteboardFromElsewhere => 'No citurienes';
+  @override
+  String get whiteboardExportPdf => 'Eksportēt kā PDF';
+  @override
   String get whiteboardZoomTo100 => 'Tālummaiņa 100 %';
   @override
   String get whiteboardNameNewNote => 'Piezīmes nosaukums';

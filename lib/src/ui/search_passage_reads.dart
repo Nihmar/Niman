@@ -59,6 +59,9 @@ final class SearchPassageReads {
   /// the forms of them the note holds (#1508) — a note found by `casa` may
   /// only say `case`, and the words as typed would find nothing in it.
   ///
+  /// It is also handed the place of the best passage, the card a whiteboard
+  /// opens on (#1614).
+  ///
   /// The forms are those of the row's own read, started if the row was never
   /// built, and are used if the read is there or lands within [wait]: a slow
   /// read must not make the tap dead, and the note opens at the words as
@@ -69,23 +72,23 @@ final class SearchPassageReads {
     Iterable<SearchHit> hits,
     String path,
     List<String> terms,
-    void Function(List<String> terms) open, {
+    void Function(List<String> terms, String? place) open, {
     Duration wait = openWait,
   }) async {
     final turn = ++_opening;
     final hit = hits.where((hit) => hit.path == path).firstOrNull;
     final read = hit == null || terms.isEmpty ? null : of(hit);
-    var forms = const <String>[];
+    PassageSet? found;
     if (read != null) {
-      forms = (await read.timeout(wait, onTimeout: () => null))?.forms ?? forms;
+      found = await read.timeout(wait, onTimeout: () => null);
     }
     if (turn != _opening) return;
     final known = {for (final term in terms) term.toLowerCase()};
     open([
       ...terms,
-      for (final form in forms)
+      for (final form in found?.forms ?? const <String>[])
         if (known.add(form.toLowerCase())) form,
-    ]);
+    ], found?.place);
   }
 
   /// Forgets what was read, for notes that have been rewritten.

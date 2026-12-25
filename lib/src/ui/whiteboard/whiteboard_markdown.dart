@@ -10,6 +10,7 @@ import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/block_view.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/preview/math_cache.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_held.dart';
 
 /// [text] drawn as the read view draws it, cut to the box it is given.
 ///
@@ -21,6 +22,7 @@ final class WhiteboardMarkdown extends StatefulWidget {
     required this.text,
     this.mathCache,
     this.embedResolver,
+    this.held,
     this.onLink,
     this.onWikiLink,
     super.key,
@@ -35,6 +37,10 @@ final class WhiteboardMarkdown extends StatefulWidget {
 
   /// Finds the picture an embed names.
   final Future<String?> Function(String target)? embedResolver;
+
+  /// The pictures already decoded, for a drawing of one frame: it has no
+  /// buttons either.
+  final WhiteboardHeld? held;
 
   /// Follows a link; null leaves every tap to the card, whose links are then
   /// only drawn as such.
@@ -93,6 +99,8 @@ final class _WhiteboardMarkdownState extends State<WhiteboardMarkdown> {
               mathCache: _math,
               availableWidth: width,
               embedResolver: widget.embedResolver,
+              embedImages: widget.held?.embeds,
+              printed: widget.held != null,
               onTapLink: (_, href) {
                 if (href != null && href.trim().isNotEmpty) {
                   widget.onLink?.call(href);

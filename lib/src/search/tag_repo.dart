@@ -6,9 +6,10 @@
 library;
 
 import 'package:drift/drift.dart'
-    show BooleanExpressionOperators, OrderingTerm, Variable;
+    show BooleanExpressionOperators, CustomExpression, OrderingTerm, Variable;
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/tag_counts.dart';
+import 'package:niman/src/search/note_scan.dart' show textFilesSql;
 
 /// A tag with its note count.
 final class TagCount {
@@ -51,7 +52,8 @@ abstract interface class TagSource {
 }
 
 /// The notes of a tag with what one frontmatter field holds in each: what a
-/// kanban board over a tag query asks for (#1489).
+/// kanban board over a tag query asks for (#1489). Notes alone: a whiteboard
+/// has tags (#1614) but no property for a column to be written in.
 abstract interface class TagFieldSource {
   /// The first [limit] notes carrying [tag] (normalized, no `#`), in path
   /// order, each with the first value of the frontmatter [field] (any
@@ -140,11 +142,13 @@ final class TagRepo implements TagSource, TagFieldSource {
     final found =
         await (_db.select(_db.notes)
               ..where(
-                (n) => n.id.isInQuery(
-                  _db.selectOnly(_db.noteTags)
-                    ..addColumns([_db.noteTags.noteId])
-                    ..where(_db.noteTags.tag.equals(tag)),
-                ),
+                (n) =>
+                    n.id.isInQuery(
+                      _db.selectOnly(_db.noteTags)
+                        ..addColumns([_db.noteTags.noteId])
+                        ..where(_db.noteTags.tag.equals(tag)),
+                    ) &
+                    CustomExpression<bool>(textFilesSql()),
               )
               ..orderBy([(n) => OrderingTerm.asc(n.path)])
               ..limit(limit + 1))
@@ -155,9 +159,11 @@ final class TagRepo implements TagSource, TagFieldSource {
     if (cut) {
       final row = await _db
           .customSelect(
-            'SELECT count(DISTINCT note_id) AS c FROM note_tags WHERE tag = ?',
+            'SELECT count(DISTINCT note_id) AS c FROM note_tags '
+            'JOIN notes ON notes.id = note_tags.note_id '
+            'WHERE tag = ? AND ${textFilesSql()}',
             variables: [Variable.withString(tag)],
-            readsFrom: {_db.noteTags},
+            readsFrom: {_db.noteTags, _db.notes},
           )
           .getSingle();
       total = row.read<int>('c');

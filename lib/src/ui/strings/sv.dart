@@ -6510,6 +6510,21 @@ final class SwedishStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardChooseText => 'Välj text';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Texter som sparats två gånger: $count';
+  @override
+  String get whiteboardFirstText => 'Första texten';
+  @override
+  String get whiteboardSecondText => 'Andra texten';
+  @override
+  String get whiteboardMergedAlready => 'Redan sammanfogat';
+  @override
+  String get whiteboardFromElsewhere => 'Från annat håll';
+  @override
+  String get whiteboardExportPdf => 'Exportera som PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zooma till 100 %';
   @override
   String get whiteboardNameNewNote => 'Anteckningens namn';

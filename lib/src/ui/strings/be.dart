@@ -6552,6 +6552,20 @@ final class BelarusianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Блакітны';
   @override
+  String get whiteboardChooseText => 'Выбраць тэкст';
+  @override
+  String whiteboardTextsTwice(int count) => 'Тэксты, захаваныя двойчы: $count';
+  @override
+  String get whiteboardFirstText => 'Першы тэкст';
+  @override
+  String get whiteboardSecondText => 'Другі тэкст';
+  @override
+  String get whiteboardMergedAlready => 'Ужо аб’яднана';
+  @override
+  String get whiteboardFromElsewhere => 'З іншага месца';
+  @override
+  String get whiteboardExportPdf => 'Экспартаваць як PDF';
+  @override
   String get whiteboardZoomTo100 => 'Маштаб 100%';
   @override
   String get whiteboardNameNewNote => 'Назва заўвагі';

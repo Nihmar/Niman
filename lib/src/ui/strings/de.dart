@@ -6624,6 +6624,20 @@ final class GermanStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cyan';
   @override
+  String get whiteboardChooseText => 'Text auswählen';
+  @override
+  String whiteboardTextsTwice(int count) => 'Doppelt behaltene Texte: $count';
+  @override
+  String get whiteboardFirstText => 'Erster Text';
+  @override
+  String get whiteboardSecondText => 'Zweiter Text';
+  @override
+  String get whiteboardMergedAlready => 'Bereits zusammengeführt';
+  @override
+  String get whiteboardFromElsewhere => 'Von anderswo';
+  @override
+  String get whiteboardExportPdf => 'Als PDF exportieren';
+  @override
   String get whiteboardZoomTo100 => 'Zoom auf 100 %';
   @override
   String get whiteboardNameNewNote => 'Name der Notiz';

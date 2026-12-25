@@ -15,6 +15,7 @@ import 'package:niman/src/export/export_tree_book.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_webview.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 
@@ -114,6 +115,7 @@ typedef EpubNoteExport = Future<ExportPayload> Function({
   required String root,
   required String language,
   LinkSource? linkSource,
+  WhiteboardPictures? whiteboards,
   bool Function()? isCancelled,
   PrintedTodoBlocks todoBlocks,
   bool kanban,

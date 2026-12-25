@@ -11,6 +11,7 @@ import 'package:niman/src/whiteboard/whiteboard_merge_item.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge_order.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge_write.dart';
 import 'package:niman/src/whiteboard/whiteboard_rewriting.dart';
+import 'package:niman/src/whiteboard/whiteboard_twice.dart';
 
 /// What a card is: its type and the fields the type asks for. A card that is
 /// half a text and half a note is neither.
@@ -192,7 +193,7 @@ final class WhiteboardMerger {
     final card = MergeItem(ours.index, fields, ours.source);
     if (lost != null) {
       final text = lost['text']!.value! as String;
-      final copyId = derivedWhiteboardId('$id\n$text', _taken);
+      final copyId = whiteboardCopyId(id, text, _taken);
       _taken.add(copyId);
       merged[copyId] = MergeItem(-1, {
         'id': rawField(copyId),
@@ -205,7 +206,12 @@ final class WhiteboardMerger {
           if (key != 'id' && key != 'x' && !_content.contains(key)) key: value,
       }, '');
       _duplicated.add(
-        WhiteboardTextConflict(nodeId: id, copyId: copyId, text: text),
+        WhiteboardTextConflict(
+          nodeId: id,
+          copyId: copyId,
+          text: text,
+          copyIsOurs: text == ours.string('text'),
+        ),
       );
     }
     return card;

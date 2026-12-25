@@ -20,9 +20,11 @@ import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/picture_mime.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/embed_path.dart';
 import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
 const AppLogger _log = AppLogger(name: 'export');
@@ -40,6 +42,7 @@ abstract final class ExportSources {
     required String notePath,
     required String root,
     LinkSource? linkSource,
+    WhiteboardPictures? whiteboards,
     PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
     bool kanban = false,
   }) async => NoteHtmlSource(
@@ -50,6 +53,7 @@ abstract final class ExportSources {
       notePath: notePath,
       root: root,
       linkSource: linkSource,
+      whiteboards: whiteboards,
     ),
     todoBlocks: todoBlocks,
     kanban: kanban,
@@ -62,6 +66,7 @@ abstract final class ExportSources {
     required String notePath,
     required String root,
     LinkSource? linkSource,
+    WhiteboardPictures? whiteboards,
   }) async {
     final images = <String, String>{};
     final paths = await imagePaths(
@@ -69,6 +74,7 @@ abstract final class ExportSources {
       notePath: notePath,
       root: root,
       linkSource: linkSource,
+      whiteboards: whiteboards,
     );
     for (final entry in paths.entries) {
       final uri = await pictureDataUri(entry.value);
@@ -87,6 +93,7 @@ abstract final class ExportSources {
     required String notePath,
     required String root,
     LinkSource? linkSource,
+    WhiteboardPictures? whiteboards,
     HeldPictures? held,
   }) async {
     final paths = <String, String>{};
@@ -96,6 +103,7 @@ abstract final class ExportSources {
         notePath: notePath,
         root: root,
         linkSource: linkSource,
+        whiteboards: whiteboards,
         held: held,
       );
       if (path == null) {
@@ -116,6 +124,7 @@ abstract final class ExportSources {
     required String notePath,
     required String root,
     LinkSource? linkSource,
+    WhiteboardPictures? whiteboards,
   }) async {
     final images = <String, Uint8List>{};
     final paths = await imagePaths(
@@ -123,6 +132,7 @@ abstract final class ExportSources {
       notePath: notePath,
       root: root,
       linkSource: linkSource,
+      whiteboards: whiteboards,
     );
     for (final entry in paths.entries) {
       final path = entry.value;
@@ -152,6 +162,7 @@ abstract final class ExportSources {
     required String notePath,
     required String root,
     LinkSource? linkSource,
+    WhiteboardPictures? whiteboards,
     PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
     bool kanban = false,
   }) async => NoteHtmlSource(
@@ -162,6 +173,7 @@ abstract final class ExportSources {
       notePath: notePath,
       root: root,
       linkSource: linkSource,
+      whiteboards: whiteboards,
     ),
     todoBlocks: todoBlocks,
     kanban: kanban,
@@ -174,6 +186,7 @@ abstract final class ExportSources {
     required String notePath,
     required String root,
     LinkSource? linkSource,
+    WhiteboardPictures? whiteboards,
   }) async {
     final images = <String, String>{};
     final paths = await imagePaths(
@@ -181,6 +194,7 @@ abstract final class ExportSources {
       notePath: notePath,
       root: root,
       linkSource: linkSource,
+      whiteboards: whiteboards,
     );
     for (final entry in paths.entries) {
       images[entry.key] = Uri.file(entry.value).toString();
@@ -282,13 +296,15 @@ abstract final class ExportSources {
   ///
   /// Only an embed with an image extension counts: `![[notes.md]]` is a
   /// link to a file that happens to be an embed, the same rule the read
-  /// view draws by — over the export's own list, which carries SVG (E8).
+  /// view draws by — over the export's own list, which carries SVG (E8) — or
+  /// a whiteboard, which is drawn (#1615).
   static List<String> pictureTargets(String text) {
     final targets = NoteHtml(NoteHtmlSource(text: text, title: ''))
         .pictureTargets();
     return <String>{
       for (final target in targets.embeds)
-        if (pictureExtension.hasMatch(target)) target,
+        if (pictureExtension.hasMatch(target) || isWhiteboardPath(target))
+          target,
       ...targets.images,
     }.toList();
   }
@@ -297,24 +313,30 @@ abstract final class ExportSources {
   ///
   /// The rule every page resolves its pictures with, for a caller that
   /// needs a single one: the cover a note's frontmatter named (#303). With
-  /// [held], the note's pictures are those and no file is one.
+  /// [held], the note's pictures are those and no file is one. A whiteboard is
+  /// the picture [whiteboards] draws of it, and none without.
   static Future<String?> picturePath({
     required String target,
     required String notePath,
     required String root,
     LinkSource? linkSource,
+    WhiteboardPictures? whiteboards,
     HeldPictures? held,
   }) async {
     if (held != null) return held.pathOf(target);
-    final path = await resolveEmbedPath(target, notePath, root, linkSource);
-    if (path != null) return path;
-    try {
-      final decoded = Uri.decodeFull(target);
-      if (decoded == target) return null;
-      return await resolveEmbedPath(decoded, notePath, root, linkSource);
-    } on FormatException {
-      return null;
+    var path = await resolveEmbedPath(target, notePath, root, linkSource);
+    if (path == null) {
+      try {
+        final decoded = Uri.decodeFull(target);
+        if (decoded == target) return null;
+        path = await resolveEmbedPath(decoded, notePath, root, linkSource);
+      } on FormatException {
+        return null;
+      }
     }
+    if (path == null || !isWhiteboardPath(path)) return path;
+    // A whiteboard is the picture drawn of it (#1615).
+    return await whiteboards?.of(path);
   }
 
   /// The picture at [path] as a `data:` URI, read off the UI isolate; null

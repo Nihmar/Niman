@@ -10,6 +10,7 @@ import 'package:niman/src/export/epub_book.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
+import 'package:niman/src/export/export_tree_whiteboards.dart';
 import 'package:niman/src/export/note_html.dart';
 import 'package:niman/src/export/note_html_source.dart';
 import 'package:niman/src/frontmatter/parser.dart';
@@ -128,6 +129,7 @@ abstract final class ExportTreeBook {
     ExportTreeWalk tree,
     ExportTreeEntry entry, {
     required EpubWebPictures web,
+    required SendPort events,
     bool kanban = false,
   }) async {
     final rel = entry.rel;
@@ -143,6 +145,11 @@ abstract final class ExportTreeBook {
         p.posix.dirname(href),
         p.join(tree.root, picture),
       );
+      if (url != null) images[target] = url;
+    }
+    final drawn = await drawnWhiteboards(text, noteDir, tree, events);
+    for (final MapEntry(key: target, value: picture) in drawn.entries) {
+      final url = await book.imageHref(p.posix.dirname(href), picture);
       if (url != null) images[target] = url;
     }
     // What is on the web is downloaded into the book (#1309); what did not

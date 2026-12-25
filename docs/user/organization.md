@@ -268,6 +268,8 @@ Two places, both searchable:
 - Frontmatter `tags` (list or string).
 - Inline `#tags` in the note body.
 
+A [whiteboard](whiteboard.md) has the `#tags` written in its text cards.
+
 Search a single tag with `#tag` (see [search](search.md)).
 
 The tag list is behind Search's tag button. On a wide window it is a
@@ -295,7 +297,8 @@ The tag and every tag nested under it follow: renaming `work` to `job` takes
 `#work/plans` to `#job/plans`. In each note the frontmatter `tags:` and every
 inline `#tag` are rewritten, and nothing else in the note moves: the list's
 style, its quotes and comments stay, a `#work` inside a code span, a code
-block or a link address is left alone, and the line endings are kept.
+block or a link address is left alone, and the line endings are kept. In a
+whiteboard only the texts of the cards are rewritten.
 
 When the new name is a tag already, the dialog says so and the button reads
 **Merge**: the notes of both carry the one tag afterwards. In a note's

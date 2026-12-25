@@ -30,16 +30,7 @@ final class WhiteboardCompareView extends StatelessWidget {
         ),
       );
     }
-    final cards = comparison.cards;
-    final edges = comparison.edges;
-    // One row for each, built as it is scrolled to: a whiteboard can hold
-    // thousands of cards.
-    final rows = <Widget Function()>[
-      if (cards.isNotEmpty) () => _heading(theme, AppStrings.whiteboardCards),
-      for (final change in cards) () => _card(theme, change),
-      if (edges.isNotEmpty) () => _heading(theme, AppStrings.whiteboardArrows),
-      for (final change in edges) () => _arrow(theme, change),
-    ];
+    final rows = whiteboardChangeRows(theme, comparison);
     return ListView.builder(
       key: const Key('whiteboard-compare'),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -47,8 +38,31 @@ final class WhiteboardCompareView extends StatelessWidget {
       itemBuilder: (context, index) => rows[index](),
     );
   }
+}
 
-  Widget _heading(ThemeData theme, String text) => Padding(
+/// A row for each card and arrow of [comparison] that differs, built when it is
+/// scrolled to: a whiteboard can hold thousands of cards.
+List<Widget Function()> whiteboardChangeRows(
+  ThemeData theme,
+  WhiteboardComparison comparison,
+) {
+  final WhiteboardComparison(:cards, :edges) = comparison;
+  final rows = _ChangeRows(theme, comparison);
+  return [
+    if (cards.isNotEmpty) () => rows.heading(AppStrings.whiteboardCards),
+    for (final change in cards) () => rows.card(change),
+    if (edges.isNotEmpty) () => rows.heading(AppStrings.whiteboardArrows),
+    for (final change in edges) () => rows.arrow(change),
+  ];
+}
+
+final class _ChangeRows {
+  const new(this.theme, this.comparison);
+
+  final ThemeData theme;
+  final WhiteboardComparison comparison;
+
+  Widget heading(String text) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 6),
     child: Text(
       text,
@@ -56,31 +70,29 @@ final class WhiteboardCompareView extends StatelessWidget {
     ),
   );
 
-  Widget _card(ThemeData theme, WhiteboardCardChange change) {
+  Widget card(WhiteboardCardChange change) {
     final rewording = whiteboardCardRewording(change);
     return _row(
-      theme,
       key: Key('whiteboard-compare-card-${change.id}'),
       kind: change.kind,
       title: whiteboardNodeTitle(change.node),
       words: whiteboardCardWords(change),
       below: [
         if (rewording != null) ...[
-          _said(theme, AppStrings.epubReviewBefore, rewording.before),
-          _said(theme, AppStrings.epubReviewAfter, rewording.after),
+          _said(AppStrings.epubReviewBefore, rewording.before),
+          _said(AppStrings.epubReviewAfter, rewording.after),
         ] else if (change.kind != WhiteboardChangeKind.changed &&
             change.node.isText)
-          _said(theme, null, change.node.text ?? ''),
+          _said(null, change.node.text ?? ''),
       ],
     );
   }
 
-  Widget _arrow(ThemeData theme, WhiteboardEdgeChange change) {
+  Widget arrow(WhiteboardEdgeChange change) {
     final label = change.edge.label ?? '';
     final was = change.before?.label ?? '';
     final relabelled = change.fields.contains('label');
     return _row(
-      theme,
       key: Key('whiteboard-compare-edge-${change.id}'),
       kind: change.kind,
       title:
@@ -88,10 +100,10 @@ final class WhiteboardCompareView extends StatelessWidget {
       words: whiteboardArrowWords(change),
       below: [
         if (relabelled) ...[
-          _said(theme, AppStrings.epubReviewBefore, was),
-          _said(theme, AppStrings.epubReviewAfter, label),
+          _said(AppStrings.epubReviewBefore, was),
+          _said(AppStrings.epubReviewAfter, label),
         ] else if (label.isNotEmpty)
-          _said(theme, null, label),
+          _said(null, label),
       ],
     );
   }
@@ -103,8 +115,7 @@ final class WhiteboardCompareView extends StatelessWidget {
     null => '?',
   };
 
-  Widget _row(
-    ThemeData theme, {
+  Widget _row({
     required Key key,
     required WhiteboardChangeKind kind,
     required String title,
@@ -125,7 +136,7 @@ final class WhiteboardCompareView extends StatelessWidget {
   );
 
   /// [text] as it is written, after [when] it was so.
-  Widget _said(ThemeData theme, String? when, String text) => Padding(
+  Widget _said(String? when, String text) => Padding(
     padding: const EdgeInsets.only(top: 4),
     child: Text.rich(
       TextSpan(

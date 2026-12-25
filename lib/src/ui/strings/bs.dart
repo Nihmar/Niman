@@ -6542,6 +6542,20 @@ final class BosnianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cijan';
   @override
+  String get whiteboardChooseText => 'Odaberi tekst';
+  @override
+  String whiteboardTextsTwice(int count) => 'Tekstovi sačuvani dvaput: $count';
+  @override
+  String get whiteboardFirstText => 'Prvi tekst';
+  @override
+  String get whiteboardSecondText => 'Drugi tekst';
+  @override
+  String get whiteboardMergedAlready => 'Već spojeno';
+  @override
+  String get whiteboardFromElsewhere => 'S drugog mjesta';
+  @override
+  String get whiteboardExportPdf => 'Izvezi kao PDF';
+  @override
   String get whiteboardZoomTo100 => 'Zumiraj na 100%';
   @override
   String get whiteboardNameNewNote => 'Ime bilješke';

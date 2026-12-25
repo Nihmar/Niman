@@ -6508,6 +6508,21 @@ final class BulgarianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Циан';
   @override
+  String get whiteboardChooseText => 'Избор на текст';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Текстове, запазени два пъти: $count';
+  @override
+  String get whiteboardFirstText => 'Първи текст';
+  @override
+  String get whiteboardSecondText => 'Втори текст';
+  @override
+  String get whiteboardMergedAlready => 'Вече обединено';
+  @override
+  String get whiteboardFromElsewhere => 'От другаде';
+  @override
+  String get whiteboardExportPdf => 'Експортиране като PDF';
+  @override
   String get whiteboardZoomTo100 => 'Мащаб 100%';
   @override
   String get whiteboardNameNewNote => 'Име на бележката';

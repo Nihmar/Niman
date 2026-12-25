@@ -284,6 +284,22 @@ final class WhiteboardSelectionBar extends StatelessWidget {
             AppStrings.whiteboardCopyCards,
             open.adding.copy,
           ),
+          if (open.saving.offered) ...[
+            item(
+              context,
+              'save-image',
+              Icons.image_outlined,
+              AppStrings.diagramSaveImage,
+              () => unawaited(open.saving.picture(selection: true)),
+            ),
+            item(
+              context,
+              'save-pdf',
+              Icons.picture_as_pdf_outlined,
+              AppStrings.whiteboardExportPdf,
+              () => unawaited(open.saving.pdf(selection: true)),
+            ),
+          ],
           menuDivider(context),
           item(
             context,

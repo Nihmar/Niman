@@ -12,6 +12,7 @@ import 'package:niman/src/editor/task_items.dart';
 import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/markdown/render/whiteboard_embed_scope.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/note_editor_handle.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
@@ -33,6 +34,7 @@ import 'package:niman/src/ui/note_view_chrome.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/note_view_parts.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_embed.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
 import 'package:path/path.dart' as p;
@@ -712,7 +714,20 @@ final class _NoteViewState extends State<NoteView>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => WhiteboardEmbedScope(
+    builder: _parts.features.isOn(LibraryFeature.whiteboards)
+        ? _whiteboardEmbed
+        : null,
+    child: _body(context),
+  );
+
+  Widget _whiteboardEmbed(String path, Widget placeholder) => WhiteboardEmbed(
+    path: path,
+    services: widget.services,
+    placeholder: placeholder,
+  );
+
+  Widget _body(BuildContext context) {
     final error = _parts.session.error;
     final showPreview = NoteViewParts.previewIn(widget);
     // The toolbar formats the editor: it hides while the preview holds

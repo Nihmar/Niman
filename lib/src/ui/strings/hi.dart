@@ -6394,6 +6394,20 @@ final class HindiStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'सियान';
   @override
+  String get whiteboardChooseText => 'पाठ चुनें';
+  @override
+  String whiteboardTextsTwice(int count) => 'दो बार रखे गए पाठ: $count';
+  @override
+  String get whiteboardFirstText => 'पहला पाठ';
+  @override
+  String get whiteboardSecondText => 'दूसरा पाठ';
+  @override
+  String get whiteboardMergedAlready => 'पहले ही मिलाया गया';
+  @override
+  String get whiteboardFromElsewhere => 'कहीं और से';
+  @override
+  String get whiteboardExportPdf => 'PDF के रूप में निर्यात करें';
+  @override
   String get whiteboardZoomTo100 => '100% ज़ूम';
   @override
   String get whiteboardNameNewNote => 'नोट का नाम';

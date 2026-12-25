@@ -67,6 +67,7 @@ final class TreeStep implements ConvertStep {
         paper: env.builder.paper,
         libraryPath: spec.dir.isEmpty ? spec.name : spec.dir,
         paths: spec.paths,
+        whiteboards: env.builder.whiteboards,
       );
     } on TreeExportNoEngine {
       return ConvertStepResult.notRun(

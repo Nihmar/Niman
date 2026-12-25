@@ -58,8 +58,8 @@ final class WhiteboardTopBar extends StatelessWidget {
         if (touch) ...[
           const SizedBox(width: 8),
           WhiteboardUndoButton(open: open),
-          _menu(context),
         ],
+        if (touch || open.saving.offered) _menu(context),
         ...actions,
       ],
     ),
@@ -84,6 +84,23 @@ final class WhiteboardTopBar extends StatelessWidget {
         enabled: run != null,
         child: MenuRow(icon: icon, label: label),
       );
+      final offered = open.saving.offered;
+      final saving = [
+        item(
+          'save-image',
+          Icons.image_outlined,
+          AppStrings.diagramSaveImage,
+          offered ? () => unawaited(open.saving.picture()) : null,
+        ),
+        item(
+          'save-pdf',
+          Icons.picture_as_pdf_outlined,
+          AppStrings.whiteboardExportPdf,
+          offered ? () => unawaited(open.saving.pdf()) : null,
+        ),
+      ];
+      // The bars at the foot of a desktop have the rest.
+      if (!touch) return saving;
       return [
         item(
           'redo',
@@ -120,6 +137,8 @@ final class WhiteboardTopBar extends StatelessWidget {
               ? null
               : () => viewport.zoomTo(viewport.zoom / whiteboardZoomStep),
         ),
+        menuDivider(context),
+        ...saving,
       ];
     },
   );

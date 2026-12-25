@@ -58,7 +58,8 @@ WebView and WebKit alike, and through the drawn fallback.
 Whiteboards ([whiteboards](whiteboard.md)) are on every platform, with no
 platform code in them: the same surface under a mouse, a trackpad or fingers,
 and the same file. Their history, their merge in the sync and the links of
-their cards are the same everywhere.
+their cards are the same everywhere, and so are the picture and the PDF made
+of one.
 
 Slide notes ([slides](slides.md)) present on every platform, the screen
 kept on while they do: Android through the window's keep-screen-on flag,

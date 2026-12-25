@@ -28,7 +28,8 @@ void main() {
   final opened = <String>[];
   const short = Duration(milliseconds: 60);
 
-  void open(List<String> terms) => opened.add(terms.join(','));
+  void open(List<String> terms, String? place) =>
+      opened.add([...terms, ?place].join(','));
 
   setUp(() {
     source = FakeSearchSource();
@@ -44,6 +45,17 @@ void main() {
     source.passageSets['a.md'] = _forms;
     await reads.openAt(hits, 'a.md', ['casa'], open, wait: short);
     expect(opened, ['casa,case']);
+  });
+
+  test('a whiteboard opens on the card of its best passage (#1614)', () async {
+    source.passageSets['a.md'] = const PassageSet(
+      passages: ['<mark>casa</mark>'],
+      count: 1,
+      atLeast: false,
+      place: 'card',
+    );
+    await reads.openAt(hits, 'a.md', ['casa'], open, wait: short);
+    expect(opened, ['casa,card']);
   });
 
   test(

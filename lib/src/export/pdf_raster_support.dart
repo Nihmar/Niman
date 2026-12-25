@@ -38,8 +38,17 @@ Future<PdfPageImage> pageImage(ui.Image image) async {
   if (data == null) {
     throw StateError('the page could not be read back');
   }
-  final rgba = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-  final rgb = Uint8List(image.width * image.height * 3);
+  return pageImageOf(
+    data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+    image.width,
+    image.height,
+  );
+}
+
+/// The [width] by [height] picture of the straight [rgba] pixels, as RGB over
+/// white: what [pageImage] does, for any isolate.
+PdfPageImage pageImageOf(Uint8List rgba, int width, int height) {
+  final rgb = Uint8List(width * height * 3);
   for (var at = 0, out = 0; at + 3 < rgba.length; at += 4, out += 3) {
     final alpha = rgba[at + 3];
     final white = 255 - alpha;
@@ -47,7 +56,7 @@ Future<PdfPageImage> pageImage(ui.Image image) async {
     rgb[out + 1] = _clamp(rgba[at + 1] * alpha ~/ 255 + white);
     rgb[out + 2] = _clamp(rgba[at + 2] * alpha ~/ 255 + white);
   }
-  return PdfPageImage(width: image.width, height: image.height, rgb: rgb);
+  return PdfPageImage(width: width, height: height, rgb: rgb);
 }
 
 int _clamp(int value) => value < 0 ? 0 : (value > 255 ? 255 : value);

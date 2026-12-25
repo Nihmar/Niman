@@ -17,6 +17,7 @@ import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/link_preview/link_preview_body.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_file.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_held.dart';
 import 'package:niman/src/whiteboard/whiteboard_note_content.dart';
 import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 import 'package:path/path.dart' as p;
@@ -30,8 +31,12 @@ import 'package:path/path.dart' as p;
 final class WhiteboardCardSources {
   /// The sources of the whiteboard at library-relative [whiteboard], from
   /// what the library lends.
-  new({required this.whiteboard, required this._services, this.kept = 128})
-    : _links = _services.linkSource {
+  new({
+    required this.whiteboard,
+    required this._services,
+    this.kept = 128,
+    this.held,
+  }) : _links = _services.linkSource {
     _changes = _links?.changes.listen((_) => _lookAgain());
   }
 
@@ -41,6 +46,10 @@ final class WhiteboardCardSources {
   /// How many files that no card shows any more are remembered, so that a
   /// card panned back into view is drawn at once.
   final int kept;
+
+  /// The pictures already decoded, for a drawing of one frame; null on a
+  /// surface, whose cards read theirs as they come on screen.
+  final WhiteboardHeld? held;
 
   final NoteServices _services;
   final LibraryLinks? _links;
@@ -54,6 +63,7 @@ final class WhiteboardCardSources {
   final Set<_Entry> _waiting = {};
   bool _scheduled = false;
   bool _looking = false;
+  Completer<void>? _idle;
   bool _disposed = false;
 
   static const AppLogger _log = AppLogger(name: 'whiteboard-cards');
@@ -155,6 +165,13 @@ final class WhiteboardCardSources {
     mathCache.dispose();
   }
 
+  /// Completes when every file asked for so far has been looked for and read.
+  Future<void> settled() async {
+    while ((_scheduled || _looking) && !_disposed) {
+      await (_idle ??= Completer<void>()).future;
+    }
+  }
+
   void _forget() {
     if (_entries.length <= kept) return;
     final idle = [
@@ -201,6 +218,8 @@ final class WhiteboardCardSources {
       }
     } finally {
       _looking = false;
+      _idle?.complete();
+      _idle = null;
     }
   }
 

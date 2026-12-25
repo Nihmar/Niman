@@ -6495,6 +6495,21 @@ final class HungarianStrings extends Strings {
   @override
   String get whiteboardColorCyan => 'Cián';
   @override
+  String get whiteboardChooseText => 'Szöveg kiválasztása';
+  @override
+  String whiteboardTextsTwice(int count) =>
+      'Kétszer megőrzött szövegek: $count';
+  @override
+  String get whiteboardFirstText => 'Első szöveg';
+  @override
+  String get whiteboardSecondText => 'Második szöveg';
+  @override
+  String get whiteboardMergedAlready => 'Már egyesítve';
+  @override
+  String get whiteboardFromElsewhere => 'Máshonnan';
+  @override
+  String get whiteboardExportPdf => 'Exportálás PDF-be';
+  @override
   String get whiteboardZoomTo100 => 'Nagyítás 100%-ra';
   @override
   String get whiteboardNameNewNote => 'A jegyzet neve';

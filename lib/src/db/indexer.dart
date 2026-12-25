@@ -57,23 +57,23 @@ final class Indexer {
   /// The rewrite of a folder's rows to its new path (#1063).
   late final IndexMove _move = IndexMove(_db, _dao, _store, _tree);
 
-  /// The link index of the library's whiteboards (#1612).
+  /// The links, words and tags of the library's whiteboards (#1612, #1614).
   late final WhiteboardLinkIndex _whiteboards = WhiteboardLinkIndex(
     _store,
     _dao,
     _work,
   );
 
-  /// Reads the links of the whiteboards that wait for it, those of an index
-  /// file from before they were read too, in the library at [root].
+  /// Reads the whiteboards that wait for it, those of an index file from
+  /// before they were read too, in the library at [root].
   Future<void> refreshWhiteboards(String root) async {
     await _whiteboards.ensure();
     await _readWhiteboards(root);
   }
 
-  /// Reads the links of the whiteboards a write has left waiting, or of those
-  /// at [only], once it is out of the mutex, and tells of it: *Links to this
-  /// note* lists them. The write stands whatever comes of this.
+  /// Reads the whiteboards a write has left waiting, or those at [only], once
+  /// it is out of the mutex, and tells of it: *Links to this note* and the
+  /// search list them. The write stands whatever comes of this.
   Future<void> _readWhiteboards(String root, {Iterable<String>? only}) =>
       _work.pass(() async {
         try {
@@ -137,9 +137,12 @@ final class Indexer {
   /// is owed, or an earlier pass did not finish: the notes are read as the
   /// content pass reads them, with [onProgress], and only the stem table is
   /// written. The index answers searches meanwhile. [stopped] ends the pass
-  /// between two chunks; it resumes where it stopped, at the next call.
-  Future<void> restemNotes(String root, {bool Function()? stopped}) =>
-      _work.pass(() => _restem.run(root, stopped: stopped));
+  /// between two chunks; it resumes where it stopped, at the next call. The
+  /// whiteboards, few and small, are read whole after the notes (#1614).
+  Future<void> restemNotes(String root, {bool Function()? stopped}) async {
+    await _work.pass(() => _restem.run(root, stopped: stopped));
+    await _readWhiteboards(root);
+  }
 
   /// The DAO over the same database, exposed for read-side callers.
   NoteDao get dao => _dao;
