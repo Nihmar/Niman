@@ -331,6 +331,16 @@ void main() {
       expect(draft, isNotEmpty);
     });
 
+    test('case is ignored past A–Z too', () async {
+      await index(_note('a.md', 'a', '', fields: {'status': 'Готово'}));
+      await index(_note('b.md', 'b', '', fields: {'status': 'à suivre'}));
+      for (final typed in ['Готово', 'готово', 'ГОТОВО']) {
+        expect(await find('status:$typed'), ['a.md'], reason: typed);
+      }
+      expect(await find('status:"À suivre"'), ['b.md']);
+      expect(await find('status:готов'), isEmpty);
+    });
+
     test('a key with no value lists every note that has it', () async {
       expect(await find('status ='), [
         'ideas/sea.md',

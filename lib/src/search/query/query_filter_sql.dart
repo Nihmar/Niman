@@ -95,12 +95,30 @@ String _compared(QueryFilter filter, FieldRange range, SqlArgs args) {
   return 'notes.id IN ($ids)';
 }
 
+/// The ways [value] is looked for. The column is NOCASE, which folds A–Z alone:
+/// a word with any other letter is asked for as typed, in small letters, in
+/// capitals and with a capital first, each an equality the index answers.
+///
+/// ponytail: `ÉcOlE` typed otherwise is missed; a folded column would find it,
+/// for a schema bump and a rescan.
+Set<String> _spellings(String value) {
+  final small = value.toLowerCase();
+  if (small.codeUnits.every((unit) => unit < 0x80)) return {small};
+  final first = String.fromCharCode(small.runes.first);
+  return {
+    value,
+    small,
+    value.toUpperCase(),
+    first.toUpperCase() + small.substring(first.length),
+  };
+}
+
 String _field(QueryFilter filter, SqlArgs args) {
   if (filter.range case final range?) return _compared(filter, range, args);
   final key = args.add(filter.key);
-  final value = filter.value.trim().toLowerCase();
-  // `value` is a NOCASE column: the equality is the index's, case aside.
-  final valued = value.isEmpty ? '' : ' AND f.value = ${args.add(value)}';
+  final value = filter.value.trim();
+  final spelled = _spellings(value).map(args.add).join(', ');
+  final valued = value.isEmpty ? '' : ' AND f.value IN ($spelled)';
   return 'EXISTS (SELECT 1 FROM frontmatter_fields f '
       'WHERE f.note_id = notes.id AND f.key = $key$valued)';
 }
