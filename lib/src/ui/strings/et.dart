@@ -1906,6 +1906,12 @@ final class EstonianStrings extends Strings {
   String get searchHelpDates =>
       'Muudetud või loodud: aasta, kuu või päev, märkidega > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'märkmed omaduse arvu või kuupäeva järgi, ka 18..30';
+  @override
+  String get searchHelpSort =>
+      'omaduse järjekorras; miinusega suurimad eespool';
+  @override
   String get searchHelpLinks => 'Sisaldab linki teisele märkmele';
   @override
   String get searchHelpType => 'Seda liiki märkmed';
@@ -2661,6 +2667,9 @@ final class EstonianStrings extends Strings {
       '[[{{parent}}]] tagasiviidena.';
   @override
   String get templateHelpFolderValueBody => 'Kaust, kuhu märge jõuab.';
+  @override
+  String get templateHelpProjectBody =>
+      'Projekti kaust, milles märge luuakse; väljaspool projekti tühi.';
   @override
   String get templateHelpClipboardBody =>
       'Mis on lõikepuhvris ja valik redaktoris, kui märge sealt alustas.';
@@ -6241,6 +6250,286 @@ final class EstonianStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'Vaba pind kaartidest ja nooltest';
   @override
+  String get featureNameProjects => 'Projektid';
+  @override
+  String get featureAboutProjects =>
+      'Romaanid ja muud tööd oma märkmeliikidega';
+  @override
+  String get novelType => 'Romaan';
+  @override
+  String get novelManuscript => 'Käsikiri';
+  @override
+  String get novelScenes => 'Stseenid';
+  @override
+  String get novelCharacters => 'Tegelased';
+  @override
+  String get novelWorld => 'Maailm';
+  @override
+  String get novelScene => 'Stseen';
+  @override
+  String get novelCharacter => 'Tegelane';
+  @override
+  String get novelPlace => 'Koht';
+  @override
+  String get novelEvent => 'Sündmus';
+  @override
+  String get newProjectTitle => 'Uus projekt';
+  @override
+  String get projectMakeFolder => 'Muuda see kaust projektiks';
+  @override
+  String get projectFolderTaken => 'Siin on juba midagi selle nimega';
+  @override
+  String get projectTypeEmpty => 'Tühi';
+  @override
+  String get projectTypeEmptyAbout => 'Üks projektimärge ja ei midagi muud';
+  @override
+  String get projectTypeNovelAbout =>
+      'Stseenid, tegelased, kohad, sündmused ja käsikiri';
+  @override
+  String get projectTypeOwnAbout => 'Sinu enda mallidest';
+  @override
+  String get projectWillCreate => 'Luuakse';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal sõna';
+  @override
+  String get projectsEmpty => 'Projekte veel pole';
+  @override
+  String get projectsEmptyHint =>
+      'Projekt hoiab ühe töö märkmed koos: romaani koos stseenide, tegelaste '
+      'ja kohtadega';
+  @override
+  String get projectsFolderTitle => 'Projektide kaust';
+  @override
+  String get projectsFolderSubtitle => 'Uued projektid';
+  @override
+  String sheetNoTemplate(String kind) => 'Projekti tüübil pole malli: „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Seda liiki märkme välju ei saa mallist lugeda';
+  @override
+  String get sheetOpenTemplate => 'Ava mall';
+  @override
+  String get manuscriptColumns => 'Veerud';
+  @override
+  String get manuscriptList => 'Loend';
+  @override
+  String get manuscriptFilter => 'Filtreeri stseene';
+  @override
+  String get manuscriptOrder => 'Järjesta';
+  @override
+  String get manuscriptGroup => 'Rühmita';
+  @override
+  String get manuscriptNoGroup => 'Rühmadeta';
+  @override
+  String get manuscriptChapter => 'Peatükk';
+  @override
+  String get manuscriptWords => 'Sõnad';
+  @override
+  String get manuscriptAddScene => 'Lisa stseen';
+  @override
+  String get manuscriptSceneHint => 'Stseeni pealkiri';
+  @override
+  String get manuscriptAddChapter => 'Lisa peatükk';
+  @override
+  String get manuscriptChapterHint => 'Peatüki pealkiri';
+  @override
+  String get manuscriptDeleteChapter => 'Kustuta peatükk';
+  @override
+  String get manuscriptTakeOut => 'Võta raamatust välja';
+  @override
+  String get manuscriptNotPlaced => 'Paigutamata';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projekti stseenid, mida ükski peatükk ei nimeta';
+  @override
+  String get showManuscriptTooltip => 'Näita käsikirja';
+  @override
+  String get whiteboardFromProject => 'Projektist';
+  @override
+  String get whiteboardOnlyAbsent => 'Ainult see, mida siin pole';
+  @override
+  String get whiteboardTurnInto => 'Muuda';
+  @override
+  String get whiteboardPlainNote => 'Tavaline märge';
+  @override
+  String get whiteboardLayOutScenes => 'Paiguta stseenid peatükkide kaupa';
+  @override
+  String get overviewLast => 'Jätka siit';
+  @override
+  String get overviewChecks => 'Vaja korrastada';
+  @override
+  String get overviewCustomise => 'Kohanda';
+  @override
+  String get viewNoProject => 'See märge ei ole üheski projektis.';
+  @override
+  String get projectTypesTitle => 'Projektitüübid';
+  @override
+  String get projectTypesAbout =>
+      'Juba kirjutatud märkmeid ei kirjutata ümber: siin eemaldatud omadus '
+      'jääb neisse alles.';
+  @override
+  String get projectKindAdd => 'Lisa märkme liik';
+  @override
+  String get fieldStoryDate => 'loo kuupäev';
+  @override
+  String get fieldPicture => 'pilt';
+  @override
+  String get fieldChoice => 'valik';
+  @override
+  String get fieldLink => 'link märkmele';
+  @override
+  String get fieldLinks => 'lingid märkmetele';
+  @override
+  String get fieldChoices => 'Väärtused, üks real';
+  @override
+  String get fieldLinkAny => 'Mis tahes märge';
+  @override
+  String get fieldShownIn => 'Näidatakse ka';
+  @override
+  String get fieldRenameNotes => 'Kas nimetada see ümber ka märkmetes?';
+  @override
+  String get projectPartOf => 'Osa projektist';
+  @override
+  String get overviewMisplaced => 'Osa iseendast või projektist, mida pole';
+  @override
+  String get overviewLoose => 'Stseenid väljaspool peatükke';
+  @override
+  String get overviewAlone => 'Tegelased ilma stseenita';
+  @override
+  String get manuscriptSceneTitles => 'Stseenide pealkirjad';
+  @override
+  String get manuscriptGone => 'Stseenid ilma märkmeta';
+  @override
+  String get storyRealCalendar => 'Päris kalender';
+  @override
+  String get storyNewCalendar => 'Uus kalender';
+  @override
+  String get storyMainCalendar => 'Põhikalender';
+  @override
+  String get storyMakeMain => 'Tee põhikalendriks';
+  @override
+  String get storyOtherCalendar =>
+      'Viis kuupäeva lugeda ja kirjutada: märkmed hoiavad põhikalendri '
+      'kuupäeva.';
+  @override
+  String get storyMonths => 'Kuud';
+  @override
+  String get storyAddMonth => 'Lisa kuu';
+  @override
+  String get storyMonthBroken => 'Päevade arv puudub';
+  @override
+  String get storyDays => 'Päevad';
+  @override
+  String get storyWeek => 'Nädalapäevad';
+  @override
+  String get storyEra => 'Aasta järel';
+  @override
+  String get storyEraBefore => 'Enne esimest aastat';
+  @override
+  String get storyFirstDay => 'Selle esimene päev on';
+  @override
+  String get storySharedDay => 'Anna ühine päev';
+  @override
+  String get storySameDays => 'Samad päevad mõlemas';
+  @override
+  String get storyTime => 'Kellaaeg';
+  @override
+  String get storyOutside => 'Kuupäevad, mida kalendris pole';
+  @override
+  String get storyDatesMoved => 'Need kuupäevad tähendaksid teist päeva';
+  @override
+  String get storyDatesLeave => 'Jäta kuupäevad';
+  @override
+  String get storyDatesMove => 'Nihuta kuupäevad';
+  @override
+  String get timelineTitle => 'Ajajoon';
+  @override
+  String get timelineChronology => 'Kronoloogia';
+  @override
+  String get timelinePlot => 'Süžee';
+  @override
+  String get timelineCompact => 'Tihe';
+  @override
+  String get timelineToScale => 'Mõõtkavas';
+  @override
+  String get timelineOutOfOrder => 'Jutustatud väljaspool järjekorda';
+  @override
+  String get timelineNoDate => 'Kuupäevata';
+  @override
+  String get timelineAbout =>
+      'Anna stseenile või sündmusele kuupäev ja see on siin, asjade toimumise '
+      'järjekorras.';
+  @override
+  String get timelineChanged => 'Tegemata: märge on muutunud. Proovi uuesti.';
+  @override
+  String get timelineBoth => 'Kronoloogia ja süžee';
+  @override
+  String get timelinePresent => 'Kohal';
+  @override
+  String get timelineTwice => 'Kahes stseenis korraga';
+  @override
+  String get timelineSetTime => 'Määra kellaaeg';
+  @override
+  String get timelineRows => 'Read…';
+  @override
+  String get timelineAllRows => 'Kõik';
+  @override
+  String get novelUntil => 'Kuni';
+  @override
+  String get novelWhen => 'Millal';
+  @override
+  String get novelPov => 'Vaatepunkt';
+  @override
+  String get novelStatus => 'Olek';
+  @override
+  String get novelPortrait => 'Portree';
+  @override
+  String get novelRole => 'Roll';
+  @override
+  String get novelAge => 'Vanus';
+  @override
+  String get novelBorn => 'Sünd';
+  @override
+  String get novelHome => 'Elukoht';
+  @override
+  String get novelWants => 'Tahab';
+  @override
+  String get novelFears => 'Kardab';
+  @override
+  String get novelTies => 'Sidemed';
+  @override
+  String get novelPicture => 'Pilt';
+  @override
+  String get novelIdea => 'Idee';
+  @override
+  String get novelDraft => 'Mustand';
+  @override
+  String get novelRevision => 'Toimetamine';
+  @override
+  String get novelDone => 'Valmis';
+  @override
+  String get novelProtagonist => 'Peategelane';
+  @override
+  String get novelAlly => 'Liitlane';
+  @override
+  String get novelAntagonist => 'Vastane';
+  @override
+  String get novelSpeaks => 'Kõneviis';
+  @override
+  String get novelChanges => 'Mis muutub';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” vajab enda all seadeid, näiteks label: Nimi';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'tundmatu välja liik „$name”; liigid on: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'tundmatu seade „$name”; väljal on: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: vajab loendit, näiteks [a, b]';
+  @override
   String get newWhiteboardHere => 'Uus whiteboard siia';
   @override
   String get newWhiteboardTitle => 'Uus whiteboard';
@@ -6527,6 +6816,8 @@ final class EstonianStrings extends Strings {
   String todoBlockContext(String name) => 'kontekst $name';
   @override
   String todoBlockTag(String name) => 'silt $name';
+  @override
+  String viewNot(String what) => 'mitte $what';
   @override
   String get todoBlockDueOverdue => 'tähtaja ületanud';
   @override

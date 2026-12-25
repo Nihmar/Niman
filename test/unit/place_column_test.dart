@@ -25,12 +25,15 @@ void main() {
     },
   );
 
-  test('the notes, the search and the decks are their column', () {
-    expect([
-      for (final tab in ShellTab.values)
-        if (opensItsColumn(tab)) tab,
-    ], unorderedEquals([ShellTab.files, ShellTab.search, ShellTab.study]));
-  });
+  test(
+    'the notes, the search, the decks and the projects are their column',
+    () {
+      expect([
+        for (final tab in ShellTab.values)
+          if (opensItsColumn(tab)) tab,
+      ], unorderedEquals([ShellTab.files, ...sidebarViews]));
+    },
+  );
 
   test('every column of the table is one a place shows', () {
     final shown = {for (final tab in ShellTab.values) ?placeColumnOf(tab)};

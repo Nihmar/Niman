@@ -61,8 +61,12 @@ final class InsertTemplateFlow {
       if (given == null) return;
       answers = given;
     }
-    final around = await templates.surroundingsOf(template, answers);
     final path = note.notePathInLibrary ?? '';
+    final around = await templates.surroundingsOf(
+      template,
+      answers,
+      from: path,
+    );
     final inFolder = p.posix.dirname(path) == '.' ? '' : p.posix.dirname(path);
     ({String text, int? caret})? text;
     // The counters are reserved as a creation reserves them, and kept: the
@@ -81,6 +85,7 @@ final class InsertTemplateFlow {
           clipboard: around.clipboard,
           selection: selected,
           folder: inFolder,
+          project: around.project,
         ),
         counter: reserved?.counter,
       );

@@ -1922,6 +1922,12 @@ final class AlbanianStrings extends Strings {
   String get searchHelpDates =>
       'Ndryshuar ose krijuar: një vit, një muaj ose një ditë, me > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'shënime sipas numrit ose datës në një veti, edhe 18..30';
+  @override
+  String get searchHelpSort =>
+      'sipas radhës së një vetie; me minus, më të mëdhatë të parat';
+  @override
   String get searchHelpLinks => 'Ka një lidhje me një shënim tjetër';
   @override
   String get searchHelpType => 'Shënime të këtij lloji';
@@ -2706,6 +2712,9 @@ final class AlbanianStrings extends Strings {
       'shkruani [[{{parent}}]] për lidhje prapa te ai.';
   @override
   String get templateHelpFolderValueBody => 'Tresë ku përfundon shënimi.';
+  @override
+  String get templateHelpProjectBody =>
+      'Dosja e projektit ku krijohet shënimi; bosh jashtë një projekti.';
   @override
   String get templateHelpClipboardBody =>
       'Çfarë është në clipboard, dhe përzgjedhja e redaktorit kur '
@@ -6349,6 +6358,288 @@ final class AlbanianStrings extends Strings {
   String get featureAboutWhiteboards =>
       'Një sipërfaqe e lirë me karta dhe shigjeta';
   @override
+  String get featureNameProjects => 'Projektet';
+  @override
+  String get featureAboutProjects =>
+      'Romane dhe punë të tjera, me lloje të vetat shënimesh';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Dorëshkrimi';
+  @override
+  String get novelScenes => 'Skenat';
+  @override
+  String get novelCharacters => 'Personazhet';
+  @override
+  String get novelWorld => 'Bota';
+  @override
+  String get novelScene => 'Skenë';
+  @override
+  String get novelCharacter => 'Personazh';
+  @override
+  String get novelPlace => 'Vend';
+  @override
+  String get novelEvent => 'Ngjarje';
+  @override
+  String get newProjectTitle => 'Projekt i ri';
+  @override
+  String get projectMakeFolder => 'Bëje këtë dosje projekt';
+  @override
+  String get projectFolderTaken => 'Këtu ka tashmë diçka me këtë emër';
+  @override
+  String get projectTypeEmpty => 'Bosh';
+  @override
+  String get projectTypeEmptyAbout => 'Një shënim projekti dhe asgjë tjetër';
+  @override
+  String get projectTypeNovelAbout =>
+      'Skena, personazhe, vende, ngjarje dhe një dorëshkrim';
+  @override
+  String get projectTypeOwnAbout => 'Nga shabllonet e tua';
+  @override
+  String get projectWillCreate => 'Do të krijohen';
+  @override
+  String projectWordsOf(int words, int goal) => '$words nga $goal fjalë';
+  @override
+  String get projectsEmpty => 'Ende asnjë projekt';
+  @override
+  String get projectsEmptyHint =>
+      'Një projekt i mban bashkë shënimet e një pune: një roman me skenat, '
+      'personazhet dhe vendet e tij';
+  @override
+  String get projectsFolderTitle => 'Dosja e projekteve';
+  @override
+  String get projectsFolderSubtitle => 'Projektet e reja';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Lloji i projektit nuk ka model për „$kind"';
+  @override
+  String get sheetBrokenTemplate =>
+      'Fushat e këtij lloji shënimi nuk lexohen dot nga modeli i tij';
+  @override
+  String get sheetOpenTemplate => 'Hap modelin';
+  @override
+  String get manuscriptColumns => 'Shtylla';
+  @override
+  String get manuscriptList => 'Listë';
+  @override
+  String get manuscriptFilter => 'Filtro skenat';
+  @override
+  String get manuscriptOrder => 'Rendit sipas';
+  @override
+  String get manuscriptGroup => 'Grupo sipas';
+  @override
+  String get manuscriptNoGroup => 'Pa grupe';
+  @override
+  String get manuscriptChapter => 'Kapitull';
+  @override
+  String get manuscriptWords => 'Fjalë';
+  @override
+  String get manuscriptAddScene => 'Shto një skenë';
+  @override
+  String get manuscriptSceneHint => 'Titulli i skenës';
+  @override
+  String get manuscriptAddChapter => 'Shto një kapitull';
+  @override
+  String get manuscriptChapterHint => 'Titulli i kapitullit';
+  @override
+  String get manuscriptDeleteChapter => 'Fshi kapitullin';
+  @override
+  String get manuscriptTakeOut => 'Hiqe nga libri';
+  @override
+  String get manuscriptNotPlaced => 'Të pavendosura';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Skena të projektit që asnjë kapitull nuk i përmend';
+  @override
+  String get showManuscriptTooltip => 'Shfaq dorëshkrimin';
+  @override
+  String get whiteboardFromProject => 'Nga projekti';
+  @override
+  String get whiteboardOnlyAbsent => 'Vetëm ajo që nuk është këtu';
+  @override
+  String get whiteboardTurnInto => 'Ktheje në';
+  @override
+  String get whiteboardPlainNote => 'Shënim i thjeshtë';
+  @override
+  String get whiteboardLayOutScenes => 'Rendit skenat sipas kapitujve';
+  @override
+  String get overviewLast => 'Vazhdo nga këtu';
+  @override
+  String get overviewChecks => 'Për t’u rregulluar';
+  @override
+  String get overviewCustomise => 'Përshtat';
+  @override
+  String get viewNoProject => 'Ky shënim nuk është në asnjë projekt.';
+  @override
+  String get projectTypesTitle => 'Llojet e projekteve';
+  @override
+  String get projectTypesAbout =>
+      'Shënimet e shkruara nuk rishkruhen: një veti e hequr këtu mbetet në to.';
+  @override
+  String get projectKindAdd => 'Shto një lloj shënimi';
+  @override
+  String get fieldStoryDate => 'datë e historisë';
+  @override
+  String get fieldPicture => 'figurë';
+  @override
+  String get fieldChoice => 'zgjedhje';
+  @override
+  String get fieldLink => 'lidhje te një shënim';
+  @override
+  String get fieldLinks => 'lidhje te shënime';
+  @override
+  String get fieldChoices => 'Vlerat, një për rresht';
+  @override
+  String get fieldLinkAny => 'Çdo shënim';
+  @override
+  String get fieldShownIn => 'Shfaqet edhe te';
+  @override
+  String get fieldRenameNotes => 'Të riemërtohet edhe te shënimet?';
+  @override
+  String get projectPartOf => 'Pjesë e';
+  @override
+  String get overviewMisplaced =>
+      'Pjesë e vetvetes, ose e një projekti që nuk ekziston';
+  @override
+  String get overviewLoose => 'Skena jashtë kapitujve';
+  @override
+  String get overviewAlone => 'Personazhe pa skenë';
+  @override
+  String get manuscriptSceneTitles => 'Titujt e skenave';
+  @override
+  String get manuscriptGone => 'Skena pa shënim';
+  @override
+  String get storyRealCalendar => 'Kalendar real';
+  @override
+  String get storyNewCalendar => 'Kalendar i ri';
+  @override
+  String get storyMainCalendar => 'Kalendari kryesor';
+  @override
+  String get storyMakeMain => 'Bëje kalendarin kryesor';
+  @override
+  String get storyOtherCalendar =>
+      'Një mënyrë për të lexuar dhe shkruar një datë: shënimet mbajnë atë të '
+      'kalendarit kryesor.';
+  @override
+  String get storyMonths => 'Muaj';
+  @override
+  String get storyAddMonth => 'Shto një muaj';
+  @override
+  String get storyMonthBroken => 'Mungon numri i ditëve';
+  @override
+  String get storyDays => 'Ditë';
+  @override
+  String get storyWeek => 'Ditët e javës';
+  @override
+  String get storyEra => 'Pas vitit';
+  @override
+  String get storyEraBefore => 'Para vitit të parë';
+  @override
+  String get storyFirstDay => 'Dita e tij e parë bie më';
+  @override
+  String get storySharedDay => 'Jep një ditë të përbashkët';
+  @override
+  String get storySameDays => 'Të njëjtat ditë, në të dy';
+  @override
+  String get storyTime => 'Ora';
+  @override
+  String get storyOutside => 'Data që kalendari nuk i ka';
+  @override
+  String get storyDatesMoved => 'Këto data do të tregonin një ditë tjetër';
+  @override
+  String get storyDatesLeave => 'Lëri datat';
+  @override
+  String get storyDatesMove => 'Zhvendosi datat';
+  @override
+  String get timelineTitle => 'Vija kohore';
+  @override
+  String get timelineChronology => 'Kronologjia';
+  @override
+  String get timelinePlot => 'Subjekti';
+  @override
+  String get timelineCompact => 'Kompakte';
+  @override
+  String get timelineToScale => 'Në shkallë';
+  @override
+  String get timelineOutOfOrder => 'Treguar jashtë radhës';
+  @override
+  String get timelineNoDate => 'Pa datë';
+  @override
+  String get timelineAbout =>
+      'Jepi një datë një skene ose një ngjarjeje dhe do të jetë këtu, sipas '
+      'radhës që ndodhin gjërat.';
+  @override
+  String get timelineChanged =>
+      'Nuk u bë: shënimi ka ndryshuar. Provo përsëri.';
+  @override
+  String get timelineBoth => 'Kronologjia dhe subjekti';
+  @override
+  String get timelinePresent => 'I pranishëm';
+  @override
+  String get timelineTwice => 'Në dy skena njëkohësisht';
+  @override
+  String get timelineSetTime => 'Cakto një orë';
+  @override
+  String get timelineRows => 'Rreshtat…';
+  @override
+  String get timelineAllRows => 'Të gjithë';
+  @override
+  String get novelUntil => 'Deri më';
+  @override
+  String get novelWhen => 'Kur';
+  @override
+  String get novelPov => 'Këndvështrimi';
+  @override
+  String get novelStatus => 'Gjendja';
+  @override
+  String get novelPortrait => 'Portreti';
+  @override
+  String get novelRole => 'Roli';
+  @override
+  String get novelAge => 'Mosha';
+  @override
+  String get novelBorn => 'Lindja';
+  @override
+  String get novelHome => 'Jeton në';
+  @override
+  String get novelWants => 'Dëshiron';
+  @override
+  String get novelFears => 'Ka frikë nga';
+  @override
+  String get novelTies => 'Lidhjet';
+  @override
+  String get novelPicture => 'Figura';
+  @override
+  String get novelIdea => 'Ide';
+  @override
+  String get novelDraft => 'Skicë';
+  @override
+  String get novelRevision => 'Rishikim';
+  @override
+  String get novelDone => 'Gati';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Aleat';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Si flet';
+  @override
+  String get novelChanges => 'Çfarë ndryshon';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name" kërkon cilësimet e veta poshtë, për shembull label: Emri';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'lloj fushe i panjohur „$name"; llojet janë: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'cilësim i panjohur „$name"; një fushë ka: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: kërkon një listë, për shembull [a, b]';
+  @override
   String get newWhiteboardHere => 'Tabelë e re e bardhë këtu';
   @override
   String get newWhiteboardTitle => 'Tabelë e re e bardhë';
@@ -6638,6 +6929,8 @@ final class AlbanianStrings extends Strings {
   String todoBlockContext(String name) => 'konteksti $name';
   @override
   String todoBlockTag(String name) => 'etiketa $name';
+  @override
+  String viewNot(String what) => 'jo $what';
   @override
   String get todoBlockDueOverdue => 'me afat të kaluar';
   @override

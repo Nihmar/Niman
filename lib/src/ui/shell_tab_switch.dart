@@ -6,6 +6,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
+import 'package:niman/src/ui/place_column.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
@@ -336,7 +337,7 @@ final class ShellTabSwitch {
       nav.pin(tab, workspace.value.focused);
     } else {
       selection.showTree();
-      if (tab == ShellTab.search || tab == ShellTab.study) {
+      if (sidebarViews.contains(tab)) {
         selection.showSidebar();
       }
       nav.visit(tab);
@@ -394,7 +395,7 @@ final class ShellTabSwitch {
         selection.showTree();
         // A sidebar view has no island of its own: picking Search shows
         // the sidebar island it lives in (#712).
-        if (!narrow && (tab == ShellTab.search || tab == ShellTab.study)) {
+        if (!narrow && sidebarViews.contains(tab)) {
           selection.showSidebar();
         }
         // Leaving any open note: the tabs show at once (issue #4).

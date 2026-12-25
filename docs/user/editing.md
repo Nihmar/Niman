@@ -1704,6 +1704,12 @@ export. With the caret in the block it shows its source, coloured. The lines it
 takes, its errors and its Add task are described with the tasks:
 [A list of tasks in a note](tasks.md#a-list-of-tasks-in-a-note).
 
+### Lists of notes
+
+A fenced block whose language is `view` is drawn as the notes a search finds, as
+a table, cards, columns or counts, and follows them as they change:
+[the view block](view-block.md).
+
 ## Tools
 
 The toolbar's **Tools** button opens the editor's extra tools. They are

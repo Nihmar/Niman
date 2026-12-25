@@ -36,6 +36,7 @@ void main() {
           'kinds.flashcards',
           'kinds.kanban',
           'whiteboards',
+          'projects',
           'readers',
           'annotations',
           'catalogs',

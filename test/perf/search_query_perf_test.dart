@@ -23,6 +23,7 @@ import 'package:drift/drift.dart' show Variable;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
 import 'package:niman/src/search/query/query_note_source.dart';
 import 'package:niman/src/search/query/query_parser.dart';
@@ -94,6 +95,20 @@ const List<(String, double)> _queries = [
   ('-#big', 1000),
   ('#work status:draft modified:>2026-06', 1000),
   ('#big OR #work', 1000),
+  // A property by its number or its day (#1598): few, half and nearly all of
+  // the notes, and in its order.
+  ('count:>998', 1000),
+  ('count:>500', 1000),
+  ('count:>1', 1000),
+  ('count:18..30 #big', 1000),
+  ('when:<101', 1000),
+  ('when:300-06..300-07', 1000),
+  ('words:>4990', 1000),
+  ('words:>10', 1000),
+  ('type:note sort:when', 1000),
+  ('type:note sort:-count', 1000),
+  ('count:>500 sort:-words', 1000),
+  ('context sort:when', 1500),
 ];
 
 /// The index each filter is answered through, by the query that has it: the
@@ -103,6 +118,10 @@ const Map<String, String> _through = {
   'in:f0005': 'notes_dir_path',
   '#rare': 'sqlite_autoindex_note_tags_1',
   'status:draft': 'fields_key_value',
+  'count:>998': 'fields_key_worth',
+  'when:<101': 'fields_key_worth',
+  'words:>4990': 'notes_words',
+  'type:note sort:when': 'fields_key_worth',
   'has:link': 'sqlite_autoindex_note_links_1',
   'linksto:[[n7]]': 'links_to',
   '#work alpha': 'sqlite_autoindex_note_tags_1',
@@ -142,7 +161,7 @@ const List<(String, double)> _stemQueries = [
 const List<SearchOrder> _orders = [SearchOrder.modified, SearchOrder.name];
 
 /// The keys the synthetic library has.
-const Set<String> _keys = {'status', 'type'};
+const Set<String> _keys = {'status', 'type', 'count', 'when'};
 
 void main() {
   late IndexDatabase db;
@@ -170,11 +189,11 @@ void main() {
       'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n '
       'WHERE i < $scale) '
       'INSERT INTO notes (id, path, parent, name, name_key, is_dir, size, '
-      'modified, created, title) '
+      'modified, created, title, words) '
       "SELECT i, 'f' || substr('0000' || (i / 1000), -4) || '/n' || i || '.md', "
       "0, 'n' || i || '.md', 'n' || i || '.md', 0, 100, "
       '1577836800 + $spread, 1577836800 + ($spread * 3 % 220752000), '
-      "'Note ' || i FROM n",
+      "'Note ' || i, i * 7919 % 5000 FROM n",
     );
     await db.customStatement(
       'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n '
@@ -219,6 +238,22 @@ void main() {
       "SELECT i, 'status', CASE WHEN i % 10 = 0 THEN 'draft' ELSE 'done' END "
       'FROM n WHERE i % 2 = 1 OR i % 10 = 0 UNION ALL '
       "SELECT i, 'type', 'note' FROM n",
+    );
+    // A number and a day of a story in nine notes of ten.
+    await db.customStatement(
+      'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n '
+      'WHERE i < $scale) '
+      'INSERT INTO frontmatter_fields (note_id, key, value, number) '
+      "SELECT i, 'count', i * 7919 % 1000, i * 7919 % 1000 FROM n "
+      'WHERE i % 10 <> 3',
+    );
+    await db.customStatement(
+      'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n '
+      'WHERE i < $scale) '
+      'INSERT INTO frontmatter_fields (note_id, key, value, day) '
+      "SELECT i, 'when', (100 + i * 7919 % 400) || '-06-11', "
+      '((100 + i * 7919 % 400) * 10000 + 611) * 1441 FROM n '
+      'WHERE i % 10 <> 3',
     );
     await db.customStatement(
       'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n '
@@ -275,6 +310,10 @@ void main() {
         ),
         for (final order in _orders) compiled.listed(limit: 500, order: order),
         compiled.count(),
+        if (compiled.query.sort != null) ...[
+          compiled.sorted(limit: 500),
+          compiled.sorted(limit: 500, lacking: true),
+        ],
       ],
     ];
     return [
@@ -350,6 +389,50 @@ void main() {
     }
     expect(slow, isEmpty);
   });
+
+  test(
+    'a `view` block is asked in the time the design allows (#1599)',
+    () async {
+      // What a block asks: a page of notes with their fields, or its counts.
+      final slow = <String>[];
+      final fields = FieldRepo(db);
+      final clock = Stopwatch();
+      void took(String text, double ceiling) {
+        final ms = clock.elapsedMilliseconds;
+        print('${text.padRight(48)} ${ms.toString().padLeft(6)} ms');
+        if (ms > _bar(ceiling)) slow.add('$text: $ms ms');
+      }
+
+      for (final (text, limit) in const [
+        ('type:note in:f0005 sort:when', 51),
+        ('type:note sort:when', 501),
+        ('status:draft sort:-count', 51),
+      ]) {
+        final query = parseQuery(text, fieldKeys: _keys);
+        clock
+          ..reset()
+          ..start();
+        final hits = await search.search(query, id: null, limit: limit);
+        final rows = await fields.notesOf(
+          [for (final hit in hits) hit.noteId],
+          const {'when', 'status', 'count'},
+        );
+        took('$text, $limit rows', 1000);
+        expect(rows, hasLength(hits.length));
+        expect(rows.every((row) => row.fields.isNotEmpty), isTrue);
+      }
+      for (final text in const ['type:note in:f0005', 'type:note', '#big']) {
+        final query = parseQuery(text, fieldKeys: _keys);
+        clock
+          ..reset()
+          ..start();
+        final counts = await search.tally(query, 'status');
+        took('counts of $text by status', 3000);
+        expect(counts, isNotEmpty);
+      }
+      expect(slow, isEmpty);
+    },
+  );
 
   test(
     'the forms of the words are asked through the full-text indexes',
@@ -441,7 +524,7 @@ void main() {
     expect(keysPlan.any((l) => l.contains('fields_key_value')), isTrue);
     expect(keysPlan.where((l) => l.startsWith('SCAN frontmatter')), isEmpty);
     final clock = Stopwatch()..start();
-    expect(await search.fieldKeys(), {'status', 'type'});
+    expect(await search.fieldKeys(), _keys);
     print('field keys: ${clock.elapsedMilliseconds} ms');
     expect(clock.elapsedMilliseconds, lessThan(_bar(100)));
 

@@ -53,6 +53,8 @@ grammar, and one SQL statement per query.
 | `#work` | has the tag (exact: `#work/plans` is another tag) | `note_tags` primary key |
 | `status:draft`, `status = draft` | frontmatter field holds the value, any case; `status:` only where `status` is a key the library has | `fields_key_value` |
 | `status =` | the field is there, with any value | `fields_key_value` |
+| `words:>1000`, `age:18..30`, `when:<312-08` | a field's number or date (#1598) | `fields_key_worth`, `notes_words` |
+| `sort:when`, `sort:-words` | the order of the results (#1598) | the same two |
 | `in:Projects/2026`, `path:…` | under that folder, subfolders too, in any case, accents too | `notes_dir_path` to find the folder, then `notes.path` unique index |
 | `modified:>2026-11-01`, `created:2026` | dates | `notes_recent`, `notes_created` |
 | `has:link` | holds a link to another note | `note_links` primary key |

@@ -1878,6 +1878,12 @@ final class TurkishStrings extends Strings {
   String get searchHelpDates =>
       'Değiştirilmiş veya oluşturulmuş: yıl, ay veya gün, > < >= <= ile';
   @override
+  String get searchHelpCompare =>
+      'bir özellikteki sayıya veya tarihe göre notlar, 18..30 da olur';
+  @override
+  String get searchHelpSort =>
+      'bir özelliğin sırasıyla; eksi ile önce en büyükler';
+  @override
   String get searchHelpLinks => 'Başka bir nota bağlantısı var';
   @override
   String get searchHelpType => 'Bu türdeki notlar';
@@ -2643,6 +2649,9 @@ final class TurkishStrings extends Strings {
       'için [[{{parent}}]] yazın.';
   @override
   String get templateHelpFolderValueBody => 'Notun gittiği klasör.';
+  @override
+  String get templateHelpProjectBody =>
+      'Notun oluşturulduğu projenin klasörü; proje dışında boştur.';
   @override
   String get templateHelpClipboardBody =>
       'Pano da ne var ve not oradan başlarsa düzenleyicinin seçimi.';
@@ -6233,6 +6242,288 @@ final class TurkishStrings extends Strings {
   String get featureAboutWhiteboards =>
       'Kartlar ve oklardan oluşan serbest bir yüzey';
   @override
+  String get featureNameProjects => 'Projeler';
+  @override
+  String get featureAboutProjects =>
+      'Romanlar ve kendi not türleri olan başka işler';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Taslak metin';
+  @override
+  String get novelScenes => 'Sahneler';
+  @override
+  String get novelCharacters => 'Karakterler';
+  @override
+  String get novelWorld => 'Dünya';
+  @override
+  String get novelScene => 'Sahne';
+  @override
+  String get novelCharacter => 'Karakter';
+  @override
+  String get novelPlace => 'Yer';
+  @override
+  String get novelEvent => 'Olay';
+  @override
+  String get newProjectTitle => 'Yeni proje';
+  @override
+  String get projectMakeFolder => 'Bu klasörü proje yap';
+  @override
+  String get projectFolderTaken => 'Burada bu adda bir şey zaten var';
+  @override
+  String get projectTypeEmpty => 'Boş';
+  @override
+  String get projectTypeEmptyAbout => 'Bir proje notu, başka bir şey yok';
+  @override
+  String get projectTypeNovelAbout =>
+      'Sahneler, karakterler, yerler, olaylar ve bir taslak metin';
+  @override
+  String get projectTypeOwnAbout => 'Kendi şablonlarınızdan';
+  @override
+  String get projectWillCreate => 'Şunlar oluşturulacak';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal sözcük';
+  @override
+  String get projectsEmpty => 'Henüz proje yok';
+  @override
+  String get projectsEmptyHint =>
+      'Bir proje, tek bir çalışmanın notlarını bir arada tutar: sahneleri, '
+      'karakterleri ve yerleriyle bir roman';
+  @override
+  String get projectsFolderTitle => 'Projeler klasörü';
+  @override
+  String get projectsFolderSubtitle => 'Yeni projeler';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Proje türünün “$kind” için şablonu yok';
+  @override
+  String get sheetBrokenTemplate =>
+      'Bu tür notun alanları şablonundan okunamıyor';
+  @override
+  String get sheetOpenTemplate => 'Şablonu aç';
+  @override
+  String get manuscriptColumns => 'Sütunlar';
+  @override
+  String get manuscriptList => 'Liste';
+  @override
+  String get manuscriptFilter => 'Sahneleri süz';
+  @override
+  String get manuscriptOrder => 'Sıralama ölçütü';
+  @override
+  String get manuscriptGroup => 'Gruplama ölçütü';
+  @override
+  String get manuscriptNoGroup => 'Grup yok';
+  @override
+  String get manuscriptChapter => 'Bölüm';
+  @override
+  String get manuscriptWords => 'Sözcükler';
+  @override
+  String get manuscriptAddScene => 'Sahne ekle';
+  @override
+  String get manuscriptSceneHint => 'Sahne başlığı';
+  @override
+  String get manuscriptAddChapter => 'Bölüm ekle';
+  @override
+  String get manuscriptChapterHint => 'Bölüm başlığı';
+  @override
+  String get manuscriptDeleteChapter => 'Bölümü sil';
+  @override
+  String get manuscriptTakeOut => 'Kitaptan çıkar';
+  @override
+  String get manuscriptNotPlaced => 'Yerleştirilmemiş';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projenin hiçbir bölümde geçmeyen sahneleri';
+  @override
+  String get showManuscriptTooltip => 'Taslak metni göster';
+  @override
+  String get whiteboardFromProject => 'Projeden';
+  @override
+  String get whiteboardOnlyAbsent => 'Yalnızca burada olmayanlar';
+  @override
+  String get whiteboardTurnInto => 'Dönüştür';
+  @override
+  String get whiteboardPlainNote => 'Düz not';
+  @override
+  String get whiteboardLayOutScenes => 'Sahneleri bölümlere göre yerleştir';
+  @override
+  String get overviewLast => 'Buradan devam et';
+  @override
+  String get overviewChecks => 'Düzenlenecekler';
+  @override
+  String get overviewCustomise => 'Özelleştir';
+  @override
+  String get viewNoProject => 'Bu not hiçbir projede değil.';
+  @override
+  String get projectTypesTitle => 'Proje türleri';
+  @override
+  String get projectTypesAbout =>
+      'Zaten yazılmış notlar yeniden yazılmaz: buradan kaldırılan bir özellik '
+      'onlarda kalır.';
+  @override
+  String get projectKindAdd => 'Not türü ekle';
+  @override
+  String get fieldStoryDate => 'hikâye tarihi';
+  @override
+  String get fieldPicture => 'resim';
+  @override
+  String get fieldChoice => 'seçim';
+  @override
+  String get fieldLink => 'bir nota bağlantı';
+  @override
+  String get fieldLinks => 'notlara bağlantılar';
+  @override
+  String get fieldChoices => 'Değerler, her satıra bir tane';
+  @override
+  String get fieldLinkAny => 'Herhangi bir not';
+  @override
+  String get fieldShownIn => 'Şurada da gösterilir';
+  @override
+  String get fieldRenameNotes => 'Notlarda da yeniden adlandırılsın mı?';
+  @override
+  String get projectPartOf => 'Şunun parçası';
+  @override
+  String get overviewMisplaced =>
+      'Kendisinin ya da olmayan bir projenin parçası';
+  @override
+  String get overviewLoose => 'Bölümü olmayan sahneler';
+  @override
+  String get overviewAlone => 'Sahnesi olmayan karakterler';
+  @override
+  String get manuscriptSceneTitles => 'Sahne başlıkları';
+  @override
+  String get manuscriptGone => 'Notu olmayan sahneler';
+  @override
+  String get storyRealCalendar => 'Gerçek takvim';
+  @override
+  String get storyNewCalendar => 'Yeni takvim';
+  @override
+  String get storyMainCalendar => 'Ana takvim';
+  @override
+  String get storyMakeMain => 'Ana takvim yap';
+  @override
+  String get storyOtherCalendar =>
+      'Bir tarihi okumanın ve yazmanın bir yolu: notlar ana takvimdekini '
+      'korur.';
+  @override
+  String get storyMonths => 'Aylar';
+  @override
+  String get storyAddMonth => 'Ay ekle';
+  @override
+  String get storyMonthBroken => 'Gün sayısı eksik';
+  @override
+  String get storyDays => 'Günler';
+  @override
+  String get storyWeek => 'Haftanın günleri';
+  @override
+  String get storyEra => 'Yıldan sonra';
+  @override
+  String get storyEraBefore => 'İlk yıldan önce';
+  @override
+  String get storyFirstDay => 'İlk günü şuna denk gelir';
+  @override
+  String get storySharedDay => 'Ortak bir gün belirt';
+  @override
+  String get storySameDays => 'İkisinde de aynı günler';
+  @override
+  String get storyTime => 'Saat';
+  @override
+  String get storyOutside => 'Takvimde olmayan tarihler';
+  @override
+  String get storyDatesMoved => 'Bu tarihler başka bir günü gösterirdi';
+  @override
+  String get storyDatesLeave => 'Tarihleri bırak';
+  @override
+  String get storyDatesMove => 'Tarihleri taşı';
+  @override
+  String get timelineTitle => 'Zaman çizelgesi';
+  @override
+  String get timelineChronology => 'Kronoloji';
+  @override
+  String get timelinePlot => 'Olay örgüsü';
+  @override
+  String get timelineCompact => 'Sıkışık';
+  @override
+  String get timelineToScale => 'Ölçekli';
+  @override
+  String get timelineOutOfOrder => 'Sıra dışı anlatılan';
+  @override
+  String get timelineNoDate => 'Tarihsiz';
+  @override
+  String get timelineAbout =>
+      'Bir sahneye veya olaya tarih verin, olayların gerçekleştiği sırayla '
+      'burada olsun.';
+  @override
+  String get timelineChanged => 'Yapılmadı: not değişmiş. Yeniden deneyin.';
+  @override
+  String get timelineBoth => 'Kronoloji ve olay örgüsü';
+  @override
+  String get timelinePresent => 'Orada';
+  @override
+  String get timelineTwice => 'Aynı anda iki sahnede';
+  @override
+  String get timelineSetTime => 'Saat belirle';
+  @override
+  String get timelineRows => 'Satırlar…';
+  @override
+  String get timelineAllRows => 'Tümü';
+  @override
+  String get novelUntil => 'Şu güne kadar';
+  @override
+  String get novelWhen => 'Ne zaman';
+  @override
+  String get novelPov => 'Bakış açısı';
+  @override
+  String get novelStatus => 'Durum';
+  @override
+  String get novelPortrait => 'Portre';
+  @override
+  String get novelRole => 'Rol';
+  @override
+  String get novelAge => 'Yaş';
+  @override
+  String get novelBorn => 'Doğum';
+  @override
+  String get novelHome => 'Yaşadığı yer';
+  @override
+  String get novelWants => 'İstediği';
+  @override
+  String get novelFears => 'Korktuğu';
+  @override
+  String get novelTies => 'Bağlar';
+  @override
+  String get novelPicture => 'Resim';
+  @override
+  String get novelIdea => 'Fikir';
+  @override
+  String get novelDraft => 'Taslak';
+  @override
+  String get novelRevision => 'Düzeltme';
+  @override
+  String get novelDone => 'Bitti';
+  @override
+  String get novelProtagonist => 'Başkahraman';
+  @override
+  String get novelAlly => 'Müttefik';
+  @override
+  String get novelAntagonist => 'Karşıt';
+  @override
+  String get novelSpeaks => 'Nasıl konuşur';
+  @override
+  String get novelChanges => 'Ne değişir';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” altında kendi ayarlarını ister, örneğin label: Ad';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'bilinmeyen alan türü “$name”; türler: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'bilinmeyen ayar “$name”; bir alanın ayarları: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: bir liste ister, örneğin [a, b]';
+  @override
   String get newWhiteboardHere => 'Buraya yeni beyaz tahta';
   @override
   String get newWhiteboardTitle => 'Yeni beyaz tahta';
@@ -6518,6 +6809,8 @@ final class TurkishStrings extends Strings {
   String todoBlockContext(String name) => 'bağlam $name';
   @override
   String todoBlockTag(String name) => 'etiket $name';
+  @override
+  String viewNot(String what) => '$what değil';
   @override
   String get todoBlockDueOverdue => 'gecikmiş';
   @override

@@ -119,16 +119,11 @@ void main() {
       ]);
     });
 
-    test('a use is of a file: a note named in a property is none', () async {
-      write('Port Cinder.md');
+    test('a use is of a file: the bare path of a note is none', () async {
       write('Up.md');
-      write(
-        'Scene.md',
-        '---\nplace: "[[Port Cinder]]"\nup: Up.md\n---\n<img src="Up.md">\n',
-      );
+      write('Scene.md', '---\nup: Up.md\n---\n<img src="Up.md">\n');
       await indexer.fullScan(root.path);
 
-      expect(await usesOf('Port Cinder.md'), isEmpty);
       expect(await usesOf('Up.md'), isEmpty);
     });
 
@@ -267,9 +262,9 @@ void main() {
       );
     });
 
-    test('of a note leaves the properties that name it as they are', () async {
+    test('of a note leaves its bare path in a property as it is', () async {
       write('Port Cinder.md');
-      const text = '---\nplace: "[[Port Cinder]]"\nup: Port Cinder.md\n---\n';
+      const text = '---\nup: Port Cinder.md\n---\n';
       write('Scene.md', '$text[[Port Cinder]]\n');
       await indexer.fullScan(root.path);
 

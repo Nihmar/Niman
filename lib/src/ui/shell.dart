@@ -272,7 +272,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   void _onSelectionChanged() {
     switch (_selection.shift) {
       case NoteShift.opened:
-        _kind.reset();
+        _kind.opened(_selection.path);
         _noteFade.opened();
       case NoteShift.closed:
         _kind.reset();
@@ -565,7 +565,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     pdfEngineLookup: widget.pdfEngineLookup,
     epubMetadataProblem: widget.epubMetadataProblem,
     linkSource: () => _settings.linkSource,
-    todoBlocks: _tasks.convertBlocks,
+    fences: (sources, path) => _bodies.projects.fences(sources, path),
     reveal: _selection.revealFolder,
     open: _opener.fromLink,
   );
@@ -870,8 +870,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     palette: _palette,
     openSearchNote: _opener.fromSearch,
     openNote: _opener.fromLink,
-    tabBodyFor: _bodies.bodyFor,
-    emptyLibrary: () => _bodies.emptyLibrary,
+    bodies: () => _bodies,
     pageInputs: _placeInputs.page,
     wide: () => _wide,
     exports: _flows.seams,

@@ -16,6 +16,7 @@ const Set<String> barPlaces = {
   'journal',
   'shelf',
   'study',
+  'projects',
 };
 
 /// The quick note, which the bar holds only when the user puts it there.

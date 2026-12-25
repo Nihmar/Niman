@@ -1960,6 +1960,12 @@ final class DutchStrings extends Strings {
   String get searchHelpDates =>
       'Gewijzigd of gemaakt: een jaar, maand of dag, met > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notities op het getal of de datum in een eigenschap, ook 18..30';
+  @override
+  String get searchHelpSort =>
+      'op volgorde van een eigenschap; met het minteken de grootste eerst';
+  @override
   String get searchHelpLinks => 'Heeft een link naar een andere notitie';
   @override
   String get searchHelpType => 'Notities van die soort';
@@ -2742,6 +2748,10 @@ final class DutchStrings extends Strings {
   @override
   String get templateHelpFolderValueBody =>
       'De map waar de notitie uiteindelijk belandde.';
+  @override
+  String get templateHelpProjectBody =>
+      'De map van het project waarin de notitie wordt gemaakt; leeg buiten '
+      'een project.';
   @override
   String get templateHelpClipboardBody =>
       'Wat op het klembord ligt, en de selectie in de editor wanneer de '
@@ -6407,6 +6417,290 @@ final class DutchStrings extends Strings {
   String get featureAboutWhiteboards =>
       'Een vrij oppervlak van kaarten en pijlen';
   @override
+  String get featureNameProjects => 'Projecten';
+  @override
+  String get featureAboutProjects =>
+      'Romans en ander werk, met eigen soorten notities';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Manuscript';
+  @override
+  String get novelScenes => 'Scènes';
+  @override
+  String get novelCharacters => 'Personages';
+  @override
+  String get novelWorld => 'Wereld';
+  @override
+  String get novelScene => 'Scène';
+  @override
+  String get novelCharacter => 'Personage';
+  @override
+  String get novelPlace => 'Plaats';
+  @override
+  String get novelEvent => 'Gebeurtenis';
+  @override
+  String get newProjectTitle => 'Nieuw project';
+  @override
+  String get projectMakeFolder => 'Van deze map een project maken';
+  @override
+  String get projectFolderTaken => 'Er is hier al iets met die naam';
+  @override
+  String get projectTypeEmpty => 'Leeg';
+  @override
+  String get projectTypeEmptyAbout => 'Een projectnotitie en verder niets';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scènes, personages, plaatsen, gebeurtenissen en een manuscript';
+  @override
+  String get projectTypeOwnAbout => 'Uit je eigen sjablonen';
+  @override
+  String get projectWillCreate => 'Dit wordt gemaakt';
+  @override
+  String projectWordsOf(int words, int goal) => '$words van $goal woorden';
+  @override
+  String get projectsEmpty => 'Nog geen projecten';
+  @override
+  String get projectsEmptyHint =>
+      'Een project houdt de notities van één werk bij elkaar: een roman met '
+      'zijn scènes, personages en plaatsen';
+  @override
+  String get projectsFolderTitle => 'Map voor projecten';
+  @override
+  String get projectsFolderSubtitle => 'Nieuwe projecten';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Het projecttype heeft geen sjabloon voor “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'De velden van dit soort notitie kunnen niet uit het sjabloon worden '
+      'gelezen';
+  @override
+  String get sheetOpenTemplate => 'Sjabloon openen';
+  @override
+  String get manuscriptColumns => 'Kolommen';
+  @override
+  String get manuscriptList => 'Lijst';
+  @override
+  String get manuscriptFilter => 'Scènes filteren';
+  @override
+  String get manuscriptOrder => 'Sorteren op';
+  @override
+  String get manuscriptGroup => 'Groeperen op';
+  @override
+  String get manuscriptNoGroup => 'Geen groepen';
+  @override
+  String get manuscriptChapter => 'Hoofdstuk';
+  @override
+  String get manuscriptWords => 'Woorden';
+  @override
+  String get manuscriptAddScene => 'Scène toevoegen';
+  @override
+  String get manuscriptSceneHint => 'Titel van de scène';
+  @override
+  String get manuscriptAddChapter => 'Hoofdstuk toevoegen';
+  @override
+  String get manuscriptChapterHint => 'Titel van het hoofdstuk';
+  @override
+  String get manuscriptDeleteChapter => 'Hoofdstuk verwijderen';
+  @override
+  String get manuscriptTakeOut => 'Uit het boek halen';
+  @override
+  String get manuscriptNotPlaced => 'Niet geplaatst';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scènes van het project die in geen hoofdstuk staan';
+  @override
+  String get showManuscriptTooltip => 'Manuscript tonen';
+  @override
+  String get whiteboardFromProject => 'Uit het project';
+  @override
+  String get whiteboardOnlyAbsent => 'Alleen wat hier niet staat';
+  @override
+  String get whiteboardTurnInto => 'Omzetten in';
+  @override
+  String get whiteboardPlainNote => 'Gewone notitie';
+  @override
+  String get whiteboardLayOutScenes => 'Scènes per hoofdstuk indelen';
+  @override
+  String get overviewLast => 'Hier verdergaan';
+  @override
+  String get overviewChecks => 'Nog uit te zoeken';
+  @override
+  String get overviewCustomise => 'Aanpassen';
+  @override
+  String get viewNoProject => 'Deze notitie zit in geen project.';
+  @override
+  String get projectTypesTitle => 'Projecttypen';
+  @override
+  String get projectTypesAbout =>
+      'Al geschreven notities worden niet herschreven: een eigenschap die je '
+      'hier weghaalt, blijft erin staan.';
+  @override
+  String get projectKindAdd => 'Notitiesoort toevoegen';
+  @override
+  String get fieldStoryDate => 'datum in het verhaal';
+  @override
+  String get fieldPicture => 'afbeelding';
+  @override
+  String get fieldChoice => 'keuze';
+  @override
+  String get fieldLink => 'link naar een notitie';
+  @override
+  String get fieldLinks => 'links naar notities';
+  @override
+  String get fieldChoices => 'Waarden, één per regel';
+  @override
+  String get fieldLinkAny => 'Elke notitie';
+  @override
+  String get fieldShownIn => 'Ook getoond in';
+  @override
+  String get fieldRenameNotes => 'Ook in de notities hernoemen?';
+  @override
+  String get projectPartOf => 'Deel van';
+  @override
+  String get overviewMisplaced =>
+      'Deel van zichzelf, of van een project dat er niet is';
+  @override
+  String get overviewLoose => 'Scènes in geen hoofdstuk';
+  @override
+  String get overviewAlone => 'Personages in geen scène';
+  @override
+  String get manuscriptSceneTitles => 'Scènetitels';
+  @override
+  String get manuscriptGone => 'Scènes zonder notitie';
+  @override
+  String get storyRealCalendar => 'Echte kalender';
+  @override
+  String get storyNewCalendar => 'Nieuwe kalender';
+  @override
+  String get storyMainCalendar => 'Hoofdkalender';
+  @override
+  String get storyMakeMain => 'Maak er de hoofdkalender van';
+  @override
+  String get storyOtherCalendar =>
+      'Een manier om een datum te lezen en in te voeren: de notities houden '
+      'die van de hoofdkalender.';
+  @override
+  String get storyMonths => 'Maanden';
+  @override
+  String get storyAddMonth => 'Maand toevoegen';
+  @override
+  String get storyMonthBroken => 'Aantal dagen ontbreekt';
+  @override
+  String get storyDays => 'Dagen';
+  @override
+  String get storyWeek => 'Dagen van de week';
+  @override
+  String get storyEra => 'Na het jaar';
+  @override
+  String get storyEraBefore => 'Vóór het eerste jaar';
+  @override
+  String get storyFirstDay => 'De eerste dag valt op';
+  @override
+  String get storySharedDay => 'Geef een gemeenschappelijke dag';
+  @override
+  String get storySameDays => 'Dezelfde dagen, in beide';
+  @override
+  String get storyTime => 'Tijd';
+  @override
+  String get storyOutside => 'Datums die de kalender niet heeft';
+  @override
+  String get storyDatesMoved => 'Deze datums zouden een andere dag aanduiden';
+  @override
+  String get storyDatesLeave => 'Laat de datums';
+  @override
+  String get storyDatesMove => 'Verplaats de datums';
+  @override
+  String get timelineTitle => 'Tijdlijn';
+  @override
+  String get timelineChronology => 'Chronologie';
+  @override
+  String get timelinePlot => 'Plot';
+  @override
+  String get timelineCompact => 'Compact';
+  @override
+  String get timelineToScale => 'Op schaal';
+  @override
+  String get timelineOutOfOrder => 'Buiten de volgorde verteld';
+  @override
+  String get timelineNoDate => 'Zonder datum';
+  @override
+  String get timelineAbout =>
+      'Geef een scène of een gebeurtenis een datum en ze staat hier, in de '
+      'volgorde waarin alles gebeurt.';
+  @override
+  String get timelineChanged =>
+      'Niet gedaan: de notitie is gewijzigd. Probeer het opnieuw.';
+  @override
+  String get timelineBoth => 'Chronologie en plot';
+  @override
+  String get timelinePresent => 'Aanwezig';
+  @override
+  String get timelineTwice => 'In twee scènes tegelijk';
+  @override
+  String get timelineSetTime => 'Tijd instellen';
+  @override
+  String get timelineRows => 'Rijen…';
+  @override
+  String get timelineAllRows => 'Alle';
+  @override
+  String get novelUntil => 'Tot';
+  @override
+  String get novelWhen => 'Wanneer';
+  @override
+  String get novelPov => 'Perspectief';
+  @override
+  String get novelStatus => 'Status';
+  @override
+  String get novelPortrait => 'Portret';
+  @override
+  String get novelRole => 'Rol';
+  @override
+  String get novelAge => 'Leeftijd';
+  @override
+  String get novelBorn => 'Geboren';
+  @override
+  String get novelHome => 'Woont in';
+  @override
+  String get novelWants => 'Wil';
+  @override
+  String get novelFears => 'Vreest';
+  @override
+  String get novelTies => 'Banden';
+  @override
+  String get novelPicture => 'Afbeelding';
+  @override
+  String get novelIdea => 'Idee';
+  @override
+  String get novelDraft => 'Concept';
+  @override
+  String get novelRevision => 'Revisie';
+  @override
+  String get novelDone => 'Klaar';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Bondgenoot';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Manier van spreken';
+  @override
+  String get novelChanges => 'Wat verandert';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” heeft eigen instellingen eronder nodig, zoals label: Naam';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'onbekende veldsoort “$name”; de soorten zijn: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'onbekende instelling “$name”; een veld heeft: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: heeft een lijst nodig, zoals [a, b]';
+  @override
   String get newWhiteboardHere => 'Nieuw whiteboard hier';
   @override
   String get newWhiteboardTitle => 'Nieuw whiteboard';
@@ -6701,6 +6995,8 @@ final class DutchStrings extends Strings {
   String todoBlockContext(String name) => 'context $name';
   @override
   String todoBlockTag(String name) => 'tag $name';
+  @override
+  String viewNot(String what) => 'niet $what';
   @override
   String get todoBlockDueOverdue => 'te laat';
   @override

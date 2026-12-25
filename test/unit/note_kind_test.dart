@@ -52,6 +52,9 @@ void main() {
         'slides',
         'flashcard',
         'kanban',
+        'manuscript',
+        'project',
+        'story-calendar',
       ]);
       expect(featureOfKind('list'), LibraryFeature.kindList);
       expect(featureOfKind('shopping-list'), LibraryFeature.kindShopping);
@@ -59,6 +62,8 @@ void main() {
       expect(featureOfKind('slides'), LibraryFeature.kindSlides);
       expect(featureOfKind('flashcard'), LibraryFeature.kindFlashcards);
       expect(featureOfKind('kanban'), LibraryFeature.kindKanban);
+      expect(featureOfKind('manuscript'), LibraryFeature.projects);
+      expect(featureOfKind('project'), LibraryFeature.projects);
       expect(featureOfKind('recipe'), isNull);
       expect(featureOfKind(null), isNull);
       for (final type in NoteKinds.types) {
@@ -74,8 +79,11 @@ void main() {
         // The others stay as they were.
         for (final other in NoteKinds.types.where((t) => t != type)) {
           final otherFeature = featureOfKind(other)!;
-          // Shopping lists go with their parent.
-          if (feature == otherFeature.parent) continue;
+          // Shopping lists go with their parent, and a project's two notes
+          // with each other.
+          if (feature == otherFeature.parent || feature == otherFeature) {
+            continue;
+          }
           expect(NoteKinds.forType(other, off), isNotNull, reason: other);
         }
         // Turning it back on is the whole undo.

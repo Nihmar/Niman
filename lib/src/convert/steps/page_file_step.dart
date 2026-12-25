@@ -141,7 +141,7 @@ final class PageFileStep implements ConvertStep {
         language: env.language,
         kanban: env.builder.kanban,
         isCancelled: () => _stopped,
-        todoBlocks: env.builder.todoBlocks,
+        fences: env.builder.fences,
         onProgress: (what, part) => host.progress(0, 1, what, part: part),
       );
     } on EpubExportCancelled {

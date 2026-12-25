@@ -1045,6 +1045,10 @@ abstract base class Strings {
   String get searchHelpField;
   String get searchHelpFolder;
   String get searchHelpDates;
+
+  /// What a property is worth, in the search (#1598).
+  String get searchHelpCompare;
+  String get searchHelpSort;
   String get searchHelpLinks;
   String get searchHelpType;
   String get searchHelpLinksTo;
@@ -1460,6 +1464,9 @@ abstract base class Strings {
   String get templateHelpAroundTitle;
   String get templateHelpParentBody;
   String get templateHelpFolderValueBody;
+
+  /// What {{project}} answers.
+  String get templateHelpProjectBody;
   String get templateHelpClipboardBody;
   String get templateHelpIncludeTitle;
   String get templateHelpIncludeBody;
@@ -3319,6 +3326,194 @@ abstract base class Strings {
   String get newKanbanDefault;
   String get featureNameWhiteboards;
   String get featureAboutWhiteboards;
+
+  /// The switch, and the place, of the projects (#1587).
+  String get featureNameProjects;
+  String get featureAboutProjects;
+
+  /// The app's own project type, and the names of its notes, folders and
+  /// fields: written into the library's templates once, in the language in use
+  /// (#1589).
+  String get novelType;
+  String get novelManuscript;
+  String get novelScenes;
+  String get novelCharacters;
+  String get novelWorld;
+  String get novelScene;
+  String get novelCharacter;
+  String get novelPlace;
+  String get novelEvent;
+
+  /// The New project form and the ways to it (#1590).
+  String get newProjectTitle;
+
+  /// A folder's menu: it becomes a project where it is (#1590).
+  String get projectMakeFolder;
+  String get projectFolderTaken;
+
+  /// The types of the New project form, and what each is for.
+  String get projectTypeEmpty;
+  String get projectTypeEmptyAbout;
+  String get projectTypeNovelAbout;
+  String get projectTypeOwnAbout;
+
+  /// Above the list of the notes and folders a new project makes.
+  String get projectWillCreate;
+
+  /// How much of a project is written, against its goal.
+  String projectWordsOf(int words, int goal);
+
+  /// The Projects place in a library with none.
+  String get projectsEmpty;
+  String get projectsEmptyHint;
+
+  /// The library's folder for new projects.
+  String get projectsFolderTitle;
+  String get projectsFolderSubtitle;
+
+  /// Over the properties of a project's note that has no sheet, and why
+  /// (#1591).
+  String sheetNoTemplate(String kind);
+  String get sheetBrokenTemplate;
+  String get sheetOpenTemplate;
+
+  /// The Manuscript of a project: its two views, its actions, its words
+  /// (#1592).
+  String get manuscriptColumns;
+  String get manuscriptList;
+  String get manuscriptFilter;
+  String get manuscriptOrder;
+  String get manuscriptGroup;
+  String get manuscriptNoGroup;
+  String get manuscriptChapter;
+  String get manuscriptWords;
+  String get manuscriptAddScene;
+  String get manuscriptSceneHint;
+  String get manuscriptAddChapter;
+  String get manuscriptChapterHint;
+  String get manuscriptDeleteChapter;
+  String get manuscriptTakeOut;
+
+  /// The scenes of a project that no chapter names.
+  String get manuscriptNotPlaced;
+  String get manuscriptNotPlacedAbout;
+  String get showManuscriptTooltip;
+
+  /// The notes of the project a whiteboard is in, in its panel (#1617).
+  String get whiteboardFromProject;
+  String get whiteboardOnlyAbsent;
+
+  /// What a text card of a project's whiteboard can become (#1618).
+  String get whiteboardTurnInto;
+  String get whiteboardPlainNote;
+
+  /// Makes a whiteboard of the scenes of a Manuscript (#1619).
+  String get whiteboardLayOutScenes;
+
+  /// The Overview of a project (#1593).
+  String get overviewLast;
+  String get overviewChecks;
+
+  /// The Overview written out as blocks, and a block of one outside a project
+  /// (#1600).
+  String get overviewCustomise;
+  String get viewNoProject;
+
+  /// The screen of the project types: their kinds of note and their fields
+  /// (#1601).
+  String get projectTypesTitle;
+  String get projectTypesAbout;
+  String get projectKindAdd;
+  String get fieldStoryDate;
+  String get fieldPicture;
+  String get fieldChoice;
+  String get fieldLink;
+  String get fieldLinks;
+  String get fieldChoices;
+  String get fieldLinkAny;
+  String get fieldShownIn;
+  String get fieldRenameNotes;
+
+  /// A project that is part of another, as a book is of its series (#1602).
+  String get projectPartOf;
+  String get overviewMisplaced;
+  String get overviewLoose;
+  String get overviewAlone;
+
+  /// The book of a project (#1594).
+  String get manuscriptSceneTitles;
+  String get manuscriptGone;
+
+  /// The dates of a story, and its calendars (#1595).
+  String get storyRealCalendar;
+  String get storyNewCalendar;
+  String get storyMainCalendar;
+  String get storyMakeMain;
+  String get storyOtherCalendar;
+  String get storyMonths;
+  String get storyAddMonth;
+  String get storyMonthBroken;
+  String get storyDays;
+  String get storyWeek;
+  String get storyEra;
+
+  /// What is written after a year before the first (#1595).
+  String get storyEraBefore;
+  String get storyFirstDay;
+  String get storySharedDay;
+  String get storySameDays;
+  String get storyTime;
+  String get storyOutside;
+  String get storyDatesMoved;
+  String get storyDatesLeave;
+  String get storyDatesMove;
+
+  /// The timeline of a project (#1596).
+  String get timelineTitle;
+  String get timelineChronology;
+  String get timelinePlot;
+  String get timelineCompact;
+  String get timelineToScale;
+  String get timelineOutOfOrder;
+  String get timelineNoDate;
+  String get timelineAbout;
+  String get timelineChanged;
+
+  /// The timeline by who is in it (#1597).
+  String get timelineBoth;
+  String get timelinePresent;
+  String get timelineTwice;
+  String get timelineSetTime;
+  String get timelineRows;
+  String get timelineAllRows;
+  String get novelUntil;
+  String get novelWhen;
+  String get novelPov;
+  String get novelStatus;
+  String get novelPortrait;
+  String get novelRole;
+  String get novelAge;
+  String get novelBorn;
+  String get novelHome;
+  String get novelWants;
+  String get novelFears;
+  String get novelTies;
+  String get novelPicture;
+  String get novelIdea;
+  String get novelDraft;
+  String get novelRevision;
+  String get novelDone;
+  String get novelProtagonist;
+  String get novelAlly;
+  String get novelAntagonist;
+  String get novelSpeaks;
+  String get novelChanges;
+
+  /// What the template checker says of a field declared for a note type.
+  String templateProblemFieldEmpty(String name);
+  String templateProblemFieldKind(String name, String kinds);
+  String templateProblemFieldSetting(String name, String settings);
+  String get templateProblemFieldChoice;
   String get newWhiteboardHere;
   String get newWhiteboardTitle;
   String get newWhiteboardDefault;
@@ -3474,6 +3669,9 @@ abstract base class Strings {
   String todoBlockProject(String name);
   String todoBlockContext(String name);
   String todoBlockTag(String name);
+
+  /// What a `view` block leaves out, in its head (#1599).
+  String viewNot(String what);
   String get todoBlockDueOverdue;
   String get todoBlockDueToday;
   String todoBlockDueWithin(int days);

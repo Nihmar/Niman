@@ -61,6 +61,16 @@ String templateProblemSentence(TemplateSyntaxError error) {
     TemplateProblem.unknownFilter => AppStrings.templateProblemUnknownFilter(
       name(0),
     ),
+    TemplateProblem.fieldEmpty => AppStrings.templateProblemFieldEmpty(name(0)),
+    TemplateProblem.fieldKind => AppStrings.templateProblemFieldKind(
+      name(0),
+      name(1),
+    ),
+    TemplateProblem.fieldSetting => AppStrings.templateProblemFieldSetting(
+      name(0),
+      name(1),
+    ),
+    TemplateProblem.fieldChoice => AppStrings.templateProblemFieldChoice,
   };
 }
 

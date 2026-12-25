@@ -312,6 +312,15 @@ final class NoteOps implements NoteOperations {
     (c) => c.copyWith(captureFolder: cleanCaptureFolder(folder)),
   );
 
+  @override
+  Future<String> get projectsFolder async =>
+      (await config.config).projectsFolder;
+
+  @override
+  Future<void> setProjectsFolder({required String folder}) => config.update(
+    (c) => c.copyWith(projectsFolder: cleanProjectsFolder(folder)),
+  );
+
   /// The colour a passage is highlighted in, the one last chosen (#626).
   @override
   Future<String> get highlightColour async =>

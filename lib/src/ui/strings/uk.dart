@@ -1982,6 +1982,12 @@ final class UkrainianStrings extends Strings {
   String get searchHelpDates =>
       'Змінено або створено: рік, місяць або день, з > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'нотатки за числом або датою у властивості, також 18..30';
+  @override
+  String get searchHelpSort =>
+      'у порядку властивості; з мінусом спершу найбільші';
+  @override
   String get searchHelpLinks => 'Має посилання на іншу нотатку';
   @override
   String get searchHelpType => 'Нотатки такого типу';
@@ -2750,6 +2756,9 @@ final class UkrainianStrings extends Strings {
       'зворотне посилання.';
   @override
   String get templateHelpFolderValueBody => 'Папка, куди йде нотатка.';
+  @override
+  String get templateHelpProjectBody =>
+      'Тека проєкту, у якому створюється нотатка; порожня поза проєктом.';
   @override
   String get templateHelpClipboardBody =>
       'Що в буфері обміну та виділено в редакторі, якщо нотатка почалася '
@@ -6388,6 +6397,289 @@ final class UkrainianStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'Вільна поверхня з карток і стрілок';
   @override
+  String get featureNameProjects => 'Проєкти';
+  @override
+  String get featureAboutProjects =>
+      'Романи та інша робота з власними видами нотаток';
+  @override
+  String get novelType => 'Роман';
+  @override
+  String get novelManuscript => 'Рукопис';
+  @override
+  String get novelScenes => 'Сцени';
+  @override
+  String get novelCharacters => 'Персонажі';
+  @override
+  String get novelWorld => 'Світ';
+  @override
+  String get novelScene => 'Сцена';
+  @override
+  String get novelCharacter => 'Персонаж';
+  @override
+  String get novelPlace => 'Місце';
+  @override
+  String get novelEvent => 'Подія';
+  @override
+  String get newProjectTitle => 'Новий проєкт';
+  @override
+  String get projectMakeFolder => 'Зробити цю теку проєктом';
+  @override
+  String get projectFolderTaken => 'Тут уже є щось із такою назвою';
+  @override
+  String get projectTypeEmpty => 'Порожній';
+  @override
+  String get projectTypeEmptyAbout => 'Нотатка проєкту й більше нічого';
+  @override
+  String get projectTypeNovelAbout =>
+      'Сцени, персонажі, місця, події та рукопис';
+  @override
+  String get projectTypeOwnAbout => 'З ваших шаблонів';
+  @override
+  String get projectWillCreate => 'Буде створено';
+  @override
+  String projectWordsOf(int words, int goal) => '$words з $goal слів';
+  @override
+  String get projectsEmpty => 'Проєктів ще немає';
+  @override
+  String get projectsEmptyHint =>
+      'Проєкт тримає разом нотатки однієї роботи: роман із його сценами, '
+      'персонажами та місцями';
+  @override
+  String get projectsFolderTitle => 'Тека проєктів';
+  @override
+  String get projectsFolderSubtitle => 'Нові проєкти';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Тип проєкту не має шаблону для „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Поля цього виду нотатки не вдається прочитати з шаблону';
+  @override
+  String get sheetOpenTemplate => 'Відкрити шаблон';
+  @override
+  String get manuscriptColumns => 'Стовпці';
+  @override
+  String get manuscriptList => 'Список';
+  @override
+  String get manuscriptFilter => 'Фільтрувати сцени';
+  @override
+  String get manuscriptOrder => 'Упорядкувати за';
+  @override
+  String get manuscriptGroup => 'Групувати за';
+  @override
+  String get manuscriptNoGroup => 'Без груп';
+  @override
+  String get manuscriptChapter => 'Розділ';
+  @override
+  String get manuscriptWords => 'Слова';
+  @override
+  String get manuscriptAddScene => 'Додати сцену';
+  @override
+  String get manuscriptSceneHint => 'Назва сцени';
+  @override
+  String get manuscriptAddChapter => 'Додати розділ';
+  @override
+  String get manuscriptChapterHint => 'Назва розділу';
+  @override
+  String get manuscriptDeleteChapter => 'Видалити розділ';
+  @override
+  String get manuscriptTakeOut => 'Вийняти з книги';
+  @override
+  String get manuscriptNotPlaced => 'Не розміщені';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Сцени проєкту, яких не називає жоден розділ';
+  @override
+  String get showManuscriptTooltip => 'Показати рукопис';
+  @override
+  String get whiteboardFromProject => 'З проєкту';
+  @override
+  String get whiteboardOnlyAbsent => 'Лише те, чого тут немає';
+  @override
+  String get whiteboardTurnInto => 'Перетворити на';
+  @override
+  String get whiteboardPlainNote => 'Звичайна нотатка';
+  @override
+  String get whiteboardLayOutScenes => 'Розкласти сцени за розділами';
+  @override
+  String get overviewLast => 'Продовжити звідси';
+  @override
+  String get overviewChecks => 'Потрібно впорядкувати';
+  @override
+  String get overviewCustomise => 'Налаштувати';
+  @override
+  String get viewNoProject => 'Ця нотатка не належить до жодного проєкту.';
+  @override
+  String get projectTypesTitle => 'Типи проєктів';
+  @override
+  String get projectTypesAbout =>
+      'Уже написані нотатки не переписуються: властивість, прибрана тут, '
+      'лишається в них.';
+  @override
+  String get projectKindAdd => 'Додати вид нотатки';
+  @override
+  String get fieldStoryDate => 'дата в історії';
+  @override
+  String get fieldPicture => 'зображення';
+  @override
+  String get fieldChoice => 'вибір';
+  @override
+  String get fieldLink => 'посилання на нотатку';
+  @override
+  String get fieldLinks => 'посилання на нотатки';
+  @override
+  String get fieldChoices => 'Значення, по одному в рядку';
+  @override
+  String get fieldLinkAny => 'Будь-яка нотатка';
+  @override
+  String get fieldShownIn => 'Показується також у';
+  @override
+  String get fieldRenameNotes => 'Перейменувати її й у нотатках?';
+  @override
+  String get projectPartOf => 'Частина проєкту';
+  @override
+  String get overviewMisplaced =>
+      'Частина самого себе або проєкту, якого немає';
+  @override
+  String get overviewLoose => 'Сцени поза розділами';
+  @override
+  String get overviewAlone => 'Персонажі без сцен';
+  @override
+  String get manuscriptSceneTitles => 'Назви сцен';
+  @override
+  String get manuscriptGone => 'Сцени без нотатки';
+  @override
+  String get storyRealCalendar => 'Справжній календар';
+  @override
+  String get storyNewCalendar => 'Новий календар';
+  @override
+  String get storyMainCalendar => 'Основний календар';
+  @override
+  String get storyMakeMain => 'Зробити основним календарем';
+  @override
+  String get storyOtherCalendar =>
+      'Спосіб читати й вводити дату: нотатки зберігають дату основного '
+      'календаря.';
+  @override
+  String get storyMonths => 'Місяці';
+  @override
+  String get storyAddMonth => 'Додати місяць';
+  @override
+  String get storyMonthBroken => 'Немає кількості днів';
+  @override
+  String get storyDays => 'Дні';
+  @override
+  String get storyWeek => 'Дні тижня';
+  @override
+  String get storyEra => 'Після року';
+  @override
+  String get storyEraBefore => 'До першого року';
+  @override
+  String get storyFirstDay => 'Його перший день припадає на';
+  @override
+  String get storySharedDay => 'Вказати спільний день';
+  @override
+  String get storySameDays => 'Ті самі дні в обох';
+  @override
+  String get storyTime => 'Час';
+  @override
+  String get storyOutside => 'Дати, яких немає в календарі';
+  @override
+  String get storyDatesMoved => 'Ці дати означали б інший день';
+  @override
+  String get storyDatesLeave => 'Залишити дати';
+  @override
+  String get storyDatesMove => 'Перенести дати';
+  @override
+  String get timelineTitle => 'Стрічка часу';
+  @override
+  String get timelineChronology => 'Хронологія';
+  @override
+  String get timelinePlot => 'Сюжет';
+  @override
+  String get timelineCompact => 'Стисло';
+  @override
+  String get timelineToScale => 'У масштабі';
+  @override
+  String get timelineOutOfOrder => 'Розказано поза порядком';
+  @override
+  String get timelineNoDate => 'Без дати';
+  @override
+  String get timelineAbout =>
+      'Дайте сцені або події дату, і вона буде тут, у порядку, у якому все '
+      'відбувається.';
+  @override
+  String get timelineChanged =>
+      'Не виконано: нотатка змінилася. Спробуйте ще раз.';
+  @override
+  String get timelineBoth => 'Хронологія і сюжет';
+  @override
+  String get timelinePresent => 'Присутній';
+  @override
+  String get timelineTwice => 'У двох сценах одночасно';
+  @override
+  String get timelineSetTime => 'Указати час';
+  @override
+  String get timelineRows => 'Рядки…';
+  @override
+  String get timelineAllRows => 'Усі';
+  @override
+  String get novelUntil => 'До';
+  @override
+  String get novelWhen => 'Коли';
+  @override
+  String get novelPov => 'Точка зору';
+  @override
+  String get novelStatus => 'Стан';
+  @override
+  String get novelPortrait => 'Портрет';
+  @override
+  String get novelRole => 'Роль';
+  @override
+  String get novelAge => 'Вік';
+  @override
+  String get novelBorn => 'Народження';
+  @override
+  String get novelHome => 'Живе в';
+  @override
+  String get novelWants => 'Хоче';
+  @override
+  String get novelFears => 'Боїться';
+  @override
+  String get novelTies => 'Зв’язки';
+  @override
+  String get novelPicture => 'Зображення';
+  @override
+  String get novelIdea => 'Ідея';
+  @override
+  String get novelDraft => 'Чернетка';
+  @override
+  String get novelRevision => 'Редагування';
+  @override
+  String get novelDone => 'Готово';
+  @override
+  String get novelProtagonist => 'Протагоніст';
+  @override
+  String get novelAlly => 'Союзник';
+  @override
+  String get novelAntagonist => 'Антагоніст';
+  @override
+  String get novelSpeaks => 'Як говорить';
+  @override
+  String get novelChanges => 'Що змінюється';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” потребує під собою налаштувань, наприклад label: Ім’я';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'невідомий вид поля „$name”; види: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'невідоме налаштування „$name”; поле має: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: потребує списку, наприклад [a, b]';
+  @override
   String get newWhiteboardHere => 'Нова дошка тут';
   @override
   String get newWhiteboardTitle => 'Нова дошка';
@@ -6672,6 +6964,8 @@ final class UkrainianStrings extends Strings {
   String todoBlockContext(String name) => 'контекст $name';
   @override
   String todoBlockTag(String name) => 'тег $name';
+  @override
+  String viewNot(String what) => 'не $what';
   @override
   String get todoBlockDueOverdue => 'прострочені';
   @override

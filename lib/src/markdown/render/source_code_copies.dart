@@ -24,7 +24,7 @@ final class SourceCodeCopies {
   new({
     required this._buffer,
     required this._live,
-    required this._drawsTodo,
+    required this._drawsFence,
     required this._styler,
     required this._noteBox,
     required this._scroll,
@@ -45,7 +45,7 @@ final class SourceCodeCopies {
   final bool Function() _live;
 
   /// Whether a `todo` fence is drawn as its list here.
-  final bool Function() _drawsTodo;
+  final bool Function(String language) _drawsFence;
 
   /// The colours, whose blocks say where the fences are.
   final SourceStyler? Function() _styler;
@@ -96,9 +96,6 @@ final class SourceCodeCopies {
   /// The buttons, in [overlayContext]'s overlay.
   Widget build(BuildContext overlayContext) {
     const nothing = SizedBox.shrink();
-    // A `todo` fence is drawn as its list, like a diagram, where the tasks are
-    // at hand: no code to copy.
-    final drawsTodo = _drawsTodo();
     final styler = _styler();
     final note = _noteBox();
     final scroll = _scroll();
@@ -138,9 +135,11 @@ final class SourceCodeCopies {
         continue;
       }
       final info = block.fenceInfo?.toLowerCase();
+      // A `todo` or a `view` fence is drawn as what it asks for, like a
+      // diagram, where that is at hand: no code to copy.
       if (block.kind == BlockKind.fencedCode &&
           info != 'mermaid' &&
-          !(info == 'todo' && drawsTodo)) {
+          !(info != null && _drawsFence(info))) {
         final lastBox = _lineBox(block.endLine - 1);
         final end = lastBox.top + lastBox.height - topInset;
         final y =

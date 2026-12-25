@@ -1967,6 +1967,12 @@ final class GermanStrings extends Strings {
   String get searchHelpDates =>
       'Geändert oder erstellt: Jahr, Monat oder Tag, mit > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'Notizen nach der Zahl oder dem Datum einer Eigenschaft, auch 18..30';
+  @override
+  String get searchHelpSort =>
+      'in der Reihenfolge einer Eigenschaft; mit Minus die größten zuerst';
+  @override
   String get searchHelpLinks => 'Hat einen Link auf eine andere Notiz';
   @override
   String get searchHelpType => 'Notizen dieser Art';
@@ -2757,6 +2763,10 @@ final class GermanStrings extends Strings {
   @override
   String get templateHelpFolderValueBody =>
       'Der Ordner, in dem die Notiz gelandet ist.';
+  @override
+  String get templateHelpProjectBody =>
+      'Der Ordner des Projekts, in dem die Notiz entsteht; außerhalb eines '
+      'Projekts leer.';
   @override
   String get templateHelpClipboardBody =>
       'Was in der Zwischenablage liegt, und die Editor-Auswahl, wenn die '
@@ -6453,6 +6463,291 @@ final class GermanStrings extends Strings {
   String get featureAboutWhiteboards =>
       'Eine freie Fläche aus Karten und Pfeilen';
   @override
+  String get featureNameProjects => 'Projekte';
+  @override
+  String get featureAboutProjects =>
+      'Romane und andere Arbeiten mit eigenen Notizarten';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Manuskript';
+  @override
+  String get novelScenes => 'Szenen';
+  @override
+  String get novelCharacters => 'Figuren';
+  @override
+  String get novelWorld => 'Welt';
+  @override
+  String get novelScene => 'Szene';
+  @override
+  String get novelCharacter => 'Figur';
+  @override
+  String get novelPlace => 'Ort';
+  @override
+  String get novelEvent => 'Ereignis';
+  @override
+  String get newProjectTitle => 'Neues Projekt';
+  @override
+  String get projectMakeFolder => 'Diesen Ordner zum Projekt machen';
+  @override
+  String get projectFolderTaken => 'Hier gibt es schon etwas mit diesem Namen';
+  @override
+  String get projectTypeEmpty => 'Leer';
+  @override
+  String get projectTypeEmptyAbout => 'Eine Projektnotiz und sonst nichts';
+  @override
+  String get projectTypeNovelAbout =>
+      'Szenen, Figuren, Orte, Ereignisse und ein Manuskript';
+  @override
+  String get projectTypeOwnAbout => 'Aus deinen eigenen Vorlagen';
+  @override
+  String get projectWillCreate => 'Das wird erstellt';
+  @override
+  String projectWordsOf(int words, int goal) => '$words von $goal Wörtern';
+  @override
+  String get projectsEmpty => 'Noch keine Projekte';
+  @override
+  String get projectsEmptyHint =>
+      'Ein Projekt hält die Notizen einer Arbeit zusammen: einen Roman mit '
+      'seinen Szenen, Figuren und Orten';
+  @override
+  String get projectsFolderTitle => 'Ordner für Projekte';
+  @override
+  String get projectsFolderSubtitle => 'Neue Projekte';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Der Projekttyp hat keine Vorlage für „$kind“';
+  @override
+  String get sheetBrokenTemplate =>
+      'Die Felder dieser Art von Notiz lassen sich aus ihrer Vorlage nicht '
+      'lesen';
+  @override
+  String get sheetOpenTemplate => 'Vorlage öffnen';
+  @override
+  String get manuscriptColumns => 'Spalten';
+  @override
+  String get manuscriptList => 'Liste';
+  @override
+  String get manuscriptFilter => 'Szenen filtern';
+  @override
+  String get manuscriptOrder => 'Sortieren nach';
+  @override
+  String get manuscriptGroup => 'Gruppieren nach';
+  @override
+  String get manuscriptNoGroup => 'Keine Gruppen';
+  @override
+  String get manuscriptChapter => 'Kapitel';
+  @override
+  String get manuscriptWords => 'Wörter';
+  @override
+  String get manuscriptAddScene => 'Szene hinzufügen';
+  @override
+  String get manuscriptSceneHint => 'Titel der Szene';
+  @override
+  String get manuscriptAddChapter => 'Kapitel hinzufügen';
+  @override
+  String get manuscriptChapterHint => 'Titel des Kapitels';
+  @override
+  String get manuscriptDeleteChapter => 'Kapitel löschen';
+  @override
+  String get manuscriptTakeOut => 'Aus dem Buch nehmen';
+  @override
+  String get manuscriptNotPlaced => 'Nicht eingeordnet';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Szenen des Projekts, die kein Kapitel nennt';
+  @override
+  String get showManuscriptTooltip => 'Manuskript zeigen';
+  @override
+  String get whiteboardFromProject => 'Aus dem Projekt';
+  @override
+  String get whiteboardOnlyAbsent => 'Nur was hier fehlt';
+  @override
+  String get whiteboardTurnInto => 'Umwandeln in';
+  @override
+  String get whiteboardPlainNote => 'Einfache Notiz';
+  @override
+  String get whiteboardLayOutScenes => 'Szenen nach Kapiteln anordnen';
+  @override
+  String get overviewLast => 'Hier weitermachen';
+  @override
+  String get overviewChecks => 'Zu klären';
+  @override
+  String get overviewCustomise => 'Anpassen';
+  @override
+  String get viewNoProject => 'Diese Notiz gehört zu keinem Projekt.';
+  @override
+  String get projectTypesTitle => 'Projekttypen';
+  @override
+  String get projectTypesAbout =>
+      'Schon geschriebene Notizen werden nicht umgeschrieben: Eine hier '
+      'entfernte Eigenschaft bleibt in ihnen.';
+  @override
+  String get projectKindAdd => 'Notizart hinzufügen';
+  @override
+  String get fieldStoryDate => 'Datum der Geschichte';
+  @override
+  String get fieldPicture => 'Bild';
+  @override
+  String get fieldChoice => 'Auswahl';
+  @override
+  String get fieldLink => 'Link zu einer Notiz';
+  @override
+  String get fieldLinks => 'Links zu Notizen';
+  @override
+  String get fieldChoices => 'Werte, einer pro Zeile';
+  @override
+  String get fieldLinkAny => 'Jede Notiz';
+  @override
+  String get fieldShownIn => 'Auch angezeigt in';
+  @override
+  String get fieldRenameNotes => 'Auch in den Notizen umbenennen?';
+  @override
+  String get projectPartOf => 'Teil von';
+  @override
+  String get overviewMisplaced =>
+      'Teil von sich selbst oder von einem Projekt, das es nicht gibt';
+  @override
+  String get overviewLoose => 'Szenen in keinem Kapitel';
+  @override
+  String get overviewAlone => 'Figuren in keiner Szene';
+  @override
+  String get manuscriptSceneTitles => 'Szenentitel';
+  @override
+  String get manuscriptGone => 'Szenen ohne Notiz';
+  @override
+  String get storyRealCalendar => 'Realer Kalender';
+  @override
+  String get storyNewCalendar => 'Neuer Kalender';
+  @override
+  String get storyMainCalendar => 'Hauptkalender';
+  @override
+  String get storyMakeMain => 'Zum Hauptkalender machen';
+  @override
+  String get storyOtherCalendar =>
+      'Eine Art, ein Datum zu lesen und einzugeben: Die Notizen behalten das '
+      'des Hauptkalenders.';
+  @override
+  String get storyMonths => 'Monate';
+  @override
+  String get storyAddMonth => 'Monat hinzufügen';
+  @override
+  String get storyMonthBroken => 'Anzahl der Tage fehlt';
+  @override
+  String get storyDays => 'Tage';
+  @override
+  String get storyWeek => 'Wochentage';
+  @override
+  String get storyEra => 'Nach dem Jahr';
+  @override
+  String get storyEraBefore => 'Vor dem ersten Jahr';
+  @override
+  String get storyFirstDay => 'Sein erster Tag fällt auf';
+  @override
+  String get storySharedDay => 'Einen gemeinsamen Tag angeben';
+  @override
+  String get storySameDays => 'Dieselben Tage in beiden';
+  @override
+  String get storyTime => 'Uhrzeit';
+  @override
+  String get storyOutside => 'Daten, die es im Kalender nicht gibt';
+  @override
+  String get storyDatesMoved =>
+      'Diese Daten würden einen anderen Tag bezeichnen';
+  @override
+  String get storyDatesLeave => 'Daten lassen';
+  @override
+  String get storyDatesMove => 'Daten verschieben';
+  @override
+  String get timelineTitle => 'Zeitachse';
+  @override
+  String get timelineChronology => 'Chronologie';
+  @override
+  String get timelinePlot => 'Handlung';
+  @override
+  String get timelineCompact => 'Kompakt';
+  @override
+  String get timelineToScale => 'Maßstäblich';
+  @override
+  String get timelineOutOfOrder => 'Außer der Reihe erzählt';
+  @override
+  String get timelineNoDate => 'Ohne Datum';
+  @override
+  String get timelineAbout =>
+      'Gib einer Szene oder einem Ereignis ein Datum, und es steht hier, in '
+      'der Reihenfolge des Geschehens.';
+  @override
+  String get timelineChanged =>
+      'Nicht ausgeführt: Die Notiz hat sich geändert. Versuche es erneut.';
+  @override
+  String get timelineBoth => 'Chronologie und Handlung';
+  @override
+  String get timelinePresent => 'Anwesend';
+  @override
+  String get timelineTwice => 'In zwei Szenen zugleich';
+  @override
+  String get timelineSetTime => 'Uhrzeit festlegen';
+  @override
+  String get timelineRows => 'Zeilen…';
+  @override
+  String get timelineAllRows => 'Alle';
+  @override
+  String get novelUntil => 'Bis';
+  @override
+  String get novelWhen => 'Wann';
+  @override
+  String get novelPov => 'Perspektive';
+  @override
+  String get novelStatus => 'Status';
+  @override
+  String get novelPortrait => 'Porträt';
+  @override
+  String get novelRole => 'Rolle';
+  @override
+  String get novelAge => 'Alter';
+  @override
+  String get novelBorn => 'Geboren';
+  @override
+  String get novelHome => 'Lebt in';
+  @override
+  String get novelWants => 'Will';
+  @override
+  String get novelFears => 'Fürchtet';
+  @override
+  String get novelTies => 'Beziehungen';
+  @override
+  String get novelPicture => 'Bild';
+  @override
+  String get novelIdea => 'Idee';
+  @override
+  String get novelDraft => 'Entwurf';
+  @override
+  String get novelRevision => 'Überarbeitung';
+  @override
+  String get novelDone => 'Fertig';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Verbündeter';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Sprechweise';
+  @override
+  String get novelChanges => 'Was sich ändert';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name“ braucht darunter eigene Einstellungen, etwa label: Name';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'unbekannte Feldart „$name“; die Arten sind: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'unbekannte Einstellung „$name“; ein Feld hat: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: braucht eine Liste, etwa [a, b]';
+  @override
   String get newWhiteboardHere => 'Neues Whiteboard hier';
   @override
   String get newWhiteboardTitle => 'Neues Whiteboard';
@@ -6748,6 +7043,8 @@ final class GermanStrings extends Strings {
   String todoBlockContext(String name) => 'Kontext $name';
   @override
   String todoBlockTag(String name) => 'Tag $name';
+  @override
+  String viewNot(String what) => 'nicht $what';
   @override
   String get todoBlockDueOverdue => 'überfällig';
   @override

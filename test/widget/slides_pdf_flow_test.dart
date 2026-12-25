@@ -89,7 +89,7 @@ void main() {
               linkSource,
               whiteboards,
               isCancelled,
-              todoBlocks = const {},
+              fences = const {},
               kanban = false,
               held,
             }) async => (
@@ -119,7 +119,7 @@ void main() {
       },
       saveOpen: () async {},
       linkSource: () => null,
-      todoBlocks: null,
+      fences: null,
       reveal: (_) {},
     );
     await tester.pumpWidget(

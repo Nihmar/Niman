@@ -1906,6 +1906,11 @@ final class LatvianStrings extends Strings {
   String get searchHelpDates =>
       'Mainīts vai izveidots: gads, mēnesis vai diena, ar > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'piezīmes pēc īpašības skaitļa vai datuma, arī 18..30';
+  @override
+  String get searchHelpSort => 'īpašības secībā; ar mīnusu lielākās vispirms';
+  @override
   String get searchHelpLinks => 'Ir saite uz citu piezīmi';
   @override
   String get searchHelpType => 'Šāda veida piezīmes';
@@ -2670,6 +2675,9 @@ final class LatvianStrings extends Strings {
       'kā atpakaļsaite.';
   @override
   String get templateHelpFolderValueBody => 'Katalogs, kurā piezīme nonāk.';
+  @override
+  String get templateHelpProjectBody =>
+      'Tā projekta mape, kurā piezīme tiek izveidota; ārpus projekta tukša.';
   @override
   String get templateHelpClipboardBody =>
       'Kas ir starpliktuvē un kas ir izvēlēts redaktorā, ja piezīme sāka '
@@ -6275,6 +6283,287 @@ final class LatvianStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'Brīva virsma ar kartītēm un bultiņām';
   @override
+  String get featureNameProjects => 'Projekti';
+  @override
+  String get featureAboutProjects =>
+      'Romāni un citi darbi ar saviem piezīmju veidiem';
+  @override
+  String get novelType => 'Romāns';
+  @override
+  String get novelManuscript => 'Manuskripts';
+  @override
+  String get novelScenes => 'Ainas';
+  @override
+  String get novelCharacters => 'Tēli';
+  @override
+  String get novelWorld => 'Pasaule';
+  @override
+  String get novelScene => 'Aina';
+  @override
+  String get novelCharacter => 'Tēls';
+  @override
+  String get novelPlace => 'Vieta';
+  @override
+  String get novelEvent => 'Notikums';
+  @override
+  String get newProjectTitle => 'Jauns projekts';
+  @override
+  String get projectMakeFolder => 'Pārvērst šo mapi par projektu';
+  @override
+  String get projectFolderTaken => 'Šeit jau ir kaut kas ar šādu nosaukumu';
+  @override
+  String get projectTypeEmpty => 'Tukšs';
+  @override
+  String get projectTypeEmptyAbout => 'Projekta piezīme un nekas cits';
+  @override
+  String get projectTypeNovelAbout =>
+      'Ainas, tēli, vietas, notikumi un manuskripts';
+  @override
+  String get projectTypeOwnAbout => 'No jūsu veidnēm';
+  @override
+  String get projectWillCreate => 'Tiks izveidots';
+  @override
+  String projectWordsOf(int words, int goal) => '$words no $goal vārdiem';
+  @override
+  String get projectsEmpty => 'Projektu vēl nav';
+  @override
+  String get projectsEmptyHint =>
+      'Projekts tur kopā viena darba piezīmes: romānu ar tā ainām, tēliem un '
+      'vietām';
+  @override
+  String get projectsFolderTitle => 'Projektu mape';
+  @override
+  String get projectsFolderSubtitle => 'Jaunie projekti';
+  @override
+  String sheetNoTemplate(String kind) => 'Projekta tipam nav veidnes: „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Šāda veida piezīmes laukus nevar nolasīt no tās veidnes';
+  @override
+  String get sheetOpenTemplate => 'Atvērt veidni';
+  @override
+  String get manuscriptColumns => 'Kolonnas';
+  @override
+  String get manuscriptList => 'Saraksts';
+  @override
+  String get manuscriptFilter => 'Filtrēt ainas';
+  @override
+  String get manuscriptOrder => 'Kārtot pēc';
+  @override
+  String get manuscriptGroup => 'Grupēt pēc';
+  @override
+  String get manuscriptNoGroup => 'Bez grupām';
+  @override
+  String get manuscriptChapter => 'Nodaļa';
+  @override
+  String get manuscriptWords => 'Vārdi';
+  @override
+  String get manuscriptAddScene => 'Pievienot ainu';
+  @override
+  String get manuscriptSceneHint => 'Ainas nosaukums';
+  @override
+  String get manuscriptAddChapter => 'Pievienot nodaļu';
+  @override
+  String get manuscriptChapterHint => 'Nodaļas nosaukums';
+  @override
+  String get manuscriptDeleteChapter => 'Dzēst nodaļu';
+  @override
+  String get manuscriptTakeOut => 'Izņemt no grāmatas';
+  @override
+  String get manuscriptNotPlaced => 'Nav ievietotas';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projekta ainas, ko nemin neviena nodaļa';
+  @override
+  String get showManuscriptTooltip => 'Rādīt manuskriptu';
+  @override
+  String get whiteboardFromProject => 'No projekta';
+  @override
+  String get whiteboardOnlyAbsent => 'Tikai tas, kā šeit nav';
+  @override
+  String get whiteboardTurnInto => 'Pārvērst par';
+  @override
+  String get whiteboardPlainNote => 'Parasta piezīme';
+  @override
+  String get whiteboardLayOutScenes => 'Izkārtot ainas pa nodaļām';
+  @override
+  String get overviewLast => 'Turpināt no šejienes';
+  @override
+  String get overviewChecks => 'Jāsakārto';
+  @override
+  String get overviewCustomise => 'Pielāgot';
+  @override
+  String get viewNoProject => 'Šī piezīme nav nevienā projektā.';
+  @override
+  String get projectTypesTitle => 'Projektu veidi';
+  @override
+  String get projectTypesAbout =>
+      'Jau uzrakstītās piezīmes netiek pārrakstītas: šeit noņemta īpašība '
+      'tajās paliek.';
+  @override
+  String get projectKindAdd => 'Pievienot piezīmes veidu';
+  @override
+  String get fieldStoryDate => 'stāsta datums';
+  @override
+  String get fieldPicture => 'attēls';
+  @override
+  String get fieldChoice => 'izvēle';
+  @override
+  String get fieldLink => 'saite uz piezīmi';
+  @override
+  String get fieldLinks => 'saites uz piezīmēm';
+  @override
+  String get fieldChoices => 'Vērtības, pa vienai rindā';
+  @override
+  String get fieldLinkAny => 'Jebkura piezīme';
+  @override
+  String get fieldShownIn => 'Rāda arī';
+  @override
+  String get fieldRenameNotes => 'Vai pārdēvēt to arī piezīmēs?';
+  @override
+  String get projectPartOf => 'Daļa no';
+  @override
+  String get overviewMisplaced =>
+      'Daļa no sevis paša vai no projekta, kura nav';
+  @override
+  String get overviewLoose => 'Ainas ārpus nodaļām';
+  @override
+  String get overviewAlone => 'Tēli bez ainas';
+  @override
+  String get manuscriptSceneTitles => 'Ainu virsraksti';
+  @override
+  String get manuscriptGone => 'Ainas bez piezīmes';
+  @override
+  String get storyRealCalendar => 'Īstais kalendārs';
+  @override
+  String get storyNewCalendar => 'Jauns kalendārs';
+  @override
+  String get storyMainCalendar => 'Galvenais kalendārs';
+  @override
+  String get storyMakeMain => 'Padarīt par galveno kalendāru';
+  @override
+  String get storyOtherCalendar =>
+      'Veids, kā lasīt un rakstīt datumu: piezīmes patur galvenā kalendāra '
+      'datumu.';
+  @override
+  String get storyMonths => 'Mēneši';
+  @override
+  String get storyAddMonth => 'Pievienot mēnesi';
+  @override
+  String get storyMonthBroken => 'Trūkst dienu skaita';
+  @override
+  String get storyDays => 'Dienas';
+  @override
+  String get storyWeek => 'Nedēļas dienas';
+  @override
+  String get storyEra => 'Aiz gada';
+  @override
+  String get storyEraBefore => 'Pirms pirmā gada';
+  @override
+  String get storyFirstDay => 'Tā pirmā diena ir';
+  @override
+  String get storySharedDay => 'Norādīt kopīgu dienu';
+  @override
+  String get storySameDays => 'Tās pašas dienas abos';
+  @override
+  String get storyTime => 'Laiks';
+  @override
+  String get storyOutside => 'Datumi, kuru kalendārā nav';
+  @override
+  String get storyDatesMoved => 'Šie datumi nozīmētu citu dienu';
+  @override
+  String get storyDatesLeave => 'Atstāt datumus';
+  @override
+  String get storyDatesMove => 'Pārcelt datumus';
+  @override
+  String get timelineTitle => 'Laika līnija';
+  @override
+  String get timelineChronology => 'Hronoloģija';
+  @override
+  String get timelinePlot => 'Sižets';
+  @override
+  String get timelineCompact => 'Kompakti';
+  @override
+  String get timelineToScale => 'Mērogā';
+  @override
+  String get timelineOutOfOrder => 'Stāstīta ārpus kārtas';
+  @override
+  String get timelineNoDate => 'Bez datuma';
+  @override
+  String get timelineAbout =>
+      'Piešķir ainai vai notikumam datumu, un tas būs šeit, notikumu secībā.';
+  @override
+  String get timelineChanged =>
+      'Nav izdarīts: piezīme ir mainījusies. Mēģini vēlreiz.';
+  @override
+  String get timelineBoth => 'Hronoloģija un sižets';
+  @override
+  String get timelinePresent => 'Klāt';
+  @override
+  String get timelineTwice => 'Divās ainās vienlaikus';
+  @override
+  String get timelineSetTime => 'Norādīt laiku';
+  @override
+  String get timelineRows => 'Rindas…';
+  @override
+  String get timelineAllRows => 'Visas';
+  @override
+  String get novelUntil => 'Līdz';
+  @override
+  String get novelWhen => 'Kad';
+  @override
+  String get novelPov => 'Skatpunkts';
+  @override
+  String get novelStatus => 'Statuss';
+  @override
+  String get novelPortrait => 'Portrets';
+  @override
+  String get novelRole => 'Loma';
+  @override
+  String get novelAge => 'Vecums';
+  @override
+  String get novelBorn => 'Dzimšana';
+  @override
+  String get novelHome => 'Dzīvesvieta';
+  @override
+  String get novelWants => 'Vēlas';
+  @override
+  String get novelFears => 'Baidās no';
+  @override
+  String get novelTies => 'Saites';
+  @override
+  String get novelPicture => 'Attēls';
+  @override
+  String get novelIdea => 'Ideja';
+  @override
+  String get novelDraft => 'Melnraksts';
+  @override
+  String get novelRevision => 'Pārstrāde';
+  @override
+  String get novelDone => 'Pabeigta';
+  @override
+  String get novelProtagonist => 'Galvenais varonis';
+  @override
+  String get novelAlly => 'Sabiedrotais';
+  @override
+  String get novelAntagonist => 'Pretinieks';
+  @override
+  String get novelSpeaks => 'Runas veids';
+  @override
+  String get novelChanges => 'Kas mainās';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” zem sevis vajag savus iestatījumus, piemēram, label: Vārds';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'nezināms lauka veids „$name”; veidi ir: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'nezināms iestatījums „$name”; laukam ir: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: vajag sarakstu, piemēram, [a, b]';
+  @override
   String get newWhiteboardHere => 'Jauna tāfele šeit';
   @override
   String get newWhiteboardTitle => 'Jauna tāfele';
@@ -6565,6 +6854,8 @@ final class LatvianStrings extends Strings {
   String todoBlockContext(String name) => 'konteksts $name';
   @override
   String todoBlockTag(String name) => 'birka $name';
+  @override
+  String viewNot(String what) => 'nav $what';
   @override
   String get todoBlockDueOverdue => 'nokavēti';
   @override

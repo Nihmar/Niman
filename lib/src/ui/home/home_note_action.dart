@@ -117,6 +117,7 @@ Future<void> makeHomeNote(
   final surroundings = await templates.surroundingsOf(
     template,
     templateAnswers,
+    from: action.folder,
   );
   if (!context.mounted) return;
   // A folder the action names wins over everything; without one the note

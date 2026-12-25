@@ -4,6 +4,7 @@ library;
 import 'package:niman/src/links/link_definitions.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/links/property_links.dart';
 import 'package:niman/src/links/resolver.dart';
 
 /// The links with a heading in [texts], all written in the file at [from],
@@ -30,6 +31,11 @@ Future<Set<(String, bool)>> headingLinksNaming(
       };
       if (!named) continue;
       final query = linkQueryOf(link, from);
+      if (query != null) asked.add(query);
+    }
+    for (final link in propertyLinksOf(text)) {
+      if (link.kind.filesOnly) continue;
+      final query = fileQueryOf(link.target, link.kind, from);
       if (query != null) asked.add(query);
     }
   }

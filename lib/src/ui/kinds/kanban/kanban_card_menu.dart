@@ -16,6 +16,7 @@ final class KanbanCardMenu extends StatelessWidget {
     required this.canMove,
     required this.onMove,
     required this.onDelete,
+    this.deleteLabel,
     super.key,
   });
 
@@ -30,6 +31,9 @@ final class KanbanCardMenu extends StatelessWidget {
 
   /// Deletes the card.
   final VoidCallback onDelete;
+
+  /// What deleting it is called, when it is not that.
+  final String? deleteLabel;
 
   /// The label of a move.
   static String label(KanbanDirection direction) => switch (direction) {
@@ -69,7 +73,7 @@ final class KanbanCardMenu extends StatelessWidget {
           ),
           onPressed: onDelete,
           child: Text(
-            AppStrings.actionDelete,
+            deleteLabel ?? AppStrings.actionDelete,
             style: TextStyle(color: scheme.error),
           ),
         ),

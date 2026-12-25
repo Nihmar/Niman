@@ -1939,6 +1939,12 @@ final class SlovenianStrings extends Strings {
   String get searchHelpDates =>
       'Spremenjeno ali ustvarjeno: leto, mesec ali dan, z > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'zapiski po številu ali datumu v lastnosti, tudi 18..30';
+  @override
+  String get searchHelpSort =>
+      'po vrstnem redu lastnosti; z minusom najprej največji';
+  @override
   String get searchHelpLinks => 'Ima povezavo na drug zapisek';
   @override
   String get searchHelpType => 'Zapiski te vrste';
@@ -2700,6 +2706,9 @@ final class SlovenianStrings extends Strings {
       '[[{{parent}}]] kot povratno povezavo.';
   @override
   String get templateHelpFolderValueBody => 'Mapa, v katero opomba pride.';
+  @override
+  String get templateHelpProjectBody =>
+      'Mapa projekta, v katerem nastane zapisek; zunaj projekta prazna.';
   @override
   String get templateHelpClipboardBody =>
       'Kaj je na odjeki in izbor v urejevalniku, ko je opomba začela od tam.';
@@ -6336,6 +6345,287 @@ final class SlovenianStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'Prosta površina kartic in puščic';
   @override
+  String get featureNameProjects => 'Projekti';
+  @override
+  String get featureAboutProjects =>
+      'Romani in druga dela z lastnimi vrstami zapiskov';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Rokopis';
+  @override
+  String get novelScenes => 'Prizori';
+  @override
+  String get novelCharacters => 'Liki';
+  @override
+  String get novelWorld => 'Svet';
+  @override
+  String get novelScene => 'Prizor';
+  @override
+  String get novelCharacter => 'Lik';
+  @override
+  String get novelPlace => 'Kraj';
+  @override
+  String get novelEvent => 'Dogodek';
+  @override
+  String get newProjectTitle => 'Nov projekt';
+  @override
+  String get projectMakeFolder => 'Spremeni to mapo v projekt';
+  @override
+  String get projectFolderTaken => 'Tu že obstaja nekaj s tem imenom';
+  @override
+  String get projectTypeEmpty => 'Prazen';
+  @override
+  String get projectTypeEmptyAbout => 'Zapisek projekta in nič drugega';
+  @override
+  String get projectTypeNovelAbout =>
+      'Prizori, liki, kraji, dogodki in rokopis';
+  @override
+  String get projectTypeOwnAbout => 'Iz vaših predlog';
+  @override
+  String get projectWillCreate => 'Ustvarjeno bo';
+  @override
+  String projectWordsOf(int words, int goal) => '$words od $goal besed';
+  @override
+  String get projectsEmpty => 'Projektov še ni';
+  @override
+  String get projectsEmptyHint =>
+      'Projekt drži skupaj zapiske enega dela: roman s prizori, liki in kraji';
+  @override
+  String get projectsFolderTitle => 'Mapa za projekte';
+  @override
+  String get projectsFolderSubtitle => 'Novi projekti';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Vrsta projekta nima predloge za „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Polj te vrste zapiska ni mogoče prebrati iz predloge';
+  @override
+  String get sheetOpenTemplate => 'Odpri predlogo';
+  @override
+  String get manuscriptColumns => 'Stolpci';
+  @override
+  String get manuscriptList => 'Seznam';
+  @override
+  String get manuscriptFilter => 'Filtriraj prizore';
+  @override
+  String get manuscriptOrder => 'Razvrsti po';
+  @override
+  String get manuscriptGroup => 'Združi po';
+  @override
+  String get manuscriptNoGroup => 'Brez skupin';
+  @override
+  String get manuscriptChapter => 'Poglavje';
+  @override
+  String get manuscriptWords => 'Besede';
+  @override
+  String get manuscriptAddScene => 'Dodaj prizor';
+  @override
+  String get manuscriptSceneHint => 'Naslov prizora';
+  @override
+  String get manuscriptAddChapter => 'Dodaj poglavje';
+  @override
+  String get manuscriptChapterHint => 'Naslov poglavja';
+  @override
+  String get manuscriptDeleteChapter => 'Izbriši poglavje';
+  @override
+  String get manuscriptTakeOut => 'Vzemi iz knjige';
+  @override
+  String get manuscriptNotPlaced => 'Neumeščeni';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Prizori projekta, ki jih ne navaja nobeno poglavje';
+  @override
+  String get showManuscriptTooltip => 'Pokaži rokopis';
+  @override
+  String get whiteboardFromProject => 'Iz projekta';
+  @override
+  String get whiteboardOnlyAbsent => 'Samo tisto, česar tu ni';
+  @override
+  String get whiteboardTurnInto => 'Spremeni v';
+  @override
+  String get whiteboardPlainNote => 'Navadna opomba';
+  @override
+  String get whiteboardLayOutScenes => 'Razporedi prizore po poglavjih';
+  @override
+  String get overviewLast => 'Nadaljuj od tukaj';
+  @override
+  String get overviewChecks => 'Za urediti';
+  @override
+  String get overviewCustomise => 'Prilagodi';
+  @override
+  String get viewNoProject => 'Ta zapisek ni v nobenem projektu.';
+  @override
+  String get projectTypesTitle => 'Vrste projektov';
+  @override
+  String get projectTypesAbout =>
+      'Že napisani zapiski se ne prepišejo: lastnost, odstranjena tukaj, v '
+      'njih ostane.';
+  @override
+  String get projectKindAdd => 'Dodaj vrsto zapiska';
+  @override
+  String get fieldStoryDate => 'datum v zgodbi';
+  @override
+  String get fieldPicture => 'slika';
+  @override
+  String get fieldChoice => 'izbira';
+  @override
+  String get fieldLink => 'povezava do zapiska';
+  @override
+  String get fieldLinks => 'povezave do zapiskov';
+  @override
+  String get fieldChoices => 'Vrednosti, ena na vrstico';
+  @override
+  String get fieldLinkAny => 'Kateri koli zapisek';
+  @override
+  String get fieldShownIn => 'Prikazana tudi v';
+  @override
+  String get fieldRenameNotes => 'Jo preimenujem tudi v zapiskih?';
+  @override
+  String get projectPartOf => 'Del projekta';
+  @override
+  String get overviewMisplaced => 'Del samega sebe ali projekta, ki ga ni';
+  @override
+  String get overviewLoose => 'Prizori zunaj poglavij';
+  @override
+  String get overviewAlone => 'Liki brez prizora';
+  @override
+  String get manuscriptSceneTitles => 'Naslovi prizorov';
+  @override
+  String get manuscriptGone => 'Prizori brez zapiska';
+  @override
+  String get storyRealCalendar => 'Pravi koledar';
+  @override
+  String get storyNewCalendar => 'Nov koledar';
+  @override
+  String get storyMainCalendar => 'Glavni koledar';
+  @override
+  String get storyMakeMain => 'Nastavi kot glavni koledar';
+  @override
+  String get storyOtherCalendar =>
+      'Način za branje in vnos datuma: zapiski ohranijo datum glavnega '
+      'koledarja.';
+  @override
+  String get storyMonths => 'Meseci';
+  @override
+  String get storyAddMonth => 'Dodaj mesec';
+  @override
+  String get storyMonthBroken => 'Manjka število dni';
+  @override
+  String get storyDays => 'Dnevi';
+  @override
+  String get storyWeek => 'Dnevi v tednu';
+  @override
+  String get storyEra => 'Za letom';
+  @override
+  String get storyEraBefore => 'Pred prvim letom';
+  @override
+  String get storyFirstDay => 'Njegov prvi dan je';
+  @override
+  String get storySharedDay => 'Navedi skupni dan';
+  @override
+  String get storySameDays => 'Isti dnevi v obeh';
+  @override
+  String get storyTime => 'Čas';
+  @override
+  String get storyOutside => 'Datumi, ki jih koledar nima';
+  @override
+  String get storyDatesMoved => 'Ti datumi bi pomenili drug dan';
+  @override
+  String get storyDatesLeave => 'Pusti datume';
+  @override
+  String get storyDatesMove => 'Premakni datume';
+  @override
+  String get timelineTitle => 'Časovnica';
+  @override
+  String get timelineChronology => 'Kronologija';
+  @override
+  String get timelinePlot => 'Zgodba';
+  @override
+  String get timelineCompact => 'Strnjeno';
+  @override
+  String get timelineToScale => 'V merilu';
+  @override
+  String get timelineOutOfOrder => 'Povedano zunaj zaporedja';
+  @override
+  String get timelineNoDate => 'Brez datuma';
+  @override
+  String get timelineAbout =>
+      'Dajte prizoru ali dogodku datum in bo tukaj, v zaporedju, kot se stvari '
+      'zgodijo.';
+  @override
+  String get timelineChanged =>
+      'Ni izvedeno: zapisek se je spremenil. Poskusite znova.';
+  @override
+  String get timelineBoth => 'Kronologija in zgodba';
+  @override
+  String get timelinePresent => 'Prisoten';
+  @override
+  String get timelineTwice => 'V dveh prizorih hkrati';
+  @override
+  String get timelineSetTime => 'Nastavi uro';
+  @override
+  String get timelineRows => 'Vrstice…';
+  @override
+  String get timelineAllRows => 'Vse';
+  @override
+  String get novelUntil => 'Do';
+  @override
+  String get novelWhen => 'Kdaj';
+  @override
+  String get novelPov => 'Zorni kot';
+  @override
+  String get novelStatus => 'Stanje';
+  @override
+  String get novelPortrait => 'Portret';
+  @override
+  String get novelRole => 'Vloga';
+  @override
+  String get novelAge => 'Starost';
+  @override
+  String get novelBorn => 'Rojstvo';
+  @override
+  String get novelHome => 'Prebiva v';
+  @override
+  String get novelWants => 'Želi';
+  @override
+  String get novelFears => 'Se boji';
+  @override
+  String get novelTies => 'Vezi';
+  @override
+  String get novelPicture => 'Slika';
+  @override
+  String get novelIdea => 'Zamisel';
+  @override
+  String get novelDraft => 'Osnutek';
+  @override
+  String get novelRevision => 'Predelava';
+  @override
+  String get novelDone => 'Končano';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Zaveznik';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Kako govori';
+  @override
+  String get novelChanges => 'Kaj se spremeni';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” potrebuje pod seboj nastavitve, na primer label: Ime';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'neznana vrsta polja „$name”; vrste so: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'neznana nastavitev „$name”; polje ima: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: potrebuje seznam, na primer [a, b]';
+  @override
   String get newWhiteboardHere => 'Nova tabla tukaj';
   @override
   String get newWhiteboardTitle => 'Nova tabla';
@@ -6626,6 +6916,8 @@ final class SlovenianStrings extends Strings {
   String todoBlockContext(String name) => 'kontekst $name';
   @override
   String todoBlockTag(String name) => 'oznaka $name';
+  @override
+  String viewNot(String what) => 'ne $what';
   @override
   String get todoBlockDueOverdue => 'zamujena';
   @override

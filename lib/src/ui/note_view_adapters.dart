@@ -7,6 +7,7 @@ library;
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/frontmatter/note_kind.dart';
+import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
 /// The [UnsavedNote] view over a note view's revision pair (T-PP-11): no
@@ -101,6 +102,7 @@ final class NoteKindHostAdapter implements NoteKindHost {
     required this.linkOpener,
     required this.wikiLinkOpener,
     required this.markdownShower,
+    required this.projectSheets,
   });
 
   /// The full note text (frontmatter + body).
@@ -133,6 +135,9 @@ final class NoteKindHostAdapter implements NoteKindHost {
   /// The switch to the note's Markdown preview, when the screen has one.
   final VoidCallback? Function() markdownShower;
 
+  /// The projects of the library.
+  final ProjectSheets? Function() projectSheets;
+
   @override
   String get text => noteText();
 
@@ -163,4 +168,7 @@ final class NoteKindHostAdapter implements NoteKindHost {
 
   @override
   VoidCallback? get showMarkdown => markdownShower();
+
+  @override
+  ProjectSheets? get projects => projectSheets();
 }

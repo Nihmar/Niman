@@ -20,6 +20,7 @@ library;
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/mention_reader.dart' show MentionReader;
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/links/property_links.dart';
 import 'package:niman/src/markdown/note_load.dart' show normalizedLineEndings;
 import 'package:niman/src/markdown/note_references.dart';
 
@@ -122,17 +123,37 @@ const int mentionContextWidth = 140;
 /// A link with no target (`[[#heading]]`) names the note it is in, and a
 /// Markdown href that is a URL or an anchor names no note: both are left out.
 ///
+/// With [properties] — [raw] is a note from its first line — the links in its
+/// properties come first, each on a line that says the property,
+/// `place: [[Port Cinder]]`, also when it is an item of a list (#1588).
+///
 /// The links are the ones the index keeps ([noteReferencesOf], the engine
 /// that draws the note), read block by block: a note of any size is not
 /// tokenized whole, and a reference-style link (`[text][ref]`) is a mention
 /// with its line like the others.
-List<LinkSpot> linkSpotsOf(String raw) {
+List<LinkSpot> linkSpotsOf(String raw, {bool properties = false}) {
   final text = normalizedLineEndings(raw);
+  final inProperties = <LinkSpot>[
+    if (properties)
+      for (final link in propertyLinksOf(text))
+        if (!link.kind.filesOnly)
+          (
+            target: link.target,
+            markdown: link.kind.markdown,
+            embed: false,
+            line: '\n'.allMatches(text.substring(0, link.start)).length,
+            context: contextAround(
+              '${link.key}: ${link.text}',
+              link.key.length + 2,
+              link.key.length + 2 + link.text.length,
+            ),
+          ),
+  ];
   final references = noteReferencesOf(text);
   final links = <ParsedLink>[...references.links, ...references.embeds]
     ..sort((a, b) => a.start.compareTo(b.start));
-  if (links.isEmpty) return const <LinkSpot>[];
-  final spots = <LinkSpot>[];
+  if (links.isEmpty) return inProperties;
+  final spots = inProperties;
   var line = 0;
   var from = 0;
   for (final link in links) {

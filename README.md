@@ -132,6 +132,13 @@ texts and pictures in groups, joined by arrows, in the open
 [JSON Canvas](https://jsoncanvas.org) format Obsidian writes — see
 [whiteboards](docs/user/whiteboard.md).
 
+A **project** is a folder whose notes belong together — a novel, with its
+scenes, characters, places and manuscript — each kind with fields of its own
+that you can change — see [projects](docs/user/projects.md).
+
+A **`view` block** in any note draws the notes a search finds, as a table, cards,
+a board or counts — see [the view block](docs/user/view-block.md).
+
 ### Libraries and the workspace
 
 - A **library** is just a folder. Its settings live inside it as

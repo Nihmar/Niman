@@ -1,7 +1,7 @@
 # Whiteboards (#1607)
 
 The plan, written before the code (2026-12-23), and how phase 1 was built
-([below](#as-built-phase-1-2026-12-24)). Phases 2 to 4 are not started. The
+([below](#as-built-phase-1-2026-12-24)). All four phases are built. The
 screens are in [docs/design/whiteboard](../design/whiteboard/README.md), and the
 user's page is [whiteboard](../user/whiteboard.md).
 
@@ -387,6 +387,24 @@ the sheet (#1591) and the Manuscript (#1592).
   takes one more value, `whiteboard`. The chapter and the number of a scene are
   read from the Manuscript and never copied into the file.
 
+### As built: in a project (#1617, 2026-12-24)
+
+- **Settled: a card does not take the colour of its type.** The icon says it.
+- **Two more reads than a card had**: the project's notes with their properties,
+  which the bar and the pickers read too, and the Manuscript, kept until the
+  index changes. The cards of one whiteboard share them
+  (`whiteboard_project.dart`).
+- The labels are the type's and the values are read as the sheet reads them; a
+  type that shows nothing on whiteboards leaves its cards with a title and the
+  first lines.
+- *Scenes*, on a character or a place, counts the ones that name it in a
+  property: what its sheet lists.
+- **The panel's parts are the bar's**: the folders the templates name, with the
+  scenes first. The picker of a phone and of a narrow
+  window is the same list.
+- **The series' notes wait for #1602**, which says what a series is. A whiteboard
+  kept in the folder of the series is the series' own, and has its notes.
+
 **Turn into a scene, a character, a place, an event (#1618).** The note is made
 from its template, in the folder the template says. A new scene is in no
 chapter: the Manuscript shows it under *Not placed*. The fields of a note can be
@@ -405,12 +423,41 @@ What a whiteboard can change:
 | Rename or move a note, anywhere | The card follows | As today |
 | Delete a note, anywhere | The card stays: *Note not found* | To the trash, as today |
 
+### As built: turn into, and the fields (#1618, 2026-12-24)
+
+- **One place in the bar for what the project has to do to a card**: *Turn into*
+  for a text, *Fields* for a note of the project. It is *Group*'s, which goes in
+  the menu there: six names are what fits on a phone.
+- The kinds are the templates of the project's type, by their names, so a type
+  of the user's own has its own; the Manuscript and the project note are left
+  out.
+- The text goes at the end of the note, after what the template wrote, and is
+  written before the card gives it up: a note that cannot be written loses
+  nothing.
+- **Fields** is the form of the sheet over a note that is not open. An edit is a
+  rewrite of one note, the path a renamed tag takes: the open notes are saved
+  first, the text it replaces is in the history, the index and the sync follow.
+  Undo on the whiteboard does not take it back, for it is not in the whiteboard.
+
 ## Phase 4: ready to start (#1619)
 
 Small, and only if phase 3 is used. *Lay out the scenes by chapter* makes a new
 whiteboard from the Manuscript: a picture of that moment, not a second place
 where the order lives. A project type can bring whiteboards along, with
 `{{project}}` replaced in the paths of their cards.
+
+### As built (#1619, 2026-12-25)
+
+- *Lay out the scenes by chapter* is in the list of the project's whiteboards,
+  under *New whiteboard*, when the Manuscript has a scene. A chapter is a group
+  with its scenes in a column, six chapters to a row; a part is a group around
+  its chapters. The file is named after the Manuscript.
+- A scene that names no note is a text card with its link. The writer's own
+  lines, and the scenes not placed, are left out.
+- **A type's whiteboards** are the `.canvas` files of its folder. All the
+  placeholders of a template that need no answer are replaced, not `{{project}}`
+  alone: the project note is named by `{{title}}`. A folder made a project gets
+  none, as it gets no Manuscript.
 
 ## Rules for the code
 

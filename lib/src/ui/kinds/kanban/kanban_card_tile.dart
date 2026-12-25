@@ -3,6 +3,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/kanban/board_edit_scope.dart' show oneLine;
 import 'package:niman/src/kanban/kanban_card.dart';
+import 'package:niman/src/ui/kinds/kanban/board_dress.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_board_controller.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_card_draggable.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_card_face.dart';
@@ -69,6 +70,8 @@ final class KanbanCardTileState extends State<KanbanCardTile>
   bool _editing = false;
   bool _dragSource = false;
 
+  BoardDress? get _dress => widget.controller.dress;
+
   CardPos get _pos => (column: widget.column, card: widget.index);
 
   /// The card's index in its column.
@@ -124,7 +127,7 @@ final class KanbanCardTileState extends State<KanbanCardTile>
   bool get wantKeepAlive => _dragSource;
 
   void _beginEdit() {
-    if (_editing) return;
+    if (_editing || (_dress?.open(context, _pos) ?? false)) return;
     _text.value = TextEditingValue(
       text: widget.card.title,
       selection: TextSelection(
@@ -153,6 +156,8 @@ final class KanbanCardTileState extends State<KanbanCardTile>
 
   /// A tap picks the card; a tap on the card already picked edits it.
   void _tap() {
+    // A scene is opened by the first press; a card is taken by it.
+    if (_dress?.open(context, _pos) ?? false) return _focus.requestFocus();
     if (_focus.hasPrimaryFocus) {
       _beginEdit();
     } else {
@@ -204,11 +209,13 @@ final class KanbanCardTileState extends State<KanbanCardTile>
     );
   }
 
-  Widget _plainTitle() => KanbanCardTitle(
-    card: widget.card,
-    host: widget.controller.host,
-    mathCache: widget.controller.mathCache,
-  );
+  Widget _plainTitle() =>
+      _dress?.face(context, widget.card, _pos) ??
+      KanbanCardTitle(
+        card: widget.card,
+        host: widget.controller.host,
+        mathCache: widget.controller.mathCache,
+      );
 
   Widget _face(BuildContext context, {required bool lifted}) {
     final controller = widget.controller;
@@ -223,6 +230,7 @@ final class KanbanCardTileState extends State<KanbanCardTile>
               canMove: (direction) => controller.canMove(_pos, direction),
               onMove: _move,
               onDelete: _delete,
+              deleteLabel: _dress?.words.removeCard,
             ),
     );
   }
@@ -248,7 +256,9 @@ final class KanbanCardTileState extends State<KanbanCardTile>
       if (widget.controller.canMove(_pos, direction))
         CustomSemanticsAction(label: KanbanCardMenu.label(direction)): () =>
             _move(direction),
-    CustomSemanticsAction(label: AppStrings.actionDelete): _delete,
+    CustomSemanticsAction(
+      label: _dress?.words.removeCard ?? AppStrings.actionDelete,
+    ): _delete,
   };
 
   @override

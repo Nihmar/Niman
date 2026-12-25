@@ -1989,6 +1989,13 @@ final class GreekStrings extends Strings {
   String get searchHelpDates =>
       'Τροποποιήθηκε ή δημιουργήθηκε: έτος, μήνας ή ημέρα, με > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'σημειώσεις με βάση τον αριθμό ή την ημερομηνία μιας ιδιότητας, και '
+      '18..30';
+  @override
+  String get searchHelpSort =>
+      'με τη σειρά μιας ιδιότητας· με το μείον, πρώτα οι μεγαλύτερες';
+  @override
   String get searchHelpLinks => 'Έχει σύνδεσμο σε άλλη σημείωση';
   @override
   String get searchHelpType => 'Σημειώσεις αυτού του είδους';
@@ -2792,6 +2799,9 @@ final class GreekStrings extends Strings {
   @override
   String get templateHelpFolderValueBody =>
       'Ο φάκελος όπου καταλήγει η σημείωση.';
+  @override
+  String get templateHelpProjectBody =>
+      'Ο φάκελος του έργου όπου δημιουργείται η σημείωση· κενός έξω από έργο.';
   @override
   String get templateHelpClipboardBody =>
       'Τι υπάρχει στο πρόχειρο, και η επιλογή του επεξεργαστή όταν η '
@@ -6520,6 +6530,289 @@ final class GreekStrings extends Strings {
   String get featureAboutWhiteboards =>
       'Μια ελεύθερη επιφάνεια με κάρτες και βέλη';
   @override
+  String get featureNameProjects => 'Έργα';
+  @override
+  String get featureAboutProjects =>
+      'Μυθιστορήματα και άλλες δουλειές, με δικά τους είδη σημειώσεων';
+  @override
+  String get novelType => 'Μυθιστόρημα';
+  @override
+  String get novelManuscript => 'Χειρόγραφο';
+  @override
+  String get novelScenes => 'Σκηνές';
+  @override
+  String get novelCharacters => 'Χαρακτήρες';
+  @override
+  String get novelWorld => 'Κόσμος';
+  @override
+  String get novelScene => 'Σκηνή';
+  @override
+  String get novelCharacter => 'Χαρακτήρας';
+  @override
+  String get novelPlace => 'Τόπος';
+  @override
+  String get novelEvent => 'Γεγονός';
+  @override
+  String get newProjectTitle => 'Νέο έργο';
+  @override
+  String get projectMakeFolder => 'Μετατροπή αυτού του φακέλου σε έργο';
+  @override
+  String get projectFolderTaken => 'Υπάρχει ήδη κάτι με αυτό το όνομα εδώ';
+  @override
+  String get projectTypeEmpty => 'Κενό';
+  @override
+  String get projectTypeEmptyAbout => 'Μια σημείωση έργου και τίποτα άλλο';
+  @override
+  String get projectTypeNovelAbout =>
+      'Σκηνές, χαρακτήρες, τόποι, γεγονότα και ένα χειρόγραφο';
+  @override
+  String get projectTypeOwnAbout => 'Από τα δικά σας πρότυπα';
+  @override
+  String get projectWillCreate => 'Θα δημιουργηθούν';
+  @override
+  String projectWordsOf(int words, int goal) => '$words από $goal λέξεις';
+  @override
+  String get projectsEmpty => 'Δεν υπάρχουν έργα ακόμα';
+  @override
+  String get projectsEmptyHint =>
+      'Ένα έργο κρατά μαζί τις σημειώσεις μιας δουλειάς: ένα μυθιστόρημα με '
+      'τις σκηνές, τους χαρακτήρες και τους τόπους του';
+  @override
+  String get projectsFolderTitle => 'Φάκελος έργων';
+  @override
+  String get projectsFolderSubtitle => 'Τα νέα έργα';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Ο τύπος του έργου δεν έχει πρότυπο για «$kind»';
+  @override
+  String get sheetBrokenTemplate =>
+      'Τα πεδία αυτού του είδους σημείωσης δεν διαβάζονται από το πρότυπό της';
+  @override
+  String get sheetOpenTemplate => 'Άνοιγμα προτύπου';
+  @override
+  String get manuscriptColumns => 'Στήλες';
+  @override
+  String get manuscriptList => 'Λίστα';
+  @override
+  String get manuscriptFilter => 'Φιλτράρισμα σκηνών';
+  @override
+  String get manuscriptOrder => 'Ταξινόμηση κατά';
+  @override
+  String get manuscriptGroup => 'Ομαδοποίηση κατά';
+  @override
+  String get manuscriptNoGroup => 'Χωρίς ομάδες';
+  @override
+  String get manuscriptChapter => 'Κεφάλαιο';
+  @override
+  String get manuscriptWords => 'Λέξεις';
+  @override
+  String get manuscriptAddScene => 'Προσθήκη σκηνής';
+  @override
+  String get manuscriptSceneHint => 'Τίτλος σκηνής';
+  @override
+  String get manuscriptAddChapter => 'Προσθήκη κεφαλαίου';
+  @override
+  String get manuscriptChapterHint => 'Τίτλος κεφαλαίου';
+  @override
+  String get manuscriptDeleteChapter => 'Διαγραφή κεφαλαίου';
+  @override
+  String get manuscriptTakeOut => 'Αφαίρεση από το βιβλίο';
+  @override
+  String get manuscriptNotPlaced => 'Χωρίς θέση';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Σκηνές του έργου που δεν αναφέρει κανένα κεφάλαιο';
+  @override
+  String get showManuscriptTooltip => 'Εμφάνιση χειρογράφου';
+  @override
+  String get whiteboardFromProject => 'Από το έργο';
+  @override
+  String get whiteboardOnlyAbsent => 'Μόνο ό,τι δεν είναι εδώ';
+  @override
+  String get whiteboardTurnInto => 'Μετατροπή σε';
+  @override
+  String get whiteboardPlainNote => 'Απλή σημείωση';
+  @override
+  String get whiteboardLayOutScenes => 'Διάταξη των σκηνών ανά κεφάλαιο';
+  @override
+  String get overviewLast => 'Συνέχεια από εδώ';
+  @override
+  String get overviewChecks => 'Προς τακτοποίηση';
+  @override
+  String get overviewCustomise => 'Προσαρμογή';
+  @override
+  String get viewNoProject => 'Αυτή η σημείωση δεν ανήκει σε κανένα έργο.';
+  @override
+  String get projectTypesTitle => 'Τύποι έργων';
+  @override
+  String get projectTypesAbout =>
+      'Οι σημειώσεις που έχουν ήδη γραφτεί δεν ξαναγράφονται: μια ιδιότητα που '
+      'αφαιρείται εδώ μένει σε αυτές.';
+  @override
+  String get projectKindAdd => 'Προσθήκη είδους σημείωσης';
+  @override
+  String get fieldStoryDate => 'ημερομηνία της ιστορίας';
+  @override
+  String get fieldPicture => 'εικόνα';
+  @override
+  String get fieldChoice => 'επιλογή';
+  @override
+  String get fieldLink => 'σύνδεσμος σε σημείωση';
+  @override
+  String get fieldLinks => 'σύνδεσμοι σε σημειώσεις';
+  @override
+  String get fieldChoices => 'Τιμές, μία ανά γραμμή';
+  @override
+  String get fieldLinkAny => 'Οποιαδήποτε σημείωση';
+  @override
+  String get fieldShownIn => 'Εμφανίζεται και σε';
+  @override
+  String get fieldRenameNotes => 'Μετονομασία και στις σημειώσεις;';
+  @override
+  String get projectPartOf => 'Μέρος του';
+  @override
+  String get overviewMisplaced =>
+      'Μέρος του εαυτού του ή έργου που δεν υπάρχει';
+  @override
+  String get overviewLoose => 'Σκηνές εκτός κεφαλαίων';
+  @override
+  String get overviewAlone => 'Χαρακτήρες χωρίς σκηνή';
+  @override
+  String get manuscriptSceneTitles => 'Τίτλοι σκηνών';
+  @override
+  String get manuscriptGone => 'Σκηνές χωρίς σημείωση';
+  @override
+  String get storyRealCalendar => 'Πραγματικό ημερολόγιο';
+  @override
+  String get storyNewCalendar => 'Νέο ημερολόγιο';
+  @override
+  String get storyMainCalendar => 'Κύριο ημερολόγιο';
+  @override
+  String get storyMakeMain => 'Ορισμός ως κύριου ημερολογίου';
+  @override
+  String get storyOtherCalendar =>
+      'Ένας τρόπος ανάγνωσης και εισαγωγής μιας ημερομηνίας: οι σημειώσεις '
+      'κρατούν αυτήν του κύριου ημερολογίου.';
+  @override
+  String get storyMonths => 'Μήνες';
+  @override
+  String get storyAddMonth => 'Προσθήκη μήνα';
+  @override
+  String get storyMonthBroken => 'Λείπει ο αριθμός ημερών';
+  @override
+  String get storyDays => 'Ημέρες';
+  @override
+  String get storyWeek => 'Ημέρες της εβδομάδας';
+  @override
+  String get storyEra => 'Μετά το έτος';
+  @override
+  String get storyEraBefore => 'Πριν από το πρώτο έτος';
+  @override
+  String get storyFirstDay => 'Η πρώτη του ημέρα πέφτει στις';
+  @override
+  String get storySharedDay => 'Ορισμός κοινής ημέρας';
+  @override
+  String get storySameDays => 'Οι ίδιες ημέρες και στα δύο';
+  @override
+  String get storyTime => 'Ώρα';
+  @override
+  String get storyOutside => 'Ημερομηνίες που δεν έχει το ημερολόγιο';
+  @override
+  String get storyDatesMoved => 'Αυτές οι ημερομηνίες θα σήμαιναν άλλη ημέρα';
+  @override
+  String get storyDatesLeave => 'Να μείνουν οι ημερομηνίες';
+  @override
+  String get storyDatesMove => 'Μετακίνηση ημερομηνιών';
+  @override
+  String get timelineTitle => 'Χρονολόγιο';
+  @override
+  String get timelineChronology => 'Χρονολογική σειρά';
+  @override
+  String get timelinePlot => 'Πλοκή';
+  @override
+  String get timelineCompact => 'Συμπαγές';
+  @override
+  String get timelineToScale => 'Σε κλίμακα';
+  @override
+  String get timelineOutOfOrder => 'Ειπωμένη εκτός σειράς';
+  @override
+  String get timelineNoDate => 'Χωρίς ημερομηνία';
+  @override
+  String get timelineAbout =>
+      'Δώστε ημερομηνία σε μια σκηνή ή ένα γεγονός και θα είναι εδώ, με τη '
+      'σειρά που συμβαίνουν τα πράγματα.';
+  @override
+  String get timelineChanged => 'Δεν έγινε: η σημείωση άλλαξε. Δοκιμάστε ξανά.';
+  @override
+  String get timelineBoth => 'Χρονολογία και πλοκή';
+  @override
+  String get timelinePresent => 'Παρών';
+  @override
+  String get timelineTwice => 'Σε δύο σκηνές ταυτόχρονα';
+  @override
+  String get timelineSetTime => 'Ορισμός ώρας';
+  @override
+  String get timelineRows => 'Γραμμές…';
+  @override
+  String get timelineAllRows => 'Όλες';
+  @override
+  String get novelUntil => 'Έως';
+  @override
+  String get novelWhen => 'Πότε';
+  @override
+  String get novelPov => 'Οπτική γωνία';
+  @override
+  String get novelStatus => 'Κατάσταση';
+  @override
+  String get novelPortrait => 'Πορτρέτο';
+  @override
+  String get novelRole => 'Ρόλος';
+  @override
+  String get novelAge => 'Ηλικία';
+  @override
+  String get novelBorn => 'Γέννηση';
+  @override
+  String get novelHome => 'Ζει σε';
+  @override
+  String get novelWants => 'Θέλει';
+  @override
+  String get novelFears => 'Φοβάται';
+  @override
+  String get novelTies => 'Δεσμοί';
+  @override
+  String get novelPicture => 'Εικόνα';
+  @override
+  String get novelIdea => 'Ιδέα';
+  @override
+  String get novelDraft => 'Προσχέδιο';
+  @override
+  String get novelRevision => 'Αναθεώρηση';
+  @override
+  String get novelDone => 'Έτοιμη';
+  @override
+  String get novelProtagonist => 'Πρωταγωνιστής';
+  @override
+  String get novelAlly => 'Σύμμαχος';
+  @override
+  String get novelAntagonist => 'Ανταγωνιστής';
+  @override
+  String get novelSpeaks => 'Πώς μιλά';
+  @override
+  String get novelChanges => 'Τι αλλάζει';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '«$name» χρειάζεται από κάτω τις ρυθμίσεις του, για παράδειγμα label: '
+      'Όνομα';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'άγνωστο είδος πεδίου «$name»· τα είδη είναι: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'άγνωστη ρύθμιση «$name»· ένα πεδίο έχει: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: χρειάζεται μια λίστα, για παράδειγμα [a, b]';
+  @override
   String get newWhiteboardHere => 'Νέος πίνακας εδώ';
   @override
   String get newWhiteboardTitle => 'Νέος πίνακας';
@@ -6817,6 +7110,8 @@ final class GreekStrings extends Strings {
   String todoBlockContext(String name) => 'συμφραζόμενο $name';
   @override
   String todoBlockTag(String name) => 'ετικέτα $name';
+  @override
+  String viewNot(String what) => 'όχι $what';
   @override
   String get todoBlockDueOverdue => 'εκπρόθεσμες';
   @override

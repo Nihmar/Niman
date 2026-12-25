@@ -72,10 +72,17 @@ final class ShellNoteKind {
 
   /// Forgets the open note's kind: another note is about to report its own.
   /// In the `setState` of the caller.
-  void reset() {
-    type = null;
+  void reset() => opened(null);
+
+  /// The note at [path] was opened: [reset], but for the kind of the one that
+  /// was open already, whose view has nothing new to report.
+  void opened(String? path) {
+    if (path == null || path != _opened) type = null;
     raw = false;
+    _opened = path;
   }
+
+  String? _opened;
 
   /// The GUI behind the kind the tab at [path] last reported.
   NoteKindGUI? guiOf(String path) =>
@@ -150,6 +157,8 @@ final class ShellNoteKind {
         'slides' => Icons.slideshow_outlined,
         'flashcard' => Icons.style_outlined,
         'kanban' => Icons.view_kanban_outlined,
+        'manuscript' => Icons.menu_book_outlined,
+        'project' => Icons.dashboard_outlined,
         'shopping-list' => Icons.shopping_cart_outlined,
         _ => Icons.checklist,
       },
@@ -158,6 +167,8 @@ final class ShellNoteKind {
         'slides' => AppStrings.showSlidesTooltip,
         'flashcard' => AppStrings.showFlashcardsTooltip,
         'kanban' => AppStrings.showKanbanTooltip,
+        'manuscript' => AppStrings.showManuscriptTooltip,
+        'project' => AppStrings.slidesOverview,
         _ => AppStrings.showListTooltip,
       },
     );

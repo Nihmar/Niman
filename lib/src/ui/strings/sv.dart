@@ -1937,6 +1937,12 @@ final class SwedishStrings extends Strings {
   String get searchHelpDates =>
       'Ändrad eller skapad: ett år, en månad eller en dag, med > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'anteckningar efter talet eller datumet i en egenskap, även 18..30';
+  @override
+  String get searchHelpSort =>
+      'i en egenskaps ordning; med minus de största först';
+  @override
   String get searchHelpLinks => 'Har en länk till en annan anteckning';
   @override
   String get searchHelpType => 'Anteckningar av den typen';
@@ -2711,6 +2717,9 @@ final class SwedishStrings extends Strings {
       'skriv [[{{parent}}]] för en länk tillbaka.';
   @override
   String get templateHelpFolderValueBody => 'Mappen anteckningen hamnade i.';
+  @override
+  String get templateHelpProjectBody =>
+      'Mappen för projektet där anteckningen skapas; tom utanför ett projekt.';
   @override
   String get templateHelpClipboardBody =>
       'Vad som ligger i klippbordet, och editorvalen när anteckningen '
@@ -6344,6 +6353,289 @@ final class SwedishStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'En fri yta av kort och pilar';
   @override
+  String get featureNameProjects => 'Projekt';
+  @override
+  String get featureAboutProjects =>
+      'Romaner och annat arbete, med egna sorters anteckningar';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Manuskript';
+  @override
+  String get novelScenes => 'Scener';
+  @override
+  String get novelCharacters => 'Karaktärer';
+  @override
+  String get novelWorld => 'Värld';
+  @override
+  String get novelScene => 'Scen';
+  @override
+  String get novelCharacter => 'Karaktär';
+  @override
+  String get novelPlace => 'Plats';
+  @override
+  String get novelEvent => 'Händelse';
+  @override
+  String get newProjectTitle => 'Nytt projekt';
+  @override
+  String get projectMakeFolder => 'Gör den här mappen till ett projekt';
+  @override
+  String get projectFolderTaken => 'Det finns redan något med det namnet här';
+  @override
+  String get projectTypeEmpty => 'Tomt';
+  @override
+  String get projectTypeEmptyAbout => 'En projektanteckning och inget annat';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scener, personer, platser, händelser och ett manuskript';
+  @override
+  String get projectTypeOwnAbout => 'Från dina egna mallar';
+  @override
+  String get projectWillCreate => 'Detta skapas';
+  @override
+  String projectWordsOf(int words, int goal) => '$words av $goal ord';
+  @override
+  String get projectsEmpty => 'Inga projekt än';
+  @override
+  String get projectsEmptyHint =>
+      'Ett projekt håller ihop anteckningarna för ett arbete: en roman med '
+      'dess scener, personer och platser';
+  @override
+  String get projectsFolderTitle => 'Mapp för projekt';
+  @override
+  String get projectsFolderSubtitle => 'Nya projekt';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Projekttypen har ingen mall för “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Fälten för den här sortens anteckning kan inte läsas från mallen';
+  @override
+  String get sheetOpenTemplate => 'Öppna mallen';
+  @override
+  String get manuscriptColumns => 'Kolumner';
+  @override
+  String get manuscriptList => 'Lista';
+  @override
+  String get manuscriptFilter => 'Filtrera scenerna';
+  @override
+  String get manuscriptOrder => 'Sortera efter';
+  @override
+  String get manuscriptGroup => 'Gruppera efter';
+  @override
+  String get manuscriptNoGroup => 'Inga grupper';
+  @override
+  String get manuscriptChapter => 'Kapitel';
+  @override
+  String get manuscriptWords => 'Ord';
+  @override
+  String get manuscriptAddScene => 'Lägg till en scen';
+  @override
+  String get manuscriptSceneHint => 'Scenens titel';
+  @override
+  String get manuscriptAddChapter => 'Lägg till ett kapitel';
+  @override
+  String get manuscriptChapterHint => 'Kapitlets titel';
+  @override
+  String get manuscriptDeleteChapter => 'Ta bort kapitel';
+  @override
+  String get manuscriptTakeOut => 'Ta ut ur boken';
+  @override
+  String get manuscriptNotPlaced => 'Inte placerade';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projektets scener som inget kapitel nämner';
+  @override
+  String get showManuscriptTooltip => 'Visa manuskriptet';
+  @override
+  String get whiteboardFromProject => 'Från projektet';
+  @override
+  String get whiteboardOnlyAbsent => 'Bara det som inte finns här';
+  @override
+  String get whiteboardTurnInto => 'Gör om till';
+  @override
+  String get whiteboardPlainNote => 'Vanlig anteckning';
+  @override
+  String get whiteboardLayOutScenes => 'Lägg ut scenerna efter kapitel';
+  @override
+  String get overviewLast => 'Fortsätt här';
+  @override
+  String get overviewChecks => 'Att reda ut';
+  @override
+  String get overviewCustomise => 'Anpassa';
+  @override
+  String get viewNoProject => 'Den här anteckningen är inte i något projekt.';
+  @override
+  String get projectTypesTitle => 'Projekttyper';
+  @override
+  String get projectTypesAbout =>
+      'Anteckningar som redan är skrivna skrivs inte om: en egenskap som tas '
+      'bort här finns kvar i dem.';
+  @override
+  String get projectKindAdd => 'Lägg till ett slags anteckning';
+  @override
+  String get fieldStoryDate => 'datum i berättelsen';
+  @override
+  String get fieldPicture => 'bild';
+  @override
+  String get fieldChoice => 'val';
+  @override
+  String get fieldLink => 'länk till en anteckning';
+  @override
+  String get fieldLinks => 'länkar till anteckningar';
+  @override
+  String get fieldChoices => 'Värden, ett per rad';
+  @override
+  String get fieldLinkAny => 'Valfri anteckning';
+  @override
+  String get fieldShownIn => 'Visas också i';
+  @override
+  String get fieldRenameNotes => 'Byta namn på den i anteckningarna också?';
+  @override
+  String get projectPartOf => 'Del av';
+  @override
+  String get overviewMisplaced =>
+      'Del av sig självt, eller av ett projekt som inte finns';
+  @override
+  String get overviewLoose => 'Scener utanför kapitlen';
+  @override
+  String get overviewAlone => 'Karaktärer utan scen';
+  @override
+  String get manuscriptSceneTitles => 'Scentitlar';
+  @override
+  String get manuscriptGone => 'Scener utan anteckning';
+  @override
+  String get storyRealCalendar => 'Verklig kalender';
+  @override
+  String get storyNewCalendar => 'Ny kalender';
+  @override
+  String get storyMainCalendar => 'Huvudkalender';
+  @override
+  String get storyMakeMain => 'Gör den till huvudkalender';
+  @override
+  String get storyOtherCalendar =>
+      'Ett sätt att läsa och skriva ett datum: anteckningarna behåller '
+      'huvudkalenderns.';
+  @override
+  String get storyMonths => 'Månader';
+  @override
+  String get storyAddMonth => 'Lägg till en månad';
+  @override
+  String get storyMonthBroken => 'Antal dagar saknas';
+  @override
+  String get storyDays => 'Dagar';
+  @override
+  String get storyWeek => 'Veckodagar';
+  @override
+  String get storyEra => 'Efter året';
+  @override
+  String get storyEraBefore => 'Före det första året';
+  @override
+  String get storyFirstDay => 'Dess första dag infaller';
+  @override
+  String get storySharedDay => 'Ange en gemensam dag';
+  @override
+  String get storySameDays => 'Samma dagar i båda';
+  @override
+  String get storyTime => 'Tid';
+  @override
+  String get storyOutside => 'Datum som kalendern inte har';
+  @override
+  String get storyDatesMoved => 'Dessa datum skulle betyda en annan dag';
+  @override
+  String get storyDatesLeave => 'Låt datumen vara';
+  @override
+  String get storyDatesMove => 'Flytta datumen';
+  @override
+  String get timelineTitle => 'Tidslinje';
+  @override
+  String get timelineChronology => 'Kronologi';
+  @override
+  String get timelinePlot => 'Intrig';
+  @override
+  String get timelineCompact => 'Kompakt';
+  @override
+  String get timelineToScale => 'Skalenlig';
+  @override
+  String get timelineOutOfOrder => 'Berättad i annan ordning';
+  @override
+  String get timelineNoDate => 'Utan datum';
+  @override
+  String get timelineAbout =>
+      'Ge en scen eller en händelse ett datum så finns den här, i den ordning '
+      'saker sker.';
+  @override
+  String get timelineChanged =>
+      'Inte utfört: anteckningen har ändrats. Försök igen.';
+  @override
+  String get timelineBoth => 'Kronologi och intrig';
+  @override
+  String get timelinePresent => 'Närvarande';
+  @override
+  String get timelineTwice => 'I två scener samtidigt';
+  @override
+  String get timelineSetTime => 'Ange en tid';
+  @override
+  String get timelineRows => 'Rader…';
+  @override
+  String get timelineAllRows => 'Alla';
+  @override
+  String get novelUntil => 'Till';
+  @override
+  String get novelWhen => 'När';
+  @override
+  String get novelPov => 'Perspektiv';
+  @override
+  String get novelStatus => 'Status';
+  @override
+  String get novelPortrait => 'Porträtt';
+  @override
+  String get novelRole => 'Roll';
+  @override
+  String get novelAge => 'Ålder';
+  @override
+  String get novelBorn => 'Född';
+  @override
+  String get novelHome => 'Bor i';
+  @override
+  String get novelWants => 'Vill';
+  @override
+  String get novelFears => 'Fruktar';
+  @override
+  String get novelTies => 'Band';
+  @override
+  String get novelPicture => 'Bild';
+  @override
+  String get novelIdea => 'Idé';
+  @override
+  String get novelDraft => 'Utkast';
+  @override
+  String get novelRevision => 'Bearbetning';
+  @override
+  String get novelDone => 'Klar';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Bundsförvant';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Sätt att tala';
+  @override
+  String get novelChanges => 'Vad som förändras';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” behöver sina inställningar under sig, till exempel label: Namn';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'okänd fälttyp “$name”; typerna är: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'okänd inställning “$name”; ett fält har: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: behöver en lista, till exempel [a, b]';
+  @override
   String get newWhiteboardHere => 'Ny whiteboard här';
   @override
   String get newWhiteboardTitle => 'Ny whiteboard';
@@ -6636,6 +6928,8 @@ final class SwedishStrings extends Strings {
   String todoBlockContext(String name) => 'kontext $name';
   @override
   String todoBlockTag(String name) => 'tagg $name';
+  @override
+  String viewNot(String what) => 'inte $what';
   @override
   String get todoBlockDueOverdue => 'försenade';
   @override

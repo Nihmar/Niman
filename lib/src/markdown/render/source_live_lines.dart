@@ -70,9 +70,8 @@ LiveFormula? liveFormulaOf(Block? block, SourceBuffer buffer) {
 /// draw in its lines' place: its fence's lines, and on the first of them —
 /// the one the diagram is drawn under — the source between them. Null for
 /// any other line, and for a `mermaid` fence with no code. A closed `todo`
-/// fence is one too where the note's tasks are at hand ([drawsTodo], a
-/// `TodoBlockScope` above the view): drawn as the list it asks for, empty or
-/// not (#1152).
+/// or `view` fence is one too where what it asks for is at hand ([drawsFence],
+/// a `FenceScope` above the view): drawn as that, empty or not (#1152, #1599).
 ///
 /// Every line of the block asks, every build: the block's text is read
 /// for its first line alone, where reading it for each made a diagram of
@@ -82,12 +81,13 @@ LiveDiagram? liveDiagramOf(
   int index,
   Block? block,
   SourceBuffer buffer, {
-  required bool Function() drawsTodo,
+  required bool Function(String language) drawsFence,
 }) {
   if (block == null || block.kind != BlockKind.fencedCode) return null;
   final info = block.fenceInfo?.toLowerCase();
-  if (info == 'todo' && drawsTodo()) {
-    return _todoBlockOf(index, block, buffer);
+  if (info == null) return null;
+  if (info != 'mermaid' && drawsFence(info)) {
+    return _fenceOf(index, info, block, buffer);
   }
   if (info != 'mermaid') return null;
   if (index != block.startLine) {
@@ -97,7 +97,7 @@ LiveDiagram? liveDiagramOf(
       start: block.startLine,
       end: block.endLine,
       source: null,
-      todo: false,
+      fence: null,
     );
   }
   final lines = BlockParser.blockText(block, buffer).split('\n');
@@ -108,14 +108,20 @@ LiveDiagram? liveDiagramOf(
     start: block.startLine,
     end: block.endLine,
     source: code,
-    todo: false,
+    fence: null,
   );
 }
 
-/// The `todo` fence [block], line [index] of it, as [liveDiagramOf] answers
+/// The fence [block] called [language], line [index] of it, as [liveDiagramOf]
+/// answers
 /// for a diagram: null for a fence the note has not closed, whose body would
 /// be the rest of the note.
-LiveDiagram? _todoBlockOf(int index, Block block, SourceBuffer buffer) {
+LiveDiagram? _fenceOf(
+  int index,
+  String language,
+  Block block,
+  SourceBuffer buffer,
+) {
   final lineAt = buffer.lineAt;
   final last = block.endLine - 1;
   if (last <= block.startLine ||
@@ -128,7 +134,7 @@ LiveDiagram? _todoBlockOf(int index, Block block, SourceBuffer buffer) {
       start: block.startLine,
       end: block.endLine,
       source: null,
-      todo: true,
+      fence: language,
     );
   }
   final lines = BlockParser.blockText(block, buffer).split('\n');
@@ -136,7 +142,7 @@ LiveDiagram? _todoBlockOf(int index, Block block, SourceBuffer buffer) {
     start: block.startLine,
     end: block.endLine,
     source: fenceBody(lines)?.code ?? '',
-    todo: true,
+    fence: language,
   );
 }
 

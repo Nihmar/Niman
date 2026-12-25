@@ -45,6 +45,8 @@ final class _SearchHelp extends StatelessWidget {
       ('status:draft', AppStrings.searchHelpField),
       ('in:Projects/2026', AppStrings.searchHelpFolder),
       ('modified:>2026-11-01', AppStrings.searchHelpDates),
+      ('words:>1000', AppStrings.searchHelpCompare),
+      ('sort:-words', AppStrings.searchHelpSort),
       ('has:link', AppStrings.searchHelpLinks),
       ('type:kanban', AppStrings.searchHelpType),
       ('linksto:[[Note]]', AppStrings.searchHelpLinksTo),

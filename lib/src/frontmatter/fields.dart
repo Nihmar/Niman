@@ -14,6 +14,7 @@ library;
 import 'package:drift/drift.dart';
 import 'package:meta/meta.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/frontmatter/typed_note.dart';
 
 /// The frontmatter keys the app itself acts on.
 ///
@@ -61,6 +62,19 @@ abstract interface class FieldSource {
     int? limit,
     String? after,
   });
+
+  /// The notes whose `type:` is one of [types], lowercased, with all their
+  /// properties, in path order; with [folder], those under it alone (#1590).
+  /// One read for the lot, however many notes a project has.
+  Future<List<TypedNote>> typedNotes(Set<String> types, {String? folder});
+
+  /// The notes [ids], in that order, with what they hold of [keys], lowercased
+  /// (#1599).
+  Future<List<TypedNote>> notesOf(List<int> ids, Set<String> keys);
+
+  /// The files under [folder] whose name ends in [extension] (`.canvas`), in
+  /// path order (#1617).
+  Future<List<Note>> filesUnder(String folder, String extension);
 
   /// How many notes [notesWithField] lists for [key] and [value] in all.
   Future<int> countWithField(String key, String value);
@@ -127,6 +141,94 @@ final class FieldRepo implements FieldSource {
     if (limit != null) query.limit(limit);
     return query.get();
   }
+
+  @override
+  Future<List<TypedNote>> typedNotes(
+    Set<String> types, {
+    String? folder,
+  }) async {
+    final notes = _db.notes;
+    final fields = _db.frontmatterFields;
+    final types_ = _db.alias(fields, 'types');
+    // Left to the primary key's own order the values of a list would come
+    // sorted: the rows are written in the order the note has them.
+    final rows =
+        await (_db.select(notes).join([
+                innerJoin(
+                  types_,
+                  types_.noteId.equalsExp(notes.id) &
+                      types_.key.equals('type') &
+                      types_.value.isIn(types),
+                ),
+                innerJoin(fields, fields.noteId.equalsExp(notes.id)),
+              ])
+              ..where(_under(notes.path, folder))
+              ..orderBy([
+                OrderingTerm.asc(notes.path),
+                OrderingTerm.asc(fields.rowId),
+              ]))
+            .get();
+    final out = <TypedNote>[];
+    var held = <String, List<String>>{};
+    for (final row in rows) {
+      final note = row.readTable(notes);
+      if (out.isEmpty || out.last.row.id != note.id) {
+        held = {};
+        final type = row.readTable(types_).value.trim().toLowerCase();
+        out.add(TypedNote(row: note, type: type, fields: held));
+      }
+      final field = row.readTable(fields);
+      (held[field.key] ??= []).add(field.value);
+    }
+    return out;
+  }
+
+  @override
+  Future<List<TypedNote>> notesOf(List<int> ids, Set<String> keys) async {
+    if (ids.isEmpty) return const [];
+    final fields = _db.frontmatterFields;
+    final rows = await (_db.select(
+      _db.notes,
+    )..where((n) => n.id.isIn(ids))).get();
+    final held = <int, Map<String, List<String>>>{};
+    final values =
+        await (_db.select(fields)
+              ..where((f) => f.noteId.isIn(ids) & f.key.isIn({...keys, 'type'}))
+              ..orderBy([(f) => OrderingTerm.asc(f.rowId)]))
+            .get();
+    for (final value in values) {
+      ((held[value.noteId] ??= {})[value.key] ??= []).add(value.value);
+    }
+    final byId = {for (final row in rows) row.id: row};
+    return [
+      for (final id in ids)
+        if (byId[id] case final row?)
+          TypedNote(
+            row: row,
+            type: held[id]?['type']?.first.trim().toLowerCase() ?? '',
+            fields: held[id] ?? const {},
+          ),
+    ];
+  }
+
+  @override
+  Future<List<Note>> filesUnder(String folder, String extension) =>
+      (_db.select(_db.notes)
+            ..where(
+              (n) =>
+                  n.isDir.equals(false) &
+                  _under(n.path, folder) &
+                  n.name.lower().like('%${extension.toLowerCase()}'),
+            )
+            ..orderBy([(n) => OrderingTerm.asc(n.path)]))
+          .get();
+
+  /// `0` follows `/`: the range is the folder's, off the index of the paths.
+  static Expression<bool> _under(Expression<String> path, String? folder) =>
+      folder == null || folder.isEmpty
+      ? const Constant(true)
+      : path.isBiggerThanValue('$folder/') &
+            path.isSmallerThanValue('${folder}0');
 
   @override
   Future<int> countWithField(String key, String value) async {

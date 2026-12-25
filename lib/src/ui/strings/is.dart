@@ -1941,6 +1941,11 @@ final class IcelandicStrings extends Strings {
   String get searchHelpDates =>
       'Breytt eða búið til: ár, mánuður eða dagur, með > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'minnismiðar eftir tölu eða dagsetningu í eiginleika, einnig 18..30';
+  @override
+  String get searchHelpSort => 'í röð eiginleika; með mínus þeir stærstu fyrst';
+  @override
   String get searchHelpLinks => 'Er með tengil á annað minnisblað';
   @override
   String get searchHelpType => 'Minnisblöð af þeirri tegund';
@@ -2711,6 +2716,9 @@ final class IcelandicStrings extends Strings {
   @override
   String get templateHelpFolderValueBody =>
       'Mappan þar sem minnisblaðið lendir.';
+  @override
+  String get templateHelpProjectBody =>
+      'Mappa verkefnisins sem minnismiðinn verður til í; tóm utan verkefnis.';
   @override
   String get templateHelpClipboardBody =>
       'Það sem er á klemmuspjaldinu, og val ritilsins þegar minnisblaðið '
@@ -6321,6 +6329,289 @@ final class IcelandicStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'Frjálst borð af spjöldum og örvum';
   @override
+  String get featureNameProjects => 'Verkefni';
+  @override
+  String get featureAboutProjects =>
+      'Skáldsögur og önnur verk, með eigin gerðum minnismiða';
+  @override
+  String get novelType => 'Skáldsaga';
+  @override
+  String get novelManuscript => 'Handrit';
+  @override
+  String get novelScenes => 'Senur';
+  @override
+  String get novelCharacters => 'Persónur';
+  @override
+  String get novelWorld => 'Heimur';
+  @override
+  String get novelScene => 'Sena';
+  @override
+  String get novelCharacter => 'Persóna';
+  @override
+  String get novelPlace => 'Staður';
+  @override
+  String get novelEvent => 'Atburður';
+  @override
+  String get newProjectTitle => 'Nýtt verkefni';
+  @override
+  String get projectMakeFolder => 'Gera þessa möppu að verkefni';
+  @override
+  String get projectFolderTaken => 'Hér er þegar eitthvað með þessu nafni';
+  @override
+  String get projectTypeEmpty => 'Autt';
+  @override
+  String get projectTypeEmptyAbout => 'Einn verkefnismiði og ekkert annað';
+  @override
+  String get projectTypeNovelAbout =>
+      'Senur, persónur, staðir, atburðir og handrit';
+  @override
+  String get projectTypeOwnAbout => 'Úr þínum eigin sniðmátum';
+  @override
+  String get projectWillCreate => 'Þetta verður búið til';
+  @override
+  String projectWordsOf(int words, int goal) => '$words af $goal orðum';
+  @override
+  String get projectsEmpty => 'Engin verkefni enn';
+  @override
+  String get projectsEmptyHint =>
+      'Verkefni heldur minnismiðum eins verks saman: skáldsögu með senum '
+      'sínum, persónum og stöðum';
+  @override
+  String get projectsFolderTitle => 'Mappa fyrir verkefni';
+  @override
+  String get projectsFolderSubtitle => 'Ný verkefni';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Gerð verkefnisins á ekkert sniðmát fyrir „$kind"';
+  @override
+  String get sheetBrokenTemplate =>
+      'Ekki er hægt að lesa reiti þessarar tegundar minnismiða úr sniðmátinu';
+  @override
+  String get sheetOpenTemplate => 'Opna sniðmátið';
+  @override
+  String get manuscriptColumns => 'Dálkar';
+  @override
+  String get manuscriptList => 'Listi';
+  @override
+  String get manuscriptFilter => 'Sía senurnar';
+  @override
+  String get manuscriptOrder => 'Raða eftir';
+  @override
+  String get manuscriptGroup => 'Flokka eftir';
+  @override
+  String get manuscriptNoGroup => 'Engir hópar';
+  @override
+  String get manuscriptChapter => 'Kafli';
+  @override
+  String get manuscriptWords => 'Orð';
+  @override
+  String get manuscriptAddScene => 'Bæta við senu';
+  @override
+  String get manuscriptSceneHint => 'Titill senunnar';
+  @override
+  String get manuscriptAddChapter => 'Bæta við kafla';
+  @override
+  String get manuscriptChapterHint => 'Titill kaflans';
+  @override
+  String get manuscriptDeleteChapter => 'Eyða kafla';
+  @override
+  String get manuscriptTakeOut => 'Taka úr bókinni';
+  @override
+  String get manuscriptNotPlaced => 'Óraðað';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Senur verkefnisins sem enginn kafli nefnir';
+  @override
+  String get showManuscriptTooltip => 'Sýna handritið';
+  @override
+  String get whiteboardFromProject => 'Úr verkefninu';
+  @override
+  String get whiteboardOnlyAbsent => 'Aðeins það sem er ekki hér';
+  @override
+  String get whiteboardTurnInto => 'Breyta í';
+  @override
+  String get whiteboardPlainNote => 'Venjulegt minnisblað';
+  @override
+  String get whiteboardLayOutScenes => 'Raða senunum eftir köflum';
+  @override
+  String get overviewLast => 'Halda áfram héðan';
+  @override
+  String get overviewChecks => 'Þarf að laga';
+  @override
+  String get overviewCustomise => 'Sérsníða';
+  @override
+  String get viewNoProject => 'Þessi minnismiði er ekki í neinu verkefni.';
+  @override
+  String get projectTypesTitle => 'Verkefnagerðir';
+  @override
+  String get projectTypesAbout =>
+      'Minnismiðum sem þegar eru skrifaðir er ekki breytt: eiginleiki sem er '
+      'fjarlægður hér verður eftir í þeim.';
+  @override
+  String get projectKindAdd => 'Bæta við gerð minnismiða';
+  @override
+  String get fieldStoryDate => 'dagsetning í sögunni';
+  @override
+  String get fieldPicture => 'mynd';
+  @override
+  String get fieldChoice => 'val';
+  @override
+  String get fieldLink => 'tengill á minnismiða';
+  @override
+  String get fieldLinks => 'tenglar á minnismiða';
+  @override
+  String get fieldChoices => 'Gildi, eitt í hverri línu';
+  @override
+  String get fieldLinkAny => 'Hvaða minnismiði sem er';
+  @override
+  String get fieldShownIn => 'Einnig sýnt í';
+  @override
+  String get fieldRenameNotes => 'Endurnefna hann líka í minnismiðunum?';
+  @override
+  String get projectPartOf => 'Hluti af';
+  @override
+  String get overviewMisplaced =>
+      'Hluti af sjálfu sér eða af verkefni sem er ekki til';
+  @override
+  String get overviewLoose => 'Senur utan kafla';
+  @override
+  String get overviewAlone => 'Persónur án senu';
+  @override
+  String get manuscriptSceneTitles => 'Heiti sena';
+  @override
+  String get manuscriptGone => 'Senur án minnismiða';
+  @override
+  String get storyRealCalendar => 'Raunverulegt dagatal';
+  @override
+  String get storyNewCalendar => 'Nýtt dagatal';
+  @override
+  String get storyMainCalendar => 'Aðaldagatal';
+  @override
+  String get storyMakeMain => 'Gera að aðaldagatali';
+  @override
+  String get storyOtherCalendar =>
+      'Leið til að lesa dagsetningu og skrifa hana: minnismiðarnir halda '
+      'dagsetningu aðaldagatalsins.';
+  @override
+  String get storyMonths => 'Mánuðir';
+  @override
+  String get storyAddMonth => 'Bæta við mánuði';
+  @override
+  String get storyMonthBroken => 'Fjölda daga vantar';
+  @override
+  String get storyDays => 'Dagar';
+  @override
+  String get storyWeek => 'Vikudagar';
+  @override
+  String get storyEra => 'Á eftir árinu';
+  @override
+  String get storyEraBefore => 'Fyrir fyrsta árið';
+  @override
+  String get storyFirstDay => 'Fyrsti dagur þess er';
+  @override
+  String get storySharedDay => 'Gefa upp sameiginlegan dag';
+  @override
+  String get storySameDays => 'Sömu dagar í báðum';
+  @override
+  String get storyTime => 'Tími';
+  @override
+  String get storyOutside => 'Dagsetningar sem dagatalið hefur ekki';
+  @override
+  String get storyDatesMoved => 'Þessar dagsetningar myndu eiga við annan dag';
+  @override
+  String get storyDatesLeave => 'Láta dagsetningarnar vera';
+  @override
+  String get storyDatesMove => 'Færa dagsetningarnar';
+  @override
+  String get timelineTitle => 'Tímalína';
+  @override
+  String get timelineChronology => 'Atburðarás';
+  @override
+  String get timelinePlot => 'Flétta';
+  @override
+  String get timelineCompact => 'Þjappað';
+  @override
+  String get timelineToScale => 'Í kvarða';
+  @override
+  String get timelineOutOfOrder => 'Sagt utan raðar';
+  @override
+  String get timelineNoDate => 'Án dagsetningar';
+  @override
+  String get timelineAbout =>
+      'Gefðu senu eða atburði dagsetningu og hún er hér, í þeirri röð sem '
+      'hlutirnir gerast.';
+  @override
+  String get timelineChanged =>
+      'Ekki gert: minnismiðinn hefur breyst. Reyndu aftur.';
+  @override
+  String get timelineBoth => 'Atburðarás og flétta';
+  @override
+  String get timelinePresent => 'Viðstödd';
+  @override
+  String get timelineTwice => 'Í tveimur senum í einu';
+  @override
+  String get timelineSetTime => 'Setja tíma';
+  @override
+  String get timelineRows => 'Raðir…';
+  @override
+  String get timelineAllRows => 'Allar';
+  @override
+  String get novelUntil => 'Þar til';
+  @override
+  String get novelWhen => 'Hvenær';
+  @override
+  String get novelPov => 'Sjónarhorn';
+  @override
+  String get novelStatus => 'Staða';
+  @override
+  String get novelPortrait => 'Andlitsmynd';
+  @override
+  String get novelRole => 'Hlutverk';
+  @override
+  String get novelAge => 'Aldur';
+  @override
+  String get novelBorn => 'Fæðing';
+  @override
+  String get novelHome => 'Býr í';
+  @override
+  String get novelWants => 'Vill';
+  @override
+  String get novelFears => 'Óttast';
+  @override
+  String get novelTies => 'Tengsl';
+  @override
+  String get novelPicture => 'Mynd';
+  @override
+  String get novelIdea => 'Hugmynd';
+  @override
+  String get novelDraft => 'Uppkast';
+  @override
+  String get novelRevision => 'Endurskoðun';
+  @override
+  String get novelDone => 'Lokið';
+  @override
+  String get novelProtagonist => 'Aðalpersóna';
+  @override
+  String get novelAlly => 'Bandamaður';
+  @override
+  String get novelAntagonist => 'Andstæðingur';
+  @override
+  String get novelSpeaks => 'Talsmáti';
+  @override
+  String get novelChanges => 'Hvað breytist';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name" þarf stillingar sínar undir sér, til dæmis label: Nafn';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'óþekkt gerð reits „$name"; gerðirnar eru: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'óþekkt stilling „$name"; reitur hefur: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: þarf lista, til dæmis [a, b]';
+  @override
   String get newWhiteboardHere => 'Ný tafla hér';
   @override
   String get newWhiteboardTitle => 'Ný tafla';
@@ -6606,6 +6897,8 @@ final class IcelandicStrings extends Strings {
   String todoBlockContext(String name) => 'samhengi $name';
   @override
   String todoBlockTag(String name) => 'merki $name';
+  @override
+  String viewNot(String what) => 'ekki $what';
   @override
   String get todoBlockDueOverdue => 'komin fram yfir skiladag';
   @override

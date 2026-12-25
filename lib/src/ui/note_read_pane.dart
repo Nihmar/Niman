@@ -5,8 +5,8 @@ import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/markdown/render/diagram_edit_scope.dart';
 import 'package:niman/src/markdown/render/diagram_save_scope.dart';
+import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
-import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/ui/note_headed.dart';
 import 'package:niman/src/ui/note_links.dart';
 import 'package:niman/src/ui/note_view_parts.dart';
@@ -43,8 +43,8 @@ final class NoteReadPane extends StatelessWidget {
       onSave: parts.diagramSave.offered
           ? parts.diagramSave.requestFromRead
           : null,
-      child: TodoBlockScope(
-        builder: parts.todoBlocks,
+      child: FenceScope(
+        builders: parts.fences,
         child: MediaQuery(
           data: MediaQuery.of(context)
               .copyWith(textScaler: noteTextScalerOf(context)),

@@ -212,7 +212,7 @@ to the switch. A place hidden from the rail of a computer (below) is hidden on
 the phones that share the library too.
 
 They start in this order: Home, Notes, Todo and Journal in the bar;
-[Books](shelf.md), Study, [Statistics](statistics.md) and Settings under More; Search and Quick note
+[Books](shelf.md), Study, [Projects](projects.md), [Statistics](statistics.md) and Settings under More; Search and Quick note
 hidden: the [search box](search.md#one-search) in the title bar and **New** are
 the way to them (Search is also `Ctrl+Shift+F`, Quick note `Ctrl+8`). Until you
 choose, the bar is the first four places of the order that are shown. An
@@ -231,7 +231,8 @@ gives way, and the row is greyed, saying why, when the place cannot be hidden
 ([platforms](platforms.md#destinations)).
 
 The places mean different things on a wide window: Notes, Search (and the tag
-tree behind it) and [Study](flashcards.md#study-the-decks) are **sidebar
+tree behind it), [Study](flashcards.md#study-the-decks) and
+[Projects](projects.md#the-place) are **sidebar
 views** — they swap what the left panel shows while the open notes and the
 right panel stay — and Home, Todo, the Journal, Books and Statistics are **content
 destinations**, opening as a pinned tab in the focused pane; each has the left
@@ -278,6 +279,7 @@ sync) in `.niman/settings.json`.
 | `attachmentsFolder` | `assets` | Where copied-in images and voice clips live, under the library root (**Settings → Folders and paths**; under it, **Manage attachments** opens the [attachment manager](attachments.md)) |
 | `annotationsFolder` | `Annotations` | Where a note annotating a PDF or a book is made, when the file has none yet (see [organization](organization.md)) |
 | `captureFolder` | `Clippings` | Where a web page or a quote captured as a new note goes (**Settings → Folders and paths → Web captures folder**), whatever `newItemLocation` says; the capture can still pick another folder for one page. Its pictures go in `attachmentsFolder` (see [web capture](web-capture.md)) |
+| `projectsFolder` | `Projects` | Where a new [project](projects.md#a-new-project) goes (**Settings → Folders and paths → Projects folder**); the form can pick another for one |
 | `booksFolder` | none (= named by the first download) | Where books downloaded from a catalog go, one folder per author (**Settings → Catalogs → Download folder**, see [shelf](shelf.md#downloading)): the app's word for *Books* in its language the first time, kept from then on, and following the folder when it is renamed |
 | `catalogs` | none | The library's OPDS catalogs, an object keyed by each catalog's id: `{"name", "url", "user"}`; the password and a trusted certificate stay on the device (see [shelf](shelf.md#catalogs)) |
 | `highlightColour` | `yellow` | The colour a passage of a PDF or a book is highlighted in: the one last chosen (`yellow`, `green`, `blue`, `pink`; see [organization](organization.md)) |
@@ -366,8 +368,8 @@ leave the file at its next write.
 | `deviceNavigation` | none (= the library's `navigation`) | This device's own navigation, same shape as `navigation`, set by **Only on this device**; while there, it wins |
 | `deviceHome` | none (= the library's Home) | This device's own Home, the object `.niman/home.json` would hold, the phone's sizes with it, set by **Only on this device**; while there, it wins |
 
-The five folder keys — `listNoteFolder`, `templateFolder`,
-`attachmentsFolder`, `annotationsFolder`, `captureFolder` — are paths
+The six folder keys — `listNoteFolder`, `templateFolder`,
+`attachmentsFolder`, `annotationsFolder`, `captureFolder`, `projectsFolder` — are paths
 under the library root, created the first time something is written there: the
 page says so once, over the rows, and a folder that is not there yet is not
 marked. One that cannot be used is, with a warning on its row: a file has its

@@ -8,6 +8,7 @@
 /// of the index.
 library;
 
+import 'package:niman/src/frontmatter/field_worth.dart';
 import 'package:niman/src/frontmatter/parser.dart' show normalizeTag;
 import 'package:niman/src/search/query/query_dates.dart';
 import 'package:niman/src/search/query/search_query.dart';
@@ -68,6 +69,7 @@ final class _QueryParser {
   final Set<String> fieldKeys;
 
   final List<_Item> _items = [];
+  QuerySort? _sort;
   bool _pendingOr = false;
   int _orStart = 0;
   _Class? _previous;
@@ -115,6 +117,13 @@ final class _QueryParser {
         _addOr(start);
         lastKind = _TokenEnd.or;
         continue;
+      }
+      if (!negated) {
+        if (_sortOf(token, start, end) case final sort?) {
+          _sort = sort;
+          lastKind = _TokenEnd.other;
+          continue;
+        }
       }
       final filter = _colonFilter(token, start, end, negated);
       if (filter != null) {
@@ -220,7 +229,19 @@ final class _QueryParser {
       excluded: excluded,
       filterGroups: groups,
       containsText: plain.toString(),
+      sort: _sort,
     );
+  }
+
+  /// The order [token] asks for, `sort:when`, or null: by a key the notes have,
+  /// or by what a note has without one (`sortColumns`).
+  QuerySort? _sortOf(String token, int start, int end) {
+    if (!token.toLowerCase().startsWith('sort:')) return null;
+    final down = token.startsWith('-', 5);
+    final key = token.substring(down ? 6 : 5).toLowerCase();
+    return sortColumns.containsKey(key) || fieldKeys.contains(key)
+        ? QuerySort(key, down: down, span: (start: start, end: end))
+        : null;
   }
 
   /// The end of the bare token at [from]: up to a space, but a quoted value
@@ -323,6 +344,8 @@ final class _QueryParser {
     if (colon <= 0) return null;
     final name = token.substring(0, colon);
     var value = token.substring(colon + 1);
+    // In quotes it is the text, whatever it looks like.
+    final range = parseFieldRange(value);
     if (_identifier.matchAsPrefix(name)?.end != name.length) return null;
     // `https://…`, a time, a lone colon: text, not a filter.
     if (value.isEmpty || value.startsWith('//')) return null;
@@ -382,6 +405,17 @@ final class _QueryParser {
           value: target,
         );
     }
+    // The words of a note are counted, whatever its properties say.
+    if (key == 'words' && range?.number != null) {
+      return QueryFilter(
+        kind: FilterKind.field,
+        span: span,
+        negated: negated,
+        key: key,
+        value: value,
+        range: range,
+      );
+    }
     // A word and a colon is a filter only for a key the notes have: `error:404`
     // and `re:budget` are text.
     if (!fieldKeys.contains(key)) return null;
@@ -391,6 +425,7 @@ final class _QueryParser {
       negated: negated,
       key: key,
       value: value,
+      range: range,
     );
   }
 

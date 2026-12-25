@@ -1979,6 +1979,12 @@ final class RomanianStrings extends Strings {
   String get searchHelpDates =>
       'Modificată sau creată: un an, o lună sau o zi, cu > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'note după numărul sau data dintr-o proprietate, și 18..30';
+  @override
+  String get searchHelpSort =>
+      'în ordinea unei proprietăți; cu minus, întâi cele mai mari';
+  @override
   String get searchHelpLinks => 'Are o legătură la altă notă';
   @override
   String get searchHelpType => 'Note de acel tip';
@@ -2755,6 +2761,9 @@ final class RomanianStrings extends Strings {
       '[[{{parent}}]] pentru un link de întoarcere.';
   @override
   String get templateHelpFolderValueBody => 'Dosarul în care a ajuns nota.';
+  @override
+  String get templateHelpProjectBody =>
+      'Dosarul proiectului în care se face nota; gol în afara unui proiect.';
   @override
   String get templateHelpClipboardBody =>
       'Ce este în clipboard și selecția din editor când nota a pornit de '
@@ -6434,6 +6443,289 @@ final class RomanianStrings extends Strings {
   String get featureAboutWhiteboards =>
       'O suprafață liberă de carduri și săgeți';
   @override
+  String get featureNameProjects => 'Proiecte';
+  @override
+  String get featureAboutProjects =>
+      'Romane și alte lucrări, cu propriile tipuri de note';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Manuscris';
+  @override
+  String get novelScenes => 'Scene';
+  @override
+  String get novelCharacters => 'Personaje';
+  @override
+  String get novelWorld => 'Lume';
+  @override
+  String get novelScene => 'Scenă';
+  @override
+  String get novelCharacter => 'Personaj';
+  @override
+  String get novelPlace => 'Loc';
+  @override
+  String get novelEvent => 'Eveniment';
+  @override
+  String get newProjectTitle => 'Proiect nou';
+  @override
+  String get projectMakeFolder => 'Transformă acest dosar într-un proiect';
+  @override
+  String get projectFolderTaken => 'Există deja ceva cu acest nume aici';
+  @override
+  String get projectTypeEmpty => 'Gol';
+  @override
+  String get projectTypeEmptyAbout => 'O notă de proiect și nimic altceva';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scene, personaje, locuri, evenimente și un manuscris';
+  @override
+  String get projectTypeOwnAbout => 'Din șabloanele tale';
+  @override
+  String get projectWillCreate => 'Se vor crea';
+  @override
+  String projectWordsOf(int words, int goal) => '$words din $goal cuvinte';
+  @override
+  String get projectsEmpty => 'Niciun proiect încă';
+  @override
+  String get projectsEmptyHint =>
+      'Un proiect ține împreună notele unei lucrări: un roman cu scenele, '
+      'personajele și locurile lui';
+  @override
+  String get projectsFolderTitle => 'Dosarul proiectelor';
+  @override
+  String get projectsFolderSubtitle => 'Proiectele noi';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Tipul proiectului nu are un șablon pentru “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Câmpurile acestui fel de notă nu pot fi citite din șablonul ei';
+  @override
+  String get sheetOpenTemplate => 'Deschide șablonul';
+  @override
+  String get manuscriptColumns => 'Coloane';
+  @override
+  String get manuscriptList => 'Listă';
+  @override
+  String get manuscriptFilter => 'Filtrează scenele';
+  @override
+  String get manuscriptOrder => 'Ordonează după';
+  @override
+  String get manuscriptGroup => 'Grupează după';
+  @override
+  String get manuscriptNoGroup => 'Fără grupuri';
+  @override
+  String get manuscriptChapter => 'Capitol';
+  @override
+  String get manuscriptWords => 'Cuvinte';
+  @override
+  String get manuscriptAddScene => 'Adaugă o scenă';
+  @override
+  String get manuscriptSceneHint => 'Titlul scenei';
+  @override
+  String get manuscriptAddChapter => 'Adaugă un capitol';
+  @override
+  String get manuscriptChapterHint => 'Titlul capitolului';
+  @override
+  String get manuscriptDeleteChapter => 'Șterge capitolul';
+  @override
+  String get manuscriptTakeOut => 'Scoate din carte';
+  @override
+  String get manuscriptNotPlaced => 'Neașezate';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scenele proiectului pe care niciun capitol nu le numește';
+  @override
+  String get showManuscriptTooltip => 'Arată manuscrisul';
+  @override
+  String get whiteboardFromProject => 'Din proiect';
+  @override
+  String get whiteboardOnlyAbsent => 'Doar ce nu este aici';
+  @override
+  String get whiteboardTurnInto => 'Transformă în';
+  @override
+  String get whiteboardPlainNote => 'Notă simplă';
+  @override
+  String get whiteboardLayOutScenes => 'Așază scenele pe capitole';
+  @override
+  String get overviewLast => 'Continuă de aici';
+  @override
+  String get overviewChecks => 'De rezolvat';
+  @override
+  String get overviewCustomise => 'Personalizează';
+  @override
+  String get viewNoProject => 'Această notă nu este în niciun proiect.';
+  @override
+  String get projectTypesTitle => 'Tipuri de proiect';
+  @override
+  String get projectTypesAbout =>
+      'Notele deja scrise nu sunt rescrise: o proprietate scoasă aici rămâne '
+      'în ele.';
+  @override
+  String get projectKindAdd => 'Adaugă un fel de notă';
+  @override
+  String get fieldStoryDate => 'dată din poveste';
+  @override
+  String get fieldPicture => 'imagine';
+  @override
+  String get fieldChoice => 'alegere';
+  @override
+  String get fieldLink => 'link către o notă';
+  @override
+  String get fieldLinks => 'linkuri către note';
+  @override
+  String get fieldChoices => 'Valori, una pe rând';
+  @override
+  String get fieldLinkAny => 'Orice notă';
+  @override
+  String get fieldShownIn => 'Afișată și în';
+  @override
+  String get fieldRenameNotes => 'O redenumești și în note?';
+  @override
+  String get projectPartOf => 'Parte din';
+  @override
+  String get overviewMisplaced =>
+      'Parte din el însuși sau dintr-un proiect care nu există';
+  @override
+  String get overviewLoose => 'Scene în niciun capitol';
+  @override
+  String get overviewAlone => 'Personaje în nicio scenă';
+  @override
+  String get manuscriptSceneTitles => 'Titlurile scenelor';
+  @override
+  String get manuscriptGone => 'Scene fără notă';
+  @override
+  String get storyRealCalendar => 'Calendar real';
+  @override
+  String get storyNewCalendar => 'Calendar nou';
+  @override
+  String get storyMainCalendar => 'Calendar principal';
+  @override
+  String get storyMakeMain => 'Fă-l calendarul principal';
+  @override
+  String get storyOtherCalendar =>
+      'Un mod de a citi o dată și de a o scrie: notele o păstrează pe cea a '
+      'calendarului principal.';
+  @override
+  String get storyMonths => 'Luni';
+  @override
+  String get storyAddMonth => 'Adaugă o lună';
+  @override
+  String get storyMonthBroken => 'Lipsește numărul de zile';
+  @override
+  String get storyDays => 'Zile';
+  @override
+  String get storyWeek => 'Zilele săptămânii';
+  @override
+  String get storyEra => 'După an';
+  @override
+  String get storyEraBefore => 'Înainte de primul an';
+  @override
+  String get storyFirstDay => 'Prima lui zi cade pe';
+  @override
+  String get storySharedDay => 'Indică o zi comună';
+  @override
+  String get storySameDays => 'Aceleași zile, în ambele';
+  @override
+  String get storyTime => 'Oră';
+  @override
+  String get storyOutside => 'Date pe care calendarul nu le are';
+  @override
+  String get storyDatesMoved => 'Aceste date ar însemna altă zi';
+  @override
+  String get storyDatesLeave => 'Lasă datele';
+  @override
+  String get storyDatesMove => 'Mută datele';
+  @override
+  String get timelineTitle => 'Cronologie';
+  @override
+  String get timelineChronology => 'Ordinea faptelor';
+  @override
+  String get timelinePlot => 'Intrigă';
+  @override
+  String get timelineCompact => 'Compact';
+  @override
+  String get timelineToScale => 'La scară';
+  @override
+  String get timelineOutOfOrder => 'Povestită în altă ordine';
+  @override
+  String get timelineNoDate => 'Fără dată';
+  @override
+  String get timelineAbout =>
+      'Dă o dată unei scene sau unui eveniment și va fi aici, în ordinea în '
+      'care se întâmplă lucrurile.';
+  @override
+  String get timelineChanged =>
+      'Nu s-a făcut: nota s-a schimbat. Încearcă din nou.';
+  @override
+  String get timelineBoth => 'Fapte și intrigă';
+  @override
+  String get timelinePresent => 'Prezent';
+  @override
+  String get timelineTwice => 'În două scene deodată';
+  @override
+  String get timelineSetTime => 'Setează o oră';
+  @override
+  String get timelineRows => 'Rânduri…';
+  @override
+  String get timelineAllRows => 'Toate';
+  @override
+  String get novelUntil => 'Până la';
+  @override
+  String get novelWhen => 'Când';
+  @override
+  String get novelPov => 'Punct de vedere';
+  @override
+  String get novelStatus => 'Stare';
+  @override
+  String get novelPortrait => 'Portret';
+  @override
+  String get novelRole => 'Rol';
+  @override
+  String get novelAge => 'Vârstă';
+  @override
+  String get novelBorn => 'Naștere';
+  @override
+  String get novelHome => 'Locuiește în';
+  @override
+  String get novelWants => 'Vrea';
+  @override
+  String get novelFears => 'Se teme de';
+  @override
+  String get novelTies => 'Legături';
+  @override
+  String get novelPicture => 'Imagine';
+  @override
+  String get novelIdea => 'Idee';
+  @override
+  String get novelDraft => 'Ciornă';
+  @override
+  String get novelRevision => 'Revizuire';
+  @override
+  String get novelDone => 'Gata';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Aliat';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Cum vorbește';
+  @override
+  String get novelChanges => 'Ce se schimbă';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” are nevoie dedesubt de setările sale, de exemplu label: Nume';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'tip de câmp necunoscut “$name”; tipurile sunt: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'setare necunoscută “$name”; un câmp are: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: are nevoie de o listă, de exemplu [a, b]';
+  @override
   String get newWhiteboardHere => 'Tablou alb nou aici';
   @override
   String get newWhiteboardTitle => 'Tablou alb nou';
@@ -6724,6 +7016,8 @@ final class RomanianStrings extends Strings {
   String todoBlockContext(String name) => 'context $name';
   @override
   String todoBlockTag(String name) => 'etichetă $name';
+  @override
+  String viewNot(String what) => 'nu $what';
   @override
   String get todoBlockDueOverdue => 'întârziate';
   @override

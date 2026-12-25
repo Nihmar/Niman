@@ -12,22 +12,28 @@ bool _registered = false;
 void ensureAppGrammars() {
   if (_registered) return;
   _registered = true;
-  highlight.registerLanguage('todo', _todoBlock);
+  highlight
+    ..registerLanguage('todo', _todoBlock)
+    ..registerLanguage('view', _viewBlock);
 }
 
-/// A `todo` block: a known key is an attribute, any other first word of a line
+/// The keys of a `todo` block, and those of a `view` one (#1599).
+final Mode _todoBlock = _block(
+  'link|project|context|tag|due|priority|done|sort',
+);
+final Mode _viewBlock = _block('find|show|fields|group|sort|limit|in');
+
+/// A block of `key: value` lines, of [keys]: one of them is an attribute, any
+/// other first word of a line
 /// is a key the block does not know, in the colour of a deletion, and what
 /// follows a colon is a value, its dates and its `[[Note]]` set apart.
 ///
 /// No lookahead for the colon: the highlighter tests a mode's `begin` on the
 /// text it matched alone, where a lookahead never holds.
-final Mode _todoBlock = Mode(
+Mode _block(String keys) => Mode(
   case_insensitive: true,
   contains: <Mode>[
-    Mode(
-      className: 'attr',
-      begin: r'^[ \t]*(?:link|project|context|tag|due|priority|done|sort)\b',
-    ),
+    Mode(className: 'attr', begin: '^[ \\t]*(?:$keys)\\b'),
     Mode(className: 'deletion', begin: r'^[ \t]*[A-Za-z_][\w-]*'),
     Mode(
       className: 'string',

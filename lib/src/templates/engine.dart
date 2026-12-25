@@ -34,13 +34,13 @@ import 'package:niman/src/core/weeks.dart';
 import 'package:niman/src/links/slug.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// Where the note is being made from (T-TPL-04): the four values a
+/// Where the note is being made from (T-TPL-04): the values a
 /// template can ask about its surroundings rather than about a date or
 /// the user.
 ///
-/// A context that is supplied answers all four, empty string included —
+/// A context that is supplied answers all of them, empty string included —
 /// an empty clipboard is an answer, not a missing one. A caller that
-/// supplies none leaves the four placeholders standing, which is what
+/// supplies none leaves the placeholders standing, which is what
 /// every other unknown does here.
 @immutable
 final class TemplateContext {
@@ -50,9 +50,10 @@ final class TemplateContext {
     this.folder = '',
     this.clipboard = '',
     this.selection = '',
+    this.project,
   });
 
-  /// Every value empty, but present: the four placeholders resolve, to
+  /// Every value empty, but present: the placeholders resolve, to
   /// nothing.
   static const TemplateContext empty = TemplateContext();
 
@@ -79,21 +80,28 @@ final class TemplateContext {
   /// command that starts a note from one.
   final String selection;
 
+  /// The library-relative folder of the project the note is made in (#1589):
+  /// empty for a project that is the library itself, null outside any project,
+  /// where the placeholder answers with nothing.
+  final String? project;
+
   /// This context with [folder] filled in.
   TemplateContext withFolder(String folder) => TemplateContext(
     parent: parent,
     folder: folder,
     clipboard: clipboard,
     selection: selection,
+    project: project,
   );
 
   /// The value of the placeholder called [name], or null when [name] is
-  /// not one of the four.
+  /// not one of them.
   String? valueFor(String name) => switch (name) {
     'parent' => parent,
     'folder' => folder,
     'clipboard' => clipboard,
     'selection' => selection,
+    'project' => project ?? '',
     _ => null,
   };
 }
@@ -223,8 +231,11 @@ String applyTemplate(
         final answer? => _applyTextFilters(answer, filters) ?? whole,
         null => whole,
       },
-      'parent' || 'folder' || 'clipboard' || 'selection' => switch (context
-          ?.valueFor(name)) {
+      'parent' ||
+      'folder' ||
+      'clipboard' ||
+      'selection' ||
+      'project' => switch (context?.valueFor(name)) {
         final value? => _applyTextFilters(value, filters) ?? whole,
         null => whole,
       },
@@ -279,6 +290,7 @@ const Set<String> templatePlaceholderNames = {
   'folder',
   'clipboard',
   'selection',
+  'project',
   'cursor',
   'include',
 };

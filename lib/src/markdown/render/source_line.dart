@@ -463,9 +463,10 @@ final class SourceLine extends StatelessWidget {
     if (drawn) {
       if (index != drawing.start) return line;
       // The block's first line is the one that carries its source.
-      return drawing.todo
-          ? liveTodoUnder(
+      return drawing.fence != null
+          ? liveFenceUnder(
               line,
+              language: drawing.fence!,
               source: drawing.source!,
               theme: theme,
               onPointerDown: onDiagramDown,

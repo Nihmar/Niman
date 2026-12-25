@@ -1,0 +1,227 @@
+// #1596: what a timeline is before it is drawn — the order of its days, the
+// scenes told out of it, and where a card dropped somewhere goes.
+import 'dart:ui' show Offset, Size;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/projects/manuscript.dart';
+import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/projects/timeline.dart';
+import 'package:niman/src/projects/timeline_lanes.dart';
+import 'package:niman/src/ui/projects/timeline/timeline_layout.dart';
+import 'package:niman/src/ui/strings.dart';
+
+import '../fakes/fake_library_session.dart';
+
+const _card = Size(94, 70);
+
+void main() {
+  late FakeLibrarySession session;
+  late ProjectsState state;
+
+  Future<ProjectTimeline> timeline(Map<String, String> notes) async {
+    session = FakeLibrarySession();
+    await session.open('/library', create: true);
+    await ensureNovelType(session);
+    for (final MapEntry(key: name, value: content) in {
+      'Tides': '---\ntype: project\nproject: ${AppStrings.novelType}\n---\n',
+      ...notes,
+    }.entries) {
+      await session.createNote(parentPath: '', name: name, content: content);
+    }
+    state = ProjectsState(session);
+    await state.refresh();
+    addTearDown(() async {
+      state.dispose();
+      await session.close();
+      await session.dispose();
+    });
+    return await readTimeline(state, state.projects.of('Tides.md')!);
+  }
+
+  String scene(String when) => '---\ntype: scene\nwhen: $when\n---\n';
+
+  test(
+    'in the order they happen; one day is in the order of the book',
+    () async {
+      final read = await timeline({
+        'Book':
+            '---\ntype: manuscript\n---\n\n## One\n\n- [[B]]\n- [[A]]\n'
+            '- [[Late]]\n- [[Then]]\n- [[Gone]]\n',
+        'A': scene('12-02-03'),
+        'B': scene('12-02-03'),
+        'Then': scene('10-01-01'),
+        'Late': scene('12-02-03 21:00'),
+        'Nowhere': scene('12-02-31'),
+        'Never': '---\ntype: scene\n---\n',
+        'Ilde': '---\ntype: character\n---\n',
+      });
+      expect(
+        [for (final item in read.dated) item.note.name],
+        ['Then', 'B', 'A', 'Late'],
+      );
+      // A day the calendar does not have is still to be dated.
+      expect(
+        [for (final item in read.undated) item.note.name],
+        ['Never', 'Nowhere'],
+      );
+      // The one gone is still a line of the book.
+      expect(read.told, hasLength(5));
+      expect(read.told.last.note, isNull);
+      expect(read.outOfOrder, {'Then.md'});
+    },
+  );
+
+  test('a prologue from after is one out of order, not all the rest', () async {
+    final read = await timeline({
+      'Book':
+          '---\ntype: manuscript\n---\n\n## One\n\n- [[End]]\n- [[A]]\n'
+          '- [[B]]\n- [[C]]\n',
+      'End': scene('20-01-01'),
+      'A': scene('12-01-01'),
+      'B': scene('12-01-01'),
+      'C': scene('12-03-01'),
+    });
+    expect(read.outOfOrder, {'End.md'});
+  });
+
+  group('laid out', () {
+    late ProjectTimeline read;
+
+    setUp(() async {
+      read = await timeline({
+        'Book':
+            '---\ntype: manuscript\n---\n\n## One\n\n- [[A]]\n- [[B]]\n\n'
+            '## Empty\n\n## Two\n\n- [[C]]\n',
+        'A': scene('12-01-01'),
+        'B': scene('12-01-01'),
+        'C': scene('12-01-11'),
+        'War': '---\ntype: event\nwhen: 12-01-02\nuntil: 12-01-11\n---\n',
+      });
+    });
+
+    test('compact: a column a day, its cards one under the other', () {
+      final days = ChronologyLayout.compact(
+        read.dated,
+        card: _card,
+        band: (_) => '12',
+      );
+      expect(days.spots, const [
+        Offset.zero,
+        Offset(0, 76),
+        Offset(100, 0),
+        Offset(200, 0),
+      ]);
+      expect(days.bands.single.width, 294);
+      expect(days.bars.single.width, 194);
+      final first = days.columns.first;
+      expect(days.dayAt(10), (from: first, to: first));
+      // Nothing is between two days in a row: the nearer.
+      expect(days.dayAt(55), (from: first + 1, to: first + 1));
+      expect(days.dayAt(150), (from: first + 1, to: first + 10));
+      expect(days.dayAt(-60), (from: first - 2, to: first));
+      expect(days.dayAt(290), (from: first + 10, to: first + 12));
+    });
+
+    test('to scale: as far as the days are', () {
+      final days = ChronologyLayout.toScale(
+        read.dated,
+        card: _card,
+        perDay: 20,
+        band: (_) => '12',
+      );
+      expect(days.spots, const [
+        Offset.zero,
+        Offset(0, 76),
+        Offset(20, 152),
+        Offset(200, 0),
+      ]);
+      expect(days.dayAt(101)!.from, read.dated.first.day! + 5);
+    });
+
+    test('the book: where a scene dropped goes, with its own place out', () {
+      final plot = PlotLayout.of(read, card: _card);
+      expect(plot.spots, [0, 100, 300]);
+      expect(plot.chapters[1].x, 200);
+      final first = read.told.first.line;
+      expect(plot.spotAt(10), (chapter: 0, index: 0));
+      expect(plot.spotAt(80), (chapter: 0, index: 1));
+      expect(plot.spotAt(180, moved: first), (chapter: 0, index: 1));
+      expect(plot.spotAt(240), (chapter: 1, index: 0));
+      expect(plot.spotAt(900), (chapter: 2, index: 1));
+      final text = read.manuscript!.manuscript.board.render();
+      expect(
+        withSceneAt(text, plot.spotAt(180, moved: first)!, moved: first),
+        contains('## One\n\n- [[B]]\n- [[A]]\n'),
+      );
+      expect(
+        Manuscript.of(withSceneAt(text, plot.spotAt(240)!, link: '[[D]]'))
+            .chapters[1]
+            .scenes
+            .single
+            .text,
+        '[[D]]',
+      );
+    });
+  });
+
+  // #1597: who is where.
+  test('a row for each character, with the scenes its sheet lists', () async {
+    final read = await timeline({
+      'Ilde': '---\ntype: character\n---\n',
+      'Teo': '---\ntype: character\n---\n',
+      'Extra': '---\ntype: character\n---\n',
+      'Harbour': '---\ntype: place\n---\n',
+      'One':
+          '---\ntype: scene\nwhen: 12-01-01\npov: "[[Ilde]]"\n'
+          'characters: ["[[Teo]]", "[[Ilde]]"]\nplace: "[[Harbour]]"\n---\n',
+      'Two':
+          '---\ntype: scene\nwhen: 12-01-01 09:00\npov: "[[Teo]]"\n'
+          'place: "[[Harbour]]"\n---\n',
+      'Three':
+          '---\ntype: scene\nwhen: 12-01-01 10:00\n'
+          'characters: ["[[Teo]]"]\n---\n',
+      'Empty': '---\ntype: scene\nwhen: 12-01-02\n---\n',
+      'Storm': '---\ntype: event\nwhen: 12-01-03\n---\n',
+    });
+    final kinds = laneKindsOf(read);
+    expect(
+      [for (final kind in kinds) (kind.type, kind.many)],
+      [('character', true), ('place', false)],
+    );
+    Future<TimelineLanes> lanes(LaneKind kind) async => await readLanes(
+      read,
+      kind,
+      await state.notesOf(read.project),
+      (await session.linkSource)!,
+    );
+    final people = await lanes(kinds.first);
+    List<String> names(Iterable<TimelineItem> items) => [
+      for (final item in items) item.note.name,
+    ];
+    expect(
+      [for (final lane in people.lanes) lane.note?.name],
+      ['Teo', 'Ilde', null],
+    );
+    expect(names(people.lanes[0].items), ['One', 'Two', 'Three']);
+    expect(names(people.lanes[0].leads), ['Two']);
+    expect(names(people.lanes[1].leads), ['One']);
+    expect(names(people.lanes[2].items), ['Empty']);
+    expect(names(people.crossing), ['Storm']);
+    expect(people.all, hasLength(3));
+    final scenes = await state.scenesByNoteOf(read.project);
+    expect(scenes['Teo.md'], hasLength(3));
+    // Two scenes with their times are one after the other.
+    expect(
+      [
+        for (final (lane, (a, b)) in people.clashes)
+          (lane.note!.name, a.note.name, b.note.name),
+      ],
+      [('Teo', 'One', 'Two')],
+    );
+    // A place can have two scenes at once.
+    final places = await lanes(kinds.last);
+    expect(names(places.lanes.first.items), ['One', 'Two']);
+    expect(places.clashes, isEmpty);
+  });
+}

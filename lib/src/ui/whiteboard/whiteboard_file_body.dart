@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
-import 'package:niman/src/ui/file_icon.dart';
+import 'package:niman/src/ui/projects/project_icons.dart';
 import 'package:niman/src/ui/shelf/book_cover.dart';
 import 'package:niman/src/ui/shelf/book_cover_frame.dart';
 import 'package:niman/src/ui/shelf/book_cover_tile.dart';
@@ -42,7 +42,14 @@ final class WhiteboardFileBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final path = file.path ?? written;
     final note = file.note;
-    if (note != null) return _note(context, path, note);
+    if (note != null) {
+      final project = sources?.project;
+      if (project == null) return _note(context, path, note);
+      return ListenableBuilder(
+        listenable: project,
+        builder: (context, _) => _note(context, path, note),
+      );
+    }
     final kind = BookKind.of(path);
     if (kind != null && file.path != null) {
       return _book(
@@ -58,28 +65,31 @@ final class WhiteboardFileBody extends StatelessWidget {
 
   Widget _header(String path, String title, {int maxLines = 1}) =>
       WhiteboardCardHeader(
-        icon: fileIconFor(path),
+        icon: projectNoteIcon(sources?.project?.noteAt(path)?.type, path),
         iconColor: tint,
         title: title,
         maxLines: maxLines,
       );
 
-  Widget _note(BuildContext context, String path, WhiteboardNoteContent note) =>
-      _Clipped(
-        header: _header(path, note.title),
-        rest: note.body.isEmpty
-            ? null
-            : WhiteboardMarkdown(
-                text: note.body,
-                mathCache: sources?.mathCache,
-                held: sources?.held,
-              ),
-        children: [
-          for (final field in note.fields) _field(context, field),
-          if (note.fields.isNotEmpty && note.body.isNotEmpty)
-            const SizedBox(height: 6),
-        ],
-      );
+  Widget _note(BuildContext context, String path, WhiteboardNoteContent note) {
+    // What its project says of it, or what the note does.
+    final fields = sources?.project?.fieldsOf(path) ?? note.fields;
+    return _Clipped(
+      header: _header(path, note.title),
+      rest: note.body.isEmpty
+          ? null
+          : WhiteboardMarkdown(
+              text: note.body,
+              mathCache: sources?.mathCache,
+              held: sources?.held,
+            ),
+      children: [
+        for (final field in fields) _field(context, field),
+        if (fields.isNotEmpty && note.body.isNotEmpty)
+          const SizedBox(height: 6),
+      ],
+    );
+  }
 
   Widget _field(BuildContext context, WhiteboardNoteField field) {
     final theme = Theme.of(context);

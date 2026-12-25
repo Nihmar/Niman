@@ -11,7 +11,7 @@ import 'package:niman/src/links/link_moves.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/moved_links.dart';
 import 'package:niman/src/links/parser.dart';
-import 'package:niman/src/links/property_files.dart';
+import 'package:niman/src/links/property_links.dart';
 
 /// How a written target named a file: the forms a link can be written in,
 /// each written back in its own form.
@@ -138,9 +138,9 @@ final class LinkRetarget {
     return '$path$fragment';
   }
 
-  /// The value of a property that named [file], or null when it need not
-  /// change: the link it is, retargeted, or its path in the form it has.
-  String? property(PropertyFile file) {
+  /// The value of the property [file] after the move, or null when it need
+  /// not change: the link it is, retargeted, or its path in the form it has.
+  String? property(PropertyLink file) {
     switch (file.link) {
       case final WikiLink link:
         final moved = wikiLink(link);

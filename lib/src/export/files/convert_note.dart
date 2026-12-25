@@ -124,7 +124,7 @@ final class ConvertNote {
               cover: answer.cover,
               pictures: answer.pictures,
               held: null,
-              todoBlocks: answer.todo,
+              fences: answer.todo,
               kanban: _settings.kanban,
             ),
             temp,
@@ -148,7 +148,7 @@ final class ConvertNote {
     images: images,
     links: _links.urls(text, entry.rel, _settings.format.extension),
     anchors: _links.anchors(text, entry.rel),
-    todoBlocks: answer.todo,
+    fences: answer.todo,
     kanban: _settings.kanban,
   );
 
@@ -163,7 +163,7 @@ final class ConvertNote {
     final cover = format == ExportFormat.epub
         ? epubMetadataOf(text).cover
         : null;
-    final todo = ExportSources.todoBlockSources(text);
+    final todo = ExportSources.fenceSources(text);
     if (pictures.isEmpty && cover == null && todo.isEmpty) {
       return const ConvertAnswer();
     }

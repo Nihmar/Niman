@@ -9,7 +9,7 @@ library;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/files/convert_messages.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:path/path.dart' as p;
@@ -18,7 +18,7 @@ const AppLogger _log = AppLogger(name: 'convert');
 
 /// The lists the `todo` fences with the given sources are, for the note at
 /// library-relative path `note`.
-typedef ConvertTodoBlocks = Future<PrintedTodoBlocks> Function(
+typedef ConvertFences = Future<PrintedFences> Function(
   List<String> sources,
   String note,
 );
@@ -26,14 +26,14 @@ typedef ConvertTodoBlocks = Future<PrintedTodoBlocks> Function(
 /// Answers the isolate's questions for the library at [root].
 ///
 /// Pictures and cover resolve against [linkSource], as the single note's
-/// export resolves them, not against the notes converted. [todoBlocks] asks
+/// export resolves them, not against the notes converted. [fences] asks
 /// the tasks (`ExportTodoBlocks.ofSources`); without it a fence is printed as
 /// the code it is; without [whiteboards] an embedded one is its words.
 ConvertResolver convertResolver({
   required String root,
   LinkSource? linkSource,
   WhiteboardPictures? whiteboards,
-  ConvertTodoBlocks? todoBlocks,
+  ConvertFences? fences,
 }) => (ask) async {
   final notePath = p.joinAll([root, ...ask.note.split('/')]);
   Future<String?> find(String target) async {
@@ -59,8 +59,8 @@ ConvertResolver convertResolver({
   return ConvertAnswer(
     pictures: pictures,
     cover: cover == null ? null : await find(cover),
-    todo: ask.todo.isEmpty || todoBlocks == null
-        ? const <String, PrintedTodoBlock>{}
-        : await todoBlocks(ask.todo, ask.note),
+    todo: ask.todo.isEmpty || fences == null
+        ? const <String, PrintedFence>{}
+        : await fences(ask.todo, ask.note),
   );
 };

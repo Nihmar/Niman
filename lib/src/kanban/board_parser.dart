@@ -40,6 +40,7 @@ KanbanBoard parseKanban(String text) {
   final contentLines = lines.last.isEmpty ? lines.length - 1 : lines.length;
 
   final columns = <KanbanColumn>[];
+  final titles = <({int line, String text})>[];
   var frontmatterEnd = 0;
   int? footer;
 
@@ -66,7 +67,11 @@ KanbanBoard parseKanban(String text) {
     closeCard();
     final open = heading;
     if (open == null) return;
-    var last = regionEnd - 1;
+    // A title after its last card is over the columns to come: the column's
+    // own lines end before it.
+    final after = cards.isEmpty ? headingLine : cards.last.end;
+    final title = titles.where((title) => title.line >= after).firstOrNull;
+    var last = (title?.line ?? regionEnd) - 1;
     while (last > headingLine && plain[last].trim().isEmpty) {
       last--;
     }
@@ -114,6 +119,8 @@ KanbanBoard parseKanban(String text) {
       closeColumn(i);
       heading = facts;
       headingLine = i;
+    } else if (facts.headingLevel == 1 && facts.indent <= _maxBlockIndent) {
+      titles.add((line: i, text: facts.headingText));
     } else if (heading != null &&
         facts.isBullet &&
         facts.indent <= _maxBlockIndent) {
@@ -132,6 +139,7 @@ KanbanBoard parseKanban(String text) {
     settingsLine: footer,
     frontmatterEnd: frontmatterEnd,
     lineEnding: lineEndingOf(text),
+    titles: titles,
     settings: readKanbanSettings(text),
   );
 }

@@ -29,6 +29,7 @@ final class ConvertEnv {
     required this.saveFile,
     required this.startFolder,
     this.outsideFolder,
+    this.book,
   });
 
   /// The library's root, absolute.
@@ -82,4 +83,12 @@ final class ConvertEnv {
   /// The place outside the app that was picked for the run's loose files and
   /// zips; null when nothing goes there.
   final String? outsideFolder;
+
+  /// The book the run's one note is, when it is the Manuscript of a project
+  /// (#1594): converted in the note's place, as the note at its `at`.
+  final ConvertBook? book;
 }
+
+/// A book converted in the place of the note at `note`: `text`, whose links are
+/// written against the note at `at`, which names the file too.
+typedef ConvertBook = ({String note, String at, String text});

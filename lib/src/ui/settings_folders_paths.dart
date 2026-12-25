@@ -52,6 +52,7 @@ final class _SettingsFoldersPathsScreenState
   String? _attachmentsFolder;
   String? _annotationsFolder;
   String? _captureFolder;
+  String? _projectsFolder;
   String? _quickNotePath;
   ExportFolder _exportFolder = ExportFolder.system;
 
@@ -87,6 +88,7 @@ final class _SettingsFoldersPathsScreenState
     final attachmentsFolder = await ops.attachmentsFolder;
     final annotationsFolder = await ops.annotationsFolder;
     final captureFolder = await ops.captureFolder;
+    final projectsFolder = await ops.projectsFolder;
     final quickNotePath = await ops.quickNotePath;
     final settings = widget.controller.librarySettings;
     final exportFolder = await settings.exportFolder;
@@ -99,6 +101,7 @@ final class _SettingsFoldersPathsScreenState
       _attachmentsFolder = attachmentsFolder;
       _annotationsFolder = annotationsFolder;
       _captureFolder = captureFolder;
+      _projectsFolder = projectsFolder;
       _quickNotePath = quickNotePath;
       _exportFolder = exportFolder;
     });
@@ -110,6 +113,7 @@ final class _SettingsFoldersPathsScreenState
       attachmentsFolder,
       annotationsFolder,
       captureFolder,
+      projectsFolder,
     ]);
   }
 
@@ -199,6 +203,17 @@ final class _SettingsFoldersPathsScreenState
     if (saved != null && mounted) setState(() => _captureFolder = saved);
   }
 
+  /// Where new projects are made (#1590).
+  Future<void> _pickProjectsFolder() async {
+    final saved = await _pickFolder(
+      title: AppStrings.projectsFolderTitle,
+      current: _projectsFolder ?? defaultProjectsFolder,
+      save: (ops, folder) => ops.setProjectsFolder(folder: folder),
+      read: (ops) => ops.projectsFolder,
+    );
+    if (saved != null && mounted) setState(() => _projectsFolder = saved);
+  }
+
   /// Asks where new notes and folders go (#850).
   Future<void> _chooseNewItemLocation() async {
     final location = await showSettingsChoice<NewItemLocation>(
@@ -284,6 +299,7 @@ final class _SettingsFoldersPathsScreenState
     final attachmentsFolder = _attachmentsFolder ?? defaultAttachmentsFolder;
     final annotationsFolder = _annotationsFolder ?? defaultAnnotationsFolder;
     final captureFolder = _captureFolder ?? defaultCaptureFolder;
+    final projectsFolder = _projectsFolder ?? defaultProjectsFolder;
     return SettingsAreaShell(
       title: AppStrings.settingsAreaFolders,
       controller: controller,
@@ -372,6 +388,13 @@ final class _SettingsFoldersPathsScreenState
             subtitle: AppStrings.captureFolderSubtitle,
             value: captureFolder,
             onTap: _pickCaptureFolder,
+          ),
+          _folderRow(
+            key: SettingsKeys.projectsFolder,
+            title: AppStrings.projectsFolderTitle,
+            subtitle: AppStrings.projectsFolderSubtitle,
+            value: projectsFolder,
+            onTap: _pickProjectsFolder,
           ),
           HighlightRow(
             key: SettingsKeys.exportFolder,

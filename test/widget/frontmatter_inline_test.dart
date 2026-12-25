@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/ui/frontmatter_fields.dart';
 
 void main() {
@@ -13,6 +14,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     String note = '---\ntitle: Hello\ntags: [a]\ndate: 2026-10-01\n---\n',
+    DeadLinks dead = DeadLinks.none,
   }) async {
     set = [];
     await tester.pumpWidget(
@@ -21,6 +23,7 @@ void main() {
         home: Scaffold(
           body: FrontmatterFields(
             note: note,
+            deadLinks: dead,
             open: true,
             onToggle: () {},
             onSet: (key, yaml) => set.add((key, yaml)),
@@ -198,5 +201,28 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pump();
     expect(set, isEmpty);
+  });
+
+  testWidgets('a link to a note that is not there is muted (#1588)', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      note:
+          '---\npov: "[[Ilde]]"\nplace: "[[Port]]"\nwho: ["[[Ilde]]", Ilde]\n'
+          'md: "[t](gone.md)"\n---\n',
+      dead: const DeadLinks(wiki: {'Ilde'}, href: {'gone.md'}),
+    );
+    final muted = Theme.of(tester.element(find.byType(FrontmatterFields)))
+        .colorScheme
+        .outline;
+    List<bool> drawnMuted(String text) => [
+      for (final drawn in tester.widgetList<Text>(find.text(text)))
+        drawn.style?.color == muted,
+    ];
+    expect(drawnMuted('[[Ilde]]'), [true, true]);
+    expect(drawnMuted('[t](gone.md)'), [true]);
+    expect(drawnMuted('[[Port]]'), [false]);
+    expect(drawnMuted('Ilde'), [false]);
   });
 }

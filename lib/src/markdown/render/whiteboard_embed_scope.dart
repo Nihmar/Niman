@@ -1,7 +1,7 @@
 /// How a note's `![[Name.canvas]]` is drawn as the whiteboard it names
 /// (#1615).
 ///
-/// As with `TodoBlockScope`, the renderer knows the embed and nothing of
+/// As with `FenceScope`, the renderer knows the embed and nothing of
 /// whiteboards. A surface with no scope shows the embed as the text it is.
 library;
 

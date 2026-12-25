@@ -1909,6 +1909,12 @@ final class EnglishStrings extends Strings {
   String get searchHelpDates =>
       'Modified or created: a year, a month or a day, with > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notes by the number or the date in a property, as 18..30 does';
+  @override
+  String get searchHelpSort =>
+      'in the order of a property; with the minus, the greatest first';
+  @override
   String get searchHelpLinks => 'Has a link to another note';
   @override
   String get searchHelpType => 'Notes of that kind';
@@ -2674,6 +2680,9 @@ final class EnglishStrings extends Strings {
       '[[{{parent}}]] for a link back to it.';
   @override
   String get templateHelpFolderValueBody => 'The folder the note ended up in.';
+  @override
+  String get templateHelpProjectBody =>
+      'The folder of the project the note is made in; empty outside a project.';
   @override
   String get templateHelpClipboardBody =>
       'What is on the clipboard, and the editor selection when the note was '
@@ -6234,6 +6243,288 @@ final class EnglishStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'A free surface of cards and arrows';
   @override
+  String get featureNameProjects => 'Projects';
+  @override
+  String get featureAboutProjects =>
+      'Novels and other work, with notes of their own kinds';
+  @override
+  String get novelType => 'Novel';
+  @override
+  String get novelManuscript => 'Manuscript';
+  @override
+  String get novelScenes => 'Scenes';
+  @override
+  String get novelCharacters => 'Characters';
+  @override
+  String get novelWorld => 'World';
+  @override
+  String get novelScene => 'Scene';
+  @override
+  String get novelCharacter => 'Character';
+  @override
+  String get novelPlace => 'Place';
+  @override
+  String get novelEvent => 'Event';
+  @override
+  String get newProjectTitle => 'New project';
+  @override
+  String get projectMakeFolder => 'Make this folder a project';
+  @override
+  String get projectFolderTaken => 'Something here already has that name';
+  @override
+  String get projectTypeEmpty => 'Empty';
+  @override
+  String get projectTypeEmptyAbout => 'A project note and nothing else';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scenes, characters, places, events and a manuscript';
+  @override
+  String get projectTypeOwnAbout => 'From your own templates';
+  @override
+  String get projectWillCreate => 'This will be created';
+  @override
+  String projectWordsOf(int words, int goal) => '$words of $goal words';
+  @override
+  String get projectsEmpty => 'No projects yet';
+  @override
+  String get projectsEmptyHint =>
+      'A project keeps the notes of one work together: a novel with its '
+      'scenes, characters and places';
+  @override
+  String get projectsFolderTitle => 'Projects folder';
+  @override
+  String get projectsFolderSubtitle => 'New projects';
+  @override
+  String sheetNoTemplate(String kind) =>
+      "The project's type has no template for “$kind”";
+  @override
+  String get sheetBrokenTemplate =>
+      'The fields of this kind of note cannot be read from its template';
+  @override
+  String get sheetOpenTemplate => 'Open the template';
+  @override
+  String get manuscriptColumns => 'Columns';
+  @override
+  String get manuscriptList => 'List';
+  @override
+  String get manuscriptFilter => 'Filter the scenes';
+  @override
+  String get manuscriptOrder => 'Order by';
+  @override
+  String get manuscriptGroup => 'Group by';
+  @override
+  String get manuscriptNoGroup => 'No groups';
+  @override
+  String get manuscriptChapter => 'Chapter';
+  @override
+  String get manuscriptWords => 'Words';
+  @override
+  String get manuscriptAddScene => 'Add a scene';
+  @override
+  String get manuscriptSceneHint => 'Scene title';
+  @override
+  String get manuscriptAddChapter => 'Add a chapter';
+  @override
+  String get manuscriptChapterHint => 'Chapter title';
+  @override
+  String get manuscriptDeleteChapter => 'Delete chapter';
+  @override
+  String get manuscriptTakeOut => 'Take out of the book';
+  @override
+  String get manuscriptNotPlaced => 'Not placed';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scenes of the project that no chapter names';
+  @override
+  String get showManuscriptTooltip => 'Show the manuscript';
+  @override
+  String get whiteboardFromProject => 'From the project';
+  @override
+  String get whiteboardOnlyAbsent => 'Only what is not here';
+  @override
+  String get whiteboardTurnInto => 'Turn into';
+  @override
+  String get whiteboardPlainNote => 'Plain note';
+  @override
+  String get whiteboardLayOutScenes => 'Lay out the scenes by chapter';
+  @override
+  String get overviewLast => 'Pick up here';
+  @override
+  String get overviewChecks => 'To sort out';
+  @override
+  String get overviewCustomise => 'Customise';
+  @override
+  String get viewNoProject => 'This note is in no project.';
+  @override
+  String get projectTypesTitle => 'Project types';
+  @override
+  String get projectTypesAbout =>
+      'The notes already written are not rewritten: a property taken off here '
+      'stays in them.';
+  @override
+  String get projectKindAdd => 'Add a kind of note';
+  @override
+  String get fieldStoryDate => 'story date';
+  @override
+  String get fieldPicture => 'picture';
+  @override
+  String get fieldChoice => 'choice';
+  @override
+  String get fieldLink => 'link to a note';
+  @override
+  String get fieldLinks => 'links to notes';
+  @override
+  String get fieldChoices => 'Values, one to a line';
+  @override
+  String get fieldLinkAny => 'Any note';
+  @override
+  String get fieldShownIn => 'Also shown in';
+  @override
+  String get fieldRenameNotes => 'Rename it in the notes too?';
+  @override
+  String get projectPartOf => 'Part of';
+  @override
+  String get overviewMisplaced =>
+      'Part of itself, or of a project that is not there';
+  @override
+  String get overviewLoose => 'Scenes in no chapter';
+  @override
+  String get overviewAlone => 'Characters in no scene';
+  @override
+  String get manuscriptSceneTitles => 'Scene titles';
+  @override
+  String get manuscriptGone => 'Scenes whose note is gone';
+  @override
+  String get storyRealCalendar => 'Real calendar';
+  @override
+  String get storyNewCalendar => 'New calendar';
+  @override
+  String get storyMainCalendar => 'Main calendar';
+  @override
+  String get storyMakeMain => 'Make it the main calendar';
+  @override
+  String get storyOtherCalendar =>
+      'A way to read a date and to type it: the notes keep the main '
+      'calendar’s.';
+  @override
+  String get storyMonths => 'Months';
+  @override
+  String get storyAddMonth => 'Add a month';
+  @override
+  String get storyMonthBroken => 'No number of days';
+  @override
+  String get storyDays => 'Days';
+  @override
+  String get storyWeek => 'Days of the week';
+  @override
+  String get storyEra => 'After the year';
+  @override
+  String get storyEraBefore => 'Before the first year';
+  @override
+  String get storyFirstDay => 'Its first day falls on';
+  @override
+  String get storySharedDay => 'Give a day the two share';
+  @override
+  String get storySameDays => 'The same days, in both';
+  @override
+  String get storyTime => 'Time';
+  @override
+  String get storyOutside => 'Dates the calendar does not have';
+  @override
+  String get storyDatesMoved => 'These dates would name another day';
+  @override
+  String get storyDatesLeave => 'Leave the dates';
+  @override
+  String get storyDatesMove => 'Move the dates';
+  @override
+  String get timelineTitle => 'Timeline';
+  @override
+  String get timelineChronology => 'Chronology';
+  @override
+  String get timelinePlot => 'Plot';
+  @override
+  String get timelineCompact => 'Compact';
+  @override
+  String get timelineToScale => 'To scale';
+  @override
+  String get timelineOutOfOrder => 'Told out of order';
+  @override
+  String get timelineNoDate => 'No date';
+  @override
+  String get timelineAbout =>
+      'Give a scene or an event a date and it is here, in the order things '
+      'happen.';
+  @override
+  String get timelineChanged => 'Not done: the note has changed. Try again.';
+  @override
+  String get timelineBoth => 'Chronology and plot';
+  @override
+  String get timelinePresent => 'Present';
+  @override
+  String get timelineTwice => 'In two scenes at once';
+  @override
+  String get timelineSetTime => 'Set a time';
+  @override
+  String get timelineRows => 'Rows…';
+  @override
+  String get timelineAllRows => 'All';
+  @override
+  String get novelUntil => 'Until';
+  @override
+  String get novelWhen => 'When';
+  @override
+  String get novelPov => 'Point of view';
+  @override
+  String get novelStatus => 'Status';
+  @override
+  String get novelPortrait => 'Portrait';
+  @override
+  String get novelRole => 'Role';
+  @override
+  String get novelAge => 'Age';
+  @override
+  String get novelBorn => 'Born';
+  @override
+  String get novelHome => 'Lives at';
+  @override
+  String get novelWants => 'Wants';
+  @override
+  String get novelFears => 'Fears';
+  @override
+  String get novelTies => 'Ties';
+  @override
+  String get novelPicture => 'Picture';
+  @override
+  String get novelIdea => 'Idea';
+  @override
+  String get novelDraft => 'Draft';
+  @override
+  String get novelRevision => 'Revision';
+  @override
+  String get novelDone => 'Done';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Ally';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'How they speak';
+  @override
+  String get novelChanges => 'What changes';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” needs its settings under it, such as label: Name';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'unknown kind of field “$name”; the kinds are: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'unknown setting “$name”; a field has: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: needs a list, such as [a, b]';
+  @override
   String get newWhiteboardHere => 'New whiteboard here';
   @override
   String get newWhiteboardTitle => 'New whiteboard';
@@ -6520,6 +6811,8 @@ final class EnglishStrings extends Strings {
   String todoBlockContext(String name) => 'context $name';
   @override
   String todoBlockTag(String name) => 'tag $name';
+  @override
+  String viewNot(String what) => 'not $what';
   @override
   String get todoBlockDueOverdue => 'overdue';
   @override

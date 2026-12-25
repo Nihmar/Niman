@@ -23,11 +23,11 @@ import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/read_block.dart';
 import 'package:niman/src/markdown/render/code_copy.dart';
 import 'package:niman/src/markdown/render/diagram_view.dart';
+import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/inline_spans.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/math_text.dart';
 import 'package:niman/src/markdown/render/read_table.dart';
-import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/preview/code_highlight.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/preview/math_widget.dart';
@@ -155,19 +155,18 @@ final class LeafView extends StatelessWidget {
     );
   }
 
-  /// A fenced block: a Mermaid diagram or a list of tasks when its language
+  /// A fenced block: a Mermaid diagram or what it asks for when its language
   /// says so, code otherwise.
   Widget _fenced(BuildContext context) {
     final language = leaf.node.fenceInfo;
-    // A `todo` fence is its question, empty or not: the list it asks for,
-    // where the note's tasks are at hand, and the code it is where not.
-    if (language != null &&
-        language.toLowerCase() == 'todo' &&
-        !leaf.continued &&
-        leaf.closed) {
-      final list = TodoBlockScope.of(context)
-          ?.build(context, source: leaf.code.join('\n'), theme: theme);
-      if (list != null) return list;
+    // A `todo` or a `view` fence is its question, empty or not: what it asks
+    // for, where that is at hand, and the code it is where not.
+    if (language != null && !leaf.continued && leaf.closed) {
+      final answer = FenceScope.of(
+        context,
+        language,
+      )?.build(context, source: leaf.code.join('\n'), theme: theme);
+      if (answer != null) return answer;
     }
     if (leaf.drawsDiagram) {
       // A tap reads the diagram, and leaves the read view where it is:

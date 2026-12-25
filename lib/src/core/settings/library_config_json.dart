@@ -21,6 +21,7 @@ import 'package:niman/src/core/settings/library_settings.dart'
         defaultCaptureFolder,
         defaultHighlightColour,
         defaultListFolder,
+        defaultProjectsFolder,
         defaultTemplateFolder;
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/core/week_start.dart';
@@ -137,6 +138,7 @@ const Set<String> _knownKeys = {
   'attachmentsFolder',
   'annotationsFolder',
   'captureFolder',
+  'projectsFolder',
   'booksFolder',
   'highlightColour',
   'pinnedCollapsed',
@@ -226,6 +228,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
   final attachments = json['attachmentsFolder'];
   final annotations = json['annotationsFolder'];
   final captures = json['captureFolder'];
+  final projects = json['projectsFolder'];
   final books = json['booksFolder'];
   final highlight = json['highlightColour'];
   return LibraryConfig(
@@ -254,6 +257,9 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     captureFolder: captures is String
         ? cleanCaptureFolder(captures)
         : defaultCaptureFolder,
+    projectsFolder: projects is String
+        ? cleanProjectsFolder(projects)
+        : defaultProjectsFolder,
     booksFolder: books is String ? cleanBooksFolder(books) : '',
     highlightColour: highlight is String && highlight.trim().isNotEmpty
         ? highlight.trim()
@@ -389,6 +395,7 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
     'attachmentsFolder': config.attachmentsFolder,
     'annotationsFolder': config.annotationsFolder,
     'captureFolder': config.captureFolder,
+    'projectsFolder': config.projectsFolder,
     'highlightColour': config.highlightColour,
     'pinnedCollapsed': config.pinnedCollapsed,
     'lineNumbers': config.lineNumbers,

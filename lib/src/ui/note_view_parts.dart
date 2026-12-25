@@ -16,9 +16,9 @@ import 'package:niman/src/links/link_preview.dart' show PreviewLimits;
 import 'package:niman/src/markdown/background_scan.dart';
 import 'package:niman/src/markdown/edit/source_find.dart';
 import 'package:niman/src/markdown/read_parser.dart';
+import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
-import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_edit.dart';
 import 'package:niman/src/markdown/surface.dart';
@@ -36,6 +36,7 @@ import 'package:niman/src/ui/note_diagram_insert.dart';
 import 'package:niman/src/ui/note_diagram_save.dart';
 import 'package:niman/src/ui/note_disk.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
+import 'package:niman/src/ui/note_fences.dart';
 import 'package:niman/src/ui/note_find_keys.dart';
 import 'package:niman/src/ui/note_format_panel_state.dart';
 import 'package:niman/src/ui/note_frontmatter_panel.dart';
@@ -59,11 +60,11 @@ import 'package:niman/src/ui/note_status_word.dart';
 import 'package:niman/src/ui/note_tags.dart';
 import 'package:niman/src/ui/note_task_items.dart';
 import 'package:niman/src/ui/note_text_cache.dart';
-import 'package:niman/src/ui/note_todo_blocks.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/note_view_adapters.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/note_written_words.dart';
+import 'package:niman/src/ui/projects/note_sheet.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:path/path.dart' as p;
@@ -425,12 +426,17 @@ final class NoteViewParts {
   late final NoteFrontmatterPanel frontmatter = NoteFrontmatterPanel(
     enabled: () => view.options.frontmatterPanel,
     surface: () => session.surface,
+    sheet: () => sheet,
+    deadLinks: deadLinks,
     onChanged: () => update(() {}),
     onEdited: () {
       refreshPreview();
       stats.refresh();
     },
   );
+
+  /// The sheet of a project's note (#1591).
+  late final NoteSheet sheet = NoteSheet(this);
 
   /// The source pane's state, for its headings: the outline is read off the
   /// blocks the colours are already drawn from.
@@ -660,11 +666,13 @@ final class NoteViewParts {
   /// reported one.
   int? surfaceCaretLine;
 
-  /// What draws the note's `todo` fences as lists of tasks (#1152), or null
-  /// where there is no list to draw them from: the Todo feature is off, or the
-  /// note is outside a library. The fence is the code it is on disk then.
-  TodoBlockBuilder? get todoBlocks =>
-      NoteTodoBlocks.forNote(view.services.tasks, libraryPath, features);
+  /// What draws the note's `todo` and `view` fences.
+  Map<String, FenceBuilder> get fences => noteFences(
+    libraryPath,
+    tasks: view.services.tasks,
+    sheets: view.services.projects,
+    features: features,
+  );
 
   /// The note read aloud (#1476).
   late final NoteReadAloud readAloud = NoteReadAloud(this);

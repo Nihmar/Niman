@@ -29,12 +29,14 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/editor/markdown_format.dart';
 import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/editor/word_count_index.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/frontmatter/parser.dart';
+import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
@@ -60,6 +62,7 @@ import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/markdown/note_references.dart';
+import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/search/books/book_store.dart';
@@ -128,6 +131,7 @@ final class FakeLibrarySession
   String _attachmentsFolder = defaultAttachmentsFolder;
   String _annotationsFolder = defaultAnnotationsFolder;
   String _captureFolder = defaultCaptureFolder;
+  String _projectsFolder = defaultProjectsFolder;
 
   /// Search hits returned for every word query (empty = no results).
   ///
@@ -1441,9 +1445,12 @@ final class FakeLibrarySession
   static bool _under(String path, String folder) =>
       folder.isNotEmpty && path.startsWith('$folder/');
 
+  /// A search that replaces the fake's own.
+  SearchSource? searchSourceOverride;
+
   @override
   Future<SearchSource?> get searchSource async =>
-      FakeSearchSource(hits: searchHits);
+      searchSourceOverride ?? FakeSearchSource(hits: searchHits);
 
   @override
   Future<ReplaceSource?> get replaceSource async => FakeReplaceSource();
@@ -1470,12 +1477,18 @@ final class FakeLibrarySession
   /// companion's `annotates: "[[file]]"` resolves the way it will against
   /// the library index (#717). A test can replace it to script the
   /// answers instead.
-  FakeLinkSource? linkSourceOverride;
+  LibraryLinks? linkSourceOverride;
 
   @override
   Future<LibraryLinks?> get linkSource async =>
       linkSourceOverride ??
-      FakeLinkSource(notes: [for (final note in _liveNotes()) note.path]);
+      FakeLinkSource(
+        notes: [
+          for (final note in _liveNotes())
+            if (!note.isDir) note.path,
+        ],
+        rowOf: _noteAt,
+      );
 
   @override
   Future<WikilinkSuggester?> get wikilinkSuggester async =>
@@ -2006,6 +2019,14 @@ final class FakeLibrarySession
     _captureFolder = folder;
   }
 
+  @override
+  Future<String> get projectsFolder async => _projectsFolder;
+
+  @override
+  Future<void> setProjectsFolder({required String folder}) async {
+    _projectsFolder = folder;
+  }
+
   /// The colour last highlighted in (#626).
   String highlightColourId = defaultHighlightColour;
 
@@ -2425,6 +2446,9 @@ final class FakeLibrarySession
       title: fm?.fields['title']?.first,
       date: fm?.date,
       pinned: fm?.pinned ?? false,
+      words: row.isDir
+          ? null
+          : WordCount.wordsIn(SourceBuffer.fromText(row.content)),
     );
   }
 
@@ -2436,6 +2460,9 @@ final class FakeLibrarySession
       if (!row.trashed) yield _toNote(row);
     }
   }
+
+  /// The rows of everything that is not in the trash.
+  Iterable<Note> get liveRows => _liveNotes();
 
   /// Every live note paired with its parsed frontmatter (null for folders
   /// and for notes without a block).
@@ -2663,6 +2690,43 @@ final class _FakeFieldSource implements FieldSource {
           ];
     return limit == null ? past : past.take(limit).toList();
   }
+
+  @override
+  Future<List<TypedNote>> typedNotes(
+    Set<String> types, {
+    String? folder,
+  }) async {
+    final out = <TypedNote>[];
+    for (final (note, fm) in _session._liveFrontmatter()) {
+      final type = fm?.fields['type']?.firstOrNull?.toLowerCase();
+      if (type == null || !types.contains(type)) continue;
+      if (folder != null && !isUnder(folder, note.path)) continue;
+      out.add(TypedNote(row: note, type: type, fields: fm!.fields));
+    }
+    return out..sort((a, b) => a.path.compareTo(b.path));
+  }
+
+  @override
+  Future<List<TypedNote>> notesOf(List<int> ids, Set<String> keys) async => [
+    for (final id in ids)
+      for (final (note, fm) in _session._liveFrontmatter())
+        if (note.id == id)
+          TypedNote(
+            row: note,
+            type: fm?.fields['type']?.firstOrNull?.toLowerCase() ?? '',
+            fields: fm?.fields ?? const {},
+          ),
+  ];
+
+  @override
+  Future<List<Note>> filesUnder(String folder, String extension) async => [
+    for (final row in _session._rows)
+      if (!row.isDir &&
+          !row.trashed &&
+          isUnder(folder, row.path) &&
+          row.path.toLowerCase().endsWith(extension))
+        _session._noteAt(row.path),
+  ]..sort((a, b) => a.path.compareTo(b.path));
 
   @override
   Future<int> countWithField(String key, String value) async =>

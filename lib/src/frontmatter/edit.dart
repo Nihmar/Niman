@@ -58,7 +58,7 @@ String setFrontmatterKey(String text, String key, String value) {
       ..write(writtenKey)
       ..write(':');
     if (anchor.isNotEmpty) line.write(' $anchor');
-    line.write(' $value');
+    if (value.isNotEmpty) line.write(' $value');
     if (comment.isNotEmpty) line.write(' $comment');
     return eol == '\r\n' ? '$line\r' : '$line';
   }
@@ -112,6 +112,36 @@ String removeFrontmatterKey(String text, String key) {
     lines.removeRange(block.start, bodyStart);
   }
   return lines.join('\n');
+}
+
+/// [text] with the top-level frontmatter key [from] called [to]: its value, its
+/// comment and its place stay as they are. Unchanged without a [from], or when
+/// there is a [to] already.
+String renameFrontmatterKey(String text, String from, String to) {
+  final block = _blockRange(text);
+  if (block == null) return text;
+  final lines = text.split('\n');
+  final entries = _entriesOf(lines, block);
+  final found = _entryFor(entries, from);
+  if (found == null) return text;
+  final there = _entryFor(entries, to);
+  if (there != null && there != found) return text;
+  lines[found.start] = lines[found.start].replaceFirst(
+    found.writtenKey,
+    yamlKey(to),
+  );
+  return lines.join('\n');
+}
+
+/// The top-level entries of the frontmatter block of [text], in order: each
+/// key, and the lines of the note it is on, `end` left out.
+List<({String key, int start, int end})> frontmatterEntries(String text) {
+  final block = _blockRange(text);
+  if (block == null) return const [];
+  return [
+    for (final entry in _entriesOf(text.split('\n'), block))
+      (key: entry.key, start: entry.start, end: entry.end),
+  ];
 }
 
 /// Whether the frontmatter block of [text] declares the top-level [key] with

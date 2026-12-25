@@ -8,14 +8,14 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'package:meta/meta.dart';
-import 'package:niman/src/convert/convert_todo_sources.dart';
+import 'package:niman/src/convert/convert_fence_sources.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/export/epub_book.dart';
 import 'package:niman/src/export/epub_note_writer.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_note.dart';
 import 'package:niman/src/export/export_sources.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/import/html/html_convert_failures.dart';
 import 'package:niman/src/import/html/html_convert_types.dart';
 import 'package:niman/src/import/html/html_memory_job.dart';
@@ -28,7 +28,7 @@ Future<ExportPayload?> exportPageEpub({
   required String language,
   required bool kanban,
   required bool Function() isCancelled,
-  required ConvertTodoSources? todoBlocks,
+  required ConvertFenceSources? fences,
   required void Function(String what, double? part) onProgress,
   @visibleForTesting SendPort? probe,
 }) async {
@@ -61,8 +61,8 @@ Future<ExportPayload?> exportPageEpub({
         final SendPort reply,
       ):
         unawaited(() async {
-          var blocks = const <String, PrintedTodoBlock>{};
-          final ask = todoBlocks;
+          var blocks = const <String, PrintedFence>{};
+          final ask = fences;
           if (ask != null && sources.isNotEmpty) {
             try {
               blocks = await ask(sources.cast<String>(), note);
@@ -179,8 +179,8 @@ Future<void> _convertPageEpubEntry(_PageEpubJob job) async {
       )),
     );
     if (stopped) throw const HtmlConvertStopped();
-    final sources = ExportSources.todoBlockSources(note.text);
-    var todo = const <String, PrintedTodoBlock>{};
+    final sources = ExportSources.fenceSources(note.text);
+    var todo = const <String, PrintedFence>{};
     if (sources.isNotEmpty) {
       final reply = ReceivePort();
       events.send(('todo', sources, note.path, reply.sendPort));
@@ -191,7 +191,7 @@ Future<void> _convertPageEpubEntry(_PageEpubJob job) async {
       }
       todo = {
         for (final entry in answer.entries)
-          '${entry.key}': entry.value as PrintedTodoBlock,
+          '${entry.key}': entry.value as PrintedFence,
       };
     }
     if (stopped) throw const HtmlConvertStopped();
@@ -220,7 +220,7 @@ Future<void> _convertPageEpubEntry(_PageEpubJob job) async {
       cover: cover,
       pictures: pictures,
       held: note.pictures,
-      todoBlocks: todo,
+      fences: todo,
       kanban: job.kanban,
     ), () => stopped);
     events.send(('done', written, note.path));

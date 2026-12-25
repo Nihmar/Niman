@@ -1891,6 +1891,12 @@ final class HindiStrings extends Strings {
   String get searchHelpDates =>
       'बदला या बनाया गया: वर्ष, महीना या दिन, > < >= <= के साथ';
   @override
+  String get searchHelpCompare =>
+      'किसी गुण की संख्या या तारीख के अनुसार नोट, 18..30 भी';
+  @override
+  String get searchHelpSort =>
+      'किसी गुण के क्रम में; ऋण चिह्न के साथ सबसे बड़े पहले';
+  @override
   String get searchHelpLinks => 'दूसरे नोट का लिंक है';
   @override
   String get searchHelpType => 'उस प्रकार के नोट';
@@ -2646,6 +2652,9 @@ final class HindiStrings extends Strings {
       'है; वापस लिंक के लिए [[{{parent}}]] लिखें।';
   @override
   String get templateHelpFolderValueBody => 'वो फ़ोल्डर जहाँ नोट आ गया।';
+  @override
+  String get templateHelpProjectBody =>
+      'उस प्रोजेक्ट का फ़ोल्डर जिसमें नोट बनता है; प्रोजेक्ट के बाहर खाली।';
   @override
   String get templateHelpClipboardBody =>
       'क्लिपबोर्ड में क्या है, और एडिटर-चयन जब नोट किसी और से शुरू हो।';
@@ -6228,6 +6237,286 @@ final class HindiStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'कार्ड और तीरों की मुक्त सतह';
   @override
+  String get featureNameProjects => 'प्रोजेक्ट';
+  @override
+  String get featureAboutProjects =>
+      'उपन्यास और दूसरे काम, अपनी तरह के नोट्स के साथ';
+  @override
+  String get novelType => 'उपन्यास';
+  @override
+  String get novelManuscript => 'पांडुलिपि';
+  @override
+  String get novelScenes => 'दृश्य सूची';
+  @override
+  String get novelCharacters => 'पात्र सूची';
+  @override
+  String get novelWorld => 'दुनिया';
+  @override
+  String get novelScene => 'दृश्य';
+  @override
+  String get novelCharacter => 'पात्र';
+  @override
+  String get novelPlace => 'स्थान';
+  @override
+  String get novelEvent => 'घटना';
+  @override
+  String get newProjectTitle => 'नया प्रोजेक्ट';
+  @override
+  String get projectMakeFolder => 'इस फ़ोल्डर को प्रोजेक्ट बनाएँ';
+  @override
+  String get projectFolderTaken => 'यहाँ इस नाम से पहले से कुछ है';
+  @override
+  String get projectTypeEmpty => 'खाली';
+  @override
+  String get projectTypeEmptyAbout => 'एक प्रोजेक्ट नोट और कुछ नहीं';
+  @override
+  String get projectTypeNovelAbout =>
+      'दृश्य, पात्र, स्थान, घटनाएँ और एक पांडुलिपि';
+  @override
+  String get projectTypeOwnAbout => 'आपके अपने टेम्पलेट से';
+  @override
+  String get projectWillCreate => 'यह बनाया जाएगा';
+  @override
+  String projectWordsOf(int words, int goal) => '$goal में से $words शब्द';
+  @override
+  String get projectsEmpty => 'अभी कोई प्रोजेक्ट नहीं';
+  @override
+  String get projectsEmptyHint =>
+      'एक प्रोजेक्ट किसी एक काम के नोट्स साथ रखता है: एक उपन्यास अपने '
+      'दृश्यों, पात्रों और स्थानों के साथ';
+  @override
+  String get projectsFolderTitle => 'प्रोजेक्ट फ़ोल्डर';
+  @override
+  String get projectsFolderSubtitle => 'नए प्रोजेक्ट';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'प्रोजेक्ट के प्रकार में «$kind» के लिए कोई टेम्पलेट नहीं है';
+  @override
+  String get sheetBrokenTemplate =>
+      'इस तरह के नोट के फ़ील्ड उसके टेम्पलेट से पढ़े नहीं जा सकते';
+  @override
+  String get sheetOpenTemplate => 'टेम्पलेट खोलें';
+  @override
+  String get manuscriptColumns => 'स्तंभ';
+  @override
+  String get manuscriptList => 'सूची';
+  @override
+  String get manuscriptFilter => 'दृश्य फ़िल्टर करें';
+  @override
+  String get manuscriptOrder => 'क्रम का आधार';
+  @override
+  String get manuscriptGroup => 'समूह का आधार';
+  @override
+  String get manuscriptNoGroup => 'कोई समूह नहीं';
+  @override
+  String get manuscriptChapter => 'अध्याय';
+  @override
+  String get manuscriptWords => 'शब्द';
+  @override
+  String get manuscriptAddScene => 'दृश्य जोड़ें';
+  @override
+  String get manuscriptSceneHint => 'दृश्य का शीर्षक';
+  @override
+  String get manuscriptAddChapter => 'अध्याय जोड़ें';
+  @override
+  String get manuscriptChapterHint => 'अध्याय का शीर्षक';
+  @override
+  String get manuscriptDeleteChapter => 'अध्याय हटाएँ';
+  @override
+  String get manuscriptTakeOut => 'किताब से निकालें';
+  @override
+  String get manuscriptNotPlaced => 'जगह नहीं दी गई';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'प्रोजेक्ट के वे दृश्य जिनका नाम किसी अध्याय में नहीं है';
+  @override
+  String get showManuscriptTooltip => 'पांडुलिपि दिखाएँ';
+  @override
+  String get whiteboardFromProject => 'प्रोजेक्ट से';
+  @override
+  String get whiteboardOnlyAbsent => 'केवल वही जो यहाँ नहीं है';
+  @override
+  String get whiteboardTurnInto => 'इसमें बदलें';
+  @override
+  String get whiteboardPlainNote => 'सादा नोट';
+  @override
+  String get whiteboardLayOutScenes => 'दृश्यों को अध्याय के अनुसार सजाएँ';
+  @override
+  String get overviewLast => 'यहाँ से आगे बढ़ें';
+  @override
+  String get overviewChecks => 'सुलझाने के लिए';
+  @override
+  String get overviewCustomise => 'अपने अनुसार बनाएँ';
+  @override
+  String get viewNoProject => 'यह नोट किसी प्रोजेक्ट में नहीं है।';
+  @override
+  String get projectTypesTitle => 'प्रोजेक्ट के प्रकार';
+  @override
+  String get projectTypesAbout =>
+      'पहले से लिखे नोट दोबारा नहीं लिखे जाते: यहाँ हटाया गया गुण उनमें बना '
+      'रहता है।';
+  @override
+  String get projectKindAdd => 'नोट का प्रकार जोड़ें';
+  @override
+  String get fieldStoryDate => 'कहानी की तारीख';
+  @override
+  String get fieldPicture => 'चित्र';
+  @override
+  String get fieldChoice => 'विकल्प';
+  @override
+  String get fieldLink => 'एक नोट का लिंक';
+  @override
+  String get fieldLinks => 'नोटों के लिंक';
+  @override
+  String get fieldChoices => 'मान, हर पंक्ति में एक';
+  @override
+  String get fieldLinkAny => 'कोई भी नोट';
+  @override
+  String get fieldShownIn => 'यहाँ भी दिखता है';
+  @override
+  String get fieldRenameNotes => 'नोटों में भी नाम बदलें?';
+  @override
+  String get projectPartOf => 'इसका हिस्सा';
+  @override
+  String get overviewMisplaced =>
+      'अपना ही, या ऐसे प्रोजेक्ट का हिस्सा जो है ही नहीं';
+  @override
+  String get overviewLoose => 'बिना अध्याय के दृश्य';
+  @override
+  String get overviewAlone => 'बिना दृश्य के पात्र';
+  @override
+  String get manuscriptSceneTitles => 'दृश्यों के शीर्षक';
+  @override
+  String get manuscriptGone => 'बिना नोट के दृश्य';
+  @override
+  String get storyRealCalendar => 'असली कैलेंडर';
+  @override
+  String get storyNewCalendar => 'नया कैलेंडर';
+  @override
+  String get storyMainCalendar => 'मुख्य कैलेंडर';
+  @override
+  String get storyMakeMain => 'इसे मुख्य कैलेंडर बनाएँ';
+  @override
+  String get storyOtherCalendar =>
+      'तारीख पढ़ने और लिखने का एक तरीका: नोट मुख्य कैलेंडर की तारीख रखते हैं।';
+  @override
+  String get storyMonths => 'महीने';
+  @override
+  String get storyAddMonth => 'महीना जोड़ें';
+  @override
+  String get storyMonthBroken => 'दिनों की संख्या नहीं है';
+  @override
+  String get storyDays => 'दिन';
+  @override
+  String get storyWeek => 'सप्ताह के दिन';
+  @override
+  String get storyEra => 'वर्ष के बाद';
+  @override
+  String get storyEraBefore => 'पहले वर्ष से पहले';
+  @override
+  String get storyFirstDay => 'इसका पहला दिन पड़ता है';
+  @override
+  String get storySharedDay => 'दोनों का एक साझा दिन बताएँ';
+  @override
+  String get storySameDays => 'वही दिन, दोनों में';
+  @override
+  String get storyTime => 'समय';
+  @override
+  String get storyOutside => 'तारीखें जो कैलेंडर में नहीं हैं';
+  @override
+  String get storyDatesMoved => 'ये तारीखें किसी और दिन की हो जाएँगी';
+  @override
+  String get storyDatesLeave => 'तारीखें रहने दें';
+  @override
+  String get storyDatesMove => 'तारीखें बदलें';
+  @override
+  String get timelineTitle => 'समयरेखा';
+  @override
+  String get timelineChronology => 'कालक्रम';
+  @override
+  String get timelinePlot => 'कथानक';
+  @override
+  String get timelineCompact => 'सघन';
+  @override
+  String get timelineToScale => 'पैमाने पर';
+  @override
+  String get timelineOutOfOrder => 'क्रम से हटकर कहा गया';
+  @override
+  String get timelineNoDate => 'बिना तारीख';
+  @override
+  String get timelineAbout =>
+      'किसी दृश्य या घटना को तारीख दें और वह यहाँ होगी, उसी क्रम में जिसमें '
+      'बातें होती हैं।';
+  @override
+  String get timelineChanged => 'नहीं हुआ: नोट बदल गया है। फिर कोशिश करें।';
+  @override
+  String get timelineBoth => 'कालक्रम और कथानक';
+  @override
+  String get timelinePresent => 'उपस्थित';
+  @override
+  String get timelineTwice => 'एक साथ दो दृश्यों में';
+  @override
+  String get timelineSetTime => 'समय सेट करें';
+  @override
+  String get timelineRows => 'पंक्तियाँ…';
+  @override
+  String get timelineAllRows => 'सभी';
+  @override
+  String get novelUntil => 'तक';
+  @override
+  String get novelWhen => 'कब';
+  @override
+  String get novelPov => 'दृष्टिकोण';
+  @override
+  String get novelStatus => 'स्थिति';
+  @override
+  String get novelPortrait => 'चित्र';
+  @override
+  String get novelRole => 'भूमिका';
+  @override
+  String get novelAge => 'उम्र';
+  @override
+  String get novelBorn => 'जन्म';
+  @override
+  String get novelHome => 'निवास';
+  @override
+  String get novelWants => 'चाहत';
+  @override
+  String get novelFears => 'डर';
+  @override
+  String get novelTies => 'रिश्ते';
+  @override
+  String get novelPicture => 'तस्वीर';
+  @override
+  String get novelIdea => 'विचार';
+  @override
+  String get novelDraft => 'मसौदा';
+  @override
+  String get novelRevision => 'संशोधन';
+  @override
+  String get novelDone => 'पूरा';
+  @override
+  String get novelProtagonist => 'नायक';
+  @override
+  String get novelAlly => 'सहयोगी';
+  @override
+  String get novelAntagonist => 'प्रतिनायक';
+  @override
+  String get novelSpeaks => 'बोलने का ढंग';
+  @override
+  String get novelChanges => 'क्या बदलता है';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '«$name» के नीचे उसकी सेटिंग चाहिए, जैसे label: नाम';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'फ़ील्ड का अज्ञात प्रकार «$name»; प्रकार हैं: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'अज्ञात सेटिंग «$name»; फ़ील्ड में होती हैं: $settings';
+  @override
+  String get templateProblemFieldChoice => 'choice: को सूची चाहिए, जैसे [a, b]';
+  @override
   String get newWhiteboardHere => 'यहाँ नया व्हाइटबोर्ड';
   @override
   String get newWhiteboardTitle => 'नया व्हाइटबोर्ड';
@@ -6514,6 +6803,8 @@ final class HindiStrings extends Strings {
   String todoBlockContext(String name) => 'संदर्भ $name';
   @override
   String todoBlockTag(String name) => 'टैग $name';
+  @override
+  String viewNot(String what) => '$what नहीं';
   @override
   String get todoBlockDueOverdue => 'समय-सीमा पार';
   @override

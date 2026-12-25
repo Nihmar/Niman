@@ -1909,6 +1909,12 @@ final class HungarianStrings extends Strings {
   String get searchHelpDates =>
       'Módosítva vagy létrehozva: év, hónap vagy nap, > < >= <= jelekkel';
   @override
+  String get searchHelpCompare =>
+      'jegyzetek egy tulajdonság száma vagy dátuma szerint, 18..30 is';
+  @override
+  String get searchHelpSort =>
+      'egy tulajdonság sorrendjében; mínusszal a legnagyobbak elöl';
+  @override
   String get searchHelpLinks => 'Hivatkozik egy másik jegyzetre';
   @override
   String get searchHelpType => 'Ilyen típusú jegyzetek';
@@ -2686,6 +2692,10 @@ final class HungarianStrings extends Strings {
   @override
   String get templateHelpFolderValueBody =>
       'A mappa, amelybe a jegyzet került.';
+  @override
+  String get templateHelpProjectBody =>
+      'Annak a projektnek a mappája, amelyben a jegyzet készül; projekten '
+      'kívül üres.';
   @override
   String get templateHelpClipboardBody =>
       'Amit a vágólap tart, és a szerkesztő kijelölése, amikor a jegyzet '
@@ -6328,6 +6338,287 @@ final class HungarianStrings extends Strings {
   String get featureAboutWhiteboards =>
       'Szabad felület kártyákkal és nyilakkal';
   @override
+  String get featureNameProjects => 'Projektek';
+  @override
+  String get featureAboutProjects =>
+      'Regények és más munkák, saját jegyzetfajtákkal';
+  @override
+  String get novelType => 'Regény';
+  @override
+  String get novelManuscript => 'Kézirat';
+  @override
+  String get novelScenes => 'Jelenetek';
+  @override
+  String get novelCharacters => 'Szereplők';
+  @override
+  String get novelWorld => 'Világ';
+  @override
+  String get novelScene => 'Jelenet';
+  @override
+  String get novelCharacter => 'Szereplő';
+  @override
+  String get novelPlace => 'Helyszín';
+  @override
+  String get novelEvent => 'Esemény';
+  @override
+  String get newProjectTitle => 'Új projekt';
+  @override
+  String get projectMakeFolder => 'A mappa projektté alakítása';
+  @override
+  String get projectFolderTaken => 'Itt már van valami ezzel a névvel';
+  @override
+  String get projectTypeEmpty => 'Üres';
+  @override
+  String get projectTypeEmptyAbout => 'Egy projektjegyzet és semmi más';
+  @override
+  String get projectTypeNovelAbout =>
+      'Jelenetek, szereplők, helyszínek, események és egy kézirat';
+  @override
+  String get projectTypeOwnAbout => 'A saját sablonjaidból';
+  @override
+  String get projectWillCreate => 'Ez jön létre';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal szó';
+  @override
+  String get projectsEmpty => 'Még nincsenek projektek';
+  @override
+  String get projectsEmptyHint =>
+      'Egy projekt egy munka jegyzeteit tartja együtt: egy regényt a '
+      'jeleneteivel, szereplőivel és helyszíneivel';
+  @override
+  String get projectsFolderTitle => 'Projektek mappája';
+  @override
+  String get projectsFolderSubtitle => 'Az új projektek';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'A projekt típusának nincs sablonja ehhez: „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Az ilyen jegyzet mezői nem olvashatók ki a sablonjából';
+  @override
+  String get sheetOpenTemplate => 'Sablon megnyitása';
+  @override
+  String get manuscriptColumns => 'Oszlopok';
+  @override
+  String get manuscriptList => 'Lista';
+  @override
+  String get manuscriptFilter => 'Jelenetek szűrése';
+  @override
+  String get manuscriptOrder => 'Rendezés';
+  @override
+  String get manuscriptGroup => 'Csoportosítás';
+  @override
+  String get manuscriptNoGroup => 'Csoportok nélkül';
+  @override
+  String get manuscriptChapter => 'Fejezet';
+  @override
+  String get manuscriptWords => 'Szavak';
+  @override
+  String get manuscriptAddScene => 'Jelenet hozzáadása';
+  @override
+  String get manuscriptSceneHint => 'A jelenet címe';
+  @override
+  String get manuscriptAddChapter => 'Fejezet hozzáadása';
+  @override
+  String get manuscriptChapterHint => 'A fejezet címe';
+  @override
+  String get manuscriptDeleteChapter => 'Fejezet törlése';
+  @override
+  String get manuscriptTakeOut => 'Kivétel a könyvből';
+  @override
+  String get manuscriptNotPlaced => 'Nincs elhelyezve';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'A projekt jelenetei, amelyeket egy fejezet sem nevez meg';
+  @override
+  String get showManuscriptTooltip => 'A kézirat megjelenítése';
+  @override
+  String get whiteboardFromProject => 'A projektből';
+  @override
+  String get whiteboardOnlyAbsent => 'Csak ami nincs itt';
+  @override
+  String get whiteboardTurnInto => 'Átalakítás';
+  @override
+  String get whiteboardPlainNote => 'Egyszerű jegyzet';
+  @override
+  String get whiteboardLayOutScenes => 'Jelenetek elrendezése fejezetenként';
+  @override
+  String get overviewLast => 'Folytatás innen';
+  @override
+  String get overviewChecks => 'Rendezésre vár';
+  @override
+  String get overviewCustomise => 'Testreszabás';
+  @override
+  String get viewNoProject => 'Ez a jegyzet egyik projektben sincs.';
+  @override
+  String get projectTypesTitle => 'Projekttípusok';
+  @override
+  String get projectTypesAbout =>
+      'A már megírt jegyzetek nem íródnak át: az itt eltávolított tulajdonság '
+      'bennük marad.';
+  @override
+  String get projectKindAdd => 'Jegyzetfajta hozzáadása';
+  @override
+  String get fieldStoryDate => 'a történet dátuma';
+  @override
+  String get fieldPicture => 'kép';
+  @override
+  String get fieldChoice => 'választás';
+  @override
+  String get fieldLink => 'hivatkozás egy jegyzetre';
+  @override
+  String get fieldLinks => 'hivatkozások jegyzetekre';
+  @override
+  String get fieldChoices => 'Értékek, soronként egy';
+  @override
+  String get fieldLinkAny => 'Bármelyik jegyzet';
+  @override
+  String get fieldShownIn => 'Itt is megjelenik';
+  @override
+  String get fieldRenameNotes => 'Átnevezed a jegyzetekben is?';
+  @override
+  String get projectPartOf => 'Része ennek';
+  @override
+  String get overviewMisplaced => 'Önmaga vagy egy nem létező projekt része';
+  @override
+  String get overviewLoose => 'Jelenetek fejezet nélkül';
+  @override
+  String get overviewAlone => 'Szereplők jelenet nélkül';
+  @override
+  String get manuscriptSceneTitles => 'Jelenetek címei';
+  @override
+  String get manuscriptGone => 'Jelenetek jegyzet nélkül';
+  @override
+  String get storyRealCalendar => 'Valódi naptár';
+  @override
+  String get storyNewCalendar => 'Új naptár';
+  @override
+  String get storyMainCalendar => 'Fő naptár';
+  @override
+  String get storyMakeMain => 'Legyen ez a fő naptár';
+  @override
+  String get storyOtherCalendar =>
+      'Egy mód a dátum olvasására és beírására: a jegyzetek a fő naptár '
+      'dátumát őrzik.';
+  @override
+  String get storyMonths => 'Hónapok';
+  @override
+  String get storyAddMonth => 'Hónap hozzáadása';
+  @override
+  String get storyMonthBroken => 'Hiányzik a napok száma';
+  @override
+  String get storyDays => 'Napok';
+  @override
+  String get storyWeek => 'A hét napjai';
+  @override
+  String get storyEra => 'Az év után';
+  @override
+  String get storyEraBefore => 'Az első év előtt';
+  @override
+  String get storyFirstDay => 'Első napja erre esik';
+  @override
+  String get storySharedDay => 'Közös nap megadása';
+  @override
+  String get storySameDays => 'Ugyanazok a napok mindkettőben';
+  @override
+  String get storyTime => 'Idő';
+  @override
+  String get storyOutside => 'A naptárban nem létező dátumok';
+  @override
+  String get storyDatesMoved => 'Ezek a dátumok más napot jelentenének';
+  @override
+  String get storyDatesLeave => 'Dátumok meghagyása';
+  @override
+  String get storyDatesMove => 'Dátumok áthelyezése';
+  @override
+  String get timelineTitle => 'Idővonal';
+  @override
+  String get timelineChronology => 'Kronológia';
+  @override
+  String get timelinePlot => 'Cselekmény';
+  @override
+  String get timelineCompact => 'Tömör';
+  @override
+  String get timelineToScale => 'Méretarányos';
+  @override
+  String get timelineOutOfOrder => 'Sorrenden kívül elmesélve';
+  @override
+  String get timelineNoDate => 'Dátum nélkül';
+  @override
+  String get timelineAbout =>
+      'Adj dátumot egy jelenetnek vagy eseménynek, és itt lesz, a történések '
+      'sorrendjében.';
+  @override
+  String get timelineChanged =>
+      'Nem történt meg: a jegyzet megváltozott. Próbáld újra.';
+  @override
+  String get timelineBoth => 'Kronológia és cselekmény';
+  @override
+  String get timelinePresent => 'Jelen van';
+  @override
+  String get timelineTwice => 'Két jelenetben egyszerre';
+  @override
+  String get timelineSetTime => 'Időpont megadása';
+  @override
+  String get timelineRows => 'Sorok…';
+  @override
+  String get timelineAllRows => 'Mind';
+  @override
+  String get novelUntil => 'Eddig';
+  @override
+  String get novelWhen => 'Mikor';
+  @override
+  String get novelPov => 'Nézőpont';
+  @override
+  String get novelStatus => 'Állapot';
+  @override
+  String get novelPortrait => 'Arckép';
+  @override
+  String get novelRole => 'Szerep';
+  @override
+  String get novelAge => 'Életkor';
+  @override
+  String get novelBorn => 'Születés';
+  @override
+  String get novelHome => 'Lakóhely';
+  @override
+  String get novelWants => 'Vágya';
+  @override
+  String get novelFears => 'Félelme';
+  @override
+  String get novelTies => 'Kapcsolatok';
+  @override
+  String get novelPicture => 'Kép';
+  @override
+  String get novelIdea => 'Ötlet';
+  @override
+  String get novelDraft => 'Vázlat';
+  @override
+  String get novelRevision => 'Átdolgozás';
+  @override
+  String get novelDone => 'Kész';
+  @override
+  String get novelProtagonist => 'Főhős';
+  @override
+  String get novelAlly => 'Szövetséges';
+  @override
+  String get novelAntagonist => 'Ellenfél';
+  @override
+  String get novelSpeaks => 'Hogyan beszél';
+  @override
+  String get novelChanges => 'Mi változik';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” alatt meg kell adni a beállításait, például label: Név';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'ismeretlen mezőfajta: „$name”; a fajták: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'ismeretlen beállítás: „$name”; egy mezőé lehet: $settings';
+  @override
+  String get templateProblemFieldChoice => 'choice: listát vár, például [a, b]';
+  @override
   String get newWhiteboardHere => 'Új tábla itt';
   @override
   String get newWhiteboardTitle => 'Új tábla';
@@ -6619,6 +6910,8 @@ final class HungarianStrings extends Strings {
   String todoBlockContext(String name) => '$name környezet';
   @override
   String todoBlockTag(String name) => '$name címke';
+  @override
+  String viewNot(String what) => 'nem $what';
   @override
   String get todoBlockDueOverdue => 'lejárt';
   @override

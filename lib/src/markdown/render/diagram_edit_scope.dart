@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 /// What a diagram's Edit button calls (#1415): the note's way of reopening
 /// the block whose fence opens on a line.
 ///
-/// A scope, as `TodoBlockScope` is, so the diagram view needs nothing from
+/// A scope, as `FenceScope` is, so the diagram view needs nothing from
 /// the note above it: without one — an export, a preview with no note
 /// behind it — a diagram has no Edit button.
 final class DiagramEditScope extends InheritedWidget {

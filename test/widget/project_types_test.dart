@@ -1,0 +1,237 @@
+// #1601: the screen of the project types — a type copied and changed without
+// opening a file, everything it writes read back from the templates.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/projects/new_project.dart';
+import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/ui/projects/project_sheets.dart';
+import 'package:niman/src/ui/projects/types/project_types_page.dart';
+import 'package:niman/src/ui/strings.dart';
+
+import '../fakes/fake_library_session.dart';
+import '../fakes/shell_harness.dart';
+
+void main() {
+  late FakeLibrarySession session;
+  late List<String> opened;
+
+  Finder key(String name) => find.byKey(Key(name));
+
+  Future<void> pump(
+    WidgetTester tester, {
+    Size size = const Size(900, 1200),
+    Map<String, String> notes = const {},
+  }) async {
+    setSurfaceSize(tester, size);
+    session = FakeLibrarySession();
+    await session.open('/library', create: true);
+    for (final MapEntry(key: name, value: text) in notes.entries) {
+      await session.createNote(parentPath: '', name: name, content: text);
+    }
+    final state = ProjectsState(session);
+    opened = [];
+    final sheets = ProjectSheets(
+      state: state,
+      pickLink: (_, _, _) async => null,
+      make: (_, _, _, _) async => null,
+      linkTo: (path) async => '[[$path]]',
+      openNote: opened.add,
+    );
+    final library = session;
+    addTearDown(() async {
+      sheets.dispose();
+      state.dispose();
+      await library.close();
+      await library.dispose();
+    });
+    await state.refresh();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showProjectTypes(context, sheets),
+            child: const Text('types'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('types'));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tap(WidgetTester tester, String name) async {
+    await tester.ensureVisible(key(name));
+    await tester.pumpAndSettle();
+    await tester.tap(key(name));
+    await tester.pumpAndSettle();
+  }
+
+  Future<String> template(String type, String name) =>
+      session.readNote('Templates/$projectTypesFolder/$type/$name.md');
+
+  Future<List<String>> keys(String type, String kind) async => [
+    for (final it in await projectTemplates(session, type))
+      if (it.type == kind)
+        for (final field in it.declaration.fields) field.key,
+  ];
+
+  testWidgets('a type of one`s own is made from the Novel', (tester) async {
+    await pump(tester);
+    // Shown before the library has it, and not written for being looked at.
+    expect(find.text(AppStrings.novelPov), findsOneWidget);
+    expect(await projectTemplates(session, AppStrings.novelType), isEmpty);
+
+    await tap(tester, 'type-duplicate');
+    await tester.enterText(find.byType(TextField), 'Saga');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(await projectTypeNames(session), [AppStrings.novelType, 'Saga']);
+    expect(
+      await projectTemplates(session, 'Saga'),
+      hasLength(novelTemplates().length),
+    );
+    expect(await template('Saga', AppStrings.novelType), contains('Saga'));
+
+    // A field: its property follows its name, and its values are lines.
+    await tap(tester, 'type-kind-character');
+    await tap(tester, 'field-add');
+    await tester.enterText(key('field-label'), 'Eye colour');
+    await tester.pump();
+    await tap(tester, 'field-kind');
+    await tap(tester, 'field-kind-choice');
+    expect(
+      tester.widget<FilledButton>(key('field-save')).onPressed,
+      isNull,
+      reason: 'a choice of nothing',
+    );
+    await tester.enterText(key('field-choices'), 'grey\n\nblue, or so');
+    await tester.pump();
+    await tap(tester, 'field-show-list');
+    await tap(tester, 'field-save');
+    expect(key('field-eye_colour'), findsOneWidget);
+    expect(
+      await template('Saga', AppStrings.novelCharacter),
+      contains(
+        '    eye_colour:\n'
+        '      label: Eye colour\n'
+        '      choice: [grey, "blue, or so"]\n'
+        '      show: list\n',
+      ),
+    );
+    // The type it was copied from is as it was: not there.
+    expect(await projectTemplates(session, AppStrings.novelType), isEmpty);
+
+    // A property there is already cannot be taken.
+    await tap(tester, 'field-add');
+    await tester.enterText(key('field-key'), 'Role');
+    await tester.pump();
+    expect(find.text(AppStrings.frontmatterKeyUnavailable), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    // Taken off, and put back.
+    await tap(tester, 'field-remove-role');
+    expect(await keys('Saga', 'character'), isNot(contains('role')));
+    await tester.tap(find.text(AppStrings.actionUndo));
+    await tester.pumpAndSettle();
+    expect((await keys('Saga', 'character')).indexOf('role'), 1);
+
+    // A kind of note.
+    await tap(tester, 'type-kind-add');
+    await tester.enterText(find.byType(TextField), 'Magic item');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.frontmatterNoFields), findsOneWidget);
+    await tap(tester, 'field-add');
+    await tester.enterText(key('field-label'), 'Owner');
+    await tester.pump();
+    await tap(tester, 'field-kind');
+    await tap(tester, 'field-kind-link');
+    await tap(tester, 'field-links-to');
+    await tap(tester, 'field-links-to-character');
+    await tap(tester, 'field-save');
+    expect(
+      await template('Saga', 'Magic item'),
+      '---\nniman:\n  folder: "{{project}}/Magic item"\n  fields:\n'
+      '    owner:\n      label: Owner\n      link: character\n'
+      'type: magic-item\nowner:\n---\n',
+    );
+    expect(find.textContaining(AppStrings.novelCharacter), findsWidgets);
+    expect(tester.takeException(), isNull);
+
+    await tap(tester, 'type-open-template');
+    expect(opened, ['Templates/Projects/Saga/Magic item.md']);
+    expect(key('project-types'), findsNothing);
+  });
+
+  testWidgets('a property renamed is renamed in the notes when asked', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      size: const Size(400, 900),
+      notes: {
+        'Tides': '---\ntype: project\nproject: ${AppStrings.novelType}\n---\n',
+        'Ilde': '---\ntype: character\nrole: Ally # for now\n---\nIlde.\n',
+        'Teo': '---\ntype: character\nrole:\n---\n',
+        'Fog': '---\ntype: scene\nrole: Ally\n---\n',
+      },
+    );
+    await tap(tester, 'type-kind-character');
+    await tap(tester, 'field-role');
+    await tester.enterText(key('field-key'), 'part');
+    await tester.pump();
+    await tap(tester, 'field-save');
+    expect(await keys(AppStrings.novelType, 'character'), contains('part'));
+    expect(find.text(AppStrings.tagRenameCount(1)), findsOneWidget);
+    expect(await session.readNote('Ilde.md'), contains('role: Ally'));
+    await tap(tester, 'field-rename-notes-yes');
+    expect(
+      await session.readNote('Ilde.md'),
+      '---\ntype: character\npart: Ally # for now\n---\nIlde.\n',
+    );
+    expect(await session.readNote('Teo.md'), contains('\npart:\n'));
+    expect(await session.readNote('Fog.md'), contains('role: Ally'));
+
+    // Dragged by its handle under the one after it.
+    final before = await keys(AppStrings.novelType, 'character');
+    final handle = find.descendant(
+      of: key('field-portrait'),
+      matching: find.byIcon(Icons.drag_indicator),
+    );
+    await tester.ensureVisible(handle);
+    final drag = await tester.startGesture(tester.getCenter(handle));
+    await tester.pump(const Duration(milliseconds: 200));
+    for (var step = 0; step < 6; step++) {
+      await drag.moveBy(const Offset(0, 15));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await drag.up();
+    await tester.pumpAndSettle();
+    final after = await keys(AppStrings.novelType, 'character');
+    expect(after.take(2), [before[1], before[0]]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a template with a mistake is opened, not changed', (
+    tester,
+  ) async {
+    await pump(tester);
+    await ensureNovelType(session);
+    final path =
+        'Templates/Projects/${AppStrings.novelType}/'
+        '${AppStrings.novelScene}.md';
+    await session.saveNote(
+      path,
+      '---\nniman:\n  fields:\n    when:\n      kind: x\ntype: scene\n---\n',
+    );
+    await tap(tester, 'type-pick');
+    await tap(tester, 'type-pick-${AppStrings.novelType}');
+    await tap(tester, 'type-kind-scene');
+    expect(find.text(AppStrings.sheetBrokenTemplate), findsOneWidget);
+    expect(key('field-when'), findsNothing);
+    expect(tester.widget<ListTile>(key('field-add')).enabled, isFalse);
+  });
+}

@@ -62,7 +62,13 @@ String moveCard(
 /// The card is written `- [ ] title`, indented like the card it goes before
 /// (or, at the end, after).
 /// A blank [title] adds nothing.
-String addCard(String text, int column, String title, {int? index}) {
+String addCard(
+  String text,
+  int column,
+  String title, {
+  int? index,
+  bool box = true,
+}) {
   final clean = oneLine(title);
   if (clean.isEmpty) return text;
   return editBoard(text, (board, lines) {
@@ -78,7 +84,7 @@ String addCard(String text, int column, String title, {int? index}) {
     final pad = neighbour == null
         ? ''
         : lines[neighbour.line].substring(0, neighbour.indent);
-    lines.insert(at, board.endLine('$pad- [ ] $clean'));
+    lines.insert(at, board.endLine('$pad- ${box ? '[ ] ' : ''}$clean'));
     return true;
   });
 }

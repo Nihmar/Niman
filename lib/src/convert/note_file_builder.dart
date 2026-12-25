@@ -6,7 +6,7 @@ library;
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:niman/src/convert/convert_todo_sources.dart';
+import 'package:niman/src/convert/convert_fence_sources.dart';
 import 'package:niman/src/convert/page_epub_export.dart';
 import 'package:niman/src/export/epub_note.dart';
 import 'package:niman/src/export/export_files.dart';
@@ -15,7 +15,7 @@ import 'package:niman/src/export/export_pdf.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
@@ -45,7 +45,7 @@ final class NoteFileBuilder {
     this.theme,
     this.linkSource,
     this.whiteboards,
-    this.todoBlocks,
+    this.fences,
     this.pageEpub,
   });
 
@@ -75,7 +75,7 @@ final class NoteFileBuilder {
   final WhiteboardPictures? whiteboards;
 
   /// What the tasks say a `todo` fence is.
-  final ConvertTodoSources? todoBlocks;
+  final ConvertFenceSources? fences;
 
   /// Builds a web page directly into an EPUB in one worker; null keeps the
   /// generic note-then-EPUB path.
@@ -126,7 +126,7 @@ final class NoteFileBuilder {
             format: ExportFileFormat.html,
             linkSource: linkSource,
             whiteboards: whiteboards,
-            todoBlocks: todo,
+            fences: todo,
             kanban: kanban,
             paper: paper,
           ),
@@ -144,7 +144,7 @@ final class NoteFileBuilder {
               language: language,
               linkSource: linkSource,
               whiteboards: whiteboards,
-              todoBlocks: todo,
+              fences: todo,
               isCancelled: isCancelled,
               kanban: kanban,
               held: held,
@@ -166,7 +166,7 @@ final class NoteFileBuilder {
             language: language,
             linkSource: linkSource,
             whiteboards: whiteboards,
-            todoBlocks: todo,
+            fences: todo,
             printer: pdfPrinter,
             theme: theme,
             mathCache: cache,
@@ -192,11 +192,11 @@ final class NoteFileBuilder {
     }
   }
 
-  Future<PrintedTodoBlocks> _todo(String text, String path) {
-    final ask = todoBlocks;
-    final sources = ExportSources.todoBlockSources(text);
+  Future<PrintedFences> _todo(String text, String path) {
+    final ask = fences;
+    final sources = ExportSources.fenceSources(text);
     if (ask == null || sources.isEmpty) {
-      return Future.value(const <String, PrintedTodoBlock>{});
+      return Future.value(const <String, PrintedFence>{});
     }
     return ask(sources, path);
   }

@@ -67,6 +67,7 @@ Substitution, not a language — unknown `{{…}}` is copied verbatim:
 | `{{ask:Label}}` / `{{ask:Label:default}}` | Prompt for a value when creating |
 | `{{choice:Label:a,b,c}}` | Pick from a list when creating |
 | `{{folder}}` | The folder the note lands in, relative to the Library (empty at the root); empty inside the `niman:` directives, which decide it |
+| `{{project}}` | The folder of the [project](projects.md) the note is made in, relative to the Library; empty outside a project, where a `folder:` that names it is left out |
 | `{{parent}}` | Reserved: answered by the creation flow (e.g. `[[{{parent}}]]`); never `{{ask:parent}}` |
 | `{{include:name}}` | Paste another template's content (its own placeholders resolve too) |
 
@@ -132,9 +133,12 @@ or after the case is the author's call), a field with no label
 `{{` with text after it — closing that one would swallow a sentence the
 author wrote, so the checker points at it and stays quiet.
 
-It reads the placeholders only: nothing is said about the Markdown around
-them, about the frontmatter, or about the `niman:` directives block,
-each of which has its own parser.
+It reads the placeholders, and the [fields a project type
+declares](projects.md#fields) under `niman: fields:` — a kind of field or a
+setting there is none of, a field with no settings, a `choice:` with no list.
+Nothing is said about the Markdown around them, about the rest of the
+frontmatter, or about the other `niman:` directives, each of which has its own
+parser.
 
 The checker runs in the editor, on the templates folder alone: a `{{…}}`
 in a note anywhere else is ordinary text. A template is read again a

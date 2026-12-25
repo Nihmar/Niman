@@ -12,6 +12,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/templates/counters.dart';
 import 'package:niman/src/templates/directives.dart';
 import 'package:niman/src/templates/engine.dart';
@@ -104,28 +105,53 @@ final class ShellTemplateFlow {
       folder: folder,
     );
     if (chosen == null || !context.mounted) return;
+    await createFrom(
+      context,
+      path: chosen.path,
+      templateName: chosen.name,
+      parent: parent,
+    );
+  }
+
+  /// Creates a note from the template at [path], as [createFromTemplate] does
+  /// once one is picked, and answers its path; null when it was given up.
+  ///
+  /// [title] is its name when it is known already: nothing asks for one. With
+  /// [open] false it is filed and the user stays where they are.
+  Future<String?> createFrom(
+    BuildContext context, {
+    required String path,
+    required String templateName,
+    String? parent,
+    String? title,
+    bool open = true,
+  }) async {
+    final source = await controller.templateSource;
+    if (source == null) return null;
+    final folder = await source.folder;
+    if (!context.mounted) return null;
     // The backlink's hint is read now, while the picker still holds the
     // screen: the selection cannot move until it closes, so this is what
     // the form below would read.
     final parentName = parentNoteName(context, templateFolder: folder);
-    final template = await readTemplate(context, chosen.path, folder);
-    if (template == null || !context.mounted) return;
+    final template = await readTemplate(context, path, folder);
+    if (template == null || !context.mounted) return null;
     // The template's own questions first (T-TPL-03): an answer can name
     // the file and pick the folder, so it has to exist before either is
     // decided.
     final fields = questionsOf(template, parentName: parentName);
     var answers = <String, String>{};
     if (fields.isNotEmpty) {
-      if (!context.mounted) return;
+      if (!context.mounted) return null;
       final given = await showTemplateForm(
         context,
         fields: fields,
         pickNote: () => pickBacklinkNote(context),
       );
-      if (given == null) return;
+      if (given == null) return null;
       answers = given;
     }
-    final surroundings = await surroundingsOf(template, answers);
+    final surroundings = await surroundingsOf(template, answers, from: parent);
     // Read once with no title, only to find out whether the template
     // names the note itself; the real read happens below, once the name
     // is known, so a folder may be built from it. No counter is reserved
@@ -136,11 +162,11 @@ final class ShellTemplateFlow {
       answers: answers,
       context: surroundings,
     ).namesItself;
-    String? name;
+    var name = title;
     final into = awayFromTemplates(parent ?? newItemRule.folder, folder);
-    if (!namesItself) {
-      if (!context.mounted) return;
-      final initial = chosen.name.split('/').last;
+    if (!namesItself && name == null) {
+      if (!context.mounted) return null;
+      final initial = templateName.split('/').last;
       name =
           await (nameInPlace?.call(
                 folder: into,
@@ -152,17 +178,18 @@ final class ShellTemplateFlow {
                 title: AppStrings.newFromTemplateTitle,
                 initial: initial,
               ));
-      if (name == null) return;
+      if (name == null) return null;
     }
-    if (!context.mounted) return;
-    await file(
+    if (!context.mounted) return null;
+    return await file(
       context,
       template: template,
       answers: answers,
       surroundings: surroundings,
       name: name,
       folder: into,
-      templateName: chosen.name,
+      templateName: templateName,
+      open: open,
     );
   }
 
@@ -218,13 +245,20 @@ final class ShellTemplateFlow {
   /// out of [answers]. The clipboard is read once, here, rather than per
   /// occurrence — two `{{clipboard}}` in one template must not be able to
   /// disagree — and only for a template that asks for it, so using any
-  /// other template never reaches into what the user copied.
+  /// other template never reaches into what the user copied. The project is
+  /// the one [from] is in — the open note, when it is not given.
   Future<TemplateContext> surroundingsOf(
     String template,
-    Map<String, String> answers,
-  ) async => TemplateContext(
+    Map<String, String> answers, {
+    String? from,
+  }) async => TemplateContext(
     parent: answers.remove(parentFieldLabel) ?? '',
     clipboard: templateUses(template, 'clipboard') ? await clipboardText() : '',
+    project: templateUses(template, 'project')
+        ? (await libraryProjects(controller))
+              .of(from ?? newItemRule.activeNote() ?? '')
+              ?.folder
+        : null,
   );
 
   /// Makes the note [template] describes, answered by [answers], and opens
@@ -235,8 +269,9 @@ final class ShellTemplateFlow {
   /// [folderWins] it goes there whatever the template says — a Home
   /// action's own folder (#535). [frontmatter] is set on the note once
   /// rendered, each value a YAML scalar already; [open] false files it
-  /// without opening it. [templateName] is what a fault reports.
-  Future<void> file(
+  /// without opening it. [templateName] is what a fault reports. Answers the
+  /// note's path, or null when it could not be made.
+  Future<String?> file(
     BuildContext context, {
     required String template,
     required Map<String, String> answers,
@@ -264,7 +299,7 @@ final class ShellTemplateFlow {
       );
       reservedOk = true;
     });
-    if (!reservedOk) return;
+    if (!reservedOk) return null;
     // The template's own name may hold a counter, so it is read with the
     // numbers reserved.
     final title =
@@ -278,6 +313,7 @@ final class ShellTemplateFlow {
     final counters = reserved?.store;
     final counter = reserved?.counter;
     final ops = controller.ops!;
+    String? made;
     await guard(() async {
       final directives = readTemplateDirectives(
         template,
@@ -319,6 +355,7 @@ final class ShellTemplateFlow {
                 content: content,
               );
       });
+      made = row.path;
       if (!directives.append) ActivityFeed.noteMade(controller.root);
       await counters?.save();
       if (!context.mounted) return;
@@ -350,6 +387,7 @@ final class ShellTemplateFlow {
         caret: directives.append ? null : caret,
       );
     });
+    return made;
   }
 
   /// Asks which note a template's `[[{{parent}}]]` should point at, and

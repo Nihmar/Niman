@@ -97,14 +97,18 @@ final class StemQueries {
   /// The notes holding a form of each word, [columns] of each, by [orderBy]:
   /// by date or by name every match counts, the ones with the words as
   /// written among them, which the sets hold as well.
-  StemStatement ordered(String columns, String orderBy, {required int limit}) {
+  StemStatement ordered(
+    String columns,
+    String Function(SqlArgs args) orderBy, {
+    required int limit,
+  }) {
     final args = SqlArgs();
     return (
       sql:
           'SELECT $columns FROM (${_sets(args)}) AS found '
           'CROSS JOIN notes ON notes.id = found.id '
           'WHERE 1${_conditions(args)} '
-          'ORDER BY $orderBy LIMIT ${args.add(limit)}',
+          'ORDER BY ${orderBy(args)} LIMIT ${args.add(limit)}',
       args: args.values,
     );
   }

@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/convert/convert_env.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/convert/convert_sources.dart';
 import 'package:niman/src/convert/convert_step.dart';
@@ -127,6 +128,7 @@ void main() {
   late ValueNotifier<bool> windowOpen;
   late List<String> revealed;
   late List<String> opened;
+  ConvertBook? converted;
 
   setUp(() async {
     session = FakeLibrarySession();
@@ -157,7 +159,7 @@ void main() {
             linkSource,
             whiteboards,
             isCancelled,
-            todoBlocks = const {},
+            fences = const {},
             kanban = false,
             held,
           }) async => (
@@ -181,7 +183,7 @@ void main() {
     pdfEngineLookup: () async => 'engine',
     epubMetadataProblem: (folder) async => null,
     linkSource: () => null,
-    todoBlocks: null,
+    fences: null,
     reveal: revealed.add,
     open: opened.add,
     readers: ConvertReaders(
@@ -191,7 +193,10 @@ void main() {
       page: (_) async => null,
     ),
     pauseOnLeave: pause ?? false,
-    stepFactory: (specs, env) => steps,
+    stepFactory: (specs, env) {
+      converted = env.book;
+      return steps;
+    },
   );
 
   late ConvertFlow current;
@@ -259,6 +264,50 @@ void main() {
     await settle(tester);
     await settle(tester);
   }
+
+  testWidgets('what is not in the book of a project is said before it is made '
+      '(#1594)', (tester) async {
+    for (final (name, text) in [
+      ('Tides', '---\ntype: project\ntitle: The Tides\n---\n'),
+      ('Manuscript', '---\ntype: manuscript\n---\n## One\n\n- [[Lost]]\n'),
+      ('Loose', '---\ntype: scene\n---\n'),
+    ]) {
+      await session.createNote(parentPath: '', name: name, content: text);
+    }
+    final step = _Step('Manuscript.md');
+    steps = [step];
+    await pumpApp(tester, picks: const [(path: 'Manuscript.md', isDir: false)]);
+    await begin(tester);
+    expect(key('convert-book-gaps'), findsOneWidget);
+    expect(find.textContaining('Loose'), findsOneWidget);
+    expect(find.textContaining('[[Lost]]'), findsOneWidget);
+    await tester.tap(find.text(AppStrings.actionCancel));
+    await settle(tester);
+    expect(key('convert-progress'), findsNothing);
+
+    await begin(tester);
+    await tester.tap(
+      find.descendant(
+        of: key('convert-book-gaps'),
+        matching: find.byType(FilledButton),
+      ),
+    );
+    // The text is made on an isolate.
+    for (var turn = 0; turn < 500 && converted == null; turn++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
+    expect(converted?.at, 'Tides.md');
+    expect(
+      converted?.text,
+      '---\ntype: manuscript\ntitle: The Tides\n---\n\n## One\n',
+    );
+    step.finish();
+    await settle(tester);
+    await settle(tester);
+  });
 
   for (final wide in [true, false]) {
     final where = wide ? 'a desktop window' : 'a phone';

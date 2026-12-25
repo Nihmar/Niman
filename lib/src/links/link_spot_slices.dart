@@ -67,7 +67,7 @@ SpotSlice linkSpotSliceOfFile(
       }
       final lines = _lineBreaks(normalizedLineEndings(text));
       final spots = <LinkSpot>[
-        for (final s in linkSpotsOf(text))
+        for (final s in linkSpotsOf(text, properties: from.offset == 0))
           (
             target: s.target,
             markdown: s.markdown,

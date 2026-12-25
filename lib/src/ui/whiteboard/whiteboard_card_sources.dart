@@ -18,6 +18,7 @@ import 'package:niman/src/ui/link_preview/link_preview_body.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_file.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_held.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_project.dart';
 import 'package:niman/src/whiteboard/whiteboard_note_content.dart';
 import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 import 'package:path/path.dart' as p;
@@ -38,6 +39,12 @@ final class WhiteboardCardSources {
     this.held,
   }) : _links = _services.linkSource {
     _changes = _links?.changes.listen((_) => _lookAgain());
+    if (_services.projects case final projects?) {
+      project = WhiteboardProject(
+        state: projects.state,
+        whiteboard: whiteboard,
+      );
+    }
   }
 
   /// The whiteboard's library-relative path.
@@ -50,6 +57,9 @@ final class WhiteboardCardSources {
   /// The pictures already decoded, for a drawing of one frame; null on a
   /// surface, whose cards read theirs as they come on screen.
   final WhiteboardHeld? held;
+
+  /// The project the whiteboard is in, in a library with projects (#1617).
+  WhiteboardProject? project;
 
   final NoteServices _services;
   final LibraryLinks? _links;
@@ -163,10 +173,14 @@ final class WhiteboardCardSources {
     }
     _entries.clear();
     mathCache.dispose();
+    // A card still drawn stops listening after this.
+    final project = this.project;
+    if (project != null) scheduleMicrotask(project.dispose);
   }
 
   /// Completes when every file asked for so far has been looked for and read.
   Future<void> settled() async {
+    await project?.settled;
     while ((_scheduled || _looking) && !_disposed) {
       await (_idle ??= Completer<void>()).future;
     }

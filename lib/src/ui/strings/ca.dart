@@ -1944,6 +1944,12 @@ final class CatalanStrings extends Strings {
   String get searchHelpDates =>
       'Modificada o creada: un any, un mes o un dia, amb > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'notes pel nombre o la data d’una propietat, també 18..30';
+  @override
+  String get searchHelpSort =>
+      'en l’ordre d’una propietat; amb el menys, primer els més grans';
+  @override
   String get searchHelpLinks => 'Té un enllaç a una altra nota';
   @override
   String get searchHelpType => "Notes d'aquest tipus";
@@ -2738,6 +2744,9 @@ final class CatalanStrings extends Strings {
       'pantalla; escriu [[{{parent}}]] per a un enllaç enrere.';
   @override
   String get templateHelpFolderValueBody => 'La carpeta on ha caigut la nota.';
+  @override
+  String get templateHelpProjectBody =>
+      'La carpeta del projecte on es crea la nota; buida fora d’un projecte.';
   @override
   String get templateHelpClipboardBody =>
       'Què hi ha al porta-retalls, i la selecció de l’editor quan '
@@ -6413,6 +6422,289 @@ final class CatalanStrings extends Strings {
   String get featureAboutWhiteboards =>
       'Una superfície lliure de targetes i fletxes';
   @override
+  String get featureNameProjects => 'Projectes';
+  @override
+  String get featureAboutProjects =>
+      'Novel·les i altres treballs, amb tipus de nota propis';
+  @override
+  String get novelType => 'Novel·la';
+  @override
+  String get novelManuscript => 'Manuscrit';
+  @override
+  String get novelScenes => 'Escenes';
+  @override
+  String get novelCharacters => 'Personatges';
+  @override
+  String get novelWorld => 'Món';
+  @override
+  String get novelScene => 'Escena';
+  @override
+  String get novelCharacter => 'Personatge';
+  @override
+  String get novelPlace => 'Lloc';
+  @override
+  String get novelEvent => 'Esdeveniment';
+  @override
+  String get newProjectTitle => 'Projecte nou';
+  @override
+  String get projectMakeFolder => 'Converteix aquesta carpeta en un projecte';
+  @override
+  String get projectFolderTaken => 'Aquí ja hi ha alguna cosa amb aquest nom';
+  @override
+  String get projectTypeEmpty => 'Buit';
+  @override
+  String get projectTypeEmptyAbout => 'Una nota de projecte i res més';
+  @override
+  String get projectTypeNovelAbout =>
+      'Escenes, personatges, llocs, esdeveniments i un manuscrit';
+  @override
+  String get projectTypeOwnAbout => 'A partir de les teves plantilles';
+  @override
+  String get projectWillCreate => 'Es crearà';
+  @override
+  String projectWordsOf(int words, int goal) => '$words de $goal paraules';
+  @override
+  String get projectsEmpty => 'Encara no hi ha projectes';
+  @override
+  String get projectsEmptyHint =>
+      "Un projecte aplega les notes d'un treball: una novel·la amb les seves "
+      'escenes, personatges i llocs';
+  @override
+  String get projectsFolderTitle => 'Carpeta de projectes';
+  @override
+  String get projectsFolderSubtitle => 'Els projectes nous';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'El tipus del projecte no té plantilla per a “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      "Els camps d'aquesta mena de nota no es poden llegir de la plantilla";
+  @override
+  String get sheetOpenTemplate => 'Obre la plantilla';
+  @override
+  String get manuscriptColumns => 'Columnes';
+  @override
+  String get manuscriptList => 'Llista';
+  @override
+  String get manuscriptFilter => 'Filtra les escenes';
+  @override
+  String get manuscriptOrder => 'Ordena per';
+  @override
+  String get manuscriptGroup => 'Agrupa per';
+  @override
+  String get manuscriptNoGroup => 'Sense grups';
+  @override
+  String get manuscriptChapter => 'Capítol';
+  @override
+  String get manuscriptWords => 'Paraules';
+  @override
+  String get manuscriptAddScene => 'Afegeix una escena';
+  @override
+  String get manuscriptSceneHint => "Títol de l'escena";
+  @override
+  String get manuscriptAddChapter => 'Afegeix un capítol';
+  @override
+  String get manuscriptChapterHint => 'Títol del capítol';
+  @override
+  String get manuscriptDeleteChapter => 'Suprimeix el capítol';
+  @override
+  String get manuscriptTakeOut => 'Treu del llibre';
+  @override
+  String get manuscriptNotPlaced => 'Sense col·locar';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Escenes del projecte que cap capítol anomena';
+  @override
+  String get showManuscriptTooltip => 'Mostra el manuscrit';
+  @override
+  String get whiteboardFromProject => 'Del projecte';
+  @override
+  String get whiteboardOnlyAbsent => 'Només el que no és aquí';
+  @override
+  String get whiteboardTurnInto => 'Converteix en';
+  @override
+  String get whiteboardPlainNote => 'Nota simple';
+  @override
+  String get whiteboardLayOutScenes => 'Disposa les escenes per capítol';
+  @override
+  String get overviewLast => "Continua des d'aquí";
+  @override
+  String get overviewChecks => 'Per endreçar';
+  @override
+  String get overviewCustomise => 'Personalitza';
+  @override
+  String get viewNoProject => 'Aquesta nota no és a cap projecte.';
+  @override
+  String get projectTypesTitle => 'Tipus de projecte';
+  @override
+  String get projectTypesAbout =>
+      "Les notes ja escrites no es reescriuen: una propietat treta d'aquí hi "
+      'roman.';
+  @override
+  String get projectKindAdd => 'Afegeix un tipus de nota';
+  @override
+  String get fieldStoryDate => 'data de la història';
+  @override
+  String get fieldPicture => 'imatge';
+  @override
+  String get fieldChoice => 'opció';
+  @override
+  String get fieldLink => 'enllaç a una nota';
+  @override
+  String get fieldLinks => 'enllaços a notes';
+  @override
+  String get fieldChoices => 'Valors, un per línia';
+  @override
+  String get fieldLinkAny => 'Qualsevol nota';
+  @override
+  String get fieldShownIn => 'També es mostra a';
+  @override
+  String get fieldRenameNotes => 'Voleu canviar-ne el nom també a les notes?';
+  @override
+  String get projectPartOf => 'Part de';
+  @override
+  String get overviewMisplaced =>
+      "Part de si mateix, o d'un projecte que no hi és";
+  @override
+  String get overviewLoose => 'Escenes fora dels capítols';
+  @override
+  String get overviewAlone => 'Personatges sense escena';
+  @override
+  String get manuscriptSceneTitles => 'Títols de les escenes';
+  @override
+  String get manuscriptGone => 'Escenes sense nota';
+  @override
+  String get storyRealCalendar => 'Calendari real';
+  @override
+  String get storyNewCalendar => 'Calendari nou';
+  @override
+  String get storyMainCalendar => 'Calendari principal';
+  @override
+  String get storyMakeMain => 'Fes-lo el calendari principal';
+  @override
+  String get storyOtherCalendar =>
+      'Una manera de llegir una data i d’escriure-la: les notes conserven la '
+      'del calendari principal.';
+  @override
+  String get storyMonths => 'Mesos';
+  @override
+  String get storyAddMonth => 'Afegeix un mes';
+  @override
+  String get storyMonthBroken => 'Falta el nombre de dies';
+  @override
+  String get storyDays => 'Dies';
+  @override
+  String get storyWeek => 'Dies de la setmana';
+  @override
+  String get storyEra => 'Després de l’any';
+  @override
+  String get storyEraBefore => 'Abans del primer any';
+  @override
+  String get storyFirstDay => 'El seu primer dia cau el';
+  @override
+  String get storySharedDay => 'Indica un dia en comú';
+  @override
+  String get storySameDays => 'Els mateixos dies, en tots dos';
+  @override
+  String get storyTime => 'Hora';
+  @override
+  String get storyOutside => 'Dates que el calendari no té';
+  @override
+  String get storyDatesMoved => 'Aquestes dates indicarien un altre dia';
+  @override
+  String get storyDatesLeave => 'Deixa les dates';
+  @override
+  String get storyDatesMove => 'Mou les dates';
+  @override
+  String get timelineTitle => 'Línia de temps';
+  @override
+  String get timelineChronology => 'Cronologia';
+  @override
+  String get timelinePlot => 'Trama';
+  @override
+  String get timelineCompact => 'Compacta';
+  @override
+  String get timelineToScale => 'A escala';
+  @override
+  String get timelineOutOfOrder => 'Explicada fora d’ordre';
+  @override
+  String get timelineNoDate => 'Sense data';
+  @override
+  String get timelineAbout =>
+      'Posa data a una escena o a un esdeveniment i serà aquí, en l’ordre en '
+      'què passen les coses.';
+  @override
+  String get timelineChanged =>
+      'No s’ha fet: la nota ha canviat. Torna-ho a provar.';
+  @override
+  String get timelineBoth => 'Cronologia i trama';
+  @override
+  String get timelinePresent => 'Present';
+  @override
+  String get timelineTwice => 'En dues escenes alhora';
+  @override
+  String get timelineSetTime => 'Posa una hora';
+  @override
+  String get timelineRows => 'Files…';
+  @override
+  String get timelineAllRows => 'Totes';
+  @override
+  String get novelUntil => 'Fins a';
+  @override
+  String get novelWhen => 'Quan';
+  @override
+  String get novelPov => 'Punt de vista';
+  @override
+  String get novelStatus => 'Estat';
+  @override
+  String get novelPortrait => 'Retrat';
+  @override
+  String get novelRole => 'Paper';
+  @override
+  String get novelAge => 'Edat';
+  @override
+  String get novelBorn => 'Naixement';
+  @override
+  String get novelHome => 'Viu a';
+  @override
+  String get novelWants => 'Vol';
+  @override
+  String get novelFears => 'Tem';
+  @override
+  String get novelTies => 'Vincles';
+  @override
+  String get novelPicture => 'Imatge';
+  @override
+  String get novelIdea => 'Idea';
+  @override
+  String get novelDraft => 'Esborrany';
+  @override
+  String get novelRevision => 'Revisió';
+  @override
+  String get novelDone => 'Acabada';
+  @override
+  String get novelProtagonist => 'Protagonista';
+  @override
+  String get novelAlly => 'Aliat';
+  @override
+  String get novelAntagonist => 'Antagonista';
+  @override
+  String get novelSpeaks => 'Com parla';
+  @override
+  String get novelChanges => 'Què canvia';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” necessita a sota la seva configuració, per exemple label: Nom';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'tipus de camp desconegut “$name”; els tipus són: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'opció desconeguda “$name”; un camp té: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: necessita una llista, per exemple [a, b]';
+  @override
   String get newWhiteboardHere => 'Nova pissarra aquí';
   @override
   String get newWhiteboardTitle => 'Nova pissarra';
@@ -6704,6 +6996,8 @@ final class CatalanStrings extends Strings {
   String todoBlockContext(String name) => 'context $name';
   @override
   String todoBlockTag(String name) => 'etiqueta $name';
+  @override
+  String viewNot(String what) => 'no $what';
   @override
   String get todoBlockDueOverdue => 'endarrerides';
   @override

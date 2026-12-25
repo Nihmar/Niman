@@ -1917,6 +1917,12 @@ final class DanishStrings extends Strings {
   String get searchHelpDates =>
       'Ændret eller oprettet: et år, en måned eller en dag, med > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'noter efter tallet eller datoen i en egenskab, også 18..30';
+  @override
+  String get searchHelpSort =>
+      'i en egenskabs rækkefølge; med minus de største først';
+  @override
   String get searchHelpLinks => 'Har et link til en anden note';
   @override
   String get searchHelpType => 'Noter af den type';
@@ -2683,6 +2689,9 @@ final class DanishStrings extends Strings {
       '[[{{parent}}]] for et link tilbage.';
   @override
   String get templateHelpFolderValueBody => 'Mappen, noten havnede i.';
+  @override
+  String get templateHelpProjectBody =>
+      'Mappen for det projekt, noten laves i; tom uden for et projekt.';
   @override
   String get templateHelpClipboardBody =>
       'Hvad der ligger på udklippet, og editorvalget, når noten startedes '
@@ -6281,6 +6290,288 @@ final class DanishStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'En fri flade af kort og pile';
   @override
+  String get featureNameProjects => 'Projekter';
+  @override
+  String get featureAboutProjects =>
+      'Romaner og andet arbejde med egne slags noter';
+  @override
+  String get novelType => 'Roman';
+  @override
+  String get novelManuscript => 'Manuskript';
+  @override
+  String get novelScenes => 'Scener';
+  @override
+  String get novelCharacters => 'Figurer';
+  @override
+  String get novelWorld => 'Verden';
+  @override
+  String get novelScene => 'Scene';
+  @override
+  String get novelCharacter => 'Figur';
+  @override
+  String get novelPlace => 'Sted';
+  @override
+  String get novelEvent => 'Begivenhed';
+  @override
+  String get newProjectTitle => 'Nyt projekt';
+  @override
+  String get projectMakeFolder => 'Gør denne mappe til et projekt';
+  @override
+  String get projectFolderTaken => 'Der er allerede noget med det navn her';
+  @override
+  String get projectTypeEmpty => 'Tomt';
+  @override
+  String get projectTypeEmptyAbout => 'En projektnote og intet andet';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scener, personer, steder, begivenheder og et manuskript';
+  @override
+  String get projectTypeOwnAbout => 'Fra dine egne skabeloner';
+  @override
+  String get projectWillCreate => 'Dette oprettes';
+  @override
+  String projectWordsOf(int words, int goal) => '$words af $goal ord';
+  @override
+  String get projectsEmpty => 'Ingen projekter endnu';
+  @override
+  String get projectsEmptyHint =>
+      'Et projekt holder noterne til ét arbejde samlet: en roman med dens '
+      'scener, personer og steder';
+  @override
+  String get projectsFolderTitle => 'Mappe til projekter';
+  @override
+  String get projectsFolderSubtitle => 'Nye projekter';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Projekttypen har ingen skabelon til “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Felterne for denne slags note kan ikke læses fra skabelonen';
+  @override
+  String get sheetOpenTemplate => 'Åbn skabelonen';
+  @override
+  String get manuscriptColumns => 'Kolonner';
+  @override
+  String get manuscriptList => 'Liste';
+  @override
+  String get manuscriptFilter => 'Filtrer scenerne';
+  @override
+  String get manuscriptOrder => 'Sortér efter';
+  @override
+  String get manuscriptGroup => 'Gruppér efter';
+  @override
+  String get manuscriptNoGroup => 'Ingen grupper';
+  @override
+  String get manuscriptChapter => 'Kapitel';
+  @override
+  String get manuscriptWords => 'Ord';
+  @override
+  String get manuscriptAddScene => 'Tilføj en scene';
+  @override
+  String get manuscriptSceneHint => 'Scenens titel';
+  @override
+  String get manuscriptAddChapter => 'Tilføj et kapitel';
+  @override
+  String get manuscriptChapterHint => 'Kapitlets titel';
+  @override
+  String get manuscriptDeleteChapter => 'Slet kapitel';
+  @override
+  String get manuscriptTakeOut => 'Tag ud af bogen';
+  @override
+  String get manuscriptNotPlaced => 'Ikke placeret';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scener i projektet, som intet kapitel nævner';
+  @override
+  String get showManuscriptTooltip => 'Vis manuskriptet';
+  @override
+  String get whiteboardFromProject => 'Fra projektet';
+  @override
+  String get whiteboardOnlyAbsent => 'Kun det, der ikke er her';
+  @override
+  String get whiteboardTurnInto => 'Lav om til';
+  @override
+  String get whiteboardPlainNote => 'Almindelig note';
+  @override
+  String get whiteboardLayOutScenes => 'Læg scenerne ud efter kapitel';
+  @override
+  String get overviewLast => 'Fortsæt herfra';
+  @override
+  String get overviewChecks => 'Skal ordnes';
+  @override
+  String get overviewCustomise => 'Tilpas';
+  @override
+  String get viewNoProject => 'Denne note er ikke i et projekt.';
+  @override
+  String get projectTypesTitle => 'Projekttyper';
+  @override
+  String get projectTypesAbout =>
+      'Noter, der allerede er skrevet, bliver ikke omskrevet: en egenskab '
+      'fjernet her bliver i dem.';
+  @override
+  String get projectKindAdd => 'Tilføj en slags note';
+  @override
+  String get fieldStoryDate => 'dato i historien';
+  @override
+  String get fieldPicture => 'billede';
+  @override
+  String get fieldChoice => 'valg';
+  @override
+  String get fieldLink => 'link til en note';
+  @override
+  String get fieldLinks => 'links til noter';
+  @override
+  String get fieldChoices => 'Værdier, én pr. linje';
+  @override
+  String get fieldLinkAny => 'Enhver note';
+  @override
+  String get fieldShownIn => 'Vises også i';
+  @override
+  String get fieldRenameNotes => 'Omdøb den også i noterne?';
+  @override
+  String get projectPartOf => 'Del af';
+  @override
+  String get overviewMisplaced =>
+      'Del af sig selv eller af et projekt, der ikke findes';
+  @override
+  String get overviewLoose => 'Scener uden for kapitlerne';
+  @override
+  String get overviewAlone => 'Figurer uden scene';
+  @override
+  String get manuscriptSceneTitles => 'Scenetitler';
+  @override
+  String get manuscriptGone => 'Scener uden note';
+  @override
+  String get storyRealCalendar => 'Rigtig kalender';
+  @override
+  String get storyNewCalendar => 'Ny kalender';
+  @override
+  String get storyMainCalendar => 'Hovedkalender';
+  @override
+  String get storyMakeMain => 'Gør den til hovedkalender';
+  @override
+  String get storyOtherCalendar =>
+      'En måde at læse og skrive en dato på: noterne beholder '
+      'hovedkalenderens.';
+  @override
+  String get storyMonths => 'Måneder';
+  @override
+  String get storyAddMonth => 'Tilføj en måned';
+  @override
+  String get storyMonthBroken => 'Antal dage mangler';
+  @override
+  String get storyDays => 'Dage';
+  @override
+  String get storyWeek => 'Ugedage';
+  @override
+  String get storyEra => 'Efter året';
+  @override
+  String get storyEraBefore => 'Før det første år';
+  @override
+  String get storyFirstDay => 'Dens første dag falder på';
+  @override
+  String get storySharedDay => 'Angiv en fælles dag';
+  @override
+  String get storySameDays => 'De samme dage i begge';
+  @override
+  String get storyTime => 'Tid';
+  @override
+  String get storyOutside => 'Datoer, som kalenderen ikke har';
+  @override
+  String get storyDatesMoved => 'Disse datoer ville betyde en anden dag';
+  @override
+  String get storyDatesLeave => 'Lad datoerne være';
+  @override
+  String get storyDatesMove => 'Flyt datoerne';
+  @override
+  String get timelineTitle => 'Tidslinje';
+  @override
+  String get timelineChronology => 'Kronologi';
+  @override
+  String get timelinePlot => 'Plot';
+  @override
+  String get timelineCompact => 'Kompakt';
+  @override
+  String get timelineToScale => 'I skala';
+  @override
+  String get timelineOutOfOrder => 'Fortalt uden for rækkefølgen';
+  @override
+  String get timelineNoDate => 'Uden dato';
+  @override
+  String get timelineAbout =>
+      'Giv en scene eller en begivenhed en dato, så er den her i den '
+      'rækkefølge, tingene sker.';
+  @override
+  String get timelineChanged => 'Ikke udført: noten er ændret. Prøv igen.';
+  @override
+  String get timelineBoth => 'Kronologi og plot';
+  @override
+  String get timelinePresent => 'Til stede';
+  @override
+  String get timelineTwice => 'I to scener på én gang';
+  @override
+  String get timelineSetTime => 'Angiv et tidspunkt';
+  @override
+  String get timelineRows => 'Rækker…';
+  @override
+  String get timelineAllRows => 'Alle';
+  @override
+  String get novelUntil => 'Indtil';
+  @override
+  String get novelWhen => 'Hvornår';
+  @override
+  String get novelPov => 'Synsvinkel';
+  @override
+  String get novelStatus => 'Status';
+  @override
+  String get novelPortrait => 'Portræt';
+  @override
+  String get novelRole => 'Rolle';
+  @override
+  String get novelAge => 'Alder';
+  @override
+  String get novelBorn => 'Født';
+  @override
+  String get novelHome => 'Bor i';
+  @override
+  String get novelWants => 'Vil';
+  @override
+  String get novelFears => 'Frygter';
+  @override
+  String get novelTies => 'Bånd';
+  @override
+  String get novelPicture => 'Billede';
+  @override
+  String get novelIdea => 'Idé';
+  @override
+  String get novelDraft => 'Kladde';
+  @override
+  String get novelRevision => 'Revision';
+  @override
+  String get novelDone => 'Færdig';
+  @override
+  String get novelProtagonist => 'Protagonist';
+  @override
+  String get novelAlly => 'Allieret';
+  @override
+  String get novelAntagonist => 'Antagonist';
+  @override
+  String get novelSpeaks => 'Måde at tale på';
+  @override
+  String get novelChanges => 'Hvad ændrer sig';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” skal have sine indstillinger under sig, f.eks. label: Navn';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'ukendt felttype “$name”; typerne er: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'ukendt indstilling “$name”; et felt har: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: skal have en liste, f.eks. [a, b]';
+  @override
   String get newWhiteboardHere => 'Ny whiteboard her';
   @override
   String get newWhiteboardTitle => 'Ny whiteboard';
@@ -6568,6 +6859,8 @@ final class DanishStrings extends Strings {
   String todoBlockContext(String name) => 'kontekst $name';
   @override
   String todoBlockTag(String name) => 'tag $name';
+  @override
+  String viewNot(String what) => 'ikke $what';
   @override
   String get todoBlockDueOverdue => 'forfaldne';
   @override

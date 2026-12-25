@@ -78,6 +78,7 @@ final Map<Key, Set<LibraryFeature>> _featuresOfRow = {
   SettingsKeys.templateHelp: {LibraryFeature.templates},
   SettingsKeys.annotationsFolder: {LibraryFeature.annotations},
   SettingsKeys.captureFolder: {LibraryFeature.capture},
+  SettingsKeys.projectsFolder: {LibraryFeature.projects},
   SettingsKeys.quickNote: {LibraryFeature.quickNote},
   // Statistics.
   SettingsKeys.recorded(ActivityKind.reading): {LibraryFeature.readers},

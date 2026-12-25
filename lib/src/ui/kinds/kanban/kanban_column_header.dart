@@ -43,7 +43,15 @@ final class KanbanColumnHeader extends StatefulWidget {
   State<KanbanColumnHeader> createState() => _KanbanColumnHeaderState();
 }
 
-enum _Action { rename, setLimit, clearLimit, collapse, delete }
+enum _Action {
+  rename,
+  moveLeft,
+  moveRight,
+  setLimit,
+  clearLimit,
+  collapse,
+  delete,
+}
 
 final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
   final FocusNode _focus = FocusNode(debugLabel: 'kanban-column-name');
@@ -104,6 +112,10 @@ final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
     switch (action) {
       case _Action.rename:
         _begin();
+      case _Action.moveLeft:
+        widget.controller.dress?.stepColumn(widget.column, right: false);
+      case _Action.moveRight:
+        widget.controller.dress?.stepColumn(widget.column, right: true);
       case _Action.setLimit:
         unawaited(_askLimit());
       case _Action.clearLimit:
@@ -120,6 +132,7 @@ final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
     final theme = Theme.of(context);
     final palette = KanbanPalette.of(context);
     final scheme = theme.colorScheme;
+    final dress = widget.controller.dress;
     final title = _renaming
         ? CallbackShortcuts(
             bindings: {
@@ -156,11 +169,12 @@ final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
         children: [
           Expanded(child: title),
           const SizedBox(width: 8),
-          KanbanColumnCount(
-            textKey: const Key('kanban-column-count'),
-            count: widget.count,
-            limit: widget.limit,
-          ),
+          dress?.count(context, widget.column) ??
+              KanbanColumnCount(
+                textKey: const Key('kanban-column-count'),
+                count: widget.count,
+                limit: widget.limit,
+              ),
           PopupMenuButton<_Action>(
             key: const Key('kanban-column-menu'),
             tooltip: AppStrings.kanbanColumnActions,
@@ -179,19 +193,42 @@ final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
                   ],
                 ),
               ),
-              menuItem<_Action>(
-                context,
-                key: const Key('kanban-column-limit'),
-                value: _Action.setLimit,
-                child: Row(
-                  children: [
-                    const Icon(Icons.speed_outlined, size: 20),
-                    const SizedBox(width: 12),
-                    Text(AppStrings.kanbanSetLimit),
-                  ],
+              if (dress != null)
+                for (final right in [false, true])
+                  menuItem<_Action>(
+                    context,
+                    key: Key('kanban-column-${right ? 'right' : 'left'}'),
+                    value: right ? _Action.moveRight : _Action.moveLeft,
+                    enabled: dress.canMoveColumn(widget.column, right: right),
+                    child: Row(
+                      children: [
+                        Icon(
+                          right ? Icons.arrow_forward : Icons.arrow_back,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 12),
+                        Text(
+                          right
+                              ? AppStrings.kanbanMoveRight
+                              : AppStrings.kanbanMoveLeft,
+                        ),
+                      ],
+                    ),
+                  ),
+              if (dress == null)
+                menuItem<_Action>(
+                  context,
+                  key: const Key('kanban-column-limit'),
+                  value: _Action.setLimit,
+                  child: Row(
+                    children: [
+                      const Icon(Icons.speed_outlined, size: 20),
+                      const SizedBox(width: 12),
+                      Text(AppStrings.kanbanSetLimit),
+                    ],
+                  ),
                 ),
-              ),
-              if (widget.limit != null)
+              if (dress == null && widget.limit != null)
                 menuItem<_Action>(
                   context,
                   key: const Key('kanban-column-clear-limit'),
@@ -204,18 +241,19 @@ final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
                     ],
                   ),
                 ),
-              menuItem<_Action>(
-                context,
-                key: const Key('kanban-column-collapse'),
-                value: _Action.collapse,
-                child: Row(
-                  children: [
-                    const Icon(Icons.unfold_less, size: 20),
-                    const SizedBox(width: 12),
-                    Text(AppStrings.kanbanCollapseColumn),
-                  ],
+              if (dress == null)
+                menuItem<_Action>(
+                  context,
+                  key: const Key('kanban-column-collapse'),
+                  value: _Action.collapse,
+                  child: Row(
+                    children: [
+                      const Icon(Icons.unfold_less, size: 20),
+                      const SizedBox(width: 12),
+                      Text(AppStrings.kanbanCollapseColumn),
+                    ],
+                  ),
                 ),
-              ),
               menuItem<_Action>(
                 context,
                 key: const Key('kanban-column-delete'),
@@ -225,7 +263,8 @@ final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
                     Icon(Icons.delete_outline, size: 20, color: scheme.error),
                     const SizedBox(width: 12),
                     Text(
-                      AppStrings.kanbanDeleteColumn,
+                      dress?.words.removeColumn ??
+                          AppStrings.kanbanDeleteColumn,
                       style: TextStyle(color: scheme.error),
                     ),
                   ],

@@ -29,14 +29,14 @@ import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_raster_board.dart';
 import 'package:niman/src/export/pdf_raster_support.dart';
 import 'package:niman/src/export/pdf_writer.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
-import 'package:niman/src/export/printed_todo_builder.dart';
+import 'package:niman/src/export/printed_fence.dart';
+import 'package:niman/src/export/printed_fence_builder.dart';
 import 'package:niman/src/export/slide_page.dart';
 import 'package:niman/src/kanban/kanban_board.dart';
 import 'package:niman/src/markdown/read_parser.dart';
+import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/markdown_export.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
-import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/math_cache.dart';
 
@@ -51,9 +51,11 @@ const double a4HeightPx = a4Height / pointsPerPixel;
 /// The page margin the print CSS uses, in logical pixels (18 mm).
 const double pdfPageMarginPx = 18 * 96 / 25.4;
 
-/// What draws the note's `todo` fences, or null where it has none.
-TodoBlockBuilder? _printed(PrintedTodoBlocks blocks) =>
-    blocks.isEmpty ? null : PrintedTodoBuilder(blocks);
+/// What draws the note's `todo` and `view` fences.
+Map<String, FenceBuilder> _printed(PrintedFences blocks) => {
+  if (blocks.isNotEmpty)
+    for (final name in askedFences) name: PrintedFenceBuilder(name, blocks),
+};
 
 /// Lays [text] out and draws its pages, answering the PDF's bytes.
 ///
@@ -66,7 +68,7 @@ TodoBlockBuilder? _printed(PrintedTodoBlocks blocks) =>
 /// [isCancelled] is asked between pages: a cancel stops before the next
 /// page and throws [PdfExportCancelled].
 ///
-/// [todoBlocks] are the lists the note's `todo` fences are at this moment
+/// [fences] are the lists the note's `todo` fences are at this moment
 /// (#1152), drawn in place of their source.
 ///
 /// The pages are sheets of [paper] (#1285), A4 unless told.
@@ -79,7 +81,7 @@ Future<Uint8List> rasterPdf({
   required MarkdownTheme theme,
   required MathCache mathCache,
   Map<String, Uint8List>? images,
-  PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
+  PrintedFences fences = const <String, PrintedFence>{},
   void Function(int done, int total)? onProgress,
   bool Function()? isCancelled,
   double margin = pdfPageMarginPx,
@@ -132,8 +134,8 @@ Future<Uint8List> rasterPdf({
     height: pageHeight,
     child: KeyedSubtree(
       key: key,
-      child: TodoBlockScope(
-        builder: _printed(todoBlocks),
+      child: FenceScope(
+        builders: _printed(fences),
         child: MarkdownExportView(
           buffer: SourceBuffer.fromText(text),
           parser: ReadParser(),
@@ -205,7 +207,7 @@ Future<Uint8List> rasterSlidesPdf({
   required MarkdownTheme theme,
   required MathCache mathCache,
   Map<String, Uint8List>? images,
-  PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
+  PrintedFences fences = const <String, PrintedFence>{},
   void Function(int done, int total)? onProgress,
   bool Function()? isCancelled,
   double pixelRatio = 2,
@@ -234,8 +236,8 @@ Future<Uint8List> rasterSlidesPdf({
       final layout = OffscreenLayout(
         width: width,
         height: height,
-        child: TodoBlockScope(
-          builder: _printed(todoBlocks),
+        child: FenceScope(
+          builders: _printed(fences),
           child: MarkdownExportView(
             buffer: SourceBuffer.fromText(slides[index]),
             parser: ReadParser(),

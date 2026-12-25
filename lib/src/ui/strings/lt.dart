@@ -1957,6 +1957,11 @@ final class LithuanianStrings extends Strings {
   String get searchHelpDates =>
       'Pakeista arba sukurta: metai, mėnuo ar diena, su > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'užrašai pagal savybės skaičių ar datą, taip pat 18..30';
+  @override
+  String get searchHelpSort => 'savybės tvarka; su minusu didžiausi pirmiau';
+  @override
   String get searchHelpLinks => 'Turi nuorodą į kitą užrašą';
   @override
   String get searchHelpType => 'Šio tipo užrašai';
@@ -2725,6 +2730,9 @@ final class LithuanianStrings extends Strings {
   @override
   String get templateHelpFolderValueBody =>
       'Katalogas, kuriame pastaba patenka.';
+  @override
+  String get templateHelpProjectBody =>
+      'Projekto, kuriame kuriamas užrašas, aplankas; už projekto ribų tuščias.';
   @override
   String get templateHelpClipboardBody =>
       'Kas yra tarpinėje atmintyje ir kas pasirinkta redaktoriuje, jei '
@@ -6383,6 +6391,287 @@ final class LithuanianStrings extends Strings {
   String get featureAboutWhiteboards =>
       'Laisvas kortelių ir rodyklių paviršius';
   @override
+  String get featureNameProjects => 'Projektai';
+  @override
+  String get featureAboutProjects =>
+      'Romanai ir kiti darbai su savo užrašų rūšimis';
+  @override
+  String get novelType => 'Romanas';
+  @override
+  String get novelManuscript => 'Rankraštis';
+  @override
+  String get novelScenes => 'Scenos';
+  @override
+  String get novelCharacters => 'Veikėjai';
+  @override
+  String get novelWorld => 'Pasaulis';
+  @override
+  String get novelScene => 'Scena';
+  @override
+  String get novelCharacter => 'Veikėjas';
+  @override
+  String get novelPlace => 'Vieta';
+  @override
+  String get novelEvent => 'Įvykis';
+  @override
+  String get newProjectTitle => 'Naujas projektas';
+  @override
+  String get projectMakeFolder => 'Paversti šį aplanką projektu';
+  @override
+  String get projectFolderTaken => 'Čia jau yra kažkas tokiu pavadinimu';
+  @override
+  String get projectTypeEmpty => 'Tuščias';
+  @override
+  String get projectTypeEmptyAbout => 'Projekto užrašas ir nieko daugiau';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scenos, veikėjai, vietos, įvykiai ir rankraštis';
+  @override
+  String get projectTypeOwnAbout => 'Iš jūsų šablonų';
+  @override
+  String get projectWillCreate => 'Bus sukurta';
+  @override
+  String projectWordsOf(int words, int goal) => '$words iš $goal žodžių';
+  @override
+  String get projectsEmpty => 'Projektų dar nėra';
+  @override
+  String get projectsEmptyHint =>
+      'Projektas laiko vieno darbo užrašus kartu: romaną su jo scenomis, '
+      'veikėjais ir vietomis';
+  @override
+  String get projectsFolderTitle => 'Projektų aplankas';
+  @override
+  String get projectsFolderSubtitle => 'Nauji projektai';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Projekto tipas neturi šablono: „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Šios rūšies užrašo laukų nepavyksta perskaityti iš šablono';
+  @override
+  String get sheetOpenTemplate => 'Atverti šabloną';
+  @override
+  String get manuscriptColumns => 'Stulpeliai';
+  @override
+  String get manuscriptList => 'Sąrašas';
+  @override
+  String get manuscriptFilter => 'Filtruoti scenas';
+  @override
+  String get manuscriptOrder => 'Rikiuoti pagal';
+  @override
+  String get manuscriptGroup => 'Grupuoti pagal';
+  @override
+  String get manuscriptNoGroup => 'Be grupių';
+  @override
+  String get manuscriptChapter => 'Skyrius';
+  @override
+  String get manuscriptWords => 'Žodžiai';
+  @override
+  String get manuscriptAddScene => 'Pridėti sceną';
+  @override
+  String get manuscriptSceneHint => 'Scenos pavadinimas';
+  @override
+  String get manuscriptAddChapter => 'Pridėti skyrių';
+  @override
+  String get manuscriptChapterHint => 'Skyriaus pavadinimas';
+  @override
+  String get manuscriptDeleteChapter => 'Ištrinti skyrių';
+  @override
+  String get manuscriptTakeOut => 'Išimti iš knygos';
+  @override
+  String get manuscriptNotPlaced => 'Nepriskirtos';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projekto scenos, kurių nemini joks skyrius';
+  @override
+  String get showManuscriptTooltip => 'Rodyti rankraštį';
+  @override
+  String get whiteboardFromProject => 'Iš projekto';
+  @override
+  String get whiteboardOnlyAbsent => 'Tik tai, ko čia nėra';
+  @override
+  String get whiteboardTurnInto => 'Paversti';
+  @override
+  String get whiteboardPlainNote => 'Paprasta pastaba';
+  @override
+  String get whiteboardLayOutScenes => 'Išdėstyti scenas pagal skyrius';
+  @override
+  String get overviewLast => 'Tęsti nuo čia';
+  @override
+  String get overviewChecks => 'Reikia sutvarkyti';
+  @override
+  String get overviewCustomise => 'Tinkinti';
+  @override
+  String get viewNoProject => 'Šis užrašas nėra jokiame projekte.';
+  @override
+  String get projectTypesTitle => 'Projektų tipai';
+  @override
+  String get projectTypesAbout =>
+      'Jau parašyti užrašai neperrašomi: čia pašalinta savybė juose lieka.';
+  @override
+  String get projectKindAdd => 'Pridėti užrašo rūšį';
+  @override
+  String get fieldStoryDate => 'istorijos data';
+  @override
+  String get fieldPicture => 'paveikslėlis';
+  @override
+  String get fieldChoice => 'pasirinkimas';
+  @override
+  String get fieldLink => 'nuoroda į užrašą';
+  @override
+  String get fieldLinks => 'nuorodos į užrašus';
+  @override
+  String get fieldChoices => 'Reikšmės, po vieną eilutėje';
+  @override
+  String get fieldLinkAny => 'Bet kuris užrašas';
+  @override
+  String get fieldShownIn => 'Taip pat rodoma';
+  @override
+  String get fieldRenameNotes => 'Pervadinti ją ir užrašuose?';
+  @override
+  String get projectPartOf => 'Dalis projekto';
+  @override
+  String get overviewMisplaced => 'Savo paties arba nesamo projekto dalis';
+  @override
+  String get overviewLoose => 'Scenos be skyriaus';
+  @override
+  String get overviewAlone => 'Veikėjai be scenos';
+  @override
+  String get manuscriptSceneTitles => 'Scenų pavadinimai';
+  @override
+  String get manuscriptGone => 'Scenos be užrašo';
+  @override
+  String get storyRealCalendar => 'Tikrasis kalendorius';
+  @override
+  String get storyNewCalendar => 'Naujas kalendorius';
+  @override
+  String get storyMainCalendar => 'Pagrindinis kalendorius';
+  @override
+  String get storyMakeMain => 'Padaryti pagrindiniu kalendoriumi';
+  @override
+  String get storyOtherCalendar =>
+      'Būdas skaityti ir rašyti datą: užrašuose lieka pagrindinio kalendoriaus '
+      'data.';
+  @override
+  String get storyMonths => 'Mėnesiai';
+  @override
+  String get storyAddMonth => 'Pridėti mėnesį';
+  @override
+  String get storyMonthBroken => 'Trūksta dienų skaičiaus';
+  @override
+  String get storyDays => 'Dienos';
+  @override
+  String get storyWeek => 'Savaitės dienos';
+  @override
+  String get storyEra => 'Po metų';
+  @override
+  String get storyEraBefore => 'Prieš pirmuosius metus';
+  @override
+  String get storyFirstDay => 'Pirmoji jo diena yra';
+  @override
+  String get storySharedDay => 'Nurodyti bendrą dieną';
+  @override
+  String get storySameDays => 'Tos pačios dienos abiejuose';
+  @override
+  String get storyTime => 'Laikas';
+  @override
+  String get storyOutside => 'Datos, kurių kalendoriuje nėra';
+  @override
+  String get storyDatesMoved => 'Šios datos reikštų kitą dieną';
+  @override
+  String get storyDatesLeave => 'Palikti datas';
+  @override
+  String get storyDatesMove => 'Perkelti datas';
+  @override
+  String get timelineTitle => 'Laiko juosta';
+  @override
+  String get timelineChronology => 'Chronologija';
+  @override
+  String get timelinePlot => 'Siužetas';
+  @override
+  String get timelineCompact => 'Glaustai';
+  @override
+  String get timelineToScale => 'Masteliu';
+  @override
+  String get timelineOutOfOrder => 'Papasakota ne iš eilės';
+  @override
+  String get timelineNoDate => 'Be datos';
+  @override
+  String get timelineAbout =>
+      'Suteikite scenai ar įvykiui datą ir ji bus čia, ta tvarka, kuria viskas '
+      'vyksta.';
+  @override
+  String get timelineChanged =>
+      'Neatlikta: užrašas pasikeitė. Bandykite dar kartą.';
+  @override
+  String get timelineBoth => 'Chronologija ir siužetas';
+  @override
+  String get timelinePresent => 'Dalyvauja';
+  @override
+  String get timelineTwice => 'Dviejose scenose vienu metu';
+  @override
+  String get timelineSetTime => 'Nurodyti laiką';
+  @override
+  String get timelineRows => 'Eilutės…';
+  @override
+  String get timelineAllRows => 'Visos';
+  @override
+  String get novelUntil => 'Iki';
+  @override
+  String get novelWhen => 'Kada';
+  @override
+  String get novelPov => 'Požiūrio taškas';
+  @override
+  String get novelStatus => 'Būsena';
+  @override
+  String get novelPortrait => 'Portretas';
+  @override
+  String get novelRole => 'Vaidmuo';
+  @override
+  String get novelAge => 'Amžius';
+  @override
+  String get novelBorn => 'Gimimas';
+  @override
+  String get novelHome => 'Gyvena';
+  @override
+  String get novelWants => 'Nori';
+  @override
+  String get novelFears => 'Bijo';
+  @override
+  String get novelTies => 'Ryšiai';
+  @override
+  String get novelPicture => 'Paveikslėlis';
+  @override
+  String get novelIdea => 'Idėja';
+  @override
+  String get novelDraft => 'Juodraštis';
+  @override
+  String get novelRevision => 'Taisymas';
+  @override
+  String get novelDone => 'Baigta';
+  @override
+  String get novelProtagonist => 'Pagrindinis veikėjas';
+  @override
+  String get novelAlly => 'Sąjungininkas';
+  @override
+  String get novelAntagonist => 'Priešininkas';
+  @override
+  String get novelSpeaks => 'Kalbėjimo būdas';
+  @override
+  String get novelChanges => 'Kas keičiasi';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” po savimi reikia nuostatų, pavyzdžiui, label: Vardas';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'nežinoma lauko rūšis „$name”; rūšys yra: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'nežinoma nuostata „$name”; laukas turi: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: reikia sąrašo, pavyzdžiui, [a, b]';
+  @override
   String get newWhiteboardHere => 'Nauja lenta čia';
   @override
   String get newWhiteboardTitle => 'Nauja lenta';
@@ -6674,6 +6963,8 @@ final class LithuanianStrings extends Strings {
   String todoBlockContext(String name) => 'kontekstas $name';
   @override
   String todoBlockTag(String name) => 'žyma $name';
+  @override
+  String viewNot(String what) => 'ne $what';
   @override
   String get todoBlockDueOverdue => 'pavėluotos';
   @override

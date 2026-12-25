@@ -124,6 +124,7 @@ const Map<String, String> _offTheUiIsolate = {
   'markdown/note_load.dart': 'loadNoteSync, in Isolate.run',
   'opds/download/book_origin_index_blocking.dart':
       "books.json and its files' stats, in Isolate.run",
+  'projects/book_text.dart': "the assembly, in ProjectBook.text's Isolate.run",
   'reading/outside_book_key.dart': 'the package read, in Isolate.run',
   'search/replace.dart': 'the preview and replace chunks, in Isolate.run',
   'shelf/book/book_copies.dart': 'the copies, in Isolate.run',

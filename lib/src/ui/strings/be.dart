@@ -1976,6 +1976,12 @@ final class BelarusianStrings extends Strings {
   String get searchHelpDates =>
       'Зменена або створана: год, месяц або дзень, з > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'нататкі паводле ліку або даты ва ўласцівасці, таксама 18..30';
+  @override
+  String get searchHelpSort =>
+      'у парадку ўласцівасці; з мінусам спачатку найбольшыя';
+  @override
   String get searchHelpLinks => 'Мае спасылку на іншую нататку';
   @override
   String get searchHelpType => 'Нататкі такога тыпу';
@@ -2742,6 +2748,9 @@ final class BelarusianStrings extends Strings {
       'зваротную спасылку.';
   @override
   String get templateHelpFolderValueBody => 'Папка, куды ідзе заўвага.';
+  @override
+  String get templateHelpProjectBody =>
+      'Папка праекта, у якім ствараецца нататка; пустая па-за праектам.';
   @override
   String get templateHelpClipboardBody =>
       'Што ў буферы абмену і вылучана ў рэдактары, калі заўвага пачалася '
@@ -6386,6 +6395,288 @@ final class BelarusianStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'Вольная паверхня з картак і стрэлак';
   @override
+  String get featureNameProjects => 'Праекты';
+  @override
+  String get featureAboutProjects =>
+      'Раманы і іншая праца з уласнымі відамі нататак';
+  @override
+  String get novelType => 'Раман';
+  @override
+  String get novelManuscript => 'Рукапіс';
+  @override
+  String get novelScenes => 'Сцэны';
+  @override
+  String get novelCharacters => 'Персанажы';
+  @override
+  String get novelWorld => 'Свет';
+  @override
+  String get novelScene => 'Сцэна';
+  @override
+  String get novelCharacter => 'Персанаж';
+  @override
+  String get novelPlace => 'Месца';
+  @override
+  String get novelEvent => 'Падзея';
+  @override
+  String get newProjectTitle => 'Новы праект';
+  @override
+  String get projectMakeFolder => 'Зрабіць гэту папку праектам';
+  @override
+  String get projectFolderTaken => 'Тут ужо ёсць нешта з такой назвай';
+  @override
+  String get projectTypeEmpty => 'Пусты';
+  @override
+  String get projectTypeEmptyAbout => 'Нататка праекта і больш нічога';
+  @override
+  String get projectTypeNovelAbout =>
+      'Сцэны, персанажы, месцы, падзеі і рукапіс';
+  @override
+  String get projectTypeOwnAbout => 'З вашых шаблонаў';
+  @override
+  String get projectWillCreate => 'Будзе створана';
+  @override
+  String projectWordsOf(int words, int goal) => '$words з $goal слоў';
+  @override
+  String get projectsEmpty => 'Праектаў яшчэ няма';
+  @override
+  String get projectsEmptyHint =>
+      'Праект трымае разам нататкі адной працы: раман з яго сцэнамі, '
+      'персанажамі і месцамі';
+  @override
+  String get projectsFolderTitle => 'Папка праектаў';
+  @override
+  String get projectsFolderSubtitle => 'Новыя праекты';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Тып праекта не мае шаблона для „$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Палі гэтага віду нататкі не ўдаецца прачытаць з шаблона';
+  @override
+  String get sheetOpenTemplate => 'Адкрыць шаблон';
+  @override
+  String get manuscriptColumns => 'Слупкі';
+  @override
+  String get manuscriptList => 'Спіс';
+  @override
+  String get manuscriptFilter => 'Фільтраваць сцэны';
+  @override
+  String get manuscriptOrder => 'Упарадкаваць па';
+  @override
+  String get manuscriptGroup => 'Групаваць па';
+  @override
+  String get manuscriptNoGroup => 'Без груп';
+  @override
+  String get manuscriptChapter => 'Раздзел';
+  @override
+  String get manuscriptWords => 'Словы';
+  @override
+  String get manuscriptAddScene => 'Дадаць сцэну';
+  @override
+  String get manuscriptSceneHint => 'Назва сцэны';
+  @override
+  String get manuscriptAddChapter => 'Дадаць раздзел';
+  @override
+  String get manuscriptChapterHint => 'Назва раздзела';
+  @override
+  String get manuscriptDeleteChapter => 'Выдаліць раздзел';
+  @override
+  String get manuscriptTakeOut => 'Выняць з кнігі';
+  @override
+  String get manuscriptNotPlaced => 'Не размешчаныя';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Сцэны праекта, якіх не называе ніводны раздзел';
+  @override
+  String get showManuscriptTooltip => 'Паказаць рукапіс';
+  @override
+  String get whiteboardFromProject => 'З праекта';
+  @override
+  String get whiteboardOnlyAbsent => 'Толькі тое, чаго тут няма';
+  @override
+  String get whiteboardTurnInto => 'Ператварыць у';
+  @override
+  String get whiteboardPlainNote => 'Звычайная заўвага';
+  @override
+  String get whiteboardLayOutScenes => 'Раскласці сцэны па раздзелах';
+  @override
+  String get overviewLast => 'Працягнуць адсюль';
+  @override
+  String get overviewChecks => 'Трэба ўпарадкаваць';
+  @override
+  String get overviewCustomise => 'Наладзіць';
+  @override
+  String get viewNoProject => 'Гэтая нататка не ўваходзіць ні ў адзін праект.';
+  @override
+  String get projectTypesTitle => 'Тыпы праектаў';
+  @override
+  String get projectTypesAbout =>
+      'Ужо напісаныя нататкі не перапісваюцца: уласцівасць, прыбраная тут, '
+      'застаецца ў іх.';
+  @override
+  String get projectKindAdd => 'Дадаць від нататкі';
+  @override
+  String get fieldStoryDate => 'дата ў гісторыі';
+  @override
+  String get fieldPicture => 'выява';
+  @override
+  String get fieldChoice => 'выбар';
+  @override
+  String get fieldLink => 'спасылка на нататку';
+  @override
+  String get fieldLinks => 'спасылкі на нататкі';
+  @override
+  String get fieldChoices => 'Значэнні, па адным у радку';
+  @override
+  String get fieldLinkAny => 'Любая нататка';
+  @override
+  String get fieldShownIn => 'Паказваецца таксама ў';
+  @override
+  String get fieldRenameNotes => 'Перайменаваць яе і ў нататках?';
+  @override
+  String get projectPartOf => 'Частка праекта';
+  @override
+  String get overviewMisplaced => 'Частка самога сябе або праекта, якога няма';
+  @override
+  String get overviewLoose => 'Сцэны па-за раздзеламі';
+  @override
+  String get overviewAlone => 'Персанажы без сцэн';
+  @override
+  String get manuscriptSceneTitles => 'Назвы сцэн';
+  @override
+  String get manuscriptGone => 'Сцэны без нататкі';
+  @override
+  String get storyRealCalendar => 'Сапраўдны каляндар';
+  @override
+  String get storyNewCalendar => 'Новы каляндар';
+  @override
+  String get storyMainCalendar => 'Асноўны каляндар';
+  @override
+  String get storyMakeMain => 'Зрабіць асноўным календаром';
+  @override
+  String get storyOtherCalendar =>
+      'Спосаб чытаць і ўводзіць дату: нататкі захоўваюць дату асноўнага '
+      'календара.';
+  @override
+  String get storyMonths => 'Месяцы';
+  @override
+  String get storyAddMonth => 'Дадаць месяц';
+  @override
+  String get storyMonthBroken => 'Няма колькасці дзён';
+  @override
+  String get storyDays => 'Дні';
+  @override
+  String get storyWeek => 'Дні тыдня';
+  @override
+  String get storyEra => 'Пасля года';
+  @override
+  String get storyEraBefore => 'Да першага года';
+  @override
+  String get storyFirstDay => 'Яго першы дзень прыпадае на';
+  @override
+  String get storySharedDay => 'Указаць агульны дзень';
+  @override
+  String get storySameDays => 'Тыя ж дні ў абодвух';
+  @override
+  String get storyTime => 'Час';
+  @override
+  String get storyOutside => 'Даты, якіх няма ў календары';
+  @override
+  String get storyDatesMoved => 'Гэтыя даты азначалі б іншы дзень';
+  @override
+  String get storyDatesLeave => 'Пакінуць даты';
+  @override
+  String get storyDatesMove => 'Перанесці даты';
+  @override
+  String get timelineTitle => 'Стужка часу';
+  @override
+  String get timelineChronology => 'Храналогія';
+  @override
+  String get timelinePlot => 'Сюжэт';
+  @override
+  String get timelineCompact => 'Сцісла';
+  @override
+  String get timelineToScale => 'У маштабе';
+  @override
+  String get timelineOutOfOrder => 'Расказана па-за парадкам';
+  @override
+  String get timelineNoDate => 'Без даты';
+  @override
+  String get timelineAbout =>
+      'Дайце сцэне або падзеі дату, і яна будзе тут, у парадку, у якім усё '
+      'адбываецца.';
+  @override
+  String get timelineChanged =>
+      'Не зроблена: нататка змянілася. Паспрабуйце яшчэ раз.';
+  @override
+  String get timelineBoth => 'Храналогія і сюжэт';
+  @override
+  String get timelinePresent => 'Прысутны';
+  @override
+  String get timelineTwice => 'У дзвюх сцэнах адначасова';
+  @override
+  String get timelineSetTime => 'Задаць час';
+  @override
+  String get timelineRows => 'Радкі…';
+  @override
+  String get timelineAllRows => 'Усе';
+  @override
+  String get novelUntil => 'Да';
+  @override
+  String get novelWhen => 'Калі';
+  @override
+  String get novelPov => 'Пункт гледжання';
+  @override
+  String get novelStatus => 'Стан';
+  @override
+  String get novelPortrait => 'Партрэт';
+  @override
+  String get novelRole => 'Роля';
+  @override
+  String get novelAge => 'Узрост';
+  @override
+  String get novelBorn => 'Нараджэнне';
+  @override
+  String get novelHome => 'Жыве ў';
+  @override
+  String get novelWants => 'Хоча';
+  @override
+  String get novelFears => 'Баіцца';
+  @override
+  String get novelTies => 'Сувязі';
+  @override
+  String get novelPicture => 'Выява';
+  @override
+  String get novelIdea => 'Ідэя';
+  @override
+  String get novelDraft => 'Чарнавік';
+  @override
+  String get novelRevision => 'Рэдагаванне';
+  @override
+  String get novelDone => 'Гатова';
+  @override
+  String get novelProtagonist => 'Пратаганіст';
+  @override
+  String get novelAlly => 'Саюзнік';
+  @override
+  String get novelAntagonist => 'Антаганіст';
+  @override
+  String get novelSpeaks => 'Як гаворыць';
+  @override
+  String get novelChanges => 'Што змяняецца';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name” патрабуе пад сабой налад, напрыклад label: Імя';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'невядомы від поля „$name”; віды: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'невядомая налада „$name”; поле мае: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: патрабуе спіс, напрыклад [a, b]';
+  @override
   String get newWhiteboardHere => 'Новая дошка тут';
   @override
   String get newWhiteboardTitle => 'Новая дошка';
@@ -6675,6 +6966,8 @@ final class BelarusianStrings extends Strings {
   String todoBlockContext(String name) => 'кантэкст $name';
   @override
   String todoBlockTag(String name) => 'тэг $name';
+  @override
+  String viewNot(String what) => 'не $what';
   @override
   String get todoBlockDueOverdue => 'пратэрмінаваныя';
   @override

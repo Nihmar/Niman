@@ -20,6 +20,27 @@ void main() {
   });
 
   group('splitEpubNoteChapters', () {
+    test('a manuscript is cut at every part and chapter, few as they are', () {
+      const body =
+          '<h2>Before</h2>\n<p>a</p>\n'
+          '<h1>Part one</h1>\n'
+          '<h2>The keeper</h2>\n<p>b</p>\n<h3>x</h3>\n';
+      final chapters = splitEpubNoteChapters(
+        body,
+        title: 'Book',
+        manuscript: true,
+      );
+      expect(
+        [for (final c in chapters) (c.title, c.part, c.opens)],
+        [
+          ('Before', '', false),
+          ('Part one', 'Part one', true),
+          ('The keeper', 'Part one', false),
+        ],
+      );
+      expect(chapters.map((c) => c.body).join(), body);
+    });
+
     test('a page without a repeated level is one chapter', () {
       const body = '<h1>T</h1>\n<p>a</p>\n<h2>S</h2>\n<p>b</p>\n';
       final chapters = splitEpubNoteChapters(body, title: 'T');

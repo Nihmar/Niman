@@ -13,6 +13,7 @@ import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/diagram_export_flow.dart';
 import 'package:niman/src/ui/note_save_pipeline.dart';
 import 'package:niman/src/ui/note_tasks_host.dart';
+import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
 /// What the open library lends every note view (#1257): its root, its links
@@ -53,6 +54,7 @@ final class NoteServices {
     this.saveDiagram,
     this.saveFile,
     this.pdfPaper,
+    this.projects,
     this.importsImages = true,
     this.newItemLocation = NewItemLocation.openNoteFolder,
   });
@@ -61,6 +63,9 @@ final class NoteServices {
   /// resolve under it, and inserted images are copied into
   /// `<root>/assets/`. Null (tests without a library) disables insert.
   final String? libraryRoot;
+
+  /// The projects of the library, for the sheet of a note of one (#1591).
+  final ProjectSheets? projects;
 
   /// Whether the Image command can run: it copies the picked file into a
   /// library. A file open on its own has none, though its [libraryRoot] is

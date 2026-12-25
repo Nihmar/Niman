@@ -6,6 +6,7 @@ import 'package:niman/src/markdown/block_parser.dart';
 import 'package:niman/src/markdown/buffer_block_anchors.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/source_shortcuts.dart';
+import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/focus_return.dart';
 import 'package:niman/src/markdown/render/live_blocks.dart';
 import 'package:niman/src/markdown/render/source_caret_blink.dart';
@@ -24,7 +25,6 @@ import 'package:niman/src/markdown/render/source_task_boxes.dart';
 import 'package:niman/src/markdown/render/source_template_hint.dart';
 import 'package:niman/src/markdown/render/source_touch.dart';
 import 'package:niman/src/markdown/render/source_view_config.dart';
-import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/markdown/render/wikilink_suggest.dart';
 import 'package:niman/src/ui/window_visibility.dart';
 
@@ -223,7 +223,7 @@ final class SourceEditorControls {
   late final SourceCodeCopies codeCopies = SourceCodeCopies(
     buffer: () => editor.buffer,
     live: () => editor.look.hideMarkers,
-    drawsTodo: () => TodoBlockScope.of(editor.context()) != null,
+    drawsFence: (name) => FenceScope.of(editor.context(), name) != null,
     styler: () => editor.styler,
     noteBox: () => editor.layout.noteBox,
     scroll: () => editor.layout.scroll,
@@ -577,13 +577,13 @@ final class SourceEditorControls {
   }
 
   /// The Mermaid block — or, where the note's tasks are at hand
-  /// ([TodoBlockScope], asked of the view), the `todo` fence — line
+  /// ([FenceScope], asked of the view), the `todo` fence — line
   /// [index] is part of, for `live` to draw in its lines' place
   /// ([liveDiagramOf]).
   LiveDiagram? diagramOf(int index) => liveDiagramOf(
     index,
     editor.styler?.blockOf(index),
     editor.buffer,
-    drawsTodo: () => TodoBlockScope.of(editor.context()) != null,
+    drawsFence: (name) => FenceScope.of(editor.context(), name) != null,
   );
 }

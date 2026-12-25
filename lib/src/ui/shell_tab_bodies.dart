@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/home/home_action.dart';
 import 'package:niman/src/library/new_item_folder.dart';
@@ -42,6 +43,7 @@ import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_page_back.dart';
 import 'package:niman/src/ui/shell_phone_chrome.dart';
 import 'package:niman/src/ui/shell_place_menu.dart';
+import 'package:niman/src/ui/shell_projects.dart';
 import 'package:niman/src/ui/shell_quick_note.dart';
 import 'package:niman/src/ui/shell_search_slot.dart';
 import 'package:niman/src/ui/shell_selection.dart';
@@ -127,6 +129,7 @@ final class ShellTabBodies {
     // The folder menus ask the tab that holds Search to search in a folder.
     treeMenus
       ..searchInFolder = searchInFolder
+      ..projects = projects
       ..openQuickNote = () => unawaited(quickNote.openFromTile());
   }
 
@@ -335,6 +338,23 @@ final class ShellTabBodies {
     mounted: mounted,
   );
 
+  /// The projects, and what is drawn from them (#1590).
+  late final ShellProjects projects = ShellProjects(
+    session: controller,
+    templates: templateFlow,
+    workspace: workspace,
+    openFile: openSearchNote,
+    saveOpen: unsaved.saveAll,
+    tasks: () =>
+        controller.librarySettings.features.value.isOn(LibraryFeature.todo)
+        ? tasks.notes
+        : null,
+    convert: (context, path) =>
+        treeMenus.convert.convertPicks(context, [(path: path, isDir: false)]),
+    context: context,
+    mounted: mounted,
+  );
+
   /// Offers Back to the page on screen, the one beside the notes too; true
   /// when it closed something.
   bool tabTakesBack() {
@@ -400,6 +420,7 @@ final class ShellTabBodies {
       ),
       ShellTab.study => study().view(context()),
       ShellTab.shelf => shelf.page(),
+      ShellTab.projects => projects.page(),
       ShellTab.statistics => StatisticsView(
         session: controller,
         tab: nav.tabListenable,
@@ -680,6 +701,10 @@ final class ShellTabBodies {
       headerHeight: headerHeight,
       onPicked: onPicked,
     ),
+    PlaceColumn.projects => projects.column(
+      headerHeight: headerHeight,
+      onPicked: onPicked,
+    ),
     PlaceColumn.journal => journalUi().column(
       context(),
       headerHeight: headerHeight,
@@ -723,6 +748,7 @@ final class ShellTabBodies {
   void dispose() {
     journalUi().dispose();
     shelf.dispose();
+    projects.dispose();
     _downloadNotices.dispose();
     _searchRequests.dispose();
     _searchCommands.dispose();

@@ -27,6 +27,7 @@ AppCommand? tabCommandOf(ShellTab tab) => switch (tab) {
   ShellTab.shelf => AppCommand.tabShelf,
   ShellTab.journal => AppCommand.tabJournal,
   ShellTab.statistics => AppCommand.tabStatistics,
+  ShellTab.projects => AppCommand.tabProjects,
 };
 
 /// [destination]'s label, with the key that selects it when a keyboard is
@@ -72,9 +73,12 @@ enum ShellTab {
   /// The journal's calendar.
   journal,
 
-  /// What was done in the library (#1576). Last in the enum, which is the
-  /// bodies' slots.
+  /// What was done in the library (#1576).
   statistics,
+
+  /// The projects and what is in them (#1590). Last in the enum, which is the
+  /// bodies' slots.
+  projects,
 }
 
 /// The destinations that are content, not a place of their own on a wide
@@ -102,6 +106,7 @@ LibraryFeature? featureOfTab(ShellTab tab) => switch (tab) {
   ShellTab.shelf => LibraryFeature.readers,
   ShellTab.journal => LibraryFeature.journal,
   ShellTab.statistics => LibraryFeature.statistics,
+  ShellTab.projects => LibraryFeature.projects,
 };
 
 /// One destination, as both shapes draw it.
@@ -164,6 +169,13 @@ List<ShellDestination> shellDestinations() => <ShellDestination>[
     icon: Icons.style_outlined,
     selectedIcon: Icons.style,
     label: AppStrings.tabStudy,
+  ),
+  (
+    tab: ShellTab.projects,
+    name: 'projects',
+    icon: Icons.account_tree_outlined,
+    selectedIcon: Icons.account_tree,
+    label: AppStrings.featureNameProjects,
   ),
   (
     tab: ShellTab.statistics,

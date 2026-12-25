@@ -1927,6 +1927,12 @@ final class FinnishStrings extends Strings {
   String get searchHelpDates =>
       'Muokattu tai luotu: vuosi, kuukausi tai päivä, merkeillä > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'muistiinpanot ominaisuuden luvun tai päivän mukaan, myös 18..30';
+  @override
+  String get searchHelpSort =>
+      'ominaisuuden järjestyksessä; miinuksella suurimmat ensin';
+  @override
   String get searchHelpLinks => 'Sisältää linkin toiseen muistiinpanoon';
   @override
   String get searchHelpType => 'Tämän tyyppiset muistiinpanot';
@@ -2708,6 +2714,10 @@ final class FinnishStrings extends Strings {
   @override
   String get templateHelpFolderValueBody =>
       'Kansio, jossa muistiinpano joutui.';
+  @override
+  String get templateHelpProjectBody =>
+      'Sen projektin kansio, jossa muistiinpano luodaan; tyhjä projektin '
+      'ulkopuolella.';
   @override
   String get templateHelpClipboardBody =>
       'Mitä leikepöydällä on ja muokkainnin valinta, kun muistiinpano '
@@ -6348,6 +6358,289 @@ final class FinnishStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'Vapaa pinta korteista ja nuolista';
   @override
+  String get featureNameProjects => 'Projektit';
+  @override
+  String get featureAboutProjects =>
+      'Romaanit ja muut työt, joilla on omat muistiinpanotyyppinsä';
+  @override
+  String get novelType => 'Romaani';
+  @override
+  String get novelManuscript => 'Käsikirjoitus';
+  @override
+  String get novelScenes => 'Kohtaukset';
+  @override
+  String get novelCharacters => 'Hahmot';
+  @override
+  String get novelWorld => 'Maailma';
+  @override
+  String get novelScene => 'Kohtaus';
+  @override
+  String get novelCharacter => 'Hahmo';
+  @override
+  String get novelPlace => 'Paikka';
+  @override
+  String get novelEvent => 'Tapahtuma';
+  @override
+  String get newProjectTitle => 'Uusi projekti';
+  @override
+  String get projectMakeFolder => 'Tee tästä kansiosta projekti';
+  @override
+  String get projectFolderTaken => 'Täällä on jo jotain tällä nimellä';
+  @override
+  String get projectTypeEmpty => 'Tyhjä';
+  @override
+  String get projectTypeEmptyAbout => 'Projektimuistiinpano eikä muuta';
+  @override
+  String get projectTypeNovelAbout =>
+      'Kohtauksia, henkilöitä, paikkoja, tapahtumia ja käsikirjoitus';
+  @override
+  String get projectTypeOwnAbout => 'Omista malleistasi';
+  @override
+  String get projectWillCreate => 'Tämä luodaan';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal sanaa';
+  @override
+  String get projectsEmpty => 'Ei vielä projekteja';
+  @override
+  String get projectsEmptyHint =>
+      'Projekti pitää yhden työn muistiinpanot yhdessä: romaanin '
+      'kohtauksineen, henkilöineen ja paikkoineen';
+  @override
+  String get projectsFolderTitle => 'Projektien kansio';
+  @override
+  String get projectsFolderSubtitle => 'Uudet projektit';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Projektin tyypillä ei ole mallia kohteelle “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Tämänlaisen muistiinpanon kenttiä ei voi lukea sen mallista';
+  @override
+  String get sheetOpenTemplate => 'Avaa malli';
+  @override
+  String get manuscriptColumns => 'Sarakkeet';
+  @override
+  String get manuscriptList => 'Luettelo';
+  @override
+  String get manuscriptFilter => 'Suodata kohtauksia';
+  @override
+  String get manuscriptOrder => 'Järjestä';
+  @override
+  String get manuscriptGroup => 'Ryhmittele';
+  @override
+  String get manuscriptNoGroup => 'Ei ryhmiä';
+  @override
+  String get manuscriptChapter => 'Luku';
+  @override
+  String get manuscriptWords => 'Sanat';
+  @override
+  String get manuscriptAddScene => 'Lisää kohtaus';
+  @override
+  String get manuscriptSceneHint => 'Kohtauksen otsikko';
+  @override
+  String get manuscriptAddChapter => 'Lisää luku';
+  @override
+  String get manuscriptChapterHint => 'Luvun otsikko';
+  @override
+  String get manuscriptDeleteChapter => 'Poista luku';
+  @override
+  String get manuscriptTakeOut => 'Ota pois kirjasta';
+  @override
+  String get manuscriptNotPlaced => 'Sijoittamatta';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Projektin kohtaukset, joita mikään luku ei mainitse';
+  @override
+  String get showManuscriptTooltip => 'Näytä käsikirjoitus';
+  @override
+  String get whiteboardFromProject => 'Projektista';
+  @override
+  String get whiteboardOnlyAbsent => 'Vain se, mikä ei ole täällä';
+  @override
+  String get whiteboardTurnInto => 'Muuta';
+  @override
+  String get whiteboardPlainNote => 'Tavallinen muistiinpano';
+  @override
+  String get whiteboardLayOutScenes => 'Asettele kohtaukset luvuittain';
+  @override
+  String get overviewLast => 'Jatka tästä';
+  @override
+  String get overviewChecks => 'Selvitettävää';
+  @override
+  String get overviewCustomise => 'Mukauta';
+  @override
+  String get viewNoProject => 'Tämä muistiinpano ei ole missään projektissa.';
+  @override
+  String get projectTypesTitle => 'Projektityypit';
+  @override
+  String get projectTypesAbout =>
+      'Jo kirjoitettuja muistiinpanoja ei kirjoiteta uudelleen: täältä '
+      'poistettu ominaisuus jää niihin.';
+  @override
+  String get projectKindAdd => 'Lisää muistiinpanolaji';
+  @override
+  String get fieldStoryDate => 'tarinan päivämäärä';
+  @override
+  String get fieldPicture => 'kuva';
+  @override
+  String get fieldChoice => 'valinta';
+  @override
+  String get fieldLink => 'linkki muistiinpanoon';
+  @override
+  String get fieldLinks => 'linkit muistiinpanoihin';
+  @override
+  String get fieldChoices => 'Arvot, yksi riviä kohti';
+  @override
+  String get fieldLinkAny => 'Mikä tahansa muistiinpano';
+  @override
+  String get fieldShownIn => 'Näytetään myös';
+  @override
+  String get fieldRenameNotes =>
+      'Nimetäänkö se uudelleen myös muistiinpanoissa?';
+  @override
+  String get projectPartOf => 'Osa projektia';
+  @override
+  String get overviewMisplaced => 'Osa itseään tai projektia, jota ei ole';
+  @override
+  String get overviewLoose => 'Kohtaukset ilman lukua';
+  @override
+  String get overviewAlone => 'Hahmot ilman kohtausta';
+  @override
+  String get manuscriptSceneTitles => 'Kohtausten otsikot';
+  @override
+  String get manuscriptGone => 'Kohtaukset ilman muistiinpanoa';
+  @override
+  String get storyRealCalendar => 'Todellinen kalenteri';
+  @override
+  String get storyNewCalendar => 'Uusi kalenteri';
+  @override
+  String get storyMainCalendar => 'Pääkalenteri';
+  @override
+  String get storyMakeMain => 'Tee siitä pääkalenteri';
+  @override
+  String get storyOtherCalendar =>
+      'Tapa lukea ja kirjoittaa päivämäärä: muistiinpanot säilyttävät '
+      'pääkalenterin päivän.';
+  @override
+  String get storyMonths => 'Kuukaudet';
+  @override
+  String get storyAddMonth => 'Lisää kuukausi';
+  @override
+  String get storyMonthBroken => 'Päivien määrä puuttuu';
+  @override
+  String get storyDays => 'Päivät';
+  @override
+  String get storyWeek => 'Viikonpäivät';
+  @override
+  String get storyEra => 'Vuoden jälkeen';
+  @override
+  String get storyEraBefore => 'Ennen ensimmäistä vuotta';
+  @override
+  String get storyFirstDay => 'Sen ensimmäinen päivä on';
+  @override
+  String get storySharedDay => 'Anna yhteinen päivä';
+  @override
+  String get storySameDays => 'Samat päivät molemmissa';
+  @override
+  String get storyTime => 'Aika';
+  @override
+  String get storyOutside => 'Päivät, joita kalenterissa ei ole';
+  @override
+  String get storyDatesMoved => 'Nämä päivät tarkoittaisivat toista päivää';
+  @override
+  String get storyDatesLeave => 'Jätä päivät';
+  @override
+  String get storyDatesMove => 'Siirrä päivät';
+  @override
+  String get timelineTitle => 'Aikajana';
+  @override
+  String get timelineChronology => 'Kronologia';
+  @override
+  String get timelinePlot => 'Juoni';
+  @override
+  String get timelineCompact => 'Tiivis';
+  @override
+  String get timelineToScale => 'Mittakaavassa';
+  @override
+  String get timelineOutOfOrder => 'Kerrottu järjestyksen ulkopuolella';
+  @override
+  String get timelineNoDate => 'Ei päivää';
+  @override
+  String get timelineAbout =>
+      'Anna kohtaukselle tai tapahtumalle päivä, niin se on tässä tapahtumien '
+      'järjestyksessä.';
+  @override
+  String get timelineChanged =>
+      'Ei tehty: muistiinpano on muuttunut. Yritä uudelleen.';
+  @override
+  String get timelineBoth => 'Kronologia ja juoni';
+  @override
+  String get timelinePresent => 'Läsnä';
+  @override
+  String get timelineTwice => 'Kahdessa kohtauksessa yhtä aikaa';
+  @override
+  String get timelineSetTime => 'Aseta kellonaika';
+  @override
+  String get timelineRows => 'Rivit…';
+  @override
+  String get timelineAllRows => 'Kaikki';
+  @override
+  String get novelUntil => 'Asti';
+  @override
+  String get novelWhen => 'Milloin';
+  @override
+  String get novelPov => 'Näkökulma';
+  @override
+  String get novelStatus => 'Tila';
+  @override
+  String get novelPortrait => 'Muotokuva';
+  @override
+  String get novelRole => 'Rooli';
+  @override
+  String get novelAge => 'Ikä';
+  @override
+  String get novelBorn => 'Syntynyt';
+  @override
+  String get novelHome => 'Asuinpaikka';
+  @override
+  String get novelWants => 'Haluaa';
+  @override
+  String get novelFears => 'Pelkää';
+  @override
+  String get novelTies => 'Siteet';
+  @override
+  String get novelPicture => 'Kuva';
+  @override
+  String get novelIdea => 'Idea';
+  @override
+  String get novelDraft => 'Luonnos';
+  @override
+  String get novelRevision => 'Muokkaus';
+  @override
+  String get novelDone => 'Valmis';
+  @override
+  String get novelProtagonist => 'Päähenkilö';
+  @override
+  String get novelAlly => 'Liittolainen';
+  @override
+  String get novelAntagonist => 'Vastustaja';
+  @override
+  String get novelSpeaks => 'Puhetapa';
+  @override
+  String get novelChanges => 'Mikä muuttuu';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” tarvitsee asetuksensa alleen, esimerkiksi label: Nimi';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'tuntematon kentän tyyppi “$name”; tyypit ovat: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'tuntematon asetus “$name”; kentällä on: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: tarvitsee luettelon, esimerkiksi [a, b]';
+  @override
   String get newWhiteboardHere => 'Uusi whiteboard tähän';
   @override
   String get newWhiteboardTitle => 'Uusi whiteboard';
@@ -6640,6 +6933,8 @@ final class FinnishStrings extends Strings {
   String todoBlockContext(String name) => 'konteksti $name';
   @override
   String todoBlockTag(String name) => 'tunniste $name';
+  @override
+  String viewNot(String what) => 'ei $what';
   @override
   String get todoBlockDueOverdue => 'myöhässä';
   @override

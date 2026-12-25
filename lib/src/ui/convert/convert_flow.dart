@@ -11,6 +11,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/convert/convert_env.dart';
+import 'package:niman/src/convert/convert_fence_sources.dart';
 import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/convert/convert_runner.dart';
@@ -18,7 +19,6 @@ import 'package:niman/src/convert/convert_sources.dart';
 import 'package:niman/src/convert/convert_spec.dart';
 import 'package:niman/src/convert/convert_step.dart';
 import 'package:niman/src/convert/convert_steps.dart';
-import 'package:niman/src/convert/convert_todo_sources.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/export_folder.dart';
@@ -27,6 +27,7 @@ import 'package:niman/src/export/pdf_webview.dart';
 import 'package:niman/src/import/html/html_file.dart' show htmlPickerExtensions;
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/projects/project_book.dart';
 import 'package:niman/src/ui/convert/convert_dialog.dart';
 import 'package:niman/src/ui/convert/convert_flow_env.dart';
 import 'package:niman/src/ui/convert/convert_flow_say.dart';
@@ -58,7 +59,7 @@ final class ConvertFlow {
     required this.pdfEngineLookup,
     required this.epubMetadataProblem,
     required this.linkSource,
-    required this.todoBlocks,
+    required this.fences,
     required this.reveal,
     required this.open,
     this.readers,
@@ -90,7 +91,7 @@ final class ConvertFlow {
 
   /// The lists a note's `todo` fences are right now, by the sources of the
   /// fences, for the library-relative note.
-  final ConvertTodoSources? todoBlocks;
+  final ConvertFenceSources? fences;
 
   /// Shows a folder of the library in the tree.
   final void Function(String folder) reveal;
@@ -265,6 +266,21 @@ final class ConvertFlow {
       selectionName: AppStrings.exportSelectionName,
     );
     if (!await _questions(ui, specs, root)) return;
+    final read = await _bookOf(specs);
+    if (!ui.alive) return;
+    if (read != null &&
+        (read.loose.isNotEmpty || read.gone.isNotEmpty) &&
+        await ui.over<bool>((context) => confirmBookGaps(context, read)) !=
+            true) {
+      return;
+    }
+    final book = read == null
+        ? null
+        : (
+            note: read.path,
+            at: read.project.notePath,
+            text: await read.file(session),
+          );
     final outside = await _outsideFolder(specs);
     if (outside == null && _needsOutside(specs)) return;
     if (!ui.alive) return;
@@ -278,7 +294,8 @@ final class ConvertFlow {
         engine: engine,
         outsideFolder: outside,
         linkSource: linkSource(),
-        todoBlocks: todoBlocks,
+        fences: fences,
+        book: book,
       ),
     );
     if (env == null) return;
@@ -375,6 +392,13 @@ final class ConvertFlow {
     }
     return true;
   }
+
+  /// The book the one note converted is, when it is a project's Manuscript.
+  Future<ProjectBook?> _bookOf(List<ConvertSpec> specs) async =>
+      switch (specs) {
+        [OneNoteSpec(:final path)] => await libraryBookOf(session, path),
+        _ => null,
+      };
 
   static bool _needsOutside(List<ConvertSpec> specs) => specs.any(
     (spec) => switch (spec) {

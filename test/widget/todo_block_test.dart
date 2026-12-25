@@ -6,9 +6,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/markdown/read_parser.dart';
+import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
-import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
@@ -71,10 +71,11 @@ void main() {
 
   Widget scoped(Widget child, {bool tasks = true}) => MaterialApp(
     home: Scaffold(
-      body: TodoBlockScope(
-        builder: tasks
-            ? NoteTodoBlocks(host: fixture.host, notePath: _notePath)
-            : null,
+      body: FenceScope(
+        builders: {
+          if (tasks)
+            'todo': NoteTodoBlocks(host: fixture.host, notePath: _notePath),
+        },
         child: child,
       ),
     ),

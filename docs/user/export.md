@@ -160,7 +160,8 @@ the list it is **at the moment of the conversion** — ☐ and ☑ and the words
 each task, links by their labels — in the HTML, the PDF (printed or drawn) and
 the EPUB, not as its source; a block with an error prints its error lines. In
 a zip or a book the tasks are not at hand, and the block is printed as the code
-it is on disk.
+it is on disk. A [`view` block](view-block.md#printing-and-exporting) is printed
+the same way, as a table of the notes it shows then.
 
 A kanban board exports as its board, in every format, while Kanban boards
 are on in [Features](features.md) (off, it exports as its sections and
@@ -243,6 +244,8 @@ several notes, and **How** says what they become:
   single note's export. In an EPUB a link to another note stays text. Loose
   files are the notes only: attachments are not copied. A name already taken
   gets the next free one; nothing is overwritten.
+- The **Manuscript** of a [project](projects.md#reading-and-converting-the-book)
+  is converted as its book: its scenes, in its order.
 - **One book** (EPUB only) — the folder or the selection as **one book**: every
   Markdown note is a chapter, in name order (below), with a table of contents —
   nested by folder: a folder is an entry with its chapters under it, and a

@@ -16,7 +16,20 @@ final RegExp _date = RegExp(
 /// `2026` is that whole year, `2026-11` that month, `2026-11-03` that day;
 /// `>` takes the notes after the period and `>=` from its start, `<` before
 /// its start and `<=` up to its end.
+///
+/// `2026-01..2026-03` is from the start of the one to the end of the other,
+/// and either can be left out (#1598).
 DateSpan? parseDateValue(String value) {
+  final dots = value.indexOf('..');
+  if (dots >= 0) {
+    final (from, to) = (value.substring(0, dots), value.substring(dots + 2));
+    final first = from.isEmpty ? null : parseDateValue('>=$from');
+    final last = to.isEmpty ? null : parseDateValue('<=$to');
+    if (first == null && last == null) return null;
+    if (from.isNotEmpty && first == null) return null;
+    if (to.isNotEmpty && last == null) return null;
+    return (from: first?.from, until: last?.until);
+  }
   final match = _date.firstMatch(value);
   if (match == null) return null;
   final year = int.parse(match.group(2)!);

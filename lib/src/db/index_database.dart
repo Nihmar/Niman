@@ -73,6 +73,10 @@ class Notes extends Table {
 
   /// Whether the frontmatter says `pinned: true`.
   BoolColumn get pinned => boolean().withDefault(const Constant(false))();
+
+  /// How many words the note has, as the editor counts them (#1588). Null for
+  /// what is not a note, and until the note is read.
+  IntColumn get words => integer().nullable()();
 }
 
 /// Every frontmatter key of every note: `title`, `tags`, `date`, `pinned`
@@ -94,7 +98,15 @@ class Notes extends Table {
 /// index answers: a `lower(value)` over the column could not use it past
 /// the key (#1037). The index ends in the note, so counting the notes of a
 /// key or a value reads the index alone.
+///
+/// [number] and [day] are what the value is worth, for the comparisons and
+/// the orders of the search (#1598): `fields_key_worth` answers a range of
+/// either, the numbers after the days because a day has no number.
 @TableIndex(name: 'fields_key_value', columns: {#key, #value, #noteId})
+@TableIndex(
+  name: 'fields_key_worth',
+  columns: {#key, #number, #day, #value, #noteId},
+)
 class FrontmatterFields extends Table {
   /// The id of the note the field belongs to.
   IntColumn get noteId => integer()();
@@ -104,6 +116,12 @@ class FrontmatterFields extends Table {
 
   /// One of the key's values, as text; compared without regard to case.
   TextColumn get value => text().customConstraint('COLLATE NOCASE')();
+
+  /// The number [value] writes; null for any other text (#1598).
+  RealColumn get number => real().nullable()();
+
+  /// The day [value] writes, as `dayWorth` counts it; null for any other text.
+  IntColumn get day => integer().nullable()();
 
   @override
   Set<Column> get primaryKey => {noteId, key, value};
@@ -178,7 +196,8 @@ class NoteLinks extends Table {
   /// The id of the linked note, or of the file.
   IntColumn get toNote => integer()();
 
-  /// How it is named ([LinkKind]): `wiki` (`[[…]]`) or `md` (`[t](p)`), and
+  /// How it is named ([LinkKind]): `wiki` (`[[…]]`) or `md` (`[t](p)`),
+  /// `propNote` or `propNoteMd` for the same in a property (#1588), and
   /// for a file also `html` (`<img src>`), `prop` or `propWiki` (a
   /// property's value).
   TextColumn get kind => text()();
@@ -389,8 +408,12 @@ class IndexDatabase extends _$IndexDatabase {
   /// v15: a picture in HTML and a file named in a property are edges, so a
   /// rename finds the notes that use a file that way (#1579) — an index
   /// written before holds none, and is wiped and rescanned.
+  /// v16: a note linked to from a property is an edge, and a note has its
+  /// words (#1588) — the same wipe and rescan.
+  /// v17: a property's value keeps the number or the day it writes, and the
+  /// words of a note an index (#1598) — the same wipe and rescan.
   @override
-  int get schemaVersion => 15;
+  int get schemaVersion => 17;
 
   /// The word index of every note's headings and block ids (#844, #845):
   /// raw SQL like `notes_fts`, one row per note (`rowid` = `notes.id`) whose
@@ -429,6 +452,11 @@ class IndexDatabase extends _$IndexDatabase {
   /// filters pass, a second or more of them at a million notes.
   static const String _createNameIndex =
       'CREATE INDEX IF NOT EXISTS notes_name ON notes (is_dir, name_key)';
+
+  /// The notes by how many words they have, files apart from folders: what
+  /// `words:>1000` and `sort:words` of the search read (#1598).
+  static const String _createWordsIndex =
+      'CREATE INDEX IF NOT EXISTS notes_words ON notes (is_dir, words)';
 
   /// The pinned notes by path: a partial index, one entry per pinned note,
   /// so `FieldRepo.pinnedNotes` reads the few rows it names, not the table
@@ -559,6 +587,7 @@ class IndexDatabase extends _$IndexDatabase {
     await db.customStatement(_createRecentIndex);
     await db.customStatement(_createCreatedIndex);
     await db.customStatement(_createNameIndex);
+    await db.customStatement(_createWordsIndex);
     await db.customStatement(_createPinnedIndex);
     await db.customStatement(_createFilesIndex);
     await db.customStatement(_createTreeIndex);

@@ -11,7 +11,7 @@ import 'dart:isolate';
 import 'package:meta/meta.dart';
 import 'package:niman/src/export/files/convert_plan.dart';
 import 'package:niman/src/export/files/convert_result.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 
 /// The notes and where each goes: the first thing said, and what a retry
 /// reuses.
@@ -141,7 +141,7 @@ final class ConvertAnswer {
   const new({
     this.pictures = const <String, String>{},
     this.cover,
-    this.todo = const <String, PrintedTodoBlock>{},
+    this.todo = const <String, PrintedFence>{},
     this.error,
   });
 
@@ -149,7 +149,7 @@ final class ConvertAnswer {
   const new failed(String this.error)
     : pictures = const <String, String>{},
       cover = null,
-      todo = const <String, PrintedTodoBlock>{};
+      todo = const <String, PrintedFence>{};
 
   /// Absolute paths, by the target as written; a target not found is not in
   /// it, and stays as the note wrote it.
@@ -159,7 +159,7 @@ final class ConvertAnswer {
   final String? cover;
 
   /// The lists the fences are now, by the key of their source.
-  final PrintedTodoBlocks todo;
+  final PrintedFences todo;
 
   /// Why the note cannot be converted, when the question could not be
   /// answered.

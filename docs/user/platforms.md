@@ -61,6 +61,17 @@ and the same file. Their history, their merge in the sync and the links of
 their cards are the same everywhere, and so are the picture and the PDF made
 of one.
 
+[Projects](projects.md) are the same on every platform: they are read from the
+notes, with no platform code in them. Their place is a column on a wide window
+and a page on a phone, and picking a note of one is a dialog there and a sheet
+here. The [sheet](projects.md#the-sheet) of a note is beside its text where the
+pane is wide enough and above it elsewhere, and the
+[Manuscript](projects.md#the-manuscript) has columns and a table there, and a
+list on a phone. The [Overview](projects.md#the-overview) is in two columns
+there and in one here, and *Read* is a button here. The
+[timeline](projects.md#the-timeline) is the two orders one over the other there,
+and one list at a time here.
+
 Slide notes ([slides](slides.md)) present on every platform, the screen
 kept on while they do: Android through the window's keep-screen-on flag,
 Linux through GTK's idle inhibit (the desktop's own screen saver and
@@ -587,7 +598,7 @@ Still missing on iOS:
 
 The navigation is one piece of code on every platform, with no platform's own
 parts in it: the places (Home, Notes, Todo, the Journal, Books, Study,
-Statistics, then Search, the quick note and Settings), the one search, **New**, the empty
+Projects, Statistics, then Search, the quick note and Settings), the one search, **New**, the empty
 library's invitation and the [guided tour](getting-started.md#the-first-run)
 are on all five. What differs is the shape the window gives it
 ([Window size](#window-size)) and what the hardware has:
@@ -632,7 +643,7 @@ is always the last.
 - **More** is a sheet, the shape of the **New** sheet: a bottom sheet over the
   place on screen. Its tiles are the section **Under More** of
   [Settings → Navigation](settings.md#navigation), in its order — Books, Study,
-  Statistics and **Settings** by default, with how many cards are due under Study once the
+  Projects, Statistics and **Settings** by default, with how many cards are due under Study once the
   decks have been read; Search and the quick note too when they are put there.
   A place in neither the bar nor More is **Hidden** there. Under the library's
   name are the library's own
@@ -641,7 +652,7 @@ is always the last.
   **Attachments** and the **Trash**. A dot on More says the sync needs a look, as the corner of the
   rail's library item does. Back or a tap outside puts the sheet away;
   opening a row closes it first.
-- **Books, Study, Statistics, Search and Settings** are *pages*: they open with a back arrow
+- **Books, Study, Projects, Statistics, Search and Settings** are *pages*: they open with a back arrow
   that returns to where they were opened from (Books carry it in the first
   row of their own header, the title's, not in a bar above it), and the bar
   stays under them —
@@ -824,7 +835,8 @@ tree, **Study** the decks, **Todo** the task views — **All dates**, **Overdue*
 tags of the open tasks, each with how many it opens ([tasks](tasks.md#the-todo-column)),
 **Journal** its month, **Today** and the latest entries
 ([journal](journal.md#the-journal-on-a-wide-window)), **Books** what is being
-read, unread and read, and the catalogs ([shelf](shelf.md#the-shape-of-it)).
+read, unread and read, and the catalogs ([shelf](shelf.md#the-shape-of-it)),
+**Projects** the projects and what is in each ([projects](projects.md#the-place)).
 **Home** and **[Statistics](statistics.md)** have none: their page takes the island's width, and the sidebar's toggle (and `F9`) stays where it is, disabled. A place's column is
 built on its first visit and kept, hidden, behind the others: the tree keeps
 its scroll and its open folders, the search its query, the task views their

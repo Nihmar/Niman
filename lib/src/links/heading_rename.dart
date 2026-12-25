@@ -21,6 +21,8 @@
 /// * **The form is kept**: a wikilink's target and alias, an embed's `!`, a
 ///   Markdown link's text and title, and a heading written as a slug is
 ///   written as the slug of the new text.
+/// * **A link in a property** (`place: "[[Ports#Cinder]]"`, #1588) follows
+///   as one in the text does, in the quotes it has.
 library;
 
 import 'package:niman/src/core/files.dart' show isMarkdownNote;
@@ -29,6 +31,7 @@ import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/links/anchor.dart';
 import 'package:niman/src/links/link_definitions.dart';
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/links/property_links.dart';
 import 'package:niman/src/links/slug.dart';
 
 /// A heading whose text changed: the heading at `index` of the old outline
@@ -85,32 +88,48 @@ String? rewriteHeadingLinks(
 }) {
   final renamed = {for (final r in renames) r.index: r.to};
   final replacements = <(int, int, String)>[];
-  for (final link in parseLinks(text, includeEmbeds: true)) {
+  // What [link] is replaced by and where, null when it stays: the whole of a
+  // wikilink, the destination of a Markdown link, whose label and title stay
+  // as written.
+  (int, int, String)? followed(ParsedLink link) {
     switch (link) {
       case WikiLink(:final start, :final end, :final ref, :final embed):
-        if (ref.heading == null) continue;
+        if (ref.heading == null) return null;
         final names = ref.target.isEmpty
             ? self
             : resolved.contains((ref.target, false));
-        if (!names) continue;
+        if (!names) return null;
         final fragment = _renamedFragment(ref.heading!, outline, renamed);
-        if (fragment == null) continue;
-        replacements.add((
+        if (fragment == null) return null;
+        return (
           start,
           end,
           '${embed ? '!' : ''}[[${ref.target}#$fragment${ref.aliasSuffix}]]',
-        ));
+        );
       case MarkdownLink(
         :final href,
         :final angled,
         hrefSpan: (final start, final end),
       ):
-        // Only the destination: the label and the title stay as written.
         final next = _hrefFollowing(href, outline, renamed, resolved, self);
-        if (next == null) continue;
-        replacements.add((start, end, angled ? '<$next>' : next));
+        return next == null ? null : (start, end, angled ? '<$next>' : next);
       case MarkdownLink():
-        break;
+        return null;
+    }
+  }
+
+  for (final link in parseLinks(text, includeEmbeds: true)) {
+    if (followed(link) case final replacement?) replacements.add(replacement);
+  }
+  for (final property in propertyLinksOf(text)) {
+    final link = property.link;
+    if (link == null || property.kind.filesOnly) continue;
+    if (followed(link) case (final start, final end, final written)?) {
+      replacements.add((
+        property.start,
+        property.end,
+        property.rewritten(property.text.replaceRange(start, end, written)),
+      ));
     }
   }
   // A definition's destination is what `[text][label]` names (#972): only

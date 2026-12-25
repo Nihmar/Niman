@@ -1976,6 +1976,11 @@ final class SerbianStrings extends Strings {
   String get searchHelpDates =>
       'Измењено или направљено: година, месец или дан, уз > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'белешке према броју или датуму у својству, и 18..30';
+  @override
+  String get searchHelpSort => 'редоследом својства; са минусом прво највеће';
+  @override
   String get searchHelpLinks => 'Има везу на другу белешку';
   @override
   String get searchHelpType => 'Белешке те врсте';
@@ -2741,6 +2746,9 @@ final class SerbianStrings extends Strings {
   @override
   String get templateHelpFolderValueBody =>
       'Фасцикла у којој се белешка завршила.';
+  @override
+  String get templateHelpProjectBody =>
+      'Фасцикла пројекта у ком настаје белешка; празна ван пројекта.';
   @override
   String get templateHelpClipboardBody =>
       'Шта је на међуспоју, и селекција уредитеља када је белешка '
@@ -6364,6 +6372,288 @@ final class SerbianStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'Слободна површина картица и стрелица';
   @override
+  String get featureNameProjects => 'Пројекти';
+  @override
+  String get featureAboutProjects =>
+      'Романи и други радови са сопственим врстама белешки';
+  @override
+  String get novelType => 'Роман';
+  @override
+  String get novelManuscript => 'Рукопис';
+  @override
+  String get novelScenes => 'Сцене';
+  @override
+  String get novelCharacters => 'Ликови';
+  @override
+  String get novelWorld => 'Свет';
+  @override
+  String get novelScene => 'Сцена';
+  @override
+  String get novelCharacter => 'Лик';
+  @override
+  String get novelPlace => 'Место';
+  @override
+  String get novelEvent => 'Догађај';
+  @override
+  String get newProjectTitle => 'Нови пројекат';
+  @override
+  String get projectMakeFolder => 'Претвори ову фасциклу у пројекат';
+  @override
+  String get projectFolderTaken => 'Овде већ постоји нешто с тим именом';
+  @override
+  String get projectTypeEmpty => 'Празан';
+  @override
+  String get projectTypeEmptyAbout => 'Белешка пројекта и ништа друго';
+  @override
+  String get projectTypeNovelAbout =>
+      'Сцене, ликови, места, догађаји и рукопис';
+  @override
+  String get projectTypeOwnAbout => 'Из твојих шаблона';
+  @override
+  String get projectWillCreate => 'Биће направљено';
+  @override
+  String projectWordsOf(int words, int goal) => '$words од $goal речи';
+  @override
+  String get projectsEmpty => 'Још нема пројеката';
+  @override
+  String get projectsEmptyHint =>
+      'Пројекат држи на окупу белешке једног рада: роман са сценама, ликовима '
+      'и местима';
+  @override
+  String get projectsFolderTitle => 'Фасцикла за пројекте';
+  @override
+  String get projectsFolderSubtitle => 'Нови пројекти';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Врста пројекта нема шаблон за „$kind"';
+  @override
+  String get sheetBrokenTemplate =>
+      'Поља ове врсте белешке не могу се прочитати из шаблона';
+  @override
+  String get sheetOpenTemplate => 'Отвори шаблон';
+  @override
+  String get manuscriptColumns => 'Колоне';
+  @override
+  String get manuscriptList => 'Листа';
+  @override
+  String get manuscriptFilter => 'Филтрирај сцене';
+  @override
+  String get manuscriptOrder => 'Поређај по';
+  @override
+  String get manuscriptGroup => 'Групиши по';
+  @override
+  String get manuscriptNoGroup => 'Без група';
+  @override
+  String get manuscriptChapter => 'Поглавље';
+  @override
+  String get manuscriptWords => 'Речи';
+  @override
+  String get manuscriptAddScene => 'Додај сцену';
+  @override
+  String get manuscriptSceneHint => 'Наслов сцене';
+  @override
+  String get manuscriptAddChapter => 'Додај поглавље';
+  @override
+  String get manuscriptChapterHint => 'Наслов поглавља';
+  @override
+  String get manuscriptDeleteChapter => 'Избриши поглавље';
+  @override
+  String get manuscriptTakeOut => 'Извади из књиге';
+  @override
+  String get manuscriptNotPlaced => 'Нераспоређене';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Сцене пројекта које не наводи ниједно поглавље';
+  @override
+  String get showManuscriptTooltip => 'Прикажи рукопис';
+  @override
+  String get whiteboardFromProject => 'Из пројекта';
+  @override
+  String get whiteboardOnlyAbsent => 'Само оно чега овде нема';
+  @override
+  String get whiteboardTurnInto => 'Претвори у';
+  @override
+  String get whiteboardPlainNote => 'Обична белешка';
+  @override
+  String get whiteboardLayOutScenes => 'Распореди сцене по поглављима';
+  @override
+  String get overviewLast => 'Настави одавде';
+  @override
+  String get overviewChecks => 'За сређивање';
+  @override
+  String get overviewCustomise => 'Прилагоди';
+  @override
+  String get viewNoProject => 'Ова белешка није ни у једном пројекту.';
+  @override
+  String get projectTypesTitle => 'Врсте пројеката';
+  @override
+  String get projectTypesAbout =>
+      'Већ написане белешке се не преписују: својство уклоњено овде остаје у '
+      'њима.';
+  @override
+  String get projectKindAdd => 'Додај врсту белешке';
+  @override
+  String get fieldStoryDate => 'датум у причи';
+  @override
+  String get fieldPicture => 'слика';
+  @override
+  String get fieldChoice => 'избор';
+  @override
+  String get fieldLink => 'веза ка белешци';
+  @override
+  String get fieldLinks => 'везе ка белешкама';
+  @override
+  String get fieldChoices => 'Вредности, једна по реду';
+  @override
+  String get fieldLinkAny => 'Било која белешка';
+  @override
+  String get fieldShownIn => 'Приказује се и у';
+  @override
+  String get fieldRenameNotes => 'Преименовати га и у белешкама?';
+  @override
+  String get projectPartOf => 'Део пројекта';
+  @override
+  String get overviewMisplaced => 'Део самог себе или пројекта којег нема';
+  @override
+  String get overviewLoose => 'Сцене ван поглавља';
+  @override
+  String get overviewAlone => 'Ликови без сцене';
+  @override
+  String get manuscriptSceneTitles => 'Наслови сцена';
+  @override
+  String get manuscriptGone => 'Сцене без белешке';
+  @override
+  String get storyRealCalendar => 'Стварни календар';
+  @override
+  String get storyNewCalendar => 'Нови календар';
+  @override
+  String get storyMainCalendar => 'Главни календар';
+  @override
+  String get storyMakeMain => 'Постави као главни календар';
+  @override
+  String get storyOtherCalendar =>
+      'Начин читања и уписивања датума: белешке задржавају датум главног '
+      'календара.';
+  @override
+  String get storyMonths => 'Месеци';
+  @override
+  String get storyAddMonth => 'Додај месец';
+  @override
+  String get storyMonthBroken => 'Недостаје број дана';
+  @override
+  String get storyDays => 'Дани';
+  @override
+  String get storyWeek => 'Дани у недељи';
+  @override
+  String get storyEra => 'После године';
+  @override
+  String get storyEraBefore => 'Пре прве године';
+  @override
+  String get storyFirstDay => 'Његов први дан пада на';
+  @override
+  String get storySharedDay => 'Наведи заједнички дан';
+  @override
+  String get storySameDays => 'Исти дани у оба';
+  @override
+  String get storyTime => 'Време';
+  @override
+  String get storyOutside => 'Датуми којих календар нема';
+  @override
+  String get storyDatesMoved => 'Ови датуми би значили други дан';
+  @override
+  String get storyDatesLeave => 'Остави датуме';
+  @override
+  String get storyDatesMove => 'Помери датуме';
+  @override
+  String get timelineTitle => 'Временска линија';
+  @override
+  String get timelineChronology => 'Хронологија';
+  @override
+  String get timelinePlot => 'Радња';
+  @override
+  String get timelineCompact => 'Сажето';
+  @override
+  String get timelineToScale => 'У размери';
+  @override
+  String get timelineOutOfOrder => 'Испричано ван редоследа';
+  @override
+  String get timelineNoDate => 'Без датума';
+  @override
+  String get timelineAbout =>
+      'Дајте сцени или догађају датум и биће овде, редом којим се ствари '
+      'дешавају.';
+  @override
+  String get timelineChanged =>
+      'Није урађено: белешка се променила. Покушајте поново.';
+  @override
+  String get timelineBoth => 'Хронологија и радња';
+  @override
+  String get timelinePresent => 'Присутан';
+  @override
+  String get timelineTwice => 'У две сцене истовремено';
+  @override
+  String get timelineSetTime => 'Постави време';
+  @override
+  String get timelineRows => 'Редови…';
+  @override
+  String get timelineAllRows => 'Сви';
+  @override
+  String get novelUntil => 'До';
+  @override
+  String get novelWhen => 'Када';
+  @override
+  String get novelPov => 'Тачка гледишта';
+  @override
+  String get novelStatus => 'Стање';
+  @override
+  String get novelPortrait => 'Портрет';
+  @override
+  String get novelRole => 'Улога';
+  @override
+  String get novelAge => 'Узраст';
+  @override
+  String get novelBorn => 'Рођење';
+  @override
+  String get novelHome => 'Живи у';
+  @override
+  String get novelWants => 'Жели';
+  @override
+  String get novelFears => 'Боји се';
+  @override
+  String get novelTies => 'Везе';
+  @override
+  String get novelPicture => 'Слика';
+  @override
+  String get novelIdea => 'Идеја';
+  @override
+  String get novelDraft => 'Нацрт';
+  @override
+  String get novelRevision => 'Ревизија';
+  @override
+  String get novelDone => 'Готово';
+  @override
+  String get novelProtagonist => 'Протагониста';
+  @override
+  String get novelAlly => 'Савезник';
+  @override
+  String get novelAntagonist => 'Антагониста';
+  @override
+  String get novelSpeaks => 'Како говори';
+  @override
+  String get novelChanges => 'Шта се мења';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name" треба своја подешавања испод себе, на пример label: Име';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'непозната врста поља „$name"; врсте су: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'непознато подешавање „$name"; поље има: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: треба листу, на пример [a, b]';
+  @override
   String get newWhiteboardHere => 'Нова табла овде';
   @override
   String get newWhiteboardTitle => 'Нова табла';
@@ -6651,6 +6941,8 @@ final class SerbianStrings extends Strings {
   String todoBlockContext(String name) => 'контекст $name';
   @override
   String todoBlockTag(String name) => 'ознака $name';
+  @override
+  String viewNot(String what) => 'није $what';
   @override
   String get todoBlockDueOverdue => 'закаснело';
   @override

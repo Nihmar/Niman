@@ -1934,6 +1934,13 @@ final class BasqueStrings extends Strings {
   String get searchHelpDates =>
       'Aldatua edo sortua: urtea, hilabetea edo eguna, > < >= <= erabiliz';
   @override
+  String get searchHelpCompare =>
+      'oharrak propietate bateko zenbakiaren edo dataren arabera, 18..30 ere '
+      'bai';
+  @override
+  String get searchHelpSort =>
+      'propietate baten ordenan; minusarekin, handienak lehenik';
+  @override
   String get searchHelpLinks => 'Beste ohar baterako esteka du';
   @override
   String get searchHelpType => 'Mota horretako oharrak';
@@ -2714,6 +2721,9 @@ final class BasqueStrings extends Strings {
       '[[{{parent}}]] idatzi esteka itzultzeko.';
   @override
   String get templateHelpFolderValueBody => 'Oharra geratu den biltegia.';
+  @override
+  String get templateHelpProjectBody =>
+      'Oharra sortzen den proiektuaren karpeta; hutsik proiektu batetik kanpo.';
   @override
   String get templateHelpClipboardBody =>
       'Ordezkaritik zer dagoen, eta oharra hasi aurreko erreditor '
@@ -6393,6 +6403,288 @@ final class BasqueStrings extends Strings {
   String get featureAboutWhiteboards =>
       'Karta eta geziz osatutako gainazal librea';
   @override
+  String get featureNameProjects => 'Proiektuak';
+  @override
+  String get featureAboutProjects =>
+      'Eleberriak eta beste lan batzuk, beren ohar motekin';
+  @override
+  String get novelType => 'Eleberria';
+  @override
+  String get novelManuscript => 'Eskuizkribua';
+  @override
+  String get novelScenes => 'Eszenak';
+  @override
+  String get novelCharacters => 'Pertsonaiak';
+  @override
+  String get novelWorld => 'Mundua';
+  @override
+  String get novelScene => 'Eszena';
+  @override
+  String get novelCharacter => 'Pertsonaia';
+  @override
+  String get novelPlace => 'Lekua';
+  @override
+  String get novelEvent => 'Gertaera';
+  @override
+  String get newProjectTitle => 'Proiektu berria';
+  @override
+  String get projectMakeFolder => 'Bihurtu karpeta hau proiektu';
+  @override
+  String get projectFolderTaken => 'Hemen badago izen hori duen zerbait';
+  @override
+  String get projectTypeEmpty => 'Hutsa';
+  @override
+  String get projectTypeEmptyAbout => 'Proiektu-ohar bat eta besterik ez';
+  @override
+  String get projectTypeNovelAbout =>
+      'Eszenak, pertsonaiak, lekuak, gertaerak eta eskuizkribu bat';
+  @override
+  String get projectTypeOwnAbout => 'Zure txantiloietatik';
+  @override
+  String get projectWillCreate => 'Hau sortuko da';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal hitz';
+  @override
+  String get projectsEmpty => 'Oraindik ez dago proiekturik';
+  @override
+  String get projectsEmptyHint =>
+      'Proiektu batek lan baten oharrak elkarrekin gordetzen ditu: eleberri '
+      'bat bere eszena, pertsonaia eta lekuekin';
+  @override
+  String get projectsFolderTitle => 'Proiektuen karpeta';
+  @override
+  String get projectsFolderSubtitle => 'Proiektu berriak';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Proiektuaren motak ez du txantiloirik honetarako: “$kind”';
+  @override
+  String get sheetBrokenTemplate =>
+      'Ohar mota honen eremuak ezin dira txantiloitik irakurri';
+  @override
+  String get sheetOpenTemplate => 'Ireki txantiloia';
+  @override
+  String get manuscriptColumns => 'Zutabeak';
+  @override
+  String get manuscriptList => 'Zerrenda';
+  @override
+  String get manuscriptFilter => 'Iragazi eszenak';
+  @override
+  String get manuscriptOrder => 'Ordenatu honela';
+  @override
+  String get manuscriptGroup => 'Taldekatu honela';
+  @override
+  String get manuscriptNoGroup => 'Talderik gabe';
+  @override
+  String get manuscriptChapter => 'Kapitulua';
+  @override
+  String get manuscriptWords => 'Hitzak';
+  @override
+  String get manuscriptAddScene => 'Gehitu eszena';
+  @override
+  String get manuscriptSceneHint => 'Eszenaren izenburua';
+  @override
+  String get manuscriptAddChapter => 'Gehitu kapitulua';
+  @override
+  String get manuscriptChapterHint => 'Kapituluaren izenburua';
+  @override
+  String get manuscriptDeleteChapter => 'Ezabatu kapitulua';
+  @override
+  String get manuscriptTakeOut => 'Kendu liburutik';
+  @override
+  String get manuscriptNotPlaced => 'Kokatu gabe';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Inongo kapitulutan ageri ez diren proiektuko eszenak';
+  @override
+  String get showManuscriptTooltip => 'Erakutsi eskuizkribua';
+  @override
+  String get whiteboardFromProject => 'Proiektutik';
+  @override
+  String get whiteboardOnlyAbsent => 'Hemen ez dagoena soilik';
+  @override
+  String get whiteboardTurnInto => 'Bihurtu';
+  @override
+  String get whiteboardPlainNote => 'Ohar arrunta';
+  @override
+  String get whiteboardLayOutScenes => 'Antolatu eszenak kapituluka';
+  @override
+  String get overviewLast => 'Jarraitu hemendik';
+  @override
+  String get overviewChecks => 'Konpontzeko';
+  @override
+  String get overviewCustomise => 'Pertsonalizatu';
+  @override
+  String get viewNoProject => 'Ohar hau ez dago proiektu batean.';
+  @override
+  String get projectTypesTitle => 'Proiektu motak';
+  @override
+  String get projectTypesAbout =>
+      'Idatzita dauden oharrak ez dira berridazten: hemen kendutako '
+      'propietatea haietan geratzen da.';
+  @override
+  String get projectKindAdd => 'Gehitu ohar mota bat';
+  @override
+  String get fieldStoryDate => 'istorioaren data';
+  @override
+  String get fieldPicture => 'irudia';
+  @override
+  String get fieldChoice => 'aukera';
+  @override
+  String get fieldLink => 'ohar baterako esteka';
+  @override
+  String get fieldLinks => 'oharretarako estekak';
+  @override
+  String get fieldChoices => 'Balioak, bat lerroko';
+  @override
+  String get fieldLinkAny => 'Edozein ohar';
+  @override
+  String get fieldShownIn => 'Hemen ere erakusten da';
+  @override
+  String get fieldRenameNotes => 'Oharretan ere izena aldatu?';
+  @override
+  String get projectPartOf => 'Honen zati';
+  @override
+  String get overviewMisplaced =>
+      'Bere buruaren zati, edo ez dagoen proiektu batena';
+  @override
+  String get overviewLoose => 'Kapitulurik gabeko eszenak';
+  @override
+  String get overviewAlone => 'Eszenarik gabeko pertsonaiak';
+  @override
+  String get manuscriptSceneTitles => 'Eszenen izenburuak';
+  @override
+  String get manuscriptGone => 'Oharrik gabeko eszenak';
+  @override
+  String get storyRealCalendar => 'Benetako egutegia';
+  @override
+  String get storyNewCalendar => 'Egutegi berria';
+  @override
+  String get storyMainCalendar => 'Egutegi nagusia';
+  @override
+  String get storyMakeMain => 'Egin egutegi nagusi';
+  @override
+  String get storyOtherCalendar =>
+      'Data bat irakurtzeko eta idazteko modu bat: oharrek egutegi nagusikoa '
+      'gordetzen dute.';
+  @override
+  String get storyMonths => 'Hilabeteak';
+  @override
+  String get storyAddMonth => 'Gehitu hilabete bat';
+  @override
+  String get storyMonthBroken => 'Egun kopurua falta da';
+  @override
+  String get storyDays => 'Egunak';
+  @override
+  String get storyWeek => 'Asteko egunak';
+  @override
+  String get storyEra => 'Urtearen ondoren';
+  @override
+  String get storyEraBefore => 'Lehen urtearen aurretik';
+  @override
+  String get storyFirstDay => 'Lehen eguna noiz den';
+  @override
+  String get storySharedDay => 'Adierazi bien egun komun bat';
+  @override
+  String get storySameDays => 'Egun berak, bietan';
+  @override
+  String get storyTime => 'Ordua';
+  @override
+  String get storyOutside => 'Egutegiak ez dituen datak';
+  @override
+  String get storyDatesMoved => 'Data hauek beste egun bat adieraziko lukete';
+  @override
+  String get storyDatesLeave => 'Utzi datak';
+  @override
+  String get storyDatesMove => 'Mugitu datak';
+  @override
+  String get timelineTitle => 'Denbora-lerroa';
+  @override
+  String get timelineChronology => 'Kronologia';
+  @override
+  String get timelinePlot => 'Trama';
+  @override
+  String get timelineCompact => 'Trinkoa';
+  @override
+  String get timelineToScale => 'Eskalan';
+  @override
+  String get timelineOutOfOrder => 'Ordenaz kanpo kontatua';
+  @override
+  String get timelineNoDate => 'Datarik gabe';
+  @override
+  String get timelineAbout =>
+      'Eman data bat eszena edo gertaera bati eta hemen egongo da, gauzak '
+      'gertatzen diren ordenan.';
+  @override
+  String get timelineChanged => 'Ez da egin: oharra aldatu da. Saiatu berriro.';
+  @override
+  String get timelineBoth => 'Kronologia eta trama';
+  @override
+  String get timelinePresent => 'Bertan';
+  @override
+  String get timelineTwice => 'Bi eszenatan batera';
+  @override
+  String get timelineSetTime => 'Ezarri ordua';
+  @override
+  String get timelineRows => 'Errenkadak…';
+  @override
+  String get timelineAllRows => 'Guztiak';
+  @override
+  String get novelUntil => 'Noiz arte';
+  @override
+  String get novelWhen => 'Noiz';
+  @override
+  String get novelPov => 'Ikuspuntua';
+  @override
+  String get novelStatus => 'Egoera';
+  @override
+  String get novelPortrait => 'Erretratua';
+  @override
+  String get novelRole => 'Rola';
+  @override
+  String get novelAge => 'Adina';
+  @override
+  String get novelBorn => 'Jaiotza';
+  @override
+  String get novelHome => 'Bizilekua';
+  @override
+  String get novelWants => 'Nahi du';
+  @override
+  String get novelFears => 'Beldur dio';
+  @override
+  String get novelTies => 'Loturak';
+  @override
+  String get novelPicture => 'Irudia';
+  @override
+  String get novelIdea => 'Ideia';
+  @override
+  String get novelDraft => 'Zirriborroa';
+  @override
+  String get novelRevision => 'Berrikuspena';
+  @override
+  String get novelDone => 'Amaituta';
+  @override
+  String get novelProtagonist => 'Protagonista';
+  @override
+  String get novelAlly => 'Aliatua';
+  @override
+  String get novelAntagonist => 'Antagonista';
+  @override
+  String get novelSpeaks => 'Nola hitz egiten duen';
+  @override
+  String get novelChanges => 'Zer aldatzen den';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '“$name” eremuak bere ezarpenak behar ditu azpian, adibidez label: Izena';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'eremu mota ezezaguna: “$name”; motak hauek dira: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'ezarpen ezezaguna: “$name”; eremu batek hauek ditu: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: eremuak zerrenda bat behar du, adibidez [a, b]';
+  @override
   String get newWhiteboardHere => 'Arbel zuri berria hemen';
   @override
   String get newWhiteboardTitle => 'Arbel zuri berria';
@@ -6684,6 +6976,8 @@ final class BasqueStrings extends Strings {
   String todoBlockContext(String name) => '$name testuingurua';
   @override
   String todoBlockTag(String name) => '$name etiketa';
+  @override
+  String viewNot(String what) => 'ez $what';
   @override
   String get todoBlockDueOverdue => 'epez kanpo';
   @override

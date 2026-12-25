@@ -29,7 +29,7 @@ the index only answers which notes declare the key.
   companion to it and the rewrite of the links carries it, under the same
   setting (*Update links after rename or move*). Only the value changes, in
   the form it was written in. A path without brackets is read as a wikilink's
-  is, by `CompanionNotes.queryOf` and by `links/property_files.dart` alike.
+  is, by `CompanionNotes.queryOf` and by `links/property_links.dart` alike.
 
 A passage's place carries its characters: a PDF's in the page's text
 (`PdfLocation.chars`, fragment `page=34&chars=120-180`), a book's in the

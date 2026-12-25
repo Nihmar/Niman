@@ -51,7 +51,7 @@ void main() {
 
   const defaults = [
     ['home', 'files', 'todo', 'journal'],
-    ['shelf', 'study', 'statistics', 'settings'],
+    ['shelf', 'study', 'projects', 'statistics', 'settings'],
     ['search', 'quicknote'],
   ];
 
@@ -170,7 +170,7 @@ void main() {
       await dragTo(tester, 'journal', rowTop(tester, 'shelf') - 4);
       expect(sectionsShown(tester), [
         ['home', 'files', 'todo'],
-        ['shelf', 'journal', 'study', 'statistics', 'settings'],
+        ['shelf', 'journal', 'study', 'projects', 'statistics', 'settings'],
         ['search', 'quicknote'],
       ]);
       expect(find.text(AppStrings.todoFilteredCount(3, 4)), findsOne);
@@ -274,6 +274,7 @@ void main() {
         'todo',
         'shelf',
         'study',
+        'projects',
         'statistics',
         'settings',
       ]);
@@ -429,6 +430,7 @@ void main() {
       'journal',
       'shelf',
       'study',
+      'projects',
       'statistics',
       'search',
       'settings',

@@ -397,6 +397,12 @@ abstract interface class NoteOperations {
   /// Sets the capture folder.
   Future<void> setCaptureFolder({required String folder});
 
+  /// The folder new projects are made in (#1590).
+  Future<String> get projectsFolder;
+
+  /// Sets [projectsFolder] (sanitized, blank restores the default).
+  Future<void> setProjectsFolder({required String folder});
+
   /// The colour a passage is highlighted in: the one last chosen, by its
   /// id (default `yellow`, #626).
   Future<String> get highlightColour;

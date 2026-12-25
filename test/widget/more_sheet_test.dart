@@ -84,7 +84,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text(AppStrings.tabMore), findsWidgets);
-    for (final name in ['shelf', 'study', 'statistics']) {
+    for (final name in ['shelf', 'study', 'projects', 'statistics']) {
       expect(key('more-place-$name'), findsOneWidget, reason: name);
     }
     for (final name in ['home', 'files', 'todo', 'journal']) {
@@ -100,13 +100,13 @@ void main() {
     // rows below them.
     final shelf = tester.getRect(key('more-place-shelf'));
     final study = tester.getRect(key('more-place-study'));
-    final statistics = tester.getRect(key('more-place-statistics'));
+    final projects = tester.getRect(key('more-place-projects'));
     final settings = tester.getRect(key('more-settings'));
     expect(shelf.width, closeTo(study.width, 0.1));
     expect(study.width, closeTo(settings.width, 0.1));
     expect(shelf.top, closeTo(study.top, 0.1));
-    expect(study.top, closeTo(statistics.top, 0.1));
-    expect(statistics.left, greaterThan(study.left));
+    expect(study.top, closeTo(projects.top, 0.1));
+    expect(projects.left, greaterThan(study.left));
     expect(settings.top, greaterThan(study.bottom - 0.1));
     expect(
       tester.getRect(key('more-library')).top,
@@ -195,7 +195,13 @@ void main() {
   ) async {
     await boot(tester);
     await openMore(tester);
-    expect(tiles(tester), ['shelf', 'study', 'statistics', 'settings']);
+    expect(tiles(tester), [
+      'shelf',
+      'study',
+      'projects',
+      'statistics',
+      'settings',
+    ]);
     await tester.binding.handlePopRoute();
     await settle(tester);
 
@@ -206,6 +212,7 @@ void main() {
       'search',
       'quicknote',
       'study',
+      'projects',
       'statistics',
       'shelf',
     ]);

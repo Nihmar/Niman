@@ -22,6 +22,7 @@ import 'package:niman/src/core/settings/library_settings.dart'
         defaultCaptureFolder,
         defaultHighlightColour,
         defaultListFolder,
+        defaultProjectsFolder,
         defaultTemplateFolder;
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/core/week_start.dart';
@@ -72,6 +73,7 @@ final class LibraryConfig {
     this.attachmentsFolder = defaultAttachmentsFolder,
     this.annotationsFolder = defaultAnnotationsFolder,
     this.captureFolder = defaultCaptureFolder,
+    this.projectsFolder = defaultProjectsFolder,
     this.booksFolder = '',
     this.highlightColour = defaultHighlightColour,
     this.pinnedCollapsed = false,
@@ -189,6 +191,9 @@ final class LibraryConfig {
   /// The folder (library-relative) a web page or a quote captured as a
   /// new note goes in unless another is picked for it.
   final String captureFolder;
+
+  /// The folder new projects are made in (#1590).
+  final String projectsFolder;
 
   /// The folder (library-relative) the books downloaded from a catalog go in,
   /// each under a folder of its author's name (#1521). Empty until the first
@@ -471,6 +476,7 @@ final class LibraryConfig {
     String? attachmentsFolder,
     String? annotationsFolder,
     String? captureFolder,
+    String? projectsFolder,
     String? booksFolder,
     String? highlightColour,
     bool? pinnedCollapsed,
@@ -544,6 +550,7 @@ final class LibraryConfig {
       attachmentsFolder: attachmentsFolder ?? this.attachmentsFolder,
       annotationsFolder: annotationsFolder ?? this.annotationsFolder,
       captureFolder: captureFolder ?? this.captureFolder,
+      projectsFolder: projectsFolder ?? this.projectsFolder,
       booksFolder: booksFolder ?? this.booksFolder,
       highlightColour: highlightColour ?? this.highlightColour,
       pinnedCollapsed: pinnedCollapsed ?? this.pinnedCollapsed,
@@ -626,6 +633,7 @@ final class LibraryConfig {
       attachmentsFolder: rewrite(attachmentsFolder),
       annotationsFolder: rewrite(annotationsFolder),
       captureFolder: rewrite(captureFolder),
+      projectsFolder: rewrite(projectsFolder),
       booksFolder: rewrite(booksFolder),
       journal: journal.copyWith(
         folder: rewrite(journal.folder),
@@ -722,6 +730,7 @@ final class LibraryConfig {
         attachmentsFolder == other.attachmentsFolder &&
         annotationsFolder == other.annotationsFolder &&
         captureFolder == other.captureFolder &&
+        projectsFolder == other.projectsFolder &&
         booksFolder == other.booksFolder &&
         highlightColour == other.highlightColour &&
         pinnedCollapsed == other.pinnedCollapsed &&

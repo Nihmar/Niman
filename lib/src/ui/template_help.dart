@@ -95,6 +95,7 @@ final class TemplateHelpScreen extends StatelessWidget {
           HelpSection(AppStrings.templateHelpAroundTitle),
           HelpRow('{{parent}}', AppStrings.templateHelpParentBody),
           HelpRow('{{folder}}', AppStrings.templateHelpFolderValueBody),
+          HelpRow('{{project}}', AppStrings.templateHelpProjectBody),
           HelpRow(
             '{{clipboard}}  {{selection}}',
             AppStrings.templateHelpClipboardBody,

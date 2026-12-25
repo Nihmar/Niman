@@ -226,6 +226,9 @@ const String defaultAnnotationsFolder = 'Annotations';
 /// selected, which can be the attachments folder.
 const String defaultCaptureFolder = 'Clippings';
 
+/// Where new projects are made, unless the library says otherwise (#1590).
+const String defaultProjectsFolder = 'Projects';
+
 /// The colour a passage is highlighted in until another is chosen (#626).
 const String defaultHighlightColour = 'yellow';
 

@@ -1942,6 +1942,11 @@ final class CzechStrings extends Strings {
   String get searchHelpDates =>
       'Změněno nebo vytvořeno: rok, měsíc nebo den, s > < >= <=';
   @override
+  String get searchHelpCompare =>
+      'poznámky podle čísla nebo data ve vlastnosti, také 18..30';
+  @override
+  String get searchHelpSort => 'v pořadí vlastnosti; s minusem největší první';
+  @override
   String get searchHelpLinks => 'Má odkaz na jinou poznámku';
   @override
   String get searchHelpType => 'Poznámky tohoto druhu';
@@ -2705,6 +2710,9 @@ final class CzechStrings extends Strings {
       'napište [[{{parent}}]] pro zpětný odkaz.';
   @override
   String get templateHelpFolderValueBody => 'Složka, kde poznámka dopadla.';
+  @override
+  String get templateHelpProjectBody =>
+      'Složka projektu, ve kterém poznámka vzniká; mimo projekt prázdná.';
   @override
   String get templateHelpClipboardBody =>
       'Co je v schránce a výběr v editoru, když poznámka začala z něj.';
@@ -6314,6 +6322,289 @@ final class CzechStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'Volná plocha karet a šipek';
   @override
+  String get featureNameProjects => 'Projekty';
+  @override
+  String get featureAboutProjects =>
+      'Romány a jiná práce s vlastními druhy poznámek';
+  @override
+  String get novelType => 'Román';
+  @override
+  String get novelManuscript => 'Rukopis';
+  @override
+  String get novelScenes => 'Scény';
+  @override
+  String get novelCharacters => 'Postavy';
+  @override
+  String get novelWorld => 'Svět';
+  @override
+  String get novelScene => 'Scéna';
+  @override
+  String get novelCharacter => 'Postava';
+  @override
+  String get novelPlace => 'Místo';
+  @override
+  String get novelEvent => 'Událost';
+  @override
+  String get newProjectTitle => 'Nový projekt';
+  @override
+  String get projectMakeFolder => 'Udělat z této složky projekt';
+  @override
+  String get projectFolderTaken => 'Něco s tímto názvem tu už je';
+  @override
+  String get projectTypeEmpty => 'Prázdný';
+  @override
+  String get projectTypeEmptyAbout => 'Poznámka projektu a nic jiného';
+  @override
+  String get projectTypeNovelAbout =>
+      'Scény, postavy, místa, události a rukopis';
+  @override
+  String get projectTypeOwnAbout => 'Z vašich šablon';
+  @override
+  String get projectWillCreate => 'Vytvoří se';
+  @override
+  String projectWordsOf(int words, int goal) => '$words z $goal slov';
+  @override
+  String get projectsEmpty => 'Zatím žádné projekty';
+  @override
+  String get projectsEmptyHint =>
+      'Projekt drží pohromadě poznámky jedné práce: román s jeho scénami, '
+      'postavami a místy';
+  @override
+  String get projectsFolderTitle => 'Složka projektů';
+  @override
+  String get projectsFolderSubtitle => 'Nové projekty';
+  @override
+  String sheetNoTemplate(String kind) =>
+      'Typ projektu nemá šablonu pro „$kind“';
+  @override
+  String get sheetBrokenTemplate =>
+      'Pole tohoto druhu poznámky nelze z její šablony přečíst';
+  @override
+  String get sheetOpenTemplate => 'Otevřít šablonu';
+  @override
+  String get manuscriptColumns => 'Sloupce';
+  @override
+  String get manuscriptList => 'Seznam';
+  @override
+  String get manuscriptFilter => 'Filtrovat scény';
+  @override
+  String get manuscriptOrder => 'Řadit podle';
+  @override
+  String get manuscriptGroup => 'Seskupit podle';
+  @override
+  String get manuscriptNoGroup => 'Bez skupin';
+  @override
+  String get manuscriptChapter => 'Kapitola';
+  @override
+  String get manuscriptWords => 'Slova';
+  @override
+  String get manuscriptAddScene => 'Přidat scénu';
+  @override
+  String get manuscriptSceneHint => 'Název scény';
+  @override
+  String get manuscriptAddChapter => 'Přidat kapitolu';
+  @override
+  String get manuscriptChapterHint => 'Název kapitoly';
+  @override
+  String get manuscriptDeleteChapter => 'Smazat kapitolu';
+  @override
+  String get manuscriptTakeOut => 'Vyjmout z knihy';
+  @override
+  String get manuscriptNotPlaced => 'Nezařazené';
+  @override
+  String get manuscriptNotPlacedAbout =>
+      'Scény projektu, které žádná kapitola neuvádí';
+  @override
+  String get showManuscriptTooltip => 'Zobrazit rukopis';
+  @override
+  String get whiteboardFromProject => 'Z projektu';
+  @override
+  String get whiteboardOnlyAbsent => 'Jen to, co tu není';
+  @override
+  String get whiteboardTurnInto => 'Změnit na';
+  @override
+  String get whiteboardPlainNote => 'Obyčejná poznámka';
+  @override
+  String get whiteboardLayOutScenes => 'Rozložit scény podle kapitol';
+  @override
+  String get overviewLast => 'Pokračovat odsud';
+  @override
+  String get overviewChecks => 'K vyřešení';
+  @override
+  String get overviewCustomise => 'Přizpůsobit';
+  @override
+  String get viewNoProject => 'Tato poznámka není v žádném projektu.';
+  @override
+  String get projectTypesTitle => 'Typy projektů';
+  @override
+  String get projectTypesAbout =>
+      'Už napsané poznámky se nepřepisují: vlastnost odebraná zde v nich '
+      'zůstává.';
+  @override
+  String get projectKindAdd => 'Přidat druh poznámky';
+  @override
+  String get fieldStoryDate => 'datum v příběhu';
+  @override
+  String get fieldPicture => 'obrázek';
+  @override
+  String get fieldChoice => 'výběr';
+  @override
+  String get fieldLink => 'odkaz na poznámku';
+  @override
+  String get fieldLinks => 'odkazy na poznámky';
+  @override
+  String get fieldChoices => 'Hodnoty, jedna na řádek';
+  @override
+  String get fieldLinkAny => 'Libovolná poznámka';
+  @override
+  String get fieldShownIn => 'Zobrazuje se také v';
+  @override
+  String get fieldRenameNotes => 'Přejmenovat ji i v poznámkách?';
+  @override
+  String get projectPartOf => 'Součást projektu';
+  @override
+  String get overviewMisplaced =>
+      'Součást sebe sama nebo projektu, který neexistuje';
+  @override
+  String get overviewLoose => 'Scény mimo kapitoly';
+  @override
+  String get overviewAlone => 'Postavy bez scény';
+  @override
+  String get manuscriptSceneTitles => 'Názvy scén';
+  @override
+  String get manuscriptGone => 'Scény bez poznámky';
+  @override
+  String get storyRealCalendar => 'Skutečný kalendář';
+  @override
+  String get storyNewCalendar => 'Nový kalendář';
+  @override
+  String get storyMainCalendar => 'Hlavní kalendář';
+  @override
+  String get storyMakeMain => 'Nastavit jako hlavní kalendář';
+  @override
+  String get storyOtherCalendar =>
+      'Způsob, jak datum číst a psát: poznámky si nechávají datum hlavního '
+      'kalendáře.';
+  @override
+  String get storyMonths => 'Měsíce';
+  @override
+  String get storyAddMonth => 'Přidat měsíc';
+  @override
+  String get storyMonthBroken => 'Chybí počet dnů';
+  @override
+  String get storyDays => 'Dny';
+  @override
+  String get storyWeek => 'Dny v týdnu';
+  @override
+  String get storyEra => 'Za rokem';
+  @override
+  String get storyEraBefore => 'Před prvním rokem';
+  @override
+  String get storyFirstDay => 'Jeho první den připadá na';
+  @override
+  String get storySharedDay => 'Zadat společný den';
+  @override
+  String get storySameDays => 'Stejné dny v obou';
+  @override
+  String get storyTime => 'Čas';
+  @override
+  String get storyOutside => 'Data, která kalendář nemá';
+  @override
+  String get storyDatesMoved => 'Tato data by znamenala jiný den';
+  @override
+  String get storyDatesLeave => 'Ponechat data';
+  @override
+  String get storyDatesMove => 'Posunout data';
+  @override
+  String get timelineTitle => 'Časová osa';
+  @override
+  String get timelineChronology => 'Chronologie';
+  @override
+  String get timelinePlot => 'Děj';
+  @override
+  String get timelineCompact => 'Kompaktní';
+  @override
+  String get timelineToScale => 'V měřítku';
+  @override
+  String get timelineOutOfOrder => 'Vyprávěno mimo pořadí';
+  @override
+  String get timelineNoDate => 'Bez data';
+  @override
+  String get timelineAbout =>
+      'Dejte scéně nebo události datum a bude tady, v pořadí, v jakém se věci '
+      'dějí.';
+  @override
+  String get timelineChanged =>
+      'Neprovedeno: poznámka se změnila. Zkuste to znovu.';
+  @override
+  String get timelineBoth => 'Chronologie a děj';
+  @override
+  String get timelinePresent => 'Přítomen';
+  @override
+  String get timelineTwice => 'Ve dvou scénách zároveň';
+  @override
+  String get timelineSetTime => 'Nastavit čas';
+  @override
+  String get timelineRows => 'Řádky…';
+  @override
+  String get timelineAllRows => 'Všechny';
+  @override
+  String get novelUntil => 'Do';
+  @override
+  String get novelWhen => 'Kdy';
+  @override
+  String get novelPov => 'Úhel pohledu';
+  @override
+  String get novelStatus => 'Stav';
+  @override
+  String get novelPortrait => 'Portrét';
+  @override
+  String get novelRole => 'Role';
+  @override
+  String get novelAge => 'Věk';
+  @override
+  String get novelBorn => 'Narození';
+  @override
+  String get novelHome => 'Bydliště';
+  @override
+  String get novelWants => 'Chce';
+  @override
+  String get novelFears => 'Bojí se';
+  @override
+  String get novelTies => 'Vazby';
+  @override
+  String get novelPicture => 'Obrázek';
+  @override
+  String get novelIdea => 'Nápad';
+  @override
+  String get novelDraft => 'Koncept';
+  @override
+  String get novelRevision => 'Revize';
+  @override
+  String get novelDone => 'Hotová';
+  @override
+  String get novelProtagonist => 'Protagonista';
+  @override
+  String get novelAlly => 'Spojenec';
+  @override
+  String get novelAntagonist => 'Antagonista';
+  @override
+  String get novelSpeaks => 'Jak mluví';
+  @override
+  String get novelChanges => 'Co se mění';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '„$name“ potřebuje pod sebou nastavení, například label: Jméno';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      'neznámý druh pole „$name“; druhy jsou: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      'neznámé nastavení „$name“; pole má: $settings';
+  @override
+  String get templateProblemFieldChoice =>
+      'choice: potřebuje seznam, například [a, b]';
+  @override
   String get newWhiteboardHere => 'Nová tabule zde';
   @override
   String get newWhiteboardTitle => 'Nová tabule';
@@ -6600,6 +6891,8 @@ final class CzechStrings extends Strings {
   String todoBlockContext(String name) => 'kontext $name';
   @override
   String todoBlockTag(String name) => 'štítek $name';
+  @override
+  String viewNot(String what) => 'ne $what';
   @override
   String get todoBlockDueOverdue => 'po termínu';
   @override

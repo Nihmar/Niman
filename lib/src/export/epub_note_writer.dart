@@ -27,7 +27,8 @@ import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/note_html.dart';
 import 'package:niman/src/export/note_html_source.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
+import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/links/held_pictures.dart';
 
 /// The folder the book's chapters sit in, in the container.
@@ -72,7 +73,7 @@ typedef NoteEpubJob = ({
   String? cover,
   Map<String, String> pictures,
   HeldPictures? held,
-  PrintedTodoBlocks todoBlocks,
+  PrintedFences fences,
   bool kanban,
 });
 
@@ -263,7 +264,7 @@ Future<({int formulas, int sources})> _writeBook(
         text: job.text,
         title: job.title,
         images: images,
-        todoBlocks: job.todoBlocks,
+        fences: job.fences,
         kanban: job.kanban,
         epub: true,
       ),
@@ -272,7 +273,13 @@ Future<({int formulas, int sources})> _writeBook(
     check();
     formulas = _count(body, '<svg');
     sources = _count(body, 'class="math-source"');
-    for (final part in splitEpubNoteChapters(body, title: job.title)) {
+    // The book of a project (#1594) says itself where its chapters are.
+    final manuscript = parseFrontmatter(job.text)?.type == 'manuscript';
+    for (final part in splitEpubNoteChapters(
+      body,
+      title: job.title,
+      manuscript: manuscript,
+    )) {
       book.addChapter(
         href: '$_chapterDir/${part.file}',
         title: part.title,
@@ -280,6 +287,9 @@ Future<({int formulas, int sources})> _writeBook(
         fontFaces: html.fontFaces,
         hasSvg: html.usesSvg && part.body.contains('<svg'),
         hasBoard: html.boardSheet != null,
+        // A folder of the contents, whose name holds no separator.
+        folder: part.part.replaceAll('/', '\u2215'),
+        opensFolder: part.opens,
       );
     }
   } finally {

@@ -12,9 +12,11 @@ import 'dart:isolate';
 
 import 'package:niman/src/links/dead_link_checker.dart';
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/links/property_links.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/ui/dead_link_watcher.dart';
+import 'package:niman/src/ui/note_frontmatter_head.dart';
 
 /// The watcher of the open note's dead links: resolved against [source]
 /// (null while no library is ready), for the note at library-relative
@@ -35,19 +37,28 @@ DeadLinkWatcher openNoteDeadLinks({
   delay: delay,
 );
 
-/// The links of the open note whose text is [buffer], as the index reads
-/// them: [kept]'s record when there is one, else a read of its lines — null
-/// for no note, or a note too long to read twice.
+/// The links of the open note whose text is [buffer], those of its properties
+/// among them, as the index reads them: [kept]'s record when there is one, else
+/// a read of its lines — null for no note, or a note too long to read twice.
 Future<List<ParsedLink>?> openNoteLinks({
   required SourceBuffer? buffer,
   required NoteReferences? Function() kept,
 }) async {
   if (buffer == null) return null;
   final record = kept();
-  if (record != null) return record.links;
-  if (buffer.length > deadLinkTextLimit) return null;
-  return await linksOfBuffer(buffer);
+  if (record == null && buffer.length > deadLinkTextLimit) return null;
+  final inProperties = _linksInProperties(buffer);
+  final links = record?.links ?? await linksOfBuffer(buffer);
+  return inProperties.isEmpty ? links : [...inProperties, ...links];
 }
+
+/// The links in the properties of the note [buffer] holds (#1588), read off
+/// its head: a few lines, whatever the note's length.
+List<ParsedLink> _linksInProperties(SourceBuffer buffer) => [
+  if (frontmatterHeadOf(buffer) case final head?)
+    for (final property in propertyLinksOf(head))
+      if (!property.bare) ?property.link,
+];
 
 /// How long a note's text may be for its links to be read off a copy of it:
 /// past this, the links of the note are the editor's own record of them or

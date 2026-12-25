@@ -1,12 +1,14 @@
 /// A filter as a condition on the index's tables (#1502).
 ///
 /// Every condition goes through an index the tables already have: the tag
-/// and field rows by their primary key and `fields_key_value`, the folder by
+/// and field rows by their primary key, `fields_key_value` and
+/// `fields_key_worth`, the folder by
 /// the unique `path`, the dates by `notes_recent` (and `notes_created`), the
 /// links by `links_to` and the primary key of `note_links`. Values are always
 /// bound, never written into the statement.
 library;
 
+import 'package:niman/src/frontmatter/field_worth.dart';
 import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/search/query/query_filter.dart';
 
@@ -49,7 +51,52 @@ String filterSql(
   return filter.negated ? 'NOT $condition' : condition;
 }
 
+/// The notes with a value in the range: read out of `fields_key_worth`, a seek
+/// for the numbers and one for the days, and never value by value.
+String _compared(QueryFilter filter, FieldRange range, SqlArgs args) {
+  String between(
+    String column,
+    Object? from,
+    Object? to,
+    String over,
+    String under,
+  ) => [
+    if (from != null) '$column $over ${args.add(from)}',
+    if (to != null) '$column $under ${args.add(to)}',
+  ].join(' AND ');
+  // What a note counts, and no property of it.
+  if (filter.key == 'words') {
+    final (:from, :to, :withFrom, :withTo) = range.number!;
+    final words = between(
+      'notes.words',
+      from,
+      to,
+      withFrom ? '>=' : '>',
+      withTo ? '<=' : '<',
+    );
+    return '($words)';
+  }
+  final key = args.add(filter.key);
+  final parts = [
+    if (range.number case (
+      :final from,
+      :final to,
+      :final withFrom,
+      :final withTo,
+    ))
+      between('number', from, to, withFrom ? '>=' : '>', withTo ? '<=' : '<'),
+    if (range.day case (:final from, :final until))
+      'number IS NULL AND ${between('day', from, until, '>=', '<')}',
+  ];
+  final ids = [
+    for (final part in parts)
+      'SELECT note_id FROM frontmatter_fields WHERE key = $key AND $part',
+  ].join(' UNION ALL ');
+  return 'notes.id IN ($ids)';
+}
+
 String _field(QueryFilter filter, SqlArgs args) {
+  if (filter.range case final range?) return _compared(filter, range, args);
   final key = args.add(filter.key);
   final value = filter.value.trim().toLowerCase();
   // `value` is a NOCASE column: the equality is the index's, case aside.

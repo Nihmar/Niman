@@ -20,6 +20,7 @@ Future<List<QueryRow>> runQueryStatement(
         for (final arg in statement.args)
           switch (arg) {
             final int value => Variable<int>(value),
+            final double value => Variable<double>(value),
             final String value => Variable<String>(value),
             _ => throw ArgumentError('cannot bind $arg'),
           },

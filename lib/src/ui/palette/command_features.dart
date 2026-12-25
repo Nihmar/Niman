@@ -51,6 +51,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.tabShelf => LibraryFeature.readers,
   AppCommand.tabJournal => LibraryFeature.journal,
   AppCommand.tabStatistics => LibraryFeature.statistics,
+  AppCommand.tabProjects => LibraryFeature.projects,
   AppCommand.addCatalog => LibraryFeature.catalogs,
   AppCommand.newNote ||
   AppCommand.toggleSidebar ||

@@ -1744,6 +1744,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get searchHelpDates => '変更日または作成日：年・月・日。> < >= <= が使えます';
   @override
+  String get searchHelpCompare => 'プロパティの数や日付で絞ったノート。18..30 も使えます';
+  @override
+  String get searchHelpSort => 'プロパティの順。マイナスを付けると大きい順';
+  @override
   String get searchHelpLinks => '他のノートへのリンクがある';
   @override
   String get searchHelpType => 'その種類のノート';
@@ -2456,6 +2460,8 @@ final class JapaneseStrings extends Strings {
       '[[{{parent}}]] と書くとバックリンクになります。';
   @override
   String get templateHelpFolderValueBody => 'ノートの行き先になったフォルダ。';
+  @override
+  String get templateHelpProjectBody => 'ノートを作るプロジェクトのフォルダー。プロジェクトの外では空です。';
   @override
   String get templateHelpClipboardBody =>
       'クリップボードの中身と、ノートが別のノートから始まったときのエディタの選択範囲。';
@@ -5756,6 +5762,273 @@ final class JapaneseStrings extends Strings {
   @override
   String get featureAboutWhiteboards => 'カードと矢印の自由な面';
   @override
+  String get featureNameProjects => 'プロジェクト';
+  @override
+  String get featureAboutProjects => '小説などの作品と、その専用のノート';
+  @override
+  String get novelType => '小説';
+  @override
+  String get novelManuscript => '原稿';
+  @override
+  String get novelScenes => 'シーン一覧';
+  @override
+  String get novelCharacters => '登場人物一覧';
+  @override
+  String get novelWorld => '世界';
+  @override
+  String get novelScene => 'シーン';
+  @override
+  String get novelCharacter => '登場人物';
+  @override
+  String get novelPlace => '場所';
+  @override
+  String get novelEvent => '出来事';
+  @override
+  String get newProjectTitle => '新しいプロジェクト';
+  @override
+  String get projectMakeFolder => 'このフォルダーをプロジェクトにする';
+  @override
+  String get projectFolderTaken => '同じ名前のものがすでにあります';
+  @override
+  String get projectTypeEmpty => '空';
+  @override
+  String get projectTypeEmptyAbout => 'プロジェクトのノートだけ';
+  @override
+  String get projectTypeNovelAbout => 'シーン、登場人物、場所、出来事、原稿';
+  @override
+  String get projectTypeOwnAbout => '自分のテンプレートから';
+  @override
+  String get projectWillCreate => '作成されるもの';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal 語';
+  @override
+  String get projectsEmpty => 'プロジェクトはまだありません';
+  @override
+  String get projectsEmptyHint => 'プロジェクトは一つの作品のノートをまとめます。小説なら、そのシーン、登場人物、場所です';
+  @override
+  String get projectsFolderTitle => 'プロジェクトのフォルダー';
+  @override
+  String get projectsFolderSubtitle => '新しいプロジェクト';
+  @override
+  String sheetNoTemplate(String kind) => 'プロジェクトの種類に「$kind」のテンプレートがありません';
+  @override
+  String get sheetBrokenTemplate => 'この種類のノートの項目をテンプレートから読み取れません';
+  @override
+  String get sheetOpenTemplate => 'テンプレートを開く';
+  @override
+  String get manuscriptColumns => '列';
+  @override
+  String get manuscriptList => '一覧';
+  @override
+  String get manuscriptFilter => 'シーンを絞り込む';
+  @override
+  String get manuscriptOrder => '並べ替え';
+  @override
+  String get manuscriptGroup => 'グループ化';
+  @override
+  String get manuscriptNoGroup => 'グループなし';
+  @override
+  String get manuscriptChapter => '章';
+  @override
+  String get manuscriptWords => '語数';
+  @override
+  String get manuscriptAddScene => 'シーンを追加';
+  @override
+  String get manuscriptSceneHint => 'シーンの題名';
+  @override
+  String get manuscriptAddChapter => '章を追加';
+  @override
+  String get manuscriptChapterHint => '章の題名';
+  @override
+  String get manuscriptDeleteChapter => '章を削除';
+  @override
+  String get manuscriptTakeOut => '本から外す';
+  @override
+  String get manuscriptNotPlaced => '未配置';
+  @override
+  String get manuscriptNotPlacedAbout => 'どの章にも入っていないプロジェクトのシーン';
+  @override
+  String get showManuscriptTooltip => '原稿を表示';
+  @override
+  String get whiteboardFromProject => 'プロジェクトから';
+  @override
+  String get whiteboardOnlyAbsent => 'ここにないものだけ';
+  @override
+  String get whiteboardTurnInto => '変換';
+  @override
+  String get whiteboardPlainNote => '通常のノート';
+  @override
+  String get whiteboardLayOutScenes => 'シーンを章ごとに並べる';
+  @override
+  String get overviewLast => 'ここから続ける';
+  @override
+  String get overviewChecks => '整理が必要';
+  @override
+  String get overviewCustomise => 'カスタマイズ';
+  @override
+  String get viewNoProject => 'このノートはどのプロジェクトにも入っていません。';
+  @override
+  String get projectTypesTitle => 'プロジェクトの種類';
+  @override
+  String get projectTypesAbout => 'すでに書いたノートは書き換えません。ここで外したプロパティはノートに残ります。';
+  @override
+  String get projectKindAdd => 'ノートの種類を追加';
+  @override
+  String get fieldStoryDate => '物語の日付';
+  @override
+  String get fieldPicture => '画像';
+  @override
+  String get fieldChoice => '選択肢';
+  @override
+  String get fieldLink => 'ノートへのリンク';
+  @override
+  String get fieldLinks => '複数のノートへのリンク';
+  @override
+  String get fieldChoices => '値（1行に1つ）';
+  @override
+  String get fieldLinkAny => 'すべてのノート';
+  @override
+  String get fieldShownIn => '表示する場所';
+  @override
+  String get fieldRenameNotes => 'ノートの中でも名前を変えますか？';
+  @override
+  String get projectPartOf => '所属するプロジェクト';
+  @override
+  String get overviewMisplaced => '自分自身、または存在しないプロジェクトに属しています';
+  @override
+  String get overviewLoose => '章に入っていないシーン';
+  @override
+  String get overviewAlone => 'シーンに登場しない人物';
+  @override
+  String get manuscriptSceneTitles => 'シーンの見出し';
+  @override
+  String get manuscriptGone => 'ノートがないシーン';
+  @override
+  String get storyRealCalendar => '実際の暦';
+  @override
+  String get storyNewCalendar => '新しい暦';
+  @override
+  String get storyMainCalendar => '主な暦';
+  @override
+  String get storyMakeMain => '主な暦にする';
+  @override
+  String get storyOtherCalendar => '日付を読み書きするための別の暦です。ノートには主な暦の日付が残ります。';
+  @override
+  String get storyMonths => '月';
+  @override
+  String get storyAddMonth => '月を追加';
+  @override
+  String get storyMonthBroken => '日数がありません';
+  @override
+  String get storyDays => '日数';
+  @override
+  String get storyWeek => '曜日';
+  @override
+  String get storyEra => '年の後ろ';
+  @override
+  String get storyEraBefore => '元年より前';
+  @override
+  String get storyFirstDay => '最初の日にあたる日';
+  @override
+  String get storySharedDay => '共通の日を指定';
+  @override
+  String get storySameDays => '両方の暦での同じ日';
+  @override
+  String get storyTime => '時刻';
+  @override
+  String get storyOutside => '暦にない日付';
+  @override
+  String get storyDatesMoved => '次の日付は別の日を指すことになります';
+  @override
+  String get storyDatesLeave => '日付をそのままにする';
+  @override
+  String get storyDatesMove => '日付を移す';
+  @override
+  String get timelineTitle => 'タイムライン';
+  @override
+  String get timelineChronology => '時系列';
+  @override
+  String get timelinePlot => '語りの順';
+  @override
+  String get timelineCompact => '詰めて表示';
+  @override
+  String get timelineToScale => '実際の間隔';
+  @override
+  String get timelineOutOfOrder => '時系列から外れたシーン';
+  @override
+  String get timelineNoDate => '日付なし';
+  @override
+  String get timelineAbout => 'シーンや出来事に日付を付けると、起こる順にここに並びます。';
+  @override
+  String get timelineChanged => '実行できませんでした。ノートが変更されています。もう一度お試しください。';
+  @override
+  String get timelineBoth => '時系列と語りの順';
+  @override
+  String get timelinePresent => '居合わせる';
+  @override
+  String get timelineTwice => '同時に二つのシーンにいる';
+  @override
+  String get timelineSetTime => '時刻を設定';
+  @override
+  String get timelineRows => '行…';
+  @override
+  String get timelineAllRows => 'すべて';
+  @override
+  String get novelUntil => '終わりの日';
+  @override
+  String get novelWhen => 'いつ';
+  @override
+  String get novelPov => '視点';
+  @override
+  String get novelStatus => '状態';
+  @override
+  String get novelPortrait => '肖像';
+  @override
+  String get novelRole => '役割';
+  @override
+  String get novelAge => '年齢';
+  @override
+  String get novelBorn => '生まれ';
+  @override
+  String get novelHome => '住まい';
+  @override
+  String get novelWants => '望み';
+  @override
+  String get novelFears => '恐れ';
+  @override
+  String get novelTies => '関係';
+  @override
+  String get novelPicture => '画像';
+  @override
+  String get novelIdea => 'アイデア';
+  @override
+  String get novelDraft => '下書き';
+  @override
+  String get novelRevision => '推敲';
+  @override
+  String get novelDone => '完成';
+  @override
+  String get novelProtagonist => '主人公';
+  @override
+  String get novelAlly => '味方';
+  @override
+  String get novelAntagonist => '敵対者';
+  @override
+  String get novelSpeaks => '話し方';
+  @override
+  String get novelChanges => '何が変わるか';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '「$name」 の下に設定が必要です。例: label: 名前';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      '不明な項目の種類 「$name」。使える種類: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      '不明な設定 「$name」。使える設定: $settings';
+  @override
+  String get templateProblemFieldChoice => 'choice: にはリストが必要です。例: [a, b]';
+  @override
   String get newWhiteboardHere => 'ここに新しいホワイトボード';
   @override
   String get newWhiteboardTitle => '新しいホワイトボード';
@@ -6034,6 +6307,8 @@ final class JapaneseStrings extends Strings {
   String todoBlockContext(String name) => 'コンテキスト $name';
   @override
   String todoBlockTag(String name) => 'タグ $name';
+  @override
+  String viewNot(String what) => '$what 以外';
   @override
   String get todoBlockDueOverdue => '期限切れ';
   @override

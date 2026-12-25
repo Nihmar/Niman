@@ -131,7 +131,12 @@ TemplateDirectives readTemplateDirectives(
     return rendered.isEmpty ? null : rendered;
   }
 
-  final folder = value('folder');
+  // A folder inside the project, for a note made in none (#1589): the template
+  // has nothing to say about it, and it goes where other notes do.
+  final outside =
+      context?.project == null &&
+      templateUses(parsed.first('$directivesKey.folder') ?? '', 'project');
+  final folder = outside ? null : value('folder');
   return TemplateDirectives(
     // The same sanitizing the folder settings get: the value came out of
     // a file a person edits, so `../` and stray slashes are input.

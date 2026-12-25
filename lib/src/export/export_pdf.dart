@@ -23,7 +23,7 @@ import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_raster.dart';
 import 'package:niman/src/export/picture_mime.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
@@ -74,7 +74,7 @@ typedef PdfProgressListener = void Function(PdfExportProgress progress);
 /// 16:9 sheet each instead, whatever the paper. [kanban] says the Kanban
 /// feature is on (#1170): a board is then drawn as one.
 ///
-/// [todoBlocks] are the lists the note's `todo` fences are at this moment
+/// [fences] are the lists the note's `todo` fences are at this moment
 /// (#1152), printed in place of their source whichever way the page is made.
 ///
 /// [held] are the pictures of a note that is on no disk (a web page made a
@@ -97,7 +97,7 @@ Future<PdfExport> exportNotePdf({
   PdfProgressListener? onProgress,
   bool Function()? isCancelled,
   List<String>? slides,
-  PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
+  PrintedFences fences = const <String, PrintedFence>{},
   bool kanban = false,
   PaperSize paper = PaperSize.a4,
 }) async {
@@ -138,7 +138,7 @@ Future<PdfExport> exportNotePdf({
     onProgress: onProgress,
     isCancelled: isCancelled,
     slides: slides,
-    todoBlocks: todoBlocks,
+    fences: fences,
     kanban: kanban,
     paper: paper,
   );
@@ -156,7 +156,7 @@ Future<PdfExport> exportNotePdf({
           root: root,
           linkSource: linkSource,
           whiteboards: whiteboards,
-          todoBlocks: todoBlocks,
+          fences: fences,
           kanban: kanban,
         )
       : NoteHtmlSource(
@@ -166,7 +166,7 @@ Future<PdfExport> exportNotePdf({
             for (final entry in heldPaths!.entries)
               entry.key: marks.of(entry.value),
           },
-          todoBlocks: todoBlocks,
+          fences: fences,
           kanban: kanban,
         );
   // The sheet follows the page: slides on their own, a board on the sheet
@@ -253,7 +253,7 @@ Future<PdfExport> _draw({
   PdfProgressListener? onProgress,
   bool Function()? isCancelled,
   List<String>? slides,
-  PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
+  PrintedFences fences = const <String, PrintedFence>{},
   bool kanban = false,
   PaperSize paper = PaperSize.a4,
 }) async {
@@ -288,7 +288,7 @@ Future<PdfExport> _draw({
           images: pictures,
           onProgress: drawn(onProgress),
           isCancelled: isCancelled,
-          todoBlocks: todoBlocks,
+          fences: fences,
           board: exportedBoard(text, kanban: kanban),
           paper: paper,
         )
@@ -299,7 +299,7 @@ Future<PdfExport> _draw({
           images: pictures,
           onProgress: drawn(onProgress),
           isCancelled: isCancelled,
-          todoBlocks: todoBlocks,
+          fences: fences,
         );
   return (
     payload: _payload(path, bytes),

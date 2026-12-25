@@ -1905,6 +1905,13 @@ void main() {
 /// supersede assertion (the late query must win over the earlier,
 /// still-pending one).
 final class _SlowSource implements SearchSource {
+  @override
+  Future<List<({String? value, int count})>> tally(
+    SearchQuery query,
+    String key, {
+    int limit = 50,
+  }) async => const [];
+
   int _id = 0;
   int started = 0;
 
@@ -1999,6 +2006,13 @@ final class _SlowSource implements SearchSource {
 /// supersede assertion on the too-short path (the late result must not
 /// replace the hint).
 final class _HangingSource implements SearchSource {
+  @override
+  Future<List<({String? value, int count})>> tally(
+    SearchQuery query,
+    String key, {
+    int limit = 50,
+  }) async => const [];
+
   int _id = 0;
   int started = 0;
   final Completer<void> _gate = Completer<void>();

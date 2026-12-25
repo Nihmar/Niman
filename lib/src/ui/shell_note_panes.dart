@@ -40,7 +40,6 @@ import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_detail_pane.dart';
-import 'package:niman/src/ui/shell_empty_library.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
@@ -52,6 +51,7 @@ import 'package:niman/src/ui/shell_selection.dart';
 import 'package:niman/src/ui/shell_settings.dart';
 import 'package:niman/src/ui/shell_shown_note.dart';
 import 'package:niman/src/ui/shell_study.dart';
+import 'package:niman/src/ui/shell_tab_bodies.dart';
 import 'package:niman/src/ui/shell_tab_rows.dart';
 import 'package:niman/src/ui/shell_tab_switch.dart';
 import 'package:niman/src/ui/shell_tasks.dart';
@@ -111,9 +111,8 @@ final class ShellNotePanes {
     required this.palette,
     required this.openSearchNote,
     required this.openNote,
-    required this.tabBodyFor,
     required this.pageInputs,
-    required this.emptyLibrary,
+    required this.bodies,
     required this.wide,
     required this.exports,
     required this.context,
@@ -219,11 +218,9 @@ final class ShellNotePanes {
   /// Opens a note by library-relative path, at a heading when there is one.
   final void Function(String path, String? anchor) openNote;
 
-  /// The body of a tab, which a pinned content tab shows in a pane.
-  final Widget Function(ShellTab tab, LibrarySession controller) tabBodyFor;
-
-  /// The invitation of an empty library, in place of the launcher.
-  final ShellEmptyLibrary Function() emptyLibrary;
+  /// The tabs' bodies, which a pinned content tab shows in a pane, with the
+  /// invitation of an empty library, and the projects' bar.
+  final ShellTabBodies Function() bodies;
 
   /// What a content page is drawn from besides what it listens to itself:
   /// while it is equal to what it was, the page is not built again by the
@@ -245,9 +242,7 @@ final class ShellNotePanes {
   /// The phone full-screen note body.
   Widget fullNote(LibrarySession controller, String selectedPath) {
     final view = _phoneNote(controller, selectedPath);
-    final above = immersive.inZen
-        ? null
-        : journalUi.header(context(), selectedPath, compact: true);
+    final above = immersive.inZen ? null : _above(selectedPath, compact: true);
     final queue = ocrQueue;
     if (above == null && queue == null) return view;
     return Column(
@@ -258,6 +253,15 @@ final class ShellNotePanes {
         Expanded(child: view),
       ],
     );
+  }
+
+  /// What stands over the file at [path]: the journal's header, the project's
+  /// bar.
+  Widget? _above(String path, {bool compact = false}) {
+    final header = journalUi.header(context(), path, compact: compact);
+    final bar = bodies().projects.bar(path);
+    if (header == null || bar == null) return header ?? bar;
+    return Column(mainAxisSize: MainAxisSize.min, children: [header, bar]);
   }
 
   Widget _phoneNote(LibrarySession controller, String selectedPath) {
@@ -373,6 +377,7 @@ final class ShellNotePanes {
   /// each pane's alike.
   NoteServices _services(LibrarySession controller) => NoteServices(
     libraryRoot: controller.root,
+    projects: bodies().projects.sheets,
     linkSource: settings.linkSource,
     wikilinkSuggester: settings.wikilinkSuggester,
     tasks: tasks.notes,
@@ -488,7 +493,7 @@ final class ShellNotePanes {
                 tab,
                 () => GlobalKey(debugLabel: 'content page ${tab.name}'),
               ),
-              child: tabBodyFor(tab, controller),
+              child: bodies().bodyFor(tab, controller),
             ),
           ),
     };
@@ -679,7 +684,7 @@ final class ShellNotePanes {
     ocr: ocrActions(),
     marks: annotating() ? annotations : null,
     statusActions: noteActions.statusActionsFor(pane),
-    header: (path) => journalUi.header(context(), path),
+    header: _above,
     onEditEpubLook: (anchor) => _editEpubLook(controller, anchor),
     onEditComicLook: (anchor, comic) =>
         _editComicLook(controller, anchor, comic),
@@ -765,7 +770,7 @@ final class ShellNotePanes {
       action();
     }
 
-    return emptyLibrary().gate(
+    return bodies().emptyLibrary.gate(
       // The journal's switch is heard here: its button comes and goes under
       // a launcher already on screen.
       ValueListenableBuilder<Features>(

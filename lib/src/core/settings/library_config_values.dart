@@ -10,6 +10,7 @@ import 'package:niman/src/core/settings/library_settings.dart'
         defaultAttachmentsFolder,
         defaultCaptureFolder,
         defaultListFolder,
+        defaultProjectsFolder,
         defaultTemplateFolder;
 
 /// The number of kept `.history/` versions of a fresh library.
@@ -302,6 +303,11 @@ String cleanAnnotationsFolder(String folder) =>
 /// [defaultCaptureFolder].
 String cleanCaptureFolder(String folder) =>
     cleanFolderPath(folder, defaultCaptureFolder);
+
+/// Sanitizes the folder new projects go in; an empty result is
+/// [defaultProjectsFolder].
+String cleanProjectsFolder(String folder) =>
+    cleanFolderPath(folder, defaultProjectsFolder);
 
 /// Sanitizes the folder downloaded books go in (#1521); an empty result is
 /// empty: no folder has been named yet.

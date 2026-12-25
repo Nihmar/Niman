@@ -1723,6 +1723,10 @@ final class ChineseStrings extends Strings {
   @override
   String get searchHelpDates => '修改或创建时间：年、月或日，可用 > < >= <=';
   @override
+  String get searchHelpCompare => '按属性中的数字或日期筛选笔记，也可用 18..30';
+  @override
+  String get searchHelpSort => '按属性排序；加减号则最大的在前';
+  @override
   String get searchHelpLinks => '含有指向其他笔记的链接';
   @override
   String get searchHelpType => '该类型的笔记';
@@ -2408,6 +2412,8 @@ final class ChineseStrings extends Strings {
       '写 [[{{parent}}]] 生成反链。';
   @override
   String get templateHelpFolderValueBody => '笔记最终所在的文件夹。';
+  @override
+  String get templateHelpProjectBody => '创建笔记所在项目的文件夹；不在项目中时为空。';
   @override
   String get templateHelpClipboardBody => '剪贴板里的内容，以及笔记从另一篇发起时的编辑器选区。';
   @override
@@ -5632,6 +5638,273 @@ final class ChineseStrings extends Strings {
   @override
   String get featureAboutWhiteboards => '自由排列卡片与箭头的画布';
   @override
+  String get featureNameProjects => '项目';
+  @override
+  String get featureAboutProjects => '小说和其他作品，带有自己的笔记类型';
+  @override
+  String get novelType => '小说';
+  @override
+  String get novelManuscript => '书稿';
+  @override
+  String get novelScenes => '场景集';
+  @override
+  String get novelCharacters => '人物集';
+  @override
+  String get novelWorld => '世界';
+  @override
+  String get novelScene => '场景';
+  @override
+  String get novelCharacter => '人物';
+  @override
+  String get novelPlace => '地点';
+  @override
+  String get novelEvent => '事件';
+  @override
+  String get newProjectTitle => '新建项目';
+  @override
+  String get projectMakeFolder => '将此文件夹设为项目';
+  @override
+  String get projectFolderTaken => '这里已有同名的内容';
+  @override
+  String get projectTypeEmpty => '空白';
+  @override
+  String get projectTypeEmptyAbout => '只有一篇项目笔记';
+  @override
+  String get projectTypeNovelAbout => '场景、人物、地点、事件和书稿';
+  @override
+  String get projectTypeOwnAbout => '来自你自己的模板';
+  @override
+  String get projectWillCreate => '将会创建';
+  @override
+  String projectWordsOf(int words, int goal) => '$words / $goal 字';
+  @override
+  String get projectsEmpty => '还没有项目';
+  @override
+  String get projectsEmptyHint => '项目把一部作品的笔记放在一起：一部小说，连同它的场景、人物和地点';
+  @override
+  String get projectsFolderTitle => '项目文件夹';
+  @override
+  String get projectsFolderSubtitle => '新项目';
+  @override
+  String sheetNoTemplate(String kind) => '该项目类型没有「$kind」的模板';
+  @override
+  String get sheetBrokenTemplate => '无法从模板中读取这类笔记的字段';
+  @override
+  String get sheetOpenTemplate => '打开模板';
+  @override
+  String get manuscriptColumns => '列';
+  @override
+  String get manuscriptList => '列表';
+  @override
+  String get manuscriptFilter => '筛选场景';
+  @override
+  String get manuscriptOrder => '排序方式';
+  @override
+  String get manuscriptGroup => '分组方式';
+  @override
+  String get manuscriptNoGroup => '不分组';
+  @override
+  String get manuscriptChapter => '章';
+  @override
+  String get manuscriptWords => '字数';
+  @override
+  String get manuscriptAddScene => '添加场景';
+  @override
+  String get manuscriptSceneHint => '场景标题';
+  @override
+  String get manuscriptAddChapter => '添加章';
+  @override
+  String get manuscriptChapterHint => '章标题';
+  @override
+  String get manuscriptDeleteChapter => '删除章';
+  @override
+  String get manuscriptTakeOut => '从书中移出';
+  @override
+  String get manuscriptNotPlaced => '未安排';
+  @override
+  String get manuscriptNotPlacedAbout => '项目中没有任何章提到的场景';
+  @override
+  String get showManuscriptTooltip => '显示书稿';
+  @override
+  String get whiteboardFromProject => '来自项目';
+  @override
+  String get whiteboardOnlyAbsent => '仅限此处没有的';
+  @override
+  String get whiteboardTurnInto => '转换为';
+  @override
+  String get whiteboardPlainNote => '普通笔记';
+  @override
+  String get whiteboardLayOutScenes => '按章排列场景';
+  @override
+  String get overviewLast => '从这里继续';
+  @override
+  String get overviewChecks => '待整理';
+  @override
+  String get overviewCustomise => '自定义';
+  @override
+  String get viewNoProject => '这篇笔记不在任何项目中。';
+  @override
+  String get projectTypesTitle => '项目类型';
+  @override
+  String get projectTypesAbout => '已写好的笔记不会被改写：在这里移除的属性仍留在其中。';
+  @override
+  String get projectKindAdd => '添加笔记种类';
+  @override
+  String get fieldStoryDate => '故事日期';
+  @override
+  String get fieldPicture => '图片';
+  @override
+  String get fieldChoice => '选项';
+  @override
+  String get fieldLink => '指向一篇笔记的链接';
+  @override
+  String get fieldLinks => '指向多篇笔记的链接';
+  @override
+  String get fieldChoices => '值，每行一个';
+  @override
+  String get fieldLinkAny => '任意笔记';
+  @override
+  String get fieldShownIn => '同时显示于';
+  @override
+  String get fieldRenameNotes => '也在笔记中重命名吗？';
+  @override
+  String get projectPartOf => '所属项目';
+  @override
+  String get overviewMisplaced => '属于自身，或属于不存在的项目';
+  @override
+  String get overviewLoose => '未归入章的场景';
+  @override
+  String get overviewAlone => '未出场的人物';
+  @override
+  String get manuscriptSceneTitles => '场景标题';
+  @override
+  String get manuscriptGone => '笔记已不存在的场景';
+  @override
+  String get storyRealCalendar => '真实历法';
+  @override
+  String get storyNewCalendar => '新建历法';
+  @override
+  String get storyMainCalendar => '主历法';
+  @override
+  String get storyMakeMain => '设为主历法';
+  @override
+  String get storyOtherCalendar => '一种读写日期的方式：笔记保留主历法的日期。';
+  @override
+  String get storyMonths => '月份';
+  @override
+  String get storyAddMonth => '添加月份';
+  @override
+  String get storyMonthBroken => '缺少天数';
+  @override
+  String get storyDays => '天数';
+  @override
+  String get storyWeek => '星期名称';
+  @override
+  String get storyEra => '年份之后';
+  @override
+  String get storyEraBefore => '第一年之前';
+  @override
+  String get storyFirstDay => '它的第一天是';
+  @override
+  String get storySharedDay => '指定两者共同的一天';
+  @override
+  String get storySameDays => '两种历法中的同一天';
+  @override
+  String get storyTime => '时间';
+  @override
+  String get storyOutside => '历法中不存在的日期';
+  @override
+  String get storyDatesMoved => '这些日期将指向另一天';
+  @override
+  String get storyDatesLeave => '保留日期';
+  @override
+  String get storyDatesMove => '移动日期';
+  @override
+  String get timelineTitle => '时间线';
+  @override
+  String get timelineChronology => '事件顺序';
+  @override
+  String get timelinePlot => '情节';
+  @override
+  String get timelineCompact => '紧凑';
+  @override
+  String get timelineToScale => '按比例';
+  @override
+  String get timelineOutOfOrder => '不按时间顺序讲述';
+  @override
+  String get timelineNoDate => '没有日期';
+  @override
+  String get timelineAbout => '给场景或事件加上日期，它就会按事情发生的顺序出现在这里。';
+  @override
+  String get timelineChanged => '未完成：笔记已更改。请重试。';
+  @override
+  String get timelineBoth => '事件顺序与情节';
+  @override
+  String get timelinePresent => '在场';
+  @override
+  String get timelineTwice => '同时出现在两个场景';
+  @override
+  String get timelineSetTime => '设置时间';
+  @override
+  String get timelineRows => '行…';
+  @override
+  String get timelineAllRows => '全部';
+  @override
+  String get novelUntil => '直到';
+  @override
+  String get novelWhen => '时间';
+  @override
+  String get novelPov => '视角';
+  @override
+  String get novelStatus => '状态';
+  @override
+  String get novelPortrait => '肖像';
+  @override
+  String get novelRole => '角色';
+  @override
+  String get novelAge => '年龄';
+  @override
+  String get novelBorn => '出生';
+  @override
+  String get novelHome => '住处';
+  @override
+  String get novelWants => '渴望';
+  @override
+  String get novelFears => '恐惧';
+  @override
+  String get novelTies => '关系';
+  @override
+  String get novelPicture => '图片';
+  @override
+  String get novelIdea => '构思';
+  @override
+  String get novelDraft => '草稿';
+  @override
+  String get novelRevision => '修订';
+  @override
+  String get novelDone => '完成';
+  @override
+  String get novelProtagonist => '主角';
+  @override
+  String get novelAlly => '盟友';
+  @override
+  String get novelAntagonist => '反派';
+  @override
+  String get novelSpeaks => '说话方式';
+  @override
+  String get novelChanges => '什么会改变';
+  @override
+  String templateProblemFieldEmpty(String name) =>
+      '「$name」 下面需要写它的设置，例如 label: 名称';
+  @override
+  String templateProblemFieldKind(String name, String kinds) =>
+      '未知的字段类型 「$name」；可用的类型有: $kinds';
+  @override
+  String templateProblemFieldSetting(String name, String settings) =>
+      '未知的设置 「$name」；字段可以有: $settings';
+  @override
+  String get templateProblemFieldChoice => 'choice: 需要一个列表，例如 [a, b]';
+  @override
   String get newWhiteboardHere => '在此新建白板';
   @override
   String get newWhiteboardTitle => '新建白板';
@@ -5908,6 +6181,8 @@ final class ChineseStrings extends Strings {
   String todoBlockContext(String name) => '情境 $name';
   @override
   String todoBlockTag(String name) => '标签 $name';
+  @override
+  String viewNot(String what) => '非 $what';
   @override
   String get todoBlockDueOverdue => '已逾期';
   @override

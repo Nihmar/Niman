@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/export_note.dart' show ExportPayload;
 import 'package:niman/src/export/pdf_printer.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
@@ -57,7 +57,7 @@ final class FakeEpubExport {
     LinkSource? linkSource,
     WhiteboardPictures? whiteboards,
     bool Function()? isCancelled,
-    PrintedTodoBlocks todoBlocks = const {},
+    PrintedFences fences = const {},
     bool kanban = false,
     HeldPictures? held,
   }) async {

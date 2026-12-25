@@ -16,7 +16,10 @@ import 'package:niman/src/links/unlinked_mention_reader.dart';
 /// unresolved. External URLs stay external.
 final class FakeLinkSource implements LibraryLinks {
   /// Creates a fake source over [notes] (library-relative paths).
-  new({List<String>? notes}) : notes = notes ?? [];
+  new({this.rowOf, List<String>? notes}) : notes = notes ?? [];
+
+  /// The row of a note, when there is more to say of it than its path.
+  final Note Function(String path)? rowOf;
 
   /// The known note paths (library-relative, `.md` included).
   List<String> notes;
@@ -155,18 +158,20 @@ final class FakeLinkSource implements LibraryLinks {
     return dead;
   }
 
-  Note _noteFor(String path) => Note(
-    id: path.hashCode & 0x7fffffff,
-    path: path,
-    parent: 0,
-    name: path.split('/').last,
-    nameKey: nameSortKey(path.split('/').last),
-    isDir: false,
-    size: 0,
-    modified: DateTime.fromMillisecondsSinceEpoch(0),
-    created: DateTime.fromMillisecondsSinceEpoch(0),
-    pinned: false,
-  );
+  Note _noteFor(String path) =>
+      rowOf?.call(path) ??
+      Note(
+        id: path.hashCode & 0x7fffffff,
+        path: path,
+        parent: 0,
+        name: path.split('/').last,
+        nameKey: nameSortKey(path.split('/').last),
+        isDir: false,
+        size: 0,
+        modified: DateTime.fromMillisecondsSinceEpoch(0),
+        created: DateTime.fromMillisecondsSinceEpoch(0),
+        pinned: false,
+      );
 
   @override
   Future<ResolveResult> resolveWiki(String target, {String? from}) async {

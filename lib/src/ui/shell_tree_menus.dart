@@ -17,6 +17,7 @@ import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/create_kinds.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/new_shell_items.dart';
+import 'package:niman/src/ui/shell_projects.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/shell_row_menu.dart';
 import 'package:niman/src/ui/tree_selection_flow.dart';
@@ -67,6 +68,10 @@ final class ShellTreeMenus {
   /// set by the tab bodies, which own the Search tab's requests.
   void Function(String folder)? searchInFolder;
 
+  /// The projects, which a folder's menu makes one of (#1590); set by the tab
+  /// bodies, which own them.
+  ShellProjects? projects;
+
   /// Opens the quick note, which the New menu offers; set by the tab bodies.
   VoidCallback? openQuickNote;
 
@@ -96,6 +101,7 @@ final class ShellTreeMenus {
       offersRecognize: offersOcr(),
       offersSelect: markable,
       offersDeselect: deselects,
+      offersProject: projects?.canBecome(note) ?? false,
       features: features(),
       anchor: anchor,
     );
@@ -125,6 +131,7 @@ final class ShellTreeMenus {
       offersRecognize: offersOcr(),
       offersSelect: markable,
       offersDeselect: deselects,
+      offersProject: projects?.canBecome(note) ?? false,
       features: features(),
     );
     _treeMenuLog.debug('row menu closed: "${note.path}" -> $action');
@@ -149,6 +156,10 @@ final class ShellTreeMenus {
   }) async {
     if (action == searchInFolderAction) {
       searchInFolder?.call(note.path);
+      return;
+    }
+    if (action == makeProjectAction) {
+      await projects?.makeFolder(note.path);
       return;
     }
     if (action == selectRowAction) {

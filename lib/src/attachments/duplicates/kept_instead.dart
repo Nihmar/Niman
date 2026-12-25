@@ -9,7 +9,7 @@ import 'package:niman/src/links/link_moves.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/moved_links.dart';
 import 'package:niman/src/links/parser.dart';
-import 'package:niman/src/links/property_files.dart';
+import 'package:niman/src/links/property_links.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/links/rewrite.dart';
 
@@ -130,8 +130,8 @@ final class KeptInstead {
     for (final image in htmlImagesOf(text))
       if (fileQueryOf(image.src, LinkKind.html, from) case final query?)
         (query: query, filesOnly: true),
-    for (final file in propertyFilesOf(text))
+    for (final file in propertyLinksOf(text))
       if (fileQueryOf(file.target, file.kind, from) case final query?)
-        (query: query, filesOnly: true),
+        (query: query, filesOnly: file.kind.filesOnly),
   ];
 }

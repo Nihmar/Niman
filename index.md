@@ -33,6 +33,8 @@ you need:
 - [Export](docs/user/export.md) — a note, a folder or the library out as
   Markdown, HTML, PDF or EPUB.
 - [Journal](docs/user/journal.md) — one note per day, with a calendar.
+- [Projects](docs/user/projects.md) — a novel, or work of your own, with notes of
+  its own kinds.
 - [Statistics](docs/user/statistics.md) — what was done in a library, by week,
   month and year.
 - [Search](docs/user/search.md) — full-text search, field and tag search.

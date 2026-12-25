@@ -22,9 +22,10 @@ opening modifier is held over a link the pointer becomes a hand, so the
 click that would open it is announced before it is made; without the
 modifier it stays the text caret, a plain click placing the caret. What
 the editor highlights, the preview links, and the indexer records are
-the same set: links inside code fences, math blocks, inline code, and
-frontmatter are never links, everywhere. A file named in a property, or
-shown with `<img src="…">`, is no link either, but renaming it is followed
+the same set: links inside code fences, math blocks and inline code are
+never links, everywhere. A link to a note in a property is one too (see
+[Links in properties](#links-in-properties)). A file named in a property, or
+shown with `<img src="…">`, is no link, but renaming it is followed
 there too (see *Updating the links to what moved* below).
 
 An embed follows the same way, modifier held: `![[photo.png]]` opens the
@@ -346,6 +347,37 @@ without opening or editing the note. A link that names another note by its
 name only (`[[a]]`) does not care where either note is. A link written
 with a path *to* a note that moved, from a note that did not, is read
 again when that note is next indexed.
+
+### Links in properties
+
+A property whose value is a link to a note, and nothing else, links to it:
+
+```yaml
+---
+place: "[[Port Cinder]]"
+characters:
+  - "[[Ilde]]"
+  - "[[Marn|the keeper]]"
+source: "[the log](Logs/1911.md)"
+---
+```
+
+- *Links to this note* lists the note with the property's name before the link,
+  `place: [[Port Cinder]]`. The search's `has:link` and `linksto:` count it.
+- A rename or a move of the note is followed, and so is a renamed heading. The
+  value keeps its quotes, or the lack of them, and its `|alias`.
+- A link to a note that is not there is muted in the properties panel, as it is
+  in the text, and finds the note when it is made.
+
+Write the quotes: without them YAML reads `[[Port Cinder]]` as a list in a list.
+Niman reads it as the link it was meant to be, but its panel has no row for it,
+and other programs may not.
+
+A link in the middle of a sentence is text, and so is the name or the path of a
+note without brackets (`place: Port Cinder`, `up: World/Port Cinder.md`).
+`title`, `aliases` and `tags` are names, never links. A wikilink that ends in an
+extension (`[[Dr.Who]]`) is read as a file: write `[[Dr.Who.md]]` for the note.
+In the panel a value is edited, not followed.
 
 ### Updating the links to what moved
 

@@ -101,7 +101,9 @@ final class _WhiteboardSidePanelState extends State<WhiteboardSidePanel> {
                   children: [
                     Expanded(
                       child: Text(
-                        AppStrings.whiteboardAddFromLibrary,
+                        open.sources.project?.project == null
+                            ? AppStrings.whiteboardAddFromLibrary
+                            : AppStrings.whiteboardFromProject,
                         style: theme.textTheme.titleSmall,
                       ),
                     ),
@@ -122,6 +124,7 @@ final class _WhiteboardSidePanelState extends State<WhiteboardSidePanel> {
                       recent: services.recentFiles,
                       present: _present,
                       exclude: open.adding.ask.libraryPath(),
+                      project: open.sources.project,
                       draggable: true,
                       onPicked: (path) => open.adding.addFiles([path]),
                     ),

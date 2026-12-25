@@ -19,6 +19,7 @@ import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/epub_edit_refusal.dart';
 import 'package:niman/src/epub/rewrite/epub_rewrite_result.dart';
 import 'package:niman/src/frontmatter/fields.dart';
+import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/reading/book_location.dart';
@@ -41,6 +42,18 @@ final class _CountingFields implements FieldSource {
   final FieldSource _fields;
 
   int lookups = 0;
+
+  @override
+  Future<List<TypedNote>> typedNotes(Set<String> types, {String? folder}) =>
+      _fields.typedNotes(types, folder: folder);
+
+  @override
+  Future<List<Note>> filesUnder(String folder, String extension) =>
+      _fields.filesUnder(folder, extension);
+
+  @override
+  Future<List<TypedNote>> notesOf(List<int> ids, Set<String> keys) =>
+      _fields.notesOf(ids, keys);
 
   @override
   Future<List<({Note note, String value})>> fieldValues(String key) {
