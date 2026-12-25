@@ -6490,8 +6490,6 @@ final class EnglishStrings extends Strings {
   @override
   String get manuscriptList => 'List';
   @override
-  String get manuscriptFilter => 'Filter the scenes';
-  @override
   String get manuscriptOrder => 'Order by';
   @override
   String get manuscriptGroup => 'Group by';
@@ -6501,10 +6499,6 @@ final class EnglishStrings extends Strings {
   String get manuscriptChapter => 'Chapter';
   @override
   String get manuscriptWords => 'Words';
-  @override
-  String get manuscriptAddScene => 'Add a scene';
-  @override
-  String get manuscriptSceneHint => 'Scene title';
   @override
   String get manuscriptAddChapter => 'Add a chapter';
   @override
@@ -6517,7 +6511,7 @@ final class EnglishStrings extends Strings {
   String get manuscriptNotPlaced => 'Not placed';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Scenes of the project that no chapter names';
+      'Notes of the project that no chapter names';
   @override
   String get showManuscriptTooltip => 'Show the manuscript';
   @override
@@ -6529,7 +6523,7 @@ final class EnglishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Plain note';
   @override
-  String get whiteboardLayOutScenes => 'Lay out the scenes by chapter';
+  String get whiteboardLayOutScenes => 'Lay out by chapter';
   @override
   String get overviewLast => 'Pick up here';
   @override
@@ -6574,13 +6568,13 @@ final class EnglishStrings extends Strings {
   String get overviewMisplaced =>
       'Part of itself, or of a project that is not there';
   @override
-  String get overviewLoose => 'Scenes in no chapter';
+  String get overviewLoose => 'Notes in no chapter';
   @override
   String get overviewAlone => 'Characters in no scene';
   @override
-  String get manuscriptSceneTitles => 'Scene titles';
+  String get manuscriptSceneTitles => 'Note titles';
   @override
-  String get manuscriptGone => 'Scenes whose note is gone';
+  String get manuscriptGone => 'Notes that are gone';
   @override
   String get storyRealCalendar => 'Real calendar';
   @override

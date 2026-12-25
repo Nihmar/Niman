@@ -6528,8 +6528,6 @@ final class LatvianStrings extends Strings {
   @override
   String get manuscriptList => 'Saraksts';
   @override
-  String get manuscriptFilter => 'Filtrēt ainas';
-  @override
   String get manuscriptOrder => 'Kārtot pēc';
   @override
   String get manuscriptGroup => 'Grupēt pēc';
@@ -6539,10 +6537,6 @@ final class LatvianStrings extends Strings {
   String get manuscriptChapter => 'Nodaļa';
   @override
   String get manuscriptWords => 'Vārdi';
-  @override
-  String get manuscriptAddScene => 'Pievienot ainu';
-  @override
-  String get manuscriptSceneHint => 'Ainas nosaukums';
   @override
   String get manuscriptAddChapter => 'Pievienot nodaļu';
   @override
@@ -6555,7 +6549,7 @@ final class LatvianStrings extends Strings {
   String get manuscriptNotPlaced => 'Nav ievietotas';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Projekta ainas, ko nemin neviena nodaļa';
+      'Projekta piezīmes, ko nemin neviena nodaļa';
   @override
   String get showManuscriptTooltip => 'Rādīt manuskriptu';
   @override
@@ -6567,7 +6561,7 @@ final class LatvianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Parasta piezīme';
   @override
-  String get whiteboardLayOutScenes => 'Izkārtot ainas pa nodaļām';
+  String get whiteboardLayOutScenes => 'Izkārtot pa nodaļām';
   @override
   String get overviewLast => 'Turpināt no šejienes';
   @override
@@ -6612,13 +6606,13 @@ final class LatvianStrings extends Strings {
   String get overviewMisplaced =>
       'Daļa no sevis paša vai no projekta, kura nav';
   @override
-  String get overviewLoose => 'Ainas ārpus nodaļām';
+  String get overviewLoose => 'Piezīmes ārpus nodaļām';
   @override
   String get overviewAlone => 'Tēli bez ainas';
   @override
-  String get manuscriptSceneTitles => 'Ainu virsraksti';
+  String get manuscriptSceneTitles => 'Piezīmju virsraksti';
   @override
-  String get manuscriptGone => 'Ainas bez piezīmes';
+  String get manuscriptGone => 'Piezīmes, kuru vairs nav';
   @override
   String get storyRealCalendar => 'Īstais kalendārs';
   @override

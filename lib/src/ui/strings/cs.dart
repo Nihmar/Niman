@@ -6567,8 +6567,6 @@ final class CzechStrings extends Strings {
   @override
   String get manuscriptList => 'Seznam';
   @override
-  String get manuscriptFilter => 'Filtrovat scény';
-  @override
   String get manuscriptOrder => 'Řadit podle';
   @override
   String get manuscriptGroup => 'Seskupit podle';
@@ -6578,10 +6576,6 @@ final class CzechStrings extends Strings {
   String get manuscriptChapter => 'Kapitola';
   @override
   String get manuscriptWords => 'Slova';
-  @override
-  String get manuscriptAddScene => 'Přidat scénu';
-  @override
-  String get manuscriptSceneHint => 'Název scény';
   @override
   String get manuscriptAddChapter => 'Přidat kapitolu';
   @override
@@ -6594,7 +6588,7 @@ final class CzechStrings extends Strings {
   String get manuscriptNotPlaced => 'Nezařazené';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Scény projektu, které žádná kapitola neuvádí';
+      'Poznámky projektu, které žádná kapitola neuvádí';
   @override
   String get showManuscriptTooltip => 'Zobrazit rukopis';
   @override
@@ -6606,7 +6600,7 @@ final class CzechStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Obyčejná poznámka';
   @override
-  String get whiteboardLayOutScenes => 'Rozložit scény podle kapitol';
+  String get whiteboardLayOutScenes => 'Rozložit podle kapitol';
   @override
   String get overviewLast => 'Pokračovat odsud';
   @override
@@ -6651,13 +6645,13 @@ final class CzechStrings extends Strings {
   String get overviewMisplaced =>
       'Součást sebe sama nebo projektu, který neexistuje';
   @override
-  String get overviewLoose => 'Scény mimo kapitoly';
+  String get overviewLoose => 'Poznámky mimo kapitoly';
   @override
   String get overviewAlone => 'Postavy bez scény';
   @override
-  String get manuscriptSceneTitles => 'Názvy scén';
+  String get manuscriptSceneTitles => 'Názvy poznámek';
   @override
-  String get manuscriptGone => 'Scény bez poznámky';
+  String get manuscriptGone => 'Poznámky, které už nejsou';
   @override
   String get storyRealCalendar => 'Skutečný kalendář';
   @override

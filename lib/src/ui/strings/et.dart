@@ -6496,8 +6496,6 @@ final class EstonianStrings extends Strings {
   @override
   String get manuscriptList => 'Loend';
   @override
-  String get manuscriptFilter => 'Filtreeri stseene';
-  @override
   String get manuscriptOrder => 'Järjesta';
   @override
   String get manuscriptGroup => 'Rühmita';
@@ -6507,10 +6505,6 @@ final class EstonianStrings extends Strings {
   String get manuscriptChapter => 'Peatükk';
   @override
   String get manuscriptWords => 'Sõnad';
-  @override
-  String get manuscriptAddScene => 'Lisa stseen';
-  @override
-  String get manuscriptSceneHint => 'Stseeni pealkiri';
   @override
   String get manuscriptAddChapter => 'Lisa peatükk';
   @override
@@ -6523,7 +6517,7 @@ final class EstonianStrings extends Strings {
   String get manuscriptNotPlaced => 'Paigutamata';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Projekti stseenid, mida ükski peatükk ei nimeta';
+      'Projekti märkmed, mida ükski peatükk ei nimeta';
   @override
   String get showManuscriptTooltip => 'Näita käsikirja';
   @override
@@ -6535,7 +6529,7 @@ final class EstonianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Tavaline märge';
   @override
-  String get whiteboardLayOutScenes => 'Paiguta stseenid peatükkide kaupa';
+  String get whiteboardLayOutScenes => 'Paiguta peatükkide kaupa';
   @override
   String get overviewLast => 'Jätka siit';
   @override
@@ -6579,13 +6573,13 @@ final class EstonianStrings extends Strings {
   @override
   String get overviewMisplaced => 'Osa iseendast või projektist, mida pole';
   @override
-  String get overviewLoose => 'Stseenid väljaspool peatükke';
+  String get overviewLoose => 'Märkmed väljaspool peatükke';
   @override
   String get overviewAlone => 'Tegelased ilma stseenita';
   @override
-  String get manuscriptSceneTitles => 'Stseenide pealkirjad';
+  String get manuscriptSceneTitles => 'Märkmete pealkirjad';
   @override
-  String get manuscriptGone => 'Stseenid ilma märkmeta';
+  String get manuscriptGone => 'Märkmed, mida enam pole';
   @override
   String get storyRealCalendar => 'Päris kalender';
   @override

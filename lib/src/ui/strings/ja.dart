@@ -6000,8 +6000,6 @@ final class JapaneseStrings extends Strings {
   @override
   String get manuscriptList => '一覧';
   @override
-  String get manuscriptFilter => 'シーンを絞り込む';
-  @override
   String get manuscriptOrder => '並べ替え';
   @override
   String get manuscriptGroup => 'グループ化';
@@ -6011,10 +6009,6 @@ final class JapaneseStrings extends Strings {
   String get manuscriptChapter => '章';
   @override
   String get manuscriptWords => '語数';
-  @override
-  String get manuscriptAddScene => 'シーンを追加';
-  @override
-  String get manuscriptSceneHint => 'シーンの題名';
   @override
   String get manuscriptAddChapter => '章を追加';
   @override
@@ -6026,7 +6020,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get manuscriptNotPlaced => '未配置';
   @override
-  String get manuscriptNotPlacedAbout => 'どの章にも入っていないプロジェクトのシーン';
+  String get manuscriptNotPlacedAbout => 'どの章にも入っていないプロジェクトのノート';
   @override
   String get showManuscriptTooltip => '原稿を表示';
   @override
@@ -6038,7 +6032,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get whiteboardPlainNote => '通常のノート';
   @override
-  String get whiteboardLayOutScenes => 'シーンを章ごとに並べる';
+  String get whiteboardLayOutScenes => '章ごとに並べる';
   @override
   String get overviewLast => 'ここから続ける';
   @override
@@ -6080,13 +6074,13 @@ final class JapaneseStrings extends Strings {
   @override
   String get overviewMisplaced => '自分自身、または存在しないプロジェクトに属しています';
   @override
-  String get overviewLoose => '章に入っていないシーン';
+  String get overviewLoose => '章に入っていないノート';
   @override
   String get overviewAlone => 'シーンに登場しない人物';
   @override
-  String get manuscriptSceneTitles => 'シーンの見出し';
+  String get manuscriptSceneTitles => 'ノートの見出し';
   @override
-  String get manuscriptGone => 'ノートがないシーン';
+  String get manuscriptGone => 'なくなったノート';
   @override
   String get storyRealCalendar => '実際の暦';
   @override

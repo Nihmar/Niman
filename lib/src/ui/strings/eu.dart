@@ -6649,8 +6649,6 @@ final class BasqueStrings extends Strings {
   @override
   String get manuscriptList => 'Zerrenda';
   @override
-  String get manuscriptFilter => 'Iragazi eszenak';
-  @override
   String get manuscriptOrder => 'Ordenatu honela';
   @override
   String get manuscriptGroup => 'Taldekatu honela';
@@ -6660,10 +6658,6 @@ final class BasqueStrings extends Strings {
   String get manuscriptChapter => 'Kapitulua';
   @override
   String get manuscriptWords => 'Hitzak';
-  @override
-  String get manuscriptAddScene => 'Gehitu eszena';
-  @override
-  String get manuscriptSceneHint => 'Eszenaren izenburua';
   @override
   String get manuscriptAddChapter => 'Gehitu kapitulua';
   @override
@@ -6676,7 +6670,7 @@ final class BasqueStrings extends Strings {
   String get manuscriptNotPlaced => 'Kokatu gabe';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Inongo kapitulutan ageri ez diren proiektuko eszenak';
+      'Inongo kapitulutan ageri ez diren proiektuko oharrak';
   @override
   String get showManuscriptTooltip => 'Erakutsi eskuizkribua';
   @override
@@ -6688,7 +6682,7 @@ final class BasqueStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Ohar arrunta';
   @override
-  String get whiteboardLayOutScenes => 'Antolatu eszenak kapituluka';
+  String get whiteboardLayOutScenes => 'Antolatu kapituluka';
   @override
   String get overviewLast => 'Jarraitu hemendik';
   @override
@@ -6733,13 +6727,13 @@ final class BasqueStrings extends Strings {
   String get overviewMisplaced =>
       'Bere buruaren zati, edo ez dagoen proiektu batena';
   @override
-  String get overviewLoose => 'Kapitulurik gabeko eszenak';
+  String get overviewLoose => 'Kapitulurik gabeko oharrak';
   @override
   String get overviewAlone => 'Eszenarik gabeko pertsonaiak';
   @override
-  String get manuscriptSceneTitles => 'Eszenen izenburuak';
+  String get manuscriptSceneTitles => 'Oharren izenburuak';
   @override
-  String get manuscriptGone => 'Oharrik gabeko eszenak';
+  String get manuscriptGone => 'Jada ez dauden oharrak';
   @override
   String get storyRealCalendar => 'Benetako egutegia';
   @override

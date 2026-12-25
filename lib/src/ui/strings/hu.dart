@@ -6583,8 +6583,6 @@ final class HungarianStrings extends Strings {
   @override
   String get manuscriptList => 'Lista';
   @override
-  String get manuscriptFilter => 'Jelenetek szűrése';
-  @override
   String get manuscriptOrder => 'Rendezés';
   @override
   String get manuscriptGroup => 'Csoportosítás';
@@ -6594,10 +6592,6 @@ final class HungarianStrings extends Strings {
   String get manuscriptChapter => 'Fejezet';
   @override
   String get manuscriptWords => 'Szavak';
-  @override
-  String get manuscriptAddScene => 'Jelenet hozzáadása';
-  @override
-  String get manuscriptSceneHint => 'A jelenet címe';
   @override
   String get manuscriptAddChapter => 'Fejezet hozzáadása';
   @override
@@ -6610,7 +6604,7 @@ final class HungarianStrings extends Strings {
   String get manuscriptNotPlaced => 'Nincs elhelyezve';
   @override
   String get manuscriptNotPlacedAbout =>
-      'A projekt jelenetei, amelyeket egy fejezet sem nevez meg';
+      'A projekt jegyzetei, amelyeket egy fejezet sem nevez meg';
   @override
   String get showManuscriptTooltip => 'A kézirat megjelenítése';
   @override
@@ -6622,7 +6616,7 @@ final class HungarianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Egyszerű jegyzet';
   @override
-  String get whiteboardLayOutScenes => 'Jelenetek elrendezése fejezetenként';
+  String get whiteboardLayOutScenes => 'Elrendezés fejezetenként';
   @override
   String get overviewLast => 'Folytatás innen';
   @override
@@ -6666,13 +6660,13 @@ final class HungarianStrings extends Strings {
   @override
   String get overviewMisplaced => 'Önmaga vagy egy nem létező projekt része';
   @override
-  String get overviewLoose => 'Jelenetek fejezet nélkül';
+  String get overviewLoose => 'Jegyzetek fejezet nélkül';
   @override
   String get overviewAlone => 'Szereplők jelenet nélkül';
   @override
-  String get manuscriptSceneTitles => 'Jelenetek címei';
+  String get manuscriptSceneTitles => 'Jegyzetek címei';
   @override
-  String get manuscriptGone => 'Jelenetek jegyzet nélkül';
+  String get manuscriptGone => 'Már nem létező jegyzetek';
   @override
   String get storyRealCalendar => 'Valódi naptár';
   @override

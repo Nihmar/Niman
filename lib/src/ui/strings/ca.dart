@@ -6669,8 +6669,6 @@ final class CatalanStrings extends Strings {
   @override
   String get manuscriptList => 'Llista';
   @override
-  String get manuscriptFilter => 'Filtra les escenes';
-  @override
   String get manuscriptOrder => 'Ordena per';
   @override
   String get manuscriptGroup => 'Agrupa per';
@@ -6680,10 +6678,6 @@ final class CatalanStrings extends Strings {
   String get manuscriptChapter => 'Capítol';
   @override
   String get manuscriptWords => 'Paraules';
-  @override
-  String get manuscriptAddScene => 'Afegeix una escena';
-  @override
-  String get manuscriptSceneHint => "Títol de l'escena";
   @override
   String get manuscriptAddChapter => 'Afegeix un capítol';
   @override
@@ -6696,7 +6690,7 @@ final class CatalanStrings extends Strings {
   String get manuscriptNotPlaced => 'Sense col·locar';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Escenes del projecte que cap capítol anomena';
+      'Notes del projecte que cap capítol anomena';
   @override
   String get showManuscriptTooltip => 'Mostra el manuscrit';
   @override
@@ -6708,7 +6702,7 @@ final class CatalanStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Nota simple';
   @override
-  String get whiteboardLayOutScenes => 'Disposa les escenes per capítol';
+  String get whiteboardLayOutScenes => 'Disposa per capítol';
   @override
   String get overviewLast => "Continua des d'aquí";
   @override
@@ -6753,13 +6747,13 @@ final class CatalanStrings extends Strings {
   String get overviewMisplaced =>
       "Part de si mateix, o d'un projecte que no hi és";
   @override
-  String get overviewLoose => 'Escenes fora dels capítols';
+  String get overviewLoose => 'Notes fora dels capítols';
   @override
   String get overviewAlone => 'Personatges sense escena';
   @override
-  String get manuscriptSceneTitles => 'Títols de les escenes';
+  String get manuscriptSceneTitles => 'Títols de les notes';
   @override
-  String get manuscriptGone => 'Escenes sense nota';
+  String get manuscriptGone => 'Notes que ja no hi són';
   @override
   String get storyRealCalendar => 'Calendari real';
   @override

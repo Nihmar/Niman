@@ -3477,14 +3477,11 @@ abstract base class Strings {
   /// (#1592).
   String get manuscriptColumns;
   String get manuscriptList;
-  String get manuscriptFilter;
   String get manuscriptOrder;
   String get manuscriptGroup;
   String get manuscriptNoGroup;
   String get manuscriptChapter;
   String get manuscriptWords;
-  String get manuscriptAddScene;
-  String get manuscriptSceneHint;
   String get manuscriptAddChapter;
   String get manuscriptChapterHint;
   String get manuscriptDeleteChapter;

@@ -6628,8 +6628,6 @@ final class BosnianStrings extends Strings {
   @override
   String get manuscriptList => 'Lista';
   @override
-  String get manuscriptFilter => 'Filtriraj scene';
-  @override
   String get manuscriptOrder => 'Poredaj po';
   @override
   String get manuscriptGroup => 'Grupiraj po';
@@ -6639,10 +6637,6 @@ final class BosnianStrings extends Strings {
   String get manuscriptChapter => 'Poglavlje';
   @override
   String get manuscriptWords => 'Riječi';
-  @override
-  String get manuscriptAddScene => 'Dodaj scenu';
-  @override
-  String get manuscriptSceneHint => 'Naslov scene';
   @override
   String get manuscriptAddChapter => 'Dodaj poglavlje';
   @override
@@ -6655,7 +6649,7 @@ final class BosnianStrings extends Strings {
   String get manuscriptNotPlaced => 'Neraspoređene';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Scene projekta koje ne navodi nijedno poglavlje';
+      'Bilješke projekta koje ne navodi nijedno poglavlje';
   @override
   String get showManuscriptTooltip => 'Prikaži rukopis';
   @override
@@ -6667,7 +6661,7 @@ final class BosnianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Obična bilješka';
   @override
-  String get whiteboardLayOutScenes => 'Rasporedi scene po poglavljima';
+  String get whiteboardLayOutScenes => 'Rasporedi po poglavljima';
   @override
   String get overviewLast => 'Nastavi odavde';
   @override
@@ -6711,13 +6705,13 @@ final class BosnianStrings extends Strings {
   @override
   String get overviewMisplaced => 'Dio samog sebe ili projekta kojeg nema';
   @override
-  String get overviewLoose => 'Scene izvan poglavlja';
+  String get overviewLoose => 'Bilješke izvan poglavlja';
   @override
   String get overviewAlone => 'Likovi bez scene';
   @override
-  String get manuscriptSceneTitles => 'Naslovi scena';
+  String get manuscriptSceneTitles => 'Naslovi bilješki';
   @override
-  String get manuscriptGone => 'Scene bez bilješke';
+  String get manuscriptGone => 'Bilješke kojih više nema';
   @override
   String get storyRealCalendar => 'Stvarni kalendar';
   @override

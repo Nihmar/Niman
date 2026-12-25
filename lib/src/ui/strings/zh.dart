@@ -5876,8 +5876,6 @@ final class ChineseStrings extends Strings {
   @override
   String get manuscriptList => '列表';
   @override
-  String get manuscriptFilter => '筛选场景';
-  @override
   String get manuscriptOrder => '排序方式';
   @override
   String get manuscriptGroup => '分组方式';
@@ -5887,10 +5885,6 @@ final class ChineseStrings extends Strings {
   String get manuscriptChapter => '章';
   @override
   String get manuscriptWords => '字数';
-  @override
-  String get manuscriptAddScene => '添加场景';
-  @override
-  String get manuscriptSceneHint => '场景标题';
   @override
   String get manuscriptAddChapter => '添加章';
   @override
@@ -5902,7 +5896,7 @@ final class ChineseStrings extends Strings {
   @override
   String get manuscriptNotPlaced => '未安排';
   @override
-  String get manuscriptNotPlacedAbout => '项目中没有任何章提到的场景';
+  String get manuscriptNotPlacedAbout => '项目中没有任何章提到的笔记';
   @override
   String get showManuscriptTooltip => '显示书稿';
   @override
@@ -5914,7 +5908,7 @@ final class ChineseStrings extends Strings {
   @override
   String get whiteboardPlainNote => '普通笔记';
   @override
-  String get whiteboardLayOutScenes => '按章排列场景';
+  String get whiteboardLayOutScenes => '按章排列';
   @override
   String get overviewLast => '从这里继续';
   @override
@@ -5956,13 +5950,13 @@ final class ChineseStrings extends Strings {
   @override
   String get overviewMisplaced => '属于自身，或属于不存在的项目';
   @override
-  String get overviewLoose => '未归入章的场景';
+  String get overviewLoose => '未归入章的笔记';
   @override
   String get overviewAlone => '未出场的人物';
   @override
-  String get manuscriptSceneTitles => '场景标题';
+  String get manuscriptSceneTitles => '笔记标题';
   @override
-  String get manuscriptGone => '笔记已不存在的场景';
+  String get manuscriptGone => '已不存在的笔记';
   @override
   String get storyRealCalendar => '真实历法';
   @override

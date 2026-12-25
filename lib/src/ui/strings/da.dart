@@ -6537,8 +6537,6 @@ final class DanishStrings extends Strings {
   @override
   String get manuscriptList => 'Liste';
   @override
-  String get manuscriptFilter => 'Filtrer scenerne';
-  @override
   String get manuscriptOrder => 'Sortér efter';
   @override
   String get manuscriptGroup => 'Gruppér efter';
@@ -6548,10 +6546,6 @@ final class DanishStrings extends Strings {
   String get manuscriptChapter => 'Kapitel';
   @override
   String get manuscriptWords => 'Ord';
-  @override
-  String get manuscriptAddScene => 'Tilføj en scene';
-  @override
-  String get manuscriptSceneHint => 'Scenens titel';
   @override
   String get manuscriptAddChapter => 'Tilføj et kapitel';
   @override
@@ -6564,7 +6558,7 @@ final class DanishStrings extends Strings {
   String get manuscriptNotPlaced => 'Ikke placeret';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Scener i projektet, som intet kapitel nævner';
+      'Noter i projektet, som intet kapitel nævner';
   @override
   String get showManuscriptTooltip => 'Vis manuskriptet';
   @override
@@ -6576,7 +6570,7 @@ final class DanishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Almindelig note';
   @override
-  String get whiteboardLayOutScenes => 'Læg scenerne ud efter kapitel';
+  String get whiteboardLayOutScenes => 'Læg ud efter kapitel';
   @override
   String get overviewLast => 'Fortsæt herfra';
   @override
@@ -6621,13 +6615,13 @@ final class DanishStrings extends Strings {
   String get overviewMisplaced =>
       'Del af sig selv eller af et projekt, der ikke findes';
   @override
-  String get overviewLoose => 'Scener uden for kapitlerne';
+  String get overviewLoose => 'Noter uden for kapitlerne';
   @override
   String get overviewAlone => 'Figurer uden scene';
   @override
-  String get manuscriptSceneTitles => 'Scenetitler';
+  String get manuscriptSceneTitles => 'Notetitler';
   @override
-  String get manuscriptGone => 'Scener uden note';
+  String get manuscriptGone => 'Noter, der ikke findes mere';
   @override
   String get storyRealCalendar => 'Rigtig kalender';
   @override

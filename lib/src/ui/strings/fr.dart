@@ -6771,8 +6771,6 @@ final class FrenchStrings extends Strings {
   @override
   String get manuscriptList => 'Liste';
   @override
-  String get manuscriptFilter => 'Filtrer les scènes';
-  @override
   String get manuscriptOrder => 'Trier par';
   @override
   String get manuscriptGroup => 'Grouper par';
@@ -6782,10 +6780,6 @@ final class FrenchStrings extends Strings {
   String get manuscriptChapter => 'Chapitre';
   @override
   String get manuscriptWords => 'Mots';
-  @override
-  String get manuscriptAddScene => 'Ajouter une scène';
-  @override
-  String get manuscriptSceneHint => 'Titre de la scène';
   @override
   String get manuscriptAddChapter => 'Ajouter un chapitre';
   @override
@@ -6798,7 +6792,7 @@ final class FrenchStrings extends Strings {
   String get manuscriptNotPlaced => 'Non placées';
   @override
   String get manuscriptNotPlacedAbout =>
-      "Scènes du projet qu'aucun chapitre ne nomme";
+      "Notes du projet qu'aucun chapitre ne nomme";
   @override
   String get showManuscriptTooltip => 'Afficher le manuscrit';
   @override
@@ -6810,7 +6804,7 @@ final class FrenchStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Note simple';
   @override
-  String get whiteboardLayOutScenes => 'Disposer les scènes par chapitre';
+  String get whiteboardLayOutScenes => 'Disposer par chapitre';
   @override
   String get overviewLast => 'Reprendre ici';
   @override
@@ -6855,13 +6849,13 @@ final class FrenchStrings extends Strings {
   String get overviewMisplaced =>
       "Fait partie de lui-même, ou d'un projet qui n'existe pas";
   @override
-  String get overviewLoose => 'Scènes hors chapitre';
+  String get overviewLoose => 'Notes hors chapitre';
   @override
   String get overviewAlone => 'Personnages sans scène';
   @override
-  String get manuscriptSceneTitles => 'Titres des scènes';
+  String get manuscriptSceneTitles => 'Titres des notes';
   @override
-  String get manuscriptGone => 'Scènes sans note';
+  String get manuscriptGone => 'Notes disparues';
   @override
   String get storyRealCalendar => 'Calendrier réel';
   @override

@@ -6665,8 +6665,6 @@ final class DutchStrings extends Strings {
   @override
   String get manuscriptList => 'Lijst';
   @override
-  String get manuscriptFilter => 'Scènes filteren';
-  @override
   String get manuscriptOrder => 'Sorteren op';
   @override
   String get manuscriptGroup => 'Groeperen op';
@@ -6676,10 +6674,6 @@ final class DutchStrings extends Strings {
   String get manuscriptChapter => 'Hoofdstuk';
   @override
   String get manuscriptWords => 'Woorden';
-  @override
-  String get manuscriptAddScene => 'Scène toevoegen';
-  @override
-  String get manuscriptSceneHint => 'Titel van de scène';
   @override
   String get manuscriptAddChapter => 'Hoofdstuk toevoegen';
   @override
@@ -6692,7 +6686,7 @@ final class DutchStrings extends Strings {
   String get manuscriptNotPlaced => 'Niet geplaatst';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Scènes van het project die in geen hoofdstuk staan';
+      'Notities van het project die in geen hoofdstuk staan';
   @override
   String get showManuscriptTooltip => 'Manuscript tonen';
   @override
@@ -6704,7 +6698,7 @@ final class DutchStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Gewone notitie';
   @override
-  String get whiteboardLayOutScenes => 'Scènes per hoofdstuk indelen';
+  String get whiteboardLayOutScenes => 'Per hoofdstuk indelen';
   @override
   String get overviewLast => 'Hier verdergaan';
   @override
@@ -6749,13 +6743,13 @@ final class DutchStrings extends Strings {
   String get overviewMisplaced =>
       'Deel van zichzelf, of van een project dat er niet is';
   @override
-  String get overviewLoose => 'Scènes in geen hoofdstuk';
+  String get overviewLoose => 'Notities in geen hoofdstuk';
   @override
   String get overviewAlone => 'Personages in geen scène';
   @override
-  String get manuscriptSceneTitles => 'Scènetitels';
+  String get manuscriptSceneTitles => 'Notitietitels';
   @override
-  String get manuscriptGone => 'Scènes zonder notitie';
+  String get manuscriptGone => 'Notities die er niet meer zijn';
   @override
   String get storyRealCalendar => 'Echte kalender';
   @override

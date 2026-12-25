@@ -6604,8 +6604,6 @@ final class FinnishStrings extends Strings {
   @override
   String get manuscriptList => 'Luettelo';
   @override
-  String get manuscriptFilter => 'Suodata kohtauksia';
-  @override
   String get manuscriptOrder => 'Järjestä';
   @override
   String get manuscriptGroup => 'Ryhmittele';
@@ -6615,10 +6613,6 @@ final class FinnishStrings extends Strings {
   String get manuscriptChapter => 'Luku';
   @override
   String get manuscriptWords => 'Sanat';
-  @override
-  String get manuscriptAddScene => 'Lisää kohtaus';
-  @override
-  String get manuscriptSceneHint => 'Kohtauksen otsikko';
   @override
   String get manuscriptAddChapter => 'Lisää luku';
   @override
@@ -6631,7 +6625,7 @@ final class FinnishStrings extends Strings {
   String get manuscriptNotPlaced => 'Sijoittamatta';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Projektin kohtaukset, joita mikään luku ei mainitse';
+      'Projektin muistiinpanot, joita mikään luku ei mainitse';
   @override
   String get showManuscriptTooltip => 'Näytä käsikirjoitus';
   @override
@@ -6643,7 +6637,7 @@ final class FinnishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Tavallinen muistiinpano';
   @override
-  String get whiteboardLayOutScenes => 'Asettele kohtaukset luvuittain';
+  String get whiteboardLayOutScenes => 'Asettele luvuittain';
   @override
   String get overviewLast => 'Jatka tästä';
   @override
@@ -6688,13 +6682,13 @@ final class FinnishStrings extends Strings {
   @override
   String get overviewMisplaced => 'Osa itseään tai projektia, jota ei ole';
   @override
-  String get overviewLoose => 'Kohtaukset ilman lukua';
+  String get overviewLoose => 'Muistiinpanot ilman lukua';
   @override
   String get overviewAlone => 'Hahmot ilman kohtausta';
   @override
-  String get manuscriptSceneTitles => 'Kohtausten otsikot';
+  String get manuscriptSceneTitles => 'Muistiinpanojen otsikot';
   @override
-  String get manuscriptGone => 'Kohtaukset ilman muistiinpanoa';
+  String get manuscriptGone => 'Kadonneet muistiinpanot';
   @override
   String get storyRealCalendar => 'Todellinen kalenteri';
   @override

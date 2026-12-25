@@ -481,7 +481,7 @@ moves it and deletes it.
 What a scene says of itself is what its type declares with `show: list` or
 `show: timeline`; the words of each chapter and of the book are added up.
 
-- **Add a scene**, in a chapter, makes the note from the scene template, in the
+- **New note**, in a chapter, makes the note from the scene template, in the
   folder the template names, and its line in the chapter.
 - **Not placed** lists the scenes of the project that no chapter names. Drag one
   into a chapter, or pick the chapter from its **+**.
@@ -507,7 +507,7 @@ file, named as the project. What you read and what you convert are the same text
 - The title, the author, the language and the cover are those of the
   [project note](#the-project-note): the keys are the ones of
   [any book you make](export.md).
-- The names of the scenes are not in the book. The button **Scene titles**, in
+- The names of the scenes are not in the book. The button **Note titles**, in
   *Read*, puts them in, and writes `scene_titles: true` in the Manuscript.
 - A heading inside a scene goes under its chapter; the footnotes of two scenes
   do not mix; pictures and links beside a scene are found from the book.

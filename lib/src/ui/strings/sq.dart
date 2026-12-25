@@ -6603,8 +6603,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get manuscriptList => 'Listë';
   @override
-  String get manuscriptFilter => 'Filtro skenat';
-  @override
   String get manuscriptOrder => 'Rendit sipas';
   @override
   String get manuscriptGroup => 'Grupo sipas';
@@ -6614,10 +6612,6 @@ final class AlbanianStrings extends Strings {
   String get manuscriptChapter => 'Kapitull';
   @override
   String get manuscriptWords => 'Fjalë';
-  @override
-  String get manuscriptAddScene => 'Shto një skenë';
-  @override
-  String get manuscriptSceneHint => 'Titulli i skenës';
   @override
   String get manuscriptAddChapter => 'Shto një kapitull';
   @override
@@ -6630,7 +6624,7 @@ final class AlbanianStrings extends Strings {
   String get manuscriptNotPlaced => 'Të pavendosura';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Skena të projektit që asnjë kapitull nuk i përmend';
+      'Shënime të projektit që asnjë kapitull nuk i përmend';
   @override
   String get showManuscriptTooltip => 'Shfaq dorëshkrimin';
   @override
@@ -6642,7 +6636,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Shënim i thjeshtë';
   @override
-  String get whiteboardLayOutScenes => 'Rendit skenat sipas kapitujve';
+  String get whiteboardLayOutScenes => 'Rendit sipas kapitujve';
   @override
   String get overviewLast => 'Vazhdo nga këtu';
   @override
@@ -6686,13 +6680,13 @@ final class AlbanianStrings extends Strings {
   String get overviewMisplaced =>
       'Pjesë e vetvetes, ose e një projekti që nuk ekziston';
   @override
-  String get overviewLoose => 'Skena jashtë kapitujve';
+  String get overviewLoose => 'Shënime jashtë kapitujve';
   @override
   String get overviewAlone => 'Personazhe pa skenë';
   @override
-  String get manuscriptSceneTitles => 'Titujt e skenave';
+  String get manuscriptSceneTitles => 'Titujt e shënimeve';
   @override
-  String get manuscriptGone => 'Skena pa shënim';
+  String get manuscriptGone => 'Shënime që nuk janë më';
   @override
   String get storyRealCalendar => 'Kalendar real';
   @override

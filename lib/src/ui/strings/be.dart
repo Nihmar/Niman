@@ -6640,8 +6640,6 @@ final class BelarusianStrings extends Strings {
   @override
   String get manuscriptList => 'Спіс';
   @override
-  String get manuscriptFilter => 'Фільтраваць сцэны';
-  @override
   String get manuscriptOrder => 'Упарадкаваць па';
   @override
   String get manuscriptGroup => 'Групаваць па';
@@ -6651,10 +6649,6 @@ final class BelarusianStrings extends Strings {
   String get manuscriptChapter => 'Раздзел';
   @override
   String get manuscriptWords => 'Словы';
-  @override
-  String get manuscriptAddScene => 'Дадаць сцэну';
-  @override
-  String get manuscriptSceneHint => 'Назва сцэны';
   @override
   String get manuscriptAddChapter => 'Дадаць раздзел';
   @override
@@ -6667,7 +6661,7 @@ final class BelarusianStrings extends Strings {
   String get manuscriptNotPlaced => 'Не размешчаныя';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Сцэны праекта, якіх не называе ніводны раздзел';
+      'Нататкі праекта, якіх не называе ніводны раздзел';
   @override
   String get showManuscriptTooltip => 'Паказаць рукапіс';
   @override
@@ -6679,7 +6673,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Звычайная заўвага';
   @override
-  String get whiteboardLayOutScenes => 'Раскласці сцэны па раздзелах';
+  String get whiteboardLayOutScenes => 'Раскласці па раздзелах';
   @override
   String get overviewLast => 'Працягнуць адсюль';
   @override
@@ -6723,13 +6717,13 @@ final class BelarusianStrings extends Strings {
   @override
   String get overviewMisplaced => 'Частка самога сябе або праекта, якога няма';
   @override
-  String get overviewLoose => 'Сцэны па-за раздзеламі';
+  String get overviewLoose => 'Нататкі па-за раздзеламі';
   @override
   String get overviewAlone => 'Персанажы без сцэн';
   @override
-  String get manuscriptSceneTitles => 'Назвы сцэн';
+  String get manuscriptSceneTitles => 'Назвы нататак';
   @override
-  String get manuscriptGone => 'Сцэны без нататкі';
+  String get manuscriptGone => 'Нататкі, якіх ужо няма';
   @override
   String get storyRealCalendar => 'Сапраўдны каляндар';
   @override

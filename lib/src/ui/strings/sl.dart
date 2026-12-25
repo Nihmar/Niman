@@ -6588,8 +6588,6 @@ final class SlovenianStrings extends Strings {
   @override
   String get manuscriptList => 'Seznam';
   @override
-  String get manuscriptFilter => 'Filtriraj prizore';
-  @override
   String get manuscriptOrder => 'Razvrsti po';
   @override
   String get manuscriptGroup => 'Združi po';
@@ -6599,10 +6597,6 @@ final class SlovenianStrings extends Strings {
   String get manuscriptChapter => 'Poglavje';
   @override
   String get manuscriptWords => 'Besede';
-  @override
-  String get manuscriptAddScene => 'Dodaj prizor';
-  @override
-  String get manuscriptSceneHint => 'Naslov prizora';
   @override
   String get manuscriptAddChapter => 'Dodaj poglavje';
   @override
@@ -6615,7 +6609,7 @@ final class SlovenianStrings extends Strings {
   String get manuscriptNotPlaced => 'Neumeščeni';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Prizori projekta, ki jih ne navaja nobeno poglavje';
+      'Zapiski projekta, ki jih ne navaja nobeno poglavje';
   @override
   String get showManuscriptTooltip => 'Pokaži rokopis';
   @override
@@ -6627,7 +6621,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Navadna opomba';
   @override
-  String get whiteboardLayOutScenes => 'Razporedi prizore po poglavjih';
+  String get whiteboardLayOutScenes => 'Razporedi po poglavjih';
   @override
   String get overviewLast => 'Nadaljuj od tukaj';
   @override
@@ -6671,13 +6665,13 @@ final class SlovenianStrings extends Strings {
   @override
   String get overviewMisplaced => 'Del samega sebe ali projekta, ki ga ni';
   @override
-  String get overviewLoose => 'Prizori zunaj poglavij';
+  String get overviewLoose => 'Zapiski zunaj poglavij';
   @override
   String get overviewAlone => 'Liki brez prizora';
   @override
-  String get manuscriptSceneTitles => 'Naslovi prizorov';
+  String get manuscriptSceneTitles => 'Naslovi zapiskov';
   @override
-  String get manuscriptGone => 'Prizori brez zapiska';
+  String get manuscriptGone => 'Zapiski, ki jih ni več';
   @override
   String get storyRealCalendar => 'Pravi koledar';
   @override

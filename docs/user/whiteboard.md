@@ -164,7 +164,7 @@ A whiteboard anywhere in the folder of a [project](projects.md) is one of its
 whiteboards. **Whiteboards**, in the project's bar, lists them and makes new
 ones, in a *Whiteboards* folder of the project's.
 
-**Lay out the scenes by chapter**, in the same list, makes a whiteboard from the
+**Lay out by chapter**, in the same list, makes a whiteboard from the
 [Manuscript](projects.md#the-manuscript): a group for each chapter with its
 scenes, and one around the chapters of a part. It is a picture of the book as it
 is at that moment: moving a card there does not move the scene in the book, and

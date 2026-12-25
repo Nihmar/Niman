@@ -240,7 +240,7 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
       [
         if (overview.statuses.any((status) => status.count > 0))
           OverviewCard(
-            title: '${AppStrings.novelScenes} · ${overview.status!.label}',
+            title: '${overview.scenesName} · ${overview.status!.label}',
             child: OverviewStatuses(overview: overview),
           ),
         if (overview.characters.isNotEmpty)

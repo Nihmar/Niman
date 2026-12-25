@@ -6711,8 +6711,6 @@ final class GermanStrings extends Strings {
   @override
   String get manuscriptList => 'Liste';
   @override
-  String get manuscriptFilter => 'Szenen filtern';
-  @override
   String get manuscriptOrder => 'Sortieren nach';
   @override
   String get manuscriptGroup => 'Gruppieren nach';
@@ -6722,10 +6720,6 @@ final class GermanStrings extends Strings {
   String get manuscriptChapter => 'Kapitel';
   @override
   String get manuscriptWords => 'Wörter';
-  @override
-  String get manuscriptAddScene => 'Szene hinzufügen';
-  @override
-  String get manuscriptSceneHint => 'Titel der Szene';
   @override
   String get manuscriptAddChapter => 'Kapitel hinzufügen';
   @override
@@ -6738,7 +6732,7 @@ final class GermanStrings extends Strings {
   String get manuscriptNotPlaced => 'Nicht eingeordnet';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Szenen des Projekts, die kein Kapitel nennt';
+      'Notizen des Projekts, die kein Kapitel nennt';
   @override
   String get showManuscriptTooltip => 'Manuskript zeigen';
   @override
@@ -6750,7 +6744,7 @@ final class GermanStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Einfache Notiz';
   @override
-  String get whiteboardLayOutScenes => 'Szenen nach Kapiteln anordnen';
+  String get whiteboardLayOutScenes => 'Nach Kapiteln anordnen';
   @override
   String get overviewLast => 'Hier weitermachen';
   @override
@@ -6795,13 +6789,13 @@ final class GermanStrings extends Strings {
   String get overviewMisplaced =>
       'Teil von sich selbst oder von einem Projekt, das es nicht gibt';
   @override
-  String get overviewLoose => 'Szenen in keinem Kapitel';
+  String get overviewLoose => 'Notizen in keinem Kapitel';
   @override
   String get overviewAlone => 'Figuren in keiner Szene';
   @override
-  String get manuscriptSceneTitles => 'Szenentitel';
+  String get manuscriptSceneTitles => 'Notiztitel';
   @override
-  String get manuscriptGone => 'Szenen ohne Notiz';
+  String get manuscriptGone => 'Notizen, die es nicht mehr gibt';
   @override
   String get storyRealCalendar => 'Realer Kalender';
   @override
