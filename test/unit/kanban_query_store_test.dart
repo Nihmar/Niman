@@ -63,6 +63,16 @@ void main() {
     expect(session.saves.single.$2, '---\nstatus: Done\n---\nBody\n');
   });
 
+  test('an edit saved while the card is moved is kept', () async {
+    session.afterNextRead = () =>
+        session.saveNote('Card.md', '---\nstatus: To do\n---\nBody, edited\n');
+    await store().setField('Card.md', 'status', 'Done');
+    expect(
+      await session.readNote('Card.md'),
+      '---\nstatus: Done\n---\nBody, edited\n',
+    );
+  });
+
   test('the history keeps what it replaces: a session of its own', () async {
     await store().setField('Card.md', 'status', 'Doing');
     await store().setField('Card.md', 'status', 'Done');

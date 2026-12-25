@@ -581,6 +581,23 @@ final class NoteOps implements NoteOperations {
   }
 
   @override
+  Future<bool> editNote(
+    String path,
+    FutureOr<String?> Function(String text) change, {
+    int? editSession,
+  }) async {
+    final saved = await writer.rewrite(
+      path,
+      change,
+      read: readNote,
+      editSession: editSession,
+    );
+    if (saved == null) return false;
+    _hint(path, SyncOpKind.changed);
+    return true;
+  }
+
+  @override
   Future<bool> tidyNote(String path, {Set<LintRule>? rules}) async {
     final changed = await writer.tidy(path, rules: rules);
     if (changed) _hint(path, SyncOpKind.changed);

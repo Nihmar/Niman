@@ -39,6 +39,7 @@ void main() {
   late OpenAudioNotes open;
   late Map<String, String> files;
   late AudioTranscriptWriter writer;
+  String? whileEdited;
   const note = 'library/voice.md';
   const head = '---\ntype: audio\n---\n';
 
@@ -73,12 +74,24 @@ void main() {
       },
     );
     open = OpenAudioNotes();
+    whileEdited = null;
     files = {note: '$head![](assets/a.wav)\n> vecchia\n'};
     writer = AudioTranscriptWriter(
       queue: queue,
       open: open,
-      read: (path) async => files[path],
-      save: (path, text) async => files[path] = text,
+      edit: (path, change) async {
+        final text = files[path];
+        if (text == null) return;
+        final next = change(text);
+        if (whileEdited case final edited?) {
+          // Saved by somebody before the change was written: asked again.
+          whileEdited = null;
+          files[path] = edited;
+          if (change(edited) case final again?) files[path] = again;
+        } else if (next != null) {
+          files[path] = next;
+        }
+      },
     )..start();
   });
 
@@ -117,6 +130,18 @@ void main() {
     await writer.idle;
 
     expect(files[note], '$head![](assets/a.wav)\n> vecchia\n> \n> nuova\n');
+    expect(queue.jobs, isEmpty);
+  });
+
+  test('one whose clip goes while it is written says nothing', () async {
+    whileEdited = '${head}No clip.\n';
+    enqueue();
+    await until(() => transcriber.pending.length == 1);
+    transcriber.pending.single.complete('nuova');
+    await until(() => whileEdited == null);
+    await writer.idle;
+
+    expect(files[note], '${head}No clip.\n');
     expect(queue.jobs, isEmpty);
   });
 

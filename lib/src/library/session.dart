@@ -1,3 +1,4 @@
+import 'dart:async' show FutureOr;
 import 'dart:io' show File;
 
 import 'package:flutter/foundation.dart';
@@ -215,6 +216,21 @@ abstract interface class NoteOperations {
     NoteReferences? references,
     DiskStamp? expected,
     bool mustExist = false,
+  });
+
+  /// Replaces the text of the note at [path] with what [change] makes of it:
+  /// how a write that starts from the note's text is made, rather than
+  /// [readNote] and then [saveNote], which writes over an edit saved between
+  /// the two. Null from [change], or the same text, writes nothing; answers
+  /// whether the note was written.
+  ///
+  /// [change] is asked again, about the new text, when the note was saved
+  /// before its answer was written: it keeps nothing from one time to the
+  /// next. [editSession] is [saveNote]'s.
+  Future<bool> editNote(
+    String path,
+    FutureOr<String?> Function(String text) change, {
+    int? editSession,
   });
 
   /// Tidies the note at [path]'s Markdown, in its turn among the note's

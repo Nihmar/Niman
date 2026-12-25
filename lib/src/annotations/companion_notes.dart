@@ -225,7 +225,8 @@ final class CompanionNotes {
   /// Rewrites the first companion of the file at [path] with [change], given
   /// the note's text with its line endings made `\n` and answering the text
   /// to keep, which is written back in the note's own endings; a [change]
-  /// that leaves the text as it is writes nothing.
+  /// that leaves the text as it is writes nothing, and one is asked again when
+  /// the note is saved meanwhile ([NoteOperations.editNote]).
   ///
   /// A file with no companion gets one in [folder], named after the file and
   /// [suffix], holding what [create] makes of its head (`companionHead`): the
@@ -242,14 +243,11 @@ final class CompanionNotes {
     final companions = await of(path);
     if (companions.isNotEmpty) {
       final note = companions.first;
-      final raw = await ops.readNote(note);
-      final text = normalizedLineEndings(raw);
-      final changed = await change(text);
-      if (changed == text) return note;
-      await ops.saveNote(
-        note,
-        raw.contains('\r\n') ? changed.replaceAll('\n', '\r\n') : changed,
-      );
+      await ops.editNote(note, (raw) async {
+        final text = normalizedLineEndings(raw);
+        final changed = await change(text);
+        return changed == text ? null : _withEndingsOf(raw, changed);
+      });
       return note;
     }
     final content = create(companionHead(path));
@@ -323,7 +321,19 @@ final class CompanionNotes {
     if (end == null) {
       throw StateError('$mark is not a highlight or a bookmark');
     }
-    final raw = await ops.readNote(mark.note);
+    await ops.editNote(
+      mark.note,
+      (raw) => _markChanged(raw, mark, end, change),
+    );
+  }
+
+  /// The note [raw] with [change] made to [mark], which ends at [end].
+  static Future<String> _markChanged(
+    String raw,
+    AnnotationMark mark,
+    int end,
+    String Function(String text, int start, int end) change,
+  ) async {
     final text = normalizedLineEndings(raw);
     final links = await Isolate.run(() => annotationLinksIn(text));
     final still = links.any(
@@ -335,12 +345,12 @@ final class CompanionNotes {
           link.place == mark.place,
     );
     if (!still) throw StateError('${mark.note} changed under $mark');
-    final changed = change(text, mark.offset, end);
-    await ops.saveNote(
-      mark.note,
-      raw.contains('\r\n') ? changed.replaceAll('\n', '\r\n') : changed,
-    );
+    return _withEndingsOf(raw, change(text, mark.offset, end));
   }
+
+  /// [text], its line endings `\n`, with the ones [raw] has.
+  static String _withEndingsOf(String raw, String text) =>
+      raw.contains('\r\n') ? text.replaceAll('\n', '\r\n') : text;
 
   /// Whether [link], written in the note at [from], resolves to the file at
   /// [path].

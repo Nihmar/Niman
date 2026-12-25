@@ -264,6 +264,23 @@ void main() {
     expect(merged, contains('page 2'));
   });
 
+  test('an edit of the sidecar saved while it is merged is kept', () async {
+    final q = queue();
+    var done = finished(q);
+    q.enqueue(path: 'scan.pdf', languages: [ita], writer: writer());
+    await done;
+    final first = await library.readNote('scan.ocr.md');
+    library.afterNextRead = () => library.saveNote(
+      'scan.ocr.md',
+      first.replaceFirst('page 1 <!--', 'PAGE ONE <!--'),
+    );
+    done = finished(q);
+    q.enqueue(path: 'scan.pdf', languages: [ita], writer: writer(), pages: [2]);
+    await done;
+    expect(library.afterNextRead, isNull);
+    expect(await library.readNote('scan.ocr.md'), contains('PAGE ONE'));
+  });
+
   test('a name a note cannot hold is merged on the next run (#604)', () async {
     final q = queue(count: 2);
     for (final name in ['Scan 10:30.pdf', 'say "hi".pdf']) {

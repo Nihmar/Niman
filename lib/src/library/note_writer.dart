@@ -196,7 +196,7 @@ final class NoteWriter {
   /// editor, another program — and [change] is asked again about the new text
   /// rather than the edit written over (#1647). A write from outside that
   /// lands after that second read is kept in the history, as a save's
-  /// `expected` does.
+  /// `expected` does. [editSession] and [forced] are those of [save].
   ///
   /// Throws what [read] and [change] throw, [NoteGoneException] when the file
   /// goes before the write, and a [StateError] when the note changed under each
@@ -205,6 +205,7 @@ final class NoteWriter {
     String path,
     FutureOr<String?> Function(String text) change, {
     required Future<String> Function(String path) read,
+    int? editSession,
     HistoryReason? forced,
   }) async {
     for (var tried = 0; tried < rewriteTries; tried++) {
@@ -219,7 +220,7 @@ final class NoteWriter {
         return await _write(
           path,
           next,
-          null,
+          editSession,
           forced,
           Stopwatch()..start(),
           expected: seen,
