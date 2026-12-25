@@ -85,8 +85,8 @@ final class WhiteboardController extends ChangeNotifier
   void _read() {
     final document = session.document;
     if (document == null || identical(document, _scene?.document)) {
-      if (session.unread != null) notifyListeners();
-      return;
+      // The file, the steps or the reason it is not read have changed.
+      return notifyListeners();
     }
     final scene = _scene = WhiteboardScene(document);
     // A card under a gesture that went takes the gesture with it.

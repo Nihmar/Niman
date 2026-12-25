@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/library/note_gone.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/spellcheck/spell_checker.dart';
 import 'package:niman/src/ui/note_services.dart';
@@ -133,6 +134,7 @@ final class _Board {
       readClipboardFiles: () async => copiedFiles,
       importImage: (root, path) async => 'assets/${p.basename(path)}',
       saveNote: (path, content, {required editSession, expected}) async {
+        if (missing) throw NoteGoneException(path);
         saved.add((path, content));
         return null;
       },
@@ -150,6 +152,9 @@ final class _Board {
   final Size size;
   final Features features;
   final bool missingNotes;
+
+  /// The file is no longer there to be written.
+  bool missing = false;
   final NoteMemento? memento;
   final TextScaler text;
   final UnsavedTracker tracker = UnsavedTracker();
@@ -682,6 +687,24 @@ void main() {
     });
   });
 
+  testWidgets('a file that is gone is said at the head, and saved '
+      'again', (tester) async {
+    final board = _Board(tester, _file([_text('a', 32, 128)]));
+    await board.open();
+    const gone = Key('whiteboard-gone');
+    board.missing = true;
+    await board.drag(const Offset(112, 176), const Offset(176, 176));
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(board.saved, isEmpty);
+    expect(find.byKey(gone), findsOne);
+    board.missing = false;
+    await tester.tap(find.byKey(gone));
+    await tester.pumpAndSettle();
+    expect(board.saved, hasLength(1));
+    expect(find.byKey(gone), findsNothing);
+  });
+
   group('the spelling of a card', () {
     testWidgets('underlines what no dictionary has, and its menu mends '
         'it', (tester) async {
@@ -723,6 +746,11 @@ void main() {
       });
       expect(underlined, ['wrold', 'wrold']);
 
+      // Nothing beside the card: no note is offered.
+      expect(
+        find.byWidgetPredicate((it) => it is Material && it.elevation == 6),
+        findsNothing,
+      );
       expect(state.showToolbar(), isTrue);
       await tester.pumpAndSettle();
       await tester.tap(find.text('world'));

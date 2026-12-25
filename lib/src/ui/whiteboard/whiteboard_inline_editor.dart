@@ -206,13 +206,19 @@ final class _WhiteboardInlineEditorState extends State<WhiteboardInlineEditor> {
       children: [
         LayoutId(
           id: _Beside.links,
-          child: Material(
-            elevation: 6,
-            borderRadius: BorderRadius.circular(10),
-            clipBehavior: Clip.antiAlias,
-            child: SingleChildScrollView(
-              child: TodoLinkOptions(suggestions: _links),
-            ),
+          // With no note to offer there is no sheet, nor its shadow.
+          child: ListenableBuilder(
+            listenable: _links,
+            builder: (context, _) => _links.isOpen
+                ? Material(
+                    elevation: 6,
+                    borderRadius: BorderRadius.circular(10),
+                    clipBehavior: Clip.antiAlias,
+                    child: SingleChildScrollView(
+                      child: TodoLinkOptions(suggestions: _links),
+                    ),
+                  )
+                : const SizedBox.shrink(),
           ),
         ),
         if (thumbDense(Theme.of(context)))

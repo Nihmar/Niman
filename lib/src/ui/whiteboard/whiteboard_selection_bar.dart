@@ -248,7 +248,7 @@ final class WhiteboardSelectionBar extends StatelessWidget {
       child: WhiteboardBarMenu<VoidCallback>(
         menuKey: menuKey,
         icon: Icons.more_horiz,
-        label: AppStrings.diagramBuilderMore,
+        label: AppStrings.tabMore,
         named: _named,
         onSelected: (run) => run(),
         items: (context) => [
