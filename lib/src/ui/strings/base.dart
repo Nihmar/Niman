@@ -3439,6 +3439,18 @@ abstract base class Strings {
   String get storyDatesMoved;
   String get storyDatesLeave;
   String get storyDatesMove;
+
+  /// The timeline of a project (#1596).
+  String get timelineTitle;
+  String get timelineChronology;
+  String get timelinePlot;
+  String get timelineCompact;
+  String get timelineToScale;
+  String get timelineOutOfOrder;
+  String get timelineNoDate;
+  String get timelineAbout;
+  String get timelineChanged;
+  String get novelUntil;
   String get novelWhen;
   String get novelPov;
   String get novelStatus;

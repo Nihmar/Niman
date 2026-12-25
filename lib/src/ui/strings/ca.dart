@@ -6575,6 +6575,29 @@ final class CatalanStrings extends Strings {
   @override
   String get storyDatesMove => 'Mou les dates';
   @override
+  String get timelineTitle => 'Línia de temps';
+  @override
+  String get timelineChronology => 'Cronologia';
+  @override
+  String get timelinePlot => 'Trama';
+  @override
+  String get timelineCompact => 'Compacta';
+  @override
+  String get timelineToScale => 'A escala';
+  @override
+  String get timelineOutOfOrder => 'Explicada fora d’ordre';
+  @override
+  String get timelineNoDate => 'Sense data';
+  @override
+  String get timelineAbout =>
+      'Posa data a una escena o a un esdeveniment i serà aquí, en l’ordre en '
+      'què passen les coses.';
+  @override
+  String get timelineChanged =>
+      'No s’ha fet: la nota ha canviat. Torna-ho a provar.';
+  @override
+  String get novelUntil => 'Fins a';
+  @override
   String get novelWhen => 'Quan';
   @override
   String get novelPov => 'Punt de vista';

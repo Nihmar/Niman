@@ -127,6 +127,13 @@ final class ProjectSheets {
   /// library is open.
   final ValueNotifier<bool> open = ValueNotifier(true);
 
-  /// Lets go of it.
-  void dispose() => open.dispose();
+  /// The path of the project note that shows its timeline in the place of its
+  /// Overview (#1596); null when none does.
+  final ValueNotifier<String?> timeline = ValueNotifier(null);
+
+  /// Lets go of them.
+  void dispose() {
+    open.dispose();
+    timeline.dispose();
+  }
 }

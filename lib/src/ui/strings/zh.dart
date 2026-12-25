@@ -5784,6 +5784,26 @@ final class ChineseStrings extends Strings {
   @override
   String get storyDatesMove => '移动日期';
   @override
+  String get timelineTitle => '时间线';
+  @override
+  String get timelineChronology => '事件顺序';
+  @override
+  String get timelinePlot => '情节';
+  @override
+  String get timelineCompact => '紧凑';
+  @override
+  String get timelineToScale => '按比例';
+  @override
+  String get timelineOutOfOrder => '不按时间顺序讲述';
+  @override
+  String get timelineNoDate => '没有日期';
+  @override
+  String get timelineAbout => '给场景或事件加上日期，它就会按事情发生的顺序出现在这里。';
+  @override
+  String get timelineChanged => '未完成：笔记已更改。请重试。';
+  @override
+  String get novelUntil => '直到';
+  @override
   String get novelWhen => '时间';
   @override
   String get novelPov => '视角';

@@ -6682,6 +6682,28 @@ final class GreekStrings extends Strings {
   @override
   String get storyDatesMove => 'Μετακίνηση ημερομηνιών';
   @override
+  String get timelineTitle => 'Χρονολόγιο';
+  @override
+  String get timelineChronology => 'Χρονολογική σειρά';
+  @override
+  String get timelinePlot => 'Πλοκή';
+  @override
+  String get timelineCompact => 'Συμπαγές';
+  @override
+  String get timelineToScale => 'Σε κλίμακα';
+  @override
+  String get timelineOutOfOrder => 'Ειπωμένη εκτός σειράς';
+  @override
+  String get timelineNoDate => 'Χωρίς ημερομηνία';
+  @override
+  String get timelineAbout =>
+      'Δώστε ημερομηνία σε μια σκηνή ή ένα γεγονός και θα είναι εδώ, με τη '
+      'σειρά που συμβαίνουν τα πράγματα.';
+  @override
+  String get timelineChanged => 'Δεν έγινε: η σημείωση άλλαξε. Δοκιμάστε ξανά.';
+  @override
+  String get novelUntil => 'Έως';
+  @override
   String get novelWhen => 'Πότε';
   @override
   String get novelPov => 'Οπτική γωνία';

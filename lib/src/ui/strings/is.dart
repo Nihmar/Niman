@@ -6483,6 +6483,29 @@ final class IcelandicStrings extends Strings {
   @override
   String get storyDatesMove => 'Færa dagsetningarnar';
   @override
+  String get timelineTitle => 'Tímalína';
+  @override
+  String get timelineChronology => 'Atburðarás';
+  @override
+  String get timelinePlot => 'Flétta';
+  @override
+  String get timelineCompact => 'Þjappað';
+  @override
+  String get timelineToScale => 'Í kvarða';
+  @override
+  String get timelineOutOfOrder => 'Sagt utan raðar';
+  @override
+  String get timelineNoDate => 'Án dagsetningar';
+  @override
+  String get timelineAbout =>
+      'Gefðu senu eða atburði dagsetningu og hún er hér, í þeirri röð sem '
+      'hlutirnir gerast.';
+  @override
+  String get timelineChanged =>
+      'Ekki gert: minnismiðinn hefur breyst. Reyndu aftur.';
+  @override
+  String get novelUntil => 'Þar til';
+  @override
   String get novelWhen => 'Hvenær';
   @override
   String get novelPov => 'Sjónarhorn';

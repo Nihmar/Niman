@@ -403,6 +403,21 @@ length.
 - **On a phone** the same data is a vertical list, *Chronology* or *Plot*, moved
   by the handle or from the scene's menu.
 
+As built:
+
+- **The timeline is the project note seen another way**, in the place of its
+  Overview: it has no file of its own, so it can keep nothing that is not in the
+  notes. Which one shows is for the session.
+- **Out of order** are the scenes outside the longest run of the book that goes on
+  in time: a prologue from years after is one scene out of order, not all the rest.
+- `when` is the day a note happens, and only its lack is *No date*. Any other field
+  with `show: timeline` is a day more, under the name of the field.
+- **A drop before the first day or after the last asks too**, from the day beside.
+- An undo writes back only over what the drag wrote: a note changed since is left
+  as it is, and so is a move on a Manuscript that is no longer the one on screen.
+- Only the cards about the screen are built: with two thousand scenes a step of the
+  scroll is under 10 ms in a debug build (`test/perf/timeline_scroll_perf_test`).
+
 **Lanes (#1597).** The same days with a row per character, or per place: who is
 where, and who is in two scenes at once. An event with no characters crosses all
 the rows.
@@ -510,7 +525,7 @@ These were not put to the owner; each has a proposal.
 | Is the Projects switch on in a library that never had a project? | Settled (#1589): on, as every feature is born, with the place under **More** on a phone | #1589 |
 | Do scene titles appear in the exported book? | Settled (#1594): no, with a switch in *Read* | #1594 |
 | Parts above chapters (`#`) | Settled (#1592) for the Manuscript: read, shown and never moved; in the book (#1594), the EPUB's contents have them over their chapters | #1594 |
-| An event that lasts, such as a war | `until:` beside `when:`, drawn as a bar | #1596 |
+| An event that lasts, such as a war | Settled (#1596): `until:` beside `when:`, drawn as a bar | #1596 |
 | Years before the first | Settled (#1595): a negative year, with `era_before:` for the name of that era | #1595 |
 | Leap days in an invented calendar | Settled (#1595): not at first | #1595 |
 

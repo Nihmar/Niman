@@ -6497,6 +6497,29 @@ final class SlovenianStrings extends Strings {
   @override
   String get storyDatesMove => 'Premakni datume';
   @override
+  String get timelineTitle => 'Časovnica';
+  @override
+  String get timelineChronology => 'Kronologija';
+  @override
+  String get timelinePlot => 'Zgodba';
+  @override
+  String get timelineCompact => 'Strnjeno';
+  @override
+  String get timelineToScale => 'V merilu';
+  @override
+  String get timelineOutOfOrder => 'Povedano zunaj zaporedja';
+  @override
+  String get timelineNoDate => 'Brez datuma';
+  @override
+  String get timelineAbout =>
+      'Dajte prizoru ali dogodku datum in bo tukaj, v zaporedju, kot se stvari '
+      'zgodijo.';
+  @override
+  String get timelineChanged =>
+      'Ni izvedeno: zapisek se je spremenil. Poskusite znova.';
+  @override
+  String get novelUntil => 'Do';
+  @override
   String get novelWhen => 'Kdaj';
   @override
   String get novelPov => 'Zorni kot';

@@ -6523,6 +6523,29 @@ final class MacedonianStrings extends Strings {
   @override
   String get storyDatesMove => 'Помести ги датумите';
   @override
+  String get timelineTitle => 'Временска линија';
+  @override
+  String get timelineChronology => 'Хронологија';
+  @override
+  String get timelinePlot => 'Дејство';
+  @override
+  String get timelineCompact => 'Збиено';
+  @override
+  String get timelineToScale => 'Во размер';
+  @override
+  String get timelineOutOfOrder => 'Раскажано надвор од редоследот';
+  @override
+  String get timelineNoDate => 'Без датум';
+  @override
+  String get timelineAbout =>
+      'Дајте ѝ датум на сцена или на настан и ќе биде тука, по редот по кој се '
+      'случуваат работите.';
+  @override
+  String get timelineChanged =>
+      'Не е направено: белешката се смени. Обидете се повторно.';
+  @override
+  String get novelUntil => 'До';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

@@ -6443,6 +6443,28 @@ final class DanishStrings extends Strings {
   @override
   String get storyDatesMove => 'Flyt datoerne';
   @override
+  String get timelineTitle => 'Tidslinje';
+  @override
+  String get timelineChronology => 'Kronologi';
+  @override
+  String get timelinePlot => 'Plot';
+  @override
+  String get timelineCompact => 'Kompakt';
+  @override
+  String get timelineToScale => 'I skala';
+  @override
+  String get timelineOutOfOrder => 'Fortalt uden for rækkefølgen';
+  @override
+  String get timelineNoDate => 'Uden dato';
+  @override
+  String get timelineAbout =>
+      'Giv en scene eller en begivenhed en dato, så er den her i den '
+      'rækkefølge, tingene sker.';
+  @override
+  String get timelineChanged => 'Ikke udført: noten er ændret. Prøv igen.';
+  @override
+  String get novelUntil => 'Indtil';
+  @override
   String get novelWhen => 'Hvornår';
   @override
   String get novelPov => 'Synsvinkel';

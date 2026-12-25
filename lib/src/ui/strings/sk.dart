@@ -6500,6 +6500,29 @@ final class SlovakStrings extends Strings {
   @override
   String get storyDatesMove => 'Posunúť dátumy';
   @override
+  String get timelineTitle => 'Časová os';
+  @override
+  String get timelineChronology => 'Chronológia';
+  @override
+  String get timelinePlot => 'Dej';
+  @override
+  String get timelineCompact => 'Kompaktná';
+  @override
+  String get timelineToScale => 'V mierke';
+  @override
+  String get timelineOutOfOrder => 'Rozprávané mimo poradia';
+  @override
+  String get timelineNoDate => 'Bez dátumu';
+  @override
+  String get timelineAbout =>
+      'Dajte scéne alebo udalosti dátum a bude tu, v poradí, v akom sa veci '
+      'dejú.';
+  @override
+  String get timelineChanged =>
+      'Nevykonané: poznámka sa zmenila. Skúste to znova.';
+  @override
+  String get novelUntil => 'Do';
+  @override
   String get novelWhen => 'Kedy';
   @override
   String get novelPov => 'Uhol pohľadu';

@@ -6389,6 +6389,28 @@ final class HindiStrings extends Strings {
   @override
   String get storyDatesMove => 'तारीखें बदलें';
   @override
+  String get timelineTitle => 'समयरेखा';
+  @override
+  String get timelineChronology => 'कालक्रम';
+  @override
+  String get timelinePlot => 'कथानक';
+  @override
+  String get timelineCompact => 'सघन';
+  @override
+  String get timelineToScale => 'पैमाने पर';
+  @override
+  String get timelineOutOfOrder => 'क्रम से हटकर कहा गया';
+  @override
+  String get timelineNoDate => 'बिना तारीख';
+  @override
+  String get timelineAbout =>
+      'किसी दृश्य या घटना को तारीख दें और वह यहाँ होगी, उसी क्रम में जिसमें '
+      'बातें होती हैं।';
+  @override
+  String get timelineChanged => 'नहीं हुआ: नोट बदल गया है। फिर कोशिश करें।';
+  @override
+  String get novelUntil => 'तक';
+  @override
   String get novelWhen => 'कब';
   @override
   String get novelPov => 'दृष्टिकोण';

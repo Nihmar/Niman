@@ -6603,6 +6603,29 @@ final class PolishStrings extends Strings {
   @override
   String get storyDatesMove => 'Przesuń daty';
   @override
+  String get timelineTitle => 'Oś czasu';
+  @override
+  String get timelineChronology => 'Chronologia';
+  @override
+  String get timelinePlot => 'Fabuła';
+  @override
+  String get timelineCompact => 'Zwarta';
+  @override
+  String get timelineToScale => 'W skali';
+  @override
+  String get timelineOutOfOrder => 'Opowiedziana poza kolejnością';
+  @override
+  String get timelineNoDate => 'Bez daty';
+  @override
+  String get timelineAbout =>
+      'Nadaj scenie lub wydarzeniu datę, a będzie tutaj, w kolejności, w '
+      'jakiej wszystko się dzieje.';
+  @override
+  String get timelineChanged =>
+      'Nie wykonano: notatka się zmieniła. Spróbuj ponownie.';
+  @override
+  String get novelUntil => 'Do';
+  @override
   String get novelWhen => 'Kiedy';
   @override
   String get novelPov => 'Punkt widzenia';

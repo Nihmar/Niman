@@ -6571,6 +6571,29 @@ final class DutchStrings extends Strings {
   @override
   String get storyDatesMove => 'Verplaats de datums';
   @override
+  String get timelineTitle => 'Tijdlijn';
+  @override
+  String get timelineChronology => 'Chronologie';
+  @override
+  String get timelinePlot => 'Plot';
+  @override
+  String get timelineCompact => 'Compact';
+  @override
+  String get timelineToScale => 'Op schaal';
+  @override
+  String get timelineOutOfOrder => 'Buiten de volgorde verteld';
+  @override
+  String get timelineNoDate => 'Zonder datum';
+  @override
+  String get timelineAbout =>
+      'Geef een scène of een gebeurtenis een datum en ze staat hier, in de '
+      'volgorde waarin alles gebeurt.';
+  @override
+  String get timelineChanged =>
+      'Niet gedaan: de notitie is gewijzigd. Probeer het opnieuw.';
+  @override
+  String get novelUntil => 'Tot';
+  @override
   String get novelWhen => 'Wanneer';
   @override
   String get novelPov => 'Perspectief';

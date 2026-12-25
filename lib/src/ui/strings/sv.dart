@@ -6506,6 +6506,29 @@ final class SwedishStrings extends Strings {
   @override
   String get storyDatesMove => 'Flytta datumen';
   @override
+  String get timelineTitle => 'Tidslinje';
+  @override
+  String get timelineChronology => 'Kronologi';
+  @override
+  String get timelinePlot => 'Intrig';
+  @override
+  String get timelineCompact => 'Kompakt';
+  @override
+  String get timelineToScale => 'Skalenlig';
+  @override
+  String get timelineOutOfOrder => 'Berättad i annan ordning';
+  @override
+  String get timelineNoDate => 'Utan datum';
+  @override
+  String get timelineAbout =>
+      'Ge en scen eller en händelse ett datum så finns den här, i den ordning '
+      'saker sker.';
+  @override
+  String get timelineChanged =>
+      'Inte utfört: anteckningen har ändrats. Försök igen.';
+  @override
+  String get novelUntil => 'Till';
+  @override
   String get novelWhen => 'När';
   @override
   String get novelPov => 'Perspektiv';

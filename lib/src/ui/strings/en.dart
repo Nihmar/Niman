@@ -6396,6 +6396,28 @@ final class EnglishStrings extends Strings {
   @override
   String get storyDatesMove => 'Move the dates';
   @override
+  String get timelineTitle => 'Timeline';
+  @override
+  String get timelineChronology => 'Chronology';
+  @override
+  String get timelinePlot => 'Plot';
+  @override
+  String get timelineCompact => 'Compact';
+  @override
+  String get timelineToScale => 'To scale';
+  @override
+  String get timelineOutOfOrder => 'Told out of order';
+  @override
+  String get timelineNoDate => 'No date';
+  @override
+  String get timelineAbout =>
+      'Give a scene or an event a date and it is here, in the order things '
+      'happen.';
+  @override
+  String get timelineChanged => 'Not done: the note has changed. Try again.';
+  @override
+  String get novelUntil => 'Until';
+  @override
   String get novelWhen => 'When';
   @override
   String get novelPov => 'Point of view';

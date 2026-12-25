@@ -6551,6 +6551,29 @@ final class CroatianStrings extends Strings {
   @override
   String get storyDatesMove => 'Pomakni datume';
   @override
+  String get timelineTitle => 'Vremenska crta';
+  @override
+  String get timelineChronology => 'Kronologija';
+  @override
+  String get timelinePlot => 'Radnja';
+  @override
+  String get timelineCompact => 'Sažeto';
+  @override
+  String get timelineToScale => 'U mjerilu';
+  @override
+  String get timelineOutOfOrder => 'Ispričano izvan redoslijeda';
+  @override
+  String get timelineNoDate => 'Bez datuma';
+  @override
+  String get timelineAbout =>
+      'Dajte prizoru ili događaju datum i bit će ovdje, redom kojim se stvari '
+      'događaju.';
+  @override
+  String get timelineChanged =>
+      'Nije učinjeno: bilješka se promijenila. Pokušajte ponovno.';
+  @override
+  String get novelUntil => 'Do';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Točka gledišta';

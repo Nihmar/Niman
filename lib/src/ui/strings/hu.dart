@@ -6491,6 +6491,29 @@ final class HungarianStrings extends Strings {
   @override
   String get storyDatesMove => 'Dátumok áthelyezése';
   @override
+  String get timelineTitle => 'Idővonal';
+  @override
+  String get timelineChronology => 'Kronológia';
+  @override
+  String get timelinePlot => 'Cselekmény';
+  @override
+  String get timelineCompact => 'Tömör';
+  @override
+  String get timelineToScale => 'Méretarányos';
+  @override
+  String get timelineOutOfOrder => 'Sorrenden kívül elmesélve';
+  @override
+  String get timelineNoDate => 'Dátum nélkül';
+  @override
+  String get timelineAbout =>
+      'Adj dátumot egy jelenetnek vagy eseménynek, és itt lesz, a történések '
+      'sorrendjében.';
+  @override
+  String get timelineChanged =>
+      'Nem történt meg: a jegyzet megváltozott. Próbáld újra.';
+  @override
+  String get novelUntil => 'Eddig';
+  @override
   String get novelWhen => 'Mikor';
   @override
   String get novelPov => 'Nézőpont';

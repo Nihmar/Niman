@@ -68,7 +68,9 @@ here. The [sheet](projects.md#the-sheet) of a note is beside its text where the
 pane is wide enough and above it elsewhere, and the
 [Manuscript](projects.md#the-manuscript) has columns and a table there, and a
 list on a phone. The [Overview](projects.md#the-overview) is in two columns
-there and in one here, and *Read* is a button here.
+there and in one here, and *Read* is a button here. The
+[timeline](projects.md#the-timeline) is the two orders one over the other there,
+and one list at a time here.
 
 Slide notes ([slides](slides.md)) present on every platform, the screen
 kept on while they do: Android through the window's keep-screen-on flag,

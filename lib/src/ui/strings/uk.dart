@@ -6550,6 +6550,29 @@ final class UkrainianStrings extends Strings {
   @override
   String get storyDatesMove => 'Перенести дати';
   @override
+  String get timelineTitle => 'Стрічка часу';
+  @override
+  String get timelineChronology => 'Хронологія';
+  @override
+  String get timelinePlot => 'Сюжет';
+  @override
+  String get timelineCompact => 'Стисло';
+  @override
+  String get timelineToScale => 'У масштабі';
+  @override
+  String get timelineOutOfOrder => 'Розказано поза порядком';
+  @override
+  String get timelineNoDate => 'Без дати';
+  @override
+  String get timelineAbout =>
+      'Дайте сцені або події дату, і вона буде тут, у порядку, у якому все '
+      'відбувається.';
+  @override
+  String get timelineChanged =>
+      'Не виконано: нотатка змінилася. Спробуйте ще раз.';
+  @override
+  String get novelUntil => 'До';
+  @override
   String get novelWhen => 'Коли';
   @override
   String get novelPov => 'Точка зору';

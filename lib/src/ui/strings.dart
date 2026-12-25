@@ -3096,6 +3096,16 @@ final class AppStrings {
   static String get storyDatesMoved => _s.storyDatesMoved;
   static String get storyDatesLeave => _s.storyDatesLeave;
   static String get storyDatesMove => _s.storyDatesMove;
+  static String get timelineTitle => _s.timelineTitle;
+  static String get timelineChronology => _s.timelineChronology;
+  static String get timelinePlot => _s.timelinePlot;
+  static String get timelineCompact => _s.timelineCompact;
+  static String get timelineToScale => _s.timelineToScale;
+  static String get timelineOutOfOrder => _s.timelineOutOfOrder;
+  static String get timelineNoDate => _s.timelineNoDate;
+  static String get timelineAbout => _s.timelineAbout;
+  static String get timelineChanged => _s.timelineChanged;
+  static String get novelUntil => _s.novelUntil;
   static String get novelWhen => _s.novelWhen;
   static String get novelPov => _s.novelPov;
   static String get novelStatus => _s.novelStatus;

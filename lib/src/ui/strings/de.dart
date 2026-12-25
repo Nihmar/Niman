@@ -6618,6 +6618,29 @@ final class GermanStrings extends Strings {
   @override
   String get storyDatesMove => 'Daten verschieben';
   @override
+  String get timelineTitle => 'Zeitachse';
+  @override
+  String get timelineChronology => 'Chronologie';
+  @override
+  String get timelinePlot => 'Handlung';
+  @override
+  String get timelineCompact => 'Kompakt';
+  @override
+  String get timelineToScale => 'Maßstäblich';
+  @override
+  String get timelineOutOfOrder => 'Außer der Reihe erzählt';
+  @override
+  String get timelineNoDate => 'Ohne Datum';
+  @override
+  String get timelineAbout =>
+      'Gib einer Szene oder einem Ereignis ein Datum, und es steht hier, in '
+      'der Reihenfolge des Geschehens.';
+  @override
+  String get timelineChanged =>
+      'Nicht ausgeführt: Die Notiz hat sich geändert. Versuche es erneut.';
+  @override
+  String get novelUntil => 'Bis';
+  @override
   String get novelWhen => 'Wann';
   @override
   String get novelPov => 'Perspektive';

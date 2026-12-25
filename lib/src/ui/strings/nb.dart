@@ -6454,6 +6454,28 @@ final class NorwegianStrings extends Strings {
   @override
   String get storyDatesMove => 'Flytt datoene';
   @override
+  String get timelineTitle => 'Tidslinje';
+  @override
+  String get timelineChronology => 'Kronologi';
+  @override
+  String get timelinePlot => 'Plott';
+  @override
+  String get timelineCompact => 'Kompakt';
+  @override
+  String get timelineToScale => 'I skala';
+  @override
+  String get timelineOutOfOrder => 'Fortalt utenfor rekkefølgen';
+  @override
+  String get timelineNoDate => 'Uten dato';
+  @override
+  String get timelineAbout =>
+      'Gi en scene eller en hendelse en dato, så er den her i den rekkefølgen '
+      'ting skjer.';
+  @override
+  String get timelineChanged => 'Ikke utført: notatet er endret. Prøv igjen.';
+  @override
+  String get novelUntil => 'Til';
+  @override
   String get novelWhen => 'Når';
   @override
   String get novelPov => 'Synsvinkel';

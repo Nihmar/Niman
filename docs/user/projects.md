@@ -227,6 +227,38 @@ are, or have them written again on the day they were. No note is changed without
 that yes. A date the calendar does not have, and words where a day goes, are kept
 as written, and are in *To sort out* in the Overview.
 
+## The timeline
+
+**Timeline**, in the bar of the project, shows the story twice: above, the scenes
+and the events in the order they **happen**; below, the scenes in the order they
+are **told**, under their chapters. A line joins the two places of each scene, so
+a flashback is a line that crosses the others, and it has a colour of its own:
+*Told out of order*. It is there when a kind of note of the type has a date with
+`show: timeline`: in a novel, *When* of the scenes and the events. A second date,
+such as the day a character is born, is on it under its own name.
+
+- **Compact** gives every day that has something the same width; **To scale**
+  gives time its true length, and the two lenses make it longer and shorter.
+- **Drag a card above** and its note gets another day, with the time it had. On a
+  day it takes that one; between two days Niman asks which. The Manuscript stays
+  as it is.
+- **Drag a card below** and its line moves in the Manuscript, before or after the
+  scene it is dropped on. Its date stays as it is.
+- **What has no date** waits at the side, with what has a date the calendar does
+  not have. Drag it above to give it a day, below to put a scene in the book.
+- **Press a card** and the side says its day, also in the other calendars of the
+  project, its chapter and who is in it, and does all that a drag does: set the
+  day or take it off, choose the chapter, move the scene earlier or later.
+- **An event that lasts**, such as a war, has a second day, `until:`, and is a bar
+  over the days it takes.
+- With several calendars, the menu in the bar picks the one the days are read in.
+
+Everything done here can be undone from the message that says it was done, and is
+in the history of the note it changed.
+
+**On a phone**, or in a narrow pane, it is one list at a time, *Chronology* or
+*Plot*: a row is moved by its handle, and pressing it opens the same details.
+
 ## The Manuscript
 
 The **Manuscript** of a project is a note with `type: manuscript`: the order of

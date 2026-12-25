@@ -124,7 +124,7 @@ final class ShellWorkspaceFollow {
       if (compareCovered) compare.hide();
       if (!wide()) return;
       if (moved) {
-        kind.reset();
+        kind.opened(shown);
         // The Journal stays the place only for the entries it opened.
         final entry = selection.nav.journalEntry;
         selection.nav.shownNote(

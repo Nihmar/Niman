@@ -6503,6 +6503,29 @@ final class BulgarianStrings extends Strings {
   @override
   String get storyDatesMove => 'Премести датите';
   @override
+  String get timelineTitle => 'Времева линия';
+  @override
+  String get timelineChronology => 'Хронология';
+  @override
+  String get timelinePlot => 'Сюжет';
+  @override
+  String get timelineCompact => 'Сбито';
+  @override
+  String get timelineToScale => 'В мащаб';
+  @override
+  String get timelineOutOfOrder => 'Разказана извън реда';
+  @override
+  String get timelineNoDate => 'Без дата';
+  @override
+  String get timelineAbout =>
+      'Дайте дата на сцена или събитие и ще е тук, в реда, в който нещата се '
+      'случват.';
+  @override
+  String get timelineChanged =>
+      'Не е направено: бележката е променена. Опитайте отново.';
+  @override
+  String get novelUntil => 'До';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

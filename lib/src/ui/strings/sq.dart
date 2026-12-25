@@ -6511,6 +6511,29 @@ final class AlbanianStrings extends Strings {
   @override
   String get storyDatesMove => 'Zhvendosi datat';
   @override
+  String get timelineTitle => 'Vija kohore';
+  @override
+  String get timelineChronology => 'Kronologjia';
+  @override
+  String get timelinePlot => 'Subjekti';
+  @override
+  String get timelineCompact => 'Kompakte';
+  @override
+  String get timelineToScale => 'Në shkallë';
+  @override
+  String get timelineOutOfOrder => 'Treguar jashtë radhës';
+  @override
+  String get timelineNoDate => 'Pa datë';
+  @override
+  String get timelineAbout =>
+      'Jepi një datë një skene ose një ngjarjeje dhe do të jetë këtu, sipas '
+      'radhës që ndodhin gjërat.';
+  @override
+  String get timelineChanged =>
+      'Nuk u bë: shënimi ka ndryshuar. Provo përsëri.';
+  @override
+  String get novelUntil => 'Deri më';
+  @override
   String get novelWhen => 'Kur';
   @override
   String get novelPov => 'Këndvështrimi';

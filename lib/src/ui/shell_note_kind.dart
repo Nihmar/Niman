@@ -72,10 +72,17 @@ final class ShellNoteKind {
 
   /// Forgets the open note's kind: another note is about to report its own.
   /// In the `setState` of the caller.
-  void reset() {
-    type = null;
+  void reset() => opened(null);
+
+  /// The note at [path] was opened: [reset], but for the kind of the one that
+  /// was open already, whose view has nothing new to report.
+  void opened(String? path) {
+    if (path == null || path != _opened) type = null;
     raw = false;
+    _opened = path;
   }
+
+  String? _opened;
 
   /// The GUI behind the kind the tab at [path] last reported.
   NoteKindGUI? guiOf(String path) =>

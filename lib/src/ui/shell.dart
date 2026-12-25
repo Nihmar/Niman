@@ -272,7 +272,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   void _onSelectionChanged() {
     switch (_selection.shift) {
       case NoteShift.opened:
-        _kind.reset();
+        _kind.opened(_selection.path);
         _noteFade.opened();
       case NoteShift.closed:
         _kind.reset();

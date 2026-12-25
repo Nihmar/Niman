@@ -6525,6 +6525,28 @@ final class PortugueseStrings extends Strings {
   @override
   String get storyDatesMove => 'Mover as datas';
   @override
+  String get timelineTitle => 'Linha do tempo';
+  @override
+  String get timelineChronology => 'Cronologia';
+  @override
+  String get timelinePlot => 'Enredo';
+  @override
+  String get timelineCompact => 'Compacta';
+  @override
+  String get timelineToScale => 'À escala';
+  @override
+  String get timelineOutOfOrder => 'Contada fora de ordem';
+  @override
+  String get timelineNoDate => 'Sem data';
+  @override
+  String get timelineAbout =>
+      'Dê uma data a uma cena ou a um acontecimento e fica aqui, na ordem em '
+      'que as coisas acontecem.';
+  @override
+  String get timelineChanged => 'Não foi feito: a nota mudou. Tente novamente.';
+  @override
+  String get novelUntil => 'Até';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Ponto de vista';

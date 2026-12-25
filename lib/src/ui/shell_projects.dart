@@ -97,6 +97,11 @@ final class ShellProjects {
               )
               ? (project) => unawaited(_pickWhiteboard(project))
               : null,
+          timeline: sheets.timeline,
+          onTimeline: (project) {
+            sheets.timeline.value = project.notePath;
+            openFile(project.notePath);
+          },
         )
       : null;
 

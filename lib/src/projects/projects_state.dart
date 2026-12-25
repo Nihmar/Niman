@@ -13,6 +13,7 @@ import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_scenes.dart';
 import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/projects/story_notes.dart';
+import 'package:path/path.dart' as p;
 
 /// The `type:` of the note that holds a project's chapters.
 const String manuscriptNoteType = 'manuscript';
@@ -102,9 +103,13 @@ final class ProjectsState extends ChangeNotifier {
       for (final template in await templatesOf(project)) ?template.type,
     };
     final projects = _projects;
+    // A project that is the whole library has the templates in it.
+    final templates = await (await session.templateSource)?.folder ?? '';
     return [
       for (final note in await fields.typedNotes(kinds, folder: project.folder))
-        if (projects.of(note.path) == project) note,
+        if (projects.of(note.path) == project &&
+            (templates.isEmpty || !p.posix.isWithin(templates, note.path)))
+          note,
     ];
   }
 

@@ -6436,6 +6436,28 @@ final class LatvianStrings extends Strings {
   @override
   String get storyDatesMove => 'Pārcelt datumus';
   @override
+  String get timelineTitle => 'Laika līnija';
+  @override
+  String get timelineChronology => 'Hronoloģija';
+  @override
+  String get timelinePlot => 'Sižets';
+  @override
+  String get timelineCompact => 'Kompakti';
+  @override
+  String get timelineToScale => 'Mērogā';
+  @override
+  String get timelineOutOfOrder => 'Stāstīta ārpus kārtas';
+  @override
+  String get timelineNoDate => 'Bez datuma';
+  @override
+  String get timelineAbout =>
+      'Piešķir ainai vai notikumam datumu, un tas būs šeit, notikumu secībā.';
+  @override
+  String get timelineChanged =>
+      'Nav izdarīts: piezīme ir mainījusies. Mēģini vēlreiz.';
+  @override
+  String get novelUntil => 'Līdz';
+  @override
   String get novelWhen => 'Kad';
   @override
   String get novelPov => 'Skatpunkts';

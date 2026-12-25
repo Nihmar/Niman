@@ -6596,6 +6596,29 @@ final class RomanianStrings extends Strings {
   @override
   String get storyDatesMove => 'Mută datele';
   @override
+  String get timelineTitle => 'Cronologie';
+  @override
+  String get timelineChronology => 'Ordinea faptelor';
+  @override
+  String get timelinePlot => 'Intrigă';
+  @override
+  String get timelineCompact => 'Compact';
+  @override
+  String get timelineToScale => 'La scară';
+  @override
+  String get timelineOutOfOrder => 'Povestită în altă ordine';
+  @override
+  String get timelineNoDate => 'Fără dată';
+  @override
+  String get timelineAbout =>
+      'Dă o dată unei scene sau unui eveniment și va fi aici, în ordinea în '
+      'care se întâmplă lucrurile.';
+  @override
+  String get timelineChanged =>
+      'Nu s-a făcut: nota s-a schimbat. Încearcă din nou.';
+  @override
+  String get novelUntil => 'Până la';
+  @override
   String get novelWhen => 'Când';
   @override
   String get novelPov => 'Punct de vedere';

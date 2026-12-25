@@ -6548,6 +6548,29 @@ final class BelarusianStrings extends Strings {
   @override
   String get storyDatesMove => 'Перанесці даты';
   @override
+  String get timelineTitle => 'Стужка часу';
+  @override
+  String get timelineChronology => 'Храналогія';
+  @override
+  String get timelinePlot => 'Сюжэт';
+  @override
+  String get timelineCompact => 'Сцісла';
+  @override
+  String get timelineToScale => 'У маштабе';
+  @override
+  String get timelineOutOfOrder => 'Расказана па-за парадкам';
+  @override
+  String get timelineNoDate => 'Без даты';
+  @override
+  String get timelineAbout =>
+      'Дайце сцэне або падзеі дату, і яна будзе тут, у парадку, у якім усё '
+      'адбываецца.';
+  @override
+  String get timelineChanged =>
+      'Не зроблена: нататка змянілася. Паспрабуйце яшчэ раз.';
+  @override
+  String get novelUntil => 'Да';
+  @override
   String get novelWhen => 'Калі';
   @override
   String get novelPov => 'Пункт гледжання';

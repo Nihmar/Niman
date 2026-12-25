@@ -6395,6 +6395,28 @@ final class TurkishStrings extends Strings {
   @override
   String get storyDatesMove => 'Tarihleri taşı';
   @override
+  String get timelineTitle => 'Zaman çizelgesi';
+  @override
+  String get timelineChronology => 'Kronoloji';
+  @override
+  String get timelinePlot => 'Olay örgüsü';
+  @override
+  String get timelineCompact => 'Sıkışık';
+  @override
+  String get timelineToScale => 'Ölçekli';
+  @override
+  String get timelineOutOfOrder => 'Sıra dışı anlatılan';
+  @override
+  String get timelineNoDate => 'Tarihsiz';
+  @override
+  String get timelineAbout =>
+      'Bir sahneye veya olaya tarih verin, olayların gerçekleştiği sırayla '
+      'burada olsun.';
+  @override
+  String get timelineChanged => 'Yapılmadı: not değişmiş. Yeniden deneyin.';
+  @override
+  String get novelUntil => 'Şu güne kadar';
+  @override
   String get novelWhen => 'Ne zaman';
   @override
   String get novelPov => 'Bakış açısı';

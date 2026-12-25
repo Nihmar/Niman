@@ -10,6 +10,7 @@ import 'package:niman/src/frontmatter/yaml_scalar.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/story_calendar.dart';
+import 'package:niman/src/projects/timeline.dart' show untilKey;
 import 'package:niman/src/ui/strings.dart';
 
 /// The Novel type's templates: name, without the `.md`, and text.
@@ -101,6 +102,7 @@ Map<String, String> novelTemplates() {
       folder: AppStrings.novelWorld,
       fields: [
         (when, '[timeline, whiteboard]'),
+        ((untilKey, AppStrings.novelUntil, 'type: story-date'), null),
         (place, '[list, whiteboard]'),
         (characters, null),
       ],

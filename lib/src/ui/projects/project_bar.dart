@@ -9,6 +9,7 @@ import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/projects/timeline.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/projects/project_icons.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -23,6 +24,8 @@ final class ProjectBar extends StatefulWidget {
     required this.onOpen,
     required this.onSection,
     this.onWhiteboards,
+    this.timeline,
+    this.onTimeline,
     super.key,
   });
 
@@ -41,6 +44,12 @@ final class ProjectBar extends StatefulWidget {
   /// Offers the whiteboards of the project (#1617); null with the feature off.
   final ValueChanged<Project>? onWhiteboards;
 
+  /// The path of the project note that shows its timeline (#1596).
+  final ValueNotifier<String?>? timeline;
+
+  /// Shows the timeline of the project.
+  final ValueChanged<Project>? onTimeline;
+
   @override
   State<ProjectBar> createState() => _ProjectBarState();
 }
@@ -49,13 +58,17 @@ final class _ProjectBarState extends State<ProjectBar> {
   Project? _project;
   List<TypedNote> _notes = const [];
   List<ProjectSection> _sections = const [];
+  bool _dated = false;
 
   @override
   void initState() {
     super.initState();
     widget.state.addListener(_follow);
+    widget.timeline?.addListener(_turned);
     _follow();
   }
+
+  void _turned() => setState(() {});
 
   @override
   void didUpdateWidget(ProjectBar old) {
@@ -64,12 +77,17 @@ final class _ProjectBarState extends State<ProjectBar> {
       old.state.removeListener(_follow);
       widget.state.addListener(_follow);
     }
+    if (old.timeline != widget.timeline) {
+      old.timeline?.removeListener(_turned);
+      widget.timeline?.addListener(_turned);
+    }
     if (old.state != widget.state || old.path != widget.path) _follow();
   }
 
   @override
   void dispose() {
     widget.state.removeListener(_follow);
+    widget.timeline?.removeListener(_turned);
     super.dispose();
   }
 
@@ -84,6 +102,10 @@ final class _ProjectBarState extends State<ProjectBar> {
     final sections = project == null
         ? const <ProjectSection>[]
         : projectSections(project, await state.templatesOf(project));
+    final dated =
+        project != null &&
+        timelineFields(await state.templatesOf(project)).values
+            .any((fields) => fields.isNotEmpty);
     // Another file, or a newer read, came in the meantime.
     if (!mounted || state.projects.of(widget.path) != project) return;
     if (project == null && _project == null) return;
@@ -91,6 +113,7 @@ final class _ProjectBarState extends State<ProjectBar> {
       _project = project;
       _notes = notes;
       _sections = sections;
+      _dated = dated;
     });
   }
 
@@ -103,6 +126,7 @@ final class _ProjectBarState extends State<ProjectBar> {
         .where((note) => note.path == widget.path)
         .firstOrNull
         ?.type;
+    final timeline = widget.timeline?.value == project.notePath;
     final manuscript = _notes
         .where((note) => note.type == manuscriptNoteType)
         .firstOrNull;
@@ -125,8 +149,11 @@ final class _ProjectBarState extends State<ProjectBar> {
                 projectNoteType,
                 AppStrings.slidesOverview,
                 tooltip: project.name,
-                selected: widget.path == project.notePath,
-                onTap: () => widget.onOpen(project.notePath),
+                selected: widget.path == project.notePath && !timeline,
+                onTap: () {
+                  widget.timeline?.value = null;
+                  widget.onOpen(project.notePath);
+                },
               ),
               if (manuscript != null)
                 _entry(
@@ -136,6 +163,15 @@ final class _ProjectBarState extends State<ProjectBar> {
                   AppStrings.novelManuscript,
                   selected: widget.path == manuscript.path,
                   onTap: () => widget.onOpen(manuscript.path),
+                ),
+              if (_dated && widget.onTimeline != null)
+                _entry(
+                  'timeline',
+                  project.notePath,
+                  'timeline',
+                  AppStrings.timelineTitle,
+                  selected: widget.path == project.notePath && timeline,
+                  onTap: () => widget.onTimeline!(project),
                 ),
               for (final section in _sections)
                 _entry(

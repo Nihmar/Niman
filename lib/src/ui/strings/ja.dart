@@ -5908,6 +5908,26 @@ final class JapaneseStrings extends Strings {
   @override
   String get storyDatesMove => '日付を移す';
   @override
+  String get timelineTitle => 'タイムライン';
+  @override
+  String get timelineChronology => '時系列';
+  @override
+  String get timelinePlot => '語りの順';
+  @override
+  String get timelineCompact => '詰めて表示';
+  @override
+  String get timelineToScale => '実際の間隔';
+  @override
+  String get timelineOutOfOrder => '時系列から外れたシーン';
+  @override
+  String get timelineNoDate => '日付なし';
+  @override
+  String get timelineAbout => 'シーンや出来事に日付を付けると、起こる順にここに並びます。';
+  @override
+  String get timelineChanged => '実行できませんでした。ノートが変更されています。もう一度お試しください。';
+  @override
+  String get novelUntil => '終わりの日';
+  @override
   String get novelWhen => 'いつ';
   @override
   String get novelPov => '視点';

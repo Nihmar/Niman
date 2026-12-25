@@ -6402,6 +6402,28 @@ final class EstonianStrings extends Strings {
   @override
   String get storyDatesMove => 'Nihuta kuupäevad';
   @override
+  String get timelineTitle => 'Ajajoon';
+  @override
+  String get timelineChronology => 'Kronoloogia';
+  @override
+  String get timelinePlot => 'Süžee';
+  @override
+  String get timelineCompact => 'Tihe';
+  @override
+  String get timelineToScale => 'Mõõtkavas';
+  @override
+  String get timelineOutOfOrder => 'Jutustatud väljaspool järjekorda';
+  @override
+  String get timelineNoDate => 'Kuupäevata';
+  @override
+  String get timelineAbout =>
+      'Anna stseenile või sündmusele kuupäev ja see on siin, asjade toimumise '
+      'järjekorras.';
+  @override
+  String get timelineChanged => 'Tegemata: märge on muutunud. Proovi uuesti.';
+  @override
+  String get novelUntil => 'Kuni';
+  @override
   String get novelWhen => 'Millal';
   @override
   String get novelPov => 'Vaatepunkt';

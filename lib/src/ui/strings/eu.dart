@@ -6555,6 +6555,28 @@ final class BasqueStrings extends Strings {
   @override
   String get storyDatesMove => 'Mugitu datak';
   @override
+  String get timelineTitle => 'Denbora-lerroa';
+  @override
+  String get timelineChronology => 'Kronologia';
+  @override
+  String get timelinePlot => 'Trama';
+  @override
+  String get timelineCompact => 'Trinkoa';
+  @override
+  String get timelineToScale => 'Eskalan';
+  @override
+  String get timelineOutOfOrder => 'Ordenaz kanpo kontatua';
+  @override
+  String get timelineNoDate => 'Datarik gabe';
+  @override
+  String get timelineAbout =>
+      'Eman data bat eszena edo gertaera bati eta hemen egongo da, gauzak '
+      'gertatzen diren ordenan.';
+  @override
+  String get timelineChanged => 'Ez da egin: oharra aldatu da. Saiatu berriro.';
+  @override
+  String get novelUntil => 'Noiz arte';
+  @override
   String get novelWhen => 'Noiz';
   @override
   String get novelPov => 'Ikuspuntua';

@@ -6540,6 +6540,28 @@ final class ItalianStrings extends Strings {
   @override
   String get storyDatesMove => 'Sposta le date';
   @override
+  String get timelineTitle => 'Linea del tempo';
+  @override
+  String get timelineChronology => 'Cronologia';
+  @override
+  String get timelinePlot => 'Intreccio';
+  @override
+  String get timelineCompact => 'Compatta';
+  @override
+  String get timelineToScale => 'In scala';
+  @override
+  String get timelineOutOfOrder => 'Raccontata fuori ordine';
+  @override
+  String get timelineNoDate => 'Senza data';
+  @override
+  String get timelineAbout =>
+      'Dai una data a una scena o a un evento e la trovi qui, nell’ordine in '
+      'cui le cose accadono.';
+  @override
+  String get timelineChanged => 'Non fatto: la nota è cambiata. Riprova.';
+  @override
+  String get novelUntil => 'Fino a';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Punto di vista';

@@ -136,9 +136,16 @@ void main() {
     await tap(tester, 'overview-check-alone');
     expect(key('project-overview'), findsNothing);
 
-    // The pencil is the note as Markdown.
+    // The timeline is on the same note, until the Overview is asked for.
+    await tap(tester, 'project-bar-timeline');
+    await comes(tester, key('timeline'));
+    expect(key('project-overview'), findsNothing);
     await tap(tester, 'project-bar-overview');
     await comes(tester, key('project-overview'));
+    expect(key('timeline'), findsNothing);
+
+    // The pencil is the note as Markdown. Opened again, the note is read again.
+    await comes(tester, key('kind-edit-raw'));
     await tap(tester, 'kind-edit-raw');
     expect(key('project-overview'), findsNothing);
     await tap(tester, 'kind-show-list');

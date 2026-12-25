@@ -6476,6 +6476,29 @@ final class CzechStrings extends Strings {
   @override
   String get storyDatesMove => 'Posunout data';
   @override
+  String get timelineTitle => 'Časová osa';
+  @override
+  String get timelineChronology => 'Chronologie';
+  @override
+  String get timelinePlot => 'Děj';
+  @override
+  String get timelineCompact => 'Kompaktní';
+  @override
+  String get timelineToScale => 'V měřítku';
+  @override
+  String get timelineOutOfOrder => 'Vyprávěno mimo pořadí';
+  @override
+  String get timelineNoDate => 'Bez data';
+  @override
+  String get timelineAbout =>
+      'Dejte scéně nebo události datum a bude tady, v pořadí, v jakém se věci '
+      'dějí.';
+  @override
+  String get timelineChanged =>
+      'Neprovedeno: poznámka se změnila. Zkuste to znovu.';
+  @override
+  String get novelUntil => 'Do';
+  @override
   String get novelWhen => 'Kdy';
   @override
   String get novelPov => 'Úhel pohledu';

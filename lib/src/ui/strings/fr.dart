@@ -6678,6 +6678,28 @@ final class FrenchStrings extends Strings {
   @override
   String get storyDatesMove => 'Déplacer les dates';
   @override
+  String get timelineTitle => 'Chronologie';
+  @override
+  String get timelineChronology => 'Ordre des faits';
+  @override
+  String get timelinePlot => 'Ordre du récit';
+  @override
+  String get timelineCompact => 'Compacte';
+  @override
+  String get timelineToScale => 'À l’échelle';
+  @override
+  String get timelineOutOfOrder => 'Racontée hors de l’ordre';
+  @override
+  String get timelineNoDate => 'Sans date';
+  @override
+  String get timelineAbout =>
+      'Donnez une date à une scène ou à un événement et elle est ici, dans '
+      'l’ordre des faits.';
+  @override
+  String get timelineChanged => 'Non effectué : la note a changé. Réessayez.';
+  @override
+  String get novelUntil => 'Jusqu’à';
+  @override
   String get novelWhen => 'Quand';
   @override
   String get novelPov => 'Point de vue';

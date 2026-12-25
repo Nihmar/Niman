@@ -6537,6 +6537,29 @@ final class BosnianStrings extends Strings {
   @override
   String get storyDatesMove => 'Pomjeri datume';
   @override
+  String get timelineTitle => 'Vremenska linija';
+  @override
+  String get timelineChronology => 'Hronologija';
+  @override
+  String get timelinePlot => 'Radnja';
+  @override
+  String get timelineCompact => 'Sažeto';
+  @override
+  String get timelineToScale => 'U razmjeri';
+  @override
+  String get timelineOutOfOrder => 'Ispričano van redoslijeda';
+  @override
+  String get timelineNoDate => 'Bez datuma';
+  @override
+  String get timelineAbout =>
+      'Dajte sceni ili događaju datum i bit će ovdje, redom kojim se stvari '
+      'dešavaju.';
+  @override
+  String get timelineChanged =>
+      'Nije urađeno: bilješka se promijenila. Pokušajte ponovo.';
+  @override
+  String get novelUntil => 'Do';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Tačka gledišta';

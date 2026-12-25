@@ -6570,6 +6570,29 @@ final class SpanishStrings extends Strings {
   @override
   String get storyDatesMove => 'Mover las fechas';
   @override
+  String get timelineTitle => 'Línea de tiempo';
+  @override
+  String get timelineChronology => 'Cronología';
+  @override
+  String get timelinePlot => 'Trama';
+  @override
+  String get timelineCompact => 'Compacta';
+  @override
+  String get timelineToScale => 'A escala';
+  @override
+  String get timelineOutOfOrder => 'Contada fuera de orden';
+  @override
+  String get timelineNoDate => 'Sin fecha';
+  @override
+  String get timelineAbout =>
+      'Pon fecha a una escena o a un acontecimiento y aparecerá aquí, en el '
+      'orden en que suceden las cosas.';
+  @override
+  String get timelineChanged =>
+      'No se ha hecho: la nota ha cambiado. Inténtalo de nuevo.';
+  @override
+  String get novelUntil => 'Hasta';
+  @override
   String get novelWhen => 'Cuándo';
   @override
   String get novelPov => 'Punto de vista';

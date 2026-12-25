@@ -6511,6 +6511,29 @@ final class FinnishStrings extends Strings {
   @override
   String get storyDatesMove => 'Siirrä päivät';
   @override
+  String get timelineTitle => 'Aikajana';
+  @override
+  String get timelineChronology => 'Kronologia';
+  @override
+  String get timelinePlot => 'Juoni';
+  @override
+  String get timelineCompact => 'Tiivis';
+  @override
+  String get timelineToScale => 'Mittakaavassa';
+  @override
+  String get timelineOutOfOrder => 'Kerrottu järjestyksen ulkopuolella';
+  @override
+  String get timelineNoDate => 'Ei päivää';
+  @override
+  String get timelineAbout =>
+      'Anna kohtaukselle tai tapahtumalle päivä, niin se on tässä tapahtumien '
+      'järjestyksessä.';
+  @override
+  String get timelineChanged =>
+      'Ei tehty: muistiinpano on muuttunut. Yritä uudelleen.';
+  @override
+  String get novelUntil => 'Asti';
+  @override
   String get novelWhen => 'Milloin';
   @override
   String get novelPov => 'Näkökulma';

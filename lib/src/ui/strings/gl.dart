@@ -6521,6 +6521,28 @@ final class GalicianStrings extends Strings {
   @override
   String get storyDatesMove => 'Mover as datas';
   @override
+  String get timelineTitle => 'Liña do tempo';
+  @override
+  String get timelineChronology => 'Cronoloxía';
+  @override
+  String get timelinePlot => 'Trama';
+  @override
+  String get timelineCompact => 'Compacta';
+  @override
+  String get timelineToScale => 'A escala';
+  @override
+  String get timelineOutOfOrder => 'Contada fóra de orde';
+  @override
+  String get timelineNoDate => 'Sen data';
+  @override
+  String get timelineAbout =>
+      'Ponlle data a unha escena ou a un acontecemento e estará aquí, na orde '
+      'en que pasan as cousas.';
+  @override
+  String get timelineChanged => 'Non se fixo: a nota cambiou. Téntao de novo.';
+  @override
+  String get novelUntil => 'Ata';
+  @override
   String get novelWhen => 'Cando';
   @override
   String get novelPov => 'Punto de vista';

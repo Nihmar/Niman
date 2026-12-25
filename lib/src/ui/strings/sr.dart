@@ -6526,6 +6526,29 @@ final class SerbianStrings extends Strings {
   @override
   String get storyDatesMove => 'Помери датуме';
   @override
+  String get timelineTitle => 'Временска линија';
+  @override
+  String get timelineChronology => 'Хронологија';
+  @override
+  String get timelinePlot => 'Радња';
+  @override
+  String get timelineCompact => 'Сажето';
+  @override
+  String get timelineToScale => 'У размери';
+  @override
+  String get timelineOutOfOrder => 'Испричано ван редоследа';
+  @override
+  String get timelineNoDate => 'Без датума';
+  @override
+  String get timelineAbout =>
+      'Дајте сцени или догађају датум и биће овде, редом којим се ствари '
+      'дешавају.';
+  @override
+  String get timelineChanged =>
+      'Није урађено: белешка се променила. Покушајте поново.';
+  @override
+  String get novelUntil => 'До';
+  @override
   String get novelWhen => 'Када';
   @override
   String get novelPov => 'Тачка гледишта';
