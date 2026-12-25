@@ -6836,6 +6836,8 @@ final class NorwegianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'tagg $name';
   @override
+  String viewNot(String what) => 'ikke $what';
+  @override
   String get todoBlockDueOverdue => 'forfalt';
   @override
   String get todoBlockDueToday => 'forfaller i dag';

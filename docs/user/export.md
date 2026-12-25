@@ -160,7 +160,8 @@ the list it is **at the moment of the conversion** — ☐ and ☑ and the words
 each task, links by their labels — in the HTML, the PDF (printed or drawn) and
 the EPUB, not as its source; a block with an error prints its error lines. In
 a zip or a book the tasks are not at hand, and the block is printed as the code
-it is on disk.
+it is on disk. A [`view` block](view-block.md#printing-and-exporting) is printed
+the same way, as a table of the notes it shows then.
 
 A kanban board exports as its board, in every format, while Kanban boards
 are on in [Features](features.md) (off, it exports as its sections and

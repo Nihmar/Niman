@@ -6825,6 +6825,8 @@ final class DanishStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'tag $name';
   @override
+  String viewNot(String what) => 'ikke $what';
+  @override
   String get todoBlockDueOverdue => 'forfaldne';
   @override
   String get todoBlockDueToday => 'forfalder i dag';

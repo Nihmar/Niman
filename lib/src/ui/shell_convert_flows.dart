@@ -4,7 +4,7 @@
 /// shell only wires them in.
 library;
 
-import 'package:niman/src/convert/convert_todo_sources.dart';
+import 'package:niman/src/convert/convert_fence_sources.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/resolver.dart';
@@ -25,7 +25,7 @@ final class ShellConvertFlows {
     required Future<String?> Function() pdfEngineLookup,
     required EpubMetadataLookup epubMetadataProblem,
     required LinkSource? Function() linkSource,
-    required ConvertTodoSources todoBlocks,
+    required ConvertFenceSources fences,
     required void Function(String folder) reveal,
     required void Function(String note) open,
   }) : convert = ConvertFlow(
@@ -36,7 +36,7 @@ final class ShellConvertFlows {
          pdfEngineLookup: pdfEngineLookup,
          epubMetadataProblem: epubMetadataProblem,
          linkSource: linkSource,
-         todoBlocks: todoBlocks,
+         fences: fences,
          reveal: reveal,
          open: open,
        ),
@@ -46,7 +46,7 @@ final class ShellConvertFlows {
          guard: guard,
          saveOpen: saveOpen,
          linkSource: linkSource,
-         todoBlocks: todoBlocks,
+         fences: fences,
          reveal: reveal,
        );
 

@@ -68,6 +68,10 @@ abstract interface class FieldSource {
   /// One read for the lot, however many notes a project has.
   Future<List<TypedNote>> typedNotes(Set<String> types, {String? folder});
 
+  /// The notes [ids], in that order, with what they hold of [keys], lowercased
+  /// (#1599).
+  Future<List<TypedNote>> notesOf(List<int> ids, Set<String> keys);
+
   /// The files under [folder] whose name ends in [extension] (`.canvas`), in
   /// path order (#1617).
   Future<List<Note>> filesUnder(String folder, String extension);
@@ -177,6 +181,34 @@ final class FieldRepo implements FieldSource {
       (held[field.key] ??= []).add(field.value);
     }
     return out;
+  }
+
+  @override
+  Future<List<TypedNote>> notesOf(List<int> ids, Set<String> keys) async {
+    if (ids.isEmpty) return const [];
+    final fields = _db.frontmatterFields;
+    final rows = await (_db.select(
+      _db.notes,
+    )..where((n) => n.id.isIn(ids))).get();
+    final held = <int, Map<String, List<String>>>{};
+    final values =
+        await (_db.select(fields)
+              ..where((f) => f.noteId.isIn(ids) & f.key.isIn({...keys, 'type'}))
+              ..orderBy([(f) => OrderingTerm.asc(f.rowId)]))
+            .get();
+    for (final value in values) {
+      ((held[value.noteId] ??= {})[value.key] ??= []).add(value.value);
+    }
+    final byId = {for (final row in rows) row.id: row};
+    return [
+      for (final id in ids)
+        if (byId[id] case final row?)
+          TypedNote(
+            row: row,
+            type: held[id]?['type']?.first.trim().toLowerCase() ?? '',
+            fields: held[id] ?? const {},
+          ),
+    ];
   }
 
   @override

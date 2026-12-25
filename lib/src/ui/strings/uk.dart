@@ -6930,6 +6930,8 @@ final class UkrainianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'тег $name';
   @override
+  String viewNot(String what) => 'не $what';
+  @override
   String get todoBlockDueOverdue => 'прострочені';
   @override
   String get todoBlockDueToday => 'термін сьогодні';

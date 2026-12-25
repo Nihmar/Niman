@@ -7069,6 +7069,8 @@ final class FrenchStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'étiquette $name';
   @override
+  String viewNot(String what) => 'pas $what';
+  @override
   String get todoBlockDueOverdue => 'en retard';
   @override
   String get todoBlockDueToday => 'échéance aujourd’hui';

@@ -6769,6 +6769,8 @@ final class HindiStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'टैग $name';
   @override
+  String viewNot(String what) => '$what नहीं';
+  @override
   String get todoBlockDueOverdue => 'समय-सीमा पार';
   @override
   String get todoBlockDueToday => 'आज की समय-सीमा';

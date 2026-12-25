@@ -6982,6 +6982,8 @@ final class RomanianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'etichetă $name';
   @override
+  String viewNot(String what) => 'nu $what';
+  @override
   String get todoBlockDueOverdue => 'întârziate';
   @override
   String get todoBlockDueToday => 'termen azi';

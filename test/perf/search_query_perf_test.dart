@@ -23,6 +23,7 @@ import 'package:drift/drift.dart' show Variable;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
 import 'package:niman/src/search/query/query_note_source.dart';
 import 'package:niman/src/search/query/query_parser.dart';
@@ -388,6 +389,50 @@ void main() {
     }
     expect(slow, isEmpty);
   });
+
+  test(
+    'a `view` block is asked in the time the design allows (#1599)',
+    () async {
+      // What a block asks: a page of notes with their fields, or its counts.
+      final slow = <String>[];
+      final fields = FieldRepo(db);
+      final clock = Stopwatch();
+      void took(String text, double ceiling) {
+        final ms = clock.elapsedMilliseconds;
+        print('${text.padRight(48)} ${ms.toString().padLeft(6)} ms');
+        if (ms > _bar(ceiling)) slow.add('$text: $ms ms');
+      }
+
+      for (final (text, limit) in const [
+        ('type:note in:f0005 sort:when', 51),
+        ('type:note sort:when', 501),
+        ('status:draft sort:-count', 51),
+      ]) {
+        final query = parseQuery(text, fieldKeys: _keys);
+        clock
+          ..reset()
+          ..start();
+        final hits = await search.search(query, id: null, limit: limit);
+        final rows = await fields.notesOf(
+          [for (final hit in hits) hit.noteId],
+          const {'when', 'status', 'count'},
+        );
+        took('$text, $limit rows', 1000);
+        expect(rows, hasLength(hits.length));
+        expect(rows.every((row) => row.fields.isNotEmpty), isTrue);
+      }
+      for (final text in const ['type:note in:f0005', 'type:note', '#big']) {
+        final query = parseQuery(text, fieldKeys: _keys);
+        clock
+          ..reset()
+          ..start();
+        final counts = await search.tally(query, 'status');
+        took('counts of $text by status', 3000);
+        expect(counts, isNotEmpty);
+      }
+      expect(slow, isEmpty);
+    },
+  );
 
   test(
     'the forms of the words are asked through the full-text indexes',

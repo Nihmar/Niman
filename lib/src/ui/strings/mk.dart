@@ -6910,6 +6910,8 @@ final class MacedonianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'ознака $name';
   @override
+  String viewNot(String what) => 'не е $what';
+  @override
   String get todoBlockDueOverdue => 'задоцнети';
   @override
   String get todoBlockDueToday => 'рок денес';

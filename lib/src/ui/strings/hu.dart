@@ -6877,6 +6877,8 @@ final class HungarianStrings extends Strings {
   @override
   String todoBlockTag(String name) => '$name címke';
   @override
+  String viewNot(String what) => 'nem $what';
+  @override
   String get todoBlockDueOverdue => 'lejárt';
   @override
   String get todoBlockDueToday => 'ma esedékes';

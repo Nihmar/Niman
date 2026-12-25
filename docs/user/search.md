@@ -267,6 +267,9 @@ greatest come first. The notes without that property are last. `sort:words`,
 `sort:modified`, `sort:created` and `sort:name` need no property. It takes the
 place of the **Sort** button for that search.
 
+The same query draws a table, cards or a board in a note: see
+[the view block](view-block.md).
+
 **Links.** `has:link` finds the notes with a link (or an embed) to another
 note of the library: a link to a web address, or to a note that is not there,
 does not count. `linksto:[[Note]]` finds the notes that link to *Note* — by its name,

@@ -16,7 +16,7 @@ import 'package:niman/src/export/epub_book.dart';
 import 'package:niman/src/export/epub_note_writer.dart';
 import 'package:niman/src/export/export_note.dart';
 import 'package:niman/src/export/export_sources.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
@@ -42,7 +42,7 @@ const AppLogger _log = AppLogger(name: 'export');
 /// the container is made, at the stages a stop can land between — before the
 /// book, between its pictures, after the page is built — and answers with
 /// [EpubExportCancelled] rather than a file.
-/// [todoBlocks] are the lists the note's `todo` fences are at this moment
+/// [fences] are the lists the note's `todo` fences are at this moment
 /// (#1152). [writerProbe] is told, by a test, which isolate writes.
 Future<ExportPayload> exportNoteEpub({
   required String text,
@@ -54,7 +54,7 @@ Future<ExportPayload> exportNoteEpub({
   WhiteboardPictures? whiteboards,
   HeldPictures? held,
   bool Function()? isCancelled,
-  PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
+  PrintedFences fences = const <String, PrintedFence>{},
   bool kanban = false,
   @visibleForTesting SendPort? writerProbe,
 }) async {
@@ -88,7 +88,7 @@ Future<ExportPayload> exportNoteEpub({
       cover: cover,
       pictures: pictures,
       held: held,
-      todoBlocks: todoBlocks,
+      fences: fences,
       kanban: kanban,
     ),
     isCancelled: isCancelled,

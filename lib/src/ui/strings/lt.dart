@@ -6931,6 +6931,8 @@ final class LithuanianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'žyma $name';
   @override
+  String viewNot(String what) => 'ne $what';
+  @override
   String get todoBlockDueOverdue => 'pavėluotos';
   @override
   String get todoBlockDueToday => 'terminas šiandien';

@@ -7,7 +7,7 @@ import 'dart:typed_data';
 
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/paper_size.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:path/path.dart' as p;
@@ -60,7 +60,7 @@ ExportPayload exportMarkdown({
 /// `text` is the note as it stands — the caller saves the editor first —
 /// `title` is what its page is called (`displayNameOf`), `path` its
 /// library-relative path (its name becomes the file's), and `root` the
-/// library's absolute root. `todoBlocks` are the lists the note's `todo`
+/// library's absolute root. `fences` are the lists the note's `todo`
 /// fences are at this moment (#1152). `kanban` says the Kanban feature is on
 /// (#1170). `paper` is what an HTML page asks a printer for (#1285).
 Future<ExportPayload> exportNote({
@@ -72,7 +72,7 @@ Future<ExportPayload> exportNote({
   required ExportFileFormat format,
   LinkSource? linkSource,
   WhiteboardPictures? whiteboards,
-  PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
+  PrintedFences fences = const <String, PrintedFence>{},
   bool kanban = false,
   PaperSize paper = PaperSize.a4,
 }) async {
@@ -90,7 +90,7 @@ Future<ExportPayload> exportNote({
         root: root,
         linkSource: linkSource,
         whiteboards: whiteboards,
-        todoBlocks: todoBlocks,
+        fences: fences,
         kanban: kanban,
       );
       final page = await ExportSources.page(

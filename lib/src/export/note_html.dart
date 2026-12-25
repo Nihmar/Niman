@@ -73,8 +73,8 @@ final class NoteHtml {
 
   /// The source of each closed `todo` fence of the note, in order (#1152):
   /// what an export puts to the tasks before the page is built.
-  List<String> todoBlockSources() {
-    final targets = TodoBlockSources();
+  List<String> fenceSources() {
+    final targets = FenceSources();
     TreeHtml(source.text, hooks: targets).render();
     return targets.sources;
   }

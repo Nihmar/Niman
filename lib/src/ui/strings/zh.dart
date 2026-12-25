@@ -6150,6 +6150,8 @@ final class ChineseStrings extends Strings {
   @override
   String todoBlockTag(String name) => '标签 $name';
   @override
+  String viewNot(String what) => '非 $what';
+  @override
   String get todoBlockDueOverdue => '已逾期';
   @override
   String get todoBlockDueToday => '今天到期';

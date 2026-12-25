@@ -351,6 +351,26 @@ final class CompiledQuery {
     );
   }
 
+  /// How many of the notes the query names have each value of the field [key],
+  /// the most first, at most [limit] values; those with none are under null.
+  QueryStatement tally(String key, {required int limit}) {
+    final args = SqlArgs();
+    final from = match == null
+        ? 'notes WHERE notes.is_dir = 0'
+        : 'notes_fts JOIN notes ON notes.id = notes_fts.rowid '
+              'WHERE notes_fts MATCH ${args.add(match)}';
+    final conditions = _where(args);
+    return (
+      sql:
+          'SELECT f.value AS value, count(*) AS c '
+          'FROM (SELECT notes.id AS id FROM $from$conditions) AS found '
+          'LEFT JOIN frontmatter_fields f '
+          'ON f.note_id = found.id AND f.key = ${args.add(key)} '
+          'GROUP BY f.value ORDER BY c DESC LIMIT ${args.add(limit)}',
+      args: args.values,
+    );
+  }
+
   /// The paths of every Markdown note the query names, in path order: what a
   /// replace reads when the query has words.
   QueryStatement paths() {

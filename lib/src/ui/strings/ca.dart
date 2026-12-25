@@ -6962,6 +6962,8 @@ final class CatalanStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'etiqueta $name';
   @override
+  String viewNot(String what) => 'no $what';
+  @override
   String get todoBlockDueOverdue => 'endarrerides';
   @override
   String get todoBlockDueToday => 'venç avui';

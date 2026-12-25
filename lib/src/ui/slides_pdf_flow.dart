@@ -8,7 +8,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/convert/convert_todo_sources.dart';
+import 'package:niman/src/convert/convert_fence_sources.dart';
 import 'package:niman/src/convert/note_file_builder.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/library_features.dart';
@@ -37,7 +37,7 @@ import 'package:path/path.dart' as p;
 final class SlidesPdfFlow {
   /// Saves from [session]'s library through [seams]. [guard] serializes
   /// mutating flows and [saveOpen] writes the open notes' edits first;
-  /// [reveal] shows a folder in the tree; [todoBlocks] says what a `todo`
+  /// [reveal] shows a folder in the tree; [fences] says what a `todo`
   /// fence is, as the conversion's does.
   new({
     required this.session,
@@ -45,7 +45,7 @@ final class SlidesPdfFlow {
     required this.guard,
     required this.saveOpen,
     required this.linkSource,
-    required this.todoBlocks,
+    required this.fences,
     required this.reveal,
   });
 
@@ -65,7 +65,7 @@ final class SlidesPdfFlow {
   final LinkSource? Function() linkSource;
 
   /// The lists a note's `todo` fences are right now.
-  final ConvertTodoSources? todoBlocks;
+  final ConvertFenceSources? fences;
 
   /// Shows a folder of the library in the tree.
   final void Function(String folder) reveal;
@@ -184,7 +184,7 @@ final class SlidesPdfFlow {
         ),
         linkSource: links,
         whiteboards: whiteboards,
-        todoBlocks: todoBlocks,
+        fences: fences,
       ).build(
         format: ExportFormat.pdf,
         path: path,

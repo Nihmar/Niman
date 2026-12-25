@@ -108,8 +108,15 @@ final class _Reader {
       );
       return;
     }
-    void fail(TodoBlockErrorKind kind) =>
-        errors.add(TodoBlockError(kind: kind, line: n, key: key, value: value));
+    void fail(TodoBlockErrorKind kind) => errors.add(
+      TodoBlockError(
+        kind: kind,
+        line: n,
+        key: key,
+        value: value,
+        expected: todoBlockExpected[key] ?? '',
+      ),
+    );
     if (value.isEmpty) {
       fail(TodoBlockErrorKind.missingValue);
     } else if (!_repeatable.contains(key) && !seen.add(key)) {

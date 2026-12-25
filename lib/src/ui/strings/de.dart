@@ -7009,6 +7009,8 @@ final class GermanStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'Tag $name';
   @override
+  String viewNot(String what) => 'nicht $what';
+  @override
   String get todoBlockDueOverdue => 'überfällig';
   @override
   String get todoBlockDueToday => 'heute fällig';

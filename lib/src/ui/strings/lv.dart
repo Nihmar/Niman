@@ -6820,6 +6820,8 @@ final class LatvianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'birka $name';
   @override
+  String viewNot(String what) => 'nav $what';
+  @override
   String get todoBlockDueOverdue => 'nokavēti';
   @override
   String get todoBlockDueToday => 'termiņš šodien';

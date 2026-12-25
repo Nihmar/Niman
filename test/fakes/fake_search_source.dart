@@ -139,6 +139,16 @@ final class FakeSearchSource implements SearchSource {
     );
   }
 
+  /// How many notes have each value of a field, by the field; none by default.
+  final Map<String, List<({String? value, int count})>> tallies = {};
+
+  @override
+  Future<List<({String? value, int count})>> tally(
+    SearchQuery query,
+    String key, {
+    int limit = 50,
+  }) async => tallies[key] ?? const [];
+
   /// What the index announces when it changes: a test fires it.
   final StreamController<void> changesController =
       StreamController<void>.broadcast();

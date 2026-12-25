@@ -10,8 +10,7 @@ import 'package:niman/src/export/html_spans.dart';
 import 'package:niman/src/export/html_text.dart';
 import 'package:niman/src/export/math_svg.dart';
 import 'package:niman/src/export/note_html_source.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
-import 'package:niman/src/export/todo_block_html.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/links/block_anchors.dart'
     show trailingBlockId, withoutTrailingBlockId;
 import 'package:niman/src/links/parser.dart';
@@ -59,7 +58,7 @@ final class ExportHooks extends HtmlHooks {
   String? leaf(LeafNode leaf, List<String> lines) {
     switch (leaf.kind) {
       case BlockKind.fencedCode:
-        final list = _todoList(lines);
+        final list = _answer(lines);
         if (list != null) return list;
         final diagram = mermaidBlockHtml(lines);
         if (diagram != null) {
@@ -85,14 +84,13 @@ final class ExportHooks extends HtmlHooks {
     }
   }
 
-  /// The list a closed `todo` fence of [lines] is, as the export found it, or
-  /// null for any other fence and for one that was not asked for (#1152).
-  String? _todoList(List<String> lines) {
+  /// What the closed fence of [lines] asks for, as the export found it, or null
+  /// for any other fence and for one that was not asked for (#1152, #1599).
+  String? _answer(List<String> lines) {
     final parts = fenceBody(lines);
     if (parts == null || !parts.closed) return null;
-    if (parts.language.toLowerCase() != 'todo') return null;
-    final printed = source.todoBlocks[todoBlockKey(parts.code)];
-    return printed == null ? null : todoBlockHtml(printed);
+    return source.fences[fenceKey(fenceSource(parts.language, parts.code))]
+        ?.toHtml();
   }
 
   @override
@@ -190,11 +188,12 @@ final class ExportHooks extends HtmlHooks {
 
 /// The `todo` fences a page holds, drawn nothing: what an export asks the
 /// tasks about before the page is built (#1152).
-final class TodoBlockSources extends HtmlHooks {
+final class FenceSources extends HtmlHooks {
   /// Hooks that only collect.
   new();
 
-  /// The source of each closed `todo` fence, in order, as written.
+  /// The source of each closed `todo` and `view` fence, in order
+  /// ([fenceSource]).
   final List<String> sources = <String>[];
 
   @override
@@ -203,8 +202,8 @@ final class TodoBlockSources extends HtmlHooks {
     final parts = fenceBody(lines);
     if (parts != null &&
         parts.closed &&
-        parts.language.toLowerCase() == 'todo') {
-      sources.add(parts.code);
+        askedFences.contains(parts.language.toLowerCase())) {
+      sources.add(fenceSource(parts.language, parts.code));
     }
     return '';
   }

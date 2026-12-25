@@ -6857,6 +6857,8 @@ final class CzechStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'štítek $name';
   @override
+  String viewNot(String what) => 'ne $what';
+  @override
   String get todoBlockDueOverdue => 'po termínu';
   @override
   String get todoBlockDueToday => 'termín dnes';

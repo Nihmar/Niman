@@ -52,6 +52,10 @@ final class _CountingFields implements FieldSource {
       _fields.filesUnder(folder, extension);
 
   @override
+  Future<List<TypedNote>> notesOf(List<int> ids, Set<String> keys) =>
+      _fields.notesOf(ids, keys);
+
+  @override
   Future<List<({Note note, String value})>> fieldValues(String key) {
     lookups++;
     return _fields.fieldValues(key);

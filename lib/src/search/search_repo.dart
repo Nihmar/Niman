@@ -264,6 +264,23 @@ final class SearchRepo implements SearchSource {
   }
 
   @override
+  Future<List<({String? value, int count})>> tally(
+    SearchQuery query,
+    String key, {
+    int limit = 50,
+  }) async {
+    if (query.isEmpty) return const [];
+    final rows = await _turn(null, const <QueryRow>[], () async {
+      final compiled = await compileFor(_db, query, folders: _folders);
+      return await runQueryStatement(_db, compiled.tally(key, limit: limit));
+    });
+    return [
+      for (final row in rows)
+        (value: row.read<String?>('value'), count: row.read<int>('c')),
+    ];
+  }
+
+  @override
   Future<Set<String>> fieldKeys() async {
     // A skip scan of `fields_key_value`: each step asks the index for the
     // next key past the last, so it reads one entry per key, not one per

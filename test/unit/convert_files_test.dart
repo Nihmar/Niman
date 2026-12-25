@@ -16,6 +16,7 @@ import 'package:niman/src/export/files/convert_request.dart';
 import 'package:niman/src/export/files/convert_resolver.dart';
 import 'package:niman/src/export/files/convert_result.dart';
 import 'package:niman/src/export/pdf_webview.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:path/path.dart' as p;
 
@@ -155,11 +156,11 @@ void main() {
 
   ConvertResolver resolver({Map<String, String>? todo}) => convertResolver(
     root: lib.path,
-    todoBlocks: todo == null
+    fences: todo == null
         ? null
         : (sources, note) async => {
             for (final source in sources)
-              todoBlockKey(source): PrintedTodoBlock(
+              fenceKey(source): PrintedTodoBlock(
                 head: 'Tasks',
                 tasks: [(done: false, text: todo.values.first)],
               ),

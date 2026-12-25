@@ -6919,6 +6919,8 @@ final class BosnianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'oznaka $name';
   @override
+  String viewNot(String what) => 'nije $what';
+  @override
   String get todoBlockDueOverdue => 'zakašnjelo';
   @override
   String get todoBlockDueToday => 'rok danas';

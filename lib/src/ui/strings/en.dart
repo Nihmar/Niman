@@ -6777,6 +6777,8 @@ final class EnglishStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'tag $name';
   @override
+  String viewNot(String what) => 'not $what';
+  @override
   String get todoBlockDueOverdue => 'overdue';
   @override
   String get todoBlockDueToday => 'due today';

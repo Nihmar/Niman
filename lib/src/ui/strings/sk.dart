@@ -6880,6 +6880,8 @@ final class SlovakStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'štítok $name';
   @override
+  String viewNot(String what) => 'nie $what';
+  @override
   String get todoBlockDueOverdue => 'po termíne';
   @override
   String get todoBlockDueToday => 'termín dnes';

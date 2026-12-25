@@ -14,7 +14,7 @@ import 'package:niman/src/export/export_note.dart';
 import 'package:niman/src/export/export_tree_book.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_webview.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/held_pictures.dart';
 import 'package:niman/src/links/resolver.dart';
@@ -117,7 +117,7 @@ typedef EpubNoteExport = Future<ExportPayload> Function({
   LinkSource? linkSource,
   WhiteboardPictures? whiteboards,
   bool Function()? isCancelled,
-  PrintedTodoBlocks todoBlocks,
+  PrintedFences fences,
   bool kanban,
   HeldPictures? held,
 });

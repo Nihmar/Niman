@@ -6894,6 +6894,8 @@ final class SwedishStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'tagg $name';
   @override
+  String viewNot(String what) => 'inte $what';
+  @override
   String get todoBlockDueOverdue => 'försenade';
   @override
   String get todoBlockDueToday => 'förfaller i dag';

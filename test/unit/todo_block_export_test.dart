@@ -12,6 +12,7 @@ import 'package:niman/src/export/export_note.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/note_html.dart';
 import 'package:niman/src/export/note_html_source.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/ui/export_todo_blocks.dart';
 import 'package:path/path.dart' as p;
@@ -25,7 +26,7 @@ const String _path = 'House/Repairs.md';
 void main() {
   late NoteTasksFixture fixture;
 
-  Future<PrintedTodoBlocks> printed(String text) async {
+  Future<PrintedFences> printed(String text) async {
     fixture = await NoteTasksFixture.open(
       todo: [
         'Call the plumber [[House/Repairs]] +house due:2026-09-08',
@@ -38,22 +39,24 @@ void main() {
     return await ExportTodoBlocks(fixture.host).of(text: text, notePath: _path);
   }
 
-  String body(String text, PrintedTodoBlocks blocks) =>
-      NoteHtml(NoteHtmlSource(text: text, title: 't', todoBlocks: blocks))
-          .body();
+  PrintedTodoBlock todoOf(PrintedFences blocks, String body) =>
+      blocks[fenceKey(fenceSource('todo', body))]! as PrintedTodoBlock;
+
+  String body(String text, PrintedFences blocks) =>
+      NoteHtml(NoteHtmlSource(text: text, title: 't', fences: blocks)).body();
 
   group('the sources of a note', () {
     test('are its closed todo fences, in order', () {
-      final sources = ExportSources.todoBlockSources(
+      final sources = ExportSources.fenceSources(
         '```todo\nlink: any\n```\n\n```dart\nx\n```\n\n- item\n\n'
         '  ```todo\n  project: a\n  ```\n\n```todo\nopen forever\n',
       );
-      expect(sources, ['link: any', 'project: a']);
+      expect(sources, ['todo\nlink: any', 'todo\nproject: a']);
     });
 
     test('the key ignores the indent and the blank lines', () {
       expect(
-        todoBlockKey('  link: any\n\n  due: today  \n'),
+        fenceKey('  link: any\n\n  due: today  \n'),
         'link: any\ndue: today',
       );
     });
@@ -64,7 +67,7 @@ void main() {
       'an empty block is the tasks that link the note, open then done',
       () async {
         final blocks = await printed(_note(''));
-        final block = blocks[todoBlockKey('')]!;
+        final block = todoOf(blocks, '');
         expect(block.head, 'Tasks · linked here · 1');
         expect(block.tasks, [
           (
@@ -80,7 +83,7 @@ void main() {
     test('links are their labels, never their syntax', () async {
       final blocks = await printed(_note('link: any\ndone: all\n'));
       final texts = [
-        for (final task in blocks[todoBlockKey('link: any\ndone: all')]!.tasks)
+        for (final task in todoOf(blocks, 'link: any\ndone: all').tasks)
           task.text,
       ];
       expect(
@@ -94,7 +97,7 @@ void main() {
 
     test('a block with an error prints its error lines and no task', () async {
       final blocks = await printed(_note('prio: A\nproject: house\n'));
-      final block = blocks[todoBlockKey('prio: A\nproject: house')]!;
+      final block = todoOf(blocks, 'prio: A\nproject: house');
       expect(block.tasks, isEmpty);
       expect(block.problems, [
         'Unknown key prio — did you mean priority? — Line 1 of the block',
@@ -104,7 +107,7 @@ void main() {
 
     test('a block that lists nothing says so', () async {
       final blocks = await printed(_note('link: any\nproject: nothing\n'));
-      final block = blocks[todoBlockKey('link: any\nproject: nothing')]!;
+      final block = todoOf(blocks, 'link: any\nproject: nothing');
       expect(block.tasks, isEmpty);
       expect(block.empty, 'No tasks match');
     });
@@ -174,7 +177,7 @@ void main() {
         root: '/lib',
         language: 'en',
         format: ExportFileFormat.html,
-        todoBlocks: await printed(text),
+        fences: await printed(text),
       );
       final page = utf8.decode(payload.bytes);
       expect(page, contains('class="todo-block"'));
@@ -194,7 +197,7 @@ void main() {
       path: _path,
       root: root.path,
       language: 'en',
-      todoBlocks: await printed(text),
+      fences: await printed(text),
     );
     final file = p.join(root.path, 'out.epub');
     await File(file).writeAsBytes(payload.bytes);

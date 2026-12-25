@@ -6956,6 +6956,8 @@ final class SpanishStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'etiqueta $name';
   @override
+  String viewNot(String what) => 'no $what';
+  @override
   String get todoBlockDueOverdue => 'vencidas';
   @override
   String get todoBlockDueToday => 'vence hoy';

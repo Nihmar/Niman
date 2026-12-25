@@ -1,4 +1,5 @@
 import 'package:niman/src/export/export_sources.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/task_link_label.dart';
@@ -25,28 +26,30 @@ final class ExportTodoBlocks {
 
   /// The lists the closed `todo` fences of [text] are, by the key of their
   /// source, [text] being the note at library-relative [notePath].
-  Future<PrintedTodoBlocks> of({
-    required String text,
-    required String notePath,
-  }) => ofSources(ExportSources.todoBlockSources(text), notePath: notePath);
+  Future<PrintedFences> of({required String text, required String notePath}) =>
+      ofSources(ExportSources.fenceSources(text), notePath: notePath);
 
-  /// The same, for the [sources] of the fences, already taken from the note:
+  /// The same, for the [sources] of the fences ([fenceSource]), already taken
+  /// from the note:
   /// what a conversion that runs on another isolate sends here, in place of
   /// the note's text.
-  Future<PrintedTodoBlocks> ofSources(
+  Future<PrintedFences> ofSources(
     List<String> sources, {
     required String notePath,
   }) async {
-    if (sources.isEmpty) return const <String, PrintedTodoBlock>{};
+    final asked = {
+      for (final source in sources)
+        if (readFenceSource(source) case ('todo', final body))
+          fenceKey(source): body,
+    };
+    if (asked.isEmpty) return const {};
     // A tick a moment ago is in the files; the list is told by the map the
     // tasks have been read into.
     await host.map.settled;
     final snapshot = host.snapshot ?? const TodoSnapshot(todo: [], done: []);
     final today = host.today;
-    final blocks = <String, PrintedTodoBlock>{};
-    for (final source in sources) {
-      final key = todoBlockKey(source);
-      if (blocks.containsKey(key)) continue;
+    final blocks = <String, PrintedFence>{};
+    for (final MapEntry(:key, value: source) in asked.entries) {
       final block = TodoBlock.parse(source);
       final link = block.query.link;
       final named = link is LinkNote

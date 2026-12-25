@@ -6908,6 +6908,8 @@ final class SerbianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'ознака $name';
   @override
+  String viewNot(String what) => 'није $what';
+  @override
   String get todoBlockDueOverdue => 'закаснело';
   @override
   String get todoBlockDueToday => 'рок данас';

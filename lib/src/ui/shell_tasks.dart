@@ -6,7 +6,6 @@ import 'package:niman/src/calendar/calendar_source.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_features.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
@@ -20,7 +19,6 @@ import 'package:niman/src/todo/todo_list_view_session.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/ui/device_shape.dart';
-import 'package:niman/src/ui/export_todo_blocks.dart';
 import 'package:niman/src/ui/note_link_targets.dart';
 import 'package:niman/src/ui/note_tasks_host.dart';
 import 'package:niman/src/ui/search_task_events.dart';
@@ -229,15 +227,6 @@ final class ShellTasks {
     if (line == null || !where.mounted) return;
     await guard(() => todo.add(line));
   }
-
-  /// The lists the `todo` fences with the given sources are at this moment,
-  /// for a conversion to print in their place (#1152): the note at
-  /// library-relative [path] is the one they are in. None while the Todo
-  /// feature is off, where the fence is the code it is.
-  Future<PrintedTodoBlocks> convertBlocks(List<String> sources, String path) =>
-      session.librarySettings.features.value.isOn(LibraryFeature.todo)
-      ? ExportTodoBlocks(notes).ofSources(sources, notePath: path)
-      : Future<PrintedTodoBlocks>.value(const <String, PrintedTodoBlock>{});
 
   /// The `+`/`@`/`#` tokens the two files already use (#730): the Add
   /// event form suggests from them, both files at once, since `grep

@@ -27,7 +27,7 @@ import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/note_html.dart';
 import 'package:niman/src/export/note_html_source.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/links/held_pictures.dart';
 
@@ -73,7 +73,7 @@ typedef NoteEpubJob = ({
   String? cover,
   Map<String, String> pictures,
   HeldPictures? held,
-  PrintedTodoBlocks todoBlocks,
+  PrintedFences fences,
   bool kanban,
 });
 
@@ -264,7 +264,7 @@ Future<({int formulas, int sources})> _writeBook(
         text: job.text,
         title: job.title,
         images: images,
-        todoBlocks: job.todoBlocks,
+        fences: job.fences,
         kanban: job.kanban,
         epub: true,
       ),

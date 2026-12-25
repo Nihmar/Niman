@@ -6887,6 +6887,8 @@ final class BulgarianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'етикет $name';
   @override
+  String viewNot(String what) => 'не е $what';
+  @override
   String get todoBlockDueOverdue => 'просрочени';
   @override
   String get todoBlockDueToday => 'срок днес';

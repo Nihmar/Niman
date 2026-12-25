@@ -6961,6 +6961,8 @@ final class DutchStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'tag $name';
   @override
+  String viewNot(String what) => 'niet $what';
+  @override
   String get todoBlockDueOverdue => 'te laat';
   @override
   String get todoBlockDueToday => 'vandaag verschuldigd';

@@ -6986,6 +6986,8 @@ final class PolishStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'tag $name';
   @override
+  String viewNot(String what) => 'nie $what';
+  @override
   String get todoBlockDueOverdue => 'po terminie';
   @override
   String get todoBlockDueToday => 'termin dziś';

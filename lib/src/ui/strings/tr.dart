@@ -6775,6 +6775,8 @@ final class TurkishStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'etiket $name';
   @override
+  String viewNot(String what) => '$what değil';
+  @override
   String get todoBlockDueOverdue => 'gecikmiş';
   @override
   String get todoBlockDueToday => 'son tarih bugün';

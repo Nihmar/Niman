@@ -6933,6 +6933,8 @@ final class BelarusianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'тэг $name';
   @override
+  String viewNot(String what) => 'не $what';
+  @override
   String get todoBlockDueOverdue => 'пратэрмінаваныя';
   @override
   String get todoBlockDueToday => 'тэрмін сёння';

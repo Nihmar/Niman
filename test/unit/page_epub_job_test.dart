@@ -12,6 +12,7 @@ import 'package:niman/src/convert/page_epub_job.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/export/epub_note_writer.dart'
     show EpubExportCancelled, EpubExportFailed;
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/import/html/html_convert_types.dart';
 import 'package:niman/src/import/html/html_page.dart' show HtmlExtent;
@@ -63,7 +64,7 @@ void main() {
         language: 'en',
         kanban: false,
         isCancelled: () => false,
-        todoBlocks: null,
+        fences: null,
         onProgress: (what, part) {
           progress.add(what);
           expect(part, isNotNull);
@@ -97,7 +98,7 @@ void main() {
       language: 'en',
       kanban: false,
       isCancelled: () => true,
-      todoBlocks: null,
+      fences: null,
       onProgress: (_, _) {},
     );
     expect(payload, isNull);
@@ -112,7 +113,7 @@ void main() {
       language: 'en',
       kanban: false,
       isCancelled: () => cancelled,
-      todoBlocks: null,
+      fences: null,
       onProgress: (_, _) {},
       probe: probe.sendPort,
     );
@@ -135,11 +136,11 @@ void main() {
       language: 'en',
       kanban: false,
       isCancelled: () => false,
-      todoBlocks: (sources, note) async {
+      fences: (sources, note) async {
         asked = sources;
         return <String, PrintedTodoBlock>{
           for (final source in sources)
-            todoBlockKey(source): const PrintedTodoBlock(
+            fenceKey(source): const PrintedTodoBlock(
               head: 'Tasks · home · 1',
               tasks: [(done: false, text: 'Write it')],
             ),
@@ -147,7 +148,7 @@ void main() {
       },
       onProgress: (_, _) {},
     );
-    expect(asked, ['project: home']);
+    expect(asked, ['todo\nproject: home']);
     final archive = ZipDecoder().decodeBytes(payload!.bytes);
     final text = [
       for (final file in archive.files)
@@ -171,7 +172,7 @@ void main() {
         language: 'en',
         kanban: false,
         isCancelled: () => false,
-        todoBlocks: (sources, note) async => throw StateError('no tasks'),
+        fences: (sources, note) async => throw StateError('no tasks'),
         onProgress: (_, _) {},
       ),
       throwsA(

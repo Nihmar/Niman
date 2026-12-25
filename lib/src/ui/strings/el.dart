@@ -7076,6 +7076,8 @@ final class GreekStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'ετικέτα $name';
   @override
+  String viewNot(String what) => 'όχι $what';
+  @override
   String get todoBlockDueOverdue => 'εκπρόθεσμες';
   @override
   String get todoBlockDueToday => 'προθεσμία σήμερα';

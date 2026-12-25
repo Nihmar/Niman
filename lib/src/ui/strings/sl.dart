@@ -6883,6 +6883,8 @@ final class SlovenianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'oznaka $name';
   @override
+  String viewNot(String what) => 'ne $what';
+  @override
   String get todoBlockDueOverdue => 'zamujena';
   @override
   String get todoBlockDueToday => 'rok danes';

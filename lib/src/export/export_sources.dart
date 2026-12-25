@@ -19,7 +19,7 @@ import 'package:niman/src/export/note_html_source.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/picture_mime.dart';
-import 'package:niman/src/export/printed_todo_block.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:niman/src/links/embed_path.dart';
 import 'package:niman/src/links/held_pictures.dart';
@@ -34,7 +34,7 @@ abstract final class ExportSources {
   /// A whole note's page source: its [text], its [title], and every picture
   /// it shows as a `data:` URI, by the target as the note writes it.
   ///
-  /// [todoBlocks] are the lists its `todo` fences are at the moment of the
+  /// [fences] are the lists its `todo` fences are at the moment of the
   /// export (#1152).
   static Future<NoteHtmlSource> forNote({
     required String text,
@@ -43,7 +43,7 @@ abstract final class ExportSources {
     required String root,
     LinkSource? linkSource,
     WhiteboardPictures? whiteboards,
-    PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
+    PrintedFences fences = const <String, PrintedFence>{},
     bool kanban = false,
   }) async => NoteHtmlSource(
     text: text,
@@ -55,7 +55,7 @@ abstract final class ExportSources {
       linkSource: linkSource,
       whiteboards: whiteboards,
     ),
-    todoBlocks: todoBlocks,
+    fences: fences,
     kanban: kanban,
   );
 
@@ -163,7 +163,7 @@ abstract final class ExportSources {
     required String root,
     LinkSource? linkSource,
     WhiteboardPictures? whiteboards,
-    PrintedTodoBlocks todoBlocks = const <String, PrintedTodoBlock>{},
+    PrintedFences fences = const <String, PrintedFence>{},
     bool kanban = false,
   }) async => NoteHtmlSource(
     text: text,
@@ -175,7 +175,7 @@ abstract final class ExportSources {
       linkSource: linkSource,
       whiteboards: whiteboards,
     ),
-    todoBlocks: todoBlocks,
+    fences: fences,
     kanban: kanban,
   );
 
@@ -269,7 +269,7 @@ abstract final class ExportSources {
           text: slide,
           title: source.title,
           images: source.images,
-          todoBlocks: source.todoBlocks,
+          fences: source.fences,
         ),
       );
       body.write('<section class="slide">\n${html.body()}</section>\n');
@@ -287,8 +287,8 @@ abstract final class ExportSources {
   /// The source of each closed `todo` fence [text] holds, in order (#1152):
   /// what an export puts to the tasks before the page is built, so the page
   /// reads nothing.
-  static List<String> todoBlockSources(String text) =>
-      NoteHtml(NoteHtmlSource(text: text, title: '')).todoBlockSources();
+  static List<String> fenceSources(String text) =>
+      NoteHtml(NoteHtmlSource(text: text, title: '')).fenceSources();
 
   /// The picture targets [text] names, as written: an embed's
   /// (`![[photo.png]]`) and a Markdown image's `src`, as the page reads

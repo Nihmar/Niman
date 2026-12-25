@@ -6863,6 +6863,8 @@ final class IcelandicStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'merki $name';
   @override
+  String viewNot(String what) => 'ekki $what';
+  @override
   String get todoBlockDueOverdue => 'komin fram yfir skiladag';
   @override
   String get todoBlockDueToday => 'skiladagur í dag';

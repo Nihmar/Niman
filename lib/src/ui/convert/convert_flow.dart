@@ -11,6 +11,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/convert/convert_env.dart';
+import 'package:niman/src/convert/convert_fence_sources.dart';
 import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/convert/convert_runner.dart';
@@ -18,7 +19,6 @@ import 'package:niman/src/convert/convert_sources.dart';
 import 'package:niman/src/convert/convert_spec.dart';
 import 'package:niman/src/convert/convert_step.dart';
 import 'package:niman/src/convert/convert_steps.dart';
-import 'package:niman/src/convert/convert_todo_sources.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/export_folder.dart';
@@ -59,7 +59,7 @@ final class ConvertFlow {
     required this.pdfEngineLookup,
     required this.epubMetadataProblem,
     required this.linkSource,
-    required this.todoBlocks,
+    required this.fences,
     required this.reveal,
     required this.open,
     this.readers,
@@ -91,7 +91,7 @@ final class ConvertFlow {
 
   /// The lists a note's `todo` fences are right now, by the sources of the
   /// fences, for the library-relative note.
-  final ConvertTodoSources? todoBlocks;
+  final ConvertFenceSources? fences;
 
   /// Shows a folder of the library in the tree.
   final void Function(String folder) reveal;
@@ -294,7 +294,7 @@ final class ConvertFlow {
         engine: engine,
         outsideFolder: outside,
         linkSource: linkSource(),
-        todoBlocks: todoBlocks,
+        fences: fences,
         book: book,
       ),
     );

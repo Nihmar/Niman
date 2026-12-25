@@ -5,8 +5,8 @@ import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/editor/plain_text.dart';
 import 'package:niman/src/markdown/render/diagram_edit_scope.dart';
 import 'package:niman/src/markdown/render/diagram_save_scope.dart';
+import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
-import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/markdown/surface.dart';
 import 'package:niman/src/ui/note_editor_frame.dart';
 import 'package:niman/src/ui/note_headed.dart';
@@ -123,10 +123,7 @@ final class NoteSourcePane extends StatelessWidget {
         onSave: parts.diagramSave.offered
             ? parts.diagramSave.requestFromEditor
             : null,
-        child: TodoBlockScope(
-          builder: parts.todoBlocks,
-          child: live(headExtent),
-        ),
+        child: FenceScope(builders: parts.fences, child: live(headExtent)),
       ),
     );
     // A row of the tree let go on the note writes a link to its file

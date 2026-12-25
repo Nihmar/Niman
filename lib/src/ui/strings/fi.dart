@@ -6899,6 +6899,8 @@ final class FinnishStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'tunniste $name';
   @override
+  String viewNot(String what) => 'ei $what';
+  @override
   String get todoBlockDueOverdue => 'myöhässä';
   @override
   String get todoBlockDueToday => 'erääntyy tänään';

@@ -146,7 +146,7 @@ void main() {
         cover: null,
         pictures: {'photo.png': p.join(root.path, 'gone.png')},
         held: null,
-        todoBlocks: const {},
+        fences: const {},
         kanban: false,
       )),
       throwsA(isA<EpubExportFailed>()),

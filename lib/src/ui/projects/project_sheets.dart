@@ -14,6 +14,7 @@ import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/note_tasks_host.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/views/view_reader.dart';
 
 /// The sheets of a library's notes.
 final class ProjectSheets {
@@ -31,6 +32,9 @@ final class ProjectSheets {
 
   /// The projects.
   final ProjectsState state;
+
+  /// The answers to the `view` blocks of the library's notes (#1599).
+  late final ViewReader views = ViewReader(state);
 
   /// Asks for a note of the project a field can link to, or makes one, and
   /// answers the link; null when it was given up.

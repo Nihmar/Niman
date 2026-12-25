@@ -6783,6 +6783,8 @@ final class EstonianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'silt $name';
   @override
+  String viewNot(String what) => 'mitte $what';
+  @override
   String get todoBlockDueOverdue => 'tähtaja ületanud';
   @override
   String get todoBlockDueToday => 'tähtaeg täna';

@@ -6896,6 +6896,8 @@ final class AlbanianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'etiketa $name';
   @override
+  String viewNot(String what) => 'jo $what';
+  @override
   String get todoBlockDueOverdue => 'me afat të kaluar';
   @override
   String get todoBlockDueToday => 'afati sot';

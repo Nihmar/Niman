@@ -78,4 +78,15 @@ void main() {
     expect(html, contains('<span class="hljs-attr">link</span>'));
     expect(html, contains('<span class="hljs-deletion">prio</span>'));
   });
+
+  test('a `view` fence has its own keys (#1599)', () {
+    const view = CodeHighlighter(language: 'view', theme: atomOneDarkTheme);
+    const source = 'show: cards\nprio: A';
+    final lines = view.lines(source);
+    expect(colourOf(lines, 0, source, 'show'), atomOneDarkTheme['attr']!.color);
+    expect(
+      colourOf(lines, 1, source, 'prio'),
+      atomOneDarkTheme['deletion']!.color,
+    );
+  });
 }

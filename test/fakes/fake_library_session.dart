@@ -1445,9 +1445,12 @@ final class FakeLibrarySession
   static bool _under(String path, String folder) =>
       folder.isNotEmpty && path.startsWith('$folder/');
 
+  /// A search that replaces the fake's own.
+  SearchSource? searchSourceOverride;
+
   @override
   Future<SearchSource?> get searchSource async =>
-      FakeSearchSource(hits: searchHits);
+      searchSourceOverride ?? FakeSearchSource(hits: searchHits);
 
   @override
   Future<ReplaceSource?> get replaceSource async => FakeReplaceSource();
@@ -2427,6 +2430,9 @@ final class FakeLibrarySession
     }
   }
 
+  /// The rows of everything that is not in the trash.
+  Iterable<Note> get liveRows => _liveNotes();
+
   /// Every live note paired with its parsed frontmatter (null for folders
   /// and for notes without a block).
   Iterable<(Note, Frontmatter?)> _liveFrontmatter() sync* {
@@ -2668,6 +2674,18 @@ final class _FakeFieldSource implements FieldSource {
     }
     return out..sort((a, b) => a.path.compareTo(b.path));
   }
+
+  @override
+  Future<List<TypedNote>> notesOf(List<int> ids, Set<String> keys) async => [
+    for (final id in ids)
+      for (final (note, fm) in _session._liveFrontmatter())
+        if (note.id == id)
+          TypedNote(
+            row: note,
+            type: fm?.fields['type']?.firstOrNull?.toLowerCase() ?? '',
+            fields: fm?.fields ?? const {},
+          ),
+  ];
 
   @override
   Future<List<Note>> filesUnder(String folder, String extension) async => [

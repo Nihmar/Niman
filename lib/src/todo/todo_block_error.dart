@@ -1,4 +1,5 @@
-/// A line of a `todo` block that cannot be read (#1152).
+/// A line of a `todo` block that cannot be read (#1152), or of a `view` one
+/// (#1599).
 library;
 
 import 'package:meta/meta.dart';
@@ -45,6 +46,7 @@ final class TodoBlockError {
     this.key = '',
     this.value = '',
     this.suggestion,
+    this.expected = '',
   });
 
   /// What is wrong.
@@ -64,5 +66,5 @@ final class TodoBlockError {
 
   /// What the key takes, as a hint after a bad value; empty for an unknown
   /// key.
-  String get expected => todoBlockExpected[key.toLowerCase()] ?? '';
+  final String expected;
 }

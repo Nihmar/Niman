@@ -159,7 +159,7 @@ void main() {
             linkSource,
             whiteboards,
             isCancelled,
-            todoBlocks = const {},
+            fences = const {},
             kanban = false,
             held,
           }) async => (
@@ -183,7 +183,7 @@ void main() {
     pdfEngineLookup: () async => 'engine',
     epubMetadataProblem: (folder) async => null,
     linkSource: () => null,
-    todoBlocks: null,
+    fences: null,
     reveal: revealed.add,
     open: opened.add,
     readers: ConvertReaders(

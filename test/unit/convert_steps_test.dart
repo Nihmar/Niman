@@ -828,7 +828,7 @@ void main() {
                 linkSource,
                 whiteboards,
                 isCancelled,
-                todoBlocks = const {},
+                fences = const {},
                 kanban = false,
                 held,
               }) {

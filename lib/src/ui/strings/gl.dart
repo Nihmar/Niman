@@ -6906,6 +6906,8 @@ final class GalicianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'etiqueta $name';
   @override
+  String viewNot(String what) => 'non $what';
+  @override
   String get todoBlockDueOverdue => 'atrasadas';
   @override
   String get todoBlockDueToday => 'vence hoxe';

@@ -8,19 +8,20 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/export/pdf_raster.dart';
+import 'package:niman/src/export/printed_fence.dart';
+import 'package:niman/src/export/printed_fence_builder.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
-import 'package:niman/src/export/printed_todo_builder.dart';
 import 'package:niman/src/markdown/read_parser.dart';
+import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/markdown_export.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
-import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/math_cache.dart';
 
 const String _note = 'Intro\n\n```todo\nlink: any\n```\n\nTail\n';
 
-final PrintedTodoBlocks _listed = <String, PrintedTodoBlock>{
-  todoBlockKey('link: any'): const PrintedTodoBlock(
+final PrintedFences _listed = <String, PrintedTodoBlock>{
+  fenceKey('todo\nlink: any'): const PrintedTodoBlock(
     head: 'Tasks · project house · 2',
     tasks: [
       (done: false, text: 'Pay the bill'),
@@ -29,8 +30,8 @@ final PrintedTodoBlocks _listed = <String, PrintedTodoBlock>{
   ),
 };
 
-final PrintedTodoBlocks _failed = <String, PrintedTodoBlock>{
-  todoBlockKey('link: any'): const PrintedTodoBlock(
+final PrintedFences _failed = <String, PrintedTodoBlock>{
+  fenceKey('todo\nlink: any'): const PrintedTodoBlock(
     head: 'Tasks',
     problems: ['Unknown key prio — Line 1 of the block'],
   ),
@@ -81,8 +82,8 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: SingleChildScrollView(
-            child: TodoBlockScope(
-              builder: PrintedTodoBuilder(_listed),
+            child: FenceScope(
+              builders: {'todo': PrintedFenceBuilder('todo', _listed)},
               child: MarkdownExportView(
                 buffer: SourceBuffer.fromText(_note),
                 parser: ReadParser(),
@@ -108,10 +109,12 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: SingleChildScrollView(
-            child: TodoBlockScope(
-              builder: const PrintedTodoBuilder(<String, PrintedTodoBlock>{
-                'other': PrintedTodoBlock(head: 'Tasks'),
-              }),
+            child: FenceScope(
+              builders: const {
+                'todo': PrintedFenceBuilder('todo', {
+                  'other': PrintedTodoBlock(head: 'Tasks'),
+                }),
+              },
               child: MarkdownExportView(
                 buffer: SourceBuffer.fromText(_note),
                 parser: ReadParser(),
@@ -137,7 +140,7 @@ void main() {
         text: _note,
         theme: theme,
         mathCache: cache,
-        todoBlocks: _failed,
+        fences: _failed,
       ),
     );
     expect(latin1.decode(failed!.sublist(0, 8)), '%PDF-1.4');

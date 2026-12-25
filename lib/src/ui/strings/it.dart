@@ -6926,6 +6926,8 @@ final class ItalianStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'tag $name';
   @override
+  String viewNot(String what) => 'non $what';
+  @override
   String get todoBlockDueOverdue => 'scadute';
   @override
   String get todoBlockDueToday => 'scadenza oggi';

@@ -565,7 +565,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     pdfEngineLookup: widget.pdfEngineLookup,
     epubMetadataProblem: widget.epubMetadataProblem,
     linkSource: () => _settings.linkSource,
-    todoBlocks: _tasks.convertBlocks,
+    fences: (sources, path) => _bodies.projects.fences(sources, path),
     reveal: _selection.revealFolder,
     open: _opener.fromLink,
   );

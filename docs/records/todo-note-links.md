@@ -149,7 +149,7 @@ overflow; with no checkbox item at the caret the context menu leaves it out,
 and the Tools sheet and the palette say what is needed.
 
 **As built (2026-10-23), B.** The renderer knows the fence and nothing of
-tasks: a `TodoBlockScope` (`markdown/render/todo_block_scope.dart`) hands the
+tasks: a `FenceScope` (`markdown/render/fence_scope.dart`) hands the
 read view and `live` a builder, which the note view fills in when the Todo
 feature is on and the note is in a library — without it the fence is the code
 it is, so a card's text or a link preview never draws a list. `live` draws the

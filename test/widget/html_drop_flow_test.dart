@@ -186,7 +186,7 @@ void main() {
                       pdfEngineLookup: () async => null,
                       epubMetadataProblem: (folder) async => null,
                       linkSource: () => null,
-                      todoBlocks: null,
+                      fences: null,
                       reveal: (_) {},
                       open: (_) {},
                       // No page to read: none is a book.

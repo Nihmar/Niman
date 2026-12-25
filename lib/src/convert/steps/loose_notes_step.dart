@@ -82,9 +82,9 @@ final class LooseNotesStep implements ConvertStep {
           root: env.root,
           linkSource: env.builder.linkSource,
           whiteboards: env.builder.whiteboards,
-          todoBlocks: env.builder.todoBlocks == null
+          fences: env.builder.fences == null
               ? null
-              : (sources, note) => env.builder.todoBlocks!(sources, note),
+              : (sources, note) => env.builder.fences!(sources, note),
         ),
         onWritten: env.wrote,
       );

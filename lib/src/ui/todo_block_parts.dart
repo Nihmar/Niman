@@ -1,12 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The head of a `todo` block: what it lists and how many (#1152).
+/// The head of a `todo` block: what it lists and how many (#1152); of a `view`
+/// one too, with its own [icon] (#1599).
 ///
 /// A tap on it shows the block's source where there is one to show.
 final class TodoBlockHead extends StatelessWidget {
   /// A head saying [text].
-  const new({required this.text, this.onTap, super.key});
+  const new({
+    required this.text,
+    this.icon = Icons.checklist_outlined,
+    this.onTap,
+    super.key,
+  });
+
+  /// Says what kind of block it is.
+  final IconData icon;
 
   /// `Tasks · project house · due within 7 days · 2`.
   final String text;
@@ -30,7 +39,7 @@ final class TodoBlockHead extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.checklist_outlined, size: 16, color: scheme.outline),
+            Icon(icon, size: 16, color: scheme.outline),
             const SizedBox(width: 8),
             Flexible(
               child: Text.rich(
@@ -58,10 +67,13 @@ final class TodoBlockHead extends StatelessWidget {
   }
 }
 
-/// What a block says when it lists no task: one short line.
+/// What a block says when it lists nothing: one short line.
 final class TodoBlockEmpty extends StatelessWidget {
   /// The line; a tap on it shows the source where there is one.
-  const new({this.onTap, super.key});
+  const new({this.text, this.onTap, super.key});
+
+  /// The line; that no task matches, for null.
+  final String? text;
 
   /// Shows the source; null where there is none.
   final VoidCallback? onTap;
@@ -74,7 +86,7 @@ final class TodoBlockEmpty extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
         child: Text(
-          AppStrings.todoEmptyFiltered,
+          text ?? AppStrings.todoEmptyFiltered,
           key: const Key('todo-block-empty'),
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,

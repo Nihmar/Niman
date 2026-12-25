@@ -462,6 +462,26 @@ the question and never the answers, an unknown key is marked and not guessed at,
 the source shows with the caret inside. It is useful in any note, so it is not
 gated by Projects.
 
+As built:
+
+- **A fence has a builder by its name** (`FenceScope`): the renderer, the export
+  and the PDF drawn as pictures know neither tasks nor notes, and a third kind of
+  block is one more entry.
+- **The question goes to the search** (`ViewReader`), with a filter for where it
+  looks; the rows' fields are one more read, of the notes shown and no others. One
+  note more than the limit is asked for, to say `50+` without counting them all.
+- The templates are never found, nor the notes of a project inside the one asked.
+- The last answers are kept, so a note opened again is drawn at once and asked
+  again behind it.
+- A row with two values is in both groups; on a board it is not moved, which would
+  lose the other. Moving a card is the board over a tag's own write.
+- Its columns are as tall as their cards: a board in a page has no height to
+  scroll in.
+- Printed, every shape is a table, and a picture is its name.
+- With Projects off a note is in no project, and a block looks in the library.
+- At a million notes a block of 50 or 500 rows is under a tenth of a second, and
+  counts over every one of them under two.
+
 **Numbers and dates in the search (#1598).** `words:>1000`, `when:<312-08`,
 `age:18..30`, for any field. The index keeps the text of a value; it has to keep
 what the text is worth as a number or a date beside it.

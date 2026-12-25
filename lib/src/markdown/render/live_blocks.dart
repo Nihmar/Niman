@@ -14,9 +14,9 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/live_inlines.dart';
 import 'package:niman/src/markdown/render/diagram_view.dart';
 import 'package:niman/src/markdown/render/embed_view.dart';
+import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/math_text.dart';
-import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/preview/math_widget.dart';
 
@@ -26,9 +26,10 @@ typedef LiveFormula = ({int start, int end, String tex});
 
 /// A Mermaid diagram as `live` draws it: its fence's lines, `[start, end)`,
 /// and the source between them (#530) — on its first line, the one it is
-/// drawn under, and null on the others, which only hide. A `todo` fence is
-/// drawn the same way, as the list of tasks it asks for (#1152): `todo`.
-typedef LiveDiagram = ({int start, int end, String? source, bool todo});
+/// drawn under, and null on the others, which only hide. A `todo` or
+/// a `view` fence is drawn the same way, as what it asks for (#1152, #1599):
+/// `fence` is its name, null for a diagram.
+typedef LiveDiagram = ({int start, int end, String? source, String? fence});
 
 /// [line] — the formula's first line, its source hidden — with the formula
 /// typeset under it, centred as the read view centres it.
@@ -92,15 +93,16 @@ Widget liveDiagramUnder(
   ],
 );
 
-/// [line] — the fence's first line, its source hidden — with the list of
-/// tasks the `todo` fence asks for drawn under it, as the read view draws it
-/// (#1152).
+/// [line] — the first line of the fence called [language], its source hidden —
+/// with what the fence asks for drawn under it, as the read view draws it
+/// (#1152, #1599).
 ///
 /// [onTapSource] and [onPointerDown] are as for [liveDiagramUnder]: a tap on
 /// the head or on an error puts the caret in the block, which shows its
 /// source again.
-Widget liveTodoUnder(
+Widget liveFenceUnder(
   Widget line, {
+  required String language,
   required String source,
   required MarkdownTheme theme,
   required void Function(PointerDownEvent event) onPointerDown,
@@ -113,7 +115,7 @@ Widget liveTodoUnder(
       onPointerDown: onPointerDown,
       child: Builder(
         builder: (context) =>
-            TodoBlockScope.of(context)?.build(
+            FenceScope.of(context, language)?.build(
               context,
               source: source,
               theme: theme,

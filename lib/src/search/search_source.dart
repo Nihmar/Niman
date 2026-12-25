@@ -111,6 +111,15 @@ abstract interface class SearchSource {
   /// — is superseded before it runs or while it runs, or it fails.
   Future<int?> count(SearchQuery query, {required int? id});
 
+  /// How many of the notes [query] names have each value of the field [key],
+  /// the value as it is written, null for those that have none; the most
+  /// first, at most [limit] of them (#1599).
+  Future<List<({String? value, int count})>> tally(
+    SearchQuery query,
+    String key, {
+    int limit = 50,
+  });
+
   /// The frontmatter keys the notes of the library have, lowercased: the
   /// names a `name:value` of the query box can be a filter of.
   Future<Set<String>> fieldKeys();

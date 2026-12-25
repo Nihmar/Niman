@@ -3645,6 +3645,9 @@ abstract base class Strings {
   String todoBlockProject(String name);
   String todoBlockContext(String name);
   String todoBlockTag(String name);
+
+  /// What a `view` block leaves out, in its head (#1599).
+  String viewNot(String what);
   String get todoBlockDueOverdue;
   String get todoBlockDueToday;
   String todoBlockDueWithin(int days);

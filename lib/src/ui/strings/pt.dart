@@ -6912,6 +6912,8 @@ final class PortugueseStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'etiqueta $name';
   @override
+  String viewNot(String what) => 'não $what';
+  @override
   String get todoBlockDueOverdue => 'em atraso';
   @override
   String get todoBlockDueToday => 'vence hoje';

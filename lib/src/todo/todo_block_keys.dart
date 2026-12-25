@@ -14,23 +14,27 @@ const List<String> todoBlockKeys = <String>[
   'sort',
 ];
 
-/// The key [typed] most likely meant, or null when none is near it.
+/// The key of a `todo` block [typed] most likely meant ([nearestKey]).
+String? nearestTodoBlockKey(String typed) => nearestKey(typed, todoBlockKeys);
+
+/// The one of [keys] that [typed] most likely meant, or null when none is near
+/// it.
 ///
 /// A key written short (`prio`) names the one key it starts; otherwise the
 /// nearest one by edit distance, two edits at most and fewer than the word
 /// has letters, so `tags` is `tag` and `x` is nothing.
-String? nearestTodoBlockKey(String typed) {
+String? nearestKey(String typed, Iterable<String> keys) {
   final word = typed.toLowerCase();
   if (word.length >= 2) {
     final starts = <String>[
-      for (final key in todoBlockKeys)
+      for (final key in keys)
         if (key.startsWith(word)) key,
     ];
     if (starts.length == 1) return starts.single;
   }
   String? best;
   var bestDistance = 3;
-  for (final key in todoBlockKeys) {
+  for (final key in keys) {
     final distance = _distance(word, key);
     if (distance < bestDistance && distance < word.length) {
       best = key;

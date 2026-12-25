@@ -11,6 +11,7 @@ import 'package:niman/src/convert/convert_sources.dart';
 import 'package:niman/src/export/export_tree_book.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_webview.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/export/printed_todo_block.dart';
 import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/convert/convert_readers.dart';
@@ -39,7 +40,7 @@ void main() {
   late Directory library;
   late Directory outside;
   EpubMetadataProblem? problem;
-  PrintedTodoBlocks? handed;
+  PrintedFences? handed;
   var asked = <String>[];
 
   setUp(() async {
@@ -85,11 +86,11 @@ void main() {
               linkSource,
               whiteboards,
               isCancelled,
-              todoBlocks = const {},
+              fences = const {},
               kanban = false,
               held,
             }) async {
-              handed = todoBlocks;
+              handed = fences;
               return (
                 name: 'n.epub',
                 bytes: Uint8List(0),
@@ -112,11 +113,11 @@ void main() {
       pdfEngineLookup: () async => null,
       epubMetadataProblem: (folder) async => problem,
       linkSource: () => null,
-      todoBlocks: (sources, note) async {
+      fences: (sources, note) async {
         asked = sources;
         return {
           for (final source in sources)
-            todoBlockKey(source): const PrintedTodoBlock(
+            fenceKey(source): const PrintedTodoBlock(
               head: 'Tasks · 1',
               tasks: [(done: false, text: 'Pay the bill +house')],
             ),
@@ -243,8 +244,8 @@ void main() {
     await tester.pump();
     await tester.tap(key('convert-start'));
     await until(tester, () => handed != null);
-    expect(asked, ['link: any']);
-    final block = handed![todoBlockKey('link: any')]!;
+    expect(asked, ['todo\nlink: any']);
+    final block = handed![fenceKey('todo\nlink: any')]! as PrintedTodoBlock;
     expect(block.head, 'Tasks · 1');
     expect(block.tasks, [(done: false, text: 'Pay the bill +house')]);
     await until(tester, () => !current.running);

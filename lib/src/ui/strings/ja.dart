@@ -6276,6 +6276,8 @@ final class JapaneseStrings extends Strings {
   @override
   String todoBlockTag(String name) => 'タグ $name';
   @override
+  String viewNot(String what) => '$what 以外';
+  @override
   String get todoBlockDueOverdue => '期限切れ';
   @override
   String get todoBlockDueToday => '今日が期限';

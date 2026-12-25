@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/library_projects.dart';
@@ -19,6 +20,7 @@ import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/ui/export_todo_blocks.dart';
 import 'package:niman/src/ui/note_tasks_host.dart';
 import 'package:niman/src/ui/projects/new_project_dialog.dart';
 import 'package:niman/src/ui/projects/project_bar.dart';
@@ -29,6 +31,7 @@ import 'package:niman/src/ui/projects/projects_page.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/views/export_view_blocks.dart';
 import 'package:niman/src/whiteboard/whiteboard_content.dart';
 import 'package:path/path.dart' as p;
 
@@ -243,6 +246,16 @@ final class ShellProjects {
       openFile(made.path);
     });
   }
+
+  /// What the `todo` and `view` fences with the given sources are at this
+  /// moment, for a conversion to print in their place (#1152, #1599): the note
+  /// at library-relative [path] is the one they are in. A `todo` fence is the
+  /// code it is while the Todo feature is off.
+  Future<PrintedFences> fences(List<String> sources, String path) async => {
+    if (tasks() case final tasks?)
+      ...await ExportTodoBlocks(tasks).ofSources(sources, notePath: path),
+    ...await exportViewBlocks(sheets.views, sources, notePath: path),
+  };
 
   /// What a note is lent for its sheet (#1591).
   late final ProjectSheets sheets = ProjectSheets(
