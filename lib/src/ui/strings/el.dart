@@ -6566,6 +6566,58 @@ final class GreekStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Σκηνές, χαρακτήρες, τόποι, γεγονότα και ένα χειρόγραφο';
   @override
+  String get courseType => 'Μάθημα';
+  @override
+  String get projectTypeCourseAbout => 'Διαλέξεις, εργασίες, θέματα και υλικό';
+  @override
+  String get courseBody => 'Τι αφορά το μάθημα.';
+  @override
+  String get courseProgress => 'Πρόοδος';
+  @override
+  String get courseNext => 'Επόμενες εργασίες';
+  @override
+  String get courseReview => 'Για επανάληψη';
+  @override
+  String get courseLesson => 'Διάλεξη';
+  @override
+  String get courseLessons => 'Διαλέξεις';
+  @override
+  String get courseAssignment => 'Εργασία';
+  @override
+  String get courseAssignments => 'Εργασίες';
+  @override
+  String get courseTopic => 'Θέμα';
+  @override
+  String get courseTopics => 'Θέματα';
+  @override
+  String get courseMaterial => 'Υλικό';
+  @override
+  String get courseMaterials => 'Υλικά';
+  @override
+  String get courseDue => 'Προθεσμία';
+  @override
+  String get courseToAttend => 'Εκκρεμεί';
+  @override
+  String get courseAttended => 'Ολοκληρώθηκε';
+  @override
+  String get courseReviewed => 'Επαναλήφθηκε';
+  @override
+  String get courseDoing => 'Σε εξέλιξη';
+  @override
+  String get courseHandedIn => 'Παραδόθηκε';
+  @override
+  String get courseGrade => 'Βαθμός';
+  @override
+  String get courseUnderstood => 'Κατανοητό';
+  @override
+  String get courseNo => 'Όχι';
+  @override
+  String get coursePartly => 'Εν μέρει';
+  @override
+  String get courseYes => 'Ναι';
+  @override
+  String get courseNeeds => 'Χρειάζεται πρώτα';
+  @override
   String get projectTypeOwnAbout => 'Από τα δικά σας πρότυπα';
   @override
   String get projectWillCreate => 'Θα δημιουργηθούν';
@@ -6739,8 +6791,8 @@ final class GreekStrings extends Strings {
   String get timelineNoDate => 'Χωρίς ημερομηνία';
   @override
   String get timelineAbout =>
-      'Δώστε ημερομηνία σε μια σκηνή ή ένα γεγονός και θα είναι εδώ, με τη '
-      'σειρά που συμβαίνουν τα πράγματα.';
+      'Δώστε ημερομηνία σε μια σημείωση και θα είναι εδώ, με τη σειρά που '
+      'συμβαίνουν τα πράγματα.';
   @override
   String get timelineChanged => 'Δεν έγινε: η σημείωση άλλαξε. Δοκιμάστε ξανά.';
   @override

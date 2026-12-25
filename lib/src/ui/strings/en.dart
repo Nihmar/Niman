@@ -6279,6 +6279,59 @@ final class EnglishStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scenes, characters, places, events and a manuscript';
   @override
+  String get courseType => 'Course';
+  @override
+  String get projectTypeCourseAbout =>
+      'Lessons, assignments, topics and materials';
+  @override
+  String get courseBody => 'What the course is about.';
+  @override
+  String get courseProgress => 'Progress';
+  @override
+  String get courseNext => 'Next assignments';
+  @override
+  String get courseReview => 'To review';
+  @override
+  String get courseLesson => 'Lesson';
+  @override
+  String get courseLessons => 'Lessons';
+  @override
+  String get courseAssignment => 'Assignment';
+  @override
+  String get courseAssignments => 'Assignments';
+  @override
+  String get courseTopic => 'Topic';
+  @override
+  String get courseTopics => 'Topics';
+  @override
+  String get courseMaterial => 'Material';
+  @override
+  String get courseMaterials => 'Materials';
+  @override
+  String get courseDue => 'Due';
+  @override
+  String get courseToAttend => 'To attend';
+  @override
+  String get courseAttended => 'Attended';
+  @override
+  String get courseReviewed => 'Reviewed';
+  @override
+  String get courseDoing => 'In progress';
+  @override
+  String get courseHandedIn => 'Handed in';
+  @override
+  String get courseGrade => 'Grade';
+  @override
+  String get courseUnderstood => 'Understood';
+  @override
+  String get courseNo => 'No';
+  @override
+  String get coursePartly => 'Partly';
+  @override
+  String get courseYes => 'Yes';
+  @override
+  String get courseNeeds => 'Needs first';
+  @override
   String get projectTypeOwnAbout => 'From your own templates';
   @override
   String get projectWillCreate => 'This will be created';
@@ -6452,8 +6505,7 @@ final class EnglishStrings extends Strings {
   String get timelineNoDate => 'No date';
   @override
   String get timelineAbout =>
-      'Give a scene or an event a date and it is here, in the order things '
-      'happen.';
+      'Give a note a date and it is here, in the order things happen.';
   @override
   String get timelineChanged => 'Not done: the note has changed. Try again.';
   @override

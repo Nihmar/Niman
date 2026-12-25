@@ -6458,6 +6458,59 @@ final class CatalanStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Escenes, personatges, llocs, esdeveniments i un manuscrit';
   @override
+  String get courseType => 'Curs';
+  @override
+  String get projectTypeCourseAbout =>
+      'Classes, lliuraments, temes i materials';
+  @override
+  String get courseBody => 'De què tracta el curs.';
+  @override
+  String get courseProgress => 'Progrés';
+  @override
+  String get courseNext => 'Propers lliuraments';
+  @override
+  String get courseReview => 'Per repassar';
+  @override
+  String get courseLesson => 'Classe';
+  @override
+  String get courseLessons => 'Classes';
+  @override
+  String get courseAssignment => 'Lliurament';
+  @override
+  String get courseAssignments => 'Lliuraments';
+  @override
+  String get courseTopic => 'Tema';
+  @override
+  String get courseTopics => 'Temes';
+  @override
+  String get courseMaterial => 'Material';
+  @override
+  String get courseMaterials => 'Materials';
+  @override
+  String get courseDue => 'Venciment';
+  @override
+  String get courseToAttend => 'Per seguir';
+  @override
+  String get courseAttended => 'Seguida';
+  @override
+  String get courseReviewed => 'Repassada';
+  @override
+  String get courseDoing => 'En curs';
+  @override
+  String get courseHandedIn => 'Lliurat';
+  @override
+  String get courseGrade => 'Nota';
+  @override
+  String get courseUnderstood => 'Entès';
+  @override
+  String get courseNo => 'No';
+  @override
+  String get coursePartly => 'A mitges';
+  @override
+  String get courseYes => 'Sí';
+  @override
+  String get courseNeeds => 'Cal abans';
+  @override
   String get projectTypeOwnAbout => 'A partir de les teves plantilles';
   @override
   String get projectWillCreate => 'Es crearà';
@@ -6631,8 +6684,7 @@ final class CatalanStrings extends Strings {
   String get timelineNoDate => 'Sense data';
   @override
   String get timelineAbout =>
-      'Posa data a una escena o a un esdeveniment i serà aquí, en l’ordre en '
-      'què passen les coses.';
+      'Posa data a una nota i serà aquí, en l’ordre en què passen les coses.';
   @override
   String get timelineChanged =>
       'No s’ha fet: la nota ha canviat. Torna-ho a provar.';

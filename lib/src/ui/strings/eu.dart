@@ -6439,6 +6439,58 @@ final class BasqueStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Eszenak, pertsonaiak, lekuak, gertaerak eta eskuizkribu bat';
   @override
+  String get courseType => 'Ikastaroa';
+  @override
+  String get projectTypeCourseAbout => 'Ikasgaiak, lanak, gaiak eta materialak';
+  @override
+  String get courseBody => 'Zeri buruzkoa den ikastaroa.';
+  @override
+  String get courseProgress => 'Aurrerapena';
+  @override
+  String get courseNext => 'Hurrengo lanak';
+  @override
+  String get courseReview => 'Errepasatzeko';
+  @override
+  String get courseLesson => 'Ikasgaia';
+  @override
+  String get courseLessons => 'Ikasgaiak';
+  @override
+  String get courseAssignment => 'Lana';
+  @override
+  String get courseAssignments => 'Lanak';
+  @override
+  String get courseTopic => 'Gaia';
+  @override
+  String get courseTopics => 'Gaiak';
+  @override
+  String get courseMaterial => 'Materiala';
+  @override
+  String get courseMaterials => 'Materialak';
+  @override
+  String get courseDue => 'Epea';
+  @override
+  String get courseToAttend => 'Jarraitzeko';
+  @override
+  String get courseAttended => 'Jarraitua';
+  @override
+  String get courseReviewed => 'Errepasatua';
+  @override
+  String get courseDoing => 'Abian';
+  @override
+  String get courseHandedIn => 'Entregatua';
+  @override
+  String get courseGrade => 'Nota';
+  @override
+  String get courseUnderstood => 'Ulertua';
+  @override
+  String get courseNo => 'Ez';
+  @override
+  String get coursePartly => 'Erdizka';
+  @override
+  String get courseYes => 'Bai';
+  @override
+  String get courseNeeds => 'Aurretik behar';
+  @override
   String get projectTypeOwnAbout => 'Zure txantiloietatik';
   @override
   String get projectWillCreate => 'Hau sortuko da';
@@ -6612,8 +6664,8 @@ final class BasqueStrings extends Strings {
   String get timelineNoDate => 'Datarik gabe';
   @override
   String get timelineAbout =>
-      'Eman data bat eszena edo gertaera bati eta hemen egongo da, gauzak '
-      'gertatzen diren ordenan.';
+      'Eman data bat ohar bati eta hemen egongo da, gauzak gertatzen diren '
+      'ordenan.';
   @override
   String get timelineChanged => 'Ez da egin: oharra aldatu da. Saiatu berriro.';
   @override

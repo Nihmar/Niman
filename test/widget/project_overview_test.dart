@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
-import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/overview_blocks.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -70,7 +70,7 @@ void main() {
     // A real directory: the open note is read off the disk.
     dir = Directory.systemTemp.createTempSync('niman_overview_');
     await controller.open(dir.path, create: true);
-    await ensureNovelType(controller);
+    await ensureProjectType(controller, AppStrings.novelType);
     await write(_notes);
   });
 

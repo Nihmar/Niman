@@ -6479,6 +6479,58 @@ final class RomanianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scene, personaje, locuri, evenimente și un manuscris';
   @override
+  String get courseType => 'Curs';
+  @override
+  String get projectTypeCourseAbout => 'Lecții, teme, subiecte și materiale';
+  @override
+  String get courseBody => 'Despre ce este cursul.';
+  @override
+  String get courseProgress => 'Progres';
+  @override
+  String get courseNext => 'Temele următoare';
+  @override
+  String get courseReview => 'De recapitulat';
+  @override
+  String get courseLesson => 'Lecție';
+  @override
+  String get courseLessons => 'Lecții';
+  @override
+  String get courseAssignment => 'Temă';
+  @override
+  String get courseAssignments => 'Teme';
+  @override
+  String get courseTopic => 'Subiect';
+  @override
+  String get courseTopics => 'Subiecte';
+  @override
+  String get courseMaterial => 'Material';
+  @override
+  String get courseMaterials => 'Materiale';
+  @override
+  String get courseDue => 'Termen';
+  @override
+  String get courseToAttend => 'De urmat';
+  @override
+  String get courseAttended => 'Urmată';
+  @override
+  String get courseReviewed => 'Recapitulată';
+  @override
+  String get courseDoing => 'În lucru';
+  @override
+  String get courseHandedIn => 'Predată';
+  @override
+  String get courseGrade => 'Notă';
+  @override
+  String get courseUnderstood => 'Înțeles';
+  @override
+  String get courseNo => 'Nu';
+  @override
+  String get coursePartly => 'Parțial';
+  @override
+  String get courseYes => 'Da';
+  @override
+  String get courseNeeds => 'Necesită înainte';
+  @override
   String get projectTypeOwnAbout => 'Din șabloanele tale';
   @override
   String get projectWillCreate => 'Se vor crea';
@@ -6652,8 +6704,8 @@ final class RomanianStrings extends Strings {
   String get timelineNoDate => 'Fără dată';
   @override
   String get timelineAbout =>
-      'Dă o dată unei scene sau unui eveniment și va fi aici, în ordinea în '
-      'care se întâmplă lucrurile.';
+      'Dă o dată unei note și va fi aici, în ordinea în care se întâmplă '
+      'lucrurile.';
   @override
   String get timelineChanged =>
       'Nu s-a făcut: nota s-a schimbat. Încearcă din nou.';

@@ -6286,6 +6286,59 @@ final class EstonianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Stseenid, tegelased, kohad, sündmused ja käsikiri';
   @override
+  String get courseType => 'Kursus';
+  @override
+  String get projectTypeCourseAbout =>
+      'Tunnid, ülesanded, teemad ja materjalid';
+  @override
+  String get courseBody => 'Millest kursus räägib.';
+  @override
+  String get courseProgress => 'Edenemine';
+  @override
+  String get courseNext => 'Järgmised ülesanded';
+  @override
+  String get courseReview => 'Kordamiseks';
+  @override
+  String get courseLesson => 'Tund';
+  @override
+  String get courseLessons => 'Tunnid';
+  @override
+  String get courseAssignment => 'Ülesanne';
+  @override
+  String get courseAssignments => 'Ülesanded';
+  @override
+  String get courseTopic => 'Teema';
+  @override
+  String get courseTopics => 'Teemad';
+  @override
+  String get courseMaterial => 'Materjal';
+  @override
+  String get courseMaterials => 'Materjalid';
+  @override
+  String get courseDue => 'Tähtaeg';
+  @override
+  String get courseToAttend => 'Ees ootamas';
+  @override
+  String get courseAttended => 'Osaletud';
+  @override
+  String get courseReviewed => 'Korratud';
+  @override
+  String get courseDoing => 'Pooleli';
+  @override
+  String get courseHandedIn => 'Esitatud';
+  @override
+  String get courseGrade => 'Hinne';
+  @override
+  String get courseUnderstood => 'Arusaadav';
+  @override
+  String get courseNo => 'Ei';
+  @override
+  String get coursePartly => 'Osaliselt';
+  @override
+  String get courseYes => 'Jah';
+  @override
+  String get courseNeeds => 'Enne vajalik';
+  @override
   String get projectTypeOwnAbout => 'Sinu enda mallidest';
   @override
   String get projectWillCreate => 'Luuakse';
@@ -6457,8 +6510,7 @@ final class EstonianStrings extends Strings {
   String get timelineNoDate => 'Kuupäevata';
   @override
   String get timelineAbout =>
-      'Anna stseenile või sündmusele kuupäev ja see on siin, asjade toimumise '
-      'järjekorras.';
+      'Anna märkmele kuupäev ja see on siin, asjade toimumise järjekorras.';
   @override
   String get timelineChanged => 'Tegemata: märge on muutunud. Proovi uuesti.';
   @override

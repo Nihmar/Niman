@@ -134,7 +134,7 @@ final class _TimelineLanesViewState extends State<TimelineLanesView> {
             },
           ),
           accent: two ? scheme.error : null,
-          event: !item.isScene,
+          event: widget.actions.timeline.isEvent(item),
           hollow: !lead,
           selected: widget.selected == item.note.path,
           onTap: () => widget.onSelect(item),

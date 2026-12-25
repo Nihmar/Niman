@@ -6453,6 +6453,58 @@ final class SpanishStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Escenas, personajes, lugares, eventos y un manuscrito';
   @override
+  String get courseType => 'Curso';
+  @override
+  String get projectTypeCourseAbout => 'Clases, entregas, temas y materiales';
+  @override
+  String get courseBody => 'De qué trata el curso.';
+  @override
+  String get courseProgress => 'Progreso';
+  @override
+  String get courseNext => 'Próximas entregas';
+  @override
+  String get courseReview => 'Para repasar';
+  @override
+  String get courseLesson => 'Clase';
+  @override
+  String get courseLessons => 'Clases';
+  @override
+  String get courseAssignment => 'Entrega';
+  @override
+  String get courseAssignments => 'Entregas';
+  @override
+  String get courseTopic => 'Tema';
+  @override
+  String get courseTopics => 'Temas';
+  @override
+  String get courseMaterial => 'Material';
+  @override
+  String get courseMaterials => 'Materiales';
+  @override
+  String get courseDue => 'Vence';
+  @override
+  String get courseToAttend => 'Por seguir';
+  @override
+  String get courseAttended => 'Seguida';
+  @override
+  String get courseReviewed => 'Repasada';
+  @override
+  String get courseDoing => 'En curso';
+  @override
+  String get courseHandedIn => 'Entregada';
+  @override
+  String get courseGrade => 'Nota';
+  @override
+  String get courseUnderstood => 'Entendido';
+  @override
+  String get courseNo => 'No';
+  @override
+  String get coursePartly => 'A medias';
+  @override
+  String get courseYes => 'Sí';
+  @override
+  String get courseNeeds => 'Requiere antes';
+  @override
   String get projectTypeOwnAbout => 'A partir de tus plantillas';
   @override
   String get projectWillCreate => 'Se creará';
@@ -6626,8 +6678,8 @@ final class SpanishStrings extends Strings {
   String get timelineNoDate => 'Sin fecha';
   @override
   String get timelineAbout =>
-      'Pon fecha a una escena o a un acontecimiento y aparecerá aquí, en el '
-      'orden en que suceden las cosas.';
+      'Pon fecha a una nota y aparecerá aquí, en el orden en que suceden las '
+      'cosas.';
   @override
   String get timelineChanged =>
       'No se ha hecho: la nota ha cambiado. Inténtalo de nuevo.';

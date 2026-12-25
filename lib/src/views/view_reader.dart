@@ -218,11 +218,7 @@ final class ViewReader {
             modified: item.note.row.modified,
             cells: [
               ViewCell(storyDateText(calendar, item.date!)),
-              ViewCell(
-                item.happens
-                    ? item.note.name
-                    : '${item.note.name} · ${item.field.label}',
-              ),
+              ViewCell(item.title),
             ],
           ),
       ],

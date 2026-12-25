@@ -13,8 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/frontmatter/typed_fields.dart';
-import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/projects/project_field.dart';
+import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/sheet_values.dart';
 import 'package:niman/src/ui/frontmatter_field_dialog.dart';
 import 'package:niman/src/ui/projects/sheet_actions.dart';
@@ -29,9 +29,9 @@ final class NoteSheetForm extends StatelessWidget {
     required this.head,
     required this.fields,
     required this.actions,
-    this.scenes = const [],
+    this.naming = const [],
     this.bookOf,
-    this.onOpenScene,
+    this.onOpenNote,
     this.pictureHeight = 200,
     super.key,
   });
@@ -45,15 +45,15 @@ final class NoteSheetForm extends StatelessWidget {
   /// What an edit does.
   final SheetActions actions;
 
-  /// The scenes the note is in.
-  final List<TypedNote> scenes;
+  /// The notes that name this one, by kind.
+  final List<NamingNotes> naming;
 
-  /// The book the scene at a path is in, where it is said: a note of a series
+  /// The book the note at a path is in, where it is said: a note of a series
   /// is in the scenes of all its books (#1602).
   final String? Function(String path)? bookOf;
 
-  /// Opens one of [scenes].
-  final ValueChanged<String>? onOpenScene;
+  /// Opens one of [naming].
+  final ValueChanged<String>? onOpenNote;
 
   /// How tall a picture may be.
   final double pictureHeight;
@@ -87,7 +87,7 @@ final class NoteSheetForm extends StatelessWidget {
             onPressed: () => unawaited(_add(context, values)),
           ),
         ),
-        if (scenes.isNotEmpty) ..._scenes(context),
+        for (final group in naming) ..._group(context, group),
       ],
     );
   }
@@ -174,22 +174,25 @@ final class NoteSheetForm extends StatelessWidget {
       ? frontmatterListYaml(values)
       : frontmatterFieldYaml(type, values);
 
-  List<Widget> _scenes(BuildContext context) {
+  List<Widget> _group(BuildContext context, NamingNotes group) {
     final theme = Theme.of(context);
     return [
       const SizedBox(height: 14),
-      _title(context, '${AppStrings.novelScenes} (${scenes.length})'),
-      for (final scene in scenes)
+      _title(context, '${group.heading} (${group.notes.length})'),
+      for (final note in group.notes)
         InkWell(
-          key: Key('sheet-scene-${scene.path}'),
-          onTap: () => onOpenScene?.call(scene.path),
+          key: Key('sheet-named-by-${note.path}'),
+          onTap: () => onOpenNote?.call(note.path),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 9),
             child: Row(
               children: [
-                Expanded(child: Text(scene.name)),
+                Expanded(child: Text(note.name)),
                 const SizedBox(width: 10),
-                if ([?bookOf?.call(scene.path), ?scene.first('when')]
+                if ([
+                      ?bookOf?.call(note.path),
+                      if (group.day case final day?) ?note.first(day),
+                    ]
                     case final about when about.isNotEmpty)
                   Flexible(
                     child: Text(

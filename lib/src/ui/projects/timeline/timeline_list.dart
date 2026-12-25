@@ -6,7 +6,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/projects/manuscript.dart';
-import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/timeline.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_actions.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_card.dart';
@@ -213,7 +212,7 @@ final class TimelineList extends StatelessWidget {
                 : actions.dateText(date, year: false)
           : actions.dateText(date),
       name: item.note.name,
-      event: !item.isScene,
+      event: timeline.isEvent(item),
       about: [
         _kindOf(item),
         if (told != null) '${told.line.number}',
@@ -225,13 +224,10 @@ final class TimelineList extends StatelessWidget {
     );
   }
 
-  /// What a day is: a scene, an event, or a day of a note by its name.
-  static String _kindOf(TimelineItem item) => switch (item.note.type) {
-    _ when !item.happens => item.field.label,
-    sceneNoteType => AppStrings.novelScene,
-    'event' => AppStrings.novelEvent,
-    final type => type,
-  };
+  /// What a day is: a note of a kind, or a day of one by its name.
+  String _kindOf(TimelineItem item) => item.happens
+      ? actions.timeline.names[item.note.type] ?? item.note.type
+      : item.field.label;
 
   Widget _scene(BuildContext context, int at, ToldScene scene) {
     final item = scene.item;

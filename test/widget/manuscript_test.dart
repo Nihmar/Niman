@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/frontmatter/note_kind.dart';
-import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/manuscript/manuscript_kind.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
@@ -116,7 +116,7 @@ void main() {
       await controller.dispose();
     });
     await controller.open(root, create: true);
-    await ensureNovelType(controller);
+    await ensureProjectType(controller, AppStrings.novelType);
     await controller.createNote(
       parentPath: '',
       name: 'Orsa',

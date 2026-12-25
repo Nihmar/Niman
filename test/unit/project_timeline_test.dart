@@ -3,8 +3,9 @@
 import 'dart:ui' show Offset, Size;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/manuscript.dart';
-import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/timeline.dart';
 import 'package:niman/src/projects/timeline_lanes.dart';
@@ -22,7 +23,7 @@ void main() {
   Future<ProjectTimeline> timeline(Map<String, String> notes) async {
     session = FakeLibrarySession();
     await session.open('/library', create: true);
-    await ensureNovelType(session);
+    await ensureProjectType(session, AppStrings.novelType);
     for (final MapEntry(key: name, value: content) in {
       'Tides': '---\ntype: project\nproject: ${AppStrings.novelType}\n---\n',
       ...notes,
@@ -223,5 +224,111 @@ void main() {
     final places = await lanes(kinds.last);
     expect(names(places.lanes.first.items), ['One', 'Two']);
     expect(places.clashes, isEmpty);
+  });
+
+  test('a type with no Manuscript has no scenes and no events: the first date '
+      'of a kind is the day it happens (#1603)', () async {
+    const templates = 'Templates/$projectTypesFolder/Corso';
+    session = FakeLibrarySession();
+    await session.open('/library', create: true);
+    final _ = await session.ensureFolder(templates);
+    String kind(String type, String fields) =>
+        '---\nniman:\n  fields:\n$fields\ntype: $type\n---\n';
+    for (final (folder, name, text) in [
+      (templates, 'Corso', '---\ntype: project\n---\n'),
+      (
+        templates,
+        'Lezione',
+        kind(
+          'lezione',
+          '    quando: {label: Quando, type: date, show: timeline}\n'
+              '    temi: {label: Temi, links: tema}',
+        ),
+      ),
+      (
+        templates,
+        'Compito',
+        kind('compito', '    entro: {type: date, show: timeline}'),
+      ),
+      (templates, 'Tema', kind('tema', '    capito: {type: yes-no}')),
+      ('', 'Fisica', '---\ntype: project\nproject: Corso\n---\n'),
+      ('', 'Moto', '---\ntype: tema\n---\n'),
+      (
+        '',
+        'Prima',
+        '---\ntype: lezione\nquando: 2026-10-05\ntemi: "[[Moto]]"\n---\n',
+      ),
+      ('', 'Seconda', '---\ntype: lezione\nquando: 2026-10-12\n---\n'),
+      ('', 'Esercizi', '---\ntype: compito\nentro: 2026-10-08\n---\n'),
+      ('', 'Relazione', '---\ntype: compito\n---\n'),
+    ]) {
+      await session.createNote(parentPath: folder, name: name, content: text);
+    }
+    state = ProjectsState(session);
+    addTearDown(state.dispose);
+    await state.refresh();
+    final read = await readTimeline(state, state.projects.of('Fisica.md')!);
+    expect(read.story, isFalse);
+    expect(
+      [for (final item in read.dated) item.note.name],
+      ['Prima', 'Esercizi', 'Seconda'],
+    );
+    expect(read.dated.where(read.isEvent), isEmpty);
+    expect([for (final item in read.undated) item.note.name], ['Relazione']);
+    expect(read.names['lezione'], 'Lezione');
+
+    final kinds = laneKindsOf(read);
+    expect([for (final it in kinds) it.label], ['Temi']);
+    final lanes = await readLanes(
+      read,
+      kinds.single,
+      read.notes,
+      (await session.linkSource)!,
+    );
+    expect(lanes.crossing, isEmpty);
+    expect(
+      [
+        for (final lane in lanes.lanes)
+          [lane.note?.name, for (final item in lane.items) item.note.name],
+      ],
+      [
+        ['Moto', 'Prima'],
+        [null, 'Esercizi', 'Seconda'],
+      ],
+    );
+
+    // What names a topic, by kind: a name, a day, the notes.
+    final naming = await state.namingOf(read.project, 'Moto.md');
+    expect(naming.single.heading, 'Lezione');
+    expect(naming.single.day, 'quando');
+    expect(naming.single.notes.single.name, 'Prima');
+    expect((await state.happeningTo(read.project))['Moto.md'], [
+      ('Lezione', 1),
+    ]);
+  });
+
+  test('a place is named by its scenes, its events and who lives there, each '
+      'kind under what its folder is called, or its template', () async {
+    final read = await timeline({
+      'Port': '---\ntype: place\nplace: "[[Port]]"\n---\n',
+      'Fog': '---\ntype: scene\nwhen: 12-01-01\nplace: "[[Port]]"\n---\n',
+      'Storm': '---\ntype: event\nplace: "[[Port]]"\n---\n',
+      'Ilde': '---\ntype: character\nhome: "[[Port]]"\n---\n',
+      'Book': '---\ntype: manuscript\nabout: "[[Port]]"\n---\n- [[Fog]]\n',
+    });
+    final naming = await state.namingOf(read.project, 'Port.md');
+    expect(
+      {for (final it in naming) it.heading: it.notes.single.name},
+      {
+        AppStrings.novelScenes: 'Fog',
+        AppStrings.novelCharacters: 'Ilde',
+        AppStrings.novelEvent: 'Storm',
+      },
+    );
+    // Who lives there is no day of the story.
+    expect((await state.happeningTo(read.project))['Port.md'], [
+      (AppStrings.novelScenes, 1),
+      (AppStrings.novelEvent, 1),
+    ]);
   });
 }

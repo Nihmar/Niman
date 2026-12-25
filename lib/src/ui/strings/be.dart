@@ -6431,6 +6431,58 @@ final class BelarusianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Сцэны, персанажы, месцы, падзеі і рукапіс';
   @override
+  String get courseType => 'Курс';
+  @override
+  String get projectTypeCourseAbout => 'Заняткі, заданні, тэмы і матэрыялы';
+  @override
+  String get courseBody => 'Пра што гэты курс.';
+  @override
+  String get courseProgress => 'Прагрэс';
+  @override
+  String get courseNext => 'Бліжэйшыя заданні';
+  @override
+  String get courseReview => 'Паўтарыць';
+  @override
+  String get courseLesson => 'Занятак';
+  @override
+  String get courseLessons => 'Заняткі';
+  @override
+  String get courseAssignment => 'Заданне';
+  @override
+  String get courseAssignments => 'Заданні';
+  @override
+  String get courseTopic => 'Тэма';
+  @override
+  String get courseTopics => 'Тэмы';
+  @override
+  String get courseMaterial => 'Матэрыял';
+  @override
+  String get courseMaterials => 'Матэрыялы';
+  @override
+  String get courseDue => 'Тэрмін';
+  @override
+  String get courseToAttend => 'Наперадзе';
+  @override
+  String get courseAttended => 'Пройдзены';
+  @override
+  String get courseReviewed => 'Паўтораны';
+  @override
+  String get courseDoing => 'У працы';
+  @override
+  String get courseHandedIn => 'Здадзена';
+  @override
+  String get courseGrade => 'Адзнака';
+  @override
+  String get courseUnderstood => 'Зразумела';
+  @override
+  String get courseNo => 'Не';
+  @override
+  String get coursePartly => 'Часткова';
+  @override
+  String get courseYes => 'Так';
+  @override
+  String get courseNeeds => 'Спачатку трэба';
+  @override
   String get projectTypeOwnAbout => 'З вашых шаблонаў';
   @override
   String get projectWillCreate => 'Будзе створана';
@@ -6603,8 +6655,7 @@ final class BelarusianStrings extends Strings {
   String get timelineNoDate => 'Без даты';
   @override
   String get timelineAbout =>
-      'Дайце сцэне або падзеі дату, і яна будзе тут, у парадку, у якім усё '
-      'адбываецца.';
+      'Дайце нататцы дату, і яна будзе тут, у парадку, у якім усё адбываецца.';
   @override
   String get timelineChanged =>
       'Не зроблена: нататка змянілася. Паспрабуйце яшчэ раз.';

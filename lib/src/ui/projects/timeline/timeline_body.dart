@@ -191,7 +191,7 @@ final class _TimelineBodyState extends State<TimelineBody> {
                 label: Text(AppStrings.timelineRows),
                 onPressed: () => unawaited(_pickRows(timeline, lanes)),
               ),
-              TimelineLegend(rows: true, lead: lanes.kind.lead),
+              TimelineLegend(timeline, rows: true, lead: lanes.kind.lead),
             ],
           ] else if (wide) ...[
             SegmentedButton<bool>(
@@ -224,7 +224,7 @@ final class _TimelineBodyState extends State<TimelineBody> {
                   _ => null,
                 },
               ),
-            const TimelineLegend(),
+            TimelineLegend(timeline),
           ],
           if (calendars.length > 1)
             MenuChoiceButton<int>(
@@ -246,7 +246,12 @@ final class _TimelineBodyState extends State<TimelineBody> {
   Widget _views(ProjectTimeline timeline, {required bool wide}) {
     final views = [
       if (wide)
-        (_days, AppStrings.timelineBoth)
+        (
+          _days,
+          timeline.story
+              ? AppStrings.timelineBoth
+              : AppStrings.timelineChronology,
+        )
       else ...[
         (_days, AppStrings.timelineChronology),
         if (timeline.manuscript != null) (_plot, AppStrings.timelinePlot),

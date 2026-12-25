@@ -413,12 +413,10 @@ final class _TimelineRailsState extends State<TimelineRails> {
                 size: card,
                 child: TimelineCard(
                   key: Key('timeline-day-${item.id}'),
-                  name: item.happens
-                      ? item.note.name
-                      : '${item.note.name} · ${item.field.label}',
+                  name: item.title,
                   about: actions.dateText(item.date!, year: false),
                   accent: _accentOf(item, scheme),
-                  event: !item.isScene,
+                  event: _timeline.isEvent(item),
                   selected: widget.selected == item.note.path,
                   onTap: () => widget.onSelect(item),
                 ),

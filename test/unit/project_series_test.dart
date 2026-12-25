@@ -1,8 +1,8 @@
 // #1602: projects that are part of another — what a book has from its series,
 // what the series has of its books, and what is no series.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/library_projects.dart';
-import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/timeline.dart';
@@ -18,7 +18,7 @@ void main() {
   Future<void> library(Map<String, String> notes) async {
     session = FakeLibrarySession();
     await session.open('/library', create: true);
-    await ensureNovelType(session);
+    await ensureProjectType(session, AppStrings.novelType);
     for (final MapEntry(key: path, value: content) in notes.entries) {
       final cut = path.lastIndexOf('/');
       final _ = await session.ensureFolder(path.substring(0, cut));
@@ -102,7 +102,8 @@ void main() {
   test('a character of the series is in the scenes of every book', () async {
     await library(cycle());
     Future<List<String>> scenes(String name, String path) async => [
-      for (final scene in await state.scenesOf(project(name), path)) scene.name,
+      for (final group in await state.namingOf(project(name), path))
+        for (final note in group.notes) note.name,
     ];
     expect(await scenes('Cycle', 'Cycle/Ilde.md'), ['Draft', 'Storm', 'Fog']);
     expect(await scenes('Tides', 'Cycle/Ilde.md'), ['Fog']);

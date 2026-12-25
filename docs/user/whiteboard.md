@@ -178,8 +178,8 @@ picture.
 - **A card of the project's notes** has the icon of its kind and the fields its
   type shows on whiteboards ([`show: whiteboard`](projects.md#fields)): when a
   scene is, a character's role. A scene says its chapter and its number in the
-  [Manuscript](projects.md#the-manuscript), any other note how many scenes name
-  it.
+  [Manuscript](projects.md#the-manuscript), any other note how many
+  of the scenes and events name it.
 
 All of it is read from the notes at that moment, and none of it is written in
 the file: move the scene in the Manuscript and its card says the new chapter.

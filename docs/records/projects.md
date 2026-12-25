@@ -561,6 +561,24 @@ is the test of the model**: if a course needs an exception in the engine, the
 engine is too much of a novel and is corrected. The format of the types is
 called stable only after this.
 
+*As built.* The type is `course_type.dart`, templates in the app's language and
+nothing else; its Overview is the text of its project note. What the engine had
+to unlearn:
+
+- **The timeline.** A type that has a Manuscript tells a story: its days are the
+  scenes' and the events' `when:`, and any other date is a day of a note. One that
+  has none has a single order, no events and nothing told out of order, and a kind
+  of note happens on its `when:` or else on the first of its dates
+  (`project_kinds.dart`).
+- **The sheet** listed the scenes a note is in. It lists every note that names
+  it, by kind.
+- **The types the app brings** are a list (`built_in_types.dart`), not the Novel.
+- **The search** ignored case in a property's value only from A to Z, so the
+  Overview was empty in Bulgarian or Greek.
+
+The Manuscript, the words of the book and the checks on scenes and characters
+stay the story's: they are there when the type has those kinds.
+
 **Research and Software (#1604).** Sources, questions, experiments and drafts;
 decisions, versions, problems and tasks. Designed when Course has taught what it
 can.

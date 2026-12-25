@@ -8,7 +8,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_body.dart';
@@ -23,7 +23,7 @@ void main() {
     const barMs = 16;
     final session = FakeLibrarySession();
     await session.open('/library', create: true);
-    await ensureNovelType(session);
+    await ensureProjectType(session, AppStrings.novelType);
     final book = StringBuffer('---\ntype: manuscript\n---\n');
     await session.createNote(
       parentPath: '',

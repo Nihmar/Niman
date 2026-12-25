@@ -39,7 +39,7 @@ ones in a folder of theirs.
 **+** at the head of the column, or **New project** on the phone's page, asks
 for:
 
-- **the type** — Novel, a [type of yours](#project-types), or *Empty*: the
+- **the type** — Novel, [Course](#a-course), a [type of yours](#project-types), or *Empty*: the
   project note and nothing else;
 - **the name**, and **the folder** it goes in: the library's projects folder
   (**Settings → Folders and paths → Projects folder**, *Projects* until you
@@ -150,9 +150,39 @@ A type is a folder of [templates](templates.md) in `Templates/Projects/`, called
 by its name: `Templates/Projects/Novel/` is the type *Novel*. Each template
 makes one kind of note, the one its own `type:` says.
 
-The **Novel** type comes with the app. It is copied into the library, in the
-language in use, when the first novel is made. From then on it is yours: change
-it, and an update of Niman does not write over it.
+The **Novel** and [**Course**](#a-course) types come with the app. Each is copied
+into the library, in the language in use, when the first project of it is made.
+From then on it is yours: change it, and an update of Niman does not write over
+it.
+
+### A course
+
+For a course you follow, or one you teach. It has no manuscript: its lessons are
+in the order of their days.
+
+| Kind | What it says |
+|---|---|
+| **Lesson** | when, its topics, its materials, and whether it is to attend, attended or reviewed |
+| **Assignment** | when it is due, its topics, how far it is, the grade |
+| **Topic** | whether you understood it, and the topics it needs first |
+| **Material** | the file, and who wrote it |
+
+The Overview is made of [`view` blocks](view-block.md) in the project note: the
+lessons by how far they are, the next five assignments, every lesson, and the ones
+to review. Change them, or take them off, as any text.
+
+The [timeline](#the-timeline) has the lessons and the days the assignments are
+due, and views with a row for each topic or each material. The sheet of a topic lists the lessons and the
+assignments on it.
+
+Tasks, appointments and flashcards stay where they are for every other note. To
+have them in the Overview too, write a [`todo` block](tasks.md) in the project
+note, or this one, for the decks kept in the course's folder:
+
+    ```view
+    find: type:flashcard
+    fields: title, deck
+    ```
 
 ### Changing a type
 
@@ -249,8 +279,9 @@ labels, in the order of the template.
   text.
 - **The properties the type says nothing of** are under the fields, with
   **Add property**. Nothing the note says is hidden.
-- **The scenes** that name the note in a property — a character's point of view,
-  a place — are listed at the end, with their *when*. A press opens one.
+- **The notes that name it** in a property are listed at the end, kind by kind,
+  what happens with its day: for a place the scenes and the events there, and who
+  lives in it. A press opens one.
 
 A change writes that property and nothing else in the note, and undo takes it
 back. **Settings → Editor** has the switches of the properties panel
@@ -314,6 +345,10 @@ a flashback is a line that crosses the others, and it has a colour of its own:
 `show: timeline`: in a novel, *When* of the scenes and the events. A second date,
 such as the day a character is born, is on it under its own name.
 
+In a type with no Manuscript nothing is told, and there is the one order, that of
+the days: every kind of note with a date on the timeline is on it alike, on its
+`when:` or else on the first of its dates, under its own name.
+
 - **Compact** gives every day that has something the same width; **To scale**
   gives time its true length, and the two lenses make it longer and shorter.
 - **Drag a card above** and its note gets another day, with the time it had. On a
@@ -338,8 +373,8 @@ in the history of the note it changed.
 
 ### Who is where
 
-Beside *Chronology and plot* the timeline has a view for each kind of note the
-scenes and the events link to: in a novel, **Characters** and **Place**. There is a
+Beside *Chronology and plot* the timeline has a view for each kind of note that
+what happens links to: in a novel, **Characters** and **Place**. There is a
 row for each of them and a column for each thing that happens, in the order it
 does. A filled card is a scene told from that character's point of view, one with
 no fill a scene they are only in. An event that names nobody is for everyone, and

@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
@@ -259,12 +260,9 @@ final class _NewProjectDialogState extends State<NewProjectDialog> {
                   ? Icons.folder_outlined
                   : Icons.auto_stories_outlined,
               name: type ?? AppStrings.projectTypeEmpty,
-              about: switch (type) {
-                null => AppStrings.projectTypeEmptyAbout,
-                final t when t == AppStrings.novelType =>
-                  AppStrings.projectTypeNovelAbout,
-                _ => AppStrings.projectTypeOwnAbout,
-              },
+              about: type == null
+                  ? AppStrings.projectTypeEmptyAbout
+                  : builtInType(type)?.about ?? AppStrings.projectTypeOwnAbout,
               selected: _type == type,
               onTap: () => _pickType(type),
             ),

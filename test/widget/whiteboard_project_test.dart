@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
-import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/note_services.dart';
@@ -52,7 +52,7 @@ void main() {
   setUp(() async {
     controller = FakeLibrarySession();
     await controller.open('/library', create: true);
-    await ensureNovelType(controller);
+    await ensureProjectType(controller, AppStrings.novelType);
     for (final MapEntry(key: path, value: text) in _notes.entries) {
       final cut = path.lastIndexOf('/');
       final folder = cut < 0 ? '' : path.substring(0, cut);

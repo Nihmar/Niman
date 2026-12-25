@@ -6394,6 +6394,59 @@ final class FinnishStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Kohtauksia, henkilöitä, paikkoja, tapahtumia ja käsikirjoitus';
   @override
+  String get courseType => 'Kurssi';
+  @override
+  String get projectTypeCourseAbout =>
+      'Oppitunnit, tehtävät, aiheet ja materiaalit';
+  @override
+  String get courseBody => 'Mistä kurssi kertoo.';
+  @override
+  String get courseProgress => 'Edistyminen';
+  @override
+  String get courseNext => 'Seuraavat tehtävät';
+  @override
+  String get courseReview => 'Kerrattavat';
+  @override
+  String get courseLesson => 'Oppitunti';
+  @override
+  String get courseLessons => 'Oppitunnit';
+  @override
+  String get courseAssignment => 'Tehtävä';
+  @override
+  String get courseAssignments => 'Tehtävät';
+  @override
+  String get courseTopic => 'Aihe';
+  @override
+  String get courseTopics => 'Aiheet';
+  @override
+  String get courseMaterial => 'Materiaali';
+  @override
+  String get courseMaterials => 'Materiaalit';
+  @override
+  String get courseDue => 'Määräpäivä';
+  @override
+  String get courseToAttend => 'Tulossa';
+  @override
+  String get courseAttended => 'Seurattu';
+  @override
+  String get courseReviewed => 'Kerrattu';
+  @override
+  String get courseDoing => 'Kesken';
+  @override
+  String get courseHandedIn => 'Palautettu';
+  @override
+  String get courseGrade => 'Arvosana';
+  @override
+  String get courseUnderstood => 'Ymmärretty';
+  @override
+  String get courseNo => 'Ei';
+  @override
+  String get coursePartly => 'Osittain';
+  @override
+  String get courseYes => 'Kyllä';
+  @override
+  String get courseNeeds => 'Vaatii ensin';
+  @override
   String get projectTypeOwnAbout => 'Omista malleistasi';
   @override
   String get projectWillCreate => 'Tämä luodaan';
@@ -6567,7 +6620,7 @@ final class FinnishStrings extends Strings {
   String get timelineNoDate => 'Ei päivää';
   @override
   String get timelineAbout =>
-      'Anna kohtaukselle tai tapahtumalle päivä, niin se on tässä tapahtumien '
+      'Anna muistiinpanolle päivä, niin se on tässä tapahtumien '
       'järjestyksessä.';
   @override
   String get timelineChanged =>

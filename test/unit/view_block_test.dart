@@ -1,11 +1,13 @@
 // #1599: a `view` block — what its lines ask, what the index answers, and the
 // page it is printed on.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/note_html.dart';
 import 'package:niman/src/export/note_html_source.dart';
 import 'package:niman/src/export/printed_fence.dart';
-import 'package:niman/src/projects/novel_type.dart';
+import 'package:niman/src/projects/built_in_types.dart';
+import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/todo/todo_block_error.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -80,7 +82,7 @@ void main() {
     setUp(() async {
       session = FakeLibrarySession();
       await session.open('/library', create: true);
-      await ensureNovelType(session);
+      await ensureProjectType(session, AppStrings.novelType);
       Future<void> note(String folder, String name, String text) async {
         final _ = await session.ensureFolder(folder);
         await session.createNote(parentPath: folder, name: name, content: text);
@@ -288,5 +290,65 @@ void main() {
       expect(html, isNot(contains('find:')));
       expect(printed.keys.first, fenceKey(sources.first));
     });
+  });
+
+  test('the Overview of a course is what its own note asks (#1603)', () async {
+    addTearDown(() => AppLanguages.choice = AppLanguage.system);
+    for (final language in AppLanguages.supported) {
+      AppLanguages.choice = language;
+      final session = FakeLibrarySession();
+      await session.open('/library', create: true);
+      final type = AppStrings.courseType;
+      final plan = await planNewProject(session, folder: 'Physics', type: type);
+      expect(plan.folders, hasLength(4), reason: language.name);
+      final path = await makeProject(session, plan, type: type);
+      for (final MapEntry(key: name, value: text) in {
+        'One':
+            'lesson\nwhen: 2026-10-05\nstatus: "${AppStrings.courseReviewed}"',
+        'Two':
+            'lesson\nwhen: 2026-10-12\nstatus: "${AppStrings.courseAttended}"',
+        'Essay': 'assignment\ndue: 2026-11-20',
+        'Sheet': 'assignment\ndue: 2026-10-30',
+        'Past': 'assignment\nstatus: "${AppStrings.courseHandedIn}"',
+      }.entries) {
+        await session.createNote(
+          parentPath: 'Physics',
+          name: name,
+          content: '---\ntype: $text\n---\n',
+        );
+      }
+      final index = IndexedLibrary(session);
+      await index.reindex();
+      final state = ProjectsState(session);
+      await state.refresh();
+      final reader = ViewReader(state);
+      final blocks = [
+        for (final fence in RegExp(
+          r'```view\n(.*?)```',
+          dotAll: true,
+        ).allMatches(await session.readNote(path)))
+          fence[1]!,
+      ];
+      expect([for (final it in blocks) ...ViewBlock.parse(it).errors], isEmpty);
+      expect(
+        [
+          for (final block in blocks.skip(1))
+            [
+              for (final row in (await reader.read(path, block))!.rows)
+                row.title,
+            ],
+        ],
+        [
+          ['Sheet', 'Essay'],
+          ['One', 'Two'],
+          ['Two'],
+        ],
+        reason: language.name,
+      );
+      state.dispose();
+      await session.close();
+      await session.dispose();
+      await index.db.close();
+    }
   });
 }

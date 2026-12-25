@@ -6561,6 +6561,58 @@ final class FrenchStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scènes, personnages, lieux, événements et un manuscrit';
   @override
+  String get courseType => 'Cours';
+  @override
+  String get projectTypeCourseAbout => 'Leçons, devoirs, sujets et supports';
+  @override
+  String get courseBody => 'De quoi parle le cours.';
+  @override
+  String get courseProgress => 'Avancement';
+  @override
+  String get courseNext => 'Prochains devoirs';
+  @override
+  String get courseReview => 'À réviser';
+  @override
+  String get courseLesson => 'Leçon';
+  @override
+  String get courseLessons => 'Leçons';
+  @override
+  String get courseAssignment => 'Devoir';
+  @override
+  String get courseAssignments => 'Devoirs';
+  @override
+  String get courseTopic => 'Sujet';
+  @override
+  String get courseTopics => 'Sujets';
+  @override
+  String get courseMaterial => 'Support';
+  @override
+  String get courseMaterials => 'Supports';
+  @override
+  String get courseDue => 'Échéance';
+  @override
+  String get courseToAttend => 'À suivre';
+  @override
+  String get courseAttended => 'Suivie';
+  @override
+  String get courseReviewed => 'Révisée';
+  @override
+  String get courseDoing => 'En cours';
+  @override
+  String get courseHandedIn => 'Rendu';
+  @override
+  String get courseGrade => 'Note';
+  @override
+  String get courseUnderstood => 'Compris';
+  @override
+  String get courseNo => 'Non';
+  @override
+  String get coursePartly => 'En partie';
+  @override
+  String get courseYes => 'Oui';
+  @override
+  String get courseNeeds => 'Demande d’abord';
+  @override
   String get projectTypeOwnAbout => 'À partir de vos modèles';
   @override
   String get projectWillCreate => 'Seront créés';
@@ -6734,8 +6786,7 @@ final class FrenchStrings extends Strings {
   String get timelineNoDate => 'Sans date';
   @override
   String get timelineAbout =>
-      'Donnez une date à une scène ou à un événement et elle est ici, dans '
-      'l’ordre des faits.';
+      'Donnez une date à une note et elle est ici, dans l’ordre des faits.';
   @override
   String get timelineChanged => 'Non effectué : la note a changé. Réessayez.';
   @override

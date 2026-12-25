@@ -2,6 +2,8 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/projects/project_sections.dart';
+import 'package:niman/src/projects/timeline.dart';
 import 'package:niman/src/ui/projects/timeline/timeline_card.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -9,7 +11,10 @@ import 'package:niman/src/ui/strings.dart';
 final class TimelineLegend extends StatelessWidget {
   /// The legend of the rails, or, with [rows], of the rows; [lead] is what the
   /// cards told from one's point of view are called, null for none.
-  const new({this.rows = false, this.lead, super.key});
+  const new(this.timeline, {this.rows = false, this.lead, super.key});
+
+  /// The timeline: in one that tells no story every card is alike.
+  final ProjectTimeline timeline;
 
   /// Whether it is that of the rows.
   final bool rows;
@@ -33,16 +38,22 @@ final class TimelineLegend extends StatelessWidget {
         Text(text, style: theme.textTheme.labelSmall),
       ],
     );
+    final events = [
+      if (timeline.story)
+        for (final kind in timeline.happening.keys)
+          if (kind != sceneNoteType) timeline.names[kind] ?? kind,
+    ];
     return Wrap(
       spacing: 14,
       children: [
-        if (!rows)
-          entry(scheme.outOfOrder, AppStrings.timelineOutOfOrder)
-        else if (lead case final lead?) ...[
+        if (!rows && timeline.story)
+          entry(scheme.outOfOrder, AppStrings.timelineOutOfOrder),
+        if (lead case final lead? when rows) ...[
           entry(scheme.outline, lead),
           entry(scheme.outline, AppStrings.timelinePresent, hollow: true),
         ],
-        entry(scheme.happening, AppStrings.novelEvent, hollow: true),
+        if (events.isNotEmpty)
+          entry(scheme.happening, events.join(', '), hollow: true),
       ],
     );
   }

@@ -6406,6 +6406,58 @@ final class MacedonianStrings extends Strings {
   @override
   String get projectTypeNovelAbout => 'Сцени, ликови, места, настани и ракопис';
   @override
+  String get courseType => 'Курс';
+  @override
+  String get projectTypeCourseAbout => 'Лекции, задачи, теми и материјали';
+  @override
+  String get courseBody => 'За што е курсот.';
+  @override
+  String get courseProgress => 'Напредок';
+  @override
+  String get courseNext => 'Следни задачи';
+  @override
+  String get courseReview => 'За повторување';
+  @override
+  String get courseLesson => 'Лекција';
+  @override
+  String get courseLessons => 'Лекции';
+  @override
+  String get courseAssignment => 'Задача';
+  @override
+  String get courseAssignments => 'Задачи';
+  @override
+  String get courseTopic => 'Тема';
+  @override
+  String get courseTopics => 'Теми';
+  @override
+  String get courseMaterial => 'Материјал';
+  @override
+  String get courseMaterials => 'Материјали';
+  @override
+  String get courseDue => 'Рок';
+  @override
+  String get courseToAttend => 'Претстои';
+  @override
+  String get courseAttended => 'Одслушана';
+  @override
+  String get courseReviewed => 'Повторена';
+  @override
+  String get courseDoing => 'Во тек';
+  @override
+  String get courseHandedIn => 'Предадена';
+  @override
+  String get courseGrade => 'Оценка';
+  @override
+  String get courseUnderstood => 'Разбрано';
+  @override
+  String get courseNo => 'Не';
+  @override
+  String get coursePartly => 'Делумно';
+  @override
+  String get courseYes => 'Да';
+  @override
+  String get courseNeeds => 'Прво треба';
+  @override
   String get projectTypeOwnAbout => 'Од твоите шаблони';
   @override
   String get projectWillCreate => 'Ќе се создаде';
@@ -6579,8 +6631,8 @@ final class MacedonianStrings extends Strings {
   String get timelineNoDate => 'Без датум';
   @override
   String get timelineAbout =>
-      'Дајте ѝ датум на сцена или на настан и ќе биде тука, по редот по кој се '
-      'случуваат работите.';
+      'Дајте ѝ датум на белешка и ќе биде тука, по редот по кој се случуваат '
+      'работите.';
   @override
   String get timelineChanged =>
       'Не е направено: белешката се смени. Обидете се повторно.';

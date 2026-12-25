@@ -6433,6 +6433,58 @@ final class UkrainianStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Сцени, персонажі, місця, події та рукопис';
   @override
+  String get courseType => 'Курс';
+  @override
+  String get projectTypeCourseAbout => 'Заняття, завдання, теми та матеріали';
+  @override
+  String get courseBody => 'Про що цей курс.';
+  @override
+  String get courseProgress => 'Поступ';
+  @override
+  String get courseNext => 'Найближчі завдання';
+  @override
+  String get courseReview => 'Повторити';
+  @override
+  String get courseLesson => 'Заняття';
+  @override
+  String get courseLessons => 'Усі заняття';
+  @override
+  String get courseAssignment => 'Завдання';
+  @override
+  String get courseAssignments => 'Усі завдання';
+  @override
+  String get courseTopic => 'Тема';
+  @override
+  String get courseTopics => 'Теми';
+  @override
+  String get courseMaterial => 'Матеріал';
+  @override
+  String get courseMaterials => 'Матеріали';
+  @override
+  String get courseDue => 'Термін';
+  @override
+  String get courseToAttend => 'Попереду';
+  @override
+  String get courseAttended => 'Пройдене';
+  @override
+  String get courseReviewed => 'Повторене';
+  @override
+  String get courseDoing => 'У роботі';
+  @override
+  String get courseHandedIn => 'Здане';
+  @override
+  String get courseGrade => 'Оцінка';
+  @override
+  String get courseUnderstood => 'Зрозуміло';
+  @override
+  String get courseNo => 'Ні';
+  @override
+  String get coursePartly => 'Частково';
+  @override
+  String get courseYes => 'Так';
+  @override
+  String get courseNeeds => 'Спершу потрібно';
+  @override
   String get projectTypeOwnAbout => 'З ваших шаблонів';
   @override
   String get projectWillCreate => 'Буде створено';
@@ -6606,7 +6658,7 @@ final class UkrainianStrings extends Strings {
   String get timelineNoDate => 'Без дати';
   @override
   String get timelineAbout =>
-      'Дайте сцені або події дату, і вона буде тут, у порядку, у якому все '
+      'Дайте нотатці дату, і вона буде тут, у порядку, у якому все '
       'відбувається.';
   @override
   String get timelineChanged =>

@@ -6486,6 +6486,58 @@ final class PolishStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Sceny, postacie, miejsca, wydarzenia i rękopis';
   @override
+  String get courseType => 'Kurs';
+  @override
+  String get projectTypeCourseAbout => 'Lekcje, zadania, tematy i materiały';
+  @override
+  String get courseBody => 'O czym jest kurs.';
+  @override
+  String get courseProgress => 'Postęp';
+  @override
+  String get courseNext => 'Najbliższe zadania';
+  @override
+  String get courseReview => 'Do powtórki';
+  @override
+  String get courseLesson => 'Lekcja';
+  @override
+  String get courseLessons => 'Lekcje';
+  @override
+  String get courseAssignment => 'Zadanie';
+  @override
+  String get courseAssignments => 'Zadania';
+  @override
+  String get courseTopic => 'Temat';
+  @override
+  String get courseTopics => 'Tematy';
+  @override
+  String get courseMaterial => 'Materiał';
+  @override
+  String get courseMaterials => 'Materiały';
+  @override
+  String get courseDue => 'Termin';
+  @override
+  String get courseToAttend => 'Przed nami';
+  @override
+  String get courseAttended => 'Odbyta';
+  @override
+  String get courseReviewed => 'Powtórzona';
+  @override
+  String get courseDoing => 'W toku';
+  @override
+  String get courseHandedIn => 'Oddane';
+  @override
+  String get courseGrade => 'Ocena';
+  @override
+  String get courseUnderstood => 'Zrozumiane';
+  @override
+  String get courseNo => 'Nie';
+  @override
+  String get coursePartly => 'Częściowo';
+  @override
+  String get courseYes => 'Tak';
+  @override
+  String get courseNeeds => 'Wymaga wcześniej';
+  @override
   String get projectTypeOwnAbout => 'Z twoich szablonów';
   @override
   String get projectWillCreate => 'Zostanie utworzone';
@@ -6659,8 +6711,8 @@ final class PolishStrings extends Strings {
   String get timelineNoDate => 'Bez daty';
   @override
   String get timelineAbout =>
-      'Nadaj scenie lub wydarzeniu datę, a będzie tutaj, w kolejności, w '
-      'jakiej wszystko się dzieje.';
+      'Nadaj notatce datę, a będzie tutaj, w kolejności, w jakiej wszystko się '
+      'dzieje.';
   @override
   String get timelineChanged =>
       'Nie wykonano: notatka się zmieniła. Spróbuj ponownie.';

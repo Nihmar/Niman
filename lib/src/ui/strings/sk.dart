@@ -6382,6 +6382,58 @@ final class SlovakStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scény, postavy, miesta, udalosti a rukopis';
   @override
+  String get courseType => 'Kurz';
+  @override
+  String get projectTypeCourseAbout => 'Lekcie, úlohy, témy a materiály';
+  @override
+  String get courseBody => 'O čom kurz je.';
+  @override
+  String get courseProgress => 'Postup';
+  @override
+  String get courseNext => 'Najbližšie úlohy';
+  @override
+  String get courseReview => 'Na zopakovanie';
+  @override
+  String get courseLesson => 'Lekcia';
+  @override
+  String get courseLessons => 'Lekcie';
+  @override
+  String get courseAssignment => 'Úloha';
+  @override
+  String get courseAssignments => 'Úlohy';
+  @override
+  String get courseTopic => 'Téma';
+  @override
+  String get courseTopics => 'Témy';
+  @override
+  String get courseMaterial => 'Materiál';
+  @override
+  String get courseMaterials => 'Materiály';
+  @override
+  String get courseDue => 'Termín';
+  @override
+  String get courseToAttend => 'Čaká';
+  @override
+  String get courseAttended => 'Absolvovaná';
+  @override
+  String get courseReviewed => 'Zopakovaná';
+  @override
+  String get courseDoing => 'Rozpracovaná';
+  @override
+  String get courseHandedIn => 'Odovzdaná';
+  @override
+  String get courseGrade => 'Známka';
+  @override
+  String get courseUnderstood => 'Pochopené';
+  @override
+  String get courseNo => 'Nie';
+  @override
+  String get coursePartly => 'Sčasti';
+  @override
+  String get courseYes => 'Áno';
+  @override
+  String get courseNeeds => 'Najprv treba';
+  @override
   String get projectTypeOwnAbout => 'Z vašich šablón';
   @override
   String get projectWillCreate => 'Vytvorí sa';
@@ -6555,8 +6607,7 @@ final class SlovakStrings extends Strings {
   String get timelineNoDate => 'Bez dátumu';
   @override
   String get timelineAbout =>
-      'Dajte scéne alebo udalosti dátum a bude tu, v poradí, v akom sa veci '
-      'dejú.';
+      'Dajte poznámke dátum a bude tu, v poradí, v akom sa veci dejú.';
   @override
   String get timelineChanged =>
       'Nevykonané: poznámka sa zmenila. Skúste to znova.';

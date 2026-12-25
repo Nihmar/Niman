@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/projects/built_in_types.dart';
+import 'package:niman/src/projects/course_type.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/projects/novel_type.dart';
@@ -174,21 +176,28 @@ void main() {
     });
   });
 
-  group('the Novel type', () {
+  group('the types the app brings', () {
     tearDown(() => AppLanguages.choice = AppLanguage.system);
 
     test('reads back whole in every language', () {
       for (final language in AppLanguages.supported) {
         AppLanguages.choice = language;
-        final templates = novelTemplates();
-        expect(templates, hasLength(7), reason: '$language: two names alike');
-        for (final MapEntry(key: name, value: text) in templates.entries) {
+        final novel = novelTemplates();
+        final course = courseTemplates();
+        expect(novel, hasLength(7), reason: '$language: two names alike');
+        expect(course, hasLength(5), reason: '$language: two names alike');
+        for (final MapEntry(key: name, value: text)
+            in <MapEntry<String, String>>[
+              ...novel.entries,
+              ...course.entries,
+            ]) {
           final read = readProjectFields(text);
           final where = '$language $name\n$text';
           expect(read.error, isNull, reason: where);
           expect(read.mistakes, isEmpty, reason: where);
           expect(checkTemplateSyntax(text), isEmpty, reason: where);
-          if (projectNoteKinds.contains(read.type)) {
+          if (read.type != 'project' && course.containsKey(name) ||
+              projectNoteKinds.contains(read.type)) {
             expect(read.usable, isTrue, reason: where);
           }
         }
@@ -201,6 +210,32 @@ void main() {
           hasLength(3),
           reason: language.name,
         );
+        expect(
+          {
+            AppStrings.courseLessons,
+            AppStrings.courseAssignments,
+            AppStrings.courseTopics,
+            AppStrings.courseMaterials,
+          },
+          hasLength(4),
+          reason: language.name,
+        );
+        // One value of a choice is told from another.
+        for (final values in [
+          [
+            AppStrings.courseToAttend,
+            AppStrings.courseAttended,
+            AppStrings.courseReviewed,
+          ],
+          [
+            AppStrings.kanbanColumnTodo,
+            AppStrings.courseDoing,
+            AppStrings.courseHandedIn,
+          ],
+          [AppStrings.courseNo, AppStrings.coursePartly, AppStrings.courseYes],
+        ]) {
+          expect(values.toSet(), hasLength(3), reason: language.name);
+        }
       }
     });
   });
@@ -231,7 +266,7 @@ void main() {
         projectNoteOf(session, path: path, type: 'character');
 
     test('a novel gives its notes the fields of its type', () async {
-      await ensureNovelType(session);
+      await ensureProjectType(session, AppStrings.novelType);
       await write('Book', 'Book', '---\ntype: project\nproject: Novel\n---\n');
       final note = await character('Book/Characters/Ilde.md');
       expect(note?.project.folder, 'Book');
@@ -264,7 +299,7 @@ void main() {
 
     test('the Novel type is never written over', () async {
       await write('Templates/Projects/Novel', 'Mine', _template('    a:\n'));
-      await ensureNovelType(session);
+      await ensureProjectType(session, AppStrings.novelType);
       expect(await projectTemplates(session, 'novel'), hasLength(1));
     });
 
@@ -383,7 +418,7 @@ void main() {
     });
 
     test('the Overview counts what the Manuscript names (#1593)', () async {
-      await ensureNovelType(session);
+      await ensureProjectType(session, AppStrings.novelType);
       await write(
         'Book',
         'Book',
@@ -448,7 +483,7 @@ void main() {
 
     test('its calendars read its dates, and the ones they have not are to '
         'sort out (#1595)', () async {
-      await ensureNovelType(session);
+      await ensureProjectType(session, AppStrings.novelType);
       await write(
         'Book',
         'Book',
@@ -547,7 +582,7 @@ void main() {
     });
 
     test('with the switch off there is no project', () async {
-      await ensureNovelType(session);
+      await ensureProjectType(session, AppStrings.novelType);
       await write('Book', 'Book', '---\ntype: project\nproject: Novel\n---\n');
       await session.setFeatures(
         const Features().withSwitch(LibraryFeature.projects, on: false),

@@ -82,13 +82,13 @@ final class TimelineLanes {
   final LaneKind kind;
 
   /// The rows, those [projectLanesKey] names or else all that have something,
-  /// the fullest first; at last one for the scenes that name none.
+  /// the fullest first; at last one for what names none.
   final List<TimelineLane> lanes;
 
   /// Every note of [kind], with what happens to it, the fullest first.
   final List<TimelineLane> all;
 
-  /// What names none and is no scene: it happens to everyone.
+  /// The events that name none: they happen to everyone.
   final List<TimelineItem> crossing;
 
   /// What [projectLanesKey] says of rows of other kinds, as written.
@@ -108,12 +108,12 @@ final class TimelineLanes {
 List<LaneKind> laneKindsOf(ProjectTimeline timeline) {
   final many = <String, String>{};
   final one = <String, String>{};
-  for (final fields in timeline.fields.values) {
-    if (!fields.any((field) => field.key.toLowerCase() == happensKey)) continue;
+  for (final MapEntry(key: type, value: fields) in timeline.fields.entries) {
+    if (!timeline.happening.containsKey(type)) continue;
     for (final field in fields) {
-      if (field.linksTo case final type?) {
+      if (field.linksTo case final linked?) {
         final to = field.kind == ProjectFieldKind.links ? many : one;
-        to[type] ??= field.label;
+        to[linked] ??= field.label;
       }
     }
   }
@@ -199,7 +199,7 @@ Future<TimelineLanes> readLanes(
       if (lane.lastOrNull != item) lane.add(item);
       if (alone) (leads[path!] ??= {}).add(item);
     }
-    if (!named) (item.isScene ? nobody : crossing).add(item);
+    if (!named) (timeline.isEvent(item) ? crossing : nobody).add(item);
   }
   final all =
       [

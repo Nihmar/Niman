@@ -3355,6 +3355,34 @@ abstract base class Strings {
   String get projectTypeEmpty;
   String get projectTypeEmptyAbout;
   String get projectTypeNovelAbout;
+
+  /// The Course type (#1603): its templates are written in these.
+  String get courseType;
+  String get projectTypeCourseAbout;
+  String get courseBody;
+  String get courseProgress;
+  String get courseNext;
+  String get courseReview;
+  String get courseLesson;
+  String get courseLessons;
+  String get courseAssignment;
+  String get courseAssignments;
+  String get courseTopic;
+  String get courseTopics;
+  String get courseMaterial;
+  String get courseMaterials;
+  String get courseDue;
+  String get courseToAttend;
+  String get courseAttended;
+  String get courseReviewed;
+  String get courseDoing;
+  String get courseHandedIn;
+  String get courseGrade;
+  String get courseUnderstood;
+  String get courseNo;
+  String get coursePartly;
+  String get courseYes;
+  String get courseNeeds;
   String get projectTypeOwnAbout;
 
   /// Above the list of the notes and folders a new project makes.

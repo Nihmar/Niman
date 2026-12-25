@@ -6453,6 +6453,59 @@ final class DutchStrings extends Strings {
   String get projectTypeNovelAbout =>
       'Scènes, personages, plaatsen, gebeurtenissen en een manuscript';
   @override
+  String get courseType => 'Cursus';
+  @override
+  String get projectTypeCourseAbout =>
+      'Lessen, opdrachten, onderwerpen en materiaal';
+  @override
+  String get courseBody => 'Waar de cursus over gaat.';
+  @override
+  String get courseProgress => 'Voortgang';
+  @override
+  String get courseNext => 'Volgende opdrachten';
+  @override
+  String get courseReview => 'Te herhalen';
+  @override
+  String get courseLesson => 'Les';
+  @override
+  String get courseLessons => 'Lessen';
+  @override
+  String get courseAssignment => 'Opdracht';
+  @override
+  String get courseAssignments => 'Opdrachten';
+  @override
+  String get courseTopic => 'Onderwerp';
+  @override
+  String get courseTopics => 'Onderwerpen';
+  @override
+  String get courseMaterial => 'Materiaal';
+  @override
+  String get courseMaterials => 'Materialen';
+  @override
+  String get courseDue => 'Inleveren op';
+  @override
+  String get courseToAttend => 'Te volgen';
+  @override
+  String get courseAttended => 'Gevolgd';
+  @override
+  String get courseReviewed => 'Herhaald';
+  @override
+  String get courseDoing => 'Bezig';
+  @override
+  String get courseHandedIn => 'Ingeleverd';
+  @override
+  String get courseGrade => 'Cijfer';
+  @override
+  String get courseUnderstood => 'Begrepen';
+  @override
+  String get courseNo => 'Nee';
+  @override
+  String get coursePartly => 'Deels';
+  @override
+  String get courseYes => 'Ja';
+  @override
+  String get courseNeeds => 'Eerst nodig';
+  @override
   String get projectTypeOwnAbout => 'Uit je eigen sjablonen';
   @override
   String get projectWillCreate => 'Dit wordt gemaakt';
@@ -6627,8 +6680,8 @@ final class DutchStrings extends Strings {
   String get timelineNoDate => 'Zonder datum';
   @override
   String get timelineAbout =>
-      'Geef een scène of een gebeurtenis een datum en ze staat hier, in de '
-      'volgorde waarin alles gebeurt.';
+      'Geef een notitie een datum en ze staat hier, in de volgorde waarin '
+      'alles gebeurt.';
   @override
   String get timelineChanged =>
       'Niet gedaan: de notitie is gewijzigd. Probeer het opnieuw.';

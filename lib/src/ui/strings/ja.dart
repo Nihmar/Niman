@@ -5796,6 +5796,58 @@ final class JapaneseStrings extends Strings {
   @override
   String get projectTypeNovelAbout => 'シーン、登場人物、場所、出来事、原稿';
   @override
+  String get courseType => '講座';
+  @override
+  String get projectTypeCourseAbout => '授業、課題、テーマ、教材';
+  @override
+  String get courseBody => 'この講座の内容。';
+  @override
+  String get courseProgress => '進み具合';
+  @override
+  String get courseNext => '次の課題';
+  @override
+  String get courseReview => '復習するもの';
+  @override
+  String get courseLesson => '授業';
+  @override
+  String get courseLessons => '授業一覧';
+  @override
+  String get courseAssignment => '課題';
+  @override
+  String get courseAssignments => '課題一覧';
+  @override
+  String get courseTopic => 'テーマ';
+  @override
+  String get courseTopics => 'テーマ一覧';
+  @override
+  String get courseMaterial => '教材';
+  @override
+  String get courseMaterials => '教材一覧';
+  @override
+  String get courseDue => '期限';
+  @override
+  String get courseToAttend => '受講前';
+  @override
+  String get courseAttended => '受講済み';
+  @override
+  String get courseReviewed => '復習済み';
+  @override
+  String get courseDoing => '進行中';
+  @override
+  String get courseHandedIn => '提出済み';
+  @override
+  String get courseGrade => '成績';
+  @override
+  String get courseUnderstood => '理解';
+  @override
+  String get courseNo => 'いいえ';
+  @override
+  String get coursePartly => '一部';
+  @override
+  String get courseYes => 'はい';
+  @override
+  String get courseNeeds => '先に必要';
+  @override
   String get projectTypeOwnAbout => '自分のテンプレートから';
   @override
   String get projectWillCreate => '作成されるもの';
@@ -5958,7 +6010,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get timelineNoDate => '日付なし';
   @override
-  String get timelineAbout => 'シーンや出来事に日付を付けると、起こる順にここに並びます。';
+  String get timelineAbout => 'ノートに日付を付けると、起こる順にここに並びます。';
   @override
   String get timelineChanged => '実行できませんでした。ノートが変更されています。もう一度お試しください。';
   @override
