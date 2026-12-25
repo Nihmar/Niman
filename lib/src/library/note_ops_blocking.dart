@@ -8,6 +8,8 @@ import 'package:niman/src/links/note_preview_text.dart';
 import 'package:niman/src/links/preview_limits.dart';
 import 'package:niman/src/links/unlinked_mentions.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
+import 'package:niman/src/whiteboard/whiteboard_written.dart';
 import 'package:path/path.dart' as p;
 
 // The reads of `NoteOps` that block: each runs on a background isolate
@@ -107,10 +109,17 @@ String? unlinkedContextOfNoteFile(String path, List<String> names) {
   if (text.isNotEmpty && text.codeUnitAt(0) == 0xFEFF) {
     text = text.substring(1);
   }
-  return firstUnlinkedContext(
-    text.replaceAll('\r\n', '\n').replaceAll('\r', '\n'),
-    names,
-  );
+  for (final written
+      in isWhiteboardPath(path)
+          ? whiteboardWritten(text, cardsOnly: true)
+          : [text]) {
+    final context = firstUnlinkedContext(
+      written.replaceAll('\r\n', '\n').replaceAll('\r', '\n'),
+      names,
+    );
+    if (context != null) return context;
+  }
+  return null;
 }
 
 /// The most bytes of a note read to look for the name of another in it: a

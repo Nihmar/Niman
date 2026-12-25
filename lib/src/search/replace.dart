@@ -2,6 +2,9 @@
 /// action): whole words, any occurrence (#1463) or a regular expression
 /// (#1463).
 ///
+/// A whiteboard is a file of texts: each is looked at by itself, and the JSON
+/// around them never is (#1614).
+///
 /// The replace targets the note FILES — disk is the source of truth, the
 /// index is only ever rebuilt from it. What is looked for is a
 /// [ReplacePattern], which knows nothing of how the notes are found: under
@@ -36,6 +39,8 @@ import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/query/word_expression.dart';
 import 'package:niman/src/search/replace_pattern.dart';
 import 'package:niman/src/search/replace_scope.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
+import 'package:niman/src/whiteboard/whiteboard_written.dart';
 import 'package:path/path.dart' as p;
 
 export 'package:niman/src/search/replace_pattern.dart'
@@ -271,7 +276,7 @@ final class ReplaceRunner implements ReplaceSource {
             words: mode == ReplaceMode.words,
           )
         : only == null && mode != ReplaceMode.words
-        ? IndexNoteSource(_db)
+        ? IndexNoteSource(_db, whiteboards: true)
         : ListNoteSource(await _candidates(term, mode, only: only));
     yield* _preview(
       source,
@@ -515,10 +520,11 @@ final class ReplaceRunner implements ReplaceSource {
     );
   }
 
-  /// The candidate rel paths: [only] when given (md paths only); else, for
-  /// whole words, every md note whose text holds [term] as an FTS phrase; for
-  /// the other modes every md note, the index having no substring or
-  /// expression to ask — a scan of the notes, as the Contains search is.
+  /// The candidate rel paths: [only] when given (notes and whiteboards only);
+  /// else, for whole words, every one whose text holds [term] as an FTS
+  /// phrase; for the other modes every one of them, the index having no
+  /// substring or expression to ask — a scan of the notes, as the Contains
+  /// search is.
   Future<List<String>> _candidates(
     String term,
     ReplaceMode mode, {
@@ -527,7 +533,8 @@ final class ReplaceRunner implements ReplaceSource {
     if (only != null) {
       return [
         for (final rel in only)
-          if (p.extension(rel).toLowerCase() == '.md') rel,
+          if (p.extension(rel).toLowerCase() == '.md' || isWhiteboardPath(rel))
+            rel,
       ]..sort();
     }
     if (term.isEmpty) return const [];
@@ -535,7 +542,7 @@ final class ReplaceRunner implements ReplaceSource {
       final rows = await _db
           .customSelect(
             'SELECT path FROM notes WHERE is_dir = 0 '
-            "AND lower(name) LIKE '%.md' ORDER BY path",
+            'AND ${textFilesSql(whiteboards: true)} ORDER BY path',
           )
           .get();
       return [for (final row in rows) row.read<String>('path')];
@@ -546,7 +553,8 @@ final class ReplaceRunner implements ReplaceSource {
         .customSelect(
           'SELECT notes.path FROM notes_fts '
           'JOIN notes ON notes.id = notes_fts.rowid '
-          'WHERE notes_fts MATCH ?1 AND ${textFilesSql()} '
+          'WHERE notes_fts MATCH ?1 AND '
+          '${textFilesSql(whiteboards: true)} '
           'ORDER BY notes.path',
           variables: [Variable<String>(phrase)],
         )
@@ -593,10 +601,13 @@ Future<List<ReplaceMatchNote?>> previewChunk(
       }
       final samples = <ReplaceSample>[];
       var count = 0;
-      for (final (start, end) in pattern.matches(text)) {
-        count++;
-        if (samples.length >= samplesPerNote) continue;
-        samples.add(_sampleAround(text, start, end, radius));
+      final board = isWhiteboardPath(rel);
+      for (final written in board ? whiteboardWritten(text) : [text]) {
+        for (final (start, end) in pattern.matches(written)) {
+          count++;
+          if (samples.length >= samplesPerNote) continue;
+          samples.add(_sampleAround(written, start, end, radius));
+        }
       }
       if (count == 0) {
         out.add(null);
@@ -674,8 +685,9 @@ Future<List<(bool, int, String?, String?)>> replaceChunk(
       continue;
     }
     final original = decoded.text;
-    final result = pattern.replaceIn(original, replacement);
-    final count = result.$1;
+    final (count, replaced) = isWhiteboardPath(rel)
+        ? _replaceInWhiteboard(pattern, original, replacement)
+        : pattern.replaceIn(original, replacement);
     if (count == 0) {
       out.add((false, 0, null, null));
       continue;
@@ -699,7 +711,7 @@ Future<List<(bool, int, String?, String?)>> replaceChunk(
       );
       await writeFileAtomically(
         file,
-        framing.encode(framing.bom ? '﻿${result.$2}' : result.$2),
+        framing.encode(framing.bom ? '﻿$replaced' : replaced),
       );
     } on Object catch (e) {
       // Read-only, full disk or locked: the file is left as it was. Count
@@ -710,6 +722,22 @@ Future<List<(bool, int, String?, String?)>> replaceChunk(
     out.add((true, count, snapshotLog, null));
   }
   return out;
+}
+
+/// [pattern] replaced in each text of the whiteboard [text], and how many
+/// times.
+(int, String) _replaceInWhiteboard(
+  ReplacePattern pattern,
+  String text,
+  String replacement,
+) {
+  var count = 0;
+  final replaced = changeWhiteboardWritten(text, (written) {
+    final (times, next) = pattern.replaceIn(written, replacement);
+    count += times;
+    return next;
+  });
+  return (count, replaced ?? text);
 }
 
 /// The FTS phrase form of [term]: the whole term inside one quoted phrase

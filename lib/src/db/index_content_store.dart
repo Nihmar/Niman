@@ -698,6 +698,9 @@ final class IndexContentStore {
     await _db.transaction(() async {
       await _writeWords(note.id, content.columns);
       await _writeTags(note.id, inline: content.tags);
+      await (_db.update(_db.notes)..where((t) => t.id.equals(note.id))).write(
+        NotesCompanion(openTasks: Value(content.openTasks)),
+      );
       await _writeLinkQueries(note, asked, edges, null);
     });
   }

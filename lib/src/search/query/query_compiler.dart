@@ -371,8 +371,8 @@ final class CompiledQuery {
     );
   }
 
-  /// The paths of every Markdown note the query names, in path order: what a
-  /// replace reads when the query has words.
+  /// The paths of every note and whiteboard the query names, in path order:
+  /// what a replace reads when the query has words.
   QueryStatement paths() {
     final args = SqlArgs();
     final matchRef = args.add(match);
@@ -381,8 +381,8 @@ final class CompiledQuery {
       sql:
           'SELECT notes.path AS path '
           'FROM notes_fts JOIN notes ON notes.id = notes_fts.rowid '
-          'WHERE notes_fts MATCH $matchRef AND ${textFilesSql()}'
-          '$conditions '
+          'WHERE notes_fts MATCH $matchRef AND '
+          '${textFilesSql(whiteboards: true)}$conditions '
           'ORDER BY notes.path',
       args: args.values,
     );

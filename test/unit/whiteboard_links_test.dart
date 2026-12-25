@@ -15,7 +15,6 @@ import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/links/heading_rename.dart';
 import 'package:niman/src/links/mention_reader.dart';
 import 'package:niman/src/links/resolver.dart';
-import 'package:niman/src/links/unlinked_mention_reader.dart';
 import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
@@ -869,18 +868,6 @@ void main() {
       expect(await found('has:link'), ['w.canvas']);
       expect(await found('linksto:Celestia'), ['w.canvas']);
       expect(await found('linksto:bg.png'), isEmpty);
-      // Nothing offers to write a link into the JSON of a whiteboard.
-      final read = <String>[];
-      final unlinked = UnlinkedMentionReader(
-        db,
-        read: (paths, names) async {
-          read.addAll(paths);
-          return [for (final _ in paths) 'line'];
-        },
-      );
-      final mentions = await unlinked.unlinkedMentionsOf('Celestia.md');
-      expect(read, ['Diary.md']);
-      expect([for (final m in mentions.items) m.path], ['Diary.md']);
     },
   );
 }

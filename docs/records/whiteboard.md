@@ -326,10 +326,10 @@ the sync up: until then the two cards are there.
   scan's.
 - When the library's languages change every whiteboard is queued: they are read
   whole after the notes, not page by page.
-- **Only the search and the tag list see them.** The replace, the unlinked
-  mentions, a Kanban board over a tag and the unused attachments ask for notes
-  (`textFilesSql`), since each writes in a note's text or properties, or reads
-  the whiteboards by itself.
+- **The replace and the unlinked mentions change the texts alone**, one by one
+  (`whiteboard_written.dart`), never the JSON. A Kanban board over a tag asks
+  for notes, since its columns are a property, which a whiteboard has not; the
+  unused attachments read the whiteboards by themselves.
 - An arrow's label opens the card the arrow leaves. A search of a tag alone has
   no words to look for on the cards, so it opens the whiteboard where it was.
 

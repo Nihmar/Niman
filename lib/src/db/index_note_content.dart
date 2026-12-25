@@ -352,6 +352,13 @@ NoteContent _extractContent(
   );
 }
 
+/// How many boxes of the Markdown [text] are still to tick ([openTasksIn]).
+int openTasksOf(String text) {
+  if (!text.contains('[ ]')) return 0;
+  final buffer = SourceBuffer.fromText(text);
+  return openTasksIn(buffer, BlockScanner(buffer).index.blocks);
+}
+
 /// How many items of the lists of [buffer], whose blocks are [blocks], have a
 /// box still to tick: in a quote too, and never in code.
 int openTasksIn(SourceBuffer buffer, Iterable<Block> blocks) {

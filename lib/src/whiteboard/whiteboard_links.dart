@@ -8,6 +8,7 @@ import 'dart:io';
 
 import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/db/index_columns.dart';
+import 'package:niman/src/db/index_note_content.dart' show openTasksOf;
 import 'package:niman/src/links/link_kind.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
@@ -26,14 +27,21 @@ import 'package:path/path.dart' as p;
 typedef WhiteboardLink = ({LinkQuery query, LinkKind kind});
 
 /// What the index keeps of a whiteboard: its links and uses, the tags of its
-/// text cards, and its words, null for a file that is no JSON Canvas.
+/// text cards, how many boxes of those are still to tick, and its words, null
+/// for a file that is no JSON Canvas.
 typedef WhiteboardContent = ({
   List<WhiteboardLink> links,
   Set<String> tags,
+  int openTasks,
   IndexColumns? columns,
 });
 
-const WhiteboardContent _nothing = (links: [], tags: {}, columns: null);
+const WhiteboardContent _nothing = (
+  links: [],
+  tags: {},
+  openTasks: 0,
+  columns: null,
+);
 
 /// What the index keeps of [doc], the whiteboard at [whiteboardPath], a file
 /// of [bytes] bytes. Its words are stemmed in the languages of the [library]:
@@ -46,6 +54,7 @@ WhiteboardContent whiteboardContentOf(
 }) {
   final links = <WhiteboardLink>[];
   final tags = <String>{};
+  var openTasks = 0;
   void path(String? written, LinkKind kind) {
     if (written == null || canvasFileQuery(written) == null) return;
     links.add((
@@ -62,6 +71,7 @@ WhiteboardContent whiteboardContentOf(
     // Read as the index reads a note's, so a card says what a note would.
     final references = noteReferencesOf(normalizedLineEndings(text));
     tags.addAll(references.tags);
+    openTasks += openTasksOf(text);
     for (final link in [...references.links, ...references.embeds]) {
       final query = linkQueryOf(link, whiteboardPath);
       if (query == null) continue;
@@ -78,6 +88,7 @@ WhiteboardContent whiteboardContentOf(
   return (
     links: links,
     tags: tags,
+    openTasks: openTasks,
     columns: IndexColumns.of(
       title: p.basenameWithoutExtension(whiteboardPath),
       aliases: const [],

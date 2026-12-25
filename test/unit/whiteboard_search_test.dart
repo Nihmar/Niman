@@ -10,10 +10,14 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_content_store.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
-import 'package:niman/src/search/note_scan.dart';
+import 'package:niman/src/library/note_ops_blocking.dart'
+    show unlinkedContextsOfNoteFiles;
+import 'package:niman/src/links/unlinked_mention_reader.dart';
+import 'package:niman/src/links/unlinked_mentions.dart';
 import 'package:niman/src/search/passage_needle.dart';
 import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/query/query_parser.dart';
+import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/replace_scope.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_rename.dart';
@@ -264,19 +268,110 @@ void main() {
     expect(passages.place, 'a');
   });
 
-  test('a replace leaves the whiteboards alone', () async {
-    write('Trip.canvas', _trip);
+  test('a replace changes the texts of the whiteboards, and nothing '
+      'around them', () async {
+    const board = r'''
+{ "nodes":[
+  {"id":"rope","type":"text","text":"A rope.\nThe rope, again",
+   "color":"#rope","x":0,"y":0,"width":9,"height":9},
+  {"id":"g","type":"group","label":"rope work","x":0,"y":0,"width":9,"height":9},
+  {"id":"f","type":"file","file":"rope.md","x":0,"y":0,"width":9,"height":9}
+ ], "edges":[{"id":"e","fromNode":"rope","toNode":"f","label":"one rope"}] }
+''';
+    write('Trip.canvas', board);
+    write('Bad.canvas', '{"nodes": [rope');
     write('Diary.md', 'A rope.\n');
     await indexer.fullScan(root.path);
-    final paths = <String>[];
-    for (final source in [
-      IndexNoteSource(db),
-      await replaceScopeSource(db, parseQuery('rope'), words: true),
-      await replaceScopeSource(db, parseQuery('rope'), words: false),
-    ]) {
-      paths.addAll([for (final row in await source.page('', 10)) row.path]);
+    final runner = ReplaceRunner(db, root.path);
+    for (final mode in ReplaceMode.values) {
+      final found = await runner.previewMatches(
+        'rope',
+        caseSensitive: true,
+        mode: mode,
+      );
+      expect(
+        {for (final note in found) note.path: note.occurrences},
+        {'Diary.md': 1, 'Trip.canvas': 4},
+        reason: '$mode',
+      );
+      expect(found.last.samples.first.after, startsWith('.'));
     }
-    expect(paths, ['Diary.md', 'Diary.md', 'Diary.md']);
+    for (final words in [true, false]) {
+      expect(
+        await replaceScopePaths(db, parseQuery('rope'), words: words),
+        containsAll(['Diary.md', 'Trip.canvas']),
+      );
+    }
+    final report = await runner.replaceAll(
+      term: 'rope',
+      replacement: 'the "line"',
+      caseSensitive: true,
+    );
+    expect((report.occurrences, report.notesChanged), (5, 2));
+    expect(report.failed, isEmpty);
+    final file = File(p.join(root.path, 'Trip.canvas'));
+    expect(
+      file.readAsStringSync(),
+      board
+          .replaceFirst(
+            r'A rope.\nThe rope, again',
+            r'A the \"line\".\nThe the \"line\", again',
+          )
+          .replaceFirst('rope work', r'the \"line\" work')
+          .replaceFirst('one rope', r'one the \"line\"'),
+    );
+  });
+
+  test('a name on a card is an unlinked mention, linked in the '
+      'card', () async {
+    write('Rope.md', 'x\n');
+    write(
+      'Work.canvas',
+      _board([
+        _node('g', 'group', {'label': 'Rope'}),
+        _node('a', 'text', {'text': 'See [[Rope]]'}),
+        _node('b', 'text', {'text': 'The rope and the rope'}),
+      ]),
+    );
+    await indexer.fullScan(root.path);
+    final reader = UnlinkedMentionReader(
+      db,
+      read: (paths, names) async => unlinkedContextsOfNoteFiles([
+        for (final path in paths) p.join(root.path, path),
+      ], names),
+    );
+    final found = await reader.unlinkedMentionsOf('Rope.md');
+    expect(
+      [for (final it in found.items) (it.path, it.context)],
+      [('Work.canvas', 'The rope and the rope')],
+    );
+    final text = File(p.join(root.path, 'Work.canvas')).readAsStringSync();
+    final linked = await linkFirstMentionOffIsolate(
+      'Work.canvas',
+      text,
+      found.names,
+      'Rope',
+    );
+    expect(linked, text.replaceFirst('The rope and', 'The [[Rope|rope]] and'));
+  });
+
+  test('has:task finds a box still to tick on a card (#1529)', () async {
+    write(
+      'Open.canvas',
+      _board([
+        _node('a', 'text', {'text': '- [x] done\n- [ ] rope'}),
+      ]),
+    );
+    write(
+      'Done.canvas',
+      _board([
+        _node('a', 'text', {'text': '- [x] done'}),
+        _node('g', 'group', {'label': '- [ ] no'}),
+      ]),
+    );
+    await indexer.fullScan(root.path);
+    final hits = await search.search(parseQuery('has:task'), id: null);
+    expect([for (final hit in hits) hit.path], ['Open.canvas']);
   });
 
   test('renaming a tag changes the texts of the cards alone', () {

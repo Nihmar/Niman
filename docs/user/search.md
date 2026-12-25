@@ -522,7 +522,9 @@ A result shows the card with the most of the words searched for, and opens the
 whiteboard on it; a label opens the card its arrow leaves. A whiteboard found
 by its name, or by a filter alone (`#work`), opens where you left it.
 
-**Replace** leaves the whiteboards alone: it changes notes only.
+**Replace** changes the same texts, on the cards, the groups and the arrows, and
+nothing of the file around them. `has:task` finds a whiteboard with a box still to
+tick in one of its cards.
 
 ## The order of the results
 
