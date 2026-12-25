@@ -6598,8 +6598,7 @@ final class LithuanianStrings extends Strings {
   String get timelineNoDate => 'Be datos';
   @override
   String get timelineAbout =>
-      'Suteikite scenai ar įvykiui datą ir ji bus čia, ta tvarka, kuria viskas '
-      'vyksta.';
+      'Suteikite užrašui datą ir jis bus čia, ta tvarka, kuria viskas vyksta.';
   @override
   String get timelineChanged =>
       'Neatlikta: užrašas pasikeitė. Bandykite dar kartą.';

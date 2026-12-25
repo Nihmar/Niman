@@ -6499,8 +6499,7 @@ final class DanishStrings extends Strings {
   String get timelineNoDate => 'Uden dato';
   @override
   String get timelineAbout =>
-      'Giv en scene eller en begivenhed en dato, så er den her i den '
-      'rækkefølge, tingene sker.';
+      'Giv en note en dato, så er den her i den rækkefølge, tingene sker.';
   @override
   String get timelineChanged => 'Ikke udført: noten er ændret. Prøv igen.';
   @override

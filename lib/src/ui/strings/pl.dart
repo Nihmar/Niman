@@ -6659,8 +6659,8 @@ final class PolishStrings extends Strings {
   String get timelineNoDate => 'Bez daty';
   @override
   String get timelineAbout =>
-      'Nadaj scenie lub wydarzeniu datę, a będzie tutaj, w kolejności, w '
-      'jakiej wszystko się dzieje.';
+      'Nadaj notatce datę, a będzie tutaj, w kolejności, w jakiej wszystko się '
+      'dzieje.';
   @override
   String get timelineChanged =>
       'Nie wykonano: notatka się zmieniła. Spróbuj ponownie.';

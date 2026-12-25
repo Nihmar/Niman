@@ -6591,8 +6591,7 @@ final class BosnianStrings extends Strings {
   String get timelineNoDate => 'Bez datuma';
   @override
   String get timelineAbout =>
-      'Dajte sceni ili događaju datum i bit će ovdje, redom kojim se stvari '
-      'dešavaju.';
+      'Dajte bilješci datum i bit će ovdje, redom kojim se stvari dešavaju.';
   @override
   String get timelineChanged =>
       'Nije urađeno: bilješka se promijenila. Pokušajte ponovo.';

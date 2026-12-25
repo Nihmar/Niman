@@ -6626,8 +6626,8 @@ final class SpanishStrings extends Strings {
   String get timelineNoDate => 'Sin fecha';
   @override
   String get timelineAbout =>
-      'Pon fecha a una escena o a un acontecimiento y aparecerá aquí, en el '
-      'orden en que suceden las cosas.';
+      'Pon fecha a una nota y aparecerá aquí, en el orden en que suceden las '
+      'cosas.';
   @override
   String get timelineChanged =>
       'No se ha hecho: la nota ha cambiado. Inténtalo de nuevo.';

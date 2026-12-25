@@ -6603,8 +6603,7 @@ final class BelarusianStrings extends Strings {
   String get timelineNoDate => 'Без даты';
   @override
   String get timelineAbout =>
-      'Дайце сцэне або падзеі дату, і яна будзе тут, у парадку, у якім усё '
-      'адбываецца.';
+      'Дайце нататцы дату, і яна будзе тут, у парадку, у якім усё адбываецца.';
   @override
   String get timelineChanged =>
       'Не зроблена: нататка змянілася. Паспрабуйце яшчэ раз.';

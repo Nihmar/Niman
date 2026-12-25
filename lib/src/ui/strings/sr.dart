@@ -6580,8 +6580,7 @@ final class SerbianStrings extends Strings {
   String get timelineNoDate => 'Без датума';
   @override
   String get timelineAbout =>
-      'Дајте сцени или догађају датум и биће овде, редом којим се ствари '
-      'дешавају.';
+      'Дајте белешци датум и биће овде, редом којим се ствари дешавају.';
   @override
   String get timelineChanged =>
       'Није урађено: белешка се променила. Покушајте поново.';

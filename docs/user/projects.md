@@ -314,6 +314,10 @@ a flashback is a line that crosses the others, and it has a colour of its own:
 `show: timeline`: in a novel, *When* of the scenes and the events. A second date,
 such as the day a character is born, is on it under its own name.
 
+In a type with no Manuscript nothing is told, and there is the one order, that of
+the days: every kind of note with a date on the timeline is on it alike, on its
+`when:` or else on the first of its dates, under its own name.
+
 - **Compact** gives every day that has something the same width; **To scale**
   gives time its true length, and the two lenses make it longer and shorter.
 - **Drag a card above** and its note gets another day, with the time it had. On a
@@ -338,8 +342,8 @@ in the history of the note it changed.
 
 ### Who is where
 
-Beside *Chronology and plot* the timeline has a view for each kind of note the
-scenes and the events link to: in a novel, **Characters** and **Place**. There is a
+Beside *Chronology and plot* the timeline has a view for each kind of note that
+what happens links to: in a novel, **Characters** and **Place**. There is a
 row for each of them and a column for each thing that happens, in the order it
 does. A filled card is a scene told from that character's point of view, one with
 no fill a scene they are only in. An event that names nobody is for everyone, and

@@ -6734,8 +6734,7 @@ final class FrenchStrings extends Strings {
   String get timelineNoDate => 'Sans date';
   @override
   String get timelineAbout =>
-      'Donnez une date à une scène ou à un événement et elle est ici, dans '
-      'l’ordre des faits.';
+      'Donnez une date à une note et elle est ici, dans l’ordre des faits.';
   @override
   String get timelineChanged => 'Non effectué : la note a changé. Réessayez.';
   @override

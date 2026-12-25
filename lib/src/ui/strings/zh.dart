@@ -5834,7 +5834,7 @@ final class ChineseStrings extends Strings {
   @override
   String get timelineNoDate => '没有日期';
   @override
-  String get timelineAbout => '给场景或事件加上日期，它就会按事情发生的顺序出现在这里。';
+  String get timelineAbout => '给笔记加上日期，它就会按事情发生的顺序出现在这里。';
   @override
   String get timelineChanged => '未完成：笔记已更改。请重试。';
   @override

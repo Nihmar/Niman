@@ -6562,8 +6562,7 @@ final class SwedishStrings extends Strings {
   String get timelineNoDate => 'Utan datum';
   @override
   String get timelineAbout =>
-      'Ge en scen eller en händelse ett datum så finns den här, i den ordning '
-      'saker sker.';
+      'Ge en anteckning ett datum så finns den här, i den ordning saker sker.';
   @override
   String get timelineChanged =>
       'Inte utfört: anteckningen har ändrats. Försök igen.';

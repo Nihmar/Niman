@@ -6452,8 +6452,7 @@ final class EnglishStrings extends Strings {
   String get timelineNoDate => 'No date';
   @override
   String get timelineAbout =>
-      'Give a scene or an event a date and it is here, in the order things '
-      'happen.';
+      'Give a note a date and it is here, in the order things happen.';
   @override
   String get timelineChanged => 'Not done: the note has changed. Try again.';
   @override

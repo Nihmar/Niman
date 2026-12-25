@@ -6627,8 +6627,8 @@ final class DutchStrings extends Strings {
   String get timelineNoDate => 'Zonder datum';
   @override
   String get timelineAbout =>
-      'Geef een scène of een gebeurtenis een datum en ze staat hier, in de '
-      'volgorde waarin alles gebeurt.';
+      'Geef een notitie een datum en ze staat hier, in de volgorde waarin '
+      'alles gebeurt.';
   @override
   String get timelineChanged =>
       'Niet gedaan: de notitie is gewijzigd. Probeer het opnieuw.';

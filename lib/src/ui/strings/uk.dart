@@ -6606,7 +6606,7 @@ final class UkrainianStrings extends Strings {
   String get timelineNoDate => 'Без дати';
   @override
   String get timelineAbout =>
-      'Дайте сцені або події дату, і вона буде тут, у порядку, у якому все '
+      'Дайте нотатці дату, і вона буде тут, у порядку, у якому все '
       'відбувається.';
   @override
   String get timelineChanged =>

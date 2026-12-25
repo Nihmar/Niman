@@ -6538,7 +6538,7 @@ final class IcelandicStrings extends Strings {
   String get timelineNoDate => 'Án dagsetningar';
   @override
   String get timelineAbout =>
-      'Gefðu senu eða atburði dagsetningu og hún er hér, í þeirri röð sem '
+      'Gefðu minnismiða dagsetningu og hann er hér, í þeirri röð sem '
       'hlutirnir gerast.';
   @override
   String get timelineChanged =>

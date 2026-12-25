@@ -6445,8 +6445,8 @@ final class HindiStrings extends Strings {
   String get timelineNoDate => 'बिना तारीख';
   @override
   String get timelineAbout =>
-      'किसी दृश्य या घटना को तारीख दें और वह यहाँ होगी, उसी क्रम में जिसमें '
-      'बातें होती हैं।';
+      'किसी नोट को तारीख दें और वह यहाँ होगा, उसी क्रम में जिसमें बातें होती '
+      'हैं।';
   @override
   String get timelineChanged => 'नहीं हुआ: नोट बदल गया है। फिर कोशिश करें।';
   @override

@@ -6510,8 +6510,7 @@ final class NorwegianStrings extends Strings {
   String get timelineNoDate => 'Uten dato';
   @override
   String get timelineAbout =>
-      'Gi en scene eller en hendelse en dato, så er den her i den rekkefølgen '
-      'ting skjer.';
+      'Gi et notat en dato, så er det her i den rekkefølgen ting skjer.';
   @override
   String get timelineChanged => 'Ikke utført: notatet er endret. Prøv igjen.';
   @override

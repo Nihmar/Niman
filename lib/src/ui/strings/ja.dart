@@ -5958,7 +5958,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get timelineNoDate => '日付なし';
   @override
-  String get timelineAbout => 'シーンや出来事に日付を付けると、起こる順にここに並びます。';
+  String get timelineAbout => 'ノートに日付を付けると、起こる順にここに並びます。';
   @override
   String get timelineChanged => '実行できませんでした。ノートが変更されています。もう一度お試しください。';
   @override

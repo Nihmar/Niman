@@ -8,15 +8,12 @@ import 'package:niman/src/kanban/card_edits.dart' as cards;
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/project_field.dart';
+import 'package:niman/src/projects/project_kinds.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/projects/story_date.dart';
-
-/// The property that says when a note happens. A note without one is still to
-/// be dated; any other date on the timeline is a day of the note's.
-const String happensKey = 'when';
 
 /// The property that says when a note that lasts is over.
 const String untilKey = 'until';
@@ -28,6 +25,7 @@ final class TimelineItem {
   const new({
     required this.note,
     required this.field,
+    required this.happens,
     this.written = '',
     this.date,
     this.day,
@@ -42,6 +40,10 @@ final class TimelineItem {
 
   /// The property the day is in.
   final ProjectField field;
+
+  /// Whether [field] says when the note happens, and not another day of it. A
+  /// note without that one is still to be dated.
+  final bool happens;
 
   /// What the property says, as written; empty for nothing.
   final String written;
@@ -67,8 +69,10 @@ final class TimelineItem {
   /// Whether it is a scene, which is told as well as it happens.
   bool get isScene => note.type == sceneNoteType;
 
-  /// Whether [field] says when the note happens, and not another day of it.
-  bool get happens => field.key.toLowerCase() == happensKey;
+  /// Its name, with what [field] is when the note alone does not say it.
+  String get title => happens && field.key.toLowerCase() == happensKey
+      ? note.name
+      : '${note.name} · ${field.label}';
 
   /// What tells it from the other days of the project.
   String get id => '${note.path}#${field.key.toLowerCase()}';
@@ -104,6 +108,9 @@ final class ProjectTimeline {
     this.told = const [],
     this.outOfOrder = const {},
     this.fields = const {},
+    this.names = const {},
+    this.happening = const {},
+    this.story = false,
   });
 
   /// The project.
@@ -135,6 +142,18 @@ final class ProjectTimeline {
   /// Every field each kind of note declares, by kind.
   final Map<String, List<ProjectField>> fields;
 
+  /// What a note of each kind is called.
+  final Map<String, String> names;
+
+  /// The field that says when a note happens, by kind.
+  final Map<String, ProjectField> happening;
+
+  /// Whether it is told besides happening: a type with a Manuscript.
+  final bool story;
+
+  /// Whether [item] is beside the story: it happens, and is no scene to tell.
+  bool isEvent(TimelineItem item) => story && !item.isScene;
+
   /// Where the scene at [path] is told; null when it is not.
   ToldScene? toldAt(String path) =>
       told.where((scene) => scene.note?.path == path).firstOrNull;
@@ -152,6 +171,9 @@ Future<ProjectTimeline> readTimeline(
   final parts = state.series.withParts(project).skip(1).toList();
   final notes = [...await state.notesOf(project)];
   final fields = _fieldsOf(templates);
+  final names = kindNames(templates);
+  final happening = happeningFields(templates);
+  var story = tellsStory(templates);
   final dated = <TimelineItem>[];
   final undated = <TimelineItem>[];
   final byPath = <String, TimelineItem>{};
@@ -163,11 +185,13 @@ Future<ProjectTimeline> readTimeline(
     final its = book == null
         ? calendars.main
         : (await state.calendarsOf(book)).main;
-    final shown = timelineFields([
+    final theirs = [
       // The kinds a series has and this project has not are declared there.
       if (shared) ...templates,
       if (book == null) ...templates else ...await state.templatesOf(book),
-    ]);
+    ];
+    final shown = timelineFields(theirs);
+    final days = happeningFields(theirs);
     final same = its.path == calendars.main.path;
     StoryDate? dateOf(String? written) {
       final date = StoryDate.tryParse(written);
@@ -179,13 +203,14 @@ Future<ProjectTimeline> readTimeline(
         final written = note.first(field.key.toLowerCase()) ?? '';
         final date = dateOf(written);
         final day = date == null ? null : calendars.main.dayOf(date);
-        final happens = field.key.toLowerCase() == happensKey;
+        final happens = days[note.type]?.key == field.key;
         final until = happens ? dateOf(note.first(untilKey)) : null;
         final untilDay = until == null ? null : calendars.main.dayOf(until);
         final lasts = day != null && untilDay != null && untilDay > day;
         final item = TimelineItem(
           note: note,
           field: field,
+          happens: happens,
           written: written,
           date: day == null ? null : date,
           day: day,
@@ -218,11 +243,13 @@ Future<ProjectTimeline> readTimeline(
     final theirs = await state.notesOf(part);
     notes.addAll(theirs);
     await read(part, theirs);
-    for (final MapEntry(:key, :value) in _fieldsOf(
-      await state.templatesOf(part),
-    ).entries) {
-      fields.putIfAbsent(key, () => value);
-    }
+    final its = await state.templatesOf(part);
+    void add<T>(Map<String, T> to, Map<String, T> more) =>
+        more.forEach((kind, value) => to.putIfAbsent(kind, () => value));
+    add(fields, _fieldsOf(its));
+    add(names, kindNames(its));
+    add(happening, happeningFields(its));
+    story = story || tellsStory(its);
   }
   for (final part in state.series.partsOf(project)) {
     // Each book is told in its own order.
@@ -271,25 +298,14 @@ Future<ProjectTimeline> readTimeline(
     told: told,
     outOfOrder: outOfOrder..addAll(_outOfOrder(told)),
     fields: fields,
+    names: names,
+    happening: happening,
+    story: story || book != null,
   );
 }
 
 Map<String, List<ProjectField>> _fieldsOf(List<ProjectTemplate> templates) => {
   for (final template in templates) ?template.type: template.declaration.fields,
-};
-
-/// The fields the kinds of [templates] show on a timeline, by kind.
-Map<String, List<ProjectField>> timelineFields(
-  List<ProjectTemplate> templates,
-) => {
-  for (final template in templates)
-    ?template.type: [
-      for (final field in template.declaration.fields)
-        if (field.show.contains('timeline') &&
-            (field.kind == ProjectFieldKind.storyDate ||
-                field.kind == ProjectFieldKind.date))
-          field,
-    ],
 };
 
 /// The scenes that are not in the longest run of [told] that goes on in time.

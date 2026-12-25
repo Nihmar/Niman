@@ -6652,8 +6652,8 @@ final class RomanianStrings extends Strings {
   String get timelineNoDate => 'Fără dată';
   @override
   String get timelineAbout =>
-      'Dă o dată unei scene sau unui eveniment și va fi aici, în ordinea în '
-      'care se întâmplă lucrurile.';
+      'Dă o dată unei note și va fi aici, în ordinea în care se întâmplă '
+      'lucrurile.';
   @override
   String get timelineChanged =>
       'Nu s-a făcut: nota s-a schimbat. Încearcă din nou.';

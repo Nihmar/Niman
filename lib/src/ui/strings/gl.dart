@@ -6577,8 +6577,7 @@ final class GalicianStrings extends Strings {
   String get timelineNoDate => 'Sen data';
   @override
   String get timelineAbout =>
-      'Ponlle data a unha escena ou a un acontecemento e estará aquí, na orde '
-      'en que pasan as cousas.';
+      'Ponlle data a unha nota e estará aquí, na orde en que pasan as cousas.';
   @override
   String get timelineChanged => 'Non se fixo: a nota cambiou. Téntao de novo.';
   @override

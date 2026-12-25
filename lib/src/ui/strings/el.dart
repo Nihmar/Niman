@@ -6739,8 +6739,8 @@ final class GreekStrings extends Strings {
   String get timelineNoDate => 'Χωρίς ημερομηνία';
   @override
   String get timelineAbout =>
-      'Δώστε ημερομηνία σε μια σκηνή ή ένα γεγονός και θα είναι εδώ, με τη '
-      'σειρά που συμβαίνουν τα πράγματα.';
+      'Δώστε ημερομηνία σε μια σημείωση και θα είναι εδώ, με τη σειρά που '
+      'συμβαίνουν τα πράγματα.';
   @override
   String get timelineChanged => 'Δεν έγινε: η σημείωση άλλαξε. Δοκιμάστε ξανά.';
   @override

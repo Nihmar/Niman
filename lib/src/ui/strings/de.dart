@@ -6674,8 +6674,8 @@ final class GermanStrings extends Strings {
   String get timelineNoDate => 'Ohne Datum';
   @override
   String get timelineAbout =>
-      'Gib einer Szene oder einem Ereignis ein Datum, und es steht hier, in '
-      'der Reihenfolge des Geschehens.';
+      'Gib einer Notiz ein Datum, und sie steht hier, in der Reihenfolge des '
+      'Geschehens.';
   @override
   String get timelineChanged =>
       'Nicht ausgeführt: Die Notiz hat sich geändert. Versuche es erneut.';

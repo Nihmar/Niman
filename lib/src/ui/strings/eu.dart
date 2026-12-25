@@ -6612,8 +6612,8 @@ final class BasqueStrings extends Strings {
   String get timelineNoDate => 'Datarik gabe';
   @override
   String get timelineAbout =>
-      'Eman data bat eszena edo gertaera bati eta hemen egongo da, gauzak '
-      'gertatzen diren ordenan.';
+      'Eman data bat ohar bati eta hemen egongo da, gauzak gertatzen diren '
+      'ordenan.';
   @override
   String get timelineChanged => 'Ez da egin: oharra aldatu da. Saiatu berriro.';
   @override

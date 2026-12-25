@@ -6457,8 +6457,7 @@ final class EstonianStrings extends Strings {
   String get timelineNoDate => 'Kuupäevata';
   @override
   String get timelineAbout =>
-      'Anna stseenile või sündmusele kuupäev ja see on siin, asjade toimumise '
-      'järjekorras.';
+      'Anna märkmele kuupäev ja see on siin, asjade toimumise järjekorras.';
   @override
   String get timelineChanged => 'Tegemata: märge on muutunud. Proovi uuesti.';
   @override

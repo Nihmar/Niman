@@ -6567,7 +6567,7 @@ final class FinnishStrings extends Strings {
   String get timelineNoDate => 'Ei päivää';
   @override
   String get timelineAbout =>
-      'Anna kohtaukselle tai tapahtumalle päivä, niin se on tässä tapahtumien '
+      'Anna muistiinpanolle päivä, niin se on tässä tapahtumien '
       'järjestyksessä.';
   @override
   String get timelineChanged =>

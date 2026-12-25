@@ -6566,8 +6566,8 @@ final class AlbanianStrings extends Strings {
   String get timelineNoDate => 'Pa datë';
   @override
   String get timelineAbout =>
-      'Jepi një datë një skene ose një ngjarjeje dhe do të jetë këtu, sipas '
-      'radhës që ndodhin gjërat.';
+      'Jepi një datë një shënimi dhe do të jetë këtu, sipas radhës që ndodhin '
+      'gjërat.';
   @override
   String get timelineChanged =>
       'Nuk u bë: shënimi ka ndryshuar. Provo përsëri.';

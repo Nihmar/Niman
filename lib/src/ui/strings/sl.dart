@@ -6552,8 +6552,7 @@ final class SlovenianStrings extends Strings {
   String get timelineNoDate => 'Brez datuma';
   @override
   String get timelineAbout =>
-      'Dajte prizoru ali dogodku datum in bo tukaj, v zaporedju, kot se stvari '
-      'zgodijo.';
+      'Dajte zapisku datum in bo tukaj, v zaporedju, kot se stvari zgodijo.';
   @override
   String get timelineChanged =>
       'Ni izvedeno: zapisek se je spremenil. Poskusite znova.';

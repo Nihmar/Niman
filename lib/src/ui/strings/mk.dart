@@ -6579,8 +6579,8 @@ final class MacedonianStrings extends Strings {
   String get timelineNoDate => 'Без датум';
   @override
   String get timelineAbout =>
-      'Дајте ѝ датум на сцена или на настан и ќе биде тука, по редот по кој се '
-      'случуваат работите.';
+      'Дајте ѝ датум на белешка и ќе биде тука, по редот по кој се случуваат '
+      'работите.';
   @override
   String get timelineChanged =>
       'Не е направено: белешката се смени. Обидете се повторно.';

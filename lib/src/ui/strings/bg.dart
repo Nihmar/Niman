@@ -6559,8 +6559,7 @@ final class BulgarianStrings extends Strings {
   String get timelineNoDate => 'Без дата';
   @override
   String get timelineAbout =>
-      'Дайте дата на сцена или събитие и ще е тук, в реда, в който нещата се '
-      'случват.';
+      'Дайте дата на бележка и ще е тук, в реда, в който нещата се случват.';
   @override
   String get timelineChanged =>
       'Не е направено: бележката е променена. Опитайте отново.';

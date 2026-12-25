@@ -6546,8 +6546,7 @@ final class HungarianStrings extends Strings {
   String get timelineNoDate => 'Dátum nélkül';
   @override
   String get timelineAbout =>
-      'Adj dátumot egy jelenetnek vagy eseménynek, és itt lesz, a történések '
-      'sorrendjében.';
+      'Adj dátumot egy jegyzetnek, és itt lesz, a történések sorrendjében.';
   @override
   String get timelineChanged =>
       'Nem történt meg: a jegyzet megváltozott. Próbáld újra.';

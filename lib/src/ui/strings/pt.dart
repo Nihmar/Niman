@@ -6581,8 +6581,8 @@ final class PortugueseStrings extends Strings {
   String get timelineNoDate => 'Sem data';
   @override
   String get timelineAbout =>
-      'Dê uma data a uma cena ou a um acontecimento e fica aqui, na ordem em '
-      'que as coisas acontecem.';
+      'Dê uma data a uma nota e fica aqui, na ordem em que as coisas '
+      'acontecem.';
   @override
   String get timelineChanged => 'Não foi feito: a nota mudou. Tente novamente.';
   @override

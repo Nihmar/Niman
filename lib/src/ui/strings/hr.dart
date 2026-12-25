@@ -6606,8 +6606,7 @@ final class CroatianStrings extends Strings {
   String get timelineNoDate => 'Bez datuma';
   @override
   String get timelineAbout =>
-      'Dajte prizoru ili događaju datum i bit će ovdje, redom kojim se stvari '
-      'događaju.';
+      'Dajte bilješci datum i bit će ovdje, redom kojim se stvari događaju.';
   @override
   String get timelineChanged =>
       'Nije učinjeno: bilješka se promijenila. Pokušajte ponovno.';

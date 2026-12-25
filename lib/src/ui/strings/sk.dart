@@ -6555,8 +6555,7 @@ final class SlovakStrings extends Strings {
   String get timelineNoDate => 'Bez dátumu';
   @override
   String get timelineAbout =>
-      'Dajte scéne alebo udalosti dátum a bude tu, v poradí, v akom sa veci '
-      'dejú.';
+      'Dajte poznámke dátum a bude tu, v poradí, v akom sa veci dejú.';
   @override
   String get timelineChanged =>
       'Nevykonané: poznámka sa zmenila. Skúste to znova.';

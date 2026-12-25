@@ -6596,8 +6596,8 @@ final class ItalianStrings extends Strings {
   String get timelineNoDate => 'Senza data';
   @override
   String get timelineAbout =>
-      'Dai una data a una scena o a un evento e la trovi qui, nell’ordine in '
-      'cui le cose accadono.';
+      'Dai una data a una nota e la trovi qui, nell’ordine in cui le cose '
+      'accadono.';
   @override
   String get timelineChanged => 'Non fatto: la nota è cambiata. Riprova.';
   @override

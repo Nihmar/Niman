@@ -6631,8 +6631,7 @@ final class CatalanStrings extends Strings {
   String get timelineNoDate => 'Sense data';
   @override
   String get timelineAbout =>
-      'Posa data a una escena o a un esdeveniment i serà aquí, en l’ordre en '
-      'què passen les coses.';
+      'Posa data a una nota i serà aquí, en l’ordre en què passen les coses.';
   @override
   String get timelineChanged =>
       'No s’ha fet: la nota ha canviat. Torna-ho a provar.';

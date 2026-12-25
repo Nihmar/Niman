@@ -6451,8 +6451,7 @@ final class TurkishStrings extends Strings {
   String get timelineNoDate => 'Tarihsiz';
   @override
   String get timelineAbout =>
-      'Bir sahneye veya olaya tarih verin, olayların gerçekleştiği sırayla '
-      'burada olsun.';
+      'Bir nota tarih verin, olayların gerçekleştiği sırayla burada olsun.';
   @override
   String get timelineChanged => 'Yapılmadı: not değişmiş. Yeniden deneyin.';
   @override

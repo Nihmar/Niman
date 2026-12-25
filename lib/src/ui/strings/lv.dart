@@ -6491,7 +6491,7 @@ final class LatvianStrings extends Strings {
   String get timelineNoDate => 'Bez datuma';
   @override
   String get timelineAbout =>
-      'Piešķir ainai vai notikumam datumu, un tas būs šeit, notikumu secībā.';
+      'Piešķir piezīmei datumu, un tā būs šeit, notikumu secībā.';
   @override
   String get timelineChanged =>
       'Nav izdarīts: piezīme ir mainījusies. Mēģini vēlreiz.';

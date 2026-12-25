@@ -6531,8 +6531,7 @@ final class CzechStrings extends Strings {
   String get timelineNoDate => 'Bez data';
   @override
   String get timelineAbout =>
-      'Dejte scéně nebo události datum a bude tady, v pořadí, v jakém se věci '
-      'dějí.';
+      'Dejte poznámce datum a bude tady, v pořadí, v jakém se věci dějí.';
   @override
   String get timelineChanged =>
       'Neprovedeno: poznámka se změnila. Zkuste to znovu.';
