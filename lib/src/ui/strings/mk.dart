@@ -6999,6 +6999,10 @@ final class MacedonianStrings extends Strings {
   @override
   String viewNot(String what) => 'не е $what';
   @override
+  String viewWith(String what) => 'со „$what“';
+  @override
+  String viewWithout(String what) => 'без „$what“';
+  @override
   String get todoBlockDueOverdue => 'задоцнети';
   @override
   String get todoBlockDueToday => 'рок денес';

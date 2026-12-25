@@ -7071,6 +7071,10 @@ final class RomanianStrings extends Strings {
   @override
   String viewNot(String what) => 'nu $what';
   @override
+  String viewWith(String what) => 'cu „$what”';
+  @override
+  String viewWithout(String what) => 'fără „$what”';
+  @override
   String get todoBlockDueOverdue => 'întârziate';
   @override
   String get todoBlockDueToday => 'termen azi';

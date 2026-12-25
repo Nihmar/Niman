@@ -3333,6 +3333,8 @@ final class AppStrings {
   static String todoBlockContext(String name) => _s.todoBlockContext(name);
   static String todoBlockTag(String name) => _s.todoBlockTag(name);
   static String viewNot(String what) => _s.viewNot(what);
+  static String viewWith(String what) => _s.viewWith(what);
+  static String viewWithout(String what) => _s.viewWithout(what);
   static String get todoBlockDueOverdue => _s.todoBlockDueOverdue;
   static String get todoBlockDueToday => _s.todoBlockDueToday;
   static String todoBlockDueWithin(int days) => _s.todoBlockDueWithin(days);

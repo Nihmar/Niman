@@ -7031,6 +7031,10 @@ final class BasqueStrings extends Strings {
   @override
   String viewNot(String what) => 'ez $what';
   @override
+  String viewWith(String what) => '«$what» duena';
+  @override
+  String viewWithout(String what) => '«$what» gabe';
+  @override
   String get todoBlockDueOverdue => 'epez kanpo';
   @override
   String get todoBlockDueToday => 'gaur epea';

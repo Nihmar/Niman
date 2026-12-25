@@ -6925,6 +6925,10 @@ final class NorwegianStrings extends Strings {
   @override
   String viewNot(String what) => 'ikke $what';
   @override
+  String viewWith(String what) => 'med $what';
+  @override
+  String viewWithout(String what) => 'uten $what';
+  @override
   String get todoBlockDueOverdue => 'forfalt';
   @override
   String get todoBlockDueToday => 'forfaller i dag';

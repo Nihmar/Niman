@@ -146,6 +146,25 @@ void main() {
       expect(answer.head, '${AppStrings.novelScene} · not idea · 3');
     });
 
+    test(
+      'is headed in words, also by a field with or without a value (#1604)',
+      () async {
+        final without = await ask('find: type:scene -pov =');
+        expect(names(without), unorderedEquals(['Salt', 'Never']));
+        expect(
+          without.head,
+          '${AppStrings.novelScene} · '
+          '${AppStrings.viewWithout(AppStrings.novelPov)} · 2',
+        );
+        final set = await ask('find: type:scene pov =');
+        expect(
+          set.head,
+          '${AppStrings.novelScene} · '
+          '${AppStrings.viewWith(AppStrings.novelPov)} · 2',
+        );
+      },
+    );
+
     test('is of the library or a folder when it says so', () async {
       const scenes = 'find: type:scene\nsort: when\n';
       expect(names(await ask('${scenes}in: library')), [

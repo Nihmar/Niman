@@ -6866,6 +6866,10 @@ final class EnglishStrings extends Strings {
   @override
   String viewNot(String what) => 'not $what';
   @override
+  String viewWith(String what) => 'with $what';
+  @override
+  String viewWithout(String what) => 'without $what';
+  @override
   String get todoBlockDueOverdue => 'overdue';
   @override
   String get todoBlockDueToday => 'due today';

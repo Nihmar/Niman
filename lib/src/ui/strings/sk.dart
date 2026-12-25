@@ -6968,6 +6968,10 @@ final class SlovakStrings extends Strings {
   @override
   String viewNot(String what) => 'nie $what';
   @override
+  String viewWith(String what) => 's poľom „$what“';
+  @override
+  String viewWithout(String what) => 'bez poľa „$what“';
+  @override
   String get todoBlockDueOverdue => 'po termíne';
   @override
   String get todoBlockDueToday => 'termín dnes';

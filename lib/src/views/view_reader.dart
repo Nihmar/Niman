@@ -358,6 +358,10 @@ final class ViewReader {
           QueryFilter(kind: FilterKind.field, :final value, range: null)
               when value.isNotEmpty =>
             filter.negated ? AppStrings.viewNot(value) : value,
+          QueryFilter(kind: FilterKind.field, :final key, range: null) =>
+            filter.negated
+                ? AppStrings.viewWithout(known.label(key))
+                : AppStrings.viewWith(known.label(key)),
           _ => filter.label,
         },
       if (words.isNotEmpty) words,

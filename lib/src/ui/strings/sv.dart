@@ -6983,6 +6983,10 @@ final class SwedishStrings extends Strings {
   @override
   String viewNot(String what) => 'inte $what';
   @override
+  String viewWith(String what) => 'med $what';
+  @override
+  String viewWithout(String what) => 'utan $what';
+  @override
   String get todoBlockDueOverdue => 'försenade';
   @override
   String get todoBlockDueToday => 'förfaller i dag';

@@ -6975,6 +6975,10 @@ final class BulgarianStrings extends Strings {
   @override
   String viewNot(String what) => 'не е $what';
   @override
+  String viewWith(String what) => 'с „$what“';
+  @override
+  String viewWithout(String what) => 'без „$what“';
+  @override
   String get todoBlockDueOverdue => 'просрочени';
   @override
   String get todoBlockDueToday => 'срок днес';

@@ -6953,6 +6953,10 @@ final class IcelandicStrings extends Strings {
   @override
   String viewNot(String what) => 'ekki $what';
   @override
+  String viewWith(String what) => 'með „$what“';
+  @override
+  String viewWithout(String what) => 'án „$what“';
+  @override
   String get todoBlockDueOverdue => 'komin fram yfir skiladag';
   @override
   String get todoBlockDueToday => 'skiladagur í dag';

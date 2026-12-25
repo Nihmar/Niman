@@ -3700,6 +3700,13 @@ abstract base class Strings {
 
   /// What a `view` block leaves out, in its head (#1599).
   String viewNot(String what);
+
+  /// What a `view` block looks for: the notes that say something in a field
+  /// (#1604).
+  String viewWith(String what);
+
+  /// The notes that say nothing in it.
+  String viewWithout(String what);
   String get todoBlockDueOverdue;
   String get todoBlockDueToday;
   String todoBlockDueWithin(int days);

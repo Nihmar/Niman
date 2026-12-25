@@ -6989,6 +6989,10 @@ final class FinnishStrings extends Strings {
   @override
   String viewNot(String what) => 'ei $what';
   @override
+  String viewWith(String what) => 'jossa on ”$what”';
+  @override
+  String viewWithout(String what) => 'ilman kenttää ”$what”';
+  @override
   String get todoBlockDueOverdue => 'myöhässä';
   @override
   String get todoBlockDueToday => 'erääntyy tänään';

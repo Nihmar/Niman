@@ -6970,6 +6970,10 @@ final class SlovenianStrings extends Strings {
   @override
   String viewNot(String what) => 'ne $what';
   @override
+  String viewWith(String what) => 's poljem »$what«';
+  @override
+  String viewWithout(String what) => 'brez polja »$what«';
+  @override
   String get todoBlockDueOverdue => 'zamujena';
   @override
   String get todoBlockDueToday => 'rok danes';

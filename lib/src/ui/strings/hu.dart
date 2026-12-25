@@ -6964,6 +6964,10 @@ final class HungarianStrings extends Strings {
   @override
   String viewNot(String what) => 'nem $what';
   @override
+  String viewWith(String what) => '„$what” mezővel';
+  @override
+  String viewWithout(String what) => '„$what” mező nélkül';
+  @override
   String get todoBlockDueOverdue => 'lejárt';
   @override
   String get todoBlockDueToday => 'ma esedékes';

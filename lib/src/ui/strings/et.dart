@@ -6871,6 +6871,10 @@ final class EstonianStrings extends Strings {
   @override
   String viewNot(String what) => 'mitte $what';
   @override
+  String viewWith(String what) => 'väljaga „$what“';
+  @override
+  String viewWithout(String what) => 'väljata „$what“';
+  @override
   String get todoBlockDueOverdue => 'tähtaja ületanud';
   @override
   String get todoBlockDueToday => 'tähtaeg täna';

@@ -6236,6 +6236,10 @@ final class ChineseStrings extends Strings {
   @override
   String viewNot(String what) => '非 $what';
   @override
+  String viewWith(String what) => '有 $what';
+  @override
+  String viewWithout(String what) => '无 $what';
+  @override
   String get todoBlockDueOverdue => '已逾期';
   @override
   String get todoBlockDueToday => '今天到期';

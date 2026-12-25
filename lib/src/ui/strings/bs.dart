@@ -7006,6 +7006,10 @@ final class BosnianStrings extends Strings {
   @override
   String viewNot(String what) => 'nije $what';
   @override
+  String viewWith(String what) => 's poljem „$what”';
+  @override
+  String viewWithout(String what) => 'bez polja „$what”';
+  @override
   String get todoBlockDueOverdue => 'zakašnjelo';
   @override
   String get todoBlockDueToday => 'rok danas';

@@ -7051,6 +7051,10 @@ final class CatalanStrings extends Strings {
   @override
   String viewNot(String what) => 'no $what';
   @override
+  String viewWith(String what) => 'amb $what';
+  @override
+  String viewWithout(String what) => 'sense $what';
+  @override
   String get todoBlockDueOverdue => 'endarrerides';
   @override
   String get todoBlockDueToday => 'venç avui';

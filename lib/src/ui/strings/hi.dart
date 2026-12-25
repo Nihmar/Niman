@@ -6858,6 +6858,10 @@ final class HindiStrings extends Strings {
   @override
   String viewNot(String what) => '$what नहीं';
   @override
+  String viewWith(String what) => '$what के साथ';
+  @override
+  String viewWithout(String what) => '$what के बिना';
+  @override
   String get todoBlockDueOverdue => 'समय-सीमा पार';
   @override
   String get todoBlockDueToday => 'आज की समय-सीमा';

@@ -7099,6 +7099,10 @@ final class GermanStrings extends Strings {
   @override
   String viewNot(String what) => 'nicht $what';
   @override
+  String viewWith(String what) => 'mit „$what“';
+  @override
+  String viewWithout(String what) => 'ohne „$what“';
+  @override
   String get todoBlockDueOverdue => 'überfällig';
   @override
   String get todoBlockDueToday => 'heute fällig';

@@ -7020,6 +7020,10 @@ final class BelarusianStrings extends Strings {
   @override
   String viewNot(String what) => 'не $what';
   @override
+  String viewWith(String what) => 'з полем «$what»';
+  @override
+  String viewWithout(String what) => 'без поля «$what»';
+  @override
   String get todoBlockDueOverdue => 'пратэрмінаваныя';
   @override
   String get todoBlockDueToday => 'тэрмін сёння';

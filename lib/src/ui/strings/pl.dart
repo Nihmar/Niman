@@ -7075,6 +7075,10 @@ final class PolishStrings extends Strings {
   @override
   String viewNot(String what) => 'nie $what';
   @override
+  String viewWith(String what) => 'z polem „$what”';
+  @override
+  String viewWithout(String what) => 'bez pola „$what”';
+  @override
   String get todoBlockDueOverdue => 'po terminie';
   @override
   String get todoBlockDueToday => 'termin dziś';

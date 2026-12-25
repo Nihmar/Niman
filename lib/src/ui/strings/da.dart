@@ -6914,6 +6914,10 @@ final class DanishStrings extends Strings {
   @override
   String viewNot(String what) => 'ikke $what';
   @override
+  String viewWith(String what) => 'med $what';
+  @override
+  String viewWithout(String what) => 'uden $what';
+  @override
   String get todoBlockDueOverdue => 'forfaldne';
   @override
   String get todoBlockDueToday => 'forfalder i dag';

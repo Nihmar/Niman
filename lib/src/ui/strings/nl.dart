@@ -7051,6 +7051,10 @@ final class DutchStrings extends Strings {
   @override
   String viewNot(String what) => 'niet $what';
   @override
+  String viewWith(String what) => 'met $what';
+  @override
+  String viewWithout(String what) => 'zonder $what';
+  @override
   String get todoBlockDueOverdue => 'te laat';
   @override
   String get todoBlockDueToday => 'vandaag verschuldigd';

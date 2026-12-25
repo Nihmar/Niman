@@ -6863,6 +6863,10 @@ final class TurkishStrings extends Strings {
   @override
   String viewNot(String what) => '$what değil';
   @override
+  String viewWith(String what) => '$what var';
+  @override
+  String viewWithout(String what) => '$what yok';
+  @override
   String get todoBlockDueOverdue => 'gecikmiş';
   @override
   String get todoBlockDueToday => 'son tarih bugün';

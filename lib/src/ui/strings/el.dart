@@ -7165,6 +7165,10 @@ final class GreekStrings extends Strings {
   @override
   String viewNot(String what) => 'όχι $what';
   @override
+  String viewWith(String what) => 'με «$what»';
+  @override
+  String viewWithout(String what) => 'χωρίς «$what»';
+  @override
   String get todoBlockDueOverdue => 'εκπρόθεσμες';
   @override
   String get todoBlockDueToday => 'προθεσμία σήμερα';

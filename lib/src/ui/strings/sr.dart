@@ -6995,6 +6995,10 @@ final class SerbianStrings extends Strings {
   @override
   String viewNot(String what) => 'није $what';
   @override
+  String viewWith(String what) => 'са пољем „$what“';
+  @override
+  String viewWithout(String what) => 'без поља „$what“';
+  @override
   String get todoBlockDueOverdue => 'закаснело';
   @override
   String get todoBlockDueToday => 'рок данас';

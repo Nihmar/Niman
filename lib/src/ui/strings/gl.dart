@@ -6994,6 +6994,10 @@ final class GalicianStrings extends Strings {
   @override
   String viewNot(String what) => 'non $what';
   @override
+  String viewWith(String what) => 'con $what';
+  @override
+  String viewWithout(String what) => 'sen $what';
+  @override
   String get todoBlockDueOverdue => 'atrasadas';
   @override
   String get todoBlockDueToday => 'vence hoxe';

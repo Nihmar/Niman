@@ -7045,6 +7045,10 @@ final class SpanishStrings extends Strings {
   @override
   String viewNot(String what) => 'no $what';
   @override
+  String viewWith(String what) => 'con $what';
+  @override
+  String viewWithout(String what) => 'sin $what';
+  @override
   String get todoBlockDueOverdue => 'vencidas';
   @override
   String get todoBlockDueToday => 'vence hoy';

@@ -6910,6 +6910,10 @@ final class LatvianStrings extends Strings {
   @override
   String viewNot(String what) => 'nav $what';
   @override
+  String viewWith(String what) => 'ar lauku „$what”';
+  @override
+  String viewWithout(String what) => 'bez lauka „$what”';
+  @override
   String get todoBlockDueOverdue => 'nokavēti';
   @override
   String get todoBlockDueToday => 'termiņš šodien';

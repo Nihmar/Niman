@@ -6362,6 +6362,10 @@ final class JapaneseStrings extends Strings {
   @override
   String viewNot(String what) => '$what 以外';
   @override
+  String viewWith(String what) => '$what あり';
+  @override
+  String viewWithout(String what) => '$what なし';
+  @override
   String get todoBlockDueOverdue => '期限切れ';
   @override
   String get todoBlockDueToday => '今日が期限';

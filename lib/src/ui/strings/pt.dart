@@ -7001,6 +7001,10 @@ final class PortugueseStrings extends Strings {
   @override
   String viewNot(String what) => 'não $what';
   @override
+  String viewWith(String what) => 'com $what';
+  @override
+  String viewWithout(String what) => 'sem $what';
+  @override
   String get todoBlockDueOverdue => 'em atraso';
   @override
   String get todoBlockDueToday => 'vence hoje';

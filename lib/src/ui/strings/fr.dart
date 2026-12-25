@@ -7157,6 +7157,10 @@ final class FrenchStrings extends Strings {
   @override
   String viewNot(String what) => 'pas $what';
   @override
+  String viewWith(String what) => 'avec $what';
+  @override
+  String viewWithout(String what) => 'sans $what';
+  @override
   String get todoBlockDueOverdue => 'en retard';
   @override
   String get todoBlockDueToday => 'échéance aujourd’hui';

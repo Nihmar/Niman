@@ -7017,6 +7017,10 @@ final class LithuanianStrings extends Strings {
   @override
   String viewNot(String what) => 'ne $what';
   @override
+  String viewWith(String what) => 'su lauku „$what“';
+  @override
+  String viewWithout(String what) => 'be lauko „$what“';
+  @override
   String get todoBlockDueOverdue => 'pavėluotos';
   @override
   String get todoBlockDueToday => 'terminas šiandien';
