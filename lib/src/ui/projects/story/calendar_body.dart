@@ -84,12 +84,16 @@ final class _StoryCalendarBodyState extends State<StoryCalendarBody> {
     final calendars = project == null
         ? ProjectCalendars()
         : await state.calendarsOf(project);
-    final dated = project == null
-        ? const <StoryDated>[]
-        : storyDatesOf(
-            await state.notesOf(project),
-            await state.templatesOf(project),
-          );
+    final dated = <StoryDated>[
+      if (project != null)
+        // The books of a series are written by its calendar too.
+        for (final it in state.series.withParts(project))
+          if (it == project || (await state.calendarsOf(it)).named == _path)
+            ...storyDatesOf(
+              await state.notesOf(it),
+              await state.templatesOf(it),
+            ),
+    ];
     if (!mounted || asked != _asked) return;
     setState(() {
       _project = project;

@@ -6537,6 +6537,10 @@ final class CroatianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Preimenovati ga i u bilješkama?';
   @override
+  String get projectPartOf => 'Dio projekta';
+  @override
+  String get overviewMisplaced => 'Dio samog sebe ili projekta kojeg nema';
+  @override
   String get overviewLoose => 'Prizori izvan poglavlja';
   @override
   String get overviewAlone => 'Likovi bez prizora';

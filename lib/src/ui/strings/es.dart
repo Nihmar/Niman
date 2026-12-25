@@ -6556,6 +6556,11 @@ final class SpanishStrings extends Strings {
   @override
   String get fieldRenameNotes => '¿Cambiarle el nombre también en las notas?';
   @override
+  String get projectPartOf => 'Parte de';
+  @override
+  String get overviewMisplaced =>
+      'Parte de sí mismo, o de un proyecto que no existe';
+  @override
   String get overviewLoose => 'Escenas sin capítulo';
   @override
   String get overviewAlone => 'Personajes sin escena';

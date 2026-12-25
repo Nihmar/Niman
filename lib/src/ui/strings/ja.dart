@@ -5892,6 +5892,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get fieldRenameNotes => 'ノートの中でも名前を変えますか？';
   @override
+  String get projectPartOf => '所属するプロジェクト';
+  @override
+  String get overviewMisplaced => '自分自身、または存在しないプロジェクトに属しています';
+  @override
   String get overviewLoose => '章に入っていないシーン';
   @override
   String get overviewAlone => 'シーンに登場しない人物';

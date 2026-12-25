@@ -90,7 +90,7 @@ final class WhiteboardProject extends ChangeNotifier {
       _templates = const [];
       return notifyListeners();
     }
-    final notes = await state.notesOf(project);
+    final notes = await state.offeredIn(project);
     final templates = await state.templatesOf(project);
     final places = await state.placesOf(project);
     final scenes = await state.scenesByNoteOf(project);

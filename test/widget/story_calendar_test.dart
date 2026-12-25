@@ -205,6 +205,20 @@ void main() {
       await write('Nets', _nets);
       await write('Arrival', '---\ntype: scene\nwhen: 12-02-20 08:00\n---\n');
       await write('The lamp', '---\ntype: scene\nwhen: 12-03-02\n---\n');
+      // A book of the series, dated by its calendar (#1602).
+      final _ = await session.ensureFolder('Book');
+      await session.createNote(
+        parentPath: 'Book',
+        name: 'Book',
+        content:
+            '---\ntype: project\nproject: ${AppStrings.novelType}\n'
+            'part_of: "[[Orsa]]"\n---\n',
+      );
+      await session.createNote(
+        parentPath: 'Book',
+        name: 'Storm',
+        content: '---\ntype: scene\nwhen: 13-02-19\n---\n',
+      );
       state = ProjectsState(session);
       opened = [];
       sheets = ProjectSheets(
@@ -265,6 +279,7 @@ void main() {
         await tap(tester, 'story-month-ok');
         expect(key('story-dates-moved'), findsOneWidget);
         expect(find.text('12-02-20 08:00 → 12-02-12 08:00'), findsOneWidget);
+        expect(find.text('13-02-19 → 13-02-12'), findsOneWidget);
         expect(find.text('The lamp'), findsNothing);
       }
 
@@ -281,6 +296,7 @@ void main() {
       await shorten();
       await tap(tester, 'story-dates-move');
       expect(await read('Arrival'), contains('when: 12-02-12 08:00\n'));
+      expect(await read('Book/Storm'), contains('when: 13-02-12\n'));
       expect(await read('The lamp'), contains('when: 12-03-02\n'));
     });
 

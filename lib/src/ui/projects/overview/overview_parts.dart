@@ -253,6 +253,46 @@ final class OverviewChapters extends StatelessWidget {
   }
 }
 
+/// The projects that are part of it, each with its words (#1602).
+final class OverviewProjects extends StatelessWidget {
+  /// The parts of [overview], whose notes are opened with [onOpen].
+  const new({required this.overview, required this.onOpen, super.key});
+
+  /// What was read.
+  final ProjectOverview overview;
+
+  /// Opens a note.
+  final ValueChanged<String> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final longest = overview.parts.fold(
+      1,
+      (most, part) => part.words > most ? part.words : most,
+    );
+    return Column(
+      children: [
+        for (final (:project, :words, :goal) in overview.parts)
+          _Row(
+            key: Key('overview-part-${project.folder}'),
+            leading: const Icon(Icons.account_tree_outlined, size: 20),
+            name: project.name,
+            about: goal == null ? null : AppStrings.projectWordsOf(words, goal),
+            count: goal == null ? '$words' : '${words * 100 ~/ goal}%',
+            beside: LinearProgressIndicator(
+              value: goal == null
+                  ? words / longest
+                  : (words / goal).clamp(0, 1),
+              minHeight: 6,
+              borderRadius: BorderRadius.circular(3),
+            ),
+            onTap: () => onOpen(project.notePath),
+          ),
+      ],
+    );
+  }
+}
+
 /// How many scenes have each status.
 final class OverviewStatuses extends StatelessWidget {
   /// The statuses of [overview].

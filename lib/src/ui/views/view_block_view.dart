@@ -260,6 +260,13 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
       padding: const EdgeInsets.all(12),
       child: OverviewProgress(overview: answer.overview!),
     ),
+    ViewShow.projects => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: OverviewProjects(
+        overview: answer.overview!,
+        onOpen: _sheets.openNote,
+      ),
+    ),
     ViewShow.chapters => Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: OverviewChapters(
@@ -288,6 +295,7 @@ IconData viewShowIcon(ViewShow show) => switch (show) {
   ViewShow.columns => Icons.view_column_outlined,
   ViewShow.counts => Icons.bar_chart_outlined,
   ViewShow.progress => Icons.flag_outlined,
+  ViewShow.projects => Icons.account_tree_outlined,
   ViewShow.chapters => Icons.menu_book_outlined,
   ViewShow.timeline => Icons.timeline_outlined,
   ViewShow.checks => Icons.rule_outlined,

@@ -236,6 +236,8 @@ final class _WhiteboardCardFieldsState extends State<WhiteboardCardFields> {
                 head: head,
                 fields: widget.note.declaration.fields,
                 scenes: _scenes,
+                bookOf: (path) =>
+                    sheets.state.bookOf(widget.note.project, path),
                 onOpenScene: (path) {
                   Navigator.pop(context);
                   sheets.openNote(path);

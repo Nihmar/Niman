@@ -3088,6 +3088,8 @@ final class AppStrings {
   static String get fieldLinkAny => _s.fieldLinkAny;
   static String get fieldShownIn => _s.fieldShownIn;
   static String get fieldRenameNotes => _s.fieldRenameNotes;
+  static String get projectPartOf => _s.projectPartOf;
+  static String get overviewMisplaced => _s.overviewMisplaced;
   static String get overviewLoose => _s.overviewLoose;
   static String get overviewAlone => _s.overviewAlone;
   static String get manuscriptSceneTitles => _s.manuscriptSceneTitles;

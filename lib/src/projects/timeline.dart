@@ -33,6 +33,8 @@ final class TimelineItem {
     this.day,
     this.until,
     this.untilDay,
+    this.calendar,
+    this.book,
   });
 
   /// The note.
@@ -55,6 +57,12 @@ final class TimelineItem {
 
   /// The place of [until] in the count of days.
   final int? untilDay;
+
+  /// The calendar its note is written in, where it is not the timeline's.
+  final StoryCalendar? calendar;
+
+  /// The project its note is in, where it is not the timeline's (#1602).
+  final Project? book;
 
   /// Whether it is a scene, which is told as well as it happens.
   bool get isScene => note.type == sceneNoteType;
@@ -89,6 +97,7 @@ final class ProjectTimeline {
   const new({
     required this.project,
     required this.calendars,
+    this.notes = const [],
     this.dated = const [],
     this.undated = const [],
     this.manuscript,
@@ -102,6 +111,10 @@ final class ProjectTimeline {
 
   /// What its dates are read by.
   final ProjectCalendars calendars;
+
+  /// The notes it is read off: the project's, those it shares with the project
+  /// it is part of, and those of the ones that are part of it.
+  final List<TypedNote> notes;
 
   /// What happens, in the order it does.
   final List<TimelineItem> dated;
@@ -128,43 +141,92 @@ final class ProjectTimeline {
 }
 
 /// Reads the timeline of [project] from the index; the only notes opened are
-/// its Manuscript and its calendars.
+/// its Manuscript and its calendars, and those of the ones that are part of
+/// it, whose days are on it too.
 Future<ProjectTimeline> readTimeline(
   ProjectsState state,
   Project project,
 ) async {
-  final notes = await state.notesOf(project);
   final calendars = await state.calendarsOf(project);
   final templates = await state.templatesOf(project);
-  final shown = timelineFields(templates);
+  final parts = state.series.withParts(project).skip(1).toList();
+  final notes = [...await state.notesOf(project)];
+  final fields = _fieldsOf(templates);
   final dated = <TimelineItem>[];
   final undated = <TimelineItem>[];
   final byPath = <String, TimelineItem>{};
-  for (final note in notes) {
-    for (final field in shown[note.type] ?? const <ProjectField>[]) {
-      final written = note.first(field.key.toLowerCase()) ?? '';
+  Future<void> read(
+    Project? book,
+    List<TypedNote> notes, {
+    bool shared = false,
+  }) async {
+    final its = book == null
+        ? calendars.main
+        : (await state.calendarsOf(book)).main;
+    final shown = timelineFields([
+      // The kinds a series has and this project has not are declared there.
+      if (shared) ...templates,
+      if (book == null) ...templates else ...await state.templatesOf(book),
+    ]);
+    final same = its.path == calendars.main.path;
+    StoryDate? dateOf(String? written) {
       final date = StoryDate.tryParse(written);
-      final day = date == null ? null : calendars.main.dayOf(date);
-      final happens = field.key.toLowerCase() == happensKey;
-      final until = happens ? StoryDate.tryParse(note.first(untilKey)) : null;
-      final untilDay = until == null ? null : calendars.main.dayOf(until);
-      final lasts = day != null && untilDay != null && untilDay > day;
-      final item = TimelineItem(
-        note: note,
-        field: field,
-        written: written,
-        date: day == null ? null : date,
-        day: day,
-        until: lasts ? until : null,
-        untilDay: lasts ? untilDay : null,
-      );
-      if (happens) byPath[note.path] = item;
-      if (day != null) {
-        dated.add(item);
-      } else if (happens) {
-        undated.add(item);
+      return date == null || same ? date : calendars.fromCalendar(date, its);
+    }
+
+    for (final note in notes) {
+      for (final field in shown[note.type] ?? const <ProjectField>[]) {
+        final written = note.first(field.key.toLowerCase()) ?? '';
+        final date = dateOf(written);
+        final day = date == null ? null : calendars.main.dayOf(date);
+        final happens = field.key.toLowerCase() == happensKey;
+        final until = happens ? dateOf(note.first(untilKey)) : null;
+        final untilDay = until == null ? null : calendars.main.dayOf(until);
+        final lasts = day != null && untilDay != null && untilDay > day;
+        final item = TimelineItem(
+          note: note,
+          field: field,
+          written: written,
+          date: day == null ? null : date,
+          day: day,
+          until: lasts ? until : null,
+          untilDay: lasts ? untilDay : null,
+          calendar: same ? null : its,
+          book: book,
+        );
+        if (happens) byPath[note.path] = item;
+        if (day != null) {
+          dated.add(item);
+        } else if (happens && !shared) {
+          undated.add(item);
+        }
       }
     }
+  }
+
+  await read(null, notes);
+  for (final whole in state.series.wholesOf(project)) {
+    final theirs = [
+      for (final note in await state.notesOf(whole))
+        if (!ownNoteKinds.contains(note.type)) note,
+    ];
+    notes.addAll(theirs);
+    await read(whole, theirs, shared: true);
+  }
+  final outOfOrder = <String>{};
+  for (final part in parts) {
+    final theirs = await state.notesOf(part);
+    notes.addAll(theirs);
+    await read(part, theirs);
+    for (final MapEntry(:key, :value) in _fieldsOf(
+      await state.templatesOf(part),
+    ).entries) {
+      fields.putIfAbsent(key, () => value);
+    }
+  }
+  for (final part in state.series.partsOf(project)) {
+    // Each book is told in its own order.
+    outOfOrder.addAll((await readTimeline(state, part)).outOfOrder);
   }
   final book = await state.manuscriptOf(project);
   final links = await state.session.linkSource;
@@ -202,17 +264,19 @@ Future<ProjectTimeline> readTimeline(
   return ProjectTimeline(
     project: project,
     calendars: calendars,
+    notes: notes,
     dated: dated..sort(order),
     undated: undated..sort(order),
     manuscript: book,
     told: told,
-    outOfOrder: _outOfOrder(told),
-    fields: {
-      for (final template in templates)
-        ?template.type: template.declaration.fields,
-    },
+    outOfOrder: outOfOrder..addAll(_outOfOrder(told)),
+    fields: fields,
   );
 }
+
+Map<String, List<ProjectField>> _fieldsOf(List<ProjectTemplate> templates) => {
+  for (final template in templates) ?template.type: template.declaration.fields,
+};
 
 /// The fields the kinds of [templates] show on a timeline, by kind.
 Map<String, List<ProjectField>> timelineFields(

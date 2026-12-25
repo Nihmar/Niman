@@ -34,6 +34,12 @@ const _notes = {
   'Tides/Characters/Oste.md': '---\ntype: character\n---\n',
 };
 
+const _series = {
+  'Cycle/Cycle.md': '---\ntype: project\n---\n',
+  'Salt/Salt.md': '---\ntype: project\npart_of: "[[Cycle]]"\n---\n',
+  'Salt/Storm.md': '---\ntype: scene\n---\nFour words of it.\n',
+};
+
 void main() {
   late FakeLibrarySession controller;
   late Directory dir;
@@ -41,13 +47,8 @@ void main() {
 
   Finder key(String name) => find.byKey(Key(name));
 
-  setUp(() async {
-    controller = FakeLibrarySession();
-    // A real directory: the open note is read off the disk.
-    dir = Directory.systemTemp.createTempSync('niman_overview_');
-    await controller.open(dir.path, create: true);
-    await ensureNovelType(controller);
-    for (final MapEntry(key: path, value: text) in _notes.entries) {
+  Future<void> write(Map<String, String> notes) async {
+    for (final MapEntry(key: path, value: text) in notes.entries) {
       final cut = path.lastIndexOf('/');
       final content = text
           .replaceFirst('TYPE', AppStrings.novelType)
@@ -62,6 +63,15 @@ void main() {
         ..createSync(recursive: true)
         ..writeAsStringSync(content);
     }
+  }
+
+  setUp(() async {
+    controller = FakeLibrarySession();
+    // A real directory: the open note is read off the disk.
+    dir = Directory.systemTemp.createTempSync('niman_overview_');
+    await controller.open(dir.path, create: true);
+    await ensureNovelType(controller);
+    await write(_notes);
   });
 
   tearDown(() async {
@@ -155,6 +165,29 @@ void main() {
     expect(key('project-overview'), findsNothing);
     await tap(tester, 'kind-show-list');
     expect(key('project-overview'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 31));
+  });
+
+  testWidgets('a series has its books, and each leads back to it (#1602)', (
+    tester,
+  ) async {
+    await write(_series);
+    await boot(tester, const Size(1500, 1100));
+    await tap(tester, 'rail-projects');
+    await tap(tester, 'project-row-Cycle');
+    await comes(tester, key('overview-part-Salt'));
+    // Its own words are its book's.
+    expect(find.text(AppStrings.wordCount(4)), findsOneWidget);
+    await tap(tester, 'overview-part-Salt');
+    await comes(tester, key('overview-whole'));
+    expect(find.text('${AppStrings.projectPartOf}: Cycle'), findsOneWidget);
+    await tap(tester, 'overview-whole');
+    await comes(tester, key('overview-customise'));
+    await tap(tester, 'overview-customise');
+    await comes(tester, key('overview-part-Salt'));
+    expect(key('overview-customise'), findsNothing);
+    expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 31));
   });

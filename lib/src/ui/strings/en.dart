@@ -6382,6 +6382,11 @@ final class EnglishStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Rename it in the notes too?';
   @override
+  String get projectPartOf => 'Part of';
+  @override
+  String get overviewMisplaced =>
+      'Part of itself, or of a project that is not there';
+  @override
   String get overviewLoose => 'Scenes in no chapter';
   @override
   String get overviewAlone => 'Characters in no scene';

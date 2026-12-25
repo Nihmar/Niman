@@ -6669,6 +6669,11 @@ final class GreekStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Μετονομασία και στις σημειώσεις;';
   @override
+  String get projectPartOf => 'Μέρος του';
+  @override
+  String get overviewMisplaced =>
+      'Μέρος του εαυτού του ή έργου που δεν υπάρχει';
+  @override
   String get overviewLoose => 'Σκηνές εκτός κεφαλαίων';
   @override
   String get overviewAlone => 'Χαρακτήρες χωρίς σκηνή';

@@ -6664,6 +6664,11 @@ final class FrenchStrings extends Strings {
   @override
   String get fieldRenameNotes => 'La renommer aussi dans les notes ?';
   @override
+  String get projectPartOf => 'Fait partie de';
+  @override
+  String get overviewMisplaced =>
+      "Fait partie de lui-même, ou d'un projet qui n'existe pas";
+  @override
   String get overviewLoose => 'Scènes hors chapitre';
   @override
   String get overviewAlone => 'Personnages sans scène';

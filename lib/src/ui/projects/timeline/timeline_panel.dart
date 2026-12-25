@@ -52,6 +52,8 @@ final class TimelineDetails extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(note.name, style: theme.textTheme.titleMedium),
+        if (item.book case final book?)
+          Text(book.name, style: theme.textTheme.bodySmall),
         const SizedBox(height: 8),
         _line(
           context,

@@ -104,8 +104,10 @@ final class _ProjectBarState extends State<ProjectBar> {
         : projectSections(project, await state.templatesOf(project));
     final dated =
         project != null &&
-        timelineFields(await state.templatesOf(project)).values
-            .any((fields) => fields.isNotEmpty);
+        timelineFields([
+          for (final it in state.series.withParts(project))
+            ...await state.templatesOf(it),
+        ]).values.any((fields) => fields.isNotEmpty);
     // Another file, or a newer read, came in the meantime.
     if (!mounted || state.projects.of(widget.path) != project) return;
     if (project == null && _project == null) return;

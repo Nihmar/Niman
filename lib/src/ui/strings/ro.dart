@@ -6582,6 +6582,11 @@ final class RomanianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'O redenumești și în note?';
   @override
+  String get projectPartOf => 'Parte din';
+  @override
+  String get overviewMisplaced =>
+      'Parte din el însuși sau dintr-un proiect care nu există';
+  @override
   String get overviewLoose => 'Scene în niciun capitol';
   @override
   String get overviewAlone => 'Personaje în nicio scenă';

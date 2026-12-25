@@ -6509,6 +6509,11 @@ final class MacedonianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Да се преименува и во белешките?';
   @override
+  String get projectPartOf => 'Дел од';
+  @override
+  String get overviewMisplaced =>
+      'Дел од самиот себе или од проект што не постои';
+  @override
   String get overviewLoose => 'Сцени надвор од поглавјата';
   @override
   String get overviewAlone => 'Ликови без сцена';

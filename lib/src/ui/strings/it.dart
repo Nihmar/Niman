@@ -6526,6 +6526,11 @@ final class ItalianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Rinominarla anche nelle note?';
   @override
+  String get projectPartOf => 'Parte di';
+  @override
+  String get overviewMisplaced =>
+      "Parte di sé stesso, o di un progetto che non c'è";
+  @override
   String get overviewLoose => 'Scene in nessun capitolo';
   @override
   String get overviewAlone => 'Personaggi in nessuna scena';

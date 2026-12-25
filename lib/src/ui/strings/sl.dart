@@ -6483,6 +6483,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Jo preimenujem tudi v zapiskih?';
   @override
+  String get projectPartOf => 'Del projekta';
+  @override
+  String get overviewMisplaced => 'Del samega sebe ali projekta, ki ga ni';
+  @override
   String get overviewLoose => 'Prizori zunaj poglavij';
   @override
   String get overviewAlone => 'Liki brez prizora';

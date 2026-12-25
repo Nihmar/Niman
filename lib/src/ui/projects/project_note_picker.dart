@@ -27,19 +27,22 @@ String templateLabel(ProjectTemplate template) =>
 /// Asks for one of [notes], or for a new one from [templates]. A sheet on a
 /// phone, a dialog elsewhere; null when it is dismissed.
 ///
-/// [makes] is what else can be made, with no template, by its name.
+/// [makes] is what else can be made, with no template, by its name; [from] the
+/// project a note comes from, where that is said.
 Future<ProjectNotePick?> showProjectNotePicker(
   BuildContext context, {
   required String title,
   required List<TypedNote> notes,
   List<ProjectTemplate> templates = const [],
   List<String> makes = const [],
+  String? Function(TypedNote note)? from,
 }) {
   final picker = ProjectNotePicker(
     title: title,
     notes: notes,
     templates: templates,
     makes: makes,
+    from: from,
   );
   if (thumbDense(Theme.of(context))) {
     return showModalBottomSheet<ProjectNotePick>(
@@ -79,6 +82,7 @@ final class ProjectNotePicker extends StatefulWidget {
     required this.notes,
     required this.templates,
     this.makes = const [],
+    this.from,
     super.key,
   });
 
@@ -93,6 +97,9 @@ final class ProjectNotePicker extends StatefulWidget {
 
   /// What else can be made, with no template.
   final List<String> makes;
+
+  /// The project a note comes from; null where it goes unsaid.
+  final String? Function(TypedNote note)? from;
 
   @override
   State<ProjectNotePicker> createState() => _ProjectNotePickerState();
@@ -177,6 +184,10 @@ final class _ProjectNotePickerState extends State<ProjectNotePicker> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
+                  subtitle: switch (widget.from?.call(note)) {
+                    final from? => Text(from),
+                    null => null,
+                  },
                   onTap: () => _answer(note: note),
                 );
               },

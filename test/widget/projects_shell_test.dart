@@ -105,6 +105,41 @@ void main() {
     );
   });
 
+  testWidgets('a book made part of a series picks from it, and is on its '
+      'Overview (#1602)', (tester) async {
+    await boot(tester, const Size(1400, 1100));
+    await tap(tester, 'rail-projects');
+    await tap(tester, 'projects-new');
+    expect(key('new-project-part-of'), findsNothing);
+    await fillForm(tester, 'Cycle');
+    await tap(tester, 'project-bar-Projects/Cycle/Characters');
+    await tester.enterText(key('project-note-filter'), 'Ilde');
+    await tester.pump();
+    await tap(tester, 'project-make-character');
+
+    await tap(tester, 'projects-new');
+    await tap(tester, 'new-project-part-of');
+    await tap(tester, 'new-project-part-of-Projects/Cycle');
+    await tester.enterText(key('new-project-name'), 'Tides');
+    await settle(tester);
+    await tap(tester, 'new-project-create');
+    expect(
+      controller.contentOf('Projects/Tides/Tides.md'),
+      contains('part_of: "[[Cycle]]"'),
+    );
+    await tap(tester, 'project-bar-Projects/Tides/Characters');
+    final ilde = key('project-note-Projects/Cycle/Characters/Ilde.md');
+    expect(
+      find.descendant(of: ilde, matching: find.text('Cycle')),
+      findsOneWidget,
+    );
+    await tester.tap(ilde);
+    await settle(tester);
+    // Her own project is the series'.
+    await tap(tester, 'project-bar-overview');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a novel is made on a phone, from the page under More', (
     tester,
   ) async {

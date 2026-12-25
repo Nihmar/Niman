@@ -165,6 +165,20 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
+        if (overview?.whole case final whole?)
+          InkWell(
+            key: const Key('overview-whole'),
+            onTap: () => widget.host.projects!.openNote(whole.notePath),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Text(
+                '${AppStrings.projectPartOf}: ${whole.name}',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            ),
+          ),
         Text(
           overview?.note?.name ??
               (path == null ? '' : Project(notePath: path).name),
@@ -197,6 +211,11 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
     final manuscript = overview.manuscript;
     return (
       [
+        if (overview.parts.isNotEmpty)
+          OverviewCard(
+            title: AppStrings.featureNameProjects,
+            child: OverviewProjects(overview: overview, onOpen: open),
+          ),
         if (overview.last != null)
           OverviewCard(
             title: AppStrings.overviewLast,

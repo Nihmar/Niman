@@ -6461,6 +6461,11 @@ final class CzechStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Přejmenovat ji i v poznámkách?';
   @override
+  String get projectPartOf => 'Součást projektu';
+  @override
+  String get overviewMisplaced =>
+      'Součást sebe sama nebo projektu, který neexistuje';
+  @override
   String get overviewLoose => 'Scény mimo kapitoly';
   @override
   String get overviewAlone => 'Postavy bez scény';

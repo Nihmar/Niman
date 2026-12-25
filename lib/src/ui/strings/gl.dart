@@ -6507,6 +6507,11 @@ final class GalicianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Cambiarlle o nome tamén nas notas?';
   @override
+  String get projectPartOf => 'Parte de';
+  @override
+  String get overviewMisplaced =>
+      'Parte de si mesmo, ou dun proxecto que non existe';
+  @override
   String get overviewLoose => 'Escenas sen capítulo';
   @override
   String get overviewAlone => 'Personaxes sen escena';

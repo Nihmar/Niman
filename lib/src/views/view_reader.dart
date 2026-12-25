@@ -183,6 +183,7 @@ final class ViewReader {
     final about = [
       switch (block.show) {
         ViewShow.progress => AppStrings.manuscriptWords,
+        ViewShow.projects => AppStrings.featureNameProjects,
         ViewShow.chapters => AppStrings.shelfSortChapters,
         ViewShow.timeline => AppStrings.timelineTitle,
         _ => AppStrings.overviewChecks,

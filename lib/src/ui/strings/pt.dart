@@ -6511,6 +6511,11 @@ final class PortugueseStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Mudar o nome também nas notas?';
   @override
+  String get projectPartOf => 'Parte de';
+  @override
+  String get overviewMisplaced =>
+      'Parte de si mesmo, ou de um projeto que não existe';
+  @override
   String get overviewLoose => 'Cenas sem capítulo';
   @override
   String get overviewAlone => 'Personagens sem cena';

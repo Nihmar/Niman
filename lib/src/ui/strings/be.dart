@@ -6534,6 +6534,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Перайменаваць яе і ў нататках?';
   @override
+  String get projectPartOf => 'Частка праекта';
+  @override
+  String get overviewMisplaced => 'Частка самога сябе або праекта, якога няма';
+  @override
   String get overviewLoose => 'Сцэны па-за раздзеламі';
   @override
   String get overviewAlone => 'Персанажы без сцэн';

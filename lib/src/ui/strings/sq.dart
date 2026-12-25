@@ -6496,6 +6496,11 @@ final class AlbanianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Të riemërtohet edhe te shënimet?';
   @override
+  String get projectPartOf => 'Pjesë e';
+  @override
+  String get overviewMisplaced =>
+      'Pjesë e vetvetes, ose e një projekti që nuk ekziston';
+  @override
   String get overviewLoose => 'Skena jashtë kapitujve';
   @override
   String get overviewAlone => 'Personazhe pa skenë';

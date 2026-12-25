@@ -6603,6 +6603,11 @@ final class GermanStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Auch in den Notizen umbenennen?';
   @override
+  String get projectPartOf => 'Teil von';
+  @override
+  String get overviewMisplaced =>
+      'Teil von sich selbst oder von einem Projekt, das es nicht gibt';
+  @override
   String get overviewLoose => 'Szenen in keinem Kapitel';
   @override
   String get overviewAlone => 'Figuren in keiner Szene';

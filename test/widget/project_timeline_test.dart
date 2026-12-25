@@ -121,6 +121,50 @@ void main() {
     expect(await read('Return'), contains('when: 0312-08-10 21:30\n'));
   }, variant: desktop);
 
+  testWidgets('a day of a book with a calendar of its own is written back by '
+      'that one (#1602)', (tester) async {
+    for (final MapEntry(key: name, value: content) in {
+      'Salt':
+          '---\ntype: project\nproject: ${AppStrings.novelType}\n'
+          'part_of: "[[Tides]]"\ncalendar: Own\n---\n',
+      'Own':
+          '---\ntype: story-calendar\nmonths:\n  - All 100\n'
+          'day_one: 312-08-01\n---\n',
+      'Storm': '---\ntype: scene\nwhen: 1-01-16\n---\n',
+    }.entries) {
+      final _ = await session.ensureFolder('Salt');
+      await session.createNote(
+        parentPath: 'Salt',
+        name: name,
+        content: content,
+      );
+    }
+    await show(tester, const Size(1400, 800));
+    final storm = key('timeline-day-Salt/Storm.md#when');
+    expect(
+      tester.getCenter(storm).dx,
+      greaterThan(tester.getCenter(key('timeline-day-War.md#when')).dx),
+    );
+    await drag(
+      tester,
+      storm,
+      tester.getCenter(key('timeline-day-Fog.md#when')),
+    );
+    expect(
+      await session.ops!.readNote('Salt/Storm.md'),
+      contains('when: 1-01-18\n'),
+    );
+    await tester.tap(find.text(AppStrings.actionUndo));
+    await tester.pumpAndSettle();
+    expect(
+      await session.ops!.readNote('Salt/Storm.md'),
+      contains('when: 1-01-16\n'),
+    );
+    await tester.tap(storm);
+    await tester.pumpAndSettle();
+    expect(find.text('Salt'), findsOneWidget);
+  }, variant: desktop);
+
   testWidgets('dropped between two days it asks which one', (tester) async {
     await show(tester, const Size(1400, 800));
     final fog = tester.getCenter(key('timeline-day-Fog.md#when'));

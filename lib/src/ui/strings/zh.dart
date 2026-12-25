@@ -5768,6 +5768,10 @@ final class ChineseStrings extends Strings {
   @override
   String get fieldRenameNotes => '也在笔记中重命名吗？';
   @override
+  String get projectPartOf => '所属项目';
+  @override
+  String get overviewMisplaced => '属于自身，或属于不存在的项目';
+  @override
   String get overviewLoose => '未归入章的场景';
   @override
   String get overviewAlone => '未出场的人物';

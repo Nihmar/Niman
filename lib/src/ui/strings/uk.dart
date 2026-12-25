@@ -6536,6 +6536,11 @@ final class UkrainianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Перейменувати її й у нотатках?';
   @override
+  String get projectPartOf => 'Частина проєкту';
+  @override
+  String get overviewMisplaced =>
+      'Частина самого себе або проєкту, якого немає';
+  @override
   String get overviewLoose => 'Сцени поза розділами';
   @override
   String get overviewAlone => 'Персонажі без сцен';

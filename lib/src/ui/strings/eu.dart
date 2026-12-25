@@ -6542,6 +6542,11 @@ final class BasqueStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Oharretan ere izena aldatu?';
   @override
+  String get projectPartOf => 'Honen zati';
+  @override
+  String get overviewMisplaced =>
+      'Bere buruaren zati, edo ez dagoen proiektu batena';
+  @override
   String get overviewLoose => 'Kapitulurik gabeko eszenak';
   @override
   String get overviewAlone => 'Eszenarik gabeko pertsonaiak';

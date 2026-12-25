@@ -6561,6 +6561,11 @@ final class CatalanStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Voleu canviar-ne el nom també a les notes?';
   @override
+  String get projectPartOf => 'Part de';
+  @override
+  String get overviewMisplaced =>
+      "Part de si mateix, o d'un projecte que no hi és";
+  @override
   String get overviewLoose => 'Escenes fora dels capítols';
   @override
   String get overviewAlone => 'Personatges sense escena';

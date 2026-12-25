@@ -6477,6 +6477,10 @@ final class HungarianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Átnevezed a jegyzetekben is?';
   @override
+  String get projectPartOf => 'Része ennek';
+  @override
+  String get overviewMisplaced => 'Önmaga vagy egy nem létező projekt része';
+  @override
   String get overviewLoose => 'Jelenetek fejezet nélkül';
   @override
   String get overviewAlone => 'Szereplők jelenet nélkül';

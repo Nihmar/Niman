@@ -6485,6 +6485,11 @@ final class SlovakStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Premenovať ju aj v poznámkach?';
   @override
+  String get projectPartOf => 'Súčasť projektu';
+  @override
+  String get overviewMisplaced =>
+      'Súčasť seba samého alebo projektu, ktorý neexistuje';
+  @override
   String get overviewLoose => 'Scény mimo kapitol';
   @override
   String get overviewAlone => 'Postavy bez scény';

@@ -218,6 +218,7 @@ final class TimelineList extends StatelessWidget {
         _kindOf(item),
         if (told != null) '${told.line.number}',
         if (date == null && item.written.isNotEmpty) item.written,
+        if (item.book case final book?) '· ${book.name}',
       ].join(' '),
       other: say == null ? timelineKindText(timeline, item) : say!(item),
       onTap: () => _details(context, item),

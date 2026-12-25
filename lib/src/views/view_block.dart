@@ -22,6 +22,9 @@ enum ViewShow {
   /// The words of the project against its goal (#1600).
   progress,
 
+  /// The projects that are part of it, with their words (#1602).
+  projects,
+
   /// The chapters of its Manuscript, with their words.
   chapters,
 
@@ -39,7 +42,9 @@ enum ViewShow {
 /// not words, so the same in every language.
 const Map<String, String> viewBlockKeys = {
   'find': 'type:scene -status:done',
-  'show': 'table, cards, columns, counts, progress, chapters, timeline, checks',
+  'show':
+      'table, cards, columns, counts, '
+      'progress, projects, chapters, timeline, checks',
   'fields': 'title, status, words',
   'group': 'status',
   'sort': 'when, -words',

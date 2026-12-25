@@ -30,6 +30,7 @@ final class NoteSheetForm extends StatelessWidget {
     required this.fields,
     required this.actions,
     this.scenes = const [],
+    this.bookOf,
     this.onOpenScene,
     this.pictureHeight = 200,
     super.key,
@@ -46,6 +47,10 @@ final class NoteSheetForm extends StatelessWidget {
 
   /// The scenes the note is in.
   final List<TypedNote> scenes;
+
+  /// The book the scene at a path is in, where it is said: a note of a series
+  /// is in the scenes of all its books (#1602).
+  final String? Function(String path)? bookOf;
 
   /// Opens one of [scenes].
   final ValueChanged<String>? onOpenScene;
@@ -184,10 +189,11 @@ final class NoteSheetForm extends StatelessWidget {
               children: [
                 Expanded(child: Text(scene.name)),
                 const SizedBox(width: 10),
-                if (scene.first('when') case final moment?)
+                if ([?bookOf?.call(scene.path), ?scene.first('when')]
+                    case final about when about.isNotEmpty)
                   Flexible(
                     child: Text(
-                      moment,
+                      about.join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(

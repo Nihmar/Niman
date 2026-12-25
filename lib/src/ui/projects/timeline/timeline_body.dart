@@ -106,12 +106,7 @@ final class _TimelineBodyState extends State<TimelineBody> {
     final links = await _state.session.linkSource;
     return kind == null || links == null
         ? null
-        : await readLanes(
-            timeline,
-            kind,
-            await _state.notesOf(timeline.project),
-            links,
-          );
+        : await readLanes(timeline, kind, timeline.notes, links);
   }
 
   void _show(String view) {

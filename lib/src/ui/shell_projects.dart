@@ -138,11 +138,14 @@ final class ShellProjects {
   /// Asks for a new project and makes it.
   Future<void> newProject() async {
     final parent = await session.ops?.projectsFolder;
+    if (!state.loaded) await state.refresh();
     if (parent == null || !mounted()) return;
     final answer = await showNewProjectDialog(
       context(),
       session: session,
       parent: parent,
+      projects: state.projects.all.toList(),
+      linkTo: linkTo,
     );
     if (answer != null) await _make(answer);
   }
@@ -154,10 +157,14 @@ final class ShellProjects {
   /// Makes the folder at [folder] a project: it gets the project note, and
   /// nothing in it moves.
   Future<void> makeFolder(String folder) async {
+    if (!state.loaded) await state.refresh();
+    if (!mounted()) return;
     final answer = await showNewProjectDialog(
       context(),
       session: session,
       folder: folder,
+      projects: state.projects.all.toList(),
+      linkTo: linkTo,
     );
     if (answer != null) await _make(answer);
   }
@@ -170,7 +177,7 @@ final class ShellProjects {
 
   /// Offers the notes of [section], and opens the one picked or made.
   Future<void> _pick(Project project, ProjectSection section) async {
-    final notes = await state.notesOf(project);
+    final notes = await state.offeredIn(project);
     if (!mounted()) return;
     final pick = await showProjectNotePicker(
       context(),
@@ -180,6 +187,7 @@ final class ShellProjects {
           if (section.kinds.contains(note.type)) note,
       ],
       templates: section.templates,
+      from: (note) => state.bookOf(project, note.path),
     );
     if (pick == null || !mounted()) return;
     if (pick.note case final note?) return openFile(note.path);
@@ -280,7 +288,7 @@ final class ShellProjects {
     ProjectField field,
   ) async {
     final kind = field.linksTo;
-    final notes = await state.notesOf(project);
+    final notes = await state.offeredIn(project);
     final made = await state.templatesOf(project);
     if (!context.mounted) return null;
     final pick = await showProjectNotePicker(
@@ -294,6 +302,7 @@ final class ShellProjects {
         for (final template in made)
           if (kind != null && template.type == kind) template,
       ],
+      from: (note) => state.bookOf(project, note.path),
     );
     if (pick == null || !context.mounted) return null;
     final path =

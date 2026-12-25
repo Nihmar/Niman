@@ -6440,6 +6440,11 @@ final class NorwegianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Gi den nytt navn i notatene også?';
   @override
+  String get projectPartOf => 'Del av';
+  @override
+  String get overviewMisplaced =>
+      'Del av seg selv, eller av et prosjekt som ikke finnes';
+  @override
   String get overviewLoose => 'Scener utenfor kapitlene';
   @override
   String get overviewAlone => 'Figurer uten scene';

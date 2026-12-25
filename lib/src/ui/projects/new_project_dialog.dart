@@ -7,8 +7,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
+import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/projects/project_type_card.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -18,10 +20,13 @@ typedef NewProjectAnswer = ({NewProjectPlan plan, String? type});
 
 /// Asks for a new project of [session]'s library, in [parent] to begin with;
 /// or, given a [folder] that is there already, which type it becomes a project
-/// of. Null when it is dismissed.
+/// of. It can be part of one of [projects], which [linkTo] links. Null when it
+/// is dismissed.
 Future<NewProjectAnswer?> showNewProjectDialog(
   BuildContext context, {
   required LibrarySession session,
+  required List<Project> projects,
+  required Future<String> Function(String path) linkTo,
   String parent = '',
   String? folder,
 }) async {
@@ -34,6 +39,8 @@ Future<NewProjectAnswer?> showNewProjectDialog(
       types: types,
       parent: folder == null ? parent : parentOf(folder),
       folder: folder,
+      projects: projects,
+      linkTo: linkTo,
     ),
   );
 }
@@ -45,6 +52,8 @@ final class NewProjectDialog extends StatefulWidget {
     required this.session,
     required this.types,
     required this.parent,
+    required this.projects,
+    required this.linkTo,
     this.folder,
     super.key,
   });
@@ -58,6 +67,12 @@ final class NewProjectDialog extends StatefulWidget {
   /// The folder the project's own folder is made in.
   final String parent;
 
+  /// The projects it can be part of.
+  final List<Project> projects;
+
+  /// The link to the note at a path.
+  final Future<String> Function(String path) linkTo;
+
   /// The folder that becomes a project, or null to make a new one.
   final String? folder;
 
@@ -68,6 +83,7 @@ final class NewProjectDialog extends StatefulWidget {
 final class _NewProjectDialogState extends State<NewProjectDialog> {
   late String? _type = widget.types.first;
   late String _parent = widget.parent;
+  Project? _whole;
   final TextEditingController _name = TextEditingController();
 
   /// What the answers so far create; null while there is no name, or none to
@@ -110,6 +126,10 @@ final class _NewProjectDialogState extends State<NewProjectDialog> {
             folder: folder,
             type: _type,
             noteOnly: existing != null,
+            partOf: switch (_whole) {
+              final whole? => await widget.linkTo(whole.notePath),
+              null => null,
+            },
           );
     if (!mounted || asked != _asked) return;
     setState(() {
@@ -178,6 +198,27 @@ final class _NewProjectDialogState extends State<NewProjectDialog> {
                 title: AppStrings.syncFolderLabel,
                 folder: _parent,
                 onPick: () => unawaited(_pickFolder()),
+              ),
+            ],
+            if (widget.projects.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              MenuChoiceButton<Project?>(
+                key: const Key('new-project-part-of'),
+                value: _whole,
+                decoration: InputDecoration(
+                  labelText: AppStrings.projectPartOf,
+                ),
+                options: [
+                  (null, '—'),
+                  for (final project in widget.projects)
+                    (project, project.name),
+                ],
+                itemKey: (project) =>
+                    Key('new-project-part-of-${project?.folder ?? ''}'),
+                onChanged: (project) {
+                  setState(() => _whole = project);
+                  unawaited(_follow());
+                },
               ),
             ],
             const SizedBox(height: 16),

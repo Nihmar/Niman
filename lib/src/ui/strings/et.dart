@@ -6388,6 +6388,10 @@ final class EstonianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Kas nimetada see ümber ka märkmetes?';
   @override
+  String get projectPartOf => 'Osa projektist';
+  @override
+  String get overviewMisplaced => 'Osa iseendast või projektist, mida pole';
+  @override
   String get overviewLoose => 'Stseenid väljaspool peatükke';
   @override
   String get overviewAlone => 'Tegelased ilma stseenita';

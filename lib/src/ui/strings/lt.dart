@@ -6529,6 +6529,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Pervadinti ją ir užrašuose?';
   @override
+  String get projectPartOf => 'Dalis projekto';
+  @override
+  String get overviewMisplaced => 'Savo paties arba nesamo projekto dalis';
+  @override
   String get overviewLoose => 'Scenos be skyriaus';
   @override
   String get overviewAlone => 'Veikėjai be scenos';

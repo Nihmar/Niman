@@ -104,6 +104,46 @@ Overview is the standard one again.
 The project template of a [type](#project-types) can have the blocks in it, and
 then every new project starts with them.
 
+## A series
+
+A project can be **part of** another: a book of its series. *Part of* in *New
+project* says which, and so does this line in the project note of a book that is
+there already:
+
+```yaml
+part_of: "[[The Orsa Cycle]]"
+```
+
+The series is a project like any other, with a note, a folder and a type of its
+own. A book can be in the folder of its series or anywhere else in the library:
+it is the line that counts, not the place.
+
+- **The characters, the places, the events and the other notes of the series**
+  are offered in each of its books, wherever a note is picked, with the name of
+  the series beside theirs, and among the notes of a book's
+  [whiteboards](whiteboard.md). There is one note for each of them, no copies.
+  Its scenes and its Manuscript stay its own.
+- **A character kept in the series** lists the scenes of every book it is in,
+  with the name of the book.
+- **The calendars** too: a book whose note names no `calendar:` is dated by the
+  main calendar of the series.
+- **The Overview of the series** has its books, in the order of their names, with
+  the words of each against its own goal; its words are those of all of them. The
+  Overview of a book says what it is part of, and lists the characters of the
+  series that are in its scenes.
+- **The timeline of the series** shows the days of all its books together, and
+  that of a book has the dated events of the series among its own. A book with a
+  main calendar of its own is there only if that calendar says which day of the
+  series' it starts on.
+
+A project is part of one other at most: of several, the first is meant. The other
+can itself be part of a third. A project that is part of itself, directly or
+through others, or of a project that is not there, is part of nothing: its
+Overview says so under *To sort out*.
+
+A [`view` block](view-block.md) looks in the folder of the project it is in; for
+the notes of the series give it `in:` with the folder.
+
 ## Project types
 
 A type is a folder of [templates](templates.md) in `Templates/Projects/`, called

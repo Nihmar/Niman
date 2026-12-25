@@ -6589,6 +6589,11 @@ final class PolishStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Zmienić jej nazwę także w notatkach?';
   @override
+  String get projectPartOf => 'Część projektu';
+  @override
+  String get overviewMisplaced =>
+      'Część samego siebie albo projektu, którego nie ma';
+  @override
   String get overviewLoose => 'Sceny poza rozdziałami';
   @override
   String get overviewAlone => 'Postacie bez sceny';

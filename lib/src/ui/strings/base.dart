@@ -3433,6 +3433,10 @@ abstract base class Strings {
   String get fieldLinkAny;
   String get fieldShownIn;
   String get fieldRenameNotes;
+
+  /// A project that is part of another, as a book is of its series (#1602).
+  String get projectPartOf;
+  String get overviewMisplaced;
   String get overviewLoose;
   String get overviewAlone;
 

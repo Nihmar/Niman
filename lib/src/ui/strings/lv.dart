@@ -6421,6 +6421,11 @@ final class LatvianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Vai pārdēvēt to arī piezīmēs?';
   @override
+  String get projectPartOf => 'Daļa no';
+  @override
+  String get overviewMisplaced =>
+      'Daļa no sevis paša vai no projekta, kura nav';
+  @override
   String get overviewLoose => 'Ainas ārpus nodaļām';
   @override
   String get overviewAlone => 'Tēli bez ainas';

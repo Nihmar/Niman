@@ -6511,6 +6511,10 @@ final class SerbianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Преименовати га и у белешкама?';
   @override
+  String get projectPartOf => 'Део пројекта';
+  @override
+  String get overviewMisplaced => 'Део самог себе или пројекта којег нема';
+  @override
   String get overviewLoose => 'Сцене ван поглавља';
   @override
   String get overviewAlone => 'Ликови без сцене';

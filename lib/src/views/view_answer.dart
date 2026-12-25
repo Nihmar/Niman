@@ -141,6 +141,7 @@ final class ViewAnswer {
   bool get isEmpty => switch (block.show) {
     _ when noProject => true,
     ViewShow.progress => false,
+    ViewShow.projects => overview!.parts.isEmpty,
     ViewShow.chapters => overview!.chapters.isEmpty,
     ViewShow.checks => overview!.checks.isEmpty,
     _ => rows.isEmpty && counts.isEmpty,
@@ -152,6 +153,7 @@ final class ViewAnswer {
     if (!noProject)
       ?switch (block.show) {
         ViewShow.counts || ViewShow.progress => null,
+        ViewShow.projects => '${overview!.parts.length}',
         ViewShow.chapters => '${overview!.chapters.length}',
         ViewShow.checks =>
           '${overview!.checks.fold(0, (sum, it) => sum + it.notes.length)}',

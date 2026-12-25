@@ -67,11 +67,12 @@ of the notes shown have it.
 
 ## The parts of a project
 
-Four things no search can draw, for a note of a [project](projects.md):
+Five things no search can draw, for a note of a [project](projects.md):
 
 | `show:` | What it draws |
 |---|---|
 | `progress` | the words of the book, against `goal:` |
+| `projects` | the projects that are [part of](projects.md#a-series) it, with their words |
 | `chapters` | the chapters with their words |
 | `timeline` | the first days of the [timeline](projects.md#the-timeline), as many as `limit:` says; a press opens the scene |
 | `checks` | what is left to sort out |

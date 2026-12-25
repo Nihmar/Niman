@@ -11,6 +11,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/project_series.dart' show projectPartOfKey;
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/templates/directives.dart';
 import 'package:niman/src/templates/engine.dart';
@@ -52,12 +53,14 @@ typedef NewProjectPlan = ({
 
 /// What making a project of [type] — null for one with no type — in [folder]
 /// creates. With [noteOnly] it is the project note alone: a folder that has
-/// its own notes already.
+/// its own notes already. [partOf] is the link to the project it is part of
+/// (#1602).
 Future<NewProjectPlan> planNewProject(
   LibrarySession session, {
   required String folder,
   required String? type,
   bool noteOnly = false,
+  String? partOf,
 }) async {
   final name = p.posix.basename(folder);
   var templates = type == null
@@ -78,6 +81,9 @@ Future<NewProjectPlan> planNewProject(
   // a type copied under another name still says the old one.
   if (type != null) {
     note = setFrontmatterKey(note, projectTypeKey, yamlString(type));
+  }
+  if (partOf != null) {
+    note = setFrontmatterKey(note, projectPartOfKey, yamlDoubleQuoted(partOf));
   }
   final notes = {resolvePath(folder, '$name.md'): note};
   if (noteOnly) {

@@ -6429,6 +6429,11 @@ final class DanishStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Omdøb den også i noterne?';
   @override
+  String get projectPartOf => 'Del af';
+  @override
+  String get overviewMisplaced =>
+      'Del af sig selv eller af et projekt, der ikke findes';
+  @override
   String get overviewLoose => 'Scener uden for kapitlerne';
   @override
   String get overviewAlone => 'Figurer uden scene';

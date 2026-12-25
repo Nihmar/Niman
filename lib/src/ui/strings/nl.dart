@@ -6557,6 +6557,11 @@ final class DutchStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Ook in de notities hernoemen?';
   @override
+  String get projectPartOf => 'Deel van';
+  @override
+  String get overviewMisplaced =>
+      'Deel van zichzelf, of van een project dat er niet is';
+  @override
   String get overviewLoose => 'Scènes in geen hoofdstuk';
   @override
   String get overviewAlone => 'Personages in geen scène';

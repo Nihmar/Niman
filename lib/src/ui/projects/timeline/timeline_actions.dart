@@ -57,9 +57,17 @@ final class TimelineActions {
     TimelineItem item,
     StoryDate? date,
   ) async {
-    final to = '${date ?? ''}';
-    if (to == item.written) return;
     final messenger = ScaffoldMessenger.maybeOf(context);
+    // Written in the calendar its note is, which can be another book's.
+    final its = item.calendar;
+    final there = date == null || its == null
+        ? date
+        : timeline.calendars.inCalendar(date, its);
+    if (date != null && there == null) {
+      return _tell(messenger, null, undo: () async => false);
+    }
+    final to = '${there ?? ''}';
+    if (to == item.written) return;
     final done = await _write(item, item.written, to);
     _tell(
       messenger,

@@ -6468,6 +6468,11 @@ final class IcelandicStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Endurnefna hann líka í minnismiðunum?';
   @override
+  String get projectPartOf => 'Hluti af';
+  @override
+  String get overviewMisplaced =>
+      'Hluti af sjálfu sér eða af verkefni sem er ekki til';
+  @override
   String get overviewLoose => 'Senur utan kafla';
   @override
   String get overviewAlone => 'Persónur án senu';

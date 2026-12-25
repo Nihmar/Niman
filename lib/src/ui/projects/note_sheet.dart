@@ -180,6 +180,7 @@ final class NoteSheet {
             fields: note.declaration.fields,
             pictureHeight: pictureHeight,
             scenes: scenes.data ?? const [],
+            bookOf: (path) => sheets!.state.bookOf(note.project, path),
             onOpenScene: (path) =>
                 parts.view.services.onOpenNote?.call(path, null),
             actions: SheetActions(

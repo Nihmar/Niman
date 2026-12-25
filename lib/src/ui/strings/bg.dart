@@ -6489,6 +6489,11 @@ final class BulgarianStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Да се преименува ли и в бележките?';
   @override
+  String get projectPartOf => 'Част от';
+  @override
+  String get overviewMisplaced =>
+      'Част от себе си или от проект, който го няма';
+  @override
   String get overviewLoose => 'Сцени извън главите';
   @override
   String get overviewAlone => 'Герои без сцена';

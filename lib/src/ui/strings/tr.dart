@@ -6381,6 +6381,11 @@ final class TurkishStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Notlarda da yeniden adlandırılsın mı?';
   @override
+  String get projectPartOf => 'Şunun parçası';
+  @override
+  String get overviewMisplaced =>
+      'Kendisinin ya da olmayan bir projenin parçası';
+  @override
   String get overviewLoose => 'Bölümü olmayan sahneler';
   @override
   String get overviewAlone => 'Sahnesi olmayan karakterler';

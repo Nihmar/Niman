@@ -546,6 +546,16 @@ its books, and there is one note for each of them, no copies. The series'
 Overview has its books and its words; its timeline can show all of them
 together. A project can be part of one other. A loop is reported and ignored.
 
+As built: `part_of:` is read with the projects (`lib/src/projects/project_series.dart`)
+and is followed upwards, so a series can be part of a wider one. What is shared
+is every kind of note but the scenes, the Manuscript and the project note. A
+shared note is written nowhere in the book, and its sheet is that of the type of
+the series: a series of no type has characters without fields. *Part of* is in
+*New project*; for a project that is there already the property is written by
+hand. The books are in the order of their names. Dates of a book with another
+calendar are converted where that calendar says a day the two have in common, and
+written back in the calendar of their note.
+
 **Course (#1603).** Taught or followed: lessons, assignments, materials. **This
 is the test of the model**: if a course needs an exception in the engine, the
 engine is too much of a novel and is corrected. The format of the types is

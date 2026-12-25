@@ -6376,6 +6376,11 @@ final class HindiStrings extends Strings {
   @override
   String get fieldRenameNotes => 'नोटों में भी नाम बदलें?';
   @override
+  String get projectPartOf => 'इसका हिस्सा';
+  @override
+  String get overviewMisplaced =>
+      'अपना ही, या ऐसे प्रोजेक्ट का हिस्सा जो है ही नहीं';
+  @override
   String get overviewLoose => 'बिना अध्याय के दृश्य';
   @override
   String get overviewAlone => 'बिना दृश्य के पात्र';

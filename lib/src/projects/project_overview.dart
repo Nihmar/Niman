@@ -29,6 +29,9 @@ final class ProjectOverview {
     required this.project,
     this.note,
     this.manuscript,
+    this.whole,
+    this.parts = const [],
+    this.misplaced = false,
     this.words = 0,
     this.chapters = const [],
     this.last,
@@ -46,11 +49,20 @@ final class ProjectOverview {
   /// Its note.
   final TypedNote? note;
 
+  /// The project it is part of (#1602); null for none.
+  final Project? whole;
+
+  /// The projects that are part of it, each with its words and its goal.
+  final List<({Project project, int words, int? goal})> parts;
+
+  /// Whether what it says it is part of is no project, or a loop.
+  final bool misplaced;
+
   /// The path of its Manuscript; null when it has none.
   final String? manuscript;
 
-  /// The words of the scenes in its Manuscript; of all its scenes, when it
-  /// has none.
+  /// The words of the scenes in its Manuscript — of all its scenes, when it
+  /// has none — and those of its [parts].
   final int words;
 
   /// The chapters of the Manuscript, each with its words.
@@ -68,7 +80,8 @@ final class ProjectOverview {
   /// then the values that are not in it, and the scenes without one, as ''.
   final List<({String value, int count})> statuses;
 
-  /// The characters, the ones in most scenes first.
+  /// The characters, the ones in most scenes first; of those of the project it
+  /// is part of, the ones its scenes name.
   final List<({TypedNote note, int scenes})> characters;
 
   /// The scenes no chapter names; none without a Manuscript.
@@ -82,17 +95,25 @@ final class ProjectOverview {
 
   /// What is left to sort out.
   List<OverviewCheck> get checks => [
+    (
+      name: 'part',
+      says: AppStrings.overviewMisplaced,
+      notes: [if (misplaced) ?note],
+    ),
     (name: 'loose', says: AppStrings.overviewLoose, notes: loose),
     (name: 'alone', says: AppStrings.overviewAlone, notes: alone),
     (name: 'outside', says: AppStrings.storyOutside, notes: outside),
   ].where((check) => check.notes.isNotEmpty).toList();
 
   /// The words the project aims at, `goal:`; null for none.
-  int? get goal => switch (int.tryParse(note?.first('goal') ?? '')) {
-    final goal? when goal > 0 => goal,
-    _ => null,
-  };
+  int? get goal => _goalOf(note);
 }
+
+int? _goalOf(TypedNote? note) =>
+    switch (int.tryParse(note?.first('goal') ?? '')) {
+      final goal? when goal > 0 => goal,
+      _ => null,
+    };
 
 /// The `type:` of the notes the Overview lists as characters.
 const String characterNoteType = 'character';
@@ -136,6 +157,10 @@ Future<ProjectOverview> readProjectOverview(
         for (final note in notes)
           if (note.type == characterNoteType)
             (note: note, scenes: byNote[note.path]?.length ?? 0),
+        for (final note in await state.sharedWith(project))
+          if (note.type == characterNoteType)
+            if (byNote[note.path] case final scenes?)
+              (note: note, scenes: scenes.length),
       ]..sort((a, b) {
         final byScenes = b.scenes.compareTo(a.scenes);
         return byScenes != 0
@@ -143,11 +168,25 @@ Future<ProjectOverview> readProjectOverview(
             : a.note.name.toLowerCase().compareTo(b.note.name.toLowerCase());
       });
   final calendars = await state.calendarsOf(project);
+  final parts = <({Project project, int words, int? goal})>[];
+  for (final part in state.series.partsOf(project)) {
+    final theirs = await state.notesOf(part);
+    parts.add((
+      project: part,
+      words: await projectWordsOf(state, part, theirs),
+      goal: _goalOf(
+        theirs.where((note) => note.path == part.notePath).firstOrNull,
+      ),
+    ));
+  }
   return ProjectOverview(
     project: project,
     note: notes.where((note) => note.path == project.notePath).firstOrNull,
     manuscript: book?.path,
-    words: words,
+    whole: state.series.of(project),
+    parts: parts,
+    misplaced: state.series.isMisplaced(project),
+    words: parts.fold(words, (sum, part) => sum + part.words),
     chapters: chapters,
     last: await _lastOf(state, project, scenes),
     status: status,
@@ -179,15 +218,22 @@ Future<ProjectOverview> readProjectOverview(
 }
 
 /// The words of [project]: of the scenes in its Manuscript, or of all its
-/// scenes when it has none. [notes] are the project's.
+/// scenes when it has none; and those of the projects that are part of it.
+/// [notes] are the project's.
 Future<int> projectWordsOf(
   ProjectsState state,
   Project project,
   List<TypedNote> notes,
-) async => (await _bookOf(state, project, [
-  for (final note in notes)
-    if (note.type == sceneNoteType) note,
-])).words;
+) async {
+  var words = (await _bookOf(state, project, [
+    for (final note in notes)
+      if (note.type == sceneNoteType) note,
+  ])).words;
+  for (final part in state.series.partsOf(project)) {
+    words += await projectWordsOf(state, part, await state.notesOf(part));
+  }
+  return words;
+}
 
 Future<
   ({

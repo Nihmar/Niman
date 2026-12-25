@@ -6492,6 +6492,11 @@ final class SwedishStrings extends Strings {
   @override
   String get fieldRenameNotes => 'Byta namn på den i anteckningarna också?';
   @override
+  String get projectPartOf => 'Del av';
+  @override
+  String get overviewMisplaced =>
+      'Del av sig självt, eller av ett projekt som inte finns';
+  @override
   String get overviewLoose => 'Scener utanför kapitlen';
   @override
   String get overviewAlone => 'Karaktärer utan scen';

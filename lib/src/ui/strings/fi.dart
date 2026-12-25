@@ -6498,6 +6498,10 @@ final class FinnishStrings extends Strings {
   String get fieldRenameNotes =>
       'Nimetäänkö se uudelleen myös muistiinpanoissa?';
   @override
+  String get projectPartOf => 'Osa projektia';
+  @override
+  String get overviewMisplaced => 'Osa itseään tai projektia, jota ei ole';
+  @override
   String get overviewLoose => 'Kohtaukset ilman lukua';
   @override
   String get overviewAlone => 'Hahmot ilman kohtausta';

@@ -57,12 +57,15 @@ List<StoryDated> storyDatesOf(
   ];
 }
 
-/// Reads the calendars of [project] off its notes.
+/// Reads the calendars of [project] off its notes, and off those of the project
+/// it is part of: that one's main calendar is its own when it names none.
 Future<ProjectCalendars> readProjectCalendars(
   ProjectsState state,
   Project project,
 ) async {
   final notes = await state.notesOf(project);
+  final whole = state.series.of(project);
+  final theirs = whole == null ? null : await state.calendarsOf(whole);
   final ops = state.session.ops;
   final named = notes
       .where((note) => note.path == project.notePath)
@@ -70,7 +73,12 @@ Future<ProjectCalendars> readProjectCalendars(
       ?.first(projectCalendarKey);
   final main = named == null
       ? null
-      : await _named(named, project, notes, await state.session.linkSource);
+      : await _named(
+          named,
+          project,
+          await state.offeredIn(project),
+          await state.session.linkSource,
+        );
   final paths = {
     ?main,
     for (final note in notes)
@@ -90,21 +98,28 @@ Future<ProjectCalendars> readProjectCalendars(
   }
   final dated = storyDatesOf(notes, await state.templatesOf(project))
     ..sort((a, b) => b.note.row.modified.compareTo(a.note.row.modified));
-  final first = read[main];
+  final first = main == null ? theirs?.main : read[main];
+  // One with a month to put right counts no day: until it does, the dates are
+  // read by the real one.
+  final counted = first != null && first.counts
+      ? first
+      : const StoryCalendar.real();
   return ProjectCalendars(
-    // One with a month to put right counts no day: until it does, the dates
-    // are read by the real one.
-    main: first != null && first.counts ? first : const StoryCalendar.real(),
+    main: counted,
     others: [
       for (final calendar in read.values)
         if (calendar != first) calendar,
+      // They say the day they start on in the main calendar of the series.
+      if (counted.path == theirs?.main.path) ...?theirs?.others,
     ],
-    named: main,
-    near: dated
-        .where((it) => it.note.type != storyCalendarNoteType)
-        .map((it) => it.date)
-        .nonNulls
-        .firstOrNull,
+    named: main ?? theirs?.named,
+    near:
+        dated
+            .where((it) => it.note.type != storyCalendarNoteType)
+            .map((it) => it.date)
+            .nonNulls
+            .firstOrNull ??
+        theirs?.near,
   );
 }
 

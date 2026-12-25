@@ -31,6 +31,7 @@ String withOverviewBlocks(
       kinds.contains(characterNoteType) || overview.characters.isNotEmpty;
   final blocks = [
     view('show: progress'),
+    if (overview.parts.isNotEmpty) view('show: projects'),
     if (scenes) ...[
       '## ${AppStrings.overviewLast}',
       view(

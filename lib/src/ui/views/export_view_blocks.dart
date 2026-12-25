@@ -45,6 +45,10 @@ Future<PrintedFences> exportViewBlocks(
 PrintedView printedView(ViewAnswer answer) => PrintedView(
   head: answer.head,
   labels: switch (answer.block.show) {
+    ViewShow.projects => [
+      AppStrings.shelfSortTitle,
+      AppStrings.manuscriptWords,
+    ],
     ViewShow.chapters => [
       AppStrings.manuscriptChapter,
       AppStrings.manuscriptWords,
@@ -75,6 +79,15 @@ List<PrintedViewGroup> _ofProject(
           ] else
             AppStrings.wordCount(overview.words),
         ],
+      ],
+    ),
+  ],
+  ViewShow.projects => [
+    (
+      name: null,
+      count: overview.parts.length,
+      rows: [
+        for (final part in overview.parts) [part.project.name, '${part.words}'],
       ],
     ),
   ],
