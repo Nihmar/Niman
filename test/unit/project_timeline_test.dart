@@ -296,5 +296,39 @@ void main() {
         [null, 'Esercizi', 'Seconda'],
       ],
     );
+
+    // What names a topic, by kind: a name, a day, the notes.
+    final naming = await state.namingOf(read.project, 'Moto.md');
+    expect(naming.single.heading, 'Lezione');
+    expect(naming.single.day, 'quando');
+    expect(naming.single.notes.single.name, 'Prima');
+    expect((await state.happeningTo(read.project))['Moto.md'], [
+      ('Lezione', 1),
+    ]);
+  });
+
+  test('a place is named by its scenes, its events and who lives there, each '
+      'kind under what its folder is called, or its template', () async {
+    final read = await timeline({
+      'Port': '---\ntype: place\nplace: "[[Port]]"\n---\n',
+      'Fog': '---\ntype: scene\nwhen: 12-01-01\nplace: "[[Port]]"\n---\n',
+      'Storm': '---\ntype: event\nplace: "[[Port]]"\n---\n',
+      'Ilde': '---\ntype: character\nhome: "[[Port]]"\n---\n',
+      'Book': '---\ntype: manuscript\nabout: "[[Port]]"\n---\n- [[Fog]]\n',
+    });
+    final naming = await state.namingOf(read.project, 'Port.md');
+    expect(
+      {for (final it in naming) it.heading: it.notes.single.name},
+      {
+        AppStrings.novelScenes: 'Fog',
+        AppStrings.novelCharacters: 'Ilde',
+        AppStrings.novelEvent: 'Storm',
+      },
+    );
+    // Who lives there is no day of the story.
+    expect((await state.happeningTo(read.project))['Port.md'], [
+      (AppStrings.novelScenes, 1),
+      (AppStrings.novelEvent, 1),
+    ]);
   });
 }

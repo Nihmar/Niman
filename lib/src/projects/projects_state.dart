@@ -9,6 +9,7 @@ import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/manuscript.dart';
+import 'package:niman/src/projects/project_kinds.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_scenes.dart';
 import 'package:niman/src/projects/project_sections.dart';
@@ -27,6 +28,13 @@ const Set<String> ownNoteKinds = {
   manuscriptNoteType,
   sceneNoteType,
 };
+
+/// Notes of one kind that name another: what they are called together, and the
+/// property that says when one happens, lowercased; null for a kind that does
+/// not.
+typedef NamingNotes = ({String heading, String? day, List<TypedNote> notes});
+
+typedef _Kinds = ({Map<String, String> headings, Map<String, String> days});
 
 /// What every surface asks of the library's projects: which there are, which
 /// one a path is in, the notes and the templates of one.
@@ -50,6 +58,7 @@ final class ProjectsState extends ChangeNotifier {
   final Map<String, Future<List<ProjectTemplate>>> _templates = {};
   final Map<String, List<ProjectTemplate>> _templatesRead = {};
   final Map<String, Future<Map<String, List<TypedNote>>>> _scenes = {};
+  final Map<String, Future<Map<String, List<TypedNote>>>> _naming = {};
   final Map<String, Future<Map<String, ScenePlace>>> _places = {};
   final Map<String, Future<ProjectCalendars>> _calendars = {};
   Future<void>? _running;
@@ -95,6 +104,7 @@ final class ProjectsState extends ChangeNotifier {
       _notes.clear();
       _templates.clear();
       _scenes.clear();
+      _naming.clear();
       _places.clear();
       _calendars.clear();
       // A library with no project is told nothing by its every save.
@@ -187,15 +197,83 @@ final class ProjectsState extends ChangeNotifier {
         : projectNoteAmong(templates, project: project, kind: kind);
   }
 
-  /// The scenes of [project], and of the ones that are part of it, that name
-  /// the note at [path] in a property.
-  Future<List<TypedNote>> scenesOf(Project project, String path) async =>
-      (await scenesByNoteOf(project))[path] ?? const [];
+  /// The notes of [project], and of the ones that are part of it, that name the
+  /// note at [path] in a property: a group for each kind, under its heading,
+  /// with the property that says when one happens.
+  Future<List<NamingNotes>> namingOf(Project project, String path) async =>
+      _grouped(
+        (await _namingIn(project))[path] ?? const [],
+        await _kindsIn(project),
+      );
+
+  /// How many of what happens in [project] names each of its notes, by the
+  /// note's path: under the heading of each kind, its number.
+  Future<Map<String, List<(String, int)>>> happeningTo(Project project) async {
+    final kinds = await _kindsIn(project);
+    return {
+      for (final MapEntry(key: path, value: notes) in (await _namingIn(
+        project,
+      )).entries)
+        path: [
+          for (final (:heading, :day, :notes) in _grouped(notes, kinds))
+            if (day != null) (heading, notes.length),
+        ],
+    };
+  }
+
+  static List<NamingNotes> _grouped(List<TypedNote> notes, _Kinds kinds) => [
+    for (final kind in {
+      ...kinds.headings.keys,
+      for (final note in notes) note.type,
+    })
+      if ([
+            for (final note in notes)
+              if (note.type == kind) note,
+          ]
+          case final its when its.isNotEmpty)
+        (
+          heading: kinds.headings[kind] ?? kind,
+          day: kinds.days[kind],
+          notes: its,
+        ),
+  ];
+
+  /// What the kinds of [project] and of its parts are called, and their days.
+  Future<_Kinds> _kindsIn(Project project) async {
+    final headings = <String, String>{};
+    final days = <String, String>{};
+    for (final it in _series.withParts(project)) {
+      final templates = await templatesOf(it);
+      for (final MapEntry(:key, :value) in kindHeadings(
+        it,
+        templates,
+      ).entries) {
+        headings.putIfAbsent(key, () => value);
+      }
+      for (final MapEntry(:key, :value) in happeningFields(templates).entries) {
+        days.putIfAbsent(key, value.key.toLowerCase);
+      }
+    }
+    return (headings: headings, days: days);
+  }
 
   /// The scenes of [project], and of the ones that are part of it, by the path
   /// of each note they name.
   Future<Map<String, List<TypedNote>>> scenesByNoteOf(Project project) =>
-      _scenes[project.folder] ??= _readScenes(project);
+      _scenes[project.folder] ??= _namingIn(project).then(
+        (named) => {
+          for (final MapEntry(:key, :value) in named.entries)
+            if ([
+                  for (final note in value)
+                    if (note.type == sceneNoteType) note,
+                ]
+                case final scenes when scenes.isNotEmpty)
+              key: scenes,
+        },
+      );
+
+  Future<Map<String, List<TypedNote>>> _namingIn(Project project) =>
+      _naming[project.folder] ??= _readNaming(project);
 
   /// Where the scenes of [project] are in its Manuscript, by path (#1617).
   Future<Map<String, ScenePlace>> placesOf(Project project) =>
@@ -237,11 +315,15 @@ final class ProjectsState extends ChangeNotifier {
     }
   }
 
-  Future<Map<String, List<TypedNote>>> _readScenes(Project project) async {
+  Future<Map<String, List<TypedNote>>> _readNaming(Project project) async {
     final links = await session.linkSource;
     if (links == null) return const {};
-    return await scenesByNote([
-      for (final it in _series.withParts(project)) ...await notesOf(it),
+    return await notesByNamed([
+      for (final it in _series.withParts(project))
+        for (final note in await notesOf(it))
+          // A project and its book name their notes in words of their own.
+          if (note.type != projectNoteType && note.type != manuscriptNoteType)
+            note,
     ], links);
   }
 

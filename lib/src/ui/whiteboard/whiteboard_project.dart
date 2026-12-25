@@ -43,7 +43,7 @@ final class WhiteboardProject extends ChangeNotifier {
   Map<String, TypedNote> _notes = const {};
   Map<String, List<ProjectField>> _shown = const {};
   Map<String, ScenePlace> _places = const {};
-  Map<String, int> _scenes = const {};
+  Map<String, List<(String, int)>> _happening = const {};
   StoryCalendar _calendar = const StoryCalendar.real();
   Future<void>? _reading;
   int _asked = 0;
@@ -93,7 +93,7 @@ final class WhiteboardProject extends ChangeNotifier {
     final notes = await state.offeredIn(project);
     final templates = await state.templatesOf(project);
     final places = await state.placesOf(project);
-    final scenes = await state.scenesByNoteOf(project);
+    final happening = await state.happeningTo(project);
     final calendars = await state.calendarsOf(project);
     if (_disposed || asked != _asked) return;
     _project = project;
@@ -108,9 +108,7 @@ final class WhiteboardProject extends ChangeNotifier {
     };
     _places = places;
     _calendar = calendars.main;
-    _scenes = {
-      for (final MapEntry(:key, :value) in scenes.entries) key: value.length,
-    };
+    _happening = happening;
     _groups = [
       for (final section in projectSections(project, templates, scenes: true))
         if ([
@@ -137,13 +135,13 @@ final class WhiteboardProject extends ChangeNotifier {
   TypedNote? noteAt(String path) => _notes[path];
 
   /// What a card says of the note at [path]: where a scene is in the book, the
-  /// fields its type shows on whiteboards, and the scenes that name it. Null
+  /// fields its type shows on whiteboards, and how much of what
+  /// happens names it. Null
   /// for a note that is not the project's.
   List<WhiteboardNoteField>? fieldsOf(String path) {
     final note = _notes[path];
     if (note == null) return null;
     final place = _places[path];
-    final scenes = _scenes[path] ?? 0;
     return [
       if (place != null)
         (
@@ -159,8 +157,9 @@ final class WhiteboardProject extends ChangeNotifier {
             ]
             case final values when values.isNotEmpty)
           (name: field.label, value: values.join(', ')),
-      if (scenes > 0 && note.type != sceneNoteType)
-        (name: AppStrings.novelScenes, value: '$scenes'),
+      for (final (heading, count)
+          in _happening[path] ?? const <(String, int)>[])
+        (name: heading, value: '$count'),
     ];
   }
 

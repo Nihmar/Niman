@@ -425,7 +425,7 @@ home: by the sea
       expect(key('note-sheet-beside'), findsOneWidget);
       expect(key('frontmatter-fields'), findsNothing);
       // The scene that is told from her side.
-      expect(key('sheet-scene-Arrival.md'), findsOneWidget);
+      expect(key('sheet-named-by-Arrival.md'), findsOneWidget);
       expect(find.text('16 Frost'), findsOneWidget);
 
       await tap(tester, 'sheet-pick-home');

@@ -16,6 +16,7 @@ import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart' show wholeLinkOf;
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/ui/note_frontmatter_head.dart';
 import 'package:niman/src/ui/pointer_density.dart';
@@ -91,7 +92,7 @@ final class WhiteboardCardFields extends StatefulWidget {
 
 final class _WhiteboardCardFieldsState extends State<WhiteboardCardFields> {
   String? _head;
-  List<TypedNote> _scenes = const [];
+  List<NamingNotes> _naming = const [];
   bool _gone = false;
 
   /// The edits, one after another: each is made on the text the one before
@@ -115,12 +116,12 @@ final class _WhiteboardCardFieldsState extends State<WhiteboardCardFields> {
     } on Object {
       head = null;
     }
-    final scenes = await sheets.state.scenesOf(widget.note.project, _path);
+    final naming = await sheets.state.namingOf(widget.note.project, _path);
     if (!mounted) return;
     setState(() {
       _head = head;
       _gone = head == null;
-      _scenes = scenes;
+      _naming = naming;
     });
   }
 
@@ -235,10 +236,10 @@ final class _WhiteboardCardFieldsState extends State<WhiteboardCardFields> {
               builder: (context, calendars) => NoteSheetForm(
                 head: head,
                 fields: widget.note.declaration.fields,
-                scenes: _scenes,
+                naming: _naming,
                 bookOf: (path) =>
                     sheets.state.bookOf(widget.note.project, path),
-                onOpenScene: (path) {
+                onOpenNote: (path) {
                   Navigator.pop(context);
                   sheets.openNote(path);
                 },

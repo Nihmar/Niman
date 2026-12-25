@@ -102,7 +102,8 @@ void main() {
   test('a character of the series is in the scenes of every book', () async {
     await library(cycle());
     Future<List<String>> scenes(String name, String path) async => [
-      for (final scene in await state.scenesOf(project(name), path)) scene.name,
+      for (final group in await state.namingOf(project(name), path))
+        for (final note in group.notes) note.name,
     ];
     expect(await scenes('Cycle', 'Cycle/Ilde.md'), ['Draft', 'Storm', 'Fog']);
     expect(await scenes('Tides', 'Cycle/Ilde.md'), ['Fog']);

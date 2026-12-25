@@ -33,11 +33,12 @@ Map<String, String> kindHeadings(
   List<ProjectTemplate> templates,
 ) {
   final names = kindNames(templates);
-  return {
+  final headings = {
     for (final section in projectSections(project, templates, scenes: true))
       for (final kind in section.kinds)
         kind: section.kinds.length == 1 ? section.name : names[kind]!,
   };
+  return {...headings, ...names, ...headings};
 }
 
 /// The fields the kinds of [templates] show on a timeline, by kind.

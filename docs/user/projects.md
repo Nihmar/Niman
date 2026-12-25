@@ -249,8 +249,9 @@ labels, in the order of the template.
   text.
 - **The properties the type says nothing of** are under the fields, with
   **Add property**. Nothing the note says is hidden.
-- **The scenes** that name the note in a property — a character's point of view,
-  a place — are listed at the end, with their *when*. A press opens one.
+- **The notes that name it** in a property are listed at the end, kind by kind,
+  what happens with its day: for a place the scenes and the events there, and who
+  lives in it. A press opens one.
 
 A change writes that property and nothing else in the note, and undo takes it
 back. **Settings → Editor** has the switches of the properties panel
