@@ -72,6 +72,59 @@ void main() {
     expect(read('a.md'), 'version 19');
   });
 
+  group('rewrite (#1647)', () {
+    Future<String> readNote(String rel) async => read(rel);
+
+    test('an edit saved while the text is changed is kept', () async {
+      await writer.save('a.md', 'one old');
+      final edited = Completer<void>();
+      final saved = await writer.rewrite('a.md', (text) async {
+        if (!edited.isCompleted) {
+          await writer.save('a.md', 'one two old');
+          edited.complete();
+        }
+        return text.replaceAll('old', 'new');
+      }, read: readNote);
+      expect(edited.isCompleted, isTrue);
+      expect(saved, isNotNull);
+      expect(read('a.md'), 'one two new');
+    });
+
+    test('so is what another program wrote', () async {
+      await writer.save('a.md', 'one old');
+      var tries = 0;
+      await writer.rewrite('a.md', (text) {
+        if (tries++ == 0) {
+          File(p.join(root.path, 'a.md')).writeAsStringSync('out old');
+        }
+        return text.replaceAll('old', 'new');
+      }, read: readNote);
+      expect(tries, 2);
+      expect(read('a.md'), 'out new');
+    });
+
+    test('a text with nothing to change is not written', () async {
+      await writer.save('a.md', 'text');
+      expect(await writer.rewrite('a.md', (_) => null, read: readNote), isNull);
+      expect(await writer.rewrite('a.md', (t) => t, read: readNote), isNull);
+      expect(read('a.md'), 'text');
+    });
+
+    test('a note that changes under every try keeps its last save', () async {
+      await writer.save('a.md', 'save 0');
+      var tries = 0;
+      await expectLater(
+        writer.rewrite('a.md', (text) async {
+          await writer.save('a.md', 'save ${++tries}');
+          return 'rewritten';
+        }, read: readNote),
+        throwsStateError,
+      );
+      expect(tries, NoteWriter.rewriteTries);
+      expect(read('a.md'), 'save $tries');
+    });
+  });
+
   group('tidy', () {
     test('tidies the note as its last save left it', () async {
       await writer.save('a.md', '#  Heading   \n\n\n\ntext  ');

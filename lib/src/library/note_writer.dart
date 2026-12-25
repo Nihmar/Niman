@@ -183,6 +183,55 @@ final class NoteWriter {
     return run;
   }
 
+  /// How many times [rewrite] starts over on a note that keeps changing.
+  static const int rewriteTries = 5;
+
+  /// Replaces the text of the note at [path] with what [change] makes of it;
+  /// null from [change], or the same text, leaves the note as it is, and the
+  /// answer is then null. [read] answers the note's text.
+  ///
+  /// [change] runs outside the note's turn, so it may take its time and wait
+  /// on a save of the note. In the turn the text is read again: when it is not
+  /// the one [change] was given, somebody saved the note meanwhile — the
+  /// editor, another program — and [change] is asked again about the new text
+  /// rather than the edit written over (#1647). A write from outside that
+  /// lands after that second read is kept in the history, as a save's
+  /// `expected` does.
+  ///
+  /// Throws what [read] and [change] throw, [NoteGoneException] when the file
+  /// goes before the write, and a [StateError] when the note changed under each
+  /// of [rewriteTries] tries: it is then as its last save left it.
+  Future<NoteSaveResult?> rewrite(
+    String path,
+    FutureOr<String?> Function(String text) change, {
+    required Future<String> Function(String path) read,
+    HistoryReason? forced,
+  }) async {
+    for (var tried = 0; tried < rewriteTries; tried++) {
+      final text = await read(path);
+      final next = await change(text);
+      if (next == null || next == text) return null;
+      final saved = await _inTurn(path, () async {
+        // Stamped before the read: a write between the two is then told by
+        // the text or by the stamp.
+        final seen = await DiskStamp.ofAsync(p.join(root, path));
+        if (await read(path) != text) return null;
+        return await _write(
+          path,
+          next,
+          null,
+          forced,
+          Stopwatch()..start(),
+          expected: seen,
+          mustExist: true,
+        );
+      });
+      if (saved != null) return saved;
+      _log.info('"$path" was saved while it was rewritten: once more');
+    }
+    throw StateError('"$path" kept changing while it was rewritten');
+  }
+
   /// Tidies the note at [path] (`formatMarkdown`), in its turn among its
   /// saves; answers whether the note changed. [rules] are the #72 rules to
   /// apply; null applies them all.

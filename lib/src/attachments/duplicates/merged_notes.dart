@@ -79,31 +79,36 @@ final class MergedNotes {
   }) => _each(paths, onProgress, (path) async {
     try {
       await flushOpen?.call();
-      final text = await readNote(path);
-      final next = isWhiteboardPath(path)
-          ? await KeptInWhiteboard(
-              instead,
-              resolver: resolver,
-              root: root,
-            ).rewrite(text, from: path)
-          : await instead.rewrite(text, from: path);
-      if (next == null) {
-        _log.warning('a link of "$path" cannot name "${instead.kept}"');
-        return;
-      }
-      if (next.text == text) return;
-      final saved = await writer.save(
+      late Set<String> named;
+      late TextBefore before;
+      final saved = await writer.rewrite(
         path,
-        next.text,
+        (text) async {
+          final next = isWhiteboardPath(path)
+              ? await KeptInWhiteboard(
+                  instead,
+                  resolver: resolver,
+                  root: root,
+                ).rewrite(text, from: path)
+              : await instead.rewrite(text, from: path);
+          if (next == null) {
+            _log.warning('a link of "$path" cannot name "${instead.kept}"');
+            return null;
+          }
+          named = next.named;
+          before = TextBefore.of(text, next.text);
+          return next.text;
+        },
+        read: readNote,
         forced: HistoryReason.replace,
-        mustExist: true,
       );
+      if (saved == null) return;
       hint(path, SyncOpKind.changed);
       _done.add((
         path: path,
-        named: next.named,
-        digest: saved?.stamp?.digest,
-        before: TextBefore.of(text, next.text),
+        named: named,
+        digest: saved.stamp?.digest,
+        before: before,
       ));
     } on Object catch (error) {
       _log.warning('could not rewrite the links of "$path": $error');
@@ -137,17 +142,15 @@ final class MergedNotes {
   ) async {
     if (!there.containsAll(note.named)) return false;
     await flushOpen?.call();
-    if (await fileDigestOf(p.join(root, note.path)) != note.digest) {
-      return false;
-    }
-    final before = note.before.from(await readNote(note.path));
-    if (before == null) return false;
-    await writer.save(
+    final saved = await writer.rewrite(
       note.path,
-      before,
+      (text) async => await fileDigestOf(p.join(root, note.path)) == note.digest
+          ? note.before.from(text)
+          : null,
+      read: readNote,
       forced: HistoryReason.restore,
-      mustExist: true,
     );
+    if (saved == null) return false;
     hint(note.path, SyncOpKind.changed);
     return true;
   }

@@ -438,8 +438,7 @@ final class NoteRelocator {
       isDir: isDir,
     );
     final followed = links.followed;
-    Future<String?> rewritten(String oldReferrer, String path) async {
-      final text = await readNote(path);
+    String? rewritten(String oldReferrer, String path, String text) {
       final String? next;
       if (isWhiteboardPath(path)) {
         next = rewriteWhiteboardMovedLinks(
@@ -483,9 +482,12 @@ final class NoteRelocator {
               // take seconds, and the open one may be typed into meanwhile
               // (#913).
               await _flush(flushOpen);
-              final next = await rewritten(oldReferrer, path);
-              if (next == null) continue;
-              await writer.save(path, next);
+              final saved = await writer.rewrite(
+                path,
+                (text) => rewritten(oldReferrer, path, text),
+                read: readNote,
+              );
+              if (saved == null) continue;
               hint(path, SyncOpKind.changed);
               updated++;
             } on Object catch (error) {
@@ -518,7 +520,8 @@ final class NoteRelocator {
       var changing = 0;
       for (final (oldReferrer, path) in targets) {
         try {
-          if (await rewritten(oldReferrer, path) != null) changing++;
+          final text = await readNote(path);
+          if (rewritten(oldReferrer, path, text) != null) changing++;
         } on Object catch (error) {
           const AppLogger(name: 'links')
               .warning('could not read links in "$path": $error');
