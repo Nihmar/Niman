@@ -6442,6 +6442,10 @@ final class CroatianStrings extends Strings {
   @override
   String get projectTypeResearchAbout => 'Pitanja, izvori, pokusi i nacrti';
   @override
+  String get thesisType => 'Završni rad';
+  @override
+  String get projectTypeThesisAbout => 'Pitanja, izvori, pokusi i rukopis';
+  @override
   String get softwareType => 'Softver';
   @override
   String get projectTypeSoftwareAbout => 'Odluke, verzije, poslovi i problemi';
@@ -6642,8 +6646,6 @@ final class CroatianStrings extends Strings {
   @override
   String get manuscriptList => 'Popis';
   @override
-  String get manuscriptFilter => 'Filtriraj prizore';
-  @override
   String get manuscriptOrder => 'Poredaj po';
   @override
   String get manuscriptGroup => 'Grupiraj po';
@@ -6654,10 +6656,6 @@ final class CroatianStrings extends Strings {
   @override
   String get manuscriptWords => 'Riječi';
   @override
-  String get manuscriptAddScene => 'Dodaj prizor';
-  @override
-  String get manuscriptSceneHint => 'Naslov prizora';
-  @override
   String get manuscriptAddChapter => 'Dodaj poglavlje';
   @override
   String get manuscriptChapterHint => 'Naslov poglavlja';
@@ -6666,10 +6664,10 @@ final class CroatianStrings extends Strings {
   @override
   String get manuscriptTakeOut => 'Izvadi iz knjige';
   @override
-  String get manuscriptNotPlaced => 'Neraspoređeni';
+  String get manuscriptNotPlaced => 'Neraspoređene';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Prizori projekta koje ne navodi nijedno poglavlje';
+      'Bilješke projekta koje ne navodi nijedno poglavlje';
   @override
   String get showManuscriptTooltip => 'Prikaži rukopis';
   @override
@@ -6681,7 +6679,7 @@ final class CroatianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Obična napomena';
   @override
-  String get whiteboardLayOutScenes => 'Rasporedi prizore po poglavljima';
+  String get whiteboardLayOutScenes => 'Rasporedi po poglavljima';
   @override
   String get overviewLast => 'Nastavi odavde';
   @override
@@ -6725,13 +6723,13 @@ final class CroatianStrings extends Strings {
   @override
   String get overviewMisplaced => 'Dio samog sebe ili projekta kojeg nema';
   @override
-  String get overviewLoose => 'Prizori izvan poglavlja';
+  String get overviewLoose => 'Bilješke izvan poglavlja';
   @override
   String get overviewAlone => 'Likovi bez prizora';
   @override
-  String get manuscriptSceneTitles => 'Naslovi prizora';
+  String get manuscriptSceneTitles => 'Naslovi bilješki';
   @override
-  String get manuscriptGone => 'Prizori bez bilješke';
+  String get manuscriptGone => 'Bilješke kojih više nema';
   @override
   String get storyRealCalendar => 'Stvarni kalendar';
   @override

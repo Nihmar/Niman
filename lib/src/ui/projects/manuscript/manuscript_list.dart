@@ -169,7 +169,7 @@ final class ManuscriptList extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: _cells(
         number: head(const ByBook(), '#', 'book'),
-        name: head(const ByName(), AppStrings.novelScene, 'name'),
+        name: head(const ByName(), AppStrings.captureTitleField, 'name'),
         chapter: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Text(AppStrings.manuscriptChapter, style: _muted(context)),
@@ -393,13 +393,13 @@ final class ManuscriptList extends StatelessWidget {
             IconButton(
               key: Key('manuscript-add-scene-${chapter.index}'),
               icon: const Icon(Icons.add),
-              tooltip: AppStrings.manuscriptAddScene,
+              tooltip: AppStrings.newNoteTitle,
               onPressed: actions.project == null
                   ? null
                   : () => unawaited(
                       _ask(
                         context,
-                        AppStrings.manuscriptSceneHint,
+                        AppStrings.captureTitleField,
                         (title) => unawaited(
                           actions.addScene(context, chapter.index, title),
                         ),

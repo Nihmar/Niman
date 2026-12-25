@@ -457,6 +457,33 @@ void main() {
     );
 
     test(
+      'of a thesis',
+      () => expectOverview(
+        () => AppStrings.thesisType,
+        () => {
+          'How': 'question\nstatus: "${AppStrings.researchPartly}"',
+          'Reed': 'source\nquestions: ["[[How]]"]',
+          'First':
+              'experiment\nwhen: 2026-10-05\nquestions: ["[[How]]"]\n'
+              'status: "${AppStrings.kanbanColumnDoing}"',
+          'Method': 'scene\ndue: 2026-12-01',
+          'Preface': 'scene\ndue: 2026-11-01',
+        },
+        () => [
+          <String>[],
+          <String>[],
+          ['How'],
+          ['First'],
+          ['Preface', 'Method'],
+          ['${AppStrings.researchToRead}: 1'],
+          <String>[],
+          <String>[],
+          <String>[],
+        ],
+      ),
+    );
+
+    test(
       'of a software (#1604)',
       () => expectOverview(
         () => AppStrings.softwareType,

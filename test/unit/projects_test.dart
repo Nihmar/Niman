@@ -190,7 +190,11 @@ void main() {
           final written = templates();
           expect(
             written,
-            hasLength(type == AppStrings.novelType ? 7 : 5),
+            hasLength(switch (type) {
+              _ when type == AppStrings.novelType => 7,
+              _ when type == AppStrings.thesisType => 6,
+              _ => 5,
+            }),
             reason: '$language $type: two names alike',
           );
           for (final MapEntry(key: name, value: text) in written.entries) {
@@ -199,7 +203,8 @@ void main() {
             expect(read.error, isNull, reason: where);
             expect(read.mistakes, isEmpty, reason: where);
             expect(checkTemplateSyntax(text), isEmpty, reason: where);
-            if (type != AppStrings.novelType && read.type != 'project' ||
+            if (type != AppStrings.novelType &&
+                    !ownNoteKinds.contains(read.type) ||
                 projectNoteKinds.contains(read.type)) {
               expect(read.usable, isTrue, reason: where);
             }

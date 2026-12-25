@@ -6442,6 +6442,11 @@ final class UkrainianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Питання, джерела, експерименти та чернетки';
   @override
+  String get thesisType => 'Дипломна робота';
+  @override
+  String get projectTypeThesisAbout =>
+      'Питання, джерела, експерименти та рукопис';
+  @override
   String get softwareType => 'Програма';
   @override
   String get projectTypeSoftwareAbout => 'Рішення, версії, роботи та проблеми';
@@ -6642,8 +6647,6 @@ final class UkrainianStrings extends Strings {
   @override
   String get manuscriptList => 'Список';
   @override
-  String get manuscriptFilter => 'Фільтрувати сцени';
-  @override
   String get manuscriptOrder => 'Упорядкувати за';
   @override
   String get manuscriptGroup => 'Групувати за';
@@ -6653,10 +6656,6 @@ final class UkrainianStrings extends Strings {
   String get manuscriptChapter => 'Розділ';
   @override
   String get manuscriptWords => 'Слова';
-  @override
-  String get manuscriptAddScene => 'Додати сцену';
-  @override
-  String get manuscriptSceneHint => 'Назва сцени';
   @override
   String get manuscriptAddChapter => 'Додати розділ';
   @override
@@ -6669,7 +6668,7 @@ final class UkrainianStrings extends Strings {
   String get manuscriptNotPlaced => 'Не розміщені';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Сцени проєкту, яких не називає жоден розділ';
+      'Нотатки проєкту, яких не називає жоден розділ';
   @override
   String get showManuscriptTooltip => 'Показати рукопис';
   @override
@@ -6681,7 +6680,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Звичайна нотатка';
   @override
-  String get whiteboardLayOutScenes => 'Розкласти сцени за розділами';
+  String get whiteboardLayOutScenes => 'Розкласти за розділами';
   @override
   String get overviewLast => 'Продовжити звідси';
   @override
@@ -6726,13 +6725,13 @@ final class UkrainianStrings extends Strings {
   String get overviewMisplaced =>
       'Частина самого себе або проєкту, якого немає';
   @override
-  String get overviewLoose => 'Сцени поза розділами';
+  String get overviewLoose => 'Нотатки поза розділами';
   @override
   String get overviewAlone => 'Персонажі без сцен';
   @override
-  String get manuscriptSceneTitles => 'Назви сцен';
+  String get manuscriptSceneTitles => 'Назви нотаток';
   @override
-  String get manuscriptGone => 'Сцени без нотатки';
+  String get manuscriptGone => 'Нотатки, яких уже немає';
   @override
   String get storyRealCalendar => 'Справжній календар';
   @override

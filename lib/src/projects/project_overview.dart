@@ -10,6 +10,7 @@ import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/project_field.dart';
+import 'package:niman/src/projects/project_kinds.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_notes.dart';
@@ -36,6 +37,7 @@ final class ProjectOverview {
     this.chapters = const [],
     this.last,
     this.status,
+    this.scenesName = '',
     this.statuses = const [],
     this.characters = const [],
     this.loose = const [],
@@ -75,6 +77,9 @@ final class ProjectOverview {
   /// The field the scenes are counted by: the first the type declares with a
   /// list to choose from; null for a type without one.
   final ProjectField? status;
+
+  /// What the scenes are called together, in the type's words.
+  final String scenesName;
 
   /// How many scenes have each value of [status], in the order of its list;
   /// then the values that are not in it, and the scenes without one, as ''.
@@ -135,8 +140,9 @@ Future<ProjectOverview> readProjectOverview(
     scenes,
   );
   final inBook = {for (final note in placed.values) ?note?.note.path};
+  final templates = await state.templatesOf(project);
   final status = [
-    for (final template in await state.templatesOf(project))
+    for (final template in templates)
       if (template.type == sceneNoteType) ...template.declaration.fields,
   ].where((field) => field.choices.isNotEmpty).firstOrNull;
   final counts = <String, int>{
@@ -190,6 +196,7 @@ Future<ProjectOverview> readProjectOverview(
     chapters: chapters,
     last: await _lastOf(state, project, scenes),
     status: status,
+    scenesName: kindHeadings(project, templates)[sceneNoteType] ?? '',
     statuses: [
       for (final MapEntry(:key, :value) in counts.entries)
         (value: key, count: value),
@@ -208,7 +215,7 @@ Future<ProjectOverview> readProjectOverview(
     outside: {
       for (final (:note, :date, field: _, written: _) in storyDatesOf(
         notes,
-        await state.templatesOf(project),
+        templates,
       ))
         // The main calendar starts where it starts.
         if (note.path != calendars.named)

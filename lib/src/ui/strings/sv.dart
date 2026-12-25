@@ -6399,6 +6399,11 @@ final class SwedishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Frågor, källor, experiment och utkast';
   @override
+  String get thesisType => 'Avhandling';
+  @override
+  String get projectTypeThesisAbout =>
+      'Frågor, källor, experiment och ett manuskript';
+  @override
   String get softwareType => 'Programvara';
   @override
   String get projectTypeSoftwareAbout =>
@@ -6600,8 +6605,6 @@ final class SwedishStrings extends Strings {
   @override
   String get manuscriptList => 'Lista';
   @override
-  String get manuscriptFilter => 'Filtrera scenerna';
-  @override
   String get manuscriptOrder => 'Sortera efter';
   @override
   String get manuscriptGroup => 'Gruppera efter';
@@ -6611,10 +6614,6 @@ final class SwedishStrings extends Strings {
   String get manuscriptChapter => 'Kapitel';
   @override
   String get manuscriptWords => 'Ord';
-  @override
-  String get manuscriptAddScene => 'Lägg till en scen';
-  @override
-  String get manuscriptSceneHint => 'Scenens titel';
   @override
   String get manuscriptAddChapter => 'Lägg till ett kapitel';
   @override
@@ -6627,7 +6626,7 @@ final class SwedishStrings extends Strings {
   String get manuscriptNotPlaced => 'Inte placerade';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Projektets scener som inget kapitel nämner';
+      'Projektets anteckningar som inget kapitel nämner';
   @override
   String get showManuscriptTooltip => 'Visa manuskriptet';
   @override
@@ -6639,7 +6638,7 @@ final class SwedishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Vanlig anteckning';
   @override
-  String get whiteboardLayOutScenes => 'Lägg ut scenerna efter kapitel';
+  String get whiteboardLayOutScenes => 'Lägg ut efter kapitel';
   @override
   String get overviewLast => 'Fortsätt här';
   @override
@@ -6684,13 +6683,13 @@ final class SwedishStrings extends Strings {
   String get overviewMisplaced =>
       'Del av sig självt, eller av ett projekt som inte finns';
   @override
-  String get overviewLoose => 'Scener utanför kapitlen';
+  String get overviewLoose => 'Anteckningar utanför kapitlen';
   @override
   String get overviewAlone => 'Karaktärer utan scen';
   @override
-  String get manuscriptSceneTitles => 'Scentitlar';
+  String get manuscriptSceneTitles => 'Anteckningarnas titlar';
   @override
-  String get manuscriptGone => 'Scener utan anteckning';
+  String get manuscriptGone => 'Anteckningar som inte finns kvar';
   @override
   String get storyRealCalendar => 'Verklig kalender';
   @override

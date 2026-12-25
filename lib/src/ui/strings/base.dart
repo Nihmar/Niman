@@ -3364,6 +3364,10 @@ abstract base class Strings {
   String get researchType;
   String get projectTypeResearchAbout;
 
+  /// The Thesis type: a research whose text is a book.
+  String get thesisType;
+  String get projectTypeThesisAbout;
+
   /// The Software type (#1604): its templates are written in these.
   String get softwareType;
   String get projectTypeSoftwareAbout;
@@ -3477,14 +3481,11 @@ abstract base class Strings {
   /// (#1592).
   String get manuscriptColumns;
   String get manuscriptList;
-  String get manuscriptFilter;
   String get manuscriptOrder;
   String get manuscriptGroup;
   String get manuscriptNoGroup;
   String get manuscriptChapter;
   String get manuscriptWords;
-  String get manuscriptAddScene;
-  String get manuscriptSceneHint;
   String get manuscriptAddChapter;
   String get manuscriptChapterHint;
   String get manuscriptDeleteChapter;

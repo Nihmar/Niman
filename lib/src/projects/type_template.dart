@@ -20,10 +20,13 @@ String typeChoice(List<String> values) {
   '[list, whiteboard]',
 );
 
-/// The text of an Overview: a `view` block of these lines under each title.
-String typeOverview(List<(String title, String lines)> blocks) =>
-    [for (final (title, lines) in blocks) '## $title\n\n```view\n$lines\n```\n']
-        .join('\n');
+/// The text of an Overview: a `view` block of these lines under each title,
+/// and alone where that is empty: the parts of an Overview have heads of their
+/// own.
+String typeOverview(List<(String title, String lines)> blocks) => [
+  for (final (title, lines) in blocks)
+    '${title.isEmpty ? '' : '## $title\n\n'}```view\n$lines\n```\n',
+].join('\n');
 
 /// The text of a note with nothing yet under [titles].
 String typeSections(List<String> titles) =>

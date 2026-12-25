@@ -6488,6 +6488,11 @@ final class RomanianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Întrebări, surse, experimente și ciorne';
   @override
+  String get thesisType => 'Teză';
+  @override
+  String get projectTypeThesisAbout =>
+      'Întrebări, surse, experimente și un manuscris';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout =>
@@ -6689,8 +6694,6 @@ final class RomanianStrings extends Strings {
   @override
   String get manuscriptList => 'Listă';
   @override
-  String get manuscriptFilter => 'Filtrează scenele';
-  @override
   String get manuscriptOrder => 'Ordonează după';
   @override
   String get manuscriptGroup => 'Grupează după';
@@ -6700,10 +6703,6 @@ final class RomanianStrings extends Strings {
   String get manuscriptChapter => 'Capitol';
   @override
   String get manuscriptWords => 'Cuvinte';
-  @override
-  String get manuscriptAddScene => 'Adaugă o scenă';
-  @override
-  String get manuscriptSceneHint => 'Titlul scenei';
   @override
   String get manuscriptAddChapter => 'Adaugă un capitol';
   @override
@@ -6716,7 +6715,7 @@ final class RomanianStrings extends Strings {
   String get manuscriptNotPlaced => 'Neașezate';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Scenele proiectului pe care niciun capitol nu le numește';
+      'Notele proiectului pe care niciun capitol nu le numește';
   @override
   String get showManuscriptTooltip => 'Arată manuscrisul';
   @override
@@ -6728,7 +6727,7 @@ final class RomanianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Notă simplă';
   @override
-  String get whiteboardLayOutScenes => 'Așază scenele pe capitole';
+  String get whiteboardLayOutScenes => 'Așază pe capitole';
   @override
   String get overviewLast => 'Continuă de aici';
   @override
@@ -6773,13 +6772,13 @@ final class RomanianStrings extends Strings {
   String get overviewMisplaced =>
       'Parte din el însuși sau dintr-un proiect care nu există';
   @override
-  String get overviewLoose => 'Scene în niciun capitol';
+  String get overviewLoose => 'Note în niciun capitol';
   @override
   String get overviewAlone => 'Personaje în nicio scenă';
   @override
-  String get manuscriptSceneTitles => 'Titlurile scenelor';
+  String get manuscriptSceneTitles => 'Titlurile notelor';
   @override
-  String get manuscriptGone => 'Scene fără notă';
+  String get manuscriptGone => 'Note care nu mai există';
   @override
   String get storyRealCalendar => 'Calendar real';
   @override

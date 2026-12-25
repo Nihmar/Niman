@@ -6413,6 +6413,11 @@ final class GalicianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Preguntas, fontes, experimentos e borradores';
   @override
+  String get thesisType => 'Tese';
+  @override
+  String get projectTypeThesisAbout =>
+      'Preguntas, fontes, experimentos e un manuscrito';
+  @override
   String get softwareType => 'Software';
   @override
   String get projectTypeSoftwareAbout =>
@@ -6614,8 +6619,6 @@ final class GalicianStrings extends Strings {
   @override
   String get manuscriptList => 'Lista';
   @override
-  String get manuscriptFilter => 'Filtrar as escenas';
-  @override
   String get manuscriptOrder => 'Ordenar por';
   @override
   String get manuscriptGroup => 'Agrupar por';
@@ -6625,10 +6628,6 @@ final class GalicianStrings extends Strings {
   String get manuscriptChapter => 'Capítulo';
   @override
   String get manuscriptWords => 'Palabras';
-  @override
-  String get manuscriptAddScene => 'Engadir unha escena';
-  @override
-  String get manuscriptSceneHint => 'Título da escena';
   @override
   String get manuscriptAddChapter => 'Engadir un capítulo';
   @override
@@ -6641,7 +6640,7 @@ final class GalicianStrings extends Strings {
   String get manuscriptNotPlaced => 'Sen colocar';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Escenas do proxecto que ningún capítulo nomea';
+      'Notas do proxecto que ningún capítulo nomea';
   @override
   String get showManuscriptTooltip => 'Amosar o manuscrito';
   @override
@@ -6653,7 +6652,7 @@ final class GalicianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Nota simple';
   @override
-  String get whiteboardLayOutScenes => 'Dispoñer as escenas por capítulo';
+  String get whiteboardLayOutScenes => 'Dispoñer por capítulo';
   @override
   String get overviewLast => 'Seguir desde aquí';
   @override
@@ -6698,13 +6697,13 @@ final class GalicianStrings extends Strings {
   String get overviewMisplaced =>
       'Parte de si mesmo, ou dun proxecto que non existe';
   @override
-  String get overviewLoose => 'Escenas sen capítulo';
+  String get overviewLoose => 'Notas sen capítulo';
   @override
   String get overviewAlone => 'Personaxes sen escena';
   @override
-  String get manuscriptSceneTitles => 'Títulos das escenas';
+  String get manuscriptSceneTitles => 'Títulos das notas';
   @override
-  String get manuscriptGone => 'Escenas sen nota';
+  String get manuscriptGone => 'Notas que xa non están';
   @override
   String get storyRealCalendar => 'Calendario real';
   @override

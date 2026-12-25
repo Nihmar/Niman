@@ -6495,6 +6495,11 @@ final class PolishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Pytania, źródła, eksperymenty i szkice';
   @override
+  String get thesisType => 'Praca dyplomowa';
+  @override
+  String get projectTypeThesisAbout =>
+      'Pytania, źródła, eksperymenty i rękopis';
+  @override
   String get softwareType => 'Oprogramowanie';
   @override
   String get projectTypeSoftwareAbout => 'Decyzje, wersje, prace i problemy';
@@ -6695,8 +6700,6 @@ final class PolishStrings extends Strings {
   @override
   String get manuscriptList => 'Lista';
   @override
-  String get manuscriptFilter => 'Filtruj sceny';
-  @override
   String get manuscriptOrder => 'Sortuj według';
   @override
   String get manuscriptGroup => 'Grupuj według';
@@ -6706,10 +6709,6 @@ final class PolishStrings extends Strings {
   String get manuscriptChapter => 'Rozdział';
   @override
   String get manuscriptWords => 'Słowa';
-  @override
-  String get manuscriptAddScene => 'Dodaj scenę';
-  @override
-  String get manuscriptSceneHint => 'Tytuł sceny';
   @override
   String get manuscriptAddChapter => 'Dodaj rozdział';
   @override
@@ -6722,7 +6721,7 @@ final class PolishStrings extends Strings {
   String get manuscriptNotPlaced => 'Nieumieszczone';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Sceny projektu, których nie wymienia żaden rozdział';
+      'Notatki projektu, których nie wymienia żaden rozdział';
   @override
   String get showManuscriptTooltip => 'Pokaż rękopis';
   @override
@@ -6734,7 +6733,7 @@ final class PolishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Zwykła notatka';
   @override
-  String get whiteboardLayOutScenes => 'Rozłóż sceny według rozdziałów';
+  String get whiteboardLayOutScenes => 'Rozłóż według rozdziałów';
   @override
   String get overviewLast => 'Kontynuuj stąd';
   @override
@@ -6779,13 +6778,13 @@ final class PolishStrings extends Strings {
   String get overviewMisplaced =>
       'Część samego siebie albo projektu, którego nie ma';
   @override
-  String get overviewLoose => 'Sceny poza rozdziałami';
+  String get overviewLoose => 'Notatki poza rozdziałami';
   @override
   String get overviewAlone => 'Postacie bez sceny';
   @override
-  String get manuscriptSceneTitles => 'Tytuły scen';
+  String get manuscriptSceneTitles => 'Tytuły notatek';
   @override
-  String get manuscriptGone => 'Sceny bez notatki';
+  String get manuscriptGone => 'Notatki, których już nie ma';
   @override
   String get storyRealCalendar => 'Prawdziwy kalendarz';
   @override

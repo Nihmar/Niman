@@ -3043,6 +3043,8 @@ final class AppStrings {
   static String get projectTypeCourseAbout => _s.projectTypeCourseAbout;
   static String get researchType => _s.researchType;
   static String get projectTypeResearchAbout => _s.projectTypeResearchAbout;
+  static String get thesisType => _s.thesisType;
+  static String get projectTypeThesisAbout => _s.projectTypeThesisAbout;
   static String get softwareType => _s.softwareType;
   static String get projectTypeSoftwareAbout => _s.projectTypeSoftwareAbout;
   static String get softwareBody => _s.softwareBody;
@@ -3142,14 +3144,11 @@ final class AppStrings {
   static String get sheetOpenTemplate => _s.sheetOpenTemplate;
   static String get manuscriptColumns => _s.manuscriptColumns;
   static String get manuscriptList => _s.manuscriptList;
-  static String get manuscriptFilter => _s.manuscriptFilter;
   static String get manuscriptOrder => _s.manuscriptOrder;
   static String get manuscriptGroup => _s.manuscriptGroup;
   static String get manuscriptNoGroup => _s.manuscriptNoGroup;
   static String get manuscriptChapter => _s.manuscriptChapter;
   static String get manuscriptWords => _s.manuscriptWords;
-  static String get manuscriptAddScene => _s.manuscriptAddScene;
-  static String get manuscriptSceneHint => _s.manuscriptSceneHint;
   static String get manuscriptAddChapter => _s.manuscriptAddChapter;
   static String get manuscriptChapterHint => _s.manuscriptChapterHint;
   static String get manuscriptDeleteChapter => _s.manuscriptDeleteChapter;

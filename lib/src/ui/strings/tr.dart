@@ -6287,6 +6287,11 @@ final class TurkishStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Sorular, kaynaklar, deneyler ve taslaklar';
   @override
+  String get thesisType => 'Tez';
+  @override
+  String get projectTypeThesisAbout =>
+      'Sorular, kaynaklar, deneyler ve bir taslak metin';
+  @override
   String get softwareType => 'Yazılım';
   @override
   String get projectTypeSoftwareAbout =>
@@ -6488,8 +6493,6 @@ final class TurkishStrings extends Strings {
   @override
   String get manuscriptList => 'Liste';
   @override
-  String get manuscriptFilter => 'Sahneleri süz';
-  @override
   String get manuscriptOrder => 'Sıralama ölçütü';
   @override
   String get manuscriptGroup => 'Gruplama ölçütü';
@@ -6499,10 +6502,6 @@ final class TurkishStrings extends Strings {
   String get manuscriptChapter => 'Bölüm';
   @override
   String get manuscriptWords => 'Sözcükler';
-  @override
-  String get manuscriptAddScene => 'Sahne ekle';
-  @override
-  String get manuscriptSceneHint => 'Sahne başlığı';
   @override
   String get manuscriptAddChapter => 'Bölüm ekle';
   @override
@@ -6515,7 +6514,7 @@ final class TurkishStrings extends Strings {
   String get manuscriptNotPlaced => 'Yerleştirilmemiş';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Projenin hiçbir bölümde geçmeyen sahneleri';
+      'Projenin hiçbir bölümde geçmeyen notları';
   @override
   String get showManuscriptTooltip => 'Taslak metni göster';
   @override
@@ -6527,7 +6526,7 @@ final class TurkishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Düz not';
   @override
-  String get whiteboardLayOutScenes => 'Sahneleri bölümlere göre yerleştir';
+  String get whiteboardLayOutScenes => 'Bölümlere göre yerleştir';
   @override
   String get overviewLast => 'Buradan devam et';
   @override
@@ -6572,13 +6571,13 @@ final class TurkishStrings extends Strings {
   String get overviewMisplaced =>
       'Kendisinin ya da olmayan bir projenin parçası';
   @override
-  String get overviewLoose => 'Bölümü olmayan sahneler';
+  String get overviewLoose => 'Bölümü olmayan notlar';
   @override
   String get overviewAlone => 'Sahnesi olmayan karakterler';
   @override
-  String get manuscriptSceneTitles => 'Sahne başlıkları';
+  String get manuscriptSceneTitles => 'Not başlıkları';
   @override
-  String get manuscriptGone => 'Notu olmayan sahneler';
+  String get manuscriptGone => 'Artık olmayan notlar';
   @override
   String get storyRealCalendar => 'Gerçek takvim';
   @override

@@ -6436,6 +6436,11 @@ final class LithuanianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Klausimai, šaltiniai, eksperimentai ir juodraščiai';
   @override
+  String get thesisType => 'Baigiamasis darbas';
+  @override
+  String get projectTypeThesisAbout =>
+      'Klausimai, šaltiniai, eksperimentai ir rankraštis';
+  @override
   String get softwareType => 'Programinė įranga';
   @override
   String get projectTypeSoftwareAbout =>
@@ -6637,8 +6642,6 @@ final class LithuanianStrings extends Strings {
   @override
   String get manuscriptList => 'Sąrašas';
   @override
-  String get manuscriptFilter => 'Filtruoti scenas';
-  @override
   String get manuscriptOrder => 'Rikiuoti pagal';
   @override
   String get manuscriptGroup => 'Grupuoti pagal';
@@ -6649,10 +6652,6 @@ final class LithuanianStrings extends Strings {
   @override
   String get manuscriptWords => 'Žodžiai';
   @override
-  String get manuscriptAddScene => 'Pridėti sceną';
-  @override
-  String get manuscriptSceneHint => 'Scenos pavadinimas';
-  @override
   String get manuscriptAddChapter => 'Pridėti skyrių';
   @override
   String get manuscriptChapterHint => 'Skyriaus pavadinimas';
@@ -6661,10 +6660,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get manuscriptTakeOut => 'Išimti iš knygos';
   @override
-  String get manuscriptNotPlaced => 'Nepriskirtos';
+  String get manuscriptNotPlaced => 'Nepriskirti';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Projekto scenos, kurių nemini joks skyrius';
+      'Projekto užrašai, kurių nemini joks skyrius';
   @override
   String get showManuscriptTooltip => 'Rodyti rankraštį';
   @override
@@ -6676,7 +6675,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Paprasta pastaba';
   @override
-  String get whiteboardLayOutScenes => 'Išdėstyti scenas pagal skyrius';
+  String get whiteboardLayOutScenes => 'Išdėstyti pagal skyrius';
   @override
   String get overviewLast => 'Tęsti nuo čia';
   @override
@@ -6719,13 +6718,13 @@ final class LithuanianStrings extends Strings {
   @override
   String get overviewMisplaced => 'Savo paties arba nesamo projekto dalis';
   @override
-  String get overviewLoose => 'Scenos be skyriaus';
+  String get overviewLoose => 'Užrašai be skyriaus';
   @override
   String get overviewAlone => 'Veikėjai be scenos';
   @override
-  String get manuscriptSceneTitles => 'Scenų pavadinimai';
+  String get manuscriptSceneTitles => 'Užrašų pavadinimai';
   @override
-  String get manuscriptGone => 'Scenos be užrašo';
+  String get manuscriptGone => 'Užrašai, kurių nebėra';
   @override
   String get storyRealCalendar => 'Tikrasis kalendorius';
   @override

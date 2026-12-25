@@ -251,7 +251,7 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
                 key: const Key('manuscript-filter'),
                 decoration: InputDecoration(
                   isDense: true,
-                  hintText: AppStrings.manuscriptFilter,
+                  hintText: AppStrings.todoFilter,
                   prefixIcon: const Icon(Icons.search, size: 20),
                 ),
                 onChanged: (text) => setState(

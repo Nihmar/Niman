@@ -6375,6 +6375,11 @@ final class IcelandicStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Spurningar, heimildir, tilraunir og drög';
   @override
+  String get thesisType => 'Lokaritgerð';
+  @override
+  String get projectTypeThesisAbout =>
+      'Spurningar, heimildir, tilraunir og handrit';
+  @override
   String get softwareType => 'Hugbúnaður';
   @override
   String get projectTypeSoftwareAbout =>
@@ -6576,8 +6581,6 @@ final class IcelandicStrings extends Strings {
   @override
   String get manuscriptList => 'Listi';
   @override
-  String get manuscriptFilter => 'Sía senurnar';
-  @override
   String get manuscriptOrder => 'Raða eftir';
   @override
   String get manuscriptGroup => 'Flokka eftir';
@@ -6587,10 +6590,6 @@ final class IcelandicStrings extends Strings {
   String get manuscriptChapter => 'Kafli';
   @override
   String get manuscriptWords => 'Orð';
-  @override
-  String get manuscriptAddScene => 'Bæta við senu';
-  @override
-  String get manuscriptSceneHint => 'Titill senunnar';
   @override
   String get manuscriptAddChapter => 'Bæta við kafla';
   @override
@@ -6603,7 +6602,7 @@ final class IcelandicStrings extends Strings {
   String get manuscriptNotPlaced => 'Óraðað';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Senur verkefnisins sem enginn kafli nefnir';
+      'Minnisblöð verkefnisins sem enginn kafli nefnir';
   @override
   String get showManuscriptTooltip => 'Sýna handritið';
   @override
@@ -6615,7 +6614,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Venjulegt minnisblað';
   @override
-  String get whiteboardLayOutScenes => 'Raða senunum eftir köflum';
+  String get whiteboardLayOutScenes => 'Raða eftir köflum';
   @override
   String get overviewLast => 'Halda áfram héðan';
   @override
@@ -6660,13 +6659,13 @@ final class IcelandicStrings extends Strings {
   String get overviewMisplaced =>
       'Hluti af sjálfu sér eða af verkefni sem er ekki til';
   @override
-  String get overviewLoose => 'Senur utan kafla';
+  String get overviewLoose => 'Minnisblöð utan kafla';
   @override
   String get overviewAlone => 'Persónur án senu';
   @override
-  String get manuscriptSceneTitles => 'Heiti sena';
+  String get manuscriptSceneTitles => 'Titlar minnisblaða';
   @override
-  String get manuscriptGone => 'Senur án minnismiða';
+  String get manuscriptGone => 'Minnisblöð sem eru horfin';
   @override
   String get storyRealCalendar => 'Raunverulegt dagatal';
   @override

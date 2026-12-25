@@ -6391,6 +6391,10 @@ final class SlovakStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Otázky, zdroje, experimenty a koncepty';
   @override
+  String get thesisType => 'Záverečná práca';
+  @override
+  String get projectTypeThesisAbout => 'Otázky, zdroje, experimenty a rukopis';
+  @override
   String get softwareType => 'Softvér';
   @override
   String get projectTypeSoftwareAbout =>
@@ -6592,8 +6596,6 @@ final class SlovakStrings extends Strings {
   @override
   String get manuscriptList => 'Zoznam';
   @override
-  String get manuscriptFilter => 'Filtrovať scény';
-  @override
   String get manuscriptOrder => 'Zoradiť podľa';
   @override
   String get manuscriptGroup => 'Zoskupiť podľa';
@@ -6603,10 +6605,6 @@ final class SlovakStrings extends Strings {
   String get manuscriptChapter => 'Kapitola';
   @override
   String get manuscriptWords => 'Slová';
-  @override
-  String get manuscriptAddScene => 'Pridať scénu';
-  @override
-  String get manuscriptSceneHint => 'Názov scény';
   @override
   String get manuscriptAddChapter => 'Pridať kapitolu';
   @override
@@ -6619,7 +6617,7 @@ final class SlovakStrings extends Strings {
   String get manuscriptNotPlaced => 'Nezaradené';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Scény projektu, ktoré žiadna kapitola neuvádza';
+      'Poznámky projektu, ktoré žiadna kapitola neuvádza';
   @override
   String get showManuscriptTooltip => 'Zobraziť rukopis';
   @override
@@ -6631,7 +6629,7 @@ final class SlovakStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Obyčajná poznámka';
   @override
-  String get whiteboardLayOutScenes => 'Rozložiť scény podľa kapitol';
+  String get whiteboardLayOutScenes => 'Rozložiť podľa kapitol';
   @override
   String get overviewLast => 'Pokračovať odtiaľto';
   @override
@@ -6676,13 +6674,13 @@ final class SlovakStrings extends Strings {
   String get overviewMisplaced =>
       'Súčasť seba samého alebo projektu, ktorý neexistuje';
   @override
-  String get overviewLoose => 'Scény mimo kapitol';
+  String get overviewLoose => 'Poznámky mimo kapitol';
   @override
   String get overviewAlone => 'Postavy bez scény';
   @override
-  String get manuscriptSceneTitles => 'Názvy scén';
+  String get manuscriptSceneTitles => 'Názvy poznámok';
   @override
-  String get manuscriptGone => 'Scény bez poznámky';
+  String get manuscriptGone => 'Poznámky, ktoré už nie sú';
   @override
   String get storyRealCalendar => 'Skutočný kalendár';
   @override

@@ -118,8 +118,8 @@ final class ManuscriptDress implements BoardDress {
     String removeColumn,
   })
   get words => (
-    addCard: AppStrings.manuscriptAddScene,
-    cardHint: AppStrings.manuscriptSceneHint,
+    addCard: AppStrings.newNoteTitle,
+    cardHint: AppStrings.captureTitleField,
     removeCard: AppStrings.manuscriptTakeOut,
     addColumn: AppStrings.manuscriptAddChapter,
     columnHint: AppStrings.manuscriptChapterHint,

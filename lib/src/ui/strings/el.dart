@@ -6575,6 +6575,11 @@ final class GreekStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Ερωτήματα, πηγές, πειράματα και προσχέδια';
   @override
+  String get thesisType => 'Διατριβή';
+  @override
+  String get projectTypeThesisAbout =>
+      'Ερωτήματα, πηγές, πειράματα και ένα χειρόγραφο';
+  @override
   String get softwareType => 'Λογισμικό';
   @override
   String get projectTypeSoftwareAbout =>
@@ -6776,8 +6781,6 @@ final class GreekStrings extends Strings {
   @override
   String get manuscriptList => 'Λίστα';
   @override
-  String get manuscriptFilter => 'Φιλτράρισμα σκηνών';
-  @override
   String get manuscriptOrder => 'Ταξινόμηση κατά';
   @override
   String get manuscriptGroup => 'Ομαδοποίηση κατά';
@@ -6787,10 +6790,6 @@ final class GreekStrings extends Strings {
   String get manuscriptChapter => 'Κεφάλαιο';
   @override
   String get manuscriptWords => 'Λέξεις';
-  @override
-  String get manuscriptAddScene => 'Προσθήκη σκηνής';
-  @override
-  String get manuscriptSceneHint => 'Τίτλος σκηνής';
   @override
   String get manuscriptAddChapter => 'Προσθήκη κεφαλαίου';
   @override
@@ -6803,7 +6802,7 @@ final class GreekStrings extends Strings {
   String get manuscriptNotPlaced => 'Χωρίς θέση';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Σκηνές του έργου που δεν αναφέρει κανένα κεφάλαιο';
+      'Σημειώσεις του έργου που δεν αναφέρει κανένα κεφάλαιο';
   @override
   String get showManuscriptTooltip => 'Εμφάνιση χειρογράφου';
   @override
@@ -6815,7 +6814,7 @@ final class GreekStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Απλή σημείωση';
   @override
-  String get whiteboardLayOutScenes => 'Διάταξη των σκηνών ανά κεφάλαιο';
+  String get whiteboardLayOutScenes => 'Διάταξη ανά κεφάλαιο';
   @override
   String get overviewLast => 'Συνέχεια από εδώ';
   @override
@@ -6860,13 +6859,13 @@ final class GreekStrings extends Strings {
   String get overviewMisplaced =>
       'Μέρος του εαυτού του ή έργου που δεν υπάρχει';
   @override
-  String get overviewLoose => 'Σκηνές εκτός κεφαλαίων';
+  String get overviewLoose => 'Σημειώσεις εκτός κεφαλαίων';
   @override
   String get overviewAlone => 'Χαρακτήρες χωρίς σκηνή';
   @override
-  String get manuscriptSceneTitles => 'Τίτλοι σκηνών';
+  String get manuscriptSceneTitles => 'Τίτλοι σημειώσεων';
   @override
-  String get manuscriptGone => 'Σκηνές χωρίς σημείωση';
+  String get manuscriptGone => 'Σημειώσεις που δεν υπάρχουν πια';
   @override
   String get storyRealCalendar => 'Πραγματικό ημερολόγιο';
   @override

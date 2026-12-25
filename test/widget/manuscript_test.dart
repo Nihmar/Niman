@@ -264,7 +264,7 @@ void main() {
     testWidgets('a scene is made with its line, a chapter is added and moved, '
         'and each is one edit', (tester) async {
       await boot(tester);
-      await tester.tap(find.text(AppStrings.manuscriptAddScene).last);
+      await tester.tap(find.text(AppStrings.newNoteTitle).last);
       await settle(tester);
       await tester.enterText(find.byType(TextField).last, 'Fog');
       await tester.testTextInput.receiveAction(TextInputAction.done);

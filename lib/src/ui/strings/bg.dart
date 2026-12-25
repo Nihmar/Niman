@@ -6395,6 +6395,11 @@ final class BulgarianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Въпроси, източници, експерименти и чернови';
   @override
+  String get thesisType => 'Дипломна работа';
+  @override
+  String get projectTypeThesisAbout =>
+      'Въпроси, източници, експерименти и ръкопис';
+  @override
   String get softwareType => 'Софтуер';
   @override
   String get projectTypeSoftwareAbout => 'Решения, версии, работа и проблеми';
@@ -6595,8 +6600,6 @@ final class BulgarianStrings extends Strings {
   @override
   String get manuscriptList => 'Списък';
   @override
-  String get manuscriptFilter => 'Филтриране на сцените';
-  @override
   String get manuscriptOrder => 'Подреждане по';
   @override
   String get manuscriptGroup => 'Групиране по';
@@ -6606,10 +6609,6 @@ final class BulgarianStrings extends Strings {
   String get manuscriptChapter => 'Глава';
   @override
   String get manuscriptWords => 'Думи';
-  @override
-  String get manuscriptAddScene => 'Добавяне на сцена';
-  @override
-  String get manuscriptSceneHint => 'Заглавие на сцената';
   @override
   String get manuscriptAddChapter => 'Добавяне на глава';
   @override
@@ -6622,7 +6621,7 @@ final class BulgarianStrings extends Strings {
   String get manuscriptNotPlaced => 'Неподредени';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Сцени от проекта, които никоя глава не назовава';
+      'Бележки от проекта, които никоя глава не назовава';
   @override
   String get showManuscriptTooltip => 'Покажи ръкописа';
   @override
@@ -6634,7 +6633,7 @@ final class BulgarianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Обикновена бележка';
   @override
-  String get whiteboardLayOutScenes => 'Подреждане на сцените по глави';
+  String get whiteboardLayOutScenes => 'Подреждане по глави';
   @override
   String get overviewLast => 'Продължете оттук';
   @override
@@ -6679,13 +6678,13 @@ final class BulgarianStrings extends Strings {
   String get overviewMisplaced =>
       'Част от себе си или от проект, който го няма';
   @override
-  String get overviewLoose => 'Сцени извън главите';
+  String get overviewLoose => 'Бележки извън главите';
   @override
   String get overviewAlone => 'Герои без сцена';
   @override
-  String get manuscriptSceneTitles => 'Заглавия на сцените';
+  String get manuscriptSceneTitles => 'Заглавия на бележките';
   @override
-  String get manuscriptGone => 'Сцени без бележка';
+  String get manuscriptGone => 'Бележки, които вече ги няма';
   @override
   String get storyRealCalendar => 'Истински календар';
   @override

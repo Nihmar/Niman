@@ -6417,6 +6417,10 @@ final class SerbianStrings extends Strings {
   String get projectTypeResearchAbout =>
       'Питања, извори, експерименти и нацрти';
   @override
+  String get thesisType => 'Завршни рад';
+  @override
+  String get projectTypeThesisAbout => 'Питања, извори, експерименти и рукопис';
+  @override
   String get softwareType => 'Софтвер';
   @override
   String get projectTypeSoftwareAbout => 'Одлуке, верзије, послови и проблеми';
@@ -6617,8 +6621,6 @@ final class SerbianStrings extends Strings {
   @override
   String get manuscriptList => 'Листа';
   @override
-  String get manuscriptFilter => 'Филтрирај сцене';
-  @override
   String get manuscriptOrder => 'Поређај по';
   @override
   String get manuscriptGroup => 'Групиши по';
@@ -6628,10 +6630,6 @@ final class SerbianStrings extends Strings {
   String get manuscriptChapter => 'Поглавље';
   @override
   String get manuscriptWords => 'Речи';
-  @override
-  String get manuscriptAddScene => 'Додај сцену';
-  @override
-  String get manuscriptSceneHint => 'Наслов сцене';
   @override
   String get manuscriptAddChapter => 'Додај поглавље';
   @override
@@ -6644,7 +6642,7 @@ final class SerbianStrings extends Strings {
   String get manuscriptNotPlaced => 'Нераспоређене';
   @override
   String get manuscriptNotPlacedAbout =>
-      'Сцене пројекта које не наводи ниједно поглавље';
+      'Белешке пројекта које не наводи ниједно поглавље';
   @override
   String get showManuscriptTooltip => 'Прикажи рукопис';
   @override
@@ -6656,7 +6654,7 @@ final class SerbianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Обична белешка';
   @override
-  String get whiteboardLayOutScenes => 'Распореди сцене по поглављима';
+  String get whiteboardLayOutScenes => 'Распореди по поглављима';
   @override
   String get overviewLast => 'Настави одавде';
   @override
@@ -6700,13 +6698,13 @@ final class SerbianStrings extends Strings {
   @override
   String get overviewMisplaced => 'Део самог себе или пројекта којег нема';
   @override
-  String get overviewLoose => 'Сцене ван поглавља';
+  String get overviewLoose => 'Белешке ван поглавља';
   @override
   String get overviewAlone => 'Ликови без сцене';
   @override
-  String get manuscriptSceneTitles => 'Наслови сцена';
+  String get manuscriptSceneTitles => 'Наслови бележака';
   @override
-  String get manuscriptGone => 'Сцене без белешке';
+  String get manuscriptGone => 'Белешке којих више нема';
   @override
   String get storyRealCalendar => 'Стварни календар';
   @override

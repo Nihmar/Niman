@@ -40,7 +40,8 @@ ones in a folder of theirs.
 for:
 
 - **the type** — Novel, [Course](#a-course), [Research](#a-research),
-  [Software](#a-software), a [type of yours](#project-types), or *Empty*: the project note and nothing else;
+  [Thesis](#a-thesis), [Software](#a-software), a [type of yours](#project-types),
+  or *Empty*: the project note and nothing else;
 - **the name**, and **the folder** it goes in: the library's projects folder
   (**Settings → Folders and paths → Projects folder**, *Projects* until you
   choose), or another for this one.
@@ -150,10 +151,12 @@ A type is a folder of [templates](templates.md) in `Templates/Projects/`, called
 by its name: `Templates/Projects/Novel/` is the type *Novel*. Each template
 makes one kind of note, the one its own `type:` says.
 
-The **Novel**, [**Course**](#a-course), [**Research**](#a-research) and
-[**Software**](#a-software) types come with the app. Each is copied into the library, in the language in use, when the first project of it is made.
-From then on it is yours: change it, and an update of Niman does not write over
-it.
+The **Novel**, [**Course**](#a-course), [**Research**](#a-research),
+[**Thesis**](#a-thesis) and [**Software**](#a-software) types come with the app.
+Each is copied into the library, in the language in use, when the first project
+of it is made. From then on it is yours: change it, and an update of Niman does
+not write over it.
+
 
 ### A course
 
@@ -203,6 +206,22 @@ the drafts on it.
 
 The [timeline](#the-timeline) has the experiments, from the day they start to the
 one they end, and the days the drafts are due.
+
+### A thesis
+
+A research whose text is a book: a thesis, a dissertation, a long essay.
+
+Its notes are those of [a research](#a-research), and it has a
+[Manuscript](#the-manuscript): the drafts go under its chapters, in the order one
+reads them. What is said below of the scenes is true of the drafts
+here, whose template says `type: scene`.
+
+- **`goal:`** in the project note is the words you aim at, and the Overview has
+  the words written against it, then those of each chapter. After them comes what
+  a research has, and last *To sort out*, with the drafts in no chapter.
+- **The whole** is read and converted as [one book](#reading-and-converting-the-book).
+- **The timeline** is a research's: the experiments and the days the drafts are
+  due.
 
 ### A software
 
@@ -389,7 +408,8 @@ a flashback is a line that crosses the others, and it has a colour of its own:
 `show: timeline`: in a novel, *When* of the scenes and the events. A second date,
 such as the day a character is born, is on it under its own name.
 
-In a type with no Manuscript nothing is told, and there is the one order, that of
+In a type with no Manuscript, or whose scenes have no `when:`, nothing is told,
+and there is the one order, that of
 the days: every kind of note with a date on the timeline is on it alike, on its
 `when:` or else on the first of its dates, under its own name.
 
@@ -481,7 +501,7 @@ moves it and deletes it.
 What a scene says of itself is what its type declares with `show: list` or
 `show: timeline`; the words of each chapter and of the book are added up.
 
-- **Add a scene**, in a chapter, makes the note from the scene template, in the
+- **New note**, in a chapter, makes the note from the scene template, in the
   folder the template names, and its line in the chapter.
 - **Not placed** lists the scenes of the project that no chapter names. Drag one
   into a chapter, or pick the chapter from its **+**.
@@ -507,7 +527,7 @@ file, named as the project. What you read and what you convert are the same text
 - The title, the author, the language and the cover are those of the
   [project note](#the-project-note): the keys are the ones of
   [any book you make](export.md).
-- The names of the scenes are not in the book. The button **Scene titles**, in
+- The names of the scenes are not in the book. The button **Note titles**, in
   *Read*, puts them in, and writes `scene_titles: true` in the Manuscript.
 - A heading inside a scene goes under its chapter; the footnotes of two scenes
   do not mix; pictures and links beside a scene are found from the book.
