@@ -4013,54 +4013,40 @@ final class JapaneseStrings extends Strings {
   String get welcomeNotesTitle => 'ノートはファイルです';
   @override
   String get welcomeNotesBody =>
-      'Niman はあなたのノートを、選んだフォルダのなかの普通の Markdown ファイルとして保ちます。1 つのノートは '
-      '1 つの .md '
-      'ファイルで、アプリが見せるものはすべてそこから作られます。アカウントも、取り戻すための独自形式もありません。';
+      '1 つのノートは、選んだフォルダのなかの 1 つの .md ファ'
+      'イルです。アカウントも独自形式もありません。Niman がなくて'
+      'もあなたのもので、自分のサーバーと同期できます。';
   @override
-  String get welcomeModesTitle => '同じノートを書く 3 つの方法';
+  String get welcomeModesTitle => '好きなように書く';
   @override
   String get welcomeModesBody =>
-      'Markdown のソースを書く、読めるままに書く（ライブエディタ）、あるいは読む。どれを使っても 1 '
-      'つのノートで、ノートごとにもライブラリ全体でも切り替えられます。';
+      '書きながら整った見た目で確かめることも、Markdown のまま'
+      '書くこともできます。[[ で別のノートにリンクし、数式と図は自動'
+      'で描かれます。';
   @override
-  String get welcomeLinksTitle => 'すべてがつながる';
+  String get welcomeKindsTitle => 'ノートはそれだけではない';
   @override
-  String get welcomeLinksBody =>
-      '[[これ]] のような wikilink '
-      'は、入力しながらそのノートを見つけます。タグ、frontmatter、テンプレートは、何度も書く部分をわきにどけます。';
+  String get welcomeKindsBody =>
+      '買い物リスト、ボード、カードの束、プレゼンテーション。変わるのは'
+      '見え方だけで、ファイルはノートのままです。';
   @override
-  String get welcomeFindTitle => 'また見つける';
+  String get welcomeWorkTitle => '大きな仕事に取り組む';
   @override
-  String get welcomeFindBody =>
-      'ライブラリ全体の全文検索、アプリのすべてに届くコマンドパレット、そしてキーひとつ先のクイックノート。';
+  String get welcomeWorkBody =>
+      'プロジェクトは、小説、講座、論文、ソフトウェアをひとつにまとめま'
+      'す。ホワイトボードではノートや画像を並べ、矢印でつなぎます。';
   @override
-  String get welcomeExportTitle => '持ち出せます';
+  String get welcomeReadTitle => '読んで学ぶ';
   @override
-  String get welcomeExportBody =>
-      'ノート 1 つ、あるいはフォルダごと Markdown、HTML、PDF、EPUB '
-      'ブックとして書き出せます。Notion の書き出しを取り込むか、すでにある Obsidian '
-      'の保管庫をそのまま開けます。';
+  String get welcomeReadBody =>
+      'PDF、本、コミックは前回の続きから開きます。ハイライトした部分'
+      'はノートに入り、復習用のカードにもできます。';
   @override
-  String get welcomeTasksTitle => 'タスクとリマインダー';
+  String get welcomeDaysTitle => '毎日を見渡す';
   @override
-  String get welcomeTasksBody =>
-      'ファイルとして持つ todo.txt のリスト — 優先度、プロジェクト、期限 — と、期限が近づくと知らせる rem: '
-      'アラーム。スマホでもデスクトップでも。';
-  @override
-  String get welcomeSyncTitle => 'マシンをまたいで';
-  @override
-  String get welcomeSyncBody =>
-      'ライブラリを WebDAV フォルダ — Nextcloud、ownCloud、NAS — '
-      'に向ければ、編集は双方向に同期し、2 台が同じノートに触れたときは行ごとに統合されます。';
-  @override
-  String get welcomeDeviceTitle => 'この端末の Niman';
-  @override
-  String get welcomeAndroidBody =>
-      'どのアプリからでもテキストやファイルを Niman '
-      'に共有でき、ホーム画面にノートを置き、入力の代わりに音声ノートを録音できます。';
-  @override
-  String get welcomeDesktopBody =>
-      'タブと分割ペイン、システムトレイ、ウィンドウへのドラッグ＆ドロップ、そして Niman を開く .md ファイル。';
+  String get welcomeDaysBody =>
+      '期限とリマインダーのあるタスク、日記に 1 日 1 つのノート、'
+      'カレンダーの予定。ホームには今日必要なものが集まります。';
   @override
   String get welcomeQuestionTitle => 'Markdown を書いたことはありますか？';
   @override
@@ -4145,9 +4131,9 @@ final class JapaneseStrings extends Strings {
       'できます。';
   @override
   String get tourPlacesBody =>
-      'ホーム、ノート、タスク、日記、本、学習が、それぞれの名前で並びます。'
-      'どれかを右クリックするとメニューが開き、ノートの横に開くか、バーから'
-      '非表示にできます。';
+      'ホーム、ノート、タスク、日記、本、学習、プロジェクト、統計が、そ'
+      'れぞれの名前で並びます。どれかを右クリックするとメニューが開き、'
+      'ノートの横に開くか、バーから非表示にできます。';
   @override
   String get tourBarBody => 'よく使う 4 つの場所は、設定 → ナビゲーションで選べます。残りは「その他」の中にあります。';
   @override

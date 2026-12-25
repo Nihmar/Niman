@@ -4488,67 +4488,44 @@ final class CatalanStrings extends Strings {
   String get welcomeNotesTitle => 'Les teves notes són fitxers';
   @override
   String get welcomeNotesBody =>
-      'El Niman guarda les teves notes com a fitxers Markdown '
-      'senzills, a les carpetes que triïs. Una nota és un fitxer '
-      '.md, i tot el que l’aplicació et mostra es construeix a '
-      'partir d’ells. Sense compte i sense un format nostre al qual '
-      'tornar.';
+      'Una nota és un fitxer .md, a les carpetes que triïs. Sense compte '
+      'i sense un format nostre: continuen sent teves també sense el '
+      'Niman, i se sincronitzen amb el teu servidor.';
   @override
-  String get welcomeModesTitle => 'Tres maneres d’escriure la mateixa nota';
+  String get welcomeModesTitle => 'Escriu com prefereixis';
   @override
   String get welcomeModesBody =>
-      'Escriu la font Markdown, escriu la nota tal com es llegeix '
-      '(l’editor en directe), o llegeix-la. És una sola nota facis '
-      'servir la que facis servir, i pots canviar per nota o per '
-      'tota la biblioteca.';
+      'Mira la nota ja formatada mentre l’escrius, o escriu-ne el '
+      'Markdown. Amb [[ enllaces una altra nota; les fórmules i els '
+      'diagrames es dibuixen sols.';
   @override
-  String get welcomeLinksTitle => 'Tot es connecta';
+  String get welcomeKindsTitle => 'Una nota pot ser més coses';
   @override
-  String get welcomeLinksBody =>
-      'Els wikilinks com [[aquest]] troben la seva nota mentre '
-      'escrius. Les etiquetes, el frontmatter i les plantilles '
-      'treuen del mig les parts que escrius una i altra vegada.';
+  String get welcomeKindsBody =>
+      'Una llista de la compra, un tauler, una baralla de targetes, una '
+      'presentació. Canvia la manera de veure-la: el fitxer continua '
+      'sent una nota.';
   @override
-  String get welcomeFindTitle => 'Torna-la a trobar';
+  String get welcomeWorkTitle => 'Tira endavant una cosa gran';
   @override
-  String get welcomeFindBody =>
-      'Cerca de text complet a la biblioteca, una paleta d’ordres '
-      'per a tot el que sap fer l’aplicació, i la nota ràpida a una '
-      'tecla.';
+  String get welcomeWorkBody =>
+      'Un projecte aplega una novel·la, un curs, una tesi o un '
+      'programari. En una pissarra disposes notes i imatges i les '
+      'uneixes amb fletxes.';
   @override
-  String get welcomeExportTitle => 'Va amb tu';
+  String get welcomeReadTitle => 'Llegeix i estudia';
   @override
-  String get welcomeExportBody =>
-      'Exporta una nota o una carpeta sencera com a Markdown, HTML, '
-      'PDF o llibre EPUB. Porta una exportació del Notion, o obre '
-      'una volta d’Obsidian on ja és.';
+  String get welcomeReadBody =>
+      'Els PDF, els llibres i els còmics s’obren on els vas deixar. El '
+      'que ressaltes va a una nota, i pot convertir-se en targetes per '
+      'repassar.';
   @override
-  String get welcomeTasksTitle => 'Tasques i recordatoris';
+  String get welcomeDaysTitle => 'Segueix el fil dels teus dies';
   @override
-  String get welcomeTasksBody =>
-      'Una llista todo.txt que guardes com a fitxer — prioritats, '
-      'projectes, terminis — i alarmes rem: que t’avisen quan '
-      'alguna cosa venç, al mòbil i a l’escriptori.';
-  @override
-  String get welcomeSyncTitle => 'Entre les teves màquines';
-  @override
-  String get welcomeSyncBody =>
-      'Apunta una biblioteca a una carpeta WebDAV — Nextcloud, '
-      'ownCloud, un NAS — i les edicions se sincronitzen en tots '
-      'dos sentits, fusionades línia a línia quan dos dispositius '
-      'han tocat la mateixa nota.';
-  @override
-  String get welcomeDeviceTitle => 'Niman en aquest dispositiu';
-  @override
-  String get welcomeAndroidBody =>
-      'Comparteix text o un fitxer amb el Niman des de qualsevol '
-      'aplicació, mantén una nota a la pantalla d’inici i '
-      'enregistra una nota de veu en lloc d’escriure.';
-  @override
-  String get welcomeDesktopBody =>
-      'Pestanyes i panells dividits, la safata del sistema, '
-      'arrossega i deixa anar a la finestra, i fitxers .md que '
-      'obren el Niman.';
+  String get welcomeDaysBody =>
+      'Tasques amb venciments i recordatoris, una nota al dia al diari, '
+      'els esdeveniments al calendari. L’Inici aplega el que necessites '
+      'avui.';
   @override
   String get welcomeQuestionTitle => 'Has escrit Markdown abans?';
   @override
@@ -4653,9 +4630,10 @@ final class CatalanStrings extends Strings {
       'carpeta i tanca aquesta.';
   @override
   String get tourPlacesBody =>
-      'Inici, Notes, Per fer, Diari, Llibres i Estudi, cadascun amb el '
-      'seu nom. Un clic dret en un d’ells obre el seu menú: obrir-lo al '
-      'costat de les teves notes, o amagar-lo de la barra.';
+      'Inici, Notes, Per fer, Diari, Llibres, Estudi, Projectes i '
+      'Estadístiques, cadascun amb el seu nom. Un clic dret en un d’ells '
+      'obre el seu menú: obrir-lo al costat de les teves notes, o '
+      'amagar-lo de la barra.';
   @override
   String get tourBarBody =>
       'Els quatre llocs que més fas servir; Configuració → Navegació els '

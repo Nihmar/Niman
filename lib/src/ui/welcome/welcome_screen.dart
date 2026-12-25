@@ -57,7 +57,7 @@ final class WelcomeScreen extends StatefulWidget {
 final class _WelcomeScreenState extends State<WelcomeScreen> {
   /// The pages, rebuilt from the copy: a widget pumped again with other
   /// words gets them.
-  List<WelcomePage> get _pages => [...themedPages(), devicePage()];
+  List<WelcomePage> get _pages => welcomePages();
 
   int _page = 0;
   MarkdownExperience? _answer;
@@ -69,7 +69,7 @@ final class _WelcomeScreenState extends State<WelcomeScreen> {
     _answer = widget.initialAnswer;
   }
 
-  /// The question is a page of its own, after the device page.
+  /// The question is a page of its own, after the others.
   int get _questionPage => _pages.length;
   int get _lastPage => widget.readOnly ? _pages.length - 1 : _questionPage;
   bool get _onQuestion => !widget.readOnly && _page == _questionPage;
@@ -131,93 +131,206 @@ final class _WelcomeScreenState extends State<WelcomeScreen> {
         autofocus: true,
         onKeyEvent: _onKey,
         child: Scaffold(
-          body: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 720),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _header(theme),
-                      Expanded(
-                        child: SingleChildScrollView(
-                          child: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 200),
-                            child: _onQuestion
-                                ? _question(theme)
-                                : _prose(theme, _pages[_page]),
-                          ),
-                        ),
-                      ),
-                      _footer(theme),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          body: LayoutBuilder(
+            builder: (context, constraints) {
+              // A window wider than it is tall sets the drawing beside the
+              // words; a phone or a narrow window puts it above them.
+              final beside =
+                  constraints.maxWidth >= 640 &&
+                  constraints.maxWidth > constraints.maxHeight;
+              return beside
+                  ? _beside(theme)
+                  : _stacked(theme, constraints.maxHeight);
+            },
           ),
         ),
       ),
     );
   }
 
-  /// Skip (or Close, read-only) at the top right.
-  Widget _header(ThemeData theme) {
+  /// The words on the left, the drawing on the right at full height.
+  Widget _beside(ThemeData theme) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (widget.readOnly)
-          TextButton(
-            key: const Key('welcome-close'),
-            onPressed: widget.onClose,
-            child: Text(AppStrings.welcomeClose),
-          )
-        else
-          TextButton(
-            key: const Key('welcome-skip'),
-            onPressed: _finish,
-            child: Text(AppStrings.welcomeSkip),
+        Expanded(
+          flex: 47,
+          child: SafeArea(
+            right: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(40, 16, 32, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: SingleChildScrollView(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 520),
+                          child: _words(theme, theme.textTheme.headlineLarge),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _footer(theme),
+                ],
+              ),
+            ),
           ),
+        ),
+        Expanded(flex: 53, child: _panel(theme)),
       ],
     );
   }
 
-  /// One prose page: its heading and its body.
-  Widget _prose(ThemeData theme, WelcomePage page) {
+  /// The drawing over the words. The question has no drawing here: its
+  /// three answers need the room.
+  Widget _stacked(ThemeData theme, double height) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!_onQuestion) SizedBox(height: height * 0.5, child: _panel(theme)),
+        Expanded(
+          child: SafeArea(
+            top: _onQuestion,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(vertical: 24),
+                      child: _words(theme, theme.textTheme.headlineMedium),
+                    ),
+                  ),
+                  _footer(theme),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _words(ThemeData theme, TextStyle? title) {
+    final heading = title?.copyWith(fontWeight: FontWeight.w700);
+    return AnimatedSwitcher(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 200),
+      child: _onQuestion
+          ? _question(theme, heading)
+          : _prose(theme, heading, _pages[_page]),
+    );
+  }
+
+  /// The drawing on the logo's ground, whatever theme the app wears, with
+  /// the way out (Skip, or Close read-only) over it.
+  Widget _panel(ThemeData theme) {
+    final dark = theme.brightness == Brightness.dark;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: ColoredBox(
+        // In the dark the ground steps down, or it would be the page's own.
+        color: dark ? const Color(0xFF1B1D21) : const Color(0xFF23262B),
+        child: SafeArea(
+          left: false,
+          bottom: false,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: _onQuestion ? 260 : 640,
+                    maxHeight: _onQuestion ? 260 : 640,
+                  ),
+                  child: Image.asset(
+                    _onQuestion
+                        ? 'assets/branding/app_icon.png'
+                        : _pages[_page].drawing,
+                    key: const Key('welcome-drawing'),
+                    excludeFromSemantics: true,
+                    gaplessPlayback: true,
+                  ),
+                ),
+              ),
+              if (!_onQuestion)
+                Align(
+                  alignment: AlignmentDirectional.topEnd,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: TextButton(
+                      key: Key(
+                        widget.readOnly ? 'welcome-close' : 'welcome-skip',
+                      ),
+                      style: TextButton.styleFrom(
+                        foregroundColor: const Color(0xFFF2EDE5),
+                      ),
+                      onPressed: widget.readOnly ? widget.onClose : _finish,
+                      child: Text(
+                        widget.readOnly
+                            ? AppStrings.welcomeClose
+                            : AppStrings.welcomeSkip,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// One prose page: its heading, its body and what it names.
+  Widget _prose(ThemeData theme, TextStyle? heading, WelcomePage page) {
     return Column(
       key: ValueKey<int>(_page),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 24),
-        Text(
-          page.title,
-          key: const Key('welcome-title'),
-          style: theme.textTheme.headlineSmall,
-        ),
+        Text(page.title, key: const Key('welcome-title'), style: heading),
         const SizedBox(height: 16),
         Text(
           page.body,
           key: const Key('welcome-body'),
-          style: theme.textTheme.bodyLarge,
+          style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
+        Wrap(
+          spacing: 20,
+          runSpacing: 10,
+          children: [
+            for (final point in page.points)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(point.icon, size: 20, color: theme.colorScheme.primary),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(point.label, style: theme.textTheme.labelLarge),
+                  ),
+                ],
+              ),
+          ],
+        ),
       ],
     );
   }
 
   /// The last page: the Markdown question, the tour offer, and Start.
-  Widget _question(ThemeData theme) {
+  Widget _question(ThemeData theme, TextStyle? heading) {
     return Column(
       key: const ValueKey<int>(-1),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 24),
         Text(
           AppStrings.welcomeQuestionTitle,
           key: const Key('welcome-question'),
-          style: theme.textTheme.headlineSmall,
+          style: heading,
         ),
         const SizedBox(height: 16),
         RadioGroup<MarkdownExperience>(
@@ -278,28 +391,29 @@ final class _WelcomeScreenState extends State<WelcomeScreen> {
   /// last page — a Next there would be a control that does nothing).
   Widget _footer(ThemeData theme) {
     final last = _onQuestion || (widget.readOnly && _page == _lastPage);
-    return Row(
+    final dots = Semantics(
+      label: AppStrings.welcomePageOf(_page + 1, _lastPage + 1),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i <= _lastPage; i++)
+            Container(
+              width: i == _page ? 22 : 8,
+              height: 8,
+              margin: const EdgeInsetsDirectional.only(end: 6),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4),
+                color: i == _page
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.outlineVariant,
+              ),
+            ),
+        ],
+      ),
+    );
+    final buttons = Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Semantics(
-          label: AppStrings.welcomePageOf(_page + 1, _lastPage + 1),
-          child: Row(
-            children: [
-              for (var i = 0; i <= _lastPage; i++)
-                Container(
-                  width: 8,
-                  height: 8,
-                  margin: const EdgeInsets.only(right: 6),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: i == _page
-                        ? theme.colorScheme.primary
-                        : theme.colorScheme.outlineVariant,
-                  ),
-                ),
-            ],
-          ),
-        ),
-        const Spacer(),
         if (_page > 0)
           TextButton(
             key: const Key('welcome-back'),
@@ -307,24 +421,36 @@ final class _WelcomeScreenState extends State<WelcomeScreen> {
             child: Text(AppStrings.welcomeBack),
           ),
         const SizedBox(width: 8),
-        FilledButton(
-          key: Key(
-            last
-                ? (widget.readOnly ? 'welcome-close-primary' : 'welcome-start')
-                : 'welcome-next',
-          ),
-          onPressed: last
-              ? (widget.readOnly ? widget.onClose : _finish)
-              : _next,
-          child: Text(
-            last
-                ? (widget.readOnly
-                      ? AppStrings.welcomeClose
-                      : AppStrings.welcomeStart)
-                : AppStrings.welcomeNext,
+        Flexible(
+          child: FilledButton(
+            key: Key(
+              last
+                  ? (widget.readOnly
+                        ? 'welcome-close-primary'
+                        : 'welcome-start')
+                  : 'welcome-next',
+            ),
+            onPressed: last
+                ? (widget.readOnly ? widget.onClose : _finish)
+                : _next,
+            child: Text(
+              last
+                  ? (widget.readOnly
+                        ? AppStrings.welcomeClose
+                        : AppStrings.welcomeStart)
+                  : AppStrings.welcomeNext,
+            ),
           ),
         ),
       ],
+    );
+    // A long language or a large text puts the buttons on a line of their
+    // own rather than past the edge.
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      runSpacing: 8,
+      children: [dots, buttons],
     );
   }
 }

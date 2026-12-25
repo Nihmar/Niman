@@ -4439,66 +4439,43 @@ final class FinnishStrings extends Strings {
   String get welcomeNotesTitle => 'Muistiinpanosi ovat tiedostoja';
   @override
   String get welcomeNotesBody =>
-      'Niman pitää muistiinpanosi tavallisina Markdown-tiedostoina '
-      'valitsemissasi kansioissa. Yksi muistiinpano on yksi '
-      '.md-tiedosto, ja kaikki, mitä sovellus näyttää, on '
-      'rakennettu niistä. Ei tiliä eikä omaa muotoa, johon palata.';
+      'Yksi muistiinpano on yksi .md-tiedosto valitsemissasi kansioissa. '
+      'Ei tiliä eikä omaa muotoa: ne ovat sinun myös ilman Nimania, ja '
+      'ne synkronoituvat oman palvelimesi kanssa.';
   @override
-  String get welcomeModesTitle => 'Kolme tapaa kirjoittaa sama muistiinpano';
+  String get welcomeModesTitle => 'Kirjoita niin kuin haluat';
   @override
   String get welcomeModesBody =>
-      'Kirjoita Markdown-lähde, kirjoita muistiinpano niin kuin se '
-      'luetaan (live-editori) tai lue se. Se on yksi muistiinpano '
-      'valitsitpa minkä tahansa, ja voit vaihtaa muistiinpanoittain '
-      'tai koko kirjastolle.';
+      'Näe muistiinpano muotoiltuna kirjoittaessasi, tai kirjoita sen '
+      'Markdownia. Merkeillä [[ linkität toisen muistiinpanon; kaavat ja '
+      'kaaviot piirtyvät itsestään.';
   @override
-  String get welcomeLinksTitle => 'Kaikki liittyy toisiinsa';
+  String get welcomeKindsTitle => 'Muistiinpano voi olla enemmän';
   @override
-  String get welcomeLinksBody =>
-      'Wikilinkit kuten [[tämä]] löytävät muistiinpanonsa '
-      'kirjoittaessasi. Tunnisteet, frontmatter ja mallineet '
-      'pitävät poissa ne osat, jotka kirjoitat aina uudelleen.';
+  String get welcomeKindsBody =>
+      'Ostoslista, taulu, pakka muistikortteja, esitys. Vain näkymä '
+      'muuttuu: tiedosto on yhä muistiinpano.';
   @override
-  String get welcomeFindTitle => 'Löydä se taas';
+  String get welcomeWorkTitle => 'Tartu johonkin suureen';
   @override
-  String get welcomeFindBody =>
-      'Koko tekstin haku kirjastosta, komentopaletti kaikkeen, mitä '
-      'sovellus osaa, ja pikamuistiinpano yhden näppäimen päässä.';
+  String get welcomeWorkBody =>
+      'Projekti pitää koossa romaanin, kurssin, opinnäytetyön tai '
+      'ohjelmiston. Whiteboardille asettelet muistiinpanoja ja kuvia ja '
+      'yhdistät ne nuolilla.';
   @override
-  String get welcomeExportTitle => 'Se kulkee mukanasi';
+  String get welcomeReadTitle => 'Lue ja opiskele';
   @override
-  String get welcomeExportBody =>
-      'Vie muistiinpano tai koko kansio Markdownina, HTML:nä, '
-      'PDF:nä tai EPUB-kirjana. Tuo Notion-vienti tai avaa '
-      'Obsidian-holvi siellä, missä se jo on.';
+  String get welcomeReadBody =>
+      'PDF:t, kirjat ja sarjakuvat avautuvat siitä, mihin jäit. '
+      'Korostamasi kohta päätyy muistiinpanoon, ja siitä voi tulla '
+      'kerrattavia muistikortteja.';
   @override
-  String get welcomeTasksTitle => 'Tehtävät ja muistutukset';
+  String get welcomeDaysTitle => 'Pysy päiviesi tasalla';
   @override
-  String get welcomeTasksBody =>
-      'todo.txt-lista, jota pidät tiedostona — tärkeysjärjestys, '
-      'projektit, eräpäivät — ja rem:-hälytykset, jotka '
-      'varoittavat, kun jotain on erääntymässä, puhelimessa ja '
-      'työpöydällä.';
-  @override
-  String get welcomeSyncTitle => 'Koneidesi välillä';
-  @override
-  String get welcomeSyncBody =>
-      'Osoita kirjasto WebDAV-kansioon — Nextcloud, ownCloud, NAS — '
-      'ja muutokset synkronoituvat molempiin suuntiin, rivi riviltä '
-      'yhdistettyinä, kun kaksi laitetta on koskenut samaa '
-      'muistiinpanoa.';
-  @override
-  String get welcomeDeviceTitle => 'Niman tällä laitteella';
-  @override
-  String get welcomeAndroidBody =>
-      'Jaa tekstiä tai tiedosto Nimanille mistä tahansa '
-      'sovelluksesta, pidä muistiinpano aloitusnäytöllä ja äänitä '
-      'muistiinpano kirjoittamisen sijaan.';
-  @override
-  String get welcomeDesktopBody =>
-      'Välilehdet ja jaetut paneelit, järjestelmän ilmaisinalue, '
-      'vetäminen ja pudottaminen ikkunaan sekä .md-tiedostot, jotka '
-      'avaavat Nimanin.';
+  String get welcomeDaysBody =>
+      'Tehtäviä määräaikoineen ja muistutuksineen, muistiinpano päivässä '
+      'päiväkirjaan, tapahtumat kalenterissa. Koti kokoaa sen, mitä '
+      'tarvitset tänään.';
   @override
   String get welcomeQuestionTitle => 'Oletko kirjoittanut Markdownia ennen?';
   @override
@@ -4603,9 +4580,10 @@ final class FinnishStrings extends Strings {
       'kirjaston, näyttää synkronoinnin, tuo kansion ja sulkee tämän.';
   @override
   String get tourPlacesBody =>
-      'Koti, Muistiinpanot, Tehtävät, Päiväkirja, Kirjat ja Opiskelu, '
-      'kukin omalla nimellään. Hiiren kakkospainike avaa paikan valikon: '
-      'avaa se muistiinpanojesi viereen tai piilota se palkista.';
+      'Koti, Muistiinpanot, Tehtävät, Päiväkirja, Kirjat, Opiskelu, '
+      'Projektit ja Tilastot, kukin omalla nimellään. Hiiren '
+      'kakkospainike avaa paikan valikon: avaa se muistiinpanojesi '
+      'viereen tai piilota se palkista.';
   @override
   String get tourBarBody =>
       'Neljä eniten käyttämääsi paikkaa; Asetukset → Navigointi valitsee '

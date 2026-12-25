@@ -37,9 +37,10 @@ disk; the app's SQLite database is only a rebuildable index.
 
 ## The first run
 
-A fresh install opens on a short **welcome**: what Niman is — notes as
-files, three ways to write one, links and templates, search, export and
-import, tasks, sync, and what your device adds — and then one question:
+A fresh install opens on a short **welcome**: six pages, each with a drawing,
+on what one does with Niman — notes as files, writing them, the notes that are
+lists, boards, cards or slides, projects and whiteboards, reading and
+studying, tasks and the journal — and then one question:
 **have you written Markdown before?** The answer only decides how your
 first library starts. *Never* opens notes in the live editor and does not
 offer the Markdown source; *A little* opens live with both editors

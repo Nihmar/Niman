@@ -4399,63 +4399,41 @@ final class DanishStrings extends Strings {
   String get welcomeNotesTitle => 'Dine noter er filer';
   @override
   String get welcomeNotesBody =>
-      'Niman holder dine noter som almindelige Markdown-filer i '
-      'mapper, du vælger. En note er en .md-fil, og alt appen viser '
-      'dig, er bygget af dem. Ingen konto, og ikke noget eget '
-      'format at komme tilbage til.';
+      'En note er en .md-fil i mapper, du vælger. Ingen konto og intet '
+      'eget format: De er dine også uden Niman og synkroniseres med din '
+      'egen server.';
   @override
-  String get welcomeModesTitle => 'Tre måder at skrive samme note';
+  String get welcomeModesTitle => 'Skriv, som du vil';
   @override
   String get welcomeModesBody =>
-      'Skriv Markdown-kilden, skriv noten som den læses '
-      '(live-editoren), eller læs den. Det er én note, uanset '
-      'hvilken du bruger, og du kan skifte per note eller for hele '
-      'biblioteket.';
+      'Se noten formateret, mens du skriver, eller skriv dens Markdown. '
+      'Med [[ linker du til en anden note; formler og diagrammer tegner '
+      'sig selv.';
   @override
-  String get welcomeLinksTitle => 'Alt hænger sammen';
+  String get welcomeKindsTitle => 'En note kan være mere';
   @override
-  String get welcomeLinksBody =>
-      'Wikilinks som [[denne]] finder deres note, mens du skriver. '
-      'Tags, frontmatter og skabeloner holder delene, du skriver '
-      'igen og igen, af vejen.';
+  String get welcomeKindsBody =>
+      'En indkøbsliste, en tavle, en bunke flashcards, en præsentation. '
+      'Kun visningen ændrer sig: Filen er stadig en note.';
   @override
-  String get welcomeFindTitle => 'Find den igen';
+  String get welcomeWorkTitle => 'Tag fat på noget stort';
   @override
-  String get welcomeFindBody =>
-      'Fuldtekstsøgning i biblioteket, en kommandopalet til alt, '
-      'appen kan, og hurtignoten et tastetryk væk.';
+  String get welcomeWorkBody =>
+      'Et projekt holder sammen på en roman, et kursus, et speciale '
+      'eller et stykke software. På et whiteboard lægger du noter og '
+      'billeder ud og forbinder dem med pile.';
   @override
-  String get welcomeExportTitle => 'Den følger med dig';
+  String get welcomeReadTitle => 'Læs og studér';
   @override
-  String get welcomeExportBody =>
-      'Eksporter en note eller en hel mappe som Markdown, HTML, PDF '
-      'eller EPUB-bog. Importer en Notion-eksport, eller åbn et '
-      'Obsidian-hvælv, hvor det allerede ligger.';
+  String get welcomeReadBody =>
+      "PDF'er, bøger og tegneserier åbner, hvor du slap. Det, du "
+      'fremhæver, havner i en note og kan blive til flashcards.';
   @override
-  String get welcomeTasksTitle => 'Opgaver og påmindelser';
+  String get welcomeDaysTitle => 'Hold styr på dine dage';
   @override
-  String get welcomeTasksBody =>
-      'En todo.txt-liste, du holder som fil — prioriteter, '
-      'projekter, forfaldsdatoer — og rem:-alarmer, der advarer '
-      'dig, når noget forfalder, på telefonen og på skrivebordet.';
-  @override
-  String get welcomeSyncTitle => 'På tværs af dine maskiner';
-  @override
-  String get welcomeSyncBody =>
-      'Peg et bibliotek mod en WebDAV-mappe — Nextcloud, ownCloud, '
-      'en NAS — og ændringer synkroniseres begge veje, flettet '
-      'linje for linje, når to enheder har rørt samme note.';
-  @override
-  String get welcomeDeviceTitle => 'Niman på denne enhed';
-  @override
-  String get welcomeAndroidBody =>
-      'Del tekst eller en fil til Niman fra enhver app, behold en '
-      'note på hjemmeskærmen, og optag en stemmenote i stedet for '
-      'at skrive.';
-  @override
-  String get welcomeDesktopBody =>
-      'Faner og delte paneler, systembakken, træk og slip til '
-      'vinduet, og .md-filer, der åbner Niman.';
+  String get welcomeDaysBody =>
+      'Opgaver med frister og påmindelser, en note om dagen i dagbogen, '
+      'begivenheder i kalenderen. Hjem samler det, du skal bruge i dag.';
   @override
   String get welcomeQuestionTitle => 'Har du skrevet Markdown før?';
   @override
@@ -4557,9 +4535,10 @@ final class DanishStrings extends Strings {
       'lukker dette.';
   @override
   String get tourPlacesBody =>
-      'Hjem, Noter, At gøre, Dagbog, Bøger og Studér, hver med sit navn. '
-      'Et højreklik på et sted åbner dets menu: åbn det ved siden af dine '
-      'noter, eller skjul det fra bjælken.';
+      'Hjem, Noter, At gøre, Dagbog, Bøger, Studér, Projekter og '
+      'Statistik, hver med sit navn. Et højreklik på et sted åbner dets '
+      'menu: åbn det ved siden af dine noter, eller skjul det fra '
+      'bjælken.';
   @override
   String get tourBarBody =>
       'De fire steder du bruger mest; Indstillinger → Navigation vælger '

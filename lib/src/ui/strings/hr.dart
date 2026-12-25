@@ -4510,63 +4510,41 @@ final class CroatianStrings extends Strings {
   String get welcomeNotesTitle => 'Tvoje su bilješke datoteke';
   @override
   String get welcomeNotesBody =>
-      'Niman drži tvoje bilješke kao obične Markdown datoteke u '
-      'mapama koje odabereš. Jedna bilješka je jedna .md datoteka, '
-      'a sve što ti aplikacija prikazuje izgrađeno je od njih. Bez '
-      'računa i bez našeg formata kojemu se vraćati.';
+      'Jedna bilješka je jedna .md datoteka, u mapama koje odabereš. Bez '
+      'računa i bez našeg formata: tvoje su i bez Nimana, a '
+      'sinkroniziraju se s tvojim poslužiteljem.';
   @override
-  String get welcomeModesTitle => 'Tri načina da napišeš istu bilješku';
+  String get welcomeModesTitle => 'Piši kako ti odgovara';
   @override
   String get welcomeModesBody =>
-      'Piši Markdown izvor, piši bilješku onako kako se čita (živi '
-      'uređivač) ili je čitaj. To je jedna bilješka koju god '
-      'upotrijebiš, a mijenjati možeš po bilješci ili za cijelu '
-      'biblioteku.';
+      'Gledaj bilješku oblikovanu već dok pišeš ili piši njezin '
+      'Markdown. S [[ povezuješ drugu bilješku; formule i dijagrami '
+      'crtaju se sami.';
   @override
-  String get welcomeLinksTitle => 'Sve se povezuje';
+  String get welcomeKindsTitle => 'Bilješka može biti i više';
   @override
-  String get welcomeLinksBody =>
-      'Wiki poveznice poput [[ove]] pronalaze svoju bilješku dok '
-      'tipkaš. Oznake, frontmatter i predlošci drže po strani '
-      'dijelove koje pišeš iznova i iznova.';
+  String get welcomeKindsBody =>
+      'Popis za kupnju, ploča, špil kartica, prezentacija. Mijenja se '
+      'samo prikaz: datoteka ostaje bilješka.';
   @override
-  String get welcomeFindTitle => 'Nađi je opet';
+  String get welcomeWorkTitle => 'Prihvati se nečeg velikog';
   @override
-  String get welcomeFindBody =>
-      'Pretraga cijelog teksta po biblioteci, paleta naredbi za sve '
-      'što aplikacija može, i brza bilješka na jedan pritisak.';
+  String get welcomeWorkBody =>
+      'Projekt drži na okupu roman, tečaj, završni rad ili softver. Na '
+      'ploči raspoređuješ bilješke i slike i povezuješ ih strelicama.';
   @override
-  String get welcomeExportTitle => 'Ide s tobom';
+  String get welcomeReadTitle => 'Čitaj i uči';
   @override
-  String get welcomeExportBody =>
-      'Izvezi bilješku ili cijelu mapu kao Markdown, HTML, PDF ili '
-      'EPUB knjigu. Uvezi Notion izvoz ili otvori Obsidian trezor '
-      'tamo gdje već jest.';
+  String get welcomeReadBody =>
+      'PDF-ovi, knjige i stripovi otvaraju se ondje gdje je čitanje '
+      'stalo. Ono što istakneš ide u bilješku i može postati kartice za '
+      'ponavljanje.';
   @override
-  String get welcomeTasksTitle => 'Zadaci i podsjetnici';
+  String get welcomeDaysTitle => 'Drži dane na oku';
   @override
-  String get welcomeTasksBody =>
-      'Popis todo.txt koji držiš kao datoteku — prioriteti, '
-      'projekti, rokovi — i rem: alarmi koji te upozore kad nešto '
-      'dospije, na telefonu i na stolnom računalu.';
-  @override
-  String get welcomeSyncTitle => 'Među tvojim strojevima';
-  @override
-  String get welcomeSyncBody =>
-      'Usmjeri biblioteku na WebDAV mapu — Nextcloud, ownCloud, NAS '
-      '— i izmjene se sinkroniziraju u oba smjera, spojene redak po '
-      'redak kad su dva uređaja dotaknula istu bilješku.';
-  @override
-  String get welcomeDeviceTitle => 'Niman na ovom uređaju';
-  @override
-  String get welcomeAndroidBody =>
-      'Podijeli tekst ili datoteku u Niman iz bilo koje aplikacije, '
-      'zadrži bilješku na početnom zaslonu i snimi glasovnu '
-      'bilješku umjesto tipkanja.';
-  @override
-  String get welcomeDesktopBody =>
-      'Kartice i podijeljeni okviri, sistemska traka, povlačenje i '
-      'ispuštanje na prozor, i .md datoteke koje otvaraju Niman.';
+  String get welcomeDaysBody =>
+      'Zadaci s rokovima i podsjetnicima, bilješka na dan u dnevniku, '
+      'događaji u kalendaru. Početna skuplja ono što ti danas treba.';
   @override
   String get welcomeQuestionTitle => 'Jesi li već pisao Markdown?';
   @override
@@ -4669,9 +4647,9 @@ final class CroatianStrings extends Strings {
       'zatvara ovu.';
   @override
   String get tourPlacesBody =>
-      'Početna, Bilješke, Zadaci, Dnevnik, Knjige i Učenje, svako sa '
-      'svojim imenom. Desni klik na jedno otvara njegov izbornik: otvori '
-      'ga uz bilješke ili ga sakrij iz trake.';
+      'Početna, Bilješke, Zadaci, Dnevnik, Knjige, Učenje, Projekti i '
+      'Statistika, svako sa svojim imenom. Desni klik na jedno otvara '
+      'njegov izbornik: otvori ga uz bilješke ili ga sakrij iz trake.';
   @override
   String get tourBarBody =>
       'Četiri mjesta koja najviše koristiš; biraju se u Postavke → '

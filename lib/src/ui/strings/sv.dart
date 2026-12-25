@@ -4443,63 +4443,42 @@ final class SwedishStrings extends Strings {
   String get welcomeNotesTitle => 'Dina anteckningar är filer';
   @override
   String get welcomeNotesBody =>
-      'Niman håller dina anteckningar som vanliga Markdown-filer i '
-      'mappar du väljer. En anteckning är en .md-fil, och allt '
-      'appen visar dig byggs av dem. Inget konto, inget eget format '
-      'att ta sig tillbaka till.';
+      'En anteckning är en .md-fil, i mappar du väljer. Inget konto och '
+      'inget eget format: de är dina även utan Niman, och synkroniseras '
+      'med din egen server.';
   @override
-  String get welcomeModesTitle => 'Tre sätt att skriva samma anteckning';
+  String get welcomeModesTitle => 'Skriv som du vill';
   @override
   String get welcomeModesBody =>
-      'Skriv Markdown-källan, skriv anteckningen som den läses '
-      '(live-redigeraren), eller läs den. Det är en anteckning '
-      'vilken du än använder, och du kan byta per anteckning eller '
-      'för hela biblioteket.';
+      'Se anteckningen formaterad medan du skriver, eller skriv dess '
+      'Markdown. Med [[ länkar du en annan anteckning; formler och '
+      'diagram ritar sig själva.';
   @override
-  String get welcomeLinksTitle => 'Allt hänger samman';
+  String get welcomeKindsTitle => 'En anteckning kan vara mer';
   @override
-  String get welcomeLinksBody =>
-      'Wikilänkar som [[den här]] hittar sin anteckning medan du '
-      'skriver. Taggar, frontmatter och mallar håller undan delarna '
-      'du skriver om och om igen.';
+  String get welcomeKindsBody =>
+      'En inköpslista, en tavla, en bunt flashcards, en presentation. '
+      'Bara vyn ändras: filen är fortfarande en anteckning.';
   @override
-  String get welcomeFindTitle => 'Hitta den igen';
+  String get welcomeWorkTitle => 'Ta dig an något stort';
   @override
-  String get welcomeFindBody =>
-      'Fulltextsökning i biblioteket, en kommandopalett för allt '
-      'appen kan, och snabbanteckningen ett tangenttryck bort.';
+  String get welcomeWorkBody =>
+      'Ett projekt håller ihop en roman, en kurs, en avhandling eller en '
+      'programvara. På en whiteboard lägger du ut anteckningar och '
+      'bilder och binder ihop dem med pilar.';
   @override
-  String get welcomeExportTitle => 'Den följer med dig';
+  String get welcomeReadTitle => 'Läs och studera';
   @override
-  String get welcomeExportBody =>
-      'Exportera en anteckning eller en hel mapp som Markdown, '
-      'HTML, PDF eller EPUB-bok. Importera en Notion-export, eller '
-      'öppna ett Obsidian-valv där det redan ligger.';
+  String get welcomeReadBody =>
+      'PDF:er, böcker och serier öppnas där du slutade. Det du markerar '
+      'hamnar i en anteckning och kan bli flashcards att repetera.';
   @override
-  String get welcomeTasksTitle => 'Uppgifter och påminnelser';
+  String get welcomeDaysTitle => 'Håll koll på dina dagar';
   @override
-  String get welcomeTasksBody =>
-      'En todo.txt-lista du håller som fil — prioriteringar, '
-      'projekt, förfallodatum — och rem:-larm som varnar dig när '
-      'något förfaller, i telefonen och på skrivbordet.';
-  @override
-  String get welcomeSyncTitle => 'Mellan dina maskiner';
-  @override
-  String get welcomeSyncBody =>
-      'Peka ett bibliotek mot en WebDAV-mapp — Nextcloud, ownCloud, '
-      'en NAS — och ändringar synkas åt båda hållen, sammanfogade '
-      'rad för rad när två enheter rört samma anteckning.';
-  @override
-  String get welcomeDeviceTitle => 'Niman på den här enheten';
-  @override
-  String get welcomeAndroidBody =>
-      'Dela text eller en fil till Niman från vilken app som helst, '
-      'behåll en anteckning på hemskärmen, och spela in en '
-      'röstanteckning i stället för att skriva.';
-  @override
-  String get welcomeDesktopBody =>
-      'Flikar och delade paneler, systemfältet, dra och släpp till '
-      'fönstret, och .md-filer som öppnar Niman.';
+  String get welcomeDaysBody =>
+      'Uppgifter med förfallodatum och påminnelser, en anteckning om '
+      'dagen i dagboken, händelser i kalendern. Hem samlar det du '
+      'behöver i dag.';
   @override
   String get welcomeQuestionTitle => 'Har du skrivit Markdown förut?';
   @override
@@ -4603,10 +4582,10 @@ final class SwedishStrings extends Strings {
       'mapp och stänger det här.';
   @override
   String get tourPlacesBody =>
-      'Hem, Anteckningar, Att göra, Dagbok, Böcker och Studera, var och '
-      'en med sitt namn. Ett högerklick på en plats öppnar dess meny: '
-      'öppna den vid sidan av dina anteckningar, eller dölj den från '
-      'fältet.';
+      'Hem, Anteckningar, Att göra, Dagbok, Böcker, Studera, Projekt och '
+      'Statistik, var och en med sitt namn. Ett högerklick på en plats '
+      'öppnar dess meny: öppna den vid sidan av dina anteckningar, eller '
+      'dölj den från fältet.';
   @override
   String get tourBarBody =>
       'De fyra platser du använder mest; Inställningar → Navigering '

@@ -65,7 +65,8 @@ build above writes to `_site/`, or at the deploy preview after the merge.
 | `_config.yml` | the title, the description, `baseurl` (must name `/Niman`), the `page` default layout, and the source tree the build leaves out |
 | `index.md` | the landing page: `layout: home`, plus its guide lists |
 | `_layouts/default.html` | the shell every page wears: the head, the header, the main, the footer, and the theme toggle |
-| `_layouts/home.html` | the landing: the hero, the pill buttons, the screenshot gallery and the feature cards |
+| `_layouts/home.html` | the landing: the hero, the pill buttons, what one does with the app under the six headings of its welcome, the screenshot gallery and the platforms |
+| `assets/welcome/` | the drawings of those six headings, the app's own (`docs/design/welcome/`) |
 | `_layouts/page.html` | a documentation page: the sidebar, the breadcrumb, the prose and the "edit this page" link |
 | `_includes/nav.html` | the header: the mark, the nav and the theme toggle's button |
 | `_includes/sidebar.html`, `_includes/sidebar_item.html` | the docs sidebar, built from `site.pages` |

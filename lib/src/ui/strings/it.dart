@@ -4471,65 +4471,43 @@ final class ItalianStrings extends Strings {
   String get welcomeNotesTitle => 'Le tue note sono file';
   @override
   String get welcomeNotesBody =>
-      'Niman tiene le tue note come semplici file Markdown, in '
-      'cartelle che scegli tu. Una nota è un file .md, e tutto ciò '
-      "che l'app ti mostra è costruito da loro. Nessun account e "
-      'nessun formato nostro da recuperare.';
+      'Una nota è un file .md, nelle cartelle che scegli tu. Nessun '
+      'account e nessun formato nostro: restano tue anche senza Niman, e '
+      'si sincronizzano con il tuo server.';
   @override
-  String get welcomeModesTitle => 'Tre modi per scrivere la stessa nota';
+  String get welcomeModesTitle => 'Scrivi come preferisci';
   @override
   String get welcomeModesBody =>
-      'Scrivi il sorgente Markdown, scrivi la nota come si legge '
-      "(l'editor dal vivo), oppure leggila. È una sola nota "
-      'qualunque tu usi, e puoi cambiare per nota o per tutta la '
-      'libreria.';
+      'Vedi la nota già formattata mentre la scrivi, oppure scrivi il '
+      "suo Markdown. Con [[ colleghi un'altra nota; formule e diagrammi "
+      'si disegnano da soli.';
   @override
-  String get welcomeLinksTitle => 'Tutto si collega';
+  String get welcomeKindsTitle => 'Una nota può essere altro';
   @override
-  String get welcomeLinksBody =>
-      'I wikilink come [[questo]] trovano la loro nota mentre '
-      'digiti. Tag, frontmatter e modelli tengono fuori dai piedi '
-      "le parti che riscrivi all'infinito.";
+  String get welcomeKindsBody =>
+      'Una lista della spesa, una bacheca, un mazzo di carte, una '
+      'presentazione. Cambia il modo di vederla: il file resta una nota.';
   @override
-  String get welcomeFindTitle => 'Ritrovarla';
+  String get welcomeWorkTitle => 'Porta avanti un lavoro grande';
   @override
-  String get welcomeFindBody =>
-      'Ricerca full-text nella libreria, una palette dei comandi '
-      "per tutto ciò che l'app sa fare, e la nota rapida a un "
-      'tasto.';
+  String get welcomeWorkBody =>
+      'Un progetto tiene insieme un romanzo, un corso, una tesi o un '
+      'software. Su una lavagna disponi note e immagini e le colleghi '
+      'con le frecce.';
   @override
-  String get welcomeExportTitle => 'Viene con te';
+  String get welcomeReadTitle => 'Leggi e studia';
   @override
-  String get welcomeExportBody =>
-      "Esporta una nota o un'intera cartella come Markdown, HTML, "
-      "PDF o libro EPUB. Importa un'esportazione Notion, o apri un "
-      'vault Obsidian dove già si trova.';
+  String get welcomeReadBody =>
+      'PDF, libri e fumetti si riaprono dove li avevi lasciati. Quello '
+      'che evidenzi finisce in una nota, e può diventare carte da '
+      'ripassare.';
   @override
-  String get welcomeTasksTitle => 'Attività e promemoria';
+  String get welcomeDaysTitle => 'Tieni il filo dei giorni';
   @override
-  String get welcomeTasksBody =>
-      'Una lista todo.txt che tieni come file — priorità, progetti, '
-      'scadenze — e allarmi rem: che ti avvisano quando qualcosa è '
-      'in scadenza, sul telefono e sul desktop.';
-  @override
-  String get welcomeSyncTitle => 'Tra le tue macchine';
-  @override
-  String get welcomeSyncBody =>
-      'Punta una libreria a una cartella WebDAV — Nextcloud, '
-      'ownCloud, un NAS — e le modifiche si sincronizzano nei due '
-      'sensi, unite riga per riga quando due dispositivi hanno '
-      'toccato la stessa nota.';
-  @override
-  String get welcomeDeviceTitle => 'Niman su questo dispositivo';
-  @override
-  String get welcomeAndroidBody =>
-      'Condividi testo o un file con Niman da qualsiasi app, tieni '
-      'una nota sulla schermata iniziale e registra una nota vocale '
-      'invece di digitare.';
-  @override
-  String get welcomeDesktopBody =>
-      "Schede e pannelli affiancati, l'area di notifica, il "
-      'trascinamento sulla finestra e i file .md che aprono Niman.';
+  String get welcomeDaysBody =>
+      'Attività con scadenze e promemoria, una nota al giorno nel '
+      'diario, gli eventi sul calendario. La Home raccoglie quello che '
+      'serve oggi.';
   @override
   String get welcomeQuestionTitle => 'Hai mai scritto Markdown?';
   @override
@@ -4635,9 +4613,10 @@ final class ItalianStrings extends Strings {
       'cartella e chiude questa.';
   @override
   String get tourPlacesBody =>
-      'Home, Note, Attività, Diario, Libri e Studio, ognuno con il suo '
-      'nome. Un clic destro su uno apre il suo menu: aprirlo di lato alle '
-      'tue note, o nasconderlo dalla barra.';
+      'Home, Note, Attività, Diario, Libri, Studio, Progetti e '
+      'Statistiche, ognuno con il suo nome. Un clic destro su uno apre '
+      'il suo menu: aprirlo di lato alle tue note, o nasconderlo dalla '
+      'barra.';
   @override
   String get tourBarBody =>
       'I quattro luoghi che usi di più; Impostazioni → Navigazione li '

@@ -12,17 +12,10 @@ import 'package:niman/src/core/welcome.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/library_state.dart';
-import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/welcome/welcome_pages.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
   group('the answer and the editors', () {
-    test('the device page draws what this platform has, and only that', () {
-      expect(devicePage(isAndroid: true).body, AppStrings.welcomeAndroidBody);
-      expect(devicePage(isAndroid: false).body, AppStrings.welcomeDesktopBody);
-    });
-
     test('never: the live editor alone, the source not offered', () {
       final defaults = editorDefaultsFor(MarkdownExperience.none);
       expect(defaults.kind, EditorKind.wysiwyg);

@@ -2141,7 +2141,7 @@ and iOS. Everywhere but Android the dictionaries are chosen per library
 default): hunspell dictionaries on Linux, the languages the system offers
 on Windows, macOS and iOS. A word passes when any selected dictionary
 knows it. The same languages are the ones Search finds the other forms of a
-word in (see [search](search.md#other-forms-of-a-word)); changing them makes
+word in (see [search](search.md#the-languages-of-the-forms)); changing them makes
 the library's notes be read again for it, in the background.
 
 **Settings → Editor → Check spelling** turns the underlines off and on. The

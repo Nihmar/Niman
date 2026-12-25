@@ -4350,63 +4350,41 @@ final class HindiStrings extends Strings {
   String get welcomeNotesTitle => 'आपके नोट फ़ाइलें हैं';
   @override
   String get welcomeNotesBody =>
-      'Niman आपके नोट को आपके चुने हुए फ़ोल्डरों में सादी Markdown '
-      'फ़ाइलों के रूप में रखता है। एक नोट एक .md फ़ाइल है, और ऐप जो '
-      'कुछ दिखाता है वह उन्हीं से बना है। कोई खाता नहीं, और लौटने '
-      'के लिए हमारा कोई फ़ॉर्मैट नहीं।';
+      'एक नोट एक .md फ़ाइल है, आपके चुने हुए फ़ोल्डरों में। कोई खाता '
+      'नहीं, हमारा कोई फ़ॉर्मैट नहीं: Niman के बिना भी वे आपके रहते हैं, '
+      'और आपके अपने सर्वर से सिंक होते हैं।';
   @override
-  String get welcomeModesTitle => 'एक ही नोट लिखने के तीन तरीके';
+  String get welcomeModesTitle => 'जैसे चाहें वैसे लिखें';
   @override
   String get welcomeModesBody =>
-      'Markdown स्रोत लिखें, नोट को पढ़े जाने के तरह लिखें (लाइव '
-      'एडिटर), या उसे पढ़ें। किसी भी तरीके से यह एक ही नोट है, और '
-      'आप नोट के हिसाब से या पूरी लाइब्रेरी के लिए बदल सकते हैं।';
+      'लिखते समय ही नोट को सजा हुआ देखें, या उसका Markdown लिखें। [[ से '
+      'दूसरा नोट जोड़ें; सूत्र और आरेख अपने आप बन जाते हैं।';
   @override
-  String get welcomeLinksTitle => 'सब कुछ जुड़ता है';
+  String get welcomeKindsTitle => 'एक नोट और भी कुछ हो सकता है';
   @override
-  String get welcomeLinksBody =>
-      '[[यह]] जैसे विकिलिंक टाइप करते समय अपना नोट ढूँढ लेते हैं। '
-      'टैग, frontmatter और टेम्पलेट उन हिस्सों को रास्ते से हटा '
-      'देते हैं जिन्हें आप बार-बार लिखते हैं।';
+  String get welcomeKindsBody =>
+      'ख़रीदारी की सूची, बोर्ड, कार्ड की गड्डी, प्रस्तुति। बस देखने का '
+      'तरीका बदलता है: फ़ाइल नोट ही रहती है।';
   @override
-  String get welcomeFindTitle => 'फिर से ढूँढें';
+  String get welcomeWorkTitle => 'कोई बड़ा काम हाथ में लें';
   @override
-  String get welcomeFindBody =>
-      'लाइब्रेरी में पूरा-पाठ खोज, ऐप जो कुछ कर सकता है उसके लिए '
-      'कमांड पैलेट, और एक कुंजी दूर क्विक नोट।';
+  String get welcomeWorkBody =>
+      'एक प्रोजेक्ट किसी उपन्यास, कोर्स, शोध-प्रबंध या सॉफ़्टवेयर को एक '
+      'साथ रखता है। व्हाइटबोर्ड पर नोट और चित्र सजाएँ और उन्हें तीरों से '
+      'जोड़ें।';
   @override
-  String get welcomeExportTitle => 'यह साथ चलता है';
+  String get welcomeReadTitle => 'पढ़ें और सीखें';
   @override
-  String get welcomeExportBody =>
-      'एक नोट या पूरा फ़ोल्डर Markdown, HTML, PDF या EPUB किताब के '
-      'रूप में निर्यात करें। Notion का निर्यात लाएँ, या जहाँ पहले '
-      'से है वहीं Obsidian वॉल्ट खोलें।';
+  String get welcomeReadBody =>
+      'PDF, किताबें और कॉमिक्स वहीं खुलते हैं जहाँ आपने छोड़े थे। जो आप '
+      'हाइलाइट करते हैं वह नोट में जाता है, और दोहराने के कार्ड बन सकता '
+      'है।';
   @override
-  String get welcomeTasksTitle => 'काम और रिमाइंडर';
+  String get welcomeDaysTitle => 'अपने दिनों का हिसाब रखें';
   @override
-  String get welcomeTasksBody =>
-      'एक todo.txt सूची जिसे आप फ़ाइल के रूप में रखते हैं — '
-      'प्राथमिकताएँ, प्रोजेक्ट, समय-सीमाएँ — और rem: अलार्म जो कुछ '
-      'देय होने पर चेतावनी देते हैं, फ़ोन और डेस्कटॉप दोनों पर।';
-  @override
-  String get welcomeSyncTitle => 'आपकी मशीनों के बीच';
-  @override
-  String get welcomeSyncBody =>
-      'एक लाइब्रेरी को WebDAV फ़ोल्डर की ओर इंगित करें — Nextcloud, '
-      'ownCloud, NAS — और बदलाव दोनों तरफ़ सिंक होते हैं, जब दो '
-      'डिवाइस एक ही नोट को छूते हैं तो पंक्ति दर पंक्ति मिलाए जाते '
-      'हैं।';
-  @override
-  String get welcomeDeviceTitle => 'इस डिवाइस पर Niman';
-  @override
-  String get welcomeAndroidBody =>
-      'किसी भी ऐप से टेक्स्ट या फ़ाइल Niman में साझा करें, होम '
-      'स्क्रीन पर नोट रखें, और टाइप करने के बजाय वॉइस नोट रिकॉर्ड '
-      'करें।';
-  @override
-  String get welcomeDesktopBody =>
-      'टैब और बँटे पैन, सिस्टम ट्रे, विंडो पर ड्रैग और ड्रॉप, और वे '
-      '.md फ़ाइलें जो Niman खोलती हैं।';
+  String get welcomeDaysBody =>
+      'नियत तिथि और रिमाइंडर वाले कार्य, डायरी में हर दिन एक नोट, '
+      'कैलेंडर पर कार्यक्रम। होम आज की ज़रूरी चीज़ें एक जगह लाता है।';
   @override
   String get welcomeQuestionTitle => 'क्या आपने पहले Markdown लिखा है?';
   @override
@@ -4507,9 +4485,9 @@ final class HindiStrings extends Strings {
       'इसे बंद करता है।';
   @override
   String get tourPlacesBody =>
-      'होम, नोट, कार्य, डायरी, किताबें और अध्ययन, हर एक अपने नाम के साथ। '
-      'किसी पर राइट-क्लिक करने से उसका मेन्यू खुलता है: उसे अपने नोट के '
-      'बगल में खोलें, या बार से छिपाएँ।';
+      'होम, नोट, कार्य, डायरी, किताबें, अध्ययन, प्रोजेक्ट और आँकड़े, हर '
+      'एक अपने नाम के साथ। किसी पर राइट-क्लिक करने से उसका मेन्यू खुलता '
+      'है: उसे अपने नोट के बगल में खोलें, या बार से छिपाएँ।';
   @override
   String get tourBarBody =>
       'चार जगहें जो आप सबसे ज़्यादा इस्तेमाल करते हैं; इन्हें सेटिंग → '

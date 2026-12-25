@@ -4521,64 +4521,43 @@ final class RomanianStrings extends Strings {
   String get welcomeNotesTitle => 'Notițele tale sunt fișiere';
   @override
   String get welcomeNotesBody =>
-      'Niman ține notițele tale ca simple fișiere Markdown, în '
-      'dosarele pe care le alegi. O notă este un fișier .md, și tot '
-      'ce îți arată aplicația este construit din ele. Fără cont și '
-      'fără un format al nostru la care să revii.';
+      'O notă este un fișier .md, în dosarele pe care le alegi. Fără '
+      'cont și fără un format al nostru: rămân ale tale și fără Niman și '
+      'se sincronizează cu serverul tău.';
   @override
-  String get welcomeModesTitle => 'Trei feluri de a scrie aceeași notă';
+  String get welcomeModesTitle => 'Scrie cum îți place';
   @override
   String get welcomeModesBody =>
-      'Scrie sursa Markdown, scrie nota așa cum se citește '
-      '(editorul live), sau citește-o. Este o singură notă, oricare '
-      'ai folosi, și poți schimba pe notă sau pentru întreaga '
-      'bibliotecă.';
+      'Vezi nota gata formatată în timp ce o scrii sau scrie-i '
+      'Markdown-ul. Cu [[ legi o altă notă; formulele și diagramele se '
+      'desenează singure.';
   @override
-  String get welcomeLinksTitle => 'Totul se leagă';
+  String get welcomeKindsTitle => 'O notă poate fi mai mult';
   @override
-  String get welcomeLinksBody =>
-      'Legăturile wiki precum [[aceasta]] își găsesc nota în timp '
-      'ce scrii. Etichetele, frontmatter și șabloanele țin la o '
-      'parte părțile pe care le scrii iar și iar.';
+  String get welcomeKindsBody =>
+      'O listă de cumpărături, un panou, un pachet de carduri, o '
+      'prezentare. Se schimbă felul în care o vezi: fișierul rămâne o '
+      'notă.';
   @override
-  String get welcomeFindTitle => 'Găsește-o din nou';
+  String get welcomeWorkTitle => 'Du la capăt ceva mare';
   @override
-  String get welcomeFindBody =>
-      'Căutare full-text în bibliotecă, o paletă de comenzi pentru '
-      'tot ce știe aplicația, și nota rapidă la o tastă.';
+  String get welcomeWorkBody =>
+      'Un proiect ține laolaltă un roman, un curs, o teză sau un '
+      'software. Pe un tablou alb așezi note și imagini și le legi cu '
+      'săgeți.';
   @override
-  String get welcomeExportTitle => 'Merge cu tine';
+  String get welcomeReadTitle => 'Citește și învață';
   @override
-  String get welcomeExportBody =>
-      'Exportă o notă sau un întreg dosar ca Markdown, HTML, PDF '
-      'sau carte EPUB. Adu o exportare Notion, sau deschide un seif '
-      'Obsidian acolo unde este deja.';
+  String get welcomeReadBody =>
+      'PDF-urile, cărțile și benzile desenate se deschid unde le-ai '
+      'lăsat. Ce evidențiezi ajunge într-o notă și poate deveni carduri '
+      'de repetat.';
   @override
-  String get welcomeTasksTitle => 'Sarcini și memento-uri';
+  String get welcomeDaysTitle => 'Ține firul zilelor';
   @override
-  String get welcomeTasksBody =>
-      'O listă todo.txt pe care o ții ca fișier — priorități, '
-      'proiecte, termene — și alarme rem: care te avertizează când '
-      'ceva e scadent, pe telefon și pe desktop.';
-  @override
-  String get welcomeSyncTitle => 'Între mașinile tale';
-  @override
-  String get welcomeSyncBody =>
-      'Îndreaptă o bibliotecă spre un dosar WebDAV — Nextcloud, '
-      'ownCloud, un NAS — și modificările se sincronizează în '
-      'ambele sensuri, îmbinate linie cu linie când două '
-      'dispozitive au atins aceeași notă.';
-  @override
-  String get welcomeDeviceTitle => 'Niman pe acest dispozitiv';
-  @override
-  String get welcomeAndroidBody =>
-      'Partajează text sau un fișier către Niman din orice '
-      'aplicație, ține o notă pe ecranul principal, și '
-      'înregistrează o notă vocală în loc să scrii.';
-  @override
-  String get welcomeDesktopBody =>
-      'File și panouri divizate, zona de notificare, trage și '
-      'plasează pe fereastră, și fișiere .md care deschid Niman.';
+  String get welcomeDaysBody =>
+      'Sarcini cu termene și mementouri, o notă pe zi în jurnal, '
+      'evenimentele în calendar. Pagina Acasă adună ce îți trebuie azi.';
   @override
   String get welcomeQuestionTitle => 'Ai mai scris Markdown?';
   @override
@@ -4682,9 +4661,10 @@ final class RomanianStrings extends Strings {
       'aceasta.';
   @override
   String get tourPlacesBody =>
-      'Acasă, Note, De făcut, Jurnal, Cărți și Studiu, fiecare cu numele '
-      'lui. Un clic dreapta pe unul deschide meniul lui: deschide-l lângă '
-      'notele tale sau ascunde-l din bară.';
+      'Acasă, Note, De făcut, Jurnal, Cărți, Studiu, Proiecte și '
+      'Statistici, fiecare cu numele lui. Un clic dreapta pe unul '
+      'deschide meniul lui: deschide-l lângă notele tale sau ascunde-l '
+      'din bară.';
   @override
   String get tourBarBody =>
       'Cele patru locuri pe care le folosești cel mai mult; le alege '

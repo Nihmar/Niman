@@ -4385,65 +4385,42 @@ final class LatvianStrings extends Strings {
   String get welcomeNotesTitle => 'Tavi pieraksti ir faili';
   @override
   String get welcomeNotesBody =>
-      'Niman tur tavus pierakstus kā vienkāršus Markdown failus '
-      'mapēs, kuras izvēlies. Viens pieraksts ir viens .md fails, '
-      'un viss, ko lietotne tev rāda, ir no tiem būvēts. Nav konta '
-      'un nav mūsu formāta, pie kā atgriezties.';
+      'Viens pieraksts ir viens .md fails mapēs, kuras izvēlies. Nav '
+      'konta un nav mūsu formāta: tie paliek tavi arī bez Niman un '
+      'sinhronizējas ar tavu serveri.';
   @override
-  String get welcomeModesTitle =>
-      'Trīs veidi, kā rakstīt vienu un to pašu piezīmi';
+  String get welcomeModesTitle => 'Raksti, kā tev patīk';
   @override
   String get welcomeModesBody =>
-      'Raksti Markdown avotu, raksti piezīmi tā, kā tā lasās '
-      '(tiešraides redaktors), vai lasi to. Tas ir viens pieraksts, '
-      'kuru vien izmantotu, un vari mainīt pa piezīmēm vai visai '
-      'bibliotēkai.';
+      'Redzi pierakstu jau noformētu, kamēr raksti, vai raksti tā '
+      'Markdown. Ar [[ pievieno saiti uz citu pierakstu; formulas un '
+      'diagrammas uzzīmējas pašas.';
   @override
-  String get welcomeLinksTitle => 'Viss savienojas';
+  String get welcomeKindsTitle => 'Pieraksts var būt kas vairāk';
   @override
-  String get welcomeLinksBody =>
-      'Vikisaites kā [[šī]] atrod savu piezīmi, kamēr raksti. '
-      'Cilpes, frontmatter un veidnes tur pa gabalu to, ko raksti '
-      'atkal un atkal.';
+  String get welcomeKindsBody =>
+      'Iepirkumu saraksts, dēlis, kartīšu kava, prezentācija. Mainās '
+      'tikai skats: fails paliek pieraksts.';
   @override
-  String get welcomeFindTitle => 'Atrodi to no jauna';
+  String get welcomeWorkTitle => 'Ķeries pie kaut kā liela';
   @override
-  String get welcomeFindBody =>
-      'Pilnteksta meklēšana bibliotēkā, komandu palete visam, ko '
-      'lietotne prot, un ātrā piezīme viena taustiņa attālumā.';
+  String get welcomeWorkBody =>
+      'Projekts satur kopā romānu, kursu, diplomdarbu vai programmatūru. '
+      'Uz tāfeles izkārto pierakstus un attēlus un savieno tos ar '
+      'bultiņām.';
   @override
-  String get welcomeExportTitle => 'Tas nāk tev līdzi';
+  String get welcomeReadTitle => 'Lasi un mācies';
   @override
-  String get welcomeExportBody =>
-      'Eksportē piezīmi vai visu mapi kā Markdown, HTML, PDF vai '
-      'EPUB grāmatu. Ieved Notion eksportu vai atver Obsidian '
-      'glabātuvi tur, kur tā jau ir.';
+  String get welcomeReadBody =>
+      'PDF, grāmatas un komiksi atveras tur, kur beidzi lasīt. Tas, ko '
+      'izcel, nonāk pierakstā un var kļūt par kartītēm atkārtošanai.';
   @override
-  String get welcomeTasksTitle => 'Uzdevumi un atgādinājumi';
+  String get welcomeDaysTitle => 'Seko savām dienām';
   @override
-  String get welcomeTasksBody =>
-      'todo.txt saraksts, ko turi kā failu — prioritātes, projekti, '
-      'termiņi — un rem: signāli, kas brīdina, kad kaut kam pienāk '
-      'termiņš, tālrunī un darbvirsmā.';
-  @override
-  String get welcomeSyncTitle => 'Starp tavām mašīnām';
-  @override
-  String get welcomeSyncBody =>
-      'Pavērs bibliotēku uz WebDAV mapi — Nextcloud, ownCloud, NAS '
-      '— un izmaiņas sinhronizējas abos virzienos, sapludinātas '
-      'rindu pa rindai, kad divas ierīces pieskārās tai pašai '
-      'piezīmei.';
-  @override
-  String get welcomeDeviceTitle => 'Niman šajā ierīcē';
-  @override
-  String get welcomeAndroidBody =>
-      'Kopīgo tekstu vai failu uz Niman no jebkuras lietotnes, turi '
-      'piezīmi sākuma ekrānā un ieraksti balss piezīmi, nevis '
-      'raksti.';
-  @override
-  String get welcomeDesktopBody =>
-      'Cilnes un sadalīti paneļi, sistēmas paplāte, vilkšana un '
-      'nomešana uz loga, un .md faili, kas atver Niman.';
+  String get welcomeDaysBody =>
+      'Uzdevumi ar termiņiem un atgādinājumiem, pieraksts dienā '
+      'dienasgrāmatā, notikumi kalendārā. Sākums savāc to, kas vajadzīgs '
+      'šodien.';
   @override
   String get welcomeQuestionTitle => 'Vai esi jau rakstījis Markdown?';
   @override
@@ -4544,9 +4521,10 @@ final class LatvianStrings extends Strings {
       'bibliotēku, parāda sinhronizāciju, importē mapi un aizver šo.';
   @override
   String get tourPlacesBody =>
-      'Sākums, Piezīmes, Uzdevumi, Dienasgrāmata, Grāmatas un Mācības, '
-      'katrs ar savu nosaukumu. Labais klikšķis uz viena atver tā '
-      'izvēlni: atver to blakus piezīmēm vai paslēp no joslas.';
+      'Sākums, Piezīmes, Uzdevumi, Dienasgrāmata, Grāmatas, Mācības, '
+      'Projekti un Statistika, katrs ar savu nosaukumu. Labais klikšķis '
+      'uz viena atver tā izvēlni: atver to blakus piezīmēm vai paslēp no '
+      'joslas.';
   @override
   String get tourBarBody =>
       'Četras vietas, ko lieto visvairāk; tās izvēlas Iestatījumi → '

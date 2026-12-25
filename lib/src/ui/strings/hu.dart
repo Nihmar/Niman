@@ -4418,66 +4418,43 @@ final class HungarianStrings extends Strings {
   String get welcomeNotesTitle => 'A jegyzeteid fájlok';
   @override
   String get welcomeNotesBody =>
-      'A Niman egyszerű Markdown-fájlokként tartja a jegyzeteidet, '
-      'általad választott mappákban. Egy jegyzet egy .md-fájl, és '
-      'minden, amit az alkalmazás mutat, ezekből épül. Nincs fiók, '
-      'és nincs a mi formátumunk, amihez vissza kellene térni.';
+      'Egy jegyzet egy .md-fájl, általad választott mappákban. Nincs '
+      'fiók, és nincs saját formátumunk: Niman nélkül is a tieid, és a '
+      'saját szervereddel szinkronizálódnak.';
   @override
-  String get welcomeModesTitle => 'Három mód ugyanarra a jegyzetre';
+  String get welcomeModesTitle => 'Írj úgy, ahogy szeretsz';
   @override
   String get welcomeModesBody =>
-      'Írd a Markdown-forrást, írd a jegyzetet úgy, ahogy olvasódik '
-      '(az élő szerkesztő), vagy olvasd. Egy jegyzet, bármelyiket '
-      'használod, és jegyzetenként vagy az egész könyvtárra '
-      'válthatsz.';
+      'Lásd a jegyzetet írás közben már megformázva, vagy írd a '
+      'Markdownját. A [[ jellel másik jegyzetre hivatkozol; a képletek '
+      'és a diagramok maguktól rajzolódnak ki.';
   @override
-  String get welcomeLinksTitle => 'Minden összekapcsolódik';
+  String get welcomeKindsTitle => 'Egy jegyzet több is lehet';
   @override
-  String get welcomeLinksBody =>
-      'A [[ilyen]] wikihivatkozások gépelés közben megtalálják a '
-      'jegyzetüket. A címkék, a frontmatter és a sablonok elteszik '
-      'az utadból, amit újra és újra leírsz.';
+  String get welcomeKindsBody =>
+      'Bevásárlólista, tábla, egy pakli kártya, bemutató. Csak az '
+      'változik, ahogyan látod: a fájl jegyzet marad.';
   @override
-  String get welcomeFindTitle => 'Találd meg újra';
+  String get welcomeWorkTitle => 'Vágj bele valami nagyba';
   @override
-  String get welcomeFindBody =>
-      'Teljes szöveges keresés a könyvtárban, parancspaletta '
-      'mindenhez, amit az alkalmazás tud, és a gyorsjegyzet egy '
-      'billentyűre.';
+  String get welcomeWorkBody =>
+      'Egy projekt összefog egy regényt, egy tanfolyamot, egy '
+      'szakdolgozatot vagy egy szoftvert. Egy táblán jegyzeteket és '
+      'képeket rendezel el, és nyilakkal kötöd össze őket.';
   @override
-  String get welcomeExportTitle => 'Veled megy';
+  String get welcomeReadTitle => 'Olvass és tanulj';
   @override
-  String get welcomeExportBody =>
-      'Exportálj egy jegyzetet vagy egy egész mappát Markdown, '
-      'HTML, PDF vagy EPUB könyv formában. Hozz be egy '
-      'Notion-exportot, vagy nyiss meg egy Obsidian-tárat ott, ahol '
-      'már van.';
+  String get welcomeReadBody =>
+      'A PDF-ek, a könyvek és a képregények ott nyílnak meg, ahol '
+      'abbahagytad. Amit kiemelsz, jegyzetbe kerül, és ismételhető '
+      'kártyává válhat.';
   @override
-  String get welcomeTasksTitle => 'Feladatok és emlékeztetők';
+  String get welcomeDaysTitle => 'Kövesd a napjaidat';
   @override
-  String get welcomeTasksBody =>
-      'Egy todo.txt lista, amit fájlként tartasz — prioritások, '
-      'projektek, határidők — és rem: riasztások, amelyek szólnak, '
-      'ha valami esedékes, telefonon és asztali gépen.';
-  @override
-  String get welcomeSyncTitle => 'A gépeid között';
-  @override
-  String get welcomeSyncBody =>
-      'Irányíts egy könyvtárat egy WebDAV-mappára — Nextcloud, '
-      'ownCloud, NAS — és a módosítások mindkét irányban '
-      'szinkronizálódnak, soronként összefésülve, ha két eszköz '
-      'ugyanahhoz a jegyzethez nyúlt.';
-  @override
-  String get welcomeDeviceTitle => 'Niman ezen az eszközön';
-  @override
-  String get welcomeAndroidBody =>
-      'Ossz meg szöveget vagy fájlt a Nimannak bármelyik '
-      'alkalmazásból, tarts jegyzetet a kezdőképernyőn, és vegyél '
-      'fel hangjegyzetet gépelés helyett.';
-  @override
-  String get welcomeDesktopBody =>
-      'Lapok és osztott panelek, a rendszertálca, húzd és ejtsd az '
-      'ablakra, és a Nimant megnyitó .md-fájlok.';
+  String get welcomeDaysBody =>
+      'Teendők határidővel és emlékeztetővel, napi egy jegyzet a '
+      'naplóban, események a naptárban. A Kezdőlap összegyűjti, ami ma '
+      'kell.';
   @override
   String get welcomeQuestionTitle => 'Írtál már Markdownt?';
   @override
@@ -4582,9 +4559,10 @@ final class HungarianStrings extends Strings {
       'bezárja ezt.';
   @override
   String get tourPlacesBody =>
-      'Kezdőlap, Jegyzetek, Teendők, Napló, Könyvek és Tanulás, mind a '
-      'saját nevével. Jobb kattintás az egyiken megnyitja a menüjét: '
-      'nyisd meg a jegyzeteid mellett, vagy rejtsd el a sávból.';
+      'Kezdőlap, Jegyzetek, Teendők, Napló, Könyvek, Tanulás, Projektek '
+      'és Statisztika, mind a saját nevével. Jobb kattintás az egyiken '
+      'megnyitja a menüjét: nyisd meg a jegyzeteid mellett, vagy rejtsd '
+      'el a sávból.';
   @override
   String get tourBarBody =>
       'A négy hely, amelyet a leggyakrabban használsz; a Beállítások → '

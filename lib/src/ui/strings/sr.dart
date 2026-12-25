@@ -4488,62 +4488,40 @@ final class SerbianStrings extends Strings {
   String get welcomeNotesTitle => 'Твоје белешке су датотеке';
   @override
   String get welcomeNotesBody =>
-      'Niman држи твоје белешке као обичне Markdown датотеке у '
-      'фасциклама које одабереш. Једна белешка је једна .md '
-      'датотека, и све што ти апликација приказује изграђено је од '
-      'њих. Без налога и без нашег формата коме би се враћао.';
+      'Једна белешка је једна .md датотека, у фасциклама које одабереш. '
+      'Без налога и без нашег формата: твоје су и без Нимана, а '
+      'синхронизују се са твојим сервером.';
   @override
-  String get welcomeModesTitle => 'Три начина да напишеш исту белешку';
+  String get welcomeModesTitle => 'Пиши како ти одговара';
   @override
   String get welcomeModesBody =>
-      'Пиши Markdown извор, пиши белешку онако како се чита (живи '
-      'уређивач) или је читај. То је једна белешка коју год '
-      'употребиш, а мењати можеш по белешци или за целу библиотеку.';
+      'Гледај белешку обликовану већ док пишеш или пиши њен Markdown. Са '
+      '[[ повезујеш другу белешку; формуле и дијаграми цртају се сами.';
   @override
-  String get welcomeLinksTitle => 'Све се повезује';
+  String get welcomeKindsTitle => 'Белешка може бити и више';
   @override
-  String get welcomeLinksBody =>
-      'Вики везе попут [[ове]] проналазе своју белешку док куцаш. '
-      'Означења, frontmatter и шаблони држе по страни делове које '
-      'пишеш изнова и изнова.';
+  String get welcomeKindsBody =>
+      'Листа за куповину, табла, шпил картица, презентација. Мења се '
+      'само приказ: датотека остаје белешка.';
   @override
-  String get welcomeFindTitle => 'Нађи је опет';
+  String get welcomeWorkTitle => 'Прихвати се нечег великог';
   @override
-  String get welcomeFindBody =>
-      'Претрага целог текста по библиотеци, палета наредби за све '
-      'што апликација може, и брза белешка на један притисак.';
+  String get welcomeWorkBody =>
+      'Пројекат држи на окупу роман, курс, завршни рад или софтвер. На '
+      'табли распоређујеш белешке и слике и повезујеш их стрелицама.';
   @override
-  String get welcomeExportTitle => 'Иде с тобом';
+  String get welcomeReadTitle => 'Читај и учи';
   @override
-  String get welcomeExportBody =>
-      'Извези белешку или целу фасциклу као Markdown, HTML, PDF или '
-      'EPUB књигу. Увези Notion извоз или отвори Obsidian трезор '
-      'тамо где већ јесте.';
+  String get welcomeReadBody =>
+      'PDF-ови, књиге и стрипови отварају се тамо где је читање стало. '
+      'Оно што истакнеш иде у белешку и може постати картице за '
+      'понављање.';
   @override
-  String get welcomeTasksTitle => 'Задаци и подсетници';
+  String get welcomeDaysTitle => 'Држи дане на оку';
   @override
-  String get welcomeTasksBody =>
-      'Списак todo.txt који држиш као датотеку — приоритети, '
-      'пројекти, рокови — и rem: аларми који те упозоре кад нешто '
-      'доспе, на телефону и на стоном рачунару.';
-  @override
-  String get welcomeSyncTitle => 'Међу твојим машинама';
-  @override
-  String get welcomeSyncBody =>
-      'Усмери библиотеку на WebDAV фасциклу — Nextcloud, ownCloud, '
-      'NAS — и измене се синхронизују у оба смера, спојене ред по '
-      'ред кад су два уређаја додирнула исту белешку.';
-  @override
-  String get welcomeDeviceTitle => 'Niman на овом уређају';
-  @override
-  String get welcomeAndroidBody =>
-      'Подели текст или датотеку у Niman из било које апликације, '
-      'задржи белешку на почетном екрану и сними гласовну белешку '
-      'уместо куцања.';
-  @override
-  String get welcomeDesktopBody =>
-      'Картице и подељени оквири, системска трака, превлачење и '
-      'испуштање на прозор, и .md датотеке које отварају Niman.';
+  String get welcomeDaysBody =>
+      'Задаци са роковима и подсетницима, белешка на дан у дневнику, '
+      'догађаји у календару. Почетна скупља оно што ти данас треба.';
   @override
   String get welcomeQuestionTitle => 'Јеси ли већ писао Markdown?';
   @override
@@ -4647,9 +4625,9 @@ final class SerbianStrings extends Strings {
       'ову.';
   @override
   String get tourPlacesBody =>
-      'Почетна, Белешке, Задаци, Дневник, Књиге и Учење, свако са својим '
-      'именом. Десни клик на једно отвара његов мени: отвори га уз '
-      'белешке или га сакриј са траке.';
+      'Почетна, Белешке, Задаци, Дневник, Књиге, Учење, Пројекти и '
+      'Статистика, свако са својим именом. Десни клик на једно отвара '
+      'његов мени: отвори га уз белешке или га сакриј са траке.';
   @override
   String get tourBarBody =>
       'Четири места која највише користиш; бирају се у Подешавања → '

@@ -4532,66 +4532,43 @@ final class PolishStrings extends Strings {
   String get welcomeNotesTitle => 'Twoje notatki to pliki';
   @override
   String get welcomeNotesBody =>
-      'Niman trzyma twoje notatki jako zwykłe pliki Markdown w '
-      'wybranych przez ciebie katalogach. Jedna notatka to jeden '
-      'plik .md, a wszystko, co pokazuje aplikacja, jest z nich '
-      'zbudowane. Bez konta i bez naszego formatu, do którego '
-      'trzeba wracać.';
+      'Jedna notatka to jeden plik .md, w wybranych przez ciebie '
+      'katalogach. Bez konta i bez naszego formatu: są twoje także bez '
+      'Nimana i synchronizują się z twoim serwerem.';
   @override
-  String get welcomeModesTitle => 'Trzy sposoby na tę samą notatkę';
+  String get welcomeModesTitle => 'Pisz tak, jak lubisz';
   @override
   String get welcomeModesBody =>
-      'Pisz źródło Markdown, pisz notatkę tak, jak się czyta '
-      '(edytor na żywo), albo ją czytaj. To jedna notatka, '
-      'któregokolwiek użyjesz, i możesz zmieniać tryb dla notatki '
-      'lub dla całej biblioteki.';
+      'Zobacz notatkę od razu sformatowaną albo pisz jej Markdown. '
+      'Znakami [[ połączysz inną notatkę, a wzory i diagramy rysują się '
+      'same.';
   @override
-  String get welcomeLinksTitle => 'Wszystko się łączy';
+  String get welcomeKindsTitle => 'Notatka może być czymś więcej';
   @override
-  String get welcomeLinksBody =>
-      'Linki wiki jak [[ten]] znajdują swoją notatkę, gdy piszesz. '
-      'Tagi, frontmatter i szablony trzymają z drogi to, co piszesz '
-      'w kółko.';
+  String get welcomeKindsBody =>
+      'Lista zakupów, tablica, talia fiszek, prezentacja. Zmienia się '
+      'tylko widok: plik pozostaje notatką.';
   @override
-  String get welcomeFindTitle => 'Znajdź ją znowu';
+  String get welcomeWorkTitle => 'Weź się za coś dużego';
   @override
-  String get welcomeFindBody =>
-      'Wyszukiwanie pełnotekstowe w bibliotece, paleta poleceń do '
-      'wszystkiego, co potrafi aplikacja, i szybka notatka pod '
-      'jednym klawiszem.';
+  String get welcomeWorkBody =>
+      'Projekt trzyma razem powieść, kurs, pracę dyplomową albo '
+      'oprogramowanie. Na tablicy układasz notatki i obrazy i łączysz je '
+      'strzałkami.';
   @override
-  String get welcomeExportTitle => 'Idzie z tobą';
+  String get welcomeReadTitle => 'Czytaj i ucz się';
   @override
-  String get welcomeExportBody =>
-      'Eksportuj notatkę lub cały katalog jako Markdown, HTML, PDF '
-      'albo książkę EPUB. Wczytaj eksport z Notion albo otwórz '
-      'skarbiec Obsidian tam, gdzie już jest.';
+  String get welcomeReadBody =>
+      'Pliki PDF, książki i komiksy otwierają się tam, gdzie je '
+      'zostawiono. To, co zaznaczysz, trafia do notatki i może stać się '
+      'fiszkami do powtórek.';
   @override
-  String get welcomeTasksTitle => 'Zadania i przypomnienia';
+  String get welcomeDaysTitle => 'Trzymaj rękę na pulsie dni';
   @override
-  String get welcomeTasksBody =>
-      'Lista todo.txt, którą trzymasz jako plik — priorytety, '
-      'projekty, terminy — i alarmy rem:, które ostrzegają, gdy coś '
-      'jest na terminie, w telefonie i na pulpicie.';
-  @override
-  String get welcomeSyncTitle => 'Między twoimi maszynami';
-  @override
-  String get welcomeSyncBody =>
-      'Skieruj bibliotekę na katalog WebDAV — Nextcloud, ownCloud, '
-      'NAS — a zmiany synchronizują się w obie strony, scalane '
-      'linia po linii, gdy dwa urządzenia dotknęły tej samej '
-      'notatki.';
-  @override
-  String get welcomeDeviceTitle => 'Niman na tym urządzeniu';
-  @override
-  String get welcomeAndroidBody =>
-      'Udostępniaj tekst lub plik do Nimana z dowolnej aplikacji, '
-      'trzymaj notatkę na ekranie głównym i nagrywaj notatkę '
-      'głosową zamiast pisać.';
-  @override
-  String get welcomeDesktopBody =>
-      'Karty i dzielone panele, zasobnik systemowy, przeciąganie i '
-      'upuszczanie na okno oraz pliki .md, które otwierają Nimana.';
+  String get welcomeDaysBody =>
+      'Zadania z terminami i przypomnieniami, notatka dziennie w '
+      'dzienniku, wydarzenia w kalendarzu. Start zbiera to, czego '
+      'potrzebujesz dziś.';
   @override
   String get welcomeQuestionTitle => 'Pisałeś już w Markdownie?';
   @override
@@ -4695,9 +4672,9 @@ final class PolishStrings extends Strings {
       'katalog i zamyka tę.';
   @override
   String get tourPlacesBody =>
-      'Start, Notatki, Do zrobienia, Dziennik, Książki i Nauka, każde z '
-      'własną nazwą. Prawy klik na jednym otwiera jego menu: otwórz je '
-      'obok notatek albo ukryj z paska.';
+      'Start, Notatki, Do zrobienia, Dziennik, Książki, Nauka, Projekty '
+      'i Statystyki, każde z własną nazwą. Prawy klik na jednym otwiera '
+      'jego menu: otwórz je obok notatek albo ukryj z paska.';
   @override
   String get tourBarBody =>
       'Cztery miejsca, których używasz najczęściej; wybierają je '

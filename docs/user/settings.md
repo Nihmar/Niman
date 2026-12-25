@@ -301,7 +301,7 @@ sync) in `.niman/settings.json`.
 | `frontmatterPanelInSource` | true | Whether the properties panel stands over the note in source mode too, where the block it draws is on screen as text (**Settings → Editor → Properties panel in source mode**). Greyed out while the panel itself is off |
 | `lintRulesOff` | [] | The #72 rules on by default turned off, by id (`tight-lists`, `task-marker`, `list-spacing`, `closing-fence`, `fence-language`, `join-wrapped-items`, `join-paragraph-lines`, `split-paragraph-lines`), chosen in **Settings → Editor → Markdown rules**; a rule added in a later build runs, or not, as it ships |
 | `lintRulesOn` | [] | The #72 rules off by default turned on, by id (`hard-breaks-as-paragraphs`), chosen in the same place |
-| `spellDictionaries` | [] (= locale default) | Spellcheck dictionaries, selection order: hunspell's on Linux, the system's languages (`it-IT`) on Windows, macOS and iOS. They are also the languages whose [other forms of a word](search.md#other-forms-of-a-word) Search finds |
+| `spellDictionaries` | [] (= locale default) | Spellcheck dictionaries, selection order: hunspell's on Linux, the system's languages (`it-IT`) on Windows, macOS and iOS. They are also the languages whose [other forms of a word](search.md#the-languages-of-the-forms) Search finds |
 | `reminderShowTokens` | false | Keep `+`/`@`/`#` markers in reminder notifications |
 | `activity` | none (= never asked) | What the library records for its [statistics](statistics.md), and the day each thing was first turned on: `{"reading": {"on": true, "since": "2026-12-23"}, "study": …, "words": …}` |
 | `journalFolder` | `Journal` | Where the [journal](journal.md)'s entries go (empty = the root) |
