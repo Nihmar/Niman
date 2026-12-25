@@ -2,19 +2,102 @@
 layout: default
 ---
 {%- comment -%}
-  The landing: the mark, the tagline the README opens with, three ways in, the
-  screenshots the app makes itself, and the claims the README makes — nothing
-  the repository does not say. The prose below the features is `index.md`.
+  The landing: the mark, the tagline the README opens with, three ways in, what
+  one does with the app — the six headings and drawings of the app's own welcome
+  (`lib/src/ui/welcome/welcome_pages.dart`) — the screenshots, and where it runs.
+  Nothing here the repository does not say. The prose at the end is `index.md`.
 {%- endcomment -%}
 <section class="hero">
   <img class="hero__mark" src="{{ site.baseurl }}/logos/svg/niman-mark.svg" alt="The Niman mark: an anthracite square with a cream N and one blue tile" width="96" height="96">
   <h1 class="hero__title">Niman Is More (than) A Notebook.</h1>
-  <p class="hero__lead">A multiplatform Markdown note-taking app where your notes are just files. One note = one <code>.md</code> file on disk — no lock-in, no proprietary format.</p>
+  <p class="hero__lead">Write, plan, read and study in one place, where every note is a Markdown file of yours. No account, no lock-in, on Android, Linux, Windows and macOS.</p>
   <p class="hero__actions">
     <a class="button button--primary" href="https://github.com/Nihmar/Niman/releases">Download</a>
     <a class="button" href="#screenshots">Screenshots</a>
     <a class="button" href="{{ site.baseurl }}/docs/">Docs</a>
   </p>
+</section>
+
+<section class="section" id="features">
+  <h2 class="section__title">What you can do with it</h2>
+  <article class="feature">
+    <img class="feature__art" src="{{ site.baseurl }}/assets/welcome/files.webp" alt="A folder tree, and one of its notes open as a Markdown file" loading="lazy" width="560" height="560">
+    <div class="feature__text">
+      <h3 class="feature__title">Your notes are files</h3>
+      <p class="feature__body">One note is one <code>.md</code> file, in folders you choose; the app's database is only an index it can rebuild. Search is built for a library of a million notes, every note keeps its history, and each library syncs with your own WebDAV server. Web pages, books, a Notion export or an Obsidian vault come in; Markdown, HTML, PDF and EPUB go out.</p>
+      <ul class="feature__links">
+        <li><a href="{{ site.baseurl }}/docs/user/organization.html">Organization</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/search.html">Search</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/sync.html">Sync</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/export.html">Export</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/attachments.html">Attachments</a></li>
+      </ul>
+    </div>
+  </article>
+  <article class="feature">
+    <img class="feature__art" src="{{ site.baseurl }}/assets/welcome/write.webp" alt="One note, as Markdown source on the left and as it reads on the right" loading="lazy" width="560" height="560">
+    <div class="feature__text">
+      <h3 class="feature__title">Write the way you like</h3>
+      <p class="feature__body">Write the note as it reads or as Markdown source, and switch without losing your place. Formulas, twenty-two kinds of Mermaid diagram with a builder, columns, templates with prompts, voice notes transcribed on the device, spellcheck, and a palette for every command.</p>
+      <ul class="feature__links">
+        <li><a href="{{ site.baseurl }}/docs/user/editing.html">Editing</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/links.html">Links</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/templates.html">Templates</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/web-capture.html">Web capture</a></li>
+      </ul>
+    </div>
+  </article>
+  <article class="feature">
+    <img class="feature__art" src="{{ site.baseurl }}/assets/welcome/kinds.webp" alt="A board, a checklist, a stack of cards and a slide" loading="lazy" width="560" height="560">
+    <div class="feature__text">
+      <h3 class="feature__title">A note can be more</h3>
+      <p class="feature__body">A checklist or a shopping list, a kanban board, a deck of flashcards, slides with speaker notes: one line at the top of the note changes how you see it, and the file stays Markdown.</p>
+      <ul class="feature__links">
+        <li><a href="{{ site.baseurl }}/docs/user/lists.html">Lists</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/kanban.html">Kanban</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/flashcards.html">Flashcards</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/slides.html">Slides</a></li>
+      </ul>
+    </div>
+  </article>
+  <article class="feature">
+    <img class="feature__art" src="{{ site.baseurl }}/assets/welcome/work.webp" alt="A whiteboard of notes and a picture joined by arrows, over a timeline" loading="lazy" width="560" height="560">
+    <div class="feature__text">
+      <h3 class="feature__title">Take on something big</h3>
+      <p class="feature__body">A project keeps a novel, a course, a thesis, a piece of research or of software together, with notes of its own kinds, an overview, and for a book its manuscript and its timeline. A whiteboard lays out notes, pictures and arrows in the open JSON Canvas format. A <code>view</code> block draws the notes a search finds as a table, cards, a board or counts.</p>
+      <ul class="feature__links">
+        <li><a href="{{ site.baseurl }}/docs/user/projects.html">Projects</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/whiteboard.html">Whiteboards</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/view-block.html">The view block</a></li>
+      </ul>
+    </div>
+  </article>
+  <article class="feature">
+    <img class="feature__art" src="{{ site.baseurl }}/assets/welcome/read.webp" alt="An open book with a highlighted passage that becomes a note" loading="lazy" width="560" height="560">
+    <div class="feature__text">
+      <h3 class="feature__title">Read and study</h3>
+      <p class="feature__body">PDFs, EPUB books and comics open where you left them, and OPDS catalogs bring in more. What you highlight goes into a note beside the book and can become cards, reviewed with spaced repetition. A scan becomes text that search finds, and Look up gives the meaning of a word: both on the device.</p>
+      <ul class="feature__links">
+        <li><a href="{{ site.baseurl }}/docs/user/shelf.html">Books</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/organization.html">Annotating and looking up</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/text-recognition.html">Text recognition</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/flashcards.html">Study</a></li>
+      </ul>
+    </div>
+  </article>
+  <article class="feature">
+    <img class="feature__art" src="{{ site.baseurl }}/assets/welcome/days.webp" alt="A month, a list of tasks and a reminder" loading="lazy" width="560" height="560">
+    <div class="feature__text">
+      <h3 class="feature__title">Keep track of your days</h3>
+      <p class="feature__body">Tasks in a <code>todo.txt</code> with due dates, repeats and reminders that ring, one note a day in the journal, the events of a <code>calendar.txt</code>, a Home of tiles you arrange, and statistics that record nothing until you say so.</p>
+      <ul class="feature__links">
+        <li><a href="{{ site.baseurl }}/docs/user/tasks.html">Tasks and reminders</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/journal.html">Journal</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/home.html">Home</a></li>
+        <li><a href="{{ site.baseurl }}/docs/user/statistics.html">Statistics</a></li>
+      </ul>
+    </div>
+  </article>
 </section>
 
 <section class="section" id="screenshots">
@@ -74,83 +157,16 @@ layout: default
   </div>
 </section>
 
-<section class="section section--features">
-  <h2 class="section__title">What Niman does</h2>
-  <p class="section__lead">What the app does today, in its own words from the README. What is planned is in the <a href="https://github.com/Nihmar/Niman/issues">issue tracker</a>.</p>
-  <div class="cards">
-    <article class="card">
-      <h3 class="card__title">Notes as files</h3>
-      <p class="card__body">One note = one <code>.md</code> file on disk, organized in folders however you like. The database is only a rebuildable index; your files are the source of truth.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">One surface, three modes</h3>
-      <p class="card__body">The source editor, the live (WYSIWYG) editor and the read view are one widget of Niman's own; switching modes does not move the page.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Made for writing</h3>
-      <p class="card__body">A format panel in the keyboard's place on a phone, a popover on the desktop; find with regular expressions, folding, Go to heading, line commands, columns, spellcheck with a personal dictionary, and tidy Markdown in one action.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Maths and diagrams</h3>
-      <p class="card__body">Formulas typeset with KaTeX, and a <code>mermaid</code> fence drawn as its diagram — twenty-two kinds, by an engine of Niman's own on every platform — built from a form for a pie, a flowchart or a sequence, and saved as SVG, PNG or JPG.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Notes of other kinds</h3>
-      <p class="card__body">A note's <code>type:</code> makes it a checklist or a shopping list, a kanban board, a flashcard deck studied with spaced repetition, or slides presented full screen — and the file stays plain Markdown.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Links that reach anywhere</h3>
-      <p class="card__body">Wikilinks and Markdown links between notes, into a page of a PDF or a chapter of a book, with a dialog to create a missing note.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Journal, tasks and reminders</h3>
-      <p class="card__body">One note per day with a calendar and the day's events from <code>calendar.txt</code>; a todo list over <code>todo.txt</code>; tasks and events that recur; reminders that fire with the app closed on Android, macOS and iOS, and from the tray on Linux and Windows; on Android, home-screen widgets for the todos, a pinned note and the cards to study.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Export, your way</h3>
-      <p class="card__body">A note, a folder or the whole library out as Markdown, a self-contained HTML page, a print-ready PDF or an EPUB book.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Notes in from anywhere</h3>
-      <p class="card__body">Capture a web page or a passage of one, convert HTML pages and books or an EPUB into notes, import a Notion export, or open an Obsidian vault as it stands.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Sync to your own server</h3>
-      <p class="card__body">Per-library WebDAV sync to Nextcloud, ownCloud, a NAS or any WebDAV folder, with an offline queue that retries by itself.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">A library of your own</h3>
-      <p class="card__body">Each library is a folder with its settings inside it: a Home of tiles and actions for what you come back to, and a Features switchboard that turns off what it does not use, with nothing deleted.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Keep, tidy, undo</h3>
-      <p class="card__body">A trash you can empty by itself, a history of every note to compare and restore, templates with placeholders, filters and prompts, and frontmatter and <code>#tags</code> that search reads.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">A gentle start</h3>
-      <p class="card__body">A welcome that asks how much Markdown you know and opens your first library in the live editor or the source to match, a guided tour of the real controls, and a Markdown cheatsheet.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Make it yours</h3>
-      <p class="card__body">Day, night or system brightness, and a palette — System, Niman, Catppuccin, Solarized, Gruvbox, Sepia — or a theme of your own, exported as JSON.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Pictures, PDFs, books and comics</h3>
-      <p class="card__body">Pictures, PDFs, EPUB books and comic archives (<code>.cbz</code>, <code>.cbr</code>, <code>.cb7</code>, <code>.cbt</code>) open in the note pane on every platform, with a look of their own, opening where you left off; a passage or a comic's area you annotate becomes a quote in a companion note.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Text, speech and words, on the device</h3>
-      <p class="card__body">Text recognition turns a scanned PDF or a picture into a note that search indexes, a voice note's recording is transcribed, and Look up gives the meaning of a selected word from a dictionary of its language — all on the device, with nothing uploaded.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Search that scales</h3>
-      <p class="card__body">Full-text search over titles, bodies and tags with SQLite FTS5, prefix words, <code>key = value</code> fields and <code>#tags</code> — built for a library of a million notes.</p>
-    </article>
-    <article class="card">
-      <h3 class="card__title">Android, Linux, Windows, macOS</h3>
-      <p class="card__body">Niman runs on Android (minSdk 30, Android 11), Linux (Wayland) and Windows, and on macOS (14 and later) in preview, with a <code>.dmg</code> and a <code>.zip</code> in each release. iOS and iPadOS (17 and later) run but are not released yet.</p>
-    </article>
-  </div>
+<section class="section">
+  <h2 class="section__title">Where it runs</h2>
+  <dl class="platforms">
+    <div><dt>Android</dt><dd>11 and later, as an <code>.apk</code></dd></div>
+    <div><dt>Linux</dt><dd>Wayland: <code>.AppImage</code>, <code>.tar.gz</code>, an Arch package</dd></div>
+    <div><dt>Windows</dt><dd>an installer, or a portable <code>.zip</code></dd></div>
+    <div><dt>macOS</dt><dd>14 and later, in preview: <code>.dmg</code>, <code>.zip</code></dd></div>
+    <div><dt>iOS, iPadOS</dt><dd>17 and later: they run, and are not released yet</dd></div>
+  </dl>
+  <p class="section__lead">What differs from one to the other is in the <a href="{{ site.baseurl }}/docs/user/platforms.html">platform notes</a>.</p>
 </section>
 
 <section class="section section--prose">

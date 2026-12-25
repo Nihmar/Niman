@@ -426,37 +426,97 @@ a:hover {
   max-width: 360px;
 }
 
-/* -- the feature cards -- */
+/* -- what one does with it: a drawing and its words, side by side in turn -- */
 
-.cards {
+.feature {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
 }
 
-.card {
-  padding: 1.15rem 1.2rem;
-  border: 1px solid var(--outline);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+#features .section__title {
+  margin-bottom: 1.6rem;
 }
 
-.card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+.feature + .feature {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-.card__title {
-  margin: 0 0 0.4rem;
-  font-size: var(--step-1);
+.feature:nth-of-type(even) .feature__art {
+  order: 1;
+}
+
+/* The drawings are cream on the logo's anthracite in both themes. */
+.feature__art {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  background: #23262b;
+}
+
+:root[data-theme="dark"] .feature__art {
+  background: #1b1d21;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .feature__art {
+    background: #1b1d21;
+  }
+}
+
+.feature__title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-serif);
+  font-size: var(--step-3);
+  line-height: 1.15;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-.card__body {
+.feature__body {
   margin: 0;
-  color: var(--muted);
   font-size: var(--step-0);
+  text-wrap: pretty;
+}
+
+.feature__links {
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.3rem;
+  list-style: none;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature:nth-of-type(even) .feature__art {
+    order: 0;
+  }
+}
+
+/* -- where it runs -- */
+
+.platforms {
+  margin: 1.2rem 0 1.8rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.2rem;
+}
+
+.platforms dt {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.platforms dd {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
 }
 
 .section--prose .prose,
@@ -928,8 +988,7 @@ a:hover {
 
   .button:hover,
   .shot:hover,
-  .shot:focus-within,
-  .card:hover {
+  .shot:focus-within {
     transform: none;
   }
 }

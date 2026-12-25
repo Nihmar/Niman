@@ -2,12 +2,12 @@
 
 Four folders, by what each holds:
 
-- **`user/`** — how to use Niman: getting started, the Home, editing, list notes
-  and shopping lists, slide notes, flashcards, kanban boards, books and their catalogs, export, organization, the journal, statistics, search, text
-  recognition, web capture, links,
-  templates, tasks and reminders, themes, the per-library Features switches,
-  home-screen widgets, settings,
-  shortcuts, sync, and platform notes.
+- **`user/`** — how to use Niman: getting started; the tree, attachments, search,
+  export and sync; editing, links, templates and web capture; list notes, kanban
+  boards, flashcards and slides; projects, whiteboards and the view block; books
+  and their catalogs, and text recognition; the Home, tasks and reminders, the
+  journal, statistics and the home-screen widgets; the per-library Features
+  switches, settings, themes, shortcuts, and platform notes.
 - **`dev/`** — how to build and change Niman: architecture, build
   instructions, code conventions, memory, the documentation site and the
   release process. Living documentation, kept current with the code.
