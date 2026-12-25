@@ -7184,6 +7184,8 @@ final class GreekStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Κείμενα που κρατήθηκαν δύο φορές: $count';
   @override
+  String whiteboardChosen(int count) => 'Επιλεγμένες: $count';
+  @override
   String get whiteboardFirstText => 'Πρώτο κείμενο';
   @override
   String get whiteboardSecondText => 'Δεύτερο κείμενο';

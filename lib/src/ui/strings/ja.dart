@@ -6384,6 +6384,8 @@ final class JapaneseStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => '二重に残したテキスト: $count';
   @override
+  String whiteboardChosen(int count) => '選択中: $count';
+  @override
   String get whiteboardFirstText => '1つ目のテキスト';
   @override
   String get whiteboardSecondText => '2つ目のテキスト';

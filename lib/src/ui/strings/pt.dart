@@ -7024,6 +7024,8 @@ final class PortugueseStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Textos mantidos duas vezes: $count';
   @override
+  String whiteboardChosen(int count) => 'Selecionados: $count';
+  @override
   String get whiteboardFirstText => 'Primeiro texto';
   @override
   String get whiteboardSecondText => 'Segundo texto';

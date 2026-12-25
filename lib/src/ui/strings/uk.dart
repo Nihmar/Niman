@@ -7045,6 +7045,8 @@ final class UkrainianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Тексти, збережені двічі: $count';
   @override
+  String whiteboardChosen(int count) => 'Вибрано: $count';
+  @override
   String get whiteboardFirstText => 'Перший текст';
   @override
   String get whiteboardSecondText => 'Другий текст';

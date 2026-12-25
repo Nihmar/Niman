@@ -3343,6 +3343,7 @@ final class AppStrings {
   static String get whiteboardChooseText => _s.whiteboardChooseText;
   static String whiteboardTextsTwice(int count) =>
       _s.whiteboardTextsTwice(count);
+  static String whiteboardChosen(int count) => _s.whiteboardChosen(count);
   static String get whiteboardFirstText => _s.whiteboardFirstText;
   static String get whiteboardSecondText => _s.whiteboardSecondText;
   static String get whiteboardMergedAlready => _s.whiteboardMergedAlready;

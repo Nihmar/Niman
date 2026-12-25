@@ -7039,6 +7039,8 @@ final class LithuanianStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Du kartus išsaugoti tekstai: $count';
   @override
+  String whiteboardChosen(int count) => 'Pasirinkta: $count';
+  @override
   String get whiteboardFirstText => 'Pirmas tekstas';
   @override
   String get whiteboardSecondText => 'Antras tekstas';

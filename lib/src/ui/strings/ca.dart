@@ -7075,6 +7075,8 @@ final class CatalanStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Textos conservats dues vegades: $count';
   @override
+  String whiteboardChosen(int count) => 'Seleccionades: $count';
+  @override
   String get whiteboardFirstText => 'Primer text';
   @override
   String get whiteboardSecondText => 'Segon text';

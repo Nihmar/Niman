@@ -6931,6 +6931,8 @@ final class LatvianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Divreiz saglabātie teksti: $count';
   @override
+  String whiteboardChosen(int count) => 'Atlasīts: $count';
+  @override
   String get whiteboardFirstText => 'Pirmais teksts';
   @override
   String get whiteboardSecondText => 'Otrais teksts';

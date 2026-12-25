@@ -6938,6 +6938,8 @@ final class DanishStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Tekster bevaret to gange: $count';
   @override
+  String whiteboardChosen(int count) => 'Valgt: $count';
+  @override
   String get whiteboardFirstText => 'Første tekst';
   @override
   String get whiteboardSecondText => 'Anden tekst';

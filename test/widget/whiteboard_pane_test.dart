@@ -660,6 +660,69 @@ void main() {
     });
   });
 
+  group('a finger held on a card', () {
+    final three = _file([
+      _text('a', 32, 128),
+      _text('b', 232, 128),
+      _text('c', 32, 328),
+    ]);
+    const chosen = Key('whiteboard-chosen');
+
+    Future<_Board> hold(WidgetTester tester) async {
+      final board = _Board(
+        tester,
+        three,
+        touch: true,
+        size: const Size(800, 700),
+      );
+      await board.open();
+      await tester.longPressAt(board.at(100, 176));
+      await tester.pumpAndSettle();
+      return board;
+    }
+
+    testWidgets('starts choosing: a tap takes one more, or lets it go', (
+      tester,
+    ) async {
+      final board = await hold(tester);
+      expect(find.text(AppStrings.whiteboardChosen(1)), findsOne);
+      await board.click(300, 176);
+      await board.click(100, 376);
+      expect(find.text(AppStrings.whiteboardChosen(3)), findsOne);
+      await board.click(100, 376);
+      expect(find.text(AppStrings.whiteboardChosen(2)), findsOne);
+
+      // The ones chosen move together, by any of them.
+      await board.drag(const Offset(300, 176), const Offset(364, 176));
+      final doc = await board.read();
+      // By the grid, their distance kept.
+      expect([for (final node in doc.nodes) node.x], [88, 288, 32]);
+
+      await board.press('delete');
+      expect((await board.read()).nodes.single.id, 'c');
+      expect(find.byKey(chosen), findsNothing);
+    });
+
+    testWidgets('and the count leaves it, as the last one let go', (
+      tester,
+    ) async {
+      final board = await hold(tester);
+      await tester.tap(find.byKey(chosen));
+      await tester.pumpAndSettle();
+      expect(find.byKey(chosen), findsNothing);
+      // A tap selects again, one at a time.
+      await board.click(100, 176);
+      await board.click(300, 176);
+      expect(find.byKey(chosen), findsNothing);
+      await tester.longPressAt(board.at(300, 176));
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.whiteboardChosen(1)), findsOne);
+      await board.click(300, 176);
+      expect(find.byKey(chosen), findsNothing);
+      expect(find.byKey(const Key('whiteboard-selection-bar')), findsNothing);
+    });
+  });
+
   group('the order', () {
     testWidgets('the last card of the file is on top and hit first', (
       tester,

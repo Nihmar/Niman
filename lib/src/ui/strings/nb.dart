@@ -6949,6 +6949,8 @@ final class NorwegianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Tekster beholdt to ganger: $count';
   @override
+  String whiteboardChosen(int count) => 'Valgt: $count';
+  @override
   String get whiteboardFirstText => 'Første tekst';
   @override
   String get whiteboardSecondText => 'Andre tekst';

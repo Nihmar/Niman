@@ -6892,6 +6892,8 @@ final class EnglishStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Texts kept twice: $count';
   @override
+  String whiteboardChosen(int count) => 'Selected: $count';
+  @override
   String get whiteboardFirstText => 'First text';
   @override
   String get whiteboardSecondText => 'Second text';

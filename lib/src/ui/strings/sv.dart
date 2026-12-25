@@ -7003,6 +7003,8 @@ final class SwedishStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Texter som sparats två gånger: $count';
   @override
+  String whiteboardChosen(int count) => 'Valda: $count';
+  @override
   String get whiteboardFirstText => 'Första texten';
   @override
   String get whiteboardSecondText => 'Andra texten';

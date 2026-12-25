@@ -6992,6 +6992,8 @@ final class SlovakStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Texty ponechané dvakrát: $count';
   @override
+  String whiteboardChosen(int count) => 'Vybraté: $count';
+  @override
   String get whiteboardFirstText => 'Prvý text';
   @override
   String get whiteboardSecondText => 'Druhý text';

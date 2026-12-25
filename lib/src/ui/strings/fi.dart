@@ -7008,6 +7008,8 @@ final class FinnishStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Kahdesti säilytetyt tekstit: $count';
   @override
+  String whiteboardChosen(int count) => 'Valittu: $count';
+  @override
   String get whiteboardFirstText => 'Ensimmäinen teksti';
   @override
   String get whiteboardSecondText => 'Toinen teksti';

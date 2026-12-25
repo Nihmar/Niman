@@ -7100,6 +7100,8 @@ final class PolishStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Teksty zachowane dwukrotnie: $count';
   @override
+  String whiteboardChosen(int count) => 'Zaznaczono: $count';
+  @override
   String get whiteboardFirstText => 'Pierwszy tekst';
   @override
   String get whiteboardSecondText => 'Drugi tekst';

@@ -362,7 +362,7 @@ the sync up: until then the two cards are there.
   what links to it. **Both** gives the copy a new id: that is all that says it
   is settled.
 - The list of what was merged is the history's comparison, of each side with the
-  version they started from. It is kept in memory for the run of the app
+  version they started from. It is this device's, in its support folder
   (`whiteboard_merges.dart`); the texts to choose between are in the file.
 - The question is one dialog, two columns on a wide window and the whole screen
   on a phone, where the texts are one under the other. A button at the head of
@@ -487,7 +487,7 @@ where the order lives. A project type can bring whiteboards along, with
 | A library that is a folder inside a vault: Obsidian's paths start higher up | The file is looked for from the library's root, then by the end of its path, then without the folders the library itself is in (`lib/src/whiteboard/whiteboard_targets.dart`). The path is written from the library's root for the cards Niman adds; a rename keeps the start the other app wrote. To be tried with a real vault | #1612 |
 | Does a note's card show the start of the text, or only the title and the fields? | The first lines for a note without a type; the fields for one with a type, then the text if there is room | #1609 |
 | Do cards snap to the grid of dots? | Yes, and `Alt` held down frees them. Cards dragged together keep their distances | #1610 |
-| Can several cards be selected by touch? | Phase 1 selects one, as the design draws it, and a group moves its cards together. Proposed: a long press on a card starts choosing several, as in the tree. **Not put to the owner yet** | #1611 |
+| Can several cards be selected by touch? | Phase 1 selects one, as the design draws it, and a group moves its cards together. Then: a long press on a card starts choosing several, as in the tree (`WhiteboardSelection.hold`) | #1611 |
 | Does a card take the colour of its note's type? | Proposed: no, the colour in the file is the user's. The type shows in the icon. **Not put to the owner yet** | #1617 |
 
 ## Not planned

@@ -170,7 +170,7 @@ final class _WhiteboardSurfaceViewState extends State<WhiteboardSurfaceView> {
           if (connecting != null)
             WhiteboardConnecting(open: _open, scene: scene)
           else
-            WhiteboardTwiceButton(open: _open, scene: scene),
+            WhiteboardHead(open: _open, scene: scene),
         ],
       ),
     );

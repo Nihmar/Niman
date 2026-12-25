@@ -6999,6 +6999,8 @@ final class BulgarianStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Текстове, запазени два пъти: $count';
   @override
+  String whiteboardChosen(int count) => 'Избрани: $count';
+  @override
   String get whiteboardFirstText => 'Първи текст';
   @override
   String get whiteboardSecondText => 'Втори текст';

@@ -3713,6 +3713,9 @@ abstract base class Strings {
   /// How many texts a whiteboard has twice.
   String whiteboardTextsTwice(int count);
 
+  /// How many cards a finger has chosen on a whiteboard.
+  String whiteboardChosen(int count);
+
   /// The text on the card itself.
   String get whiteboardFirstText;
 

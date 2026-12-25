@@ -7095,6 +7095,8 @@ final class RomanianStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Texte păstrate de două ori: $count';
   @override
+  String whiteboardChosen(int count) => 'Selectate: $count';
+  @override
   String get whiteboardFirstText => 'Primul text';
   @override
   String get whiteboardSecondText => 'Al doilea text';

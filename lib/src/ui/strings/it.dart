@@ -7039,6 +7039,8 @@ final class ItalianStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Testi conservati due volte: $count';
   @override
+  String whiteboardChosen(int count) => 'Selezionate: $count';
+  @override
   String get whiteboardFirstText => 'Primo testo';
   @override
   String get whiteboardSecondText => 'Secondo testo';

@@ -3,6 +3,8 @@
 /// no tap.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_gestures.dart';
 
@@ -11,6 +13,9 @@ final class WhiteboardPointerRecognizer extends OneSequenceGestureRecognizer {
   /// Feeds [gestures].
   new(this.gestures)
     : super(allowedButtonsFilter: (buttons) => buttons == kPrimaryButton);
+
+  /// Ends when a finger that has not moved is held.
+  Timer? _hold;
 
   /// The machine.
   WhiteboardGestures gestures;
@@ -24,7 +29,11 @@ final class WhiteboardPointerRecognizer extends OneSequenceGestureRecognizer {
     // Over the text being written the pointer is the editor's.
     if (gestures.phase == WhiteboardPhase.idle) return;
     super.addAllowedPointer(event);
-    if (taken) resolve(GestureDisposition.accepted);
+    _hold?.cancel();
+    if (taken) return resolve(GestureDisposition.accepted);
+    _hold = Timer(kLongPressTimeout, () {
+      if (gestures.hold()) resolve(GestureDisposition.accepted);
+    });
   }
 
   @override
@@ -62,13 +71,21 @@ final class WhiteboardPointerRecognizer extends OneSequenceGestureRecognizer {
   @override
   void rejectGesture(int pointer) {
     super.rejectGesture(pointer);
+    _hold?.cancel();
     // Something under the pointer took it first.
     if (gestures.phase == WhiteboardPhase.pressed) gestures.cancel();
     stopTrackingPointer(pointer);
   }
 
   @override
+  void dispose() {
+    _hold?.cancel();
+    super.dispose();
+  }
+
+  @override
   void didStopTrackingLastPointer(int pointer) {
+    _hold?.cancel();
     // Let go without moving: it was a tap, and not this recognizer's.
     resolve(GestureDisposition.rejected);
   }

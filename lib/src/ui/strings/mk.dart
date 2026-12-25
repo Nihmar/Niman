@@ -7019,6 +7019,8 @@ final class MacedonianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Текстови зачувани двапати: $count';
   @override
+  String whiteboardChosen(int count) => 'Избрани: $count';
+  @override
   String get whiteboardFirstText => 'Прв текст';
   @override
   String get whiteboardSecondText => 'Втор текст';

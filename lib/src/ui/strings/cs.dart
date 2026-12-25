@@ -6967,6 +6967,8 @@ final class CzechStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Texty zachované dvakrát: $count';
   @override
+  String whiteboardChosen(int count) => 'Vybráno: $count';
+  @override
   String get whiteboardFirstText => 'První text';
   @override
   String get whiteboardSecondText => 'Druhý text';

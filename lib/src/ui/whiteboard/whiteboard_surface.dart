@@ -66,7 +66,10 @@ final class WhiteboardSurface extends StatelessWidget {
     final selection = controller.selection;
     final viewport = open.viewport;
     final preview = controller.preview;
-    final node = selection.editing == null && selection.connecting == null
+    final node =
+        selection.editing == null &&
+            selection.connecting == null &&
+            !selection.choosing
         ? scene.nodes[selection.single]
         : null;
     return Listener(

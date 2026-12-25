@@ -7054,6 +7054,8 @@ final class BasqueStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Bi aldiz gordetako testuak: $count';
   @override
+  String whiteboardChosen(int count) => 'Hautatuta: $count';
+  @override
   String get whiteboardFirstText => 'Lehen testua';
   @override
   String get whiteboardSecondText => 'Bigarren testua';

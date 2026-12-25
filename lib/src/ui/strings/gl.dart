@@ -7017,6 +7017,8 @@ final class GalicianStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Textos conservados dúas veces: $count';
   @override
+  String whiteboardChosen(int count) => 'Seleccionadas: $count';
+  @override
   String get whiteboardFirstText => 'Primeiro texto';
   @override
   String get whiteboardSecondText => 'Segundo texto';

@@ -7044,6 +7044,8 @@ final class CroatianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Tekstovi sačuvani dvaput: $count';
   @override
+  String whiteboardChosen(int count) => 'Odabrano: $count';
+  @override
   String get whiteboardFirstText => 'Prvi tekst';
   @override
   String get whiteboardSecondText => 'Drugi tekst';

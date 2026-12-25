@@ -7073,6 +7073,8 @@ final class DutchStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Dubbel bewaarde teksten: $count';
   @override
+  String whiteboardChosen(int count) => 'Geselecteerd: $count';
+  @override
   String get whiteboardFirstText => 'Eerste tekst';
   @override
   String get whiteboardSecondText => 'Tweede tekst';

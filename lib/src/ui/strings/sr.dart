@@ -7017,6 +7017,8 @@ final class SerbianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Текстови сачувани двапут: $count';
   @override
+  String whiteboardChosen(int count) => 'Изабрано: $count';
+  @override
   String get whiteboardFirstText => 'Први текст';
   @override
   String get whiteboardSecondText => 'Други текст';

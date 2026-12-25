@@ -7120,6 +7120,8 @@ final class GermanStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Doppelt behaltene Texte: $count';
   @override
+  String whiteboardChosen(int count) => 'Ausgewählt: $count';
+  @override
   String get whiteboardFirstText => 'Erster Text';
   @override
   String get whiteboardSecondText => 'Zweiter Text';

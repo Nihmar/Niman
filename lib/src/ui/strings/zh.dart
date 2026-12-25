@@ -6259,6 +6259,8 @@ final class ChineseStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => '保留了两份的文本: $count';
   @override
+  String whiteboardChosen(int count) => '已选择: $count';
+  @override
   String get whiteboardFirstText => '第一份文本';
   @override
   String get whiteboardSecondText => '第二份文本';

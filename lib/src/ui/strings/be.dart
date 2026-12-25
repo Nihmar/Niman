@@ -7042,6 +7042,8 @@ final class BelarusianStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Тэксты, захаваныя двойчы: $count';
   @override
+  String whiteboardChosen(int count) => 'Выбрана: $count';
+  @override
   String get whiteboardFirstText => 'Першы тэкст';
   @override
   String get whiteboardSecondText => 'Другі тэкст';

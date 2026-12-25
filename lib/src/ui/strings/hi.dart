@@ -6880,6 +6880,8 @@ final class HindiStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'दो बार रखे गए पाठ: $count';
   @override
+  String whiteboardChosen(int count) => 'चुने गए: $count';
+  @override
   String get whiteboardFirstText => 'पहला पाठ';
   @override
   String get whiteboardSecondText => 'दूसरा पाठ';

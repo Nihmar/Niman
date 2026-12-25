@@ -6894,6 +6894,8 @@ final class EstonianStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Kahel kujul alles jäetud tekstid: $count';
   @override
+  String whiteboardChosen(int count) => 'Valitud: $count';
+  @override
   String get whiteboardFirstText => 'Esimene tekst';
   @override
   String get whiteboardSecondText => 'Teine tekst';

@@ -7178,6 +7178,8 @@ final class FrenchStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Textes conservés en double: $count';
   @override
+  String whiteboardChosen(int count) => 'Sélection: $count';
+  @override
   String get whiteboardFirstText => 'Premier texte';
   @override
   String get whiteboardSecondText => 'Second texte';

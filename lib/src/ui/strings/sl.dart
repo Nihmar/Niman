@@ -6990,6 +6990,8 @@ final class SlovenianStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Dvakrat ohranjena besedila: $count';
   @override
+  String whiteboardChosen(int count) => 'Izbrano: $count';
+  @override
   String get whiteboardFirstText => 'Prvo besedilo';
   @override
   String get whiteboardSecondText => 'Drugo besedilo';

@@ -7007,6 +7007,8 @@ final class AlbanianStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Tekste të ruajtura dy herë: $count';
   @override
+  String whiteboardChosen(int count) => 'Zgjedhur: $count';
+  @override
   String get whiteboardFirstText => 'Teksti i parë';
   @override
   String get whiteboardSecondText => 'Teksti i dytë';

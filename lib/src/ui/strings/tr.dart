@@ -6888,6 +6888,8 @@ final class TurkishStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'İki kez saklanan metinler: $count';
   @override
+  String whiteboardChosen(int count) => 'Seçili: $count';
+  @override
   String get whiteboardFirstText => 'İlk metin';
   @override
   String get whiteboardSecondText => 'İkinci metin';

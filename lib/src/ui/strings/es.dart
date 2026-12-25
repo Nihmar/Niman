@@ -7068,6 +7068,8 @@ final class SpanishStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Textos conservados dos veces: $count';
   @override
+  String whiteboardChosen(int count) => 'Seleccionadas: $count';
+  @override
   String get whiteboardFirstText => 'Primer texto';
   @override
   String get whiteboardSecondText => 'Segundo texto';

@@ -6979,6 +6979,8 @@ final class IcelandicStrings extends Strings {
   @override
   String whiteboardTextsTwice(int count) => 'Textar geymdir tvisvar: $count';
   @override
+  String whiteboardChosen(int count) => 'Valið: $count';
+  @override
   String get whiteboardFirstText => 'Fyrri texti';
   @override
   String get whiteboardSecondText => 'Seinni texti';

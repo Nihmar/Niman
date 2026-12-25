@@ -30,7 +30,6 @@ import 'package:niman/src/ui/whiteboard/whiteboard_viewport.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_workings.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
-import 'package:niman/src/whiteboard/whiteboard_twice.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:path/path.dart' as p;
 
@@ -442,9 +441,10 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
 
   void _showList(bool list) {
     if (list == _list) return;
-    _open.controller.selection
+    final selection = _open.controller.selection
       ..stopEditing()
       ..stopConnecting();
+    if (selection.choosing) selection.clear();
     setState(() => _list = list);
   }
 
@@ -458,7 +458,7 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
         Padding(
           // The last row clears the bar, the first what is at the head.
           padding: EdgeInsets.only(
-            top: whiteboardTextsTwice(scene.document).isEmpty ? 0 : 56,
+            top: WhiteboardHead.saysOf(_open, scene) ? 56 : 0,
             bottom: 72,
           ),
           child: WhiteboardListView(
@@ -483,7 +483,7 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
           ),
         ),
         if (connecting == null)
-          WhiteboardTwiceButton(open: _open, scene: scene)
+          WhiteboardHead(open: _open, scene: scene)
         else
           WhiteboardConnecting(open: _open, scene: scene),
         if (touch)

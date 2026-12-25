@@ -6985,6 +6985,8 @@ final class HungarianStrings extends Strings {
   String whiteboardTextsTwice(int count) =>
       'Kétszer megőrzött szövegek: $count';
   @override
+  String whiteboardChosen(int count) => 'Kijelölve: $count';
+  @override
   String get whiteboardFirstText => 'Első szöveg';
   @override
   String get whiteboardSecondText => 'Második szöveg';
