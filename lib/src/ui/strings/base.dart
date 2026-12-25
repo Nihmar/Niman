@@ -3402,6 +3402,9 @@ abstract base class Strings {
   /// What a text card of a project's whiteboard can become (#1618).
   String get whiteboardTurnInto;
   String get whiteboardPlainNote;
+
+  /// Makes a whiteboard of the scenes of a Manuscript (#1619).
+  String get whiteboardLayOutScenes;
   String get novelWhen;
   String get novelPov;
   String get novelStatus;

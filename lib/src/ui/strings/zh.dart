@@ -5730,6 +5730,8 @@ final class ChineseStrings extends Strings {
   @override
   String get whiteboardPlainNote => '普通笔记';
   @override
+  String get whiteboardLayOutScenes => '按章排列场景';
+  @override
   String get novelWhen => '时间';
   @override
   String get novelPov => '视角';

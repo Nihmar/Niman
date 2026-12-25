@@ -6515,6 +6515,8 @@ final class DutchStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Gewone notitie';
   @override
+  String get whiteboardLayOutScenes => 'Scènes per hoofdstuk indelen';
+  @override
   String get novelWhen => 'Wanneer';
   @override
   String get novelPov => 'Perspectief';

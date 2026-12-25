@@ -6495,6 +6495,8 @@ final class CroatianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Obična napomena';
   @override
+  String get whiteboardLayOutScenes => 'Rasporedi prizore po poglavljima';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Točka gledišta';

@@ -6499,6 +6499,8 @@ final class BasqueStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Ohar arrunta';
   @override
+  String get whiteboardLayOutScenes => 'Antolatu eszenak kapituluka';
+  @override
   String get novelWhen => 'Noiz';
   @override
   String get novelPov => 'Ikuspuntua';

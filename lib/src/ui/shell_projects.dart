@@ -12,6 +12,8 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/library_projects.dart';
+import 'package:niman/src/projects/manuscript.dart';
+import 'package:niman/src/projects/manuscript_whiteboard.dart';
 import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_notes.dart';
@@ -38,6 +40,7 @@ final class ShellProjects {
     required this.templates,
     required this.workspace,
     required this.openFile,
+    required this.saveOpen,
     required this.context,
     required this.mounted,
   });
@@ -53,6 +56,9 @@ final class ShellProjects {
 
   /// Opens a file by its library-relative path.
   final ValueChanged<String> openFile;
+
+  /// Saves the unsaved edits of the open notes.
+  final Future<void> Function() saveOpen;
 
   /// Where the dialogs open.
   final BuildContext Function() context;
@@ -168,12 +174,14 @@ final class ShellProjects {
   }
 
   /// Offers the whiteboards of [project], wherever in its folder they are, and
-  /// a new one, which goes in a folder of theirs (#1617).
+  /// a new one, which goes in a folder of theirs (#1617): empty, or with the
+  /// scenes of the Manuscript by chapter (#1619).
   Future<void> _pickWhiteboard(Project project) async {
     final files = await (await session.fieldSource)?.filesUnder(
       project.folder,
       '.canvas',
     );
+    final book = await state.manuscriptOf(project);
     if (!mounted()) return;
     final pick = await showProjectNotePicker(
       context(),
@@ -183,12 +191,30 @@ final class ShellProjects {
           if (state.projects.of(file.path) == project)
             TypedNote(row: file, type: '', fields: const {}),
       ],
-      makes: AppStrings.newWhiteboardTitle,
+      makes: [
+        AppStrings.newWhiteboardTitle,
+        if (book != null && book.manuscript.scenes.isNotEmpty)
+          AppStrings.whiteboardLayOutScenes,
+      ],
     );
     final ops = session.ops;
     if (pick == null || ops == null || !mounted()) return;
     if (pick.note case final note?) return openFile(note.path);
     await templates.guard(() async {
+      var name = AppStrings.newWhiteboardDefault;
+      var content = emptyWhiteboardText;
+      if (pick.makes == AppStrings.whiteboardLayOutScenes) {
+        // A scene moved a moment ago is not on the disk yet.
+        await saveOpen();
+        final now = await state.manuscriptOf(project);
+        final links = await session.linkSource;
+        if (now == null || links == null) return;
+        name = p.posix.basenameWithoutExtension(now.path);
+        content = whiteboardOfManuscript(
+          now.manuscript,
+          await scenesOf(now.manuscript, now.path, links),
+        );
+      }
       final folder = joinRel([
         project.folder,
         AppStrings.featureNameWhiteboards,
@@ -196,8 +222,8 @@ final class ShellProjects {
       final _ = await ops.ensureFolder(folder);
       final made = await ops.createNote(
         parentPath: folder,
-        name: pick.typed.isEmpty ? AppStrings.newWhiteboardDefault : pick.typed,
-        content: emptyWhiteboardText,
+        name: pick.typed.isEmpty ? name : pick.typed,
+        content: content,
         extension: '.canvas',
       );
       openFile(made.path);

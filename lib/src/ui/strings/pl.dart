@@ -6547,6 +6547,8 @@ final class PolishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Zwykła notatka';
   @override
+  String get whiteboardLayOutScenes => 'Rozłóż sceny według rozdziałów';
+  @override
   String get novelWhen => 'Kiedy';
   @override
   String get novelPov => 'Punkt widzenia';

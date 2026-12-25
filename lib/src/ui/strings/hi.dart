@@ -6334,6 +6334,8 @@ final class HindiStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'सादा नोट';
   @override
+  String get whiteboardLayOutScenes => 'दृश्यों को अध्याय के अनुसार सजाएँ';
+  @override
   String get novelWhen => 'कब';
   @override
   String get novelPov => 'दृष्टिकोण';

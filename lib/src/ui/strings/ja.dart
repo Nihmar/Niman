@@ -5854,6 +5854,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get whiteboardPlainNote => '通常のノート';
   @override
+  String get whiteboardLayOutScenes => 'シーンを章ごとに並べる';
+  @override
   String get novelWhen => 'いつ';
   @override
   String get novelPov => '視点';

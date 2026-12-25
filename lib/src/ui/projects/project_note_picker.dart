@@ -10,11 +10,13 @@ import 'package:niman/src/ui/projects/project_icons.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
-/// What the picker answers: the `note` picked, or the template `make` to make
-/// one from, with the name `typed` so far.
+/// What the picker answers: the `note` picked, or what to make — the template
+/// `make` to make one from, or the one of `makes` pressed — with the name
+/// `typed` so far.
 typedef ProjectNotePick = ({
   TypedNote? note,
   ProjectTemplate? make,
+  String? makes,
   String typed,
 });
 
@@ -25,14 +27,13 @@ String templateLabel(ProjectTemplate template) =>
 /// Asks for one of [notes], or for a new one from [templates]. A sheet on a
 /// phone, a dialog elsewhere; null when it is dismissed.
 ///
-/// [makes] is what else can be made, with no template: neither a `note` nor a
-/// `make` in the answer is that.
+/// [makes] is what else can be made, with no template, by its name.
 Future<ProjectNotePick?> showProjectNotePicker(
   BuildContext context, {
   required String title,
   required List<TypedNote> notes,
   List<ProjectTemplate> templates = const [],
-  String? makes,
+  List<String> makes = const [],
 }) {
   final picker = ProjectNotePicker(
     title: title,
@@ -77,7 +78,7 @@ final class ProjectNotePicker extends StatefulWidget {
     required this.title,
     required this.notes,
     required this.templates,
-    this.makes,
+    this.makes = const [],
     super.key,
   });
 
@@ -91,7 +92,7 @@ final class ProjectNotePicker extends StatefulWidget {
   final List<ProjectTemplate> templates;
 
   /// What else can be made, with no template.
-  final String? makes;
+  final List<String> makes;
 
   @override
   State<ProjectNotePicker> createState() => _ProjectNotePickerState();
@@ -103,10 +104,11 @@ final class _ProjectNotePickerState extends State<ProjectNotePicker> {
   late final List<TypedNote> _sorted = [...widget.notes]
     ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
-  void _answer({TypedNote? note, ProjectTemplate? make}) =>
+  void _answer({TypedNote? note, ProjectTemplate? make, String? makes}) =>
       Navigator.pop<ProjectNotePick>(context, (
         note: note,
         make: make,
+        makes: makes,
         typed: _typed.trim(),
       ));
 
@@ -120,7 +122,7 @@ final class _ProjectNotePickerState extends State<ProjectNotePicker> {
               if (note.name.toLowerCase().contains(wanted)) note,
           ];
     final makes = widget.makes;
-    final made = widget.templates.length + (makes == null ? 0 : 1);
+    final made = widget.templates.length + makes.length;
     return Material(
       type: MaterialType.transparency,
       child: Column(
@@ -148,17 +150,17 @@ final class _ProjectNotePickerState extends State<ProjectNotePicker> {
               shrinkWrap: true,
               itemCount: made + shown.length,
               itemBuilder: (context, index) {
-                if (makes != null && index == 0) {
+                if (index < makes.length) {
+                  final name = makes[index];
                   return ListTile(
-                    key: const Key('project-make'),
+                    key: Key('project-make-$name'),
                     leading: const Icon(Icons.add),
-                    title: Text(makes),
-                    onTap: _answer,
+                    title: Text(name),
+                    onTap: () => _answer(makes: name),
                   );
                 }
                 if (index < made) {
-                  final template =
-                      widget.templates[index - (makes == null ? 0 : 1)];
+                  final template = widget.templates[index - makes.length];
                   return ListTile(
                     key: Key('project-make-${template.type}'),
                     leading: const Icon(Icons.add),

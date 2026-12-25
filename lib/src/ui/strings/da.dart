@@ -6387,6 +6387,8 @@ final class DanishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Almindelig note';
   @override
+  String get whiteboardLayOutScenes => 'Læg scenerne ud efter kapitel';
+  @override
   String get novelWhen => 'Hvornår';
   @override
   String get novelPov => 'Synsvinkel';

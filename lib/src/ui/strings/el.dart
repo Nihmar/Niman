@@ -6626,6 +6626,8 @@ final class GreekStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Απλή σημείωση';
   @override
+  String get whiteboardLayOutScenes => 'Διάταξη των σκηνών ανά κεφάλαιο';
+  @override
   String get novelWhen => 'Πότε';
   @override
   String get novelPov => 'Οπτική γωνία';

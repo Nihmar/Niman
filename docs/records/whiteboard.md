@@ -1,7 +1,7 @@
 # Whiteboards (#1607)
 
 The plan, written before the code (2026-12-23), and how phase 1 was built
-([below](#as-built-phase-1-2026-12-24)). Phases 2 to 4 are not started. The
+([below](#as-built-phase-1-2026-12-24)). All four phases are built. The
 screens are in [docs/design/whiteboard](../design/whiteboard/README.md), and the
 user's page is [whiteboard](../user/whiteboard.md).
 
@@ -445,6 +445,19 @@ Small, and only if phase 3 is used. *Lay out the scenes by chapter* makes a new
 whiteboard from the Manuscript: a picture of that moment, not a second place
 where the order lives. A project type can bring whiteboards along, with
 `{{project}}` replaced in the paths of their cards.
+
+### As built (#1619, 2026-12-25)
+
+- *Lay out the scenes by chapter* is in the list of the project's whiteboards,
+  under *New whiteboard*, when the Manuscript has a scene. A chapter is a group
+  with its scenes in a column, six chapters to a row; a part is a group around
+  its chapters. The file is named after the Manuscript.
+- A scene that names no note is a text card with its link. The writer's own
+  lines, and the scenes not placed, are left out.
+- **A type's whiteboards** are the `.canvas` files of its folder. All the
+  placeholders of a template that need no answer are replaced, not `{{project}}`
+  alone: the project note is named by `{{title}}`. A folder made a project gets
+  none, as it gets no Manuscript.
 
 ## Rules for the code
 

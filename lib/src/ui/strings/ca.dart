@@ -6519,6 +6519,8 @@ final class CatalanStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Nota simple';
   @override
+  String get whiteboardLayOutScenes => 'Disposa les escenes per capítol';
+  @override
   String get novelWhen => 'Quan';
   @override
   String get novelPov => 'Punt de vista';

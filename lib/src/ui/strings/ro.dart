@@ -6540,6 +6540,8 @@ final class RomanianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Notă simplă';
   @override
+  String get whiteboardLayOutScenes => 'Așază scenele pe capitole';
+  @override
   String get novelWhen => 'Când';
   @override
   String get novelPov => 'Punct de vedere';

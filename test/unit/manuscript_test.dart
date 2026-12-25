@@ -1,12 +1,20 @@
 // #1592: the Manuscript — what its Markdown reads as, and that a move writes
 // back the same lines in another order; two devices moving different scenes
 // merge without a question.
+import 'dart:ui' show Rect;
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/db/index_database.dart' show Note;
 import 'package:niman/src/diff/three_way.dart';
 import 'package:niman/src/kanban/card_edits.dart';
 import 'package:niman/src/kanban/column_edits.dart';
+import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/projects/chapter_edits.dart';
 import 'package:niman/src/projects/manuscript.dart';
+import 'package:niman/src/projects/manuscript_whiteboard.dart';
+import 'package:niman/src/whiteboard/whiteboard_document.dart';
+import 'package:niman/src/whiteboard/whiteboard_list_rows.dart';
+import 'package:niman/src/whiteboard/whiteboard_outline.dart';
 
 const _book = '''
 ---
@@ -43,6 +51,115 @@ List<String> _names(Manuscript book) => [
 ];
 
 void main() {
+  group('laid out on a whiteboard (#1619)', () {
+    ResolvedNote note(String path) => ResolvedNote(
+      note: Note(
+        id: 0,
+        path: path,
+        parent: 0,
+        name: path,
+        nameKey: path,
+        isDir: false,
+        size: 0,
+        modified: DateTime(2026),
+        created: DateTime(2026),
+        pinned: false,
+      ),
+    );
+
+    test('chapters are groups in their parts, and a lost scene keeps its '
+        'link', () {
+      final book = Manuscript.of(_book);
+      final doc = WhiteboardDocument.parse(
+        whiteboardOfManuscript(book, {
+          for (final scene in book.scenes)
+            scene: scene.text == '[[Wreck]]'
+                ? null
+                : note('${scene.number}.md'),
+        }),
+      );
+      final outline = WhiteboardOutline.of(doc.nodes);
+      expect(
+        [
+          for (final node in doc.nodes)
+            if (!node.isGroup)
+              [
+                ...outline.groupsAround(node.id).map((group) => group.label),
+                node.file ?? node.text,
+              ].join(' > '),
+        ],
+        [
+          'Part one > The keeper > 1.md',
+          'Part one > The keeper > 2.md',
+          'Part one > The harbour > 3.md',
+          'Part two > The storm > [[Wreck]]',
+        ],
+      );
+    });
+
+    test('a novel of a hundred scenes has no card over another', () {
+      final book = Manuscript.of(
+        [
+          '## Before',
+          '- [[Prologue]]',
+          for (var part = 0; part < 3; part++) ...[
+            '# Part $part',
+            for (var chapter = 0; chapter < 8; chapter++) ...[
+              '## Chapter $part.$chapter',
+              for (var scene = 0; scene < chapter; scene++)
+                '- [[Scene $part.$chapter.$scene]]',
+            ],
+          ],
+          '## Last',
+          for (var scene = 0; scene < 15; scene++) '- [[End $scene]]',
+        ].join('\n'),
+      );
+      expect(book.scenes, hasLength(100));
+      final doc = WhiteboardDocument.parse(
+        whiteboardOfManuscript(book, const {}),
+      );
+      final outline = WhiteboardOutline.of(doc.nodes);
+      Rect box(WhiteboardNode node) =>
+          Rect.fromLTWH(node.x, node.y, node.width, node.height);
+      final cards = [
+        for (final node in doc.nodes)
+          if (!node.isGroup) node,
+      ];
+      final groups = [
+        for (final node in doc.nodes)
+          if (node.isGroup) node,
+      ];
+      expect(cards, hasLength(100));
+      for (final some in [cards, groups]) {
+        for (final (at, one) in some.indexed) {
+          for (final other in some.skip(at + 1)) {
+            if (outline.groupOf(one.id) == other ||
+                outline.groupOf(other.id) == one) {
+              continue;
+            }
+            expect(
+              box(one).overlaps(box(other)),
+              isFalse,
+              reason: '${one.label ?? one.text} ${other.label ?? other.text}',
+            );
+          }
+        }
+      }
+      // Whole inside its chapter, and read in the order of the book.
+      for (final card in cards) {
+        final chapter = box(outline.groupOf(card.id)!);
+        expect(chapter.expandToInclude(box(card)), chapter);
+      }
+      expect(
+        [
+          for (final row in whiteboardListRows(doc))
+            if (row is WhiteboardListCard) row.node.text,
+        ],
+        [for (final scene in book.scenes) scene.text],
+      );
+    });
+  });
+
   test('chapters, parts and scenes are read, and nothing is dropped', () {
     final book = Manuscript.of(_book);
     expect(book.asides, ['What the book is about.']);

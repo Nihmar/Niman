@@ -6470,6 +6470,8 @@ final class SerbianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Обична белешка';
   @override
+  String get whiteboardLayOutScenes => 'Распореди сцене по поглављима';
+  @override
   String get novelWhen => 'Када';
   @override
   String get novelPov => 'Тачка гледишта';

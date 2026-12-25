@@ -6494,6 +6494,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Звичайна нотатка';
   @override
+  String get whiteboardLayOutScenes => 'Розкласти сцени за розділами';
+  @override
   String get novelWhen => 'Коли';
   @override
   String get novelPov => 'Точка зору';

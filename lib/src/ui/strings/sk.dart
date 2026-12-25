@@ -6444,6 +6444,8 @@ final class SlovakStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Obyčajná poznámka';
   @override
+  String get whiteboardLayOutScenes => 'Rozložiť scény podľa kapitol';
+  @override
   String get novelWhen => 'Kedy';
   @override
   String get novelPov => 'Uhol pohľadu';

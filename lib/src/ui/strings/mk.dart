@@ -6467,6 +6467,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Обична белешка';
   @override
+  String get whiteboardLayOutScenes => 'Распореди ги сцените по поглавја';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

@@ -6489,6 +6489,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Paprasta pastaba';
   @override
+  String get whiteboardLayOutScenes => 'Išdėstyti scenas pagal skyrius';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Požiūrio taškas';

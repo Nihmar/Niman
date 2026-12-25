@@ -153,18 +153,34 @@ final class ProjectsState extends ChangeNotifier {
       _places[project.folder] ??= _readPlaces(project);
 
   Future<Map<String, ScenePlace>> _readPlaces(Project project) async {
+    final links = await session.linkSource;
+    if (links == null) return const {};
+    try {
+      final book = await manuscriptOf(project);
+      if (book == null) return const {};
+      return await scenePlaces(book.manuscript, book.path, links);
+    } on Object {
+      // The library is closing: there is nothing to say of it.
+      return const {};
+    }
+  }
+
+  /// The Manuscript of [project] as it is on the disk, and the path of its
+  /// note; null for a project without one.
+  Future<({String path, Manuscript manuscript})?> manuscriptOf(
+    Project project,
+  ) async {
     final book = (await notesOf(project))
         .where((note) => note.type == manuscriptNoteType)
         .firstOrNull;
     final ops = session.ops;
-    final links = await session.linkSource;
-    if (book == null || ops == null || links == null) return const {};
+    if (book == null || ops == null) return null;
     try {
       final text = await ops.readNote(book.path);
-      return await scenePlaces(Manuscript.of(text), book.path, links);
+      return (path: book.path, manuscript: Manuscript.of(text));
     } on Object {
       // Gone since the index was read: the next read has it so.
-      return const {};
+      return null;
     }
   }
 

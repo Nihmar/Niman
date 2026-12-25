@@ -6398,6 +6398,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Vanlig notat';
   @override
+  String get whiteboardLayOutScenes => 'Legg ut scenene etter kapittel';
+  @override
   String get novelWhen => 'Når';
   @override
   String get novelPov => 'Synsvinkel';

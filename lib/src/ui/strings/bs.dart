@@ -6481,6 +6481,8 @@ final class BosnianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Obična bilješka';
   @override
+  String get whiteboardLayOutScenes => 'Rasporedi scene po poglavljima';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Tačka gledišta';

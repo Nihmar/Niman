@@ -6561,6 +6561,8 @@ final class GermanStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Einfache Notiz';
   @override
+  String get whiteboardLayOutScenes => 'Szenen nach Kapiteln anordnen';
+  @override
   String get novelWhen => 'Wann';
   @override
   String get novelPov => 'Perspektive';

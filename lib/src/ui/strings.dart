@@ -3069,6 +3069,7 @@ final class AppStrings {
   static String get whiteboardOnlyAbsent => _s.whiteboardOnlyAbsent;
   static String get whiteboardTurnInto => _s.whiteboardTurnInto;
   static String get whiteboardPlainNote => _s.whiteboardPlainNote;
+  static String get whiteboardLayOutScenes => _s.whiteboardLayOutScenes;
   static String get novelWhen => _s.novelWhen;
   static String get novelPov => _s.novelPov;
   static String get novelStatus => _s.novelStatus;

@@ -6450,6 +6450,8 @@ final class SwedishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Vanlig anteckning';
   @override
+  String get whiteboardLayOutScenes => 'Lägg ut scenerna efter kapitel';
+  @override
   String get novelWhen => 'När';
   @override
   String get novelPov => 'Perspektiv';

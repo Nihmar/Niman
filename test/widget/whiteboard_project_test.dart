@@ -386,13 +386,29 @@ void main() {
     expect(key('project-note-Other.canvas'), findsNothing);
     await tester.enterText(key('project-note-filter'), 'Who did it');
     await tester.pump();
-    await tester.tap(key('project-make'));
+    await tester.tap(key('project-make-${AppStrings.newWhiteboardTitle}'));
     await settle(tester);
     expect(
       controller.contentOf(
         'Book/${AppStrings.featureNameWhiteboards}/Who did it.canvas',
       ),
       contains('"nodes"'),
+    );
+
+    await tester.ensureVisible(key('project-bar-whiteboards'));
+    await tester.tap(key('project-bar-whiteboards'));
+    await settle(tester);
+    await tester.tap(key('project-make-${AppStrings.whiteboardLayOutScenes}'));
+    await settle(tester);
+    // #1619: named after the Manuscript, with its scenes in its chapter.
+    final laid = WhiteboardDocument.parse(
+      controller.contentOf(
+        'Book/${AppStrings.featureNameWhiteboards}/Manuscript.canvas',
+      )!,
+    );
+    expect(
+      [for (final node in laid.nodes) node.label ?? node.file],
+      ['Low water', 'Book/Scenes/Fog.md', 'Book/Scenes/Nerina lies.md'],
     );
     expectNotesUntouched();
     await tester.pumpWidget(const SizedBox());

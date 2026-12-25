@@ -6380,6 +6380,8 @@ final class LatvianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Parasta piezīme';
   @override
+  String get whiteboardLayOutScenes => 'Izkārtot ainas pa nodaļām';
+  @override
   String get novelWhen => 'Kad';
   @override
   String get novelPov => 'Skatpunkts';

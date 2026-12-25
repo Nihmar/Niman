@@ -6346,6 +6346,8 @@ final class EstonianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Tavaline märge';
   @override
+  String get whiteboardLayOutScenes => 'Paiguta stseenid peatükkide kaupa';
+  @override
   String get novelWhen => 'Millal';
   @override
   String get novelPov => 'Vaatepunkt';

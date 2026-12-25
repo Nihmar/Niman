@@ -343,6 +343,7 @@ final class ShellTabBodies {
     templates: templateFlow,
     workspace: workspace,
     openFile: openSearchNote,
+    saveOpen: unsaved.saveAll,
     context: context,
     mounted: mounted,
   );

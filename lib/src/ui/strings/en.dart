@@ -6340,6 +6340,8 @@ final class EnglishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Plain note';
   @override
+  String get whiteboardLayOutScenes => 'Lay out the scenes by chapter';
+  @override
   String get novelWhen => 'When';
   @override
   String get novelPov => 'Point of view';

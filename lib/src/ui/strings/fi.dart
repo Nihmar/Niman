@@ -6455,6 +6455,8 @@ final class FinnishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Tavallinen muistiinpano';
   @override
+  String get whiteboardLayOutScenes => 'Asettele kohtaukset luvuittain';
+  @override
   String get novelWhen => 'Milloin';
   @override
   String get novelPov => 'Näkökulma';

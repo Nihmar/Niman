@@ -6484,6 +6484,8 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Nota semplice';
   @override
+  String get whiteboardLayOutScenes => 'Disponi le scene per capitolo';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Punto di vista';

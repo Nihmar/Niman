@@ -81,6 +81,14 @@ language in use, when the first novel is made. From then on it is yours: change
 it, and an update of Niman does not write over it. Copy the folder under another
 name to have a type of your own.
 
+A type can bring [whiteboards](whiteboard.md) too: a `.canvas` file in its folder
+is copied into each new project, in its *Whiteboards* folder, or, if it is in a
+folder of the type's, in the same one. In the paths, the texts and the names of
+its groups [placeholders](templates.md) are replaced as in a template:
+`{{project}}/Manuscript.md` is the new project's Manuscript, and
+`{{project}}/{{title}}.md` its project note. Write them in the file with a text
+editor: the app shows such a card as a note not found.
+
 ## Fields
 
 A template declares the fields of its notes in its `niman:` block:

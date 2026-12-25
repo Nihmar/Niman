@@ -6427,6 +6427,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Venjulegt minnisblað';
   @override
+  String get whiteboardLayOutScenes => 'Raða senunum eftir köflum';
+  @override
   String get novelWhen => 'Hvenær';
   @override
   String get novelPov => 'Sjónarhorn';

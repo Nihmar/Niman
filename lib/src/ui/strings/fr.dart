@@ -6622,6 +6622,8 @@ final class FrenchStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Note simple';
   @override
+  String get whiteboardLayOutScenes => 'Disposer les scènes par chapitre';
+  @override
   String get novelWhen => 'Quand';
   @override
   String get novelPov => 'Point de vue';

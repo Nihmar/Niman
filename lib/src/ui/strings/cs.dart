@@ -6420,6 +6420,8 @@ final class CzechStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Obyčejná poznámka';
   @override
+  String get whiteboardLayOutScenes => 'Rozložit scény podle kapitol';
+  @override
   String get novelWhen => 'Kdy';
   @override
   String get novelPov => 'Úhel pohledu';

@@ -323,6 +323,64 @@ void main() {
       );
     });
 
+    test('a type brings its whiteboards, with their paths in the project '
+        '(#1619)', () async {
+      await write(
+        'Templates/Projects/Saga',
+        'Book',
+        '---\ntype: project\n---\n',
+      );
+      const text = r'''
+{ "nodes": [
+  {"id":"a","type":"file","file":"{{project}}/{{title}}.md","x":0,"y":0,"width":10,"height":10},
+  {"id":"b","type":"text","text":"Of \"{{title}}\" {no}","x":0,"y":20,"width":10,"height":10, "mine": [ 1 ]}
+], "edges": [] }
+''';
+      Future<void> board(String folder, String name, String content) async {
+        final _ = await session.ops!.ensureFolder(folder);
+        await session.ops!.createNote(
+          parentPath: folder,
+          name: name,
+          content: content,
+          extension: '.canvas',
+        );
+      }
+
+      await board('Templates/Projects/Saga', 'Plot', text);
+      await board('Templates/Projects/Saga/Maps', 'World', 'not JSON');
+      final plan = await planNewProject(
+        session,
+        folder: 'Projects/Orsa',
+        type: 'Saga',
+      );
+      await makeProject(session, plan, type: 'Saga');
+      final plot =
+          'Projects/Orsa/${AppStrings.featureNameWhiteboards}/Plot.canvas';
+      expect(plan.notes.keys, [
+        'Projects/Orsa/Orsa.md',
+        'Projects/Orsa/Maps/World.canvas',
+        plot,
+      ]);
+      expect(
+        await session.ops!.readNote(plot),
+        text
+            .replaceAll('{{project}}', 'Projects/Orsa')
+            .replaceAll('{{title}}', 'Orsa'),
+      );
+      expect(
+        await session.ops!.readNote('Projects/Orsa/Maps/World.canvas'),
+        'not JSON',
+      );
+
+      await session.setFeatures(
+        const Features().withSwitch(LibraryFeature.whiteboards, on: false),
+      );
+      expect(
+        (await planNewProject(session, folder: 'Other', type: 'Saga')).notes,
+        hasLength(1),
+      );
+    });
+
     test('an empty project is its note, and a folder keeps its own', () async {
       final empty = await planNewProject(session, folder: 'Bare', type: null);
       expect(empty.notes.keys, ['Bare/Bare.md']);

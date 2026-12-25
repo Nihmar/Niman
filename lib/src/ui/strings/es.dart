@@ -6514,6 +6514,8 @@ final class SpanishStrings extends Strings {
   @override
   String get whiteboardPlainNote => 'Nota simple';
   @override
+  String get whiteboardLayOutScenes => 'Disponer las escenas por capítulo';
+  @override
   String get novelWhen => 'Cuándo';
   @override
   String get novelPov => 'Punto de vista';
