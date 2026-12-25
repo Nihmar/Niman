@@ -8,6 +8,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:niman/src/export/pdf_writer.dart';
+import 'package:niman/src/preview/svg/svg_drawing.dart';
+import 'package:niman/src/preview/svg/svg_source.dart';
 
 /// One logical pixel in PDF points: the layout runs at 96 per inch, the
 /// writer's unit is 1/72 inch, so the same sheet is smaller on the page.
@@ -15,8 +17,11 @@ const double pointsPerPixel = 72 / 96;
 
 /// [bytes] as a picture the export can draw: never wider than the page
 /// needs, so a phone photo does not decode to a screenful of pixels per
-/// pixel of the note.
+/// pixel of the note. An SVG is drawn as wide as that.
 Future<ui.Image> decodePicture(Uint8List bytes, int maxWidth) async {
+  if (looksLikeSvg(bytes)) {
+    return await drawSvg(bytes, svgFitting(maxWidth, maxSvgSide));
+  }
   final codec = await ui.instantiateImageCodec(
     bytes,
     targetWidth: maxWidth,

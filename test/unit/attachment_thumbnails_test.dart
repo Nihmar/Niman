@@ -3,6 +3,7 @@
 // what gives the file back, what is remembered of a picture that has none, and
 // what a thumbnail is.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -15,7 +16,6 @@ import 'package:niman/src/attachments/thumbnails/thumbnail_maker.dart';
 import 'package:niman/src/core/file_holds.dart';
 import 'package:niman/src/shelf/covers/cover_abort.dart';
 import 'package:niman/src/shelf/covers/cover_outcome.dart';
-import 'package:niman/src/ui/attachment_view.dart' show pictureExtensions;
 import 'package:path/path.dart' as p;
 
 import '../fakes/cover_pictures.dart';
@@ -98,13 +98,10 @@ void main() {
   }
 
   group('the files that have one', () {
-    test('are the pictures the attachment pane shows', () {
-      expect(AttachmentThumbnails.extensions, pictureExtensions);
-    });
-
     test('are told by the extension, whatever its case', () {
       expect(AttachmentThumbnails.canShow(put('a/IMG.JPG')), isTrue);
-      expect(AttachmentThumbnails.canShow(put('drawing.svg')), isFalse);
+      expect(AttachmentThumbnails.canShow(put('drawing.svg')), isTrue);
+      expect(AttachmentThumbnails.canShow(put('scan.tiff')), isFalse);
       expect(AttachmentThumbnails.canShow(put('png')), isFalse);
     });
 
@@ -302,6 +299,19 @@ void main() {
       final (red, green, _) = jpegPixel(jpeg, 300, 200);
       expect(red, closeTo(200, 4));
       expect(green, closeTo(40, 4));
+    });
+
+    test('of an SVG is as sharp as a large picture, however small', () async {
+      final jpeg = await made(
+        utf8.encode(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="12"> '
+          '<rect width="24" height="12" fill="#c82828"/></svg>',
+        ),
+        'a.svg',
+      );
+      expect(jpegSize(jpeg!), (640, 320));
+      expect(jpegPixel(jpeg, 300, 200).$1, closeTo(200, 4));
+      expect(jpegPixel(jpeg, 300, 200).$2, closeTo(40, 4));
     });
 
     test('has white behind what is transparent', () async {

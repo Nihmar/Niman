@@ -44,8 +44,8 @@ area it covers, with its name at the corner.
   a `type:` in its frontmatter shows its fields first, without its tags and
   the keys Niman keeps for itself. A tap selects one; a second tap opens the
   note. The card follows its note as it is edited or renamed.
-- **Pictures** fill their card. An SVG is a file with its name, as elsewhere
-  in Niman.
+- **Pictures** fill their card, an [SVG](organization.md#files-that-are-not-notes)
+  among them.
 - **Books** show their cover, title and authors, and any other **file** its
   icon and name, another whiteboard included.
 - **Link cards** show the page's title or site and its address; nothing is

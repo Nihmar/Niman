@@ -21,6 +21,8 @@ import 'package:niman/src/export/pdf_raster_support.dart';
 import 'package:niman/src/export/pdf_writer.dart';
 import 'package:niman/src/markdown/render/embed_view.dart';
 import 'package:niman/src/markdown/render/markdown_export.dart';
+import 'package:niman/src/preview/picture_file.dart';
+import 'package:niman/src/preview/svg/svg_drawing.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_card_file.dart';
@@ -258,10 +260,7 @@ Future<void> _hold(
           );
   }
   for (final MapEntry(key: path, value: box) in boxes.entries) {
-    final image = await _decode(
-      () => ui.ImmutableBuffer.fromFilePath(path),
-      box,
-    );
+    final image = await _decodeFile(path, box);
     if (image != null) held.pictures[path] = image;
   }
   final widths = <String, double>{};
@@ -274,10 +273,7 @@ Future<void> _hold(
   for (final MapEntry(key: target, value: width) in widths.entries) {
     final path = await sources.embedOf(target);
     if (path == null || !_isPicture(path)) continue;
-    final image = await _decode(
-      () => ui.ImmutableBuffer.fromFilePath(path),
-      Size(width, 1) * ratio,
-    );
+    final image = await _decodeFile(path, Size(width, 1) * ratio);
     if (image != null) held.embeds[target] = image;
   }
   final ask = sources.covers;
@@ -296,6 +292,25 @@ Future<void> _hold(
 void _nothing() {}
 
 bool _isPicture(String path) => EmbedView.imageExtensions.hasMatch(path);
+
+/// [_decode] of the file at [path], an SVG among them: one is drawn as large
+/// as [box] needs.
+Future<ui.Image?> _decodeFile(String path, Size? box) async {
+  if (!isSvgFile(path)) {
+    return await _decode(() => ui.ImmutableBuffer.fromFilePath(path), box);
+  }
+  try {
+    return await drawSvgFile(
+      path,
+      box == null
+          ? (own) => own
+          : svgFitting(box.width, box.height, cover: true),
+    );
+  } on Object catch (error) {
+    _log.warning('SVG not drawn: $error');
+    return null;
+  }
+}
 
 /// The picture [read] gives, no larger than it takes to cover [box], or at its
 /// own size without one; null when it is no picture.

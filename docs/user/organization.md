@@ -728,11 +728,22 @@ use them. The tree also shows the files that are not text — the images and aud
 clips in the attachments folder, a PDF or an e-book dropped into the
 library.
 
-- **Pictures** (PNG, JPEG, GIF, WebP, BMP) and **PDFs** open in the note
+- **Pictures** (PNG, JPEG, GIF, WebP, BMP, SVG) and **PDFs** open in the note
   pane, on every platform: a picture fitted to the pane, zoomed with a
   pinch or the mouse wheel and dragged around; a PDF page after page,
   zoomed the same way. The row under them names the file and, on
   the desktops and Android, offers **Open in default app**.
+- **SVG drawings** are drawn wherever a picture is: in a note, on a
+  whiteboard, in a project, in the grid of the attachments, in a PDF. They are
+  drawn for the size they are seen at, so a small one stays sharp when it is
+  large. A style sheet inside the file is read, by element, class or id, and
+  of a colour written for light and dark the light one is used. Four things
+  are not drawn: an arrowhead written as a *marker*, a fill made of a
+  *pattern*, a blur or another *filter*, and text written as HTML with nothing
+  beside it for the programs that cannot show it. A picture an SVG only points
+  to, on the web or on the disk, is left out: nothing is fetched. A file that
+  would draw more than 200,000 shapes, or weighs over 32 MB, keeps its name
+  instead.
 - **Rotating and cropping a picture** (#1480): a picture of the library has a
   **Rotate and crop** button on its row. It opens the picture with a frame
   over it: drag a corner to size the frame, or its inside to move it (what is
@@ -745,7 +756,8 @@ library.
   first. A PNG, a JPEG and a BMP are written in their own format; a GIF or a
   WebP is written as a PNG, so its copy is `photo.png` and it cannot be
   replaced. A photo's own orientation is applied. Both buttons wait for an
-  edit. A picture outside any library has no button. It is the same on every
+  edit. A picture outside any library has no button, and neither has an SVG,
+  which is not made of pixels; its text is not recognized either. It is the same on every
   platform.
 - The row under a PDF has a **link** button, and a book has *Copy the
   link to this place* (on its row on a tablet and a desktop, in its **⋯**

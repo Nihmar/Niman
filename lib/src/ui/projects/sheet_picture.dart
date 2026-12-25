@@ -1,6 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
+import 'package:niman/src/preview/decode_bound.dart';
+import 'package:niman/src/preview/picture_file.dart';
 
 /// The picture a sheet's field names (#1591), or the value as written while
 /// there is no such file.
@@ -48,14 +48,17 @@ final class _SheetPictureState extends State<SheetPicture> {
               ?.copyWith(color: Theme.of(context).colorScheme.outline),
         );
       }
-      final pixels = widget.height * MediaQuery.devicePixelRatioOf(context);
+      final ratio = MediaQuery.devicePixelRatioOf(context);
       return ConstrainedBox(
         constraints: BoxConstraints(maxHeight: widget.height),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(10),
-          child: Image.file(
-            File(file),
-            cacheHeight: pixels.round(),
+          child: Image(
+            image: pictureWithin(
+              pictureFile(file),
+              width: decodeBound(MediaQuery.sizeOf(context).width, ratio),
+              height: decodeBound(widget.height, ratio),
+            ),
             fit: BoxFit.contain,
             errorBuilder: (_, _, _) => Text(widget.value),
           ),
