@@ -6400,6 +6400,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Legg ut scenene etter kapittel';
   @override
+  String get overviewLast => 'Fortsett herfra';
+  @override
+  String get overviewChecks => 'Må ordnes';
+  @override
+  String get overviewLoose => 'Scener utenfor kapitlene';
+  @override
+  String get overviewAlone => 'Figurer uten scene';
+  @override
   String get novelWhen => 'Når';
   @override
   String get novelPov => 'Synsvinkel';

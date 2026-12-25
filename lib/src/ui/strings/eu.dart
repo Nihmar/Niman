@@ -6501,6 +6501,14 @@ final class BasqueStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Antolatu eszenak kapituluka';
   @override
+  String get overviewLast => 'Jarraitu hemendik';
+  @override
+  String get overviewChecks => 'Konpontzeko';
+  @override
+  String get overviewLoose => 'Kapitulurik gabeko eszenak';
+  @override
+  String get overviewAlone => 'Eszenarik gabeko pertsonaiak';
+  @override
   String get novelWhen => 'Noiz';
   @override
   String get novelPov => 'Ikuspuntua';

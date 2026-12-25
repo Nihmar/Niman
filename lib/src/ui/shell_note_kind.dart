@@ -151,6 +151,7 @@ final class ShellNoteKind {
         'flashcard' => Icons.style_outlined,
         'kanban' => Icons.view_kanban_outlined,
         'manuscript' => Icons.menu_book_outlined,
+        'project' => Icons.dashboard_outlined,
         'shopping-list' => Icons.shopping_cart_outlined,
         _ => Icons.checklist,
       },
@@ -160,6 +161,7 @@ final class ShellNoteKind {
         'flashcard' => AppStrings.showFlashcardsTooltip,
         'kanban' => AppStrings.showKanbanTooltip,
         'manuscript' => AppStrings.showManuscriptTooltip,
+        'project' => AppStrings.slidesOverview,
         _ => AppStrings.showListTooltip,
       },
     );

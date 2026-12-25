@@ -6449,6 +6449,14 @@ final class BulgarianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Подреждане на сцените по глави';
   @override
+  String get overviewLast => 'Продължете оттук';
+  @override
+  String get overviewChecks => 'За оправяне';
+  @override
+  String get overviewLoose => 'Сцени извън главите';
+  @override
+  String get overviewAlone => 'Герои без сцена';
+  @override
   String get novelWhen => 'Кога';
   @override
   String get novelPov => 'Гледна точка';

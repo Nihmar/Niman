@@ -6516,6 +6516,14 @@ final class SpanishStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Disponer las escenas por capítulo';
   @override
+  String get overviewLast => 'Seguir desde aquí';
+  @override
+  String get overviewChecks => 'Por resolver';
+  @override
+  String get overviewLoose => 'Escenas sin capítulo';
+  @override
+  String get overviewAlone => 'Personajes sin escena';
+  @override
   String get novelWhen => 'Cuándo';
   @override
   String get novelPov => 'Punto de vista';

@@ -5732,6 +5732,14 @@ final class ChineseStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => '按章排列场景';
   @override
+  String get overviewLast => '从这里继续';
+  @override
+  String get overviewChecks => '待整理';
+  @override
+  String get overviewLoose => '未归入章的场景';
+  @override
+  String get overviewAlone => '未出场的人物';
+  @override
   String get novelWhen => '时间';
   @override
   String get novelPov => '视角';

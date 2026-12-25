@@ -294,6 +294,20 @@ characters, the project's tasks, and what needs sorting out (a scene in no
 chapter, a character in no scene). The note's own text is under the title, and
 *Edit as Markdown* is one tap away. In this phase its content is fixed.
 
+### As built: the Overview (#1593, 2026-12-25)
+
+- **It is a note kind**, as the Manuscript is: `type: project` has a body of its
+  own, and the pencil shows the Markdown.
+- **One read** makes all of it (`readProjectOverview`), over the index; the only
+  notes opened are the Manuscript and the scene changed last. Three thousand
+  notes of a project beside fifty thousand others take 166 ms.
+- **The words are the Manuscript's**: a scene in no chapter is not in the book
+  yet. The list of the projects counted every scene, and now says the same.
+- **The tasks are a `todo` block** with nothing in it, so what links the project
+  note is what shows, and #1600 can write it as one.
+- The parts are widgets of their own, for the `show:` of the `view` blocks.
+- Labels and numbers stand apart, so no language needs its plurals here.
+
 **Reading and exporting (#1594).** *Read* shows the scenes one after the other
 in the manuscript's order. *Export the book* makes the EPUB in that order: a
 `##` is a chapter, the scenes in it are joined with a scene break, their

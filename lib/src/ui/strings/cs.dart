@@ -6422,6 +6422,14 @@ final class CzechStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Rozložit scény podle kapitol';
   @override
+  String get overviewLast => 'Pokračovat odsud';
+  @override
+  String get overviewChecks => 'K vyřešení';
+  @override
+  String get overviewLoose => 'Scény mimo kapitoly';
+  @override
+  String get overviewAlone => 'Postavy bez scény';
+  @override
   String get novelWhen => 'Kdy';
   @override
   String get novelPov => 'Úhel pohledu';

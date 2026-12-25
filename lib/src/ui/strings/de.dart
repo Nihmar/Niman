@@ -6563,6 +6563,14 @@ final class GermanStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Szenen nach Kapiteln anordnen';
   @override
+  String get overviewLast => 'Hier weitermachen';
+  @override
+  String get overviewChecks => 'Zu klären';
+  @override
+  String get overviewLoose => 'Szenen in keinem Kapitel';
+  @override
+  String get overviewAlone => 'Figuren in keiner Szene';
+  @override
   String get novelWhen => 'Wann';
   @override
   String get novelPov => 'Perspektive';

@@ -6549,6 +6549,14 @@ final class PolishStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Rozłóż sceny według rozdziałów';
   @override
+  String get overviewLast => 'Kontynuuj stąd';
+  @override
+  String get overviewChecks => 'Do uporządkowania';
+  @override
+  String get overviewLoose => 'Sceny poza rozdziałami';
+  @override
+  String get overviewAlone => 'Postacie bez sceny';
+  @override
   String get novelWhen => 'Kiedy';
   @override
   String get novelPov => 'Punkt widzenia';

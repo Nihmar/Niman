@@ -6336,6 +6336,14 @@ final class HindiStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'दृश्यों को अध्याय के अनुसार सजाएँ';
   @override
+  String get overviewLast => 'यहाँ से आगे बढ़ें';
+  @override
+  String get overviewChecks => 'सुलझाने के लिए';
+  @override
+  String get overviewLoose => 'बिना अध्याय के दृश्य';
+  @override
+  String get overviewAlone => 'बिना दृश्य के पात्र';
+  @override
   String get novelWhen => 'कब';
   @override
   String get novelPov => 'दृष्टिकोण';

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/home/home_action.dart';
 import 'package:niman/src/library/new_item_folder.dart';
@@ -344,6 +345,10 @@ final class ShellTabBodies {
     workspace: workspace,
     openFile: openSearchNote,
     saveOpen: unsaved.saveAll,
+    tasks: () =>
+        controller.librarySettings.features.value.isOn(LibraryFeature.todo)
+        ? tasks.notes
+        : null,
     context: context,
     mounted: mounted,
   );

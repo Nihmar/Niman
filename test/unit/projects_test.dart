@@ -12,6 +12,7 @@ import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_fields_reader.dart';
 import 'package:niman/src/projects/project_notes.dart';
+import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/templates/checker.dart';
@@ -379,6 +380,70 @@ void main() {
         (await planNewProject(session, folder: 'Other', type: 'Saga')).notes,
         hasLength(1),
       );
+    });
+
+    test('the Overview counts what the Manuscript names (#1593)', () async {
+      await ensureNovelType(session);
+      await write(
+        'Book',
+        'Book',
+        '---\ntype: project\nproject: Novel\ngoal: 10\n---\n',
+      );
+      await write(
+        'Book',
+        'Manuscript',
+        '---\ntype: manuscript\n---\n## One\n\n- [[Fog]]\n- [[Gone]]\n\n'
+            '## Two\n',
+      );
+      Future<void> scene(String name, String head, String text) =>
+          write('Book/Scenes', name, '---\ntype: scene\n$head---\n$text\n');
+      await scene(
+        'Fog',
+        'status: Draft\npov: "[[Ilde]]"\n',
+        '\n> **She** comes.',
+      );
+      await scene('Loose', 'status: Lost\n', 'One two three');
+      await write('Book/Characters', 'Ilde', '---\ntype: character\n---\n');
+      await write('Book/Characters', 'Oste', '---\ntype: character\n---\n');
+      final state = ProjectsState(session);
+      addTearDown(state.dispose);
+      await state.refresh();
+      final project = state.projects.of('Book/Book.md')!;
+      final read = await readProjectOverview(state, project);
+      final fog = read.chapters.first.words;
+      expect(fog, greaterThan(0));
+      expect(read.chapters, [
+        (name: 'One', words: fog),
+        (name: 'Two', words: 0),
+      ]);
+      expect(read.words, fog);
+      expect(read.goal, 10);
+      expect(read.statuses, [
+        (value: 'Idea', count: 0),
+        (value: 'Draft', count: 1),
+        (value: 'Revision', count: 0),
+        (value: 'Done', count: 0),
+        // Not in the list, and said all the same.
+        (value: 'Lost', count: 1),
+      ]);
+      expect(
+        [for (final it in read.characters) (it.note.name, it.scenes)],
+        [('Ilde', 1), ('Oste', 0)],
+      );
+      expect([for (final note in read.loose) note.name], ['Loose']);
+      expect([for (final note in read.alone) note.name], ['Oste']);
+
+      // The scene edited last, without the marks of its text.
+      await session.ops!.saveNote(
+        'Book/Scenes/Fog.md',
+        '---\ntype: scene\n---\n\n> **She** goes.\n',
+      );
+      session.setNoteMetrics('Book/Scenes/Fog.md', modified: DateTime(2100));
+      await state.refresh();
+      final after = (await readProjectOverview(state, project)).last!;
+      expect(after.note.name, 'Fog');
+      expect(after.place, (chapter: 'One', number: 1));
+      expect(after.line, 'She goes.');
     });
 
     test('an empty project is its note, and a folder keeps its own', () async {

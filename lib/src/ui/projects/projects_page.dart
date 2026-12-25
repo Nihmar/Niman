@@ -6,7 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/projects/library_projects.dart';
-import 'package:niman/src/projects/project_sections.dart';
+import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/projects_empty.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -98,11 +98,11 @@ final class _ProjectRowState extends State<_ProjectRow> {
 
   Future<void> _count() async {
     final notes = await widget.state.notesOf(widget.project);
+    final words = await projectWordsOf(widget.state, widget.project, notes);
     if (!mounted) return;
     setState(() {
-      _words = 0;
+      _words = words;
       for (final note in notes) {
-        if (note.type == sceneNoteType) _words += note.row.words ?? 0;
         if (note.path == widget.project.notePath) {
           _goal = int.tryParse(note.first('goal') ?? '');
         }

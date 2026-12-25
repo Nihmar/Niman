@@ -19,6 +19,7 @@ import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/ui/note_tasks_host.dart';
 import 'package:niman/src/ui/projects/new_project_dialog.dart';
 import 'package:niman/src/ui/projects/project_bar.dart';
 import 'package:niman/src/ui/projects/project_note_picker.dart';
@@ -41,6 +42,7 @@ final class ShellProjects {
     required this.workspace,
     required this.openFile,
     required this.saveOpen,
+    required this.tasks,
     required this.context,
     required this.mounted,
   });
@@ -59,6 +61,9 @@ final class ShellProjects {
 
   /// Saves the unsaved edits of the open notes.
   final Future<void> Function() saveOpen;
+
+  /// The library's tasks; null with the Todo feature off.
+  final NoteTasksHost? Function() tasks;
 
   /// Where the dialogs open.
   final BuildContext Function() context;
@@ -237,6 +242,7 @@ final class ShellProjects {
     make: _makeNote,
     linkTo: linkTo,
     openNote: openFile,
+    tasks: tasks,
   );
 
   /// Asks for a note of [project] that [field] can link to, or makes one

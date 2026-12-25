@@ -6542,6 +6542,14 @@ final class RomanianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Așază scenele pe capitole';
   @override
+  String get overviewLast => 'Continuă de aici';
+  @override
+  String get overviewChecks => 'De rezolvat';
+  @override
+  String get overviewLoose => 'Scene în niciun capitol';
+  @override
+  String get overviewAlone => 'Personaje în nicio scenă';
+  @override
   String get novelWhen => 'Când';
   @override
   String get novelPov => 'Punct de vedere';

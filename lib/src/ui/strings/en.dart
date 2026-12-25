@@ -6342,6 +6342,14 @@ final class EnglishStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Lay out the scenes by chapter';
   @override
+  String get overviewLast => 'Pick up here';
+  @override
+  String get overviewChecks => 'To sort out';
+  @override
+  String get overviewLoose => 'Scenes in no chapter';
+  @override
+  String get overviewAlone => 'Characters in no scene';
+  @override
   String get novelWhen => 'When';
   @override
   String get novelPov => 'Point of view';

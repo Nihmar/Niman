@@ -6521,6 +6521,14 @@ final class CatalanStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Disposa les escenes per capítol';
   @override
+  String get overviewLast => "Continua des d'aquí";
+  @override
+  String get overviewChecks => 'Per endreçar';
+  @override
+  String get overviewLoose => 'Escenes fora dels capítols';
+  @override
+  String get overviewAlone => 'Personatges sense escena';
+  @override
   String get novelWhen => 'Quan';
   @override
   String get novelPov => 'Punt de vista';

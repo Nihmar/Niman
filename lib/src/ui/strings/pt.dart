@@ -6471,6 +6471,14 @@ final class PortugueseStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Dispor as cenas por capítulo';
   @override
+  String get overviewLast => 'Continuar daqui';
+  @override
+  String get overviewChecks => 'Por resolver';
+  @override
+  String get overviewLoose => 'Cenas sem capítulo';
+  @override
+  String get overviewAlone => 'Personagens sem cena';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Ponto de vista';

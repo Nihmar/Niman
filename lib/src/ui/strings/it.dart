@@ -6486,6 +6486,14 @@ final class ItalianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Disponi le scene per capitolo';
   @override
+  String get overviewLast => 'Riprendi da qui';
+  @override
+  String get overviewChecks => 'Da sistemare';
+  @override
+  String get overviewLoose => 'Scene in nessun capitolo';
+  @override
+  String get overviewAlone => 'Personaggi in nessuna scena';
+  @override
   String get novelWhen => 'Quando';
   @override
   String get novelPov => 'Punto di vista';

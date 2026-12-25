@@ -9,6 +9,7 @@ import 'package:niman/src/ui/kinds/list_note.dart';
 import 'package:niman/src/ui/kinds/shopping_list_note.dart';
 import 'package:niman/src/ui/kinds/slides/slides_kind.dart';
 import 'package:niman/src/ui/projects/manuscript/manuscript_kind.dart';
+import 'package:niman/src/ui/projects/overview/overview_kind.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 
 /// The note text as seen and edited by a kind GUI.
@@ -83,6 +84,7 @@ final class NoteKinds {
     FlashcardKindGui(),
     KanbanKindGui(),
     ManuscriptKindGui(),
+    ProjectKindGui(),
   ];
 
   /// The `type` of every registered kind.

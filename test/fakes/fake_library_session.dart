@@ -29,6 +29,7 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/editor/markdown_format.dart';
 import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/editor/word_count_index.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/export/paper_size.dart';
@@ -61,6 +62,7 @@ import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/markdown/note_references.dart';
+import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/search/books/book_store.dart';
@@ -1472,12 +1474,18 @@ final class FakeLibrarySession
   /// companion's `annotates: "[[file]]"` resolves the way it will against
   /// the library index (#717). A test can replace it to script the
   /// answers instead.
-  FakeLinkSource? linkSourceOverride;
+  LibraryLinks? linkSourceOverride;
 
   @override
   Future<LibraryLinks?> get linkSource async =>
       linkSourceOverride ??
-      FakeLinkSource(notes: [for (final note in _liveNotes()) note.path]);
+      FakeLinkSource(
+        notes: [
+          for (final note in _liveNotes())
+            if (!note.isDir) note.path,
+        ],
+        rowOf: _noteAt,
+      );
 
   @override
   Future<WikilinkSuggester?> get wikilinkSuggester async =>
@@ -2404,6 +2412,9 @@ final class FakeLibrarySession
       title: fm?.fields['title']?.first,
       date: fm?.date,
       pinned: fm?.pinned ?? false,
+      words: row.isDir
+          ? null
+          : WordCount.wordsIn(SourceBuffer.fromText(row.content)),
     );
   }
 

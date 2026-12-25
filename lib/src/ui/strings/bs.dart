@@ -6483,6 +6483,14 @@ final class BosnianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Rasporedi scene po poglavljima';
   @override
+  String get overviewLast => 'Nastavi odavde';
+  @override
+  String get overviewChecks => 'Za srediti';
+  @override
+  String get overviewLoose => 'Scene izvan poglavlja';
+  @override
+  String get overviewAlone => 'Likovi bez scene';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Tačka gledišta';

@@ -6624,6 +6624,14 @@ final class FrenchStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Disposer les scènes par chapitre';
   @override
+  String get overviewLast => 'Reprendre ici';
+  @override
+  String get overviewChecks => 'À régler';
+  @override
+  String get overviewLoose => 'Scènes hors chapitre';
+  @override
+  String get overviewAlone => 'Personnages sans scène';
+  @override
   String get novelWhen => 'Quand';
   @override
   String get novelPov => 'Point de vue';

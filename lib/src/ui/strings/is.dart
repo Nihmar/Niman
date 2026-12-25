@@ -6429,6 +6429,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Raða senunum eftir köflum';
   @override
+  String get overviewLast => 'Halda áfram héðan';
+  @override
+  String get overviewChecks => 'Þarf að laga';
+  @override
+  String get overviewLoose => 'Senur utan kafla';
+  @override
+  String get overviewAlone => 'Persónur án senu';
+  @override
   String get novelWhen => 'Hvenær';
   @override
   String get novelPov => 'Sjónarhorn';

@@ -6389,6 +6389,14 @@ final class DanishStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Læg scenerne ud efter kapitel';
   @override
+  String get overviewLast => 'Fortsæt herfra';
+  @override
+  String get overviewChecks => 'Skal ordnes';
+  @override
+  String get overviewLoose => 'Scener uden for kapitlerne';
+  @override
+  String get overviewAlone => 'Figurer uden scene';
+  @override
   String get novelWhen => 'Hvornår';
   @override
   String get novelPov => 'Synsvinkel';

@@ -6467,6 +6467,14 @@ final class GalicianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Dispoñer as escenas por capítulo';
   @override
+  String get overviewLast => 'Seguir desde aquí';
+  @override
+  String get overviewChecks => 'Por resolver';
+  @override
+  String get overviewLoose => 'Escenas sen capítulo';
+  @override
+  String get overviewAlone => 'Personaxes sen escena';
+  @override
   String get novelWhen => 'Cando';
   @override
   String get novelPov => 'Punto de vista';

@@ -6457,6 +6457,14 @@ final class AlbanianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Rendit skenat sipas kapitujve';
   @override
+  String get overviewLast => 'Vazhdo nga këtu';
+  @override
+  String get overviewChecks => 'Për t’u rregulluar';
+  @override
+  String get overviewLoose => 'Skena jashtë kapitujve';
+  @override
+  String get overviewAlone => 'Personazhe pa skenë';
+  @override
   String get novelWhen => 'Kur';
   @override
   String get novelPov => 'Këndvështrimi';

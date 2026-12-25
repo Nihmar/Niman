@@ -10,6 +10,7 @@ import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/ui/note_tasks_host.dart';
 
 /// The sheets of a library's notes.
 final class ProjectSheets {
@@ -20,6 +21,7 @@ final class ProjectSheets {
     required this.make,
     required this.linkTo,
     required this.openNote,
+    this.tasks,
   });
 
   /// The projects.
@@ -49,6 +51,10 @@ final class ProjectSheets {
 
   /// Opens the note at a path.
   final void Function(String path) openNote;
+
+  /// The tasks of the library, for the ones of a project (#1593); null with
+  /// none to show.
+  final NoteTasksHost? Function()? tasks;
 
   /// Rewrites the note at [path], which need not be open, as a rename rewrites
   /// a link in it: [flushOpen] saves what the open notes have not, and the text

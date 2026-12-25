@@ -6494,6 +6494,14 @@ final class BelarusianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Раскласці сцэны па раздзелах';
   @override
+  String get overviewLast => 'Працягнуць адсюль';
+  @override
+  String get overviewChecks => 'Трэба ўпарадкаваць';
+  @override
+  String get overviewLoose => 'Сцэны па-за раздзеламі';
+  @override
+  String get overviewAlone => 'Персанажы без сцэн';
+  @override
   String get novelWhen => 'Калі';
   @override
   String get novelPov => 'Пункт гледжання';

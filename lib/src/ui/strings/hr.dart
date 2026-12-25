@@ -6497,6 +6497,14 @@ final class CroatianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Rasporedi prizore po poglavljima';
   @override
+  String get overviewLast => 'Nastavi odavde';
+  @override
+  String get overviewChecks => 'Za srediti';
+  @override
+  String get overviewLoose => 'Prizori izvan poglavlja';
+  @override
+  String get overviewAlone => 'Likovi bez prizora';
+  @override
   String get novelWhen => 'Kada';
   @override
   String get novelPov => 'Točka gledišta';

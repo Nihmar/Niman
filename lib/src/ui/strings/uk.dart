@@ -6496,6 +6496,14 @@ final class UkrainianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Розкласти сцени за розділами';
   @override
+  String get overviewLast => 'Продовжити звідси';
+  @override
+  String get overviewChecks => 'Потрібно впорядкувати';
+  @override
+  String get overviewLoose => 'Сцени поза розділами';
+  @override
+  String get overviewAlone => 'Персонажі без сцен';
+  @override
   String get novelWhen => 'Коли';
   @override
   String get novelPov => 'Точка зору';

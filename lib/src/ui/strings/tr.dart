@@ -6341,6 +6341,14 @@ final class TurkishStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Sahneleri bölümlere göre yerleştir';
   @override
+  String get overviewLast => 'Buradan devam et';
+  @override
+  String get overviewChecks => 'Düzenlenecekler';
+  @override
+  String get overviewLoose => 'Bölümü olmayan sahneler';
+  @override
+  String get overviewAlone => 'Sahnesi olmayan karakterler';
+  @override
   String get novelWhen => 'Ne zaman';
   @override
   String get novelPov => 'Bakış açısı';

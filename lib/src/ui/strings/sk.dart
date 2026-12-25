@@ -6446,6 +6446,14 @@ final class SlovakStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Rozložiť scény podľa kapitol';
   @override
+  String get overviewLast => 'Pokračovať odtiaľto';
+  @override
+  String get overviewChecks => 'Na vyriešenie';
+  @override
+  String get overviewLoose => 'Scény mimo kapitol';
+  @override
+  String get overviewAlone => 'Postavy bez scény';
+  @override
   String get novelWhen => 'Kedy';
   @override
   String get novelPov => 'Uhol pohľadu';

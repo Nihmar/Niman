@@ -6472,6 +6472,14 @@ final class SerbianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Распореди сцене по поглављима';
   @override
+  String get overviewLast => 'Настави одавде';
+  @override
+  String get overviewChecks => 'За сређивање';
+  @override
+  String get overviewLoose => 'Сцене ван поглавља';
+  @override
+  String get overviewAlone => 'Ликови без сцене';
+  @override
   String get novelWhen => 'Када';
   @override
   String get novelPov => 'Тачка гледишта';

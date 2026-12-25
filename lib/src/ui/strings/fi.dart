@@ -6457,6 +6457,14 @@ final class FinnishStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Asettele kohtaukset luvuittain';
   @override
+  String get overviewLast => 'Jatka tästä';
+  @override
+  String get overviewChecks => 'Selvitettävää';
+  @override
+  String get overviewLoose => 'Kohtaukset ilman lukua';
+  @override
+  String get overviewAlone => 'Hahmot ilman kohtausta';
+  @override
   String get novelWhen => 'Milloin';
   @override
   String get novelPov => 'Näkökulma';

@@ -3405,6 +3405,12 @@ abstract base class Strings {
 
   /// Makes a whiteboard of the scenes of a Manuscript (#1619).
   String get whiteboardLayOutScenes;
+
+  /// The Overview of a project (#1593).
+  String get overviewLast;
+  String get overviewChecks;
+  String get overviewLoose;
+  String get overviewAlone;
   String get novelWhen;
   String get novelPov;
   String get novelStatus;

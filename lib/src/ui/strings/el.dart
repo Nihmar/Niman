@@ -6628,6 +6628,14 @@ final class GreekStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Διάταξη των σκηνών ανά κεφάλαιο';
   @override
+  String get overviewLast => 'Συνέχεια από εδώ';
+  @override
+  String get overviewChecks => 'Προς τακτοποίηση';
+  @override
+  String get overviewLoose => 'Σκηνές εκτός κεφαλαίων';
+  @override
+  String get overviewAlone => 'Χαρακτήρες χωρίς σκηνή';
+  @override
   String get novelWhen => 'Πότε';
   @override
   String get novelPov => 'Οπτική γωνία';

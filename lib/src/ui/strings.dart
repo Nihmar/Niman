@@ -3070,6 +3070,10 @@ final class AppStrings {
   static String get whiteboardTurnInto => _s.whiteboardTurnInto;
   static String get whiteboardPlainNote => _s.whiteboardPlainNote;
   static String get whiteboardLayOutScenes => _s.whiteboardLayOutScenes;
+  static String get overviewLast => _s.overviewLast;
+  static String get overviewChecks => _s.overviewChecks;
+  static String get overviewLoose => _s.overviewLoose;
+  static String get overviewAlone => _s.overviewAlone;
   static String get novelWhen => _s.novelWhen;
   static String get novelPov => _s.novelPov;
   static String get novelStatus => _s.novelStatus;

@@ -6437,6 +6437,14 @@ final class HungarianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Jelenetek elrendezése fejezetenként';
   @override
+  String get overviewLast => 'Folytatás innen';
+  @override
+  String get overviewChecks => 'Rendezésre vár';
+  @override
+  String get overviewLoose => 'Jelenetek fejezet nélkül';
+  @override
+  String get overviewAlone => 'Szereplők jelenet nélkül';
+  @override
   String get novelWhen => 'Mikor';
   @override
   String get novelPov => 'Nézőpont';

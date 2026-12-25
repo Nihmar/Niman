@@ -6382,6 +6382,14 @@ final class LatvianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Izkārtot ainas pa nodaļām';
   @override
+  String get overviewLast => 'Turpināt no šejienes';
+  @override
+  String get overviewChecks => 'Jāsakārto';
+  @override
+  String get overviewLoose => 'Ainas ārpus nodaļām';
+  @override
+  String get overviewAlone => 'Tēli bez ainas';
+  @override
   String get novelWhen => 'Kad';
   @override
   String get novelPov => 'Skatpunkts';

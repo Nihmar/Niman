@@ -6452,6 +6452,14 @@ final class SwedishStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Lägg ut scenerna efter kapitel';
   @override
+  String get overviewLast => 'Fortsätt här';
+  @override
+  String get overviewChecks => 'Att reda ut';
+  @override
+  String get overviewLoose => 'Scener utanför kapitlen';
+  @override
+  String get overviewAlone => 'Karaktärer utan scen';
+  @override
   String get novelWhen => 'När';
   @override
   String get novelPov => 'Perspektiv';

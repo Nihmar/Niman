@@ -6348,6 +6348,14 @@ final class EstonianStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Paiguta stseenid peatükkide kaupa';
   @override
+  String get overviewLast => 'Jätka siit';
+  @override
+  String get overviewChecks => 'Vaja korrastada';
+  @override
+  String get overviewLoose => 'Stseenid väljaspool peatükke';
+  @override
+  String get overviewAlone => 'Tegelased ilma stseenita';
+  @override
   String get novelWhen => 'Millal';
   @override
   String get novelPov => 'Vaatepunkt';

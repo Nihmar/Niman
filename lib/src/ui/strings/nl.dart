@@ -6517,6 +6517,14 @@ final class DutchStrings extends Strings {
   @override
   String get whiteboardLayOutScenes => 'Scènes per hoofdstuk indelen';
   @override
+  String get overviewLast => 'Hier verdergaan';
+  @override
+  String get overviewChecks => 'Nog uit te zoeken';
+  @override
+  String get overviewLoose => 'Scènes in geen hoofdstuk';
+  @override
+  String get overviewAlone => 'Personages in geen scène';
+  @override
   String get novelWhen => 'Wanneer';
   @override
   String get novelPov => 'Perspectief';

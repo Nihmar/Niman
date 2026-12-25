@@ -70,6 +70,27 @@ another: a book in the folder of its series.
 
 Of two project notes in one folder, the one named as the folder counts.
 
+## The Overview
+
+A project note opens on its **Overview**; the pencil shows it as Markdown, and
+the button in its place brings the Overview back. Under the title is the note's
+own text, and then what the project holds, each part only when there is
+something in it:
+
+- **the words** of the scenes in the [Manuscript](#the-manuscript), against
+  `goal:` when there is one. A project with no Manuscript counts all its scenes;
+- **Pick up here**: the scene you changed last, with where it is in the
+  Manuscript and its first line. A press opens it;
+- **Chapters**, each with its words. A press opens the Manuscript;
+- **Tasks**: the tasks of your [to-do list](todo.md) that link the project note,
+  and **Add task** for a new one;
+- **Scenes** by status: how many have each of the choices of the type;
+- **Characters**, with the number of scenes each is in;
+- **To sort out**: the scenes in no chapter and the characters in no scene. A
+  press opens the one there is, or asks which.
+
+On a wide window it is in two columns, on a phone in one.
+
 ## Project types
 
 A type is a folder of [templates](templates.md) in `Templates/Projects/`, called
