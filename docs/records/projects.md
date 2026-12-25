@@ -383,8 +383,9 @@ era: "after the Founding"
   the dates are written again by it, and the old one becomes one to read by.
 - **A main calendar with no months, or with a line that says no days, counts
   nothing**, so the real one reads the dates until it is put right.
-- **A year before the first** is negative, with `era_before:` for its name. **No
-  leap days** in an invented calendar.
+- **A year before the first** is negative, with `era_before:` for its name.
+- **Leap days** are written on the month, `Wind 36 +1 every 4/100/400`: each
+  number a multiple of the one before it, or the line is one to put right.
 - The dates are read by their calendar in the sheets, in the Manuscript and on
   the cards of a whiteboard; they are ordered as days, not as text.
 
@@ -662,7 +663,7 @@ These were not put to the owner; each has a proposal.
 | Parts above chapters (`#`) | Settled (#1592) for the Manuscript: read, shown and never moved; in the book (#1594), the EPUB's contents have them over their chapters | #1594 |
 | An event that lasts, such as a war | Settled (#1596): `until:` beside `when:`, drawn as a bar | #1596 |
 | Years before the first | Settled (#1595): a negative year, with `era_before:` for the name of that era | #1595 |
-| Leap days in an invented calendar | Settled (#1595): not at first | #1595 |
+| Leap days in an invented calendar | Built: `Wind 36 +1 every 4/100/400`, on the month, so it is renamed and moved with it | #1595 |
 
 ## Not planned
 

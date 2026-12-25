@@ -300,6 +300,21 @@ void main() {
       expect(await read('The lamp'), contains('when: 12-03-02\n'));
     });
 
+    testWidgets('a month is given its leap days', (tester) async {
+      await boot(tester, 'Tides');
+      await tap(tester, 'story-month-0');
+      await tester.enterText(key('story-month-leap'), '1');
+      await tester.enterText(key('story-month-every'), '4/6');
+      await tester.pump();
+      final ok = tester.widget<FilledButton>(key('story-month-ok'));
+      expect(ok.onPressed, isNull);
+      await tester.enterText(key('story-month-every'), '4');
+      await tester.pump();
+      await tap(tester, 'story-month-ok');
+      expect(host.text, contains('Sowing 30 +1 every 4'));
+      expect(find.text('30 +1'), findsOneWidget);
+    });
+
     testWidgets('a month taken out moves the ones after it', (tester) async {
       await boot(tester, 'Tides', size: const Size(1200, 900));
       await tap(tester, 'story-month-menu-0');

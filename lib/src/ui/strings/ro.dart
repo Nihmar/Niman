@@ -6807,6 +6807,10 @@ final class RomanianStrings extends Strings {
   @override
   String get storyDays => 'Zile';
   @override
+  String get storyLeapDays => 'Zile bisecte';
+  @override
+  String get storyLeapEvery => 'La câți ani';
+  @override
   String get storyWeek => 'Zilele săptămânii';
   @override
   String get storyEra => 'După an';

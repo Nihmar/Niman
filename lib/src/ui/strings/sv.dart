@@ -6718,6 +6718,10 @@ final class SwedishStrings extends Strings {
   @override
   String get storyDays => 'Dagar';
   @override
+  String get storyLeapDays => 'Skottdagar';
+  @override
+  String get storyLeapEvery => 'Vart hur många år';
+  @override
   String get storyWeek => 'Veckodagar';
   @override
   String get storyEra => 'Efter året';

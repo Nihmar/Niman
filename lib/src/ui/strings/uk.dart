@@ -6761,6 +6761,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get storyDays => 'Дні';
   @override
+  String get storyLeapDays => 'Високосні дні';
+  @override
+  String get storyLeapEvery => 'Раз на скільки років';
+  @override
   String get storyWeek => 'Дні тижня';
   @override
   String get storyEra => 'Після року';

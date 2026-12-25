@@ -14,7 +14,7 @@ final class MonthsChange {
   const new _(this.months, this._now);
 
   /// [month] in the place of the one at [at] of [months]: another name, or
-  /// another number of days.
+  /// another number of days, leap ones too.
   new set(List<StoryMonth> months, int at, StoryMonth month)
     : this._([...months]..[at] = month, [
         for (final (i, _) in months.indexed) i,
@@ -58,13 +58,20 @@ final class MonthsChange {
   StoryDate keep(StoryDate date) {
     final at = date.month - 1;
     if (at < 0 || at >= _now.length || months.isEmpty) return date;
+    final to = StoryCalendar(path: '', months: months);
     if (_now[at] case final now?) {
-      final day = date.day > months[now].days ? months[now].days : date.day;
+      final days = to.daysIn(date.year, now + 1);
+      final day = date.day > days ? days : date.day;
       return StoryDate(date.year, now + 1, day, minutes: date.minutes);
     }
     return at == 0
         ? StoryDate(date.year, 1, 1, minutes: date.minutes)
-        : StoryDate(date.year, at, months[at - 1].days, minutes: date.minutes);
+        : StoryDate(
+            date.year,
+            at,
+            to.daysIn(date.year, at),
+            minutes: date.minutes,
+          );
   }
 }
 
@@ -75,7 +82,11 @@ String withMonths(String text, List<StoryMonth> months) => setFrontmatterKey(
   months.isEmpty
       ? ''
       : frontmatterListYaml([
-          for (final (:name, :days) in months)
-            frontmatterFlowItem('$name $days'),
+          for (final (:name, :days, :leap) in months)
+            frontmatterFlowItem(
+              leap == null
+                  ? '$name $days'
+                  : '$name $days +${leap.days} every ${leap.every.join('/')}',
+            ),
         ]),
 );

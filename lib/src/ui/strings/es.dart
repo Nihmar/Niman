@@ -6780,6 +6780,10 @@ final class SpanishStrings extends Strings {
   @override
   String get storyDays => 'Días';
   @override
+  String get storyLeapDays => 'Días bisiestos';
+  @override
+  String get storyLeapEvery => 'Cada cuántos años';
+  @override
   String get storyWeek => 'Días de la semana';
   @override
   String get storyEra => 'Después del año';

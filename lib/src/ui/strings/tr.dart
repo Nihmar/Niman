@@ -6606,6 +6606,10 @@ final class TurkishStrings extends Strings {
   @override
   String get storyDays => 'Günler';
   @override
+  String get storyLeapDays => 'Artık günler';
+  @override
+  String get storyLeapEvery => 'Kaç yılda bir';
+  @override
   String get storyWeek => 'Haftanın günleri';
   @override
   String get storyEra => 'Yıldan sonra';

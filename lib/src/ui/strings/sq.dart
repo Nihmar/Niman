@@ -6720,6 +6720,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get storyDays => 'Ditë';
   @override
+  String get storyLeapDays => 'Ditë të brishta';
+  @override
+  String get storyLeapEvery => 'Çdo sa vjet';
+  @override
   String get storyWeek => 'Ditët e javës';
   @override
   String get storyEra => 'Pas vitit';

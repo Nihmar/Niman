@@ -6709,6 +6709,10 @@ final class SlovakStrings extends Strings {
   @override
   String get storyDays => 'Dni';
   @override
+  String get storyLeapDays => 'Priestupné dni';
+  @override
+  String get storyLeapEvery => 'Raz za koľko rokov';
+  @override
   String get storyWeek => 'Dni v týždni';
   @override
   String get storyEra => 'Za rokom';

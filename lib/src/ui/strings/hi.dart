@@ -6597,6 +6597,10 @@ final class HindiStrings extends Strings {
   @override
   String get storyDays => 'दिन';
   @override
+  String get storyLeapDays => 'लीप दिन';
+  @override
+  String get storyLeapEvery => 'कितने वर्षों में एक बार';
+  @override
   String get storyWeek => 'सप्ताह के दिन';
   @override
   String get storyEra => 'वर्ष के बाद';

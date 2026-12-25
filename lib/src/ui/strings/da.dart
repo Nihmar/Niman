@@ -6654,6 +6654,10 @@ final class DanishStrings extends Strings {
   @override
   String get storyDays => 'Dage';
   @override
+  String get storyLeapDays => 'Skuddage';
+  @override
+  String get storyLeapEvery => 'Hvert hvor mange år';
+  @override
   String get storyWeek => 'Ugedage';
   @override
   String get storyEra => 'Efter året';

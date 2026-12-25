@@ -6783,6 +6783,10 @@ final class DutchStrings extends Strings {
   @override
   String get storyDays => 'Dagen';
   @override
+  String get storyLeapDays => 'Schrikkeldagen';
+  @override
+  String get storyLeapEvery => 'Om de hoeveel jaar';
+  @override
   String get storyWeek => 'Dagen van de week';
   @override
   String get storyEra => 'Na het jaar';

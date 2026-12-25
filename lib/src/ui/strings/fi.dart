@@ -6721,6 +6721,10 @@ final class FinnishStrings extends Strings {
   @override
   String get storyDays => 'Päivät';
   @override
+  String get storyLeapDays => 'Karkauspäivät';
+  @override
+  String get storyLeapEvery => 'Kuinka monen vuoden välein';
+  @override
   String get storyWeek => 'Viikonpäivät';
   @override
   String get storyEra => 'Vuoden jälkeen';

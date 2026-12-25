@@ -6704,6 +6704,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get storyDays => 'Dnevi';
   @override
+  String get storyLeapDays => 'Prestopni dnevi';
+  @override
+  String get storyLeapEvery => 'Na koliko let';
+  @override
   String get storyWeek => 'Dnevi v tednu';
   @override
   String get storyEra => 'Za letom';

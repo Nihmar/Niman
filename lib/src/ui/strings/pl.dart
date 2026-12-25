@@ -6814,6 +6814,10 @@ final class PolishStrings extends Strings {
   @override
   String get storyDays => 'Dni';
   @override
+  String get storyLeapDays => 'Dni przestępne';
+  @override
+  String get storyLeapEvery => 'Co ile lat';
+  @override
   String get storyWeek => 'Dni tygodnia';
   @override
   String get storyEra => 'Po roku';

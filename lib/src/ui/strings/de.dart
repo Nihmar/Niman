@@ -6829,6 +6829,10 @@ final class GermanStrings extends Strings {
   @override
   String get storyDays => 'Tage';
   @override
+  String get storyLeapDays => 'Schalttage';
+  @override
+  String get storyLeapEvery => 'Alle wie viele Jahre';
+  @override
   String get storyWeek => 'Wochentage';
   @override
   String get storyEra => 'Nach dem Jahr';

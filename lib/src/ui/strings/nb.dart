@@ -6666,6 +6666,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get storyDays => 'Dager';
   @override
+  String get storyLeapDays => 'Skuddager';
+  @override
+  String get storyLeapEvery => 'Hvert hvor mange år';
+  @override
   String get storyWeek => 'Ukedager';
   @override
   String get storyEra => 'Etter året';

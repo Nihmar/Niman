@@ -6731,6 +6731,10 @@ final class GalicianStrings extends Strings {
   @override
   String get storyDays => 'Días';
   @override
+  String get storyLeapDays => 'Días bisestos';
+  @override
+  String get storyLeapEvery => 'Cada cantos anos';
+  @override
   String get storyWeek => 'Días da semana';
   @override
   String get storyEra => 'Despois do ano';

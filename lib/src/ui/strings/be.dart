@@ -6758,6 +6758,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get storyDays => 'Дні';
   @override
+  String get storyLeapDays => 'Высакосныя дні';
+  @override
+  String get storyLeapEvery => 'Раз на колькі гадоў';
+  @override
   String get storyWeek => 'Дні тыдня';
   @override
   String get storyEra => 'Пасля года';

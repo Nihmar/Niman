@@ -6695,6 +6695,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get storyDays => 'Dagar';
   @override
+  String get storyLeapDays => 'Hlaupdagar';
+  @override
+  String get storyLeapEvery => 'Á hve margra ára fresti';
+  @override
   String get storyWeek => 'Vikudagar';
   @override
   String get storyEra => 'Á eftir árinu';

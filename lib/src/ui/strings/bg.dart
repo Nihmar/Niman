@@ -6714,6 +6714,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get storyDays => 'Дни';
   @override
+  String get storyLeapDays => 'Високосни дни';
+  @override
+  String get storyLeapEvery => 'На колко години';
+  @override
   String get storyWeek => 'Дни от седмицата';
   @override
   String get storyEra => 'След годината';

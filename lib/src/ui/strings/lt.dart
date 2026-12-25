@@ -6754,6 +6754,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get storyDays => 'Dienos';
   @override
+  String get storyLeapDays => 'Keliamosios dienos';
+  @override
+  String get storyLeapEvery => 'Kas kiek metų';
+  @override
   String get storyWeek => 'Savaitės dienos';
   @override
   String get storyEra => 'Po metų';

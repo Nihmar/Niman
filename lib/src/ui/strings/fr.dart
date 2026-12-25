@@ -6889,6 +6889,10 @@ final class FrenchStrings extends Strings {
   @override
   String get storyDays => 'Jours';
   @override
+  String get storyLeapDays => 'Jours bissextiles';
+  @override
+  String get storyLeapEvery => 'Tous les combien d’ans';
+  @override
   String get storyWeek => 'Jours de la semaine';
   @override
   String get storyEra => 'Après l’année';

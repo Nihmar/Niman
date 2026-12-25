@@ -6894,6 +6894,10 @@ final class GreekStrings extends Strings {
   @override
   String get storyDays => 'Ημέρες';
   @override
+  String get storyLeapDays => 'Δίσεκτες ημέρες';
+  @override
+  String get storyLeapEvery => 'Κάθε πόσα χρόνια';
+  @override
   String get storyWeek => 'Ημέρες της εβδομάδας';
   @override
   String get storyEra => 'Μετά το έτος';

@@ -6787,6 +6787,10 @@ final class CatalanStrings extends Strings {
   @override
   String get storyDays => 'Dies';
   @override
+  String get storyLeapDays => 'Dies de traspàs';
+  @override
+  String get storyLeapEvery => 'Cada quants anys';
+  @override
   String get storyWeek => 'Dies de la setmana';
   @override
   String get storyEra => 'Després de l’any';

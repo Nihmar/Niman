@@ -6751,6 +6751,10 @@ final class ItalianStrings extends Strings {
   @override
   String get storyDays => 'Giorni';
   @override
+  String get storyLeapDays => 'Giorni bisestili';
+  @override
+  String get storyLeapEvery => 'Ogni quanti anni';
+  @override
   String get storyWeek => 'Giorni della settimana';
   @override
   String get storyEra => 'Dopo l’anno';

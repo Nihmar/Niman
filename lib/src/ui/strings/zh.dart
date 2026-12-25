@@ -5985,6 +5985,10 @@ final class ChineseStrings extends Strings {
   @override
   String get storyDays => '天数';
   @override
+  String get storyLeapDays => '闰日';
+  @override
+  String get storyLeapEvery => '每几年一次';
+  @override
   String get storyWeek => '星期名称';
   @override
   String get storyEra => '年份之后';

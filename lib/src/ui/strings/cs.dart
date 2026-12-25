@@ -6684,6 +6684,10 @@ final class CzechStrings extends Strings {
   @override
   String get storyDays => 'Dny';
   @override
+  String get storyLeapDays => 'Přestupné dny';
+  @override
+  String get storyLeapEvery => 'Jednou za kolik let';
+  @override
   String get storyWeek => 'Dny v týdnu';
   @override
   String get storyEra => 'Za rokem';

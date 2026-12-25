@@ -3563,6 +3563,10 @@ abstract base class Strings {
   String get storyAddMonth;
   String get storyMonthBroken;
   String get storyDays;
+
+  /// The days a month has more in a leap year, and which years those are.
+  String get storyLeapDays;
+  String get storyLeapEvery;
   String get storyWeek;
   String get storyEra;
 

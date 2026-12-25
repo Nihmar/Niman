@@ -35,19 +35,32 @@ final class _MonthDialogState extends State<_MonthDialog> {
     text: '${widget.month.days}',
   );
 
+  late final TextEditingController _leap = TextEditingController(
+    text: '${widget.month.leap?.days ?? 0}',
+  );
+  late final TextEditingController _every = TextEditingController(
+    text: widget.month.leap?.every.join('/') ?? '4',
+  );
+
   @override
   void dispose() {
     _name.dispose();
     _days.dispose();
+    _leap.dispose();
+    _every.dispose();
     super.dispose();
   }
 
   StoryMonth? get _answer {
     final name = _name.text.trim();
     final days = int.tryParse(_days.text.trim()) ?? 0;
-    return name.isEmpty || days < 1 || days > 1000
+    if (name.isEmpty || days < 1 || days > 1000) return null;
+    final leap = _leap.text.trim().isEmpty ? 0 : int.tryParse(_leap.text) ?? -1;
+    if (leap == 0) return (name: name, days: days, leap: null);
+    final every = leapYearsOf(_every.text);
+    return every == null || leap < 0 || leap > 1000
         ? null
-        : (name: name, days: days);
+        : (name: name, days: days, leap: (days: leap, every: every));
   }
 
   void _submit() {
@@ -58,30 +71,66 @@ final class _MonthDialogState extends State<_MonthDialog> {
   Widget build(BuildContext context) => AlertDialog(
     key: const Key('story-month'),
     title: Text(widget.title),
-    content: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-          child: TextField(
-            key: const Key('story-month-name'),
-            controller: _name,
-            autofocus: true,
-            decoration: InputDecoration(labelText: AppStrings.catalogName),
-            onChanged: (_) => setState(() {}),
-            onSubmitted: (_) => _submit(),
-          ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: TextField(
+                key: const Key('story-month-name'),
+                controller: _name,
+                autofocus: true,
+                decoration: InputDecoration(labelText: AppStrings.catalogName),
+                onChanged: (_) => setState(() {}),
+                onSubmitted: (_) => _submit(),
+              ),
+            ),
+            const SizedBox(width: 16),
+            SizedBox(
+              width: 72,
+              child: TextField(
+                key: const Key('story-month-days'),
+                controller: _days,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: AppStrings.storyDays),
+                onChanged: (_) => setState(() {}),
+                onSubmitted: (_) => _submit(),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(width: 16),
-        SizedBox(
-          width: 72,
-          child: TextField(
-            key: const Key('story-month-days'),
-            controller: _days,
-            keyboardType: TextInputType.number,
-            decoration: InputDecoration(labelText: AppStrings.storyDays),
-            onChanged: (_) => setState(() {}),
-            onSubmitted: (_) => _submit(),
-          ),
+        const SizedBox(height: 8),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: TextField(
+                key: const Key('story-month-leap'),
+                controller: _leap,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: AppStrings.storyLeapDays,
+                ),
+                onChanged: (_) => setState(() {}),
+                onSubmitted: (_) => _submit(),
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: TextField(
+                key: const Key('story-month-every'),
+                controller: _every,
+                decoration: InputDecoration(
+                  labelText: AppStrings.storyLeapEvery,
+                  hintText: '4/100/400',
+                ),
+                onChanged: (_) => setState(() {}),
+                onSubmitted: (_) => _submit(),
+              ),
+            ),
+          ],
         ),
       ],
     ),

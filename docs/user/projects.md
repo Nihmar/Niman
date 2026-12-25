@@ -387,8 +387,13 @@ era_before: "before the Founding"
 
 It opens as a form: the months with their days, in order, the days of the week,
 if it has weeks, and what is written after the year. Every year has the same
-months: there are no leap days. **New calendar…**, in the picker and in the form,
+months. **New calendar…**, in the picker and in the form,
 makes one, and so does *World* in the bar of a novel.
+
+**Leap days** are days a month has more in some years. Tap the month and say how
+many, and every how many years: `4` is one year in four, and `4/100/400` is the
+rule of the real calendar, one year in four but not the hundreds, except the four
+hundreds. In the note the month reads `Wind 36 +1 every 4`.
 
 **The main calendar** is the one the project note names in `calendar:`; **Make it
 the main calendar**, in the form, writes it. The dates in the notes are always

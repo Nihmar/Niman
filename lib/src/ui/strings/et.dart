@@ -6611,6 +6611,10 @@ final class EstonianStrings extends Strings {
   @override
   String get storyDays => 'Päevad';
   @override
+  String get storyLeapDays => 'Liigpäevad';
+  @override
+  String get storyLeapEvery => 'Mitme aasta tagant';
+  @override
   String get storyWeek => 'Nädalapäevad';
   @override
   String get storyEra => 'Aasta järel';

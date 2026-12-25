@@ -6736,6 +6736,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get storyDays => 'Dias';
   @override
+  String get storyLeapDays => 'Dias bissextos';
+  @override
+  String get storyLeapEvery => 'De quantos em quantos anos';
+  @override
   String get storyWeek => 'Dias da semana';
   @override
   String get storyEra => 'Depois do ano';

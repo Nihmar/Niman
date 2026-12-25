@@ -6759,6 +6759,10 @@ final class CroatianStrings extends Strings {
   @override
   String get storyDays => 'Dani';
   @override
+  String get storyLeapDays => 'Prijestupni dani';
+  @override
+  String get storyLeapEvery => 'Svakih koliko godina';
+  @override
   String get storyWeek => 'Dani u tjednu';
   @override
   String get storyEra => 'Nakon godine';

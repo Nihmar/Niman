@@ -6746,6 +6746,10 @@ final class BosnianStrings extends Strings {
   @override
   String get storyDays => 'Dani';
   @override
+  String get storyLeapDays => 'Prijestupni dani';
+  @override
+  String get storyLeapEvery => 'Svakih koliko godina';
+  @override
   String get storyWeek => 'Dani u sedmici';
   @override
   String get storyEra => 'Nakon godine';

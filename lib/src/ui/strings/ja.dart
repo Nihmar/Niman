@@ -6109,6 +6109,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get storyDays => '日数';
   @override
+  String get storyLeapDays => 'うるう日';
+  @override
+  String get storyLeapEvery => '何年ごと';
+  @override
   String get storyWeek => '曜日';
   @override
   String get storyEra => '年の後ろ';

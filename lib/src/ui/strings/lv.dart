@@ -6646,6 +6646,10 @@ final class LatvianStrings extends Strings {
   @override
   String get storyDays => 'Dienas';
   @override
+  String get storyLeapDays => 'Garā gada dienas';
+  @override
+  String get storyLeapEvery => 'Ik pēc cik gadiem';
+  @override
   String get storyWeek => 'Nedēļas dienas';
   @override
   String get storyEra => 'Aiz gada';

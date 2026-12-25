@@ -6700,6 +6700,10 @@ final class HungarianStrings extends Strings {
   @override
   String get storyDays => 'Napok';
   @override
+  String get storyLeapDays => 'Szökőnapok';
+  @override
+  String get storyLeapEvery => 'Hány évente';
+  @override
   String get storyWeek => 'A hét napjai';
   @override
   String get storyEra => 'Az év után';

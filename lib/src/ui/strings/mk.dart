@@ -6733,6 +6733,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get storyDays => 'Денови';
   @override
+  String get storyLeapDays => 'Престапни денови';
+  @override
+  String get storyLeapEvery => 'На колку години';
+  @override
   String get storyWeek => 'Денови во неделата';
   @override
   String get storyEra => 'По годината';

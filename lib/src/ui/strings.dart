@@ -3197,6 +3197,8 @@ final class AppStrings {
   static String get storyAddMonth => _s.storyAddMonth;
   static String get storyMonthBroken => _s.storyMonthBroken;
   static String get storyDays => _s.storyDays;
+  static String get storyLeapDays => _s.storyLeapDays;
+  static String get storyLeapEvery => _s.storyLeapEvery;
   static String get storyWeek => _s.storyWeek;
   static String get storyEra => _s.storyEra;
   static String get storyEraBefore => _s.storyEraBefore;

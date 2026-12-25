@@ -6733,6 +6733,10 @@ final class SerbianStrings extends Strings {
   @override
   String get storyDays => 'Дани';
   @override
+  String get storyLeapDays => 'Преступни дани';
+  @override
+  String get storyLeapEvery => 'На колико година';
+  @override
   String get storyWeek => 'Дани у недељи';
   @override
   String get storyEra => 'После године';

@@ -6608,6 +6608,10 @@ final class EnglishStrings extends Strings {
   @override
   String get storyDays => 'Days';
   @override
+  String get storyLeapDays => 'Leap days';
+  @override
+  String get storyLeapEvery => 'Every how many years';
+  @override
   String get storyWeek => 'Days of the week';
   @override
   String get storyEra => 'After the year';

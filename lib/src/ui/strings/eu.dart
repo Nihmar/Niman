@@ -6767,6 +6767,10 @@ final class BasqueStrings extends Strings {
   @override
   String get storyDays => 'Egunak';
   @override
+  String get storyLeapDays => 'Bisurte-egunak';
+  @override
+  String get storyLeapEvery => 'Zenbat urtetik behin';
+  @override
   String get storyWeek => 'Asteko egunak';
   @override
   String get storyEra => 'Urtearen ondoren';
