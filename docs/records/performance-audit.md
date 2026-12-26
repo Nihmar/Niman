@@ -376,6 +376,9 @@ isolate was held.
 | 17 | Saves a novel | `ui/note_save_pipeline.dart:746` | 25 ms | 5 ms | A slice handed to the writer is half a million characters, not four |
 | 18 | Types with four blocks of code on the screen | `preview/code_highlight.dart` | 14 ms a key | 5 ms | The last colours are kept; only the block typed in is read again |
 | 19 | Types: the tokens of a line | `editor/inline_token_scanner.dart` | 25 µs a line of prose | 10 µs | A pattern runs only where its opening character is; a 200 KB note's cold open went from 39 to 25 ms with it |
+| 20 | Checks, moves or edits a card, 2 000 on the board | `kanban/board_parser.dart`, `editor/line_tokenizer.dart` | 39 ms, twice an edit | 5 ms | The board asks what each line is, not what is inside it; a card's tags and date are read when it is drawn |
+| 21 | Sees the board after it | `ui/kinds/kanban/kanban_card_tile.dart` | 100 ms a frame (debug, 75 cards in view) | 35 ms | A card that says what it said keeps its tile |
+| 22 | Sees an SVG of 2.5 MB and 40 000 paths | `preview/svg/svg_slices.dart`, `preview/svg/svg_drawing.dart` | 84 ms (160–180 on a loaded machine) | 12 ms at worst, on the loaded one | Cut in the isolate into drawings laid one over the other, with a turn between two |
 
 Two causes were behind most of them, and are what to look for in a review:
 
@@ -422,10 +425,13 @@ Each changes what the app does, or rewrites more than a fix should.
 | What | Where | Measured | Proposal | Risk |
 |---|---|---|---|---|
 | **A `todo` block with hundreds of tasks** builds every row at once, and again at every check | `ui/todo_block_view.dart:206` | in debug: 500 rows 1.8 s to build and 0.5 s to build again; 50 rows 0.1 s again. A release build is about a tenth | A `limit:` key, 50 rows when it is not written, as the `view` block has, with a line that opens the rest | A note that shows more than 50 today would show fewer |
-| A kanban note of 2 000 cards is parsed again at every edit | `kanban/board_parser.dart:33` | 32 ms (48 before this pass) | Parse only the column edited | The parser's rules for a column's end would live in two places |
 | A folder's grid reads the whole folder at every change under it | `ui/folder_grid.dart:345` | no stall since #11 above; the read itself 90 ms at 20 000 | A window of rows, as the tree has | A rewrite of marking, dragging and the keyboard, which count on every row |
 | The project's caches are dropped at every change of the index | `projects/projects_state.dart:47`, `ui/views/view_block_view.dart:102` | 1 ms held; the reads run again beside it | Wait for the index to be quiet, and drop what changed only | A sheet would show a change a moment later |
-| An SVG of 2.5 MB and 40 000 paths | PR 1661, merged after this branch was cut | parsed in an isolate, but read back and recorded here: about 85 ms | Record it in slices, or draw it to a picture once | Not measured again here |
+
+An SVG is still drawn in one go when a part of it would not come to the same:
+one large group with an opacity or a mask of its own, one that says no size,
+one that repeats with `<use>` what it also draws. `dart:ui` records on the UI
+isolate only, so there is nothing else to give those.
 
 ### Not worth it
 
@@ -474,14 +480,14 @@ on the module's hot path read through; *measured* adds a number.
 | home | read | Previews and the layout file in isolates; reloads wait for quiet |
 | import | searched | Archives and pages in isolates |
 | journal | searched | Small texts; no disk call of its own |
-| kanban | measured | Faster by (19); the rest proposed |
+| kanban | measured | Fixed (19, 20, 21) |
 | library | measured | Fixed (16) |
 | links | measured | Fixed (7, 9, 10); mentions read in batches off the isolate |
 | lint | measured | The check in an isolate; the fix was not: fixed (8) |
 | markdown | measured | Blocks scanned off the isolate, lines laid out as they show |
 | ocr | searched | A worker isolate |
 | opds | searched | Feeds parsed in isolates, covers bounded |
-| preview | measured | Fixed (18); math kept, pictures decoded at their size. `svg/` is PR 1661's |
+| preview | measured | Fixed (18, 22); math kept, pictures decoded at their size |
 | projects | measured | Fixed (10); the refresh proposed |
 | reading | read | Positions written through isolates. Left alone: incognito |
 | search | measured | Everything on drift's isolate or its own |
@@ -503,7 +509,7 @@ on the module's hot path read through; *measured* adds a number.
 - **A phone.** No number of this pass is from one: Android's FUSE, a slower
   core, its garbage collector and a 120 Hz display are #1145's run.
 - **The app itself, built.** The host has no display for it: no AOT build, no
-  raster time, no scrolling of the real windows, no `integration_test/`.
+  raster time (what the slices of an SVG cost the GPU among it), no scrolling of the real windows, no `integration_test/`.
 - **macOS, Windows and iOS.** The fixes are plain Dart and the same there;
   their file systems and watchers were not timed.
 - **The platform's own work**: PDFium, the speech engine, the player, OCR and

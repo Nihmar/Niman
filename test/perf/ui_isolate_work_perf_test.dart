@@ -11,6 +11,7 @@
 // ignore_for_file: avoid_print
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:drift/native.dart';
 import 'package:flutter/painting.dart' show TextStyle;
@@ -24,6 +25,8 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/editor/markdown_format.dart';
 import 'package:niman/src/flashcards/review_store.dart';
+import 'package:niman/src/kanban/board_parser.dart';
+import 'package:niman/src/kanban/card_edits.dart';
 import 'package:niman/src/library/trash_manifest.dart';
 import 'package:niman/src/links/heading_rename.dart';
 import 'package:niman/src/links/link_moves.dart';
@@ -31,6 +34,9 @@ import 'package:niman/src/links/rewrite.dart';
 import 'package:niman/src/markdown/note_framing.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/code_highlight.dart';
+import 'package:niman/src/preview/svg/svg_drawing.dart';
+import 'package:niman/src/preview/svg/svg_slices.dart';
+import 'package:niman/src/preview/svg/svg_source.dart';
 import 'package:niman/src/sync/state_file_merge.dart';
 import 'package:niman/src/todo/calendar_reminders.dart';
 import 'package:niman/src/todo/todo_column_counts.dart';
@@ -123,6 +129,26 @@ void main() {
     final text = chat.toString();
     expect(parseAudioChat(text), hasLength(4000));
     _held('chat of 2,000 recordings', 40, () => parseAudioChat(text));
+  });
+
+  test('a board of two thousand cards is read at every edit of it', () {
+    final board = StringBuffer('---\ntype: kanban\n---\n');
+    for (var column = 0; column < 5; column++) {
+      board.write('## Column $column\n\n');
+      for (var i = 0; i < 400; i++) {
+        board.write(
+          '- [ ] Card $i on [[Some note]] and **more** #work due:2026-12-30\n'
+          '  A line under it with [a link](https://example.org).\n',
+        );
+      }
+      board.write('\n');
+    }
+    final text = board.toString();
+    expect(parseKanban(text).columns, hasLength(5));
+    // Once to make the edit, once to draw what it made.
+    _held('a card of 2,000 checked', 16, () {
+      parseKanban(toggleCard(text, 2, 200));
+    });
   });
 
   group('twenty thousand tasks done and five thousand open', () {
@@ -350,6 +376,34 @@ void main() {
           theme: palette,
         ).lines(i == 0 ? '$code\n// ${'x' * typed}' : code);
       }
+    });
+  });
+
+  test('a map of forty thousand paths is drawn', () async {
+    final random = Random(7);
+    final map = StringBuffer(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000">',
+    );
+    for (var i = 0; i < 40000; i++) {
+      final colour = random.nextInt(0xffffff).toRadixString(16).padLeft(6, '0');
+      map.write(
+        '<path fill="#$colour" d="M${random.nextInt(1900)} '
+        '${random.nextInt(1900)}l${random.nextInt(40)} ${random.nextInt(40)}'
+        'l${random.nextInt(40)} ${random.nextInt(40)}l3 20z"/>',
+      );
+    }
+    map.write('</svg>');
+    final source = map.toString();
+    expect(
+      svgSlices(preparedSvgDocument(source)).length,
+      greaterThan(8),
+      reason: 'it is drawn a part at a time',
+    );
+    // The harness draws the pixels on this isolate too, which the app does on
+    // the raster thread: small, they are little of what is measured.
+    await _heldStall('the drawing of 40,000 paths', 30, () async {
+      final image = await drawSvg(utf8.encode(source), svgFitting(200, 200));
+      image.dispose();
     });
   });
 

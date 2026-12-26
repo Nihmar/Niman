@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:jovial_svg/jovial_svg.dart';
+import 'package:niman/src/preview/svg/svg_slices.dart';
 import 'package:niman/src/preview/svg/svg_source.dart';
 
 /// The longest side an SVG is drawn at, in pixels: it has no pixels of its own
@@ -40,7 +41,7 @@ SvgFit svgFitting(num width, num height, {bool cover = false}) => (own) {
   return own * (cover ? math.max(across, down) : math.min(across, down));
 };
 
-Future<Uint8List> _read(String path) async {
+Future<List<Uint8List>> _read(String path) async {
   final file = File(path);
   if (await file.length() > maxSvgBytes) {
     throw const FormatException('an SVG too large to draw');
@@ -49,15 +50,46 @@ Future<Uint8List> _read(String path) async {
 }
 
 /// The drawing in the library's own form, which is read back in no time: the
-/// parsing is what takes long, and is done away from the UI.
-Uint8List _compile(Uint8List bytes) => ScalableImage.fromSvgString(
-  preparedSvg(utf8.decode(bytes, allowMalformed: true)),
-  compact: true,
-  // What it passes over is not drawn, and that is all there is to say.
-  warnF: (_) {},
-).toSIBytes();
+/// parsing is what takes long, and is done away from the UI. A large one comes
+/// in slices, each to be drawn over the ones before.
+List<Uint8List> _compile(Uint8List bytes) => [
+  for (final slice in svgSlices(
+    preparedSvgDocument(utf8.decode(bytes, allowMalformed: true)),
+  ))
+    ScalableImage.fromSvgString(
+      slice,
+      compact: true,
+      // What it passes over is not drawn, and that is all there is to say.
+      warnF: (_) {},
+    ).toSIBytes(),
+];
 
-Future<ui.Image> _draw(Uint8List compiled, SvgFit fit) async {
+/// Draws the slices of a drawing, a turn of the UI isolate and of the raster
+/// thread each: nothing else could stop a map of forty thousand paths once it
+/// is begun, and recording is allowed nowhere but here.
+Future<ui.Image> _draw(List<Uint8List> slices, SvgFit fit) async {
+  ui.Image? image;
+  try {
+    for (final slice in slices) {
+      final under = image;
+      // What waits is let through: a tap, a frame.
+      if (under != null) await Future<void>.delayed(Duration.zero);
+      image = await _drawSlice(slice, fit, under);
+      under?.dispose();
+    }
+    return image!;
+  } on Object {
+    image?.dispose();
+    rethrow;
+  }
+}
+
+/// [compiled] drawn over [under], what the slices before it came to.
+Future<ui.Image> _drawSlice(
+  Uint8List compiled,
+  SvgFit fit,
+  ui.Image? under,
+) async {
   final drawing = ScalableImage.fromSIBytes(compiled, compact: true);
   final own = drawing.viewport;
   if (!own.isFinite || own.isEmpty) {
@@ -69,7 +101,9 @@ Future<ui.Image> _draw(Uint8List compiled, SvgFit fit) async {
   await drawing.prepareImages();
   final recorder = ui.PictureRecorder();
   try {
-    final canvas = ui.Canvas(recorder)
+    final canvas = ui.Canvas(recorder);
+    if (under != null) canvas.drawImage(under, ui.Offset.zero, ui.Paint());
+    canvas
       ..scale(scale)
       ..translate(-own.left, -own.top);
     drawing.paint(canvas);

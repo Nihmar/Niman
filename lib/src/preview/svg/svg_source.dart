@@ -5,13 +5,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:niman/src/preview/svg/svg_weight.dart';
 import 'package:xml/xml.dart';
-
-/// The most elements a drawing may come to with each `<use>` counted as what
-/// it repeats. A file of a few lines can ask for billions of them by using
-/// a group of uses of a group of uses, and nothing could stop the painting
-/// once begun; a dense map has some tens of thousands.
-const int maxSvgElements = 200000;
 
 /// Whether [bytes] may be an SVG: text that opens a tag and has an `<svg` near
 /// its start. [preparedSvg] has the last word.
@@ -35,11 +30,14 @@ final RegExp _root = RegExp(r'<(\w+:)?svg[\s>/]');
 ///
 /// Throws a [FormatException] for what is no SVG, or would draw more than
 /// [maxSvgElements].
-String preparedSvg(String source) {
+String preparedSvg(String source) => preparedSvgDocument(source).toXmlString();
+
+/// [preparedSvg], as the document it is.
+XmlDocument preparedSvgDocument(String source) {
   final document = XmlDocument.parse(source);
   final root = document.rootElement;
   if (root.name.local != 'svg') throw const FormatException('not an SVG');
-  if (_Weight(root).of(root) > maxSvgElements) {
+  if (SvgWeight(root).of(root) > maxSvgElements) {
     throw const FormatException('an SVG of too many elements');
   }
   _measure(root);
@@ -58,7 +56,7 @@ String preparedSvg(String source) {
       attribute.value = plainSvgColors(attribute.value);
     }
   }
-  return document.toXmlString();
+  return document;
 }
 
 /// [value], an attribute or a style sheet, with each `light-dark()` and each
@@ -143,45 +141,4 @@ void _measure(XmlElement root) {
   root
     ..removeAttribute('width')
     ..removeAttribute('height');
-}
-
-/// Counts what each element comes to when it is drawn.
-final class _Weight {
-  new(XmlElement root)
-    : _named = {
-        for (final element in root.descendantElements)
-          ?element.getAttribute('id'): element,
-      };
-
-  final Map<String, XmlElement> _named;
-  final Map<XmlElement, int> _known = Map.identity();
-
-  static final RegExp _reference = RegExp(r'''url\(\s*["']?#([^)"']+)''');
-
-  /// The elements [element] draws, itself included, up to one more than
-  /// [maxSvgElements].
-  int of(XmlElement element) {
-    final known = _known[element];
-    if (known != null) return known;
-    // What uses itself is drawn once, as the library does.
-    _known[element] = 0;
-    var weight = 1;
-    void add(XmlElement? other) {
-      if (other == null || weight > maxSvgElements) return;
-      weight = math.min(weight + of(other), maxSvgElements + 1);
-    }
-
-    element.childElements.forEach(add);
-    for (final attribute in element.attributes) {
-      final value = attribute.value;
-      if (attribute.name.local == 'href' && value.startsWith('#')) {
-        add(_named[value.substring(1)]);
-      } else if (value.contains('url(')) {
-        for (final match in _reference.allMatches(value)) {
-          add(_named[match[1]!.trim()]);
-        }
-      }
-    }
-    return _known[element] = weight;
-  }
 }

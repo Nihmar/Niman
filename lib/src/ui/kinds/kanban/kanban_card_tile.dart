@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
+import 'package:niman/src/frontmatter/note_kind.dart' show NoteKindHost;
 import 'package:niman/src/kanban/board_edit_scope.dart' show oneLine;
 import 'package:niman/src/kanban/kanban_card.dart';
 import 'package:niman/src/ui/kinds/kanban/board_dress.dart';
@@ -70,6 +71,16 @@ final class KanbanCardTileState extends State<KanbanCardTile>
   bool _editing = false;
   bool _dragSource = false;
 
+  /// What the tile last built, and for which host and how many columns (the
+  /// moves a card has are told by them). An edit of the board gives
+  /// every tile a card read again: one that says what it said is not drawn
+  /// again. Null when there is nothing to keep.
+  Widget? _built;
+  (NoteKindHost, int)? _builtFor;
+
+  (NoteKindHost, int) get _around =>
+      (widget.controller.host, widget.controller.board.columns.length);
+
   BoardDress? get _dress => widget.controller.dress;
 
   CardPos get _pos => (column: widget.column, card: widget.index);
@@ -102,8 +113,35 @@ final class KanbanCardTileState extends State<KanbanCardTile>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _built = null;
+  }
+
+  @override
+  void setState(VoidCallback fn) {
+    _built = null;
+    super.setState(fn);
+  }
+
+  /// Whether the board was read again and this place of it says the same. The
+  /// very same card is not that: something else asked for the tile. Nor is a
+  /// dressed board, whose cards say more than the note's text.
+  bool _saysTheSame(KanbanCardTile old) =>
+      !identical(old.card, widget.card) &&
+      old.card.looksLike(widget.card) &&
+      old.controller == widget.controller &&
+      old.column == widget.column &&
+      old.index == widget.index &&
+      old.columnName == widget.columnName &&
+      old.cardCount == widget.cardCount &&
+      _dress == null &&
+      _builtFor == _around;
+
+  @override
   void didUpdateWidget(KanbanCardTile oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!_saysTheSame(oldWidget)) _built = null;
     if (_editing && oldWidget.card.title != widget.card.title) {
       // The text moved under the field (an undo, a sync): the title being
       // typed belonged to a card that is no longer here.
@@ -264,6 +302,11 @@ final class KanbanCardTileState extends State<KanbanCardTile>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    _builtFor = _around;
+    return _built ??= _build(context);
+  }
+
+  Widget _build(BuildContext context) {
     final lifted = Material(
       elevation: 8,
       borderRadius: BorderRadius.circular(10),

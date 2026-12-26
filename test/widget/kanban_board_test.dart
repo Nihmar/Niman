@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/kanban/card_edits.dart';
 import 'package:niman/src/kanban/column_edits.dart';
+import 'package:niman/src/ui/kinds/kanban/kanban_card_face.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_card_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -57,6 +58,27 @@ void desktopTest(String name, Future<void> Function(WidgetTester) body) =>
 
 void main() {
   group('the board', () {
+    testWidgets('an edit draws the card it changed and leaves the others', (
+      tester,
+    ) async {
+      Widget faceOf(String title) => tester.widget(
+        find.ancestor(of: _title(title), matching: find.byType(KanbanCardFace)),
+      );
+      final host = await showKanbanBoard(tester, issueBoard);
+      final brief = faceOf('Write the brief');
+      final venue = faceOf('Book the venue');
+      host.applyEdit(toggleCard(host.text, 0, 0));
+      await tester.pumpAndSettle();
+      expect(faceOf('Write the brief'), isNot(same(brief)));
+      expect(faceOf('Book the venue'), same(venue));
+
+      // The last column's cards have somewhere to go once there is one more:
+      // no card is left as it was.
+      host.applyEdit(addColumn(host.text, 'Later'));
+      await tester.pumpAndSettle();
+      expect(faceOf('Book the venue'), isNot(same(venue)));
+    });
+
     testWidgets('draws the columns and the cards of the note', (tester) async {
       await showKanbanBoard(tester, issueBoard);
       expect(find.byKey(const Key('kanban-board')), findsOneWidget);
