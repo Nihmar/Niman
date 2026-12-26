@@ -12,8 +12,15 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/todo/todo_column_counts.dart';
+import 'package:niman/src/todo/todo_filter.dart';
+import 'package:niman/src/todo/todo_list_model.dart';
+import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/ui/kinds/audio_chat.dart';
 import 'package:niman/src/ui/kinds/list_parser.dart';
+import 'package:path/path.dart' as p;
+
+import 'stall_meter.dart';
 
 final bool _referenceHost = Platform.environment['NIMAN_PERF'] == '1';
 
@@ -32,6 +39,32 @@ void _held(String what, int barMs, void Function() work) {
   expect(median, lessThan(held), reason: what);
 }
 
+/// Runs [work] a few times and holds to [barMs] the median of the longest
+/// time it kept the UI isolate at once.
+Future<void> _heldStall(
+  String what,
+  int barMs,
+  Future<void> Function() work,
+) async {
+  final rounds = <int>[];
+  for (var round = 0; round < 7; round++) {
+    rounds.add(await longestStallOf(work));
+  }
+  rounds.sort();
+  final median = rounds[rounds.length ~/ 2] / 1000;
+  final held = _referenceHost ? barMs : barMs * 20;
+  print('$what: the UI isolate held for $median ms (held to $held)');
+  expect(median, lessThan(held), reason: what);
+}
+
+String _openTask(int i) =>
+    '(${'ABC'[i % 3]}) 2025-01-0${1 + i % 9} Write chapter $i '
+    '+Novel${i % 20} @desk due:2027-0${1 + i % 9}-15 #tag${i % 50}\n';
+
+String _doneTask(int i) =>
+    'x 2025-0${1 + i % 9}-10 2025-01-0${1 + i % 9} Call about item $i '
+    '+House @phone due:2025-0${1 + i % 9}-15\n';
+
 void main() {
   test('a list of ten thousand items is read at every tap on a box', () {
     final list = StringBuffer();
@@ -46,10 +79,57 @@ void main() {
   test('a note of two thousand recordings is read at every message', () {
     final chat = StringBuffer();
     for (var i = 0; i < 2000; i++) {
-      chat.write('![[attachments/recording $i.m4a]]\n\nWhat was said in $i.\n\n');
+      chat.write(
+        '![[attachments/recording $i.m4a]]\n\nWhat was said in $i.\n\n',
+      );
     }
     final text = chat.toString();
     expect(parseAudioChat(text), hasLength(4000));
     _held('chat of 2,000 recordings', 40, () => parseAudioChat(text));
+  });
+
+  group('twenty thousand tasks done and five thousand open', () {
+    late Directory root;
+    late TodoStore store;
+
+    setUp(() async {
+      root = await Directory.systemTemp.createTemp('niman_todo_perf_');
+      store = TodoStore(root: root.path);
+      await File(p.join(root.path, todoFileName))
+          .writeAsString([for (var i = 0; i < 5000; i++) _openTask(i)].join());
+      await File(p.join(root.path, doneFileName))
+          .writeAsString([for (var i = 0; i < 20000; i++) _doneTask(i)].join());
+    });
+
+    tearDown(() => root.delete(recursive: true));
+
+    test('are read off the UI isolate', () async {
+      late TodoSnapshot read;
+      await _heldStall('todo files read', 16, () async {
+        read = await store.migrateCompleted();
+      });
+      expect(read.todo, hasLength(5000));
+      expect(read.done, hasLength(20000));
+    });
+
+    test('a task is checked off the UI isolate', () async {
+      final today = DateTime(2026, 12, 26);
+      await _heldStall('a task checked', 16, () => store.checkAt(0, today));
+    });
+
+    test('are ordered and counted in a part of a frame', () async {
+      final read = await store.load();
+      final today = DateTime(2026, 12, 26);
+      _held(
+        'the list of 25,000 tasks',
+        40,
+        () => TodoListModel.derive(read, const TodoFilter(), today).items({}),
+      );
+      _held(
+        'the column of 5,000 tasks',
+        16,
+        () => TodoColumnCounts.of(read, today),
+      );
+    });
   });
 }

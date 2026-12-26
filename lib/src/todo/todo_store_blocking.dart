@@ -13,8 +13,7 @@ import 'package:path/path.dart' as p;
 ///
 /// Top-level and fully synchronous so it can be handed to `Isolate.run`;
 /// captures only the sendable `root`. Returns `[todoBytes, doneBytes]`
-/// (null per missing file). Byte buffers (not strings) cross the isolate
-/// boundary; decoding and line splitting stay on the caller.
+/// (null per missing file).
 List<Uint8List?> readTodoFiles(String root) {
   Uint8List? read(String name) {
     final file = File(p.join(root, name));

@@ -535,4 +535,27 @@ void main() {
       expect(withoutToken('buy milk', '+'), 'buy milk');
     });
   });
+
+  test('a completed line is told without reading the rest of it', () {
+    for (final line in [
+      '',
+      'x',
+      ' x',
+      'x\r',
+      'x done',
+      'x\tdone',
+      '\t x 2025-01-01 done',
+      'xylophone',
+      'X done',
+      'x\rdone',
+      '(A) x',
+      '  open',
+    ]) {
+      expect(
+        isCompletedTodoLine(line),
+        parseTodoLine(line).completed,
+        reason: '"$line"',
+      );
+    }
+  });
 }
