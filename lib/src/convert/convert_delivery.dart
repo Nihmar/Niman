@@ -37,9 +37,19 @@ final class ConvertDelivery {
     return ConvertLanding(place);
   }
 
+  /// The write that goes on, which the next one waits for.
+  static Future<void> _writing = Future.value();
+
   /// Writes [payload] into [directory] (absolute) under a name no file there
-  /// holds, whole under a hidden name and renamed in.
-  Future<ConvertLanding> into(String directory, ExportPayload payload) async {
+  /// holds, whole under a hidden name and renamed in. One file at a time: two
+  /// of one name made at once would both find it free.
+  Future<ConvertLanding> into(String directory, ExportPayload payload) {
+    final written = _writing.then((_) => _into(directory, payload));
+    _writing = written.then((_) {}, onError: (Object _) {});
+    return written;
+  }
+
+  Future<ConvertLanding> _into(String directory, ExportPayload payload) async {
     final dir = Directory(directory);
     final name = await uniqueFileName(
       dir,
