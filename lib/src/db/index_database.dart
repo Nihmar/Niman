@@ -337,10 +337,14 @@ class NoteBlocks extends Table {
 /// every commit, a save's included; this gives them back when a full scan
 /// asks (`PRAGMA incremental_vacuum`, `Indexer.fullScan`). The mode takes
 /// on a new file, or on an old one at its next vacuum.
+///
+/// The timeout comes first: the vacuum mode reads the file, and without one
+/// an index another connection holds for a moment would fail to open, and the
+/// search that opened it with it.
 void indexDatabaseSetup(sqlite3.Database db) {
   db
-    ..execute('PRAGMA auto_vacuum = INCREMENTAL')
     ..execute('PRAGMA busy_timeout = 5000')
+    ..execute('PRAGMA auto_vacuum = INCREMENTAL')
     ..execute('PRAGMA journal_mode = WAL');
 }
 

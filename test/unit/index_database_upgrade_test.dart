@@ -1,6 +1,7 @@
 // The v4 index: a full-text table with no copy of the text, and an index
 // file that gives the space the copy took back.
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:drift/drift.dart' show Variable;
 import 'package:drift/native.dart';
@@ -10,6 +11,22 @@ import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart' as sqlite3;
 
 void main() {
+  test('an index held by another connection is waited for', () async {
+    final dir = Directory.systemTemp.createTempSync('niman_index_held_');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final path = p.join(dir.path, 'index.db');
+    final holder = sqlite3.sqlite3.open(path)
+      ..execute('CREATE TABLE t (x INTEGER)')
+      ..execute('BEGIN EXCLUSIVE');
+    final opening = ReceivePort();
+    final opened = Isolate.run(_openerOf(path, opening.sendPort));
+    await opening.first;
+    holder
+      ..execute('COMMIT')
+      ..close();
+    expect(await opened, 'wal', reason: 'opened, and set up to the end');
+  });
+
   test(
     'an index that kept the text is rebuilt without it, and shrinks',
     () async {
@@ -118,3 +135,14 @@ void main() {
     await db.close();
   });
 }
+
+/// Opens the index at [path] as the app does, saying so first on [opening];
+/// answers its journal mode, the last thing set.
+String Function() _openerOf(String path, SendPort opening) => () {
+  final db = sqlite3.sqlite3.open(path);
+  opening.send(null);
+  indexDatabaseSetup(db);
+  final mode = db.select('PRAGMA journal_mode').single.values.single! as String;
+  db.close();
+  return mode;
+};
