@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:niman/src/todo/parser.dart';
 
 /// One card of a kanban board: a top-level list item of a column and the
@@ -62,6 +63,12 @@ final class KanbanCard {
   /// `due:YYYY-MM-DD` mean on a card what they mean on a task. Read when it is
   /// asked for: a board draws the few cards in view.
   late final TodoTask _task = parseTodoLine(title);
+
+  /// Whether [other] is drawn as this card is, wherever in the note it stands.
+  bool looksLike(KanbanCard other) =>
+      title == other.title &&
+      checked == other.checked &&
+      listEquals(body, other.body);
 
   /// Whether the card has a task box.
   bool get hasBox => checked != null;
