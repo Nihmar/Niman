@@ -1056,6 +1056,29 @@ void main() {
       },
     );
 
+    test('of files deleted elsewhere, one edited meanwhile stays', () async {
+      for (var i = 0; i < 12; i++) {
+        a.write('n$i.md', 'note $i');
+      }
+      await a.sync();
+      for (var i = 0; i < 12; i++) {
+        server.remove('n$i.md');
+      }
+
+      final report = await a.sync(
+        confirm: (plan, {required firstSync}) async {
+          a.write('n2.md', 'edited after the plan was made');
+          return true;
+        },
+      );
+
+      expect(report.done[SyncActionKind.trashLocal], 11);
+      expect(report.skipped, ['n2.md']);
+      expect(a.read('n1.md'), isNull);
+      expect(a.read('n3.md'), isNull);
+      expect(a.read('n2.md'), 'edited after the plan was made');
+    });
+
     test('a first sync asks, and a refusal touches nothing', () async {
       a.write('a.md', 'local');
       final report = await a.sync(
