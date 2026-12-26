@@ -6,6 +6,10 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/frontmatter/note_kind.dart';
+import 'package:niman/src/projects/library_projects.dart' show projectNoteType;
+import 'package:niman/src/projects/projects_state.dart' show manuscriptNoteType;
+import 'package:niman/src/projects/story_calendar.dart'
+    show storyCalendarNoteType;
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -44,7 +48,10 @@ final class ShellNoteKind {
   /// kind toggle for known kinds.
   void reported(String? type) {
     if (!mounted()) return;
-    update(() => this.type = type);
+    update(() {
+      this.type = type;
+      _pageBefore = null;
+    });
   }
 
   /// The view of the tab at [path] reports its note's [kind].
@@ -70,6 +77,22 @@ final class ShellNoteKind {
   /// (#533).
   bool get showsDeck => shown == 'flashcard' && !raw;
 
+  /// Whether the note on screen is shown as a page of its project: its
+  /// Overview or timeline, the Manuscript, a calendar. While a note is read it
+  /// is what the one before was, so that what gives way to such a page does
+  /// not come back between two of them.
+  bool get showsProjectPage =>
+      _pageBefore ??
+      (!raw &&
+          const {
+            projectNoteType,
+            manuscriptNoteType,
+            storyCalendarNoteType,
+          }.contains(shown));
+
+  /// [showsProjectPage] of the note before, until the open one says its kind.
+  bool? _pageBefore;
+
   /// Forgets the open note's kind: another note is about to report its own.
   /// In the `setState` of the caller.
   void reset() => opened(null);
@@ -77,7 +100,10 @@ final class ShellNoteKind {
   /// The note at [path] was opened: [reset], but for the kind of the one that
   /// was open already, whose view has nothing new to report.
   void opened(String? path) {
-    if (path == null || path != _opened) type = null;
+    if (path == null || path != _opened) {
+      _pageBefore = path != null && showsProjectPage;
+      type = null;
+    }
     raw = false;
     _opened = path;
   }

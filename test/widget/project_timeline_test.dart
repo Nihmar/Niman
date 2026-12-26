@@ -375,6 +375,32 @@ void main() {
     });
   });
 
+  testWidgets('with nobody to have a row there is no menu of them', (
+    tester,
+  ) async {
+    final type = AppStrings.novelType;
+    final plan = await planNewProject(session, folder: 'Orsa', type: type);
+    final path = await makeProject(session, plan, type: type);
+    await session.createNote(
+      parentPath: 'Orsa',
+      name: 'Alone',
+      content: '---\ntype: scene\nwhen: 312-08-18\n---\n',
+    );
+    for (final (size, menu) in [
+      (const Size(380, 800), 'timeline-lane'),
+      (const Size(1400, 800), 'timeline-rows'),
+    ]) {
+      await show(tester, size, path: path);
+      await tester.ensureVisible(find.text(AppStrings.novelCharacters));
+      await tester.tap(find.text(AppStrings.novelCharacters));
+      await tester.pumpAndSettle();
+      expect(key(menu), findsNothing);
+      // The scene that names nobody is there all the same.
+      expect(find.text('Alone'), findsWidgets);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('a course has one order, its own words, and a row for each '
       'topic (#1603)', (tester) async {
     final type = AppStrings.courseType;

@@ -1038,6 +1038,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     covered: () => _tabs.pageCoversNotes,
     uncover: _tabs.showNotes,
     unsaved: widget.unsavedTracker,
+    projectPage: () => !_shown.isAttachment && _kind.showsProjectPage,
   );
 
   /// The study beside the deck (#533, decision 9): a tab of the pane
@@ -1444,9 +1445,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// page.
   Future<void> _openHistory(String path) async {
     if (_wide && _dock.roomNow && path == _workspace.value.activePath) {
-      _workspace.controller.update(
-        (w) => w.withDock(open: true, pane: DockPane.history),
-      );
+      _dock.setOpen(open: true, pane: DockPane.history);
       return;
     }
     await _openHistoryPage(path);
@@ -1688,9 +1687,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     knownTokens: () => _tasks.knownTokens,
     calendarFile: () => _tasks.calendar.snapshot?.file,
     dockRoom: () => _dock.roomNow,
-    openDockJournal: () => _workspace.controller.update(
-      (w) => w.withDock(open: true, pane: DockPane.journal),
-    ),
+    openDockJournal: () => _dock.setOpen(open: true, pane: DockPane.journal),
     openTab: () => _tabs.destinationSelected(ShellTab.journal),
     pageOn: _tabs.pageOn,
     openTasks: _tabs.openTodo,

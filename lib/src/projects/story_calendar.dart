@@ -252,6 +252,7 @@ final class ProjectCalendars {
     this.main = const StoryCalendar.real(),
     Iterable<StoryCalendar> others = const [],
     this.named,
+    this.inherited = false,
     this.near,
   }) : others = [
          for (final other in others)
@@ -264,6 +265,10 @@ final class ProjectCalendars {
   /// The path of the note the project names as its main calendar. It is not
   /// [main] while its months are still to be written.
   final String? named;
+
+  /// Whether the main calendar is that of the project this one is part of,
+  /// naming none itself.
+  final bool inherited;
 
   /// The others that can be read.
   final List<StoryCalendar> others;

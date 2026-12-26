@@ -9,6 +9,11 @@
 /// are its panel's, and the dock is not drawn. A note on stage has the dock
 /// back as it was left.
 ///
+/// A whiteboard and a project's own pages (its Overview and timeline, the
+/// Manuscript, a calendar) want the room more than the panes: one that fills
+/// the window opens with the dock shut, whatever the notes left, and has it
+/// when it is asked for there.
+///
 /// The dock belongs to the notes: while a place covers the window's one pane
 /// (Home, Todo, the Journal) it gives up its room, and shows again, as it
 /// was, with the notes. A command that wants it meanwhile brings the notes
@@ -38,6 +43,7 @@ import 'package:niman/src/ui/outline_panel.dart';
 import 'package:niman/src/ui/reader_contents/reader_column.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/workspace/workspace.dart';
 
 /// The dock's room, state and widgets, as the shell drives them.
@@ -62,6 +68,7 @@ final class ShellDock {
     required this.uncover,
     this.unsaved,
     this.onOpenVersion,
+    this.projectPage,
   }) {
     column.addListener(onChanged);
   }
@@ -105,6 +112,9 @@ final class ShellDock {
   /// told of it afterwards (#1461).
   final UnsavedTracker? unsaved;
 
+  /// Whether the note on screen is shown as a page of its project.
+  final bool Function()? projectPage;
+
   /// Whether a place covers the notes, and with them the dock.
   final bool Function() covered;
 
@@ -116,6 +126,39 @@ final class ShellDock {
   /// the saved workspace, so a narrow window at startup (or after a
   /// resize) does not open the panel by itself.
   bool _overlay = false;
+
+  /// The [_page] the dock was opened on. Not remembered with the workspace,
+  /// whose state is the notes'.
+  String? _openOn;
+
+  /// The whiteboard or the project's page that fills the window, or null:
+  /// beside another file the dock stays as it is, as it does for a reader.
+  String? get _page => switch (workspace.value) {
+    Workspace(isSplit: false, activePath: final path?)
+        when isWhiteboardFile(
+              path,
+              controller.librarySettings.features.value,
+            ) ||
+            (projectPage?.call() ?? false) =>
+      path,
+    _ => null,
+  };
+
+  /// Whether the dock is open, on a window with room for it.
+  bool get _open => switch (_page) {
+    final path? => _openOn == path,
+    null => workspace.value.dockOpen,
+  };
+
+  /// Opens the dock where it docks, on [pane] when given, or shuts it.
+  void setOpen({required bool open, DockPane? pane}) {
+    final page = _page;
+    if (page != null) _openOn = open ? page : null;
+    workspace.controller.update(
+      (w) => w.withDock(open: page == null ? open : null, pane: pane),
+    );
+    if (page != null) onChanged();
+  }
 
   /// The buttons on screen, which the overlay keeps clear.
   final DockToggles toggles = DockToggles();
@@ -144,7 +187,7 @@ final class ShellDock {
   /// Whether the dock is open where it docks: there is room, it was not
   /// closed, and no reader has its column. A place over the notes may
   /// still hide it.
-  bool get wouldShow => room && workspace.value.dockOpen && !_yielded;
+  bool get wouldShow => room && _open && !_yielded;
 
   /// Whether the dock shows beside the note: [wouldShow], and the notes are
   /// on screen.
@@ -161,7 +204,7 @@ final class ShellDock {
     if (column.reader case final reader?) {
       return reader.contents.showing != null || reader.contents.awaited;
     }
-    return room ? workspace.value.dockOpen : _overlay;
+    return room ? _open : _overlay;
   }
 
   /// Whether the toggle has something to show: a reader's file may have
@@ -207,9 +250,7 @@ final class ShellDock {
       pane: w.dockPane,
       onPane: (pane) =>
           workspace.controller.update((w) => w.withDock(pane: pane)),
-      onClose: overlay
-          ? closeOverlay
-          : () => workspace.controller.update((w) => w.withDock(open: false)),
+      onClose: overlay ? closeOverlay : () => setOpen(open: false),
       paneBuilder: (pane) =>
           _paneBody(context, pane, open: open, shut: shut, path: path),
     );
@@ -285,9 +326,7 @@ final class ShellDock {
       return;
     }
     if (room) {
-      workspace.controller.update(
-        (w) => w.withDock(open: covering || !w.dockOpen),
-      );
+      setOpen(open: covering || !_open);
       return;
     }
     _overlay = covering || !_overlay;
@@ -320,7 +359,7 @@ final class ShellDock {
       return;
     }
     if (wide() && room && reader == null) {
-      workspace.controller.update((w) => w.withDock(open: true, pane: pane));
+      setOpen(open: true, pane: pane);
       return;
     }
     final note = panelNote();

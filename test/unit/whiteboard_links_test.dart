@@ -8,8 +8,13 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkUpdate;
+import 'package:niman/src/db/dao.dart';
+import 'package:niman/src/db/index_content_store.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/db/index_work.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/db/whiteboard_index_table.dart' show whiteboardRead;
+import 'package:niman/src/db/whiteboard_link_index.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/links/heading_rename.dart';
@@ -19,6 +24,7 @@ import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
+import 'package:niman/src/whiteboard/whiteboard_links.dart';
 import 'package:niman/src/whiteboard/whiteboard_mentions.dart';
 import 'package:niman/src/whiteboard/whiteboard_targets.dart';
 import 'package:path/path.dart' as p;
@@ -453,7 +459,8 @@ void main() {
           in await db
               .customSelect(
                 'SELECT n.path AS path FROM whiteboard_index w '
-                'JOIN notes n ON n.id = w.id WHERE w.state = 0 ORDER BY n.path',
+                'JOIN notes n ON n.id = w.id '
+                'WHERE w.state <> $whiteboardRead ORDER BY n.path',
               )
               .get())
         row.read<String>('path'),
@@ -627,6 +634,39 @@ void main() {
       await indexer.refreshWhiteboards(root.path);
       expect(await waiting(), isEmpty);
     });
+
+    test(
+      'one that changes while it is read is not written, and waits',
+      () async {
+        write('a.md', '# A\n');
+        write('b.md', '# B\n');
+        write('w.canvas', card('a.md'));
+        await indexer.fullScan(root.path);
+        await db.customStatement('UPDATE whiteboard_index SET state = 0');
+        final dao = NoteDao(db);
+        final reader = WhiteboardLinkIndex(
+          IndexContentStore(db, dao),
+          dao,
+          IndexWork(),
+          read: (root, paths, [library = const {}]) async {
+            final before = await readWhiteboardContents(root, paths, library);
+            // Of the same size, and within the same second.
+            write('w.canvas', card('b.md'));
+            await db.customStatement(
+              "UPDATE notes SET size = size WHERE path = 'w.canvas'",
+            );
+            return before;
+          },
+        );
+        await db.customStatement('DELETE FROM note_links');
+        expect(await reader.refresh(root.path), isFalse);
+        expect(await linksTo('a.md'), isEmpty);
+        expect(await waiting(), ['w.canvas']);
+        await indexer.refreshWhiteboards(root.path);
+        expect(await linksTo('b.md'), ['w.canvas canvasFile']);
+        expect(await waiting(), isEmpty);
+      },
+    );
 
     test('a note saved in its place reads no whiteboard again', () async {
       await setUpBoard();

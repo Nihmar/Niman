@@ -16,6 +16,7 @@ const int whiteboardWaiting = 0;
 /// Any other state is one to read: a whiteboard read by a version that put less
 /// of it in the index has the number of that version (1: the links alone), and
 /// is read again. What the index keeps of a whiteboard grows with this number.
+/// A negative one is being read (`WhiteboardQueue.take`).
 const int whiteboardRead = 2;
 
 const String _isWhiteboard =

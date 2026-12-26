@@ -122,8 +122,10 @@ String _field(QueryFilter filter, SqlArgs args) {
   if (filter.range case final range?) return _compared(filter, range, args);
   final key = args.add(filter.key);
   final value = filter.value.trim();
-  final spelled = _spellings(value).map(args.add).join(', ');
-  final valued = value.isEmpty ? '' : ' AND f.value IN ($spelled)';
+  // An argument the statement has no place for fails it.
+  final valued = value.isEmpty
+      ? ''
+      : " AND f.value IN (${_spellings(value).map(args.add).join(', ')})";
   return 'EXISTS (SELECT 1 FROM frontmatter_fields f '
       'WHERE f.note_id = notes.id AND f.key = $key$valued)';
 }

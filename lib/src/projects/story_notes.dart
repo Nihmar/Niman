@@ -113,6 +113,7 @@ Future<ProjectCalendars> readProjectCalendars(
       if (counted.path == theirs?.main.path) ...?theirs?.others,
     ],
     named: main ?? theirs?.named,
+    inherited: main == null && theirs != null,
     near:
         dated
             .where((it) => it.note.type != storyCalendarNoteType)

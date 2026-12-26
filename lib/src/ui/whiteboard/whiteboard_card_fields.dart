@@ -261,8 +261,12 @@ final class _WhiteboardCardFieldsState extends State<WhiteboardCardFields> {
                   findPicture: _findPicture,
                   calendars: calendars.data,
                   onNewCalendar: () {
+                    // The whiteboard's context: this one goes with the dialog.
+                    final ask = widget.open.adding.ask;
                     Navigator.pop(context);
-                    unawaited(sheets.newCalendar(context, widget.note.project));
+                    if (ask.context() case final at?) {
+                      unawaited(sheets.newCalendar(at, widget.note.project));
+                    }
                   },
                 ),
               ),

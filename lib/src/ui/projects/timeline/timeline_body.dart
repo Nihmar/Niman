@@ -173,9 +173,13 @@ final class _TimelineBodyState extends State<TimelineBody> {
         children: [
           _views(timeline, wide: wide),
           if (_lanes case final lanes?) ...[
-            if (!wide)
+            // With nobody to pick there is nothing in either.
+            if (lanes.all.isEmpty)
+              const SizedBox.shrink()
+            else if (!wide)
               MenuChoiceButton<String?>(
                 key: const Key('timeline-lane'),
+                tooltip: lanes.kind.label,
                 value: _laneOf(lanes)?.note?.path,
                 options: [
                   for (final lane in lanes.all)
@@ -184,15 +188,15 @@ final class _TimelineBodyState extends State<TimelineBody> {
                 itemKey: (path) => Key('timeline-lane-$path'),
                 onChanged: (path) => setState(() => _lane = path),
               )
-            else ...[
+            else
               TextButton.icon(
                 key: const Key('timeline-rows'),
                 icon: const Icon(Icons.tune, size: 18),
                 label: Text(AppStrings.timelineRows),
                 onPressed: () => unawaited(_pickRows(timeline, lanes)),
               ),
+            if (wide)
               TimelineLegend(timeline, rows: true, lead: lanes.kind.lead),
-            ],
           ] else if (wide) ...[
             SegmentedButton<bool>(
               key: const Key('timeline-scale'),
@@ -287,7 +291,9 @@ final class _TimelineBodyState extends State<TimelineBody> {
   TimelineLane? _laneOf(TimelineLanes lanes) =>
       lanes.all.where((lane) => lane.note!.path == _lane).firstOrNull ??
       lanes.lanes.where((lane) => lane.note != null).firstOrNull ??
-      lanes.all.firstOrNull;
+      lanes.all.firstOrNull ??
+      // The scenes that name nobody.
+      lanes.lanes.firstOrNull;
 
   Widget _narrow(TimelineActions actions) {
     final lanes = _lanes;

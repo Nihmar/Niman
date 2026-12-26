@@ -169,6 +169,47 @@ void main() {
     await tester.pump(const Duration(seconds: 31));
   });
 
+  testWidgets('the project’s own pages open with the side panel shut, its '
+      'other notes have it', (tester) async {
+    await boot(tester, const Size(1500, 1100));
+    final dock = key('right-dock');
+    // A page of the project shows its toggle to the Markdown.
+    Future<void> page(String name) async {
+      await tester.tap(key(name));
+      await tester.pump();
+      // Not there while the note is read either.
+      expect(dock, findsNothing);
+      await comes(tester, key('kind-edit-raw'));
+      expect(dock, findsNothing);
+    }
+
+    await tap(tester, 'rail-projects');
+    await tap(tester, 'project-row-Tides');
+    await comes(tester, key('project-overview'));
+    expect(dock, findsNothing);
+    await page('project-bar-manuscript');
+    await page('project-bar-timeline');
+    // Its Markdown is a note's, and has the panel as the notes do.
+    await tap(tester, 'kind-edit-raw');
+    expect(dock, findsOneWidget);
+    await tap(tester, 'kind-show-list');
+    expect(dock, findsNothing);
+    // Asked for there, it is there.
+    await tester.tap(key('dock-toggle').first);
+    await settle(tester);
+    expect(dock, findsOneWidget);
+
+    // For that page alone.
+    await tap(tester, 'project-bar-manuscript');
+    await comes(tester, find.text('Low water'));
+    expect(dock, findsNothing);
+    await tap(tester, 'project-bar-Tides/Characters');
+    await tap(tester, 'project-note-Tides/Characters/Oste.md');
+    await comes(tester, dock);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 31));
+  });
+
   testWidgets('a series has its books, and each leads back to it (#1602)', (
     tester,
   ) async {

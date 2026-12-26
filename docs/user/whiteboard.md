@@ -114,7 +114,7 @@ dragged.
 | `Shift`+`F10` | the menu of the selected card |
 | `F6` | to the bars, and back |
 | `Escape` | leaves one thing at a time: the text, the arrow, the selection |
-| `Ctrl`/`Cmd`+`A`, `C`, `X`, `V` | select all, copy, cut, paste |
+| `Ctrl`/`Cmd`+`A`, `C`, `X`, `V` | select all, copy, cut, paste; a group is copied and cut with what it holds |
 | `Ctrl`/`Cmd`+`Z`, `Ctrl`/`Cmd`+`Shift`+`Z` or `Y` | undo, redo |
 | `Ctrl`/`Cmd`+`+`, `-`, `0`, and `Home` | zoom in, out, to 100%, and fit to screen |
 
