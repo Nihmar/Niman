@@ -169,6 +169,15 @@ final class _OverviewEditorState extends State<OverviewEditor> {
     builder: (context, constraints) {
       final wide = constraints.maxWidth >= 600;
       final panels = _now.panels;
+      final right = <int>{};
+      for (final (at, panel) in panels.indexed) {
+        if (at > 0 &&
+            panel.half &&
+            panels[at - 1].half &&
+            !right.contains(at - 1)) {
+          right.add(at);
+        }
+      }
       // Two may be alike.
       final seen = <String, int>{};
       final keys = [
@@ -218,7 +227,10 @@ final class _OverviewEditorState extends State<OverviewEditor> {
               return FractionallySizedBox(
                 key: keys[at],
                 widthFactor: wide && panel.half ? 0.5 : 1,
-                alignment: AlignmentDirectional.centerStart,
+                // On the side it will be on.
+                alignment: right.contains(at)
+                    ? AlignmentDirectional.centerEnd
+                    : AlignmentDirectional.centerStart,
                 child: OverviewPanelCard(
                   panel: panel,
                   index: at,

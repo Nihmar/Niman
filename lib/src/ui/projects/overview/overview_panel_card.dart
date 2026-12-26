@@ -118,34 +118,44 @@ final class OverviewPanelCard extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 4, 4, 0),
-            child: Row(
+            // The buttons go under the name where they do not fit beside it.
+            child: OverflowBar(
+              alignment: MainAxisAlignment.spaceBetween,
+              overflowAlignment: OverflowBarAlignment.end,
               children: [
-                ReorderableDragStartListener(
-                  index: index,
-                  child: const Padding(
-                    padding: EdgeInsets.all(6),
-                    child: Icon(Icons.drag_indicator),
-                  ),
-                ),
-                Expanded(
-                  child: onRename == null
-                      ? name
-                      : Tooltip(
-                          message: AppStrings.shelfSortTitle,
-                          child: InkWell(
-                            key: Key('panel-name-$index'),
-                            onTap: onRename,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: name,
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ReorderableDragStartListener(
+                      index: index,
+                      child: const Padding(
+                        padding: EdgeInsets.all(6),
+                        child: Icon(Icons.drag_indicator),
+                      ),
+                    ),
+                    Flexible(
+                      child: onRename == null
+                          ? name
+                          : Tooltip(
+                              message: AppStrings.shelfSortTitle,
+                              child: InkWell(
+                                key: Key('panel-name-$index'),
+                                onTap: onRename,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 8,
+                                  ),
+                                  child: name,
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
+                    ),
+                  ],
                 ),
+                Row(mainAxisSize: MainAxisSize.min, children: buttons),
               ],
             ),
           ),
-          Wrap(alignment: WrapAlignment.end, children: buttons),
           if (notePath case final path?)
             // Its first lines are enough to know it by.
             ConstrainedBox(

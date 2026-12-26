@@ -230,7 +230,8 @@ final class _ViewEditorState extends State<ViewEditor> {
   Widget _onPage(ViewEditing editing) => Scaffold(
     appBar: AppBar(
       leading: _close,
-      title: Text(_title),
+      titleSpacing: 0,
+      title: FittedBox(fit: BoxFit.scaleDown, child: Text(_title)),
       actions: [
         BuilderHistoryButtons(controller: editing),
         _done,

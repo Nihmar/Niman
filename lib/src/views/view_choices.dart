@@ -47,7 +47,13 @@ final class ViewChoices {
   }) async {
     if (!state.loaded) await state.refresh();
     final project = state.projects.of(notePath);
-    final its = project == null ? templates : await state.templatesOf(project);
+    final own = project == null
+        ? const <ProjectTemplate>[]
+        : await state.templatesOf(project);
+    // The library may not have copied the type yet.
+    final its = own.isEmpty && (project == null || templates != null)
+        ? templates
+        : own;
     final search = await state.session.searchSource;
     final named = ViewFields.ofKinds(its ?? const [], const {});
     return ViewChoices._(
