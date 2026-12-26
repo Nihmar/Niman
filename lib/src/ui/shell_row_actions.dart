@@ -426,16 +426,8 @@ final class ShellRowActions {
             action: trash
                 ? SnackBarAction(
                     label: AppStrings.actionUndo,
-                    onPressed: () async {
-                      await guard(() async {
-                        for (final restore in [sel, ...taken]) {
-                          final name = await justDeleted(ops, restore);
-                          if (name == null) continue;
-                          await ops.restoreTrash(name);
-                          onDeleted(restore);
-                        }
-                      });
-                    },
+                    onPressed: () =>
+                        unawaited(undoDelete(ops, [sel, ...taken])),
                   )
                 : null,
           ),
@@ -566,16 +558,26 @@ final class ShellRowActions {
     }
   }
 
-  /// The trash name of [sel]'s freshest deletion: what Undo restores.
+  /// Brings back the just deleted [paths], all at once; one that will not
+  /// come is told once the others are back.
+  Future<void> undoDelete(NoteOperations ops, List<String> paths) =>
+      guard(() async {
+        final names = await _justDeleted(ops, paths);
+        final failed = await ops.restoreAllTrash([...names.values]);
+        for (final MapEntry(key: path, value: name) in names.entries) {
+          if (!failed.containsKey(name)) onDeleted(path);
+        }
+        if (failed.values.firstOrNull case final error?) {
+          Error.throwWithStackTrace(error, StackTrace.current);
+        }
+      });
+
+  /// The trash name of the freshest deletion of each of [paths], by path,
+  /// over one read of the trash; one that is not there is left out.
   ///
   /// Deleting twice in a row stacks two entries for the same original
   /// path, so the newest deletion wins.
-  Future<String?> justDeleted(NoteOperations ops, String sel) async =>
-      (await justDeletedOf(ops, [sel]))[sel];
-
-  /// [justDeleted] of each of [paths], by path, over one read of the trash;
-  /// one that is not there is left out.
-  Future<Map<String, String>> justDeletedOf(
+  Future<Map<String, String>> _justDeleted(
     NoteOperations ops,
     List<String> paths,
   ) async {

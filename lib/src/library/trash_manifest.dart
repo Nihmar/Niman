@@ -46,7 +46,56 @@ final class TrashManifest {
     );
   }
 
+  /// Moves the items [names] back where they were: into the folder they were
+  /// in, or the library's root when it is gone, under their own name or the
+  /// first free one like it. All of it in one isolate, with the manifest
+  /// written once.
+  Future<TrashPutBack> putBack(List<String> names) {
+    final root = this.root;
+    return Isolate.run(() => _putBack(root, names));
+  }
+
   String get _dir => p.join(root, '.trash');
+
+  static Future<TrashPutBack> _putBack(String root, List<String> names) async {
+    final trash = p.join(root, '.trash');
+    final manifest = _read(trash);
+    final back = <String, ({String from, String to, bool isDir})>{};
+    final failed = <String, Object>{};
+    for (final name in names) {
+      try {
+        final entry = manifest[name];
+        if (entry == null) {
+          throw StateError('Not a managed trash item: "$name"');
+        }
+        final from = p.join(trash, name);
+        final isDir = FileSystemEntity.isDirectorySync(from);
+        final original = p.basename(entry.originalPath);
+        var parent = parentOf(entry.originalPath);
+        if (!Directory(p.join(root, parent)).existsSync()) parent = '';
+        final folder = Directory(p.join(root, parent));
+        final parts = splitFileName(original);
+        final to = resolvePath(
+          parent,
+          isDir
+              ? await uniqueFolderName(folder, original)
+              : await uniqueFileName(folder, parts.base, parts.ext),
+        );
+        if (isDir) {
+          Directory(from).renameSync(p.join(root, to));
+        } else {
+          File(from).renameSync(p.join(root, to));
+        }
+        back[name] = (from: entry.originalPath, to: to, isDir: isDir);
+      } on Object catch (error) {
+        failed[name] = error;
+      }
+    }
+    if (back.isNotEmpty) {
+      await _change(trash, (manifest) => back.keys.forEach(manifest.remove));
+    }
+    return (back: back, failed: failed);
+  }
 
   static Future<TrashTaken> _take(
     String root,
@@ -162,3 +211,11 @@ typedef TrashEntry = ({String originalPath, DateTime deletedAt});
 /// What [TrashManifest.take] did with each path: the name it has in the trash,
 /// or what stopped it.
 typedef TrashTaken = ({Map<String, String> names, Map<String, Object> failed});
+
+/// What [TrashManifest.putBack] did with each item, by its name in the trash:
+/// where it was, where it is now and whether it is a folder; or what stopped
+/// it.
+typedef TrashPutBack = ({
+  Map<String, ({String from, String to, bool isDir})> back,
+  Map<String, Object> failed,
+});

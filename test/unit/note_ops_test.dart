@@ -1064,6 +1064,30 @@ void main() {
       expect(Directory(p.join(root.path, '.trash')).existsSync(), isFalse);
     });
 
+    test('all come back in one change of the index', () async {
+      await three();
+      await ops.deleteAll(['One/Same.md', 'Two/Same.md', 'Docs']);
+      // Its folder is gone, and its name is taken at the root.
+      Directory(p.join(root.path, 'Two')).deleteSync();
+      await ops.createNote(parentPath: '', name: 'Same');
+      final names = [for (final item in await ops.trashItems()) item.name];
+      final changes = <Object>[];
+      indexer.onChanged = changes.add;
+
+      final failed = await ops.restoreAllTrash([...names, 'Unknown']);
+
+      expect(failed.keys, ['Unknown']);
+      expect(changes, hasLength(1), reason: 'the tree is drawn once');
+      expect(await ops.trashItems(), isEmpty);
+      expect(await dao.find('One/Same.md'), isNotNull);
+      expect(await dao.find('Docs/Inner.md'), isNotNull);
+      final atRoot = [
+        for (final entry in root.listSync().whereType<File>())
+          p.basename(entry.path),
+      ];
+      expect(atRoot, hasLength(2), reason: 'Same.md and the one restored');
+    });
+
     test('the trash lets go of the ones named, the others stay', () async {
       await three();
       await ops.deleteAll(['One/Same.md', 'Two/Same.md', 'Docs']);

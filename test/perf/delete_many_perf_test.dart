@@ -1,6 +1,7 @@
 // The 2026-12-26 desktop log: a selection of files deleted at four or five a
 // second. Each one read, listed and wrote the whole trash manifest again, and
-// had the tree drawn again. `deleteAll` does both once for many files.
+// had the tree drawn again. `deleteAll` does both once for many files, and
+// `restoreAllTrash` on their way back.
 //
 // Every run asserts what does not depend on the machine: the tree is told
 // once per step, not once per file. The time is printed, and held to the
@@ -25,62 +26,83 @@ const _files = 1000;
 const _held = 5000;
 
 void main() {
-  test('$_files files go to a trash of $_held, and are emptied', () async {
-    final root = await Directory.systemTemp.createTemp('niman_del_');
-    final dbDir = await Directory.systemTemp.createTemp('niman_del_db_');
-    final db = IndexDatabase(
-      NativeDatabase.createInBackground(
-        File(p.join(dbDir.path, 'test.sqlite')),
-      ),
-    );
-    addTearDown(() async {
-      await db.close();
-      await root.delete(recursive: true);
-      await dbDir.delete(recursive: true);
-    });
-    final indexer = Indexer(db);
-    final ops = NoteOps(
-      root: root.path,
-      db: db,
-      indexer: indexer,
-      config: LibraryConfigRepo(root.path),
-    );
-    final folder = await Directory(p.join(root.path, 'Attachments')).create();
-    for (var i = 0; i < _files; i++) {
-      File(p.join(folder.path, 'Book $i.html')).writeAsStringSync('$i');
-    }
-    final trash = await Directory(p.join(root.path, '.trash')).create();
-    for (var i = 0; i < _held; i++) {
-      File(p.join(trash.path, 'Old $i.html')).createSync();
-    }
-    await File(p.join(trash.path, NoteOps.manifestFileName)).writeAsString(
-      jsonEncode({
-        for (var i = 0; i < _held; i++)
-          'Old $i.html': {'originalPath': 'Old $i.html', 'deletedAt': i},
-      }),
-    );
-    await indexer.fullScan(root.path);
-    var draws = 0;
-    indexer.onChanged = (_) => draws++;
+  test(
+    '$_files files go to a trash of $_held, come back, and are emptied',
+    () async {
+      final root = await Directory.systemTemp.createTemp('niman_del_');
+      final dbDir = await Directory.systemTemp.createTemp('niman_del_db_');
+      final db = IndexDatabase(
+        NativeDatabase.createInBackground(
+          File(p.join(dbDir.path, 'test.sqlite')),
+        ),
+      );
+      addTearDown(() async {
+        await db.close();
+        await root.delete(recursive: true);
+        await dbDir.delete(recursive: true);
+      });
+      final indexer = Indexer(db);
+      final ops = NoteOps(
+        root: root.path,
+        db: db,
+        indexer: indexer,
+        config: LibraryConfigRepo(root.path),
+      );
+      final folder = await Directory(p.join(root.path, 'Attachments')).create();
+      for (var i = 0; i < _files; i++) {
+        File(p.join(folder.path, 'Book $i.html')).writeAsStringSync('$i');
+      }
+      final trash = await Directory(p.join(root.path, '.trash')).create();
+      for (var i = 0; i < _held; i++) {
+        File(p.join(trash.path, 'Old $i.html')).createSync();
+      }
+      await File(p.join(trash.path, NoteOps.manifestFileName)).writeAsString(
+        jsonEncode({
+          for (var i = 0; i < _held; i++)
+            'Old $i.html': {'originalPath': 'Old $i.html', 'deletedAt': i},
+        }),
+      );
+      await indexer.fullScan(root.path);
+      var draws = 0;
+      indexer.onChanged = (_) => draws++;
 
-    final clock = Stopwatch()..start();
-    final failed = await ops.deleteAll([
-      for (var i = 0; i < _files; i++) 'Attachments/Book $i.html',
-    ]);
-    final deleted = clock.elapsedMilliseconds;
-    clock.reset();
-    await ops.emptyTrash();
-    final emptied = clock.elapsedMilliseconds;
+      final clock = Stopwatch()..start();
+      final failed = await ops.deleteAll([
+        for (var i = 0; i < _files; i++) 'Attachments/Book $i.html',
+      ]);
+      final deleted = clock.elapsedMilliseconds;
+      final deleteDraws = draws;
+      final names = [
+        for (final item in await ops.trashItems())
+          if (item.originalPath.startsWith('Attachments/')) item.name,
+      ];
+      expect(names, hasLength(_files));
+      draws = 0;
+      clock.reset();
+      final kept = await ops.restoreAllTrash(names);
+      final restored = clock.elapsedMilliseconds;
+      expect(kept, isEmpty);
+      expect(folder.listSync(), hasLength(_files));
+      expect(draws, lessThanOrEqualTo(10));
+      await ops.deleteAll([
+        for (var i = 0; i < _files; i++) 'Attachments/Book $i.html',
+      ]);
+      clock.reset();
+      await ops.emptyTrash();
+      final emptied = clock.elapsedMilliseconds;
 
-    print(
-      'deleted $_files in $deleted ms ($draws draws of the tree), '
-      'emptied ${_files + _held} in $emptied ms; '
-      'bar: ${_referenceHost ? '3000 ms each' : 'none'}',
-    );
-    expect(failed, isEmpty);
-    expect(draws, lessThanOrEqualTo(10));
-    if (!_referenceHost) return;
-    expect(deleted, lessThan(3000));
-    expect(emptied, lessThan(3000));
-  });
+      print(
+        'deleted $_files in $deleted ms ($deleteDraws draws of the tree), '
+        'restored them in $restored ms ($draws draws), '
+        'emptied ${_files + _held} in $emptied ms; '
+        'bar: ${_referenceHost ? '3000 ms each' : 'none'}',
+      );
+      expect(failed, isEmpty);
+      expect(deleteDraws, lessThanOrEqualTo(10));
+      if (!_referenceHost) return;
+      expect(deleted, lessThan(3000));
+      expect(restored, lessThan(3000));
+      expect(emptied, lessThan(3000));
+    },
+  );
 }

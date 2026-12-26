@@ -2307,6 +2307,10 @@ final class FakeLibrarySession
       _each(paths, delete);
 
   @override
+  Future<Map<String, Object>> restoreAllTrash(List<String> trashNames) =>
+      _each(trashNames, restoreTrash);
+
+  @override
   Future<Map<String, Object>> deleteAllTrash(List<String> trashNames) =>
       _each(trashNames, deleteTrashPermanently);
 
