@@ -109,8 +109,9 @@ final class EditorToolbar extends StatelessWidget {
   final List<EditorToolbarButton> buttons;
 
   /// What takes the room between the buttons and the pinned end, behind a
-  /// divider: the format panel's tabs (#1413). It is given a width, never
-  /// scrolled.
+  /// divider: the format panel's tabs (#1413). It is given all the width the
+  /// buttons leave — they take their own and no more, so the pinned end stands
+  /// where it stood without a fill — and is never scrolled.
   final Widget? fill;
 
   /// What sits at the row's end, outside the part that scrolls, behind a
@@ -200,7 +201,7 @@ final class EditorToolbar extends StatelessWidget {
                 if (fill == null)
                   Expanded(child: body)
                 else ...[
-                  Flexible(child: body),
+                  _row(context),
                   _divider(context),
                   Expanded(child: fill),
                 ],

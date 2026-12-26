@@ -697,4 +697,21 @@ void main() {
     await tester.pump();
     expect(_panel(tester).isOpen, isFalse);
   });
+
+  testWidgets("the panel's button stands where the pilcrow stood", (
+    tester,
+  ) async {
+    _recordTextInput();
+    // The faults this holds off showed on a phone on its side most of all.
+    await _pump(tester, inset: 200, size: const Size(844, 390));
+    await _focus(tester);
+    final closed = tester.getRect(_button);
+    await tester.tap(_button);
+    await tester.pump();
+    expect(tester.getRect(_button), closed);
+    final tab = tester.getRect(
+      find.byKey(const Key('format-panel-tab-insert')),
+    );
+    expect(closed.left - tab.right, lessThan(16), reason: 'no empty room');
+  });
 }
