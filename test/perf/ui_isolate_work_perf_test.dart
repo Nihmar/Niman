@@ -12,6 +12,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/calendar/calendar_event_draft.dart';
+import 'package:niman/src/calendar/calendar_store.dart';
+import 'package:niman/src/core/recurrence/recurrence_dates.dart';
+import 'package:niman/src/todo/calendar_reminders.dart';
 import 'package:niman/src/todo/todo_column_counts.dart';
 import 'package:niman/src/todo/todo_filter.dart';
 import 'package:niman/src/todo/todo_list_model.dart';
@@ -64,6 +68,21 @@ String _openTask(int i) =>
 String _doneTask(int i) =>
     'x 2025-0${1 + i % 9}-10 2025-01-0${1 + i % 9} Call about item $i '
     '+House @phone due:2025-0${1 + i % 9}-15\n';
+
+String _calendarDay(int i) {
+  final day = DateTime.utc(2017, 1, 1 + i);
+  final weekday = const [
+    'Mon',
+    'Tue',
+    'Wed',
+    'Thu',
+    'Fri',
+    'Sat',
+    'Sun',
+  ][day.weekday - 1];
+  return '${formatIsoDate(day)} w01 $weekday  '
+      '9-10 Meeting $i +Work @office rem:08:30. 14 Dentist. 18 Dinner.';
+}
 
 void main() {
   test('a list of ten thousand items is read at every tap on a box', () {
@@ -129,6 +148,29 @@ void main() {
         'the column of 5,000 tasks',
         16,
         () => TodoColumnCounts.of(read, today),
+      );
+    });
+  });
+
+  test('ten years of a calendar are read off the UI isolate', () async {
+    final root = await Directory.systemTemp.createTemp('niman_calendar_perf_');
+    addTearDown(() => root.delete(recursive: true));
+    await File(p.join(root.path, calendarFileName)).writeAsString(
+      [for (var i = 0; i < 3650; i++) _calendarDay(i)].join('\n'),
+    );
+    final store = CalendarStore(root: root.path);
+    late CalendarSnapshot read;
+    await _heldStall('ten years of a calendar read', 16, () async {
+      read = await store.load();
+    });
+    expect(read.eventsFor(DateTime(2020, 5, 5)), hasLength(3));
+    final now = DateTime(2026, 12, 26);
+    expect(calendarWantedReminders(read, now), hasLength(4));
+    _held('its reminders', 16, () => calendarWantedReminders(read, now));
+    await _heldStall('an event added to it', 16, () async {
+      read = await store.addEvent(
+        DateTime(2020, 5, 5),
+        const CalendarEventDraft(text: 'One more'),
       );
     });
   });

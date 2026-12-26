@@ -53,15 +53,21 @@ Map<int, TodoReminder> calendarWantedReminders(
   final wanted = <int, TodoReminder>{};
   if (snapshot == null) return wanted;
   final earliest = now.subtract(reminderGrace);
+  final over = earliest.subtract(const Duration(days: 2));
   for (final entry in snapshot.entries) {
     final line = entry.line;
     final date = line.date;
     if (date == null || line.kind != CalendarLineKind.day) continue;
-    final anchor = dateOnly(date);
+    late final anchor = dateOnly(date);
     for (final event in line.events) {
       final time = _readReminder(event.reminder);
       if (time == null) continue;
       final recurrence = event.recurrence;
+      // Long rung, told before any date is built: ten years of a calendar
+      // hold thousands of them. Two days over, for a time given in UTC.
+      if (recurrence == null && time.date == null && date.isBefore(over)) {
+        continue;
+      }
       final identity = recurrence == null
           ? event.text
           : _withoutRuleBounds(event.text);
