@@ -61,7 +61,15 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    // The book is long enough to be read in an isolate, which only real time
+    // lets finish.
+    for (var turn = 0; turn < 1000; turn++) {
+      await tester.pumpAndSettle();
+      if (find.byType(TimelineCard).evaluate().isNotEmpty) break;
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+    }
     final across = Scrollable.of(
       tester.element(find.byType(TimelineCard).first),
       axis: Axis.horizontal,
