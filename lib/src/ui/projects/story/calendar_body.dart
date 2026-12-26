@@ -84,16 +84,27 @@ final class _StoryCalendarBodyState extends State<StoryCalendarBody> {
     final calendars = project == null
         ? ProjectCalendars()
         : await state.calendarsOf(project);
-    final dated = <StoryDated>[
-      if (project != null)
-        // The books of a series are written by its calendar too.
-        for (final it in state.series.withParts(project))
-          if (it == project || (await state.calendarsOf(it)).named == _path)
-            ...storyDatesOf(
-              await state.notesOf(it),
-              await state.templatesOf(it),
-            ),
-    ];
+    final dated = <StoryDated>[];
+    if (project != null) {
+      // The books of a series are written by its main calendar too, unless
+      // they have one of their own.
+      final following = {project};
+      for (final it in state.series.withParts(project)) {
+        final its = await state.calendarsOf(it);
+        if (its.inherited && following.contains(state.series.of(it))) {
+          following.add(it);
+        }
+        // This one's own dates when it is the main one, else the ones that
+        // would become its.
+        if (calendars.named == _path
+            ? its.named == _path
+            : following.contains(it)) {
+          dated.addAll(
+            storyDatesOf(await state.notesOf(it), await state.templatesOf(it)),
+          );
+        }
+      }
+    }
     if (!mounted || asked != _asked) return;
     setState(() {
       _project = project;

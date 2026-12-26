@@ -426,7 +426,10 @@ hundreds. In the note the month reads `Wind 36 +1 every 4`.
 
 **The main calendar** is the one the project note names in `calendar:`; **Make it
 the main calendar**, in the form, writes it. The dates in the notes are always
-its, in numbers, so giving a month another name changes no note.
+its, in numbers, so giving a month another name changes no note. Before another
+calendar becomes the main one, the form lists the dates it would change and asks
+whether to write them again as the same days: those of the project, and those of
+the books of its series that name no calendar of their own.
 
 **Another calendar** of the project is a way to read a date and to type it. It
 needs one thing more, the main calendar's day its own first day falls on

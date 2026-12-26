@@ -183,6 +183,7 @@ void main() {
       String name, {
       Size size = const Size(400, 900),
       String main = '"[[Tides]]"',
+      String book = '',
     }) async {
       setSurfaceSize(tester, size);
       session = FakeLibrarySession();
@@ -212,7 +213,7 @@ void main() {
         name: 'Book',
         content:
             '---\ntype: project\nproject: ${AppStrings.novelType}\n'
-            'part_of: "[[Orsa]]"\n---\n',
+            'part_of: "[[Orsa]]"\n$book---\n',
       );
       await session.createNote(
         parentPath: 'Book',
@@ -368,6 +369,12 @@ void main() {
       await tap(tester, 'story-dates-move');
       expect(await read('Orsa'), contains('calendar: "[[Nets]]"\n'));
       expect(await read('The lamp'), contains('when: $same\n'));
+      // The book has no calendar of its own: its dates are the series'.
+      final storm = before.inCalendar(
+        const StoryDate(13, 2, 19),
+        before.others.single,
+      );
+      expect(await read('Book/Storm'), contains('when: $storm\n'));
       expect(host.text, contains('day_one:\n'));
       await session.ops!.saveNote('Nets.md', host.text);
       await state.refresh();
@@ -376,6 +383,19 @@ void main() {
       // The old one is read from it, and says the day the note said.
       expect('${now.inCalendar(same!, now.others.single)}', '12-03-02');
     });
+
+    for (final own in ['Tides', 'Nets']) {
+      testWidgets('made the main one, a book that names $own keeps its dates', (
+        tester,
+      ) async {
+        await boot(tester, 'Nets', book: 'calendar: "[[$own]]"\n');
+        await tap(tester, 'story-make-main');
+        expect(find.textContaining('Storm'), findsNothing);
+        await tap(tester, 'story-dates-move');
+        expect(await read('Orsa'), contains('calendar: "[[Nets]]"\n'));
+        expect(await read('Book/Storm'), contains('when: 13-02-19\n'));
+      });
+    }
 
     testWidgets('the calendars of the project lead to one another', (
       tester,
