@@ -1,7 +1,10 @@
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/core/week_start.dart';
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/comic_labels.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
+import 'package:niman/src/ui/holidays/holiday_decorations.dart';
+import 'package:niman/src/ui/holidays/holiday_settings.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_search_row.dart';
@@ -86,6 +89,27 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
       rowKey: SettingsKeys.comicLook,
       value: () async =>
           comicLookSummary(await controller.librarySettings.comicLook),
+      areaId: SettingsAreaId.appearance,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.holidaysShownTitle,
+      keywords: Holiday.values.map(AppStrings.holidayName).join(', '),
+      rowKey: SettingsKeys.holidays,
+      value: () async => scope.onOff(on: HolidayDecorations.kept.shown),
+      areaId: SettingsAreaId.appearance,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.holidaysMotionTitle,
+      keywords: AppStrings.holidaysTitle,
+      rowKey: SettingsKeys.holidayMotion,
+      value: () async => scope.onOff(on: HolidayDecorations.kept.motion),
+      areaId: SettingsAreaId.appearance,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.holidaysDaysTitle,
+      keywords: AppStrings.holidaysTitle,
+      rowKey: SettingsKeys.holidayDays,
+      value: () async => holidayDaysValue(),
       areaId: SettingsAreaId.appearance,
     ),
     // The desktops only (#1549): elsewhere the selection brings its boxes.

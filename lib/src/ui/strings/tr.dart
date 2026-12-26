@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class TurkishStrings extends Strings {
@@ -3495,6 +3496,46 @@ final class TurkishStrings extends Strings {
   String get movedMessage => 'Taşındı';
   @override
   String treeMarkedCount(int count) => 'Seçili: $count';
+  @override
+  String get holidaysTitle => 'Bayramlar ve özel günler';
+  @override
+  String get holidaysShownTitle => 'Özel gün süslemeleri';
+  @override
+  String get holidaysShownSubtitle =>
+      'Özel günlerde ana sayfada bir çizim, notlarda asla';
+  @override
+  String get holidaysMotionTitle => 'Animasyon';
+  @override
+  String get holidaysMotionSubtitle => 'Günde bir kez, üç saniyeden kısa';
+  @override
+  String get holidaysDaysTitle => 'Günler';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Başlangıçta dilinin günleri, tek tek seçilebilir';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on/$all';
+  @override
+  String get holidaysForEveryone => 'Herkes için';
+  @override
+  String get holidaysForLanguage => 'Dilin için';
+  @override
+  String get holidaysOthers => 'Diğerleri';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Yılbaşı',
+    Holiday.valentine => 'Sevgililer Günü',
+    Holiday.easter => 'Paskalya',
+    Holiday.bookDay => 'Dünya Kitap Günü',
+    Holiday.halloween => 'Cadılar Bayramı',
+    Holiday.christmas => 'Noel',
+    Holiday.epiphany => 'Epifani',
+    Holiday.lunarNewYear => 'Ay Yeni Yılı',
+    Holiday.carnival => 'Karnaval',
+    Holiday.firstMarch => 'Bir Mart (Mărțișor)',
+    Holiday.midsummer => 'Yaz ortası',
+    Holiday.diwali => 'Diwali',
+    Holiday.saintNicholas => 'Aziz Nikola Günü',
+  };
   @override
   String get treeBoxesTitle => 'Onay kutuları her zaman görünür';
   @override

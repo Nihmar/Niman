@@ -108,6 +108,13 @@ final class StoredAppPreferences implements AppPreferences {
   }
 
   @override
+  Future<String?> get holidays async => await (await _repo).holidays();
+
+  @override
+  Future<void> setHolidays(String json) async =>
+      await (await _repo).setHolidays(json);
+
+  @override
   Future<AppTheme> get theme => themes.theme;
 
   @override

@@ -164,6 +164,17 @@ class $AppSettingsTable extends AppSettings
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _holidaysMeta = const VerificationMeta(
+    'holidays',
+  );
+  @override
+  late final GeneratedColumn<String> holidays = GeneratedColumn<String>(
+    'holidays',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _welcomeSeenMeta = const VerificationMeta(
     'welcomeSeen',
   );
@@ -259,6 +270,7 @@ class $AppSettingsTable extends AppSettings
     changelogSeenVersion,
     keyMap,
     pinnedCommands,
+    holidays,
     welcomeSeen,
     markdownExperience,
     tourSeen,
@@ -383,6 +395,12 @@ class $AppSettingsTable extends AppSettings
         ),
       );
     }
+    if (data.containsKey('holidays')) {
+      context.handle(
+        _holidaysMeta,
+        holidays.isAcceptableOrUnknown(data['holidays']!, _holidaysMeta),
+      );
+    }
     if (data.containsKey('welcome_seen')) {
       context.handle(
         _welcomeSeenMeta,
@@ -485,6 +503,10 @@ class $AppSettingsTable extends AppSettings
       pinnedCommands: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}pinned_commands'],
+      ),
+      holidays: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}holidays'],
       ),
       welcomeSeen: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
@@ -592,6 +614,10 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
   /// key map: a pin is about how this machine is used.
   final String? pinnedCommands;
 
+  /// The holiday decorations' choices, as `HolidayChoices.toJson` writes
+  /// them; null while none was made. The device's, like the theme.
+  final String? holidays;
+
   /// Whether the first-run welcome deck was finished or skipped (#266).
   ///
   /// Fresh installs only: the v31 migration marks every row that exists
@@ -633,6 +659,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     this.changelogSeenVersion,
     this.keyMap,
     this.pinnedCommands,
+    this.holidays,
     required this.welcomeSeen,
     this.markdownExperience,
     required this.tourSeen,
@@ -665,6 +692,9 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     }
     if (!nullToAbsent || pinnedCommands != null) {
       map['pinned_commands'] = Variable<String>(pinnedCommands);
+    }
+    if (!nullToAbsent || holidays != null) {
+      map['holidays'] = Variable<String>(holidays);
     }
     map['welcome_seen'] = Variable<bool>(welcomeSeen);
     if (!nullToAbsent || markdownExperience != null) {
@@ -702,6 +732,9 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       pinnedCommands: pinnedCommands == null && nullToAbsent
           ? const Value.absent()
           : Value(pinnedCommands),
+      holidays: holidays == null && nullToAbsent
+          ? const Value.absent()
+          : Value(holidays),
       welcomeSeen: Value(welcomeSeen),
       markdownExperience: markdownExperience == null && nullToAbsent
           ? const Value.absent()
@@ -736,6 +769,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       ),
       keyMap: serializer.fromJson<String?>(json['keyMap']),
       pinnedCommands: serializer.fromJson<String?>(json['pinnedCommands']),
+      holidays: serializer.fromJson<String?>(json['holidays']),
       welcomeSeen: serializer.fromJson<bool>(json['welcomeSeen']),
       markdownExperience: serializer.fromJson<String?>(
         json['markdownExperience'],
@@ -763,6 +797,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       'changelogSeenVersion': serializer.toJson<String?>(changelogSeenVersion),
       'keyMap': serializer.toJson<String?>(keyMap),
       'pinnedCommands': serializer.toJson<String?>(pinnedCommands),
+      'holidays': serializer.toJson<String?>(holidays),
       'welcomeSeen': serializer.toJson<bool>(welcomeSeen),
       'markdownExperience': serializer.toJson<String?>(markdownExperience),
       'tourSeen': serializer.toJson<bool>(tourSeen),
@@ -786,6 +821,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     Value<String?> changelogSeenVersion = const Value.absent(),
     Value<String?> keyMap = const Value.absent(),
     Value<String?> pinnedCommands = const Value.absent(),
+    Value<String?> holidays = const Value.absent(),
     bool? welcomeSeen,
     Value<String?> markdownExperience = const Value.absent(),
     bool? tourSeen,
@@ -812,6 +848,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     pinnedCommands: pinnedCommands.present
         ? pinnedCommands.value
         : this.pinnedCommands,
+    holidays: holidays.present ? holidays.value : this.holidays,
     welcomeSeen: welcomeSeen ?? this.welcomeSeen,
     markdownExperience: markdownExperience.present
         ? markdownExperience.value
@@ -856,6 +893,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       pinnedCommands: data.pinnedCommands.present
           ? data.pinnedCommands.value
           : this.pinnedCommands,
+      holidays: data.holidays.present ? data.holidays.value : this.holidays,
       welcomeSeen: data.welcomeSeen.present
           ? data.welcomeSeen.value
           : this.welcomeSeen,
@@ -885,6 +923,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           ..write('changelogSeenVersion: $changelogSeenVersion, ')
           ..write('keyMap: $keyMap, ')
           ..write('pinnedCommands: $pinnedCommands, ')
+          ..write('holidays: $holidays, ')
           ..write('welcomeSeen: $welcomeSeen, ')
           ..write('markdownExperience: $markdownExperience, ')
           ..write('tourSeen: $tourSeen, ')
@@ -910,6 +949,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     changelogSeenVersion,
     keyMap,
     pinnedCommands,
+    holidays,
     welcomeSeen,
     markdownExperience,
     tourSeen,
@@ -934,6 +974,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           other.changelogSeenVersion == this.changelogSeenVersion &&
           other.keyMap == this.keyMap &&
           other.pinnedCommands == this.pinnedCommands &&
+          other.holidays == this.holidays &&
           other.welcomeSeen == this.welcomeSeen &&
           other.markdownExperience == this.markdownExperience &&
           other.tourSeen == this.tourSeen &&
@@ -956,6 +997,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   final Value<String?> changelogSeenVersion;
   final Value<String?> keyMap;
   final Value<String?> pinnedCommands;
+  final Value<String?> holidays;
   final Value<bool> welcomeSeen;
   final Value<String?> markdownExperience;
   final Value<bool> tourSeen;
@@ -976,6 +1018,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.changelogSeenVersion = const Value.absent(),
     this.keyMap = const Value.absent(),
     this.pinnedCommands = const Value.absent(),
+    this.holidays = const Value.absent(),
     this.welcomeSeen = const Value.absent(),
     this.markdownExperience = const Value.absent(),
     this.tourSeen = const Value.absent(),
@@ -997,6 +1040,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.changelogSeenVersion = const Value.absent(),
     this.keyMap = const Value.absent(),
     this.pinnedCommands = const Value.absent(),
+    this.holidays = const Value.absent(),
     this.welcomeSeen = const Value.absent(),
     this.markdownExperience = const Value.absent(),
     this.tourSeen = const Value.absent(),
@@ -1018,6 +1062,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Expression<String>? changelogSeenVersion,
     Expression<String>? keyMap,
     Expression<String>? pinnedCommands,
+    Expression<String>? holidays,
     Expression<bool>? welcomeSeen,
     Expression<String>? markdownExperience,
     Expression<bool>? tourSeen,
@@ -1041,6 +1086,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
         'changelog_seen_version': changelogSeenVersion,
       if (keyMap != null) 'key_map': keyMap,
       if (pinnedCommands != null) 'pinned_commands': pinnedCommands,
+      if (holidays != null) 'holidays': holidays,
       if (welcomeSeen != null) 'welcome_seen': welcomeSeen,
       if (markdownExperience != null) 'markdown_experience': markdownExperience,
       if (tourSeen != null) 'tour_seen': tourSeen,
@@ -1064,6 +1110,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Value<String?>? changelogSeenVersion,
     Value<String?>? keyMap,
     Value<String?>? pinnedCommands,
+    Value<String?>? holidays,
     Value<bool>? welcomeSeen,
     Value<String?>? markdownExperience,
     Value<bool>? tourSeen,
@@ -1086,6 +1133,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       changelogSeenVersion: changelogSeenVersion ?? this.changelogSeenVersion,
       keyMap: keyMap ?? this.keyMap,
       pinnedCommands: pinnedCommands ?? this.pinnedCommands,
+      holidays: holidays ?? this.holidays,
       welcomeSeen: welcomeSeen ?? this.welcomeSeen,
       markdownExperience: markdownExperience ?? this.markdownExperience,
       tourSeen: tourSeen ?? this.tourSeen,
@@ -1141,6 +1189,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     if (pinnedCommands.present) {
       map['pinned_commands'] = Variable<String>(pinnedCommands.value);
     }
+    if (holidays.present) {
+      map['holidays'] = Variable<String>(holidays.value);
+    }
     if (welcomeSeen.present) {
       map['welcome_seen'] = Variable<bool>(welcomeSeen.value);
     }
@@ -1178,6 +1229,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
           ..write('changelogSeenVersion: $changelogSeenVersion, ')
           ..write('keyMap: $keyMap, ')
           ..write('pinnedCommands: $pinnedCommands, ')
+          ..write('holidays: $holidays, ')
           ..write('welcomeSeen: $welcomeSeen, ')
           ..write('markdownExperience: $markdownExperience, ')
           ..write('tourSeen: $tourSeen, ')
@@ -5518,6 +5570,7 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<String?> changelogSeenVersion,
       Value<String?> keyMap,
       Value<String?> pinnedCommands,
+      Value<String?> holidays,
       Value<bool> welcomeSeen,
       Value<String?> markdownExperience,
       Value<bool> tourSeen,
@@ -5540,6 +5593,7 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<String?> changelogSeenVersion,
       Value<String?> keyMap,
       Value<String?> pinnedCommands,
+      Value<String?> holidays,
       Value<bool> welcomeSeen,
       Value<String?> markdownExperience,
       Value<bool> tourSeen,
@@ -5619,6 +5673,11 @@ class $$AppSettingsTableFilterComposer
 
   ColumnFilters<String> get pinnedCommands => $composableBuilder(
     column: $table.pinnedCommands,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get holidays => $composableBuilder(
+    column: $table.holidays,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5727,6 +5786,11 @@ class $$AppSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get holidays => $composableBuilder(
+    column: $table.holidays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get welcomeSeen => $composableBuilder(
     column: $table.welcomeSeen,
     builder: (column) => ColumnOrderings(column),
@@ -5826,6 +5890,9 @@ class $$AppSettingsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get holidays =>
+      $composableBuilder(column: $table.holidays, builder: (column) => column);
+
   GeneratedColumn<bool> get welcomeSeen => $composableBuilder(
     column: $table.welcomeSeen,
     builder: (column) => column,
@@ -5893,6 +5960,7 @@ class $$AppSettingsTableTableManager
                 Value<String?> changelogSeenVersion = const Value.absent(),
                 Value<String?> keyMap = const Value.absent(),
                 Value<String?> pinnedCommands = const Value.absent(),
+                Value<String?> holidays = const Value.absent(),
                 Value<bool> welcomeSeen = const Value.absent(),
                 Value<String?> markdownExperience = const Value.absent(),
                 Value<bool> tourSeen = const Value.absent(),
@@ -5913,6 +5981,7 @@ class $$AppSettingsTableTableManager
                 changelogSeenVersion: changelogSeenVersion,
                 keyMap: keyMap,
                 pinnedCommands: pinnedCommands,
+                holidays: holidays,
                 welcomeSeen: welcomeSeen,
                 markdownExperience: markdownExperience,
                 tourSeen: tourSeen,
@@ -5935,6 +6004,7 @@ class $$AppSettingsTableTableManager
                 Value<String?> changelogSeenVersion = const Value.absent(),
                 Value<String?> keyMap = const Value.absent(),
                 Value<String?> pinnedCommands = const Value.absent(),
+                Value<String?> holidays = const Value.absent(),
                 Value<bool> welcomeSeen = const Value.absent(),
                 Value<String?> markdownExperience = const Value.absent(),
                 Value<bool> tourSeen = const Value.absent(),
@@ -5955,6 +6025,7 @@ class $$AppSettingsTableTableManager
                 changelogSeenVersion: changelogSeenVersion,
                 keyMap: keyMap,
                 pinnedCommands: pinnedCommands,
+                holidays: holidays,
                 welcomeSeen: welcomeSeen,
                 markdownExperience: markdownExperience,
                 tourSeen: tourSeen,

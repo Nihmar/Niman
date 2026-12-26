@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/holidays/holiday_scene.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -63,7 +64,7 @@ final class PaneLauncher extends StatelessWidget {
             textStyle: theme.textTheme.bodyLarge,
           ),
         );
-    return Center(
+    return HolidayPane(
       key: const ValueKey('detail-empty'),
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),

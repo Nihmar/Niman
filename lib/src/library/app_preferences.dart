@@ -63,6 +63,13 @@ abstract interface class AppPreferences {
   /// Keeps [json] as this device's pinned commands.
   Future<void> setPinnedCommands(String json);
 
+  /// The holiday decorations' choices on this device, as stored; null while
+  /// none was made.
+  Future<String?> get holidays;
+
+  /// Keeps [json] as this device's choices of the holiday decorations.
+  Future<void> setHolidays(String json);
+
   /// Sets (and persists) the brightness choice.
   Future<void> setThemeBrightness(AppBrightness brightness);
 

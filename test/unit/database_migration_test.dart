@@ -100,6 +100,7 @@ Future<void> _rewindTo(AppDatabase db, int version) async {
   Future<void> drop(String table, String column) =>
       db.customStatement('ALTER TABLE $table DROP COLUMN $column');
 
+  if (version < 36) await drop('app_settings', 'holidays');
   if (version < 35) await db.customStatement('DROP TABLE sync_folders');
   if (version < 34) await drop('app_settings', 'pdf_paper');
   if (version < 33) {
@@ -1601,8 +1602,8 @@ void main() {
       ]);
       expect(rows[0], hasLength(1));
       expect(rows[1], hasLength(1));
-      expect(await versionOf(first), 35);
-      expect(await versionOf(second), 35);
+      expect(await versionOf(first), 36);
+      expect(await versionOf(second), 36);
       // The upgrade ran once, and the row that was there is the row it
       // welcomed.
       expect((await AppSettingsRepo(first).firstRun()).deckSeen, isTrue);
@@ -1636,7 +1637,7 @@ void main() {
 
       final db = open();
       expect((await AppSettingsRepo(db).firstRun()).deckSeen, isFalse);
-      expect(await versionOf(db), 35);
+      expect(await versionOf(db), 36);
       await db.close();
     });
 

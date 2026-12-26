@@ -103,6 +103,10 @@ class AppSettings extends Table {
   /// key map: a pin is about how this machine is used.
   TextColumn get pinnedCommands => text().named('pinned_commands').nullable()();
 
+  /// The holiday decorations' choices, as `HolidayChoices.toJson` writes
+  /// them; null while none was made. The device's, like the theme.
+  TextColumn get holidays => text().nullable()();
+
   /// Whether the first-run welcome deck was finished or skipped (#266).
   ///
   /// Fresh installs only: the v31 migration marks every row that exists
@@ -455,7 +459,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 35;
+  int get schemaVersion => 36;
 
   /// The index that makes a custom theme's name unique without regard to
   /// case, and the name it answers to (issue #269).
@@ -829,6 +833,13 @@ class AppDatabase extends _$AppDatabase {
           // unchanged one is skipped. Only on a file that has none: below
           // v22 the sync tables were just made, this one with them.
           await m.createTable(syncFolders);
+        }
+        if (from < 36 &&
+            !(await _columnsOf('app_settings')).contains('holidays')) {
+          // The holiday decorations' choices: null, all as shipped.
+          await m.database.customStatement(
+            'ALTER TABLE app_settings ADD COLUMN holidays TEXT',
+          );
         }
         // The whole chain is in the file now, with the number that says so
         // (see [_migrating]).

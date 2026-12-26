@@ -55,6 +55,10 @@ column's scroll. A board exports as a board on every platform (#1170): a
 wide one prints on A4 landscape through Edge or Chromium, Android's
 WebView and WebKit alike, and through the drawn fallback.
 
+The holiday decorations of the Home ([Home](home.md#holidays)) are on every
+platform, with no platform code in them: only the shape follows the surface,
+one length of the string in a phone's bar and several on a wide window.
+
 Whiteboards ([whiteboards](whiteboard.md)) are on every platform, with no
 platform code in them: the same surface under a mouse, a trackpad or fingers,
 and the same file. Their history, their merge in the sync and the links of
