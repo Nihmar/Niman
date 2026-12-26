@@ -46,3 +46,11 @@ abstract interface class ConvertStep {
   /// when there is nothing it can run again.
   ConvertStep? retry(ConvertStepResult result);
 }
+
+/// A step that may be at work beside others of its kind: it makes its file on
+/// an isolate of its own and shares nothing with them but the folder it goes
+/// to. Any other step runs alone.
+abstract interface class ConvertStepApart implements ConvertStep {
+  /// Whether this one, as it is set, may.
+  bool get apart;
+}

@@ -8,7 +8,7 @@ import 'package:niman/src/convert/convert_runner.dart';
 import 'package:niman/src/convert/convert_step.dart';
 
 /// A step whose work the test finishes when it likes.
-final class _Step implements ConvertStep {
+final class _Step implements ConvertStepApart {
   new(
     this.name, {
     this.units = 1,
@@ -16,6 +16,7 @@ final class _Step implements ConvertStep {
     this.retried,
     this.reportTotal,
     this.reportPart,
+    this.apart = false,
   });
 
   final String name;
@@ -30,6 +31,9 @@ final class _Step implements ConvertStep {
 
   @override
   final int units;
+
+  @override
+  final bool apart;
 
   @override
   List<String> get names => [name];
@@ -201,6 +205,72 @@ void main() {
       expect(b.started.isCompleted, isFalse);
       expect(result.end, ConvertRunEnd.stopped);
       expect(result.notReached, ['b']);
+    });
+  });
+
+  group('steps that may go on together', () {
+    List<_Step> steps(int count) => [
+      for (var i = 0; i < count; i++) _Step('$i', apart: true, reportPart: 0.5),
+    ];
+
+    test('are as many at once as asked, and add up in the bar', () async {
+      final all = steps(3);
+      final runner = ConvertRunner(all, concurrency: 2);
+      final report = runner.run();
+      await all[0].started.future;
+      await all[1].started.future;
+      await pumpEventQueue();
+      expect(all[2].started.isCompleted, isFalse);
+      final value = runner.progress.value;
+      expect((value.done, value.total, value.current), (0, 3, '0'));
+      expect(value.fraction, closeTo(1 / 3, 1e-9));
+
+      // The second is over first: the report keeps the order all the same.
+      all[1].finish.complete();
+      await all[2].started.future;
+      expect(runner.progress.value.done, 1);
+      all[2].finish.complete();
+      all[0].finish.complete();
+      final result = await report;
+      expect(result.converted, 3);
+      expect(result.outcomes.map((outcome) => outcome.step), all);
+      expect(runner.progress.value.done, 3);
+    });
+
+    test('wait for one that runs alone, and it for them', () async {
+      final first = _Step('first', apart: true);
+      final alone = _Step('alone');
+      final last = _Step('last', apart: true);
+      final runner = ConvertRunner([first, alone, last], concurrency: 4);
+      final report = runner.run();
+      await first.started.future;
+      await pumpEventQueue();
+      expect(alone.started.isCompleted, isFalse);
+      first.finish.complete();
+      await alone.started.future;
+      await pumpEventQueue();
+      expect(last.started.isCompleted, isFalse);
+      alone.finish.complete();
+      await last.started.future;
+      last.finish.complete();
+      expect((await report).converted, 3);
+    });
+
+    test('are all paused, let go on and stopped', () async {
+      final all = steps(4);
+      final runner = ConvertRunner(all, concurrency: 2);
+      final report = runner.run();
+      await all[1].started.future;
+      runner
+        ..pause()
+        ..resume();
+      await runner.stop();
+      final result = await report;
+      expect(all[0].calls, ['pause', 'resume', 'stop']);
+      expect(all[1].calls, ['pause', 'resume', 'stop']);
+      expect(all[2].started.isCompleted, isFalse);
+      expect(result.end, ConvertRunEnd.stopped);
+      expect(result.notReached, ['0', '1', '2', '3']);
     });
   });
 

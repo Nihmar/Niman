@@ -349,7 +349,7 @@ final class ConvertFlow {
     List<ConvertStep> steps,
     BackgroundWork? background,
   ) async {
-    final runner = ConvertRunner(steps);
+    final runner = ConvertRunner(steps, concurrency: convertConcurrency());
     final lifecycle = ConvertLifecycle(
       runner,
       enabled: pauseOnLeave,
