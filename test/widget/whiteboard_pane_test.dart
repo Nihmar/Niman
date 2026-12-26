@@ -1392,6 +1392,31 @@ void main() {
       expect(clipboard, contains('Fill up before the bridge.'));
     });
 
+    testWidgets('a group is cut with what it holds, and pasted once', (
+      tester,
+    ) async {
+      final board = _Board(
+        tester,
+        _file([
+          {
+            'id': 'g',
+            'type': 'group',
+            'x': 0,
+            'y': 0,
+            'width': 700,
+            'height': 500,
+          },
+          _text('in', 32, 64),
+        ]),
+      );
+      await board.open();
+      await board.click(500, 350);
+      await board.key(LogicalKeyboardKey.keyX, hold: _ctrl);
+      expect((await board.read()).nodes, isEmpty);
+      await board.key(LogicalKeyboardKey.keyV, hold: _ctrl);
+      expect((await board.read()).nodes, hasLength(2));
+    });
+
     testWidgets('many cards are pasted at the cost of a few, as one step', (
       tester,
     ) async {

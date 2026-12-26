@@ -108,6 +108,13 @@ final class WhiteboardCommands {
     }
   }
 
+  /// Removes the selected cards with their arrows, and what a group among them
+  /// holds: what [copied] took.
+  void cutSelected() {
+    final ids = carried(selection.nodes);
+    _edit((text) => deleteWhiteboardNodes(text, ids));
+  }
+
   /// Removes the card [id] with its arrows.
   void delete(String id) => _edit((text) => deleteWhiteboardNodes(text, {id}));
 

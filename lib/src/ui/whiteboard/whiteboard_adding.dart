@@ -212,12 +212,13 @@ final class WhiteboardAdding {
 
   // The clipboard.
 
-  /// Copies the selected cards, and removes them with [cut]: false with none.
+  /// Copies the selected cards and what the groups among them hold, and removes
+  /// them with [cut]: false with none.
   bool copy({bool cut = false}) {
     final text = controller.commands.copied();
     if (text == null) return false;
     unawaited(Clipboard.setData(ClipboardData(text: text)));
-    if (cut) controller.commands.deleteSelected();
+    if (cut) controller.commands.cutSelected();
     return true;
   }
 
