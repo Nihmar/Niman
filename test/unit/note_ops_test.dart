@@ -981,6 +981,100 @@ void main() {
     });
   });
 
+  group('many at once', () {
+    Future<void> three() async {
+      await ops.createFolder(parentPath: '', name: 'One');
+      await ops.createFolder(parentPath: '', name: 'Two');
+      await ops.createNote(parentPath: 'One', name: 'Same');
+      await ops.createNote(parentPath: 'Two', name: 'Same');
+      await ops.createFolder(parentPath: '', name: 'Docs');
+      await ops.createNote(parentPath: 'Docs', name: 'Inner');
+    }
+
+    test('all go to the trash in one change of the index', () async {
+      await three();
+      final changes = <Object>[];
+      indexer.onChanged = changes.add;
+
+      final failed = await ops.deleteAll([
+        'One/Same.md',
+        'Two/Same.md',
+        'Docs',
+      ]);
+
+      expect(failed, isEmpty);
+      expect(changes, hasLength(1), reason: 'the tree is drawn once');
+      final items = await ops.trashItems();
+      expect(items.map((item) => item.originalPath), {
+        'One/Same.md',
+        'Two/Same.md',
+        'Docs',
+      });
+      expect(items.map((item) => item.name).toSet(), hasLength(3));
+      expect(await dao.find('Docs/Inner.md'), isNull);
+      for (final item in items) {
+        await ops.restoreTrash(item.name);
+      }
+      expect(File(p.join(root.path, 'Docs', 'Inner.md')).existsSync(), isTrue);
+      expect(File(p.join(root.path, 'Two', 'Same.md')).existsSync(), isTrue);
+    });
+
+    test('one that will not go is told and stops no other', () async {
+      await three();
+      // On disk, unknown to the index; and one neither has any more.
+      File(p.join(root.path, 'Stray.md')).writeAsStringSync('');
+
+      final failed = await ops.deleteAll([
+        'One/Same.md',
+        'Stray.md',
+        'Never.md',
+        'Docs',
+      ]);
+
+      expect(failed.keys, ['Stray.md']);
+      expect((await ops.trashItems()).map((item) => item.originalPath), {
+        'One/Same.md',
+        'Docs',
+      });
+    });
+
+    test('more than one step of them all go', () async {
+      for (var i = 0; i < 230; i++) {
+        File(p.join(root.path, 'Page $i.html')).writeAsStringSync('$i');
+      }
+      await indexer.fullScan(root.path);
+
+      final failed = await ops.deleteAll([
+        for (var i = 0; i < 230; i++) 'Page $i.html',
+      ]);
+
+      expect(failed, isEmpty);
+      expect(await ops.trashItems(), hasLength(230));
+      expect(await dao.find('Page 229.html'), isNull);
+    });
+
+    test('with the trash off they are gone, folders too', () async {
+      await three();
+      await ops.setTrashEnabled(enabled: false);
+
+      expect(await ops.deleteAll(['One/Same.md', 'Docs']), isEmpty);
+
+      expect(File(p.join(root.path, 'One', 'Same.md')).existsSync(), isFalse);
+      expect(Directory(p.join(root.path, 'Docs')).existsSync(), isFalse);
+      expect(Directory(p.join(root.path, '.trash')).existsSync(), isFalse);
+    });
+
+    test('the trash lets go of the ones named, the others stay', () async {
+      await three();
+      await ops.deleteAll(['One/Same.md', 'Two/Same.md', 'Docs']);
+
+      final failed = await ops.deleteAllTrash(['Same.md', 'Docs', 'Unknown']);
+
+      expect(failed.keys, ['Unknown']);
+      expect((await ops.trashItems()).single.originalPath, 'Two/Same.md');
+    });
+  });
+
   group('trash management', () {
     test('deleteTrashPermanently removes the manifest item and disk', () async {
       await ops.createNote(parentPath: '', name: 'Gone');

@@ -116,6 +116,7 @@ const Map<String, String> _offTheUiIsolate = {
   'library/note_write_stream.dart': "the stream writer's spawned isolate",
   'library/note_writer_blocking.dart':
       'replaceFileFrom and writeNoteFile, in the writer isolates',
+  'library/trash_erase_blocking.dart': 'the deletes, in its Isolate.run',
   'library/trash_manifest.dart':
       "the manifest and the trash's listing, in Isolate.run",
   'library/wav_duration.dart': 'the probe, in Isolate.run',

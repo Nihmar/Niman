@@ -276,16 +276,18 @@ void main() {
           },
       }),
     );
+    await Directory(p.join(root.path, 'Elsewhere')).create();
+    await File(p.join(root.path, 'Elsewhere', 'New.md')).create();
     final manifest = TrashManifest(root.path);
     await _heldStall(
       'the manifest of a delete',
       16,
-      () => manifest.add('Note 7.md', 'Elsewhere/Note 7.md'),
+      () => manifest.take(['Elsewhere/New.md']),
     );
     final (manifest: kept, :held) = await manifest.state();
-    expect(kept, hasLength(20000));
-    expect(held, hasLength(20001));
-    expect(kept['Note 7.md']!.originalPath, 'Elsewhere/Note 7.md');
+    expect(kept, hasLength(20001));
+    expect(held, hasLength(20002));
+    expect(kept['New.md']!.originalPath, 'Elsewhere/New.md');
   });
 
   test('the reviews of two devices are merged at a sync', () async {

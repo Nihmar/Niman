@@ -248,23 +248,13 @@ final class ShellMarkedActions {
     final outermost = treeOutermost(paths);
     await rows.guard(() async {
       ran = true;
-      for (final path in outermost) {
-        // One that will not go — another program holds it — must not stop
-        // the others, nor take their Undo away: it is counted.
-        try {
-          if (!await rows.deleteOpen(messenger, ops, path)) {
-            // Its text could not be saved first, which was said.
-            failed++;
-            continue;
-          }
-          rows.onDeleted(path);
-          gone.add(path);
-        } on Object catch (error) {
-          const AppLogger(name: 'shell')
-              .error('could not delete "$path": $error');
-          failed++;
-        }
-      }
+      // One that will not go — another program holds it, its text could not
+      // be saved first — must not stop the others, nor take their Undo away:
+      // it is counted.
+      gone
+        ..addAll(await rows.deleteAllOpen(messenger, ops, outermost))
+        ..forEach(rows.onDeleted);
+      failed = outermost.length - gone.length;
     });
     // The guard was busy with another flow: nothing was tried.
     if (!ran) failed = outermost.length;

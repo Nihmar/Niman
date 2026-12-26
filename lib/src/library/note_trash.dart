@@ -7,6 +7,7 @@ import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/library/file_changed_on_disk.dart';
 import 'package:niman/src/library/note_op_seams.dart';
+import 'package:niman/src/library/trash_erase_blocking.dart';
 import 'package:niman/src/library/trash_manifest.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:path/path.dart' as p;
@@ -77,30 +78,72 @@ final class NoteTrash {
 
   late final TrashManifest _manifest = TrashManifest(root);
 
+  /// How many items go in one step of [deleteAll]: enough that the manifest
+  /// and the index are written few times, few enough that a save or a rename
+  /// waiting its turn gets it soon.
+  static const _batch = 200;
+
   /// Deletes [path]: into `.trash/` when the trash toggle is on, hard
   /// delete otherwise.
-  Future<void> delete(String path) {
-    return serialize(() async {
-      final row = await find(path);
-      final oldAbs = _abs(path);
-      final trash = (await config.config).trashEnabled;
-      String? trashAbs;
-      if (trash) {
-        trashAbs = await moveIntoTrash(path, isDir: row.isDir);
-      } else {
-        if (row.isDir) {
-          await Directory(oldAbs).delete(recursive: true);
-        } else {
-          await File(oldAbs).delete();
+  Future<void> delete(String path) async =>
+      _throwFirst(await deleteAll([path]));
+
+  /// [delete] for each of [paths], none of them under another: the disk, the
+  /// manifest and the index are gone through once for many of them, not once
+  /// each. One that will not go does not stop the others: answers what stopped
+  /// it, by path. One that is gone already, index and disk, is as asked.
+  Future<Map<String, Object>> deleteAll(List<String> paths) async {
+    final failed = <String, Object>{};
+    for (var at = 0; at < paths.length; at += _batch) {
+      final batch = paths.skip(at).take(_batch).toList();
+      await serialize(() => _deleteBatch(batch, failed));
+    }
+    return failed;
+  }
+
+  Future<void> _deleteBatch(
+    List<String> paths,
+    Map<String, Object> failed,
+  ) async {
+    final rows = <TrashItemRef>[];
+    for (final path in paths) {
+      try {
+        rows.add((path: path, isDir: (await find(path)).isDir));
+      } on Object catch (error) {
+        if (await FileSystemEntity.type(_abs(path)) !=
+            FileSystemEntityType.notFound) {
+          failed[path] = error;
         }
-        // No trash to come back from: the history goes with the note.
-        await history.deleted(path, isDir: row.isDir);
       }
-      hint(path, SyncOpKind.deleted);
-      final events = <String>[oldAbs];
-      if (trashAbs != null) events.add(trashAbs);
-      await indexer.applyEvents(root, events);
-    });
+    }
+    if (rows.isEmpty) return;
+    try {
+      final trash = (await config.config).trashEnabled;
+      final stopped = trash
+          ? (await _manifest.take([for (final row in rows) row.path])).failed
+          : await eraseItems(root, rows);
+      failed.addAll(stopped);
+      final gone = [
+        for (final row in rows)
+          if (!stopped.containsKey(row.path)) row,
+      ];
+      if (gone.isEmpty) return;
+      // No trash to come back from: the history goes with the note.
+      if (!trash) await history.deletedAll(gone);
+      for (final row in gone) {
+        hint(row.path, SyncOpKind.deleted);
+      }
+      await indexer.applyEvents(root, [for (final row in gone) _abs(row.path)]);
+    } on Object catch (error) {
+      for (final row in rows) {
+        failed[row.path] ??= error;
+      }
+    }
+  }
+
+  static void _throwFirst(Map<String, Object> failed) {
+    if (failed.isEmpty) return;
+    Error.throwWithStackTrace(failed.values.first, StackTrace.current);
   }
 
   /// Puts [bytes] in the place of the file at [path]: the file as it was goes
@@ -142,7 +185,7 @@ final class NoteTrash {
         throw FileChangedOnDisk(abs);
       }
       final trashAbs = (await config.config).trashEnabled
-          ? await moveIntoTrash(path, isDir: false, copy: true)
+          ? await moveIntoTrash(path, copy: true)
           : null;
       final stamp = await write(abs);
       hint(path, SyncOpKind.changed);
@@ -157,32 +200,15 @@ final class NoteTrash {
   /// where it is (#1480).
   ///
   /// Not serialized itself: the caller runs it inside the op chain.
-  Future<String> moveIntoTrash(
-    String path, {
-    required bool isDir,
-    bool copy = false,
-  }) async {
-    final trashDir = Directory(_abs('.trash'));
-    await trashDir.create(recursive: true);
-    final name = p.basename(path);
-    String target;
-    if (isDir) {
-      target = await trashDirName(trashDir, name);
-    } else {
-      final parts = splitFileName(name);
-      target = await trashFileName(trashDir, parts.base, parts.ext);
-    }
-    final trashAbs = _abs('.trash/$target');
-    if (isDir) {
-      await Directory(_abs(path)).rename(trashAbs);
-    } else if (copy) {
-      await File(_abs(path)).copy(trashAbs);
-    } else {
-      await File(_abs(path)).rename(trashAbs);
-    }
-    await _manifest.add(target, path);
-    return trashAbs;
+  Future<String> moveIntoTrash(String path, {bool copy = false}) async {
+    final taken = await takeIntoTrash([path], copy: copy);
+    _throwFirst(taken.failed);
+    return _abs('.trash/${taken.names[path]}');
   }
+
+  /// [moveIntoTrash] for many paths at once ([TrashManifest.take]).
+  Future<TrashTaken> takeIntoTrash(List<String> paths, {bool copy = false}) =>
+      _manifest.take(paths, copy: copy);
 
   /// Lists the managed trash items (manifest-backed), in deletion order.
   Future<List<TrashItem>> items() {
@@ -244,21 +270,21 @@ final class NoteTrash {
   }
 
   /// Permanently deletes the trash item [trashName] (no restore possible).
-  Future<void> deletePermanently(String trashName) {
+  Future<void> deletePermanently(String trashName) async =>
+      _throwFirst(await deleteAllPermanently([trashName]));
+
+  /// [deletePermanently] for each of [trashNames], in one go: answers what
+  /// stopped the ones that did not go, by name.
+  Future<Map<String, Object>> deleteAllPermanently(List<String> trashNames) {
     return serialize(() async {
-      final entry = (await _manifest.state()).manifest[trashName];
-      if (entry == null) {
-        throw StateError('Not a managed trash item: "$trashName"');
-      }
-      final trashAbs = _abs('.trash/$trashName');
-      final isDir = await FileSystemEntity.isDirectory(trashAbs);
-      if (isDir) {
-        await Directory(trashAbs).delete(recursive: true);
-      } else if (await File(trashAbs).exists()) {
-        await File(trashAbs).delete();
-      }
-      await _manifest.remove([trashName]);
-      await _dropTrashedHistory(entry.originalPath, isDir: isDir);
+      final (:manifest, :held) = await _manifest.state();
+      final managed = trashNames.where(manifest.containsKey).toSet();
+      return {
+        for (final name in trashNames)
+          if (!managed.contains(name))
+            name: StateError('Not a managed trash item: "$name"'),
+        ...await _eraseTrashed(managed, manifest, held),
+      };
     });
   }
 
@@ -269,38 +295,35 @@ final class NoteTrash {
   Future<void> empty() {
     return serialize(() async {
       final (:manifest, :held) = await _manifest.state();
-      // Read before the items go: the manifest is what knows where each
-      // one came from, and so whose history is now orphaned.
-      final origins = [
-        for (final entry in manifest.entries)
-          (entry.value.originalPath, held[entry.key] ?? false),
-      ];
-      for (final MapEntry(key: name, value: isDir) in held.entries) {
-        final abs = _abs('.trash/$name');
-        if (isDir) {
-          await Directory(abs).delete(recursive: true);
-        } else {
-          await File(abs).delete();
-        }
-      }
-      await _manifest.remove(manifest.keys);
-      for (final (originalPath, isDir) in origins) {
-        await _dropTrashedHistory(originalPath, isDir: isDir);
-      }
+      _throwFirst(
+        await _eraseTrashed({...held.keys, ...manifest.keys}, manifest, held),
+      );
     });
   }
 
-  /// Removes the history a permanently deleted trash item left at
-  /// [originalPath] — unless a note lives there again, whose history it
-  /// now is.
-  Future<void> _dropTrashedHistory(
-    String originalPath, {
-    required bool isDir,
-  }) async {
-    final abs = _abs(originalPath);
-    if (await FileSystemEntity.type(abs) != FileSystemEntityType.notFound) {
-      return;
-    }
-    await history.deleted(originalPath, isDir: isDir);
+  /// Deletes the items [names] of the trash for good, with the history each
+  /// left where it was — unless a note lives there again, whose history it now
+  /// is. Answers what stopped the ones still there, by name.
+  Future<Map<String, Object>> _eraseTrashed(
+    Set<String> names,
+    Map<String, TrashEntry> manifest,
+    Map<String, bool> held,
+  ) async {
+    final trash = _abs('.trash');
+    final items = [
+      for (final name in names)
+        if (held[name] case final isDir?) (path: name, isDir: isDir),
+    ];
+    final failed = await eraseItems(trash, items);
+    final gone = names.difference(failed.keys.toSet());
+    await _manifest.remove(gone);
+    final origins = [
+      for (final name in gone)
+        if (manifest[name] case final entry?)
+          (path: entry.originalPath, isDir: held[name] ?? false),
+    ];
+    final root = this.root;
+    await history.deletedAll(await absentItems(root, origins));
+    return failed;
   }
 }
