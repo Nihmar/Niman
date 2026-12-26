@@ -6,6 +6,7 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_content_store.dart';
 import 'package:niman/src/db/index_work.dart';
 import 'package:niman/src/db/whiteboard_queue.dart';
+import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:niman/src/whiteboard/whiteboard_links.dart';
 
 /// The links, the words and the tags of the library's whiteboards.
@@ -15,8 +16,13 @@ import 'package:niman/src/whiteboard/whiteboard_links.dart';
 /// read holds up no save.
 final class WhiteboardLinkIndex {
   /// Creates the reader over the content store [_store], which writes the
-  /// rows, taking its steps in [_work].
-  new(this._store, this._dao, this._work);
+  /// rows, taking its steps in [_work]. [_read] reads the files.
+  new(
+    this._store,
+    this._dao,
+    this._work, {
+    this._read = readWhiteboardContents,
+  });
 
   static const _log = AppLogger(name: 'indexer');
 
@@ -28,6 +34,12 @@ final class WhiteboardLinkIndex {
   final IndexContentStore _store;
   final NoteDao _dao;
   final IndexWork _work;
+  final Future<List<WhiteboardContent?>> Function(
+    String root,
+    List<String> paths, [
+    Set<StemLanguage> library,
+  ])
+  _read;
 
   WhiteboardQueue get _queue => _store.dangling.whiteboards;
 
@@ -45,47 +57,50 @@ final class WhiteboardLinkIndex {
     for (var at = 0; at < waiting.length && !_work.stopping;) {
       final batch = _batchFrom(waiting, at);
       at += batch.length;
-      final read = await readWhiteboardContents(
-        root,
-        batch,
-        _store.stemLanguages,
+      final mark = await _work.step(
+        () => _queue.take([for (final whiteboard in batch) whiteboard.id]),
       );
+      final read = await _read(root, [
+        for (final whiteboard in batch) whiteboard.path,
+      ], _store.stemLanguages);
       if (_work.stopping) break;
-      wrote |= await _work.step(() => _write(root, batch, read));
+      wrote |= await _work.step(() => _write(root, batch, read, mark));
     }
     return wrote;
   }
 
-  static List<String> _batchFrom(List<WaitingWhiteboard> waiting, int at) {
-    final batch = <String>[];
+  static List<WaitingWhiteboard> _batchFrom(
+    List<WaitingWhiteboard> waiting,
+    int at,
+  ) {
+    final batch = <WaitingWhiteboard>[];
     var bytes = 0;
     for (final whiteboard in waiting.skip(at).take(_batch)) {
       bytes += whiteboard.size;
       if (batch.isNotEmpty && bytes > _batchBytes) break;
-      batch.add(whiteboard.path);
+      batch.add(whiteboard);
     }
     return batch;
   }
 
-  /// Writes what was [read] of [paths]. One that is not waiting any more was
-  /// read by another write meanwhile, a later text of it: it is left alone.
+  /// Writes what was [read] of [batch] under [mark]. One that has lost it
+  /// changed meanwhile, or was read by another: what was read here may be the
+  /// text of before, and it is left alone.
   Future<bool> _write(
     String root,
-    List<String> paths,
+    List<WaitingWhiteboard> batch,
     List<WhiteboardContent?> read,
+    int mark,
   ) async {
-    final still = {
-      for (final whiteboard in await _queue.waiting(only: paths))
-        whiteboard.path,
-    };
+    final still = await _queue.taken(mark);
     var wrote = false;
-    for (final (i, path) in paths.indexed) {
+    for (final (i, (:id, :path, size: _)) in batch.indexed) {
       final content = read[i];
       if (content == null) {
         _log.debug('whiteboard "$path" could not be read: it waits');
         continue;
       }
-      if (!still.contains(path)) continue;
+      if (!still.contains(id)) continue;
       final row = await _dao.find(path);
       if (row == null) continue;
       await _store.writeWhiteboard(row, content, root: root);

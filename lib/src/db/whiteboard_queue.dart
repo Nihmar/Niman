@@ -7,8 +7,8 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/whiteboard_index_table.dart';
 import 'package:niman/src/links/link_kind.dart';
 
-/// A whiteboard to read: its library-relative path and its size.
-typedef WaitingWhiteboard = ({String path, int size});
+/// A whiteboard to read: its row id, its library-relative path and its size.
+typedef WaitingWhiteboard = ({int id, String path, int size});
 
 /// The rows of `whiteboard_index`, over the index.
 ///
@@ -103,7 +103,8 @@ final class WhiteboardQueue {
     if (!await exists) return const [];
     final rows = await _db
         .customSelect(
-          'SELECT n.path AS path, n.size AS size FROM $whiteboardIndexTable w '
+          'SELECT n.id AS id, n.path AS path, n.size AS size '
+          'FROM $whiteboardIndexTable w '
           'JOIN notes n ON n.id = w.id '
           'WHERE w.state <> $whiteboardRead '
           'ORDER BY n.modified DESC, n.id DESC',
@@ -114,8 +115,33 @@ final class WhiteboardQueue {
       for (final row in rows)
         if (row.read<String>('path') case final path
             when wanted == null || wanted.contains(path))
-          (path: path, size: row.read<int>('size')),
+          (id: row.read<int>('id'), path: path, size: row.read<int>('size')),
     ];
+  }
+
+  static int _takes = 0;
+
+  /// Marks the whiteboards [ids] as being read, before their files are, and
+  /// answers the mark. A change of a whiteboard puts it back in the queue, and
+  /// another reader marks it as its own: either way what was read under this
+  /// mark is not to be written ([taken]).
+  Future<int> take(Iterable<int> ids) async {
+    final mark = -++_takes;
+    await _db.customUpdate(
+      'UPDATE $whiteboardIndexTable SET state = $mark '
+      'WHERE state <> $whiteboardRead AND id IN (${ids.join(', ')})',
+    );
+    return mark;
+  }
+
+  /// The whiteboards that still have [mark].
+  Future<Set<int>> taken(int mark) async {
+    final rows = await _db
+        .customSelect(
+          'SELECT id FROM $whiteboardIndexTable WHERE state = $mark',
+        )
+        .get();
+    return {for (final row in rows) row.read<int>('id')};
   }
 
   /// The whiteboard with row id [id] is in the index.
