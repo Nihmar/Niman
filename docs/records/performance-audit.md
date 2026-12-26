@@ -425,7 +425,7 @@ Each changes what the app does, or rewrites more than a fix should.
 | A kanban note of 2 000 cards is parsed again at every edit | `kanban/board_parser.dart:33` | 32 ms (48 before this pass) | Parse only the column edited | The parser's rules for a column's end would live in two places |
 | A folder's grid reads the whole folder at every change under it | `ui/folder_grid.dart:345` | no stall since #11 above; the read itself 90 ms at 20 000 | A window of rows, as the tree has | A rewrite of marking, dragging and the keyboard, which count on every row |
 | The project's caches are dropped at every change of the index | `projects/projects_state.dart:47`, `ui/views/view_block_view.dart:102` | 1 ms held; the reads run again beside it | Wait for the index to be quiet, and drop what changed only | A sheet would show a change a moment later |
-| An SVG of 2.5 MB and 40 000 paths | PR 1661, not on `main` | parsed in an isolate, but read back and recorded here: about 85 ms | Record it in slices, or draw it to a picture once | Belongs to that branch |
+| An SVG of 2.5 MB and 40 000 paths | PR 1661, merged after this branch was cut | parsed in an isolate, but read back and recorded here: about 85 ms | Record it in slices, or draw it to a picture once | Not measured again here |
 
 ### Not worth it
 
