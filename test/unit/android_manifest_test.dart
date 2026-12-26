@@ -127,4 +127,25 @@ void main() {
     );
     expect(service.getAttribute('android:exported'), 'false');
   });
+
+  // Android 14 refuses a type the manifest does not declare, or whose
+  // permission the app does not ask for.
+  test('the service of a long job is of type dataSync, not exported', () {
+    final manifest = XmlDocument.parse(manifestFile('main').readAsStringSync())
+        .rootElement;
+    expect(
+      manifest
+          .findElements('uses-permission')
+          .map((e) => e.getAttribute('android:name')),
+      containsAll([
+        'android.permission.FOREGROUND_SERVICE_DATA_SYNC',
+        'android.permission.WAKE_LOCK',
+      ]),
+    );
+    final service = manifest
+        .findAllElements('service')
+        .singleWhere((e) => e.getAttribute('android:name') == '.WorkService');
+    expect(service.getAttribute('android:foregroundServiceType'), 'dataSync');
+    expect(service.getAttribute('android:exported'), 'false');
+  });
 }

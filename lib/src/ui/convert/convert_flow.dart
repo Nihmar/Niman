@@ -19,6 +19,7 @@ import 'package:niman/src/convert/convert_sources.dart';
 import 'package:niman/src/convert/convert_spec.dart';
 import 'package:niman/src/convert/convert_step.dart';
 import 'package:niman/src/convert/convert_steps.dart';
+import 'package:niman/src/core/background_work.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/export_folder.dart';
@@ -64,6 +65,7 @@ final class ConvertFlow {
     required this.open,
     this.readers,
     this.pauseOnLeave,
+    this.background,
     this.stepFactory = ConvertSteps.of,
   });
 
@@ -102,8 +104,12 @@ final class ConvertFlow {
   /// What is read before asking; the real one when null, and a test's own.
   final ConvertReaders? readers;
 
-  /// Whether leaving the app pauses the run; the phones' answer when null.
+  /// Whether leaving the app pauses a run nothing keeps going; the phones'
+  /// answer when null.
   final bool? pauseOnLeave;
+
+  /// What keeps a run going with the app in the background; null for none.
+  final BackgroundWork? background;
 
   /// Makes the steps of the jobs; a test's own.
   final List<ConvertStep> Function(List<ConvertSpec> specs, ConvertEnv env)
@@ -308,11 +314,14 @@ final class ConvertFlow {
       wrote: (root, path) => session.wrote(root: root, files: [path]),
     );
     var steps = stepFactory(specs, env);
+    final background = _needsScreen(specs) ? null : this.background;
     onStarted?.call();
     try {
       while (true) {
         // The caller's screen may be gone by now; the root's is there.
-        final report = await ui.over((context) => _run(context, steps));
+        final report = await ui.over(
+          (context) => _run(context, steps, background),
+        );
         if (report == null) return;
         final again = await ui.over(
           (context) => sayConvertReport(
@@ -338,9 +347,14 @@ final class ConvertFlow {
   Future<ConvertReport> _run(
     BuildContext context,
     List<ConvertStep> steps,
+    BackgroundWork? background,
   ) async {
     final runner = ConvertRunner(steps);
-    final lifecycle = ConvertLifecycle(runner, enabled: pauseOnLeave)..attach();
+    final lifecycle = ConvertLifecycle(
+      runner,
+      enabled: pauseOnLeave,
+      background: background,
+    )..attach();
     final running = runner.run();
     showExportProgress(
       context,
@@ -349,13 +363,14 @@ final class ConvertFlow {
       build: (context, {required modal}) =>
           ConvertRunDialog(runner: runner, done: running, closeOnDone: modal),
     );
+    ConvertReport? report;
     try {
-      return await running;
+      return report = await running;
     } finally {
       // Its notifier is not disposed: a modal dialog may not have been built
       // yet, and would listen to a notifier that is gone. It holds nothing
       // the collector cannot take.
-      lifecycle.detach();
+      lifecycle.detach(report);
     }
   }
 
@@ -399,6 +414,23 @@ final class ConvertFlow {
         [OneNoteSpec(:final path)] => await libraryBookOf(session, path),
         _ => null,
       };
+
+  /// Whether a job of [specs] cannot do without the screen, and waits for the
+  /// app to be back: the system's save dialog, which asks where a single file
+  /// goes, and a PDF, whose print by a WebView with the app away is not to be
+  /// counted on.
+  static bool _needsScreen(List<ConvertSpec> specs) => specs.any(
+    (spec) => switch (spec) {
+      OneNoteSpec(:final format, :final where) =>
+        format == ConvertNoteFormat.pdf || where == ConvertWhere.outside,
+      PageFileSpec(:final format, :final where, :final oneOfSeveral) =>
+        format == ConvertNoteFormat.pdf ||
+            (where == ConvertWhere.outside && !oneOfSeveral),
+      LooseNotesSpec(:final format) ||
+      TreeSpec(:final format) => format == ConvertNoteFormat.pdf,
+      BookSpec() || PageNotesSpec() => false,
+    },
+  );
 
   static bool _needsOutside(List<ConvertSpec> specs) => specs.any(
     (spec) => switch (spec) {

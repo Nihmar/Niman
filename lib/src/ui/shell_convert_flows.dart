@@ -5,6 +5,7 @@
 library;
 
 import 'package:niman/src/convert/convert_fence_sources.dart';
+import 'package:niman/src/core/background_work.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/resolver.dart';
@@ -39,6 +40,7 @@ final class ShellConvertFlows {
          fences: fences,
          reveal: reveal,
          open: open,
+         background: BackgroundWork.ofPlatform,
        ),
        slides = SlidesPdfFlow(
          session: controller,

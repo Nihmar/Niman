@@ -47,19 +47,6 @@ final class ConvertReportDialog extends StatelessWidget {
   /// Shows a landing in the file manager; null offers no way.
   final void Function(ConvertLanding landing)? onShow;
 
-  String get _title {
-    if (report.end == ConvertRunEnd.stopped) {
-      return AppStrings.convertReportStopped;
-    }
-    if (report.converted == 0 && report.failures.isNotEmpty) {
-      return AppStrings.convertReportNone;
-    }
-    if (report.failures.isNotEmpty || report.notReachedCount > 0) {
-      return AppStrings.convertReportProblems;
-    }
-    return AppStrings.convertReportDone;
-  }
-
   List<Widget Function(BuildContext)> _rows() => [
     (context) => _Line(
       icon: Icons.check_circle_outline,
@@ -133,7 +120,7 @@ final class ConvertReportDialog extends StatelessWidget {
     final limit = MediaQuery.sizeOf(context).height * 0.5;
     return AlertDialog(
       key: const Key('convert-report'),
-      title: Text(_title),
+      title: Text(convertReportTitle(report)),
       content: SizedBox(
         width: 440,
         height: (rows.length * 56.0).clamp(56.0, limit),
@@ -181,4 +168,18 @@ final class _Line extends StatelessWidget {
       ),
     );
   }
+}
+
+/// How the run of [report] went, in a few words.
+String convertReportTitle(ConvertReport report) {
+  if (report.end == ConvertRunEnd.stopped) {
+    return AppStrings.convertReportStopped;
+  }
+  if (report.converted == 0 && report.failures.isNotEmpty) {
+    return AppStrings.convertReportNone;
+  }
+  if (report.failures.isNotEmpty || report.notReachedCount > 0) {
+    return AppStrings.convertReportProblems;
+  }
+  return AppStrings.convertReportDone;
 }

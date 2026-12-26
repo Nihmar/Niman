@@ -13,6 +13,7 @@ import 'package:niman/src/convert/convert_env.dart';
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/convert/convert_sources.dart';
 import 'package:niman/src/convert/convert_step.dart';
+import 'package:niman/src/core/background_work.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/convert/convert_readers.dart';
@@ -145,7 +146,11 @@ void main() {
     await session.dispose();
   });
 
-  ConvertFlow flow({bool wide = true, bool? pause}) => ConvertFlow(
+  ConvertFlow flow({
+    bool wide = true,
+    bool? pause,
+    BackgroundWork? background,
+  }) => ConvertFlow(
     session: session,
     seams: ExportSeams(
       pdfPrinter: const _NoPrinter(),
@@ -193,6 +198,7 @@ void main() {
       page: (_) async => null,
     ),
     pauseOnLeave: pause ?? false,
+    background: background,
     stepFactory: (specs, env) {
       converted = env.book;
       return steps;
@@ -206,6 +212,7 @@ void main() {
     bool wide = true,
     double textScale = 1,
     bool? pause,
+    BackgroundWork? background,
     List<ConvertPick> picks = const [
       (path: 'a.md', isDir: false),
       (path: 'b.md', isDir: false),
@@ -215,7 +222,7 @@ void main() {
       ..physicalSize = wide ? const Size(1200, 900) : const Size(390, 844)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    current = flow(wide: wide, pause: pause);
+    current = flow(wide: wide, pause: pause, background: background);
     await tester.pumpWidget(
       MaterialApp(
         theme: ThemeData(
@@ -681,6 +688,175 @@ void main() {
       await settle(tester);
       await settle(tester);
       expect(find.text(AppStrings.convertReportConverted(2)), findsOneWidget);
+    });
+
+    group('with a service to keep it going', () {
+      const channel = MethodChannel('niman/work');
+      late List<MethodCall> calls;
+      late bool allowed;
+
+      setUp(() {
+        calls = [];
+        allowed = true;
+      });
+
+      Iterable<String> said() => calls.map((call) => call.method);
+      Map<Object?, Object?> last(String method) =>
+          calls.lastWhere((call) => call.method == method).arguments
+              as Map<Object?, Object?>;
+
+      Future<void> pumpKept(WidgetTester tester) async {
+        final messenger = tester.binding.defaultBinaryMessenger
+          ..setMockMethodCallHandler(channel, (call) async {
+            calls.add(call);
+            return call.method == 'start' ? allowed : null;
+          });
+        addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+        await pumpApp(
+          tester,
+          wide: false,
+          pause: true,
+          background: const BackgroundWork(),
+        );
+      }
+
+      Future<void> beginIn(WidgetTester tester, String format) async {
+        await tester.tap(key('start'));
+        await settle(tester);
+        await tester.tap(key('convert-format-note-$format'));
+        await settle(tester);
+        await tester.tap(key('convert-start'));
+        await settle(tester);
+        await settle(tester);
+      }
+
+      /// The service says [event], as its notification or the system has it.
+      Future<void> hears(WidgetTester tester, String event) async {
+        await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+          channel.name,
+          channel.codec.encodeMethodCall(MethodCall(event)),
+          (_) {},
+        );
+        await settle(tester);
+      }
+
+      Future<void> leave(WidgetTester tester, {bool back = false}) async {
+        tester.binding.handleAppLifecycleStateChanged(
+          back ? AppLifecycleState.resumed : AppLifecycleState.paused,
+        );
+        await settle(tester);
+      }
+
+      testWidgets('it goes on, says how far it is, and how it went', (
+        tester,
+      ) async {
+        final a = _Step('a.md');
+        final b = _Step('b.md');
+        steps = [a, b];
+        await pumpKept(tester);
+        await beginIn(tester, 'epub');
+        expect(said().first, 'start');
+        await leave(tester);
+        expect(a.calls, isEmpty);
+        a.finish();
+        await settle(tester);
+        expect(b.started, isTrue);
+        await settle(tester);
+        final notice = last('update');
+        expect(notice['title'], AppStrings.convertProgress(1, 2));
+        expect(notice['text'], 'b.md');
+        expect([notice['done'], notice['total']], [1, 2]);
+        b.finish();
+        await settle(tester);
+        final result = last('end');
+        expect(result['title'], AppStrings.convertReportDone);
+        expect(result['text'], AppStrings.convertReportConverted(2));
+        await leave(tester, back: true);
+        await settle(tester);
+        expect(key('convert-report'), findsOneWidget);
+      });
+
+      testWidgets('over while it is on screen it leaves no notification', (
+        tester,
+      ) async {
+        final a = _Step('a.md');
+        steps = [a];
+        await pumpKept(tester);
+        await beginIn(tester, 'epub');
+        a.finish();
+        await settle(tester);
+        expect(said().last, 'end');
+        expect(last('end'), isEmpty);
+      });
+
+      testWidgets('its Stop stops it, and keeps what is finished', (
+        tester,
+      ) async {
+        final a = _Step('a.md');
+        final b = _Step('b.md');
+        steps = [a, b];
+        await pumpKept(tester);
+        await beginIn(tester, 'epub');
+        await leave(tester);
+        a.finish();
+        await settle(tester);
+        await hears(tester, 'stop');
+        expect(b.calls, ['stop']);
+        expect(last('end')['title'], AppStrings.convertReportStopped);
+        expect(last('end')['text'], AppStrings.convertReportConverted(1));
+        await leave(tester, back: true);
+      });
+
+      testWidgets('taken away it pauses, and is had again on coming back', (
+        tester,
+      ) async {
+        final a = _Step('a.md');
+        final b = _Step('b.md');
+        steps = [a, b];
+        await pumpKept(tester);
+        await beginIn(tester, 'epub');
+        await leave(tester);
+        await hears(tester, 'lost');
+        expect(a.calls, ['pause']);
+        a.finish();
+        await settle(tester);
+        expect(b.started, isFalse);
+        await leave(tester, back: true);
+        expect(b.started, isTrue);
+        expect(said().where((method) => method == 'start'), hasLength(2));
+        // Kept again.
+        await leave(tester);
+        expect(b.calls, isEmpty);
+        b.finish();
+        await settle(tester);
+        await leave(tester, back: true);
+      });
+
+      testWidgets('refused, leaving the app pauses it', (tester) async {
+        allowed = false;
+        final a = _Step('a.md');
+        steps = [a];
+        await pumpKept(tester);
+        await beginIn(tester, 'epub');
+        await leave(tester);
+        expect(a.calls, ['pause']);
+        await leave(tester, back: true);
+        a.finish();
+        await settle(tester);
+      });
+
+      testWidgets('a PDF pauses all the same', (tester) async {
+        final a = _Step('a.md');
+        steps = [a];
+        await pumpKept(tester);
+        await beginIn(tester, 'pdf');
+        await leave(tester);
+        expect(a.calls, ['pause']);
+        expect(calls, isEmpty);
+        await leave(tester, back: true);
+        a.finish();
+        await settle(tester);
+      });
     });
 
     testWidgets('a desktop does not pause', (tester) async {

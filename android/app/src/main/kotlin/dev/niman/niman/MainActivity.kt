@@ -34,6 +34,7 @@ class MainActivity : FlutterActivity() {
     private val drops = DropBridge(this)
     private val openFile = OpenFileBridge(this)
     private val readAloud = ReadAloudBridge(this)
+    private val work = WorkBridge(this)
     private val wordBreaks = WordBreakBridge()
     private val processText = ProcessTextBridge(this)
 
@@ -52,6 +53,11 @@ class MainActivity : FlutterActivity() {
         ReminderTopUpScheduler.schedule(applicationContext)
     }
 
+    override fun onResume() {
+        super.onResume()
+        WorkService.clearResult(this)
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(STATE_LAUNCH_HANDLED, launch.handled())
@@ -68,6 +74,7 @@ class MainActivity : FlutterActivity() {
         drops.attach(flutterEngine.dartExecutor.binaryMessenger)
         openFile.attach(flutterEngine.dartExecutor.binaryMessenger)
         readAloud.attach(flutterEngine.dartExecutor.binaryMessenger)
+        work.attach(flutterEngine.dartExecutor.binaryMessenger)
         wordBreaks.attach(flutterEngine.dartExecutor.binaryMessenger)
         processText.attach(flutterEngine.dartExecutor.binaryMessenger)
         // Cold start: this runs while Dart is still booting, so the
@@ -187,6 +194,7 @@ class MainActivity : FlutterActivity() {
         clipboard.detach()
         drops.detach()
         readAloud.detach()
+        work.detach()
         wordBreaks.detach()
         processText.detach()
         super.cleanUpFlutterEngine(flutterEngine)
