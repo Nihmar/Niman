@@ -112,6 +112,46 @@ void main() {
     }
   });
 
+  testWidgets('it opens with the side panel shut, which a note has as it was '
+      'left', (tester) async {
+    await open(tester);
+    final dock = find.byKey(const Key('right-dock'));
+    Future<void> press() async {
+      await tester.tap(find.byKey(const Key('dock-toggle')).first);
+      await settle(tester);
+    }
+
+    Future<void> show(String name) async {
+      await tester.tap(noteRow(name));
+      await until(
+        tester,
+        () => card.evaluate().isNotEmpty == name.endsWith('.canvas'),
+      );
+      await settle(tester);
+    }
+
+    expect(dock, findsNothing);
+    await controller.createNote(parentPath: '', name: 'alpha');
+    await settle(tester);
+    await show('alpha.md');
+    expect(dock, findsOne);
+    await show('Trip.canvas');
+    expect(dock, findsNothing);
+    // Asked for there, it is there, and the note's is another matter.
+    await press();
+    expect(dock, findsOne);
+    await press();
+    expect(dock, findsNothing);
+    await show('alpha.md');
+    expect(dock, findsOne);
+    await press();
+    await show('Trip.canvas');
+    await press();
+    expect(dock, findsOne);
+    await show('alpha.md');
+    expect(dock, findsNothing);
+  });
+
   testWidgets('a file dropped on the window is a card of it', (tester) async {
     final picture = File(p.join(sandbox.path, 'falls.png'))
       ..writeAsBytesSync([1, 2, 3]);

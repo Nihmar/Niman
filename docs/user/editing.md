@@ -255,7 +255,11 @@ pages): the side panel's button and `Ctrl+Shift+B` show and hide that one,
 and the button is greyed for a file that has neither. The panes that are not
 about a note, such as the journal's calendar, open as a page or a sheet
 meanwhile. The side panel is back, as you left it, with the next note. With
-the window split, the side panel stays as it is. See
+the window split, the side panel stays as it is. A
+[whiteboard](whiteboard.md) and a [project](projects.md)'s own pages (its
+Overview and timeline, the Manuscript, a calendar) open with the panel shut in a
+window with one pane, to have the room: the button and the shortcut open it
+there, and the next note, or the page's own Markdown, has it as you left it. See
 [the reader's panel](organization.md#the-contents-of-a-book-or-a-pdf).
 
 Each tab keeps its own way of showing its note: the source editor or the
