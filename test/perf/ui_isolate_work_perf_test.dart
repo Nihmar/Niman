@@ -19,8 +19,12 @@ import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/core/recurrence/recurrence_dates.dart';
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/editor/markdown_format.dart';
 import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/library/trash_manifest.dart';
+import 'package:niman/src/links/heading_rename.dart';
+import 'package:niman/src/links/link_moves.dart';
+import 'package:niman/src/links/rewrite.dart';
 import 'package:niman/src/markdown/note_framing.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/sync/state_file_merge.dart';
@@ -283,6 +287,44 @@ void main() {
         remote: remote.path,
       );
       expect(merged.text, isNotNull);
+    });
+  });
+
+  test('a novel is tidied and its links rewritten', () async {
+    final novel = [
+      for (var i = 0; i < 10000; i++)
+        if (i % 40 == 0)
+          '## Chapter $i'
+        else if (i.isEven)
+          ''
+        else
+          '* The *novel*, with [[Anna]] in it, ${'then more of them ' * 6}',
+    ].join('\n');
+    await _heldStall('the tidy of a novel', 8, () async {
+      expect(await tidiedOffUi(novel, null), isNot(novel));
+    });
+    final moves = LinkMoves({'Anna.md': 'Maria.md'});
+    await _heldStall('the links of a novel to a renamed note', 8, () async {
+      final moved = await movedLinksRewritten(
+        novel,
+        from: 'Novel.md',
+        at: null,
+        moves: moves,
+        renamedFrom: 'Anna',
+        renamedTo: 'Maria',
+        resolved: null,
+      );
+      expect(moved, contains('[[Maria]]'));
+    });
+    await _heldStall('the links of a novel to a renamed heading', 8, () async {
+      final next = await headingLinksRewritten(
+        novel,
+        outline: const [],
+        renames: const [],
+        resolved: const {},
+        self: true,
+      );
+      expect(next, isNull);
     });
   });
 }
