@@ -100,7 +100,7 @@ final class _NewProjectDialogState extends State<NewProjectDialog> {
   @override
   void initState() {
     super.initState();
-    unawaited(_follow());
+    _follow();
   }
 
   @override
@@ -109,8 +109,13 @@ final class _NewProjectDialogState extends State<NewProjectDialog> {
     super.dispose();
   }
 
+  /// The plan being worked out, or the last one that was.
+  Future<void> _working = Future.value();
+
+  void _follow() => _working = _work();
+
   /// Works out what the answers create.
-  Future<void> _follow() async {
+  Future<void> _work() async {
     final asked = ++_asked;
     final existing = widget.folder;
     final name = sanitizeName(_name.text.trim(), fallback: '');
@@ -141,7 +146,7 @@ final class _NewProjectDialogState extends State<NewProjectDialog> {
 
   void _pickType(String? type) {
     setState(() => _type = type);
-    unawaited(_follow());
+    _follow();
   }
 
   Future<void> _pickFolder() async {
@@ -153,12 +158,18 @@ final class _NewProjectDialogState extends State<NewProjectDialog> {
     );
     if (picked == null || !mounted) return;
     setState(() => _parent = picked);
-    await _follow();
+    _follow();
   }
 
-  void _create() {
+  Future<void> _create() async {
+    // An answer given just now is in the plan once it is worked out.
+    for (Future<void>? done; done != _working;) {
+      done = _working;
+      await done;
+    }
     final plan = _plan;
-    if (plan == null) return;
+    // A second press finds the form already answered.
+    if (!mounted || plan == null || !ModalRoute.isCurrentOf(context)!) return;
     Navigator.pop<NewProjectAnswer>(context, (plan: plan, type: _type));
   }
 
@@ -190,8 +201,8 @@ final class _NewProjectDialogState extends State<NewProjectDialog> {
                   labelText: AppStrings.homeSearchName,
                   errorText: _taken ? AppStrings.projectFolderTaken : null,
                 ),
-                onChanged: (_) => unawaited(_follow()),
-                onSubmitted: (_) => _create(),
+                onChanged: (_) => _follow(),
+                onSubmitted: (_) => unawaited(_create()),
               ),
               const SizedBox(height: 8),
               LibraryFolderTile(
@@ -218,7 +229,7 @@ final class _NewProjectDialogState extends State<NewProjectDialog> {
                     Key('new-project-part-of-${project?.folder ?? ''}'),
                 onChanged: (project) {
                   setState(() => _whole = project);
-                  unawaited(_follow());
+                  _follow();
                 },
               ),
             ],
@@ -234,7 +245,7 @@ final class _NewProjectDialogState extends State<NewProjectDialog> {
         ),
         FilledButton(
           key: const Key('new-project-create'),
-          onPressed: plan == null ? null : _create,
+          onPressed: plan == null ? null : () => unawaited(_create()),
           child: Text(AppStrings.actionCreate),
         ),
       ],

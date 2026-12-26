@@ -1,6 +1,8 @@
 // #1590: the Projects in the shell — a list in the left column of a wide
 // window, a page under More on a phone; a novel made from the form in both;
 // the bar over the notes of a project; and none of it with the switch off.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,7 +10,9 @@ import 'package:niman/src/app.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/projects/new_project_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
@@ -167,6 +171,48 @@ void main() {
       tester.widget<FilledButton>(key('new-project-create')).onPressed,
       isNull,
     );
+  });
+
+  testWidgets('Create waits for the answer given just before it', (
+    tester,
+  ) async {
+    await controller.open('/library', create: true);
+    final link = Completer<String>();
+    final answers = <NewProjectAnswer?>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () async => answers.add(
+              await showNewProjectDialog(
+                context,
+                session: controller,
+                projects: const [Project(notePath: 'Cycle/Cycle.md')],
+                linkTo: (_) => link.future,
+              ),
+            ),
+            child: const Text('new'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('new'));
+    await settle(tester);
+    await tester.enterText(key('new-project-name'), 'Orsa');
+    await settle(tester);
+    await tap(tester, 'new-project-part-of');
+    await tap(tester, 'new-project-part-of-Cycle');
+    // Twice: the second finds the form answered.
+    await tap(tester, 'new-project-create');
+    await tap(tester, 'new-project-create');
+    expect(answers, isEmpty);
+    link.complete('[[Cycle]]');
+    await settle(tester);
+    expect(
+      answers.single!.plan.notes['Orsa/Orsa.md'],
+      contains('part_of: "[[Cycle]]"'),
+    );
+    expect(find.text('new'), findsOneWidget);
   });
 
   testWidgets('a folder is made a project from its menu, once', (tester) async {
