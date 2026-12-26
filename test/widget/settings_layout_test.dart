@@ -182,6 +182,7 @@ void main() {
     };
     expect(scopes, {
       AppStrings.themeEditorChrome: SettingsScope.device,
+      AppStrings.holidaysTitle: SettingsScope.device,
       AppStrings.settingsSectionCalendars: SettingsScope.library,
       AppStrings.tabShelf: SettingsScope.device,
       AppStrings.shelfComics: SettingsScope.device,
