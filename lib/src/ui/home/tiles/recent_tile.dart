@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/templates/engine.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_tile_loader.dart';
 import 'package:niman/src/ui/home/tiles/home_note_list.dart';
@@ -55,6 +56,6 @@ final class RecentTile extends StatelessWidget {
   static String _when(DateTime at, DateTime now) {
     final today =
         at.year == now.year && at.month == now.month && at.day == now.day;
-    return formatDateTime(at, today ? 'HH:mm' : 'D MMM');
+    return today ? formatDateTime(at, 'HH:mm') : dateText(at);
   }
 }

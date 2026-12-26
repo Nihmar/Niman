@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/recurrence/recurrence_rule.dart';
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/recurring_line.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/repeat_label.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -179,10 +180,8 @@ final class _ReminderChip extends StatelessWidget {
 /// The display form of [date] (`7 Sep`), appending the year when it
 /// differs from [today]'s — the row's display formatting (the parser's
 /// `formatTodoDate` stays the machine form).
-String todoShortDate(DateTime date, DateTime today) {
-  final base = '${date.day} ${AppStrings.monthNamesShort[date.month - 1]}';
-  return date.year == today.year ? base : '$base ${date.year}';
-}
+String todoShortDate(DateTime date, DateTime today) =>
+    dateText(date, year: date.year != today.year);
 
 /// The `HH:MM` of [stamp] (the reminder time).
 String _timeOf(DateTime stamp) {

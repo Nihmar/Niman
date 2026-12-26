@@ -4,6 +4,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/templates/engine.dart';
+import 'package:niman/src/ui/date_text.dart';
 
 /// A recent entry's row: the weekday and the day's number, then the
 /// entry's first words, or its date when it has none.
@@ -71,7 +72,7 @@ final class JournalRecentEntry extends StatelessWidget {
         title: Text(
           summary?.isNotEmpty ?? false
               ? summary!
-              : formatDateTime(day, 'D MMMM YYYY'),
+              : dateText(day, year: true, long: true),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),

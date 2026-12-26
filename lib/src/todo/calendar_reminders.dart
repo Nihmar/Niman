@@ -23,9 +23,9 @@ import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/calendar/parser.dart';
 import 'package:niman/src/core/calendar_days.dart';
 import 'package:niman/src/core/recurrence/recurrence_dates.dart';
-import 'package:niman/src/templates/engine.dart';
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/todo_reminder.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// How many days ahead a repeating event's reminders are scheduled, today
@@ -121,7 +121,7 @@ String _withoutRuleBounds(String text) =>
 /// The day the event sits on, and the time it says, as one line — what a
 /// notification reads under the event's own text.
 String _eventReminderBody(DateTime day, CalendarEvent event) {
-  final label = formatDateTime(day, 'ddd D MMM');
+  final label = dateText(day, weekday: true);
   final time = event.time?.raw;
   return time == null || time.isEmpty ? label : '$label · $time';
 }
