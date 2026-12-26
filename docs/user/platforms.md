@@ -26,6 +26,9 @@ What differs, for [Convert](export.md#convert):
   two files until you come back, and so does every run on iOS, which gives about
   half a minute in the background. If the app is closed, the files finished stay
   (see [export](export.md#convert)).
+- **Several web pages made EPUBs** are converted up to four at once on the
+  desktops, one after the other on a phone or a tablet, where memory runs out
+  first.
 - **Several PDFs at once** — loose files, a zip of PDFs, several pages — need a
   print engine: a Chromium-family browser or Edge on Linux and Windows, the
   system WebView on Android, WebKit on a Mac and an iPhone. Where there is none,

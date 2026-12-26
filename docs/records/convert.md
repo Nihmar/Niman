@@ -104,7 +104,9 @@ Code: the pure model and the run in `lib/src/convert/`, the widgets in
   file.
 - **Steps and the runner**: each job is a `ConvertStep` over its engine —
   `ConvertExport`, `TreeExport`, `EpubConversion`, `HtmlConversion`, and a
-  headless `NoteFileBuilder` for one note. `ConvertRunner` runs them in turn: one progress (the files
+  headless `NoteFileBuilder` for one note. `ConvertRunner` runs them in turn, but for the
+  pages made EPUBs, each on an isolate of its own, which go up to four at once on
+  a computer (`convertConcurrency`): one progress (the files
   done and the files in all, the larger of what a step guessed and what its
   engine says), `stop` (the step in hand is cut short, no next one starts,
   what is not reached is counted and named), `pause`/`resume` (told to the step

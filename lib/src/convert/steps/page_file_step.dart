@@ -25,7 +25,7 @@ import 'package:niman/src/export/files/export_failure.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
 
 /// The conversion of a [PageFileSpec].
-final class PageFileStep implements ConvertStep {
+final class PageFileStep implements ConvertStepApart {
   /// Converts [spec] in [env].
   new(this.spec, this.env);
 
@@ -43,6 +43,14 @@ final class PageFileStep implements ConvertStep {
 
   @override
   int get units => 1;
+
+  /// An EPUB built on its own isolate. Not a PDF, whose print engine is one,
+  /// nor a file whose place the system's dialog asks.
+  @override
+  bool get apart =>
+      spec.format == ConvertNoteFormat.epub &&
+      env.builder.pageEpub != null &&
+      (spec.where != ConvertWhere.outside || spec.oneOfSeveral);
 
   @override
   Future<ConvertStepResult> run(ConvertStepHost host) async {

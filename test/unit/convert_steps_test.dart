@@ -812,6 +812,44 @@ void main() {
       },
     );
 
+    test('pages of one title made at once are a file each', () async {
+      Directory(p.join(root, 'Books')).createSync();
+      final sources = ConvertSources.fromFiles([
+        for (var i = 0; i < 6; i++)
+          save(
+            'same $i.html',
+            '<html><head><title>Same</title></head><body><article>'
+                '<h1>Same</h1><p>Page $i.</p></article></body></html>',
+          ),
+      ], root: root);
+      final report = await ConvertRunner([
+        for (final page in sources.pages)
+          PageFileStep(
+            PageFileSpec(
+              source: page,
+              format: ConvertNoteFormat.epub,
+              where: ConvertWhere.library,
+              folder: 'Books',
+              oneOfSeveral: true,
+              asBook: false,
+            ),
+            env(pageEpub: exportPageEpub),
+          ),
+      ], concurrency: 4).run();
+      expect(report.failures.map((failure) => failure.detail), isEmpty);
+      expect(report.converted, 6);
+      final made = [
+        for (final entry in Directory(p.join(root, 'Books')).listSync())
+          p.basename(entry.path),
+      ];
+      expect(made, hasLength(6));
+      expect(made.every((name) => name.endsWith('.epub')), isTrue);
+      expect({
+        for (final outcome in report.outcomes)
+          outcome.result.landings.single.path,
+      }, hasLength(6));
+    });
+
     test('a build cut short by a pause is made again, pictures too', () async {
       final host = _Host();
       var builds = 0;
