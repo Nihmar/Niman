@@ -51,6 +51,13 @@
          (ReadAloudService), which Android 14 asks this permission of. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
+    <!-- A conversion of many files goes on with Niman in the background,
+         under a foreground service of type dataSync (WorkService), which
+         Android 14 asks this permission of; the wake lock keeps the
+         processor working at it with the screen off. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
     <!-- Auto-update (issue #81): installing the downloaded APK through
          the system installer. The user still confirms on the system
          screen (including the per-app "unknown apps" allowlist). -->
@@ -255,6 +262,14 @@
             android:name=".ReadAloudService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback"
+            android:stopWithTask="false" />
+        <!-- A long job, a conversion, with Niman in the background: its
+             progress and its Stop; not exported, the button is the app's own
+             intent. -->
+        <service
+            android:name=".WorkService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
             android:stopWithTask="false" />
         <service
             android:name=".TodoWidgetService"

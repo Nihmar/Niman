@@ -60,13 +60,22 @@ says so and does nothing.
   An engine running a page's print is stopped in a moment.
 - A file that fails does not end the run. Two things do: a full disk and a
   print engine that went away; the run ends with what was done.
-- On **Android and iOS, leaving the app pauses the run** between two files, and
-  coming back goes on with it, as text recognition does: the system takes the
-  app's work away in the background, there is no service to keep it alive, and
-  iOS gives about half a minute anyway. A print the pause cut short is tried
-  again, not counted as failed. If the app is closed, the finished files stay.
-  A zip or a book is one file, written by one background task: the pause holds
-  it between two of its entries.
+- On **Android the run goes on when you leave the app**, or turn the screen off,
+  under a notification with *n of m*, the file in hand and **Stop**; another
+  says how it went when it ends with Niman off screen. The first run asks for
+  the permission to show notifications: without it the run goes on all the same,
+  unseen. Android lets it work for six hours since Niman was last on screen, and
+  then it pauses. Niman swiped away from the recent apps ends the run, and some
+  phones close an app in the background to save battery
+  ([what to turn on](platforms.md#android)).
+- **A run with a PDF in it, or one file whose place the system asks for**, needs
+  the screen, and **leaving the app pauses it**; so it is for every run on
+  **iOS**, which gives about half a minute in the background. It holds between
+  two files and goes on when you come back, as text recognition does. A print
+  the pause cut short is tried again, not counted as failed. A zip or a book is
+  one file, written by one background task: the pause holds it between two of
+  its entries.
+- If the app is closed, the finished files stay.
 - The notes' unsaved edits are saved first: what is converted is the note as it
   stands. The index is told of the files written in the library as they are
   made.
