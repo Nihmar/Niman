@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class IcelandicStrings extends Strings {
@@ -3567,6 +3568,47 @@ final class IcelandicStrings extends Strings {
   String get movedMessage => 'Fært';
   @override
   String treeMarkedCount(int count) => 'Valið: $count';
+  @override
+  String get holidaysTitle => 'Hátíðir';
+  @override
+  String get holidaysShownTitle => 'Hátíðarskraut';
+  @override
+  String get holidaysShownSubtitle =>
+      'Teikning á heimaskjánum á hátíðisdögum, aldrei í minnisblöðunum';
+  @override
+  String get holidaysMotionTitle => 'Hreyfing';
+  @override
+  String get holidaysMotionSubtitle =>
+      'Einu sinni á dag, innan við þrjár sekúndur';
+  @override
+  String get holidaysDaysTitle => 'Dagar';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Í byrjun þeir sem tilheyra tungumálinu þínu, veldu einn í einu';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on af $all';
+  @override
+  String get holidaysForEveryone => 'Fyrir alla';
+  @override
+  String get holidaysForLanguage => 'Fyrir tungumálið þitt';
+  @override
+  String get holidaysOthers => 'Aðrir';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Áramót',
+    Holiday.valentine => 'Valentínusardagur',
+    Holiday.easter => 'Páskar',
+    Holiday.bookDay => 'Dagur bókarinnar',
+    Holiday.halloween => 'Hrekkjavaka',
+    Holiday.christmas => 'Jól',
+    Holiday.epiphany => 'Þrettándinn',
+    Holiday.lunarNewYear => 'Tunglnýár',
+    Holiday.carnival => 'Kjötkveðjuhátíð',
+    Holiday.firstMarch => 'Fyrsti mars (Mărțișor)',
+    Holiday.midsummer => 'Jónsmessa',
+    Holiday.diwali => 'Diwali',
+    Holiday.saintNicholas => 'Nikulásarmessa',
+  };
   @override
   String get treeBoxesTitle => 'Gátreitir alltaf sýnilegir';
   @override

@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
+import 'package:niman/src/ui/holidays/holiday_frieze.dart';
 import 'package:niman/src/ui/more/more_host.dart';
 import 'package:niman/src/ui/more/more_sheet_presenter.dart';
 import 'package:niman/src/ui/new_sheet/new_fab.dart';
@@ -243,7 +244,14 @@ final class ShellPhoneChrome {
               onPressed: phone.leavePage,
             )
           : null,
-      title: tab == ShellTab.shelf ? null : Text(_tabTitle(tab)),
+      title: switch (tab) {
+        ShellTab.shelf => null,
+        ShellTab.home => HolidayBarTitle(
+          title: _tabTitle(tab),
+          height: PhoneBarView.appBarHeightOf(context) ?? kToolbarHeight,
+        ),
+        _ => Text(_tabTitle(tab)),
+      },
       actions: _actions(context, tab, page: page),
     );
   }

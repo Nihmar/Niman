@@ -24,7 +24,7 @@ block-parser plans followed on 2026-11-26.
 | [read-live-parity.md](read-live-parity.md) | Where the read view and `live` stand, and the decisions that aligned them |
 | [huge-notes.md](huge-notes.md) | The 246 MB note: what was measured and what changed because of it |
 | [desktop-performance.md](desktop-performance.md) | The desktop audit (#62): the cold-start and integration-test baseline, the animation inventory and the proposed policy |
-| [performance-audit.md](performance-audit.md) | The performance baseline (#1135): the scenarios, Android's numbers from the device logs, the Linux perf suite, a million notes, the APK's libraries, and the prioritized list |
+| [performance-audit.md](performance-audit.md) | The performance baseline (#1135): the scenarios, Android's numbers from the device logs, the Linux perf suite, a million notes, the APK's libraries, and the prioritized list; the second pass (2026-12-26): every module read for work that holds the UI isolate, what was fixed and what is proposed |
 | [memory-usage.md](memory-usage.md) | Where the running app's RAM goes: the log's resident set, a retention probe, nine holders ranked with their fixes, and what was ruled out (#511, #1144) |
 | [tree-window.md](tree-window.md) | The note tree bounded by what is on screen: a model of the visible rows from counts, pages around the viewport, the flows that read the whole list, measured over a million rows (#1200) |
 | [workspace.md](workspace.md) | The open-note model — tabs and panes (#23) |

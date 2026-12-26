@@ -29,11 +29,14 @@ abstract final class LineTokenizer {
   }
 
   /// The tokens of [text], the line at [lineIndex], entered in [inState].
+  /// Without [inline] only those that say what block the line is: what is
+  /// inside its text is the costly part.
   static List<Token> lineTokens(
     String text,
     BlockState inState,
-    int lineIndex,
-  ) {
+    int lineIndex, {
+    bool inline = true,
+  }) {
     final tokens = <Token>[];
     final fence = inState.fence;
     final trimmed = text.trim();
@@ -83,7 +86,7 @@ abstract final class LineTokenizer {
     if (heading != null) {
       final (start, hashes) = heading;
       tokens.add(Token(TokenKind.headingMarker, start, start + hashes));
-      InlineTokenScanner.scan(tokens, text, start + hashes);
+      if (inline) InlineTokenScanner.scan(tokens, text, start + hashes);
       return tokens;
     }
 
@@ -101,7 +104,7 @@ abstract final class LineTokenizer {
       final afterQuote = qEnd < text.length ? text.codeUnitAt(qEnd) : -1;
       if (afterQuote == -1 || isSpaceChar(afterQuote)) {
         tokens.add(Token(TokenKind.blockquote, q, qEnd));
-        InlineTokenScanner.scan(tokens, text, qEnd);
+        if (inline) InlineTokenScanner.scan(tokens, text, qEnd);
         return tokens;
       }
     }
@@ -156,12 +159,12 @@ abstract final class LineTokenizer {
             }
           }
         }
-        InlineTokenScanner.scan(tokens, text, from);
+        if (inline) InlineTokenScanner.scan(tokens, text, from);
         return tokens;
       }
     }
 
-    InlineTokenScanner.scan(tokens, text, 0);
+    if (inline) InlineTokenScanner.scan(tokens, text, 0);
     return tokens;
   }
 

@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class RomanianStrings extends Strings {
@@ -3621,6 +3622,46 @@ final class RomanianStrings extends Strings {
   String get movedMessage => 'Mutat';
   @override
   String treeMarkedCount(int count) => 'Selectate: $count';
+  @override
+  String get holidaysTitle => 'Sărbători';
+  @override
+  String get holidaysShownTitle => 'Decorațiuni de sărbători';
+  @override
+  String get holidaysShownSubtitle =>
+      'Un desen pe ecranul Acasă în zilele de sărbătoare, niciodată în notițe';
+  @override
+  String get holidaysMotionTitle => 'Animație';
+  @override
+  String get holidaysMotionSubtitle => 'O dată pe zi, sub trei secunde';
+  @override
+  String get holidaysDaysTitle => 'Zile';
+  @override
+  String get holidaysDaysSubtitle =>
+      'La început cele ale limbii tale, de ales una câte una';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on din $all';
+  @override
+  String get holidaysForEveryone => 'Pentru toți';
+  @override
+  String get holidaysForLanguage => 'Pentru limba ta';
+  @override
+  String get holidaysOthers => 'Altele';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Anul Nou',
+    Holiday.valentine => 'Ziua Îndrăgostiților',
+    Holiday.easter => 'Paște',
+    Holiday.bookDay => 'Ziua Cărții',
+    Holiday.halloween => 'Halloween',
+    Holiday.christmas => 'Crăciun',
+    Holiday.epiphany => 'Bobotează',
+    Holiday.lunarNewYear => 'Anul Nou lunar',
+    Holiday.carnival => 'Carnaval',
+    Holiday.firstMarch => 'Mărțișor',
+    Holiday.midsummer => 'Solstițiul de vară',
+    Holiday.diwali => 'Diwali',
+    Holiday.saintNicholas => 'Moș Nicolae',
+  };
   @override
   String get treeBoxesTitle => 'Casete de selectare mereu vizibile';
   @override

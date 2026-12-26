@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class DutchStrings extends Strings {
@@ -3614,6 +3615,47 @@ final class DutchStrings extends Strings {
   String get movedMessage => 'Verplaatst';
   @override
   String treeMarkedCount(int count) => 'Geselecteerd: $count';
+  @override
+  String get holidaysTitle => 'Feestdagen';
+  @override
+  String get holidaysShownTitle => 'Feestversiering';
+  @override
+  String get holidaysShownSubtitle =>
+      'Een tekening op Home op feestdagen, nooit in de notities';
+  @override
+  String get holidaysMotionTitle => 'Animatie';
+  @override
+  String get holidaysMotionSubtitle =>
+      'Eén keer per dag, korter dan drie seconden';
+  @override
+  String get holidaysDaysTitle => 'Dagen';
+  @override
+  String get holidaysDaysSubtitle =>
+      'In het begin die van je taal, een voor een te kiezen';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on van $all';
+  @override
+  String get holidaysForEveryone => 'Voor iedereen';
+  @override
+  String get holidaysForLanguage => 'Voor jouw taal';
+  @override
+  String get holidaysOthers => 'Overige';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Nieuwjaar',
+    Holiday.valentine => 'Valentijnsdag',
+    Holiday.easter => 'Pasen',
+    Holiday.bookDay => 'Wereldboekendag',
+    Holiday.halloween => 'Halloween',
+    Holiday.christmas => 'Kerstmis',
+    Holiday.epiphany => 'Driekoningen',
+    Holiday.lunarNewYear => 'Chinees Nieuwjaar',
+    Holiday.carnival => 'Carnaval',
+    Holiday.firstMarch => 'Eerste maart (Mărțișor)',
+    Holiday.midsummer => 'Midzomer',
+    Holiday.diwali => 'Diwali',
+    Holiday.saintNicholas => 'Sinterklaas',
+  };
   @override
   String get treeBoxesTitle => 'Selectievakjes altijd zichtbaar';
   @override

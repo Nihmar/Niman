@@ -3,7 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/templates/engine.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A day's due tasks, or nothing when none is due.
@@ -46,7 +46,8 @@ final class JournalDueTasks extends StatelessWidget {
         if (headed) ...[
           const SizedBox(height: 16),
           Text(
-            AppStrings.journalDueOn(formatDateTime(day, 'ddd D')).toUpperCase(),
+            AppStrings.journalDueOn(dateText(day, weekday: true, month: false))
+                .toUpperCase(),
             style: heading,
           ),
         ],

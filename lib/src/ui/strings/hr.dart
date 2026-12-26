@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class CroatianStrings extends Strings {
@@ -3607,6 +3608,46 @@ final class CroatianStrings extends Strings {
   String get movedMessage => 'Premješteno';
   @override
   String treeMarkedCount(int count) => 'Odabrano: $count';
+  @override
+  String get holidaysTitle => 'Blagdani';
+  @override
+  String get holidaysShownTitle => 'Blagdanski ukrasi';
+  @override
+  String get holidaysShownSubtitle =>
+      'Crtež na početnoj stranici na blagdane, nikada u bilješkama';
+  @override
+  String get holidaysMotionTitle => 'Animacija';
+  @override
+  String get holidaysMotionSubtitle => 'Jednom dnevno, kraće od tri sekunde';
+  @override
+  String get holidaysDaysTitle => 'Dani';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Na početku oni tvojeg jezika, biraj jedan po jedan';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on od $all';
+  @override
+  String get holidaysForEveryone => 'Za sve';
+  @override
+  String get holidaysForLanguage => 'Za tvoj jezik';
+  @override
+  String get holidaysOthers => 'Ostali';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Nova godina',
+    Holiday.valentine => 'Valentinovo',
+    Holiday.easter => 'Uskrs',
+    Holiday.bookDay => 'Svjetski dan knjige',
+    Holiday.halloween => 'Halloween',
+    Holiday.christmas => 'Božić',
+    Holiday.epiphany => 'Sveta tri kralja',
+    Holiday.lunarNewYear => 'Lunarna nova godina',
+    Holiday.carnival => 'Karneval',
+    Holiday.firstMarch => 'Prvi ožujka (Mărțișor)',
+    Holiday.midsummer => 'Ivanje',
+    Holiday.diwali => 'Diwali',
+    Holiday.saintNicholas => 'Sveti Nikola',
+  };
   @override
   String get treeBoxesTitle => 'Potvrdni okviri uvijek vidljivi';
   @override

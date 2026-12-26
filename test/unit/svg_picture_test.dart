@@ -2,11 +2,13 @@
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/export/pdf_raster_support.dart';
 import 'package:niman/src/preview/svg/svg_drawing.dart';
+import 'package:niman/src/preview/svg/svg_slices.dart';
 import 'package:niman/src/preview/svg/svg_source.dart';
 import 'package:path/path.dart' as p;
 
@@ -27,8 +29,95 @@ Future<String> _at(ui.Image image, int x, int y) async {
   return pixel.toRadixString(16).padLeft(8, '0');
 }
 
+/// The pixels of [image].
+Future<List<int>> _pixels(ui.Image image) async =>
+    (await image.toByteData())!.buffer.asUint8List();
+
+List<String> _slices(String source, {int weight = 1}) =>
+    svgSlices(preparedSvgDocument(source), weight: weight);
+
+/// [slices] drawn one over the other, ten times as large.
+Future<ui.Image> _stacked(List<String> slices) async {
+  final recorder = ui.PictureRecorder();
+  final canvas = ui.Canvas(recorder);
+  late ui.Image last;
+  for (final slice in slices) {
+    last = await _drawn(slice, (own) => own * 10);
+    canvas.drawImage(last, ui.Offset.zero, ui.Paint());
+  }
+  return await recorder.endRecording().toImage(last.width, last.height);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  // The strings are markup: a space between two would be text in it.
+  // ignore_for_file: missing_whitespace_between_adjacent_strings
+  group('a large drawing in slices', () {
+    const a = '<rect width="20" height="20" fill="#ff0000"/>';
+    const b = '<rect x="5" y="5" width="20" height="10" fill="#0000ff"/>';
+    const c = '<circle cx="20" cy="10" r="8" fill="#00ff00"/>';
+
+    Future<void> same(String body, int slices) async {
+      final source = _svg(body);
+      final cut = _slices(source);
+      expect(cut, hasLength(slices), reason: body);
+      final stacked = await _pixels(await _stacked(cut));
+      final whole = await _pixels(await _drawn(source, (own) => own * 10));
+      expect(stacked, hasLength(whole.length));
+      var apart = 0;
+      for (var i = 0; i < whole.length; i++) {
+        apart = math.max(apart, (stacked[i] - whole[i]).abs());
+      }
+      // What is seen through is rounded once more for every slice.
+      expect(apart, lessThanOrEqualTo(2), reason: body);
+    }
+
+    test('comes to the same as the whole', () async {
+      await same('$a$b$c', 3);
+      // Groups inside of groups, with what they hand down.
+      await same(
+        '<g transform="translate(3 2)" fill="#abcdef">$a'
+        '<g stroke="#123456" opacity="1"><path d="M2 2h9v9z"/>$b</g></g>$c',
+        4,
+      );
+      // Definitions, wherever they stand, and a sheet: a slice draws as much
+      // as they weigh.
+      await same(
+        '<style>.x{fill:url(#fade)} .y{fill:#334455}</style>'
+        '<g><g><linearGradient id="fade"><stop stop-color="#ff0000"/>'
+        '<stop offset="1" stop-color="#0000ff"/></linearGradient></g>$a</g>'
+        '<defs><rect id="dot" width="4" height="4"/></defs>'
+        '<use xlink:href="#dot" x="30" fill="#ff00ff"/>'
+        '${'<rect class="y" x="8" y="8" width="9" height="9"/>' * 4}'
+        '<rect class="x" x="4" width="20" height="9"/>',
+        2,
+      );
+      // A colour that is seen through lies on what was drawn before it.
+      await same('$a<rect width="9" height="9" fill-opacity="0.5"/>', 2);
+    });
+
+    test('leaves whole a group that is one picture', () async {
+      await same('$a<g opacity="0.5">$b$c</g>', 2);
+      await same('$a<g style="fill:red;opacity:.5">$b$c</g>', 2);
+      await same('<style>.o{opacity:.5}</style>$a<g class="o">$b$c</g>', 2);
+      await same('<style>#o{opacity:.5}</style>$a<g id="o">$b$c</g>', 1);
+      await same(
+        '<mask id="m"><rect width="9" height="20" fill="#fff"/></mask>'
+        '$a<g mask="url(#m)">$b$c</g>',
+        2,
+      );
+    });
+
+    test('is not cut where a part would be missed', () async {
+      // What is drawn is repeated by something else.
+      await same('<g id="g">$a$b</g><use xlink:href="#g" x="9"/>', 1);
+      // The size is that of all that is drawn.
+      expect(_slices(_svg('$a$b', root: '')), hasLength(1));
+      // It is small.
+      expect(_slices(_svg('$a$b$c'), weight: 3), hasLength(1));
+    });
+  });
 
   group('the source', () {
     test('has the light colour of two, and the fallback of a variable', () {

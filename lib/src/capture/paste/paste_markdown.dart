@@ -5,6 +5,7 @@ library;
 
 import 'package:html/parser.dart' as html;
 import 'package:niman/src/capture/paste/clipboard_html.dart';
+import 'package:niman/src/core/text_work.dart';
 import 'package:niman/src/markdown/from_html/html_markdown.dart';
 import 'package:niman/src/markdown/text_escape.dart';
 
@@ -34,6 +35,14 @@ PasteChoice? choosePaste({ClipboardHtml? clip, String? plain}) {
   if (plain == null || plain.isEmpty) return null;
   return (text: plain, markdown: false, link: null);
 }
+
+/// [choosePaste] kept off the calling isolate for a long [clip]: a whole
+/// page selected and copied is tenths of a second of HTML.
+Future<PasteChoice?> chosenPaste({ClipboardHtml? clip, String? plain}) =>
+    overText(
+      clip?.html.length ?? 0,
+      () => choosePaste(clip: clip, plain: plain),
+    );
 
 /// [clip]'s HTML as Markdown, or null when it comes to no text.
 ///

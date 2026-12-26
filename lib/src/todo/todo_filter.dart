@@ -8,7 +8,7 @@
 library;
 
 import 'package:meta/meta.dart';
-import 'package:niman/src/core/calendar_days.dart';
+import 'package:niman/src/core/recurrence/recurrence_dates.dart';
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/todo_store.dart';
 
@@ -193,32 +193,21 @@ bool _matchesToken(TodoTask task, String token) {
 
 /// Whether [due] falls in [range] against [today] (day precision).
 bool _dueInRange(DateTime? due, DateTime today, TodoDueRange range) {
-  switch (range) {
-    case TodoDueRange.all:
-      return true;
-    case TodoDueRange.noDate:
-      return due == null;
-    case TodoDueRange.overdue:
-      return due != null && _day(due).isBefore(_day(today));
-    case TodoDueRange.today:
-      return due != null && _day(due) == _day(today);
-    case TodoDueRange.next7:
-      if (due == null) {
-        return false;
-      }
-      final day = _day(due);
-      final start = _day(today);
-      // Seven calendar days, not 168 hours: a span that holds a DST
-      // fall-back is an hour short of the seventh day, which would drop
-      // it from the window (#380). The day arithmetic below matches how
-      // the task dates themselves are written.
-      final end = addCalendarDays(start, 7);
-      return !day.isBefore(start) && !day.isAfter(end);
-  }
+  if (range == TodoDueRange.all) return true;
+  if (due == null) return range == TodoDueRange.noDate;
+  // Seven calendar days, not 168 hours: a span that holds a DST fall-back is
+  // an hour short of the seventh day, which would drop it from the window
+  // (#380). [daysBetween] counts in UTC, which also asks the system for no
+  // time zone: a local date built per comparison was most of the 290 ms the
+  // list of five thousand tasks took.
+  final days = daysBetween(today, due);
+  return switch (range) {
+    TodoDueRange.all || TodoDueRange.noDate => false,
+    TodoDueRange.overdue => days < 0,
+    TodoDueRange.today => days == 0,
+    TodoDueRange.next7 => days >= 0 && days <= 7,
+  };
 }
-
-/// Truncates [date] to day precision for due comparisons.
-DateTime _day(DateTime date) => DateTime(date.year, date.month, date.day);
 
 /// Compares two entries by [sort], deterministically (line index breaks
 /// every tie, since list sort is not stable).
@@ -261,7 +250,7 @@ int _compareDue(DateTime? a, DateTime? b) {
   if (b == null) {
     return -1;
   }
-  return _day(a).compareTo(_day(b));
+  return daysBetween(b, a);
 }
 
 /// Priority `(A)` first, tasks without a priority last.

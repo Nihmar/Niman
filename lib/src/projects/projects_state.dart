@@ -308,7 +308,7 @@ final class ProjectsState extends ChangeNotifier {
     if (book == null || ops == null) return null;
     try {
       final text = await ops.readNote(book.path);
-      return (path: book.path, manuscript: Manuscript.of(text));
+      return (path: book.path, manuscript: await readManuscript(text));
     } on Object {
       // Gone since the index was read: the next read has it so.
       return null;

@@ -128,17 +128,16 @@ final class _LintDockPaneState extends State<LintDockPane> {
 
   Future<void> _fix(_Check check, LintIssue issue) async {
     if (!_fresh(check)) return;
-    final rules = await _rules();
-    if (!mounted) return;
-    final tidied = formatMarkdown(check.text, rules: rules);
+    final tidied = await tidiedOffUi(check.text, await _rules());
+    if (!mounted || !_fresh(check)) return;
     _write(fixedIssue(check.text, issue, tidied: tidied), crlf: check.crlf);
   }
 
   Future<void> _fixAll(_Check check) async {
     if (!_fresh(check)) return;
-    final rules = await _rules();
-    if (!mounted) return;
-    _write(formatMarkdown(check.text, rules: rules), crlf: check.crlf);
+    final tidied = await tidiedOffUi(check.text, await _rules());
+    if (!mounted || !_fresh(check)) return;
+    _write(tidied, crlf: check.crlf);
   }
 
   @override

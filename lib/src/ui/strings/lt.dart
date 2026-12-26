@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class LithuanianStrings extends Strings {
@@ -3579,6 +3580,47 @@ final class LithuanianStrings extends Strings {
   String get movedMessage => 'Perkelta';
   @override
   String treeMarkedCount(int count) => 'Pažymėta: $count';
+  @override
+  String get holidaysTitle => 'Šventės';
+  @override
+  String get holidaysShownTitle => 'Švenčių puošmenos';
+  @override
+  String get holidaysShownSubtitle =>
+      'Piešinys pradžios lange per šventes, niekada pastabose';
+  @override
+  String get holidaysMotionTitle => 'Animacija';
+  @override
+  String get holidaysMotionSubtitle =>
+      'Kartą per dieną, trumpiau nei tris sekundes';
+  @override
+  String get holidaysDaysTitle => 'Dienos';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Iš pradžių tavo kalbos šventės, renkamos po vieną';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on iš $all';
+  @override
+  String get holidaysForEveryone => 'Visiems';
+  @override
+  String get holidaysForLanguage => 'Tavo kalbai';
+  @override
+  String get holidaysOthers => 'Kitos';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Naujieji metai',
+    Holiday.valentine => 'Valentino diena',
+    Holiday.easter => 'Velykos',
+    Holiday.bookDay => 'Knygos diena',
+    Holiday.halloween => 'Helovinas',
+    Holiday.christmas => 'Kalėdos',
+    Holiday.epiphany => 'Trys karaliai',
+    Holiday.lunarNewYear => 'Mėnulio Naujieji metai',
+    Holiday.carnival => 'Karnavalas',
+    Holiday.firstMarch => 'Kovo pirmoji (Mărțișor)',
+    Holiday.midsummer => 'Joninės',
+    Holiday.diwali => 'Divalis',
+    Holiday.saintNicholas => 'Šventasis Mikalojus',
+  };
   @override
   String get treeBoxesTitle => 'Žymimieji langeliai visada matomi';
   @override

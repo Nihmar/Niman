@@ -6,6 +6,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class JapaneseStrings extends Strings {
@@ -3249,6 +3250,44 @@ final class JapaneseStrings extends Strings {
   String get movedMessage => '移動しました';
   @override
   String treeMarkedCount(int count) => '選択中: $count';
+  @override
+  String get holidaysTitle => '祝祭日';
+  @override
+  String get holidaysShownTitle => '祝祭日の飾り';
+  @override
+  String get holidaysShownSubtitle => '祝祭日にホームへ絵を飾ります。ノートには表示しません';
+  @override
+  String get holidaysMotionTitle => 'アニメーション';
+  @override
+  String get holidaysMotionSubtitle => '1日1回、3秒未満';
+  @override
+  String get holidaysDaysTitle => '日';
+  @override
+  String get holidaysDaysSubtitle => '最初は使用言語に合わせた日です。1つずつ選べます';
+  @override
+  String holidaysDaysValue(int on, int all) => '$all件中$on件';
+  @override
+  String get holidaysForEveryone => 'すべての人';
+  @override
+  String get holidaysForLanguage => '使用言語';
+  @override
+  String get holidaysOthers => 'その他';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => '新年',
+    Holiday.valentine => 'バレンタインデー',
+    Holiday.easter => 'イースター',
+    Holiday.bookDay => '世界本の日',
+    Holiday.halloween => 'ハロウィン',
+    Holiday.christmas => 'クリスマス',
+    Holiday.epiphany => '公現祭',
+    Holiday.lunarNewYear => '旧正月',
+    Holiday.carnival => 'カーニバル',
+    Holiday.firstMarch => '3月1日(マルツィショール)',
+    Holiday.midsummer => '夏至祭',
+    Holiday.diwali => 'ディワリ',
+    Holiday.saintNicholas => '聖ニコラウスの日',
+  };
   @override
   String get treeBoxesTitle => 'チェックボックスを常に表示';
   @override

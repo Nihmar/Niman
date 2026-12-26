@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class GreekStrings extends Strings {
@@ -3683,6 +3684,47 @@ final class GreekStrings extends Strings {
   String get movedMessage => 'Μετακινήθηκαν';
   @override
   String treeMarkedCount(int count) => 'Επιλεγμένα: $count';
+  @override
+  String get holidaysTitle => 'Γιορτές';
+  @override
+  String get holidaysShownTitle => 'Γιορτινή διακόσμηση';
+  @override
+  String get holidaysShownSubtitle =>
+      'Ένα σχέδιο στην Αρχική τις γιορτές, ποτέ στις σημειώσεις';
+  @override
+  String get holidaysMotionTitle => 'Κίνηση';
+  @override
+  String get holidaysMotionSubtitle =>
+      'Μία φορά την ημέρα, λιγότερο από τρία δευτερόλεπτα';
+  @override
+  String get holidaysDaysTitle => 'Ημέρες';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Αρχικά αυτές της γλώσσας σου, για να τις επιλέξεις μία μία';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on από $all';
+  @override
+  String get holidaysForEveryone => 'Για όλους';
+  @override
+  String get holidaysForLanguage => 'Για τη γλώσσα σου';
+  @override
+  String get holidaysOthers => 'Άλλες';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Πρωτοχρονιά',
+    Holiday.valentine => 'Άγιος Βαλεντίνος',
+    Holiday.easter => 'Πάσχα',
+    Holiday.bookDay => 'Ημέρα Βιβλίου',
+    Holiday.halloween => 'Χάλογουιν',
+    Holiday.christmas => 'Χριστούγεννα',
+    Holiday.epiphany => 'Θεοφάνια',
+    Holiday.lunarNewYear => 'Σεληνιακή Πρωτοχρονιά',
+    Holiday.carnival => 'Απόκριες',
+    Holiday.firstMarch => 'Πρώτη Μαρτίου (Μάρτης)',
+    Holiday.midsummer => 'Μεσοκαλόκαιρο',
+    Holiday.diwali => 'Ντιβάλι',
+    Holiday.saintNicholas => 'Άγιος Νικόλαος',
+  };
   @override
   String get treeBoxesTitle => 'Πλαίσια επιλογής πάντα ορατά';
   @override

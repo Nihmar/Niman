@@ -197,6 +197,20 @@ final RegExp _leadingSpace = RegExp(r'^[ \t]+');
 /// [TodoTask.description]).
 final RegExp _trailingSpace = RegExp(r'[ \t]+$');
 
+/// Whether [line] is a completed task, as [parseTodoLine] reads it, without
+/// reading the rest of it.
+bool isCompletedTodoLine(String line) {
+  var at = 0;
+  while (at < line.length && _isBlank(line.codeUnitAt(at))) {
+    at++;
+  }
+  if (at == line.length || line.codeUnitAt(at) != 0x78) return false;
+  final next = at + 1 == line.length ? 0x20 : line.codeUnitAt(at + 1);
+  return _isBlank(next) || (next == 0x0D && at + 2 == line.length);
+}
+
+bool _isBlank(int char) => char == 0x20 || char == 0x09;
+
 /// Parses one todo.txt line (without its `\n` terminator).
 ///
 /// Never throws for malformed input: anything that is not a valid prefix

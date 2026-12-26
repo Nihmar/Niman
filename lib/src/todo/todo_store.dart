@@ -128,11 +128,7 @@ final class TodoStore implements TodoSource {
   /// a mix.
   @override
   Future<TodoSnapshot> load() async {
-    final bytes = await _readFiles(root);
-    final snapshot = TodoSnapshot(
-      todo: _parseLines(bytes[0]),
-      done: _parseLines(bytes[1]),
-    );
+    final snapshot = await _readSnapshot(root);
     _log.debug(
       'todo load: ${snapshot.todo.length} open, ${snapshot.done.length} done',
     );
@@ -184,7 +180,7 @@ final class TodoStore implements TodoSource {
         final archived = <String>[];
         var line = start;
         while (line < todo.length) {
-          if (parseTodoLine(todo[line]).completed) {
+          if (isCompletedTodoLine(todo[line])) {
             archived.add(todo.removeAt(line));
           } else {
             line++;
@@ -369,27 +365,37 @@ final class TodoStore implements TodoSource {
     bool allowCreate = false,
   }) {
     return _synchronized(() async {
-      final bytes = await _readFiles(root);
-      final todoFile = splitTodoFile(bytes[0]);
-      final doneFile = splitTodoFile(bytes[1]);
+      final (:todoFile, :doneFile) = await _readFiles(root);
       final todoLines = <String>[...todoFile.lines];
       final doneLines = <String>[...doneFile.lines];
       apply(todoLines, doneLines);
       // Unchanged files are left alone (no mtime churn for the watcher);
       // [ensureFiles] additionally creates missing files (first add).
-      if (!_sameLines(todoLines, todoFile.lines) ||
-          (ensureFiles && !todoFile.exists)) {
+      final next = await _prepared(
+        todoLines,
+        doneLines,
+        todoFile:
+            !_sameLines(todoLines, todoFile.lines) ||
+                (ensureFiles && !todoFile.exists)
+            ? todoFile
+            : null,
+        doneFile:
+            !_sameLines(doneLines, doneFile.lines) ||
+                (ensureFiles && !doneFile.exists)
+            ? doneFile
+            : null,
+      );
+      if (next.todo case final bytes?) {
         await _writeFile(
           todoFileName,
-          todoFile.copyWith(lines: todoLines),
+          bytes,
           allowCreate: ensureFiles || allowCreate,
         );
       }
-      if (!_sameLines(doneLines, doneFile.lines) ||
-          (ensureFiles && !doneFile.exists)) {
+      if (next.done case final bytes?) {
         await _writeFile(
           doneFileName,
-          doneFile.copyWith(lines: doneLines),
+          bytes,
           allowCreate: ensureFiles || allowCreate,
         );
       }
@@ -397,10 +403,7 @@ final class TodoStore implements TodoSource {
         'todo $op: open ${todoFile.lines.length}->${todoLines.length}, '
         'done ${doneFile.lines.length}->${doneLines.length}',
       );
-      return TodoSnapshot(
-        todo: _parseEntries(todoLines),
-        done: _parseEntries(doneLines),
-      );
+      return next.snapshot;
     });
   }
 
@@ -412,34 +415,19 @@ final class TodoStore implements TodoSource {
     return next;
   }
 
-  /// Reads both files' raw bytes off the UI isolate.
-  ///
-  /// Kept as its own method (no instance members referenced) so the
-  /// [Isolate.run] closure captures only the sendable path — the store
-  /// itself holds an unsendable future chain.
-  Future<List<Uint8List?>> _readFiles(String rootPath) {
-    return Isolate.run(() => readTodoFiles(rootPath));
-  }
-
-  /// Stats both files off the UI isolate (same capture rule as
-  /// [_readFiles]).
-  Future<List<int>> _probeFiles(String rootPath) {
-    return Isolate.run(() => probeTodoFiles(rootPath));
-  }
-
-  /// Atomically rewrites [name] with [file]'s lines. A missing file is
+  /// Atomically rewrites [name] with [bytes]. A missing file is
   /// only created with [allowCreate]; any other op hitting a missing
   /// file throws a [StateError].
   Future<void> _writeFile(
     String name,
-    TodoFileContent file, {
+    Uint8List bytes, {
     required bool allowCreate,
   }) async {
     final target = File(p.join(root, name));
     if (!allowCreate && !await target.exists()) {
       throw StateError('Missing todo file: "$name"');
     }
-    await writeFileAtomically(target, utf8.encode(joinTodoFile(file)));
+    await writeFileAtomically(target, bytes);
   }
 }
 
@@ -456,10 +444,50 @@ TodoFileProbe _fileProbe(int size, int mtimeUs) {
   );
 }
 
-/// Parses raw [bytes] (null = missing file) into snapshot entries.
-List<TodoEntry> _parseLines(Uint8List? bytes) {
-  return _parseEntries(splitTodoFile(bytes).lines);
-}
+// Everything below that reads, splits, parses or joins the files whole runs in
+// an isolate: `done.txt` only grows, and twenty thousand done tasks took 350 ms
+// of parsing at every reload and every check of a box. Each is a top-level
+// function, so its [Isolate.run] closure captures the sendable arguments
+// alone: the store itself holds an unsendable future chain.
+
+/// Reads both files and splits them into their lines.
+Future<({TodoFileContent todoFile, TodoFileContent doneFile})> _readFiles(
+  String root,
+) => Isolate.run(() {
+  final [todo, done] = readTodoFiles(root);
+  return (todoFile: splitTodoFile(todo), doneFile: splitTodoFile(done));
+});
+
+/// Reads both files and parses their tasks.
+Future<TodoSnapshot> _readSnapshot(String root) => Isolate.run(() {
+  final [todo, done] = readTodoFiles(root);
+  return _snapshotOf(splitTodoFile(todo).lines, splitTodoFile(done).lines);
+});
+
+/// The snapshot of the two files' new lines, and the bytes of each file that
+/// is to be written (the ones given; null for the others).
+Future<({TodoSnapshot snapshot, Uint8List? todo, Uint8List? done})> _prepared(
+  List<String> todoLines,
+  List<String> doneLines, {
+  required TodoFileContent? todoFile,
+  required TodoFileContent? doneFile,
+}) => Isolate.run(() {
+  Uint8List? bytesOf(TodoFileContent? file, List<String> lines) => file == null
+      ? null
+      : utf8.encode(joinTodoFile(file.copyWith(lines: lines)));
+  return (
+    snapshot: _snapshotOf(todoLines, doneLines),
+    todo: bytesOf(todoFile, todoLines),
+    done: bytesOf(doneFile, doneLines),
+  );
+});
+
+/// Stats both files.
+Future<List<int>> _probeFiles(String root) =>
+    Isolate.run(() => probeTodoFiles(root));
+
+TodoSnapshot _snapshotOf(List<String> todo, List<String> done) =>
+    TodoSnapshot(todo: _parseEntries(todo), done: _parseEntries(done));
 
 /// Parses content [lines] into snapshot entries with line indices.
 ///

@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/calendar/parser.dart';
 import 'package:niman/src/journal/journal_summary.dart';
-import 'package:niman/src/templates/engine.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/journal/journal_controller.dart';
 import 'package:niman/src/ui/journal/journal_day_actions.dart';
 import 'package:niman/src/ui/journal/journal_day_entry.dart';
@@ -289,9 +289,11 @@ final class _JournalDayPageState extends State<JournalDayPage> {
   Widget _title(BuildContext context, DateTime day) {
     final theme = Theme.of(context);
     final today = _journal.today;
-    final label = formatDateTime(
+    final label = dateText(
       day,
-      day.year == today.year ? 'dddd D MMMM' : 'dddd D MMMM YYYY',
+      weekday: true,
+      year: day.year != today.year,
+      long: true,
     );
     return Wrap(
       spacing: 12,

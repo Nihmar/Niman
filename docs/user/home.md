@@ -177,6 +177,45 @@ either editor: the device keeps its own copy of the Home, starting from
 the one on screen, and its changes stay there. **This library** goes back
 to the library's Home, after asking, and drops the device's copy.
 
+## Holidays
+
+On a holiday the Home wears a drawing: a string of lights at Christmas,
+bunting at New Year, bats and pumpkins at Halloween, eggs at Easter. It hangs
+from the top edge, beside the title on a wide window and in the bar on a phone.
+The four big ones — New Year, Easter, Halloween and Christmas — also have a
+scene along the bottom, after the last tile, and the same scene stands under
+the buttons of a pane with no note open, where there is room for it whole.
+
+The drawings never cover a tile, take no click and are not read out by a
+screen reader. Nothing is drawn in a note, a book, the tree or a whiteboard,
+nor while the Home is being edited. No file of the library changes.
+
+On a big holiday the drawing moves once a day, the first time the Home is on
+screen, for less than three seconds. It stands still if the system asks for
+reduced motion.
+
+| Day | When | In which languages, to begin with |
+| --- | --- | --- |
+| New Year | 31 December and 1 January | all |
+| Valentine's Day | 14 February | all |
+| Easter | Saturday to Monday, by the Orthodox calendar in Greek, Romanian, Bulgarian, Serbian, Macedonian, Ukrainian and Belarusian | all but Turkish, Bosnian, Hindi, Chinese and Japanese |
+| World Book Day | 23 April | all |
+| Halloween | 29 to 31 October | all |
+| Christmas | 18 to 26 December; 31 December to 8 January in Serbian and Macedonian; both in Belarusian | all but Turkish, Bosnian, Hindi and Chinese |
+| Epiphany | 5 and 6 January | Italian, Spanish, Catalan, Galician, Basque |
+| Lunar New Year | its eve and its day | Chinese |
+| Carnival | the six days to Shrove Tuesday | Italian, Spanish, Portuguese, Catalan, Galician, Basque, French, German, Dutch, Croatian, Slovenian, Hungarian |
+| First of March (Mărțișor) | 1 March | Romanian, Bulgarian, Macedonian |
+| Midsummer | 23 and 24 June; in Swedish and Finnish the Friday from 19 to 25 June and the day after | Swedish, Finnish, Norwegian, Danish, Estonian, Latvian, Lithuanian |
+| Diwali | its main day | Hindi |
+| Saint Nicholas | 6 December, or 5 December in Dutch and Czech | Dutch, Czech, German, Hungarian, Polish, Romanian, Slovak, Slovenian, Croatian, Ukrainian |
+
+The language is the app's own. Any day can be turned on or off, whatever the
+language, under **Settings → Look and reading → Holidays**, which also has the
+switch of all the decorations and the one of the animation. When two days meet,
+the one that falls on that very day wins. The dates of the Lunar New Year are
+known to Niman up to 2040 and those of Diwali up to 2035.
+
 ## Where it is kept
 
 The Home belongs to the library: `.niman/home.json`, one entry per tile,

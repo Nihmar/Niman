@@ -12,6 +12,7 @@ import 'package:niman/src/core/week_start.dart';
 // ignore_for_file: public_member_api_docs
 
 import 'package:niman/src/export/paper_size.dart';
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/transcription/transcription_model.dart';
 import 'package:niman/src/ui/strings/base.dart';
 import 'package:niman/src/ui/strings/be.dart';
@@ -1995,6 +1996,19 @@ final class AppStrings {
   static String get movedToTrash => _s.movedToTrash;
   static String get movedMessage => _s.movedMessage;
   static String treeMarkedCount(int count) => _s.treeMarkedCount(count);
+  static String get holidaysTitle => _s.holidaysTitle;
+  static String get holidaysShownTitle => _s.holidaysShownTitle;
+  static String get holidaysShownSubtitle => _s.holidaysShownSubtitle;
+  static String get holidaysMotionTitle => _s.holidaysMotionTitle;
+  static String get holidaysMotionSubtitle => _s.holidaysMotionSubtitle;
+  static String get holidaysDaysTitle => _s.holidaysDaysTitle;
+  static String get holidaysDaysSubtitle => _s.holidaysDaysSubtitle;
+  static String holidaysDaysValue(int on, int all) =>
+      _s.holidaysDaysValue(on, all);
+  static String get holidaysForEveryone => _s.holidaysForEveryone;
+  static String get holidaysForLanguage => _s.holidaysForLanguage;
+  static String get holidaysOthers => _s.holidaysOthers;
+  static String holidayName(Holiday holiday) => _s.holidayName(holiday);
   static String get treeBoxesTitle => _s.treeBoxesTitle;
   static String get treeBoxesSubtitle => _s.treeBoxesSubtitle;
   static String get selectRowAction => _s.selectRowAction;

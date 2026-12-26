@@ -3,7 +3,8 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/templates/engine.dart';
+import 'package:niman/src/ui/date_text.dart';
+import 'package:niman/src/ui/holidays/holiday_frieze.dart';
 import 'package:niman/src/ui/home/home_edit_dialogs.dart';
 import 'package:niman/src/ui/home/home_editing.dart';
 import 'package:niman/src/ui/home/home_scope_switch.dart';
@@ -11,7 +12,7 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Today, said under the title or beside it.
-String _today() => formatDateTime(DateTime.now(), 'dddd D MMMM');
+String _today() => dateText(DateTime.now(), weekday: true, long: true);
 
 /// Puts the default Home back, after asking.
 Future<void> _reset(BuildContext context, HomeEditing home) async {
@@ -29,6 +30,9 @@ final class HomeGridHeader extends StatelessWidget {
     super.key,
   });
 
+  /// The room over the header, to the pane's top edge.
+  static const double top = 8;
+
   /// The Home.
   final HomeEditing home;
 
@@ -44,61 +48,62 @@ final class HomeGridHeader extends StatelessWidget {
     final muted = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
+    // A Wrap, not a Row: the Home can be a pane on a wide window (#712), and
+    // the edit controls drop to a second line rather than run the header past
+    // a narrow pane's edge.
+    final line = Wrap(
+      spacing: 12,
+      runSpacing: 4,
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              editing ? AppStrings.homeEdit : AppStrings.tabHome,
+              style: theme.textTheme.titleLarge,
+            ),
+            const SizedBox(width: 12),
+            if (!editing) Text(_today(), style: muted),
+          ],
+        ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          alignment: WrapAlignment.end,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (editing) ...[
+              HomeScopeSwitch(editing: home),
+              TextButton(
+                key: const Key('home-reset'),
+                onPressed: () => _reset(context, home),
+                child: Text(AppStrings.homeReset),
+              ),
+              FilledButton.icon(
+                key: const Key('home-edit-done'),
+                onPressed: () => onEdit(false),
+                icon: const Icon(Icons.check),
+                label: Text(AppStrings.homeEditDone),
+              ),
+            ] else
+              TextButton.icon(
+                key: const Key('home-edit'),
+                onPressed: () => onEdit(true),
+                icon: const Icon(Icons.edit_outlined),
+                label: Text(AppStrings.homeEdit),
+              ),
+          ],
+        ),
+      ],
+    );
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // A Wrap, not a Row: the Home can be a pane on a wide window
-          // (#712), and the edit controls drop to a second line rather
-          // than run the header past a narrow pane's edge.
-          Wrap(
-            spacing: 12,
-            runSpacing: 4,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    editing ? AppStrings.homeEdit : AppStrings.tabHome,
-                    style: theme.textTheme.titleLarge,
-                  ),
-                  const SizedBox(width: 12),
-                  if (!editing) Text(_today(), style: muted),
-                ],
-              ),
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                alignment: WrapAlignment.end,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (editing) ...[
-                    HomeScopeSwitch(editing: home),
-                    TextButton(
-                      key: const Key('home-reset'),
-                      onPressed: () => _reset(context, home),
-                      child: Text(AppStrings.homeReset),
-                    ),
-                    FilledButton.icon(
-                      key: const Key('home-edit-done'),
-                      onPressed: () => onEdit(false),
-                      icon: const Icon(Icons.check),
-                      label: Text(AppStrings.homeEditDone),
-                    ),
-                  ] else
-                    TextButton.icon(
-                      key: const Key('home-edit'),
-                      onPressed: () => onEdit(true),
-                      icon: const Icon(Icons.edit_outlined),
-                      label: Text(AppStrings.homeEdit),
-                    ),
-                ],
-              ),
-            ],
-          ),
+          if (editing) line else HolidayTitleLine(above: top, child: line),
           if (editing) Text(AppStrings.homeGridHint, style: muted),
         ],
       ),

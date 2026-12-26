@@ -3,7 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/templates/engine.dart';
+import 'package:niman/src/ui/date_text.dart';
 
 /// A row that opens the day's entry when pressed.
 final class JournalColumnRow extends StatelessWidget {
@@ -48,7 +48,7 @@ final class JournalColumnRow extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final shape = BorderRadius.circular(radius);
-    final date = formatDateTime(day, 'ddd D MMM');
+    final date = dateText(day, weekday: true);
     final words = summary;
     return Semantics(
       button: true,

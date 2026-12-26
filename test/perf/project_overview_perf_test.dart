@@ -17,8 +17,10 @@ import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
+import 'stall_meter.dart';
 
 /// The notes of the library that are in no project.
 final int _scale =
@@ -30,7 +32,14 @@ const int _characters = 1000;
 void main() {
   test('the Overview of three thousand notes is read', () async {
     const barMs = 250;
-    final db = IndexDatabase(NativeDatabase.memory());
+    final dir = Directory.systemTemp.createTempSync('niman_overview');
+    addTearDown(() => dir.delete(recursive: true));
+    // Another isolate's, as the app's own is: what is left on this one is what
+    // the screen waits for.
+    const stallBarMs = 24;
+    final db = IndexDatabase(
+      NativeDatabase.createInBackground(File(p.join(dir.path, 'index.db'))),
+    );
     addTearDown(db.close);
     // The numbers from 0 to `count`, as a statement's source.
     String upTo(int count) =>
@@ -105,6 +114,7 @@ void main() {
     addTearDown(state.dispose);
 
     var best = 1 << 62;
+    final stalls = <int>[];
     late ProjectOverview overview;
     for (var round = 0; round < 5; round++) {
       // What a save does: everything read before is dropped.
@@ -116,6 +126,12 @@ void main() {
       );
       watch.stop();
       if (watch.elapsedMicroseconds < best) best = watch.elapsedMicroseconds;
+      await state.refresh();
+      stalls.add(
+        await longestStallOf(
+          () => readProjectOverview(state, state.projects.of('Book/Book.md')!),
+        ),
+      );
     }
     expect(overview.words, (_scenes - 5) * 900);
     expect(overview.chapters, hasLength(100));
@@ -127,5 +143,10 @@ void main() {
       '${best / 1000} ms (held to $held)',
     );
     expect(best / 1000, lessThan(held));
+    stalls.sort();
+    final stall = stalls[stalls.length ~/ 2] / 1000;
+    final heldStall = held ~/ barMs * stallBarMs;
+    print('it held the UI isolate for $stall ms (held to $heldStall)');
+    expect(stall, lessThan(heldStall));
   });
 }

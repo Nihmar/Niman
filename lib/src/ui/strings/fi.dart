@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class FinnishStrings extends Strings {
@@ -3572,6 +3573,46 @@ final class FinnishStrings extends Strings {
   String get movedMessage => 'Siirretty';
   @override
   String treeMarkedCount(int count) => 'Valittu: $count';
+  @override
+  String get holidaysTitle => 'Juhlapäivät';
+  @override
+  String get holidaysShownTitle => 'Juhlapäivien koristeet';
+  @override
+  String get holidaysShownSubtitle =>
+      'Piirros kotinäkymässä juhlapäivinä, ei koskaan muistiinpanoissa';
+  @override
+  String get holidaysMotionTitle => 'Animaatio';
+  @override
+  String get holidaysMotionSubtitle => 'Kerran päivässä, alle kolme sekuntia';
+  @override
+  String get holidaysDaysTitle => 'Päivät';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Aluksi oman kielesi päivät, valitse yksitellen';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on/$all';
+  @override
+  String get holidaysForEveryone => 'Kaikille';
+  @override
+  String get holidaysForLanguage => 'Omalle kielelle';
+  @override
+  String get holidaysOthers => 'Muut';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Uusivuosi',
+    Holiday.valentine => 'Ystävänpäivä',
+    Holiday.easter => 'Pääsiäinen',
+    Holiday.bookDay => 'Kirjan päivä',
+    Holiday.halloween => 'Halloween',
+    Holiday.christmas => 'Joulu',
+    Holiday.epiphany => 'Loppiainen',
+    Holiday.lunarNewYear => 'Kuun uusivuosi',
+    Holiday.carnival => 'Karnevaali',
+    Holiday.firstMarch => 'Maaliskuun ensimmäinen (Mărțișor)',
+    Holiday.midsummer => 'Juhannus',
+    Holiday.diwali => 'Diwali',
+    Holiday.saintNicholas => 'Pyhän Nikolauksen päivä',
+  };
   @override
   String get treeBoxesTitle => 'Valintaruudut aina näkyvissä';
   @override

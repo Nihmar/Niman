@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class BasqueStrings extends Strings {
@@ -3581,6 +3582,47 @@ final class BasqueStrings extends Strings {
   String get movedMessage => 'Mugituta';
   @override
   String treeMarkedCount(int count) => 'Hautatuta: $count';
+  @override
+  String get holidaysTitle => 'Jaiak';
+  @override
+  String get holidaysShownTitle => 'Jaietako apaingarriak';
+  @override
+  String get holidaysShownSubtitle =>
+      'Marrazki bat hasieran jai egunetan, inoiz ez oharretan';
+  @override
+  String get holidaysMotionTitle => 'Animazioa';
+  @override
+  String get holidaysMotionSubtitle =>
+      'Egunean behin, hiru segundo baino gutxiago';
+  @override
+  String get holidaysDaysTitle => 'Egunak';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Hasieran zure hizkuntzakoak, banan-banan aukeratzeko';
+  @override
+  String holidaysDaysValue(int on, int all) => '$all(e)tik $on';
+  @override
+  String get holidaysForEveryone => 'Guztientzat';
+  @override
+  String get holidaysForLanguage => 'Zure hizkuntzarako';
+  @override
+  String get holidaysOthers => 'Besteak';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Urteberria',
+    Holiday.valentine => 'San Valentin',
+    Holiday.easter => 'Pazkoa',
+    Holiday.bookDay => 'Liburuaren Eguna',
+    Holiday.halloween => 'Halloween',
+    Holiday.christmas => 'Gabonak',
+    Holiday.epiphany => 'Errege Eguna',
+    Holiday.lunarNewYear => 'Ilargi Urte Berria',
+    Holiday.carnival => 'Inauteriak',
+    Holiday.firstMarch => 'Martxoaren lehena (Mărțișor)',
+    Holiday.midsummer => 'Uda erdia',
+    Holiday.diwali => 'Diwali',
+    Holiday.saintNicholas => 'San Nikolas',
+  };
   @override
   String get treeBoxesTitle => 'Laukitxoak beti ikusgai';
   @override

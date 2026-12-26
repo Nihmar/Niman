@@ -85,6 +85,40 @@ void main() {
     expect(await ops.readNote('Unrelated.md'), 'Hi.\n');
   });
 
+  // Long enough that its links are read and rewritten in an isolate.
+  final long = List.filled(3000, 'A paragraph of the novel.').join('\n\n');
+
+  test('the links of a long note follow a heading and a name', () async {
+    await seed();
+    await ops.createNote(
+      parentPath: '',
+      name: 'Novel',
+      content: '$long\n\nSee [[Note#Details]] and [[Ref]].\n',
+    );
+    await ops.saveNote('Note.md', after);
+    await ops.writer.indexed;
+    final plan = await ops.planHeadingLinks(
+      'Note.md',
+      outlineOfText(before),
+      outlineOfText(after),
+    );
+    expect(plan!.paths, contains('Novel.md'));
+    await plan.apply();
+    await ops.writer.indexed;
+    expect(
+      await ops.readNote('Novel.md'),
+      '$long\n\nSee [[Note#More details]] and [[Ref]].\n',
+    );
+
+    await ops.rename('Ref.md', 'Source', confirmLinks: (_) async => true);
+    await ops.linkQuestion;
+    await ops.writer.indexed;
+    expect(
+      await ops.readNote('Novel.md'),
+      '$long\n\nSee [[Note#More details]] and [[Source]].\n',
+    );
+  });
+
   test('no plan when no heading was renamed or no link names one', () async {
     await seed();
     expect(

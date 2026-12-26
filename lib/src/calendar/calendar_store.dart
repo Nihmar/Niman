@@ -195,9 +195,7 @@ final class CalendarStore implements CalendarSource {
   /// Loads and parses the file (a missing file reads as empty).
   @override
   Future<CalendarSnapshot> load() async {
-    final bytes = await _isolateRead(root);
-    final file = splitCalendarFile(bytes);
-    final snapshot = calendarSnapshotOf(file);
+    final snapshot = await _isolateLoad(root);
     _log.debug('calendar load: ${snapshot.entries.length} lines');
     return snapshot;
   }
@@ -289,22 +287,17 @@ final class CalendarStore implements CalendarSource {
     String label,
     CalendarFileContent? Function(CalendarFileContent) splice,
   ) async {
-    final file = splitCalendarFile(await _isolateRead(root));
-    if (!file.validUtf8) {
+    final (:snapshot, :bytes) = await _isolateSplice(root, splice);
+    if (!snapshot.validUtf8) {
       // Shown, never written: a lossy decode would drop the bytes a write
       // did not mean to drop.
       throw StateError('$calendarFileName is not UTF-8');
     }
-    final next = splice(file);
-    if (next == null) {
+    if (bytes == null) {
       _log.warning('calendar $label: the file no longer holds it');
-      return calendarSnapshotOf(file);
+      return snapshot;
     }
-    await writeFileAtomically(
-      File(p.join(root, calendarFileName)),
-      encodeCalendarFile(next),
-    );
-    final snapshot = calendarSnapshotOf(next);
+    await writeFileAtomically(File(p.join(root, calendarFileName)), bytes);
     _log.info('calendar $label: written (${snapshot.entries.length} lines)');
     return snapshot;
   }
@@ -315,13 +308,29 @@ String _dayText(DateTime day) =>
     '${day.year}-${day.month.toString().padLeft(2, '0')}'
     '-${day.day.toString().padLeft(2, '0')}';
 
-/// Reads the file's bytes on the isolate it is called on: top-level and
-/// fully synchronous so it can be handed to [Isolate.run], capturing only
-/// the sendable [root]. Null = missing file.
-Future<Uint8List?> _isolateRead(String root) {
-  return Isolate.run(() => _readCalendarBytes(root));
-}
+/// Reads and parses the file in an isolate, ten years of days being 56 ms of
+/// parsing: a top-level function, so that the closure captures the sendable
+/// [root] alone. A missing file reads as empty.
+Future<CalendarSnapshot> _isolateLoad(String root) => Isolate.run(
+  () => calendarSnapshotOf(splitCalendarFile(_readCalendarBytes(root))),
+);
 
+/// Reads the file, applies [splice] to it and parses the outcome, all in an
+/// isolate. No bytes when there is nothing to write: the file is not UTF-8, or
+/// the splice found nothing to do.
+Future<({CalendarSnapshot snapshot, Uint8List? bytes})> _isolateSplice(
+  String root,
+  CalendarFileContent? Function(CalendarFileContent) splice,
+) => Isolate.run(() {
+  final file = splitCalendarFile(_readCalendarBytes(root));
+  final next = file.validUtf8 ? splice(file) : null;
+  return (
+    snapshot: calendarSnapshotOf(next ?? file),
+    bytes: next == null ? null : encodeCalendarFile(next),
+  );
+});
+
+/// Reads the file's bytes on the isolate it is called on. Null = missing file.
 Uint8List? _readCalendarBytes(String root) {
   final file = File(p.join(root, calendarFileName));
   return file.existsSync() ? file.readAsBytesSync() : null;

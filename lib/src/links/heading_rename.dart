@@ -27,6 +27,7 @@ library;
 
 import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/core/percent.dart';
+import 'package:niman/src/core/text_work.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/links/anchor.dart';
 import 'package:niman/src/links/link_definitions.dart';
@@ -70,6 +71,25 @@ List<HeadingRename> headingRenames(
   }
   return renames;
 }
+
+/// [rewriteHeadingLinks] of a note of any length: off the UI isolate for a
+/// long one.
+Future<String?> headingLinksRewritten(
+  String text, {
+  required List<OutlineEntry> outline,
+  required List<HeadingRename> renames,
+  required Set<(String, bool)> resolved,
+  required bool self,
+}) => overText(
+  text.length,
+  () => rewriteHeadingLinks(
+    text,
+    outline: outline,
+    renames: renames,
+    resolved: resolved,
+    self: self,
+  ),
+);
 
 /// [text], the text of a note that links to the renamed one, with the
 /// heading links that named a renamed heading rewritten; null when none did.

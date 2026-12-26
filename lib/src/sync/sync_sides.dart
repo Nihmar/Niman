@@ -231,13 +231,16 @@ final class SyncSides {
   /// for every other file, or when the file moved on already.
   Future<String?> _agreedStateText(String path, String sha) async {
     if (!libraryStateFiles.contains(path)) return null;
-    try {
-      final bytes = await File(p.join(root, path)).readAsBytes();
-      if (sha256.convert(bytes).toString() != sha) return null;
-      return utf8.decode(bytes, allowMalformed: true);
-    } on FileSystemException {
-      return null;
-    }
+    final file = p.join(root, path);
+    return await Isolate.run(() {
+      try {
+        final bytes = File(file).readAsBytesSync();
+        if (sha256.convert(bytes).toString() != sha) return null;
+        return utf8.decode(bytes, allowMalformed: true);
+      } on FileSystemException {
+        return null;
+      }
+    });
   }
 
   /// Runs [action], a skipped outcome when a side turned out to have

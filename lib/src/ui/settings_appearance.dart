@@ -10,6 +10,7 @@ import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/comic_labels.dart';
 import 'package:niman/src/ui/comic_look_sheet.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
+import 'package:niman/src/ui/holidays/holiday_settings.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
@@ -201,6 +202,7 @@ final class _SettingsAppearanceScreenState
                 ),
             ],
           ),
+          HolidaySettingsSection(controller: widget.controller),
           SettingsRowsSection(
             title: AppStrings.settingsSectionCalendars,
             scope: SettingsScope.library,

@@ -79,8 +79,10 @@ switch. The whole story is in [features.md](features.md).
 
 ### Look and reading
 
-**Settings → Look and reading** has four sections: **Interface** (the size of
+**Settings → Look and reading** has five sections: **Interface** (the size of
 the interface's text and, on a desktop, *Checkboxes always visible*),
+**Holidays** (the drawings the Home wears on a holiday, their animation and the
+days, see [Home](home.md#holidays); kept on the device, for every library),
 **Calendars** (the first day of the week, the one section that travels with the
 library), **Books** (*Book appearance*, and the time and the battery in full
 screen) and **Comics** (*Comic appearance*). See

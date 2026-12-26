@@ -90,7 +90,7 @@ KanbanBoard parseKanban(String text) {
   }
 
   for (var i = 0; i < contentLines; i++) {
-    final facts = LineFacts.of(doc.lineAt(i));
+    final facts = LineFacts.of(doc.blockLineAt(i));
     if (facts.isProtected) {
       if (i == frontmatterEnd && _isFrontmatter(doc, i)) frontmatterEnd = i + 1;
       if (cardFacts != null &&

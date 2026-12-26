@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class HungarianStrings extends Strings {
@@ -3553,6 +3554,47 @@ final class HungarianStrings extends Strings {
   String get movedMessage => 'Áthelyezve';
   @override
   String treeMarkedCount(int count) => 'Kijelölve: $count';
+  @override
+  String get holidaysTitle => 'Ünnepek';
+  @override
+  String get holidaysShownTitle => 'Ünnepi díszítés';
+  @override
+  String get holidaysShownSubtitle =>
+      'Egy rajz a kezdőlapon az ünnepeken, a jegyzetekben soha';
+  @override
+  String get holidaysMotionTitle => 'Animáció';
+  @override
+  String get holidaysMotionSubtitle =>
+      'Naponta egyszer, három másodpercnél rövidebben';
+  @override
+  String get holidaysDaysTitle => 'Napok';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Kezdetben a nyelvedhez tartozók, egyenként választhatók';
+  @override
+  String holidaysDaysValue(int on, int all) => '$all/$on';
+  @override
+  String get holidaysForEveryone => 'Mindenkinek';
+  @override
+  String get holidaysForLanguage => 'A nyelvedhez';
+  @override
+  String get holidaysOthers => 'Egyéb';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Újév',
+    Holiday.valentine => 'Valentin-nap',
+    Holiday.easter => 'Húsvét',
+    Holiday.bookDay => 'A könyv napja',
+    Holiday.halloween => 'Halloween',
+    Holiday.christmas => 'Karácsony',
+    Holiday.epiphany => 'Vízkereszt',
+    Holiday.lunarNewYear => 'Holdújév',
+    Holiday.carnival => 'Farsang',
+    Holiday.firstMarch => 'Március elseje (Mărțișor)',
+    Holiday.midsummer => 'Nyárközép',
+    Holiday.diwali => 'Díváli',
+    Holiday.saintNicholas => 'Mikulás',
+  };
   @override
   String get treeBoxesTitle => 'Jelölőnégyzetek mindig láthatók';
   @override

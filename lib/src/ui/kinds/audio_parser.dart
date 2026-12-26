@@ -54,8 +54,8 @@ bool isAudioTarget(String target) {
 List<AudioClip> parseAudioClips(String text) {
   final out = <AudioClip>[];
   final doc = HighlightDocument.fromText(text);
-  for (var i = 0; i < doc.lines.length; i++) {
-    final line = doc.lines[i];
+  for (var i = 0; i < doc.lineCount; i++) {
+    final line = doc.lineAt(i);
     for (final token in line.tokens) {
       if (token.kind == TokenKind.image) {
         final raw = line.text.substring(token.start, token.end);

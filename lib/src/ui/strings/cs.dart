@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class CzechStrings extends Strings {
@@ -3557,6 +3558,46 @@ final class CzechStrings extends Strings {
   String get movedMessage => 'Přesunuto';
   @override
   String treeMarkedCount(int count) => 'Vybráno: $count';
+  @override
+  String get holidaysTitle => 'Svátky';
+  @override
+  String get holidaysShownTitle => 'Sváteční výzdoba';
+  @override
+  String get holidaysShownSubtitle =>
+      'Kresba na domovské stránce o svátcích, nikdy v poznámkách';
+  @override
+  String get holidaysMotionTitle => 'Animace';
+  @override
+  String get holidaysMotionSubtitle => 'Jednou denně, méně než tři sekundy';
+  @override
+  String get holidaysDaysTitle => 'Dny';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Zpočátku ty z tvého jazyka, vybírej po jednom';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on z $all';
+  @override
+  String get holidaysForEveryone => 'Pro všechny';
+  @override
+  String get holidaysForLanguage => 'Pro tvůj jazyk';
+  @override
+  String get holidaysOthers => 'Ostatní';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Nový rok',
+    Holiday.valentine => 'Valentýn',
+    Holiday.easter => 'Velikonoce',
+    Holiday.bookDay => 'Světový den knihy',
+    Holiday.halloween => 'Halloween',
+    Holiday.christmas => 'Vánoce',
+    Holiday.epiphany => 'Tři králové',
+    Holiday.lunarNewYear => 'Lunární nový rok',
+    Holiday.carnival => 'Masopust',
+    Holiday.firstMarch => 'První březen (Mărțișor)',
+    Holiday.midsummer => 'Slunovrat',
+    Holiday.diwali => 'Díválí',
+    Holiday.saintNicholas => 'Mikuláš',
+  };
   @override
   String get treeBoxesTitle => 'Zaškrtávací políčka vždy viditelná';
   @override

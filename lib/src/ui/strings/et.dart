@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class EstonianStrings extends Strings {
@@ -3512,6 +3513,45 @@ final class EstonianStrings extends Strings {
   String get movedMessage => 'Liigutatud';
   @override
   String treeMarkedCount(int count) => 'Valitud: $count';
+  @override
+  String get holidaysTitle => 'Pühad';
+  @override
+  String get holidaysShownTitle => 'Pühade kaunistused';
+  @override
+  String get holidaysShownSubtitle =>
+      'Joonistus avalehel pühade ajal, mitte kunagi märkmetes';
+  @override
+  String get holidaysMotionTitle => 'Animatsioon';
+  @override
+  String get holidaysMotionSubtitle => 'Kord päevas, alla kolme sekundi';
+  @override
+  String get holidaysDaysTitle => 'Päevad';
+  @override
+  String get holidaysDaysSubtitle => 'Alguses sinu keele omad, vali ükshaaval';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on/$all';
+  @override
+  String get holidaysForEveryone => 'Kõigile';
+  @override
+  String get holidaysForLanguage => 'Sinu keelele';
+  @override
+  String get holidaysOthers => 'Muud';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Uusaasta',
+    Holiday.valentine => 'Valentinipäev',
+    Holiday.easter => 'Lihavõtted',
+    Holiday.bookDay => 'Raamatupäev',
+    Holiday.halloween => 'Halloween',
+    Holiday.christmas => 'Jõulud',
+    Holiday.epiphany => 'Kolmekuningapäev',
+    Holiday.lunarNewYear => 'Kuu-uusaasta',
+    Holiday.carnival => 'Karneval',
+    Holiday.firstMarch => 'Esimene märts (Mărțișor)',
+    Holiday.midsummer => 'Jaanipäev',
+    Holiday.diwali => 'Diwali',
+    Holiday.saintNicholas => 'Nigulapäev',
+  };
   @override
   String get treeBoxesTitle => 'Märkeruudud alati nähtaval';
   @override

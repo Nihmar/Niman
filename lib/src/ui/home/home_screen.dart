@@ -17,6 +17,8 @@ import 'package:niman/src/home/home_tile.dart';
 import 'package:niman/src/home/home_tile_feature.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_progress.dart';
+import 'package:niman/src/ui/holidays/holiday_decorations.dart';
+import 'package:niman/src/ui/holidays/holiday_scene.dart';
 import 'package:niman/src/ui/home/home_column.dart';
 import 'package:niman/src/ui/home/home_column_editor.dart';
 import 'package:niman/src/ui/home/home_edit_header.dart';
@@ -225,46 +227,75 @@ final class _HomeScreenState extends State<HomeScreen> {
         final editing = _editing.value;
         final floats =
             Scaffold.maybeOf(context)?.hasFloatingActionButton ?? false;
-        return SingleChildScrollView(
-          key: const Key('home-screen'),
-          padding: wide
-              ? const EdgeInsets.fromLTRB(20, 8, 20, 20)
-              // Under a phone's +, room to bring the last tile out from
-              // behind it: half a page wide, it could be all there.
-              : EdgeInsets.fromLTRB(12, 4, 12, floats ? 84 : 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (wide)
-                HomeGridHeader(
-                  home: home,
-                  editing: editing,
-                  onEdit: (on) => _editing.value = on,
-                )
-              else
-                HomeColumnHeader(
-                  home: home,
-                  editing: editing,
-                  onEdit: (on) => _editing.value = on,
-                ),
-              if (editing && wide)
-                HomeGridEditor(
-                  editing: home,
-                  controller: widget.host.controller,
-                  tile: tile,
-                )
-              else if (editing)
-                HomeColumnEditor(
-                  editing: home,
-                  controller: widget.host.controller,
-                  tile: tile,
-                )
-              else if (wide)
-                HomeGrid(layout: layout.settled(), tile: tile)
-              else
-                HomeColumn(layout: layout, tile: tile),
-            ],
-          ),
+        final tiles = Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (wide)
+              HomeGridHeader(
+                home: home,
+                editing: editing,
+                onEdit: (on) => _editing.value = on,
+              )
+            else
+              HomeColumnHeader(
+                home: home,
+                editing: editing,
+                onEdit: (on) => _editing.value = on,
+              ),
+            if (editing && wide)
+              HomeGridEditor(
+                editing: home,
+                controller: widget.host.controller,
+                tile: tile,
+              )
+            else if (editing)
+              HomeColumnEditor(
+                editing: home,
+                controller: widget.host.controller,
+                tile: tile,
+              )
+            else if (wide)
+              HomeGrid(layout: layout.settled(), tile: tile)
+            else
+              HomeColumn(layout: layout, tile: tile),
+          ],
+        );
+        return HolidayBuilder(
+          builder: (context, holiday) {
+            final scene = !editing && holiday != null && holiday.big
+                ? holiday
+                : null;
+            final content = Padding(
+              padding: wide
+                  ? const EdgeInsets.fromLTRB(20, HomeGridHeader.top, 20, 20)
+                  // Under a phone's +, room to bring the last tile out from
+                  // behind it: half a page wide, it could be all there. A
+                  // scene is that room.
+                  : EdgeInsets.fromLTRB(
+                      12,
+                      4,
+                      12,
+                      floats && scene == null ? 84 : 12,
+                    ),
+              child: tiles,
+            );
+            return SingleChildScrollView(
+              key: const Key('home-screen'),
+              child: scene == null
+                  ? content
+                  : ConstrainedBox(
+                      // On the pane's bottom edge when the tiles end above it.
+                      constraints: BoxConstraints(minHeight: box.maxHeight),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          content,
+                          HolidayScene(holiday: scene, moves: true),
+                        ],
+                      ),
+                    ),
+            );
+          },
         );
       },
     );

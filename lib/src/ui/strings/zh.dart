@@ -6,6 +6,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class ChineseStrings extends Strings {
@@ -3182,6 +3183,44 @@ final class ChineseStrings extends Strings {
   String get movedMessage => '已移动';
   @override
   String treeMarkedCount(int count) => '已选：$count';
+  @override
+  String get holidaysTitle => '节日';
+  @override
+  String get holidaysShownTitle => '节日装饰';
+  @override
+  String get holidaysShownSubtitle => '节日当天在主页显示一幅图画,绝不出现在笔记中';
+  @override
+  String get holidaysMotionTitle => '动画';
+  @override
+  String get holidaysMotionSubtitle => '每天一次,不到三秒';
+  @override
+  String get holidaysDaysTitle => '日子';
+  @override
+  String get holidaysDaysSubtitle => '起初为你的语言对应的节日,可逐个选择';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on/$all';
+  @override
+  String get holidaysForEveryone => '所有人';
+  @override
+  String get holidaysForLanguage => '你的语言';
+  @override
+  String get holidaysOthers => '其他';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => '元旦',
+    Holiday.valentine => '情人节',
+    Holiday.easter => '复活节',
+    Holiday.bookDay => '世界读书日',
+    Holiday.halloween => '万圣节',
+    Holiday.christmas => '圣诞节',
+    Holiday.epiphany => '主显节',
+    Holiday.lunarNewYear => '春节',
+    Holiday.carnival => '狂欢节',
+    Holiday.firstMarch => '三月一日(Mărțișor)',
+    Holiday.midsummer => '仲夏节',
+    Holiday.diwali => '排灯节',
+    Holiday.saintNicholas => '圣尼古拉节',
+  };
   @override
   String get treeBoxesTitle => '始终显示复选框';
   @override

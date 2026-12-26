@@ -50,6 +50,7 @@
 /// hold for every case they cover.
 library;
 
+import 'package:niman/src/core/text_work.dart';
 import 'package:niman/src/lint/fence_fixes.dart';
 import 'package:niman/src/lint/line_join.dart';
 import 'package:niman/src/lint/line_split.dart';
@@ -64,6 +65,11 @@ const String _newline = '\n';
 
 /// A heading's hashes, however they are spaced from the text.
 final RegExp _heading = RegExp(r'^(\s{0,3})(#{1,6})[ \t]*(\S.*)?$');
+
+/// [formatMarkdown] for a command on a note of any length: off the UI isolate
+/// when it is a long one, a novel being a tenth of a second.
+Future<String> tidiedOffUi(String source, Set<LintRule>? rules) =>
+    overText(source.length, () => formatMarkdown(source, rules: rules));
 
 /// Tidies [source]; an empty note stays empty.
 ///

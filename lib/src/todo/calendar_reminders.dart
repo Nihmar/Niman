@@ -23,9 +23,9 @@ import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/calendar/parser.dart';
 import 'package:niman/src/core/calendar_days.dart';
 import 'package:niman/src/core/recurrence/recurrence_dates.dart';
-import 'package:niman/src/templates/engine.dart';
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/todo_reminder.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// How many days ahead a repeating event's reminders are scheduled, today
@@ -53,15 +53,21 @@ Map<int, TodoReminder> calendarWantedReminders(
   final wanted = <int, TodoReminder>{};
   if (snapshot == null) return wanted;
   final earliest = now.subtract(reminderGrace);
+  final over = earliest.subtract(const Duration(days: 2));
   for (final entry in snapshot.entries) {
     final line = entry.line;
     final date = line.date;
     if (date == null || line.kind != CalendarLineKind.day) continue;
-    final anchor = dateOnly(date);
+    late final anchor = dateOnly(date);
     for (final event in line.events) {
       final time = _readReminder(event.reminder);
       if (time == null) continue;
       final recurrence = event.recurrence;
+      // Long rung, told before any date is built: ten years of a calendar
+      // hold thousands of them. Two days over, for a time given in UTC.
+      if (recurrence == null && time.date == null && date.isBefore(over)) {
+        continue;
+      }
       final identity = recurrence == null
           ? event.text
           : _withoutRuleBounds(event.text);
@@ -121,7 +127,7 @@ String _withoutRuleBounds(String text) =>
 /// The day the event sits on, and the time it says, as one line — what a
 /// notification reads under the event's own text.
 String _eventReminderBody(DateTime day, CalendarEvent event) {
-  final label = formatDateTime(day, 'ddd D MMM');
+  final label = dateText(day, weekday: true);
   final time = event.time?.raw;
   return time == null || time.isEmpty ? label : '$label · $time';
 }
