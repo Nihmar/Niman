@@ -136,7 +136,17 @@ final class _TrashScreenState extends State<TrashScreen> {
   Future<void> _restoreMarked() async {
     final ops = widget.controller.ops;
     if (ops == null || _marks.isEmpty) return;
-    await _actMarked(ops.restoreTrash);
+    await _actMarked((names) async {
+      final failed = <String, Object>{};
+      for (final name in names) {
+        try {
+          await ops.restoreTrash(name);
+        } on Object catch (error) {
+          failed[name] = error;
+        }
+      }
+      return failed;
+    });
   }
 
   /// Deletes every marked row for good, once asked.
@@ -162,21 +172,28 @@ final class _TrashScreenState extends State<TrashScreen> {
       ),
     );
     if (confirmed != true) return;
-    await _actMarked(ops.deleteTrashPermanently);
+    await _actMarked(ops.deleteAllTrash);
   }
 
-  Future<void> _actMarked(Future<void> Function(String name) action) async {
+  /// Runs [action] on the marked rows; it answers what stopped each of the
+  /// ones it could not do.
+  Future<void> _actMarked(
+    Future<Map<String, Object>> Function(List<String> names) action,
+  ) async {
     final names = _marks.names.toList();
     setState(() => _busy = true);
     var failed = 0;
-    for (final name in names) {
-      try {
-        await action(name);
-      } on Object catch (error) {
+    try {
+      final stopped = await action(names);
+      failed = stopped.length;
+      for (final MapEntry(key: name, value: error) in stopped.entries) {
         const AppLogger(name: 'trash')
             .error('restore or delete of "$name" failed: $error');
-        failed++;
       }
+    } on Object catch (error) {
+      const AppLogger(name: 'trash')
+          .error('restore or delete of the marked failed: $error');
+      failed = names.length;
     }
     try {
       await _load();

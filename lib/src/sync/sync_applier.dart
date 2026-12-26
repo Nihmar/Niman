@@ -16,7 +16,8 @@ import 'package:niman/src/sync/webdav/webdav_failure.dart';
 /// Uploads and downloads of distinct paths overlap, up to the pool's width;
 /// every other kind of step — a delete, a move, a conflict, a record — is a
 /// barrier that waits for everything in flight and runs alone, so the plan's
-/// order holds wherever it matters ([SyncStepPool]). A failure of one path
+/// order holds wherever it matters ([SyncStepPool]). Local deletes in a row
+/// are one step ([SyncStepRunner.applyGroup]). A failure of one path
 /// is recorded and the run goes on; a refused login, or no answer from a
 /// server that answers no other request either, ends the run, cancelling
 /// what is in flight.
@@ -48,17 +49,62 @@ final class SyncApplier {
   }) async {
     final total = plan.decisions.length;
     var started = 0;
-    final pool = SyncStepPool<SyncDecision>(
+    final pool = SyncStepPool<List<SyncDecision>>(
       concurrency: concurrency,
-      isParallel: _isTransfer,
-      keyOf: (d) => d.path,
+      isParallel: (group) => _isTransfer(group.first),
+      keyOf: (group) => group.first.path,
       // The others in flight stop where they are: the run is over.
       onFatal: (_) => c.transfers.cancel(),
     );
-    await pool.run(plan.decisions, (decision) {
-      onStep?.call(started++, total);
-      return _step(c, decision, pool);
+    await pool.run(_grouped(plan.decisions), (group) {
+      for (final _ in group) {
+        onStep?.call(started++, total);
+      }
+      return group.length == 1
+          ? _step(c, group.single, pool)
+          : _groupStep(c, group);
     });
+  }
+
+  /// The most decisions carried out together: a listing of the trash and a
+  /// write of the index for this many, and a run stopped after them.
+  static const _groupSize = 100;
+
+  /// [decisions] in their order, each on its own but for the ones in a row
+  /// that are carried out together ([SyncStepRunner.grouped]).
+  static Iterable<List<SyncDecision>> _grouped(
+    List<SyncDecision> decisions,
+  ) sync* {
+    var group = <SyncDecision>[];
+    for (final d in decisions) {
+      final joins =
+          group.isNotEmpty &&
+          group.length < _groupSize &&
+          group.first.kind == d.kind &&
+          SyncStepRunner.grouped.contains(d.kind);
+      if (!joins && group.isNotEmpty) {
+        yield group;
+        group = [];
+      }
+      group.add(d);
+    }
+    if (group.isNotEmpty) yield group;
+  }
+
+  /// [_step] for decisions carried out together.
+  Future<void> _groupStep(SyncRunContext c, List<SyncDecision> group) async {
+    final clock = Stopwatch()..start();
+    final outcomes = await steps.applyGroup(c, group);
+    for (final decision in group) {
+      switch (outcomes[decision.path]!) {
+        case final SyncStepOutcome outcome:
+          _settled(c, decision, outcome, clock);
+        case final FileSystemException e:
+          _failed(c, decision, 'local: ${e.message}');
+        case final error:
+          Error.throwWithStackTrace(error, StackTrace.current);
+      }
+    }
   }
 
   static bool _isTransfer(SyncDecision d) =>
@@ -71,32 +117,12 @@ final class SyncApplier {
   Future<void> _step(
     SyncRunContext c,
     SyncDecision decision,
-    SyncStepPool<SyncDecision> pool,
+    SyncStepPool<List<SyncDecision>> pool,
   ) async {
     final report = c.report;
     final clock = Stopwatch()..start();
     try {
-      final outcome = await steps.apply(c, decision);
-      switch (outcome) {
-        case SyncStepOutcome.done:
-          report.done.update(decision.kind, (n) => n + 1, ifAbsent: () => 1);
-          if (const {
-            SyncActionKind.download,
-            SyncActionKind.trashLocal,
-            SyncActionKind.moveLocal,
-          }.contains(decision.kind)) {
-            report.changedLocally.addAll([decision.path, ?decision.fromPath]);
-          }
-          _log.info('apply: $decision (${clock.elapsedMilliseconds} ms)');
-        case SyncStepOutcome.skipped:
-          report.skipped.add(decision.path);
-          _log.info(
-            'apply: skipped ${decision.kind.name} "${decision.path}": '
-            'a side changed during the run, decided again next time',
-          );
-        case SyncStepOutcome.conflict:
-          break;
-      }
+      _settled(c, decision, await steps.apply(c, decision), clock);
     } on WebDavAuthFailure {
       rethrow;
     } on WebDavRetryable catch (e) {
@@ -124,6 +150,36 @@ final class SyncApplier {
     } on SyncStepFailure catch (e) {
       if (pool.aborted) return;
       _failed(c, decision, e.message);
+    }
+  }
+
+  /// Records what became of [decision] in the run's report.
+  static void _settled(
+    SyncRunContext c,
+    SyncDecision decision,
+    SyncStepOutcome outcome,
+    Stopwatch clock,
+  ) {
+    final report = c.report;
+    switch (outcome) {
+      case SyncStepOutcome.done:
+        report.done.update(decision.kind, (n) => n + 1, ifAbsent: () => 1);
+        if (const {
+          SyncActionKind.download,
+          SyncActionKind.trashLocal,
+          SyncActionKind.moveLocal,
+        }.contains(decision.kind)) {
+          report.changedLocally.addAll([decision.path, ?decision.fromPath]);
+        }
+        _log.info('apply: $decision (${clock.elapsedMilliseconds} ms)');
+      case SyncStepOutcome.skipped:
+        report.skipped.add(decision.path);
+        _log.info(
+          'apply: skipped ${decision.kind.name} "${decision.path}": '
+          'a side changed during the run, decided again next time',
+        );
+      case SyncStepOutcome.conflict:
+        break;
     }
   }
 

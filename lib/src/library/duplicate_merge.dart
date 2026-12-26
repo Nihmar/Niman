@@ -340,7 +340,7 @@ final class _Merge {
     String? name;
     try {
       if (_toTrash) {
-        name = p.basename(await _of.trash.moveIntoTrash(path, isDir: false));
+        name = p.basename(await _of.trash.moveIntoTrash(path));
       } else {
         await File(_abs(path)).delete();
       }

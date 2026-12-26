@@ -22,17 +22,16 @@ Future<int> autoEmptyTrash(
 }) async {
   if (maxAgeDays <= 0) return 0;
   final cutoff = (now ?? DateTime.now()).subtract(Duration(days: maxAgeDays));
-  final items = await ops.trashItems();
-  var deleted = 0;
-  for (final item in items) {
-    if (!item.deletedAt.isBefore(cutoff)) continue;
-    try {
-      await ops.deleteTrashPermanently(item.name);
-      deleted++;
-    } on Object catch (error) {
-      _log.error('auto-empty kept "${item.name}": $error');
-    }
+  final old = [
+    for (final item in await ops.trashItems())
+      if (item.deletedAt.isBefore(cutoff)) item.name,
+  ];
+  if (old.isEmpty) return 0;
+  final kept = await ops.deleteAllTrash(old);
+  for (final MapEntry(key: name, value: error) in kept.entries) {
+    _log.error('auto-empty kept "$name": $error');
   }
+  final deleted = old.length - kept.length;
   if (deleted > 0) {
     _log.info('auto-empty: $deleted item(s) past $maxAgeDays days deleted');
   }

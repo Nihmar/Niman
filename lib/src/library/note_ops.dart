@@ -175,7 +175,7 @@ final class NoteOps implements NoteOperations {
     config: config,
     writer: writer,
     serialize: _synchronized,
-    moveIntoTrash: _trash.moveIntoTrash,
+    takeIntoTrash: _trash.takeIntoTrash,
     // A remote move carries the device-only state a local one does
     // (#713): the device Home and the home-screen widgets.
     carryOutside: carryOutside,
@@ -711,6 +711,10 @@ final class NoteOps implements NoteOperations {
   Future<void> delete(String path) =>
       _released(path, () => _trash.delete(path));
 
+  @override
+  Future<Map<String, Object>> deleteAll(List<String> paths) =>
+      holds.around(paths.map(_abs), () => _trash.deleteAll(paths));
+
   /// Keeps one of some identical files, its copies to the trash (#1582).
   late final DuplicateMerges _merges = DuplicateMerges(
     root: root,
@@ -783,8 +787,16 @@ final class NoteOps implements NoteOperations {
 
   /// Moves [path] into `.trash/` because the remote deleted it, whatever
   /// the trash toggle.
-  Future<void> syncTrash(String path) =>
-      _released(path, () => _syncWrites.trash(path));
+  Future<void> syncTrash(String path) async {
+    if ((await syncTrashAll([path])).values.firstOrNull case final error?) {
+      Error.throwWithStackTrace(error, StackTrace.current);
+    }
+  }
+
+  /// [syncTrash] for many paths at once: answers what stopped the ones that
+  /// did not go, by path.
+  Future<Map<String, Object>> syncTrashAll(List<String> paths) =>
+      holds.around(paths.map(_abs), () => _syncWrites.trashAll(paths));
 
   /// Renames the file at [from] to [to] because the remote renamed it;
   /// the history follows. Throws [FileSystemException] when [from] is gone
@@ -816,6 +828,10 @@ final class NoteOps implements NoteOperations {
   @override
   Future<void> deleteTrashPermanently(String trashName) =>
       _trash.deletePermanently(trashName);
+
+  @override
+  Future<Map<String, Object>> deleteAllTrash(List<String> trashNames) =>
+      _trash.deleteAllPermanently(trashNames);
 
   /// Deletes every entry in `.trash/`, not just the items Niman put
   /// there. Ends with an empty manifest.

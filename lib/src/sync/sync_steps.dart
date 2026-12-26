@@ -58,6 +58,12 @@ final class SyncStepRunner {
     sides: sides,
   );
 
+  /// The kinds whose decisions are carried out many at once ([applyGroup]).
+  static const Set<SyncActionKind> grouped = {
+    SyncActionKind.trashLocal,
+    SyncActionKind.dropRow,
+  };
+
   /// Carries out [d] within the run [c].
   Future<SyncStepOutcome> apply(SyncRunContext c, SyncDecision d) async {
     switch (d.kind) {
@@ -75,10 +81,10 @@ final class SyncStepRunner {
       case SyncActionKind.deleteRemote:
         return await _deleteRemote(c, d);
       case SyncActionKind.trashLocal:
-        return await _trashLocal(c, d);
       case SyncActionKind.dropRow:
-        await store.removeItems(root, [d.path]);
-        return SyncStepOutcome.done;
+        final outcome = (await applyGroup(c, [d]))[d.path]!;
+        if (outcome is SyncStepOutcome) return outcome;
+        Error.throwWithStackTrace(outcome, StackTrace.current);
       case SyncActionKind.record:
         return await _record(c, d);
       case SyncActionKind.conflict:
@@ -212,13 +218,33 @@ final class SyncStepRunner {
         return SyncStepOutcome.done;
       });
 
-  Future<SyncStepOutcome> _trashLocal(SyncRunContext c, SyncDecision d) =>
-      sides.guarded(() async {
-        await sides.localStillAsPlanned(c, d.path);
-        await ops.syncTrash(d.path);
-        await store.removeItems(root, [d.path]);
-        return SyncStepOutcome.done;
-      });
+  /// Carries out [group], decisions of one kind of [grouped], together: the
+  /// trash, the index and the store are written once for all of them, not once
+  /// each. Answers the outcome of each path, or the [FileSystemException] that
+  /// stopped it.
+  Future<Map<String, Object>> applyGroup(
+    SyncRunContext c,
+    List<SyncDecision> group,
+  ) async {
+    final outcomes = <String, Object>{};
+    for (final d in group) {
+      outcomes[d.path] = d.kind == SyncActionKind.dropRow
+          ? SyncStepOutcome.done
+          : await sides.guarded(() async {
+              await sides.localStillAsPlanned(c, d.path);
+              return SyncStepOutcome.done;
+            });
+    }
+    List<String> done() => [
+      for (final MapEntry(key: path, value: outcome) in outcomes.entries)
+        if (outcome == SyncStepOutcome.done) path,
+    ];
+    if (group.first.kind == SyncActionKind.trashLocal) {
+      outcomes.addAll(await ops.syncTrashAll(done()));
+    }
+    await store.removeItems(root, done());
+    return outcomes;
+  }
 
   Future<SyncStepOutcome> _record(SyncRunContext c, SyncDecision d) =>
       sides.guarded(() async {

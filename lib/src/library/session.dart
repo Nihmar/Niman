@@ -301,6 +301,11 @@ abstract interface class NoteOperations {
   /// Deletes [path] (into `.trash/` while the trash toggle is on).
   Future<void> delete(String path);
 
+  /// [delete] for each of [paths], none of them under another, in far fewer
+  /// steps than one each. One that will not go does not stop the others:
+  /// answers what stopped it, by path.
+  Future<Map<String, Object>> deleteAll(List<String> paths);
+
   /// Keeps the file at [kept], one of [group], and does away with the others,
   /// identical to it (#1582): every link and use of a copy, in the notes, the
   /// tasks, the calendar and the Home, is made to name the file kept, and only
@@ -472,6 +477,10 @@ abstract interface class NoteOperations {
 
   /// Permanently deletes the trash item [trashName].
   Future<void> deleteTrashPermanently(String trashName);
+
+  /// [deleteTrashPermanently] for each of [trashNames], at once: answers what
+  /// stopped the ones that did not go, by name.
+  Future<Map<String, Object>> deleteAllTrash(List<String> trashNames);
 
   /// Permanently deletes every managed trash item.
   Future<void> emptyTrash();

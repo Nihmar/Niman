@@ -8,9 +8,9 @@ import 'package:path/path.dart' as p;
 /// Where the items of a library's `.trash/` came from, by the name they have
 /// there: the file beside them that restores read.
 ///
-/// The file is rewritten whole and its folder listed at every delete, which
-/// in a trash nobody empties is the whole of what was ever deleted, so each
-/// call does it in one isolate.
+/// The file is rewritten whole and its folder listed at every call, which in a
+/// trash nobody empties is the whole of what was ever deleted: each call does
+/// it in one isolate, and many files are one call.
 final class TrashManifest {
   /// The manifest of the library at [root].
   const new(this.root);
@@ -29,22 +29,65 @@ final class TrashManifest {
     return Isolate.run(() => (manifest: _read(dir), held: _held(dir)));
   }
 
-  /// Writes that [name] was at [originalPath] until now.
-  Future<void> add(String name, String originalPath) => _change(
-    _dir,
-    (manifest) => manifest[name] = (
-      originalPath: originalPath,
-      deletedAt: DateTime.now(),
-    ),
-  );
+  /// Moves what is at [paths] (library-relative) into `.trash/`, each under a
+  /// name free there, and writes where it was; a [copy] leaves the files where
+  /// they are. All of it in one isolate, with the manifest written once.
+  Future<TrashTaken> take(List<String> paths, {bool copy = false}) {
+    final root = this.root;
+    return Isolate.run(() => _take(root, paths, copy: copy));
+  }
 
   /// Forgets [names].
   Future<void> remove(Iterable<String> names) {
     final gone = names.toList();
-    return _change(_dir, (manifest) => gone.forEach(manifest.remove));
+    final dir = _dir;
+    return Isolate.run(
+      () => _change(dir, (manifest) => gone.forEach(manifest.remove)),
+    );
   }
 
   String get _dir => p.join(root, '.trash');
+
+  static Future<TrashTaken> _take(
+    String root,
+    List<String> paths, {
+    required bool copy,
+  }) async {
+    final trash = Directory(p.join(root, '.trash'))
+      ..createSync(recursive: true);
+    final names = <String, String>{};
+    final failed = <String, Object>{};
+    for (final path in paths) {
+      try {
+        final abs = p.join(root, path);
+        final isDir = FileSystemEntity.isDirectorySync(abs);
+        final parts = splitFileName(p.basename(path));
+        final name = isDir
+            ? await trashDirName(trash, p.basename(path))
+            : await trashFileName(trash, parts.base, parts.ext);
+        final to = p.join(trash.path, name);
+        if (isDir) {
+          Directory(abs).renameSync(to);
+        } else if (copy) {
+          File(abs).copySync(to);
+        } else {
+          File(abs).renameSync(to);
+        }
+        names[path] = name;
+      } on Object catch (error) {
+        failed[path] = error;
+      }
+    }
+    final now = DateTime.now();
+    if (names.isNotEmpty) {
+      await _change(trash.path, (manifest) {
+        for (final MapEntry(key: path, value: name) in names.entries) {
+          manifest[name] = (originalPath: path, deletedAt: now);
+        }
+      });
+    }
+    return (names: names, failed: failed);
+  }
 
   /// Writes the manifest after [change], dropping entries whose item is no
   /// longer on disk so the file converges with `.trash/` even when something
@@ -52,7 +95,7 @@ final class TrashManifest {
   static Future<void> _change(
     String dir,
     void Function(Map<String, TrashEntry> manifest) change,
-  ) => Isolate.run(() async {
+  ) async {
     final manifest = _read(dir);
     change(manifest);
     Directory(dir).createSync(recursive: true);
@@ -69,7 +112,7 @@ final class TrashManifest {
       File(p.join(dir, fileName)),
       utf8.encode(payload),
     );
-  });
+  }
 
   static Map<String, bool> _held(String dir) {
     try {
@@ -115,3 +158,7 @@ final class TrashManifest {
 
 /// Where an item of the trash was, library-relative, and when it was deleted.
 typedef TrashEntry = ({String originalPath, DateTime deletedAt});
+
+/// What [TrashManifest.take] did with each path: the name it has in the trash,
+/// or what stopped it.
+typedef TrashTaken = ({Map<String, String> names, Map<String, Object> failed});

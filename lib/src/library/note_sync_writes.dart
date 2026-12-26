@@ -7,6 +7,7 @@ import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/library/device_home_carry.dart';
 import 'package:niman/src/library/note_op_seams.dart';
 import 'package:niman/src/library/note_writer.dart';
+import 'package:niman/src/library/trash_manifest.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
@@ -25,7 +26,7 @@ final class NoteSyncWrites {
     required this.config,
     required this.writer,
     required this.serialize,
-    required this.moveIntoTrash,
+    required this.takeIntoTrash,
     this.carryOutside,
   });
 
@@ -55,10 +56,8 @@ final class NoteSyncWrites {
   /// The op chain of the library's operations.
   final Serializer serialize;
 
-  /// Moves a path into `.trash/` and returns its absolute trash path,
-  /// inside the op chain.
-  final Future<String> Function(String path, {required bool isDir})
-  moveIntoTrash;
+  /// Moves paths into `.trash/`, inside the op chain.
+  final Future<TrashTaken> Function(List<String> paths) takeIntoTrash;
 
   /// What else, outside the library's own files, names a note by its path
   /// and has to follow a rename or a move (#506): the home-screen note
@@ -148,18 +147,21 @@ final class NoteSyncWrites {
     await writer.save(path, text, forced: HistoryReason.sync);
   }
 
-  /// Moves [path] into `.trash/` because the remote deleted it — always
+  /// Moves [paths] into `.trash/` because the remote deleted them — always
   /// the trash, whatever the trash toggle: a deletion that arrives from
-  /// another device must stay recoverable here.
-  Future<void> trash(String path) {
+  /// another device must stay recoverable here. Answers what stopped the ones
+  /// that did not go, by path; one that is not there has nothing to do.
+  Future<Map<String, Object>> trashAll(List<String> paths) {
     return serialize(() async {
-      final abs = _abs(path);
-      final type = await FileSystemEntity.type(abs);
-      if (type == FileSystemEntityType.notFound) return;
-      final isDir = type == FileSystemEntityType.directory;
-      _markSyncWrite(path);
-      final trashAbs = await moveIntoTrash(path, isDir: isDir);
-      await indexer.applyEvents(root, [abs, trashAbs]);
+      paths.forEach(_markSyncWrite);
+      final taken = await takeIntoTrash(paths);
+      await indexer.applyEvents(root, [
+        for (final path in taken.names.keys) _abs(path),
+      ]);
+      return {
+        for (final MapEntry(key: path, value: error) in taken.failed.entries)
+          if (error is! PathNotFoundException) path: error,
+      };
     });
   }
 

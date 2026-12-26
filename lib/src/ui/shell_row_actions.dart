@@ -12,6 +12,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/convert/convert_sources.dart' show ConvertPick;
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/note_relocation.dart';
 import 'package:niman/src/library/note_trash.dart';
@@ -507,6 +508,38 @@ final class ShellRowActions {
       rethrow;
     }
     return true;
+  }
+
+  /// [deleteOpen] for each of [paths], none under another, deleted together:
+  /// answers the ones that are gone. One whose text would not save, or that
+  /// will not go, stays and does not stop the others.
+  Future<List<String>> deleteAllOpen(
+    ScaffoldMessengerState messenger,
+    NoteOperations ops,
+    List<String> paths,
+  ) async {
+    final root = controller.root;
+    final tracker = unsaved;
+    final ready = <String>[];
+    for (final path in paths) {
+      if (!await _saveOpen(messenger, path)) continue;
+      if (root != null) await tracker?.discardUnder(p.join(root, path));
+      ready.add(path);
+    }
+    var failed = <String, Object>{};
+    try {
+      failed = await ops.deleteAll(ready);
+    } on Object catch (error) {
+      failed = {for (final path in ready) path: error};
+    }
+    for (final MapEntry(key: path, value: error) in failed.entries) {
+      const AppLogger(name: 'shell').error('could not delete "$path": $error');
+      if (root != null) tracker?.restoreUnder(p.join(root, path));
+    }
+    return [
+      for (final path in ready)
+        if (!failed.containsKey(path)) path,
+    ];
   }
 
   /// Has the open editors at or under the library-relative [path] write what

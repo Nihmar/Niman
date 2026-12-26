@@ -155,8 +155,27 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
     );
   }
 
-  /// Re-reads the queue and the scheduler's state into [status].
-  Future<void> _refreshQueue() async {
+  /// The read of the queue that goes on, and the one that waits for it.
+  Future<void>? _queueRead;
+  Future<void>? _queueReadNext;
+
+  /// Re-reads the queue and the scheduler's state into [status]. Asked for
+  /// while a read goes on, it is one read more after that one, however many
+  /// ask: a hint for each of a thousand files does not read a queue of a
+  /// thousand each time.
+  Future<void> _refreshQueue() => _queueReadNext ??= _refreshAfter(_queueRead);
+
+  Future<void> _refreshAfter(Future<void>? running) async {
+    try {
+      await running;
+    } on Object {
+      // Told to whoever asked for that one.
+    }
+    _queueReadNext = null;
+    await (_queueRead = _readQueue());
+  }
+
+  Future<void> _readQueue() async {
     if (_disposed) return;
     final pending = await store.pendingOps(root);
     final queueRetry = await store.nextRetryAt(root);

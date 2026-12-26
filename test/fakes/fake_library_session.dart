@@ -2303,6 +2303,29 @@ final class FakeLibrarySession
   }
 
   @override
+  Future<Map<String, Object>> deleteAll(List<String> paths) =>
+      _each(paths, delete);
+
+  @override
+  Future<Map<String, Object>> deleteAllTrash(List<String> trashNames) =>
+      _each(trashNames, deleteTrashPermanently);
+
+  static Future<Map<String, Object>> _each(
+    List<String> items,
+    Future<void> Function(String item) action,
+  ) async {
+    final failed = <String, Object>{};
+    for (final item in items) {
+      try {
+        await action(item);
+      } on Object catch (error) {
+        failed[item] = error;
+      }
+    }
+    return failed;
+  }
+
+  @override
   Future<void> replaceFile(String path, List<int> bytes) async {
     final row = _requireRow(path);
     if (_trashEnabled) {

@@ -273,19 +273,24 @@ final class NoteHistory {
 
   /// Removes the history of [path] (a note gone for good); [isDir] for a
   /// folder.
-  Future<void> deleted(String path, {required bool isDir}) async {
+  Future<void> deleted(String path, {required bool isDir}) =>
+      deletedAll([(path: path, isDir: isDir)]);
+
+  /// [deleted] for each of [items], in one isolate.
+  Future<void> deletedAll(List<({String path, bool isDir})> items) async {
+    if (items.isEmpty) return;
     final clock = Stopwatch()..start();
-    try {
-      final count = await _delete(root, path, isDir);
-      final unit = isDir ? 'note histories' : 'versions';
-      _log.info(
-        'delete "$path": $count $unit removed '
-        '(${clock.elapsedMilliseconds} ms)',
-      );
-    } on Object catch (e) {
-      _log.error('delete "$path" failed: $e');
+    final failed = await _delete(root, items);
+    for (final MapEntry(key: path, value: error) in failed.entries) {
+      _log.error('delete "$path" failed: $error');
     }
-    _sessions.remove(path);
+    _log.info(
+      'delete: the history of ${items.length - failed.length} item(s), '
+      '"${items.first.path}" first (${clock.elapsedMilliseconds} ms)',
+    );
+    for (final item in items) {
+      _sessions.remove(item.path);
+    }
   }
 
   // Isolate entries: static, so each closure carries only plain values.
@@ -333,10 +338,18 @@ final class NoteHistory {
             : moveNoteHistory(root, from, to),
       );
 
-  static Future<int> _delete(String root, String path, bool isDir) =>
-      Isolate.run(
-        () => isDir
-            ? deleteFolderHistory(root, path)
-            : deleteNoteHistory(root, path),
-      );
+  static Future<Map<String, String>> _delete(
+    String root,
+    List<({String path, bool isDir})> items,
+  ) => Isolate.run(() {
+    final failed = <String, String>{};
+    for (final (:path, :isDir) in items) {
+      try {
+        isDir ? deleteFolderHistory(root, path) : deleteNoteHistory(root, path);
+      } on Object catch (error) {
+        failed[path] = '$error';
+      }
+    }
+    return failed;
+  });
 }
