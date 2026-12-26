@@ -1,5 +1,6 @@
 import 'package:flutter/painting.dart';
 import 'package:highlight/highlight.dart' show Node, highlight;
+import 'package:niman/src/core/lru_cache.dart';
 import 'package:niman/src/preview/app_grammars.dart';
 
 /// A run of a code line's text and how it is coloured, its offsets the
@@ -22,8 +23,20 @@ final class CodeHighlighter {
   /// The flutter_highlight theme map for this highlighter.
   final Map<String, TextStyle> theme;
 
+  /// The last codes coloured, by what they were read as.
+  ///
+  /// Every key typed in `live` asks for the colours of each fence on the
+  /// screen again, and every build of the read view for its pieces': two
+  /// hundred lines of JavaScript are four milliseconds of grammar here, and
+  /// the text is nearly always the one read a moment ago.
+  static final LruCache<(String, String, Map<String, TextStyle>), TextSpan>
+  _read = LruCache(48);
+
   /// [code] as one span of coloured runs.
-  TextSpan format(String code) {
+  TextSpan format(String code) =>
+      _read[(language, code, theme)] ??= _format(code);
+
+  TextSpan _format(String code) {
     ensureAppGrammars();
     final trimmed = code.replaceAll(RegExp(r'\n$'), '');
     final language = this.language.toLowerCase();

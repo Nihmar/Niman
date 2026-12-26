@@ -13,6 +13,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/native.dart';
+import 'package:flutter/painting.dart' show TextStyle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/calendar/calendar_event_draft.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
@@ -27,6 +28,7 @@ import 'package:niman/src/links/link_moves.dart';
 import 'package:niman/src/links/rewrite.dart';
 import 'package:niman/src/markdown/note_framing.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
+import 'package:niman/src/preview/code_highlight.dart';
 import 'package:niman/src/sync/state_file_merge.dart';
 import 'package:niman/src/todo/calendar_reminders.dart';
 import 'package:niman/src/todo/todo_column_counts.dart';
@@ -325,6 +327,27 @@ void main() {
         self: true,
       );
       expect(next, isNull);
+    });
+  });
+
+  test('the code on the screen is coloured again at every key', () {
+    final fences = [
+      for (var fence = 0; fence < 4; fence++)
+        [
+          for (var i = 0; i < 50; i++)
+            'const value$i = compute($fence, "text $i", x => x * $i); // $i',
+        ].join('\n'),
+    ];
+    const palette = {'root': TextStyle()};
+    var typed = 0;
+    _held('the colours of four fences', 6, () {
+      typed++;
+      for (final (i, code) in fences.indexed) {
+        const CodeHighlighter(
+          language: 'javascript',
+          theme: palette,
+        ).lines(i == 0 ? '$code\n// ${'x' * typed}' : code);
+      }
     });
   });
 }
