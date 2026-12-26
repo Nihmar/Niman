@@ -409,7 +409,9 @@ the [updates](#updates), under a line that says the version installed.
 - **Changelog**: the full list of shipped versions, newest first. Each entry's
   bullets are Markdown, and their bold, code and links read as they would in a
   note. The same changelog appears as a dialog on the first launch after an
-  update, listing only what is new since the version you last saw.
+  update, listing only what is new since the version you last saw. Until
+  [projects](projects.md) are declared stable, that dialog opens with a notice
+  that how they work may still change.
 - **Version**: the version installed.
 
 **Diagnostics** holds the debug log switch (default on) and **Export debug

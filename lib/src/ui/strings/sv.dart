@@ -3851,6 +3851,11 @@ final class SwedishStrings extends Strings {
   @override
   String get changelogEmpty => 'Inga ändringsloggsposter tillgängliga';
   @override
+  String get changelogProjectsNotice =>
+      'Projekt är under intensiv utveckling: hur de fungerar kan fortfarande '
+      'ändras i kommande uppdateringar.';
+
+  @override
   String changelogWhatsNew(String version) => 'Nytt i version $version';
 
   // Note history (issues #13, #55, #67).

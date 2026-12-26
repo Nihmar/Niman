@@ -3865,6 +3865,11 @@ final class LithuanianStrings extends Strings {
   @override
   String get changelogEmpty => 'Pakeitimų žurnalo įrašų nėra';
   @override
+  String get changelogProjectsNotice =>
+      'Projektai intensyviai kuriami: jų veikimas būsimuose atnaujinimuose dar '
+      'gali keistis.';
+
+  @override
   String changelogWhatsNew(String version) => 'Naujienos versijoje $version';
 
   // Note history (issues #13, #55, #67).

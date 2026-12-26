@@ -3833,6 +3833,11 @@ final class HungarianStrings extends Strings {
   @override
   String get changelogEmpty => 'Nincs elérhető naplóbejegyzés';
   @override
+  String get changelogProjectsNotice =>
+      'A projektek intenzív fejlesztés alatt állnak: a működésük a következő '
+      'frissítésekben még változhat.';
+
+  @override
   String changelogWhatsNew(String version) =>
       'Újdonságok a(z) $version verzióban';
 

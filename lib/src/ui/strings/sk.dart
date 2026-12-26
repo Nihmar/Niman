@@ -3852,6 +3852,11 @@ final class SlovakStrings extends Strings {
   @override
   String get changelogEmpty => 'Záznamy changelogu nie sú dostupné';
   @override
+  String get changelogProjectsNotice =>
+      'Projekty sú v intenzívnom vývoji: ich fungovanie sa v ďalších '
+      'aktualizáciách ešte môže zmeniť.';
+
+  @override
   String changelogWhatsNew(String version) => 'Novinky vo verzii $version';
 
   // Note history (issues #13, #55, #67).

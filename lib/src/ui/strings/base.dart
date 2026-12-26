@@ -2106,6 +2106,7 @@ abstract base class Strings {
   String get versionTitle;
   String get changelogTitle;
   String get changelogEmpty;
+  String get changelogProjectsNotice;
   String changelogWhatsNew(String version);
 
   // Note history (issues #13, #55, #67).

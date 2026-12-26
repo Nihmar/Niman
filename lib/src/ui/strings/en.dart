@@ -3791,6 +3791,11 @@ final class EnglishStrings extends Strings {
   @override
   String get changelogEmpty => 'No changelog entries available';
   @override
+  String get changelogProjectsNotice =>
+      'Projects are under heavy development: how they work may still change in '
+      'future updates.';
+
+  @override
   String changelogWhatsNew(String version) => "What's new in $version";
 
   // Note history (issues #13, #55, #67).

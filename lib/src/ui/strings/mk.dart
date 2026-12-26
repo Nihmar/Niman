@@ -3868,6 +3868,11 @@ final class MacedonianStrings extends Strings {
   @override
   String get changelogEmpty => 'Нема достапни записи во дневникот';
   @override
+  String get changelogProjectsNotice =>
+      'Проектите се во интензивен развој: начинот на кој работат сè уште може '
+      'да се промени во следните ажурирања.';
+
+  @override
   String changelogWhatsNew(String version) => 'Ново во верзијата $version';
 
   // Note history (issues #13, #55, #67).

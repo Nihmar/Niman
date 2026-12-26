@@ -3888,6 +3888,11 @@ final class ItalianStrings extends Strings {
   @override
   String get changelogEmpty => 'Nessuna voce del registro disponibile';
   @override
+  String get changelogProjectsNotice =>
+      'La gestione dei progetti è in pieno sviluppo: il suo funzionamento può '
+      'ancora cambiare nei prossimi aggiornamenti.';
+
+  @override
   String changelogWhatsNew(String version) => 'Novità nella versione $version';
 
   // Note history (issues #13, #55, #67).

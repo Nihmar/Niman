@@ -3889,6 +3889,11 @@ final class UkrainianStrings extends Strings {
   @override
   String get changelogEmpty => 'Записи журналу змін недоступні';
   @override
+  String get changelogProjectsNotice =>
+      'Проєкти активно розробляються: їхня робота ще може змінитися в '
+      'наступних оновленнях.';
+
+  @override
   String changelogWhatsNew(String version) => 'Новини у версії $version';
 
   // Note history (issues #13, #55, #67).

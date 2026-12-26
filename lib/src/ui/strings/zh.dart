@@ -3429,6 +3429,11 @@ final class ChineseStrings extends Strings {
   @override
   String get changelogEmpty => '暂无更新日志内容';
   @override
+  String get changelogProjectsNotice =>
+      '项目功能正在密集开发中：'
+      '其工作方式在今后的更新中仍可能改变。';
+
+  @override
   String changelogWhatsNew(String version) => '$version 的新内容';
 
   // Note history (issues #13, #55, #67).

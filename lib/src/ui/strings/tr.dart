@@ -3769,6 +3769,11 @@ final class TurkishStrings extends Strings {
   @override
   String get changelogEmpty => 'Değişiklik geçmişi girişleri yok';
   @override
+  String get changelogProjectsNotice =>
+      'Projeler yoğun geliştirme aşamasında: çalışma biçimleri gelecek '
+      'güncellemelerde hâlâ değişebilir.';
+
+  @override
   String changelogWhatsNew(String version) => 'Sürüm $version yenilikleri';
 
   // Note history (issues #13, #55, #67).

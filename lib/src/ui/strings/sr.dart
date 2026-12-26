@@ -3880,6 +3880,11 @@ final class SerbianStrings extends Strings {
   @override
   String get changelogEmpty => 'Нема доступних записа у белешкама';
   @override
+  String get changelogProjectsNotice =>
+      'Пројекти су у интензивном развоју: начин на који раде још се може '
+      'променити у наредним ажурирањима.';
+
+  @override
   String changelogWhatsNew(String version) => 'Novo u verziji $version';
 
   // Note history (issues #13, #55, #67).

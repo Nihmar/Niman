@@ -3836,6 +3836,11 @@ final class CzechStrings extends Strings {
   @override
   String get changelogEmpty => 'Záznamy changelogu nejsou k dispozici';
   @override
+  String get changelogProjectsNotice =>
+      'Projekty jsou v intenzivním vývoji: jejich fungování se v dalších '
+      'aktualizacích ještě může změnit.';
+
+  @override
   String changelogWhatsNew(String version) => 'Novinky ve verzi $version';
 
   // Note history (issues #13, #55, #67).

@@ -3972,6 +3972,11 @@ final class GreekStrings extends Strings {
   @override
   String get changelogEmpty => 'Δεν υπάρχουν διαθέσιμες καταχωρίσεις';
   @override
+  String get changelogProjectsNotice =>
+      'Τα έργα βρίσκονται σε εντατική ανάπτυξη: ο τρόπος λειτουργίας τους '
+      'μπορεί ακόμα να αλλάξει σε επόμενες ενημερώσεις.';
+
+  @override
   String changelogWhatsNew(String version) => 'Νέα στην έκδοση $version';
 
   // Note history (issues #13, #55, #67).

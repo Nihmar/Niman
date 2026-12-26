@@ -3809,6 +3809,11 @@ final class DanishStrings extends Strings {
   @override
   String get changelogEmpty => 'Ingen ændringslogposter tilgængelige';
   @override
+  String get changelogProjectsNotice =>
+      'Projekter er under kraftig udvikling: måden, de fungerer på, kan stadig '
+      'ændre sig i kommende opdateringer.';
+
+  @override
   String changelogWhatsNew(String version) => 'Ny i version $version';
 
   // Note history (issues #13, #55, #67).

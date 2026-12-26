@@ -71,6 +71,8 @@ void main() {
 
     expect(find.byKey(const Key('changelog-update-dialog')), findsOne);
     expect(find.text("What's new in 1.2.3"), findsOne);
+    // At every update, until projects are declared stable.
+    expect(find.text(AppStrings.changelogProjectsNotice), findsOne);
     expect(find.text('1.2.3 · 2026-09-14'), findsOne);
     expect(find.text('Added'), findsOne);
     // The bullets are Markdown, drawn by the read view: **bold** and

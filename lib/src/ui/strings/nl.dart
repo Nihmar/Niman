@@ -3898,6 +3898,11 @@ final class DutchStrings extends Strings {
   @override
   String get changelogEmpty => 'Geen wijzigingen beschikbaar';
   @override
+  String get changelogProjectsNotice =>
+      'Projecten zijn volop in ontwikkeling: hoe ze werken kan in toekomstige '
+      'updates nog veranderen.';
+
+  @override
   String changelogWhatsNew(String version) => 'Nieuw in versie $version';
 
   // Note history (issues #13, #55, #67).

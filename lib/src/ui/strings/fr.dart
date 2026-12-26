@@ -3959,6 +3959,11 @@ final class FrenchStrings extends Strings {
   @override
   String get changelogEmpty => 'Aucune entrée du journal disponible';
   @override
+  String get changelogProjectsNotice =>
+      'Les projets sont en plein développement : leur fonctionnement peut '
+      'encore changer dans les prochaines mises à jour.';
+
+  @override
   String changelogWhatsNew(String version) =>
       'Nouveautés de la version $version';
 

@@ -3864,6 +3864,11 @@ final class BasqueStrings extends Strings {
   @override
   String get changelogEmpty => 'Ez dago aldaketa-sarerik';
   @override
+  String get changelogProjectsNotice =>
+      'Proiektuak garapen bizian daude: haien funtzionamendua oraindik alda '
+      'daiteke hurrengo eguneratzeetan.';
+
+  @override
   String changelogWhatsNew(String version) => 'Berria $version bertsioan';
 
   // Note history (issues #13, #55, #67).

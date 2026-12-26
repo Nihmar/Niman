@@ -3860,6 +3860,11 @@ final class GalicianStrings extends Strings {
   @override
   String get changelogEmpty => 'Non hai entradas de rexistro dispoñibles';
   @override
+  String get changelogProjectsNotice =>
+      'Os proxectos están en pleno desenvolvemento: o seu funcionamento aínda '
+      'pode cambiar nas próximas actualizacións.';
+
+  @override
   String changelogWhatsNew(String version) => 'Novidades na versión $version';
 
   // Note history (issues #13, #55, #67).

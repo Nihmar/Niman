@@ -3782,6 +3782,11 @@ final class EstonianStrings extends Strings {
   @override
   String get changelogEmpty => 'Muudatuste logis ei ole kirjeid';
   @override
+  String get changelogProjectsNotice =>
+      'Projektid on aktiivses arenduses: nende toimimine võib tulevastes '
+      'uuendustes veel muutuda.';
+
+  @override
   String changelogWhatsNew(String version) => 'Uut versioonis $version';
 
   // Note history (issues #13, #55, #67).

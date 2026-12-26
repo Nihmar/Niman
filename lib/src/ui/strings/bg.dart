@@ -3859,6 +3859,11 @@ final class BulgarianStrings extends Strings {
   @override
   String get changelogEmpty => 'Няма налични записи в дневника';
   @override
+  String get changelogProjectsNotice =>
+      'Проектите са в активна разработка: начинът им на работа все още може да '
+      'се промени в следващите обновявания.';
+
+  @override
   String changelogWhatsNew(String version) => 'Ново във версия $version';
 
   // Note history (issues #13, #55, #67).
