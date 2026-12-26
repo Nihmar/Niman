@@ -2319,6 +2319,33 @@ void main() {
       expect((await a.store.items(a.path)).keys.length, 12);
     });
 
+    test('deletes on the server overlap, four at most', () async {
+      for (var i = 0; i < 9; i++) {
+        a.write('d$i.md', 'file $i');
+      }
+      a.write('kept.md', 'kept');
+      await a.sync();
+      for (var i = 0; i < 9; i++) {
+        a.delete('d$i.md');
+      }
+      server
+        ..peakTransfers = 0
+        ..holdTransfers = const Duration(milliseconds: 150);
+
+      final report = await a.sync(
+        confirm: (plan, {required firstSync}) async => true,
+      );
+
+      expect(report.clean, isTrue, reason: report.summary());
+      expect(report.done[SyncActionKind.deleteRemote], 9);
+      expect(
+        server.peakTransfers,
+        inInclusiveRange(2, kSyncTransferConcurrency),
+      );
+      expect(server.exists('d8.md'), isFalse);
+      expect((await a.store.items(a.path)).keys, ['kept.md']);
+    });
+
     test('a pool of one is the serial run it replaces', () async {
       final serial = await device('serial', concurrency: 1);
       for (var i = 0; i < 6; i++) {

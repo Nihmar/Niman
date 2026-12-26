@@ -32,6 +32,7 @@ final class SyncStepPool<T> {
     required this.concurrency,
     required this.isParallel,
     required this.keyOf,
+    this.laneOf,
     this.onFatal,
   }) : assert(concurrency >= 1, 'a pool needs at least one slot');
 
@@ -43,6 +44,11 @@ final class SyncStepPool<T> {
 
   /// What a parallel step works on.
   final Object Function(T step) keyOf;
+
+  /// Which kind of work a parallel step is, when they are of more than one:
+  /// steps of two lanes never overlap, so the plan's order holds between them.
+  /// One lane for all when null.
+  final Object Function(T step)? laneOf;
 
   /// Called once, with the first fatal error, before the steps in flight are
   /// waited for.
@@ -87,9 +93,14 @@ final class SyncStepPool<T> {
       }
     }
 
+    Object? lane;
     for (final step in steps) {
       if (aborted) break;
       if (isParallel(step)) {
+        final its = laneOf?.call(step);
+        if (its != lane) await settle();
+        if (aborted) break;
+        lane = its;
         final key = keyOf(step);
         while (!aborted &&
             (running.length >= concurrency || keys.contains(key))) {
