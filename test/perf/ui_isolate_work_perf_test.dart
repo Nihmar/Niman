@@ -9,6 +9,7 @@
 // asserted by a run that asks for it: `NIMAN_PERF=1 flutter test
 // test/perf/ui_isolate_work_perf_test.dart`.
 // ignore_for_file: avoid_print
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -18,6 +19,7 @@ import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/core/recurrence/recurrence_dates.dart';
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/library/trash_manifest.dart';
 import 'package:niman/src/markdown/note_framing.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/todo/calendar_reminders.dart';
@@ -220,5 +222,33 @@ void main() {
     await _heldStall('the paths under a folder', 12, () async {
       expect(await dao.filePathsUnder('Big'), hasLength(20000));
     });
+  });
+
+  test('a note goes to a trash of twenty thousand', () async {
+    final root = await Directory.systemTemp.createTemp('niman_trash_perf_');
+    addTearDown(() => root.delete(recursive: true));
+    final trash = await Directory(p.join(root.path, '.trash')).create();
+    for (var i = 0; i < 20000; i++) {
+      File(p.join(trash.path, 'Note $i.md')).createSync();
+    }
+    await File(p.join(trash.path, TrashManifest.fileName)).writeAsString(
+      jsonEncode({
+        for (var i = 0; i < 20000; i++)
+          'Note $i.md': {
+            'originalPath': 'Folder ${i % 100}/Note $i.md',
+            'deletedAt': 1577836800000 + i,
+          },
+      }),
+    );
+    final manifest = TrashManifest(root.path);
+    await _heldStall(
+      'the manifest of a delete',
+      8,
+      () => manifest.add('Note 7.md', 'Elsewhere/Note 7.md'),
+    );
+    final (manifest: kept, :held) = await manifest.state();
+    expect(kept, hasLength(20000));
+    expect(held, hasLength(20001));
+    expect(kept['Note 7.md']!.originalPath, 'Elsewhere/Note 7.md');
   });
 }

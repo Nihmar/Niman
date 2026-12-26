@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:niman/src/core/files.dart';
@@ -8,6 +7,7 @@ import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/library/file_changed_on_disk.dart';
 import 'package:niman/src/library/note_op_seams.dart';
+import 'package:niman/src/library/trash_manifest.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:path/path.dart' as p;
 
@@ -49,7 +49,7 @@ final class NoteTrash {
   });
 
   /// The name of the trash manifest inside `.trash/`.
-  static const manifestFileName = '.niman-trash.json';
+  static const String manifestFileName = TrashManifest.fileName;
 
   /// Absolute path of the library root.
   final String root;
@@ -74,6 +74,8 @@ final class NoteTrash {
 
   /// The absolute path for library-relative [rel] ('' = root).
   String _abs(String rel) => p.join(root, rel);
+
+  late final TrashManifest _manifest = TrashManifest(root);
 
   /// Deletes [path]: into `.trash/` when the trash toggle is on, hard
   /// delete otherwise.
@@ -178,15 +180,14 @@ final class NoteTrash {
     } else {
       await File(_abs(path)).rename(trashAbs);
     }
-    await _manifestAdd(trashDir, target, path);
+    await _manifest.add(target, path);
     return trashAbs;
   }
 
   /// Lists the managed trash items (manifest-backed), in deletion order.
   Future<List<TrashItem>> items() {
     return serialize(() async {
-      final manifest = await _readManifest();
-      final held = await _trashEntries();
+      final (:manifest, :held) = await _manifest.state();
       return [
         for (final entry in manifest.entries)
           if (held.containsKey(entry.key))
@@ -208,8 +209,7 @@ final class NoteTrash {
   /// timestamp and would survive the restore.
   Future<Note> restore(String trashName) {
     return serialize(() async {
-      final manifest = await _readManifest();
-      final entry = manifest[trashName];
+      final entry = (await _manifest.state()).manifest[trashName];
       if (entry == null) {
         throw StateError('Not a managed trash item: "$trashName"');
       }
@@ -233,8 +233,7 @@ final class NoteTrash {
       } else {
         await File(trashAbs).rename(_abs(newRel));
       }
-      manifest.remove(trashName);
-      await _writeManifest(manifest);
+      await _manifest.remove([trashName]);
       hint(newRel, SyncOpKind.changed);
       // The history stayed at the original path while the item was in the
       // trash; it follows only when the item came back somewhere else.
@@ -247,8 +246,7 @@ final class NoteTrash {
   /// Permanently deletes the trash item [trashName] (no restore possible).
   Future<void> deletePermanently(String trashName) {
     return serialize(() async {
-      final manifest = await _readManifest();
-      final entry = manifest.remove(trashName);
+      final entry = (await _manifest.state()).manifest[trashName];
       if (entry == null) {
         throw StateError('Not a managed trash item: "$trashName"');
       }
@@ -259,7 +257,7 @@ final class NoteTrash {
       } else if (await File(trashAbs).exists()) {
         await File(trashAbs).delete();
       }
-      await _writeManifest(manifest);
+      await _manifest.remove([trashName]);
       await _dropTrashedHistory(entry.originalPath, isDir: isDir);
     });
   }
@@ -270,11 +268,11 @@ final class NoteTrash {
   /// manifest.
   Future<void> empty() {
     return serialize(() async {
-      final held = await _trashEntries();
+      final (:manifest, :held) = await _manifest.state();
       // Read before the items go: the manifest is what knows where each
       // one came from, and so whose history is now orphaned.
       final origins = [
-        for (final entry in (await _readManifest()).entries)
+        for (final entry in manifest.entries)
           (entry.value.originalPath, held[entry.key] ?? false),
       ];
       for (final MapEntry(key: name, value: isDir) in held.entries) {
@@ -285,7 +283,7 @@ final class NoteTrash {
           await File(abs).delete();
         }
       }
-      await _writeManifest(<String, _ManifestEntry>{});
+      await _manifest.remove(manifest.keys);
       for (final (originalPath, isDir) in origins) {
         await _dropTrashedHistory(originalPath, isDir: isDir);
       }
@@ -305,115 +303,4 @@ final class NoteTrash {
     }
     await history.deleted(originalPath, isDir: isDir);
   }
-
-  /// What `.trash/` holds: each entry's name, and whether it is a folder.
-  ///
-  /// One asynchronous listing, where the manifest's upkeep used to stat
-  /// every item it names, twice, on the UI isolate — on every delete, so a
-  /// trash of a thousand items cost two thousand FUSE round trips a delete
-  /// on Android (#1143).
-  Future<Map<String, bool>> _trashEntries() async {
-    final dir = Directory(_abs('.trash'));
-    try {
-      return {
-        await for (final entry in dir.list())
-          p.basename(entry.path): entry is Directory,
-      };
-    } on PathNotFoundException {
-      return const {};
-    }
-  }
-
-  // -- manifest --------------------------------------------------------
-
-  /// Reads the trash manifest, surviving a torn or partially corrupt file:
-  /// a whole file that is not a JSON object yields an empty manifest, and
-  /// individual entries that do not decode are skipped, so one bad entry
-  /// can never take the trash screen down.
-  Future<Map<String, _ManifestEntry>> _readManifest() async {
-    final file = File(_abs('.trash/$manifestFileName'));
-    final String raw;
-    try {
-      raw = await file.readAsString();
-    } on PathNotFoundException {
-      return <String, _ManifestEntry>{};
-    }
-    if (raw.trim().isEmpty) return <String, _ManifestEntry>{};
-    Object? decoded;
-    try {
-      decoded = jsonDecode(raw);
-    } on FormatException {
-      return <String, _ManifestEntry>{};
-    }
-    if (decoded is! Map) return <String, _ManifestEntry>{};
-    final manifest = <String, _ManifestEntry>{};
-    for (final entry in decoded.entries) {
-      final name = entry.key;
-      if (name is! String) continue;
-      final parsed = _parseManifestEntry(entry.value);
-      if (parsed != null) manifest[name] = parsed;
-    }
-    return manifest;
-  }
-
-  static _ManifestEntry? _parseManifestEntry(Object? json) {
-    if (json is! Map) return null;
-    final originalPath = json['originalPath'];
-    final deletedAt = json['deletedAt'];
-    if (originalPath is! String || deletedAt is! int) return null;
-    return _ManifestEntry(
-      originalPath: originalPath,
-      deletedAt: DateTime.fromMillisecondsSinceEpoch(deletedAt),
-    );
-  }
-
-  /// Writes the manifest, dropping entries whose item is no longer on disk
-  /// so the file converges with `.trash/` even when something removed an
-  /// item without going through the ops.
-  Future<void> _writeManifest(Map<String, _ManifestEntry> manifest) async {
-    await Directory(_abs('.trash')).create(recursive: true);
-    final held = await _trashEntries();
-    final kept = {
-      for (final entry in manifest.entries)
-        if (held.containsKey(entry.key)) entry.key: entry.value,
-    };
-    final payload = jsonEncode({
-      for (final entry in kept.entries) entry.key: entry.value.toJson(),
-    });
-    await writeFileAtomically(
-      File(_abs('.trash/$manifestFileName')),
-      utf8.encode(payload),
-    );
-  }
-
-  Future<void> _manifestAdd(
-    Directory trashDir,
-    String name,
-    String originalPath,
-  ) async {
-    final manifest = await _readManifest();
-    manifest[name] = _ManifestEntry(
-      originalPath: originalPath,
-      deletedAt: DateTime.now(),
-    );
-    await _writeManifest(manifest);
-  }
-}
-
-/// One manifest entry: where a trash item came from.
-final class _ManifestEntry {
-  /// Creates a manifest entry.
-  const new({required this.originalPath, required this.deletedAt});
-
-  /// Library-relative path before the delete.
-  final String originalPath;
-
-  /// When the item was deleted.
-  final DateTime deletedAt;
-
-  /// Serializes the entry for the manifest file.
-  Map<String, dynamic> toJson() => <String, dynamic>{
-    'originalPath': originalPath,
-    'deletedAt': deletedAt.millisecondsSinceEpoch,
-  };
 }
