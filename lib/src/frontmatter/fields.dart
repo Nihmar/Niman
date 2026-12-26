@@ -100,6 +100,9 @@ final class FieldRepo implements FieldSource {
 
   final IndexDatabase _db;
 
+  /// The notes [typedNotes] reads the fields of at once.
+  static const int _fieldNotes = 500;
+
   @override
   Future<List<Note>> pinnedNotes() => pinnedQuery().get();
 
@@ -151,8 +154,6 @@ final class FieldRepo implements FieldSource {
     final notes = _db.notes;
     final fields = _db.frontmatterFields;
     final types_ = _db.alias(fields, 'types');
-    // Left to the primary key's own order the values of a list would come
-    // sorted: the rows are written in the order the note has them.
     final rows =
         await (_db.select(notes).join([
                 innerJoin(
@@ -161,25 +162,34 @@ final class FieldRepo implements FieldSource {
                       types_.key.equals('type') &
                       types_.value.isIn(types),
                 ),
-                innerJoin(fields, fields.noteId.equalsExp(notes.id)),
               ])
               ..where(_under(notes.path, folder))
-              ..orderBy([
-                OrderingTerm.asc(notes.path),
-                OrderingTerm.asc(fields.rowId),
-              ]))
+              ..orderBy([OrderingTerm.asc(notes.path)]))
             .get();
+    final held = <int, Map<String, List<String>>>{};
     final out = <TypedNote>[];
-    var held = <String, List<String>>{};
     for (final row in rows) {
       final note = row.readTable(notes);
-      if (out.isEmpty || out.last.row.id != note.id) {
-        held = {};
-        final type = row.readTable(types_).value.trim().toLowerCase();
-        out.add(TypedNote(row: note, type: type, fields: held));
+      // A note with two of the types is still one note.
+      if (held.containsKey(note.id)) continue;
+      final type = row.readTable(types_).value.trim().toLowerCase();
+      out.add(TypedNote(row: note, type: type, fields: held[note.id] = {}));
+    }
+    // Apart from the notes, and some notes at a time: a join with every field
+    // carried the whole row of its note beside each one, and a project of
+    // three thousand notes held the screen for the time to read them all.
+    final ids = held.keys.toList(growable: false);
+    for (var at = 0; at < ids.length; at += _fieldNotes) {
+      // Left to the primary key's own order the values of a list would come
+      // sorted: the rows are written in the order the note has them.
+      final values =
+          await (_db.select(fields)
+                ..where((f) => f.noteId.isIn(ids.skip(at).take(_fieldNotes)))
+                ..orderBy([(f) => OrderingTerm.asc(f.rowId)]))
+              .get();
+      for (final field in values) {
+        (held[field.noteId]![field.key] ??= []).add(field.value);
       }
-      final field = row.readTable(fields);
-      (held[field.key] ??= []).add(field.value);
     }
     return out;
   }

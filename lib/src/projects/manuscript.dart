@@ -7,6 +7,8 @@
 /// or a line of the writer's own, and the lines that are neither.
 library;
 
+import 'dart:isolate';
+
 import 'package:meta/meta.dart';
 import 'package:niman/src/kanban/board_parser.dart';
 import 'package:niman/src/kanban/kanban_board.dart';
@@ -173,6 +175,17 @@ final class Manuscript {
   Iterable<ManuscriptLine> get scenes =>
       chapters.expand((chapter) => chapter.scenes);
 }
+
+/// The Manuscript [text] is, read off the UI isolate when it is a long one:
+/// two thousand scenes are two frames of parsing.
+Future<Manuscript> readManuscript(String text) async =>
+    text.length < _inlineManuscript
+    ? Manuscript.of(text)
+    : await Isolate.run(() => Manuscript.of(text));
+
+/// The characters under which a Manuscript is read where it is asked for: less
+/// work than an isolate is.
+const int _inlineManuscript = 16384;
 
 /// The path of the note each scene of [manuscript] links to, a null for the
 /// ones that name nothing; [path] is the manuscript's own.
