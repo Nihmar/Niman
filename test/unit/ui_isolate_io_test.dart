@@ -134,9 +134,12 @@ const Map<String, String> _offTheUiIsolate = {
       'the dictionary search and load, in Isolate.run',
   'sync/local/local_folder_server.dart':
       "every request, on the server's own spawned isolate",
+  'sync/state_file_merge.dart': 'the two sides, in Isolate.run',
   'sync/sync_probe.dart': "the watcher batch's probe, in Isolate.run",
   'sync/sync_scanner_blocking.dart': 'scanLocalFiles, in Isolate.run',
-  'sync/sync_sides.dart': 'hashLocalFiles, in Isolate.run',
+  'sync/sync_sides.dart':
+      'hashLocalFiles and the agreed state text, in Isolate.run',
+  'sync/sync_steps.dart': 'the look at a state file, in Isolate.run',
   'todo/todo_store_blocking.dart': 'the reads and probes, in Isolate.run',
   'ui/drop_target.dart': 'foldersAmong, in Isolate.run',
   'ui/file_tree_context.dart': 'the exists check, in Isolate.run',

@@ -19,9 +19,11 @@ import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/core/recurrence/recurrence_dates.dart';
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/library/trash_manifest.dart';
 import 'package:niman/src/markdown/note_framing.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
+import 'package:niman/src/sync/state_file_merge.dart';
 import 'package:niman/src/todo/calendar_reminders.dart';
 import 'package:niman/src/todo/todo_column_counts.dart';
 import 'package:niman/src/todo/todo_filter.dart';
@@ -250,5 +252,37 @@ void main() {
     expect(kept, hasLength(20000));
     expect(held, hasLength(20001));
     expect(kept['Note 7.md']!.originalPath, 'Elsewhere/Note 7.md');
+  });
+
+  test('the reviews of two devices are merged at a sync', () async {
+    final dir = await Directory.systemTemp.createTemp('niman_merge_perf_');
+    addTearDown(() => dir.delete(recursive: true));
+    String reviews(int side) => const JsonEncoder.withIndent('  ').convert({
+      for (var deck = 0; deck < 100; deck++)
+        'Decks/Deck $deck.md': {
+          for (var card = 0; card < 100; card++)
+            'card $card of $deck': {
+              'due': '2026-10-${10 + card % 18}T10:00:00Z',
+              'stability': 3.4 + card + side,
+              'difficulty': 5.1,
+              'reps': card % 7,
+              'last': '2026-09-1${side}T10:00:00Z',
+            },
+        },
+    });
+    final local = File(p.join(dir.path, 'local.json'));
+    final remote = File(p.join(dir.path, 'remote.json'));
+    await local.writeAsString(reviews(1));
+    await remote.writeAsString(reviews(2));
+    final base = reviews(0);
+    await _heldStall('the merge of ten thousand reviews', 8, () async {
+      final merged = await mergeStateFiles(
+        ReviewStore.filePath,
+        base: base,
+        local: local.path,
+        remote: remote.path,
+      );
+      expect(merged.text, isNotNull);
+    });
   });
 }

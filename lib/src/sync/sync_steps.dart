@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/sync/reconcile.dart';
@@ -106,13 +107,16 @@ final class SyncStepRunner {
 
   /// Whether [file] holds a JSON object — what a [jsonStateFiles] side has to
   /// be before the sync may replace the other with it (#336).
-  static Future<bool> _isJsonObject(File file) async {
-    try {
-      final text = utf8.decode(await file.readAsBytes(), allowMalformed: true);
-      return jsonDecode(text) is Map;
-    } on Object {
-      return false;
-    }
+  static Future<bool> _isJsonObject(File file) {
+    final path = file.path;
+    return Isolate.run(() {
+      try {
+        final bytes = File(path).readAsBytesSync();
+        return jsonDecode(utf8.decode(bytes, allowMalformed: true)) is Map;
+      } on Object {
+        return false;
+      }
+    });
   }
 
   Future<SyncStepOutcome> _upload(
