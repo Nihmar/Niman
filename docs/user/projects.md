@@ -496,7 +496,8 @@ crosses all the rows; the scenes that name nobody are in a row of their own.
   who is in something, the most present first. The choice is kept in the project
   note, in `lanes:`, as a list of links; *All* takes it off.
 
-On a phone it is one character at a time, picked from the menu.
+On a phone, or in a narrow window, it is one character at a time, picked from the
+menu beside the views; with none in the project there is no menu.
 
 ## The Manuscript
 
