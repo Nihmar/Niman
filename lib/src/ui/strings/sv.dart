@@ -6753,6 +6753,34 @@ final class SwedishStrings extends Strings {
       'Anteckningar som redan är skrivna skrivs inte om: en egenskap som tas '
       'bort här finns kvar i dem.';
   @override
+  String get projectOverview => 'Översikt';
+  @override
+  String get typeOverviewAbout =>
+      'Varje nytt projekt av den här typen börjar med de här panelerna. '
+      'Projekten som redan finns förblir som de är.';
+  @override
+  String get typeOverviewNotesOf => 'Med anteckningarna från';
+  @override
+  String get kindNewAbout =>
+      'En sorts anteckning har egna egenskaper, som en scen har sin status. '
+      'Dem lägger du till efteråt.';
+  @override
+  String get kindOne => 'En heter';
+  @override
+  String get kindOneHint => 'Namnet på knappen som skapar en.';
+  @override
+  String get kindMany => 'Flera heter';
+  @override
+  String get kindManyHint => 'Namnet på deras mapp och deras panel.';
+  @override
+  String get kindInOverview => 'Visa dem i översikten';
+  @override
+  String get kindInOverviewHint => 'En panel i nya projekt av den här typen.';
+  @override
+  String get kindInProjects => 'Även i projekten du redan har';
+  @override
+  String get kindInProjectsHint => 'Panelen hamnar sist i deras översikt.';
+  @override
   String get projectKindAdd => 'Lägg till ett slags anteckning';
   @override
   String get projectTypeNews => 'Nytt i appens typ';

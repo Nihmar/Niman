@@ -6731,6 +6731,34 @@ final class IcelandicStrings extends Strings {
       'Minnismiðum sem þegar eru skrifaðir er ekki breytt: eiginleiki sem er '
       'fjarlægður hér verður eftir í þeim.';
   @override
+  String get projectOverview => 'Yfirlit';
+  @override
+  String get typeOverviewAbout =>
+      'Hvert nýtt verkefni af þessari gerð byrjar með þessum reitum. Verkefnin '
+      'sem eru til haldast óbreytt.';
+  @override
+  String get typeOverviewNotesOf => 'Með minnispunktum úr';
+  @override
+  String get kindNewAbout =>
+      'Tegund minnispunkta hefur sína eigin eiginleika, eins og atriði hefur '
+      'stöðu. Þú bætir þeim við á eftir.';
+  @override
+  String get kindOne => 'Einn heitir';
+  @override
+  String get kindOneHint => 'Heiti hnappsins sem býr hann til.';
+  @override
+  String get kindMany => 'Margir heita';
+  @override
+  String get kindManyHint => 'Heiti möppunnar og reitsins þeirra.';
+  @override
+  String get kindInOverview => 'Sýna þá í yfirlitinu';
+  @override
+  String get kindInOverviewHint => 'Reitur í nýjum verkefnum af þessari gerð.';
+  @override
+  String get kindInProjects => 'Einnig í verkefnum sem eru til';
+  @override
+  String get kindInProjectsHint => 'Reiturinn fer aftast í yfirlit þeirra.';
+  @override
   String get projectKindAdd => 'Bæta við gerð minnismiða';
   @override
   String get projectTypeNews => 'Nýtt í tegund forritsins';

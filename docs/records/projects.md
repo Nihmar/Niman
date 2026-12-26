@@ -546,6 +546,12 @@ the notes only when the owner says so, after the count. The Novel is shown befor
 the library has it, and copied at the first change. A type or a kind of note is
 renamed and deleted as a folder or a file: there is no button for it.
 
+The Overview of a type is the body of the template of its project note, edited by
+the same panels (`ui/projects/types/type_overview.dart`) with a project of the
+type to show them for. A change to a type never touches the projects there are;
+the one exception is asked for: the panel of a new kind of note, added at the end
+of their Overviews.
+
 A type is copied once and never written over, so a library that copied one from an
 earlier version has less than the app. `typeAdditions`
 (`lib/src/projects/type_updates.dart`) is the difference, by `type:` and by

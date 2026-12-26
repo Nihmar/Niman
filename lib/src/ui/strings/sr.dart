@@ -6765,6 +6765,34 @@ final class SerbianStrings extends Strings {
       'Већ написане белешке се не преписују: својство уклоњено овде остаје у '
       'њима.';
   @override
+  String get projectOverview => 'Преглед';
+  @override
+  String get typeOverviewAbout =>
+      'Сваки нови пројекат ове врсте почиње овим оквирима. Постојећи пројекти '
+      'остају какви јесу.';
+  @override
+  String get typeOverviewNotesOf => 'Са белешкама пројекта';
+  @override
+  String get kindNewAbout =>
+      'Врста белешке има своја својства, као што сцена има статус. Додајете их '
+      'после.';
+  @override
+  String get kindOne => 'Једна се зове';
+  @override
+  String get kindOneHint => 'Назив дугмета које је прави.';
+  @override
+  String get kindMany => 'Више њих се зове';
+  @override
+  String get kindManyHint => 'Назив њихове фасцикле и оквира.';
+  @override
+  String get kindInOverview => 'Прикажи их у прегледу';
+  @override
+  String get kindInOverviewHint => 'Оквир у новим пројектима ове врсте.';
+  @override
+  String get kindInProjects => 'И у пројектима које већ имате';
+  @override
+  String get kindInProjectsHint => 'Оквир иде на крај њиховог прегледа.';
+  @override
   String get projectKindAdd => 'Додај врсту белешке';
   @override
   String get projectTypeNews => 'Ново у типу апликације';

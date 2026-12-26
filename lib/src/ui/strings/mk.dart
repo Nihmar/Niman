@@ -6764,6 +6764,34 @@ final class MacedonianStrings extends Strings {
       'Веќе напишаните белешки не се препишуваат: својство отстрането тука '
       'останува во нив.';
   @override
+  String get projectOverview => 'Преглед';
+  @override
+  String get typeOverviewAbout =>
+      'Секој нов проект од овој тип почнува со овие панели. Постојните проекти '
+      'остануваат какви што се.';
+  @override
+  String get typeOverviewNotesOf => 'Со белешките на';
+  @override
+  String get kindNewAbout =>
+      'Видот белешка има свои својства, како што сцената има статус. Ги '
+      'додавате потоа.';
+  @override
+  String get kindOne => 'Една се вика';
+  @override
+  String get kindOneHint => 'Името на копчето што ја создава.';
+  @override
+  String get kindMany => 'Повеќе се викаат';
+  @override
+  String get kindManyHint => 'Името на нивната папка и нивниот панел.';
+  @override
+  String get kindInOverview => 'Прикажи ги во прегледот';
+  @override
+  String get kindInOverviewHint => 'Панел во новите проекти од овој тип.';
+  @override
+  String get kindInProjects => 'И во проектите што веќе ги имате';
+  @override
+  String get kindInProjectsHint => 'Панелот оди на крајот од нивниот преглед.';
+  @override
   String get projectKindAdd => 'Додај вид белешка';
   @override
   String get projectTypeNews => 'Ново во типот на апликацијата';

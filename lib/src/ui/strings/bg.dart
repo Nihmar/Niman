@@ -6744,6 +6744,34 @@ final class BulgarianStrings extends Strings {
       'Вече написаните бележки не се пренаписват: свойство, махнато тук, '
       'остава в тях.';
   @override
+  String get projectOverview => 'Преглед';
+  @override
+  String get typeOverviewAbout =>
+      'Всеки нов проект от този тип започва с тези панели. Съществуващите '
+      'проекти остават каквито са.';
+  @override
+  String get typeOverviewNotesOf => 'С бележките на';
+  @override
+  String get kindNewAbout =>
+      'Видът бележка има свои свойства, както сцената има състояние. Добавяте '
+      'ги после.';
+  @override
+  String get kindOne => 'Една се нарича';
+  @override
+  String get kindOneHint => 'Името на бутона, който я създава.';
+  @override
+  String get kindMany => 'Много се наричат';
+  @override
+  String get kindManyHint => 'Името на папката и на панела им.';
+  @override
+  String get kindInOverview => 'Показване в прегледа';
+  @override
+  String get kindInOverviewHint => 'Панел в новите проекти от този тип.';
+  @override
+  String get kindInProjects => 'И в проектите, които вече имате';
+  @override
+  String get kindInProjectsHint => 'Панелът отива в края на техния преглед.';
+  @override
   String get projectKindAdd => 'Добавяне на вид бележка';
   @override
   String get projectTypeNews => 'Ново в типа на приложението';

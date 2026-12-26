@@ -6921,6 +6921,36 @@ final class FrenchStrings extends Strings {
       'Les notes déjà écrites ne sont pas réécrites : une propriété retirée '
       'ici y reste.';
   @override
+  String get projectOverview => "Vue d'ensemble";
+  @override
+  String get typeOverviewAbout =>
+      'Chaque nouveau projet de ce type commence avec ces panneaux. Les '
+      'projets existants restent tels quels.';
+  @override
+  String get typeOverviewNotesOf => 'Avec les notes de';
+  @override
+  String get kindNewAbout =>
+      'Un type de note a ses propres propriétés, comme une scène a son statut. '
+      'Vous les ajoutez ensuite.';
+  @override
+  String get kindOne => "Une s'appelle";
+  @override
+  String get kindOneHint => 'Le nom du bouton qui en crée une.';
+  @override
+  String get kindMany => "Plusieurs s'appellent";
+  @override
+  String get kindManyHint => 'Le nom de leur dossier et de leur panneau.';
+  @override
+  String get kindInOverview => "Les montrer dans la vue d'ensemble";
+  @override
+  String get kindInOverviewHint =>
+      'Un panneau dans les nouveaux projets de ce type.';
+  @override
+  String get kindInProjects => 'Aussi dans les projets existants';
+  @override
+  String get kindInProjectsHint =>
+      "Le panneau va à la fin de leur vue d'ensemble.";
+  @override
   String get projectKindAdd => 'Ajouter un type de note';
   @override
   String get projectTypeNews => "Nouveautés du type de l'application";

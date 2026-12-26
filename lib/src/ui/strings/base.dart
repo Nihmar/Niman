@@ -3590,6 +3590,20 @@ abstract base class Strings {
   /// (#1601).
   String get projectTypesTitle;
   String get projectTypesAbout;
+
+  /// The Overview of a type, and a kind of note of its own (#1601).
+  String get projectOverview;
+  String get typeOverviewAbout;
+  String get typeOverviewNotesOf;
+  String get kindNewAbout;
+  String get kindOne;
+  String get kindOneHint;
+  String get kindMany;
+  String get kindManyHint;
+  String get kindInOverview;
+  String get kindInOverviewHint;
+  String get kindInProjects;
+  String get kindInProjectsHint;
   String get projectKindAdd;
 
   /// What the app's type has more than the library's copy (#1601).

@@ -6028,6 +6028,30 @@ final class ChineseStrings extends Strings {
   @override
   String get projectTypesAbout => '已写好的笔记不会被改写：在这里移除的属性仍留在其中。';
   @override
+  String get projectOverview => '概览';
+  @override
+  String get typeOverviewAbout => '这种类型的每个新项目都以这些面板开始。已有的项目保持不变。';
+  @override
+  String get typeOverviewNotesOf => '使用此项目的笔记';
+  @override
+  String get kindNewAbout => '一种笔记有自己的属性，就像场景有状态。之后再添加。';
+  @override
+  String get kindOne => '单个的名称';
+  @override
+  String get kindOneHint => '新建按钮上的名称。';
+  @override
+  String get kindMany => '统称';
+  @override
+  String get kindManyHint => '文件夹和面板的名称。';
+  @override
+  String get kindInOverview => '在概览中显示';
+  @override
+  String get kindInOverviewHint => '在此类型的新项目中加一个面板。';
+  @override
+  String get kindInProjects => '也加到已有的项目';
+  @override
+  String get kindInProjectsHint => '面板放在它们概览的末尾。';
+  @override
   String get projectKindAdd => '添加笔记种类';
   @override
   String get projectTypeNews => '应用类型中的新内容';

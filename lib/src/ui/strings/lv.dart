@@ -6678,6 +6678,34 @@ final class LatvianStrings extends Strings {
       'Jau uzrakstītās piezīmes netiek pārrakstītas: šeit noņemta īpašība '
       'tajās paliek.';
   @override
+  String get projectOverview => 'Pārskats';
+  @override
+  String get typeOverviewAbout =>
+      'Katrs jauns šī tipa projekts sākas ar šiem paneļiem. Esošie projekti '
+      'paliek, kādi ir.';
+  @override
+  String get typeOverviewNotesOf => 'Ar projekta piezīmēm';
+  @override
+  String get kindNewAbout =>
+      'Piezīmju veidam ir savas īpašības, kā ainai ir statuss. Tās '
+      'pievienosiet pēc tam.';
+  @override
+  String get kindOne => 'Vienu sauc';
+  @override
+  String get kindOneHint => 'Pogas nosaukums, kas to izveido.';
+  @override
+  String get kindMany => 'Vairākas sauc';
+  @override
+  String get kindManyHint => 'To mapes un paneļa nosaukums.';
+  @override
+  String get kindInOverview => 'Rādīt tās pārskatā';
+  @override
+  String get kindInOverviewHint => 'Panelis jaunajos šī tipa projektos.';
+  @override
+  String get kindInProjects => 'Arī projektos, kas jau ir';
+  @override
+  String get kindInProjectsHint => 'Panelis nonāk to pārskata beigās.';
+  @override
   String get projectKindAdd => 'Pievienot piezīmes veidu';
   @override
   String get projectTypeNews => 'Jaunumi lietotnes tipā';

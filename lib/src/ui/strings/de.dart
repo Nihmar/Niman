@@ -6865,6 +6865,34 @@ final class GermanStrings extends Strings {
       'Schon geschriebene Notizen werden nicht umgeschrieben: Eine hier '
       'entfernte Eigenschaft bleibt in ihnen.';
   @override
+  String get projectOverview => 'Übersicht';
+  @override
+  String get typeOverviewAbout =>
+      'Jedes neue Projekt dieses Typs beginnt mit diesen Feldern. Vorhandene '
+      'Projekte bleiben, wie sie sind.';
+  @override
+  String get typeOverviewNotesOf => 'Mit den Notizen von';
+  @override
+  String get kindNewAbout =>
+      'Eine Notizart hat eigene Eigenschaften, wie eine Szene ihren Status '
+      'hat. Sie fügen sie danach hinzu.';
+  @override
+  String get kindOne => 'Eine heißt';
+  @override
+  String get kindOneHint => 'Der Name der Schaltfläche, die eine anlegt.';
+  @override
+  String get kindMany => 'Mehrere heißen';
+  @override
+  String get kindManyHint => 'Der Name ihres Ordners und ihres Feldes.';
+  @override
+  String get kindInOverview => 'In der Übersicht anzeigen';
+  @override
+  String get kindInOverviewHint => 'Ein Feld in neuen Projekten dieses Typs.';
+  @override
+  String get kindInProjects => 'Auch in den vorhandenen Projekten';
+  @override
+  String get kindInProjectsHint => 'Das Feld kommt ans Ende ihrer Übersicht.';
+  @override
   String get projectKindAdd => 'Notizart hinzufügen';
   @override
   String get projectTypeNews => 'Neu im Typ der App';

@@ -6800,6 +6800,36 @@ final class BasqueStrings extends Strings {
       'Idatzita dauden oharrak ez dira berridazten: hemen kendutako '
       'propietatea haietan geratzen da.';
   @override
+  String get projectOverview => 'Ikuspegi orokorra';
+  @override
+  String get typeOverviewAbout =>
+      'Mota honetako proiektu berri bakoitza panel hauekin hasten da. Lehendik '
+      'daudenak dauden bezala geratzen dira.';
+  @override
+  String get typeOverviewNotesOf => 'Proiektu honen oharrekin';
+  @override
+  String get kindNewAbout =>
+      'Ohar mota batek bere propietateak ditu, eszena batek egoera duen '
+      'bezala. Gero gehitzen dituzu.';
+  @override
+  String get kindOne => 'Batek izena du';
+  @override
+  String get kindOneHint => 'Bat sortzen duen botoiaren izena.';
+  @override
+  String get kindMany => 'Askok izena dute';
+  @override
+  String get kindManyHint => 'Haien karpetaren eta panelaren izena.';
+  @override
+  String get kindInOverview => 'Erakutsi ikuspegi orokorrean';
+  @override
+  String get kindInOverviewHint =>
+      'Panel bat mota honetako proiektu berrietan.';
+  @override
+  String get kindInProjects => 'Baita dituzun proiektuetan ere';
+  @override
+  String get kindInProjectsHint =>
+      'Panela haien ikuspegi orokorraren amaieran doa.';
+  @override
   String get projectKindAdd => 'Gehitu ohar mota bat';
   @override
   String get projectTypeNews => 'Berria aplikazioaren motan';

@@ -6843,6 +6843,35 @@ final class RomanianStrings extends Strings {
       'Notele deja scrise nu sunt rescrise: o proprietate scoasă aici rămâne '
       'în ele.';
   @override
+  String get projectOverview => 'Prezentare generală';
+  @override
+  String get typeOverviewAbout =>
+      'Fiecare proiect nou de acest tip începe cu aceste panouri. Cele '
+      'existente rămân cum sunt.';
+  @override
+  String get typeOverviewNotesOf => 'Cu notele din';
+  @override
+  String get kindNewAbout =>
+      'Un fel de notă are proprietățile lui, așa cum o scenă are starea ei. Le '
+      'adaugi după aceea.';
+  @override
+  String get kindOne => 'Una se numește';
+  @override
+  String get kindOneHint => 'Numele butonului care creează una.';
+  @override
+  String get kindMany => 'Mai multe se numesc';
+  @override
+  String get kindManyHint => 'Numele dosarului și al panoului lor.';
+  @override
+  String get kindInOverview => 'Arată-le în prezentarea generală';
+  @override
+  String get kindInOverviewHint => 'Un panou în proiectele noi de acest tip.';
+  @override
+  String get kindInProjects => 'Și în proiectele pe care le ai deja';
+  @override
+  String get kindInProjectsHint =>
+      'Panoul ajunge la sfârșitul prezentării lor.';
+  @override
   String get projectKindAdd => 'Adaugă un fel de notă';
   @override
   String get projectTypeNews => 'Noutăți în tipul aplicației';

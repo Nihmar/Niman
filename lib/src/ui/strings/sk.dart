@@ -6742,6 +6742,34 @@ final class SlovakStrings extends Strings {
       'Už napísané poznámky sa neprepisujú: vlastnosť odobraná tu v nich '
       'zostáva.';
   @override
+  String get projectOverview => 'Prehľad';
+  @override
+  String get typeOverviewAbout =>
+      'Každý nový projekt tohto typu sa začína týmito panelmi. Existujúce '
+      'projekty zostanú, aké sú.';
+  @override
+  String get typeOverviewNotesOf => 'S poznámkami projektu';
+  @override
+  String get kindNewAbout =>
+      'Druh poznámky má vlastné vlastnosti, ako má scéna stav. Pridáte ich '
+      'potom.';
+  @override
+  String get kindOne => 'Jedna sa volá';
+  @override
+  String get kindOneHint => 'Názov tlačidla, ktoré ju vytvorí.';
+  @override
+  String get kindMany => 'Viaceré sa volajú';
+  @override
+  String get kindManyHint => 'Názov ich priečinka a panela.';
+  @override
+  String get kindInOverview => 'Zobraziť ich v prehľade';
+  @override
+  String get kindInOverviewHint => 'Panel v nových projektoch tohto typu.';
+  @override
+  String get kindInProjects => 'Aj v projektoch, ktoré už máte';
+  @override
+  String get kindInProjectsHint => 'Panel pôjde na koniec ich prehľadu.';
+  @override
   String get projectKindAdd => 'Pridať druh poznámky';
   @override
   String get projectTypeNews => 'Novinky v type aplikácie';

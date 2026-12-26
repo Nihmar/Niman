@@ -6847,6 +6847,34 @@ final class PolishStrings extends Strings {
       'Notatki już napisane nie są zmieniane: właściwość usunięta tutaj '
       'zostaje w nich.';
   @override
+  String get projectOverview => 'Przegląd';
+  @override
+  String get typeOverviewAbout =>
+      'Każdy nowy projekt tego typu zaczyna się od tych paneli. Istniejące '
+      'projekty pozostają bez zmian.';
+  @override
+  String get typeOverviewNotesOf => 'Z notatkami projektu';
+  @override
+  String get kindNewAbout =>
+      'Rodzaj notatki ma własne właściwości, tak jak scena ma status. Dodasz '
+      'je potem.';
+  @override
+  String get kindOne => 'Jedna nazywa się';
+  @override
+  String get kindOneHint => 'Nazwa przycisku, który ją tworzy.';
+  @override
+  String get kindMany => 'Wiele nazywa się';
+  @override
+  String get kindManyHint => 'Nazwa ich folderu i panelu.';
+  @override
+  String get kindInOverview => 'Pokaż je w przeglądzie';
+  @override
+  String get kindInOverviewHint => 'Panel w nowych projektach tego typu.';
+  @override
+  String get kindInProjects => 'Także w projektach, które już masz';
+  @override
+  String get kindInProjectsHint => 'Panel trafia na koniec ich przeglądu.';
+  @override
   String get projectKindAdd => 'Dodaj rodzaj notatki';
   @override
   String get projectTypeNews => 'Nowości w typie aplikacji';

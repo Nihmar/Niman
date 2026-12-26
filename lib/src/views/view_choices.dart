@@ -38,22 +38,25 @@ final class ViewChoices {
   });
 
   /// Reads those of a block of the note at [notePath]: the ones of its
-  /// project's type first, and what the notes of the library have.
-  static Future<ViewChoices> read(ProjectsState state, String notePath) async {
+  /// project's type first, and what the notes of the library have. [templates]
+  /// are those of the type it is written for, where it is of no project yet.
+  static Future<ViewChoices> read(
+    ProjectsState state,
+    String notePath, {
+    List<ProjectTemplate>? templates,
+  }) async {
     if (!state.loaded) await state.refresh();
     final project = state.projects.of(notePath);
-    final templates = project == null
-        ? const <ProjectTemplate>[]
-        : await state.templatesOf(project);
+    final its = project == null ? templates : await state.templatesOf(project);
     final search = await state.session.searchSource;
-    final named = ViewFields.ofKinds(templates, const {});
+    final named = ViewFields.ofKinds(its ?? const [], const {});
     return ViewChoices._(
-      inProject: project != null,
+      inProject: its != null,
       fieldKeys: await search?.fieldKeys() ?? const {},
-      templates: templates,
+      templates: its ?? const [],
       kinds: [
-        if (project != null) ...[
-          for (final template in templates)
+        if (its != null) ...[
+          for (final template in its)
             if (template.type case final type?
                 when !projectOwnKinds.contains(type))
               (type, named.kind(type)),

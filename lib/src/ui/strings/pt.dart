@@ -6769,6 +6769,35 @@ final class PortugueseStrings extends Strings {
       'As notas já escritas não são reescritas: uma propriedade retirada aqui '
       'fica nelas.';
   @override
+  String get projectOverview => 'Visão geral';
+  @override
+  String get typeOverviewAbout =>
+      'Cada novo projeto deste tipo começa com estes painéis. Os que já '
+      'existem ficam como estão.';
+  @override
+  String get typeOverviewNotesOf => 'Com as notas de';
+  @override
+  String get kindNewAbout =>
+      'Um tipo de nota tem as suas propriedades, como uma cena tem o seu '
+      'estado. Adiciona-as depois.';
+  @override
+  String get kindOne => 'Uma chama-se';
+  @override
+  String get kindOneHint => 'O nome do botão que cria uma.';
+  @override
+  String get kindMany => 'Várias chamam-se';
+  @override
+  String get kindManyHint => 'O nome da pasta e do painel delas.';
+  @override
+  String get kindInOverview => 'Mostrá-las na visão geral';
+  @override
+  String get kindInOverviewHint => 'Um painel nos novos projetos deste tipo.';
+  @override
+  String get kindInProjects => 'Também nos projetos que já tem';
+  @override
+  String get kindInProjectsHint =>
+      'O painel vai para o fim da visão geral deles.';
+  @override
   String get projectKindAdd => 'Adicionar um tipo de nota';
   @override
   String get projectTypeNews => 'Novidades no tipo da aplicação';

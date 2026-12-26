@@ -6813,6 +6813,35 @@ final class SpanishStrings extends Strings {
       'Las notas ya escritas no se reescriben: una propiedad quitada aquí se '
       'queda en ellas.';
   @override
+  String get projectOverview => 'Resumen';
+  @override
+  String get typeOverviewAbout =>
+      'Cada proyecto nuevo de este tipo empieza con estos paneles. Los que ya '
+      'existen se quedan como están.';
+  @override
+  String get typeOverviewNotesOf => 'Con las notas de';
+  @override
+  String get kindNewAbout =>
+      'Un tipo de nota tiene sus propiedades, como una escena tiene su estado. '
+      'Las añades después.';
+  @override
+  String get kindOne => 'Una se llama';
+  @override
+  String get kindOneHint => 'El nombre del botón que crea una.';
+  @override
+  String get kindMany => 'Muchas se llaman';
+  @override
+  String get kindManyHint => 'El nombre de su carpeta y de su panel.';
+  @override
+  String get kindInOverview => 'Mostrarlas en el resumen';
+  @override
+  String get kindInOverviewHint =>
+      'Un panel en los proyectos nuevos de este tipo.';
+  @override
+  String get kindInProjects => 'También en los proyectos que ya tienes';
+  @override
+  String get kindInProjectsHint => 'El panel va al final de su resumen.';
+  @override
   String get projectKindAdd => 'Añadir un tipo de nota';
   @override
   String get projectTypeNews => 'Novedades del tipo de la aplicación';

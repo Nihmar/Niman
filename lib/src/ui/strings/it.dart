@@ -6786,6 +6786,36 @@ final class ItalianStrings extends Strings {
       'Le note già scritte non vengono riscritte: una proprietà tolta qui '
       'resta in esse.';
   @override
+  String get projectOverview => 'Panoramica';
+  @override
+  String get typeOverviewAbout =>
+      'Ogni progetto nuovo di questo tipo comincia con questi riquadri. Quelli '
+      'che hai già restano come sono.';
+  @override
+  String get typeOverviewNotesOf => 'Con le note di';
+  @override
+  String get kindNewAbout =>
+      'Un tipo di nota ha le sue proprietà, come una scena ha lo stato. Le '
+      'aggiungi dopo.';
+  @override
+  String get kindOne => 'Una si chiama';
+  @override
+  String get kindOneHint => 'Il nome del pulsante con cui ne crei una.';
+  @override
+  String get kindMany => 'Tante si chiamano';
+  @override
+  String get kindManyHint => 'Il nome della loro cartella e del loro riquadro.';
+  @override
+  String get kindInOverview => 'Mostrale nella Panoramica';
+  @override
+  String get kindInOverviewHint =>
+      'Un riquadro nei progetti nuovi di questo tipo.';
+  @override
+  String get kindInProjects => 'Anche nei progetti che hai già';
+  @override
+  String get kindInProjectsHint =>
+      'Il riquadro va in fondo alla loro Panoramica.';
+  @override
   String get projectKindAdd => 'Aggiungi un tipo di nota';
   @override
   String get projectTypeNews => "Novità nel tipo dell'app";

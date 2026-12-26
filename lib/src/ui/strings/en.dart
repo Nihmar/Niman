@@ -6640,6 +6640,35 @@ final class EnglishStrings extends Strings {
       'The notes already written are not rewritten: a property taken off here '
       'stays in them.';
   @override
+  String get projectOverview => 'Overview';
+  @override
+  String get typeOverviewAbout =>
+      'Every new project of this type starts with these panels. The projects '
+      'there already stay as they are.';
+  @override
+  String get typeOverviewNotesOf => 'With the notes of';
+  @override
+  String get kindNewAbout =>
+      'A kind of note has properties of its own, as a scene has its status. '
+      'You add them after.';
+  @override
+  String get kindOne => 'One is called';
+  @override
+  String get kindOneHint => 'The name of the button that makes one.';
+  @override
+  String get kindMany => 'Many are called';
+  @override
+  String get kindManyHint => 'The name of their folder and of their panel.';
+  @override
+  String get kindInOverview => 'Show them in the Overview';
+  @override
+  String get kindInOverviewHint => 'A panel in the new projects of this type.';
+  @override
+  String get kindInProjects => 'Also in the projects you already have';
+  @override
+  String get kindInProjectsHint =>
+      'The panel goes at the end of their Overview.';
+  @override
   String get projectKindAdd => 'Add a kind of note';
   @override
   String get projectTypeNews => "New in the app's type";

@@ -6701,6 +6701,34 @@ final class NorwegianStrings extends Strings {
       'Notater som allerede er skrevet, blir ikke skrevet om: en egenskap '
       'fjernet her blir værende i dem.';
   @override
+  String get projectOverview => 'Oversikt';
+  @override
+  String get typeOverviewAbout =>
+      'Hvert nytt prosjekt av denne typen begynner med disse panelene. '
+      'Prosjektene som finnes, forblir som de er.';
+  @override
+  String get typeOverviewNotesOf => 'Med notatene fra';
+  @override
+  String get kindNewAbout =>
+      'En notattype har sine egne egenskaper, slik en scene har status. Dem '
+      'legger du til etterpå.';
+  @override
+  String get kindOne => 'Ett heter';
+  @override
+  String get kindOneHint => 'Navnet på knappen som lager et.';
+  @override
+  String get kindMany => 'Flere heter';
+  @override
+  String get kindManyHint => 'Navnet på mappen og panelet deres.';
+  @override
+  String get kindInOverview => 'Vis dem i oversikten';
+  @override
+  String get kindInOverviewHint => 'Et panel i nye prosjekter av denne typen.';
+  @override
+  String get kindInProjects => 'Også i prosjektene du allerede har';
+  @override
+  String get kindInProjectsHint => 'Panelet kommer sist i oversikten deres.';
+  @override
   String get projectKindAdd => 'Legg til en type notat';
   @override
   String get projectTypeNews => 'Nytt i appens type';

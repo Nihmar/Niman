@@ -6794,6 +6794,34 @@ final class UkrainianStrings extends Strings {
       'Уже написані нотатки не переписуються: властивість, прибрана тут, '
       'лишається в них.';
   @override
+  String get projectOverview => 'Огляд';
+  @override
+  String get typeOverviewAbout =>
+      'Кожен новий проєкт цього типу починається з цих панелей. Наявні проєкти '
+      'лишаються як були.';
+  @override
+  String get typeOverviewNotesOf => 'З нотатками проєкту';
+  @override
+  String get kindNewAbout =>
+      'Вид нотаток має власні властивості, як сцена має статус. Ви додасте їх '
+      'потім.';
+  @override
+  String get kindOne => 'Одна називається';
+  @override
+  String get kindOneHint => 'Назва кнопки, що її створює.';
+  @override
+  String get kindMany => 'Багато називаються';
+  @override
+  String get kindManyHint => 'Назва їхньої теки та панелі.';
+  @override
+  String get kindInOverview => 'Показувати їх в огляді';
+  @override
+  String get kindInOverviewHint => 'Панель у нових проєктах цього типу.';
+  @override
+  String get kindInProjects => 'Також у проєктах, які вже є';
+  @override
+  String get kindInProjectsHint => 'Панель додається в кінець їхнього огляду.';
+  @override
   String get projectKindAdd => 'Додати вид нотатки';
   @override
   String get projectTypeNews => 'Нове в типі застосунку';

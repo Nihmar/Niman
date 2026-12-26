@@ -6820,6 +6820,35 @@ final class CatalanStrings extends Strings {
       "Les notes ja escrites no es reescriuen: una propietat treta d'aquí hi "
       'roman.';
   @override
+  String get projectOverview => 'Resum';
+  @override
+  String get typeOverviewAbout =>
+      "Cada projecte nou d'aquest tipus comença amb aquests quadres. Els que "
+      "ja hi ha es queden com estan.";
+  @override
+  String get typeOverviewNotesOf => 'Amb les notes de';
+  @override
+  String get kindNewAbout =>
+      "Un tipus de nota té les seves propietats, com una escena té l'estat. "
+      "Les afegeixes després.";
+  @override
+  String get kindOne => 'Una es diu';
+  @override
+  String get kindOneHint => 'El nom del botó que en crea una.';
+  @override
+  String get kindMany => 'Moltes es diuen';
+  @override
+  String get kindManyHint => 'El nom de la seva carpeta i del seu quadre.';
+  @override
+  String get kindInOverview => 'Mostra-les al resum';
+  @override
+  String get kindInOverviewHint =>
+      "Un quadre als projectes nous d'aquest tipus.";
+  @override
+  String get kindInProjects => 'També als projectes que ja tens';
+  @override
+  String get kindInProjectsHint => 'El quadre va al final del seu resum.';
+  @override
   String get projectKindAdd => 'Afegeix un tipus de nota';
   @override
   String get projectTypeNews => "Novetats al tipus de l'aplicació";

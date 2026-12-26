@@ -6788,6 +6788,34 @@ final class LithuanianStrings extends Strings {
   String get projectTypesAbout =>
       'Jau parašyti užrašai neperrašomi: čia pašalinta savybė juose lieka.';
   @override
+  String get projectOverview => 'Apžvalga';
+  @override
+  String get typeOverviewAbout =>
+      'Kiekvienas naujas šio tipo projektas prasideda šiais skydeliais. Esami '
+      'projektai lieka tokie, kokie yra.';
+  @override
+  String get typeOverviewNotesOf => 'Su projekto užrašais';
+  @override
+  String get kindNewAbout =>
+      'Užrašų rūšis turi savų savybių, kaip scena turi būseną. Jas pridėsite '
+      'vėliau.';
+  @override
+  String get kindOne => 'Vienas vadinasi';
+  @override
+  String get kindOneHint => 'Jį kuriančio mygtuko pavadinimas.';
+  @override
+  String get kindMany => 'Daug vadinasi';
+  @override
+  String get kindManyHint => 'Jų aplanko ir skydelio pavadinimas.';
+  @override
+  String get kindInOverview => 'Rodyti apžvalgoje';
+  @override
+  String get kindInOverviewHint => 'Skydelis naujuose šio tipo projektuose.';
+  @override
+  String get kindInProjects => 'Ir projektuose, kuriuos jau turite';
+  @override
+  String get kindInProjectsHint => 'Skydelis dedamas jų apžvalgos gale.';
+  @override
   String get projectKindAdd => 'Pridėti užrašo rūšį';
   @override
   String get projectTypeNews => 'Nauja programėlės tipe';

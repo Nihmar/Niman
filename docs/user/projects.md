@@ -275,8 +275,15 @@ each kind. There:
   when a version of the app has added something to a type after the library copied
   it: a kind of note, a field, a place a field shows in. It lists what is new, and
   adds what you leave ticked; what you changed or added yourself stays.
-- **Add a kind of note** makes a template for it. Its notes go in a folder of the
-  project called as the kind is.
+- **Overview**, before the kinds, is the [Overview](#the-overview) every new
+  project of the type starts with, changed [in the same way](#changing-it) and
+  shown with the notes of a project you have (**With the notes of** chooses
+  which). The projects there are already keep theirs.
+- **Add a kind of note** makes a template for it. It asks what one is called,
+  which is the button that makes it, and what many are called, which is the
+  folder their notes go in and the title of their panel. **Show them in the
+  Overview** puts the panel in the Overview of the type; **Also in the projects
+  you already have**, off until you say so, puts it at the end of theirs too.
 - **A field** is added with **Add a property**, changed with a press, dragged by its handle to another
   place, and removed. A field has a name, a property, a type, the values to
   choose from or the kind of note it links to, and the places it shows in

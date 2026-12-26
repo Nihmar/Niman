@@ -6737,6 +6737,34 @@ final class SlovenianStrings extends Strings {
       'Že napisani zapiski se ne prepišejo: lastnost, odstranjena tukaj, v '
       'njih ostane.';
   @override
+  String get projectOverview => 'Pregled';
+  @override
+  String get typeOverviewAbout =>
+      'Vsak nov projekt te vrste se začne s temi ploščami. Obstoječi projekti '
+      'ostanejo, kakršni so.';
+  @override
+  String get typeOverviewNotesOf => 'Z zapiski projekta';
+  @override
+  String get kindNewAbout =>
+      'Vrsta zapiska ima svoje lastnosti, kot ima prizor stanje. Dodate jih '
+      'pozneje.';
+  @override
+  String get kindOne => 'Eden se imenuje';
+  @override
+  String get kindOneHint => 'Ime gumba, ki ga ustvari.';
+  @override
+  String get kindMany => 'Več se jih imenuje';
+  @override
+  String get kindManyHint => 'Ime njihove mape in plošče.';
+  @override
+  String get kindInOverview => 'Pokaži jih v pregledu';
+  @override
+  String get kindInOverviewHint => 'Plošča v novih projektih te vrste.';
+  @override
+  String get kindInProjects => 'Tudi v projektih, ki jih že imate';
+  @override
+  String get kindInProjectsHint => 'Plošča gre na konec njihovega pregleda.';
+  @override
   String get projectKindAdd => 'Dodaj vrsto zapiska';
   @override
   String get projectTypeNews => 'Novo v vrsti aplikacije';

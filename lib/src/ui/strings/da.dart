@@ -6689,6 +6689,34 @@ final class DanishStrings extends Strings {
       'Noter, der allerede er skrevet, bliver ikke omskrevet: en egenskab '
       'fjernet her bliver i dem.';
   @override
+  String get projectOverview => 'Oversigt';
+  @override
+  String get typeOverviewAbout =>
+      'Hvert nyt projekt af denne type begynder med disse paneler. De '
+      'projekter, der allerede findes, forbliver, som de er.';
+  @override
+  String get typeOverviewNotesOf => 'Med noterne fra';
+  @override
+  String get kindNewAbout =>
+      'En slags note har sine egne egenskaber, som en scene har sin status. '
+      'Dem tilføjer du bagefter.';
+  @override
+  String get kindOne => 'Én hedder';
+  @override
+  String get kindOneHint => 'Navnet på knappen, der opretter en.';
+  @override
+  String get kindMany => 'Flere hedder';
+  @override
+  String get kindManyHint => 'Navnet på deres mappe og deres panel.';
+  @override
+  String get kindInOverview => 'Vis dem i oversigten';
+  @override
+  String get kindInOverviewHint => 'Et panel i nye projekter af denne type.';
+  @override
+  String get kindInProjects => 'Også i de projekter, du allerede har';
+  @override
+  String get kindInProjectsHint => 'Panelet kommer sidst i deres oversigt.';
+  @override
   String get projectKindAdd => 'Tilføj en slags note';
   @override
   String get projectTypeNews => 'Nyt i appens type';

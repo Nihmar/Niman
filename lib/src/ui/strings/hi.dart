@@ -6629,6 +6629,34 @@ final class HindiStrings extends Strings {
       'पहले से लिखे नोट दोबारा नहीं लिखे जाते: यहाँ हटाया गया गुण उनमें बना '
       'रहता है।';
   @override
+  String get projectOverview => 'अवलोकन';
+  @override
+  String get typeOverviewAbout =>
+      'इस प्रकार का हर नया प्रोजेक्ट इन पैनलों से शुरू होता है। मौजूदा '
+      'प्रोजेक्ट वैसे ही रहते हैं।';
+  @override
+  String get typeOverviewNotesOf => 'इस प्रोजेक्ट के नोट्स के साथ';
+  @override
+  String get kindNewAbout =>
+      'नोट के प्रकार के अपने गुण होते हैं, जैसे दृश्य की स्थिति। उन्हें आप बाद '
+      'में जोड़ते हैं।';
+  @override
+  String get kindOne => 'एक को कहते हैं';
+  @override
+  String get kindOneHint => 'उसे बनाने वाले बटन का नाम।';
+  @override
+  String get kindMany => 'कई को कहते हैं';
+  @override
+  String get kindManyHint => 'उनके फ़ोल्डर और पैनल का नाम।';
+  @override
+  String get kindInOverview => 'इन्हें अवलोकन में दिखाएँ';
+  @override
+  String get kindInOverviewHint => 'इस प्रकार के नए प्रोजेक्ट में एक पैनल।';
+  @override
+  String get kindInProjects => 'मौजूदा प्रोजेक्ट में भी';
+  @override
+  String get kindInProjectsHint => 'पैनल उनके अवलोकन के अंत में जाता है।';
+  @override
   String get projectKindAdd => 'नोट का प्रकार जोड़ें';
   @override
   String get projectTypeNews => 'ऐप के प्रकार में नया';

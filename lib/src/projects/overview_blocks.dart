@@ -3,12 +3,15 @@
 library;
 
 import 'package:niman/src/export/export_sources.dart';
+import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/overview_panels.dart';
+import 'package:niman/src/projects/project_kinds.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart' show manuscriptNoteType;
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/views/view_choices.dart' show projectOwnKinds;
 
 /// Whether the project note [text] says what its Overview shows: it has a
 /// `view` block of its own.
@@ -71,6 +74,16 @@ List<ReadyPanel> standardPanels(
 /// The panel that lists the notes of `type:` [type], called [name] together.
 ReadyPanel kindPanel(String type, String name) =>
     _view(name, 'find: type:$type\nlimit: 8\nwidth: half', title: name);
+
+/// A panel for each kind of note [templates] give [project].
+List<ReadyPanel> kindPanels(Project project, List<ProjectTemplate> templates) =>
+    [
+      for (final MapEntry(key: type, value: name) in kindHeadings(
+        project,
+        templates,
+      ).entries)
+        if (!projectOwnKinds.contains(type)) kindPanel(type, name),
+    ];
 
 /// The note [text] with [panels] after what it has.
 String withPanels(String text, Iterable<OverviewPanel> panels) {

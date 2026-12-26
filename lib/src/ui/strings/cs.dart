@@ -6717,6 +6717,34 @@ final class CzechStrings extends Strings {
       'Už napsané poznámky se nepřepisují: vlastnost odebraná zde v nich '
       'zůstává.';
   @override
+  String get projectOverview => 'Přehled';
+  @override
+  String get typeOverviewAbout =>
+      'Každý nový projekt tohoto typu začíná s těmito panely. Stávající '
+      'projekty zůstanou, jak jsou.';
+  @override
+  String get typeOverviewNotesOf => 'S poznámkami projektu';
+  @override
+  String get kindNewAbout =>
+      'Druh poznámky má vlastní vlastnosti, jako má scéna stav. Přidáte je '
+      'potom.';
+  @override
+  String get kindOne => 'Jedna se jmenuje';
+  @override
+  String get kindOneHint => 'Název tlačítka, které ji vytvoří.';
+  @override
+  String get kindMany => 'Více se jmenuje';
+  @override
+  String get kindManyHint => 'Název jejich složky a jejich panelu.';
+  @override
+  String get kindInOverview => 'Zobrazit je v přehledu';
+  @override
+  String get kindInOverviewHint => 'Panel v nových projektech tohoto typu.';
+  @override
+  String get kindInProjects => 'Také v projektech, které už máte';
+  @override
+  String get kindInProjectsHint => 'Panel přijde na konec jejich přehledu.';
+  @override
   String get projectKindAdd => 'Přidat druh poznámky';
   @override
   String get projectTypeNews => 'Novinky v typu aplikace';

@@ -6752,6 +6752,36 @@ final class AlbanianStrings extends Strings {
   String get projectTypesAbout =>
       'Shënimet e shkruara nuk rishkruhen: një veti e hequr këtu mbetet në to.';
   @override
+  String get projectOverview => 'Përmbledhje';
+  @override
+  String get typeOverviewAbout =>
+      'Çdo projekt i ri i këtij lloji nis me këto panele. Ata që ekzistojnë '
+      'mbeten siç janë.';
+  @override
+  String get typeOverviewNotesOf => 'Me shënimet e';
+  @override
+  String get kindNewAbout =>
+      'Një lloj shënimi ka vetitë e veta, siç ka skena gjendjen. I shton më '
+      'pas.';
+  @override
+  String get kindOne => 'Një quhet';
+  @override
+  String get kindOneHint => 'Emri i butonit që krijon një.';
+  @override
+  String get kindMany => 'Shumë quhen';
+  @override
+  String get kindManyHint => 'Emri i dosjes dhe i panelit të tyre.';
+  @override
+  String get kindInOverview => 'Shfaqi te përmbledhja';
+  @override
+  String get kindInOverviewHint =>
+      'Një panel në projektet e reja të këtij lloji.';
+  @override
+  String get kindInProjects => 'Edhe në projektet që ke tashmë';
+  @override
+  String get kindInProjectsHint =>
+      'Paneli shkon në fund të përmbledhjes së tyre.';
+  @override
   String get projectKindAdd => 'Shto një lloj shënimi';
   @override
   String get projectTypeNews => 'Të reja në llojin e aplikacionit';

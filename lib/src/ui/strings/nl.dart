@@ -6815,6 +6815,36 @@ final class DutchStrings extends Strings {
       'Al geschreven notities worden niet herschreven: een eigenschap die je '
       'hier weghaalt, blijft erin staan.';
   @override
+  String get projectOverview => 'Overzicht';
+  @override
+  String get typeOverviewAbout =>
+      'Elk nieuw project van dit type begint met deze panelen. Bestaande '
+      'projecten blijven zoals ze zijn.';
+  @override
+  String get typeOverviewNotesOf => 'Met de notities van';
+  @override
+  String get kindNewAbout =>
+      'Een soort notitie heeft eigen eigenschappen, zoals een scène een status '
+      'heeft. Die voeg je daarna toe.';
+  @override
+  String get kindOne => 'Eén heet';
+  @override
+  String get kindOneHint => 'De naam van de knop die er een maakt.';
+  @override
+  String get kindMany => 'Meerdere heten';
+  @override
+  String get kindManyHint => 'De naam van hun map en hun paneel.';
+  @override
+  String get kindInOverview => 'In het overzicht tonen';
+  @override
+  String get kindInOverviewHint =>
+      'Een paneel in nieuwe projecten van dit type.';
+  @override
+  String get kindInProjects => 'Ook in de projecten die je al hebt';
+  @override
+  String get kindInProjectsHint =>
+      'Het paneel komt achteraan in hun overzicht.';
+  @override
   String get projectKindAdd => 'Notitiesoort toevoegen';
   @override
   String get projectTypeNews => 'Nieuw in het type van de app';

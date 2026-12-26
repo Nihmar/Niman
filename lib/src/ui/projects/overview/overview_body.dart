@@ -11,7 +11,6 @@ import 'package:niman/src/core/files.dart' show pathInLibrary;
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/overview_blocks.dart';
-import 'package:niman/src/projects/project_kinds.dart';
 import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/overview/overview_editor.dart';
@@ -21,7 +20,6 @@ import 'package:niman/src/ui/projects/overview/overview_text.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_block_view.dart';
-import 'package:niman/src/views/view_choices.dart' show projectOwnKinds;
 
 /// The Overview of the project whose note [host] holds.
 final class ProjectOverviewBody extends StatefulWidget {
@@ -94,7 +92,6 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
   Future<void> _customise(ProjectOverview overview) async {
     final templates = await _state!.templatesOf(overview.project);
     if (!mounted) return;
-    final headings = kindHeadings(overview.project, templates);
     setState(
       () => _changing = (
         standard: standardPanels(
@@ -102,10 +99,7 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
           overview: overview,
           tasks: widget.host.projects?.tasks?.call() != null,
         ),
-        kinds: [
-          for (final MapEntry(key: type, value: name) in headings.entries)
-            if (!projectOwnKinds.contains(type)) kindPanel(type, name),
-        ],
+        kinds: kindPanels(overview.project, templates),
       ),
     );
   }

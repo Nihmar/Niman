@@ -6639,6 +6639,34 @@ final class TurkishStrings extends Strings {
       'Zaten yazılmış notlar yeniden yazılmaz: buradan kaldırılan bir özellik '
       'onlarda kalır.';
   @override
+  String get projectOverview => 'Genel bakış';
+  @override
+  String get typeOverviewAbout =>
+      'Bu türden her yeni proje bu panellerle başlar. Var olan projeler olduğu '
+      'gibi kalır.';
+  @override
+  String get typeOverviewNotesOf => 'Şu projenin notlarıyla';
+  @override
+  String get kindNewAbout =>
+      'Bir not türünün, sahnenin durumu gibi, kendi özellikleri vardır. Onları '
+      'sonra eklersiniz.';
+  @override
+  String get kindOne => 'Birinin adı';
+  @override
+  String get kindOneHint => 'Onu oluşturan düğmenin adı.';
+  @override
+  String get kindMany => 'Birden çoğunun adı';
+  @override
+  String get kindManyHint => 'Klasörlerinin ve panellerinin adı.';
+  @override
+  String get kindInOverview => 'Genel bakışta göster';
+  @override
+  String get kindInOverviewHint => 'Bu türden yeni projelerde bir panel.';
+  @override
+  String get kindInProjects => 'Var olan projelerde de';
+  @override
+  String get kindInProjectsHint => 'Panel, genel bakışlarının sonuna eklenir.';
+  @override
   String get projectKindAdd => 'Not türü ekle';
   @override
   String get projectTypeNews => 'Uygulamanın türündeki yenilikler';

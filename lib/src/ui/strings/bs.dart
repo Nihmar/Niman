@@ -6778,6 +6778,34 @@ final class BosnianStrings extends Strings {
       'Već napisane bilješke se ne prepisuju: svojstvo uklonjeno ovdje ostaje '
       'u njima.';
   @override
+  String get projectOverview => 'Pregled';
+  @override
+  String get typeOverviewAbout =>
+      'Svaki novi projekat ove vrste počinje s ovim okvirima. Postojeći '
+      'projekti ostaju kakvi jesu.';
+  @override
+  String get typeOverviewNotesOf => 'S bilješkama projekta';
+  @override
+  String get kindNewAbout =>
+      'Vrsta bilješke ima svoja svojstva, kao što scena ima status. Dodaješ ih '
+      'poslije.';
+  @override
+  String get kindOne => 'Jedna se zove';
+  @override
+  String get kindOneHint => 'Naziv dugmeta koje je pravi.';
+  @override
+  String get kindMany => 'Više njih se zove';
+  @override
+  String get kindManyHint => 'Naziv njihove mape i njihovog okvira.';
+  @override
+  String get kindInOverview => 'Prikaži ih u pregledu';
+  @override
+  String get kindInOverviewHint => 'Okvir u novim projektima ove vrste.';
+  @override
+  String get kindInProjects => 'I u projektima koje već imaš';
+  @override
+  String get kindInProjectsHint => 'Okvir ide na kraj njihovog pregleda.';
+  @override
   String get projectKindAdd => 'Dodaj vrstu bilješke';
   @override
   String get projectTypeNews => 'Novo u tipu aplikacije';

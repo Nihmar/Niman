@@ -7,6 +7,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/diagram_builder/builder_history.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
@@ -26,12 +27,14 @@ Future<String?> showViewEditor(
   BuildContext context, {
   required ProjectSheets sheets,
   required String notePath,
+  List<ProjectTemplate>? templates,
   String? source,
   VoidCallback? onShowText,
 }) {
   ViewEditor editor({required bool dialog}) => ViewEditor(
     sheets: sheets,
     notePath: notePath,
+    templates: templates,
     source: source,
     dialog: dialog,
     onShowText: onShowText,
@@ -62,6 +65,7 @@ final class ViewEditor extends StatefulWidget {
     required this.notePath,
     required this.source,
     required this.dialog,
+    this.templates,
     this.onShowText,
     super.key,
   });
@@ -71,6 +75,9 @@ final class ViewEditor extends StatefulWidget {
 
   /// The note the block is in, library-relative.
   final String notePath;
+
+  /// Those of the type it is made for, where the note is of no project.
+  final List<ProjectTemplate>? templates;
 
   /// The body of the fence; null for a new block.
   final String? source;
@@ -98,6 +105,7 @@ final class _ViewEditorState extends State<ViewEditor> {
     final choices = await ViewChoices.read(
       widget.sheets.state,
       widget.notePath,
+      templates: widget.templates,
     );
     if (!mounted) return;
     setState(() => _editing = ViewEditing(widget.source ?? '', choices));

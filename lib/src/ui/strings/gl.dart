@@ -6765,6 +6765,34 @@ final class GalicianStrings extends Strings {
       'As notas xa escritas non se reescriben: unha propiedade quitada aquí '
       'queda nelas.';
   @override
+  String get projectOverview => 'Resumo';
+  @override
+  String get typeOverviewAbout =>
+      'Cada proxecto novo deste tipo comeza con estes paneis. Os que xa '
+      'existen quedan como están.';
+  @override
+  String get typeOverviewNotesOf => 'Coas notas de';
+  @override
+  String get kindNewAbout =>
+      'Un tipo de nota ten as súas propiedades, como unha escena ten o seu '
+      'estado. Engádelas despois.';
+  @override
+  String get kindOne => 'Unha chámase';
+  @override
+  String get kindOneHint => 'O nome do botón que crea unha.';
+  @override
+  String get kindMany => 'Moitas chámanse';
+  @override
+  String get kindManyHint => 'O nome do seu cartafol e do seu panel.';
+  @override
+  String get kindInOverview => 'Mostralas no resumo';
+  @override
+  String get kindInOverviewHint => 'Un panel nos proxectos novos deste tipo.';
+  @override
+  String get kindInProjects => 'Tamén nos proxectos que xa tes';
+  @override
+  String get kindInProjectsHint => 'O panel vai ao final do seu resumo.';
+  @override
   String get projectKindAdd => 'Engadir un tipo de nota';
   @override
   String get projectTypeNews => 'Novidades no tipo da aplicación';

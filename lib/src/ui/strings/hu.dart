@@ -6733,6 +6733,34 @@ final class HungarianStrings extends Strings {
       'A már megírt jegyzetek nem íródnak át: az itt eltávolított tulajdonság '
       'bennük marad.';
   @override
+  String get projectOverview => 'Áttekintés';
+  @override
+  String get typeOverviewAbout =>
+      'Minden új, ilyen típusú projekt ezekkel a panelekkel indul. A meglévő '
+      'projektek maradnak, ahogy vannak.';
+  @override
+  String get typeOverviewNotesOf => 'Ennek a jegyzeteivel';
+  @override
+  String get kindNewAbout =>
+      'Egy jegyzetfajtának saját tulajdonságai vannak, ahogy a jelenetnek '
+      'állapota. Ezeket utána adod hozzá.';
+  @override
+  String get kindOne => 'Egynek a neve';
+  @override
+  String get kindOneHint => 'A létrehozó gomb neve.';
+  @override
+  String get kindMany => 'Többnek a neve';
+  @override
+  String get kindManyHint => 'A mappájuk és a paneljük neve.';
+  @override
+  String get kindInOverview => 'Megjelenítés az áttekintésben';
+  @override
+  String get kindInOverviewHint => 'Egy panel az ilyen típusú új projektekben.';
+  @override
+  String get kindInProjects => 'A meglévő projektekben is';
+  @override
+  String get kindInProjectsHint => 'A panel az áttekintésük végére kerül.';
+  @override
   String get projectKindAdd => 'Jegyzetfajta hozzáadása';
   @override
   String get projectTypeNews => 'Újdonságok az alkalmazás típusában';

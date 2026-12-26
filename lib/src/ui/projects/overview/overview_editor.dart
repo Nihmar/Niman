@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/projects/overview_blocks.dart';
 import 'package:niman/src/projects/overview_panels.dart';
+import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/projects/overview/overview_add_dialog.dart';
 import 'package:niman/src/ui/projects/overview/overview_panel_card.dart';
@@ -24,6 +25,7 @@ final class OverviewEditor extends StatefulWidget {
     required this.sheets,
     required this.notePath,
     required this.onChanged,
+    this.templates,
     this.onDone,
     super.key,
   });
@@ -42,6 +44,9 @@ final class OverviewEditor extends StatefulWidget {
 
   /// The project note the panels are shown for; null for none.
   final String? notePath;
+
+  /// The templates of the type a view is made for, where there is no project.
+  final List<ProjectTemplate>? templates;
 
   /// Takes the text as it is after a change.
   final ValueChanged<String> onChanged;
@@ -98,6 +103,7 @@ final class _OverviewEditorState extends State<OverviewEditor> {
     context,
     sheets: widget.sheets,
     notePath: widget.notePath ?? '',
+    templates: widget.templates,
     source: source,
   );
 

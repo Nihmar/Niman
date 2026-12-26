@@ -6647,6 +6647,34 @@ final class EstonianStrings extends Strings {
       'Juba kirjutatud märkmeid ei kirjutata ümber: siin eemaldatud omadus '
       'jääb neisse alles.';
   @override
+  String get projectOverview => 'Ülevaade';
+  @override
+  String get typeOverviewAbout =>
+      'Iga uus seda tüüpi projekt algab nende paneelidega. Olemasolevad '
+      'projektid jäävad nii, nagu on.';
+  @override
+  String get typeOverviewNotesOf => 'Projekti märkmetega';
+  @override
+  String get kindNewAbout =>
+      'Märkme liigil on oma omadused, nagu stseenil on olek. Need lisad '
+      'hiljem.';
+  @override
+  String get kindOne => 'Üks on';
+  @override
+  String get kindOneHint => 'Nupu nimi, mis selle loob.';
+  @override
+  String get kindMany => 'Mitu on';
+  @override
+  String get kindManyHint => 'Nende kausta ja paneeli nimi.';
+  @override
+  String get kindInOverview => 'Näita neid ülevaates';
+  @override
+  String get kindInOverviewHint => 'Paneel seda tüüpi uutes projektides.';
+  @override
+  String get kindInProjects => 'Ka projektides, mis sul juba on';
+  @override
+  String get kindInProjectsHint => 'Paneel läheb nende ülevaate lõppu.';
+  @override
   String get projectKindAdd => 'Lisa märkme liik';
   @override
   String get projectTypeNews => 'Uut rakenduse tüübis';

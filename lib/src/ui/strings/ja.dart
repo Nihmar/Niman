@@ -6148,6 +6148,31 @@ final class JapaneseStrings extends Strings {
   @override
   String get projectTypesAbout => 'すでに書いたノートは書き換えません。ここで外したプロパティはノートに残ります。';
   @override
+  String get projectOverview => '概要';
+  @override
+  String get typeOverviewAbout =>
+      'このタイプの新しいプロジェクトはこれらのパネルで始まります。既存のプロジェクトは変わりません。';
+  @override
+  String get typeOverviewNotesOf => '表示に使うプロジェクト';
+  @override
+  String get kindNewAbout => 'ノートの種類には、シーンの状態のように独自のプロパティがあります。後で追加します。';
+  @override
+  String get kindOne => '一つの呼び名';
+  @override
+  String get kindOneHint => '作成ボタンの名前になります。';
+  @override
+  String get kindMany => 'まとめた呼び名';
+  @override
+  String get kindManyHint => 'フォルダーとパネルの名前になります。';
+  @override
+  String get kindInOverview => '概要に表示する';
+  @override
+  String get kindInOverviewHint => 'このタイプの新しいプロジェクトにパネルを置きます。';
+  @override
+  String get kindInProjects => '既存のプロジェクトにも追加';
+  @override
+  String get kindInProjectsHint => 'パネルは概要の最後に入ります。';
+  @override
   String get projectKindAdd => 'ノートの種類を追加';
   @override
   String get projectTypeNews => 'アプリの種類の新しい項目';

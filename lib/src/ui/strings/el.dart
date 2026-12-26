@@ -6930,6 +6930,35 @@ final class GreekStrings extends Strings {
       'Οι σημειώσεις που έχουν ήδη γραφτεί δεν ξαναγράφονται: μια ιδιότητα που '
       'αφαιρείται εδώ μένει σε αυτές.';
   @override
+  String get projectOverview => 'Επισκόπηση';
+  @override
+  String get typeOverviewAbout =>
+      'Κάθε νέο έργο αυτού του τύπου ξεκινά με αυτά τα πλαίσια. Τα υπάρχοντα '
+      'έργα μένουν όπως είναι.';
+  @override
+  String get typeOverviewNotesOf => 'Με τις σημειώσεις του';
+  @override
+  String get kindNewAbout =>
+      'Ένα είδος σημείωσης έχει δικές του ιδιότητες, όπως μια σκηνή έχει '
+      'κατάσταση. Τις προσθέτετε μετά.';
+  @override
+  String get kindOne => 'Μία λέγεται';
+  @override
+  String get kindOneHint => 'Το όνομα του κουμπιού που δημιουργεί μία.';
+  @override
+  String get kindMany => 'Πολλές λέγονται';
+  @override
+  String get kindManyHint => 'Το όνομα του φακέλου και του πλαισίου τους.';
+  @override
+  String get kindInOverview => 'Εμφάνιση στην επισκόπηση';
+  @override
+  String get kindInOverviewHint => 'Ένα πλαίσιο στα νέα έργα αυτού του τύπου.';
+  @override
+  String get kindInProjects => 'Και στα έργα που έχετε ήδη';
+  @override
+  String get kindInProjectsHint =>
+      'Το πλαίσιο μπαίνει στο τέλος της επισκόπησής τους.';
+  @override
   String get projectKindAdd => 'Προσθήκη είδους σημείωσης';
   @override
   String get projectTypeNews => 'Νέα στον τύπο της εφαρμογής';

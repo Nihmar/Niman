@@ -85,23 +85,26 @@ Future<bool> copyProjectType(
 String kindTypeOf(String name) =>
     name.trim().toLowerCase().replaceAll(RegExp(r'\s+'), '-');
 
-/// Adds a kind of note called [name] to [type] and answers the path of its
-/// template; null when the type has one already.
+/// Adds a kind of note called [name] to [type], kept in [folder] of a project,
+/// and answers the path of its template; null when the type has one already.
 Future<String?> addNoteKind(
   LibrarySession session,
   String type,
-  String name,
-) async {
+  String name, {
+  required String folder,
+}) async {
   final ops = session.ops;
   final kind = kindTypeOf(name);
   if (ops == null || kind.isEmpty) return null;
   final there = await projectTemplates(session, type);
   if (there.any((template) => template.type == kind)) return null;
-  final folder = await ops.ensureFolder(await projectTypeFolder(session, type));
+  final templates = await ops.ensureFolder(
+    await projectTypeFolder(session, type),
+  );
   final made = await ops.createNote(
-    parentPath: folder.path,
+    parentPath: templates.path,
     name: name.trim(),
-    content: newKindTemplate(type: kind, folder: name.trim()),
+    content: newKindTemplate(type: kind, folder: folder),
   );
   return made.path;
 }

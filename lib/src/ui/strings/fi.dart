@@ -6754,6 +6754,35 @@ final class FinnishStrings extends Strings {
       'Jo kirjoitettuja muistiinpanoja ei kirjoiteta uudelleen: täältä '
       'poistettu ominaisuus jää niihin.';
   @override
+  String get projectOverview => 'Yleiskatsaus';
+  @override
+  String get typeOverviewAbout =>
+      'Jokainen uusi tämän tyypin projekti alkaa näillä paneeleilla. Nykyiset '
+      'projektit pysyvät ennallaan.';
+  @override
+  String get typeOverviewNotesOf => 'Projektin muistiinpanoilla';
+  @override
+  String get kindNewAbout =>
+      'Muistiinpanolajilla on omat ominaisuutensa, kuten kohtauksella on tila. '
+      'Ne lisätään jälkeenpäin.';
+  @override
+  String get kindOne => 'Yksi on nimeltään';
+  @override
+  String get kindOneHint => 'Sen luovan painikkeen nimi.';
+  @override
+  String get kindMany => 'Useat ovat nimeltään';
+  @override
+  String get kindManyHint => 'Niiden kansion ja paneelin nimi.';
+  @override
+  String get kindInOverview => 'Näytä ne yleiskatsauksessa';
+  @override
+  String get kindInOverviewHint => 'Paneeli tämän tyypin uusissa projekteissa.';
+  @override
+  String get kindInProjects => 'Myös nykyisissä projekteissa';
+  @override
+  String get kindInProjectsHint =>
+      'Paneeli tulee niiden yleiskatsauksen loppuun.';
+  @override
   String get projectKindAdd => 'Lisää muistiinpanolaji';
   @override
   String get projectTypeNews => 'Uutta sovelluksen tyypissä';

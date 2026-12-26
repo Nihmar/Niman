@@ -6791,6 +6791,34 @@ final class BelarusianStrings extends Strings {
       'Ужо напісаныя нататкі не перапісваюцца: уласцівасць, прыбраная тут, '
       'застаецца ў іх.';
   @override
+  String get projectOverview => 'Агляд';
+  @override
+  String get typeOverviewAbout =>
+      'Кожны новы праект гэтага тыпу пачынаецца з гэтых панэляў. Праекты, што '
+      'ўжо ёсць, застаюцца як былі.';
+  @override
+  String get typeOverviewNotesOf => 'З нататкамі праекта';
+  @override
+  String get kindNewAbout =>
+      'Від нататак мае свае ўласцівасці, як сцэна мае статус. Вы дадасце іх '
+      'пасля.';
+  @override
+  String get kindOne => 'Адна называецца';
+  @override
+  String get kindOneHint => 'Назва кнопкі, якая яе стварае.';
+  @override
+  String get kindMany => 'Многія называюцца';
+  @override
+  String get kindManyHint => 'Назва іх папкі і іх панэлі.';
+  @override
+  String get kindInOverview => 'Паказваць іх у аглядзе';
+  @override
+  String get kindInOverviewHint => 'Панэль у новых праектах гэтага тыпу.';
+  @override
+  String get kindInProjects => 'Таксама ў праектах, якія ўжо ёсць';
+  @override
+  String get kindInProjectsHint => 'Панэль дадаецца ў канец іх агляду.';
+  @override
   String get projectKindAdd => 'Дадаць від нататкі';
   @override
   String get projectTypeNews => 'Новае ў тыпе праграмы';
