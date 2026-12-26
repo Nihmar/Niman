@@ -24,6 +24,8 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/editor/markdown_format.dart';
 import 'package:niman/src/flashcards/review_store.dart';
+import 'package:niman/src/kanban/board_parser.dart';
+import 'package:niman/src/kanban/card_edits.dart';
 import 'package:niman/src/library/trash_manifest.dart';
 import 'package:niman/src/links/heading_rename.dart';
 import 'package:niman/src/links/link_moves.dart';
@@ -123,6 +125,26 @@ void main() {
     final text = chat.toString();
     expect(parseAudioChat(text), hasLength(4000));
     _held('chat of 2,000 recordings', 40, () => parseAudioChat(text));
+  });
+
+  test('a board of two thousand cards is read at every edit of it', () {
+    final board = StringBuffer('---\ntype: kanban\n---\n');
+    for (var column = 0; column < 5; column++) {
+      board.write('## Column $column\n\n');
+      for (var i = 0; i < 400; i++) {
+        board.write(
+          '- [ ] Card $i on [[Some note]] and **more** #work due:2026-12-30\n'
+          '  A line under it with [a link](https://example.org).\n',
+        );
+      }
+      board.write('\n');
+    }
+    final text = board.toString();
+    expect(parseKanban(text).columns, hasLength(5));
+    // Once to make the edit, once to draw what it made.
+    _held('a card of 2,000 checked', 16, () {
+      parseKanban(toggleCard(text, 2, 200));
+    });
   });
 
   group('twenty thousand tasks done and five thousand open', () {

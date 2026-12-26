@@ -3,10 +3,12 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/kanban/board_parser.dart';
 import 'package:niman/src/kanban/card_edits.dart';
 import 'package:niman/src/kanban/column_edits.dart';
 import 'package:niman/src/kanban/kanban_board.dart';
+import 'package:niman/src/kanban/line_facts.dart';
 
 const List<String> _units = <String>[
   '## Todo',
@@ -104,6 +106,24 @@ void main() {
     final random = Random(1154);
     for (var i = 0; i < 600; i++) {
       _checkBoard(_note(random));
+    }
+  });
+
+  test('random notes: a line says what it is without what is inside it', () {
+    String told(StyledLine line) {
+      final it = LineFacts.of(line);
+      return '${it.isProtected} ${it.headingLevel} ${it.headingMarkerEnd} '
+          '${it.marker} ${it.markerEnd} ${it.boxStart}';
+    }
+
+    final random = Random(1664);
+    for (var i = 0; i < 300; i++) {
+      final lines = _note(random).replaceAll('\r', '').split('\n');
+      final whole = HighlightDocument.fromLines(lines);
+      final block = HighlightDocument.fromLines(lines);
+      for (var at = 0; at < lines.length; at++) {
+        expect(told(block.blockLineAt(at)), told(whole.lineAt(at)));
+      }
     }
   });
 

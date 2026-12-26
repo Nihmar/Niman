@@ -134,6 +134,18 @@ final class HighlightDocument {
     return StyledLine(_lines[line].text, _tokensOf(line));
   }
 
+  /// [lineAt] with only the tokens that say what block the line is: a fence, a
+  /// heading, a list item and its box. For who reads a whole note for its
+  /// shape, as a board does; nothing is kept.
+  StyledLine blockLineAt(int line) {
+    _materialize(line);
+    final at = _lines[line];
+    return StyledLine(
+      at.text,
+      LineTokenizer.lineTokens(at.text, at.entering!, line, inline: false),
+    );
+  }
+
   /// Line [index]'s tokens, made the first time they are asked for: the
   /// block state carried into it is already known ([_materialize]).
   List<Token> _tokensOf(int index) {

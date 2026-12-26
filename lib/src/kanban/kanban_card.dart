@@ -1,8 +1,10 @@
+import 'package:niman/src/todo/parser.dart';
+
 /// One card of a kanban board: a top-level list item of a column and the
 /// lines nested under it.
 final class KanbanCard {
   /// Creates a card.
-  const new({
+  new({
     required this.line,
     required this.end,
     required this.indent,
@@ -12,8 +14,6 @@ final class KanbanCard {
     required this.checked,
     required this.title,
     required this.body,
-    required this.tags,
-    required this.due,
   });
 
   /// The 0-based index of the card's first line in the note text (split on
@@ -52,11 +52,16 @@ final class KanbanCard {
   final List<String> body;
 
   /// The `#tag` words of the title, without the `#`.
-  final List<String> tags;
+  List<String> get tags => _task.hashtags;
 
   /// The first valid `due:YYYY-MM-DD` of the title, as a local date; null
   /// when there is none.
-  final DateTime? due;
+  DateTime? get due => _task.due;
+
+  /// The title read by the todo.txt parser the app already has, so `#tag` and
+  /// `due:YYYY-MM-DD` mean on a card what they mean on a task. Read when it is
+  /// asked for: a board draws the few cards in view.
+  late final TodoTask _task = parseTodoLine(title);
 
   /// Whether the card has a task box.
   bool get hasBox => checked != null;
