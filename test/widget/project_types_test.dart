@@ -7,6 +7,7 @@ import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/ui/app_switch_list_tile.dart';
 import 'package:niman/src/ui/guide_button.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/types/project_types_page.dart';
@@ -180,7 +181,7 @@ void main() {
     await tester.enterText(key('kind-one'), 'Magic item');
     await tester.enterText(key('kind-many'), 'Magic items');
     await tester.pump();
-    final inProjects = tester.widget<SwitchListTile>(key('kind-projects'));
+    final inProjects = tester.widget<AppSwitchListTile>(key('kind-projects'));
     expect(inProjects.value, isFalse);
     expect(inProjects.onChanged, isNull);
     await tap(tester, 'kind-create');

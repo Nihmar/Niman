@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart' show sanitizeName;
+import 'package:niman/src/ui/app_switch_list_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A kind of note to be made (#1601): what one is called and what many are, and
@@ -94,7 +95,7 @@ final class _KindDialogState extends State<_KindDialog> {
               onSubmitted: (_) => _create(),
             ),
             gap,
-            SwitchListTile(
+            AppSwitchListTile(
               key: const Key('kind-overview'),
               contentPadding: EdgeInsets.zero,
               title: Text(AppStrings.kindInOverview),
@@ -102,7 +103,7 @@ final class _KindDialogState extends State<_KindDialog> {
               value: _overview,
               onChanged: (on) => setState(() => _overview = on),
             ),
-            SwitchListTile(
+            AppSwitchListTile(
               key: const Key('kind-projects'),
               contentPadding: EdgeInsets.zero,
               title: Text('${AppStrings.kindInProjects} (${widget.projects})'),
