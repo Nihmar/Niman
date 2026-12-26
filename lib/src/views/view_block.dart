@@ -50,7 +50,11 @@ const Map<String, String> viewBlockKeys = {
   'sort': 'when, -words',
   'limit': '1-500',
   'in': 'project, library, Folder/Name',
+  'width': 'full, half',
 };
+
+/// Those that say what is asked, which a part of a project has no use for.
+const List<String> viewQuestionKeys = ['find', 'fields', 'group', 'sort'];
 
 /// A block read: the question, and never an answer.
 ///
@@ -67,6 +71,8 @@ final class ViewBlock {
     this.sort,
     this.limit = 50,
     this.place,
+    this.half = false,
+    this.written = const {},
     this.errors = const [],
   });
 
@@ -118,7 +124,7 @@ final class ViewBlock {
         : ViewShow.values.byName(read['show']!.toLowerCase());
     if (show.ofProject) {
       // They ask nothing: a question they left out unsaid would look answered.
-      for (final key in ['find', 'fields', 'group', 'sort']) {
+      for (final key in viewQuestionKeys) {
         if (lines[key] case final line?) {
           errors.add(
             TodoBlockError(
@@ -143,6 +149,8 @@ final class ViewBlock {
       sort: read['sort'],
       limit: int.parse(read['limit'] ?? '50'),
       place: read['in'],
+      half: read['width']?.toLowerCase() == 'half',
+      written: read,
       errors: errors,
     );
   }
@@ -150,6 +158,7 @@ final class ViewBlock {
   static bool _reads(String key, String value) => switch (key) {
     'show' => ViewShow.values.any((it) => it.name == value.toLowerCase()),
     'fields' => _names(value).isNotEmpty,
+    'width' => const {'full', 'half'}.contains(value.toLowerCase()),
     'group' => !value.contains(','),
     'sort' => RegExp(r'^-?[^\s,:-][^\s,:]*$').hasMatch(value),
     'limit' => switch (int.tryParse(value)) {
@@ -187,6 +196,13 @@ final class ViewBlock {
   /// Where it looks, as written: `project`, `library` or a folder. Null for the
   /// project it is in, or the library outside of one.
   final String? place;
+
+  /// Whether it takes half the width of an Overview that has two columns; a
+  /// note has one, and there it is as wide as any.
+  final bool half;
+
+  /// The lines that could be read, by their key.
+  final Map<String, String> written;
 
   /// The lines that could not be read, in order.
   final List<TodoBlockError> errors;

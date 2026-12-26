@@ -18,6 +18,8 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/views/export_view_blocks.dart';
 import 'package:niman/src/views/view_answer.dart';
 import 'package:niman/src/views/view_block.dart';
+import 'package:niman/src/views/view_draft.dart';
+import 'package:niman/src/views/view_find.dart';
 import 'package:niman/src/views/view_reader.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -75,6 +77,83 @@ void main() {
         [for (final it in block.errors) (it.line, it.key)],
         [(1, 'find'), (3, 'sort')],
       );
+    });
+  });
+
+  group('made in a form', () {
+    test('is written a line for each thing said', () {
+      final draft = ViewDraft.read(
+        'show: cards\nfield: title\nLIMIT: 12\nfind: type:scene\n'
+        'limit: 0\nwidth: Half',
+      );
+      expect(draft.block.half, isTrue);
+      expect(
+        draft.source,
+        'find: type:scene\nshow: cards\nlimit: 12\nwidth: Half',
+      );
+      expect(
+        draft.set('show', null).set('limit', ' ').set('sort', '-words').source,
+        'find: type:scene\nsort: -words\nwidth: Half',
+      );
+      // A part of a project asks nothing; the question waits.
+      final part = draft.set('show', 'checks');
+      expect(part.source, 'show: checks\nlimit: 12\nwidth: Half');
+      expect(ViewBlock.parse(part.source).errors, isEmpty);
+      expect(part.set('show', 'cards').source, draft.source);
+      expect(ViewBlock.parse('width: wide').errors.single.key, 'width');
+      expect(ViewBlock.parse('').half, isFalse);
+    });
+
+    test('takes its query apart, and puts it together again', () {
+      const keys = {'status', 'pov', 'rating'};
+      ViewFind read(String find) => ViewFind.read(find, fieldKeys: keys);
+
+      final scenes = read(
+        'type:scene -status:done pov:"Ada ""A"" Byron" rating:>=4 #work fog',
+      );
+      expect(scenes.kinds, ['scene']);
+      expect(scenes.conditions, [
+        (key: 'status', test: ViewTest.differs, value: 'done'),
+        (key: 'pov', test: ViewTest.equals, value: 'Ada "A" Byron'),
+      ]);
+      expect(scenes.rest, 'rating:>=4 #work fog');
+      expect(
+        scenes.text(keys),
+        'type:scene -status:done pov:"Ada ""A"" Byron" rating:>=4 #work fog',
+      );
+
+      final two = read('type:place OR type:event -mood=');
+      expect(two.kinds, ['place', 'event']);
+      expect(two.conditions.single.test, ViewTest.lacks);
+
+      // A property no note has yet, one that only is there, and one that is a
+      // word of the search are all said so that they are read back.
+      const made = ViewFind(
+        kinds: ['two words'],
+        conditions: [
+          (key: 'mood', test: ViewTest.equals, value: 'low tide'),
+          (key: 'pov', test: ViewTest.lacks, value: ''),
+          (key: 'in', test: ViewTest.differs, value: 'x'),
+          (key: 'rating', test: ViewTest.equals, value: '>4'),
+          (key: 'status', test: ViewTest.equals, value: ' '),
+          (key: 'status', test: ViewTest.has, value: ''),
+        ],
+        rest: 'a OR b',
+      );
+      final back = read(made.text(keys));
+      expect(back.kinds, made.kinds);
+      expect(back.conditions, [
+        for (final it in made.conditions)
+          if (it.value != ' ') it,
+      ]);
+      expect(back.rest, 'a OR b');
+
+      // What would not mean the same is left as it is written.
+      for (final find in ['fog OR status:done', 'status:a OR pov:b']) {
+        expect(read(find).conditions, isEmpty, reason: find);
+        expect(read(find).rest, find);
+      }
+      expect(read('').text(keys), '');
     });
   });
 

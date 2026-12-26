@@ -30,6 +30,7 @@ One `key: value` to a line, every line optional:
 | `sort:` | a property, numbers by size and dates by the calendar; a minus in front, `-rating`, puts the greatest first. The notes without it are last |
 | `limit:` | how many notes at most: 50 when left out, up to 500 |
 | `in:` | where it looks: `project`, `library` or a folder |
+| `width:` | `full` (the default) or `half`: how much of a project's [Overview](projects.md#the-overview) it takes where there is room for two columns. A note has one column, and there it changes nothing |
 
 `fields:` and `sort:` take any property, and also `title`, `name` (the file's),
 `words`, `modified` and `created`. Three more are worked out for you, unless the
