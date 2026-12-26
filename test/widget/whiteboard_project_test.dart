@@ -223,7 +223,10 @@ void main() {
 
     WhiteboardDocument last() => WhiteboardDocument.parse(saved.last);
 
-    Future<ProjectsState> open(WidgetTester tester) async {
+    Future<ProjectsState> open(
+      WidgetTester tester, {
+      String note = 'Characters/Ilde',
+    }) async {
       setSurfaceSize(tester, const Size(1000, 800));
       saved = [];
       changed = {};
@@ -270,8 +273,11 @@ void main() {
                 canvasZoom: 1,
               ),
               onMemento: (_) {},
-              load: () async =>
-                  WhiteboardRead.read(WhiteboardDocument.parse(board)),
+              load: () async => WhiteboardRead.read(
+                WhiteboardDocument.parse(
+                  board.replaceFirst('Characters/Ilde', note),
+                ),
+              ),
             ),
           ),
         ),
@@ -314,6 +320,26 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(last().node('t')!.text, text);
       expect(controller.contentOf('Book/Scenes/Teo.md'), contains(text));
+    });
+
+    testWidgets('a calendar is made from the date of a scene', (tester) async {
+      final _ = await open(tester, note: 'Scenes/Fog');
+      await press(tester, 'card-n');
+      await press(tester, 'fields');
+      await tester.tap(key('sheet-value-when'));
+      await settle(tester);
+      await tester.tap(key('story-date-calendar'));
+      await settle(tester);
+      await tester.tap(key('story-date-calendar--1'));
+      await settle(tester);
+      expect(key('whiteboard-card-fields'), findsNothing);
+      await tester.enterText(find.byType(TextField).last, 'Tides');
+      await tester.tap(find.text(AppStrings.actionOk));
+      await settle(tester);
+      expect(
+        controller.contentOf('Book/Scenes/Teo.md'),
+        '---\ntype: story-calendar\n---\n',
+      );
     });
 
     testWidgets('a field changed from the card is that line of the note', (
