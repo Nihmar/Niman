@@ -52,7 +52,8 @@ was counted.
   text, a template's text and what the sync brings do not count. The **notes
   created** by hand are counted with it.
 
-What it does not count: a note read aloud; a
+What it does not count: a note read aloud; a book read
+[in incognito](organization.md#reading-in-incognito); a
 [book opened from outside a library](organization.md#a-book-opened-from-outside-a-library);
 notes made by an import, a web capture, a transcription or the text
 recognition. On Android, text pasted from the keyboard's own clipboard reaches

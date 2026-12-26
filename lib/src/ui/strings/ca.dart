@@ -3566,6 +3566,30 @@ final class CatalanStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Afegiu-lo a la biblioteca per desar marcadors.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Llegeix en mode d’incògnit';
+
+  @override
+  String get incognitoStop => 'Desactiva el mode d’incògnit';
+
+  @override
+  String get incognitoOn => 'Incògnit: el punt de lectura no es desa';
+
+  @override
+  String get incognitoTurnOff => 'Desactiva';
+
+  @override
+  String get incognitoAsk =>
+      'Voleu tornar al punt desat o continuar des d’aquí? Si continueu, '
+      'aquest passa a ser el punt desat.';
+
+  @override
+  String get incognitoGoBack => 'Torna al punt desat';
+
+  @override
+  String get incognitoGoOn => 'Continua des d’aquí';
+
   @override
   String get bookmarksFilter => 'Filtra els marcadors';
 

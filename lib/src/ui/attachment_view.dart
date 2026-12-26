@@ -45,13 +45,16 @@ import 'package:path/path.dart' as p;
 /// readers say.
 bool isShownAttachment(String path, [Features features = const Features()]) {
   final extension = p.extension(path).toLowerCase();
-  if (extension == '.pdf' ||
-      extension == '.epub' ||
-      comicExtensions.contains(extension)) {
-    return features.isOn(LibraryFeature.readers);
-  }
-  return drawnPictures.contains(extension);
+  return drawnPictures.contains(extension) || isReadFile(path, features);
 }
+
+/// Whether the file at [path] is one a reader shows, and keeps the place of:
+/// a PDF, an EPUB or a comic archive, with the readers on under [features].
+bool isReadFile(String path, [Features features = const Features()]) =>
+    (p.extension(path).toLowerCase() == '.pdf' ||
+        isBook(path) ||
+        isComicFile(path)) &&
+    features.isOn(LibraryFeature.readers);
 
 /// Whether the file at [path] is a book, read by [EpubPane].
 bool isBook(String path) => p.extension(path).toLowerCase() == '.epub';

@@ -3627,6 +3627,31 @@ final class FrenchStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Ajoutez-le à la bibliothèque pour garder des signets.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Lire en mode incognito';
+
+  @override
+  String get incognitoStop => 'Désactiver le mode incognito';
+
+  @override
+  String get incognitoOn =>
+      'Incognito : la position de lecture n’est pas enregistrée';
+
+  @override
+  String get incognitoTurnOff => 'Désactiver';
+
+  @override
+  String get incognitoAsk =>
+      'Revenir à la position enregistrée ou continuer à partir d’ici ? En '
+      'continuant, cette position sera enregistrée.';
+
+  @override
+  String get incognitoGoBack => 'Revenir à la position enregistrée';
+
+  @override
+  String get incognitoGoOn => 'Continuer à partir d’ici';
+
   @override
   String get bookmarksFilter => 'Filtrer les signets';
 

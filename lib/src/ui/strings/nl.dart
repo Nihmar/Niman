@@ -3574,6 +3574,30 @@ final class DutchStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Voeg toe aan de bibliotheek om bladwijzers te bewaren.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Incognito lezen';
+
+  @override
+  String get incognitoStop => 'Incognito uitschakelen';
+
+  @override
+  String get incognitoOn => 'Incognito: de leespositie wordt niet opgeslagen';
+
+  @override
+  String get incognitoTurnOff => 'Uitschakelen';
+
+  @override
+  String get incognitoAsk =>
+      'Teruggaan naar de opgeslagen plek of vanaf hier verdergaan? Bij '
+      'verdergaan wordt dit de opgeslagen plek.';
+
+  @override
+  String get incognitoGoBack => 'Terug naar de opgeslagen plek';
+
+  @override
+  String get incognitoGoOn => 'Vanaf hier verdergaan';
+
   @override
   String get bookmarksFilter => 'Bladwijzers filteren';
 

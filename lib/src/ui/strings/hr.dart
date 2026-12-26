@@ -3567,6 +3567,30 @@ final class CroatianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Dodajte u knjižnicu da biste čuvali oznake.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Čitaj u anonimnom načinu';
+
+  @override
+  String get incognitoStop => 'Isključi anonimni način';
+
+  @override
+  String get incognitoOn => 'Anonimni način: mjesto čitanja ne sprema se';
+
+  @override
+  String get incognitoTurnOff => 'Isključi';
+
+  @override
+  String get incognitoAsk =>
+      'Vratiti se na spremljeno mjesto ili nastaviti odavde? Nastavkom ovo '
+      'postaje spremljeno mjesto.';
+
+  @override
+  String get incognitoGoBack => 'Natrag na spremljeno mjesto';
+
+  @override
+  String get incognitoGoOn => 'Nastavi odavde';
+
   @override
   String get bookmarksFilter => 'Filtriraj oznake';
 

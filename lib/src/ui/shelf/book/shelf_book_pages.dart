@@ -125,6 +125,13 @@ final class ShelfBookPages {
       catalogName: catalogName,
       onOpen: () => open(book.path),
       onReadAgain: () => unawaited(_readAgain(shelf, book.path)),
+      onReadIncognito: switch (host?.readIncognito) {
+        final read? => () {
+          leave();
+          read(book.path);
+        },
+        null => null,
+      },
       onOpenNote: open,
       onOpenPlace: (place) {
         final openPlace = host?.openPlace;

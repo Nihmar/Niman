@@ -120,6 +120,9 @@ void main() {
     final state = await open(tester);
     await tester.tap(find.byKey(const Key('epub-more-button')));
     await settle(tester);
+    // On a phone on its side the sheet is longer than the screen.
+    await tester.ensureVisible(find.byKey(const Key('epub-book-edit')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('epub-book-edit')));
     await until(
       tester,

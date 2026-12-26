@@ -3517,6 +3517,30 @@ final class CzechStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Přidejte do knihovny, abyste mohli ukládat záložky.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Číst v anonymním režimu';
+
+  @override
+  String get incognitoStop => 'Vypnout anonymní režim';
+
+  @override
+  String get incognitoOn => 'Anonymní režim: místo čtení se neukládá';
+
+  @override
+  String get incognitoTurnOff => 'Vypnout';
+
+  @override
+  String get incognitoAsk =>
+      'Vrátit se na uložené místo, nebo pokračovat odsud? Při pokračování se '
+      'uloží toto místo.';
+
+  @override
+  String get incognitoGoBack => 'Zpět na uložené místo';
+
+  @override
+  String get incognitoGoOn => 'Pokračovat odsud';
+
   @override
   String get bookmarksFilter => 'Filtrovat záložky';
 

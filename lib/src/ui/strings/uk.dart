@@ -3567,6 +3567,30 @@ final class UkrainianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Додайте до бібліотеки, щоб зберігати закладки.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Читати в режимі інкогніто';
+
+  @override
+  String get incognitoStop => 'Вимкнути режим інкогніто';
+
+  @override
+  String get incognitoOn => 'Інкогніто: місце читання не зберігається';
+
+  @override
+  String get incognitoTurnOff => 'Вимкнути';
+
+  @override
+  String get incognitoAsk =>
+      'Повернутися до збереженого місця чи продовжити звідси? Якщо '
+      'продовжити, збереженим стане це місце.';
+
+  @override
+  String get incognitoGoBack => 'Повернутися до збереженого місця';
+
+  @override
+  String get incognitoGoOn => 'Продовжити звідси';
+
   @override
   String get bookmarksFilter => 'Фільтр закладок';
 

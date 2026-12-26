@@ -47,6 +47,7 @@ import 'package:niman/src/comic/comic_choice_store.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/library_state_file.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/incognito_reading.dart';
 import 'package:niman/src/reading/position_store.dart';
 import 'package:niman/src/reading/reading_chapter.dart';
 import 'package:niman/src/reading/reading_finished.dart';
@@ -195,8 +196,11 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
   /// over a place another device wrote before; the language and the comic's
   /// choice are not a place, and are kept. Whoever asks then bumps
   /// `ReadingProgress.written`, as after a place written.
+  ///
+  /// It is a reading to keep: a file read in incognito is not any more.
   Future<void> startOver(String path) async {
     _restarted.add((root: root, path: path));
+    IncognitoReading.shared.end((root: root, key: path));
     final now = DateTime.now().toUtc().toIso8601String();
     await _state.update((entries) {
       final entry = entries[path];

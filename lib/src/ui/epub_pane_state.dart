@@ -20,7 +20,6 @@ import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
-import 'package:niman/src/ui/annotation_mark_chooser.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/epub_bar.dart';
@@ -47,6 +46,7 @@ import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/file_marks.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
+import 'package:niman/src/ui/reader_incognito.dart';
 
 /// The pane's state, so a test can ask what it shows.
 final class EpubPaneState extends State<EpubPane> {
@@ -82,7 +82,7 @@ final class EpubPaneState extends State<EpubPane> {
   late final EpubPaneFind _find = EpubPaneFind(
     view: () => _readKey.currentState,
     replace: _edit.replace,
-  )..addListener(_onFind);
+  )..addListener(_onEdit);
 
   /// The engine books are read aloud with here; null where there is none.
   ReadAloudEngine? get _engine => widget.readAloud ?? ReadAloudEngine.platform;
@@ -95,6 +95,9 @@ final class EpubPaneState extends State<EpubPane> {
   int _opens = 0;
 
   late ReadingTracker _reading;
+
+  /// The book read in incognito.
+  late final ReaderIncognito _incognito;
 
   /// Whether the book is read again, to keep its place.
   bool _kept = false;
@@ -189,6 +192,20 @@ final class EpubPaneState extends State<EpubPane> {
     _keeper.attach();
     _restarts = ReadingPositions.restarts.listen(_onRestart);
     unawaited(_open());
+    _incognito = ReaderIncognito(tracker: () => _reading, show: _goBack)
+      ..addListener(_onEdit);
+  }
+
+  /// Takes the reader back to where the book was left, its start when null: a
+  /// voice reading on would take them away again, and stops.
+  BookLocation? _goBack(BookLocation? place) {
+    _aloud?.reading?.stop();
+    final document = _document;
+    if (document == null) return place;
+    if (place is EpubLocation && _show(document, place)) return place;
+    final start = document.locationAt(0, 0);
+    if (start != null) _show(document, start);
+    return start;
   }
 
   void _onEdit() {
@@ -314,6 +331,7 @@ final class EpubPaneState extends State<EpubPane> {
     _marks?.dispose();
     _blockMarks.dispose();
     _reading.flush();
+    _incognito.dispose();
     _scroll.dispose();
     _mathCache.dispose();
     super.dispose();
@@ -348,7 +366,7 @@ final class EpubPaneState extends State<EpubPane> {
             document: document,
             view: () => _readKey.currentState,
             onSpoken: _spokenAt,
-            root: widget.positions?.root,
+            onVoice: reading.told,
           )..addListener(_onAloud);
         }
         _find.attach(document);
@@ -405,10 +423,6 @@ final class EpubPaneState extends State<EpubPane> {
       ?..removeListener(_onAloud)
       ..dispose();
     _aloud = null;
-  }
-
-  void _onFind() {
-    if (mounted) setState(() {});
   }
 
   void _onAloud() {
@@ -541,21 +555,11 @@ final class EpubPaneState extends State<EpubPane> {
   /// Opens the annotations of the paragraph over [start]..[end], tapped at
   /// [anchor].
   void _openMarks(EpubDocument document, int start, int end, Rect anchor) {
-    final source = widget.marks;
-    final marks = _marks?.marks;
-    final key = widget.positions?.keyOf(widget.path);
-    if (source == null || marks == null || key == null) return;
-    final here = _blockMarks.between(document, marks, start, end);
-    final following = _marks;
+    final marks = _marks;
+    if (marks == null) return;
+    final here = _blockMarks.between(document, marks.marks, start, end);
     unawaited(
-      openAnnotationMarks(
-        context,
-        here,
-        source,
-        path: key,
-        linkType: widget.linkType,
-        anchor: anchor,
-      ).then((_) => following?.refresh()),
+      marks.open(context, here, linkType: widget.linkType, anchor: anchor),
     );
   }
 
@@ -671,6 +675,7 @@ final class EpubPaneState extends State<EpubPane> {
                 ? _controls.toggleFullScreen
                 : null,
             progress: _progressLine,
+            incognito: _incognito,
             readsAloud: _engine != null,
             onReadAloud: _aloud == null
                 ? null
@@ -685,6 +690,7 @@ final class EpubPaneState extends State<EpubPane> {
           shown: _controls.shown,
           floating: _controls.floating,
           status: status,
+          sign: _incognito.sign(context, small: _controls.floating),
           inOverlay: _controls.holdsScreen,
           onScroll: _controls.scrolled,
           onPointer: _controls.pointer,

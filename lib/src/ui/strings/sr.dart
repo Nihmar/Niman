@@ -3554,6 +3554,30 @@ final class SerbianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Додајте у библиотеку да бисте чували обележиваче.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Читај у режиму без архивирања';
+
+  @override
+  String get incognitoStop => 'Искључи режим без архивирања';
+
+  @override
+  String get incognitoOn => 'Без архивирања: место читања се не чува';
+
+  @override
+  String get incognitoTurnOff => 'Искључи';
+
+  @override
+  String get incognitoAsk =>
+      'Вратити се на сачувано место или наставити одавде? Настављањем ово '
+      'постаје сачувано место.';
+
+  @override
+  String get incognitoGoBack => 'Назад на сачувано место';
+
+  @override
+  String get incognitoGoOn => 'Настави одавде';
+
   @override
   String get bookmarksFilter => 'Филтрирај обележиваче';
 

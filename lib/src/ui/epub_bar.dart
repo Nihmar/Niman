@@ -28,6 +28,7 @@ import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
+import 'package:niman/src/ui/reader_incognito.dart';
 import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -58,6 +59,7 @@ final class EpubBar extends StatelessWidget {
     this.fullScreen = false,
     this.onFullScreen,
     this.progress,
+    this.incognito,
     this.readsAloud = false,
     this.onReadAloud,
     super.key,
@@ -137,6 +139,10 @@ final class EpubBar extends StatelessWidget {
   /// The book's progress line in the shape the row has room for; null
   /// while the book is read, or when it has no text.
   final EpubProgressBuilder? progress;
+
+  /// The book's incognito, for its sheet to turn on and off; null leaves it
+  /// out.
+  final ReaderIncognito? incognito;
 
   /// Whether the platform reads books aloud (#1276): Android, for now; the
   /// verb is not offered elsewhere.
@@ -319,6 +325,11 @@ final class EpubBar extends StatelessWidget {
           EpubBookAction.look,
           EpubBookAction.copyLink,
         ],
+        if (incognito case final mode?)
+          if (mode.on)
+            EpubBookAction.incognitoOff
+          else
+            EpubBookAction.incognito,
         EpubBookAction.gather,
         EpubBookAction.convert,
         if (edit != null) EpubBookAction.edit,
@@ -331,6 +342,10 @@ final class EpubBar extends StatelessWidget {
         if (onAnnotate != null) EpubBookAction.annotate,
         if (onEditLook != null) EpubBookAction.look,
         if (here != null) EpubBookAction.copyLink,
+        if (incognito?.offered ?? false) ...[
+          EpubBookAction.incognito,
+          EpubBookAction.incognitoOff,
+        ],
         if (onGather != null) EpubBookAction.gather,
         if (onConvert != null) EpubBookAction.convert,
         if (edit?.run != null) EpubBookAction.edit,
@@ -360,6 +375,8 @@ final class EpubBar extends StatelessWidget {
       case EpubBookAction.copyLink:
         final at = here?.call();
         if (at != null) unawaited(copyPlaceLink(context, at, linkType));
+      case EpubBookAction.incognito || EpubBookAction.incognitoOff:
+        unawaited(incognito?.toggle(context));
       case EpubBookAction.gather:
         onGather?.call();
       case EpubBookAction.convert:

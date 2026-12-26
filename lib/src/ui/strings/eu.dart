@@ -3540,6 +3540,30 @@ final class BasqueStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Gehitu liburutegira laster-markak gordetzeko.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Irakurri ezkutuko moduan';
+
+  @override
+  String get incognitoStop => 'Desaktibatu ezkutuko modua';
+
+  @override
+  String get incognitoOn => 'Ezkutuko modua: irakurketa-puntua ez da gordetzen';
+
+  @override
+  String get incognitoTurnOff => 'Desaktibatu';
+
+  @override
+  String get incognitoAsk =>
+      'Gordetako puntura itzuli edo hemendik jarraitu? Jarraituz gero, hau '
+      'izango da gordetako puntua.';
+
+  @override
+  String get incognitoGoBack => 'Itzuli gordetako puntura';
+
+  @override
+  String get incognitoGoOn => 'Jarraitu hemendik';
+
   @override
   String get bookmarksFilter => 'Iragazi laster-markak';
 

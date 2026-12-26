@@ -3641,6 +3641,31 @@ final class GreekStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Προσθέστε το στη βιβλιοθήκη για να κρατάτε σελιδοδείκτες.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Ανάγνωση σε ανώνυμη λειτουργία';
+
+  @override
+  String get incognitoStop => 'Απενεργοποίηση ανώνυμης λειτουργίας';
+
+  @override
+  String get incognitoOn =>
+      'Ανώνυμη λειτουργία: το σημείο ανάγνωσης δεν αποθηκεύεται';
+
+  @override
+  String get incognitoTurnOff => 'Απενεργοποίηση';
+
+  @override
+  String get incognitoAsk =>
+      'Επιστροφή στο αποθηκευμένο σημείο ή συνέχεια από εδώ; Με τη συνέχεια, '
+      'αυτό γίνεται το αποθηκευμένο σημείο.';
+
+  @override
+  String get incognitoGoBack => 'Επιστροφή στο αποθηκευμένο σημείο';
+
+  @override
+  String get incognitoGoOn => 'Συνέχεια από εδώ';
+
   @override
   String get bookmarksFilter => 'Φίλτρο σελιδοδεικτών';
 

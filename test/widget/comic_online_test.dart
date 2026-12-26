@@ -193,7 +193,12 @@ void main() {
     ) async {
       await show(tester, size: const Size(1000, 700));
       expect(find.text('Saga'), findsWidgets);
-      expect(find.byKey(const Key('comic-more-button')), findsNothing);
+      await tester.tap(find.byKey(const Key('comic-more-button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('comic-incognito')), findsOneWidget);
+      expect(find.byKey(const Key('comic-openOutside')), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       expect(
         tester
             .widget<IconButton>(find.byKey(const Key('comic-annotate-button')))

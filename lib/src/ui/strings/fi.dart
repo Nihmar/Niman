@@ -3532,6 +3532,30 @@ final class FinnishStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Lisää kirjastoon, jotta voit säilyttää kirjanmerkkejä.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Lue incognito-tilassa';
+
+  @override
+  String get incognitoStop => 'Poista incognito-tila käytöstä';
+
+  @override
+  String get incognitoOn => 'Incognito: lukukohtaa ei tallenneta';
+
+  @override
+  String get incognitoTurnOff => 'Poista käytöstä';
+
+  @override
+  String get incognitoAsk =>
+      'Palataanko tallennettuun kohtaan vai jatketaanko tästä? Jos jatkat, '
+      'tästä tulee tallennettu kohta.';
+
+  @override
+  String get incognitoGoBack => 'Palaa tallennettuun kohtaan';
+
+  @override
+  String get incognitoGoOn => 'Jatka tästä';
+
   @override
   String get bookmarksFilter => 'Suodata kirjanmerkkejä';
 

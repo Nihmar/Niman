@@ -3539,6 +3539,30 @@ final class PortugueseStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Adicione à biblioteca para guardar marcadores.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Ler em modo anónimo';
+
+  @override
+  String get incognitoStop => 'Desativar o modo anónimo';
+
+  @override
+  String get incognitoOn => 'Modo anónimo: a posição de leitura não é guardada';
+
+  @override
+  String get incognitoTurnOff => 'Desativar';
+
+  @override
+  String get incognitoAsk =>
+      'Voltar à posição guardada ou continuar a partir daqui? Ao continuar, '
+      'esta passa a ser a posição guardada.';
+
+  @override
+  String get incognitoGoBack => 'Voltar à posição guardada';
+
+  @override
+  String get incognitoGoOn => 'Continuar a partir daqui';
+
   @override
   String get bookmarksFilter => 'Filtrar marcadores';
 

@@ -3495,6 +3495,30 @@ final class NorwegianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Legg til i biblioteket for å ta vare på bokmerker.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Les i inkognitomodus';
+
+  @override
+  String get incognitoStop => 'Slå av inkognitomodus';
+
+  @override
+  String get incognitoOn => 'Inkognito: lesestedet lagres ikke';
+
+  @override
+  String get incognitoTurnOff => 'Slå av';
+
+  @override
+  String get incognitoAsk =>
+      'Vil du gå tilbake til det lagrede stedet eller fortsette herfra? Hvis '
+      'du fortsetter, blir dette det lagrede stedet.';
+
+  @override
+  String get incognitoGoBack => 'Gå tilbake til det lagrede stedet';
+
+  @override
+  String get incognitoGoOn => 'Fortsett herfra';
+
   @override
   String get bookmarksFilter => 'Filtrer bokmerker';
 

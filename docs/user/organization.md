@@ -801,6 +801,8 @@ library.
   progress line does. A file read before this was kept shows no ring until
   it is read again. The Home's *Continue reading* tile lists the latest
   ([home](home.md)). The folder grid does not show it.
+- **To look at a book without losing your place**, read it
+  [in incognito](#reading-in-incognito).
 - **A PDF on screen can be renamed, moved or deleted** like any other
   file, on every platform — Windows included, which refuses to move a
   file a program still has open. The PDF lets go of its file first (the
@@ -1129,6 +1131,38 @@ scrolling or tapping there does what it does on a page.
 
 Read one at a time or in pairs, the pages are already whole in the window, so
 the control is greyed: zoom a page instead.
+
+### Reading in incognito
+
+A PDF, a book or a comic can be read **in incognito**: whatever you do in it,
+where you left it stays as it was. Leaf through a book you are in the middle
+of, show it to somebody or look something up in it, and opened again it is at
+the page you had really reached.
+
+- **What does not change**: where you left it, how far you have read (the ring
+  in the tree), whether it is finished, and its place in *Continue reading*.
+  Reaching the last page does not mark it read, and the time is not counted in
+  the [statistics](statistics.md).
+- **What is saved as ever**: annotations, highlights and bookmarks, and the
+  choices of the look.
+- **To open one so**: **Read in incognito** in the file's menu in the tree or
+  the grid, in a book's menu in [Books](shelf.md#a-books-menu) and on its page.
+- **To turn it on in an open one**: **Read in incognito** in the **⋯** sheet of
+  a book or a comic; for a PDF, the crossed-out eye in its row of buttons.
+- **It shows while it is on**: a strip over the page says *Incognito* and has
+  the way out; in full screen a small crossed-out eye stays in the corner.
+- **Turning it off** where you had moved asks where to go on from: **back to
+  the saved place**, or **from here**, which then becomes the saved place.
+- **It ends with the book**: when its tab is closed, when a phone goes back to
+  its list, when the library or the app is closed. It is never remembered:
+  opened again, a file is read normally. On a computer the note opened next
+  gets a tab of its own instead of taking the book's.
+- **Read again from the start** is a normal reading, and ends it too.
+
+It works on every platform, and for a book or a comic
+[outside any library](#a-book-opened-from-outside-a-library) or
+[read from a catalog](#a-comic-read-from-a-catalog) too, until its screen is
+closed.
 
 ### The bar over a selection
 
@@ -1581,7 +1615,8 @@ Android, are
   folder, never in a library and never synced. The book is told by its own
   identifier and title, not by its path, so another copy of it opens at the
   same place, and the new copy Android makes in its cache at each opening
-  does too. The last 200 books are kept.
+  does too. The last 200 books are kept. [In incognito](#reading-in-incognito)
+  it stays as it was.
 - **Its look is its own**: the **Aa** button opens the same sheet, and the
   choices are kept on this device for the books read this way. The first
   time, the look is the one that showed when the book opened — the open
@@ -1632,6 +1667,9 @@ pages grid, and **Back** leaves full screen before it leaves the screen.
 Where you left it and the choices you made for it are kept on this device,
 under the catalog and the comic — not in the library, not synced. With none
 kept, it opens at the page the server says you read last.
+[In incognito](#reading-in-incognito) nothing of it changes on this device; but
+some servers take note by themselves of the pages they are asked for, and Niman
+cannot keep them from it.
 
 Nothing that needs a file or a note is there, as for a comic outside a
 library: no *Open in default app*, no link to a page, no annotating, no text

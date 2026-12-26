@@ -26,6 +26,7 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/incognito_reading.dart';
 import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/position_store.dart';
 import 'package:niman/src/reading/reading_chapter.dart';
@@ -765,6 +766,60 @@ void main() {
       await tapAt(tester, inPage(tester, 0.9, 0.5));
       await tester.pumpWidget(const SizedBox());
       expect(store.places['sha256:story'], const PdfLocation(page: 2));
+    });
+
+    comicTest('stays as it was in incognito, which is over with its pane', (
+      tester,
+    ) async {
+      look();
+      store.places['sha256:story'] = const PdfLocation(page: 2);
+      final screen = ValueNotifier<BookScreen?>(null);
+      addTearDown(screen.dispose);
+      final state = await pump(
+        tester,
+        comic(5),
+        outside: home(),
+        fullScreen: screen,
+      );
+      await tester.tap(find.byKey(const Key('comic-more-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('comic-incognito')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('incognito-strip')), findsOneWidget);
+      await tapAt(tester, inPage(tester, 0.9, 0.5));
+      expect(state.page, 3);
+      await tester.pump(ReadingTracker.restDelay);
+      await tester.tap(find.byKey(const Key('comic-full-screen-button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('incognito-badge')), findsOneWidget);
+      expect(state.page, 3);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox());
+      expect(store.writes, isEmpty);
+      const ReadingId id = (root: null, key: 'sha256:story');
+      expect(IncognitoReading.shared.isOn(id), isFalse);
+    });
+
+    comicTest('is where the comic was left, once back from incognito', (
+      tester,
+    ) async {
+      look();
+      store.places['sha256:story'] = const PdfLocation(page: 2);
+      final state = await pump(tester, comic(5), outside: home());
+      IncognitoReading.shared.start((root: null, key: 'sha256:story'));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 2; i++) {
+        await tapAt(tester, inPage(tester, 0.9, 0.5));
+      }
+      expect(state.page, 4);
+      await tester.tap(find.byKey(const Key('incognito-stop')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('incognito-back')));
+      await tester.pumpAndSettle();
+      expect(state.page, 2);
+      expect(find.byKey(const Key('incognito-strip')), findsNothing);
+      expect(store.writes, isEmpty);
     });
 
     comicTest('is where the comic opens again', (tester) async {

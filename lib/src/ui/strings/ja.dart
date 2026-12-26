@@ -3211,6 +3211,29 @@ final class JapaneseStrings extends Strings {
   @override
   String get bookmarkNeedsLibrary => 'ブックマークを付けるには、ライブラリに追加してください。';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'シークレットモードで読む';
+
+  @override
+  String get incognitoStop => 'シークレットモードをオフにする';
+
+  @override
+  String get incognitoOn => 'シークレットモード：読書位置は保存されません';
+
+  @override
+  String get incognitoTurnOff => 'オフにする';
+
+  @override
+  String get incognitoAsk =>
+      '保存された位置に戻りますか、それともここから続けますか？続けると、ここが保存された位置になります。';
+
+  @override
+  String get incognitoGoBack => '保存された位置に戻る';
+
+  @override
+  String get incognitoGoOn => 'ここから続ける';
+
   @override
   String get bookmarksFilter => 'ブックマークを絞り込む';
 

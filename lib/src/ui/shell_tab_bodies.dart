@@ -8,6 +8,7 @@ import 'package:niman/src/home/home_action.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
+import 'package:niman/src/reading/incognito_reading.dart';
 import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/todo/reminders.dart';
@@ -130,6 +131,7 @@ final class ShellTabBodies {
     treeMenus
       ..searchInFolder = searchInFolder
       ..projects = projects
+      ..readIncognito = _readIncognito
       ..openQuickNote = () => unawaited(quickNote.openFromTile());
   }
 
@@ -320,11 +322,20 @@ final class ShellTabBodies {
     _ => null,
   };
 
+  /// Opens the book at [path] and reads it in incognito from there.
+  void _readIncognito(String path) {
+    openSearchNote(path);
+    if (controller.root case final root?) {
+      IncognitoReading.shared.start((root: root, key: path));
+    }
+  }
+
   /// The Books: the Shelf's state, and the page and the column drawn from it.
   late final ShellShelf shelf = ShellShelf(
     session: controller,
     openFile: openSearchNote,
     host: ShelfBookHost(
+      readIncognito: _readIncognito,
       openPlace: (path, fragment) =>
           showNote(path, anchor: fragment, followsLink: true),
       unsaved: unsaved,

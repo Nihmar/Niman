@@ -3562,6 +3562,30 @@ final class BelarusianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Дадайце ў бібліятэку, каб захоўваць закладкі.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Чытаць у рэжыме інкогніта';
+
+  @override
+  String get incognitoStop => 'Выключыць рэжым інкогніта';
+
+  @override
+  String get incognitoOn => 'Інкогніта: месца чытання не захоўваецца';
+
+  @override
+  String get incognitoTurnOff => 'Выключыць';
+
+  @override
+  String get incognitoAsk =>
+      'Вярнуцца да захаванага месца ці працягнуць адсюль? Калі працягнуць, '
+      'захаваным стане гэта месца.';
+
+  @override
+  String get incognitoGoBack => 'Вярнуцца да захаванага месца';
+
+  @override
+  String get incognitoGoOn => 'Працягнуць адсюль';
+
   @override
   String get bookmarksFilter => 'Фільтр закладак';
 

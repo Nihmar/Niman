@@ -3515,6 +3515,30 @@ final class SlovenianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Dodajte v knjižnico, da boste lahko hranili zaznamke.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Beri v načinu brez beleženja';
+
+  @override
+  String get incognitoStop => 'Izklopi način brez beleženja';
+
+  @override
+  String get incognitoOn => 'Brez beleženja: mesto branja se ne shranjuje';
+
+  @override
+  String get incognitoTurnOff => 'Izklopi';
+
+  @override
+  String get incognitoAsk =>
+      'Se želite vrniti na shranjeno mesto ali nadaljevati od tukaj? Z '
+      'nadaljevanjem to postane shranjeno mesto.';
+
+  @override
+  String get incognitoGoBack => 'Nazaj na shranjeno mesto';
+
+  @override
+  String get incognitoGoOn => 'Nadaljuj od tukaj';
+
   @override
   String get bookmarksFilter => 'Filtriraj zaznamke';
 

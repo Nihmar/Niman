@@ -3474,6 +3474,30 @@ final class EnglishStrings extends Strings {
   @override
   String get bookmarkNeedsLibrary => 'Add it to the library to keep bookmarks.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Read in incognito';
+
+  @override
+  String get incognitoStop => 'Turn off incognito';
+
+  @override
+  String get incognitoOn => 'Incognito: your place isn’t saved';
+
+  @override
+  String get incognitoTurnOff => 'Turn off';
+
+  @override
+  String get incognitoAsk =>
+      'Go back to the saved place, or go on from here? If you go on, this '
+      'becomes the saved place.';
+
+  @override
+  String get incognitoGoBack => 'Go back to the saved place';
+
+  @override
+  String get incognitoGoOn => 'Go on from here';
+
   @override
   String get bookmarksFilter => 'Filter bookmarks';
 

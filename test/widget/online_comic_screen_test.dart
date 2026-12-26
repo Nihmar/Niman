@@ -253,7 +253,12 @@ void main() {
         'to a note', (tester) async {
       await boot(tester, size: const Size(1100, 760));
       await read(tester);
-      expect(find.byKey(const Key('comic-more-button')), findsNothing);
+      await tester.tap(find.byKey(const Key('comic-more-button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('comic-incognito')), findsOneWidget);
+      expect(find.byKey(const Key('comic-openOutside')), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       for (final key in ['comic-annotate-button', 'comic-recognize-button']) {
         final button = find.byKey(Key(key));
         if (button.evaluate().isEmpty) continue;

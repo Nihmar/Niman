@@ -213,6 +213,24 @@ void main() {
       expect(h.log.last, 'again');
     });
 
+    testWidgets('has Read in incognito in the menu, a button when wide', (
+      tester,
+    ) async {
+      final h = LocalBookHarness(tester, incognito: true);
+      await h.open(size: _phone);
+      await tester.tap(h.key('local-book-menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(h.key('local-book-menu-incognito'));
+      await tester.pumpAndSettle();
+      expect(h.log, ['incognito']);
+      await tester.pumpWidget(const SizedBox());
+
+      final wide = LocalBookHarness(tester, incognito: true);
+      await wide.open();
+      await tester.tap(wide.key('local-book-incognito'));
+      expect(wide.log, ['incognito']);
+    });
+
     testWidgets('has no menu when there is nothing for it', (tester) async {
       final h = LocalBookHarness(
         tester,

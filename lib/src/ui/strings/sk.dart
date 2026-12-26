@@ -3533,6 +3533,30 @@ final class SlovakStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Pridajte do knižnice, aby ste mohli ukladať záložky.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Čítať v režime inkognito';
+
+  @override
+  String get incognitoStop => 'Vypnúť režim inkognito';
+
+  @override
+  String get incognitoOn => 'Inkognito: miesto čítania sa neukladá';
+
+  @override
+  String get incognitoTurnOff => 'Vypnúť';
+
+  @override
+  String get incognitoAsk =>
+      'Vrátiť sa na uložené miesto alebo pokračovať odtiaľto? Pri pokračovaní '
+      'sa uloží toto miesto.';
+
+  @override
+  String get incognitoGoBack => 'Späť na uložené miesto';
+
+  @override
+  String get incognitoGoOn => 'Pokračovať odtiaľto';
+
   @override
   String get bookmarksFilter => 'Filtrovať záložky';
 

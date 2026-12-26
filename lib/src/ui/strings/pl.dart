@@ -3605,6 +3605,30 @@ final class PolishStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Dodaj do biblioteki, aby przechowywać zakładki.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Czytaj w trybie incognito';
+
+  @override
+  String get incognitoStop => 'Wyłącz tryb incognito';
+
+  @override
+  String get incognitoOn => 'Incognito: miejsce czytania nie jest zapisywane';
+
+  @override
+  String get incognitoTurnOff => 'Wyłącz';
+
+  @override
+  String get incognitoAsk =>
+      'Wrócić do zapisanego miejsca czy kontynuować stąd? Po wybraniu '
+      'kontynuacji to miejsce zostanie zapisane.';
+
+  @override
+  String get incognitoGoBack => 'Wróć do zapisanego miejsca';
+
+  @override
+  String get incognitoGoOn => 'Kontynuuj stąd';
+
   @override
   String get bookmarksFilter => 'Filtruj zakładki';
 

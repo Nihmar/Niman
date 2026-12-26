@@ -3455,6 +3455,30 @@ final class HindiStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'बुकमार्क रखने के लिए इसे लाइब्रेरी में जोड़ें।';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'गुप्त मोड में पढ़ें';
+
+  @override
+  String get incognitoStop => 'गुप्त मोड बंद करें';
+
+  @override
+  String get incognitoOn => 'गुप्त मोड: पढ़ने की जगह सहेजी नहीं जाती';
+
+  @override
+  String get incognitoTurnOff => 'बंद करें';
+
+  @override
+  String get incognitoAsk =>
+      'सहेजी गई जगह पर लौटें या यहीं से आगे पढ़ें? आगे पढ़ने पर यही सहेजी गई '
+      'जगह बन जाएगी।';
+
+  @override
+  String get incognitoGoBack => 'सहेजी गई जगह पर लौटें';
+
+  @override
+  String get incognitoGoOn => 'यहीं से आगे पढ़ें';
+
   @override
   String get bookmarksFilter => 'बुकमार्क फ़िल्टर करें';
 

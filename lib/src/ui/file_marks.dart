@@ -7,9 +7,12 @@ library;
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show BuildContext, Rect;
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/annotation_mark_source.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
+import 'package:niman/src/ui/annotation_mark_chooser.dart';
 
 /// The marks of the file at one path.
 final class FileMarks extends ChangeNotifier {
@@ -49,6 +52,25 @@ final class FileMarks extends ChangeNotifier {
   Future<void> refresh() {
     _timer?.cancel();
     return _load();
+  }
+
+  /// Opens the annotations [picked] of the marks, tapped at [anchor], and
+  /// asks the marks again once they were looked at.
+  Future<void> open(
+    BuildContext context,
+    List<AnnotationMark> picked, {
+    required LinkType linkType,
+    Rect? anchor,
+  }) async {
+    await openAnnotationMarks(
+      context,
+      picked,
+      source,
+      path: path,
+      linkType: linkType,
+      anchor: anchor,
+    );
+    await refresh();
   }
 
   Future<void> _load() async {

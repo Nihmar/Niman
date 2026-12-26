@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/reader_incognito.dart';
 import 'package:niman/src/ui/shelf/book/local_book_stars.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -12,6 +13,9 @@ import 'package:niman/src/ui/strings.dart';
 enum ShelfBookAction {
   /// Opens it in its reader.
   open,
+
+  /// Opens it in incognito.
+  incognito,
 
   /// Opens its page.
   details,
@@ -56,6 +60,7 @@ final class ShelfBookMenuSubject {
     required this.annotates,
     required this.trash,
     this.rewriteBar,
+    this.offersIncognito = false,
   }) : single = true,
        offersRead = !read,
        offersUnread = read;
@@ -67,6 +72,7 @@ final class ShelfBookMenuSubject {
     required this.annotates,
     required this.trash,
   }) : single = false,
+       offersIncognito = false,
        isRewritable = false,
        rewriteBar = null,
        rating = null,
@@ -78,6 +84,9 @@ final class ShelfBookMenuSubject {
 
   /// Whether it is of one book, which can be opened and start a selection.
   final bool single;
+
+  /// Whether **Read in incognito** is there.
+  final bool offersIncognito;
 
   /// The stars now.
   final int? rating;
@@ -159,6 +168,12 @@ List<Widget> _entries(BuildContext context, ShelfBookMenuSubject subject) {
           Icons.menu_book_outlined,
           AppStrings.actionOpen,
         ),
+        if (subject.offersIncognito)
+          entry(
+            ShelfBookAction.incognito,
+            incognitoIcon,
+            AppStrings.incognitoRead,
+          ),
         entry(
           ShelfBookAction.details,
           Icons.info_outline,

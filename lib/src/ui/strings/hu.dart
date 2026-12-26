@@ -3512,6 +3512,30 @@ final class HungarianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Könyvjelzők mentéséhez add hozzá a könyvtárhoz.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Olvasás inkognitó módban';
+
+  @override
+  String get incognitoStop => 'Inkognitó mód kikapcsolása';
+
+  @override
+  String get incognitoOn => 'Inkognitó: az olvasási hely nem lesz elmentve';
+
+  @override
+  String get incognitoTurnOff => 'Kikapcsolás';
+
+  @override
+  String get incognitoAsk =>
+      'Visszatérsz a mentett helyre, vagy innen folytatod? Ha folytatod, ez '
+      'lesz a mentett hely.';
+
+  @override
+  String get incognitoGoBack => 'Vissza a mentett helyre';
+
+  @override
+  String get incognitoGoOn => 'Folytatás innen';
+
   @override
   String get bookmarksFilter => 'Könyvjelzők szűrése';
 

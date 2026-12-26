@@ -125,6 +125,7 @@ void main() {
       setCover: (book) => covers.add(book.path),
       host: ShelfBookHost(
         openPlace: (_, _) {},
+        readIncognito: (path) => opened.add('incognito $path'),
         delete: (context, paths) async {
           deleted.add(paths);
           for (final path in paths) {
@@ -237,6 +238,7 @@ void main() {
       await rightClick(tester, tile(3));
       expect(entries(tester), [
         'shelf-menu-open',
+        'shelf-menu-incognito',
         'shelf-menu-details',
         'shelf-menu-markRead',
         'shelf-menu-save',
@@ -256,6 +258,9 @@ void main() {
       await rightClick(tester, tile(3));
       await tap(tester, key('shelf-menu-details'));
       expect(details, [path(3)]);
+      await rightClick(tester, tile(3));
+      await tap(tester, key('shelf-menu-incognito'));
+      expect(opened.last, 'incognito ${path(3)}');
     }, variant: _windows);
 
     testWidgets(
@@ -382,6 +387,7 @@ void main() {
       expect(key('local-book-star-1'), findsNothing);
       expect(entries(tester), [
         'shelf-menu-open',
+        'shelf-menu-incognito',
         'shelf-menu-details',
         'shelf-menu-save',
         'shelf-menu-edit',

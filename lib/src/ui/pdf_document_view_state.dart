@@ -10,7 +10,6 @@ import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
-import 'package:niman/src/ui/annotation_mark_chooser.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
@@ -37,6 +36,7 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/reader_find_bar.dart';
+import 'package:niman/src/ui/reader_incognito.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 import 'package:pdfrx/pdfrx.dart';
@@ -50,6 +50,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   late PdfHeldDocument _document;
   late ReadingTracker _reading;
   late Future<BookLocation?> _left;
+
+  /// The PDF read in incognito.
+  late final ReaderIncognito _incognito;
 
   /// The link's fragment last gone to: handed again as a tab comes back,
   /// it does not move the reader.
@@ -109,6 +112,14 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     _document = _hold();
     _controller.addListener(_onMove);
     _restarts = ReadingPositions.restarts.listen(_onRestart);
+    _incognito = ReaderIncognito(
+      tracker: () => _reading,
+      show: (place) async {
+        final to = place is PdfLocation ? place : const PdfLocation(page: 1);
+        if (_ready && _controller.isReady) await _show(_controller, to);
+        return to;
+      },
+    )..addListener(() => setState(() {}));
   }
 
   /// The file is read again from its start (`ReadingPositions.startOver`):
@@ -186,6 +197,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     _findFocus.dispose();
     _panel.dispose();
     _reading.flush();
+    _incognito.dispose();
     super.dispose();
   }
 
@@ -227,22 +239,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   }
 
   /// Opens the annotations [marks] stand for, tapped at [anchor].
-  void _openMarks(List<AnnotationMark> marks, Rect? anchor) {
-    final source = widget.marks;
-    final key = widget.positions?.keyOf(widget.path);
-    if (source == null || key == null) return;
-    final following = _marks;
-    unawaited(
-      openAnnotationMarks(
-        context,
-        marks,
-        source,
-        path: key,
-        linkType: widget.linkType,
-        anchor: anchor,
-      ).then((_) => following?.refresh()),
-    );
-  }
+  void _openMarks(List<AnnotationMark> marks, Rect? anchor) => unawaited(
+    _marks?.open(context, marks, linkType: widget.linkType, anchor: anchor),
+  );
 
   /// Sets the PDF, once it is laid out, at the link's page, else where it
   /// was left, else at its first page.
@@ -600,6 +599,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
 
   Widget _column(BuildContext context) => Column(
     children: [
+      ?_incognito.sign(context),
       if (_finding)
         ReaderFindBar(
           source: _find,
@@ -619,6 +619,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
         path: widget.path,
         launcher: widget.launcher,
         actions: [
+          _incognito.button(context),
           PdfReaderButtons(
             finding: _finding,
             onFind: _ready ? _toggleFind : null,

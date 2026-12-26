@@ -28,7 +28,8 @@ final class LocalBookPage extends StatefulWidget {
   /// The page of [book], read through [source] and again whenever [changed]
   /// notifies.
   ///
-  /// [onOpen] opens the book in the reader and [onReadAgain] at its start;
+  /// [onOpen] opens the book in the reader, [onReadIncognito] in incognito
+  /// when it is given, and [onReadAgain] at its start;
   /// [onOpenNote] opens the companion note, given its path, and [onOpenPlace]
   /// the book at a mark. A name that taps through is an author's when
   /// [onAuthor] is given; what the book says of itself can be changed when
@@ -51,6 +52,7 @@ final class LocalBookPage extends StatefulWidget {
     required this.onOpenPlace,
     required this.onClose,
     required this.pushed,
+    this.onReadIncognito,
     this.covers,
     this.onAuthor,
     this.onEditDetails,
@@ -86,6 +88,9 @@ final class LocalBookPage extends StatefulWidget {
 
   /// Opens the book at its start.
   final VoidCallback onReadAgain;
+
+  /// Opens the book in incognito.
+  final VoidCallback? onReadIncognito;
 
   /// Opens the companion note at the path it is given.
   final ValueChanged<String> onOpenNote;
@@ -277,6 +282,7 @@ final class _LocalBookPageState extends State<LocalBookPage> {
     final c = _controller;
     final companion = c.annotates ? c.companion : null;
     return LocalBookMenu(
+      onReadIncognito: c.loaded == null ? null : widget.onReadIncognito,
       onReadAgain: c.hasPlace ? widget.onReadAgain : null,
       onOpenNote: companion == null ? null : () => widget.onOpenNote(companion),
       onEditDetails: _editDetails,
@@ -305,6 +311,7 @@ final class _LocalBookPageState extends State<LocalBookPage> {
               catalogName: widget.catalogName,
               onOpen: widget.onOpen,
               onReadAgain: widget.onReadAgain,
+              onReadIncognito: widget.onReadIncognito,
               onOpenNote: widget.onOpenNote,
               onAuthor: widget.onAuthor,
               onEditDetails: _editDetails,
