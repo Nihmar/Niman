@@ -578,6 +578,15 @@ void main() {
       expect(await search.count(q, id: null), 4);
     });
 
+    test('a key with an empty value is counted as it is found', () async {
+      for (final text in ['status=""', '-status=""']) {
+        final q = parseQuery(text);
+        final hits = await search.search(q, id: null);
+        expect(hits, isNotEmpty, reason: text);
+        expect(await search.count(q, id: null), hits.length, reason: text);
+      }
+    });
+
     test('a hit has its title, and the file name when it has none', () async {
       final hits = await search.search(parseQuery('in:ideas'), id: null);
       expect(hits.first.title, 'Mountain');
