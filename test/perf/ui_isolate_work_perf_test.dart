@@ -11,6 +11,7 @@
 // ignore_for_file: avoid_print
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:drift/native.dart';
 import 'package:flutter/painting.dart' show TextStyle;
@@ -33,6 +34,9 @@ import 'package:niman/src/links/rewrite.dart';
 import 'package:niman/src/markdown/note_framing.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/code_highlight.dart';
+import 'package:niman/src/preview/svg/svg_drawing.dart';
+import 'package:niman/src/preview/svg/svg_slices.dart';
+import 'package:niman/src/preview/svg/svg_source.dart';
 import 'package:niman/src/sync/state_file_merge.dart';
 import 'package:niman/src/todo/calendar_reminders.dart';
 import 'package:niman/src/todo/todo_column_counts.dart';
@@ -372,6 +376,34 @@ void main() {
           theme: palette,
         ).lines(i == 0 ? '$code\n// ${'x' * typed}' : code);
       }
+    });
+  });
+
+  test('a map of forty thousand paths is drawn', () async {
+    final random = Random(7);
+    final map = StringBuffer(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2000">',
+    );
+    for (var i = 0; i < 40000; i++) {
+      final colour = random.nextInt(0xffffff).toRadixString(16).padLeft(6, '0');
+      map.write(
+        '<path fill="#$colour" d="M${random.nextInt(1900)} '
+        '${random.nextInt(1900)}l${random.nextInt(40)} ${random.nextInt(40)}'
+        'l${random.nextInt(40)} ${random.nextInt(40)}l3 20z"/>',
+      );
+    }
+    map.write('</svg>');
+    final source = map.toString();
+    expect(
+      svgSlices(preparedSvgDocument(source)).length,
+      greaterThan(8),
+      reason: 'it is drawn a part at a time',
+    );
+    // The harness draws the pixels on this isolate too, which the app does on
+    // the raster thread: small, they are little of what is measured.
+    await _heldStall('the drawing of 40,000 paths', 30, () async {
+      final image = await drawSvg(utf8.encode(source), svgFitting(200, 200));
+      image.dispose();
     });
   });
 
