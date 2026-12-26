@@ -81,6 +81,18 @@ void main() {
     });
   });
 
+  test(
+    'a card with the id of its group does not make the group hold itself',
+    () {
+      final nodes = [_group('g', 0, 0, 600, 400), _node('g', 40, 60)];
+      final outline = WhiteboardOutline.of(nodes);
+      expect(outline.groupOf('g'), isNull);
+      expect(outline.groupsAround('g'), isEmpty);
+      expect(outline.childrenOf('g'), [nodes.last]);
+      expect(outline.membersOf('g'), [nodes.last]);
+    },
+  );
+
   group('reading order', () {
     test('cards beside each other, a little apart in height, are one row', () {
       final nodes = [

@@ -51,7 +51,11 @@ final class WhiteboardOutline {
       if (holder == null) {
         outside.add(node);
       } else {
-        groupOf[node.id] = holder;
+        // A file may give a card the id of a group: the group keeps it, or it
+        // could be found inside itself.
+        if (node.isGroup || !rank.containsKey(node.id)) {
+          groupOf[node.id] = holder;
+        }
         (childrenOf[holder.id] ??= []).add(node);
       }
     }
