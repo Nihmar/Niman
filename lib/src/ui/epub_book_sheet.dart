@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/reader_incognito.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -21,6 +22,12 @@ enum EpubBookAction {
 
   /// Opens the sheet that sets how the books look.
   look(Icons.format_size, 0),
+
+  /// Reads the book in incognito.
+  incognito(incognitoIcon, 1),
+
+  /// Reads it normally again.
+  incognitoOff(incognitoOnIcon, 1),
 
   /// Copies a link to the place being read (#282).
   copyLink(Icons.link, 1),
@@ -57,6 +64,8 @@ enum EpubBookAction {
     EpubBookAction.readAloud => AppStrings.readAloud,
     EpubBookAction.annotate => AppStrings.annotateAction,
     EpubBookAction.look => AppStrings.epubLookTitle,
+    EpubBookAction.incognito => AppStrings.incognitoRead,
+    EpubBookAction.incognitoOff => AppStrings.incognitoStop,
     EpubBookAction.copyLink => AppStrings.copyPlaceLink,
     EpubBookAction.gather => AppStrings.gatherHighlightsAction,
     EpubBookAction.convert => AppStrings.convertCommand,

@@ -3558,6 +3558,30 @@ final class BosnianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Dodajte u biblioteku da biste čuvali oznake.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Čitaj u anonimnom načinu';
+
+  @override
+  String get incognitoStop => 'Isključi anonimni način';
+
+  @override
+  String get incognitoOn => 'Anonimni način: mjesto čitanja se ne sprema';
+
+  @override
+  String get incognitoTurnOff => 'Isključi';
+
+  @override
+  String get incognitoAsk =>
+      'Vratiti se na sačuvano mjesto ili nastaviti odavde? Nastavkom ovo '
+      'postaje sačuvano mjesto.';
+
+  @override
+  String get incognitoGoBack => 'Nazad na sačuvano mjesto';
+
+  @override
+  String get incognitoGoOn => 'Nastavi odavde';
+
   @override
   String get bookmarksFilter => 'Filtriraj oznake';
 

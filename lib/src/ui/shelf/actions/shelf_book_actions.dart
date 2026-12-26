@@ -157,6 +157,7 @@ final class ShelfBookActions {
               rating: item.rating,
               read: item.state == ShelfReadState.read,
               isRewritable: rewritable,
+              offersIncognito: host?.readIncognito != null,
               rewriteBar: bar == null ? null : bookRewriteFailureWords(bar),
               annotates: annotates,
               trash: trash,
@@ -166,6 +167,8 @@ final class ShelfBookActions {
     switch (choice.action) {
       case ShelfBookAction.open:
         open(path);
+      case ShelfBookAction.incognito:
+        host?.readIncognito?.call(path);
       case ShelfBookAction.details:
         details(item.book);
       case ShelfBookAction.edit:
@@ -232,6 +235,7 @@ final class ShelfBookActions {
       case ShelfBookAction.delete:
         return await _delete(paths);
       case ShelfBookAction.open ||
+          ShelfBookAction.incognito ||
           ShelfBookAction.details ||
           ShelfBookAction.edit ||
           ShelfBookAction.cover ||

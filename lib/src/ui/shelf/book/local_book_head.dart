@@ -38,6 +38,7 @@ final class LocalBookHead extends StatelessWidget {
     required this.onOpen,
     required this.onReadAgain,
     required this.onOpenNote,
+    this.onReadIncognito,
     this.covers,
     this.onAuthor,
     this.onEditDetails,
@@ -82,6 +83,9 @@ final class LocalBookHead extends StatelessWidget {
 
   /// Opens the book at its start.
   final VoidCallback onReadAgain;
+
+  /// Opens the book in incognito; null where that is not offered.
+  final VoidCallback? onReadIncognito;
 
   /// Asks what the book is to say of itself; null when it cannot be changed.
   final VoidCallback? onEditDetails;
@@ -159,6 +163,7 @@ final class LocalBookHead extends StatelessWidget {
       hasPlace: c.hasPlace,
       onOpen: onOpen,
       onReadAgain: onReadAgain,
+      onReadIncognito: onReadIncognito,
       onToggleRead: () => unawaited(c.markRead(read: !c.isRead)),
       onEditDetails: onEditDetails,
       onSetCover: onSetCover,

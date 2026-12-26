@@ -38,6 +38,7 @@ import 'package:niman/src/ui/epub_progress_line.dart' show EpubProgressShape;
 import 'package:niman/src/ui/epub_status_line.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
+import 'package:niman/src/ui/reader_incognito.dart';
 import 'package:path/path.dart' as p;
 
 /// The pane's state, so a test can ask what it shows.
@@ -56,6 +57,9 @@ final class ComicPaneState extends State<ComicPane> {
   int _opens = 0;
 
   late ReadingTracker _tracker;
+
+  /// The comic read in incognito.
+  late final ReaderIncognito _incognito;
 
   /// What annotates the comic: the area drawn, the marks.
   late final ComicAnnotating _annotating = ComicAnnotating(this);
@@ -117,6 +121,16 @@ final class ComicPaneState extends State<ComicPane> {
       ..addListener(_onControls);
     _restarts = ReadingPositions.restarts.listen(_onRestart);
     unawaited(_open());
+    _incognito = ReaderIncognito(
+      tracker: () => _tracker,
+      show: (place) {
+        final session = _session;
+        if (session == null) return null;
+        final to = place is PdfLocation ? place : const PdfLocation(page: 1);
+        _go(session, to);
+        return to;
+      },
+    )..addListener(() => setState(() {}));
   }
 
   /// Follows the controls and the shell's word on the screen: this pane's
@@ -190,6 +204,7 @@ final class ComicPaneState extends State<ComicPane> {
       ..dispose();
     _focus.dispose();
     _tracker.flush();
+    _incognito.dispose();
     _keeper.flush();
     _dropSession();
     _here.dispose();
@@ -479,6 +494,7 @@ final class ComicPaneState extends State<ComicPane> {
             onFullScreen: _controls.canTakeScreen
                 ? _controls.toggleFullScreen
                 : null,
+            incognito: _incognito,
             progress: session == null
                 ? null
                 : ({required shape, heading}) =>
@@ -490,6 +506,7 @@ final class ComicPaneState extends State<ComicPane> {
           player: null,
           shown: _controls.shown,
           floating: _controls.floating,
+          sign: _incognito.sign(context, small: _controls.floating),
           status: status == null ? null : ComicOnBlack(child: status),
           inOverlay: _controls.holdsScreen,
           onScroll: _controls.scrolled,

@@ -3492,6 +3492,30 @@ final class DanishStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Føj til biblioteket for at gemme bogmærker.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Læs i inkognitotilstand';
+
+  @override
+  String get incognitoStop => 'Slå inkognitotilstand fra';
+
+  @override
+  String get incognitoOn => 'Inkognito: læsestedet gemmes ikke';
+
+  @override
+  String get incognitoTurnOff => 'Slå fra';
+
+  @override
+  String get incognitoAsk =>
+      'Vil du gå tilbage til det gemte sted eller fortsætte herfra? Hvis du '
+      'fortsætter, bliver dette det gemte sted.';
+
+  @override
+  String get incognitoGoBack => 'Gå tilbage til det gemte sted';
+
+  @override
+  String get incognitoGoOn => 'Fortsæt herfra';
+
   @override
   String get bookmarksFilter => 'Filtrér bogmærker';
 

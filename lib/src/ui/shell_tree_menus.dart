@@ -72,6 +72,10 @@ final class ShellTreeMenus {
   /// bodies, which own them.
   ShellProjects? projects;
 
+  /// Opens a book, a PDF or a comic in incognito, which its row's menu offers;
+  /// set by the tab bodies.
+  void Function(String path)? readIncognito;
+
   /// Opens the quick note, which the New menu offers; set by the tab bodies.
   VoidCallback? openQuickNote;
 
@@ -160,6 +164,10 @@ final class ShellTreeMenus {
     }
     if (action == makeProjectAction) {
       await projects?.makeFolder(note.path);
+      return;
+    }
+    if (action == readIncognitoAction) {
+      readIncognito?.call(note.path);
       return;
     }
     if (action == selectRowAction) {

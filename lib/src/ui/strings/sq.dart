@@ -3530,6 +3530,30 @@ final class AlbanianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Shtojeni në bibliotekë që të mbani faqerojtës.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Lexo në modalitetin e fshehtë';
+
+  @override
+  String get incognitoStop => 'Çaktivizo modalitetin e fshehtë';
+
+  @override
+  String get incognitoOn => 'I fshehtë: vendi i leximit nuk ruhet';
+
+  @override
+  String get incognitoTurnOff => 'Çaktivizo';
+
+  @override
+  String get incognitoAsk =>
+      'Të kthehesh te vendi i ruajtur apo të vazhdosh nga këtu? Nëse vazhdon, '
+      'ky bëhet vendi i ruajtur.';
+
+  @override
+  String get incognitoGoBack => 'Kthehu te vendi i ruajtur';
+
+  @override
+  String get incognitoGoOn => 'Vazhdo nga këtu';
+
   @override
   String get bookmarksFilter => 'Filtro faqerojtësit';
 

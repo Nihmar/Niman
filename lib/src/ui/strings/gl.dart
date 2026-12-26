@@ -3535,6 +3535,30 @@ final class GalicianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Engádeo á biblioteca para gardar marcadores.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Ler en modo de incógnito';
+
+  @override
+  String get incognitoStop => 'Desactivar o modo de incógnito';
+
+  @override
+  String get incognitoOn => 'Incógnito: non se garda o punto de lectura';
+
+  @override
+  String get incognitoTurnOff => 'Desactivar';
+
+  @override
+  String get incognitoAsk =>
+      'Volver ao punto gardado ou continuar desde aquí? Ao continuar, este '
+      'pasa a ser o punto gardado.';
+
+  @override
+  String get incognitoGoBack => 'Volver ao punto gardado';
+
+  @override
+  String get incognitoGoOn => 'Continuar desde aquí';
+
   @override
   String get bookmarksFilter => 'Filtrar marcadores';
 

@@ -3,8 +3,9 @@ import 'package:niman/src/ui/strings.dart';
 
 /// The buttons of a library book's page (#1524): **Open** — **Continue
 /// reading** once the book is begun —, **Mark as read** or **Mark as
-/// unread**, and, where there is room for them, **Read again from the start**,
-/// **Edit details…**, **Set cover…** and, last, **Delete**.
+/// unread**, and, where there is room for them, **Read in incognito**, **Read
+/// again from the start**, **Edit details…**, **Set cover…** and, last,
+/// **Delete**.
 ///
 /// Every button keeps its place and its size when its label changes. Until
 /// the book is [ready] they are all there, disabled.
@@ -27,6 +28,7 @@ final class LocalBookActions extends StatelessWidget {
     required this.onOpen,
     required this.onReadAgain,
     required this.onToggleRead,
+    this.onReadIncognito,
     this.onEditDetails,
     this.onSetCover,
     this.rewriteBar,
@@ -57,6 +59,9 @@ final class LocalBookActions extends StatelessWidget {
 
   /// Opens the book at its start, its place forgotten.
   final VoidCallback onReadAgain;
+
+  /// Opens the book in incognito; null where that is not offered.
+  final VoidCallback? onReadIncognito;
 
   /// Marks the book read, or not read.
   final VoidCallback onToggleRead;
@@ -121,6 +126,12 @@ final class LocalBookActions extends StatelessWidget {
       children: [
         open,
         ?mark,
+        if (onReadIncognito case final read?)
+          TextButton(
+            key: const Key('local-book-incognito'),
+            onPressed: ready ? read : null,
+            child: Text(AppStrings.incognitoRead),
+          ),
         // Before the book is read the button is there, disabled, so that it
         // is not what moves the others when the answer comes.
         if (hasPlace || !ready)

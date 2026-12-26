@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/reader_incognito.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// One verb of the comic sheet, in the order the sheet lists them.
@@ -21,8 +22,14 @@ enum ComicAction {
   /// Copies a link to the page being read (#282).
   copyLink(Icons.link, 0),
 
+  /// Reads the comic in incognito.
+  incognito(incognitoIcon, 1),
+
+  /// Reads it normally again.
+  incognitoOff(incognitoOnIcon, 1),
+
   /// Hands the comic to the system's application.
-  openOutside(Icons.open_in_new, 1);
+  openOutside(Icons.open_in_new, 2);
 
   new(this.icon, this.group);
 
@@ -38,6 +45,8 @@ enum ComicAction {
     ComicAction.recognize => AppStrings.ocrRecognizeAction,
     ComicAction.look => AppStrings.comicLookTitle,
     ComicAction.copyLink => AppStrings.copyPlaceLink,
+    ComicAction.incognito => AppStrings.incognitoRead,
+    ComicAction.incognitoOff => AppStrings.incognitoStop,
     ComicAction.openOutside => AppStrings.openInDefaultApp,
   };
 }

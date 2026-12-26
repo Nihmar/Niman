@@ -3564,6 +3564,30 @@ final class SpanishStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Añádelo a la biblioteca para guardar marcadores.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Leer en modo incógnito';
+
+  @override
+  String get incognitoStop => 'Desactivar el modo incógnito';
+
+  @override
+  String get incognitoOn => 'Incógnito: no se guarda el punto de lectura';
+
+  @override
+  String get incognitoTurnOff => 'Desactivar';
+
+  @override
+  String get incognitoAsk =>
+      '¿Volver al punto guardado o continuar desde aquí? Al continuar, este '
+      'pasa a ser el punto guardado.';
+
+  @override
+  String get incognitoGoBack => 'Volver al punto guardado';
+
+  @override
+  String get incognitoGoOn => 'Continuar desde aquí';
+
   @override
   String get bookmarksFilter => 'Filtrar marcadores';
 

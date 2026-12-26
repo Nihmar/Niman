@@ -3532,6 +3532,30 @@ final class SwedishStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Lägg till i biblioteket för att spara bokmärken.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Läs i inkognitoläge';
+
+  @override
+  String get incognitoStop => 'Stäng av inkognitoläget';
+
+  @override
+  String get incognitoOn => 'Inkognito: läsplatsen sparas inte';
+
+  @override
+  String get incognitoTurnOff => 'Stäng av';
+
+  @override
+  String get incognitoAsk =>
+      'Vill du gå tillbaka till den sparade platsen eller fortsätta härifrån? '
+      'Om du fortsätter blir detta den sparade platsen.';
+
+  @override
+  String get incognitoGoBack => 'Gå tillbaka till den sparade platsen';
+
+  @override
+  String get incognitoGoOn => 'Fortsätt härifrån';
+
   @override
   String get bookmarksFilter => 'Filtrera bokmärken';
 

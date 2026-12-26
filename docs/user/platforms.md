@@ -1081,7 +1081,9 @@ tree, which is its way in. For the same reason the journal's
 [Open entries in a new tab](journal.md#which-tab-an-entry-opens-in) changes
 nothing on a phone, where an entry always joins the open notes. The phone keeps at most 30 notes open: opening one more
 closes the one shown longest ago that has no unsaved edits, and it opens
-again where you left it.
+again where you left it. Going back to the list also ends the
+[incognito](organization.md#reading-in-incognito) of a book, which on a computer
+and a tablet's wide layout lasts until its tab is closed.
 
 **Back and forward** through the notes looked at work everywhere from a
 keyboard (`Alt+←` / `Alt+→`), and on a tablet from the tab row's arrows.

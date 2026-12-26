@@ -5,12 +5,17 @@
 /// document go. A place the view merely settled on is not written: a
 /// document opened and not moved is not a reading, and must not outdate,
 /// by its newer time, the place another device wrote.
+///
+/// A document read in incognito (`IncognitoReading`) is followed all the
+/// same, and nothing of it is written: every reader passes here, so this is
+/// where the mode is heeded, and nowhere else.
 library;
 
 import 'dart:async';
 
 import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/incognito_reading.dart';
 import 'package:niman/src/reading/position_store.dart';
 import 'package:niman/src/reading/reading_chapter.dart';
 import 'package:niman/src/reading/reading_positions.dart';
@@ -47,21 +52,55 @@ final class ReadingTracker {
   /// opened.
   BookLocation? _saved;
 
-  /// Where the reader moved to, not yet written down.
-  BookLocation? _unsaved;
+  /// Where the reader moved to, not yet written down, how far through the
+  /// document that is and in which chapter of a book, when known.
+  HeldPlace? _unsaved;
 
-  /// How far through the document the reader was at [_unsaved], when known.
-  double? _unsavedProgress;
-
-  /// The chapter of the book the reader was in at [_unsaved], when known.
-  ReadingChapter? _unsavedChapter;
+  /// Whether the reader moved to [_unsaved] in incognito.
+  bool _unsavedIncognito = false;
   Timer? _timer;
 
-  /// Where the document was left, or null.
+  /// The last write, for what reads the place back.
+  Future<void>? _writing;
+
+  /// Whether the document was read in incognito since it was last set. It
+  /// outlives the mode, which may end under a view still moving — a tab that
+  /// is closing —: what is read then is still not the reader's place.
+  bool get readIncognito => _incognito;
+  bool _incognito = false;
+
+  /// The document, as `IncognitoReading` knows it; null when nothing is kept
+  /// of it, and there is nothing to keep back.
+  ReadingId? get id => switch ((_store, _key)) {
+    (_?, final key?) => (root: _root, key: key),
+    _ => null,
+  };
+
+  /// Whether what is read now is kept back.
+  bool _isIncognito() {
+    final id = this.id;
+    if (id != null && IncognitoReading.shared.isOn(id)) _incognito = true;
+    return _incognito;
+  }
+
+  /// Where the document was left, or null; in incognito, where the reader
+  /// had got to, when a view before this one got them anywhere.
   Future<BookLocation?> read() async {
+    final id = this.id;
+    if (id != null && _isIncognito()) {
+      final held = IncognitoReading.shared.held(id);
+      if (held != null) return held.location;
+    }
+    return await _left();
+  }
+
+  /// Where the store says the document was left, once what was being written
+  /// is.
+  Future<BookLocation?> _left() async {
     final store = _store;
     final key = _key;
     if (store == null || key == null) return null;
+    if (_writing case final writing?) await writing;
     return await store.read(key);
   }
 
@@ -70,31 +109,30 @@ final class ReadingTracker {
   void placed(BookLocation? location) {
     _saved = location;
     _placed = true;
-    _tellMoved();
+    told();
   }
 
   /// The document is read again from [start], null while it is being opened:
   /// the place it was left at is no more, written down or not.
   void startedOver(BookLocation? start) {
-    _timer?.cancel();
-    _unsaved = null;
-    _unsavedProgress = null;
-    _unsavedChapter = null;
+    stayHere(keep: false);
     _saved = start;
   }
 
   /// The reader is at [here].
   void moved(BookLocation here, {double? progress, ReadingChapter? chapter}) {
     if (!_placed || _key == null) return;
-    _tellMoved();
+    final incognito = _isIncognito();
+    // The place reached before the mode was turned on is the book's.
+    if (_unsaved != null && _unsavedIncognito != incognito) _write();
+    told();
     _timer?.cancel();
     if (here.isNear(_saved)) {
       _unsaved = null;
       return;
     }
-    _unsaved = here;
-    _unsavedProgress = progress;
-    _unsavedChapter = chapter;
+    _unsaved = (location: here, progress: progress, chapter: chapter);
+    _unsavedIncognito = incognito;
     _timer = Timer(restDelay, _write);
   }
 
@@ -102,33 +140,77 @@ final class ReadingTracker {
   /// letting the document go.
   void flush() {
     _write();
-    if (_root case final root? when _placed && _key != null) {
+    if (_root case final root?
+        when _placed && _key != null && !_isIncognito()) {
       ActivityFeed.tell(ReaderLeft(root));
     }
   }
 
-  void _tellMoved() {
-    if (_root case final root? when _key != null) {
-      ActivityFeed.tell(ReaderMoved(root));
+  /// Counts the time read (#1576): the document moved under the reader, or,
+  /// [aloud], a voice goes on reading it. In incognito it is not counted.
+  void told({bool aloud = false}) {
+    if (_root case final root? when _key != null && !_isIncognito()) {
+      ActivityFeed.tell(ReaderMoved(root, aloud: aloud));
     }
   }
 
-  void _write() {
+  /// Whether the reader has got, in incognito, to another place than the one
+  /// the document was left at.
+  Future<bool> strayed() async {
+    _write();
+    final id = this.id;
+    final held = id == null ? null : IncognitoReading.shared.held(id);
+    return held != null && !held.location.isNear(await _left());
+  }
+
+  /// Ends the incognito where the reader is: with [keep], the place they got
+  /// to is written down as any other.
+  void stayHere({required bool keep}) {
+    keep ? _write() : _drop();
+    final id = this.id;
+    if (id == null) return;
+    final held = IncognitoReading.shared.held(id);
+    _incognito = false;
+    IncognitoReading.shared.end(id);
+    if (keep && held != null) _keep(held);
+  }
+
+  /// Ends the incognito, and answers where the document was left, for the
+  /// view to go back to and then say so ([placed]): its moves until then are
+  /// not the reader's.
+  Future<BookLocation?> goBack() {
+    _drop();
+    _placed = false;
+    _incognito = false;
+    if (id case final id?) IncognitoReading.shared.end(id);
+    return _left();
+  }
+
+  void _drop() {
     _timer?.cancel();
+    _unsaved = null;
+  }
+
+  void _write() {
     final here = _unsaved;
-    final progress = _unsavedProgress;
-    final chapter = _unsavedChapter;
+    _drop();
+    if (here == null) return;
+    _saved = here.location;
+    if (!_unsavedIncognito) return _keep(here);
+    if (id case final id?) IncognitoReading.shared.hold(id, here);
+  }
+
+  void _keep(HeldPlace here) {
     final store = _store;
     final key = _key;
-    _unsaved = null;
-    _unsavedProgress = null;
-    _unsavedChapter = null;
-    if (here == null || store == null || key == null) return;
-    _saved = here;
-    unawaited(
-      store
-          .write(key, here, progress: progress, chapter: chapter)
-          .then((_) => ReadingProgress.written.value++),
-    );
+    if (store == null || key == null) return;
+    _writing = store
+        .write(
+          key,
+          here.location,
+          progress: here.progress,
+          chapter: here.chapter,
+        )
+        .then((_) => ReadingProgress.written.value++);
   }
 }

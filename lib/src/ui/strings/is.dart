@@ -3525,6 +3525,31 @@ final class IcelandicStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Bættu þessu við safnið til að geyma bókamerki.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Lesa í huliðsstillingu';
+
+  @override
+  String get incognitoStop => 'Slökkva á huliðsstillingu';
+
+  @override
+  String get incognitoOn =>
+      'Huliðsstilling: staðurinn í lestrinum er ekki vistaður';
+
+  @override
+  String get incognitoTurnOff => 'Slökkva';
+
+  @override
+  String get incognitoAsk =>
+      'Fara aftur á vistaða staðinn eða halda áfram héðan? Ef þú heldur áfram '
+      'verður þetta vistaði staðurinn.';
+
+  @override
+  String get incognitoGoBack => 'Fara aftur á vistaða staðinn';
+
+  @override
+  String get incognitoGoOn => 'Halda áfram héðan';
+
   @override
   String get bookmarksFilter => 'Sía bókamerki';
 

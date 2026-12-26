@@ -3145,6 +3145,28 @@ final class ChineseStrings extends Strings {
   @override
   String get bookmarkNeedsLibrary => '添加到资料库后即可保存书签。';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => '以无痕模式阅读';
+
+  @override
+  String get incognitoStop => '关闭无痕模式';
+
+  @override
+  String get incognitoOn => '无痕模式：不保存阅读位置';
+
+  @override
+  String get incognitoTurnOff => '关闭';
+
+  @override
+  String get incognitoAsk => '返回已保存的位置，还是从这里继续？如果继续，这里将成为已保存的位置。';
+
+  @override
+  String get incognitoGoBack => '返回已保存的位置';
+
+  @override
+  String get incognitoGoOn => '从这里继续';
+
   @override
   String get bookmarksFilter => '筛选书签';
 

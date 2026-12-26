@@ -14,6 +14,7 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/ui/action_sheet.dart';
+import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/create_kinds.dart';
 import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
@@ -21,6 +22,7 @@ import 'package:niman/src/ui/menu_row.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/palette/command_features.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
+import 'package:niman/src/ui/reader_incognito.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// One entry of the tree-row menu.
@@ -47,6 +49,9 @@ const String searchInFolderAction = 'searchfolder';
 
 /// The action *Make this folder a project* resolves to (#1590).
 const String makeProjectAction = 'makeproject';
+
+/// The action *Read in incognito* resolves to.
+const String readIncognitoAction = 'incognito';
 
 /// The action *Select* resolves to (#1549): the row is marked and the
 /// selection starts.
@@ -548,6 +553,14 @@ _RowMenuParts _rowMenuParts(
         icon: Icons.vertical_split_outlined,
         label: AppStrings.openBeside,
         value: 'beside',
+        destructive: false,
+      ),
+    if (!note.isDir && isReadFile(note.name, features))
+      (
+        key: const Key('menu-incognito'),
+        icon: incognitoIcon,
+        label: AppStrings.incognitoRead,
+        value: readIncognitoAction,
         destructive: false,
       ),
     // A note is also a file (issue #76), and a folder too (#1449). The file

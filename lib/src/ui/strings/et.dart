@@ -3472,6 +3472,30 @@ final class EstonianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Järjehoidjate hoidmiseks lisa see kogusse.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Loe inkognito režiimis';
+
+  @override
+  String get incognitoStop => 'Lülita inkognito režiim välja';
+
+  @override
+  String get incognitoOn => 'Inkognito: lugemiskohta ei salvestata';
+
+  @override
+  String get incognitoTurnOff => 'Lülita välja';
+
+  @override
+  String get incognitoAsk =>
+      'Kas minna tagasi salvestatud kohta või jätkata siit? Jätkates saab '
+      'sellest salvestatud koht.';
+
+  @override
+  String get incognitoGoBack => 'Mine tagasi salvestatud kohta';
+
+  @override
+  String get incognitoGoOn => 'Jätka siit';
+
   @override
   String get bookmarksFilter => 'Filtreeri järjehoidjaid';
 

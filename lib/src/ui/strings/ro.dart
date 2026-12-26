@@ -3580,6 +3580,30 @@ final class RomanianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Adaugă în bibliotecă pentru a păstra semne de carte.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Citește în modul incognito';
+
+  @override
+  String get incognitoStop => 'Dezactivează modul incognito';
+
+  @override
+  String get incognitoOn => 'Incognito: locul din lectură nu se salvează';
+
+  @override
+  String get incognitoTurnOff => 'Dezactivează';
+
+  @override
+  String get incognitoAsk =>
+      'Revii la locul salvat sau continui de aici? Dacă continui, acesta '
+      'devine locul salvat.';
+
+  @override
+  String get incognitoGoBack => 'Revino la locul salvat';
+
+  @override
+  String get incognitoGoOn => 'Continuă de aici';
+
   @override
   String get bookmarksFilter => 'Filtrează semnele de carte';
 

@@ -12,6 +12,7 @@ final class ShelfBookHost {
   /// The seams given.
   const new({
     required this.openPlace,
+    this.readIncognito,
     this.unsaved,
     this.delete,
     this.saveFile,
@@ -21,6 +22,10 @@ final class ShelfBookHost {
   /// Opens the file at a library-relative path at the place a link's fragment
   /// names.
   final void Function(String path, String fragment) openPlace;
+
+  /// Opens the file at a library-relative path in incognito; null where that
+  /// is not offered.
+  final ValueChanged<String>? readIncognito;
 
   /// The texts the disk does not have yet, the review among them.
   final UnsavedTracker? unsaved;

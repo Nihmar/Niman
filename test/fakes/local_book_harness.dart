@@ -97,6 +97,7 @@ final class LocalBookHarness {
     this.onAuthor = true,
     this.covers,
     this.rewrites = false,
+    this.incognito = false,
   }) : source = source ?? FakeLocalBookSource(book: fakeLocalBook());
 
   final WidgetTester tester;
@@ -107,6 +108,9 @@ final class LocalBookHarness {
 
   /// Whether the page offers to edit the details and set the cover.
   final bool rewrites;
+
+  /// Whether the page offers to read in incognito.
+  final bool incognito;
   final ChangeNotifier changed = ChangeNotifier();
   final FakeShelfTimers timers = FakeShelfTimers();
   final ShelfBack back = ShelfBack();
@@ -115,8 +119,9 @@ final class LocalBookHarness {
   /// while null.
   Future<bool> Function()? delete;
 
-  /// What the page was asked to do: `open`, `again`, `note:<path>`,
-  /// `place:<page>`, `author:<name>`, `edit:<path>`, `cover:<path>`, `close`.
+  /// What the page was asked to do: `open`, `again`, `incognito`,
+  /// `note:<path>`, `place:<page>`, `author:<name>`, `edit:<path>`,
+  /// `cover:<path>`, `close`.
   final List<String> log = [];
 
   int get closed => log.where((e) => e == 'close').length;
@@ -143,6 +148,7 @@ final class LocalBookHarness {
       catalogName: (id) => catalogs[id],
       onOpen: () => log.add('open'),
       onReadAgain: () => log.add('again'),
+      onReadIncognito: incognito ? () => log.add('incognito') : null,
       onOpenNote: (path) => log.add('note:$path'),
       onOpenPlace: (place) => log.add('place:${(place as PdfLocation).page}'),
       onAuthor: onAuthor ? (name) => log.add('author:$name') : null,

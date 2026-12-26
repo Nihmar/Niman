@@ -3540,6 +3540,30 @@ final class BulgarianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Добавете в библиотеката, за да пазите отметки.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Четене в режим „инкогнито“';
+
+  @override
+  String get incognitoStop => 'Изключване на режим „инкогнито“';
+
+  @override
+  String get incognitoOn => 'Инкогнито: мястото на четене не се запазва';
+
+  @override
+  String get incognitoTurnOff => 'Изключване';
+
+  @override
+  String get incognitoAsk =>
+      'Връщане към запазеното място или продължаване оттук? При продължаване '
+      'това става запазеното място.';
+
+  @override
+  String get incognitoGoBack => 'Към запазеното място';
+
+  @override
+  String get incognitoGoOn => 'Продължаване оттук';
+
   @override
   String get bookmarksFilter => 'Филтър на отметките';
 

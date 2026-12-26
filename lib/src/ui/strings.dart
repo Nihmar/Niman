@@ -1975,6 +1975,13 @@ final class AppStrings {
   static String get annotationSaved => _s.annotationSaved;
   static String get annotationOpenNote => _s.annotationOpenNote;
   static String get annotationFailed => _s.annotationFailed;
+  static String get incognitoRead => _s.incognitoRead;
+  static String get incognitoStop => _s.incognitoStop;
+  static String get incognitoOn => _s.incognitoOn;
+  static String get incognitoTurnOff => _s.incognitoTurnOff;
+  static String get incognitoAsk => _s.incognitoAsk;
+  static String get incognitoGoBack => _s.incognitoGoBack;
+  static String get incognitoGoOn => _s.incognitoGoOn;
   static String get bookmarks => _s.bookmarks;
   static String get bookmark => _s.bookmark;
   static String get bookmarkAdd => _s.bookmarkAdd;

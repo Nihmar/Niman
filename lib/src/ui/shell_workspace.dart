@@ -12,6 +12,7 @@ import 'dart:async';
 
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/markdown/edit/closed_note_histories.dart';
+import 'package:niman/src/reading/incognito_reading.dart';
 import 'package:niman/src/workspace/note_history.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -24,7 +25,8 @@ final class ShellWorkspace {
   new(LibrarySession session) : this._(session, session.workspaceSlot);
 
   new _(this._session, this._slot)
-    : controller = WorkspaceController(save: _slot.save) {
+    : _root = _session.root,
+      controller = WorkspaceController(save: _slot.save) {
     controller.addListener(_track);
   }
 
@@ -69,6 +71,38 @@ final class ShellWorkspace {
     return covered != null && w.focused == covered ? w.focus(1 - covered) : w;
   }
 
+  /// The library the workspace is of, for the books read in incognito in it:
+  /// bound now, as [_slot] is.
+  final String? _root;
+
+  /// A phone is back on its list, the notes still open: the books read in
+  /// incognito are put away, and are not read so any more.
+  void putAway() => _endIncognito(all: true);
+
+  /// Ends the incognito of the books whose tab is gone; [all] of them, when
+  /// none is on screen any more.
+  void _endIncognito({bool all = false}) {
+    if (_root case final root?) {
+      IncognitoReading.shared.keepOnly(root, {
+        if (!all)
+          for (final tab in value.tabs) tab.path,
+      });
+    }
+  }
+
+  /// [w] with [path] shown in place of the showing tab, but for a book read
+  /// in incognito: closing its tab is what ends that, so it keeps the tab and
+  /// [path] opens beside it.
+  Workspace _inPlace(Workspace w, String path) {
+    final showing = w.activePath;
+    final root = _root;
+    return root != null &&
+            showing != null &&
+            IncognitoReading.shared.isOn((root: root, key: showing))
+        ? w.open(path)
+        : w.replaceActive(path);
+  }
+
   /// The note last followed, so an unchanged build changes nothing.
   String? _following;
   bool _followed = false;
@@ -88,6 +122,7 @@ final class ShellWorkspace {
   final NoteHistory history = NoteHistory();
 
   void _track() {
+    _endIncognito();
     if (value.activePath case final shown?) {
       history.shown(shown);
       if (_recent.isEmpty || _recent.first != shown) {
@@ -144,8 +179,7 @@ final class ShellWorkspace {
     _following = notePath;
     _followed = true;
     controller.update(
-      (w) =>
-          newTab ? _clear(w).open(notePath) : _clear(w).replaceActive(notePath),
+      (w) => newTab ? _clear(w).open(notePath) : _inPlace(_clear(w), notePath),
     );
   }
 
@@ -200,7 +234,7 @@ final class ShellWorkspace {
         controller.update(
           (w) => alongside
               ? _capped(w.open(notePath), notePath)
-              : _clear(w).replaceActive(notePath),
+              : _inPlace(_clear(w), notePath),
         );
       } else if (previous != null && !keepOnNone) {
         controller.update((w) => w.closePath(previous));
@@ -365,6 +399,8 @@ final class ShellWorkspace {
       if (moved != path) _lengths[moved] = _lengths.remove(path)!;
     }
     history.moved(from, to);
+    // Before the tabs, which say what is still open.
+    if (_root case final root?) IncognitoReading.shared.moved(root, from, to);
     // The undo of a closed note goes with it (#1406).
     if (_session.root case final root?) {
       ClosedNoteHistories.shared.moved(root, from, to);
@@ -422,6 +458,7 @@ final class ShellWorkspace {
 
   /// Writes what is pending and lets go.
   void dispose() {
+    _endIncognito(all: true);
     controller
       ..removeListener(_track)
       ..dispose();

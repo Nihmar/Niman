@@ -121,8 +121,9 @@ A right click on a book, of the grid or of the **Reading** row, or holding it
 on a touch screen, opens its menu; from the keyboard, `Shift+F10` or the menu
 key on the book that has the focus. It has:
 
-- **Open**, in the reader, and **About the book**, its
-  [own page](#a-books-page).
+- **Open**, in the reader, **Read in incognito**, which
+  [leaves your place in it as it is](organization.md#reading-in-incognito), and
+  **About the book**, its [own page](#a-books-page).
 - **Your rating**: tap a star to give it, or the one it has to take it away.
 - **Mark as read** or **Mark as unread**, whichever applies. With
   **Annotations** off in [Features](features.md) neither this nor the stars are
@@ -172,7 +173,10 @@ landscape, and on a page of its own on a phone and on a tablet held upright:
 - **Open**, or **Continue reading** for a book you are in the middle of. **Read
   again from the start** forgets the place you were at, on this device and on
   the ones the library syncs with, and opens the book at its beginning; a book
-  already open goes back to its start. The day you finished it stays.
+  already open goes back to its start. The day you finished it stays. **Read in
+  incognito** opens it and
+  [leaves that place as it is](organization.md#reading-in-incognito). On a narrow
+  page both are in the **⋮** menu.
 - What the book says of itself: its authors, its series, the year, the
   publisher and the language. A PDF says only its title and its authors.
 - Whether you have read it: *Read on* a day, *Reading* with how far you are, or

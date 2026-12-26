@@ -1914,6 +1914,30 @@ abstract base class Strings {
   String get annotationOpenNote;
   String get annotationFailed;
 
+  // Reading in incognito.
+  /// Opens a book, a PDF or a comic, or goes on with it, leaving its saved
+  /// place and progress as they are.
+  String get incognitoRead;
+
+  /// Ends it; also the title of the question about where to go on from.
+  String get incognitoStop;
+
+  /// The strip over the page while it is on.
+  String get incognitoOn;
+
+  /// The strip’s button.
+  String get incognitoTurnOff;
+
+  /// Asked when it is ended at another place than the saved one, answered
+  /// with the next two.
+  String get incognitoAsk;
+
+  /// Goes back to the saved place.
+  String get incognitoGoBack;
+
+  /// Stays, and saves this place.
+  String get incognitoGoOn;
+
   // Bookmarks of a book, a PDF or a comic (#1573).
   String get bookmarks;
   String get bookmark;

@@ -279,6 +279,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
         _noteFade.closed();
       case NoteShift.none:
     }
+    if (_selection.treeVisible && !_wide) _workspace.putAway();
     _rebuild();
   }
 

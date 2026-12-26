@@ -3539,6 +3539,30 @@ final class LithuanianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Pridėkite į biblioteką, kad galėtumėte saugoti žymes.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Skaityti inkognito režimu';
+
+  @override
+  String get incognitoStop => 'Išjungti inkognito režimą';
+
+  @override
+  String get incognitoOn => 'Inkognito: skaitymo vieta neišsaugoma';
+
+  @override
+  String get incognitoTurnOff => 'Išjungti';
+
+  @override
+  String get incognitoAsk =>
+      'Grįžti į išsaugotą vietą ar tęsti nuo čia? Tęsiant ši taps išsaugota '
+      'vieta.';
+
+  @override
+  String get incognitoGoBack => 'Grįžti į išsaugotą vietą';
+
+  @override
+  String get incognitoGoOn => 'Tęsti nuo čia';
+
   @override
   String get bookmarksFilter => 'Filtruoti žymes';
 

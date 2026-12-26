@@ -3600,6 +3600,31 @@ final class GermanStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Zur Bibliothek hinzufügen, um Lesezeichen zu speichern.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Inkognito lesen';
+
+  @override
+  String get incognitoStop => 'Inkognito ausschalten';
+
+  @override
+  String get incognitoOn =>
+      'Inkognito: Die Leseposition wird nicht gespeichert';
+
+  @override
+  String get incognitoTurnOff => 'Ausschalten';
+
+  @override
+  String get incognitoAsk =>
+      'Zurück zur gespeicherten Stelle oder von hier aus weiterlesen? Beim '
+      'Weiterlesen wird diese Stelle gespeichert.';
+
+  @override
+  String get incognitoGoBack => 'Zurück zur gespeicherten Stelle';
+
+  @override
+  String get incognitoGoOn => 'Von hier weiterlesen';
+
   @override
   String get bookmarksFilter => 'Lesezeichen filtern';
 

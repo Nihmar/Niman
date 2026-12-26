@@ -3479,6 +3479,30 @@ final class LatvianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Pievienojiet bibliotēkai, lai saglabātu grāmatzīmes.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Lasīt inkognito režīmā';
+
+  @override
+  String get incognitoStop => 'Izslēgt inkognito režīmu';
+
+  @override
+  String get incognitoOn => 'Inkognito: lasīšanas vieta netiek saglabāta';
+
+  @override
+  String get incognitoTurnOff => 'Izslēgt';
+
+  @override
+  String get incognitoAsk =>
+      'Atgriezties saglabātajā vietā vai turpināt no šejienes? Turpinot šī '
+      'kļūs par saglabāto vietu.';
+
+  @override
+  String get incognitoGoBack => 'Atgriezties saglabātajā vietā';
+
+  @override
+  String get incognitoGoOn => 'Turpināt no šejienes';
+
   @override
   String get bookmarksFilter => 'Filtrēt grāmatzīmes';
 

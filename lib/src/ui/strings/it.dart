@@ -3565,6 +3565,31 @@ final class ItalianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Aggiungilo alla libreria per tenere i segnalibri.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Leggi in incognito';
+
+  @override
+  String get incognitoStop => 'Disattiva l’incognito';
+
+  @override
+  String get incognitoOn =>
+      'In incognito: il punto di lettura non viene salvato';
+
+  @override
+  String get incognitoTurnOff => 'Disattiva';
+
+  @override
+  String get incognitoAsk =>
+      'Vuoi tornare al punto salvato o continuare da qui? Continuando, questo '
+      'diventa il punto salvato.';
+
+  @override
+  String get incognitoGoBack => 'Torna al punto salvato';
+
+  @override
+  String get incognitoGoOn => 'Continua da qui';
+
   @override
   String get bookmarksFilter => 'Filtra i segnalibri';
 

@@ -3455,6 +3455,30 @@ final class TurkishStrings extends Strings {
   @override
   String get bookmarkNeedsLibrary => 'Yer imi tutmak için kitaplığa ekleyin.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Gizli modda oku';
+
+  @override
+  String get incognitoStop => 'Gizli modu kapat';
+
+  @override
+  String get incognitoOn => 'Gizli mod: okuma yeri kaydedilmiyor';
+
+  @override
+  String get incognitoTurnOff => 'Kapat';
+
+  @override
+  String get incognitoAsk =>
+      'Kayıtlı yere mi dönülsün, buradan mı devam edilsin? Devam edilirse '
+      'kayıtlı yer burası olur.';
+
+  @override
+  String get incognitoGoBack => 'Kayıtlı yere dön';
+
+  @override
+  String get incognitoGoOn => 'Buradan devam et';
+
   @override
   String get bookmarksFilter => 'Yer imlerini filtrele';
 

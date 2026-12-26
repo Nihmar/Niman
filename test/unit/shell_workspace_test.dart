@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/markdown/edit/closed_note_histories.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/note_fingerprint.dart';
+import 'package:niman/src/reading/incognito_reading.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -75,6 +76,63 @@ void main() {
       await keepUndoOf('a.md');
       workspace.deleted('a.md');
       expect(ClosedNoteHistories.shared.has(root, 'a.md'), isFalse);
+    });
+  });
+
+  group('a book read in incognito', () {
+    const root = '/lib/incognito';
+    const ReadingId book = (root: root, key: 'a.epub');
+    late ShellWorkspace workspace;
+    bool on([ReadingId id = book]) => IncognitoReading.shared.isOn(id);
+    List<String> open() => [for (final t in workspace.value.tabs) t.path];
+
+    Future<void> read({bool alongside = false}) async {
+      final session = FakeLibrarySession();
+      addTearDown(session.dispose);
+      await session.open(root, create: false);
+      workspace = ShellWorkspace(session)
+        ..follow('a.epub', keepOnNone: true, alongside: alongside);
+      // Opened, and at once in incognito, before the tab is there.
+      IncognitoReading.shared.start(book);
+      await pumpEventQueue();
+    }
+
+    test('is so until its tab is closed; the next note opens beside', () async {
+      await read();
+      addTearDown(workspace.dispose);
+      workspace.follow('b.md', keepOnNone: true);
+      await pumpEventQueue();
+      expect(open(), ['a.epub', 'b.md']);
+      workspace.show('c.md');
+      expect(open(), ['a.epub', 'c.md']);
+      expect(on(), isTrue);
+      workspace.controller.update((w) => w.closePath('a.epub'));
+      expect(on(), isFalse);
+    });
+
+    test('follows a rename', () async {
+      await read();
+      addTearDown(workspace.dispose);
+      workspace.moved('a.epub', 'b.epub');
+      expect(on(), isFalse);
+      expect(on((root: root, key: 'b.epub')), isTrue);
+    });
+
+    test('ends when a phone goes back to its list', () async {
+      await read(alongside: true);
+      addTearDown(workspace.dispose);
+      workspace.follow('b.md', keepOnNone: true, alongside: true);
+      await pumpEventQueue();
+      expect(on(), isTrue);
+      workspace.putAway();
+      expect(on(), isFalse);
+      expect(open(), ['a.epub', 'b.md']);
+    });
+
+    test('ends with the library', () async {
+      await read();
+      workspace.dispose();
+      expect(on(), isFalse);
     });
   });
 

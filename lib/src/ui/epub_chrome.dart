@@ -28,6 +28,7 @@ final class EpubChrome extends StatelessWidget {
     required this.onScroll,
     required this.onPointer,
     this.status,
+    this.sign,
     this.find,
     this.strip,
     super.key,
@@ -50,6 +51,10 @@ final class EpubChrome extends StatelessWidget {
   /// The clock and battery in full screen (#1414), in the band the system's
   /// status bar leaves; null where the reader did not ask for them.
   final Widget? status;
+
+  /// The sign that the book is read in incognito: a strip over it, or, in
+  /// full screen, what goes in the page's corner. Null while it is not.
+  final Widget? sign;
 
   /// The find bar (#1498), over the book; null while it is shut.
   final Widget? find;
@@ -96,6 +101,18 @@ final class EpubChrome extends StatelessWidget {
     );
   }
 
+  /// [page] with the [sign] in its corner, over the text.
+  Widget _cornered(Widget page) => switch (sign) {
+    final sign? => Stack(
+      fit: StackFit.passthrough,
+      children: [
+        page,
+        PositionedDirectional(top: 8, end: 8, child: sign),
+      ],
+    ),
+    null => page,
+  };
+
   @override
   Widget build(BuildContext context) {
     // Without a hairline the row is all there is to bring the controls.
@@ -116,9 +133,10 @@ final class EpubChrome extends StatelessWidget {
       child: Column(
         children: [
           ?_statusBar(context),
+          if (!floating) ?sign,
           ?strip,
           ?find,
-          Expanded(child: book),
+          Expanded(child: floating ? _cornered(book) : book),
           ?bottom,
         ],
       ),

@@ -5,12 +5,14 @@ import 'package:niman/src/ui/strings.dart';
 /// The **⋮** menu of a narrow library book's page (#1524): what the buttons
 /// have no room for. Nothing when there is nothing to offer.
 final class LocalBookMenu extends StatelessWidget {
-  /// A menu with **Read again from the start**, **Open note**, **Edit
+  /// A menu with **Read in incognito**, **Read again from the start**, **Open
+  /// note**, **Edit
   /// details…**, **Set cover…** and, apart, **Delete**; a null one is left
   /// out.
   const new({
     required this.onReadAgain,
     required this.onOpenNote,
+    this.onReadIncognito,
     this.onEditDetails,
     this.onSetCover,
     this.rewriteBar,
@@ -20,6 +22,9 @@ final class LocalBookMenu extends StatelessWidget {
 
   /// Opens the book at its start; null when the book has no place.
   final VoidCallback? onReadAgain;
+
+  /// Opens the book in incognito; null where that is not offered.
+  final VoidCallback? onReadIncognito;
 
   /// Opens the companion note; null when there is none.
   final VoidCallback? onOpenNote;
@@ -38,18 +43,26 @@ final class LocalBookMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final incognito = onReadIncognito;
     final again = onReadAgain;
     final note = onOpenNote;
     final edit = onEditDetails;
     final cover = onSetCover;
     final delete = onDelete;
-    final others = [again, note, edit, cover].nonNulls.isNotEmpty;
+    final others = [incognito, again, note, edit, cover].nonNulls.isNotEmpty;
     if (!others && delete == null) return const SizedBox.shrink();
     return PopupMenuButton<VoidCallback>(
       key: const Key('local-book-menu'),
       icon: const Icon(Icons.more_vert),
       onSelected: (action) => action(),
       itemBuilder: (context) => [
+        if (incognito != null)
+          menuItem(
+            context,
+            key: const Key('local-book-menu-incognito'),
+            value: incognito,
+            child: Text(AppStrings.incognitoRead),
+          ),
         if (again != null)
           menuItem(
             context,

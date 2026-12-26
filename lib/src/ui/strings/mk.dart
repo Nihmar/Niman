@@ -3545,6 +3545,30 @@ final class MacedonianStrings extends Strings {
   String get bookmarkNeedsLibrary =>
       'Додајте во библиотеката за да чувате обележувачи.';
 
+  // Reading in incognito.
+  @override
+  String get incognitoRead => 'Читај во инкогнито режим';
+
+  @override
+  String get incognitoStop => 'Исклучи го инкогнито режимот';
+
+  @override
+  String get incognitoOn => 'Инкогнито: местото на читање не се зачувува';
+
+  @override
+  String get incognitoTurnOff => 'Исклучи';
+
+  @override
+  String get incognitoAsk =>
+      'Да се вратите на зачуваното место или да продолжите оттука? Со '
+      'продолжување ова станува зачуваното место.';
+
+  @override
+  String get incognitoGoBack => 'Назад на зачуваното место';
+
+  @override
+  String get incognitoGoOn => 'Продолжи оттука';
+
   @override
   String get bookmarksFilter => 'Филтрирај обележувачи';
 

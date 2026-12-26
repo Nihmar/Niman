@@ -23,6 +23,7 @@ import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
+import 'package:niman/src/ui/reader_incognito.dart';
 import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -49,6 +50,7 @@ final class ComicBar extends StatelessWidget {
     this.fullScreen = false,
     this.onFullScreen,
     this.progress,
+    this.incognito,
     super.key,
   }) : assert(path != null || name != null, 'a comic has a path or a name');
 
@@ -106,6 +108,10 @@ final class ComicBar extends StatelessWidget {
   /// The comic's progress line in the shape the row has room for; null while
   /// the comic is opened.
   final EpubProgressBuilder? progress;
+
+  /// The comic's incognito, for its sheet to turn on and off; null leaves it
+  /// out.
+  final ReaderIncognito? incognito;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -203,7 +209,7 @@ final class ComicBar extends StatelessWidget {
               PlaceLinkButton(here: here, linkType: linkType),
               const RowGroupDivider(),
               _fullScreen(density: VisualDensity.compact),
-              if (_opensOutside)
+              if (_opensOutside || incognito != null)
                 _more(narrow: false, density: VisualDensity.compact),
             ],
           ),
@@ -270,6 +276,8 @@ final class ComicBar extends StatelessWidget {
           ComicAction.look,
           ComicAction.copyLink,
         ],
+        if (incognito case final mode?)
+          if (mode.on) ComicAction.incognitoOff else ComicAction.incognito,
         if (_opensOutside) ComicAction.openOutside,
       },
       enabled: {
@@ -277,6 +285,10 @@ final class ComicBar extends StatelessWidget {
         if (onRecognize != null) ComicAction.recognize,
         if (onEditLook != null) ComicAction.look,
         if (here != null) ComicAction.copyLink,
+        if (incognito?.offered ?? false) ...[
+          ComicAction.incognito,
+          ComicAction.incognitoOff,
+        ],
         ComicAction.openOutside,
       },
       anchor: anchor,
@@ -292,6 +304,8 @@ final class ComicBar extends StatelessWidget {
       case ComicAction.copyLink:
         final at = here?.call();
         if (at != null) unawaited(copyPlaceLink(context, at, linkType));
+      case ComicAction.incognito || ComicAction.incognitoOff:
+        unawaited(incognito?.toggle(context));
       case ComicAction.openOutside:
         final file = path;
         if (file != null) {

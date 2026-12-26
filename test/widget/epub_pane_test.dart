@@ -24,6 +24,7 @@ import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/range_highlight.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/incognito_reading.dart';
 import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
@@ -714,6 +715,154 @@ void main() {
     });
   });
 
+  group('a book read in incognito', () {
+    late ReadingPositions positions;
+    late ReadingId id;
+    setUp(() {
+      positions = ReadingPositions(dir.path);
+      id = (root: dir.path, key: 'novel.epub');
+    });
+    tearDown(() => IncognitoReading.shared.end(id));
+
+    final strip = find.byKey(const Key('incognito-strip'));
+    Finder key(String key) => find.byKey(Key(key));
+
+    Future<void> tap(WidgetTester tester, String what) async {
+      await tester.tap(key(what));
+      await tester.pumpAndSettle();
+    }
+
+    MarkdownReadViewState view(WidgetTester tester) =>
+        tester.state(find.byType(MarkdownReadView));
+
+    /// Waits for what comes off the UI's isolate; the ceiling is only for one
+    /// that never does.
+    Future<void> until(WidgetTester tester, bool Function() done) async {
+      final waited = Stopwatch()..start();
+      while (!done()) {
+        if (waited.elapsed > const Duration(minutes: 1)) fail('it never came');
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+    }
+
+    /// Asks to turn it off, which asks where to go on from.
+    Future<void> stop(WidgetTester tester) async {
+      await tester.tap(key('incognito-stop'));
+      await until(tester, () => key('incognito-ask').evaluate().isNotEmpty);
+    }
+
+    /// Opens it where it was left, turns the mode on and goes elsewhere.
+    Future<int> stray(
+      WidgetTester tester, {
+      AnnotationMarkSource? marks,
+      ValueNotifier<BookScreen?>? fullScreen,
+    }) async {
+      final path = twoChapters();
+      final two = readEpub(path, p.join(dir.path, 'probe')).chapters[1];
+      await tester.runAsync(
+        () => positions.write(
+          'novel.epub',
+          EpubLocation(chapter: two.file, line: 60),
+          at: DateTime.utc(2026),
+          progress: 0.6,
+        ),
+      );
+      await pump(
+        tester,
+        path,
+        positions: positions,
+        onAnnotate: (_) {},
+        marks: marks,
+        fullScreen: fullScreen,
+      );
+      expect(strip, findsNothing);
+      await tap(tester, 'epub-more-button');
+      await tap(tester, 'epub-book-incognito');
+      expect(strip, findsOneWidget);
+      expect(view(tester).topAnchor?.line, two.line + 60);
+      view(tester).jumpToLine(0);
+      await tester.pumpAndSettle();
+      // Past the rest a place is written after.
+      await tester.pump(const Duration(seconds: 2));
+      return two.line + 60;
+    }
+
+    /// The file of the places, once every write asked for has landed.
+    Future<String> written(WidgetTester tester) async {
+      var landed = false;
+      unawaited(
+        positions.setLanguage('other.pdf', 'en').then((_) => landed = true),
+      );
+      await until(tester, () => landed);
+      return kept().readAsStringSync();
+    }
+
+    testWidgets('keeps its place, and its bookmarks and highlights are saved', (
+      tester,
+    ) async {
+      final marks = _FakeMarks();
+      addTearDown(marks.dispose);
+      await stray(tester, marks: marks);
+      expect(find.text('Chapter one'), findsOneWidget);
+      await tap(tester, 'bookmark-button');
+      expect(marks.marks.single.isBookmark, isTrue);
+      await tester.longPressAt(
+        tester.getTopLeft(find.text('It begins.')) + const Offset(4, 8),
+      );
+      await tester.pumpAndSettle();
+      await tap(tester, 'selection-colour-blue');
+      expect(marks.highlighted.single.quote, 'It');
+      await tester.pumpWidget(const SizedBox());
+      final file = await written(tester);
+      expect(file, contains('2026-01-01T00:00:00.000Z'));
+      expect((await tester.runAsync(positions.entries))!.single.progress, 0.6);
+    });
+
+    testWidgets('turned off, it asks, and goes back where it was left', (
+      tester,
+    ) async {
+      final left = await stray(tester);
+      await stop(tester);
+      await tap(tester, 'incognito-cancel');
+      expect(strip, findsOneWidget);
+      await stop(tester);
+      await tester.tap(key('incognito-back'));
+      await until(tester, () => view(tester).topAnchor?.line == left);
+      expect(strip, findsNothing);
+      expect(view(tester).topAnchor?.line, left);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpWidget(const SizedBox());
+      expect(await written(tester), contains('2026-01-01T00:00:00.000Z'));
+    });
+
+    testWidgets('turned off to go on from there, that is its place', (
+      tester,
+    ) async {
+      await stray(tester);
+      await stop(tester);
+      await tap(tester, 'incognito-stay');
+      expect(strip, findsNothing);
+      expect(find.text('Chapter one'), findsOneWidget);
+      expect(await written(tester), isNot(contains('2026-01-01')));
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('in full screen the sign is in the corner', (tester) async {
+      final screen = ValueNotifier<BookScreen?>(null);
+      addTearDown(screen.dispose);
+      await stray(tester, fullScreen: screen);
+      expect(key('incognito-badge'), findsNothing);
+      await tap(tester, 'epub-full-screen-button');
+      expect(strip, findsNothing);
+      expect(key('incognito-badge'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
   group('a book opened from outside a library', () {
     late OutsideBooks books;
     late OutsidePlace place;
@@ -771,6 +920,26 @@ void main() {
         reason: 'no library file is written',
       );
       await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('in incognito writes nothing, and is over with its pane', (
+      tester,
+    ) async {
+      await pump(tester, twoChapters(), outside: place);
+      const ReadingId id = (root: null, key: 'id:novel');
+      IncognitoReading.shared.start(id);
+      await tester.pump();
+      expect(find.byKey(const Key('incognito-strip')), findsOneWidget);
+      tester
+          .state<MarkdownReadViewState>(find.byType(MarkdownReadView))
+          .jumpToLine(100);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpWidget(const SizedBox());
+      expect(IncognitoReading.shared.isOn(id), isFalse);
+      await tester.runAsync(
+        () => books.write('id:other', const PdfLocation(page: 1)),
+      );
+      expect(await tester.runAsync(() => books.read('id:novel')), isNull);
     });
 
     testWidgets('writes the place of a pane closed before the rest', (
