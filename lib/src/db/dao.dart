@@ -13,6 +13,10 @@ import 'package:niman/src/db/tree_pager.dart';
 /// statement-sized chunks rather than in one (#360).
 const _pathChunk = 500;
 
+/// The rows a read of a whole folder takes at once: the UI isolate reads them
+/// one by one, and a thousand is a part of a frame.
+const _rowPage = 1000;
+
 /// Query helpers over the materialized notes tree.
 final class NoteDao {
   /// Creates the DAO backed by the given [IndexDatabase].
@@ -41,12 +45,40 @@ final class NoteDao {
   Future<List<Note>> children(
     int parentId, {
     TreeSort sort = TreeSort.nameAsc,
-  }) {
-    return (_db.select(_db.notes)
-          ..where((t) => t.parent.equals(parentId))
-          ..orderBy(_treeOrder(sort)))
-        .get();
+  }) async {
+    // The order first, as one value, then the rows a part at a time: a row
+    // costs the UI isolate its reading whatever it holds, and a folder of
+    // twenty thousand notes read at once was four frames.
+    final order = [
+      for (final term in _treeOrder(sort)) _termSql(term(_db.notes)),
+    ].join(', ');
+    final row = await _db
+        .customSelect(
+          'SELECT group_concat(id ORDER BY $order) AS ids FROM notes '
+          'WHERE parent = ?',
+          variables: [Variable.withInt(parentId)],
+          readsFrom: {_db.notes},
+        )
+        .getSingle();
+    final ids = [
+      for (final id in row.read<String?>('ids')?.split(',') ?? const <String>[])
+        int.parse(id),
+    ];
+    final rows = <Note>[];
+    for (var i = 0; i < ids.length; i += _pathChunk) {
+      final part = ids.sublist(i, min(i + _pathChunk, ids.length));
+      final found = await (_db.select(
+        _db.notes,
+      )..where((t) => t.id.isIn(part))).get();
+      final byId = {for (final note in found) note.id: note};
+      rows.addAll([for (final id in part) ?byId[id]]);
+    }
+    return rows;
   }
+
+  static String _termSql(OrderingTerm term) =>
+      '${(term.expression as GeneratedColumn).name} '
+      '${term.mode == OrderingMode.desc ? 'DESC' : 'ASC'}';
 
   /// The reads by position in the tree's order: pages, ranks, counts.
   late final TreePager _pager = TreePager(_db);
@@ -388,11 +420,25 @@ final class NoteDao {
   /// an equality, not on a truthiness test, and the difference at a
   /// million notes is a scan of every row against a walk of the folders
   /// (T-M6-01).
-  Future<List<Note>> folders() {
-    return (_db.select(_db.notes)
-          ..where((t) => t.isDir.equals(true))
-          ..orderBy([(t) => OrderingTerm.asc(t.path)]))
-        .get();
+  Future<List<Note>> folders() async {
+    final folders = <Note>[];
+    while (true) {
+      final after = folders.isEmpty ? null : folders.last.path;
+      final page =
+          await (_db.select(_db.notes)
+                ..where(
+                  (t) =>
+                      t.isDir.equals(true) &
+                      (after == null
+                          ? const Constant(true)
+                          : t.path.isBiggerThanValue(after)),
+                )
+                ..orderBy([(t) => OrderingTerm.asc(t.path)])
+                ..limit(_rowPage))
+              .get();
+      folders.addAll(page);
+      if (page.length < _rowPage) return folders;
+    }
   }
 
   /// The paths of the notes (files, not folders) under [folder], at any
@@ -402,18 +448,25 @@ final class NoteDao {
   /// seek however large the library: the journal's calendar reads a
   /// month's entries this way (#7).
   Future<List<String>> filePathsUnder(String folder) async {
-    final query = _db.selectOnly(_db.notes)
-      ..addColumns([_db.notes.path])
-      ..where(_db.notes.isDir.equals(false));
-    if (folder.isNotEmpty) {
-      final range = subtreePathRange(folder);
-      query.where(
-        _db.notes.path.isBiggerOrEqualValue(range.from) &
-            _db.notes.path.isSmallerThanValue(range.to),
-      );
+    final path = _db.notes.path;
+    final range = folder.isEmpty ? null : subtreePathRange(folder);
+    final paths = <String>[];
+    while (true) {
+      final query = _db.selectOnly(_db.notes)
+        ..addColumns([path])
+        ..where(_db.notes.isDir.equals(false))
+        ..orderBy([OrderingTerm.asc(path)])
+        ..limit(_rowPage);
+      if (range != null) query.where(path.isSmallerThanValue(range.to));
+      if (paths.isNotEmpty) {
+        query.where(path.isBiggerThanValue(paths.last));
+      } else if (range != null) {
+        query.where(path.isBiggerOrEqualValue(range.from));
+      }
+      final rows = await query.get();
+      paths.addAll([for (final row in rows) row.read(path)!]);
+      if (rows.length < _rowPage) return paths;
     }
-    final rows = await query.get();
-    return [for (final row in rows) row.read(_db.notes.path)!];
   }
 
   /// How many files are under [folder], at any depth, counted no further than

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/logging.dart';
@@ -83,14 +84,7 @@ final class SyncResolver {
         '${remoteBytes.length} b remote, '
         '${base == null ? 'no base' : '${base.length} chars of base'}',
       );
-      return ConflictTexts(
-        local: decodeNoteText(localBytes),
-        remote: decodeNoteText(remoteBytes),
-        base: base,
-        localSha256: sha256.convert(localBytes).toString(),
-        remoteSha256: sha256.convert(remoteBytes).toString(),
-        remoteEtag: listed?.etag,
-      );
+      return await _readTexts(localBytes, remoteBytes, base, listed?.etag);
     } on WebDavFailure catch (e) {
       throw SyncFailure.of(e);
     } on FileSystemException catch (e) {
@@ -99,6 +93,24 @@ final class SyncResolver {
       connection.client.close();
     }
   });
+
+  /// The two sides decoded and hashed: a long note's are read off the UI
+  /// isolate, as the screen that shows them opens.
+  static Future<ConflictTexts> _readTexts(
+    List<int> local,
+    List<int> remote,
+    String? base,
+    String? etag,
+  ) => Isolate.run(
+    () => ConflictTexts(
+      local: decodeNoteText(local),
+      remote: decodeNoteText(remote),
+      base: base,
+      localSha256: sha256.convert(local).toString(),
+      remoteSha256: sha256.convert(remote).toString(),
+      remoteEtag: etag,
+    ),
+  );
 
   /// The text of the history version pinned as the sync base of [path],
   /// or null when there is none (or it rotated away).

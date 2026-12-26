@@ -108,7 +108,7 @@ final class HeadingLinkRewrites {
           target: path,
           resolver: resolver,
         );
-        final next = rewriteHeadingLinks(
+        final next = await headingLinksRewritten(
           text,
           outline: before,
           renames: renames,
@@ -139,7 +139,7 @@ final class HeadingLinkRewrites {
                 resolver: resolver,
                 root: root,
               )
-            : rewriteHeadingLinks(
+            : headingLinksRewritten(
                 text,
                 outline: before,
                 renames: renames,

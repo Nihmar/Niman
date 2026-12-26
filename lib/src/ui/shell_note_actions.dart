@@ -522,7 +522,7 @@ final class ShellNoteActions {
         // note's own frontmatter is the authority.
         audio = frontmatterTypeOf(text) == 'audio';
         if (audio || !mounted()) return null;
-        return formatMarkdown(text, rules: settings.editor.lintRules);
+        return tidiedOffUi(text, settings.editor.lintRules);
       });
       if (audio || !mounted()) return;
       if (!changed) {

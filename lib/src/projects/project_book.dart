@@ -100,7 +100,7 @@ Future<ProjectBook?> projectBookOf(
   final source = text ?? await ops.readNote(path);
   final head = parseFrontmatter(source);
   if (head?.type != manuscriptNoteType) return null;
-  final manuscript = Manuscript.of(source);
+  final manuscript = await readManuscript(source);
   final found = await scenesOf(manuscript, path, links);
   final pieces = <BookPiece>[];
   var part = -1;

@@ -10,7 +10,7 @@
 /// is never produced.
 library;
 
-import 'package:niman/src/core/calendar_days.dart';
+import 'package:niman/src/core/recurrence/recurrence_dates.dart';
 import 'package:niman/src/todo/todo_filter.dart';
 import 'package:niman/src/todo/todo_section.dart';
 import 'package:niman/src/todo/todo_store.dart';
@@ -80,12 +80,9 @@ List<TodoSection> todoSections(
         TodoSection(id: todoAllSectionId, entries: List.of(sorted)),
       ];
     case TodoSort.due:
-      final start = DateTime(today.year, today.month, today.day);
-      final tomorrow = addCalendarDays(start, 1);
-      final weekEnd = addCalendarDays(start, 7);
       return _bucket(
         sorted,
-        (entry) => _dueSectionId(entry.task.due, start, tomorrow, weekEnd),
+        (entry) => _dueSectionId(entry.task.due, today),
         _dueOrder.indexOf,
       );
     case TodoSort.priority:
@@ -122,27 +119,15 @@ List<TodoEntry> sortDoneEntries(List<TodoEntry> done) {
   });
 }
 
-/// The section id of a task due on [due], against the day boundaries.
-String _dueSectionId(
-  DateTime? due,
-  DateTime today,
-  DateTime tomorrow,
-  DateTime weekEnd,
-) {
-  if (due == null) {
-    return todoDueNoneSectionId;
-  }
-  final day = DateTime(due.year, due.month, due.day);
-  if (day.isBefore(today)) {
-    return todoDueOverdueSectionId;
-  }
-  if (day.isBefore(tomorrow)) {
-    return todoDueTodaySectionId;
-  }
-  if (!day.isAfter(weekEnd)) {
-    return todoDueNext7SectionId;
-  }
-  return todoDueLaterSectionId;
+/// The section id of a task due on [due], seen from [today].
+String _dueSectionId(DateTime? due, DateTime today) {
+  if (due == null) return todoDueNoneSectionId;
+  return switch (daysBetween(today, due)) {
+    < 0 => todoDueOverdueSectionId,
+    0 => todoDueTodaySectionId,
+    <= 7 => todoDueNext7SectionId,
+    _ => todoDueLaterSectionId,
+  };
 }
 
 /// The section id of a task with [priority] (`A`…`Z` or null).

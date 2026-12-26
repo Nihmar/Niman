@@ -30,8 +30,10 @@ abstract final class InlineTokenScanner {
   static final RegExp _tag = RegExp(r'#([\p{L}\p{N}_/-]+)', unicode: true);
 
   /// The first match of [re] in [line] at/after [pos] (or null).
-  static RegExpMatch? _first(RegExp re, String line, int pos) {
-    final it = re.allMatches(line, pos).iterator;
+  static RegExpMatch? _first(RegExp re, String opening, String line, int pos) {
+    final from = line.indexOf(opening, pos);
+    if (from == -1) return null;
+    final it = re.allMatches(line, from).iterator;
     return it.moveNext() ? it.current : null;
   }
 
@@ -60,31 +62,31 @@ abstract final class InlineTokenScanner {
       if (math != null) {
         consider(TokenKind.mathInline, math.$1, math.$2);
       }
-      final image = _first(_image, line, pos);
+      final image = _first(_image, '![', line, pos);
       if (image != null) {
         consider(TokenKind.image, image.start, image.end);
       }
-      final wiki = _first(_wiki, line, pos);
+      final wiki = _first(_wiki, '[[', line, pos);
       if (wiki != null) {
         consider(TokenKind.wikilink, wiki.start, wiki.end);
       }
-      final link = _first(_link, line, pos);
+      final link = _first(_link, '[', line, pos);
       if (link != null) {
         consider(TokenKind.link, link.start, link.end);
       }
-      final boldStar = _first(_boldStar, line, pos);
+      final boldStar = _first(_boldStar, '**', line, pos);
       if (boldStar != null) {
         consider(TokenKind.bold, boldStar.start, boldStar.end);
       }
-      final boldUnder = _first(_boldUnder, line, pos);
+      final boldUnder = _first(_boldUnder, '__', line, pos);
       if (boldUnder != null) {
         consider(TokenKind.bold, boldUnder.start, boldUnder.end);
       }
-      final strike = _first(_strike, line, pos);
+      final strike = _first(_strike, '~~', line, pos);
       if (strike != null) {
         consider(TokenKind.strike, strike.start, strike.end);
       }
-      final highlight = _first(_highlight, line, pos);
+      final highlight = _first(_highlight, '==', line, pos);
       if (highlight != null) {
         consider(TokenKind.highlight, highlight.start, highlight.end);
       }
@@ -96,7 +98,7 @@ abstract final class InlineTokenScanner {
       if (italicUnder != null) {
         consider(TokenKind.italic, italicUnder.$1, italicUnder.$2);
       }
-      final tag = _first(_tag, line, pos);
+      final tag = _first(_tag, '#', line, pos);
       if (tag != null) {
         final precededBySpace =
             tag.start == 0 || isSpaceChar(line.codeUnitAt(tag.start - 1));
@@ -147,7 +149,7 @@ abstract final class InlineTokenScanner {
   static (int, int)? _findItalicStar(String line, int from) {
     var pos = from;
     while (pos < line.length) {
-      final m = _first(_italicStar, line, pos);
+      final m = _first(_italicStar, '*', line, pos);
       if (m == null) return null;
       final okBefore = m.start == 0 || line.codeUnitAt(m.start - 1) != 0x2A;
       final okAfter = m.end >= line.length || line.codeUnitAt(m.end) != 0x2A;
@@ -161,7 +163,7 @@ abstract final class InlineTokenScanner {
   static (int, int)? _findItalicUnder(String line, int from) {
     var pos = from;
     while (pos < line.length) {
-      final m = _first(_italicUnder, line, pos);
+      final m = _first(_italicUnder, '_', line, pos);
       if (m == null) return null;
       final okBefore =
           m.start == 0 ||

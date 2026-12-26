@@ -1,6 +1,7 @@
 /// Which links of a text could name a heading of a note (#1460), by the index.
 library;
 
+import 'package:niman/src/core/text_work.dart';
 import 'package:niman/src/links/link_definitions.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
@@ -19,6 +20,23 @@ Future<Set<(String, bool)>> headingLinksNaming(
   required String target,
   required LinkResolver resolver,
 }) async {
+  final written = texts.toList(growable: false);
+  final asked = await overText(
+    written.fold(0, (length, text) => length + text.length),
+    () => _headingQueries(written, from),
+  );
+  if (asked.isEmpty) return const {};
+  final resolved = await resolver.resolveQueries(asked);
+  return {
+    for (final MapEntry(key: query, value: outcome) in resolved.entries)
+      if (outcome is ResolvedNote && outcome.note.path == target)
+        (query.target, query.markdown),
+  };
+}
+
+/// What the links of [texts] ask of the index, the ones that may name a
+/// heading.
+Set<LinkQuery> _headingQueries(List<String> texts, String from) {
   final asked = <LinkQuery>{};
   for (final text in texts) {
     for (final link in [
@@ -39,11 +57,5 @@ Future<Set<(String, bool)>> headingLinksNaming(
       if (query != null) asked.add(query);
     }
   }
-  if (asked.isEmpty) return const {};
-  final resolved = await resolver.resolveQueries(asked);
-  return {
-    for (final MapEntry(key: query, value: outcome) in resolved.entries)
-      if (outcome is ResolvedNote && outcome.note.path == target)
-        (query.target, query.markdown),
-  };
+  return asked;
 }

@@ -47,6 +47,7 @@
 ///   target is rewritten.
 library;
 
+import 'package:niman/src/core/text_work.dart';
 import 'package:niman/src/links/html_images.dart';
 import 'package:niman/src/links/link_definitions.dart';
 import 'package:niman/src/links/link_moves.dart';
@@ -56,6 +57,31 @@ import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart';
 
 export 'package:niman/src/links/link_retarget.dart' show StandIn, hrefFrom;
+
+/// [rewriteMovedLinks] of a note of any length: off the UI isolate for a long
+/// one, unless so much moved that handing it over is the longer work.
+Future<String> movedLinksRewritten(
+  String source, {
+  required String? from,
+  required LinkMoves moves,
+  required String? at,
+  required String? renamedFrom,
+  required String? renamedTo,
+  required MovedLinks? resolved,
+}) => overText(
+  moves.length > _movesHandedOver ? 0 : source.length,
+  () => rewriteMovedLinks(
+    source,
+    from: from,
+    moves: moves,
+    at: at,
+    renamedFrom: renamedFrom,
+    renamedTo: renamedTo,
+    resolved: resolved,
+  ),
+);
+
+const int _movesHandedOver = 10000;
 
 /// The links of [source] retargeted for a move.
 ///
