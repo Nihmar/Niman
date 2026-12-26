@@ -59,6 +59,10 @@ Pending work is tracked in [GitHub Issues](https://github.com/Nihmar/Niman/issue
     plus `./scripts/niman.sh integration` for `integration_test/`
   - Windows: `scripts\niman.bat check` (logs: `%TEMP%\niman\`),
     plus `scripts\niman.bat integration` for the headless files there
+- **The whole suite runs here once, when the work is finished.** After it, a fix —
+  for a test it failed, a review, a merge of `main` — is checked with analyze and
+  the tests of what the fix touched, not with the whole suite again: that is
+  the PR's CI's to run, and running it twice only wears this computer.
 - **The whole suite also runs on a Mac, in three parts at once, on every PR**
   (`.github/workflows/mac-suite.yml`), not on a release tag: a release waits
   on the platform builds and publishes what the PRs passed. A PR's Mac job in
