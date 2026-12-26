@@ -736,13 +736,14 @@ final class NoteSavePipeline {
   }
 
   /// Lines one slice of a streaming save asks for, and the character count
-  /// that cuts it short — a note of very long lines would otherwise build
-  /// a slice of megabytes. Around four milliseconds of join and encode per
-  /// slice at these figures, measured on the 2.7 M-line fixture.
+  /// that cuts it short. A slice is joined and encoded on the UI isolate, at
+  /// every save of a note being typed in, so it is a part of a frame on a
+  /// phone too: two milliseconds here for half a million characters, twelve
+  /// for the four millions it once was.
   static const int kSaveSliceLines = 16384;
 
   /// The character count that cuts a slice short (see [kSaveSliceLines]).
-  static const int kSaveSliceChars = 4 << 20;
+  static const int kSaveSliceChars = 512 << 10;
 
   /// The close guard's save (T-PP-11): writes until the disk holds the
   /// latest revision — waiting out a save that was already in flight — and

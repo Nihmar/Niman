@@ -15,6 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/calendar/calendar_event_draft.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/core/recurrence/recurrence_dates.dart';
+import 'package:niman/src/markdown/note_framing.dart';
+import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/todo/calendar_reminders.dart';
 import 'package:niman/src/todo/todo_column_counts.dart';
 import 'package:niman/src/todo/todo_filter.dart';
@@ -22,6 +24,7 @@ import 'package:niman/src/todo/todo_list_model.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/ui/kinds/audio_chat.dart';
 import 'package:niman/src/ui/kinds/list_parser.dart';
+import 'package:niman/src/ui/note_save_pipeline.dart';
 import 'package:path/path.dart' as p;
 
 import 'stall_meter.dart';
@@ -173,5 +176,22 @@ void main() {
         const CalendarEventDraft(text: 'One more'),
       );
     });
+  });
+
+  test('a slice of a novel is joined and encoded at every save', () {
+    final novel = SourceBuffer.fromText(
+      [for (var i = 0; i < 9000; i++) 'Paragraph $i ${'of the novel, ' * 30}']
+          .join('\n'),
+    );
+    var written = 0;
+    _held('a slice of a save', 4, () {
+      final slice = novel.takeSlice(
+        0,
+        NoteSavePipeline.kSaveSliceLines,
+        NoteSavePipeline.kSaveSliceChars,
+      );
+      written = NoteFraming.plain.encode(slice.text).length;
+    });
+    expect(written, greaterThan(500000));
   });
 }
