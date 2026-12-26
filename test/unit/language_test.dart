@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/strings.dart';
 
 void main() {
@@ -656,6 +657,67 @@ void main() {
           expect(body, contains('SHA-256'), reason: language.name);
         }
       });
+    });
+  });
+
+  // The forms are CLDR's, in the app's own names for months and weekdays.
+  group('a day in the order of the language', () {
+    // A Tuesday.
+    final day = DateTime(2026, 7, 7);
+
+    const expected = {
+      AppLanguage.english: ('7 Jul', 'Tue 7', 'Tuesday 7 July 2026'),
+      AppLanguage.italian: ('7 lug', 'mar 7', 'martedì 7 luglio 2026'),
+      AppLanguage.japanese: ('7月7日', '7日(火)', '2026年7月7日火曜日'),
+      AppLanguage.chinese: ('7月7日', '7日周二', '2026年7月7日星期二'),
+      AppLanguage.hungarian: ('júl. 7.', '7., k', '2026. július 7., kedd'),
+      AppLanguage.basque: (
+        'uzt. 7(a)',
+        '7, ar',
+        '2026(e)ko uztailaren 7(a), asteartea',
+      ),
+      AppLanguage.lithuanian: (
+        '07-07',
+        '7, an',
+        '2026 m. liepos 7 d., antradienis',
+      ),
+      AppLanguage.latvian: (
+        '7. jūl',
+        'ot, 7.',
+        'otrdiena, 2026. gada 7. jūlijs',
+      ),
+      AppLanguage.turkish: ('7 Tem', '7 Sal', '7 Temmuz 2026 Salı'),
+    };
+    for (final MapEntry(key: language, value: (short, inMonth, long))
+        in expected.entries) {
+      test(language.name, () {
+        AppLanguages.choice = language;
+        expect(dateText(day), short);
+        expect(dateText(day, weekday: true, month: false), inMonth);
+        expect(dateText(day, weekday: true, year: true, long: true), long);
+      });
+    }
+
+    test('the year and the weekday come and go', () {
+      String said({
+        bool weekday = false,
+        bool year = false,
+        bool long = false,
+      }) => dateText(day, weekday: weekday, year: year, long: long);
+
+      AppLanguages.choice = AppLanguage.japanese;
+      expect(said(weekday: true, long: true), '7月7日火曜日');
+      expect(said(weekday: true), '7月7日(火)');
+      expect(said(year: true), '2026年7月7日');
+      AppLanguages.choice = AppLanguage.basque;
+      expect(said(long: true), 'uztaila 7(a)');
+      expect(said(year: true), '2026 uzt. 7(a)');
+      AppLanguages.choice = AppLanguage.lithuanian;
+      expect(said(long: true), 'liepos 7 d.');
+      expect(said(year: true, weekday: true), '2026-07-07, an');
+      AppLanguages.choice = AppLanguage.latvian;
+      expect(said(long: true), '7. jūlijs');
+      expect(said(year: true), '2026. g. 7. jūl');
     });
   });
 }

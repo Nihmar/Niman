@@ -11,7 +11,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/journal/journal_days.dart';
-import 'package:niman/src/templates/engine.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -165,7 +165,10 @@ final class _JournalStripState extends State<JournalStrip> {
                 const Icon(Icons.chevron_left, size: 18),
                 if (sides) ...[
                   const SizedBox(width: 4),
-                  Text(formatDateTime(before, 'ddd D'), style: small),
+                  Text(
+                    dateText(before, weekday: true, month: false),
+                    style: small,
+                  ),
                 ],
               ],
             ),
@@ -188,7 +191,7 @@ final class _JournalStripState extends State<JournalStrip> {
                 Flexible(
                   child: Text(
                     widget.compact || !sides
-                        ? formatDateTime(day, 'ddd D MMM YYYY')
+                        ? dateText(day, weekday: true, year: true)
                         : journalDayLabel(day),
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleSmall,
@@ -232,7 +235,9 @@ final class _JournalStripState extends State<JournalStrip> {
               children: [
                 if (sides) ...[
                   Text(
-                    after == null ? '' : formatDateTime(after, 'ddd D'),
+                    after == null
+                        ? ''
+                        : dateText(after, weekday: true, month: false),
                     style: small,
                   ),
                   const SizedBox(width: 4),

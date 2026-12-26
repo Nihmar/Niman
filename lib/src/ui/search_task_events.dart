@@ -13,8 +13,8 @@ import 'package:niman/src/calendar/parser.dart';
 import 'package:niman/src/calendar/time_display.dart';
 import 'package:niman/src/core/theme_tokens.dart';
 import 'package:niman/src/search/task_events.dart';
-import 'package:niman/src/templates/engine.dart';
 import 'package:niman/src/todo/todo_store.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/journal/journal_goal_label.dart';
 import 'package:niman/src/ui/line_runs.dart';
 import 'package:niman/src/ui/repeat_label.dart';
@@ -181,7 +181,7 @@ Widget _subtitle(BuildContext context, TaskEventHit hit, DateTime today) {
   switch (hit.kind) {
     case TaskEventKind.event:
       final text = Text(
-        '${formatDateTime(hit.day ?? today, 'ddd D MMM')} · $source',
+        '${dateText(hit.day ?? today, weekday: true)} · $source',
         style: style,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

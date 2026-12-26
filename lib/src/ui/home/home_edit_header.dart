@@ -3,7 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/templates/engine.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/home/home_edit_dialogs.dart';
 import 'package:niman/src/ui/home/home_editing.dart';
 import 'package:niman/src/ui/home/home_scope_switch.dart';
@@ -11,7 +11,7 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Today, said under the title or beside it.
-String _today() => formatDateTime(DateTime.now(), 'dddd D MMMM');
+String _today() => dateText(DateTime.now(), weekday: true, long: true);
 
 /// Puts the default Home back, after asking.
 Future<void> _reset(BuildContext context, HomeEditing home) async {

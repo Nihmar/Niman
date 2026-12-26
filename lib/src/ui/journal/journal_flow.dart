@@ -20,6 +20,7 @@ import 'package:niman/src/templates/directives.dart';
 import 'package:niman/src/templates/engine.dart';
 import 'package:niman/src/templates/includes.dart';
 import 'package:niman/src/templates/prompts.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/template_form.dart';
@@ -31,7 +32,8 @@ const String builtInJournalTemplate =
 
 /// How a day reads in the journal's questions and strip:
 /// `Wednesday 23 September 2026`.
-String journalDayLabel(DateTime day) => formatDateTime(day, 'dddd D MMMM YYYY');
+String journalDayLabel(DateTime day) =>
+    dateText(day, weekday: true, year: true, long: true);
 
 /// Opens and makes journal entries.
 final class JournalFlow {

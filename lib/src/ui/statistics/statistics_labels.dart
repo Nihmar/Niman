@@ -10,6 +10,7 @@ import 'package:niman/src/activity/statistic.dart';
 import 'package:niman/src/activity/statistics_period.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// What [statistic] is called.
@@ -100,7 +101,7 @@ String partLabel(StatisticsSpan span, DayRange part) {
     case StatisticsSpan.year:
       return AppStrings.monthNamesShort[start.month - 1];
     case StatisticsSpan.week:
-      return '${AppStrings.weekdayNamesShort[start.weekday - 1]} ${start.day}';
+      return dateText(start, weekday: true, month: false);
     case StatisticsSpan.month:
       final last = DateTime(end.year, end.month, end.day - 1).day;
       return last == start.day ? '$last' : '${start.day}–$last';

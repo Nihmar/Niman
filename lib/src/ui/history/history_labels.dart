@@ -1,4 +1,5 @@
 import 'package:niman/src/history/history_manifest.dart';
+import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The short label for why [reason] kept a version ("before editing").
@@ -27,10 +28,7 @@ String historyDay(DateTime time, DateTime now) {
   final age = today.difference(day).inDays;
   if (age == 0) return AppStrings.historyToday;
   if (age == 1) return AppStrings.historyYesterday;
-  final month = AppStrings.monthNamesShort[time.month - 1];
-  return time.year == now.year
-      ? '${time.day} $month'
-      : '${time.day} $month ${time.year}';
+  return dateText(time, year: time.year != now.year);
 }
 
 /// How a version is named in a sentence: "today, 08:24" or
