@@ -5,6 +5,9 @@ records the scenarios, the machines, what was measured on each and how, the
 numbers, and the prioritized list the next optimization is chosen from. Each
 gap has an issue of its own; a row with no issue is under its bar.
 
+The [second pass](#the-second-pass-2026-12-26), at the end, reads every
+module for work that holds the UI isolate, with what it fixed.
+
 It extends [desktop-performance.md](desktop-performance.md) (the desktop
 cold start and the animation inventory, #62) and
 [huge-notes.md](huge-notes.md) (the 246 MB note), and stands beside
@@ -320,3 +323,188 @@ it reaches.
 Done in this pass's second round: the three bars that did not hold
 (#1140, #1141, #1142 — none was the code), the synchronous calls on the UI
 isolate (#1143) and the APK's x86_64 libraries (#1146).
+
+## The second pass (2026-12-26)
+
+The question of this pass was one: **what work of the app holds the UI
+isolate**, and for how long. Every module of `lib/src/` was gone through for
+it; what looked heavy was measured, and what measured heavy was fixed at the
+place every caller goes through.
+
+### How it was measured
+
+- The reference host above, `flutter test` (JIT, no GPU), at commit
+  `7fcdee9ec` and after each fix, the machine shared with other work. A
+  number is good to a few milliseconds, and its ratio better than itself. A
+  phone is several times slower: a stall of 60 ms here is a visible stop
+  there.
+- *Held* is the longest time the isolate gave nobody a turn
+  (`test/perf/stall_meter.dart`), which is what a frame would have waited; an
+  operation that hands its work to an isolate is judged by that and not by
+  its own duration.
+- `test/perf/ui_isolate_work_perf_test.dart` holds the fixes: one case each,
+  with the backstop on every run and the bar under `NIMAN_PERF=1`.
+- The fixtures are large on purpose: ten thousand items, a novel of 0.9
+  million characters, ten years of events.
+
+**Measured** below means a number was taken; **read** means the code was read
+and the cost judged from it.
+
+### What was found and fixed
+
+Ordered by what the user would feel. Before and after are how long the UI
+isolate was held.
+
+| # | What the user does | Where | Before | After | The fix |
+|---:|---|---|---:|---:|---|
+| 1 | Opens or edits a list note of 10 000 items | `ui/kinds/list_parser.dart:73` | 2 754 ms | 13 ms | The text was split again for every item; it is split once |
+| 2 | Opens a chat of 2 000 recordings | `ui/kinds/audio_parser.dart:54` | 1 171 ms | 9 ms | The same |
+| 3 | Has a to-do file change, 25 000 tasks | `todo/todo_store.dart:462` | 431 ms | 6 ms | Reading, splitting and parsing in one isolate |
+| 4 | Checks a task there | `todo/todo_store.dart:474` | 362 ms | 5 ms | The files are spliced in the isolate that writes them |
+| 5 | Sees that list, or its columns | `todo/todo_sections.dart`, `todo/todo_filter.dart` | 301 / 72 ms | 26 / 3 ms | Days counted without a local date built for each comparison, which asks the system for its time zone |
+| 6 | Syncs after studying on two devices, 10 000 cards | `sync/state_file_merge.dart` | 218 ms | 6 ms | The library's state files are decoded, merged and encoded in an isolate |
+| 7 | Leaves a novel in which a heading was renamed | `links/heading_rename.dart`, `links/heading_naming.dart` | 170 ms | 2 ms | `core/text_work.dart`: a long text goes to an isolate, a short one stays |
+| 8 | Formats a novel, or fixes it from the lint pane | `editor/markdown_format.dart` | 88 ms (305 at worst) | 2 ms | The same |
+| 9 | Has a novel's links follow a note renamed or moved | `links/rewrite.dart` | 82 ms | 2 ms | The same |
+| 10 | Opens the Overview of a project of 3 000 notes | `frontmatter/fields.dart`, `links/resolver.dart` | 91 ms | 20 ms (13 on a quiet machine) | Notes, then fields, 500 notes at a time; the resolver gives a turn every 500 links; a long manuscript in an isolate |
+| 11 | Opens a folder of 20 000 notes as a grid | `db/dao.dart:45` | 87 ms | 11 ms | The order in one row, then the notes 500 at a time |
+| 12 | Drags a folder of 20 000 notes, or picks among 5 000 folders | `db/dao.dart` (`filePathsUnder`, `folders`) | 60 / 17 ms | 5 / 5 ms | Pages of a thousand rows |
+| 13 | Has ten years of events reload; adds one | `calendar/calendar_store.dart` | 63 / 86 ms | 5 / 11 ms | Parsed and spliced in the isolate |
+| 14 | Has its reminders set | `todo/calendar_reminders.dart` | 36 ms | 4 ms | What is long past is left before its dates are worked out |
+| 15 | Pastes a web page as Markdown (a long Wikipedia article) | `capture/paste/paste_markdown.dart` | 59 ms | 3 ms | A long selection is converted in an isolate |
+| 16 | Deletes a note, 20 000 items in the trash | `library/trash_manifest.dart` | 25–56 ms | 5 ms | The manifest is read and written in an isolate |
+| 17 | Saves a novel | `ui/note_save_pipeline.dart:746` | 25 ms | 5 ms | A slice handed to the writer is half a million characters, not four |
+| 18 | Types with four blocks of code on the screen | `preview/code_highlight.dart` | 14 ms a key | 5 ms | The last colours are kept; only the block typed in is read again |
+| 19 | Types: the tokens of a line | `editor/inline_token_scanner.dart` | 25 µs a line of prose | 10 µs | A pattern runs only where its opening character is |
+
+Two causes were behind most of them, and are what to look for in a review:
+
+- **Disk off the UI isolate, the rest on it.** The file was read in an
+  isolate and its text came back to be decoded, split, parsed, spliced and
+  encoded here. The answer should come back ready.
+- **Rows by the thousand.** A read of the index runs on drift's isolate, but
+  each row it answers costs this one some 3 µs, whatever its columns: 20 000
+  rows in one answer are 60 ms. Page it, or pack a column of identifiers in
+  one row (`group_concat`).
+
+### What was checked and holds
+
+| What | Measured |
+|---|---|
+| 20 000 notes on disk: first scan, scan again, 1 000 changed | held 8 / 4 / 3 ms (30 s, 0.4 s, 1.8 s of work beside it) |
+| … 400 changed by another program, 20 folders moved, 10 000 notes moved with their folder, 10 000 deleted | 2 / 4 / 12 / 1 ms |
+| A million files in one folder scrolled in the tree | a page of 2 000 rows 7 ms, two or three pages held |
+| 50 000 notes: search by words, fields, tags, dates | 0–35 ms, on drift's isolate; the longest, two frequent stems by relevance, 59 |
+| The vocabulary of 30 000 notes walked for a piece of a word | held 3 ms |
+| Books: a PDF of 1 000 pages, an EPUB of 1 000 chapters, read into the index | held 4 / 3 ms |
+| 3 000 books in the shelf beside a million notes | listed in 12 ms; a page of the grid 1–2 ms |
+| 100 000 attachments: a page in any order, the unused | 1–5 ms, a name searched 46–101 |
+| A dictionary of a million headwords | a look-up 0.3 ms, 0.8 at the 99th percentile |
+| A comic scrolled, page 4 and page 19 980 | 0.4 ms a frame |
+| A whiteboard of 1 000 cards panned; 100 cards moved | 0.5–0.8 ms a frame; 6 ms |
+| A timeline of 2 000 scenes scrolled | 9 ms a step, 54 the first (debug) |
+| The largest diagram of the fixtures, 2 000 nodes | 115 ms once, then kept |
+| A key typed: data layers; to its frame in 20 000 lines | 0.2 ms; 7.5 ms |
+| A 1.5 MB note opened; its read pane | 46 ms; 34 ms (the first frame, bars 75 and 50) |
+| Find in a novel of 3 million characters | held 5 ms a slice |
+| Sync: a large download with the isolate busy | leaves it 98 % |
+
+Three bars asked for by `NIMAN_PERF=1` are missed by a hair on this host, on
+`main` as on this branch, and none is felt: the list check of
+`list_count_check_test.dart` (0.58 ms against 0.5), `columns_scan_test.dart`
+(a column costs 7 % against 3) and `heading_references_perf_test.dart` (29–31
+ms against 30, in an isolate in the app).
+
+### Proposed, not done
+
+Each changes what the app does, or rewrites more than a fix should.
+
+| What | Where | Measured | Proposal | Risk |
+|---|---|---|---|---|
+| **A `todo` block with hundreds of tasks** builds every row at once, and again at every check | `ui/todo_block_view.dart:206` | in debug: 500 rows 1.8 s to build and 0.5 s to build again; 50 rows 0.1 s again. A release build is about a tenth | A `limit:` key, 50 rows when it is not written, as the `view` block has, with a line that opens the rest | A note that shows more than 50 today would show fewer |
+| A kanban note of 2 000 cards is parsed again at every edit | `kanban/board_parser.dart:33` | 32 ms (48 before this pass) | Parse only the column edited | The parser's rules for a column's end would live in two places |
+| A folder's grid reads the whole folder at every change under it | `ui/folder_grid.dart:345` | no stall since #11 above; the read itself 90 ms at 20 000 | A window of rows, as the tree has | A rewrite of marking, dragging and the keyboard, which count on every row |
+| The project's caches are dropped at every change of the index | `projects/projects_state.dart:47`, `ui/views/view_block_view.dart:102` | 1 ms held; the reads run again beside it | Wait for the index to be quiet, and drop what changed only | A sheet would show a change a moment later |
+| An SVG of 2.5 MB and 40 000 paths | PR 1661, not on `main` | parsed in an isolate, but read back and recorded here: about 85 ms | Record it in slices, or draw it to a picture once | Belongs to that branch |
+
+### Not worth it
+
+- **Replace all in a note of 4.4 MB, 120 000 matches**: 261 ms, once, on a
+  command. `markdown/edit/source_find.dart:463`.
+- **Tab on a list of 100 000 numbered items that renumbers half of them**:
+  182 ms; ten thousand are 0.2.
+- **Ten thousand new tasks matched with their links** at once: 20 ms, 7 when
+  one changed (`todo/task_links.dart`).
+- **The folder names of a search with `in:`**: 3 µs a folder, kept until the
+  folders change (`search/query/folder_index.dart:42`).
+- **Setting 2 500 reminders to come**: 12–18 ms (`todo/todo_reminder.dart:180`).
+- **Merging duplicate attachments, a whiteboard's links when a note moves,
+  a view that groups 2 000 rows**: 8–20 ms, rare or once.
+- Lists built as `ListView(children:)`: they make the widgets of every row
+  but lay out only what shows, a few microseconds a row, and none is long.
+
+### Coverage
+
+Every module was searched for the same things: file calls on the UI isolate,
+index reads with no limit, text split or decoded whole, JSON, hashing, HTML
+and XML, pictures decoded larger than shown, lists that are not lazy,
+listeners and timers not let go, caches with no bound. *Read* adds the files
+on the module's hot path read through; *measured* adds a number.
+
+| Module | How | Outcome |
+|---|---|---|
+| activity | read | Recorded in memory, written every ten minutes, read in an isolate |
+| annotations | read | Notes and links read in isolates; marks placed at 1.4 ms for 300 |
+| attachments | measured | Paged; thumbnails decoded at their size; scans in isolates |
+| calendar | measured | Fixed (13, 14) |
+| capture | measured | Pages read in isolates; the paste was not: fixed (15) |
+| comic | measured | A worker isolate, pages streamed. Left alone: the incognito work is in its pane |
+| convert | searched | Jobs in isolates, with progress and stop |
+| core | read | Caches bounded and given back under memory pressure |
+| db | measured | Fixed (11, 12); the scan holds |
+| diagrams | measured | Laid out in the build, 64 kept |
+| dictionary | measured | A worker isolate |
+| diff | read | An isolate from 20 000 characters |
+| editor | measured | Fixed (8, 19) |
+| epub | measured | Opening, conversion, edits, replace and save in isolates |
+| export | read | Pages, PDF, EPUB and archives in isolates; drawing needs the UI's |
+| flashcards | read | Decks and reviews read in isolates |
+| frontmatter | measured | Fixed (10) |
+| history | measured | Snapshots and packing in isolates |
+| home | read | Previews and the layout file in isolates; reloads wait for quiet |
+| import | searched | Archives and pages in isolates |
+| journal | searched | Small texts; no disk call of its own |
+| kanban | measured | Faster by (19); the rest proposed |
+| library | measured | Fixed (16) |
+| links | measured | Fixed (7, 9, 10); mentions read in batches off the isolate |
+| lint | measured | The check in an isolate; the fix was not: fixed (8) |
+| markdown | measured | Blocks scanned off the isolate, lines laid out as they show |
+| ocr | searched | A worker isolate |
+| opds | searched | Feeds parsed in isolates, covers bounded |
+| preview | measured | Fixed (18); math kept, pictures decoded at their size. `svg/` is PR 1661's |
+| projects | measured | Fixed (10); the refresh proposed |
+| reading | read | Positions written through isolates. Left alone: incognito |
+| search | measured | Everything on drift's isolate or its own |
+| shelf | measured | Paged; covers made in isolates |
+| spellcheck | measured | Dictionaries loaded in an isolate, a word asked once |
+| sync | measured | Survey, hashes and transfers in isolates; the state files were not: fixed (6) |
+| templates | searched | One note at a time |
+| todo | measured | Fixed (3, 4, 5) |
+| transcription | searched | Native code and an isolate for the sound |
+| ui | measured | Fixed (1, 2, 17); the `todo` block proposed. The settings, statistics, study and theme screens were searched only |
+| update | searched | The download checked in an isolate |
+| views | measured | 50 rows unless asked, 500 at most |
+| whiteboard | measured | One read a gesture; files in isolates |
+| widget | searched | Payloads small; the notes read in an isolate |
+| workspace | read | Small state, saved after a rest |
+
+### What could not be measured here
+
+- **A phone.** No number of this pass is from one: Android's FUSE, a slower
+  core, its garbage collector and a 120 Hz display are #1145's run.
+- **The app itself, built.** The host has no display for it: no AOT build, no
+  raster time, no scrolling of the real windows, no `integration_test/`.
+- **macOS, Windows and iOS.** The fixes are plain Dart and the same there;
+  their file systems and watchers were not timed.
+- **The platform's own work**: PDFium, the speech engine, the player, OCR and
+  the home screen's widgets, past the point where they are called.
