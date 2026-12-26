@@ -1079,6 +1079,40 @@ void main() {
       expect(a.read('n2.md'), 'edited after the plan was made');
     });
 
+    test('files that only changed date are recorded, one edited meanwhile is '
+        'left for the next run', () async {
+      for (var i = 0; i < 5; i++) {
+        a.write('n$i.md', 'note $i');
+      }
+      await a.sync();
+      final before = await a.store.items(a.path);
+      final later = DateTime(2030, 1, 2, 3, 4, 6);
+      for (var i = 0; i < 5; i++) {
+        File(p.join(a.path, 'n$i.md')).setLastModifiedSync(later);
+      }
+      // Its upload is where the plan is made and nothing is recorded yet.
+      a.write('a-first.md', 'new');
+      server.beforeAnswer = (request) {
+        if (request.method == 'PUT' && request.path.endsWith('a-first.md')) {
+          a.write('n2.md', 'edited after the plan was made');
+        }
+      };
+
+      final report = await a.sync();
+      server.beforeAnswer = null;
+
+      expect(report.done[SyncActionKind.record], 4);
+      expect(report.skipped, ['n2.md']);
+      final rows = await a.store.items(a.path);
+      for (final name in ['n0.md', 'n1.md', 'n3.md', 'n4.md']) {
+        expect(rows[name]!.localMtimeMs, later.millisecondsSinceEpoch);
+        expect(rows[name]!.baseVersion, before[name]!.baseVersion);
+      }
+      expect(rows['n2.md'], before['n2.md'], reason: 'not agreed on');
+      expect((await a.sync()).clean, isTrue);
+      expect(remoteText('n2.md'), 'edited after the plan was made');
+    });
+
     test('a first sync asks, and a refusal touches nothing', () async {
       a.write('a.md', 'local');
       final report = await a.sync(

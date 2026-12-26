@@ -107,6 +107,8 @@ final class SyncApplier {
           _settled(c, decision, outcome, clock);
         case final FileSystemException e:
           _failed(c, decision, 'local: ${e.message}');
+        case final SyncStepFailure e:
+          _failed(c, decision, e.message);
         case final error:
           Error.throwWithStackTrace(error, StackTrace.current);
       }

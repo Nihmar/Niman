@@ -549,7 +549,7 @@ one runs joins it and gets the same report, saying that it joined.
    all of them and before any later one. Every other step — a local delete,
    a move, a conflict, a recorded agreement — is a **barrier**: it waits
    until everything in flight has finished and runs alone. Local deletes in
-   a row, and rows dropped in a row, are one step
+   a row, rows dropped in a row and agreements recorded in a row are one step
    for up to a hundred of them: the trash's manifest, the index and the store
    are written once, not once a file. A failed path is recorded and the run goes on; a
    refused login, or no answer from a server that answers no other request
