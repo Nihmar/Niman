@@ -375,7 +375,7 @@ isolate was held.
 | 16 | Deletes a note, 20 000 items in the trash | `library/trash_manifest.dart` | 25–56 ms | 5 ms | The manifest is read and written in an isolate |
 | 17 | Saves a novel | `ui/note_save_pipeline.dart:746` | 25 ms | 5 ms | A slice handed to the writer is half a million characters, not four |
 | 18 | Types with four blocks of code on the screen | `preview/code_highlight.dart` | 14 ms a key | 5 ms | The last colours are kept; only the block typed in is read again |
-| 19 | Types: the tokens of a line | `editor/inline_token_scanner.dart` | 25 µs a line of prose | 10 µs | A pattern runs only where its opening character is |
+| 19 | Types: the tokens of a line | `editor/inline_token_scanner.dart` | 25 µs a line of prose | 10 µs | A pattern runs only where its opening character is; a 200 KB note's cold open went from 39 to 25 ms with it |
 
 Two causes were behind most of them, and are what to look for in a review:
 
