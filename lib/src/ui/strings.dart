@@ -3167,6 +3167,15 @@ final class AppStrings {
   static String get overviewLast => _s.overviewLast;
   static String get overviewChecks => _s.overviewChecks;
   static String get overviewCustomise => _s.overviewCustomise;
+  static String get overviewAddPanel => _s.overviewAddPanel;
+  static String get overviewFromNotes => _s.overviewFromNotes;
+  static String get overviewFromScratch => _s.overviewFromScratch;
+  static String get overviewOwnView => _s.overviewOwnView;
+  static String get overviewOwnText => _s.overviewOwnText;
+  static String get overviewPresent => _s.overviewPresent;
+  static String get overviewStandard => _s.overviewStandard;
+  static String get overviewHalf => _s.overviewHalf;
+  static String get overviewFull => _s.overviewFull;
   static String get viewEdit => _s.viewEdit;
   static String get viewInsert => _s.viewInsert;
   static String get viewHow => _s.viewHow;

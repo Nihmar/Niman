@@ -6615,6 +6615,24 @@ final class CzechStrings extends Strings {
   @override
   String get overviewCustomise => 'Přizpůsobit';
   @override
+  String get overviewAddPanel => 'Přidat panel';
+  @override
+  String get overviewFromNotes => 'Z poznámek projektu';
+  @override
+  String get overviewFromScratch => 'Od nuly';
+  @override
+  String get overviewOwnView => 'Vlastní pohled';
+  @override
+  String get overviewOwnText => 'Text';
+  @override
+  String get overviewPresent => 'Už tam je';
+  @override
+  String get overviewStandard => 'Zpět ke standardnímu';
+  @override
+  String get overviewHalf => 'Poloviční šířka';
+  @override
+  String get overviewFull => 'Celá šířka';
+  @override
   String get viewEdit => 'Upravit pohled';
   @override
   String get viewInsert => 'Pohled na poznámky';

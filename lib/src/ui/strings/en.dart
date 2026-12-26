@@ -6540,6 +6540,24 @@ final class EnglishStrings extends Strings {
   @override
   String get overviewCustomise => 'Customise';
   @override
+  String get overviewAddPanel => 'Add a panel';
+  @override
+  String get overviewFromNotes => 'From the notes of the project';
+  @override
+  String get overviewFromScratch => 'From scratch';
+  @override
+  String get overviewOwnView => 'A view of yours';
+  @override
+  String get overviewOwnText => 'A text';
+  @override
+  String get overviewPresent => 'Already there';
+  @override
+  String get overviewStandard => 'Back to the standard one';
+  @override
+  String get overviewHalf => 'Half the width';
+  @override
+  String get overviewFull => 'The whole width';
+  @override
   String get viewEdit => 'Edit view';
   @override
   String get viewInsert => 'View of the notes';

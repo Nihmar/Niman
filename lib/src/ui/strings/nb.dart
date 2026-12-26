@@ -6599,6 +6599,24 @@ final class NorwegianStrings extends Strings {
   @override
   String get overviewCustomise => 'Tilpass';
   @override
+  String get overviewAddPanel => 'Legg til et panel';
+  @override
+  String get overviewFromNotes => 'Fra prosjektets notater';
+  @override
+  String get overviewFromScratch => 'Fra bunnen av';
+  @override
+  String get overviewOwnView => 'Din egen visning';
+  @override
+  String get overviewOwnText => 'En tekst';
+  @override
+  String get overviewPresent => 'Er der allerede';
+  @override
+  String get overviewStandard => 'Tilbake til standarden';
+  @override
+  String get overviewHalf => 'Halv bredde';
+  @override
+  String get overviewFull => 'Hele bredden';
+  @override
   String get viewEdit => 'Rediger visning';
   @override
   String get viewInsert => 'Visning av notatene';

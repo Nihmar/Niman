@@ -6718,6 +6718,24 @@ final class CatalanStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalitza';
   @override
+  String get overviewAddPanel => 'Afegeix un quadre';
+  @override
+  String get overviewFromNotes => 'De les notes del projecte';
+  @override
+  String get overviewFromScratch => 'Des de zero';
+  @override
+  String get overviewOwnView => 'Una vista teva';
+  @override
+  String get overviewOwnText => 'Un text';
+  @override
+  String get overviewPresent => 'Ja hi és';
+  @override
+  String get overviewStandard => "Torna a l'estàndard";
+  @override
+  String get overviewHalf => 'Mitja amplada';
+  @override
+  String get overviewFull => "Tota l'amplada";
+  @override
   String get viewEdit => 'Edita la vista';
   @override
   String get viewInsert => 'Vista de les notes';

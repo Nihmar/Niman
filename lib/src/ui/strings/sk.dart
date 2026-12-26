@@ -6641,6 +6641,24 @@ final class SlovakStrings extends Strings {
   @override
   String get overviewCustomise => 'Prispôsobiť';
   @override
+  String get overviewAddPanel => 'Pridať panel';
+  @override
+  String get overviewFromNotes => 'Z poznámok projektu';
+  @override
+  String get overviewFromScratch => 'Od nuly';
+  @override
+  String get overviewOwnView => 'Vlastný pohľad';
+  @override
+  String get overviewOwnText => 'Text';
+  @override
+  String get overviewPresent => 'Už tam je';
+  @override
+  String get overviewStandard => 'Späť na štandardný';
+  @override
+  String get overviewHalf => 'Polovičná šírka';
+  @override
+  String get overviewFull => 'Celá šírka';
+  @override
   String get viewEdit => 'Upraviť pohľad';
   @override
   String get viewInsert => 'Pohľad na poznámky';

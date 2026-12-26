@@ -231,6 +231,8 @@ void main() {
     await comes(tester, find.textContaining('parts: [', findRichText: true));
     await tap(tester, 'kind-show-list');
     await tap(tester, 'overview-customise');
+    await tap(tester, 'panel-down-0');
+    await tap(tester, 'overview-done');
     await comes(tester, key('overview-part-Salt'));
     await tester.pump(const Duration(seconds: 31));
     await settle(tester);
@@ -253,8 +255,8 @@ void main() {
     await tester.pump(const Duration(seconds: 31));
   });
 
-  testWidgets('customised, it is blocks of the note, and without them it is '
-      'back (#1600)', (tester) async {
+  testWidgets('customised, its panels are blocks of the note, and without them '
+      'it is back (#1600)', (tester) async {
     index = IndexedLibrary(controller);
     await index!.reindex();
     // All the notes were made in the same second.
@@ -278,15 +280,30 @@ void main() {
       expect(find.text(text), findsOneWidget, reason: text);
     }
 
+    // To look at the panels writes nothing; to move one does.
     await tap(tester, 'overview-customise');
     await comes(tester, key('overview-check-loose'));
     expect(key('overview-customise'), findsNothing);
+    expect(key('view-block'), findsNWidgets(6));
+    await tap(tester, 'overview-done');
+    expect(await controller.readNote('Tides/Tides.md'), isNot(contains('```')));
+    await tap(tester, 'overview-customise');
+    await tap(tester, 'panel-up-1');
+    await tap(tester, 'overview-undo');
+    expect(await controller.readNote('Tides/Tides.md'), isNot(contains('```')));
+    await tap(tester, 'panel-up-1');
+    await tap(tester, 'overview-done');
+    await comes(tester, key('overview-check-loose'));
     expect(key('view-block'), findsNWidgets(6));
     for (final text in said) {
       // The outline beside it has the title too.
       expect(find.text(text, findRichText: true), findsWidgets, reason: text);
     }
     expect(key('view-row-Tides/Characters/Oste.md'), findsOneWidget);
+    // Those half as wide are side by side.
+    final last = tester.getTopLeft(key('view-card-Tides/Scenes/Fog.md'));
+    final counts = tester.getTopLeft(key('view-count-${AppStrings.novelIdea}'));
+    expect(counts.dx, greaterThan(last.dx + 200));
     expect(tester.takeException(), isNull);
 
     await tap(tester, 'overview-check-alone');
@@ -342,6 +359,124 @@ void main() {
     await tester.pump(const Duration(seconds: 31));
   });
 
+  testWidgets('its panels are changed, taken off and added to in their place '
+      '(#1600)', (tester) async {
+    index = IndexedLibrary(controller);
+    await index!.reindex();
+    await boot(tester, const Size(1500, 3000));
+    await tap(tester, 'rail-projects');
+    await tap(tester, 'project-row-Tides');
+    await comes(tester, key('overview-customise'));
+    await tap(tester, 'overview-customise');
+    await comes(tester, key('panel-edit-3'));
+    String name(int at) => tester
+        .widget<Text>(
+          find.descendant(
+            of: key('panel-name-$at'),
+            matching: find.byType(Text),
+          ),
+        )
+        .data!;
+    // The text of the note is a panel too, with no title to change.
+    expect(key('panel-name-0'), findsNothing);
+    expect(name(1), AppStrings.courseProgress);
+    expect(name(2), AppStrings.overviewLast);
+
+    // One is dragged, one is made whole, one is taken off.
+    await tester.timedDrag(
+      find.descendant(
+        of: find
+            .ancestor(of: key('panel-name-1'), matching: find.byType(Row))
+            .first,
+        matching: find.byIcon(Icons.drag_indicator),
+      ),
+      const Offset(0, -300),
+      const Duration(milliseconds: 400),
+    );
+    await settle(tester);
+    expect(name(0), AppStrings.courseProgress);
+    await tap(tester, 'panel-size-2');
+    await tap(tester, 'panel-remove-3');
+
+    // One of the kind of note the type has, one of the user's, a text.
+    await tap(tester, 'overview-add');
+    expect(find.text(AppStrings.overviewPresent), findsWidgets);
+    await tap(tester, 'panel-add-place');
+    await tap(tester, 'overview-add');
+    await tap(tester, 'panel-add-view');
+    await comes(tester, key('view-kind-character'));
+    await tap(tester, 'view-kind-character');
+    await tap(tester, 'view-editor-save');
+    await tap(tester, 'overview-add');
+    await tap(tester, 'panel-add-text');
+    await tester.enterText(key('panel-text'), 'Low tide at *six*.');
+    await tap(tester, 'panel-text-save');
+    // And the pencil of one.
+    await tap(tester, 'panel-name-2');
+    await tester.enterText(find.byType(TextField).last, 'Go on');
+    await tester.tap(find.text(AppStrings.actionOk));
+    await settle(tester);
+    await tap(tester, 'overview-done');
+    await tester.pump(const Duration(seconds: 31));
+    await settle(tester);
+    final note = await controller.readNote('Tides/Tides.md');
+    expect(note, startsWith('---\ntype: project\n'));
+    expect(
+      note.substring(note.indexOf('```view')),
+      allOf(
+        startsWith(
+          '```view\nshow: progress\n```\n\nA light goes *out*.\n\n'
+          '## Go on\n\n```view\n',
+        ),
+        contains('limit: 1\n```'),
+        isNot(contains('show: counts')),
+        contains(
+          '```view\nfind: type:place\nlimit: 8\nwidth: half\n```\n\n'
+          '```view\nfind: type:character\n```\n\nLow tide at *six*.\n',
+        ),
+      ),
+    );
+
+    // The pencil of a view opens it from the Overview itself.
+    final last = find.descendant(
+      of: key('view-block').last,
+      matching: key('view-block-edit'),
+    );
+    await comes(tester, last);
+    await tester.tap(last);
+    await settle(tester);
+    await comes(tester, key('view-kind-place'));
+    await tap(tester, 'view-kind-place');
+    await tap(tester, 'view-editor-save');
+    await tester.pump(const Duration(seconds: 31));
+    await settle(tester);
+    expect(
+      await controller.readNote('Tides/Tides.md'),
+      allOf(
+        contains('A light goes *out*.'),
+        contains('find: type:character OR type:place\n'),
+      ),
+    );
+
+    // And the standard one is a press away.
+    await comes(tester, key('overview-customise'));
+    await tap(tester, 'overview-customise');
+    await tap(tester, 'overview-standard');
+    await tap(tester, 'overview-done');
+    await comes(tester, key('overview-chapter-0'));
+    expect(
+      hasOwnOverview(await controller.readNote('Tides/Tides.md')),
+      isFalse,
+    );
+    expect(
+      await controller.readNote('Tides/Tides.md'),
+      contains('A light goes *out*.\n\nLow tide at *six*.'),
+    );
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 31));
+  });
+
   testWidgets('on a phone it is one column', (tester) async {
     await boot(tester, const Size(400, 800));
     await openPlace(tester, 'projects');
@@ -352,6 +487,10 @@ void main() {
       tester.getTopLeft(key('overview-check-loose')).dy,
       greaterThan(tester.getTopLeft(key('overview-chapter-0')).dy),
     );
+    await tap(tester, 'overview-customise');
+    await comes(tester, key('panel-up-1'));
+    expect(key('panel-size-1'), findsNothing);
+    expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 31));
   });

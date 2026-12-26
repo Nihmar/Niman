@@ -6578,6 +6578,24 @@ final class LatvianStrings extends Strings {
   @override
   String get overviewCustomise => 'Pielāgot';
   @override
+  String get overviewAddPanel => 'Pievienot paneli';
+  @override
+  String get overviewFromNotes => 'No projekta piezīmēm';
+  @override
+  String get overviewFromScratch => 'No nulles';
+  @override
+  String get overviewOwnView => 'Savs skats';
+  @override
+  String get overviewOwnText => 'Teksts';
+  @override
+  String get overviewPresent => 'Jau ir';
+  @override
+  String get overviewStandard => 'Atpakaļ uz standarta';
+  @override
+  String get overviewHalf => 'Puse platuma';
+  @override
+  String get overviewFull => 'Viss platums';
+  @override
   String get viewEdit => 'Rediģēt skatu';
   @override
   String get viewInsert => 'Piezīmju skats';

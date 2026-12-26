@@ -6636,6 +6636,24 @@ final class SlovenianStrings extends Strings {
   @override
   String get overviewCustomise => 'Prilagodi';
   @override
+  String get overviewAddPanel => 'Dodaj ploščo';
+  @override
+  String get overviewFromNotes => 'Iz zapiskov projekta';
+  @override
+  String get overviewFromScratch => 'Od začetka';
+  @override
+  String get overviewOwnView => 'Vaš pogled';
+  @override
+  String get overviewOwnText => 'Besedilo';
+  @override
+  String get overviewPresent => 'Je že tam';
+  @override
+  String get overviewStandard => 'Nazaj na standardni';
+  @override
+  String get overviewHalf => 'Pol širine';
+  @override
+  String get overviewFull => 'Vsa širina';
+  @override
   String get viewEdit => 'Uredi pogled';
   @override
   String get viewInsert => 'Pogled na zapiske';

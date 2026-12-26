@@ -6667,6 +6667,24 @@ final class PortugueseStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalizar';
   @override
+  String get overviewAddPanel => 'Adicionar um painel';
+  @override
+  String get overviewFromNotes => 'Das notas do projeto';
+  @override
+  String get overviewFromScratch => 'Do zero';
+  @override
+  String get overviewOwnView => 'Uma vista sua';
+  @override
+  String get overviewOwnText => 'Um texto';
+  @override
+  String get overviewPresent => 'Já está lá';
+  @override
+  String get overviewStandard => 'Voltar à padrão';
+  @override
+  String get overviewHalf => 'Metade da largura';
+  @override
+  String get overviewFull => 'Toda a largura';
+  @override
   String get viewEdit => 'Editar vista';
   @override
   String get viewInsert => 'Vista das notas';

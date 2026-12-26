@@ -6691,6 +6691,24 @@ final class CroatianStrings extends Strings {
   @override
   String get overviewCustomise => 'Prilagodi';
   @override
+  String get overviewAddPanel => 'Dodaj okvir';
+  @override
+  String get overviewFromNotes => 'Iz bilješki projekta';
+  @override
+  String get overviewFromScratch => 'Od nule';
+  @override
+  String get overviewOwnView => 'Tvoj prikaz';
+  @override
+  String get overviewOwnText => 'Tekst';
+  @override
+  String get overviewPresent => 'Već je tu';
+  @override
+  String get overviewStandard => 'Vrati na standardni';
+  @override
+  String get overviewHalf => 'Pola širine';
+  @override
+  String get overviewFull => 'Cijela širina';
+  @override
   String get viewEdit => 'Uredi prikaz';
   @override
   String get viewInsert => 'Prikaz bilješki';

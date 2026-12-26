@@ -6650,6 +6650,24 @@ final class SwedishStrings extends Strings {
   @override
   String get overviewCustomise => 'Anpassa';
   @override
+  String get overviewAddPanel => 'Lägg till en panel';
+  @override
+  String get overviewFromNotes => 'Från projektets anteckningar';
+  @override
+  String get overviewFromScratch => 'Från början';
+  @override
+  String get overviewOwnView => 'En egen vy';
+  @override
+  String get overviewOwnText => 'En text';
+  @override
+  String get overviewPresent => 'Finns redan';
+  @override
+  String get overviewStandard => 'Tillbaka till standarden';
+  @override
+  String get overviewHalf => 'Halva bredden';
+  @override
+  String get overviewFull => 'Hela bredden';
+  @override
   String get viewEdit => 'Redigera vy';
   @override
   String get viewInsert => 'Vy över anteckningarna';

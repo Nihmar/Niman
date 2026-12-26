@@ -6587,6 +6587,24 @@ final class DanishStrings extends Strings {
   @override
   String get overviewCustomise => 'Tilpas';
   @override
+  String get overviewAddPanel => 'Tilføj et panel';
+  @override
+  String get overviewFromNotes => 'Fra projektets noter';
+  @override
+  String get overviewFromScratch => 'Fra bunden';
+  @override
+  String get overviewOwnView => 'Din egen visning';
+  @override
+  String get overviewOwnText => 'En tekst';
+  @override
+  String get overviewPresent => 'Er der allerede';
+  @override
+  String get overviewStandard => 'Tilbage til standarden';
+  @override
+  String get overviewHalf => 'Halv bredde';
+  @override
+  String get overviewFull => 'Hele bredden';
+  @override
   String get viewEdit => 'Rediger visning';
   @override
   String get viewInsert => 'Visning af noterne';

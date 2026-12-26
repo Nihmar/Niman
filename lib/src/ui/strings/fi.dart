@@ -6653,6 +6653,24 @@ final class FinnishStrings extends Strings {
   @override
   String get overviewCustomise => 'Mukauta';
   @override
+  String get overviewAddPanel => 'Lisää paneeli';
+  @override
+  String get overviewFromNotes => 'Projektin muistiinpanoista';
+  @override
+  String get overviewFromScratch => 'Tyhjästä';
+  @override
+  String get overviewOwnView => 'Oma näkymä';
+  @override
+  String get overviewOwnText => 'Teksti';
+  @override
+  String get overviewPresent => 'On jo siellä';
+  @override
+  String get overviewStandard => 'Palaa vakionäkymään';
+  @override
+  String get overviewHalf => 'Puolet leveydestä';
+  @override
+  String get overviewFull => 'Koko leveys';
+  @override
   String get viewEdit => 'Muokkaa näkymää';
   @override
   String get viewInsert => 'Muistiinpanojen näkymä';

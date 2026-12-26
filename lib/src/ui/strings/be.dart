@@ -6689,6 +6689,24 @@ final class BelarusianStrings extends Strings {
   @override
   String get overviewCustomise => 'Наладзіць';
   @override
+  String get overviewAddPanel => 'Дадаць панэль';
+  @override
+  String get overviewFromNotes => 'З нататак праекта';
+  @override
+  String get overviewFromScratch => 'З нуля';
+  @override
+  String get overviewOwnView => 'Свой выгляд';
+  @override
+  String get overviewOwnText => 'Тэкст';
+  @override
+  String get overviewPresent => 'Ужо ёсць';
+  @override
+  String get overviewStandard => 'Вярнуць стандартны';
+  @override
+  String get overviewHalf => 'Палова шырыні';
+  @override
+  String get overviewFull => 'Уся шырыня';
+  @override
   String get viewEdit => 'Змяніць выгляд';
   @override
   String get viewInsert => 'Выгляд нататак';

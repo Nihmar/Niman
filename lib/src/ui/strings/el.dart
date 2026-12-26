@@ -6826,6 +6826,24 @@ final class GreekStrings extends Strings {
   @override
   String get overviewCustomise => 'Προσαρμογή';
   @override
+  String get overviewAddPanel => 'Προσθήκη πλαισίου';
+  @override
+  String get overviewFromNotes => 'Από τις σημειώσεις του έργου';
+  @override
+  String get overviewFromScratch => 'Από την αρχή';
+  @override
+  String get overviewOwnView => 'Δική σας προβολή';
+  @override
+  String get overviewOwnText => 'Ένα κείμενο';
+  @override
+  String get overviewPresent => 'Υπάρχει ήδη';
+  @override
+  String get overviewStandard => 'Επιστροφή στην τυπική';
+  @override
+  String get overviewHalf => 'Μισό πλάτος';
+  @override
+  String get overviewFull => 'Όλο το πλάτος';
+  @override
   String get viewEdit => 'Επεξεργασία προβολής';
   @override
   String get viewInsert => 'Προβολή των σημειώσεων';

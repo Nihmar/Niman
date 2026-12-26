@@ -6692,6 +6692,24 @@ final class UkrainianStrings extends Strings {
   @override
   String get overviewCustomise => 'Налаштувати';
   @override
+  String get overviewAddPanel => 'Додати панель';
+  @override
+  String get overviewFromNotes => 'З нотаток проєкту';
+  @override
+  String get overviewFromScratch => 'З нуля';
+  @override
+  String get overviewOwnView => 'Власне подання';
+  @override
+  String get overviewOwnText => 'Текст';
+  @override
+  String get overviewPresent => 'Уже є';
+  @override
+  String get overviewStandard => 'Повернути стандартний';
+  @override
+  String get overviewHalf => 'Половина ширини';
+  @override
+  String get overviewFull => 'Уся ширина';
+  @override
   String get viewEdit => 'Змінити подання';
   @override
   String get viewInsert => 'Подання нотаток';

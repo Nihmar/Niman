@@ -95,15 +95,30 @@ something in it:
 
 On a wide window it is in two columns, on a phone in one.
 
-**Customise**, under it, writes all of this in the note as
-[`view` blocks](view-block.md), one for each part, after the text there is. From
-then on the Overview is the text of the note: move the blocks, change what they
-ask, delete the ones you do not need, write between them. A project note with a
-`view` block in it shows its text and nothing else; delete the last one and the
-Overview is the standard one again.
+### Changing it
 
-The project template of a [type](#project-types) can have the blocks in it, and
-then every new project starts with them.
+**Customise**, under it, shows its parts as panels, where they are. Each can be:
+
+- **moved**, by its handle or with the arrows;
+- made **half as wide** or whole, where there is room for two columns: panels
+  half as wide that follow one another go side by side;
+- given another **title**, with a press on the one it has;
+- **changed**, with the pencil: a view opens in
+  [its editor](view-block.md#making-one-without-writing-it), a text in a box;
+- **taken off**, which removes no note.
+
+**Add a panel** has the parts of the standard Overview, a panel for each kind of
+note of the project — those you [added](#changing-a-type) too — and two to make
+from nothing: a view of yours and a text. Every change is written as you make it;
+**Undo** takes back the ones made since you pressed Customise, and **Back to the
+standard one** takes off every panel but the texts. **Done** goes back to the
+Overview, where the pencil of each view is too.
+
+What is written is the project note: the panels are
+[`view` blocks](view-block.md) in it, each with its title over it, after the text
+there is, and can be written by hand as well. A project note with a `view` block
+in it shows its text and nothing else; without one the Overview is the standard
+one.
 
 ## A series
 

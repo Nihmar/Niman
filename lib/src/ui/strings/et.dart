@@ -6546,6 +6546,24 @@ final class EstonianStrings extends Strings {
   @override
   String get overviewCustomise => 'Kohanda';
   @override
+  String get overviewAddPanel => 'Lisa paneel';
+  @override
+  String get overviewFromNotes => 'Projekti märkmetest';
+  @override
+  String get overviewFromScratch => 'Nullist';
+  @override
+  String get overviewOwnView => 'Oma vaade';
+  @override
+  String get overviewOwnText => 'Tekst';
+  @override
+  String get overviewPresent => 'Juba olemas';
+  @override
+  String get overviewStandard => 'Tagasi standardse juurde';
+  @override
+  String get overviewHalf => 'Pool laiust';
+  @override
+  String get overviewFull => 'Kogu laius';
+  @override
   String get viewEdit => 'Muuda vaadet';
   @override
   String get viewInsert => 'Märkmete vaade';

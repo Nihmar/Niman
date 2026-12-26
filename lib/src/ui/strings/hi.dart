@@ -6529,6 +6529,24 @@ final class HindiStrings extends Strings {
   @override
   String get overviewCustomise => 'अपने अनुसार बनाएँ';
   @override
+  String get overviewAddPanel => 'पैनल जोड़ें';
+  @override
+  String get overviewFromNotes => 'प्रोजेक्ट के नोट्स से';
+  @override
+  String get overviewFromScratch => 'शुरू से';
+  @override
+  String get overviewOwnView => 'आपका अपना दृश्य';
+  @override
+  String get overviewOwnText => 'एक टेक्स्ट';
+  @override
+  String get overviewPresent => 'पहले से है';
+  @override
+  String get overviewStandard => 'मानक पर वापस जाएँ';
+  @override
+  String get overviewHalf => 'आधी चौड़ाई';
+  @override
+  String get overviewFull => 'पूरी चौड़ाई';
+  @override
   String get viewEdit => 'दृश्य संपादित करें';
   @override
   String get viewInsert => 'नोट्स का दृश्य';

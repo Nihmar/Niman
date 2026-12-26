@@ -6820,6 +6820,24 @@ final class FrenchStrings extends Strings {
   @override
   String get overviewCustomise => 'Personnaliser';
   @override
+  String get overviewAddPanel => 'Ajouter un panneau';
+  @override
+  String get overviewFromNotes => 'Depuis les notes du projet';
+  @override
+  String get overviewFromScratch => 'À partir de zéro';
+  @override
+  String get overviewOwnView => 'Une vue à vous';
+  @override
+  String get overviewOwnText => 'Un texte';
+  @override
+  String get overviewPresent => 'Déjà présent';
+  @override
+  String get overviewStandard => 'Revenir à la vue standard';
+  @override
+  String get overviewHalf => 'Demi-largeur';
+  @override
+  String get overviewFull => 'Toute la largeur';
+  @override
   String get viewEdit => 'Modifier la vue';
   @override
   String get viewInsert => 'Vue des notes';

@@ -6763,6 +6763,24 @@ final class GermanStrings extends Strings {
   @override
   String get overviewCustomise => 'Anpassen';
   @override
+  String get overviewAddPanel => 'Feld hinzufügen';
+  @override
+  String get overviewFromNotes => 'Aus den Notizen des Projekts';
+  @override
+  String get overviewFromScratch => 'Von Grund auf';
+  @override
+  String get overviewOwnView => 'Eigene Ansicht';
+  @override
+  String get overviewOwnText => 'Ein Text';
+  @override
+  String get overviewPresent => 'Schon vorhanden';
+  @override
+  String get overviewStandard => 'Zurück zur Standardübersicht';
+  @override
+  String get overviewHalf => 'Halbe Breite';
+  @override
+  String get overviewFull => 'Ganze Breite';
+  @override
   String get viewEdit => 'Ansicht bearbeiten';
   @override
   String get viewInsert => 'Ansicht der Notizen';

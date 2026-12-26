@@ -6054,6 +6054,24 @@ final class JapaneseStrings extends Strings {
   @override
   String get overviewCustomise => 'カスタマイズ';
   @override
+  String get overviewAddPanel => 'パネルを追加';
+  @override
+  String get overviewFromNotes => 'プロジェクトのノートから';
+  @override
+  String get overviewFromScratch => '一から作る';
+  @override
+  String get overviewOwnView => '自分のビュー';
+  @override
+  String get overviewOwnText => 'テキスト';
+  @override
+  String get overviewPresent => 'すでにあります';
+  @override
+  String get overviewStandard => '標準に戻す';
+  @override
+  String get overviewHalf => '半分の幅';
+  @override
+  String get overviewFull => '全幅';
+  @override
   String get viewEdit => 'ビューを編集';
   @override
   String get viewInsert => 'ノートのビュー';

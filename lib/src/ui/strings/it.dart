@@ -6684,6 +6684,24 @@ final class ItalianStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalizza';
   @override
+  String get overviewAddPanel => 'Aggiungi un riquadro';
+  @override
+  String get overviewFromNotes => 'Dalle note del progetto';
+  @override
+  String get overviewFromScratch => 'Da zero';
+  @override
+  String get overviewOwnView => 'Una vista tua';
+  @override
+  String get overviewOwnText => 'Un testo';
+  @override
+  String get overviewPresent => "C'è già";
+  @override
+  String get overviewStandard => 'Torna a quella standard';
+  @override
+  String get overviewHalf => 'Metà larghezza';
+  @override
+  String get overviewFull => 'Tutta la larghezza';
+  @override
   String get viewEdit => 'Modifica vista';
   @override
   String get viewInsert => 'Vista delle note';

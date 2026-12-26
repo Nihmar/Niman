@@ -6740,6 +6740,24 @@ final class RomanianStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalizează';
   @override
+  String get overviewAddPanel => 'Adaugă un panou';
+  @override
+  String get overviewFromNotes => 'Din notele proiectului';
+  @override
+  String get overviewFromScratch => 'De la zero';
+  @override
+  String get overviewOwnView => 'O vizualizare a ta';
+  @override
+  String get overviewOwnText => 'Un text';
+  @override
+  String get overviewPresent => 'Există deja';
+  @override
+  String get overviewStandard => 'Înapoi la cea standard';
+  @override
+  String get overviewHalf => 'Jumătate din lățime';
+  @override
+  String get overviewFull => 'Toată lățimea';
+  @override
   String get viewEdit => 'Editează vizualizarea';
   @override
   String get viewInsert => 'Vizualizare a notelor';

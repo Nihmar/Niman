@@ -6629,6 +6629,24 @@ final class IcelandicStrings extends Strings {
   @override
   String get overviewCustomise => 'Sérsníða';
   @override
+  String get overviewAddPanel => 'Bæta við reit';
+  @override
+  String get overviewFromNotes => 'Úr minnispunktum verkefnisins';
+  @override
+  String get overviewFromScratch => 'Frá grunni';
+  @override
+  String get overviewOwnView => 'Þín eigin sýn';
+  @override
+  String get overviewOwnText => 'Texti';
+  @override
+  String get overviewPresent => 'Er þegar til staðar';
+  @override
+  String get overviewStandard => 'Aftur í stöðluðu útgáfuna';
+  @override
+  String get overviewHalf => 'Hálf breidd';
+  @override
+  String get overviewFull => 'Öll breiddin';
+  @override
   String get viewEdit => 'Breyta sýn';
   @override
   String get viewInsert => 'Sýn á minnispunktana';

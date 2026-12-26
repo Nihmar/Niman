@@ -6666,6 +6666,24 @@ final class SerbianStrings extends Strings {
   @override
   String get overviewCustomise => 'Прилагоди';
   @override
+  String get overviewAddPanel => 'Додај оквир';
+  @override
+  String get overviewFromNotes => 'Из бележака пројекта';
+  @override
+  String get overviewFromScratch => 'Од нуле';
+  @override
+  String get overviewOwnView => 'Ваш приказ';
+  @override
+  String get overviewOwnText => 'Текст';
+  @override
+  String get overviewPresent => 'Већ је ту';
+  @override
+  String get overviewStandard => 'Врати на стандардни';
+  @override
+  String get overviewHalf => 'Пола ширине';
+  @override
+  String get overviewFull => 'Цела ширина';
+  @override
   String get viewEdit => 'Уреди приказ';
   @override
   String get viewInsert => 'Приказ бележака';

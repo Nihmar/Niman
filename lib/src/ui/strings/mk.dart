@@ -6664,6 +6664,24 @@ final class MacedonianStrings extends Strings {
   @override
   String get overviewCustomise => 'Приспособи';
   @override
+  String get overviewAddPanel => 'Додај панел';
+  @override
+  String get overviewFromNotes => 'Од белешките на проектот';
+  @override
+  String get overviewFromScratch => 'Од почеток';
+  @override
+  String get overviewOwnView => 'Твој приказ';
+  @override
+  String get overviewOwnText => 'Текст';
+  @override
+  String get overviewPresent => 'Веќе е таму';
+  @override
+  String get overviewStandard => 'Врати на стандардниот';
+  @override
+  String get overviewHalf => 'Половина ширина';
+  @override
+  String get overviewFull => 'Цела ширина';
+  @override
   String get viewEdit => 'Уреди приказ';
   @override
   String get viewInsert => 'Приказ на белешките';

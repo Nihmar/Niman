@@ -11,6 +11,7 @@ import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/new_project.dart';
+import 'package:niman/src/projects/overview_panels.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/todo/todo_block_error.dart';
@@ -154,6 +155,65 @@ void main() {
         expect(read(find).rest, find);
       }
       expect(read('').text(keys), '');
+    });
+  });
+
+  group('the panels of an Overview (#1600)', () {
+    const note =
+        '---\ntype: project\n---\n\nHello.\n\n# Now\n\n```view\n'
+        'show: checks\nwidth: half\n```\n```mermaid\n## not a title\n```\n'
+        '```view\nfind: a\nwidth: half\n```\n\n~~~todo\n~~~\nEnd\n';
+
+    test('are its blocks, with their titles, and the text between', () {
+      final all = OverviewPanels.of(note);
+      expect(all.head, '---\ntype: project\n---\n');
+      expect(
+        [for (final it in all.panels) it.title],
+        ['', 'Now', '', '', '', ''],
+      );
+      expect(
+        [for (final it in all.panels) it.fence?.language],
+        [null, 'view', null, 'view', 'todo', null],
+      );
+      expect(all.panels[2].text, '```mermaid\n## not a title\n```');
+      expect(all.body.split('\n')[all.panels[3].start], '```view');
+      expect(
+        [for (final row in OverviewPanels.rows(all.panels)) row.length],
+        [1, 1, 1, 1, 1, 1],
+      );
+      expect(
+        OverviewPanels.rows([all.panels[1], all.panels[3], all.panels[4]]),
+        [hasLength(2), hasLength(1)],
+      );
+      // What is not touched is written as it was.
+      final same = all.withPanels(all.panels);
+      expect(OverviewPanels.of(same).withPanels(all.panels), same);
+      expect(
+        all.standard,
+        '---\ntype: project\n---\n\nHello.\n\n'
+        '```mermaid\n## not a title\n```\n\nEnd\n',
+      );
+      expect(OverviewPanels.of('').withPanels(const []), '');
+    });
+
+    test('are made wide, titled and changed one at a time', () {
+      final panel = OverviewPanels.of(note).panels[1];
+      expect(panel.half, isTrue);
+      expect(
+        panel.sized(half: false).text,
+        '# Now\n\n```view\nshow: checks\n```',
+      );
+      expect(panel.titled('').withSource('').text, '```view\n```');
+      expect(
+        OverviewPanel.of('```view\n```')
+            .titled('A')
+            .withSource('limit: 2')
+            .text,
+        '## A\n\n```view\nlimit: 2\n```',
+      );
+      // A wrong line is not lost for a width.
+      final wrong = OverviewPanel.view('feilds: a');
+      expect(wrong.sized(half: true).text, wrong.text);
     });
   });
 

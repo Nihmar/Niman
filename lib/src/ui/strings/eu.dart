@@ -6697,6 +6697,24 @@ final class BasqueStrings extends Strings {
   @override
   String get overviewCustomise => 'Pertsonalizatu';
   @override
+  String get overviewAddPanel => 'Gehitu panel bat';
+  @override
+  String get overviewFromNotes => 'Proiektuko oharretatik';
+  @override
+  String get overviewFromScratch => 'Hutsetik';
+  @override
+  String get overviewOwnView => 'Zure ikuspegi bat';
+  @override
+  String get overviewOwnText => 'Testu bat';
+  @override
+  String get overviewPresent => 'Hor dago jada';
+  @override
+  String get overviewStandard => 'Itzuli estandarrera';
+  @override
+  String get overviewHalf => 'Zabaleraren erdia';
+  @override
+  String get overviewFull => 'Zabalera osoa';
+  @override
   String get viewEdit => 'Editatu ikuspegia';
   @override
   String get viewInsert => 'Oharren ikuspegia';

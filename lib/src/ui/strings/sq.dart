@@ -6651,6 +6651,24 @@ final class AlbanianStrings extends Strings {
   @override
   String get overviewCustomise => 'Përshtat';
   @override
+  String get overviewAddPanel => 'Shto një panel';
+  @override
+  String get overviewFromNotes => 'Nga shënimet e projektit';
+  @override
+  String get overviewFromScratch => 'Nga e para';
+  @override
+  String get overviewOwnView => 'Një pamje e jotja';
+  @override
+  String get overviewOwnText => 'Një tekst';
+  @override
+  String get overviewPresent => 'Është tashmë';
+  @override
+  String get overviewStandard => 'Kthehu te standardja';
+  @override
+  String get overviewHalf => 'Gjysma e gjerësisë';
+  @override
+  String get overviewFull => 'E gjithë gjerësia';
+  @override
   String get viewEdit => 'Ndrysho pamjen';
   @override
   String get viewInsert => 'Pamje e shënimeve';

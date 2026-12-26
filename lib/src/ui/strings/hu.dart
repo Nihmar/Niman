@@ -6633,6 +6633,24 @@ final class HungarianStrings extends Strings {
   @override
   String get overviewCustomise => 'Testreszabás';
   @override
+  String get overviewAddPanel => 'Panel hozzáadása';
+  @override
+  String get overviewFromNotes => 'A projekt jegyzeteiből';
+  @override
+  String get overviewFromScratch => 'A nulláról';
+  @override
+  String get overviewOwnView => 'Saját nézet';
+  @override
+  String get overviewOwnText => 'Szöveg';
+  @override
+  String get overviewPresent => 'Már ott van';
+  @override
+  String get overviewStandard => 'Vissza az alapértelmezetthez';
+  @override
+  String get overviewHalf => 'Fél szélesség';
+  @override
+  String get overviewFull => 'Teljes szélesség';
+  @override
   String get viewEdit => 'Nézet szerkesztése';
   @override
   String get viewInsert => 'A jegyzetek nézete';

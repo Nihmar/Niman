@@ -6539,6 +6539,24 @@ final class TurkishStrings extends Strings {
   @override
   String get overviewCustomise => 'Özelleştir';
   @override
+  String get overviewAddPanel => 'Panel ekle';
+  @override
+  String get overviewFromNotes => 'Projenin notlarından';
+  @override
+  String get overviewFromScratch => 'Sıfırdan';
+  @override
+  String get overviewOwnView => 'Kendi görünümün';
+  @override
+  String get overviewOwnText => 'Bir metin';
+  @override
+  String get overviewPresent => 'Zaten var';
+  @override
+  String get overviewStandard => 'Standarda dön';
+  @override
+  String get overviewHalf => 'Yarım genişlik';
+  @override
+  String get overviewFull => 'Tam genişlik';
+  @override
   String get viewEdit => 'Görünümü düzenle';
   @override
   String get viewInsert => 'Notların görünümü';

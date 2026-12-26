@@ -6687,6 +6687,24 @@ final class LithuanianStrings extends Strings {
   @override
   String get overviewCustomise => 'Tinkinti';
   @override
+  String get overviewAddPanel => 'Pridėti skydelį';
+  @override
+  String get overviewFromNotes => 'Iš projekto užrašų';
+  @override
+  String get overviewFromScratch => 'Nuo nulio';
+  @override
+  String get overviewOwnView => 'Savas rodinys';
+  @override
+  String get overviewOwnText => 'Tekstas';
+  @override
+  String get overviewPresent => 'Jau yra';
+  @override
+  String get overviewStandard => 'Grįžti prie standartinės';
+  @override
+  String get overviewHalf => 'Pusė pločio';
+  @override
+  String get overviewFull => 'Visas plotis';
+  @override
   String get viewEdit => 'Redaguoti rodinį';
   @override
   String get viewInsert => 'Užrašų rodinys';

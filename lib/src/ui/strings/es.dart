@@ -6711,6 +6711,24 @@ final class SpanishStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalizar';
   @override
+  String get overviewAddPanel => 'Añadir un panel';
+  @override
+  String get overviewFromNotes => 'De las notas del proyecto';
+  @override
+  String get overviewFromScratch => 'Desde cero';
+  @override
+  String get overviewOwnView => 'Una vista tuya';
+  @override
+  String get overviewOwnText => 'Un texto';
+  @override
+  String get overviewPresent => 'Ya está';
+  @override
+  String get overviewStandard => 'Volver al estándar';
+  @override
+  String get overviewHalf => 'Media anchura';
+  @override
+  String get overviewFull => 'Toda la anchura';
+  @override
   String get viewEdit => 'Editar vista';
   @override
   String get viewInsert => 'Vista de las notas';

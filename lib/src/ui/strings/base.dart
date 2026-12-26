@@ -3537,6 +3537,17 @@ abstract base class Strings {
   /// (#1600).
   String get overviewCustomise;
 
+  /// An Overview while it is changed (#1600).
+  String get overviewAddPanel;
+  String get overviewFromNotes;
+  String get overviewFromScratch;
+  String get overviewOwnView;
+  String get overviewOwnText;
+  String get overviewPresent;
+  String get overviewStandard;
+  String get overviewHalf;
+  String get overviewFull;
+
   /// The editor of a `view` block (#1599).
   String get viewEdit;
   String get viewInsert;

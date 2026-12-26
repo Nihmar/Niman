@@ -6744,6 +6744,24 @@ final class PolishStrings extends Strings {
   @override
   String get overviewCustomise => 'Dostosuj';
   @override
+  String get overviewAddPanel => 'Dodaj panel';
+  @override
+  String get overviewFromNotes => 'Z notatek projektu';
+  @override
+  String get overviewFromScratch => 'Od zera';
+  @override
+  String get overviewOwnView => 'Własny widok';
+  @override
+  String get overviewOwnText => 'Tekst';
+  @override
+  String get overviewPresent => 'Już jest';
+  @override
+  String get overviewStandard => 'Wróć do standardowego';
+  @override
+  String get overviewHalf => 'Połowa szerokości';
+  @override
+  String get overviewFull => 'Cała szerokość';
+  @override
   String get viewEdit => 'Edytuj widok';
   @override
   String get viewInsert => 'Widok notatek';

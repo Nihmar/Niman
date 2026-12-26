@@ -6644,6 +6644,24 @@ final class BulgarianStrings extends Strings {
   @override
   String get overviewCustomise => 'Персонализиране';
   @override
+  String get overviewAddPanel => 'Добавяне на панел';
+  @override
+  String get overviewFromNotes => 'От бележките на проекта';
+  @override
+  String get overviewFromScratch => 'От нулата';
+  @override
+  String get overviewOwnView => 'Ваш изглед';
+  @override
+  String get overviewOwnText => 'Текст';
+  @override
+  String get overviewPresent => 'Вече е там';
+  @override
+  String get overviewStandard => 'Обратно към стандартния';
+  @override
+  String get overviewHalf => 'Половин ширина';
+  @override
+  String get overviewFull => 'Цялата ширина';
+  @override
   String get viewEdit => 'Редактиране на изгледа';
   @override
   String get viewInsert => 'Изглед на бележките';

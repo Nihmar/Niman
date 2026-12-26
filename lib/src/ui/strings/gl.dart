@@ -6663,6 +6663,24 @@ final class GalicianStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalizar';
   @override
+  String get overviewAddPanel => 'Engadir un panel';
+  @override
+  String get overviewFromNotes => 'Das notas do proxecto';
+  @override
+  String get overviewFromScratch => 'Desde cero';
+  @override
+  String get overviewOwnView => 'Unha vista túa';
+  @override
+  String get overviewOwnText => 'Un texto';
+  @override
+  String get overviewPresent => 'Xa está';
+  @override
+  String get overviewStandard => 'Volver ao estándar';
+  @override
+  String get overviewHalf => 'Media anchura';
+  @override
+  String get overviewFull => 'Toda a anchura';
+  @override
   String get viewEdit => 'Editar vista';
   @override
   String get viewInsert => 'Vista das notas';

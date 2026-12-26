@@ -5934,6 +5934,24 @@ final class ChineseStrings extends Strings {
   @override
   String get overviewCustomise => '自定义';
   @override
+  String get overviewAddPanel => '添加面板';
+  @override
+  String get overviewFromNotes => '来自项目的笔记';
+  @override
+  String get overviewFromScratch => '从头开始';
+  @override
+  String get overviewOwnView => '自己的视图';
+  @override
+  String get overviewOwnText => '一段文本';
+  @override
+  String get overviewPresent => '已经有了';
+  @override
+  String get overviewStandard => '恢复标准概览';
+  @override
+  String get overviewHalf => '半宽';
+  @override
+  String get overviewFull => '全宽';
+  @override
   String get viewEdit => '编辑视图';
   @override
   String get viewInsert => '笔记视图';

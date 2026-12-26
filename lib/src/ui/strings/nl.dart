@@ -6714,6 +6714,24 @@ final class DutchStrings extends Strings {
   @override
   String get overviewCustomise => 'Aanpassen';
   @override
+  String get overviewAddPanel => 'Paneel toevoegen';
+  @override
+  String get overviewFromNotes => 'Uit de notities van het project';
+  @override
+  String get overviewFromScratch => 'Vanaf nul';
+  @override
+  String get overviewOwnView => 'Een eigen weergave';
+  @override
+  String get overviewOwnText => 'Een tekst';
+  @override
+  String get overviewPresent => 'Staat er al';
+  @override
+  String get overviewStandard => 'Terug naar het standaardoverzicht';
+  @override
+  String get overviewHalf => 'Halve breedte';
+  @override
+  String get overviewFull => 'Volle breedte';
+  @override
   String get viewEdit => 'Weergave bewerken';
   @override
   String get viewInsert => 'Weergave van de notities';

@@ -520,8 +520,13 @@ As built:
 - The scene changed last and the characters are queries, for which the block has
   three fields no note writes: `chapter`, `scenes` and `text`. Their order is made
   of the first thousand notes found, not by the index.
-- *Customise* writes the blocks for the kinds its type has, in one column, as an
-  edit of the note, after its text.
+- *Customise* shows the blocks as panels (`overview_panels.dart`: a `view` or
+  `todo` fence with the heading right over it, and the text between two of them).
+  The note is written at the first change, for the kinds its type has, after its
+  text; what is not touched stays as it was, but for the blank lines between two
+  panels.
+- `width: half` is a line of the block, so the two columns survive a change: a
+  run of halves fills them in turn.
 - A key a shape does not read is an error there: a `find:` with `show: timeline`
   would otherwise look obeyed.
 

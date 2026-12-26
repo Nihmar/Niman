@@ -102,8 +102,8 @@ Five things no search can draw, for a note of a [project](projects.md):
 
 They ask nothing, so they take no `find:`, `fields:`, `group:` or `sort:`. With
 `in:` and a folder they show the project that folder is in, from any note.
-**Customise**, on a project's Overview, writes the whole of it with these: see
-[the Overview](projects.md#the-overview).
+**Customise**, on a project's Overview, makes and moves these as panels: see
+[Changing it](projects.md#changing-it).
 
 ## When something is wrong
 
