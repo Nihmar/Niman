@@ -363,6 +363,16 @@ void main() {
       expect(find.text('Arrival'), findsOneWidget);
       expect(find.text('Gone'), findsNothing);
       expect(host.edits, isEmpty);
+      await tester.tap(find.text(AppStrings.manuscriptColumns));
+      await settle(tester);
+      // The list is as it was left, and its field says so.
+      await tester.tap(find.text(AppStrings.manuscriptList));
+      await settle(tester);
+      expect(find.widgetWithText(TextField, 'ilde'), findsOneWidget);
+      expect(find.text('Gone'), findsNothing);
+      await tester.enterText(key('manuscript-filter'), '');
+      await settle(tester);
+      expect(find.text('Gone'), findsOneWidget);
       // Back to the columns, for the tests after.
       await tester.tap(find.text(AppStrings.manuscriptColumns));
       await settle(tester);

@@ -58,6 +58,10 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
   StoryCalendar _calendar = const StoryCalendar.real();
   Project? _project;
   ManuscriptView _view = bookView;
+
+  /// What the list is filtered by, as it is typed: the field goes with the
+  /// list, and is back with its text.
+  final TextEditingController _filter = TextEditingController();
   int _asked = 0;
 
   /// How the book is shown: one answer for the session, as the board one left
@@ -84,6 +88,7 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
   @override
   void dispose() {
     widget.host.projects?.state.removeListener(_look);
+    _filter.dispose();
     super.dispose();
   }
 
@@ -249,6 +254,7 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
             Expanded(
               child: TextField(
                 key: const Key('manuscript-filter'),
+                controller: _filter,
                 decoration: InputDecoration(
                   isDense: true,
                   hintText: AppStrings.todoFilter,
