@@ -17,6 +17,8 @@ import 'package:flutter/painting.dart' show TextStyle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/calendar/calendar_event_draft.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
+import 'package:niman/src/capture/paste/clipboard_html.dart';
+import 'package:niman/src/capture/paste/paste_markdown.dart';
 import 'package:niman/src/core/recurrence/recurrence_dates.dart';
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
@@ -348,6 +350,19 @@ void main() {
           theme: palette,
         ).lines(i == 0 ? '$code\n// ${'x' * typed}' : code);
       }
+    });
+  });
+
+  test('a whole web page is pasted as Markdown', () async {
+    final clip = ClipboardHtml(
+      File(
+        p.join('test', 'fixtures', 'readability', 'wikipedia', 'source.html'),
+      ).readAsStringSync(),
+      source: Uri.parse('https://en.wikipedia.org/wiki/Mozilla'),
+    );
+    await _heldStall('the paste of a Wikipedia page', 8, () async {
+      final choice = await chosenPaste(clip: clip, plain: 'Mozilla');
+      expect(choice!.markdown, isTrue);
     });
   });
 }
