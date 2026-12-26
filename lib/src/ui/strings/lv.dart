@@ -1772,6 +1772,12 @@ final class LatvianStrings extends Strings {
   @override
   String get formatPanelBack => 'Atpakaļ uz tastatūru';
   @override
+  String get formatPanelBody => 'Teksts';
+  @override
+  String get formatPanelImage => 'Attēls';
+  @override
+  String get formatPanelNoImage => 'Ārpus bibliotēkas nav kur kopēt attēlu';
+  @override
   String get editorToolsTitle => 'Redaktora rīki';
   @override
   String get toolCountListTitle => 'Saskaitīt sarakstu';
@@ -6710,6 +6716,8 @@ final class LatvianStrings extends Strings {
   String get viewShowText => 'Rādīt tekstu piezīmē';
   @override
   String get viewFix => 'Labot redaktorā';
+  @override
+  String get formatPanelNoView => 'Ārpus bibliotēkas nav piezīmju, ko rādīt';
   @override
   String get viewNoProject => 'Šī piezīme nav nevienā projektā.';
   @override

@@ -1809,6 +1809,12 @@ final class CzechStrings extends Strings {
   @override
   String get formatPanelBack => 'Zpět na klávesnici';
   @override
+  String get formatPanelBody => 'Text';
+  @override
+  String get formatPanelImage => 'Obrázek';
+  @override
+  String get formatPanelNoImage => 'Mimo knihovnu není kam obrázek zkopírovat';
+  @override
   String get editorToolsTitle => 'Nástroje editoru';
   @override
   String get toolCountListTitle => 'Spočítat seznam';
@@ -6749,6 +6755,9 @@ final class CzechStrings extends Strings {
   String get viewShowText => 'Zobrazit text v poznámce';
   @override
   String get viewFix => 'Opravit v editoru';
+  @override
+  String get formatPanelNoView =>
+      'Mimo knihovnu nejsou žádné poznámky k zobrazení';
   @override
   String get viewNoProject => 'Tato poznámka není v žádném projektu.';
   @override

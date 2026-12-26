@@ -940,6 +940,9 @@ final class AppStrings {
   static String get toolbarTools => _s.toolbarTools;
   static String get formatPanelOpen => _s.formatPanelOpen;
   static String get formatPanelBack => _s.formatPanelBack;
+  static String get formatPanelBody => _s.formatPanelBody;
+  static String get formatPanelImage => _s.formatPanelImage;
+  static String get formatPanelNoImage => _s.formatPanelNoImage;
   static String get editorToolsTitle => _s.editorToolsTitle;
   static String get toolCountListTitle => _s.toolCountListTitle;
   static String get toolCountListSubtitle => _s.toolCountListSubtitle;
@@ -3225,6 +3228,7 @@ final class AppStrings {
   static String get viewGroupHint => _s.viewGroupHint;
   static String get viewShowText => _s.viewShowText;
   static String get viewFix => _s.viewFix;
+  static String get formatPanelNoView => _s.formatPanelNoView;
   static String get viewNoProject => _s.viewNoProject;
   static String get projectTypesTitle => _s.projectTypesTitle;
   static String get projectTypesAbout => _s.projectTypesAbout;

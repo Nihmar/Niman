@@ -1846,6 +1846,13 @@ final class BosnianStrings extends Strings {
   @override
   String get formatPanelBack => 'Nazad na tastaturu';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Slika';
+  @override
+  String get formatPanelNoImage =>
+      'Izvan biblioteke nema mjesta u koje bi se slika kopirala';
+  @override
   String get editorToolsTitle => 'Alati uređivača';
   @override
   String get toolCountListTitle => 'Prebroj listu';
@@ -6810,6 +6817,8 @@ final class BosnianStrings extends Strings {
   String get viewShowText => 'Prikaži tekst u bilješci';
   @override
   String get viewFix => 'Ispravi u uređivaču';
+  @override
+  String get formatPanelNoView => 'Izvan biblioteke nema bilješki za prikaz';
   @override
   String get viewNoProject => 'Ova bilješka nije ni u jednom projektu.';
   @override

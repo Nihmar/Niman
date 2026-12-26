@@ -805,6 +805,11 @@ abstract base class Strings {
   // The format panel's button: closed, and open (#1413).
   String get formatPanelOpen;
   String get formatPanelBack;
+  // The panel's own, shorter words for Body and Insert image, and why the
+  // image cannot be put in a file outside a library.
+  String get formatPanelBody;
+  String get formatPanelImage;
+  String get formatPanelNoImage;
   String get editorToolsTitle;
   String get toolCountListTitle;
   String get toolCountListSubtitle;
@@ -3598,6 +3603,9 @@ abstract base class Strings {
   String get viewGroupHint;
   String get viewShowText;
   String get viewFix;
+
+  /// The view tile of the format panel, off outside a library.
+  String get formatPanelNoView;
   String get viewNoProject;
 
   /// The screen of the project types: their kinds of note and their fields

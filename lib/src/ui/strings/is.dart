@@ -1805,6 +1805,13 @@ final class IcelandicStrings extends Strings {
   @override
   String get formatPanelBack => 'Aftur í lyklaborðið';
   @override
+  String get formatPanelBody => 'Texti';
+  @override
+  String get formatPanelImage => 'Mynd';
+  @override
+  String get formatPanelNoImage =>
+      'Utan safns er enginn staður til að afrita myndina á';
+  @override
   String get editorToolsTitle => 'Verkfæri ritils';
   @override
   String get toolCountListTitle => 'Telja lista';
@@ -6764,6 +6771,9 @@ final class IcelandicStrings extends Strings {
   String get viewShowText => 'Sýna textann í minnispunktinum';
   @override
   String get viewFix => 'Laga með ritlinum';
+  @override
+  String get formatPanelNoView =>
+      'Utan safns eru engir minnispunktar til að sýna';
   @override
   String get viewNoProject => 'Þessi minnismiði er ekki í neinu verkefni.';
   @override

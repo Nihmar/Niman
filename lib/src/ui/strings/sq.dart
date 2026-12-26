@@ -1789,6 +1789,13 @@ final class AlbanianStrings extends Strings {
   @override
   String get formatPanelBack => 'Kthehu te tastiera';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Foto';
+  @override
+  String get formatPanelNoImage =>
+      'Jashtë një biblioteke nuk ka ku të kopjohet fotoja';
+  @override
   String get editorToolsTitle => 'Mjetet e redaktuesit';
   @override
   String get toolCountListTitle => 'Numëro një listë';
@@ -6786,6 +6793,9 @@ final class AlbanianStrings extends Strings {
   String get viewShowText => 'Shfaq tekstin në shënim';
   @override
   String get viewFix => 'Ndreqe me redaktuesin';
+  @override
+  String get formatPanelNoView =>
+      'Jashtë një biblioteke nuk ka shënime për të shfaqur';
   @override
   String get viewNoProject => 'Ky shënim nuk është në asnjë projekt.';
   @override

@@ -1797,6 +1797,13 @@ final class BasqueStrings extends Strings {
   @override
   String get formatPanelBack => 'Itzuli teklatura';
   @override
+  String get formatPanelBody => 'Testua';
+  @override
+  String get formatPanelImage => 'Irudia';
+  @override
+  String get formatPanelNoImage =>
+      'Liburutegitik kanpo ez dago irudia non kopiatu';
+  @override
   String get editorToolsTitle => 'Editorearen tresnak';
   @override
   String get toolCountListTitle => 'Zerrenda zenbatu';
@@ -6833,6 +6840,9 @@ final class BasqueStrings extends Strings {
   String get viewShowText => 'Erakutsi testua oharrean';
   @override
   String get viewFix => 'Zuzendu editorearekin';
+  @override
+  String get formatPanelNoView =>
+      'Liburutegi batetik kanpo ez dago erakusteko oharrik';
   @override
   String get viewNoProject => 'Ohar hau ez dago proiektu batean.';
   @override

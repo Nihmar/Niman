@@ -1597,6 +1597,12 @@ final class ChineseStrings extends Strings {
   @override
   String get formatPanelBack => '返回键盘';
   @override
+  String get formatPanelBody => '正文';
+  @override
+  String get formatPanelImage => '图片';
+  @override
+  String get formatPanelNoImage => '不属于任何资料库时，无处存放图片副本';
+  @override
   String get editorToolsTitle => '编辑器工具';
   @override
   String get toolCountListTitle => '统计列表';
@@ -6060,6 +6066,8 @@ final class ChineseStrings extends Strings {
   String get viewShowText => '在笔记中显示文本';
   @override
   String get viewFix => '用编辑器修正';
+  @override
+  String get formatPanelNoView => '资料库之外没有可显示的笔记';
   @override
   String get viewNoProject => '这篇笔记不在任何项目中。';
   @override

@@ -1850,6 +1850,13 @@ final class GreekStrings extends Strings {
   @override
   String get formatPanelBack => 'Επιστροφή στο πληκτρολόγιο';
   @override
+  String get formatPanelBody => 'Κείμενο';
+  @override
+  String get formatPanelImage => 'Εικόνα';
+  @override
+  String get formatPanelNoImage =>
+      'Εκτός βιβλιοθήκης δεν υπάρχει πού να αντιγραφεί η εικόνα';
+  @override
   String get editorToolsTitle => 'Εργαλεία επεξεργαστή';
   @override
   String get toolCountListTitle => 'Μέτρηση λίστας';
@@ -6963,6 +6970,9 @@ final class GreekStrings extends Strings {
   String get viewShowText => 'Εμφάνιση του κειμένου στη σημείωση';
   @override
   String get viewFix => 'Διόρθωση με τον επεξεργαστή';
+  @override
+  String get formatPanelNoView =>
+      'Εκτός βιβλιοθήκης δεν υπάρχουν σημειώσεις για εμφάνιση';
   @override
   String get viewNoProject => 'Αυτή η σημείωση δεν ανήκει σε κανένα έργο.';
   @override

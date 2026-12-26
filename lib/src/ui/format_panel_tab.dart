@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show VoidCallback;
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -12,21 +11,24 @@ import 'package:niman/src/ui/strings.dart';
 /// panel is the catalogue.
 enum FormatPanelTab {
   /// Marks on a run of text: nine tiles, three by three.
-  format(3, [
-    ToolbarItem.bold,
-    ToolbarItem.italic,
-    ToolbarItem.strikethrough,
-    ToolbarItem.underline,
-    ToolbarItem.highlight,
-    ToolbarItem.inlineCode,
-    ToolbarItem.superscript,
-    ToolbarItem.subscript,
-    ToolbarItem.inlineMath,
-  ]),
+  format(
+    (page: 3, short: 5, side: 3),
+    [
+      ToolbarItem.bold,
+      ToolbarItem.italic,
+      ToolbarItem.strikethrough,
+      ToolbarItem.underline,
+      ToolbarItem.highlight,
+      ToolbarItem.inlineCode,
+      ToolbarItem.superscript,
+      ToolbarItem.subscript,
+      ToolbarItem.inlineMath,
+    ],
+  ),
 
   /// What shapes a whole line: the heading strip, then six tiles.
   paragraph(
-    3,
+    (page: 3, short: 6, side: 2),
     [
       ToolbarItem.list,
       ToolbarItem.orderedList,
@@ -47,25 +49,30 @@ enum FormatPanelTab {
   ),
 
   /// What is put in the note: twelve tiles, four to a row.
-  insert(4, [
-    ToolbarItem.link,
-    ToolbarItem.image,
-    ToolbarItem.embedNote,
-    ToolbarItem.table,
-    ToolbarItem.columns,
-    ToolbarItem.diagram,
-    ToolbarItem.view,
-    ToolbarItem.eisenhower,
-    ToolbarItem.code,
-    ToolbarItem.mathBlock,
-    ToolbarItem.footnote,
-    ToolbarItem.rule,
-  ]);
+  insert(
+    (page: 4, short: 6, side: 3),
+    [
+      ToolbarItem.link,
+      ToolbarItem.image,
+      ToolbarItem.embedNote,
+      ToolbarItem.table,
+      ToolbarItem.columns,
+      ToolbarItem.diagram,
+      ToolbarItem.view,
+      ToolbarItem.eisenhower,
+      ToolbarItem.code,
+      ToolbarItem.mathBlock,
+      ToolbarItem.footnote,
+      ToolbarItem.rule,
+    ],
+  );
 
   new(this.columns, this.items, {this.strip = const <ToolbarItem>[]});
 
-  /// How many tiles a row of the tab holds.
-  final int columns;
+  /// How many tiles a row of the tab holds: on a page of its own, on one
+  /// that is wide and not tall (a phone on its side), and beside the other two
+  /// tabs (a tablet).
+  final ({int page, int short, int side}) columns;
 
   /// The tab's tiles, in order.
   final List<ToolbarItem> items;
@@ -77,19 +84,11 @@ enum FormatPanelTab {
   /// Every control of the tab, the strip first.
   Iterable<ToolbarItem> get controls => [...strip, ...items];
 
-  /// The tiles the note can run: those with an action in [actions]. The one
-  /// place a command the note cannot run — Image, in a file open on its own —
-  /// is left out of the panel and the popover.
-  List<ToolbarItem> itemsIn(Map<ToolbarItem, VoidCallback> actions) => [
-    for (final item in items)
-      if (actions.containsKey(item)) item,
-  ];
-
-  /// The strip's controls the note can run, as [itemsIn].
-  List<ToolbarItem> stripIn(Map<ToolbarItem, VoidCallback> actions) => [
-    for (final item in strip)
-      if (actions.containsKey(item)) item,
-  ];
+  /// Whether one of the tab's formats is in [active], which the tab says with
+  /// a dot. Body text does not count: a line is always at some level, and that
+  /// one is no format.
+  bool litBy(Set<ToolbarItem> active) =>
+      controls.any((item) => item != ToolbarItem.body && active.contains(item));
 
   /// The tab's name: the context menu's own.
   String get label => switch (this) {

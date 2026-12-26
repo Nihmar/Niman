@@ -1772,6 +1772,13 @@ final class EstonianStrings extends Strings {
   @override
   String get formatPanelBack => 'Tagasi klaviatuurile';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Pilt';
+  @override
+  String get formatPanelNoImage =>
+      'Väljaspool raamatukogu pole pilti kuhugi kopeerida';
+  @override
   String get editorToolsTitle => 'Redaktori tööriistad';
   @override
   String get toolCountListTitle => 'Loenda loend';
@@ -6678,6 +6685,8 @@ final class EstonianStrings extends Strings {
   String get viewShowText => 'Näita teksti märkmes';
   @override
   String get viewFix => 'Paranda redaktoris';
+  @override
+  String get formatPanelNoView => 'Väljaspool kogu pole märkmeid, mida näidata';
   @override
   String get viewNoProject => 'See märge ei ole üheski projektis.';
   @override

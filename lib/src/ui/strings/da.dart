@@ -1782,6 +1782,13 @@ final class DanishStrings extends Strings {
   @override
   String get formatPanelBack => 'Tilbage til tastaturet';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Billede';
+  @override
+  String get formatPanelNoImage =>
+      'Uden for et bibliotek er der ikke noget sted at kopiere billedet til';
+  @override
   String get editorToolsTitle => 'Editorværktøjer';
   @override
   String get toolCountListTitle => 'Tæl en liste';
@@ -6721,6 +6728,9 @@ final class DanishStrings extends Strings {
   String get viewShowText => 'Vis teksten i noten';
   @override
   String get viewFix => 'Ret med editoren';
+  @override
+  String get formatPanelNoView =>
+      'Uden for et bibliotek er der ingen noter at vise';
   @override
   String get viewNoProject => 'Denne note er ikke i et projekt.';
   @override

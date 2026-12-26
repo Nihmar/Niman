@@ -1756,6 +1756,13 @@ final class HindiStrings extends Strings {
   @override
   String get formatPanelBack => 'कीबोर्ड पर वापस';
   @override
+  String get formatPanelBody => 'पाठ';
+  @override
+  String get formatPanelImage => 'छवि';
+  @override
+  String get formatPanelNoImage =>
+      'लाइब्रेरी से बाहर छवि को कॉपी करने की कोई जगह नहीं है';
+  @override
   String get editorToolsTitle => 'संपादक उपकरण';
   @override
   String get toolCountListTitle => 'सूची गिनें';
@@ -6660,6 +6667,9 @@ final class HindiStrings extends Strings {
   String get viewShowText => 'नोट में टेक्स्ट दिखाएँ';
   @override
   String get viewFix => 'एडिटर से ठीक करें';
+  @override
+  String get formatPanelNoView =>
+      'लाइब्रेरी के बाहर दिखाने के लिए कोई नोट नहीं है';
   @override
   String get viewNoProject => 'यह नोट किसी प्रोजेक्ट में नहीं है।';
   @override

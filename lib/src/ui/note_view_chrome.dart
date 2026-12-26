@@ -17,8 +17,9 @@ import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/dock/dock_handle_reach.dart';
 import 'package:niman/src/ui/format_panel_button.dart';
+import 'package:niman/src/ui/format_panel_layout.dart';
 import 'package:niman/src/ui/format_panel_popover.dart';
-import 'package:niman/src/ui/format_panel_tabs.dart';
+import 'package:niman/src/ui/format_panel_tab_row.dart';
 import 'package:niman/src/ui/format_popover_state.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/note_format_panel_state.dart';
@@ -439,6 +440,35 @@ final class NoteToolbarBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final panel = this.panel;
+    if (panel == null) return _bar(context);
+    // The row is as wide as the panel under it, and holds the tabs exactly
+    // when the panel has pages: side by side, its sections have their names.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final layout = FormatPanelLayout.of(
+          context,
+          width: constraints.maxWidth,
+          height: panel.contentHeight,
+        );
+        return _bar(
+          context,
+          fill: !panel.isOpen
+              ? null
+              : layout == FormatPanelLayout.columns
+              ? const SizedBox.shrink()
+              : FormatPanelTabRow(
+                  current: panel.tab,
+                  position: panel.position,
+                  active: active,
+                  onSelected: panel.select,
+                ),
+        );
+      },
+    );
+  }
+
+  Widget _bar(BuildContext context, {Widget? fill}) {
+    final panel = this.panel;
     final popover = this.popover;
     return TourTarget(
       id: TourTargets.toolbar,
@@ -448,9 +478,7 @@ final class NoteToolbarBar extends StatelessWidget {
         padding: EdgeInsets.only(right: DockHandleReach.of(context)),
         child: EditorToolbar(
           dense: dense,
-          fill: panel == null || !panel.isOpen
-              ? null
-              : FormatPanelTabs(current: panel.tab, onSelected: panel.select),
+          fill: fill,
           pinned: popover != null
               ? FormatPanelPopover(
                   state: popover,

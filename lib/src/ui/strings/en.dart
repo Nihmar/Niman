@@ -1775,6 +1775,13 @@ final class EnglishStrings extends Strings {
   @override
   String get formatPanelBack => 'Back to the keyboard';
   @override
+  String get formatPanelBody => 'Body';
+  @override
+  String get formatPanelImage => 'Image';
+  @override
+  String get formatPanelNoImage =>
+      'Outside a library there is nowhere to copy the image to';
+  @override
   String get editorToolsTitle => 'Editor tools';
   @override
   String get toolCountListTitle => 'Count a list';
@@ -6673,6 +6680,9 @@ final class EnglishStrings extends Strings {
   String get viewShowText => 'Show the text in the note';
   @override
   String get viewFix => 'Fix with the editor';
+  @override
+  String get formatPanelNoView =>
+      'Outside a library there are no notes to show';
   @override
   String get viewNoProject => 'This note is in no project.';
   @override

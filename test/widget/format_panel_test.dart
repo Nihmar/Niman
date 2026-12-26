@@ -6,11 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
+import 'package:niman/src/editor/format_on.dart';
 import 'package:niman/src/editor/toolbar.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
+import 'package:niman/src/ui/format_panel_dot.dart';
+import 'package:niman/src/ui/format_panel_page.dart';
 import 'package:niman/src/ui/format_panel_tab.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_format_panel.dart';
@@ -18,14 +21,20 @@ import 'package:niman/src/ui/note_format_panel_state.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
+import 'package:niman/src/ui/strings.dart';
 
 const String _note = 'one two three\n';
 
 /// The window: a phone, one logical pixel per physical one.
 const Size _phone = Size(400, 800);
 
+/// The tests' font has square letters, twice as wide as a real one's: at half
+/// the size a label is about as wide as on a phone, for the tests of what fits.
+const double _narrowType = 0.5;
+
 NoteView _view({
   bool toolbarTop = false,
+  bool library = true,
   ToolbarLayout layout = ToolbarLayout.defaults,
 }) => NoteView(
   path: '/notes/a.md',
@@ -36,8 +45,8 @@ NoteView _view({
   ),
   toolbarTop: toolbarTop,
   services: NoteServices(
-    // A library to copy images into: the Image tile is there.
-    libraryRoot: '/notes',
+    // A library to copy images into: the Image tile runs.
+    libraryRoot: library ? '/notes' : null,
     readNote: (_) async => _note,
     writeNote: (_, _) async {},
   ),
@@ -123,9 +132,30 @@ final Finder _button = find.byKey(const Key('format-panel-button'));
 /// Taps [tab] in the row, as a thumb does.
 Future<void> _tab(WidgetTester tester, FormatPanelTab tab) async {
   await tester.tap(find.byKey(Key('format-panel-tab-${tab.name}')));
-  await tester.pump();
+  await tester.pumpAndSettle();
   expect(_panel(tester).tab, tab);
 }
+
+Finder _tile(ToolbarItem item) => find.byKey(Key('format-panel-${item.id}'));
+
+/// How much of [tab]'s page is below its foot, to scroll to.
+double _below(WidgetTester tester, FormatPanelTab tab) => tester
+    .state<ScrollableState>(
+      find.descendant(
+        of: find.byWidgetPredicate(
+          (widget) => widget is FormatPanelPage && widget.tab == tab,
+        ),
+        matching: find.byType(Scrollable),
+      ),
+    )
+    .position
+    .maxScrollExtent;
+
+/// Where the pages are, in tabs.
+double _at(WidgetTester tester) => _panel(tester).position.value;
+
+/// The pages, that a finger turns.
+final Finder _pages = find.byKey(const Key('format-panel-pages'));
 
 /// Where the toolbar row is: what must not move.
 double _rowTop(WidgetTester tester) =>
@@ -339,17 +369,15 @@ void main() {
     expect(_surface(tester).focusNode.hasFocus, isTrue);
     expect(_panel(tester).isOpen, isTrue);
 
-    await tester.tap(find.byKey(const Key('format-panel-tab-paragraph')));
-    await tester.pump();
-    expect(find.byKey(const Key('format-panel-list')), findsOne);
-    expect(find.byKey(const Key('format-panel-bold')), findsNothing);
+    await _tab(tester, FormatPanelTab.paragraph);
+    expect(_tile(ToolbarItem.list).hitTestable(), findsOne);
+    expect(_tile(ToolbarItem.bold).hitTestable(), findsNothing);
     final tile = tester.getSize(find.byKey(const Key('format-panel-list')));
     expect(tile.height, greaterThanOrEqualTo(48));
   });
 
-  testWidgets('a format on at the caret is a filled tile and says so', (
-    tester,
-  ) async {
+  testWidgets('a format on at the caret is a tinted, outlined tile and says '
+      'so', (tester) async {
     final handle = tester.ensureSemantics();
     _recordTextInput();
     await _pump(tester, inset: 300);
@@ -357,8 +385,7 @@ void main() {
     await tester.tap(_button);
     await tester.pump();
     await _setInset(tester, 0);
-    await tester.tap(find.byKey(const Key('format-panel-tab-paragraph')));
-    await tester.pump();
+    await _tab(tester, FormatPanelTab.paragraph);
     final list = find.byKey(const Key('format-panel-list'));
     Tristate toggled() =>
         tester.getSemantics(list).getSemanticsData().flagsCollection.isToggled;
@@ -368,13 +395,14 @@ void main() {
     await tester.pump();
 
     expect(toggled(), Tristate.isTrue);
+    final material = tester.widget<Material>(
+      find.descendant(of: list, matching: find.byType(Material)),
+    );
+    final scheme = ThemeData().colorScheme;
+    expect(material.color, formatOnFill(scheme));
     expect(
-      tester
-          .widget<Material>(
-            find.descendant(of: list, matching: find.byType(Material)),
-          )
-          .color,
-      ThemeData().colorScheme.primaryContainer,
+      (material.shape! as RoundedRectangleBorder).side,
+      BorderSide(color: scheme.primary, width: 2),
     );
     handle.dispose();
   });
@@ -455,7 +483,7 @@ void main() {
   testWidgets('a tile of the Format tab wraps the selection, and so does '
       'embed a note', (tester) async {
     _recordTextInput();
-    await _pump(tester, inset: 300);
+    await _pump(tester, inset: 300, textScale: _narrowType);
     await _openPanel(tester);
 
     await tester.tap(find.byKey(const Key('format-panel-inline_math')));
@@ -487,28 +515,28 @@ void main() {
     expect(_surface(tester).selection.extent, 3);
   });
 
-  testWidgets('the Insert tab holds its tiles, and a block insert runs', (
-    tester,
-  ) async {
-    _recordTextInput();
-    await _pump(tester, inset: 300);
-    await _openPanel(tester);
-    await _tab(tester, FormatPanelTab.insert);
-    for (final item in FormatPanelTab.insert.items) {
-      expect(
-        find.byKey(Key('format-panel-${item.id}')),
-        // There is no library here to make a view of.
-        item == ToolbarItem.view ? findsNothing : findsOne,
-        reason: item.id,
-      );
-    }
+  testWidgets(
+    'the Insert tab holds its twelve tiles, and a block insert runs',
+    (tester) async {
+      _recordTextInput();
+      await _pump(tester, inset: 300, textScale: _narrowType);
+      await _openPanel(tester);
+      await _tab(tester, FormatPanelTab.insert);
+      for (final item in FormatPanelTab.insert.items) {
+        expect(
+          find.byKey(Key('format-panel-${item.id}')),
+          findsOne,
+          reason: item.id,
+        );
+      }
 
-    await tester.tap(find.byKey(const Key('format-panel-rule')));
-    await tester.pump();
+      await tester.tap(find.byKey(const Key('format-panel-rule')));
+      await tester.pump();
 
-    expect(_surface(tester).widget.buffer.text, contains('---'));
-    expect(_panel(tester).isOpen, isTrue);
-  });
+      expect(_surface(tester).widget.buffer.text, contains('---'));
+      expect(_panel(tester).isOpen, isTrue);
+    },
+  );
 
   testWidgets("the heading strip lights the caret's level, and a tap sets "
       'it', (tester) async {
@@ -563,20 +591,18 @@ void main() {
   testWidgets('every tab fits a 412 x 915 phone with a 300 dp panel without '
       'scrolling', (tester) async {
     _recordTextInput();
-    await _pump(tester, inset: 300, size: const Size(412, 915));
+    await _pump(
+      tester,
+      inset: 300,
+      textScale: _narrowType,
+      size: const Size(412, 915),
+    );
     await _openPanel(tester);
     expect(_panel(tester).height, 300);
     for (final tab in FormatPanelTab.values) {
       await _tab(tester, tab);
-      final scrollable = tester.state<ScrollableState>(
-        find.descendant(
-          of: find.byKey(const Key('format-panel')),
-          matching: find.byType(Scrollable),
-        ),
-      );
-      expect(scrollable.position.maxScrollExtent, 0, reason: tab.name);
+      expect(_below(tester, tab), 0, reason: tab.name);
       for (final item in tab.controls) {
-        if (item == ToolbarItem.view) continue;
         expect(
           tester.getRect(find.byKey(Key('format-panel-${item.id}'))).bottom,
           lessThanOrEqualTo(
@@ -595,13 +621,7 @@ void main() {
     await _pump(tester, inset: 300, textScale: 2, size: const Size(412, 915));
     await _openPanel(tester);
     await _tab(tester, FormatPanelTab.insert);
-    final scrollable = tester.state<ScrollableState>(
-      find.descendant(
-        of: find.byKey(const Key('format-panel')),
-        matching: find.byType(Scrollable),
-      ),
-    );
-    expect(scrollable.position.maxScrollExtent, greaterThan(0));
+    expect(_below(tester, FormatPanelTab.insert), greaterThan(0));
     expect(tester.takeException(), isNull);
   });
 
@@ -655,7 +675,7 @@ void main() {
     await _pump(tester, inset: 300, size: const Size(360, 780));
     await _openPanel(tester);
     // Formato, Paragrafo, Inserisci.
-    expect(find.text('Paragrafo'), findsOne);
+    expect(find.text('Paragrafo').hitTestable(), findsOne);
 
     final rects = {
       for (final tab in FormatPanelTab.values)
@@ -668,7 +688,7 @@ void main() {
     final widths = {for (final rect in rects.values) rect.width.round()};
     expect(widths, hasLength(1), reason: 'equal shares');
     expect(
-      tester.getRect(find.text('Paragrafo')).width,
+      tester.getRect(find.text('Paragrafo').hitTestable()).width,
       lessThanOrEqualTo(rects[FormatPanelTab.paragraph]!.width),
       reason: 'the label is scaled to its share',
     );
@@ -698,5 +718,194 @@ void main() {
     toggle();
     await tester.pump();
     expect(_panel(tester).isOpen, isFalse);
+  });
+
+  testWidgets('a swipe turns to the next section, the tabs with it, and the '
+      'editor keeps its focus', (tester) async {
+    _recordTextInput();
+    await _pump(tester, inset: 300);
+    await _openPanel(tester);
+    await tester.pumpAndSettle();
+    expect(_at(tester), 0);
+
+    // Under the finger the pages are half way, and the tab is still the first.
+    final finger = await tester.startGesture(tester.getCenter(_pages));
+    await finger.moveBy(const Offset(-30, 0));
+    await finger.moveBy(const Offset(-150, 0));
+    await tester.pump();
+    expect(_at(tester), inExclusiveRange(0.2, 0.8));
+    expect(_panel(tester).tab, FormatPanelTab.format);
+    await finger.moveBy(const Offset(-60, 0));
+    await finger.up();
+    await tester.pumpAndSettle();
+    expect(_at(tester), 1);
+    expect(_panel(tester).tab, FormatPanelTab.paragraph);
+    expect(_tile(ToolbarItem.list).hitTestable(), findsOne);
+
+    // A flick is one section, however hard.
+    await tester.fling(_pages, const Offset(60, 0), 4000);
+    await tester.pumpAndSettle();
+    expect(_panel(tester).tab, FormatPanelTab.format);
+    // Before the first there is nothing, and it does not go round.
+    await tester.fling(_pages, const Offset(200, 0), 2000);
+    await tester.pumpAndSettle();
+    expect(_at(tester), 0);
+    expect(_panel(tester).tab, FormatPanelTab.format);
+
+    expect(_surface(tester).focusNode.hasFocus, isTrue);
+    expect(_panel(tester).isOpen, isTrue);
+  });
+
+  testWidgets("the next section's edge shows, and a tap on it turns to it "
+      'without running what is there', (tester) async {
+    _recordTextInput();
+    await _pump(tester, inset: 300);
+    await _openPanel(tester);
+    await tester.pumpAndSettle();
+    final panel = tester.getRect(find.byKey(const Key('format-panel')));
+    final next = tester.getRect(_tile(ToolbarItem.body));
+    expect(next.left, lessThan(panel.right - 16));
+
+    await tester.tapAt(Offset(panel.right - 6, next.center.dy));
+    await tester.pumpAndSettle();
+
+    expect(_panel(tester).tab, FormatPanelTab.paragraph);
+    expect(_surface(tester).widget.buffer.text, _note);
+  });
+
+  testWidgets('with reduced motion a tab brings its section at once', (
+    tester,
+  ) async {
+    _recordTextInput();
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await _pump(tester, inset: 300);
+    await _openPanel(tester);
+    await tester.tap(find.byKey(const Key('format-panel-tab-insert')));
+    await tester.pump();
+    expect(_at(tester), 2);
+  });
+
+  testWidgets("a drag from the screen's edge is the system's, and turns "
+      'nothing', (tester) async {
+    _recordTextInput();
+    tester.view.systemGestureInsets = const FakeViewPadding(
+      left: 24,
+      right: 24,
+    );
+    await _pump(tester, inset: 300);
+    await _openPanel(tester);
+    await _tab(tester, FormatPanelTab.paragraph);
+    final panel = tester.getRect(find.byKey(const Key('format-panel')));
+
+    await tester.dragFrom(
+      Offset(panel.left + 4, panel.center.dy),
+      const Offset(300, 0),
+    );
+    await tester.pumpAndSettle();
+    expect(_at(tester), 1);
+
+    await tester.dragFrom(
+      Offset(panel.left + 40, panel.center.dy),
+      const Offset(300, 0),
+    );
+    await tester.pumpAndSettle();
+    expect(_at(tester), 0);
+  });
+
+  testWidgets('a section with a format on has a dot on its tab, body text '
+      'aside', (tester) async {
+    _recordTextInput();
+    await _pump(tester, inset: 300);
+    await _openPanel(tester);
+    bool lit(FormatPanelTab tab) => tester
+        .widget<FormatPanelDot>(
+          find.descendant(
+            of: find.byKey(Key('format-panel-tab-${tab.name}')),
+            matching: find.byType(FormatPanelDot),
+          ),
+        )
+        .lit;
+    expect(FormatPanelTab.values.where(lit), isEmpty);
+
+    await tester.tap(_tile(ToolbarItem.bold));
+    await tester.pump();
+    expect(FormatPanelTab.values.where(lit), [FormatPanelTab.format]);
+
+    await _tab(tester, FormatPanelTab.paragraph);
+    await tester.tap(_tile(ToolbarItem.heading2));
+    await tester.pump();
+    expect(lit(FormatPanelTab.paragraph), isTrue);
+  });
+
+  testWidgets('outside a library Image keeps its place, greyed, and says '
+      'why', (tester) async {
+    final handle = tester.ensureSemantics();
+    _recordTextInput();
+    await _pump(tester, inset: 300, view: _view(library: false));
+    await _openPanel(tester);
+    await _tab(tester, FormatPanelTab.insert);
+    final image = _tile(ToolbarItem.image);
+    expect(
+      tester.getSemantics(image).getSemanticsData().flagsCollection.isEnabled,
+      Tristate.isFalse,
+    );
+    // Second in its row, as ever.
+    expect(
+      tester.getTopLeft(image).dx,
+      greaterThan(tester.getTopLeft(_tile(ToolbarItem.link)).dx),
+    );
+
+    await tester.tap(image);
+    await tester.pump();
+    expect(find.text(AppStrings.formatPanelNoImage), findsOne);
+    await tester.tap(_tile(ToolbarItem.view));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.formatPanelNoView), findsOne);
+    expect(_surface(tester).widget.buffer.text, _note);
+    expect(_panel(tester).isOpen, isTrue);
+    handle.dispose();
+  });
+
+  testWidgets("the panel's button stands where the pilcrow stood", (
+    tester,
+  ) async {
+    _recordTextInput();
+    // The faults this holds off showed on a phone on its side most of all.
+    await _pump(tester, inset: 200, size: const Size(844, 390));
+    await _focus(tester);
+    final closed = tester.getRect(_button);
+    await tester.tap(_button);
+    await tester.pump();
+    expect(tester.getRect(_button), closed);
+    final tab = tester.getRect(
+      find.byKey(const Key('format-panel-tab-insert')),
+    );
+    expect(closed.left - tab.right, lessThan(16), reason: 'no empty room');
+  });
+
+  testWidgets('a panel wide enough has the three sections side by side, '
+      'and no tabs', (tester) async {
+    _recordTextInput();
+    await _pump(
+      tester,
+      inset: 340,
+      textScale: _narrowType,
+      size: const Size(1000, 1200),
+    );
+    await _openPanel(tester);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('format-panel-tab-format')), findsNothing);
+    expect(_pages, findsNothing);
+    for (final tab in FormatPanelTab.values) {
+      expect(find.text(tab.label), findsOne);
+      for (final item in tab.controls) {
+        expect(_tile(item).hitTestable(), findsOne, reason: item.id);
+      }
+    }
+    await tester.tap(_tile(ToolbarItem.rule));
+    await tester.pump();
+    expect(_surface(tester).widget.buffer.text, contains('---'));
   });
 }

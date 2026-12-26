@@ -1795,6 +1795,13 @@ final class GalicianStrings extends Strings {
   @override
   String get formatPanelBack => 'Volver ao teclado';
   @override
+  String get formatPanelBody => 'Texto';
+  @override
+  String get formatPanelImage => 'Imaxe';
+  @override
+  String get formatPanelNoImage =>
+      'Fóra dunha biblioteca non hai onde copiar a imaxe';
+  @override
   String get editorToolsTitle => 'Ferramentas do editor';
   @override
   String get toolCountListTitle => 'Contar unha lista';
@@ -6798,6 +6805,9 @@ final class GalicianStrings extends Strings {
   String get viewShowText => 'Mostrar o texto na nota';
   @override
   String get viewFix => 'Corrixir co editor';
+  @override
+  String get formatPanelNoView =>
+      'Fóra dunha biblioteca non hai notas que mostrar';
   @override
   String get viewNoProject => 'Esta nota non está en ningún proxecto.';
   @override

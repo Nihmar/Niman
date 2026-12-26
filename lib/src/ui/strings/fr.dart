@@ -1852,6 +1852,13 @@ final class FrenchStrings extends Strings {
   @override
   String get formatPanelBack => 'Retour au clavier';
   @override
+  String get formatPanelBody => 'Texte';
+  @override
+  String get formatPanelImage => 'Image';
+  @override
+  String get formatPanelNoImage =>
+      'Hors d’une bibliothèque, il n’y a nulle part où copier l’image';
+  @override
   String get editorToolsTitle => "Outils de l'éditeur";
   @override
   String get toolCountListTitle => 'Compter une liste';
@@ -6954,6 +6961,9 @@ final class FrenchStrings extends Strings {
   String get viewShowText => 'Montrer le texte dans la note';
   @override
   String get viewFix => "Corriger avec l'éditeur";
+  @override
+  String get formatPanelNoView =>
+      "Hors d'une bibliothèque, il n'y a pas de notes à montrer";
   @override
   String get viewNoProject => "Cette note n'est dans aucun projet.";
   @override

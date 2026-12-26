@@ -1806,6 +1806,12 @@ final class SlovenianStrings extends Strings {
   @override
   String get formatPanelBack => 'Nazaj na tipkovnico';
   @override
+  String get formatPanelBody => 'Besedilo';
+  @override
+  String get formatPanelImage => 'Slika';
+  @override
+  String get formatPanelNoImage => 'Zunaj knjižnice ni kam kopirati slike';
+  @override
   String get editorToolsTitle => 'Orodja urejevalnika';
   @override
   String get toolCountListTitle => 'Preštej seznam';
@@ -6769,6 +6775,8 @@ final class SlovenianStrings extends Strings {
   String get viewShowText => 'Pokaži besedilo v zapisku';
   @override
   String get viewFix => 'Popravi v urejevalniku';
+  @override
+  String get formatPanelNoView => 'Zunaj knjižnice ni zapiskov za prikaz';
   @override
   String get viewNoProject => 'Ta zapisek ni v nobenem projektu.';
   @override

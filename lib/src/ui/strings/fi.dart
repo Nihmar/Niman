@@ -1792,6 +1792,13 @@ final class FinnishStrings extends Strings {
   @override
   String get formatPanelBack => 'Takaisin näppäimistöön';
   @override
+  String get formatPanelBody => 'Teksti';
+  @override
+  String get formatPanelImage => 'Kuva';
+  @override
+  String get formatPanelNoImage =>
+      'Kirjaston ulkopuolella kuvaa ei voi kopioida mihinkään';
+  @override
   String get editorToolsTitle => 'Editorin työkalut';
   @override
   String get toolCountListTitle => 'Laske lista';
@@ -6786,6 +6793,9 @@ final class FinnishStrings extends Strings {
   String get viewShowText => 'Näytä teksti muistiinpanossa';
   @override
   String get viewFix => 'Korjaa muokkaimella';
+  @override
+  String get formatPanelNoView =>
+      'Kirjaston ulkopuolella ei ole näytettäviä muistiinpanoja';
   @override
   String get viewNoProject => 'Tämä muistiinpano ei ole missään projektissa.';
   @override

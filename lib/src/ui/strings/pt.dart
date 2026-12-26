@@ -1807,6 +1807,13 @@ final class PortugueseStrings extends Strings {
   @override
   String get formatPanelBack => 'Voltar ao teclado';
   @override
+  String get formatPanelBody => 'Texto';
+  @override
+  String get formatPanelImage => 'Imagem';
+  @override
+  String get formatPanelNoImage =>
+      'Fora de uma biblioteca não há para onde copiar a imagem';
+  @override
   String get editorToolsTitle => 'Ferramentas do editor';
   @override
   String get toolCountListTitle => 'Contar uma lista';
@@ -6802,6 +6809,9 @@ final class PortugueseStrings extends Strings {
   String get viewShowText => 'Mostrar o texto na nota';
   @override
   String get viewFix => 'Corrigir com o editor';
+  @override
+  String get formatPanelNoView =>
+      'Fora de uma biblioteca não há notas para mostrar';
   @override
   String get viewNoProject => 'Esta nota não está em nenhum projeto.';
   @override

@@ -1824,6 +1824,14 @@ final class DutchStrings extends Strings {
   @override
   String get formatPanelBack => 'Terug naar het toetsenbord';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Afbeelding';
+  @override
+  String get formatPanelNoImage =>
+      'Buiten een bibliotheek is er geen plek om de afbeelding naartoe te '
+      'kopiëren';
+  @override
   String get editorToolsTitle => 'Editorgereedschap';
   @override
   String get toolCountListTitle => 'Lijst tellen';
@@ -6848,6 +6856,9 @@ final class DutchStrings extends Strings {
   String get viewShowText => 'Tekst in de notitie tonen';
   @override
   String get viewFix => 'Herstellen met de editor';
+  @override
+  String get formatPanelNoView =>
+      'Buiten een bibliotheek zijn er geen notities om te tonen';
   @override
   String get viewNoProject => 'Deze notitie zit in geen project.';
   @override

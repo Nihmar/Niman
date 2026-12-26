@@ -1801,6 +1801,13 @@ final class BulgarianStrings extends Strings {
   @override
   String get formatPanelBack => 'Обратно към клавиатурата';
   @override
+  String get formatPanelBody => 'Текст';
+  @override
+  String get formatPanelImage => 'Изображение';
+  @override
+  String get formatPanelNoImage =>
+      'Извън библиотека няма къде да се копира изображението';
+  @override
   String get editorToolsTitle => 'Инструменти на редактора';
   @override
   String get toolCountListTitle => 'Преброй списък';
@@ -6776,6 +6783,8 @@ final class BulgarianStrings extends Strings {
   String get viewShowText => 'Показване на текста в бележката';
   @override
   String get viewFix => 'Поправяне с редактора';
+  @override
+  String get formatPanelNoView => 'Извън библиотека няма бележки за показване';
   @override
   String get viewNoProject => 'Тази бележка не е в никой проект.';
   @override

@@ -1811,6 +1811,13 @@ final class MacedonianStrings extends Strings {
   @override
   String get formatPanelBack => 'Назад на тастатурата';
   @override
+  String get formatPanelBody => 'Текст';
+  @override
+  String get formatPanelImage => 'Слика';
+  @override
+  String get formatPanelNoImage =>
+      'Надвор од библиотека нема каде да се копира сликата';
+  @override
   String get editorToolsTitle => 'Алатки на уредувачот';
   @override
   String get toolCountListTitle => 'Изброј список';
@@ -6796,6 +6803,9 @@ final class MacedonianStrings extends Strings {
   String get viewShowText => 'Прикажи го текстот во белешката';
   @override
   String get viewFix => 'Поправи со уредувачот';
+  @override
+  String get formatPanelNoView =>
+      'Надвор од библиотека нема белешки за прикажување';
   @override
   String get viewNoProject => 'Оваа белешка не е во ниеден проект.';
   @override

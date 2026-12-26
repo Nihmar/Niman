@@ -1742,6 +1742,13 @@ final class TurkishStrings extends Strings {
   @override
   String get formatPanelBack => 'Klavyeye dön';
   @override
+  String get formatPanelBody => 'Metin';
+  @override
+  String get formatPanelImage => 'Görsel';
+  @override
+  String get formatPanelNoImage =>
+      'Kitaplık dışında görselin kopyalanacağı bir yer yok';
+  @override
   String get editorToolsTitle => 'Düzenleyici araçları';
   @override
   String get toolCountListTitle => 'Listeyi say';
@@ -6671,6 +6678,8 @@ final class TurkishStrings extends Strings {
   String get viewShowText => 'Metni notta göster';
   @override
   String get viewFix => 'Düzenleyiciyle düzelt';
+  @override
+  String get formatPanelNoView => 'Kitaplık dışında gösterilecek not yok';
   @override
   String get viewNoProject => 'Bu not hiçbir projede değil.';
   @override

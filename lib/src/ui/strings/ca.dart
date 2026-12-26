@@ -1806,6 +1806,13 @@ final class CatalanStrings extends Strings {
   @override
   String get formatPanelBack => 'Torna al teclat';
   @override
+  String get formatPanelBody => 'Text';
+  @override
+  String get formatPanelImage => 'Imatge';
+  @override
+  String get formatPanelNoImage =>
+      'Fora d’una biblioteca no hi ha on copiar la imatge';
+  @override
   String get editorToolsTitle => "Eines de l'editor";
   @override
   String get toolCountListTitle => 'Compta una llista';
@@ -6852,6 +6859,9 @@ final class CatalanStrings extends Strings {
   String get viewShowText => 'Mostra el text a la nota';
   @override
   String get viewFix => "Corregeix amb l'editor";
+  @override
+  String get formatPanelNoView =>
+      "Fora d'una biblioteca no hi ha notes per mostrar";
   @override
   String get viewNoProject => 'Aquesta nota no és a cap projecte.';
   @override

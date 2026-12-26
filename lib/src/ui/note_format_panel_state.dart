@@ -66,6 +66,11 @@ final class NoteFormatPanelState extends ChangeNotifier {
   FormatPanelTab get tab => _tab;
   FormatPanelTab _tab = FormatPanelTab.format;
 
+  /// Where the pages of the tabs are, in tabs: 0 the first, 0.5 half way to
+  /// the second. The pages say it as they move, under a finger or on their way
+  /// to [tab], and the tabs' pill follows.
+  final ValueNotifier<double> position = ValueNotifier(0);
+
   /// The keyboard's inset now, in logical pixels.
   double get inset => _inset;
   double _inset = 0;
@@ -232,6 +237,7 @@ final class NoteFormatPanelState extends ChangeNotifier {
   void dispose() {
     _focus.removeListener(_onFocus);
     _timer?.cancel();
+    position.dispose();
     super.dispose();
   }
 }

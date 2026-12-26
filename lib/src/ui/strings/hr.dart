@@ -1854,6 +1854,13 @@ final class CroatianStrings extends Strings {
   @override
   String get formatPanelBack => 'Natrag na tipkovnicu';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Slika';
+  @override
+  String get formatPanelNoImage =>
+      'Izvan knjižnice nema mjesta na koje bi se slika kopirala';
+  @override
   String get editorToolsTitle => 'Alati uređivača';
   @override
   String get toolCountListTitle => 'Prebroji popis';
@@ -6824,6 +6831,8 @@ final class CroatianStrings extends Strings {
   String get viewShowText => 'Prikaži tekst u bilješci';
   @override
   String get viewFix => 'Ispravi u uređivaču';
+  @override
+  String get formatPanelNoView => 'Izvan knjižnice nema bilješki za prikaz';
   @override
   String get viewNoProject => 'Ova bilješka nije ni u jednom projektu.';
   @override

@@ -1617,6 +1617,12 @@ final class JapaneseStrings extends Strings {
   @override
   String get formatPanelBack => 'キーボードに戻る';
   @override
+  String get formatPanelBody => '本文';
+  @override
+  String get formatPanelImage => '画像';
+  @override
+  String get formatPanelNoImage => 'ライブラリ外では画像のコピー先がありません';
+  @override
   String get editorToolsTitle => 'エディタのツール';
   @override
   String get toolCountListTitle => 'リストを集計';
@@ -6180,6 +6186,8 @@ final class JapaneseStrings extends Strings {
   String get viewShowText => 'ノート内のテキストを表示';
   @override
   String get viewFix => 'エディターで直す';
+  @override
+  String get formatPanelNoView => 'ライブラリの外には表示するノートがありません';
   @override
   String get viewNoProject => 'このノートはどのプロジェクトにも入っていません。';
   @override

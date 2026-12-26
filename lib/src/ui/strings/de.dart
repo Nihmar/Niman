@@ -1832,6 +1832,14 @@ final class GermanStrings extends Strings {
   @override
   String get formatPanelBack => 'Zurück zur Tastatur';
   @override
+  String get formatPanelBody => 'Text';
+  @override
+  String get formatPanelImage => 'Bild';
+  @override
+  String get formatPanelNoImage =>
+      'Außerhalb einer Bibliothek gibt es keinen Ort, an den das Bild '
+      'kopiert werden kann';
+  @override
   String get editorToolsTitle => 'Editor-Werkzeuge';
   @override
   String get toolCountListTitle => 'Liste zählen';
@@ -6897,6 +6905,9 @@ final class GermanStrings extends Strings {
   String get viewShowText => 'Text in der Notiz zeigen';
   @override
   String get viewFix => 'Mit dem Editor beheben';
+  @override
+  String get formatPanelNoView =>
+      'Außerhalb einer Bibliothek gibt es keine Notizen zu zeigen';
   @override
   String get viewNoProject => 'Diese Notiz gehört zu keinem Projekt.';
   @override

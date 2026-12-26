@@ -1774,6 +1774,13 @@ final class HungarianStrings extends Strings {
   @override
   String get formatPanelBack => 'Vissza a billentyűzethez';
   @override
+  String get formatPanelBody => 'Szöveg';
+  @override
+  String get formatPanelImage => 'Kép';
+  @override
+  String get formatPanelNoImage =>
+      'Könyvtáron kívül nincs hová másolni a képet';
+  @override
   String get editorToolsTitle => 'Szerkesztő eszközei';
   @override
   String get toolCountListTitle => 'Lista megszámlálása';
@@ -6766,6 +6773,9 @@ final class HungarianStrings extends Strings {
   String get viewShowText => 'A szöveg megjelenítése a jegyzetben';
   @override
   String get viewFix => 'Javítás a szerkesztővel';
+  @override
+  String get formatPanelNoView =>
+      'Könyvtáron kívül nincs megjeleníthető jegyzet';
   @override
   String get viewNoProject => 'Ez a jegyzet egyik projektben sincs.';
   @override

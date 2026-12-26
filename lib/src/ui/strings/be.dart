@@ -1842,6 +1842,13 @@ final class BelarusianStrings extends Strings {
   @override
   String get formatPanelBack => 'Назад да клавіятуры';
   @override
+  String get formatPanelBody => 'Тэкст';
+  @override
+  String get formatPanelImage => 'Выява';
+  @override
+  String get formatPanelNoImage =>
+      'Па-за бібліятэкай няма куды скапіяваць выяву';
+  @override
   String get editorToolsTitle => 'Інструменты рэдактара';
   @override
   String get toolCountListTitle => 'Падлічыць спіс';
@@ -6823,6 +6830,9 @@ final class BelarusianStrings extends Strings {
   String get viewShowText => 'Паказаць тэкст у нататцы';
   @override
   String get viewFix => 'Выправіць у рэдактары';
+  @override
+  String get formatPanelNoView =>
+      'Па-за бібліятэкай няма нататак, якія можна паказаць';
   @override
   String get viewNoProject => 'Гэтая нататка не ўваходзіць ні ў адзін праект.';
   @override
