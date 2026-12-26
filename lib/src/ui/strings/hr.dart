@@ -1853,6 +1853,13 @@ final class CroatianStrings extends Strings {
   @override
   String get formatPanelBack => 'Natrag na tipkovnicu';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Slika';
+  @override
+  String get formatPanelNoImage =>
+      'Izvan knjižnice nema mjesta na koje bi se slika kopirala';
+  @override
   String get editorToolsTitle => 'Alati uređivača';
   @override
   String get toolCountListTitle => 'Prebroji popis';

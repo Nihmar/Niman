@@ -1755,6 +1755,13 @@ final class HindiStrings extends Strings {
   @override
   String get formatPanelBack => 'कीबोर्ड पर वापस';
   @override
+  String get formatPanelBody => 'पाठ';
+  @override
+  String get formatPanelImage => 'छवि';
+  @override
+  String get formatPanelNoImage =>
+      'लाइब्रेरी से बाहर छवि को कॉपी करने की कोई जगह नहीं है';
+  @override
   String get editorToolsTitle => 'संपादक उपकरण';
   @override
   String get toolCountListTitle => 'सूची गिनें';

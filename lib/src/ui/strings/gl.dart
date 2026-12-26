@@ -1794,6 +1794,13 @@ final class GalicianStrings extends Strings {
   @override
   String get formatPanelBack => 'Volver ao teclado';
   @override
+  String get formatPanelBody => 'Texto';
+  @override
+  String get formatPanelImage => 'Imaxe';
+  @override
+  String get formatPanelNoImage =>
+      'Fóra dunha biblioteca non hai onde copiar a imaxe';
+  @override
   String get editorToolsTitle => 'Ferramentas do editor';
   @override
   String get toolCountListTitle => 'Contar unha lista';

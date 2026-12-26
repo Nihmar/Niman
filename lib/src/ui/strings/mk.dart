@@ -1810,6 +1810,13 @@ final class MacedonianStrings extends Strings {
   @override
   String get formatPanelBack => 'Назад на тастатурата';
   @override
+  String get formatPanelBody => 'Текст';
+  @override
+  String get formatPanelImage => 'Слика';
+  @override
+  String get formatPanelNoImage =>
+      'Надвор од библиотека нема каде да се копира сликата';
+  @override
   String get editorToolsTitle => 'Алатки на уредувачот';
   @override
   String get toolCountListTitle => 'Изброј список';

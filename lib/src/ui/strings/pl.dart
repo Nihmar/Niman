@@ -1864,6 +1864,13 @@ final class PolishStrings extends Strings {
   @override
   String get formatPanelBack => 'Wróć do klawiatury';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Obraz';
+  @override
+  String get formatPanelNoImage =>
+      'Poza biblioteką nie ma dokąd skopiować obrazu';
+  @override
   String get editorToolsTitle => 'Narzędzia edytora';
   @override
   String get toolCountListTitle => 'Policz listę';

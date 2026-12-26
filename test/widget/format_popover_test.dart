@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/editor/format_on.dart';
 import 'package:niman/src/editor/toolbar.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
@@ -162,7 +163,7 @@ void main() {
             ),
           )
           .color,
-      ThemeData().colorScheme.primaryContainer,
+      formatOnFill(ThemeData().colorScheme),
     );
     // And the paragraphs' tab has the heading strip.
     await tester.tap(find.byKey(const Key('format-panel-tab-paragraph')));

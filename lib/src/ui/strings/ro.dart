@@ -1842,6 +1842,13 @@ final class RomanianStrings extends Strings {
   @override
   String get formatPanelBack => 'Înapoi la tastatură';
   @override
+  String get formatPanelBody => 'Text';
+  @override
+  String get formatPanelImage => 'Imagine';
+  @override
+  String get formatPanelNoImage =>
+      'În afara unei biblioteci nu există unde să fie copiată imaginea';
+  @override
   String get editorToolsTitle => 'Instrumentele editorului';
   @override
   String get toolCountListTitle => 'Numără o listă';

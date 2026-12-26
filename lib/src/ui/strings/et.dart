@@ -1771,6 +1771,13 @@ final class EstonianStrings extends Strings {
   @override
   String get formatPanelBack => 'Tagasi klaviatuurile';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Pilt';
+  @override
+  String get formatPanelNoImage =>
+      'Väljaspool raamatukogu pole pilti kuhugi kopeerida';
+  @override
   String get editorToolsTitle => 'Redaktori tööriistad';
   @override
   String get toolCountListTitle => 'Loenda loend';

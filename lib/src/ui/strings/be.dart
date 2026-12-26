@@ -1841,6 +1841,13 @@ final class BelarusianStrings extends Strings {
   @override
   String get formatPanelBack => 'Назад да клавіятуры';
   @override
+  String get formatPanelBody => 'Тэкст';
+  @override
+  String get formatPanelImage => 'Выява';
+  @override
+  String get formatPanelNoImage =>
+      'Па-за бібліятэкай няма куды скапіяваць выяву';
+  @override
   String get editorToolsTitle => 'Інструменты рэдактара';
   @override
   String get toolCountListTitle => 'Падлічыць спіс';

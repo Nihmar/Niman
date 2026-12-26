@@ -11,7 +11,8 @@ bulleted list, so the panel shows what "on" looks like — Bold and Bulleted
 list lit, the heading row on Body. Where a mockup and the app disagree, the
 app is what ships.
 
-Three directions were drawn; **B** was chosen (2026-12-03).
+Three directions were drawn; **B** was chosen (2026-12-03). The panel that
+shipped from it was drawn again on 2026-12-26: see [Pages](#pages-2026-12-26).
 
 | Direction | Screens |
 |---|---|
@@ -127,3 +128,25 @@ None left; the next step is the spike on devices (#1413).
   tab**, which then holds every insert the context menu has: eleven tiles,
   still without scrolling at the default text size. B-3 was drawn with the
   first eight.
+
+## Pages (2026-12-26)
+
+B was hard to read on a phone: the lit state was a fill 1.16 : 1 off its
+ground, the tabs were squeezed by empty room between redo and them, and on a
+phone on its side a page scrolled in two. Decided:
+
+- **The sections are pages** a finger turns, the tabs staying as they are. The
+  neighbour's edge is in sight (24 dp at the ends, 14 on both sides of the
+  middle one). One swipe is one section; it does not go round. The tabs' pill
+  is where the pages are, not where they are going.
+- **The system's gesture strips are left to it**: a drag from the screen's edge
+  is Back. A tap on the edge of the next page turns to it and runs nothing.
+- **On** is an accent tint and a 2 dp accent line, on the panel, the toolbar
+  and the popover. The text keeps its colour, so it reads in every palette.
+- **A command the note cannot run keeps its place**, greyed, and says why:
+  Image outside a library. The toolbar and the context menu still leave it out.
+- **A tab has a dot** while something of its section is on and another one
+  shows. Body does not count: a line is always at some level.
+- **A panel 720 dp wide and 260 tall** or more has the three sections side by
+  side, without tabs — but not at a large text size, which keeps the pages.
+- **The code block has an icon of its own**: it was inline code's.

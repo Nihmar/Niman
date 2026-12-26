@@ -75,6 +75,14 @@ Future<void> _openParagraph(WidgetTester tester, {required bool dense}) async {
 
 Finder _cell(ToolbarItem item) => find.byKey(Key('format-panel-${item.id}'));
 
+/// Scrolls the page [cell] is on, up or down, until it shows. The pages
+/// themselves stay: they are turned, not scrolled to a tile.
+Future<void> _scrollTo(WidgetTester tester, Finder cell) async {
+  await Scrollable.of(tester.element(cell)).position
+      .ensureVisible(tester.renderObject(cell));
+  await tester.pumpAndSettle();
+}
+
 final List<ToolbarItem> _strip = FormatPanelTab.paragraph.strip;
 
 void main() {
@@ -124,16 +132,13 @@ void main() {
     await _pump(tester, scale: 1.6);
     await _openParagraph(tester, dense: false);
     for (final item in _strip) {
-      await tester.ensureVisible(_cell(item));
-      await tester.pumpAndSettle();
+      await _scrollTo(tester, _cell(item));
       expect(_cell(item).hitTestable(), findsOne, reason: item.id);
     }
     // The tiles under the strip are there to scroll to as well.
     for (final item in FormatPanelTab.paragraph.items) {
       final tile = _cell(item);
-      if (tile.evaluate().isEmpty) continue;
-      await tester.ensureVisible(tile);
-      await tester.pumpAndSettle();
+      await _scrollTo(tester, tile);
       expect(tile.hitTestable(), findsOne, reason: item.id);
     }
     expect(tester.takeException(), isNull);
@@ -161,9 +166,7 @@ void main() {
       await tester.pumpAndSettle();
       for (final item in tab.controls) {
         final cell = _cell(item);
-        if (cell.evaluate().isEmpty) continue;
-        await tester.ensureVisible(cell);
-        await tester.pumpAndSettle();
+        await _scrollTo(tester, cell);
         expect(cell.hitTestable(), findsOne, reason: '${tab.name} ${item.id}');
       }
     }

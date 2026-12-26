@@ -1845,6 +1845,13 @@ final class BosnianStrings extends Strings {
   @override
   String get formatPanelBack => 'Nazad na tastaturu';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Slika';
+  @override
+  String get formatPanelNoImage =>
+      'Izvan biblioteke nema mjesta u koje bi se slika kopirala';
+  @override
   String get editorToolsTitle => 'Alati uređivača';
   @override
   String get toolCountListTitle => 'Prebroj listu';

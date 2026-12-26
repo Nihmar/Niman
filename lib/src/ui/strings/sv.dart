@@ -1798,6 +1798,13 @@ final class SwedishStrings extends Strings {
   @override
   String get formatPanelBack => 'Tillbaka till tangentbordet';
   @override
+  String get formatPanelBody => 'Text';
+  @override
+  String get formatPanelImage => 'Bild';
+  @override
+  String get formatPanelNoImage =>
+      'Utanför ett bibliotek finns det ingenstans att kopiera bilden till';
+  @override
   String get editorToolsTitle => 'Redigerarverktyg';
   @override
   String get toolCountListTitle => 'Räkna en lista';

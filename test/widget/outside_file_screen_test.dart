@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/editor/editor_only.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
+import 'package:niman/src/ui/format_panel_tile.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -377,7 +378,12 @@ void main() {
     expect(popover, findsOne);
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
-  testWidgets('the Insert tab of the phone panel has no Image tile, there is '
+  /// Whether the panel's Image can be run: greyed, it keeps its place.
+  bool imageRuns(WidgetTester tester) => tester
+      .widget<FormatPanelTile>(find.byKey(const Key('format-panel-image')))
+      .enabled;
+
+  testWidgets('the Insert tab of the phone panel has Image greyed, there is '
       'no library to copy it into (#1413)', (tester) async {
     await pump(tester, text('draft.md', 'alpha beta'));
     surface(tester).focusNode.requestFocus();
@@ -386,15 +392,15 @@ void main() {
     await tester.pump();
 
     await tester.tap(find.byKey(const Key('format-panel-tab-insert')));
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('format-panel-link')), findsOne);
     expect(find.byKey(const Key('format-panel-table')), findsOne);
-    expect(find.byKey(const Key('format-panel-image')), findsNothing);
+    expect(imageRuns(tester), isFalse);
   });
 
-  testWidgets('the Insert tab of the desktop popover has no Image tile '
-      'either', (tester) async {
+  testWidgets('the Insert tab of the desktop popover has Image greyed '
+      'too, and a click says why', (tester) async {
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -407,6 +413,11 @@ void main() {
 
     expect(find.byKey(const Key('format-panel-link')), findsOne);
     expect(find.byKey(const Key('format-panel-table')), findsOne);
-    expect(find.byKey(const Key('format-panel-image')), findsNothing);
+    expect(imageRuns(tester), isFalse);
+
+    await tester.tap(find.byKey(const Key('format-panel-image')));
+    await tester.pump();
+    expect(find.text(AppStrings.formatPanelNoImage), findsOne);
+    expect(surface(tester).widget.buffer.text, 'alpha beta');
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 }

@@ -1805,6 +1805,12 @@ final class SlovenianStrings extends Strings {
   @override
   String get formatPanelBack => 'Nazaj na tipkovnico';
   @override
+  String get formatPanelBody => 'Besedilo';
+  @override
+  String get formatPanelImage => 'Slika';
+  @override
+  String get formatPanelNoImage => 'Zunaj knjižnice ni kam kopirati slike';
+  @override
   String get editorToolsTitle => 'Orodja urejevalnika';
   @override
   String get toolCountListTitle => 'Preštej seznam';

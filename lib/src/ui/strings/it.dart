@@ -1818,6 +1818,13 @@ final class ItalianStrings extends Strings {
   @override
   String get formatPanelBack => 'Torna alla tastiera';
   @override
+  String get formatPanelBody => 'Testo';
+  @override
+  String get formatPanelImage => 'Immagine';
+  @override
+  String get formatPanelNoImage =>
+      'Fuori da una libreria non c’è dove copiare l’immagine';
+  @override
   String get editorToolsTitle => "Strumenti dell'editor";
   @override
   String get toolCountListTitle => 'Conta una lista';

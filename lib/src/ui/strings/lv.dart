@@ -1771,6 +1771,12 @@ final class LatvianStrings extends Strings {
   @override
   String get formatPanelBack => 'Atpakaļ uz tastatūru';
   @override
+  String get formatPanelBody => 'Teksts';
+  @override
+  String get formatPanelImage => 'Attēls';
+  @override
+  String get formatPanelNoImage => 'Ārpus bibliotēkas nav kur kopēt attēlu';
+  @override
   String get editorToolsTitle => 'Redaktora rīki';
   @override
   String get toolCountListTitle => 'Saskaitīt sarakstu';

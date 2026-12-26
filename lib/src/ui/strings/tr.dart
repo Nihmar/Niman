@@ -1741,6 +1741,13 @@ final class TurkishStrings extends Strings {
   @override
   String get formatPanelBack => 'Klavyeye dön';
   @override
+  String get formatPanelBody => 'Metin';
+  @override
+  String get formatPanelImage => 'Görsel';
+  @override
+  String get formatPanelNoImage =>
+      'Kitaplık dışında görselin kopyalanacağı bir yer yok';
+  @override
   String get editorToolsTitle => 'Düzenleyici araçları';
   @override
   String get toolCountListTitle => 'Listeyi say';

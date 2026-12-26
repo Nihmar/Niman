@@ -939,6 +939,9 @@ final class AppStrings {
   static String get toolbarTools => _s.toolbarTools;
   static String get formatPanelOpen => _s.formatPanelOpen;
   static String get formatPanelBack => _s.formatPanelBack;
+  static String get formatPanelBody => _s.formatPanelBody;
+  static String get formatPanelImage => _s.formatPanelImage;
+  static String get formatPanelNoImage => _s.formatPanelNoImage;
   static String get editorToolsTitle => _s.editorToolsTitle;
   static String get toolCountListTitle => _s.toolCountListTitle;
   static String get toolCountListSubtitle => _s.toolCountListSubtitle;

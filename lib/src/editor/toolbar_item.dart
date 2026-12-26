@@ -47,7 +47,7 @@ enum ToolbarItem {
   embedNote('embed_note', 'toolbar-embed-note', Icons.sticky_note_2_outlined),
 
   /// A fenced code block (the inline code is [inlineCode]).
-  code('code', 'toolbar-code', Icons.code),
+  code('code', 'toolbar-code', Icons.data_object_outlined),
 
   /// Pick an image, copy it into the library, link it.
   image('image', 'insert-image', Icons.add_photo_alternate_outlined),
@@ -220,6 +220,15 @@ enum ToolbarItem {
     ToolbarItem.outdent => AppStrings.toolbarOutdent,
     ToolbarItem.indent => AppStrings.toolbarIndent,
     ToolbarItem.tools => AppStrings.toolbarTools,
+  };
+
+  /// The button's name on the format panel, where the tab it stands on or the
+  /// row it is in says the rest: short enough for a tile. A screen reader is
+  /// told the whole [label].
+  String get panelLabel => switch (this) {
+    ToolbarItem.body => AppStrings.formatPanelBody,
+    ToolbarItem.image => AppStrings.formatPanelImage,
+    _ => headingLevel == null ? label : 'H$headingLevel',
   };
 
   /// What kind of button it is, for the dividers the desktop's dense

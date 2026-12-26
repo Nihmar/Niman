@@ -1806,6 +1806,13 @@ final class PortugueseStrings extends Strings {
   @override
   String get formatPanelBack => 'Voltar ao teclado';
   @override
+  String get formatPanelBody => 'Texto';
+  @override
+  String get formatPanelImage => 'Imagem';
+  @override
+  String get formatPanelNoImage =>
+      'Fora de uma biblioteca não há para onde copiar a imagem';
+  @override
   String get editorToolsTitle => 'Ferramentas do editor';
   @override
   String get toolCountListTitle => 'Contar uma lista';

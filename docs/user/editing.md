@@ -1174,7 +1174,7 @@ split one, a hardware keyboard — the panel opens at a default height, about
 four tenths of the window. On a tablet the tree stays out of the way while the
 panel is up, as it does with the keyboard.
 
-The panel has three tabs, which follow the groups of the context menu:
+The panel has three sections, which follow the groups of the context menu:
 
 - **Format** — bold, italic, strikethrough, underline, highlight, inline code,
   superscript, subscript and inline math (`$…$`);
@@ -1182,20 +1182,35 @@ The panel has three tabs, which follow the groups of the context menu:
   the bulleted, numbered and checkbox lists, the quote, outdent and indent;
 - **Insert** — link, image, **embed a note** (`![[…]]`), table, columns, the
   diagram picker, Eisenhower matrix, code block, math block, footnote and
-  horizontal rule: every insert the context menu has. A file open outside a
-  library has no Image, in the panel, the toolbar and the context menu alike:
-  there is nowhere to copy the picture to.
+  horizontal rule: every insert the context menu has. In a file open outside
+  a library there is nowhere to copy a picture to: Image keeps its place in the
+  panel, greyed, and a tap on it says why; the toolbar and the context menu
+  leave it out.
 
-What is on at the caret is filled, as on the toolbar: the bold word's tile,
-the line's heading level. A tile works on the selection, or the caret, as the
+On a phone the sections are pages, turned by a **swipe** to the left or the
+right: the edge of the next one shows beside the one you are on, one swipe is
+one section, and past the first and the last there is nothing. The three tabs
+in the toolbar row do the same with a tap, and their pill moves with your
+finger. A swipe that starts at the very edge of the screen, where the system
+has its own Back gesture, is Back and turns nothing. On a phone on its side the
+tiles stand in fewer, longer rows, so nothing scrolls there either. A tablet
+with the room for it shows the three sections **side by side**, each under its
+name, with no tabs and nothing to swipe.
+
+What is on at the caret is tinted with the accent colour and has an accent
+line around it, the same in the panel and on the toolbar: the bold word's tile,
+the line's heading level. A tab with something on in its section, while you are
+on another, has a small dot; body text does not count. A tile works on the selection, or the caret, as the
 toolbar button does, and never takes the focus from the note. While the panel
 is open the toolbar row above it keeps **Undo** and **Redo**, shows the three
-tabs where its buttons were, and ends with the same button drawn as a
-keyboard on a filled pill: it brings the keyboard back, and so does a tap in
+tabs where its buttons were, and ends with the same button, in the same place,
+drawn as a keyboard on a filled pill: it brings the keyboard back, and so does a tap in
 the note. **Back** closes the panel first and leaves the note on the next
-press. At a large text size the panel never clips: the heading strip wraps
-(Body on a row, H1 to H6 in two rows of three) where its labels no longer
-fit one row, and a page that is taller than the panel scrolls.
+press. At a large text size the panel never clips: a tile has its label beside
+the icon, two to a row, the heading strip wraps (Body on a row, H1 to H6 in two
+rows of three) where its labels no longer fit one row, and a page that is
+taller than the panel scrolls up and down, fading at its foot while there is
+more.
 
 The toolbar row is 48 dp tall on a phone and a tablet, in every state. Its
 quick actions are the ones you pick: **Settings → Editor → Editor toolbar**

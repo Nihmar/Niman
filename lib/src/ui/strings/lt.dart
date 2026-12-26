@@ -1821,6 +1821,13 @@ final class LithuanianStrings extends Strings {
   @override
   String get formatPanelBack => 'Atgal į klaviatūrą';
   @override
+  String get formatPanelBody => 'Tekstas';
+  @override
+  String get formatPanelImage => 'Vaizdas';
+  @override
+  String get formatPanelNoImage =>
+      'Už bibliotekos ribų nėra kur nukopijuoti vaizdo';
+  @override
   String get editorToolsTitle => 'Redaktoriaus įrankiai';
   @override
   String get toolCountListTitle => 'Suskaičiuoti sąrašą';

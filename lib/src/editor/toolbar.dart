@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/editor/format_on.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 
@@ -248,24 +249,31 @@ final class EditorToolbar extends StatelessWidget {
                     canRequestFocus: false,
                     child: Padding(
                       padding: _margin,
-                      child: Container(
-                        padding: _pad,
+                      // The line is drawn inside the pill and takes no room:
+                      // a format switched on moves nothing.
+                      child: DecoratedBox(
                         decoration: button.active
                             ? BoxDecoration(
-                                color: theme.colorScheme.primaryContainer,
+                                color: formatOnFill(theme.colorScheme),
+                                border: Border.fromBorderSide(
+                                  formatOnSide(theme.colorScheme),
+                                ),
                                 borderRadius: BorderRadius.circular(
                                   dense ? 6 : 10,
                                 ),
                               )
-                            : null,
-                        child: Icon(
-                          button.icon,
-                          size: _iconSize,
-                          color: !button.enabled
-                              ? theme.disabledColor
-                              : button.active
-                              ? theme.colorScheme.onPrimaryContainer
-                              : null,
+                            : const BoxDecoration(),
+                        child: Padding(
+                          padding: _pad,
+                          child: Icon(
+                            button.icon,
+                            size: _iconSize,
+                            color: !button.enabled
+                                ? theme.disabledColor
+                                : button.active
+                                ? theme.colorScheme.onSurface
+                                : null,
+                          ),
                         ),
                       ),
                     ),
@@ -303,9 +311,9 @@ final class EditorToolbar extends StatelessWidget {
               // a menu row says "on" with.
               style: button.active
                   ? MenuItemButton.styleFrom(
-                      backgroundColor: theme.colorScheme.primaryContainer,
-                      foregroundColor: theme.colorScheme.onPrimaryContainer,
-                      iconColor: theme.colorScheme.onPrimaryContainer,
+                      backgroundColor: formatOnFill(theme.colorScheme),
+                      foregroundColor: theme.colorScheme.onSurface,
+                      iconColor: theme.colorScheme.onSurface,
                     )
                   : null,
               leadingIcon: Icon(button.icon, size: theme.menuIconSize),

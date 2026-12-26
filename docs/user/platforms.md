@@ -98,11 +98,12 @@ overflow of the toolbar over a selection once there is something to undo (#1336)
 keyboard has them there and nowhere else.
 
 The format panel ([editing](editing.md#the-format-panel)) is on every
-platform, with the same three tabs — Format, Paragraph, Insert — and the same
-commands, and only its shape follows the surface. Where a soft keyboard is, on
+platform, with the same three sections — Format, Paragraph, Insert — and the
+same commands, and only its shape follows the surface. Where a soft keyboard is, on
 Android and iOS, a phone or a tablet, the panel takes the keyboard's place at
 the keyboard's last height, from the **¶** button at the end of the toolbar
-row; where a pointer is, on Linux, Windows and macOS, it is a popover under
+row, its sections turned by a swipe or, on a tablet with the room, side by
+side; where a pointer is, on Linux, Windows and macOS, it is a popover under
 that button, opened by `Ctrl+.` too (`⌃.` on a Mac). A tablet with a hardware
 keyboard, or Samsung DeX, has no keyboard height to copy and opens the panel at
 a default one. The tablet's tree stays aside while the panel is up, as it does
