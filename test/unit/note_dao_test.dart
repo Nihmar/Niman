@@ -89,6 +89,51 @@ void main() {
     expect((await dao.folders()).map((n) => n.path), ['a', 'a0', 'ab']);
   });
 
+  test('a folder of more rows than one read takes is there whole', () async {
+    final big = await add('big', isDir: true);
+    await db.batch((batch) {
+      for (var i = 0; i < 2500; i++) {
+        final name = 'n${i.toString().padLeft(4, '0')}';
+        for (final isDir in [true, false]) {
+          final file = isDir ? name : '$name.md';
+          batch.insert(
+            db.notes,
+            NotesCompanion.insert(
+              path: 'big/$file',
+              parent: big,
+              name: file,
+              nameKey: nameSortKey(file),
+              isDir: isDir,
+              size: i,
+              modified: DateTime(2026),
+              created: DateTime(2026),
+            ),
+          );
+        }
+      }
+    });
+    String name(int i) => 'big/n${i.toString().padLeft(4, '0')}';
+    final up = [for (var i = 0; i < 2500; i++) name(i)];
+    expect(await dao.filePathsUnder('big'), [for (final it in up) '$it.md']);
+    expect(await dao.filePathsUnder(''), hasLength(2504));
+    expect((await dao.folders()).map((note) => note.path), [
+      'a',
+      'a0',
+      'ab',
+      'big',
+      ...up,
+    ]);
+    expect((await dao.children(big)).map((note) => note.path), [
+      ...up,
+      for (final it in up) '$it.md',
+    ]);
+    final bySize = await dao.children(big, sort: TreeSort.sizeDesc);
+    expect(bySize.map((note) => note.path), [
+      ...up.reversed,
+      for (final it in up.reversed) '$it.md',
+    ]);
+  });
+
   test('children and the top level read the materialized rows', () async {
     final top = await dao.topLevel();
     // Directories first, then by name.

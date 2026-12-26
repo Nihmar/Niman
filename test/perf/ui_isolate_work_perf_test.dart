@@ -11,10 +11,13 @@
 // ignore_for_file: avoid_print
 import 'dart:io';
 
+import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/calendar/calendar_event_draft.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/core/recurrence/recurrence_dates.dart';
+import 'package:niman/src/db/dao.dart';
+import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/markdown/note_framing.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/todo/calendar_reminders.dart';
@@ -193,5 +196,29 @@ void main() {
       written = NoteFraming.plain.encode(slice.text).length;
     });
     expect(written, greaterThan(500000));
+  });
+
+  test('a folder of twenty thousand notes is read for its grid', () async {
+    final dir = await Directory.systemTemp.createTemp('niman_folder_perf_');
+    addTearDown(() => dir.delete(recursive: true));
+    final db = IndexDatabase(
+      NativeDatabase.createInBackground(File(p.join(dir.path, 'index.db'))),
+    );
+    addTearDown(db.close);
+    await db.customStatement(
+      'WITH RECURSIVE n(i) AS '
+      '(SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 19999) '
+      'INSERT INTO notes (path, parent, name, name_key, is_dir, size, '
+      "modified, created) SELECT 'Big/Note ' || i || '.md', 1, "
+      "'Note ' || i || '.md', 'note ' || i || '.md', 0, 100, "
+      '1577836800 + i, 1577836800 FROM n',
+    );
+    final dao = NoteDao(db);
+    await _heldStall('the notes of a folder', 12, () async {
+      expect(await dao.children(1), hasLength(20000));
+    });
+    await _heldStall('the paths under a folder', 12, () async {
+      expect(await dao.filePathsUnder('Big'), hasLength(20000));
+    });
   });
 }
