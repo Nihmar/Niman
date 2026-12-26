@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 46">
+<path d="M0 2Q50 15 100 2Q150 15 200 2" fill="none" stroke="var(--cord)" stroke-width="1.4"/>
+<g data-motion="drop"><path fill="#d8a56b" d="M2.5 4.34375H22.5L12.5 28.84375Z"/></g>
+<path d="M37.5 8.09375V17.09375" stroke="var(--cord)"/>
+<g data-motion="drop" data-delay="0.08"><g><path fill="#f0c868" d="M37.5 16.1L39.9 21.8L46.1 22.3L41.4 26.3L42.8 32.4L37.5 29.1L32.2 32.4L33.6 26.3L28.9 22.3L35.1 21.8Z"/></g></g>
+<g data-motion="drop" data-delay="0.16"><path fill="#c8503c" d="M52.5 7.59375H72.5L62.5 32.09375Z"/></g>
+<path d="M87.5 4.84375V13.84375" stroke="var(--cord)"/>
+<g data-motion="drop" data-delay="0.24"><g><path fill="#587cd3" d="M87.5 12.8L89.9 18.6L96.1 19.1L91.4 23.1L92.8 29.1L87.5 25.9L82.2 29.1L83.6 23.1L78.9 19.1L85.1 18.6Z"/></g></g>
+<g data-motion="drop" data-delay="0.32"><path fill="#d8a56b" d="M102.5 4.34375H122.5L112.5 28.84375Z"/></g>
+<path d="M137.5 8.09375V17.09375" stroke="var(--cord)"/>
+<g data-motion="drop" data-delay="0.4"><g><path fill="#f0c868" d="M137.5 16.1L139.9 21.8L146.1 22.3L141.4 26.3L142.8 32.4L137.5 29.1L132.2 32.4L133.6 26.3L128.9 22.3L135.1 21.8Z"/></g></g>
+<g data-motion="drop" data-delay="0.48"><path fill="#c8503c" d="M152.5 7.59375H172.5L162.5 32.09375Z"/></g>
+<path d="M187.5 4.84375V13.84375" stroke="var(--cord)"/>
+<g data-motion="drop" data-delay="0.56"><g><path fill="#587cd3" d="M187.5 12.8L189.9 18.6L196.1 19.1L191.4 23.1L192.8 29.1L187.5 25.9L182.2 29.1L183.6 23.1L178.9 19.1L185.1 18.6Z"/></g></g>
+</svg>

@@ -561,6 +561,16 @@ final class FakeLibrarySession
   Future<void> setPinnedCommands(String json) async =>
       pinnedCommandsJson = json;
 
+  /// The holiday decorations' choices as stored: off, so that no test has a
+  /// Home that changes with the day it runs on.
+  String? holidaysJson = '{"shown":false}';
+
+  @override
+  Future<String?> get holidays async => holidaysJson;
+
+  @override
+  Future<void> setHolidays(String json) async => holidaysJson = json;
+
   /// What the workspace slot last kept (#23).
   Workspace workspace = Workspace.empty;
 

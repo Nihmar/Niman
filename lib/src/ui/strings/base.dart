@@ -10,6 +10,8 @@ library;
 // the implementations in `ui/strings/<locale>.dart` answer them.
 // ignore_for_file: public_member_api_docs
 
+import 'package:niman/src/holidays/holiday.dart';
+
 /// Every user-visible label, in the language of one implementation.
 ///
 /// Implementations live in `ui/strings/<locale>.dart`, one class per
@@ -1952,6 +1954,18 @@ abstract base class Strings {
   String get movedToTrash;
   String get movedMessage;
   String treeMarkedCount(int count);
+  String get holidaysTitle;
+  String get holidaysShownTitle;
+  String get holidaysShownSubtitle;
+  String get holidaysMotionTitle;
+  String get holidaysMotionSubtitle;
+  String get holidaysDaysTitle;
+  String get holidaysDaysSubtitle;
+  String holidaysDaysValue(int on, int all);
+  String get holidaysForEveryone;
+  String get holidaysForLanguage;
+  String get holidaysOthers;
+  String holidayName(Holiday holiday);
   String get treeBoxesTitle;
   String get treeBoxesSubtitle;
   String get selectRowAction;

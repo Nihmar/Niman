@@ -424,6 +424,20 @@ final class AppSettingsRepo {
     );
   }
 
+  /// The holiday decorations' choices, or null for none made.
+  Future<String?> holidays() async {
+    final rows = await _db.select(_db.appSettings).get();
+    return rows.isEmpty ? null : rows.first.holidays;
+  }
+
+  /// Keeps [json] as the holiday decorations' choices.
+  Future<void> setHolidays(String json) async {
+    await _ensureRow();
+    await (_db.update(_db.appSettings)..where((t) => t.id.equals(1))).write(
+      AppSettingsCompanion(holidays: Value(json)),
+    );
+  }
+
   /// The first-run state in one read (#266): whether the welcome deck was
   /// seen, the Markdown answer text (`none`/`some`/`fluent`, null while
   /// never asked), whether the tour was seen, where it stopped, and

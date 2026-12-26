@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class AlbanianStrings extends Strings {
@@ -3570,6 +3571,47 @@ final class AlbanianStrings extends Strings {
   String get movedMessage => 'U zhvendos';
   @override
   String treeMarkedCount(int count) => 'Të zgjedhura: $count';
+  @override
+  String get holidaysTitle => 'Festat';
+  @override
+  String get holidaysShownTitle => 'Zbukurime festash';
+  @override
+  String get holidaysShownSubtitle =>
+      'Një vizatim te Kreu në ditët e festave, kurrë te shënimet';
+  @override
+  String get holidaysMotionTitle => 'Animacion';
+  @override
+  String get holidaysMotionSubtitle =>
+      'Një herë në ditë, më pak se tri sekonda';
+  @override
+  String get holidaysDaysTitle => 'Ditët';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Në fillim ato të gjuhës sate, për t’i zgjedhur një nga një';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on nga $all';
+  @override
+  String get holidaysForEveryone => 'Për të gjithë';
+  @override
+  String get holidaysForLanguage => 'Për gjuhën tënde';
+  @override
+  String get holidaysOthers => 'Të tjera';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Viti i Ri',
+    Holiday.valentine => 'Shën Valentini',
+    Holiday.easter => 'Pashkët',
+    Holiday.bookDay => 'Dita e Librit',
+    Holiday.halloween => 'Halloween',
+    Holiday.christmas => 'Krishtlindjet',
+    Holiday.epiphany => 'Ujët e Bekuar',
+    Holiday.lunarNewYear => 'Viti i Ri Hënor',
+    Holiday.carnival => 'Karnavalet',
+    Holiday.firstMarch => 'Një marsi (Mărțișor)',
+    Holiday.midsummer => 'Mesi i verës',
+    Holiday.diwali => 'Diwali',
+    Holiday.saintNicholas => 'Shën Nikolla',
+  };
   @override
   String get treeBoxesTitle => 'Kutitë e zgjedhjes gjithmonë të dukshme';
   @override

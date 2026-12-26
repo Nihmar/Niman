@@ -24,6 +24,7 @@ import 'package:niman/src/transcription/open_audio_notes.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/capture/capture_services.dart';
 import 'package:niman/src/ui/close_to_tray.dart';
+import 'package:niman/src/ui/holidays/holiday_decorations.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/kinds/audio_transcript_writer.dart';
 import 'package:niman/src/ui/open_library.dart';
@@ -110,6 +111,8 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
     AppKeyMap.current.value = KeyMap.fromJson(await session.appSettings.keyMap);
     // And the commands pinned in its palette (#208).
     await PinnedCommands.load(session);
+    // And the holiday decorations: nothing is decorated before.
+    await HolidayDecorations.load(session.appSettings);
     // Whether the window's × hides Niman to the tray (#209): the tray is
     // the desktops', so nowhere else hides. On a Mac it always does, to the
     // Dock, with no setting (decision 11 of docs/records/apple-platforms.md).

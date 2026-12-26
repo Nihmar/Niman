@@ -209,6 +209,8 @@ flutter:
     - assets/branding/
     # The welcome deck's drawings, made from docs/design/welcome/drawings/.
     - assets/welcome/
+    # The holiday decorations of the Home (lib/src/holidays/).
+    - assets/holidays/
     - CHANGELOG.md
     # Literata's license travels with the font (SIL OFL 1.1).
     - assets/fonts/literata/OFL.txt

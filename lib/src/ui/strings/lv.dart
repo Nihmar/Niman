@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class LatvianStrings extends Strings {
@@ -3519,6 +3520,46 @@ final class LatvianStrings extends Strings {
   String get movedMessage => 'Pārvietots';
   @override
   String treeMarkedCount(int count) => 'Atlasīti: $count';
+  @override
+  String get holidaysTitle => 'Svētki';
+  @override
+  String get holidaysShownTitle => 'Svētku rotājumi';
+  @override
+  String get holidaysShownSubtitle =>
+      'Zīmējums sākumlapā svētku dienās, nekad piezīmēs';
+  @override
+  String get holidaysMotionTitle => 'Animācija';
+  @override
+  String get holidaysMotionSubtitle => 'Reizi dienā, mazāk par trim sekundēm';
+  @override
+  String get holidaysDaysTitle => 'Dienas';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Sākumā tavas valodas svētki, izvēlami pa vienam';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on no $all';
+  @override
+  String get holidaysForEveryone => 'Visiem';
+  @override
+  String get holidaysForLanguage => 'Tavai valodai';
+  @override
+  String get holidaysOthers => 'Citi';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Jaunais gads',
+    Holiday.valentine => 'Valentīna diena',
+    Holiday.easter => 'Lieldienas',
+    Holiday.bookDay => 'Grāmatu diena',
+    Holiday.halloween => 'Helovīns',
+    Holiday.christmas => 'Ziemassvētki',
+    Holiday.epiphany => 'Zvaigznes diena',
+    Holiday.lunarNewYear => 'Mēness Jaunais gads',
+    Holiday.carnival => 'Karnevāls',
+    Holiday.firstMarch => 'Pirmais marts (Mărțișor)',
+    Holiday.midsummer => 'Līgo un Jāņi',
+    Holiday.diwali => 'Divali',
+    Holiday.saintNicholas => 'Svētā Nikolaja diena',
+  };
   @override
   String get treeBoxesTitle => 'Izvēles rūtiņas vienmēr redzamas';
   @override

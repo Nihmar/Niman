@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class BulgarianStrings extends Strings {
@@ -3580,6 +3581,46 @@ final class BulgarianStrings extends Strings {
   String get movedMessage => 'Преместено';
   @override
   String treeMarkedCount(int count) => 'Избрани: $count';
+  @override
+  String get holidaysTitle => 'Празници';
+  @override
+  String get holidaysShownTitle => 'Празнична украса';
+  @override
+  String get holidaysShownSubtitle =>
+      'Рисунка на началния екран в празнични дни, никога в бележките';
+  @override
+  String get holidaysMotionTitle => 'Анимация';
+  @override
+  String get holidaysMotionSubtitle => 'Веднъж дневно, под три секунди';
+  @override
+  String get holidaysDaysTitle => 'Дни';
+  @override
+  String get holidaysDaysSubtitle =>
+      'В началото тези на твоя език, избират се един по един';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on от $all';
+  @override
+  String get holidaysForEveryone => 'За всички';
+  @override
+  String get holidaysForLanguage => 'За твоя език';
+  @override
+  String get holidaysOthers => 'Други';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Нова година',
+    Holiday.valentine => 'Свети Валентин',
+    Holiday.easter => 'Великден',
+    Holiday.bookDay => 'Ден на книгата',
+    Holiday.halloween => 'Хелоуин',
+    Holiday.christmas => 'Коледа',
+    Holiday.epiphany => 'Богоявление',
+    Holiday.lunarNewYear => 'Лунна Нова година',
+    Holiday.carnival => 'Карнавал',
+    Holiday.firstMarch => 'Баба Марта',
+    Holiday.midsummer => 'Еньовден',
+    Holiday.diwali => 'Дивали',
+    Holiday.saintNicholas => 'Никулден',
+  };
   @override
   String get treeBoxesTitle => 'Квадратчета винаги видими';
   @override

@@ -5,6 +5,7 @@
 // ignore_for_file: public_member_api_docs, unnecessary_library_directive
 library;
 
+import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/strings/base.dart';
 
 final class PolishStrings extends Strings {
@@ -3645,6 +3646,46 @@ final class PolishStrings extends Strings {
   String get movedMessage => 'Przeniesiono';
   @override
   String treeMarkedCount(int count) => 'Zaznaczono: $count';
+  @override
+  String get holidaysTitle => 'Święta';
+  @override
+  String get holidaysShownTitle => 'Świąteczne dekoracje';
+  @override
+  String get holidaysShownSubtitle =>
+      'Rysunek na stronie głównej w święta, nigdy w notatkach';
+  @override
+  String get holidaysMotionTitle => 'Animacja';
+  @override
+  String get holidaysMotionSubtitle => 'Raz dziennie, krócej niż trzy sekundy';
+  @override
+  String get holidaysDaysTitle => 'Dni';
+  @override
+  String get holidaysDaysSubtitle =>
+      'Na początku te z Twojego języka, do wyboru po kolei';
+  @override
+  String holidaysDaysValue(int on, int all) => '$on z $all';
+  @override
+  String get holidaysForEveryone => 'Dla wszystkich';
+  @override
+  String get holidaysForLanguage => 'Dla Twojego języka';
+  @override
+  String get holidaysOthers => 'Inne';
+  @override
+  String holidayName(Holiday holiday) => switch (holiday) {
+    Holiday.newYear => 'Nowy Rok',
+    Holiday.valentine => 'Walentynki',
+    Holiday.easter => 'Wielkanoc',
+    Holiday.bookDay => 'Światowy Dzień Książki',
+    Holiday.halloween => 'Halloween',
+    Holiday.christmas => 'Boże Narodzenie',
+    Holiday.epiphany => 'Trzech Króli',
+    Holiday.lunarNewYear => 'Księżycowy Nowy Rok',
+    Holiday.carnival => 'Karnawał',
+    Holiday.firstMarch => 'Pierwszy marca (Mărțișor)',
+    Holiday.midsummer => 'Noc świętojańska',
+    Holiday.diwali => 'Diwali',
+    Holiday.saintNicholas => 'Mikołajki',
+  };
   @override
   String get treeBoxesTitle => 'Pola wyboru zawsze widoczne';
   @override
