@@ -805,6 +805,11 @@ abstract base class Strings {
   // The format panel's button: closed, and open (#1413).
   String get formatPanelOpen;
   String get formatPanelBack;
+  // The panel's own, shorter words for Body and Insert image, and why the
+  // image cannot be put in a file outside a library.
+  String get formatPanelBody;
+  String get formatPanelImage;
+  String get formatPanelNoImage;
   String get editorToolsTitle;
   String get toolCountListTitle;
   String get toolCountListSubtitle;

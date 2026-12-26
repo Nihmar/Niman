@@ -1832,6 +1832,14 @@ final class GermanStrings extends Strings {
   @override
   String get formatPanelBack => 'Zurück zur Tastatur';
   @override
+  String get formatPanelBody => 'Text';
+  @override
+  String get formatPanelImage => 'Bild';
+  @override
+  String get formatPanelNoImage =>
+      'Außerhalb einer Bibliothek gibt es keinen Ort, an den das Bild '
+      'kopiert werden kann';
+  @override
   String get editorToolsTitle => 'Editor-Werkzeuge';
   @override
   String get toolCountListTitle => 'Liste zählen';

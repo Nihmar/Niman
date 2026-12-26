@@ -1792,6 +1792,13 @@ final class FinnishStrings extends Strings {
   @override
   String get formatPanelBack => 'Takaisin näppäimistöön';
   @override
+  String get formatPanelBody => 'Teksti';
+  @override
+  String get formatPanelImage => 'Kuva';
+  @override
+  String get formatPanelNoImage =>
+      'Kirjaston ulkopuolella kuvaa ei voi kopioida mihinkään';
+  @override
   String get editorToolsTitle => 'Editorin työkalut';
   @override
   String get toolCountListTitle => 'Laske lista';

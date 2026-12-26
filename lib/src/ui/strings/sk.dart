@@ -1818,6 +1818,13 @@ final class SlovakStrings extends Strings {
   @override
   String get formatPanelBack => 'Späť na klávesnicu';
   @override
+  String get formatPanelBody => 'Text';
+  @override
+  String get formatPanelImage => 'Obrázok';
+  @override
+  String get formatPanelNoImage =>
+      'Mimo knižnice nie je kam obrázok skopírovať';
+  @override
   String get editorToolsTitle => 'Nástroje editora';
   @override
   String get toolCountListTitle => 'Spočítať zoznam';

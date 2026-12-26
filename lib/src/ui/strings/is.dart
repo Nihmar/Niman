@@ -1805,6 +1805,13 @@ final class IcelandicStrings extends Strings {
   @override
   String get formatPanelBack => 'Aftur í lyklaborðið';
   @override
+  String get formatPanelBody => 'Texti';
+  @override
+  String get formatPanelImage => 'Mynd';
+  @override
+  String get formatPanelNoImage =>
+      'Utan safns er enginn staður til að afrita myndina á';
+  @override
   String get editorToolsTitle => 'Verkfæri ritils';
   @override
   String get toolCountListTitle => 'Telja lista';

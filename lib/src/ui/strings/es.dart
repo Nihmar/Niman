@@ -1806,6 +1806,13 @@ final class SpanishStrings extends Strings {
   @override
   String get formatPanelBack => 'Volver al teclado';
   @override
+  String get formatPanelBody => 'Texto';
+  @override
+  String get formatPanelImage => 'Imagen';
+  @override
+  String get formatPanelNoImage =>
+      'Fuera de una biblioteca no hay dónde copiar la imagen';
+  @override
   String get editorToolsTitle => 'Herramientas del editor';
   @override
   String get toolCountListTitle => 'Contar una lista';

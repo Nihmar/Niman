@@ -1774,6 +1774,13 @@ final class HungarianStrings extends Strings {
   @override
   String get formatPanelBack => 'Vissza a billentyűzethez';
   @override
+  String get formatPanelBody => 'Szöveg';
+  @override
+  String get formatPanelImage => 'Kép';
+  @override
+  String get formatPanelNoImage =>
+      'Könyvtáron kívül nincs hová másolni a képet';
+  @override
   String get editorToolsTitle => 'Szerkesztő eszközei';
   @override
   String get toolCountListTitle => 'Lista megszámlálása';

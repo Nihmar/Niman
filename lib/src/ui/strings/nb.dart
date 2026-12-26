@@ -1785,6 +1785,13 @@ final class NorwegianStrings extends Strings {
   @override
   String get formatPanelBack => 'Tilbake til tastaturet';
   @override
+  String get formatPanelBody => 'Tekst';
+  @override
+  String get formatPanelImage => 'Bilde';
+  @override
+  String get formatPanelNoImage =>
+      'Utenfor et bibliotek er det ikke noe sted å kopiere bildet til';
+  @override
   String get editorToolsTitle => 'Redigeringsverktøy';
   @override
   String get toolCountListTitle => 'Tell en liste';

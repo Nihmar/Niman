@@ -1848,6 +1848,13 @@ final class UkrainianStrings extends Strings {
   @override
   String get formatPanelBack => 'Назад до клавіатури';
   @override
+  String get formatPanelBody => 'Текст';
+  @override
+  String get formatPanelImage => 'Зображення';
+  @override
+  String get formatPanelNoImage =>
+      'Поза бібліотекою нікуди скопіювати зображення';
+  @override
   String get editorToolsTitle => 'Інструменти редактора';
   @override
   String get toolCountListTitle => 'Порахувати список';

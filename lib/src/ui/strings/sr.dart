@@ -1842,6 +1842,12 @@ final class SerbianStrings extends Strings {
   @override
   String get formatPanelBack => 'Назад на тастатуру';
   @override
+  String get formatPanelBody => 'Текст';
+  @override
+  String get formatPanelImage => 'Слика';
+  @override
+  String get formatPanelNoImage => 'Ван библиотеке нема где да се копира слика';
+  @override
   String get editorToolsTitle => 'Алати уређивача';
   @override
   String get toolCountListTitle => 'Преброј листу';

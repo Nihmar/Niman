@@ -1852,6 +1852,13 @@ final class FrenchStrings extends Strings {
   @override
   String get formatPanelBack => 'Retour au clavier';
   @override
+  String get formatPanelBody => 'Texte';
+  @override
+  String get formatPanelImage => 'Image';
+  @override
+  String get formatPanelNoImage =>
+      'Hors d’une bibliothèque, il n’y a nulle part où copier l’image';
+  @override
   String get editorToolsTitle => "Outils de l'éditeur";
   @override
   String get toolCountListTitle => 'Compter une liste';

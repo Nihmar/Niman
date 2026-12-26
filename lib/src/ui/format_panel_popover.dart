@@ -166,8 +166,8 @@ final class _FormatPanelPopoverState extends State<FormatPanelPopover>
                     children: [
                       FormatPanelTabs(
                         current: state.tab,
+                        active: widget.active,
                         onSelected: state.select,
-                        dense: true,
                       ),
                       const SizedBox(height: 10),
                       FormatPanelGrid(
@@ -175,7 +175,6 @@ final class _FormatPanelPopoverState extends State<FormatPanelPopover>
                         actions: widget.actions,
                         menus: widget.menus,
                         active: widget.active,
-                        dense: true,
                       ),
                     ],
                   ),

@@ -1,8 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
-import 'package:niman/src/ui/format_panel_grid.dart';
+import 'package:niman/src/ui/format_panel_columns.dart';
+import 'package:niman/src/ui/format_panel_layout.dart';
+import 'package:niman/src/ui/format_panel_page.dart';
+import 'package:niman/src/ui/format_panel_pages.dart';
 import 'package:niman/src/ui/format_panel_presence.dart';
+import 'package:niman/src/ui/format_panel_tab.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
 import 'package:niman/src/ui/note_format_panel_state.dart';
 
@@ -16,6 +20,10 @@ import 'package:niman/src/ui/note_format_panel_state.dart';
 /// being squeezed. The room follows the window's insets frame by frame —
 /// that is why it is not inside the chrome's `AnimatedSize`, which would
 /// smooth the one thing that must not lag.
+///
+/// Its three sections are pages that a finger turns ([FormatPanelPages]), or
+/// stand side by side where there is room for all of them
+/// ([FormatPanelColumns]).
 ///
 /// It is always mounted on a phone, closed it is nothing: that is how it
 /// learns what the shell keeps under it before the keyboard ever comes up.
@@ -49,6 +57,10 @@ final class _NoteFormatPanelState extends State<NoteFormatPanel>
   bool _measuring = false;
   FormatPanelPresence? _presence;
 
+  /// The sections, built once: the panel's height moves with the keyboard
+  /// frame by frame, and they do not. They listen for what changes them.
+  late Widget _sections = _buildSections();
+
   @override
   void initState() {
     super.initState();
@@ -72,6 +84,12 @@ final class _NoteFormatPanelState extends State<NoteFormatPanel>
   @override
   void didChangeMetrics() {
     if (mounted) widget.state.metricsChanged(View.of(context));
+  }
+
+  @override
+  void didUpdateWidget(NoteFormatPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _sections = _buildSections();
   }
 
   @override
@@ -119,7 +137,7 @@ final class _NoteFormatPanelState extends State<NoteFormatPanel>
   Widget build(BuildContext context) {
     final state = widget.state;
     return ListenableBuilder(
-      listenable: Listenable.merge([state, widget.activeFormats]),
+      listenable: state,
       builder: (context, _) {
         _measure();
         final visible = state.visibleHeight;
@@ -143,14 +161,39 @@ final class _NoteFormatPanelState extends State<NoteFormatPanel>
         child: Material(
           key: const Key('format-panel'),
           color: theme.colorScheme.surfaceContainer,
-          child: FormatPanelGrid(
-            tab: state.tab,
-            actions: widget.commands.toolbarActions(),
-            menus: widget.commands.toolbarMenus(),
-            active: widget.activeFormats.value,
-          ),
+          child: _sections,
         ),
       ),
     );
   }
+
+  Widget _buildSections() => LayoutBuilder(
+    builder: (context, constraints) => switch (FormatPanelLayout.of(
+      context,
+      width: constraints.maxWidth,
+      height: constraints.maxHeight,
+    )) {
+      FormatPanelLayout.columns => FormatPanelColumns(
+        page: (tab) => _page(tab, side: true),
+      ),
+      FormatPanelLayout.pages => FormatPanelPages(
+        key: ValueKey(constraints.maxWidth),
+        state: widget.state,
+        width: constraints.maxWidth,
+        page: _page,
+      ),
+    },
+  );
+
+  Widget _page(FormatPanelTab tab, {bool side = false}) =>
+      ValueListenableBuilder(
+        valueListenable: widget.activeFormats,
+        builder: (context, active, _) => FormatPanelPage(
+          tab: tab,
+          actions: widget.commands.toolbarActions(),
+          menus: widget.commands.toolbarMenus(),
+          active: active,
+          side: side,
+        ),
+      );
 }

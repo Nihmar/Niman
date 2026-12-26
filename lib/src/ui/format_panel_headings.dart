@@ -1,16 +1,19 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/editor/format_on.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
+import 'package:niman/src/ui/format_panel_layout.dart';
 
 /// The heading strip of the format panel's Paragraph tab (#1413): body text
-/// and the six heading levels in one row, the caret's level filled.
+/// and the six heading levels, joined into one control since a line is always
+/// at exactly one of them. The caret's level is lit.
 ///
-/// Body is a little wider than the levels, which are named `H1` to `H6`;
-/// the full name of each is what a screen reader hears. Where the labels do
-/// not fit one row, at a large text scale or in a narrow window, Body takes a
-/// row of its own and the levels wrap into rows of three: the strip grows
-/// instead of clipping a label (#1413).
+/// The levels are named `H1` to `H6`, and Body by the panel's short word for
+/// it, so the seven stand in one row on a phone; the full name of each is what
+/// a screen reader hears. Where they do not fit — a column of a tablet, a
+/// large text size — the strip wraps, four and three, or Body on a row of its
+/// own over two rows of three: it grows instead of clipping a label.
 final class FormatPanelHeadings extends StatelessWidget {
   /// The strip of [items] (body first, then the levels), pressing through
   /// [actions] and lit by [active].
@@ -34,155 +37,171 @@ final class FormatPanelHeadings extends StatelessWidget {
   /// Whether the strip is the popover's: 32 px tall, for a pointer.
   final bool dense;
 
-  /// The strip's height: a thumb's target.
-  static const double height = 52;
+  static const double _touchHeight = 48;
+  static const double _largeHeight = 56;
+  static const double _denseHeight = 32;
 
-  /// The strip's height in the desktop's popover.
-  static const double denseHeight = 32;
+  /// The least width of a cell: a thumb's target, or a pointer's.
+  static const double _touchWidth = 44;
+  static const double _denseWidth = 28;
 
-  static const double _gap = 4;
-
-  /// How many levels a row holds once the strip wraps.
-  static const int _perRow = 3;
-
-  /// The room a label keeps beside its text: the cell's padding and a
-  /// margin for the rounding of the text's width.
+  /// The room a label keeps in its cell, both sides together.
   static const double _labelRoom = 12;
 
-  static const int _bodyFlex = 3;
-  static const int _levelFlex = 2;
+  /// How far Body's label may be scaled down for the strip to stay one row.
+  static const double _leastScale = 0.8;
 
-  static int _flex(ToolbarItem item) =>
-      item.headingLevel == null ? _bodyFlex : _levelFlex;
+  static TextStyle? _style(BuildContext context) =>
+      Theme.of(context).textTheme.labelLarge
+          ?.copyWith(fontWeight: FontWeight.w700);
 
-  static String _text(ToolbarItem item) {
-    final level = item.headingLevel;
-    return level == null ? item.label : 'H$level';
+  static Size _measure(BuildContext context, ToolbarItem item) {
+    final painter = TextPainter(
+      text: TextSpan(text: item.panelLabel, style: _style(context)),
+      textScaler: MediaQuery.textScalerOf(context),
+      textDirection: Directionality.of(context),
+      maxLines: 1,
+    )..layout();
+    final size = painter.size;
+    painter.dispose();
+    return size;
   }
 
-  static TextStyle? _style(ThemeData theme, ToolbarItem item) =>
-      theme.textTheme.labelLarge?.copyWith(
-        fontWeight: item.headingLevel == null
-            ? FontWeight.w600
-            : FontWeight.w700,
-      );
-
-  /// Whether the labels of [items] fit one row [width] wide, at the text
-  /// scale [context] has.
-  static bool _fitsOneRow(
+  /// How [items] are laid out [width] wide: the rows, each cell with its
+  /// width, and how tall a row is.
+  static ({List<List<(ToolbarItem, double)>> rows, double height}) _layout(
     BuildContext context,
     List<ToolbarItem> items,
-    double width,
-  ) {
-    final theme = Theme.of(context);
-    final scaler = MediaQuery.textScalerOf(context);
-    final direction = Directionality.of(context);
-    final flexes = items.fold(0, (sum, item) => sum + _flex(item));
-    final room = width - _gap * (items.length - 1);
+    double width, {
+    required bool dense,
+  }) {
+    final least = dense ? _denseWidth : _touchWidth;
+    var tallest = 0.0;
+    var level = least;
+    var body = least;
     for (final item in items) {
-      final painter = TextPainter(
-        text: TextSpan(text: _text(item), style: _style(theme, item)),
-        textScaler: scaler,
-        textDirection: direction,
-      )..layout();
-      final cell = room * _flex(item) / flexes;
-      if (painter.width + _labelRoom > cell) return false;
+      final size = _measure(context, item);
+      tallest = math.max(tallest, size.height);
+      if (item.headingLevel == null) {
+        body = math.max(body, size.width + _labelRoom);
+      } else {
+        level = math.max(level, size.width + _labelRoom);
+      }
     }
-    return true;
-  }
-
-  /// The rows of [items] once the strip wraps: what is not a level first,
-  /// each on a row of its own, then the levels [_perRow] to a row.
-  static List<List<ToolbarItem>> _wrapped(List<ToolbarItem> items) => [
-    for (final item in items)
-      if (item.headingLevel == null) [item],
-    for (final levels in _chunks([
-      for (final item in items)
-        if (item.headingLevel != null) item,
-    ]))
-      levels,
-  ];
-
-  static Iterable<List<ToolbarItem>> _chunks(List<ToolbarItem> levels) sync* {
-    for (var i = 0; i < levels.length; i += _perRow) {
-      yield levels.sublist(i, math.min(i + _perRow, levels.length));
+    final height = math.max(
+      dense
+          ? _denseHeight
+          : formatPanelLargeText(context)
+          ? _largeHeight
+          : _touchHeight,
+      tallest + _labelRoom,
+    );
+    final others = items.length - 1;
+    List<(ToolbarItem, double)> even(Iterable<ToolbarItem> row) => [
+      for (final item in row) (item, width / row.length),
+    ];
+    final left = width - level * others;
+    if (left >= body * _leastScale) {
+      final first = math.min(body + _labelRoom, left);
+      return (
+        rows: [
+          [
+            (items.first, first),
+            for (final item in items.skip(1)) (item, (width - first) / others),
+          ],
+        ],
+        height: height,
+      );
     }
+    final half = (items.length / 2).ceil();
+    if (width / half >= math.max(body, level)) {
+      return (
+        rows: [even(items.take(half)), even(items.skip(half))],
+        height: height,
+      );
+    }
+    final third = (others / 2).ceil();
+    return (
+      rows: [
+        even(items.take(1)),
+        even(items.skip(1).take(third)),
+        even(items.skip(1 + third)),
+      ],
+      height: height,
+    );
   }
 
   /// How tall the strip of [items] is when laid out [width] wide in
-  /// [context]: one row, or the rows it wraps into.
+  /// [context].
   static double heightFor(
     BuildContext context, {
     required List<ToolbarItem> items,
     required double width,
     bool dense = false,
   }) {
-    final row = dense ? denseHeight : height;
-    if (_fitsOneRow(context, items, width)) return row;
-    final rows = _wrapped(items).length;
-    return rows * row + (rows - 1) * _gap;
+    final layout = _layout(context, items, width, dense: dense);
+    return layout.rows.length * layout.height;
   }
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final radius = BorderRadius.circular(dense ? 9 : 12);
+    final line = BorderSide(color: scheme.outlineVariant);
     return LayoutBuilder(
       builder: (context, constraints) {
-        final rows = _fitsOneRow(context, items, constraints.maxWidth)
-            ? [items]
-            : _wrapped(items);
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final (index, row) in rows.indexed) ...[
-              if (index > 0) const SizedBox(height: _gap),
-              _row(context, row, wrapped: rows.length > 1),
-            ],
-          ],
+        final layout = _layout(
+          context,
+          items,
+          constraints.maxWidth,
+          dense: dense,
+        );
+        return Material(
+          color: scheme.surface,
+          shape: RoundedRectangleBorder(borderRadius: radius),
+          clipBehavior: Clip.antiAlias,
+          child: DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              border: Border.fromBorderSide(line),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (y, row) in layout.rows.indexed)
+                  SizedBox(
+                    height: layout.height,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (x, (item, width)) in row.indexed)
+                          SizedBox(
+                            width: width,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  left: x > 0 ? line : BorderSide.none,
+                                  top: y > 0 ? line : BorderSide.none,
+                                ),
+                              ),
+                              child: _cell(context, item, radius),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
         );
       },
     );
   }
 
-  /// One row: its cells share the width in proportion to their flex, a
-  /// wrapped row's as many as the levels it holds, so the rows line up.
-  Widget _row(
-    BuildContext context,
-    List<ToolbarItem> row, {
-    required bool wrapped,
-  }) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (index, item) in row.indexed) ...[
-            if (index > 0) const SizedBox(width: _gap),
-            Expanded(
-              flex: wrapped ? 1 : _flex(item),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: dense ? denseHeight : height,
-                ),
-                child: _cell(context, item),
-              ),
-            ),
-          ],
-          // The last row of levels may hold fewer than the others: its
-          // cells keep their width.
-          if (wrapped && row.length < _perRow && row.first.headingLevel != null)
-            for (var i = row.length; i < _perRow; i++) ...[
-              const SizedBox(width: _gap),
-              const Expanded(child: SizedBox.shrink()),
-            ],
-        ],
-      ),
-    );
-  }
-
-  Widget _cell(BuildContext context, ToolbarItem item) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
+  Widget _cell(BuildContext context, ToolbarItem item, BorderRadius radius) {
+    final scheme = Theme.of(context).colorScheme;
     final on = active.contains(item);
-    final color = on ? scheme.onPrimaryContainer : scheme.onSurface;
     return Semantics(
       key: Key('format-panel-${item.id}'),
       button: true,
@@ -191,27 +210,27 @@ final class FormatPanelHeadings extends StatelessWidget {
       onTap: () => actions[item]?.call(),
       excludeSemantics: true,
       child: Material(
-        color: on ? scheme.primaryContainer : scheme.surface,
+        color: on ? formatOnFill(scheme) : Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(dense ? 9 : 12),
-          side: BorderSide(
-            color: on ? scheme.primaryContainer : scheme.outlineVariant,
-          ),
+          borderRadius: radius,
+          side: on ? formatOnSide(scheme) : BorderSide.none,
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           // A tap never takes the focus from the editor.
           canRequestFocus: false,
           onTap: () => actions[item]?.call(),
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2),
-              child: Text(
-                _text(item),
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: _style(theme, item)?.copyWith(color: color),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  item.panelLabel,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: _style(context)?.copyWith(color: scheme.onSurface),
+                ),
               ),
             ),
           ),
