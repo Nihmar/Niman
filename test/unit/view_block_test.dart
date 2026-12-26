@@ -11,6 +11,7 @@ import 'package:niman/src/export/printed_fence.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/new_project.dart';
+import 'package:niman/src/projects/overview_panels.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/todo/todo_block_error.dart';
@@ -18,6 +19,8 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/views/export_view_blocks.dart';
 import 'package:niman/src/views/view_answer.dart';
 import 'package:niman/src/views/view_block.dart';
+import 'package:niman/src/views/view_draft.dart';
+import 'package:niman/src/views/view_find.dart';
 import 'package:niman/src/views/view_reader.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -75,6 +78,142 @@ void main() {
         [for (final it in block.errors) (it.line, it.key)],
         [(1, 'find'), (3, 'sort')],
       );
+    });
+  });
+
+  group('made in a form', () {
+    test('is written a line for each thing said', () {
+      final draft = ViewDraft.read(
+        'show: cards\nfield: title\nLIMIT: 12\nfind: type:scene\n'
+        'limit: 0\nwidth: Half',
+      );
+      expect(draft.block.half, isTrue);
+      expect(
+        draft.source,
+        'find: type:scene\nshow: cards\nlimit: 12\nwidth: Half',
+      );
+      expect(
+        draft.set('show', null).set('limit', ' ').set('sort', '-words').source,
+        'find: type:scene\nsort: -words\nwidth: Half',
+      );
+      // A part of a project asks nothing; the question waits.
+      final part = draft.set('show', 'checks');
+      expect(part.source, 'show: checks\nlimit: 12\nwidth: Half');
+      expect(ViewBlock.parse(part.source).errors, isEmpty);
+      expect(part.set('show', 'cards').source, draft.source);
+      expect(ViewBlock.parse('width: wide').errors.single.key, 'width');
+      expect(ViewBlock.parse('').half, isFalse);
+    });
+
+    test('takes its query apart, and puts it together again', () {
+      const keys = {'status', 'pov', 'rating'};
+      ViewFind read(String find) => ViewFind.read(find, fieldKeys: keys);
+
+      final scenes = read(
+        'type:scene -status:done pov:"Ada ""A"" Byron" rating:>=4 #work fog',
+      );
+      expect(scenes.kinds, ['scene']);
+      expect(scenes.conditions, [
+        (key: 'status', test: ViewTest.differs, value: 'done'),
+        (key: 'pov', test: ViewTest.equals, value: 'Ada "A" Byron'),
+      ]);
+      expect(scenes.rest, 'rating:>=4 #work fog');
+      expect(
+        scenes.text(keys),
+        'type:scene -status:done pov:"Ada ""A"" Byron" rating:>=4 #work fog',
+      );
+
+      final two = read('type:place OR type:event -mood=');
+      expect(two.kinds, ['place', 'event']);
+      expect(two.conditions.single.test, ViewTest.lacks);
+
+      // A property no note has yet, one that only is there, and one that is a
+      // word of the search are all said so that they are read back.
+      const made = ViewFind(
+        kinds: ['two words'],
+        conditions: [
+          (key: 'mood', test: ViewTest.equals, value: 'low tide'),
+          (key: 'pov', test: ViewTest.lacks, value: ''),
+          (key: 'in', test: ViewTest.differs, value: 'x'),
+          (key: 'rating', test: ViewTest.equals, value: '>4'),
+          (key: 'status', test: ViewTest.equals, value: ' '),
+          (key: 'status', test: ViewTest.has, value: ''),
+        ],
+        rest: 'a OR b',
+      );
+      final back = read(made.text(keys));
+      expect(back.kinds, made.kinds);
+      expect(back.conditions, [
+        for (final it in made.conditions)
+          if (it.value != ' ') it,
+      ]);
+      expect(back.rest, 'a OR b');
+
+      // What would not mean the same is left as it is written.
+      for (final find in ['fog OR status:done', 'status:a OR pov:b']) {
+        expect(read(find).conditions, isEmpty, reason: find);
+        expect(read(find).rest, find);
+      }
+      expect(read('').text(keys), '');
+    });
+  });
+
+  group('the panels of an Overview (#1600)', () {
+    const note =
+        '---\ntype: project\n---\n\nHello.\n\n# Now\n\n```view\n'
+        'show: checks\nwidth: half\n```\n```mermaid\n## not a title\n```\n'
+        '```view\nfind: a\nwidth: half\n```\n\n~~~todo\n~~~\nEnd\n';
+
+    test('are its blocks, with their titles, and the text between', () {
+      final all = OverviewPanels.of(note);
+      expect(all.head, '---\ntype: project\n---\n');
+      expect(
+        [for (final it in all.panels) it.title],
+        ['', 'Now', '', '', '', ''],
+      );
+      expect(
+        [for (final it in all.panels) it.fence?.language],
+        [null, 'view', null, 'view', 'todo', null],
+      );
+      expect(all.panels[2].text, '```mermaid\n## not a title\n```');
+      expect(all.body.split('\n')[all.panels[3].start], '```view');
+      expect(
+        [for (final row in OverviewPanels.rows(all.panels)) row.length],
+        [1, 1, 1, 1, 1, 1],
+      );
+      expect(
+        OverviewPanels.rows([all.panels[1], all.panels[3], all.panels[4]]),
+        [hasLength(2), hasLength(1)],
+      );
+      // What is not touched is written as it was.
+      final same = all.withPanels(all.panels);
+      expect(OverviewPanels.of(same).withPanels(all.panels), same);
+      expect(
+        all.standard,
+        '---\ntype: project\n---\n\nHello.\n\n'
+        '```mermaid\n## not a title\n```\n\nEnd\n',
+      );
+      expect(OverviewPanels.of('').withPanels(const []), '');
+    });
+
+    test('are made wide, titled and changed one at a time', () {
+      final panel = OverviewPanels.of(note).panels[1];
+      expect(panel.half, isTrue);
+      expect(
+        panel.sized(half: false).text,
+        '# Now\n\n```view\nshow: checks\n```',
+      );
+      expect(panel.titled('').withSource('').text, '```view\n```');
+      expect(
+        OverviewPanel.of('```view\n```')
+            .titled('A')
+            .withSource('limit: 2')
+            .text,
+        '## A\n\n```view\nlimit: 2\n```',
+      );
+      // A wrong line is not lost for a width.
+      final wrong = OverviewPanel.view('feilds: a');
+      expect(wrong.sized(half: true).text, wrong.text);
     });
   });
 

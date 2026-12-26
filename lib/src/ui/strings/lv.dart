@@ -6625,6 +6625,100 @@ final class LatvianStrings extends Strings {
   @override
   String get overviewCustomise => 'Pielāgot';
   @override
+  String get overviewAddPanel => 'Pievienot paneli';
+  @override
+  String get overviewFromNotes => 'No projekta piezīmēm';
+  @override
+  String get overviewFromScratch => 'No nulles';
+  @override
+  String get overviewOwnView => 'Savs skats';
+  @override
+  String get overviewOwnText => 'Teksts';
+  @override
+  String get overviewPresent => 'Jau ir';
+  @override
+  String get overviewStandard => 'Atpakaļ uz standarta';
+  @override
+  String get overviewHalf => 'Puse platuma';
+  @override
+  String get overviewFull => 'Viss platums';
+  @override
+  String get viewEdit => 'Rediģēt skatu';
+  @override
+  String get viewInsert => 'Piezīmju skats';
+  @override
+  String get viewHow => 'Kā tās rādīt';
+  @override
+  String get viewParts => 'Gatavas daļas';
+  @override
+  String get viewCounts => 'Skaits';
+  @override
+  String get viewHintTable => 'Rinda katrai piezīmei, kolonna katrai īpašībai';
+  @override
+  String get viewHintCards => 'Kartīte katrai piezīmei, ar attēlu, ja tāds ir';
+  @override
+  String get viewHintColumns =>
+      'Tāfele: uz citu kolonnu pārvietota kartīte maina savu piezīmi';
+  @override
+  String get viewHintCounts => 'Cik piezīmēm ir katra vērtība';
+  @override
+  String get viewHintProgress => 'Uzrakstītie vārdi pret mērķi';
+  @override
+  String get viewHintProjects => 'Projekti, kas ir tā daļa';
+  @override
+  String get viewHintChapters => 'Nodaļas ar to vārdiem';
+  @override
+  String get viewHintTimeline => 'Kas notiek, notikumu secībā';
+  @override
+  String get viewHintChecks => 'Kas vēl jāsakārto';
+  @override
+  String get viewWhich => 'Kuras piezīmes';
+  @override
+  String get viewWhichHint =>
+      'Viens veids vai vairāki; bez izvēles visu veidu piezīmes';
+  @override
+  String get viewAddCondition => 'Pievienot nosacījumu';
+  @override
+  String get viewIs => 'ir';
+  @override
+  String get viewIsNot => 'nav';
+  @override
+  String get viewHas => 'ir norādīts';
+  @override
+  String get viewLacks => 'trūkst';
+  @override
+  String get viewRest => 'Citi meklējamie vārdi';
+  @override
+  String get viewRestHint =>
+      'Kā meklēšanas laukā: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Kur meklēt';
+  @override
+  String get viewHere => 'Šis projekts';
+  @override
+  String get viewEverywhere => 'Visa bibliotēka';
+  @override
+  String get viewSees => 'Ko rādīt no katras piezīmes';
+  @override
+  String get viewSeesHint => 'Šādā secībā; velciet, lai pārvietotu';
+  @override
+  String get viewOrder => 'Grupēt un kārtot';
+  @override
+  String get viewNoGroup => 'Bez grupām';
+  @override
+  String get viewNoSort => 'Kā tās atrod meklēšana';
+  @override
+  String get viewMost => 'Ne vairāk kā';
+  @override
+  String get viewGroupHint =>
+      'Viens virsraksts, kolonna vai skaits katrai vērtībai';
+  @override
+  String get viewShowText => 'Rādīt tekstu piezīmē';
+  @override
+  String get viewFix => 'Labot redaktorā';
+  @override
+  String get formatPanelNoView => 'Ārpus bibliotēkas nav piezīmju, ko rādīt';
+  @override
   String get viewNoProject => 'Šī piezīme nav nevienā projektā.';
   @override
   String get projectTypesTitle => 'Projektu veidi';
@@ -6632,6 +6726,88 @@ final class LatvianStrings extends Strings {
   String get projectTypesAbout =>
       'Jau uzrakstītās piezīmes netiek pārrakstītas: šeit noņemta īpašība '
       'tajās paliek.';
+  @override
+  String get projectOverview => 'Pārskats';
+  @override
+  String get typeOverviewAbout =>
+      'Katrs jauns šī tipa projekts sākas ar šiem paneļiem. Esošie projekti '
+      'paliek, kādi ir.';
+  @override
+  String get typeOverviewNotesOf => 'Ar projekta piezīmēm';
+  @override
+  String get kindNewAbout =>
+      'Piezīmju veidam ir savas īpašības, kā ainai ir statuss. Tās '
+      'pievienosiet pēc tam.';
+  @override
+  String get kindOne => 'Vienu sauc';
+  @override
+  String get kindOneHint => 'Pogas nosaukums, kas to izveido.';
+  @override
+  String get kindMany => 'Vairākas sauc';
+  @override
+  String get kindManyHint => 'To mapes un paneļa nosaukums.';
+  @override
+  String get kindInOverview => 'Rādīt tās pārskatā';
+  @override
+  String get kindInOverviewHint => 'Panelis jaunajos šī tipa projektos.';
+  @override
+  String get kindInProjects => 'Arī projektos, kas jau ir';
+  @override
+  String get kindInProjectsHint => 'Panelis nonāk to pārskata beigās.';
+  @override
+  String get fieldNameHint => 'Tas, ko lasāt piezīmes lapā.';
+  @override
+  String get fieldTextHint => 'Daži vārdi, kā tos rakstāt.';
+  @override
+  String get fieldNumberHint => 'Skaitlis salīdzināšanai un kārtošanai.';
+  @override
+  String get fieldDateHint => 'Kalendāra diena.';
+  @override
+  String get fieldStoryDateHint => 'Stāsta diena tā paša kalendārā.';
+  @override
+  String get fieldBooleanHint => 'Jā vai nē, ar izvēles rūtiņu.';
+  @override
+  String get fieldPictureHint => 'Bibliotēkas attēls, redzams lapā.';
+  @override
+  String get fieldFileHint => 'Bibliotēkas fails, atverams no lapas.';
+  @override
+  String get fieldChoiceHint =>
+      'Statusam, lomai, prioritātei: vienmēr vienādas vērtības, ko skaitīt un '
+      'likt kolonnās.';
+  @override
+  String get fieldLinkHint => 'Cita piezīme, viena pieskāriena attālumā.';
+  @override
+  String get fieldLinksHint =>
+      'Vairākas piezīmes, katra viena pieskāriena attālumā.';
+  @override
+  String get fieldChoicesHint => 'Kolonnas un skaiti seko šai secībai.';
+  @override
+  String get fieldChoiceAdd => 'Pievienot vērtību';
+  @override
+  String get fieldListHint => 'Blakus nosaukumam, piezīmju sarakstā.';
+  @override
+  String get fieldTimelineHint => 'Savas dienas kartītē: vajadzīgs datums.';
+  @override
+  String get fieldWhiteboardHint => 'Zem nosaukuma, kad piezīme ir uz tāfeles.';
+  @override
+  String get fieldSheetHint => 'Piezīmes lapā tā redzama vienmēr.';
+  @override
+  String get fieldExample => 'Kā tas izskatās piezīmē';
+  @override
+  String get fieldWritten => 'Kā tas ir ierakstīts piezīmē';
+  @override
+  String get typeIntro => 'Kas ir projekta tips?';
+  @override
+  String get typeIntroOverview => 'Paneļi, ar kuriem atveras jauns projekts.';
+  @override
+  String get typeIntroKinds => 'Piezīmju veidi';
+  @override
+  String get typeIntroKindsHint => 'Ainas, tēli, vietas: tie, kas vajadzīgi.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Ko par katru pierakstāt un kur tas redzams.';
+  @override
+  String get guideOpen => 'Atvērt rokasgrāmatu';
   @override
   String get projectKindAdd => 'Pievienot piezīmes veidu';
   @override

@@ -520,8 +520,13 @@ As built:
 - The scene changed last and the characters are queries, for which the block has
   three fields no note writes: `chapter`, `scenes` and `text`. Their order is made
   of the first thousand notes found, not by the index.
-- *Customise* writes the blocks for the kinds its type has, in one column, as an
-  edit of the note, after its text.
+- *Customise* shows the blocks as panels (`overview_panels.dart`: a `view` or
+  `todo` fence with the heading right over it, and the text between two of them).
+  The note is written at the first change, for the kinds its type has, after its
+  text; what is not touched stays as it was, but for the blank lines between two
+  panels.
+- `width: half` is a line of the block, so the two columns survive a change: a
+  run of halves fills them in turn.
 - A key a shape does not read is an error there: a `find:` with `show: timeline`
   would otherwise look obeyed.
 
@@ -540,6 +545,12 @@ removes the bare property of the template too. A property renamed is renamed in
 the notes only when the owner says so, after the count. The Novel is shown before
 the library has it, and copied at the first change. A type or a kind of note is
 renamed and deleted as a folder or a file: there is no button for it.
+
+The Overview of a type is the body of the template of its project note, edited by
+the same panels (`ui/projects/types/type_overview.dart`) with a project of the
+type to show them for. A change to a type never touches the projects there are;
+the one exception is asked for: the panel of a new kind of note, added at the end
+of their Overviews.
 
 A type is copied once and never written over, so a library that copied one from an
 earlier version has less than the app. `typeAdditions`

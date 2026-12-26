@@ -221,21 +221,22 @@ MarkdownEdit insertDiagramStarter({
   );
 }
 
-/// Inserts [body] as a `mermaid` fence on lines of its own, as a table is,
-/// with the caret on the line after the closing fence: what the diagram
-/// builder writes when it is done.
+/// Inserts [body] as a fence called [language] on lines of its own, as a table
+/// is, with the caret on the line after the closing fence: what the diagram
+/// builder writes when it is done, and the view editor.
 ///
 /// Not at the end of the closing line: in `live` the caret in a fence shows
-/// its source, and the diagram just made would be hidden.
-MarkdownEdit insertDiagramFence({
+/// its source, and what was just made would be hidden.
+MarkdownEdit insertDrawnFence({
   required String text,
   required TextSelection selection,
   required String body,
+  String language = 'mermaid',
 }) {
   final edit = insertBlock(
     text: text,
     selection: selection,
-    block: <String>['```mermaid', ...body.split('\n'), '```'],
+    block: <String>['```$language', ...body.split('\n'), '```'],
   );
   var written = edit.text;
   final end = edit.selection.extentOffset;

@@ -6712,6 +6712,101 @@ final class MacedonianStrings extends Strings {
   @override
   String get overviewCustomise => 'Приспособи';
   @override
+  String get overviewAddPanel => 'Додај панел';
+  @override
+  String get overviewFromNotes => 'Од белешките на проектот';
+  @override
+  String get overviewFromScratch => 'Од почеток';
+  @override
+  String get overviewOwnView => 'Твој приказ';
+  @override
+  String get overviewOwnText => 'Текст';
+  @override
+  String get overviewPresent => 'Веќе е таму';
+  @override
+  String get overviewStandard => 'Врати на стандардниот';
+  @override
+  String get overviewHalf => 'Половина ширина';
+  @override
+  String get overviewFull => 'Цела ширина';
+  @override
+  String get viewEdit => 'Уреди приказ';
+  @override
+  String get viewInsert => 'Приказ на белешките';
+  @override
+  String get viewHow => 'Како да се прикажат';
+  @override
+  String get viewParts => 'Готови делови';
+  @override
+  String get viewCounts => 'Броеви';
+  @override
+  String get viewHintTable => 'Ред за секоја белешка, колона за секое својство';
+  @override
+  String get viewHintCards =>
+      'Картичка за секоја белешка, со сликата ако ја има';
+  @override
+  String get viewHintColumns =>
+      'Табла: картичка преместена во друга колона ја менува својата белешка';
+  @override
+  String get viewHintCounts => 'Колку белешки ја имаат секоја вредност';
+  @override
+  String get viewHintProgress => 'Напишаните зборови во однос на целта';
+  @override
+  String get viewHintProjects => 'Проектите што се дел од него';
+  @override
+  String get viewHintChapters => 'Поглавјата, со нивните зборови';
+  @override
+  String get viewHintTimeline => 'Што се случува, по редот како се случува';
+  @override
+  String get viewHintChecks => 'Што останува да се среди';
+  @override
+  String get viewWhich => 'Кои белешки';
+  @override
+  String get viewWhichHint =>
+      'Еден вид или повеќе; без избор, белешки од секој вид';
+  @override
+  String get viewAddCondition => 'Додај услов';
+  @override
+  String get viewIs => 'е';
+  @override
+  String get viewIsNot => 'не е';
+  @override
+  String get viewHas => 'постои';
+  @override
+  String get viewLacks => 'недостасува';
+  @override
+  String get viewRest => 'Други зборови за барање';
+  @override
+  String get viewRestHint =>
+      'Како во полето за пребарување: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Каде да се бара';
+  @override
+  String get viewHere => 'Овој проект';
+  @override
+  String get viewEverywhere => 'Целата библиотека';
+  @override
+  String get viewSees => 'Што да се прикаже од секоја белешка';
+  @override
+  String get viewSeesHint => 'По овој ред; влечете за преместување';
+  @override
+  String get viewOrder => 'Групирај и подреди';
+  @override
+  String get viewNoGroup => 'Без групи';
+  @override
+  String get viewNoSort => 'Како што ги наоѓа пребарувањето';
+  @override
+  String get viewMost => 'Најмногу';
+  @override
+  String get viewGroupHint => 'Еден наслов, колона или број за секоја вредност';
+  @override
+  String get viewShowText => 'Прикажи го текстот во белешката';
+  @override
+  String get viewFix => 'Поправи со уредувачот';
+  @override
+  String get formatPanelNoView =>
+      'Надвор од библиотека нема белешки за прикажување';
+  @override
   String get viewNoProject => 'Оваа белешка не е во ниеден проект.';
   @override
   String get projectTypesTitle => 'Видови проекти';
@@ -6719,6 +6814,86 @@ final class MacedonianStrings extends Strings {
   String get projectTypesAbout =>
       'Веќе напишаните белешки не се препишуваат: својство отстрането тука '
       'останува во нив.';
+  @override
+  String get projectOverview => 'Преглед';
+  @override
+  String get typeOverviewAbout =>
+      'Секој нов проект од овој тип почнува со овие панели. Постојните проекти '
+      'остануваат какви што се.';
+  @override
+  String get typeOverviewNotesOf => 'Со белешките на';
+  @override
+  String get kindNewAbout =>
+      'Видот белешка има свои својства, како што сцената има статус. Ги '
+      'додавате потоа.';
+  @override
+  String get kindOne => 'Една се вика';
+  @override
+  String get kindOneHint => 'Името на копчето што ја создава.';
+  @override
+  String get kindMany => 'Повеќе се викаат';
+  @override
+  String get kindManyHint => 'Името на нивната папка и нивниот панел.';
+  @override
+  String get kindInOverview => 'Прикажи ги во прегледот';
+  @override
+  String get kindInOverviewHint => 'Панел во новите проекти од овој тип.';
+  @override
+  String get kindInProjects => 'И во проектите што веќе ги имате';
+  @override
+  String get kindInProjectsHint => 'Панелот оди на крајот од нивниот преглед.';
+  @override
+  String get fieldNameHint => 'Она што го читате на листот на белешката.';
+  @override
+  String get fieldTextHint => 'Неколку зборови, како што ги пишувате.';
+  @override
+  String get fieldNumberHint => 'Број, за споредба и подредување.';
+  @override
+  String get fieldDateHint => 'Ден од календарот.';
+  @override
+  String get fieldStoryDateHint => 'Ден од приказната, во нејзиниот календар.';
+  @override
+  String get fieldBooleanHint => 'Да или не, со поле за штиклирање.';
+  @override
+  String get fieldPictureHint => 'Слика од библиотеката, прикажана на листот.';
+  @override
+  String get fieldFileHint => 'Датотека од библиотеката, се отвора од листот.';
+  @override
+  String get fieldChoiceHint =>
+      'За статус, улога, приоритет: секогаш исти вредности, за броење и '
+      'колони.';
+  @override
+  String get fieldLinkHint => 'Друга белешка, на еден допир.';
+  @override
+  String get fieldLinksHint => 'Повеќе белешки, секоја на еден допир.';
+  @override
+  String get fieldChoicesHint => 'Колоните и броењата го следат овој редослед.';
+  @override
+  String get fieldChoiceAdd => 'Додај вредност';
+  @override
+  String get fieldListHint => 'До насловот, во списокот на белешки.';
+  @override
+  String get fieldTimelineHint => 'На картичката на својот ден: треба датум.';
+  @override
+  String get fieldWhiteboardHint => 'Под насловот, кога белешката е на табла.';
+  @override
+  String get fieldSheetHint => 'На листот на белешката секогаш се гледа.';
+  @override
+  String get fieldExample => 'Како изгледа во белешката';
+  @override
+  String get fieldWritten => 'Како е запишано во белешката';
+  @override
+  String get typeIntro => 'Што е тип на проект?';
+  @override
+  String get typeIntroOverview => 'Панелите со кои се отвора нов проект.';
+  @override
+  String get typeIntroKinds => 'Видови белешки';
+  @override
+  String get typeIntroKindsHint => 'Сцени, ликови, места: оние што ви требаат.';
+  @override
+  String get typeIntroFieldsHint => 'Што запишувате за секоја и каде се гледа.';
+  @override
+  String get guideOpen => 'Отвори го водичот';
   @override
   String get projectKindAdd => 'Додај вид белешка';
   @override

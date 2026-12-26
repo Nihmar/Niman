@@ -6700,12 +6700,193 @@ final class AlbanianStrings extends Strings {
   @override
   String get overviewCustomise => 'Përshtat';
   @override
+  String get overviewAddPanel => 'Shto një panel';
+  @override
+  String get overviewFromNotes => 'Nga shënimet e projektit';
+  @override
+  String get overviewFromScratch => 'Nga e para';
+  @override
+  String get overviewOwnView => 'Një pamje e jotja';
+  @override
+  String get overviewOwnText => 'Një tekst';
+  @override
+  String get overviewPresent => 'Është tashmë';
+  @override
+  String get overviewStandard => 'Kthehu te standardja';
+  @override
+  String get overviewHalf => 'Gjysma e gjerësisë';
+  @override
+  String get overviewFull => 'E gjithë gjerësia';
+  @override
+  String get viewEdit => 'Ndrysho pamjen';
+  @override
+  String get viewInsert => 'Pamje e shënimeve';
+  @override
+  String get viewHow => 'Si të shfaqen';
+  @override
+  String get viewParts => 'Pjesë të gatshme';
+  @override
+  String get viewCounts => 'Numërime';
+  @override
+  String get viewHintTable =>
+      'Një rresht për çdo shënim, një kolonë për çdo veti';
+  @override
+  String get viewHintCards =>
+      'Një kartë për çdo shënim, me figurën e tij nëse ka';
+  @override
+  String get viewHintColumns =>
+      'Një tabelë: karta e zhvendosur në një kolonë tjetër ndryshon shënimin e '
+      'saj';
+  @override
+  String get viewHintCounts => 'Sa shënime e kanë çdo vlerë';
+  @override
+  String get viewHintProgress => 'Fjalët e shkruara, kundrejt synimit';
+  @override
+  String get viewHintProjects => 'Projektet që janë pjesë e tij';
+  @override
+  String get viewHintChapters => 'Kapitujt, me fjalët e tyre';
+  @override
+  String get viewHintTimeline => 'Çfarë ndodh, në rendin që ndodh';
+  @override
+  String get viewHintChecks => "Çfarë mbetet për t'u rregulluar";
+  @override
+  String get viewWhich => 'Cilat shënime';
+  @override
+  String get viewWhichHint =>
+      'Një lloj ose më shumë; pa asnjë, shënime të çdo lloji';
+  @override
+  String get viewAddCondition => 'Shto një kusht';
+  @override
+  String get viewIs => 'është';
+  @override
+  String get viewIsNot => 'nuk është';
+  @override
+  String get viewHas => 'ekziston';
+  @override
+  String get viewLacks => 'mungon';
+  @override
+  String get viewRest => 'Fjalë të tjera për kërkim';
+  @override
+  String get viewRestHint =>
+      'Si në kutinë e kërkimit: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Ku të kërkohet';
+  @override
+  String get viewHere => 'Ky projekt';
+  @override
+  String get viewEverywhere => 'E gjithë biblioteka';
+  @override
+  String get viewSees => 'Çfarë të shfaqet nga çdo shënim';
+  @override
+  String get viewSeesHint => 'Në këtë rend; tërhiqe për ta zhvendosur';
+  @override
+  String get viewOrder => 'Grupo dhe rendit';
+  @override
+  String get viewNoGroup => 'Pa grupe';
+  @override
+  String get viewNoSort => 'Siç i gjen kërkimi';
+  @override
+  String get viewMost => 'Më së shumti';
+  @override
+  String get viewGroupHint => 'Një titull, kolonë ose numërim për çdo vlerë';
+  @override
+  String get viewShowText => 'Shfaq tekstin në shënim';
+  @override
+  String get viewFix => 'Ndreqe me redaktuesin';
+  @override
+  String get formatPanelNoView =>
+      'Jashtë një biblioteke nuk ka shënime për të shfaqur';
+  @override
   String get viewNoProject => 'Ky shënim nuk është në asnjë projekt.';
   @override
   String get projectTypesTitle => 'Llojet e projekteve';
   @override
   String get projectTypesAbout =>
       'Shënimet e shkruara nuk rishkruhen: një veti e hequr këtu mbetet në to.';
+  @override
+  String get projectOverview => 'Përmbledhje';
+  @override
+  String get typeOverviewAbout =>
+      'Çdo projekt i ri i këtij lloji nis me këto panele. Ata që ekzistojnë '
+      'mbeten siç janë.';
+  @override
+  String get typeOverviewNotesOf => 'Me shënimet e';
+  @override
+  String get kindNewAbout =>
+      'Një lloj shënimi ka vetitë e veta, siç ka skena gjendjen. I shton më '
+      'pas.';
+  @override
+  String get kindOne => 'Një quhet';
+  @override
+  String get kindOneHint => 'Emri i butonit që krijon një.';
+  @override
+  String get kindMany => 'Shumë quhen';
+  @override
+  String get kindManyHint => 'Emri i dosjes dhe i panelit të tyre.';
+  @override
+  String get kindInOverview => 'Shfaqi te përmbledhja';
+  @override
+  String get kindInOverviewHint =>
+      'Një panel në projektet e reja të këtij lloji.';
+  @override
+  String get kindInProjects => 'Edhe në projektet që ke tashmë';
+  @override
+  String get kindInProjectsHint =>
+      'Paneli shkon në fund të përmbledhjes së tyre.';
+  @override
+  String get fieldNameHint => 'Ajo që lexon në fletën e shënimit.';
+  @override
+  String get fieldTextHint => 'Disa fjalë, siç i shkruan.';
+  @override
+  String get fieldNumberHint => 'Një numër, për të krahasuar dhe renditur.';
+  @override
+  String get fieldDateHint => 'Një ditë e kalendarit.';
+  @override
+  String get fieldStoryDateHint => 'Një ditë e historisë, në kalendarin e vet.';
+  @override
+  String get fieldBooleanHint => 'Po ose jo, me një kuti për të shënuar.';
+  @override
+  String get fieldPictureHint =>
+      'Një figurë e bibliotekës, e shfaqur në fletë.';
+  @override
+  String get fieldFileHint => 'Një skedar i bibliotekës, i hapur nga fleta.';
+  @override
+  String get fieldChoiceHint =>
+      "Për gjendje, rol, përparësi: vlera gjithmonë të njëjta, për t'i "
+      'numëruar dhe vënë në kolona.';
+  @override
+  String get fieldLinkHint => 'Një shënim tjetër, një prekje larg.';
+  @override
+  String get fieldLinksHint => 'Disa shënime, secili një prekje larg.';
+  @override
+  String get fieldChoicesHint => 'Kolonat dhe numërimet ndjekin këtë radhë.';
+  @override
+  String get fieldChoiceAdd => 'Shto një vlerë';
+  @override
+  String get fieldListHint => 'Pranë titullit, në listën e shënimeve.';
+  @override
+  String get fieldTimelineHint => 'Në kartën e ditës së vet: i duhet një datë.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Nën titull, kur shënimi është në një tabelë.';
+  @override
+  String get fieldSheetHint => 'Në fletën e shënimit shihet gjithmonë.';
+  @override
+  String get fieldExample => 'Si duket në shënim';
+  @override
+  String get fieldWritten => 'Si shkruhet në shënim';
+  @override
+  String get typeIntro => 'Çfarë është një lloj projekti?';
+  @override
+  String get typeIntroOverview => 'Panelet me të cilat hapet një projekt i ri.';
+  @override
+  String get typeIntroKinds => 'Lloje shënimesh';
+  @override
+  String get typeIntroKindsHint => 'Skena, personazhe, vende: ato që të duhen.';
+  @override
+  String get typeIntroFieldsHint => 'Çfarë shënon për secilin dhe ku shihet.';
+  @override
+  String get guideOpen => 'Hap udhëzuesin';
   @override
   String get projectKindAdd => 'Shto një lloj shënimi';
   @override

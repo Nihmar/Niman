@@ -6875,6 +6875,105 @@ final class GreekStrings extends Strings {
   @override
   String get overviewCustomise => 'Προσαρμογή';
   @override
+  String get overviewAddPanel => 'Προσθήκη πλαισίου';
+  @override
+  String get overviewFromNotes => 'Από τις σημειώσεις του έργου';
+  @override
+  String get overviewFromScratch => 'Από την αρχή';
+  @override
+  String get overviewOwnView => 'Δική σας προβολή';
+  @override
+  String get overviewOwnText => 'Ένα κείμενο';
+  @override
+  String get overviewPresent => 'Υπάρχει ήδη';
+  @override
+  String get overviewStandard => 'Επιστροφή στην τυπική';
+  @override
+  String get overviewHalf => 'Μισό πλάτος';
+  @override
+  String get overviewFull => 'Όλο το πλάτος';
+  @override
+  String get viewEdit => 'Επεξεργασία προβολής';
+  @override
+  String get viewInsert => 'Προβολή των σημειώσεων';
+  @override
+  String get viewHow => 'Πώς να εμφανίζονται';
+  @override
+  String get viewParts => 'Έτοιμα μέρη';
+  @override
+  String get viewCounts => 'Μετρήσεις';
+  @override
+  String get viewHintTable =>
+      'Μια γραμμή για κάθε σημείωση, μια στήλη για κάθε ιδιότητα';
+  @override
+  String get viewHintCards =>
+      'Μια κάρτα για κάθε σημείωση, με την εικόνα της αν έχει';
+  @override
+  String get viewHintColumns =>
+      'Ένας πίνακας: μια κάρτα που μετακινείται σε άλλη στήλη αλλάζει τη '
+      'σημείωσή της';
+  @override
+  String get viewHintCounts => 'Πόσες σημειώσεις έχουν κάθε τιμή';
+  @override
+  String get viewHintProgress =>
+      'Οι λέξεις που γράφτηκαν, σε σχέση με τον στόχο';
+  @override
+  String get viewHintProjects => 'Τα έργα που αποτελούν μέρος του';
+  @override
+  String get viewHintChapters => 'Τα κεφάλαια, με τις λέξεις τους';
+  @override
+  String get viewHintTimeline => 'Τι συμβαίνει, με τη σειρά που συμβαίνει';
+  @override
+  String get viewHintChecks => 'Τι μένει να τακτοποιηθεί';
+  @override
+  String get viewWhich => 'Ποιες σημειώσεις';
+  @override
+  String get viewWhichHint =>
+      'Ένα είδος ή περισσότερα· με κανένα, σημειώσεις κάθε είδους';
+  @override
+  String get viewAddCondition => 'Προσθήκη συνθήκης';
+  @override
+  String get viewIs => 'είναι';
+  @override
+  String get viewIsNot => 'δεν είναι';
+  @override
+  String get viewHas => 'υπάρχει';
+  @override
+  String get viewLacks => 'λείπει';
+  @override
+  String get viewRest => 'Άλλες λέξεις για αναζήτηση';
+  @override
+  String get viewRestHint =>
+      'Όπως στο πλαίσιο αναζήτησης: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Πού να γίνει η αναζήτηση';
+  @override
+  String get viewHere => 'Αυτό το έργο';
+  @override
+  String get viewEverywhere => 'Όλη η βιβλιοθήκη';
+  @override
+  String get viewSees => 'Τι να εμφανίζεται από κάθε σημείωση';
+  @override
+  String get viewSeesHint => 'Με αυτή τη σειρά· σύρετε για μετακίνηση';
+  @override
+  String get viewOrder => 'Ομαδοποίηση και σειρά';
+  @override
+  String get viewNoGroup => 'Χωρίς ομάδες';
+  @override
+  String get viewNoSort => 'Όπως τις βρίσκει η αναζήτηση';
+  @override
+  String get viewMost => 'Το πολύ';
+  @override
+  String get viewGroupHint =>
+      'Ένας τίτλος, μια στήλη ή μια μέτρηση για κάθε τιμή';
+  @override
+  String get viewShowText => 'Εμφάνιση του κειμένου στη σημείωση';
+  @override
+  String get viewFix => 'Διόρθωση με τον επεξεργαστή';
+  @override
+  String get formatPanelNoView =>
+      'Εκτός βιβλιοθήκης δεν υπάρχουν σημειώσεις για εμφάνιση';
+  @override
   String get viewNoProject => 'Αυτή η σημείωση δεν ανήκει σε κανένα έργο.';
   @override
   String get projectTypesTitle => 'Τύποι έργων';
@@ -6882,6 +6981,95 @@ final class GreekStrings extends Strings {
   String get projectTypesAbout =>
       'Οι σημειώσεις που έχουν ήδη γραφτεί δεν ξαναγράφονται: μια ιδιότητα που '
       'αφαιρείται εδώ μένει σε αυτές.';
+  @override
+  String get projectOverview => 'Επισκόπηση';
+  @override
+  String get typeOverviewAbout =>
+      'Κάθε νέο έργο αυτού του τύπου ξεκινά με αυτά τα πλαίσια. Τα υπάρχοντα '
+      'έργα μένουν όπως είναι.';
+  @override
+  String get typeOverviewNotesOf => 'Με τις σημειώσεις του';
+  @override
+  String get kindNewAbout =>
+      'Ένα είδος σημείωσης έχει δικές του ιδιότητες, όπως μια σκηνή έχει '
+      'κατάσταση. Τις προσθέτετε μετά.';
+  @override
+  String get kindOne => 'Μία λέγεται';
+  @override
+  String get kindOneHint => 'Το όνομα του κουμπιού που δημιουργεί μία.';
+  @override
+  String get kindMany => 'Πολλές λέγονται';
+  @override
+  String get kindManyHint => 'Το όνομα του φακέλου και του πλαισίου τους.';
+  @override
+  String get kindInOverview => 'Εμφάνιση στην επισκόπηση';
+  @override
+  String get kindInOverviewHint => 'Ένα πλαίσιο στα νέα έργα αυτού του τύπου.';
+  @override
+  String get kindInProjects => 'Και στα έργα που έχετε ήδη';
+  @override
+  String get kindInProjectsHint =>
+      'Το πλαίσιο μπαίνει στο τέλος της επισκόπησής τους.';
+  @override
+  String get fieldNameHint => 'Αυτό που διαβάζετε στην καρτέλα της σημείωσης.';
+  @override
+  String get fieldTextHint => 'Λίγες λέξεις, όπως τις γράφετε.';
+  @override
+  String get fieldNumberHint => 'Ένας αριθμός, για σύγκριση και ταξινόμηση.';
+  @override
+  String get fieldDateHint => 'Μια ημέρα του ημερολογίου.';
+  @override
+  String get fieldStoryDateHint =>
+      'Μια ημέρα της ιστορίας, στο δικό της ημερολόγιο.';
+  @override
+  String get fieldBooleanHint => 'Ναι ή όχι, με ένα πλαίσιο επιλογής.';
+  @override
+  String get fieldPictureHint =>
+      'Μια εικόνα της βιβλιοθήκης, που φαίνεται στην καρτέλα.';
+  @override
+  String get fieldFileHint =>
+      'Ένα αρχείο της βιβλιοθήκης, που ανοίγει από την καρτέλα.';
+  @override
+  String get fieldChoiceHint =>
+      'Για κατάσταση, ρόλο, προτεραιότητα: τιμές πάντα ίδιες, για μέτρημα και '
+      'στήλες.';
+  @override
+  String get fieldLinkHint => 'Μια άλλη σημείωση, με ένα πάτημα.';
+  @override
+  String get fieldLinksHint => 'Πολλές σημειώσεις, καθεμία με ένα πάτημα.';
+  @override
+  String get fieldChoicesHint =>
+      'Οι στήλες και οι μετρήσεις ακολουθούν αυτή τη σειρά.';
+  @override
+  String get fieldChoiceAdd => 'Προσθήκη τιμής';
+  @override
+  String get fieldListHint => 'Δίπλα στον τίτλο, στη λίστα των σημειώσεων.';
+  @override
+  String get fieldTimelineHint =>
+      'Στην κάρτα της ημέρας της: χρειάζεται ημερομηνία.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Κάτω από τον τίτλο, όταν η σημείωση είναι σε πίνακα.';
+  @override
+  String get fieldSheetHint => 'Στην καρτέλα της σημείωσης φαίνεται πάντα.';
+  @override
+  String get fieldExample => 'Πώς φαίνεται στη σημείωση';
+  @override
+  String get fieldWritten => 'Πώς γράφεται στη σημείωση';
+  @override
+  String get typeIntro => 'Τι είναι ένας τύπος έργου;';
+  @override
+  String get typeIntroOverview =>
+      'Τα πλαίσια με τα οποία ανοίγει ένα νέο έργο.';
+  @override
+  String get typeIntroKinds => 'Είδη σημειώσεων';
+  @override
+  String get typeIntroKindsHint => 'Σκηνές, χαρακτήρες, τόποι: όσα χρειάζεστε.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Τι σημειώνετε για το καθένα και πού φαίνεται.';
+  @override
+  String get guideOpen => 'Άνοιγμα του οδηγού';
   @override
   String get projectKindAdd => 'Προσθήκη είδους σημείωσης';
   @override

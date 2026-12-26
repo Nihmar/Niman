@@ -15,6 +15,27 @@ String fieldKindText(ProjectFieldKind kind) => switch (kind) {
   ProjectFieldKind.links => AppStrings.fieldLinks,
 };
 
+/// What a kind of field is for, in a line.
+String fieldKindHint(ProjectFieldKind kind) => switch (kind) {
+  ProjectFieldKind.text => AppStrings.fieldTextHint,
+  ProjectFieldKind.number => AppStrings.fieldNumberHint,
+  ProjectFieldKind.date => AppStrings.fieldDateHint,
+  ProjectFieldKind.storyDate => AppStrings.fieldStoryDateHint,
+  ProjectFieldKind.boolean => AppStrings.fieldBooleanHint,
+  ProjectFieldKind.picture => AppStrings.fieldPictureHint,
+  ProjectFieldKind.file => AppStrings.fieldFileHint,
+  ProjectFieldKind.choice => AppStrings.fieldChoiceHint,
+  ProjectFieldKind.link => AppStrings.fieldLinkHint,
+  ProjectFieldKind.links => AppStrings.fieldLinksHint,
+};
+
+/// Where in the place [id] a field shows.
+String fieldPlaceHint(String id) => switch (id) {
+  'list' => AppStrings.fieldListHint,
+  'timeline' => AppStrings.fieldTimelineHint,
+  _ => AppStrings.fieldWhiteboardHint,
+};
+
 /// The places a field can show in besides the sheet, as a template writes them
 /// and as they are called.
 List<(String, String)> get fieldPlaces => [

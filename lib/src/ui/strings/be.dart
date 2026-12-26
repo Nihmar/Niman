@@ -6737,6 +6737,103 @@ final class BelarusianStrings extends Strings {
   @override
   String get overviewCustomise => 'Наладзіць';
   @override
+  String get overviewAddPanel => 'Дадаць панэль';
+  @override
+  String get overviewFromNotes => 'З нататак праекта';
+  @override
+  String get overviewFromScratch => 'З нуля';
+  @override
+  String get overviewOwnView => 'Свой выгляд';
+  @override
+  String get overviewOwnText => 'Тэкст';
+  @override
+  String get overviewPresent => 'Ужо ёсць';
+  @override
+  String get overviewStandard => 'Вярнуць стандартны';
+  @override
+  String get overviewHalf => 'Палова шырыні';
+  @override
+  String get overviewFull => 'Уся шырыня';
+  @override
+  String get viewEdit => 'Змяніць выгляд';
+  @override
+  String get viewInsert => 'Выгляд нататак';
+  @override
+  String get viewHow => 'Як іх паказваць';
+  @override
+  String get viewParts => 'Гатовыя часткі';
+  @override
+  String get viewCounts => 'Падлікі';
+  @override
+  String get viewHintTable =>
+      'Радок для кожнай нататкі, слупок для кожнай уласцівасці';
+  @override
+  String get viewHintCards =>
+      'Картка для кожнай нататкі, з яе выявай, калі яна ёсць';
+  @override
+  String get viewHintColumns =>
+      'Дошка: картка, перанесеная ў іншы слупок, змяняе сваю нататку';
+  @override
+  String get viewHintCounts => 'Колькі нататак маюць кожнае значэнне';
+  @override
+  String get viewHintProgress => 'Напісаныя словы ў параўнанні з мэтай';
+  @override
+  String get viewHintProjects => "Праекты, якія з'яўляюцца яго часткай";
+  @override
+  String get viewHintChapters => 'Раздзелы з іх словамі';
+  @override
+  String get viewHintTimeline => 'Тое, што адбываецца, у тым парадку';
+  @override
+  String get viewHintChecks => 'Што засталося ўпарадкаваць';
+  @override
+  String get viewWhich => 'Якія нататкі';
+  @override
+  String get viewWhichHint =>
+      'Адзін від або некалькі; без выбару — нататкі ўсіх відаў';
+  @override
+  String get viewAddCondition => 'Дадаць умову';
+  @override
+  String get viewIs => 'роўна';
+  @override
+  String get viewIsNot => 'не роўна';
+  @override
+  String get viewHas => 'ёсць';
+  @override
+  String get viewLacks => 'адсутнічае';
+  @override
+  String get viewRest => 'Іншыя словы для пошуку';
+  @override
+  String get viewRestHint =>
+      'Як у полі пошуку: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Дзе шукаць';
+  @override
+  String get viewHere => 'Гэты праект';
+  @override
+  String get viewEverywhere => 'Уся бібліятэка';
+  @override
+  String get viewSees => 'Што паказваць з кожнай нататкі';
+  @override
+  String get viewSeesHint => 'У такім парадку; перацягніце, каб перамясціць';
+  @override
+  String get viewOrder => 'Групы і парадак';
+  @override
+  String get viewNoGroup => 'Без груп';
+  @override
+  String get viewNoSort => 'Як іх знаходзіць пошук';
+  @override
+  String get viewMost => 'Не больш за';
+  @override
+  String get viewGroupHint =>
+      'Адзін загаловак, слупок або падлік для кожнага значэння';
+  @override
+  String get viewShowText => 'Паказаць тэкст у нататцы';
+  @override
+  String get viewFix => 'Выправіць у рэдактары';
+  @override
+  String get formatPanelNoView =>
+      'Па-за бібліятэкай няма нататак, якія можна паказаць';
+  @override
   String get viewNoProject => 'Гэтая нататка не ўваходзіць ні ў адзін праект.';
   @override
   String get projectTypesTitle => 'Тыпы праектаў';
@@ -6744,6 +6841,88 @@ final class BelarusianStrings extends Strings {
   String get projectTypesAbout =>
       'Ужо напісаныя нататкі не перапісваюцца: уласцівасць, прыбраная тут, '
       'застаецца ў іх.';
+  @override
+  String get projectOverview => 'Агляд';
+  @override
+  String get typeOverviewAbout =>
+      'Кожны новы праект гэтага тыпу пачынаецца з гэтых панэляў. Праекты, што '
+      'ўжо ёсць, застаюцца як былі.';
+  @override
+  String get typeOverviewNotesOf => 'З нататкамі праекта';
+  @override
+  String get kindNewAbout =>
+      'Від нататак мае свае ўласцівасці, як сцэна мае статус. Вы дадасце іх '
+      'пасля.';
+  @override
+  String get kindOne => 'Адна называецца';
+  @override
+  String get kindOneHint => 'Назва кнопкі, якая яе стварае.';
+  @override
+  String get kindMany => 'Многія называюцца';
+  @override
+  String get kindManyHint => 'Назва іх папкі і іх панэлі.';
+  @override
+  String get kindInOverview => 'Паказваць іх у аглядзе';
+  @override
+  String get kindInOverviewHint => 'Панэль у новых праектах гэтага тыпу.';
+  @override
+  String get kindInProjects => 'Таксама ў праектах, якія ўжо ёсць';
+  @override
+  String get kindInProjectsHint => 'Панэль дадаецца ў канец іх агляду.';
+  @override
+  String get fieldNameHint => 'Тое, што вы чытаеце на картцы нататкі.';
+  @override
+  String get fieldTextHint => 'Некалькі слоў, як вы іх напішаце.';
+  @override
+  String get fieldNumberHint => 'Лік, каб параўноўваць і сартаваць.';
+  @override
+  String get fieldDateHint => 'Дзень календара.';
+  @override
+  String get fieldStoryDateHint => 'Дзень гісторыі, у яе ўласным календары.';
+  @override
+  String get fieldBooleanHint => 'Так або не, са сцяжком.';
+  @override
+  String get fieldPictureHint => 'Выява з бібліятэкі, паказаная на картцы.';
+  @override
+  String get fieldFileHint => 'Файл з бібліятэкі, які адкрываецца з карткі.';
+  @override
+  String get fieldChoiceHint =>
+      'Для статусу, ролі, прыярытэту: заўсёды аднолькавыя значэнні, якія можна '
+      'лічыць і ставіць у слупкі.';
+  @override
+  String get fieldLinkHint => 'Іншая нататка, да якой адзін націск.';
+  @override
+  String get fieldLinksHint => 'Некалькі нататак, да кожнай адзін націск.';
+  @override
+  String get fieldChoicesHint => 'Слупкі і падлікі ідуць у гэтым парадку.';
+  @override
+  String get fieldChoiceAdd => 'Дадаць значэнне';
+  @override
+  String get fieldListHint => 'Побач з назвай, у спісе нататак.';
+  @override
+  String get fieldTimelineHint => 'На картцы яе дня: патрэбна дата.';
+  @override
+  String get fieldWhiteboardHint => 'Пад назвай, калі нататка на дошцы.';
+  @override
+  String get fieldSheetHint => 'На картцы нататкі яна паказваецца заўсёды.';
+  @override
+  String get fieldExample => 'Як гэта выглядае ў нататцы';
+  @override
+  String get fieldWritten => 'Як гэта запісана ў нататцы';
+  @override
+  String get typeIntro => 'Што такое тып праекта?';
+  @override
+  String get typeIntroOverview => 'Панэлі, з якімі адкрываецца новы праект.';
+  @override
+  String get typeIntroKinds => 'Віды нататак';
+  @override
+  String get typeIntroKindsHint =>
+      'Сцэны, персанажы, месцы: тыя, што вам патрэбныя.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Што вы запісваеце пра кожную і дзе гэта відаць.';
+  @override
+  String get guideOpen => 'Адкрыць даведнік';
   @override
   String get projectKindAdd => 'Дадаць від нататкі';
   @override

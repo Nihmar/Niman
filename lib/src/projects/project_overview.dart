@@ -11,6 +11,7 @@ import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/manuscript.dart';
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_kinds.dart';
+import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_sections.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_notes.dart';
@@ -123,6 +124,13 @@ int? _goalOf(TypedNote? note) =>
 /// The `type:` of the notes the Overview lists as characters.
 const String characterNoteType = 'character';
 
+/// The field the scenes of a type, of [templates], are counted by: the first it
+/// declares with a list to choose from.
+ProjectField? sceneStatusOf(List<ProjectTemplate> templates) => [
+  for (final template in templates)
+    if (template.type == sceneNoteType) ...template.declaration.fields,
+].where((field) => field.choices.isNotEmpty).firstOrNull;
+
 /// Reads the Overview of [project]: all of it from the index, but for the
 /// order of the Manuscript and the first line of one scene.
 Future<ProjectOverview> readProjectOverview(
@@ -141,10 +149,7 @@ Future<ProjectOverview> readProjectOverview(
   );
   final inBook = {for (final note in placed.values) ?note?.note.path};
   final templates = await state.templatesOf(project);
-  final status = [
-    for (final template in templates)
-      if (template.type == sceneNoteType) ...template.declaration.fields,
-  ].where((field) => field.choices.isNotEmpty).firstOrNull;
+  final status = sceneStatusOf(templates);
   final counts = <String, int>{
     for (final value in status?.choices ?? const <String>[]) value: 0,
   };

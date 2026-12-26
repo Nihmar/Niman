@@ -61,6 +61,9 @@ enum ToolbarItem {
   /// The diagram picker: a starter fence at the caret (#1415).
   diagram('diagram', 'toolbar-diagram', Icons.schema_outlined),
 
+  /// The view editor: a `view` block of the notes there are (#1599).
+  view('view', 'toolbar-view', Icons.dataset_outlined),
+
   /// An Eisenhower matrix at the caret (#1139).
   eisenhower('eisenhower', 'toolbar-eisenhower', Icons.grid_view_outlined),
 
@@ -137,6 +140,7 @@ enum ToolbarItem {
     ToolbarItem.inlineCode,
     ToolbarItem.inlineMath,
     ToolbarItem.embedNote,
+    ToolbarItem.view,
     ToolbarItem.eisenhower,
     ToolbarItem.mathBlock,
     ToolbarItem.footnote,
@@ -165,6 +169,7 @@ enum ToolbarItem {
     ToolbarItem.table,
     ToolbarItem.columns,
     ToolbarItem.diagram,
+    ToolbarItem.view,
     ToolbarItem.eisenhower,
     ToolbarItem.mathBlock,
     ToolbarItem.footnote,
@@ -201,6 +206,7 @@ enum ToolbarItem {
     ToolbarItem.table => AppStrings.toolbarTable,
     ToolbarItem.columns => AppStrings.toolbarColumns,
     ToolbarItem.diagram => AppStrings.toolbarDiagram,
+    ToolbarItem.view => AppStrings.viewInsert,
     ToolbarItem.eisenhower => AppStrings.eisenhowerMatrix,
     ToolbarItem.mathBlock => AppStrings.insertMathBlock,
     ToolbarItem.footnote => AppStrings.insertFootnote,
@@ -265,6 +271,7 @@ enum ToolbarItem {
     ToolbarItem.table ||
     ToolbarItem.columns ||
     ToolbarItem.diagram ||
+    ToolbarItem.view ||
     ToolbarItem.eisenhower ||
     ToolbarItem.mathBlock ||
     ToolbarItem.footnote ||

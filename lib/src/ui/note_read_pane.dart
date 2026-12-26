@@ -44,7 +44,7 @@ final class NoteReadPane extends StatelessWidget {
           ? parts.diagramSave.requestFromRead
           : null,
       child: FenceScope(
-        builders: parts.fences,
+        builders: parts.viewEdit.fences(read: true),
         child: MediaQuery(
           data: MediaQuery.of(context)
               .copyWith(textScaler: noteTextScalerOf(context)),

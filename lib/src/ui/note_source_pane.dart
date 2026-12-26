@@ -123,7 +123,10 @@ final class NoteSourcePane extends StatelessWidget {
         onSave: parts.diagramSave.offered
             ? parts.diagramSave.requestFromEditor
             : null,
-        child: FenceScope(builders: parts.fences, child: live(headExtent)),
+        child: FenceScope(
+          builders: parts.viewEdit.fences(read: false),
+          child: live(headExtent),
+        ),
       ),
     );
     // A row of the tree let go on the note writes a link to its file

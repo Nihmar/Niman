@@ -6635,6 +6635,103 @@ final class DanishStrings extends Strings {
   @override
   String get overviewCustomise => 'Tilpas';
   @override
+  String get overviewAddPanel => 'Tilføj et panel';
+  @override
+  String get overviewFromNotes => 'Fra projektets noter';
+  @override
+  String get overviewFromScratch => 'Fra bunden';
+  @override
+  String get overviewOwnView => 'Din egen visning';
+  @override
+  String get overviewOwnText => 'En tekst';
+  @override
+  String get overviewPresent => 'Er der allerede';
+  @override
+  String get overviewStandard => 'Tilbage til standarden';
+  @override
+  String get overviewHalf => 'Halv bredde';
+  @override
+  String get overviewFull => 'Hele bredden';
+  @override
+  String get viewEdit => 'Rediger visning';
+  @override
+  String get viewInsert => 'Visning af noterne';
+  @override
+  String get viewHow => 'Hvordan de vises';
+  @override
+  String get viewParts => 'Færdige dele';
+  @override
+  String get viewCounts => 'Antal';
+  @override
+  String get viewHintTable =>
+      'En række for hver note, en kolonne for hver egenskab';
+  @override
+  String get viewHintCards =>
+      'Et kort for hver note, med dens billede, hvis den har et';
+  @override
+  String get viewHintColumns =>
+      'En tavle: et kort flyttet til en anden kolonne ændrer sin note';
+  @override
+  String get viewHintCounts => 'Hvor mange noter der har hver værdi';
+  @override
+  String get viewHintProgress => 'De skrevne ord i forhold til målet';
+  @override
+  String get viewHintProjects => 'De projekter, der er en del af det';
+  @override
+  String get viewHintChapters => 'Kapitlerne med deres ord';
+  @override
+  String get viewHintTimeline => 'Hvad der sker, i den rækkefølge det sker';
+  @override
+  String get viewHintChecks => 'Hvad der mangler at blive ordnet';
+  @override
+  String get viewWhich => 'Hvilke noter';
+  @override
+  String get viewWhichHint =>
+      'En type eller flere; uden valg, noter af alle typer';
+  @override
+  String get viewAddCondition => 'Tilføj en betingelse';
+  @override
+  String get viewIs => 'er';
+  @override
+  String get viewIsNot => 'er ikke';
+  @override
+  String get viewHas => 'findes';
+  @override
+  String get viewLacks => 'mangler';
+  @override
+  String get viewRest => 'Andre ord at søge efter';
+  @override
+  String get viewRestHint =>
+      'Som i søgefeltet: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Hvor der søges';
+  @override
+  String get viewHere => 'Dette projekt';
+  @override
+  String get viewEverywhere => 'Hele biblioteket';
+  @override
+  String get viewSees => 'Hvad der vises af hver note';
+  @override
+  String get viewSeesHint => 'I denne rækkefølge; træk for at flytte';
+  @override
+  String get viewOrder => 'Gruppér og sortér';
+  @override
+  String get viewNoGroup => 'Ingen grupper';
+  @override
+  String get viewNoSort => 'Som søgningen finder dem';
+  @override
+  String get viewMost => 'Højst';
+  @override
+  String get viewGroupHint =>
+      'Én overskrift, kolonne eller optælling for hver værdi';
+  @override
+  String get viewShowText => 'Vis teksten i noten';
+  @override
+  String get viewFix => 'Ret med editoren';
+  @override
+  String get formatPanelNoView =>
+      'Uden for et bibliotek er der ingen noter at vise';
+  @override
   String get viewNoProject => 'Denne note er ikke i et projekt.';
   @override
   String get projectTypesTitle => 'Projekttyper';
@@ -6642,6 +6739,89 @@ final class DanishStrings extends Strings {
   String get projectTypesAbout =>
       'Noter, der allerede er skrevet, bliver ikke omskrevet: en egenskab '
       'fjernet her bliver i dem.';
+  @override
+  String get projectOverview => 'Oversigt';
+  @override
+  String get typeOverviewAbout =>
+      'Hvert nyt projekt af denne type begynder med disse paneler. De '
+      'projekter, der allerede findes, forbliver, som de er.';
+  @override
+  String get typeOverviewNotesOf => 'Med noterne fra';
+  @override
+  String get kindNewAbout =>
+      'En slags note har sine egne egenskaber, som en scene har sin status. '
+      'Dem tilføjer du bagefter.';
+  @override
+  String get kindOne => 'Én hedder';
+  @override
+  String get kindOneHint => 'Navnet på knappen, der opretter en.';
+  @override
+  String get kindMany => 'Flere hedder';
+  @override
+  String get kindManyHint => 'Navnet på deres mappe og deres panel.';
+  @override
+  String get kindInOverview => 'Vis dem i oversigten';
+  @override
+  String get kindInOverviewHint => 'Et panel i nye projekter af denne type.';
+  @override
+  String get kindInProjects => 'Også i de projekter, du allerede har';
+  @override
+  String get kindInProjectsHint => 'Panelet kommer sidst i deres oversigt.';
+  @override
+  String get fieldNameHint => 'Det, du læser på notens ark.';
+  @override
+  String get fieldTextHint => 'Et par ord, som du skriver dem.';
+  @override
+  String get fieldNumberHint => 'Et tal, til at sammenligne og sortere.';
+  @override
+  String get fieldDateHint => 'En dag i kalenderen.';
+  @override
+  String get fieldStoryDateHint => 'En dag i historien, i dens egen kalender.';
+  @override
+  String get fieldBooleanHint => 'Ja eller nej, med et felt til at afkrydse.';
+  @override
+  String get fieldPictureHint => 'Et billede fra biblioteket, vist på arket.';
+  @override
+  String get fieldFileHint => 'En fil fra biblioteket, der åbnes fra arket.';
+  @override
+  String get fieldChoiceHint =>
+      'Til en status, en rolle, en prioritet: værdier, der altid er de samme, '
+      'til at tælle og sætte i kolonner.';
+  @override
+  String get fieldLinkHint => 'En anden note, ét tryk væk.';
+  @override
+  String get fieldLinksHint => 'Flere noter, hver ét tryk væk.';
+  @override
+  String get fieldChoicesHint =>
+      'Kolonner og optællinger følger denne rækkefølge.';
+  @override
+  String get fieldChoiceAdd => 'Tilføj en værdi';
+  @override
+  String get fieldListHint => 'Ved siden af titlen, i listen over noter.';
+  @override
+  String get fieldTimelineHint => 'På kortet for sin dag: det kræver en dato.';
+  @override
+  String get fieldWhiteboardHint => 'Under titlen, når noten er på en tavle.';
+  @override
+  String get fieldSheetHint => 'På notens ark vises den altid.';
+  @override
+  String get fieldExample => 'Sådan ser det ud i noten';
+  @override
+  String get fieldWritten => 'Sådan står det i noten';
+  @override
+  String get typeIntro => 'Hvad er en projekttype?';
+  @override
+  String get typeIntroOverview => 'De paneler, et nyt projekt åbner med.';
+  @override
+  String get typeIntroKinds => 'Slags noter';
+  @override
+  String get typeIntroKindsHint =>
+      'Scener, figurer, steder: dem du har brug for.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Det, du skriver ned om hver, og hvor det vises.';
+  @override
+  String get guideOpen => 'Åbn vejledningen';
   @override
   String get projectKindAdd => 'Tilføj en slags note';
   @override

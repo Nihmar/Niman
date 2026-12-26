@@ -6,7 +6,7 @@ import 'package:niman/src/diagrams/builder/draft_read.dart';
 import 'package:niman/src/diagrams/builder/draft_reader.dart';
 import 'package:niman/src/diagrams/builder/draft_size.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
-import 'package:niman/src/diagrams/builder/mermaid_fence.dart';
+import 'package:niman/src/editor/note_fence.dart';
 
 ({String Function(int) at, int count}) _note(String text) {
   final lines = text.split('\n');

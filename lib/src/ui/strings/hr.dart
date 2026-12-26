@@ -6739,6 +6739,101 @@ final class CroatianStrings extends Strings {
   @override
   String get overviewCustomise => 'Prilagodi';
   @override
+  String get overviewAddPanel => 'Dodaj okvir';
+  @override
+  String get overviewFromNotes => 'Iz bilješki projekta';
+  @override
+  String get overviewFromScratch => 'Od nule';
+  @override
+  String get overviewOwnView => 'Tvoj prikaz';
+  @override
+  String get overviewOwnText => 'Tekst';
+  @override
+  String get overviewPresent => 'Već je tu';
+  @override
+  String get overviewStandard => 'Vrati na standardni';
+  @override
+  String get overviewHalf => 'Pola širine';
+  @override
+  String get overviewFull => 'Cijela širina';
+  @override
+  String get viewEdit => 'Uredi prikaz';
+  @override
+  String get viewInsert => 'Prikaz bilješki';
+  @override
+  String get viewHow => 'Kako ih prikazati';
+  @override
+  String get viewParts => 'Gotovi dijelovi';
+  @override
+  String get viewCounts => 'Brojevi';
+  @override
+  String get viewHintTable =>
+      'Redak za svaku bilješku, stupac za svako svojstvo';
+  @override
+  String get viewHintCards => 'Kartica za svaku bilješku, sa slikom ako je ima';
+  @override
+  String get viewHintColumns =>
+      'Ploča: kartica premještena u drugi stupac mijenja svoju bilješku';
+  @override
+  String get viewHintCounts => 'Koliko bilješki ima svaku vrijednost';
+  @override
+  String get viewHintProgress => 'Napisane riječi u odnosu na cilj';
+  @override
+  String get viewHintProjects => 'Projekti koji su njegov dio';
+  @override
+  String get viewHintChapters => 'Poglavlja, s njihovim riječima';
+  @override
+  String get viewHintTimeline => 'Što se događa, redom kojim se događa';
+  @override
+  String get viewHintChecks => 'Što je ostalo za srediti';
+  @override
+  String get viewWhich => 'Koje bilješke';
+  @override
+  String get viewWhichHint =>
+      'Jedna vrsta ili više; bez odabira, bilješke svih vrsta';
+  @override
+  String get viewAddCondition => 'Dodaj uvjet';
+  @override
+  String get viewIs => 'je';
+  @override
+  String get viewIsNot => 'nije';
+  @override
+  String get viewHas => 'postoji';
+  @override
+  String get viewLacks => 'nedostaje';
+  @override
+  String get viewRest => 'Druge riječi za traženje';
+  @override
+  String get viewRestHint =>
+      'Kao u polju za pretraživanje: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Gdje tražiti';
+  @override
+  String get viewHere => 'Ovaj projekt';
+  @override
+  String get viewEverywhere => 'Cijela knjižnica';
+  @override
+  String get viewSees => 'Što prikazati od svake bilješke';
+  @override
+  String get viewSeesHint => 'Ovim redom; povuci za premještanje';
+  @override
+  String get viewOrder => 'Grupiraj i poredaj';
+  @override
+  String get viewNoGroup => 'Bez grupa';
+  @override
+  String get viewNoSort => 'Kako ih pretraga nađe';
+  @override
+  String get viewMost => 'Najviše';
+  @override
+  String get viewGroupHint =>
+      'Jedan naslov, stupac ili broj za svaku vrijednost';
+  @override
+  String get viewShowText => 'Prikaži tekst u bilješci';
+  @override
+  String get viewFix => 'Ispravi u uređivaču';
+  @override
+  String get formatPanelNoView => 'Izvan knjižnice nema bilješki za prikaz';
+  @override
   String get viewNoProject => 'Ova bilješka nije ni u jednom projektu.';
   @override
   String get projectTypesTitle => 'Vrste projekata';
@@ -6746,6 +6841,86 @@ final class CroatianStrings extends Strings {
   String get projectTypesAbout =>
       'Već napisane bilješke ne prepisuju se: svojstvo uklonjeno ovdje ostaje '
       'u njima.';
+  @override
+  String get projectOverview => 'Pregled';
+  @override
+  String get typeOverviewAbout =>
+      'Svaki novi projekt ove vrste počinje s ovim okvirima. Postojeći '
+      'projekti ostaju kakvi jesu.';
+  @override
+  String get typeOverviewNotesOf => 'S bilješkama projekta';
+  @override
+  String get kindNewAbout =>
+      'Vrsta bilješke ima svoja svojstva, kao što scena ima status. Dodaješ ih '
+      'poslije.';
+  @override
+  String get kindOne => 'Jedna se zove';
+  @override
+  String get kindOneHint => 'Naziv gumba koji je stvara.';
+  @override
+  String get kindMany => 'Više njih se zove';
+  @override
+  String get kindManyHint => 'Naziv njihove mape i njihova okvira.';
+  @override
+  String get kindInOverview => 'Prikaži ih u pregledu';
+  @override
+  String get kindInOverviewHint => 'Okvir u novim projektima ove vrste.';
+  @override
+  String get kindInProjects => 'I u projektima koje već imaš';
+  @override
+  String get kindInProjectsHint => 'Okvir ide na kraj njihova pregleda.';
+  @override
+  String get fieldNameHint => 'Ono što čitaš na kartici bilješke.';
+  @override
+  String get fieldTextHint => 'Nekoliko riječi, kako ih napišeš.';
+  @override
+  String get fieldNumberHint => 'Broj, za usporedbu i sortiranje.';
+  @override
+  String get fieldDateHint => 'Dan iz kalendara.';
+  @override
+  String get fieldStoryDateHint => 'Dan priče, u njezinu kalendaru.';
+  @override
+  String get fieldBooleanHint => 'Da ili ne, s kućicom za označavanje.';
+  @override
+  String get fieldPictureHint => 'Slika iz knjižnice, prikazana na kartici.';
+  @override
+  String get fieldFileHint => 'Datoteka iz knjižnice, otvara se s kartice.';
+  @override
+  String get fieldChoiceHint =>
+      'Za status, ulogu, prioritet: uvijek iste vrijednosti, za brojanje i '
+      'stupce.';
+  @override
+  String get fieldLinkHint => 'Druga bilješka, na jedan dodir.';
+  @override
+  String get fieldLinksHint => 'Više bilješki, svaka na jedan dodir.';
+  @override
+  String get fieldChoicesHint => 'Stupci i brojanja slijede ovaj redoslijed.';
+  @override
+  String get fieldChoiceAdd => 'Dodaj vrijednost';
+  @override
+  String get fieldListHint => 'Uz naslov, na popisu bilješki.';
+  @override
+  String get fieldTimelineHint => 'Na kartici svog dana: potreban je datum.';
+  @override
+  String get fieldWhiteboardHint => 'Ispod naslova, kad je bilješka na ploči.';
+  @override
+  String get fieldSheetHint => 'Na kartici bilješke uvijek se vidi.';
+  @override
+  String get fieldExample => 'Kako izgleda u bilješci';
+  @override
+  String get fieldWritten => 'Kako je zapisano u bilješci';
+  @override
+  String get typeIntro => 'Što je vrsta projekta?';
+  @override
+  String get typeIntroOverview => 'Okviri s kojima se otvara novi projekt.';
+  @override
+  String get typeIntroKinds => 'Vrste bilješki';
+  @override
+  String get typeIntroKindsHint => 'Scene, likovi, mjesta: one koje trebaš.';
+  @override
+  String get typeIntroFieldsHint => 'Što o svakoj bilježiš i gdje se vidi.';
+  @override
+  String get guideOpen => 'Otvori vodič';
   @override
   String get projectKindAdd => 'Dodaj vrstu bilješke';
   @override

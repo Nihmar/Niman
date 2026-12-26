@@ -12,6 +12,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/new_project.dart' show projectTypeNames;
+import 'package:niman/src/projects/overview_blocks.dart' show kindPanel;
 import 'package:niman/src/projects/project_field.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/project_types.dart';
@@ -19,6 +20,7 @@ import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/projects/type_edits.dart';
 import 'package:niman/src/projects/type_updates.dart';
+import 'package:niman/src/ui/guide_button.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/projects/project_icons.dart';
@@ -27,6 +29,9 @@ import 'package:niman/src/ui/projects/project_note_picker.dart'
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/types/field_dialog.dart';
 import 'package:niman/src/ui/projects/types/field_text.dart';
+import 'package:niman/src/ui/projects/types/kind_dialog.dart';
+import 'package:niman/src/ui/projects/types/type_intro.dart';
+import 'package:niman/src/ui/projects/types/type_overview.dart';
 import 'package:niman/src/ui/projects/types/type_updates_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -57,6 +62,15 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
   /// The templates of [_type] with fields of their own to have.
   List<ProjectTemplate> _kinds = const [];
 
+  /// All of them: the project's note has one too.
+  List<ProjectTemplate> _templates = const [];
+
+  /// Whether its Overview is on screen, and not a kind of note.
+  bool _overview = false;
+
+  /// Whether the type is still the app's own, not copied in the library.
+  bool _untouched = false;
+
   /// What the app's own type has more than [_type].
   List<TypeAddition> _news = const [];
 
@@ -70,6 +84,10 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
       _kinds.where((kind) => kind.path == _shown).firstOrNull ??
       _kinds.firstOrNull;
 
+  /// The template of the project's note, which its Overview is in.
+  ProjectTemplate? get _project =>
+      _templates.where((it) => it.type == projectNoteType).firstOrNull;
+
   @override
   void initState() {
     super.initState();
@@ -81,13 +99,17 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
     final types = await projectTypeNames(_session);
     final now = type ?? _type ?? types.first;
     final templates = await shownTemplates(_session, now);
+    final untouched = (await projectTemplates(_session, now)).isEmpty;
     final news = typeAdditions(now, templates);
     if (!mounted || asked != _asked) return;
     setState(() {
       _types = types;
       _type = now;
       _news = news;
+      _untouched = untouched;
       _shown = shown ?? _shown;
+      if (shown != null) _overview = false;
+      _templates = templates;
       _kinds = [
         for (final template in templates)
           if (template.type case final kind?
@@ -163,17 +185,28 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
 
   Future<void> _addKind() async {
     final type = _type!;
-    final typed = await showNameDialog(
+    final asked = await showKindDialog(
       context,
-      title: AppStrings.projectKindAdd,
-      initial: '',
+      projects: projectsOfType(widget.sheets, type).length,
     );
-    final name = sanitizeName(typed?.trim() ?? '', fallback: '');
-    if (name.isEmpty) return;
+    if (asked == null) return;
     await _making(() async {
       await ensureProjectType(_session, type);
-      final made = await addNoteKind(_session, type, name);
+      final made = await addNoteKind(
+        _session,
+        type,
+        asked.one,
+        folder: asked.many,
+      );
       if (made == null) return _say(AppStrings.projectFolderTaken);
+      final shown = await addPanelToType(
+        widget.sheets,
+        type,
+        kindPanel(kindTypeOf(asked.one), asked.many),
+        overview: asked.overview,
+        projects: asked.projects,
+      );
+      if (!shown) _say(AppStrings.sheetBrokenTemplate);
       await _read(shown: made);
     });
   }
@@ -289,7 +322,10 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     key: const Key('project-types'),
-    appBar: AppBar(title: Text(AppStrings.projectTypesTitle)),
+    appBar: AppBar(
+      title: Text(AppStrings.projectTypesTitle),
+      actions: const [GuideButton('projects#changing-a-type')],
+    ),
     body: SafeArea(
       child: _type == null
           ? const SizedBox.shrink()
@@ -303,6 +339,28 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
   );
 
   Widget _body(BuildContext context) {
+    if (_project case final project? when _overview) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _head(context, null, broken: false),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: TypeOverview(
+                key: ValueKey(project.path),
+                sheets: widget.sheets,
+                type: _type!,
+                templates: _templates,
+                template: project,
+                onWritten: () => unawaited(_read()),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     final template = _template;
     final fields = template?.declaration.fields ?? const <ProjectField>[];
     final broken =
@@ -376,6 +434,7 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          TypeIntro(open: _untouched),
           Wrap(
             spacing: 12,
             crossAxisAlignment: WrapCrossAlignment.center,
@@ -408,6 +467,15 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
             spacing: 8,
             runSpacing: 8,
             children: [
+              if (_project != null)
+                ChoiceChip(
+                  key: const Key('type-overview'),
+                  avatar: const Icon(Icons.dashboard_outlined, size: 18),
+                  showCheckmark: false,
+                  label: Text(AppStrings.projectOverview),
+                  selected: _overview,
+                  onSelected: (_) => setState(() => _overview = true),
+                ),
               for (final kind in _kinds)
                 ChoiceChip(
                   key: Key('type-kind-${kind.type}'),
@@ -415,7 +483,10 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
                   showCheckmark: false,
                   label: Text(templateLabel(kind)),
                   selected: kind == template,
-                  onSelected: (_) => setState(() => _shown = kind.path),
+                  onSelected: (_) => setState(() {
+                    _overview = false;
+                    _shown = kind.path;
+                  }),
                 ),
               ActionChip(
                 key: const Key('type-kind-add'),
@@ -429,6 +500,8 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
           Text(
             broken
                 ? AppStrings.sheetBrokenTemplate
+                : template == null && _overview
+                ? AppStrings.typeOverviewAbout
                 : AppStrings.projectTypesAbout,
             style: theme.textTheme.bodySmall?.copyWith(
               color: broken

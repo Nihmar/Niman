@@ -21,6 +21,7 @@ import 'package:niman/src/ui/projects/story/story_text.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/views/view_answer.dart';
 import 'package:niman/src/views/view_block.dart';
+import 'package:niman/src/views/view_fields.dart';
 import 'package:niman/src/views/view_grouping.dart';
 import 'package:path/path.dart' as p;
 
@@ -91,7 +92,7 @@ final class ViewReader {
         : await state.templatesOf(names);
     final keys = await search.fieldKeys();
     final typed = parseQuery(block.find, fieldKeys: keys);
-    final known = _Fields(templates, typed);
+    final known = ViewFields(templates, typed);
     final sort = _computed(block.sort?.replaceFirst('-', ''), known);
     final query = SearchQuery(
       text: typed.text,
@@ -228,7 +229,7 @@ final class ViewReader {
   /// [name], lowercased, when it is one of the fields no note writes: where a
   /// scene is in the book, how many scenes name a note, and the first line of
   /// its text. Null for any other, and for one the type has a field called so.
-  static String? _computed(String? name, _Fields known) {
+  static String? _computed(String? name, ViewFields known) {
     final key = name?.toLowerCase();
     return const {'chapter', 'scenes', 'text'}.contains(key) &&
             known.of(key!) == null
@@ -345,7 +346,7 @@ final class ViewReader {
   }
 
   /// What [query] looks for, a piece for each thing it asks.
-  static List<String> _about(SearchQuery query, _Fields known) {
+  static List<String> _about(SearchQuery query, ViewFields known) {
     final words = query.containsText.trim();
     final pieces = [
       for (final filter in query.filters)
@@ -372,7 +373,7 @@ final class ViewReader {
   static ViewCell _cell(
     TypedNote note,
     String key,
-    _Fields known,
+    ViewFields known,
     ProjectCalendars? calendars,
   ) {
     final row = note.row;
@@ -420,60 +421,4 @@ final class ViewReader {
   }
 
   static String _day(DateTime time) => time.toString().substring(0, 10);
-}
-
-/// What the templates of a project say of the fields of its notes.
-final class _Fields {
-  /// Those of the kinds [query] asks for come first.
-  factory(List<ProjectTemplate> templates, SearchQuery query) {
-    final asked = {
-      for (final filter in query.filters)
-        if (filter.key == 'type' && !filter.negated) filter.value.toLowerCase(),
-    };
-    return _Fields._([
-      for (final it in templates)
-        if (asked.contains(it.type)) it,
-      for (final it in templates)
-        if (!asked.contains(it.type)) it,
-    ]);
-  }
-
-  const new _(this._templates);
-
-  final List<ProjectTemplate> _templates;
-
-  /// The field called [key], lowercased.
-  ProjectField? of(String key) {
-    for (final template in _templates) {
-      for (final field in template.declaration.fields) {
-        if (field.key.toLowerCase() == key) return field;
-      }
-    }
-    return null;
-  }
-
-  /// What the notes of `type:` [type] are called.
-  String kind(String type) {
-    for (final template in _templates) {
-      if (template.type == type.toLowerCase()) {
-        return p.posix.basenameWithoutExtension(template.path);
-      }
-    }
-    return type;
-  }
-
-  /// What the field [name] is called.
-  String label(String name) => switch (name.toLowerCase()) {
-    'title' => AppStrings.shelfSortTitle,
-    'words' => AppStrings.manuscriptWords,
-    'modified' => AppStrings.sortLastModified,
-    'created' => AppStrings.sortDateCreated,
-    'chapter' when of('chapter') == null => AppStrings.manuscriptChapter,
-    'scenes' when of('scenes') == null => AppStrings.novelScenes,
-    'text' when of('text') == null => AppStrings.whiteboardKindText,
-    final key => of(key)?.label ?? name,
-  };
-
-  /// What the field [key] is picked from; none for one that is not a choice.
-  List<String> choicesOf(String key) => of(key)?.choices ?? const [];
 }

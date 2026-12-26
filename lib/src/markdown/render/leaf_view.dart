@@ -162,10 +162,12 @@ final class LeafView extends StatelessWidget {
     // A `todo` or a `view` fence is its question, empty or not: what it asks
     // for, where that is at hand, and the code it is where not.
     if (language != null && !leaf.continued && leaf.closed) {
-      final answer = FenceScope.of(
+      final answer = FenceScope.of(context, language)?.build(
         context,
-        language,
-      )?.build(context, source: leaf.code.join('\n'), theme: theme);
+        source: leaf.code.join('\n'),
+        theme: theme,
+        fenceLine: leaf.node.line,
+      );
       if (answer != null) return answer;
     }
     if (leaf.drawsDiagram) {

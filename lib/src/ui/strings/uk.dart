@@ -6740,6 +6740,103 @@ final class UkrainianStrings extends Strings {
   @override
   String get overviewCustomise => 'Налаштувати';
   @override
+  String get overviewAddPanel => 'Додати панель';
+  @override
+  String get overviewFromNotes => 'З нотаток проєкту';
+  @override
+  String get overviewFromScratch => 'З нуля';
+  @override
+  String get overviewOwnView => 'Власне подання';
+  @override
+  String get overviewOwnText => 'Текст';
+  @override
+  String get overviewPresent => 'Уже є';
+  @override
+  String get overviewStandard => 'Повернути стандартний';
+  @override
+  String get overviewHalf => 'Половина ширини';
+  @override
+  String get overviewFull => 'Уся ширина';
+  @override
+  String get viewEdit => 'Змінити подання';
+  @override
+  String get viewInsert => 'Подання нотаток';
+  @override
+  String get viewHow => 'Як їх показувати';
+  @override
+  String get viewParts => 'Готові частини';
+  @override
+  String get viewCounts => 'Підрахунки';
+  @override
+  String get viewHintTable =>
+      'Рядок для кожної нотатки, стовпець для кожної властивості';
+  @override
+  String get viewHintCards =>
+      'Картка для кожної нотатки, з її зображенням, якщо воно є';
+  @override
+  String get viewHintColumns =>
+      'Дошка: картка, перенесена в інший стовпець, змінює свою нотатку';
+  @override
+  String get viewHintCounts => 'Скільки нотаток мають кожне значення';
+  @override
+  String get viewHintProgress => 'Написані слова порівняно з метою';
+  @override
+  String get viewHintProjects => 'Проєкти, які є його частиною';
+  @override
+  String get viewHintChapters => 'Розділи з їхніми словами';
+  @override
+  String get viewHintTimeline => 'Те, що відбувається, у порядку подій';
+  @override
+  String get viewHintChecks => 'Що залишилося впорядкувати';
+  @override
+  String get viewWhich => 'Які нотатки';
+  @override
+  String get viewWhichHint =>
+      'Один вид або кілька; без вибору — нотатки всіх видів';
+  @override
+  String get viewAddCondition => 'Додати умову';
+  @override
+  String get viewIs => 'дорівнює';
+  @override
+  String get viewIsNot => 'не дорівнює';
+  @override
+  String get viewHas => 'є';
+  @override
+  String get viewLacks => 'відсутнє';
+  @override
+  String get viewRest => 'Інші слова для пошуку';
+  @override
+  String get viewRestHint =>
+      'Як у полі пошуку: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Де шукати';
+  @override
+  String get viewHere => 'Цей проєкт';
+  @override
+  String get viewEverywhere => 'Уся бібліотека';
+  @override
+  String get viewSees => 'Що показувати з кожної нотатки';
+  @override
+  String get viewSeesHint => 'У такому порядку; перетягніть, щоб перемістити';
+  @override
+  String get viewOrder => 'Групи та порядок';
+  @override
+  String get viewNoGroup => 'Без груп';
+  @override
+  String get viewNoSort => 'Як їх знаходить пошук';
+  @override
+  String get viewMost => 'Щонайбільше';
+  @override
+  String get viewGroupHint =>
+      'Один заголовок, стовпець або підрахунок для кожного значення';
+  @override
+  String get viewShowText => 'Показати текст у нотатці';
+  @override
+  String get viewFix => 'Виправити в редакторі';
+  @override
+  String get formatPanelNoView =>
+      'Поза бібліотекою немає нотаток, які можна показати';
+  @override
   String get viewNoProject => 'Ця нотатка не належить до жодного проєкту.';
   @override
   String get projectTypesTitle => 'Типи проєктів';
@@ -6747,6 +6844,87 @@ final class UkrainianStrings extends Strings {
   String get projectTypesAbout =>
       'Уже написані нотатки не переписуються: властивість, прибрана тут, '
       'лишається в них.';
+  @override
+  String get projectOverview => 'Огляд';
+  @override
+  String get typeOverviewAbout =>
+      'Кожен новий проєкт цього типу починається з цих панелей. Наявні проєкти '
+      'лишаються як були.';
+  @override
+  String get typeOverviewNotesOf => 'З нотатками проєкту';
+  @override
+  String get kindNewAbout =>
+      'Вид нотаток має власні властивості, як сцена має статус. Ви додасте їх '
+      'потім.';
+  @override
+  String get kindOne => 'Одна називається';
+  @override
+  String get kindOneHint => 'Назва кнопки, що її створює.';
+  @override
+  String get kindMany => 'Багато називаються';
+  @override
+  String get kindManyHint => 'Назва їхньої теки та панелі.';
+  @override
+  String get kindInOverview => 'Показувати їх в огляді';
+  @override
+  String get kindInOverviewHint => 'Панель у нових проєктах цього типу.';
+  @override
+  String get kindInProjects => 'Також у проєктах, які вже є';
+  @override
+  String get kindInProjectsHint => 'Панель додається в кінець їхнього огляду.';
+  @override
+  String get fieldNameHint => 'Те, що ви читаєте на картці нотатки.';
+  @override
+  String get fieldTextHint => 'Кілька слів, як ви їх напишете.';
+  @override
+  String get fieldNumberHint => 'Число, щоб порівнювати й сортувати.';
+  @override
+  String get fieldDateHint => 'День календаря.';
+  @override
+  String get fieldStoryDateHint => 'День історії, у її власному календарі.';
+  @override
+  String get fieldBooleanHint => 'Так або ні, з прапорцем.';
+  @override
+  String get fieldPictureHint => 'Зображення з бібліотеки, показане на картці.';
+  @override
+  String get fieldFileHint => 'Файл із бібліотеки, що відкривається з картки.';
+  @override
+  String get fieldChoiceHint =>
+      'Для статусу, ролі, пріоритету: завжди однакові значення, які можна '
+      'рахувати й ставити в стовпці.';
+  @override
+  String get fieldLinkHint => 'Інша нотатка, за один дотик.';
+  @override
+  String get fieldLinksHint => 'Кілька нотаток, кожна за один дотик.';
+  @override
+  String get fieldChoicesHint => 'Стовпці й підрахунки йдуть у цьому порядку.';
+  @override
+  String get fieldChoiceAdd => 'Додати значення';
+  @override
+  String get fieldListHint => 'Поруч із назвою, у списку нотаток.';
+  @override
+  String get fieldTimelineHint => 'На картці свого дня: потрібна дата.';
+  @override
+  String get fieldWhiteboardHint => 'Під назвою, коли нотатка на дошці.';
+  @override
+  String get fieldSheetHint => 'На картці нотатки вона видима завжди.';
+  @override
+  String get fieldExample => 'Як це виглядає в нотатці';
+  @override
+  String get fieldWritten => 'Як це записано в нотатці';
+  @override
+  String get typeIntro => 'Що таке тип проєкту?';
+  @override
+  String get typeIntroOverview => 'Панелі, з якими відкривається новий проєкт.';
+  @override
+  String get typeIntroKinds => 'Види нотаток';
+  @override
+  String get typeIntroKindsHint =>
+      'Сцени, персонажі, місця: ті, що вам потрібні.';
+  @override
+  String get typeIntroFieldsHint => 'Що ви записуєте про кожну й де це видно.';
+  @override
+  String get guideOpen => 'Відкрити посібник';
   @override
   String get projectKindAdd => 'Додати вид нотатки';
   @override

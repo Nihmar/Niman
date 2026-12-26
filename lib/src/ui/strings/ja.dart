@@ -6099,11 +6099,176 @@ final class JapaneseStrings extends Strings {
   @override
   String get overviewCustomise => 'カスタマイズ';
   @override
+  String get overviewAddPanel => 'パネルを追加';
+  @override
+  String get overviewFromNotes => 'プロジェクトのノートから';
+  @override
+  String get overviewFromScratch => '一から作る';
+  @override
+  String get overviewOwnView => '自分のビュー';
+  @override
+  String get overviewOwnText => 'テキスト';
+  @override
+  String get overviewPresent => 'すでにあります';
+  @override
+  String get overviewStandard => '標準に戻す';
+  @override
+  String get overviewHalf => '半分の幅';
+  @override
+  String get overviewFull => '全幅';
+  @override
+  String get viewEdit => 'ビューを編集';
+  @override
+  String get viewInsert => 'ノートのビュー';
+  @override
+  String get viewHow => '表示のしかた';
+  @override
+  String get viewParts => '用意された部品';
+  @override
+  String get viewCounts => '件数';
+  @override
+  String get viewHintTable => 'ノートごとに 1 行、プロパティごとに 1 列';
+  @override
+  String get viewHintCards => 'ノートごとに 1 枚のカード。画像があれば表示';
+  @override
+  String get viewHintColumns => 'ボード：カードを別の列に移すと、そのノートが変わります';
+  @override
+  String get viewHintCounts => 'それぞれの値を持つノートの数';
+  @override
+  String get viewHintProgress => '目標に対する、書いた語数';
+  @override
+  String get viewHintProjects => 'その一部になっているプロジェクト';
+  @override
+  String get viewHintChapters => '章とその語数';
+  @override
+  String get viewHintTimeline => '起こることを、起こる順に';
+  @override
+  String get viewHintChecks => 'まだ片づいていないこと';
+  @override
+  String get viewWhich => 'どのノート';
+  @override
+  String get viewWhichHint => '1 つ以上の種類。選ばなければすべての種類のノート';
+  @override
+  String get viewAddCondition => '条件を追加';
+  @override
+  String get viewIs => 'が次と同じ';
+  @override
+  String get viewIsNot => 'が次と違う';
+  @override
+  String get viewHas => 'がある';
+  @override
+  String get viewLacks => 'がない';
+  @override
+  String get viewRest => 'ほかに検索する言葉';
+  @override
+  String get viewRestHint => '検索ボックスと同じ書き方：#tag、modified:2026-11、rating:>=4';
+  @override
+  String get viewWhere => '探す場所';
+  @override
+  String get viewHere => 'このプロジェクト';
+  @override
+  String get viewEverywhere => 'ライブラリ全体';
+  @override
+  String get viewSees => '各ノートの何を表示するか';
+  @override
+  String get viewSeesHint => 'この順に表示。ドラッグで移動';
+  @override
+  String get viewOrder => 'グループと並び順';
+  @override
+  String get viewNoGroup => 'グループなし';
+  @override
+  String get viewNoSort => '検索で見つかった順';
+  @override
+  String get viewMost => '最大';
+  @override
+  String get viewGroupHint => '値ごとに 1 つの見出し、列、または件数';
+  @override
+  String get viewShowText => 'ノート内のテキストを表示';
+  @override
+  String get viewFix => 'エディターで直す';
+  @override
+  String get formatPanelNoView => 'ライブラリの外には表示するノートがありません';
+  @override
   String get viewNoProject => 'このノートはどのプロジェクトにも入っていません。';
   @override
   String get projectTypesTitle => 'プロジェクトの種類';
   @override
   String get projectTypesAbout => 'すでに書いたノートは書き換えません。ここで外したプロパティはノートに残ります。';
+  @override
+  String get projectOverview => '概要';
+  @override
+  String get typeOverviewAbout =>
+      'このタイプの新しいプロジェクトはこれらのパネルで始まります。既存のプロジェクトは変わりません。';
+  @override
+  String get typeOverviewNotesOf => '表示に使うプロジェクト';
+  @override
+  String get kindNewAbout => 'ノートの種類には、シーンの状態のように独自のプロパティがあります。後で追加します。';
+  @override
+  String get kindOne => '一つの呼び名';
+  @override
+  String get kindOneHint => '作成ボタンの名前になります。';
+  @override
+  String get kindMany => 'まとめた呼び名';
+  @override
+  String get kindManyHint => 'フォルダーとパネルの名前になります。';
+  @override
+  String get kindInOverview => '概要に表示する';
+  @override
+  String get kindInOverviewHint => 'このタイプの新しいプロジェクトにパネルを置きます。';
+  @override
+  String get kindInProjects => '既存のプロジェクトにも追加';
+  @override
+  String get kindInProjectsHint => 'パネルは概要の最後に入ります。';
+  @override
+  String get fieldNameHint => 'ノートのシートに表示される名前です。';
+  @override
+  String get fieldTextHint => '書いたとおりの短い文。';
+  @override
+  String get fieldNumberHint => '比較や並べ替えに使う数。';
+  @override
+  String get fieldDateHint => 'カレンダーの日付。';
+  @override
+  String get fieldStoryDateHint => '物語の中の日付。物語の暦を使います。';
+  @override
+  String get fieldBooleanHint => 'はい・いいえのチェックボックス。';
+  @override
+  String get fieldPictureHint => 'ライブラリの画像。シートに表示されます。';
+  @override
+  String get fieldFileHint => 'ライブラリのファイル。シートから開きます。';
+  @override
+  String get fieldChoiceHint => '状態、役割、優先度などに。値がいつも同じなので、数えたり列に分けたりできます。';
+  @override
+  String get fieldLinkHint => '別のノート。タップで開きます。';
+  @override
+  String get fieldLinksHint => '複数のノート。それぞれタップで開きます。';
+  @override
+  String get fieldChoicesHint => '列と集計はこの順番になります。';
+  @override
+  String get fieldChoiceAdd => '値を追加';
+  @override
+  String get fieldListHint => 'ノートの一覧で、タイトルの横に。';
+  @override
+  String get fieldTimelineHint => 'その日のカードに。日付が必要です。';
+  @override
+  String get fieldWhiteboardHint => 'ノートがホワイトボードにあるとき、タイトルの下に。';
+  @override
+  String get fieldSheetHint => 'ノートのシートには常に表示されます。';
+  @override
+  String get fieldExample => 'ノートでの見え方';
+  @override
+  String get fieldWritten => 'ノートでの書き方';
+  @override
+  String get typeIntro => 'プロジェクトのタイプとは？';
+  @override
+  String get typeIntroOverview => '新しいプロジェクトを開いたときのパネル。';
+  @override
+  String get typeIntroKinds => 'ノートの種類';
+  @override
+  String get typeIntroKindsHint => 'シーン、登場人物、場所など、必要なもの。';
+  @override
+  String get typeIntroFieldsHint => 'それぞれについて何を記録し、どこに表示するか。';
+  @override
+  String get guideOpen => 'ガイドを開く';
   @override
   String get projectKindAdd => 'ノートの種類を追加';
   @override

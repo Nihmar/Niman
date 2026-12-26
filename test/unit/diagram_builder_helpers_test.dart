@@ -418,11 +418,11 @@ void main() {
     });
   });
 
-  group('insertDiagramFence', () {
+  group('insertDrawnFence', () {
     const selection = TextSelection.collapsed(offset: 5);
 
     test('goes on lines of its own, the caret on the line after it', () {
-      final edit = insertDiagramFence(
+      final edit = insertDrawnFence(
         text: 'Intro\nOutro',
         selection: selection,
         body: 'pie\n  "A" : 1',
@@ -433,7 +433,7 @@ void main() {
     });
 
     test('at the end of the note it makes the line the caret stands on', () {
-      final edit = insertDiagramFence(
+      final edit = insertDrawnFence(
         text: 'Intro',
         selection: selection,
         body: 'pie\n  "A" : 1',
@@ -443,7 +443,7 @@ void main() {
     });
 
     test('in an empty note it is the note', () {
-      final edit = insertDiagramFence(
+      final edit = insertDrawnFence(
         text: '',
         selection: const TextSelection.collapsed(offset: 0),
         body: 'pie\n  "A" : 1',

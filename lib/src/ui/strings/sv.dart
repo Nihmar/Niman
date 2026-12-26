@@ -6698,6 +6698,104 @@ final class SwedishStrings extends Strings {
   @override
   String get overviewCustomise => 'Anpassa';
   @override
+  String get overviewAddPanel => 'Lägg till en panel';
+  @override
+  String get overviewFromNotes => 'Från projektets anteckningar';
+  @override
+  String get overviewFromScratch => 'Från början';
+  @override
+  String get overviewOwnView => 'En egen vy';
+  @override
+  String get overviewOwnText => 'En text';
+  @override
+  String get overviewPresent => 'Finns redan';
+  @override
+  String get overviewStandard => 'Tillbaka till standarden';
+  @override
+  String get overviewHalf => 'Halva bredden';
+  @override
+  String get overviewFull => 'Hela bredden';
+  @override
+  String get viewEdit => 'Redigera vy';
+  @override
+  String get viewInsert => 'Vy över anteckningarna';
+  @override
+  String get viewHow => 'Hur de visas';
+  @override
+  String get viewParts => 'Färdiga delar';
+  @override
+  String get viewCounts => 'Antal';
+  @override
+  String get viewHintTable =>
+      'En rad för varje anteckning, en kolumn för varje egenskap';
+  @override
+  String get viewHintCards =>
+      'Ett kort för varje anteckning, med dess bild om den har en';
+  @override
+  String get viewHintColumns =>
+      'En tavla: ett kort som flyttas till en annan kolumn ändrar sin '
+      'anteckning';
+  @override
+  String get viewHintCounts => 'Hur många anteckningar som har varje värde';
+  @override
+  String get viewHintProgress => 'De skrivna orden, mot målet';
+  @override
+  String get viewHintProjects => 'Projekten som är en del av det';
+  @override
+  String get viewHintChapters => 'Kapitlen, med sina ord';
+  @override
+  String get viewHintTimeline => 'Det som händer, i den ordning det händer';
+  @override
+  String get viewHintChecks => 'Det som återstår att reda ut';
+  @override
+  String get viewWhich => 'Vilka anteckningar';
+  @override
+  String get viewWhichHint =>
+      'En sort eller flera; utan val, anteckningar av alla sorter';
+  @override
+  String get viewAddCondition => 'Lägg till ett villkor';
+  @override
+  String get viewIs => 'är';
+  @override
+  String get viewIsNot => 'är inte';
+  @override
+  String get viewHas => 'finns';
+  @override
+  String get viewLacks => 'saknas';
+  @override
+  String get viewRest => 'Andra ord att söka efter';
+  @override
+  String get viewRestHint =>
+      'Som i sökrutan: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Var det ska sökas';
+  @override
+  String get viewHere => 'Det här projektet';
+  @override
+  String get viewEverywhere => 'Hela biblioteket';
+  @override
+  String get viewSees => 'Vad som visas av varje anteckning';
+  @override
+  String get viewSeesHint => 'I den här ordningen; dra för att flytta';
+  @override
+  String get viewOrder => 'Gruppera och ordna';
+  @override
+  String get viewNoGroup => 'Inga grupper';
+  @override
+  String get viewNoSort => 'Som sökningen hittar dem';
+  @override
+  String get viewMost => 'Högst';
+  @override
+  String get viewGroupHint =>
+      'En rubrik, kolumn eller ett antal för varje värde';
+  @override
+  String get viewShowText => 'Visa texten i anteckningen';
+  @override
+  String get viewFix => 'Rätta med redigeraren';
+  @override
+  String get formatPanelNoView =>
+      'Utanför ett bibliotek finns inga anteckningar att visa';
+  @override
   String get viewNoProject => 'Den här anteckningen är inte i något projekt.';
   @override
   String get projectTypesTitle => 'Projekttyper';
@@ -6705,6 +6803,91 @@ final class SwedishStrings extends Strings {
   String get projectTypesAbout =>
       'Anteckningar som redan är skrivna skrivs inte om: en egenskap som tas '
       'bort här finns kvar i dem.';
+  @override
+  String get projectOverview => 'Översikt';
+  @override
+  String get typeOverviewAbout =>
+      'Varje nytt projekt av den här typen börjar med de här panelerna. '
+      'Projekten som redan finns förblir som de är.';
+  @override
+  String get typeOverviewNotesOf => 'Med anteckningarna från';
+  @override
+  String get kindNewAbout =>
+      'En sorts anteckning har egna egenskaper, som en scen har sin status. '
+      'Dem lägger du till efteråt.';
+  @override
+  String get kindOne => 'En heter';
+  @override
+  String get kindOneHint => 'Namnet på knappen som skapar en.';
+  @override
+  String get kindMany => 'Flera heter';
+  @override
+  String get kindManyHint => 'Namnet på deras mapp och deras panel.';
+  @override
+  String get kindInOverview => 'Visa dem i översikten';
+  @override
+  String get kindInOverviewHint => 'En panel i nya projekt av den här typen.';
+  @override
+  String get kindInProjects => 'Även i projekten du redan har';
+  @override
+  String get kindInProjectsHint => 'Panelen hamnar sist i deras översikt.';
+  @override
+  String get fieldNameHint => 'Det du läser på anteckningens blad.';
+  @override
+  String get fieldTextHint => 'Några ord, som du skriver dem.';
+  @override
+  String get fieldNumberHint => 'Ett tal, att jämföra och sortera efter.';
+  @override
+  String get fieldDateHint => 'En dag i kalendern.';
+  @override
+  String get fieldStoryDateHint =>
+      'En dag i berättelsen, i dess egen kalender.';
+  @override
+  String get fieldBooleanHint => 'Ja eller nej, med en ruta att bocka i.';
+  @override
+  String get fieldPictureHint => 'En bild ur biblioteket, visad på bladet.';
+  @override
+  String get fieldFileHint => 'En fil ur biblioteket, öppnad från bladet.';
+  @override
+  String get fieldChoiceHint =>
+      'För en status, en roll, en prioritet: värden som alltid är lika, att '
+      'räkna och sätta i kolumner.';
+  @override
+  String get fieldLinkHint => 'En annan anteckning, ett tryck bort.';
+  @override
+  String get fieldLinksHint => 'Flera anteckningar, var och en ett tryck bort.';
+  @override
+  String get fieldChoicesHint =>
+      'Kolumner och räkningar följer den här ordningen.';
+  @override
+  String get fieldChoiceAdd => 'Lägg till ett värde';
+  @override
+  String get fieldListHint => 'Bredvid titeln, i listan över anteckningar.';
+  @override
+  String get fieldTimelineHint =>
+      'På kortet för sin dag: det behövs ett datum.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Under titeln, när anteckningen är på en tavla.';
+  @override
+  String get fieldSheetHint => 'På anteckningens blad syns den alltid.';
+  @override
+  String get fieldExample => 'Så ser det ut i anteckningen';
+  @override
+  String get fieldWritten => 'Så är det skrivet i anteckningen';
+  @override
+  String get typeIntro => 'Vad är en projekttyp?';
+  @override
+  String get typeIntroOverview => 'Panelerna ett nytt projekt öppnas med.';
+  @override
+  String get typeIntroKinds => 'Sorters anteckningar';
+  @override
+  String get typeIntroKindsHint => 'Scener, figurer, platser: de du behöver.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Vad du skriver ner om var och en, och var det syns.';
+  @override
+  String get guideOpen => 'Öppna guiden';
   @override
   String get projectKindAdd => 'Lägg till ett slags anteckning';
   @override

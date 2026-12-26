@@ -6576,6 +6576,101 @@ final class HindiStrings extends Strings {
   @override
   String get overviewCustomise => 'अपने अनुसार बनाएँ';
   @override
+  String get overviewAddPanel => 'पैनल जोड़ें';
+  @override
+  String get overviewFromNotes => 'प्रोजेक्ट के नोट्स से';
+  @override
+  String get overviewFromScratch => 'शुरू से';
+  @override
+  String get overviewOwnView => 'आपका अपना दृश्य';
+  @override
+  String get overviewOwnText => 'एक टेक्स्ट';
+  @override
+  String get overviewPresent => 'पहले से है';
+  @override
+  String get overviewStandard => 'मानक पर वापस जाएँ';
+  @override
+  String get overviewHalf => 'आधी चौड़ाई';
+  @override
+  String get overviewFull => 'पूरी चौड़ाई';
+  @override
+  String get viewEdit => 'दृश्य संपादित करें';
+  @override
+  String get viewInsert => 'नोट्स का दृश्य';
+  @override
+  String get viewHow => 'इन्हें कैसे दिखाएँ';
+  @override
+  String get viewParts => 'तैयार हिस्से';
+  @override
+  String get viewCounts => 'गिनती';
+  @override
+  String get viewHintTable =>
+      'हर नोट के लिए एक पंक्ति, हर प्रॉपर्टी के लिए एक कॉलम';
+  @override
+  String get viewHintCards => 'हर नोट के लिए एक कार्ड, तस्वीर हो तो उसके साथ';
+  @override
+  String get viewHintColumns =>
+      'एक बोर्ड: दूसरे कॉलम में ले जाया गया कार्ड अपना नोट बदलता है';
+  @override
+  String get viewHintCounts => 'हर मान कितने नोट्स में है';
+  @override
+  String get viewHintProgress => 'लक्ष्य के मुकाबले लिखे गए शब्द';
+  @override
+  String get viewHintProjects => 'जो प्रोजेक्ट इसका हिस्सा हैं';
+  @override
+  String get viewHintChapters => 'अध्याय, अपने शब्दों के साथ';
+  @override
+  String get viewHintTimeline => 'जो होता है, उसी क्रम में';
+  @override
+  String get viewHintChecks => 'जो अभी ठीक करना बाकी है';
+  @override
+  String get viewWhich => 'कौन से नोट';
+  @override
+  String get viewWhichHint =>
+      'एक या अधिक प्रकार; कोई न चुनें तो हर प्रकार के नोट';
+  @override
+  String get viewAddCondition => 'शर्त जोड़ें';
+  @override
+  String get viewIs => 'है';
+  @override
+  String get viewIsNot => 'नहीं है';
+  @override
+  String get viewHas => 'मौजूद है';
+  @override
+  String get viewLacks => 'नहीं दिया है';
+  @override
+  String get viewRest => 'खोजने के लिए अन्य शब्द';
+  @override
+  String get viewRestHint =>
+      'जैसे खोज बॉक्स में: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'कहाँ खोजें';
+  @override
+  String get viewHere => 'यह प्रोजेक्ट';
+  @override
+  String get viewEverywhere => 'पूरी लाइब्रेरी';
+  @override
+  String get viewSees => 'हर नोट का क्या दिखाएँ';
+  @override
+  String get viewSeesHint => 'इसी क्रम में; जगह बदलने के लिए खींचें';
+  @override
+  String get viewOrder => 'समूह और क्रम';
+  @override
+  String get viewNoGroup => 'कोई समूह नहीं';
+  @override
+  String get viewNoSort => 'जैसे खोज में मिलें';
+  @override
+  String get viewMost => 'अधिकतम';
+  @override
+  String get viewGroupHint => 'हर मान के लिए एक शीर्षक, कॉलम या गिनती';
+  @override
+  String get viewShowText => 'नोट में टेक्स्ट दिखाएँ';
+  @override
+  String get viewFix => 'एडिटर से ठीक करें';
+  @override
+  String get formatPanelNoView =>
+      'लाइब्रेरी के बाहर दिखाने के लिए कोई नोट नहीं है';
+  @override
   String get viewNoProject => 'यह नोट किसी प्रोजेक्ट में नहीं है।';
   @override
   String get projectTypesTitle => 'प्रोजेक्ट के प्रकार';
@@ -6583,6 +6678,87 @@ final class HindiStrings extends Strings {
   String get projectTypesAbout =>
       'पहले से लिखे नोट दोबारा नहीं लिखे जाते: यहाँ हटाया गया गुण उनमें बना '
       'रहता है।';
+  @override
+  String get projectOverview => 'अवलोकन';
+  @override
+  String get typeOverviewAbout =>
+      'इस प्रकार का हर नया प्रोजेक्ट इन पैनलों से शुरू होता है। मौजूदा '
+      'प्रोजेक्ट वैसे ही रहते हैं।';
+  @override
+  String get typeOverviewNotesOf => 'इस प्रोजेक्ट के नोट्स के साथ';
+  @override
+  String get kindNewAbout =>
+      'नोट के प्रकार के अपने गुण होते हैं, जैसे दृश्य की स्थिति। उन्हें आप बाद '
+      'में जोड़ते हैं।';
+  @override
+  String get kindOne => 'एक को कहते हैं';
+  @override
+  String get kindOneHint => 'उसे बनाने वाले बटन का नाम।';
+  @override
+  String get kindMany => 'कई को कहते हैं';
+  @override
+  String get kindManyHint => 'उनके फ़ोल्डर और पैनल का नाम।';
+  @override
+  String get kindInOverview => 'इन्हें अवलोकन में दिखाएँ';
+  @override
+  String get kindInOverviewHint => 'इस प्रकार के नए प्रोजेक्ट में एक पैनल।';
+  @override
+  String get kindInProjects => 'मौजूदा प्रोजेक्ट में भी';
+  @override
+  String get kindInProjectsHint => 'पैनल उनके अवलोकन के अंत में जाता है।';
+  @override
+  String get fieldNameHint => 'जो आप नोट की शीट पर पढ़ते हैं।';
+  @override
+  String get fieldTextHint => 'कुछ शब्द, जैसे आप लिखते हैं।';
+  @override
+  String get fieldNumberHint => 'एक संख्या, तुलना और क्रम के लिए।';
+  @override
+  String get fieldDateHint => 'कैलेंडर का एक दिन।';
+  @override
+  String get fieldStoryDateHint => 'कहानी का एक दिन, उसके अपने कैलेंडर में।';
+  @override
+  String get fieldBooleanHint => 'हाँ या नहीं, एक चेकबॉक्स के साथ।';
+  @override
+  String get fieldPictureHint => 'लाइब्रेरी का एक चित्र, शीट पर दिखाया गया।';
+  @override
+  String get fieldFileHint => 'लाइब्रेरी की एक फ़ाइल, जो शीट से खुलती है।';
+  @override
+  String get fieldChoiceHint =>
+      'स्थिति, भूमिका या प्राथमिकता के लिए: हमेशा समान मान, जिन्हें गिना और '
+      'कॉलम में रखा जा सके।';
+  @override
+  String get fieldLinkHint => 'एक और नोट, एक टैप की दूरी पर।';
+  @override
+  String get fieldLinksHint => 'कई नोट, हर एक एक टैप की दूरी पर।';
+  @override
+  String get fieldChoicesHint => 'कॉलम और गिनती इसी क्रम में चलते हैं।';
+  @override
+  String get fieldChoiceAdd => 'मान जोड़ें';
+  @override
+  String get fieldListHint => 'शीर्षक के पास, नोट्स की सूची में।';
+  @override
+  String get fieldTimelineHint => 'अपने दिन के कार्ड पर: तारीख चाहिए।';
+  @override
+  String get fieldWhiteboardHint => 'शीर्षक के नीचे, जब नोट व्हाइटबोर्ड पर हो।';
+  @override
+  String get fieldSheetHint => 'नोट की शीट पर यह हमेशा दिखता है।';
+  @override
+  String get fieldExample => 'नोट में कैसा दिखता है';
+  @override
+  String get fieldWritten => 'नोट में कैसे लिखा जाता है';
+  @override
+  String get typeIntro => 'प्रोजेक्ट प्रकार क्या है?';
+  @override
+  String get typeIntroOverview => 'वे पैनल जिनके साथ नया प्रोजेक्ट खुलता है।';
+  @override
+  String get typeIntroKinds => 'नोट के प्रकार';
+  @override
+  String get typeIntroKindsHint => 'दृश्य, पात्र, स्थान: जो आपको चाहिए।';
+  @override
+  String get typeIntroFieldsHint =>
+      'हर एक के बारे में क्या लिखते हैं और कहाँ दिखता है।';
+  @override
+  String get guideOpen => 'गाइड खोलें';
   @override
   String get projectKindAdd => 'नोट का प्रकार जोड़ें';
   @override

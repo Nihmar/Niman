@@ -48,7 +48,7 @@ enum FormatPanelTab {
     ],
   ),
 
-  /// What is put in the note: eleven tiles, four to a row.
+  /// What is put in the note: twelve tiles, four to a row.
   insert(
     (page: 4, short: 6, side: 3),
     [
@@ -58,6 +58,7 @@ enum FormatPanelTab {
       ToolbarItem.table,
       ToolbarItem.columns,
       ToolbarItem.diagram,
+      ToolbarItem.view,
       ToolbarItem.eisenhower,
       ToolbarItem.code,
       ToolbarItem.mathBlock,

@@ -6682,6 +6682,101 @@ final class HungarianStrings extends Strings {
   @override
   String get overviewCustomise => 'Testreszabás';
   @override
+  String get overviewAddPanel => 'Panel hozzáadása';
+  @override
+  String get overviewFromNotes => 'A projekt jegyzeteiből';
+  @override
+  String get overviewFromScratch => 'A nulláról';
+  @override
+  String get overviewOwnView => 'Saját nézet';
+  @override
+  String get overviewOwnText => 'Szöveg';
+  @override
+  String get overviewPresent => 'Már ott van';
+  @override
+  String get overviewStandard => 'Vissza az alapértelmezetthez';
+  @override
+  String get overviewHalf => 'Fél szélesség';
+  @override
+  String get overviewFull => 'Teljes szélesség';
+  @override
+  String get viewEdit => 'Nézet szerkesztése';
+  @override
+  String get viewInsert => 'A jegyzetek nézete';
+  @override
+  String get viewHow => 'Hogyan jelenjenek meg';
+  @override
+  String get viewParts => 'Kész részek';
+  @override
+  String get viewCounts => 'Darabszámok';
+  @override
+  String get viewHintTable =>
+      'Egy sor minden jegyzetnek, egy oszlop minden tulajdonságnak';
+  @override
+  String get viewHintCards => 'Egy kártya minden jegyzetnek, a képével, ha van';
+  @override
+  String get viewHintColumns =>
+      'Tábla: a másik oszlopba húzott kártya módosítja a jegyzetét';
+  @override
+  String get viewHintCounts => 'Hány jegyzetnek van meg az egyes értéke';
+  @override
+  String get viewHintProgress => 'A megírt szavak a célhoz képest';
+  @override
+  String get viewHintProjects => 'A hozzá tartozó projektek';
+  @override
+  String get viewHintChapters => 'A fejezetek a szavaikkal';
+  @override
+  String get viewHintTimeline => 'Ami történik, a történések sorrendjében';
+  @override
+  String get viewHintChecks => 'Amit még rendezni kell';
+  @override
+  String get viewWhich => 'Mely jegyzetek';
+  @override
+  String get viewWhichHint =>
+      'Egy vagy több fajta; választás nélkül minden fajta jegyzet';
+  @override
+  String get viewAddCondition => 'Feltétel hozzáadása';
+  @override
+  String get viewIs => 'egyenlő';
+  @override
+  String get viewIsNot => 'nem egyenlő';
+  @override
+  String get viewHas => 'megvan';
+  @override
+  String get viewLacks => 'hiányzik';
+  @override
+  String get viewRest => 'További keresett szavak';
+  @override
+  String get viewRestHint =>
+      'Mint a keresőmezőben: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Hol keressen';
+  @override
+  String get viewHere => 'Ez a projekt';
+  @override
+  String get viewEverywhere => 'Az egész könyvtár';
+  @override
+  String get viewSees => 'Mi látsszon az egyes jegyzetekből';
+  @override
+  String get viewSeesHint => 'Ebben a sorrendben; húzással mozgatható';
+  @override
+  String get viewOrder => 'Csoportosítás és sorrend';
+  @override
+  String get viewNoGroup => 'Nincsenek csoportok';
+  @override
+  String get viewNoSort => 'Ahogy a keresés megtalálja';
+  @override
+  String get viewMost => 'Legfeljebb';
+  @override
+  String get viewGroupHint => 'Egy címsor, oszlop vagy darabszám értékenként';
+  @override
+  String get viewShowText => 'A szöveg megjelenítése a jegyzetben';
+  @override
+  String get viewFix => 'Javítás a szerkesztővel';
+  @override
+  String get formatPanelNoView =>
+      'Könyvtáron kívül nincs megjeleníthető jegyzet';
+  @override
   String get viewNoProject => 'Ez a jegyzet egyik projektben sincs.';
   @override
   String get projectTypesTitle => 'Projekttípusok';
@@ -6689,6 +6784,90 @@ final class HungarianStrings extends Strings {
   String get projectTypesAbout =>
       'A már megírt jegyzetek nem íródnak át: az itt eltávolított tulajdonság '
       'bennük marad.';
+  @override
+  String get projectOverview => 'Áttekintés';
+  @override
+  String get typeOverviewAbout =>
+      'Minden új, ilyen típusú projekt ezekkel a panelekkel indul. A meglévő '
+      'projektek maradnak, ahogy vannak.';
+  @override
+  String get typeOverviewNotesOf => 'Ennek a jegyzeteivel';
+  @override
+  String get kindNewAbout =>
+      'Egy jegyzetfajtának saját tulajdonságai vannak, ahogy a jelenetnek '
+      'állapota. Ezeket utána adod hozzá.';
+  @override
+  String get kindOne => 'Egynek a neve';
+  @override
+  String get kindOneHint => 'A létrehozó gomb neve.';
+  @override
+  String get kindMany => 'Többnek a neve';
+  @override
+  String get kindManyHint => 'A mappájuk és a paneljük neve.';
+  @override
+  String get kindInOverview => 'Megjelenítés az áttekintésben';
+  @override
+  String get kindInOverviewHint => 'Egy panel az ilyen típusú új projektekben.';
+  @override
+  String get kindInProjects => 'A meglévő projektekben is';
+  @override
+  String get kindInProjectsHint => 'A panel az áttekintésük végére kerül.';
+  @override
+  String get fieldNameHint => 'Amit a jegyzet lapján olvasol.';
+  @override
+  String get fieldTextHint => 'Néhány szó, ahogy leírod.';
+  @override
+  String get fieldNumberHint => 'Egy szám, összehasonlításhoz és rendezéshez.';
+  @override
+  String get fieldDateHint => 'A naptár egy napja.';
+  @override
+  String get fieldStoryDateHint => 'A történet egy napja, a saját naptárában.';
+  @override
+  String get fieldBooleanHint => 'Igen vagy nem, egy bejelölhető négyzettel.';
+  @override
+  String get fieldPictureHint => 'A könyvtár egy képe, a lapon megjelenítve.';
+  @override
+  String get fieldFileHint => 'A könyvtár egy fájlja, a lapról megnyitva.';
+  @override
+  String get fieldChoiceHint =>
+      'Állapothoz, szerephez, fontossághoz: mindig azonos értékek, amelyek '
+      'számolhatók és oszlopba tehetők.';
+  @override
+  String get fieldLinkHint => 'Egy másik jegyzet, egy érintésnyire.';
+  @override
+  String get fieldLinksHint => 'Több jegyzet, mindegyik egy érintésnyire.';
+  @override
+  String get fieldChoicesHint =>
+      'Az oszlopok és a számlálások ezt a sorrendet követik.';
+  @override
+  String get fieldChoiceAdd => 'Érték hozzáadása';
+  @override
+  String get fieldListHint => 'A cím mellett, a jegyzetek listájában.';
+  @override
+  String get fieldTimelineHint => 'A napja kártyáján: dátum kell hozzá.';
+  @override
+  String get fieldWhiteboardHint => 'A cím alatt, ha a jegyzet egy táblán van.';
+  @override
+  String get fieldSheetHint => 'A jegyzet lapján mindig látszik.';
+  @override
+  String get fieldExample => 'Így néz ki a jegyzetben';
+  @override
+  String get fieldWritten => 'Így van leírva a jegyzetben';
+  @override
+  String get typeIntro => 'Mi az a projekttípus?';
+  @override
+  String get typeIntroOverview =>
+      'A panelek, amelyekkel egy új projekt megnyílik.';
+  @override
+  String get typeIntroKinds => 'Jegyzetfajták';
+  @override
+  String get typeIntroKindsHint =>
+      'Jelenetek, szereplők, helyszínek: amire szükséged van.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Mit jegyzel fel mindegyikről, és hol látszik.';
+  @override
+  String get guideOpen => 'Az útmutató megnyitása';
   @override
   String get projectKindAdd => 'Jegyzetfajta hozzáadása';
   @override

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/draft_part_text.dart';
+import 'package:niman/src/ui/diagram_builder/builder_history.dart';
 
 /// A draft of the history, with what was selected in it.
 typedef _Moment = ({DiagramDraft draft, DraftPart? part});
@@ -13,7 +14,8 @@ typedef _Moment = ({DiagramDraft draft, DraftPart? part});
 /// The forms and the preview share one; each edit replaces the draft, and
 /// every listener redraws. The replaced draft is the undo step: drafts are
 /// values, so the history is a list of them.
-final class DiagramBuilderController extends ChangeNotifier {
+final class DiagramBuilderController extends ChangeNotifier
+    implements EditHistory {
   /// A controller that starts from [initial].
   new(this.initial) : _draft = initial;
 
@@ -56,9 +58,11 @@ final class DiagramBuilderController extends ChangeNotifier {
   bool get isEditingText => _textBefore != null;
 
   /// Whether there is an edit to undo.
+  @override
   bool get canUndo => _undo.isNotEmpty;
 
   /// Whether there is an undone edit to put back.
+  @override
   bool get canRedo => _redo.isNotEmpty;
 
   /// Whether the draft differs from the one the builder opened with.
@@ -137,9 +141,11 @@ final class DiagramBuilderController extends ChangeNotifier {
   }
 
   /// Puts back the draft before the last step, and what was selected in it.
+  @override
   void undo() => _step(_undo, _redo);
 
   /// Puts back the last step undone.
+  @override
   void redo() => _step(_redo, _undo);
 
   void _step(List<_Moment> from, List<_Moment> to) {

@@ -463,6 +463,7 @@ void main() {
       ToolbarItem.table,
       ToolbarItem.columns,
       ToolbarItem.diagram,
+      ToolbarItem.view,
       ToolbarItem.eisenhower,
       ToolbarItem.code,
       ToolbarItem.mathBlock,
@@ -515,7 +516,7 @@ void main() {
   });
 
   testWidgets(
-    'the Insert tab holds its eleven tiles, and a block insert runs',
+    'the Insert tab holds its twelve tiles, and a block insert runs',
     (tester) async {
       _recordTextInput();
       await _pump(tester, inset: 300, textScale: _narrowType);
@@ -859,6 +860,9 @@ void main() {
     await tester.tap(image);
     await tester.pump();
     expect(find.text(AppStrings.formatPanelNoImage), findsOne);
+    await tester.tap(_tile(ToolbarItem.view));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.formatPanelNoView), findsOne);
     expect(_surface(tester).widget.buffer.text, _note);
     expect(_panel(tester).isOpen, isTrue);
     handle.dispose();

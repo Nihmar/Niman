@@ -107,6 +107,7 @@ Widget liveFenceUnder(
   required MarkdownTheme theme,
   required void Function(PointerDownEvent event) onPointerDown,
   required void Function(int line) onTapSource,
+  required int fenceLine,
 }) => Column(
   crossAxisAlignment: CrossAxisAlignment.stretch,
   children: <Widget>[
@@ -120,6 +121,7 @@ Widget liveFenceUnder(
               source: source,
               theme: theme,
               onTapSource: onTapSource,
+              fenceLine: fenceLine,
             ) ??
             const SizedBox.shrink(),
       ),

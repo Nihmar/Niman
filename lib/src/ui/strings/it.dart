@@ -6733,6 +6733,103 @@ final class ItalianStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalizza';
   @override
+  String get overviewAddPanel => 'Aggiungi un riquadro';
+  @override
+  String get overviewFromNotes => 'Dalle note del progetto';
+  @override
+  String get overviewFromScratch => 'Da zero';
+  @override
+  String get overviewOwnView => 'Una vista tua';
+  @override
+  String get overviewOwnText => 'Un testo';
+  @override
+  String get overviewPresent => "C'è già";
+  @override
+  String get overviewStandard => 'Torna a quella standard';
+  @override
+  String get overviewHalf => 'Metà larghezza';
+  @override
+  String get overviewFull => 'Tutta la larghezza';
+  @override
+  String get viewEdit => 'Modifica vista';
+  @override
+  String get viewInsert => 'Vista delle note';
+  @override
+  String get viewHow => 'Come mostrarle';
+  @override
+  String get viewParts => 'Parti pronte';
+  @override
+  String get viewCounts => 'Conteggi';
+  @override
+  String get viewHintTable =>
+      'Una riga per ogni nota, una colonna per ogni proprietà';
+  @override
+  String get viewHintCards =>
+      "Una scheda per ogni nota, con la sua immagine se ce l'ha";
+  @override
+  String get viewHintColumns =>
+      "Una bacheca: spostare una scheda in un'altra colonna cambia la sua nota";
+  @override
+  String get viewHintCounts => 'Quante note hanno ogni valore';
+  @override
+  String get viewHintProgress => "Le parole scritte, rispetto all'obiettivo";
+  @override
+  String get viewHintProjects => 'I progetti che ne fanno parte';
+  @override
+  String get viewHintChapters => 'I capitoli, con le loro parole';
+  @override
+  String get viewHintTimeline =>
+      "Quello che succede, nell'ordine in cui succede";
+  @override
+  String get viewHintChecks => 'Quello che resta da sistemare';
+  @override
+  String get viewWhich => 'Quali note';
+  @override
+  String get viewWhichHint => 'Un tipo o più; con nessuno, note di ogni tipo';
+  @override
+  String get viewAddCondition => 'Aggiungi una condizione';
+  @override
+  String get viewIs => 'è';
+  @override
+  String get viewIsNot => 'non è';
+  @override
+  String get viewHas => "c'è";
+  @override
+  String get viewLacks => 'manca';
+  @override
+  String get viewRest => 'Altre parole da cercare';
+  @override
+  String get viewRestHint =>
+      'Come nella casella di ricerca: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Dove cercare';
+  @override
+  String get viewHere => 'Questo progetto';
+  @override
+  String get viewEverywhere => 'Tutta la libreria';
+  @override
+  String get viewSees => 'Che cosa mostrare di ogni nota';
+  @override
+  String get viewSeesHint => "In quest'ordine; trascinane una per spostarla";
+  @override
+  String get viewOrder => 'Raggruppa e ordina';
+  @override
+  String get viewNoGroup => 'Nessun gruppo';
+  @override
+  String get viewNoSort => 'Come le trova la ricerca';
+  @override
+  String get viewMost => 'Al massimo';
+  @override
+  String get viewGroupHint =>
+      'Un titolo, una colonna o un conteggio per ogni valore';
+  @override
+  String get viewShowText => 'Mostra il testo nella nota';
+  @override
+  String get viewFix => "Correggi con l'editor";
+  @override
+  String get formatPanelNoView =>
+      'Fuori da una libreria non ci sono note da mostrare';
+  @override
   String get viewNoProject => 'Questa nota non è in un progetto.';
   @override
   String get projectTypesTitle => 'Tipi di progetto';
@@ -6740,6 +6837,97 @@ final class ItalianStrings extends Strings {
   String get projectTypesAbout =>
       'Le note già scritte non vengono riscritte: una proprietà tolta qui '
       'resta in esse.';
+  @override
+  String get projectOverview => 'Panoramica';
+  @override
+  String get typeOverviewAbout =>
+      'Ogni progetto nuovo di questo tipo comincia con questi riquadri. Quelli '
+      'che hai già restano come sono.';
+  @override
+  String get typeOverviewNotesOf => 'Con le note di';
+  @override
+  String get kindNewAbout =>
+      'Un tipo di nota ha le sue proprietà, come una scena ha lo stato. Le '
+      'aggiungi dopo.';
+  @override
+  String get kindOne => 'Una si chiama';
+  @override
+  String get kindOneHint => 'Il nome del pulsante con cui ne crei una.';
+  @override
+  String get kindMany => 'Tante si chiamano';
+  @override
+  String get kindManyHint => 'Il nome della loro cartella e del loro riquadro.';
+  @override
+  String get kindInOverview => 'Mostrale nella Panoramica';
+  @override
+  String get kindInOverviewHint =>
+      'Un riquadro nei progetti nuovi di questo tipo.';
+  @override
+  String get kindInProjects => 'Anche nei progetti che hai già';
+  @override
+  String get kindInProjectsHint =>
+      'Il riquadro va in fondo alla loro Panoramica.';
+  @override
+  String get fieldNameHint => 'Quello che leggi nella scheda della nota.';
+  @override
+  String get fieldTextHint => 'Qualche parola, come la scrivi.';
+  @override
+  String get fieldNumberHint => 'Un numero, per confrontare e ordinare.';
+  @override
+  String get fieldDateHint => 'Un giorno del calendario.';
+  @override
+  String get fieldStoryDateHint =>
+      'Un giorno della storia, nel suo calendario.';
+  @override
+  String get fieldBooleanHint => 'Sì o no, con una casella da spuntare.';
+  @override
+  String get fieldPictureHint =>
+      "Un'immagine della libreria, mostrata nella scheda.";
+  @override
+  String get fieldFileHint =>
+      'Un file della libreria, che si apre dalla scheda.';
+  @override
+  String get fieldChoiceHint =>
+      'Per uno stato, un ruolo, una priorità: valori sempre uguali, da contare '
+      'e mettere in colonna.';
+  @override
+  String get fieldLinkHint => "Un'altra nota, a portata di tocco.";
+  @override
+  String get fieldLinksHint => 'Più note, ognuna a portata di tocco.';
+  @override
+  String get fieldChoicesHint =>
+      "Le colonne e i conteggi seguono quest'ordine.";
+  @override
+  String get fieldChoiceAdd => 'Aggiungi un valore';
+  @override
+  String get fieldListHint => "Accanto al titolo, nell'elenco delle note.";
+  @override
+  String get fieldTimelineHint =>
+      'Sulla scheda del suo giorno: serve una data.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Sotto il titolo, quando la nota è su una lavagna.';
+  @override
+  String get fieldSheetHint => 'Nella scheda della nota si vede sempre.';
+  @override
+  String get fieldExample => 'Così nella nota';
+  @override
+  String get fieldWritten => 'Come è scritta nella nota';
+  @override
+  String get typeIntro => "Che cos'è un tipo di progetto?";
+  @override
+  String get typeIntroOverview =>
+      'I riquadri con cui si apre un progetto nuovo.';
+  @override
+  String get typeIntroKinds => 'Tipi di nota';
+  @override
+  String get typeIntroKindsHint =>
+      'Scene, personaggi, luoghi: quelli che ti servono.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Che cosa si annota di ognuno, e dove si vede.';
+  @override
+  String get guideOpen => 'Apri la guida';
   @override
   String get projectKindAdd => 'Aggiungi un tipo di nota';
   @override

@@ -6788,6 +6788,104 @@ final class RomanianStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalizează';
   @override
+  String get overviewAddPanel => 'Adaugă un panou';
+  @override
+  String get overviewFromNotes => 'Din notele proiectului';
+  @override
+  String get overviewFromScratch => 'De la zero';
+  @override
+  String get overviewOwnView => 'O vizualizare a ta';
+  @override
+  String get overviewOwnText => 'Un text';
+  @override
+  String get overviewPresent => 'Există deja';
+  @override
+  String get overviewStandard => 'Înapoi la cea standard';
+  @override
+  String get overviewHalf => 'Jumătate din lățime';
+  @override
+  String get overviewFull => 'Toată lățimea';
+  @override
+  String get viewEdit => 'Editează vizualizarea';
+  @override
+  String get viewInsert => 'Vizualizare a notelor';
+  @override
+  String get viewHow => 'Cum să fie afișate';
+  @override
+  String get viewParts => 'Părți gata făcute';
+  @override
+  String get viewCounts => 'Numărători';
+  @override
+  String get viewHintTable =>
+      'Un rând pentru fiecare notă, o coloană pentru fiecare proprietate';
+  @override
+  String get viewHintCards =>
+      'Un card pentru fiecare notă, cu imaginea ei dacă are';
+  @override
+  String get viewHintColumns =>
+      'O tablă: un card mutat în altă coloană își schimbă nota';
+  @override
+  String get viewHintCounts => 'Câte note au fiecare valoare';
+  @override
+  String get viewHintProgress => 'Cuvintele scrise, față de obiectiv';
+  @override
+  String get viewHintProjects => 'Proiectele care fac parte din el';
+  @override
+  String get viewHintChapters => 'Capitolele, cu cuvintele lor';
+  @override
+  String get viewHintTimeline =>
+      'Ce se întâmplă, în ordinea în care se întâmplă';
+  @override
+  String get viewHintChecks => 'Ce a rămas de rezolvat';
+  @override
+  String get viewWhich => 'Care note';
+  @override
+  String get viewWhichHint =>
+      'Un tip sau mai multe; fără niciunul, note de orice tip';
+  @override
+  String get viewAddCondition => 'Adaugă o condiție';
+  @override
+  String get viewIs => 'este';
+  @override
+  String get viewIsNot => 'nu este';
+  @override
+  String get viewHas => 'există';
+  @override
+  String get viewLacks => 'lipsește';
+  @override
+  String get viewRest => 'Alte cuvinte de căutat';
+  @override
+  String get viewRestHint =>
+      'Ca în caseta de căutare: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Unde se caută';
+  @override
+  String get viewHere => 'Acest proiect';
+  @override
+  String get viewEverywhere => 'Toată biblioteca';
+  @override
+  String get viewSees => 'Ce se arată din fiecare notă';
+  @override
+  String get viewSeesHint => 'În această ordine; trage pentru a muta';
+  @override
+  String get viewOrder => 'Grupare și ordine';
+  @override
+  String get viewNoGroup => 'Fără grupuri';
+  @override
+  String get viewNoSort => 'Cum le găsește căutarea';
+  @override
+  String get viewMost => 'Cel mult';
+  @override
+  String get viewGroupHint =>
+      'Un titlu, o coloană sau un număr pentru fiecare valoare';
+  @override
+  String get viewShowText => 'Arată textul în notă';
+  @override
+  String get viewFix => 'Corectează cu editorul';
+  @override
+  String get formatPanelNoView =>
+      'În afara unei biblioteci nu există note de arătat';
+  @override
   String get viewNoProject => 'Această notă nu este în niciun proiect.';
   @override
   String get projectTypesTitle => 'Tipuri de proiect';
@@ -6795,6 +6893,91 @@ final class RomanianStrings extends Strings {
   String get projectTypesAbout =>
       'Notele deja scrise nu sunt rescrise: o proprietate scoasă aici rămâne '
       'în ele.';
+  @override
+  String get projectOverview => 'Prezentare generală';
+  @override
+  String get typeOverviewAbout =>
+      'Fiecare proiect nou de acest tip începe cu aceste panouri. Cele '
+      'existente rămân cum sunt.';
+  @override
+  String get typeOverviewNotesOf => 'Cu notele din';
+  @override
+  String get kindNewAbout =>
+      'Un fel de notă are proprietățile lui, așa cum o scenă are starea ei. Le '
+      'adaugi după aceea.';
+  @override
+  String get kindOne => 'Una se numește';
+  @override
+  String get kindOneHint => 'Numele butonului care creează una.';
+  @override
+  String get kindMany => 'Mai multe se numesc';
+  @override
+  String get kindManyHint => 'Numele dosarului și al panoului lor.';
+  @override
+  String get kindInOverview => 'Arată-le în prezentarea generală';
+  @override
+  String get kindInOverviewHint => 'Un panou în proiectele noi de acest tip.';
+  @override
+  String get kindInProjects => 'Și în proiectele pe care le ai deja';
+  @override
+  String get kindInProjectsHint =>
+      'Panoul ajunge la sfârșitul prezentării lor.';
+  @override
+  String get fieldNameHint => 'Ce citești pe fișa notei.';
+  @override
+  String get fieldTextHint => 'Câteva cuvinte, așa cum le scrii.';
+  @override
+  String get fieldNumberHint => 'Un număr, pentru comparat și ordonat.';
+  @override
+  String get fieldDateHint => 'O zi din calendar.';
+  @override
+  String get fieldStoryDateHint => 'O zi a poveștii, în calendarul ei.';
+  @override
+  String get fieldBooleanHint => 'Da sau nu, cu o casetă de bifat.';
+  @override
+  String get fieldPictureHint => 'O imagine din bibliotecă, arătată pe fișă.';
+  @override
+  String get fieldFileHint => 'Un fișier din bibliotecă, deschis de pe fișă.';
+  @override
+  String get fieldChoiceHint =>
+      'Pentru o stare, un rol, o prioritate: valori mereu la fel, de numărat '
+      'și de pus în coloane.';
+  @override
+  String get fieldLinkHint => 'Altă notă, la o atingere distanță.';
+  @override
+  String get fieldLinksHint =>
+      'Mai multe note, fiecare la o atingere distanță.';
+  @override
+  String get fieldChoicesHint =>
+      'Coloanele și numărătorile urmează această ordine.';
+  @override
+  String get fieldChoiceAdd => 'Adaugă o valoare';
+  @override
+  String get fieldListHint => 'Lângă titlu, în lista notelor.';
+  @override
+  String get fieldTimelineHint => 'Pe cardul zilei sale: are nevoie de o dată.';
+  @override
+  String get fieldWhiteboardHint => 'Sub titlu, când nota este pe o tablă.';
+  @override
+  String get fieldSheetHint => 'Pe fișa notei se vede mereu.';
+  @override
+  String get fieldExample => 'Cum arată în notă';
+  @override
+  String get fieldWritten => 'Cum este scris în notă';
+  @override
+  String get typeIntro => 'Ce este un tip de proiect?';
+  @override
+  String get typeIntroOverview =>
+      'Panourile cu care se deschide un proiect nou.';
+  @override
+  String get typeIntroKinds => 'Feluri de note';
+  @override
+  String get typeIntroKindsHint =>
+      'Scene, personaje, locuri: cele de care ai nevoie.';
+  @override
+  String get typeIntroFieldsHint => 'Ce notezi despre fiecare și unde se vede.';
+  @override
+  String get guideOpen => 'Deschide ghidul';
   @override
   String get projectKindAdd => 'Adaugă un fel de notă';
   @override

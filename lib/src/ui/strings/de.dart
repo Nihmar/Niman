@@ -6812,6 +6812,103 @@ final class GermanStrings extends Strings {
   @override
   String get overviewCustomise => 'Anpassen';
   @override
+  String get overviewAddPanel => 'Feld hinzufügen';
+  @override
+  String get overviewFromNotes => 'Aus den Notizen des Projekts';
+  @override
+  String get overviewFromScratch => 'Von Grund auf';
+  @override
+  String get overviewOwnView => 'Eigene Ansicht';
+  @override
+  String get overviewOwnText => 'Ein Text';
+  @override
+  String get overviewPresent => 'Schon vorhanden';
+  @override
+  String get overviewStandard => 'Zurück zur Standardübersicht';
+  @override
+  String get overviewHalf => 'Halbe Breite';
+  @override
+  String get overviewFull => 'Ganze Breite';
+  @override
+  String get viewEdit => 'Ansicht bearbeiten';
+  @override
+  String get viewInsert => 'Ansicht der Notizen';
+  @override
+  String get viewHow => 'Wie sie gezeigt werden';
+  @override
+  String get viewParts => 'Fertige Teile';
+  @override
+  String get viewCounts => 'Anzahlen';
+  @override
+  String get viewHintTable => 'Eine Zeile je Notiz, eine Spalte je Eigenschaft';
+  @override
+  String get viewHintCards =>
+      'Eine Karte je Notiz, mit ihrem Bild, wenn sie eines hat';
+  @override
+  String get viewHintColumns =>
+      'Eine Tafel: Eine in eine andere Spalte gezogene Karte ändert ihre Notiz';
+  @override
+  String get viewHintCounts => 'Wie viele Notizen jeden Wert haben';
+  @override
+  String get viewHintProgress =>
+      'Die geschriebenen Wörter im Vergleich zum Ziel';
+  @override
+  String get viewHintProjects => 'Die Projekte, die dazugehören';
+  @override
+  String get viewHintChapters => 'Die Kapitel mit ihren Wörtern';
+  @override
+  String get viewHintTimeline =>
+      'Was geschieht, in der Reihenfolge, in der es geschieht';
+  @override
+  String get viewHintChecks => 'Was noch zu klären ist';
+  @override
+  String get viewWhich => 'Welche Notizen';
+  @override
+  String get viewWhichHint =>
+      'Eine Art oder mehrere; ohne Auswahl Notizen aller Arten';
+  @override
+  String get viewAddCondition => 'Bedingung hinzufügen';
+  @override
+  String get viewIs => 'ist';
+  @override
+  String get viewIsNot => 'ist nicht';
+  @override
+  String get viewHas => 'ist vorhanden';
+  @override
+  String get viewLacks => 'fehlt';
+  @override
+  String get viewRest => 'Weitere Suchwörter';
+  @override
+  String get viewRestHint =>
+      'Wie im Suchfeld: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Wo gesucht wird';
+  @override
+  String get viewHere => 'Dieses Projekt';
+  @override
+  String get viewEverywhere => 'Die ganze Bibliothek';
+  @override
+  String get viewSees => 'Was von jeder Notiz gezeigt wird';
+  @override
+  String get viewSeesHint => 'In dieser Reihenfolge; zum Verschieben ziehen';
+  @override
+  String get viewOrder => 'Gruppieren und ordnen';
+  @override
+  String get viewNoGroup => 'Keine Gruppen';
+  @override
+  String get viewNoSort => 'Wie die Suche sie findet';
+  @override
+  String get viewMost => 'Höchstens';
+  @override
+  String get viewGroupHint => 'Eine Überschrift, Spalte oder Anzahl je Wert';
+  @override
+  String get viewShowText => 'Text in der Notiz zeigen';
+  @override
+  String get viewFix => 'Mit dem Editor beheben';
+  @override
+  String get formatPanelNoView =>
+      'Außerhalb einer Bibliothek gibt es keine Notizen zu zeigen';
+  @override
   String get viewNoProject => 'Diese Notiz gehört zu keinem Projekt.';
   @override
   String get projectTypesTitle => 'Projekttypen';
@@ -6819,6 +6916,97 @@ final class GermanStrings extends Strings {
   String get projectTypesAbout =>
       'Schon geschriebene Notizen werden nicht umgeschrieben: Eine hier '
       'entfernte Eigenschaft bleibt in ihnen.';
+  @override
+  String get projectOverview => 'Übersicht';
+  @override
+  String get typeOverviewAbout =>
+      'Jedes neue Projekt dieses Typs beginnt mit diesen Feldern. Vorhandene '
+      'Projekte bleiben, wie sie sind.';
+  @override
+  String get typeOverviewNotesOf => 'Mit den Notizen von';
+  @override
+  String get kindNewAbout =>
+      'Eine Notizart hat eigene Eigenschaften, wie eine Szene ihren Status '
+      'hat. Sie fügen sie danach hinzu.';
+  @override
+  String get kindOne => 'Eine heißt';
+  @override
+  String get kindOneHint => 'Der Name der Schaltfläche, die eine anlegt.';
+  @override
+  String get kindMany => 'Mehrere heißen';
+  @override
+  String get kindManyHint => 'Der Name ihres Ordners und ihres Feldes.';
+  @override
+  String get kindInOverview => 'In der Übersicht anzeigen';
+  @override
+  String get kindInOverviewHint => 'Ein Feld in neuen Projekten dieses Typs.';
+  @override
+  String get kindInProjects => 'Auch in den vorhandenen Projekten';
+  @override
+  String get kindInProjectsHint => 'Das Feld kommt ans Ende ihrer Übersicht.';
+  @override
+  String get fieldNameHint => 'Was Sie auf dem Blatt der Notiz lesen.';
+  @override
+  String get fieldTextHint => 'Ein paar Worte, wie Sie sie schreiben.';
+  @override
+  String get fieldNumberHint => 'Eine Zahl, zum Vergleichen und Sortieren.';
+  @override
+  String get fieldDateHint => 'Ein Tag des Kalenders.';
+  @override
+  String get fieldStoryDateHint =>
+      'Ein Tag der Geschichte, in ihrem eigenen Kalender.';
+  @override
+  String get fieldBooleanHint =>
+      'Ja oder nein, mit einem Kästchen zum Abhaken.';
+  @override
+  String get fieldPictureHint =>
+      'Ein Bild der Bibliothek, auf dem Blatt gezeigt.';
+  @override
+  String get fieldFileHint =>
+      'Eine Datei der Bibliothek, vom Blatt aus zu öffnen.';
+  @override
+  String get fieldChoiceHint =>
+      'Für einen Status, eine Rolle, eine Priorität: immer gleiche Werte, zum '
+      'Zählen und für Spalten.';
+  @override
+  String get fieldLinkHint => 'Eine andere Notiz, einen Druck entfernt.';
+  @override
+  String get fieldLinksHint => 'Mehrere Notizen, jede einen Druck entfernt.';
+  @override
+  String get fieldChoicesHint =>
+      'Spalten und Zählungen folgen dieser Reihenfolge.';
+  @override
+  String get fieldChoiceAdd => 'Wert hinzufügen';
+  @override
+  String get fieldListHint => 'Neben dem Titel, in der Liste der Notizen.';
+  @override
+  String get fieldTimelineHint =>
+      'Auf der Karte ihres Tages: Es braucht ein Datum.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Unter dem Titel, wenn die Notiz auf einem Whiteboard ist.';
+  @override
+  String get fieldSheetHint =>
+      'Auf dem Blatt der Notiz ist sie immer zu sehen.';
+  @override
+  String get fieldExample => 'So sieht es in der Notiz aus';
+  @override
+  String get fieldWritten => 'So steht es in der Notiz';
+  @override
+  String get typeIntro => 'Was ist ein Projekttyp?';
+  @override
+  String get typeIntroOverview =>
+      'Die Felder, mit denen sich ein neues Projekt öffnet.';
+  @override
+  String get typeIntroKinds => 'Notizarten';
+  @override
+  String get typeIntroKindsHint =>
+      'Szenen, Figuren, Orte: die, die Sie brauchen.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Was Sie zu jeder festhalten und wo es erscheint.';
+  @override
+  String get guideOpen => 'Anleitung öffnen';
   @override
   String get projectKindAdd => 'Notizart hinzufügen';
   @override

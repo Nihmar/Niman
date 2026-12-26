@@ -6766,6 +6766,103 @@ final class CatalanStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalitza';
   @override
+  String get overviewAddPanel => 'Afegeix un quadre';
+  @override
+  String get overviewFromNotes => 'De les notes del projecte';
+  @override
+  String get overviewFromScratch => 'Des de zero';
+  @override
+  String get overviewOwnView => 'Una vista teva';
+  @override
+  String get overviewOwnText => 'Un text';
+  @override
+  String get overviewPresent => 'Ja hi és';
+  @override
+  String get overviewStandard => "Torna a l'estàndard";
+  @override
+  String get overviewHalf => 'Mitja amplada';
+  @override
+  String get overviewFull => "Tota l'amplada";
+  @override
+  String get viewEdit => 'Edita la vista';
+  @override
+  String get viewInsert => 'Vista de les notes';
+  @override
+  String get viewHow => 'Com mostrar-les';
+  @override
+  String get viewParts => 'Parts a punt';
+  @override
+  String get viewCounts => 'Recomptes';
+  @override
+  String get viewHintTable =>
+      'Una fila per a cada nota, una columna per a cada propietat';
+  @override
+  String get viewHintCards =>
+      'Una fitxa per a cada nota, amb la seva imatge si en té';
+  @override
+  String get viewHintColumns =>
+      'Un tauler: moure una fitxa a una altra columna canvia la seva nota';
+  @override
+  String get viewHintCounts => 'Quantes notes tenen cada valor';
+  @override
+  String get viewHintProgress => "Les paraules escrites, respecte a l'objectiu";
+  @override
+  String get viewHintProjects => 'Els projectes que en formen part';
+  @override
+  String get viewHintChapters => 'Els capítols, amb les seves paraules';
+  @override
+  String get viewHintTimeline => "El que passa, en l'ordre en què passa";
+  @override
+  String get viewHintChecks => 'El que queda per arreglar';
+  @override
+  String get viewWhich => 'Quines notes';
+  @override
+  String get viewWhichHint =>
+      'Un tipus o més; amb cap, notes de tots els tipus';
+  @override
+  String get viewAddCondition => 'Afegeix una condició';
+  @override
+  String get viewIs => 'és';
+  @override
+  String get viewIsNot => 'no és';
+  @override
+  String get viewHas => 'hi és';
+  @override
+  String get viewLacks => 'hi falta';
+  @override
+  String get viewRest => 'Altres paraules per cercar';
+  @override
+  String get viewRestHint =>
+      'Com al quadre de cerca: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'On cercar';
+  @override
+  String get viewHere => 'Aquest projecte';
+  @override
+  String get viewEverywhere => 'Tota la biblioteca';
+  @override
+  String get viewSees => 'Què mostrar de cada nota';
+  @override
+  String get viewSeesHint => "En aquest ordre; arrossega'n una per moure-la";
+  @override
+  String get viewOrder => 'Agrupa i ordena';
+  @override
+  String get viewNoGroup => 'Sense grups';
+  @override
+  String get viewNoSort => 'Com les troba la cerca';
+  @override
+  String get viewMost => 'Com a màxim';
+  @override
+  String get viewGroupHint =>
+      'Un títol, una columna o un recompte per a cada valor';
+  @override
+  String get viewShowText => 'Mostra el text a la nota';
+  @override
+  String get viewFix => "Corregeix amb l'editor";
+  @override
+  String get formatPanelNoView =>
+      "Fora d'una biblioteca no hi ha notes per mostrar";
+  @override
   String get viewNoProject => 'Aquesta nota no és a cap projecte.';
   @override
   String get projectTypesTitle => 'Tipus de projecte';
@@ -6773,6 +6870,93 @@ final class CatalanStrings extends Strings {
   String get projectTypesAbout =>
       "Les notes ja escrites no es reescriuen: una propietat treta d'aquí hi "
       'roman.';
+  @override
+  String get projectOverview => 'Resum';
+  @override
+  String get typeOverviewAbout =>
+      "Cada projecte nou d'aquest tipus comença amb aquests quadres. Els que "
+      'ja hi ha es queden com estan.';
+  @override
+  String get typeOverviewNotesOf => 'Amb les notes de';
+  @override
+  String get kindNewAbout =>
+      "Un tipus de nota té les seves propietats, com una escena té l'estat. "
+      'Les afegeixes després.';
+  @override
+  String get kindOne => 'Una es diu';
+  @override
+  String get kindOneHint => 'El nom del botó que en crea una.';
+  @override
+  String get kindMany => 'Moltes es diuen';
+  @override
+  String get kindManyHint => 'El nom de la seva carpeta i del seu quadre.';
+  @override
+  String get kindInOverview => 'Mostra-les al resum';
+  @override
+  String get kindInOverviewHint =>
+      "Un quadre als projectes nous d'aquest tipus.";
+  @override
+  String get kindInProjects => 'També als projectes que ja tens';
+  @override
+  String get kindInProjectsHint => 'El quadre va al final del seu resum.';
+  @override
+  String get fieldNameHint => 'El que llegeixes a la fitxa de la nota.';
+  @override
+  String get fieldTextHint => 'Unes quantes paraules, tal com les escrius.';
+  @override
+  String get fieldNumberHint => 'Un nombre, per comparar i ordenar.';
+  @override
+  String get fieldDateHint => 'Un dia del calendari.';
+  @override
+  String get fieldStoryDateHint =>
+      'Un dia de la història, en el seu calendari.';
+  @override
+  String get fieldBooleanHint => 'Sí o no, amb una casella per marcar.';
+  @override
+  String get fieldPictureHint =>
+      'Una imatge de la biblioteca, mostrada a la fitxa.';
+  @override
+  String get fieldFileHint =>
+      "Un fitxer de la biblioteca, que s'obre des de la fitxa.";
+  @override
+  String get fieldChoiceHint =>
+      'Per a un estat, un paper, una prioritat: valors sempre iguals, per '
+      'comptar i posar en columnes.';
+  @override
+  String get fieldLinkHint => 'Una altra nota, a un toc.';
+  @override
+  String get fieldLinksHint => 'Diverses notes, cadascuna a un toc.';
+  @override
+  String get fieldChoicesHint =>
+      'Les columnes i els recomptes segueixen aquest ordre.';
+  @override
+  String get fieldChoiceAdd => 'Afegeix un valor';
+  @override
+  String get fieldListHint => 'Al costat del títol, a la llista de notes.';
+  @override
+  String get fieldTimelineHint => 'A la targeta del seu dia: cal una data.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Sota el títol, quan la nota és en una pissarra.';
+  @override
+  String get fieldSheetHint => 'A la fitxa de la nota es veu sempre.';
+  @override
+  String get fieldExample => 'Com es veu a la nota';
+  @override
+  String get fieldWritten => "Com s'escriu a la nota";
+  @override
+  String get typeIntro => 'Què és un tipus de projecte?';
+  @override
+  String get typeIntroOverview => "Els quadres amb què s'obre un projecte nou.";
+  @override
+  String get typeIntroKinds => 'Tipus de nota';
+  @override
+  String get typeIntroKindsHint =>
+      'Escenes, personatges, llocs: els que necessites.';
+  @override
+  String get typeIntroFieldsHint => "Què s'anota de cadascuna i on es veu.";
+  @override
+  String get guideOpen => 'Obre la guia';
   @override
   String get projectKindAdd => 'Afegeix un tipus de nota';
   @override

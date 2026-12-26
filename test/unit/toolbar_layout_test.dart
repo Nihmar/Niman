@@ -69,6 +69,7 @@ void main() {
         'inline_code',
         'inline_math',
         'embed_note',
+        'view',
         'eisenhower',
         'math_block',
         'footnote',

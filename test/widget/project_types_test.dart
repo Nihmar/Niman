@@ -7,6 +7,8 @@ import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/ui/app_switch_list_tile.dart';
+import 'package:niman/src/ui/guide_button.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/types/project_types_page.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -83,6 +85,15 @@ void main() {
     // Shown before the library has it, and not written for being looked at.
     expect(find.text(AppStrings.novelPov), findsOneWidget);
     expect(await projectTemplates(session, AppStrings.novelType), isEmpty);
+    // What a type is, said to who has changed none.
+    expect(find.text(AppStrings.typeIntroKindsHint), findsOneWidget);
+    expect(
+      tester.widget<GuideButton>(find.byType(GuideButton)).address,
+      Uri.parse(
+        'https://nihmar.github.io/Niman/docs/user/projects.html'
+        '#changing-a-type',
+      ),
+    );
 
     await tap(tester, 'type-duplicate');
     await tester.enterText(find.byType(TextField), 'Saga');
@@ -114,8 +125,27 @@ void main() {
       isNull,
       reason: 'a choice of nothing',
     );
-    await tester.enterText(key('field-choices'), 'grey\n\nblue, or so');
+    // A value is a row; Enter makes the next, and one can be dragged.
+    await tester.enterText(key('field-choice-0'), 'blue, or so');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    await tap(tester, 'field-choice-add');
+    await tester.enterText(key('field-choice-2'), 'grey');
     await tester.pump();
+    await tap(tester, 'field-choice-remove-1');
+    await tester.timedDrag(
+      find
+          .descendant(
+            of: key('field-dialog'),
+            matching: find.byIcon(Icons.drag_indicator),
+          )
+          .last,
+      const Offset(0, -80),
+      const Duration(milliseconds: 300),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.fieldChoiceHint), findsOneWidget);
+    expect(find.text('eye_colour: grey'), findsOneWidget);
     await tap(tester, 'field-show-list');
     await tap(tester, 'field-save');
     expect(key('field-eye_colour'), findsOneWidget);
@@ -148,9 +178,24 @@ void main() {
 
     // A kind of note.
     await tap(tester, 'type-kind-add');
-    await tester.enterText(find.byType(TextField), 'Magic item');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pumpAndSettle();
+    await tester.enterText(key('kind-one'), 'Magic item');
+    await tester.enterText(key('kind-many'), 'Magic items');
+    await tester.pump();
+    final inProjects = tester.widget<AppSwitchListTile>(key('kind-projects'));
+    expect(inProjects.value, isFalse);
+    expect(inProjects.onChanged, isNull);
+    await tap(tester, 'kind-create');
+    // It has a panel in the Overview new projects start with.
+    expect(
+      await template('Saga', AppStrings.novelType),
+      allOf(
+        contains('```view\nshow: progress\n```\n\n'),
+        endsWith(
+          '## Magic items\n\n```view\nfind: type:magic-item\n'
+          'limit: 8\nwidth: half\n```\n',
+        ),
+      ),
+    );
     expect(find.text(AppStrings.frontmatterNoFields), findsOneWidget);
     await tap(tester, 'field-add');
     await tester.enterText(key('field-label'), 'Owner');
@@ -162,7 +207,7 @@ void main() {
     await tap(tester, 'field-save');
     expect(
       await template('Saga', 'Magic item'),
-      '---\nniman:\n  folder: "{{project}}/Magic item"\n  fields:\n'
+      '---\nniman:\n  folder: "{{project}}/Magic items"\n  fields:\n'
       '    owner:\n      label: Owner\n      link: character\n'
       'type: magic-item\nowner:\n---\n',
     );
@@ -267,6 +312,66 @@ void main() {
       contains('type: story-calendar'),
     );
     expect(news().onPressed, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the Overview of a type is changed, and a kind of note goes in '
+      'that of the projects there are when asked', (tester) async {
+    await pump(
+      tester,
+      notes: {
+        'Book': '---\ntype: project\nproject: ${AppStrings.novelType}\n---\n',
+      },
+    );
+    await tap(tester, 'type-overview');
+    expect(find.text(AppStrings.typeOverviewAbout), findsOneWidget);
+    expect(find.text('Book'), findsOneWidget);
+    expect(await projectTemplates(session, AppStrings.novelType), isEmpty);
+    // Two changes, the second before the first is on the disk.
+    await tester.tap(key('panel-remove-0'));
+    await tester.pump();
+    await tester.tap(key('panel-down-0'));
+    await tester.pumpAndSettle();
+    final text = await template(AppStrings.novelType, AppStrings.novelType);
+    expect(text, startsWith('---\n'));
+    expect(text, isNot(contains('show: progress')));
+    expect(
+      text.indexOf('show: counts'),
+      lessThan(text.indexOf('## ${AppStrings.overviewLast}')),
+    );
+    await tap(tester, 'overview-undo');
+    expect(
+      await template(AppStrings.novelType, AppStrings.novelType),
+      isNot(text),
+    );
+
+    await tap(tester, 'type-kind-add');
+    await tester.enterText(key('kind-one'), 'Faction');
+    await tester.enterText(key('kind-many'), 'Factions');
+    await tester.pump();
+    await tap(tester, 'kind-overview');
+    await tap(tester, 'kind-projects');
+    await tap(tester, 'kind-create');
+    expect(
+      await session.readNote('Book.md'),
+      allOf(
+        startsWith('---\ntype: project\n'),
+        contains('show: progress'),
+        endsWith(
+          '## Factions\n\n```view\nfind: type:faction\nlimit: 8\n'
+          'width: half\n```\n',
+        ),
+      ),
+    );
+    expect(
+      await template(AppStrings.novelType, AppStrings.novelType),
+      isNot(contains('faction')),
+    );
+    // The page is on the new kind, and the Overview lists it among the notes.
+    expect(find.text(AppStrings.frontmatterNoFields), findsOneWidget);
+    await tap(tester, 'type-overview');
+    await tap(tester, 'overview-add');
+    expect(key('panel-add-faction'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

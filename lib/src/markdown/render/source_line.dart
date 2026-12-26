@@ -471,6 +471,7 @@ final class SourceLine extends StatelessWidget {
               theme: theme,
               onPointerDown: onDiagramDown,
               onTapSource: (inner) => onDiagramLine(drawing.start + inner),
+              fenceLine: drawing.start,
             )
           : liveDiagramUnder(
               line,

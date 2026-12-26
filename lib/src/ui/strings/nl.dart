@@ -6764,6 +6764,102 @@ final class DutchStrings extends Strings {
   @override
   String get overviewCustomise => 'Aanpassen';
   @override
+  String get overviewAddPanel => 'Paneel toevoegen';
+  @override
+  String get overviewFromNotes => 'Uit de notities van het project';
+  @override
+  String get overviewFromScratch => 'Vanaf nul';
+  @override
+  String get overviewOwnView => 'Een eigen weergave';
+  @override
+  String get overviewOwnText => 'Een tekst';
+  @override
+  String get overviewPresent => 'Staat er al';
+  @override
+  String get overviewStandard => 'Terug naar het standaardoverzicht';
+  @override
+  String get overviewHalf => 'Halve breedte';
+  @override
+  String get overviewFull => 'Volle breedte';
+  @override
+  String get viewEdit => 'Weergave bewerken';
+  @override
+  String get viewInsert => 'Weergave van de notities';
+  @override
+  String get viewHow => 'Hoe ze te tonen';
+  @override
+  String get viewParts => 'Kant-en-klare delen';
+  @override
+  String get viewCounts => 'Aantallen';
+  @override
+  String get viewHintTable => 'Een rij per notitie, een kolom per eigenschap';
+  @override
+  String get viewHintCards =>
+      'Een kaart per notitie, met haar afbeelding als die er is';
+  @override
+  String get viewHintColumns =>
+      'Een bord: een kaart naar een andere kolom slepen wijzigt haar notitie';
+  @override
+  String get viewHintCounts => 'Hoeveel notities elke waarde hebben';
+  @override
+  String get viewHintProgress => 'De geschreven woorden tegenover het doel';
+  @override
+  String get viewHintProjects => 'De projecten die er deel van zijn';
+  @override
+  String get viewHintChapters => 'De hoofdstukken, met hun woorden';
+  @override
+  String get viewHintTimeline =>
+      'Wat er gebeurt, in de volgorde waarin het gebeurt';
+  @override
+  String get viewHintChecks => 'Wat nog geregeld moet worden';
+  @override
+  String get viewWhich => 'Welke notities';
+  @override
+  String get viewWhichHint =>
+      'Eén soort of meer; zonder keuze notities van elke soort';
+  @override
+  String get viewAddCondition => 'Voorwaarde toevoegen';
+  @override
+  String get viewIs => 'is';
+  @override
+  String get viewIsNot => 'is niet';
+  @override
+  String get viewHas => 'is er';
+  @override
+  String get viewLacks => 'ontbreekt';
+  @override
+  String get viewRest => 'Andere woorden om te zoeken';
+  @override
+  String get viewRestHint =>
+      'Zoals in het zoekvak: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Waar te zoeken';
+  @override
+  String get viewHere => 'Dit project';
+  @override
+  String get viewEverywhere => 'De hele bibliotheek';
+  @override
+  String get viewSees => 'Wat van elke notitie te tonen';
+  @override
+  String get viewSeesHint => 'In deze volgorde; sleep om te verplaatsen';
+  @override
+  String get viewOrder => 'Groeperen en sorteren';
+  @override
+  String get viewNoGroup => 'Geen groepen';
+  @override
+  String get viewNoSort => 'Zoals de zoekopdracht ze vindt';
+  @override
+  String get viewMost => 'Hoogstens';
+  @override
+  String get viewGroupHint => 'Eén kop, kolom of aantal per waarde';
+  @override
+  String get viewShowText => 'Tekst in de notitie tonen';
+  @override
+  String get viewFix => 'Herstellen met de editor';
+  @override
+  String get formatPanelNoView =>
+      'Buiten een bibliotheek zijn er geen notities om te tonen';
+  @override
   String get viewNoProject => 'Deze notitie zit in geen project.';
   @override
   String get projectTypesTitle => 'Projecttypen';
@@ -6771,6 +6867,96 @@ final class DutchStrings extends Strings {
   String get projectTypesAbout =>
       'Al geschreven notities worden niet herschreven: een eigenschap die je '
       'hier weghaalt, blijft erin staan.';
+  @override
+  String get projectOverview => 'Overzicht';
+  @override
+  String get typeOverviewAbout =>
+      'Elk nieuw project van dit type begint met deze panelen. Bestaande '
+      'projecten blijven zoals ze zijn.';
+  @override
+  String get typeOverviewNotesOf => 'Met de notities van';
+  @override
+  String get kindNewAbout =>
+      'Een soort notitie heeft eigen eigenschappen, zoals een scène een status '
+      'heeft. Die voeg je daarna toe.';
+  @override
+  String get kindOne => 'Eén heet';
+  @override
+  String get kindOneHint => 'De naam van de knop die er een maakt.';
+  @override
+  String get kindMany => 'Meerdere heten';
+  @override
+  String get kindManyHint => 'De naam van hun map en hun paneel.';
+  @override
+  String get kindInOverview => 'In het overzicht tonen';
+  @override
+  String get kindInOverviewHint =>
+      'Een paneel in nieuwe projecten van dit type.';
+  @override
+  String get kindInProjects => 'Ook in de projecten die je al hebt';
+  @override
+  String get kindInProjectsHint =>
+      'Het paneel komt achteraan in hun overzicht.';
+  @override
+  String get fieldNameHint => 'Wat je op het blad van de notitie leest.';
+  @override
+  String get fieldTextHint => 'Een paar woorden, zoals je ze schrijft.';
+  @override
+  String get fieldNumberHint => 'Een getal, om te vergelijken en te sorteren.';
+  @override
+  String get fieldDateHint => 'Een dag van de kalender.';
+  @override
+  String get fieldStoryDateHint =>
+      'Een dag van het verhaal, in zijn eigen kalender.';
+  @override
+  String get fieldBooleanHint => 'Ja of nee, met een vakje om aan te vinken.';
+  @override
+  String get fieldPictureHint =>
+      'Een afbeelding uit de bibliotheek, getoond op het blad.';
+  @override
+  String get fieldFileHint =>
+      'Een bestand uit de bibliotheek, te openen vanaf het blad.';
+  @override
+  String get fieldChoiceHint =>
+      'Voor een status, een rol, een prioriteit: waarden die altijd gelijk '
+      'zijn, om te tellen en in kolommen te zetten.';
+  @override
+  String get fieldLinkHint => 'Een andere notitie, één tik verder.';
+  @override
+  String get fieldLinksHint => 'Meerdere notities, elk één tik verder.';
+  @override
+  String get fieldChoicesHint => 'Kolommen en tellingen volgen deze volgorde.';
+  @override
+  String get fieldChoiceAdd => 'Een waarde toevoegen';
+  @override
+  String get fieldListHint => 'Naast de titel, in de lijst met notities.';
+  @override
+  String get fieldTimelineHint =>
+      'Op de kaart van zijn dag: er is een datum nodig.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Onder de titel, als de notitie op een whiteboard staat.';
+  @override
+  String get fieldSheetHint =>
+      'Op het blad van de notitie is het altijd te zien.';
+  @override
+  String get fieldExample => 'Zo ziet het eruit in de notitie';
+  @override
+  String get fieldWritten => 'Zo staat het in de notitie';
+  @override
+  String get typeIntro => 'Wat is een projecttype?';
+  @override
+  String get typeIntroOverview => 'De panelen waarmee een nieuw project opent.';
+  @override
+  String get typeIntroKinds => 'Soorten notities';
+  @override
+  String get typeIntroKindsHint =>
+      'Scènes, personages, plaatsen: wat je nodig hebt.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Wat je van elk noteert, en waar het te zien is.';
+  @override
+  String get guideOpen => 'De handleiding openen';
   @override
   String get projectKindAdd => 'Notitiesoort toevoegen';
   @override

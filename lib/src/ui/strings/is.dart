@@ -6678,6 +6678,103 @@ final class IcelandicStrings extends Strings {
   @override
   String get overviewCustomise => 'Sérsníða';
   @override
+  String get overviewAddPanel => 'Bæta við reit';
+  @override
+  String get overviewFromNotes => 'Úr minnispunktum verkefnisins';
+  @override
+  String get overviewFromScratch => 'Frá grunni';
+  @override
+  String get overviewOwnView => 'Þín eigin sýn';
+  @override
+  String get overviewOwnText => 'Texti';
+  @override
+  String get overviewPresent => 'Er þegar til staðar';
+  @override
+  String get overviewStandard => 'Aftur í stöðluðu útgáfuna';
+  @override
+  String get overviewHalf => 'Hálf breidd';
+  @override
+  String get overviewFull => 'Öll breiddin';
+  @override
+  String get viewEdit => 'Breyta sýn';
+  @override
+  String get viewInsert => 'Sýn á minnispunktana';
+  @override
+  String get viewHow => 'Hvernig á að sýna þá';
+  @override
+  String get viewParts => 'Tilbúnir hlutar';
+  @override
+  String get viewCounts => 'Fjöldi';
+  @override
+  String get viewHintTable =>
+      'Röð fyrir hvern minnispunkt, dálkur fyrir hvern eiginleika';
+  @override
+  String get viewHintCards =>
+      'Spjald fyrir hvern minnispunkt, með mynd ef hún er til';
+  @override
+  String get viewHintColumns =>
+      'Tafla: spjald sem er fært í annan dálk breytir minnispunkti sínum';
+  @override
+  String get viewHintCounts => 'Hve margir minnispunktar hafa hvert gildi';
+  @override
+  String get viewHintProgress => 'Skrifuð orð miðað við markmiðið';
+  @override
+  String get viewHintProjects => 'Verkefnin sem eru hluti af því';
+  @override
+  String get viewHintChapters => 'Kaflarnir með orðafjölda';
+  @override
+  String get viewHintTimeline => 'Það sem gerist, í þeirri röð sem það gerist';
+  @override
+  String get viewHintChecks => 'Það sem á eftir að laga';
+  @override
+  String get viewWhich => 'Hvaða minnispunktar';
+  @override
+  String get viewWhichHint =>
+      'Ein tegund eða fleiri; án vals, minnispunktar af öllum tegundum';
+  @override
+  String get viewAddCondition => 'Bæta við skilyrði';
+  @override
+  String get viewIs => 'er';
+  @override
+  String get viewIsNot => 'er ekki';
+  @override
+  String get viewHas => 'er til staðar';
+  @override
+  String get viewLacks => 'vantar';
+  @override
+  String get viewRest => 'Önnur leitarorð';
+  @override
+  String get viewRestHint =>
+      'Eins og í leitarreitnum: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Hvar á að leita';
+  @override
+  String get viewHere => 'Þetta verkefni';
+  @override
+  String get viewEverywhere => 'Allt safnið';
+  @override
+  String get viewSees => 'Hvað á að sýna af hverjum minnispunkti';
+  @override
+  String get viewSeesHint => 'Í þessari röð; dragðu til að færa';
+  @override
+  String get viewOrder => 'Flokka og raða';
+  @override
+  String get viewNoGroup => 'Engir hópar';
+  @override
+  String get viewNoSort => 'Eins og leitin finnur þá';
+  @override
+  String get viewMost => 'Í mesta lagi';
+  @override
+  String get viewGroupHint =>
+      'Ein fyrirsögn, dálkur eða fjöldi fyrir hvert gildi';
+  @override
+  String get viewShowText => 'Sýna textann í minnispunktinum';
+  @override
+  String get viewFix => 'Laga með ritlinum';
+  @override
+  String get formatPanelNoView =>
+      'Utan safns eru engir minnispunktar til að sýna';
+  @override
   String get viewNoProject => 'Þessi minnismiði er ekki í neinu verkefni.';
   @override
   String get projectTypesTitle => 'Verkefnagerðir';
@@ -6685,6 +6782,89 @@ final class IcelandicStrings extends Strings {
   String get projectTypesAbout =>
       'Minnismiðum sem þegar eru skrifaðir er ekki breytt: eiginleiki sem er '
       'fjarlægður hér verður eftir í þeim.';
+  @override
+  String get projectOverview => 'Yfirlit';
+  @override
+  String get typeOverviewAbout =>
+      'Hvert nýtt verkefni af þessari gerð byrjar með þessum reitum. Verkefnin '
+      'sem eru til haldast óbreytt.';
+  @override
+  String get typeOverviewNotesOf => 'Með minnispunktum úr';
+  @override
+  String get kindNewAbout =>
+      'Tegund minnispunkta hefur sína eigin eiginleika, eins og atriði hefur '
+      'stöðu. Þú bætir þeim við á eftir.';
+  @override
+  String get kindOne => 'Einn heitir';
+  @override
+  String get kindOneHint => 'Heiti hnappsins sem býr hann til.';
+  @override
+  String get kindMany => 'Margir heita';
+  @override
+  String get kindManyHint => 'Heiti möppunnar og reitsins þeirra.';
+  @override
+  String get kindInOverview => 'Sýna þá í yfirlitinu';
+  @override
+  String get kindInOverviewHint => 'Reitur í nýjum verkefnum af þessari gerð.';
+  @override
+  String get kindInProjects => 'Einnig í verkefnum sem eru til';
+  @override
+  String get kindInProjectsHint => 'Reiturinn fer aftast í yfirlit þeirra.';
+  @override
+  String get fieldNameHint => 'Það sem þú lest á blaði minnispunktsins.';
+  @override
+  String get fieldTextHint => 'Nokkur orð, eins og þú skrifar þau.';
+  @override
+  String get fieldNumberHint => 'Tala, til að bera saman og raða.';
+  @override
+  String get fieldDateHint => 'Dagur í dagatalinu.';
+  @override
+  String get fieldStoryDateHint => 'Dagur sögunnar, í hennar eigin dagatali.';
+  @override
+  String get fieldBooleanHint => 'Já eða nei, með reit til að haka við.';
+  @override
+  String get fieldPictureHint => 'Mynd úr safninu, sýnd á blaðinu.';
+  @override
+  String get fieldFileHint => 'Skrá úr safninu, opnuð af blaðinu.';
+  @override
+  String get fieldChoiceHint =>
+      'Fyrir stöðu, hlutverk, forgang: alltaf sömu gildin, til að telja og '
+      'setja í dálka.';
+  @override
+  String get fieldLinkHint => 'Annar minnispunktur, einni snertingu frá.';
+  @override
+  String get fieldLinksHint =>
+      'Nokkrir minnispunktar, hver einni snertingu frá.';
+  @override
+  String get fieldChoicesHint => 'Dálkar og talningar fylgja þessari röð.';
+  @override
+  String get fieldChoiceAdd => 'Bæta við gildi';
+  @override
+  String get fieldListHint => 'Við hlið titilsins, í lista minnispunktanna.';
+  @override
+  String get fieldTimelineHint => 'Á spjaldi síns dags: það þarf dagsetningu.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Undir titlinum, þegar minnispunkturinn er á töflu.';
+  @override
+  String get fieldSheetHint => 'Á blaði minnispunktsins sést það alltaf.';
+  @override
+  String get fieldExample => 'Hvernig það lítur út í minnispunktinum';
+  @override
+  String get fieldWritten => 'Hvernig það er skrifað í minnispunktinn';
+  @override
+  String get typeIntro => 'Hvað er verkefnisgerð?';
+  @override
+  String get typeIntroOverview => 'Reitirnir sem nýtt verkefni opnast með.';
+  @override
+  String get typeIntroKinds => 'Tegundir minnispunkta';
+  @override
+  String get typeIntroKindsHint =>
+      'Atriði, persónur, staðir: það sem þú þarft.';
+  @override
+  String get typeIntroFieldsHint => 'Hvað þú skráir um hvern og hvar það sést.';
+  @override
+  String get guideOpen => 'Opna leiðbeiningarnar';
   @override
   String get projectKindAdd => 'Bæta við gerð minnismiða';
   @override

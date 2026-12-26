@@ -6593,6 +6593,101 @@ final class EstonianStrings extends Strings {
   @override
   String get overviewCustomise => 'Kohanda';
   @override
+  String get overviewAddPanel => 'Lisa paneel';
+  @override
+  String get overviewFromNotes => 'Projekti märkmetest';
+  @override
+  String get overviewFromScratch => 'Nullist';
+  @override
+  String get overviewOwnView => 'Oma vaade';
+  @override
+  String get overviewOwnText => 'Tekst';
+  @override
+  String get overviewPresent => 'Juba olemas';
+  @override
+  String get overviewStandard => 'Tagasi standardse juurde';
+  @override
+  String get overviewHalf => 'Pool laiust';
+  @override
+  String get overviewFull => 'Kogu laius';
+  @override
+  String get viewEdit => 'Muuda vaadet';
+  @override
+  String get viewInsert => 'Märkmete vaade';
+  @override
+  String get viewHow => 'Kuidas neid näidata';
+  @override
+  String get viewParts => 'Valmis osad';
+  @override
+  String get viewCounts => 'Arvud';
+  @override
+  String get viewHintTable => 'Rida iga märkme, veerg iga omaduse jaoks';
+  @override
+  String get viewHintCards =>
+      'Kaart iga märkme jaoks, pildiga, kui see on olemas';
+  @override
+  String get viewHintColumns =>
+      'Tahvel: teise veergu tõstetud kaart muudab oma märget';
+  @override
+  String get viewHintCounts => 'Mitmel märkmel on iga väärtus';
+  @override
+  String get viewHintProgress => 'Kirjutatud sõnad võrreldes eesmärgiga';
+  @override
+  String get viewHintProjects => 'Projektid, mis on selle osad';
+  @override
+  String get viewHintChapters => 'Peatükid koos sõnade arvuga';
+  @override
+  String get viewHintTimeline =>
+      'Mis juhtub, selles järjekorras, kuidas see juhtub';
+  @override
+  String get viewHintChecks => 'Mis on veel korda seada';
+  @override
+  String get viewWhich => 'Millised märkmed';
+  @override
+  String get viewWhichHint =>
+      'Üks liik või mitu; ilma valikuta igat liiki märkmed';
+  @override
+  String get viewAddCondition => 'Lisa tingimus';
+  @override
+  String get viewIs => 'on';
+  @override
+  String get viewIsNot => 'ei ole';
+  @override
+  String get viewHas => 'on olemas';
+  @override
+  String get viewLacks => 'puudub';
+  @override
+  String get viewRest => 'Muud otsitavad sõnad';
+  @override
+  String get viewRestHint =>
+      'Nagu otsinguväljal: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Kust otsida';
+  @override
+  String get viewHere => 'See projekt';
+  @override
+  String get viewEverywhere => 'Kogu teek';
+  @override
+  String get viewSees => 'Mida igast märkmest näidata';
+  @override
+  String get viewSeesHint => 'Selles järjekorras; lohista, et liigutada';
+  @override
+  String get viewOrder => 'Rühmita ja järjesta';
+  @override
+  String get viewNoGroup => 'Rühmadeta';
+  @override
+  String get viewNoSort => 'Nii, nagu otsing need leiab';
+  @override
+  String get viewMost => 'Kõige rohkem';
+  @override
+  String get viewGroupHint => 'Üks pealkiri, veerg või arv iga väärtuse jaoks';
+  @override
+  String get viewShowText => 'Näita teksti märkmes';
+  @override
+  String get viewFix => 'Paranda redaktoris';
+  @override
+  String get formatPanelNoView => 'Väljaspool kogu pole märkmeid, mida näidata';
+  @override
   String get viewNoProject => 'See märge ei ole üheski projektis.';
   @override
   String get projectTypesTitle => 'Projektitüübid';
@@ -6600,6 +6695,89 @@ final class EstonianStrings extends Strings {
   String get projectTypesAbout =>
       'Juba kirjutatud märkmeid ei kirjutata ümber: siin eemaldatud omadus '
       'jääb neisse alles.';
+  @override
+  String get projectOverview => 'Ülevaade';
+  @override
+  String get typeOverviewAbout =>
+      'Iga uus seda tüüpi projekt algab nende paneelidega. Olemasolevad '
+      'projektid jäävad nii, nagu on.';
+  @override
+  String get typeOverviewNotesOf => 'Projekti märkmetega';
+  @override
+  String get kindNewAbout =>
+      'Märkme liigil on oma omadused, nagu stseenil on olek. Need lisad '
+      'hiljem.';
+  @override
+  String get kindOne => 'Üks on';
+  @override
+  String get kindOneHint => 'Nupu nimi, mis selle loob.';
+  @override
+  String get kindMany => 'Mitu on';
+  @override
+  String get kindManyHint => 'Nende kausta ja paneeli nimi.';
+  @override
+  String get kindInOverview => 'Näita neid ülevaates';
+  @override
+  String get kindInOverviewHint => 'Paneel seda tüüpi uutes projektides.';
+  @override
+  String get kindInProjects => 'Ka projektides, mis sul juba on';
+  @override
+  String get kindInProjectsHint => 'Paneel läheb nende ülevaate lõppu.';
+  @override
+  String get fieldNameHint => 'See, mida loed märkme lehel.';
+  @override
+  String get fieldTextHint => 'Paar sõna, nagu sa need kirjutad.';
+  @override
+  String get fieldNumberHint => 'Arv, võrdlemiseks ja järjestamiseks.';
+  @override
+  String get fieldDateHint => 'Kalendri päev.';
+  @override
+  String get fieldStoryDateHint => 'Loo päev selle oma kalendris.';
+  @override
+  String get fieldBooleanHint => 'Jah või ei, märkeruuduga.';
+  @override
+  String get fieldPictureHint => 'Kogu pilt, mida lehel näidatakse.';
+  @override
+  String get fieldFileHint => 'Kogu fail, mis avaneb lehelt.';
+  @override
+  String get fieldChoiceHint =>
+      'Oleku, rolli või tähtsuse jaoks: alati samad väärtused, mida loendada '
+      'ja veergudesse panna.';
+  @override
+  String get fieldLinkHint => 'Teine märge, ühe vajutuse kaugusel.';
+  @override
+  String get fieldLinksHint => 'Mitu märget, igaüks ühe vajutuse kaugusel.';
+  @override
+  String get fieldChoicesHint =>
+      'Veerud ja loendused järgivad seda järjekorda.';
+  @override
+  String get fieldChoiceAdd => 'Lisa väärtus';
+  @override
+  String get fieldListHint => 'Pealkirja kõrval, märkmete loendis.';
+  @override
+  String get fieldTimelineHint => 'Oma päeva kaardil: vajab kuupäeva.';
+  @override
+  String get fieldWhiteboardHint => 'Pealkirja all, kui märge on tahvlil.';
+  @override
+  String get fieldSheetHint => 'Märkme lehel on see alati näha.';
+  @override
+  String get fieldExample => 'Kuidas see märkmes välja näeb';
+  @override
+  String get fieldWritten => 'Kuidas see on märkmesse kirjutatud';
+  @override
+  String get typeIntro => 'Mis on projekti tüüp?';
+  @override
+  String get typeIntroOverview => 'Paneelid, millega uus projekt avaneb.';
+  @override
+  String get typeIntroKinds => 'Märkmete liigid';
+  @override
+  String get typeIntroKindsHint =>
+      'Stseenid, tegelased, kohad: need, mida vajad.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Mida igaühe kohta kirja paned ja kus see näha on.';
+  @override
+  String get guideOpen => 'Ava juhend';
   @override
   String get projectKindAdd => 'Lisa märkme liik';
   @override

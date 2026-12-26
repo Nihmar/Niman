@@ -6692,6 +6692,100 @@ final class BulgarianStrings extends Strings {
   @override
   String get overviewCustomise => 'Персонализиране';
   @override
+  String get overviewAddPanel => 'Добавяне на панел';
+  @override
+  String get overviewFromNotes => 'От бележките на проекта';
+  @override
+  String get overviewFromScratch => 'От нулата';
+  @override
+  String get overviewOwnView => 'Ваш изглед';
+  @override
+  String get overviewOwnText => 'Текст';
+  @override
+  String get overviewPresent => 'Вече е там';
+  @override
+  String get overviewStandard => 'Обратно към стандартния';
+  @override
+  String get overviewHalf => 'Половин ширина';
+  @override
+  String get overviewFull => 'Цялата ширина';
+  @override
+  String get viewEdit => 'Редактиране на изгледа';
+  @override
+  String get viewInsert => 'Изглед на бележките';
+  @override
+  String get viewHow => 'Как да се показват';
+  @override
+  String get viewParts => 'Готови части';
+  @override
+  String get viewCounts => 'Броения';
+  @override
+  String get viewHintTable => 'Ред за всяка бележка, колона за всяко свойство';
+  @override
+  String get viewHintCards => 'Карта за всяка бележка, с картината ѝ, ако има';
+  @override
+  String get viewHintColumns =>
+      'Дъска: карта, преместена в друга колона, променя бележката си';
+  @override
+  String get viewHintCounts => 'Колко бележки имат всяка стойност';
+  @override
+  String get viewHintProgress => 'Написаните думи спрямо целта';
+  @override
+  String get viewHintProjects => 'Проектите, които са част от него';
+  @override
+  String get viewHintChapters => 'Главите с думите им';
+  @override
+  String get viewHintTimeline => 'Какво се случва, в реда, в който се случва';
+  @override
+  String get viewHintChecks => 'Какво остава за оправяне';
+  @override
+  String get viewWhich => 'Кои бележки';
+  @override
+  String get viewWhichHint =>
+      'Един вид или повече; без избор — бележки от всеки вид';
+  @override
+  String get viewAddCondition => 'Добавяне на условие';
+  @override
+  String get viewIs => 'е';
+  @override
+  String get viewIsNot => 'не е';
+  @override
+  String get viewHas => 'има го';
+  @override
+  String get viewLacks => 'липсва';
+  @override
+  String get viewRest => 'Други думи за търсене';
+  @override
+  String get viewRestHint =>
+      'Както в полето за търсене: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Къде да се търси';
+  @override
+  String get viewHere => 'Този проект';
+  @override
+  String get viewEverywhere => 'Цялата библиотека';
+  @override
+  String get viewSees => 'Какво да се показва от всяка бележка';
+  @override
+  String get viewSeesHint => 'В този ред; плъзнете, за да преместите';
+  @override
+  String get viewOrder => 'Групиране и подреждане';
+  @override
+  String get viewNoGroup => 'Без групи';
+  @override
+  String get viewNoSort => 'Както ги намира търсенето';
+  @override
+  String get viewMost => 'Най-много';
+  @override
+  String get viewGroupHint =>
+      'Едно заглавие, колона или броене за всяка стойност';
+  @override
+  String get viewShowText => 'Показване на текста в бележката';
+  @override
+  String get viewFix => 'Поправяне с редактора';
+  @override
+  String get formatPanelNoView => 'Извън библиотека няма бележки за показване';
+  @override
   String get viewNoProject => 'Тази бележка не е в никой проект.';
   @override
   String get projectTypesTitle => 'Видове проекти';
@@ -6699,6 +6793,89 @@ final class BulgarianStrings extends Strings {
   String get projectTypesAbout =>
       'Вече написаните бележки не се пренаписват: свойство, махнато тук, '
       'остава в тях.';
+  @override
+  String get projectOverview => 'Преглед';
+  @override
+  String get typeOverviewAbout =>
+      'Всеки нов проект от този тип започва с тези панели. Съществуващите '
+      'проекти остават каквито са.';
+  @override
+  String get typeOverviewNotesOf => 'С бележките на';
+  @override
+  String get kindNewAbout =>
+      'Видът бележка има свои свойства, както сцената има състояние. Добавяте '
+      'ги после.';
+  @override
+  String get kindOne => 'Една се нарича';
+  @override
+  String get kindOneHint => 'Името на бутона, който я създава.';
+  @override
+  String get kindMany => 'Много се наричат';
+  @override
+  String get kindManyHint => 'Името на папката и на панела им.';
+  @override
+  String get kindInOverview => 'Показване в прегледа';
+  @override
+  String get kindInOverviewHint => 'Панел в новите проекти от този тип.';
+  @override
+  String get kindInProjects => 'И в проектите, които вече имате';
+  @override
+  String get kindInProjectsHint => 'Панелът отива в края на техния преглед.';
+  @override
+  String get fieldNameHint => 'Това, което четете в картона на бележката.';
+  @override
+  String get fieldTextHint => 'Няколко думи, както ги пишете.';
+  @override
+  String get fieldNumberHint => 'Число за сравняване и подреждане.';
+  @override
+  String get fieldDateHint => 'Ден от календара.';
+  @override
+  String get fieldStoryDateHint => 'Ден от историята, в нейния календар.';
+  @override
+  String get fieldBooleanHint => 'Да или не, с поле за отметка.';
+  @override
+  String get fieldPictureHint =>
+      'Изображение от библиотеката, показано в картона.';
+  @override
+  String get fieldFileHint =>
+      'Файл от библиотеката, който се отваря от картона.';
+  @override
+  String get fieldChoiceHint =>
+      'За състояние, роля, приоритет: винаги едни и същи стойности, които се '
+      'броят и подреждат в колони.';
+  @override
+  String get fieldLinkHint => 'Друга бележка, на едно докосване.';
+  @override
+  String get fieldLinksHint => 'Няколко бележки, всяка на едно докосване.';
+  @override
+  String get fieldChoicesHint => 'Колоните и броенето следват този ред.';
+  @override
+  String get fieldChoiceAdd => 'Добавяне на стойност';
+  @override
+  String get fieldListHint => 'До заглавието, в списъка с бележките.';
+  @override
+  String get fieldTimelineHint => 'На картата на своя ден: нужна е дата.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Под заглавието, когато бележката е на дъска.';
+  @override
+  String get fieldSheetHint => 'В картона на бележката се вижда винаги.';
+  @override
+  String get fieldExample => 'Как изглежда в бележката';
+  @override
+  String get fieldWritten => 'Как е записано в бележката';
+  @override
+  String get typeIntro => 'Какво е тип проект?';
+  @override
+  String get typeIntroOverview => 'Панелите, с които се отваря нов проект.';
+  @override
+  String get typeIntroKinds => 'Видове бележки';
+  @override
+  String get typeIntroKindsHint => 'Сцени, герои, места: които ви трябват.';
+  @override
+  String get typeIntroFieldsHint => 'Какво записвате за всяка и къде се вижда.';
+  @override
+  String get guideOpen => 'Отваряне на ръководството';
   @override
   String get projectKindAdd => 'Добавяне на вид бележка';
   @override

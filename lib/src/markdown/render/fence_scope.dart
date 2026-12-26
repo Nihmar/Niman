@@ -18,12 +18,14 @@ abstract interface class FenceBuilder {
   ///
   /// [onTapSource] is called with a line of the block's body (1-based) to
   /// show its source again: `live` puts the caret there. Null in the read
-  /// view, which has no source to show.
+  /// view, which has no source to show. [fenceLine] is the line of the note the
+  /// fence opens on, null where it is not known.
   Widget? build(
     BuildContext context, {
     required String source,
     required MarkdownTheme theme,
     void Function(int line)? onTapSource,
+    int? fenceLine,
   });
 }
 

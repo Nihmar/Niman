@@ -6792,6 +6792,103 @@ final class PolishStrings extends Strings {
   @override
   String get overviewCustomise => 'Dostosuj';
   @override
+  String get overviewAddPanel => 'Dodaj panel';
+  @override
+  String get overviewFromNotes => 'Z notatek projektu';
+  @override
+  String get overviewFromScratch => 'Od zera';
+  @override
+  String get overviewOwnView => 'Własny widok';
+  @override
+  String get overviewOwnText => 'Tekst';
+  @override
+  String get overviewPresent => 'Już jest';
+  @override
+  String get overviewStandard => 'Wróć do standardowego';
+  @override
+  String get overviewHalf => 'Połowa szerokości';
+  @override
+  String get overviewFull => 'Cała szerokość';
+  @override
+  String get viewEdit => 'Edytuj widok';
+  @override
+  String get viewInsert => 'Widok notatek';
+  @override
+  String get viewHow => 'Jak je pokazać';
+  @override
+  String get viewParts => 'Gotowe części';
+  @override
+  String get viewCounts => 'Liczby';
+  @override
+  String get viewHintTable =>
+      'Wiersz dla każdej notatki, kolumna dla każdej właściwości';
+  @override
+  String get viewHintCards =>
+      'Karta dla każdej notatki, z obrazkiem, jeśli go ma';
+  @override
+  String get viewHintColumns =>
+      'Tablica: karta przeniesiona do innej kolumny zmienia swoją notatkę';
+  @override
+  String get viewHintCounts => 'Ile notatek ma każdą wartość';
+  @override
+  String get viewHintProgress => 'Napisane słowa w porównaniu z celem';
+  @override
+  String get viewHintProjects => 'Projekty, które są jego częścią';
+  @override
+  String get viewHintChapters => 'Rozdziały z liczbą słów';
+  @override
+  String get viewHintTimeline =>
+      'Co się dzieje, w kolejności, w jakiej się dzieje';
+  @override
+  String get viewHintChecks => 'Co zostało do uporządkowania';
+  @override
+  String get viewWhich => 'Które notatki';
+  @override
+  String get viewWhichHint =>
+      'Jeden rodzaj lub więcej; bez wyboru notatki każdego rodzaju';
+  @override
+  String get viewAddCondition => 'Dodaj warunek';
+  @override
+  String get viewIs => 'jest';
+  @override
+  String get viewIsNot => 'nie jest';
+  @override
+  String get viewHas => 'istnieje';
+  @override
+  String get viewLacks => 'brakuje';
+  @override
+  String get viewRest => 'Inne szukane słowa';
+  @override
+  String get viewRestHint =>
+      'Jak w polu wyszukiwania: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Gdzie szukać';
+  @override
+  String get viewHere => 'Ten projekt';
+  @override
+  String get viewEverywhere => 'Cała biblioteka';
+  @override
+  String get viewSees => 'Co pokazać z każdej notatki';
+  @override
+  String get viewSeesHint => 'W tej kolejności; przeciągnij, aby przenieść';
+  @override
+  String get viewOrder => 'Grupuj i sortuj';
+  @override
+  String get viewNoGroup => 'Bez grup';
+  @override
+  String get viewNoSort => 'Tak, jak znajduje je wyszukiwanie';
+  @override
+  String get viewMost => 'Najwyżej';
+  @override
+  String get viewGroupHint =>
+      'Jeden nagłówek, kolumna lub liczba dla każdej wartości';
+  @override
+  String get viewShowText => 'Pokaż tekst w notatce';
+  @override
+  String get viewFix => 'Popraw w edytorze';
+  @override
+  String get formatPanelNoView => 'Poza biblioteką nie ma notatek do pokazania';
+  @override
   String get viewNoProject => 'Ta notatka nie należy do żadnego projektu.';
   @override
   String get projectTypesTitle => 'Typy projektów';
@@ -6799,6 +6896,89 @@ final class PolishStrings extends Strings {
   String get projectTypesAbout =>
       'Notatki już napisane nie są zmieniane: właściwość usunięta tutaj '
       'zostaje w nich.';
+  @override
+  String get projectOverview => 'Przegląd';
+  @override
+  String get typeOverviewAbout =>
+      'Każdy nowy projekt tego typu zaczyna się od tych paneli. Istniejące '
+      'projekty pozostają bez zmian.';
+  @override
+  String get typeOverviewNotesOf => 'Z notatkami projektu';
+  @override
+  String get kindNewAbout =>
+      'Rodzaj notatki ma własne właściwości, tak jak scena ma status. Dodasz '
+      'je potem.';
+  @override
+  String get kindOne => 'Jedna nazywa się';
+  @override
+  String get kindOneHint => 'Nazwa przycisku, który ją tworzy.';
+  @override
+  String get kindMany => 'Wiele nazywa się';
+  @override
+  String get kindManyHint => 'Nazwa ich folderu i panelu.';
+  @override
+  String get kindInOverview => 'Pokaż je w przeglądzie';
+  @override
+  String get kindInOverviewHint => 'Panel w nowych projektach tego typu.';
+  @override
+  String get kindInProjects => 'Także w projektach, które już masz';
+  @override
+  String get kindInProjectsHint => 'Panel trafia na koniec ich przeglądu.';
+  @override
+  String get fieldNameHint => 'To, co czytasz na karcie notatki.';
+  @override
+  String get fieldTextHint => 'Kilka słów, tak jak je napiszesz.';
+  @override
+  String get fieldNumberHint => 'Liczba, do porównywania i sortowania.';
+  @override
+  String get fieldDateHint => 'Dzień kalendarza.';
+  @override
+  String get fieldStoryDateHint => 'Dzień opowieści, w jej własnym kalendarzu.';
+  @override
+  String get fieldBooleanHint => 'Tak lub nie, z polem do zaznaczenia.';
+  @override
+  String get fieldPictureHint => 'Obraz z biblioteki, pokazany na karcie.';
+  @override
+  String get fieldFileHint => 'Plik z biblioteki, otwierany z karty.';
+  @override
+  String get fieldChoiceHint =>
+      'Dla stanu, roli, priorytetu: zawsze te same wartości, które można '
+      'liczyć i układać w kolumny.';
+  @override
+  String get fieldLinkHint => 'Inna notatka, na jedno dotknięcie.';
+  @override
+  String get fieldLinksHint => 'Kilka notatek, każda na jedno dotknięcie.';
+  @override
+  String get fieldChoicesHint =>
+      'Kolumny i liczby trzymają się tej kolejności.';
+  @override
+  String get fieldChoiceAdd => 'Dodaj wartość';
+  @override
+  String get fieldListHint => 'Obok tytułu, na liście notatek.';
+  @override
+  String get fieldTimelineHint =>
+      'Na karcie swojego dnia: potrzebna jest data.';
+  @override
+  String get fieldWhiteboardHint => 'Pod tytułem, gdy notatka jest na tablicy.';
+  @override
+  String get fieldSheetHint => 'Na karcie notatki widać ją zawsze.';
+  @override
+  String get fieldExample => 'Jak to wygląda w notatce';
+  @override
+  String get fieldWritten => 'Jak to jest zapisane w notatce';
+  @override
+  String get typeIntro => 'Czym jest typ projektu?';
+  @override
+  String get typeIntroOverview => 'Panele, z którymi otwiera się nowy projekt.';
+  @override
+  String get typeIntroKinds => 'Rodzaje notatek';
+  @override
+  String get typeIntroKindsHint =>
+      'Sceny, postacie, miejsca: te, których potrzebujesz.';
+  @override
+  String get typeIntroFieldsHint => 'Co zapisujesz o każdej i gdzie to widać.';
+  @override
+  String get guideOpen => 'Otwórz przewodnik';
   @override
   String get projectKindAdd => 'Dodaj rodzaj notatki';
   @override

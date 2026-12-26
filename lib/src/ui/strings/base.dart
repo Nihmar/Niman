@@ -3555,12 +3555,104 @@ abstract base class Strings {
   /// The Overview written out as blocks, and a block of one outside a project
   /// (#1600).
   String get overviewCustomise;
+
+  /// An Overview while it is changed (#1600).
+  String get overviewAddPanel;
+  String get overviewFromNotes;
+  String get overviewFromScratch;
+  String get overviewOwnView;
+  String get overviewOwnText;
+  String get overviewPresent;
+  String get overviewStandard;
+  String get overviewHalf;
+  String get overviewFull;
+
+  /// The editor of a `view` block (#1599).
+  String get viewEdit;
+  String get viewInsert;
+  String get viewHow;
+  String get viewParts;
+  String get viewCounts;
+  String get viewHintTable;
+  String get viewHintCards;
+  String get viewHintColumns;
+  String get viewHintCounts;
+  String get viewHintProgress;
+  String get viewHintProjects;
+  String get viewHintChapters;
+  String get viewHintTimeline;
+  String get viewHintChecks;
+  String get viewWhich;
+  String get viewWhichHint;
+  String get viewAddCondition;
+  String get viewIs;
+  String get viewIsNot;
+  String get viewHas;
+  String get viewLacks;
+  String get viewRest;
+  String get viewRestHint;
+  String get viewWhere;
+  String get viewHere;
+  String get viewEverywhere;
+  String get viewSees;
+  String get viewSeesHint;
+  String get viewOrder;
+  String get viewNoGroup;
+  String get viewNoSort;
+  String get viewMost;
+  String get viewGroupHint;
+  String get viewShowText;
+  String get viewFix;
+
+  /// The view tile of the format panel, off outside a library.
+  String get formatPanelNoView;
   String get viewNoProject;
 
   /// The screen of the project types: their kinds of note and their fields
   /// (#1601).
   String get projectTypesTitle;
   String get projectTypesAbout;
+
+  /// The Overview of a type, and a kind of note of its own (#1601).
+  String get projectOverview;
+  String get typeOverviewAbout;
+  String get typeOverviewNotesOf;
+  String get kindNewAbout;
+  String get kindOne;
+  String get kindOneHint;
+  String get kindMany;
+  String get kindManyHint;
+  String get kindInOverview;
+  String get kindInOverviewHint;
+  String get kindInProjects;
+  String get kindInProjectsHint;
+
+  /// What a field of a type is, said where it is chosen (#1601).
+  String get fieldNameHint;
+  String get fieldTextHint;
+  String get fieldNumberHint;
+  String get fieldDateHint;
+  String get fieldStoryDateHint;
+  String get fieldBooleanHint;
+  String get fieldPictureHint;
+  String get fieldFileHint;
+  String get fieldChoiceHint;
+  String get fieldLinkHint;
+  String get fieldLinksHint;
+  String get fieldChoicesHint;
+  String get fieldChoiceAdd;
+  String get fieldListHint;
+  String get fieldTimelineHint;
+  String get fieldWhiteboardHint;
+  String get fieldSheetHint;
+  String get fieldExample;
+  String get fieldWritten;
+  String get typeIntro;
+  String get typeIntroOverview;
+  String get typeIntroKinds;
+  String get typeIntroKindsHint;
+  String get typeIntroFieldsHint;
+  String get guideOpen;
   String get projectKindAdd;
 
   /// What the app's type has more than the library's copy (#1601).

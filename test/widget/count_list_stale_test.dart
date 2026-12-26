@@ -72,6 +72,7 @@ NoteEditCommands _commands(
     showEditor: null,
     onEdited: () {},
   ),
+  insertView: () => null,
 );
 
 /// Opens the count's sheet over a note, runs [whileOpen] against it, and

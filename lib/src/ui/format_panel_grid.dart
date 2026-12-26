@@ -112,9 +112,12 @@ final class FormatPanelGrid extends StatelessWidget {
   void _press(ToolbarItem item, BuildContext tile) {
     if (menus[item] case final menu?) return menu(menuAnchorOf(tile));
     if (actions[item] case final action?) return action();
-    // Image is the only command a note may lack.
+    // The two commands a note may lack.
+    final why = item == ToolbarItem.view
+        ? AppStrings.formatPanelNoView
+        : AppStrings.formatPanelNoImage;
     ScaffoldMessenger.maybeOf(tile)
       ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(AppStrings.formatPanelNoImage)));
+      ..showSnackBar(SnackBar(content: Text(why)));
   }
 }

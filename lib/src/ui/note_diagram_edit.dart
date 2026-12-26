@@ -7,15 +7,14 @@ import 'package:niman/src/diagrams/builder/draft_read.dart';
 import 'package:niman/src/diagrams/builder/draft_reader.dart';
 import 'package:niman/src/diagrams/builder/draft_size.dart';
 import 'package:niman/src/diagrams/builder/draft_writer.dart';
-import 'package:niman/src/diagrams/builder/mermaid_fence.dart';
-import 'package:niman/src/editor/diagram_starters.dart';
-import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/editor/note_fence.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 import 'package:niman/src/ui/diagram_builder/diagram_builder.dart';
 import 'package:niman/src/ui/diagram_builder/diagram_refusal_dialog.dart';
 import 'package:niman/src/ui/diagram_builder/draft_issue_message.dart';
 import 'package:niman/src/ui/note_diagram_insert.dart';
+import 'package:niman/src/ui/note_fence_write.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Reopening a diagram of the note in its builder (#1415).
@@ -158,6 +157,12 @@ final class NoteDiagramEdit {
       detail: detail,
     );
     if (!asText || !mounted()) return;
+    showLine(line, fromRead: fromRead);
+  }
+
+  /// Puts the caret on [line] of the note in the editor, which opens in the
+  /// place of the read pane when that is what shows.
+  void showLine(int line, {required bool fromRead}) {
     final surface = this.surface();
     if (surface == null) return;
     if (!fromRead) {
@@ -178,7 +183,7 @@ final class NoteDiagramEdit {
 
   Future<void> _build(
     DiagramDraft draft,
-    MermaidFence read, {
+    NoteFence read, {
     required bool fromRead,
   }) async {
     final body = await showDiagramBuilder(
@@ -197,56 +202,16 @@ final class NoteDiagramEdit {
     final buffer = surface.buffer;
     final now = mermaidFenceAt(buffer.lineAt, buffer.lineCount, read.open);
     if (now != null && now.body == read.body) {
-      _replace(surface, now, body);
+      replaceFenceBody(surface, now, body);
     } else {
       final below = await showDiagramChanged(context());
       if (!below || !mounted()) return;
-      _addBelow(surface, now, body);
+      addFenceBelow(surface, now, body);
     }
     if (fromRead) {
       onEdited();
     } else {
       focus();
     }
-  }
-
-  /// Puts [body] where [fence]'s body is, one undo step, the caret on the
-  /// line after the closing fence.
-  void _replace(
-    MarkdownSurfaceController surface,
-    MermaidFence fence,
-    String body,
-  ) {
-    final buffer = surface.buffer;
-    final last = fence.bodyEnd(buffer.lineCount) - 1;
-    final start = buffer.offsetOfLine(fence.bodyStart);
-    final end = buffer.offsetOfLine(last) + buffer.lineLengthAt(last);
-    final close = fence.close;
-    var caret = start + body.length;
-    if (close != null) {
-      caret += 1 + buffer.lineLengthAt(close);
-      if (close + 1 < buffer.lineCount) caret += 1;
-    }
-    surface.replaceRange(start, end, body, caret: SelectionModel.at(caret));
-  }
-
-  /// Adds [body] as a new diagram below [fence] (the end of the note when it
-  /// is gone from where it was), one undo step.
-  void _addBelow(
-    MarkdownSurfaceController surface,
-    MermaidFence? fence,
-    String body,
-  ) {
-    final buffer = surface.buffer;
-    final line = fence == null
-        ? buffer.lineCount - 1
-        : (fence.close ?? buffer.lineCount - 1);
-    surface
-      ..placeCaret(buffer.offsetOfLine(line) + buffer.lineLengthAt(line))
-      ..applyLineCommand(
-        (text, selection) =>
-            insertDiagramFence(text: text, selection: selection, body: body),
-        context: 1,
-      );
   }
 }

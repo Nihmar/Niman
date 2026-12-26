@@ -5979,11 +5979,175 @@ final class ChineseStrings extends Strings {
   @override
   String get overviewCustomise => '自定义';
   @override
+  String get overviewAddPanel => '添加面板';
+  @override
+  String get overviewFromNotes => '来自项目的笔记';
+  @override
+  String get overviewFromScratch => '从头开始';
+  @override
+  String get overviewOwnView => '自己的视图';
+  @override
+  String get overviewOwnText => '一段文本';
+  @override
+  String get overviewPresent => '已经有了';
+  @override
+  String get overviewStandard => '恢复标准概览';
+  @override
+  String get overviewHalf => '半宽';
+  @override
+  String get overviewFull => '全宽';
+  @override
+  String get viewEdit => '编辑视图';
+  @override
+  String get viewInsert => '笔记视图';
+  @override
+  String get viewHow => '如何显示';
+  @override
+  String get viewParts => '现成部分';
+  @override
+  String get viewCounts => '计数';
+  @override
+  String get viewHintTable => '每条笔记一行，每个属性一列';
+  @override
+  String get viewHintCards => '每条笔记一张卡片，有图片时显示图片';
+  @override
+  String get viewHintColumns => '看板：把卡片移到另一列会修改它的笔记';
+  @override
+  String get viewHintCounts => '每个值有多少条笔记';
+  @override
+  String get viewHintProgress => '已写字数与目标的对比';
+  @override
+  String get viewHintProjects => '属于它的项目';
+  @override
+  String get viewHintChapters => '各章及其字数';
+  @override
+  String get viewHintTimeline => '按发生顺序列出发生的事';
+  @override
+  String get viewHintChecks => '还需要整理的内容';
+  @override
+  String get viewWhich => '哪些笔记';
+  @override
+  String get viewWhichHint => '一个或多个种类；不选则为所有种类的笔记';
+  @override
+  String get viewAddCondition => '添加条件';
+  @override
+  String get viewIs => '是';
+  @override
+  String get viewIsNot => '不是';
+  @override
+  String get viewHas => '存在';
+  @override
+  String get viewLacks => '缺少';
+  @override
+  String get viewRest => '其他要搜索的词';
+  @override
+  String get viewRestHint => '与搜索框写法相同：#tag、modified:2026-11、rating:>=4';
+  @override
+  String get viewWhere => '在哪里查找';
+  @override
+  String get viewHere => '此项目';
+  @override
+  String get viewEverywhere => '整个资料库';
+  @override
+  String get viewSees => '显示每条笔记的哪些内容';
+  @override
+  String get viewSeesHint => '按此顺序；拖动可移动';
+  @override
+  String get viewOrder => '分组和排序';
+  @override
+  String get viewNoGroup => '不分组';
+  @override
+  String get viewNoSort => '按搜索找到的顺序';
+  @override
+  String get viewMost => '最多';
+  @override
+  String get viewGroupHint => '每个值一个标题、一列或一个计数';
+  @override
+  String get viewShowText => '在笔记中显示文本';
+  @override
+  String get viewFix => '用编辑器修正';
+  @override
+  String get formatPanelNoView => '资料库之外没有可显示的笔记';
+  @override
   String get viewNoProject => '这篇笔记不在任何项目中。';
   @override
   String get projectTypesTitle => '项目类型';
   @override
   String get projectTypesAbout => '已写好的笔记不会被改写：在这里移除的属性仍留在其中。';
+  @override
+  String get projectOverview => '概览';
+  @override
+  String get typeOverviewAbout => '这种类型的每个新项目都以这些面板开始。已有的项目保持不变。';
+  @override
+  String get typeOverviewNotesOf => '使用此项目的笔记';
+  @override
+  String get kindNewAbout => '一种笔记有自己的属性，就像场景有状态。之后再添加。';
+  @override
+  String get kindOne => '单个的名称';
+  @override
+  String get kindOneHint => '新建按钮上的名称。';
+  @override
+  String get kindMany => '统称';
+  @override
+  String get kindManyHint => '文件夹和面板的名称。';
+  @override
+  String get kindInOverview => '在概览中显示';
+  @override
+  String get kindInOverviewHint => '在此类型的新项目中加一个面板。';
+  @override
+  String get kindInProjects => '也加到已有的项目';
+  @override
+  String get kindInProjectsHint => '面板放在它们概览的末尾。';
+  @override
+  String get fieldNameHint => '在笔记的信息页上看到的名称。';
+  @override
+  String get fieldTextHint => '几个字，照你写的样子。';
+  @override
+  String get fieldNumberHint => '一个数字，用于比较和排序。';
+  @override
+  String get fieldDateHint => '日历中的一天。';
+  @override
+  String get fieldStoryDateHint => '故事中的一天，使用故事自己的历法。';
+  @override
+  String get fieldBooleanHint => '是或否，用复选框勾选。';
+  @override
+  String get fieldPictureHint => '资料库中的图片，显示在信息页上。';
+  @override
+  String get fieldFileHint => '资料库中的文件，从信息页打开。';
+  @override
+  String get fieldChoiceHint => '用于状态、角色、优先级：固定的值，可以计数，也可以分列。';
+  @override
+  String get fieldLinkHint => '另一篇笔记，点一下即可打开。';
+  @override
+  String get fieldLinksHint => '多篇笔记，每篇点一下即可打开。';
+  @override
+  String get fieldChoicesHint => '列和计数按此顺序排列。';
+  @override
+  String get fieldChoiceAdd => '添加值';
+  @override
+  String get fieldListHint => '在笔记列表中，标题旁边。';
+  @override
+  String get fieldTimelineHint => '在当天的卡片上：需要日期。';
+  @override
+  String get fieldWhiteboardHint => '笔记在白板上时，标题下方。';
+  @override
+  String get fieldSheetHint => '在笔记的信息页上始终显示。';
+  @override
+  String get fieldExample => '在笔记中的样子';
+  @override
+  String get fieldWritten => '在笔记中的写法';
+  @override
+  String get typeIntro => '什么是项目类型？';
+  @override
+  String get typeIntroOverview => '新项目打开时显示的面板。';
+  @override
+  String get typeIntroKinds => '笔记种类';
+  @override
+  String get typeIntroKindsHint => '场景、人物、地点：你需要的那些。';
+  @override
+  String get typeIntroFieldsHint => '每种记录什么，显示在哪里。';
+  @override
+  String get guideOpen => '打开指南';
   @override
   String get projectKindAdd => '添加笔记种类';
   @override

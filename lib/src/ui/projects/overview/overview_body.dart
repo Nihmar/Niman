@@ -13,6 +13,7 @@ import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/overview_blocks.dart';
 import 'package:niman/src/projects/project_overview.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/ui/projects/overview/overview_editor.dart';
 import 'package:niman/src/ui/projects/overview/overview_parts.dart';
 import 'package:niman/src/ui/projects/overview/overview_series.dart';
 import 'package:niman/src/ui/projects/overview/overview_text.dart';
@@ -41,6 +42,9 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
 
   /// Whether the note says itself what is here (#1600).
   late bool _own = hasOwnOverview(widget.text);
+
+  /// What the panels are changed among while they are; null when they are not.
+  ({List<ReadyPanel> standard, List<ReadyPanel> kinds})? _changing;
 
   ProjectSheets? get _sheets => widget.host.projects;
 
@@ -84,16 +88,18 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
     setState(() => _overview = read);
   }
 
-  /// Writes what is here in the note, to be changed.
+  /// Shows the panels to be changed. The note is written when one is.
   Future<void> _customise(ProjectOverview overview) async {
     final templates = await _state!.templatesOf(overview.project);
     if (!mounted) return;
-    widget.host.applyEdit(
-      withOverviewBlocks(
-        widget.host.text,
-        overview,
-        templates,
-        tasks: widget.host.projects?.tasks?.call() != null,
+    setState(
+      () => _changing = (
+        standard: standardPanels(
+          templates,
+          overview: overview,
+          tasks: widget.host.projects?.tasks?.call() != null,
+        ),
+        kinds: kindPanels(overview.project, templates),
       ),
     );
   }
@@ -120,9 +126,22 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _head(context, overview, wide: wide),
-            OverviewText(text: widget.text, host: widget.host),
+            if (_changing case (:final standard, :final kinds))
+              OverviewEditor(
+                text: widget.text,
+                standard: standard,
+                kinds: kinds,
+                sheets: _sheets!,
+                notePath: overview?.project.notePath,
+                onChanged: widget.host.applyEdit,
+                onDone: () => setState(() => _changing = null),
+              )
+            else
+              OverviewText(text: widget.text, host: widget.host, wide: wide),
             if (!_own) gap,
-            if (wide)
+            if (_changing != null)
+              const SizedBox.shrink()
+            else if (wide)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -133,7 +152,7 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
               )
             else
               column([...first, ...second]),
-            if (overview != null && !_own)
+            if (overview != null && _changing == null)
               Align(
                 alignment: AlignmentDirectional.centerEnd,
                 child: Padding(
@@ -179,7 +198,7 @@ final class _ProjectOverviewBodyState extends State<ProjectOverviewBody> {
         ),
       ],
     );
-    if (overview == null || _own) return name;
+    if (overview == null || _own || _changing != null) return name;
     final progress = OverviewProgress(overview: overview);
     return wide
         ? Row(

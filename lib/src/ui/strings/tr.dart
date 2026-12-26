@@ -6587,6 +6587,100 @@ final class TurkishStrings extends Strings {
   @override
   String get overviewCustomise => 'Özelleştir';
   @override
+  String get overviewAddPanel => 'Panel ekle';
+  @override
+  String get overviewFromNotes => 'Projenin notlarından';
+  @override
+  String get overviewFromScratch => 'Sıfırdan';
+  @override
+  String get overviewOwnView => 'Kendi görünümün';
+  @override
+  String get overviewOwnText => 'Bir metin';
+  @override
+  String get overviewPresent => 'Zaten var';
+  @override
+  String get overviewStandard => 'Standarda dön';
+  @override
+  String get overviewHalf => 'Yarım genişlik';
+  @override
+  String get overviewFull => 'Tam genişlik';
+  @override
+  String get viewEdit => 'Görünümü düzenle';
+  @override
+  String get viewInsert => 'Notların görünümü';
+  @override
+  String get viewHow => 'Nasıl gösterilsin';
+  @override
+  String get viewParts => 'Hazır parçalar';
+  @override
+  String get viewCounts => 'Sayılar';
+  @override
+  String get viewHintTable =>
+      'Her not için bir satır, her özellik için bir sütun';
+  @override
+  String get viewHintCards => 'Her not için bir kart, varsa resmiyle';
+  @override
+  String get viewHintColumns =>
+      'Bir pano: başka sütuna taşınan kart kendi notunu değiştirir';
+  @override
+  String get viewHintCounts => 'Her değerin kaç notta olduğu';
+  @override
+  String get viewHintProgress => 'Hedefe karşı yazılan sözcükler';
+  @override
+  String get viewHintProjects => 'Onun parçası olan projeler';
+  @override
+  String get viewHintChapters => 'Bölümler, sözcükleriyle';
+  @override
+  String get viewHintTimeline => 'Olanlar, oluş sırasıyla';
+  @override
+  String get viewHintChecks => 'Düzeltilmesi gerekenler';
+  @override
+  String get viewWhich => 'Hangi notlar';
+  @override
+  String get viewWhichHint =>
+      'Bir tür ya da daha çoğu; hiçbiri seçilmezse her türden not';
+  @override
+  String get viewAddCondition => 'Koşul ekle';
+  @override
+  String get viewIs => 'eşittir';
+  @override
+  String get viewIsNot => 'eşit değildir';
+  @override
+  String get viewHas => 'var';
+  @override
+  String get viewLacks => 'yok';
+  @override
+  String get viewRest => 'Aranacak başka sözcükler';
+  @override
+  String get viewRestHint =>
+      'Arama kutusundaki gibi: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Nerede aransın';
+  @override
+  String get viewHere => 'Bu proje';
+  @override
+  String get viewEverywhere => 'Tüm kitaplık';
+  @override
+  String get viewSees => 'Her nottan ne gösterilsin';
+  @override
+  String get viewSeesHint => 'Bu sırayla; taşımak için sürükle';
+  @override
+  String get viewOrder => 'Grupla ve sırala';
+  @override
+  String get viewNoGroup => 'Grup yok';
+  @override
+  String get viewNoSort => 'Aramanın bulduğu gibi';
+  @override
+  String get viewMost => 'En çok';
+  @override
+  String get viewGroupHint => 'Her değer için bir başlık, sütun ya da sayı';
+  @override
+  String get viewShowText => 'Metni notta göster';
+  @override
+  String get viewFix => 'Düzenleyiciyle düzelt';
+  @override
+  String get formatPanelNoView => 'Kitaplık dışında gösterilecek not yok';
+  @override
   String get viewNoProject => 'Bu not hiçbir projede değil.';
   @override
   String get projectTypesTitle => 'Proje türleri';
@@ -6594,6 +6688,89 @@ final class TurkishStrings extends Strings {
   String get projectTypesAbout =>
       'Zaten yazılmış notlar yeniden yazılmaz: buradan kaldırılan bir özellik '
       'onlarda kalır.';
+  @override
+  String get projectOverview => 'Genel bakış';
+  @override
+  String get typeOverviewAbout =>
+      'Bu türden her yeni proje bu panellerle başlar. Var olan projeler olduğu '
+      'gibi kalır.';
+  @override
+  String get typeOverviewNotesOf => 'Şu projenin notlarıyla';
+  @override
+  String get kindNewAbout =>
+      'Bir not türünün, sahnenin durumu gibi, kendi özellikleri vardır. Onları '
+      'sonra eklersiniz.';
+  @override
+  String get kindOne => 'Birinin adı';
+  @override
+  String get kindOneHint => 'Onu oluşturan düğmenin adı.';
+  @override
+  String get kindMany => 'Birden çoğunun adı';
+  @override
+  String get kindManyHint => 'Klasörlerinin ve panellerinin adı.';
+  @override
+  String get kindInOverview => 'Genel bakışta göster';
+  @override
+  String get kindInOverviewHint => 'Bu türden yeni projelerde bir panel.';
+  @override
+  String get kindInProjects => 'Var olan projelerde de';
+  @override
+  String get kindInProjectsHint => 'Panel, genel bakışlarının sonuna eklenir.';
+  @override
+  String get fieldNameHint => 'Notun sayfasında okuduğunuz ad.';
+  @override
+  String get fieldTextHint => 'Yazdığınız gibi birkaç kelime.';
+  @override
+  String get fieldNumberHint => 'Karşılaştırmak ve sıralamak için bir sayı.';
+  @override
+  String get fieldDateHint => 'Takvimden bir gün.';
+  @override
+  String get fieldStoryDateHint => 'Hikâyenin kendi takviminde bir gün.';
+  @override
+  String get fieldBooleanHint => 'Evet ya da hayır, işaretlenecek bir kutuyla.';
+  @override
+  String get fieldPictureHint => 'Kitaplıktan bir resim, sayfada gösterilir.';
+  @override
+  String get fieldFileHint => 'Kitaplıktan bir dosya, sayfadan açılır.';
+  @override
+  String get fieldChoiceHint =>
+      'Durum, rol, öncelik için: hep aynı değerler, sayılabilir ve sütunlara '
+      'konabilir.';
+  @override
+  String get fieldLinkHint => 'Bir dokunuş uzakta başka bir not.';
+  @override
+  String get fieldLinksHint => 'Her biri bir dokunuş uzakta birkaç not.';
+  @override
+  String get fieldChoicesHint => 'Sütunlar ve sayımlar bu sırayı izler.';
+  @override
+  String get fieldChoiceAdd => 'Değer ekle';
+  @override
+  String get fieldListHint => 'Not listesinde, başlığın yanında.';
+  @override
+  String get fieldTimelineHint => 'Gününün kartında: bir tarih gerekir.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Not bir beyaz tahtadayken, başlığın altında.';
+  @override
+  String get fieldSheetHint => 'Notun sayfasında her zaman görünür.';
+  @override
+  String get fieldExample => 'Notta nasıl görünür';
+  @override
+  String get fieldWritten => 'Notta nasıl yazılır';
+  @override
+  String get typeIntro => 'Proje türü nedir?';
+  @override
+  String get typeIntroOverview => 'Yeni bir projenin açıldığı paneller.';
+  @override
+  String get typeIntroKinds => 'Not türleri';
+  @override
+  String get typeIntroKindsHint =>
+      'Sahneler, karakterler, yerler: size gerekenler.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Her biri için ne yazdığınız ve nerede göründüğü.';
+  @override
+  String get guideOpen => 'Kılavuzu aç';
   @override
   String get projectKindAdd => 'Not türü ekle';
   @override

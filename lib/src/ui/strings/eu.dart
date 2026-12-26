@@ -6746,6 +6746,104 @@ final class BasqueStrings extends Strings {
   @override
   String get overviewCustomise => 'Pertsonalizatu';
   @override
+  String get overviewAddPanel => 'Gehitu panel bat';
+  @override
+  String get overviewFromNotes => 'Proiektuko oharretatik';
+  @override
+  String get overviewFromScratch => 'Hutsetik';
+  @override
+  String get overviewOwnView => 'Zure ikuspegi bat';
+  @override
+  String get overviewOwnText => 'Testu bat';
+  @override
+  String get overviewPresent => 'Hor dago jada';
+  @override
+  String get overviewStandard => 'Itzuli estandarrera';
+  @override
+  String get overviewHalf => 'Zabaleraren erdia';
+  @override
+  String get overviewFull => 'Zabalera osoa';
+  @override
+  String get viewEdit => 'Editatu ikuspegia';
+  @override
+  String get viewInsert => 'Oharren ikuspegia';
+  @override
+  String get viewHow => 'Nola erakutsi';
+  @override
+  String get viewParts => 'Prest dauden zatiak';
+  @override
+  String get viewCounts => 'Kopuruak';
+  @override
+  String get viewHintTable =>
+      'Lerro bat ohar bakoitzeko, zutabe bat propietate bakoitzeko';
+  @override
+  String get viewHintCards =>
+      'Fitxa bat ohar bakoitzeko, bere irudiarekin, baldin badu';
+  @override
+  String get viewHintColumns =>
+      'Taula bat: beste zutabe batera eramandako fitxak bere oharra aldatzen '
+      'du';
+  @override
+  String get viewHintCounts => 'Zenbat oharrek duten balio bakoitza';
+  @override
+  String get viewHintProgress => 'Idatzitako hitzak, helburuaren aldean';
+  @override
+  String get viewHintProjects => 'Haren zati diren proiektuak';
+  @override
+  String get viewHintChapters => 'Kapituluak, beren hitzekin';
+  @override
+  String get viewHintTimeline => 'Gertatzen dena, gertatzen den ordenan';
+  @override
+  String get viewHintChecks => 'Konpontzeke geratzen dena';
+  @override
+  String get viewWhich => 'Zein ohar';
+  @override
+  String get viewWhichHint =>
+      'Mota bat edo gehiago; bat ere gabe, mota guztietako oharrak';
+  @override
+  String get viewAddCondition => 'Gehitu baldintza bat';
+  @override
+  String get viewIs => 'da';
+  @override
+  String get viewIsNot => 'ez da';
+  @override
+  String get viewHas => 'badago';
+  @override
+  String get viewLacks => 'falta da';
+  @override
+  String get viewRest => 'Bilatzeko beste hitz batzuk';
+  @override
+  String get viewRestHint =>
+      'Bilaketa-koadroan bezala: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Non bilatu';
+  @override
+  String get viewHere => 'Proiektu hau';
+  @override
+  String get viewEverywhere => 'Liburutegi osoa';
+  @override
+  String get viewSees => 'Zer erakutsi ohar bakoitzetik';
+  @override
+  String get viewSeesHint => 'Ordena honetan; arrastatu bat mugitzeko';
+  @override
+  String get viewOrder => 'Taldekatu eta ordenatu';
+  @override
+  String get viewNoGroup => 'Talderik gabe';
+  @override
+  String get viewNoSort => 'Bilaketak aurkitzen dituen bezala';
+  @override
+  String get viewMost => 'Gehienez';
+  @override
+  String get viewGroupHint =>
+      'Izenburu, zutabe edo kopuru bat balio bakoitzeko';
+  @override
+  String get viewShowText => 'Erakutsi testua oharrean';
+  @override
+  String get viewFix => 'Zuzendu editorearekin';
+  @override
+  String get formatPanelNoView =>
+      'Liburutegi batetik kanpo ez dago erakusteko oharrik';
+  @override
   String get viewNoProject => 'Ohar hau ez dago proiektu batean.';
   @override
   String get projectTypesTitle => 'Proiektu motak';
@@ -6753,6 +6851,93 @@ final class BasqueStrings extends Strings {
   String get projectTypesAbout =>
       'Idatzita dauden oharrak ez dira berridazten: hemen kendutako '
       'propietatea haietan geratzen da.';
+  @override
+  String get projectOverview => 'Ikuspegi orokorra';
+  @override
+  String get typeOverviewAbout =>
+      'Mota honetako proiektu berri bakoitza panel hauekin hasten da. Lehendik '
+      'daudenak dauden bezala geratzen dira.';
+  @override
+  String get typeOverviewNotesOf => 'Proiektu honen oharrekin';
+  @override
+  String get kindNewAbout =>
+      'Ohar mota batek bere propietateak ditu, eszena batek egoera duen '
+      'bezala. Gero gehitzen dituzu.';
+  @override
+  String get kindOne => 'Batek izena du';
+  @override
+  String get kindOneHint => 'Bat sortzen duen botoiaren izena.';
+  @override
+  String get kindMany => 'Askok izena dute';
+  @override
+  String get kindManyHint => 'Haien karpetaren eta panelaren izena.';
+  @override
+  String get kindInOverview => 'Erakutsi ikuspegi orokorrean';
+  @override
+  String get kindInOverviewHint =>
+      'Panel bat mota honetako proiektu berrietan.';
+  @override
+  String get kindInProjects => 'Baita dituzun proiektuetan ere';
+  @override
+  String get kindInProjectsHint =>
+      'Panela haien ikuspegi orokorraren amaieran doa.';
+  @override
+  String get fieldNameHint => 'Oharraren fitxan irakurtzen duzuna.';
+  @override
+  String get fieldTextHint => 'Hitz batzuk, idazten dituzun bezala.';
+  @override
+  String get fieldNumberHint => 'Zenbaki bat, alderatzeko eta ordenatzeko.';
+  @override
+  String get fieldDateHint => 'Egutegiko egun bat.';
+  @override
+  String get fieldStoryDateHint => 'Istorioko egun bat, bere egutegian.';
+  @override
+  String get fieldBooleanHint => 'Bai ala ez, markatzeko lauki batekin.';
+  @override
+  String get fieldPictureHint => 'Liburutegiko irudi bat, fitxan erakutsia.';
+  @override
+  String get fieldFileHint =>
+      'Liburutegiko fitxategi bat, fitxatik irekitzen dena.';
+  @override
+  String get fieldChoiceHint =>
+      'Egoera, rol edo lehentasun baterako: beti balio berdinak, zenbatzeko '
+      'eta zutabeetan jartzeko.';
+  @override
+  String get fieldLinkHint => 'Beste ohar bat, sakatze batera.';
+  @override
+  String get fieldLinksHint => 'Hainbat ohar, bakoitza sakatze batera.';
+  @override
+  String get fieldChoicesHint =>
+      'Zutabeek eta zenbaketek ordena hau jarraitzen dute.';
+  @override
+  String get fieldChoiceAdd => 'Gehitu balio bat';
+  @override
+  String get fieldListHint => 'Izenburuaren ondoan, oharren zerrendan.';
+  @override
+  String get fieldTimelineHint => 'Bere eguneko txartelean: data bat behar du.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Izenburuaren azpian, oharra arbel batean dagoenean.';
+  @override
+  String get fieldSheetHint => 'Oharraren fitxan beti ikusten da.';
+  @override
+  String get fieldExample => 'Nola ikusten den oharrean';
+  @override
+  String get fieldWritten => 'Nola idazten den oharrean';
+  @override
+  String get typeIntro => 'Zer da proiektu mota bat?';
+  @override
+  String get typeIntroOverview => 'Proiektu berri bat irekitzen duten panelak.';
+  @override
+  String get typeIntroKinds => 'Ohar motak';
+  @override
+  String get typeIntroKindsHint =>
+      'Eszenak, pertsonaiak, lekuak: behar dituzunak.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Bakoitzaz zer idazten duzun eta non ikusten den.';
+  @override
+  String get guideOpen => 'Ireki gida';
   @override
   String get projectKindAdd => 'Gehitu ohar mota bat';
   @override

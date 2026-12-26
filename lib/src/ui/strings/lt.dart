@@ -6736,12 +6736,193 @@ final class LithuanianStrings extends Strings {
   @override
   String get overviewCustomise => 'Tinkinti';
   @override
+  String get overviewAddPanel => 'Pridėti skydelį';
+  @override
+  String get overviewFromNotes => 'Iš projekto užrašų';
+  @override
+  String get overviewFromScratch => 'Nuo nulio';
+  @override
+  String get overviewOwnView => 'Savas rodinys';
+  @override
+  String get overviewOwnText => 'Tekstas';
+  @override
+  String get overviewPresent => 'Jau yra';
+  @override
+  String get overviewStandard => 'Grįžti prie standartinės';
+  @override
+  String get overviewHalf => 'Pusė pločio';
+  @override
+  String get overviewFull => 'Visas plotis';
+  @override
+  String get viewEdit => 'Redaguoti rodinį';
+  @override
+  String get viewInsert => 'Užrašų rodinys';
+  @override
+  String get viewHow => 'Kaip juos rodyti';
+  @override
+  String get viewParts => 'Paruoštos dalys';
+  @override
+  String get viewCounts => 'Kiekiai';
+  @override
+  String get viewHintTable =>
+      'Eilutė kiekvienam užrašui, stulpelis kiekvienai savybei';
+  @override
+  String get viewHintCards =>
+      'Kortelė kiekvienam užrašui, su jo paveikslėliu, jei yra';
+  @override
+  String get viewHintColumns =>
+      'Lenta: į kitą stulpelį perkelta kortelė pakeičia savo užrašą';
+  @override
+  String get viewHintCounts => 'Kiek užrašų turi kiekvieną reikšmę';
+  @override
+  String get viewHintProgress => 'Parašyti žodžiai, palyginti su tikslu';
+  @override
+  String get viewHintProjects => 'Projektai, kurie yra jo dalis';
+  @override
+  String get viewHintChapters => 'Skyriai su jų žodžiais';
+  @override
+  String get viewHintTimeline => 'Kas vyksta, ta tvarka, kuria vyksta';
+  @override
+  String get viewHintChecks => 'Ką dar reikia sutvarkyti';
+  @override
+  String get viewWhich => 'Kurie užrašai';
+  @override
+  String get viewWhichHint =>
+      'Viena rūšis ar daugiau; nepasirinkus – visų rūšių užrašai';
+  @override
+  String get viewAddCondition => 'Pridėti sąlygą';
+  @override
+  String get viewIs => 'yra';
+  @override
+  String get viewIsNot => 'nėra';
+  @override
+  String get viewHas => 'užpildyta';
+  @override
+  String get viewLacks => 'trūksta';
+  @override
+  String get viewRest => 'Kiti ieškomi žodžiai';
+  @override
+  String get viewRestHint =>
+      'Kaip paieškos laukelyje: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Kur ieškoti';
+  @override
+  String get viewHere => 'Šis projektas';
+  @override
+  String get viewEverywhere => 'Visa biblioteka';
+  @override
+  String get viewSees => 'Ką rodyti iš kiekvieno užrašo';
+  @override
+  String get viewSeesHint => 'Šia tvarka; vilkite, kad perkeltumėte';
+  @override
+  String get viewOrder => 'Grupuoti ir rikiuoti';
+  @override
+  String get viewNoGroup => 'Be grupių';
+  @override
+  String get viewNoSort => 'Kaip juos randa paieška';
+  @override
+  String get viewMost => 'Daugiausia';
+  @override
+  String get viewGroupHint =>
+      'Viena antraštė, stulpelis ar kiekis kiekvienai reikšmei';
+  @override
+  String get viewShowText => 'Rodyti tekstą užraše';
+  @override
+  String get viewFix => 'Taisyti rengyklėje';
+  @override
+  String get formatPanelNoView =>
+      'Už bibliotekos ribų nėra užrašų, kuriuos būtų galima rodyti';
+  @override
   String get viewNoProject => 'Šis užrašas nėra jokiame projekte.';
   @override
   String get projectTypesTitle => 'Projektų tipai';
   @override
   String get projectTypesAbout =>
       'Jau parašyti užrašai neperrašomi: čia pašalinta savybė juose lieka.';
+  @override
+  String get projectOverview => 'Apžvalga';
+  @override
+  String get typeOverviewAbout =>
+      'Kiekvienas naujas šio tipo projektas prasideda šiais skydeliais. Esami '
+      'projektai lieka tokie, kokie yra.';
+  @override
+  String get typeOverviewNotesOf => 'Su projekto užrašais';
+  @override
+  String get kindNewAbout =>
+      'Užrašų rūšis turi savų savybių, kaip scena turi būseną. Jas pridėsite '
+      'vėliau.';
+  @override
+  String get kindOne => 'Vienas vadinasi';
+  @override
+  String get kindOneHint => 'Jį kuriančio mygtuko pavadinimas.';
+  @override
+  String get kindMany => 'Daug vadinasi';
+  @override
+  String get kindManyHint => 'Jų aplanko ir skydelio pavadinimas.';
+  @override
+  String get kindInOverview => 'Rodyti apžvalgoje';
+  @override
+  String get kindInOverviewHint => 'Skydelis naujuose šio tipo projektuose.';
+  @override
+  String get kindInProjects => 'Ir projektuose, kuriuos jau turite';
+  @override
+  String get kindInProjectsHint => 'Skydelis dedamas jų apžvalgos gale.';
+  @override
+  String get fieldNameHint => 'Tai, ką skaitote užrašo lape.';
+  @override
+  String get fieldTextHint => 'Keli žodžiai, kaip juos parašote.';
+  @override
+  String get fieldNumberHint => 'Skaičius palyginti ir rikiuoti.';
+  @override
+  String get fieldDateHint => 'Kalendoriaus diena.';
+  @override
+  String get fieldStoryDateHint => 'Istorijos diena jos pačios kalendoriuje.';
+  @override
+  String get fieldBooleanHint => 'Taip arba ne, su žymimuoju langeliu.';
+  @override
+  String get fieldPictureHint => 'Bibliotekos paveikslėlis, rodomas lape.';
+  @override
+  String get fieldFileHint => 'Bibliotekos failas, atveriamas iš lapo.';
+  @override
+  String get fieldChoiceHint =>
+      'Būsenai, vaidmeniui, svarbai: visada tos pačios reikšmės, kurias galima '
+      'skaičiuoti ir dėti į stulpelius.';
+  @override
+  String get fieldLinkHint => 'Kitas užrašas, vienu paspaudimu.';
+  @override
+  String get fieldLinksHint => 'Keli užrašai, kiekvienas vienu paspaudimu.';
+  @override
+  String get fieldChoicesHint =>
+      'Stulpeliai ir skaičiavimai laikosi šios tvarkos.';
+  @override
+  String get fieldChoiceAdd => 'Pridėti reikšmę';
+  @override
+  String get fieldListHint => 'Šalia pavadinimo, užrašų sąraše.';
+  @override
+  String get fieldTimelineHint => 'Savo dienos kortelėje: reikia datos.';
+  @override
+  String get fieldWhiteboardHint => 'Po pavadinimu, kai užrašas yra lentoje.';
+  @override
+  String get fieldSheetHint => 'Užrašo lape rodoma visada.';
+  @override
+  String get fieldExample => 'Kaip tai atrodo užraše';
+  @override
+  String get fieldWritten => 'Kaip tai įrašyta užraše';
+  @override
+  String get typeIntro => 'Kas yra projekto tipas?';
+  @override
+  String get typeIntroOverview =>
+      'Skydeliai, su kuriais atsiveria naujas projektas.';
+  @override
+  String get typeIntroKinds => 'Užrašų rūšys';
+  @override
+  String get typeIntroKindsHint =>
+      'Scenos, veikėjai, vietos: tos, kurių reikia.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Ką apie kiekvieną užsirašote ir kur tai matyti.';
+  @override
+  String get guideOpen => 'Atverti vadovą';
   @override
   String get projectKindAdd => 'Pridėti užrašo rūšį';
   @override

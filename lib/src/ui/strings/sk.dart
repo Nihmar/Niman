@@ -6689,6 +6689,102 @@ final class SlovakStrings extends Strings {
   @override
   String get overviewCustomise => 'Prispôsobiť';
   @override
+  String get overviewAddPanel => 'Pridať panel';
+  @override
+  String get overviewFromNotes => 'Z poznámok projektu';
+  @override
+  String get overviewFromScratch => 'Od nuly';
+  @override
+  String get overviewOwnView => 'Vlastný pohľad';
+  @override
+  String get overviewOwnText => 'Text';
+  @override
+  String get overviewPresent => 'Už tam je';
+  @override
+  String get overviewStandard => 'Späť na štandardný';
+  @override
+  String get overviewHalf => 'Polovičná šírka';
+  @override
+  String get overviewFull => 'Celá šírka';
+  @override
+  String get viewEdit => 'Upraviť pohľad';
+  @override
+  String get viewInsert => 'Pohľad na poznámky';
+  @override
+  String get viewHow => 'Ako ich zobraziť';
+  @override
+  String get viewParts => 'Hotové časti';
+  @override
+  String get viewCounts => 'Počty';
+  @override
+  String get viewHintTable =>
+      'Riadok pre každú poznámku, stĺpec pre každú vlastnosť';
+  @override
+  String get viewHintCards => 'Karta pre každú poznámku, s obrázkom, ak ho má';
+  @override
+  String get viewHintColumns =>
+      'Nástenka: karta presunutá do iného stĺpca zmení svoju poznámku';
+  @override
+  String get viewHintCounts => 'Koľko poznámok má každú hodnotu';
+  @override
+  String get viewHintProgress => 'Napísané slová oproti cieľu';
+  @override
+  String get viewHintProjects => 'Projekty, ktoré sú jeho súčasťou';
+  @override
+  String get viewHintChapters => 'Kapitoly s počtom slov';
+  @override
+  String get viewHintTimeline => 'Čo sa deje, v poradí, v akom sa to deje';
+  @override
+  String get viewHintChecks => 'Čo ostáva doriešiť';
+  @override
+  String get viewWhich => 'Ktoré poznámky';
+  @override
+  String get viewWhichHint =>
+      'Jeden druh alebo viac; bez výberu poznámky všetkých druhov';
+  @override
+  String get viewAddCondition => 'Pridať podmienku';
+  @override
+  String get viewIs => 'je';
+  @override
+  String get viewIsNot => 'nie je';
+  @override
+  String get viewHas => 'existuje';
+  @override
+  String get viewLacks => 'chýba';
+  @override
+  String get viewRest => 'Ďalšie hľadané slová';
+  @override
+  String get viewRestHint =>
+      'Ako vo vyhľadávacom poli: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Kde hľadať';
+  @override
+  String get viewHere => 'Tento projekt';
+  @override
+  String get viewEverywhere => 'Celá knižnica';
+  @override
+  String get viewSees => 'Čo z každej poznámky zobraziť';
+  @override
+  String get viewSeesHint => 'V tomto poradí; potiahnutím presuniete';
+  @override
+  String get viewOrder => 'Zoskupiť a zoradiť';
+  @override
+  String get viewNoGroup => 'Bez skupín';
+  @override
+  String get viewNoSort => 'Ako ich nájde hľadanie';
+  @override
+  String get viewMost => 'Najviac';
+  @override
+  String get viewGroupHint =>
+      'Jeden nadpis, stĺpec alebo počet pre každú hodnotu';
+  @override
+  String get viewShowText => 'Zobraziť text v poznámke';
+  @override
+  String get viewFix => 'Opraviť v editore';
+  @override
+  String get formatPanelNoView =>
+      'Mimo knižnice nie sú žiadne poznámky na zobrazenie';
+  @override
   String get viewNoProject => 'Táto poznámka nie je v žiadnom projekte.';
   @override
   String get projectTypesTitle => 'Typy projektov';
@@ -6696,6 +6792,87 @@ final class SlovakStrings extends Strings {
   String get projectTypesAbout =>
       'Už napísané poznámky sa neprepisujú: vlastnosť odobraná tu v nich '
       'zostáva.';
+  @override
+  String get projectOverview => 'Prehľad';
+  @override
+  String get typeOverviewAbout =>
+      'Každý nový projekt tohto typu sa začína týmito panelmi. Existujúce '
+      'projekty zostanú, aké sú.';
+  @override
+  String get typeOverviewNotesOf => 'S poznámkami projektu';
+  @override
+  String get kindNewAbout =>
+      'Druh poznámky má vlastné vlastnosti, ako má scéna stav. Pridáte ich '
+      'potom.';
+  @override
+  String get kindOne => 'Jedna sa volá';
+  @override
+  String get kindOneHint => 'Názov tlačidla, ktoré ju vytvorí.';
+  @override
+  String get kindMany => 'Viaceré sa volajú';
+  @override
+  String get kindManyHint => 'Názov ich priečinka a panela.';
+  @override
+  String get kindInOverview => 'Zobraziť ich v prehľade';
+  @override
+  String get kindInOverviewHint => 'Panel v nových projektoch tohto typu.';
+  @override
+  String get kindInProjects => 'Aj v projektoch, ktoré už máte';
+  @override
+  String get kindInProjectsHint => 'Panel pôjde na koniec ich prehľadu.';
+  @override
+  String get fieldNameHint => 'To, čo čítate na karte poznámky.';
+  @override
+  String get fieldTextHint => 'Pár slov, ako ich napíšete.';
+  @override
+  String get fieldNumberHint => 'Číslo, na porovnanie a zoradenie.';
+  @override
+  String get fieldDateHint => 'Deň v kalendári.';
+  @override
+  String get fieldStoryDateHint => 'Deň príbehu, v jeho vlastnom kalendári.';
+  @override
+  String get fieldBooleanHint => 'Áno alebo nie, so začiarkavacím políčkom.';
+  @override
+  String get fieldPictureHint => 'Obrázok z knižnice, zobrazený na karte.';
+  @override
+  String get fieldFileHint => 'Súbor z knižnice, otváraný z karty.';
+  @override
+  String get fieldChoiceHint =>
+      'Pre stav, rolu, prioritu: vždy rovnaké hodnoty, ktoré sa dajú počítať a '
+      'dať do stĺpcov.';
+  @override
+  String get fieldLinkHint => 'Iná poznámka, na jedno ťuknutie.';
+  @override
+  String get fieldLinksHint => 'Viac poznámok, každá na jedno ťuknutie.';
+  @override
+  String get fieldChoicesHint => 'Stĺpce a počty sa riadia týmto poradím.';
+  @override
+  String get fieldChoiceAdd => 'Pridať hodnotu';
+  @override
+  String get fieldListHint => 'Vedľa názvu, v zozname poznámok.';
+  @override
+  String get fieldTimelineHint => 'Na karte svojho dňa: potrebuje dátum.';
+  @override
+  String get fieldWhiteboardHint => 'Pod názvom, keď je poznámka na tabuli.';
+  @override
+  String get fieldSheetHint => 'Na karte poznámky ju vidno vždy.';
+  @override
+  String get fieldExample => 'Ako to vyzerá v poznámke';
+  @override
+  String get fieldWritten => 'Ako je to v poznámke zapísané';
+  @override
+  String get typeIntro => 'Čo je typ projektu?';
+  @override
+  String get typeIntroOverview => 'Panely, s ktorými sa otvorí nový projekt.';
+  @override
+  String get typeIntroKinds => 'Druhy poznámok';
+  @override
+  String get typeIntroKindsHint =>
+      'Scény, postavy, miesta: tie, ktoré potrebujete.';
+  @override
+  String get typeIntroFieldsHint => 'Čo si o každej zapisujete a kde to vidno.';
+  @override
+  String get guideOpen => 'Otvoriť príručku';
   @override
   String get projectKindAdd => 'Pridať druh poznámky';
   @override

@@ -6647,6 +6647,103 @@ final class NorwegianStrings extends Strings {
   @override
   String get overviewCustomise => 'Tilpass';
   @override
+  String get overviewAddPanel => 'Legg til et panel';
+  @override
+  String get overviewFromNotes => 'Fra prosjektets notater';
+  @override
+  String get overviewFromScratch => 'Fra bunnen av';
+  @override
+  String get overviewOwnView => 'Din egen visning';
+  @override
+  String get overviewOwnText => 'En tekst';
+  @override
+  String get overviewPresent => 'Er der allerede';
+  @override
+  String get overviewStandard => 'Tilbake til standarden';
+  @override
+  String get overviewHalf => 'Halv bredde';
+  @override
+  String get overviewFull => 'Hele bredden';
+  @override
+  String get viewEdit => 'Rediger visning';
+  @override
+  String get viewInsert => 'Visning av notatene';
+  @override
+  String get viewHow => 'Hvordan de vises';
+  @override
+  String get viewParts => 'Ferdige deler';
+  @override
+  String get viewCounts => 'Antall';
+  @override
+  String get viewHintTable =>
+      'En rad for hvert notat, en kolonne for hver egenskap';
+  @override
+  String get viewHintCards =>
+      'Et kort for hvert notat, med bildet hvis det har et';
+  @override
+  String get viewHintColumns =>
+      'En tavle: et kort flyttet til en annen kolonne endrer notatet sitt';
+  @override
+  String get viewHintCounts => 'Hvor mange notater som har hver verdi';
+  @override
+  String get viewHintProgress => 'Ordene som er skrevet, mot målet';
+  @override
+  String get viewHintProjects => 'Prosjektene som er en del av det';
+  @override
+  String get viewHintChapters => 'Kapitlene, med ordene sine';
+  @override
+  String get viewHintTimeline => 'Det som skjer, i den rekkefølgen det skjer';
+  @override
+  String get viewHintChecks => 'Det som gjenstår å ordne';
+  @override
+  String get viewWhich => 'Hvilke notater';
+  @override
+  String get viewWhichHint =>
+      'Én type eller flere; uten valg, notater av alle typer';
+  @override
+  String get viewAddCondition => 'Legg til en betingelse';
+  @override
+  String get viewIs => 'er';
+  @override
+  String get viewIsNot => 'er ikke';
+  @override
+  String get viewHas => 'finnes';
+  @override
+  String get viewLacks => 'mangler';
+  @override
+  String get viewRest => 'Andre ord å søke etter';
+  @override
+  String get viewRestHint =>
+      'Som i søkefeltet: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Hvor det skal søkes';
+  @override
+  String get viewHere => 'Dette prosjektet';
+  @override
+  String get viewEverywhere => 'Hele biblioteket';
+  @override
+  String get viewSees => 'Hva som vises av hvert notat';
+  @override
+  String get viewSeesHint => 'I denne rekkefølgen; dra for å flytte';
+  @override
+  String get viewOrder => 'Grupper og sorter';
+  @override
+  String get viewNoGroup => 'Ingen grupper';
+  @override
+  String get viewNoSort => 'Slik søket finner dem';
+  @override
+  String get viewMost => 'Høyst';
+  @override
+  String get viewGroupHint =>
+      'Én overskrift, kolonne eller antall for hver verdi';
+  @override
+  String get viewShowText => 'Vis teksten i notatet';
+  @override
+  String get viewFix => 'Rett med redigeringen';
+  @override
+  String get formatPanelNoView =>
+      'Utenfor et bibliotek er det ingen notater å vise';
+  @override
   String get viewNoProject => 'Dette notatet er ikke i et prosjekt.';
   @override
   String get projectTypesTitle => 'Prosjekttyper';
@@ -6654,6 +6751,89 @@ final class NorwegianStrings extends Strings {
   String get projectTypesAbout =>
       'Notater som allerede er skrevet, blir ikke skrevet om: en egenskap '
       'fjernet her blir værende i dem.';
+  @override
+  String get projectOverview => 'Oversikt';
+  @override
+  String get typeOverviewAbout =>
+      'Hvert nytt prosjekt av denne typen begynner med disse panelene. '
+      'Prosjektene som finnes, forblir som de er.';
+  @override
+  String get typeOverviewNotesOf => 'Med notatene fra';
+  @override
+  String get kindNewAbout =>
+      'En notattype har sine egne egenskaper, slik en scene har status. Dem '
+      'legger du til etterpå.';
+  @override
+  String get kindOne => 'Ett heter';
+  @override
+  String get kindOneHint => 'Navnet på knappen som lager et.';
+  @override
+  String get kindMany => 'Flere heter';
+  @override
+  String get kindManyHint => 'Navnet på mappen og panelet deres.';
+  @override
+  String get kindInOverview => 'Vis dem i oversikten';
+  @override
+  String get kindInOverviewHint => 'Et panel i nye prosjekter av denne typen.';
+  @override
+  String get kindInProjects => 'Også i prosjektene du allerede har';
+  @override
+  String get kindInProjectsHint => 'Panelet kommer sist i oversikten deres.';
+  @override
+  String get fieldNameHint => 'Det du leser på notatets ark.';
+  @override
+  String get fieldTextHint => 'Noen ord, slik du skriver dem.';
+  @override
+  String get fieldNumberHint => 'Et tall, til å sammenligne og sortere.';
+  @override
+  String get fieldDateHint => 'En dag i kalenderen.';
+  @override
+  String get fieldStoryDateHint => 'En dag i historien, i dens egen kalender.';
+  @override
+  String get fieldBooleanHint => 'Ja eller nei, med en boks å krysse av.';
+  @override
+  String get fieldPictureHint => 'Et bilde fra biblioteket, vist på arket.';
+  @override
+  String get fieldFileHint => 'En fil fra biblioteket, åpnet fra arket.';
+  @override
+  String get fieldChoiceHint =>
+      'For en status, en rolle, en prioritet: verdier som alltid er like, til '
+      'å telle og sette i kolonner.';
+  @override
+  String get fieldLinkHint => 'Et annet notat, ett trykk unna.';
+  @override
+  String get fieldLinksHint => 'Flere notater, hvert ett trykk unna.';
+  @override
+  String get fieldChoicesHint =>
+      'Kolonner og tellinger følger denne rekkefølgen.';
+  @override
+  String get fieldChoiceAdd => 'Legg til en verdi';
+  @override
+  String get fieldListHint => 'Ved siden av tittelen, i listen over notater.';
+  @override
+  String get fieldTimelineHint => 'På kortet for sin dag: det trenger en dato.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Under tittelen, når notatet er på en tavle.';
+  @override
+  String get fieldSheetHint => 'På notatets ark vises den alltid.';
+  @override
+  String get fieldExample => 'Slik ser det ut i notatet';
+  @override
+  String get fieldWritten => 'Slik er det skrevet i notatet';
+  @override
+  String get typeIntro => 'Hva er en prosjekttype?';
+  @override
+  String get typeIntroOverview => 'Panelene et nytt prosjekt åpnes med.';
+  @override
+  String get typeIntroKinds => 'Notattyper';
+  @override
+  String get typeIntroKindsHint => 'Scener, figurer, steder: de du trenger.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Det du skriver ned om hver, og hvor det vises.';
+  @override
+  String get guideOpen => 'Åpne veiledningen';
   @override
   String get projectKindAdd => 'Legg til en type notat';
   @override

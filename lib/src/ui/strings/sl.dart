@@ -6683,6 +6683,101 @@ final class SlovenianStrings extends Strings {
   @override
   String get overviewCustomise => 'Prilagodi';
   @override
+  String get overviewAddPanel => 'Dodaj ploščo';
+  @override
+  String get overviewFromNotes => 'Iz zapiskov projekta';
+  @override
+  String get overviewFromScratch => 'Od začetka';
+  @override
+  String get overviewOwnView => 'Vaš pogled';
+  @override
+  String get overviewOwnText => 'Besedilo';
+  @override
+  String get overviewPresent => 'Je že tam';
+  @override
+  String get overviewStandard => 'Nazaj na standardni';
+  @override
+  String get overviewHalf => 'Pol širine';
+  @override
+  String get overviewFull => 'Vsa širina';
+  @override
+  String get viewEdit => 'Uredi pogled';
+  @override
+  String get viewInsert => 'Pogled na zapiske';
+  @override
+  String get viewHow => 'Kako jih prikazati';
+  @override
+  String get viewParts => 'Pripravljeni deli';
+  @override
+  String get viewCounts => 'Števila';
+  @override
+  String get viewHintTable =>
+      'Vrstica za vsak zapisek, stolpec za vsako lastnost';
+  @override
+  String get viewHintCards => 'Kartica za vsak zapisek, s sliko, če jo ima';
+  @override
+  String get viewHintColumns =>
+      'Tabla: kartica, premaknjena v drug stolpec, spremeni svoj zapisek';
+  @override
+  String get viewHintCounts => 'Koliko zapiskov ima vsako vrednost';
+  @override
+  String get viewHintProgress => 'Napisane besede glede na cilj';
+  @override
+  String get viewHintProjects => 'Projekti, ki so njegov del';
+  @override
+  String get viewHintChapters => 'Poglavja z njihovimi besedami';
+  @override
+  String get viewHintTimeline => 'Kaj se zgodi, v vrstnem redu dogajanja';
+  @override
+  String get viewHintChecks => 'Kaj je še treba urediti';
+  @override
+  String get viewWhich => 'Kateri zapiski';
+  @override
+  String get viewWhichHint =>
+      'Ena vrsta ali več; brez izbire zapiski vseh vrst';
+  @override
+  String get viewAddCondition => 'Dodaj pogoj';
+  @override
+  String get viewIs => 'je';
+  @override
+  String get viewIsNot => 'ni';
+  @override
+  String get viewHas => 'obstaja';
+  @override
+  String get viewLacks => 'manjka';
+  @override
+  String get viewRest => 'Druge iskane besede';
+  @override
+  String get viewRestHint =>
+      'Kot v iskalnem polju: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Kje iskati';
+  @override
+  String get viewHere => 'Ta projekt';
+  @override
+  String get viewEverywhere => 'Vsa knjižnica';
+  @override
+  String get viewSees => 'Kaj prikazati iz vsakega zapiska';
+  @override
+  String get viewSeesHint => 'V tem vrstnem redu; povlecite za premik';
+  @override
+  String get viewOrder => 'Združi in razvrsti';
+  @override
+  String get viewNoGroup => 'Brez skupin';
+  @override
+  String get viewNoSort => 'Kot jih najde iskanje';
+  @override
+  String get viewMost => 'Največ';
+  @override
+  String get viewGroupHint =>
+      'En naslov, stolpec ali število za vsako vrednost';
+  @override
+  String get viewShowText => 'Pokaži besedilo v zapisku';
+  @override
+  String get viewFix => 'Popravi v urejevalniku';
+  @override
+  String get formatPanelNoView => 'Zunaj knjižnice ni zapiskov za prikaz';
+  @override
   String get viewNoProject => 'Ta zapisek ni v nobenem projektu.';
   @override
   String get projectTypesTitle => 'Vrste projektov';
@@ -6690,6 +6785,89 @@ final class SlovenianStrings extends Strings {
   String get projectTypesAbout =>
       'Že napisani zapiski se ne prepišejo: lastnost, odstranjena tukaj, v '
       'njih ostane.';
+  @override
+  String get projectOverview => 'Pregled';
+  @override
+  String get typeOverviewAbout =>
+      'Vsak nov projekt te vrste se začne s temi ploščami. Obstoječi projekti '
+      'ostanejo, kakršni so.';
+  @override
+  String get typeOverviewNotesOf => 'Z zapiski projekta';
+  @override
+  String get kindNewAbout =>
+      'Vrsta zapiska ima svoje lastnosti, kot ima prizor stanje. Dodate jih '
+      'pozneje.';
+  @override
+  String get kindOne => 'Eden se imenuje';
+  @override
+  String get kindOneHint => 'Ime gumba, ki ga ustvari.';
+  @override
+  String get kindMany => 'Več se jih imenuje';
+  @override
+  String get kindManyHint => 'Ime njihove mape in plošče.';
+  @override
+  String get kindInOverview => 'Pokaži jih v pregledu';
+  @override
+  String get kindInOverviewHint => 'Plošča v novih projektih te vrste.';
+  @override
+  String get kindInProjects => 'Tudi v projektih, ki jih že imate';
+  @override
+  String get kindInProjectsHint => 'Plošča gre na konec njihovega pregleda.';
+  @override
+  String get fieldNameHint => 'To, kar berete na listu zapiska.';
+  @override
+  String get fieldTextHint => 'Nekaj besed, kot jih zapišete.';
+  @override
+  String get fieldNumberHint => 'Število, za primerjavo in razvrščanje.';
+  @override
+  String get fieldDateHint => 'Dan v koledarju.';
+  @override
+  String get fieldStoryDateHint => 'Dan zgodbe, v njenem koledarju.';
+  @override
+  String get fieldBooleanHint => 'Da ali ne, s potrditvenim poljem.';
+  @override
+  String get fieldPictureHint => 'Slika iz knjižnice, prikazana na listu.';
+  @override
+  String get fieldFileHint => 'Datoteka iz knjižnice, odprta z lista.';
+  @override
+  String get fieldChoiceHint =>
+      'Za stanje, vlogo, prednost: vedno enake vrednosti, ki se štejejo in '
+      'postavijo v stolpce.';
+  @override
+  String get fieldLinkHint => 'Drug zapisek, na en dotik.';
+  @override
+  String get fieldLinksHint => 'Več zapiskov, vsak na en dotik.';
+  @override
+  String get fieldChoicesHint =>
+      'Stolpci in štetja sledijo temu vrstnemu redu.';
+  @override
+  String get fieldChoiceAdd => 'Dodaj vrednost';
+  @override
+  String get fieldListHint => 'Ob naslovu, na seznamu zapiskov.';
+  @override
+  String get fieldTimelineHint => 'Na kartici svojega dne: potrebuje datum.';
+  @override
+  String get fieldWhiteboardHint => 'Pod naslovom, ko je zapisek na tabli.';
+  @override
+  String get fieldSheetHint => 'Na listu zapiska je vedno vidna.';
+  @override
+  String get fieldExample => 'Kako je videti v zapisku';
+  @override
+  String get fieldWritten => 'Kako je zapisano v zapisku';
+  @override
+  String get typeIntro => 'Kaj je vrsta projekta?';
+  @override
+  String get typeIntroOverview => 'Plošče, s katerimi se odpre nov projekt.';
+  @override
+  String get typeIntroKinds => 'Vrste zapiskov';
+  @override
+  String get typeIntroKindsHint =>
+      'Prizori, liki, kraji: tisti, ki jih potrebujete.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Kaj si o vsakem zapišete in kje je to vidno.';
+  @override
+  String get guideOpen => 'Odpri vodnik';
   @override
   String get projectKindAdd => 'Dodaj vrsto zapiska';
   @override
