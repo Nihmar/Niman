@@ -3893,6 +3893,11 @@ final class CatalanStrings extends Strings {
   @override
   String get changelogEmpty => 'No hi ha entrades de registre disponibles';
   @override
+  String get changelogProjectsNotice =>
+      'Els projectes estan en ple desenvolupament: el seu funcionament encara '
+      'pot canviar en les properes actualitzacions.';
+
+  @override
   String changelogWhatsNew(String version) => 'Novetats a la versió $version';
 
   // Note history (issues #13, #55, #67).

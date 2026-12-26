@@ -206,11 +206,11 @@ final class FakeWebDavServer {
   /// client that is still sending (#617). Every other request is answered.
   int? maxPutBytes;
 
-  /// Set, every `GET` and `PUT` waits this long before it is served — long
-  /// enough for transfers that overlap to be in flight together.
+  /// Set, every `GET`, `PUT` and `DELETE` waits this long before it is
+  /// served — long enough for the ones that overlap to be in flight together.
   Duration? holdTransfers;
 
-  /// The most `GET`s and `PUT`s that were being served at once.
+  /// The most `GET`s, `PUT`s and `DELETE`s that were being served at once.
   int peakTransfers = 0;
 
   int _transfers = 0;
@@ -427,22 +427,7 @@ final class FakeWebDavServer {
           response.statusCode = 201;
         }
       case 'DELETE':
-        await request.drain<void>();
-        if (path.isEmpty || !_tree.containsKey(path)) {
-          response.statusCode = 404;
-          return;
-        }
-        final ifMatch = headers['if-match'];
-        if (preconditions &&
-            ifMatch != null &&
-            !_ifMatchHolds(ifMatch, _tree[path])) {
-          response.statusCode = 412;
-          return;
-        }
-        _tree.removeWhere((k, _) => k == path || k.startsWith('$path/'));
-        _tick++;
-        _touchAncestors(path);
-        response.statusCode = 204;
+        await _held(() => _delete(request, path, headers));
       case 'MOVE':
         await _move(request, path, headers);
       default:
@@ -614,6 +599,30 @@ final class FakeWebDavServer {
       return;
     }
     response.add(node.bytes);
+  }
+
+  Future<void> _delete(
+    HttpRequest request,
+    String path,
+    Map<String, String> headers,
+  ) async {
+    final response = request.response;
+    await request.drain<void>();
+    if (path.isEmpty || !_tree.containsKey(path)) {
+      response.statusCode = 404;
+      return;
+    }
+    final ifMatch = headers['if-match'];
+    if (preconditions &&
+        ifMatch != null &&
+        !_ifMatchHolds(ifMatch, _tree[path])) {
+      response.statusCode = 412;
+      return;
+    }
+    _tree.removeWhere((k, _) => k == path || k.startsWith('$path/'));
+    _tick++;
+    _touchAncestors(path);
+    response.statusCode = 204;
   }
 
   Future<void> _put(

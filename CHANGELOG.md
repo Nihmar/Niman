@@ -6,6 +6,54 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.6.0] - 2026-12-26
+
+Whiteboards, and projects for something big.
+
+A **whiteboard** is a surface of cards — notes, short texts, pictures, files,
+web pages — in groups and joined by arrows. It is a file of its own, in the
+open JSON Canvas format that Obsidian also writes, and it is linked, searched
+and synced as the notes are.
+
+A **project** is a folder whose notes belong together: a novel, a course, a
+research, a thesis, a piece of software, or a type of your own. Each kind of
+note has its fields, and the project has an Overview, a timeline and, for what
+is written to be read, a Manuscript. **Projects are under heavy development:**
+how they work may still change in future updates.
+
+The first start after the update reads the library again once, to find what the
+index did not keep before.
+
+### Added
+- **Whiteboards** (#1646): *New whiteboard* makes a surface of cards with groups and arrows, worked by mouse, keyboard or touch; the **List** shows the same whiteboard as text, by group. Undo goes a gesture at a time, and there is a history as for a note.
+- **Whiteboards** (#1646, #1649): a card is a link, so it follows a rename and shows in *Links to this note*; the search and the tags read the texts of the cards; a whiteboard is drawn in a note that embeds it, and exported as a picture or a PDF.
+- **Whiteboards** (#1646, #1649): two devices' changes are merged card by card. A text changed on both is kept twice, and you choose which one stays.
+- **Projects** (#1650, #1656, #1657, #1658): a **Projects** place, with *New project* and *Make this folder a project*; five types, **Novel**, **Course**, **Research**, **Software** and **Thesis**, and the types you make. The sheet of a note shows its fields and what names it.
+- **Projects** (#1650): the **Manuscript** puts the scenes in order, and is read as one text or converted to EPUB, PDF, HTML or Markdown; the **timeline** shows what happens and what is told, on the real calendar or on an invented one; a **series** shares characters, places and calendars among its books.
+- **Projects** (#1650, #1668): the **Overview** is changed in place, and the types and their fields in a screen of their own.
+- **`view` block** (#1650, #1668): in any note, the notes a search finds, as a table, cards, columns or counts, made and changed in an editor.
+- **Search** (#1650, #1659): numbers and dates are compared (`words:>1000`), `sort:` puts the results in order by a property, and `has:task` finds the notes with a task to do.
+- **Links** (#1650): a wikilink in a property is a link like one in the text.
+- **Pictures** (#1661): an **SVG** is drawn wherever Niman shows a picture.
+- **Books** (#1662): *Read in incognito* leaves the saved place, the progress and the reading time of a book, a PDF or a comic as they were; bookmarks and highlights are saved.
+- **Home** (#1665): decorations on holidays, by the language of the app; turn off all of them, the animation or a single day in **Settings → Look and reading → Holidays**.
+- **Welcome** (#1660): six pages with drawings, on what the app does today.
+
+### Changed
+- **Performance** (#1664, #1666): long lists, chats of recordings, to-do files, large Kanban boards, long notes and pasted web pages no longer hold the app while they are read or changed.
+- **Trash** (#1671, #1673): many files are deleted, brought back by Undo and restored from the trash together, not one by one.
+- **Sync** (#1671, #1673): files deleted on another device go to the trash together, up to four files are deleted on the server at once, and files already alike on both sides are recorded together.
+- **Convert…** (#1670): on Android a run goes on with the app in the background, with its progress and *Stop* in a notification; one that makes PDFs still waits for the app.
+- **Convert…** (#1672): on a computer up to four web pages become EPUBs at once.
+- **Formatting panel** (#1667): on a phone its sections are pages a swipe turns, what is on is plain to see, and a tablet shows the three side by side.
+- **Dates** (#1663): the interface writes a day in the order of its language, as in Japanese, Chinese, Hungarian, Basque, Lithuanian, Latvian and Turkish.
+
+### Fixed
+- **Notes** (#1651, #1654, #1655): an edit saved while the app changes the same note — a rename that rewrites its links, a bookmark, a pin, *Replace all*, text added to it — is no longer lost.
+- **Search** (#1656): a property's value is found whatever its case, in every alphabet.
+- **Search** (#1673): a search made while the index is being written waits for it, instead of failing.
+- **Formatting panel** (#1667): with the panel open on a phone, its tabs and its button keep their size and place.
+
 ## [0.5.8] - 2026-12-24
 
 Every attachment in one place.

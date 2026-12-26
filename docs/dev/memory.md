@@ -104,7 +104,7 @@ There are **three connections**, not two:
 
 Each connection carries SQLite's own page cache (a few MiB by default, in
 the isolate's native heap) and, for the index, the FTS5 tables. `PRAGMA
-auto_vacuum = INCREMENTAL`, `journal_mode = WAL`, `busy_timeout = 5000`
+busy_timeout = 5000`, `auto_vacuum = INCREMENTAL`, `journal_mode = WAL`
 (`indexDatabaseSetup`, `index_database.dart`). The library's two index
 connections are `close()`d in `_teardown` (`library_state.dart`); the
 `AppDatabase` outlives every library and is closed once, in `dispose`

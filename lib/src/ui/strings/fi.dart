@@ -3853,6 +3853,11 @@ final class FinnishStrings extends Strings {
   @override
   String get changelogEmpty => 'Muutoshistoriassa ei ole merkintöjä';
   @override
+  String get changelogProjectsNotice =>
+      'Projekteja kehitetään parhaillaan aktiivisesti: niiden toiminta voi '
+      'vielä muuttua tulevissa päivityksissä.';
+
+  @override
   String changelogWhatsNew(String version) => 'Uutta versiossa $version';
 
   // Note history (issues #13, #55, #67).

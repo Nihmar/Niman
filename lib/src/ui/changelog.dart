@@ -86,6 +86,7 @@ Future<void> showChangelogUpdateDialog(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
+              const _ProjectsNotice(),
               for (final entry in versions)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
@@ -104,6 +105,44 @@ Future<void> showChangelogUpdateDialog(
       ],
     ),
   );
+}
+
+/// What every update says before its news, until projects are declared stable:
+/// how they work may still change. Taken out by removing it from
+/// [showChangelogUpdateDialog], with its string.
+final class _ProjectsNotice extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      key: const Key('changelog-projects-notice'),
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: scheme.tertiaryContainer,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.construction_outlined,
+            size: 20,
+            color: scheme.onTertiaryContainer,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              AppStrings.changelogProjectsNotice,
+              style: TextStyle(color: scheme.onTertiaryContainer),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// One version's block, shared by the screen and the launch dialog:

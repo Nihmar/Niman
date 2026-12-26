@@ -3827,6 +3827,11 @@ final class SlovenianStrings extends Strings {
   @override
   String get changelogEmpty => 'Vnosi dnevnika niso na voljo';
   @override
+  String get changelogProjectsNotice =>
+      'Projekti so v intenzivnem razvoju: njihovo delovanje se lahko v '
+      'prihodnjih posodobitvah še spremeni.';
+
+  @override
   String changelogWhatsNew(String version) => 'Novo v verziji $version';
 
   // Note history (issues #13, #55, #67).

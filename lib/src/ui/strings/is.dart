@@ -3845,6 +3845,11 @@ final class IcelandicStrings extends Strings {
   @override
   String get changelogEmpty => 'Engar færslur í breytingaloggunum';
   @override
+  String get changelogProjectsNotice =>
+      'Verkefni eru í mikilli þróun: virkni þeirra getur enn breyst í næstu '
+      'uppfærslum.';
+
+  @override
   String changelogWhatsNew(String version) => 'Nýtt í útgáfu $version';
 
   // Note history (issues #13, #55, #67).

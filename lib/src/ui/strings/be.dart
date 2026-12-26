@@ -3884,6 +3884,11 @@ final class BelarusianStrings extends Strings {
   @override
   String get changelogEmpty => 'Запісы журналу змен недаступныя';
   @override
+  String get changelogProjectsNotice =>
+      'Праекты актыўна распрацоўваюцца: іх праца яшчэ можа змяніцца ў '
+      'наступных абнаўленнях.';
+
+  @override
   String changelogWhatsNew(String version) => 'Новае ў версіі $version';
 
   // Note history (issues #13, #55, #67).

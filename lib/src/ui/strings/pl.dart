@@ -3924,6 +3924,11 @@ final class PolishStrings extends Strings {
   @override
   String get changelogEmpty => 'Brak wpisów w dzienniku zmian';
   @override
+  String get changelogProjectsNotice =>
+      'Projekty są intensywnie rozwijane: sposób ich działania może się '
+      'jeszcze zmienić w kolejnych aktualizacjach.';
+
+  @override
   String changelogWhatsNew(String version) => 'Nowości w wersji $version';
 
   // Note history (issues #13, #55, #67).

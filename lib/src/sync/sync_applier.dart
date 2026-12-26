@@ -13,8 +13,9 @@ import 'package:niman/src/sync/webdav/webdav_failure.dart';
 /// its outcome and its failure recorded in the run's report, the transfers
 /// among them a few at a time (#1107).
 ///
-/// Uploads and downloads of distinct paths overlap, up to the pool's width;
-/// every other kind of step — a delete, a move, a conflict, a record — is a
+/// Uploads and downloads of distinct paths overlap, up to the pool's width, and
+/// so do deletes on the server, among themselves; every other kind of step — a
+/// local delete, a move, a conflict, a record — is a
 /// barrier that waits for everything in flight and runs alone, so the plan's
 /// order holds wherever it matters ([SyncStepPool]). Local deletes in a row
 /// are one step ([SyncStepRunner.applyGroup]). A failure of one path
@@ -51,7 +52,12 @@ final class SyncApplier {
     var started = 0;
     final pool = SyncStepPool<List<SyncDecision>>(
       concurrency: concurrency,
-      isParallel: (group) => _isTransfer(group.first),
+      isParallel: (group) =>
+          _isTransfer(group.first) ||
+          group.first.kind == SyncActionKind.deleteRemote,
+      // Deletes on the server overlap each other, never a transfer: the ones
+      // after an upload still wait for it.
+      laneOf: (group) => _isTransfer(group.first),
       keyOf: (group) => group.first.path,
       // The others in flight stop where they are: the run is over.
       onFatal: (_) => c.transfers.cancel(),
@@ -101,6 +107,8 @@ final class SyncApplier {
           _settled(c, decision, outcome, clock);
         case final FileSystemException e:
           _failed(c, decision, 'local: ${e.message}');
+        case final SyncStepFailure e:
+          _failed(c, decision, e.message);
         case final error:
           Error.throwWithStackTrace(error, StackTrace.current);
       }

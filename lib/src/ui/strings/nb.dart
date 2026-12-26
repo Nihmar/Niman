@@ -3814,6 +3814,11 @@ final class NorwegianStrings extends Strings {
   @override
   String get changelogEmpty => 'Ingen endringsloggposter tilgjengelig';
   @override
+  String get changelogProjectsNotice =>
+      'Prosjekter er under kraftig utvikling: måten de fungerer på, kan '
+      'fortsatt endre seg i kommende oppdateringer.';
+
+  @override
   String changelogWhatsNew(String version) => 'Nyhet i versjon $version';
 
   // Note history (issues #13, #55, #67).

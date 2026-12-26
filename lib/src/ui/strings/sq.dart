@@ -3853,6 +3853,11 @@ final class AlbanianStrings extends Strings {
   @override
   String get changelogEmpty => 'Nuk ka hyrje të regjistrit të disponueshme';
   @override
+  String get changelogProjectsNotice =>
+      'Projektet janë në zhvillim intensiv: mënyra si funksionojnë mund të '
+      'ndryshojë ende në përditësimet e ardhshme.';
+
+  @override
   String changelogWhatsNew(String version) => 'E re në versionin $version';
 
   // Note history (issues #13, #55, #67).

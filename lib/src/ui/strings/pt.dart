@@ -3864,6 +3864,11 @@ final class PortugueseStrings extends Strings {
   @override
   String get changelogEmpty => 'Nenhuma entrada de registro disponível';
   @override
+  String get changelogProjectsNotice =>
+      'Os projetos estão em pleno desenvolvimento: o seu funcionamento ainda '
+      'pode mudar nas próximas atualizações.';
+
+  @override
   String changelogWhatsNew(String version) => 'Novidades na versão $version';
 
   // Note history (issues #13, #55, #67).

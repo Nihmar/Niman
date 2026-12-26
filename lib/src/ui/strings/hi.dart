@@ -3769,6 +3769,11 @@ final class HindiStrings extends Strings {
   @override
   String get changelogEmpty => 'कोई बदलाव दर्ज नहीं';
   @override
+  String get changelogProjectsNotice =>
+      'प्रोजेक्ट पर अभी तेज़ी से काम चल रहा है: आने वाले अपडेट में इनके काम '
+      'करने का तरीका बदल सकता है।';
+
+  @override
   String changelogWhatsNew(String version) =>
       'संस्करण $version में क्या नया है';
 

@@ -131,22 +131,12 @@ final class _TrashScreenState extends State<TrashScreen> {
     await _act((item) => ops.deleteTrashPermanently(item.name), item);
   }
 
-  /// Restores every marked row, one after the other: one that fails does
-  /// not stop the others, and the failure is told once at the end.
+  /// Restores every marked row at once: one that fails does not stop the
+  /// others, and the failure is told once at the end.
   Future<void> _restoreMarked() async {
     final ops = widget.controller.ops;
     if (ops == null || _marks.isEmpty) return;
-    await _actMarked((names) async {
-      final failed = <String, Object>{};
-      for (final name in names) {
-        try {
-          await ops.restoreTrash(name);
-        } on Object catch (error) {
-          failed[name] = error;
-        }
-      }
-      return failed;
-    });
+    await _actMarked(ops.restoreAllTrash);
   }
 
   /// Deletes every marked row for good, once asked.

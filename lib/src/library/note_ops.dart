@@ -824,6 +824,10 @@ final class NoteOps implements NoteOperations {
   @override
   Future<Note> restoreTrash(String trashName) => _trash.restore(trashName);
 
+  @override
+  Future<Map<String, Object>> restoreAllTrash(List<String> trashNames) =>
+      _trash.restoreAll(trashNames);
+
   /// Permanently deletes the trash item [trashName] (no restore possible).
   @override
   Future<void> deleteTrashPermanently(String trashName) =>

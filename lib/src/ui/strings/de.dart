@@ -3929,6 +3929,11 @@ final class GermanStrings extends Strings {
   @override
   String get changelogEmpty => 'Keine Einträge im Änderungsprotokoll';
   @override
+  String get changelogProjectsNotice =>
+      'Projekte werden derzeit intensiv weiterentwickelt: Ihre Funktionsweise '
+      'kann sich in künftigen Updates noch ändern.';
+
+  @override
   String changelogWhatsNew(String version) => 'Neu in Version $version';
 
   // Note history (issues #13, #55, #67).

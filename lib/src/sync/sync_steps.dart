@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:niman/src/db/app_database.dart' show SyncItem;
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/sync/reconcile.dart';
 import 'package:niman/src/sync/sync_conflict_merge.dart';
@@ -60,6 +61,7 @@ final class SyncStepRunner {
 
   /// The kinds whose decisions are carried out many at once ([applyGroup]).
   static const Set<SyncActionKind> grouped = {
+    SyncActionKind.record,
     SyncActionKind.trashLocal,
     SyncActionKind.dropRow,
   };
@@ -82,11 +84,10 @@ final class SyncStepRunner {
         return await _deleteRemote(c, d);
       case SyncActionKind.trashLocal:
       case SyncActionKind.dropRow:
+      case SyncActionKind.record:
         final outcome = (await applyGroup(c, [d]))[d.path]!;
         if (outcome is SyncStepOutcome) return outcome;
         Error.throwWithStackTrace(outcome, StackTrace.current);
-      case SyncActionKind.record:
-        return await _record(c, d);
       case SyncActionKind.conflict:
         return await merger.conflict(c, d);
       case SyncActionKind.moveRemote:
@@ -220,52 +221,59 @@ final class SyncStepRunner {
 
   /// Carries out [group], decisions of one kind of [grouped], together: the
   /// trash, the index and the store are written once for all of them, not once
-  /// each. Answers the outcome of each path, or the [FileSystemException] that
-  /// stopped it.
+  /// each. Answers the outcome of each path, or the [FileSystemException] or
+  /// [SyncStepFailure] that stopped it.
   Future<Map<String, Object>> applyGroup(
     SyncRunContext c,
     List<SyncDecision> group,
   ) async {
+    final kind = group.first.kind;
     final outcomes = <String, Object>{};
+    final agreed = <SyncItem>[];
     for (final d in group) {
-      outcomes[d.path] = d.kind == SyncActionKind.dropRow
-          ? SyncStepOutcome.done
-          : await sides.guarded(() async {
-              await sides.localStillAsPlanned(c, d.path);
-              return SyncStepOutcome.done;
-            });
+      try {
+        outcomes[d.path] = await sides.guarded(() async {
+          if (kind == SyncActionKind.record) {
+            agreed.add(await _agreed(c, d));
+          } else if (kind == SyncActionKind.trashLocal) {
+            await sides.localStillAsPlanned(c, d.path);
+          }
+          return SyncStepOutcome.done;
+        });
+      } on SyncStepFailure catch (failure) {
+        outcomes[d.path] = failure;
+      }
+    }
+    if (kind == SyncActionKind.record) {
+      await store.putItems(agreed);
+      return outcomes;
     }
     List<String> done() => [
       for (final MapEntry(key: path, value: outcome) in outcomes.entries)
         if (outcome == SyncStepOutcome.done) path,
     ];
-    if (group.first.kind == SyncActionKind.trashLocal) {
+    if (kind == SyncActionKind.trashLocal) {
       outcomes.addAll(await ops.syncTrashAll(done()));
     }
     await store.removeItems(root, done());
     return outcomes;
   }
 
-  Future<SyncStepOutcome> _record(SyncRunContext c, SyncDecision d) =>
-      sides.guarded(() async {
-        final local = (await sides.localStillAsPlanned(c, d.path))!;
-        final sha = sides.localShaOf(c, d.path);
-        final row = c.rows[d.path];
-        final remote = c.remote[d.path]!;
-        final contentChanged = row == null || row.localSha256 != sha;
-        await store.putItems([
-          await sides.row(
-            c,
-            d.path,
-            sha: sha,
-            local: local,
-            remote: remote,
-            baseVersion: row?.baseVersion,
-            pinBase: contentChanged,
-          ),
-        ]);
-        return SyncStepOutcome.done;
-      });
+  /// The row of a file both sides hold alike.
+  Future<SyncItem> _agreed(SyncRunContext c, SyncDecision d) async {
+    final local = (await sides.localStillAsPlanned(c, d.path))!;
+    final sha = sides.localShaOf(c, d.path);
+    final row = c.rows[d.path];
+    return await sides.row(
+      c,
+      d.path,
+      sha: sha,
+      local: local,
+      remote: c.remote[d.path]!,
+      baseVersion: row?.baseVersion,
+      pinBase: row == null || row.localSha256 != sha,
+    );
+  }
 
   Future<SyncStepOutcome> _moveRemote(SyncRunContext c, SyncDecision d) =>
       sides.guarded(() async {

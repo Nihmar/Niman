@@ -3883,6 +3883,11 @@ final class BosnianStrings extends Strings {
   @override
   String get changelogEmpty => 'Nema dostupnih zapisa u dnevniku';
   @override
+  String get changelogProjectsNotice =>
+      'Projekti su u intenzivnom razvoju: način na koji rade još se može '
+      'promijeniti u budućim ažuriranjima.';
+
+  @override
   String changelogWhatsNew(String version) => 'Novo u verziji $version';
 
   // Note history (issues #13, #55, #67).

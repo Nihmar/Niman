@@ -12,6 +12,10 @@ Projects are one of the [Features](features.md). Switched off, or outside a
 project, `type: scene` and the others mean nothing and the note is an ordinary
 one.
 
+> **Projects are under heavy development:** how they work may still change in
+> future updates. Niman says so after every update, until they are declared
+> stable.
+
 ## The place
 
 **Projects** is a place like Study: in the rail on a wide window, under **More**

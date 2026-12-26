@@ -544,13 +544,14 @@ one runs joins it and gets the same report, saying that it joined.
    overlap** (`sync_applier.dart`, `sync_step_pool.dart`, #1107): up to
    `kSyncTransferConcurrency` (4) uploads and downloads of distinct paths
    run at once, which is what hides the round trips between a library's
-   many small files. Every other step — a delete, a move, a conflict, a
-   recorded agreement — is a **barrier**: it waits until everything in
-   flight has finished and runs alone, so a delete after some uploads runs
-   after all of them and before any later one, and only transfers reorder
-   among themselves. Local deletes in a row, and rows dropped in a row, are
-   one step for up to a hundred of them: the trash's manifest, the index and
-   the store are written once, not once a file. A failed path is recorded and the run goes on; a
+   many small files. Deletes on the server overlap in the same way, but
+   only among themselves (`laneOf`): a delete after some uploads runs after
+   all of them and before any later one. Every other step — a local delete,
+   a move, a conflict, a recorded agreement — is a **barrier**: it waits
+   until everything in flight has finished and runs alone. Local deletes in
+   a row, rows dropped in a row and agreements recorded in a row are one step
+   for up to a hundred of them: the trash's manifest, the index and the store
+   are written once, not once a file. A failed path is recorded and the run goes on; a
    refused login, or no answer from a server that answers no other request
    either, ends the run, cancels the transfers in flight (their temp files
    go with them) and leaves the report and the phase times as they were

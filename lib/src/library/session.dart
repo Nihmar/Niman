@@ -475,6 +475,10 @@ abstract interface class NoteOperations {
   /// Restores the trash item [trashName] to its original location.
   Future<Note> restoreTrash(String trashName);
 
+  /// [restoreTrash] for each of [trashNames], at once: answers what stopped
+  /// the ones still in the trash, by name.
+  Future<Map<String, Object>> restoreAllTrash(List<String> trashNames);
+
   /// Permanently deletes the trash item [trashName].
   Future<void> deleteTrashPermanently(String trashName);
 

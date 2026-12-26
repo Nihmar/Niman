@@ -3505,6 +3505,11 @@ final class JapaneseStrings extends Strings {
   @override
   String get changelogEmpty => '変更履歴の項目がありません';
   @override
+  String get changelogProjectsNotice =>
+      'プロジェクトは現在、活発に開発中です。'
+      '今後のアップデートで動作が変わることがあります。';
+
+  @override
   String changelogWhatsNew(String version) => 'バージョン $version の新機能';
 
   // Note history (issues #13, #55, #67).

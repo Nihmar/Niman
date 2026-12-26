@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/sync/sync_step_pool.dart';
 
@@ -12,11 +14,13 @@ _Step _barrier(String name) => (name: name, parallel: false, key: name);
 
 SyncStepPool<_Step> _pool(
   int concurrency, {
+  Object Function(_Step step)? laneOf,
   void Function(Object error)? onFatal,
 }) => SyncStepPool<_Step>(
   concurrency: concurrency,
   isParallel: (s) => s.parallel,
   keyOf: (s) => s.key,
+  laneOf: laneOf,
   onFatal: onFatal,
 );
 
@@ -114,6 +118,31 @@ void main() {
     );
 
     expect(overlapped, isFalse);
+  });
+
+  test('steps of two lanes never overlap, those of one do', () async {
+    final pool = _pool(4, laneOf: (s) => s.name[0]);
+    final gates = {
+      for (final name in ['a1', 'a2', 'b1', 'b2']) name: Completer<void>(),
+    };
+    final started = <String>[];
+
+    final run = pool.run([for (final name in gates.keys) _parallel(name)], (s) {
+      started.add(s.name);
+      return gates[s.name]!.future;
+    });
+
+    await pumpEventQueue();
+    expect(started, ['a1', 'a2']);
+    gates['a2']!.complete();
+    await pumpEventQueue();
+    expect(started, ['a1', 'a2'], reason: 'a1 is still at work');
+    gates['a1']!.complete();
+    await pumpEventQueue();
+    expect(started, ['a1', 'a2', 'b1', 'b2']);
+    gates['b1']!.complete();
+    gates['b2']!.complete();
+    await run;
   });
 
   test('a fatal step stops the starts, is reported once and winds the '

@@ -2125,6 +2125,7 @@ final class AppStrings {
   static String get versionTitle => _s.versionTitle;
   static String get changelogTitle => _s.changelogTitle;
   static String get changelogEmpty => _s.changelogEmpty;
+  static String get changelogProjectsNotice => _s.changelogProjectsNotice;
   static String changelogWhatsNew(String version) =>
       _s.changelogWhatsNew(version);
 

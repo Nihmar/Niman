@@ -3800,6 +3800,11 @@ final class LatvianStrings extends Strings {
   @override
   String get changelogEmpty => 'Izmaiņu žurnāls ieraksti nav pieejami';
   @override
+  String get changelogProjectsNotice =>
+      'Projekti tiek aktīvi izstrādāti: to darbība nākamajos '
+      'atjauninājumos vēl var mainīties.';
+
+  @override
   String changelogWhatsNew(String version) => 'Jaunums versijā $version';
 
   // Note history (issues #13, #55, #67).

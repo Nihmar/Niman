@@ -277,17 +277,7 @@ final class ShellMarkedActions {
         action: trash && gone.isNotEmpty
             ? SnackBarAction(
                 label: AppStrings.actionUndo,
-                onPressed: () => unawaited(
-                  rows.guard(() async {
-                    final names = await rows.justDeletedOf(ops, gone);
-                    for (final path in gone) {
-                      final name = names[path];
-                      if (name == null) continue;
-                      await ops.restoreTrash(name);
-                      rows.onDeleted(path);
-                    }
-                  }),
-                ),
+                onPressed: () => unawaited(rows.undoDelete(ops, gone)),
               )
             : null,
       ),

@@ -3904,6 +3904,11 @@ final class RomanianStrings extends Strings {
   @override
   String get changelogEmpty => 'Nicio intrare în jurnal disponibilă';
   @override
+  String get changelogProjectsNotice =>
+      'Proiectele sunt în plină dezvoltare: modul lor de funcționare se mai '
+      'poate schimba în actualizările viitoare.';
+
+  @override
   String changelogWhatsNew(String version) => 'Noutăți în versiunea $version';
 
   // Note history (issues #13, #55, #67).

@@ -233,40 +233,42 @@ final class NoteTrash {
   /// real collision), which is taken from the manifest's `originalPath` —
   /// never from the name inside `.trash/`, which carries a collision
   /// timestamp and would survive the restore.
-  Future<Note> restore(String trashName) {
-    return serialize(() async {
-      final entry = (await _manifest.state()).manifest[trashName];
-      if (entry == null) {
-        throw StateError('Not a managed trash item: "$trashName"');
-      }
-      final trashAbs = _abs('.trash/$trashName');
-      final isDir = await FileSystemEntity.isDirectory(trashAbs);
-      final originalName = p.basename(entry.originalPath);
-      final originalParent = parentOf(entry.originalPath);
-      final originalDir = Directory(_abs(originalParent));
-      final restoreParent = await originalDir.exists() ? originalParent : '';
-      final parentDirObj = Directory(_abs(restoreParent));
-      String target;
-      if (isDir) {
-        target = await uniqueFolderName(parentDirObj, originalName);
-      } else {
-        final parts = splitFileName(originalName);
-        target = await uniqueFileName(parentDirObj, parts.base, parts.ext);
-      }
-      final newRel = resolvePath(restoreParent, target);
-      if (isDir) {
-        await Directory(trashAbs).rename(_abs(newRel));
-      } else {
-        await File(trashAbs).rename(_abs(newRel));
-      }
-      await _manifest.remove([trashName]);
-      hint(newRel, SyncOpKind.changed);
-      // The history stayed at the original path while the item was in the
-      // trash; it follows only when the item came back somewhere else.
-      await history.moved(entry.originalPath, newRel, isDir: isDir);
-      await indexer.applyEvents(root, [trashAbs, _abs(newRel)]);
-      return await find(newRel);
-    });
+  Future<Note> restore(String trashName) async {
+    final restored = <String, String>{};
+    _throwFirst(await _restoreAll([trashName], restored));
+    return await find(restored[trashName]!);
+  }
+
+  /// [restore] for each of [trashNames], the disk, the manifest and the index
+  /// gone through once for many of them: answers what stopped the ones still
+  /// in the trash, by name.
+  Future<Map<String, Object>> restoreAll(List<String> trashNames) =>
+      _restoreAll(trashNames, {});
+
+  /// [restoreAll], with where each one is now put in [restored].
+  Future<Map<String, Object>> _restoreAll(
+    List<String> trashNames,
+    Map<String, String> restored,
+  ) async {
+    final failed = <String, Object>{};
+    for (var at = 0; at < trashNames.length; at += _batch) {
+      final batch = trashNames.skip(at).take(_batch).toList();
+      await serialize(() async {
+        final (:back, failed: stopped) = await _manifest.putBack(batch);
+        failed.addAll(stopped);
+        for (final MapEntry(key: name, value: item) in back.entries) {
+          restored[name] = item.to;
+          hint(item.to, SyncOpKind.changed);
+          // The history stayed at the original path while the item was in the
+          // trash; it follows only when the item came back somewhere else.
+          await history.moved(item.from, item.to, isDir: item.isDir);
+        }
+        await indexer.applyEvents(root, [
+          for (final item in back.values) _abs(item.to),
+        ]);
+      });
+    }
+    return failed;
   }
 
   /// Permanently deletes the trash item [trashName] (no restore possible).
