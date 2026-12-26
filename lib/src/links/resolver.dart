@@ -123,6 +123,9 @@ final class LinkResolver implements LinkSource, QueryResolver {
 
   final IndexDatabase _db;
 
+  /// The links [resolveQueries] works on before it lets a frame by.
+  static const int _batch = 500;
+
   @override
   Future<ResolveResult> resolveWiki(String target, {String? from}) {
     return _resolvePath(
@@ -271,8 +274,13 @@ final class LinkResolver implements LinkSource, QueryResolver {
   }) async {
     final out = <LinkQuery, ResolveResult>{};
     final byStem = <String, List<(LinkQuery, LinkSpec)>>{};
+    // Reading the targets and choosing among the notes is work of the UI
+    // isolate, so a long batch, a project's own two thousand links, lets a
+    // frame by between one part of it and the next.
+    var worked = 0;
     for (final query in queries) {
       if (out.containsKey(query)) continue;
+      if (++worked % _batch == 0) await Future<void>.delayed(Duration.zero);
       final spec = _specOf(query);
       if (spec == null) {
         out[query] = UnresolvedNote(target: query.target);
@@ -325,6 +333,7 @@ final class LinkResolver implements LinkSource, QueryResolver {
           note.path.toLowerCase(): note,
       };
       for (final (query, spec) in group) {
+        if (++worked % _batch == 0) await Future<void>.delayed(Duration.zero);
         final answer = answers.putIfAbsent((query.target, spec), () {
           // The rules sort the candidates in place: each its own list.
           final notes = [for (final id in ids) ?notesById[id]];

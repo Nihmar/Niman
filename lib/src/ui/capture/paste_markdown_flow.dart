@@ -48,7 +48,7 @@ Future<void> pasteAsMarkdown(
   if (!note.canInsert) return;
   final clip = plainOnly ? null : await services.html.read();
   final plain = await services.plainText();
-  final choice = choosePaste(clip: clip, plain: plain);
+  final choice = await chosenPaste(clip: clip, plain: plain);
   if (choice == null || !context.mounted) return;
   final pasted = note.pasteText(choice.text);
   if (pasted == null || !choice.markdown) return;

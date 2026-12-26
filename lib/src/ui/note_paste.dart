@@ -139,7 +139,7 @@ final class NotePaste {
   /// browser said which, and offers Undo, which puts [text] in its place:
   /// false when the HTML says nothing the plain text does not.
   Future<bool> _pasteHtml(String text) async {
-    final choice = choosePaste(clip: await clipboardHtml(), plain: text);
+    final choice = await chosenPaste(clip: await clipboardHtml(), plain: text);
     if (choice == null || !choice.markdown) return false;
     // HTML that comes to the text already — most of what an editor copies —
     // is not worth a conversion.

@@ -49,6 +49,9 @@ final class LinkMoves {
   /// Whether nothing moved.
   bool get isEmpty => _whole.isEmpty;
 
+  /// How many paths moved.
+  int get length => _whole.length;
+
   /// Whether the file at [oldPath] (any case) is one that moved.
   bool moved(String oldPath) => _whole.containsKey(oldPath.toLowerCase());
 

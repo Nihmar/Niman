@@ -74,8 +74,8 @@ List<ListItem> parseListItems(String text) {
   final out = <ListItem>[];
   final doc = HighlightDocument.fromText(text);
   final indents = <int>[];
-  for (var i = 0; i < doc.lines.length; i++) {
-    final line = doc.lines[i];
+  for (var i = 0; i < doc.lineCount; i++) {
+    final line = doc.lineAt(i);
     int? box;
     for (final token in line.tokens) {
       if (token.kind == TokenKind.taskBox) {

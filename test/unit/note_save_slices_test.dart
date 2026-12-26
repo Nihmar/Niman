@@ -71,7 +71,7 @@ void main() {
 
   test('a window of lines past the character limit is all there', () async {
     // 20 000 lines of 300 characters: the first slice stops short of its
-    // 16 384 lines, at the 4 Mi characters.
+    // 16 384 lines, at the 512 Ki characters.
     final text = [
       for (var i = 0; i < 20000; i++) ('$i ' * 60).padRight(300, '.'),
     ].join('\n');

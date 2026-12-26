@@ -438,7 +438,11 @@ final class NoteRelocator {
       isDir: isDir,
     );
     final followed = links.followed;
-    String? rewritten(String oldReferrer, String path, String text) {
+    Future<String?> rewritten(
+      String oldReferrer,
+      String path,
+      String text,
+    ) async {
       final String? next;
       if (isWhiteboardPath(path)) {
         next = rewriteWhiteboardMovedLinks(
@@ -451,7 +455,7 @@ final class NoteRelocator {
           moved: links.whiteboards[oldReferrer] ?? const WhiteboardMoved(),
         );
       } else {
-        next = rewriteMovedLinks(
+        next = await movedLinksRewritten(
           text,
           // Its links were written where it stood; a relative one is
           // written back from where it stands now.
@@ -521,7 +525,7 @@ final class NoteRelocator {
       for (final (oldReferrer, path) in targets) {
         try {
           final text = await readNote(path);
-          if (rewritten(oldReferrer, path, text) != null) changing++;
+          if (await rewritten(oldReferrer, path, text) != null) changing++;
         } on Object catch (error) {
           const AppLogger(name: 'links')
               .warning('could not read links in "$path": $error');

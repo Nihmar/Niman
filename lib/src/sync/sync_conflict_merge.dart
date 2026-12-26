@@ -2,19 +2,14 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:niman/src/activity/activity_store.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/diff/calendar_merge.dart';
 import 'package:niman/src/diff/record_merge.dart';
 import 'package:niman/src/diff/three_way.dart';
-import 'package:niman/src/flashcards/review_store.dart';
-import 'package:niman/src/home/home_file.dart';
 import 'package:niman/src/library/note_ops.dart';
-import 'package:niman/src/opds/download/book_origins.dart';
-import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/sync/reconcile.dart';
-import 'package:niman/src/sync/state_merge.dart';
+import 'package:niman/src/sync/state_file_merge.dart';
 import 'package:niman/src/sync/sync_conflict.dart';
 import 'package:niman/src/sync/sync_run_context.dart';
 import 'package:niman/src/sync/sync_sides.dart';
@@ -166,11 +161,11 @@ final class SyncConflictMerger {
     }
   });
 
-  /// Merges a library state file ([mergeSettingsJson] key by key, for the
-  /// settings and for the Home's tiles (#535), [mergeCountersJson],
-  /// [mergeWordList] word by word, [mergeReadingJson] and
-  /// [mergeBooksJson] book by book, [mergeReviewJson] card by card,
-  /// [mergeActivityJson] device by device) and writes
+  /// Merges a library state file (`mergeSettingsJson` key by key, for the
+  /// settings and for the Home's tiles (#535), `mergeCountersJson`,
+  /// `mergeWordList` word by word, `mergeReadingJson` and
+  /// `mergeBooksJson` book by book, `mergeReviewJson` card by card,
+  /// `mergeActivityJson` device by device) and writes
   /// the result on whichever side lacks it; [_StateMerge.notJson] when a
   /// JSON side does not parse, and [_StateMerge.clockDecides] when a settings
   /// key or a Home tile both sides changed differently, which only the file
@@ -185,56 +180,16 @@ final class SyncConflictMerger {
     required String remoteSha,
   }) async {
     final file = File(p.join(root, d.path));
-    final localText = utf8.decode(
-      await file.readAsBytes(),
-      allowMalformed: true,
-    );
-    final remoteText = utf8.decode(
-      await remoteCopy.readAsBytes(),
-      allowMalformed: true,
-    );
     final base = c.rows[d.path]?.baseText;
-    final String? text;
-    if (d.path == NoteOps.settingsFilePath || d.path == HomeFile.filePath) {
-      // The clock's vote each way: when the two merges differ, the clock
-      // was what picked the disputed key's side — no outcome may rest on
-      // it, so the key is left for the user instead.
-      final asLocal = mergeSettingsJson(
-        base: base,
-        local: localText,
-        remote: remoteText,
-        localNewer: true,
-      );
-      final asRemote = mergeSettingsJson(
-        base: base,
-        local: localText,
-        remote: remoteText,
-        localNewer: false,
-      );
-      if (asLocal == null || asRemote == null) return _StateMerge.notJson;
-      if (asLocal != asRemote) {
-        _log.info(
-          'merge ${d.path}: a key both sides changed, left for the user',
-        );
-        return _StateMerge.clockDecides;
-      }
-      text = asLocal;
-    } else if (d.path == _personalDictionaryPath) {
-      text = mergeWordList(base: base, local: localText, remote: remoteText);
-    } else if (d.path == ReadingPositions.filePath) {
-      text = mergeReadingJson(base: base, local: localText, remote: remoteText);
-    } else if (d.path == BookOrigins.filePath) {
-      text = mergeBooksJson(base: base, local: localText, remote: remoteText);
-    } else if (d.path == ReviewStore.filePath) {
-      text = mergeReviewJson(base: base, local: localText, remote: remoteText);
-    } else if (d.path == ActivityStore.filePath) {
-      text = mergeActivityJson(
-        base: base,
-        local: localText,
-        remote: remoteText,
-      );
-    } else {
-      text = mergeCountersJson(local: localText, remote: remoteText);
+    final (:localText, :remoteText, :text, :clash) = await mergeStateFiles(
+      d.path,
+      base: base,
+      local: file.path,
+      remote: remoteCopy.path,
+    );
+    if (clash) {
+      _log.info('merge ${d.path}: a key both sides changed, left for the user');
+      return _StateMerge.clockDecides;
     }
     if (text == null) {
       _log.info('merge ${d.path}: a side is not a JSON object');
@@ -280,8 +235,6 @@ final class SyncConflictMerger {
     );
     return _StateMerge.merged;
   }
-
-  static const _personalDictionaryPath = '.niman/dictionary.txt';
 
   /// Merges both sides of [d] over the pinned base and writes the result
   /// on both, or returns null when there is no base, the file is not
