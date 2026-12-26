@@ -372,7 +372,7 @@ isolate was held.
 | 13 | Has ten years of events reload; adds one | `calendar/calendar_store.dart` | 63 / 86 ms | 5 / 11 ms | Parsed and spliced in the isolate |
 | 14 | Has its reminders set | `todo/calendar_reminders.dart` | 36 ms | 4 ms | What is long past is left before its dates are worked out |
 | 15 | Pastes a web page as Markdown (a long Wikipedia article) | `capture/paste/paste_markdown.dart` | 59 ms | 3 ms | A long selection is converted in an isolate |
-| 16 | Deletes a note, 20 000 items in the trash | `library/trash_manifest.dart` | 25–56 ms | 5 ms | The manifest is read and written in an isolate |
+| 16 | Deletes a note, 20 000 items in the trash | `library/trash_manifest.dart` | 25–56 ms | 5–9 ms | The manifest is read and written in an isolate |
 | 17 | Saves a novel | `ui/note_save_pipeline.dart:746` | 25 ms | 5 ms | A slice handed to the writer is half a million characters, not four |
 | 18 | Types with four blocks of code on the screen | `preview/code_highlight.dart` | 14 ms a key | 5 ms | The last colours are kept; only the block typed in is read again |
 | 19 | Types: the tokens of a line | `editor/inline_token_scanner.dart` | 25 µs a line of prose | 10 µs | A pattern runs only where its opening character is; a 200 KB note's cold open went from 39 to 25 ms with it |

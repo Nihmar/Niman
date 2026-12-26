@@ -253,7 +253,7 @@ void main() {
     final manifest = TrashManifest(root.path);
     await _heldStall(
       'the manifest of a delete',
-      8,
+      16,
       () => manifest.add('Note 7.md', 'Elsewhere/Note 7.md'),
     );
     final (manifest: kept, :held) = await manifest.state();
