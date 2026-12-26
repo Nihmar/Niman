@@ -6629,6 +6629,82 @@ final class IcelandicStrings extends Strings {
   @override
   String get overviewCustomise => 'Sérsníða';
   @override
+  String get viewEdit => 'Breyta sýn';
+  @override
+  String get viewInsert => 'Sýn á minnispunktana';
+  @override
+  String get viewHow => 'Hvernig á að sýna þá';
+  @override
+  String get viewParts => 'Tilbúnir hlutar';
+  @override
+  String get viewCounts => 'Fjöldi';
+  @override
+  String get viewHintTable =>
+      'Röð fyrir hvern minnispunkt, dálkur fyrir hvern eiginleika';
+  @override
+  String get viewHintCards =>
+      'Spjald fyrir hvern minnispunkt, með mynd ef hún er til';
+  @override
+  String get viewHintColumns =>
+      'Tafla: spjald sem er fært í annan dálk breytir minnispunkti sínum';
+  @override
+  String get viewHintCounts => 'Hve margir minnispunktar hafa hvert gildi';
+  @override
+  String get viewHintProgress => 'Skrifuð orð miðað við markmiðið';
+  @override
+  String get viewHintProjects => 'Verkefnin sem eru hluti af því';
+  @override
+  String get viewHintChapters => 'Kaflarnir með orðafjölda';
+  @override
+  String get viewHintTimeline => 'Það sem gerist, í þeirri röð sem það gerist';
+  @override
+  String get viewHintChecks => 'Það sem á eftir að laga';
+  @override
+  String get viewWhich => 'Hvaða minnispunktar';
+  @override
+  String get viewWhichHint =>
+      'Ein tegund eða fleiri; án vals, minnispunktar af öllum tegundum';
+  @override
+  String get viewAddCondition => 'Bæta við skilyrði';
+  @override
+  String get viewIs => 'er';
+  @override
+  String get viewIsNot => 'er ekki';
+  @override
+  String get viewHas => 'er til staðar';
+  @override
+  String get viewLacks => 'vantar';
+  @override
+  String get viewRest => 'Önnur leitarorð';
+  @override
+  String get viewRestHint =>
+      'Eins og í leitarreitnum: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Hvar á að leita';
+  @override
+  String get viewHere => 'Þetta verkefni';
+  @override
+  String get viewEverywhere => 'Allt safnið';
+  @override
+  String get viewSees => 'Hvað á að sýna af hverjum minnispunkti';
+  @override
+  String get viewSeesHint => 'Í þessari röð; dragðu til að færa';
+  @override
+  String get viewOrder => 'Flokka og raða';
+  @override
+  String get viewNoGroup => 'Engir hópar';
+  @override
+  String get viewNoSort => 'Eins og leitin finnur þá';
+  @override
+  String get viewMost => 'Í mesta lagi';
+  @override
+  String get viewGroupHint =>
+      'Ein fyrirsögn, dálkur eða fjöldi fyrir hvert gildi';
+  @override
+  String get viewShowText => 'Sýna textann í minnispunktinum';
+  @override
+  String get viewFix => 'Laga með ritlinum';
+  @override
   String get viewNoProject => 'Þessi minnismiði er ekki í neinu verkefni.';
   @override
   String get projectTypesTitle => 'Verkefnagerðir';

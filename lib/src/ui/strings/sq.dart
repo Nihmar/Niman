@@ -6651,6 +6651,82 @@ final class AlbanianStrings extends Strings {
   @override
   String get overviewCustomise => 'Përshtat';
   @override
+  String get viewEdit => 'Ndrysho pamjen';
+  @override
+  String get viewInsert => 'Pamje e shënimeve';
+  @override
+  String get viewHow => 'Si të shfaqen';
+  @override
+  String get viewParts => 'Pjesë të gatshme';
+  @override
+  String get viewCounts => 'Numërime';
+  @override
+  String get viewHintTable =>
+      'Një rresht për çdo shënim, një kolonë për çdo veti';
+  @override
+  String get viewHintCards =>
+      'Një kartë për çdo shënim, me figurën e tij nëse ka';
+  @override
+  String get viewHintColumns =>
+      'Një tabelë: karta e zhvendosur në një kolonë tjetër ndryshon shënimin e '
+      'saj';
+  @override
+  String get viewHintCounts => 'Sa shënime e kanë çdo vlerë';
+  @override
+  String get viewHintProgress => 'Fjalët e shkruara, kundrejt synimit';
+  @override
+  String get viewHintProjects => 'Projektet që janë pjesë e tij';
+  @override
+  String get viewHintChapters => 'Kapitujt, me fjalët e tyre';
+  @override
+  String get viewHintTimeline => 'Çfarë ndodh, në rendin që ndodh';
+  @override
+  String get viewHintChecks => "Çfarë mbetet për t'u rregulluar";
+  @override
+  String get viewWhich => 'Cilat shënime';
+  @override
+  String get viewWhichHint =>
+      'Një lloj ose më shumë; pa asnjë, shënime të çdo lloji';
+  @override
+  String get viewAddCondition => 'Shto një kusht';
+  @override
+  String get viewIs => 'është';
+  @override
+  String get viewIsNot => 'nuk është';
+  @override
+  String get viewHas => 'ekziston';
+  @override
+  String get viewLacks => 'mungon';
+  @override
+  String get viewRest => 'Fjalë të tjera për kërkim';
+  @override
+  String get viewRestHint =>
+      'Si në kutinë e kërkimit: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Ku të kërkohet';
+  @override
+  String get viewHere => 'Ky projekt';
+  @override
+  String get viewEverywhere => 'E gjithë biblioteka';
+  @override
+  String get viewSees => 'Çfarë të shfaqet nga çdo shënim';
+  @override
+  String get viewSeesHint => 'Në këtë rend; tërhiqe për ta zhvendosur';
+  @override
+  String get viewOrder => 'Grupo dhe rendit';
+  @override
+  String get viewNoGroup => 'Pa grupe';
+  @override
+  String get viewNoSort => 'Siç i gjen kërkimi';
+  @override
+  String get viewMost => 'Më së shumti';
+  @override
+  String get viewGroupHint => 'Një titull, kolonë ose numërim për çdo vlerë';
+  @override
+  String get viewShowText => 'Shfaq tekstin në shënim';
+  @override
+  String get viewFix => 'Ndreqe me redaktuesin';
+  @override
   String get viewNoProject => 'Ky shënim nuk është në asnjë projekt.';
   @override
   String get projectTypesTitle => 'Llojet e projekteve';

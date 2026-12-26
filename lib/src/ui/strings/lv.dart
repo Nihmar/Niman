@@ -6578,6 +6578,80 @@ final class LatvianStrings extends Strings {
   @override
   String get overviewCustomise => 'Pielāgot';
   @override
+  String get viewEdit => 'Rediģēt skatu';
+  @override
+  String get viewInsert => 'Piezīmju skats';
+  @override
+  String get viewHow => 'Kā tās rādīt';
+  @override
+  String get viewParts => 'Gatavas daļas';
+  @override
+  String get viewCounts => 'Skaits';
+  @override
+  String get viewHintTable => 'Rinda katrai piezīmei, kolonna katrai īpašībai';
+  @override
+  String get viewHintCards => 'Kartīte katrai piezīmei, ar attēlu, ja tāds ir';
+  @override
+  String get viewHintColumns =>
+      'Tāfele: uz citu kolonnu pārvietota kartīte maina savu piezīmi';
+  @override
+  String get viewHintCounts => 'Cik piezīmēm ir katra vērtība';
+  @override
+  String get viewHintProgress => 'Uzrakstītie vārdi pret mērķi';
+  @override
+  String get viewHintProjects => 'Projekti, kas ir tā daļa';
+  @override
+  String get viewHintChapters => 'Nodaļas ar to vārdiem';
+  @override
+  String get viewHintTimeline => 'Kas notiek, notikumu secībā';
+  @override
+  String get viewHintChecks => 'Kas vēl jāsakārto';
+  @override
+  String get viewWhich => 'Kuras piezīmes';
+  @override
+  String get viewWhichHint =>
+      'Viens veids vai vairāki; bez izvēles visu veidu piezīmes';
+  @override
+  String get viewAddCondition => 'Pievienot nosacījumu';
+  @override
+  String get viewIs => 'ir';
+  @override
+  String get viewIsNot => 'nav';
+  @override
+  String get viewHas => 'ir norādīts';
+  @override
+  String get viewLacks => 'trūkst';
+  @override
+  String get viewRest => 'Citi meklējamie vārdi';
+  @override
+  String get viewRestHint =>
+      'Kā meklēšanas laukā: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Kur meklēt';
+  @override
+  String get viewHere => 'Šis projekts';
+  @override
+  String get viewEverywhere => 'Visa bibliotēka';
+  @override
+  String get viewSees => 'Ko rādīt no katras piezīmes';
+  @override
+  String get viewSeesHint => 'Šādā secībā; velciet, lai pārvietotu';
+  @override
+  String get viewOrder => 'Grupēt un kārtot';
+  @override
+  String get viewNoGroup => 'Bez grupām';
+  @override
+  String get viewNoSort => 'Kā tās atrod meklēšana';
+  @override
+  String get viewMost => 'Ne vairāk kā';
+  @override
+  String get viewGroupHint =>
+      'Viens virsraksts, kolonna vai skaits katrai vērtībai';
+  @override
+  String get viewShowText => 'Rādīt tekstu piezīmē';
+  @override
+  String get viewFix => 'Labot redaktorā';
+  @override
   String get viewNoProject => 'Šī piezīme nav nevienā projektā.';
   @override
   String get projectTypesTitle => 'Projektu veidi';

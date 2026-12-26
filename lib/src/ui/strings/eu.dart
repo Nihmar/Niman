@@ -6697,6 +6697,83 @@ final class BasqueStrings extends Strings {
   @override
   String get overviewCustomise => 'Pertsonalizatu';
   @override
+  String get viewEdit => 'Editatu ikuspegia';
+  @override
+  String get viewInsert => 'Oharren ikuspegia';
+  @override
+  String get viewHow => 'Nola erakutsi';
+  @override
+  String get viewParts => 'Prest dauden zatiak';
+  @override
+  String get viewCounts => 'Kopuruak';
+  @override
+  String get viewHintTable =>
+      'Lerro bat ohar bakoitzeko, zutabe bat propietate bakoitzeko';
+  @override
+  String get viewHintCards =>
+      'Fitxa bat ohar bakoitzeko, bere irudiarekin, baldin badu';
+  @override
+  String get viewHintColumns =>
+      'Taula bat: beste zutabe batera eramandako fitxak bere oharra aldatzen '
+      'du';
+  @override
+  String get viewHintCounts => 'Zenbat oharrek duten balio bakoitza';
+  @override
+  String get viewHintProgress => 'Idatzitako hitzak, helburuaren aldean';
+  @override
+  String get viewHintProjects => 'Haren zati diren proiektuak';
+  @override
+  String get viewHintChapters => 'Kapituluak, beren hitzekin';
+  @override
+  String get viewHintTimeline => 'Gertatzen dena, gertatzen den ordenan';
+  @override
+  String get viewHintChecks => 'Konpontzeke geratzen dena';
+  @override
+  String get viewWhich => 'Zein ohar';
+  @override
+  String get viewWhichHint =>
+      'Mota bat edo gehiago; bat ere gabe, mota guztietako oharrak';
+  @override
+  String get viewAddCondition => 'Gehitu baldintza bat';
+  @override
+  String get viewIs => 'da';
+  @override
+  String get viewIsNot => 'ez da';
+  @override
+  String get viewHas => 'badago';
+  @override
+  String get viewLacks => 'falta da';
+  @override
+  String get viewRest => 'Bilatzeko beste hitz batzuk';
+  @override
+  String get viewRestHint =>
+      'Bilaketa-koadroan bezala: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Non bilatu';
+  @override
+  String get viewHere => 'Proiektu hau';
+  @override
+  String get viewEverywhere => 'Liburutegi osoa';
+  @override
+  String get viewSees => 'Zer erakutsi ohar bakoitzetik';
+  @override
+  String get viewSeesHint => 'Ordena honetan; arrastatu bat mugitzeko';
+  @override
+  String get viewOrder => 'Taldekatu eta ordenatu';
+  @override
+  String get viewNoGroup => 'Talderik gabe';
+  @override
+  String get viewNoSort => 'Bilaketak aurkitzen dituen bezala';
+  @override
+  String get viewMost => 'Gehienez';
+  @override
+  String get viewGroupHint =>
+      'Izenburu, zutabe edo kopuru bat balio bakoitzeko';
+  @override
+  String get viewShowText => 'Erakutsi testua oharrean';
+  @override
+  String get viewFix => 'Zuzendu editorearekin';
+  @override
   String get viewNoProject => 'Ohar hau ez dago proiektu batean.';
   @override
   String get projectTypesTitle => 'Proiektu motak';

@@ -6820,6 +6820,81 @@ final class FrenchStrings extends Strings {
   @override
   String get overviewCustomise => 'Personnaliser';
   @override
+  String get viewEdit => 'Modifier la vue';
+  @override
+  String get viewInsert => 'Vue des notes';
+  @override
+  String get viewHow => 'Comment les montrer';
+  @override
+  String get viewParts => 'Parties prêtes';
+  @override
+  String get viewCounts => 'Décomptes';
+  @override
+  String get viewHintTable => 'Une ligne par note, une colonne par propriété';
+  @override
+  String get viewHintCards =>
+      'Une carte par note, avec son image si elle en a une';
+  @override
+  String get viewHintColumns =>
+      'Un tableau : déplacer une carte dans une autre colonne modifie sa note';
+  @override
+  String get viewHintCounts => 'Combien de notes ont chaque valeur';
+  @override
+  String get viewHintProgress => "Les mots écrits, par rapport à l'objectif";
+  @override
+  String get viewHintProjects => 'Les projets qui en font partie';
+  @override
+  String get viewHintChapters => 'Les chapitres, avec leurs mots';
+  @override
+  String get viewHintTimeline =>
+      "Ce qui se passe, dans l'ordre où cela se passe";
+  @override
+  String get viewHintChecks => 'Ce qui reste à régler';
+  @override
+  String get viewWhich => 'Quelles notes';
+  @override
+  String get viewWhichHint =>
+      'Un type ou plusieurs ; avec aucun, les notes de tous les types';
+  @override
+  String get viewAddCondition => 'Ajouter une condition';
+  @override
+  String get viewIs => 'est';
+  @override
+  String get viewIsNot => "n'est pas";
+  @override
+  String get viewHas => 'est présent';
+  @override
+  String get viewLacks => 'est absent';
+  @override
+  String get viewRest => 'Autres mots à chercher';
+  @override
+  String get viewRestHint =>
+      'Comme dans la zone de recherche : #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Où chercher';
+  @override
+  String get viewHere => 'Ce projet';
+  @override
+  String get viewEverywhere => 'Toute la bibliothèque';
+  @override
+  String get viewSees => 'Que montrer de chaque note';
+  @override
+  String get viewSeesHint => 'Dans cet ordre ; faites glisser pour déplacer';
+  @override
+  String get viewOrder => 'Grouper et trier';
+  @override
+  String get viewNoGroup => 'Aucun groupe';
+  @override
+  String get viewNoSort => 'Comme la recherche les trouve';
+  @override
+  String get viewMost => 'Au plus';
+  @override
+  String get viewGroupHint => 'Un titre, une colonne ou un décompte par valeur';
+  @override
+  String get viewShowText => 'Montrer le texte dans la note';
+  @override
+  String get viewFix => "Corriger avec l'éditeur";
+  @override
   String get viewNoProject => "Cette note n'est dans aucun projet.";
   @override
   String get projectTypesTitle => 'Types de projet';

@@ -1081,7 +1081,7 @@ Obsidian's is:
   subscript, code — **Paragraph ›** — headings 1 to 6, **Body** (the
   heading taken off), bulleted, numbered and checkbox lists, quote — and
   **Insert ›** — footnote, table, Eisenhower matrix, columns, diagram,
-  horizontal rule, code block, math block, image;
+  [view of the notes](view-block.md), horizontal rule, code block, math block, image;
 - the clipboard last: Cut, Copy, Paste, Select all. What cannot run now
   (Cut with nothing selected) stays in its place, greyed out, so nothing
   moves under the pointer.
@@ -1181,7 +1181,7 @@ The panel has three tabs, which follow the groups of the context menu:
 - **Paragraph** — Body and the six heading levels in a row of their own, then
   the bulleted, numbered and checkbox lists, the quote, outdent and indent;
 - **Insert** — link, image, **embed a note** (`![[…]]`), table, columns, the
-  diagram picker, Eisenhower matrix, code block, math block, footnote and
+  diagram picker, a [view of the notes](view-block.md), Eisenhower matrix, code block, math block, footnote and
   horizontal rule: every insert the context menu has. A file open outside a
   library has no Image, in the panel, the toolbar and the context menu alike:
   there is nowhere to copy the picture to.
@@ -1203,7 +1203,7 @@ puts them in order, by the handle at the end of a row, and shows or hides
 each (**Restore defaults**, first on the page, puts the shipped row back), and
 the list now holds every
 command of the panel too — each heading level and Body, subscript, inline code,
-inline math, embed a note, Eisenhower matrix, math block, footnote and
+inline math, embed a note, view of the notes, Eisenhower matrix, math block, footnote and
 horizontal rule. These start hidden, so the row reads as it did until you show
 one, and a saved arrangement keeps working. The panel itself always holds
 every command, shown on the row or not. Each button of the row and each tile

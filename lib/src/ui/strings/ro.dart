@@ -6740,6 +6740,83 @@ final class RomanianStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalizează';
   @override
+  String get viewEdit => 'Editează vizualizarea';
+  @override
+  String get viewInsert => 'Vizualizare a notelor';
+  @override
+  String get viewHow => 'Cum să fie afișate';
+  @override
+  String get viewParts => 'Părți gata făcute';
+  @override
+  String get viewCounts => 'Numărători';
+  @override
+  String get viewHintTable =>
+      'Un rând pentru fiecare notă, o coloană pentru fiecare proprietate';
+  @override
+  String get viewHintCards =>
+      'Un card pentru fiecare notă, cu imaginea ei dacă are';
+  @override
+  String get viewHintColumns =>
+      'O tablă: un card mutat în altă coloană își schimbă nota';
+  @override
+  String get viewHintCounts => 'Câte note au fiecare valoare';
+  @override
+  String get viewHintProgress => 'Cuvintele scrise, față de obiectiv';
+  @override
+  String get viewHintProjects => 'Proiectele care fac parte din el';
+  @override
+  String get viewHintChapters => 'Capitolele, cu cuvintele lor';
+  @override
+  String get viewHintTimeline =>
+      'Ce se întâmplă, în ordinea în care se întâmplă';
+  @override
+  String get viewHintChecks => 'Ce a rămas de rezolvat';
+  @override
+  String get viewWhich => 'Care note';
+  @override
+  String get viewWhichHint =>
+      'Un tip sau mai multe; fără niciunul, note de orice tip';
+  @override
+  String get viewAddCondition => 'Adaugă o condiție';
+  @override
+  String get viewIs => 'este';
+  @override
+  String get viewIsNot => 'nu este';
+  @override
+  String get viewHas => 'există';
+  @override
+  String get viewLacks => 'lipsește';
+  @override
+  String get viewRest => 'Alte cuvinte de căutat';
+  @override
+  String get viewRestHint =>
+      'Ca în caseta de căutare: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Unde se caută';
+  @override
+  String get viewHere => 'Acest proiect';
+  @override
+  String get viewEverywhere => 'Toată biblioteca';
+  @override
+  String get viewSees => 'Ce se arată din fiecare notă';
+  @override
+  String get viewSeesHint => 'În această ordine; trage pentru a muta';
+  @override
+  String get viewOrder => 'Grupare și ordine';
+  @override
+  String get viewNoGroup => 'Fără grupuri';
+  @override
+  String get viewNoSort => 'Cum le găsește căutarea';
+  @override
+  String get viewMost => 'Cel mult';
+  @override
+  String get viewGroupHint =>
+      'Un titlu, o coloană sau un număr pentru fiecare valoare';
+  @override
+  String get viewShowText => 'Arată textul în notă';
+  @override
+  String get viewFix => 'Corectează cu editorul';
+  @override
   String get viewNoProject => 'Această notă nu este în niciun proiect.';
   @override
   String get projectTypesTitle => 'Tipuri de proiect';

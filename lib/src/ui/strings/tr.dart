@@ -6539,6 +6539,80 @@ final class TurkishStrings extends Strings {
   @override
   String get overviewCustomise => 'Özelleştir';
   @override
+  String get viewEdit => 'Görünümü düzenle';
+  @override
+  String get viewInsert => 'Notların görünümü';
+  @override
+  String get viewHow => 'Nasıl gösterilsin';
+  @override
+  String get viewParts => 'Hazır parçalar';
+  @override
+  String get viewCounts => 'Sayılar';
+  @override
+  String get viewHintTable =>
+      'Her not için bir satır, her özellik için bir sütun';
+  @override
+  String get viewHintCards => 'Her not için bir kart, varsa resmiyle';
+  @override
+  String get viewHintColumns =>
+      'Bir pano: başka sütuna taşınan kart kendi notunu değiştirir';
+  @override
+  String get viewHintCounts => 'Her değerin kaç notta olduğu';
+  @override
+  String get viewHintProgress => 'Hedefe karşı yazılan sözcükler';
+  @override
+  String get viewHintProjects => 'Onun parçası olan projeler';
+  @override
+  String get viewHintChapters => 'Bölümler, sözcükleriyle';
+  @override
+  String get viewHintTimeline => 'Olanlar, oluş sırasıyla';
+  @override
+  String get viewHintChecks => 'Düzeltilmesi gerekenler';
+  @override
+  String get viewWhich => 'Hangi notlar';
+  @override
+  String get viewWhichHint =>
+      'Bir tür ya da daha çoğu; hiçbiri seçilmezse her türden not';
+  @override
+  String get viewAddCondition => 'Koşul ekle';
+  @override
+  String get viewIs => 'eşittir';
+  @override
+  String get viewIsNot => 'eşit değildir';
+  @override
+  String get viewHas => 'var';
+  @override
+  String get viewLacks => 'yok';
+  @override
+  String get viewRest => 'Aranacak başka sözcükler';
+  @override
+  String get viewRestHint =>
+      'Arama kutusundaki gibi: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Nerede aransın';
+  @override
+  String get viewHere => 'Bu proje';
+  @override
+  String get viewEverywhere => 'Tüm kitaplık';
+  @override
+  String get viewSees => 'Her nottan ne gösterilsin';
+  @override
+  String get viewSeesHint => 'Bu sırayla; taşımak için sürükle';
+  @override
+  String get viewOrder => 'Grupla ve sırala';
+  @override
+  String get viewNoGroup => 'Grup yok';
+  @override
+  String get viewNoSort => 'Aramanın bulduğu gibi';
+  @override
+  String get viewMost => 'En çok';
+  @override
+  String get viewGroupHint => 'Her değer için bir başlık, sütun ya da sayı';
+  @override
+  String get viewShowText => 'Metni notta göster';
+  @override
+  String get viewFix => 'Düzenleyiciyle düzelt';
+  @override
   String get viewNoProject => 'Bu not hiçbir projede değil.';
   @override
   String get projectTypesTitle => 'Proje türleri';

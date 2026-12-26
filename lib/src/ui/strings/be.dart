@@ -6689,6 +6689,82 @@ final class BelarusianStrings extends Strings {
   @override
   String get overviewCustomise => 'Наладзіць';
   @override
+  String get viewEdit => 'Змяніць выгляд';
+  @override
+  String get viewInsert => 'Выгляд нататак';
+  @override
+  String get viewHow => 'Як іх паказваць';
+  @override
+  String get viewParts => 'Гатовыя часткі';
+  @override
+  String get viewCounts => 'Падлікі';
+  @override
+  String get viewHintTable =>
+      'Радок для кожнай нататкі, слупок для кожнай уласцівасці';
+  @override
+  String get viewHintCards =>
+      'Картка для кожнай нататкі, з яе выявай, калі яна ёсць';
+  @override
+  String get viewHintColumns =>
+      'Дошка: картка, перанесеная ў іншы слупок, змяняе сваю нататку';
+  @override
+  String get viewHintCounts => 'Колькі нататак маюць кожнае значэнне';
+  @override
+  String get viewHintProgress => 'Напісаныя словы ў параўнанні з мэтай';
+  @override
+  String get viewHintProjects => "Праекты, якія з'яўляюцца яго часткай";
+  @override
+  String get viewHintChapters => 'Раздзелы з іх словамі';
+  @override
+  String get viewHintTimeline => 'Тое, што адбываецца, у тым парадку';
+  @override
+  String get viewHintChecks => 'Што засталося ўпарадкаваць';
+  @override
+  String get viewWhich => 'Якія нататкі';
+  @override
+  String get viewWhichHint =>
+      'Адзін від або некалькі; без выбару — нататкі ўсіх відаў';
+  @override
+  String get viewAddCondition => 'Дадаць умову';
+  @override
+  String get viewIs => 'роўна';
+  @override
+  String get viewIsNot => 'не роўна';
+  @override
+  String get viewHas => 'ёсць';
+  @override
+  String get viewLacks => 'адсутнічае';
+  @override
+  String get viewRest => 'Іншыя словы для пошуку';
+  @override
+  String get viewRestHint =>
+      'Як у полі пошуку: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Дзе шукаць';
+  @override
+  String get viewHere => 'Гэты праект';
+  @override
+  String get viewEverywhere => 'Уся бібліятэка';
+  @override
+  String get viewSees => 'Што паказваць з кожнай нататкі';
+  @override
+  String get viewSeesHint => 'У такім парадку; перацягніце, каб перамясціць';
+  @override
+  String get viewOrder => 'Групы і парадак';
+  @override
+  String get viewNoGroup => 'Без груп';
+  @override
+  String get viewNoSort => 'Як іх знаходзіць пошук';
+  @override
+  String get viewMost => 'Не больш за';
+  @override
+  String get viewGroupHint =>
+      'Адзін загаловак, слупок або падлік для кожнага значэння';
+  @override
+  String get viewShowText => 'Паказаць тэкст у нататцы';
+  @override
+  String get viewFix => 'Выправіць у рэдактары';
+  @override
   String get viewNoProject => 'Гэтая нататка не ўваходзіць ні ў адзін праект.';
   @override
   String get projectTypesTitle => 'Тыпы праектаў';

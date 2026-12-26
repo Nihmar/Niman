@@ -6054,6 +6054,76 @@ final class JapaneseStrings extends Strings {
   @override
   String get overviewCustomise => 'カスタマイズ';
   @override
+  String get viewEdit => 'ビューを編集';
+  @override
+  String get viewInsert => 'ノートのビュー';
+  @override
+  String get viewHow => '表示のしかた';
+  @override
+  String get viewParts => '用意された部品';
+  @override
+  String get viewCounts => '件数';
+  @override
+  String get viewHintTable => 'ノートごとに 1 行、プロパティごとに 1 列';
+  @override
+  String get viewHintCards => 'ノートごとに 1 枚のカード。画像があれば表示';
+  @override
+  String get viewHintColumns => 'ボード：カードを別の列に移すと、そのノートが変わります';
+  @override
+  String get viewHintCounts => 'それぞれの値を持つノートの数';
+  @override
+  String get viewHintProgress => '目標に対する、書いた語数';
+  @override
+  String get viewHintProjects => 'その一部になっているプロジェクト';
+  @override
+  String get viewHintChapters => '章とその語数';
+  @override
+  String get viewHintTimeline => '起こることを、起こる順に';
+  @override
+  String get viewHintChecks => 'まだ片づいていないこと';
+  @override
+  String get viewWhich => 'どのノート';
+  @override
+  String get viewWhichHint => '1 つ以上の種類。選ばなければすべての種類のノート';
+  @override
+  String get viewAddCondition => '条件を追加';
+  @override
+  String get viewIs => 'が次と同じ';
+  @override
+  String get viewIsNot => 'が次と違う';
+  @override
+  String get viewHas => 'がある';
+  @override
+  String get viewLacks => 'がない';
+  @override
+  String get viewRest => 'ほかに検索する言葉';
+  @override
+  String get viewRestHint => '検索ボックスと同じ書き方：#tag、modified:2026-11、rating:>=4';
+  @override
+  String get viewWhere => '探す場所';
+  @override
+  String get viewHere => 'このプロジェクト';
+  @override
+  String get viewEverywhere => 'ライブラリ全体';
+  @override
+  String get viewSees => '各ノートの何を表示するか';
+  @override
+  String get viewSeesHint => 'この順に表示。ドラッグで移動';
+  @override
+  String get viewOrder => 'グループと並び順';
+  @override
+  String get viewNoGroup => 'グループなし';
+  @override
+  String get viewNoSort => '検索で見つかった順';
+  @override
+  String get viewMost => '最大';
+  @override
+  String get viewGroupHint => '値ごとに 1 つの見出し、列、または件数';
+  @override
+  String get viewShowText => 'ノート内のテキストを表示';
+  @override
+  String get viewFix => 'エディターで直す';
+  @override
   String get viewNoProject => 'このノートはどのプロジェクトにも入っていません。';
   @override
   String get projectTypesTitle => 'プロジェクトの種類';

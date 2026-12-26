@@ -6718,6 +6718,82 @@ final class CatalanStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalitza';
   @override
+  String get viewEdit => 'Edita la vista';
+  @override
+  String get viewInsert => 'Vista de les notes';
+  @override
+  String get viewHow => 'Com mostrar-les';
+  @override
+  String get viewParts => 'Parts a punt';
+  @override
+  String get viewCounts => 'Recomptes';
+  @override
+  String get viewHintTable =>
+      'Una fila per a cada nota, una columna per a cada propietat';
+  @override
+  String get viewHintCards =>
+      'Una fitxa per a cada nota, amb la seva imatge si en té';
+  @override
+  String get viewHintColumns =>
+      'Un tauler: moure una fitxa a una altra columna canvia la seva nota';
+  @override
+  String get viewHintCounts => 'Quantes notes tenen cada valor';
+  @override
+  String get viewHintProgress => "Les paraules escrites, respecte a l'objectiu";
+  @override
+  String get viewHintProjects => 'Els projectes que en formen part';
+  @override
+  String get viewHintChapters => 'Els capítols, amb les seves paraules';
+  @override
+  String get viewHintTimeline => "El que passa, en l'ordre en què passa";
+  @override
+  String get viewHintChecks => 'El que queda per arreglar';
+  @override
+  String get viewWhich => 'Quines notes';
+  @override
+  String get viewWhichHint =>
+      'Un tipus o més; amb cap, notes de tots els tipus';
+  @override
+  String get viewAddCondition => 'Afegeix una condició';
+  @override
+  String get viewIs => 'és';
+  @override
+  String get viewIsNot => 'no és';
+  @override
+  String get viewHas => 'hi és';
+  @override
+  String get viewLacks => 'hi falta';
+  @override
+  String get viewRest => 'Altres paraules per cercar';
+  @override
+  String get viewRestHint =>
+      'Com al quadre de cerca: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'On cercar';
+  @override
+  String get viewHere => 'Aquest projecte';
+  @override
+  String get viewEverywhere => 'Tota la biblioteca';
+  @override
+  String get viewSees => 'Què mostrar de cada nota';
+  @override
+  String get viewSeesHint => "En aquest ordre; arrossega'n una per moure-la";
+  @override
+  String get viewOrder => 'Agrupa i ordena';
+  @override
+  String get viewNoGroup => 'Sense grups';
+  @override
+  String get viewNoSort => 'Com les troba la cerca';
+  @override
+  String get viewMost => 'Com a màxim';
+  @override
+  String get viewGroupHint =>
+      'Un títol, una columna o un recompte per a cada valor';
+  @override
+  String get viewShowText => 'Mostra el text a la nota';
+  @override
+  String get viewFix => "Corregeix amb l'editor";
+  @override
   String get viewNoProject => 'Aquesta nota no és a cap projecte.';
   @override
   String get projectTypesTitle => 'Tipus de projecte';

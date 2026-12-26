@@ -6587,6 +6587,82 @@ final class DanishStrings extends Strings {
   @override
   String get overviewCustomise => 'Tilpas';
   @override
+  String get viewEdit => 'Rediger visning';
+  @override
+  String get viewInsert => 'Visning af noterne';
+  @override
+  String get viewHow => 'Hvordan de vises';
+  @override
+  String get viewParts => 'Færdige dele';
+  @override
+  String get viewCounts => 'Antal';
+  @override
+  String get viewHintTable =>
+      'En række for hver note, en kolonne for hver egenskab';
+  @override
+  String get viewHintCards =>
+      'Et kort for hver note, med dens billede, hvis den har et';
+  @override
+  String get viewHintColumns =>
+      'En tavle: et kort flyttet til en anden kolonne ændrer sin note';
+  @override
+  String get viewHintCounts => 'Hvor mange noter der har hver værdi';
+  @override
+  String get viewHintProgress => 'De skrevne ord i forhold til målet';
+  @override
+  String get viewHintProjects => 'De projekter, der er en del af det';
+  @override
+  String get viewHintChapters => 'Kapitlerne med deres ord';
+  @override
+  String get viewHintTimeline => 'Hvad der sker, i den rækkefølge det sker';
+  @override
+  String get viewHintChecks => 'Hvad der mangler at blive ordnet';
+  @override
+  String get viewWhich => 'Hvilke noter';
+  @override
+  String get viewWhichHint =>
+      'En type eller flere; uden valg, noter af alle typer';
+  @override
+  String get viewAddCondition => 'Tilføj en betingelse';
+  @override
+  String get viewIs => 'er';
+  @override
+  String get viewIsNot => 'er ikke';
+  @override
+  String get viewHas => 'findes';
+  @override
+  String get viewLacks => 'mangler';
+  @override
+  String get viewRest => 'Andre ord at søge efter';
+  @override
+  String get viewRestHint =>
+      'Som i søgefeltet: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Hvor der søges';
+  @override
+  String get viewHere => 'Dette projekt';
+  @override
+  String get viewEverywhere => 'Hele biblioteket';
+  @override
+  String get viewSees => 'Hvad der vises af hver note';
+  @override
+  String get viewSeesHint => 'I denne rækkefølge; træk for at flytte';
+  @override
+  String get viewOrder => 'Gruppér og sortér';
+  @override
+  String get viewNoGroup => 'Ingen grupper';
+  @override
+  String get viewNoSort => 'Som søgningen finder dem';
+  @override
+  String get viewMost => 'Højst';
+  @override
+  String get viewGroupHint =>
+      'Én overskrift, kolonne eller optælling for hver værdi';
+  @override
+  String get viewShowText => 'Vis teksten i noten';
+  @override
+  String get viewFix => 'Ret med editoren';
+  @override
   String get viewNoProject => 'Denne note er ikke i et projekt.';
   @override
   String get projectTypesTitle => 'Projekttyper';

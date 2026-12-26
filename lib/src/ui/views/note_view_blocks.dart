@@ -13,7 +13,7 @@ import 'package:niman/src/ui/views/view_block_view.dart';
 final class NoteViewBlocks implements FenceBuilder {
   /// The fences of the note at library-relative [notePath], asked of the
   /// library of [sheets].
-  const new({required this.sheets, required this.notePath});
+  const new({required this.sheets, required this.notePath, this.onEdit});
 
   /// The library.
   final ProjectSheets sheets;
@@ -21,26 +21,35 @@ final class NoteViewBlocks implements FenceBuilder {
   /// The note, library-relative.
   final String notePath;
 
+  /// Opens the editor on the fence that opens on a line of the note; null
+  /// where nothing is edited.
+  final void Function(int fenceLine)? onEdit;
+
   @override
   Widget build(
     BuildContext context, {
     required String source,
     required MarkdownTheme theme,
     void Function(int line)? onTapSource,
+    int? fenceLine,
   }) => ViewBlockView(
     sheets: sheets,
     notePath: notePath,
     source: source,
     spacing: theme.blockSpacing,
     onTapSource: onTapSource,
+    onEdit: fenceLine == null || onEdit == null
+        ? null
+        : () => onEdit!(fenceLine),
   );
 
   @override
   bool operator ==(Object other) =>
       other is NoteViewBlocks &&
       identical(other.sheets, sheets) &&
-      other.notePath == notePath;
+      other.notePath == notePath &&
+      other.onEdit == onEdit;
 
   @override
-  int get hashCode => Object.hash(sheets, notePath);
+  int get hashCode => Object.hash(sheets, notePath, onEdit);
 }

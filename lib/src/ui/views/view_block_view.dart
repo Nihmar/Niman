@@ -36,6 +36,7 @@ final class ViewBlockView extends StatefulWidget {
     required this.source,
     this.spacing = 0,
     this.onTapSource,
+    this.onEdit,
     super.key,
   });
 
@@ -54,6 +55,9 @@ final class ViewBlockView extends StatefulWidget {
   /// Called with a line of [source] (1-based) to show the source again; null
   /// where there is none to show.
   final void Function(int line)? onTapSource;
+
+  /// Opens the block in its editor; null where nothing is edited.
+  final VoidCallback? onEdit;
 
   @override
   State<ViewBlockView> createState() => _ViewBlockViewState();
@@ -210,15 +214,35 @@ final class _ViewBlockViewState extends State<ViewBlockView> {
                   ? viewBlockName(_block)
                   : answer.head,
               onTap: _tapSource(1),
+              trailing: widget.onEdit == null
+                  ? null
+                  : IconButton(
+                      key: const Key('view-block-edit'),
+                      icon: const Icon(Icons.edit_outlined, size: 18),
+                      tooltip: AppStrings.viewEdit,
+                      onPressed: widget.onEdit,
+                    ),
             ),
-            if (failed)
+            if (failed) ...[
               for (final error in _block.errors)
                 TodoBlockProblem(
                   text: todoBlockErrorText(error),
                   line: error.line,
                   onTap: _tapSource(error.line),
-                )
-            else if (answer != null)
+                ),
+              if (widget.onEdit case final onEdit?)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
+                    child: TextButton(
+                      key: const Key('view-block-fix'),
+                      onPressed: onEdit,
+                      child: Text(AppStrings.viewFix),
+                    ),
+                  ),
+                ),
+            ] else if (answer != null)
               if (answer.isEmpty)
                 TodoBlockEmpty(
                   text: viewEmptyText(answer),

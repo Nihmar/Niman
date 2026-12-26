@@ -6540,6 +6540,80 @@ final class EnglishStrings extends Strings {
   @override
   String get overviewCustomise => 'Customise';
   @override
+  String get viewEdit => 'Edit view';
+  @override
+  String get viewInsert => 'View of the notes';
+  @override
+  String get viewHow => 'How to show them';
+  @override
+  String get viewParts => 'Ready parts';
+  @override
+  String get viewCounts => 'Counts';
+  @override
+  String get viewHintTable => 'A row for each note, a column for each property';
+  @override
+  String get viewHintCards =>
+      'A card for each note, with its picture if it has one';
+  @override
+  String get viewHintColumns =>
+      'A board: a card moved to another column changes its note';
+  @override
+  String get viewHintCounts => 'How many notes have each value';
+  @override
+  String get viewHintProgress => 'The words written, against the goal';
+  @override
+  String get viewHintProjects => 'The projects that are part of it';
+  @override
+  String get viewHintChapters => 'The chapters, with their words';
+  @override
+  String get viewHintTimeline => 'What happens, in the order it does';
+  @override
+  String get viewHintChecks => 'What is left to sort out';
+  @override
+  String get viewWhich => 'Which notes';
+  @override
+  String get viewWhichHint =>
+      'One kind or more; with none, notes of every kind';
+  @override
+  String get viewAddCondition => 'Add a condition';
+  @override
+  String get viewIs => 'is';
+  @override
+  String get viewIsNot => 'is not';
+  @override
+  String get viewHas => 'is there';
+  @override
+  String get viewLacks => 'is missing';
+  @override
+  String get viewRest => 'Other words to look for';
+  @override
+  String get viewRestHint =>
+      'As in the search box: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Where to look';
+  @override
+  String get viewHere => 'This project';
+  @override
+  String get viewEverywhere => 'The whole library';
+  @override
+  String get viewSees => 'What to show of each note';
+  @override
+  String get viewSeesHint => 'In this order; drag one to move it';
+  @override
+  String get viewOrder => 'Group and order';
+  @override
+  String get viewNoGroup => 'No groups';
+  @override
+  String get viewNoSort => 'As the search finds them';
+  @override
+  String get viewMost => 'At most';
+  @override
+  String get viewGroupHint => 'One heading, column or count for each value';
+  @override
+  String get viewShowText => 'Show the text in the note';
+  @override
+  String get viewFix => 'Fix with the editor';
+  @override
   String get viewNoProject => 'This note is in no project.';
   @override
   String get projectTypesTitle => 'Project types';

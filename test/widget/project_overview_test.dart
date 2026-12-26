@@ -301,6 +301,47 @@ void main() {
     await tester.pump(const Duration(seconds: 31));
   });
 
+  testWidgets('a view of a note is made and changed in its editor, and is '
+      'written in the note (#1599)', (tester) async {
+    // Outside of a project: the kinds are those the notes of the library say.
+    const text = 'All of them.\n\n```view\nfeild: title\n```\n\nEnd.\n';
+    await controller.createNote(parentPath: '', name: 'Index', content: text);
+    File(p.join(dir.path, 'Index.md')).writeAsStringSync(text);
+    index = IndexedLibrary(controller);
+    await index!.reindex();
+    await boot(tester, const Size(1500, 1100));
+    // The place it is on hides its panel.
+    await tap(tester, 'rail-files');
+    await tap(tester, 'rail-files');
+    await tester.tap(find.text('Index.md'));
+    await settle(tester);
+    // From the read pane, and then from the editor.
+    await tap(tester, 'note-mode-read');
+    await comes(tester, key('view-block-fix'));
+    await tap(tester, 'view-block-fix');
+    await comes(tester, key('view-kind-scene'));
+    await tap(tester, 'view-kind-scene');
+    await tap(tester, 'view-editor-save');
+    await comes(tester, key('view-row-Tides/Scenes/Fog.md'));
+    await tap(tester, 'note-mode-edit');
+    await tester.tap(find.text('WYSIWYG'));
+    await comes(tester, key('view-row-Tides/Scenes/Fog.md'));
+    await tap(tester, 'view-block-edit');
+    await comes(tester, key('view-kind-character'));
+    await tap(tester, 'view-kind-character');
+    await tap(tester, 'view-kind-scene');
+    await tap(tester, 'view-editor-save');
+    await comes(tester, key('view-row-Tides/Characters/Ilde.md'));
+    await tester.pump(const Duration(seconds: 31));
+    await settle(tester);
+    expect(
+      await controller.readNote('Index.md'),
+      'All of them.\n\n```view\nfind: type:character\n```\n\nEnd.\n',
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 31));
+  });
+
   testWidgets('on a phone it is one column', (tester) async {
     await boot(tester, const Size(400, 800));
     await openPlace(tester, 'projects');

@@ -6692,6 +6692,82 @@ final class UkrainianStrings extends Strings {
   @override
   String get overviewCustomise => 'Налаштувати';
   @override
+  String get viewEdit => 'Змінити подання';
+  @override
+  String get viewInsert => 'Подання нотаток';
+  @override
+  String get viewHow => 'Як їх показувати';
+  @override
+  String get viewParts => 'Готові частини';
+  @override
+  String get viewCounts => 'Підрахунки';
+  @override
+  String get viewHintTable =>
+      'Рядок для кожної нотатки, стовпець для кожної властивості';
+  @override
+  String get viewHintCards =>
+      'Картка для кожної нотатки, з її зображенням, якщо воно є';
+  @override
+  String get viewHintColumns =>
+      'Дошка: картка, перенесена в інший стовпець, змінює свою нотатку';
+  @override
+  String get viewHintCounts => 'Скільки нотаток мають кожне значення';
+  @override
+  String get viewHintProgress => 'Написані слова порівняно з метою';
+  @override
+  String get viewHintProjects => 'Проєкти, які є його частиною';
+  @override
+  String get viewHintChapters => 'Розділи з їхніми словами';
+  @override
+  String get viewHintTimeline => 'Те, що відбувається, у порядку подій';
+  @override
+  String get viewHintChecks => 'Що залишилося впорядкувати';
+  @override
+  String get viewWhich => 'Які нотатки';
+  @override
+  String get viewWhichHint =>
+      'Один вид або кілька; без вибору — нотатки всіх видів';
+  @override
+  String get viewAddCondition => 'Додати умову';
+  @override
+  String get viewIs => 'дорівнює';
+  @override
+  String get viewIsNot => 'не дорівнює';
+  @override
+  String get viewHas => 'є';
+  @override
+  String get viewLacks => 'відсутнє';
+  @override
+  String get viewRest => 'Інші слова для пошуку';
+  @override
+  String get viewRestHint =>
+      'Як у полі пошуку: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Де шукати';
+  @override
+  String get viewHere => 'Цей проєкт';
+  @override
+  String get viewEverywhere => 'Уся бібліотека';
+  @override
+  String get viewSees => 'Що показувати з кожної нотатки';
+  @override
+  String get viewSeesHint => 'У такому порядку; перетягніть, щоб перемістити';
+  @override
+  String get viewOrder => 'Групи та порядок';
+  @override
+  String get viewNoGroup => 'Без груп';
+  @override
+  String get viewNoSort => 'Як їх знаходить пошук';
+  @override
+  String get viewMost => 'Щонайбільше';
+  @override
+  String get viewGroupHint =>
+      'Один заголовок, стовпець або підрахунок для кожного значення';
+  @override
+  String get viewShowText => 'Показати текст у нотатці';
+  @override
+  String get viewFix => 'Виправити в редакторі';
+  @override
   String get viewNoProject => 'Ця нотатка не належить до жодного проєкту.';
   @override
   String get projectTypesTitle => 'Типи проєктів';

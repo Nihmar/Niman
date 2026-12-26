@@ -6599,6 +6599,82 @@ final class NorwegianStrings extends Strings {
   @override
   String get overviewCustomise => 'Tilpass';
   @override
+  String get viewEdit => 'Rediger visning';
+  @override
+  String get viewInsert => 'Visning av notatene';
+  @override
+  String get viewHow => 'Hvordan de vises';
+  @override
+  String get viewParts => 'Ferdige deler';
+  @override
+  String get viewCounts => 'Antall';
+  @override
+  String get viewHintTable =>
+      'En rad for hvert notat, en kolonne for hver egenskap';
+  @override
+  String get viewHintCards =>
+      'Et kort for hvert notat, med bildet hvis det har et';
+  @override
+  String get viewHintColumns =>
+      'En tavle: et kort flyttet til en annen kolonne endrer notatet sitt';
+  @override
+  String get viewHintCounts => 'Hvor mange notater som har hver verdi';
+  @override
+  String get viewHintProgress => 'Ordene som er skrevet, mot målet';
+  @override
+  String get viewHintProjects => 'Prosjektene som er en del av det';
+  @override
+  String get viewHintChapters => 'Kapitlene, med ordene sine';
+  @override
+  String get viewHintTimeline => 'Det som skjer, i den rekkefølgen det skjer';
+  @override
+  String get viewHintChecks => 'Det som gjenstår å ordne';
+  @override
+  String get viewWhich => 'Hvilke notater';
+  @override
+  String get viewWhichHint =>
+      'Én type eller flere; uten valg, notater av alle typer';
+  @override
+  String get viewAddCondition => 'Legg til en betingelse';
+  @override
+  String get viewIs => 'er';
+  @override
+  String get viewIsNot => 'er ikke';
+  @override
+  String get viewHas => 'finnes';
+  @override
+  String get viewLacks => 'mangler';
+  @override
+  String get viewRest => 'Andre ord å søke etter';
+  @override
+  String get viewRestHint =>
+      'Som i søkefeltet: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Hvor det skal søkes';
+  @override
+  String get viewHere => 'Dette prosjektet';
+  @override
+  String get viewEverywhere => 'Hele biblioteket';
+  @override
+  String get viewSees => 'Hva som vises av hvert notat';
+  @override
+  String get viewSeesHint => 'I denne rekkefølgen; dra for å flytte';
+  @override
+  String get viewOrder => 'Grupper og sorter';
+  @override
+  String get viewNoGroup => 'Ingen grupper';
+  @override
+  String get viewNoSort => 'Slik søket finner dem';
+  @override
+  String get viewMost => 'Høyst';
+  @override
+  String get viewGroupHint =>
+      'Én overskrift, kolonne eller antall for hver verdi';
+  @override
+  String get viewShowText => 'Vis teksten i notatet';
+  @override
+  String get viewFix => 'Rett med redigeringen';
+  @override
   String get viewNoProject => 'Dette notatet er ikke i et prosjekt.';
   @override
   String get projectTypesTitle => 'Prosjekttyper';

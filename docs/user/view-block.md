@@ -17,6 +17,26 @@ press on the block's head puts it there. It works in any note, with or without
 The note holds the question and never the answer. The block follows your notes as
 they change, drawing it writes nothing, and another tool shows a code block.
 
+## Making one without writing it
+
+**Insert › View of the notes**, in the editor's menu and in the format panel of a
+phone, opens the view editor: you choose, and beside your choices it shows what
+the block finds among your own notes. Its lines are written for you.
+
+- **How to show them**: a table, cards, columns or counts; in a project also its
+  [ready parts](#the-parts-of-a-project). A line under them says what each does.
+- **Which notes**: the kinds there are, and conditions on their properties, all
+  to hold together: *is*, *is not*, *is there*, *is missing*. What a condition
+  cannot say goes in **Other words to look for**, in the language of the search
+  box. **Where to look** is the project, the whole library or a folder.
+- **What to show of each note**: its properties, dragged into the order you want.
+- **Group and order**: by a property, and how many notes at most.
+
+The **pencil** in a block's head opens it again, in the read view and in `live`;
+**Show the text in the note** goes from there to its lines. A block with a line
+that cannot be read has **Fix with the editor**: what can be read is already
+chosen, and the wrong line is there to be said again.
+
 ## What it asks
 
 One `key: value` to a line, every line optional:
@@ -89,7 +109,8 @@ They ask nothing, so they take no `find:`, `fields:`, `group:` or `sort:`. With
 
 A line that cannot be read is shown in the place of the answer, with the line it
 is on and the nearest key when one is close (`field` → `fields`). A block never
-shows half an answer.
+shows half an answer. **Fix with the editor** opens it to
+[choose again](#making-one-without-writing-it).
 
 ## Printing and exporting
 

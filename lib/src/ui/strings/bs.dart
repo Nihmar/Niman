@@ -6678,6 +6678,80 @@ final class BosnianStrings extends Strings {
   @override
   String get overviewCustomise => 'Prilagodi';
   @override
+  String get viewEdit => 'Uredi prikaz';
+  @override
+  String get viewInsert => 'Prikaz bilješki';
+  @override
+  String get viewHow => 'Kako ih prikazati';
+  @override
+  String get viewParts => 'Gotovi dijelovi';
+  @override
+  String get viewCounts => 'Brojevi';
+  @override
+  String get viewHintTable => 'Red za svaku bilješku, kolona za svako svojstvo';
+  @override
+  String get viewHintCards => 'Kartica za svaku bilješku, sa slikom ako je ima';
+  @override
+  String get viewHintColumns =>
+      'Tabla: kartica premještena u drugu kolonu mijenja svoju bilješku';
+  @override
+  String get viewHintCounts => 'Koliko bilješki ima svaku vrijednost';
+  @override
+  String get viewHintProgress => 'Napisane riječi u odnosu na cilj';
+  @override
+  String get viewHintProjects => 'Projekti koji su njegov dio';
+  @override
+  String get viewHintChapters => 'Poglavlja, s njihovim riječima';
+  @override
+  String get viewHintTimeline => 'Šta se događa, redom kojim se događa';
+  @override
+  String get viewHintChecks => 'Šta je ostalo za srediti';
+  @override
+  String get viewWhich => 'Koje bilješke';
+  @override
+  String get viewWhichHint =>
+      'Jedna vrsta ili više; bez izbora, bilješke svih vrsta';
+  @override
+  String get viewAddCondition => 'Dodaj uslov';
+  @override
+  String get viewIs => 'je';
+  @override
+  String get viewIsNot => 'nije';
+  @override
+  String get viewHas => 'postoji';
+  @override
+  String get viewLacks => 'nedostaje';
+  @override
+  String get viewRest => 'Druge riječi za traženje';
+  @override
+  String get viewRestHint =>
+      'Kao u polju za pretragu: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Gdje tražiti';
+  @override
+  String get viewHere => 'Ovaj projekt';
+  @override
+  String get viewEverywhere => 'Cijela biblioteka';
+  @override
+  String get viewSees => 'Šta prikazati od svake bilješke';
+  @override
+  String get viewSeesHint => 'Ovim redom; prevuci da premjestiš';
+  @override
+  String get viewOrder => 'Grupiši i poredaj';
+  @override
+  String get viewNoGroup => 'Bez grupa';
+  @override
+  String get viewNoSort => 'Kako ih pretraga nađe';
+  @override
+  String get viewMost => 'Najviše';
+  @override
+  String get viewGroupHint =>
+      'Jedan naslov, kolona ili broj za svaku vrijednost';
+  @override
+  String get viewShowText => 'Prikaži tekst u bilješci';
+  @override
+  String get viewFix => 'Ispravi u uređivaču';
+  @override
   String get viewNoProject => 'Ova bilješka nije ni u jednom projektu.';
   @override
   String get projectTypesTitle => 'Vrste projekata';

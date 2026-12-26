@@ -6641,6 +6641,81 @@ final class SlovakStrings extends Strings {
   @override
   String get overviewCustomise => 'Prispôsobiť';
   @override
+  String get viewEdit => 'Upraviť pohľad';
+  @override
+  String get viewInsert => 'Pohľad na poznámky';
+  @override
+  String get viewHow => 'Ako ich zobraziť';
+  @override
+  String get viewParts => 'Hotové časti';
+  @override
+  String get viewCounts => 'Počty';
+  @override
+  String get viewHintTable =>
+      'Riadok pre každú poznámku, stĺpec pre každú vlastnosť';
+  @override
+  String get viewHintCards => 'Karta pre každú poznámku, s obrázkom, ak ho má';
+  @override
+  String get viewHintColumns =>
+      'Nástenka: karta presunutá do iného stĺpca zmení svoju poznámku';
+  @override
+  String get viewHintCounts => 'Koľko poznámok má každú hodnotu';
+  @override
+  String get viewHintProgress => 'Napísané slová oproti cieľu';
+  @override
+  String get viewHintProjects => 'Projekty, ktoré sú jeho súčasťou';
+  @override
+  String get viewHintChapters => 'Kapitoly s počtom slov';
+  @override
+  String get viewHintTimeline => 'Čo sa deje, v poradí, v akom sa to deje';
+  @override
+  String get viewHintChecks => 'Čo ostáva doriešiť';
+  @override
+  String get viewWhich => 'Ktoré poznámky';
+  @override
+  String get viewWhichHint =>
+      'Jeden druh alebo viac; bez výberu poznámky všetkých druhov';
+  @override
+  String get viewAddCondition => 'Pridať podmienku';
+  @override
+  String get viewIs => 'je';
+  @override
+  String get viewIsNot => 'nie je';
+  @override
+  String get viewHas => 'existuje';
+  @override
+  String get viewLacks => 'chýba';
+  @override
+  String get viewRest => 'Ďalšie hľadané slová';
+  @override
+  String get viewRestHint =>
+      'Ako vo vyhľadávacom poli: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Kde hľadať';
+  @override
+  String get viewHere => 'Tento projekt';
+  @override
+  String get viewEverywhere => 'Celá knižnica';
+  @override
+  String get viewSees => 'Čo z každej poznámky zobraziť';
+  @override
+  String get viewSeesHint => 'V tomto poradí; potiahnutím presuniete';
+  @override
+  String get viewOrder => 'Zoskupiť a zoradiť';
+  @override
+  String get viewNoGroup => 'Bez skupín';
+  @override
+  String get viewNoSort => 'Ako ich nájde hľadanie';
+  @override
+  String get viewMost => 'Najviac';
+  @override
+  String get viewGroupHint =>
+      'Jeden nadpis, stĺpec alebo počet pre každú hodnotu';
+  @override
+  String get viewShowText => 'Zobraziť text v poznámke';
+  @override
+  String get viewFix => 'Opraviť v editore';
+  @override
   String get viewNoProject => 'Táto poznámka nie je v žiadnom projekte.';
   @override
   String get projectTypesTitle => 'Typy projektov';

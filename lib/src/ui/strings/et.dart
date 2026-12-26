@@ -6546,6 +6546,81 @@ final class EstonianStrings extends Strings {
   @override
   String get overviewCustomise => 'Kohanda';
   @override
+  String get viewEdit => 'Muuda vaadet';
+  @override
+  String get viewInsert => 'Märkmete vaade';
+  @override
+  String get viewHow => 'Kuidas neid näidata';
+  @override
+  String get viewParts => 'Valmis osad';
+  @override
+  String get viewCounts => 'Arvud';
+  @override
+  String get viewHintTable => 'Rida iga märkme, veerg iga omaduse jaoks';
+  @override
+  String get viewHintCards =>
+      'Kaart iga märkme jaoks, pildiga, kui see on olemas';
+  @override
+  String get viewHintColumns =>
+      'Tahvel: teise veergu tõstetud kaart muudab oma märget';
+  @override
+  String get viewHintCounts => 'Mitmel märkmel on iga väärtus';
+  @override
+  String get viewHintProgress => 'Kirjutatud sõnad võrreldes eesmärgiga';
+  @override
+  String get viewHintProjects => 'Projektid, mis on selle osad';
+  @override
+  String get viewHintChapters => 'Peatükid koos sõnade arvuga';
+  @override
+  String get viewHintTimeline =>
+      'Mis juhtub, selles järjekorras, kuidas see juhtub';
+  @override
+  String get viewHintChecks => 'Mis on veel korda seada';
+  @override
+  String get viewWhich => 'Millised märkmed';
+  @override
+  String get viewWhichHint =>
+      'Üks liik või mitu; ilma valikuta igat liiki märkmed';
+  @override
+  String get viewAddCondition => 'Lisa tingimus';
+  @override
+  String get viewIs => 'on';
+  @override
+  String get viewIsNot => 'ei ole';
+  @override
+  String get viewHas => 'on olemas';
+  @override
+  String get viewLacks => 'puudub';
+  @override
+  String get viewRest => 'Muud otsitavad sõnad';
+  @override
+  String get viewRestHint =>
+      'Nagu otsinguväljal: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Kust otsida';
+  @override
+  String get viewHere => 'See projekt';
+  @override
+  String get viewEverywhere => 'Kogu teek';
+  @override
+  String get viewSees => 'Mida igast märkmest näidata';
+  @override
+  String get viewSeesHint => 'Selles järjekorras; lohista, et liigutada';
+  @override
+  String get viewOrder => 'Rühmita ja järjesta';
+  @override
+  String get viewNoGroup => 'Rühmadeta';
+  @override
+  String get viewNoSort => 'Nii, nagu otsing need leiab';
+  @override
+  String get viewMost => 'Kõige rohkem';
+  @override
+  String get viewGroupHint => 'Üks pealkiri, veerg või arv iga väärtuse jaoks';
+  @override
+  String get viewShowText => 'Näita teksti märkmes';
+  @override
+  String get viewFix => 'Paranda redaktoris';
+  @override
   String get viewNoProject => 'See märge ei ole üheski projektis.';
   @override
   String get projectTypesTitle => 'Projektitüübid';

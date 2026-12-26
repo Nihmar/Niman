@@ -6633,6 +6633,80 @@ final class HungarianStrings extends Strings {
   @override
   String get overviewCustomise => 'Testreszabás';
   @override
+  String get viewEdit => 'Nézet szerkesztése';
+  @override
+  String get viewInsert => 'A jegyzetek nézete';
+  @override
+  String get viewHow => 'Hogyan jelenjenek meg';
+  @override
+  String get viewParts => 'Kész részek';
+  @override
+  String get viewCounts => 'Darabszámok';
+  @override
+  String get viewHintTable =>
+      'Egy sor minden jegyzetnek, egy oszlop minden tulajdonságnak';
+  @override
+  String get viewHintCards => 'Egy kártya minden jegyzetnek, a képével, ha van';
+  @override
+  String get viewHintColumns =>
+      'Tábla: a másik oszlopba húzott kártya módosítja a jegyzetét';
+  @override
+  String get viewHintCounts => 'Hány jegyzetnek van meg az egyes értéke';
+  @override
+  String get viewHintProgress => 'A megírt szavak a célhoz képest';
+  @override
+  String get viewHintProjects => 'A hozzá tartozó projektek';
+  @override
+  String get viewHintChapters => 'A fejezetek a szavaikkal';
+  @override
+  String get viewHintTimeline => 'Ami történik, a történések sorrendjében';
+  @override
+  String get viewHintChecks => 'Amit még rendezni kell';
+  @override
+  String get viewWhich => 'Mely jegyzetek';
+  @override
+  String get viewWhichHint =>
+      'Egy vagy több fajta; választás nélkül minden fajta jegyzet';
+  @override
+  String get viewAddCondition => 'Feltétel hozzáadása';
+  @override
+  String get viewIs => 'egyenlő';
+  @override
+  String get viewIsNot => 'nem egyenlő';
+  @override
+  String get viewHas => 'megvan';
+  @override
+  String get viewLacks => 'hiányzik';
+  @override
+  String get viewRest => 'További keresett szavak';
+  @override
+  String get viewRestHint =>
+      'Mint a keresőmezőben: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Hol keressen';
+  @override
+  String get viewHere => 'Ez a projekt';
+  @override
+  String get viewEverywhere => 'Az egész könyvtár';
+  @override
+  String get viewSees => 'Mi látsszon az egyes jegyzetekből';
+  @override
+  String get viewSeesHint => 'Ebben a sorrendben; húzással mozgatható';
+  @override
+  String get viewOrder => 'Csoportosítás és sorrend';
+  @override
+  String get viewNoGroup => 'Nincsenek csoportok';
+  @override
+  String get viewNoSort => 'Ahogy a keresés megtalálja';
+  @override
+  String get viewMost => 'Legfeljebb';
+  @override
+  String get viewGroupHint => 'Egy címsor, oszlop vagy darabszám értékenként';
+  @override
+  String get viewShowText => 'A szöveg megjelenítése a jegyzetben';
+  @override
+  String get viewFix => 'Javítás a szerkesztővel';
+  @override
   String get viewNoProject => 'Ez a jegyzet egyik projektben sincs.';
   @override
   String get projectTypesTitle => 'Projekttípusok';

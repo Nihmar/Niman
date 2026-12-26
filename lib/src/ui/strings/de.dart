@@ -6763,6 +6763,82 @@ final class GermanStrings extends Strings {
   @override
   String get overviewCustomise => 'Anpassen';
   @override
+  String get viewEdit => 'Ansicht bearbeiten';
+  @override
+  String get viewInsert => 'Ansicht der Notizen';
+  @override
+  String get viewHow => 'Wie sie gezeigt werden';
+  @override
+  String get viewParts => 'Fertige Teile';
+  @override
+  String get viewCounts => 'Anzahlen';
+  @override
+  String get viewHintTable => 'Eine Zeile je Notiz, eine Spalte je Eigenschaft';
+  @override
+  String get viewHintCards =>
+      'Eine Karte je Notiz, mit ihrem Bild, wenn sie eines hat';
+  @override
+  String get viewHintColumns =>
+      'Eine Tafel: Eine in eine andere Spalte gezogene Karte ändert ihre Notiz';
+  @override
+  String get viewHintCounts => 'Wie viele Notizen jeden Wert haben';
+  @override
+  String get viewHintProgress =>
+      'Die geschriebenen Wörter im Vergleich zum Ziel';
+  @override
+  String get viewHintProjects => 'Die Projekte, die dazugehören';
+  @override
+  String get viewHintChapters => 'Die Kapitel mit ihren Wörtern';
+  @override
+  String get viewHintTimeline =>
+      'Was geschieht, in der Reihenfolge, in der es geschieht';
+  @override
+  String get viewHintChecks => 'Was noch zu klären ist';
+  @override
+  String get viewWhich => 'Welche Notizen';
+  @override
+  String get viewWhichHint =>
+      'Eine Art oder mehrere; ohne Auswahl Notizen aller Arten';
+  @override
+  String get viewAddCondition => 'Bedingung hinzufügen';
+  @override
+  String get viewIs => 'ist';
+  @override
+  String get viewIsNot => 'ist nicht';
+  @override
+  String get viewHas => 'ist vorhanden';
+  @override
+  String get viewLacks => 'fehlt';
+  @override
+  String get viewRest => 'Weitere Suchwörter';
+  @override
+  String get viewRestHint =>
+      'Wie im Suchfeld: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Wo gesucht wird';
+  @override
+  String get viewHere => 'Dieses Projekt';
+  @override
+  String get viewEverywhere => 'Die ganze Bibliothek';
+  @override
+  String get viewSees => 'Was von jeder Notiz gezeigt wird';
+  @override
+  String get viewSeesHint => 'In dieser Reihenfolge; zum Verschieben ziehen';
+  @override
+  String get viewOrder => 'Gruppieren und ordnen';
+  @override
+  String get viewNoGroup => 'Keine Gruppen';
+  @override
+  String get viewNoSort => 'Wie die Suche sie findet';
+  @override
+  String get viewMost => 'Höchstens';
+  @override
+  String get viewGroupHint => 'Eine Überschrift, Spalte oder Anzahl je Wert';
+  @override
+  String get viewShowText => 'Text in der Notiz zeigen';
+  @override
+  String get viewFix => 'Mit dem Editor beheben';
+  @override
   String get viewNoProject => 'Diese Notiz gehört zu keinem Projekt.';
   @override
   String get projectTypesTitle => 'Projekttypen';

@@ -6744,6 +6744,83 @@ final class PolishStrings extends Strings {
   @override
   String get overviewCustomise => 'Dostosuj';
   @override
+  String get viewEdit => 'Edytuj widok';
+  @override
+  String get viewInsert => 'Widok notatek';
+  @override
+  String get viewHow => 'Jak je pokazać';
+  @override
+  String get viewParts => 'Gotowe części';
+  @override
+  String get viewCounts => 'Liczby';
+  @override
+  String get viewHintTable =>
+      'Wiersz dla każdej notatki, kolumna dla każdej właściwości';
+  @override
+  String get viewHintCards =>
+      'Karta dla każdej notatki, z obrazkiem, jeśli go ma';
+  @override
+  String get viewHintColumns =>
+      'Tablica: karta przeniesiona do innej kolumny zmienia swoją notatkę';
+  @override
+  String get viewHintCounts => 'Ile notatek ma każdą wartość';
+  @override
+  String get viewHintProgress => 'Napisane słowa w porównaniu z celem';
+  @override
+  String get viewHintProjects => 'Projekty, które są jego częścią';
+  @override
+  String get viewHintChapters => 'Rozdziały z liczbą słów';
+  @override
+  String get viewHintTimeline =>
+      'Co się dzieje, w kolejności, w jakiej się dzieje';
+  @override
+  String get viewHintChecks => 'Co zostało do uporządkowania';
+  @override
+  String get viewWhich => 'Które notatki';
+  @override
+  String get viewWhichHint =>
+      'Jeden rodzaj lub więcej; bez wyboru notatki każdego rodzaju';
+  @override
+  String get viewAddCondition => 'Dodaj warunek';
+  @override
+  String get viewIs => 'jest';
+  @override
+  String get viewIsNot => 'nie jest';
+  @override
+  String get viewHas => 'istnieje';
+  @override
+  String get viewLacks => 'brakuje';
+  @override
+  String get viewRest => 'Inne szukane słowa';
+  @override
+  String get viewRestHint =>
+      'Jak w polu wyszukiwania: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Gdzie szukać';
+  @override
+  String get viewHere => 'Ten projekt';
+  @override
+  String get viewEverywhere => 'Cała biblioteka';
+  @override
+  String get viewSees => 'Co pokazać z każdej notatki';
+  @override
+  String get viewSeesHint => 'W tej kolejności; przeciągnij, aby przenieść';
+  @override
+  String get viewOrder => 'Grupuj i sortuj';
+  @override
+  String get viewNoGroup => 'Bez grup';
+  @override
+  String get viewNoSort => 'Tak, jak znajduje je wyszukiwanie';
+  @override
+  String get viewMost => 'Najwyżej';
+  @override
+  String get viewGroupHint =>
+      'Jeden nagłówek, kolumna lub liczba dla każdej wartości';
+  @override
+  String get viewShowText => 'Pokaż tekst w notatce';
+  @override
+  String get viewFix => 'Popraw w edytorze';
+  @override
   String get viewNoProject => 'Ta notatka nie należy do żadnego projektu.';
   @override
   String get projectTypesTitle => 'Typy projektów';

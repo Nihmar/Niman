@@ -6650,6 +6650,83 @@ final class SwedishStrings extends Strings {
   @override
   String get overviewCustomise => 'Anpassa';
   @override
+  String get viewEdit => 'Redigera vy';
+  @override
+  String get viewInsert => 'Vy över anteckningarna';
+  @override
+  String get viewHow => 'Hur de visas';
+  @override
+  String get viewParts => 'Färdiga delar';
+  @override
+  String get viewCounts => 'Antal';
+  @override
+  String get viewHintTable =>
+      'En rad för varje anteckning, en kolumn för varje egenskap';
+  @override
+  String get viewHintCards =>
+      'Ett kort för varje anteckning, med dess bild om den har en';
+  @override
+  String get viewHintColumns =>
+      'En tavla: ett kort som flyttas till en annan kolumn ändrar sin '
+      'anteckning';
+  @override
+  String get viewHintCounts => 'Hur många anteckningar som har varje värde';
+  @override
+  String get viewHintProgress => 'De skrivna orden, mot målet';
+  @override
+  String get viewHintProjects => 'Projekten som är en del av det';
+  @override
+  String get viewHintChapters => 'Kapitlen, med sina ord';
+  @override
+  String get viewHintTimeline => 'Det som händer, i den ordning det händer';
+  @override
+  String get viewHintChecks => 'Det som återstår att reda ut';
+  @override
+  String get viewWhich => 'Vilka anteckningar';
+  @override
+  String get viewWhichHint =>
+      'En sort eller flera; utan val, anteckningar av alla sorter';
+  @override
+  String get viewAddCondition => 'Lägg till ett villkor';
+  @override
+  String get viewIs => 'är';
+  @override
+  String get viewIsNot => 'är inte';
+  @override
+  String get viewHas => 'finns';
+  @override
+  String get viewLacks => 'saknas';
+  @override
+  String get viewRest => 'Andra ord att söka efter';
+  @override
+  String get viewRestHint =>
+      'Som i sökrutan: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Var det ska sökas';
+  @override
+  String get viewHere => 'Det här projektet';
+  @override
+  String get viewEverywhere => 'Hela biblioteket';
+  @override
+  String get viewSees => 'Vad som visas av varje anteckning';
+  @override
+  String get viewSeesHint => 'I den här ordningen; dra för att flytta';
+  @override
+  String get viewOrder => 'Gruppera och ordna';
+  @override
+  String get viewNoGroup => 'Inga grupper';
+  @override
+  String get viewNoSort => 'Som sökningen hittar dem';
+  @override
+  String get viewMost => 'Högst';
+  @override
+  String get viewGroupHint =>
+      'En rubrik, kolumn eller ett antal för varje värde';
+  @override
+  String get viewShowText => 'Visa texten i anteckningen';
+  @override
+  String get viewFix => 'Rätta med redigeraren';
+  @override
   String get viewNoProject => 'Den här anteckningen är inte i något projekt.';
   @override
   String get projectTypesTitle => 'Projekttyper';

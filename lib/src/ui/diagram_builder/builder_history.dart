@@ -1,8 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
-import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/strings.dart';
+
+/// What can go back a step, and on again.
+abstract interface class EditHistory implements Listenable {
+  /// Whether there is an edit to undo.
+  bool get canUndo;
+
+  /// Whether there is an undone edit to put back.
+  bool get canRedo;
+
+  /// Puts back what was before the last step.
+  void undo();
+
+  /// Puts back the last step undone.
+  void redo();
+}
 
 /// Undo and redo over the builder (#1583): the keys of a text field, taken
 /// for the whole draft wherever the focus is.
@@ -15,7 +29,7 @@ final class BuilderHistoryKeys extends StatelessWidget {
   const new({required this.controller, required this.child, super.key});
 
   /// What is being built.
-  final DiagramBuilderController controller;
+  final EditHistory controller;
 
   /// The builder.
   final Widget child;
@@ -49,7 +63,7 @@ final class BuilderHistoryButtons extends StatelessWidget {
   const new({required this.controller, super.key});
 
   /// What is being built.
-  final DiagramBuilderController controller;
+  final EditHistory controller;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(

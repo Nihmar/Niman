@@ -37,6 +37,7 @@ ContextMenuPart editorMenu({
   required void Function(MenuCommand command, {int context}) run,
   required VoidCallback onFootnote,
   required VoidCallback onDiagram,
+  VoidCallback? onView,
   VoidCallback? onImage,
   VoidCallback? onEditDiagram,
   VoidCallback? onPasteMarkdown,
@@ -330,6 +331,13 @@ ContextMenuPart editorMenu({
               icon: ToolbarItem.diagram.icon,
               onPressed: onDiagram,
             ),
+            if (onView != null)
+              ContextMenuAction(
+                id: 'menu-view',
+                label: ToolbarItem.view.label,
+                icon: ToolbarItem.view.icon,
+                onPressed: onView,
+              ),
             if (onInsertTemplate != null)
               ContextMenuAction(
                 id: 'menu-insert-template',

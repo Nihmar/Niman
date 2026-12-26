@@ -6529,6 +6529,80 @@ final class HindiStrings extends Strings {
   @override
   String get overviewCustomise => 'अपने अनुसार बनाएँ';
   @override
+  String get viewEdit => 'दृश्य संपादित करें';
+  @override
+  String get viewInsert => 'नोट्स का दृश्य';
+  @override
+  String get viewHow => 'इन्हें कैसे दिखाएँ';
+  @override
+  String get viewParts => 'तैयार हिस्से';
+  @override
+  String get viewCounts => 'गिनती';
+  @override
+  String get viewHintTable =>
+      'हर नोट के लिए एक पंक्ति, हर प्रॉपर्टी के लिए एक कॉलम';
+  @override
+  String get viewHintCards => 'हर नोट के लिए एक कार्ड, तस्वीर हो तो उसके साथ';
+  @override
+  String get viewHintColumns =>
+      'एक बोर्ड: दूसरे कॉलम में ले जाया गया कार्ड अपना नोट बदलता है';
+  @override
+  String get viewHintCounts => 'हर मान कितने नोट्स में है';
+  @override
+  String get viewHintProgress => 'लक्ष्य के मुकाबले लिखे गए शब्द';
+  @override
+  String get viewHintProjects => 'जो प्रोजेक्ट इसका हिस्सा हैं';
+  @override
+  String get viewHintChapters => 'अध्याय, अपने शब्दों के साथ';
+  @override
+  String get viewHintTimeline => 'जो होता है, उसी क्रम में';
+  @override
+  String get viewHintChecks => 'जो अभी ठीक करना बाकी है';
+  @override
+  String get viewWhich => 'कौन से नोट';
+  @override
+  String get viewWhichHint =>
+      'एक या अधिक प्रकार; कोई न चुनें तो हर प्रकार के नोट';
+  @override
+  String get viewAddCondition => 'शर्त जोड़ें';
+  @override
+  String get viewIs => 'है';
+  @override
+  String get viewIsNot => 'नहीं है';
+  @override
+  String get viewHas => 'मौजूद है';
+  @override
+  String get viewLacks => 'नहीं दिया है';
+  @override
+  String get viewRest => 'खोजने के लिए अन्य शब्द';
+  @override
+  String get viewRestHint =>
+      'जैसे खोज बॉक्स में: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'कहाँ खोजें';
+  @override
+  String get viewHere => 'यह प्रोजेक्ट';
+  @override
+  String get viewEverywhere => 'पूरी लाइब्रेरी';
+  @override
+  String get viewSees => 'हर नोट का क्या दिखाएँ';
+  @override
+  String get viewSeesHint => 'इसी क्रम में; जगह बदलने के लिए खींचें';
+  @override
+  String get viewOrder => 'समूह और क्रम';
+  @override
+  String get viewNoGroup => 'कोई समूह नहीं';
+  @override
+  String get viewNoSort => 'जैसे खोज में मिलें';
+  @override
+  String get viewMost => 'अधिकतम';
+  @override
+  String get viewGroupHint => 'हर मान के लिए एक शीर्षक, कॉलम या गिनती';
+  @override
+  String get viewShowText => 'नोट में टेक्स्ट दिखाएँ';
+  @override
+  String get viewFix => 'एडिटर से ठीक करें';
+  @override
   String get viewNoProject => 'यह नोट किसी प्रोजेक्ट में नहीं है।';
   @override
   String get projectTypesTitle => 'प्रोजेक्ट के प्रकार';

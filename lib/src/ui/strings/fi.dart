@@ -6653,6 +6653,81 @@ final class FinnishStrings extends Strings {
   @override
   String get overviewCustomise => 'Mukauta';
   @override
+  String get viewEdit => 'Muokkaa näkymää';
+  @override
+  String get viewInsert => 'Muistiinpanojen näkymä';
+  @override
+  String get viewHow => 'Miten ne näytetään';
+  @override
+  String get viewParts => 'Valmiit osat';
+  @override
+  String get viewCounts => 'Määrät';
+  @override
+  String get viewHintTable =>
+      'Rivi jokaiselle muistiinpanolle, sarake jokaiselle ominaisuudelle';
+  @override
+  String get viewHintCards =>
+      'Kortti jokaiselle muistiinpanolle, kuvan kera jos sillä on sellainen';
+  @override
+  String get viewHintColumns =>
+      'Taulu: toiseen sarakkeeseen siirretty kortti muuttaa muistiinpanoaan';
+  @override
+  String get viewHintCounts => 'Kuinka monella muistiinpanolla on kukin arvo';
+  @override
+  String get viewHintProgress => 'Kirjoitetut sanat verrattuna tavoitteeseen';
+  @override
+  String get viewHintProjects => 'Projektit, jotka ovat sen osia';
+  @override
+  String get viewHintChapters => 'Luvut sanamäärineen';
+  @override
+  String get viewHintTimeline => 'Mitä tapahtuu, tapahtumajärjestyksessä';
+  @override
+  String get viewHintChecks => 'Mitä on vielä selvitettävä';
+  @override
+  String get viewWhich => 'Mitkä muistiinpanot';
+  @override
+  String get viewWhichHint =>
+      'Yksi laji tai useampi; ilman valintaa kaikki lajit';
+  @override
+  String get viewAddCondition => 'Lisää ehto';
+  @override
+  String get viewIs => 'on';
+  @override
+  String get viewIsNot => 'ei ole';
+  @override
+  String get viewHas => 'on olemassa';
+  @override
+  String get viewLacks => 'puuttuu';
+  @override
+  String get viewRest => 'Muut haettavat sanat';
+  @override
+  String get viewRestHint =>
+      'Kuten hakukentässä: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Mistä haetaan';
+  @override
+  String get viewHere => 'Tämä projekti';
+  @override
+  String get viewEverywhere => 'Koko kirjasto';
+  @override
+  String get viewSees => 'Mitä kustakin muistiinpanosta näytetään';
+  @override
+  String get viewSeesHint => 'Tässä järjestyksessä; siirrä vetämällä';
+  @override
+  String get viewOrder => 'Ryhmittely ja järjestys';
+  @override
+  String get viewNoGroup => 'Ei ryhmiä';
+  @override
+  String get viewNoSort => 'Kuten haku ne löytää';
+  @override
+  String get viewMost => 'Enintään';
+  @override
+  String get viewGroupHint => 'Yksi otsikko, sarake tai määrä kullekin arvolle';
+  @override
+  String get viewShowText => 'Näytä teksti muistiinpanossa';
+  @override
+  String get viewFix => 'Korjaa muokkaimella';
+  @override
   String get viewNoProject => 'Tämä muistiinpano ei ole missään projektissa.';
   @override
   String get projectTypesTitle => 'Projektityypit';

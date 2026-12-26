@@ -5934,6 +5934,76 @@ final class ChineseStrings extends Strings {
   @override
   String get overviewCustomise => '自定义';
   @override
+  String get viewEdit => '编辑视图';
+  @override
+  String get viewInsert => '笔记视图';
+  @override
+  String get viewHow => '如何显示';
+  @override
+  String get viewParts => '现成部分';
+  @override
+  String get viewCounts => '计数';
+  @override
+  String get viewHintTable => '每条笔记一行，每个属性一列';
+  @override
+  String get viewHintCards => '每条笔记一张卡片，有图片时显示图片';
+  @override
+  String get viewHintColumns => '看板：把卡片移到另一列会修改它的笔记';
+  @override
+  String get viewHintCounts => '每个值有多少条笔记';
+  @override
+  String get viewHintProgress => '已写字数与目标的对比';
+  @override
+  String get viewHintProjects => '属于它的项目';
+  @override
+  String get viewHintChapters => '各章及其字数';
+  @override
+  String get viewHintTimeline => '按发生顺序列出发生的事';
+  @override
+  String get viewHintChecks => '还需要整理的内容';
+  @override
+  String get viewWhich => '哪些笔记';
+  @override
+  String get viewWhichHint => '一个或多个种类；不选则为所有种类的笔记';
+  @override
+  String get viewAddCondition => '添加条件';
+  @override
+  String get viewIs => '是';
+  @override
+  String get viewIsNot => '不是';
+  @override
+  String get viewHas => '存在';
+  @override
+  String get viewLacks => '缺少';
+  @override
+  String get viewRest => '其他要搜索的词';
+  @override
+  String get viewRestHint => '与搜索框写法相同：#tag、modified:2026-11、rating:>=4';
+  @override
+  String get viewWhere => '在哪里查找';
+  @override
+  String get viewHere => '此项目';
+  @override
+  String get viewEverywhere => '整个资料库';
+  @override
+  String get viewSees => '显示每条笔记的哪些内容';
+  @override
+  String get viewSeesHint => '按此顺序；拖动可移动';
+  @override
+  String get viewOrder => '分组和排序';
+  @override
+  String get viewNoGroup => '不分组';
+  @override
+  String get viewNoSort => '按搜索找到的顺序';
+  @override
+  String get viewMost => '最多';
+  @override
+  String get viewGroupHint => '每个值一个标题、一列或一个计数';
+  @override
+  String get viewShowText => '在笔记中显示文本';
+  @override
+  String get viewFix => '用编辑器修正';
+  @override
   String get viewNoProject => '这篇笔记不在任何项目中。';
   @override
   String get projectTypesTitle => '项目类型';

@@ -6826,6 +6826,84 @@ final class GreekStrings extends Strings {
   @override
   String get overviewCustomise => 'Προσαρμογή';
   @override
+  String get viewEdit => 'Επεξεργασία προβολής';
+  @override
+  String get viewInsert => 'Προβολή των σημειώσεων';
+  @override
+  String get viewHow => 'Πώς να εμφανίζονται';
+  @override
+  String get viewParts => 'Έτοιμα μέρη';
+  @override
+  String get viewCounts => 'Μετρήσεις';
+  @override
+  String get viewHintTable =>
+      'Μια γραμμή για κάθε σημείωση, μια στήλη για κάθε ιδιότητα';
+  @override
+  String get viewHintCards =>
+      'Μια κάρτα για κάθε σημείωση, με την εικόνα της αν έχει';
+  @override
+  String get viewHintColumns =>
+      'Ένας πίνακας: μια κάρτα που μετακινείται σε άλλη στήλη αλλάζει τη '
+      'σημείωσή της';
+  @override
+  String get viewHintCounts => 'Πόσες σημειώσεις έχουν κάθε τιμή';
+  @override
+  String get viewHintProgress =>
+      'Οι λέξεις που γράφτηκαν, σε σχέση με τον στόχο';
+  @override
+  String get viewHintProjects => 'Τα έργα που αποτελούν μέρος του';
+  @override
+  String get viewHintChapters => 'Τα κεφάλαια, με τις λέξεις τους';
+  @override
+  String get viewHintTimeline => 'Τι συμβαίνει, με τη σειρά που συμβαίνει';
+  @override
+  String get viewHintChecks => 'Τι μένει να τακτοποιηθεί';
+  @override
+  String get viewWhich => 'Ποιες σημειώσεις';
+  @override
+  String get viewWhichHint =>
+      'Ένα είδος ή περισσότερα· με κανένα, σημειώσεις κάθε είδους';
+  @override
+  String get viewAddCondition => 'Προσθήκη συνθήκης';
+  @override
+  String get viewIs => 'είναι';
+  @override
+  String get viewIsNot => 'δεν είναι';
+  @override
+  String get viewHas => 'υπάρχει';
+  @override
+  String get viewLacks => 'λείπει';
+  @override
+  String get viewRest => 'Άλλες λέξεις για αναζήτηση';
+  @override
+  String get viewRestHint =>
+      'Όπως στο πλαίσιο αναζήτησης: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Πού να γίνει η αναζήτηση';
+  @override
+  String get viewHere => 'Αυτό το έργο';
+  @override
+  String get viewEverywhere => 'Όλη η βιβλιοθήκη';
+  @override
+  String get viewSees => 'Τι να εμφανίζεται από κάθε σημείωση';
+  @override
+  String get viewSeesHint => 'Με αυτή τη σειρά· σύρετε για μετακίνηση';
+  @override
+  String get viewOrder => 'Ομαδοποίηση και σειρά';
+  @override
+  String get viewNoGroup => 'Χωρίς ομάδες';
+  @override
+  String get viewNoSort => 'Όπως τις βρίσκει η αναζήτηση';
+  @override
+  String get viewMost => 'Το πολύ';
+  @override
+  String get viewGroupHint =>
+      'Ένας τίτλος, μια στήλη ή μια μέτρηση για κάθε τιμή';
+  @override
+  String get viewShowText => 'Εμφάνιση του κειμένου στη σημείωση';
+  @override
+  String get viewFix => 'Διόρθωση με τον επεξεργαστή';
+  @override
   String get viewNoProject => 'Αυτή η σημείωση δεν ανήκει σε κανένα έργο.';
   @override
   String get projectTypesTitle => 'Τύποι έργων';

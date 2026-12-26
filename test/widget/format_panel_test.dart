@@ -435,6 +435,7 @@ void main() {
       ToolbarItem.table,
       ToolbarItem.columns,
       ToolbarItem.diagram,
+      ToolbarItem.view,
       ToolbarItem.eisenhower,
       ToolbarItem.code,
       ToolbarItem.mathBlock,
@@ -486,28 +487,28 @@ void main() {
     expect(_surface(tester).selection.extent, 3);
   });
 
-  testWidgets(
-    'the Insert tab holds its eleven tiles, and a block insert runs',
-    (tester) async {
-      _recordTextInput();
-      await _pump(tester, inset: 300);
-      await _openPanel(tester);
-      await _tab(tester, FormatPanelTab.insert);
-      for (final item in FormatPanelTab.insert.items) {
-        expect(
-          find.byKey(Key('format-panel-${item.id}')),
-          findsOne,
-          reason: item.id,
-        );
-      }
+  testWidgets('the Insert tab holds its tiles, and a block insert runs', (
+    tester,
+  ) async {
+    _recordTextInput();
+    await _pump(tester, inset: 300);
+    await _openPanel(tester);
+    await _tab(tester, FormatPanelTab.insert);
+    for (final item in FormatPanelTab.insert.items) {
+      expect(
+        find.byKey(Key('format-panel-${item.id}')),
+        // There is no library here to make a view of.
+        item == ToolbarItem.view ? findsNothing : findsOne,
+        reason: item.id,
+      );
+    }
 
-      await tester.tap(find.byKey(const Key('format-panel-rule')));
-      await tester.pump();
+    await tester.tap(find.byKey(const Key('format-panel-rule')));
+    await tester.pump();
 
-      expect(_surface(tester).widget.buffer.text, contains('---'));
-      expect(_panel(tester).isOpen, isTrue);
-    },
-  );
+    expect(_surface(tester).widget.buffer.text, contains('---'));
+    expect(_panel(tester).isOpen, isTrue);
+  });
 
   testWidgets("the heading strip lights the caret's level, and a tap sets "
       'it', (tester) async {
@@ -575,6 +576,7 @@ void main() {
       );
       expect(scrollable.position.maxScrollExtent, 0, reason: tab.name);
       for (final item in tab.controls) {
+        if (item == ToolbarItem.view) continue;
         expect(
           tester.getRect(find.byKey(Key('format-panel-${item.id}'))).bottom,
           lessThanOrEqualTo(

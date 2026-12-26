@@ -11,6 +11,7 @@ final class TodoBlockHead extends StatelessWidget {
     required this.text,
     this.icon = Icons.checklist_outlined,
     this.onTap,
+    this.trailing,
     super.key,
   });
 
@@ -22,6 +23,9 @@ final class TodoBlockHead extends StatelessWidget {
 
   /// Shows the source; null where there is none.
   final VoidCallback? onTap;
+
+  /// What stands at its end, or null.
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +45,7 @@ final class TodoBlockHead extends StatelessWidget {
           children: [
             Icon(icon, size: 16, color: scheme.outline),
             const SizedBox(width: 8),
-            Flexible(
+            Expanded(
               child: Text.rich(
                 TextSpan(
                   children: [
@@ -60,6 +64,7 @@ final class TodoBlockHead extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
+            ?trailing,
           ],
         ),
       ),

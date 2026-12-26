@@ -76,6 +76,7 @@ final class NoteEditCommands {
     required this.mindMap,
     required this.diagram,
     required this.diagramEdit,
+    required this.insertView,
     this.lookUpAction,
     this.pastesPlain = _never,
     this.insertTemplate = _noTemplate,
@@ -167,6 +168,10 @@ final class NoteEditCommands {
   /// (#1415).
   final NoteDiagramEdit diagramEdit;
 
+  /// The view command: a `view` block made in its editor (#1599); null where
+  /// there is no library to look in.
+  final VoidCallback? Function() insertView;
+
   /// Whether the library converts HTML on every paste, which makes the
   /// menu's Paste as Markdown paste the plain text (#1397).
   final bool Function() pastesPlain;
@@ -206,6 +211,7 @@ final class NoteEditCommands {
       ),
       ToolbarItem.columns: insertColumnsAtCaret,
       ToolbarItem.diagram: () => unawaited(diagram.open()),
+      ToolbarItem.view: ?insertView(),
       ToolbarItem.eisenhower: insertEisenhowerMatrixAtCaret,
       ToolbarItem.mathBlock: () =>
           _insertBlockAt(const [r'$$', '', r'$$'], caret: (line: 1, column: 0)),
@@ -351,6 +357,7 @@ final class NoteEditCommands {
       onImage: libraryRoot() == null ? null : insertImage,
       onFootnote: _insertFootnote,
       onDiagram: () => unawaited(diagram.open()),
+      onView: insertView(),
       onEditDiagram: diagramEdit.caretInDiagram
           ? () => unawaited(diagramEdit.editAtCaret())
           : null,

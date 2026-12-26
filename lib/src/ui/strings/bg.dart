@@ -6644,6 +6644,80 @@ final class BulgarianStrings extends Strings {
   @override
   String get overviewCustomise => 'Персонализиране';
   @override
+  String get viewEdit => 'Редактиране на изгледа';
+  @override
+  String get viewInsert => 'Изглед на бележките';
+  @override
+  String get viewHow => 'Как да се показват';
+  @override
+  String get viewParts => 'Готови части';
+  @override
+  String get viewCounts => 'Броения';
+  @override
+  String get viewHintTable => 'Ред за всяка бележка, колона за всяко свойство';
+  @override
+  String get viewHintCards => 'Карта за всяка бележка, с картината ѝ, ако има';
+  @override
+  String get viewHintColumns =>
+      'Дъска: карта, преместена в друга колона, променя бележката си';
+  @override
+  String get viewHintCounts => 'Колко бележки имат всяка стойност';
+  @override
+  String get viewHintProgress => 'Написаните думи спрямо целта';
+  @override
+  String get viewHintProjects => 'Проектите, които са част от него';
+  @override
+  String get viewHintChapters => 'Главите с думите им';
+  @override
+  String get viewHintTimeline => 'Какво се случва, в реда, в който се случва';
+  @override
+  String get viewHintChecks => 'Какво остава за оправяне';
+  @override
+  String get viewWhich => 'Кои бележки';
+  @override
+  String get viewWhichHint =>
+      'Един вид или повече; без избор — бележки от всеки вид';
+  @override
+  String get viewAddCondition => 'Добавяне на условие';
+  @override
+  String get viewIs => 'е';
+  @override
+  String get viewIsNot => 'не е';
+  @override
+  String get viewHas => 'има го';
+  @override
+  String get viewLacks => 'липсва';
+  @override
+  String get viewRest => 'Други думи за търсене';
+  @override
+  String get viewRestHint =>
+      'Както в полето за търсене: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Къде да се търси';
+  @override
+  String get viewHere => 'Този проект';
+  @override
+  String get viewEverywhere => 'Цялата библиотека';
+  @override
+  String get viewSees => 'Какво да се показва от всяка бележка';
+  @override
+  String get viewSeesHint => 'В този ред; плъзнете, за да преместите';
+  @override
+  String get viewOrder => 'Групиране и подреждане';
+  @override
+  String get viewNoGroup => 'Без групи';
+  @override
+  String get viewNoSort => 'Както ги намира търсенето';
+  @override
+  String get viewMost => 'Най-много';
+  @override
+  String get viewGroupHint =>
+      'Едно заглавие, колона или броене за всяка стойност';
+  @override
+  String get viewShowText => 'Показване на текста в бележката';
+  @override
+  String get viewFix => 'Поправяне с редактора';
+  @override
   String get viewNoProject => 'Тази бележка не е в никой проект.';
   @override
   String get projectTypesTitle => 'Видове проекти';

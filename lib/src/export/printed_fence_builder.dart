@@ -41,6 +41,7 @@ final class PrintedFenceBuilder implements FenceBuilder {
     required String source,
     required MarkdownTheme theme,
     void Function(int line)? onTapSource,
+    int? fenceLine,
   }) => switch (fences[fenceKey(fenceSource(language, source))]) {
     final PrintedTodoBlock block => _box(
       theme,

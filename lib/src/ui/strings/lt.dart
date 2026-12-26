@@ -6687,6 +6687,82 @@ final class LithuanianStrings extends Strings {
   @override
   String get overviewCustomise => 'Tinkinti';
   @override
+  String get viewEdit => 'Redaguoti rodinį';
+  @override
+  String get viewInsert => 'Užrašų rodinys';
+  @override
+  String get viewHow => 'Kaip juos rodyti';
+  @override
+  String get viewParts => 'Paruoštos dalys';
+  @override
+  String get viewCounts => 'Kiekiai';
+  @override
+  String get viewHintTable =>
+      'Eilutė kiekvienam užrašui, stulpelis kiekvienai savybei';
+  @override
+  String get viewHintCards =>
+      'Kortelė kiekvienam užrašui, su jo paveikslėliu, jei yra';
+  @override
+  String get viewHintColumns =>
+      'Lenta: į kitą stulpelį perkelta kortelė pakeičia savo užrašą';
+  @override
+  String get viewHintCounts => 'Kiek užrašų turi kiekvieną reikšmę';
+  @override
+  String get viewHintProgress => 'Parašyti žodžiai, palyginti su tikslu';
+  @override
+  String get viewHintProjects => 'Projektai, kurie yra jo dalis';
+  @override
+  String get viewHintChapters => 'Skyriai su jų žodžiais';
+  @override
+  String get viewHintTimeline => 'Kas vyksta, ta tvarka, kuria vyksta';
+  @override
+  String get viewHintChecks => 'Ką dar reikia sutvarkyti';
+  @override
+  String get viewWhich => 'Kurie užrašai';
+  @override
+  String get viewWhichHint =>
+      'Viena rūšis ar daugiau; nepasirinkus – visų rūšių užrašai';
+  @override
+  String get viewAddCondition => 'Pridėti sąlygą';
+  @override
+  String get viewIs => 'yra';
+  @override
+  String get viewIsNot => 'nėra';
+  @override
+  String get viewHas => 'užpildyta';
+  @override
+  String get viewLacks => 'trūksta';
+  @override
+  String get viewRest => 'Kiti ieškomi žodžiai';
+  @override
+  String get viewRestHint =>
+      'Kaip paieškos laukelyje: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Kur ieškoti';
+  @override
+  String get viewHere => 'Šis projektas';
+  @override
+  String get viewEverywhere => 'Visa biblioteka';
+  @override
+  String get viewSees => 'Ką rodyti iš kiekvieno užrašo';
+  @override
+  String get viewSeesHint => 'Šia tvarka; vilkite, kad perkeltumėte';
+  @override
+  String get viewOrder => 'Grupuoti ir rikiuoti';
+  @override
+  String get viewNoGroup => 'Be grupių';
+  @override
+  String get viewNoSort => 'Kaip juos randa paieška';
+  @override
+  String get viewMost => 'Daugiausia';
+  @override
+  String get viewGroupHint =>
+      'Viena antraštė, stulpelis ar kiekis kiekvienai reikšmei';
+  @override
+  String get viewShowText => 'Rodyti tekstą užraše';
+  @override
+  String get viewFix => 'Taisyti rengyklėje';
+  @override
   String get viewNoProject => 'Šis užrašas nėra jokiame projekte.';
   @override
   String get projectTypesTitle => 'Projektų tipai';

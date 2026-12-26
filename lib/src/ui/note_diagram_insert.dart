@@ -79,7 +79,7 @@ final class NoteDiagramInsert {
     if (body != null && canInsert()) {
       surface()?.applyLineCommand(
         (text, selection) =>
-            insertDiagramFence(text: text, selection: selection, body: body),
+            insertDrawnFence(text: text, selection: selection, body: body),
         context: 1,
       );
     }

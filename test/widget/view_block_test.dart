@@ -18,10 +18,12 @@ import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_query_store.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/views/editor/view_editor.dart';
 import 'package:niman/src/ui/views/note_view_blocks.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/indexed_library.dart';
+import '../fakes/shell_harness.dart';
 
 String _note(String body) => 'Intro\n\n```view\n$body\n```\n\nTail\n';
 
@@ -235,5 +237,125 @@ void main() {
     expect(key('view-row-Tides/Fog.md'), findsNothing);
     expect(find.textContaining(body, findRichText: true), findsOneWidget);
     expect(buffer.text, _note(body));
+  });
+
+  group('its editor', () {
+    late String? made;
+    late int asText;
+
+    /// Opens it on [source] over a window of [size].
+    Future<void> open(
+      WidgetTester tester,
+      String? source, {
+      Size size = const Size(1200, 900),
+    }) async {
+      setSurfaceSize(tester, size);
+      (made, asText) = ('nothing', 0);
+      await pump(
+        tester,
+        (_) => Builder(
+          builder: (context) => TextButton(
+            onPressed: () async => made = await showViewEditor(
+              context,
+              sheets: sheets,
+              notePath: 'Tides/Tides.md',
+              source: source,
+              onShowText: source == null ? null : () => asText++,
+            ),
+            child: const Text('open'),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> tap(WidgetTester tester, String name) async {
+      await tester.ensureVisible(key(name));
+      await tester.pumpAndSettle();
+      await tester.tap(key(name));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('makes a block, and shows it meanwhile', (tester) async {
+      await open(tester, null);
+      expect(find.text(AppStrings.viewInsert), findsOneWidget);
+      await tap(tester, 'view-kind-scene');
+      expect(key('view-row-Tides/Fog.md'), findsOneWidget);
+      expect(key('view-row-Tides/Tides.md'), findsNothing);
+
+      // A condition with nothing to compare with yet asks nothing.
+      await tap(tester, 'view-condition-add');
+      await tap(tester, 'view-condition-0-key');
+      await tap(tester, 'view-condition-key-status');
+      await tap(tester, 'view-condition-0-test');
+      await tap(tester, 'view-condition-test-equals');
+      expect(key('view-row-Tides/Fog.md'), findsOneWidget);
+      await tap(tester, 'view-condition-0-value');
+      await tap(tester, 'view-condition-value-${AppStrings.novelIdea}');
+      expect(key('view-row-Tides/Fog.md'), findsNothing);
+      expect(key('view-row-Tides/Salt.md'), findsOneWidget);
+
+      await tap(tester, 'view-field-add');
+      await tap(tester, 'view-field-add-when');
+      expect(find.text('August 17, 312'), findsOneWidget);
+      await tap(tester, 'view-show-cards');
+      expect(key('view-card-Tides/Salt.md'), findsOneWidget);
+      expect(find.text(AppStrings.viewHintCards), findsOneWidget);
+
+      await tap(tester, 'view-sort');
+      await tap(tester, 'view-sort-when');
+      await tap(tester, 'view-sort-down');
+      await tap(tester, 'view-limit');
+      await tap(tester, 'view-limit-8');
+      // A step goes back, and on again.
+      await tap(tester, 'builder-undo');
+      await tap(tester, 'builder-redo');
+      await tap(tester, 'view-editor-save');
+      expect(
+        made,
+        'find: type:scene status:${AppStrings.novelIdea}\nshow: cards\n'
+        'fields: title, when\nsort: -when\nlimit: 8',
+      );
+    });
+
+    testWidgets('opens one with a wrong line, to say it again', (tester) async {
+      await open(tester, 'find: type:scene fog\nfeilds: when\nsort: when');
+      expect(key('todo-block-error-2'), findsOneWidget);
+      expect(
+        tester.widget<TextField>(key('view-rest')).controller!.text,
+        'fog',
+      );
+      await tap(tester, 'view-field-add');
+      await tap(tester, 'view-field-add-when');
+      await tap(tester, 'view-field-remove-title');
+      await tap(tester, 'view-editor-save');
+      expect(made, 'find: type:scene fog\nfields: when\nsort: when');
+    });
+
+    testWidgets('is a page on a phone, and asks before it gives up', (
+      tester,
+    ) async {
+      await open(tester, 'show: checks', size: const Size(400, 800));
+      expect(key('view-editor-dialog'), findsNothing);
+      expect(key('view-kind-scene'), findsNothing);
+      await tap(tester, 'view-editor-text');
+      expect((made, asText), (null, 1));
+
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await tap(tester, 'view-show-timeline');
+      await tap(tester, 'view-editor-close');
+      await tap(tester, 'view-editor-discard');
+      expect(made, isNull);
+
+      // Nothing changed is nothing to write.
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      made = 'nothing';
+      await tap(tester, 'view-editor-save');
+      expect(made, isNull);
+      expect(tester.takeException(), isNull);
+    });
   });
 }

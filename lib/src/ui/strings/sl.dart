@@ -6636,6 +6636,81 @@ final class SlovenianStrings extends Strings {
   @override
   String get overviewCustomise => 'Prilagodi';
   @override
+  String get viewEdit => 'Uredi pogled';
+  @override
+  String get viewInsert => 'Pogled na zapiske';
+  @override
+  String get viewHow => 'Kako jih prikazati';
+  @override
+  String get viewParts => 'Pripravljeni deli';
+  @override
+  String get viewCounts => 'Števila';
+  @override
+  String get viewHintTable =>
+      'Vrstica za vsak zapisek, stolpec za vsako lastnost';
+  @override
+  String get viewHintCards => 'Kartica za vsak zapisek, s sliko, če jo ima';
+  @override
+  String get viewHintColumns =>
+      'Tabla: kartica, premaknjena v drug stolpec, spremeni svoj zapisek';
+  @override
+  String get viewHintCounts => 'Koliko zapiskov ima vsako vrednost';
+  @override
+  String get viewHintProgress => 'Napisane besede glede na cilj';
+  @override
+  String get viewHintProjects => 'Projekti, ki so njegov del';
+  @override
+  String get viewHintChapters => 'Poglavja z njihovimi besedami';
+  @override
+  String get viewHintTimeline => 'Kaj se zgodi, v vrstnem redu dogajanja';
+  @override
+  String get viewHintChecks => 'Kaj je še treba urediti';
+  @override
+  String get viewWhich => 'Kateri zapiski';
+  @override
+  String get viewWhichHint =>
+      'Ena vrsta ali več; brez izbire zapiski vseh vrst';
+  @override
+  String get viewAddCondition => 'Dodaj pogoj';
+  @override
+  String get viewIs => 'je';
+  @override
+  String get viewIsNot => 'ni';
+  @override
+  String get viewHas => 'obstaja';
+  @override
+  String get viewLacks => 'manjka';
+  @override
+  String get viewRest => 'Druge iskane besede';
+  @override
+  String get viewRestHint =>
+      'Kot v iskalnem polju: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Kje iskati';
+  @override
+  String get viewHere => 'Ta projekt';
+  @override
+  String get viewEverywhere => 'Vsa knjižnica';
+  @override
+  String get viewSees => 'Kaj prikazati iz vsakega zapiska';
+  @override
+  String get viewSeesHint => 'V tem vrstnem redu; povlecite za premik';
+  @override
+  String get viewOrder => 'Združi in razvrsti';
+  @override
+  String get viewNoGroup => 'Brez skupin';
+  @override
+  String get viewNoSort => 'Kot jih najde iskanje';
+  @override
+  String get viewMost => 'Največ';
+  @override
+  String get viewGroupHint =>
+      'En naslov, stolpec ali število za vsako vrednost';
+  @override
+  String get viewShowText => 'Pokaži besedilo v zapisku';
+  @override
+  String get viewFix => 'Popravi v urejevalniku';
+  @override
   String get viewNoProject => 'Ta zapisek ni v nobenem projektu.';
   @override
   String get projectTypesTitle => 'Vrste projektov';

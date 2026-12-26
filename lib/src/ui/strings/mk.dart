@@ -6664,6 +6664,80 @@ final class MacedonianStrings extends Strings {
   @override
   String get overviewCustomise => 'Приспособи';
   @override
+  String get viewEdit => 'Уреди приказ';
+  @override
+  String get viewInsert => 'Приказ на белешките';
+  @override
+  String get viewHow => 'Како да се прикажат';
+  @override
+  String get viewParts => 'Готови делови';
+  @override
+  String get viewCounts => 'Броеви';
+  @override
+  String get viewHintTable => 'Ред за секоја белешка, колона за секое својство';
+  @override
+  String get viewHintCards =>
+      'Картичка за секоја белешка, со сликата ако ја има';
+  @override
+  String get viewHintColumns =>
+      'Табла: картичка преместена во друга колона ја менува својата белешка';
+  @override
+  String get viewHintCounts => 'Колку белешки ја имаат секоја вредност';
+  @override
+  String get viewHintProgress => 'Напишаните зборови во однос на целта';
+  @override
+  String get viewHintProjects => 'Проектите што се дел од него';
+  @override
+  String get viewHintChapters => 'Поглавјата, со нивните зборови';
+  @override
+  String get viewHintTimeline => 'Што се случува, по редот како се случува';
+  @override
+  String get viewHintChecks => 'Што останува да се среди';
+  @override
+  String get viewWhich => 'Кои белешки';
+  @override
+  String get viewWhichHint =>
+      'Еден вид или повеќе; без избор, белешки од секој вид';
+  @override
+  String get viewAddCondition => 'Додај услов';
+  @override
+  String get viewIs => 'е';
+  @override
+  String get viewIsNot => 'не е';
+  @override
+  String get viewHas => 'постои';
+  @override
+  String get viewLacks => 'недостасува';
+  @override
+  String get viewRest => 'Други зборови за барање';
+  @override
+  String get viewRestHint =>
+      'Како во полето за пребарување: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Каде да се бара';
+  @override
+  String get viewHere => 'Овој проект';
+  @override
+  String get viewEverywhere => 'Целата библиотека';
+  @override
+  String get viewSees => 'Што да се прикаже од секоја белешка';
+  @override
+  String get viewSeesHint => 'По овој ред; влечете за преместување';
+  @override
+  String get viewOrder => 'Групирај и подреди';
+  @override
+  String get viewNoGroup => 'Без групи';
+  @override
+  String get viewNoSort => 'Како што ги наоѓа пребарувањето';
+  @override
+  String get viewMost => 'Најмногу';
+  @override
+  String get viewGroupHint => 'Еден наслов, колона или број за секоја вредност';
+  @override
+  String get viewShowText => 'Прикажи го текстот во белешката';
+  @override
+  String get viewFix => 'Поправи со уредувачот';
+  @override
   String get viewNoProject => 'Оваа белешка не е во ниеден проект.';
   @override
   String get projectTypesTitle => 'Видови проекти';

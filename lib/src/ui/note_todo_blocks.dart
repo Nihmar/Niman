@@ -41,6 +41,7 @@ final class NoteTodoBlocks implements FenceBuilder {
     required String source,
     required MarkdownTheme theme,
     void Function(int line)? onTapSource,
+    int? fenceLine,
   }) => TodoBlockView(
     host: host,
     notePath: notePath,

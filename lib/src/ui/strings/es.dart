@@ -6711,6 +6711,82 @@ final class SpanishStrings extends Strings {
   @override
   String get overviewCustomise => 'Personalizar';
   @override
+  String get viewEdit => 'Editar vista';
+  @override
+  String get viewInsert => 'Vista de las notas';
+  @override
+  String get viewHow => 'Cómo mostrarlas';
+  @override
+  String get viewParts => 'Partes listas';
+  @override
+  String get viewCounts => 'Recuentos';
+  @override
+  String get viewHintTable =>
+      'Una fila para cada nota, una columna para cada propiedad';
+  @override
+  String get viewHintCards =>
+      'Una ficha para cada nota, con su imagen si la tiene';
+  @override
+  String get viewHintColumns =>
+      'Un tablero: mover una ficha a otra columna cambia su nota';
+  @override
+  String get viewHintCounts => 'Cuántas notas tienen cada valor';
+  @override
+  String get viewHintProgress => 'Las palabras escritas, frente al objetivo';
+  @override
+  String get viewHintProjects => 'Los proyectos que forman parte de él';
+  @override
+  String get viewHintChapters => 'Los capítulos, con sus palabras';
+  @override
+  String get viewHintTimeline => 'Lo que ocurre, en el orden en que ocurre';
+  @override
+  String get viewHintChecks => 'Lo que queda por arreglar';
+  @override
+  String get viewWhich => 'Qué notas';
+  @override
+  String get viewWhichHint =>
+      'Un tipo o más; con ninguno, notas de todos los tipos';
+  @override
+  String get viewAddCondition => 'Añadir una condición';
+  @override
+  String get viewIs => 'es';
+  @override
+  String get viewIsNot => 'no es';
+  @override
+  String get viewHas => 'está';
+  @override
+  String get viewLacks => 'falta';
+  @override
+  String get viewRest => 'Otras palabras que buscar';
+  @override
+  String get viewRestHint =>
+      'Como en el cuadro de búsqueda: #tag, modified:2026-11, rating:>=4';
+  @override
+  String get viewWhere => 'Dónde buscar';
+  @override
+  String get viewHere => 'Este proyecto';
+  @override
+  String get viewEverywhere => 'Toda la biblioteca';
+  @override
+  String get viewSees => 'Qué mostrar de cada nota';
+  @override
+  String get viewSeesHint => 'En este orden; arrastra una para moverla';
+  @override
+  String get viewOrder => 'Agrupar y ordenar';
+  @override
+  String get viewNoGroup => 'Sin grupos';
+  @override
+  String get viewNoSort => 'Como las encuentra la búsqueda';
+  @override
+  String get viewMost => 'Como máximo';
+  @override
+  String get viewGroupHint =>
+      'Un título, una columna o un recuento para cada valor';
+  @override
+  String get viewShowText => 'Mostrar el texto en la nota';
+  @override
+  String get viewFix => 'Corregir con el editor';
+  @override
   String get viewNoProject => 'Esta nota no está en ningún proyecto.';
   @override
   String get projectTypesTitle => 'Tipos de proyecto';

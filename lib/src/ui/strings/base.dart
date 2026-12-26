@@ -3536,6 +3536,43 @@ abstract base class Strings {
   /// The Overview written out as blocks, and a block of one outside a project
   /// (#1600).
   String get overviewCustomise;
+
+  /// The editor of a `view` block (#1599).
+  String get viewEdit;
+  String get viewInsert;
+  String get viewHow;
+  String get viewParts;
+  String get viewCounts;
+  String get viewHintTable;
+  String get viewHintCards;
+  String get viewHintColumns;
+  String get viewHintCounts;
+  String get viewHintProgress;
+  String get viewHintProjects;
+  String get viewHintChapters;
+  String get viewHintTimeline;
+  String get viewHintChecks;
+  String get viewWhich;
+  String get viewWhichHint;
+  String get viewAddCondition;
+  String get viewIs;
+  String get viewIsNot;
+  String get viewHas;
+  String get viewLacks;
+  String get viewRest;
+  String get viewRestHint;
+  String get viewWhere;
+  String get viewHere;
+  String get viewEverywhere;
+  String get viewSees;
+  String get viewSeesHint;
+  String get viewOrder;
+  String get viewNoGroup;
+  String get viewNoSort;
+  String get viewMost;
+  String get viewGroupHint;
+  String get viewShowText;
+  String get viewFix;
   String get viewNoProject;
 
   /// The screen of the project types: their kinds of note and their fields
