@@ -6765,6 +6765,61 @@ final class SlovenianStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Plošča gre na konec njihovega pregleda.';
   @override
+  String get fieldNameHint => 'To, kar berete na listu zapiska.';
+  @override
+  String get fieldTextHint => 'Nekaj besed, kot jih zapišete.';
+  @override
+  String get fieldNumberHint => 'Število, za primerjavo in razvrščanje.';
+  @override
+  String get fieldDateHint => 'Dan v koledarju.';
+  @override
+  String get fieldStoryDateHint => 'Dan zgodbe, v njenem koledarju.';
+  @override
+  String get fieldBooleanHint => 'Da ali ne, s potrditvenim poljem.';
+  @override
+  String get fieldPictureHint => 'Slika iz knjižnice, prikazana na listu.';
+  @override
+  String get fieldFileHint => 'Datoteka iz knjižnice, odprta z lista.';
+  @override
+  String get fieldChoiceHint =>
+      'Za stanje, vlogo, prednost: vedno enake vrednosti, ki se štejejo in '
+      'postavijo v stolpce.';
+  @override
+  String get fieldLinkHint => 'Drug zapisek, na en dotik.';
+  @override
+  String get fieldLinksHint => 'Več zapiskov, vsak na en dotik.';
+  @override
+  String get fieldChoicesHint =>
+      'Stolpci in štetja sledijo temu vrstnemu redu.';
+  @override
+  String get fieldChoiceAdd => 'Dodaj vrednost';
+  @override
+  String get fieldListHint => 'Ob naslovu, na seznamu zapiskov.';
+  @override
+  String get fieldTimelineHint => 'Na kartici svojega dne: potrebuje datum.';
+  @override
+  String get fieldWhiteboardHint => 'Pod naslovom, ko je zapisek na tabli.';
+  @override
+  String get fieldSheetHint => 'Na listu zapiska je vedno vidna.';
+  @override
+  String get fieldExample => 'Kako je videti v zapisku';
+  @override
+  String get fieldWritten => 'Kako je zapisano v zapisku';
+  @override
+  String get typeIntro => 'Kaj je vrsta projekta?';
+  @override
+  String get typeIntroOverview => 'Plošče, s katerimi se odpre nov projekt.';
+  @override
+  String get typeIntroKinds => 'Vrste zapiskov';
+  @override
+  String get typeIntroKindsHint =>
+      'Prizori, liki, kraji: tisti, ki jih potrebujete.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Kaj si o vsakem zapišete in kje je to vidno.';
+  @override
+  String get guideOpen => 'Odpri vodnik';
+  @override
   String get projectKindAdd => 'Dodaj vrsto zapiska';
   @override
   String get projectTypeNews => 'Novo v vrsti aplikacije';

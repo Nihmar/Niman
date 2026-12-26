@@ -6875,6 +6875,61 @@ final class PolishStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Panel trafia na koniec ich przeglądu.';
   @override
+  String get fieldNameHint => 'To, co czytasz na karcie notatki.';
+  @override
+  String get fieldTextHint => 'Kilka słów, tak jak je napiszesz.';
+  @override
+  String get fieldNumberHint => 'Liczba, do porównywania i sortowania.';
+  @override
+  String get fieldDateHint => 'Dzień kalendarza.';
+  @override
+  String get fieldStoryDateHint => 'Dzień opowieści, w jej własnym kalendarzu.';
+  @override
+  String get fieldBooleanHint => 'Tak lub nie, z polem do zaznaczenia.';
+  @override
+  String get fieldPictureHint => 'Obraz z biblioteki, pokazany na karcie.';
+  @override
+  String get fieldFileHint => 'Plik z biblioteki, otwierany z karty.';
+  @override
+  String get fieldChoiceHint =>
+      'Dla stanu, roli, priorytetu: zawsze te same wartości, które można '
+      'liczyć i układać w kolumny.';
+  @override
+  String get fieldLinkHint => 'Inna notatka, na jedno dotknięcie.';
+  @override
+  String get fieldLinksHint => 'Kilka notatek, każda na jedno dotknięcie.';
+  @override
+  String get fieldChoicesHint =>
+      'Kolumny i liczby trzymają się tej kolejności.';
+  @override
+  String get fieldChoiceAdd => 'Dodaj wartość';
+  @override
+  String get fieldListHint => 'Obok tytułu, na liście notatek.';
+  @override
+  String get fieldTimelineHint =>
+      'Na karcie swojego dnia: potrzebna jest data.';
+  @override
+  String get fieldWhiteboardHint => 'Pod tytułem, gdy notatka jest na tablicy.';
+  @override
+  String get fieldSheetHint => 'Na karcie notatki widać ją zawsze.';
+  @override
+  String get fieldExample => 'Jak to wygląda w notatce';
+  @override
+  String get fieldWritten => 'Jak to jest zapisane w notatce';
+  @override
+  String get typeIntro => 'Czym jest typ projektu?';
+  @override
+  String get typeIntroOverview => 'Panele, z którymi otwiera się nowy projekt.';
+  @override
+  String get typeIntroKinds => 'Rodzaje notatek';
+  @override
+  String get typeIntroKindsHint =>
+      'Sceny, postacie, miejsca: te, których potrzebujesz.';
+  @override
+  String get typeIntroFieldsHint => 'Co zapisujesz o każdej i gdzie to widać.';
+  @override
+  String get guideOpen => 'Otwórz przewodnik';
+  @override
   String get projectKindAdd => 'Dodaj rodzaj notatki';
   @override
   String get projectTypeNews => 'Nowości w typie aplikacji';

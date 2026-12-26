@@ -6893,6 +6893,69 @@ final class GermanStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Das Feld kommt ans Ende ihrer Übersicht.';
   @override
+  String get fieldNameHint => 'Was Sie auf dem Blatt der Notiz lesen.';
+  @override
+  String get fieldTextHint => 'Ein paar Worte, wie Sie sie schreiben.';
+  @override
+  String get fieldNumberHint => 'Eine Zahl, zum Vergleichen und Sortieren.';
+  @override
+  String get fieldDateHint => 'Ein Tag des Kalenders.';
+  @override
+  String get fieldStoryDateHint =>
+      'Ein Tag der Geschichte, in ihrem eigenen Kalender.';
+  @override
+  String get fieldBooleanHint =>
+      'Ja oder nein, mit einem Kästchen zum Abhaken.';
+  @override
+  String get fieldPictureHint =>
+      'Ein Bild der Bibliothek, auf dem Blatt gezeigt.';
+  @override
+  String get fieldFileHint =>
+      'Eine Datei der Bibliothek, vom Blatt aus zu öffnen.';
+  @override
+  String get fieldChoiceHint =>
+      'Für einen Status, eine Rolle, eine Priorität: immer gleiche Werte, zum '
+      'Zählen und für Spalten.';
+  @override
+  String get fieldLinkHint => 'Eine andere Notiz, einen Druck entfernt.';
+  @override
+  String get fieldLinksHint => 'Mehrere Notizen, jede einen Druck entfernt.';
+  @override
+  String get fieldChoicesHint =>
+      'Spalten und Zählungen folgen dieser Reihenfolge.';
+  @override
+  String get fieldChoiceAdd => 'Wert hinzufügen';
+  @override
+  String get fieldListHint => 'Neben dem Titel, in der Liste der Notizen.';
+  @override
+  String get fieldTimelineHint =>
+      'Auf der Karte ihres Tages: Es braucht ein Datum.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Unter dem Titel, wenn die Notiz auf einem Whiteboard ist.';
+  @override
+  String get fieldSheetHint =>
+      'Auf dem Blatt der Notiz ist sie immer zu sehen.';
+  @override
+  String get fieldExample => 'So sieht es in der Notiz aus';
+  @override
+  String get fieldWritten => 'So steht es in der Notiz';
+  @override
+  String get typeIntro => 'Was ist ein Projekttyp?';
+  @override
+  String get typeIntroOverview =>
+      'Die Felder, mit denen sich ein neues Projekt öffnet.';
+  @override
+  String get typeIntroKinds => 'Notizarten';
+  @override
+  String get typeIntroKindsHint =>
+      'Szenen, Figuren, Orte: die, die Sie brauchen.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Was Sie zu jeder festhalten und wo es erscheint.';
+  @override
+  String get guideOpen => 'Anleitung öffnen';
+  @override
   String get projectKindAdd => 'Notizart hinzufügen';
   @override
   String get projectTypeNews => 'Neu im Typ der App';

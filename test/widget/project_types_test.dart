@@ -7,6 +7,7 @@ import 'package:niman/src/projects/new_project.dart';
 import 'package:niman/src/projects/novel_type.dart';
 import 'package:niman/src/projects/project_notes.dart';
 import 'package:niman/src/projects/projects_state.dart';
+import 'package:niman/src/ui/guide_button.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/types/project_types_page.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -83,6 +84,15 @@ void main() {
     // Shown before the library has it, and not written for being looked at.
     expect(find.text(AppStrings.novelPov), findsOneWidget);
     expect(await projectTemplates(session, AppStrings.novelType), isEmpty);
+    // What a type is, said to who has changed none.
+    expect(find.text(AppStrings.typeIntroKindsHint), findsOneWidget);
+    expect(
+      tester.widget<GuideButton>(find.byType(GuideButton)).address,
+      Uri.parse(
+        'https://nihmar.github.io/Niman/docs/user/projects.html'
+        '#changing-a-type',
+      ),
+    );
 
     await tap(tester, 'type-duplicate');
     await tester.enterText(find.byType(TextField), 'Saga');
@@ -114,8 +124,27 @@ void main() {
       isNull,
       reason: 'a choice of nothing',
     );
-    await tester.enterText(key('field-choices'), 'grey\n\nblue, or so');
+    // A value is a row; Enter makes the next, and one can be dragged.
+    await tester.enterText(key('field-choice-0'), 'blue, or so');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    await tap(tester, 'field-choice-add');
+    await tester.enterText(key('field-choice-2'), 'grey');
     await tester.pump();
+    await tap(tester, 'field-choice-remove-1');
+    await tester.timedDrag(
+      find
+          .descendant(
+            of: key('field-dialog'),
+            matching: find.byIcon(Icons.drag_indicator),
+          )
+          .last,
+      const Offset(0, -80),
+      const Duration(milliseconds: 300),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.fieldChoiceHint), findsOneWidget);
+    expect(find.text('eye_colour: grey'), findsOneWidget);
     await tap(tester, 'field-show-list');
     await tap(tester, 'field-save');
     expect(key('field-eye_colour'), findsOneWidget);

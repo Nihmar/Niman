@@ -6792,6 +6792,58 @@ final class MacedonianStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Панелот оди на крајот од нивниот преглед.';
   @override
+  String get fieldNameHint => 'Она што го читате на листот на белешката.';
+  @override
+  String get fieldTextHint => 'Неколку зборови, како што ги пишувате.';
+  @override
+  String get fieldNumberHint => 'Број, за споредба и подредување.';
+  @override
+  String get fieldDateHint => 'Ден од календарот.';
+  @override
+  String get fieldStoryDateHint => 'Ден од приказната, во нејзиниот календар.';
+  @override
+  String get fieldBooleanHint => 'Да или не, со поле за штиклирање.';
+  @override
+  String get fieldPictureHint => 'Слика од библиотеката, прикажана на листот.';
+  @override
+  String get fieldFileHint => 'Датотека од библиотеката, се отвора од листот.';
+  @override
+  String get fieldChoiceHint =>
+      'За статус, улога, приоритет: секогаш исти вредности, за броење и '
+      'колони.';
+  @override
+  String get fieldLinkHint => 'Друга белешка, на еден допир.';
+  @override
+  String get fieldLinksHint => 'Повеќе белешки, секоја на еден допир.';
+  @override
+  String get fieldChoicesHint => 'Колоните и броењата го следат овој редослед.';
+  @override
+  String get fieldChoiceAdd => 'Додај вредност';
+  @override
+  String get fieldListHint => 'До насловот, во списокот на белешки.';
+  @override
+  String get fieldTimelineHint => 'На картичката на својот ден: треба датум.';
+  @override
+  String get fieldWhiteboardHint => 'Под насловот, кога белешката е на табла.';
+  @override
+  String get fieldSheetHint => 'На листот на белешката секогаш се гледа.';
+  @override
+  String get fieldExample => 'Како изгледа во белешката';
+  @override
+  String get fieldWritten => 'Како е запишано во белешката';
+  @override
+  String get typeIntro => 'Што е тип на проект?';
+  @override
+  String get typeIntroOverview => 'Панелите со кои се отвора нов проект.';
+  @override
+  String get typeIntroKinds => 'Видови белешки';
+  @override
+  String get typeIntroKindsHint => 'Сцени, ликови, места: оние што ви требаат.';
+  @override
+  String get typeIntroFieldsHint => 'Што запишувате за секоја и каде се гледа.';
+  @override
+  String get guideOpen => 'Отвори го водичот';
+  @override
   String get projectKindAdd => 'Додај вид белешка';
   @override
   String get projectTypeNews => 'Ново во типот на апликацијата';

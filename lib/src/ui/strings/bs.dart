@@ -6806,6 +6806,59 @@ final class BosnianStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Okvir ide na kraj njihovog pregleda.';
   @override
+  String get fieldNameHint => 'Ono što čitaš na kartici bilješke.';
+  @override
+  String get fieldTextHint => 'Nekoliko riječi, kako ih napišeš.';
+  @override
+  String get fieldNumberHint => 'Broj, za poređenje i sortiranje.';
+  @override
+  String get fieldDateHint => 'Dan iz kalendara.';
+  @override
+  String get fieldStoryDateHint => 'Dan priče, u njenom kalendaru.';
+  @override
+  String get fieldBooleanHint => 'Da ili ne, s kućicom za označavanje.';
+  @override
+  String get fieldPictureHint => 'Slika iz biblioteke, prikazana na kartici.';
+  @override
+  String get fieldFileHint => 'Datoteka iz biblioteke, otvara se s kartice.';
+  @override
+  String get fieldChoiceHint =>
+      'Za status, ulogu, prioritet: uvijek iste vrijednosti, za brojanje i '
+      'kolone.';
+  @override
+  String get fieldLinkHint => 'Druga bilješka, na jedan dodir.';
+  @override
+  String get fieldLinksHint => 'Više bilješki, svaka na jedan dodir.';
+  @override
+  String get fieldChoicesHint => 'Kolone i brojanja prate ovaj redoslijed.';
+  @override
+  String get fieldChoiceAdd => 'Dodaj vrijednost';
+  @override
+  String get fieldListHint => 'Pored naslova, na spisku bilješki.';
+  @override
+  String get fieldTimelineHint => 'Na kartici svog dana: potreban je datum.';
+  @override
+  String get fieldWhiteboardHint => 'Ispod naslova, kad je bilješka na tabli.';
+  @override
+  String get fieldSheetHint => 'Na kartici bilješke uvijek se vidi.';
+  @override
+  String get fieldExample => 'Kako izgleda u bilješci';
+  @override
+  String get fieldWritten => 'Kako je zapisano u bilješci';
+  @override
+  String get typeIntro => 'Šta je vrsta projekta?';
+  @override
+  String get typeIntroOverview => 'Okviri s kojima se otvara novi projekat.';
+  @override
+  String get typeIntroKinds => 'Vrste bilješki';
+  @override
+  String get typeIntroKindsHint =>
+      'Scene, likovi, mjesta: one koje ti trebaju.';
+  @override
+  String get typeIntroFieldsHint => 'Šta o svakoj bilježiš i gdje se vidi.';
+  @override
+  String get guideOpen => 'Otvori vodič';
+  @override
   String get projectKindAdd => 'Dodaj vrstu bilješke';
   @override
   String get projectTypeNews => 'Novo u tipu aplikacije';

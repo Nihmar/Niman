@@ -6729,6 +6729,61 @@ final class NorwegianStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Panelet kommer sist i oversikten deres.';
   @override
+  String get fieldNameHint => 'Det du leser på notatets ark.';
+  @override
+  String get fieldTextHint => 'Noen ord, slik du skriver dem.';
+  @override
+  String get fieldNumberHint => 'Et tall, til å sammenligne og sortere.';
+  @override
+  String get fieldDateHint => 'En dag i kalenderen.';
+  @override
+  String get fieldStoryDateHint => 'En dag i historien, i dens egen kalender.';
+  @override
+  String get fieldBooleanHint => 'Ja eller nei, med en boks å krysse av.';
+  @override
+  String get fieldPictureHint => 'Et bilde fra biblioteket, vist på arket.';
+  @override
+  String get fieldFileHint => 'En fil fra biblioteket, åpnet fra arket.';
+  @override
+  String get fieldChoiceHint =>
+      'For en status, en rolle, en prioritet: verdier som alltid er like, til '
+      'å telle og sette i kolonner.';
+  @override
+  String get fieldLinkHint => 'Et annet notat, ett trykk unna.';
+  @override
+  String get fieldLinksHint => 'Flere notater, hvert ett trykk unna.';
+  @override
+  String get fieldChoicesHint =>
+      'Kolonner og tellinger følger denne rekkefølgen.';
+  @override
+  String get fieldChoiceAdd => 'Legg til en verdi';
+  @override
+  String get fieldListHint => 'Ved siden av tittelen, i listen over notater.';
+  @override
+  String get fieldTimelineHint => 'På kortet for sin dag: det trenger en dato.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Under tittelen, når notatet er på en tavle.';
+  @override
+  String get fieldSheetHint => 'På notatets ark vises den alltid.';
+  @override
+  String get fieldExample => 'Slik ser det ut i notatet';
+  @override
+  String get fieldWritten => 'Slik er det skrevet i notatet';
+  @override
+  String get typeIntro => 'Hva er en prosjekttype?';
+  @override
+  String get typeIntroOverview => 'Panelene et nytt prosjekt åpnes med.';
+  @override
+  String get typeIntroKinds => 'Notattyper';
+  @override
+  String get typeIntroKindsHint => 'Scener, figurer, steder: de du trenger.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Det du skriver ned om hver, og hvor det vises.';
+  @override
+  String get guideOpen => 'Åpne veiledningen';
+  @override
   String get projectKindAdd => 'Legg til en type notat';
   @override
   String get projectTypeNews => 'Nytt i appens type';

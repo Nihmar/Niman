@@ -6669,6 +6669,62 @@ final class EnglishStrings extends Strings {
   String get kindInProjectsHint =>
       'The panel goes at the end of their Overview.';
   @override
+  String get fieldNameHint => "What you read on the note's sheet.";
+  @override
+  String get fieldTextHint => 'A few words, as you write them.';
+  @override
+  String get fieldNumberHint => 'A number, to compare and sort by.';
+  @override
+  String get fieldDateHint => 'A day of the calendar.';
+  @override
+  String get fieldStoryDateHint => 'A day of the story, in its own calendar.';
+  @override
+  String get fieldBooleanHint => 'Yes or no, with a box to tick.';
+  @override
+  String get fieldPictureHint =>
+      'A picture of the library, shown on the sheet.';
+  @override
+  String get fieldFileHint => 'A file of the library, opened from the sheet.';
+  @override
+  String get fieldChoiceHint =>
+      'For a status, a role, a priority: values that are always the same, to '
+      'count and to put in columns.';
+  @override
+  String get fieldLinkHint => 'Another note, a press away.';
+  @override
+  String get fieldLinksHint => 'Several notes, each a press away.';
+  @override
+  String get fieldChoicesHint => 'Columns and counts follow this order.';
+  @override
+  String get fieldChoiceAdd => 'Add a value';
+  @override
+  String get fieldListHint => 'Beside the title, in the list of the notes.';
+  @override
+  String get fieldTimelineHint => 'On the card of its day: it needs a date.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Under the title, when the note is on a whiteboard.';
+  @override
+  String get fieldSheetHint => "It always shows on the note's sheet.";
+  @override
+  String get fieldExample => 'How it looks in the note';
+  @override
+  String get fieldWritten => 'How it is written in the note';
+  @override
+  String get typeIntro => 'What is a project type?';
+  @override
+  String get typeIntroOverview => 'The panels a new project opens with.';
+  @override
+  String get typeIntroKinds => 'Kinds of note';
+  @override
+  String get typeIntroKindsHint =>
+      'Scenes, characters, places: the ones you need.';
+  @override
+  String get typeIntroFieldsHint =>
+      'What you write down of each, and where it shows.';
+  @override
+  String get guideOpen => 'Open the guide';
+  @override
   String get projectKindAdd => 'Add a kind of note';
   @override
   String get projectTypeNews => "New in the app's type";

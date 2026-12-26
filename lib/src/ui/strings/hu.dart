@@ -6761,6 +6761,62 @@ final class HungarianStrings extends Strings {
   @override
   String get kindInProjectsHint => 'A panel az áttekintésük végére kerül.';
   @override
+  String get fieldNameHint => 'Amit a jegyzet lapján olvasol.';
+  @override
+  String get fieldTextHint => 'Néhány szó, ahogy leírod.';
+  @override
+  String get fieldNumberHint => 'Egy szám, összehasonlításhoz és rendezéshez.';
+  @override
+  String get fieldDateHint => 'A naptár egy napja.';
+  @override
+  String get fieldStoryDateHint => 'A történet egy napja, a saját naptárában.';
+  @override
+  String get fieldBooleanHint => 'Igen vagy nem, egy bejelölhető négyzettel.';
+  @override
+  String get fieldPictureHint => 'A könyvtár egy képe, a lapon megjelenítve.';
+  @override
+  String get fieldFileHint => 'A könyvtár egy fájlja, a lapról megnyitva.';
+  @override
+  String get fieldChoiceHint =>
+      'Állapothoz, szerephez, fontossághoz: mindig azonos értékek, amelyek '
+      'számolhatók és oszlopba tehetők.';
+  @override
+  String get fieldLinkHint => 'Egy másik jegyzet, egy érintésnyire.';
+  @override
+  String get fieldLinksHint => 'Több jegyzet, mindegyik egy érintésnyire.';
+  @override
+  String get fieldChoicesHint =>
+      'Az oszlopok és a számlálások ezt a sorrendet követik.';
+  @override
+  String get fieldChoiceAdd => 'Érték hozzáadása';
+  @override
+  String get fieldListHint => 'A cím mellett, a jegyzetek listájában.';
+  @override
+  String get fieldTimelineHint => 'A napja kártyáján: dátum kell hozzá.';
+  @override
+  String get fieldWhiteboardHint => 'A cím alatt, ha a jegyzet egy táblán van.';
+  @override
+  String get fieldSheetHint => 'A jegyzet lapján mindig látszik.';
+  @override
+  String get fieldExample => 'Így néz ki a jegyzetben';
+  @override
+  String get fieldWritten => 'Így van leírva a jegyzetben';
+  @override
+  String get typeIntro => 'Mi az a projekttípus?';
+  @override
+  String get typeIntroOverview =>
+      'A panelek, amelyekkel egy új projekt megnyílik.';
+  @override
+  String get typeIntroKinds => 'Jegyzetfajták';
+  @override
+  String get typeIntroKindsHint =>
+      'Jelenetek, szereplők, helyszínek: amire szükséged van.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Mit jegyzel fel mindegyikről, és hol látszik.';
+  @override
+  String get guideOpen => 'Az útmutató megnyitása';
+  @override
   String get projectKindAdd => 'Jegyzetfajta hozzáadása';
   @override
   String get projectTypeNews => 'Újdonságok az alkalmazás típusában';

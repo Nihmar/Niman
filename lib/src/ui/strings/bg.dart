@@ -6772,6 +6772,61 @@ final class BulgarianStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Панелът отива в края на техния преглед.';
   @override
+  String get fieldNameHint => 'Това, което четете в картона на бележката.';
+  @override
+  String get fieldTextHint => 'Няколко думи, както ги пишете.';
+  @override
+  String get fieldNumberHint => 'Число за сравняване и подреждане.';
+  @override
+  String get fieldDateHint => 'Ден от календара.';
+  @override
+  String get fieldStoryDateHint => 'Ден от историята, в нейния календар.';
+  @override
+  String get fieldBooleanHint => 'Да или не, с поле за отметка.';
+  @override
+  String get fieldPictureHint =>
+      'Изображение от библиотеката, показано в картона.';
+  @override
+  String get fieldFileHint =>
+      'Файл от библиотеката, който се отваря от картона.';
+  @override
+  String get fieldChoiceHint =>
+      'За състояние, роля, приоритет: винаги едни и същи стойности, които се '
+      'броят и подреждат в колони.';
+  @override
+  String get fieldLinkHint => 'Друга бележка, на едно докосване.';
+  @override
+  String get fieldLinksHint => 'Няколко бележки, всяка на едно докосване.';
+  @override
+  String get fieldChoicesHint => 'Колоните и броенето следват този ред.';
+  @override
+  String get fieldChoiceAdd => 'Добавяне на стойност';
+  @override
+  String get fieldListHint => 'До заглавието, в списъка с бележките.';
+  @override
+  String get fieldTimelineHint => 'На картата на своя ден: нужна е дата.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Под заглавието, когато бележката е на дъска.';
+  @override
+  String get fieldSheetHint => 'В картона на бележката се вижда винаги.';
+  @override
+  String get fieldExample => 'Как изглежда в бележката';
+  @override
+  String get fieldWritten => 'Как е записано в бележката';
+  @override
+  String get typeIntro => 'Какво е тип проект?';
+  @override
+  String get typeIntroOverview => 'Панелите, с които се отваря нов проект.';
+  @override
+  String get typeIntroKinds => 'Видове бележки';
+  @override
+  String get typeIntroKindsHint => 'Сцени, герои, места: които ви трябват.';
+  @override
+  String get typeIntroFieldsHint => 'Какво записвате за всяка и къде се вижда.';
+  @override
+  String get guideOpen => 'Отваряне на ръководството';
+  @override
   String get projectKindAdd => 'Добавяне на вид бележка';
   @override
   String get projectTypeNews => 'Ново в типа на приложението';

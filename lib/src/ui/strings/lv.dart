@@ -6706,6 +6706,60 @@ final class LatvianStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Panelis nonāk to pārskata beigās.';
   @override
+  String get fieldNameHint => 'Tas, ko lasāt piezīmes lapā.';
+  @override
+  String get fieldTextHint => 'Daži vārdi, kā tos rakstāt.';
+  @override
+  String get fieldNumberHint => 'Skaitlis salīdzināšanai un kārtošanai.';
+  @override
+  String get fieldDateHint => 'Kalendāra diena.';
+  @override
+  String get fieldStoryDateHint => 'Stāsta diena tā paša kalendārā.';
+  @override
+  String get fieldBooleanHint => 'Jā vai nē, ar izvēles rūtiņu.';
+  @override
+  String get fieldPictureHint => 'Bibliotēkas attēls, redzams lapā.';
+  @override
+  String get fieldFileHint => 'Bibliotēkas fails, atverams no lapas.';
+  @override
+  String get fieldChoiceHint =>
+      'Statusam, lomai, prioritātei: vienmēr vienādas vērtības, ko skaitīt un '
+      'likt kolonnās.';
+  @override
+  String get fieldLinkHint => 'Cita piezīme, viena pieskāriena attālumā.';
+  @override
+  String get fieldLinksHint =>
+      'Vairākas piezīmes, katra viena pieskāriena attālumā.';
+  @override
+  String get fieldChoicesHint => 'Kolonnas un skaiti seko šai secībai.';
+  @override
+  String get fieldChoiceAdd => 'Pievienot vērtību';
+  @override
+  String get fieldListHint => 'Blakus nosaukumam, piezīmju sarakstā.';
+  @override
+  String get fieldTimelineHint => 'Savas dienas kartītē: vajadzīgs datums.';
+  @override
+  String get fieldWhiteboardHint => 'Zem nosaukuma, kad piezīme ir uz tāfeles.';
+  @override
+  String get fieldSheetHint => 'Piezīmes lapā tā redzama vienmēr.';
+  @override
+  String get fieldExample => 'Kā tas izskatās piezīmē';
+  @override
+  String get fieldWritten => 'Kā tas ir ierakstīts piezīmē';
+  @override
+  String get typeIntro => 'Kas ir projekta tips?';
+  @override
+  String get typeIntroOverview => 'Paneļi, ar kuriem atveras jauns projekts.';
+  @override
+  String get typeIntroKinds => 'Piezīmju veidi';
+  @override
+  String get typeIntroKindsHint => 'Ainas, tēli, vietas: tie, kas vajadzīgi.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Ko par katru pierakstāt un kur tas redzams.';
+  @override
+  String get guideOpen => 'Atvērt rokasgrāmatu';
+  @override
   String get projectKindAdd => 'Pievienot piezīmes veidu';
   @override
   String get projectTypeNews => 'Jaunumi lietotnes tipā';

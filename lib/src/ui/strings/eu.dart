@@ -6830,6 +6830,63 @@ final class BasqueStrings extends Strings {
   String get kindInProjectsHint =>
       'Panela haien ikuspegi orokorraren amaieran doa.';
   @override
+  String get fieldNameHint => 'Oharraren fitxan irakurtzen duzuna.';
+  @override
+  String get fieldTextHint => 'Hitz batzuk, idazten dituzun bezala.';
+  @override
+  String get fieldNumberHint => 'Zenbaki bat, alderatzeko eta ordenatzeko.';
+  @override
+  String get fieldDateHint => 'Egutegiko egun bat.';
+  @override
+  String get fieldStoryDateHint => 'Istorioko egun bat, bere egutegian.';
+  @override
+  String get fieldBooleanHint => 'Bai ala ez, markatzeko lauki batekin.';
+  @override
+  String get fieldPictureHint => 'Liburutegiko irudi bat, fitxan erakutsia.';
+  @override
+  String get fieldFileHint =>
+      'Liburutegiko fitxategi bat, fitxatik irekitzen dena.';
+  @override
+  String get fieldChoiceHint =>
+      'Egoera, rol edo lehentasun baterako: beti balio berdinak, zenbatzeko '
+      'eta zutabeetan jartzeko.';
+  @override
+  String get fieldLinkHint => 'Beste ohar bat, sakatze batera.';
+  @override
+  String get fieldLinksHint => 'Hainbat ohar, bakoitza sakatze batera.';
+  @override
+  String get fieldChoicesHint =>
+      'Zutabeek eta zenbaketek ordena hau jarraitzen dute.';
+  @override
+  String get fieldChoiceAdd => 'Gehitu balio bat';
+  @override
+  String get fieldListHint => 'Izenburuaren ondoan, oharren zerrendan.';
+  @override
+  String get fieldTimelineHint => 'Bere eguneko txartelean: data bat behar du.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Izenburuaren azpian, oharra arbel batean dagoenean.';
+  @override
+  String get fieldSheetHint => 'Oharraren fitxan beti ikusten da.';
+  @override
+  String get fieldExample => 'Nola ikusten den oharrean';
+  @override
+  String get fieldWritten => 'Nola idazten den oharrean';
+  @override
+  String get typeIntro => 'Zer da proiektu mota bat?';
+  @override
+  String get typeIntroOverview => 'Proiektu berri bat irekitzen duten panelak.';
+  @override
+  String get typeIntroKinds => 'Ohar motak';
+  @override
+  String get typeIntroKindsHint =>
+      'Eszenak, pertsonaiak, lekuak: behar dituzunak.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Bakoitzaz zer idazten duzun eta non ikusten den.';
+  @override
+  String get guideOpen => 'Ireki gida';
+  @override
   String get projectKindAdd => 'Gehitu ohar mota bat';
   @override
   String get projectTypeNews => 'Berria aplikazioaren motan';

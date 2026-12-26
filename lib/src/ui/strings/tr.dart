@@ -6667,6 +6667,61 @@ final class TurkishStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Panel, genel bakışlarının sonuna eklenir.';
   @override
+  String get fieldNameHint => 'Notun sayfasında okuduğunuz ad.';
+  @override
+  String get fieldTextHint => 'Yazdığınız gibi birkaç kelime.';
+  @override
+  String get fieldNumberHint => 'Karşılaştırmak ve sıralamak için bir sayı.';
+  @override
+  String get fieldDateHint => 'Takvimden bir gün.';
+  @override
+  String get fieldStoryDateHint => 'Hikâyenin kendi takviminde bir gün.';
+  @override
+  String get fieldBooleanHint => 'Evet ya da hayır, işaretlenecek bir kutuyla.';
+  @override
+  String get fieldPictureHint => 'Kitaplıktan bir resim, sayfada gösterilir.';
+  @override
+  String get fieldFileHint => 'Kitaplıktan bir dosya, sayfadan açılır.';
+  @override
+  String get fieldChoiceHint =>
+      'Durum, rol, öncelik için: hep aynı değerler, sayılabilir ve sütunlara '
+      'konabilir.';
+  @override
+  String get fieldLinkHint => 'Bir dokunuş uzakta başka bir not.';
+  @override
+  String get fieldLinksHint => 'Her biri bir dokunuş uzakta birkaç not.';
+  @override
+  String get fieldChoicesHint => 'Sütunlar ve sayımlar bu sırayı izler.';
+  @override
+  String get fieldChoiceAdd => 'Değer ekle';
+  @override
+  String get fieldListHint => 'Not listesinde, başlığın yanında.';
+  @override
+  String get fieldTimelineHint => 'Gününün kartında: bir tarih gerekir.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Not bir beyaz tahtadayken, başlığın altında.';
+  @override
+  String get fieldSheetHint => 'Notun sayfasında her zaman görünür.';
+  @override
+  String get fieldExample => 'Notta nasıl görünür';
+  @override
+  String get fieldWritten => 'Notta nasıl yazılır';
+  @override
+  String get typeIntro => 'Proje türü nedir?';
+  @override
+  String get typeIntroOverview => 'Yeni bir projenin açıldığı paneller.';
+  @override
+  String get typeIntroKinds => 'Not türleri';
+  @override
+  String get typeIntroKindsHint =>
+      'Sahneler, karakterler, yerler: size gerekenler.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Her biri için ne yazdığınız ve nerede göründüğü.';
+  @override
+  String get guideOpen => 'Kılavuzu aç';
+  @override
   String get projectKindAdd => 'Not türü ekle';
   @override
   String get projectTypeNews => 'Uygulamanın türündeki yenilikler';

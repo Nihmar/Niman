@@ -6822,6 +6822,59 @@ final class UkrainianStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Панель додається в кінець їхнього огляду.';
   @override
+  String get fieldNameHint => 'Те, що ви читаєте на картці нотатки.';
+  @override
+  String get fieldTextHint => 'Кілька слів, як ви їх напишете.';
+  @override
+  String get fieldNumberHint => 'Число, щоб порівнювати й сортувати.';
+  @override
+  String get fieldDateHint => 'День календаря.';
+  @override
+  String get fieldStoryDateHint => 'День історії, у її власному календарі.';
+  @override
+  String get fieldBooleanHint => 'Так або ні, з прапорцем.';
+  @override
+  String get fieldPictureHint => 'Зображення з бібліотеки, показане на картці.';
+  @override
+  String get fieldFileHint => 'Файл із бібліотеки, що відкривається з картки.';
+  @override
+  String get fieldChoiceHint =>
+      'Для статусу, ролі, пріоритету: завжди однакові значення, які можна '
+      'рахувати й ставити в стовпці.';
+  @override
+  String get fieldLinkHint => 'Інша нотатка, за один дотик.';
+  @override
+  String get fieldLinksHint => 'Кілька нотаток, кожна за один дотик.';
+  @override
+  String get fieldChoicesHint => 'Стовпці й підрахунки йдуть у цьому порядку.';
+  @override
+  String get fieldChoiceAdd => 'Додати значення';
+  @override
+  String get fieldListHint => 'Поруч із назвою, у списку нотаток.';
+  @override
+  String get fieldTimelineHint => 'На картці свого дня: потрібна дата.';
+  @override
+  String get fieldWhiteboardHint => 'Під назвою, коли нотатка на дошці.';
+  @override
+  String get fieldSheetHint => 'На картці нотатки вона видима завжди.';
+  @override
+  String get fieldExample => 'Як це виглядає в нотатці';
+  @override
+  String get fieldWritten => 'Як це записано в нотатці';
+  @override
+  String get typeIntro => 'Що таке тип проєкту?';
+  @override
+  String get typeIntroOverview => 'Панелі, з якими відкривається новий проєкт.';
+  @override
+  String get typeIntroKinds => 'Види нотаток';
+  @override
+  String get typeIntroKindsHint =>
+      'Сцени, персонажі, місця: ті, що вам потрібні.';
+  @override
+  String get typeIntroFieldsHint => 'Що ви записуєте про кожну й де це видно.';
+  @override
+  String get guideOpen => 'Відкрити посібник';
+  @override
   String get projectKindAdd => 'Додати вид нотатки';
   @override
   String get projectTypeNews => 'Нове в типі застосунку';

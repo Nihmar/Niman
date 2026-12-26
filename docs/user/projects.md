@@ -284,10 +284,17 @@ each kind. There:
   folder their notes go in and the title of their panel. **Show them in the
   Overview** puts the panel in the Overview of the type; **Also in the projects
   you already have**, off until you say so, puts it at the end of theirs too.
-- **A field** is added with **Add a property**, changed with a press, dragged by its handle to another
-  place, and removed. A field has a name, a property, a type, the values to
-  choose from or the kind of note it links to, and the places it shows in
-  besides the note's sheet. These are the settings under [Fields](#fields).
+- **A field** is added with **Add a property**, changed with a press, dragged by
+  its handle to another place, and removed. A field has a name, a property, a
+  type, the values to choose from or the kind of note it links to, and the places
+  it shows in besides the note's sheet. Each choice says what it is for, the
+  values are rows to drag in the order of their columns, and at the end is how
+  the field looks in a note and how it is written there. These are the
+  settings under [Fields](#fields).
+
+**What is a project type?**, at the top, says what each of these is: it is open
+until the type is in your library, and a line to press after. The question mark
+opens this guide.
 
 Every change is written in the template at once, and only its lines change: the
 comments and the rest of the template stay as they were. **Open the template**

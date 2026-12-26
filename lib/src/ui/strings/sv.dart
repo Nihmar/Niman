@@ -6781,6 +6781,63 @@ final class SwedishStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Panelen hamnar sist i deras översikt.';
   @override
+  String get fieldNameHint => 'Det du läser på anteckningens blad.';
+  @override
+  String get fieldTextHint => 'Några ord, som du skriver dem.';
+  @override
+  String get fieldNumberHint => 'Ett tal, att jämföra och sortera efter.';
+  @override
+  String get fieldDateHint => 'En dag i kalendern.';
+  @override
+  String get fieldStoryDateHint =>
+      'En dag i berättelsen, i dess egen kalender.';
+  @override
+  String get fieldBooleanHint => 'Ja eller nej, med en ruta att bocka i.';
+  @override
+  String get fieldPictureHint => 'En bild ur biblioteket, visad på bladet.';
+  @override
+  String get fieldFileHint => 'En fil ur biblioteket, öppnad från bladet.';
+  @override
+  String get fieldChoiceHint =>
+      'För en status, en roll, en prioritet: värden som alltid är lika, att '
+      'räkna och sätta i kolumner.';
+  @override
+  String get fieldLinkHint => 'En annan anteckning, ett tryck bort.';
+  @override
+  String get fieldLinksHint => 'Flera anteckningar, var och en ett tryck bort.';
+  @override
+  String get fieldChoicesHint =>
+      'Kolumner och räkningar följer den här ordningen.';
+  @override
+  String get fieldChoiceAdd => 'Lägg till ett värde';
+  @override
+  String get fieldListHint => 'Bredvid titeln, i listan över anteckningar.';
+  @override
+  String get fieldTimelineHint =>
+      'På kortet för sin dag: det behövs ett datum.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Under titeln, när anteckningen är på en tavla.';
+  @override
+  String get fieldSheetHint => 'På anteckningens blad syns den alltid.';
+  @override
+  String get fieldExample => 'Så ser det ut i anteckningen';
+  @override
+  String get fieldWritten => 'Så är det skrivet i anteckningen';
+  @override
+  String get typeIntro => 'Vad är en projekttyp?';
+  @override
+  String get typeIntroOverview => 'Panelerna ett nytt projekt öppnas med.';
+  @override
+  String get typeIntroKinds => 'Sorters anteckningar';
+  @override
+  String get typeIntroKindsHint => 'Scener, figurer, platser: de du behöver.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Vad du skriver ner om var och en, och var det syns.';
+  @override
+  String get guideOpen => 'Öppna guiden';
+  @override
   String get projectKindAdd => 'Lägg till ett slags anteckning';
   @override
   String get projectTypeNews => 'Nytt i appens typ';

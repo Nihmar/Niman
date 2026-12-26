@@ -6675,6 +6675,61 @@ final class EstonianStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Paneel läheb nende ülevaate lõppu.';
   @override
+  String get fieldNameHint => 'See, mida loed märkme lehel.';
+  @override
+  String get fieldTextHint => 'Paar sõna, nagu sa need kirjutad.';
+  @override
+  String get fieldNumberHint => 'Arv, võrdlemiseks ja järjestamiseks.';
+  @override
+  String get fieldDateHint => 'Kalendri päev.';
+  @override
+  String get fieldStoryDateHint => 'Loo päev selle oma kalendris.';
+  @override
+  String get fieldBooleanHint => 'Jah või ei, märkeruuduga.';
+  @override
+  String get fieldPictureHint => 'Kogu pilt, mida lehel näidatakse.';
+  @override
+  String get fieldFileHint => 'Kogu fail, mis avaneb lehelt.';
+  @override
+  String get fieldChoiceHint =>
+      'Oleku, rolli või tähtsuse jaoks: alati samad väärtused, mida loendada '
+      'ja veergudesse panna.';
+  @override
+  String get fieldLinkHint => 'Teine märge, ühe vajutuse kaugusel.';
+  @override
+  String get fieldLinksHint => 'Mitu märget, igaüks ühe vajutuse kaugusel.';
+  @override
+  String get fieldChoicesHint =>
+      'Veerud ja loendused järgivad seda järjekorda.';
+  @override
+  String get fieldChoiceAdd => 'Lisa väärtus';
+  @override
+  String get fieldListHint => 'Pealkirja kõrval, märkmete loendis.';
+  @override
+  String get fieldTimelineHint => 'Oma päeva kaardil: vajab kuupäeva.';
+  @override
+  String get fieldWhiteboardHint => 'Pealkirja all, kui märge on tahvlil.';
+  @override
+  String get fieldSheetHint => 'Märkme lehel on see alati näha.';
+  @override
+  String get fieldExample => 'Kuidas see märkmes välja näeb';
+  @override
+  String get fieldWritten => 'Kuidas see on märkmesse kirjutatud';
+  @override
+  String get typeIntro => 'Mis on projekti tüüp?';
+  @override
+  String get typeIntroOverview => 'Paneelid, millega uus projekt avaneb.';
+  @override
+  String get typeIntroKinds => 'Märkmete liigid';
+  @override
+  String get typeIntroKindsHint =>
+      'Stseenid, tegelased, kohad: need, mida vajad.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Mida igaühe kohta kirja paned ja kus see näha on.';
+  @override
+  String get guideOpen => 'Ava juhend';
+  @override
   String get projectKindAdd => 'Lisa märkme liik';
   @override
   String get projectTypeNews => 'Uut rakenduse tüübis';

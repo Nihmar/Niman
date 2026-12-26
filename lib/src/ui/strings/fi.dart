@@ -6783,6 +6783,63 @@ final class FinnishStrings extends Strings {
   String get kindInProjectsHint =>
       'Paneeli tulee niiden yleiskatsauksen loppuun.';
   @override
+  String get fieldNameHint => 'Se, minkä luet muistiinpanon lehdeltä.';
+  @override
+  String get fieldTextHint => 'Muutama sana, niin kuin ne kirjoitat.';
+  @override
+  String get fieldNumberHint => 'Luku, vertailuun ja järjestämiseen.';
+  @override
+  String get fieldDateHint => 'Kalenterin päivä.';
+  @override
+  String get fieldStoryDateHint => 'Tarinan päivä sen omassa kalenterissa.';
+  @override
+  String get fieldBooleanHint => 'Kyllä tai ei, valintaruudulla.';
+  @override
+  String get fieldPictureHint => 'Kirjaston kuva, joka näkyy lehdellä.';
+  @override
+  String get fieldFileHint => 'Kirjaston tiedosto, joka avataan lehdeltä.';
+  @override
+  String get fieldChoiceHint =>
+      'Tilalle, roolille, tärkeydelle: aina samat arvot, jotka voi laskea ja '
+      'panna sarakkeisiin.';
+  @override
+  String get fieldLinkHint => 'Toinen muistiinpano, painalluksen päässä.';
+  @override
+  String get fieldLinksHint =>
+      'Useita muistiinpanoja, jokainen painalluksen päässä.';
+  @override
+  String get fieldChoicesHint =>
+      'Sarakkeet ja laskurit noudattavat tätä järjestystä.';
+  @override
+  String get fieldChoiceAdd => 'Lisää arvo';
+  @override
+  String get fieldListHint => 'Otsikon vieressä, muistiinpanojen luettelossa.';
+  @override
+  String get fieldTimelineHint => 'Päivänsä kortilla: tarvitsee päivämäärän.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Otsikon alla, kun muistiinpano on taululla.';
+  @override
+  String get fieldSheetHint => 'Muistiinpanon lehdellä se näkyy aina.';
+  @override
+  String get fieldExample => 'Miltä se näyttää muistiinpanossa';
+  @override
+  String get fieldWritten => 'Miten se kirjoitetaan muistiinpanoon';
+  @override
+  String get typeIntro => 'Mikä on projektityyppi?';
+  @override
+  String get typeIntroOverview => 'Paneelit, joilla uusi projekti avautuu.';
+  @override
+  String get typeIntroKinds => 'Muistiinpanolajit';
+  @override
+  String get typeIntroKindsHint =>
+      'Kohtaukset, hahmot, paikat: ne, joita tarvitset.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Mitä kustakin kirjataan ja missä se näkyy.';
+  @override
+  String get guideOpen => 'Avaa opas';
+  @override
   String get projectKindAdd => 'Lisää muistiinpanolaji';
   @override
   String get projectTypeNews => 'Uutta sovelluksen tyypissä';

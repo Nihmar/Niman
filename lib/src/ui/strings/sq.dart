@@ -6782,6 +6782,60 @@ final class AlbanianStrings extends Strings {
   String get kindInProjectsHint =>
       'Paneli shkon në fund të përmbledhjes së tyre.';
   @override
+  String get fieldNameHint => 'Ajo që lexon në fletën e shënimit.';
+  @override
+  String get fieldTextHint => 'Disa fjalë, siç i shkruan.';
+  @override
+  String get fieldNumberHint => 'Një numër, për të krahasuar dhe renditur.';
+  @override
+  String get fieldDateHint => 'Një ditë e kalendarit.';
+  @override
+  String get fieldStoryDateHint => 'Një ditë e historisë, në kalendarin e vet.';
+  @override
+  String get fieldBooleanHint => 'Po ose jo, me një kuti për të shënuar.';
+  @override
+  String get fieldPictureHint =>
+      'Një figurë e bibliotekës, e shfaqur në fletë.';
+  @override
+  String get fieldFileHint => 'Një skedar i bibliotekës, i hapur nga fleta.';
+  @override
+  String get fieldChoiceHint =>
+      "Për gjendje, rol, përparësi: vlera gjithmonë të njëjta, për t'i "
+      'numëruar dhe vënë në kolona.';
+  @override
+  String get fieldLinkHint => 'Një shënim tjetër, një prekje larg.';
+  @override
+  String get fieldLinksHint => 'Disa shënime, secili një prekje larg.';
+  @override
+  String get fieldChoicesHint => 'Kolonat dhe numërimet ndjekin këtë radhë.';
+  @override
+  String get fieldChoiceAdd => 'Shto një vlerë';
+  @override
+  String get fieldListHint => 'Pranë titullit, në listën e shënimeve.';
+  @override
+  String get fieldTimelineHint => 'Në kartën e ditës së vet: i duhet një datë.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Nën titull, kur shënimi është në një tabelë.';
+  @override
+  String get fieldSheetHint => 'Në fletën e shënimit shihet gjithmonë.';
+  @override
+  String get fieldExample => 'Si duket në shënim';
+  @override
+  String get fieldWritten => 'Si shkruhet në shënim';
+  @override
+  String get typeIntro => 'Çfarë është një lloj projekti?';
+  @override
+  String get typeIntroOverview => 'Panelet me të cilat hapet një projekt i ri.';
+  @override
+  String get typeIntroKinds => 'Lloje shënimesh';
+  @override
+  String get typeIntroKindsHint => 'Skena, personazhe, vende: ato që të duhen.';
+  @override
+  String get typeIntroFieldsHint => 'Çfarë shënon për secilin dhe ku shihet.';
+  @override
+  String get guideOpen => 'Hap udhëzuesin';
+  @override
   String get projectKindAdd => 'Shto një lloj shënimi';
   @override
   String get projectTypeNews => 'Të reja në llojin e aplikacionit';

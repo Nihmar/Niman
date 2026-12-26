@@ -6173,6 +6173,56 @@ final class JapaneseStrings extends Strings {
   @override
   String get kindInProjectsHint => 'パネルは概要の最後に入ります。';
   @override
+  String get fieldNameHint => 'ノートのシートに表示される名前です。';
+  @override
+  String get fieldTextHint => '書いたとおりの短い文。';
+  @override
+  String get fieldNumberHint => '比較や並べ替えに使う数。';
+  @override
+  String get fieldDateHint => 'カレンダーの日付。';
+  @override
+  String get fieldStoryDateHint => '物語の中の日付。物語の暦を使います。';
+  @override
+  String get fieldBooleanHint => 'はい・いいえのチェックボックス。';
+  @override
+  String get fieldPictureHint => 'ライブラリの画像。シートに表示されます。';
+  @override
+  String get fieldFileHint => 'ライブラリのファイル。シートから開きます。';
+  @override
+  String get fieldChoiceHint => '状態、役割、優先度などに。値がいつも同じなので、数えたり列に分けたりできます。';
+  @override
+  String get fieldLinkHint => '別のノート。タップで開きます。';
+  @override
+  String get fieldLinksHint => '複数のノート。それぞれタップで開きます。';
+  @override
+  String get fieldChoicesHint => '列と集計はこの順番になります。';
+  @override
+  String get fieldChoiceAdd => '値を追加';
+  @override
+  String get fieldListHint => 'ノートの一覧で、タイトルの横に。';
+  @override
+  String get fieldTimelineHint => 'その日のカードに。日付が必要です。';
+  @override
+  String get fieldWhiteboardHint => 'ノートがホワイトボードにあるとき、タイトルの下に。';
+  @override
+  String get fieldSheetHint => 'ノートのシートには常に表示されます。';
+  @override
+  String get fieldExample => 'ノートでの見え方';
+  @override
+  String get fieldWritten => 'ノートでの書き方';
+  @override
+  String get typeIntro => 'プロジェクトのタイプとは？';
+  @override
+  String get typeIntroOverview => '新しいプロジェクトを開いたときのパネル。';
+  @override
+  String get typeIntroKinds => 'ノートの種類';
+  @override
+  String get typeIntroKindsHint => 'シーン、登場人物、場所など、必要なもの。';
+  @override
+  String get typeIntroFieldsHint => 'それぞれについて何を記録し、どこに表示するか。';
+  @override
+  String get guideOpen => 'ガイドを開く';
+  @override
   String get projectKindAdd => 'ノートの種類を追加';
   @override
   String get projectTypeNews => 'アプリの種類の新しい項目';

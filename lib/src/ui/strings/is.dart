@@ -6759,6 +6759,61 @@ final class IcelandicStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Reiturinn fer aftast í yfirlit þeirra.';
   @override
+  String get fieldNameHint => 'Það sem þú lest á blaði minnispunktsins.';
+  @override
+  String get fieldTextHint => 'Nokkur orð, eins og þú skrifar þau.';
+  @override
+  String get fieldNumberHint => 'Tala, til að bera saman og raða.';
+  @override
+  String get fieldDateHint => 'Dagur í dagatalinu.';
+  @override
+  String get fieldStoryDateHint => 'Dagur sögunnar, í hennar eigin dagatali.';
+  @override
+  String get fieldBooleanHint => 'Já eða nei, með reit til að haka við.';
+  @override
+  String get fieldPictureHint => 'Mynd úr safninu, sýnd á blaðinu.';
+  @override
+  String get fieldFileHint => 'Skrá úr safninu, opnuð af blaðinu.';
+  @override
+  String get fieldChoiceHint =>
+      'Fyrir stöðu, hlutverk, forgang: alltaf sömu gildin, til að telja og '
+      'setja í dálka.';
+  @override
+  String get fieldLinkHint => 'Annar minnispunktur, einni snertingu frá.';
+  @override
+  String get fieldLinksHint =>
+      'Nokkrir minnispunktar, hver einni snertingu frá.';
+  @override
+  String get fieldChoicesHint => 'Dálkar og talningar fylgja þessari röð.';
+  @override
+  String get fieldChoiceAdd => 'Bæta við gildi';
+  @override
+  String get fieldListHint => 'Við hlið titilsins, í lista minnispunktanna.';
+  @override
+  String get fieldTimelineHint => 'Á spjaldi síns dags: það þarf dagsetningu.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Undir titlinum, þegar minnispunkturinn er á töflu.';
+  @override
+  String get fieldSheetHint => 'Á blaði minnispunktsins sést það alltaf.';
+  @override
+  String get fieldExample => 'Hvernig það lítur út í minnispunktinum';
+  @override
+  String get fieldWritten => 'Hvernig það er skrifað í minnispunktinn';
+  @override
+  String get typeIntro => 'Hvað er verkefnisgerð?';
+  @override
+  String get typeIntroOverview => 'Reitirnir sem nýtt verkefni opnast með.';
+  @override
+  String get typeIntroKinds => 'Tegundir minnispunkta';
+  @override
+  String get typeIntroKindsHint =>
+      'Atriði, persónur, staðir: það sem þú þarft.';
+  @override
+  String get typeIntroFieldsHint => 'Hvað þú skráir um hvern og hvar það sést.';
+  @override
+  String get guideOpen => 'Opna leiðbeiningarnar';
+  @override
   String get projectKindAdd => 'Bæta við gerð minnismiða';
   @override
   String get projectTypeNews => 'Nýtt í tegund forritsins';

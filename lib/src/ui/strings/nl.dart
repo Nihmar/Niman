@@ -6845,6 +6845,66 @@ final class DutchStrings extends Strings {
   String get kindInProjectsHint =>
       'Het paneel komt achteraan in hun overzicht.';
   @override
+  String get fieldNameHint => 'Wat je op het blad van de notitie leest.';
+  @override
+  String get fieldTextHint => 'Een paar woorden, zoals je ze schrijft.';
+  @override
+  String get fieldNumberHint => 'Een getal, om te vergelijken en te sorteren.';
+  @override
+  String get fieldDateHint => 'Een dag van de kalender.';
+  @override
+  String get fieldStoryDateHint =>
+      'Een dag van het verhaal, in zijn eigen kalender.';
+  @override
+  String get fieldBooleanHint => 'Ja of nee, met een vakje om aan te vinken.';
+  @override
+  String get fieldPictureHint =>
+      'Een afbeelding uit de bibliotheek, getoond op het blad.';
+  @override
+  String get fieldFileHint =>
+      'Een bestand uit de bibliotheek, te openen vanaf het blad.';
+  @override
+  String get fieldChoiceHint =>
+      'Voor een status, een rol, een prioriteit: waarden die altijd gelijk '
+      'zijn, om te tellen en in kolommen te zetten.';
+  @override
+  String get fieldLinkHint => 'Een andere notitie, één tik verder.';
+  @override
+  String get fieldLinksHint => 'Meerdere notities, elk één tik verder.';
+  @override
+  String get fieldChoicesHint => 'Kolommen en tellingen volgen deze volgorde.';
+  @override
+  String get fieldChoiceAdd => 'Een waarde toevoegen';
+  @override
+  String get fieldListHint => 'Naast de titel, in de lijst met notities.';
+  @override
+  String get fieldTimelineHint =>
+      'Op de kaart van zijn dag: er is een datum nodig.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Onder de titel, als de notitie op een whiteboard staat.';
+  @override
+  String get fieldSheetHint =>
+      'Op het blad van de notitie is het altijd te zien.';
+  @override
+  String get fieldExample => 'Zo ziet het eruit in de notitie';
+  @override
+  String get fieldWritten => 'Zo staat het in de notitie';
+  @override
+  String get typeIntro => 'Wat is een projecttype?';
+  @override
+  String get typeIntroOverview => 'De panelen waarmee een nieuw project opent.';
+  @override
+  String get typeIntroKinds => 'Soorten notities';
+  @override
+  String get typeIntroKindsHint =>
+      'Scènes, personages, plaatsen: wat je nodig hebt.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Wat je van elk noteert, en waar het te zien is.';
+  @override
+  String get guideOpen => 'De handleiding openen';
+  @override
   String get projectKindAdd => 'Notitiesoort toevoegen';
   @override
   String get projectTypeNews => 'Nieuw in het type van de app';

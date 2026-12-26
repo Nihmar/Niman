@@ -6745,6 +6745,60 @@ final class CzechStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Panel přijde na konec jejich přehledu.';
   @override
+  String get fieldNameHint => 'To, co čtete na kartě poznámky.';
+  @override
+  String get fieldTextHint => 'Pár slov, jak je napíšete.';
+  @override
+  String get fieldNumberHint => 'Číslo, k porovnání a řazení.';
+  @override
+  String get fieldDateHint => 'Den v kalendáři.';
+  @override
+  String get fieldStoryDateHint => 'Den příběhu, v jeho vlastním kalendáři.';
+  @override
+  String get fieldBooleanHint => 'Ano nebo ne, se zaškrtávacím políčkem.';
+  @override
+  String get fieldPictureHint => 'Obrázek z knihovny, zobrazený na kartě.';
+  @override
+  String get fieldFileHint => 'Soubor z knihovny, otevíraný z karty.';
+  @override
+  String get fieldChoiceHint =>
+      'Pro stav, roli, prioritu: stále stejné hodnoty, které lze počítat a '
+      'řadit do sloupců.';
+  @override
+  String get fieldLinkHint => 'Jiná poznámka, na jedno klepnutí.';
+  @override
+  String get fieldLinksHint => 'Více poznámek, každá na jedno klepnutí.';
+  @override
+  String get fieldChoicesHint => 'Sloupce a počty se řídí tímto pořadím.';
+  @override
+  String get fieldChoiceAdd => 'Přidat hodnotu';
+  @override
+  String get fieldListHint => 'Vedle názvu, v seznamu poznámek.';
+  @override
+  String get fieldTimelineHint => 'Na kartě svého dne: potřebuje datum.';
+  @override
+  String get fieldWhiteboardHint => 'Pod názvem, když je poznámka na tabuli.';
+  @override
+  String get fieldSheetHint => 'Na kartě poznámky je vidět vždy.';
+  @override
+  String get fieldExample => 'Jak to vypadá v poznámce';
+  @override
+  String get fieldWritten => 'Jak je to v poznámce zapsáno';
+  @override
+  String get typeIntro => 'Co je typ projektu?';
+  @override
+  String get typeIntroOverview => 'Panely, se kterými se otevře nový projekt.';
+  @override
+  String get typeIntroKinds => 'Druhy poznámek';
+  @override
+  String get typeIntroKindsHint =>
+      'Scény, postavy, místa: ty, které potřebujete.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Co si o každé zapisujete a kde je to vidět.';
+  @override
+  String get guideOpen => 'Otevřít příručku';
+  @override
   String get projectKindAdd => 'Přidat druh poznámky';
   @override
   String get projectTypeNews => 'Novinky v typu aplikace';

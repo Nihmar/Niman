@@ -20,6 +20,7 @@ import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/projects/type_edits.dart';
 import 'package:niman/src/projects/type_updates.dart';
+import 'package:niman/src/ui/guide_button.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/projects/project_icons.dart';
@@ -29,6 +30,7 @@ import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/projects/types/field_dialog.dart';
 import 'package:niman/src/ui/projects/types/field_text.dart';
 import 'package:niman/src/ui/projects/types/kind_dialog.dart';
+import 'package:niman/src/ui/projects/types/type_intro.dart';
 import 'package:niman/src/ui/projects/types/type_overview.dart';
 import 'package:niman/src/ui/projects/types/type_updates_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -66,6 +68,9 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
   /// Whether its Overview is on screen, and not a kind of note.
   bool _overview = false;
 
+  /// Whether the type is still the app's own, not copied in the library.
+  bool _untouched = false;
+
   /// What the app's own type has more than [_type].
   List<TypeAddition> _news = const [];
 
@@ -94,12 +99,14 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
     final types = await projectTypeNames(_session);
     final now = type ?? _type ?? types.first;
     final templates = await shownTemplates(_session, now);
+    final untouched = (await projectTemplates(_session, now)).isEmpty;
     final news = typeAdditions(now, templates);
     if (!mounted || asked != _asked) return;
     setState(() {
       _types = types;
       _type = now;
       _news = news;
+      _untouched = untouched;
       _shown = shown ?? _shown;
       if (shown != null) _overview = false;
       _templates = templates;
@@ -315,7 +322,10 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     key: const Key('project-types'),
-    appBar: AppBar(title: Text(AppStrings.projectTypesTitle)),
+    appBar: AppBar(
+      title: Text(AppStrings.projectTypesTitle),
+      actions: const [GuideButton('projects#changing-a-type')],
+    ),
     body: SafeArea(
       child: _type == null
           ? const SizedBox.shrink()
@@ -424,6 +434,7 @@ final class _ProjectTypesPageState extends State<ProjectTypesPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          TypeIntro(open: _untouched),
           Wrap(
             spacing: 12,
             crossAxisAlignment: WrapCrossAlignment.center,

@@ -6816,6 +6816,62 @@ final class LithuanianStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Skydelis dedamas jų apžvalgos gale.';
   @override
+  String get fieldNameHint => 'Tai, ką skaitote užrašo lape.';
+  @override
+  String get fieldTextHint => 'Keli žodžiai, kaip juos parašote.';
+  @override
+  String get fieldNumberHint => 'Skaičius palyginti ir rikiuoti.';
+  @override
+  String get fieldDateHint => 'Kalendoriaus diena.';
+  @override
+  String get fieldStoryDateHint => 'Istorijos diena jos pačios kalendoriuje.';
+  @override
+  String get fieldBooleanHint => 'Taip arba ne, su žymimuoju langeliu.';
+  @override
+  String get fieldPictureHint => 'Bibliotekos paveikslėlis, rodomas lape.';
+  @override
+  String get fieldFileHint => 'Bibliotekos failas, atveriamas iš lapo.';
+  @override
+  String get fieldChoiceHint =>
+      'Būsenai, vaidmeniui, svarbai: visada tos pačios reikšmės, kurias galima '
+      'skaičiuoti ir dėti į stulpelius.';
+  @override
+  String get fieldLinkHint => 'Kitas užrašas, vienu paspaudimu.';
+  @override
+  String get fieldLinksHint => 'Keli užrašai, kiekvienas vienu paspaudimu.';
+  @override
+  String get fieldChoicesHint =>
+      'Stulpeliai ir skaičiavimai laikosi šios tvarkos.';
+  @override
+  String get fieldChoiceAdd => 'Pridėti reikšmę';
+  @override
+  String get fieldListHint => 'Šalia pavadinimo, užrašų sąraše.';
+  @override
+  String get fieldTimelineHint => 'Savo dienos kortelėje: reikia datos.';
+  @override
+  String get fieldWhiteboardHint => 'Po pavadinimu, kai užrašas yra lentoje.';
+  @override
+  String get fieldSheetHint => 'Užrašo lape rodoma visada.';
+  @override
+  String get fieldExample => 'Kaip tai atrodo užraše';
+  @override
+  String get fieldWritten => 'Kaip tai įrašyta užraše';
+  @override
+  String get typeIntro => 'Kas yra projekto tipas?';
+  @override
+  String get typeIntroOverview =>
+      'Skydeliai, su kuriais atsiveria naujas projektas.';
+  @override
+  String get typeIntroKinds => 'Užrašų rūšys';
+  @override
+  String get typeIntroKindsHint =>
+      'Scenos, veikėjai, vietos: tos, kurių reikia.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Ką apie kiekvieną užsirašote ir kur tai matyti.';
+  @override
+  String get guideOpen => 'Atverti vadovą';
+  @override
   String get projectKindAdd => 'Pridėti užrašo rūšį';
   @override
   String get projectTypeNews => 'Nauja programėlės tipe';

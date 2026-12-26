@@ -6959,6 +6959,66 @@ final class GreekStrings extends Strings {
   String get kindInProjectsHint =>
       'Το πλαίσιο μπαίνει στο τέλος της επισκόπησής τους.';
   @override
+  String get fieldNameHint => 'Αυτό που διαβάζετε στην καρτέλα της σημείωσης.';
+  @override
+  String get fieldTextHint => 'Λίγες λέξεις, όπως τις γράφετε.';
+  @override
+  String get fieldNumberHint => 'Ένας αριθμός, για σύγκριση και ταξινόμηση.';
+  @override
+  String get fieldDateHint => 'Μια ημέρα του ημερολογίου.';
+  @override
+  String get fieldStoryDateHint =>
+      'Μια ημέρα της ιστορίας, στο δικό της ημερολόγιο.';
+  @override
+  String get fieldBooleanHint => 'Ναι ή όχι, με ένα πλαίσιο επιλογής.';
+  @override
+  String get fieldPictureHint =>
+      'Μια εικόνα της βιβλιοθήκης, που φαίνεται στην καρτέλα.';
+  @override
+  String get fieldFileHint =>
+      'Ένα αρχείο της βιβλιοθήκης, που ανοίγει από την καρτέλα.';
+  @override
+  String get fieldChoiceHint =>
+      'Για κατάσταση, ρόλο, προτεραιότητα: τιμές πάντα ίδιες, για μέτρημα και '
+      'στήλες.';
+  @override
+  String get fieldLinkHint => 'Μια άλλη σημείωση, με ένα πάτημα.';
+  @override
+  String get fieldLinksHint => 'Πολλές σημειώσεις, καθεμία με ένα πάτημα.';
+  @override
+  String get fieldChoicesHint =>
+      'Οι στήλες και οι μετρήσεις ακολουθούν αυτή τη σειρά.';
+  @override
+  String get fieldChoiceAdd => 'Προσθήκη τιμής';
+  @override
+  String get fieldListHint => 'Δίπλα στον τίτλο, στη λίστα των σημειώσεων.';
+  @override
+  String get fieldTimelineHint =>
+      'Στην κάρτα της ημέρας της: χρειάζεται ημερομηνία.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Κάτω από τον τίτλο, όταν η σημείωση είναι σε πίνακα.';
+  @override
+  String get fieldSheetHint => 'Στην καρτέλα της σημείωσης φαίνεται πάντα.';
+  @override
+  String get fieldExample => 'Πώς φαίνεται στη σημείωση';
+  @override
+  String get fieldWritten => 'Πώς γράφεται στη σημείωση';
+  @override
+  String get typeIntro => 'Τι είναι ένας τύπος έργου;';
+  @override
+  String get typeIntroOverview =>
+      'Τα πλαίσια με τα οποία ανοίγει ένα νέο έργο.';
+  @override
+  String get typeIntroKinds => 'Είδη σημειώσεων';
+  @override
+  String get typeIntroKindsHint => 'Σκηνές, χαρακτήρες, τόποι: όσα χρειάζεστε.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Τι σημειώνετε για το καθένα και πού φαίνεται.';
+  @override
+  String get guideOpen => 'Άνοιγμα του οδηγού';
+  @override
   String get projectKindAdd => 'Προσθήκη είδους σημείωσης';
   @override
   String get projectTypeNews => 'Νέα στον τύπο της εφαρμογής';

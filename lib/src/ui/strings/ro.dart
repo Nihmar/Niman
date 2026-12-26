@@ -6872,6 +6872,62 @@ final class RomanianStrings extends Strings {
   String get kindInProjectsHint =>
       'Panoul ajunge la sfârșitul prezentării lor.';
   @override
+  String get fieldNameHint => 'Ce citești pe fișa notei.';
+  @override
+  String get fieldTextHint => 'Câteva cuvinte, așa cum le scrii.';
+  @override
+  String get fieldNumberHint => 'Un număr, pentru comparat și ordonat.';
+  @override
+  String get fieldDateHint => 'O zi din calendar.';
+  @override
+  String get fieldStoryDateHint => 'O zi a poveștii, în calendarul ei.';
+  @override
+  String get fieldBooleanHint => 'Da sau nu, cu o casetă de bifat.';
+  @override
+  String get fieldPictureHint => 'O imagine din bibliotecă, arătată pe fișă.';
+  @override
+  String get fieldFileHint => 'Un fișier din bibliotecă, deschis de pe fișă.';
+  @override
+  String get fieldChoiceHint =>
+      'Pentru o stare, un rol, o prioritate: valori mereu la fel, de numărat '
+      'și de pus în coloane.';
+  @override
+  String get fieldLinkHint => 'Altă notă, la o atingere distanță.';
+  @override
+  String get fieldLinksHint =>
+      'Mai multe note, fiecare la o atingere distanță.';
+  @override
+  String get fieldChoicesHint =>
+      'Coloanele și numărătorile urmează această ordine.';
+  @override
+  String get fieldChoiceAdd => 'Adaugă o valoare';
+  @override
+  String get fieldListHint => 'Lângă titlu, în lista notelor.';
+  @override
+  String get fieldTimelineHint => 'Pe cardul zilei sale: are nevoie de o dată.';
+  @override
+  String get fieldWhiteboardHint => 'Sub titlu, când nota este pe o tablă.';
+  @override
+  String get fieldSheetHint => 'Pe fișa notei se vede mereu.';
+  @override
+  String get fieldExample => 'Cum arată în notă';
+  @override
+  String get fieldWritten => 'Cum este scris în notă';
+  @override
+  String get typeIntro => 'Ce este un tip de proiect?';
+  @override
+  String get typeIntroOverview =>
+      'Panourile cu care se deschide un proiect nou.';
+  @override
+  String get typeIntroKinds => 'Feluri de note';
+  @override
+  String get typeIntroKindsHint =>
+      'Scene, personaje, locuri: cele de care ai nevoie.';
+  @override
+  String get typeIntroFieldsHint => 'Ce notezi despre fiecare și unde se vede.';
+  @override
+  String get guideOpen => 'Deschide ghidul';
+  @override
   String get projectKindAdd => 'Adaugă un fel de notă';
   @override
   String get projectTypeNews => 'Noutăți în tipul aplicației';

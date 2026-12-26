@@ -3604,6 +3604,33 @@ abstract base class Strings {
   String get kindInOverviewHint;
   String get kindInProjects;
   String get kindInProjectsHint;
+
+  /// What a field of a type is, said where it is chosen (#1601).
+  String get fieldNameHint;
+  String get fieldTextHint;
+  String get fieldNumberHint;
+  String get fieldDateHint;
+  String get fieldStoryDateHint;
+  String get fieldBooleanHint;
+  String get fieldPictureHint;
+  String get fieldFileHint;
+  String get fieldChoiceHint;
+  String get fieldLinkHint;
+  String get fieldLinksHint;
+  String get fieldChoicesHint;
+  String get fieldChoiceAdd;
+  String get fieldListHint;
+  String get fieldTimelineHint;
+  String get fieldWhiteboardHint;
+  String get fieldSheetHint;
+  String get fieldExample;
+  String get fieldWritten;
+  String get typeIntro;
+  String get typeIntroOverview;
+  String get typeIntroKinds;
+  String get typeIntroKindsHint;
+  String get typeIntroFieldsHint;
+  String get guideOpen;
   String get projectKindAdd;
 
   /// What the app's type has more than the library's copy (#1601).

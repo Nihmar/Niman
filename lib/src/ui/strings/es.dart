@@ -6842,6 +6842,66 @@ final class SpanishStrings extends Strings {
   @override
   String get kindInProjectsHint => 'El panel va al final de su resumen.';
   @override
+  String get fieldNameHint => 'Lo que lees en la ficha de la nota.';
+  @override
+  String get fieldTextHint => 'Unas palabras, tal como las escribes.';
+  @override
+  String get fieldNumberHint => 'Un número, para comparar y ordenar.';
+  @override
+  String get fieldDateHint => 'Un día del calendario.';
+  @override
+  String get fieldStoryDateHint =>
+      'Un día de la historia, en su propio calendario.';
+  @override
+  String get fieldBooleanHint => 'Sí o no, con una casilla para marcar.';
+  @override
+  String get fieldPictureHint =>
+      'Una imagen de la biblioteca, mostrada en la ficha.';
+  @override
+  String get fieldFileHint =>
+      'Un archivo de la biblioteca, que se abre desde la ficha.';
+  @override
+  String get fieldChoiceHint =>
+      'Para un estado, un papel, una prioridad: valores siempre iguales, para '
+      'contar y poner en columnas.';
+  @override
+  String get fieldLinkHint => 'Otra nota, a un toque.';
+  @override
+  String get fieldLinksHint => 'Varias notas, cada una a un toque.';
+  @override
+  String get fieldChoicesHint =>
+      'Las columnas y los recuentos siguen este orden.';
+  @override
+  String get fieldChoiceAdd => 'Añadir un valor';
+  @override
+  String get fieldListHint => 'Junto al título, en la lista de notas.';
+  @override
+  String get fieldTimelineHint =>
+      'En la tarjeta de su día: necesita una fecha.';
+  @override
+  String get fieldWhiteboardHint =>
+      'Bajo el título, cuando la nota está en una pizarra.';
+  @override
+  String get fieldSheetHint => 'En la ficha de la nota se ve siempre.';
+  @override
+  String get fieldExample => 'Cómo se ve en la nota';
+  @override
+  String get fieldWritten => 'Cómo se escribe en la nota';
+  @override
+  String get typeIntro => '¿Qué es un tipo de proyecto?';
+  @override
+  String get typeIntroOverview =>
+      'Los paneles con los que se abre un proyecto nuevo.';
+  @override
+  String get typeIntroKinds => 'Tipos de nota';
+  @override
+  String get typeIntroKindsHint =>
+      'Escenas, personajes, lugares: los que necesitas.';
+  @override
+  String get typeIntroFieldsHint => 'Qué se anota de cada una y dónde se ve.';
+  @override
+  String get guideOpen => 'Abrir la guía';
+  @override
   String get projectKindAdd => 'Añadir un tipo de nota';
   @override
   String get projectTypeNews => 'Novedades del tipo de la aplicación';

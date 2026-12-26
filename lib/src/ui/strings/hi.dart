@@ -6657,6 +6657,59 @@ final class HindiStrings extends Strings {
   @override
   String get kindInProjectsHint => 'पैनल उनके अवलोकन के अंत में जाता है।';
   @override
+  String get fieldNameHint => 'जो आप नोट की शीट पर पढ़ते हैं।';
+  @override
+  String get fieldTextHint => 'कुछ शब्द, जैसे आप लिखते हैं।';
+  @override
+  String get fieldNumberHint => 'एक संख्या, तुलना और क्रम के लिए।';
+  @override
+  String get fieldDateHint => 'कैलेंडर का एक दिन।';
+  @override
+  String get fieldStoryDateHint => 'कहानी का एक दिन, उसके अपने कैलेंडर में।';
+  @override
+  String get fieldBooleanHint => 'हाँ या नहीं, एक चेकबॉक्स के साथ।';
+  @override
+  String get fieldPictureHint => 'लाइब्रेरी का एक चित्र, शीट पर दिखाया गया।';
+  @override
+  String get fieldFileHint => 'लाइब्रेरी की एक फ़ाइल, जो शीट से खुलती है।';
+  @override
+  String get fieldChoiceHint =>
+      'स्थिति, भूमिका या प्राथमिकता के लिए: हमेशा समान मान, जिन्हें गिना और '
+      'कॉलम में रखा जा सके।';
+  @override
+  String get fieldLinkHint => 'एक और नोट, एक टैप की दूरी पर।';
+  @override
+  String get fieldLinksHint => 'कई नोट, हर एक एक टैप की दूरी पर।';
+  @override
+  String get fieldChoicesHint => 'कॉलम और गिनती इसी क्रम में चलते हैं।';
+  @override
+  String get fieldChoiceAdd => 'मान जोड़ें';
+  @override
+  String get fieldListHint => 'शीर्षक के पास, नोट्स की सूची में।';
+  @override
+  String get fieldTimelineHint => 'अपने दिन के कार्ड पर: तारीख चाहिए।';
+  @override
+  String get fieldWhiteboardHint => 'शीर्षक के नीचे, जब नोट व्हाइटबोर्ड पर हो।';
+  @override
+  String get fieldSheetHint => 'नोट की शीट पर यह हमेशा दिखता है।';
+  @override
+  String get fieldExample => 'नोट में कैसा दिखता है';
+  @override
+  String get fieldWritten => 'नोट में कैसे लिखा जाता है';
+  @override
+  String get typeIntro => 'प्रोजेक्ट प्रकार क्या है?';
+  @override
+  String get typeIntroOverview => 'वे पैनल जिनके साथ नया प्रोजेक्ट खुलता है।';
+  @override
+  String get typeIntroKinds => 'नोट के प्रकार';
+  @override
+  String get typeIntroKindsHint => 'दृश्य, पात्र, स्थान: जो आपको चाहिए।';
+  @override
+  String get typeIntroFieldsHint =>
+      'हर एक के बारे में क्या लिखते हैं और कहाँ दिखता है।';
+  @override
+  String get guideOpen => 'गाइड खोलें';
+  @override
   String get projectKindAdd => 'नोट का प्रकार जोड़ें';
   @override
   String get projectTypeNews => 'ऐप के प्रकार में नया';

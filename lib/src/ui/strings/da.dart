@@ -6717,6 +6717,61 @@ final class DanishStrings extends Strings {
   @override
   String get kindInProjectsHint => 'Panelet kommer sidst i deres oversigt.';
   @override
+  String get fieldNameHint => 'Det, du læser på notens ark.';
+  @override
+  String get fieldTextHint => 'Et par ord, som du skriver dem.';
+  @override
+  String get fieldNumberHint => 'Et tal, til at sammenligne og sortere.';
+  @override
+  String get fieldDateHint => 'En dag i kalenderen.';
+  @override
+  String get fieldStoryDateHint => 'En dag i historien, i dens egen kalender.';
+  @override
+  String get fieldBooleanHint => 'Ja eller nej, med et felt til at afkrydse.';
+  @override
+  String get fieldPictureHint => 'Et billede fra biblioteket, vist på arket.';
+  @override
+  String get fieldFileHint => 'En fil fra biblioteket, der åbnes fra arket.';
+  @override
+  String get fieldChoiceHint =>
+      'Til en status, en rolle, en prioritet: værdier, der altid er de samme, '
+      'til at tælle og sætte i kolonner.';
+  @override
+  String get fieldLinkHint => 'En anden note, ét tryk væk.';
+  @override
+  String get fieldLinksHint => 'Flere noter, hver ét tryk væk.';
+  @override
+  String get fieldChoicesHint =>
+      'Kolonner og optællinger følger denne rækkefølge.';
+  @override
+  String get fieldChoiceAdd => 'Tilføj en værdi';
+  @override
+  String get fieldListHint => 'Ved siden af titlen, i listen over noter.';
+  @override
+  String get fieldTimelineHint => 'På kortet for sin dag: det kræver en dato.';
+  @override
+  String get fieldWhiteboardHint => 'Under titlen, når noten er på en tavle.';
+  @override
+  String get fieldSheetHint => 'På notens ark vises den altid.';
+  @override
+  String get fieldExample => 'Sådan ser det ud i noten';
+  @override
+  String get fieldWritten => 'Sådan står det i noten';
+  @override
+  String get typeIntro => 'Hvad er en projekttype?';
+  @override
+  String get typeIntroOverview => 'De paneler, et nyt projekt åbner med.';
+  @override
+  String get typeIntroKinds => 'Slags noter';
+  @override
+  String get typeIntroKindsHint =>
+      'Scener, figurer, steder: dem du har brug for.';
+  @override
+  String get typeIntroFieldsHint =>
+      'Det, du skriver ned om hver, og hvor det vises.';
+  @override
+  String get guideOpen => 'Åbn vejledningen';
+  @override
   String get projectKindAdd => 'Tilføj en slags note';
   @override
   String get projectTypeNews => 'Nyt i appens type';

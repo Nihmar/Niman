@@ -6052,6 +6052,56 @@ final class ChineseStrings extends Strings {
   @override
   String get kindInProjectsHint => '面板放在它们概览的末尾。';
   @override
+  String get fieldNameHint => '在笔记的信息页上看到的名称。';
+  @override
+  String get fieldTextHint => '几个字，照你写的样子。';
+  @override
+  String get fieldNumberHint => '一个数字，用于比较和排序。';
+  @override
+  String get fieldDateHint => '日历中的一天。';
+  @override
+  String get fieldStoryDateHint => '故事中的一天，使用故事自己的历法。';
+  @override
+  String get fieldBooleanHint => '是或否，用复选框勾选。';
+  @override
+  String get fieldPictureHint => '资料库中的图片，显示在信息页上。';
+  @override
+  String get fieldFileHint => '资料库中的文件，从信息页打开。';
+  @override
+  String get fieldChoiceHint => '用于状态、角色、优先级：固定的值，可以计数，也可以分列。';
+  @override
+  String get fieldLinkHint => '另一篇笔记，点一下即可打开。';
+  @override
+  String get fieldLinksHint => '多篇笔记，每篇点一下即可打开。';
+  @override
+  String get fieldChoicesHint => '列和计数按此顺序排列。';
+  @override
+  String get fieldChoiceAdd => '添加值';
+  @override
+  String get fieldListHint => '在笔记列表中，标题旁边。';
+  @override
+  String get fieldTimelineHint => '在当天的卡片上：需要日期。';
+  @override
+  String get fieldWhiteboardHint => '笔记在白板上时，标题下方。';
+  @override
+  String get fieldSheetHint => '在笔记的信息页上始终显示。';
+  @override
+  String get fieldExample => '在笔记中的样子';
+  @override
+  String get fieldWritten => '在笔记中的写法';
+  @override
+  String get typeIntro => '什么是项目类型？';
+  @override
+  String get typeIntroOverview => '新项目打开时显示的面板。';
+  @override
+  String get typeIntroKinds => '笔记种类';
+  @override
+  String get typeIntroKindsHint => '场景、人物、地点：你需要的那些。';
+  @override
+  String get typeIntroFieldsHint => '每种记录什么，显示在哪里。';
+  @override
+  String get guideOpen => '打开指南';
+  @override
   String get projectKindAdd => '添加笔记种类';
   @override
   String get projectTypeNews => '应用类型中的新内容';
