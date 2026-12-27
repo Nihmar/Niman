@@ -62,6 +62,12 @@ EpubProgressHere epubProgressHere(
   );
 }
 
+/// Whether a view that [scroll]s can go no further: the book's end.
+bool epubScrolledToEnd(ScrollController scroll) =>
+    scroll.hasClients &&
+    scroll.position.maxScrollExtent > 0 &&
+    scroll.position.extentAfter == 0;
+
 /// Keeps [view] as what the books' progress line shows in [session]'s
 /// library, the rest of their look as it was.
 Future<void> keepEpubProgressView(

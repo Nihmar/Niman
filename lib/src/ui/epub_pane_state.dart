@@ -453,15 +453,11 @@ final class EpubPaneState extends State<EpubPane> {
     final progress = _progress;
     final here = _here;
     if (document == null || progress == null || here == null) return;
-    final end =
-        _scroll.hasClients &&
-        _scroll.position.maxScrollExtent > 0 &&
-        _scroll.position.extentAfter == 0;
     here.value = epubProgressHere(
       document,
       progress,
       _readKey.currentState?.topAnchor,
-      atEnd: end,
+      atEnd: epubScrolledToEnd(_scroll),
     );
     _contents.current.value = here.value.entry;
   }
