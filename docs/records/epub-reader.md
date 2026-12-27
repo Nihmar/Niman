@@ -33,7 +33,11 @@ Read the EPUB with what the app has, draw it with the app's read view.
 - `lib/src/epub/epub_book.dart` — `parseEpub`: the book read into its parts
   (`EpubBook`: metadata, spine, chapters as Markdown, contents, the pictures
   and links the chapters name), one parse for the reader and the
-  conversion; `epub_info.dart` reads the package's metadata.
+  conversion. A chapter is converted on its own (`readEpubChapter`,
+  `epub_chapter_read.dart`), its pictures and links numbered through the
+  book afterwards, so the first opening of a long book converts its chapters
+  on up to four isolates (`parseEpubParallel`; under 1 MB of chapters, on
+  the reader's alone); `epub_info.dart` reads the package's metadata.
 - `lib/src/markdown/from_html/html_markdown.dart` — `HtmlMarkdown` (it began
   here as `XhtmlMarkdown` and is shared with web capture and the HTML
   import): one chapter's XHTML to Markdown, called with `xhtml: true`

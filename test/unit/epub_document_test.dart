@@ -7,7 +7,10 @@
 // ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:io';
 
+import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/epub/epub_archive.dart';
+import 'package:niman/src/epub/epub_book.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:path/path.dart' as p;
@@ -154,6 +157,54 @@ void main() {
       expect(again.pictures, document.pictures);
       expect(File(path).lastModifiedSync(), modified);
     });
+  });
+
+  test('chapters read several at a time make the same book', () async {
+    const png = [0x89, 0x50, 0x4E, 0x47, 1];
+    final file = writeTestEpub(
+      book('many.epub'),
+      chapters: [
+        for (var c = 0; c < 9; c++)
+          (
+            path: 'text/c$c.xhtml',
+            // The same picture in more than one, links to the ones around,
+            // and one chapter with no text.
+            body: c == 4
+                ? '<p> </p>'
+                : '<h1 id="t">Chapter $c</h1><p>${'words * ' * (c * 40)}</p>'
+                      '<p><img src="../images/p${c % 3}.png" alt="p$c"/> '
+                      '<a href="c${(c + 1) % 9}.xhtml#t">next</a> '
+                      '<a href="https://example.com/$c">out</a> '
+                      '<a href="#t">up</a></p>',
+          ),
+      ],
+      nav: '<ol><li><a href="text/c4.xhtml#t">Four</a></li></ol>',
+      omit: {'text/c6.xhtml'},
+      files: {for (var i = 0; i < 3; i++) 'OEBPS/images/p$i.png': png},
+    );
+    final input = InputFileStream(file.path);
+    addTearDown(input.closeSync);
+    final archive = EpubArchive.open(input);
+    final one = parseEpub(archive);
+    expect(one.chapters, hasLength(7));
+    expect(one.pictures, hasLength(3));
+    for (final workers in [1, 2, 3, 20]) {
+      final many = await parseEpubParallel(
+        file.path,
+        archive,
+        workers: workers,
+        alone: 0,
+      );
+      final reason = '$workers workers';
+      expect(many.pictures, one.pictures, reason: reason);
+      expect(many.links, one.links, reason: reason);
+      expect(many.contents, one.contents, reason: reason);
+      for (final (index, chapter) in one.chapters.indexed) {
+        expect(many.chapters[index].file, chapter.file, reason: reason);
+        expect(many.chapters[index].markdown, chapter.markdown, reason: reason);
+        expect(many.chapters[index].anchors, chapter.anchors, reason: reason);
+      }
+    }
   });
 
   test('an EPUB 2: its NCX, a prefixed OPF, a chapter missing', () {
