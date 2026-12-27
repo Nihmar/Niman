@@ -47,7 +47,22 @@ enum StepShape {
   trapezoid('[/', r'\]'),
 
   /// A box narrower at the foot, `[\\ /]`.
-  trapezoidAlt(r'[\', '/]');
+  trapezoidAlt(r'[\', '/]'),
+
+  /// Where a state diagram starts: `[*]` before an arrow.
+  start('', ''),
+
+  /// Where a state diagram ends: `[*]` after an arrow.
+  end('', ''),
+
+  /// A state diagram's bar that parts one arrow in several: `<<fork>>`.
+  fork('', ''),
+
+  /// The bar that joins several into one: `<<join>>`, drawn the same.
+  join('', ''),
+
+  /// A note on a state.
+  note('', '');
 
   new(this.open, this.close);
 
@@ -56,6 +71,16 @@ enum StepShape {
 
   /// What closes it.
   final String close;
+
+  /// The shapes of a flowchart's steps.
+  static final List<StepShape> ofFlowchart = [
+    for (final shape in values)
+      if (shape.open.isNotEmpty) shape,
+  ];
+
+  /// The shapes a state is given; a start, an end and a note are added as
+  /// they are.
+  static const List<StepShape> ofState = [rounded, choice, fork];
 }
 
 /// One step: an [id] that never changes once given, a [label] the person
@@ -69,6 +94,8 @@ final class StepDraft {
     this.shape = StepShape.box,
     this.group,
     this.className,
+    this.noteOn,
+    this.isLeft = false,
     this.kept = const [],
   });
 
@@ -89,6 +116,12 @@ final class StepDraft {
   /// there; any other is a `ClassUseDraft`'s.
   final String? className;
 
+  /// What a [StepShape.note] is on: a state or a group.
+  final String? noteOn;
+
+  /// Whether a note is on the left of it.
+  final bool isLeft;
+
   /// The lines kept as written after it.
   final List<String> kept;
 
@@ -96,15 +129,21 @@ final class StepDraft {
   String get shownLabel => label.isEmpty ? id : label;
 
   /// This step with what is given changed; the rest stays.
-  StepDraft copyWith({String? label, StepShape? shape, List<String>? kept}) =>
-      StepDraft(
-        id: id,
-        label: label ?? this.label,
-        shape: shape ?? this.shape,
-        group: group,
-        className: className,
-        kept: kept ?? this.kept,
-      );
+  StepDraft copyWith({
+    String? label,
+    StepShape? shape,
+    bool? isLeft,
+    List<String>? kept,
+  }) => StepDraft(
+    id: id,
+    label: label ?? this.label,
+    shape: shape ?? this.shape,
+    group: group,
+    className: className,
+    noteOn: noteOn,
+    isLeft: isLeft ?? this.isLeft,
+    kept: kept ?? this.kept,
+  );
 
   /// This step in the group [id], or in none.
   StepDraft inGroup(String? id) => StepDraft(
@@ -113,6 +152,8 @@ final class StepDraft {
     shape: shape,
     group: id,
     className: className,
+    noteOn: noteOn,
+    isLeft: isLeft,
     kept: kept,
   );
 
@@ -134,6 +175,8 @@ final class StepDraft {
       other.shape == shape &&
       other.group == group &&
       other.className == className &&
+      other.noteOn == noteOn &&
+      other.isLeft == isLeft &&
       listEquals(other.kept, kept);
 
   @override
@@ -143,6 +186,8 @@ final class StepDraft {
     shape,
     group,
     className,
+    noteOn,
+    isLeft,
     Object.hashAll(kept),
   );
 

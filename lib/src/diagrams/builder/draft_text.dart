@@ -37,6 +37,7 @@ String encodeDraftText(
   bool singleLine = false,
   bool trimmed = true,
   bool sequence = false,
+  bool colon = false,
 }) {
   final flat = text.replaceAll(
     RegExp(r'\r\n|\r|\n'),
@@ -60,7 +61,10 @@ String encodeDraftText(
     String? entity;
     if (ch == '"') {
       entity = '#quot;';
-    } else if (ch == ';' || (ch == '|' && pipe) || (ch == '#' && sequence)) {
+    } else if (ch == ';' ||
+        (ch == '|' && pipe) ||
+        (ch == '#' && sequence) ||
+        (ch == ':' && colon)) {
       entity = '#$code;';
     } else if (ch == '%' && i + 1 < flat.length && flat[i + 1] == '%') {
       entity = '#37;';

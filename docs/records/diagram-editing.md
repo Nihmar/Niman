@@ -219,3 +219,22 @@ it. `rows_form.dart` is the form of all three kinds that are a list.
 **Timeline** (`timeline_draft.dart`). The form, and on the drawing its texts and
 deletion: periods have no arrows for a **+** to draw. The first event is written
 on its period's line, the others under it.
+
+**State** (`state_reader.dart`, `state_order.dart`, `state_writer.dart`). A
+`FlowchartDraft` with `isState` on: its steps are states, its groups the states
+that hold others, and the flowchart's form, arrow sheet, groups and **+** are
+its own.
+
+- The parser's lines are read in one place, `state_statements.dart`, for the
+  drawing and for the builder.
+- Where a line stands says what it means here: a state is of the group it is
+  first named in, `[*]` is that of the group its arrow is in, and a group is
+  written once. So the lists are kept in the order they are written, which
+  `stateOrder` finds after each edit, as near as it can to the one before. What
+  is added is therefore not always last.
+- An arrow keeps the ends it was written with. The engine draws one to a group as
+  one to a state in it, and the signature holds both.
+- A start and an end have an id of the builder's, which no text has. One
+  without an arrow cannot be written, and is dropped.
+- A state's colours are not offered, since the engine draws none; `classDef`,
+  `class` and `style` lines are kept as written.

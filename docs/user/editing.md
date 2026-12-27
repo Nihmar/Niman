@@ -1542,10 +1542,11 @@ every one of them to parse and be drawn. The insert is one undo step.
 
 #### Diagram builder
 
-Six kinds — **pie**, **flowchart**, **sequence**, **mind map**, **Gantt** and
-**timeline** — carry a chevron in the picker, and choosing one opens a builder instead of dropping a starter: a
-form that makes the diagram without writing Mermaid. It starts from the
-kind's small example, ready to edit.
+Seven kinds — **pie**, **flowchart**, **sequence**, **mind map**, **Gantt**,
+**timeline** and **state** — carry a chevron in the picker, and choosing one
+opens a builder instead of dropping a starter: a form that makes the diagram
+without writing Mermaid. It starts from the kind's small example, ready to
+edit.
 
 - **Pie**: a title, a switch to show the values, and the slices as rows —
   the colour the pie draws it in, a label, a value with minus and plus (or
@@ -1612,6 +1613,15 @@ kind's small example, ready to edit.
   each. **Period**, **Event** and **Section** add after the selected row, and
   Enter in a period or an event starts the next event. A period moves with its
   events, and deleting it asks first; an event stays under a period.
+- **State**: the flowchart's builder, with **States**, **Arrows** and
+  **Groups**. A state is a plain one, a choice, or the bar of a **Fork or
+  join**; **More** adds the last, and a **Start**, an **End** and a **Note**.
+  There is one start and one end for the diagram and one for each group, tied to
+  the selected state as they are added, and gone with their last arrow. A note
+  is on a state or a group, left or right of it, and goes where that goes. An
+  arrow has a label and no other look; a group — Mermaid's composite state —
+  can be empty, and is then drawn as a state. The order the lists have is the
+  one the text is written in, so an arrow inside a group comes with the group.
 
 **Colour** offers none, eight ready ones, and **Other…** for any; in a
 flowchart also the diagram's own classes (`classDef`) by their names. A colour
@@ -1654,7 +1664,8 @@ to draw yet. The fit button puts a zoomed or dragged preview back.
   and delete for a note; the title or text, the colour or kind, and delete for
   a group, a box or a block; text, shape, a level out, a level in and delete for
   a topic; text, progress, critical, milestone and delete for a task; text and
-  delete for a section, a period or an event. A pie has no bar: its values are in the form.
+  delete for a section, a period or an event; text, shape, note, group and
+  delete for a state. A pie has no bar: its values are in the form.
 - **Keys**, once the drawing has been clicked: Enter or F2 opens the text of
   what is selected, Delete or Backspace deletes it.
 
@@ -1708,9 +1719,9 @@ Insert.
   in a sequence, a participant created or destroyed on the way, a `link` of
   one not named yet, a note over three or more, and an `else` where it has no
   place; in a mind map, a class on a topic's own line (`:::urgent`);
-  in a Gantt chart, two tasks with one id; in a pie,
-  any comment
-  or directive, and a slice that is not above zero; and in any of them
+  in a Gantt chart, two tasks with one id; in a state diagram, a class on a
+  state (`:::hot`), parallel regions (`--`) and a group whose name an arrow
+  outside it used first; in a pie, any comment or directive, and a slice that is not above zero; and in any of them
   something defined twice in different ways, an id it cannot write back, or a
   line Mermaid itself does not read. A dialog
   names the line of the note and says in words what is there; **Edit as
@@ -1718,8 +1729,8 @@ Insert.
   editor first), and Cancel leaves everything as it was. Nothing is ever
   dropped or rewritten to make a block fit.
 - **Too big.** A block of more than 300 rows (slices; steps, arrows and
-  groups; participants and what happens between them; topics; the rows of a Gantt chart or a timeline) is refused the same
-  way. It is not a matter of speed: such a diagram cannot be read in the
+  groups; participants and what happens between them; topics; the rows of a
+  Gantt chart or a timeline) is refused the same way. It is not a matter of speed: such a diagram cannot be read in the
   preview, and a form of hundreds of rows is a poor way to work on it. The
   text is the better tool. A fence inside a quote or a list is refused too,
   since the builder does not reach into other blocks.

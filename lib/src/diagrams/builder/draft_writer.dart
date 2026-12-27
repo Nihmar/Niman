@@ -12,6 +12,7 @@ import 'package:niman/src/diagrams/builder/pie_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_writer.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_writer.dart';
+import 'package:niman/src/diagrams/builder/state_writer.dart';
 import 'package:niman/src/diagrams/builder/timeline_draft.dart';
 import 'package:niman/src/diagrams/builder/timeline_writer.dart';
 
@@ -22,6 +23,7 @@ import 'package:niman/src/diagrams/builder/timeline_writer.dart';
 /// the same way, and reading it back gives an equal draft.
 String writeDraft(DiagramDraft draft) => switch (draft) {
   PieDraft() => writePie(draft),
+  FlowchartDraft(isState: true) => writeStateDiagram(draft),
   FlowchartDraft() => writeFlowchart(draft),
   SequenceDraft() => writeSequence(draft),
   MindMapDraft() => writeMindMap(draft),

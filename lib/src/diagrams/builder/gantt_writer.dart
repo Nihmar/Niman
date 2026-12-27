@@ -37,11 +37,7 @@ String _daysOff(GanttDaysOff off) => [
 /// which would part it, and a blank for none.
 String writeRowText(String text) => text.isEmpty
     ? '#32;'
-    : encodeDraftText(
-        text,
-        singleLine: true,
-        sequence: true,
-      ).replaceAll(':', '#58;');
+    : encodeDraftText(text, singleLine: true, sequence: true, colon: true);
 
 /// [written], a row's text at the start of its line, with its first letter
 /// an entity where [keyword] would read a statement there.

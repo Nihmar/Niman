@@ -30,6 +30,7 @@ import 'package:niman/src/ui/diagram_builder/mindmap_actions.dart';
 import 'package:niman/src/ui/diagram_builder/selection_action.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_actions.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_note_row.dart';
+import 'package:niman/src/ui/diagram_builder/state_actions.dart';
 import 'package:niman/src/ui/diagram_builder/step_shape_glyph.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -47,6 +48,8 @@ List<SelectionAction> selectionActions(
   final at = part is DraftRow ? part.index : -1;
   final row = at >= 0 && at < rows.length ? rows[at] : null;
   final own = switch ((draft, row)) {
+    // A transition is one line with one arrowhead.
+    (FlowchartDraft(isState: true), ArrowDraft()) => const <SelectionAction>[],
     (final FlowchartDraft chart, final ArrowDraft arrow) => _arrow(
       arrow,
       (next) => controller.update(chart.updateArrow(at, next)),
@@ -77,6 +80,19 @@ List<SelectionAction> selectionActions(
     ],
     (SequenceDraft(), SectionDraft()) => [?addSectionAction(controller, at)],
     (SequenceDraft(), SequenceItemDraft()) => const <SelectionAction>[],
+    (final FlowchartDraft chart, _) when chart.isState => [
+      if (_stepOf(chart, controller.selected) case final step
+          when step == null
+              ? chart.group(controller.selected ?? '') == null
+              : chart.isStep(step))
+        _stepShape(
+          step,
+          color,
+          (id, shape) => controller.update(chart.updateStep(id, shape: shape)),
+          isState: true,
+        ),
+      ...stateActions(context, controller, controller.selected),
+    ],
     (final FlowchartDraft chart, _)
         when chart.group(controller.selected ?? '') != null =>
       [
@@ -88,7 +104,7 @@ List<SelectionAction> selectionActions(
       [sequenceColourAction(context, controller, part!)],
     (final FlowchartDraft chart, _) => [
       _stepShape(
-        controller.selected == null ? null : chart.step(controller.selected!),
+        _stepOf(chart, controller.selected),
         color,
         (id, shape) => controller.update(chart.updateStep(id, shape: shape)),
       ),
@@ -148,6 +164,7 @@ bool _stays(DiagramDraft draft, DraftPart part) {
 /// title can be typed over only in its row.
 bool _isUndrawn(DiagramDraft draft, DraftPart part) =>
     draft is FlowchartDraft &&
+    !draft.isState &&
     part is DraftBox &&
     draft.group(part.id) != null &&
     draft.stepsIn(part.id) == 0;
@@ -166,19 +183,30 @@ String partTextName(DiagramDraft draft, DraftPart? part) => switch (part) {
   _ => AppStrings.diagramBuilderText,
 };
 
+StepDraft? _stepOf(FlowchartDraft chart, String? id) =>
+    id == null ? null : chart.step(id);
+
 SelectionAction _stepShape(
   StepDraft? step,
   Color color,
-  void Function(String id, StepShape shape) onShape,
-) => SelectionAction.menu(
+  void Function(String id, StepShape shape) onShape, {
+  bool isState = false,
+}) => SelectionAction.menu(
   name: 'shape',
   label: AppStrings.diagramBuilderShape,
-  icon: StepShapeGlyph(shape: step?.shape ?? StepShape.box, color: color),
-  value: step == null ? null : stepShapeLabel(step.shape),
+  icon: StepShapeGlyph(
+    shape: step?.shape ?? (isState ? StepShape.rounded : StepShape.box),
+    color: color,
+  ),
+  value: step == null
+      ? null
+      : isState
+      ? stateShapeLabel(step.shape)
+      : stepShapeLabel(step.shape),
   choices: [
-    for (final shape in StepShape.values)
+    for (final shape in isState ? StepShape.ofState : StepShape.ofFlowchart)
       SelectionChoice(
-        label: stepShapeLabel(shape),
+        label: isState ? stateShapeLabel(shape) : stepShapeLabel(shape),
         icon: StepShapeGlyph(shape: shape, color: color),
         onChosen: () => onShape(step!.id, shape),
       ),

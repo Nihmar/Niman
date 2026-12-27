@@ -185,7 +185,7 @@ FlowchartDraft randomFlowchart(Random random) {
   for (var i = 0; i < count; i++) {
     chart = chart.addStep(
       label: random.nextInt(8) == 0 ? '' : nastyText(random),
-      shape: pick(random, StepShape.values),
+      shape: pick(random, StepShape.ofFlowchart),
       group: pick(random, [null, for (final group in chart.groups) group.id]),
     );
   }

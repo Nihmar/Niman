@@ -40,7 +40,7 @@ String? bodySignature(String body) {
 }
 
 /// The signature of [diagram], and null for a kind with no builder. A mind
-/// map is a flowchart to the engine.
+/// map and a state diagram are flowcharts to the engine.
 ///
 /// It lists what the builder writes and reads: a flowchart's direction,
 /// nodes (id, label, shape, look, classes), edges, subgraphs, classes and
@@ -147,7 +147,7 @@ Map<String, Object?> _flowchart(Flowchart chart) {
       for (final node in chart.nodes)
         [
           node.id,
-          node.label,
+          _broken(node.label),
           node.shape.name,
           _look(node.style),
           classes(node.id),
@@ -170,10 +170,10 @@ Map<String, Object?> _flowchart(Flowchart chart) {
     'subgraphs': [
       for (final subgraph in chart.subgraphs)
         [
-          subgraph.title,
+          _broken(subgraph.title),
           // The layout takes them as a set.
           [...subgraph.nodeIds]
-            ..sort((a, b) => (order[a] ?? 0).compareTo(order[b] ?? 0)),
+            ..sort((a, b) => _compare(order[a] ?? -1, order[b] ?? -1, a, b)),
           subgraph.direction?.name,
           place[subgraph.parent],
           _look(subgraph.style),
@@ -192,6 +192,12 @@ Map<String, Object?> _flowchart(Flowchart chart) {
     'unmet': _bySubject(chart.unmet),
   };
 }
+
+/// [label] with every line break written the one way: they draw the same.
+String _broken(String label) => label.replaceAll('\n', '<br/>');
+
+int _compare(int a, int b, String first, String second) =>
+    a == b ? first.compareTo(second) : a.compareTo(b);
 
 /// The statements about the whole diagram, of which the last wins.
 final RegExp _texts = RegExp(

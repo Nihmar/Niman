@@ -4,6 +4,7 @@ import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
+import 'package:niman/src/ui/diagram_builder/step_shape_glyph.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -109,15 +110,19 @@ final class _ArrowEditorState extends State<ArrowEditor> {
     final chart = widget.chart;
     final initial = widget.initial;
     final from = widget.from;
+    final starts = chart.arrowStarts;
     _from =
         initial?.from ??
-        (chart.arrowEnds.contains(from) ? from! : chart.steps.last.id);
+        (starts.contains(from)
+            ? from!
+            // The last step, or a group where a state diagram has no step.
+            : starts.lastWhere(
+                (id) => chart.step(id) != null,
+                orElse: () => starts.last,
+              ));
     _to =
         initial?.to ??
-        [
-          for (final step in chart.steps) step.id,
-          ...chart.arrowEnds,
-        ].firstWhere(
+        chart.arrowEnds.firstWhere(
           (id) => id != _from && chart.canJoin(_from, id),
           orElse: () => _from,
         );
@@ -155,7 +160,7 @@ final class _ArrowEditorState extends State<ArrowEditor> {
       isDense: true,
       border: const OutlineInputBorder(),
     ),
-    options: [for (final id in ids) (id, widget.chart.shownNameOf(id) ?? id)],
+    options: [for (final id in ids) (id, stepName(widget.chart, id))],
     onChanged: onChanged,
   );
 
@@ -192,7 +197,7 @@ final class _ArrowEditorState extends State<ArrowEditor> {
           _picker(
             AppStrings.diagramBuilderFrom,
             _from,
-            widget.chart.arrowEnds,
+            widget.chart.arrowStarts,
             _leave,
           ),
           Align(
@@ -200,11 +205,15 @@ final class _ArrowEditorState extends State<ArrowEditor> {
               key: const Key('arrow-swap'),
               tooltip: AppStrings.diagramBuilderSwap,
               icon: const Icon(Icons.swap_vert),
-              onPressed: () => setState(() {
-                final from = _from;
-                _from = _to;
-                _to = from;
-              }),
+              // Nothing leaves an end or reaches a start.
+              onPressed:
+                  widget.chart.isState && !widget.chart.canJoin(_to, _from)
+                  ? null
+                  : () => setState(() {
+                      final from = _from;
+                      _from = _to;
+                      _to = from;
+                    }),
             ),
           ),
           _picker(
@@ -223,22 +232,24 @@ final class _ArrowEditorState extends State<ArrowEditor> {
             onChanged: (text) => _label = text,
           ),
           const SizedBox(height: 12),
-          _choices<ArrowLine>(
-            AppStrings.diagramBuilderLine,
-            ArrowLine.values,
-            _line,
-            arrowLineLabel,
-            (line) => setState(() => _line = line),
-          ),
-          _choices<ArrowEnds>(
-            AppStrings.diagramBuilderEnds,
-            ArrowEnds.values,
-            _ends,
-            arrowEndsLabel,
-            _line == ArrowLine.invisible
-                ? null
-                : (ends) => setState(() => _ends = ends),
-          ),
+          if (!widget.chart.isState) ...[
+            _choices<ArrowLine>(
+              AppStrings.diagramBuilderLine,
+              ArrowLine.values,
+              _line,
+              arrowLineLabel,
+              (line) => setState(() => _line = line),
+            ),
+            _choices<ArrowEnds>(
+              AppStrings.diagramBuilderEnds,
+              ArrowEnds.values,
+              _ends,
+              arrowEndsLabel,
+              _line == ArrowLine.invisible
+                  ? null
+                  : (ends) => setState(() => _ends = ends),
+            ),
+          ],
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,

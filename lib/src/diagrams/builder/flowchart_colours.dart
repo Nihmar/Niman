@@ -91,12 +91,14 @@ extension FlowchartColours on FlowchartDraft {
   /// its look; not its arrows.
   FlowchartDraft duplicateStep(String id) {
     final step = this.step(id)!;
+    final fresh = freshId;
     final next = addStep(
       label: step.label,
       shape: step.shape,
       group: step.group,
     );
-    final copy = next.steps.last;
+    final copy = next.step(fresh)!;
+    if (isState) return next;
     return next.copyWith(
       steps: [...steps, copy.withClass(step.className)],
       looks: [

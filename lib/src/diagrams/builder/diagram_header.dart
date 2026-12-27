@@ -24,7 +24,9 @@ bool sourceHasBuilder(String source) {
     'sequencediagram' ||
     'mindmap' ||
     'gantt' ||
-    'timeline' => true,
+    'timeline' ||
+    'statediagram' ||
+    'statediagram-v2' => true,
     _ => false,
   };
 }

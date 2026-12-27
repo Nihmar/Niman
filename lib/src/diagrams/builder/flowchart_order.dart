@@ -5,6 +5,7 @@ library;
 import 'dart:math';
 
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/state_order.dart';
 
 /// What stands at a place of the written chart.
 enum FlowPlaceKind {
@@ -43,6 +44,7 @@ typedef FlowPlace = ({FlowPlaceKind kind, int index, int depth});
 /// groups, the ones that would come too late are written first, outside,
 /// and named bare inside their group.
 List<FlowPlace> flowchartOrder(FlowchartDraft chart) {
+  if (chart.isState) return stateOrder(chart).places;
   List<FlowPlace> looks({required bool leading}) => [
     for (final (i, look) in chart.looks.indexed)
       if (look.leading == leading)

@@ -7,17 +7,20 @@ import 'dart:ui';
 
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/gantt_draft.dart';
 import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
 import 'package:niman/src/diagrams/builder/sectioned_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
+import 'package:niman/src/diagrams/builder/step_draft.dart';
 import 'package:niman/src/diagrams/diagram_drawing.dart';
 import 'package:niman/src/diagrams/diagram_layout.dart';
 import 'package:niman/src/diagrams/flow_model.dart';
 import 'package:niman/src/diagrams/gantt_geometry.dart';
 import 'package:niman/src/diagrams/pie_geometry.dart';
 import 'package:niman/src/diagrams/sequence_geometry.dart';
+import 'package:niman/src/diagrams/state_parser.dart';
 import 'package:niman/src/diagrams/timeline_geometry.dart';
 
 /// One part of the drawing, in the drawing's own coordinates.
@@ -94,6 +97,9 @@ List<DraftTarget> draftTargets(DiagramDraft draft, DiagramDrawing drawing) =>
           if (i < draft.topics.length)
             DraftTarget(part: DraftBox(draft.topics[i].id), rect: laid.rect),
       ],
+      FlowDrawing(:final layout)
+          when draft is FlowchartDraft && draft.isState =>
+        _states(draft, layout),
       FlowDrawing(:final layout) => [
         for (final laid in layout.subgraphs)
           DraftTarget(
@@ -118,6 +124,39 @@ List<DraftTarget> draftTargets(DiagramDraft draft, DiagramDrawing drawing) =>
       ),
       _ => const [],
     };
+
+/// A state diagram's: the engine names a start, an end and a note its own
+/// way, and draws a tie from each note, which is no arrow.
+List<DraftTarget> _states(FlowchartDraft draft, DiagramLayout layout) {
+  final notes = [
+    for (final step in draft.steps)
+      if (step.shape == StepShape.note) step.id,
+  ];
+  final ids = {
+    for (final step in draft.steps)
+      if (step.shape == StepShape.start)
+        stateStartId(step.group ?? ''): step.id
+      else if (step.shape == StepShape.end)
+        stateEndId(step.group ?? ''): step.id,
+    for (final (i, id) in notes.indexed) 'note-$i': id,
+  };
+  return [
+    for (final laid in layout.subgraphs)
+      DraftTarget(
+        part: DraftBox(laid.subgraph.id),
+        rect: laid.rect,
+        textRect: laid.titleRect,
+        isFrame: true,
+      ),
+    for (final (i, edge) in layout.edges.indexed)
+      if (i < draft.arrows.length) _arrow(i, edge),
+    for (final laid in layout.nodes)
+      DraftTarget(
+        part: DraftBox(ids[laid.node.id] ?? laid.node.id),
+        rect: laid.rect,
+      ),
+  ];
+}
 
 List<DraftTarget> _gantt(GanttDraft draft, GanttLayout layout) => [
   if (layout.titleBox case final box?)

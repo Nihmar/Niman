@@ -12,6 +12,7 @@ import 'package:niman/src/diagrams/builder/gantt_reader.dart';
 import 'package:niman/src/diagrams/builder/mindmap_reader.dart';
 import 'package:niman/src/diagrams/builder/pie_reader.dart';
 import 'package:niman/src/diagrams/builder/sequence_reader.dart';
+import 'package:niman/src/diagrams/builder/state_reader.dart';
 import 'package:niman/src/diagrams/builder/timeline_reader.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_lines.dart';
@@ -62,6 +63,7 @@ DraftRead readDraft(String body) {
       'pie' => readPie(withoutKeptLines(lines)),
       'mindmap' => readMindMap(body, lines),
       'gantt' => readGantt(lines),
+      'statediagram' || 'statediagram-v2' => readStateDiagram(body, lines),
       'timeline' => readTimeline(lines),
       _ => throw DraftUnsupported(
         header.number,

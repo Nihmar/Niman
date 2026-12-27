@@ -72,9 +72,15 @@ Future<bool> _agreed(
         AppStrings.diagramBuilderRemoveGroupBody,
         AppStrings.diagramBuilderRemove,
       ),
+    // A start and an end are nothing without their arrows.
+    (final FlowchartDraft before, FlowchartDraft())
+        when !before.isStep(before.step(id)!) =>
+      (0, '', (int _) => '', ''),
     (final FlowchartDraft before, final FlowchartDraft after) => (
       before.arrows.length - after.arrows.length,
-      AppStrings.diagramBuilderDeleteStepTitle,
+      before.isState
+          ? AppStrings.diagramBuilderDeleteStateTitle
+          : AppStrings.diagramBuilderDeleteStepTitle,
       AppStrings.diagramBuilderDeleteStepBody,
       AppStrings.actionDelete,
     ),

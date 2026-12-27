@@ -19,8 +19,8 @@ import 'package:niman/src/ui/strings.dart';
 
 /// Reopening a diagram of the note in its builder (#1415).
 ///
-/// The Edit button of a diagram whose kind has a builder, the editor menu's and
-/// the palette's **Edit diagram** all come here. The block is read back
+/// The Edit button of a diagram whose kind has a builder, the editor menu's
+/// and the palette's **Edit diagram** all come here. The block is read back
 /// into a draft; a block the builder cannot hold exactly is not opened, and
 /// the person is told which line and offered the text instead. Save writes
 /// the new body over the old as one undo step, and only if the note still

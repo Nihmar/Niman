@@ -22,24 +22,34 @@ PreviewHandles flowchartHandles(DiagramBuilderController controller) {
   }
 
   void addAfter(String from) {
-    final next = chart().addStepAfter(from);
-    controller.update(next, select: DraftBox(next.steps.last.id), reveal: true);
+    final id = chart().freshId;
+    controller.update(
+      chart().addStepAfter(from),
+      select: DraftBox(id),
+      reveal: true,
+    );
   }
 
   return PreviewHandles(
     direction: chart().direction,
-    afterLabel: AppStrings.diagramBuilderAddAfter,
+    afterLabel: chart().isState
+        ? AppStrings.diagramBuilderAddStateAfter
+        : AppStrings.diagramBuilderAddAfter,
+    besideLabel: chart().isState
+        ? AppStrings.diagramBuilderAddStateBeside
+        : null,
     onAfter: addAfter,
     onConnect: (from, to) {
-      final next = chart().addArrow(ArrowDraft(from: from, to: to));
+      final arrow = ArrowDraft(from: from, to: to);
+      final next = chart().addArrow(arrow);
       controller.update(
         next,
-        select: DraftRow(next.arrows.length - 1),
+        select: DraftRow(next.placeOf(arrow)),
         reveal: true,
       );
     },
     // A group with no step in it is not drawn, and has none.
-    carries: (id) => chart().arrowEnds.contains(id),
+    carries: (id) => chart().arrowStarts.contains(id),
     canConnect: (from, to) => chart().canJoin(from, to),
     onBeside: (id) {
       final from = leadsTo(id);

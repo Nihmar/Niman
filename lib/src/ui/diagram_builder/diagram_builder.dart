@@ -43,7 +43,8 @@ bool diagramKindHasBuilder(DiagramKind kind) => switch (kind) {
   DiagramKind.sequence ||
   DiagramKind.mindMap ||
   DiagramKind.gantt ||
-  DiagramKind.timeline => true,
+  DiagramKind.timeline ||
+  DiagramKind.stateDiagram => true,
   _ => false,
 };
 
@@ -86,7 +87,7 @@ DiagramDraft starterDraft(DiagramKind kind) {
   return switch (kind) {
     DiagramKind.pie => const PieDraft(),
     DiagramKind.sequence => const SequenceDraft(),
-    _ => const FlowchartDraft(),
+    _ => FlowchartDraft(isState: kind == DiagramKind.stateDiagram),
   };
 }
 
@@ -162,6 +163,10 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
       _editing
           ? AppStrings.diagramBuilderEditTitleTimeline
           : AppStrings.diagramBuilderTitleTimeline,
+    DiagramKind.stateDiagram =>
+      _editing
+          ? AppStrings.diagramBuilderEditTitleState
+          : AppStrings.diagramBuilderTitleState,
     _ =>
       _editing
           ? AppStrings.diagramBuilderEditTitleFlowchart
@@ -218,7 +223,8 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
     style: _style(context),
     bar: widget.dialog,
     handlesFor: switch (widget.kind) {
-      DiagramKind.flowchart => (_) => flowchartHandles(_controller),
+      DiagramKind.flowchart ||
+      DiagramKind.stateDiagram => (_) => flowchartHandles(_controller),
       DiagramKind.sequence => (_) => sequenceHandles(_controller),
       DiagramKind.mindMap => (_) => mindMapHandles(_controller),
       DiagramKind.gantt => (_) => ganttHandles(_controller),
@@ -395,5 +401,6 @@ DiagramKind diagramKindOfDraft(DiagramDraft draft) => switch (draft) {
   MindMapDraft() => DiagramKind.mindMap,
   GanttDraft() => DiagramKind.gantt,
   TimelineDraft() => DiagramKind.timeline,
+  FlowchartDraft(isState: true) => DiagramKind.stateDiagram,
   _ => DiagramKind.flowchart,
 };

@@ -96,7 +96,8 @@ void main() {
     expect(sourceHasBuilder('SEQUENCEDIAGRAM'), isTrue);
     expect(sourceHasBuilder('mindmap\n  root'), isTrue);
     expect(sourceHasBuilder('classDiagram\n  A <|-- B'), isFalse);
-    expect(sourceHasBuilder('stateDiagram-v2\n [*] --> A'), isFalse);
+    expect(sourceHasBuilder('stateDiagram-v2\n [*] --> A'), isTrue);
+    expect(sourceHasBuilder('stateDiagram\n [*] --> A'), isTrue);
     expect(sourceHasBuilder('%% note\nflowchart TD'), isFalse);
     expect(sourceHasBuilder(''), isFalse);
     expect(sourceHasBuilder('pies'), isFalse);

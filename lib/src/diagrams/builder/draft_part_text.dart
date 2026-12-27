@@ -24,7 +24,10 @@ String? draftPartText(DiagramDraft draft, DraftPart part) {
   }
   return switch (part) {
     DraftBox(:final id) => switch (draft) {
-      FlowchartDraft() => draft.step(id)?.label ?? draft.group(id)?.title,
+      FlowchartDraft() => switch (draft.step(id)) {
+        final step? => draft.hasText(step) ? step.label : null,
+        null => draft.group(id)?.title,
+      },
       SequenceDraft() => draft.participant(id)?.label ?? draft.box(id)?.title,
       _ => null,
     },
