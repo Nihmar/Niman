@@ -18,7 +18,13 @@ bool sourceHasBuilder(String source) {
   }
   if (end == at) return false;
   return switch (source.substring(at, end).toLowerCase()) {
-    'pie' || 'flowchart' || 'graph' || 'sequencediagram' || 'mindmap' => true,
+    'pie' ||
+    'flowchart' ||
+    'graph' ||
+    'sequencediagram' ||
+    'mindmap' ||
+    'gantt' ||
+    'timeline' => true,
     _ => false,
   };
 }

@@ -1542,8 +1542,8 @@ every one of them to parse and be drawn. The insert is one undo step.
 
 #### Diagram builder
 
-Four kinds — **pie**, **flowchart**, **sequence** and **mind map** — carry a
-chevron in the picker, and choosing one opens a builder instead of dropping a starter: a
+Six kinds — **pie**, **flowchart**, **sequence**, **mind map**, **Gantt** and
+**timeline** — carry a chevron in the picker, and choosing one opens a builder instead of dropping a starter: a
 form that makes the diagram without writing Mermaid. It starts from the
 kind's small example, ready to edit.
 
@@ -1598,6 +1598,20 @@ kind's small example, ready to edit.
   its row is dragged or moved from its menu. The menu also gives it an
   outline — a box, a rounded box, a circle, a hexagon or none — and deletes it,
   asking first when others are under it. The root stays.
+- **Gantt**: a title, then sections and tasks, a row each. A task says from when
+  to when it runs, and the selected one opens on what makes it so. **Starts** is
+  a date — typed as the chart writes its dates, or from a calendar —, when the
+  task before it ends, or after another task; **Lasts** is a number of days,
+  weeks, hours or minutes, or it ends on a date or when another task starts. A
+  task that would wait for itself is not offered. Its **Progress** is planned,
+  under way or done, and it can be **Critical** and a **Milestone**. Under the
+  rows are the **Days off** — days of the week and dates, which no task counts —
+  and how the axis writes its dates. When a task others wait for is deleted,
+  they keep the days they had.
+- **Timeline**: a title, then sections, periods and the events of each, a row
+  each. **Period**, **Event** and **Section** add after the selected row, and
+  Enter in a period or an event starts the next event. A period moves with its
+  events, and deleting it asks first; an event stays under a period.
 
 **Colour** offers none, eight ready ones, and **Other…** for any; in a
 flowchart also the diagram's own classes (`classDef`) by their names. A colour
@@ -1631,14 +1645,16 @@ to draw yet. The fit button puts a zoomed or dragged preview back.
   participant with a message to it. An arrow from a step to itself is made
   in the form. A topic of a mind map has the two **+** as well, one for a topic
   under it and one for a topic beside it; the first, dragged to another topic,
-  hangs that one from this one.
+  hangs that one from this one. So has a task of a Gantt chart: a tap adds a
+  task after it, and dragged to another task, that one starts when it ends.
 - **The bar** of the selection, beside it on the desktop and at the bottom
   on a phone: text, shape, colour, group and delete for a step; name, shape,
   box and delete for a participant; label, line, ends and delete for an arrow;
   text, arrow style, activity and delete for a message; text, where it sits
   and delete for a note; the title or text, the colour or kind, and delete for
   a group, a box or a block; text, shape, a level out, a level in and delete for
-  a topic. A pie has no bar: its values are in the form.
+  a topic; text, progress, critical, milestone and delete for a task; text and
+  delete for a section, a period or an event. A pie has no bar: its values are in the form.
 - **Keys**, once the drawing has been clicked: Enter or F2 opens the text of
   what is selected, Delete or Backspace deletes it.
 
@@ -1675,7 +1691,8 @@ Insert.
   builder does not edit but can put back is a locked row, **Kept as
   written**, that shows it as it is: a comment, a `click`, a participant's
   `link`, an accessibility text, a sequence's title, a directive
-  (`%%{init: …}%%`), the front matter, a topic's `::icon(…)`. It says what it comes after, and is
+  (`%%{init: …}%%`), the front matter, a topic's `::icon(…)`, a Gantt
+  chart's `todayMarker`. It says what it comes after, and is
   written back after it. If that is deleted the line stays where it was; its
   own menu deletes it. A comment at the end of a line goes on the line below
   (after a sequence's text a `%%` is no comment: Mermaid reads it as text);
@@ -1690,7 +1707,8 @@ Insert.
   a `click` written before its step, which other Mermaid apps ignore;
   in a sequence, a participant created or destroyed on the way, a `link` of
   one not named yet, a note over three or more, and an `else` where it has no
-  place; in a mind map, a class on a topic's own line (`:::urgent`); in a pie,
+  place; in a mind map, a class on a topic's own line (`:::urgent`);
+  in a Gantt chart, two tasks with one id; in a pie,
   any comment
   or directive, and a slice that is not above zero; and in any of them
   something defined twice in different ways, an id it cannot write back, or a
@@ -1700,7 +1718,7 @@ Insert.
   editor first), and Cancel leaves everything as it was. Nothing is ever
   dropped or rewritten to make a block fit.
 - **Too big.** A block of more than 300 rows (slices; steps, arrows and
-  groups; participants and what happens between them; topics) is refused the same
+  groups; participants and what happens between them; topics; the rows of a Gantt chart or a timeline) is refused the same
   way. It is not a matter of speed: such a diagram cannot be read in the
   preview, and a form of hundreds of rows is a poor way to work on it. The
   text is the better tool. A fence inside a quote or a list is refused too,

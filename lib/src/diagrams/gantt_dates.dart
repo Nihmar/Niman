@@ -26,6 +26,9 @@ const List<String> _readTokens = [
   'x',
 ];
 
+/// The `dateFormat` of a chart that names none.
+const String ganttDefaultFormat = 'YYYY-MM-DD';
+
 /// The month names the axis writes with `%b` and `%B`.
 const List<String> _months = [
   'January',
@@ -89,10 +92,13 @@ final class GanttDateFormat {
       i += token.length;
     }
     pattern.write(r'$');
-    return GanttDateFormat._(RegExp(pattern.toString()), tokens);
+    return GanttDateFormat._(format, RegExp(pattern.toString()), tokens);
   }
 
-  new _(this._pattern, this._tokens);
+  new _(this.text, this._pattern, this._tokens);
+
+  /// The format as written.
+  final String text;
 
   final RegExp _pattern;
   final List<String> _tokens;
@@ -143,6 +149,37 @@ final class GanttDateFormat {
     final date = DateTime.utc(year, month, day, hour, minute, second);
     // 31 February rolls over into March: not a date.
     return date.month == month && date.day == day ? date : null;
+  }
+
+  /// [date] written in this format, which says no more of it than its tokens
+  /// do: an hour is lost in `YYYY-MM-DD`.
+  String write(DateTime date) {
+    final out = StringBuffer();
+    for (var i = 0; i < text.length;) {
+      final token = _readTokens.firstWhere(
+        (t) => text.startsWith(t, i),
+        orElse: () => '',
+      );
+      out.write(switch (token) {
+        '' => text[i],
+        'YYYY' => date.year.toString().padLeft(4, '0'),
+        'YY' => _two(date.year % 100),
+        'MM' => _two(date.month),
+        'M' => date.month,
+        'DD' => _two(date.day),
+        'D' => date.day,
+        'HH' => _two(date.hour),
+        'H' => date.hour,
+        'mm' => _two(date.minute),
+        'm' => date.minute,
+        'ss' => _two(date.second),
+        's' => date.second,
+        'X' => date.millisecondsSinceEpoch ~/ 1000,
+        _ => date.millisecondsSinceEpoch,
+      });
+      i += token.isEmpty ? 1 : token.length;
+    }
+    return out.toString();
   }
 }
 

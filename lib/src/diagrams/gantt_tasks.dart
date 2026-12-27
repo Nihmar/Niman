@@ -36,6 +36,16 @@ typedef GanttExcludes = ({
   Set<DateTime> days,
 });
 
+/// [text], a start or an end, written one way: `after` and `until` in small
+/// letters, one space between words.
+String ganttReference(String text) => text
+    .trim()
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .replaceFirstMapped(
+      RegExp('^(?:after|until) ', caseSensitive: false),
+      (word) => word[0]!.toLowerCase(),
+    );
+
 /// The task [label]'s [data], written on diagram [line] of [section].
 GanttTaskSpec readGanttTask(String label, String data, int section, int line) {
   final items = [for (final item in data.split(',')) item.trim()];
@@ -104,6 +114,8 @@ List<GanttTask> resolveGanttTasks(
         active: specs[i].tags.contains('active'),
         critical: specs[i].tags.contains('crit'),
         milestone: specs[i].tags.contains('milestone'),
+        startText: specs[i].start,
+        endText: specs[i].end,
       ),
   ];
 }

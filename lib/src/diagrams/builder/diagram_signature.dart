@@ -9,15 +9,18 @@ import 'package:niman/src/diagrams/builder/draft_lines.dart';
 import 'package:niman/src/diagrams/flow_model.dart';
 import 'package:niman/src/diagrams/flow_node_style.dart';
 import 'package:niman/src/diagrams/flow_statements.dart';
+import 'package:niman/src/diagrams/gantt_model.dart';
+import 'package:niman/src/diagrams/gantt_tasks.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_parser.dart';
 import 'package:niman/src/diagrams/sequence_model.dart';
+import 'package:niman/src/diagrams/timeline_model.dart';
 
 /// The signature of [body], a fence's content: its diagram's
 /// ([diagramSignature]) and the comments, directives and front matter in
 /// it. Comments may be in any order: steps and participants are written
-/// first, and a comment goes with its statement. Null when it is no
-/// flowchart, sequence or pie.
+/// first, and a comment goes with its statement. Null when it is of a kind
+/// with no builder.
 ///
 /// Throws a [MermaidParseException] when the engine cannot read it.
 String? bodySignature(String body) {
@@ -36,13 +39,14 @@ String? bodySignature(String body) {
   ]);
 }
 
-/// The signature of a flowchart, sequence or pie that [diagram] is, and null
-/// for any other kind.
+/// The signature of [diagram], and null for a kind with no builder. A mind
+/// map is a flowchart to the engine.
 ///
 /// It lists what the builder writes and reads: a flowchart's direction,
 /// nodes (id, label, shape, look, classes), edges, subgraphs, classes and
 /// the statements stepped over; a sequence's participants and their boxes,
-/// and all that happens, in order; a pie's title, `showData` and slices.
+/// and all that happens, in order; a pie's title, `showData` and slices; the
+/// settings and rows of a Gantt chart and of a timeline.
 /// What is not drawn is in it too, such as a `stroke-dasharray` or a
 /// `click`: another Mermaid may draw it.
 String? diagramSignature(MermaidDiagram diagram) => switch (diagram) {
@@ -56,7 +60,57 @@ String? diagramSignature(MermaidDiagram diagram) => switch (diagram) {
       for (final slice in pie.slices) [slice.label, slice.value],
     ],
   }),
+  MermaidGantt(:final gantt) => jsonEncode(_gantt(gantt)),
+  MermaidTimeline(:final timeline) => jsonEncode(_timeline(timeline)),
   _ => null,
+};
+
+/// A Gantt chart as written, not as it resolves: `after a` and the date it
+/// comes to are two things, though they draw the same.
+Map<String, Object?> _gantt(GanttChart chart) => {
+  'kind': 'gantt',
+  'title': chart.title,
+  'dateFormat': chart.dateFormat,
+  'axisFormat': chart.axisFormat,
+  'excludes': [
+    chart.excludes.weekends,
+    [...chart.excludes.weekdays]..sort(),
+    [for (final day in chart.excludes.days) day.toIso8601String()]..sort(),
+  ],
+  'sections': [
+    for (final section in chart.sections)
+      [
+        section.name,
+        for (final task in section.tasks)
+          [
+            task.label,
+            task.id,
+            if (task.startText case final start?)
+              ganttReference(start)
+            else
+              null,
+            ganttReference(task.endText),
+            task.done,
+            task.active,
+            task.critical,
+            task.milestone,
+          ],
+      ],
+  ],
+  'skipped': [for (final line in chart.skipped) _spaced(line)],
+};
+
+Map<String, Object?> _timeline(TimelineChart chart) => {
+  'kind': 'timeline',
+  'title': chart.title,
+  'sections': [
+    for (final section in chart.sections)
+      [
+        section.name,
+        for (final period in section.periods) [period.label, period.events],
+      ],
+  ],
+  'skipped': [for (final line in chart.skipped) _spaced(line)],
 };
 
 Map<String, Object?> _flowchart(Flowchart chart) {

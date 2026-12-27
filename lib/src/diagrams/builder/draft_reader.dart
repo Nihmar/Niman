@@ -8,9 +8,11 @@ import 'package:niman/src/diagrams/builder/draft_lines.dart';
 import 'package:niman/src/diagrams/builder/draft_read.dart';
 import 'package:niman/src/diagrams/builder/draft_writer.dart';
 import 'package:niman/src/diagrams/builder/flowchart_reader.dart';
+import 'package:niman/src/diagrams/builder/gantt_reader.dart';
 import 'package:niman/src/diagrams/builder/mindmap_reader.dart';
 import 'package:niman/src/diagrams/builder/pie_reader.dart';
 import 'package:niman/src/diagrams/builder/sequence_reader.dart';
+import 'package:niman/src/diagrams/builder/timeline_reader.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_lines.dart';
 import 'package:niman/src/diagrams/mermaid_parser.dart';
@@ -59,6 +61,8 @@ DraftRead readDraft(String body) {
       'sequencediagram' => readSequence(lines),
       'pie' => readPie(withoutKeptLines(lines)),
       'mindmap' => readMindMap(body, lines),
+      'gantt' => readGantt(lines),
+      'timeline' => readTimeline(lines),
       _ => throw DraftUnsupported(
         header.number,
         DraftIssue.wrongKind,

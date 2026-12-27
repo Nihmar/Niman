@@ -14,7 +14,7 @@ import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_lines.dart';
 
 /// The settings whose line carries nothing to draw.
-const Set<String> _ignored = {
+const Set<String> ganttIgnored = {
   'todaymarker',
   'tickinterval',
   'weekday',
@@ -29,7 +29,7 @@ const Set<String> _ignored = {
 };
 
 /// The day names `excludes` may list, Monday first.
-const List<String> _weekdays = [
+const List<String> ganttWeekdays = [
   'monday',
   'tuesday',
   'wednesday',
@@ -49,7 +49,9 @@ GanttChart parseGantt(String source) {
   }
   String? title;
   String? axisFormat;
-  var format = GanttDateFormat.of('YYYY-MM-DD');
+  final skipped = <String>[];
+  var format = GanttDateFormat.of(ganttDefaultFormat);
+  String? dateFormat;
   var excludeLine = 0;
   var excludes = '';
   final names = <String>[''];
@@ -65,7 +67,7 @@ GanttChart parseGantt(String source) {
       case 'title':
         title = rest;
       case 'dateformat':
-        format = GanttDateFormat.of(rest);
+        format = GanttDateFormat.of(dateFormat = rest);
       case 'axisformat':
         axisFormat = rest;
       case 'excludes':
@@ -73,8 +75,8 @@ GanttChart parseGantt(String source) {
         excludeLine = number;
       case 'section':
         names.add(decodeMermaidEntities(rest));
-      case _ when _ignored.contains(word):
-        break;
+      case _ when ganttIgnored.contains(word):
+        skipped.add(line);
       default:
         final colon = line.indexOf(':');
         if (colon <= 0) {
@@ -96,14 +98,14 @@ GanttChart parseGantt(String source) {
   if (specs.isEmpty) {
     throw const MermaidParseException(1, 'a gantt chart needs a task');
   }
-  final tasks = resolveGanttTasks(
-    specs,
-    format,
-    _excludes(excludes, format, excludeLine),
-  );
+  final daysOff = readGanttExcludes(excludes, format, excludeLine);
+  final tasks = resolveGanttTasks(specs, format, daysOff);
   return GanttChart(
     title: title == null || title.isEmpty ? null : decodeMermaidEntities(title),
     axisFormat: axisFormat == null || axisFormat.isEmpty ? null : axisFormat,
+    dateFormat: dateFormat,
+    excludes: daysOff,
+    skipped: skipped,
     sections: [
       for (var s = 0; s < names.length; s++)
         if (specs.any((spec) => spec.section == s))
@@ -120,7 +122,11 @@ GanttChart parseGantt(String source) {
 
 /// What `excludes` [written] on diagram [line] leaves out: `weekends`,
 /// day names, dates in the chart's [format].
-GanttExcludes _excludes(String written, GanttDateFormat format, int line) {
+GanttExcludes readGanttExcludes(
+  String written,
+  GanttDateFormat format,
+  int line,
+) {
   var weekends = false;
   final weekdays = <int>{};
   final days = <DateTime>{};
@@ -129,8 +135,8 @@ GanttExcludes _excludes(String written, GanttDateFormat format, int line) {
     if (word.isEmpty) continue;
     if (word == 'weekends') {
       weekends = true;
-    } else if (_weekdays.contains(word)) {
-      weekdays.add(_weekdays.indexOf(word) + 1);
+    } else if (ganttWeekdays.contains(word)) {
+      weekdays.add(ganttWeekdays.indexOf(word) + 1);
     } else {
       final date = format.read(item);
       if (date == null) {

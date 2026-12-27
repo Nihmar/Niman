@@ -19,7 +19,7 @@ import 'package:niman/src/ui/strings.dart';
 
 /// Reopening a diagram of the note in its builder (#1415).
 ///
-/// The Edit button of a pie, flowchart or sequence, the editor menu's and
+/// The Edit button of a diagram whose kind has a builder, the editor menu's and
 /// the palette's **Edit diagram** all come here. The block is read back
 /// into a draft; a block the builder cannot hold exactly is not opened, and
 /// the person is told which line and offered the text instead. Save writes
@@ -69,7 +69,7 @@ final class NoteDiagramEdit {
   /// The note took an edit.
   final VoidCallback onEdited;
 
-  /// The line a pie, flowchart or sequence fence opens on when the caret is
+  /// The line a fence whose kind has a builder opens on when the caret is
   /// in it, or null.
   int? get fenceAtCaret {
     final surface = this.surface();

@@ -9,6 +9,7 @@ final class SelectionAction {
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.isOn,
   }) : choices = const [],
        value = null;
 
@@ -20,7 +21,8 @@ final class SelectionAction {
     required this.icon,
     required this.choices,
     required this.value,
-  }) : onPressed = null;
+  }) : onPressed = null,
+       isOn = null;
 
   /// The end of its widget key, `selection-…`.
   final String name;
@@ -36,6 +38,10 @@ final class SelectionAction {
 
   /// What the menu offers, or empty for a button.
   final List<SelectionChoice> choices;
+
+  /// Whether what a press turns on and off is on, or null for a button that
+  /// does no such thing.
+  final bool? isOn;
 
   /// The label of the choice in force, empty for a menu that has none, or
   /// null when it is off.

@@ -13,13 +13,14 @@ import 'package:niman/src/diagrams/builder/rows_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_boxes.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_rows.dart';
+import 'package:niman/src/diagrams/builder/timeline_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/confirm_builder_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Deletes [part] from [controller]'s draft: a step or a group with arrows,
-/// a participant with messages, or a topic with others under it, once the
-/// person said yes.
+/// a participant with messages, a topic with others under it, or a period
+/// with events, once the person said yes.
 Future<void> deletePart(
   BuildContext context,
   DiagramBuilderController controller,
@@ -88,6 +89,12 @@ Future<bool> _agreed(
       before.topics.length - after.topics.length - 1,
       AppStrings.diagramBuilderDeleteTopicTitle,
       AppStrings.diagramBuilderDeleteTopicBody,
+      AppStrings.actionDelete,
+    ),
+    (final TimelineDraft before, final TimelineDraft after) => (
+      before.rows.length - after.rows.length - 1,
+      AppStrings.diagramBuilderDeletePeriodTitle,
+      AppStrings.diagramBuilderDeletePeriodBody,
       AppStrings.actionDelete,
     ),
     _ => (0, '', (int _) => '', ''),

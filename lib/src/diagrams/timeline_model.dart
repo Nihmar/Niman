@@ -32,11 +32,14 @@ final class TimelineSection {
 /// A parsed timeline.
 final class TimelineChart {
   /// Creates a timeline.
-  const new({required this.sections, this.title});
+  const new({required this.sections, this.title, this.skipped = const []});
 
   /// The sections, in order.
   final List<TimelineSection> sections;
 
   /// The title drawn above it, or null.
   final String? title;
+
+  /// The accessibility lines, as written: they are not drawn.
+  final List<String> skipped;
 }

@@ -11,8 +11,10 @@ import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/draft_part_text.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
+import 'package:niman/src/diagrams/builder/gantt_draft.dart';
 import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
 import 'package:niman/src/diagrams/builder/rows_draft.dart';
+import 'package:niman/src/diagrams/builder/sectioned_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
@@ -21,6 +23,7 @@ import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
 import 'package:niman/src/ui/diagram_builder/colour_actions.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_arrow_sheet.dart';
+import 'package:niman/src/ui/diagram_builder/gantt_actions.dart';
 import 'package:niman/src/ui/diagram_builder/group_action.dart';
 import 'package:niman/src/ui/diagram_builder/message_kind_glyph.dart';
 import 'package:niman/src/ui/diagram_builder/mindmap_actions.dart';
@@ -106,6 +109,8 @@ List<SelectionAction> selectionActions(
       mindShapeAction(controller, controller.selected, color),
       ...mindLevelActions(controller, controller.selected),
     ],
+    (GanttDraft(), _) => ganttTaskActions(controller, controller.selected),
+    (SectionedDraft(), _) => const <SelectionAction>[],
     _ => null,
   };
   if (own == null) return const [];

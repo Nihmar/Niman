@@ -193,3 +193,29 @@ know that type once, not each kind.
   kept and not offered: the preview would not show what was chosen.
 - The **+** dragged from a topic to another hangs that one from this one. There
   is no other dragging.
+
+**Gantt and timeline** share `SectionedDraft` (`sectioned_draft.dart`): rows
+under sections, in the order they are written, a comment or a statement that is
+not drawn being a row too. A section moves with all it holds and lands between
+two others; a period moves with its events; an event has to have a period before
+it. `rows_form.dart` is the form of all three kinds that are a list.
+
+**Gantt** (`gantt_draft.dart`).
+
+- A task keeps its start and its end as they are written. The drawing parser's
+  own `resolveGanttTasks` places them, for the line that says when a task runs
+  and to tell whether the chart can be drawn: dates are reckoned in one place.
+- The signature holds the starts and ends as written too. `after a` and the date
+  it comes to draw the same and are two things.
+- Mermaid gives an id only to a task whose start is written. So a task gets one
+  when another first names it, and with it, where it waited for the task before,
+  `after` and that one's id, back to the first with a date.
+- No edit leaves a chart that cannot be drawn: a task whose start is gone — moved
+  first, or waiting in a circle, or its task deleted — is written the date it
+  had. Only a date typed wrong does, and it is marked.
+- `dateFormat` is kept and not offered: every date in the chart is written in it.
+  The axis' format is chosen by what it writes, not typed.
+
+**Timeline** (`timeline_draft.dart`). The form, and on the drawing its texts and
+deletion: periods have no arrows for a **+** to draw. The first event is written
+on its period's line, the others under it.

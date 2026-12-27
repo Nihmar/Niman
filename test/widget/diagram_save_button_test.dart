@@ -185,11 +185,11 @@ void main() {
               child: DiagramSaveScope(
                 onSave: (_) {},
                 child: BlockDiagramView(
-                  // A flowchart has a builder, a Gantt chart has none.
+                  // A flowchart has a builder, a user journey has none.
                   source: edit
                       ? 'flowchart TD\n  A --> B'
-                      : 'gantt\n  dateFormat YYYY-MM-DD\n'
-                            '  section S\n  Task : a1, 2026-01-05, 5d',
+                      : 'journey\n  title Day\n'
+                            '  section Work\n    Write: 4: Me',
                   theme: noteTheme,
                   fenceLine: 0,
                 ),

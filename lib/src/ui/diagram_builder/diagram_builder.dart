@@ -8,9 +8,11 @@ import 'package:niman/src/diagrams/builder/draft_read.dart';
 import 'package:niman/src/diagrams/builder/draft_reader.dart';
 import 'package:niman/src/diagrams/builder/draft_writer.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/gantt_draft.dart';
 import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
+import 'package:niman/src/diagrams/builder/timeline_draft.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
 import 'package:niman/src/editor/diagram_kind.dart';
 import 'package:niman/src/editor/diagram_starters.dart';
@@ -23,20 +25,25 @@ import 'package:niman/src/ui/diagram_builder/builder_preview.dart';
 import 'package:niman/src/ui/diagram_builder/builder_text_view.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_form.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_handles.dart';
+import 'package:niman/src/ui/diagram_builder/gantt_actions.dart';
+import 'package:niman/src/ui/diagram_builder/gantt_form.dart';
 import 'package:niman/src/ui/diagram_builder/mindmap_actions.dart';
 import 'package:niman/src/ui/diagram_builder/mindmap_form.dart';
 import 'package:niman/src/ui/diagram_builder/pie_form.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_form.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_handles.dart';
+import 'package:niman/src/ui/diagram_builder/timeline_form.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Whether [kind] has a builder: pie, flowchart and sequence (#1415), mind
-/// map (#1585).
+/// map, Gantt chart and timeline (#1585).
 bool diagramKindHasBuilder(DiagramKind kind) => switch (kind) {
   DiagramKind.pie ||
   DiagramKind.flowchart ||
   DiagramKind.sequence ||
-  DiagramKind.mindMap => true,
+  DiagramKind.mindMap ||
+  DiagramKind.gantt ||
+  DiagramKind.timeline => true,
   _ => false,
 };
 
@@ -147,6 +154,14 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
       _editing
           ? AppStrings.diagramBuilderEditTitleMindMap
           : AppStrings.diagramBuilderTitleMindMap,
+    DiagramKind.gantt =>
+      _editing
+          ? AppStrings.diagramBuilderEditTitleGantt
+          : AppStrings.diagramBuilderTitleGantt,
+    DiagramKind.timeline =>
+      _editing
+          ? AppStrings.diagramBuilderEditTitleTimeline
+          : AppStrings.diagramBuilderTitleTimeline,
     _ =>
       _editing
           ? AppStrings.diagramBuilderEditTitleFlowchart
@@ -193,6 +208,8 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
     DiagramKind.pie => PieForm(controller: _controller),
     DiagramKind.sequence => SequenceForm(controller: _controller),
     DiagramKind.mindMap => MindMapForm(controller: _controller),
+    DiagramKind.gantt => GanttForm(controller: _controller),
+    DiagramKind.timeline => TimelineForm(controller: _controller),
     _ => FlowchartForm(controller: _controller),
   };
 
@@ -204,6 +221,7 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
       DiagramKind.flowchart => (_) => flowchartHandles(_controller),
       DiagramKind.sequence => (_) => sequenceHandles(_controller),
       DiagramKind.mindMap => (_) => mindMapHandles(_controller),
+      DiagramKind.gantt => (_) => ganttHandles(_controller),
       _ => null,
     },
   );
@@ -375,5 +393,7 @@ DiagramKind diagramKindOfDraft(DiagramDraft draft) => switch (draft) {
   PieDraft() => DiagramKind.pie,
   SequenceDraft() => DiagramKind.sequence,
   MindMapDraft() => DiagramKind.mindMap,
+  GanttDraft() => DiagramKind.gantt,
+  TimelineDraft() => DiagramKind.timeline,
   _ => DiagramKind.flowchart,
 };
