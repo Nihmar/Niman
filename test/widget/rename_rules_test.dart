@@ -9,8 +9,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/rename/rename_file.dart';
 import 'package:niman/src/rename/rename_rule.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/rename/rename_editing.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -29,6 +31,29 @@ const _names = [
 ];
 
 void main() {
+  test('an undo that cannot start leaves the files renamed, and can be asked '
+      'again', () async {
+    var free = true;
+    final editing = RenameEditing(
+      (files: const [RenameFile('a_b.md')], others: const {}),
+      (work, {required linking}) async {
+        if (free) await work((path, name, {required asIs}) async => name);
+        return free;
+      },
+    );
+    addTearDown(editing.dispose);
+    await pumpEventQueue();
+    await editing.apply();
+    expect(editing.result, (renamed: 1, failed: 0));
+    free = false;
+    await editing.undo();
+    expect(editing.stage, RenameStage.done);
+    expect(editing.result, (renamed: 1, failed: 0));
+    free = true;
+    await editing.undo();
+    expect(editing.undone, isTrue);
+  });
+
   late FakeLibrarySession session;
   late FakeFilePicker filePicker;
 

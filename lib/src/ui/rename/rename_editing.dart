@@ -365,7 +365,7 @@ final class RenameEditing extends ChangeNotifier {
     _stopping = true;
     _progress = (done: 0, total: run.undoable);
     notifyListeners();
-    var stuck = _result.renamed;
+    int? stuck;
     await _work((rename) async {
       stuck = await run.undo(progress: _told);
     }, linking: 0);
@@ -375,7 +375,8 @@ final class RenameEditing extends ChangeNotifier {
       _run = null;
     } else {
       _stage = RenameStage.done;
-      _result = (renamed: stuck, failed: stuck);
+      // Null when it could not start: all is as it was.
+      if (stuck != null) _result = (renamed: stuck!, failed: stuck!);
     }
     if (!_disposed) notifyListeners();
   }
