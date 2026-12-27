@@ -196,6 +196,25 @@ void main() {
     });
   });
 
+  test('the notes of a turn are rewritten together', () async {
+    await seed();
+    var waiting = 0;
+    final both = Completer<void>();
+    // Each waits for the other to have started: one after the other, the
+    // first would never end.
+    await ops.rename(
+      'Old.md',
+      'New',
+      flushOpen: () async {
+        if (++waiting == 2) both.complete();
+        await both.future;
+      },
+    );
+    await ops.linkQuestion.timeout(const Duration(seconds: 30));
+    expect(await ops.readNote('Ref.md'), 'See [[New]] and [[Other]].\n');
+    expect(await ops.readNote('Second.md'), '[x](New.md)\n');
+  });
+
   group('automatic rewrite runs off the op chain (#1041)', () {
     const referrers = 40;
     const flushTime = Duration(milliseconds: 25);

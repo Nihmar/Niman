@@ -163,9 +163,7 @@ final class MergedNotes {
     for (var at = 0; at < paths.length; at += linkRewriteBatch) {
       final end = math.min(at + linkRewriteBatch, paths.length);
       await serialize<void>(() async {
-        for (final path in paths.sublist(at, end)) {
-          await run(path);
-        }
+        await Future.wait(paths.sublist(at, end).map(run));
       });
       onProgress?.call(end, paths.length);
     }
