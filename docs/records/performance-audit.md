@@ -514,3 +514,21 @@ on the module's hot path read through; *measured* adds a number.
   their file systems and watchers were not timed.
 - **The platform's own work**: PDFium, the speech engine, the player, OCR and
   the home screen's widgets, past the point where they are called.
+
+## Work the user waits for (2026-12-27)
+
+Three jobs that hold no frame but take seconds, each measured before and after
+on the host of the second pass. No number here is a phone's.
+
+| Job | Before | After | What it took |
+|---|---|---|---|
+| Rename a note 1,000 others link to | 12.0 s | 4.9 s | The notes are rewritten four at a time; eight is no faster |
+| Import a folder of 1,000 web pages | 3.3 s | 1.0 s | Up to four isolates convert the pages on a computer, one on a phone; one isolate writes, and keeps each picture once |
+| First scan of 4,000 notes (9.4 MB), the database in the background | 9.1 s | 5.6 s | A note's rows go to the database as one message, not some thirty |
+
+Two more were weighed for the scan and left out:
+
+- Not deleting the rows a new note cannot have yet takes off another 6 %, and
+  a note wrongly taken for new would keep stale rows.
+- Reading a directory while the one before it is written holds two
+  directories' text in memory, on the pass that is bounded for a phone's sake.

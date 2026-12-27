@@ -196,7 +196,7 @@ final class LatePairing {
     await _db.customStatement('DELETE FROM pending_links WHERE note_id = ?', [
       orphan.id,
     ]);
-    await _store.dangling.forget(orphan.id);
+    await _db.batch((batch) => _store.dangling.forget(batch, orphan.id));
     await _db.customStatement(
       'UPDATE OR IGNORE pending_links SET note_id = ? WHERE note_id = ?',
       [orphan.id, fresh.id],

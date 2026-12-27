@@ -132,6 +132,22 @@ void main() {
     expect(flushes, 2);
   });
 
+  test('the notes of a turn are rewritten together', () async {
+    await seed();
+    var asked = 0;
+    final both = Completer<void>();
+    final report = await ops
+        .rewriteNotes(['A.md', 'B.md'], (path, text) async {
+          if (++asked == 2) both.complete();
+          await both.future;
+          return '$text$path\n';
+        })
+        .timeout(const Duration(seconds: 30));
+    expect(report.changed, 2);
+    expect(await ops.readNote('A.md'), endsWith('A.md\n'));
+    expect(await ops.readNote('B.md'), 'Only #work.\nB.md\n');
+  });
+
   test('an edit saved while a note is rewritten is kept (#1647)', () async {
     await seed();
     final edited = Completer<void>();

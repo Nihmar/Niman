@@ -17,11 +17,15 @@ library;
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math';
 
+import 'package:niman/src/convert/convert_runner.dart' show convertConcurrency;
 import 'package:niman/src/import/book/book_move_in.dart'
     show moveStagedPictures;
 import 'package:niman/src/import/folder/folder_links.dart';
+import 'package:niman/src/import/folder/folder_page_worker.dart';
 import 'package:niman/src/import/folder/folder_pages.dart';
+import 'package:niman/src/import/folder/folder_pictures.dart';
 import 'package:niman/src/import/folder/folder_plan.dart';
 import 'package:niman/src/import/folder/folder_types.dart';
 import 'package:niman/src/import/html/html_convert_failures.dart';
@@ -56,12 +60,16 @@ final RegExp _mentionsPage = RegExp(r'\.x?html?\b', caseSensitive: false);
 /// into the library it asks [mayFinish]: an import cancelled by then answers
 /// false and stops with nothing moved in; one that goes on cannot be
 /// cancelled any more.
+///
+/// The pages are converted on up to [workers] isolates, or on this one when
+/// it is one or the folder has a page only. The import is the same.
 Future<FolderImported?> importFolder(
   FolderImportRequest request, {
   PictureFetcher? fetch,
   void Function(HtmlConvertProgress progress)? progress,
   Future<bool> Function()? mayFinish,
   bool Function()? stopped,
+  int workers = 1,
 }) async {
   final plan = FolderPlan((
     markdown: request.markdown,
@@ -92,21 +100,24 @@ Future<FolderImported?> importFolder(
     var done = 0;
     void report(String what) =>
         progress?.call((done: done, total: total, what: what));
-    final pages = FolderPages(
-      source: request.source,
-      plan: plan,
-      store: HtmlPictureStore(
-        sink: StagedPictures(
-          staging: request.staging,
-          attachments: request.attachments,
-        ),
+    final store = HtmlPictureStore(
+      sink: StagedPictures(
+        staging: request.staging,
         attachments: request.attachments,
-        fetch: fetch ?? httpPictureFetcher(client = pictureHttpClient()),
-        maxDownloads: folderImportMaxDownloads,
       ),
+      attachments: request.attachments,
+      fetch: fetch ?? httpPictureFetcher(client = pictureHttpClient()),
+      maxDownloads: folderImportMaxDownloads,
+    );
+    final pictures = FolderPictures(
+      store: store,
       step: step,
       stopped: stopped,
       progress: report,
+    );
+    final job = (
+      source: request.source,
+      plan: plan,
       linkType: request.linkType,
       folderName: name,
       imported: request.importedOn ?? DateTime.now(),
@@ -124,19 +135,66 @@ Future<FolderImported?> importFolder(
     final linked = <FolderEntry>[];
     var skipped = 0;
     var written = 0;
-    for (final entry in plan.pages) {
-      await step();
-      report(entry.source);
-      final note = await pages.convert(entry);
-      if (note == null) {
-        skipped++;
-      } else {
-        headings[entry.index] = note.headings;
-        if (note.linked) linked.add(entry);
-        staged(entry).writeAsStringSync(note.text);
-        written++;
+    final waiting = plan.pages.toList();
+    var next = 0;
+    var failed = false;
+    // Takes pages until there are none, giving each to [convert].
+    Future<void> lane(
+      Future<FolderPageNote?> Function(FolderEntry entry) convert,
+    ) async {
+      try {
+        while (next < waiting.length) {
+          await step();
+          // The step yielded: another lane may have failed, or taken the last.
+          if (failed || next >= waiting.length) return;
+          final entry = waiting[next++];
+          report(entry.source);
+          final note = await convert(entry);
+          // The hidden folder is gone by now: nothing is written there again.
+          if (failed) return;
+          if (note == null) {
+            skipped++;
+          } else {
+            headings[entry.index] = note.headings;
+            if (note.linked) linked.add(entry);
+            staged(entry).writeAsStringSync(note.text);
+            written++;
+          }
+          done++;
+        }
+      } on Object {
+        failed = true;
+        store.close();
+        rethrow;
       }
-      done++;
+    }
+
+    final lanes = min(workers, waiting.length);
+    if (lanes < 2) {
+      await lane(
+        FolderPages(
+          source: job.source,
+          plan: job.plan,
+          linkType: job.linkType,
+          folderName: job.folderName,
+          imported: job.imported,
+          keep: pictures.keep,
+        ).convert,
+      );
+    } else {
+      final started = <FolderPageWorker>[];
+      try {
+        for (var i = 0; i < lanes; i++) {
+          started.add(await FolderPageWorker.spawn(job, pictures.keep));
+        }
+        await Future.wait([
+          for (final worker in started) lane(worker.convert),
+        ], eagerError: true);
+      } finally {
+        for (final worker in started) {
+          worker.kill();
+        }
+      }
     }
 
     // The second: the Markdown, and the links of the pages.
@@ -195,7 +253,7 @@ Future<FolderImported?> importFolder(
       folder: folder,
       notes: notes,
       pages: written,
-      pictures: pages.pictures,
+      pictures: store.length,
       skipped: skipped,
       inAttachments: inAttachments,
     );
@@ -239,6 +297,7 @@ Future<void> importFolderEntry(
     final imported = await importFolder(
       request,
       stopped: () => stop,
+      workers: convertConcurrency(),
       progress: (progress) => events.send((
         'progress',
         progress.done,

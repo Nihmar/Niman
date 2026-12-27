@@ -61,7 +61,8 @@ final class NoteRewrites {
   /// is read, so an autosave cannot write the old text back over the rewrite
   /// (#913); [progress] hears how many of the notes have been gone through.
   /// One note that cannot be read or written does not stop the others: it is
-  /// listed in the report.
+  /// listed in the report. The notes of a turn are gone through together, so
+  /// [rewrite] is asked about one while it still answers about another.
   Future<RewriteReport> apply(
     List<String> paths,
     NoteTextRewrite rewrite, {
@@ -71,26 +72,28 @@ final class NoteRewrites {
     const log = AppLogger(name: 'rewrite');
     var changed = 0;
     final failed = <String>[];
+    Future<void> one(String path) async {
+      try {
+        if (flushOpen != null) await flushOpen();
+        final saved = await writer.rewrite(
+          path,
+          (text) => rewrite(path, text),
+          read: readNote,
+          forced: HistoryReason.replace,
+        );
+        if (saved == null) return;
+        hint(path, SyncOpKind.changed);
+        changed++;
+      } on Object catch (error) {
+        log.warning('could not rewrite "$path": $error');
+        failed.add(path);
+      }
+    }
+
     for (var at = 0; at < paths.length; at += linkRewriteBatch) {
       final end = math.min(at + linkRewriteBatch, paths.length);
       await serialize<void>(() async {
-        for (final path in paths.sublist(at, end)) {
-          try {
-            if (flushOpen != null) await flushOpen();
-            final saved = await writer.rewrite(
-              path,
-              (text) => rewrite(path, text),
-              read: readNote,
-              forced: HistoryReason.replace,
-            );
-            if (saved == null) continue;
-            hint(path, SyncOpKind.changed);
-            changed++;
-          } on Object catch (error) {
-            log.warning('could not rewrite "$path": $error');
-            failed.add(path);
-          }
-        }
+        await Future.wait(paths.sublist(at, end).map(one));
       });
       progress?.call(end, paths.length);
     }

@@ -8,6 +8,7 @@
 // the page: its literals run on without one.
 // ignore_for_file: missing_whitespace_between_adjacent_strings
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -19,8 +20,14 @@ import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/import/folder/folder_import.dart';
 import 'package:niman/src/import/folder/folder_job.dart';
+import 'package:niman/src/import/folder/folder_pictures.dart';
 import 'package:niman/src/import/folder/folder_plan.dart';
 import 'package:niman/src/import/folder/folder_scan.dart';
+import 'package:niman/src/import/html/html_convert_failures.dart'
+    show HtmlConvertStopped;
+import 'package:niman/src/import/html/html_picture_sink.dart';
+import 'package:niman/src/import/html/html_picture_source.dart';
+import 'package:niman/src/import/html/html_picture_store.dart';
 import 'package:path/path.dart' as p;
 
 const List<int> _png = [137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3];
@@ -525,6 +532,111 @@ void main() {
       expect(await importFolder(request(), fetch: noFetch), isNull);
       expect(tree(), isEmpty);
     });
+
+    test('on four isolates is the import on one', () async {
+      fixture();
+      put('bad.html', '<meta charset="shift_jis"><title>x</title><p>y</p>');
+      for (var i = 0; i < 20; i++) {
+        put(
+          'more/p$i.html',
+          '<title>P$i</title><p>To <a href="p${(i + 7) % 20}.html#s">next</a> '
+              'and <a href="../bad.html">bad</a>.</p><h2 id="s">Part $i</h2>'
+              '<p><img src="https://example.org/logo.png">'
+              '<img src="https://example.org/$i.png"></p>',
+        );
+      }
+      final asked = <String>[];
+      Future<(FolderImported?, Map<String, String>)> run(int workers) async {
+        asked.clear();
+        final imported = await importFolder(
+          request(),
+          fetch: (url) async {
+            asked.add(url);
+            // The others get to ask for the logo while it is on its way.
+            await pumpEventQueue();
+            return (
+              bytes: Uint8List.fromList([..._jpg, ...utf8.encode(url)]),
+              extension: '.png',
+            );
+          },
+          workers: workers,
+        );
+        final files = {
+          for (final path in tree())
+            if (File(p.join(library, path)) case final file
+                when file.existsSync())
+              path: '${sha256.convert(file.readAsBytesSync())}',
+        };
+        for (final entry in Directory(library).listSync()) {
+          entry.deleteSync(recursive: true);
+        }
+        return (imported, files);
+      }
+
+      final (alone, one) = await run(1);
+      expect(alone?.pages, 23);
+      expect(alone?.skipped, 1);
+      final (together, four) = await run(4);
+      expect(together, alone);
+      expect(four, one);
+      // Asked for once, whichever isolates' pages show it.
+      expect(asked, hasLength(21));
+    });
+
+    test('a picture two pages show at once is asked for once, and both '
+        'have it', () async {
+      final arrives = Completer<FetchedPicture?>();
+      var asked = 0;
+      final pictures = FolderPictures(
+        store: HtmlPictureStore(
+          sink: PicturesInMemory(attachments: 'assets'),
+          attachments: 'assets',
+          fetch: (_) {
+            asked++;
+            return arrives.future;
+          },
+        ),
+        step: () async {},
+      );
+      PictureSource logo() => PictureSource.parse(
+        'https://example.org/logo.png',
+        Uri.parse('https://example.org/'),
+      )!;
+      final both = [
+        pictures.keep([logo()]),
+        pictures.keep([logo()]),
+      ];
+      await pumpEventQueue();
+      arrives.complete((bytes: Uint8List.fromList(_png), extension: '.png'));
+      final [first, second] = await Future.wait(both);
+      expect(first, hasLength(1));
+      expect(second, first);
+      expect(asked, 1);
+    });
+
+    for (final after in [1, 6, 12]) {
+      test('stopped on four isolates after $after steps, leaves the library '
+          'as it was', () async {
+        fixture();
+        for (var i = 0; i < 12; i++) {
+          put('p$i.html', '<title>P$i</title><p>Page <img src="$i.png"></p>');
+          put('$i.png', [..._png, i]);
+        }
+        var steps = 0;
+        await expectLater(
+          importFolder(
+            request(),
+            fetch: noFetch,
+            stopped: () => ++steps > after,
+            workers: 4,
+          ),
+          throwsA(isA<HtmlConvertStopped>()),
+        );
+        // What was on its way has nowhere to land.
+        await pumpEventQueue();
+        expect(tree(), isEmpty);
+      });
+    }
 
     test('stopped, leaves the library as it was', () async {
       fixture();

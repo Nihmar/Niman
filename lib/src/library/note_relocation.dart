@@ -52,6 +52,10 @@ typedef LinkRewriteProgress = void Function(int done, int total);
 /// How many referrers a rewrite of links takes one turn of the op chain for
 /// (#1041): few enough that a `createNote` waiting behind the rewrite waits
 /// for a handful of notes, not for a thousand.
+///
+/// The notes of a batch are rewritten together: each has a turn of its own in
+/// the writer, and most of a rewrite is waiting for the disk. A thousand of
+/// them took 12 s one after the other, and 5 s so.
 const int linkRewriteBatch = 4;
 
 /// The rewrite of links a relocation leaves for after its turn of the op
@@ -474,31 +478,36 @@ final class NoteRelocator {
 
     Future<void> write(OpTurn turn, {LinkRewriteProgress? progress}) async {
       var updated = 0;
+      Future<void> rewrite((String, String) target) async {
+        final (oldReferrer, path) = target;
+        // One referrer that cannot be read or written must not stop the
+        // rest: the move is already done, and the others still need
+        // their links fixed.
+        try {
+          // Before each referrer, not once for all: a thousand notes
+          // take seconds, and the open one may be typed into meanwhile
+          // (#913).
+          await _flush(flushOpen);
+          final saved = await writer.rewrite(
+            path,
+            (text) => rewritten(oldReferrer, path, text),
+            read: readNote,
+          );
+          if (saved == null) return;
+          hint(path, SyncOpKind.changed);
+          updated++;
+        } on Object catch (error) {
+          const AppLogger(name: 'links')
+              .warning('could not rewrite links in "$path": $error');
+        }
+      }
+
       for (var at = 0; at < targets.length; at += linkRewriteBatch) {
         final end = math.min(at + linkRewriteBatch, targets.length);
         await turn<void>(() async {
-          for (final (oldReferrer, path) in targets.sublist(at, end)) {
-            // One referrer that cannot be read or written must not stop the
-            // rest: the move is already done, and the others still need
-            // their links fixed.
-            try {
-              // Before each referrer, not once for all: a thousand notes
-              // take seconds, and the open one may be typed into meanwhile
-              // (#913).
-              await _flush(flushOpen);
-              final saved = await writer.rewrite(
-                path,
-                (text) => rewritten(oldReferrer, path, text),
-                read: readNote,
-              );
-              if (saved == null) continue;
-              hint(path, SyncOpKind.changed);
-              updated++;
-            } on Object catch (error) {
-              const AppLogger(name: 'links')
-                  .warning('could not rewrite links in "$path": $error');
-            }
-          }
+          await Future.wait([
+            for (final target in targets.sublist(at, end)) rewrite(target),
+          ]);
         });
         progress?.call(end, targets.length);
       }

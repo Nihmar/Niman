@@ -2,7 +2,6 @@
 library;
 
 import 'package:drift/drift.dart';
-import 'package:niman/src/db/dangling_link_store.dart';
 import 'package:niman/src/db/index_content_store.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/link_edge.dart';
@@ -82,36 +81,33 @@ final class PendingLinkQueue {
         for (final row in rows) (queryOf(row), kindOf(row)),
       ]);
       final last = rows.last.read<int>('rowid');
-      final waiting = <WaitingLink>[];
-      await _db.transaction(() async {
+      await _db.batch((batch) {
         for (final row in rows) {
           final fromNote = row.read<int>('note_id');
           final query = queryOf(row);
           final kind = kindOf(row);
           // A note deleted since it queued the link has no row to wait for.
+          // Dead links are kept for the note that answers them later (#974),
+          // and the uses of files (#1579).
           if (row.readNullable<String>('path') != null) {
             final waits = edges.waiting(query, kind, fromNote: fromNote);
-            if (waits != null) waiting.add(waits);
+            if (waits != null) _store.dangling.keep(batch, waits);
           }
           final target = edges.target(query, kind, fromNote: fromNote);
           if (target == null) continue;
-          await _db.customInsert(
-            'INSERT OR IGNORE INTO note_links (from_note, to_note, kind) '
-            'VALUES (?, ?, ?)',
-            variables: [
-              Variable<int>(fromNote),
-              Variable<int>(target.id),
-              Variable<String>(kind.name),
-            ],
+          batch.insert(
+            _db.noteLinks,
+            NoteLinksCompanion.insert(
+              fromNote: fromNote,
+              toNote: target.id,
+              kind: kind.name,
+            ),
+            mode: InsertMode.insertOrIgnore,
           );
         }
-        await _db.customStatement(
-          'DELETE FROM pending_links WHERE rowid <= ?',
-          [last],
-        );
-        // Dead links are kept for the note that answers them later (#974), and
-        // the uses of files (#1579).
-        await _store.dangling.keep(waiting);
+        batch.customStatement('DELETE FROM pending_links WHERE rowid <= ?', [
+          last,
+        ]);
       });
     }
   }

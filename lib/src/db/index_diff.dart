@@ -81,6 +81,7 @@ final class IndexDiff {
     final newIds = <String, int>{};
     final pairedRels = <String>{};
     final pairedOld = <String>{};
+    final added = <({int id, String name})>[];
     var wrote = false;
     for (final e in entries) {
       final prev = old[e.rel];
@@ -192,10 +193,11 @@ final class IndexDiff {
             ),
           );
       newIds[e.rel] = id;
-      await _store.replaceFileStems(id, e.name, isDir: e.isDir);
+      if (!e.isDir) added.add((id: id, name: e.name));
       moved?.added(parentId);
       wrote = true;
     }
+    await _store.addFileStems(added);
     final removed = <String>{};
     final goneLeft = <String>{};
     for (final rel in gone) {
