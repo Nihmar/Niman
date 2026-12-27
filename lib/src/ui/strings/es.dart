@@ -8747,6 +8747,14 @@ final class SpanishStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Un solo archivo para enviar';
   @override
+  String get convertHowOnePdf => 'Un solo PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Cada nota en una página nueva, primero el índice';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Las notas son demasiado grandes para un solo PDF. Haz un zip.';
+  @override
   String get convertPerChapterBooks => 'Una carpeta por cada libro';
   @override
   String get convertWhereOutsideFiles =>

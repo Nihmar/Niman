@@ -108,10 +108,34 @@ abstract final class ExportTreePrinter {
     String label, {
     required SendPort parent,
     PdfPaper paper = PdfPaper.a4,
+  }) {
+    File(pageIn(scratch)).writeAsStringSync(page);
+    return printPage(
+      scratch,
+      engine,
+      runner,
+      label,
+      parent: parent,
+      paper: paper,
+    );
+  }
+
+  /// The page [printPage] prints from [scratch].
+  static String pageIn(Directory scratch) => p.join(scratch.path, 'page.html');
+
+  /// [printTo] for a page already written, at [pageIn] of [scratch]; a
+  /// browser is given [timeout].
+  static Future<String> printPage(
+    Directory scratch,
+    String? engine,
+    ProcessRunner? runner,
+    String label, {
+    required SendPort parent,
+    PdfPaper paper = PdfPaper.a4,
+    Duration timeout = const Duration(minutes: 2),
   }) async {
-    final htmlPath = p.join(scratch.path, 'page.html');
+    final htmlPath = pageIn(scratch);
     final pdfPath = p.join(scratch.path, 'page.pdf');
-    File(htmlPath).writeAsStringSync(page);
     // A PDF left by the last page must not pass for this one's, should the
     // printer answer without writing.
     try {
@@ -121,7 +145,11 @@ abstract final class ExportTreePrinter {
     }
     final printer = engine == null
         ? _RelayPdfPrinter(parent)
-        : ProcessPdfPrinter(engine: engine, run: runner ?? runEngine);
+        : ProcessPdfPrinter(
+            engine: engine,
+            run: runner ?? runEngine,
+            timeout: timeout,
+          );
     final outcome = await printer.print(htmlPath, pdfPath, paper: paper);
     switch (outcome) {
       case PdfPrinted():

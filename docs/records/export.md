@@ -239,7 +239,6 @@ demands; the container is `mimetype` (stored, first),
 
 ## Open questions
 
-- A folder as **one combined PDF** (notes in tree order, a page break between them) instead of a zip of PDFs.
 - **Very large pictures** inline in a single-note page: embed them all, or link them above some size.
 - A **library-wide HTML zip on a phone**: it streams, so memory is bounded, but the time for a million notes calls for a progress estimate before it starts.
 
@@ -277,3 +276,37 @@ Tests: `test/unit/paper_size_test.dart`, the paper groups of
 `test/unit/kanban_paper_test.dart` and `kanban_export_test.dart`, the v34
 group of `database_migration_test.dart`,
 `test/widget/settings_export_test.dart` and `PdfSheetTest.kt`.
+
+## One PDF of a folder (#1457)
+
+**How → One PDF** beside the zip, in the Convert dialog: the "one document"
+choice an EPUB already had, now for a PDF too. The engine is
+`export_tree_pdf.dart`, `ExportTreeFormat.onePdf` of `TreeExport`: same isolate,
+walk, order, progress, pause, stop and report as the zip.
+
+- **One page, printed once.** Merging the PDFs of single notes would need a PDF
+  writer the app does not have, and the links between them would be lost. The
+  notes are written one at a time into a file in the scratch directory, each a
+  `<section>` with `break-before: page`, so the app holds one note in memory
+  whatever the folder's size.
+- **Ids.** Two notes have headings, footnotes and drawings of the same name.
+  Every id of a note is prefixed with its place (`n3-the-storm`), and so is every
+  link to one, `url(#…)` of a drawing included; a link to another note takes
+  that note's prefix. It is done on the page written, tag by tag, rather than by
+  a prefix handed down through every writer.
+- **The contents** are links under the folders' names, with **no page numbers**:
+  an engine cannot be asked on which page something will land before it has laid
+  it out (`target-counter` is in no browser that prints for us).
+- **Kanban.** A document lies one way on every engine that prints for us, so a
+  board stands up in the grid that a board too wide for a landscape sheet
+  already used.
+- **The cap.** The engine, not the app, holds the whole document. It is offered
+  up to 500 notes, since the dialog knows the count and not the size, and refused past
+  24 MB of page (6 MB for a system WebView, which has a phone's memory and a
+  four-minute watchdog), pictures not counted, with a message that says to make
+  a zip. It does not turn into a zip by itself: the file asked for has been
+  given a name and a place. Measured on Linux with a Chromium: 300 notes, 13 MB
+  of page, 4,509 sheets, 21 seconds. The system WebViews' figure is an estimate:
+  no phone and no Mac has printed one that long yet.
+- **A note that cannot be read** is left out and reported, as in a zip and not
+  as in a book: the document is a print of the folder, not a published work.

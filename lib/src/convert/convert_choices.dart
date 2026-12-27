@@ -2,13 +2,15 @@
 ///
 /// Pure: the sources and what the machine can do go in, and out come the
 /// choices on offer, the ones made, and the ones that are kept consistent
-/// whenever another changes — a book is not offered for a format that is no
-/// EPUB, a result cannot go beside a file that is outside the library.
+/// whenever another changes — a book is not offered for a web page's or a
+/// Markdown note's format, a result cannot go beside a file that is outside
+/// the library.
 library;
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/convert/convert_sources.dart';
+import 'package:niman/src/export/export_tree_pdf.dart' show onePdfMaxNotes;
 
 /// The choices of one dialog.
 @immutable
@@ -125,9 +127,15 @@ final class ConvertChoices {
   /// The ways several notes can come out.
   List<ConvertHow> get hows => [
     ConvertHow.file,
-    if (noteFormat == ConvertNoteFormat.epub) ConvertHow.book,
+    if (_bookOffered(noteFormat)) ConvertHow.book,
     ConvertHow.zip,
   ];
+
+  /// Whether the notes can be one document in [format]: a PDF is laid out
+  /// whole by the machine's browser, which takes only so many (#1457).
+  bool _bookOffered(ConvertNoteFormat format) =>
+      format == ConvertNoteFormat.epub ||
+      (format == ConvertNoteFormat.pdf && sources.noteCount <= onePdfMaxNotes);
 
   /// Whether a book — or a page that is one, made into notes — is cut one way
   /// or the other.
@@ -225,7 +233,7 @@ final class ConvertChoices {
     }
     var chosenHow = how;
     if (!sources.onlyNotes || sources.isOneFile) chosenHow = ConvertHow.file;
-    if (chosenHow == ConvertHow.book && note != ConvertNoteFormat.epub) {
+    if (chosenHow == ConvertHow.book && !_bookOffered(note)) {
       chosenHow = ConvertHow.file;
     }
     final fitted = ConvertChoices._(

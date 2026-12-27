@@ -1,5 +1,6 @@
-/// Several notes made one zip, or one book (#1548): `TreeExport`, on its own
-/// isolate, written under a hidden name and given its own when it is done.
+/// Several notes made one zip, one book (#1548) or one PDF (#1457):
+/// `TreeExport`, on its own isolate, written under a hidden name and given its
+/// own when it is done.
 library;
 
 import 'dart:async';
@@ -31,7 +32,13 @@ final class TreeStep implements ConvertStep {
   bool _stopped = false;
   bool _paused = false;
 
-  String get _extension => spec.book ? 'epub' : 'zip';
+  bool get _isPdf => spec.book && spec.format == ConvertNoteFormat.pdf;
+
+  String get _extension => _isPdf
+      ? 'pdf'
+      : spec.book
+      ? 'epub'
+      : 'zip';
 
   @override
   List<String> get names => [spec.name];
@@ -39,8 +46,9 @@ final class TreeStep implements ConvertStep {
   @override
   int get units => spec.notes;
 
-  ExportTreeFormat get _format =>
-      ExportTreeFormat.values.byName(spec.format.name);
+  ExportTreeFormat get _format => _isPdf
+      ? ExportTreeFormat.onePdf
+      : ExportTreeFormat.values.byName(spec.format.name);
 
   @override
   Future<ConvertStepResult> run(ConvertStepHost host) async {

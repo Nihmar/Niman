@@ -8730,6 +8730,14 @@ final class ItalianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Un solo file da inviare';
   @override
+  String get convertHowOnePdf => 'Un solo PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Ogni nota su una pagina nuova, prima il sommario';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Le note sono troppo grandi per un solo PDF. Fai uno zip.';
+  @override
   String get convertPerChapterBooks => 'Una cartella per ogni libro';
   @override
   String get convertWhereOutsideFiles =>

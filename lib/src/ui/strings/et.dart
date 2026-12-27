@@ -8536,6 +8536,14 @@ final class EstonianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Üks fail saatmiseks';
   @override
+  String get convertHowOnePdf => 'Üks PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Iga märge uuel lehel, kõigepealt sisukord';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Märkmed on ühe PDF-i jaoks liiga suured. Tee zip.';
+  @override
   String get convertPerChapterBooks => 'Kaust iga raamatu jaoks';
   @override
   String get convertWhereOutsideFiles => 'Uude kausta, sinu valitud kohta';

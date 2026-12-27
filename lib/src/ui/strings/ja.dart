@@ -7941,6 +7941,12 @@ final class JapaneseStrings extends Strings {
   @override
   String get convertHowZipDetail => '送りやすい1ファイル';
   @override
+  String get convertHowOnePdf => '1つのPDF';
+  @override
+  String get convertHowOnePdfDetail => 'ノートごとに新しいページ、最初に目次';
+  @override
+  String get convertReasonPdfTooLarge => 'ノートが1つのPDFには大きすぎます。zipにしてください。';
+  @override
   String get convertPerChapterBooks => '本ごとにフォルダを作成';
   @override
   String get convertWhereOutsideFiles => '選んだ場所に新しいフォルダを作成';

@@ -8757,6 +8757,14 @@ final class CatalanStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Un sol fitxer per enviar';
   @override
+  String get convertHowOnePdf => 'Un sol PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      "Cada nota en una pàgina nova, primer l'índex";
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Les notes són massa grans per a un sol PDF. Feu-ne un zip.';
+  @override
   String get convertPerChapterBooks => 'Una carpeta per a cada llibre';
   @override
   String get convertWhereOutsideFiles =>

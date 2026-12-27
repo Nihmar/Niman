@@ -21,7 +21,7 @@ It asks three things, each only when there is a choice:
 | | Notes | A book (EPUB) | A web page |
 |---|---|---|---|
 | **Format** | HTML, PDF, EPUB, Markdown | notes | a note, EPUB, PDF |
-| **How** | one file a note, one book (EPUB only), one zip | a note a chapter, or one note | the same, when the page is a book |
+| **How** | one file a note, one book (EPUB) or one PDF, one zip | a note a chapter, or one note | the same, when the page is a book |
 | **Where** | outside the app, in a library folder, beside the originals | a library folder, beside the originals | as its format |
 
 - **How** is not asked for a single note. A book — or a page that is a
@@ -238,7 +238,7 @@ the same note or folder again and it is still **the same book**: with no
 folder's path in the library, so it is the same on every export (rename or
 move the note and it is a new book). Two notes are two books.
 
-## Several notes: files, a book or a zip
+## Several notes: files, a book, one PDF or a zip
 
 A folder, the whole library or [marked rows](organization.md#the-tree) are
 several notes, and **How** says what they become:
@@ -269,6 +269,14 @@ several notes, and **How** says what they become:
   the converted folder's `index.md`, numbered chapters and pictures make the
   book again, with its metadata and cover. A selection's chapters follow the
   tree's name order.
+- **One PDF** (PDF only, up to 500 notes) — the folder or the selection as **one
+  document**, on the paper picked in Settings: a page of contents, then every
+  Markdown note from a new page, in the same order as a book's chapters. The
+  contents list the notes under their folders and link to them, without page
+  numbers. A link from one note to another, to a heading or to a block leads
+  there inside the document; an attachment, and a note outside the set, reads
+  as on a single note's export. A Kanban board stands up like the other pages,
+  its columns wrapping, instead of lying on its side.
 - **One zip** — Markdown: the subtree as it is on disk, attachments included;
   HTML: every note a page at its own relative path, the other files copied
   beside it, a picture used by several notes stored once, a link between two
@@ -277,7 +285,7 @@ several notes, and **How** says what they become:
   own PDF** at its relative path, the other files beside them, links pointing
   at the other PDFs.
 
-Loose files and a zip of PDFs need something to print with, as a single note's
+Loose files, one PDF of several notes and a zip of PDFs need something to print with, as a single note's
 PDF does; where the machine has neither a browser nor a system WebView, **PDF**
 is offered for one note or page only.
 
@@ -312,10 +320,15 @@ folder of that name that is there already.
 
 **A note that cannot be made does not end the run.** Loose files, and a
 Markdown, HTML or PDF zip, leave out a note they cannot read, build or print,
-and go on with the rest; the report lists what was left out and why. If not one
+and go on with the rest; the report lists what was left out and why; one PDF of several notes does the same. If not one
 file could be written to a zip, it fails and no zip is left. A book is different:
 a book missing a chapter is not that book, so an EPUB that cannot make one of
 its chapters fails whole.
+
+**One PDF is laid out whole** by the browser or the system's web view, which
+holds it all in memory. So it is offered for up to 500 notes, and it stops when
+their text passes 24 MB on Linux and Windows, or 6 MB where the system's web
+view prints; the report then says to make a zip, which has no such limit.
 
 ## Books and web pages
 

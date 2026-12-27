@@ -131,7 +131,8 @@ conversion:
   file goes, as the note's ⋮ menu does. The row names the note; with none on
   screen it stays in its place, greyed, and says to open a note first.
 - **Convert library…** converts the whole library, as the palette's
-  *Convert library…* does: one file a note, one book or one zip.
+  *Convert library…* does: one file a note, one book, one PDF or
+  one zip.
 - **Convert a book…** and **Convert a web page…** ask for a file outside the
   library. One in it is converted from its row menu in the tree
   (**Convert…**), as a folder is.

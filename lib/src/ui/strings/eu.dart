@@ -8735,6 +8735,14 @@ final class BasqueStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Bidaltzeko fitxategi bakarra';
   @override
+  String get convertHowOnePdf => 'PDF bakarra';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Ohar bakoitza orri berri batean, aurkibidea lehenik';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Oharrak handiegiak dira PDF bakar baterako. Egin zip bat.';
+  @override
   String get convertPerChapterBooks => 'Karpeta bat liburu bakoitzeko';
   @override
   String get convertWhereOutsideFiles =>

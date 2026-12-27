@@ -8720,6 +8720,14 @@ final class UkrainianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Один файл для надсилання';
   @override
+  String get convertHowOnePdf => 'Один PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Кожна нотатка з нової сторінки, спершу зміст';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Нотатки завеликі для одного PDF. Зробіть zip.';
+  @override
   String get convertPerChapterBooks => 'Папка для кожної книги';
   @override
   String get convertWhereOutsideFiles => 'У нову папку в обраному місці';

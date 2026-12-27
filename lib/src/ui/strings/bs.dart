@@ -8690,6 +8690,14 @@ final class BosnianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Jedna datoteka za slanje';
   @override
+  String get convertHowOnePdf => 'Jedan PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Svaka bilješka na novoj stranici, prvo sadržaj';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Bilješki je previše za jedan PDF. Napravite zip.';
+  @override
   String get convertPerChapterBooks => 'Mapa za svaku knjigu';
   @override
   String get convertWhereOutsideFiles =>

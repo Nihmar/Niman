@@ -8535,6 +8535,14 @@ final class EnglishStrings extends Strings {
   @override
   String get convertHowZipDetail => 'One file to send';
   @override
+  String get convertHowOnePdf => 'One PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Each note on a new page, the contents first';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'The notes are too large for one PDF. Make a zip.';
+  @override
   String get convertPerChapterBooks => 'A folder for each book';
   @override
   String get convertWhereOutsideFiles =>

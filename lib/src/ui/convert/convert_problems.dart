@@ -12,6 +12,7 @@ String convertReasonText(ConvertFailure failure) => switch (failure.reason) {
   ConvertReason.bookTooLarge => AppStrings.epubConvertTooLarge,
   ConvertReason.notABook => AppStrings.epubConvertNotABook(failure.name),
   ConvertReason.pageTooLarge => AppStrings.htmlConvertTooLarge,
+  ConvertReason.pdfTooLarge => AppStrings.convertReasonPdfTooLarge,
   ConvertReason.charset => AppStrings.htmlConvertCharset,
   ConvertReason.notAPage => AppStrings.htmlConvertUnreadable(failure.name),
   ConvertReason.other => AppStrings.convertReasonOther,

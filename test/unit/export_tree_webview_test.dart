@@ -60,4 +60,18 @@ void main() {
     expect(printed, hasLength(2));
     expect(printed.join(), allOf(contains('alpha'), contains('beta')));
   });
+
+  test('the UI isolate prints the one PDF of them all (#1457)', () async {
+    final pdf = p.join(lib.path, 'out.pdf');
+    final result = await TreeExport.run(
+      dir: notes,
+      zipPath: pdf,
+      format: ExportTreeFormat.onePdf,
+      language: 'en',
+    );
+
+    expect(result.written, 2);
+    expect(await File(pdf).readAsString(), '%PDF-fake');
+    expect(printed.single, allOf(contains('alpha'), contains('beta')));
+  });
 }

@@ -161,14 +161,18 @@ final class ConvertForm extends StatelessWidget {
     ConvertPageFormat.pdf => AppStrings.exportFormatPdf,
   };
 
-  static String _howName(ConvertHow how) => switch (how) {
+  bool get _isPdf => choices.noteFormat == ConvertNoteFormat.pdf;
+
+  String _howName(ConvertHow how) => switch (how) {
     ConvertHow.file => AppStrings.convertHowFile,
+    ConvertHow.book when _isPdf => AppStrings.convertHowOnePdf,
     ConvertHow.book => AppStrings.convertHowBook,
     ConvertHow.zip => AppStrings.convertHowZip,
   };
 
-  static String _howDetail(ConvertHow how) => switch (how) {
+  String _howDetail(ConvertHow how) => switch (how) {
     ConvertHow.file => AppStrings.convertHowFileDetail,
+    ConvertHow.book when _isPdf => AppStrings.convertHowOnePdfDetail,
     ConvertHow.book => AppStrings.convertHowBookDetail,
     ConvertHow.zip => AppStrings.convertHowZipDetail,
   };

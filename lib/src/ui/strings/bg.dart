@@ -8659,6 +8659,14 @@ final class BulgarianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Един файл за изпращане';
   @override
+  String get convertHowOnePdf => 'Един PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Всяка бележка на нова страница, първо съдържанието';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Бележките са твърде много за един PDF. Направете zip.';
+  @override
   String get convertPerChapterBooks => 'Папка за всяка книга';
   @override
   String get convertWhereOutsideFiles => 'В нова папка, на място по ваш избор';

@@ -8896,6 +8896,14 @@ final class GreekStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Ένα αρχείο για αποστολή';
   @override
+  String get convertHowOnePdf => 'Ένα PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Κάθε σημείωση σε νέα σελίδα, πρώτα τα περιεχόμενα';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Οι σημειώσεις είναι πολύ μεγάλες για ένα PDF. Φτιάξτε ένα zip.';
+  @override
   String get convertPerChapterBooks => 'Ένας φάκελος για κάθε βιβλίο';
   @override
   String get convertWhereOutsideFiles =>

@@ -1,14 +1,15 @@
-/// Exporting a folder or the whole library as one zip (#24).
+/// Exporting a folder or the whole library as one zip (#24), one book
+/// (#303) or one PDF (#1457).
 ///
 /// The work runs on a background isolate, one entry at a time, streamed
 /// into the zip: a library can be a million notes, and neither the file
 /// list nor the pages are held in a list. Progress comes back over a port,
 /// and cancelling kills the isolate and removes the half-written zip.
 ///
-/// A PDF export writes one PDF per note, at the note's own relative path —
-/// not one combined file — printed by the machine's browser engine, or by
-/// the system WebView ([WebViewPdfPrinter], through the `niman/pdf`
-/// channel), which the isolate asks the UI isolate to call
+/// A PDF zip holds one PDF per note, at the note's own relative path —
+/// the one that holds them all is `export_tree_pdf.dart`'s — printed by
+/// the machine's browser engine, or by the system WebView
+/// ([WebViewPdfPrinter], through the `niman/pdf` channel), which the isolate asks the UI isolate to call
 /// ([TreeExportPrint]).
 ///
 /// Links and pictures are resolved **inside the exported subtree**: a
@@ -38,6 +39,7 @@ import 'package:niman/src/export/epub_container.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_tree_book.dart';
 import 'package:niman/src/export/export_tree_pages.dart';
+import 'package:niman/src/export/export_tree_pdf.dart';
 import 'package:niman/src/export/export_tree_printer.dart';
 import 'package:niman/src/export/export_tree_result.dart';
 import 'package:niman/src/export/export_tree_whiteboards.dart';
@@ -52,6 +54,7 @@ import 'package:niman/src/export/pdf_webview.dart';
 import 'package:niman/src/export/whiteboard_pictures.dart';
 import 'package:path/path.dart' as p;
 
+export 'package:niman/src/export/export_tree_pdf.dart' show TreeExportTooLarge;
 export 'package:niman/src/export/export_tree_printer.dart'
     show TreeExportNoEngine;
 export 'package:niman/src/export/export_tree_result.dart';
@@ -72,6 +75,12 @@ enum ExportTreeFormat {
 
   /// Every Markdown note as one chapter of a single EPUB book (#303).
   epub,
+
+  /// Every Markdown note one after another in a single PDF (#1457).
+  onePdf;
+
+  /// Whether it goes through a printer.
+  bool get isPrinted => this == pdf || this == onePdf;
 }
 
 /// How far a running export has got.
@@ -248,9 +257,7 @@ final class TreeExport {
     List<String>? paths,
     WhiteboardPictures? whiteboards,
   }) async {
-    if (format == ExportTreeFormat.pdf &&
-        engine == null &&
-        !systemWebViewPrints) {
+    if (format.isPrinted && engine == null && !systemWebViewPrints) {
       throw const TreeExportNoEngine();
     }
     final events = ReceivePort();
@@ -337,7 +344,8 @@ final class TreeExport {
         } else {
           _log.info(message.message);
         }
-      } else if (message is TreeExportNoChapters) {
+      } else if (message is TreeExportNoChapters ||
+          message is TreeExportTooLarge) {
         // A typed failure the isolate asked to report without throwing:
         // only a message keeps the type across the boundary.
         unawaited(_settle(gauge, error: message));
@@ -413,7 +421,7 @@ final class TreeExport {
   Future<void> cancel() async {
     if (_done.isCompleted) return;
     _cancelled = true;
-    if (_format == ExportTreeFormat.pdf && systemWebViewPrints) {
+    if (_format.isPrinted && systemWebViewPrints) {
       // The platform print is on the main thread and the isolate waits on
       // it: stopping it is what frees the bridge for the next export (M7).
       unawaited(WebViewPdfPrinter.cancel());
@@ -493,7 +501,9 @@ Future<void> _exportTree(TreeExportRequest request) async {
   // container is created, so there is no file to sweep afterwards; the
   // failure travels as a message because an exception thrown here would
   // reach the parent as its own text, not as the type a caller can catch.
-  if (request.format == ExportTreeFormat.epub && tree.notes.isEmpty) {
+  final onePdf = request.format == ExportTreeFormat.onePdf;
+  if ((onePdf || request.format == ExportTreeFormat.epub) &&
+      tree.notes.isEmpty) {
     request.events.send(const TreeExportNoChapters());
     return;
   }
@@ -505,6 +515,39 @@ Future<void> _exportTree(TreeExportRequest request) async {
   final stop = ConvertStop();
   listenForHold(cancel, stop, request.events);
   request.events.send(cancel.sendPort);
+  if (onePdf) {
+    try {
+      final written =
+          await ExportTreePdf(
+            tree: tree,
+            title: p.basename(request.dir),
+            language: request.language,
+            engine: request.engine,
+            runner: request.runner,
+            kanban: request.kanban,
+            paper: request.paper,
+            events: request.events,
+            stop: stop,
+          ).write(
+            request.zipPath,
+            (done, total, current) => request.events.send(
+              ExportProgress(done: done, total: total, current: current),
+            ),
+          );
+      if (written != null) request.events.send(_TreeExportDone(written));
+    } on TreeExportTooLarge catch (error) {
+      request.events.send(error);
+    } on Object catch (error) {
+      if (failureKind(error) != ExportFailureKind.print) rethrow;
+      // The print failed: told as one, where an error of the isolate would
+      // reach the report as words with no kind.
+      request.events.send(ExportFailure.of(p.basename(request.dir), error));
+    } finally {
+      stop.close();
+      cancel.close();
+    }
+    return;
+  }
   // The EPUB is a zip with a package to end it: the book closes what the
   // encoder would, and the plain formats have no book. Its metadata and
   // cover are the `index.md` note's frontmatter (#303).

@@ -8684,6 +8684,14 @@ final class AlbanianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Një skedar për ta dërguar';
   @override
+  String get convertHowOnePdf => 'Një PDF i vetëm';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Çdo shënim në një faqe të re, së pari përmbajtja';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Shënimet janë shumë të mëdha për një PDF të vetëm. Bëni një zip.';
+  @override
   String get convertPerChapterBooks => 'Një dosje për çdo libër';
   @override
   String get convertWhereOutsideFiles =>

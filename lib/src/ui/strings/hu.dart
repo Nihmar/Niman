@@ -8655,6 +8655,14 @@ final class HungarianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Egyetlen fájl a küldéshez';
   @override
+  String get convertHowOnePdf => 'Egyetlen PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Minden jegyzet új oldalon, elöl a tartalomjegyzék';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'A jegyzetek túl nagyok egyetlen PDF-hez. Készíts zipet.';
+  @override
   String get convertPerChapterBooks => 'Egy mappa minden könyvnek';
   @override
   String get convertWhereOutsideFiles => 'Új mappába, a választott helyre';

@@ -8667,6 +8667,14 @@ final class SerbianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Једна датотека за слање';
   @override
+  String get convertHowOnePdf => 'Један PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Свака белешка на новој страници, прво садржај';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Белешке су превелике за један PDF. Направите zip.';
+  @override
   String get convertPerChapterBooks => 'Фасцикла за сваку књигу';
   @override
   String get convertWhereOutsideFiles =>

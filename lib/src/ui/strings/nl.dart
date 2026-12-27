@@ -8763,6 +8763,14 @@ final class DutchStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Eén bestand om te versturen';
   @override
+  String get convertHowOnePdf => 'Eén pdf';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Elke notitie op een nieuwe pagina, eerst de inhoud';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'De notities zijn te groot voor één pdf. Maak een zip.';
+  @override
   String get convertPerChapterBooks => 'Een map voor elk boek';
   @override
   String get convertWhereOutsideFiles =>

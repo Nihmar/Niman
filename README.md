@@ -105,8 +105,8 @@ Full guides live in [`docs/`](docs/):
 - **Convert…** — one function, in the note's menu, the tree, the palette and
   Settings. A note becomes Markdown, a self-contained HTML page, a print-ready
   **PDF** or an **EPUB** book; several notes, a folder, the whole library or
-  the rows you mark become **one file a note**, **one zip**, or **one EPUB
-  book** with a chapter per note, its cover and metadata from `index.md`, with
+  the rows you mark become **one file a note**, **one zip**, **one PDF**
+  with a page of contents, or **one EPUB book** with a chapter per note, its cover and metadata from `index.md`, with
   the links between the notes rewritten to follow. The PDF is printed through
   the machine's own browser — Edge on Windows, a Chromium-family browser on
   Linux, the system WebView on Android — so its text stays selectable; where

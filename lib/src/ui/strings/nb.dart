@@ -8609,6 +8609,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Én fil å sende';
   @override
+  String get convertHowOnePdf => 'Én PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Hvert notat på en ny side, innholdet først';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Notatene er for store for én PDF. Lag en zip.';
+  @override
   String get convertPerChapterBooks => 'En mappe for hver bok';
   @override
   String get convertWhereOutsideFiles => 'I en ny mappe, på et sted du velger';

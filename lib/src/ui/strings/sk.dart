@@ -8674,6 +8674,14 @@ final class SlovakStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Jeden súbor na odoslanie';
   @override
+  String get convertHowOnePdf => 'Jedno PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Každá poznámka na novej strane, najprv obsah';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Poznámky sú na jedno PDF príliš veľké. Vytvorte zip.';
+  @override
   String get convertPerChapterBooks => 'Priečinok pre každú knihu';
   @override
   String get convertWhereOutsideFiles =>

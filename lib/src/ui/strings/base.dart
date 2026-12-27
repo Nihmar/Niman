@@ -4507,6 +4507,9 @@ abstract base class Strings {
   String get convertHowBookDetail;
   String get convertHowZip;
   String get convertHowZipDetail;
+  String get convertHowOnePdf;
+  String get convertHowOnePdfDetail;
+  String get convertReasonPdfTooLarge;
   String get convertPerChapterBooks;
   String get convertWhereOutsideFiles;
   String get convertWhereOutsideMixed;

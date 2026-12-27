@@ -29,11 +29,17 @@ What differs, for [Convert](export.md#convert):
 - **Several web pages made EPUBs** are converted up to four at once on the
   desktops, one after the other on a phone or a tablet, where memory runs out
   first.
-- **Several PDFs at once** — loose files, a zip of PDFs, several pages — need a
+- **Several PDFs at once** — loose files, one PDF of several notes,
+  a zip of PDFs, several pages — need a
   print engine: a Chromium-family browser or Edge on Linux and Windows, the
   system WebView on Android, WebKit on a Mac and an iPhone. Where there is none,
   **PDF** is offered for one note or page, which is drawn after the question
   it has always asked.
+- **One PDF of several notes** takes up to 24 MB of text where a browser prints
+  it (Linux, Windows) and 6 MB where the system's web view does (Android,
+  macOS, iOS), which has less memory to lay it out in. The links inside it are
+  written by whatever prints: a browser keeps them, and a system web view
+  that does not write links leaves them as text.
 - **Marking rows** to convert them is the desktops' mouse and keyboard and, on
   a phone or a tablet, **Select** in a row's long-press menu — or the same
   clicks and keys, with a mouse or a keyboard attached.

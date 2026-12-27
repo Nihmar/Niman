@@ -8524,6 +8524,13 @@ final class HindiStrings extends Strings {
   @override
   String get convertHowZipDetail => 'भेजने के लिए एक ही फ़ाइल';
   @override
+  String get convertHowOnePdf => 'एक PDF';
+  @override
+  String get convertHowOnePdfDetail => 'हर नोट नए पृष्ठ पर, पहले विषय-सूची';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'नोट एक PDF के लिए बहुत बड़े हैं। ज़िप बनाएँ।';
+  @override
   String get convertPerChapterBooks => 'हर किताब के लिए एक फ़ोल्डर';
   @override
   String get convertWhereOutsideFiles => 'नए फ़ोल्डर में, आपकी चुनी जगह पर';

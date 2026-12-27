@@ -8703,6 +8703,14 @@ final class PortugueseStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Um arquivo para enviar';
   @override
+  String get convertHowOnePdf => 'Um só PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Cada nota numa página nova, primeiro o índice';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'As notas são demasiado grandes para um só PDF. Faça um zip.';
+  @override
   String get convertPerChapterBooks => 'Uma pasta para cada livro';
   @override
   String get convertWhereOutsideFiles =>

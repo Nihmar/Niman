@@ -8682,6 +8682,14 @@ final class SwedishStrings extends Strings {
   @override
   String get convertHowZipDetail => 'En fil att skicka';
   @override
+  String get convertHowOnePdf => 'En PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Varje anteckning på en ny sida, innehållet först';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Anteckningarna är för stora för en PDF. Gör en zip.';
+  @override
   String get convertPerChapterBooks => 'En mapp för varje bok';
   @override
   String get convertWhereOutsideFiles => 'I en ny mapp, på en plats du väljer';

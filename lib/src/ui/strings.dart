@@ -4166,6 +4166,9 @@ final class AppStrings {
   static String get convertHowBookDetail => _s.convertHowBookDetail;
   static String get convertHowZip => _s.convertHowZip;
   static String get convertHowZipDetail => _s.convertHowZipDetail;
+  static String get convertHowOnePdf => _s.convertHowOnePdf;
+  static String get convertHowOnePdfDetail => _s.convertHowOnePdfDetail;
+  static String get convertReasonPdfTooLarge => _s.convertReasonPdfTooLarge;
   static String get convertPerChapterBooks => _s.convertPerChapterBooks;
   static String get convertWhereOutsideFiles => _s.convertWhereOutsideFiles;
   static String get convertWhereOutsideMixed => _s.convertWhereOutsideMixed;

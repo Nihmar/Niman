@@ -8775,6 +8775,14 @@ final class PolishStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Jeden plik do wysłania';
   @override
+  String get convertHowOnePdf => 'Jeden PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Każda notatka na nowej stronie, najpierw spis treści';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Notatki są za duże na jeden PDF. Utwórz zip.';
+  @override
   String get convertPerChapterBooks => 'Folder dla każdej książki';
   @override
   String get convertWhereOutsideFiles => 'W nowym folderze, w wybranym miejscu';

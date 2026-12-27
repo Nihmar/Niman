@@ -8729,6 +8729,14 @@ final class BelarusianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Адзін файл, каб адправіць';
   @override
+  String get convertHowOnePdf => 'Адзін PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Кожная нататка з новай старонкі, спачатку змест';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Нататак зашмат для аднаго PDF. Зрабіце zip.';
+  @override
   String get convertPerChapterBooks => 'Тэчка для кожнай кнігі';
   @override
   String get convertWhereOutsideFiles => 'У новай тэчцы, у выбраным вамі месцы';

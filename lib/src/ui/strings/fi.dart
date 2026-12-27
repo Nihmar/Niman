@@ -8672,6 +8672,14 @@ final class FinnishStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Yksi lähetettävä tiedosto';
   @override
+  String get convertHowOnePdf => 'Yksi PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Jokainen muistiinpano uudella sivulla, ensin sisällys';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Muistiinpanot ovat liian suuria yhteen PDF:ään. Tee zip.';
+  @override
   String get convertPerChapterBooks => 'Kansio jokaiselle kirjalle';
   @override
   String get convertWhereOutsideFiles =>

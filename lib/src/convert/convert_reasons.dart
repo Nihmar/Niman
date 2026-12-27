@@ -4,6 +4,7 @@ library;
 
 import 'package:niman/src/convert/convert_report.dart';
 import 'package:niman/src/epub/epub_archive.dart';
+import 'package:niman/src/export/export_tree_pdf.dart' show TreeExportTooLarge;
 import 'package:niman/src/export/files/export_failure.dart';
 import 'package:niman/src/import/html/html_convert_failures.dart';
 
@@ -15,6 +16,7 @@ ConvertReason reasonOfError(Object error) => switch (error) {
   HtmlRefused(reason: HtmlRefusal.tooLarge) => ConvertReason.pageTooLarge,
   HtmlRefused(reason: HtmlRefusal.unsupportedCharset) => ConvertReason.charset,
   HtmlRefused() => ConvertReason.notAPage,
+  TreeExportTooLarge() => ConvertReason.pdfTooLarge,
   _ => switch (failureKind(error)) {
     ExportFailureKind.file => ConvertReason.file,
     ExportFailureKind.print => ConvertReason.print,

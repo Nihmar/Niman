@@ -8670,6 +8670,14 @@ final class SlovenianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Ena datoteka za pošiljanje';
   @override
+  String get convertHowOnePdf => 'En PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Vsak zapisek na novi strani, najprej kazalo';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Zapiski so preveliki za en PDF. Naredite zip.';
+  @override
   String get convertPerChapterBooks => 'Mapa za vsako knjigo';
   @override
   String get convertWhereOutsideFiles => 'V novo mapo na izbranem mestu';

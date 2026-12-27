@@ -8884,6 +8884,14 @@ final class FrenchStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Un seul fichier à envoyer';
   @override
+  String get convertHowOnePdf => 'Un seul PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Chaque note sur une nouvelle page, le sommaire en premier';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Les notes sont trop volumineuses pour un seul PDF. Faites un zip.';
+  @override
   String get convertPerChapterBooks => 'Un dossier par livre';
   @override
   String get convertWhereOutsideFiles =>

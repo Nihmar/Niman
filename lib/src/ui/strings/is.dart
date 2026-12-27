@@ -8639,6 +8639,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Ein skrá til að senda';
   @override
+  String get convertHowOnePdf => 'Eitt PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Hver minnismiði á nýrri síðu, efnisyfirlit fremst';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Minnismiðarnir eru of stórir fyrir eitt PDF. Búðu til zip.';
+  @override
   String get convertPerChapterBooks => 'Mappa fyrir hverja bók';
   @override
   String get convertWhereOutsideFiles => 'Í nýja möppu, á stað sem þú velur';

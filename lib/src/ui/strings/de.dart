@@ -8819,6 +8819,14 @@ final class GermanStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Eine Datei zum Verschicken';
   @override
+  String get convertHowOnePdf => 'Ein PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Jede Notiz auf einer neuen Seite, zuerst das Inhaltsverzeichnis';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Die Notizen sind zu groß für ein PDF. Erstelle ein Zip.';
+  @override
   String get convertPerChapterBooks => 'Ein Ordner pro Buch';
   @override
   String get convertWhereOutsideFiles =>

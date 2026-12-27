@@ -8592,6 +8592,14 @@ final class DanishStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Én fil at sende';
   @override
+  String get convertHowOnePdf => 'Én PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Hver note på en ny side, først en indholdsfortegnelse';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Noterne er for store til én PDF. Lav en zip.';
+  @override
   String get convertPerChapterBooks => 'En mappe til hver bog';
   @override
   String get convertWhereOutsideFiles => 'I en ny mappe, et sted du vælger';

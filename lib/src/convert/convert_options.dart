@@ -56,7 +56,8 @@ enum ConvertHow {
   /// One file a note, loose.
   file,
 
-  /// One EPUB book, a chapter a note.
+  /// One document of them all: an EPUB book, a chapter a note, or a PDF
+  /// (#1457).
   book,
 
   /// One zip.

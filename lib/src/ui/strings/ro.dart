@@ -8772,6 +8772,14 @@ final class RomanianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Un singur fișier de trimis';
   @override
+  String get convertHowOnePdf => 'Un singur PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Fiecare notiță pe o pagină nouă, întâi cuprinsul';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Notițele sunt prea mari pentru un singur PDF. Fă un zip.';
+  @override
   String get convertPerChapterBooks => 'Un dosar pentru fiecare carte';
   @override
   String get convertWhereOutsideFiles =>

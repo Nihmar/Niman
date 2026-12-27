@@ -8546,6 +8546,14 @@ final class TurkishStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Gönderilecek tek dosya';
   @override
+  String get convertHowOnePdf => 'Tek PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Her not yeni bir sayfada, önce içindekiler';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Notlar tek bir PDF için çok büyük. Zip yapın.';
+  @override
   String get convertPerChapterBooks => 'Her kitap için bir klasör';
   @override
   String get convertWhereOutsideFiles => 'Seçtiğiniz yerde yeni bir klasöre';

@@ -8690,6 +8690,14 @@ final class GalicianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Un só ficheiro para enviar';
   @override
+  String get convertHowOnePdf => 'Un só PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Cada nota nunha páxina nova, primeiro o índice';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'As notas son grandes de máis para un só PDF. Fai un zip.';
+  @override
   String get convertPerChapterBooks => 'Un cartafol por libro';
   @override
   String get convertWhereOutsideFiles => 'Nun cartafol novo, onde escollas';

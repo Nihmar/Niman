@@ -8684,6 +8684,14 @@ final class MacedonianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Една датотека за испраќање';
   @override
+  String get convertHowOnePdf => 'Еден PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Секоја белешка на нова страница, прво содржината';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Белешките се преголеми за еден PDF. Направете zip.';
+  @override
   String get convertPerChapterBooks => 'Папка за секоја книга';
   @override
   String get convertWhereOutsideFiles =>

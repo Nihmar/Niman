@@ -8633,6 +8633,14 @@ final class CzechStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Jeden soubor k odeslání';
   @override
+  String get convertHowOnePdf => 'Jedno PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Každá poznámka na nové stránce, nejprve obsah';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Poznámky jsou na jedno PDF příliš velké. Vytvořte zip.';
+  @override
   String get convertPerChapterBooks => 'Složka pro každou knihu';
   @override
   String get convertWhereOutsideFiles => 'V nové složce, na místě podle výběru';

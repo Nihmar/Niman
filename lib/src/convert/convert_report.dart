@@ -25,6 +25,9 @@ enum ConvertReason {
   /// A page too large to convert.
   pageTooLarge,
 
+  /// More notes than one PDF holds (#1457).
+  pdfTooLarge,
+
   /// A page in a character set the app cannot read.
   charset,
 

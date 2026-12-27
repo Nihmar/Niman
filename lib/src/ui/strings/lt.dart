@@ -8732,6 +8732,14 @@ final class LithuanianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Vienas failas, kurį lengva išsiųsti';
   @override
+  String get convertHowOnePdf => 'Vienas PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Kiekvienas užrašas naujame puslapyje, pirma turinys';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Užrašai per dideli vienam PDF. Sukurkite zip.';
+  @override
   String get convertPerChapterBooks => 'Aplankas kiekvienai knygai';
   @override
   String get convertWhereOutsideFiles =>

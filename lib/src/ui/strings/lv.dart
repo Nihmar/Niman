@@ -8600,6 +8600,14 @@ final class LatvianStrings extends Strings {
   @override
   String get convertHowZipDetail => 'Viens fails nosūtīšanai';
   @override
+  String get convertHowOnePdf => 'Viens PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Katra piezīme jaunā lapā, vispirms saturs';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Piezīmes ir pārāk lielas vienam PDF. Izveidojiet zip.';
+  @override
   String get convertPerChapterBooks => 'Mape katrai grāmatai';
   @override
   String get convertWhereOutsideFiles => 'Jaunā mapē, jūsu izvēlētā vietā';

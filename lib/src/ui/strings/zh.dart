@@ -7798,6 +7798,12 @@ final class ChineseStrings extends Strings {
   @override
   String get convertHowZipDetail => '只需发送一个文件';
   @override
+  String get convertHowOnePdf => '一个 PDF';
+  @override
+  String get convertHowOnePdfDetail => '每篇笔记另起一页，目录在前';
+  @override
+  String get convertReasonPdfTooLarge => '笔记太大，无法放进一个 PDF。请制作 zip。';
+  @override
   String get convertPerChapterBooks => '每本书一个文件夹';
   @override
   String get convertWhereOutsideFiles => '在您选择的位置新建文件夹';

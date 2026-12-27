@@ -8,10 +8,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:archive/archive_io.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/convert/convert_choices.dart';
 import 'package:niman/src/convert/convert_env.dart';
@@ -36,6 +36,7 @@ import 'package:niman/src/export/epub_note.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/export/paper_size.dart';
 import 'package:niman/src/export/pdf_printer.dart';
+import 'package:niman/src/export/pdf_webview.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
 import 'package:path/path.dart' as p;
 import 'package:xml/xml.dart' show XmlDocument;
@@ -395,6 +396,37 @@ void main() {
         File(first.landings.single.path).readAsBytesSync(),
       );
       expect(archive.files.map((f) => f.name), containsAll(['a.html']));
+    });
+
+    test('one PDF is made where the system prints (#1457)', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      debugSystemWebViewPrints = true;
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      const channel = MethodChannel(webViewPdfChannel);
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        final arguments = (call.arguments as Map).cast<String, String>();
+        await File(arguments['htmlPath']!).copy(arguments['pdfPath']!);
+        return null;
+      });
+      addTearDown(() {
+        debugSystemWebViewPrints = null;
+        messenger.setMockMethodCallHandler(channel, null);
+      });
+      final sources = notes(['a.md', 'Trips/b.md']);
+      final report = await run(
+        choices(sources, pdf: true)
+            .withHow(ConvertHow.book)
+            .withWhere(ConvertWhere.library)
+            .withFolder('Trips'),
+      );
+      expect(report.converted, 1);
+      final made = report.landings.single.path;
+      expect(p.basename(made), 'Selection.pdf');
+      expect(
+        File(made).readAsStringSync(),
+        allOf(contains('<h1 id="n1-a">'), contains('<h1 id="n2-b">')),
+      );
     });
 
     test('a book in the library is published under a free name', () async {
