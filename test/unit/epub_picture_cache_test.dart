@@ -139,7 +139,7 @@ void main() {
       for (var i = 0; i < epubCacheMaxFolders + 5; i++) {
         folder('old$i', 1, Duration(days: 10 + i), now);
       }
-      final document = await openEpub(file.path, cache);
+      final document = (await openEpub(file.path, cache)).document;
       expect(left(), hasLength(epubCacheMaxFolders));
       expect(left(), contains(p.basename(pictureDirOf(file.path, cache))));
       expect(left(), isNot(contains('old${epubCacheMaxFolders + 4}')));

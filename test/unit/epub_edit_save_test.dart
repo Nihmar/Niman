@@ -364,7 +364,10 @@ void main() {
       await bookmark('quokkas');
       await bookmark('walrus');
       final s = session();
-      final document = await openEpub(bookPath(), p.join(root.path, '.cache'));
+      final document = (await openEpub(
+        bookPath(),
+        p.join(root.path, '.cache'),
+      )).document;
       final chapters = await readReplaceChaptersInBackground(
         book: document.markdown,
         chapters: document.chapters,
@@ -422,7 +425,7 @@ void main() {
     // The reader's converted copy was made before the save: opened again it
     // is the new book's, not the cached old one.
     final cache = p.join(root.path, '.cache');
-    final doc = await openEpub(bookPath(), cache);
+    final doc = (await openEpub(bookPath(), cache)).document;
     expect(doc.markdown, contains('A brand new opening paragraph.'));
     // A new session on the saved book, nothing in the draft.
     final again = session();

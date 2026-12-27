@@ -9,20 +9,24 @@
 /// (the OPF), whose manifest lists the book's files and whose spine says
 /// the order its chapters are read in; the table of contents is the EPUB 3
 /// navigation document or the EPUB 2 NCX. Every chapter is converted
-/// ([HtmlMarkdown]); a picture it shows is written `epub-picture:<n>` and a
+/// ([readEpubChapter]); a picture it shows is written `epub-picture:<n>` and a
 /// link into the book `epub-link:<n>`, numbers into [EpubBook.pictures] and
 /// [EpubBook.links], for whoever reads the parts to resolve.
 library;
 
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:niman/src/core/percent.dart';
 import 'package:niman/src/epub/contents/contents_lists.dart';
 import 'package:niman/src/epub/epub_archive.dart';
+import 'package:niman/src/epub/epub_chapter_read.dart';
 import 'package:niman/src/epub/epub_info.dart';
 import 'package:niman/src/epub/epub_path.dart';
 import 'package:niman/src/epub/epub_spine.dart';
-import 'package:niman/src/markdown/from_html/html_markdown.dart';
 import 'package:path/path.dart' as p;
 import 'package:xml/xml.dart';
 
@@ -98,11 +102,10 @@ final class EpubBook {
 ///
 /// Throws [EpubRefused]: not a book, or one whose chapters are encrypted.
 EpubBook parseEpub(EpubArchive archive) {
-  EpubBook? book;
-  for (final step in _readSteps(archive)) {
-    book = step;
-  }
-  return book!;
+  final package = _Package.of(archive);
+  return package.book([
+    for (final file in package.spine) readEpubChapter(archive, file),
+  ]);
 }
 
 /// [parseEpub] that gives the event loop a turn, and [between] a call,
@@ -110,113 +113,180 @@ EpubBook parseEpub(EpubArchive archive) {
 ///
 /// Converting a chapter is the parse's expensive part, so on a big book it
 /// is what a stop would otherwise wait for: [between] is where a cancel
-/// throws. Whatever it throws ends the read there. It is the same read as
-/// [parseEpub] — one parser, driven a chapter at a time.
+/// throws. Whatever it throws ends the read there.
 Future<EpubBook> parseEpubStepped(
   EpubArchive archive, {
   Future<void> Function()? between,
 }) async {
-  final steps = _readSteps(archive).iterator;
-  while (steps.moveNext()) {
-    if (steps.current case final book?) return book;
+  final package = _Package.of(archive);
+  final chapters = <EpubChapterRead?>[];
+  for (final file in package.spine) {
     await Future<void>.delayed(Duration.zero);
     await between?.call();
+    chapters.add(readEpubChapter(archive, file));
   }
-  throw StateError('the read ended without a book');
+  return package.book(chapters);
 }
 
-/// The read of [archive], one step at a time: null before each chapter of
-/// the spine, then the book, last. Lazy — nothing is read until the
-/// iteration asks.
-Iterable<EpubBook?> _readSteps(EpubArchive archive) sync* {
-  final opfPath = archive.packagePath();
-  final opf = archive.xml(opfPath);
-  final opfDir = p.posix.dirname(opfPath);
-
-  final manifest = <String, _Item>{};
-  for (final item in _named(opf, 'item')) {
-    final id = item.getAttribute('id');
-    final href = item.getAttribute('href');
-    if (id == null || href == null) continue;
-    manifest[id] = (
-      path: epubPathOf(opfDir, href),
-      type: item.getAttribute('media-type') ?? '',
-      properties: item.getAttribute('properties') ?? '',
-    );
-  }
-  final spine = epubSpineOf(opf, opfPath);
-  if (spine.isEmpty) {
-    throw const EpubRefused(EpubRefusal.notABook, 'the book has no chapters');
-  }
-  // DRM encrypts the chapters; a font obfuscated against copying is listed
-  // in the same file and leaves the text alone.
-  final encrypted = archive.encrypted();
-  if (spine.any(encrypted.contains)) {
-    throw const EpubRefused(
-      EpubRefusal.protected,
-      'the chapters are encrypted',
-    );
-  }
-
-  final pictures = <String>[];
-  final pictureIndex = <String, int>{};
-  final links = <EpubTarget>[];
-  final chapters = <EpubChapterText>[];
-  for (final chapter in spine) {
-    yield null;
-    final text = archive.text(chapter);
-    if (text == null) continue;
-    final dir = p.posix.dirname(chapter);
-    final converted = HtmlMarkdown(
-      picture: (src) {
-        final resolved = epubPathOf(dir, src);
-        if (!archive.has(resolved)) return null;
-        final index = pictureIndex.putIfAbsent(resolved, () {
-          pictures.add(resolved);
-          return pictures.length - 1;
-        });
-        return '$epubPictureScheme:$index';
-      },
-      link: (href) {
-        if (_scheme.hasMatch(href)) return href;
-        final hash = href.indexOf('#');
-        final target = hash < 0 ? href : href.substring(0, hash);
-        final fragment = hash < 0 ? '' : href.substring(hash + 1);
-        links.add((
-          file: target.isEmpty ? chapter : epubPathOf(dir, target),
-          fragment: fragment,
-        ));
-        return '$epubLinkScheme:${links.length - 1}';
-      },
-    ).convert(text, xhtml: true);
-    if (converted.markdown.trim().isEmpty) continue;
-    chapters.add((
-      file: chapter,
-      markdown: converted.markdown,
-      anchors: converted.anchors,
-    ));
-  }
-  // A spine that resolved to no readable text is as unreadable as an
-  // empty one: the reader is told rather than shown a blank pane (#377).
-  if (chapters.isEmpty) {
-    throw const EpubRefused(EpubRefusal.notABook, 'the book has no chapters');
-  }
-  yield EpubBook(
-    info: epubInfoOf(opf, (id) => manifest[id]?.path),
-    spine: spine,
-    chapters: chapters,
-    contents: _contents(archive, opf, manifest),
-    pictures: pictures,
-    links: links,
-    archive: archive,
+/// [parseEpub] of the EPUB at [path], open as [archive], with the chapters
+/// of a long book converted on up to [workers] isolates, each opening the
+/// file itself: what a reader waits for the first time a book is opened.
+///
+/// The book is the same one [parseEpub] reads. A book under [alone] bytes of
+/// chapters is read here: the isolates would cost more than they save.
+Future<EpubBook> parseEpubParallel(
+  String path,
+  EpubArchive archive, {
+  int? workers,
+  int alone = 1 << 20,
+}) async {
+  final package = _Package.of(archive);
+  final parts = _shares(
+    package.spine,
+    archive.sizeOf,
+    workers ?? min(4, Platform.numberOfProcessors),
+    alone,
   );
+  if (parts.length < 2) {
+    return package.book([
+      for (final file in package.spine) readEpubChapter(archive, file),
+    ]);
+  }
+  final read = await Future.wait([
+    for (final files in parts) _readShare(path, files),
+  ]);
+  return package.book([for (final share in read) ...share]);
+}
+
+/// The chapters [files] of the EPUB at [path], on an isolate of their own.
+Future<List<EpubChapterRead?>> _readShare(String path, List<String> files) =>
+    Isolate.run(() {
+      final input = InputFileStream(path);
+      try {
+        final archive = EpubArchive.open(input);
+        return [for (final file in files) readEpubChapter(archive, file)];
+      } finally {
+        input.closeSync();
+      }
+    });
+
+/// [spine] cut into at most [workers] runs of about as many bytes each, in
+/// order; one when they are under [alone] together.
+List<List<String>> _shares(
+  List<String> spine,
+  int Function(String file) sizeOf,
+  int workers,
+  int alone,
+) {
+  final sizes = [for (final file in spine) sizeOf(file)];
+  final total = sizes.fold(0, (sum, size) => sum + size);
+  if (workers < 2 || total < alone) return [spine];
+  final out = <List<String>>[];
+  var before = 0;
+  for (final (index, file) in spine.indexed) {
+    // The share the chapter's middle falls in.
+    final share = (before + sizes[index] / 2) * workers ~/ total;
+    if (out.isEmpty || share > out.length - 1 && out.length < workers) {
+      out.add([]);
+    }
+    out.last.add(file);
+    before += sizes[index];
+  }
+  return out;
+}
+
+/// What a book's package document says, read before any chapter is.
+final class _Package {
+  const new _(this._archive, this._opf, this._manifest, this.spine);
+
+  /// Reads the package document of [archive].
+  ///
+  /// Throws [EpubRefused].
+  factory of(EpubArchive archive) {
+    final opfPath = archive.packagePath();
+    final opf = archive.xml(opfPath);
+    final opfDir = p.posix.dirname(opfPath);
+
+    final manifest = <String, _Item>{};
+    for (final item in _named(opf, 'item')) {
+      final id = item.getAttribute('id');
+      final href = item.getAttribute('href');
+      if (id == null || href == null) continue;
+      manifest[id] = (
+        path: epubPathOf(opfDir, href),
+        type: item.getAttribute('media-type') ?? '',
+        properties: item.getAttribute('properties') ?? '',
+      );
+    }
+    final spine = epubSpineOf(opf, opfPath);
+    if (spine.isEmpty) {
+      throw const EpubRefused(EpubRefusal.notABook, 'the book has no chapters');
+    }
+    // DRM encrypts the chapters; a font obfuscated against copying is listed
+    // in the same file and leaves the text alone.
+    final encrypted = archive.encrypted();
+    if (spine.any(encrypted.contains)) {
+      throw const EpubRefused(
+        EpubRefusal.protected,
+        'the chapters are encrypted',
+      );
+    }
+    return _Package._(archive, opf, manifest, spine);
+  }
+
+  final EpubArchive _archive;
+  final XmlDocument _opf;
+  final Map<String, _Item> _manifest;
+
+  /// The files of the book, in reading order.
+  final List<String> spine;
+
+  /// The book whose [spine] read as [read], file by file: the pictures and
+  /// the links of its chapters numbered through the whole of it.
+  EpubBook book(List<EpubChapterRead?> read) {
+    final pictures = <String>[];
+    final pictureIndex = <String, int>{};
+    final links = <EpubTarget>[];
+    final chapters = <EpubChapterText>[];
+    for (final chapter in read.nonNulls) {
+      final numbers = [
+        for (final picture in chapter.pictures)
+          pictureIndex.putIfAbsent(picture, () {
+            pictures.add(picture);
+            return pictures.length - 1;
+          }),
+      ];
+      final firstLink = links.length;
+      links.addAll(chapter.links);
+      chapters.add((
+        file: chapter.file,
+        markdown: numberedIn(
+          chapter,
+          picture: (index) => '$epubPictureScheme:${numbers[index]}',
+          link: (index) => '$epubLinkScheme:${firstLink + index}',
+        ),
+        anchors: chapter.anchors,
+      ));
+    }
+    // A spine that resolved to no readable text is as unreadable as an
+    // empty one: the reader is told rather than shown a blank pane (#377).
+    if (chapters.isEmpty) {
+      throw const EpubRefused(EpubRefusal.notABook, 'the book has no chapters');
+    }
+    return EpubBook(
+      info: epubInfoOf(_opf, (id) => _manifest[id]?.path),
+      spine: spine,
+      chapters: chapters,
+      contents: _contents(_archive, _opf, _manifest),
+      pictures: pictures,
+      links: links,
+      archive: _archive,
+    );
+  }
 }
 
 /// A file of the book's manifest.
 typedef _Item = ({String path, String type, String properties});
-
-/// An `http:`, `mailto:`… href, which leaves the book.
-final RegExp _scheme = RegExp('^[A-Za-z][A-Za-z0-9+.-]*:');
 
 /// The elements under [node] named [local], whatever their prefix: an OPF
 /// may write `<item>` or `<opf:item>`.

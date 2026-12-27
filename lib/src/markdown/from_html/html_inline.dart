@@ -66,10 +66,10 @@ final class HtmlInline {
     for (final node in nodes) {
       _write(node, out, within, paragraphs);
     }
-    return out
-        .toString()
-        .replaceAll(RegExp(r'[ \t]+'), ' ')
-        .replaceAll(_hardBreak, InlineMarks.lineBreak);
+    final run = _spaced(out.toString(), _isSpaceOrTab);
+    return run.contains(InlineMarks.lineBreak)
+        ? run.replaceAll(_hardBreak, InlineMarks.lineBreak)
+        : run;
   }
 
   /// A hard break with the blank space around it: the next line does not
@@ -182,21 +182,66 @@ final class HtmlInline {
     final pieces = text.split(InlineMarks.split);
     for (var i = 0; i < pieces.length; i++) {
       if (i > 0) out.write(InlineMarks.split);
-      final parts = _ends.firstMatch(pieces[i])!;
-      final words = parts[2]!;
+      final piece = pieces[i];
+      var start = 0;
+      var end = piece.length;
+      while (start < end && _isEnd(piece.codeUnitAt(start))) {
+        start++;
+      }
+      while (end > start && _isEnd(piece.codeUnitAt(end - 1))) {
+        end--;
+      }
       out.write(
-        words.isEmpty ? pieces[i] : '${parts[1]}$open$words$close${parts[3]}',
+        start == end
+            ? piece
+            : '${piece.substring(0, start)}$open'
+                  '${piece.substring(start, end)}$close${piece.substring(end)}',
       );
     }
   }
 
-  static final RegExp _ends = RegExp(
-    '^([ ${InlineMarks.lineBreak}]*)(.*?)([ ${InlineMarks.lineBreak}]*)\$',
-    dotAll: true,
-  );
+  /// A space or an [InlineMarks.lineBreak].
+  static bool _isEnd(int unit) => unit == 0x20 || unit == 0xFDDA;
 
   /// Runs of blank space as one space, as a browser shows them.
-  static String _collapse(String text) => text.replaceAll(_blank, ' ');
+  static String _collapse(String text) => _spaced(text, _isBlank);
 
-  static final RegExp _blank = RegExp(r'\s+');
+  /// [text] with each run of characters that are [blank] as one space.
+  ///
+  /// A walk of the text rather than a [RegExp], which every space of a book
+  /// would be a match of: opening a long one waits for them all.
+  static String _spaced(String text, bool Function(int unit) blank) {
+    StringBuffer? out;
+    var from = 0;
+    var at = 0;
+    while (at < text.length) {
+      final unit = text.codeUnitAt(at);
+      final start = at++;
+      if (!blank(unit)) continue;
+      while (at < text.length && blank(text.codeUnitAt(at))) {
+        at++;
+      }
+      // One space already.
+      if (at == start + 1 && unit == 0x20) continue;
+      (out ??= StringBuffer())
+        ..write(text.substring(from, start))
+        ..write(' ');
+      from = at;
+    }
+    if (out == null) return text;
+    return (out..write(text.substring(from))).toString();
+  }
+
+  static bool _isSpaceOrTab(int unit) => unit == 0x20 || unit == 0x09;
+
+  /// What a [RegExp]'s `\s` matches.
+  static bool _isBlank(int unit) {
+    if (unit <= 0x20) return unit == 0x20 || (unit >= 0x09 && unit <= 0x0D);
+    if (unit < 0xA0) return false;
+    return switch (unit) {
+      0xA0 || 0x1680 || 0x2028 || 0x2029 || 0x202F || 0x205F => true,
+      0x3000 || 0xFEFF => true,
+      _ => unit >= 0x2000 && unit <= 0x200A,
+    };
+  }
 }

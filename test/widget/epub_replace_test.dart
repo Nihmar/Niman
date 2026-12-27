@@ -37,7 +37,9 @@ Future<void> settle(WidgetTester tester) async {
 }
 
 Future<void> until(WidgetTester tester, bool Function() done) async {
+  final clock = Stopwatch()..start();
   while (!done()) {
+    if (clock.elapsed > const Duration(minutes: 1)) fail('it never came');
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 20)),
     );
@@ -425,6 +427,29 @@ void main() {
         await tester.pump();
         expect(editing.text, startsWith('My quokka. A quokka is small.'));
       },
+    );
+  });
+
+  testEpubPane('a book written just before it is opened is the same book', (
+    tester,
+  ) async {
+    // A time to come stands for a file so new that its time alone does not
+    // say whether it was written again.
+    File(lib.bookPath)
+        .setLastModifiedSync(DateTime.now().add(const Duration(hours: 1)));
+    final state = await fromFindBar(tester);
+    await tester.enterText(key('epub-replace-with'), 'wombat');
+    await tester.pump();
+    await tester.tap(key('epub-replace-run'));
+    await until(
+      tester,
+      () => state.edit.editing || panel(state).message != null,
+    );
+    expect(state.edit.replace.controller?.message, isNull);
+    await loaded(tester);
+    expect(
+      state.edit.session!.chapter(epubTestOne)!.text,
+      contains('A wombat is small.'),
     );
   });
 
