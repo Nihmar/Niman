@@ -155,7 +155,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> _start0(EpubDocument document, int attached) async {
     final file = path;
-    final stamp = await DiskStamp.ofAsync(file);
+    final stamp = await DiskStamp.vouchedAsync(file);
     final refusal = positions == null
         ? null
         : await Isolate.run(() => epubEditRefusalOf(file));

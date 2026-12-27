@@ -113,6 +113,19 @@ final class DiskStamp {
     }
   }
 
+  /// [ofAsync], with the content's [digest] when the stamp [isAmbiguous]:
+  /// what is asked [matchesAsync] later is made with this, or a file written
+  /// just before would read as changed for as long as the stamp is held.
+  static Future<DiskStamp?> vouchedAsync(String path) async {
+    final stamp = await ofAsync(path);
+    if (stamp == null || !stamp.isAmbiguous) return stamp;
+    try {
+      return stamp.withDigest(await Isolate.run(() => _digestOfFile(path)));
+    } on Object {
+      return stamp;
+    }
+  }
+
   /// Whether [other] is the same size and time as this stamp: the stat alone,
   /// which cannot tell a change within the clock's tick ([vouches] does).
   bool sameAs(DiskStamp? other) =>
