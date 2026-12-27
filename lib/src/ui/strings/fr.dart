@@ -9113,4 +9113,157 @@ final class FrenchStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Non rétablis : $count';
   @override
   String attachmentsUnread(int count) => 'Illisibles : $count';
+
+  @override
+  String get renameRulesTitle => 'Renommer avec des règles';
+
+  @override
+  String get renameRulesHint => 'Les règles s’appliquent de haut en bas.';
+
+  @override
+  String get renameRulesRecipe => 'Recette';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Date au début';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Numéroter dans l’ordre';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Auteur au début';
+
+  @override
+  String get renameRulesRecipeNone => 'Aucune règle';
+
+  @override
+  String get renameRulesRecipeSave => 'Enregistrer comme recette';
+
+  @override
+  String get renameRulesRecipeDelete => 'Supprimer la recette';
+
+  @override
+  String get renameRulesRuleClean => 'Nettoyer';
+
+  @override
+  String get renameRulesRuleDate => 'Date';
+
+  @override
+  String get renameRulesRuleCase => 'Majuscules';
+
+  @override
+  String get renameRulesRuleNumber => 'Numérotation';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Tirets bas en espaces';
+
+  @override
+  String get renameRulesCleanSpaces => 'Espaces en trop';
+
+  @override
+  String get renameRulesCleanCopies => 'Le « (1) » des copies';
+
+  @override
+  String get renameRulesCleanAccents => 'Accents';
+
+  @override
+  String get renameRulesDateFormat => 'L’écrire ainsi';
+
+  @override
+  String get renameRulesDateNone => 'L’enlever';
+
+  @override
+  String get renameRulesPlace => 'Où';
+
+  @override
+  String get renameRulesPlaceStart => 'Au début';
+
+  @override
+  String get renameRulesPlaceEnd => 'À la fin';
+
+  @override
+  String get renameRulesPlaceStay => 'Là où elle est';
+
+  @override
+  String get renameRulesCaseSentence => 'Première lettre en majuscule';
+
+  @override
+  String get renameRulesCaseTitle => 'Chaque Mot En Majuscule';
+
+  @override
+  String get renameRulesCaseLower => 'tout en minuscules';
+
+  @override
+  String get renameRulesCaseUpper => 'TOUT EN MAJUSCULES';
+
+  @override
+  String get renameRulesFindBroken =>
+      'L’expression est incomplète : la règle attend.';
+
+  @override
+  String get renameRulesTooSlow =>
+      'L’expression prend trop de temps : modifiez-la.';
+
+  @override
+  String get renameRulesNumberFrom => 'Commencer à';
+
+  @override
+  String get renameRulesNumberDigits => 'Chiffres';
+
+  @override
+  String get renameRulesTwins => 'Si deux fichiers avaient le même nom';
+
+  @override
+  String get renameRulesTwinsNumber => 'Ajouter 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Garder l’ancien nom';
+
+  @override
+  String get renameRulesTwinNumbered => 'Nom déjà pris : numéroté';
+
+  @override
+  String get renameRulesTwinLeft => 'Nom déjà pris : inchangé';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Liens qui suivront : $count';
+
+  @override
+  String get renameRulesNothing => 'Aucun nom ne change';
+
+  @override
+  String renameRulesDone(int count) => 'Renommés : $count';
+
+  @override
+  String get renameRulesUndoAll => 'Tout annuler';
+
+  @override
+  String get renameRulesUndone => 'Les noms sont comme avant.';
+
+  @override
+  String get renameRulesRules => 'Règles';
+
+  @override
+  String get renameRulesExample => 'À partir d’un exemple';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Écrivez un nom comme vous le voulez : Niman trouve les règles qui '
+      'le donnent.';
+
+  @override
+  String get renameRulesExampleAnother => 'Un autre exemple';
+
+  @override
+  String get renameRulesExampleFound => 'Règles trouvées';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Aucune règle ne donne ce nom : il ne vaut que pour ce fichier.';
+
+  @override
+  String get renameRulesExampleEdit => 'Modifier les règles';
+
+  @override
+  String get renameRulesEmpty =>
+      'Aucune règle : choisissez une recette ou ajoutez-en une.';
 }

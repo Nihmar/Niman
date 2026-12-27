@@ -7991,4 +7991,151 @@ final class ChineseStrings extends Strings {
   String attachmentsUndoLeft(int count) => '无法恢复：$count';
   @override
   String attachmentsUnread(int count) => '无法读取：$count';
+
+  @override
+  String get renameRulesTitle => '按规则重命名';
+
+  @override
+  String get renameRulesHint => '规则自上而下依次应用。';
+
+  @override
+  String get renameRulesRecipe => '配方';
+
+  @override
+  String get renameRulesRecipeDateFirst => '日期在前';
+
+  @override
+  String get renameRulesRecipeNumbered => '按顺序编号';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => '作者在前';
+
+  @override
+  String get renameRulesRecipeNone => '无规则';
+
+  @override
+  String get renameRulesRecipeSave => '存为配方';
+
+  @override
+  String get renameRulesRecipeDelete => '删除配方';
+
+  @override
+  String get renameRulesRuleClean => '清理';
+
+  @override
+  String get renameRulesRuleDate => '日期';
+
+  @override
+  String get renameRulesRuleCase => '大小写';
+
+  @override
+  String get renameRulesRuleNumber => '编号';
+
+  @override
+  String get renameRulesCleanUnderscores => '下划线改为空格';
+
+  @override
+  String get renameRulesCleanSpaces => '多余的空格';
+
+  @override
+  String get renameRulesCleanCopies => '副本的“(1)”';
+
+  @override
+  String get renameRulesCleanAccents => '重音符号';
+
+  @override
+  String get renameRulesDateFormat => '写作';
+
+  @override
+  String get renameRulesDateNone => '去掉';
+
+  @override
+  String get renameRulesPlace => '位置';
+
+  @override
+  String get renameRulesPlaceStart => '开头';
+
+  @override
+  String get renameRulesPlaceEnd => '末尾';
+
+  @override
+  String get renameRulesPlaceStay => '原处';
+
+  @override
+  String get renameRulesCaseSentence => '首字母大写';
+
+  @override
+  String get renameRulesCaseTitle => '每个单词首字母大写';
+
+  @override
+  String get renameRulesCaseLower => '全部小写';
+
+  @override
+  String get renameRulesCaseUpper => '全部大写';
+
+  @override
+  String get renameRulesFindBroken => '表达式不完整：规则暂不生效。';
+
+  @override
+  String get renameRulesTooSlow => '表达式耗时过长：请修改。';
+
+  @override
+  String get renameRulesNumberFrom => '起始编号';
+
+  @override
+  String get renameRulesNumberDigits => '位数';
+
+  @override
+  String get renameRulesTwins => '如果两个文件会重名';
+
+  @override
+  String get renameRulesTwinsNumber => '加上 2、3…';
+
+  @override
+  String get renameRulesTwinsLeave => '保留原名';
+
+  @override
+  String get renameRulesTwinNumbered => '名称已占用：已编号';
+
+  @override
+  String get renameRulesTwinLeft => '名称已占用：保持不变';
+
+  @override
+  String renameRulesLinksFollow(int count) => '将随之更新的链接：$count';
+
+  @override
+  String get renameRulesNothing => '没有名称会改变';
+
+  @override
+  String renameRulesDone(int count) => '已重命名：$count';
+
+  @override
+  String get renameRulesUndoAll => '全部撤销';
+
+  @override
+  String get renameRulesUndone => '名称已恢复原样。';
+
+  @override
+  String get renameRulesRules => '规则';
+
+  @override
+  String get renameRulesExample => '从示例';
+
+  @override
+  String get renameRulesExampleHint => '写出一个你想要的名称：Niman 会找出得到它的规则。';
+
+  @override
+  String get renameRulesExampleAnother => '再来一个示例';
+
+  @override
+  String get renameRulesExampleFound => '找到的规则';
+
+  @override
+  String get renameRulesExampleNone => '没有规则能得到这个名称：它只用于此文件。';
+
+  @override
+  String get renameRulesExampleEdit => '编辑规则';
+
+  @override
+  String get renameRulesEmpty => '没有规则：请选择配方，或添加一条。';
 }

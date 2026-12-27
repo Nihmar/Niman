@@ -8993,4 +8993,158 @@ final class DutchStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Niet teruggezet: $count';
   @override
   String attachmentsUnread(int count) => 'Niet leesbaar: $count';
+
+  @override
+  String get renameRulesTitle => 'Hernoemen met regels';
+
+  @override
+  String get renameRulesHint =>
+      'De regels worden van boven naar beneden toegepast.';
+
+  @override
+  String get renameRulesRecipe => 'Recept';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Datum vooraan';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Op volgorde genummerd';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Auteur vooraan';
+
+  @override
+  String get renameRulesRecipeNone => 'Geen regels';
+
+  @override
+  String get renameRulesRecipeSave => 'Opslaan als recept';
+
+  @override
+  String get renameRulesRecipeDelete => 'Recept verwijderen';
+
+  @override
+  String get renameRulesRuleClean => 'Opschonen';
+
+  @override
+  String get renameRulesRuleDate => 'Datum';
+
+  @override
+  String get renameRulesRuleCase => 'Hoofdletters';
+
+  @override
+  String get renameRulesRuleNumber => 'Nummering';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Underscores naar spaties';
+
+  @override
+  String get renameRulesCleanSpaces => 'Overbodige spaties';
+
+  @override
+  String get renameRulesCleanCopies => 'De “(1)” van kopieën';
+
+  @override
+  String get renameRulesCleanAccents => 'Accenten';
+
+  @override
+  String get renameRulesDateFormat => 'Zo schrijven';
+
+  @override
+  String get renameRulesDateNone => 'Weghalen';
+
+  @override
+  String get renameRulesPlace => 'Waar';
+
+  @override
+  String get renameRulesPlaceStart => 'Aan het begin';
+
+  @override
+  String get renameRulesPlaceEnd => 'Aan het eind';
+
+  @override
+  String get renameRulesPlaceStay => 'Waar hij staat';
+
+  @override
+  String get renameRulesCaseSentence => 'Eerste letter hoofdletter';
+
+  @override
+  String get renameRulesCaseTitle => 'Elk Woord Hoofdletter';
+
+  @override
+  String get renameRulesCaseLower => 'alles kleine letters';
+
+  @override
+  String get renameRulesCaseUpper => 'ALLES HOOFDLETTERS';
+
+  @override
+  String get renameRulesFindBroken =>
+      'De expressie is niet compleet: de regel wacht.';
+
+  @override
+  String get renameRulesTooSlow => 'De expressie duurt te lang: pas haar aan.';
+
+  @override
+  String get renameRulesNumberFrom => 'Beginnen bij';
+
+  @override
+  String get renameRulesNumberDigits => 'Cijfers';
+
+  @override
+  String get renameRulesTwins =>
+      'Als twee bestanden dezelfde naam zouden krijgen';
+
+  @override
+  String get renameRulesTwinsNumber => '2, 3… toevoegen';
+
+  @override
+  String get renameRulesTwinsLeave => 'Oude naam houden';
+
+  @override
+  String get renameRulesTwinNumbered => 'Naam bezet: genummerd';
+
+  @override
+  String get renameRulesTwinLeft => 'Naam bezet: blijft zo';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Links die meegaan: $count';
+
+  @override
+  String get renameRulesNothing => 'Geen naam verandert';
+
+  @override
+  String renameRulesDone(int count) => 'Hernoemd: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Alles ongedaan maken';
+
+  @override
+  String get renameRulesUndone => 'De namen zijn weer als voorheen.';
+
+  @override
+  String get renameRulesRules => 'Regels';
+
+  @override
+  String get renameRulesExample => 'Naar een voorbeeld';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Schrijf een naam zoals je hem wilt: Niman vindt de regels die hem '
+      'geven.';
+
+  @override
+  String get renameRulesExampleAnother => 'Nog een voorbeeld';
+
+  @override
+  String get renameRulesExampleFound => 'Gevonden regels';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Geen regel geeft deze naam: hij geldt alleen voor dit bestand.';
+
+  @override
+  String get renameRulesExampleEdit => 'Regels bewerken';
+
+  @override
+  String get renameRulesEmpty =>
+      'Geen regel: kies een recept of voeg er een toe.';
 }

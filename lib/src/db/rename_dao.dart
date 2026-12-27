@@ -56,7 +56,7 @@ final class RenameDao {
     };
     final links = await _texts(
       'SELECT to_note AS id, '
-      'CAST(count(DISTINCT from_note) AS TEXT) AS text FROM note_links '
+      'group_concat(DISTINCT from_note) AS text FROM note_links '
       'WHERE from_note <> to_note AND to_note IN',
       ids,
       after: 'GROUP BY to_note',
@@ -68,7 +68,10 @@ final class RenameDao {
           isDir: row.isDir,
           author: (authors[row.id] ?? '').trim(),
           date: row.date,
-          links: int.parse(links[row.id] ?? '0'),
+          linkedBy: {
+            if (links[row.id] case final notes?)
+              for (final note in notes.split(',')) int.parse(note),
+          },
         ),
     ];
     final renamed = {for (final row in rows) row.path};

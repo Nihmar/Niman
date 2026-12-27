@@ -8867,4 +8867,156 @@ final class IcelandicStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Ekki tókst að endurheimta: $count';
   @override
   String attachmentsUnread(int count) => 'Ekki læsilegt: $count';
+
+  @override
+  String get renameRulesTitle => 'Endurnefna með reglum';
+
+  @override
+  String get renameRulesHint => 'Reglunum er beitt ofan frá og niður.';
+
+  @override
+  String get renameRulesRecipe => 'Uppskrift';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Dagsetning fremst';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Númerað í röð';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Höfundur fremst';
+
+  @override
+  String get renameRulesRecipeNone => 'Engar reglur';
+
+  @override
+  String get renameRulesRecipeSave => 'Vista sem uppskrift';
+
+  @override
+  String get renameRulesRecipeDelete => 'Eyða uppskriftinni';
+
+  @override
+  String get renameRulesRuleClean => 'Hreinsa';
+
+  @override
+  String get renameRulesRuleDate => 'Dagsetning';
+
+  @override
+  String get renameRulesRuleCase => 'Hástafir';
+
+  @override
+  String get renameRulesRuleNumber => 'Númerun';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Undirstrik í bil';
+
+  @override
+  String get renameRulesCleanSpaces => 'Aukabil';
+
+  @override
+  String get renameRulesCleanCopies => '„(1)“ í afritum';
+
+  @override
+  String get renameRulesCleanAccents => 'Broddar';
+
+  @override
+  String get renameRulesDateFormat => 'Skrifa hana svona';
+
+  @override
+  String get renameRulesDateNone => 'Taka hana út';
+
+  @override
+  String get renameRulesPlace => 'Hvar';
+
+  @override
+  String get renameRulesPlaceStart => 'Fremst';
+
+  @override
+  String get renameRulesPlaceEnd => 'Aftast';
+
+  @override
+  String get renameRulesPlaceStay => 'Þar sem hún er';
+
+  @override
+  String get renameRulesCaseSentence => 'Fyrsti stafur stór';
+
+  @override
+  String get renameRulesCaseTitle => 'Hvert Orð Með Stórum';
+
+  @override
+  String get renameRulesCaseLower => 'allt með litlum stöfum';
+
+  @override
+  String get renameRulesCaseUpper => 'ALLT MEÐ STÓRUM STÖFUM';
+
+  @override
+  String get renameRulesFindBroken => 'Segðin er ekki tilbúin: reglan bíður.';
+
+  @override
+  String get renameRulesTooSlow =>
+      'Segðin tekur of langan tíma: breyttu henni.';
+
+  @override
+  String get renameRulesNumberFrom => 'Byrja á';
+
+  @override
+  String get renameRulesNumberDigits => 'Tölustafir';
+
+  @override
+  String get renameRulesTwins => 'Ef tvær skrár fengju sama nafn';
+
+  @override
+  String get renameRulesTwinsNumber => 'Bæta við 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Halda gamla nafninu';
+
+  @override
+  String get renameRulesTwinNumbered => 'Nafn upptekið: númerað';
+
+  @override
+  String get renameRulesTwinLeft => 'Nafn upptekið: óbreytt';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Tenglar sem fylgja: $count';
+
+  @override
+  String get renameRulesNothing => 'Ekkert nafn breytist';
+
+  @override
+  String renameRulesDone(int count) => 'Endurnefnt: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Afturkalla allt';
+
+  @override
+  String get renameRulesUndone => 'Nöfnin eru eins og áður.';
+
+  @override
+  String get renameRulesRules => 'Reglur';
+
+  @override
+  String get renameRulesExample => 'Út frá dæmi';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Skrifaðu eitt nafn eins og þú vilt hafa það: Niman finnur '
+      'reglurnar sem gefa það.';
+
+  @override
+  String get renameRulesExampleAnother => 'Annað dæmi';
+
+  @override
+  String get renameRulesExampleFound => 'Reglur sem fundust';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Engin regla gefur þetta nafn: það gildir aðeins um þessa skrá.';
+
+  @override
+  String get renameRulesExampleEdit => 'Breyta reglunum';
+
+  @override
+  String get renameRulesEmpty =>
+      'Engin regla: veldu uppskrift eða bættu við reglu.';
 }

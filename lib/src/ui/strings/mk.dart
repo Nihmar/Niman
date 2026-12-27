@@ -8918,4 +8918,155 @@ final class MacedonianStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Не можеше да се врати: $count';
   @override
   String attachmentsUnread(int count) => 'Не можеа да се прочитаат: $count';
+
+  @override
+  String get renameRulesTitle => 'Преименувај со правила';
+
+  @override
+  String get renameRulesHint => 'Правилата се применуваат одозгора надолу.';
+
+  @override
+  String get renameRulesRecipe => 'Рецепт';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Датум на почеток';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Нумерирано по ред';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Автор на почеток';
+
+  @override
+  String get renameRulesRecipeNone => 'Без правила';
+
+  @override
+  String get renameRulesRecipeSave => 'Зачувај како рецепт';
+
+  @override
+  String get renameRulesRecipeDelete => 'Избриши го рецептот';
+
+  @override
+  String get renameRulesRuleClean => 'Исчисти';
+
+  @override
+  String get renameRulesRuleDate => 'Датум';
+
+  @override
+  String get renameRulesRuleCase => 'Големи букви';
+
+  @override
+  String get renameRulesRuleNumber => 'Нумерирање';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Долни црти во празни места';
+
+  @override
+  String get renameRulesCleanSpaces => 'Вишок празни места';
+
+  @override
+  String get renameRulesCleanCopies => '„(1)“ кај копиите';
+
+  @override
+  String get renameRulesCleanAccents => 'Акценти';
+
+  @override
+  String get renameRulesDateFormat => 'Напиши го вака';
+
+  @override
+  String get renameRulesDateNone => 'Отстрани го';
+
+  @override
+  String get renameRulesPlace => 'Каде';
+
+  @override
+  String get renameRulesPlaceStart => 'На почеток';
+
+  @override
+  String get renameRulesPlaceEnd => 'На крај';
+
+  @override
+  String get renameRulesPlaceStay => 'Каде што е';
+
+  @override
+  String get renameRulesCaseSentence => 'Прва буква голема';
+
+  @override
+  String get renameRulesCaseTitle => 'Секој Збор Со Голема';
+
+  @override
+  String get renameRulesCaseLower => 'сè со мали букви';
+
+  @override
+  String get renameRulesCaseUpper => 'СÈ СО ГОЛЕМИ БУКВИ';
+
+  @override
+  String get renameRulesFindBroken => 'Изразот не е целосен: правилото чека.';
+
+  @override
+  String get renameRulesTooSlow => 'Изразот трае предолго: сменете го.';
+
+  @override
+  String get renameRulesNumberFrom => 'Почни од';
+
+  @override
+  String get renameRulesNumberDigits => 'Цифри';
+
+  @override
+  String get renameRulesTwins => 'Ако две датотеки би имале исто име';
+
+  @override
+  String get renameRulesTwinsNumber => 'Додај 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Задржи го старото име';
+
+  @override
+  String get renameRulesTwinNumbered => 'Името е зафатено: нумерирано';
+
+  @override
+  String get renameRulesTwinLeft => 'Името е зафатено: останува исто';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Врски што ќе следат: $count';
+
+  @override
+  String get renameRulesNothing => 'Ниедно име не се менува';
+
+  @override
+  String renameRulesDone(int count) => 'Преименувани: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Врати сè';
+
+  @override
+  String get renameRulesUndone => 'Имињата се повторно како порано.';
+
+  @override
+  String get renameRulesRules => 'Правила';
+
+  @override
+  String get renameRulesExample => 'Според пример';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Напишете едно име како што го сакате: Niman ги наоѓа правилата '
+      'што го даваат.';
+
+  @override
+  String get renameRulesExampleAnother => 'Уште еден пример';
+
+  @override
+  String get renameRulesExampleFound => 'Најдени правила';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Ниедно правило не го дава ова име: важи само за оваа датотека.';
+
+  @override
+  String get renameRulesExampleEdit => 'Уреди ги правилата';
+
+  @override
+  String get renameRulesEmpty =>
+      'Нема правила: изберете рецепт или додајте правило.';
 }

@@ -8970,4 +8970,155 @@ final class SpanishStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'No se pudieron restaurar: $count';
   @override
   String attachmentsUnread(int count) => 'No se pudieron leer: $count';
+
+  @override
+  String get renameRulesTitle => 'Renombrar con reglas';
+
+  @override
+  String get renameRulesHint => 'Las reglas se aplican de arriba abajo.';
+
+  @override
+  String get renameRulesRecipe => 'Receta';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Fecha al principio';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Numerar en orden';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autor al principio';
+
+  @override
+  String get renameRulesRecipeNone => 'Sin reglas';
+
+  @override
+  String get renameRulesRecipeSave => 'Guardar como receta';
+
+  @override
+  String get renameRulesRecipeDelete => 'Eliminar la receta';
+
+  @override
+  String get renameRulesRuleClean => 'Limpiar';
+
+  @override
+  String get renameRulesRuleDate => 'Fecha';
+
+  @override
+  String get renameRulesRuleCase => 'Mayúsculas';
+
+  @override
+  String get renameRulesRuleNumber => 'Numeración';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Guiones bajos en espacios';
+
+  @override
+  String get renameRulesCleanSpaces => 'Espacios de más';
+
+  @override
+  String get renameRulesCleanCopies => 'El «(1)» de las copias';
+
+  @override
+  String get renameRulesCleanAccents => 'Acentos';
+
+  @override
+  String get renameRulesDateFormat => 'Escribirla así';
+
+  @override
+  String get renameRulesDateNone => 'Quitarla';
+
+  @override
+  String get renameRulesPlace => 'Dónde';
+
+  @override
+  String get renameRulesPlaceStart => 'Al principio';
+
+  @override
+  String get renameRulesPlaceEnd => 'Al final';
+
+  @override
+  String get renameRulesPlaceStay => 'Donde está';
+
+  @override
+  String get renameRulesCaseSentence => 'Primera letra mayúscula';
+
+  @override
+  String get renameRulesCaseTitle => 'Cada Palabra En Mayúscula';
+
+  @override
+  String get renameRulesCaseLower => 'todo en minúsculas';
+
+  @override
+  String get renameRulesCaseUpper => 'TODO EN MAYÚSCULAS';
+
+  @override
+  String get renameRulesFindBroken =>
+      'La expresión no está completa: la regla espera.';
+
+  @override
+  String get renameRulesTooSlow => 'La expresión tarda demasiado: cámbiala.';
+
+  @override
+  String get renameRulesNumberFrom => 'Empezar en';
+
+  @override
+  String get renameRulesNumberDigits => 'Cifras';
+
+  @override
+  String get renameRulesTwins => 'Si dos archivos tuvieran el mismo nombre';
+
+  @override
+  String get renameRulesTwinsNumber => 'Añadir 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Conservar el nombre anterior';
+
+  @override
+  String get renameRulesTwinNumbered => 'Nombre ocupado: numerado';
+
+  @override
+  String get renameRulesTwinLeft => 'Nombre ocupado: sin cambios';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Enlaces que seguirán: $count';
+
+  @override
+  String get renameRulesNothing => 'Ningún nombre cambia';
+
+  @override
+  String renameRulesDone(int count) => 'Renombrados: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Deshacer todo';
+
+  @override
+  String get renameRulesUndone => 'Los nombres vuelven a ser los de antes.';
+
+  @override
+  String get renameRulesRules => 'Reglas';
+
+  @override
+  String get renameRulesExample => 'A partir de un ejemplo';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Escribe un nombre como lo quieres: Niman encuentra las reglas que '
+      'lo dan.';
+
+  @override
+  String get renameRulesExampleAnother => 'Otro ejemplo';
+
+  @override
+  String get renameRulesExampleFound => 'Reglas encontradas';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Ninguna regla da este nombre: vale solo para este archivo.';
+
+  @override
+  String get renameRulesExampleEdit => 'Editar las reglas';
+
+  @override
+  String get renameRulesEmpty => 'Sin reglas: elige una receta o añade una.';
 }

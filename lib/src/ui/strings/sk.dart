@@ -8907,4 +8907,156 @@ final class SlovakStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Nepodarilo sa vrátiť: $count';
   @override
   String attachmentsUnread(int count) => 'Nedá sa prečítať: $count';
+
+  @override
+  String get renameRulesTitle => 'Premenovať podľa pravidiel';
+
+  @override
+  String get renameRulesHint => 'Pravidlá sa použijú zhora nadol.';
+
+  @override
+  String get renameRulesRecipe => 'Recept';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Dátum na začiatku';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Očíslovať za sebou';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autor na začiatku';
+
+  @override
+  String get renameRulesRecipeNone => 'Žiadne pravidlá';
+
+  @override
+  String get renameRulesRecipeSave => 'Uložiť ako recept';
+
+  @override
+  String get renameRulesRecipeDelete => 'Vymazať recept';
+
+  @override
+  String get renameRulesRuleClean => 'Vyčistiť';
+
+  @override
+  String get renameRulesRuleDate => 'Dátum';
+
+  @override
+  String get renameRulesRuleCase => 'Veľké písmená';
+
+  @override
+  String get renameRulesRuleNumber => 'Číslovanie';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Podčiarkovníky na medzery';
+
+  @override
+  String get renameRulesCleanSpaces => 'Nadbytočné medzery';
+
+  @override
+  String get renameRulesCleanCopies => '„(1)“ pri kópiách';
+
+  @override
+  String get renameRulesCleanAccents => 'Diakritika';
+
+  @override
+  String get renameRulesDateFormat => 'Zapísať takto';
+
+  @override
+  String get renameRulesDateNone => 'Odstrániť';
+
+  @override
+  String get renameRulesPlace => 'Kde';
+
+  @override
+  String get renameRulesPlaceStart => 'Na začiatku';
+
+  @override
+  String get renameRulesPlaceEnd => 'Na konci';
+
+  @override
+  String get renameRulesPlaceStay => 'Kde je';
+
+  @override
+  String get renameRulesCaseSentence => 'Prvé písmeno veľké';
+
+  @override
+  String get renameRulesCaseTitle => 'Každé Slovo Veľkým';
+
+  @override
+  String get renameRulesCaseLower => 'všetko malými';
+
+  @override
+  String get renameRulesCaseUpper => 'VŠETKO VEĽKÝMI';
+
+  @override
+  String get renameRulesFindBroken => 'Výraz nie je úplný: pravidlo čaká.';
+
+  @override
+  String get renameRulesTooSlow => 'Výraz trvá príliš dlho: zmeňte ho.';
+
+  @override
+  String get renameRulesNumberFrom => 'Začať od';
+
+  @override
+  String get renameRulesNumberDigits => 'Číslice';
+
+  @override
+  String get renameRulesTwins => 'Ak by dva súbory mali rovnaký názov';
+
+  @override
+  String get renameRulesTwinsNumber => 'Pridať 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Nechať starý názov';
+
+  @override
+  String get renameRulesTwinNumbered => 'Názov obsadený: očíslované';
+
+  @override
+  String get renameRulesTwinLeft => 'Názov obsadený: bez zmeny';
+
+  @override
+  String renameRulesLinksFollow(int count) =>
+      'Odkazy, ktoré sa upravia: $count';
+
+  @override
+  String get renameRulesNothing => 'Žiadny názov sa nemení';
+
+  @override
+  String renameRulesDone(int count) => 'Premenované: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Vrátiť všetko';
+
+  @override
+  String get renameRulesUndone => 'Názvy sú zase ako predtým.';
+
+  @override
+  String get renameRulesRules => 'Pravidlá';
+
+  @override
+  String get renameRulesExample => 'Podľa príkladu';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Napíšte jeden názov, ako ho chcete: Niman nájde pravidlá, ktoré '
+      'ho dajú.';
+
+  @override
+  String get renameRulesExampleAnother => 'Ďalší príklad';
+
+  @override
+  String get renameRulesExampleFound => 'Nájdené pravidlá';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Žiadne pravidlo tento názov nedá: platí len pre tento súbor.';
+
+  @override
+  String get renameRulesExampleEdit => 'Upraviť pravidlá';
+
+  @override
+  String get renameRulesEmpty =>
+      'Žiadne pravidlo: vyberte recept alebo pravidlo pridajte.';
 }

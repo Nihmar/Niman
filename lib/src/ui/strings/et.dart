@@ -8754,4 +8754,154 @@ final class EstonianStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Ei õnnestunud taastada: $count';
   @override
   String attachmentsUnread(int count) => 'Ei õnnestunud lugeda: $count';
+
+  @override
+  String get renameRulesTitle => 'Nimeta reeglitega ümber';
+
+  @override
+  String get renameRulesHint => 'Reegleid rakendatakse ülalt alla.';
+
+  @override
+  String get renameRulesRecipe => 'Retsept';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Kuupäev ees';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Järjest nummerdatud';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autor ees';
+
+  @override
+  String get renameRulesRecipeNone => 'Reegleid pole';
+
+  @override
+  String get renameRulesRecipeSave => 'Salvesta retseptina';
+
+  @override
+  String get renameRulesRecipeDelete => 'Kustuta retsept';
+
+  @override
+  String get renameRulesRuleClean => 'Puhasta';
+
+  @override
+  String get renameRulesRuleDate => 'Kuupäev';
+
+  @override
+  String get renameRulesRuleCase => 'Suurtähed';
+
+  @override
+  String get renameRulesRuleNumber => 'Nummerdamine';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Allkriipsud tühikuteks';
+
+  @override
+  String get renameRulesCleanSpaces => 'Liigsed tühikud';
+
+  @override
+  String get renameRulesCleanCopies => 'Koopiate „(1)“';
+
+  @override
+  String get renameRulesCleanAccents => 'Rõhumärgid';
+
+  @override
+  String get renameRulesDateFormat => 'Kirjuta nii';
+
+  @override
+  String get renameRulesDateNone => 'Võta välja';
+
+  @override
+  String get renameRulesPlace => 'Kus';
+
+  @override
+  String get renameRulesPlaceStart => 'Alguses';
+
+  @override
+  String get renameRulesPlaceEnd => 'Lõpus';
+
+  @override
+  String get renameRulesPlaceStay => 'Seal, kus on';
+
+  @override
+  String get renameRulesCaseSentence => 'Esimene täht suur';
+
+  @override
+  String get renameRulesCaseTitle => 'Iga Sõna Suure Tähega';
+
+  @override
+  String get renameRulesCaseLower => 'kõik väikeste tähtedega';
+
+  @override
+  String get renameRulesCaseUpper => 'KÕIK SUURTE TÄHTEDEGA';
+
+  @override
+  String get renameRulesFindBroken => 'Avaldis pole valmis: reegel ootab.';
+
+  @override
+  String get renameRulesTooSlow => 'Avaldis võtab liiga kaua aega: muuda seda.';
+
+  @override
+  String get renameRulesNumberFrom => 'Alusta arvust';
+
+  @override
+  String get renameRulesNumberDigits => 'Numbrikohti';
+
+  @override
+  String get renameRulesTwins => 'Kui kahel failil oleks sama nimi';
+
+  @override
+  String get renameRulesTwinsNumber => 'Lisa 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Jäta vana nimi';
+
+  @override
+  String get renameRulesTwinNumbered => 'Nimi võetud: nummerdatud';
+
+  @override
+  String get renameRulesTwinLeft => 'Nimi võetud: jääb samaks';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Kaasa tulevad lingid: $count';
+
+  @override
+  String get renameRulesNothing => 'Ükski nimi ei muutu';
+
+  @override
+  String renameRulesDone(int count) => 'Ümber nimetatud: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Võta kõik tagasi';
+
+  @override
+  String get renameRulesUndone => 'Nimed on jälle nagu enne.';
+
+  @override
+  String get renameRulesRules => 'Reeglid';
+
+  @override
+  String get renameRulesExample => 'Näite järgi';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Kirjuta üks nimi nii, nagu soovid: Niman leiab reeglid, mis selle '
+      'annavad.';
+
+  @override
+  String get renameRulesExampleAnother => 'Veel üks näide';
+
+  @override
+  String get renameRulesExampleFound => 'Leitud reeglid';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Ükski reegel ei anna seda nime: see kehtib ainult sellele failile.';
+
+  @override
+  String get renameRulesExampleEdit => 'Muuda reegleid';
+
+  @override
+  String get renameRulesEmpty => 'Reegleid pole: vali retsept või lisa reegel.';
 }

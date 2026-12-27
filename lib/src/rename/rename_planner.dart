@@ -31,7 +31,7 @@ final class RenamePlanner {
   Future<List<RenameRow>?> plan(RenameRequest request) {
     close();
     final expression = request.rules.any(
-      (rule) => rule is FindRule && rule.on && rule.regex,
+      (rule) => rule is FindRule && rule.on && rule.regex && !rule.broken,
     );
     if (request.files.length <= _few && !expression) {
       return Future.value(planRenames(request));

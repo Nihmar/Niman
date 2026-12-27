@@ -12,6 +12,7 @@ import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/shell_marked_batch.dart';
 import 'package:niman/src/ui/shell_marked_entries.dart';
+import 'package:niman/src/ui/shell_marked_rename.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_drag.dart';
@@ -37,7 +38,7 @@ final class ShellMarkedActions {
   Future<void> _lastMove = Future<void>.value();
 
   /// The menu of [paths], at [anchor]: how many, then what they can be
-  /// given — Pin, Convert…, Move…, Duplicate — and Delete.
+  /// given — Pin, Convert…, Move…, Rename…, Duplicate — and Delete.
   Future<void> menu(
     BuildContext context,
     List<String> paths,
@@ -92,6 +93,8 @@ final class ShellMarkedActions {
         done = await batch.convert(context, facts);
       case MarkedAction.duplicate:
         done = await batch.duplicate(context, facts);
+      case MarkedAction.rename:
+        done = await renameMarked(context, rows, paths);
       case MarkedAction.move:
         done = await move(context, paths);
       case MarkedAction.delete:

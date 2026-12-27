@@ -8877,4 +8877,155 @@ final class HungarianStrings extends Strings {
       'Nem sikerült visszaállítani: $count';
   @override
   String attachmentsUnread(int count) => 'Nem olvasható: $count';
+
+  @override
+  String get renameRulesTitle => 'Átnevezés szabályokkal';
+
+  @override
+  String get renameRulesHint => 'A szabályok fentről lefelé érvényesülnek.';
+
+  @override
+  String get renameRulesRecipe => 'Recept';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Dátum elöl';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Sorban számozva';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Szerző elöl';
+
+  @override
+  String get renameRulesRecipeNone => 'Nincs szabály';
+
+  @override
+  String get renameRulesRecipeSave => 'Mentés receptként';
+
+  @override
+  String get renameRulesRecipeDelete => 'Recept törlése';
+
+  @override
+  String get renameRulesRuleClean => 'Tisztítás';
+
+  @override
+  String get renameRulesRuleDate => 'Dátum';
+
+  @override
+  String get renameRulesRuleCase => 'Nagybetűk';
+
+  @override
+  String get renameRulesRuleNumber => 'Számozás';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Aláhúzásból szóköz';
+
+  @override
+  String get renameRulesCleanSpaces => 'Fölösleges szóközök';
+
+  @override
+  String get renameRulesCleanCopies => 'A másolatok „(1)” jele';
+
+  @override
+  String get renameRulesCleanAccents => 'Ékezetek';
+
+  @override
+  String get renameRulesDateFormat => 'Így írva';
+
+  @override
+  String get renameRulesDateNone => 'Kivéve';
+
+  @override
+  String get renameRulesPlace => 'Hol';
+
+  @override
+  String get renameRulesPlaceStart => 'Az elején';
+
+  @override
+  String get renameRulesPlaceEnd => 'A végén';
+
+  @override
+  String get renameRulesPlaceStay => 'Ahol van';
+
+  @override
+  String get renameRulesCaseSentence => 'Nagy kezdőbetű';
+
+  @override
+  String get renameRulesCaseTitle => 'Minden Szó Nagybetűvel';
+
+  @override
+  String get renameRulesCaseLower => 'csupa kisbetű';
+
+  @override
+  String get renameRulesCaseUpper => 'CSUPA NAGYBETŰ';
+
+  @override
+  String get renameRulesFindBroken => 'A kifejezés nem teljes: a szabály vár.';
+
+  @override
+  String get renameRulesTooSlow => 'A kifejezés túl sokáig tart: módosítsa.';
+
+  @override
+  String get renameRulesNumberFrom => 'Kezdés ettől';
+
+  @override
+  String get renameRulesNumberDigits => 'Számjegyek';
+
+  @override
+  String get renameRulesTwins => 'Ha két fájl neve azonos lenne';
+
+  @override
+  String get renameRulesTwinsNumber => '2, 3… hozzáadása';
+
+  @override
+  String get renameRulesTwinsLeave => 'A régi név marad';
+
+  @override
+  String get renameRulesTwinNumbered => 'Foglalt név: számozva';
+
+  @override
+  String get renameRulesTwinLeft => 'Foglalt név: marad, ami volt';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Követő hivatkozások: $count';
+
+  @override
+  String get renameRulesNothing => 'Egyik név sem változik';
+
+  @override
+  String renameRulesDone(int count) => 'Átnevezve: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Összes visszavonása';
+
+  @override
+  String get renameRulesUndone => 'A nevek újra olyanok, mint előtte.';
+
+  @override
+  String get renameRulesRules => 'Szabályok';
+
+  @override
+  String get renameRulesExample => 'Példa alapján';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Írjon le egy nevet úgy, ahogy szeretné: a Niman megkeresi a hozzá '
+      'vezető szabályokat.';
+
+  @override
+  String get renameRulesExampleAnother => 'Még egy példa';
+
+  @override
+  String get renameRulesExampleFound => 'Talált szabályok';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Egyik szabály sem adja ezt a nevet: csak ennek a fájlnak szól.';
+
+  @override
+  String get renameRulesExampleEdit => 'Szabályok szerkesztése';
+
+  @override
+  String get renameRulesEmpty =>
+      'Nincs szabály: válasszon receptet, vagy adjon hozzá egyet.';
 }

@@ -101,7 +101,7 @@ void main() {
       [for (final file in files) file.path],
       ['a.md', 'b/2.md', 'b/10.md'],
     );
-    expect([for (final file in files) file.links], [0, 2, 1]);
+    expect([for (final file in files) file.linkedBy.length], [0, 2, 1]);
     expect(files[1].author, 'Marta');
     expect(files[1].date, isNotNull);
     expect(others['b'], {'Other.md'});

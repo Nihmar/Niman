@@ -32,6 +32,9 @@ final class RenameRun {
   /// Whether there is anything to undo.
   bool get canUndo => _done.isNotEmpty;
 
+  /// How many renames [undo] has to make.
+  int get undoable => _done.length;
+
   /// Renames [steps], telling [progress] how many files are done. [stopped]
   /// is asked between two files. Answers how many have their new name and how
   /// many could not.

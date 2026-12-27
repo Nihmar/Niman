@@ -15,7 +15,7 @@ final class RenameFile {
     this.isDir = false,
     this.author = '',
     this.date,
-    this.links = 0,
+    this.linkedBy = const {},
   });
 
   /// Where it is, library-relative.
@@ -30,8 +30,8 @@ final class RenameFile {
   /// The date in its properties.
   final DateTime? date;
 
-  /// How many notes link to it.
-  final int links;
+  /// The notes that link to it, by their row in the index.
+  final Set<int> linkedBy;
 
   /// The folder it is in, library-relative; empty for the library itself.
   String get parent => parentOf(path);

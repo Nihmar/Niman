@@ -2168,13 +2168,13 @@ final class FakeLibrarySession
   /// Holds each [rename] until the gate completes.
   Completer<void>? renameGate;
 
-  /// How many notes link to the one at a path, as [toRename] says it.
-  final Map<String, int> linksTo = {};
+  /// The notes that link to the one at a path, as [toRename] says them.
+  final Map<String, Set<int>> linksTo = {};
 
   @override
   Future<RenameFiles> toRename(Iterable<String> paths) async {
     final rows = (await byPaths(paths)).values.toList()
-      ..sort((a, b) => a.path.compareTo(b.path));
+      ..sort((a, b) => a.path.toLowerCase().compareTo(b.path.toLowerCase()));
     final wanted = paths.toSet();
     return (
       files: [
@@ -2183,7 +2183,7 @@ final class FakeLibrarySession
             row.path,
             isDir: row.isDir,
             date: row.date,
-            links: linksTo[row.path] ?? 0,
+            linkedBy: linksTo[row.path] ?? const {},
           ),
       ],
       others: {

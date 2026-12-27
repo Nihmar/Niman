@@ -4272,4 +4272,56 @@ final class AppStrings {
   static String get attachmentStayFile => _s.attachmentStayFile;
   static String attachmentsUndoLeft(int count) => _s.attachmentsUndoLeft(count);
   static String attachmentsUnread(int count) => _s.attachmentsUnread(count);
+  static String get renameRulesTitle => _s.renameRulesTitle;
+  static String get renameRulesHint => _s.renameRulesHint;
+  static String get renameRulesRecipe => _s.renameRulesRecipe;
+  static String get renameRulesRecipeDateFirst => _s.renameRulesRecipeDateFirst;
+  static String get renameRulesRecipeNumbered => _s.renameRulesRecipeNumbered;
+  static String get renameRulesRecipeAuthorFirst =>
+      _s.renameRulesRecipeAuthorFirst;
+  static String get renameRulesRecipeNone => _s.renameRulesRecipeNone;
+  static String get renameRulesRecipeSave => _s.renameRulesRecipeSave;
+  static String get renameRulesRecipeDelete => _s.renameRulesRecipeDelete;
+  static String get renameRulesRuleClean => _s.renameRulesRuleClean;
+  static String get renameRulesRuleDate => _s.renameRulesRuleDate;
+  static String get renameRulesRuleCase => _s.renameRulesRuleCase;
+  static String get renameRulesRuleNumber => _s.renameRulesRuleNumber;
+  static String get renameRulesCleanUnderscores =>
+      _s.renameRulesCleanUnderscores;
+  static String get renameRulesCleanSpaces => _s.renameRulesCleanSpaces;
+  static String get renameRulesCleanCopies => _s.renameRulesCleanCopies;
+  static String get renameRulesCleanAccents => _s.renameRulesCleanAccents;
+  static String get renameRulesDateFormat => _s.renameRulesDateFormat;
+  static String get renameRulesDateNone => _s.renameRulesDateNone;
+  static String get renameRulesPlace => _s.renameRulesPlace;
+  static String get renameRulesPlaceStart => _s.renameRulesPlaceStart;
+  static String get renameRulesPlaceEnd => _s.renameRulesPlaceEnd;
+  static String get renameRulesPlaceStay => _s.renameRulesPlaceStay;
+  static String get renameRulesCaseSentence => _s.renameRulesCaseSentence;
+  static String get renameRulesCaseTitle => _s.renameRulesCaseTitle;
+  static String get renameRulesCaseLower => _s.renameRulesCaseLower;
+  static String get renameRulesCaseUpper => _s.renameRulesCaseUpper;
+  static String get renameRulesFindBroken => _s.renameRulesFindBroken;
+  static String get renameRulesTooSlow => _s.renameRulesTooSlow;
+  static String get renameRulesNumberFrom => _s.renameRulesNumberFrom;
+  static String get renameRulesNumberDigits => _s.renameRulesNumberDigits;
+  static String get renameRulesTwins => _s.renameRulesTwins;
+  static String get renameRulesTwinsNumber => _s.renameRulesTwinsNumber;
+  static String get renameRulesTwinsLeave => _s.renameRulesTwinsLeave;
+  static String get renameRulesTwinNumbered => _s.renameRulesTwinNumbered;
+  static String get renameRulesTwinLeft => _s.renameRulesTwinLeft;
+  static String renameRulesLinksFollow(int count) =>
+      _s.renameRulesLinksFollow(count);
+  static String get renameRulesNothing => _s.renameRulesNothing;
+  static String renameRulesDone(int count) => _s.renameRulesDone(count);
+  static String get renameRulesUndoAll => _s.renameRulesUndoAll;
+  static String get renameRulesUndone => _s.renameRulesUndone;
+  static String get renameRulesRules => _s.renameRulesRules;
+  static String get renameRulesExample => _s.renameRulesExample;
+  static String get renameRulesExampleHint => _s.renameRulesExampleHint;
+  static String get renameRulesExampleAnother => _s.renameRulesExampleAnother;
+  static String get renameRulesExampleFound => _s.renameRulesExampleFound;
+  static String get renameRulesExampleNone => _s.renameRulesExampleNone;
+  static String get renameRulesExampleEdit => _s.renameRulesExampleEdit;
+  static String get renameRulesEmpty => _s.renameRulesEmpty;
 }

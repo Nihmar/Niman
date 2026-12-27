@@ -8828,4 +8828,156 @@ final class LatvianStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Neizdevās atjaunot: $count';
   @override
   String attachmentsUnread(int count) => 'Nevarēja nolasīt: $count';
+
+  @override
+  String get renameRulesTitle => 'Pārdēvēt ar kārtulām';
+
+  @override
+  String get renameRulesHint => 'Kārtulas tiek lietotas no augšas uz leju.';
+
+  @override
+  String get renameRulesRecipe => 'Recepte';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Datums sākumā';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Numurēti pēc kārtas';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autors sākumā';
+
+  @override
+  String get renameRulesRecipeNone => 'Bez kārtulām';
+
+  @override
+  String get renameRulesRecipeSave => 'Saglabāt kā recepti';
+
+  @override
+  String get renameRulesRecipeDelete => 'Dzēst recepti';
+
+  @override
+  String get renameRulesRuleClean => 'Iztīrīt';
+
+  @override
+  String get renameRulesRuleDate => 'Datums';
+
+  @override
+  String get renameRulesRuleCase => 'Lielie burti';
+
+  @override
+  String get renameRulesRuleNumber => 'Numurēšana';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Pasvītras par atstarpēm';
+
+  @override
+  String get renameRulesCleanSpaces => 'Liekās atstarpes';
+
+  @override
+  String get renameRulesCleanCopies => 'Kopiju “(1)”';
+
+  @override
+  String get renameRulesCleanAccents => 'Diakritiskās zīmes';
+
+  @override
+  String get renameRulesDateFormat => 'Rakstīt šādi';
+
+  @override
+  String get renameRulesDateNone => 'Izņemt';
+
+  @override
+  String get renameRulesPlace => 'Kur';
+
+  @override
+  String get renameRulesPlaceStart => 'Sākumā';
+
+  @override
+  String get renameRulesPlaceEnd => 'Beigās';
+
+  @override
+  String get renameRulesPlaceStay => 'Kur tas ir';
+
+  @override
+  String get renameRulesCaseSentence => 'Pirmais burts lielais';
+
+  @override
+  String get renameRulesCaseTitle => 'Katrs Vārds Ar Lielo';
+
+  @override
+  String get renameRulesCaseLower => 'viss ar mazajiem';
+
+  @override
+  String get renameRulesCaseUpper => 'VISS AR LIELAJIEM';
+
+  @override
+  String get renameRulesFindBroken => 'Izteiksme nav pilnīga: kārtula gaida.';
+
+  @override
+  String get renameRulesTooSlow =>
+      'Izteiksme prasa pārāk ilgu laiku: mainiet to.';
+
+  @override
+  String get renameRulesNumberFrom => 'Sākt no';
+
+  @override
+  String get renameRulesNumberDigits => 'Cipari';
+
+  @override
+  String get renameRulesTwins => 'Ja diviem failiem būtu vienāds nosaukums';
+
+  @override
+  String get renameRulesTwinsNumber => 'Pievienot 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Atstāt veco nosaukumu';
+
+  @override
+  String get renameRulesTwinNumbered => 'Nosaukums aizņemts: numurēts';
+
+  @override
+  String get renameRulesTwinLeft => 'Nosaukums aizņemts: nemainīts';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Saites, kas sekos: $count';
+
+  @override
+  String get renameRulesNothing => 'Neviens nosaukums nemainās';
+
+  @override
+  String renameRulesDone(int count) => 'Pārdēvēti: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Atsaukt visu';
+
+  @override
+  String get renameRulesUndone => 'Nosaukumi atkal ir kā iepriekš.';
+
+  @override
+  String get renameRulesRules => 'Kārtulas';
+
+  @override
+  String get renameRulesExample => 'Pēc parauga';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Uzrakstiet vienu nosaukumu, kā vēlaties: Niman atradīs kārtulas, '
+      'kas to dod.';
+
+  @override
+  String get renameRulesExampleAnother => 'Vēl viens paraugs';
+
+  @override
+  String get renameRulesExampleFound => 'Atrastās kārtulas';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Neviena kārtula nedod šo nosaukumu: tas ir tikai šim failam.';
+
+  @override
+  String get renameRulesExampleEdit => 'Rediģēt kārtulas';
+
+  @override
+  String get renameRulesEmpty =>
+      'Nav kārtulu: izvēlieties recepti vai pievienojiet kārtulu.';
 }

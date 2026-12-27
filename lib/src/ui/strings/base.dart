@@ -4629,4 +4629,55 @@ abstract base class Strings {
 
   /// Files the search for duplicates left out.
   String attachmentsUnread(int count);
+
+  // The rename by rules.
+  String get renameRulesTitle;
+  String get renameRulesHint;
+  String get renameRulesRecipe;
+  String get renameRulesRecipeDateFirst;
+  String get renameRulesRecipeNumbered;
+  String get renameRulesRecipeAuthorFirst;
+  String get renameRulesRecipeNone;
+  String get renameRulesRecipeSave;
+  String get renameRulesRecipeDelete;
+  String get renameRulesRuleClean;
+  String get renameRulesRuleDate;
+  String get renameRulesRuleCase;
+  String get renameRulesRuleNumber;
+  String get renameRulesCleanUnderscores;
+  String get renameRulesCleanSpaces;
+  String get renameRulesCleanCopies;
+  String get renameRulesCleanAccents;
+  String get renameRulesDateFormat;
+  String get renameRulesDateNone;
+  String get renameRulesPlace;
+  String get renameRulesPlaceStart;
+  String get renameRulesPlaceEnd;
+  String get renameRulesPlaceStay;
+  String get renameRulesCaseSentence;
+  String get renameRulesCaseTitle;
+  String get renameRulesCaseLower;
+  String get renameRulesCaseUpper;
+  String get renameRulesFindBroken;
+  String get renameRulesTooSlow;
+  String get renameRulesNumberFrom;
+  String get renameRulesNumberDigits;
+  String get renameRulesTwins;
+  String get renameRulesTwinsNumber;
+  String get renameRulesTwinsLeave;
+  String get renameRulesTwinNumbered;
+  String get renameRulesTwinLeft;
+  String renameRulesLinksFollow(int count);
+  String get renameRulesNothing;
+  String renameRulesDone(int count);
+  String get renameRulesUndoAll;
+  String get renameRulesUndone;
+  String get renameRulesRules;
+  String get renameRulesExample;
+  String get renameRulesExampleHint;
+  String get renameRulesExampleAnother;
+  String get renameRulesExampleFound;
+  String get renameRulesExampleNone;
+  String get renameRulesExampleEdit;
+  String get renameRulesEmpty;
 }

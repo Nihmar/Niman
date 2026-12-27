@@ -8742,4 +8742,154 @@ final class HindiStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'वापस नहीं लाए जा सके: $count';
   @override
   String attachmentsUnread(int count) => 'पढ़ी नहीं जा सकीं: $count';
+
+  @override
+  String get renameRulesTitle => 'नियमों से नाम बदलें';
+
+  @override
+  String get renameRulesHint => 'नियम ऊपर से नीचे लागू होते हैं।';
+
+  @override
+  String get renameRulesRecipe => 'नुस्खा';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'पहले तारीख';
+
+  @override
+  String get renameRulesRecipeNumbered => 'क्रम से अंकित';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'पहले लेखक';
+
+  @override
+  String get renameRulesRecipeNone => 'कोई नियम नहीं';
+
+  @override
+  String get renameRulesRecipeSave => 'नुस्खे के रूप में सहेजें';
+
+  @override
+  String get renameRulesRecipeDelete => 'नुस्खा हटाएँ';
+
+  @override
+  String get renameRulesRuleClean => 'साफ़ करें';
+
+  @override
+  String get renameRulesRuleDate => 'तारीख';
+
+  @override
+  String get renameRulesRuleCase => 'बड़े अक्षर';
+
+  @override
+  String get renameRulesRuleNumber => 'क्रमांकन';
+
+  @override
+  String get renameRulesCleanUnderscores => 'अंडरस्कोर की जगह स्पेस';
+
+  @override
+  String get renameRulesCleanSpaces => 'अतिरिक्त स्पेस';
+
+  @override
+  String get renameRulesCleanCopies => 'कॉपियों का “(1)”';
+
+  @override
+  String get renameRulesCleanAccents => 'मात्रा-चिह्न';
+
+  @override
+  String get renameRulesDateFormat => 'ऐसे लिखें';
+
+  @override
+  String get renameRulesDateNone => 'हटा दें';
+
+  @override
+  String get renameRulesPlace => 'कहाँ';
+
+  @override
+  String get renameRulesPlaceStart => 'शुरू में';
+
+  @override
+  String get renameRulesPlaceEnd => 'अंत में';
+
+  @override
+  String get renameRulesPlaceStay => 'जहाँ है';
+
+  @override
+  String get renameRulesCaseSentence => 'पहला अक्षर बड़ा';
+
+  @override
+  String get renameRulesCaseTitle => 'हर शब्द का पहला अक्षर बड़ा';
+
+  @override
+  String get renameRulesCaseLower => 'सभी छोटे अक्षर';
+
+  @override
+  String get renameRulesCaseUpper => 'सभी बड़े अक्षर';
+
+  @override
+  String get renameRulesFindBroken => 'एक्सप्रेशन अधूरा है: नियम रुका है।';
+
+  @override
+  String get renameRulesTooSlow => 'एक्सप्रेशन बहुत समय ले रहा है: इसे बदलें।';
+
+  @override
+  String get renameRulesNumberFrom => 'यहाँ से शुरू';
+
+  @override
+  String get renameRulesNumberDigits => 'अंक';
+
+  @override
+  String get renameRulesTwins => 'यदि दो फ़ाइलों का नाम एक जैसा हो';
+
+  @override
+  String get renameRulesTwinsNumber => '2, 3… जोड़ें';
+
+  @override
+  String get renameRulesTwinsLeave => 'पुराना नाम रखें';
+
+  @override
+  String get renameRulesTwinNumbered => 'नाम लिया हुआ है: अंक जोड़ा गया';
+
+  @override
+  String get renameRulesTwinLeft => 'नाम लिया हुआ है: जैसा था वैसा';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'साथ बदलने वाले लिंक: $count';
+
+  @override
+  String get renameRulesNothing => 'कोई नाम नहीं बदलता';
+
+  @override
+  String renameRulesDone(int count) => 'नाम बदले: $count';
+
+  @override
+  String get renameRulesUndoAll => 'सब पूर्ववत करें';
+
+  @override
+  String get renameRulesUndone => 'नाम फिर पहले जैसे हैं।';
+
+  @override
+  String get renameRulesRules => 'नियम';
+
+  @override
+  String get renameRulesExample => 'एक उदाहरण से';
+
+  @override
+  String get renameRulesExampleHint =>
+      'एक नाम वैसा लिखें जैसा चाहिए: Niman उसे देने वाले नियम ढूँढता है।';
+
+  @override
+  String get renameRulesExampleAnother => 'एक और उदाहरण';
+
+  @override
+  String get renameRulesExampleFound => 'मिले नियम';
+
+  @override
+  String get renameRulesExampleNone =>
+      'कोई नियम यह नाम नहीं देता: यह केवल इसी फ़ाइल के लिए है।';
+
+  @override
+  String get renameRulesExampleEdit => 'नियम संपादित करें';
+
+  @override
+  String get renameRulesEmpty =>
+      'कोई नियम नहीं: एक नुस्खा चुनें या नियम जोड़ें।';
 }

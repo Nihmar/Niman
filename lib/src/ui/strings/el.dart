@@ -9128,4 +9128,159 @@ final class GreekStrings extends Strings {
       'Δεν ήταν δυνατή η επαναφορά: $count';
   @override
   String attachmentsUnread(int count) => 'Δεν ήταν δυνατή η ανάγνωση: $count';
+
+  @override
+  String get renameRulesTitle => 'Μετονομασία με κανόνες';
+
+  @override
+  String get renameRulesHint =>
+      'Οι κανόνες εφαρμόζονται από πάνω προς τα κάτω.';
+
+  @override
+  String get renameRulesRecipe => 'Συνταγή';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Ημερομηνία στην αρχή';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Αρίθμηση με τη σειρά';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Συγγραφέας στην αρχή';
+
+  @override
+  String get renameRulesRecipeNone => 'Χωρίς κανόνες';
+
+  @override
+  String get renameRulesRecipeSave => 'Αποθήκευση ως συνταγή';
+
+  @override
+  String get renameRulesRecipeDelete => 'Διαγραφή της συνταγής';
+
+  @override
+  String get renameRulesRuleClean => 'Καθαρισμός';
+
+  @override
+  String get renameRulesRuleDate => 'Ημερομηνία';
+
+  @override
+  String get renameRulesRuleCase => 'Κεφαλαία';
+
+  @override
+  String get renameRulesRuleNumber => 'Αρίθμηση';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Κάτω παύλες σε κενά';
+
+  @override
+  String get renameRulesCleanSpaces => 'Περιττά κενά';
+
+  @override
+  String get renameRulesCleanCopies => 'Το «(1)» των αντιγράφων';
+
+  @override
+  String get renameRulesCleanAccents => 'Τόνοι';
+
+  @override
+  String get renameRulesDateFormat => 'Γραφή έτσι';
+
+  @override
+  String get renameRulesDateNone => 'Αφαίρεση';
+
+  @override
+  String get renameRulesPlace => 'Πού';
+
+  @override
+  String get renameRulesPlaceStart => 'Στην αρχή';
+
+  @override
+  String get renameRulesPlaceEnd => 'Στο τέλος';
+
+  @override
+  String get renameRulesPlaceStay => 'Εκεί που είναι';
+
+  @override
+  String get renameRulesCaseSentence => 'Πρώτο γράμμα κεφαλαίο';
+
+  @override
+  String get renameRulesCaseTitle => 'Κάθε Λέξη Με Κεφαλαίο';
+
+  @override
+  String get renameRulesCaseLower => 'όλα πεζά';
+
+  @override
+  String get renameRulesCaseUpper => 'ΟΛΑ ΚΕΦΑΛΑΙΑ';
+
+  @override
+  String get renameRulesFindBroken =>
+      'Η έκφραση δεν είναι πλήρης: ο κανόνας περιμένει.';
+
+  @override
+  String get renameRulesTooSlow => 'Η έκφραση αργεί πολύ: αλλάξτε την.';
+
+  @override
+  String get renameRulesNumberFrom => 'Έναρξη από';
+
+  @override
+  String get renameRulesNumberDigits => 'Ψηφία';
+
+  @override
+  String get renameRulesTwins => 'Αν δύο αρχεία θα είχαν το ίδιο όνομα';
+
+  @override
+  String get renameRulesTwinsNumber => 'Προσθήκη 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Να μείνει το παλιό όνομα';
+
+  @override
+  String get renameRulesTwinNumbered => 'Το όνομα υπάρχει: με αριθμό';
+
+  @override
+  String get renameRulesTwinLeft => 'Το όνομα υπάρχει: μένει ως έχει';
+
+  @override
+  String renameRulesLinksFollow(int count) =>
+      'Σύνδεσμοι που θα ακολουθήσουν: $count';
+
+  @override
+  String get renameRulesNothing => 'Κανένα όνομα δεν αλλάζει';
+
+  @override
+  String renameRulesDone(int count) => 'Μετονομάστηκαν: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Αναίρεση όλων';
+
+  @override
+  String get renameRulesUndone => 'Τα ονόματα είναι πάλι όπως πριν.';
+
+  @override
+  String get renameRulesRules => 'Κανόνες';
+
+  @override
+  String get renameRulesExample => 'Από ένα παράδειγμα';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Γράψτε ένα όνομα όπως το θέλετε: το Niman βρίσκει τους κανόνες '
+      'που το δίνουν.';
+
+  @override
+  String get renameRulesExampleAnother => 'Άλλο ένα παράδειγμα';
+
+  @override
+  String get renameRulesExampleFound => 'Κανόνες που βρέθηκαν';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Κανένας κανόνας δεν δίνει αυτό το όνομα: ισχύει μόνο για αυτό το '
+      'αρχείο.';
+
+  @override
+  String get renameRulesExampleEdit => 'Επεξεργασία των κανόνων';
+
+  @override
+  String get renameRulesEmpty =>
+      'Κανένας κανόνας: επιλέξτε συνταγή ή προσθέστε έναν.';
 }

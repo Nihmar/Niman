@@ -8895,4 +8895,155 @@ final class FinnishStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Ei voitu palauttaa: $count';
   @override
   String attachmentsUnread(int count) => 'Ei voitu lukea: $count';
+
+  @override
+  String get renameRulesTitle => 'Nimeä uudelleen säännöillä';
+
+  @override
+  String get renameRulesHint => 'Säännöt käytetään ylhäältä alas.';
+
+  @override
+  String get renameRulesRecipe => 'Resepti';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Päivämäärä ensin';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Numeroituna järjestyksessä';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Tekijä ensin';
+
+  @override
+  String get renameRulesRecipeNone => 'Ei sääntöjä';
+
+  @override
+  String get renameRulesRecipeSave => 'Tallenna reseptiksi';
+
+  @override
+  String get renameRulesRecipeDelete => 'Poista resepti';
+
+  @override
+  String get renameRulesRuleClean => 'Siisti';
+
+  @override
+  String get renameRulesRuleDate => 'Päivämäärä';
+
+  @override
+  String get renameRulesRuleCase => 'Isot kirjaimet';
+
+  @override
+  String get renameRulesRuleNumber => 'Numerointi';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Alaviivat välilyönneiksi';
+
+  @override
+  String get renameRulesCleanSpaces => 'Ylimääräiset välilyönnit';
+
+  @override
+  String get renameRulesCleanCopies => 'Kopioiden ”(1)”';
+
+  @override
+  String get renameRulesCleanAccents => 'Aksentit';
+
+  @override
+  String get renameRulesDateFormat => 'Kirjoita se näin';
+
+  @override
+  String get renameRulesDateNone => 'Poista se';
+
+  @override
+  String get renameRulesPlace => 'Missä';
+
+  @override
+  String get renameRulesPlaceStart => 'Alussa';
+
+  @override
+  String get renameRulesPlaceEnd => 'Lopussa';
+
+  @override
+  String get renameRulesPlaceStay => 'Siinä missä on';
+
+  @override
+  String get renameRulesCaseSentence => 'Ensimmäinen kirjain isolla';
+
+  @override
+  String get renameRulesCaseTitle => 'Jokainen Sana Isolla';
+
+  @override
+  String get renameRulesCaseLower => 'kaikki pienellä';
+
+  @override
+  String get renameRulesCaseUpper => 'KAIKKI ISOLLA';
+
+  @override
+  String get renameRulesFindBroken => 'Lauseke ei ole valmis: sääntö odottaa.';
+
+  @override
+  String get renameRulesTooSlow => 'Lauseke kestää liian kauan: muuta sitä.';
+
+  @override
+  String get renameRulesNumberFrom => 'Aloita luvusta';
+
+  @override
+  String get renameRulesNumberDigits => 'Numeroita';
+
+  @override
+  String get renameRulesTwins => 'Jos kahdesta tiedostosta tulisi samanniminen';
+
+  @override
+  String get renameRulesTwinsNumber => 'Lisää 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Pidä vanha nimi';
+
+  @override
+  String get renameRulesTwinNumbered => 'Nimi varattu: numeroitu';
+
+  @override
+  String get renameRulesTwinLeft => 'Nimi varattu: ennallaan';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Mukana seuraavat linkit: $count';
+
+  @override
+  String get renameRulesNothing => 'Mikään nimi ei muutu';
+
+  @override
+  String renameRulesDone(int count) => 'Nimetty uudelleen: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Kumoa kaikki';
+
+  @override
+  String get renameRulesUndone => 'Nimet ovat taas ennallaan.';
+
+  @override
+  String get renameRulesRules => 'Säännöt';
+
+  @override
+  String get renameRulesExample => 'Esimerkistä';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Kirjoita yksi nimi haluamallasi tavalla: Niman löytää säännöt, '
+      'jotka antavat sen.';
+
+  @override
+  String get renameRulesExampleAnother => 'Toinen esimerkki';
+
+  @override
+  String get renameRulesExampleFound => 'Löydetyt säännöt';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Mikään sääntö ei anna tätä nimeä: se koskee vain tätä tiedostoa.';
+
+  @override
+  String get renameRulesExampleEdit => 'Muokkaa sääntöjä';
+
+  @override
+  String get renameRulesEmpty =>
+      'Ei sääntöjä: valitse resepti tai lisää sääntö.';
 }
