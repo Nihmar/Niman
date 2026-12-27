@@ -1766,6 +1766,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get insertFootnote => 'Бележка под линия';
   @override
+  String get insertCallout => 'Акцентен блок';
+  @override
   String get insertRule => 'Хоризонтална линия';
   @override
   String get insertCodeBlock => 'Блок код';

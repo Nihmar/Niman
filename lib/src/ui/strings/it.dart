@@ -1784,6 +1784,8 @@ final class ItalianStrings extends Strings {
   @override
   String get insertFootnote => 'Nota a piè di pagina';
   @override
+  String get insertCallout => 'Callout';
+  @override
   String get insertRule => 'Linea orizzontale';
   @override
   String get insertCodeBlock => 'Blocco di codice';

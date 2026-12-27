@@ -1830,6 +1830,8 @@ final class PolishStrings extends Strings {
   @override
   String get insertFootnote => 'Przypis';
   @override
+  String get insertCallout => 'Wyróżniony blok';
+  @override
   String get insertRule => 'Linia pozioma';
   @override
   String get insertCodeBlock => 'Blok kodu';

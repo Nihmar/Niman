@@ -1783,6 +1783,8 @@ final class SlovakStrings extends Strings {
   @override
   String get insertFootnote => 'Poznámka pod čiarou';
   @override
+  String get insertCallout => 'Zvýraznený blok';
+  @override
   String get insertRule => 'Vodorovná čiara';
   @override
   String get insertCodeBlock => 'Blok kódu';

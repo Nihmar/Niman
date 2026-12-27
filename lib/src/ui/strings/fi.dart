@@ -1757,6 +1757,8 @@ final class FinnishStrings extends Strings {
   @override
   String get insertFootnote => 'Alaviite';
   @override
+  String get insertCallout => 'Korostuslaatikko';
+  @override
   String get insertRule => 'Vaakaviiva';
   @override
   String get insertCodeBlock => 'Koodilohko';

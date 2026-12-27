@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/edit/caret_spot.dart';
+import 'package:niman/src/markdown/render/slash_menu.dart';
 import 'package:niman/src/markdown/render/source_code_copies.dart';
 import 'package:niman/src/markdown/render/source_context_menu.dart';
 import 'package:niman/src/markdown/render/source_drag_drop.dart';
@@ -13,7 +14,8 @@ import 'package:niman/src/markdown/render/wikilink_suggest.dart';
 /// What the source view draws over its note, each in an overlay of its own,
 /// from the top down: the desktop's context menu, which stays where the
 /// click was; the touch selection's handles and toolbar; the table's `+`
-/// handles; the template checker's hint; the wikilink suggester's panel;
+/// handles; the template checker's hint; the wikilink suggester's panel and
+/// the `/` menu's;
 /// and the code blocks' copy buttons. The ones that point at the text
 /// follow it as it scrolls.
 final class SourceOverlays extends StatelessWidget {
@@ -26,6 +28,7 @@ final class SourceOverlays extends StatelessWidget {
     required this.tables,
     required this.hints,
     required this.suggest,
+    required this.slash,
     required this.codeCopies,
     required this.drop,
     required this.floating,
@@ -54,6 +57,9 @@ final class SourceOverlays extends StatelessWidget {
 
   /// The wikilink suggester.
   final WikilinkSuggestController suggest;
+
+  /// The `/` menu.
+  final SlashMenuController slash;
 
   /// The code blocks' copy buttons.
   final SourceCodeCopies codeCopies;
@@ -100,29 +106,33 @@ final class SourceOverlays extends StatelessWidget {
             controller: suggest.overlay,
             overlayChildBuilder: suggest.buildOverlay,
             child: OverlayPortal(
-              // The code blocks' copy buttons ride the scroll, under all
-              // of the above.
-              controller: codeCopies.overlay,
-              overlayChildBuilder: (context) => ListenableBuilder(
-                listenable: Listenable.merge([scroll, caretSpot]),
-                builder: (context, _) => codeCopies.build(context),
-              ),
+              controller: slash.overlay,
+              overlayChildBuilder: slash.buildOverlay,
               child: OverlayPortal(
-                // The drop caret, nearest the note: it points at the text
-                // a drag would land in.
-                controller: drop.overlay,
+                // The code blocks' copy buttons ride the scroll, under all
+                // of the above.
+                controller: codeCopies.overlay,
                 overlayChildBuilder: (context) => ListenableBuilder(
-                  listenable: Listenable.merge([scroll, drop.at]),
-                  builder: (context, _) => drop.buildOverlay(context),
+                  listenable: Listenable.merge([scroll, caretSpot]),
+                  builder: (context, _) => codeCopies.build(context),
                 ),
                 child: OverlayPortal(
-                  // The floating cursor of the iOS space bar, as near.
-                  controller: floating.overlay,
+                  // The drop caret, nearest the note: it points at the text
+                  // a drag would land in.
+                  controller: drop.overlay,
                   overlayChildBuilder: (context) => ListenableBuilder(
-                    listenable: Listenable.merge([scroll, floating.tick]),
-                    builder: (context, _) => floating.buildOverlay(context),
+                    listenable: Listenable.merge([scroll, drop.at]),
+                    builder: (context, _) => drop.buildOverlay(context),
                   ),
-                  child: child,
+                  child: OverlayPortal(
+                    // The floating cursor of the iOS space bar, as near.
+                    controller: floating.overlay,
+                    overlayChildBuilder: (context) => ListenableBuilder(
+                      listenable: Listenable.merge([scroll, floating.tick]),
+                      builder: (context, _) => floating.buildOverlay(context),
+                    ),
+                    child: child,
+                  ),
                 ),
               ),
             ),

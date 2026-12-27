@@ -59,6 +59,7 @@ final class SourceViewLayers {
       tables: controls.handles,
       hints: controls.hints,
       suggest: controls.suggest,
+      slash: controls.slash,
       codeCopies: controls.codeCopies,
       drop: controls.drop,
       floating: controls.floating,

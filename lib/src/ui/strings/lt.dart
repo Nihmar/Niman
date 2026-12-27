@@ -1787,6 +1787,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get insertFootnote => 'Išnaša';
   @override
+  String get insertCallout => 'Išskirtas blokas';
+  @override
   String get insertRule => 'Horizontali linija';
   @override
   String get insertCodeBlock => 'Kodo blokas';

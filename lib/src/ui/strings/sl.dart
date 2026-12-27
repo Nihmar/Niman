@@ -1771,6 +1771,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get insertFootnote => 'Opomba';
   @override
+  String get insertCallout => 'Poudarjeni blok';
+  @override
   String get insertRule => 'Vodoravna črta';
   @override
   String get insertCodeBlock => 'Blok kode';

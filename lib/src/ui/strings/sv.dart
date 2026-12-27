@@ -1764,6 +1764,8 @@ final class SwedishStrings extends Strings {
   @override
   String get insertFootnote => 'Fotnot';
   @override
+  String get insertCallout => 'Framhävt block';
+  @override
   String get insertRule => 'Horisontell linje';
   @override
   String get insertCodeBlock => 'Kodblock';

@@ -302,7 +302,7 @@ final class SourceEditor extends ChangeNotifier {
     SelectionModel initial,
   ) {
     _buffer = next;
-    controls.suggest.dropInUpdate();
+    controls.panels.dropInUpdate();
     final attached = input.isAttached;
     input.detach();
     _history = history;
@@ -325,7 +325,7 @@ final class SourceEditor extends ChangeNotifier {
   /// is clamped into whatever replaced it — and its offsets are the ones
   /// read from the text that went, so the panel goes with them (#494).
   void _editedBehind() {
-    controls.suggest.dropInUpdate();
+    controls.panels.dropInUpdate();
     rulerScans.refresh();
     _resync();
     controls.hints.schedule();
@@ -384,7 +384,7 @@ final class SourceEditor extends ChangeNotifier {
       rebuild();
       onSelection?.call(next);
       layout.scheduleCaret();
-      controls.suggest.refresh();
+      controls.panels.refresh();
     },
     onEdited: (edit) {
       controls.touch.hide();
@@ -395,7 +395,7 @@ final class SourceEditor extends ChangeNotifier {
       layout.reveal.ensureCaretVisible();
       _notifyChanged(edit);
       cost.endEdit();
-      controls.suggest.refresh(typed: true);
+      controls.panels.refresh(typed: true);
     },
   );
 
@@ -528,7 +528,7 @@ final class SourceEditor extends ChangeNotifier {
     buffer.replaceRange(0, buffer.length, text);
     _history.clear();
     // The panel holds offsets into the text that went (#494).
-    controls.suggest.close();
+    controls.panels.close();
     _resync();
     rebuild();
     input.sendSelection();
@@ -571,7 +571,7 @@ final class SourceEditor extends ChangeNotifier {
     // An undo is an edit no keystroke made: the panel is read again off the
     // text it left — it follows a link still there and closes on one gone
     // (#494).
-    controls.suggest.refresh();
+    controls.panels.refresh();
     if (edit != null) _notifyChanged(edit);
     return true;
   }
@@ -660,7 +660,7 @@ final class SourceEditor extends ChangeNotifier {
     _notifyChanged(edit);
     // An edit made where the writer is looking rather than typing — a box
     // ticked — types no link.
-    controls.suggest.refresh(typed: follow);
+    controls.panels.refresh(typed: follow);
   }
 
   /// The note changed, so the shell can save it.
@@ -698,7 +698,7 @@ final class SourceEditor extends ChangeNotifier {
       );
       _history.stepOver(offset);
     },
-    swallowedBreak: () => controls.suggest.takeSwallowedBreak(),
+    swallowedBreak: () => controls.panels.takeSwallowedBreak(),
     tableEnter: () => controls.tableKeys.enter(),
     onPaste: () => actions.onPaste,
     notWritten: (edit, {cut = false}) =>
@@ -857,7 +857,7 @@ final class SourceEditor extends ChangeNotifier {
     final boxed = matchingBrackets.refresh();
     if (rebuild || !clamped.isCollapsed || wasRange || boxed) this.rebuild();
     layout.caret.spot.value = layout.caret.spotOf(clamped.extent);
-    if (suggest) controls.suggest.refresh();
+    if (suggest) controls.panels.refresh();
     onSelection?.call(clamped);
     input.sendSelection();
     layout.scheduleCaret();

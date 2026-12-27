@@ -1813,6 +1813,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get insertFootnote => 'Виноска';
   @override
+  String get insertCallout => 'Виділений блок';
+  @override
   String get insertRule => 'Горизонтальна лінія';
   @override
   String get insertCodeBlock => 'Блок коду';

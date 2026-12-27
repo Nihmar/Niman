@@ -1772,6 +1772,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get insertFootnote => 'Nota de rodapé';
   @override
+  String get insertCallout => 'Caixa de destaque';
+  @override
   String get insertRule => 'Linha horizontal';
   @override
   String get insertCodeBlock => 'Bloco de código';

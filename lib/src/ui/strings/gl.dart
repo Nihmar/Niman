@@ -1760,6 +1760,8 @@ final class GalicianStrings extends Strings {
   @override
   String get insertFootnote => 'Nota ao pé';
   @override
+  String get insertCallout => 'Cadro destacado';
+  @override
   String get insertRule => 'Liña horizontal';
   @override
   String get insertCodeBlock => 'Bloque de código';

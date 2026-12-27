@@ -1707,6 +1707,8 @@ final class TurkishStrings extends Strings {
   @override
   String get insertFootnote => 'Dipnot';
   @override
+  String get insertCallout => 'Vurgu kutusu';
+  @override
   String get insertRule => 'Yatay çizgi';
   @override
   String get insertCodeBlock => 'Kod bloğu';

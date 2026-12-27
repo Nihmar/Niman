@@ -1747,6 +1747,8 @@ final class DanishStrings extends Strings {
   @override
   String get insertFootnote => 'Fodnote';
   @override
+  String get insertCallout => 'Fremhævet blok';
+  @override
   String get insertRule => 'Vandret linje';
   @override
   String get insertCodeBlock => 'Kodeblok';

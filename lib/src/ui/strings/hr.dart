@@ -1819,6 +1819,8 @@ final class CroatianStrings extends Strings {
   @override
   String get insertFootnote => 'Fusnota';
   @override
+  String get insertCallout => 'Istaknuti blok';
+  @override
   String get insertRule => 'Vodoravna crta';
   @override
   String get insertCodeBlock => 'Blok kôda';

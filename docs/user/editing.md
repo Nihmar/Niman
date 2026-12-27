@@ -1084,8 +1084,8 @@ Obsidian's is:
 - **Format ›** — bold, italic, strikethrough, highlight, underline, superscript,
   subscript, code — **Paragraph ›** — headings 1 to 6, **Body** (the
   heading taken off), bulleted, numbered and checkbox lists, quote — and
-  **Insert ›** — footnote, table, Eisenhower matrix, columns, diagram,
-  [view of the notes](view-block.md), horizontal rule, code block, math block, image;
+  **Insert ›** — footnote, table, Eisenhower matrix, callout, columns, diagram,
+  [view of the notes](view-block.md), a template, horizontal rule, code block, math block, image;
 - the clipboard last: Cut, Copy, Paste, Select all. What cannot run now
   (Cut with nothing selected) stays in its place, greyed out, so nothing
   moves under the pointer.
@@ -1096,7 +1096,19 @@ open as a sheet. What is on at the caret reads as on, as on the toolbar
 — the heading level the line has, the format the word is in.
 **Insert › Footnote** cites the next free number at the caret and
 writes its definition under the paragraph, the caret on it to write the
-note.
+note. **Insert › Callout** starts a [callout](#markdown-support) of the `note`
+type, the caret in its text; the type is changed by writing another word.
+
+**The `/` menu** is the same without the mouse: type `/` at the start of an empty
+line and the entries of **Paragraph** and **Insert** open at the caret, in both
+editors and on every platform. What you type after the `/` filters them, accents
+and capitals aside: by the entry's name (`/tab`) and by its English word whatever
+the app's language (`/quote`, `/ordered list`). `↑` and `↓` choose, `Enter` or
+`Tab` inserts, and so does a tap or a click; the `/` and the words after it are
+removed. `Esc` closes the menu and leaves the text, and the menu stays closed on
+that line until its `/` is deleted. It closes by itself when nothing matches, so
+a path such as `/usr/share` is typed as ever, and it does not open in code, in
+maths or in the frontmatter.
 
 Enter inside a list carries the list on, in both editors: the next line
 starts with the same marker, a numbered list counts on (keeping the
@@ -1186,8 +1198,8 @@ The panel has three sections, which follow the groups of the context menu:
   the bulleted, numbered and checkbox lists, the quote, outdent and indent;
 - **Insert** — link, image, **embed a note** (`![[…]]`), table, columns, the
   diagram picker, a [view of the notes](view-block.md), Eisenhower matrix, code
-  block, math block, footnote and horizontal rule: every insert the context menu
-  has. In a file open outside a library there is nowhere to copy a picture to and
+  block, math block, footnote and horizontal rule: the inserts of the context
+  menu, but for the callout and the template. In a file open outside a library there is nowhere to copy a picture to and
   there are no notes to show: Image and View keep their places in the panel,
   greyed, and a tap on one says why; the toolbar and the context menu leave them
   out.

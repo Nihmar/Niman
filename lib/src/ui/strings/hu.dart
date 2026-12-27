@@ -1739,6 +1739,8 @@ final class HungarianStrings extends Strings {
   @override
   String get insertFootnote => 'Lábjegyzet';
   @override
+  String get insertCallout => 'Kiemelt doboz';
+  @override
   String get insertRule => 'Vízszintes vonal';
   @override
   String get insertCodeBlock => 'Kódblokk';

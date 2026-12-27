@@ -1808,6 +1808,8 @@ final class RomanianStrings extends Strings {
   @override
   String get insertFootnote => 'Notă de subsol';
   @override
+  String get insertCallout => 'Casetă evidențiată';
+  @override
   String get insertRule => 'Linie orizontală';
   @override
   String get insertCodeBlock => 'Bloc de cod';

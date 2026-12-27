@@ -489,4 +489,8 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
 
   /// Whether the suggester panel is up, for the shell's tour and the tests.
   bool get isSuggesterShown => _editor.controls.suggest.isShown;
+
+  /// Whether the `/` menu is up (#1465), for the tests.
+  @visibleForTesting
+  bool get isSlashMenuShown => _editor.controls.slash.isShown;
 }

@@ -1815,6 +1815,8 @@ final class GreekStrings extends Strings {
   @override
   String get insertFootnote => 'Υποσημείωση';
   @override
+  String get insertCallout => 'Πλαίσιο επισήμανσης';
+  @override
   String get insertRule => 'Οριζόντια γραμμή';
   @override
   String get insertCodeBlock => 'Μπλοκ κώδικα';

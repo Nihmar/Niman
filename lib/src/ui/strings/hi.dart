@@ -1721,6 +1721,8 @@ final class HindiStrings extends Strings {
   @override
   String get insertFootnote => 'फ़ुटनोट';
   @override
+  String get insertCallout => 'कॉलआउट';
+  @override
   String get insertRule => 'क्षैतिज रेखा';
   @override
   String get insertCodeBlock => 'कोड ब्लॉक';

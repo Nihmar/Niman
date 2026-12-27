@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/editor/editor_context_menu.dart';
+import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/block_parser.dart';
 import 'package:niman/src/markdown/buffer_block_anchors.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/source_shortcuts.dart';
+import 'package:niman/src/markdown/render/caret_panels.dart';
 import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/focus_return.dart';
 import 'package:niman/src/markdown/render/live_blocks.dart';
+import 'package:niman/src/markdown/render/slash_menu.dart';
 import 'package:niman/src/markdown/render/source_caret_blink.dart';
 import 'package:niman/src/markdown/render/source_code_copies.dart';
 import 'package:niman/src/markdown/render/source_context_menu.dart';
@@ -271,6 +274,27 @@ final class SourceEditorControls {
         Listenable.merge([editor.layout.scroll, editor.layout.caret.rect]),
   );
 
+  /// The `/` menu (#1465): what a `/` on an empty line inserts, the context
+  /// menu's own actions. Listened to from [start], as [suggest] is.
+  late final SlashMenuController slash = SlashMenuController(
+    buffer: () => editor.buffer,
+    selection: () => editor.selection,
+    items: () => editor.actions.editorMenu?.call(),
+    isProse: (line) =>
+        editor.tokensAt(line) != null &&
+        !editor.typing.inCodeAt(line, 0) &&
+        editor.styler?.blockOf(line)?.kind != BlockKind.frontmatter,
+    replace: (start, end, text, caret) =>
+        editor.replaceRange(start, end, text, caret: caret),
+    caretRect: () => editor.layout.caretRect,
+    noteBox: () => editor.layout.noteBox,
+    caretMoves: () =>
+        Listenable.merge([editor.layout.scroll, editor.layout.caret.rect]),
+  );
+
+  /// Both panels that open at the caret, told of each edit and move together.
+  late final CaretPanels panels = CaretPanels(suggest, slash);
+
   /// The note's block anchors, for a `[[#^` link to the note being edited
   /// (#844): walked when the panel asks, kept for the revision — or the
   /// owner's, when it handed in the one it reads (#869).
@@ -292,11 +316,11 @@ final class SourceEditorControls {
   );
 
   /// The keys the note answers on its focus, before its shortcuts: the
-  /// wikilink panel's, Escape, the way out of a table, the menu key.
+  /// caret panels', Escape, the way out of a table, the menu key.
   late final SourceMenuKeys menuKeys = SourceMenuKeys(
     menu: menu,
     touch: touch,
-    suggest: suggest,
+    panels: panels,
     selection: () => editor.selection,
     placeCaret: editor.placeCaret,
     cancelDrop: () => pointer.cancelDrop(),
@@ -359,6 +383,7 @@ final class SourceEditorControls {
         ..run();
     });
     suggest.addListener(editor.rebuild);
+    slash.addListener(editor.rebuild);
     touch.addListener(editor.rebuild);
     menu.addListener(editor.rebuild);
     _listen(editor.services);
@@ -380,6 +405,9 @@ final class SourceEditorControls {
     _unlisten(editor.services);
     hints.dispose();
     suggest
+      ..removeListener(editor.rebuild)
+      ..dispose();
+    slash
       ..removeListener(editor.rebuild)
       ..dispose();
     if (_ownsFocus) focus.dispose();

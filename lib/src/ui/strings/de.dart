@@ -1797,6 +1797,8 @@ final class GermanStrings extends Strings {
   @override
   String get insertFootnote => 'Fußnote';
   @override
+  String get insertCallout => 'Callout';
+  @override
   String get insertRule => 'Trennlinie';
   @override
   String get insertCodeBlock => 'Codeblock';

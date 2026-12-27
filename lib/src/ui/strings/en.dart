@@ -1740,6 +1740,8 @@ final class EnglishStrings extends Strings {
   @override
   String get insertFootnote => 'Footnote';
   @override
+  String get insertCallout => 'Callout';
+  @override
   String get insertRule => 'Horizontal rule';
   @override
   String get insertCodeBlock => 'Code block';

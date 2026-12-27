@@ -785,6 +785,7 @@ abstract base class Strings {
   String get formatSubscript;
   String get formatInlineCode;
   String get insertFootnote;
+  String get insertCallout;
   String get insertRule;
   String get insertCodeBlock;
   String get insertMathBlock;

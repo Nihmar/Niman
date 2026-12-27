@@ -314,6 +314,17 @@ ContextMenuPart editorMenu({
               context: 1,
             ),
             command(
+              'callout',
+              AppStrings.insertCallout,
+              Icons.lightbulb_outline,
+              (text, selection) => insertBlock(
+                text: text,
+                selection: selection,
+                block: const ['> [!note]', '> '],
+              ),
+              context: 1,
+            ),
+            command(
               'columns',
               AppStrings.toolbarColumns,
               Icons.view_column_outlined,

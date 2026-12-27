@@ -1817,6 +1817,8 @@ final class FrenchStrings extends Strings {
   @override
   String get insertFootnote => 'Note de bas de page';
   @override
+  String get insertCallout => 'Encadré';
+  @override
   String get insertRule => 'Ligne horizontale';
   @override
   String get insertCodeBlock => 'Bloc de code';

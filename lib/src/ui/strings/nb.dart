@@ -1750,6 +1750,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get insertFootnote => 'Fotnote';
   @override
+  String get insertCallout => 'Uthevet blokk';
+  @override
   String get insertRule => 'Horisontal linje';
   @override
   String get insertCodeBlock => 'Kodeblokk';

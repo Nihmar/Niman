@@ -8,9 +8,9 @@ import 'package:niman/src/links/block_anchors.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/render/suggest_panel_parts.dart';
 import 'package:niman/src/markdown/render/wikilink_panel.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
-import 'package:niman/src/ui/keyboard_presence.dart';
 
 /// The wikilink suggester of the source view (#475): the panel that opens
 /// while a `[[link]]` is typed, what it lists, the keys it takes while it is
@@ -107,11 +107,6 @@ final class WikilinkSuggestController extends ChangeNotifier {
   /// read ends. A newer ask replaces it, and the one replaced never
   /// reaches the library.
   ({int seq, _LinkQuery query, WikilinkSuggester suggester})? _waiting;
-
-  /// A line break already taken as the panel's `Enter`: the desktop embedders
-  /// send the break as text *after* the key, so the copy that follows is
-  /// swallowed instead of inserting a newline behind the completed link.
-  bool _swallowBreak = false;
 
   /// Whether the view this serves is gone: an answer landing after it is
   /// dropped.
@@ -526,20 +521,6 @@ final class WikilinkSuggestController extends ChangeNotifier {
     _ensureCaretVisible();
   }
 
-  /// Whether the line break that just arrived is the one a completed link's
-  /// `Enter` sent after the key, and so is to be swallowed; asking takes it.
-  bool takeSwallowedBreak() {
-    if (!_swallowBreak) return false;
-    _swallowBreak = false;
-    return true;
-  }
-
-  /// Forgets the swallowed break after the frame the key was handled in, so a
-  /// later `Enter` is never eaten.
-  void _clearSwallowBreak() {
-    WidgetsBinding.instance.addPostFrameCallback((_) => _swallowBreak = false);
-  }
-
   /// The keys the panel owns while it is open, and only then (#475): Escape
   /// closes, Up/Down move, Enter/Tab insert. A chord — [modified] — is left
   /// alone, and with no panel the keys fall through to the note's own table
@@ -570,9 +551,6 @@ final class WikilinkSuggestController extends ChangeNotifier {
     if (key == LogicalKeyboardKey.enter ||
         key == LogicalKeyboardKey.numpadEnter) {
       _accept();
-      // The embedders send the line break as text after the key too.
-      _swallowBreak = true;
-      _clearSwallowBreak();
       return KeyEventResult.handled;
     }
     return null;
@@ -582,49 +560,18 @@ final class WikilinkSuggestController extends ChangeNotifier {
   Widget buildOverlay(BuildContext context) {
     final panel = _panel;
     if (panel == null) return const SizedBox.shrink();
-    return ListenableBuilder(
-      // A keyboard plugged in while the panel is up brings its keys along.
-      listenable: Listenable.merge([_caretMoves(), KeyboardPresence.shared]),
-      builder: (context, _) => _panelAt(context, panel),
-    );
-  }
-
-  Widget _panelAt(BuildContext context, _SuggestPanel panel) {
-    final overlay = Overlay.of(context).context.findRenderObject();
-    if (overlay is! RenderBox || !overlay.hasSize) {
-      return const SizedBox.shrink();
-    }
-    final caret = _caretRect();
-    if (caret == null) return const SizedBox.shrink();
-    Rect toOverlay(Rect rect) => Rect.fromPoints(
-      overlay.globalToLocal(rect.topLeft),
-      overlay.globalToLocal(rect.bottomRight),
-    );
-    final box = _noteBox();
-    final pane = box == null
-        ? null
-        : toOverlay(box.localToGlobal(Offset.zero) & box.size);
-    // A row is tapped on a touch screen, and taller for it; the keys are
-    // named only where a keyboard has been seen to press them.
-    final touch = switch (Theme.of(context).platform) {
-      TargetPlatform.android || TargetPlatform.iOS => true,
-      _ => false,
-    };
-    final rowHeight = touch
-        ? wikilinkPanelTouchRowHeight
-        : wikilinkPanelRowHeight;
-    final keys = KeyboardPresence.shared.attached;
-    return WikilinkPanelPositioned(
-      caret: toOverlay(caret),
-      pane: pane,
-      height: wikilinkPanelHeight(
+    return SuggestPanelAtCaret(
+      caretMoves: _caretMoves(),
+      caretRect: _caretRect,
+      noteBox: _noteBox,
+      heightOf: (rowHeight, {required keys}) => wikilinkPanelHeight(
         panel.entries.length,
         panel.kind,
         hasBodyNote: panel.kind == WikilinkPanelKind.book,
         rowHeight: rowHeight,
         keys: keys,
       ),
-      child: WikilinkPanel(
+      builder: (rowHeight, {required keys}) => WikilinkPanel(
         kind: panel.kind,
         entries: panel.entries,
         selected: panel.selected,

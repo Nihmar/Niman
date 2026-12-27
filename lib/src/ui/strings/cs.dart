@@ -1774,6 +1774,8 @@ final class CzechStrings extends Strings {
   @override
   String get insertFootnote => 'Poznámka pod čarou';
   @override
+  String get insertCallout => 'Zvýrazněný blok';
+  @override
   String get insertRule => 'Vodorovná čára';
   @override
   String get insertCodeBlock => 'Blok kódu';

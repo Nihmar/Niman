@@ -1754,6 +1754,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get insertFootnote => 'Shënim në fund';
   @override
+  String get insertCallout => 'Bllok i theksuar';
+  @override
   String get insertRule => 'Vijë horizontale';
   @override
   String get insertCodeBlock => 'Bllok kodi';

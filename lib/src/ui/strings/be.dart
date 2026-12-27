@@ -1807,6 +1807,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get insertFootnote => 'Зноска';
   @override
+  String get insertCallout => 'Вылучаны блок';
+  @override
   String get insertRule => 'Гарызантальная лінія';
   @override
   String get insertCodeBlock => 'Блок кода';

@@ -1562,6 +1562,8 @@ final class ChineseStrings extends Strings {
   @override
   String get insertFootnote => '脚注';
   @override
+  String get insertCallout => '标注块';
+  @override
   String get insertRule => '水平线';
   @override
   String get insertCodeBlock => '代码块';

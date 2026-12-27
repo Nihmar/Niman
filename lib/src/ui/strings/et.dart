@@ -1737,6 +1737,8 @@ final class EstonianStrings extends Strings {
   @override
   String get insertFootnote => 'Joonealune märkus';
   @override
+  String get insertCallout => 'Esiletõstetud plokk';
+  @override
   String get insertRule => 'Horisontaaljoon';
   @override
   String get insertCodeBlock => 'Koodiplokk';

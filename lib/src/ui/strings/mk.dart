@@ -1776,6 +1776,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get insertFootnote => 'Фуснота';
   @override
+  String get insertCallout => 'Истакнат блок';
+  @override
   String get insertRule => 'Хоризонтална линија';
   @override
   String get insertCodeBlock => 'Блок код';

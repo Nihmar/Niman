@@ -10,6 +10,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/links/suggester.dart';
+import 'package:niman/src/markdown/render/suggest_panel_parts.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -120,39 +121,18 @@ final class WikilinkPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
+    return SuggestPanelFrame(
       key: const Key('wikilink-panel'),
-      width: wikilinkPanelWidth,
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainer,
-        border: Border.all(color: scheme.outline),
-        borderRadius: BorderRadius.circular(9),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
-            color: Color(0x80000000),
-            blurRadius: 30,
-            offset: Offset(0, 12),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            if (!kind.listsFiles) _caption(context),
-            if (entries.isEmpty)
-              _empty(context)
-            else
-              for (var i = 0; i < entries.length; i++)
-                _row(context, i, selected: i == selected),
-            if (_hasBodyNote) _bodyNote(context),
-            if (keys) _footer(context),
-          ],
-        ),
-      ),
+      children: <Widget>[
+        if (!kind.listsFiles) _caption(context),
+        if (entries.isEmpty)
+          _empty(context)
+        else
+          for (var i = 0; i < entries.length; i++)
+            _row(context, i, selected: i == selected),
+        if (_hasBodyNote) _bodyNote(context),
+        if (keys) _footer(),
+      ],
     );
   }
 
@@ -241,51 +221,19 @@ final class WikilinkPanel extends StatelessWidget {
   }
 
   Widget _row(BuildContext context, int index, {required bool selected}) {
-    final scheme = Theme.of(context).colorScheme;
     final entry = entries[index];
     final pick = onPick;
-    final row = SizedBox(
+    return SuggestPanelRow(
       key: Key('wikilink-panel-row-$index'),
       height: rowHeight,
-      child: Stack(
-        children: <Widget>[
-          Positioned.fill(
-            child: ColoredBox(
-              color: selected
-                  ? scheme.surfaceContainerHigh
-                  : Colors.transparent,
-            ),
-          ),
-          if (selected)
-            Positioned(
-              left: 0,
-              top: 0,
-              bottom: 0,
-              width: 2,
-              child: ColoredBox(color: scheme.primary),
-            ),
-          Positioned.fill(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 11),
-              child: switch (entry) {
-                NoteSuggestion() => _noteRow(context, entry),
-                HeadingSuggestion() => _headingRow(context, entry),
-                BlockIdSuggestion() => _blockRow(context, entry),
-                BookSuggestion() => _bookRow(context, entry),
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-    if (pick == null) return row;
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => pick(index),
-        child: row,
-      ),
+      selected: selected,
+      onTap: pick == null ? null : () => pick(index),
+      child: switch (entry) {
+        NoteSuggestion() => _noteRow(context, entry),
+        HeadingSuggestion() => _headingRow(context, entry),
+        BlockIdSuggestion() => _blockRow(context, entry),
+        BookSuggestion() => _bookRow(context, entry),
+      },
     );
   }
 
@@ -295,15 +243,10 @@ final class WikilinkPanel extends StatelessWidget {
       children: <Widget>[
         Flexible(
           child: Text.rich(
-            _nameSpan(
+            suggestMatchSpan(
               note.name,
               note.alias == null ? query : '',
               TextStyle(fontSize: 12.5, color: scheme.onSurface),
-              TextStyle(
-                fontSize: 12.5,
-                color: scheme.onSurface,
-                fontWeight: FontWeight.w700,
-              ),
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -344,15 +287,10 @@ final class WikilinkPanel extends StatelessWidget {
         children: <Widget>[
           Expanded(
             child: Text.rich(
-              _nameSpan(
+              suggestMatchSpan(
                 heading.heading,
                 query,
                 TextStyle(fontSize: 12.5, color: scheme.onSurface),
-                TextStyle(
-                  fontSize: 12.5,
-                  color: scheme.onSurface,
-                  fontWeight: FontWeight.w700,
-                ),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -375,15 +313,10 @@ final class WikilinkPanel extends StatelessWidget {
           ConstrainedBox(
             constraints: BoxConstraints(maxWidth: box.maxWidth * _nameShare),
             child: Text.rich(
-              _nameSpan(
+              suggestMatchSpan(
                 '^${block.id}',
                 query.isEmpty ? '' : '^$query',
                 TextStyle(fontSize: 12.5, color: scheme.onSurface),
-                TextStyle(
-                  fontSize: 12.5,
-                  color: scheme.onSurface,
-                  fontWeight: FontWeight.w700,
-                ),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -470,56 +403,10 @@ final class WikilinkPanel extends StatelessWidget {
   }
 
   /// The keys, as the drawing's footer reads them.
-  Widget _footer(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    Widget key(String label) => Container(
-      margin: const EdgeInsets.symmetric(horizontal: 1),
-      padding: const EdgeInsets.symmetric(horizontal: 5),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerHigh,
-        border: Border.all(color: scheme.outline),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(fontSize: 10.5, color: scheme.onSurface),
-      ),
-    );
-    Widget label(String text) => Text(
-      text,
-      style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant),
-    );
-    Widget dot() => Text(
-      '·',
-      style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant),
-    );
-    final book = kind == WikilinkPanelKind.book;
-    final empty = entries.isEmpty;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: scheme.outline)),
-      ),
-      child: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 5,
-        children: <Widget>[
-          if (!empty && !book) ...<Widget>[
-            key('↑'),
-            key('↓'),
-            label(AppStrings.wikilinkFooterMove),
-            dot(),
-          ],
-          key('⏎'),
-          if (!book && !empty) label(AppStrings.wikilinkFooterOr),
-          if (!book && !empty) key('Tab'),
-          label(AppStrings.wikilinkFooterInsert),
-          if (!empty) dot(),
-          key('Esc'),
-          label(AppStrings.wikilinkFooterClose),
-        ],
-      ),
-    );
+  Widget _footer() {
+    final rows = entries.isNotEmpty;
+    final lists = rows && kind != WikilinkPanelKind.book;
+    return SuggestPanelFooter(moves: lists, tabs: lists, closes: rows);
   }
 
   /// [sentence] with [value] drawn bold, wherever the language put it.
@@ -543,27 +430,6 @@ final class WikilinkPanel extends StatelessWidget {
         TextSpan(text: value, style: bold),
         if (at + value.length < sentence.length)
           TextSpan(text: sentence.substring(at + value.length)),
-      ],
-    );
-  }
-
-  /// [name] with the run matching [q] in bold, the way the drawing marks it.
-  static InlineSpan _nameSpan(
-    String name,
-    String q,
-    TextStyle base,
-    TextStyle bold,
-  ) {
-    if (q.isEmpty) return TextSpan(text: name, style: base);
-    final at = name.toLowerCase().indexOf(q.toLowerCase());
-    if (at < 0) return TextSpan(text: name, style: base);
-    return TextSpan(
-      style: base,
-      children: <InlineSpan>[
-        if (at > 0) TextSpan(text: name.substring(0, at)),
-        TextSpan(text: name.substring(at, at + q.length), style: bold),
-        if (at + q.length < name.length)
-          TextSpan(text: name.substring(at + q.length)),
       ],
     );
   }

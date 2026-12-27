@@ -1789,6 +1789,8 @@ final class DutchStrings extends Strings {
   @override
   String get insertFootnote => 'Voetnoot';
   @override
+  String get insertCallout => 'Callout';
+  @override
   String get insertRule => 'Horizontale lijn';
   @override
   String get insertCodeBlock => 'Codeblok';

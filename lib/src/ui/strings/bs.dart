@@ -1811,6 +1811,8 @@ final class BosnianStrings extends Strings {
   @override
   String get insertFootnote => 'Fusnota';
   @override
+  String get insertCallout => 'Istaknuti blok';
+  @override
   String get insertRule => 'Horizontalna linija';
   @override
   String get insertCodeBlock => 'Blok koda';

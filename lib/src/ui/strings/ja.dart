@@ -1582,6 +1582,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get insertFootnote => '脚注';
   @override
+  String get insertCallout => 'コールアウト';
+  @override
   String get insertRule => '水平線';
   @override
   String get insertCodeBlock => 'コードブロック';

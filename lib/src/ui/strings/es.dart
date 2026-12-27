@@ -1771,6 +1771,8 @@ final class SpanishStrings extends Strings {
   @override
   String get insertFootnote => 'Nota al pie';
   @override
+  String get insertCallout => 'Recuadro destacado';
+  @override
   String get insertRule => 'Línea horizontal';
   @override
   String get insertCodeBlock => 'Bloque de código';

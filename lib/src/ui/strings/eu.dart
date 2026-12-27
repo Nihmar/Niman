@@ -1762,6 +1762,8 @@ final class BasqueStrings extends Strings {
   @override
   String get insertFootnote => 'Oin-oharra';
   @override
+  String get insertCallout => 'Nabarmendutako blokea';
+  @override
   String get insertRule => 'Marra horizontala';
   @override
   String get insertCodeBlock => 'Kode-blokea';

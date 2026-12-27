@@ -922,6 +922,7 @@ final class AppStrings {
   static String get formatSubscript => _s.formatSubscript;
   static String get formatInlineCode => _s.formatInlineCode;
   static String get insertFootnote => _s.insertFootnote;
+  static String get insertCallout => _s.insertCallout;
   static String get insertRule => _s.insertRule;
   static String get insertCodeBlock => _s.insertCodeBlock;
   static String get insertMathBlock => _s.insertMathBlock;

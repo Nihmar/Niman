@@ -1737,6 +1737,8 @@ final class LatvianStrings extends Strings {
   @override
   String get insertFootnote => 'Vēre';
   @override
+  String get insertCallout => 'Izcelts bloks';
+  @override
   String get insertRule => 'Horizontāla līnija';
   @override
   String get insertCodeBlock => 'Koda bloks';

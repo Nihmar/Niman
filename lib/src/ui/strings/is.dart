@@ -1770,6 +1770,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get insertFootnote => 'Neðanmálsgrein';
   @override
+  String get insertCallout => 'Áherslubox';
+  @override
   String get insertRule => 'Lárétt lína';
   @override
   String get insertCodeBlock => 'Kóðablokk';

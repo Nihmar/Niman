@@ -1771,6 +1771,8 @@ final class CatalanStrings extends Strings {
   @override
   String get insertFootnote => 'Nota al peu';
   @override
+  String get insertCallout => 'Quadre destacat';
+  @override
   String get insertRule => 'Línia horitzontal';
   @override
   String get insertCodeBlock => 'Bloc de codi';
