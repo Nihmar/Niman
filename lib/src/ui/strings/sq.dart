@@ -6372,6 +6372,9 @@ final class AlbanianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done nga $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Kërkon regjistrimin e kohës së leximit';
+  @override
   String get featureAboutStatistics =>
       'Detyra të kryera, ditë ditari, libra të përfunduar, si dhe koha '
       'dhe fjalët që i lejon të numërojë';

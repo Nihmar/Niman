@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/activity/activity_choice.dart';
 import 'package:niman/src/activity/activity_feed.dart';
+import 'package:niman/src/activity/activity_goals.dart';
 import 'package:niman/src/activity/activity_rules.dart';
 import 'package:niman/src/activity/activity_store.dart';
 import 'package:niman/src/activity/activity_totals.dart';
@@ -24,12 +25,13 @@ import 'package:niman/src/journal/journal_settings.dart';
 final class ActivityRecorder implements LibraryActivity {
   /// Records the library at [root] in [store], under the id `device` gives,
   /// which is asked for at the first write; `answer` keeps the user's choice
-  /// in the library's settings, which [rules] follow.
+  /// in the library's settings and `goals` the goals, which [rules] follow.
   new({
     required String root,
     required this.rules,
     required this._device,
     required this._answer,
+    required this._goals,
     ActivityStore? store,
     DateTime Function()? clock,
   }) : _root = root,
@@ -47,6 +49,7 @@ final class ActivityRecorder implements LibraryActivity {
   final ActivityStore _store;
   final Future<String> Function() _device;
   final Future<void> Function(ActivityChoice choice) _answer;
+  final Future<void> Function(ActivityGoals goals) _goals;
   final DateTime Function() _now;
 
   @override
@@ -167,6 +170,9 @@ final class ActivityRecorder implements LibraryActivity {
       _dayOf(_now()),
     ),
   );
+
+  @override
+  Future<void> setGoals(ActivityGoals goals) => _goals(goals);
 
   /// What is not written yet is in the days too.
   @override

@@ -65,7 +65,8 @@ the tiles use the width.
   edited before keeps its tiles, and *Add a tile* brings it. It needs the
   readers on ([features](features.md)).
 - **Activity** — this week's tasks done, reading time and journal days, from
-  the [statistics](statistics.md); a tap opens them. The reading time is there
+  the [statistics](statistics.md), with your
+  [goals](statistics.md#goals) under them; a tap opens them. The reading time is there
   once you let it be recorded, and a feature that is off has no number. Add it
   with *Add a tile*; it needs Statistics on.
 

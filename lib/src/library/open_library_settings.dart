@@ -166,6 +166,7 @@ final class OpenLibrarySettings {
       rules: config.activity,
       device: () => _activityDevice(config),
       answer: (choice) => config.update((c) => c.copyWith(activity: choice)),
+      goals: (goals) => config.update((c) => c.copyWith(activityGoals: goals)),
     );
     _shelf = shelf == null
         ? null

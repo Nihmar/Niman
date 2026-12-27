@@ -6259,6 +6259,9 @@ final class TurkishStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done / $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Okuma süresinin kaydedilmesi gerekir';
+  @override
   String get featureAboutStatistics =>
       'Biten görevler, günlük yazılan günler, biten kitaplar ve '
       'saymasına izin verdiğiniz süre ve kelimeler';

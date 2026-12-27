@@ -5790,6 +5790,8 @@ final class JapaneseStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$goal中$done';
   @override
+  String get statisticsGoalNeedsReading => '読書時間の記録が必要です';
+  @override
   String get featureAboutStatistics => '完了したタスク、日記を書いた日、読み終えた本、そして許可した時間と単語数';
   @override
   String get featureOffStatistics => 'オフ: ページはなく、何も記録しません。記録済みのものは残ります';

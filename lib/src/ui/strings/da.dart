@@ -6306,6 +6306,8 @@ final class DanishStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done af $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Kræver, at læsetid registreres';
+  @override
   String get featureAboutStatistics =>
       'Udførte opgaver, dagbogsdage, færdiglæste bøger samt den tid og '
       'de ord, du lader den tælle';

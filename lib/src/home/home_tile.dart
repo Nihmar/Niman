@@ -59,9 +59,10 @@ enum HomeTileKind {
     recent ||
     journalCalendar ||
     study ||
-    continueReading => (w: 1, h: 2),
+    continueReading ||
+    activity => (w: 1, h: 2),
     eventsToday => (w: 2, h: 1),
-    actions || search || activity => (w: 2, h: 1),
+    actions || search => (w: 2, h: 1),
     pinned || topTags || randomNote => (w: 1, h: 1),
   };
 }

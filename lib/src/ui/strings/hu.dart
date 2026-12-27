@@ -6352,6 +6352,9 @@ final class HungarianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done / $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Ehhez rögzíteni kell az olvasási időt';
+  @override
   String get featureAboutStatistics =>
       'Elvégzett teendők, naplózott napok, befejezett könyvek, '
       'valamint az idő és a szavak, amelyeket engedsz számolni';

@@ -6434,6 +6434,9 @@ final class CatalanStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done de $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Cal que es registri el temps de lectura';
+  @override
   String get featureAboutStatistics =>
       'Tasques fetes, dies de diari, llibres acabats, i el temps i les '
       'paraules que li deixis comptar';

@@ -121,6 +121,7 @@ final class LibraryConfigRepo {
         ? const ActivityRules()
         : ActivityRules(
             choice: config.activity,
+            goals: config.activityGoals,
             enabled: config.features.isOn(LibraryFeature.statistics),
             dayStartHour: config.journal.dayStartHour,
           );

@@ -6479,6 +6479,9 @@ final class GermanStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done von $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Dafür muss die Lesezeit aufgezeichnet werden';
+  @override
   String get featureAboutStatistics =>
       'Erledigte Aufgaben, Tagebuchtage, beendete Bücher und die Zeit '
       'und Wörter, die du zählen lässt';

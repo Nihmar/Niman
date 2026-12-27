@@ -396,6 +396,9 @@ void main() {
       expect(number('reading', '3 h 10 min'), findsOne);
       expect(number('journal', '1'), findsOne);
       expect(find.text('ACTIVITY · THIS WEEK'), findsOne);
+      // The goals under them, in the two rows it has (#1578).
+      expect(find.byKey(const Key('goal-books')), findsOne);
+      expect(find.byKey(const Key('goal-reading')), findsOne);
 
       // Read somewhere else: no note of the library moved.
       final now = DateTime.now();

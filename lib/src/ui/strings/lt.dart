@@ -6406,6 +6406,8 @@ final class LithuanianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done iš $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Reikia įrašyti skaitymo laiką';
+  @override
   String get featureAboutStatistics =>
       'Atliktos užduotys, dienoraščio dienos, perskaitytos knygos ir '
       'laikas bei žodžiai, kuriuos leidžiate skaičiuoti';

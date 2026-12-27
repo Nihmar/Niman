@@ -15,6 +15,7 @@ import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
+import 'package:niman/src/ui/statistics/activity_goals_view.dart';
 import 'package:niman/src/ui/statistics/record_question.dart';
 import 'package:niman/src/ui/statistics/statistics_bars.dart';
 import 'package:niman/src/ui/statistics/statistics_header.dart';
@@ -231,6 +232,16 @@ final class _StatisticsViewState extends State<StatisticsView> {
                   onNext: period.end.isAfter(today)
                       ? null
                       : () => _show(_span, period.next.start),
+                  onGoals: switch (_activity) {
+                    null => null,
+                    final activity => () => unawaited(
+                      showGoals(
+                        context,
+                        activity: activity,
+                        features: _features.value,
+                      ),
+                    ),
+                  },
                   onRecorded: _activity == null
                       ? null
                       : () => unawaited(_ask()),
@@ -265,6 +276,22 @@ final class _StatisticsViewState extends State<StatisticsView> {
         },
         since: since,
       ),
+      for (final goal in goalsOf(
+        period,
+        rules: _rules,
+        history: history,
+        shown: shown,
+        today: _today,
+      )) ...[
+        const SizedBox(height: 16),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: GoalBar(goal, day: period.start),
+          ),
+        ),
+      ],
       const SizedBox(height: 24),
       if (period.span == StatisticsSpan.year) ...[
         YearCalendar(

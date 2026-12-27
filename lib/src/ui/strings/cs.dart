@@ -6335,6 +6335,8 @@ final class CzechStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done z $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Vyžaduje zaznamenávání času čtení';
+  @override
   String get featureAboutStatistics =>
       'Splněné úkoly, dny v deníku, dočtené knihy a čas a slova, která '
       'necháte počítat';

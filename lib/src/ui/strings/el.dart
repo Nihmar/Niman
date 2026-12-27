@@ -6546,6 +6546,9 @@ final class GreekStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done από $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Χρειάζεται καταγραφή του χρόνου ανάγνωσης';
+  @override
   String get featureAboutStatistics =>
       'Ολοκληρωμένα καθήκοντα, ημέρες ημερολογίου, ολοκληρωμένα '
       'βιβλία, και ο χρόνος και οι λέξεις που επιτρέπετε να μετρά';

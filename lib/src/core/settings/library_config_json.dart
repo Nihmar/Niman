@@ -5,6 +5,7 @@
 library;
 
 import 'package:niman/src/activity/activity_choice.dart';
+import 'package:niman/src/activity/activity_goals.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_config.dart';
@@ -205,6 +206,7 @@ const Set<String> _knownKeys = {
   'featuresReviewed',
   'catalogs',
   'activity',
+  'activityGoals',
   'activityDevice',
   ...JournalSettings.keys,
   ...EpubLook.keys,
@@ -374,6 +376,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     featuresReviewed: _boolOr(json['featuresReviewed'], false),
     catalogs: CatalogList.fromJson(json['catalogs']),
     activity: ActivityChoice.fromJson(json['activity']),
+    activityGoals: ActivityGoals.fromJson(json['activityGoals']),
     activityDevice: switch (json['activityDevice']) {
       final String id when id.isNotEmpty => id,
       _ => null,
@@ -481,6 +484,9 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
   if (!config.catalogs.isEmpty) json['catalogs'] = config.catalogs.toJson();
   // Only once it was asked, and once this device wrote some.
   if (config.activity case final choice?) json['activity'] = choice.toJson();
+  if (!config.activityGoals.isEmpty) {
+    json['activityGoals'] = config.activityGoals.toJson();
+  }
   if (config.activityDevice case final id?) json['activityDevice'] = id;
   // Only once a download has named it, for the same reason.
   if (config.booksFolder.isNotEmpty) json['booksFolder'] = config.booksFolder;

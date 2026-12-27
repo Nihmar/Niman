@@ -6386,6 +6386,9 @@ final class PortugueseStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done de $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Requer o registo do tempo de leitura';
+  @override
   String get featureAboutStatistics =>
       'Tarefas feitas, dias de diário, livros terminados, e o tempo e '
       'as palavras que deixar contar';

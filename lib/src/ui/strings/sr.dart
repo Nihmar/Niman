@@ -6386,6 +6386,9 @@ final class SerbianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done од $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Потребно је бележење времена читања';
+  @override
   String get featureAboutStatistics =>
       'Обављени задаци, дани у дневнику, прочитане књиге, и време и '
       'речи које дозволите да се броје';

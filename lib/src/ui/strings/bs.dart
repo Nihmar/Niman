@@ -6397,6 +6397,9 @@ final class BosnianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done od $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Potrebno je bilježenje vremena čitanja';
+  @override
   String get featureAboutStatistics =>
       'Obavljeni zadaci, dani u dnevniku, pročitane knjige te vrijeme '
       'i riječi koje dopustite brojati';

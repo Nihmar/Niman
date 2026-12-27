@@ -6349,6 +6349,8 @@ final class IcelandicStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done af $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Þarf að skrá lestrartíma';
+  @override
   String get featureAboutStatistics =>
       'Lokin verkefni, dagbókardagar, loknar bækur, og tíminn og orðin '
       'sem þú leyfir því að telja';

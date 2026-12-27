@@ -6384,6 +6384,9 @@ final class MacedonianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done од $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Потребно е запишување на времето на читање';
+  @override
   String get featureAboutStatistics =>
       'Завршени задачи, денови во дневникот, прочитани книги, и '
       'времето и зборовите што ќе дозволите да се бројат';

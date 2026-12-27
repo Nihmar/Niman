@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/activity/activity_choice.dart';
+import 'package:niman/src/activity/activity_goals.dart';
 import 'package:niman/src/activity/activity_totals.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/calendar/calendar_source.dart';
@@ -92,6 +93,7 @@ final class FullHome {
         ActivityKind.values.toSet(),
         now,
       ),
+      goals: const ActivityGoals(books: 20, minutes: 30),
       recorded: {
         DateTime(now.year, now.month, now.day): const ActivityTotals({
           ActivityNumber.read: 190,

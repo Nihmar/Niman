@@ -3026,6 +3026,7 @@ final class AppStrings {
   static String get statisticsReadToday => _s.statisticsReadToday;
   static String statisticsOf(String done, String goal) =>
       _s.statisticsOf(done, goal);
+  static String get statisticsGoalNeedsReading => _s.statisticsGoalNeedsReading;
   static String get featureAboutStatistics => _s.featureAboutStatistics;
   static String get featureOffStatistics => _s.featureOffStatistics;
   static String get settingsWordsStatistics => _s.settingsWordsStatistics;

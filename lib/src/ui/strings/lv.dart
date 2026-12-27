@@ -6296,6 +6296,9 @@ final class LatvianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done no $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Nepieciešama lasīšanas laika reģistrēšana';
+  @override
   String get featureAboutStatistics =>
       'Paveiktie uzdevumi, dienasgrāmatas dienas, izlasītās grāmatas, '
       'kā arī laiks un vārdi, kurus ļaujat skaitīt';

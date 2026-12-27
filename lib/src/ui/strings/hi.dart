@@ -6251,6 +6251,9 @@ final class HindiStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$goal में से $done';
   @override
+  String get statisticsGoalNeedsReading =>
+      'इसके लिए पढ़ने का समय दर्ज होना ज़रूरी है';
+  @override
   String get featureAboutStatistics =>
       'पूरे किए कार्य, डायरी के दिन, पूरी की गई किताबें, और वह समय और '
       'शब्द जिन्हें आप गिनने दें';

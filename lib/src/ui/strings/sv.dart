@@ -6366,6 +6366,8 @@ final class SwedishStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done av $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Kräver att lästiden registreras';
+  @override
   String get featureAboutStatistics =>
       'Utförda uppgifter, dagboksdagar, utlästa böcker, och den tid '
       'och de ord du låter den räkna';

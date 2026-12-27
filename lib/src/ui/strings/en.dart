@@ -6261,6 +6261,8 @@ final class EnglishStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done of $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Needs Reading time to be recorded';
+  @override
   String get featureAboutStatistics =>
       'Tasks done, journal days, books finished, and the time and '
       'words you let it count';

@@ -6367,6 +6367,9 @@ final class BulgarianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done от $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Изисква записване на времето за четене';
+  @override
   String get featureAboutStatistics =>
       'Изпълнени задачи, дни в дневника, прочетени книги, както и '
       'времето и думите, които позволите да се броят';

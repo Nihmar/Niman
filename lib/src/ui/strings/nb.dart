@@ -6317,6 +6317,8 @@ final class NorwegianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done av $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Krever at lesetid registreres';
+  @override
   String get featureAboutStatistics =>
       'Utførte oppgaver, dagbokdager, ferdigleste bøker, og tiden og '
       'ordene du lar den telle';

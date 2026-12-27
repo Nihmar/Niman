@@ -1,6 +1,8 @@
 /// The Home's Activity tile (#1577): the week's tasks, reading and journal
-/// days, a tap opening Statistics.
+/// days, the goals set (#1578) under them, a tap opening Statistics.
 library;
+
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/activity/activity_history.dart';
@@ -16,6 +18,7 @@ import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
 import 'package:niman/src/ui/home/home_tile_loader.dart';
 import 'package:niman/src/ui/home/home_tile_room.dart';
+import 'package:niman/src/ui/statistics/activity_goals_view.dart';
 import 'package:niman/src/ui/statistics/statistics_labels.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -115,18 +118,36 @@ final class _ActivityTileState extends State<ActivityTile> {
     final numbers = three.isEmpty ? shown.take(3) : three;
     // Nothing is, so far: Statistics asks what may be.
     if (numbers.isEmpty) return HomeTileEmpty(AppStrings.statisticsAskTitle);
-    return _Week({
-      for (final statistic in numbers)
-        statistic: history.total(statistic, week.start, week.end),
-    });
+    return _Week(
+      {
+        for (final statistic in numbers)
+          statistic: history.total(statistic, week.start, week.end),
+      },
+      goals: [
+        for (final goal in goalsOf(
+          StatisticsPeriod.of(
+            StatisticsSpan.year,
+            today,
+            firstDayIndex: AppWeekStart.firstDayIndex,
+          ),
+          rules: rules,
+          history: history,
+          shown: shown,
+          today: today,
+        ))
+          GoalBar(goal, day: today),
+      ],
+    );
   }
 }
 
-/// The week's [totals]: side by side, or one a row in a narrow tile.
+/// The week's [totals]: side by side, or one a row in a narrow tile. The
+/// [goals] take the height that is left, as many as it holds whole.
 final class _Week extends StatelessWidget {
-  const new(this.totals);
+  const new(this.totals, {required this.goals});
 
   final Map<Statistic, int> totals;
+  final List<GoalBar> goals;
 
   @override
   Widget build(BuildContext context) {
@@ -150,6 +171,11 @@ final class _Week extends StatelessWidget {
               ),
             ),
         ];
+        final scaler = MediaQuery.textScalerOf(context);
+        final left =
+            box.maxHeight - scaler.scale(wide ? 56 : 26.0 * totals.length);
+        // A goal's words, on two lines in a narrow tile, its bar, and the gap.
+        final room = max(0, left ~/ (scaler.scale(wide ? 18 : 36) + 20));
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -163,6 +189,10 @@ final class _Week extends StatelessWidget {
               )
             else
               ...numbers,
+            for (final goal in goals.take(room)) ...[
+              const SizedBox(height: 12),
+              goal,
+            ],
           ],
         );
       },

@@ -6416,6 +6416,9 @@ final class BasqueStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done / $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Irakurtzeko denbora erregistratzea behar du';
+  @override
   String get featureAboutStatistics =>
       'Egindako zereginak, egunkariko egunak, amaitutako liburuak, eta '
       'zenbatzen uzten dituzun denbora eta hitzak';

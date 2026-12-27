@@ -6463,6 +6463,8 @@ final class PolishStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done z $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Wymaga zapisywania czasu czytania';
+  @override
   String get featureAboutStatistics =>
       'Wykonane zadania, dni w dzienniku, przeczytane książki oraz '
       'czas i słowa, na których liczenie pozwolisz';

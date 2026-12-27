@@ -5670,6 +5670,8 @@ final class ChineseStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done / $goal';
   @override
+  String get statisticsGoalNeedsReading => '需要记录阅读时间';
+  @override
   String get featureAboutStatistics => '完成的任务、写日记的天数、读完的书，以及你允许统计的时间和字词';
   @override
   String get featureOffStatistics => '关闭：没有页面，也不记录任何内容。已记录的内容会保留';

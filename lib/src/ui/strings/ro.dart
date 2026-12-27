@@ -6458,6 +6458,9 @@ final class RomanianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done din $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Necesită înregistrarea timpului de citit';
+  @override
   String get featureAboutStatistics =>
       'Sarcini făcute, zile de jurnal, cărți terminate, plus timpul și '
       'cuvintele pe care îl lași să le numere';

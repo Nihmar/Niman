@@ -6430,6 +6430,9 @@ final class DutchStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done van $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Hiervoor moet de leestijd worden bijgehouden';
+  @override
   String get featureAboutStatistics =>
       'Gedane taken, dagboekdagen, uitgelezen boeken, en de tijd en '
       'woorden die je laat tellen';

@@ -6373,6 +6373,8 @@ final class FinnishStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done / $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Edellyttää lukuajan tallentamista';
+  @override
   String get featureAboutStatistics =>
       'Tehdyt tehtävät, päiväkirjapäivät, luetut kirjat sekä aika ja '
       'sanat, jotka annat laskea';

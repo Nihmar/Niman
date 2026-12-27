@@ -6382,6 +6382,9 @@ final class GalicianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done de $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Precisa que se rexistre o tempo de lectura';
+  @override
   String get featureAboutStatistics =>
       'Tarefas feitas, días de diario, libros rematados, e o tempo e '
       'as palabras que lle deixes contar';

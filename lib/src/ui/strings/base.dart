@@ -3347,6 +3347,7 @@ abstract base class Strings {
   String statisticsBooksIn(String year);
   String get statisticsReadToday;
   String statisticsOf(String done, String goal);
+  String get statisticsGoalNeedsReading;
   String get featureAboutStatistics;
   String get featureOffStatistics;
   String get settingsWordsStatistics;

@@ -6412,6 +6412,8 @@ final class BelarusianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done з $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Патрэбен запіс часу чытання';
+  @override
   String get featureAboutStatistics =>
       'Выкананыя заданні, дні ў дзённіку, прачытаныя кнігі, а таксама '
       'час і словы, якія вы дазволіце лічыць';

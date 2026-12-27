@@ -6265,6 +6265,8 @@ final class EstonianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done / $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Vajab lugemisaja salvestamist';
+  @override
   String get featureAboutStatistics =>
       'Tehtud ülesanded, päevikupäevad, läbi loetud raamatud ning aeg '
       'ja sõnad, mida lubad loendada';

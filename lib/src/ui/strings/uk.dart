@@ -6414,6 +6414,8 @@ final class UkrainianStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done з $goal';
   @override
+  String get statisticsGoalNeedsReading => 'Потрібен запис часу читання';
+  @override
   String get featureAboutStatistics =>
       'Виконані завдання, дні в щоденнику, прочитані книжки, а також '
       'час і слова, які ви дозволите рахувати';

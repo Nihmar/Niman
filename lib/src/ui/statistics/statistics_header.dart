@@ -13,6 +13,7 @@ final class StatisticsHeader extends StatelessWidget {
     required this.onSpan,
     required this.onPrevious,
     required this.onNext,
+    required this.onGoals,
     required this.onRecorded,
     super.key,
   });
@@ -31,6 +32,9 @@ final class StatisticsHeader extends StatelessWidget {
 
   /// Goes to the one after; null when it has not begun.
   final VoidCallback? onNext;
+
+  /// Opens the goals (#1578); null with no library to have them.
+  final VoidCallback? onGoals;
 
   /// Opens the switches of the recording; null with no library to ask.
   final VoidCallback? onRecorded;
@@ -70,6 +74,12 @@ final class StatisticsHeader extends StatelessWidget {
       textAlign: TextAlign.center,
       style: theme.textTheme.titleMedium,
     );
+    final goals = IconButton(
+      key: const Key('statistics-goals'),
+      tooltip: AppStrings.statisticsGoals,
+      onPressed: onGoals,
+      icon: const Icon(Icons.flag_outlined),
+    );
     final recorded = IconButton(
       key: const Key('statistics-recorded'),
       tooltip: AppStrings.statisticsRecorded,
@@ -90,6 +100,7 @@ final class StatisticsHeader extends StatelessWidget {
                   previous,
                   Expanded(child: name),
                   next,
+                  goals,
                   recorded,
                 ],
               ),
@@ -106,6 +117,7 @@ final class StatisticsHeader extends StatelessWidget {
             SizedBox(width: 210, child: name),
             next,
             const SizedBox(width: 8),
+            goals,
             recorded,
           ],
         );

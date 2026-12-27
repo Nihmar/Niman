@@ -6360,6 +6360,9 @@ final class SlovakStrings extends Strings {
   @override
   String statisticsOf(String done, String goal) => '$done z $goal';
   @override
+  String get statisticsGoalNeedsReading =>
+      'Vyžaduje zaznamenávanie času čítania';
+  @override
   String get featureAboutStatistics =>
       'Splnené úlohy, dni v denníku, dočítané knihy a čas a slová, '
       'ktoré necháte počítať';
