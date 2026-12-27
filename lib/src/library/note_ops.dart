@@ -469,6 +469,7 @@ final class NoteOps implements NoteOperations {
   Future<Note> rename(
     String path,
     String newName, {
+    bool asIs = false,
     LinkUpdateConfirm? confirmLinks,
     void Function()? onLinksRewritten,
     LinkRewriteProgress? onLinksProgress,
@@ -477,7 +478,7 @@ final class NoteOps implements NoteOperations {
   }) async {
     final done = await _released(
       path,
-      () => _renamer.rename(path, newName, flushOpen, taskLinks),
+      () => _renamer.rename(path, newName, flushOpen, taskLinks, asIs: asIs),
     );
     _links.ask(done, confirmLinks, onLinksRewritten, onLinksProgress);
     return done.row;
@@ -509,6 +510,7 @@ final class NoteOps implements NoteOperations {
   /// The question about the links [rename] and [move] left, still open or
   /// answered and carried out (#859); completes without error whatever
   /// became of it. What a test awaits to see the links rewritten.
+  @override
   Future<void> get linkQuestion => _links.settled;
 
   /// Reads the notes, whole or the parts a panel or a card shows.

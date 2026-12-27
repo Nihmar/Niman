@@ -32,6 +32,7 @@ import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/opds/catalog/catalog_list.dart';
+import 'package:niman/src/rename/rename_recipe.dart';
 import 'package:niman/src/search/saved_search.dart';
 
 export 'package:niman/src/core/settings/library_config_store.dart';
@@ -95,6 +96,7 @@ final class LibraryConfig {
     this.treeSort = TreeSort.nameAsc,
     this.todoCollapsedSections = defaultTodoCollapsedSections,
     this.savedSearches = const <SavedSearch>[],
+    this.renameRecipes = const <RenameRecipe>[],
     this.recentSearches = const <String>[],
     this.treeView = TreeView.list,
     this.attachmentsView = TreeView.list,
@@ -299,6 +301,9 @@ final class LibraryConfig {
   /// travel with the folder and the sync.
   final List<SavedSearch> savedSearches;
 
+  /// The recipes of rename rules (`renameRecipes`).
+  final List<RenameRecipe> renameRecipes;
+
   /// The searches last meant on this device (#1462), newest first, at most
   /// `recentSearchLimit` of them ([deviceKeys]): what one device looked for
   /// is not a fact about the library.
@@ -502,6 +507,7 @@ final class LibraryConfig {
     TreeSort? treeSort,
     Set<String>? todoCollapsedSections,
     List<SavedSearch>? savedSearches,
+    List<RenameRecipe>? renameRecipes,
     List<String>? recentSearches,
     TreeView? treeView,
     TreeView? attachmentsView,
@@ -579,6 +585,7 @@ final class LibraryConfig {
       todoCollapsedSections:
           todoCollapsedSections ?? this.todoCollapsedSections,
       savedSearches: savedSearches ?? this.savedSearches,
+      renameRecipes: renameRecipes ?? this.renameRecipes,
       recentSearches: recentSearches ?? this.recentSearches,
       treeView: treeView ?? this.treeView,
       attachmentsView: attachmentsView ?? this.attachmentsView,
@@ -758,6 +765,7 @@ final class LibraryConfig {
         todoCollapsedSections.length == other.todoCollapsedSections.length &&
         todoCollapsedSections.containsAll(other.todoCollapsedSections) &&
         listEquals(savedSearches, other.savedSearches) &&
+        listEquals(renameRecipes, other.renameRecipes) &&
         jsonDeepEquals(recentSearches, other.recentSearches) &&
         treeView == other.treeView &&
         attachmentsView == other.attachmentsView &&

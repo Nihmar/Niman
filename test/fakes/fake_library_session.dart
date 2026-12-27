@@ -27,6 +27,7 @@ import 'package:niman/src/core/week_start.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_scan.dart';
+import 'package:niman/src/db/rename_dao.dart';
 import 'package:niman/src/editor/markdown_format.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/editor/word_count_index.dart';
@@ -65,6 +66,8 @@ import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
+import 'package:niman/src/rename/rename_file.dart';
+import 'package:niman/src/rename/rename_recipe.dart';
 import 'package:niman/src/search/books/book_store.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/saved_search.dart';
@@ -779,6 +782,16 @@ final class FakeLibrarySession
   Future<void> setTodoCollapsedSections(Set<String> ids) async {
     if (failTodoCollapsedWrite) throw StateError('sections were not saved');
     _config = _config.copyWith(todoCollapsedSections: {...ids});
+  }
+
+  @override
+  Future<List<RenameRecipe>> get renameRecipes async => _config.renameRecipes;
+
+  @override
+  Future<void> editRenameRecipes(
+    List<RenameRecipe> Function(List<RenameRecipe> recipes) change,
+  ) async {
+    _config = _config.copyWith(renameRecipes: change(_config.renameRecipes));
   }
 
   @override
@@ -2145,26 +2158,72 @@ final class FakeLibrarySession
     return _noteAt(path);
   }
 
+  /// Completed: the fake rewrites no link.
+  @override
+  Future<void> get linkQuestion => Future<void>.value();
+
+  /// The paths [rename] fails on.
+  final Set<String> failRenames = {};
+
+  /// Holds each [rename] until the gate completes.
+  Completer<void>? renameGate;
+
+  /// How many notes link to the one at a path, as [toRename] says it.
+  final Map<String, int> linksTo = {};
+
+  @override
+  Future<RenameFiles> toRename(Iterable<String> paths) async {
+    final rows = (await byPaths(paths)).values.toList()
+      ..sort((a, b) => a.path.compareTo(b.path));
+    final wanted = paths.toSet();
+    return (
+      files: [
+        for (final row in rows)
+          RenameFile(
+            row.path,
+            isDir: row.isDir,
+            date: row.date,
+            links: linksTo[row.path] ?? 0,
+          ),
+      ],
+      others: {
+        for (final row in rows)
+          parentOf(row.path): {
+            for (final other in _rows)
+              if (!other.trashed &&
+                  parentOf(other.path) == parentOf(row.path) &&
+                  !wanted.contains(other.path))
+                p.posix.basename(other.path),
+          },
+      },
+    );
+  }
+
   @override
   Future<Note> rename(
     String path,
     String newName, {
+    bool asIs = false,
     LinkUpdateConfirm? confirmLinks,
     void Function()? onLinksRewritten,
     LinkRewriteProgress? onLinksProgress,
     FlushOpenNotes? flushOpen,
     TaskLinkRewrites? taskLinks,
   }) async {
+    await renameGate?.future;
+    if (failRenames.contains(path)) throw StateError('"$path" is held');
     final row = _requireRow(path);
     final parent = parentOf(path);
     var base = newName;
     if (base.endsWith('.md')) {
       base = base.substring(0, base.length - 3);
     }
-    final clean = sanitizeName(
-      base,
-      fallback: row.isDir ? defaultFolderName : defaultNoteName,
-    );
+    final clean = asIs
+        ? base
+        : sanitizeName(
+            base,
+            fallback: row.isDir ? defaultFolderName : defaultNoteName,
+          );
     final target = _uniqueInParent(
       parent,
       clean,

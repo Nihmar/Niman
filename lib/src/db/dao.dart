@@ -6,6 +6,7 @@ import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/referrer_dao.dart';
+import 'package:niman/src/db/rename_dao.dart';
 import 'package:niman/src/db/tree_pager.dart';
 
 /// Paths per `WHERE path IN (…)` statement: SQLite binds 999 variables by
@@ -26,6 +27,9 @@ final class NoteDao {
 
   /// Who links to a note: the reverse lookups over the link edges.
   late final ReferrerDao referrers = ReferrerDao(_db);
+
+  /// What a rename by rules needs to know of the files.
+  late final RenameDao renames = RenameDao(_db, this);
 
   /// Rows directly under the library root (parent id 0), directories first.
   Future<List<Note>> topLevel() {

@@ -106,16 +106,22 @@ abstract interface class NoteOperations {
   /// edits right before each is rewritten, so an autosave cannot write the
   /// old links back over the rewrite (#913); [taskLinks] plans the rewrite of
   /// the links in the tasks that goes with the notes' (#1152), and with no
-  /// seam the tasks are left as written.
+  /// seam the tasks are left as written. [asIs] takes [newName] to the letter
+  /// instead of making a good name of it: one the entry had, given back.
   Future<Note> rename(
     String path,
     String newName, {
+    bool asIs = false,
     LinkUpdateConfirm? confirmLinks,
     void Function()? onLinksRewritten,
     LinkRewriteProgress? onLinksProgress,
     FlushOpenNotes? flushOpen,
     TaskLinkRewrites? taskLinks,
   });
+
+  /// Completes once the rewrites of links [rename] and [move] left are done,
+  /// their question answered; never with an error.
+  Future<void> get linkQuestion;
 
   /// Copies the file at [path] beside itself, under a unique name
   /// (`note.md` → `note_1.md`), and returns the new row (#1100).

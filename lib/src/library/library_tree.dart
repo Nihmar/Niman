@@ -1,5 +1,6 @@
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/db/rename_dao.dart';
 
 /// The open library's tree as the index holds it (#1258): the rows of a
 /// folder, a page of them, where a row sorts, and the folders.
@@ -73,4 +74,8 @@ abstract interface class LibraryTree {
   /// the index does not hold is absent from the map. One query per batch of
   /// paths instead of one per path, so marking thousands of rows stays fast.
   Future<Map<String, Note>> byPaths(Iterable<String> paths);
+
+  /// The entries at [paths] as a rename by rules needs them: by folder and
+  /// then by name, which is the order they are numbered in.
+  Future<RenameFiles> toRename(Iterable<String> paths);
 }

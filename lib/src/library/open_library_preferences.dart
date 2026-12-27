@@ -16,6 +16,7 @@ import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/open_library_settings.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
+import 'package:niman/src/rename/rename_recipe.dart';
 import 'package:niman/src/search/saved_search.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 
@@ -287,6 +288,16 @@ final class OpenLibraryPreferences implements LibraryPreferences {
   Future<void> setTodoCollapsedSections(Set<String> ids) async {
     await _settings.edit((c) => c.copyWith(todoCollapsedSections: {...ids}));
   }
+
+  @override
+  Future<List<RenameRecipe>> get renameRecipes async =>
+      (await _settings.config).renameRecipes;
+
+  @override
+  Future<void> editRenameRecipes(
+    List<RenameRecipe> Function(List<RenameRecipe> recipes) change,
+  ) =>
+      _settings.edit((c) => c.copyWith(renameRecipes: change(c.renameRecipes)));
 
   @override
   Future<List<SavedSearch>> get savedSearches async =>
