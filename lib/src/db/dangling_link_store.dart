@@ -157,30 +157,25 @@ final class DanglingLinkStore {
 
   /// Forgets the waiting links of note [noteId]: it is indexed again, which
   /// writes the ones it holds now.
-  Future<void> forget(int noteId) async {
-    await (_db.delete(
-      _db.danglingLinks,
-    )..where((l) => l.noteId.equals(noteId))).go();
-  }
+  void forget(Batch batch, int noteId) =>
+      batch.deleteWhere(_db.danglingLinks, (l) => l.noteId.equals(noteId));
 
-  /// Keeps [links] as waiting, each under the stems a note must carry to
-  /// answer it. A link no note can answer is not kept.
-  Future<void> keep(Iterable<WaitingLink> links) async {
-    final rows = <DanglingLinksCompanion>[
-      for (final link in links)
-        for (final stem in _stemsOf(link))
-          DanglingLinksCompanion.insert(
-            noteId: link.noteId,
-            stem: stem,
-            target: link.query.target,
-            kind: link.kind.name,
-            found: link.found,
-          ),
-    ];
-    if (rows.isEmpty) return;
-    await _db.batch((batch) {
-      batch.insertAll(_db.danglingLinks, rows, mode: InsertMode.insertOrIgnore);
-    });
+  /// Keeps [link] as waiting, under each stem a note must carry to answer it.
+  /// A link no note can answer is not kept.
+  void keep(Batch batch, WaitingLink link) {
+    for (final stem in _stemsOf(link)) {
+      batch.insert(
+        _db.danglingLinks,
+        DanglingLinksCompanion.insert(
+          noteId: link.noteId,
+          stem: stem,
+          target: link.query.target,
+          kind: link.kind.name,
+          found: link.found,
+        ),
+        mode: InsertMode.insertOrIgnore,
+      );
+    }
   }
 
   static Set<String> _stemsOf(WaitingLink link) {

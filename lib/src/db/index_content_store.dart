@@ -91,28 +91,50 @@ final class IndexContentStore {
   /// keeps its id, so `[[nickname]]` must keep resolving (#352). Deleting
   /// them here dropped every alias of a renamed note — the rename-pair path
   /// skips the content pass, so nothing rewrote them.
-  ///
-  /// [stays] says the file is where it was, and only read again: no path of a
-  /// whiteboard names another file for it (#1612).
   Future<void> replaceFileStems(
     int noteId,
     String name, {
     bool isDir = false,
-    bool stays = false,
-  }) async {
-    await (_db.delete(
+  }) => _db.batch((batch) {
+    batch.deleteWhere(
       _db.noteStems,
-    )..where((s) => s.noteId.equals(noteId) & s.source.equals('file'))).go();
+      (s) => s.noteId.equals(noteId) & s.source.equals('file'),
+    );
+    final stem = _addFileStem(batch, noteId, name, isDir: isDir);
+    if (stem != null) dangling.came(stem);
+  });
+
+  /// Adds the file stems of the rows just made for [files], which have none.
+  Future<void> addFileStems(List<({int id, String name})> files) async {
+    for (var at = 0; at < files.length; at += _stemChunk) {
+      await _db.batch((batch) {
+        for (final file in files.skip(at).take(_stemChunk)) {
+          final stem = _addFileStem(batch, file.id, file.name);
+          if (stem != null) dangling.came(stem);
+        }
+      });
+    }
+  }
+
+  /// How many stems go to the database in one message.
+  static const _stemChunk = 500;
+
+  /// Adds the file stem of note [noteId] unless it is there; answers it.
+  String? _addFileStem(
+    Batch batch,
+    int noteId,
+    String name, {
+    bool isDir = false,
+  }) {
     final stem = _stemFor(name, isDir);
-    if (stem == null) return;
-    await _db
-        .into(_db.noteStems)
-        .insert(
-          NoteStemsCompanion.insert(stem: stem, noteId: noteId, source: 'file'),
-          mode: InsertMode.insertOrIgnore,
-        );
+    if (stem == null) return null;
+    batch.insert(
+      _db.noteStems,
+      NoteStemsCompanion.insert(stem: stem, noteId: noteId, source: 'file'),
+      mode: InsertMode.insertOrIgnore,
+    );
     dangling.appeared(stem);
-    if (!stays) dangling.came(stem);
+    return stem;
   }
 
   /// Deletes the row at [path] and all under it ([NoteDao.deleteSubtree]),
@@ -295,11 +317,12 @@ final class IndexContentStore {
     // again, and only those notes (the cost is the move's, not the
     // library's).
     final moved = <(Note, NoteContent)>[];
+    final rows = await _dao.byPaths(contents.keys);
     for (final c in contents.values) {
       if (!isNoteFile(p.basename(c.rel))) continue;
       final isPaired = paired.contains(c.rel);
       if (isPaired && !_anyDependsOnLocation(c)) continue;
-      if (await _dao.find(c.rel) case final Note row) {
+      if (rows[c.rel] case final row?) {
         (isPaired ? moved : items).add((row, c));
       }
     }
@@ -347,7 +370,9 @@ final class IndexContentStore {
           : moved.length;
       await _db.transaction(() async {
         for (final (row, c) in moved.sublist(i, end)) {
-          await _writeLinks(row, c, edges, pendingLink);
+          await _db.batch(
+            (batch) => _writeLinks(batch, row, c, edges, pendingLink),
+          );
         }
       });
       if (end < moved.length) await Future<void>.delayed(Duration.zero);
@@ -406,62 +431,75 @@ final class IndexContentStore {
   /// FTS (its five columns), file + alias stems, tags, and the resolved
   /// link edges from the batched resolution map (or the caller's pending
   /// sink, when it defers them).
+  ///
+  /// One message to the database's isolate, not one for each of the some
+  /// thirty statements: the messages were a third of a first scan.
   Future<void> _writeContentRow(
     Note row,
     NoteContent c,
     LinkEdges edges,
     void Function(QueuedLink link)? pendingLink,
   ) async {
-    await _writeWords(row.id, c.columns);
-    // The file stem (and the alias stems) are content-derived too: a
-    // v7-era restore has no stems at all, so the content pass rebuilds
-    // them instead of relying on the insert path alone.
-    await replaceFileStems(row.id, row.name, stays: true);
-    await _writeAliasStems(row.id, c);
-    await _writeTags(
-      row.id,
-      frontmatter: c.frontmatterTags,
-      inline: c.inlineTags,
-    );
-    await _writeAnchors(row.id, c);
-    await writeFields(
-      row.id,
-      fields: c.fields,
-      date: c.date,
-      pinned: c.pinned,
-      words: Value(c.words),
-      openTasks: Value(c.openTasks),
-    );
-    await _writeLinks(row, c, edges, pendingLink);
+    await _db.batch((batch) {
+      _writeWords(batch, row.id, c.columns);
+      // The file stem (and the alias stems) are content-derived too: a
+      // v7-era restore has no stems at all, so the content pass adds the
+      // one that is missing instead of relying on the insert path alone. The
+      // file is where it was, and only read again: no path of a whiteboard
+      // names another file for it (#1612).
+      _addFileStem(batch, row.id, row.name);
+      _writeAliasStems(batch, row.id, c);
+      _writeTags(
+        batch,
+        row.id,
+        frontmatter: c.frontmatterTags,
+        inline: c.inlineTags,
+      );
+      _writeAnchors(batch, row.id, c);
+      _writeFields(
+        batch,
+        row.id,
+        fields: c.fields,
+        date: c.date,
+        pinned: c.pinned,
+        words: Value(c.words),
+        openTasks: Value(c.openTasks),
+      );
+      _writeLinks(batch, row, c, edges, pendingLink);
+    });
+    await _noteStale(row.id, c.columns);
   }
 
   /// Rewrites the rows of note [noteId] in the word index and in the stem table
   /// to [columns] (null leaves them deleted).
-  Future<void> _writeWords(int noteId, IndexColumns? columns) async {
-    await _db.customStatement(
-      'DELETE FROM notes_fts WHERE rowid = ?',
-      <Object?>[noteId],
-    );
-    if (columns == null) {
-      await _db.customStatement(
-        'DELETE FROM stems_fts WHERE rowid = ?',
-        <Object?>[noteId],
+  void _writeWords(Batch batch, int noteId, IndexColumns? columns) {
+    batch.customStatement('DELETE FROM notes_fts WHERE rowid = ?', [noteId]);
+    if (columns != null) {
+      batch.customStatement(
+        'INSERT INTO notes_fts (rowid, ${notesFtsColumns.join(', ')}) '
+        'VALUES (?, ?, ?, ?, ?, ?)',
+        <Object?>[
+          noteId,
+          columns.title,
+          columns.aliases,
+          columns.headings,
+          columns.tags,
+          columns.body,
+        ],
       );
-      return;
     }
-    await _db.customStatement(
-      'INSERT INTO notes_fts (rowid, ${notesFtsColumns.join(', ')}) '
-      'VALUES (?, ?, ?, ?, ?, ?)',
-      <Object?>[
-        noteId,
-        columns.title,
-        columns.aliases,
-        columns.headings,
-        columns.tags,
-        columns.body,
-      ],
+    _writeStems(batch, noteId, columns);
+  }
+
+  void _writeStems(Batch batch, int noteId, IndexColumns? columns) {
+    batch.customStatement('DELETE FROM stems_fts WHERE rowid = ?', [noteId]);
+    final stems = columns?.stems;
+    if (stems == null) return;
+    batch.customStatement(
+      'INSERT INTO stems_fts (rowid, ${stemsFtsColumns.join(', ')}) '
+      'VALUES (?, ?, ?, ?)',
+      <Object?>[noteId, stems.title, stems.headings, stems.body],
     );
-    await writeStems(noteId, columns);
   }
 
   /// Rewrites the row of note [noteId] in the stem table to the stems of
@@ -471,21 +509,13 @@ final class IndexContentStore {
   /// read with: written all the same, and recorded as stale so that the pass
   /// that makes the stems again makes this note's too.
   Future<void> writeStems(int noteId, IndexColumns columns) async {
-    await _db.customStatement(
-      'DELETE FROM stems_fts WHERE rowid = ?',
-      <Object?>[noteId],
-    );
-    final stems = columns.stems;
-    if (stems != null) {
-      await _db.customStatement(
-        'INSERT INTO stems_fts (rowid, ${stemsFtsColumns.join(', ')}) '
-        'VALUES (?, ?, ?, ?)',
-        <Object?>[noteId, stems.title, stems.headings, stems.body],
-      );
-    }
-    if (columns.signature != _signature) {
-      await stemState.stale(noteId, _signature);
-    }
+    await _db.batch((batch) => _writeStems(batch, noteId, columns));
+    await _noteStale(noteId, columns);
+  }
+
+  Future<void> _noteStale(int noteId, IndexColumns columns) async {
+    if (columns.signature == _signature) return;
+    await stemState.stale(noteId, _signature);
   }
 
   /// Rewrites the heading and block-id rows of note [noteId] to match [c]
@@ -495,45 +525,39 @@ final class IndexContentStore {
   /// joined by line breaks, `blocks` as each id and its first words), so a
   /// search names the notes to read the rows of: an indexed lookup however
   /// many notes the library has.
-  Future<void> _writeAnchors(int noteId, NoteContent c) async {
-    await (_db.delete(
-      _db.noteHeadings,
-    )..where((h) => h.noteId.equals(noteId))).go();
-    await (_db.delete(
-      _db.noteBlocks,
-    )..where((b) => b.noteId.equals(noteId))).go();
-    await _db.customStatement(
-      'DELETE FROM note_anchors_fts WHERE rowid = ?',
-      <Object?>[noteId],
-    );
+  void _writeAnchors(Batch batch, int noteId, NoteContent c) {
+    batch
+      ..deleteWhere(_db.noteHeadings, (h) => h.noteId.equals(noteId))
+      ..deleteWhere(_db.noteBlocks, (b) => b.noteId.equals(noteId))
+      ..customStatement('DELETE FROM note_anchors_fts WHERE rowid = ?', [
+        noteId,
+      ]);
     if (c.headings.isEmpty && c.blocks.isEmpty) return;
-    await _db.batch((batch) {
-      for (final heading in c.headings) {
-        batch.insert(
-          _db.noteHeadings,
-          NoteHeadingsCompanion.insert(
-            noteId: noteId,
-            line: heading.line,
-            level: heading.level,
-            heading: heading.text,
-          ),
-          mode: InsertMode.insertOrIgnore,
-        );
-      }
-      for (final block in c.blocks) {
-        batch.insert(
-          _db.noteBlocks,
-          NoteBlocksCompanion.insert(
-            noteId: noteId,
-            blockId: block.id,
-            line: block.line,
-            excerpt: block.excerpt,
-          ),
-          mode: InsertMode.insertOrIgnore,
-        );
-      }
-    });
-    await _db.customStatement(
+    for (final heading in c.headings) {
+      batch.insert(
+        _db.noteHeadings,
+        NoteHeadingsCompanion.insert(
+          noteId: noteId,
+          line: heading.line,
+          level: heading.level,
+          heading: heading.text,
+        ),
+        mode: InsertMode.insertOrIgnore,
+      );
+    }
+    for (final block in c.blocks) {
+      batch.insert(
+        _db.noteBlocks,
+        NoteBlocksCompanion.insert(
+          noteId: noteId,
+          blockId: block.id,
+          line: block.line,
+          excerpt: block.excerpt,
+        ),
+        mode: InsertMode.insertOrIgnore,
+      );
+    }
+    batch.customStatement(
       'INSERT INTO note_anchors_fts (rowid, headings, blocks) '
       'VALUES (?, ?, ?)',
       <Object?>[
@@ -553,116 +577,106 @@ final class IndexContentStore {
   /// what a `key = value` filter reads. A note whose block was removed —
   /// or never parsed — writes them back as null/false, so a title that is
   /// gone stops overriding the filename.
-  ///
+  Future<void> writeFields(
+    int noteId, {
+    required Map<String, List<String>> fields,
+    required DateTime? date,
+    required bool pinned,
+  }) => _db.batch(
+    (batch) =>
+        _writeFields(batch, noteId, fields: fields, date: date, pinned: pinned),
+  );
+
   /// [words] and [openTasks] are what the note's text counts, left as they are
   /// by a write that has read the frontmatter alone.
-  Future<void> writeFields(
+  void _writeFields(
+    Batch batch,
     int noteId, {
     required Map<String, List<String>> fields,
     required DateTime? date,
     required bool pinned,
     Value<int?> words = const Value.absent(),
     Value<int?> openTasks = const Value.absent(),
-  }) async {
-    await (_db.update(_db.notes)..where((t) => t.id.equals(noteId))).write(
-      NotesCompanion(
-        title: Value(fields['title']?.first),
-        date: Value(date),
-        pinned: Value(pinned),
-        words: words,
-        openTasks: openTasks,
-      ),
-    );
-    await (_db.delete(
-      _db.frontmatterFields,
-    )..where((f) => f.noteId.equals(noteId))).go();
-    if (fields.isEmpty) return;
-    await _db.batch((batch) {
-      for (final entry in fields.entries) {
-        for (final value in entry.value) {
-          batch.insert(
-            _db.frontmatterFields,
-            FrontmatterFieldsCompanion.insert(
-              noteId: noteId,
-              key: entry.key,
-              value: value,
-              number: Value(fieldNumber(value)),
-              day: Value(fieldDay(value)),
-            ),
-            mode: InsertMode.insertOrIgnore,
-          );
-        }
+  }) {
+    batch
+      ..update(
+        _db.notes,
+        NotesCompanion(
+          title: Value(fields['title']?.first),
+          date: Value(date),
+          pinned: Value(pinned),
+          words: words,
+          openTasks: openTasks,
+        ),
+        where: (t) => t.id.equals(noteId),
+      )
+      ..deleteWhere(_db.frontmatterFields, (f) => f.noteId.equals(noteId));
+    for (final entry in fields.entries) {
+      for (final value in entry.value) {
+        batch.insert(
+          _db.frontmatterFields,
+          FrontmatterFieldsCompanion.insert(
+            noteId: noteId,
+            key: entry.key,
+            value: value,
+            number: Value(fieldNumber(value)),
+            day: Value(fieldDay(value)),
+          ),
+          mode: InsertMode.insertOrIgnore,
+        );
       }
-    });
+    }
   }
 
   /// Rewrites the `note_stems` alias rows (source `alias`) of note
   /// [noteId] to match [c]'s frontmatter aliases — the same index the
   /// resolver reads, so `[[alias]]` resolves by alias from M3 on.
-  Future<void> _writeAliasStems(int noteId, NoteContent c) async {
-    await (_db.delete(
+  void _writeAliasStems(Batch batch, int noteId, NoteContent c) {
+    batch.deleteWhere(
       _db.noteStems,
-    )..where((s) => s.noteId.equals(noteId) & s.source.equals('alias'))).go();
+      (s) => s.noteId.equals(noteId) & s.source.equals('alias'),
+    );
     for (final alias in c.aliases) {
-      await _db
-          .into(_db.noteStems)
-          .insert(
-            NoteStemsCompanion.insert(
-              stem: alias.toLowerCase(),
-              noteId: noteId,
-              source: 'alias',
-            ),
-            mode: InsertMode.insertOrIgnore,
-          );
-      dangling.appeared(alias.toLowerCase());
+      final stem = alias.toLowerCase();
+      batch.insert(
+        _db.noteStems,
+        NoteStemsCompanion.insert(stem: stem, noteId: noteId, source: 'alias'),
+        mode: InsertMode.insertOrIgnore,
+      );
+      dangling.appeared(stem);
     }
   }
 
   /// Rewrites the `note_tags` rows (and the `tags` table) of note
   /// [noteId] to match its [frontmatter] and [inline] tags.
-  Future<void> _writeTags(
+  void _writeTags(
+    Batch batch,
     int noteId, {
     required Iterable<String> inline,
     Iterable<String> frontmatter = const [],
-  }) async {
-    await (_db.delete(
-      _db.noteTags,
-    )..where((t) => t.noteId.equals(noteId))).go();
-    for (final tag in frontmatter) {
-      await _db
-          .into(_db.tags)
-          .insert(
+  }) {
+    batch.deleteWhere(_db.noteTags, (t) => t.noteId.equals(noteId));
+    for (final (tags, isFrontmatter) in [
+      (frontmatter, true),
+      (inline, false),
+    ]) {
+      for (final tag in tags) {
+        batch
+          ..insert(
+            _db.tags,
             TagsCompanion.insert(name: tag),
             mode: InsertMode.insertOrIgnore,
-          );
-      await _db
-          .into(_db.noteTags)
-          .insert(
+          )
+          ..insert(
+            _db.noteTags,
             NoteTagsCompanion.insert(
               tag: tag,
               noteId: noteId,
-              isFrontmatter: true,
+              isFrontmatter: isFrontmatter,
             ),
             mode: InsertMode.insertOrIgnore,
           );
-    }
-    for (final tag in inline) {
-      await _db
-          .into(_db.tags)
-          .insert(
-            TagsCompanion.insert(name: tag),
-            mode: InsertMode.insertOrIgnore,
-          );
-      await _db
-          .into(_db.noteTags)
-          .insert(
-            NoteTagsCompanion.insert(
-              tag: tag,
-              noteId: noteId,
-              isFrontmatter: false,
-            ),
-            mode: InsertMode.insertOrIgnore,
-          );
+      }
     }
   }
 
@@ -678,12 +692,19 @@ final class IndexContentStore {
   /// tree it has finished building. Either way the note's queued edges are
   /// dropped too — a leftover from a scan that never finished would
   /// resolve against content the note no longer has.
-  Future<void> _writeLinks(
+  void _writeLinks(
+    Batch batch,
     Note note,
     NoteContent c,
     LinkEdges edges,
     void Function(QueuedLink link)? pendingLink,
-  ) => _writeLinkQueries(note, _queriesOf(c, note.path), edges, pendingLink);
+  ) => _writeLinkQueries(
+    batch,
+    note,
+    _queriesOf(c, note.path),
+    edges,
+    pendingLink,
+  );
 
   /// Writes the rows of the whiteboard at [note]: the edges of its file cards,
   /// of its group backgrounds and of the links of its text cards (#1612), and
@@ -695,57 +716,54 @@ final class IndexContentStore {
   }) async {
     final asked = [for (final link in content.links) (link.query, link.kind)];
     final edges = await LinkEdges.of(LinkResolver(_db), asked, root: root);
+    final columns = content.columns;
     await _db.transaction(() async {
-      await _writeWords(note.id, content.columns);
-      await _writeTags(note.id, inline: content.tags);
-      await (_db.update(_db.notes)..where((t) => t.id.equals(note.id))).write(
-        NotesCompanion(openTasks: Value(content.openTasks)),
-      );
-      await _writeLinkQueries(note, asked, edges, null);
+      await _db.batch((batch) {
+        _writeWords(batch, note.id, columns);
+        _writeTags(batch, note.id, inline: content.tags);
+        batch.update(
+          _db.notes,
+          NotesCompanion(openTasks: Value(content.openTasks)),
+          where: (t) => t.id.equals(note.id),
+        );
+        _writeLinkQueries(batch, note, asked, edges, null);
+      });
+      if (columns != null) await _noteStale(note.id, columns);
     });
   }
 
-  Future<void> _writeLinkQueries(
+  void _writeLinkQueries(
+    Batch batch,
     Note note,
     Iterable<(LinkQuery, LinkKind)> queries,
     LinkEdges edges,
     void Function(QueuedLink link)? pendingLink,
-  ) async {
+  ) {
     final noteId = note.id;
-    await (_db.delete(
-      _db.noteLinks,
-    )..where((l) => l.fromNote.equals(noteId))).go();
-    await (_db.delete(
-      _db.pendingLinks,
-    )..where((l) => l.noteId.equals(noteId))).go();
-    await dangling.forget(noteId);
-    final pending = <QueuedLink>[];
-    final waiting = <WaitingLink>[];
-    await _db.batch((batch) {
-      for (final (query, kind) in queries) {
-        if (pendingLink != null) {
-          pending.add((fromNote: noteId, target: query.target, kind: kind));
-          continue;
-        }
-        final waits = edges.waiting(query, kind, fromNote: noteId);
-        if (waits != null) waiting.add(waits);
-        final target = edges.target(query, kind, fromNote: noteId);
-        if (target == null) continue;
-        batch.insert(
-          _db.noteLinks,
-          NoteLinksCompanion.insert(
-            fromNote: noteId,
-            toNote: target.id,
-            kind: kind.name,
-          ),
-          mode: InsertMode.insertOrIgnore,
-        );
+    batch
+      ..deleteWhere(_db.noteLinks, (l) => l.fromNote.equals(noteId))
+      ..deleteWhere(_db.pendingLinks, (l) => l.noteId.equals(noteId));
+    dangling.forget(batch, noteId);
+    for (final (query, kind) in queries) {
+      if (pendingLink != null) {
+        pendingLink((fromNote: noteId, target: query.target, kind: kind));
+        continue;
       }
-    });
-    // A dead link is an edge once its target is made (#974), and a use of a
-    // file is one again when the file comes back (#1579).
-    await dangling.keep(waiting);
-    if (pendingLink == null) return;
-    pending.forEach(pendingLink);
+      // A dead link is an edge once its target is made (#974), and a use of a
+      // file is one again when the file comes back (#1579).
+      final waits = edges.waiting(query, kind, fromNote: noteId);
+      if (waits != null) dangling.keep(batch, waits);
+      final target = edges.target(query, kind, fromNote: noteId);
+      if (target == null) continue;
+      batch.insert(
+        _db.noteLinks,
+        NoteLinksCompanion.insert(
+          fromNote: noteId,
+          toNote: target.id,
+          kind: kind.name,
+        ),
+        mode: InsertMode.insertOrIgnore,
+      );
+    }
   }
 }
