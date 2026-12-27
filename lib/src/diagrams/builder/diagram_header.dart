@@ -1,8 +1,8 @@
 /// A cheap look at a fence's first line, to offer the builder (#1415).
 library;
 
-/// Whether [source], a `mermaid` fence's content, starts as a pie chart, a
-/// flowchart or a sequence diagram: the three kinds with a builder.
+/// Whether [source], a `mermaid` fence's content, starts as one of the kinds
+/// with a builder.
 ///
 /// Reads the first word of the first line that has one and nothing else —
 /// the diagram view asks on every build. Whether the builder can then hold
@@ -18,7 +18,7 @@ bool sourceHasBuilder(String source) {
   }
   if (end == at) return false;
   return switch (source.substring(at, end).toLowerCase()) {
-    'pie' || 'flowchart' || 'graph' || 'sequencediagram' => true,
+    'pie' || 'flowchart' || 'graph' || 'sequencediagram' || 'mindmap' => true,
     _ => false,
   };
 }

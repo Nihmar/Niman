@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/rows_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_rows.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
@@ -20,6 +21,17 @@ RowMoves rowMoves(
   int index,
 ) {
   final draft = controller.draft;
+  if (draft is RowsDraft) {
+    VoidCallback? step({required bool after}) {
+      final next = draft.stepRow(index, after: after);
+      if (next == draft) return null;
+      return () => controller
+        ..select(part)
+        ..update(next, reveal: true);
+    }
+
+    return (up: step(after: false), down: step(after: true));
+  }
   final (count, moved) = switch (draft) {
     FlowchartDraft() when part is DraftBox => (
       draft.steps.length,

@@ -7760,6 +7760,133 @@ final class UkrainianStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Нова кругова діаграма';
   @override
+  String get diagramBuilderTitleMindMap => 'Нова карта думок';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Редагувати карту думок';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Карта думок. Теми: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Додати тему під цією';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Додати тему поруч із цією';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Видалити цю тему?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Разом із нею видаляються й теми під нею: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Без контуру';
+  @override
+  String get diagramBuilderShapeCloud => 'Хмара';
+  @override
+  String get diagramBuilderShapeBang => 'Спалах';
+  @override
+  String get diagramBuilderTitleGantt => 'Нова діаграма Ганта';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Редагувати діаграму Ганта';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Діаграма Ганта. Завдання: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Додайте завдання, щоб побачити діаграму.';
+  @override
+  String get diagramBuilderAddTask => 'Завдання';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Додати завдання після цього';
+  @override
+  String get diagramBuilderTaskStarts => 'Початок';
+  @override
+  String get diagramBuilderTaskEnds => 'Кінець';
+  @override
+  String get diagramBuilderTaskPrevious => 'Коли закінчиться попереднє';
+  @override
+  String get diagramBuilderTaskOnDate => 'У певну дату';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'До початку: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Триває';
+  @override
+  String get diagramBuilderTaskHours => 'Години';
+  @override
+  String get diagramBuilderTaskMinutes => 'Хвилини';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Пишіть у форматі $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Перебіг';
+  @override
+  String get diagramBuilderTaskPlanned => 'Заплановано';
+  @override
+  String get diagramBuilderTaskActive => 'Виконується';
+  @override
+  String get diagramBuilderTaskDone => 'Готово';
+  @override
+  String get diagramBuilderTaskCritical => 'Критичне';
+  @override
+  String get diagramBuilderTaskMilestone => 'Віха';
+  @override
+  String get diagramBuilderDaysOff => 'Вихідні дні';
+  @override
+  String get diagramBuilderDayOff => 'Дата';
+  @override
+  String get diagramBuilderAxisFormat => 'Дати на осі';
+  @override
+  String get diagramBuilderTitleTimeline => 'Нова часова шкала';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Редагувати часову шкалу';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Часова шкала. Періоди: $periods. Події: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Додайте період, щоб побачити часову шкалу.';
+  @override
+  String get diagramBuilderAddPeriod => 'Період';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Видалити цей період?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Разом із ним видаляються й його події: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Нова діаграма станів';
+  @override
+  String get diagramBuilderEditTitleState => 'Редагувати діаграму станів';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Діаграма станів. Стани: $states. Стрілки: $arrows.';
+  @override
+  String get diagramBuilderEmptyState => 'Додайте стан, щоб побачити діаграму.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Стани $count';
+  @override
+  String get diagramBuilderAddState => 'Стан';
+  @override
+  String get diagramBuilderAddStateAfter => 'Додати стан після цього';
+  @override
+  String get diagramBuilderAddStateBeside => 'Додати стан поруч із цим';
+  @override
+  String get diagramBuilderShapeStart => 'Початок';
+  @override
+  String get diagramBuilderShapeEnd => 'Кінець';
+  @override
+  String get diagramBuilderShapeFork => 'Розгалуження або злиття';
+  @override
+  String get diagramBuilderNoStates => 'Станів ще немає. Додайте нижче.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Стрілок ще немає. З’єднайте два стани за допомогою Стрілки.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Видалити цей стан?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Стани в групі: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Груп ще немає. Група — це стан, який містить інші.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Нотатка до: $name';
+  @override
   String get diagramBuilderClose => 'Закрити';
   @override
   String get diagramBuilderInsert => 'Вставити';
@@ -8203,8 +8330,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get diagramIssueSyntaxError => 'Mermaid не може прочитати цей рядок.';
   @override
-  String get diagramIssueWrongKind =>
-      'Це не кругова діаграма, не блок-схема й не діаграма послідовності.';
+  String get diagramIssueWrongKind => 'Для цього виду діаграм немає форми.';
   @override
   String get diagramIssueNotEquivalent =>
       'Візуальний редактор не зміг записати цю діаграму назад точно такою, як '

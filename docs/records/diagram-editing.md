@@ -1,7 +1,7 @@
 # The diagram builder, next (#1572)
 
 The plan, written before the code (2026-12-23), and how each phase was built.
-Phases 1 and 2 are built; phase 3 is not. The screens are in
+All three phases are built. The screens are in
 [docs/design/diagram-editing](../design/diagram-editing/README.md).
 
 ## Where it stood
@@ -156,7 +156,7 @@ does not edit.
 
 ## Phase 3: more kinds (#1585)
 
-In this order, a PR each. All start with undo and editing on the drawing.
+In this order, a commit each. All start with undo and editing on the drawing.
 
 1. **Mind map.** An outline: indent, reorder, add. The nearest to what exists,
    with *Convert list to mind map* beside it.
@@ -167,3 +167,29 @@ In this order, a PR each. All start with undo and editing on the drawing.
 4. **State.** States and transitions, on the flowchart's editor.
 
 The other kinds keep the starter fence they have.
+
+### As built
+
+What the new kinds share is `RowsDraft` (`rows_draft.dart`): a draft that is
+one list of rows, asked by a row's place for its text, its moves and its
+deletion. The parts of the drawing, the history, the menus and the size limit
+know that type once, not each kind.
+
+**Mind map** (`mindmap_draft.dart`, `mindmap_reader.dart`,
+`mindmap_writer.dart`, `mindmap_form.dart`).
+
+- A topic is a label and a depth, in the order they are written; every edit
+  keeps each topic at most one deeper than the one before it. All that is
+  under a topic moves and is deleted with it, and a level out puts it after
+  the one it was under, so that the topics that followed it stay where they
+  were.
+- How deep a topic is, the drawing parser says, so indentation is measured in
+  one place. It read `id))text((` as text; that is mended too.
+- The depth and the text are the diagram. The id before a bracket is not drawn
+  and is written back; the key the builder knows a topic by is its own.
+- `::icon(…)` and a class on its own line are kept after their topic, and are
+  in the signature: the parser now says which lines it stepped over.
+- A cloud and a burst, which Niman draws as a rounded box and a circle, are
+  kept and not offered: the preview would not show what was chosen.
+- The **+** dragged from a topic to another hangs that one from this one. There
+  is no other dragging.

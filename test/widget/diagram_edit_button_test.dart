@@ -134,7 +134,7 @@ void main() {
       expect(_key('diagram-edit'), findsNothing);
       await pump(tester, fullScreen: false);
       expect(_key('diagram-edit'), findsNothing);
-      await pump(tester, source: 'mindmap\n  root((x))\n    y');
+      await pump(tester, source: 'classDiagram\n  A <|-- B');
       expect(_key('diagram-edit'), findsNothing);
       await pump(tester);
       expect(_key('diagram-edit'), findsOne);

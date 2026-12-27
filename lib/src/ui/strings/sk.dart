@@ -7709,6 +7709,135 @@ final class SlovakStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Nový koláčový graf';
   @override
+  String get diagramBuilderTitleMindMap => 'Nová myšlienková mapa';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Upraviť myšlienkovú mapu';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Myšlienková mapa. Témy: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Pridať tému pod túto';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Pridať tému vedľa tejto';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Vymazať túto tému?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Vymazaním sa vymažú aj témy pod ňou: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Bez obrysu';
+  @override
+  String get diagramBuilderShapeCloud => 'Oblak';
+  @override
+  String get diagramBuilderShapeBang => 'Výbuch';
+  @override
+  String get diagramBuilderTitleGantt => 'Nový Ganttov diagram';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Upraviť Ganttov diagram';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Ganttov diagram. Úlohy: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Pridajte úlohu, aby sa diagram zobrazil.';
+  @override
+  String get diagramBuilderAddTask => 'Úloha';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Pridať úlohu za túto';
+  @override
+  String get diagramBuilderTaskStarts => 'Začína';
+  @override
+  String get diagramBuilderTaskEnds => 'Končí';
+  @override
+  String get diagramBuilderTaskPrevious => 'Keď skončí predchádzajúca';
+  @override
+  String get diagramBuilderTaskOnDate => 'K dátumu';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Do začiatku: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Trvá';
+  @override
+  String get diagramBuilderTaskHours => 'Hodiny';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minúty';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Zapíšte ho ako $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Priebeh';
+  @override
+  String get diagramBuilderTaskPlanned => 'Naplánovaná';
+  @override
+  String get diagramBuilderTaskActive => 'Prebieha';
+  @override
+  String get diagramBuilderTaskDone => 'Hotová';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritická';
+  @override
+  String get diagramBuilderTaskMilestone => 'Míľnik';
+  @override
+  String get diagramBuilderDaysOff => 'Voľné dni';
+  @override
+  String get diagramBuilderDayOff => 'Dátum';
+  @override
+  String get diagramBuilderAxisFormat => 'Dátumy na osi';
+  @override
+  String get diagramBuilderTitleTimeline => 'Nová časová os';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Upraviť časovú os';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Časová os. Obdobia: $periods. Udalosti: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Pridajte obdobie, aby sa časová os zobrazila.';
+  @override
+  String get diagramBuilderAddPeriod => 'Obdobie';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Vymazať toto obdobie?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Vymazaním sa vymažú aj jeho udalosti: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Nový stavový diagram';
+  @override
+  String get diagramBuilderEditTitleState => 'Upraviť stavový diagram';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Stavový diagram. Stavy: $states. Šípky: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Pridajte stav, aby sa diagram zobrazil.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Stavy $count';
+  @override
+  String get diagramBuilderAddState => 'Stav';
+  @override
+  String get diagramBuilderAddStateAfter => 'Pridať stav za tento';
+  @override
+  String get diagramBuilderAddStateBeside => 'Pridať stav vedľa tohto';
+  @override
+  String get diagramBuilderShapeStart => 'Začiatok';
+  @override
+  String get diagramBuilderShapeEnd => 'Koniec';
+  @override
+  String get diagramBuilderShapeFork => 'Rozdelenie alebo spojenie';
+  @override
+  String get diagramBuilderNoStates =>
+      'Zatiaľ žiadne stavy. Pridajte ich nižšie.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Zatiaľ žiadne šípky. Spojte dva stavy pomocou Šípky.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Vymazať tento stav?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Stavy v skupine: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Zatiaľ žiadne skupiny. Skupina je stav, ktorý obsahuje ďalšie.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Poznámka k: $name';
+  @override
   String get diagramBuilderClose => 'Zavrieť';
   @override
   String get diagramBuilderInsert => 'Vložiť';
@@ -8156,7 +8285,7 @@ final class SlovakStrings extends Strings {
       'Mermaid nedokáže prečítať tento riadok.';
   @override
   String get diagramIssueWrongKind =>
-      'Toto nie je koláčový graf, vývojový diagram ani sekvenčný diagram.';
+      'Pre tento druh diagramu nie je formulár.';
   @override
   String get diagramIssueNotEquivalent =>
       'Vizuálny editor nedokázal zapísať tento diagram späť presne tak, ako je '

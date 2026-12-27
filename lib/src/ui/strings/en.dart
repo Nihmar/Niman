@@ -7587,6 +7587,129 @@ final class EnglishStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'New pie chart';
   @override
+  String get diagramBuilderTitleMindMap => 'New mind map';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Edit mind map';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Mind map. Topics: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Add a topic under this one';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Add a topic beside this one';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Delete this topic?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Deleting it also deletes the topics under it: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'No outline';
+  @override
+  String get diagramBuilderShapeCloud => 'Cloud';
+  @override
+  String get diagramBuilderShapeBang => 'Burst';
+  @override
+  String get diagramBuilderTitleGantt => 'New Gantt chart';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Edit Gantt chart';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) => 'Gantt chart. Tasks: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt => 'Add a task to see the chart.';
+  @override
+  String get diagramBuilderAddTask => 'Task';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Add a task after this one';
+  @override
+  String get diagramBuilderTaskStarts => 'Starts';
+  @override
+  String get diagramBuilderTaskEnds => 'Ends';
+  @override
+  String get diagramBuilderTaskPrevious => 'When the one before ends';
+  @override
+  String get diagramBuilderTaskOnDate => 'On a date';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Until the start of: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Lasts';
+  @override
+  String get diagramBuilderTaskHours => 'Hours';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minutes';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) => 'Write it as $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Progress';
+  @override
+  String get diagramBuilderTaskPlanned => 'Planned';
+  @override
+  String get diagramBuilderTaskActive => 'Under way';
+  @override
+  String get diagramBuilderTaskDone => 'Done';
+  @override
+  String get diagramBuilderTaskCritical => 'Critical';
+  @override
+  String get diagramBuilderTaskMilestone => 'Milestone';
+  @override
+  String get diagramBuilderDaysOff => 'Days off';
+  @override
+  String get diagramBuilderDayOff => 'Date';
+  @override
+  String get diagramBuilderAxisFormat => 'Dates along the axis';
+  @override
+  String get diagramBuilderTitleTimeline => 'New timeline';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Edit timeline';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Timeline. Periods: $periods. Events: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline => 'Add a period to see the timeline.';
+  @override
+  String get diagramBuilderAddPeriod => 'Period';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Delete this period?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Deleting it also deletes its events: $count.';
+  @override
+  String get diagramBuilderTitleState => 'New state diagram';
+  @override
+  String get diagramBuilderEditTitleState => 'Edit state diagram';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'State diagram. States: $states. Arrows: $arrows.';
+  @override
+  String get diagramBuilderEmptyState => 'Add a state to see the diagram.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'States $count';
+  @override
+  String get diagramBuilderAddState => 'State';
+  @override
+  String get diagramBuilderAddStateAfter => 'Add a state after this one';
+  @override
+  String get diagramBuilderAddStateBeside => 'Add a state beside this one';
+  @override
+  String get diagramBuilderShapeStart => 'Start';
+  @override
+  String get diagramBuilderShapeEnd => 'End';
+  @override
+  String get diagramBuilderShapeFork => 'Fork or join';
+  @override
+  String get diagramBuilderNoStates => 'No states yet. Add one below.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'No arrows yet. Join two states with Arrow.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Delete this state?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'States in it: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'No groups yet. A group is a state that holds others.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Note on: $name';
+  @override
   String get diagramBuilderClose => 'Close';
   @override
   String get diagramBuilderInsert => 'Insert';
@@ -8025,7 +8148,7 @@ final class EnglishStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid cannot read this line.';
   @override
   String get diagramIssueWrongKind =>
-      'This is not a pie chart, a flowchart or a sequence diagram.';
+      'The builder has no form for this kind of diagram.';
   @override
   String get diagramIssueNotEquivalent =>
       'The builder could not write this diagram back exactly as it is drawn.';

@@ -7905,6 +7905,139 @@ final class GreekStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Νέο διάγραμμα πίτας';
   @override
+  String get diagramBuilderTitleMindMap => 'Νέος νοητικός χάρτης';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Επεξεργασία νοητικού χάρτη';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Νοητικός χάρτης. Θέματα: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Προσθήκη θέματος κάτω από αυτό';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Προσθήκη θέματος δίπλα σε αυτό';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Διαγραφή αυτού του θέματος;';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Με τη διαγραφή του διαγράφονται και τα θέματα κάτω από αυτό: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Χωρίς περίγραμμα';
+  @override
+  String get diagramBuilderShapeCloud => 'Σύννεφο';
+  @override
+  String get diagramBuilderShapeBang => 'Έκρηξη';
+  @override
+  String get diagramBuilderTitleGantt => 'Νέο διάγραμμα Gantt';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Επεξεργασία διαγράμματος Gantt';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Διάγραμμα Gantt. Εργασίες: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Προσθέστε μια εργασία για να δείτε το διάγραμμα.';
+  @override
+  String get diagramBuilderAddTask => 'Εργασία';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Προσθήκη εργασίας μετά από αυτήν';
+  @override
+  String get diagramBuilderTaskStarts => 'Αρχίζει';
+  @override
+  String get diagramBuilderTaskEnds => 'Τελειώνει';
+  @override
+  String get diagramBuilderTaskPrevious => 'Όταν τελειώσει η προηγούμενη';
+  @override
+  String get diagramBuilderTaskOnDate => 'Σε ημερομηνία';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Μέχρι να αρχίσει: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Διαρκεί';
+  @override
+  String get diagramBuilderTaskHours => 'Ώρες';
+  @override
+  String get diagramBuilderTaskMinutes => 'Λεπτά';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Γράψτε την ως $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Πρόοδος';
+  @override
+  String get diagramBuilderTaskPlanned => 'Προγραμματισμένη';
+  @override
+  String get diagramBuilderTaskActive => 'Σε εξέλιξη';
+  @override
+  String get diagramBuilderTaskDone => 'Ολοκληρωμένη';
+  @override
+  String get diagramBuilderTaskCritical => 'Κρίσιμη';
+  @override
+  String get diagramBuilderTaskMilestone => 'Ορόσημο';
+  @override
+  String get diagramBuilderDaysOff => 'Ημέρες αργίας';
+  @override
+  String get diagramBuilderDayOff => 'Ημερομηνία';
+  @override
+  String get diagramBuilderAxisFormat => 'Ημερομηνίες στον άξονα';
+  @override
+  String get diagramBuilderTitleTimeline => 'Νέο χρονολόγιο';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Επεξεργασία χρονολογίου';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Χρονολόγιο. Περίοδοι: $periods. Συμβάντα: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Προσθέστε μια περίοδο για να δείτε το χρονολόγιο.';
+  @override
+  String get diagramBuilderAddPeriod => 'Περίοδος';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Διαγραφή αυτής της περιόδου;';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Με τη διαγραφή της διαγράφονται και τα συμβάντα της: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Νέο διάγραμμα καταστάσεων';
+  @override
+  String get diagramBuilderEditTitleState =>
+      'Επεξεργασία διαγράμματος καταστάσεων';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Διάγραμμα καταστάσεων. Καταστάσεις: $states. Βέλη: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Προσθέστε μια κατάσταση για να δείτε το διάγραμμα.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Καταστάσεις $count';
+  @override
+  String get diagramBuilderAddState => 'Κατάσταση';
+  @override
+  String get diagramBuilderAddStateAfter =>
+      'Προσθήκη κατάστασης μετά από αυτήν';
+  @override
+  String get diagramBuilderAddStateBeside =>
+      'Προσθήκη κατάστασης δίπλα σε αυτήν';
+  @override
+  String get diagramBuilderShapeStart => 'Αρχή';
+  @override
+  String get diagramBuilderShapeEnd => 'Τέλος';
+  @override
+  String get diagramBuilderShapeFork => 'Διακλάδωση ή συνένωση';
+  @override
+  String get diagramBuilderNoStates =>
+      'Δεν υπάρχουν ακόμη καταστάσεις. Προσθέστε μία παρακάτω.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Δεν υπάρχουν ακόμη βέλη. Συνδέστε δύο καταστάσεις με το Βέλος.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Διαγραφή αυτής της κατάστασης;';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Καταστάσεις μέσα της: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Δεν υπάρχουν ακόμη ομάδες. Μια ομάδα είναι μια κατάσταση που περιέχει '
+      'άλλες.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Σημείωση για: $name';
+  @override
   String get diagramBuilderClose => 'Κλείσιμο';
   @override
   String get diagramBuilderInsert => 'Εισαγωγή';
@@ -8361,8 +8494,7 @@ final class GreekStrings extends Strings {
       'Το Mermaid δεν μπορεί να διαβάσει αυτή τη γραμμή.';
   @override
   String get diagramIssueWrongKind =>
-      'Αυτό δεν είναι διάγραμμα πίτας, διάγραμμα ροής ούτε διάγραμμα '
-      'ακολουθίας.';
+      'Δεν υπάρχει φόρμα για αυτό το είδος διαγράμματος.';
   @override
   String get diagramIssueNotEquivalent =>
       'Ο επεξεργαστής δεν μπόρεσε να γράψει ξανά αυτό το διάγραμμα ακριβώς '

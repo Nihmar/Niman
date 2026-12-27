@@ -7710,6 +7710,131 @@ final class FinnishStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Uusi ympyräkaavio';
   @override
+  String get diagramBuilderTitleMindMap => 'Uusi miellekartta';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Muokkaa miellekarttaa';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Miellekartta. Aiheita: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Lisää aihe tämän alle';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Lisää aihe tämän viereen';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Poistetaanko tämä aihe?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Poisto poistaa myös sen alla olevat aiheet: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Ei ääriviivaa';
+  @override
+  String get diagramBuilderShapeCloud => 'Pilvi';
+  @override
+  String get diagramBuilderShapeBang => 'Räjähdys';
+  @override
+  String get diagramBuilderTitleGantt => 'Uusi Gantt-kaavio';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Muokkaa Gantt-kaaviota';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Gantt-kaavio. Tehtäviä: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt => 'Lisää tehtävä nähdäksesi kaavion.';
+  @override
+  String get diagramBuilderAddTask => 'Tehtävä';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Lisää tehtävä tämän jälkeen';
+  @override
+  String get diagramBuilderTaskStarts => 'Alkaa';
+  @override
+  String get diagramBuilderTaskEnds => 'Päättyy';
+  @override
+  String get diagramBuilderTaskPrevious => 'Kun edellinen päättyy';
+  @override
+  String get diagramBuilderTaskOnDate => 'Päivämääränä';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Kunnes alkaa: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Kestää';
+  @override
+  String get diagramBuilderTaskHours => 'Tunnit';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minuutit';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Kirjoita se muodossa $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Edistyminen';
+  @override
+  String get diagramBuilderTaskPlanned => 'Suunniteltu';
+  @override
+  String get diagramBuilderTaskActive => 'Käynnissä';
+  @override
+  String get diagramBuilderTaskDone => 'Valmis';
+  @override
+  String get diagramBuilderTaskCritical => 'Kriittinen';
+  @override
+  String get diagramBuilderTaskMilestone => 'Virstanpylväs';
+  @override
+  String get diagramBuilderDaysOff => 'Vapaapäivät';
+  @override
+  String get diagramBuilderDayOff => 'Päivämäärä';
+  @override
+  String get diagramBuilderAxisFormat => 'Akselin päivämäärät';
+  @override
+  String get diagramBuilderTitleTimeline => 'Uusi aikajana';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Muokkaa aikajanaa';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Aikajana. Jaksoja: $periods. Tapahtumia: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline => 'Lisää jakso nähdäksesi aikajanan.';
+  @override
+  String get diagramBuilderAddPeriod => 'Jakso';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Poistetaanko tämä jakso?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Poisto poistaa myös sen tapahtumat: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Uusi tilakaavio';
+  @override
+  String get diagramBuilderEditTitleState => 'Muokkaa tilakaaviota';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Tilakaavio. Tiloja: $states. Nuolia: $arrows.';
+  @override
+  String get diagramBuilderEmptyState => 'Lisää tila nähdäksesi kaavion.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Tilat $count';
+  @override
+  String get diagramBuilderAddState => 'Tila';
+  @override
+  String get diagramBuilderAddStateAfter => 'Lisää tila tämän jälkeen';
+  @override
+  String get diagramBuilderAddStateBeside => 'Lisää tila tämän viereen';
+  @override
+  String get diagramBuilderShapeStart => 'Alku';
+  @override
+  String get diagramBuilderShapeEnd => 'Loppu';
+  @override
+  String get diagramBuilderShapeFork => 'Haarautuminen tai yhdistyminen';
+  @override
+  String get diagramBuilderNoStates => 'Ei tiloja vielä. Lisää yksi alla.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Ei nuolia vielä. Yhdistä kaksi tilaa Nuolella.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Poistetaanko tämä tila?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Tiloja ryhmässä: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Ei ryhmiä vielä. Ryhmä on tila, joka sisältää muita.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Huomautus: $name';
+  @override
   String get diagramBuilderClose => 'Sulje';
   @override
   String get diagramBuilderInsert => 'Lisää';
@@ -8154,8 +8279,7 @@ final class FinnishStrings extends Strings {
   @override
   String get diagramIssueSyntaxError => 'Mermaid ei osaa lukea tätä riviä.';
   @override
-  String get diagramIssueWrongKind =>
-      'Tämä ei ole ympyräkaavio, vuokaavio eikä sekvenssikaavio.';
+  String get diagramIssueWrongKind => 'Tälle kaaviotyypille ei ole lomaketta.';
   @override
   String get diagramIssueNotEquivalent =>
       'Muokkain ei pystynyt kirjoittamaan tätä kaaviota takaisin täsmälleen '

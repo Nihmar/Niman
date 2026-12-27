@@ -8,6 +8,7 @@ import 'package:niman/src/diagrams/builder/draft_read.dart';
 import 'package:niman/src/diagrams/builder/draft_reader.dart';
 import 'package:niman/src/diagrams/builder/draft_writer.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
@@ -22,16 +23,22 @@ import 'package:niman/src/ui/diagram_builder/builder_preview.dart';
 import 'package:niman/src/ui/diagram_builder/builder_text_view.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_form.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_handles.dart';
+import 'package:niman/src/ui/diagram_builder/mindmap_actions.dart';
+import 'package:niman/src/ui/diagram_builder/mindmap_form.dart';
 import 'package:niman/src/ui/diagram_builder/pie_form.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_form.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_handles.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// Whether [kind] has a builder: pie, flowchart and sequence (#1415).
-bool diagramKindHasBuilder(DiagramKind kind) =>
-    kind == DiagramKind.pie ||
-    kind == DiagramKind.flowchart ||
-    kind == DiagramKind.sequence;
+/// Whether [kind] has a builder: pie, flowchart and sequence (#1415), mind
+/// map (#1585).
+bool diagramKindHasBuilder(DiagramKind kind) => switch (kind) {
+  DiagramKind.pie ||
+  DiagramKind.flowchart ||
+  DiagramKind.sequence ||
+  DiagramKind.mindMap => true,
+  _ => false,
+};
 
 /// Opens the builder for [kind] over the note: a full-screen page on a
 /// phone, a dialog on the desktop. The Mermaid text to put in the fence
@@ -136,6 +143,10 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
       _editing
           ? AppStrings.diagramBuilderEditTitleSequence
           : AppStrings.diagramBuilderTitleSequence,
+    DiagramKind.mindMap =>
+      _editing
+          ? AppStrings.diagramBuilderEditTitleMindMap
+          : AppStrings.diagramBuilderTitleMindMap,
     _ =>
       _editing
           ? AppStrings.diagramBuilderEditTitleFlowchart
@@ -181,6 +192,7 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
   Widget _form() => switch (widget.kind) {
     DiagramKind.pie => PieForm(controller: _controller),
     DiagramKind.sequence => SequenceForm(controller: _controller),
+    DiagramKind.mindMap => MindMapForm(controller: _controller),
     _ => FlowchartForm(controller: _controller),
   };
 
@@ -191,6 +203,7 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
     handlesFor: switch (widget.kind) {
       DiagramKind.flowchart => (_) => flowchartHandles(_controller),
       DiagramKind.sequence => (_) => sequenceHandles(_controller),
+      DiagramKind.mindMap => (_) => mindMapHandles(_controller),
       _ => null,
     },
   );
@@ -361,5 +374,6 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
 DiagramKind diagramKindOfDraft(DiagramDraft draft) => switch (draft) {
   PieDraft() => DiagramKind.pie,
   SequenceDraft() => DiagramKind.sequence,
+  MindMapDraft() => DiagramKind.mindMap,
   _ => DiagramKind.flowchart,
 };

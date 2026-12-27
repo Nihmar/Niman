@@ -7716,6 +7716,134 @@ final class MacedonianStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Нов кружен дијаграм';
   @override
+  String get diagramBuilderTitleMindMap => 'Нова ментална мапа';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Уреди ментална мапа';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Ментална мапа. Теми: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Додај тема под оваа';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Додај тема до оваа';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Да се избрише темата?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Со тоа се бришат и темите под неа: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Без контура';
+  @override
+  String get diagramBuilderShapeCloud => 'Облак';
+  @override
+  String get diagramBuilderShapeBang => 'Експлозија';
+  @override
+  String get diagramBuilderTitleGantt => 'Нов Гантов дијаграм';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Уреди Гантов дијаграм';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Гантов дијаграм. Задачи: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Додајте задача за да го видите дијаграмот.';
+  @override
+  String get diagramBuilderAddTask => 'Задача';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Додај задача по оваа';
+  @override
+  String get diagramBuilderTaskStarts => 'Почнува';
+  @override
+  String get diagramBuilderTaskEnds => 'Завршува';
+  @override
+  String get diagramBuilderTaskPrevious => 'Кога ќе заврши претходната';
+  @override
+  String get diagramBuilderTaskOnDate => 'На датум';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'До почетокот на: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Трае';
+  @override
+  String get diagramBuilderTaskHours => 'Часови';
+  @override
+  String get diagramBuilderTaskMinutes => 'Минути';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Напишете го како $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Напредок';
+  @override
+  String get diagramBuilderTaskPlanned => 'Планирана';
+  @override
+  String get diagramBuilderTaskActive => 'Во тек';
+  @override
+  String get diagramBuilderTaskDone => 'Завршена';
+  @override
+  String get diagramBuilderTaskCritical => 'Критична';
+  @override
+  String get diagramBuilderTaskMilestone => 'Пресвртница';
+  @override
+  String get diagramBuilderDaysOff => 'Слободни денови';
+  @override
+  String get diagramBuilderDayOff => 'Датум';
+  @override
+  String get diagramBuilderAxisFormat => 'Датуми на оската';
+  @override
+  String get diagramBuilderTitleTimeline => 'Нова временска линија';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Уреди временска линија';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Временска линија. Периоди: $periods. Настани: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Додајте период за да ја видите временската линија.';
+  @override
+  String get diagramBuilderAddPeriod => 'Период';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Да се избрише периодот?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Со тоа се бришат и неговите настани: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Нов дијаграм на состојби';
+  @override
+  String get diagramBuilderEditTitleState => 'Уреди дијаграм на состојби';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Дијаграм на состојби. Состојби: $states. Стрелки: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Додајте состојба за да го видите дијаграмот.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Состојби $count';
+  @override
+  String get diagramBuilderAddState => 'Состојба';
+  @override
+  String get diagramBuilderAddStateAfter => 'Додај состојба по оваа';
+  @override
+  String get diagramBuilderAddStateBeside => 'Додај состојба до оваа';
+  @override
+  String get diagramBuilderShapeStart => 'Почеток';
+  @override
+  String get diagramBuilderShapeEnd => 'Крај';
+  @override
+  String get diagramBuilderShapeFork => 'Разгранување или спојување';
+  @override
+  String get diagramBuilderNoStates => 'Сè уште нема состојби. Додајте подолу.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Сè уште нема стрелки. Поврзете две состојби со Стрелка.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Да се избрише состојбата?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Состојби во неа: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Сè уште нема групи. Групата е состојба што содржи други.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Белешка за: $name';
+  @override
   String get diagramBuilderClose => 'Затвори';
   @override
   String get diagramBuilderInsert => 'Вметни';
@@ -8160,8 +8288,7 @@ final class MacedonianStrings extends Strings {
   String get diagramIssueSyntaxError =>
       'Mermaid не може да го прочита овој ред.';
   @override
-  String get diagramIssueWrongKind =>
-      'Ова не е кружен дијаграм, дијаграм на тек ниту дијаграм на секвенца.';
+  String get diagramIssueWrongKind => 'Нема формулар за овој вид дијаграм.';
   @override
   String get diagramIssueNotEquivalent =>
       'Визуелниот уредник не можеше да го запише овој дијаграм назад точно '

@@ -7767,6 +7767,134 @@ final class LithuanianStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Nauja skritulinė diagrama';
   @override
+  String get diagramBuilderTitleMindMap => 'Naujas minčių žemėlapis';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Redaguoti minčių žemėlapį';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Minčių žemėlapis. Temų: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Pridėti temą po šia';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Pridėti temą šalia šios';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Ištrinti šią temą?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Kartu bus ištrintos ir po ja esančios temos: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Be kontūro';
+  @override
+  String get diagramBuilderShapeCloud => 'Debesis';
+  @override
+  String get diagramBuilderShapeBang => 'Sprogimas';
+  @override
+  String get diagramBuilderTitleGantt => 'Nauja Ganto diagrama';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Redaguoti Ganto diagramą';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Ganto diagrama. Užduočių: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Pridėkite užduotį, kad pamatytumėte diagramą.';
+  @override
+  String get diagramBuilderAddTask => 'Užduotis';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Pridėti užduotį po šios';
+  @override
+  String get diagramBuilderTaskStarts => 'Prasideda';
+  @override
+  String get diagramBuilderTaskEnds => 'Baigiasi';
+  @override
+  String get diagramBuilderTaskPrevious => 'Kai baigiasi ankstesnė';
+  @override
+  String get diagramBuilderTaskOnDate => 'Nurodytą dieną';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Iki pradžios: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Trunka';
+  @override
+  String get diagramBuilderTaskHours => 'Valandos';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minutės';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Rašykite taip: $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Eiga';
+  @override
+  String get diagramBuilderTaskPlanned => 'Suplanuota';
+  @override
+  String get diagramBuilderTaskActive => 'Vykdoma';
+  @override
+  String get diagramBuilderTaskDone => 'Atlikta';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritinė';
+  @override
+  String get diagramBuilderTaskMilestone => 'Gairė';
+  @override
+  String get diagramBuilderDaysOff => 'Laisvos dienos';
+  @override
+  String get diagramBuilderDayOff => 'Data';
+  @override
+  String get diagramBuilderAxisFormat => 'Datos ašyje';
+  @override
+  String get diagramBuilderTitleTimeline => 'Nauja laiko juosta';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Redaguoti laiko juostą';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Laiko juosta. Laikotarpių: $periods. Įvykių: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Pridėkite laikotarpį, kad pamatytumėte laiko juostą.';
+  @override
+  String get diagramBuilderAddPeriod => 'Laikotarpis';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Ištrinti šį laikotarpį?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Kartu bus ištrinti ir jo įvykiai: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Nauja būsenų diagrama';
+  @override
+  String get diagramBuilderEditTitleState => 'Redaguoti būsenų diagramą';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Būsenų diagrama. Būsenų: $states. Rodyklių: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Pridėkite būseną, kad pamatytumėte diagramą.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Būsenos $count';
+  @override
+  String get diagramBuilderAddState => 'Būsena';
+  @override
+  String get diagramBuilderAddStateAfter => 'Pridėti būseną po šios';
+  @override
+  String get diagramBuilderAddStateBeside => 'Pridėti būseną šalia šios';
+  @override
+  String get diagramBuilderShapeStart => 'Pradžia';
+  @override
+  String get diagramBuilderShapeEnd => 'Pabaiga';
+  @override
+  String get diagramBuilderShapeFork => 'Išsišakojimas arba susijungimas';
+  @override
+  String get diagramBuilderNoStates => 'Būsenų dar nėra. Pridėkite žemiau.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Rodyklių dar nėra. Sujunkite dvi būsenas rodykle.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Ištrinti šią būseną?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Būsenos joje: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Grupių dar nėra. Grupė – tai būsena, kurioje yra kitų.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Pastaba prie: $name';
+  @override
   String get diagramBuilderClose => 'Uždaryti';
   @override
   String get diagramBuilderInsert => 'Įterpti';
@@ -8212,9 +8340,7 @@ final class LithuanianStrings extends Strings {
   String get diagramIssueSyntaxError =>
       'Mermaid negali perskaityti šios eilutės.';
   @override
-  String get diagramIssueWrongKind =>
-      'Tai nėra nei skritulinė diagrama, nei srautų diagrama, nei sekų '
-      'diagrama.';
+  String get diagramIssueWrongKind => 'Šios rūšies diagramai formos nėra.';
   @override
   String get diagramIssueNotEquivalent =>
       'Vaizdinis redaktorius negalėjo užrašyti šios diagramos atgal tiksliai '

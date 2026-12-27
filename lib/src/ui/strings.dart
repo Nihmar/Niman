@@ -3639,6 +3639,91 @@ final class AppStrings {
   static String get diagramBuilderTitleSequence =>
       _s.diagramBuilderTitleSequence;
   static String get diagramBuilderTitlePie => _s.diagramBuilderTitlePie;
+  static String get diagramBuilderTitleMindMap => _s.diagramBuilderTitleMindMap;
+  static String get diagramBuilderEditTitleMindMap =>
+      _s.diagramBuilderEditTitleMindMap;
+  static String diagramBuilderSummaryMindMap(int topics) =>
+      _s.diagramBuilderSummaryMindMap(topics);
+  static String get diagramBuilderAddTopicUnder =>
+      _s.diagramBuilderAddTopicUnder;
+  static String get diagramBuilderAddTopicBeside =>
+      _s.diagramBuilderAddTopicBeside;
+  static String get diagramBuilderDeleteTopicTitle =>
+      _s.diagramBuilderDeleteTopicTitle;
+  static String diagramBuilderDeleteTopicBody(int count) =>
+      _s.diagramBuilderDeleteTopicBody(count);
+  static String get diagramBuilderShapePlain => _s.diagramBuilderShapePlain;
+  static String get diagramBuilderShapeCloud => _s.diagramBuilderShapeCloud;
+  static String get diagramBuilderShapeBang => _s.diagramBuilderShapeBang;
+  static String get diagramBuilderTitleGantt => _s.diagramBuilderTitleGantt;
+  static String get diagramBuilderEditTitleGantt =>
+      _s.diagramBuilderEditTitleGantt;
+  static String diagramBuilderSummaryGantt(int tasks) =>
+      _s.diagramBuilderSummaryGantt(tasks);
+  static String get diagramBuilderEmptyGantt => _s.diagramBuilderEmptyGantt;
+  static String get diagramBuilderAddTask => _s.diagramBuilderAddTask;
+  static String get diagramBuilderAddTaskAfter => _s.diagramBuilderAddTaskAfter;
+  static String get diagramBuilderTaskStarts => _s.diagramBuilderTaskStarts;
+  static String get diagramBuilderTaskEnds => _s.diagramBuilderTaskEnds;
+  static String get diagramBuilderTaskPrevious => _s.diagramBuilderTaskPrevious;
+  static String get diagramBuilderTaskOnDate => _s.diagramBuilderTaskOnDate;
+  static String diagramBuilderTaskUntil(String name) =>
+      _s.diagramBuilderTaskUntil(name);
+  static String get diagramBuilderTaskLasts => _s.diagramBuilderTaskLasts;
+  static String get diagramBuilderTaskHours => _s.diagramBuilderTaskHours;
+  static String get diagramBuilderTaskMinutes => _s.diagramBuilderTaskMinutes;
+  static String diagramBuilderTaskDateInvalid(String format) =>
+      _s.diagramBuilderTaskDateInvalid(format);
+  static String get diagramBuilderTaskProgress => _s.diagramBuilderTaskProgress;
+  static String get diagramBuilderTaskPlanned => _s.diagramBuilderTaskPlanned;
+  static String get diagramBuilderTaskActive => _s.diagramBuilderTaskActive;
+  static String get diagramBuilderTaskDone => _s.diagramBuilderTaskDone;
+  static String get diagramBuilderTaskCritical => _s.diagramBuilderTaskCritical;
+  static String get diagramBuilderTaskMilestone =>
+      _s.diagramBuilderTaskMilestone;
+  static String get diagramBuilderDaysOff => _s.diagramBuilderDaysOff;
+  static String get diagramBuilderDayOff => _s.diagramBuilderDayOff;
+  static String get diagramBuilderAxisFormat => _s.diagramBuilderAxisFormat;
+  static String get diagramBuilderTitleTimeline =>
+      _s.diagramBuilderTitleTimeline;
+  static String get diagramBuilderEditTitleTimeline =>
+      _s.diagramBuilderEditTitleTimeline;
+  static String diagramBuilderSummaryTimeline(int periods, int events) =>
+      _s.diagramBuilderSummaryTimeline(periods, events);
+  static String get diagramBuilderEmptyTimeline =>
+      _s.diagramBuilderEmptyTimeline;
+  static String get diagramBuilderAddPeriod => _s.diagramBuilderAddPeriod;
+  static String get diagramBuilderDeletePeriodTitle =>
+      _s.diagramBuilderDeletePeriodTitle;
+  static String diagramBuilderDeletePeriodBody(int count) =>
+      _s.diagramBuilderDeletePeriodBody(count);
+  static String get diagramBuilderTitleState => _s.diagramBuilderTitleState;
+  static String get diagramBuilderEditTitleState =>
+      _s.diagramBuilderEditTitleState;
+  static String diagramBuilderSummaryState(int states, int arrows) =>
+      _s.diagramBuilderSummaryState(states, arrows);
+  static String get diagramBuilderEmptyState => _s.diagramBuilderEmptyState;
+  static String diagramBuilderStatesTab(int count) =>
+      _s.diagramBuilderStatesTab(count);
+  static String get diagramBuilderAddState => _s.diagramBuilderAddState;
+  static String get diagramBuilderAddStateAfter =>
+      _s.diagramBuilderAddStateAfter;
+  static String get diagramBuilderAddStateBeside =>
+      _s.diagramBuilderAddStateBeside;
+  static String get diagramBuilderShapeStart => _s.diagramBuilderShapeStart;
+  static String get diagramBuilderShapeEnd => _s.diagramBuilderShapeEnd;
+  static String get diagramBuilderShapeFork => _s.diagramBuilderShapeFork;
+  static String get diagramBuilderNoStates => _s.diagramBuilderNoStates;
+  static String get diagramBuilderNoStateArrows =>
+      _s.diagramBuilderNoStateArrows;
+  static String get diagramBuilderDeleteStateTitle =>
+      _s.diagramBuilderDeleteStateTitle;
+  static String diagramBuilderGroupStates(int count) =>
+      _s.diagramBuilderGroupStates(count);
+  static String get diagramBuilderNoStateGroups =>
+      _s.diagramBuilderNoStateGroups;
+  static String diagramBuilderNoteOn(String name) =>
+      _s.diagramBuilderNoteOn(name);
   static String get diagramBuilderClose => _s.diagramBuilderClose;
   static String get diagramBuilderInsert => _s.diagramBuilderInsert;
   static String get diagramBuilderDiscardTitle => _s.diagramBuilderDiscardTitle;

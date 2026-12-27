@@ -7777,6 +7777,138 @@ final class CatalanStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Nou gràfic circular';
   @override
+  String get diagramBuilderTitleMindMap => 'Nou mapa mental';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Edició del mapa mental';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Mapa mental. Temes: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Afegeix un tema sota d’aquest';
+  @override
+  String get diagramBuilderAddTopicBeside =>
+      'Afegeix un tema al costat d’aquest';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Vols esborrar aquest tema?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'En esborrar-lo, també s’esborren els temes que té a sota: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Sense contorn';
+  @override
+  String get diagramBuilderShapeCloud => 'Núvol';
+  @override
+  String get diagramBuilderShapeBang => 'Esclat';
+  @override
+  String get diagramBuilderTitleGantt => 'Nou diagrama de Gantt';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Edició del diagrama de Gantt';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Diagrama de Gantt. Tasques: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Afegeix una tasca per veure el diagrama.';
+  @override
+  String get diagramBuilderAddTask => 'Tasca';
+  @override
+  String get diagramBuilderAddTaskAfter =>
+      'Afegeix una tasca després d’aquesta';
+  @override
+  String get diagramBuilderTaskStarts => 'Comença';
+  @override
+  String get diagramBuilderTaskEnds => 'Acaba';
+  @override
+  String get diagramBuilderTaskPrevious => 'Quan acaba l’anterior';
+  @override
+  String get diagramBuilderTaskOnDate => 'En una data';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Fins que comenci: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Dura';
+  @override
+  String get diagramBuilderTaskHours => 'Hores';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minuts';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Escriu-la com a $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Progrés';
+  @override
+  String get diagramBuilderTaskPlanned => 'Planificada';
+  @override
+  String get diagramBuilderTaskActive => 'En curs';
+  @override
+  String get diagramBuilderTaskDone => 'Feta';
+  @override
+  String get diagramBuilderTaskCritical => 'Crítica';
+  @override
+  String get diagramBuilderTaskMilestone => 'Fita';
+  @override
+  String get diagramBuilderDaysOff => 'Dies lliures';
+  @override
+  String get diagramBuilderDayOff => 'Data';
+  @override
+  String get diagramBuilderAxisFormat => 'Dates de l’eix';
+  @override
+  String get diagramBuilderTitleTimeline => 'Nova cronologia';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Edició de la cronologia';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Cronologia. Períodes: $periods. Esdeveniments: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Afegeix un període per veure la cronologia.';
+  @override
+  String get diagramBuilderAddPeriod => 'Període';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Vols esborrar aquest període?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'En esborrar-lo, també s’esborren els seus esdeveniments: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Nou diagrama d’estats';
+  @override
+  String get diagramBuilderEditTitleState => 'Edició del diagrama d’estats';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Diagrama d’estats. Estats: $states. Fletxes: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Afegeix un estat per veure el diagrama.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Estats $count';
+  @override
+  String get diagramBuilderAddState => 'Estat';
+  @override
+  String get diagramBuilderAddStateAfter => 'Afegeix un estat després d’aquest';
+  @override
+  String get diagramBuilderAddStateBeside =>
+      'Afegeix un estat al costat d’aquest';
+  @override
+  String get diagramBuilderShapeStart => 'Inici';
+  @override
+  String get diagramBuilderShapeEnd => 'Final';
+  @override
+  String get diagramBuilderShapeFork => 'Bifurcació o unió';
+  @override
+  String get diagramBuilderNoStates =>
+      'Encara no hi ha cap estat. Afegeix-ne un a sota.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Encara no hi ha cap fletxa. Uneix dos estats amb Fletxa.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Vols esborrar aquest estat?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Estats que conté: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Encara no hi ha cap grup. Un grup és un estat que en conté d’altres.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Nota sobre: $name';
+  @override
   String get diagramBuilderClose => 'Tanca';
   @override
   String get diagramBuilderInsert => 'Insereix';
@@ -8227,8 +8359,7 @@ final class CatalanStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid no pot llegir aquesta línia.';
   @override
   String get diagramIssueWrongKind =>
-      'Això no és un gràfic circular, un diagrama de flux ni un diagrama de '
-      'seqüència.';
+      'L’editor no té cap formulari per a aquest tipus de diagrama.';
   @override
   String get diagramIssueNotEquivalent =>
       'L’editor no ha pogut tornar a escriure aquest diagrama exactament com '

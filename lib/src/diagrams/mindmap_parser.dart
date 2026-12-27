@@ -17,8 +17,45 @@ const int _tabColumns = 4;
 /// Parses a mind map body (the fence's content, `mindmap` line included).
 Flowchart parseMindmap(String source) => _MindmapParser(source).parse();
 
-/// The text and outline one mind-map line names.
-typedef _MindNode = ({String label, FlowNodeShape shape});
+/// What one mind-map line says: what is before the brackets, which is not
+/// drawn, the bracket that opens them, empty for a line with none, and the
+/// text, its entities still written.
+typedef MindmapNode = ({String name, String open, String label});
+
+/// The outlines a node may be written with, by the brackets they are.
+const List<(String, String, FlowNodeShape)> _outlines = [
+  ('((', '))', FlowNodeShape.circle),
+  ('))', '((', FlowNodeShape.circle),
+  ('{{', '}}', FlowNodeShape.hexagon),
+  ('[', ']', FlowNodeShape.rect),
+  ('(', ')', FlowNodeShape.round),
+  (')', '(', FlowNodeShape.round),
+];
+
+/// Reads a mind map's line [text], trimmed.
+///
+/// A line with no delimiters is its own label, in the rounded box Niman
+/// draws a bare mind-map node in. The name before a delimiter is ignored in
+/// the drawing: a mind map names its nodes by their text.
+MindmapNode readMindmapNode(String text) {
+  final at = text.indexOf(RegExp(r'[()\[{]'));
+  if (at >= 0) {
+    final body = text.substring(at);
+    for (final (open, close, _) in _outlines) {
+      if (body.length < open.length + close.length ||
+          !body.startsWith(open) ||
+          !body.endsWith(close)) {
+        continue;
+      }
+      // Quotes keep brackets and `%%` in a label as text.
+      final label = unquoteMermaid(
+        body.substring(open.length, body.length - close.length).trim(),
+      );
+      return (name: text.substring(0, at), open: open, label: label);
+    }
+  }
+  return (name: '', open: '', label: text);
+}
 
 /// Parses one mind map.
 final class _MindmapParser {
@@ -27,6 +64,7 @@ final class _MindmapParser {
   final String source;
   final List<FlowNode> _nodes = [];
   final List<FlowEdge> _edges = [];
+  final List<String> _skipped = [];
   final List<({int indent, String id})> _open = [];
   var _declared = 0;
 
@@ -44,7 +82,10 @@ final class _MindmapParser {
         sawHeader = true;
         continue;
       }
-      if (raw.trimLeft().startsWith('::')) continue;
+      if (raw.trimLeft().startsWith('::')) {
+        _skipped.add('mindmap n${_declared - 1} ${raw.trim()}');
+        continue;
+      }
       _line(raw, index + 1);
     }
     if (!sawHeader) {
@@ -58,18 +99,24 @@ final class _MindmapParser {
       nodes: List.unmodifiable(_nodes),
       edges: List.unmodifiable(_edges),
       subgraphs: const [],
+      skipped: List.unmodifiable(_skipped),
     );
   }
 
   void _line(String raw, int number) {
     final indent = _indentOf(raw);
-    final node = _nodeOf(raw.trim());
+    final text = raw.trim();
+    final node = readMindmapNode(text);
+    var shape = FlowNodeShape.round;
+    for (final (open, _, outline) in _outlines) {
+      if (open == node.open) shape = outline;
+    }
     final id = 'n${_declared++}';
     _nodes.add(
       FlowNode(
         id: id,
-        label: decodeMermaidEntities(node.label),
-        shape: node.shape,
+        label: decodeMermaidEntities(node.label.isEmpty ? text : node.label),
+        shape: shape,
       ),
     );
     // The root's own indentation is whatever the first line carries; every
@@ -102,43 +149,6 @@ final class _MindmapParser {
     }
     return columns;
   }
-
-  /// The label and shape a line carries.
-  ///
-  /// A line with no delimiters is its own label in a rounded box, as Mermaid
-  /// draws a bare mind-map node. The `id` before a delimiter is ignored: a
-  /// mind map names its nodes by their text.
-  static _MindNode _nodeOf(String text) {
-    final body = _fromDelimiter(text);
-    _MindNode? shaped;
-    if (body.startsWith('((') && body.endsWith('))')) {
-      shaped = (label: _inner(body, 2, 2), shape: FlowNodeShape.circle);
-    } else if (body.startsWith('))') && body.endsWith('((')) {
-      shaped = (label: _inner(body, 2, 2), shape: FlowNodeShape.circle);
-    } else if (body.startsWith('{{') && body.endsWith('}}')) {
-      shaped = (label: _inner(body, 2, 2), shape: FlowNodeShape.hexagon);
-    } else if (body.startsWith('[') && body.endsWith(']')) {
-      shaped = (label: _inner(body, 1, 1), shape: FlowNodeShape.rect);
-    } else if (body.startsWith('(') && body.endsWith(')')) {
-      shaped = (label: _inner(body, 1, 1), shape: FlowNodeShape.round);
-    } else if (body.startsWith(')') && body.endsWith('(')) {
-      shaped = (label: _inner(body, 1, 1), shape: FlowNodeShape.round);
-    }
-    if (shaped == null || shaped.label.isEmpty) {
-      return (label: text, shape: shaped?.shape ?? FlowNodeShape.round);
-    }
-    return shaped;
-  }
-
-  static String _fromDelimiter(String text) {
-    final at = text.indexOf(RegExp(r'[\(\[\{]'));
-    return at <= 0 ? text : text.substring(at);
-  }
-
-  /// The label between a shape's delimiters: quotes keep brackets and
-  /// `%%` in it as text.
-  static String _inner(String body, int open, int close) =>
-      unquoteMermaid(body.substring(open, body.length - close).trim());
 
   static String _firstWord(String line) {
     final match = RegExp('^[A-Za-z_][A-Za-z0-9_-]*')

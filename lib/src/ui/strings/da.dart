@@ -7633,6 +7633,136 @@ final class DanishStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Nyt cirkeldiagram';
   @override
+  String get diagramBuilderTitleMindMap => 'Nyt mindmap';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Rediger mindmap';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) => 'Mindmap. Emner: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Tilføj et emne under dette';
+  @override
+  String get diagramBuilderAddTopicBeside =>
+      'Tilføj et emne ved siden af dette';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Slet dette emne?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Når du sletter det, slettes også emnerne under det: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Ingen kontur';
+  @override
+  String get diagramBuilderShapeCloud => 'Sky';
+  @override
+  String get diagramBuilderShapeBang => 'Eksplosion';
+  @override
+  String get diagramBuilderTitleGantt => 'Nyt Gantt-diagram';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Rediger Gantt-diagram';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Gantt-diagram. Opgaver: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Tilføj en opgave for at se diagrammet.';
+  @override
+  String get diagramBuilderAddTask => 'Opgave';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Tilføj en opgave efter denne';
+  @override
+  String get diagramBuilderTaskStarts => 'Starter';
+  @override
+  String get diagramBuilderTaskEnds => 'Slutter';
+  @override
+  String get diagramBuilderTaskPrevious => 'Når den forrige slutter';
+  @override
+  String get diagramBuilderTaskOnDate => 'På en dato';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Indtil start af: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Varer';
+  @override
+  String get diagramBuilderTaskHours => 'Timer';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minutter';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Skriv den som $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Status';
+  @override
+  String get diagramBuilderTaskPlanned => 'Planlagt';
+  @override
+  String get diagramBuilderTaskActive => 'I gang';
+  @override
+  String get diagramBuilderTaskDone => 'Færdig';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritisk';
+  @override
+  String get diagramBuilderTaskMilestone => 'Milepæl';
+  @override
+  String get diagramBuilderDaysOff => 'Fridage';
+  @override
+  String get diagramBuilderDayOff => 'Dato';
+  @override
+  String get diagramBuilderAxisFormat => 'Datoer på aksen';
+  @override
+  String get diagramBuilderTitleTimeline => 'Ny tidslinje';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Rediger tidslinje';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Tidslinje. Perioder: $periods. Begivenheder: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Tilføj en periode for at se tidslinjen.';
+  @override
+  String get diagramBuilderAddPeriod => 'Periode';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Slet denne periode?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Når du sletter den, slettes også dens begivenheder: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Nyt tilstandsdiagram';
+  @override
+  String get diagramBuilderEditTitleState => 'Rediger tilstandsdiagram';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Tilstandsdiagram. Tilstande: $states. Pile: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Tilføj en tilstand for at se diagrammet.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Tilstande $count';
+  @override
+  String get diagramBuilderAddState => 'Tilstand';
+  @override
+  String get diagramBuilderAddStateAfter => 'Tilføj en tilstand efter denne';
+  @override
+  String get diagramBuilderAddStateBeside =>
+      'Tilføj en tilstand ved siden af denne';
+  @override
+  String get diagramBuilderShapeStart => 'Start';
+  @override
+  String get diagramBuilderShapeEnd => 'Slut';
+  @override
+  String get diagramBuilderShapeFork => 'Deling eller samling';
+  @override
+  String get diagramBuilderNoStates =>
+      'Ingen tilstande endnu. Tilføj en nedenfor.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Ingen pile endnu. Forbind to tilstande med Pil.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Slet denne tilstand?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Tilstande i den: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Ingen grupper endnu. En gruppe er en tilstand, der rummer andre.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Note til: $name';
+  @override
   String get diagramBuilderClose => 'Luk';
   @override
   String get diagramBuilderInsert => 'Indsæt';
@@ -8075,7 +8205,7 @@ final class DanishStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid kan ikke læse denne linje.';
   @override
   String get diagramIssueWrongKind =>
-      'Dette er ikke et cirkeldiagram, et rutediagram eller et sekvensdiagram.';
+      'Der er ingen formular til denne slags diagram.';
   @override
   String get diagramIssueNotEquivalent =>
       'Editoren kunne ikke skrive dette diagram tilbage præcis, som det er '

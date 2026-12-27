@@ -7,6 +7,7 @@ import 'dart:ui';
 
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/diagram_drawing.dart';
@@ -82,6 +83,12 @@ const int _cutsPerPiece = 12;
 /// drawing's rows are the draft's.
 List<DraftTarget> draftTargets(DiagramDraft draft, DiagramDrawing drawing) =>
     switch (drawing) {
+      FlowDrawing(:final layout) when draft is MindMapDraft => [
+        // The lines between them are the outline's, and no part of their own.
+        for (final (i, laid) in layout.nodes.indexed)
+          if (i < draft.topics.length)
+            DraftTarget(part: DraftBox(draft.topics[i].id), rect: laid.rect),
+      ],
       FlowDrawing(:final layout) => [
         for (final laid in layout.subgraphs)
           DraftTarget(

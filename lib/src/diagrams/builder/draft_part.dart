@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/rows_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 
 /// One part of a draft: a [DraftBox], a [DraftRow] or the [DraftTitle].
@@ -15,7 +16,7 @@ sealed class DraftPart {
 }
 
 /// What has an id of its own: a flowchart's step or group, a sequence's
-/// participant or the box round some.
+/// participant or the box round some, a mind map's topic.
 final class DraftBox extends DraftPart {
   /// The part named [id].
   const new(this.id);
@@ -34,7 +35,7 @@ final class DraftBox extends DraftPart {
 }
 
 /// What is known by its place in a list ([draftRows]): a flowchart's arrow,
-/// a sequence's row, a pie's slice.
+/// a sequence's row, a pie's slice, a Gantt chart's or a timeline's row.
 final class DraftRow extends DraftPart {
   /// The row at [index].
   const new(this.index);
@@ -52,7 +53,7 @@ final class DraftRow extends DraftPart {
   String toString() => 'DraftRow($index)';
 }
 
-/// A pie's title.
+/// The title of a pie, a Gantt chart or a timeline.
 final class DraftTitle extends DraftPart {
   /// The title.
   const new();
@@ -67,17 +68,21 @@ final class DraftTitle extends DraftPart {
   String toString() => 'DraftTitle()';
 }
 
-/// The parts of [draft] a [DraftRow] counts: a flowchart's arrows, a
-/// sequence's rows, a pie's slices.
+/// The parts of [draft] that are a list: a flowchart's arrows, a
+/// sequence's rows, a pie's slices, the rows of a [RowsDraft]. A [DraftRow]
+/// counts them.
 List<Object> draftRows(DiagramDraft draft) => switch (draft) {
   FlowchartDraft(:final arrows) => arrows,
   SequenceDraft(:final items) => items,
   PieDraft(:final slices) => slices,
+  RowsDraft(:final rows) => rows,
   _ => const [],
 };
 
 /// Whether [draft] has [part].
 bool draftHasPart(DiagramDraft draft, DraftPart part) => switch (part) {
+  _ when draft is RowsDraft =>
+    draft.rowOf(part) != null || (part is DraftTitle && draft.hasTitle),
   DraftBox(:final id) => switch (draft) {
     FlowchartDraft() => draft.step(id) != null || draft.group(id) != null,
     SequenceDraft() => draft.participant(id) != null || draft.box(id) != null,

@@ -11,6 +11,8 @@ import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/draft_part_text.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
+import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
+import 'package:niman/src/diagrams/builder/rows_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
@@ -21,6 +23,7 @@ import 'package:niman/src/ui/diagram_builder/colour_actions.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_arrow_sheet.dart';
 import 'package:niman/src/ui/diagram_builder/group_action.dart';
 import 'package:niman/src/ui/diagram_builder/message_kind_glyph.dart';
+import 'package:niman/src/ui/diagram_builder/mindmap_actions.dart';
 import 'package:niman/src/ui/diagram_builder/selection_action.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_actions.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_note_row.dart';
@@ -99,6 +102,10 @@ List<SelectionAction> selectionActions(
       ),
       boxAction(controller, controller.selected),
     ],
+    (MindMapDraft(), _) => [
+      mindShapeAction(controller, controller.selected, color),
+      ...mindLevelActions(controller, controller.selected),
+    ],
     _ => null,
   };
   if (own == null) return const [];
@@ -119,11 +126,17 @@ List<SelectionAction> selectionActions(
       name: 'delete',
       label: AppStrings.actionDelete,
       icon: const Icon(Icons.delete_outline),
-      onPressed: part == null
+      onPressed: part == null || _stays(draft, part)
           ? null
           : () => unawaited(deletePart(context, controller, part)),
     ),
   ];
+}
+
+/// Whether [part] cannot be deleted: a mind map's root.
+bool _stays(DiagramDraft draft, DraftPart part) {
+  final row = draft is RowsDraft ? draft.rowOf(part) : null;
+  return row != null && identical((draft as RowsDraft).removeRow(row), draft);
 }
 
 /// Whether [part] is a group with no step in it, which is not drawn: its

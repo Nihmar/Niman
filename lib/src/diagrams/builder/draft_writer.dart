@@ -4,6 +4,8 @@ library;
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_writer.dart';
+import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
+import 'package:niman/src/diagrams/builder/mindmap_writer.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_writer.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
@@ -18,5 +20,6 @@ String writeDraft(DiagramDraft draft) => switch (draft) {
   PieDraft() => writePie(draft),
   FlowchartDraft() => writeFlowchart(draft),
   SequenceDraft() => writeSequence(draft),
+  MindMapDraft() => writeMindMap(draft),
   _ => throw ArgumentError.value(draft, 'draft', 'not a builder diagram'),
 };

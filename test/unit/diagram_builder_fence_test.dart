@@ -94,7 +94,8 @@ void main() {
     expect(sourceHasBuilder('graph LR\nA-->B'), isTrue);
     expect(sourceHasBuilder('sequenceDiagram\nA->>B: x'), isTrue);
     expect(sourceHasBuilder('SEQUENCEDIAGRAM'), isTrue);
-    expect(sourceHasBuilder('gantt\n  title x'), isFalse);
+    expect(sourceHasBuilder('mindmap\n  root'), isTrue);
+    expect(sourceHasBuilder('classDiagram\n  A <|-- B'), isFalse);
     expect(sourceHasBuilder('stateDiagram-v2\n [*] --> A'), isFalse);
     expect(sourceHasBuilder('%% note\nflowchart TD'), isFalse);
     expect(sourceHasBuilder(''), isFalse);

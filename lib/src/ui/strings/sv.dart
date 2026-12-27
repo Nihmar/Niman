@@ -7708,6 +7708,138 @@ final class SwedishStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Nytt cirkeldiagram';
   @override
+  String get diagramBuilderTitleMindMap => 'Ny tankekarta';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Redigera tankekarta';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Tankekarta. Ämnen: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Lägg till ett ämne under det här';
+  @override
+  String get diagramBuilderAddTopicBeside =>
+      'Lägg till ett ämne bredvid det här';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Ta bort det här ämnet?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Om du tar bort det tas också ämnena under det bort: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Ingen kontur';
+  @override
+  String get diagramBuilderShapeCloud => 'Moln';
+  @override
+  String get diagramBuilderShapeBang => 'Explosion';
+  @override
+  String get diagramBuilderTitleGantt => 'Nytt Gantt-schema';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Redigera Gantt-schema';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Gantt-schema. Uppgifter: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Lägg till en uppgift för att se schemat.';
+  @override
+  String get diagramBuilderAddTask => 'Uppgift';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Lägg till en uppgift efter den här';
+  @override
+  String get diagramBuilderTaskStarts => 'Börjar';
+  @override
+  String get diagramBuilderTaskEnds => 'Slutar';
+  @override
+  String get diagramBuilderTaskPrevious => 'När den förra slutar';
+  @override
+  String get diagramBuilderTaskOnDate => 'På ett datum';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Till början av: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Varar';
+  @override
+  String get diagramBuilderTaskHours => 'Timmar';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minuter';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Skriv det som $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Framsteg';
+  @override
+  String get diagramBuilderTaskPlanned => 'Planerad';
+  @override
+  String get diagramBuilderTaskActive => 'Pågår';
+  @override
+  String get diagramBuilderTaskDone => 'Klar';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritisk';
+  @override
+  String get diagramBuilderTaskMilestone => 'Milstolpe';
+  @override
+  String get diagramBuilderDaysOff => 'Lediga dagar';
+  @override
+  String get diagramBuilderDayOff => 'Datum';
+  @override
+  String get diagramBuilderAxisFormat => 'Datum på axeln';
+  @override
+  String get diagramBuilderTitleTimeline => 'Ny tidslinje';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Redigera tidslinje';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Tidslinje. Perioder: $periods. Händelser: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Lägg till en period för att se tidslinjen.';
+  @override
+  String get diagramBuilderAddPeriod => 'Period';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Ta bort den här perioden?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Om du tar bort den tas också dess händelser bort: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Nytt tillståndsdiagram';
+  @override
+  String get diagramBuilderEditTitleState => 'Redigera tillståndsdiagram';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Tillståndsdiagram. Tillstånd: $states. Pilar: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Lägg till ett tillstånd för att se diagrammet.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Tillstånd $count';
+  @override
+  String get diagramBuilderAddState => 'Tillstånd';
+  @override
+  String get diagramBuilderAddStateAfter =>
+      'Lägg till ett tillstånd efter det här';
+  @override
+  String get diagramBuilderAddStateBeside =>
+      'Lägg till ett tillstånd bredvid det här';
+  @override
+  String get diagramBuilderShapeStart => 'Start';
+  @override
+  String get diagramBuilderShapeEnd => 'Slut';
+  @override
+  String get diagramBuilderShapeFork => 'Delning eller sammanslagning';
+  @override
+  String get diagramBuilderNoStates =>
+      'Inga tillstånd än. Lägg till ett nedan.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Inga pilar än. Förbind två tillstånd med Pil.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Ta bort det här tillståndet?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Tillstånd i gruppen: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Inga grupper än. En grupp är ett tillstånd som innehåller andra.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Anteckning om: $name';
+  @override
   String get diagramBuilderClose => 'Stäng';
   @override
   String get diagramBuilderInsert => 'Infoga';
@@ -8159,7 +8291,7 @@ final class SwedishStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid kan inte läsa den här raden.';
   @override
   String get diagramIssueWrongKind =>
-      'Det här är inget cirkeldiagram, flödesschema eller sekvensdiagram.';
+      'Det finns inget formulär för den här sortens diagram.';
   @override
   String get diagramIssueNotEquivalent =>
       'Den visuella redigeraren kunde inte skriva tillbaka diagrammet exakt '

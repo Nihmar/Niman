@@ -15,6 +15,7 @@ final class PreviewHandles {
     required this.canConnect,
     this.onBeside,
     this.canBeside,
+    this.besideLabel,
   });
 
   /// Which way the drawing runs, which says where the handles stand.
@@ -38,6 +39,9 @@ final class PreviewHandles {
   /// Adds one beside the one with the id, or null where the kind has no
   /// such thing.
   final ValueChanged<String>? onBeside;
+
+  /// What the handle beside it is called, or null for a step's.
+  final String? besideLabel;
 
   /// Whether the one with the id has a place to add beside it.
   final bool Function(String id)? canBeside;

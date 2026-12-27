@@ -7713,6 +7713,133 @@ final class AlbanianStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Grafik i ri qarkor';
   @override
+  String get diagramBuilderTitleMindMap => 'Hartë mendore e re';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Redakto hartën mendore';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Hartë mendore. Tema: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Shto një temë nën këtë';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Shto një temë pranë kësaj';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Ta fshish këtë temë?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Fshirja e saj fshin edhe temat nën të: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Pa kontur';
+  @override
+  String get diagramBuilderShapeCloud => 'Re';
+  @override
+  String get diagramBuilderShapeBang => 'Shpërthim';
+  @override
+  String get diagramBuilderTitleGantt => 'Diagramë e re Gantt';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Redakto diagramën Gantt';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Diagramë Gantt. Detyra: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Shto një detyrë për të parë diagramën.';
+  @override
+  String get diagramBuilderAddTask => 'Detyrë';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Shto një detyrë pas kësaj';
+  @override
+  String get diagramBuilderTaskStarts => 'Fillon';
+  @override
+  String get diagramBuilderTaskEnds => 'Mbaron';
+  @override
+  String get diagramBuilderTaskPrevious => 'Kur mbaron e mëparshmja';
+  @override
+  String get diagramBuilderTaskOnDate => 'Në një datë';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Deri kur fillon: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Zgjat';
+  @override
+  String get diagramBuilderTaskHours => 'Orë';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minuta';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) => 'Shkruaje si $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Ecuria';
+  @override
+  String get diagramBuilderTaskPlanned => 'E planifikuar';
+  @override
+  String get diagramBuilderTaskActive => 'Në vazhdim';
+  @override
+  String get diagramBuilderTaskDone => 'E kryer';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritike';
+  @override
+  String get diagramBuilderTaskMilestone => 'Pikë kyçe';
+  @override
+  String get diagramBuilderDaysOff => 'Ditë pushimi';
+  @override
+  String get diagramBuilderDayOff => 'Datë';
+  @override
+  String get diagramBuilderAxisFormat => 'Datat në bosht';
+  @override
+  String get diagramBuilderTitleTimeline => 'Vijë kohore e re';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Redakto vijën kohore';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Vijë kohore. Periudha: $periods. Ngjarje: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Shto një periudhë për të parë vijën kohore.';
+  @override
+  String get diagramBuilderAddPeriod => 'Periudhë';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Ta fshish këtë periudhë?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Fshirja e saj fshin edhe ngjarjet e saj: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Diagramë e re gjendjesh';
+  @override
+  String get diagramBuilderEditTitleState => 'Redakto diagramën e gjendjeve';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Diagramë gjendjesh. Gjendje: $states. Shigjeta: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Shto një gjendje për të parë diagramën.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Gjendje $count';
+  @override
+  String get diagramBuilderAddState => 'Gjendje';
+  @override
+  String get diagramBuilderAddStateAfter => 'Shto një gjendje pas kësaj';
+  @override
+  String get diagramBuilderAddStateBeside => 'Shto një gjendje pranë kësaj';
+  @override
+  String get diagramBuilderShapeStart => 'Fillimi';
+  @override
+  String get diagramBuilderShapeEnd => 'Fundi';
+  @override
+  String get diagramBuilderShapeFork => 'Ndarje ose bashkim';
+  @override
+  String get diagramBuilderNoStates => 'Ende pa gjendje. Shto një më poshtë.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Ende pa shigjeta. Lidh dy gjendje me Shigjetë.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Ta fshish këtë gjendje?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Gjendje në grup: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Ende pa grupe. Një grup është një gjendje që përmban të tjera.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Shënim për: $name';
+  @override
   String get diagramBuilderClose => 'Mbyll';
   @override
   String get diagramBuilderInsert => 'Fut';
@@ -8161,8 +8288,7 @@ final class AlbanianStrings extends Strings {
   String get diagramIssueSyntaxError =>
       'Mermaid nuk mund ta lexojë këtë rresht.';
   @override
-  String get diagramIssueWrongKind =>
-      'Ky nuk është grafik qarkor, diagramë rrjedhe apo diagramë sekuence.';
+  String get diagramIssueWrongKind => 'Nuk ka formular për këtë lloj diagrame.';
   @override
   String get diagramIssueNotEquivalent =>
       'Redaktuesi vizual nuk mundi ta shkruante diagramën përsëri saktësisht '

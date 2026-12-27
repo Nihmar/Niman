@@ -7678,6 +7678,133 @@ final class IcelandicStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Nýtt skífurit';
   @override
+  String get diagramBuilderTitleMindMap => 'Nýtt hugarkort';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Breyta hugarkorti';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Hugarkort. Efnisatriði: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Bæta við efnisatriði undir þessu';
+  @override
+  String get diagramBuilderAddTopicBeside =>
+      'Bæta við efnisatriði við hlið þessa';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Eyða þessu efnisatriði?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Ef því er eytt eyðast líka efnisatriðin undir því: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Engin útlína';
+  @override
+  String get diagramBuilderShapeCloud => 'Ský';
+  @override
+  String get diagramBuilderShapeBang => 'Sprenging';
+  @override
+  String get diagramBuilderTitleGantt => 'Nýtt Gantt-rit';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Breyta Gantt-riti';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) => 'Gantt-rit. Verk: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt => 'Bættu við verki til að sjá ritið.';
+  @override
+  String get diagramBuilderAddTask => 'Verk';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Bæta við verki á eftir þessu';
+  @override
+  String get diagramBuilderTaskStarts => 'Hefst';
+  @override
+  String get diagramBuilderTaskEnds => 'Lýkur';
+  @override
+  String get diagramBuilderTaskPrevious => 'Þegar því fyrra lýkur';
+  @override
+  String get diagramBuilderTaskOnDate => 'Á dagsetningu';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Þar til hefst: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Tekur';
+  @override
+  String get diagramBuilderTaskHours => 'Klukkustundir';
+  @override
+  String get diagramBuilderTaskMinutes => 'Mínútur';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Skrifaðu hana sem $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Framvinda';
+  @override
+  String get diagramBuilderTaskPlanned => 'Áætlað';
+  @override
+  String get diagramBuilderTaskActive => 'Í gangi';
+  @override
+  String get diagramBuilderTaskDone => 'Lokið';
+  @override
+  String get diagramBuilderTaskCritical => 'Mikilvægt';
+  @override
+  String get diagramBuilderTaskMilestone => 'Áfangi';
+  @override
+  String get diagramBuilderDaysOff => 'Frídagar';
+  @override
+  String get diagramBuilderDayOff => 'Dagsetning';
+  @override
+  String get diagramBuilderAxisFormat => 'Dagsetningar á ásnum';
+  @override
+  String get diagramBuilderTitleTimeline => 'Ný tímalína';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Breyta tímalínu';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Tímalína. Tímabil: $periods. Atburðir: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Bættu við tímabili til að sjá tímalínuna.';
+  @override
+  String get diagramBuilderAddPeriod => 'Tímabil';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Eyða þessu tímabili?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Ef því er eytt eyðast líka atburðir þess: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Nýtt stöðurit';
+  @override
+  String get diagramBuilderEditTitleState => 'Breyta stöðuriti';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Stöðurit. Stöður: $states. Örvar: $arrows.';
+  @override
+  String get diagramBuilderEmptyState => 'Bættu við stöðu til að sjá ritið.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Stöður $count';
+  @override
+  String get diagramBuilderAddState => 'Staða';
+  @override
+  String get diagramBuilderAddStateAfter => 'Bæta við stöðu á eftir þessari';
+  @override
+  String get diagramBuilderAddStateBeside => 'Bæta við stöðu við hlið þessarar';
+  @override
+  String get diagramBuilderShapeStart => 'Upphaf';
+  @override
+  String get diagramBuilderShapeEnd => 'Endir';
+  @override
+  String get diagramBuilderShapeFork => 'Skipting eða sameining';
+  @override
+  String get diagramBuilderNoStates =>
+      'Engar stöður enn. Bættu við einni hér að neðan.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Engar örvar enn. Tengdu tvær stöður með Ör.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Eyða þessari stöðu?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Stöður í honum: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Engir hópar enn. Hópur er staða sem inniheldur aðrar.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Athugasemd við: $name';
+  @override
   String get diagramBuilderClose => 'Loka';
   @override
   String get diagramBuilderInsert => 'Setja inn';
@@ -8124,7 +8251,7 @@ final class IcelandicStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid getur ekki lesið þessa línu.';
   @override
   String get diagramIssueWrongKind =>
-      'Þetta er hvorki skífurit, flæðirit né runurit.';
+      'Ekkert eyðublað er til fyrir þessa tegund rits.';
   @override
   String get diagramIssueNotEquivalent =>
       'Ritillinn gat ekki skrifað þetta rit til baka nákvæmlega eins og það er '

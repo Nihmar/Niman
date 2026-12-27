@@ -1,5 +1,6 @@
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
@@ -18,6 +19,9 @@ String draftSummary(DiagramDraft draft) => switch (draft) {
         .length,
   ),
   PieDraft() => AppStrings.diagramBuilderSummaryPie(draft.slices.length),
+  MindMapDraft() => AppStrings.diagramBuilderSummaryMindMap(
+    draft.topics.length,
+  ),
   _ => '',
 };
 

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/diagrams/diagram_painter.dart';
 import 'package:niman/src/editor/diagram_kind.dart';
 import 'package:niman/src/markdown/surface.dart';
+import 'package:niman/src/ui/diagram_builder/diagram_builder.dart';
 
 import 'diagram_note_rig.dart';
 
@@ -77,19 +78,22 @@ void main() {
     tester,
   ) async {
     final rig = await pumpNote(tester, MarkdownSurfaceMode.source);
-    rig.insert.onKindChosen(DiagramKind.timeline);
+    rig.insert.onKindChosen(DiagramKind.journey);
     await settleFrames(tester);
     expect(find.byKey(const Key('builder-insert')), findsNothing);
-    expect(rig.surface.buffer.text, contains('timeline'));
+    expect(rig.surface.buffer.text, contains('journey'));
   });
 
-  testWidgets('the picker marks the three builders and opens one', (
+  testWidgets('the picker marks the kinds with a builder and opens one', (
     tester,
   ) async {
     final rig = await pumpNote(tester, MarkdownSurfaceMode.source);
     unawaited(rig.insert.open());
     await settleFrames(tester);
-    expect(find.byKey(const Key('diagram-opens-builder')), findsNWidgets(3));
+    expect(
+      find.byKey(const Key('diagram-opens-builder')),
+      findsNWidgets(DiagramKind.values.where(diagramKindHasBuilder).length),
+    );
     await tester.tap(find.byKey(const Key('diagram-kind-pie')));
     await settleFrames(tester);
     expect(find.text('New pie chart'), findsOne);

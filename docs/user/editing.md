@@ -1542,8 +1542,8 @@ every one of them to parse and be drawn. The insert is one undo step.
 
 #### Diagram builder
 
-Three kinds — **pie**, **flowchart** and **sequence** — carry a chevron in the
-picker, and choosing one opens a builder instead of dropping a starter: a
+Four kinds — **pie**, **flowchart**, **sequence** and **mind map** — carry a
+chevron in the picker, and choosing one opens a builder instead of dropping a starter: a
 form that makes the diagram without writing Mermaid. It starts from the
 kind's small example, ready to edit.
 
@@ -1591,6 +1591,14 @@ kind's small example, ready to edit.
   a step of your choice, or hides the numbers. A participant's **Box** puts it
   in a box with others, with a title and a colour.
 
+- **Mind map**: the outline, a topic a row, each as far in as it is deep.
+  **Topic** adds one after the selected one, and Enter in a topic starts the
+  next. **Indent** puts the selected topic under the one before it, **Outdent**
+  takes it out again; what is under a topic moves with it, and so it does when
+  its row is dragged or moved from its menu. The menu also gives it an
+  outline — a box, a rounded box, a circle, a hexagon or none — and deletes it,
+  asking first when others are under it. The root stays.
+
 **Colour** offers none, eight ready ones, and **Other…** for any; in a
 flowchart also the diagram's own classes (`classDef`) by their names. A colour
 written by hand that is none of these stays, and shows as **Custom**.
@@ -1621,13 +1629,16 @@ to draw yet. The fit button puts a zoomed or dragged preview back.
   **+** adds a step beside it, joined from the step before it. A participant
   has one too: dragged to another it adds a message, and a tap adds a
   participant with a message to it. An arrow from a step to itself is made
-  in the form.
+  in the form. A topic of a mind map has the two **+** as well, one for a topic
+  under it and one for a topic beside it; the first, dragged to another topic,
+  hangs that one from this one.
 - **The bar** of the selection, beside it on the desktop and at the bottom
   on a phone: text, shape, colour, group and delete for a step; name, shape,
   box and delete for a participant; label, line, ends and delete for an arrow;
   text, arrow style, activity and delete for a message; text, where it sits
   and delete for a note; the title or text, the colour or kind, and delete for
-  a group, a box or a block. A pie has no bar: its values are in the form.
+  a group, a box or a block; text, shape, a level out, a level in and delete for
+  a topic. A pie has no bar: its values are in the form.
 - **Keys**, once the drawing has been clicked: Enter or F2 opens the text of
   what is selected, Delete or Backspace deletes it.
 
@@ -1637,7 +1648,7 @@ field typed in being one step, and give back what was selected. The history
 ends with the builder: in the note, Insert or Save is one step.
 
 On a phone the builder is a page of its own with **Insert** at the top, and
-a flowchart or a sequence has the drawing and the forms on two sides of a
+every kind but the pie has the drawing and the forms on two sides of a
 switch, **Drawing** and **List**; a pie has its drawing over its form. On
 the desktop it is a dialog, the form on the left, the preview on the right
 and, under it, the Mermaid text being written, read-only. Ctrl+Enter
@@ -1652,19 +1663,19 @@ boxes.
 
 ##### Reopening a diagram
 
-A pie, a flowchart or a sequence already in the note opens in its builder
+A diagram of one of these kinds already in the note opens in its builder
 again: with the **Edit** button beside the diagram's full-screen button, in
 live mode and in the read view, or with **Edit diagram** — in the editor's
 menu and in the command palette — while the caret is in the fence, in the
 source editor or in live mode. The builder opens on the diagram as it is,
-titled **Edit flowchart** (or sequence, or pie) with **Save** in place of
+titled **Edit flowchart** (or sequence, and so on) with **Save** in place of
 Insert.
 
-- **What it keeps as written.** In a flowchart or a sequence, a line the
+- **What it keeps as written.** In every kind but the pie, a line the
   builder does not edit but can put back is a locked row, **Kept as
   written**, that shows it as it is: a comment, a `click`, a participant's
   `link`, an accessibility text, a sequence's title, a directive
-  (`%%{init: …}%%`) and the front matter. It says what it comes after, and is
+  (`%%{init: …}%%`), the front matter, a topic's `::icon(…)`. It says what it comes after, and is
   written back after it. If that is deleted the line stays where it was; its
   own menu deletes it. A comment at the end of a line goes on the line below
   (after a sequence's text a `%%` is no comment: Mermaid reads it as text);
@@ -1679,7 +1690,8 @@ Insert.
   a `click` written before its step, which other Mermaid apps ignore;
   in a sequence, a participant created or destroyed on the way, a `link` of
   one not named yet, a note over three or more, and an `else` where it has no
-  place; in a pie, any comment
+  place; in a mind map, a class on a topic's own line (`:::urgent`); in a pie,
+  any comment
   or directive, and a slice that is not above zero; and in any of them
   something defined twice in different ways, an id it cannot write back, or a
   line Mermaid itself does not read. A dialog
@@ -1688,7 +1700,7 @@ Insert.
   editor first), and Cancel leaves everything as it was. Nothing is ever
   dropped or rewritten to make a block fit.
 - **Too big.** A block of more than 300 rows (slices; steps, arrows and
-  groups; or participants and what happens between them) is refused the same
+  groups; participants and what happens between them; topics) is refused the same
   way. It is not a matter of speed: such a diagram cannot be read in the
   preview, and a form of hundreds of rows is a poor way to work on it. The
   text is the better tool. A fence inside a quote or a list is refused too,
