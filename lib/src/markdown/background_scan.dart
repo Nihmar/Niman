@@ -95,6 +95,11 @@ final class DocumentScan {
   final ScanChanges? changes;
 }
 
+/// From how many lines on a note's first scan is worth an isolate.
+///
+/// Below it the scan costs a frame or less (35 ms for 50 000 lines).
+const int backgroundScanLines = 50000;
+
 /// How many notes [scanInBackground] has scanned: what the test of a note
 /// opened in the read view counts, to prove its read pane took the editor's
 /// scan rather than making a second one (#1199).

@@ -90,7 +90,9 @@ Read the EPUB with what the app has, draw it with the app's read view.
   `epubConversionVersion` (raised whenever the conversion's output would
   change, and pinned by `epub_document_cache_test.dart`) or a picture gone
   from the folder is no cache, and the book is converted and the file
-  written anew. It is outside the library and never synced. Links into the
+  written anew. It is outside the library and never synced. `openEpub`
+  answers with the text cut in lines and, under `backgroundScanLines`, its
+  blocks too (`EpubReading`), so the UI isolate only draws. Links into the
   book named `epub-link:N`
   (`EpubDocument.lineOfLink`), external ones (`http:`, `mailto:`…) kept
   as they are.

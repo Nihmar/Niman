@@ -46,11 +46,11 @@ void main() {
     final againMs = clock.elapsedMilliseconds;
     final held = measured ? bar : bar * 10;
     print(
-      'a book of ${first.markdown.length} characters: first opened in '
+      'a book of ${first.document.markdown.length} characters: first opened in '
       '$firstMs ms (held to $held ms), again in $againMs ms',
     );
-    expect(first.chapters, hasLength(chapters));
-    expect(again.markdown, first.markdown);
+    expect(first.document.chapters, hasLength(chapters));
+    expect(again.document.markdown, first.document.markdown);
     expect(firstMs, lessThan(held));
   });
 }

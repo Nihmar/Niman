@@ -23,6 +23,8 @@ import 'package:niman/src/epub/epub_book_text.dart';
 import 'package:niman/src/epub/epub_document_cache.dart';
 import 'package:niman/src/epub/epub_picture_cache.dart';
 import 'package:niman/src/epub/epub_progress.dart';
+import 'package:niman/src/markdown/background_scan.dart';
+import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:path/path.dart' as p;
 
@@ -187,14 +189,25 @@ final class EpubDocument {
   }
 }
 
+/// A book ready to be drawn: its text cut in lines, and its blocks and
+/// definitions — null for a book so long that the read view draws its top
+/// while the rest is scanned ([backgroundScanLines]).
+typedef EpubReading = ({
+  EpubDocument document,
+  SourceBuffer buffer,
+  DocumentScan? scan,
+});
+
 /// Reads the EPUB at [path] on an isolate, its pictures extracted to a
 /// folder of [cacheDir] of that book's own ([pictureDirOf]), where the
 /// converted book is kept too (#1481): opened again, unchanged, it is read
 /// from there.
 ///
-/// Top-level for `Isolate.run`: it carries the two paths. The file is
-/// stat'ed there too, not on the UI isolate.
-Future<EpubDocument> openEpub(String path, String cacheDir) =>
+/// What the read view needs of the text is made there too, so the UI isolate
+/// is left with drawing it. The file is stat'ed there as well.
+///
+/// Top-level for `Isolate.run`: it carries the two paths.
+Future<EpubReading> openEpub(String path, String cacheDir) =>
     Isolate.run(() async {
       final dir = pictureDirOf(path, cacheDir);
       // A book converted before, unchanged since, is not read again (#1481).
@@ -202,7 +215,14 @@ Future<EpubDocument> openEpub(String path, String cacheDir) =>
       // The cache is kept within its bound after each book (#1311), the
       // folder of this one never among those taken.
       pruneEpubCache(cacheDir, keep: dir);
-      return document;
+      final buffer = SourceBuffer.fromText(document.markdown);
+      return (
+        document: document,
+        buffer: buffer,
+        scan: buffer.lineCount < backgroundScanLines
+            ? DocumentScan.of(buffer)
+            : null,
+      );
     });
 
 /// Reads the EPUB at [path] and keeps what was read in [dir] (#1481).

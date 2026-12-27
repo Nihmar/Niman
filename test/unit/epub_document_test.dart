@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_book.dart';
 import 'package:niman/src/epub/epub_document.dart';
+import 'package:niman/src/markdown/background_scan.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:path/path.dart' as p;
 
@@ -205,6 +206,21 @@ void main() {
         expect(many.chapters[index].anchors, chapter.anchors, reason: reason);
       }
     }
+  });
+
+  test('a book opened to be read comes with its lines scanned', () async {
+    final file = writeTestEpub(
+      book('scan.epub'),
+      chapters: [(path: 'c.xhtml', body: '<h1>One</h1><p>words</p>')],
+    );
+    final read = await openEpub(file.path, p.join(dir.path, 'cache'));
+    expect(read.buffer.text, read.document.markdown);
+    expect(read.scan!.revision, read.buffer.revision);
+    expect(read.scan!.scope.source, same(read.buffer));
+    expect(
+      read.scan!.blocks.map((block) => '$block'),
+      DocumentScan.of(read.buffer).blocks.map((block) => '$block'),
+    );
   });
 
   test('an EPUB 2: its NCX, a prefixed OPF, a chapter missing', () {
