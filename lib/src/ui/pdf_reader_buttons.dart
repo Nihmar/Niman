@@ -10,8 +10,8 @@ import 'package:niman/src/ui/strings.dart';
 /// Find, contents and pages, side by side.
 ///
 /// Each is there from the first, off until the PDF is laid out, and the
-/// contents off for a PDF without an outline: the row does not move as the
-/// PDF opens.
+/// contents off for a PDF with neither an outline nor bookmarks to have: the
+/// row does not move as the PDF opens.
 final class PdfReaderButtons extends StatelessWidget {
   /// The buttons; a null callback leaves its button off.
   const new({
@@ -26,7 +26,8 @@ final class PdfReaderButtons extends StatelessWidget {
   /// Opens the find bar, or closes it when it is open.
   final VoidCallback? onFind;
 
-  /// Shows the contents, or puts them away; null while the PDF has none.
+  /// Shows the contents, or puts them away, and the bookmarks with them
+  /// (#1574); null while the PDF has neither to have.
   final VoidCallback? onContents;
 
   /// Shows the pages, or puts them away.
@@ -55,8 +56,10 @@ final class PdfReaderButtons extends StatelessWidget {
         key: const Key('pdf-contents-button'),
         tooltip: AppStrings.outlineTooltip,
         icon: const Icon(Icons.toc),
-        isSelected:
-            ReaderContentsScope.partOf(context) == ReaderPanelPart.contents,
+        isSelected: switch (ReaderContentsScope.partOf(context)) {
+          ReaderPanelPart.contents || ReaderPanelPart.bookmarks => true,
+          ReaderPanelPart.pages || null => false,
+        },
         visualDensity: VisualDensity.compact,
         onPressed: onContents,
       ),

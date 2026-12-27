@@ -21,6 +21,7 @@ import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/comic_annotating.dart';
 import 'package:niman/src/ui/comic_bar.dart';
 import 'package:niman/src/ui/comic_body.dart';
+import 'package:niman/src/ui/comic_bookmarks.dart';
 import 'package:niman/src/ui/comic_choice_home.dart';
 import 'package:niman/src/ui/comic_choice_keeper.dart';
 import 'package:niman/src/ui/comic_look_target.dart';
@@ -36,6 +37,8 @@ import 'package:niman/src/ui/epub_chrome.dart';
 import 'package:niman/src/ui/epub_controls.dart';
 import 'package:niman/src/ui/epub_progress_line.dart' show EpubProgressShape;
 import 'package:niman/src/ui/epub_status_line.dart';
+import 'package:niman/src/ui/overlay_messenger.dart';
+import 'package:niman/src/ui/page_bookmarks.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 import 'package:niman/src/ui/reader_incognito.dart';
@@ -63,6 +66,18 @@ final class ComicPaneState extends State<ComicPane> {
 
   /// What annotates the comic: the area drawn, the marks.
   late final ComicAnnotating _annotating = ComicAnnotating(this);
+
+  /// The comic's bookmarks (#1574).
+  late final PageBookmarks _bookmarks = PageBookmarks(
+    pages: ComicBookmarkPages(
+      pane: () => widget,
+      count: () => _session?.pageCount ?? 0,
+      here: () => _readerKey.currentState?.shown ?? _here.value,
+      show: _jump,
+    ),
+    marks: () => _annotating.marks,
+    context: () => _readerKey.currentContext,
+  );
   ComicChoice _choice = const ComicChoice();
 
   /// What keeps [_choice], for the comic open.
@@ -120,6 +135,7 @@ final class ComicPaneState extends State<ComicPane> {
       ..follow(widget.fullScreen)
       ..addListener(_onControls);
     _restarts = ReadingPositions.restarts.listen(_onRestart);
+    _annotating.onMarks = _bookmarks.follow;
     unawaited(_open());
     _incognito = ReaderIncognito(
       tracker: () => _tracker,
@@ -207,6 +223,7 @@ final class ComicPaneState extends State<ComicPane> {
     _incognito.dispose();
     _keeper.flush();
     _dropSession();
+    _bookmarks.dispose();
     _here.dispose();
     _panel.dispose();
     _annotating.dispose();
@@ -258,6 +275,7 @@ final class ComicPaneState extends State<ComicPane> {
           ..loadPages(pages)
           ..page.value = _page;
       });
+      _followBookmarks();
       session.focus(_page, _page);
       _anchorTaken = widget.anchor;
       _annotating.areas.flash(place);
@@ -269,6 +287,11 @@ final class ComicPaneState extends State<ComicPane> {
       setState(() => _failed = true);
     }
   }
+
+  /// Follows the bookmarks once what is shown is laid out.
+  void _followBookmarks() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) _bookmarks.follow();
+  });
 
   Future<ComicSource> _openSource() async {
     final opener = widget.opener;
@@ -290,6 +313,7 @@ final class ComicPaneState extends State<ComicPane> {
     _fraction = comicFractionOf(place);
     _here.value = (first: _page, last: _page);
     _panel.page.value = _page;
+    _followBookmarks();
     session.focus(_page, _page);
     _annotating.areas.flash(place);
     void show() => _readerKey.currentState?.jumpTo(_page, fraction: _fraction);
@@ -357,6 +381,7 @@ final class ComicPaneState extends State<ComicPane> {
     _fraction = place.fraction;
     _here.value = (first: place.first, last: place.last);
     _panel.page.value = _page;
+    _bookmarks.follow();
     _session?.focus(place.first, place.last);
     _tracker.moved(
       PdfLocation(page: _page + 1, fraction: _fraction),
@@ -403,14 +428,16 @@ final class ComicPaneState extends State<ComicPane> {
       controller: _portal,
       overlayLocation: OverlayChildLocation.rootOverlay,
       overlayChildBuilder: (context) => Positioned.fill(
-        // Esc leaves, as it leaves Zen.
-        child: Actions(
-          actions: <Type, Action<Intent>>{
-            DismissIntent: CallbackAction<DismissIntent>(
-              onInvoke: (_) => _controls.leave(),
-            ),
-          },
-          child: pane,
+        // What the comic says shows over it, and Esc leaves, as it leaves Zen.
+        child: OverlayMessenger(
+          child: Actions(
+            actions: <Type, Action<Intent>>{
+              DismissIntent: CallbackAction<DismissIntent>(
+                onInvoke: (_) => _controls.leave(),
+              ),
+            },
+            child: pane,
+          ),
         ),
       ),
       child: _held ? const SizedBox.expand() : pane,
@@ -441,76 +468,89 @@ final class ComicPaneState extends State<ComicPane> {
     final status = immersive && (look.showClock || look.showBattery)
         ? EpubStatusLine(clock: look.showClock, battery: look.showBattery)
         : null;
+    _panel.bookmarks = _bookmarks.ready ? _bookmarks : null;
     return ReaderContentsScope(
       contents: _panel,
-      child: ColoredBox(
-        color: immersive ? comicBlack : Theme.of(context).colorScheme.surface,
-        child: EpubChrome(
-          book: _failed
-              ? const AttachmentUnreadable()
-              : session == null
-              ? const Center(child: CircularProgressIndicator())
-              : ReaderContentsHost(
-                  foot: _controls.floating ? EpubBar.footOf(context) : 0,
-                  child: ComicBody(
-                    session: session,
-                    choice: _choice,
-                    column: widget.column,
-                    immersive: immersive,
-                    page: _page,
-                    fraction: _fraction,
-                    onPlace: _onPlace,
-                    onWidth: _onWidth,
-                    onTap: _tap,
-                    focusNode: _focus,
-                    readerKey: _readerKey,
-                    annotating: _annotating,
+      child: CallbackShortcuts(
+        bindings: _bookmarks.keys,
+        child: ColoredBox(
+          color: immersive ? comicBlack : Theme.of(context).colorScheme.surface,
+          child: EpubChrome(
+            book: _failed
+                ? const AttachmentUnreadable()
+                : session == null
+                ? const Center(child: CircularProgressIndicator())
+                : ReaderContentsHost(
+                    foot: _controls.floating ? EpubBar.footOf(context) : 0,
+                    child: ComicBody(
+                      session: session,
+                      choice: _choice,
+                      column: widget.column,
+                      immersive: immersive,
+                      page: _page,
+                      fraction: _fraction,
+                      onPlace: _onPlace,
+                      onWidth: _onWidth,
+                      onTap: _tap,
+                      focusNode: _focus,
+                      readerKey: _readerKey,
+                      annotating: _annotating,
+                    ),
                   ),
-                ),
-          row: ComicBar(
-            path: widget.path,
-            name: widget.name,
-            launcher: widget.launcher,
-            linkType: widget.linkType,
-            onEditLook: widget.onEditLook == null ? null : _editLook,
-            onPages: session == null
-                ? null
-                : (_) => unawaited(_panel.pressPages(context)),
-            onAnnotate: session == null || !_annotating.enabled
-                ? null
-                : (anchor) => unawaited(
-                    _annotating.annotatePage(session, _here.value, anchor),
-                  ),
-            onRecognize: session == null || !_annotating.recognizes
-                ? null
-                : (anchor) => unawaited(
-                    _annotating.recognizePage(session, _here.value, anchor),
-                  ),
-            here: session == null || widget.positions == null
-                ? null
-                : () =>
-                      comicPlaceLink(widget.path, widget.positions, _page + 1),
-            fullScreen: immersive,
-            onFullScreen: _controls.canTakeScreen
-                ? _controls.toggleFullScreen
-                : null,
-            incognito: _incognito,
-            progress: session == null
-                ? null
-                : ({required shape, heading}) =>
-                      line(shape: shape, heading: heading)!,
+            row: ComicBar(
+              path: widget.path,
+              name: widget.name,
+              launcher: widget.launcher,
+              linkType: widget.linkType,
+              onEditLook: widget.onEditLook == null ? null : _editLook,
+              onPages: session == null
+                  ? null
+                  : (_) => unawaited(_panel.pressPages(context)),
+              bookmarks: _bookmarks.offered ? _bookmarks : null,
+              onBookmarks: _bookmarks.ready
+                  ? () => unawaited(
+                      _panel.press(context, part: ReaderPanelPart.bookmarks),
+                    )
+                  : null,
+              onAnnotate: session == null || !_annotating.enabled
+                  ? null
+                  : (anchor) => unawaited(
+                      _annotating.annotatePage(session, _here.value, anchor),
+                    ),
+              onRecognize: session == null || !_annotating.recognizes
+                  ? null
+                  : (anchor) => unawaited(
+                      _annotating.recognizePage(session, _here.value, anchor),
+                    ),
+              here: session == null || widget.positions == null
+                  ? null
+                  : () => comicPlaceLink(
+                      widget.path,
+                      widget.positions,
+                      _page + 1,
+                    ),
+              fullScreen: immersive,
+              onFullScreen: _controls.canTakeScreen
+                  ? _controls.toggleFullScreen
+                  : null,
+              incognito: _incognito,
+              progress: session == null
+                  ? null
+                  : ({required shape, heading}) =>
+                        line(shape: shape, heading: heading)!,
+            ),
+            hairline: hairline == null || !immersive
+                ? hairline
+                : ComicOnBlack(child: hairline),
+            player: null,
+            shown: _controls.shown,
+            floating: _controls.floating,
+            sign: _incognito.sign(context, small: _controls.floating),
+            status: status == null ? null : ComicOnBlack(child: status),
+            inOverlay: _controls.holdsScreen,
+            onScroll: _controls.scrolled,
+            onPointer: _controls.pointer,
           ),
-          hairline: hairline == null || !immersive
-              ? hairline
-              : ComicOnBlack(child: hairline),
-          player: null,
-          shown: _controls.shown,
-          floating: _controls.floating,
-          sign: _incognito.sign(context, small: _controls.floating),
-          status: status == null ? null : ComicOnBlack(child: status),
-          inOverlay: _controls.holdsScreen,
-          onScroll: _controls.scrolled,
-          onPointer: _controls.pointer,
         ),
       ),
     );

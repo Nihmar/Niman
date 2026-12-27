@@ -2,7 +2,7 @@
 // drawn by a long press and a drag with a finger or by a drag with a mouse,
 // adjusted by its handles, and offered Annotate and a link to it; where the
 // notes annotated the comic, marked on its pages; a link that names an area,
-// which outlines it.
+// which outlines it; and its bookmarks (#1574).
 //
 // The comics are built here and read on the worker's isolate, which fake time
 // never lets finish: the pane is pumped in real time until it has opened, and
@@ -33,10 +33,11 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/comic_builder.dart';
-import '../fakes/no_bookmarks.dart';
+import '../fakes/kept_bookmarks.dart';
 
 /// Marks set by the test, the one opened recorded.
-final class _Marks with NoBookmarks implements AnnotationMarkSource {
+final class _Marks with KeptBookmarks implements AnnotationMarkSource {
+  @override
   List<AnnotationMark> marks = const [];
   final List<AnnotationMark> opened = [];
 
@@ -784,5 +785,131 @@ void main() {
     expect(comic.onAnnotate, isNotNull);
     expect(comic.marks, same(marks));
     await tester.pumpWidget(const SizedBox());
+  });
+
+  group('bookmarks (#1574)', () {
+    Finder button() => find.byKey(const Key('bookmark-button'));
+    Finder ribbon() => find.byKey(const Key('bookmark-ribbon'));
+    bool filled(WidgetTester tester) =>
+        tester.widget<IconButton>(button()).isSelected!;
+
+    AnnotationMark on(int page, {String? name}) => AnnotationMark(
+      note: 'Annotations/story.md',
+      offset: page,
+      end: page + 1,
+      place: PdfLocation(page: page),
+      bookmark: true,
+      label: name,
+    );
+
+    annotateTest('the button keeps the page, takes it away, and Undo puts it '
+        'back', (tester) async {
+      look();
+      await pump(tester, comic(4), anchor: 'page=2');
+      expect(filled(tester), isFalse);
+      await tester.tap(button());
+      await tester.pumpAndSettle();
+      final put = marks.marks.single;
+      expect(put.isBookmark, isTrue);
+      expect(put.place, const PdfLocation(page: 2));
+      expect(put.label, AppStrings.comicPageLabel(2));
+      expect(put.quote, isEmpty);
+      expect(filled(tester), isTrue);
+      expect(ribbon(), findsOneWidget);
+      expect(find.byKey(const Key('comic-mark-badge')), findsNothing);
+
+      await tester.tap(button());
+      await tester.pumpAndSettle();
+      expect(marks.marks, isEmpty);
+      expect(ribbon(), findsNothing);
+      await tester.tap(find.text(AppStrings.actionUndo));
+      await tester.pumpAndSettle();
+      expect(marks.marks, [put]);
+      expect(filled(tester), isTrue);
+    });
+
+    annotateTest(
+      'a spread is bookmarked by its first page, and filled by '
+      'either',
+      size: const Size(1200, 800),
+      (tester) async {
+        look(spreads: ComicSpreads.always);
+        final state = await pump(tester, comic(6), anchor: 'page=2');
+        expect(state.page, 2);
+        await tester.tap(button());
+        await tester.pumpAndSettle();
+        expect(marks.marks.single.place, const PdfLocation(page: 2));
+
+        marks.marks = [on(3)];
+        await tester.pumpWidget(const SizedBox());
+        await tester.runAsync(ComicSession.closed);
+        await pump(tester, comic(6), anchor: 'page=2');
+        expect(filled(tester), isTrue, reason: 'the second of the two');
+      },
+    );
+
+    annotateTest(
+      'the list says the page, and goes there',
+      size: const Size(1200, 800),
+      (tester) async {
+        look();
+        marks.marks = [on(4, name: 'The storm'), on(3)];
+        final state = await pump(tester, comic(4));
+        expect(filled(tester), isFalse);
+        await tester.tap(find.byKey(const Key('comic-bookmarks-button')));
+        await tester.pumpAndSettle();
+        // In the comic's order; a comic has no contents to switch to.
+        expect(find.byKey(const Key('reader-panel-switch')), findsNothing);
+        Finder row(int index) => find.byKey(Key('reader-bookmark-$index'));
+        Finder says(int index, String text) =>
+            find.descendant(of: row(index), matching: find.text(text));
+        expect(says(0, AppStrings.comicPageLabel(3)), findsOneWidget);
+        expect(says(0, '${AppStrings.comicPageLabel(3)}, 75%'), findsOneWidget);
+        expect(says(1, 'The storm'), findsOneWidget);
+        expect(
+          says(1, '${AppStrings.comicPageLabel(4)}, 100%'),
+          findsOneWidget,
+        );
+        await tester.tap(row(1));
+        await tester.pumpAndSettle();
+        expect(state.page, 4);
+        expect(filled(tester), isTrue);
+      },
+    );
+
+    annotateTest("a phone's list is in the comic's sheet", (tester) async {
+      look();
+      marks.marks = [on(3)];
+      final state = await pump(tester, comic(4));
+      await tester.tap(find.byKey(const Key('comic-more-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('comic-bookmarks')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('reader-bookmark-0')));
+      await tester.pumpAndSettle();
+      expect(state.page, 3);
+    });
+
+    annotateTest('the key does what the button does', (tester) async {
+      look();
+      await pump(tester, comic(3));
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyD);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+      expect(marks.marks.single.place, const PdfLocation(page: 1));
+    });
+
+    annotateTest('outside a library the button is greyed, and says why', (
+      tester,
+    ) async {
+      look();
+      await pump(tester, comic(3), library: false);
+      final off = tester.widget<IconButton>(button());
+      expect(off.onPressed, isNull);
+      expect(off.tooltip, AppStrings.bookmarkNeedsLibrary);
+    });
   });
 }

@@ -58,9 +58,9 @@ final class ReaderPanelBody extends StatelessWidget {
     }
     final keyboard = contents.takeKeyboard() && pointerDense(look);
     final bookmarks = contents.bookmarks;
-    final switcher = bookmarks == null || part == ReaderPanelPart.pages
-        ? null
-        : ReaderPanelSwitch(part: part, onPick: contents.swap);
+    final switcher = part != ReaderPanelPart.pages && contents.switches
+        ? ReaderPanelSwitch(part: part, onPick: contents.swap)
+        : null;
     final view = switch (part) {
       ReaderPanelPart.contents => ReaderContentsView(
         entries: contents.entries,
@@ -75,7 +75,7 @@ final class ReaderPanelBody extends StatelessWidget {
       ),
       ReaderPanelPart.bookmarks => ReaderBookmarksView(
         bookmarks: bookmarks!,
-        switcher: switcher!,
+        switcher: switcher,
         keyboard: keyboard,
         onPick: contents.pickBookmark,
         onLeave: contents.leave,

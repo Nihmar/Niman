@@ -1,11 +1,14 @@
 /// Where a comic's page was annotated (#1420): an area as a dashed outline in
 /// the marks' colour, and a badge in the page's corner counting its
-/// annotations. A tap on either opens what it stands for.
+/// annotations. A tap on either opens what it stands for. A bookmark (#1574) is
+/// a ribbon at the other corner, and opens nothing.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/comic/comic_area.dart';
+import 'package:niman/src/markdown/render/ribboned_block.dart'
+    show BookmarkRibbon;
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/ui/action_sheet.dart' show menuAnchorAt;
 import 'package:niman/src/ui/comic_outline_painter.dart';
@@ -37,7 +40,7 @@ final class ComicPageMarks extends StatelessWidget {
   final ComicOpenMarks onOpen;
 
   /// The marks, by the area they point at: the same area is one outline.
-  Map<PageArea, List<AnnotationMark>> get _areas {
+  Map<PageArea, List<AnnotationMark>> _areas(List<AnnotationMark> marks) {
     final areas = <PageArea, List<AnnotationMark>>{};
     for (final mark in marks) {
       final area = switch (mark.place) {
@@ -49,14 +52,21 @@ final class ComicPageMarks extends StatelessWidget {
     return areas;
   }
 
+  /// How wide a bookmark's ribbon is on screen.
+  static const double _ribbon = 18;
+
   @override
   Widget build(BuildContext context) {
     if (marks.isEmpty) return const SizedBox.shrink();
     final scale = 1 / zoom;
+    final notes = [
+      for (final mark in marks)
+        if (!mark.isBookmark) mark,
+    ];
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        for (final (index, entry) in _areas.entries.indexed)
+        for (final (index, entry) in _areas(notes).entries.indexed)
           Positioned.fromRect(
             rect: _scaled(unitRectOf(entry.key)),
             child: MouseRegion(
@@ -75,18 +85,27 @@ final class ComicPageMarks extends StatelessWidget {
               ),
             ),
           ),
-        Positioned(
-          top: 8 * scale,
-          right: 8 * scale,
-          child: Transform.scale(
-            scale: scale,
-            alignment: Alignment.topRight,
-            child: _Badge(
-              count: marks.length,
-              onTap: (anchor) => onOpen(marks, anchor),
+        if (notes.length < marks.length)
+          Positioned(
+            top: 0,
+            left: 8 * scale,
+            width: _ribbon * scale,
+            height: _ribbon * 1.5 * scale,
+            child: const BookmarkRibbon(),
+          ),
+        if (notes.isNotEmpty)
+          Positioned(
+            top: 8 * scale,
+            right: 8 * scale,
+            child: Transform.scale(
+              scale: scale,
+              alignment: Alignment.topRight,
+              child: _Badge(
+                count: notes.length,
+                onTap: (anchor) => onOpen(notes, anchor),
+              ),
             ),
           ),
-        ),
       ],
     );
   }

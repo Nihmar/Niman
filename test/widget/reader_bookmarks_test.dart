@@ -227,6 +227,9 @@ void main() {
 
   testWidgets('a file with no contents opens at its bookmarks', (tester) async {
     final (contents, _, _) = await pump(tester, entries: const []);
+    // A book's can be given some, or could but for a reason.
+    contents.edit = (run: null, reason: 'read only');
+    await tester.pump();
     expect(contents.canShow(ReaderPanelPart.contents), isTrue);
     await tap(tester, button);
     expect(row(0), findsOneWidget);
@@ -234,6 +237,17 @@ void main() {
     expect(find.text(AppStrings.epubContentsNone), findsOneWidget);
     await tap(tester, toBookmarks);
     expect(row(0), findsOneWidget);
+    await tap(tester, button);
+    expect(panel, findsNothing);
+  });
+
+  testWidgets('a file with no contents to have lists its bookmarks alone '
+      '(#1574)', (tester) async {
+    await pump(tester, entries: const []);
+    await tap(tester, button);
+    expect(row(0), findsOneWidget);
+    expect(find.byKey(const Key('reader-panel-switch')), findsNothing);
+    expect(find.text(AppStrings.bookmarks), findsOneWidget);
     await tap(tester, button);
     expect(panel, findsNothing);
   });

@@ -773,8 +773,9 @@ library.
   keyboard as the bar opens, and `Ctrl+F` again, with the bar open, brings
   it back to the field with its text selected. **Outline** shows
   the PDF's own contents, indented by depth, each with its page, in the same
-  panel as [a book's](#the-contents-of-a-book-or-a-pdf); it is off for a PDF
-  without an outline.
+  panel as [a book's](#the-contents-of-a-book-or-a-pdf), and the PDF's
+  [bookmarks](#bookmarks-in-a-book) with them. For a PDF without an outline it
+  opens the bookmarks, and is off where there are none to have.
   **Pages** shows every page as a thumbnail, the page you are on outlined
   (the same grid as a comic's), a click going to it, in the same panel as the
   contents: see [the panel](#the-contents-of-a-book-or-a-pdf). A scanned PDF
@@ -992,15 +993,17 @@ library.
   once you pick an entry, click the text or press **Esc**.
 - On a phone, and on a tablet without the room, it is a **sheet** from the
   bottom, opened at the chapter you are reading.
-- A book's [bookmarks](#bookmarks-in-a-book) are behind the same button: the
-  **Outline | Bookmarks** switch at the top goes from the ones to the others.
+- The [bookmarks](#bookmarks-in-a-book) of a book or a PDF are behind the same
+  button: the **Outline | Bookmarks** switch at the top goes from the ones to
+  the others.
 - **Filter titles** leaves the entries with what you type in their title,
   whatever the case and the accents.
 - **From the keyboard**: opened on a desktop, the filter has the keys. The
   arrows move over the entries, **Enter** goes to the one they are on, and
   **Esc** clears the filter, then goes back to the text.
 
-A PDF without a table of contents has the button greyed. An EPUB without one
+A PDF without a table of contents opens at its bookmarks; outside a library,
+where it has none, the button is greyed. An EPUB without one
 opens an empty panel that offers to [give it
 some](#editing-a-books-contents-list); where the book cannot be edited, its
 button is greyed too.
@@ -1055,10 +1058,11 @@ read safely is refused with a message.
   wider than tall, or marked as a double page in `ComicInfo.xml`), the
   pairing starting again after it.
 - **The comic's row**, under it: on a phone the **pages** grid, how far you
-  have read, **full screen** and **⋯** (*Annotate*, the look, the link,
-  *Open in default app*); on a tablet and a desktop the comic's name over
-  how far you have read, the track across the row, and at its end buttons
-  for the pages, the look, annotating, the link and full screen. **How far** reads `Page 12 of 48 · 25%` (`Pages 12–13 of
+  have read, the [**bookmark**](#bookmarks-in-a-book), **full screen** and **⋯**
+  (*Bookmarks*, *Annotate*, the look, the link, *Open in default app*); on a
+  tablet and a desktop the comic's name over how far you have read, the track
+  across the row, and at its end buttons for the pages, the bookmarks, the
+  look, the bookmark, annotating, the link and full screen. **How far** reads `Page 12 of 48 · 25%` (`Pages 12–13 of
   180 · 7%` for a pair), and its track is the comic's scrubber: tap or
   drag along it to go to a page. Right to left it fills from the right.
 - **The pages grid** shows every page small, the one being read outlined;
@@ -1299,12 +1303,14 @@ delete an annotation there, and the file follows.
 
 ### Bookmarks in a book
 
-A bookmark is a place to come back to, for an EPUB in a library (#1573). PDFs
-and comics have none yet.
+A bookmark is a place to come back to, for an EPUB (#1573), a PDF or a comic
+(#1574) in a library.
 
 - **The bookmark button**, on the book's row, keeps the paragraph at the top
   of the page; so does `Ctrl/⌘+Shift+D`. A small ribbon beside the paragraph
-  shows it. While a bookmark is on screen the button is filled, and pressing it
+  shows it. In a PDF the first line on screen is kept, with a ribbon at the
+  page's edge; in a scanned PDF and in a comic, the page, and of two pages side
+  by side the first. While a bookmark is on screen the button is filled, and pressing it
   takes that bookmark away; the message that says so has **Undo**. With several
   on screen, the first goes.
 - **The list** is with the book's contents: **Outline**, then **Bookmarks** in
@@ -1314,7 +1320,11 @@ and comics have none yet.
   there. The filter looks in the names and in those words.
 - **A bookmark's menu** — the **⋮** at the end of its row, a right click, a
   long press — has **Rename**, **Copy link to this place** and **Delete**. A
-  bookmark is named after its chapter until you rename it.
+  bookmark is named after its chapter until you rename it; in a comic, in a
+  scanned PDF and in a PDF without an outline it is *Page 12*.
+- **A PDF's list** is behind its **Outline** button, as a book's; a PDF without
+  an outline opens at its bookmarks. **A comic's** has a button of its own
+  beside the pages, in the **⋯** sheet on a phone. The list says the page.
 
 A bookmark is kept in the book's companion note, made if there is none, as a
 highlight is, with `bookmark=1` in its link and its name as the link's text:
@@ -1331,7 +1341,7 @@ nearest one left. *Gather highlights*, the flashcards made from a book and the
 *With highlights* filter of [Books](shelf.md) do not count bookmarks.
 
 With *Annotations* off in [Features](features.md) there are no bookmarks, and
-the notes stay. For a book opened from outside a library the button is greyed,
+the notes stay. For a book, a PDF or a comic opened from outside a library the button is greyed,
 and says that the book has to be added to one.
 
 ### Highlighting a PDF or a book

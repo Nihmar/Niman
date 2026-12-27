@@ -41,19 +41,30 @@ final class RibbonedBlock extends StatelessWidget {
       child,
       if (bookmarked)
         PositionedDirectional(
-          key: const Key('bookmark-ribbon'),
           start: -(width + _gap),
           top: 0,
           width: width,
           height: lineHeight,
-          child: Semantics(
-            label: AppStrings.bookmark,
-            child: CustomPaint(
-              painter: _Ribbon(Theme.of(context).colorScheme.primary),
-            ),
-          ),
+          child: const BookmarkRibbon(),
         ),
     ],
+  );
+}
+
+/// The ribbon a bookmarked place has, in the box it is given.
+final class BookmarkRibbon extends StatelessWidget {
+  /// The ribbon.
+  const new() : super(key: const Key('bookmark-ribbon'));
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: Semantics(
+      label: AppStrings.bookmark,
+      child: CustomPaint(
+        painter: _Ribbon(Theme.of(context).colorScheme.primary),
+        child: const SizedBox.expand(),
+      ),
+    ),
   );
 }
 

@@ -251,9 +251,9 @@ Reading a book or a PDF, with a selection:
   have given `Ctrl+D` to one in Settings → Keyboard shortcuts, which also lists
   it, under *Reading books and PDFs*.
 
-Reading a book:
+Reading a book, a PDF or a comic:
 
-- `Ctrl/⌘+Shift+D` — bookmark the paragraph at the top of the page, or take away
+- `Ctrl/⌘+Shift+D` — bookmark the place at the top of the page, or take away
   the bookmark on screen (see
   [organization](organization.md#bookmarks-in-a-book)). It is listed and left to
   the app's commands as *Look up* is.

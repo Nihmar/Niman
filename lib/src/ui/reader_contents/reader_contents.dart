@@ -147,6 +147,11 @@ final class ReaderContents extends ChangeNotifier {
     _announce();
   }
 
+  /// Whether there is a switch between the contents and the bookmarks: not in a
+  /// file with no contents, and none to be given, as a comic.
+  bool get switches =>
+      _bookmarks != null && (_entries.isNotEmpty || _edit != null);
+
   /// Whether the file has any bookmark.
   bool _marked = false;
 
@@ -383,6 +388,7 @@ final class ReaderContents extends ChangeNotifier {
           current,
           edit: _edit,
           bookmarks: _bookmarks,
+          switches: switches,
           part: part,
           onPart: _ask,
         );

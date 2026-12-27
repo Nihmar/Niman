@@ -105,6 +105,15 @@ final class ComicReadingState extends State<ComicReading> {
   /// The paged view, while the comic is read in pages.
   ComicPagedViewState? get paged => _paged.currentState;
 
+  /// The pages on screen (from 0) of a comic read in pages: both of a spread,
+  /// whichever of the two it was opened at. Null in a stream.
+  ({int first, int last})? get shown {
+    final view = paged?.view;
+    return view == null
+        ? null
+        : (first: view.first, last: view.second ?? view.first);
+  }
+
   /// The stream, while the comic is read as one.
   ComicStreamViewState? get stream => _stream.currentState;
 
