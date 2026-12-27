@@ -92,8 +92,9 @@ final class PageBookmarks extends FileBookmarks {
   int _wasTitled = 0;
   List<PageBookmark> _found = const [];
 
-  /// The bookmarks, in the file's order.
-  List<PageBookmark> get found => _found;
+  /// The page (from 1) of each of the [rows], for the ticks of the progress
+  /// track.
+  List<int> get rowPages => [for (final bookmark in _found) bookmark.page];
 
   @override
   bool get offered => pages.annotates || outside;

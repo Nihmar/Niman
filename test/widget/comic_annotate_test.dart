@@ -877,6 +877,29 @@ void main() {
       },
     );
 
+    annotateTest(
+      'has a tick on the wide track, and a tap near one goes '
+      'there (#1575)',
+      size: const Size(1200, 800),
+      (tester) async {
+        look();
+        marks.marks = [on(5)];
+        final state = await pump(tester, comic(10));
+        final track = tester.getRect(
+          find.byKey(const Key('comic-progress-track')),
+        );
+        final tick = tester.getRect(find.byKey(const Key('bookmark-tick-0')));
+        expect(tick.center.dx, closeTo(track.center.dx, 2));
+        await tester.tapAt(tick.center + const Offset(8, 0));
+        await tester.pumpAndSettle();
+        expect(state.page, 5);
+        // Elsewhere a tap is the track's own.
+        await tester.tapAt(track.centerRight - const Offset(2, 0));
+        await tester.pumpAndSettle();
+        expect(state.page, 10);
+      },
+    );
+
     annotateTest("a phone's list is in the comic's sheet", (tester) async {
       look();
       marks.marks = [on(3)];

@@ -356,13 +356,18 @@ void main() {
       },
     );
 
-    test("a bookmark is not of the book page's marks (#1573)", () async {
+    test("a bookmark is apart from the book page's marks (#1575)", () async {
       final bookmark = mark(3).replaceFirst('page=3', 'page=3&bookmark=1');
       expect(bookmark, contains('bookmark=1'));
       await note('a', '', '${mark(7)}\n\n$bookmark\n');
+      final read = (await books.read(_dune))!;
       expect(
-        [for (final m in (await books.read(_dune))!.marks) m.place],
+        [for (final m in read.marks) m.place],
         [const PdfLocation(page: 7)],
+      );
+      expect(
+        [for (final m in read.bookmarks) m.place],
+        [const PdfLocation(page: 3)],
       );
     });
 

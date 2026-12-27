@@ -1,5 +1,6 @@
 // The highlights and annotations of a library book's page (#1524): the
-// heading, each mark, the colours, and a book with thousands of them.
+// heading, each mark, the colours, and a book with thousands of them; and its
+// bookmarks, over them (#1575).
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
@@ -35,6 +36,33 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(LocalBookMarkTile), findsNWidgets(2));
+  });
+
+  testWidgets('lists the bookmarks apart, over the highlights, and a tap opens '
+      'the book there (#1575)', (tester) async {
+    final h = LocalBookHarness(
+      tester,
+      source: FakeLocalBookSource(
+        book: fakeLocalBook(
+          marks: [fakeHighlight(0)],
+          bookmarks: [
+            fakeBookmark(4, label: 'The storm', quote: 'A wall of sand'),
+            fakeBookmark(8, label: 'Page 9'),
+          ],
+        ),
+      ),
+    );
+    await h.open();
+    expect(find.text('${AppStrings.bookmarks} \u00b7 2'), findsOneWidget);
+    expect(find.text('The storm'), findsOneWidget);
+    expect(find.text('A wall of sand'), findsOneWidget);
+    expect(find.text('Page 9'), findsOneWidget);
+    expect(
+      tester.getTopLeft(h.key('local-book-bookmark-1')).dy,
+      lessThan(tester.getTopLeft(h.key('local-book-mark-0')).dy),
+    );
+    await tester.tap(h.key('local-book-bookmark-0'));
+    expect(h.log, ['place:5']);
   });
 
   testWidgets('a tap opens the place of the mark', (tester) async {

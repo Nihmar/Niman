@@ -79,6 +79,9 @@ final class EpubBookmarks extends FileBookmarks {
       ? null
       : {for (final bookmark in _read(places().document!)) bookmark.line};
 
+  /// The line of each of the [rows], for the ticks of the progress track.
+  List<int> get rowLines => [for (final bookmark in _found) bookmark.line];
+
   /// [page], the book, followed as its lines come on screen without a scroll:
   /// laid out for the first time, or in another width.
   Widget watch(Widget page) => NotificationListener<ScrollMetricsNotification>(

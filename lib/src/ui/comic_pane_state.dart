@@ -461,6 +461,7 @@ final class ComicPaneState extends State<ComicPane> {
             onJump: _jump,
             onScrub: (active) => _controls.scrub(active: active),
             onControls: _controls.tap,
+            bookmarks: _bookmarks,
             shape: shape,
             heading: heading,
           );

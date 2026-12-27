@@ -21,6 +21,7 @@ final class LocalBook {
     this.companion,
     this.catalogId,
     this.marks = const [],
+    this.bookmarks = const [],
     this.rewriteBar,
   });
 
@@ -47,6 +48,9 @@ final class LocalBook {
 
   /// Its highlights and annotations, in the notes' order.
   final List<AnnotationMark> marks;
+
+  /// Its bookmarks (#1575), in the notes' order.
+  final List<AnnotationMark> bookmarks;
 
   /// Why an EPUB would not take a change of its details or its cover now;
   /// null when it would, and for a book of another kind, which takes none.

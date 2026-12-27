@@ -487,6 +487,7 @@ final class EpubPaneState extends State<EpubPane> {
       onControls: _controls.tap,
       onSeek: (place) => _readKey.currentState?.showAnchor(place),
       onScrub: (active) => _controls.scrub(active: active),
+      bookmarks: _bookmarks,
       shape: shape,
       heading: heading,
     );

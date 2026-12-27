@@ -2,7 +2,8 @@
 
 The plan, written before the code (2026-12-23), and how the first phase was
 built ([EPUB](#as-built-epub-1573), [PDFs and
-comics](#as-built-pdfs-and-comics-1574)). The screens are in [docs/design/bookmarks](../design/bookmarks/README.md). The
+comics](#as-built-pdfs-and-comics-1574), [the track and the book's
+page](#as-built-the-track-and-the-books-page-1575)). The screens are in [docs/design/bookmarks](../design/bookmarks/README.md). The
 readers remember one place per file (`.niman/reading.json`), and highlights
 mark a passage; neither says "I want to come back here".
 
@@ -163,3 +164,24 @@ waits for the page now, after drawing the marks of the pages already there.
 
 Tests: `pdf_contents_test.dart`, `comic_annotate_test.dart`,
 `reader_bookmarks_test.dart`.
+
+## As built: the track and the book's page (#1575)
+
+**The ticks** are `BookmarkTicks`, over the track of the wide line of a book and
+of a comic, in the theme's third colour as the mockup has them in amber. A book's
+track is the chapter's or the book's, and has the ticks of what it covers. A
+comic's is where the fill ends on that page, from the right in one read right to
+left. The tap is taken within 10 px of a tick, the nearest first, and anywhere
+else is what it was: the next view for a book, that page for a comic. A drag
+that starts on a tick is a drag. The phone's line and the hairline have none, as
+the plan says, and **a PDF has no progress track**: its bookmarks are in its
+list and on the book's page.
+
+To a screen reader the line is one adjustable control, as before; the bookmarks
+are reached from the list.
+
+**The book's page** has a section of them over the highlights, in the notes'
+order as those are (`LocalBook.bookmarks`), each with its name and its words.
+
+Tests: `epub_pane_test.dart`, `comic_annotate_test.dart`,
+`local_book_marks_test.dart`, `library_local_books_test.dart`.

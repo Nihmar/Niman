@@ -17,8 +17,8 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
 /// A library book's page (#1524, mockups D5 and P3): the cover, what the file
-/// is, whether it is read, the reader's stars and review, and the highlights
-/// and annotations, in one scroll.
+/// is, whether it is read, the reader's stars and review, the bookmarks, and
+/// the highlights and annotations, in one scroll.
 ///
 /// The shape follows the width the page is given: from [wideMinWidth] the cover
 /// stands at the start with everything beside it, below it the cover is small
@@ -297,6 +297,7 @@ final class _LocalBookPageState extends State<LocalBookPage> {
 
   Widget _scroll(bool wide) {
     final c = _controller;
+    final indent = wide ? LocalBookHead.coverWidth + LocalBookHead.gap : 0.0;
     return CustomScrollView(
       key: const Key('local-book-page'),
       slivers: [
@@ -324,10 +325,22 @@ final class _LocalBookPageState extends State<LocalBookPage> {
           ),
         ),
         SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          sliver: LocalBookMarks(
+            marks: c.annotates ? c.bookmarks : const [],
+            heading: AppStrings.bookmarks,
+            name: 'local-book-bookmark',
+            indent: indent,
+            onOpenPlace: widget.onOpenPlace,
+          ),
+        ),
+        SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           sliver: LocalBookMarks(
             marks: c.annotates ? c.marks : const [],
-            indent: wide ? LocalBookHead.coverWidth + LocalBookHead.gap : 0,
+            heading: AppStrings.gatherHighlightsHeading,
+            name: 'local-book-mark',
+            indent: indent,
             onOpenPlace: widget.onOpenPlace,
           ),
         ),

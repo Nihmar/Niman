@@ -140,6 +140,9 @@ final class LocalBookController extends ChangeNotifier {
   /// The highlights and annotations, in the notes' order.
   List<AnnotationMark> get marks => _loaded?.marks ?? const [];
 
+  /// The bookmarks (#1575), in the notes' order.
+  List<AnnotationMark> get bookmarks => _loaded?.bookmarks ?? const [];
+
   /// Reads the book again after a failure.
   void retry() {
     if (_disposed) return;

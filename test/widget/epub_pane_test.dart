@@ -20,6 +20,7 @@ import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
+import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/range_highlight.dart';
@@ -1863,6 +1864,42 @@ void main() {
       expect(filled(tester), isTrue);
       await tester.pumpWidget(const SizedBox());
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    testWidgets('has a tick on the wide track, and a tap near one goes there '
+        '(#1575)', (tester) async {
+      EpubLooks.apply(const EpubLook(progress: EpubProgressView.book));
+      addTearDown(EpubLooks.reset);
+      marks.marks = [at(two, 160, 'Far'), at(one, 0, 'Near')];
+      await open(tester);
+      final track = tester.getRect(
+        find.byKey(const Key('epub-progress-scrubber')),
+      );
+      Rect tick(int index) =>
+          tester.getRect(find.byKey(Key('bookmark-tick-$index')));
+      expect(tick(0).left, closeTo(track.left, 1), reason: "the book's order");
+      expect(tick(1).center.dx, greaterThan(track.center.dx));
+
+      int top() => tester
+          .state<MarkdownReadViewState>(find.byType(MarkdownReadView))
+          .topAnchor!
+          .line;
+      expect(top(), 0);
+      await tester.tapAt(tick(1).center - const Offset(7, 0));
+      await tester.pumpAndSettle();
+      final there = top();
+      expect(there, greaterThan(100));
+
+      // Away from the ticks a tap is the line's own, and goes to no place.
+      await tester.tapAt(track.center - Offset(track.width / 4, 0));
+      await tester.pumpAndSettle();
+      expect(top(), there);
+      // The chapter's track has the ticks of the chapter.
+      EpubLooks.apply(const EpubLook());
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('bookmark-tick-1')), findsOneWidget);
+      expect(find.byKey(const Key('bookmark-tick-0')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
 
     testWidgets('a bookmarked paragraph is not a mark to open', (tester) async {
       marks.marks = [at(one, 2)];

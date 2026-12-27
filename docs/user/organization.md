@@ -1318,6 +1318,11 @@ A bookmark is a place to come back to, for an EPUB (#1573), a PDF or a comic
   has no contents opens at its bookmarks. Each says its name, the first words
   of its paragraph, its chapter and how far into the book it is; pick one to go
   there. The filter looks in the names and in those words.
+- **On a tablet and a desktop** a book's and a comic's progress track has a small
+  tick for each bookmark, those of the chapter while the track is the chapter's.
+  A tap near one goes to it. A PDF has no such track.
+- **The book's page** in [Books](shelf.md) lists its bookmarks over its
+  highlights; a tap opens the book there.
 - **A bookmark's menu** — the **⋮** at the end of its row, a right click, a
   long press — has **Rename**, **Copy link to this place** and **Delete**. A
   bookmark is named after its chapter until you rename it; in a comic, in a
