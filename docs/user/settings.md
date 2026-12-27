@@ -102,7 +102,9 @@ of the events read, and the import and the export of the events as `.ics`), and
 **Settings → Statistics** has the three switches of what the library records of
 your activity: *Reading time*, *Study* and *Words written*. They are the ones
 the page asks about the first time it is opened, and they travel with the
-library ([statistics](statistics.md#what-is-recorded-if-you-say-so)).
+library ([statistics](statistics.md#what-is-recorded-if-you-say-so)). Under them
+are the two [goals](statistics.md#goals), *Books in a year* and *Minutes read a
+day*, each off until set.
 
 ### Index and search
 
@@ -129,7 +131,8 @@ conversion:
   file goes, as the note's ⋮ menu does. The row names the note; with none on
   screen it stays in its place, greyed, and says to open a note first.
 - **Convert library…** converts the whole library, as the palette's
-  *Convert library…* does: one file a note, one book or one zip.
+  *Convert library…* does: one file a note, one book, one PDF or
+  one zip.
 - **Convert a book…** and **Convert a web page…** ask for a file outside the
   library. One in it is converted from its row menu in the tree
   (**Convert…**), as a folder is.
@@ -306,6 +309,7 @@ sync) in `.niman/settings.json`.
 | `spellDictionaries` | [] (= locale default) | Spellcheck dictionaries, selection order: hunspell's on Linux, the system's languages (`it-IT`) on Windows, macOS and iOS. They are also the languages whose [other forms of a word](search.md#the-languages-of-the-forms) Search finds |
 | `reminderShowTokens` | false | Keep `+`/`@`/`#` markers in reminder notifications |
 | `activity` | none (= never asked) | What the library records for its [statistics](statistics.md), and the day each thing was first turned on: `{"reading": {"on": true, "since": "2026-12-23"}, "study": …, "words": …}` |
+| `activityGoals` | none (= no goal) | The library's [goals](statistics.md#goals), each absent until set: `{"books": 20, "minutes": 30}` |
 | `journalFolder` | `Journal` | Where the [journal](journal.md)'s entries go (empty = the root) |
 | `journalEntryName` | `YYYY/MM/YYYY-MM-DD` | An entry's name: `YYYY` `MM` `M` `DD` `D`, `/` for a folder, `'quoted'` text |
 | `journalTemplate` | none (= a heading with the date) | The template an entry is made from, library-relative |

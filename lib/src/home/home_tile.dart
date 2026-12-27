@@ -42,7 +42,10 @@ enum HomeTileKind {
   study,
 
   /// The books, comics and PDFs read last, with how far (#1473).
-  continueReading;
+  continueReading,
+
+  /// The week's tasks, reading and journal days (#1577).
+  activity;
 
   /// Whether a Home may hold several: each actions tile is its own group
   /// of buttons, each search tile its own query. The others show the
@@ -56,7 +59,8 @@ enum HomeTileKind {
     recent ||
     journalCalendar ||
     study ||
-    continueReading => (w: 1, h: 2),
+    continueReading ||
+    activity => (w: 1, h: 2),
     eventsToday => (w: 2, h: 1),
     actions || search => (w: 2, h: 1),
     pinned || topTags || randomNote => (w: 1, h: 1),

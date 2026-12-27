@@ -232,7 +232,7 @@ final class _PreviewOverlayState extends State<PreviewOverlay> {
         PlusHandle(
           key: const Key('builder-add-beside'),
           center: centers.beside,
-          label: AppStrings.diagramBuilderAddBeside,
+          label: handles.besideLabel ?? AppStrings.diagramBuilderAddBeside,
           onPressed: () => handles.onBeside?.call(id),
         ),
     ];

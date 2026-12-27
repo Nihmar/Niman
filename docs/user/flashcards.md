@@ -204,10 +204,12 @@ your study: the **streak** of days in a row, today included or ending
 yesterday, on which you reviewed a card; the share of reviewed cards you
 **remembered** (the last review was not Again); the cards due on each of
 the next 14 days (the first bar is today, with what is overdue); and the
-cards last reviewed on each of the past 14 days. They are counted from
-the review state alone, which keeps each card's last review and not a log:
-a card counts for the day it was last reviewed, so the past days are a
-lower bound. Nothing in your notes changes.
+cards reviewed on each of the past 14 days. Those days, and the streak,
+come from the [activity record](statistics.md#what-is-recorded-if-you-say-so)
+where it was on: every card you graded that day. Where it was not, they come
+from the review state, which keeps each card's last review and not a log: a
+card counts for the day it was last reviewed, so the day is a lower bound.
+Nothing in your notes changes.
 
 ## Where the progress is kept
 

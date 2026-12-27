@@ -1,22 +1,22 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/render/caret_panels.dart';
 import 'package:niman/src/markdown/render/source_context_menu.dart';
 import 'package:niman/src/markdown/render/source_touch.dart';
-import 'package:niman/src/markdown/render/wikilink_suggest.dart';
 
 /// The keys the source view's note answers on its focus, before its
-/// shortcuts: the wikilink panel's while it is open, Escape, the way out of
+/// shortcuts: the caret panels' while one is open, Escape, the way out of
 /// a table, and the menu key.
 ///
 /// The view hands [handle] to its `Focus`; everything else goes on to the
 /// note's shortcuts.
 final class SourceMenuKeys {
-  /// The keys over the view's [_menu], [_touch] and [_suggest].
+  /// The keys over the view's [_menu], [_touch] and [_panels].
   new({
     required this._menu,
     required this._touch,
-    required this._suggest,
+    required this._panels,
     required this._selection,
     required this._placeCaret,
     required this._cancelDrop,
@@ -29,8 +29,8 @@ final class SourceMenuKeys {
   /// The selection by touch.
   final SourceTouchSelection _touch;
 
-  /// The wikilink suggester.
-  final WikilinkSuggestController _suggest;
+  /// The wikilink suggester and the `/` menu.
+  final CaretPanels _panels;
 
   /// The caret.
   final SelectionModel Function() _selection;
@@ -57,10 +57,10 @@ final class SourceMenuKeys {
     final control = HardwareKeyboard.instance.isControlPressed;
     final alt = HardwareKeyboard.instance.isAltPressed;
     final meta = HardwareKeyboard.instance.isMetaPressed;
-    // The wikilink suggester owns its keys while it is open, and only then
-    // (#475); with no panel the keys fall through to the note's own table
-    // exactly as they did.
-    final taken = _suggest.handleKey(
+    // The wikilink suggester and the `/` menu own their keys while one is
+    // open, and only then (#475, #1465); with no panel the keys fall through
+    // to the note's own table exactly as they did.
+    final taken = _panels.handleKey(
       key,
       modified: shift || control || alt || meta,
     );

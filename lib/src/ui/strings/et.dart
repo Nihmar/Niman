@@ -1737,6 +1737,8 @@ final class EstonianStrings extends Strings {
   @override
   String get insertFootnote => 'Joonealune märkus';
   @override
+  String get insertCallout => 'Esiletõstetud plokk';
+  @override
   String get insertRule => 'Horisontaaljoon';
   @override
   String get insertCodeBlock => 'Koodiplokk';
@@ -6244,6 +6246,29 @@ final class EstonianStrings extends Strings {
   @override
   String get statisticsNext => 'Järgmine periood';
   @override
+  String get homeTileActivity => 'Tegevus';
+  @override
+  String get statisticsThisWeek => 'See nädal';
+  @override
+  String get studyStatsRecorded => 'Viimase 14 päeva jooksul korratud kaardid';
+  @override
+  String get statisticsGoals => 'Eesmärgid';
+  @override
+  String get statisticsGoalsHint =>
+      'Näidatakse lehel Statistika ja paanil Tegevus. Teavitusi pole';
+  @override
+  String get statisticsGoalBooks => 'Raamatuid aastas';
+  @override
+  String get statisticsGoalMinutes => 'Lugemisminuteid päevas';
+  @override
+  String statisticsBooksIn(String year) => 'Raamatud aastal $year';
+  @override
+  String get statisticsReadToday => 'Täna loetud';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
+  String get statisticsGoalNeedsReading => 'Vajab lugemisaja salvestamist';
+  @override
   String get featureAboutStatistics =>
       'Tehtud ülesanded, päevikupäevad, läbi loetud raamatud ning aeg '
       'ja sõnad, mida lubad loendada';
@@ -7566,6 +7591,131 @@ final class EstonianStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Uus sektordiagramm';
   @override
+  String get diagramBuilderTitleMindMap => 'Uus mõttekaart';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Muuda mõttekaarti';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Mõttekaart. Teemasid: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Lisa teema selle alla';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Lisa teema selle kõrvale';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Kas kustutada see teema?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Samuti kustuvad teemad selle all: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Ilma piirjooneta';
+  @override
+  String get diagramBuilderShapeCloud => 'Pilv';
+  @override
+  String get diagramBuilderShapeBang => 'Plahvatus';
+  @override
+  String get diagramBuilderTitleGantt => 'Uus Gantti diagramm';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Muuda Gantti diagrammi';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Gantti diagramm. Ülesandeid: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt => 'Diagrammi nägemiseks lisa ülesanne.';
+  @override
+  String get diagramBuilderAddTask => 'Ülesanne';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Lisa ülesanne pärast seda';
+  @override
+  String get diagramBuilderTaskStarts => 'Algab';
+  @override
+  String get diagramBuilderTaskEnds => 'Lõpeb';
+  @override
+  String get diagramBuilderTaskPrevious => 'Kui eelmine lõpeb';
+  @override
+  String get diagramBuilderTaskOnDate => 'Kuupäeval';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Kuni algab: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Kestab';
+  @override
+  String get diagramBuilderTaskHours => 'Tunnid';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minutid';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Kirjuta see kujul $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Edenemine';
+  @override
+  String get diagramBuilderTaskPlanned => 'Kavandatud';
+  @override
+  String get diagramBuilderTaskActive => 'Pooleli';
+  @override
+  String get diagramBuilderTaskDone => 'Tehtud';
+  @override
+  String get diagramBuilderTaskCritical => 'Kriitiline';
+  @override
+  String get diagramBuilderTaskMilestone => 'Verstapost';
+  @override
+  String get diagramBuilderDaysOff => 'Vabad päevad';
+  @override
+  String get diagramBuilderDayOff => 'Kuupäev';
+  @override
+  String get diagramBuilderAxisFormat => 'Kuupäevad teljel';
+  @override
+  String get diagramBuilderTitleTimeline => 'Uus ajajoon';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Muuda ajajoont';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Ajajoon. Perioode: $periods. Sündmusi: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline => 'Ajajoone nägemiseks lisa periood.';
+  @override
+  String get diagramBuilderAddPeriod => 'Periood';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Kas kustutada see periood?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Samuti kustuvad selle sündmused: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Uus olekudiagramm';
+  @override
+  String get diagramBuilderEditTitleState => 'Muuda olekudiagrammi';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Olekudiagramm. Olekuid: $states. Nooli: $arrows.';
+  @override
+  String get diagramBuilderEmptyState => 'Diagrammi nägemiseks lisa olek.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Olekud $count';
+  @override
+  String get diagramBuilderAddState => 'Olek';
+  @override
+  String get diagramBuilderAddStateAfter => 'Lisa olek pärast seda';
+  @override
+  String get diagramBuilderAddStateBeside => 'Lisa olek selle kõrvale';
+  @override
+  String get diagramBuilderShapeStart => 'Algus';
+  @override
+  String get diagramBuilderShapeEnd => 'Lõpp';
+  @override
+  String get diagramBuilderShapeFork => 'Hargnemine või ühinemine';
+  @override
+  String get diagramBuilderNoStates => 'Olekuid pole veel. Lisa üks allpool.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Nooli pole veel. Ühenda kaks olekut noolega.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Kas kustutada see olek?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Olekuid selles: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Rühmi pole veel. Rühm on olek, mis sisaldab teisi.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Märkus: $name';
+  @override
   String get diagramBuilderClose => 'Sulge';
   @override
   String get diagramBuilderInsert => 'Lisa';
@@ -8000,8 +8150,7 @@ final class EstonianStrings extends Strings {
   @override
   String get diagramIssueSyntaxError => 'Mermaid ei saa sellest reast aru.';
   @override
-  String get diagramIssueWrongKind =>
-      'See pole sektordiagramm, vooskeem ega jadadiagramm.';
+  String get diagramIssueWrongKind => 'Selle diagrammiliigi jaoks pole vormi.';
   @override
   String get diagramIssueNotEquivalent =>
       'Redaktor ei suutnud seda diagrammi täpselt sellisena tagasi kirjutada, '
@@ -8388,6 +8537,14 @@ final class EstonianStrings extends Strings {
   String get convertHowZip => 'Kõik ühes zip-failis';
   @override
   String get convertHowZipDetail => 'Üks fail saatmiseks';
+  @override
+  String get convertHowOnePdf => 'Üks PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Iga märge uuel lehel, kõigepealt sisukord';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Märkmed on ühe PDF-i jaoks liiga suured. Tee zip.';
   @override
   String get convertPerChapterBooks => 'Kaust iga raamatu jaoks';
   @override

@@ -8,6 +8,7 @@ import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/rows_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_boxes.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
@@ -17,9 +18,16 @@ import 'package:niman/src/diagrams/builder/slice_draft.dart';
 /// [draft] has no such part.
 String? draftPartText(DiagramDraft draft, DraftPart part) {
   if (!draftHasPart(draft, part)) return null;
+  if (draft is RowsDraft) {
+    final row = draft.rowOf(part);
+    return row == null ? draft.title ?? '' : draft.textAt(row);
+  }
   return switch (part) {
     DraftBox(:final id) => switch (draft) {
-      FlowchartDraft() => draft.step(id)?.label ?? draft.group(id)?.title,
+      FlowchartDraft() => switch (draft.step(id)) {
+        final step? => draft.hasText(step) ? step.label : null,
+        null => draft.group(id)?.title,
+      },
       SequenceDraft() => draft.participant(id)?.label ?? draft.box(id)?.title,
       _ => null,
     },
@@ -43,6 +51,10 @@ DiagramDraft withDraftPartText(
   String text,
 ) {
   if (!draftHasPart(draft, part)) return draft;
+  if (draft is RowsDraft) {
+    final row = draft.rowOf(part);
+    return row == null ? draft.withTitle(text) : draft.withTextAt(row, text);
+  }
   return switch ((draft, part)) {
     (final FlowchartDraft chart, DraftBox(:final id)) =>
       chart.step(id) == null

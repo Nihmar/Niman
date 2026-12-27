@@ -1707,6 +1707,8 @@ final class TurkishStrings extends Strings {
   @override
   String get insertFootnote => 'Dipnot';
   @override
+  String get insertCallout => 'Vurgu kutusu';
+  @override
   String get insertRule => 'Yatay çizgi';
   @override
   String get insertCodeBlock => 'Kod bloğu';
@@ -6238,6 +6240,30 @@ final class TurkishStrings extends Strings {
   @override
   String get statisticsNext => 'Sonraki dönem';
   @override
+  String get homeTileActivity => 'Etkinlik';
+  @override
+  String get statisticsThisWeek => 'Bu hafta';
+  @override
+  String get studyStatsRecorded => 'Son 14 günde tekrarlanan kartlar';
+  @override
+  String get statisticsGoals => 'Hedefler';
+  @override
+  String get statisticsGoalsHint =>
+      'İstatistikler sayfasında ve Etkinlik kutusunda görünür. Bildirim yok';
+  @override
+  String get statisticsGoalBooks => 'Yılda kitap';
+  @override
+  String get statisticsGoalMinutes => 'Günlük okuma dakikası';
+  @override
+  String statisticsBooksIn(String year) => '$year yılında kitaplar';
+  @override
+  String get statisticsReadToday => 'Bugün okunan';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
+  String get statisticsGoalNeedsReading =>
+      'Okuma süresinin kaydedilmesi gerekir';
+  @override
   String get featureAboutStatistics =>
       'Biten görevler, günlük yazılan günler, biten kitaplar ve '
       'saymasına izin verdiğiniz süre ve kelimeler';
@@ -7558,6 +7584,135 @@ final class TurkishStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Yeni pasta grafiği';
   @override
+  String get diagramBuilderTitleMindMap => 'Yeni zihin haritası';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Zihin haritasını düzenle';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Zihin haritası. Konular: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Bunun altına konu ekle';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Bunun yanına konu ekle';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Bu konu silinsin mi?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Silerseniz altındaki konular da silinir: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Çerçevesiz';
+  @override
+  String get diagramBuilderShapeCloud => 'Bulut';
+  @override
+  String get diagramBuilderShapeBang => 'Patlama';
+  @override
+  String get diagramBuilderTitleGantt => 'Yeni Gantt şeması';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Gantt şemasını düzenle';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Gantt şeması. Görevler: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Şemayı görmek için bir görev ekleyin.';
+  @override
+  String get diagramBuilderAddTask => 'Görev';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Bunun ardına görev ekle';
+  @override
+  String get diagramBuilderTaskStarts => 'Başlangıç';
+  @override
+  String get diagramBuilderTaskEnds => 'Bitiş';
+  @override
+  String get diagramBuilderTaskPrevious => 'Önceki bitince';
+  @override
+  String get diagramBuilderTaskOnDate => 'Bir tarihte';
+  @override
+  String diagramBuilderTaskUntil(String name) =>
+      'Şunun başlangıcına kadar: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Süre';
+  @override
+  String get diagramBuilderTaskHours => 'Saat';
+  @override
+  String get diagramBuilderTaskMinutes => 'Dakika';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      '$format biçiminde yazın';
+  @override
+  String get diagramBuilderTaskProgress => 'İlerleme';
+  @override
+  String get diagramBuilderTaskPlanned => 'Planlandı';
+  @override
+  String get diagramBuilderTaskActive => 'Sürüyor';
+  @override
+  String get diagramBuilderTaskDone => 'Bitti';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritik';
+  @override
+  String get diagramBuilderTaskMilestone => 'Dönüm noktası';
+  @override
+  String get diagramBuilderDaysOff => 'Tatil günleri';
+  @override
+  String get diagramBuilderDayOff => 'Tarih';
+  @override
+  String get diagramBuilderAxisFormat => 'Eksendeki tarihler';
+  @override
+  String get diagramBuilderTitleTimeline => 'Yeni zaman çizelgesi';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Zaman çizelgesini düzenle';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Zaman çizelgesi. Dönemler: $periods. Olaylar: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Zaman çizelgesini görmek için bir dönem ekleyin.';
+  @override
+  String get diagramBuilderAddPeriod => 'Dönem';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Bu dönem silinsin mi?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Silerseniz olayları da silinir: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Yeni durum diyagramı';
+  @override
+  String get diagramBuilderEditTitleState => 'Durum diyagramını düzenle';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Durum diyagramı. Durumlar: $states. Oklar: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Diyagramı görmek için bir durum ekleyin.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Durumlar $count';
+  @override
+  String get diagramBuilderAddState => 'Durum';
+  @override
+  String get diagramBuilderAddStateAfter => 'Bunun ardına durum ekle';
+  @override
+  String get diagramBuilderAddStateBeside => 'Bunun yanına durum ekle';
+  @override
+  String get diagramBuilderShapeStart => 'Başlangıç';
+  @override
+  String get diagramBuilderShapeEnd => 'Son';
+  @override
+  String get diagramBuilderShapeFork => 'Çatallanma veya birleşme';
+  @override
+  String get diagramBuilderNoStates => 'Henüz durum yok. Aşağıdan ekleyin.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Henüz ok yok. İki durumu Ok ile birleştirin.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Bu durum silinsin mi?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'İçindeki durumlar: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Henüz grup yok. Grup, başkalarını içeren bir durumdur.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Not: $name';
+  @override
   String get diagramBuilderClose => 'Kapat';
   @override
   String get diagramBuilderInsert => 'Ekle';
@@ -8001,8 +8156,7 @@ final class TurkishStrings extends Strings {
   @override
   String get diagramIssueSyntaxError => 'Mermaid bu satırı okuyamıyor.';
   @override
-  String get diagramIssueWrongKind =>
-      'Bu bir pasta grafiği, akış şeması veya sekans diyagramı değil.';
+  String get diagramIssueWrongKind => 'Bu tür diyagram için bir form yok.';
   @override
   String get diagramIssueNotEquivalent =>
       'Görsel düzenleyici bu diyagramı çizildiği gibi tam olarak geri '
@@ -8393,6 +8547,14 @@ final class TurkishStrings extends Strings {
   String get convertHowZip => 'Hepsi tek zip dosyasında';
   @override
   String get convertHowZipDetail => 'Gönderilecek tek dosya';
+  @override
+  String get convertHowOnePdf => 'Tek PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Her not yeni bir sayfada, önce içindekiler';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Notlar tek bir PDF için çok büyük. Zip yapın.';
   @override
   String get convertPerChapterBooks => 'Her kitap için bir klasör';
   @override

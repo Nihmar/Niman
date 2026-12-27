@@ -6,7 +6,8 @@
 /// across the room the row's buttons leave; and, with the row hidden, a
 /// hairline at the bottom whose tap brings the row back. The track fills
 /// from the right when the comic is read from right to left, and a tap on
-/// it counts from there.
+/// it counts from there. A wide line has a tick for each bookmark (#1575),
+/// where the track fills to on its page, and a tap near one goes there.
 ///
 /// To a screen reader the line is adjustable (#1440): it says how far in a
 /// percentage, and increase and decrease turn forward and back by
@@ -17,8 +18,10 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/bookmark_ticks.dart';
 import 'package:niman/src/ui/epub_progress_line.dart'
     show EpubProgressLine, EpubProgressShape;
+import 'package:niman/src/ui/page_bookmarks.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The pages in view, counted from 0: one, or the two of a spread.
@@ -34,6 +37,7 @@ final class ComicProgressLine extends StatefulWidget {
     this.onJump,
     this.onScrub,
     this.onControls,
+    this.bookmarks,
     this.shape = EpubProgressShape.inline,
     this.heading,
     super.key,
@@ -66,6 +70,9 @@ final class ComicProgressLine extends StatefulWidget {
   /// Shows the controls, which a tap on the hairline does; null leaves it
   /// inert.
   final VoidCallback? onControls;
+
+  /// The comic's bookmarks, ticks on a wide line's track; null for none.
+  final PageBookmarks? bookmarks;
 
   /// How the line is laid out.
   final EpubProgressShape shape;
@@ -149,6 +156,20 @@ final class _ComicProgressLineState extends State<ComicProgressLine> {
     );
   }
 
+  /// The bookmarks along the track.
+  List<BookmarkTick> get _bookmarkTicks {
+    final count = widget.pageCount;
+    return [
+      for (final (index, page)
+          in (widget.bookmarks?.rowPages ?? const []).indexed)
+        if (count > 0)
+          (
+            at: widget.rightToLeft ? 1 - page / count : page / count,
+            index: index,
+          ),
+    ];
+  }
+
   void _release() {
     final page = _scrubbing;
     setState(() => _scrubbing = null);
@@ -173,9 +194,10 @@ final class _ComicProgressLineState extends State<ComicProgressLine> {
   }
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: widget.here,
-    builder: (context, here, _) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([widget.here, widget.bookmarks]),
+    builder: (context, _) {
+      final here = widget.here.value;
       final shown = _scrubbing == null
           ? here
           : (first: _scrubbing!, last: _scrubbing!);
@@ -273,7 +295,13 @@ final class _ComicProgressLineState extends State<ComicProgressLine> {
               ),
             ),
             const SizedBox(width: 24),
-            Expanded(child: _scrubber(fill)),
+            Expanded(
+              child: BookmarkTicks(
+                ticks: _bookmarkTicks,
+                onOpen: (index) => widget.bookmarks?.open(index),
+                child: _scrubber(fill),
+              ),
+            ),
           ],
         ),
       ),

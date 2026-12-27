@@ -46,6 +46,17 @@ AnnotationMark fakeAnnotation(
   label: label,
 );
 
+/// A bookmark of the sample book at page [i].
+AnnotationMark fakeBookmark(int i, {String? label, String quote = ''}) =>
+    AnnotationMark(
+      note: 'Annotations/Dune - Annotation.md',
+      offset: i,
+      place: PdfLocation(page: i + 1),
+      bookmark: true,
+      label: label,
+      quote: quote,
+    );
+
 /// A book of the library with whatever its reader left on it.
 LocalBook fakeLocalBook({
   int? rating,
@@ -55,6 +66,7 @@ LocalBook fakeLocalBook({
   String? companion = 'Annotations/Dune - Annotation.md',
   String? catalogId,
   List<AnnotationMark> marks = const [],
+  List<AnnotationMark> bookmarks = const [],
   String? series,
   String? seriesIndex,
   int? year,
@@ -85,6 +97,7 @@ LocalBook fakeLocalBook({
   companion: companion,
   catalogId: catalogId,
   marks: marks,
+  bookmarks: bookmarks,
   rewriteBar: rewriteBar,
 );
 

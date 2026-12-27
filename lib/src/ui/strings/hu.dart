@@ -1739,6 +1739,8 @@ final class HungarianStrings extends Strings {
   @override
   String get insertFootnote => 'Lábjegyzet';
   @override
+  String get insertCallout => 'Kiemelt doboz';
+  @override
   String get insertRule => 'Vízszintes vonal';
   @override
   String get insertCodeBlock => 'Kódblokk';
@@ -6330,6 +6332,31 @@ final class HungarianStrings extends Strings {
   @override
   String get statisticsNext => 'Következő időszak';
   @override
+  String get homeTileActivity => 'Tevékenység';
+  @override
+  String get statisticsThisWeek => 'Ez a hét';
+  @override
+  String get studyStatsRecorded => 'Az elmúlt 14 napban átismételt kártyák';
+  @override
+  String get statisticsGoals => 'Célok';
+  @override
+  String get statisticsGoalsHint =>
+      'A Statisztika oldalon és a Tevékenység csempén látszanak. Nincs '
+      'értesítés';
+  @override
+  String get statisticsGoalBooks => 'Könyvek egy évben';
+  @override
+  String get statisticsGoalMinutes => 'Olvasási percek naponta';
+  @override
+  String statisticsBooksIn(String year) => 'Könyvek: $year';
+  @override
+  String get statisticsReadToday => 'Ma olvasva';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
+  String get statisticsGoalNeedsReading =>
+      'Ehhez rögzíteni kell az olvasási időt';
+  @override
   String get featureAboutStatistics =>
       'Elvégzett teendők, naplózott napok, befejezett könyvek, '
       'valamint az idő és a szavak, amelyeket engedsz számolni';
@@ -7659,6 +7686,134 @@ final class HungarianStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Új kördiagram';
   @override
+  String get diagramBuilderTitleMindMap => 'Új elmetérkép';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Elmetérkép szerkesztése';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Elmetérkép. Témák: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Téma hozzáadása ez alá';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Téma hozzáadása emellé';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Törlöd ezt a témát?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'A törlés az alatta lévő témákat is törli: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Körvonal nélkül';
+  @override
+  String get diagramBuilderShapeCloud => 'Felhő';
+  @override
+  String get diagramBuilderShapeBang => 'Robbanás';
+  @override
+  String get diagramBuilderTitleGantt => 'Új Gantt-diagram';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Gantt-diagram szerkesztése';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Gantt-diagram. Feladatok: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Adj hozzá egy feladatot a diagram megtekintéséhez.';
+  @override
+  String get diagramBuilderAddTask => 'Feladat';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Feladat hozzáadása ez után';
+  @override
+  String get diagramBuilderTaskStarts => 'Kezdődik';
+  @override
+  String get diagramBuilderTaskEnds => 'Véget ér';
+  @override
+  String get diagramBuilderTaskPrevious => 'Amikor az előző véget ér';
+  @override
+  String get diagramBuilderTaskOnDate => 'Adott napon';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Eddig a kezdetig: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Időtartam';
+  @override
+  String get diagramBuilderTaskHours => 'Óra';
+  @override
+  String get diagramBuilderTaskMinutes => 'Perc';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) => 'Így írd: $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Haladás';
+  @override
+  String get diagramBuilderTaskPlanned => 'Tervezett';
+  @override
+  String get diagramBuilderTaskActive => 'Folyamatban';
+  @override
+  String get diagramBuilderTaskDone => 'Kész';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritikus';
+  @override
+  String get diagramBuilderTaskMilestone => 'Mérföldkő';
+  @override
+  String get diagramBuilderDaysOff => 'Szabadnapok';
+  @override
+  String get diagramBuilderDayOff => 'Dátum';
+  @override
+  String get diagramBuilderAxisFormat => 'Dátumok a tengelyen';
+  @override
+  String get diagramBuilderTitleTimeline => 'Új idővonal';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Idővonal szerkesztése';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Idővonal. Időszakok: $periods. Események: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Adj hozzá egy időszakot az idővonal megtekintéséhez.';
+  @override
+  String get diagramBuilderAddPeriod => 'Időszak';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Törlöd ezt az időszakot?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'A törlés az eseményeit is törli: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Új állapotdiagram';
+  @override
+  String get diagramBuilderEditTitleState => 'Állapotdiagram szerkesztése';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Állapotdiagram. Állapotok: $states. Nyilak: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Adj hozzá egy állapotot a diagram megtekintéséhez.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Állapotok $count';
+  @override
+  String get diagramBuilderAddState => 'Állapot';
+  @override
+  String get diagramBuilderAddStateAfter => 'Állapot hozzáadása ez után';
+  @override
+  String get diagramBuilderAddStateBeside => 'Állapot hozzáadása emellé';
+  @override
+  String get diagramBuilderShapeStart => 'Kezdet';
+  @override
+  String get diagramBuilderShapeEnd => 'Vég';
+  @override
+  String get diagramBuilderShapeFork => 'Elágazás vagy egyesülés';
+  @override
+  String get diagramBuilderNoStates =>
+      'Még nincs állapot. Adj hozzá egyet lent.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Még nincs nyíl. Köss össze két állapotot a Nyíl gombbal.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Törlöd ezt az állapotot?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Állapotok benne: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Még nincs csoport. A csoport olyan állapot, amely másokat tartalmaz.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Megjegyzés ehhez: $name';
+  @override
   String get diagramBuilderClose => 'Bezárás';
   @override
   String get diagramBuilderInsert => 'Beszúrás';
@@ -8110,8 +8265,7 @@ final class HungarianStrings extends Strings {
   String get diagramIssueSyntaxError =>
       'A Mermaid nem tudja elolvasni ezt a sort.';
   @override
-  String get diagramIssueWrongKind =>
-      'Ez nem kördiagram, folyamatábra vagy szekvenciadiagram.';
+  String get diagramIssueWrongKind => 'Ehhez a diagramfajtához nincs űrlap.';
   @override
   String get diagramIssueNotEquivalent =>
       'A szerkesztő nem tudta pontosan úgy visszaírni ezt a diagramot, ahogy '
@@ -8502,6 +8656,14 @@ final class HungarianStrings extends Strings {
   String get convertHowZip => 'Minden egy zipben';
   @override
   String get convertHowZipDetail => 'Egyetlen fájl a küldéshez';
+  @override
+  String get convertHowOnePdf => 'Egyetlen PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Minden jegyzet új oldalon, elöl a tartalomjegyzék';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'A jegyzetek túl nagyok egyetlen PDF-hez. Készíts zipet.';
   @override
   String get convertPerChapterBooks => 'Egy mappa minden könyvnek';
   @override

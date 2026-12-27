@@ -1,5 +1,6 @@
 // The Study statistics (#1483), counted from the review state.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_totals.dart';
 import 'package:niman/src/flashcards/deck_catalog.dart';
 import 'package:niman/src/flashcards/deck_meta.dart';
 import 'package:niman/src/flashcards/deck_summary.dart';
@@ -135,5 +136,46 @@ void main() {
     );
     expect(stats.graded, 1);
     expect(stats.history[0], 1);
+  });
+
+  test('a day of the activity record is as it says (#1577)', () {
+    DateTime ago(int days) =>
+        DateTime(today.year, today.month, today.day - days);
+    ActivityTotals cards(int count) =>
+        ActivityTotals({ActivityNumber.cards: count});
+    final stats = StudyStats.of(
+      // Reviewed again today, both: the state says nothing of yesterday.
+      snapshot({'a': state(), 'b': state()}),
+      today,
+      0,
+      recorded: {
+        // Recording was turned on halfway through today.
+        ago(0): cards(1),
+        ago(1): cards(35),
+        ago(2): cards(4),
+        // A day with reading only is no day of study.
+        ago(3): const ActivityTotals({ActivityNumber.read: 40}),
+        ago(4): cards(9),
+        ago(StudyStats.historyDays + 3): cards(50),
+      },
+    );
+    expect(stats.history.take(5), [2, 35, 4, 0, 9]);
+    expect(stats.history.reduce((a, b) => a + b), 50);
+    expect(stats.streak, 3);
+    expect(stats.fromRecord, isTrue);
+  });
+
+  test('a record older than the days shown leaves the caption as it is', () {
+    final stats = StudyStats.of(
+      snapshot({'a': state()}),
+      today,
+      0,
+      recorded: {
+        DateTime(today.year - 1): const ActivityTotals({
+          ActivityNumber.cards: 9,
+        }),
+      },
+    );
+    expect(stats.fromRecord, isFalse);
   });
 }

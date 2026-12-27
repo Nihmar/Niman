@@ -58,17 +58,34 @@ String _text(String value) {
   return '<$hex>';
 }
 
-/// A PDF of [pages] blank pages whose outline names each title's page, from
-/// 1.
+/// A PDF of [pages] pages whose outline names each title's page, from 1. They
+/// are blank but for the lines [texts] gives some of them, by their number from
+/// 1: each line 20 points under the one before, from the page's top.
 Uint8List testOutlinedPdf({
   required int pages,
   required List<(String title, int page)> outline,
+  Map<int, List<String>> texts = const {},
 }) {
   // The catalogue, the pages' tree and the outline's root, then the pages,
   // then the entries.
   const firstPage = 4;
   final firstEntry = firstPage + pages;
   final lastEntry = firstEntry + outline.length - 1;
+  // The text of the pages that have some, and its font, after the entries.
+  final font = lastEntry + 1;
+  final written = texts.keys.toList();
+  String resources(int page) => !texts.containsKey(page)
+      ? ''
+      : '/Resources << /Font << /F1 $font 0 R >> >>'
+            ' /Contents ${font + 1 + written.indexOf(page)} 0 R';
+  String content(List<String> lines) {
+    final text = [
+      for (final (i, line) in lines.indexed)
+        'BT /F1 12 Tf 20 ${180 - 20 * i} Td ${_text(line)} Tj ET',
+    ].join('\n');
+    return '<< /Length ${text.length} >>\nstream\n$text\nendstream';
+  }
+
   final kids = [for (var i = 0; i < pages; i++) '${firstPage + i} 0 R'];
   final ends = '/First $firstEntry 0 R /Last $lastEntry 0 R';
   String entry(int index) {
@@ -88,7 +105,14 @@ Uint8List testOutlinedPdf({
     '<< /Type /Pages /Count $pages /Kids [${kids.join(' ')}] >>',
     '<< /Type /Outlines /Count ${outline.length} $ends >>',
     for (var i = 0; i < pages; i++)
-      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >>',
+      [
+        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200]',
+        resources(i + 1),
+        '>>',
+      ].join(' '),
     for (var i = 0; i < outline.length; i++) entry(i),
+    if (texts.isNotEmpty)
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    for (final page in written) content(texts[page]!),
   ]);
 }

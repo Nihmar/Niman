@@ -5,7 +5,8 @@
 /// A phone's row is one line, a thumb high, with the progress between the
 /// pages and full screen. A wider pane's is a book's (`epub_bar.dart`): the
 /// comic's name over the page, the track across the room left, and the
-/// buttons at the end in groups. What the row has no room for is in the
+/// buttons at the end in groups. Both have the bookmark (#1574). What the row
+/// has no room for is in the
 /// comic sheet (`comic_more_sheet.dart`) from its "more" button.
 library;
 
@@ -15,10 +16,12 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
+import 'package:niman/src/ui/bookmark_button.dart';
 import 'package:niman/src/ui/comic_more_sheet.dart';
 import 'package:niman/src/ui/epub_bar.dart';
 import 'package:niman/src/ui/epub_progress_line.dart'
     show EpubProgressBuilder, EpubProgressShape;
+import 'package:niman/src/ui/file_bookmarks.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
@@ -44,6 +47,8 @@ final class ComicBar extends StatelessWidget {
     this.name,
     this.onEditLook,
     this.onPages,
+    this.bookmarks,
+    this.onBookmarks,
     this.onAnnotate,
     this.onRecognize,
     this.here,
@@ -56,8 +61,9 @@ final class ComicBar extends StatelessWidget {
 
   /// Below this width the row is a phone's: the comic's name is left to the
   /// app bar, and the progress takes the room between the buttons. From it
-  /// the row names the comic over the progress, its track across the row.
-  static const double inlineProgressWidth = 600;
+  /// the row names the comic over the progress, its track across the row. Its
+  /// nine buttons leave the name and the track their least at this width.
+  static const double inlineProgressWidth = EpubBar.inlineProgressWidth;
 
   /// The comic's absolute path; null for a comic that is no file.
   final String? path;
@@ -84,6 +90,14 @@ final class ComicBar extends StatelessWidget {
   /// Shows the grid of the comic's pages, or puts it away, from the button's
   /// place; null while the comic is opened.
   final ValueChanged<Rect?>? onPages;
+
+  /// The comic's bookmarks, for the button that puts one; null leaves it out,
+  /// in a library that does not annotate.
+  final FileBookmarks? bookmarks;
+
+  /// Shows the list of the bookmarks, or puts it away; null while there is
+  /// none to show.
+  final VoidCallback? onBookmarks;
 
   /// Annotates the page being read (#1420); with a pair on screen it asks
   /// which, from a menu at the button's place, handed over. Null leaves the
@@ -134,6 +148,8 @@ final class ComicBar extends StatelessWidget {
                   progress?.call(shape: EpubProgressShape.compact) ??
                   const SizedBox.shrink(),
             ),
+            if (bookmarks case final bookmarks?)
+              BookmarkButton(bookmarks: bookmarks),
             _fullScreen(),
             _more(narrow: true),
           ],
@@ -179,6 +195,7 @@ final class ComicBar extends StatelessWidget {
               ),
               const SizedBox(width: EpubBar.wideGap),
               _pages(density: VisualDensity.compact),
+              if (bookmarks != null) _bookmarksList(),
               Builder(
                 builder: (context) => IconButton(
                   key: const Key('comic-look-button'),
@@ -192,6 +209,11 @@ final class ComicBar extends StatelessWidget {
                 ),
               ),
               const RowGroupDivider(),
+              if (bookmarks case final bookmarks?)
+                BookmarkButton(
+                  bookmarks: bookmarks,
+                  density: VisualDensity.compact,
+                ),
               Builder(
                 builder: (context) => IconButton(
                   key: const Key('comic-annotate-button'),
@@ -243,6 +265,20 @@ final class ComicBar extends StatelessWidget {
     ),
   );
 
+  /// A comic has no contents, so its bookmarks have a button of their own.
+  Widget _bookmarksList() => Builder(
+    builder: (context) => IconButton(
+      key: const Key('comic-bookmarks-button'),
+      tooltip: AppStrings.bookmarks,
+      icon: const Icon(Icons.bookmarks_outlined),
+      selectedIcon: const Icon(Icons.bookmarks),
+      isSelected:
+          ReaderContentsScope.partOf(context) == ReaderPanelPart.bookmarks,
+      visualDensity: VisualDensity.compact,
+      onPressed: onBookmarks,
+    ),
+  );
+
   Widget _fullScreen({VisualDensity? density}) => IconButton(
     key: const Key('comic-full-screen-button'),
     tooltip: AppStrings.fullScreen,
@@ -271,6 +307,7 @@ final class ComicBar extends StatelessWidget {
       name: name ?? p.basename(path!),
       listed: {
         if (narrow) ...[
+          if (bookmarks != null) ComicAction.bookmarks,
           ComicAction.annotate,
           if (onRecognize != null) ComicAction.recognize,
           ComicAction.look,
@@ -281,6 +318,7 @@ final class ComicBar extends StatelessWidget {
         if (_opensOutside) ComicAction.openOutside,
       },
       enabled: {
+        if (onBookmarks != null) ComicAction.bookmarks,
         if (onAnnotate != null) ComicAction.annotate,
         if (onRecognize != null) ComicAction.recognize,
         if (onEditLook != null) ComicAction.look,
@@ -295,6 +333,8 @@ final class ComicBar extends StatelessWidget {
     );
     if (action == null || !context.mounted) return;
     switch (action) {
+      case ComicAction.bookmarks:
+        onBookmarks?.call();
       case ComicAction.annotate:
         onAnnotate?.call(anchor);
       case ComicAction.recognize:

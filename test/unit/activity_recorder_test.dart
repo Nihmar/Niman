@@ -62,6 +62,7 @@ final class _Bench {
       rules: rules,
       device: () async => 'a1b2c3d4',
       answer: (choice) async => answers.add(choice),
+      goals: (_) async {},
       store: store,
       clock: () => start.add(async.elapsed),
     );

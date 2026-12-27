@@ -191,7 +191,8 @@ landscape, and on a page of its own on a phone and on a tablet held upright:
 - The **description** in the book, for an EPUB and a CBZ comic that have one,
   under your review and apart from it. A long one shows its first lines, and
   **Show more** the rest.
-- The book's **highlights and annotations**. A tap opens the book there.
+- The book's [**bookmarks**](organization.md#bookmarks-in-a-book), then its
+  **highlights and annotations**. A tap opens the book there.
 - The author's name shows the author's other books.
 - **Edit details…**, for an EPUB, changes [what it says of
   itself](#editing-a-books-details), and **Set cover…** gives it [another

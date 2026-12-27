@@ -25,6 +25,8 @@ final class FlowchartStepRow extends StatelessWidget {
     required this.onAction,
     required this.moves,
     this.more = const [],
+    this.isState = false,
+    this.noteOn,
     this.group,
     this.autofocus = false,
     super.key,
@@ -57,6 +59,12 @@ final class FlowchartStepRow extends StatelessWidget {
   /// What else its menu offers.
   final List<SelectionAction> more;
 
+  /// Whether it is a state diagram's.
+  final bool isState;
+
+  /// What a note is on, by its name.
+  final String? noteOn;
+
   /// The title of the group it is in, or null.
   final String? group;
 
@@ -68,20 +76,31 @@ final class FlowchartStepRow extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final muted = Theme.of(context).textTheme.bodySmall
         ?.copyWith(color: scheme.onSurfaceVariant);
+    final isNote = step.shape == StepShape.note;
+    final hasText = !isState || isNote || step.shape == StepShape.rounded;
+    final shapes = isState ? StepShape.ofState : StepShape.ofFlowchart;
+    final shapeName = isState ? stateShapeLabel : stepShapeLabel;
+    // A start, an end and a note are what they are.
+    final canChange =
+        !isState || shapes.contains(step.shape) || step.shape == StepShape.join;
     final field = Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
-      child: DraftTextField(
-        fieldKey: Key('step-label-${step.id}'),
-        value: step.label,
-        label: AppStrings.diagramBuilderLabel,
-        hint: step.id,
-        autofocus: autofocus,
-        onFocus: onSelect,
-        onChanged: onLabel,
-      ),
+      child: hasText
+          ? DraftTextField(
+              fieldKey: Key('step-label-${step.id}'),
+              value: step.label,
+              label: isNote
+                  ? AppStrings.diagramBuilderText
+                  : AppStrings.diagramBuilderLabel,
+              hint: isNote ? null : step.id,
+              autofocus: autofocus,
+              onFocus: onSelect,
+              onChanged: onLabel,
+            )
+          : Text(shapeName(step.shape)),
     );
     final id = Text(
-      step.id,
+      noteOn ?? (canChange ? step.id : ''),
       key: Key('step-id-${step.id}'),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -103,10 +122,11 @@ final class FlowchartStepRow extends StatelessWidget {
                 key: Key('step-shape-${step.id}'),
                 tooltip:
                     '${AppStrings.diagramBuilderShape}: '
-                    '${stepShapeLabel(step.shape)}',
+                    '${shapeName(step.shape)}',
+                enabled: canChange,
                 onSelected: onShape,
                 itemBuilder: (context) => [
-                  for (final shape in StepShape.values)
+                  for (final shape in shapes)
                     menuItem<StepShape>(
                       context,
                       value: shape,
@@ -114,7 +134,7 @@ final class FlowchartStepRow extends StatelessWidget {
                         children: [
                           StepShapeGlyph(shape: shape, color: scheme.onSurface),
                           const SizedBox(width: 12),
-                          Flexible(child: Text(stepShapeLabel(shape))),
+                          Flexible(child: Text(shapeName(shape))),
                         ],
                       ),
                     ),
@@ -124,7 +144,9 @@ final class FlowchartStepRow extends StatelessWidget {
                   child: Center(
                     child: StepShapeGlyph(
                       shape: step.shape,
-                      color: scheme.primary,
+                      color: canChange
+                          ? scheme.primary
+                          : scheme.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -175,7 +197,7 @@ final class FlowchartStepRow extends StatelessWidget {
                 ),
               RowMenu(
                 key: Key('step-menu-${step.id}'),
-                actions: const [RowAction.duplicate, RowAction.delete],
+                actions: [if (canChange) RowAction.duplicate, RowAction.delete],
                 more: more,
                 moves: moves,
                 onAction: onAction,

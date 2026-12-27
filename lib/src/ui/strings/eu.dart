@@ -1762,6 +1762,8 @@ final class BasqueStrings extends Strings {
   @override
   String get insertFootnote => 'Oin-oharra';
   @override
+  String get insertCallout => 'Nabarmendutako blokea';
+  @override
   String get insertRule => 'Marra horizontala';
   @override
   String get insertCodeBlock => 'Kode-blokea';
@@ -6394,6 +6396,31 @@ final class BasqueStrings extends Strings {
   @override
   String get statisticsNext => 'Hurrengo aldia';
   @override
+  String get homeTileActivity => 'Jarduera';
+  @override
+  String get statisticsThisWeek => 'Aste hau';
+  @override
+  String get studyStatsRecorded => 'Azken 14 egunetan errepasatutako txartelak';
+  @override
+  String get statisticsGoals => 'Helburuak';
+  @override
+  String get statisticsGoalsHint =>
+      'Estatistikak orrian eta Jarduera laukian ikusten dira. Jakinarazpenik '
+      'gabe';
+  @override
+  String get statisticsGoalBooks => 'Liburuak urtean';
+  @override
+  String get statisticsGoalMinutes => 'Irakurketa-minutuak egunean';
+  @override
+  String statisticsBooksIn(String year) => 'Liburuak $year urtean';
+  @override
+  String get statisticsReadToday => 'Gaur irakurrita';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
+  String get statisticsGoalNeedsReading =>
+      'Irakurtzeko denbora erregistratzea behar du';
+  @override
   String get featureAboutStatistics =>
       'Egindako zereginak, egunkariko egunak, amaitutako liburuak, eta '
       'zenbatzen uzten dituzun denbora eta hitzak';
@@ -7736,6 +7763,134 @@ final class BasqueStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Sektore-diagrama berria';
   @override
+  String get diagramBuilderTitleMindMap => 'Mapa mental berria';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Editatu mapa mentala';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Mapa mentala. Gaiak: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Gehitu gai bat honen azpian';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Gehitu gai bat honen ondoan';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Gai hau ezabatu?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Azpiko gaiak ere ezabatuko dira: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Ingeradarik gabe';
+  @override
+  String get diagramBuilderShapeCloud => 'Hodeia';
+  @override
+  String get diagramBuilderShapeBang => 'Leherketa';
+  @override
+  String get diagramBuilderTitleGantt => 'Gantt diagrama berria';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Editatu Gantt diagrama';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Gantt diagrama. Zereginak: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Gehitu zeregin bat diagrama ikusteko.';
+  @override
+  String get diagramBuilderAddTask => 'Zeregina';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Gehitu zeregin bat honen ondoren';
+  @override
+  String get diagramBuilderTaskStarts => 'Hasiera';
+  @override
+  String get diagramBuilderTaskEnds => 'Amaiera';
+  @override
+  String get diagramBuilderTaskPrevious => 'Aurrekoa amaitzean';
+  @override
+  String get diagramBuilderTaskOnDate => 'Data batean';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Hau hasi arte: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Iraupena';
+  @override
+  String get diagramBuilderTaskHours => 'Orduak';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minutuak';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Idatzi honela: $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Aurrerapena';
+  @override
+  String get diagramBuilderTaskPlanned => 'Planifikatua';
+  @override
+  String get diagramBuilderTaskActive => 'Abian';
+  @override
+  String get diagramBuilderTaskDone => 'Eginda';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritikoa';
+  @override
+  String get diagramBuilderTaskMilestone => 'Mugarria';
+  @override
+  String get diagramBuilderDaysOff => 'Jaiegunak';
+  @override
+  String get diagramBuilderDayOff => 'Data';
+  @override
+  String get diagramBuilderAxisFormat => 'Ardatzeko datak';
+  @override
+  String get diagramBuilderTitleTimeline => 'Denbora-lerro berria';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Editatu denbora-lerroa';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Denbora-lerroa. Aldiak: $periods. Gertaerak: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Gehitu aldi bat denbora-lerroa ikusteko.';
+  @override
+  String get diagramBuilderAddPeriod => 'Aldia';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Aldi hau ezabatu?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Bere gertaerak ere ezabatuko dira: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Egoera-diagrama berria';
+  @override
+  String get diagramBuilderEditTitleState => 'Editatu egoera-diagrama';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Egoera-diagrama. Egoerak: $states. Geziak: $arrows.';
+  @override
+  String get diagramBuilderEmptyState => 'Gehitu egoera bat diagrama ikusteko.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Egoerak $count';
+  @override
+  String get diagramBuilderAddState => 'Egoera';
+  @override
+  String get diagramBuilderAddStateAfter => 'Gehitu egoera bat honen ondoren';
+  @override
+  String get diagramBuilderAddStateBeside => 'Gehitu egoera bat honen ondoan';
+  @override
+  String get diagramBuilderShapeStart => 'Hasiera';
+  @override
+  String get diagramBuilderShapeEnd => 'Amaiera';
+  @override
+  String get diagramBuilderShapeFork => 'Banatzea edo elkartzea';
+  @override
+  String get diagramBuilderNoStates =>
+      'Ez dago egoerarik oraindik. Gehitu bat behean.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Ez dago gezirik oraindik. Lotu bi egoera Gezia erabiliz.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Egoera hau ezabatu?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Barruko egoerak: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Ez dago talderik oraindik. Taldea beste batzuk dituen egoera da.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Oharra: $name';
+  @override
   String get diagramBuilderClose => 'Itxi';
   @override
   String get diagramBuilderInsert => 'Txertatu';
@@ -8188,7 +8343,7 @@ final class BasqueStrings extends Strings {
       'Mermaid-ek ezin du lerro hau irakurri.';
   @override
   String get diagramIssueWrongKind =>
-      'Hau ez da sektore-diagrama, fluxu-diagrama edo sekuentzia-diagrama bat.';
+      'Ez dago inprimakirik diagrama mota honetarako.';
   @override
   String get diagramIssueNotEquivalent =>
       'Editoreak ezin izan du diagrama hau marraztuta dagoen bezala berriro '
@@ -8581,6 +8736,14 @@ final class BasqueStrings extends Strings {
   String get convertHowZip => 'Dena zip batean';
   @override
   String get convertHowZipDetail => 'Bidaltzeko fitxategi bakarra';
+  @override
+  String get convertHowOnePdf => 'PDF bakarra';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Ohar bakoitza orri berri batean, aurkibidea lehenik';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Oharrak handiegiak dira PDF bakar baterako. Egin zip bat.';
   @override
   String get convertPerChapterBooks => 'Karpeta bat liburu bakoitzeko';
   @override

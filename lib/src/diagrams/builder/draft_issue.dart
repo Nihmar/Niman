@@ -66,7 +66,7 @@ enum DraftIssue {
   /// A line the drawing parser itself refuses.
   syntaxError,
 
-  /// A diagram that is not a pie, a flowchart or a sequence.
+  /// A diagram of a kind with no builder.
   wrongKind,
 
   /// A block the reader took for supported but whose written form does not

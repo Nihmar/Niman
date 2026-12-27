@@ -13,6 +13,7 @@ import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
+import 'package:niman/src/ui/bookmark_button.dart';
 import 'package:niman/src/ui/file_marks.dart';
 import 'package:niman/src/ui/gather_groups.dart';
 import 'package:niman/src/ui/gather_highlights.dart';
@@ -20,6 +21,8 @@ import 'package:niman/src/ui/highlight_menu.dart';
 import 'package:niman/src/ui/ocr/ocr_area_flows.dart';
 import 'package:niman/src/ui/ocr/ocr_file_controls.dart';
 import 'package:niman/src/ui/ocr/ocr_line_layer.dart';
+import 'package:niman/src/ui/page_bookmarks.dart';
+import 'package:niman/src/ui/pdf_bookmarks.dart';
 import 'package:niman/src/ui/pdf_contents.dart';
 import 'package:niman/src/ui/pdf_document_view.dart';
 import 'package:niman/src/ui/pdf_find.dart';
@@ -77,6 +80,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   /// The PDF's contents, once read; empty for a PDF without an outline.
   List<PdfContentsEntry> _contents = const [];
 
+  /// Whether they were read: a PDF without any has its bookmarks to list.
+  bool _outlined = false;
+
   /// Where the contents show, and the page they say is read.
   late final ReaderContents _panel = ReaderContents(
     onPick: (index) {
@@ -104,6 +110,20 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   FileMarks? _marks;
   final PdfMarkLayer _layer = PdfMarkLayer();
   int _layerLoads = 0;
+
+  /// The PDF's bookmarks (#1574).
+  late final PageBookmarks _bookmarks = PageBookmarks(
+    pages: PdfBookmarkPages(
+      pane: () => widget,
+      controller: _controller,
+      layer: _layer,
+      contents: () => _contents,
+      show: _goTo,
+      isReady: () => _ready,
+    ),
+    marks: () => _marks,
+    context: () => mounted ? context : null,
+  );
 
   @override
   void initState() {
@@ -196,6 +216,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     _find.dispose();
     _findFocus.dispose();
     _panel.dispose();
+    _bookmarks.dispose();
     _reading.flush();
     _incognito.dispose();
     super.dispose();
@@ -234,8 +255,14 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     final marks = _marks?.marks;
     if (marks == null || !_controller.isReady) return;
     final load = ++_layerLoads;
-    await _layer.load(_controller.document, marks);
-    if (mounted && load == _layerLoads) setState(() {});
+    void drawn() {
+      if (!mounted || load != _layerLoads) return;
+      setState(() {});
+      _bookmarks.follow();
+    }
+
+    await _layer.load(_controller.document, marks, found: drawn);
+    drawn();
   }
 
   /// Opens the annotations [marks] stand for, tapped at [anchor].
@@ -304,6 +331,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
       // The page reached over the pages: the last page is the whole of it.
       _reading.moved(here, progress: here.page / _controller.pageCount);
     }
+    _bookmarks.follow();
   }
 
   /// The page being read, for a link to it.
@@ -323,14 +351,19 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     final reading = _reading;
     final outline = await _controller.document.loadOutline();
     if (!mounted || !identical(reading, _reading)) return;
-    setState(() => _listContents(pdfContents(outline)));
+    setState(() {
+      _listContents(pdfContents(outline));
+      _outlined = true;
+    });
     _followContents(_pages()?.page ?? 1);
   }
 
   void _listContents(List<PdfContentsEntry> entries) {
     _contents = entries;
+    _outlined = false;
     _panel.load(pdfContentsRows(entries));
     _panelPage = null;
+    _bookmarks.retitled();
   }
 
   /// Marks the entry [page] is under, looked for once a page.
@@ -372,8 +405,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   void _toggleFind() => _finding ? setState(_closeFind) : _openFind();
 
   /// Goes to [page] (from 1) at its top.
-  void _goToPage(int page) {
-    final place = PdfLocation(page: page);
+  void _goToPage(int page) => _goTo(PdfLocation(page: page));
+
+  void _goTo(PdfLocation place) {
     _reading.flush();
     unawaited(
       _show(_controller, place).then((shown) {
@@ -538,6 +572,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     bindings: {
       ..._lookUp.bindings(() => _selection),
       if (_ready) findInNoteKey(): _openFind,
+      ..._bookmarks.keys,
     },
     child: Listener(
       behavior: HitTestBehavior.translucent,
@@ -594,8 +629,10 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   );
 
   @override
-  Widget build(BuildContext context) =>
-      ReaderContentsScope(contents: _panel, child: _column(context));
+  Widget build(BuildContext context) {
+    _panel.bookmarks = _bookmarks.ready ? _bookmarks : null;
+    return ReaderContentsScope(contents: _panel, child: _column(context));
+  }
 
   Widget _column(BuildContext context) => Column(
     children: [
@@ -623,7 +660,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
           PdfReaderButtons(
             finding: _finding,
             onFind: _ready ? _toggleFind : null,
-            onContents: _contents.isEmpty
+            onContents: !_outlined || !_panel.canShow(ReaderPanelPart.contents)
                 ? null
                 : () => unawaited(_panel.press(context)),
             onPages: _ready
@@ -633,6 +670,11 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
                 ? () => unawaited(_gather())
                 : null,
           ),
+          if (_bookmarks.offered)
+            BookmarkButton(
+              bookmarks: _bookmarks,
+              density: VisualDensity.compact,
+            ),
           PlaceLinkButton(
             here: _ready && widget.positions != null ? _here : null,
             linkType: widget.linkType,

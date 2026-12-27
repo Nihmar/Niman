@@ -3,7 +3,8 @@
 library;
 
 /// A diagram the builder can make, open and write as Mermaid: a
-/// `PieDraft`, a `FlowchartDraft` or a `SequenceDraft`.
+/// `PieDraft`, a `FlowchartDraft`, a `SequenceDraft` or one that is a list
+/// of rows, a `RowsDraft`.
 ///
 /// A draft is immutable; every edit returns a new one. It is written with
 /// `writeDraft` and read back with `readDraft`.

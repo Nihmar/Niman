@@ -154,6 +154,10 @@ final class ShellStudy {
       onOpenDeck: openDeck,
       onStudy: (paths, title) => studyPaths(context, paths, title),
       onNewDeck: newDeck,
+      recorded: switch (controller.librarySettings.activity) {
+        final activity? when activity.rules.value.enabled => activity.days,
+        _ => null,
+      },
     );
   }
 }

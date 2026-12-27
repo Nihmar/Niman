@@ -70,6 +70,7 @@ final class RowMenu extends StatelessWidget {
           action,
           SizedBox(width: 26, child: Center(child: action.icon)),
           action.fullLabel,
+          isOn: action.choices.isNotEmpty || action.onPressed != null,
         ),
       if (actions.contains(RowAction.delete))
         _item(

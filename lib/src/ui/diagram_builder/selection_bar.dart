@@ -68,6 +68,7 @@ final class _BarButton extends StatelessWidget {
       return Semantics(
         button: true,
         enabled: action.onPressed != null,
+        toggled: action.isOn,
         child: InkWell(
           key: key,
           onTap: action.onPressed,

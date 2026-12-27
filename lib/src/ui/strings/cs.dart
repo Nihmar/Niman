@@ -1774,6 +1774,8 @@ final class CzechStrings extends Strings {
   @override
   String get insertFootnote => 'Poznámka pod čarou';
   @override
+  String get insertCallout => 'Zvýrazněný blok';
+  @override
   String get insertRule => 'Vodorovná čára';
   @override
   String get insertCodeBlock => 'Blok kódu';
@@ -6314,6 +6316,29 @@ final class CzechStrings extends Strings {
   @override
   String get statisticsNext => 'Další období';
   @override
+  String get homeTileActivity => 'Aktivita';
+  @override
+  String get statisticsThisWeek => 'Tento týden';
+  @override
+  String get studyStatsRecorded => 'Karty opakované za posledních 14 dní';
+  @override
+  String get statisticsGoals => 'Cíle';
+  @override
+  String get statisticsGoalsHint =>
+      'Zobrazují se na stránce Statistiky a na dlaždici Aktivita. Bez oznámení';
+  @override
+  String get statisticsGoalBooks => 'Knih za rok';
+  @override
+  String get statisticsGoalMinutes => 'Minut čtení denně';
+  @override
+  String statisticsBooksIn(String year) => 'Knihy v roce $year';
+  @override
+  String get statisticsReadToday => 'Čtení dnes';
+  @override
+  String statisticsOf(String done, String goal) => '$done z $goal';
+  @override
+  String get statisticsGoalNeedsReading => 'Vyžaduje zaznamenávání času čtení';
+  @override
   String get featureAboutStatistics =>
       'Splněné úkoly, dny v deníku, dočtené knihy a čas a slova, která '
       'necháte počítat';
@@ -7655,6 +7680,134 @@ final class CzechStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Nový koláčový graf';
   @override
+  String get diagramBuilderTitleMindMap => 'Nová myšlenková mapa';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Úprava myšlenkové mapy';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Myšlenková mapa. Témat: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Přidat téma pod toto';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Přidat téma vedle tohoto';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Smazat toto téma?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Smazáním se smažou i témata pod ním: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Bez obrysu';
+  @override
+  String get diagramBuilderShapeCloud => 'Oblak';
+  @override
+  String get diagramBuilderShapeBang => 'Výbuch';
+  @override
+  String get diagramBuilderTitleGantt => 'Nový Ganttův diagram';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Úprava Ganttova diagramu';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Ganttův diagram. Úkolů: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Přidejte úkol, aby se diagram zobrazil.';
+  @override
+  String get diagramBuilderAddTask => 'Úkol';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Přidat úkol za tento';
+  @override
+  String get diagramBuilderTaskStarts => 'Začíná';
+  @override
+  String get diagramBuilderTaskEnds => 'Končí';
+  @override
+  String get diagramBuilderTaskPrevious => 'Až skončí předchozí';
+  @override
+  String get diagramBuilderTaskOnDate => 'K datu';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Do začátku: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Trvá';
+  @override
+  String get diagramBuilderTaskHours => 'Hodiny';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minuty';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Zapište je jako $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Průběh';
+  @override
+  String get diagramBuilderTaskPlanned => 'Plánováno';
+  @override
+  String get diagramBuilderTaskActive => 'Probíhá';
+  @override
+  String get diagramBuilderTaskDone => 'Hotovo';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritický';
+  @override
+  String get diagramBuilderTaskMilestone => 'Milník';
+  @override
+  String get diagramBuilderDaysOff => 'Volné dny';
+  @override
+  String get diagramBuilderDayOff => 'Datum';
+  @override
+  String get diagramBuilderAxisFormat => 'Data na ose';
+  @override
+  String get diagramBuilderTitleTimeline => 'Nová časová osa';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Úprava časové osy';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Časová osa. Období: $periods. Událostí: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Přidejte období, aby se časová osa zobrazila.';
+  @override
+  String get diagramBuilderAddPeriod => 'Období';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Smazat toto období?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Smazáním se smažou i jeho události: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Nový stavový diagram';
+  @override
+  String get diagramBuilderEditTitleState => 'Úprava stavového diagramu';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Stavový diagram. Stavů: $states. Šipek: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Přidejte stav, aby se diagram zobrazil.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Stavy $count';
+  @override
+  String get diagramBuilderAddState => 'Stav';
+  @override
+  String get diagramBuilderAddStateAfter => 'Přidat stav za tento';
+  @override
+  String get diagramBuilderAddStateBeside => 'Přidat stav vedle tohoto';
+  @override
+  String get diagramBuilderShapeStart => 'Začátek';
+  @override
+  String get diagramBuilderShapeEnd => 'Konec';
+  @override
+  String get diagramBuilderShapeFork => 'Rozdělení nebo spojení';
+  @override
+  String get diagramBuilderNoStates => 'Zatím žádné stavy. Přidejte je níže.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Zatím žádné šipky. Spojte dva stavy tlačítkem Šipka.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Smazat tento stav?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Stavů uvnitř: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Zatím žádné skupiny. Skupina je stav, který obsahuje další.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Poznámka k: $name';
+  @override
   String get diagramBuilderClose => 'Zavřít';
   @override
   String get diagramBuilderInsert => 'Vložit';
@@ -8095,7 +8248,7 @@ final class CzechStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid nedokáže přečíst tento řádek.';
   @override
   String get diagramIssueWrongKind =>
-      'Toto není koláčový graf, vývojový diagram ani sekvenční diagram.';
+      'Editor nemá pro tento druh diagramu formulář.';
   @override
   String get diagramIssueNotEquivalent =>
       'Editor nedokázal tento diagram zapsat zpět přesně tak, jak je '
@@ -8481,6 +8634,14 @@ final class CzechStrings extends Strings {
   String get convertHowZip => 'Vše v jednom zipu';
   @override
   String get convertHowZipDetail => 'Jeden soubor k odeslání';
+  @override
+  String get convertHowOnePdf => 'Jedno PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Každá poznámka na nové stránce, nejprve obsah';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Poznámky jsou na jedno PDF příliš velké. Vytvořte zip.';
   @override
   String get convertPerChapterBooks => 'Složka pro každou knihu';
   @override

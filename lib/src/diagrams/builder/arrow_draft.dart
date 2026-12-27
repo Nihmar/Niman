@@ -47,6 +47,7 @@ final class ArrowDraft {
     this.label,
     this.line = ArrowLine.solid,
     this.ends = ArrowEnds.arrow,
+    this.writtenIn,
     this.looks = const [],
     this.kept = const [],
   });
@@ -65,6 +66,10 @@ final class ArrowDraft {
 
   /// What the line ends in; an invisible link has none.
   final ArrowEnds ends;
+
+  /// The state diagram's group it is written in, or null for none. It is
+  /// drawn the same: it is kept for the arrows to stay in their order.
+  final String? writtenIn;
 
   /// What each `linkStyle` gives it, as written. They go with the arrow,
   /// whatever its place becomes.
@@ -89,6 +94,7 @@ final class ArrowDraft {
     label: clearLabel ? null : label ?? this.label,
     line: line ?? this.line,
     ends: ends ?? this.ends,
+    writtenIn: writtenIn,
     looks: looks,
     kept: kept ?? this.kept,
   );
@@ -100,6 +106,18 @@ final class ArrowDraft {
   /// This arrow's ends as Mermaid reads them: an invisible link has none.
   ArrowEnds get effectiveEnds =>
       line == ArrowLine.invisible ? ArrowEnds.none : ends;
+
+  /// This arrow written in the group [id], or in none.
+  ArrowDraft inside(String? id) => ArrowDraft(
+    from: from,
+    to: to,
+    label: label,
+    line: line,
+    ends: ends,
+    writtenIn: id,
+    looks: looks,
+    kept: kept,
+  );
 
   @override
   bool operator ==(Object other) =>

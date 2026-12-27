@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -20,6 +21,27 @@ String stepShapeLabel(StepShape shape) => switch (shape) {
   StepShape.parallelogramAlt => AppStrings.diagramBuilderShapeParallelogramAlt,
   StepShape.trapezoid => AppStrings.diagramBuilderShapeTrapezoid,
   StepShape.trapezoidAlt => AppStrings.diagramBuilderShapeTrapezoidAlt,
+  StepShape.start => AppStrings.diagramBuilderShapeStart,
+  StepShape.end => AppStrings.diagramBuilderShapeEnd,
+  StepShape.fork || StepShape.join => AppStrings.diagramBuilderShapeFork,
+  StepShape.note => AppStrings.diagramBuilderAddNote,
+};
+
+/// What a [shape] is in a state diagram, a rounded box being any state.
+String stateShapeLabel(StepShape shape) => shape == StepShape.rounded
+    ? AppStrings.diagramBuilderAddState
+    : stepShapeLabel(shape);
+
+/// What the step or the group [id] of [chart] is called in the forms: a
+/// start and an end by what they are, and by the group they are of.
+String stepName(FlowchartDraft chart, String id) => switch (chart.step(id)) {
+  StepDraft(:final shape, :final group)
+      when shape == StepShape.start || shape == StepShape.end =>
+    [
+      stepShapeLabel(shape),
+      if (group != null) ?chart.shownNameOf(group),
+    ].join(' · '),
+  _ => chart.shownNameOf(id) ?? id,
 };
 
 /// A small outline of a step's shape (#1415), drawn in [color].
@@ -143,6 +165,25 @@ final class _GlyphPainter extends CustomPainter {
         slanted(topLeft: slant, topRight: slant);
       case StepShape.trapezoidAlt:
         slanted(bottomLeft: slant, bottomRight: slant);
+      case StepShape.start:
+        canvas.drawCircle(box.center, 6, Paint()..color = color);
+      case StepShape.end:
+        canvas
+          ..drawCircle(box.center, box.height / 2, paint)
+          ..drawCircle(box.center, 4, Paint()..color = color);
+      case StepShape.fork || StepShape.join:
+        canvas.drawRect(
+          Rect.fromCenter(center: box.center, width: box.width, height: 5),
+          Paint()..color = color,
+        );
+      case StepShape.note:
+        polygon([
+          box.topLeft,
+          box.topRight.translate(-slant, 0),
+          box.topRight.translate(0, slant),
+          box.bottomRight,
+          box.bottomLeft,
+        ]);
     }
   }
 

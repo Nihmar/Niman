@@ -5,7 +5,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_totals.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/home/home_action.dart';
 import 'package:niman/src/home/home_file.dart';
 import 'package:niman/src/home/home_layout.dart';
@@ -21,9 +24,11 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 import 'package:path/path.dart' as p;
 
+import '../fakes/fake_library_activity.dart';
 import '../fakes/fake_library_session.dart';
 import '../fakes/fake_sync_service.dart';
 import '../fakes/fake_todo_source.dart';
+import '../fakes/full_home.dart';
 import '../fakes/shell_harness.dart';
 
 const _phone = Size(390, 844);
@@ -371,5 +376,68 @@ void main() {
     await goHome(tester);
     expect(find.byKey(const Key('home-action-x')), findsNothing);
     expect(find.byKey(const Key('home-action-j')), findsOne);
+  });
+
+  group('Activity (#1577)', () {
+    Finder number(String name, String text) => find.descendant(
+      of: find.byKey(Key('home-activity-$name')),
+      matching: find.text(text),
+    );
+
+    testWidgets('the week in numbers, counted again when the Home is come '
+        'back to, and a tap opens Statistics', (tester) async {
+      final home = await FullHome.open(
+        tester,
+        size: _phone,
+        layout: HomeLayout([FullHome.tile(HomeTileKind.activity)]),
+        entry: true,
+      );
+      expect(number('tasks', '9'), findsOne);
+      expect(number('reading', '3 h 10 min'), findsOne);
+      expect(number('journal', '1'), findsOne);
+      expect(find.text('ACTIVITY · THIS WEEK'), findsOne);
+      // The goals under them, in the two rows it has (#1578).
+      expect(find.byKey(const Key('goal-books')), findsOne);
+      expect(find.byKey(const Key('goal-reading')), findsOne);
+
+      // Read somewhere else: no note of the library moved.
+      final now = DateTime.now();
+      (home.session.activity! as FakeLibraryActivity).recorded = {
+        DateTime(now.year, now.month, now.day): const ActivityTotals({
+          ActivityNumber.read: 200,
+        }),
+      };
+      await tester.tap(find.byKey(const Key('tab-files')));
+      await settle(tester);
+      await goHome(tester);
+      for (
+        var i = 0;
+        i < 400 && number('reading', '3 h 20 min').evaluate().isEmpty;
+        i++
+      ) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      expect(number('reading', '3 h 20 min'), findsOne);
+
+      await tester.tap(find.byKey(const Key('home-activity')));
+      await settle(tester);
+      expect(find.byKey(const Key('statistics-page')), findsOne);
+    });
+
+    testWidgets('is not drawn with Statistics off', (tester) async {
+      final home = await FullHome.open(
+        tester,
+        size: _phone,
+        layout: HomeLayout([FullHome.tile(HomeTileKind.activity)]),
+      );
+      await home.session.librarySettings.setFeatures(
+        const Features().withSwitch(LibraryFeature.statistics, on: false),
+      );
+      await settle(tester);
+      expect(tile('activity'), findsNothing);
+    });
   });
 }

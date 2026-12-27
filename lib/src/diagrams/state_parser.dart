@@ -13,41 +13,13 @@ library;
 import 'package:niman/src/diagrams/flow_model.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/diagrams/mermaid_lines.dart';
+import 'package:niman/src/diagrams/state_statements.dart';
 
-/// A state's name: anything but spaces, a colon or a brace, and `[*]`.
-const String _name = r'(?:\[\*\]|[^\s:{}]+?)';
+/// The id of the start in composite [scope], empty for the diagram's own.
+String stateStartId(String scope) => '[*] start $scope';
 
-/// `A --> B : label`.
-final RegExp _transition = RegExp(
-  '^($_name)\\s*-->\\s*($_name)\\s*(?::\\s*(.*))?\$',
-);
-
-/// `state "Description" as Id`, `state Id <<fork>>`, `state Id {`.
-final RegExp _state = RegExp(
-  r'^state\s+(?:"([^"]*)"\s+as\s+)?([^\s{<:]+)'
-  r'\s*(?:<<(\w+)>>)?\s*(\{)?\s*$',
-);
-
-/// `Id : description`.
-final RegExp _description = RegExp(r'^([^\s:]+)\s*:\s*(.*)$');
-
-/// `note left of Id : text`, or the first line of a note that runs to
-/// `end note`.
-final RegExp _note = RegExp(
-  r'^note\s+(left|right)\s+of\s+([^\s:]+)\s*(?::\s*(.*))?$',
-  caseSensitive: false,
-);
-
-/// The words whose line carries nothing to draw.
-const Set<String> _ignored = {
-  'classdef',
-  'class',
-  'style',
-  'scale',
-  'hide',
-  'acctitle',
-  'accdescr',
-};
+/// The id of the end in composite [scope], empty for the diagram's own.
+String stateEndId(String scope) => '[*] end $scope';
 
 /// Parses a state diagram (the fence's content, header included).
 Flowchart parseStateDiagram(String source) => _StateParser(source).parse();
@@ -96,6 +68,11 @@ final class _StateParser {
   ({String target, List<String> lines})? _noteBody;
   bool _accessible = false;
 
+  /// What is read past, and what is read and not drawn: the side a note is
+  /// on, the composite a transition names where it is drawn to one of its
+  /// states.
+  final List<String> _skipped = [];
+
   Flowchart parse() {
     final lines = source.split('\n');
     var index = mermaidBodyStart(lines);
@@ -139,7 +116,16 @@ final class _StateParser {
         ),
       ..._ties(),
     ];
+    for (final (i, move) in _transitions.indexed) {
+      if (edges[i].from == move.from && edges[i].to == move.to) continue;
+      _skipped.add('move $i ${move.from} --> ${move.to}');
+    }
+    for (final state in _states.values) {
+      if (state.lines.isEmpty || !_members.containsKey(state.id)) continue;
+      _skipped.add('text ${state.id} ${state.lines.join(' ')}');
+    }
     return Flowchart(
+      skipped: List.unmodifiable(_skipped),
       direction: _direction,
       nodes: [
         // A composite state is its subgraph; one that holds nothing stays
@@ -171,71 +157,58 @@ final class _StateParser {
   }
 
   void _line(String written, int number) {
-    // A `:::class` after a name is a colour, drawn without.
-    final line = written.replaceAll(RegExp(r':::[\w-]+'), '');
     if (_accessible) {
-      _accessible = !line.contains('}');
+      _accessible = !written.contains('}');
       return;
     }
-    final word = line.split(RegExp(r'[\s:{]')).first.toLowerCase();
-    if (_ignored.contains(word)) {
-      _accessible =
-          word == 'accdescr' && line.contains('{') && !line.contains('}');
-      return;
+    switch (readStateStatement(written, number)) {
+      case StateSkipped(:final opens):
+        _accessible = opens;
+        _skipped.add(written);
+      case StateBorder():
+        _skipped.add('-- $_scope');
+      case StateClose():
+        _close(number);
+      case StateRun(:final direction):
+        if (_open.isEmpty) {
+          _direction = direction;
+        } else {
+          _skipped.add('direction $_scope ${direction.name}');
+        }
+      case StateMove(:final from, :final to, :final label):
+        _transitions.add((
+          from: _end(from, start: true),
+          to: _end(to, start: false),
+          label: label,
+        ));
+      case final StateNamed state:
+        _declare(state, number);
+      case StateNote(:final target, :final text, :final isLeft):
+        if (isLeft) _skipped.add('left ${_notes.length}');
+        if (text == null) {
+          _noteBody = (target: target, lines: <String>[]);
+        } else {
+          _noteFor(target, text);
+        }
+      case StateText(:final id, :final text):
+        _stateOf(id).lines.add(text);
     }
-    if (line == '--') return; // A concurrent region's border.
-    if (line == '}') return _close(number);
-    if (word == 'direction') {
-      final direction = FlowDirection.parse(line.substring(9).trim());
-      if (direction == null) {
-        throw MermaidParseException(number, 'unknown direction');
-      }
-      if (_open.isEmpty) _direction = direction;
-      return;
-    }
-    final transition = _transition.firstMatch(line);
-    if (transition != null) {
-      final label = transition.group(3)?.trim();
-      _transitions.add((
-        from: _end(transition.group(1)!, start: true),
-        to: _end(transition.group(2)!, start: false),
-        label: label == null || label.isEmpty ? null : label,
-      ));
-      return;
-    }
-    final state = _state.firstMatch(line);
-    if (state != null) return _declare(state, number);
-    final note = _note.firstMatch(line);
-    if (note != null) {
-      final text = note.group(3);
-      if (text == null) {
-        _noteBody = (target: note.group(2)!, lines: <String>[]);
-      } else {
-        _noteFor(note.group(2)!, text.trim());
-      }
-      return;
-    }
-    final description = _description.firstMatch(line);
-    if (description != null) {
-      _stateOf(description.group(1)!).lines.add(description.group(2)!.trim());
-      return;
-    }
-    throw MermaidParseException(
-      number,
-      'expected a transition ("A --> B") or a state, found "$line"',
-    );
   }
 
-  void _declare(RegExpMatch match, int number) {
-    final id = match.group(2)!;
-    final shape = switch (match.group(3)?.toLowerCase()) {
+  /// The composite open now, or nothing.
+  String get _scope => _open.isEmpty ? '' : _open.last.id;
+
+  void _declare(StateNamed named, int number) {
+    final id = named.id;
+    if (named.kind == 'join') _skipped.add('join $id');
+    final shape = switch (named.kind) {
       'fork' || 'join' => FlowNodeShape.bar,
       'choice' => FlowNodeShape.diamond,
       _ => FlowNodeShape.round,
     };
-    final label = match.group(1) ?? (shape == FlowNodeShape.round ? null : '');
+    final label = named.label ?? (shape == FlowNodeShape.round ? null : '');
     final state = _stateOf(id, shape: shape, label: label);
-    if (match.group(4) == null) return;
+    if (!named.opens) return;
     _open.add((
       id: id,
       title: state.label ?? id,
@@ -259,8 +232,7 @@ final class _StateParser {
       _stateOf(name);
       return name;
     }
-    final scope = _open.isEmpty ? '' : _open.last.id;
-    final id = start ? '[*] start $scope' : '[*] end $scope';
+    final id = start ? stateStartId(_scope) : stateEndId(_scope);
     _stateOf(
       id,
       shape: start ? FlowNodeShape.start : FlowNodeShape.end,
@@ -274,7 +246,7 @@ final class _StateParser {
   String _entry(String id) {
     final members = _statesOf(id);
     if (members.isEmpty) return id;
-    final start = '[*] start $id';
+    final start = stateStartId(id);
     return members.contains(start) ? start : _entry(members.first);
   }
 
@@ -283,7 +255,7 @@ final class _StateParser {
   String _exit(String id) {
     final members = _statesOf(id);
     if (members.isEmpty) return id;
-    final end = '[*] end $id';
+    final end = stateEndId(id);
     return members.contains(end) ? end : _exit(members.last);
   }
 

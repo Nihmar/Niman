@@ -5,10 +5,15 @@
 /// The state keeps each card's last review only (`ReviewState.at`), not a
 /// log: a card counts for the day it was last reviewed, so the days behind
 /// are a lower bound (a card reviewed twice, on two days, counts for the
-/// later), and the streak is read off the same days. Pure: no read.
+/// later). The activity record has the cards of each day since it was turned
+/// on (#1577), and a day it holds is as it says. The streak is read off the
+/// same days. Pure: no read.
 library;
 
+import 'dart:math';
+
 import 'package:meta/meta.dart';
+import 'package:niman/src/activity/activity_totals.dart';
 import 'package:niman/src/flashcards/deck_catalog.dart';
 import 'package:niman/src/flashcards/review_state.dart';
 import 'package:niman/src/flashcards/study_day.dart';
@@ -24,6 +29,7 @@ final class StudyStats {
     required this.graded,
     required this.remembered,
     required this.streak,
+    this.fromRecord = false,
   });
 
   /// The statistics of the decks of [snapshot] on the study day [today], a
@@ -31,7 +37,16 @@ final class StudyStats {
   ///
   /// Only the cards a deck has are counted: a state whose card is gone from
   /// its note (an orphan) says nothing.
-  factory of(DeckSnapshot snapshot, DateTime today, int dayStartHour) {
+  ///
+  /// [recorded] is the activity record, by day; empty for none. A day of it
+  /// that says less than the state does was not recorded whole: the state's
+  /// count stands.
+  factory of(
+    DeckSnapshot snapshot,
+    DateTime today,
+    int dayStartHour, {
+    Map<DateTime, ActivityTotals> recorded = const {},
+  }) {
     final forecast = List<int>.filled(forecastDays, 0);
     final history = List<int>.filled(historyDays, 0);
     final reviewDays = <int>{};
@@ -60,6 +75,16 @@ final class StudyStats {
         if (behind < historyDays) history[behind]++;
       }
     }
+    var fromRecord = false;
+    for (final MapEntry(key: day, value: totals) in recorded.entries) {
+      final cards = totals[ActivityNumber.cards];
+      final behind = ReviewState.daysBetween(day, today);
+      if (cards == 0 || behind < 0) continue;
+      reviewDays.add(behind);
+      if (behind >= historyDays) continue;
+      fromRecord = true;
+      history[behind] = max(history[behind], cards);
+    }
     // A streak holds while yesterday was studied, though today is not yet.
     var streak = 0;
     for (var day = reviewDays.contains(0) ? 0 : 1; ; day++) {
@@ -73,6 +98,7 @@ final class StudyStats {
       graded: graded,
       remembered: remembered,
       streak: streak,
+      fromRecord: fromRecord,
     );
   }
 
@@ -86,7 +112,8 @@ final class StudyStats {
   /// today or overdue.
   final List<int> forecast;
 
-  /// The cards last reviewed on each day, today first.
+  /// The cards reviewed on each day, today first: what the record says, or
+  /// how many were last reviewed then.
   final List<int> history;
 
   /// The cards of all the decks.
@@ -100,6 +127,9 @@ final class StudyStats {
 
   /// The days in a row, ending today or yesterday, with a review.
   final int streak;
+
+  /// Whether a day of [history] is from the activity record.
+  final bool fromRecord;
 
   /// The share of the reviewed cards remembered, 0 to 100; null before
   /// any card was reviewed.

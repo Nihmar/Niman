@@ -14,7 +14,7 @@ import 'package:niman/src/diagrams/timeline_model.dart';
 
 /// The colon between a period and its events, or two events: one followed
 /// by a space or the end of the line.
-final RegExp _separator = RegExp(r':(?=\s|$)');
+final RegExp timelineSeparator = RegExp(r':(?=\s|$)');
 
 /// Parses a timeline (the fence's content, header included).
 TimelineChart parseTimeline(String source) {
@@ -27,6 +27,7 @@ TimelineChart parseTimeline(String source) {
     throw MermaidParseException(index + 1, 'expected "timeline"');
   }
   String? title;
+  final skipped = <String>[];
   final names = <String?>[null];
   final periods = <List<({String label, List<String> events})>>[[]];
   for (index++; index < lines.length; index++) {
@@ -40,7 +41,7 @@ TimelineChart parseTimeline(String source) {
       names.add(decodeMermaidEntities(line.substring(8).trim()));
       periods.add([]);
     } else if (lower.startsWith('acctitle') || lower.startsWith('accdescr')) {
-      continue;
+      skipped.add(line);
     } else if (line.startsWith(':')) {
       final last = periods.last.isEmpty ? null : periods.last.last;
       if (last == null) {
@@ -51,7 +52,7 @@ TimelineChart parseTimeline(String source) {
       }
       last.events.addAll(_events(line.substring(1)));
     } else {
-      final parts = line.split(_separator);
+      final parts = line.split(timelineSeparator);
       periods.last.add((
         label: decodeMermaidEntities(parts.first.trim()),
         events: _events(parts.skip(1).join(':')),
@@ -62,6 +63,7 @@ TimelineChart parseTimeline(String source) {
     throw const MermaidParseException(1, 'a timeline needs a period');
   }
   return TimelineChart(
+    skipped: skipped,
     title: title == null || title.isEmpty ? null : decodeMermaidEntities(title),
     sections: [
       for (var s = 0; s < names.length; s++)
@@ -82,6 +84,6 @@ TimelineChart parseTimeline(String source) {
 
 /// The events [written] after a period's colon, empty ones left out.
 List<String> _events(String written) => [
-  for (final event in written.split(_separator))
+  for (final event in written.split(timelineSeparator))
     if (event.trim().isNotEmpty) decodeMermaidEntities(event.trim()),
 ];

@@ -1808,6 +1808,8 @@ final class RomanianStrings extends Strings {
   @override
   String get insertFootnote => 'Notă de subsol';
   @override
+  String get insertCallout => 'Casetă evidențiată';
+  @override
   String get insertRule => 'Linie orizontală';
   @override
   String get insertCodeBlock => 'Bloc de cod';
@@ -6437,6 +6439,30 @@ final class RomanianStrings extends Strings {
   @override
   String get statisticsNext => 'Perioada următoare';
   @override
+  String get homeTileActivity => 'Activitate';
+  @override
+  String get statisticsThisWeek => 'Săptămâna aceasta';
+  @override
+  String get studyStatsRecorded => 'Carduri repetate în ultimele 14 zile';
+  @override
+  String get statisticsGoals => 'Obiective';
+  @override
+  String get statisticsGoalsHint =>
+      'Apar pe pagina Statistici și pe caseta Activitate. Fără notificări';
+  @override
+  String get statisticsGoalBooks => 'Cărți pe an';
+  @override
+  String get statisticsGoalMinutes => 'Minute de citit pe zi';
+  @override
+  String statisticsBooksIn(String year) => 'Cărți în $year';
+  @override
+  String get statisticsReadToday => 'Citit astăzi';
+  @override
+  String statisticsOf(String done, String goal) => '$done din $goal';
+  @override
+  String get statisticsGoalNeedsReading =>
+      'Necesită înregistrarea timpului de citit';
+  @override
   String get featureAboutStatistics =>
       'Sarcini făcute, zile de jurnal, cărți terminate, plus timpul și '
       'cuvintele pe care îl lași să le numere';
@@ -7779,6 +7805,132 @@ final class RomanianStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Diagramă circulară nouă';
   @override
+  String get diagramBuilderTitleMindMap => 'Hartă mentală nouă';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Editează harta mentală';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Hartă mentală. Subiecte: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Adaugă un subiect sub acesta';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Adaugă un subiect lângă acesta';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Ștergi acest subiect?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Dacă îl ștergi, se șterg și subiectele de sub el: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Fără contur';
+  @override
+  String get diagramBuilderShapeCloud => 'Nor';
+  @override
+  String get diagramBuilderShapeBang => 'Explozie';
+  @override
+  String get diagramBuilderTitleGantt => 'Diagramă Gantt nouă';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Editează diagrama Gantt';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Diagramă Gantt. Sarcini: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Adaugă o sarcină ca să vezi diagrama.';
+  @override
+  String get diagramBuilderAddTask => 'Sarcină';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Adaugă o sarcină după aceasta';
+  @override
+  String get diagramBuilderTaskStarts => 'Începe';
+  @override
+  String get diagramBuilderTaskEnds => 'Se termină';
+  @override
+  String get diagramBuilderTaskPrevious => 'Când se termină precedenta';
+  @override
+  String get diagramBuilderTaskOnDate => 'La o dată';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Până începe: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Durează';
+  @override
+  String get diagramBuilderTaskHours => 'Ore';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minute';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) => 'Scrie-o ca $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Progres';
+  @override
+  String get diagramBuilderTaskPlanned => 'Planificată';
+  @override
+  String get diagramBuilderTaskActive => 'În curs';
+  @override
+  String get diagramBuilderTaskDone => 'Gata';
+  @override
+  String get diagramBuilderTaskCritical => 'Critică';
+  @override
+  String get diagramBuilderTaskMilestone => 'Jalon';
+  @override
+  String get diagramBuilderDaysOff => 'Zile libere';
+  @override
+  String get diagramBuilderDayOff => 'Dată';
+  @override
+  String get diagramBuilderAxisFormat => 'Datele de pe axă';
+  @override
+  String get diagramBuilderTitleTimeline => 'Cronologie nouă';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Editează cronologia';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Cronologie. Perioade: $periods. Evenimente: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Adaugă o perioadă ca să vezi cronologia.';
+  @override
+  String get diagramBuilderAddPeriod => 'Perioadă';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Ștergi această perioadă?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Dacă o ștergi, se șterg și evenimentele ei: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Diagramă de stări nouă';
+  @override
+  String get diagramBuilderEditTitleState => 'Editează diagrama de stări';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Diagramă de stări. Stări: $states. Săgeți: $arrows.';
+  @override
+  String get diagramBuilderEmptyState => 'Adaugă o stare ca să vezi diagrama.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Stări $count';
+  @override
+  String get diagramBuilderAddState => 'Stare';
+  @override
+  String get diagramBuilderAddStateAfter => 'Adaugă o stare după aceasta';
+  @override
+  String get diagramBuilderAddStateBeside => 'Adaugă o stare lângă aceasta';
+  @override
+  String get diagramBuilderShapeStart => 'Început';
+  @override
+  String get diagramBuilderShapeEnd => 'Sfârșit';
+  @override
+  String get diagramBuilderShapeFork => 'Ramificare sau unire';
+  @override
+  String get diagramBuilderNoStates => 'Nicio stare încă. Adaugă una mai jos.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Nicio săgeată încă. Unește două stări cu Săgeată.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Ștergi această stare?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Stări în grup: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Niciun grup încă. Un grup este o stare care conține altele.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Notă despre: $name';
+  @override
   String get diagramBuilderClose => 'Închide';
   @override
   String get diagramBuilderInsert => 'Inserează';
@@ -8226,8 +8378,7 @@ final class RomanianStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid nu poate citi această linie.';
   @override
   String get diagramIssueWrongKind =>
-      'Aceasta nu este o diagramă circulară, o diagramă de flux sau o diagramă '
-      'de secvență.';
+      'Nu există un formular pentru acest tip de diagramă.';
   @override
   String get diagramIssueNotEquivalent =>
       'Editorul vizual nu a putut scrie diagrama înapoi exact așa cum este '
@@ -8622,6 +8773,14 @@ final class RomanianStrings extends Strings {
   String get convertHowZip => 'Totul într-un singur zip';
   @override
   String get convertHowZipDetail => 'Un singur fișier de trimis';
+  @override
+  String get convertHowOnePdf => 'Un singur PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Fiecare notiță pe o pagină nouă, întâi cuprinsul';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Notițele sunt prea mari pentru un singur PDF. Fă un zip.';
   @override
   String get convertPerChapterBooks => 'Un dosar pentru fiecare carte';
   @override

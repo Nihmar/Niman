@@ -4,6 +4,8 @@ library;
 
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
+import 'package:niman/src/diagrams/builder/sectioned_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 
 /// One kept line: its `text`, what it is written `after` — null at the
@@ -67,6 +69,23 @@ List<KeptLine> keptByGroup(FlowchartDraft chart) => [
       ),
     ),
   ],
+];
+
+/// The lines kept at the start of [map] and after its topics.
+List<KeptLine> keptByTopic(MindMapDraft map) => [
+  ..._lines(map.preamble, null, (left) => map.withKept(preamble: left)),
+  ..._lines(map.kept, null, (left) => map.withKept(kept: left)),
+  for (final (i, topic) in map.topics.indexed)
+    ..._lines(
+      topic.kept,
+      topic.label,
+      (left) => map.withTopic(i, topic.copyWith(kept: left)),
+    ),
+];
+
+/// The lines kept at the start of [draft]; the others are rows themselves.
+List<KeptLine> keptBeforeRows(SectionedDraft draft) => [
+  ..._lines(draft.preamble, null, draft.withPreamble),
 ];
 
 /// The lines kept at the start of [sequence], after its participants and

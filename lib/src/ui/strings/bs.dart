@@ -1811,6 +1811,8 @@ final class BosnianStrings extends Strings {
   @override
   String get insertFootnote => 'Fusnota';
   @override
+  String get insertCallout => 'Istaknuti blok';
+  @override
   String get insertRule => 'Horizontalna linija';
   @override
   String get insertCodeBlock => 'Blok koda';
@@ -6376,6 +6378,30 @@ final class BosnianStrings extends Strings {
   @override
   String get statisticsNext => 'Sljedeći period';
   @override
+  String get homeTileActivity => 'Aktivnost';
+  @override
+  String get statisticsThisWeek => 'Ova sedmica';
+  @override
+  String get studyStatsRecorded => 'Kartice ponovljene u proteklih 14 dana';
+  @override
+  String get statisticsGoals => 'Ciljevi';
+  @override
+  String get statisticsGoalsHint =>
+      'Prikazani na stranici Statistika i na pločici Aktivnost. Bez obavijesti';
+  @override
+  String get statisticsGoalBooks => 'Knjiga u godini';
+  @override
+  String get statisticsGoalMinutes => 'Minuta čitanja na dan';
+  @override
+  String statisticsBooksIn(String year) => 'Knjige u $year';
+  @override
+  String get statisticsReadToday => 'Čitanje danas';
+  @override
+  String statisticsOf(String done, String goal) => '$done od $goal';
+  @override
+  String get statisticsGoalNeedsReading =>
+      'Potrebno je bilježenje vremena čitanja';
+  @override
   String get featureAboutStatistics =>
       'Obavljeni zadaci, dani u dnevniku, pročitane knjige te vrijeme '
       'i riječi koje dopustite brojati';
@@ -7711,6 +7737,132 @@ final class BosnianStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Novi kružni dijagram';
   @override
+  String get diagramBuilderTitleMindMap => 'Nova mentalna mapa';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Uređivanje mentalne mape';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Mentalna mapa. Tema: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Dodaj temu ispod ove';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Dodaj temu pored ove';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Obrisati ovu temu?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Brisanjem se brišu i teme ispod nje: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Bez okvira';
+  @override
+  String get diagramBuilderShapeCloud => 'Oblak';
+  @override
+  String get diagramBuilderShapeBang => 'Prasak';
+  @override
+  String get diagramBuilderTitleGantt => 'Novi Gantt dijagram';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Uređivanje Gantt dijagrama';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Gantt dijagram. Zadataka: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt => 'Dodaj zadatak da vidiš dijagram.';
+  @override
+  String get diagramBuilderAddTask => 'Zadatak';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Dodaj zadatak poslije ovog';
+  @override
+  String get diagramBuilderTaskStarts => 'Počinje';
+  @override
+  String get diagramBuilderTaskEnds => 'Završava';
+  @override
+  String get diagramBuilderTaskPrevious => 'Kad se završi prethodni';
+  @override
+  String get diagramBuilderTaskOnDate => 'Na datum';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Do početka: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Traje';
+  @override
+  String get diagramBuilderTaskHours => 'Sati';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minute';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Napiši ga kao $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Napredak';
+  @override
+  String get diagramBuilderTaskPlanned => 'Planirano';
+  @override
+  String get diagramBuilderTaskActive => 'U toku';
+  @override
+  String get diagramBuilderTaskDone => 'Gotovo';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritično';
+  @override
+  String get diagramBuilderTaskMilestone => 'Prekretnica';
+  @override
+  String get diagramBuilderDaysOff => 'Neradni dani';
+  @override
+  String get diagramBuilderDayOff => 'Datum';
+  @override
+  String get diagramBuilderAxisFormat => 'Datumi na osi';
+  @override
+  String get diagramBuilderTitleTimeline => 'Nova vremenska linija';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Uređivanje vremenske linije';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Vremenska linija. Perioda: $periods. Događaja: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Dodaj period da vidiš vremensku liniju.';
+  @override
+  String get diagramBuilderAddPeriod => 'Period';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Obrisati ovaj period?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Brisanjem se brišu i njegovi događaji: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Novi dijagram stanja';
+  @override
+  String get diagramBuilderEditTitleState => 'Uređivanje dijagrama stanja';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Dijagram stanja. Stanja: $states. Strelica: $arrows.';
+  @override
+  String get diagramBuilderEmptyState => 'Dodaj stanje da vidiš dijagram.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Stanja $count';
+  @override
+  String get diagramBuilderAddState => 'Stanje';
+  @override
+  String get diagramBuilderAddStateAfter => 'Dodaj stanje poslije ovog';
+  @override
+  String get diagramBuilderAddStateBeside => 'Dodaj stanje pored ovog';
+  @override
+  String get diagramBuilderShapeStart => 'Početak';
+  @override
+  String get diagramBuilderShapeEnd => 'Kraj';
+  @override
+  String get diagramBuilderShapeFork => 'Grananje ili spajanje';
+  @override
+  String get diagramBuilderNoStates => 'Još nema stanja. Dodaj ga ispod.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Još nema strelica. Spoji dva stanja pomoću Strelica.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Obrisati ovo stanje?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Stanja u njoj: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Još nema grupa. Grupa je stanje koje sadrži druga.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Bilješka uz: $name';
+  @override
   String get diagramBuilderClose => 'Zatvori';
   @override
   String get diagramBuilderInsert => 'Umetni';
@@ -8149,7 +8301,7 @@ final class BosnianStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid ne može pročitati ovaj red.';
   @override
   String get diagramIssueWrongKind =>
-      'Ovo nije kružni dijagram, dijagram toka ni sekvencijski dijagram.';
+      'Uređivač nema obrazac za ovu vrstu dijagrama.';
   @override
   String get diagramIssueNotEquivalent =>
       'Uređivač nije mogao zapisati ovaj dijagram nazad tačno onako kako je '
@@ -8539,6 +8691,14 @@ final class BosnianStrings extends Strings {
   String get convertHowZip => 'Sve u jednom zipu';
   @override
   String get convertHowZipDetail => 'Jedna datoteka za slanje';
+  @override
+  String get convertHowOnePdf => 'Jedan PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Svaka bilješka na novoj stranici, prvo sadržaj';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Bilješki je previše za jedan PDF. Napravite zip.';
   @override
   String get convertPerChapterBooks => 'Mapa za svaku knjigu';
   @override

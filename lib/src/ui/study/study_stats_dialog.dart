@@ -4,7 +4,7 @@ import 'package:niman/src/ui/strings.dart';
 
 /// The Study screen's statistics (#1483): the streak, how many cards are
 /// remembered, the cards due in the days ahead and those reviewed in the
-/// days behind, from the synced review state.
+/// days behind, from the synced review state and the activity record.
 Future<void> showStudyStats(BuildContext context, StudyStats stats) =>
     showDialog<void>(
       context: context,
@@ -57,7 +57,12 @@ final class _StatsBody extends StatelessWidget {
           colour: theme.colorScheme.primary,
         ),
         const SizedBox(height: 16),
-        Text(AppStrings.studyStatsReviewed, style: theme.textTheme.labelLarge),
+        Text(
+          stats.fromRecord
+              ? AppStrings.studyStatsRecorded
+              : AppStrings.studyStatsReviewed,
+          style: theme.textTheme.labelLarge,
+        ),
         const SizedBox(height: 8),
         _Bars(
           key: const Key('study-stats-history'),

@@ -7,6 +7,7 @@ import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
 import 'package:niman/src/ui/diagram_builder/row_moves.dart';
+import 'package:niman/src/ui/diagram_builder/step_shape_glyph.dart';
 
 /// One arrow of a flowchart (#1415): a handle, the two steps it joins, its
 /// label and how it is drawn. A tap opens its sheet.
@@ -44,7 +45,7 @@ final class FlowchartArrowRow extends StatelessWidget {
   /// Called to delete the arrow.
   final VoidCallback onDelete;
 
-  String _name(String id) => chart.shownNameOf(id) ?? id;
+  String _name(String id) => stepName(chart, id);
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +53,7 @@ final class FlowchartArrowRow extends StatelessWidget {
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
     final detail = [
       if (arrow.effectiveLabel != null) arrow.effectiveLabel!,
-      arrowLineLabel(arrow.line),
+      if (!chart.isState) arrowLineLabel(arrow.line),
     ].join(' · ');
     return RowFrame(
       selected: selected,
@@ -73,7 +74,11 @@ final class FlowchartArrowRow extends StatelessWidget {
                       '${_name(arrow.from)} → ${_name(arrow.to)}',
                       style: text.bodyLarge,
                     ),
-                    Text(detail, style: text.bodySmall?.copyWith(color: muted)),
+                    if (detail.isNotEmpty)
+                      Text(
+                        detail,
+                        style: text.bodySmall?.copyWith(color: muted),
+                      ),
                   ],
                 ),
               ),

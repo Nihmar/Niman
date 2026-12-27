@@ -10,6 +10,9 @@ import 'package:niman/src/ui/strings.dart';
 
 /// One verb of the comic sheet, in the order the sheet lists them.
 enum ComicAction {
+  /// Lists the comic's bookmarks (#1574).
+  bookmarks(Icons.bookmarks_outlined, 0),
+
   /// Annotates the page in view (#1420).
   annotate(Icons.edit_note, 0),
 
@@ -41,6 +44,7 @@ enum ComicAction {
 
   /// The verb's name.
   String get label => switch (this) {
+    ComicAction.bookmarks => AppStrings.bookmarks,
     ComicAction.annotate => AppStrings.annotateAction,
     ComicAction.recognize => AppStrings.ocrRecognizeAction,
     ComicAction.look => AppStrings.comicLookTitle,

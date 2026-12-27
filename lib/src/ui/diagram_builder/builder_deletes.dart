@@ -7,16 +7,20 @@ import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
+import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/rows_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_boxes.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_rows.dart';
+import 'package:niman/src/diagrams/builder/timeline_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/confirm_builder_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Deletes [part] from [controller]'s draft: a step or a group with arrows,
-/// or a participant with messages, once the person said yes.
+/// a participant with messages, a topic with others under it, or a period
+/// with events, once the person said yes.
 Future<void> deletePart(
   BuildContext context,
   DiagramBuilderController controller,
@@ -38,6 +42,10 @@ Future<void> deletePart(
       sequence.removeItem(index),
     (final PieDraft pie, DraftRow(:final index)) => pie.removeSlice(index),
     (final PieDraft pie, DraftTitle()) => pie.withTitle(null),
+    (final RowsDraft rows, _) => switch (rows.rowOf(part)) {
+      final row? => rows.removeRow(row),
+      null => rows.withTitle(''),
+    },
     _ => null,
   };
   if (next == null) return;
@@ -64,9 +72,15 @@ Future<bool> _agreed(
         AppStrings.diagramBuilderRemoveGroupBody,
         AppStrings.diagramBuilderRemove,
       ),
+    // A start and an end are nothing without their arrows.
+    (final FlowchartDraft before, FlowchartDraft())
+        when !before.isStep(before.step(id)!) =>
+      (0, '', (int _) => '', ''),
     (final FlowchartDraft before, final FlowchartDraft after) => (
       before.arrows.length - after.arrows.length,
-      AppStrings.diagramBuilderDeleteStepTitle,
+      before.isState
+          ? AppStrings.diagramBuilderDeleteStateTitle
+          : AppStrings.diagramBuilderDeleteStepTitle,
       AppStrings.diagramBuilderDeleteStepBody,
       AppStrings.actionDelete,
     ),
@@ -76,9 +90,22 @@ Future<bool> _agreed(
       AppStrings.diagramBuilderRemoveParticipantBody,
       AppStrings.diagramBuilderRemove,
     ),
+    (final MindMapDraft before, final MindMapDraft after) => (
+      // The topic itself is what was asked for.
+      before.topics.length - after.topics.length - 1,
+      AppStrings.diagramBuilderDeleteTopicTitle,
+      AppStrings.diagramBuilderDeleteTopicBody,
+      AppStrings.actionDelete,
+    ),
+    (final TimelineDraft before, final TimelineDraft after) => (
+      before.rows.length - after.rows.length - 1,
+      AppStrings.diagramBuilderDeletePeriodTitle,
+      AppStrings.diagramBuilderDeletePeriodBody,
+      AppStrings.actionDelete,
+    ),
     _ => (0, '', (int _) => '', ''),
   };
-  if (lost == 0) return Future.value(true);
+  if (lost <= 0) return Future.value(true);
   return confirmBuilderDialog(
     context,
     title: title,

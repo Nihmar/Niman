@@ -593,13 +593,13 @@ void main() {
       await tester.tap(find.byKey(const Key('menu-diagram')));
       await tester.pumpAndSettle();
       // A kind with no builder: its starter goes in as it is.
-      await tester.tap(find.byKey(const Key('diagram-kind-gantt')));
+      await tester.tap(find.byKey(const Key('diagram-kind-classDiagram')));
       await tester.pumpAndSettle();
       expect(
         state.widget.buffer.text,
-        'riga\n\n```mermaid\n${DiagramKind.gantt.starter}\n```',
+        'riga\n\n```mermaid\n${DiagramKind.classDiagram.starter}\n```',
       );
-      expect(state.selectedText, DiagramKind.gantt.firstLabel);
+      expect(state.selectedText, DiagramKind.classDiagram.firstLabel);
     }, variant: _desktop);
 
     both('Insert › Diagram opens the builder of a kind that has one (#1415)', (

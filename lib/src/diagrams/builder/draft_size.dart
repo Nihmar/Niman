@@ -4,9 +4,11 @@ library;
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/rows_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 
-/// The most rows (slices, steps and arrows, participants and items) a block
+/// The most rows (slices, steps and arrows, participants and items, topics,
+/// tasks, events) a block
 /// may have for the builder to open it.
 ///
 /// Not a limit of speed: a diagram of a thousand steps lays out in tens of
@@ -22,6 +24,7 @@ int draftRowCount(DiagramDraft draft) => switch (draft) {
   FlowchartDraft() =>
     draft.steps.length + draft.arrows.length + draft.groups.length,
   SequenceDraft() => draft.participants.length + draft.items.length,
+  RowsDraft() => draft.rows.length,
   _ => 0,
 };
 

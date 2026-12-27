@@ -1721,6 +1721,8 @@ final class HindiStrings extends Strings {
   @override
   String get insertFootnote => 'फ़ुटनोट';
   @override
+  String get insertCallout => 'कॉलआउट';
+  @override
   String get insertRule => 'क्षैतिज रेखा';
   @override
   String get insertCodeBlock => 'कोड ब्लॉक';
@@ -6230,6 +6232,30 @@ final class HindiStrings extends Strings {
   @override
   String get statisticsNext => 'अगली अवधि';
   @override
+  String get homeTileActivity => 'गतिविधि';
+  @override
+  String get statisticsThisWeek => 'इस सप्ताह';
+  @override
+  String get studyStatsRecorded => 'पिछले 14 दिनों में दोहराए गए कार्ड';
+  @override
+  String get statisticsGoals => 'लक्ष्य';
+  @override
+  String get statisticsGoalsHint =>
+      'आँकड़े पृष्ठ और गतिविधि टाइल पर दिखते हैं। कोई सूचना नहीं';
+  @override
+  String get statisticsGoalBooks => 'साल में किताबें';
+  @override
+  String get statisticsGoalMinutes => 'प्रतिदिन पढ़ने के मिनट';
+  @override
+  String statisticsBooksIn(String year) => '$year में किताबें';
+  @override
+  String get statisticsReadToday => 'आज पढ़ा';
+  @override
+  String statisticsOf(String done, String goal) => '$goal में से $done';
+  @override
+  String get statisticsGoalNeedsReading =>
+      'इसके लिए पढ़ने का समय दर्ज होना ज़रूरी है';
+  @override
   String get featureAboutStatistics =>
       'पूरे किए कार्य, डायरी के दिन, पूरी की गई किताबें, और वह समय और '
       'शब्द जिन्हें आप गिनने दें';
@@ -7545,6 +7571,132 @@ final class HindiStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'नया पाई चार्ट';
   @override
+  String get diagramBuilderTitleMindMap => 'नया माइंड मैप';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'माइंड मैप संपादित करें';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'माइंड मैप। विषय: $topics।';
+  @override
+  String get diagramBuilderAddTopicUnder => 'इसके नीचे एक विषय जोड़ें';
+  @override
+  String get diagramBuilderAddTopicBeside => 'इसके बगल में एक विषय जोड़ें';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'यह विषय हटाएँ?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'इसे हटाने पर इसके नीचे के विषय भी हट जाएँगे: $count।';
+  @override
+  String get diagramBuilderShapePlain => 'बिना रूपरेखा';
+  @override
+  String get diagramBuilderShapeCloud => 'बादल';
+  @override
+  String get diagramBuilderShapeBang => 'विस्फोट';
+  @override
+  String get diagramBuilderTitleGantt => 'नया गैंट चार्ट';
+  @override
+  String get diagramBuilderEditTitleGantt => 'गैंट चार्ट संपादित करें';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) => 'गैंट चार्ट। कार्य: $tasks।';
+  @override
+  String get diagramBuilderEmptyGantt => 'चार्ट देखने के लिए एक कार्य जोड़ें।';
+  @override
+  String get diagramBuilderAddTask => 'कार्य';
+  @override
+  String get diagramBuilderAddTaskAfter => 'इसके बाद एक कार्य जोड़ें';
+  @override
+  String get diagramBuilderTaskStarts => 'आरंभ';
+  @override
+  String get diagramBuilderTaskEnds => 'समाप्ति';
+  @override
+  String get diagramBuilderTaskPrevious => 'जब पिछला समाप्त हो';
+  @override
+  String get diagramBuilderTaskOnDate => 'किसी तारीख को';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'इसके आरंभ तक: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'अवधि';
+  @override
+  String get diagramBuilderTaskHours => 'घंटे';
+  @override
+  String get diagramBuilderTaskMinutes => 'मिनट';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'इसे $format के रूप में लिखें';
+  @override
+  String get diagramBuilderTaskProgress => 'प्रगति';
+  @override
+  String get diagramBuilderTaskPlanned => 'नियोजित';
+  @override
+  String get diagramBuilderTaskActive => 'जारी';
+  @override
+  String get diagramBuilderTaskDone => 'पूर्ण';
+  @override
+  String get diagramBuilderTaskCritical => 'महत्वपूर्ण';
+  @override
+  String get diagramBuilderTaskMilestone => 'मील का पत्थर';
+  @override
+  String get diagramBuilderDaysOff => 'छुट्टी के दिन';
+  @override
+  String get diagramBuilderDayOff => 'तारीख';
+  @override
+  String get diagramBuilderAxisFormat => 'अक्ष पर तारीखें';
+  @override
+  String get diagramBuilderTitleTimeline => 'नई समयरेखा';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'समयरेखा संपादित करें';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'समयरेखा। अवधियाँ: $periods। घटनाएँ: $events।';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'समयरेखा देखने के लिए एक अवधि जोड़ें।';
+  @override
+  String get diagramBuilderAddPeriod => 'अवधि';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'यह अवधि हटाएँ?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'इसे हटाने पर इसकी घटनाएँ भी हट जाएँगी: $count।';
+  @override
+  String get diagramBuilderTitleState => 'नया अवस्था आरेख';
+  @override
+  String get diagramBuilderEditTitleState => 'अवस्था आरेख संपादित करें';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'अवस्था आरेख। अवस्थाएँ: $states। तीर: $arrows।';
+  @override
+  String get diagramBuilderEmptyState => 'आरेख देखने के लिए एक अवस्था जोड़ें।';
+  @override
+  String diagramBuilderStatesTab(int count) => 'अवस्थाएँ $count';
+  @override
+  String get diagramBuilderAddState => 'अवस्था';
+  @override
+  String get diagramBuilderAddStateAfter => 'इसके बाद एक अवस्था जोड़ें';
+  @override
+  String get diagramBuilderAddStateBeside => 'इसके बगल में एक अवस्था जोड़ें';
+  @override
+  String get diagramBuilderShapeStart => 'आरंभ';
+  @override
+  String get diagramBuilderShapeEnd => 'अंत';
+  @override
+  String get diagramBuilderShapeFork => 'विभाजन या मिलन';
+  @override
+  String get diagramBuilderNoStates =>
+      'अभी कोई अवस्था नहीं है। नीचे एक जोड़ें।';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'अभी कोई तीर नहीं है। तीर से दो अवस्थाओं को जोड़ें।';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'यह अवस्था हटाएँ?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'इसमें अवस्थाएँ: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'अभी कोई समूह नहीं है। समूह वह अवस्था है जिसमें दूसरी अवस्थाएँ होती हैं।';
+  @override
+  String diagramBuilderNoteOn(String name) => 'इस पर टिप्पणी: $name';
+  @override
   String get diagramBuilderClose => 'बंद करें';
   @override
   String get diagramBuilderInsert => 'डालें';
@@ -7984,7 +8136,7 @@ final class HindiStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid इस पंक्ति को पढ़ नहीं सकता।';
   @override
   String get diagramIssueWrongKind =>
-      'यह न पाई चार्ट है, न फ़्लोचार्ट, न अनुक्रम आरेख।';
+      'इस प्रकार के आरेख के लिए कोई फ़ॉर्म नहीं है।';
   @override
   String get diagramIssueNotEquivalent =>
       'संपादक इस आरेख को ठीक वैसा ही वापस नहीं लिख सका जैसा वह बना है।';
@@ -8373,6 +8525,13 @@ final class HindiStrings extends Strings {
   String get convertHowZip => 'सब कुछ एक ज़िप में';
   @override
   String get convertHowZipDetail => 'भेजने के लिए एक ही फ़ाइल';
+  @override
+  String get convertHowOnePdf => 'एक PDF';
+  @override
+  String get convertHowOnePdfDetail => 'हर नोट नए पृष्ठ पर, पहले विषय-सूची';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'नोट एक PDF के लिए बहुत बड़े हैं। ज़िप बनाएँ।';
   @override
   String get convertPerChapterBooks => 'हर किताब के लिए एक फ़ोल्डर';
   @override

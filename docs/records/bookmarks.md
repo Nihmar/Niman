@@ -1,8 +1,9 @@
 # Bookmarks in books, PDFs and comics (#1569)
 
 The plan, written before the code (2026-12-23), and how the first phase was
-built ([below](#as-built-epub-1573)): EPUBs have bookmarks, PDFs and comics not
-yet. The screens are in [docs/design/bookmarks](../design/bookmarks/README.md). The
+built ([EPUB](#as-built-epub-1573), [PDFs and
+comics](#as-built-pdfs-and-comics-1574), [the track and the book's
+page](#as-built-the-track-and-the-books-page-1575)). The screens are in [docs/design/bookmarks](../design/bookmarks/README.md). The
 readers remember one place per file (`.niman/reading.json`), and highlights
 mark a passage; neither says "I want to come back here".
 
@@ -131,3 +132,56 @@ changed on two devices), `epub_edit_save_test.dart` (an edited chapter, a
 replacement in the whole book, a rename), `epub_moves_test.dart`,
 `epub_marks_test.dart`; `epub_pane_test.dart`, `reader_bookmarks_test.dart`,
 `keyboard_shortcuts_test.dart`.
+
+## As built: PDFs and comics (#1574)
+
+**One base, two readers.** What `EpubBookmarks` did that is not of an EPUB —
+the toggle, **Undo**, what a row's menu does — is `FileBookmarks`
+(`ui/file_bookmarks.dart`). `PageBookmarks` is the one of a file read by its
+pages, and asks the pane for the rest through `BookmarkedPages`: a PDF's is
+`PdfBookmarkPages`, a comic's `ComicBookmarkPages`. The button, the key and the
+list are the EPUB's.
+
+**A PDF** keeps the first line that is not cut by the top of the view, on the
+page there or on the ones under it that are on screen, with its first words as
+the quote. Its ribbon is at the page's edge beside them, and going back puts
+that line at the top. With no words on screen it keeps the page, or the next one
+when more than half of it has gone past. It is named after the outline's entry
+where it has words, and *Page N* where it has none, as the plan says.
+
+**A comic** keeps the page, and *here* is what the paged view shows, both pages
+of a spread, whichever of the two it was opened at. Its ribbon is in the page's
+corner across from the badge of the annotations, which does not count it.
+
+**The list.** A PDF's is behind its outline's button, which is no longer off
+for a PDF without an outline. A comic has no contents, so its list has a button
+of its own, and no switch in its head (`ReaderContents.switches`).
+
+**A page not loaded yet.** pdfrx loads the pages a few at a time and reads one
+not loaded yet as empty. `PdfMarkLayer` kept that answer, so a highlight far into
+a long PDF could be drawn as a page's note until the PDF was opened again. It
+waits for the page now, after drawing the marks of the pages already there.
+
+Tests: `pdf_contents_test.dart`, `comic_annotate_test.dart`,
+`reader_bookmarks_test.dart`.
+
+## As built: the track and the book's page (#1575)
+
+**The ticks** are `BookmarkTicks`, over the track of the wide line of a book and
+of a comic, in the theme's third colour as the mockup has them in amber. A book's
+track is the chapter's or the book's, and has the ticks of what it covers. A
+comic's is where the fill ends on that page, from the right in one read right to
+left. The tap is taken within 10 px of a tick, the nearest first, and anywhere
+else is what it was: the next view for a book, that page for a comic. A drag
+that starts on a tick is a drag. The phone's line and the hairline have none, as
+the plan says, and **a PDF has no progress track**: its bookmarks are in its
+list and on the book's page.
+
+To a screen reader the line is one adjustable control, as before; the bookmarks
+are reached from the list.
+
+**The book's page** has a section of them over the highlights, in the notes'
+order as those are (`LocalBook.bookmarks`), each with its name and its words.
+
+Tests: `epub_pane_test.dart`, `comic_annotate_test.dart`,
+`local_book_marks_test.dart`, `library_local_books_test.dart`.

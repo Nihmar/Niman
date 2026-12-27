@@ -19,9 +19,9 @@ final class ReaderBookmarksView extends StatefulWidget {
   /// The view.
   const new({
     required this.bookmarks,
-    required this.switcher,
     required this.onPick,
     required this.onLeave,
+    this.switcher,
     this.onClose,
     this.keyboard = false,
     this.foot = 0,
@@ -31,8 +31,9 @@ final class ReaderBookmarksView extends StatefulWidget {
   /// The file's bookmarks.
   final ReaderBookmarks bookmarks;
 
-  /// The switch to the file's contents, in the title's place.
-  final Widget switcher;
+  /// The switch to the file's contents, in the title's place; null for a file
+  /// that has none to have.
+  final Widget? switcher;
 
   /// Goes to a bookmark, picked with the keyboard or not.
   final void Function(int index, {required bool byKey}) onPick;

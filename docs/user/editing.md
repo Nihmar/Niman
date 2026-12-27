@@ -1084,8 +1084,8 @@ Obsidian's is:
 - **Format ›** — bold, italic, strikethrough, highlight, underline, superscript,
   subscript, code — **Paragraph ›** — headings 1 to 6, **Body** (the
   heading taken off), bulleted, numbered and checkbox lists, quote — and
-  **Insert ›** — footnote, table, Eisenhower matrix, columns, diagram,
-  [view of the notes](view-block.md), horizontal rule, code block, math block, image;
+  **Insert ›** — footnote, table, Eisenhower matrix, callout, columns, diagram,
+  [view of the notes](view-block.md), a template, horizontal rule, code block, math block, image;
 - the clipboard last: Cut, Copy, Paste, Select all. What cannot run now
   (Cut with nothing selected) stays in its place, greyed out, so nothing
   moves under the pointer.
@@ -1096,7 +1096,19 @@ open as a sheet. What is on at the caret reads as on, as on the toolbar
 — the heading level the line has, the format the word is in.
 **Insert › Footnote** cites the next free number at the caret and
 writes its definition under the paragraph, the caret on it to write the
-note.
+note. **Insert › Callout** starts a [callout](#markdown-support) of the `note`
+type, the caret in its text; the type is changed by writing another word.
+
+**The `/` menu** is the same without the mouse: type `/` at the start of an empty
+line and the entries of **Paragraph** and **Insert** open at the caret, in both
+editors and on every platform. What you type after the `/` filters them, accents
+and capitals aside: by the entry's name (`/tab`) and by its English word whatever
+the app's language (`/quote`, `/ordered list`). `↑` and `↓` choose, `Enter` or
+`Tab` inserts, and so does a tap or a click; the `/` and the words after it are
+removed. `Esc` closes the menu and leaves the text, and the menu stays closed on
+that line until its `/` is deleted. It closes by itself when nothing matches, so
+a path such as `/usr/share` is typed as ever, and it does not open in code, in
+maths or in the frontmatter.
 
 Enter inside a list carries the list on, in both editors: the next line
 starts with the same marker, a numbered list counts on (keeping the
@@ -1186,8 +1198,8 @@ The panel has three sections, which follow the groups of the context menu:
   the bulleted, numbered and checkbox lists, the quote, outdent and indent;
 - **Insert** — link, image, **embed a note** (`![[…]]`), table, columns, the
   diagram picker, a [view of the notes](view-block.md), Eisenhower matrix, code
-  block, math block, footnote and horizontal rule: every insert the context menu
-  has. In a file open outside a library there is nowhere to copy a picture to and
+  block, math block, footnote and horizontal rule: the inserts of the context
+  menu, but for the callout and the template. In a file open outside a library there is nowhere to copy a picture to and
   there are no notes to show: Image and View keep their places in the panel,
   greyed, and a tap on one says why; the toolbar and the context menu leave them
   out.
@@ -1542,10 +1554,11 @@ every one of them to parse and be drawn. The insert is one undo step.
 
 #### Diagram builder
 
-Three kinds — **pie**, **flowchart** and **sequence** — carry a chevron in the
-picker, and choosing one opens a builder instead of dropping a starter: a
-form that makes the diagram without writing Mermaid. It starts from the
-kind's small example, ready to edit.
+Seven kinds — **pie**, **flowchart**, **sequence**, **mind map**, **Gantt**,
+**timeline** and **state** — carry a chevron in the picker, and choosing one
+opens a builder instead of dropping a starter: a form that makes the diagram
+without writing Mermaid. It starts from the kind's small example, ready to
+edit.
 
 - **Pie**: a title, a switch to show the values, and the slices as rows —
   the colour the pie draws it in, a label, a value with minus and plus (or
@@ -1591,6 +1604,37 @@ kind's small example, ready to edit.
   a step of your choice, or hides the numbers. A participant's **Box** puts it
   in a box with others, with a title and a colour.
 
+- **Mind map**: the outline, a topic a row, each as far in as it is deep.
+  **Topic** adds one after the selected one, and Enter in a topic starts the
+  next. **Indent** puts the selected topic under the one before it, **Outdent**
+  takes it out again; what is under a topic moves with it, and so it does when
+  its row is dragged or moved from its menu. The menu also gives it an
+  outline — a box, a rounded box, a circle, a hexagon or none — and deletes it,
+  asking first when others are under it. The root stays.
+- **Gantt**: a title, then sections and tasks, a row each. A task says from when
+  to when it runs, and the selected one opens on what makes it so. **Starts** is
+  a date — typed as the chart writes its dates, or from a calendar —, when the
+  task before it ends, or after another task; **Lasts** is a number of days,
+  weeks, hours or minutes, or it ends on a date or when another task starts. A
+  task that would wait for itself is not offered. Its **Progress** is planned,
+  under way or done, and it can be **Critical** and a **Milestone**. Under the
+  rows are the **Days off** — days of the week and dates, which no task counts —
+  and how the axis writes its dates. When a task others wait for is deleted,
+  they keep the days they had.
+- **Timeline**: a title, then sections, periods and the events of each, a row
+  each. **Period**, **Event** and **Section** add after the selected row, and
+  Enter in a period or an event starts the next event. A period moves with its
+  events, and deleting it asks first; an event stays under a period.
+- **State**: the flowchart's builder, with **States**, **Arrows** and
+  **Groups**. A state is a plain one, a choice, or the bar of a **Fork or
+  join**; **More** adds the last, and a **Start**, an **End** and a **Note**.
+  There is one start and one end for the diagram and one for each group, tied to
+  the selected state as they are added, and gone with their last arrow. A note
+  is on a state or a group, left or right of it, and goes where that goes. An
+  arrow has a label and no other look; a group — Mermaid's composite state —
+  can be empty, and is then drawn as a state. The order the lists have is the
+  one the text is written in, so an arrow inside a group comes with the group.
+
 **Colour** offers none, eight ready ones, and **Other…** for any; in a
 flowchart also the diagram's own classes (`classDef`) by their names. A colour
 written by hand that is none of these stays, and shows as **Custom**.
@@ -1621,13 +1665,19 @@ to draw yet. The fit button puts a zoomed or dragged preview back.
   **+** adds a step beside it, joined from the step before it. A participant
   has one too: dragged to another it adds a message, and a tap adds a
   participant with a message to it. An arrow from a step to itself is made
-  in the form.
+  in the form. A topic of a mind map has the two **+** as well, one for a topic
+  under it and one for a topic beside it; the first, dragged to another topic,
+  hangs that one from this one. So has a task of a Gantt chart: a tap adds a
+  task after it, and dragged to another task, that one starts when it ends.
 - **The bar** of the selection, beside it on the desktop and at the bottom
   on a phone: text, shape, colour, group and delete for a step; name, shape,
   box and delete for a participant; label, line, ends and delete for an arrow;
   text, arrow style, activity and delete for a message; text, where it sits
   and delete for a note; the title or text, the colour or kind, and delete for
-  a group, a box or a block. A pie has no bar: its values are in the form.
+  a group, a box or a block; text, shape, a level out, a level in and delete for
+  a topic; text, progress, critical, milestone and delete for a task; text and
+  delete for a section, a period or an event; text, shape, note, group and
+  delete for a state. A pie has no bar: its values are in the form.
 - **Keys**, once the drawing has been clicked: Enter or F2 opens the text of
   what is selected, Delete or Backspace deletes it.
 
@@ -1637,7 +1687,7 @@ field typed in being one step, and give back what was selected. The history
 ends with the builder: in the note, Insert or Save is one step.
 
 On a phone the builder is a page of its own with **Insert** at the top, and
-a flowchart or a sequence has the drawing and the forms on two sides of a
+every kind but the pie has the drawing and the forms on two sides of a
 switch, **Drawing** and **List**; a pie has its drawing over its form. On
 the desktop it is a dialog, the form on the left, the preview on the right
 and, under it, the Mermaid text being written, read-only. Ctrl+Enter
@@ -1652,19 +1702,20 @@ boxes.
 
 ##### Reopening a diagram
 
-A pie, a flowchart or a sequence already in the note opens in its builder
+A diagram of one of these kinds already in the note opens in its builder
 again: with the **Edit** button beside the diagram's full-screen button, in
 live mode and in the read view, or with **Edit diagram** — in the editor's
 menu and in the command palette — while the caret is in the fence, in the
 source editor or in live mode. The builder opens on the diagram as it is,
-titled **Edit flowchart** (or sequence, or pie) with **Save** in place of
+titled **Edit flowchart** (or sequence, and so on) with **Save** in place of
 Insert.
 
-- **What it keeps as written.** In a flowchart or a sequence, a line the
+- **What it keeps as written.** In every kind but the pie, a line the
   builder does not edit but can put back is a locked row, **Kept as
   written**, that shows it as it is: a comment, a `click`, a participant's
   `link`, an accessibility text, a sequence's title, a directive
-  (`%%{init: …}%%`) and the front matter. It says what it comes after, and is
+  (`%%{init: …}%%`), the front matter, a topic's `::icon(…)`, a Gantt
+  chart's `todayMarker`. It says what it comes after, and is
   written back after it. If that is deleted the line stays where it was; its
   own menu deletes it. A comment at the end of a line goes on the line below
   (after a sequence's text a `%%` is no comment: Mermaid reads it as text);
@@ -1679,8 +1730,10 @@ Insert.
   a `click` written before its step, which other Mermaid apps ignore;
   in a sequence, a participant created or destroyed on the way, a `link` of
   one not named yet, a note over three or more, and an `else` where it has no
-  place; in a pie, any comment
-  or directive, and a slice that is not above zero; and in any of them
+  place; in a mind map, a class on a topic's own line (`:::urgent`);
+  in a Gantt chart, two tasks with one id; in a state diagram, a class on a
+  state (`:::hot`), parallel regions (`--`) and a group whose name an arrow
+  outside it used first; in a pie, any comment or directive, and a slice that is not above zero; and in any of them
   something defined twice in different ways, an id it cannot write back, or a
   line Mermaid itself does not read. A dialog
   names the line of the note and says in words what is there; **Edit as
@@ -1688,8 +1741,8 @@ Insert.
   editor first), and Cancel leaves everything as it was. Nothing is ever
   dropped or rewritten to make a block fit.
 - **Too big.** A block of more than 300 rows (slices; steps, arrows and
-  groups; or participants and what happens between them) is refused the same
-  way. It is not a matter of speed: such a diagram cannot be read in the
+  groups; participants and what happens between them; topics; the rows of a
+  Gantt chart or a timeline) is refused the same way. It is not a matter of speed: such a diagram cannot be read in the
   preview, and a form of hundreds of rows is a poor way to work on it. The
   text is the better tool. A fence inside a quote or a list is refused too,
   since the builder does not reach into other blocks.

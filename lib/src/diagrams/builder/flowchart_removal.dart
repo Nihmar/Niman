@@ -2,6 +2,7 @@
 /// where the lines kept after them stay.
 library;
 
+import 'package:niman/src/diagrams/builder/arrow_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_order.dart';
 import 'package:niman/src/diagrams/builder/group_draft.dart';
@@ -23,6 +24,12 @@ FlowchartDraft withoutParts(
   Set<String> groups = const {},
   Set<int> looks = const {},
 }) {
+  if (chart.isState) {
+    final more = _goingToo(chart, steps, groups);
+    if (more.length > steps.length) {
+      return withoutParts(chart, steps: more, arrows: arrows, groups: groups);
+    }
+  }
   final parents = {for (final group in chart.groups) group.id: group.parent};
   String? staying(String? id) {
     var at = id;
@@ -35,12 +42,13 @@ FlowchartDraft withoutParts(
   final gone = {
     ...steps,
     ...groups,
-    ...filledGroups(chart.steps, chart.groups).difference(
-      filledGroups([
-        for (final step in chart.steps)
-          if (!steps.contains(step.id)) step,
-      ], chart.groups),
-    ),
+    if (!chart.isState)
+      ...filledGroups(chart.steps, chart.groups).difference(
+        filledGroups([
+          for (final step in chart.steps)
+            if (!steps.contains(step.id)) step,
+        ], chart.groups),
+      ),
   };
   final lessArrows = {
     ...arrows,
@@ -126,10 +134,11 @@ FlowchartDraft withoutParts(
     arrows: [
       for (final (i, arrow) in chart.arrows.indexed)
         if (!lessArrows.contains(i))
-          switch (also(FlowPlaceKind.arrow, i, arrow.kept)) {
-            final kept when identical(kept, arrow.kept) => arrow,
-            final kept => arrow.copyWith(kept: kept),
-          },
+          _arrow(
+            arrow,
+            staying(arrow.writtenIn),
+            also(FlowPlaceKind.arrow, i, arrow.kept),
+          ),
     ],
     looks: [
       for (final (i, look) in chart.looks.indexed)
@@ -156,6 +165,11 @@ Set<String> filledGroups(List<StepDraft> steps, List<GroupDraft> groups) {
 // What nothing changes stays the same object: the forms follow their rows
 // by identity.
 
+ArrowDraft _arrow(ArrowDraft arrow, String? writtenIn, List<String> kept) {
+  final placed = arrow.writtenIn == writtenIn ? arrow : arrow.inside(writtenIn);
+  return identical(kept, arrow.kept) ? placed : placed.copyWith(kept: kept);
+}
+
 StepDraft _step(StepDraft step, String? group, List<String> kept) {
   final placed = step.group == group ? step : step.inGroup(group);
   return identical(kept, step.kept) ? placed : placed.copyWith(kept: kept);
@@ -181,4 +195,48 @@ LookDraft _look(LookDraft look, Set<String> gone, List<String> kept) {
     ], kept: kept);
   }
   return identical(kept, look.kept) ? look : look.withKept(kept);
+}
+
+/// The groups of [chart] an arrow may join: those with a step in them, and
+/// in a state diagram all, an empty one being drawn as a state.
+Set<String> standingGroups(FlowchartDraft chart) => chart.isState
+    ? {for (final group in chart.groups) group.id}
+    : filledGroups(chart.steps, chart.groups);
+
+/// [steps] and what goes with them, and with the [groups] that go, in a state
+/// diagram: the notes on them, and a group's start and end where the one
+/// round it has its own.
+Set<String> _goingToo(
+  FlowchartDraft chart,
+  Set<String> steps,
+  Set<String> groups,
+) {
+  String? staying(String? id) {
+    var at = id;
+    while (at != null && groups.contains(at)) {
+      at = chart.group(at)?.parent;
+    }
+    return at;
+  }
+
+  final going = {...steps};
+  final taken = {
+    for (final step in chart.steps)
+      if (!steps.contains(step.id) && !groups.contains(step.group))
+        (step.shape, step.group),
+  };
+  for (final step in chart.steps) {
+    final isTerminal =
+        step.shape == StepShape.start || step.shape == StepShape.end;
+    if (isTerminal &&
+        groups.contains(step.group) &&
+        !going.contains(step.id) &&
+        !taken.add((step.shape, staying(step.group)))) {
+      going.add(step.id);
+    }
+    if (steps.contains(step.noteOn) || groups.contains(step.noteOn)) {
+      going.add(step.id);
+    }
+  }
+  return going;
 }

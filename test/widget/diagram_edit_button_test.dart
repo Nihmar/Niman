@@ -13,8 +13,8 @@ import 'diagram_note_rig.dart';
 const String _note =
     'Intro\n\n'
     '```mermaid\nflowchart TD\n  A["Start"] --> B["End"]\n```\n\n'
-    '```mermaid\ngantt\n  title Plan\n  dateFormat YYYY-MM-DD\n'
-    '  section S\n  Task : a1, 2026-01-05, 5d\n```\n\n'
+    '```mermaid\njourney\n  title Day\n  section Work\n'
+    '    Write: 4: Me\n```\n\n'
     '```mermaid\npie\n  "A" : 1\n```\n\n'
     '```mermaid\nsequenceDiagram\n  A->>B: hi\n```\n\n'
     'Outro\n';
@@ -24,9 +24,7 @@ Finder _key(String key) => find.byKey(Key(key));
 void main() {
   for (final read in [true, false]) {
     group(read ? 'in the read view' : 'in live', () {
-      testWidgets('only a pie, a flowchart and a sequence carry it', (
-        tester,
-      ) async {
+      testWidgets('only the kinds with a builder carry it', (tester) async {
         await pumpNote(
           tester,
           MarkdownSurfaceMode.live,
@@ -134,7 +132,7 @@ void main() {
       expect(_key('diagram-edit'), findsNothing);
       await pump(tester, fullScreen: false);
       expect(_key('diagram-edit'), findsNothing);
-      await pump(tester, source: 'mindmap\n  root((x))\n    y');
+      await pump(tester, source: 'classDiagram\n  A <|-- B');
       expect(_key('diagram-edit'), findsNothing);
       await pump(tester);
       expect(_key('diagram-edit'), findsOne);

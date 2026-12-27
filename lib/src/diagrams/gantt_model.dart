@@ -6,6 +6,8 @@
 /// them into bars.
 library;
 
+import 'package:niman/src/diagrams/gantt_tasks.dart';
+
 /// One task, placed in time.
 final class GanttTask {
   /// Creates a task.
@@ -18,6 +20,8 @@ final class GanttTask {
     this.active = false,
     this.critical = false,
     this.milestone = false,
+    this.startText,
+    this.endText = '',
   });
 
   /// Its name, written on its bar.
@@ -43,6 +47,12 @@ final class GanttTask {
 
   /// `milestone`: a point in time, drawn as a diamond.
   final bool milestone;
+
+  /// The start as written, or null when it is the end of the task before.
+  final String? startText;
+
+  /// The end as written: a date, a duration, `until id`.
+  final String endText;
 }
 
 /// One `section` and its tasks.
@@ -61,7 +71,14 @@ final class GanttSection {
 /// A parsed Gantt chart.
 final class GanttChart {
   /// Creates a Gantt chart.
-  const new({required this.sections, this.title, this.axisFormat});
+  const new({
+    required this.sections,
+    required this.excludes,
+    this.title,
+    this.axisFormat,
+    this.dateFormat,
+    this.skipped = const [],
+  });
 
   /// The sections, in order.
   final List<GanttSection> sections;
@@ -71,4 +88,13 @@ final class GanttChart {
 
   /// How the axis writes a date (strftime), or null for the default.
   final String? axisFormat;
+
+  /// How the dates are written (dayjs), or null for the default.
+  final String? dateFormat;
+
+  /// The days left out of the tasks' durations.
+  final GanttExcludes excludes;
+
+  /// The statements stepped over, as written.
+  final List<String> skipped;
 }

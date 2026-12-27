@@ -1582,6 +1582,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get insertFootnote => '脚注';
   @override
+  String get insertCallout => 'コールアウト';
+  @override
   String get insertRule => '水平線';
   @override
   String get insertCodeBlock => 'コードブロック';
@@ -5770,6 +5772,28 @@ final class JapaneseStrings extends Strings {
   @override
   String get statisticsNext => '次の期間';
   @override
+  String get homeTileActivity => 'アクティビティ';
+  @override
+  String get statisticsThisWeek => '今週';
+  @override
+  String get studyStatsRecorded => '過去14日間に復習したカード';
+  @override
+  String get statisticsGoals => '目標';
+  @override
+  String get statisticsGoalsHint => '統計ページとアクティビティのタイルに表示されます。通知はありません';
+  @override
+  String get statisticsGoalBooks => '1年の冊数';
+  @override
+  String get statisticsGoalMinutes => '1日の読書時間(分)';
+  @override
+  String statisticsBooksIn(String year) => '$year年の本';
+  @override
+  String get statisticsReadToday => '今日の読書';
+  @override
+  String statisticsOf(String done, String goal) => '$goal中$done';
+  @override
+  String get statisticsGoalNeedsReading => '読書時間の記録が必要です';
+  @override
   String get featureAboutStatistics => '完了したタスク、日記を書いた日、読み終えた本、そして許可した時間と単語数';
   @override
   String get featureOffStatistics => 'オフ: ページはなく、何も記録しません。記録済みのものは残ります';
@@ -7028,6 +7052,124 @@ final class JapaneseStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => '新しい円グラフ';
   @override
+  String get diagramBuilderTitleMindMap => '新しいマインドマップ';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'マインドマップを編集';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) => 'マインドマップ。テーマ：$topics。';
+  @override
+  String get diagramBuilderAddTopicUnder => 'この下にテーマを追加';
+  @override
+  String get diagramBuilderAddTopicBeside => 'この横にテーマを追加';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'このテーマを削除しますか？';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) => 'この下のテーマも削除されます：$count。';
+  @override
+  String get diagramBuilderShapePlain => '枠なし';
+  @override
+  String get diagramBuilderShapeCloud => '雲';
+  @override
+  String get diagramBuilderShapeBang => '破裂';
+  @override
+  String get diagramBuilderTitleGantt => '新しいガントチャート';
+  @override
+  String get diagramBuilderEditTitleGantt => 'ガントチャートを編集';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) => 'ガントチャート。タスク：$tasks。';
+  @override
+  String get diagramBuilderEmptyGantt => 'チャートを表示するにはタスクを追加してください。';
+  @override
+  String get diagramBuilderAddTask => 'タスク';
+  @override
+  String get diagramBuilderAddTaskAfter => 'この後にタスクを追加';
+  @override
+  String get diagramBuilderTaskStarts => '開始';
+  @override
+  String get diagramBuilderTaskEnds => '終了';
+  @override
+  String get diagramBuilderTaskPrevious => '前のタスクの終了時';
+  @override
+  String get diagramBuilderTaskOnDate => '日付を指定';
+  @override
+  String diagramBuilderTaskUntil(String name) => '次の開始まで：$name';
+  @override
+  String get diagramBuilderTaskLasts => '期間';
+  @override
+  String get diagramBuilderTaskHours => '時間';
+  @override
+  String get diagramBuilderTaskMinutes => '分';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) => '$format の形式で入力してください';
+  @override
+  String get diagramBuilderTaskProgress => '進捗';
+  @override
+  String get diagramBuilderTaskPlanned => '予定';
+  @override
+  String get diagramBuilderTaskActive => '進行中';
+  @override
+  String get diagramBuilderTaskDone => '完了';
+  @override
+  String get diagramBuilderTaskCritical => '重要';
+  @override
+  String get diagramBuilderTaskMilestone => 'マイルストーン';
+  @override
+  String get diagramBuilderDaysOff => '休日';
+  @override
+  String get diagramBuilderDayOff => '日付';
+  @override
+  String get diagramBuilderAxisFormat => '軸の日付';
+  @override
+  String get diagramBuilderTitleTimeline => '新しいタイムライン';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'タイムラインを編集';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'タイムライン。期間：$periods。出来事：$events。';
+  @override
+  String get diagramBuilderEmptyTimeline => 'タイムラインを表示するには期間を追加してください。';
+  @override
+  String get diagramBuilderAddPeriod => '期間';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'この期間を削除しますか？';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) => 'この期間の出来事も削除されます：$count。';
+  @override
+  String get diagramBuilderTitleState => '新しい状態遷移図';
+  @override
+  String get diagramBuilderEditTitleState => '状態遷移図を編集';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      '状態遷移図。状態：$states。矢印：$arrows。';
+  @override
+  String get diagramBuilderEmptyState => '図を表示するには状態を追加してください。';
+  @override
+  String diagramBuilderStatesTab(int count) => '状態 $count';
+  @override
+  String get diagramBuilderAddState => '状態';
+  @override
+  String get diagramBuilderAddStateAfter => 'この後に状態を追加';
+  @override
+  String get diagramBuilderAddStateBeside => 'この横に状態を追加';
+  @override
+  String get diagramBuilderShapeStart => '開始';
+  @override
+  String get diagramBuilderShapeEnd => '終了';
+  @override
+  String get diagramBuilderShapeFork => '分岐または合流';
+  @override
+  String get diagramBuilderNoStates => '状態がまだありません。下から追加してください。';
+  @override
+  String get diagramBuilderNoStateArrows => '矢印がまだありません。「矢印」で2つの状態をつなぎます。';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'この状態を削除しますか？';
+  @override
+  String diagramBuilderGroupStates(int count) => '含まれる状態：$count';
+  @override
+  String get diagramBuilderNoStateGroups => 'グループがまだありません。グループは、ほかの状態を含む状態です。';
+  @override
+  String diagramBuilderNoteOn(String name) => '注釈の対象：$name';
+  @override
   String get diagramBuilderClose => '閉じる';
   @override
   String get diagramBuilderInsert => '挿入';
@@ -7440,7 +7582,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get diagramIssueSyntaxError => 'Mermaid はこの行を読み取れません。';
   @override
-  String get diagramIssueWrongKind => '円グラフ、フローチャート、シーケンス図のいずれでもありません。';
+  String get diagramIssueWrongKind => 'この種類の図にはフォームがありません。';
   @override
   String get diagramIssueNotEquivalent =>
       'ビジュアルエディタは、この図を描かれているとおりに書き戻せませんでした。';
@@ -7800,6 +7942,12 @@ final class JapaneseStrings extends Strings {
   String get convertHowZip => 'すべてを1つのzipに';
   @override
   String get convertHowZipDetail => '送りやすい1ファイル';
+  @override
+  String get convertHowOnePdf => '1つのPDF';
+  @override
+  String get convertHowOnePdfDetail => 'ノートごとに新しいページ、最初に目次';
+  @override
+  String get convertReasonPdfTooLarge => 'ノートが1つのPDFには大きすぎます。zipにしてください。';
   @override
   String get convertPerChapterBooks => '本ごとにフォルダを作成';
   @override

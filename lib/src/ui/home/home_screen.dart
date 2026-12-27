@@ -11,6 +11,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:niman/src/activity/activity_store.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/home/home_file.dart';
 import 'package:niman/src/home/home_tile.dart';
@@ -81,6 +82,10 @@ final class _HomeScreenState extends State<HomeScreen> {
   /// Bumped on every reload: the tiles read the library again.
   int _revision = 0;
 
+  /// How many times the Home was come back to: the Activity tile counts again,
+  /// since the time read and the cards reviewed move no note (#1577).
+  int _visits = 0;
+
   /// Whether the library changed while the Home was not on screen.
   bool _stale = false;
 
@@ -104,6 +109,7 @@ final class _HomeScreenState extends State<HomeScreen> {
     // says nothing, so the file is heard here (#680).
     _synced = widget.host.controller.sync?.localChanges.listen((paths) {
       if (paths.contains(HomeFile.filePath)) _changed();
+      if (paths.contains(ActivityStore.filePath)) setState(() => _visits++);
     });
     widget.tab.addListener(_tabChanged);
     _home?.addListener(_homeChanged);
@@ -168,10 +174,11 @@ final class _HomeScreenState extends State<HomeScreen> {
     // Back belongs to the place on screen: the one being edited holds it
     // only while it is that.
     if (_editing.value) setState(() {});
-    if (_visible && _stale) {
-      _stale = false;
-      _reload();
-    }
+    if (!_visible) return;
+    setState(() => _visits++);
+    if (!_stale) return;
+    _stale = false;
+    _reload();
   }
 
   void _changed() {
@@ -221,7 +228,9 @@ final class _HomeScreenState extends State<HomeScreen> {
           key: _tiles.putIfAbsent(t.id, GlobalKey.new),
           tile: t,
           host: widget.host,
-          revision: _revision,
+          revision: t.kind == HomeTileKind.activity
+              ? _revision + _visits
+              : _revision,
           fit: fit,
         );
         final editing = _editing.value;

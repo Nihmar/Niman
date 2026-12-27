@@ -11,6 +11,7 @@ import 'package:niman/src/diagrams/builder/flowchart_direction.dart';
 import 'package:niman/src/diagrams/builder/flowchart_removal.dart';
 import 'package:niman/src/diagrams/builder/group_draft.dart';
 import 'package:niman/src/diagrams/builder/look_draft.dart';
+import 'package:niman/src/diagrams/builder/state_order.dart';
 import 'package:niman/src/diagrams/builder/step_draft.dart';
 
 export 'package:niman/src/diagrams/builder/flowchart_direction.dart';
@@ -25,6 +26,7 @@ export 'package:niman/src/diagrams/builder/flowchart_direction.dart';
 final class FlowchartDraft implements DiagramDraft {
   /// Creates a flowchart.
   const new({
+    this.isState = false,
     this.direction = FlowchartDirection.down,
     this.steps = const [],
     this.arrows = const [],
@@ -33,6 +35,11 @@ final class FlowchartDraft implements DiagramDraft {
     this.preamble = const [],
     this.kept = const [],
   });
+
+  /// Whether it is a state diagram (#1585): its steps are states, its groups
+  /// the states that hold others, and its lists are in the order they are
+  /// written in ([stateOrder]).
+  final bool isState;
 
   /// Which way the chart runs.
   final FlowchartDirection direction;
@@ -75,8 +82,10 @@ final class FlowchartDraft implements DiagramDraft {
   }
 
   /// The text the step or group [id] is drawn with, or null for neither.
-  String? shownNameOf(String id) =>
-      step(id)?.shownLabel ?? group(id)?.shownTitle;
+  String? shownNameOf(String id) => switch (step(id)) {
+    StepDraft(shape: StepShape.start || StepShape.end) => '[*]',
+    final step => step?.shownLabel ?? group(id)?.shownTitle,
+  };
 
   /// Every line kept as it was written.
   Iterable<String> get keptLines => [
@@ -109,12 +118,17 @@ final class FlowchartDraft implements DiagramDraft {
   /// group [group] or in none.
   FlowchartDraft addStep({
     String label = '',
-    StepShape shape = StepShape.box,
+    StepShape? shape,
     String? group,
   }) => copyWith(
     steps: [
       ...steps,
-      StepDraft(id: freshId, label: label, shape: shape, group: group),
+      StepDraft(
+        id: freshId,
+        label: label,
+        shape: shape ?? (isState ? StepShape.rounded : StepShape.box),
+        group: group,
+      ),
     ],
   );
 
@@ -123,17 +137,16 @@ final class FlowchartDraft implements DiagramDraft {
   FlowchartDraft addStepAfter(
     String from, {
     String label = '',
-    StepShape shape = StepShape.box,
+    StepShape? shape,
     String? arrowLabel,
   }) {
+    final id = freshId;
     final next = addStep(
       label: label,
       shape: shape,
       group: step(from)?.group ?? group(from)?.parent,
     );
-    return next.addArrow(
-      ArrowDraft(from: from, to: next.steps.last.id, label: arrowLabel),
-    );
+    return next.addArrow(ArrowDraft(from: from, to: id, label: arrowLabel));
   }
 
   /// This chart with step [id] given [label] and [shape] where they are not
@@ -143,7 +156,13 @@ final class FlowchartDraft implements DiagramDraft {
         steps: [
           for (final step in steps)
             if (step.id == id)
-              step.copyWith(label: label, shape: shape)
+              step.copyWith(
+                // Only some shapes of a state have a text.
+                label: isState && shape != null && shape != StepShape.rounded
+                    ? ''
+                    : label,
+                shape: shape,
+              )
             else
               step,
         ],
@@ -161,6 +180,11 @@ final class FlowchartDraft implements DiagramDraft {
   /// This chart with [arrow] added at the end.
   FlowchartDraft addArrow(ArrowDraft arrow) =>
       copyWith(arrows: [...arrows, arrow]);
+
+  /// Where [arrow], one just added or changed, is in [arrows]: a state
+  /// diagram writes it where it can, not last.
+  int placeOf(ArrowDraft arrow) =>
+      arrows.indexWhere((other) => identical(other, arrow));
 
   /// This chart with the arrow at [index] replaced by [arrow].
   FlowchartDraft updateArrow(int index, ArrowDraft arrow) =>
@@ -183,19 +207,41 @@ final class FlowchartDraft implements DiagramDraft {
     List<LookDraft>? looks,
     List<String>? preamble,
     List<String>? kept,
-  }) => FlowchartDraft(
-    direction: direction ?? this.direction,
-    steps: List.unmodifiable(steps ?? this.steps),
-    arrows: List.unmodifiable(arrows ?? this.arrows),
-    groups: List.unmodifiable(groups ?? this.groups),
-    looks: List.unmodifiable(looks ?? this.looks),
-    preamble: List.unmodifiable(preamble ?? this.preamble),
-    kept: List.unmodifiable(kept ?? this.kept),
-  );
+  }) {
+    final next = FlowchartDraft(
+      isState: isState,
+      direction: direction ?? this.direction,
+      steps: List.unmodifiable(steps ?? this.steps),
+      arrows: List.unmodifiable(arrows ?? this.arrows),
+      groups: List.unmodifiable(groups ?? this.groups),
+      looks: List.unmodifiable(looks ?? this.looks),
+      preamble: List.unmodifiable(preamble ?? this.preamble),
+      kept: List.unmodifiable(kept ?? this.kept),
+    );
+    if (!isState) return next;
+    final order = stateOrder(next);
+    return FlowchartDraft(
+      isState: true,
+      direction: next.direction,
+      steps: List.unmodifiable(order.steps),
+      arrows: List.unmodifiable(order.arrows),
+      groups: List.unmodifiable(order.groups),
+      preamble: next.preamble,
+      kept: next.kept,
+    );
+  }
+
+  /// Whether [step] has a text to type: a state and a note do, a bar does
+  /// not.
+  bool hasText(StepDraft step) =>
+      !isState ||
+      step.shape == StepShape.rounded ||
+      step.shape == StepShape.note;
 
   @override
   bool operator ==(Object other) =>
       other is FlowchartDraft &&
+      other.isState == isState &&
       other.direction == direction &&
       listEquals(other.steps, steps) &&
       listEquals(other.arrows, arrows) &&
@@ -206,6 +252,7 @@ final class FlowchartDraft implements DiagramDraft {
 
   @override
   int get hashCode => Object.hash(
+    isState,
     direction,
     Object.hashAll(steps),
     Object.hashAll(arrows),

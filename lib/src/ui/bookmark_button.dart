@@ -1,21 +1,21 @@
-/// The button of a book's row that keeps the place being read (#1573).
+/// The button of a reader's row that keeps the place being read (#1573).
 library;
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/ui/epub_bookmarks.dart';
+import 'package:niman/src/ui/file_bookmarks.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Puts a bookmark, or takes away the one on screen, which fills it. Greyed
-/// while the book is read, and in a book that can have none, whose tooltip
+/// while the file is read, and in a file that can have none, whose tooltip
 /// says why.
-final class EpubBookmarkButton extends StatelessWidget {
+final class BookmarkButton extends StatelessWidget {
   /// The button of [bookmarks].
   const new({required this.bookmarks, this.density, super.key});
 
-  /// The book's bookmarks.
-  final EpubBookmarks bookmarks;
+  /// The file's bookmarks.
+  final FileBookmarks bookmarks;
 
   /// How close the row's buttons are.
   final VisualDensity? density;

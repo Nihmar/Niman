@@ -3,6 +3,8 @@
 /// as a keyword.
 library;
 
+import 'package:niman/src/diagrams/state_statements.dart';
+
 /// The words, in lower case, a flowchart reads as a statement when one
 /// starts a line; an id that spells one would turn its line into something
 /// else (`end --> B`).
@@ -56,6 +58,7 @@ const Set<String> reservedSequenceIds = {
 final Set<String> reservedDraftIds = {
   ...reservedFlowchartIds,
   ...reservedSequenceIds,
+  ...reservedStateIds,
 };
 
 /// Whether [id] can be written as it is in a flowchart: letters, digits,

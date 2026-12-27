@@ -14,6 +14,7 @@ import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
 import 'package:niman/src/ui/diagram_builder/selection_action.dart';
+import 'package:niman/src/ui/diagram_builder/state_actions.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The name a person knows a [direction] by.
@@ -112,9 +113,14 @@ final class FlowchartGroupRow extends StatelessWidget {
                 ),
                 Text(
                   [
-                    AppStrings.diagramBuilderGroupSteps(
-                      _chart.stepsIn(group.id),
-                    ),
+                    if (_chart.isState)
+                      AppStrings.diagramBuilderGroupStates(
+                        _chart.stepsIn(group.id),
+                      )
+                    else
+                      AppStrings.diagramBuilderGroupSteps(
+                        _chart.stepsIn(group.id),
+                      ),
                     ?parent?.shownTitle,
                   ].join(' · '),
                   maxLines: 1,
@@ -130,7 +136,10 @@ final class FlowchartGroupRow extends StatelessWidget {
             key: Key('group-menu-${group.id}'),
             actions: const [RowAction.delete],
             more: [
-              flowColourAction(context, controller, group.id),
+              if (_chart.isState)
+                addNoteAction(controller, group.id)
+              else
+                flowColourAction(context, controller, group.id),
               _direction(),
               groupAction(context, controller, group.id),
             ],

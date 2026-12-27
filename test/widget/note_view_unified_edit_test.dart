@@ -480,11 +480,11 @@ void main() {
       await tester.tap(find.byKey(const Key('toolbar-diagram')));
       await tester.pumpAndSettle();
       // A kind with no builder: its starter goes in as it is.
-      await tester.tap(find.byKey(const Key('diagram-kind-gantt')));
+      await tester.tap(find.byKey(const Key('diagram-kind-classDiagram')));
       await tester.pumpAndSettle();
-      final fence = '```mermaid\n${DiagramKind.gantt.starter}\n```';
+      final fence = '```mermaid\n${DiagramKind.classDiagram.starter}\n```';
       expect(surface.widget.buffer.text, 'una riga\n\n$fence\n');
-      final label = DiagramKind.gantt.firstLabel;
+      final label = DiagramKind.classDiagram.firstLabel;
       final start = surface.widget.buffer.text.indexOf(label, 9);
       expect(surface.selection.start, start);
       expect(surface.selection.end, start + label.length);

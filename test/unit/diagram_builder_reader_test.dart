@@ -625,7 +625,7 @@ flowchart TD
       ('pie\n  "A" : many', 2, DraftIssue.syntaxError),
       ('pie\n  %% why\n  "A" : 1', 2, DraftIssue.comment),
       ('flowchart TD\n  A\n  B["a#10;b"]', 3, DraftIssue.notEquivalent),
-      ('gantt\n  title x', 1, DraftIssue.wrongKind),
+      ('classDiagram\n  A <|-- B', 1, DraftIssue.wrongKind),
       ('classDiagram\n  A <|-- B', 1, DraftIssue.wrongKind),
       ('', 1, DraftIssue.wrongKind),
     ];

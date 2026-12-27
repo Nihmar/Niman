@@ -9,6 +9,11 @@
 // test/perf/delete_many_perf_test.dart`.
 // The numbers are what a perf run is read for.
 // ignore_for_file: avoid_print
+// A loaded CI runner takes some twenty seconds over what is measured and what
+// is not: the ceiling only says it never came.
+@Timeout(Duration(minutes: 5))
+library;
+
 import 'dart:convert';
 import 'dart:io';
 

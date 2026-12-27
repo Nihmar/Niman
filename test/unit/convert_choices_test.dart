@@ -6,6 +6,7 @@ import 'package:niman/src/convert/convert_choices.dart';
 import 'package:niman/src/convert/convert_options.dart';
 import 'package:niman/src/convert/convert_sources.dart';
 import 'package:niman/src/convert/convert_spec.dart';
+import 'package:niman/src/export/export_tree_pdf.dart' show onePdfMaxNotes;
 
 const String _root = '/lib';
 
@@ -130,9 +131,11 @@ void main() {
       (path: 'Trips/b.md', isDir: false),
     ]);
 
-    test('offer one file a note, and a zip; a book only for an EPUB', () {
+    test('offer one file a note, and a zip; one for an EPUB and a PDF', () {
       var choices = _start(sources);
       expect(choices.asksHow, isTrue);
+      expect(choices.hows, [ConvertHow.file, ConvertHow.book, ConvertHow.zip]);
+      choices = choices.withNoteFormat(ConvertNoteFormat.html);
       expect(choices.hows, [ConvertHow.file, ConvertHow.zip]);
       choices = choices.withNoteFormat(ConvertNoteFormat.epub);
       expect(choices.hows, [ConvertHow.file, ConvertHow.book, ConvertHow.zip]);
@@ -144,6 +147,20 @@ void main() {
           .withHow(ConvertHow.book)
           .withNoteFormat(ConvertNoteFormat.html);
       expect(choices.how, ConvertHow.file);
+    });
+
+    test('a PDF of them all only up to as many as it holds (#1457)', () {
+      ConvertChoices of(int count) => _start(
+        _library([
+          for (var i = 0; i < count; i++) (path: '$i.md', isDir: false),
+        ]),
+      ).withHow(ConvertHow.book);
+      expect(of(onePdfMaxNotes).how, ConvertHow.book);
+      expect(of(onePdfMaxNotes + 1).how, ConvertHow.file);
+      expect(
+        of(onePdfMaxNotes + 1).withNoteFormat(ConvertNoteFormat.epub).hows,
+        contains(ConvertHow.book),
+      );
     });
 
     test('beside the originals only for separate files', () {
@@ -197,6 +214,10 @@ void main() {
               as TreeSpec;
       expect(book.book, isTrue);
       expect(book.format, ConvertNoteFormat.epub);
+      final pdf =
+          specs(_start(sources).withHow(ConvertHow.book)).single as TreeSpec;
+      expect(pdf.book, isTrue);
+      expect(pdf.format, ConvertNoteFormat.pdf);
     });
   });
 

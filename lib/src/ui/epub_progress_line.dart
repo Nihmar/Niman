@@ -14,7 +14,8 @@
 /// the book, in the book's view — the text following the finger. The
 /// chapter is the one the drag started in, so its end is never the next
 /// one's start. A tap stays what it was, the next view or the controls: a
-/// tap that lost the reader's place would be too easy to make.
+/// tap that lost the reader's place would be too easy to make. But a wide
+/// line has a tick for each bookmark (#1575), and a tap near one goes there.
 ///
 /// To a screen reader the line is adjustable (#1440), as the track is
 /// scrubbable to a finger: it says how far in a percentage, and increase and
@@ -32,6 +33,8 @@ import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/markdown/render/scroll_anchor.dart';
+import 'package:niman/src/ui/bookmark_ticks.dart';
+import 'package:niman/src/ui/epub_bookmarks.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Where the reader is, as the line shows it: the chapter's title and the
@@ -58,6 +61,12 @@ EpubProgressHere epubProgressHere(
     entry: entry,
   );
 }
+
+/// Whether a view that [scroll]s can go no further: the book's end.
+bool epubScrolledToEnd(ScrollController scroll) =>
+    scroll.hasClients &&
+    scroll.position.maxScrollExtent > 0 &&
+    scroll.position.extentAfter == 0;
 
 /// Keeps [view] as what the books' progress line shows in [session]'s
 /// library, the rest of their look as it was.
@@ -112,6 +121,7 @@ final class EpubProgressLine extends StatefulWidget {
     this.onControls,
     this.onSeek,
     this.onScrub,
+    this.bookmarks,
     this.shape = EpubProgressShape.inline,
     this.heading,
     super.key,
@@ -140,6 +150,9 @@ final class EpubProgressLine extends StatefulWidget {
   /// Hears a drag along the track begin (true) and end (false), so that what
   /// holds the line shown keeps it so until the finger lets go (#1437).
   final ValueChanged<bool>? onScrub;
+
+  /// The book's bookmarks, ticks on a wide line's track; null for none.
+  final EpubBookmarks? bookmarks;
 
   /// How the line is laid out.
   final EpubProgressShape shape;
@@ -257,6 +270,18 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
   double _along(EpubProgressAt at) =>
       view == EpubProgressView.book ? at.inBook : at.inChapter;
 
+  /// The bookmarks on what the track covers: the book, or the chapter read.
+  List<BookmarkTick> _bookmarkTicks(EpubProgressHere here) {
+    final chapter = _scrubbing == null ? here.at.chapter : _chapter;
+    return [
+      for (final (index, line)
+          in (widget.bookmarks?.rowLines ?? const []).indexed)
+        if (progress.at(line) case final at
+            when view == EpubProgressView.book || at.chapter == chapter)
+          (at: _along(at).clamp(0.0, 1.0), index: index),
+    ];
+  }
+
   void _release() {
     setState(() => _scrubbing = null);
     widget.onScrub?.call(false);
@@ -289,9 +314,10 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
   }
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: widget.here,
-    builder: (context, here, _) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([widget.here, widget.bookmarks]),
+    builder: (context, _) {
+      final here = widget.here.value;
       final text = EpubProgressLine.label(here, view);
       final at = here.at;
       final fill = _scrubbing ?? _along(at);
@@ -440,7 +466,13 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
               ),
             ),
             const SizedBox(width: 24),
-            Expanded(child: _scrubber(context, fill, ticks)),
+            Expanded(
+              child: BookmarkTicks(
+                ticks: _bookmarkTicks(here),
+                onOpen: (index) => widget.bookmarks?.open(index),
+                child: _scrubber(context, fill, ticks),
+              ),
+            ),
             const SizedBox(width: 12),
             _dots(context),
           ],

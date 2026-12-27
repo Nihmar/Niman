@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/activity/activity_choice.dart';
+import 'package:niman/src/activity/activity_goals.dart';
 import 'package:niman/src/activity/activity_totals.dart';
 import 'package:niman/src/activity/file_activity.dart';
 import 'package:niman/src/activity/library_activity.dart';
@@ -451,5 +452,92 @@ void main() {
     // Off is an answer too, and since when is kept.
     expect(activity.rules.value.choice!.on, isEmpty);
     expect(activity.rules.value.choice!.since, {ActivityKind.reading: _today});
+  });
+
+  group('goals (#1578)', () {
+    final readThisYear = FileActivity(
+      books: {DateTime(2026, 2, 3): 13, DateTime(2026, 11, 3): 1},
+    );
+    FakeLibraryActivity reading(ActivityGoals goals) => FakeLibraryActivity(
+      choice: everythingSince(DateTime(2026)),
+      goals: goals,
+      recorded: {
+        _today: const ActivityTotals({ActivityNumber.read: 12}),
+      },
+    );
+    final books = find.byKey(const Key('goal-books'));
+    final minutes = find.byKey(const Key('goal-reading'));
+    double full(WidgetTester tester, Finder goal) => tester
+        .widget<LinearProgressIndicator>(
+          find.descendant(
+            of: goal,
+            matching: find.byType(LinearProgressIndicator),
+          ),
+        )
+        .value!;
+
+    testWidgets('the year has its books and today its minutes', (tester) async {
+      await pump(
+        tester,
+        reading(const ActivityGoals(books: 20, minutes: 30)),
+        files: readThisYear,
+      );
+      expect(find.text('Books in 2026'), findsOneWidget);
+      expect(find.text('14 of 20'), findsOneWidget);
+      expect(find.text('12 of 30 min'), findsOneWidget);
+      expect(full(tester, books), 0.7);
+      expect(full(tester, minutes), 0.4);
+
+      // A week has no goal of a year, and one gone by none of today.
+      await tester.tap(find.text(AppStrings.statisticsWeek));
+      await tester.pumpAndSettle();
+      expect(books, findsNothing);
+      expect(minutes, findsOneWidget);
+      await tapKey(tester, 'statistics-previous');
+      expect(minutes, findsNothing);
+    });
+
+    testWidgets('are off until set, from the page', (tester) async {
+      final activity = reading(const ActivityGoals());
+      await pump(tester, activity, files: readThisYear);
+      expect(books, findsNothing);
+      expect(minutes, findsNothing);
+
+      await tapKey(tester, 'statistics-goals');
+      await tester.tap(find.byKey(SettingsKeys.goalBooks));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'settings-choice-12');
+      expect(activity.rules.value.goals, const ActivityGoals(books: 12));
+      await tester.tap(find.text(AppStrings.actionOk));
+      await tester.pumpAndSettle();
+      // Past the goal the bar is full, and the numbers go on.
+      expect(find.text('14 of 12'), findsOneWidget);
+      expect(full(tester, books), 1);
+
+      await tapKey(tester, 'statistics-goals');
+      await tester.tap(find.byKey(SettingsKeys.goalBooks));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'settings-choice-0');
+      expect(activity.rules.value.goals, const ActivityGoals());
+    });
+
+    testWidgets('one of time not recorded is not drawn, and says why in the '
+        'settings', (tester) async {
+      final activity = FakeLibraryActivity(
+        choice: const ActivityChoice(),
+        goals: const ActivityGoals(minutes: 30),
+      );
+      await pump(tester, activity);
+      expect(minutes, findsNothing);
+
+      await tester.pumpWidget(
+        MaterialApp(home: SettingsStatisticsScreen(controller: session)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.statisticsGoalNeedsReading), findsOneWidget);
+      await activity.choose({ActivityKind.reading});
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.statisticsGoalNeedsReading), findsNothing);
+    });
   });
 }

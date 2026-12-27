@@ -18,13 +18,15 @@ typedef ReaderContentsPicked = ({ReaderPanelPart part, int index});
 /// Shows [entries], opened at the one being read, [current], or, with
 /// [part], the [bookmarks]; resolves to the one picked, or null when the sheet
 /// was dismissed. The entries' editing, [edit], takes the sheet's place.
-/// [onPart] is told of the part the reader changes to.
+/// [onPart] is told of the part the reader changes to; without [switches] there
+/// is one part only.
 Future<ReaderContentsPicked?> showReaderContentsSheet(
   BuildContext context,
   List<ReaderContentsEntry> entries,
   ValueListenable<int> current, {
   ReaderContentsEdit? edit,
   ReaderBookmarks? bookmarks,
+  bool switches = true,
   ReaderPanelPart part = ReaderPanelPart.contents,
   ValueChanged<ReaderPanelPart>? onPart,
 }) => showPanelSheet<ReaderContentsPicked>(
@@ -35,6 +37,7 @@ Future<ReaderContentsPicked?> showReaderContentsSheet(
     current: current,
     edit: edit,
     bookmarks: bookmarks,
+    switches: switches,
     part: part,
     onPart: onPart,
   ),
@@ -46,6 +49,7 @@ final class _ContentsSheet extends StatefulWidget {
     required this.current,
     required this.edit,
     required this.bookmarks,
+    required this.switches,
     required this.part,
     required this.onPart,
   });
@@ -54,6 +58,7 @@ final class _ContentsSheet extends StatefulWidget {
   final ValueListenable<int> current;
   final ReaderContentsEdit? edit;
   final ReaderBookmarks? bookmarks;
+  final bool switches;
   final ReaderPanelPart part;
   final ValueChanged<ReaderPanelPart>? onPart;
 
@@ -77,13 +82,13 @@ final class _ContentsSheetState extends State<_ContentsSheet> {
   @override
   Widget build(BuildContext context) {
     final bookmarks = widget.bookmarks;
-    final switcher = bookmarks == null
-        ? null
-        : ReaderPanelSwitch(part: _part, onPick: _swap);
+    final switcher = bookmarks != null && widget.switches
+        ? ReaderPanelSwitch(part: _part, onPick: _swap)
+        : null;
     return Padding(
       // The filter's keyboard comes up over the sheet's end.
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: bookmarks == null || switcher == null
+      child: bookmarks == null
           ? _contents(null)
           // A bookmark taken away says so over the list, and is offered back.
           : OverlayMessenger(

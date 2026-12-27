@@ -285,6 +285,16 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
         areaId: SettingsAreaId.statistics,
       ),
     SettingsSearchRow(
+      title: AppStrings.statisticsGoalBooks,
+      rowKey: SettingsKeys.goalBooks,
+      areaId: SettingsAreaId.statistics,
+    ),
+    SettingsSearchRow(
+      title: AppStrings.statisticsGoalMinutes,
+      rowKey: SettingsKeys.goalMinutes,
+      areaId: SettingsAreaId.statistics,
+    ),
+    SettingsSearchRow(
       title: AppStrings.historyVersionsTitle,
       rowKey: SettingsKeys.historyVersions,
       value: () async => AppStrings.historyVersionsValue(

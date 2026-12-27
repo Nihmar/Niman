@@ -10,7 +10,8 @@ under **More** on a phone, and in the command palette (*Go to: Statistics*).
 switch in [Features](features.md) takes it away: with it off nothing is
 recorded, and nothing recorded before is deleted.
 
-There are no notifications, no streaks to keep and no comparisons with anyone.
+There are no notifications, no streaks to keep and no comparisons with anyone;
+[goals](#goals) are there if you want them.
 
 ## What is counted
 
@@ -73,6 +74,24 @@ the totals, each recorded one with the day it is counted from.
   of a week. A dash is a time nobody was counting, which is not zero.
 
 The page counts when you open it, and again when you come back to it.
+
+The Home's **Activity** tile ([Home](home.md#tiles)) has this week's tasks,
+reading time and journal days, and Study's own statistics take the cards of each
+day from the record ([flashcards](flashcards.md)).
+
+## Goals
+
+Two, each off until you set it, with the flag at the top right of the page or in
+**Settings → Statistics**:
+
+- **Books in a year**: the books, PDFs and comics finished in the year the page
+  shows (`14 of 20`).
+- **Minutes read a day**: today's reading time (`12 of 30 min`). It needs
+  *Reading time* to be recorded.
+
+Each is a bar on the page and on the Home's **Activity** tile. Nothing reminds
+you of them, and nothing happens when you miss one. They are the library's, and
+go with it to your other devices.
 
 ## Where it is kept
 

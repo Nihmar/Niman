@@ -7,13 +7,21 @@ import 'dart:ui';
 
 import 'package:niman/src/diagrams/builder/diagram_draft.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
+import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/gantt_draft.dart';
+import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
+import 'package:niman/src/diagrams/builder/sectioned_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
+import 'package:niman/src/diagrams/builder/step_draft.dart';
 import 'package:niman/src/diagrams/diagram_drawing.dart';
 import 'package:niman/src/diagrams/diagram_layout.dart';
 import 'package:niman/src/diagrams/flow_model.dart';
+import 'package:niman/src/diagrams/gantt_geometry.dart';
 import 'package:niman/src/diagrams/pie_geometry.dart';
 import 'package:niman/src/diagrams/sequence_geometry.dart';
+import 'package:niman/src/diagrams/state_parser.dart';
+import 'package:niman/src/diagrams/timeline_geometry.dart';
 
 /// One part of the drawing, in the drawing's own coordinates.
 final class DraftTarget {
@@ -76,12 +84,22 @@ const int _cutsPerPiece = 12;
 /// The parts of [draft] as [drawing], its own, shows them: a flowchart's
 /// steps, groups and arrows; a sequence's participants (at the top and at
 /// the foot) and the boxes round them, messages, notes and blocks; a pie's
-/// title and slices, by their legend and on the pie.
+/// title and slices, by their legend and on the pie; the title, sections and
+/// rows of a Gantt chart and of a timeline.
 ///
 /// The writer puts every row on a line of its own and in order, so the
 /// drawing's rows are the draft's.
 List<DraftTarget> draftTargets(DiagramDraft draft, DiagramDrawing drawing) =>
     switch (drawing) {
+      FlowDrawing(:final layout) when draft is MindMapDraft => [
+        // The lines between them are the outline's, and no part of their own.
+        for (final (i, laid) in layout.nodes.indexed)
+          if (i < draft.topics.length)
+            DraftTarget(part: DraftBox(draft.topics[i].id), rect: laid.rect),
+      ],
+      FlowDrawing(:final layout)
+          when draft is FlowchartDraft && draft.isState =>
+        _states(draft, layout),
       FlowDrawing(:final layout) => [
         for (final laid in layout.subgraphs)
           DraftTarget(
@@ -96,8 +114,102 @@ List<DraftTarget> draftTargets(DiagramDraft draft, DiagramDrawing drawing) =>
       ],
       SequenceDrawing(:final layout) => _sequence(draft, layout),
       PieDrawing(:final layout) => _pie(draft, layout),
+      GanttDrawing(:final layout) when draft is GanttDraft => _gantt(
+        draft,
+        layout,
+      ),
+      TimelineDrawing(:final layout) when draft is SectionedDraft => _timeline(
+        draft,
+        layout,
+      ),
       _ => const [],
     };
+
+/// A state diagram's: the engine names a start, an end and a note its own
+/// way, and draws a tie from each note, which is no arrow.
+List<DraftTarget> _states(FlowchartDraft draft, DiagramLayout layout) {
+  final notes = [
+    for (final step in draft.steps)
+      if (step.shape == StepShape.note) step.id,
+  ];
+  final ids = {
+    for (final step in draft.steps)
+      if (step.shape == StepShape.start)
+        stateStartId(step.group ?? ''): step.id
+      else if (step.shape == StepShape.end)
+        stateEndId(step.group ?? ''): step.id,
+    for (final (i, id) in notes.indexed) 'note-$i': id,
+  };
+  return [
+    for (final laid in layout.subgraphs)
+      DraftTarget(
+        part: DraftBox(laid.subgraph.id),
+        rect: laid.rect,
+        textRect: laid.titleRect,
+        isFrame: true,
+      ),
+    for (final (i, edge) in layout.edges.indexed)
+      if (i < draft.arrows.length) _arrow(i, edge),
+    for (final laid in layout.nodes)
+      DraftTarget(
+        part: DraftBox(ids[laid.node.id] ?? laid.node.id),
+        rect: laid.rect,
+      ),
+  ];
+}
+
+List<DraftTarget> _gantt(GanttDraft draft, GanttLayout layout) => [
+  if (layout.titleBox case final box?)
+    DraftTarget(part: const DraftTitle(), rect: box),
+  // What is before the first section has a band with no name.
+  for (final (row, band) in _paired(
+    _named(draft),
+    layout.bands.skip(_startsLoose(draft) ? 1 : 0),
+  ))
+    DraftTarget(part: DraftBox(row.key), rect: band.nameBox),
+  for (final (task, bar) in _paired(draft.tasks, layout.bars))
+    DraftTarget(
+      part: DraftBox(task.key),
+      rect: bar.rect.expandToInclude(bar.labelBox),
+    ),
+];
+
+List<DraftTarget> _timeline(SectionedDraft draft, TimelineLayout layout) => [
+  if (layout.titleBox case final box?)
+    DraftTarget(part: const DraftTitle(), rect: box),
+  for (final (row, box) in _paired(_named(draft), layout.sections))
+    DraftTarget(part: DraftBox(row.key), rect: box.rect),
+  for (final (row, box) in _paired(
+    draft.rows.where((row) => (row.rank ?? 0) > 0),
+    layout.boxes,
+  ))
+    DraftTarget(part: DraftBox(row.key), rect: box.rect),
+];
+
+/// Whether a row to draw stands before the first section.
+bool _startsLoose(SectionedDraft draft) =>
+    draft.rows.where((row) => row.rank != null).firstOrNull?.rank != 0;
+
+/// The sections drawn: those with something in them.
+Iterable<SectionedRow> _named(SectionedDraft draft) => [
+  for (final (i, row) in draft.rows.indexed)
+    if (row.rank == 0 &&
+        draft.rows
+                .skip(i + 1)
+                .where((row) => row.rank != null)
+                .firstOrNull
+                ?.rank ==
+            1)
+      row,
+];
+
+Iterable<(A, B)> _paired<A, B>(Iterable<A> rows, Iterable<B> drawn) sync* {
+  final a = rows.iterator;
+  final b = drawn.iterator;
+  while (a.moveNext() && b.moveNext()) {
+    yield (a.current, b.current);
+  }
+}
 
 DraftTarget _arrow(int index, LaidOutEdge edge) {
   final cuts = (edge.path.length - 1) ~/ 3 * _cutsPerPiece;

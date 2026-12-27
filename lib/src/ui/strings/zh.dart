@@ -1562,6 +1562,8 @@ final class ChineseStrings extends Strings {
   @override
   String get insertFootnote => '脚注';
   @override
+  String get insertCallout => '标注块';
+  @override
   String get insertRule => '水平线';
   @override
   String get insertCodeBlock => '代码块';
@@ -5650,6 +5652,28 @@ final class ChineseStrings extends Strings {
   @override
   String get statisticsNext => '下一个时段';
   @override
+  String get homeTileActivity => '活动';
+  @override
+  String get statisticsThisWeek => '本周';
+  @override
+  String get studyStatsRecorded => '过去 14 天复习的卡片';
+  @override
+  String get statisticsGoals => '目标';
+  @override
+  String get statisticsGoalsHint => '显示在统计页面和活动磁贴上。没有通知';
+  @override
+  String get statisticsGoalBooks => '一年读完的书';
+  @override
+  String get statisticsGoalMinutes => '每天阅读分钟数';
+  @override
+  String statisticsBooksIn(String year) => '$year 年的书';
+  @override
+  String get statisticsReadToday => '今天阅读';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
+  String get statisticsGoalNeedsReading => '需要记录阅读时间';
+  @override
   String get featureAboutStatistics => '完成的任务、写日记的天数、读完的书，以及你允许统计的时间和字词';
   @override
   String get featureOffStatistics => '关闭：没有页面，也不记录任何内容。已记录的内容会保留';
@@ -6900,6 +6924,124 @@ final class ChineseStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => '新建饼图';
   @override
+  String get diagramBuilderTitleMindMap => '新建思维导图';
+  @override
+  String get diagramBuilderEditTitleMindMap => '编辑思维导图';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) => '思维导图。主题：$topics。';
+  @override
+  String get diagramBuilderAddTopicUnder => '在此主题下添加主题';
+  @override
+  String get diagramBuilderAddTopicBeside => '在此主题旁添加主题';
+  @override
+  String get diagramBuilderDeleteTopicTitle => '删除这个主题？';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) => '删除后，它下面的主题也会一并删除：$count。';
+  @override
+  String get diagramBuilderShapePlain => '无边框';
+  @override
+  String get diagramBuilderShapeCloud => '云朵';
+  @override
+  String get diagramBuilderShapeBang => '爆炸';
+  @override
+  String get diagramBuilderTitleGantt => '新建甘特图';
+  @override
+  String get diagramBuilderEditTitleGantt => '编辑甘特图';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) => '甘特图。任务：$tasks。';
+  @override
+  String get diagramBuilderEmptyGantt => '添加任务以查看图表。';
+  @override
+  String get diagramBuilderAddTask => '任务';
+  @override
+  String get diagramBuilderAddTaskAfter => '在此任务之后添加任务';
+  @override
+  String get diagramBuilderTaskStarts => '开始';
+  @override
+  String get diagramBuilderTaskEnds => '结束';
+  @override
+  String get diagramBuilderTaskPrevious => '前一个任务结束时';
+  @override
+  String get diagramBuilderTaskOnDate => '指定日期';
+  @override
+  String diagramBuilderTaskUntil(String name) => '直到开始：$name';
+  @override
+  String get diagramBuilderTaskLasts => '持续';
+  @override
+  String get diagramBuilderTaskHours => '小时';
+  @override
+  String get diagramBuilderTaskMinutes => '分钟';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) => '请按 $format 格式填写';
+  @override
+  String get diagramBuilderTaskProgress => '进度';
+  @override
+  String get diagramBuilderTaskPlanned => '计划中';
+  @override
+  String get diagramBuilderTaskActive => '进行中';
+  @override
+  String get diagramBuilderTaskDone => '已完成';
+  @override
+  String get diagramBuilderTaskCritical => '关键';
+  @override
+  String get diagramBuilderTaskMilestone => '里程碑';
+  @override
+  String get diagramBuilderDaysOff => '休息日';
+  @override
+  String get diagramBuilderDayOff => '日期';
+  @override
+  String get diagramBuilderAxisFormat => '坐标轴上的日期';
+  @override
+  String get diagramBuilderTitleTimeline => '新建时间线';
+  @override
+  String get diagramBuilderEditTitleTimeline => '编辑时间线';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      '时间线。时期：$periods。事件：$events。';
+  @override
+  String get diagramBuilderEmptyTimeline => '添加时期以查看时间线。';
+  @override
+  String get diagramBuilderAddPeriod => '时期';
+  @override
+  String get diagramBuilderDeletePeriodTitle => '删除这个时期？';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) => '删除后，它的事件也会一并删除：$count。';
+  @override
+  String get diagramBuilderTitleState => '新建状态图';
+  @override
+  String get diagramBuilderEditTitleState => '编辑状态图';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      '状态图。状态：$states。箭头：$arrows。';
+  @override
+  String get diagramBuilderEmptyState => '添加状态以查看图表。';
+  @override
+  String diagramBuilderStatesTab(int count) => '状态 $count';
+  @override
+  String get diagramBuilderAddState => '状态';
+  @override
+  String get diagramBuilderAddStateAfter => '在此状态之后添加状态';
+  @override
+  String get diagramBuilderAddStateBeside => '在此状态旁添加状态';
+  @override
+  String get diagramBuilderShapeStart => '开始';
+  @override
+  String get diagramBuilderShapeEnd => '结束';
+  @override
+  String get diagramBuilderShapeFork => '分叉或汇合';
+  @override
+  String get diagramBuilderNoStates => '还没有状态。请在下方添加。';
+  @override
+  String get diagramBuilderNoStateArrows => '还没有箭头。用箭头连接两个状态。';
+  @override
+  String get diagramBuilderDeleteStateTitle => '删除这个状态？';
+  @override
+  String diagramBuilderGroupStates(int count) => '包含的状态：$count';
+  @override
+  String get diagramBuilderNoStateGroups => '还没有分组。分组是包含其他状态的状态。';
+  @override
+  String diagramBuilderNoteOn(String name) => '注释对象：$name';
+  @override
   String get diagramBuilderClose => '关闭';
   @override
   String get diagramBuilderInsert => '插入';
@@ -7304,7 +7446,7 @@ final class ChineseStrings extends Strings {
   @override
   String get diagramIssueSyntaxError => 'Mermaid 无法读取此行。';
   @override
-  String get diagramIssueWrongKind => '这不是饼图、流程图或时序图。';
+  String get diagramIssueWrongKind => '这种图表没有对应的表单。';
   @override
   String get diagramIssueNotEquivalent => '可视化编辑器无法将此图表按绘制的样子原样写回。';
   @override
@@ -7657,6 +7799,12 @@ final class ChineseStrings extends Strings {
   String get convertHowZip => '全部打包为一个 zip';
   @override
   String get convertHowZipDetail => '只需发送一个文件';
+  @override
+  String get convertHowOnePdf => '一个 PDF';
+  @override
+  String get convertHowOnePdfDetail => '每篇笔记另起一页，目录在前';
+  @override
+  String get convertReasonPdfTooLarge => '笔记太大，无法放进一个 PDF。请制作 zip。';
   @override
   String get convertPerChapterBooks => '每本书一个文件夹';
   @override

@@ -1737,6 +1737,8 @@ final class LatvianStrings extends Strings {
   @override
   String get insertFootnote => 'Vēre';
   @override
+  String get insertCallout => 'Izcelts bloks';
+  @override
   String get insertRule => 'Horizontāla līnija';
   @override
   String get insertCodeBlock => 'Koda bloks';
@@ -6274,6 +6276,31 @@ final class LatvianStrings extends Strings {
   @override
   String get statisticsNext => 'Nākamais periods';
   @override
+  String get homeTileActivity => 'Aktivitāte';
+  @override
+  String get statisticsThisWeek => 'Šī nedēļa';
+  @override
+  String get studyStatsRecorded =>
+      'Kartītes, kas atkārtotas pēdējo 14 dienu laikā';
+  @override
+  String get statisticsGoals => 'Mērķi';
+  @override
+  String get statisticsGoalsHint =>
+      'Redzami lapā Statistika un flīzē Aktivitāte. Bez paziņojumiem';
+  @override
+  String get statisticsGoalBooks => 'Grāmatas gadā';
+  @override
+  String get statisticsGoalMinutes => 'Lasīšanas minūtes dienā';
+  @override
+  String statisticsBooksIn(String year) => 'Grāmatas $year. gadā';
+  @override
+  String get statisticsReadToday => 'Šodien lasīts';
+  @override
+  String statisticsOf(String done, String goal) => '$done no $goal';
+  @override
+  String get statisticsGoalNeedsReading =>
+      'Nepieciešama lasīšanas laika reģistrēšana';
+  @override
   String get featureAboutStatistics =>
       'Paveiktie uzdevumi, dienasgrāmatas dienas, izlasītās grāmatas, '
       'kā arī laiks un vārdi, kurus ļaujat skaitīt';
@@ -7618,6 +7645,134 @@ final class LatvianStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Jauna sektoru diagramma';
   @override
+  String get diagramBuilderTitleMindMap => 'Jauna prāta karte';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Rediģēt prāta karti';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Prāta karte. Temati: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Pievienot tematu zem šī';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Pievienot tematu blakus šim';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Dzēst šo tematu?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Tiks dzēsti arī temati zem tā: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Bez kontūras';
+  @override
+  String get diagramBuilderShapeCloud => 'Mākonis';
+  @override
+  String get diagramBuilderShapeBang => 'Sprādziens';
+  @override
+  String get diagramBuilderTitleGantt => 'Jauna Ganta diagramma';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Rediģēt Ganta diagrammu';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Ganta diagramma. Uzdevumi: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Pievienojiet uzdevumu, lai redzētu diagrammu.';
+  @override
+  String get diagramBuilderAddTask => 'Uzdevums';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Pievienot uzdevumu pēc šī';
+  @override
+  String get diagramBuilderTaskStarts => 'Sākas';
+  @override
+  String get diagramBuilderTaskEnds => 'Beidzas';
+  @override
+  String get diagramBuilderTaskPrevious => 'Kad beidzas iepriekšējais';
+  @override
+  String get diagramBuilderTaskOnDate => 'Datumā';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Līdz sākas: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Ilgst';
+  @override
+  String get diagramBuilderTaskHours => 'Stundas';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minūtes';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Rakstiet to kā $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Norise';
+  @override
+  String get diagramBuilderTaskPlanned => 'Plānots';
+  @override
+  String get diagramBuilderTaskActive => 'Notiek';
+  @override
+  String get diagramBuilderTaskDone => 'Pabeigts';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritisks';
+  @override
+  String get diagramBuilderTaskMilestone => 'Atskaites punkts';
+  @override
+  String get diagramBuilderDaysOff => 'Brīvdienas';
+  @override
+  String get diagramBuilderDayOff => 'Datums';
+  @override
+  String get diagramBuilderAxisFormat => 'Datumi uz ass';
+  @override
+  String get diagramBuilderTitleTimeline => 'Jauna laika josla';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Rediģēt laika joslu';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Laika josla. Periodi: $periods. Notikumi: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Pievienojiet periodu, lai redzētu laika joslu.';
+  @override
+  String get diagramBuilderAddPeriod => 'Periods';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Dzēst šo periodu?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Tiks dzēsti arī tā notikumi: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Jauna stāvokļu diagramma';
+  @override
+  String get diagramBuilderEditTitleState => 'Rediģēt stāvokļu diagrammu';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Stāvokļu diagramma. Stāvokļi: $states. Bultas: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Pievienojiet stāvokli, lai redzētu diagrammu.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Stāvokļi $count';
+  @override
+  String get diagramBuilderAddState => 'Stāvoklis';
+  @override
+  String get diagramBuilderAddStateAfter => 'Pievienot stāvokli pēc šī';
+  @override
+  String get diagramBuilderAddStateBeside => 'Pievienot stāvokli blakus šim';
+  @override
+  String get diagramBuilderShapeStart => 'Sākums';
+  @override
+  String get diagramBuilderShapeEnd => 'Beigas';
+  @override
+  String get diagramBuilderShapeFork => 'Sazarošanās vai apvienošanās';
+  @override
+  String get diagramBuilderNoStates => 'Stāvokļu vēl nav. Pievienojiet zemāk.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Bultu vēl nav. Savienojiet divus stāvokļus ar Bulta.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Dzēst šo stāvokli?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Stāvokļi tajā: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Grupu vēl nav. Grupa ir stāvoklis, kas ietver citus.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Piezīme pie: $name';
+  @override
   String get diagramBuilderClose => 'Aizvērt';
   @override
   String get diagramBuilderInsert => 'Ievietot';
@@ -8060,8 +8215,7 @@ final class LatvianStrings extends Strings {
   @override
   String get diagramIssueSyntaxError => 'Mermaid nevar nolasīt šo rindu.';
   @override
-  String get diagramIssueWrongKind =>
-      'Šī nav ne sektoru diagramma, ne blokshēma, ne secības diagramma.';
+  String get diagramIssueWrongKind => 'Šāda veida diagrammai nav veidlapas.';
   @override
   String get diagramIssueNotEquivalent =>
       'Vizuālais redaktors nevarēja ierakstīt šo diagrammu atpakaļ tieši tādu, '
@@ -8447,6 +8601,14 @@ final class LatvianStrings extends Strings {
   String get convertHowZip => 'Viss vienā zip failā';
   @override
   String get convertHowZipDetail => 'Viens fails nosūtīšanai';
+  @override
+  String get convertHowOnePdf => 'Viens PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Katra piezīme jaunā lapā, vispirms saturs';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Piezīmes ir pārāk lielas vienam PDF. Izveidojiet zip.';
   @override
   String get convertPerChapterBooks => 'Mape katrai grāmatai';
   @override

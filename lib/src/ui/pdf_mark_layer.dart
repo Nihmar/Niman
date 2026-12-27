@@ -9,6 +9,9 @@
 /// document and kept — a highlight recoloured is drawn again at once, not
 /// after its page is read anew. A passage whose page no longer has those
 /// characters, and a mark on a page annotated whole, are pinned instead.
+///
+/// A bookmark (#1574) is a ribbon at the page's edge, beside its words, or at
+/// the page's top with none; a tap on it opens nothing.
 library;
 
 import 'dart:math' as math;
@@ -16,6 +19,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
+import 'package:niman/src/markdown/render/ribboned_block.dart'
+    show BookmarkRibbon;
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:pdfrx/pdfrx.dart';
@@ -34,6 +39,9 @@ List<PdfRect> passageRects(PdfPageText text, int start, int end) {
   ];
 }
 
+/// How wide a ribbon is, of its page: in the margin, whatever the zoom.
+const double _ribbonShare = 0.03;
+
 /// The marks over the pages of one PDF.
 final class PdfMarkLayer {
   /// Each passage mark's rectangles, in its page's coordinates.
@@ -43,28 +51,92 @@ final class PdfMarkLayer {
   final Map<int, PdfPageText> _texts = {};
   PdfDocument? _document;
 
-  /// Reads where [marks]' passages are in [document]; each page's text is
-  /// read once for as long as the document is the same.
-  Future<void> load(PdfDocument document, List<AnnotationMark> marks) async {
+  /// How far down their page marks begin, from 0 to 1, by mark.
+  final Map<AnnotationMark, double> _shares = {};
+
+  /// How far down its page the words of [mark] begin, from 0 to 1; null while
+  /// they are not found, and for a mark that names none.
+  double? shareOf(AnnotationMark mark) => _shares[mark];
+
+  /// The text of [page] (from 1) of [document], read once for as long as the
+  /// document is the same; null for a page there is not.
+  ///
+  /// The viewer loads the pages a few at a time, and one not loaded yet would
+  /// read as empty: it is waited for. Null when the document closes first.
+  Future<PdfPageText?> textOf(PdfDocument document, int page) async {
     if (!identical(document, _document)) {
       _document = document;
       _texts.clear();
     }
-    final rects = <AnnotationMark, List<PdfRect>>{};
+    if (page > document.pages.length) return null;
     final texts = _texts;
+    if (texts[page] case final text?) return text;
+    final loaded = await document.pages[page - 1].waitForLoaded();
+    if (loaded == null) return null;
+    return texts[page] ??= await loaded.loadStructuredText();
+  }
+
+  /// Reads where [marks]' passages are in [document]: first those on pages
+  /// already loaded, which [found] is told of when others are left, then the
+  /// rest.
+  Future<void> load(
+    PdfDocument document,
+    List<AnnotationMark> marks, {
+    VoidCallback? found,
+  }) async {
+    final load = ++_loads;
+    final rects = <AnnotationMark, List<PdfRect>>{};
+    final shares = <AnnotationMark, double>{};
+    final late = <(AnnotationMark, int, ({int start, int end}))>[];
+    Future<void> place(
+      AnnotationMark mark,
+      int page,
+      ({int start, int end}) chars,
+    ) async {
+      final text = await textOf(document, page);
+      if (text == null) return;
+      final passage = passageRects(text, chars.start, chars.end);
+      if (passage.isEmpty) return;
+      rects[mark] = passage;
+      shares[mark] = passage.first
+          .toRect(
+            page: document.pages[page - 1],
+            scaledPageSize: const Size(1, 1),
+          )
+          .top
+          .clamp(0.0, 1.0);
+    }
+
+    void keep() {
+      if (load != _loads) return;
+      _rects
+        ..clear()
+        ..addAll(rects);
+      _shares
+        ..clear()
+        ..addAll(shares);
+    }
+
     for (final mark in marks) {
       if (mark.place case PdfLocation(:final page, chars: final chars?)
           when page <= document.pages.length) {
-        final text = texts[page] ??= await document.pages[page - 1]
-            .loadStructuredText();
-        final found = passageRects(text, chars.start, chars.end);
-        if (found.isNotEmpty) rects[mark] = found;
+        if (document.pages[page - 1].isLoaded) {
+          await place(mark, page, chars);
+        } else {
+          late.add((mark, page, chars));
+        }
       }
     }
-    _rects
-      ..clear()
-      ..addAll(rects);
+    keep();
+    if (late.isEmpty) return;
+    if (load == _loads) found?.call();
+    for (final (mark, page, chars) in late) {
+      await place(mark, page, chars);
+    }
+    keep();
   }
+
+  int _loads = 0;
 
   /// The marks over [page], drawn at [pageRect]'s scale; [onTap] opens
   /// the marks tapped, handed where on screen the tap landed.
@@ -84,7 +156,7 @@ final class PdfMarkLayer {
       for (final mark in marks)
         if (mark.isHighlight) mark,
       for (final mark in marks)
-        if (!mark.isHighlight) mark,
+        if (!mark.isHighlight && !mark.isBookmark) mark,
     ];
     for (final mark in ordered) {
       if (mark.place case PdfLocation(page: final number)
@@ -121,6 +193,22 @@ final class PdfMarkLayer {
         }
       }
     }
+    for (final mark in marks) {
+      if (!mark.isBookmark) continue;
+      if (mark.place case PdfLocation(page: final number)
+          when number == page.pageNumber) {
+        final width = pageRect.width * _ribbonShare;
+        out.add(
+          Positioned(
+            left: width / 3,
+            top: pageRect.height * (_shares[mark] ?? 0),
+            width: width,
+            height: width * 1.5,
+            child: const BookmarkRibbon(),
+          ),
+        );
+      }
+    }
     if (pinned.isNotEmpty) {
       out.add(
         Positioned(
@@ -150,6 +238,7 @@ final class PdfMarkLayer {
     mark,
     for (final other in marks)
       if (other != mark &&
+          !other.isBookmark &&
           (_rects[other] ?? const <PdfRect>[]).any(
             (theirs) => rects.any((ours) => ours.overlaps(theirs)),
           ))

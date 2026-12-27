@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:meta/meta.dart';
 import 'package:niman/src/activity/activity_choice.dart';
+import 'package:niman/src/activity/activity_goals.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
@@ -129,6 +130,7 @@ final class LibraryConfig {
     this.featuresReviewed = false,
     this.catalogs = const CatalogList(),
     this.activity,
+    this.activityGoals = const ActivityGoals(),
     this.activityDevice,
     this.extra = const {},
   });
@@ -455,6 +457,9 @@ final class LibraryConfig {
   /// asked. The library's, since the record travels with it.
   final ActivityChoice? activity;
 
+  /// The library's goals (#1578), each off until it is set.
+  final ActivityGoals activityGoals;
+
   /// The id this device writes its part of the activity record under
   /// ([deviceKeys]): random, made at the first write, and saying nothing of
   /// the machine. Null until then.
@@ -534,6 +539,7 @@ final class LibraryConfig {
     bool? featuresReviewed,
     CatalogList? catalogs,
     ActivityChoice? activity,
+    ActivityGoals? activityGoals,
     String? activityDevice,
   }) {
     return LibraryConfig(
@@ -610,6 +616,7 @@ final class LibraryConfig {
       featuresReviewed: featuresReviewed ?? this.featuresReviewed,
       catalogs: catalogs ?? this.catalogs,
       activity: activity ?? this.activity,
+      activityGoals: activityGoals ?? this.activityGoals,
       activityDevice: activityDevice ?? this.activityDevice,
       extra: extra,
     );
@@ -787,6 +794,7 @@ final class LibraryConfig {
         featuresReviewed == other.featuresReviewed &&
         catalogs == other.catalogs &&
         activity == other.activity &&
+        activityGoals == other.activityGoals &&
         activityDevice == other.activityDevice &&
         jsonDeepEquals(extra, other.extra);
   }

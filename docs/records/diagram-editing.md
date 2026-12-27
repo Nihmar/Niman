@@ -1,7 +1,7 @@
 # The diagram builder, next (#1572)
 
 The plan, written before the code (2026-12-23), and how each phase was built.
-Phases 1 and 2 are built; phase 3 is not. The screens are in
+All three phases are built. The screens are in
 [docs/design/diagram-editing](../design/diagram-editing/README.md).
 
 ## Where it stood
@@ -156,7 +156,7 @@ does not edit.
 
 ## Phase 3: more kinds (#1585)
 
-In this order, a PR each. All start with undo and editing on the drawing.
+In this order, a commit each. All start with undo and editing on the drawing.
 
 1. **Mind map.** An outline: indent, reorder, add. The nearest to what exists,
    with *Convert list to mind map* beside it.
@@ -167,3 +167,74 @@ In this order, a PR each. All start with undo and editing on the drawing.
 4. **State.** States and transitions, on the flowchart's editor.
 
 The other kinds keep the starter fence they have.
+
+### As built
+
+What the new kinds share is `RowsDraft` (`rows_draft.dart`): a draft that is
+one list of rows, asked by a row's place for its text, its moves and its
+deletion. The parts of the drawing, the history, the menus and the size limit
+know that type once, not each kind.
+
+**Mind map** (`mindmap_draft.dart`, `mindmap_reader.dart`,
+`mindmap_writer.dart`, `mindmap_form.dart`).
+
+- A topic is a label and a depth, in the order they are written; every edit
+  keeps each topic at most one deeper than the one before it. All that is
+  under a topic moves and is deleted with it, and a level out puts it after
+  the one it was under, so that the topics that followed it stay where they
+  were.
+- How deep a topic is, the drawing parser says, so indentation is measured in
+  one place. It read `id))text((` as text; that is mended too.
+- The depth and the text are the diagram. The id before a bracket is not drawn
+  and is written back; the key the builder knows a topic by is its own.
+- `::icon(…)` and a class on its own line are kept after their topic, and are
+  in the signature: the parser now says which lines it stepped over.
+- A cloud and a burst, which Niman draws as a rounded box and a circle, are
+  kept and not offered: the preview would not show what was chosen.
+- The **+** dragged from a topic to another hangs that one from this one. There
+  is no other dragging.
+
+**Gantt and timeline** share `SectionedDraft` (`sectioned_draft.dart`): rows
+under sections, in the order they are written, a comment or a statement that is
+not drawn being a row too. A section moves with all it holds and lands between
+two others; a period moves with its events; an event has to have a period before
+it. `rows_form.dart` is the form of all three kinds that are a list.
+
+**Gantt** (`gantt_draft.dart`).
+
+- A task keeps its start and its end as they are written. The drawing parser's
+  own `resolveGanttTasks` places them, for the line that says when a task runs
+  and to tell whether the chart can be drawn: dates are reckoned in one place.
+- The signature holds the starts and ends as written too. `after a` and the date
+  it comes to draw the same and are two things.
+- Mermaid gives an id only to a task whose start is written. So a task gets one
+  when another first names it, and with it, where it waited for the task before,
+  `after` and that one's id, back to the first with a date.
+- No edit leaves a chart that cannot be drawn: a task whose start is gone — moved
+  first, or waiting in a circle, or its task deleted — is written the date it
+  had. Only a date typed wrong does, and it is marked.
+- `dateFormat` is kept and not offered: every date in the chart is written in it.
+  The axis' format is chosen by what it writes, not typed.
+
+**Timeline** (`timeline_draft.dart`). The form, and on the drawing its texts and
+deletion: periods have no arrows for a **+** to draw. The first event is written
+on its period's line, the others under it.
+
+**State** (`state_reader.dart`, `state_order.dart`, `state_writer.dart`). A
+`FlowchartDraft` with `isState` on: its steps are states, its groups the states
+that hold others, and the flowchart's form, arrow sheet, groups and **+** are
+its own.
+
+- The parser's lines are read in one place, `state_statements.dart`, for the
+  drawing and for the builder.
+- Where a line stands says what it means here: a state is of the group it is
+  first named in, `[*]` is that of the group its arrow is in, and a group is
+  written once. So the lists are kept in the order they are written, which
+  `stateOrder` finds after each edit, as near as it can to the one before. What
+  is added is therefore not always last.
+- An arrow keeps the ends it was written with. The engine draws one to a group as
+  one to a state in it, and the signature holds both.
+- A start and an end have an id of the builder's, which no text has. One
+  without an arrow cannot be written, and is dropped.
+- A state's colours are not offered, since the engine draws none; `classDef`,
+  `class` and `style` lines are kept as written.

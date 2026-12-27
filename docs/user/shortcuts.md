@@ -112,7 +112,10 @@ Formatting, in both editors, on the note's selection:
   changed in Settings → Keyboard shortcuts (see
   [Changing a shortcut](#changing-a-shortcut))
 
-These do exactly what the toolbar's buttons do, and they are
+- `/` at the start of an empty line — the [insert menu](editing.md#markdown-support):
+  headings, lists, table, callout, diagram and the rest, filtered as you type
+
+The keys above do exactly what the toolbar's buttons do, and they are
 changeable like the rest (Settings → Keyboard shortcuts →
 **Formatting**). They apply while an editor has the focus, and the app's
 own commands keep off them, so a combination means one thing. The sidebar's
@@ -251,9 +254,9 @@ Reading a book or a PDF, with a selection:
   have given `Ctrl+D` to one in Settings → Keyboard shortcuts, which also lists
   it, under *Reading books and PDFs*.
 
-Reading a book:
+Reading a book, a PDF or a comic:
 
-- `Ctrl/⌘+Shift+D` — bookmark the paragraph at the top of the page, or take away
+- `Ctrl/⌘+Shift+D` — bookmark the place at the top of the page, or take away
   the bookmark on screen (see
   [organization](organization.md#bookmarks-in-a-book)). It is listed and left to
   the app's commands as *Look up* is.

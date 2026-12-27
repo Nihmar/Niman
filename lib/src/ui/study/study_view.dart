@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/activity/activity_totals.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/flashcards/deck_catalog_controller.dart';
 import 'package:niman/src/flashcards/deck_tree.dart';
 import 'package:niman/src/flashcards/study_stats.dart';
@@ -21,6 +23,7 @@ final class StudyView extends StatefulWidget {
     required this.onOpenDeck,
     required this.onStudy,
     required this.onNewDeck,
+    this.recorded,
     super.key,
   });
 
@@ -37,11 +40,16 @@ final class StudyView extends StatefulWidget {
   /// **New flashcards**, offered while there is no deck.
   final VoidCallback onNewDeck;
 
+  /// The activity record's days (#1577); null where nothing is recorded.
+  final Future<Map<DateTime, ActivityTotals>> Function()? recorded;
+
   @override
   State<StudyView> createState() => _StudyViewState();
 }
 
 final class _StudyViewState extends State<StudyView> {
+  static const AppLogger _log = AppLogger(name: 'study');
+
   /// The categories folded, by [_id].
   final Set<String> _folded = {};
 
@@ -52,6 +60,27 @@ final class _StudyViewState extends State<StudyView> {
       node is DeckCategory && node.uncategorized
       ? AppStrings.flashcardsNoCategory
       : node.name;
+
+  Future<void> _showStats() async {
+    var recorded = const <DateTime, ActivityTotals>{};
+    try {
+      recorded = await widget.recorded?.call() ?? recorded;
+    } on Object catch (error) {
+      // The review state alone, as where nothing is recorded.
+      _log.warning('the activity record could not be read: $error');
+    }
+    if (!mounted) return;
+    final controller = widget.controller;
+    await showStudyStats(
+      context,
+      StudyStats.of(
+        controller.snapshot,
+        controller.today,
+        controller.dayStartHour,
+        recorded: recorded,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -75,16 +104,7 @@ final class _StudyViewState extends State<StudyView> {
               key: const Key('study-stats-button'),
               icon: const Icon(Icons.bar_chart_outlined, size: 18),
               label: Text(AppStrings.studyStatsTitle),
-              onPressed: () => unawaited(
-                showStudyStats(
-                  context,
-                  StudyStats.of(
-                    controller.snapshot,
-                    controller.today,
-                    controller.dayStartHour,
-                  ),
-                ),
-              ),
+              onPressed: () => unawaited(_showStats()),
             ),
           ),
           if (controller.tags.isNotEmpty)

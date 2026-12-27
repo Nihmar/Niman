@@ -1817,6 +1817,8 @@ final class FrenchStrings extends Strings {
   @override
   String get insertFootnote => 'Note de bas de page';
   @override
+  String get insertCallout => 'Encadré';
+  @override
   String get insertRule => 'Ligne horizontale';
   @override
   String get insertCodeBlock => 'Bloc de code';
@@ -6515,6 +6517,31 @@ final class FrenchStrings extends Strings {
   @override
   String get statisticsNext => 'Période suivante';
   @override
+  String get homeTileActivity => 'Activité';
+  @override
+  String get statisticsThisWeek => 'Cette semaine';
+  @override
+  String get studyStatsRecorded => 'Cartes révisées ces 14 derniers jours';
+  @override
+  String get statisticsGoals => 'Objectifs';
+  @override
+  String get statisticsGoalsHint =>
+      'Affichés sur la page Statistiques et sur la tuile Activité. Aucune '
+      'notification';
+  @override
+  String get statisticsGoalBooks => 'Livres par an';
+  @override
+  String get statisticsGoalMinutes => 'Minutes de lecture par jour';
+  @override
+  String statisticsBooksIn(String year) => 'Livres en $year';
+  @override
+  String get statisticsReadToday => 'Lu aujourd’hui';
+  @override
+  String statisticsOf(String done, String goal) => '$done sur $goal';
+  @override
+  String get statisticsGoalNeedsReading =>
+      'Nécessite l’enregistrement du temps de lecture';
+  @override
   String get featureAboutStatistics =>
       'Tâches terminées, jours de journal, livres terminés, et le '
       'temps et les mots que vous laissez compter';
@@ -7868,6 +7895,138 @@ final class FrenchStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Nouveau camembert';
   @override
+  String get diagramBuilderTitleMindMap => 'Nouvelle carte mentale';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Modifier la carte mentale';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Carte mentale. Sujets : $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Ajouter un sujet sous celui-ci';
+  @override
+  String get diagramBuilderAddTopicBeside =>
+      'Ajouter un sujet à côté de celui-ci';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Supprimer ce sujet ?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Cela supprime aussi les sujets qui en dépendent : $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Sans contour';
+  @override
+  String get diagramBuilderShapeCloud => 'Nuage';
+  @override
+  String get diagramBuilderShapeBang => 'Éclat';
+  @override
+  String get diagramBuilderTitleGantt => 'Nouveau diagramme de Gantt';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Modifier le diagramme de Gantt';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Diagramme de Gantt. Tâches : $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Ajoutez une tâche pour voir le diagramme.';
+  @override
+  String get diagramBuilderAddTask => 'Tâche';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Ajouter une tâche après celle-ci';
+  @override
+  String get diagramBuilderTaskStarts => 'Début';
+  @override
+  String get diagramBuilderTaskEnds => 'Fin';
+  @override
+  String get diagramBuilderTaskPrevious => 'Quand la précédente se termine';
+  @override
+  String get diagramBuilderTaskOnDate => 'À une date';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Jusqu’au début de : $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Durée';
+  @override
+  String get diagramBuilderTaskHours => 'Heures';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minutes';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Écrivez-la sous la forme $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Avancement';
+  @override
+  String get diagramBuilderTaskPlanned => 'Prévue';
+  @override
+  String get diagramBuilderTaskActive => 'En cours';
+  @override
+  String get diagramBuilderTaskDone => 'Terminée';
+  @override
+  String get diagramBuilderTaskCritical => 'Critique';
+  @override
+  String get diagramBuilderTaskMilestone => 'Jalon';
+  @override
+  String get diagramBuilderDaysOff => 'Jours chômés';
+  @override
+  String get diagramBuilderDayOff => 'Date';
+  @override
+  String get diagramBuilderAxisFormat => 'Dates sur l’axe';
+  @override
+  String get diagramBuilderTitleTimeline => 'Nouvelle chronologie';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Modifier la chronologie';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Chronologie. Périodes : $periods. Événements : $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Ajoutez une période pour voir la chronologie.';
+  @override
+  String get diagramBuilderAddPeriod => 'Période';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Supprimer cette période ?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Cela supprime aussi ses événements : $count.';
+  @override
+  String get diagramBuilderTitleState => 'Nouveau diagramme d’états';
+  @override
+  String get diagramBuilderEditTitleState => 'Modifier le diagramme d’états';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Diagramme d’états. États : $states. Flèches : $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Ajoutez un état pour voir le diagramme.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'États $count';
+  @override
+  String get diagramBuilderAddState => 'État';
+  @override
+  String get diagramBuilderAddStateAfter => 'Ajouter un état après celui-ci';
+  @override
+  String get diagramBuilderAddStateBeside =>
+      'Ajouter un état à côté de celui-ci';
+  @override
+  String get diagramBuilderShapeStart => 'Début';
+  @override
+  String get diagramBuilderShapeEnd => 'Fin';
+  @override
+  String get diagramBuilderShapeFork => 'Séparation ou réunion';
+  @override
+  String get diagramBuilderNoStates =>
+      'Aucun état pour l’instant. Ajoutez-en un ci-dessous.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Aucune flèche pour l’instant. Reliez deux états avec Flèche.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Supprimer cet état ?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'États contenus : $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Aucun groupe pour l’instant. Un groupe est un état qui en contient '
+      'd’autres.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Note sur : $name';
+  @override
   String get diagramBuilderClose => 'Fermer';
   @override
   String get diagramBuilderInsert => 'Insérer';
@@ -8320,8 +8479,7 @@ final class FrenchStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid ne peut pas lire cette ligne.';
   @override
   String get diagramIssueWrongKind =>
-      'Ce n’est ni un camembert, ni un logigramme, ni un diagramme de '
-      'séquence.';
+      'Il n’y a pas de formulaire pour ce type de diagramme.';
   @override
   String get diagramIssueNotEquivalent =>
       'L’éditeur n’a pas pu réécrire ce diagramme exactement tel qu’il est '
@@ -8727,6 +8885,14 @@ final class FrenchStrings extends Strings {
   String get convertHowZip => 'Tout dans un zip';
   @override
   String get convertHowZipDetail => 'Un seul fichier à envoyer';
+  @override
+  String get convertHowOnePdf => 'Un seul PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Chaque note sur une nouvelle page, le sommaire en premier';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Les notes sont trop volumineuses pour un seul PDF. Faites un zip.';
   @override
   String get convertPerChapterBooks => 'Un dossier par livre';
   @override

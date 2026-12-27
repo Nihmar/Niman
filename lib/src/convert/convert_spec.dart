@@ -102,10 +102,10 @@ final class LooseNotesSpec extends ConvertSpec with ConvertTreeScope {
   int get files => notes;
 }
 
-/// Several notes made one zip, or one book.
+/// Several notes made one zip, or one book or PDF.
 final class TreeSpec extends ConvertSpec with ConvertTreeScope {
-  /// Makes the notes of [dir], or [paths], a zip of [format] files — an EPUB
-  /// book when [book].
+  /// Makes the notes of [dir], or [paths], a zip of [format] files, or one
+  /// document in it when [book].
   const new({
     required this.format,
     required this.book,
@@ -117,10 +117,10 @@ final class TreeSpec extends ConvertSpec with ConvertTreeScope {
     required this.folder,
   });
 
-  /// What the notes become inside a zip; EPUB for a book.
+  /// What the notes become inside a zip, or together.
   final ConvertNoteFormat format;
 
-  /// Whether it is one EPUB book.
+  /// Whether it is one document, an EPUB book or a PDF.
   final bool book;
   @override
   final String dir;
@@ -312,7 +312,7 @@ abstract final class ConvertSpecs {
       );
     }
     return TreeSpec(
-      format: how == ConvertHow.book ? ConvertNoteFormat.epub : format,
+      format: format,
       book: how == ConvertHow.book,
       dir: dir,
       paths: paths,

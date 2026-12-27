@@ -31,6 +31,7 @@ LibraryFeature? featureOfTile(HomeTileKind kind) => switch (kind) {
   HomeTileKind.search => LibraryFeature.search,
   HomeTileKind.study => LibraryFeature.kindFlashcards,
   HomeTileKind.continueReading => LibraryFeature.readers,
+  HomeTileKind.activity => LibraryFeature.statistics,
 };
 
 /// The feature an action of [kind] runs, or null for core.

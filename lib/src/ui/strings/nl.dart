@@ -1789,6 +1789,8 @@ final class DutchStrings extends Strings {
   @override
   String get insertFootnote => 'Voetnoot';
   @override
+  String get insertCallout => 'Callout';
+  @override
   String get insertRule => 'Horizontale lijn';
   @override
   String get insertCodeBlock => 'Codeblok';
@@ -6408,6 +6410,31 @@ final class DutchStrings extends Strings {
   @override
   String get statisticsNext => 'Volgende periode';
   @override
+  String get homeTileActivity => 'Activiteit';
+  @override
+  String get statisticsThisWeek => 'Deze week';
+  @override
+  String get studyStatsRecorded => 'Kaarten herhaald in de afgelopen 14 dagen';
+  @override
+  String get statisticsGoals => 'Doelen';
+  @override
+  String get statisticsGoalsHint =>
+      'Te zien op de pagina Statistieken en op de tegel Activiteit. Geen '
+      'meldingen';
+  @override
+  String get statisticsGoalBooks => 'Boeken per jaar';
+  @override
+  String get statisticsGoalMinutes => 'Leesminuten per dag';
+  @override
+  String statisticsBooksIn(String year) => 'Boeken in $year';
+  @override
+  String get statisticsReadToday => 'Vandaag gelezen';
+  @override
+  String statisticsOf(String done, String goal) => '$done van $goal';
+  @override
+  String get statisticsGoalNeedsReading =>
+      'Hiervoor moet de leestijd worden bijgehouden';
+  @override
   String get featureAboutStatistics =>
       'Gedane taken, dagboekdagen, uitgelezen boeken, en de tijd en '
       'woorden die je laat tellen';
@@ -7758,6 +7785,137 @@ final class DutchStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Nieuw taartdiagram';
   @override
+  String get diagramBuilderTitleMindMap => 'Nieuwe mindmap';
+  @override
+  String get diagramBuilderEditTitleMindMap => 'Mindmap bewerken';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Mindmap. Onderwerpen: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Een onderwerp onder dit toevoegen';
+  @override
+  String get diagramBuilderAddTopicBeside =>
+      'Een onderwerp naast dit toevoegen';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Dit onderwerp verwijderen?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Hierdoor worden ook de onderwerpen eronder verwijderd: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Geen omtrek';
+  @override
+  String get diagramBuilderShapeCloud => 'Wolk';
+  @override
+  String get diagramBuilderShapeBang => 'Explosie';
+  @override
+  String get diagramBuilderTitleGantt => 'Nieuw Gantt-diagram';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Gantt-diagram bewerken';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Gantt-diagram. Taken: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Voeg een taak toe om het diagram te zien.';
+  @override
+  String get diagramBuilderAddTask => 'Taak';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Een taak na deze toevoegen';
+  @override
+  String get diagramBuilderTaskStarts => 'Begint';
+  @override
+  String get diagramBuilderTaskEnds => 'Eindigt';
+  @override
+  String get diagramBuilderTaskPrevious => 'Als de vorige eindigt';
+  @override
+  String get diagramBuilderTaskOnDate => 'Op een datum';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'Tot het begin van: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Duurt';
+  @override
+  String get diagramBuilderTaskHours => 'Uren';
+  @override
+  String get diagramBuilderTaskMinutes => 'Minuten';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Schrijf hem als $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Voortgang';
+  @override
+  String get diagramBuilderTaskPlanned => 'Gepland';
+  @override
+  String get diagramBuilderTaskActive => 'Bezig';
+  @override
+  String get diagramBuilderTaskDone => 'Klaar';
+  @override
+  String get diagramBuilderTaskCritical => 'Kritiek';
+  @override
+  String get diagramBuilderTaskMilestone => 'Mijlpaal';
+  @override
+  String get diagramBuilderDaysOff => 'Vrije dagen';
+  @override
+  String get diagramBuilderDayOff => 'Datum';
+  @override
+  String get diagramBuilderAxisFormat => 'Datums op de as';
+  @override
+  String get diagramBuilderTitleTimeline => 'Nieuwe tijdlijn';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Tijdlijn bewerken';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Tijdlijn. Perioden: $periods. Gebeurtenissen: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Voeg een periode toe om de tijdlijn te zien.';
+  @override
+  String get diagramBuilderAddPeriod => 'Periode';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Deze periode verwijderen?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Hierdoor worden ook de gebeurtenissen ervan verwijderd: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Nieuw toestandsdiagram';
+  @override
+  String get diagramBuilderEditTitleState => 'Toestandsdiagram bewerken';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Toestandsdiagram. Toestanden: $states. Pijlen: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Voeg een toestand toe om het diagram te zien.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Toestanden $count';
+  @override
+  String get diagramBuilderAddState => 'Toestand';
+  @override
+  String get diagramBuilderAddStateAfter => 'Een toestand na deze toevoegen';
+  @override
+  String get diagramBuilderAddStateBeside =>
+      'Een toestand naast deze toevoegen';
+  @override
+  String get diagramBuilderShapeStart => 'Begin';
+  @override
+  String get diagramBuilderShapeEnd => 'Einde';
+  @override
+  String get diagramBuilderShapeFork => 'Splitsing of samenvoeging';
+  @override
+  String get diagramBuilderNoStates =>
+      'Nog geen toestanden. Voeg er hieronder een toe.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Nog geen pijlen. Verbind twee toestanden met Pijl.';
+  @override
+  String get diagramBuilderDeleteStateTitle => 'Deze toestand verwijderen?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Toestanden erin: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Nog geen groepen. Een groep is een toestand die andere bevat.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Notitie bij: $name';
+  @override
   String get diagramBuilderClose => 'Sluiten';
   @override
   String get diagramBuilderInsert => 'Invoegen';
@@ -8208,7 +8366,7 @@ final class DutchStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid kan deze regel niet lezen.';
   @override
   String get diagramIssueWrongKind =>
-      'Dit is geen taartdiagram, stroomdiagram of sequentiediagram.';
+      'Voor dit soort diagram is er geen formulier.';
   @override
   String get diagramIssueNotEquivalent =>
       'De visuele editor kon dit diagram niet precies terugschrijven zoals het '
@@ -8606,6 +8764,14 @@ final class DutchStrings extends Strings {
   String get convertHowZip => 'Alles in één zip';
   @override
   String get convertHowZipDetail => 'Eén bestand om te versturen';
+  @override
+  String get convertHowOnePdf => 'Eén pdf';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Elke notitie op een nieuwe pagina, eerst de inhoud';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'De notities zijn te groot voor één pdf. Maak een zip.';
   @override
   String get convertPerChapterBooks => 'Een map voor elk boek';
   @override

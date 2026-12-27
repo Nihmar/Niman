@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/draft_part_text.dart';
+import 'package:niman/src/diagrams/builder/rows_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
 import 'package:niman/src/ui/diagram_builder/selection_actions.dart';
@@ -67,7 +68,10 @@ final class DrawingTextField extends StatelessWidget {
               fieldKey: const Key('drawing-text'),
               value: draftPartText(controller.draft, part) ?? '',
               label: partTextName(controller.draft, part),
-              hint: part is DraftBox ? part.id : null,
+              // Only an id that is written is drawn for a box with no text.
+              hint: part is DraftBox && controller.draft is! RowsDraft
+                  ? part.id
+                  : null,
               autofocus: true,
               onChanged: (text) => controller.update(
                 withDraftPartText(controller.draft, part, text),

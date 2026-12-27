@@ -20,8 +20,8 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
+import 'package:niman/src/ui/bookmark_button.dart';
 import 'package:niman/src/ui/epub_book_sheet.dart';
-import 'package:niman/src/ui/epub_bookmark_button.dart';
 import 'package:niman/src/ui/epub_bookmarks.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
@@ -175,7 +175,7 @@ final class EpubBar extends StatelessWidget {
                   const SizedBox.shrink(),
             ),
             if (bookmarks case final bookmarks?)
-              EpubBookmarkButton(bookmarks: bookmarks),
+              BookmarkButton(bookmarks: bookmarks),
             _fullScreen(),
             _more(narrow: true),
           ],
@@ -229,7 +229,7 @@ final class EpubBar extends StatelessWidget {
                 ),
               const RowGroupDivider(),
               if (bookmarks case final bookmarks?)
-                EpubBookmarkButton(
+                BookmarkButton(
                   bookmarks: bookmarks,
                   density: VisualDensity.compact,
                 ),

@@ -1766,6 +1766,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get insertFootnote => 'Бележка под линия';
   @override
+  String get insertCallout => 'Акцентен блок';
+  @override
   String get insertRule => 'Хоризонтална линия';
   @override
   String get insertCodeBlock => 'Блок код';
@@ -6345,6 +6347,31 @@ final class BulgarianStrings extends Strings {
   @override
   String get statisticsNext => 'Следващ период';
   @override
+  String get homeTileActivity => 'Активност';
+  @override
+  String get statisticsThisWeek => 'Тази седмица';
+  @override
+  String get studyStatsRecorded => 'Карти, преговорени през последните 14 дни';
+  @override
+  String get statisticsGoals => 'Цели';
+  @override
+  String get statisticsGoalsHint =>
+      'Показват се на страницата „Статистика“ и в плочката „Активност“. Без '
+      'известия';
+  @override
+  String get statisticsGoalBooks => 'Книги за година';
+  @override
+  String get statisticsGoalMinutes => 'Минути четене на ден';
+  @override
+  String statisticsBooksIn(String year) => 'Книги през $year';
+  @override
+  String get statisticsReadToday => 'Четене днес';
+  @override
+  String statisticsOf(String done, String goal) => '$done от $goal';
+  @override
+  String get statisticsGoalNeedsReading =>
+      'Изисква записване на времето за четене';
+  @override
   String get featureAboutStatistics =>
       'Изпълнени задачи, дни в дневника, прочетени книги, както и '
       'времето и думите, които позволите да се броят';
@@ -7667,6 +7694,137 @@ final class BulgarianStrings extends Strings {
   @override
   String get diagramBuilderTitlePie => 'Нова кръгова диаграма';
   @override
+  String get diagramBuilderTitleMindMap => 'Нова интелектуална карта';
+  @override
+  String get diagramBuilderEditTitleMindMap =>
+      'Редактиране на интелектуална карта';
+  @override
+  String diagramBuilderSummaryMindMap(int topics) =>
+      'Интелектуална карта. Теми: $topics.';
+  @override
+  String get diagramBuilderAddTopicUnder => 'Добави тема под тази';
+  @override
+  String get diagramBuilderAddTopicBeside => 'Добави тема до тази';
+  @override
+  String get diagramBuilderDeleteTopicTitle => 'Да се изтрие ли тази тема?';
+  @override
+  String diagramBuilderDeleteTopicBody(int count) =>
+      'Заедно с нея се изтриват и темите под нея: $count.';
+  @override
+  String get diagramBuilderShapePlain => 'Без контур';
+  @override
+  String get diagramBuilderShapeCloud => 'Облак';
+  @override
+  String get diagramBuilderShapeBang => 'Избухване';
+  @override
+  String get diagramBuilderTitleGantt => 'Нова диаграма на Гант';
+  @override
+  String get diagramBuilderEditTitleGantt => 'Редактиране на диаграма на Гант';
+  @override
+  String diagramBuilderSummaryGantt(int tasks) =>
+      'Диаграма на Гант. Задачи: $tasks.';
+  @override
+  String get diagramBuilderEmptyGantt =>
+      'Добавете задача, за да видите диаграмата.';
+  @override
+  String get diagramBuilderAddTask => 'Задача';
+  @override
+  String get diagramBuilderAddTaskAfter => 'Добави задача след тази';
+  @override
+  String get diagramBuilderTaskStarts => 'Започва';
+  @override
+  String get diagramBuilderTaskEnds => 'Завършва';
+  @override
+  String get diagramBuilderTaskPrevious => 'Когато свърши предишната';
+  @override
+  String get diagramBuilderTaskOnDate => 'На дата';
+  @override
+  String diagramBuilderTaskUntil(String name) => 'До началото на: $name';
+  @override
+  String get diagramBuilderTaskLasts => 'Продължава';
+  @override
+  String get diagramBuilderTaskHours => 'Часове';
+  @override
+  String get diagramBuilderTaskMinutes => 'Минути';
+  @override
+  String diagramBuilderTaskDateInvalid(String format) =>
+      'Напишете я като $format';
+  @override
+  String get diagramBuilderTaskProgress => 'Напредък';
+  @override
+  String get diagramBuilderTaskPlanned => 'Планирана';
+  @override
+  String get diagramBuilderTaskActive => 'В ход';
+  @override
+  String get diagramBuilderTaskDone => 'Готова';
+  @override
+  String get diagramBuilderTaskCritical => 'Критична';
+  @override
+  String get diagramBuilderTaskMilestone => 'Важен етап';
+  @override
+  String get diagramBuilderDaysOff => 'Почивни дни';
+  @override
+  String get diagramBuilderDayOff => 'Дата';
+  @override
+  String get diagramBuilderAxisFormat => 'Дати по оста';
+  @override
+  String get diagramBuilderTitleTimeline => 'Нова времева линия';
+  @override
+  String get diagramBuilderEditTitleTimeline => 'Редактиране на времева линия';
+  @override
+  String diagramBuilderSummaryTimeline(int periods, int events) =>
+      'Времева линия. Периоди: $periods. Събития: $events.';
+  @override
+  String get diagramBuilderEmptyTimeline =>
+      'Добавете период, за да видите времевата линия.';
+  @override
+  String get diagramBuilderAddPeriod => 'Период';
+  @override
+  String get diagramBuilderDeletePeriodTitle => 'Да се изтрие ли този период?';
+  @override
+  String diagramBuilderDeletePeriodBody(int count) =>
+      'Заедно с него се изтриват и събитията му: $count.';
+  @override
+  String get diagramBuilderTitleState => 'Нова диаграма на състоянията';
+  @override
+  String get diagramBuilderEditTitleState =>
+      'Редактиране на диаграма на състоянията';
+  @override
+  String diagramBuilderSummaryState(int states, int arrows) =>
+      'Диаграма на състоянията. Състояния: $states. Стрелки: $arrows.';
+  @override
+  String get diagramBuilderEmptyState =>
+      'Добавете състояние, за да видите диаграмата.';
+  @override
+  String diagramBuilderStatesTab(int count) => 'Състояния $count';
+  @override
+  String get diagramBuilderAddState => 'Състояние';
+  @override
+  String get diagramBuilderAddStateAfter => 'Добави състояние след това';
+  @override
+  String get diagramBuilderAddStateBeside => 'Добави състояние до това';
+  @override
+  String get diagramBuilderShapeStart => 'Начало';
+  @override
+  String get diagramBuilderShapeEnd => 'Край';
+  @override
+  String get diagramBuilderShapeFork => 'Разклонение или сливане';
+  @override
+  String get diagramBuilderNoStates => 'Още няма състояния. Добавете по-долу.';
+  @override
+  String get diagramBuilderNoStateArrows =>
+      'Още няма стрелки. Свържете две състояния със Стрелка.';
+  @override
+  String get diagramBuilderDeleteStateTitle =>
+      'Да се изтрие ли това състояние?';
+  @override
+  String diagramBuilderGroupStates(int count) => 'Състояния в нея: $count';
+  @override
+  String get diagramBuilderNoStateGroups =>
+      'Още няма групи. Групата е състояние, което съдържа други.';
+  @override
+  String diagramBuilderNoteOn(String name) => 'Бележка към: $name';
+  @override
   String get diagramBuilderClose => 'Затвори';
   @override
   String get diagramBuilderInsert => 'Вмъкни';
@@ -8109,8 +8267,7 @@ final class BulgarianStrings extends Strings {
   String get diagramIssueSyntaxError => 'Mermaid не може да прочете този ред.';
   @override
   String get diagramIssueWrongKind =>
-      'Това не е кръгова диаграма, блок-схема или диаграма на '
-      'последователност.';
+      'Редакторът няма форма за този вид диаграма.';
   @override
   String get diagramIssueNotEquivalent =>
       'Редакторът не можа да запише тази диаграма обратно точно както е '
@@ -8503,6 +8660,14 @@ final class BulgarianStrings extends Strings {
   String get convertHowZip => 'Всичко в един zip';
   @override
   String get convertHowZipDetail => 'Един файл за изпращане';
+  @override
+  String get convertHowOnePdf => 'Един PDF';
+  @override
+  String get convertHowOnePdfDetail =>
+      'Всяка бележка на нова страница, първо съдържанието';
+  @override
+  String get convertReasonPdfTooLarge =>
+      'Бележките са твърде много за един PDF. Направете zip.';
   @override
   String get convertPerChapterBooks => 'Папка за всяка книга';
   @override

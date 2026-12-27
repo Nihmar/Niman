@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/activity/activity_choice.dart';
+import 'package:niman/src/activity/activity_goals.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_settings.dart'
@@ -1050,6 +1051,25 @@ void main() {
           ...config.deviceJsonMap(),
         }),
         config,
+      );
+    });
+
+    test("the goals are the library's, and what is no number is none "
+        '(#1578)', () {
+      expect(
+        LibraryConfig.defaults.toJsonMap(),
+        isNot(contains('activityGoals')),
+      );
+      final config = LibraryConfig.defaults.copyWith(
+        activityGoals: const ActivityGoals(books: 20),
+      );
+      expect(config.libraryJsonMap()['activityGoals'], {'books': 20});
+      expect(LibraryConfig.fromJsonMap(config.libraryJsonMap()), config);
+      expect(
+        LibraryConfig.fromJsonMap(const {
+          'activityGoals': {'books': 'many', 'minutes': -3},
+        }).activityGoals,
+        const ActivityGoals(),
       );
     });
 

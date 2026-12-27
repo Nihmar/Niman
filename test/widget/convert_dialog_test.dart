@@ -159,17 +159,21 @@ void main() {
   });
 
   group('marked notes', () {
-    testWidgets('offer a file a note and a zip; a book for an EPUB', (
+    testWidgets('offer a file a note and a zip; one for an EPUB and a PDF', (
       tester,
     ) async {
       await open(tester, _notes(['a.md', 'Trips/b.md', 'Trips/c.md']));
       expect(find.text(AppStrings.convertKindNotes(3)), findsOneWidget);
       expect(key('convert-how-file'), findsOneWidget);
       expect(key('convert-how-zip'), findsOneWidget);
+      // A PDF is what is first chosen, and it can hold them all (#1457).
+      expect(find.text(AppStrings.convertHowOnePdf), findsOneWidget);
+      await tester.tap(key('convert-format-note-html'));
+      await tester.pump();
       expect(key('convert-how-book'), findsNothing);
       await tester.tap(key('convert-format-note-epub'));
       await tester.pump();
-      expect(key('convert-how-book'), findsOneWidget);
+      expect(find.text(AppStrings.convertHowBook), findsOneWidget);
       await tester.tap(key('convert-how-book'));
       await tester.pump();
       // Beside the originals only for separate files.

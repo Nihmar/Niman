@@ -743,6 +743,8 @@ final _everyRow = <Key>{
   SettingsKeys.suspendLeeches,
   SettingsKeys.resetAllReviews,
   for (final kind in ActivityKind.values) SettingsKeys.recorded(kind),
+  SettingsKeys.goalBooks,
+  SettingsKeys.goalMinutes,
   SettingsKeys.navigationScope,
   SettingsKeys.navigationStart,
   SettingsKeys.navigationPhoneBar,

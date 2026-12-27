@@ -106,6 +106,8 @@ abstract final class SettingsKeys {
   static const suspendLeeches = Key('suspend-leeches-setting');
   static const resetAllReviews = Key('reset-all-reviews-setting');
   static Key recorded(ActivityKind kind) => Key('record-${kind.name}-setting');
+  static const goalBooks = Key('goal-books-setting');
+  static const goalMinutes = Key('goal-minutes-setting');
   static const navigationScope = Key('navigation-scope-setting');
   static const navigationStart = Key('navigation-start-setting');
   static const navigationPhoneBar = Key('navigation-phone-bar-setting');

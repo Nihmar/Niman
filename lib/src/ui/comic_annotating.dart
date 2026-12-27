@@ -46,7 +46,12 @@ final class ComicAnnotating {
   /// The area being drawn or pointed at, and the marks.
   final ComicAreas areas = ComicAreas();
 
+  /// The marks of the comic, while it is in a library that has them.
+  FileMarks? get marks => _marks;
   FileMarks? _marks;
+
+  /// Told of when the marks change.
+  VoidCallback? onMarks;
 
   ComicPane get _pane => owner.widget;
 
@@ -72,7 +77,10 @@ final class ComicAnnotating {
     final key = _key;
     if (source == null || key == null) return;
     _marks = FileMarks(source, key)
-      ..addListener(() => areas.marks = _marks?.marks ?? const []);
+      ..addListener(() {
+        areas.marks = _marks?.marks ?? const [];
+        onMarks?.call();
+      });
   }
 
   /// What is drawn over each page of [session].

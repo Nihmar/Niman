@@ -11,6 +11,10 @@ import 'package:niman/src/diagrams/builder/draft_part.dart';
 import 'package:niman/src/diagrams/builder/draft_part_text.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_groups.dart';
+import 'package:niman/src/diagrams/builder/gantt_draft.dart';
+import 'package:niman/src/diagrams/builder/mindmap_draft.dart';
+import 'package:niman/src/diagrams/builder/rows_draft.dart';
+import 'package:niman/src/diagrams/builder/sectioned_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
@@ -19,11 +23,14 @@ import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/builder_deletes.dart';
 import 'package:niman/src/ui/diagram_builder/colour_actions.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_arrow_sheet.dart';
+import 'package:niman/src/ui/diagram_builder/gantt_actions.dart';
 import 'package:niman/src/ui/diagram_builder/group_action.dart';
 import 'package:niman/src/ui/diagram_builder/message_kind_glyph.dart';
+import 'package:niman/src/ui/diagram_builder/mindmap_actions.dart';
 import 'package:niman/src/ui/diagram_builder/selection_action.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_actions.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_note_row.dart';
+import 'package:niman/src/ui/diagram_builder/state_actions.dart';
 import 'package:niman/src/ui/diagram_builder/step_shape_glyph.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -41,6 +48,8 @@ List<SelectionAction> selectionActions(
   final at = part is DraftRow ? part.index : -1;
   final row = at >= 0 && at < rows.length ? rows[at] : null;
   final own = switch ((draft, row)) {
+    // A transition is one line with one arrowhead.
+    (FlowchartDraft(isState: true), ArrowDraft()) => const <SelectionAction>[],
     (final FlowchartDraft chart, final ArrowDraft arrow) => _arrow(
       arrow,
       (next) => controller.update(chart.updateArrow(at, next)),
@@ -71,6 +80,19 @@ List<SelectionAction> selectionActions(
     ],
     (SequenceDraft(), SectionDraft()) => [?addSectionAction(controller, at)],
     (SequenceDraft(), SequenceItemDraft()) => const <SelectionAction>[],
+    (final FlowchartDraft chart, _) when chart.isState => [
+      if (_stepOf(chart, controller.selected) case final step
+          when step == null
+              ? chart.group(controller.selected ?? '') == null
+              : chart.isStep(step))
+        _stepShape(
+          step,
+          color,
+          (id, shape) => controller.update(chart.updateStep(id, shape: shape)),
+          isState: true,
+        ),
+      ...stateActions(context, controller, controller.selected),
+    ],
     (final FlowchartDraft chart, _)
         when chart.group(controller.selected ?? '') != null =>
       [
@@ -82,7 +104,7 @@ List<SelectionAction> selectionActions(
       [sequenceColourAction(context, controller, part!)],
     (final FlowchartDraft chart, _) => [
       _stepShape(
-        controller.selected == null ? null : chart.step(controller.selected!),
+        _stepOf(chart, controller.selected),
         color,
         (id, shape) => controller.update(chart.updateStep(id, shape: shape)),
       ),
@@ -99,6 +121,12 @@ List<SelectionAction> selectionActions(
       ),
       boxAction(controller, controller.selected),
     ],
+    (MindMapDraft(), _) => [
+      mindShapeAction(controller, controller.selected, color),
+      ...mindLevelActions(controller, controller.selected),
+    ],
+    (GanttDraft(), _) => ganttTaskActions(controller, controller.selected),
+    (SectionedDraft(), _) => const <SelectionAction>[],
     _ => null,
   };
   if (own == null) return const [];
@@ -119,17 +147,24 @@ List<SelectionAction> selectionActions(
       name: 'delete',
       label: AppStrings.actionDelete,
       icon: const Icon(Icons.delete_outline),
-      onPressed: part == null
+      onPressed: part == null || _stays(draft, part)
           ? null
           : () => unawaited(deletePart(context, controller, part)),
     ),
   ];
 }
 
+/// Whether [part] cannot be deleted: a mind map's root.
+bool _stays(DiagramDraft draft, DraftPart part) {
+  final row = draft is RowsDraft ? draft.rowOf(part) : null;
+  return row != null && identical((draft as RowsDraft).removeRow(row), draft);
+}
+
 /// Whether [part] is a group with no step in it, which is not drawn: its
 /// title can be typed over only in its row.
 bool _isUndrawn(DiagramDraft draft, DraftPart part) =>
     draft is FlowchartDraft &&
+    !draft.isState &&
     part is DraftBox &&
     draft.group(part.id) != null &&
     draft.stepsIn(part.id) == 0;
@@ -148,19 +183,30 @@ String partTextName(DiagramDraft draft, DraftPart? part) => switch (part) {
   _ => AppStrings.diagramBuilderText,
 };
 
+StepDraft? _stepOf(FlowchartDraft chart, String? id) =>
+    id == null ? null : chart.step(id);
+
 SelectionAction _stepShape(
   StepDraft? step,
   Color color,
-  void Function(String id, StepShape shape) onShape,
-) => SelectionAction.menu(
+  void Function(String id, StepShape shape) onShape, {
+  bool isState = false,
+}) => SelectionAction.menu(
   name: 'shape',
   label: AppStrings.diagramBuilderShape,
-  icon: StepShapeGlyph(shape: step?.shape ?? StepShape.box, color: color),
-  value: step == null ? null : stepShapeLabel(step.shape),
+  icon: StepShapeGlyph(
+    shape: step?.shape ?? (isState ? StepShape.rounded : StepShape.box),
+    color: color,
+  ),
+  value: step == null
+      ? null
+      : isState
+      ? stateShapeLabel(step.shape)
+      : stepShapeLabel(step.shape),
   choices: [
-    for (final shape in StepShape.values)
+    for (final shape in isState ? StepShape.ofState : StepShape.ofFlowchart)
       SelectionChoice(
-        label: stepShapeLabel(shape),
+        label: isState ? stateShapeLabel(shape) : stepShapeLabel(shape),
         icon: StepShapeGlyph(shape: shape, color: color),
         onChosen: () => onShape(step!.id, shape),
       ),

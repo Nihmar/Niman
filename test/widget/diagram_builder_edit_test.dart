@@ -309,11 +309,9 @@ void main() {
   group('where it is offered', () {
     const note =
         'Intro\n\n```mermaid\nflowchart TD\n  A --> B\n```\n\n'
-        '```mermaid\ngantt\n  title x\n```\n\n```python\nx = 1\n```\n';
+        '```mermaid\njourney\n  title x\n```\n\n```python\nx = 1\n```\n';
 
-    testWidgets('while the caret is in a pie, flowchart or sequence', (
-      tester,
-    ) async {
+    testWidgets('while the caret is in a kind with a builder', (tester) async {
       final rig = await pumpNote(
         tester,
         MarkdownSurfaceMode.source,
