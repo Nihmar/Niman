@@ -6274,6 +6274,28 @@ final class LatvianStrings extends Strings {
   @override
   String get statisticsNext => 'Nākamais periods';
   @override
+  String get homeTileActivity => 'Aktivitāte';
+  @override
+  String get statisticsThisWeek => 'Šī nedēļa';
+  @override
+  String get studyStatsRecorded =>
+      'Kartītes, kas atkārtotas pēdējo 14 dienu laikā';
+  @override
+  String get statisticsGoals => 'Mērķi';
+  @override
+  String get statisticsGoalsHint =>
+      'Redzami lapā Statistika un flīzē Aktivitāte. Bez paziņojumiem';
+  @override
+  String get statisticsGoalBooks => 'Grāmatas gadā';
+  @override
+  String get statisticsGoalMinutes => 'Lasīšanas minūtes dienā';
+  @override
+  String statisticsBooksIn(String year) => 'Grāmatas $year. gadā';
+  @override
+  String get statisticsReadToday => 'Šodien lasīts';
+  @override
+  String statisticsOf(String done, String goal) => '$done no $goal';
+  @override
   String get featureAboutStatistics =>
       'Paveiktie uzdevumi, dienasgrāmatas dienas, izlasītās grāmatas, '
       'kā arī laiks un vārdi, kurus ļaujat skaitīt';

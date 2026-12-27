@@ -6412,6 +6412,28 @@ final class CatalanStrings extends Strings {
   @override
   String get statisticsNext => 'Període següent';
   @override
+  String get homeTileActivity => 'Activitat';
+  @override
+  String get statisticsThisWeek => 'Aquesta setmana';
+  @override
+  String get studyStatsRecorded => 'Targetes revisades els últims 14 dies';
+  @override
+  String get statisticsGoals => 'Objectius';
+  @override
+  String get statisticsGoalsHint =>
+      'Es mostren a la pàgina Estadístiques i al mosaic Activitat. Sense '
+      'notificacions';
+  @override
+  String get statisticsGoalBooks => 'Llibres en un any';
+  @override
+  String get statisticsGoalMinutes => 'Minuts de lectura al dia';
+  @override
+  String statisticsBooksIn(String year) => 'Llibres el $year';
+  @override
+  String get statisticsReadToday => 'Llegit avui';
+  @override
+  String statisticsOf(String done, String goal) => '$done de $goal';
+  @override
   String get featureAboutStatistics =>
       'Tasques fetes, dies de diari, llibres acabats, i el temps i les '
       'paraules que li deixis comptar';

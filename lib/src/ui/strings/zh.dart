@@ -5650,6 +5650,26 @@ final class ChineseStrings extends Strings {
   @override
   String get statisticsNext => '下一个时段';
   @override
+  String get homeTileActivity => '活动';
+  @override
+  String get statisticsThisWeek => '本周';
+  @override
+  String get studyStatsRecorded => '过去 14 天复习的卡片';
+  @override
+  String get statisticsGoals => '目标';
+  @override
+  String get statisticsGoalsHint => '显示在统计页面和活动磁贴上。没有通知';
+  @override
+  String get statisticsGoalBooks => '一年读完的书';
+  @override
+  String get statisticsGoalMinutes => '每天阅读分钟数';
+  @override
+  String statisticsBooksIn(String year) => '$year 年的书';
+  @override
+  String get statisticsReadToday => '今天阅读';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
   String get featureAboutStatistics => '完成的任务、写日记的天数、读完的书，以及你允许统计的时间和字词';
   @override
   String get featureOffStatistics => '关闭：没有页面，也不记录任何内容。已记录的内容会保留';

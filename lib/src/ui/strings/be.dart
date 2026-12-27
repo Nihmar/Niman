@@ -6390,6 +6390,28 @@ final class BelarusianStrings extends Strings {
   @override
   String get statisticsNext => 'Наступны перыяд';
   @override
+  String get homeTileActivity => 'Актыўнасць';
+  @override
+  String get statisticsThisWeek => 'Гэты тыдзень';
+  @override
+  String get studyStatsRecorded => 'Карткі, паўтораныя за апошнія 14 дзён';
+  @override
+  String get statisticsGoals => 'Мэты';
+  @override
+  String get statisticsGoalsHint =>
+      'Паказваюцца на старонцы «Статыстыка» і на плітцы «Актыўнасць». Без '
+      'апавяшчэнняў';
+  @override
+  String get statisticsGoalBooks => 'Кніг за год';
+  @override
+  String get statisticsGoalMinutes => 'Хвілін чытання ў дзень';
+  @override
+  String statisticsBooksIn(String year) => 'Кнігі за $year';
+  @override
+  String get statisticsReadToday => 'Прачытана сёння';
+  @override
+  String statisticsOf(String done, String goal) => '$done з $goal';
+  @override
   String get featureAboutStatistics =>
       'Выкананыя заданні, дні ў дзённіку, прачытаныя кнігі, а таксама '
       'час і словы, якія вы дазволіце лічыць';

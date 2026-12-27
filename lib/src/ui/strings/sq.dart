@@ -6351,6 +6351,27 @@ final class AlbanianStrings extends Strings {
   @override
   String get statisticsNext => 'Periudha tjetër';
   @override
+  String get homeTileActivity => 'Veprimtaria';
+  @override
+  String get statisticsThisWeek => 'Këtë javë';
+  @override
+  String get studyStatsRecorded => 'Kartat e përsëritura në 14 ditët e fundit';
+  @override
+  String get statisticsGoals => 'Objektivat';
+  @override
+  String get statisticsGoalsHint =>
+      'Shfaqen te faqja Statistika dhe te pllaka Veprimtaria. Pa njoftime';
+  @override
+  String get statisticsGoalBooks => 'Libra në vit';
+  @override
+  String get statisticsGoalMinutes => 'Minuta leximi në ditë';
+  @override
+  String statisticsBooksIn(String year) => 'Libra në $year';
+  @override
+  String get statisticsReadToday => 'Lexuar sot';
+  @override
+  String statisticsOf(String done, String goal) => '$done nga $goal';
+  @override
   String get featureAboutStatistics =>
       'Detyra të kryera, ditë ditari, libra të përfunduar, si dhe koha '
       'dhe fjalët që i lejon të numërojë';

@@ -33,6 +33,7 @@ final class HomeHost {
     required this.runAction,
     required this.decks,
     required this.study,
+    required this.openStatistics,
   });
 
   /// The open library.
@@ -79,4 +80,7 @@ final class HomeHost {
   /// Studies the decks at their library-relative paths together, under
   /// a name (#533).
   final void Function(List<String> paths, String title) study;
+
+  /// Shows the Statistics page (#1577).
+  final void Function() openStatistics;
 }

@@ -5770,6 +5770,26 @@ final class JapaneseStrings extends Strings {
   @override
   String get statisticsNext => '次の期間';
   @override
+  String get homeTileActivity => 'アクティビティ';
+  @override
+  String get statisticsThisWeek => '今週';
+  @override
+  String get studyStatsRecorded => '過去14日間に復習したカード';
+  @override
+  String get statisticsGoals => '目標';
+  @override
+  String get statisticsGoalsHint => '統計ページとアクティビティのタイルに表示されます。通知はありません';
+  @override
+  String get statisticsGoalBooks => '1年の冊数';
+  @override
+  String get statisticsGoalMinutes => '1日の読書時間(分)';
+  @override
+  String statisticsBooksIn(String year) => '$year年の本';
+  @override
+  String get statisticsReadToday => '今日の読書';
+  @override
+  String statisticsOf(String done, String goal) => '$goal中$done';
+  @override
   String get featureAboutStatistics => '完了したタスク、日記を書いた日、読み終えた本、そして許可した時間と単語数';
   @override
   String get featureOffStatistics => 'オフ: ページはなく、何も記録しません。記録済みのものは残ります';

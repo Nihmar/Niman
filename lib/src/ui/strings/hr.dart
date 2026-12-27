@@ -6391,6 +6391,27 @@ final class CroatianStrings extends Strings {
   @override
   String get statisticsNext => 'Sljedeće razdoblje';
   @override
+  String get homeTileActivity => 'Aktivnost';
+  @override
+  String get statisticsThisWeek => 'Ovaj tjedan';
+  @override
+  String get studyStatsRecorded => 'Kartice ponovljene u proteklih 14 dana';
+  @override
+  String get statisticsGoals => 'Ciljevi';
+  @override
+  String get statisticsGoalsHint =>
+      'Prikazani na stranici Statistika i na pločici Aktivnost. Bez obavijesti';
+  @override
+  String get statisticsGoalBooks => 'Knjiga u godini';
+  @override
+  String get statisticsGoalMinutes => 'Minuta čitanja na dan';
+  @override
+  String statisticsBooksIn(String year) => 'Knjige u $year.';
+  @override
+  String get statisticsReadToday => 'Čitanje danas';
+  @override
+  String statisticsOf(String done, String goal) => '$done od $goal';
+  @override
   String get featureAboutStatistics =>
       'Obavljeni zadaci, dani u dnevniku, pročitane knjige te vrijeme '
       'i riječi koje dopustite brojiti';

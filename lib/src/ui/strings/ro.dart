@@ -6437,6 +6437,27 @@ final class RomanianStrings extends Strings {
   @override
   String get statisticsNext => 'Perioada următoare';
   @override
+  String get homeTileActivity => 'Activitate';
+  @override
+  String get statisticsThisWeek => 'Săptămâna aceasta';
+  @override
+  String get studyStatsRecorded => 'Carduri repetate în ultimele 14 zile';
+  @override
+  String get statisticsGoals => 'Obiective';
+  @override
+  String get statisticsGoalsHint =>
+      'Apar pe pagina Statistici și pe caseta Activitate. Fără notificări';
+  @override
+  String get statisticsGoalBooks => 'Cărți pe an';
+  @override
+  String get statisticsGoalMinutes => 'Minute de citit pe zi';
+  @override
+  String statisticsBooksIn(String year) => 'Cărți în $year';
+  @override
+  String get statisticsReadToday => 'Citit astăzi';
+  @override
+  String statisticsOf(String done, String goal) => '$done din $goal';
+  @override
   String get featureAboutStatistics =>
       'Sarcini făcute, zile de jurnal, cărți terminate, plus timpul și '
       'cuvintele pe care îl lași să le numere';

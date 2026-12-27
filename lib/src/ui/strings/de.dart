@@ -6457,6 +6457,28 @@ final class GermanStrings extends Strings {
   @override
   String get statisticsNext => 'Nächster Zeitraum';
   @override
+  String get homeTileActivity => 'Aktivität';
+  @override
+  String get statisticsThisWeek => 'Diese Woche';
+  @override
+  String get studyStatsRecorded => 'In den letzten 14 Tagen wiederholte Karten';
+  @override
+  String get statisticsGoals => 'Ziele';
+  @override
+  String get statisticsGoalsHint =>
+      'Auf der Seite Statistik und der Kachel Aktivität zu sehen. Keine '
+      'Benachrichtigungen';
+  @override
+  String get statisticsGoalBooks => 'Bücher im Jahr';
+  @override
+  String get statisticsGoalMinutes => 'Leseminuten am Tag';
+  @override
+  String statisticsBooksIn(String year) => 'Bücher $year';
+  @override
+  String get statisticsReadToday => 'Heute gelesen';
+  @override
+  String statisticsOf(String done, String goal) => '$done von $goal';
+  @override
   String get featureAboutStatistics =>
       'Erledigte Aufgaben, Tagebuchtage, beendete Bücher und die Zeit '
       'und Wörter, die du zählen lässt';

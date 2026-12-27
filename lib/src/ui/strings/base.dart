@@ -3337,6 +3337,16 @@ abstract base class Strings {
   String get statisticsRecord;
   String get statisticsPrevious;
   String get statisticsNext;
+  String get homeTileActivity;
+  String get statisticsThisWeek;
+  String get studyStatsRecorded;
+  String get statisticsGoals;
+  String get statisticsGoalsHint;
+  String get statisticsGoalBooks;
+  String get statisticsGoalMinutes;
+  String statisticsBooksIn(String year);
+  String get statisticsReadToday;
+  String statisticsOf(String done, String goal);
   String get featureAboutStatistics;
   String get featureOffStatistics;
   String get settingsWordsStatistics;

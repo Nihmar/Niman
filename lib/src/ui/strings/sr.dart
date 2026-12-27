@@ -6365,6 +6365,27 @@ final class SerbianStrings extends Strings {
   @override
   String get statisticsNext => 'Следећи период';
   @override
+  String get homeTileActivity => 'Активност';
+  @override
+  String get statisticsThisWeek => 'Ове недеље';
+  @override
+  String get studyStatsRecorded => 'Картице поновљене у претходних 14 дана';
+  @override
+  String get statisticsGoals => 'Циљеви';
+  @override
+  String get statisticsGoalsHint =>
+      'Приказани на страници Статистика и на плочици Активност. Без обавештења';
+  @override
+  String get statisticsGoalBooks => 'Књига у години';
+  @override
+  String get statisticsGoalMinutes => 'Минута читања дневно';
+  @override
+  String statisticsBooksIn(String year) => 'Књиге у $year';
+  @override
+  String get statisticsReadToday => 'Читање данас';
+  @override
+  String statisticsOf(String done, String goal) => '$done од $goal';
+  @override
   String get featureAboutStatistics =>
       'Обављени задаци, дани у дневнику, прочитане књиге, и време и '
       'речи које дозволите да се броје';

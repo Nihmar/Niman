@@ -6523,6 +6523,29 @@ final class GreekStrings extends Strings {
   @override
   String get statisticsNext => 'Επόμενη περίοδος';
   @override
+  String get homeTileActivity => 'Δραστηριότητα';
+  @override
+  String get statisticsThisWeek => 'Αυτή την εβδομάδα';
+  @override
+  String get studyStatsRecorded =>
+      'Κάρτες που επαναλήφθηκαν τις τελευταίες 14 ημέρες';
+  @override
+  String get statisticsGoals => 'Στόχοι';
+  @override
+  String get statisticsGoalsHint =>
+      'Εμφανίζονται στη σελίδα Στατιστικά και στο πλακίδιο Δραστηριότητα. '
+      'Χωρίς ειδοποιήσεις';
+  @override
+  String get statisticsGoalBooks => 'Βιβλία τον χρόνο';
+  @override
+  String get statisticsGoalMinutes => 'Λεπτά ανάγνωσης την ημέρα';
+  @override
+  String statisticsBooksIn(String year) => 'Βιβλία το $year';
+  @override
+  String get statisticsReadToday => 'Ανάγνωση σήμερα';
+  @override
+  String statisticsOf(String done, String goal) => '$done από $goal';
+  @override
   String get featureAboutStatistics =>
       'Ολοκληρωμένα καθήκοντα, ημέρες ημερολογίου, ολοκληρωμένα '
       'βιβλία, και ο χρόνος και οι λέξεις που επιτρέπετε να μετρά';

@@ -6381,6 +6381,28 @@ final class ItalianStrings extends Strings {
   @override
   String get statisticsNext => 'Periodo successivo';
   @override
+  String get homeTileActivity => 'Attività svolta';
+  @override
+  String get statisticsThisWeek => 'Questa settimana';
+  @override
+  String get studyStatsRecorded => 'Carte ripassate negli ultimi 14 giorni';
+  @override
+  String get statisticsGoals => 'Obiettivi';
+  @override
+  String get statisticsGoalsHint =>
+      'Mostrati nella pagina Statistiche e nel riquadro Attività svolta. '
+      'Nessuna notifica';
+  @override
+  String get statisticsGoalBooks => 'Libri in un anno';
+  @override
+  String get statisticsGoalMinutes => 'Minuti di lettura al giorno';
+  @override
+  String statisticsBooksIn(String year) => 'Libri nel $year';
+  @override
+  String get statisticsReadToday => 'Letto oggi';
+  @override
+  String statisticsOf(String done, String goal) => '$done di $goal';
+  @override
   String get featureAboutStatistics =>
       'Attività fatte, giorni di diario, libri finiti, e il tempo e le '
       'parole che gli lasci contare';

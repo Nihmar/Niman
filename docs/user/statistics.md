@@ -74,6 +74,10 @@ the totals, each recorded one with the day it is counted from.
 
 The page counts when you open it, and again when you come back to it.
 
+The Home's **Activity** tile ([Home](home.md#tiles)) has this week's tasks,
+reading time and journal days, and Study's own statistics take the cards of each
+day from the record ([flashcards](flashcards.md)).
+
 ## Where it is kept
 
 In `.niman/activity.json`, in the library: for each day and each device, the

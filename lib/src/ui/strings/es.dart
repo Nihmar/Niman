@@ -6406,6 +6406,28 @@ final class SpanishStrings extends Strings {
   @override
   String get statisticsNext => 'Periodo siguiente';
   @override
+  String get homeTileActivity => 'Actividad';
+  @override
+  String get statisticsThisWeek => 'Esta semana';
+  @override
+  String get studyStatsRecorded => 'Tarjetas repasadas en los últimos 14 días';
+  @override
+  String get statisticsGoals => 'Objetivos';
+  @override
+  String get statisticsGoalsHint =>
+      'Se muestran en la página Estadísticas y en el recuadro Actividad. Sin '
+      'notificaciones';
+  @override
+  String get statisticsGoalBooks => 'Libros en un año';
+  @override
+  String get statisticsGoalMinutes => 'Minutos de lectura al día';
+  @override
+  String statisticsBooksIn(String year) => 'Libros en $year';
+  @override
+  String get statisticsReadToday => 'Leído hoy';
+  @override
+  String statisticsOf(String done, String goal) => '$done de $goal';
+  @override
   String get featureAboutStatistics =>
       'Tareas hechas, días de diario, libros terminados, y el tiempo y '
       'las palabras que le dejes contar';

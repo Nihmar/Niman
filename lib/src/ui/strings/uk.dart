@@ -6392,6 +6392,28 @@ final class UkrainianStrings extends Strings {
   @override
   String get statisticsNext => 'Наступний період';
   @override
+  String get homeTileActivity => 'Активність';
+  @override
+  String get statisticsThisWeek => 'Цей тиждень';
+  @override
+  String get studyStatsRecorded => 'Картки, повторені за останні 14 днів';
+  @override
+  String get statisticsGoals => 'Цілі';
+  @override
+  String get statisticsGoalsHint =>
+      'Показуються на сторінці «Статистика» й на плитці «Активність». Без '
+      'сповіщень';
+  @override
+  String get statisticsGoalBooks => 'Книжок за рік';
+  @override
+  String get statisticsGoalMinutes => 'Хвилин читання на день';
+  @override
+  String statisticsBooksIn(String year) => 'Книжки за $year';
+  @override
+  String get statisticsReadToday => 'Прочитано сьогодні';
+  @override
+  String statisticsOf(String done, String goal) => '$done з $goal';
+  @override
   String get featureAboutStatistics =>
       'Виконані завдання, дні в щоденнику, прочитані книжки, а також '
       'час і слова, які ви дозволите рахувати';

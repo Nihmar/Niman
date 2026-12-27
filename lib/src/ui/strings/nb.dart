@@ -6296,6 +6296,27 @@ final class NorwegianStrings extends Strings {
   @override
   String get statisticsNext => 'Neste periode';
   @override
+  String get homeTileActivity => 'Aktivitet';
+  @override
+  String get statisticsThisWeek => 'Denne uken';
+  @override
+  String get studyStatsRecorded => 'Kort repetert de siste 14 dagene';
+  @override
+  String get statisticsGoals => 'Mål';
+  @override
+  String get statisticsGoalsHint =>
+      'Vises på siden Statistikk og på flisen Aktivitet. Ingen varsler';
+  @override
+  String get statisticsGoalBooks => 'Bøker på et år';
+  @override
+  String get statisticsGoalMinutes => 'Leseminutter per dag';
+  @override
+  String statisticsBooksIn(String year) => 'Bøker i $year';
+  @override
+  String get statisticsReadToday => 'Lest i dag';
+  @override
+  String statisticsOf(String done, String goal) => '$done av $goal';
+  @override
   String get featureAboutStatistics =>
       'Utførte oppgaver, dagbokdager, ferdigleste bøker, og tiden og '
       'ordene du lar den telle';

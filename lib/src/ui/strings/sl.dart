@@ -6336,6 +6336,27 @@ final class SlovenianStrings extends Strings {
   @override
   String get statisticsNext => 'Naslednje obdobje';
   @override
+  String get homeTileActivity => 'Dejavnost';
+  @override
+  String get statisticsThisWeek => 'Ta teden';
+  @override
+  String get studyStatsRecorded => 'Kartice, ponovljene v zadnjih 14 dneh';
+  @override
+  String get statisticsGoals => 'Cilji';
+  @override
+  String get statisticsGoalsHint =>
+      'Prikazani na strani Statistika in na ploščici Dejavnost. Brez obvestil';
+  @override
+  String get statisticsGoalBooks => 'Knjig na leto';
+  @override
+  String get statisticsGoalMinutes => 'Minut branja na dan';
+  @override
+  String statisticsBooksIn(String year) => 'Knjige v letu $year';
+  @override
+  String get statisticsReadToday => 'Prebrano danes';
+  @override
+  String statisticsOf(String done, String goal) => '$done od $goal';
+  @override
   String get featureAboutStatistics =>
       'Opravljene naloge, dnevi v dnevniku, prebrane knjige ter čas in '
       'besede, ki jih dovolite šteti';

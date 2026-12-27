@@ -6328,6 +6328,27 @@ final class IcelandicStrings extends Strings {
   @override
   String get statisticsNext => 'Næsta tímabil';
   @override
+  String get homeTileActivity => 'Virkni';
+  @override
+  String get statisticsThisWeek => 'Þessi vika';
+  @override
+  String get studyStatsRecorded => 'Spjöld rifjuð upp síðustu 14 daga';
+  @override
+  String get statisticsGoals => 'Markmið';
+  @override
+  String get statisticsGoalsHint =>
+      'Sjást á síðunni Tölfræði og á reitnum Virkni. Engar tilkynningar';
+  @override
+  String get statisticsGoalBooks => 'Bækur á ári';
+  @override
+  String get statisticsGoalMinutes => 'Lestrarmínútur á dag';
+  @override
+  String statisticsBooksIn(String year) => 'Bækur árið $year';
+  @override
+  String get statisticsReadToday => 'Lesið í dag';
+  @override
+  String statisticsOf(String done, String goal) => '$done af $goal';
+  @override
   String get featureAboutStatistics =>
       'Lokin verkefni, dagbókardagar, loknar bækur, og tíminn og orðin '
       'sem þú leyfir því að telja';

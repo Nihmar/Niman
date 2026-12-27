@@ -3015,6 +3015,17 @@ final class AppStrings {
   static String get statisticsRecord => _s.statisticsRecord;
   static String get statisticsPrevious => _s.statisticsPrevious;
   static String get statisticsNext => _s.statisticsNext;
+  static String get homeTileActivity => _s.homeTileActivity;
+  static String get statisticsThisWeek => _s.statisticsThisWeek;
+  static String get studyStatsRecorded => _s.studyStatsRecorded;
+  static String get statisticsGoals => _s.statisticsGoals;
+  static String get statisticsGoalsHint => _s.statisticsGoalsHint;
+  static String get statisticsGoalBooks => _s.statisticsGoalBooks;
+  static String get statisticsGoalMinutes => _s.statisticsGoalMinutes;
+  static String statisticsBooksIn(String year) => _s.statisticsBooksIn(year);
+  static String get statisticsReadToday => _s.statisticsReadToday;
+  static String statisticsOf(String done, String goal) =>
+      _s.statisticsOf(done, goal);
   static String get featureAboutStatistics => _s.featureAboutStatistics;
   static String get featureOffStatistics => _s.featureOffStatistics;
   static String get settingsWordsStatistics => _s.settingsWordsStatistics;

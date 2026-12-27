@@ -6345,6 +6345,28 @@ final class BulgarianStrings extends Strings {
   @override
   String get statisticsNext => 'Следващ период';
   @override
+  String get homeTileActivity => 'Активност';
+  @override
+  String get statisticsThisWeek => 'Тази седмица';
+  @override
+  String get studyStatsRecorded => 'Карти, преговорени през последните 14 дни';
+  @override
+  String get statisticsGoals => 'Цели';
+  @override
+  String get statisticsGoalsHint =>
+      'Показват се на страницата „Статистика“ и в плочката „Активност“. Без '
+      'известия';
+  @override
+  String get statisticsGoalBooks => 'Книги за година';
+  @override
+  String get statisticsGoalMinutes => 'Минути четене на ден';
+  @override
+  String statisticsBooksIn(String year) => 'Книги през $year';
+  @override
+  String get statisticsReadToday => 'Четене днес';
+  @override
+  String statisticsOf(String done, String goal) => '$done от $goal';
+  @override
   String get featureAboutStatistics =>
       'Изпълнени задачи, дни в дневника, прочетени книги, както и '
       'времето и думите, които позволите да се броят';

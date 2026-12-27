@@ -578,6 +578,7 @@ final class ShellTabBodies {
     ),
     decks: () => study().decks,
     study: (paths, title) => study().studyPaths(context(), paths, title),
+    openStatistics: () => tabs.select(ShellTab.statistics),
   );
 
   /// Runs the Home's actions through the shell's own flows (#535).

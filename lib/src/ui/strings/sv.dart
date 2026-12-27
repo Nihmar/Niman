@@ -6345,6 +6345,27 @@ final class SwedishStrings extends Strings {
   @override
   String get statisticsNext => 'Nästa period';
   @override
+  String get homeTileActivity => 'Aktivitet';
+  @override
+  String get statisticsThisWeek => 'Den här veckan';
+  @override
+  String get studyStatsRecorded => 'Kort repeterade de senaste 14 dagarna';
+  @override
+  String get statisticsGoals => 'Mål';
+  @override
+  String get statisticsGoalsHint =>
+      'Visas på sidan Statistik och på rutan Aktivitet. Inga aviseringar';
+  @override
+  String get statisticsGoalBooks => 'Böcker på ett år';
+  @override
+  String get statisticsGoalMinutes => 'Läsminuter per dag';
+  @override
+  String statisticsBooksIn(String year) => 'Böcker $year';
+  @override
+  String get statisticsReadToday => 'Läst i dag';
+  @override
+  String statisticsOf(String done, String goal) => '$done av $goal';
+  @override
   String get featureAboutStatistics =>
       'Utförda uppgifter, dagboksdagar, utlästa böcker, och den tid '
       'och de ord du låter den räkna';

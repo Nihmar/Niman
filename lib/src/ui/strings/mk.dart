@@ -6362,6 +6362,28 @@ final class MacedonianStrings extends Strings {
   @override
   String get statisticsNext => 'Следен период';
   @override
+  String get homeTileActivity => 'Активност';
+  @override
+  String get statisticsThisWeek => 'Оваа недела';
+  @override
+  String get studyStatsRecorded => 'Картички повторени во последните 14 дена';
+  @override
+  String get statisticsGoals => 'Цели';
+  @override
+  String get statisticsGoalsHint =>
+      'Се прикажуваат на страницата Статистика и на плочката Активност. Без '
+      'известувања';
+  @override
+  String get statisticsGoalBooks => 'Книги во годината';
+  @override
+  String get statisticsGoalMinutes => 'Минути читање на ден';
+  @override
+  String statisticsBooksIn(String year) => 'Книги во $year';
+  @override
+  String get statisticsReadToday => 'Читање денес';
+  @override
+  String statisticsOf(String done, String goal) => '$done од $goal';
+  @override
   String get featureAboutStatistics =>
       'Завршени задачи, денови во дневникот, прочитани книги, и '
       'времето и зборовите што ќе дозволите да се бројат';

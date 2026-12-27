@@ -6238,6 +6238,27 @@ final class TurkishStrings extends Strings {
   @override
   String get statisticsNext => 'Sonraki dönem';
   @override
+  String get homeTileActivity => 'Etkinlik';
+  @override
+  String get statisticsThisWeek => 'Bu hafta';
+  @override
+  String get studyStatsRecorded => 'Son 14 günde tekrarlanan kartlar';
+  @override
+  String get statisticsGoals => 'Hedefler';
+  @override
+  String get statisticsGoalsHint =>
+      'İstatistikler sayfasında ve Etkinlik kutusunda görünür. Bildirim yok';
+  @override
+  String get statisticsGoalBooks => 'Yılda kitap';
+  @override
+  String get statisticsGoalMinutes => 'Günlük okuma dakikası';
+  @override
+  String statisticsBooksIn(String year) => '$year yılında kitaplar';
+  @override
+  String get statisticsReadToday => 'Bugün okunan';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
   String get featureAboutStatistics =>
       'Biten görevler, günlük yazılan günler, biten kitaplar ve '
       'saymasına izin verdiğiniz süre ve kelimeler';

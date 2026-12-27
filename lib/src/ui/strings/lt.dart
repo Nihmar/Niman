@@ -6384,6 +6384,28 @@ final class LithuanianStrings extends Strings {
   @override
   String get statisticsNext => 'Kitas laikotarpis';
   @override
+  String get homeTileActivity => 'Veikla';
+  @override
+  String get statisticsThisWeek => 'Ši savaitė';
+  @override
+  String get studyStatsRecorded =>
+      'Kortelės, kartotos per pastarąsias 14 dienų';
+  @override
+  String get statisticsGoals => 'Tikslai';
+  @override
+  String get statisticsGoalsHint =>
+      'Rodomi puslapyje „Statistika“ ir plytelėje „Veikla“. Be pranešimų';
+  @override
+  String get statisticsGoalBooks => 'Knygų per metus';
+  @override
+  String get statisticsGoalMinutes => 'Skaitymo minučių per dieną';
+  @override
+  String statisticsBooksIn(String year) => 'Knygos $year m.';
+  @override
+  String get statisticsReadToday => 'Šiandien skaityta';
+  @override
+  String statisticsOf(String done, String goal) => '$done iš $goal';
+  @override
   String get featureAboutStatistics =>
       'Atliktos užduotys, dienoraščio dienos, perskaitytos knygos ir '
       'laikas bei žodžiai, kuriuos leidžiate skaičiuoti';

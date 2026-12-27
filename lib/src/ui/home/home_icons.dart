@@ -81,6 +81,7 @@ IconData homeTileIcon(HomeTileKind kind) => switch (kind) {
   HomeTileKind.search => Icons.saved_search,
   HomeTileKind.study => Icons.style_outlined,
   HomeTileKind.continueReading => Icons.menu_book_outlined,
+  HomeTileKind.activity => Icons.bar_chart_outlined,
 };
 
 /// The name of a tile of [kind].
@@ -97,12 +98,17 @@ String homeTileName(HomeTileKind kind) => switch (kind) {
   HomeTileKind.search => AppStrings.homeTileSearch,
   HomeTileKind.study => AppStrings.tabStudy,
   HomeTileKind.continueReading => AppStrings.homeTileContinueReading,
+  HomeTileKind.activity => AppStrings.homeTileActivity,
 };
 
-/// [tile]'s title: a search tile's own name, else its kind's.
+/// [tile]'s title: a search tile's own name, else its kind's, and of what
+/// time for the week's activity.
 String homeTileTitle(HomeTile tile) {
   if (tile.kind == HomeTileKind.search && tile.title.isNotEmpty) {
     return tile.title;
   }
-  return homeTileName(tile.kind!);
+  final name = homeTileName(tile.kind!);
+  return tile.kind == HomeTileKind.activity
+      ? '$name · ${AppStrings.statisticsThisWeek}'
+      : name;
 }

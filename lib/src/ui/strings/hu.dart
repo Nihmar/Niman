@@ -6330,6 +6330,28 @@ final class HungarianStrings extends Strings {
   @override
   String get statisticsNext => 'Következő időszak';
   @override
+  String get homeTileActivity => 'Tevékenység';
+  @override
+  String get statisticsThisWeek => 'Ez a hét';
+  @override
+  String get studyStatsRecorded => 'Az elmúlt 14 napban átismételt kártyák';
+  @override
+  String get statisticsGoals => 'Célok';
+  @override
+  String get statisticsGoalsHint =>
+      'A Statisztika oldalon és a Tevékenység csempén látszanak. Nincs '
+      'értesítés';
+  @override
+  String get statisticsGoalBooks => 'Könyvek egy évben';
+  @override
+  String get statisticsGoalMinutes => 'Olvasási percek naponta';
+  @override
+  String statisticsBooksIn(String year) => 'Könyvek: $year';
+  @override
+  String get statisticsReadToday => 'Ma olvasva';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
   String get featureAboutStatistics =>
       'Elvégzett teendők, naplózott napok, befejezett könyvek, '
       'valamint az idő és a szavak, amelyeket engedsz számolni';

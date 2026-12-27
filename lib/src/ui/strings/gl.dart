@@ -6360,6 +6360,28 @@ final class GalicianStrings extends Strings {
   @override
   String get statisticsNext => 'Período seguinte';
   @override
+  String get homeTileActivity => 'Actividade';
+  @override
+  String get statisticsThisWeek => 'Esta semana';
+  @override
+  String get studyStatsRecorded => 'Tarxetas revisadas nos últimos 14 días';
+  @override
+  String get statisticsGoals => 'Obxectivos';
+  @override
+  String get statisticsGoalsHint =>
+      'Móstranse na páxina Estatísticas e no recadro Actividade. Sen '
+      'notificacións';
+  @override
+  String get statisticsGoalBooks => 'Libros nun ano';
+  @override
+  String get statisticsGoalMinutes => 'Minutos de lectura ao día';
+  @override
+  String statisticsBooksIn(String year) => 'Libros en $year';
+  @override
+  String get statisticsReadToday => 'Lido hoxe';
+  @override
+  String statisticsOf(String done, String goal) => '$done de $goal';
+  @override
   String get featureAboutStatistics =>
       'Tarefas feitas, días de diario, libros rematados, e o tempo e '
       'as palabras que lle deixes contar';

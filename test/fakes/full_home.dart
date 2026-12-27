@@ -1,12 +1,14 @@
 // A library with something in every Home tile (#535): notes, some pinned,
 // tasks with dates, events and a goal of today, tags, decks to study, a book
-// begun, actions of every length. What a tile looks like at a size is only
-// worth asking of a tile that is full.
+// begun, a week with something done, actions of every length. What a tile looks
+// like at a size is only worth asking of a tile that is full.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/activity/activity_choice.dart';
+import 'package:niman/src/activity/activity_totals.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/calendar/calendar_source.dart';
 import 'package:niman/src/home/home_action.dart';
@@ -22,6 +24,7 @@ import 'package:niman/src/todo/todo_source.dart';
 import 'package:path/path.dart' as p;
 
 import 'fake_calendar_source.dart';
+import 'fake_library_activity.dart';
 import 'fake_library_session.dart';
 import 'fake_sync_service.dart';
 import 'fake_tag_source.dart';
@@ -83,9 +86,22 @@ final class FullHome {
   }) async {
     final root = Directory.systemTemp.createTempSync('niman_full_home_');
     final sync = FakeSyncService();
+    final now = DateTime.now();
+    final activity = FakeLibraryActivity(
+      choice: const ActivityChoice().recording(
+        ActivityKind.values.toSet(),
+        now,
+      ),
+      recorded: {
+        DateTime(now.year, now.month, now.day): const ActivityTotals({
+          ActivityNumber.read: 190,
+        }),
+      },
+    );
     final session = FakeLibrarySession()
       ..syncService = sync
       ..libraryHome = layout
+      ..activity = activity
       ..tagSourceOverride = FakeTagSource(
         tags: {
           for (final (i, tag) in const [
@@ -203,6 +219,10 @@ final class FullHome {
         ..parent.createSync(recursive: true)
         ..writeAsStringSync(text);
     }
+    final day = _iso(DateTime.now());
+    File(p.join(root, 'done.txt')).writeAsStringSync(
+      [for (var i = 0; i < 9; i++) 'x $day $day Done thing $i\n'].join(),
+    );
     await tester.runAsync(() async {
       for (final (name, progress) in [
         ('The Count of Monte Cristo', 0.42),
@@ -236,6 +256,10 @@ final class FullHome {
             find.byKey(const Key('home-study-first')),
           ) &&
           shown(HomeTileKind.continueReading, find.text('Dune')) &&
+          shown(
+            HomeTileKind.activity,
+            find.byKey(const Key('home-activity-tasks')),
+          ) &&
           (find.byKey(const Key('home-journal-open')).evaluate().isNotEmpty ||
               shown(
                 HomeTileKind.journalToday,

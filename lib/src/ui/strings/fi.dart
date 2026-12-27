@@ -6352,6 +6352,27 @@ final class FinnishStrings extends Strings {
   @override
   String get statisticsNext => 'Seuraava jakso';
   @override
+  String get homeTileActivity => 'Toiminta';
+  @override
+  String get statisticsThisWeek => 'Tämä viikko';
+  @override
+  String get studyStatsRecorded => 'Viimeisen 14 päivän aikana kerratut kortit';
+  @override
+  String get statisticsGoals => 'Tavoitteet';
+  @override
+  String get statisticsGoalsHint =>
+      'Näkyvät Tilastot-sivulla ja Toiminta-ruudussa. Ei ilmoituksia';
+  @override
+  String get statisticsGoalBooks => 'Kirjoja vuodessa';
+  @override
+  String get statisticsGoalMinutes => 'Lukuminuutteja päivässä';
+  @override
+  String statisticsBooksIn(String year) => 'Kirjat vuonna $year';
+  @override
+  String get statisticsReadToday => 'Luettu tänään';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
   String get featureAboutStatistics =>
       'Tehdyt tehtävät, päiväkirjapäivät, luetut kirjat sekä aika ja '
       'sanat, jotka annat laskea';

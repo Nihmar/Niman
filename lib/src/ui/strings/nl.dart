@@ -6408,6 +6408,28 @@ final class DutchStrings extends Strings {
   @override
   String get statisticsNext => 'Volgende periode';
   @override
+  String get homeTileActivity => 'Activiteit';
+  @override
+  String get statisticsThisWeek => 'Deze week';
+  @override
+  String get studyStatsRecorded => 'Kaarten herhaald in de afgelopen 14 dagen';
+  @override
+  String get statisticsGoals => 'Doelen';
+  @override
+  String get statisticsGoalsHint =>
+      'Te zien op de pagina Statistieken en op de tegel Activiteit. Geen '
+      'meldingen';
+  @override
+  String get statisticsGoalBooks => 'Boeken per jaar';
+  @override
+  String get statisticsGoalMinutes => 'Leesminuten per dag';
+  @override
+  String statisticsBooksIn(String year) => 'Boeken in $year';
+  @override
+  String get statisticsReadToday => 'Vandaag gelezen';
+  @override
+  String statisticsOf(String done, String goal) => '$done van $goal';
+  @override
   String get featureAboutStatistics =>
       'Gedane taken, dagboekdagen, uitgelezen boeken, en de tijd en '
       'woorden die je laat tellen';

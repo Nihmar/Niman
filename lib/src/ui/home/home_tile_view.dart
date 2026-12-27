@@ -11,6 +11,7 @@ import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_icons.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
 import 'package:niman/src/ui/home/tiles/actions_tile.dart';
+import 'package:niman/src/ui/home/tiles/activity_tile.dart';
 import 'package:niman/src/ui/home/tiles/continue_reading_tile.dart';
 import 'package:niman/src/ui/home/tiles/events_today_tile.dart';
 import 'package:niman/src/ui/home/tiles/journal_calendar_tile.dart';
@@ -101,5 +102,6 @@ final class HomeTileView extends StatelessWidget {
       host: host,
       revision: revision,
     ),
+    HomeTileKind.activity => ActivityTile(host: host, revision: revision),
   };
 }

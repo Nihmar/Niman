@@ -6244,6 +6244,27 @@ final class EstonianStrings extends Strings {
   @override
   String get statisticsNext => 'Järgmine periood';
   @override
+  String get homeTileActivity => 'Tegevus';
+  @override
+  String get statisticsThisWeek => 'See nädal';
+  @override
+  String get studyStatsRecorded => 'Viimase 14 päeva jooksul korratud kaardid';
+  @override
+  String get statisticsGoals => 'Eesmärgid';
+  @override
+  String get statisticsGoalsHint =>
+      'Näidatakse lehel Statistika ja paanil Tegevus. Teavitusi pole';
+  @override
+  String get statisticsGoalBooks => 'Raamatuid aastas';
+  @override
+  String get statisticsGoalMinutes => 'Lugemisminuteid päevas';
+  @override
+  String statisticsBooksIn(String year) => 'Raamatud aastal $year';
+  @override
+  String get statisticsReadToday => 'Täna loetud';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
   String get featureAboutStatistics =>
       'Tehtud ülesanded, päevikupäevad, läbi loetud raamatud ning aeg '
       'ja sõnad, mida lubad loendada';

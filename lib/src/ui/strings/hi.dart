@@ -6230,6 +6230,27 @@ final class HindiStrings extends Strings {
   @override
   String get statisticsNext => 'अगली अवधि';
   @override
+  String get homeTileActivity => 'गतिविधि';
+  @override
+  String get statisticsThisWeek => 'इस सप्ताह';
+  @override
+  String get studyStatsRecorded => 'पिछले 14 दिनों में दोहराए गए कार्ड';
+  @override
+  String get statisticsGoals => 'लक्ष्य';
+  @override
+  String get statisticsGoalsHint =>
+      'आँकड़े पृष्ठ और गतिविधि टाइल पर दिखते हैं। कोई सूचना नहीं';
+  @override
+  String get statisticsGoalBooks => 'साल में किताबें';
+  @override
+  String get statisticsGoalMinutes => 'प्रतिदिन पढ़ने के मिनट';
+  @override
+  String statisticsBooksIn(String year) => '$year में किताबें';
+  @override
+  String get statisticsReadToday => 'आज पढ़ा';
+  @override
+  String statisticsOf(String done, String goal) => '$goal में से $done';
+  @override
   String get featureAboutStatistics =>
       'पूरे किए कार्य, डायरी के दिन, पूरी की गई किताबें, और वह समय और '
       'शब्द जिन्हें आप गिनने दें';

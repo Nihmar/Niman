@@ -6314,6 +6314,27 @@ final class CzechStrings extends Strings {
   @override
   String get statisticsNext => 'Další období';
   @override
+  String get homeTileActivity => 'Aktivita';
+  @override
+  String get statisticsThisWeek => 'Tento týden';
+  @override
+  String get studyStatsRecorded => 'Karty opakované za posledních 14 dní';
+  @override
+  String get statisticsGoals => 'Cíle';
+  @override
+  String get statisticsGoalsHint =>
+      'Zobrazují se na stránce Statistiky a na dlaždici Aktivita. Bez oznámení';
+  @override
+  String get statisticsGoalBooks => 'Knih za rok';
+  @override
+  String get statisticsGoalMinutes => 'Minut čtení denně';
+  @override
+  String statisticsBooksIn(String year) => 'Knihy v roce $year';
+  @override
+  String get statisticsReadToday => 'Čtení dnes';
+  @override
+  String statisticsOf(String done, String goal) => '$done z $goal';
+  @override
   String get featureAboutStatistics =>
       'Splněné úkoly, dny v deníku, dočtené knihy a čas a slova, která '
       'necháte počítat';

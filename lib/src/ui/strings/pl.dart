@@ -6442,6 +6442,27 @@ final class PolishStrings extends Strings {
   @override
   String get statisticsNext => 'Następny okres';
   @override
+  String get homeTileActivity => 'Aktywność';
+  @override
+  String get statisticsThisWeek => 'Ten tydzień';
+  @override
+  String get studyStatsRecorded => 'Fiszki powtórzone w ciągu ostatnich 14 dni';
+  @override
+  String get statisticsGoals => 'Cele';
+  @override
+  String get statisticsGoalsHint =>
+      'Widoczne na stronie Statystyki i na kafelku Aktywność. Bez powiadomień';
+  @override
+  String get statisticsGoalBooks => 'Książek w roku';
+  @override
+  String get statisticsGoalMinutes => 'Minut czytania dziennie';
+  @override
+  String statisticsBooksIn(String year) => 'Książki w $year';
+  @override
+  String get statisticsReadToday => 'Czytanie dzisiaj';
+  @override
+  String statisticsOf(String done, String goal) => '$done z $goal';
+  @override
   String get featureAboutStatistics =>
       'Wykonane zadania, dni w dzienniku, przeczytane książki oraz '
       'czas i słowa, na których liczenie pozwolisz';

@@ -6394,6 +6394,28 @@ final class BasqueStrings extends Strings {
   @override
   String get statisticsNext => 'Hurrengo aldia';
   @override
+  String get homeTileActivity => 'Jarduera';
+  @override
+  String get statisticsThisWeek => 'Aste hau';
+  @override
+  String get studyStatsRecorded => 'Azken 14 egunetan errepasatutako txartelak';
+  @override
+  String get statisticsGoals => 'Helburuak';
+  @override
+  String get statisticsGoalsHint =>
+      'Estatistikak orrian eta Jarduera laukian ikusten dira. Jakinarazpenik '
+      'gabe';
+  @override
+  String get statisticsGoalBooks => 'Liburuak urtean';
+  @override
+  String get statisticsGoalMinutes => 'Irakurketa-minutuak egunean';
+  @override
+  String statisticsBooksIn(String year) => 'Liburuak $year urtean';
+  @override
+  String get statisticsReadToday => 'Gaur irakurrita';
+  @override
+  String statisticsOf(String done, String goal) => '$done / $goal';
+  @override
   String get featureAboutStatistics =>
       'Egindako zereginak, egunkariko egunak, amaitutako liburuak, eta '
       'zenbatzen uzten dituzun denbora eta hitzak';

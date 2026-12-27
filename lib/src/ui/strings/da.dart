@@ -6285,6 +6285,27 @@ final class DanishStrings extends Strings {
   @override
   String get statisticsNext => 'Næste periode';
   @override
+  String get homeTileActivity => 'Aktivitet';
+  @override
+  String get statisticsThisWeek => 'Denne uge';
+  @override
+  String get studyStatsRecorded => 'Kort repeteret de seneste 14 dage';
+  @override
+  String get statisticsGoals => 'Mål';
+  @override
+  String get statisticsGoalsHint =>
+      'Vises på siden Statistik og på feltet Aktivitet. Ingen notifikationer';
+  @override
+  String get statisticsGoalBooks => 'Bøger på et år';
+  @override
+  String get statisticsGoalMinutes => 'Minutters læsning om dagen';
+  @override
+  String statisticsBooksIn(String year) => 'Bøger i $year';
+  @override
+  String get statisticsReadToday => 'Læst i dag';
+  @override
+  String statisticsOf(String done, String goal) => '$done af $goal';
+  @override
   String get featureAboutStatistics =>
       'Udførte opgaver, dagbogsdage, færdiglæste bøger samt den tid og '
       'de ord, du lader den tælle';

@@ -1,7 +1,8 @@
 # Personal statistics (#1570)
 
 The plan, written before the code (2026-12-23), and what of it is built: the
-first phase (#1576), whose choices are under [As built](#as-built). The screens
+three phases (#1576, #1577, #1578), whose choices are under
+[As built](#as-built). The screens
 are in [docs/design/statistics](../design/statistics/README.md).
 
 ## What the files already say
@@ -134,12 +135,43 @@ in Notes only.
 typing. Words typed while a huge note is still being counted the first time are
 not. A crash loses what was not written, ten minutes at most.
 
+### The tile, and Study's days (#1577)
+
+2026-12-27.
+
+- The tile is **offered, not placed**: the Home a library starts with stays as it
+  is, as for Study's tile. Its title says of what time it is (*Activity · This
+  week*), so that a tile one row high is numbers only.
+- It shows the tasks, the reading and the journal days, whichever are on; with
+  none of the three, the first of what else is counted; with nothing counted,
+  the page's question, which a tap opens.
+- The time read moves no note, so the Home counts the tile again each time it is
+  come back to, when a task changes, and when a sync brings the record.
+- **Study** takes a day from the record when the record says more than the
+  review state: a day on which recording was turned on halfway, or that another
+  device did not record, stays the lower bound it was. The caption says *Cards
+  reviewed* once a day shown is from the record.
+
+### Goals (#1578)
+
+2026-12-27.
+
+- `activityGoals` in `settings.json`: `{"books": 20, "minutes": 30}`, each absent
+  until set. The library's, so they sync; a sync that finds both changed takes
+  the newer, whole.
+- Set in Settings → Statistics and from the page (the flag), from a list of
+  numbers; one written in the file by hand keeps its place in it.
+- **Books** counts the year of the page shown, and is on the year alone;
+  **minutes** is today's, on a stretch that holds today. A goal whose feature is
+  off, or whose number is not recorded, is not drawn, and its row says why.
+- Past the goal the bar is full and the numbers go on. Nothing else marks it.
+
 ## Phases
 
 | Issue | What |
 |---|---|
 | #1576 | The record, the question and the page — built |
-| #1577 | The Activity tile of the Home; Study's days from the record |
-| #1578 | Optional goals: books a year, minutes a day |
+| #1577 | The Activity tile of the Home; Study's days from the record — built |
+| #1578 | Optional goals: books a year, minutes a day — built |
 
 Left out: notifications, streaks to keep, comparisons with others.

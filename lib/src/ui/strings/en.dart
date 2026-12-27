@@ -6240,6 +6240,27 @@ final class EnglishStrings extends Strings {
   @override
   String get statisticsNext => 'Next period';
   @override
+  String get homeTileActivity => 'Activity';
+  @override
+  String get statisticsThisWeek => 'This week';
+  @override
+  String get studyStatsRecorded => 'Cards reviewed in the past 14 days';
+  @override
+  String get statisticsGoals => 'Goals';
+  @override
+  String get statisticsGoalsHint =>
+      'Shown on the Statistics page and on the Activity tile. No notifications';
+  @override
+  String get statisticsGoalBooks => 'Books in a year';
+  @override
+  String get statisticsGoalMinutes => 'Minutes read a day';
+  @override
+  String statisticsBooksIn(String year) => 'Books in $year';
+  @override
+  String get statisticsReadToday => 'Read today';
+  @override
+  String statisticsOf(String done, String goal) => '$done of $goal';
+  @override
   String get featureAboutStatistics =>
       'Tasks done, journal days, books finished, and the time and '
       'words you let it count';

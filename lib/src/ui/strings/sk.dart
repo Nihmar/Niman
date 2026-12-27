@@ -6339,6 +6339,27 @@ final class SlovakStrings extends Strings {
   @override
   String get statisticsNext => 'Ďalšie obdobie';
   @override
+  String get homeTileActivity => 'Aktivita';
+  @override
+  String get statisticsThisWeek => 'Tento týždeň';
+  @override
+  String get studyStatsRecorded => 'Karty opakované za posledných 14 dní';
+  @override
+  String get statisticsGoals => 'Ciele';
+  @override
+  String get statisticsGoalsHint =>
+      'Zobrazujú sa na stránke Štatistiky a na dlaždici Aktivita. Bez oznámení';
+  @override
+  String get statisticsGoalBooks => 'Kníh za rok';
+  @override
+  String get statisticsGoalMinutes => 'Minút čítania denne';
+  @override
+  String statisticsBooksIn(String year) => 'Knihy v roku $year';
+  @override
+  String get statisticsReadToday => 'Čítanie dnes';
+  @override
+  String statisticsOf(String done, String goal) => '$done z $goal';
+  @override
   String get featureAboutStatistics =>
       'Splnené úlohy, dni v denníku, dočítané knihy a čas a slová, '
       'ktoré necháte počítať';
