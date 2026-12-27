@@ -1,6 +1,7 @@
 // A PDF's contents beside its pages, over a PDF pdfium lays out: the entry
 // of the page read marked, followed as the pages move, and the page kept as
 // the panel comes and goes; and a PDF's bookmarks (#1574), listed with them.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -145,6 +146,15 @@ void main() {
         return false;
       }
     });
+    // Nor before the place it was left at is written down: the writes of a
+    // library run in turn, so one that changes nothing ends after it.
+    var written = false;
+    unawaited(
+      ReadingPositions(dir.path)
+          .removed(const ['none'])
+          .then((_) => written = true),
+    );
+    await until(tester, () => written);
   }
 
   testWidgets('marks the page read, goes to a pick, and keeps the page', (
