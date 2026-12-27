@@ -220,10 +220,10 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
 
   /// From how many lines on a note is scanned in the background.
   ///
-  /// Below it the scan costs a frame or less (35 ms for 50 000 lines) and
-  /// is done in place, so the first frame already has the blocks.
+  /// Below it the scan is done in place, so the first frame already has the
+  /// blocks.
   @visibleForTesting
-  static int backgroundLines = 50000;
+  static int backgroundLines = backgroundScanLines;
 
   /// How many lines of a note scanned in the background are drawn while it
   /// is: a phone's screens of them, in a few milliseconds of scan

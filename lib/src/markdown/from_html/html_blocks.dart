@@ -171,8 +171,11 @@ final class HtmlBlocks {
   /// Records the ids of the elements inside [element], which a link may
   /// point at, at the line the block starts on.
   void _anchorsWithin(Element element, MarkdownBlocks out) {
-    for (final inner in element.querySelectorAll('[id]')) {
-      out.anchor(inner.id);
+    // Walked, not asked with a selector, which is parsed at each paragraph.
+    for (final inner in element.nodes) {
+      if (inner is! Element) continue;
+      if (inner.attributes['id'] case final id?) out.anchor(id);
+      _anchorsWithin(inner, out);
     }
   }
 

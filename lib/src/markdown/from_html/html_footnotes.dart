@@ -144,10 +144,14 @@ final class HtmlFootnotes {
   }
 
   static Iterable<String> _roles(Element element) =>
-      (element.attributes['role'] ?? '').split(_blank);
+      _words(element.attributes['role']);
 
   static Iterable<String> _types(Element element) =>
-      (element.attributes['epub:type'] ?? '').split(_blank);
+      _words(element.attributes['epub:type']);
+
+  /// The words of an attribute, which most elements do not have.
+  static List<String> _words(String? value) =>
+      value == null ? const [] : value.split(_blank);
 
   static final RegExp _blank = RegExp(r'\s+');
 

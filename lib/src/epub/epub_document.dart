@@ -23,6 +23,8 @@ import 'package:niman/src/epub/epub_book_text.dart';
 import 'package:niman/src/epub/epub_document_cache.dart';
 import 'package:niman/src/epub/epub_picture_cache.dart';
 import 'package:niman/src/epub/epub_progress.dart';
+import 'package:niman/src/markdown/background_scan.dart';
+import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:path/path.dart' as p;
 
@@ -187,28 +189,56 @@ final class EpubDocument {
   }
 }
 
+/// A book ready to be drawn: its text cut in lines, and its blocks and
+/// definitions — null for a book so long that the read view draws its top
+/// while the rest is scanned ([backgroundScanLines]).
+typedef EpubReading = ({
+  EpubDocument document,
+  SourceBuffer buffer,
+  DocumentScan? scan,
+});
+
 /// Reads the EPUB at [path] on an isolate, its pictures extracted to a
 /// folder of [cacheDir] of that book's own ([pictureDirOf]), where the
 /// converted book is kept too (#1481): opened again, unchanged, it is read
 /// from there.
 ///
-/// Top-level for `Isolate.run`: it carries the two paths. The file is
-/// stat'ed there too, not on the UI isolate.
-Future<EpubDocument> openEpub(String path, String cacheDir) => Isolate.run(() {
-  final dir = pictureDirOf(path, cacheDir);
-  // A book converted before, unchanged since, is not read again (#1481).
-  final document = readCachedEpub(dir) ?? _readAndKeep(path, dir);
-  // The cache is kept within its bound after each book (#1311), the
-  // folder of this one never among those taken.
-  pruneEpubCache(cacheDir, keep: dir);
-  return document;
-});
+/// What the read view needs of the text is made there too, so the UI isolate
+/// is left with drawing it. The file is stat'ed there as well.
+///
+/// Top-level for `Isolate.run`: it carries the two paths.
+Future<EpubReading> openEpub(String path, String cacheDir) =>
+    Isolate.run(() async {
+      final dir = pictureDirOf(path, cacheDir);
+      // A book converted before, unchanged since, is not read again (#1481).
+      final document = readCachedEpub(dir) ?? await _readAndKeep(path, dir);
+      // The cache is kept within its bound after each book (#1311), the
+      // folder of this one never among those taken.
+      pruneEpubCache(cacheDir, keep: dir);
+      final buffer = SourceBuffer.fromText(document.markdown);
+      return (
+        document: document,
+        buffer: buffer,
+        scan: buffer.lineCount < backgroundScanLines
+            ? DocumentScan.of(buffer)
+            : null,
+      );
+    });
 
 /// Reads the EPUB at [path] and keeps what was read in [dir] (#1481).
-EpubDocument _readAndKeep(String path, String dir) {
-  final document = readEpub(path, dir);
-  writeCachedEpub(dir, document);
-  return document;
+///
+/// The first time a book is opened is the one its conversion is waited for,
+/// so its chapters are converted several at a time ([parseEpubParallel]).
+Future<EpubDocument> _readAndKeep(String path, String dir) async {
+  final input = InputFileStream(path);
+  try {
+    final book = await parseEpubParallel(path, EpubArchive.open(input));
+    final document = _documentOf(book, path, dir, pictures: true);
+    writeCachedEpub(dir, document);
+    return document;
+  } finally {
+    input.closeSync();
+  }
 }
 
 /// The folder of [cacheDir] the pictures of the EPUB at [path] go to: named
@@ -233,37 +263,48 @@ EpubDocument readEpub(String path, String pictureDir, {bool pictures = true}) {
   final input = InputFileStream(path);
   try {
     final book = parseEpub(EpubArchive.open(input));
-    // The one join of the chapters, the conversion's own: a contents entry
-    // or a link on a page with no text opens at the next chapter's line.
-    final text = epubBookText(book);
-    final markdown = text.markdown;
-    return EpubDocument(
-      title: book.info.title ?? p.basenameWithoutExtension(path),
-      markdown: markdown,
-      lineCount: text.lines.length,
-      contents: [
-        for (final entry in book.contents)
-          if (text.lineOf(entry.file, entry.fragment) case final line?)
-            (title: entry.title, line: line, depth: entry.depth),
-      ],
-      pictures: pictures ? _extract(book, pictureDir) : const {},
-      links: [
-        for (final target in book.links)
-          text.lineOf(target.file, target.fragment),
-      ],
-      chapters: [
-        for (final MapEntry(key: file, value: line) in text.starts.entries)
-          (file: file, line: line),
-      ],
-      counts: EpubCounts.of(markdown),
-      language: switch (book.info.language?.trim()) {
-        final tag? when tag.isNotEmpty => tag,
-        _ => null,
-      },
-    );
+    return _documentOf(book, path, pictureDir, pictures: pictures);
   } finally {
     input.closeSync();
   }
+}
+
+/// The document of [book], read from [path], its pictures — when [pictures]
+/// are asked for — extracted to [pictureDir].
+EpubDocument _documentOf(
+  EpubBook book,
+  String path,
+  String pictureDir, {
+  required bool pictures,
+}) {
+  // The one join of the chapters, the conversion's own: a contents entry
+  // or a link on a page with no text opens at the next chapter's line.
+  final text = epubBookText(book);
+  final markdown = text.markdown;
+  return EpubDocument(
+    title: book.info.title ?? p.basenameWithoutExtension(path),
+    markdown: markdown,
+    lineCount: text.lines.length,
+    contents: [
+      for (final entry in book.contents)
+        if (text.lineOf(entry.file, entry.fragment) case final line?)
+          (title: entry.title, line: line, depth: entry.depth),
+    ],
+    pictures: pictures ? _extract(book, pictureDir) : const {},
+    links: [
+      for (final target in book.links)
+        text.lineOf(target.file, target.fragment),
+    ],
+    chapters: [
+      for (final MapEntry(key: file, value: line) in text.starts.entries)
+        (file: file, line: line),
+    ],
+    counts: EpubCounts.of(markdown),
+    language: switch (book.info.language?.trim()) {
+      final tag? when tag.isNotEmpty => tag,
+      _ => null,
+    },
+  );
 }
 
 /// Writes the book's pictures under [dir], each once: a book opened again

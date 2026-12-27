@@ -65,9 +65,9 @@ void main() {
 
   test('a book opened a second time is the one the first read', () async {
     final file = book();
-    final first = await openEpub(file.path, cache);
+    final first = (await openEpub(file.path, cache)).document;
     expect(File(p.join(folderOf(file), epubDocumentFile)).existsSync(), isTrue);
-    final second = await openEpub(file.path, cache);
+    final second = (await openEpub(file.path, cache)).document;
     expectSame(first, second);
     expect(second.pictures.values.single, endsWith('0.png'));
     expect(File(second.pictures.values.single).readAsBytesSync(), _png);
@@ -75,7 +75,7 @@ void main() {
 
   test('the second open does not read the zip', () async {
     final file = book();
-    final first = await openEpub(file.path, cache);
+    final first = (await openEpub(file.path, cache)).document;
     // Same size, same time, nothing a book can be told apart by but its
     // bytes: it opens from the cache, as the zip is no longer a book.
     final stamp = file.lastModifiedSync();
@@ -83,16 +83,16 @@ void main() {
     file
       ..writeAsBytesSync(List.filled(length, 0))
       ..setLastModifiedSync(stamp);
-    final second = await openEpub(file.path, cache);
+    final second = (await openEpub(file.path, cache)).document;
     expectSame(first, second);
   });
 
   test('a book changed is converted again', () async {
     final file = book();
-    final first = await openEpub(file.path, cache);
+    final first = (await openEpub(file.path, cache)).document;
     final before = folderOf(file);
     book(text: 'It begins again, and goes on.');
-    final second = await openEpub(file.path, cache);
+    final second = (await openEpub(file.path, cache)).document;
     expect(first.markdown, contains('It begins.'));
     expect(second.markdown, contains('It begins again, and goes on.'));
     // Another size, another folder: nothing of the old one is read.
@@ -102,17 +102,17 @@ void main() {
   test('a cache that does not read, or is another version, is converted '
       'again and written anew', () async {
     final file = book();
-    final first = await openEpub(file.path, cache);
+    final first = (await openEpub(file.path, cache)).document;
     final kept = File(p.join(folderOf(file), epubDocumentFile))
       ..writeAsStringSync('{"version": 1, "markdown": ');
-    expectSame(first, await openEpub(file.path, cache));
+    expectSame(first, (await openEpub(file.path, cache)).document);
     expect(jsonDecode(kept.readAsStringSync()), isA<Map<String, Object?>>());
 
     final other = jsonDecode(kept.readAsStringSync()) as Map<String, Object?>
       ..['version'] = epubConversionVersion + 1
       ..['markdown'] = 'from another conversion';
     kept.writeAsStringSync(jsonEncode(other));
-    final again = await openEpub(file.path, cache);
+    final again = (await openEpub(file.path, cache)).document;
     expectSame(first, again);
     expect(
       (jsonDecode(kept.readAsStringSync()) as Map)['version'],
@@ -122,9 +122,9 @@ void main() {
 
   test('a picture gone from the folder is extracted again', () async {
     final file = book();
-    final first = await openEpub(file.path, cache);
+    final first = (await openEpub(file.path, cache)).document;
     File(first.pictures.values.single).deleteSync();
-    final second = await openEpub(file.path, cache);
+    final second = (await openEpub(file.path, cache)).document;
     expectSame(first, second);
     expect(File(second.pictures.values.single).existsSync(), isTrue);
   });
@@ -134,9 +134,9 @@ void main() {
       p.join(dir.path, 'plain.epub'),
       chapters: const [(path: 'one.xhtml', body: '<p>Only words.</p>')],
     );
-    final first = await openEpub(file.path, cache);
+    final first = (await openEpub(file.path, cache)).document;
     expect(File(p.join(folderOf(file), epubDocumentFile)).existsSync(), isTrue);
-    expectSame(first, await openEpub(file.path, cache));
+    expectSame(first, (await openEpub(file.path, cache)).document);
   });
 
   test('what a book converts to: change it, and raise epubConversionVersion '

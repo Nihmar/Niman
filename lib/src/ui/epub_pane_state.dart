@@ -60,8 +60,8 @@ final class EpubPaneState extends State<EpubPane> {
 
   /// The book, once read.
   EpubDocument? get document => _document;
-  EpubDocument? _document;
-  SourceBuffer? _buffer;
+  EpubDocument? get _document => _opened?.document;
+  EpubReading? _opened;
 
   /// How far it has been read (#1275): the book's measure, counted once,
   /// and where the reader is in it, followed as it scrolls.
@@ -288,8 +288,7 @@ final class EpubPaneState extends State<EpubPane> {
     }
     _reading.flush();
     // The build that follows shows the spinner until the new book is read.
-    _document = null;
-    _buffer = null;
+    _opened = null;
     _edit.reset();
     _dropProgress();
     _dropAloud();
@@ -345,16 +344,16 @@ final class EpubPaneState extends State<EpubPane> {
     final reading = _reading = widget.readingTracker();
     try {
       final left = reading.read();
-      final document = await openEpub(widget.path, await widget.cacheDir());
+      final read = await openEpub(widget.path, await widget.cacheDir());
+      final document = read.document;
       final saved = switch (await left) {
         final EpubLocation location => location,
         _ => null,
       };
       if (!mounted || open != _opens) return;
       setState(() {
-        _document = document;
+        _opened = read;
         _edit.attach(document);
-        _buffer = SourceBuffer.fromText(document.markdown);
         _dropProgress();
         final progress = _progress = document.progress();
         _here = ValueNotifier(epubProgressHere(document, progress, null));
@@ -626,7 +625,7 @@ final class EpubPaneState extends State<EpubPane> {
 
   Widget _pane(BuildContext context) {
     final document = _document;
-    final buffer = _buffer;
+    final buffer = _opened?.buffer;
     final look = EpubLooks.look;
     final status = _withStatus
         ? EpubStatusLine(clock: look.showClock, battery: look.showBattery)
@@ -731,6 +730,8 @@ final class EpubPaneState extends State<EpubPane> {
         column: widget.column,
         onTapLink: (text, href) =>
             followEpubLink(context, _document, href, jumpToLine: _goTo),
+        knownScan: (asked) =>
+            identical(asked, _opened?.buffer) ? _opened?.scan : null,
         embedResolver: (target) async => document.pictures[target],
         // A paragraph links, and annotates, only in a library.
         selectionActions: _selectionActions(),

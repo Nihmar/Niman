@@ -114,6 +114,9 @@ final class EpubArchive {
   /// Whether the zip holds [path].
   bool has(String path) => _archive.findFile(path) != null;
 
+  /// The bytes [path] says it expands to; 0 when the zip does not hold it.
+  int sizeOf(String path) => _archive.findFile(path)?.size ?? 0;
+
   /// The bytes of [path], or null when the zip does not hold it. Throws
   /// [EpubRefused] when reading it would pass the budget, or [limit] when
   /// that is given.
