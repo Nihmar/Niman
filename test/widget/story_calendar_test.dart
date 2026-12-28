@@ -337,6 +337,9 @@ void main() {
     testWidgets('a month taken out moves the ones after it', (tester) async {
       await boot(tester, 'Tides', size: const Size(1200, 900));
       await tap(tester, 'story-month-menu-0');
+      bool can(String name) =>
+          tester.widget<PopupMenuItem<Object?>>(key(name)).enabled;
+      expect((can('story-month-up'), can('story-month-down')), (false, true));
       await tap(tester, 'story-month-delete');
       await tap(tester, 'story-dates-move');
       expect(await read('Arrival'), contains('when: 12-01-20 08:00\n'));
