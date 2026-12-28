@@ -93,6 +93,16 @@ void main() {
     expect(key('project-row-Projects/Orsa/Manuscript.md'), findsOneWidget);
     expect(key('project-row-Projects/Orsa/Scenes'), findsOneWidget);
 
+    // A second project note is no project, and is here to be put right.
+    await controller.createNote(
+      parentPath: 'Projects/Orsa',
+      name: 'Copy',
+      content: '---\ntype: project\n---\n',
+    );
+    await settle(tester);
+    expect(key('project-row-Projects/Orsa/Copy.md'), findsOneWidget);
+    expect(key('project-row-Projects/Orsa/Orsa.md'), findsNothing);
+
     // A new character, from the bar, named as it was typed.
     await tap(tester, 'project-bar-Projects/Orsa/Characters');
     await tester.enterText(key('project-note-filter'), 'Ilde');
