@@ -8861,4 +8861,155 @@ final class CzechStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Nepodařilo se vrátit: $count';
   @override
   String attachmentsUnread(int count) => 'Nelze přečíst: $count';
+
+  @override
+  String get renameRulesTitle => 'Přejmenovat podle pravidel';
+
+  @override
+  String get renameRulesHint => 'Pravidla se použijí shora dolů.';
+
+  @override
+  String get renameRulesRecipe => 'Recept';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Datum na začátku';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Očíslovat popořadě';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autor na začátku';
+
+  @override
+  String get renameRulesRecipeNone => 'Žádná pravidla';
+
+  @override
+  String get renameRulesRecipeSave => 'Uložit jako recept';
+
+  @override
+  String get renameRulesRecipeDelete => 'Smazat recept';
+
+  @override
+  String get renameRulesRuleClean => 'Vyčistit';
+
+  @override
+  String get renameRulesRuleDate => 'Datum';
+
+  @override
+  String get renameRulesRuleCase => 'Velká písmena';
+
+  @override
+  String get renameRulesRuleNumber => 'Číslování';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Podtržítka na mezery';
+
+  @override
+  String get renameRulesCleanSpaces => 'Přebytečné mezery';
+
+  @override
+  String get renameRulesCleanCopies => '„(1)“ u kopií';
+
+  @override
+  String get renameRulesCleanAccents => 'Diakritika';
+
+  @override
+  String get renameRulesDateFormat => 'Zapsat takto';
+
+  @override
+  String get renameRulesDateNone => 'Odstranit';
+
+  @override
+  String get renameRulesPlace => 'Kde';
+
+  @override
+  String get renameRulesPlaceStart => 'Na začátku';
+
+  @override
+  String get renameRulesPlaceEnd => 'Na konci';
+
+  @override
+  String get renameRulesPlaceStay => 'Kde je';
+
+  @override
+  String get renameRulesCaseSentence => 'První písmeno velké';
+
+  @override
+  String get renameRulesCaseTitle => 'Každé Slovo Velkým';
+
+  @override
+  String get renameRulesCaseLower => 'vše malými';
+
+  @override
+  String get renameRulesCaseUpper => 'VŠE VELKÝMI';
+
+  @override
+  String get renameRulesFindBroken => 'Výraz není úplný: pravidlo čeká.';
+
+  @override
+  String get renameRulesTooSlow => 'Výraz trvá příliš dlouho: změňte ho.';
+
+  @override
+  String get renameRulesNumberFrom => 'Začít od';
+
+  @override
+  String get renameRulesNumberDigits => 'Číslice';
+
+  @override
+  String get renameRulesTwins => 'Kdyby dva soubory měly stejný název';
+
+  @override
+  String get renameRulesTwinsNumber => 'Přidat 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Nechat starý název';
+
+  @override
+  String get renameRulesTwinNumbered => 'Název obsazen: očíslováno';
+
+  @override
+  String get renameRulesTwinLeft => 'Název obsazen: beze změny';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Odkazy, které se upraví: $count';
+
+  @override
+  String get renameRulesNothing => 'Žádný název se nemění';
+
+  @override
+  String renameRulesDone(int count) => 'Přejmenováno: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Vrátit vše';
+
+  @override
+  String get renameRulesUndone => 'Názvy jsou zase jako předtím.';
+
+  @override
+  String get renameRulesRules => 'Pravidla';
+
+  @override
+  String get renameRulesExample => 'Podle příkladu';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Napište jeden název, jak ho chcete: Niman najde pravidla, která '
+      'ho dají.';
+
+  @override
+  String get renameRulesExampleAnother => 'Další příklad';
+
+  @override
+  String get renameRulesExampleFound => 'Nalezená pravidla';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Žádné pravidlo tento název nedá: platí jen pro tento soubor.';
+
+  @override
+  String get renameRulesExampleEdit => 'Upravit pravidla';
+
+  @override
+  String get renameRulesEmpty =>
+      'Žádné pravidlo: vyberte recept, nebo pravidlo přidejte.';
 }

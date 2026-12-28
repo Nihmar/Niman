@@ -8908,4 +8908,155 @@ final class AlbanianStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Nuk u rikthyen: $count';
   @override
   String attachmentsUnread(int count) => 'Nuk u lexuan: $count';
+
+  @override
+  String get renameRulesTitle => 'Riemërto me rregulla';
+
+  @override
+  String get renameRulesHint => 'Rregullat zbatohen nga lart poshtë.';
+
+  @override
+  String get renameRulesRecipe => 'Recetë';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Data në fillim';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Numëruar me radhë';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autori në fillim';
+
+  @override
+  String get renameRulesRecipeNone => 'Pa rregulla';
+
+  @override
+  String get renameRulesRecipeSave => 'Ruaj si recetë';
+
+  @override
+  String get renameRulesRecipeDelete => 'Fshi recetën';
+
+  @override
+  String get renameRulesRuleClean => 'Pastro';
+
+  @override
+  String get renameRulesRuleDate => 'Data';
+
+  @override
+  String get renameRulesRuleCase => 'Shkronja të mëdha';
+
+  @override
+  String get renameRulesRuleNumber => 'Numërimi';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Nënvizat në hapësira';
+
+  @override
+  String get renameRulesCleanSpaces => 'Hapësira të tepërta';
+
+  @override
+  String get renameRulesCleanCopies => '“(1)” e kopjeve';
+
+  @override
+  String get renameRulesCleanAccents => 'Theksat';
+
+  @override
+  String get renameRulesDateFormat => 'Shkruaje kështu';
+
+  @override
+  String get renameRulesDateNone => 'Hiqe';
+
+  @override
+  String get renameRulesPlace => 'Ku';
+
+  @override
+  String get renameRulesPlaceStart => 'Në fillim';
+
+  @override
+  String get renameRulesPlaceEnd => 'Në fund';
+
+  @override
+  String get renameRulesPlaceStay => 'Aty ku është';
+
+  @override
+  String get renameRulesCaseSentence => 'Shkronja e parë e madhe';
+
+  @override
+  String get renameRulesCaseTitle => 'Çdo Fjalë Me Të Madhe';
+
+  @override
+  String get renameRulesCaseLower => 'gjithçka me të vogla';
+
+  @override
+  String get renameRulesCaseUpper => 'GJITHÇKA ME TË MËDHA';
+
+  @override
+  String get renameRulesFindBroken =>
+      'Shprehja nuk është e plotë: rregulla pret.';
+
+  @override
+  String get renameRulesTooSlow => 'Shprehja zgjat shumë: ndryshojeni.';
+
+  @override
+  String get renameRulesNumberFrom => 'Fillo nga';
+
+  @override
+  String get renameRulesNumberDigits => 'Shifra';
+
+  @override
+  String get renameRulesTwins => 'Nëse dy skedarë do të kishin të njëjtin emër';
+
+  @override
+  String get renameRulesTwinsNumber => 'Shto 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Mbaj emrin e vjetër';
+
+  @override
+  String get renameRulesTwinNumbered => 'Emri i zënë: me numër';
+
+  @override
+  String get renameRulesTwinLeft => 'Emri i zënë: mbetet siç është';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Lidhje që do të ndjekin: $count';
+
+  @override
+  String get renameRulesNothing => 'Asnjë emër nuk ndryshon';
+
+  @override
+  String renameRulesDone(int count) => 'Riemërtuar: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Zhbëj gjithçka';
+
+  @override
+  String get renameRulesUndone => 'Emrat janë përsëri si më parë.';
+
+  @override
+  String get renameRulesRules => 'Rregullat';
+
+  @override
+  String get renameRulesExample => 'Nga një shembull';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Shkruani një emër si e doni: Niman gjen rregullat që e japin.';
+
+  @override
+  String get renameRulesExampleAnother => 'Një shembull tjetër';
+
+  @override
+  String get renameRulesExampleFound => 'Rregullat e gjetura';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Asnjë rregull nuk e jep këtë emër: vlen vetëm për këtë skedar.';
+
+  @override
+  String get renameRulesExampleEdit => 'Ndrysho rregullat';
+
+  @override
+  String get renameRulesEmpty =>
+      'Asnjë rregull: zgjidhni një recetë ose shtoni një.';
 }

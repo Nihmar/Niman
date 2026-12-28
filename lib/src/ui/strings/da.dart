@@ -8809,4 +8809,156 @@ final class DanishStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Kunne ikke gendannes: $count';
   @override
   String attachmentsUnread(int count) => 'Kunne ikke læses: $count';
+
+  @override
+  String get renameRulesTitle => 'Omdøb med regler';
+
+  @override
+  String get renameRulesHint => 'Reglerne anvendes oppefra og ned.';
+
+  @override
+  String get renameRulesRecipe => 'Opskrift';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Dato først';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Nummereret i rækkefølge';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Forfatter først';
+
+  @override
+  String get renameRulesRecipeNone => 'Ingen regler';
+
+  @override
+  String get renameRulesRecipeSave => 'Gem som opskrift';
+
+  @override
+  String get renameRulesRecipeDelete => 'Slet opskriften';
+
+  @override
+  String get renameRulesRuleClean => 'Ryd op';
+
+  @override
+  String get renameRulesRuleDate => 'Dato';
+
+  @override
+  String get renameRulesRuleCase => 'Store bogstaver';
+
+  @override
+  String get renameRulesRuleNumber => 'Nummerering';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Understreger til mellemrum';
+
+  @override
+  String get renameRulesCleanSpaces => 'Overflødige mellemrum';
+
+  @override
+  String get renameRulesCleanCopies => 'Kopiers “(1)”';
+
+  @override
+  String get renameRulesCleanAccents => 'Accenter';
+
+  @override
+  String get renameRulesDateFormat => 'Skriv den sådan';
+
+  @override
+  String get renameRulesDateNone => 'Fjern den';
+
+  @override
+  String get renameRulesPlace => 'Hvor';
+
+  @override
+  String get renameRulesPlaceStart => 'I begyndelsen';
+
+  @override
+  String get renameRulesPlaceEnd => 'Til sidst';
+
+  @override
+  String get renameRulesPlaceStay => 'Hvor den er';
+
+  @override
+  String get renameRulesCaseSentence => 'Første bogstav stort';
+
+  @override
+  String get renameRulesCaseTitle => 'Hvert Ord Med Stort';
+
+  @override
+  String get renameRulesCaseLower => 'alt med småt';
+
+  @override
+  String get renameRulesCaseUpper => 'ALT MED STORT';
+
+  @override
+  String get renameRulesFindBroken =>
+      'Udtrykket er ikke færdigt: reglen venter.';
+
+  @override
+  String get renameRulesTooSlow => 'Udtrykket tager for lang tid: ret det.';
+
+  @override
+  String get renameRulesNumberFrom => 'Start fra';
+
+  @override
+  String get renameRulesNumberDigits => 'Cifre';
+
+  @override
+  String get renameRulesTwins => 'Hvis to filer ville få samme navn';
+
+  @override
+  String get renameRulesTwinsNumber => 'Tilføj 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Behold det gamle navn';
+
+  @override
+  String get renameRulesTwinNumbered => 'Navn optaget: nummereret';
+
+  @override
+  String get renameRulesTwinLeft => 'Navn optaget: uændret';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Links, der følger med: $count';
+
+  @override
+  String get renameRulesNothing => 'Ingen navne ændres';
+
+  @override
+  String renameRulesDone(int count) => 'Omdøbt: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Fortryd alt';
+
+  @override
+  String get renameRulesUndone => 'Navnene er som før.';
+
+  @override
+  String get renameRulesRules => 'Regler';
+
+  @override
+  String get renameRulesExample => 'Ud fra et eksempel';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Skriv et navn, som du vil have det: Niman finder reglerne, der '
+      'giver det.';
+
+  @override
+  String get renameRulesExampleAnother => 'Et eksempel mere';
+
+  @override
+  String get renameRulesExampleFound => 'Fundne regler';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Ingen regel giver dette navn: det gælder kun denne fil.';
+
+  @override
+  String get renameRulesExampleEdit => 'Rediger reglerne';
+
+  @override
+  String get renameRulesEmpty =>
+      'Ingen regel: vælg en opskrift, eller tilføj en.';
 }

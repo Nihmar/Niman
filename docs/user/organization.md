@@ -414,7 +414,8 @@ marked row opens their menu — *Selected: N*, **Pin** (the marked
 Markdown notes; **Unpin** when they all are), **Convert…** (everything
 marked, from anywhere in the tree: notes, folders, books and web pages, in
 one [Convert](export.md#convert) dialog and one run — a format for each
-kind, one file a note, a book or a zip), **Move…** into one folder, **Duplicate** (the marked files,
+kind, one file a note, a book or a zip), **Move…** into one folder, **Rename…** by
+[rules](#renaming-many-files-by-rules), **Duplicate** (the marked files,
 each beside itself; a folder is not copied), **Delete** — and `Delete`
 with the cursor on a marked row, or on one you just let go of, deletes the
 marked ones; on a row the cursor was moved to it deletes that row alone, and
@@ -459,7 +460,7 @@ While it is on:
   them go. A long press marks here, so on a phone this button is the way to let
   a folder's files go. The bar is in the place and at
   the height of the Notes bar, and the bottom bar — **Convert…**, **Move…**,
-  **Pin**/**Unpin**, **Duplicate**, **Delete**, the desktop menu's actions
+  **Rename…**, **Pin**/**Unpin**, **Duplicate**, **Delete**, the desktop menu's actions
   and the same code — takes the place of the navigation bar, at its height.
   What does not apply to what is marked (nothing to pin among folders, no file
   to duplicate) is grey where it stands, not left out. The **+** button leaves
@@ -631,6 +632,48 @@ the tree, with *New note* or *New folder* selected in a field. `Enter` or
 a click elsewhere makes it with that name (and opens a note), `Esc` gives
 it up and nothing is made. With the tree hidden or showing the grid, and
 on a phone, the name is asked in a dialog.
+
+### Renaming many files by rules
+
+**Rename…** on [marked rows](#the-tree) opens *Rename with rules*: a dialog, or
+a page on a phone, with the rules on one side and every file on the other, the
+name it has and the one the rules give it, its new words in colour. Nothing is
+renamed until **Rename** is pressed. The extension is never touched.
+
+**The rules** are applied from the top down, each on the name the one before
+left. Each can be turned off, moved up or down and taken out, and there can be
+several of a kind:
+
+| Rule | What it does |
+|------|--------------|
+| **Clean up** | Underscores become spaces, extra spaces go, and so do the `(1)` of a copy and, if asked, the accents |
+| **Date** | Finds the date in the name (`12-03-2024`, `2024_03_12`, `20240312`; the day comes before the month) and writes it as chosen, at the start, at the end or where it is — or takes it out. A name without one is left as it is |
+| **Capitals** | First letter, each word, none or all |
+| **Find and replace** | Plain text, capitals ignored unless **Match case** is on, or a regular expression, whose groups are `$1`, `$2`… in the replacement. An expression that is not complete waits; one that takes too long is said to and nothing is renamed by it |
+| **Numbering** | The files as they are listed, from a number, with as many digits as chosen |
+| **Template** | A text with `{name}`, `{date}`, `{author}`, `{folder}` and `{number}` in it, the same words in every language. `{date}` is the name's date or, when it has none, the note's own; `{author}` the note's or the book's. A word the file has nothing for goes, with the dash or the brackets round it |
+
+**A recipe** is rules to start from: **Date first**, **Numbered in order**,
+**Author first**, and yours — **Save as a recipe** keeps the rules under a name,
+in the library, so every device has them; the bin beside it deletes one.
+
+**From an example** needs no rules: write how you want *one* name, in its row,
+and Niman finds the rules that give it and shows what they make of the others.
+When one is not as you meant, the pencil on its row (or **Another example**)
+makes it an example too, and the rules are found again for all. **Edit the
+rules** takes them to the list above. When no rule gives a name, it says so and
+the name is that file's alone.
+
+- The box at a row's start leaves that file out.
+- **If two files would have the same name** — or one has it already, in the same
+  folder — the second gets a 2, a 3… or keeps the name it had, as chosen; its
+  row says which.
+- The links to the files follow, as they do for one: under *Ask*, one question
+  is put for all of them. The foot says how many there are.
+- **Stop** ends it after the file being renamed. A file that cannot be renamed
+  does not stop the others, and the foot says how many could not.
+- **Undo all**, at the foot once it is done, gives every file its name back,
+  and the links with it. It is there until the dialog is closed.
 
 ## Moving a note or a folder
 

@@ -1,7 +1,9 @@
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/db/rename_dao.dart';
 import 'package:niman/src/library/library_tree.dart';
+import 'package:niman/src/rename/rename_file.dart';
 
 /// The [LibraryTree] read from the open library's index through [NoteDao].
 final class IndexLibraryTree implements LibraryTree {
@@ -92,4 +94,9 @@ final class IndexLibraryTree implements LibraryTree {
   @override
   Future<Map<String, Note>> byPaths(Iterable<String> paths) async =>
       await _dao?.byPaths(paths) ?? const <String, Note>{};
+
+  @override
+  Future<RenameFiles> toRename(Iterable<String> paths) async =>
+      await _dao?.renames.read(paths) ??
+      (files: const <RenameFile>[], others: const <String, Set<String>>{});
 }

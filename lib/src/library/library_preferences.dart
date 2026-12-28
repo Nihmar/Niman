@@ -12,6 +12,7 @@ import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
+import 'package:niman/src/rename/rename_recipe.dart';
 import 'package:niman/src/search/saved_search.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 
@@ -202,6 +203,14 @@ abstract interface class LibraryPreferences {
   /// The searches saved in the library (#1462), in the order Search lists
   /// them; they travel with the library.
   Future<List<SavedSearch>> get savedSearches;
+
+  /// The recipes of rename rules kept in the library, in the order they show.
+  Future<List<RenameRecipe>> get renameRecipes;
+
+  /// Changes the recipes, as [change] answers them.
+  Future<void> editRenameRecipes(
+    List<RenameRecipe> Function(List<RenameRecipe> recipes) change,
+  );
 
   /// Applies [change] to the saved searches as they are now and persists the
   /// result, answering it: the change is made on the list the settings hold,

@@ -9047,4 +9047,157 @@ final class GermanStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Nicht wiederhergestellt: $count';
   @override
   String attachmentsUnread(int count) => 'Nicht lesbar: $count';
+
+  @override
+  String get renameRulesTitle => 'Mit Regeln umbenennen';
+
+  @override
+  String get renameRulesHint =>
+      'Die Regeln werden von oben nach unten angewendet.';
+
+  @override
+  String get renameRulesRecipe => 'Rezept';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Datum zuerst';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Der Reihe nach nummeriert';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autor zuerst';
+
+  @override
+  String get renameRulesRecipeNone => 'Keine Regeln';
+
+  @override
+  String get renameRulesRecipeSave => 'Als Rezept speichern';
+
+  @override
+  String get renameRulesRecipeDelete => 'Rezept löschen';
+
+  @override
+  String get renameRulesRuleClean => 'Aufräumen';
+
+  @override
+  String get renameRulesRuleDate => 'Datum';
+
+  @override
+  String get renameRulesRuleCase => 'Großschreibung';
+
+  @override
+  String get renameRulesRuleNumber => 'Nummerierung';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Unterstriche zu Leerzeichen';
+
+  @override
+  String get renameRulesCleanSpaces => 'Überzählige Leerzeichen';
+
+  @override
+  String get renameRulesCleanCopies => 'Das „(1)“ von Kopien';
+
+  @override
+  String get renameRulesCleanAccents => 'Akzente';
+
+  @override
+  String get renameRulesDateFormat => 'So schreiben';
+
+  @override
+  String get renameRulesDateNone => 'Entfernen';
+
+  @override
+  String get renameRulesPlace => 'Wo';
+
+  @override
+  String get renameRulesPlaceStart => 'Am Anfang';
+
+  @override
+  String get renameRulesPlaceEnd => 'Am Ende';
+
+  @override
+  String get renameRulesPlaceStay => 'Wo es steht';
+
+  @override
+  String get renameRulesCaseSentence => 'Erster Buchstabe groß';
+
+  @override
+  String get renameRulesCaseTitle => 'Jedes Wort Groß';
+
+  @override
+  String get renameRulesCaseLower => 'alles klein';
+
+  @override
+  String get renameRulesCaseUpper => 'ALLES GROSS';
+
+  @override
+  String get renameRulesFindBroken =>
+      'Der Ausdruck ist unvollständig: Die Regel wartet.';
+
+  @override
+  String get renameRulesTooSlow => 'Der Ausdruck dauert zu lange: Ändere ihn.';
+
+  @override
+  String get renameRulesNumberFrom => 'Beginnen bei';
+
+  @override
+  String get renameRulesNumberDigits => 'Ziffern';
+
+  @override
+  String get renameRulesTwins => 'Wenn zwei Dateien gleich heißen würden';
+
+  @override
+  String get renameRulesTwinsNumber => '2, 3… anhängen';
+
+  @override
+  String get renameRulesTwinsLeave => 'Alten Namen behalten';
+
+  @override
+  String get renameRulesTwinNumbered => 'Name vergeben: nummeriert';
+
+  @override
+  String get renameRulesTwinLeft => 'Name vergeben: unverändert';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Links, die folgen: $count';
+
+  @override
+  String get renameRulesNothing => 'Kein Name ändert sich';
+
+  @override
+  String renameRulesDone(int count) => 'Umbenannt: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Alles rückgängig';
+
+  @override
+  String get renameRulesUndone => 'Die Namen sind wieder wie vorher.';
+
+  @override
+  String get renameRulesRules => 'Regeln';
+
+  @override
+  String get renameRulesExample => 'Nach einem Beispiel';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Schreib einen Namen, wie du ihn willst: Niman findet die '
+      'passenden Regeln.';
+
+  @override
+  String get renameRulesExampleAnother => 'Noch ein Beispiel';
+
+  @override
+  String get renameRulesExampleFound => 'Gefundene Regeln';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Keine Regel ergibt diesen Namen: Er gilt nur für diese Datei.';
+
+  @override
+  String get renameRulesExampleEdit => 'Regeln bearbeiten';
+
+  @override
+  String get renameRulesEmpty =>
+      'Keine Regel: Wähle ein Rezept oder füge eine hinzu.';
 }

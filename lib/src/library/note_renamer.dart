@@ -39,13 +39,15 @@ final class NoteRenamer {
   /// Notes are always stored as `<name>.md`; a trailing `.md` in [newName]
   /// is treated as redundant. Names are uniquified against the new parent
   /// (self excluded). A name that comes out as the one the note has moves
-  /// nothing.
+  /// nothing. [asIs] takes [newName] to the letter: the name an undone rename
+  /// gives back, which may be one this app would not have given.
   Future<Relocated> rename(
     String path,
     String newName,
     FlushOpenNotes? flushOpen,
-    TaskLinkRewrites? taskLinks,
-  ) {
+    TaskLinkRewrites? taskLinks, {
+    bool asIs = false,
+  }) {
     return serialize(() async {
       final row = await find(path);
       final parent = parentOf(path);
@@ -55,7 +57,7 @@ final class NoteRenamer {
       // again at the end of the new name, it is not doubled.
       final ext = row.isDir
           ? ''
-          : path.toLowerCase().endsWith('.md')
+          : !asIs && path.toLowerCase().endsWith('.md')
           ? '.md'
           : p.extension(path);
       var base = newName;
@@ -64,10 +66,14 @@ final class NoteRenamer {
       }
       String target;
       if (row.isDir) {
-        final clean = sanitizeName(base, fallback: defaultFolderName);
+        final clean = asIs
+            ? base
+            : sanitizeName(base, fallback: defaultFolderName);
         target = await uniqueFolderName(parentDir, clean, exclude: _abs(path));
       } else {
-        final clean = sanitizeName(base, fallback: defaultNoteName);
+        final clean = asIs
+            ? base
+            : sanitizeName(base, fallback: defaultNoteName);
         target = await uniqueFileName(
           parentDir,
           clean,

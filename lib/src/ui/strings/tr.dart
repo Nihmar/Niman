@@ -8761,4 +8761,154 @@ final class TurkishStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Geri getirilemedi: $count';
   @override
   String attachmentsUnread(int count) => 'Okunamadı: $count';
+
+  @override
+  String get renameRulesTitle => 'Kurallarla yeniden adlandır';
+
+  @override
+  String get renameRulesHint => 'Kurallar yukarıdan aşağıya uygulanır.';
+
+  @override
+  String get renameRulesRecipe => 'Tarif';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Tarih başta';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Sırayla numaralı';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Yazar başta';
+
+  @override
+  String get renameRulesRecipeNone => 'Kural yok';
+
+  @override
+  String get renameRulesRecipeSave => 'Tarif olarak kaydet';
+
+  @override
+  String get renameRulesRecipeDelete => 'Tarifi sil';
+
+  @override
+  String get renameRulesRuleClean => 'Temizle';
+
+  @override
+  String get renameRulesRuleDate => 'Tarih';
+
+  @override
+  String get renameRulesRuleCase => 'Büyük harfler';
+
+  @override
+  String get renameRulesRuleNumber => 'Numaralandırma';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Alt çizgiler boşluğa';
+
+  @override
+  String get renameRulesCleanSpaces => 'Fazla boşluklar';
+
+  @override
+  String get renameRulesCleanCopies => 'Kopyaların “(1)” eki';
+
+  @override
+  String get renameRulesCleanAccents => 'Aksanlar';
+
+  @override
+  String get renameRulesDateFormat => 'Şöyle yaz';
+
+  @override
+  String get renameRulesDateNone => 'Çıkar';
+
+  @override
+  String get renameRulesPlace => 'Nerede';
+
+  @override
+  String get renameRulesPlaceStart => 'Başta';
+
+  @override
+  String get renameRulesPlaceEnd => 'Sonda';
+
+  @override
+  String get renameRulesPlaceStay => 'Olduğu yerde';
+
+  @override
+  String get renameRulesCaseSentence => 'İlk harf büyük';
+
+  @override
+  String get renameRulesCaseTitle => 'Her Sözcük Büyük';
+
+  @override
+  String get renameRulesCaseLower => 'tümü küçük harf';
+
+  @override
+  String get renameRulesCaseUpper => 'TÜMÜ BÜYÜK HARF';
+
+  @override
+  String get renameRulesFindBroken => 'İfade tamamlanmadı: kural bekliyor.';
+
+  @override
+  String get renameRulesTooSlow => 'İfade çok uzun sürüyor: değiştirin.';
+
+  @override
+  String get renameRulesNumberFrom => 'Başlangıç';
+
+  @override
+  String get renameRulesNumberDigits => 'Basamaklar';
+
+  @override
+  String get renameRulesTwins => 'İki dosyanın adı aynı olacaksa';
+
+  @override
+  String get renameRulesTwinsNumber => '2, 3… ekle';
+
+  @override
+  String get renameRulesTwinsLeave => 'Eski adı koru';
+
+  @override
+  String get renameRulesTwinNumbered => 'Ad kullanılıyor: numaralandı';
+
+  @override
+  String get renameRulesTwinLeft => 'Ad kullanılıyor: olduğu gibi';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'İzleyecek bağlantılar: $count';
+
+  @override
+  String get renameRulesNothing => 'Hiçbir ad değişmiyor';
+
+  @override
+  String renameRulesDone(int count) => 'Yeniden adlandırılan: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Tümünü geri al';
+
+  @override
+  String get renameRulesUndone => 'Adlar yeniden eskisi gibi.';
+
+  @override
+  String get renameRulesRules => 'Kurallar';
+
+  @override
+  String get renameRulesExample => 'Bir örnekten';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Bir adı istediğiniz gibi yazın: Niman onu veren kuralları bulur.';
+
+  @override
+  String get renameRulesExampleAnother => 'Bir örnek daha';
+
+  @override
+  String get renameRulesExampleFound => 'Bulunan kurallar';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Bu adı veren bir kural yok: yalnızca bu dosya için geçerli.';
+
+  @override
+  String get renameRulesExampleEdit => 'Kuralları düzenle';
+
+  @override
+  String get renameRulesEmpty =>
+      'Kural yok: bir tarif seçin ya da kural ekleyin.';
 }

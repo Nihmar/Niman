@@ -8136,4 +8136,151 @@ final class JapaneseStrings extends Strings {
   String attachmentsUndoLeft(int count) => '元に戻せなかったもの: $count';
   @override
   String attachmentsUnread(int count) => '読み取れなかったもの: $count';
+
+  @override
+  String get renameRulesTitle => 'ルールで名前を変更';
+
+  @override
+  String get renameRulesHint => 'ルールは上から順に適用されます。';
+
+  @override
+  String get renameRulesRecipe => 'レシピ';
+
+  @override
+  String get renameRulesRecipeDateFirst => '日付を先頭に';
+
+  @override
+  String get renameRulesRecipeNumbered => '順番に番号付け';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => '著者を先頭に';
+
+  @override
+  String get renameRulesRecipeNone => 'ルールなし';
+
+  @override
+  String get renameRulesRecipeSave => 'レシピとして保存';
+
+  @override
+  String get renameRulesRecipeDelete => 'レシピを削除';
+
+  @override
+  String get renameRulesRuleClean => '整理';
+
+  @override
+  String get renameRulesRuleDate => '日付';
+
+  @override
+  String get renameRulesRuleCase => '大文字・小文字';
+
+  @override
+  String get renameRulesRuleNumber => '番号付け';
+
+  @override
+  String get renameRulesCleanUnderscores => 'アンダースコアを空白に';
+
+  @override
+  String get renameRulesCleanSpaces => '余分な空白';
+
+  @override
+  String get renameRulesCleanCopies => 'コピーの「(1)」';
+
+  @override
+  String get renameRulesCleanAccents => 'アクセント記号';
+
+  @override
+  String get renameRulesDateFormat => '書き方';
+
+  @override
+  String get renameRulesDateNone => '取り除く';
+
+  @override
+  String get renameRulesPlace => '位置';
+
+  @override
+  String get renameRulesPlaceStart => '先頭';
+
+  @override
+  String get renameRulesPlaceEnd => '末尾';
+
+  @override
+  String get renameRulesPlaceStay => '元の位置';
+
+  @override
+  String get renameRulesCaseSentence => '最初の文字を大文字';
+
+  @override
+  String get renameRulesCaseTitle => '各単語の先頭を大文字';
+
+  @override
+  String get renameRulesCaseLower => 'すべて小文字';
+
+  @override
+  String get renameRulesCaseUpper => 'すべて大文字';
+
+  @override
+  String get renameRulesFindBroken => '式が未完成のため、ルールは待機中です。';
+
+  @override
+  String get renameRulesTooSlow => '式の処理に時間がかかりすぎます。変更してください。';
+
+  @override
+  String get renameRulesNumberFrom => '開始番号';
+
+  @override
+  String get renameRulesNumberDigits => '桁数';
+
+  @override
+  String get renameRulesTwins => '2つのファイルが同じ名前になる場合';
+
+  @override
+  String get renameRulesTwinsNumber => '2、3…を付ける';
+
+  @override
+  String get renameRulesTwinsLeave => '元の名前のまま';
+
+  @override
+  String get renameRulesTwinNumbered => '名前が重複: 番号を付加';
+
+  @override
+  String get renameRulesTwinLeft => '名前が重複: そのまま';
+
+  @override
+  String renameRulesLinksFollow(int count) => '更新されるリンク: $count';
+
+  @override
+  String get renameRulesNothing => '変更される名前はありません';
+
+  @override
+  String renameRulesDone(int count) => '変更しました: $count';
+
+  @override
+  String get renameRulesUndoAll => 'すべて元に戻す';
+
+  @override
+  String get renameRulesUndone => '名前を元に戻しました。';
+
+  @override
+  String get renameRulesRules => 'ルール';
+
+  @override
+  String get renameRulesExample => '例から';
+
+  @override
+  String get renameRulesExampleHint => '希望の名前を1つ書くと、Nimanがそうなるルールを見つけます。';
+
+  @override
+  String get renameRulesExampleAnother => '別の例';
+
+  @override
+  String get renameRulesExampleFound => '見つかったルール';
+
+  @override
+  String get renameRulesExampleNone => 'この名前になるルールはありません。このファイルだけに使われます。';
+
+  @override
+  String get renameRulesExampleEdit => 'ルールを編集';
+
+  @override
+  String get renameRulesEmpty => 'ルールがありません。レシピを選ぶか、追加してください。';
 }

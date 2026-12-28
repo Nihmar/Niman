@@ -8976,4 +8976,157 @@ final class BelarusianStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Не ўдалося вярнуць: $count';
   @override
   String attachmentsUnread(int count) => 'Не ўдалося прачытаць: $count';
+
+  @override
+  String get renameRulesTitle => 'Перайменаваць па правілах';
+
+  @override
+  String get renameRulesHint => 'Правілы прымяняюцца зверху ўніз.';
+
+  @override
+  String get renameRulesRecipe => 'Рэцэпт';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Спачатку дата';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Пранумаравана па парадку';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Спачатку аўтар';
+
+  @override
+  String get renameRulesRecipeNone => 'Без правіл';
+
+  @override
+  String get renameRulesRecipeSave => 'Захаваць як рэцэпт';
+
+  @override
+  String get renameRulesRecipeDelete => 'Выдаліць рэцэпт';
+
+  @override
+  String get renameRulesRuleClean => 'Ачысціць';
+
+  @override
+  String get renameRulesRuleDate => 'Дата';
+
+  @override
+  String get renameRulesRuleCase => 'Вялікія літары';
+
+  @override
+  String get renameRulesRuleNumber => 'Нумарацыя';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Падкрэсленні ў прабелы';
+
+  @override
+  String get renameRulesCleanSpaces => 'Лішнія прабелы';
+
+  @override
+  String get renameRulesCleanCopies => '«(1)» у копіях';
+
+  @override
+  String get renameRulesCleanAccents => 'Дыякрытычныя знакі';
+
+  @override
+  String get renameRulesDateFormat => 'Запісаць так';
+
+  @override
+  String get renameRulesDateNone => 'Прыбраць';
+
+  @override
+  String get renameRulesPlace => 'Дзе';
+
+  @override
+  String get renameRulesPlaceStart => 'У пачатку';
+
+  @override
+  String get renameRulesPlaceEnd => 'У канцы';
+
+  @override
+  String get renameRulesPlaceStay => 'Дзе яна ёсць';
+
+  @override
+  String get renameRulesCaseSentence => 'Першая літара вялікая';
+
+  @override
+  String get renameRulesCaseTitle => 'Кожнае Слова З Вялікай';
+
+  @override
+  String get renameRulesCaseLower => 'усё малымі';
+
+  @override
+  String get renameRulesCaseUpper => 'УСЁ ВЯЛІКІМІ';
+
+  @override
+  String get renameRulesFindBroken => 'Выраз няпоўны: правіла чакае.';
+
+  @override
+  String get renameRulesTooSlow =>
+      'Выраз выконваецца занадта доўга: змяніце яго.';
+
+  @override
+  String get renameRulesNumberFrom => 'Пачаць з';
+
+  @override
+  String get renameRulesNumberDigits => 'Лічбы';
+
+  @override
+  String get renameRulesTwins => 'Калі б два файлы мелі аднолькавую назву';
+
+  @override
+  String get renameRulesTwinsNumber => 'Дадаць 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Пакінуць старую назву';
+
+  @override
+  String get renameRulesTwinNumbered => 'Назва занятая: з нумарам';
+
+  @override
+  String get renameRulesTwinLeft => 'Назва занятая: без змен';
+
+  @override
+  String renameRulesLinksFollow(int count) =>
+      'Спасылкі, якія абновяцца: $count';
+
+  @override
+  String get renameRulesNothing => 'Ніводная назва не мяняецца';
+
+  @override
+  String renameRulesDone(int count) => 'Перайменавана: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Адрабіць усё';
+
+  @override
+  String get renameRulesUndone => 'Назвы зноў такія, як былі.';
+
+  @override
+  String get renameRulesRules => 'Правілы';
+
+  @override
+  String get renameRulesExample => 'Па прыкладзе';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Напішыце адну назву так, як хочаце: Niman знойдзе правілы, якія '
+      'яе даюць.';
+
+  @override
+  String get renameRulesExampleAnother => 'Яшчэ адзін прыклад';
+
+  @override
+  String get renameRulesExampleFound => 'Знойдзеныя правілы';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Ніводнае правіла не дае гэтай назвы: яна толькі для гэтага файла.';
+
+  @override
+  String get renameRulesExampleEdit => 'Змяніць правілы';
+
+  @override
+  String get renameRulesEmpty =>
+      'Няма правіл: выберыце рэцэпт або дадайце правіла.';
 }

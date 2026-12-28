@@ -8884,4 +8884,156 @@ final class BulgarianStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Не можаха да бъдат върнати: $count';
   @override
   String attachmentsUnread(int count) => 'Не можаха да бъдат прочетени: $count';
+
+  @override
+  String get renameRulesTitle => 'Преименуване с правила';
+
+  @override
+  String get renameRulesHint => 'Правилата се прилагат отгоре надолу.';
+
+  @override
+  String get renameRulesRecipe => 'Рецепта';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Датата отпред';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Номерирани подред';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Авторът отпред';
+
+  @override
+  String get renameRulesRecipeNone => 'Без правила';
+
+  @override
+  String get renameRulesRecipeSave => 'Запазване като рецепта';
+
+  @override
+  String get renameRulesRecipeDelete => 'Изтриване на рецептата';
+
+  @override
+  String get renameRulesRuleClean => 'Почистване';
+
+  @override
+  String get renameRulesRuleDate => 'Дата';
+
+  @override
+  String get renameRulesRuleCase => 'Главни букви';
+
+  @override
+  String get renameRulesRuleNumber => 'Номериране';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Долни черти в интервали';
+
+  @override
+  String get renameRulesCleanSpaces => 'Излишни интервали';
+
+  @override
+  String get renameRulesCleanCopies => '„(1)“ на копията';
+
+  @override
+  String get renameRulesCleanAccents => 'Ударения';
+
+  @override
+  String get renameRulesDateFormat => 'Изписване така';
+
+  @override
+  String get renameRulesDateNone => 'Премахване';
+
+  @override
+  String get renameRulesPlace => 'Къде';
+
+  @override
+  String get renameRulesPlaceStart => 'В началото';
+
+  @override
+  String get renameRulesPlaceEnd => 'В края';
+
+  @override
+  String get renameRulesPlaceStay => 'Където е';
+
+  @override
+  String get renameRulesCaseSentence => 'Първа буква главна';
+
+  @override
+  String get renameRulesCaseTitle => 'Всяка Дума С Главна';
+
+  @override
+  String get renameRulesCaseLower => 'всичко с малки букви';
+
+  @override
+  String get renameRulesCaseUpper => 'ВСИЧКО С ГЛАВНИ БУКВИ';
+
+  @override
+  String get renameRulesFindBroken => 'Изразът не е пълен: правилото чака.';
+
+  @override
+  String get renameRulesTooSlow => 'Изразът отнема твърде дълго: променете го.';
+
+  @override
+  String get renameRulesNumberFrom => 'Започване от';
+
+  @override
+  String get renameRulesNumberDigits => 'Цифри';
+
+  @override
+  String get renameRulesTwins => 'Ако два файла биха имали едно и също име';
+
+  @override
+  String get renameRulesTwinsNumber => 'Добавяне на 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Запазване на старото име';
+
+  @override
+  String get renameRulesTwinNumbered => 'Името е заето: номерирано';
+
+  @override
+  String get renameRulesTwinLeft => 'Името е заето: остава същото';
+
+  @override
+  String renameRulesLinksFollow(int count) =>
+      'Връзки, които ще последват: $count';
+
+  @override
+  String get renameRulesNothing => 'Никое име не се променя';
+
+  @override
+  String renameRulesDone(int count) => 'Преименувани: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Отмяна на всичко';
+
+  @override
+  String get renameRulesUndone => 'Имената са отново както преди.';
+
+  @override
+  String get renameRulesRules => 'Правила';
+
+  @override
+  String get renameRulesExample => 'По пример';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Напишете едно име, както го искате: Niman намира правилата, които '
+      'го дават.';
+
+  @override
+  String get renameRulesExampleAnother => 'Още един пример';
+
+  @override
+  String get renameRulesExampleFound => 'Намерени правила';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Никое правило не дава това име: то е само за този файл.';
+
+  @override
+  String get renameRulesExampleEdit => 'Редактиране на правилата';
+
+  @override
+  String get renameRulesEmpty =>
+      'Няма правила: изберете рецепта или добавете правило.';
 }

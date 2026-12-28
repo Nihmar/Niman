@@ -8928,4 +8928,155 @@ final class PortugueseStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Não foi possível restaurar: $count';
   @override
   String attachmentsUnread(int count) => 'Ilegíveis: $count';
+
+  @override
+  String get renameRulesTitle => 'Renomear com regras';
+
+  @override
+  String get renameRulesHint => 'As regras aplicam-se de cima para baixo.';
+
+  @override
+  String get renameRulesRecipe => 'Receita';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Data no início';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Numerar por ordem';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autor no início';
+
+  @override
+  String get renameRulesRecipeNone => 'Sem regras';
+
+  @override
+  String get renameRulesRecipeSave => 'Guardar como receita';
+
+  @override
+  String get renameRulesRecipeDelete => 'Eliminar a receita';
+
+  @override
+  String get renameRulesRuleClean => 'Limpar';
+
+  @override
+  String get renameRulesRuleDate => 'Data';
+
+  @override
+  String get renameRulesRuleCase => 'Maiúsculas';
+
+  @override
+  String get renameRulesRuleNumber => 'Numeração';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Sublinhados em espaços';
+
+  @override
+  String get renameRulesCleanSpaces => 'Espaços a mais';
+
+  @override
+  String get renameRulesCleanCopies => 'O “(1)” das cópias';
+
+  @override
+  String get renameRulesCleanAccents => 'Acentos';
+
+  @override
+  String get renameRulesDateFormat => 'Escrevê-la assim';
+
+  @override
+  String get renameRulesDateNone => 'Retirá-la';
+
+  @override
+  String get renameRulesPlace => 'Onde';
+
+  @override
+  String get renameRulesPlaceStart => 'No início';
+
+  @override
+  String get renameRulesPlaceEnd => 'No fim';
+
+  @override
+  String get renameRulesPlaceStay => 'Onde está';
+
+  @override
+  String get renameRulesCaseSentence => 'Primeira letra maiúscula';
+
+  @override
+  String get renameRulesCaseTitle => 'Cada Palavra Em Maiúscula';
+
+  @override
+  String get renameRulesCaseLower => 'tudo em minúsculas';
+
+  @override
+  String get renameRulesCaseUpper => 'TUDO EM MAIÚSCULAS';
+
+  @override
+  String get renameRulesFindBroken =>
+      'A expressão não está completa: a regra espera.';
+
+  @override
+  String get renameRulesTooSlow => 'A expressão demora demasiado: altere-a.';
+
+  @override
+  String get renameRulesNumberFrom => 'Começar em';
+
+  @override
+  String get renameRulesNumberDigits => 'Algarismos';
+
+  @override
+  String get renameRulesTwins => 'Se dois ficheiros ficassem com o mesmo nome';
+
+  @override
+  String get renameRulesTwinsNumber => 'Acrescentar 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Manter o nome anterior';
+
+  @override
+  String get renameRulesTwinNumbered => 'Nome ocupado: numerado';
+
+  @override
+  String get renameRulesTwinLeft => 'Nome ocupado: fica como está';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Ligações que seguirão: $count';
+
+  @override
+  String get renameRulesNothing => 'Nenhum nome muda';
+
+  @override
+  String renameRulesDone(int count) => 'Renomeados: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Anular tudo';
+
+  @override
+  String get renameRulesUndone => 'Os nomes voltaram a ser os de antes.';
+
+  @override
+  String get renameRulesRules => 'Regras';
+
+  @override
+  String get renameRulesExample => 'A partir de um exemplo';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Escreva um nome como o quer: o Niman encontra as regras que o dão.';
+
+  @override
+  String get renameRulesExampleAnother => 'Outro exemplo';
+
+  @override
+  String get renameRulesExampleFound => 'Regras encontradas';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Nenhuma regra dá este nome: vale só para este ficheiro.';
+
+  @override
+  String get renameRulesExampleEdit => 'Editar as regras';
+
+  @override
+  String get renameRulesEmpty =>
+      'Sem regras: escolha uma receita ou acrescente uma.';
 }

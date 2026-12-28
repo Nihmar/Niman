@@ -8981,4 +8981,155 @@ final class CatalanStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'No s’han pogut restaurar: $count';
   @override
   String attachmentsUnread(int count) => 'No s’han pogut llegir: $count';
+
+  @override
+  String get renameRulesTitle => 'Canvia el nom amb regles';
+
+  @override
+  String get renameRulesHint => 'Les regles s’apliquen de dalt a baix.';
+
+  @override
+  String get renameRulesRecipe => 'Recepta';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Data al principi';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Numera per ordre';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autor al principi';
+
+  @override
+  String get renameRulesRecipeNone => 'Cap regla';
+
+  @override
+  String get renameRulesRecipeSave => 'Desa com a recepta';
+
+  @override
+  String get renameRulesRecipeDelete => 'Suprimeix la recepta';
+
+  @override
+  String get renameRulesRuleClean => 'Neteja';
+
+  @override
+  String get renameRulesRuleDate => 'Data';
+
+  @override
+  String get renameRulesRuleCase => 'Majúscules';
+
+  @override
+  String get renameRulesRuleNumber => 'Numeració';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Guions baixos en espais';
+
+  @override
+  String get renameRulesCleanSpaces => 'Espais sobrers';
+
+  @override
+  String get renameRulesCleanCopies => 'El «(1)» de les còpies';
+
+  @override
+  String get renameRulesCleanAccents => 'Accents';
+
+  @override
+  String get renameRulesDateFormat => 'Escriu-la així';
+
+  @override
+  String get renameRulesDateNone => 'Treu-la';
+
+  @override
+  String get renameRulesPlace => 'On';
+
+  @override
+  String get renameRulesPlaceStart => 'Al principi';
+
+  @override
+  String get renameRulesPlaceEnd => 'Al final';
+
+  @override
+  String get renameRulesPlaceStay => 'On és';
+
+  @override
+  String get renameRulesCaseSentence => 'Primera lletra majúscula';
+
+  @override
+  String get renameRulesCaseTitle => 'Cada Paraula En Majúscula';
+
+  @override
+  String get renameRulesCaseLower => 'tot en minúscules';
+
+  @override
+  String get renameRulesCaseUpper => 'TOT EN MAJÚSCULES';
+
+  @override
+  String get renameRulesFindBroken =>
+      'L’expressió no és completa: la regla espera.';
+
+  @override
+  String get renameRulesTooSlow => 'L’expressió triga massa: canvia-la.';
+
+  @override
+  String get renameRulesNumberFrom => 'Comença per';
+
+  @override
+  String get renameRulesNumberDigits => 'Xifres';
+
+  @override
+  String get renameRulesTwins => 'Si dos fitxers tinguessin el mateix nom';
+
+  @override
+  String get renameRulesTwinsNumber => 'Afegeix 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Conserva el nom anterior';
+
+  @override
+  String get renameRulesTwinNumbered => 'Nom ocupat: numerat';
+
+  @override
+  String get renameRulesTwinLeft => 'Nom ocupat: es queda igual';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Enllaços que seguiran: $count';
+
+  @override
+  String get renameRulesNothing => 'Cap nom no canvia';
+
+  @override
+  String renameRulesDone(int count) => 'Reanomenats: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Desfés-ho tot';
+
+  @override
+  String get renameRulesUndone => 'Els noms tornen a ser els d’abans.';
+
+  @override
+  String get renameRulesRules => 'Regles';
+
+  @override
+  String get renameRulesExample => 'A partir d’un exemple';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Escriu un nom com el vols: Niman troba les regles que el donen.';
+
+  @override
+  String get renameRulesExampleAnother => 'Un altre exemple';
+
+  @override
+  String get renameRulesExampleFound => 'Regles trobades';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Cap regla no dona aquest nom: només val per a aquest fitxer.';
+
+  @override
+  String get renameRulesExampleEdit => 'Edita les regles';
+
+  @override
+  String get renameRulesEmpty =>
+      'Cap regla: tria una recepta o afegeix-ne una.';
 }

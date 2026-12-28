@@ -8972,4 +8972,156 @@ final class LithuanianStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Nepavyko grąžinti: $count';
   @override
   String attachmentsUnread(int count) => 'Nepavyko perskaityti: $count';
+
+  @override
+  String get renameRulesTitle => 'Pervadinti pagal taisykles';
+
+  @override
+  String get renameRulesHint => 'Taisyklės taikomos iš viršaus žemyn.';
+
+  @override
+  String get renameRulesRecipe => 'Receptas';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Data pradžioje';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Sunumeruota iš eilės';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autorius pradžioje';
+
+  @override
+  String get renameRulesRecipeNone => 'Be taisyklių';
+
+  @override
+  String get renameRulesRecipeSave => 'Išsaugoti kaip receptą';
+
+  @override
+  String get renameRulesRecipeDelete => 'Ištrinti receptą';
+
+  @override
+  String get renameRulesRuleClean => 'Išvalyti';
+
+  @override
+  String get renameRulesRuleDate => 'Data';
+
+  @override
+  String get renameRulesRuleCase => 'Didžiosios raidės';
+
+  @override
+  String get renameRulesRuleNumber => 'Numeravimas';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Pabraukimai į tarpus';
+
+  @override
+  String get renameRulesCleanSpaces => 'Nereikalingi tarpai';
+
+  @override
+  String get renameRulesCleanCopies => 'Kopijų „(1)“';
+
+  @override
+  String get renameRulesCleanAccents => 'Diakritiniai ženklai';
+
+  @override
+  String get renameRulesDateFormat => 'Rašyti taip';
+
+  @override
+  String get renameRulesDateNone => 'Pašalinti';
+
+  @override
+  String get renameRulesPlace => 'Kur';
+
+  @override
+  String get renameRulesPlaceStart => 'Pradžioje';
+
+  @override
+  String get renameRulesPlaceEnd => 'Pabaigoje';
+
+  @override
+  String get renameRulesPlaceStay => 'Ten, kur yra';
+
+  @override
+  String get renameRulesCaseSentence => 'Pirmoji raidė didžioji';
+
+  @override
+  String get renameRulesCaseTitle => 'Kiekvienas Žodis Didžiąja';
+
+  @override
+  String get renameRulesCaseLower => 'viskas mažosiomis';
+
+  @override
+  String get renameRulesCaseUpper => 'VISKAS DIDŽIOSIOMIS';
+
+  @override
+  String get renameRulesFindBroken => 'Reiškinys nebaigtas: taisyklė laukia.';
+
+  @override
+  String get renameRulesTooSlow => 'Reiškinys trunka per ilgai: pakeiskite jį.';
+
+  @override
+  String get renameRulesNumberFrom => 'Pradėti nuo';
+
+  @override
+  String get renameRulesNumberDigits => 'Skaitmenys';
+
+  @override
+  String get renameRulesTwins => 'Jei du failai turėtų tą patį pavadinimą';
+
+  @override
+  String get renameRulesTwinsNumber => 'Pridėti 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Palikti seną pavadinimą';
+
+  @override
+  String get renameRulesTwinNumbered => 'Pavadinimas užimtas: sunumeruotas';
+
+  @override
+  String get renameRulesTwinLeft => 'Pavadinimas užimtas: nekeičiamas';
+
+  @override
+  String renameRulesLinksFollow(int count) =>
+      'Nuorodos, kurios bus atnaujintos: $count';
+
+  @override
+  String get renameRulesNothing => 'Joks pavadinimas nesikeičia';
+
+  @override
+  String renameRulesDone(int count) => 'Pervadinta: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Atšaukti viską';
+
+  @override
+  String get renameRulesUndone => 'Pavadinimai vėl tokie, kokie buvo.';
+
+  @override
+  String get renameRulesRules => 'Taisyklės';
+
+  @override
+  String get renameRulesExample => 'Pagal pavyzdį';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Parašykite vieną pavadinimą, kokio norite: „Niman“ ras jį '
+      'duodančias taisykles.';
+
+  @override
+  String get renameRulesExampleAnother => 'Dar vienas pavyzdys';
+
+  @override
+  String get renameRulesExampleFound => 'Rastos taisyklės';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Jokia taisyklė neduoda šio pavadinimo: jis tik šiam failui.';
+
+  @override
+  String get renameRulesExampleEdit => 'Keisti taisykles';
+
+  @override
+  String get renameRulesEmpty =>
+      'Taisyklių nėra: pasirinkite receptą arba pridėkite taisyklę.';
 }

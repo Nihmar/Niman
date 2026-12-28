@@ -19,6 +19,9 @@ enum MarkedAction {
   /// Moves the rows into a folder.
   move,
 
+  /// Renames the rows by rules.
+  rename,
+
   /// Copies the files beside themselves.
   duplicate,
 
@@ -64,6 +67,13 @@ List<MarkedEntry> markedEntries(MarkedFacts? facts) => [
     destructive: false,
   ),
   (
+    action: MarkedAction.rename,
+    icon: Icons.drive_file_rename_outline,
+    label: '${AppStrings.actionRename}…',
+    enabled: true,
+    destructive: false,
+  ),
+  (
     action: MarkedAction.duplicate,
     icon: Icons.copy_all_outlined,
     label: AppStrings.actionDuplicate,
@@ -84,6 +94,7 @@ List<MarkedEntry> markedEntries(MarkedFacts? facts) => [
 const List<MarkedAction> _barOrder = [
   MarkedAction.convert,
   MarkedAction.move,
+  MarkedAction.rename,
   MarkedAction.pin,
   MarkedAction.duplicate,
   MarkedAction.delete,

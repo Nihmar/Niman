@@ -9018,4 +9018,155 @@ final class PolishStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Nie udało się przywrócić: $count';
   @override
   String attachmentsUnread(int count) => 'Nie udało się odczytać: $count';
+
+  @override
+  String get renameRulesTitle => 'Zmień nazwy według reguł';
+
+  @override
+  String get renameRulesHint => 'Reguły działają od góry do dołu.';
+
+  @override
+  String get renameRulesRecipe => 'Przepis';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Najpierw data';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Ponumerowane po kolei';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Najpierw autor';
+
+  @override
+  String get renameRulesRecipeNone => 'Bez reguł';
+
+  @override
+  String get renameRulesRecipeSave => 'Zapisz jako przepis';
+
+  @override
+  String get renameRulesRecipeDelete => 'Usuń przepis';
+
+  @override
+  String get renameRulesRuleClean => 'Oczyść';
+
+  @override
+  String get renameRulesRuleDate => 'Data';
+
+  @override
+  String get renameRulesRuleCase => 'Wielkie litery';
+
+  @override
+  String get renameRulesRuleNumber => 'Numeracja';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Podkreślenia na spacje';
+
+  @override
+  String get renameRulesCleanSpaces => 'Zbędne spacje';
+
+  @override
+  String get renameRulesCleanCopies => '„(1)” w kopiach';
+
+  @override
+  String get renameRulesCleanAccents => 'Znaki diakrytyczne';
+
+  @override
+  String get renameRulesDateFormat => 'Zapisz ją tak';
+
+  @override
+  String get renameRulesDateNone => 'Usuń ją';
+
+  @override
+  String get renameRulesPlace => 'Gdzie';
+
+  @override
+  String get renameRulesPlaceStart => 'Na początku';
+
+  @override
+  String get renameRulesPlaceEnd => 'Na końcu';
+
+  @override
+  String get renameRulesPlaceStay => 'Tam, gdzie jest';
+
+  @override
+  String get renameRulesCaseSentence => 'Pierwsza litera wielka';
+
+  @override
+  String get renameRulesCaseTitle => 'Każde Słowo Wielką';
+
+  @override
+  String get renameRulesCaseLower => 'wszystko małymi';
+
+  @override
+  String get renameRulesCaseUpper => 'WSZYSTKO WIELKIMI';
+
+  @override
+  String get renameRulesFindBroken => 'Wyrażenie nie jest pełne: reguła czeka.';
+
+  @override
+  String get renameRulesTooSlow => 'Wyrażenie trwa zbyt długo: zmień je.';
+
+  @override
+  String get renameRulesNumberFrom => 'Zacznij od';
+
+  @override
+  String get renameRulesNumberDigits => 'Cyfry';
+
+  @override
+  String get renameRulesTwins => 'Gdyby dwa pliki miały mieć tę samą nazwę';
+
+  @override
+  String get renameRulesTwinsNumber => 'Dodaj 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Zostaw starą nazwę';
+
+  @override
+  String get renameRulesTwinNumbered => 'Nazwa zajęta: z numerem';
+
+  @override
+  String get renameRulesTwinLeft => 'Nazwa zajęta: bez zmian';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Linki, które podążą: $count';
+
+  @override
+  String get renameRulesNothing => 'Żadna nazwa się nie zmienia';
+
+  @override
+  String renameRulesDone(int count) => 'Zmienione nazwy: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Cofnij wszystko';
+
+  @override
+  String get renameRulesUndone => 'Nazwy są znów takie jak przedtem.';
+
+  @override
+  String get renameRulesRules => 'Reguły';
+
+  @override
+  String get renameRulesExample => 'Z przykładu';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Napisz jedną nazwę tak, jak chcesz: Niman znajdzie reguły, które '
+      'ją dają.';
+
+  @override
+  String get renameRulesExampleAnother => 'Kolejny przykład';
+
+  @override
+  String get renameRulesExampleFound => 'Znalezione reguły';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Żadna reguła nie daje tej nazwy: dotyczy tylko tego pliku.';
+
+  @override
+  String get renameRulesExampleEdit => 'Edytuj reguły';
+
+  @override
+  String get renameRulesEmpty =>
+      'Brak reguł: wybierz przepis albo dodaj regułę.';
 }

@@ -31,6 +31,7 @@ import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/opds/catalog/catalog_list.dart';
+import 'package:niman/src/rename/rename_recipe.dart';
 import 'package:niman/src/search/saved_search.dart';
 
 /// The bool in [raw], or [fallback] when it is anything else.
@@ -161,6 +162,7 @@ const Set<String> _knownKeys = {
   'treeSort',
   'todoCollapsedSections',
   'savedSearches',
+  'renameRecipes',
   'recentSearches',
   'treeView',
   'attachmentsView',
@@ -295,6 +297,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
       json['todoCollapsedSections'],
     ),
     savedSearches: savedSearchesFrom(json['savedSearches']),
+    renameRecipes: RenameRecipe.listFrom(json['renameRecipes']),
     recentSearches: _stringsFrom(json['recentSearches']),
     // The enum's name is the stored id, as the sort's is: an unknown
     // value reads back as the list view (#727).
@@ -456,6 +459,11 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
   }
   // Written only once there is one, so a library that never saves a search
   // keeps its file as it was (#1462).
+  if (config.renameRecipes.isNotEmpty) {
+    json['renameRecipes'] = [
+      for (final recipe in config.renameRecipes) recipe.toJson(),
+    ];
+  }
   if (config.savedSearches.isNotEmpty) {
     json['savedSearches'] = [
       for (final saved in config.savedSearches) saved.toJson(),

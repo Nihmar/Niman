@@ -8963,4 +8963,158 @@ final class BasqueStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Leheneratu ezin direnak: $count';
   @override
   String attachmentsUnread(int count) => 'Irakurri ezin direnak: $count';
+
+  @override
+  String get renameRulesTitle => 'Aldatu izena arauekin';
+
+  @override
+  String get renameRulesHint => 'Arauak goitik behera aplikatzen dira.';
+
+  @override
+  String get renameRulesRecipe => 'Errezeta';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Data hasieran';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Zenbakitu ordenan';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Egilea hasieran';
+
+  @override
+  String get renameRulesRecipeNone => 'Araurik ez';
+
+  @override
+  String get renameRulesRecipeSave => 'Gorde errezeta gisa';
+
+  @override
+  String get renameRulesRecipeDelete => 'Ezabatu errezeta';
+
+  @override
+  String get renameRulesRuleClean => 'Garbitu';
+
+  @override
+  String get renameRulesRuleDate => 'Data';
+
+  @override
+  String get renameRulesRuleCase => 'Maiuskulak';
+
+  @override
+  String get renameRulesRuleNumber => 'Zenbakitzea';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Azpimarrak zuriune';
+
+  @override
+  String get renameRulesCleanSpaces => 'Soberako zuriuneak';
+
+  @override
+  String get renameRulesCleanCopies => 'Kopien «(1)»';
+
+  @override
+  String get renameRulesCleanAccents => 'Azentuak';
+
+  @override
+  String get renameRulesDateFormat => 'Idatzi honela';
+
+  @override
+  String get renameRulesDateNone => 'Kendu';
+
+  @override
+  String get renameRulesPlace => 'Non';
+
+  @override
+  String get renameRulesPlaceStart => 'Hasieran';
+
+  @override
+  String get renameRulesPlaceEnd => 'Amaieran';
+
+  @override
+  String get renameRulesPlaceStay => 'Dagoen lekuan';
+
+  @override
+  String get renameRulesCaseSentence => 'Lehen letra maiuskulaz';
+
+  @override
+  String get renameRulesCaseTitle => 'Hitz Bakoitza Maiuskulaz';
+
+  @override
+  String get renameRulesCaseLower => 'dena minuskulaz';
+
+  @override
+  String get renameRulesCaseUpper => 'DENA MAIUSKULAZ';
+
+  @override
+  String get renameRulesFindBroken =>
+      'Adierazpena ez dago osorik: araua zain dago.';
+
+  @override
+  String get renameRulesTooSlow => 'Adierazpenak gehiegi irauten du: aldatu.';
+
+  @override
+  String get renameRulesNumberFrom => 'Hasi hemendik';
+
+  @override
+  String get renameRulesNumberDigits => 'Digituak';
+
+  @override
+  String get renameRulesTwins => 'Bi fitxategik izen bera izango balute';
+
+  @override
+  String get renameRulesTwinsNumber => 'Gehitu 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Utzi aurreko izena';
+
+  @override
+  String get renameRulesTwinNumbered => 'Izena hartuta: zenbakituta';
+
+  @override
+  String get renameRulesTwinLeft => 'Izena hartuta: bere horretan';
+
+  @override
+  String renameRulesLinksFollow(int count) =>
+      'Jarraituko duten estekak: $count';
+
+  @override
+  String get renameRulesNothing => 'Ez da izenik aldatzen';
+
+  @override
+  String renameRulesDone(int count) => 'Izena aldatuta: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Desegin dena';
+
+  @override
+  String get renameRulesUndone => 'Izenak lehen bezala daude.';
+
+  @override
+  String get renameRulesRules => 'Arauak';
+
+  @override
+  String get renameRulesExample => 'Adibide batetik';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Idatzi izen bat nahi duzun bezala: Nimanek hori ematen duten '
+      'arauak aurkituko ditu.';
+
+  @override
+  String get renameRulesExampleAnother => 'Beste adibide bat';
+
+  @override
+  String get renameRulesExampleFound => 'Aurkitutako arauak';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Ez dago izen hau ematen duen araurik: fitxategi honetarako '
+      'bakarrik da.';
+
+  @override
+  String get renameRulesExampleEdit => 'Editatu arauak';
+
+  @override
+  String get renameRulesEmpty =>
+      'Araurik ez: aukeratu errezeta bat edo gehitu bat.';
 }

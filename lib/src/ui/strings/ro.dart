@@ -8994,6 +8994,156 @@ final class RomanianStrings extends Strings {
   String attachmentsUndoLeft(int count) => 'Nu au putut fi restaurate: $count';
   @override
   String attachmentsUnread(int count) => 'Nu au putut fi citite: $count';
+
+  @override
+  String get renameRulesTitle => 'Redenumește cu reguli';
+
+  @override
+  String get renameRulesHint => 'Regulile se aplică de sus în jos.';
+
+  @override
+  String get renameRulesRecipe => 'Rețetă';
+
+  @override
+  String get renameRulesRecipeDateFirst => 'Data la început';
+
+  @override
+  String get renameRulesRecipeNumbered => 'Numerotate în ordine';
+
+  @override
+  String get renameRulesRecipeAuthorFirst => 'Autorul la început';
+
+  @override
+  String get renameRulesRecipeNone => 'Fără reguli';
+
+  @override
+  String get renameRulesRecipeSave => 'Salvează ca rețetă';
+
+  @override
+  String get renameRulesRecipeDelete => 'Șterge rețeta';
+
+  @override
+  String get renameRulesRuleClean => 'Curăță';
+
+  @override
+  String get renameRulesRuleDate => 'Dată';
+
+  @override
+  String get renameRulesRuleCase => 'Majuscule';
+
+  @override
+  String get renameRulesRuleNumber => 'Numerotare';
+
+  @override
+  String get renameRulesCleanUnderscores => 'Liniuțe jos în spații';
+
+  @override
+  String get renameRulesCleanSpaces => 'Spații în plus';
+
+  @override
+  String get renameRulesCleanCopies => '„(1)” al copiilor';
+
+  @override
+  String get renameRulesCleanAccents => 'Accente';
+
+  @override
+  String get renameRulesDateFormat => 'Scrie-o așa';
+
+  @override
+  String get renameRulesDateNone => 'Scoate-o';
+
+  @override
+  String get renameRulesPlace => 'Unde';
+
+  @override
+  String get renameRulesPlaceStart => 'La început';
+
+  @override
+  String get renameRulesPlaceEnd => 'La sfârșit';
+
+  @override
+  String get renameRulesPlaceStay => 'Unde este';
+
+  @override
+  String get renameRulesCaseSentence => 'Prima literă mare';
+
+  @override
+  String get renameRulesCaseTitle => 'Fiecare Cuvânt Cu Majusculă';
+
+  @override
+  String get renameRulesCaseLower => 'totul cu litere mici';
+
+  @override
+  String get renameRulesCaseUpper => 'TOTUL CU MAJUSCULE';
+
+  @override
+  String get renameRulesFindBroken =>
+      'Expresia nu este completă: regula așteaptă.';
+
+  @override
+  String get renameRulesTooSlow => 'Expresia durează prea mult: schimb-o.';
+
+  @override
+  String get renameRulesNumberFrom => 'Începe de la';
+
+  @override
+  String get renameRulesNumberDigits => 'Cifre';
+
+  @override
+  String get renameRulesTwins => 'Dacă două fișiere ar avea același nume';
+
+  @override
+  String get renameRulesTwinsNumber => 'Adaugă 2, 3…';
+
+  @override
+  String get renameRulesTwinsLeave => 'Păstrează numele vechi';
+
+  @override
+  String get renameRulesTwinNumbered => 'Nume ocupat: numerotat';
+
+  @override
+  String get renameRulesTwinLeft => 'Nume ocupat: rămâne la fel';
+
+  @override
+  String renameRulesLinksFollow(int count) => 'Linkuri care vor urma: $count';
+
+  @override
+  String get renameRulesNothing => 'Niciun nume nu se schimbă';
+
+  @override
+  String renameRulesDone(int count) => 'Redenumite: $count';
+
+  @override
+  String get renameRulesUndoAll => 'Anulează tot';
+
+  @override
+  String get renameRulesUndone => 'Numele sunt din nou ca înainte.';
+
+  @override
+  String get renameRulesRules => 'Reguli';
+
+  @override
+  String get renameRulesExample => 'Dintr-un exemplu';
+
+  @override
+  String get renameRulesExampleHint =>
+      'Scrie un nume așa cum îl vrei: Niman găsește regulile care îl dau.';
+
+  @override
+  String get renameRulesExampleAnother => 'Alt exemplu';
+
+  @override
+  String get renameRulesExampleFound => 'Reguli găsite';
+
+  @override
+  String get renameRulesExampleNone =>
+      'Nicio regulă nu dă acest nume: e doar pentru acest fișier.';
+
+  @override
+  String get renameRulesExampleEdit => 'Editează regulile';
+
+  @override
+  String get renameRulesEmpty => 'Nicio regulă: alege o rețetă sau adaugă una.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:
