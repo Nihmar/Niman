@@ -475,6 +475,23 @@ void main() {
       expect(host.log, isEmpty);
     });
 
+    test('the trackpad leaves the drag of a pointer as it is', () {
+      host
+        ..press = const PressNode('a')
+        ..selected = {'a'};
+      gestures
+        ..down(1, const Offset(100, 100), PointerDeviceKind.mouse)
+        ..move(1, const Offset(140, 100))
+        ..panZoomStart(const Offset(140, 100))
+        ..panZoomUpdate(const Offset(140, 100), const Offset(0, 50), 2)
+        ..panZoomEnd()
+        ..move(1, const Offset(164, 100));
+      expect(gestures.phase, WhiteboardPhase.dragging);
+      expect((view.place, view.zoom), (Offset.zero, 1.0));
+      gestures.up(1);
+      expect(host.log, ['moved {a} by 64.0,0.0']);
+    });
+
     test('an arrow is let go on the side it is nearest to', () {
       host
         ..press = const PressSide('a', WhiteboardSide.right)
