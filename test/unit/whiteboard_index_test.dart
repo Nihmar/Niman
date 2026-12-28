@@ -71,6 +71,15 @@ void main() {
     );
   });
 
+  test('two cards with the same id are both found', () {
+    final index = WhiteboardIndex([
+      _node('a', 0, 0),
+      _node('a', 200, 0),
+      _node('a', -100, -100, w: 9000, h: 9000),
+    ]);
+    expect(index.visible(const Rect.fromLTWH(0, 0, 500, 400)), hasLength(3));
+  });
+
   test('the colours are the six presets and #RRGGBB', () {
     expect(whiteboardColor('1'), isNotNull);
     expect(whiteboardColor('6'), isNotNull);

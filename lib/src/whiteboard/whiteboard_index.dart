@@ -49,11 +49,12 @@ final class WhiteboardIndex {
             for (var y = top; y <= bottom; y++)
               for (var x = left; x <= right; x++) ?_cells[(x, y)],
           ];
-    final seen = <String>{};
+    // By the card itself: a file may give two of them the same id.
+    final seen = Set<WhiteboardNode>.identity();
     final out = <WhiteboardNode>[];
     for (final (node, rect)
         in cells.expand((cell) => cell).followedBy(_large)) {
-      if (seen.add(node.id) && rect.overlaps(world)) out.add(node);
+      if (seen.add(node) && rect.overlaps(world)) out.add(node);
     }
     return out;
   }
