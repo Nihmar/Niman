@@ -57,6 +57,9 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
   List<ProjectField> _fields = const [];
   StoryCalendar _calendar = const StoryCalendar.real();
   Project? _project;
+
+  /// Whether [_project] is known: null until then says nothing.
+  bool _looked = false;
   ManuscriptView _view = bookView;
 
   /// What the list is filtered by, as it is typed: the field goes with the
@@ -98,7 +101,10 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
   Future<void> _lookUp() async {
     final sheets = widget.host.projects;
     final path = pathInLibrary(widget.host.libraryRoot, widget.host.notePath);
-    if (sheets == null || path == null) return;
+    if (sheets == null || path == null) {
+      _looked = true;
+      return;
+    }
     final asked = ++_asked;
     final manuscript = _manuscript;
     final links = await sheets.state.session.linkSource;
@@ -121,6 +127,7 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
           line.text: note?.note,
       };
       _project = project;
+      _looked = true;
       _notes = notes;
       _calendar = calendars?.main ?? _calendar;
       _fields = listedFields([
@@ -147,7 +154,11 @@ final class _ManuscriptBodyState extends State<ManuscriptBody> {
         sheets: widget.host.projects,
         project: _project,
       );
-      final shown = wide || _shown != _Shown.columns ? _shown : _Shown.list;
+      // Outside a project there is no book to read, nor a button to leave it.
+      final wanted = _shown == _Shown.read && _looked && _project == null
+          ? _Shown.columns
+          : _shown;
+      final shown = wide || wanted != _Shown.columns ? wanted : _Shown.list;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

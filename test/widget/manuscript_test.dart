@@ -13,6 +13,7 @@ import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/manuscript/manuscript_kind.dart';
+import 'package:niman/src/ui/projects/manuscript/manuscript_read.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -440,6 +441,29 @@ void main() {
       await settle(tester);
       expect(host.value, contains('- [[The lamp]]\n- [[Fog]]\n'));
     });
+  });
+
+  testWidgets('outside a project it is no empty page after another was read', (
+    tester,
+  ) async {
+    await boot(tester, size: const Size(400, 900));
+    await tap(tester, 'manuscript-reads');
+    expect(find.byType(ManuscriptRead), findsOneWidget);
+    unawaited(controller.ops!.delete('Orsa.md'));
+    controller.notify();
+    await settle(tester);
+    expect(find.byType(ManuscriptRead), findsNothing);
+    expect(find.text('Arrival'), findsOneWidget);
+    // One of a project is read, as it was left.
+    await controller.createNote(
+      parentPath: '',
+      name: 'Orsa',
+      content: '---\ntype: project\nproject: ${AppStrings.novelType}\n---\n',
+    );
+    controller.notify();
+    await settle(tester);
+    expect(find.byType(ManuscriptRead), findsOneWidget);
+    await tap(tester, 'manuscript-reads');
   });
 
   testWidgets('outside a project the book is shown, and scenes are moved but '
