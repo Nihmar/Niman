@@ -102,7 +102,10 @@ final class WhiteboardSelectionBar extends StatelessWidget {
         label: opens ? AppStrings.actionOpen : AppStrings.todoEditAction,
         onPressed: node == null ? null : () => open.flows.open(node),
       ),
-      _colours(context, node?.color),
+      _colours(context, {
+        for (final id in selection.nodes)
+          if (scene.nodes[id] case final node?) node.color ?? '',
+      }),
       _button(
         name: 'connect',
         icon: Icons.arrow_outward,
@@ -149,7 +152,7 @@ final class WhiteboardSelectionBar extends StatelessWidget {
         label: AppStrings.whiteboardArrowLabel,
         onPressed: () => open.flows.labelArrow(id),
       ),
-      _colours(context, arrow?.edge.color),
+      _colours(context, {arrow?.edge.color ?? ''}),
       _button(
         name: 'arrow-start',
         icon: Icons.west,
@@ -188,7 +191,9 @@ final class WhiteboardSelectionBar extends StatelessWidget {
     onPressed: onPressed,
   );
 
-  Widget _colours(BuildContext context, String? current) =>
+  /// The colours, the one of what is selected ticked: [current] is each one
+  /// there is, empty for none, and of several no one is ticked.
+  Widget _colours(BuildContext context, Set<String> current) =>
       WhiteboardBarMenu<String>(
         key: const Key('whiteboard-color'),
         icon: Icons.palette_outlined,
@@ -212,7 +217,7 @@ final class WhiteboardSelectionBar extends StatelessWidget {
                   _Swatch(whiteboardColor(value)),
                   const SizedBox(width: 10),
                   Flexible(child: Text(name, overflow: TextOverflow.ellipsis)),
-                  if ((current ?? '') == value) ...[
+                  if (current.length == 1 && current.first == value) ...[
                     const SizedBox(width: 10),
                     const Icon(Icons.check, size: 18),
                   ],

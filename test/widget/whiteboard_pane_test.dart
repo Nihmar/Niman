@@ -1458,6 +1458,38 @@ void main() {
       expect(doc.edges, isEmpty);
     });
 
+    testWidgets('the colour ticked is the one all the selected have', (
+      tester,
+    ) async {
+      final board = _Board(
+        tester,
+        _file([
+          {..._text('a', 0, 0), 'color': '1'},
+          {..._text('b', 200, 0), 'color': '1'},
+          _text('c', 400, 0),
+        ]),
+      );
+      await board.open();
+      Finder ticked(String color) => find.descendant(
+        of: find.byKey(Key('whiteboard-color-$color')),
+        matching: find.byIcon(Icons.check),
+      );
+      await board.click(20, 20);
+      await tester.sendKeyDownEvent(_ctrl);
+      await board.click(220, 20);
+      await tester.sendKeyUpEvent(_ctrl);
+      await board.press('color');
+      expect(ticked('1'), findsOne);
+      expect(ticked('none'), findsNothing);
+      await board.press('color-1');
+
+      await tester.sendKeyDownEvent(_ctrl);
+      await board.click(420, 20);
+      await tester.sendKeyUpEvent(_ctrl);
+      await board.press('color');
+      expect(find.byIcon(Icons.check), findsNothing);
+    });
+
     testWidgets('several brought to the front keep their order, as one step', (
       tester,
     ) async {
