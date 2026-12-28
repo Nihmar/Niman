@@ -77,6 +77,15 @@ void main() {
       expect(inBook('###### Deep', under: 3), '###### Deep');
     });
 
+    test('code in a scene is written as it was', () {
+      const code =
+          'Not `[^a-z]` nor ``a ` [^b]`` nor \\[^c].\n\n    [^d-f] = x\n\n';
+      expect(
+        inBook('${code}But `x`[^1] is.\n\n- one\n\n    two[^1]\n\n[^1]: a `y`'),
+        '${code}But `x`[^3-1] is.\n\n- one\n\n    two[^3-1]\n\n[^3-1]: a `y`',
+      );
+    });
+
     late Directory root;
     setUp(() => root = Directory.systemTemp.createTempSync('niman_book_'));
     tearDown(() => root.deleteSync(recursive: true));

@@ -18,6 +18,9 @@ import 'package:niman/src/links/html_images.dart';
 import 'package:niman/src/links/link_definitions.dart';
 import 'package:niman/src/links/link_retarget.dart' show hrefFrom;
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/markdown/block.dart';
+import 'package:niman/src/markdown/block_scanner.dart';
+import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/templates/insertion.dart' show insertableText;
 import 'package:path/path.dart' as p;
 
@@ -88,7 +91,13 @@ String sceneInBook(
 }) {
   final out = <String>[];
   CodeFence? fence;
-  for (final line in _linksRebased(body.trimRight(), rebase).split('\n')) {
+  final text = _linksRebased(body.trimRight(), rebase);
+  final indented = _indentedCode(text);
+  for (final (at, line) in text.split('\n').indexed) {
+    if (indented.contains(at)) {
+      out.add(line);
+      continue;
+    }
     if (fence != null) {
       if (CodeFence.closes(line, fence)) fence = null;
       out.add(line);
@@ -110,7 +119,10 @@ String sceneInBook(
       (heading == null
               ? line
               : _heading(heading[1]!.length, heading[2]!, under))
-          .replaceAllMapped(_note, (note) => '[^$number-${note[1]}]'),
+          .replaceAllMapped(
+            _marks,
+            (mark) => mark[2] == null ? mark[0]! : '[^$number-${mark[2]}]',
+          ),
     );
   }
   if (fence case final open?) {
@@ -129,8 +141,21 @@ final RegExp _underline = RegExp(r'^ {0,3}(=+|-+)[ \t]*$');
 /// heading or rule.
 final RegExp _paragraph = RegExp(r'^ {0,3}(?![-*+>|#=]|\d+[.)][ \t])\S');
 
-/// A footnote's mark, where it is called and where it is written.
-final RegExp _note = RegExp(r'\[\^([^\]\s]+)\]');
+/// What is told apart in a line: a character written as itself and code, which
+/// stay as they are, and in the second group a footnote's label, where it is
+/// called and where it is written.
+///
+/// ponytail: a line at a time, so code that runs over two lines is not told.
+final RegExp _marks = RegExp(
+  r'\\.|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|\[\^([^\]\s]+)\]',
+);
+
+/// The lines of [text] that are code for being indented.
+Set<int> _indentedCode(String text) => {
+  for (final block in BlockScanner(SourceBuffer.fromText(text)).index.blocks)
+    if (block.kind == BlockKind.indentedCode)
+      for (var line = block.startLine; line < block.endLine; line++) line,
+};
 
 String _linksRebased(String text, String? Function(String href) rebase) {
   final edits = <(int, int, String)>[];
