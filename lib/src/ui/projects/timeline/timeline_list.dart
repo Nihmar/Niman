@@ -101,7 +101,8 @@ final class TimelineList extends StatelessWidget {
         final (left, right) = (_dayOf(before), _dayOf(after));
         final marker = rest.indexWhere((row) => row is _Undated);
         if (marker >= 0 && to > marker) {
-          unawaited(actions.setDate(context, item, null));
+          // One that was there already keeps what its date says, unread.
+          if (item.day != null) unawaited(actions.setDate(context, item, null));
         } else if (left == null && right == null) {
           unawaited(actions.askDate(context, item));
         } else {

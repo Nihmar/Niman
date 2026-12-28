@@ -293,6 +293,39 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('on a phone a day that cannot be read outlives a move among '
+      'those with none', (tester) async {
+    await session.ops!.saveNote(
+      'Loose.md',
+      '---\ntype: scene\nwhen: late spring\n---\n',
+    );
+    await session.createNote(
+      parentPath: '',
+      name: 'Zero',
+      content: '---\ntype: scene\n---\n',
+    );
+    await show(tester, const Size(380, 800));
+    Finder handle(String row) => find.descendant(
+      of: key(row),
+      matching: find.byIcon(Icons.drag_indicator),
+    );
+    await drag(
+      tester,
+      handle('timeline-row-Loose.md#when'),
+      tester.getCenter(handle('timeline-row-Zero.md#when')) +
+          const Offset(0, 40),
+    );
+    expect(await read('Loose'), contains('when: late spring\n'));
+    // One with a day loses it there.
+    await drag(
+      tester,
+      handle('timeline-row-Fog.md#when'),
+      tester.getCenter(handle('timeline-row-Zero.md#when')) +
+          const Offset(0, 40),
+    );
+    expect(await read('Fog'), isNot(contains('0312')));
+  });
+
   group('by who is in it', () {
     setUp(() async {
       Future<void> put(String name, String fields) => session.ops!.saveNote(
