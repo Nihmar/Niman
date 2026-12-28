@@ -133,6 +133,13 @@ void main() {
         isNull,
       );
       await tester.enterText(key('story-date-time'), '9:05');
+      await tester.enterText(key('story-date-year'), '12345');
+      await tester.enterText(key('story-date-year'), '123456');
+      await tester.pump();
+      expect(
+        tester.widget<FilledButton>(key('story-date-ok')).onPressed,
+        isNull,
+      );
       await tester.enterText(key('story-date-year'), '-4');
       await tester.pump();
       await tap(tester, 'story-date-day-7');
