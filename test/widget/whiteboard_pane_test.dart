@@ -1947,6 +1947,27 @@ void main() {
       expect(find.byKey(const Key('whiteboard-pane')), findsOne);
     });
 
+    testWidgets('outside the groups is in none: not the larger one, nor the '
+        'one beside it', (tester) async {
+      final board = _Board(
+        tester,
+        _file([
+          _group('outer', 0, 0, 640, 480),
+          _group('inner', 32, 32, 320, 240),
+          _group('next', 660, 0, 400, 480),
+          _text('a', 64, 64),
+        ]),
+      );
+      await board.open();
+      await board.press('list-toggle');
+      await board.press('list-menu-a');
+      await board.press('list-move-a');
+      await board.press('move-outside');
+      final doc = await board.read();
+      expect(WhiteboardOutline.of(doc.nodes).groupOf('a'), isNull);
+      expect((doc.node('a')!.x, doc.node('a')!.y), (1108, 48));
+    });
+
     testWidgets('a group is renamed, added to and deleted from the List', (
       tester,
     ) async {

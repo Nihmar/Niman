@@ -285,17 +285,30 @@ final class WhiteboardCommands {
   }
 
   /// Moves the card [id] to the middle of the group [group], or, with null,
-  /// beside the one it is in.
+  /// beside the groups it is in, in no other.
   void moveInto(String id, String? group) {
     final scene = this.scene();
     final node = scene?.nodes[id];
     if (scene == null || node == null) return;
     final box = whiteboardRectOf(node);
     if (group == null) {
-      final from = scene.outline.groupOf(node.id);
-      if (from == null) return;
-      final beside = Offset(from.x + from.width + 48, from.y + 48);
-      return move(carried([id]), beside - box.topLeft);
+      final around = scene.outline.groupsAround(id);
+      if (around.isEmpty) return;
+      Offset beside(WhiteboardNode group) =>
+          Offset(group.x + group.width + 48, group.y + 48);
+      var to = beside(around.first);
+      // The place beside a group may be in the next one: past each once.
+      final others = [...scene.groups];
+      while (true) {
+        final middle = to + box.size.center(Offset.zero);
+        final at = others.indexWhere(
+          (group) => whiteboardRectOf(group).inflate(1).contains(middle),
+        );
+        if (at < 0) break;
+        final group = others.removeAt(at);
+        to = Offset(group.x + group.width + 48, to.dy);
+      }
+      return move(carried([id]), to - box.topLeft);
     }
     final into = scene.nodes[group];
     if (into == null) return;
