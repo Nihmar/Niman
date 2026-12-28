@@ -301,6 +301,17 @@ void main() {
       expect(await read('The lamp'), contains('when: 12-03-02\n'));
     });
 
+    testWidgets('a month takes no plus in its name, which would not be read', (
+      tester,
+    ) async {
+      await boot(tester, 'Tides');
+      await tap(tester, 'story-month-0');
+      await tester.enterText(key('story-month-name'), 'Frost+Thaw');
+      await tap(tester, 'story-month-ok');
+      expect(host.text, contains('months: [FrostThaw 30,'));
+      expect(find.byIcon(Icons.error_outline), findsNothing);
+    });
+
     testWidgets('a month is given its leap days', (tester) async {
       await boot(tester, 'Tides');
       await tap(tester, 'story-month-0');
