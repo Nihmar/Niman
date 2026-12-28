@@ -249,6 +249,23 @@ void main() {
         tester.getTopLeft(key('timeline-day-Fog.md#when')).dx -
         tester.getTopLeft(key('timeline-day-War.md#when')).dx;
     expect(between() / fog, moreOrLessEquals(7 / 3, epsilon: 0.01));
+    // Up to a day as wide as a card, and one step back from there shows.
+    setSurfaceSize(tester, const Size(900, 800));
+    await tester.pumpAndSettle();
+    Future<void> zoom(String way) async {
+      await tester.tap(key('timeline-zoom-$way'));
+      await tester.pumpAndSettle();
+    }
+
+    bool more() =>
+        tester.widget<IconButton>(key('timeline-zoom-in')).onPressed != null;
+    expect(more(), isTrue);
+    for (var press = 0; press < 20 && more(); press++) {
+      await zoom('in');
+    }
+    expect(more(), isFalse);
+    await zoom('out');
+    expect(more(), isTrue);
     expect(tester.takeException(), isNull);
   }, variant: desktop);
 
