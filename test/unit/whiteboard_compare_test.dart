@@ -49,6 +49,23 @@ void main() {
     expect(WhiteboardComparison.compare(_board, _board)!.identical, isTrue);
   });
 
+  test('cards and arrows that repeat an id are paired in their order', () {
+    final repeated = _board
+        .replaceFirst('"id":"b"', '"id":"a"')
+        .replaceFirst(
+          '"label":"so"}',
+          '"label":"so"},{"id":"edge-1","fromNode":"a","toNode":"a"}',
+        );
+    expect(WhiteboardComparison.compare(repeated, repeated)!.identical, isTrue);
+    final comparison = WhiteboardComparison.compare(
+      repeated,
+      repeated.replaceFirst('Moves', 'Left'),
+    )!;
+    expect(comparison.edges, isEmpty);
+    expect(comparison.cards.single.before!.text, 'Moves');
+    expect(comparison.cards.single.node.text, 'Left');
+  });
+
   test('a file that is not JSON Canvas cannot be compared by cards', () {
     expect(WhiteboardComparison.compare('{', _board), isNull);
     expect(WhiteboardComparison.compare(_board, '['), isNull);
