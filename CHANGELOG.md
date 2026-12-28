@@ -6,6 +6,38 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.6.1] - 2026-12-28
+
+Many files renamed by rules, and long books that open sooner.
+
+**Rename…** on marked rows shows every file with the name it has and the one
+it gets, as you make the rules: clean up, dates, capitals, find and replace,
+numbering, a template. Or write how you want one name, and Niman finds the
+rules for the others. **Undo all** gives every file its name back, until the
+dialog is closed.
+
+**Projects are still under heavy development:** how they work may change in
+future updates.
+
+### Added
+- **Rename…** (#1677): the marked files are renamed by rules or from an example, with the names shown before anything changes. The rules can be kept as a **recipe** in the library, two files of one name are numbered or left as they are, and the links follow.
+- **Editor** (#1465): `/` at the start of an empty line opens a menu of what can be inserted — headings, lists, a table, a callout, a diagram — filtered as you type. **Insert → Callout** is new.
+- **Diagrams** (#1585): builders for **mind maps**, **Gantt charts**, **timelines** and **state diagrams**, with a form and a drawing you can change.
+- **Convert…** (#1457): several notes, a folder or the library as **one PDF**, with a page of contents and working links between the notes, up to 500 notes.
+- **Bookmarks** (#1574, #1575): in **PDFs** and **comics** as in EPUBs; each is a tick on the progress track of a book or a comic, and the book's page lists them.
+- **Home** (#1577): the **Activity** tile, with the week's tasks done, reading time and journal days. The days of **Study** come from the activity record, where it is on.
+- **Statistics** (#1578): two goals, books in a year and minutes read a day, each off until you set it.
+
+### Changed
+- **Books** (#1674): a very long EPUB opens much sooner the first time, and is shown without holding the app.
+- **Links** (#1676): renaming a note that many others link to takes less than half the time.
+- **Library** (#1676): the first reading of a library is faster.
+- **Import** (#1676): on a computer the web pages of a folder are converted up to four at once.
+
+### Fixed
+- **Books** (#1674): replacing in the whole of a book written just before it was opened no longer says that the book has changed.
+- **PDF** (#1574): a highlight on a page not loaded yet is no longer drawn as a note of the page.
+
 ## [0.6.0] - 2026-12-26
 
 Whiteboards, and projects for something big.
