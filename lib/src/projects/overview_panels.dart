@@ -165,6 +165,18 @@ final class OverviewPanels {
       '',
   ].join('\n');
 
+  /// The note with [source] in the view [panel], the one at [at] when its note
+  /// was read: there if it still is, else in the first that is the same. Null
+  /// when it is gone.
+  String? withView(OverviewPanel panel, int at, String source) {
+    final to = at < panels.length && panels[at].text == panel.text
+        ? at
+        : panels.indexWhere((it) => it.text == panel.text);
+    return to < 0
+        ? null
+        : withPanels([...panels]..[to] = panels[to].withSource(source));
+  }
+
   /// The note with its text alone, which is what the standard Overview is
   /// under.
   String get standard => withPanels([

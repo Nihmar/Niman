@@ -77,8 +77,9 @@ final class _OverviewTextState extends State<OverviewText> {
     final path = pathInLibrary(host.libraryRoot, host.notePath);
     bool isIt(OverviewPanel it) =>
         it.isView && it.start + it.fence!.open == line;
-    final panel = _panels.panels.where(isIt).firstOrNull;
-    if (panel == null || path == null) return;
+    final at = _panels.panels.indexWhere(isIt);
+    if (at < 0 || path == null) return;
+    final panel = _panels.panels[at];
     final made = await showViewEditor(
       context,
       sheets: host.projects!,
@@ -88,18 +89,8 @@ final class _OverviewTextState extends State<OverviewText> {
     if (made == null || !mounted) return;
     // The note may have been changed behind the editor: the block is looked for
     // again.
-    final now = OverviewPanels.of(host.text);
-    if (!now.panels.any((it) => it.text == panel.text)) return;
-    var done = false;
-    host.applyEdit(
-      now.withPanels([
-        for (final it in now.panels)
-          if (!done && it.text == panel.text && (done = true))
-            it.withSource(made)
-          else
-            it,
-      ]),
-    );
+    final edited = OverviewPanels.of(host.text).withView(panel, at, made);
+    if (edited != null) host.applyEdit(edited);
   }
 
   @override
