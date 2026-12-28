@@ -410,7 +410,8 @@ void main() {
     await settle(tester);
     expect(key('project-note-Book/Plot.canvas'), findsOneWidget);
     expect(key('project-note-Other.canvas'), findsNothing);
-    await tester.enterText(key('project-note-filter'), 'Who did it');
+    // Typed with its extension, it is not written twice.
+    await tester.enterText(key('project-note-filter'), 'Who did it.canvas');
     await tester.pump();
     await tester.tap(key('project-make-${AppStrings.newWhiteboardTitle}'));
     await settle(tester);
