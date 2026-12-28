@@ -10,6 +10,8 @@ import 'package:niman/src/library/note_op_seams.dart';
 import 'package:niman/src/library/trash_erase_blocking.dart';
 import 'package:niman/src/library/trash_manifest.dart';
 import 'package:niman/src/sync/sync_store.dart';
+import 'package:niman/src/whiteboard/whiteboard_merges.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
 /// One item in `.trash/`, mapped back to its library-relative origin.
@@ -130,6 +132,9 @@ final class NoteTrash {
       if (gone.isEmpty) return;
       // No trash to come back from: the history goes with the note.
       if (!trash) await history.deletedAll(gone);
+      if (gone.any((row) => row.isDir || isWhiteboardPath(row.path))) {
+        WhiteboardMerges.clean();
+      }
       for (final row in gone) {
         hint(row.path, SyncOpKind.deleted);
       }

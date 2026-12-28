@@ -24,6 +24,7 @@ import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/todo/task_link_rewrites.dart';
+import 'package:niman/src/whiteboard/whiteboard_merges.dart';
 import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:niman/src/whiteboard/whiteboard_rewrite.dart';
 import 'package:path/path.dart' as p;
@@ -582,6 +583,10 @@ final class NoteRelocator {
   /// keeps none, and costs no read of the file.
   Future<void> _carryReading(String from, String to, {required bool isDir}) {
     if (!isDir && isMarkdownNote(from)) return Future<void>.value();
+    // So does what was merged of a whiteboard (#1616).
+    if (isDir || isWhiteboardPath(from)) {
+      WhiteboardMerges.moved(_abs(from), _abs(to));
+    }
     // A book's unsaved changes (#1535) follow it.
     return Future.wait([
       ReadingPositions(root).moved(from, to),
