@@ -4,7 +4,8 @@
 /// same by construction. A `#` is a part, a `##` a chapter, and the scenes of a
 /// chapter are set apart by a break. A scene comes without its properties and
 /// with what would clash in one text made its own: its headings go under the
-/// chapter's, its footnotes have labels no other scene has, a fence it leaves
+/// chapter's, its footnotes and its reference links have labels no other scene
+/// has, a fence it leaves
 /// open is closed, and a link written against its folder is written against
 /// the book's.
 library;
@@ -93,6 +94,9 @@ String sceneInBook(
   CodeFence? fence;
   final text = _linksRebased(body.trimRight(), rebase);
   final indented = _indentedCode(text);
+  final labels = {
+    for (final link in linkDefinitionsOf(text)) _labelKey(link.text),
+  };
   for (final (at, line) in text.split('\n').indexed) {
     if (indented.contains(at)) {
       out.add(line);
@@ -119,10 +123,7 @@ String sceneInBook(
       (heading == null
               ? line
               : _heading(heading[1]!.length, heading[2]!, under))
-          .replaceAllMapped(
-            _marks,
-            (mark) => mark[2] == null ? mark[0]! : '[^$number-${mark[2]}]',
-          ),
+          .replaceAllMapped(_marks, (mark) => _numbered(mark, number, labels)),
     );
   }
   if (fence case final open?) {
@@ -141,14 +142,42 @@ final RegExp _underline = RegExp(r'^ {0,3}(=+|-+)[ \t]*$');
 /// heading or rule.
 final RegExp _paragraph = RegExp(r'^ {0,3}(?![-*+>|#=]|\d+[.)][ \t])\S');
 
-/// What is told apart in a line: a character written as itself and code, which
-/// stay as they are, and in the second group a footnote's label, where it is
-/// called and where it is written.
+/// What is told apart in a line. A character written as itself, code, a wiki
+/// link and the address of a link stay as they are; the groups named are a
+/// footnote's label, the one of a definition, the one after a link's text and
+/// the one that is the text too.
 ///
 /// ponytail: a line at a time, so code that runs over two lines is not told.
 final RegExp _marks = RegExp(
-  r'\\.|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|\[\^([^\]\s]+)\]',
+  r'\\.|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|\[\[.*?\]\]'
+  r'|\]\((?:[^()]|\([^()]*\))*\)'
+  r'|\[\^(?<note>[^\]\s]+)\]'
+  r'|(?<=^ {0,3})\[(?<defined>[^\[\]]+)\]:'
+  r'|\]\[(?<after>[^\[\]]+)\]'
+  r'|\[(?<alone>[^\[\]]+)\](?:\[\]|(?![\[(]))',
 );
+
+/// [match] with its label made the [number]th scene's: a footnote's always, and
+/// a reference's when the scene defines it, as one of [labels].
+String _numbered(Match match, int number, Set<String> labels) {
+  final mark = match as RegExpMatch;
+  if (mark.namedGroup('note') case final note?) return '[^$number-$note]';
+  String? its(String group) => switch (mark.namedGroup(group)) {
+    final label? when labels.contains(_labelKey(label)) => '$number-$label',
+    _ => null,
+  };
+  if (its('defined') case final label?) return '[$label]:';
+  if (its('after') case final label?) return '][$label]';
+  // What is read stays, and the label goes after it.
+  if (its('alone') case final label?) {
+    return '[${mark.namedGroup('alone')}][$label]';
+  }
+  return mark[0]!;
+}
+
+/// [label] as two that are the same are told.
+String _labelKey(String label) =>
+    label.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase();
 
 /// The lines of [text] that are code for being indented.
 Set<int> _indentedCode(String text) => {

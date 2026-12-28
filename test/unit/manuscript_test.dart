@@ -77,6 +77,19 @@ void main() {
       expect(inBook('###### Deep', under: 3), '###### Deep');
     });
 
+    test('a reference link leads where its own scene says', () {
+      expect(
+        inBook(
+          'See [it][1], ![a *map*][Old  map], [1], [old map][] and '
+          '[x](1[1].md "[1]").\n- [x] a [[1]] and `[1]` [none] [it][none]\n\n'
+          '[1]: https://a.example\n[old map]: lamp.png "Map"\n',
+        ),
+        'See [it][3-1], ![a *map*][3-Old  map], [1][3-1], [old map][3-old map] '
+        'and [x](1[1].md "[1]").\n- [x] a [[1]] and `[1]` [none] [it][none]\n\n'
+        '[3-1]: https://a.example\n[3-old map]: ../lamp.png "Map"',
+      );
+    });
+
     test('code in a scene is written as it was', () {
       const code =
           'Not `[^a-z]` nor ``a ` [^b]`` nor \\[^c].\n\n    [^d-f] = x\n\n';
