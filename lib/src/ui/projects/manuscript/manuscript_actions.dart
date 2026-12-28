@@ -125,24 +125,34 @@ final class ManuscriptActions {
   }) async {
     final text = host.text;
     final now = Manuscript.of(text).chapters;
-    var at = chapter;
-    var to = index;
-    if (at >= now.length || now[at].name != name) {
-      at = now.indexWhere((chapter) => chapter.name == name);
-      to = null;
-    }
+    final at = _placeOf(now, chapter, name);
     if (at < 0) return;
+    var to = at == chapter ? index : null;
     if (to != null && to > now[at].lines.length) to = null;
     host.applyEdit(cards.addCard(text, at, link, index: to, box: false));
   }
 
-  /// Adds a chapter at the end.
-  bool addChapter(String name) =>
-      _apply((text) => columns.addColumn(text, name));
+  /// Where the chapter called [name], once the one at [at], is among [now]; -1
+  /// when it is gone.
+  static int _placeOf(List<ManuscriptChapter> now, int at, String name) =>
+      at < now.length && now[at].name == name
+      ? at
+      : now.indexWhere((chapter) => chapter.name == name);
 
-  /// Renames [chapter].
-  bool renameChapter(int chapter, String name) =>
-      _apply((text) => columns.renameColumn(text, chapter, name));
+  /// Adds a chapter at the end, of the note as it is once the name is typed.
+  void addChapter(String name) =>
+      host.applyEdit(columns.addColumn(host.text, name));
+
+  /// Renames [chapter], wherever it is once the name is typed.
+  void renameChapter(int chapter, String name) {
+    final text = host.text;
+    final at = _placeOf(
+      Manuscript.of(text).chapters,
+      chapter,
+      manuscript.chapters[chapter].name,
+    );
+    if (at >= 0) host.applyEdit(columns.renameColumn(text, at, name));
+  }
 
   /// Deletes [chapter] and its lines; its scenes are then in no chapter.
   bool deleteChapter(int chapter) =>

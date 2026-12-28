@@ -426,6 +426,29 @@ void main() {
       );
     });
 
+    testWidgets('a chapter named while the note changes is not lost', (
+      tester,
+    ) async {
+      await boot(tester, size: const Size(400, 900));
+      Future<void> name(String name, {required String meanwhile}) async {
+        await tester.enterText(find.byType(TextField).last, name);
+        host.applyEdit(host.value.replaceFirst('## ', '## $meanwhile\n\n## '));
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await settle(tester);
+      }
+
+      await tap(tester, 'manuscript-chapter-menu-1');
+      await tap(tester, 'manuscript-chapter-rename');
+      await name('The quay', meanwhile: 'Before');
+      expect(host.value, contains('## The quay\n\n- [[The lamp]]'));
+      expect(host.value, contains('## Before\n\n## The keeper'));
+
+      await tap(tester, 'manuscript-add-chapter');
+      await name('The end', meanwhile: 'Earlier');
+      expect(host.value, contains('## The end'));
+      expect(host.value, contains('## Earlier'));
+    });
+
     testWidgets('on a phone a chapter is renamed, moved and added, and a scene '
         'made in it', (tester) async {
       await boot(tester, size: const Size(400, 900));
