@@ -544,6 +544,18 @@ void main() {
       expect(empty.named, 'Book/World/Nets.md');
     });
 
+    test('a project called as its Manuscript has both notes', () async {
+      final name = AppStrings.novelManuscript;
+      final plan = await planNewProject(
+        session,
+        folder: name,
+        type: AppStrings.novelType,
+      );
+      expect(plan.notes.keys, ['$name/$name.md', '$name/$name 1.md']);
+      expect(plan.notes['$name/$name.md'], contains('type: project'));
+      expect(plan.notes['$name/$name 1.md'], contains('type: manuscript'));
+    });
+
     test('an empty project is its note, and a folder keeps its own', () async {
       final empty = await planNewProject(session, folder: 'Bare', type: null);
       expect(empty.notes.keys, ['Bare/Bare.md']);
