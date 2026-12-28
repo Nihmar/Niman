@@ -7285,6 +7285,10 @@ final class GermanStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Die Karte ist wieder Text; die Notiz bleibt in der Bibliothek.';
   @override
+  String get whiteboardIdTwice =>
+      'Nicht geändert: Eine andere Karte oder ein anderer Pfeil in '
+      'der Datei hat dieselbe ID.';
+  @override
   String get whiteboardOutsideGroups => 'Außerhalb der Gruppen';
   @override
   String get whiteboardNoteMissing => 'Notiz nicht gefunden';

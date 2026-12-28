@@ -7337,6 +7337,9 @@ final class FrenchStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'La carte est de nouveau du texte ; la note reste dans la bibliothèque.';
   @override
+  String get whiteboardIdTwice =>
+      'Non modifié : une autre carte ou flèche du fichier a le même id.';
+  @override
   String get whiteboardOutsideGroups => 'Hors des groupes';
   @override
   String get whiteboardNoteMissing => 'Note introuvable';

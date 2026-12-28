@@ -7250,6 +7250,9 @@ final class PolishStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Karta jest znowu tekstem; notatka zostaje w bibliotece.';
   @override
+  String get whiteboardIdTwice =>
+      'Nie zmieniono: inna karta lub strzałka w pliku ma to samo id.';
+  @override
   String get whiteboardOutsideGroups => 'Poza grupami';
   @override
   String get whiteboardNoteMissing => 'Nie znaleziono notatki';

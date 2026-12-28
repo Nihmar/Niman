@@ -7192,6 +7192,9 @@ final class BelarusianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Картка зноў стала тэкстам; заўвага застаецца ў бібліятэцы.';
   @override
+  String get whiteboardIdTwice =>
+      'Не зменена: іншая картка або стрэлка ў файле мае той самы id.';
+  @override
   String get whiteboardOutsideGroups => 'Па-за групамі';
   @override
   String get whiteboardNoteMissing => 'Заўвага не знойдзена';

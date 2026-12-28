@@ -7251,6 +7251,9 @@ final class RomanianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Cardul este din nou text; nota rămâne în bibliotecă.';
   @override
+  String get whiteboardIdTwice =>
+      'Nu s-a modificat: alt card sau altă săgeată din fișier are același id.';
+  @override
   String get whiteboardOutsideGroups => 'În afara grupurilor';
   @override
   String get whiteboardNoteMissing => 'Nota nu a fost găsită';

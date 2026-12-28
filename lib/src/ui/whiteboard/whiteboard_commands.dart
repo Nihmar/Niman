@@ -40,10 +40,25 @@ final class WhiteboardCommands {
   /// The cards whose text became a note while this whiteboard was open.
   final Set<String> _turned = {};
 
-  /// Changes the file's text; false when nothing came of it.
-  bool _edit(String Function(String text) change, {bool remember = true}) {
+  /// Whether one of [ids] is an id the file repeats, which is said: an edit
+  /// leaves such a card as it is, not knowing which of them is meant.
+  bool refuses(Iterable<String> ids) {
+    final repeated = session.document?.duplicateIds ?? const {};
+    if (!ids.any(repeated.contains)) return false;
+    session.onNotice?.call(WhiteboardNotice.idTwice);
+    return true;
+  }
+
+  /// Changes the file's text, where it is about the cards or the arrow [of];
+  /// false when nothing came of it.
+  bool _edit(
+    String Function(String text) change, {
+    Iterable<String> of = const [],
+    bool remember = true,
+  }) {
     final text = session.text;
     if (text == null || session.document == null) return false;
+    refuses(of);
     try {
       final next = change(text);
       if (next == text) return false;
@@ -80,6 +95,7 @@ final class WhiteboardCommands {
           if (scene.nodes[id] case final node?)
             id: Offset(node.x + by.dx, node.y + by.dy),
       }),
+      of: ids,
       remember: remember,
     );
   }
@@ -98,16 +114,17 @@ final class WhiteboardCommands {
         'height': box.height,
       },
     }),
+    of: [id],
   );
 
   /// Removes what is selected: the cards with their arrows, or the arrow. What
   /// a removed group held stays.
   void deleteSelected() {
     if (selection.arrow case final arrow?) {
-      _edit((text) => removeEdge(text, arrow));
+      _edit((text) => removeEdge(text, arrow), of: [arrow]);
     } else {
       final ids = selection.nodes;
-      _edit((text) => deleteWhiteboardNodes(text, ids));
+      _edit((text) => deleteWhiteboardNodes(text, ids), of: ids);
     }
   }
 
@@ -115,21 +132,26 @@ final class WhiteboardCommands {
   /// holds: what [copied] took.
   void cutSelected() {
     final ids = carried(selection.nodes);
-    _edit((text) => deleteWhiteboardNodes(text, ids));
+    _edit((text) => deleteWhiteboardNodes(text, ids), of: ids);
   }
 
   /// Removes the card [id] with its arrows.
-  void delete(String id) => _edit((text) => deleteWhiteboardNodes(text, {id}));
+  void delete(String id) =>
+      _edit((text) => deleteWhiteboardNodes(text, {id}), of: [id]);
 
   /// Gives what is selected [color], or takes its colour away with null.
   void setColor(String? color) {
     if (selection.arrow case final arrow?) {
-      _edit((text) => setEdgeFields(text, arrow, {'color': color}));
+      _edit(
+        (text) => setEdgeFields(text, arrow, {'color': color}),
+        of: [arrow],
+      );
     } else {
       _edit(
         (text) => setNodesFields(text, {
           for (final id in selection.nodes) id: {'color': color},
         }),
+        of: selection.nodes,
       );
     }
   }
@@ -138,7 +160,7 @@ final class WhiteboardCommands {
   /// among themselves kept.
   void stackSelected({required bool top}) {
     final ids = selection.nodes;
-    _edit((text) => orderNodes(text, ids, front: top));
+    _edit((text) => orderNodes(text, ids, front: top), of: ids);
   }
 
   /// Names the group [id]; an empty name leaves it without one.
@@ -146,11 +168,14 @@ final class WhiteboardCommands {
     (text) => setNodesFields(text, {
       id: {'label': _named(name)},
     }),
+    of: [id],
   );
 
   /// Writes [label] on the arrow [id]; an empty one takes it away.
-  void labelArrow(String id, String label) =>
-      _edit((text) => setEdgeFields(text, id, {'label': _named(label)}));
+  void labelArrow(String id, String label) => _edit(
+    (text) => setEdgeFields(text, id, {'label': _named(label)}),
+    of: [id],
+  );
 
   static String? _named(String name) {
     final trimmed = name.trim();
@@ -170,6 +195,7 @@ final class WhiteboardCommands {
             ? {'fromEnd': shape.fromHead ? null : 'arrow'}
             : {'toEnd': shape.toHead ? 'none' : null},
       ),
+      of: [id],
     );
   }
 
@@ -206,6 +232,7 @@ final class WhiteboardCommands {
     (text) => setNodesFields(text, {
       id: {'text': value},
     }),
+    of: [id],
     remember: remember,
   );
 
@@ -237,7 +264,7 @@ final class WhiteboardCommands {
         session.onNotice?.call(WhiteboardNotice.textKeptTwice);
       }
       return both;
-    });
+    }, of: [id]);
   }
 
   /// The ids the file has, which a new card or arrow cannot have.
@@ -409,6 +436,7 @@ final class WhiteboardCommands {
       (text) => setNodesFields(text, {
         id: {'file': path, 'type': 'file', 'text': null},
       }),
+      of: [id],
     );
     if (done) _turned.add(id);
   }
@@ -418,6 +446,7 @@ final class WhiteboardCommands {
     (text) => setNodesFields(text, {
       id: {'file': path},
     }),
+    of: [id],
   );
 
   /// Settles the texts kept twice as [choices] says, by the copy's id.

@@ -7347,6 +7347,9 @@ final class GreekStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Η κάρτα είναι ξανά κείμενο· η σημείωση μένει στη βιβλιοθήκη.';
   @override
+  String get whiteboardIdTwice =>
+      'Δεν άλλαξε: άλλη κάρτα ή άλλο βέλος στο αρχείο έχει το ίδιο id.';
+  @override
   String get whiteboardOutsideGroups => 'Εκτός ομάδων';
   @override
   String get whiteboardNoteMissing => 'Η σημείωση δεν βρέθηκε';

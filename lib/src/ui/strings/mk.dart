@@ -7167,6 +7167,10 @@ final class MacedonianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Картичката повторно е текст; белешката останува во библиотеката.';
   @override
+  String get whiteboardIdTwice =>
+      'Не е променето: друга картичка или стрелка во датотеката го '
+      'има истиот id.';
+  @override
   String get whiteboardOutsideGroups => 'Надвор од групите';
   @override
   String get whiteboardNoteMissing => 'Белешката не е најдена';

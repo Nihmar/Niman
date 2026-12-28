@@ -7044,6 +7044,9 @@ final class EstonianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Kaart on jälle tekst; märge jääb kogusse.';
   @override
+  String get whiteboardIdTwice =>
+      'Ei muudetud: failis on teisel kaardil või noolel sama id.';
+  @override
   String get whiteboardOutsideGroups => 'Väljaspool rühmi';
   @override
   String get whiteboardNoteMissing => 'Märget ei leitud';

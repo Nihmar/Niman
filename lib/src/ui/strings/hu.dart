@@ -7138,6 +7138,10 @@ final class HungarianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'A kártya ismét szöveg; a jegyzet a könyvtárban marad.';
   @override
+  String get whiteboardIdTwice =>
+      'Nem változott: a fájlban egy másik kártyának vagy nyílnak '
+      'ugyanez az azonosítója.';
+  @override
   String get whiteboardOutsideGroups => 'Csoportokon kívül';
   @override
   String get whiteboardNoteMissing => 'A jegyzet nem található';

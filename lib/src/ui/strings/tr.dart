@@ -7041,6 +7041,9 @@ final class TurkishStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Kart yeniden metin oldu; not kütüphanede kalıyor.';
   @override
+  String get whiteboardIdTwice =>
+      'Değiştirilmedi: dosyadaki başka bir kart veya ok aynı id’ye sahip.';
+  @override
   String get whiteboardOutsideGroups => 'Grupların dışında';
   @override
   String get whiteboardNoteMissing => 'Not bulunamadı';

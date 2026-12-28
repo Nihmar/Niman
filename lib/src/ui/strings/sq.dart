@@ -7159,6 +7159,10 @@ final class AlbanianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Karta është sërish tekst; shënimi mbetet në bibliotekë.';
   @override
+  String get whiteboardIdTwice =>
+      'Nuk u ndryshua: një kartë ose shigjetë tjetër në skedar ka të '
+      'njëjtën id.';
+  @override
   String get whiteboardOutsideGroups => 'Jashtë grupeve';
   @override
   String get whiteboardNoteMissing => 'Shënimi nuk u gjet';

@@ -7180,6 +7180,9 @@ final class PortugueseStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'O cartão voltou a ser texto; a nota fica na biblioteca.';
   @override
+  String get whiteboardIdTwice =>
+      'Não alterado: outro cartão ou seta no ficheiro tem o mesmo id.';
+  @override
   String get whiteboardOutsideGroups => 'Fora dos grupos';
   @override
   String get whiteboardNoteMissing => 'Nota não encontrada';

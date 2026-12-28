@@ -7162,6 +7162,9 @@ final class SerbianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Картица је поново текст; белешка остаје у библиотеци.';
   @override
+  String get whiteboardIdTwice =>
+      'Није промењено: друга картица или стрелица у датотеци има исти id.';
+  @override
   String get whiteboardOutsideGroups => 'Изван група';
   @override
   String get whiteboardNoteMissing => 'Белешка није пронађена';

@@ -7091,6 +7091,9 @@ final class DanishStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Kortet er tekst igen; noten bliver i biblioteket.';
   @override
+  String get whiteboardIdTwice =>
+      'Ikke ændret: et andet kort eller en anden pil i filen har samme id.';
+  @override
   String get whiteboardOutsideGroups => 'Uden for grupperne';
   @override
   String get whiteboardNoteMissing => 'Noten blev ikke fundet';

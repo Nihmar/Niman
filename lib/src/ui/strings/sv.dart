@@ -7158,6 +7158,9 @@ final class SwedishStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Kortet är text igen; anteckningen är kvar i biblioteket.';
   @override
+  String get whiteboardIdTwice =>
+      'Inte ändrat: ett annat kort eller en annan pil i filen har samma id.';
+  @override
   String get whiteboardOutsideGroups => 'Utanför grupperna';
   @override
   String get whiteboardNoteMissing => 'Anteckningen hittades inte';

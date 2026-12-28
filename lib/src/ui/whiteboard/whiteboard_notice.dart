@@ -17,4 +17,8 @@ enum WhiteboardNotice {
   /// The file is no longer on disk. The text is kept, and only the user's
   /// word writes it again (`WhiteboardSession.retry`).
   fileGone,
+
+  /// Something was not changed: the file gives its id to another card or arrow
+  /// too, and no edit can tell which of them is meant.
+  idTwice,
 }

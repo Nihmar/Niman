@@ -7103,6 +7103,9 @@ final class NorwegianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Kortet er tekst igjen; notatet blir i biblioteket.';
   @override
+  String get whiteboardIdTwice =>
+      'Ikke endret: et annet kort eller en annen pil i filen har samme id.';
+  @override
   String get whiteboardOutsideGroups => 'Utenfor gruppene';
   @override
   String get whiteboardNoteMissing => 'Fant ikke notatet';

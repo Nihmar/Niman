@@ -6526,6 +6526,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get whiteboardTurnUndoNotice => 'カードはテキストに戻りました。ノートはライブラリに残ります。';
   @override
+  String get whiteboardIdTwice => '変更されませんでした。ファイル内の別のカードまたは矢印が同じ ID を持っています。';
+  @override
   String get whiteboardOutsideGroups => 'グループの外';
   @override
   String get whiteboardNoteMissing => 'ノートが見つかりません';

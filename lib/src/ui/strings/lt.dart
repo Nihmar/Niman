@@ -7193,6 +7193,9 @@ final class LithuanianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Kortelė vėl yra tekstas; pastaba lieka bibliotekoje.';
   @override
+  String get whiteboardIdTwice =>
+      'Nepakeista: kita kortelė ar rodyklė faile turi tą patį id.';
+  @override
   String get whiteboardOutsideGroups => 'Už grupių ribų';
   @override
   String get whiteboardNoteMissing => 'Pastaba nerasta';

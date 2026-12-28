@@ -2053,6 +2053,39 @@ void main() {
       expect((await board.read()).node('a')!.text, 'Rewritten');
     });
 
+    testWidgets('a card whose id is repeated says why it does not change', (
+      tester,
+    ) async {
+      final board = _Board(
+        tester,
+        _file([_text('a', 0, 0), _text('a', 0, 200)]),
+      );
+      await board.open();
+      final said = find.text(AppStrings.whiteboardIdTwice);
+      Future<void> gone() async {
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+        expect(said, findsNothing);
+      }
+
+      await board.click(20, 20);
+      await board.click(20, 20);
+      expect(board.writing, findsNothing);
+      expect(said, findsOne);
+      await gone();
+      await board.drag(const Offset(20, 20), const Offset(120, 20));
+      expect(said, findsOne);
+      await gone();
+      await board.press('list-toggle');
+      await tester.tap(find.byKey(const Key('whiteboard-list-menu-a')).first);
+      await tester.pumpAndSettle();
+      await board.press('list-edit-a');
+      expect(find.byKey(const Key('whiteboard-text-dialog')), findsNothing);
+      expect(said, findsOne);
+      await board.read();
+      expect(board.saved, isEmpty);
+    });
+
     testWidgets('a text changed in the file while its dialog is open is not '
         'lost', (tester) async {
       Future<_Board> meanwhile(String was, String here, String there) async {

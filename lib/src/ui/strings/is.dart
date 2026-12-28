@@ -7136,6 +7136,9 @@ final class IcelandicStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Spjaldið er aftur texti; minnisblaðið er áfram í safninu.';
   @override
+  String get whiteboardIdTwice =>
+      'Ekki breytt: annað spjald eða önnur ör í skránni hefur sama auðkenni.';
+  @override
   String get whiteboardOutsideGroups => 'Utan hópa';
   @override
   String get whiteboardNoteMissing => 'Minnisblað fannst ekki';

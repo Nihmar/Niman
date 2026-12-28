@@ -6404,6 +6404,8 @@ final class ChineseStrings extends Strings {
   @override
   String get whiteboardTurnUndoNotice => '卡片已恢复为文本；笔记仍保留在文库中。';
   @override
+  String get whiteboardIdTwice => '未更改：文件中的另一张卡片或箭头使用了相同的 ID。';
+  @override
   String get whiteboardOutsideGroups => '不在分组中';
   @override
   String get whiteboardNoteMissing => '未找到笔记';

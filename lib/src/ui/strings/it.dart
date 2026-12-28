@@ -7202,6 +7202,9 @@ final class ItalianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'La scheda è di nuovo testo; la nota resta nella libreria.';
   @override
+  String get whiteboardIdTwice =>
+      'Non modificato: un’altra scheda o freccia nel file ha lo stesso id.';
+  @override
   String get whiteboardOutsideGroups => 'Fuori dai gruppi';
   @override
   String get whiteboardNoteMissing => 'Nota non trovata';

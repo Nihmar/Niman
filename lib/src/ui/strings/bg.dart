@@ -7148,6 +7148,9 @@ final class BulgarianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Картата отново е текст; бележката остава в библиотеката.';
   @override
+  String get whiteboardIdTwice =>
+      'Не е променено: друга карта или стрелка във файла има същия id.';
+  @override
   String get whiteboardOutsideGroups => 'Извън групите';
   @override
   String get whiteboardNoteMissing => 'Бележката не е намерена';

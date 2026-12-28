@@ -7046,6 +7046,9 @@ final class EnglishStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'The card is text again; the note stays in the library.';
   @override
+  String get whiteboardIdTwice =>
+      'Not changed: another card or arrow in the file has the same id.';
+  @override
   String get whiteboardOutsideGroups => 'Outside the groups';
   @override
   String get whiteboardNoteMissing => 'Note not found';
