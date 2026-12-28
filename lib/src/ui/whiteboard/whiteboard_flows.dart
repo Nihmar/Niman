@@ -89,7 +89,8 @@ final class WhiteboardFlows {
   /// Edits the text of [node] in a dialog: the List's way.
   Future<void> editText(WhiteboardNode node) async {
     final context = ask.context();
-    if (context == null || !node.isText) return;
+    final opened = controller.session.text;
+    if (context == null || opened == null || !node.isText) return;
     final text = await showDialog<String>(
       context: context,
       builder: (_) => WhiteboardTextCardDialog(
@@ -99,7 +100,7 @@ final class WhiteboardFlows {
       ),
     );
     if (text != null && !ask.gone) {
-      controller.commands.write(node.id, text, remember: true);
+      controller.commands.writeOver(opened, node.id, text);
     }
   }
 

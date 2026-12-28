@@ -9,6 +9,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_arrow_shape.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_clipboard.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_grid.dart';
+import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_scene.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_selection.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_session.dart';
@@ -16,6 +17,8 @@ import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_editing.dart';
 import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/whiteboard/whiteboard_ids.dart';
+import 'package:niman/src/whiteboard/whiteboard_merge.dart';
+import 'package:niman/src/whiteboard/whiteboard_merges.dart';
 import 'package:niman/src/whiteboard/whiteboard_twice.dart';
 
 /// The edits of one open whiteboard.
@@ -205,6 +208,37 @@ final class WhiteboardCommands {
     }),
     remember: remember,
   );
+
+  /// Writes [value] in the text card [id], written over what the card had in
+  /// [opened], the file's text at that time: what changed since is merged with
+  /// it, as another device's edit is, and a text that cannot be is kept too.
+  void writeOver(String opened, String id, String value) {
+    final now = session.text;
+    if (now == null || now == opened) return write(id, value, remember: true);
+    _edit((text) {
+      final mine = setNodesFields(opened, {
+        id: {'text': value},
+      });
+      final merge = mergeWhiteboards(base: opened, local: mine, remote: text);
+      final both = merge.text;
+      if (both == null) {
+        return setNodesFields(text, {
+          id: {'text': value},
+        });
+      }
+      if (merge.duplicated.isNotEmpty) {
+        WhiteboardMerges.keep(
+          session.path,
+          merge,
+          base: opened,
+          ours: mine,
+          theirs: text,
+        );
+        session.onNotice?.call(WhiteboardNotice.textKeptTwice);
+      }
+      return both;
+    });
+  }
 
   /// The ids the file has, which a new card or arrow cannot have.
   Set<String> _taken() => {

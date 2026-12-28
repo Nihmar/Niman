@@ -2052,6 +2052,44 @@ void main() {
       await tester.pumpAndSettle();
       expect((await board.read()).node('a')!.text, 'Rewritten');
     });
+
+    testWidgets('a text changed in the file while its dialog is open is not '
+        'lost', (tester) async {
+      Future<_Board> meanwhile(String was, String here, String there) async {
+        final file = _file([_text('a', 0, 0)]);
+        final before = setNodeFields(file, 'a', {'text': was});
+        final board = _Board(tester, before);
+        await board.open();
+        await board.press('list-toggle');
+        await board.press('list-menu-a');
+        await board.press('list-edit-a');
+        await tester.enterText(
+          find.byKey(const Key('whiteboard-text-field')),
+          here,
+        );
+        board
+          ..file = setNodeFields(before, 'a', {'text': there})
+          ..reloads += 1;
+        await board.open();
+        await board.press('text-save');
+        return board;
+      }
+
+      final apart = await meanwhile(
+        'one\n\ntwo\n\nthree',
+        'ONE\n\ntwo\n\nthree',
+        'one\n\ntwo\n\nTHREE',
+      );
+      expect((await apart.read()).nodes.single.text, 'ONE\n\ntwo\n\nTHREE');
+      await tester.pumpWidget(const SizedBox());
+
+      final same = await meanwhile('was', 'mine', 'theirs');
+      expect(
+        (await same.read()).nodes.map((n) => n.text),
+        unorderedEquals(['mine', 'theirs']),
+      );
+      expect(find.text(AppStrings.whiteboardKeptTwice('Board')), findsOne);
+    });
   });
 }
 
