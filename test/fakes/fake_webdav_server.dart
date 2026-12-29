@@ -155,6 +155,10 @@ final class FakeWebDavServer {
   /// header. Tests move it to put writes in different seconds.
   DateTime Function() clock = DateTime.now;
 
+  /// Set, every request waits this long before it is served: the round trip
+  /// of a real link.
+  Duration? latency;
+
   /// Called with every request before it is answered — for a test that
   /// has another client change the tree at one precise point of a run.
   void Function(FakeWebDavRequest request)? beforeAnswer;
@@ -336,6 +340,7 @@ final class FakeWebDavServer {
     requests.add(received);
     request.response.headers.date = clock();
     try {
+      if (latency case final pause?) await Future<void>.delayed(pause);
       beforeAnswer?.call(received);
       await _route(request, headers);
     } on Object catch (e) {
