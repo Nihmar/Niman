@@ -258,7 +258,8 @@ final class SyncSides {
   /// Uploads the local file at [path] — content [sha], state [local] —
   /// and records the row both sides now agree on, from the listing the
   /// server gives after the upload; throws [notListed] when the file is
-  /// not listed then. [ifMatch], [ifNoneMatch] and [modified] go with the
+  /// not listed then. A server whose `PUT` answers the ETag it lists is not
+  /// asked again. [ifMatch], [ifNoneMatch] and [modified] go with the
   /// upload as they are.
   ///
   /// Bytes sent that are not [sha] — the file saved again since it was
@@ -292,7 +293,9 @@ final class SyncSides {
     if (sent != null && sent != sha) {
       throw changed ?? const _ChangedDuringSync();
     }
-    final listed = await c.client.stat(path);
+    final listed =
+        _answered(c, path, uploaded, local, modified) ??
+        await c.client.stat(path);
     if (listed == null) throw notListed;
     // The listing comes after the PUT: another device's write landing in
     // between would be recorded as agreed, and the next edit here would go
@@ -307,6 +310,36 @@ final class SyncSides {
     await store.putItems([
       await row(c, path, sha: sent ?? sha, local: local, remote: listed),
     ]);
+  }
+
+  /// The remote copy of [path] as the answer to its upload tells it, or null
+  /// when only a listing can: the server gives no ETag the listing would, or
+  /// gives file ids and this file's is not known yet.
+  WebDavResource? _answered(
+    SyncRunContext c,
+    String path,
+    WebDavUpload uploaded,
+    LocalFileState local,
+    DateTime? modified,
+  ) {
+    final etag = ifMatchGuard(uploaded.etag);
+    final fileId = c.remote[path]?.fileId;
+    if (!c.capabilities.putEtags || etag == null) return null;
+    if (c.capabilities.fileIds && fileId == null) return null;
+    return WebDavResource(
+      path: path,
+      isCollection: false,
+      etag: etag,
+      size: local.size,
+      // In whole seconds, as the server lists it.
+      modified: uploaded.mtimeAccepted && modified != null
+          ? DateTime.fromMillisecondsSinceEpoch(
+              modified.millisecondsSinceEpoch ~/ 1000 * 1000,
+              isUtc: true,
+            )
+          : null,
+      fileId: fileId,
+    );
   }
 
   /// Creates the remote folder [path] goes in, unless the run knows it

@@ -5,6 +5,7 @@ import 'package:meta/meta.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/sync/webdav/webdav_client.dart';
 import 'package:niman/src/sync/webdav/webdav_failure.dart';
+import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 
 /// What a destination can do, as measured by [probeWebDav]
 /// (docs/records/sync.md, "Server capabilities").
@@ -25,7 +26,13 @@ final class WebDavCapabilities {
     this.fileIds = false,
     this.checksums = false,
     this.ocMtime = false,
+    this.putEtags = false,
+    this.revision = currentRevision,
   });
+
+  /// What the probe measures now: raised when it measures something more, so
+  /// that a result stored before that is measured again.
+  static const currentRevision = 1;
 
   /// How old a probe may get before a sync runs it again.
   static const maxAge = Duration(days: 30);
@@ -62,8 +69,17 @@ final class WebDavCapabilities {
   /// The server keeps the `X-OC-Mtime` sent with an upload.
   final bool ocMtime;
 
-  /// Whether the probe is old enough to run again at [now].
-  bool isStale(DateTime now) => now.difference(probedAt) > maxAge;
+  /// The answer to a `PUT` carries the ETag the file is then listed with, so
+  /// an upload needs no listing after it.
+  final bool putEtags;
+
+  /// Which [currentRevision] of the probe measured this.
+  final int revision;
+
+  /// Whether the probe is old enough to run again at [now], or measured less
+  /// than it does today.
+  bool isStale(DateTime now) =>
+      revision != currentRevision || now.difference(probedAt) > maxAge;
 
   /// One line for the log: every capability with the fallback it picks.
   String describe() => [
@@ -84,6 +100,7 @@ final class WebDavCapabilities {
     if (fileIds) 'file ids' else 'no file ids (renames = delete + create)',
     if (checksums) 'checksums' else 'no checksums (sha256 while streaming)',
     if (ocMtime) 'X-OC-Mtime' else "no X-OC-Mtime (server's mtime)",
+    if (putEtags) 'ETag on PUT' else 'no ETag on PUT (PROPFIND after PUT)',
   ].join('; ');
 
   /// The JSON stored in `sync_destinations.capabilities`.
@@ -98,6 +115,8 @@ final class WebDavCapabilities {
     'fileIds': fileIds,
     'checksums': checksums,
     'ocMtime': ocMtime,
+    'putEtags': putEtags,
+    'revision': revision,
   };
 
   /// [toJson]'s JSON as text.
@@ -111,6 +130,7 @@ final class WebDavCapabilities {
     if (probedAt is! int) return null;
     bool flag(String key) => json[key] == true;
     final dav = json['dav'];
+    final revision = json['revision'];
     return WebDavCapabilities(
       probedAt: DateTime.fromMillisecondsSinceEpoch(probedAt),
       davClasses: {
@@ -126,6 +146,8 @@ final class WebDavCapabilities {
       fileIds: flag('fileIds'),
       checksums: flag('checksums'),
       ocMtime: flag('ocMtime'),
+      putEtags: flag('putEtags'),
+      revision: revision is int ? revision : 0,
     );
   }
 
@@ -187,18 +209,23 @@ Future<WebDavCapabilities> probeWebDav(
         status: e.status,
       );
     }
-    await _put(client, file, 'niman probe 1');
+    final put1 = await _put(client, file, 'niman probe 1');
     final folder1 = await client.stat(scratch, collection: true);
     final file1 = await client.stat(file);
     if (file1 == null) {
       throw const WebDavUnsupported('an uploaded file is not listed');
     }
-    await _put(client, file, 'niman probe 2, longer');
+    final put2 = await _put(client, file, 'niman probe 2, longer');
     final folder2 = await client.stat(scratch, collection: true);
     final file2 = await client.stat(file);
 
     final fileEtags =
         file1.etag != null && file2?.etag != null && file1.etag != file2?.etag;
+    // Letter for letter, and strong: what is recorded from the answer is what
+    // the next listing is compared with.
+    bool answers(WebDavUpload put, WebDavResource? listed) =>
+        ifMatchGuard(put.etag) != null && put.etag == listed?.etag;
+    final putEtags = fileEtags && answers(put1, file1) && answers(put2, file2);
     final collectionEtags =
         folder1?.etag != null &&
         folder2?.etag != null &&
@@ -242,6 +269,7 @@ Future<WebDavCapabilities> probeWebDav(
       fileIds: file1.fileId != null,
       checksums: file1.checksums.isNotEmpty,
       ocMtime: ocMtime,
+      putEtags: putEtags,
     );
     _log.info(
       'probe: done in ${clock.elapsedMilliseconds} ms: '

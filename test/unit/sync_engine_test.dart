@@ -1174,6 +1174,8 @@ void main() {
       'a write landing between the PUT and its listing stays a conflict',
       () async {
         String note(String line) => '# Plan\n$line\nship it\n';
+        // Weak ETags: the answer to the PUT is not enough, and it is listed.
+        server.weakEtags = true;
         a.write('note.md', note('test it'));
         expect((await a.sync()).clean, isTrue);
 
@@ -1199,6 +1201,52 @@ void main() {
         expect(remoteText('note.md'), note('test it on the NAS'));
       },
     );
+
+    test('an upload whose answer has the ETag is not listed again, and a '
+        'write right after it is still seen', () async {
+      a.write('note.md', '# Plan\ntest it\nship it\n');
+      expect((await a.sync()).clean, isTrue);
+      final caps = (await a.store.capabilities(a.path))!;
+      expect(caps.putEtags, isTrue);
+
+      a.write('note.md', '# Plan\ntest it here\nship it\n');
+      server.requests.clear();
+      expect((await a.sync()).done[SyncActionKind.upload], 1);
+      expect(
+        [
+          for (final r in server.requests)
+            if (r.path.endsWith('note.md')) r.method,
+        ],
+        ['PUT'],
+      );
+      expect((await a.sync()).summary(), 'nothing to do');
+
+      // Another device's write, before anything here listed the file again.
+      a.write('note.md', '# Plan\ntest it on the desk\nship it\n');
+      expect((await a.sync()).clean, isTrue);
+      server.putFile(
+        'note.md',
+        utf8.encode('# Plan\ntest it on the NAS\nship it\n'),
+      );
+      a.write('note.md', '# Plan\ntest it on the phone\nship it\n');
+      final next = await a.sync();
+      expect(next.conflicts.single.path, 'note.md', reason: next.summary());
+      expect(remoteText('note.md'), contains('on the NAS'));
+    });
+
+    test('a new file is listed once where the server has file ids', () async {
+      server.fileIds = true;
+      a.write('note.md', 'one');
+      expect((await a.sync()).clean, isTrue);
+      expect((await a.store.item(a.path, 'note.md'))!.remoteFileId, isNotNull);
+      a.write('note.md', 'two');
+      server.requests.clear();
+      await a.sync();
+      expect(dataRequests().where((r) => r.endsWith('note.md')), [
+        'PUT /dav/note.md',
+      ]);
+      expect((await a.store.item(a.path, 'note.md'))!.remoteFileId, isNotNull);
+    });
 
     test('a failing file is reported and the others still sync', () async {
       a.write('a.md', 'a');

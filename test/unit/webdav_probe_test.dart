@@ -39,6 +39,7 @@ void main() {
     expect(caps.fileIds, isTrue);
     expect(caps.checksums, isTrue);
     expect(caps.ocMtime, isTrue);
+    expect(caps.putEtags, isTrue);
     expect(caps.davClasses, containsAll(['1', '2']));
     expect(caps.probedAt, probedAt);
     expect(server.paths, ['Notes', 'Notes/a.md']);
@@ -60,7 +61,15 @@ void main() {
     expect(caps.fileIds, isFalse);
     expect(caps.checksums, isFalse);
     expect(caps.ocMtime, isFalse);
+    expect(caps.putEtags, isFalse);
     expect(server.paths, isEmpty);
+  });
+
+  test('weak ETags on a PUT do not stand for a listing', () async {
+    server.weakEtags = true;
+    final caps = await probe();
+    expect(caps.fileEtags, isTrue);
+    expect(caps.putEtags, isFalse);
   });
 
   test('file ETags without subtree-aware folder ETags', () async {
@@ -120,5 +129,11 @@ void main() {
     expect(caps.isStale(caps.probedAt.add(const Duration(days: 29))), isFalse);
     expect(caps.isStale(caps.probedAt.add(const Duration(days: 31))), isTrue);
     expect(caps.describe(), contains('no collection etags'));
+    // One stored before the probe measured what it does today.
+    final old = WebDavCapabilities.fromJson(
+      {...caps.toJson()}..remove('revision'),
+    )!;
+    expect(old.move, isTrue);
+    expect(old.isStale(caps.probedAt), isTrue);
   });
 }
