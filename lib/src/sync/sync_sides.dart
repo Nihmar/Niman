@@ -72,8 +72,9 @@ final class SyncSides {
   /// [hashLocal] for the library at [root].
   static Future<Map<String, String>> hashLocalIn(
     String root,
-    List<String> paths,
-  ) => Isolate.run(() => hashLocalFiles(root, paths));
+    List<String> paths, {
+    Hash algorithm = sha256,
+  }) => Isolate.run(() => hashLocalFiles(root, paths, algorithm: algorithm));
 
   /// The sha256 of the server's copy of [path], downloaded and dropped.
   Future<String> remoteSha(SyncTransfers transfers, String path) =>
@@ -284,6 +285,7 @@ final class SyncSides {
       ifMatch: ifMatch,
       ifNoneMatch: ifNoneMatch,
       modified: modified,
+      checksum: c.capabilities.checksums,
     );
     // What was sent, against what the plan hashed: a note rewritten while
     // the sync read it — a save landing between the scan and here, or
@@ -448,19 +450,20 @@ final class _ChangedDuringSync implements Exception {
   const new();
 }
 
-/// The sha256 of each of [paths] under [root], streamed; a file that
-/// vanished is left out.
+/// The [algorithm] hash of each of [paths] under [root], streamed; a file
+/// that vanished is left out.
 ///
 /// Top-level so `Isolate.run` can take it.
 Future<Map<String, String>> hashLocalFiles(
   String root,
-  List<String> paths,
-) async {
+  List<String> paths, {
+  Hash algorithm = sha256,
+}) async {
   final hashes = <String, String>{};
   for (final path in paths) {
     final file = File(p.join(root, path));
     if (!file.existsSync()) continue;
-    hashes[path] = (await sha256.bind(file.openRead()).first).toString();
+    hashes[path] = (await algorithm.bind(file.openRead()).first).toString();
   }
   return hashes;
 }

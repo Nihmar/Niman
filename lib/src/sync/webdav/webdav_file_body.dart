@@ -27,6 +27,23 @@ Stream<List<int>> webDavFileBody(
   }
 }
 
+/// The SHA-1 of [handle]'s bytes from its start: what servers that keep
+/// checksums know, where few know a SHA-256.
+Future<String> webDavFileSha1(RandomAccessFile handle) async {
+  late final String hex;
+  final digest = sha1.startChunkedConversion(
+    _TakeDigest((value) => hex = value.toString()),
+  );
+  await handle.setPosition(0);
+  while (true) {
+    final chunk = await handle.read(64 << 10);
+    if (chunk.isEmpty) break;
+    digest.add(chunk);
+  }
+  digest.close();
+  return hex;
+}
+
 /// Takes the one digest a chunked hash makes when it is closed.
 final class _TakeDigest implements Sink<Digest> {
   new(this._take);

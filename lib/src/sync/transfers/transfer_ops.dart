@@ -80,12 +80,14 @@ Future<WebDavUpload> uploadFromFile(
   String? ifMatch,
   bool ifNoneMatch = false,
   DateTime? modified,
+  bool checksum = false,
 }) => client.uploadFile(
   path,
   File(filePath),
   ifMatch: ifMatch,
   ifNoneMatch: ifNoneMatch,
   modified: modified,
+  checksum: checksum,
 );
 
 final class _DiscardSink implements StreamConsumer<List<int>> {

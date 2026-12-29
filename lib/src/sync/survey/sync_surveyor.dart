@@ -82,6 +82,7 @@ final class SyncSurveyor {
 
     final localSha = <String, String>{};
     final remoteSha = <String, String>{};
+    var same = const <String>{};
     SyncPlan decide() => planSync(
       local: scan.local,
       remote: scan.remote,
@@ -89,6 +90,7 @@ final class SyncSurveyor {
       capabilities: request.capabilities,
       localSha256: localSha,
       remoteSha256: remoteSha,
+      sameContent: same,
       rowCount: rowCount,
     );
     var plan = decide();
@@ -101,6 +103,10 @@ final class SyncSurveyor {
       ) {
         await scanner.hash(transfers, plan, localSha, remoteSha);
         plan = decide();
+      }
+      if (request.capabilities.checksums) {
+        same = await scanner.sameByChecksum(plan, scan);
+        if (same.isNotEmpty) plan = decide();
       }
     } finally {
       _hashing.stop();

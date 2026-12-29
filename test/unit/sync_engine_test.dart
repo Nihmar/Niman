@@ -605,6 +605,36 @@ void main() {
     expect(a.read('.niman/settings.json'), '{"historyVersions": 3}');
   });
 
+  test('files both sides hold alike are told by the server checksum, not '
+      'downloaded', () async {
+    server.checksums = true;
+    a
+      ..write('same.md', 'the same')
+      ..write('Dir/pic.png', 'png-bytes')
+      ..write('other.md', 'as long');
+    expect((await a.sync()).clean, isTrue);
+    // A file another program left there, with no checksum.
+    server.putFile('plain.md', utf8.encode('plain'));
+    b
+      ..write('same.md', 'the same')
+      ..write('Dir/pic.png', 'png-bytes')
+      ..write('other.md', 'AS LONG')
+      ..write('plain.md', 'plain');
+    server.requests.clear();
+
+    final first = await b.sync();
+    expect(first.done[SyncActionKind.record], 2, reason: first.summary());
+    expect(first.conflicts.single.path, 'other.md');
+    expect(
+      dataRequests().where((r) => r.startsWith('GET')),
+      unorderedEquals(['GET /dav/other.md', 'GET /dav/plain.md']),
+    );
+    // What was recorded is what a download would have: an edit travels.
+    b.write('same.md', 'the same, and more');
+    expect((await b.sync()).done[SyncActionKind.upload], 1);
+    expect(remoteText('same.md'), 'the same, and more');
+  });
+
   test('a local rename is one MOVE, not a new upload', () async {
     a.write('Old name.md', 'content');
     await a.sync();

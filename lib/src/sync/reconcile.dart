@@ -337,6 +337,10 @@ final class SyncDecision {
 /// first sync never deletes. Hashing comes first: a side that needs its
 /// hash is resolved before anything is decided.
 ///
+/// [sameContent] says the server's checksum told both sides hold the same
+/// bytes: what would be a `conflict`, whose first step is a download to find
+/// that out, is a `record`.
+///
 /// The [libraryStateFiles] are never deleted: where the table says
 /// `deleteRemote` they download, and where it says `trashLocal` they
 /// upload.
@@ -347,6 +351,7 @@ SyncDecision reconcilePath({
   required SyncItem? row,
   WebDavCapabilities? capabilities,
   String? remoteSha256,
+  bool sameContent = false,
 }) {
   final l = classifyLocal(local, row);
   final r = classifyRemote(
@@ -394,6 +399,9 @@ SyncDecision reconcilePath({
     checkRemoteFirst: !guardIfNoneMatch,
   );
 
+  SyncDecision bothChanged() =>
+      decide(sameContent ? SyncActionKind.record : SyncActionKind.conflict);
+
   final kept = libraryStateFiles.contains(path);
   return switch ((l.change, r.change)) {
     (SideChange.unchanged, SideChange.unchanged) => decide(
@@ -407,7 +415,7 @@ SyncDecision reconcilePath({
     (SideChange.unchanged, SideChange.changed) => decide(
       SyncActionKind.download,
     ),
-    (SideChange.changed, SideChange.changed) => decide(SyncActionKind.conflict),
+    (SideChange.changed, SideChange.changed) => bothChanged(),
     (SideChange.deleted, SideChange.unchanged) =>
       kept
           ? decide(SyncActionKind.download)
@@ -419,7 +427,7 @@ SyncDecision reconcilePath({
     (SideChange.deleted, SideChange.deleted) => decide(SyncActionKind.dropRow),
     (SideChange.created, SideChange.absent) => createRemote(),
     (SideChange.absent, SideChange.created) => decide(SyncActionKind.download),
-    (SideChange.created, SideChange.created) => decide(SyncActionKind.conflict),
+    (SideChange.created, SideChange.created) => bothChanged(),
     (SideChange.absent, SideChange.absent) => decide(SyncActionKind.nothing),
     // Unreachable: a row makes both sides row-relative, no row makes both
     // absolute; needsHash returned above.
@@ -495,7 +503,8 @@ final class SyncPlan {
 /// [local] and [remote] hold files only, by library-relative path;
 /// [rows] the agreed items. [localSha256] and [remoteSha256] carry the
 /// hashes computed for earlier `hashLocal` / `hashRemote` decisions —
-/// the engine loops until [SyncPlan.needsHashes] is false.
+/// the engine loops until [SyncPlan.needsHashes] is false. [sameContent] are
+/// the paths whose two sides the server's checksums found equal.
 ///
 /// Then pairs renames (docs/records/sync.md, "Server capabilities"):
 ///
@@ -515,6 +524,7 @@ SyncPlan planSync({
   WebDavCapabilities? capabilities,
   Map<String, String> localSha256 = const {},
   Map<String, String> remoteSha256 = const {},
+  Set<String> sameContent = const {},
   int? rowCount,
 }) {
   final paths = {
@@ -539,6 +549,7 @@ SyncPlan planSync({
       row: rows[path],
       capabilities: capabilities,
       remoteSha256: remoteSha256[path],
+      sameContent: sameContent.contains(path),
     );
     if (decision.kind != SyncActionKind.nothing) decisions[path] = decision;
   }

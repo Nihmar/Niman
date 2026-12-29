@@ -46,6 +46,7 @@ final class InlineSyncTransfers implements SyncTransfers {
     String? ifMatch,
     bool ifNoneMatch = false,
     DateTime? modified,
+    bool checksum = false,
   }) => uploadFromFile(
     _client,
     path,
@@ -53,6 +54,7 @@ final class InlineSyncTransfers implements SyncTransfers {
     ifMatch: ifMatch,
     ifNoneMatch: ifNoneMatch,
     modified: modified,
+    checksum: checksum,
   );
 
   @override

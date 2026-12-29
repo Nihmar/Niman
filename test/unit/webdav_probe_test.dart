@@ -72,6 +72,19 @@ void main() {
     expect(caps.putEtags, isFalse);
   });
 
+  test('an upload with a checksum is told what it was sent with', () async {
+    await client.upload(
+      'a.md',
+      open: () => Stream.value([1]),
+      length: 1,
+      sha1: 'bf8b4530d8d246dd74ac53a13471bba17941dff7',
+    );
+    expect(
+      server.requests.last.headers['oc-checksum'],
+      'SHA1:bf8b4530d8d246dd74ac53a13471bba17941dff7',
+    );
+  });
+
   test('file ETags without subtree-aware folder ETags', () async {
     server.collectionEtags = false;
     final caps = await probe();

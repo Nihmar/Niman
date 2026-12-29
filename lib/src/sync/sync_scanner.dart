@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:crypto/crypto.dart' show sha1;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/reconcile.dart';
@@ -263,6 +264,31 @@ final class SyncScanner {
   }
 
   // --- hashing --------------------------------------------------------
+
+  /// The paths [plan] takes for conflicts whose two sides are the same file,
+  /// by the size and the SHA-1 the server lists: they need no download to
+  /// find that out. A path with no SHA-1 is not among them.
+  Future<Set<String>> sameByChecksum(SyncPlan plan, SyncScan scan) async {
+    final listed = {
+      for (final d in plan.decisions)
+        if (d.kind == SyncActionKind.conflict &&
+            scan.local[d.path]?.size == scan.remote[d.path]?.size)
+          d.path: ?scan.remote[d.path]?.checksums['sha1'],
+    };
+    if (listed.isEmpty) return const {};
+    final here = await SyncSides.hashLocalIn(root, [
+      ...listed.keys,
+    ], algorithm: sha1);
+    final same = {
+      for (final MapEntry(key: path, value: sum) in listed.entries)
+        if (here[path] == sum) path,
+    };
+    _log.info(
+      'hash: ${same.length} of ${listed.length} files on both sides are the '
+      "same by the server's checksum",
+    );
+    return same;
+  }
 
   /// Hashes the local and remote paths [plan] is waiting for into
   /// [localSha] and [remoteSha]; a remote file gone since the listing

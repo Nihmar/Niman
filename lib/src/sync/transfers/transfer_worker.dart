@@ -100,6 +100,7 @@ final class _TransferWorker {
             ifMatch: request.ifMatch,
             ifNoneMatch: request.ifNoneMatch,
             modified: request.modified,
+            checksum: request.checksum,
           ),
         };
       } on WebDavFailure catch (e) {

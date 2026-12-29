@@ -329,7 +329,9 @@ final class WebDavClient {
   /// time. [ifMatch] sends `If-Match` (a changed remote fails as
   /// [WebDavPrecondition]); [ifNoneMatch] sends `If-None-Match: *` (an
   /// existing remote fails the same way). [modified] goes out as
-  /// `X-OC-Mtime`, which servers that do not know it ignore.
+  /// `X-OC-Mtime`, which servers that do not know it ignore. [sha1], the
+  /// body's, goes out as `OC-Checksum`, which a server that keeps checksums
+  /// lists the file with.
   Future<WebDavUpload> upload(
     String path, {
     required Stream<List<int>> Function() open,
@@ -337,6 +339,7 @@ final class WebDavClient {
     String? ifMatch,
     bool ifNoneMatch = false,
     DateTime? modified,
+    String? sha1,
   }) async {
     final clock = Stopwatch()..start();
     // A weak ETag cannot guard anything (a caller that plans with
@@ -352,6 +355,7 @@ final class WebDavClient {
         if (ifNoneMatch) 'If-None-Match': '*',
         if (modified != null)
           'X-OC-Mtime': '${modified.millisecondsSinceEpoch ~/ 1000}',
+        if (sha1 != null) 'OC-Checksum': 'SHA1:$sha1',
       },
       body: () => open().map((chunk) {
         _bytesSent += chunk.length;
@@ -404,6 +408,9 @@ final class WebDavClient {
   /// redirect — and the editor keeps the note unsaved until its next save
   /// (#763). Either way the bytes sent are one version of the file.
   ///
+  /// With [checksum] the file is read once more, before it is sent, for the
+  /// SHA-1 that goes with it.
+  ///
   /// [WebDavUpload.sha256] is the digest of the bytes actually sent: what a
   /// caller with a plan compares its own hash against.
   Future<WebDavUpload> uploadFile(
@@ -412,10 +419,12 @@ final class WebDavClient {
     String? ifMatch,
     bool ifNoneMatch = false,
     DateTime? modified,
+    bool checksum = false,
   }) async {
     final handle = await file.open();
     try {
       final length = await handle.length();
+      final sha1 = checksum ? await webDavFileSha1(handle) : null;
       String? sent;
       final result = await upload(
         path,
@@ -424,6 +433,7 @@ final class WebDavClient {
         ifMatch: ifMatch,
         ifNoneMatch: ifNoneMatch,
         modified: modified,
+        sha1: sha1,
       );
       return WebDavUpload(
         created: result.created,

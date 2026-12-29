@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:crypto/crypto.dart' show sha1;
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/sync/webdav/webdav_client.dart';
@@ -63,7 +64,8 @@ final class WebDavCapabilities {
   /// Items carry `oc:fileid` (remote renames are detectable).
   final bool fileIds;
 
-  /// Items carry `oc:checksums`.
+  /// A file is listed with the SHA-1 of its content (`oc:checksums`) when it
+  /// was sent with one.
   final bool checksums;
 
   /// The server keeps the `X-OC-Mtime` sent with an upload.
@@ -98,7 +100,7 @@ final class WebDavCapabilities {
       'no If-None-Match (PROPFIND before PUT)',
     if (move) 'MOVE' else 'no MOVE (DELETE + PUT)',
     if (fileIds) 'file ids' else 'no file ids (renames = delete + create)',
-    if (checksums) 'checksums' else 'no checksums (sha256 while streaming)',
+    if (checksums) 'checksums' else 'no checksums (equal files are downloaded)',
     if (ocMtime) 'X-OC-Mtime' else "no X-OC-Mtime (server's mtime)",
     if (putEtags) 'ETag on PUT' else 'no ETag on PUT (PROPFIND after PUT)',
   ].join('; ');
@@ -238,6 +240,16 @@ Future<WebDavCapabilities> probeWebDav(
       () => _put(client, file, 'niman probe 4', ifNoneMatch: true),
     );
 
+    var checksums = false;
+    try {
+      const text = 'niman probe, with its checksum';
+      final sum = sha1.convert(utf8.encode(text)).toString();
+      await _put(client, file, text, sha1: sum);
+      checksums = (await client.stat(file))?.checksums['sha1'] == sum;
+    } on WebDavFailure catch (e) {
+      if (e is WebDavAuthFailure || e is WebDavRetryable) rethrow;
+    }
+
     var ocMtime = false;
     final stamp = DateTime.utc(2001, 2, 3, 4, 5, 6);
     try {
@@ -267,7 +279,7 @@ Future<WebDavCapabilities> probeWebDav(
       ifNoneMatch: ifNoneMatch,
       move: move,
       fileIds: file1.fileId != null,
-      checksums: file1.checksums.isNotEmpty,
+      checksums: checksums,
       ocMtime: ocMtime,
       putEtags: putEtags,
     );
@@ -318,6 +330,7 @@ Future<WebDavUpload> _put(
   String? ifMatch,
   bool ifNoneMatch = false,
   DateTime? modified,
+  String? sha1,
 }) {
   final bytes = utf8.encode(text);
   return client.upload(
@@ -327,6 +340,7 @@ Future<WebDavUpload> _put(
     ifMatch: ifMatch,
     ifNoneMatch: ifNoneMatch,
     modified: modified,
+    sha1: sha1,
   );
 }
 

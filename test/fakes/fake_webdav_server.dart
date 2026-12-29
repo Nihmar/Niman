@@ -29,6 +29,7 @@ final class _Node {
   final bool folder;
   Uint8List bytes;
   int version;
+  String? checksum;
   DateTime modified = DateTime.utc(2000);
   late final String id = '${_ids++}'.padLeft(8, '0');
 
@@ -114,7 +115,8 @@ final class FakeWebDavServer {
   /// `oc:fileid` is served.
   bool fileIds = false;
 
-  /// `oc:checksums` (SHA1 placeholder) is served.
+  /// `oc:checksums` is served for a file sent with an `OC-Checksum`, and no
+  /// other, as Nextcloud does.
   bool checksums = false;
 
   /// `X-OC-Mtime` is honored.
@@ -250,6 +252,7 @@ final class FakeWebDavServer {
       node
         ..bytes = Uint8List.fromList(bytes)
         ..version = ++_tick
+        ..checksum = null
         ..modified = _second(clock());
     }
     _touchAncestors(path);
@@ -521,10 +524,10 @@ final class FakeWebDavServer {
         out.write('<${p}getetag>${_etag(item)}</${p}getetag>');
       }
       if (fileIds) out.write('<oc:fileid>${item.id}</oc:fileid>');
-      if (checksums && !item.folder) {
+      if (checksums && item.checksum != null) {
         out.write(
-          '<oc:checksums><oc:checksum>SHA1:ABCDEF MD5:0123 '
-          '</oc:checksum></oc:checksums>',
+          '<oc:checksums><oc:checksum>${item.checksum}</oc:checksum>'
+          '</oc:checksums>',
         );
       }
       // What the server lacks comes back 404, as real servers do.
@@ -660,7 +663,7 @@ final class FakeWebDavServer {
       }
     }
     putFile(path, bytes);
-    final node = _tree[path]!;
+    final node = _tree[path]!..checksum = headers['oc-checksum'];
     final mtime = int.tryParse(headers['x-oc-mtime'] ?? '');
     if (ocMtime && mtime != null) {
       node.modified = DateTime.fromMillisecondsSinceEpoch(
