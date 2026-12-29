@@ -13,6 +13,7 @@ import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/ui/projects/manuscript/manuscript_kind.dart';
+import 'package:niman/src/ui/projects/manuscript/manuscript_read.dart';
 import 'package:niman/src/ui/projects/project_sheets.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -425,6 +426,29 @@ void main() {
       );
     });
 
+    testWidgets('a chapter named while the note changes is not lost', (
+      tester,
+    ) async {
+      await boot(tester, size: const Size(400, 900));
+      Future<void> name(String name, {required String meanwhile}) async {
+        await tester.enterText(find.byType(TextField).last, name);
+        host.applyEdit(host.value.replaceFirst('## ', '## $meanwhile\n\n## '));
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await settle(tester);
+      }
+
+      await tap(tester, 'manuscript-chapter-menu-1');
+      await tap(tester, 'manuscript-chapter-rename');
+      await name('The quay', meanwhile: 'Before');
+      expect(host.value, contains('## The quay\n\n- [[The lamp]]'));
+      expect(host.value, contains('## Before\n\n## The keeper'));
+
+      await tap(tester, 'manuscript-add-chapter');
+      await name('The end', meanwhile: 'Earlier');
+      expect(host.value, contains('## The end'));
+      expect(host.value, contains('## Earlier'));
+    });
+
     testWidgets('on a phone a chapter is renamed, moved and added, and a scene '
         'made in it', (tester) async {
       await boot(tester, size: const Size(400, 900));
@@ -440,6 +464,29 @@ void main() {
       await settle(tester);
       expect(host.value, contains('- [[The lamp]]\n- [[Fog]]\n'));
     });
+  });
+
+  testWidgets('outside a project it is no empty page after another was read', (
+    tester,
+  ) async {
+    await boot(tester, size: const Size(400, 900));
+    await tap(tester, 'manuscript-reads');
+    expect(find.byType(ManuscriptRead), findsOneWidget);
+    unawaited(controller.ops!.delete('Orsa.md'));
+    controller.notify();
+    await settle(tester);
+    expect(find.byType(ManuscriptRead), findsNothing);
+    expect(find.text('Arrival'), findsOneWidget);
+    // One of a project is read, as it was left.
+    await controller.createNote(
+      parentPath: '',
+      name: 'Orsa',
+      content: '---\ntype: project\nproject: ${AppStrings.novelType}\n---\n',
+    );
+    controller.notify();
+    await settle(tester);
+    expect(find.byType(ManuscriptRead), findsOneWidget);
+    await tap(tester, 'manuscript-reads');
   });
 
   testWidgets('outside a project the book is shown, and scenes are moved but '

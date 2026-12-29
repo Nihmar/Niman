@@ -34,6 +34,7 @@ import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/views/export_view_blocks.dart';
 import 'package:niman/src/whiteboard/whiteboard_content.dart';
+import 'package:niman/src/whiteboard/whiteboard_path.dart';
 import 'package:path/path.dart' as p;
 
 /// The projects of a library as the shell holds them.
@@ -254,7 +255,7 @@ final class ShellProjects {
       final _ = await ops.ensureFolder(folder);
       final made = await ops.createNote(
         parentPath: folder,
-        name: pick.typed.isEmpty ? name : pick.typed,
+        name: whiteboardNameOf(pick.typed) ?? name,
         content: content,
         extension: '.canvas',
       );

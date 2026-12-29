@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:niman/src/projects/story_calendar.dart';
 import 'package:niman/src/projects/story_date.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -83,6 +84,8 @@ final class _MonthDialogState extends State<_MonthDialog> {
                 key: const Key('story-month-name'),
                 controller: _name,
                 autofocus: true,
+                // In the note it opens the leap days.
+                inputFormatters: [FilteringTextInputFormatter.deny('+')],
                 decoration: InputDecoration(labelText: AppStrings.catalogName),
                 onChanged: (_) => setState(() {}),
                 onSubmitted: (_) => _submit(),

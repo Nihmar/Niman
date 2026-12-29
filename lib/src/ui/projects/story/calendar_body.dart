@@ -196,17 +196,16 @@ final class _StoryCalendarBodyState extends State<StoryCalendarBody> {
             tooltip: name,
             onSelected: (change) => unawaited(_change(change)),
             itemBuilder: (context) => [
-              if (at > 0)
+              for (final (step, label, can) in [
+                (-1, AppStrings.kanbanMoveUp, at > 0),
+                (1, AppStrings.kanbanMoveDown, at < months.length - 1),
+              ])
                 menuItem(
                   context,
-                  value: MonthsChange.move(months, at, -1),
-                  child: Text(AppStrings.kanbanMoveUp),
-                ),
-              if (at < months.length - 1)
-                menuItem(
-                  context,
-                  value: MonthsChange.move(months, at, 1),
-                  child: Text(AppStrings.kanbanMoveDown),
+                  key: Key('story-month-${step < 0 ? 'up' : 'down'}'),
+                  value: can ? MonthsChange.move(months, at, step) : null,
+                  enabled: can,
+                  child: Text(label),
                 ),
               menuItem(
                 context,

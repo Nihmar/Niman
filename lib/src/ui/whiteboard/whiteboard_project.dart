@@ -9,6 +9,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/frontmatter/typed_note.dart';
 import 'package:niman/src/projects/library_projects.dart';
 import 'package:niman/src/projects/manuscript.dart';
@@ -40,6 +41,8 @@ final class WhiteboardProject extends ChangeNotifier {
   /// The whiteboard's library-relative path.
   final String whiteboard;
 
+  static const _log = AppLogger(name: 'whiteboard');
+
   Map<String, TypedNote> _notes = const {};
   Map<String, List<ProjectField>> _shown = const {};
   Map<String, ScenePlace> _places = const {};
@@ -70,7 +73,10 @@ final class WhiteboardProject extends ChangeNotifier {
   }
 
   void _look() {
-    final reading = _read();
+    // A library that closes meanwhile leaves the cards as they are.
+    final reading = _read().onError<Object>(
+      (error, _) => _log.warning('project of $whiteboard not read: $error'),
+    );
     _reading = reading;
     unawaited(
       reading.whenComplete(() {

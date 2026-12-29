@@ -130,10 +130,10 @@ final class _ProjectsColumnState extends State<ProjectsColumn> {
       for (var wanted = 0; wanted < 3; wanted++) {
         for (final note in children) {
           if (rank(note) != wanted) continue;
-          final project = note.isDir ? projects.of(note.path) : null;
-          final own = project?.folder == note.path;
-          // A project's own note is its row.
-          if (_notes[note.path]?.type == projectNoteType) continue;
+          final project = projects.of(note.path);
+          final own = note.isDir && project?.folder == note.path;
+          // A project's own note is its row; another one is a note like any.
+          if (project?.notePath == note.path) continue;
           rows.add((
             path: note.path,
             isDir: note.isDir,

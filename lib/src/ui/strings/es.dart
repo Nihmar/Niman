@@ -7225,6 +7225,9 @@ final class SpanishStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'La tarjeta vuelve a ser texto; la nota se queda en la biblioteca.';
   @override
+  String get whiteboardIdTwice =>
+      'No se ha cambiado: otra tarjeta o flecha del archivo tiene el mismo id.';
+  @override
   String get whiteboardOutsideGroups => 'Fuera de los grupos';
   @override
   String get whiteboardNoteMissing => 'Nota no encontrada';

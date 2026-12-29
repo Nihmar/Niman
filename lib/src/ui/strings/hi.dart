@@ -7028,6 +7028,9 @@ final class HindiStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'कार्ड फिर से टेक्स्ट है; नोट लाइब्रेरी में रहता है।';
   @override
+  String get whiteboardIdTwice =>
+      'नहीं बदला गया: फ़ाइल में किसी दूसरे कार्ड या तीर की id यही है।';
+  @override
   String get whiteboardOutsideGroups => 'समूहों के बाहर';
   @override
   String get whiteboardNoteMissing => 'नोट नहीं मिला';

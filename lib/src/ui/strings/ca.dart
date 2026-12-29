@@ -7230,6 +7230,9 @@ final class CatalanStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'La targeta torna a ser text; la nota es queda a la biblioteca.';
   @override
+  String get whiteboardIdTwice =>
+      "No s'ha canviat: una altra targeta o fletxa del fitxer té el mateix id.";
+  @override
   String get whiteboardOutsideGroups => 'Fora dels grups';
   @override
   String get whiteboardNoteMissing => 'Nota no trobada';

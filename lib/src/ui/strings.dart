@@ -3399,6 +3399,7 @@ final class AppStrings {
   static String get whiteboardCards => _s.whiteboardCards;
   static String get whiteboardArrows => _s.whiteboardArrows;
   static String get whiteboardTurnUndoNotice => _s.whiteboardTurnUndoNotice;
+  static String get whiteboardIdTwice => _s.whiteboardIdTwice;
   static String get whiteboardOutsideGroups => _s.whiteboardOutsideGroups;
   static String get whiteboardNoteMissing => _s.whiteboardNoteMissing;
   static String get whiteboardLookFor => _s.whiteboardLookFor;

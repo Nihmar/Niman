@@ -26,7 +26,7 @@ final class WhiteboardStyle {
     return WhiteboardStyle._(
       text,
       rootOpen: open,
-      rootClose: root.members.isEmpty ? open.substring(0, at) : null,
+      rootClose: root.members.isEmpty ? open.substring(0, at + 1) : null,
       indent: at < 0 ? null : open.substring(at + 1),
       colon: root.members.isEmpty ? ':' : _colonOf(text, root.members.last),
       filled: arrays,

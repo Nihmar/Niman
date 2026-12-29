@@ -7192,6 +7192,9 @@ final class CroatianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Kartica je opet tekst; napomena ostaje u knjižnici.';
   @override
+  String get whiteboardIdTwice =>
+      'Nije promijenjeno: druga kartica ili strelica u datoteci ima isti id.';
+  @override
   String get whiteboardOutsideGroups => 'Izvan grupa';
   @override
   String get whiteboardNoteMissing => 'Napomena nije pronađena';

@@ -24,6 +24,7 @@ SnackBar whiteboardNoticeBar(
     .otherVersionKept => AppStrings.whiteboardChangedOnDisk,
     .saveFailed => AppStrings.whiteboardSaveFailed,
     .fileGone => AppStrings.whiteboardGone,
+    .idTwice => AppStrings.whiteboardIdTwice,
   }),
   action: switch (notice) {
     .fileGone => SnackBarAction(
@@ -34,6 +35,6 @@ SnackBar whiteboardNoticeBar(
       label: AppStrings.whiteboardChooseText,
       onPressed: choose,
     ),
-    .otherVersionKept || .saveFailed => null,
+    .otherVersionKept || .saveFailed || .idTwice => null,
   },
 );

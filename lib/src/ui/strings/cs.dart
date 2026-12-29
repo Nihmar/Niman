@@ -7116,6 +7116,9 @@ final class CzechStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Karta je znovu text; poznámka zůstává v knihovně.';
   @override
+  String get whiteboardIdTwice =>
+      'Nezměněno: jiná karta nebo šipka v souboru má stejné id.';
+  @override
   String get whiteboardOutsideGroups => 'Mimo skupiny';
   @override
   String get whiteboardNoteMissing => 'Poznámka nenalezena';

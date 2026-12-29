@@ -18,6 +18,7 @@ import 'package:niman/src/ui/whiteboard/whiteboard_steps.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
 import 'package:niman/src/whiteboard/whiteboard_merges.dart';
+import 'package:niman/src/whiteboard/whiteboard_twice.dart';
 import 'package:path/path.dart' as p;
 
 /// The open whiteboard's text, document, undo history and save state.
@@ -443,6 +444,11 @@ final class WhiteboardSession extends ChangeNotifier {
     if (_closed) return;
     _closed = true;
     unawaited(_changes?.cancel());
+    // Settled by hand, or on another device: nothing is listed for it.
+    if (_document case final document?
+        when whiteboardTextsTwice(document).isEmpty) {
+      WhiteboardMerges.forget(_path);
+    }
     final tracker = services.unsavedTracker;
     try {
       // The write, or its failure, is the tracker's from here on.

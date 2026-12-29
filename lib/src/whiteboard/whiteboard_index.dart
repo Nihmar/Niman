@@ -12,10 +12,10 @@ final class WhiteboardIndex {
   new(Iterable<WhiteboardNode> nodes, {this.cellSize = 512}) {
     for (final node in nodes) {
       final rect = _rectOf(node);
-      final left = (rect.left / cellSize).floor();
-      final top = (rect.top / cellSize).floor();
-      final right = (rect.right / cellSize).floor();
-      final bottom = (rect.bottom / cellSize).floor();
+      final left = _cellOf(rect.left);
+      final top = _cellOf(rect.top);
+      final right = _cellOf(rect.right);
+      final bottom = _cellOf(rect.bottom);
       // A huge node (a group over a big canvas) is kept apart rather than
       // in hundreds of buckets; there are few groups.
       if ((right - left + 1) * (bottom - top + 1) > 64) {
@@ -38,25 +38,31 @@ final class WhiteboardIndex {
 
   /// The nodes whose box meets [world], each once, in no particular order.
   List<WhiteboardNode> visible(Rect world) {
-    final left = (world.left / cellSize).floor();
-    final top = (world.top / cellSize).floor();
-    final right = (world.right / cellSize).floor();
-    final bottom = (world.bottom / cellSize).floor();
-    final seen = <String>{};
+    final left = _cellOf(world.left);
+    final top = _cellOf(world.top);
+    final right = _cellOf(world.right);
+    final bottom = _cellOf(world.bottom);
+    // Asked for more cells than there are, the ones there are will do.
+    final cells = (right - left + 1) * (bottom - top + 1) > _cells.length
+        ? _cells.values
+        : [
+            for (var y = top; y <= bottom; y++)
+              for (var x = left; x <= right; x++) ?_cells[(x, y)],
+          ];
+    // By the card itself: a file may give two of them the same id.
+    final seen = Set<WhiteboardNode>.identity();
     final out = <WhiteboardNode>[];
-    for (var y = top; y <= bottom; y++) {
-      for (var x = left; x <= right; x++) {
-        for (final (node, rect)
-            in _cells[(x, y)] ?? const <(WhiteboardNode, Rect)>[]) {
-          if (seen.add(node.id) && rect.overlaps(world)) out.add(node);
-        }
-      }
-    }
-    for (final (node, rect) in _large) {
-      if (seen.add(node.id) && rect.overlaps(world)) out.add(node);
+    for (final (node, rect)
+        in cells.expand((cell) => cell).followedBy(_large)) {
+      if (seen.add(node) && rect.overlaps(world)) out.add(node);
     }
     return out;
   }
+
+  /// The row or the column of [at]. A coordinate past any whiteboard's is held
+  /// at a limit: `floor` answers the largest integer for it, and a loop up to
+  /// that one never ends.
+  int _cellOf(double at) => (at.clamp(-1e9, 1e9) / cellSize).floor();
 
   static Rect _rectOf(WhiteboardNode node) =>
       Rect.fromLTWH(node.x, node.y, node.width, node.height);

@@ -440,6 +440,8 @@ void main() {
       );
       final bare = addNode('{}', _textNode('n', 'New'));
       expect(WhiteboardDocument.parse(bare).nodes.single.id, 'n');
+      expect(bare, endsWith(']\n}'));
+      expect(addNode('{}\r\n', _textNode('n', 'New')), endsWith(']\r\n}\r\n'));
       expect(
         WhiteboardDocument.parse(
           addNode(emptyWhiteboardText, _textNode('n', 'New')),

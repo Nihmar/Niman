@@ -7079,6 +7079,9 @@ final class LatvianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Kartīte atkal ir teksts; piezīme paliek bibliotēkā.';
   @override
+  String get whiteboardIdTwice =>
+      'Nav mainīts: citai kartītei vai bultiņai failā ir tas pats id.';
+  @override
   String get whiteboardOutsideGroups => 'Ārpus grupām';
   @override
   String get whiteboardNoteMissing => 'Piezīme nav atrasta';

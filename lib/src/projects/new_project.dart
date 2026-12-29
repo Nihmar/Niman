@@ -91,9 +91,19 @@ Future<NewProjectPlan> planNewProject(
     return (folder: folder, notes: notes, folders: const <String>[]);
   }
   if (template(manuscriptNoteType) case final text?) {
-    final title =
+    final named =
         readTemplateDirectives(text, context: context).filename ??
         AppStrings.novelManuscript;
+    // A project called as its Manuscript keeps its own note.
+    final own = notes.keys.single.toLowerCase();
+    var title = named;
+    for (
+      var n = 1;
+      resolvePath(folder, '$title.md').toLowerCase() == own;
+      n++
+    ) {
+      title = '$named $n';
+    }
     notes[resolvePath(folder, '$title.md')] = renderTemplate(
       text,
       title: title,

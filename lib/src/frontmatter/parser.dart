@@ -65,7 +65,8 @@ final class Frontmatter {
   /// resolver answers to.
   final List<String> aliases;
 
-  /// The `type:` value: the note kind, or null for a plain note.
+  /// The `type:` value, lowercased as the index has it: the note kind, or null
+  /// for a plain note.
   final String? type;
 
   /// The `date:` value when it reads as a date, else null.
@@ -185,7 +186,7 @@ Frontmatter _frontmatterOf(YamlMap doc) {
     title: _nonEmpty(_firstOf(fields, 'title')),
     tags: _dedupe([for (final tag in rawTags) normalizeTag(tag)]),
     aliases: _dedupe(fields['aliases'] ?? const <String>[]),
-    type: _nonEmpty(_firstOf(fields, 'type')),
+    type: _nonEmpty(_firstOf(fields, 'type'))?.toLowerCase(),
     date: _asDate(doc['date']),
     pinned: _asBool(doc['pinned']),
   );
@@ -214,8 +215,9 @@ int frontmatterLineCount(List<String> lines) {
 /// whether to warn, so it does not build the fields.
 String? frontmatterErrorIn(String text) => parseFrontmatter(text)?.error;
 
-/// The `type:` value of the leading frontmatter block, or null when the
-/// note has no frontmatter block, no `type` key or an empty value.
+/// The `type:` value of the leading frontmatter block, lowercased as the index
+/// has it, or null when the note has no frontmatter block, no `type` key or an
+/// empty value.
 ///
 /// A deliberate shortcut past [parseFrontmatter]: it scans for one key and
 /// stops, so deciding whether a note needs a kind GUI costs a few lines of
@@ -241,7 +243,7 @@ String? frontmatterTypeOf(String text) {
     final value = _withoutComment(trimmed.substring(colon + 1).trim());
     // Trimmed around the quotes as well: the full parse stores a scalar
     // trimmed, so `type: " list "` is `list` there too.
-    return _nonEmpty(_unquote(value).trim());
+    return _nonEmpty(_unquote(value).trim())?.toLowerCase();
   }
   return null;
 }

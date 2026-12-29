@@ -7171,6 +7171,9 @@ final class GalicianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'A tarxeta volve ser texto; a nota queda na biblioteca.';
   @override
+  String get whiteboardIdTwice =>
+      'Non se cambiou: outra tarxeta ou frecha do ficheiro ten o mesmo id.';
+  @override
   String get whiteboardOutsideGroups => 'Fóra dos grupos';
   @override
   String get whiteboardNoteMissing => 'Nota non atopada';

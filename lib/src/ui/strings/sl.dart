@@ -7137,6 +7137,9 @@ final class SlovenianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Kartica je spet besedilo; opomba ostane v knjižnici.';
   @override
+  String get whiteboardIdTwice =>
+      'Ni spremenjeno: druga kartica ali puščica v datoteki ima isti id.';
+  @override
   String get whiteboardOutsideGroups => 'Zunaj skupin';
   @override
   String get whiteboardNoteMissing => 'Opombe ni mogoče najti';

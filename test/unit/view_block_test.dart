@@ -196,6 +196,18 @@ void main() {
       expect(OverviewPanels.of('').withPanels(const []), '');
     });
 
+    test('the one of two alike that was pressed is the one that changes', () {
+      const view = '```view\nshow: timeline\n```';
+      const note = '$view\n\n$view\n';
+      final second = OverviewPanels.of(note).panels[1];
+      String? changed(String now) =>
+          OverviewPanels.of(now).withView(second, 1, 'show: counts');
+      expect(changed(note), '$view\n\n```view\nshow: counts\n```\n');
+      // It moved, and it went.
+      expect(changed('$view\n\nText.\n'), startsWith('```view\nshow: counts'));
+      expect(changed('Text.\n'), isNull);
+    });
+
     test('are made wide, titled and changed one at a time', () {
       final panel = OverviewPanels.of(note).panels[1];
       expect(panel.half, isTrue);

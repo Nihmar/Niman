@@ -7232,6 +7232,10 @@ final class DutchStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'De kaart is weer tekst; de notitie blijft in de bibliotheek.';
   @override
+  String get whiteboardIdTwice =>
+      'Niet gewijzigd: een andere kaart of pijl in het bestand heeft '
+      'dezelfde id.';
+  @override
   String get whiteboardOutsideGroups => 'Buiten de groepen';
   @override
   String get whiteboardNoteMissing => 'Notitie niet gevonden';

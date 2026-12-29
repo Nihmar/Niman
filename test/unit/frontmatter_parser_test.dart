@@ -254,4 +254,11 @@ void main() {
       expect(normalizeTag(' # x '), ' x');
     });
   });
+
+  test('a type is the same however it is written, as the index has it', () {
+    const note = '---\ntype: Manuscript\n---\n';
+    expect(frontmatterTypeOf(note), 'manuscript');
+    expect(parseFrontmatter(note)!.type, 'manuscript');
+    expect(parseFrontmatter(note)!.fields['type'], ['Manuscript']);
+  });
 }

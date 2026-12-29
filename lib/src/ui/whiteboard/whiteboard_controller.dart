@@ -286,10 +286,11 @@ final class WhiteboardController extends ChangeNotifier
 
   bool _firstChange = true;
 
-  /// Starts writing in the text card [id], near enough to read it.
+  /// Starts writing in the text card [id], near enough to read it; not in one
+  /// whose text could not be written.
   void startWriting(String id) {
     final node = _scene?.nodes[id];
-    if (node == null || !node.isText) return;
+    if (node == null || !node.isText || commands.refuses([id])) return;
     final box = whiteboardRectOf(node);
     if (viewport.distance != WhiteboardDistance.near) {
       viewport.zoomTo(1, at: viewport.rectToScreen(box).center);

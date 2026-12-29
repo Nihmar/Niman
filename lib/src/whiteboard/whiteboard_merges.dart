@@ -58,7 +58,8 @@ final class WhiteboardMerged {
     _ => null,
   };
 
-  String get _json => jsonEncode({
+  String _json(String path) => jsonEncode({
+    'path': path,
     'base': base,
     'ours': ours,
     'theirs': theirs,
@@ -105,23 +106,17 @@ abstract final class WhiteboardMerges {
   @visibleForTesting
   static Future<void> written() => _queue;
 
-  static void _queued(String key, Future<void> Function(File file) write) {
+  static void _queued(Future<void> Function(String folder) job) {
     _queue = _queue.then((_) async {
       try {
-        await write(await _fileOf(key));
+        await job(p.join(await rootDir(), 'whiteboard-merges'));
       } on Object catch (error) {
         _log.warning('the list of what was merged is not on disk: $error');
       }
     });
   }
 
-  static Future<File> _fileOf(String key) async => File(
-    p.join(
-      await rootDir(),
-      'whiteboard-merges',
-      '${sha1.convert(utf8.encode(key))}.json',
-    ),
-  );
+  static String _nameOf(String key) => '${sha1.convert(utf8.encode(key))}.json';
 
   /// Keeps what [result] made of the whiteboard at the absolute [path], when
   /// it kept a text twice.
@@ -140,23 +135,102 @@ abstract final class WhiteboardMerges {
       theirs: theirs,
       twice: result.duplicated,
     );
-    _queued(key, (file) => _write(file.path, merged));
+    clean();
+    _queued((folder) => _write(folder, key, merged));
   }
 
-  static Future<void> _write(String path, WhiteboardMerged merged) =>
+  static Future<void> _write(
+    String folder,
+    String key,
+    WhiteboardMerged merged,
+  ) => Isolate.run(() async {
+    await Directory(folder).create(recursive: true);
+    await writeFileAtomically(
+      File(p.join(folder, _nameOf(key))),
+      utf8.encode(merged._json(key)),
+    );
+  });
+
+  /// Carries the lists of what moved from [from] to [to], absolute paths: a
+  /// whiteboard, or a folder that may hold some.
+  static void moved(String from, String to) {
+    final (old, now) = (p.canonicalize(from), p.canonicalize(to));
+    if (old == now) return;
+    for (final key in [..._last.keys]) {
+      if (_movedKey(key, old, now) case final at?) {
+        _last[at] = _last.remove(key)!;
+      }
+    }
+    _queued((folder) => _move(folder, old, now));
+  }
+
+  /// Where [key] is once [old] is [now]; null when it did not move.
+  static String? _movedKey(String key, String old, String now) => key == old
+      ? now
+      : p.isWithin(old, key)
+      ? p.join(now, p.relative(key, from: old))
+      : null;
+
+  static Future<void> _move(String folder, String old, String now) =>
       Isolate.run(() async {
-        final file = File(path);
-        await file.parent.create(recursive: true);
-        await writeFileAtomically(file, utf8.encode(merged._json));
+        await for (final (file, json) in _files(folder)) {
+          final path = json['path'];
+          if (path is! String) continue;
+          final at = _movedKey(path, old, now);
+          if (at == null) continue;
+          await writeFileAtomically(
+            File(p.join(folder, _nameOf(at))),
+            utf8.encode(jsonEncode({...json, 'path': at})),
+          );
+          await file.delete();
+        }
       });
+
+  /// Forgets the lists of the whiteboards that are no longer there.
+  static void clean() => _queued((folder) async {
+    final gone = await _cleanApart(folder);
+    _last.removeWhere((key, _) => gone.contains(key));
+  });
+
+  static Future<Set<String>> _cleanApart(String folder) =>
+      Isolate.run(() async {
+        final gone = <String>{};
+        await for (final (file, json) in _files(folder)) {
+          final path = json['path'];
+          if (path is String) {
+            if (await File(path).exists()) continue;
+            gone.add(path);
+          }
+          await file.delete();
+        }
+        return gone;
+      });
+
+  /// The lists in [folder] with what they hold; nothing for one that does not
+  /// read.
+  static Stream<(File, Map<String, Object?>)> _files(String folder) async* {
+    final all = Directory(folder);
+    if (!await all.exists()) return;
+    for (final file in await all.list().toList()) {
+      if (file is! File || p.extension(file.path) != '.json') continue;
+      Object? json;
+      try {
+        json = jsonDecode(await file.readAsString());
+      } on FormatException {
+        json = null;
+      }
+      yield (file, json is Map<String, Object?> ? json : const {});
+    }
+  }
 
   /// The merge of the whiteboard at [path], or null.
   static Future<WhiteboardMerged?> of(String path) async {
     final key = p.canonicalize(path);
     if (_last[key] case final merged?) return merged;
     try {
-      final file = (await _fileOf(key)).path;
-      return await _readFile(file);
+      return await _readFile(
+        p.join(await rootDir(), 'whiteboard-merges', _nameOf(key)),
+      );
     } on Object catch (error) {
       _log.warning('the list of what was merged does not read: $error');
       return null;
@@ -172,13 +246,13 @@ abstract final class WhiteboardMerges {
         }
       });
 
-  /// The texts of the whiteboard at [path] are settled.
+  /// The whiteboard at [path] has no text twice any more.
   static void forget(String path) {
     final key = p.canonicalize(path);
     _last.remove(key);
-    _queued(key, (file) async {
+    _queued((folder) async {
       try {
-        await file.delete();
+        await File(p.join(folder, _nameOf(key))).delete();
       } on PathNotFoundException {
         // It was never written.
       }

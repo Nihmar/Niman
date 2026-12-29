@@ -187,7 +187,10 @@ final class WhiteboardPaneState extends State<WhiteboardPane>
 
   void _onNotice(WhiteboardNotice notice) {
     if (!mounted) return;
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    // Each try says it again, and one at a time is enough.
+    if (notice == .idTwice) messenger?.removeCurrentSnackBar();
+    messenger?.showSnackBar(
       whiteboardNoticeBar(
         notice,
         path: widget.path,

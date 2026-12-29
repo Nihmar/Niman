@@ -55,6 +55,31 @@ void main() {
     expect(index.visible(const Rect.fromLTWH(5000, 5000, 10, 10)), isEmpty);
   });
 
+  test('a card at a coordinate past any whiteboard is a card like others', () {
+    final index = WhiteboardIndex([
+      _node('near', 0, 0),
+      _node('far', 1e30, -1e30),
+      _node('endless', 0, 0, w: double.infinity),
+    ]);
+    expect(
+      index.visible(const Rect.fromLTWH(0, 0, 500, 400)).map((n) => n.id),
+      unorderedEquals(['near', 'endless']),
+    );
+    expect(
+      index.visible(const Rect.fromLTRB(9e29, -2e30, 2e30, 0)).map((n) => n.id),
+      contains('far'),
+    );
+  });
+
+  test('two cards with the same id are both found', () {
+    final index = WhiteboardIndex([
+      _node('a', 0, 0),
+      _node('a', 200, 0),
+      _node('a', -100, -100, w: 9000, h: 9000),
+    ]);
+    expect(index.visible(const Rect.fromLTWH(0, 0, 500, 400)), hasLength(3));
+  });
+
   test('the colours are the six presets and #RRGGBB', () {
     expect(whiteboardColor('1'), isNotNull);
     expect(whiteboardColor('6'), isNotNull);

@@ -145,7 +145,10 @@ final class _StoryDateDialogState extends State<_StoryDateDialog> {
 
   StoryDate? get _answer {
     final minutes = _minutes;
-    if (minutes == -1 || int.tryParse(_year.text.trim()) == null) return null;
+    // A year there is no going to is not the one of [_date].
+    if (minutes == -1 || int.tryParse(_year.text.trim()) != _date.year) {
+      return null;
+    }
     return widget.calendars.fromCalendar(_date.at(minutes), _calendar);
   }
 

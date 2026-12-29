@@ -136,7 +136,12 @@ final class _TimelineBodyState extends State<TimelineBody> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _bar(timeline, actions.reading, wide: wide),
+            _bar(
+              timeline,
+              actions.reading,
+              wide: wide,
+              width: constraints.maxWidth - _panelWidth,
+            ),
             Expanded(
               child: timeline.dated.isEmpty && timeline.undated.isEmpty
                   ? Center(
@@ -149,7 +154,7 @@ final class _TimelineBodyState extends State<TimelineBody> {
                       ),
                     )
                   : wide
-                  ? _wide(actions, constraints.maxWidth - 300)
+                  ? _wide(actions, constraints.maxWidth - _panelWidth)
                   : _narrow(actions),
             ),
           ],
@@ -162,6 +167,7 @@ final class _TimelineBodyState extends State<TimelineBody> {
     ProjectTimeline timeline,
     StoryCalendar reading, {
     required bool wide,
+    required double width,
   }) {
     final calendars = timeline.calendars.all;
     return Padding(
@@ -222,9 +228,12 @@ final class _TimelineBodyState extends State<TimelineBody> {
                 icon: Icon(more ? Icons.zoom_in : Icons.zoom_out),
                 tooltip: more ? AppStrings.zoomIn : AppStrings.zoomOut,
                 onPressed: switch (_zoom) {
-                  final zoom? when more || zoom > 1 => () => setState(
-                    () => _zoom = more ? zoom * 2 : zoom / 2,
-                  ),
+                  // No day is wider than a card: there is no more past it.
+                  final zoom?
+                      when more
+                          ? (_perDay(timeline, width) ?? 0) < _card.width
+                          : zoom > 1 =>
+                    () => setState(() => _zoom = more ? zoom * 2 : zoom / 2),
                   _ => null,
                 },
               ),
@@ -319,6 +328,25 @@ final class _TimelineBodyState extends State<TimelineBody> {
     );
   }
 
+  /// What the timeline has beside it on a wide window.
+  static const double _panelWidth = 300;
+
+  Size get _card =>
+      TimelineRails.cardFor(MediaQuery.textScalerOf(context).scale(10) / 10);
+
+  /// How wide a day is in [width], at the most as a card; null when the days
+  /// are all as wide.
+  double? _perDay(ProjectTimeline timeline, double width) {
+    final dated = timeline.dated;
+    final zoom = _zoom;
+    if (zoom == null || dated.isEmpty) return null;
+    final days = math.max(1, dated.last.day! - dated.first.day!);
+    return math.min(
+      _card.width,
+      math.max(100, width - _card.width * 2) / days * zoom,
+    );
+  }
+
   Widget _wide(TimelineActions actions, double width) {
     final timeline = actions.timeline;
     final dated = timeline.dated;
@@ -326,18 +354,6 @@ final class _TimelineBodyState extends State<TimelineBody> {
       ...dated,
       ...timeline.undated,
     ].where((item) => item.id == _selected).firstOrNull;
-    final card = TimelineRails.cardFor(
-      MediaQuery.textScalerOf(context).scale(10) / 10,
-    );
-    double? perDay;
-    if (_zoom case final zoom? when dated.isNotEmpty) {
-      final days = math.max(1, dated.last.day! - dated.first.day!);
-      // No day is wider than a card: past that it says nothing more.
-      perDay = math.min(
-        card.width,
-        math.max(100, width - card.width * 2) / days * zoom,
-      );
-    }
     void select(TimelineItem item) => setState(() => _selected = item.id);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -348,7 +364,7 @@ final class _TimelineBodyState extends State<TimelineBody> {
             child: _lanes == null
                 ? TimelineRails(
                     actions: actions,
-                    perDay: perDay,
+                    perDay: _perDay(timeline, width),
                     selected: selected?.note.path,
                     onSelect: select,
                   )

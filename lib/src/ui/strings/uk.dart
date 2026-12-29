@@ -7196,6 +7196,9 @@ final class UkrainianStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Картка знову стала текстом; нотатка залишається в бібліотеці.';
   @override
+  String get whiteboardIdTwice =>
+      'Не змінено: інша картка або стрілка у файлі має той самий id.';
+  @override
   String get whiteboardOutsideGroups => 'Поза групами';
   @override
   String get whiteboardNoteMissing => 'Нотатку не знайдено';

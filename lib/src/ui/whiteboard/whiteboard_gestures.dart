@@ -251,14 +251,17 @@ final class WhiteboardGestures {
     preview.clear();
   }
 
-  /// The trackpad's two fingers came down at [at].
+  /// The trackpad's two fingers came down at [at]. With a pointer down too,
+  /// the gesture is that pointer's.
   void panZoomStart(Offset at) {
+    if (_pointers.isNotEmpty) return;
     preview.clear();
     _doing = _Pinching(viewport.toWorld(at), 1, viewport.zoom);
   }
 
   /// They went [pan] pixels from [at], and [scale] times apart.
   void panZoomUpdate(Offset at, Offset pan, double scale) {
+    if (_pointers.isNotEmpty) return;
     if (_doing case final _Pinching pinch) {
       viewport.hold(pinch.world, at + pan, pinch.zoom * scale);
     }

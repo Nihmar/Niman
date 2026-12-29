@@ -579,8 +579,8 @@ file, named as the project. What you read and what you convert are the same text
   [any book you make](export.md).
 - The names of the scenes are not in the book. The button **Note titles**, in
   *Read*, puts them in, and writes `scene_titles: true` in the Manuscript.
-- A heading inside a scene goes under its chapter; the footnotes of two scenes
-  do not mix; pictures and links beside a scene are found from the book.
+- A heading inside a scene goes under its chapter; the footnotes and
+  the reference links (`[text][1]`) of two scenes do not mix; pictures and links beside a scene are found from the book.
 - Before converting, the scenes in no chapter and the lines whose note is gone
   are named, and you say whether to go on without them.
 

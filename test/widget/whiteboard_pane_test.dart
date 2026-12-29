@@ -1458,6 +1458,38 @@ void main() {
       expect(doc.edges, isEmpty);
     });
 
+    testWidgets('the colour ticked is the one all the selected have', (
+      tester,
+    ) async {
+      final board = _Board(
+        tester,
+        _file([
+          {..._text('a', 0, 0), 'color': '1'},
+          {..._text('b', 200, 0), 'color': '1'},
+          _text('c', 400, 0),
+        ]),
+      );
+      await board.open();
+      Finder ticked(String color) => find.descendant(
+        of: find.byKey(Key('whiteboard-color-$color')),
+        matching: find.byIcon(Icons.check),
+      );
+      await board.click(20, 20);
+      await tester.sendKeyDownEvent(_ctrl);
+      await board.click(220, 20);
+      await tester.sendKeyUpEvent(_ctrl);
+      await board.press('color');
+      expect(ticked('1'), findsOne);
+      expect(ticked('none'), findsNothing);
+      await board.press('color-1');
+
+      await tester.sendKeyDownEvent(_ctrl);
+      await board.click(420, 20);
+      await tester.sendKeyUpEvent(_ctrl);
+      await board.press('color');
+      expect(find.byIcon(Icons.check), findsNothing);
+    });
+
     testWidgets('several brought to the front keep their order, as one step', (
       tester,
     ) async {
@@ -1947,6 +1979,27 @@ void main() {
       expect(find.byKey(const Key('whiteboard-pane')), findsOne);
     });
 
+    testWidgets('outside the groups is in none: not the larger one, nor the '
+        'one beside it', (tester) async {
+      final board = _Board(
+        tester,
+        _file([
+          _group('outer', 0, 0, 640, 480),
+          _group('inner', 32, 32, 320, 240),
+          _group('next', 660, 0, 400, 480),
+          _text('a', 64, 64),
+        ]),
+      );
+      await board.open();
+      await board.press('list-toggle');
+      await board.press('list-menu-a');
+      await board.press('list-move-a');
+      await board.press('move-outside');
+      final doc = await board.read();
+      expect(WhiteboardOutline.of(doc.nodes).groupOf('a'), isNull);
+      expect((doc.node('a')!.x, doc.node('a')!.y), (1108, 48));
+    });
+
     testWidgets('a group is renamed, added to and deleted from the List', (
       tester,
     ) async {
@@ -1998,6 +2051,77 @@ void main() {
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect((await board.read()).node('a')!.text, 'Rewritten');
+    });
+
+    testWidgets('a card whose id is repeated says why it does not change', (
+      tester,
+    ) async {
+      final board = _Board(
+        tester,
+        _file([_text('a', 0, 0), _text('a', 0, 200)]),
+      );
+      await board.open();
+      final said = find.text(AppStrings.whiteboardIdTwice);
+      Future<void> gone() async {
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+        expect(said, findsNothing);
+      }
+
+      await board.click(20, 20);
+      await board.click(20, 20);
+      expect(board.writing, findsNothing);
+      expect(said, findsOne);
+      await gone();
+      await board.drag(const Offset(20, 20), const Offset(120, 20));
+      expect(said, findsOne);
+      await gone();
+      await board.press('list-toggle');
+      await tester.tap(find.byKey(const Key('whiteboard-list-menu-a')).first);
+      await tester.pumpAndSettle();
+      await board.press('list-edit-a');
+      expect(find.byKey(const Key('whiteboard-text-dialog')), findsNothing);
+      expect(said, findsOne);
+      await board.read();
+      expect(board.saved, isEmpty);
+    });
+
+    testWidgets('a text changed in the file while its dialog is open is not '
+        'lost', (tester) async {
+      Future<_Board> meanwhile(String was, String here, String there) async {
+        final file = _file([_text('a', 0, 0)]);
+        final before = setNodeFields(file, 'a', {'text': was});
+        final board = _Board(tester, before);
+        await board.open();
+        await board.press('list-toggle');
+        await board.press('list-menu-a');
+        await board.press('list-edit-a');
+        await tester.enterText(
+          find.byKey(const Key('whiteboard-text-field')),
+          here,
+        );
+        board
+          ..file = setNodeFields(before, 'a', {'text': there})
+          ..reloads += 1;
+        await board.open();
+        await board.press('text-save');
+        return board;
+      }
+
+      final apart = await meanwhile(
+        'one\n\ntwo\n\nthree',
+        'ONE\n\ntwo\n\nthree',
+        'one\n\ntwo\n\nTHREE',
+      );
+      expect((await apart.read()).nodes.single.text, 'ONE\n\ntwo\n\nTHREE');
+      await tester.pumpWidget(const SizedBox());
+
+      final same = await meanwhile('was', 'mine', 'theirs');
+      expect(
+        (await same.read()).nodes.map((n) => n.text),
+        unorderedEquals(['mine', 'theirs']),
+      );
+      expect(find.text(AppStrings.whiteboardKeptTwice('Board')), findsOne);
     });
   });
 }

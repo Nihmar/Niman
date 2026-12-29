@@ -7161,6 +7161,9 @@ final class FinnishStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Kortti on taas tekstiä; muistiinpano jää kirjastoon.';
   @override
+  String get whiteboardIdTwice =>
+      'Ei muutettu: tiedoston toisella kortilla tai nuolella on sama id.';
+  @override
   String get whiteboardOutsideGroups => 'Ryhmien ulkopuolella';
   @override
   String get whiteboardNoteMissing => 'Muistiinpanoa ei löytynyt';

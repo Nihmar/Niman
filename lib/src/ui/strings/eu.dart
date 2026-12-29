@@ -7211,6 +7211,9 @@ final class BasqueStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Txartela testua da berriro; oharra liburutegian geratzen da.';
   @override
+  String get whiteboardIdTwice =>
+      'Ez da aldatu: fitxategiko beste txartel edo gezi batek id bera du.';
+  @override
   String get whiteboardOutsideGroups => 'Taldeetatik kanpo';
   @override
   String get whiteboardNoteMissing => 'Ez da oharra aurkitu';

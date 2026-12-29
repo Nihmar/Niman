@@ -7142,6 +7142,9 @@ final class SlovakStrings extends Strings {
   String get whiteboardTurnUndoNotice =>
       'Karta je znova text; poznámka zostáva v knižnici.';
   @override
+  String get whiteboardIdTwice =>
+      'Nezmenené: iná karta alebo šípka v súbore má rovnaké id.';
+  @override
   String get whiteboardOutsideGroups => 'Mimo skupín';
   @override
   String get whiteboardNoteMissing => 'Poznámka sa nenašla';

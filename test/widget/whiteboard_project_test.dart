@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/projects/built_in_types.dart';
 import 'package:niman/src/projects/projects_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
@@ -43,6 +44,17 @@ const _notes = {
   'Book/Loose words.md': 'Nothing of the kind.\n',
   'Elsewhere.md': '---\ntype: character\nrole: Nobody\n---\n',
 };
+
+/// The links of a library that is closing.
+final class _Closed implements LibraryLinks {
+  static int asked = 0;
+
+  @override
+  Object? noSuchMethod(Invocation invocation) {
+    asked++;
+    throw StateError('closed');
+  }
+}
 
 void main() {
   late FakeLibrarySession controller;
@@ -160,6 +172,26 @@ void main() {
       // Not the ones its type keeps for the note.
       expect(find.text('status'), findsNothing);
       expectNotesUntouched();
+    });
+
+    testWidgets('a read that fails leaves the cards as they are', (
+      tester,
+    ) async {
+      await read(tester);
+      final project = sources.project!;
+      final before = project.fieldsOf('Book/Scenes/Nerina lies.md');
+      expect(before, isNotEmpty);
+      controller.linkSourceOverride = _Closed();
+      await controller.createNote(
+        parentPath: 'Book/Scenes',
+        name: 'Another',
+        content: '---\ntype: scene\n---\n',
+      );
+      await tester.pump(const Duration(seconds: 1));
+      // An error here would be the export's that waits for it.
+      await sources.settled();
+      expect(_Closed.asked, isPositive);
+      expect(project.fieldsOf('Book/Scenes/Nerina lies.md'), before);
     });
 
     testWidgets('are offered by kind, and only the ones not there yet when '
@@ -410,7 +442,8 @@ void main() {
     await settle(tester);
     expect(key('project-note-Book/Plot.canvas'), findsOneWidget);
     expect(key('project-note-Other.canvas'), findsNothing);
-    await tester.enterText(key('project-note-filter'), 'Who did it');
+    // Typed with its extension, it is not written twice.
+    await tester.enterText(key('project-note-filter'), 'Who did it.canvas');
     await tester.pump();
     await tester.tap(key('project-make-${AppStrings.newWhiteboardTitle}'));
     await settle(tester);

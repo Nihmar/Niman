@@ -247,6 +247,11 @@ rewritten two ways is kept as two cards side by side with a notice. Without a
 common version, or with a side that does not parse or repeats an `id`, nothing
 is merged and the choice is between the two whole files.
 
+A file written by another program may give one `id` to two cards. Both are
+shown, and neither can be moved, written in or deleted here, as nothing tells
+which of the two is meant: Niman says so at each try, and leaves the file as it
+is.
+
 Every platform ships whiteboards the same way; they are all Dart.
 
 ## When the file changes under an open whiteboard

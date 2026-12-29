@@ -13,6 +13,7 @@ import 'package:niman/src/whiteboard/whiteboard_edits.dart';
 import 'package:niman/src/whiteboard/whiteboard_ids.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
 import 'package:niman/src/whiteboard/whiteboard_merges.dart';
+import 'package:path/path.dart' as p;
 
 const _base = r'''
 {
@@ -34,6 +35,50 @@ String _color(String text, String id, String color) =>
     setNodeFields(text, id, {'color': color});
 
 void main() {
+  test('what was merged follows its whiteboard, and goes with it', () async {
+    final root = await Directory.systemTemp.createTemp('niman_merges_');
+    addTearDown(() => root.delete(recursive: true));
+    final before = WhiteboardMerges.rootDir;
+    addTearDown(() => WhiteboardMerges.rootDir = before);
+    WhiteboardMerges.rootDir = () async => root.path;
+    final ours = setNodeFields(_base, 'b', {'text': 'mine'});
+    final theirs = setNodeFields(_base, 'b', {'text': 'theirs'});
+    final merge = mergeWhiteboards(base: _base, local: ours, remote: theirs);
+    final trips = Directory(p.join(root.path, 'lib', 'Trips'));
+    await trips.create(recursive: true);
+    final board = File(p.join(trips.path, 'Board.canvas'));
+    await board.writeAsString(ours);
+    WhiteboardMerges.keep(
+      board.path,
+      merge,
+      base: _base,
+      ours: ours,
+      theirs: theirs,
+    );
+    await WhiteboardMerges.written();
+
+    final moved = await trips.rename(p.join(root.path, 'lib', 'Old trips'));
+    WhiteboardMerges.moved(trips.path, moved.path);
+    await WhiteboardMerges.written();
+    final now = p.join(moved.path, 'Board.canvas');
+    expect(await WhiteboardMerges.of(now), isNotNull);
+    WhiteboardMerges.restart();
+    expect((await WhiteboardMerges.of(now))!.theirs, theirs);
+    expect(await WhiteboardMerges.of(board.path), isNull);
+
+    WhiteboardMerges.clean();
+    await WhiteboardMerges.written();
+    expect(await WhiteboardMerges.of(now), isNotNull);
+    await File(now).delete();
+    WhiteboardMerges.clean();
+    await WhiteboardMerges.written();
+    expect(await WhiteboardMerges.of(now), isNull);
+    expect(
+      Directory(p.join(root.path, 'whiteboard-merges')).listSync(),
+      isEmpty,
+    );
+  });
+
   test('what was merged is listed after a restart, until it is '
       'settled (#1616)', () async {
     final root = await Directory.systemTemp.createTemp('niman_merges_');

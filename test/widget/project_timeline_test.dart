@@ -249,6 +249,23 @@ void main() {
         tester.getTopLeft(key('timeline-day-Fog.md#when')).dx -
         tester.getTopLeft(key('timeline-day-War.md#when')).dx;
     expect(between() / fog, moreOrLessEquals(7 / 3, epsilon: 0.01));
+    // Up to a day as wide as a card, and one step back from there shows.
+    setSurfaceSize(tester, const Size(900, 800));
+    await tester.pumpAndSettle();
+    Future<void> zoom(String way) async {
+      await tester.tap(key('timeline-zoom-$way'));
+      await tester.pumpAndSettle();
+    }
+
+    bool more() =>
+        tester.widget<IconButton>(key('timeline-zoom-in')).onPressed != null;
+    expect(more(), isTrue);
+    for (var press = 0; press < 20 && more(); press++) {
+      await zoom('in');
+    }
+    expect(more(), isFalse);
+    await zoom('out');
+    expect(more(), isTrue);
     expect(tester.takeException(), isNull);
   }, variant: desktop);
 
@@ -291,6 +308,39 @@ void main() {
     expect(key('timeline-details'), findsNothing);
     expect(await read('Return'), isNot(contains('312')));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('on a phone a day that cannot be read outlives a move among '
+      'those with none', (tester) async {
+    await session.ops!.saveNote(
+      'Loose.md',
+      '---\ntype: scene\nwhen: late spring\n---\n',
+    );
+    await session.createNote(
+      parentPath: '',
+      name: 'Zero',
+      content: '---\ntype: scene\n---\n',
+    );
+    await show(tester, const Size(380, 800));
+    Finder handle(String row) => find.descendant(
+      of: key(row),
+      matching: find.byIcon(Icons.drag_indicator),
+    );
+    await drag(
+      tester,
+      handle('timeline-row-Loose.md#when'),
+      tester.getCenter(handle('timeline-row-Zero.md#when')) +
+          const Offset(0, 40),
+    );
+    expect(await read('Loose'), contains('when: late spring\n'));
+    // One with a day loses it there.
+    await drag(
+      tester,
+      handle('timeline-row-Fog.md#when'),
+      tester.getCenter(handle('timeline-row-Zero.md#when')) +
+          const Offset(0, 40),
+    );
+    expect(await read('Fog'), isNot(contains('0312')));
   });
 
   group('by who is in it', () {

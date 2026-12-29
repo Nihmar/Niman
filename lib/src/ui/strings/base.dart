@@ -3798,6 +3798,7 @@ abstract base class Strings {
   String get whiteboardCards;
   String get whiteboardArrows;
   String get whiteboardTurnUndoNotice;
+  String get whiteboardIdTwice;
   String get whiteboardOutsideGroups;
   String get whiteboardNoteMissing;
   String get whiteboardLookFor;

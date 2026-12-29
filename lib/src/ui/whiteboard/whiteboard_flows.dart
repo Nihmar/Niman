@@ -68,6 +68,7 @@ final class WhiteboardFlows {
 
   /// Asks the name of the group [node].
   Future<void> nameGroup(WhiteboardNode node) async {
+    if (controller.commands.refuses([node.id])) return;
     final name = await ask.line(
       name: 'group',
       title: AppStrings.whiteboardGroupName,
@@ -78,6 +79,7 @@ final class WhiteboardFlows {
 
   /// Asks the label of the arrow [id].
   Future<void> labelArrow(String id) async {
+    if (controller.commands.refuses([id])) return;
     final label = await ask.line(
       name: 'arrow',
       title: AppStrings.whiteboardArrowLabel,
@@ -89,7 +91,9 @@ final class WhiteboardFlows {
   /// Edits the text of [node] in a dialog: the List's way.
   Future<void> editText(WhiteboardNode node) async {
     final context = ask.context();
-    if (context == null || !node.isText) return;
+    final opened = controller.session.text;
+    if (context == null || opened == null || !node.isText) return;
+    if (controller.commands.refuses([node.id])) return;
     final text = await showDialog<String>(
       context: context,
       builder: (_) => WhiteboardTextCardDialog(
@@ -99,7 +103,7 @@ final class WhiteboardFlows {
       ),
     );
     if (text != null && !ask.gone) {
-      controller.commands.write(node.id, text, remember: true);
+      controller.commands.writeOver(opened, node.id, text);
     }
   }
 
@@ -129,6 +133,7 @@ final class WhiteboardFlows {
 
   /// Chooses again the note of a card whose note has gone.
   Future<void> lookFor(WhiteboardNode node) async {
+    if (controller.commands.refuses([node.id])) return;
     final path = await ask.file(title: AppStrings.whiteboardLookFor);
     if (path != null) {
       controller.commands.setFile(node.id, path);
@@ -142,6 +147,7 @@ final class WhiteboardFlows {
     WhiteboardNode node, {
     ProjectTemplate? template,
   }) async {
+    if (controller.commands.refuses([node.id])) return;
     if (template != null) return await _turnIntoKind(node, template);
     final create = ask.services().createMissingNote;
     final save = ask.services().saveNote;
@@ -203,6 +209,7 @@ final class WhiteboardFlows {
 
   /// Asks which group the card [node] goes to.
   Future<void> moveToGroup(WhiteboardNode node) async {
+    if (controller.commands.refuses([node.id])) return;
     final context = ask.context();
     final groups = controller.scene?.groups;
     if (context == null || groups == null) return;

@@ -79,11 +79,11 @@ final class WhiteboardComparison {
 
   /// Compares [older] with [newer], both read already.
   factory of(WhiteboardDocument older, WhiteboardDocument newer) {
-    final oldNodes = {for (final node in older.nodes) node.id: node};
-    final newNodes = {for (final node in newer.nodes) node.id: node};
+    final oldNodes = _byPlace(older.nodes, (node) => node.id);
+    final newNodes = _byPlace(newer.nodes, (node) => node.id);
     final cards = <WhiteboardCardChange>[];
-    for (final node in newer.nodes) {
-      final before = oldNodes[node.id];
+    for (final MapEntry(key: at, value: node) in newNodes.entries) {
+      final before = oldNodes[at];
       if (before == null) {
         cards.add(
           WhiteboardCardChange(
@@ -107,8 +107,8 @@ final class WhiteboardComparison {
         }
       }
     }
-    for (final node in older.nodes) {
-      if (newNodes.containsKey(node.id)) continue;
+    for (final MapEntry(key: at, value: node) in oldNodes.entries) {
+      if (newNodes.containsKey(at)) continue;
       cards.add(
         WhiteboardCardChange(
           id: node.id,
@@ -119,11 +119,11 @@ final class WhiteboardComparison {
       );
     }
 
-    final oldEdges = {for (final edge in older.edges) edge.id: edge};
-    final newEdges = {for (final edge in newer.edges) edge.id: edge};
+    final oldEdges = _byPlace(older.edges, (edge) => edge.id);
+    final newEdges = _byPlace(newer.edges, (edge) => edge.id);
     final edges = <WhiteboardEdgeChange>[];
-    for (final edge in newer.edges) {
-      final before = oldEdges[edge.id];
+    for (final MapEntry(key: at, value: edge) in newEdges.entries) {
+      final before = oldEdges[at];
       if (before == null) {
         edges.add(
           WhiteboardEdgeChange(
@@ -147,8 +147,8 @@ final class WhiteboardComparison {
         }
       }
     }
-    for (final edge in older.edges) {
-      if (newEdges.containsKey(edge.id)) continue;
+    for (final MapEntry(key: at, value: edge) in oldEdges.entries) {
+      if (newEdges.containsKey(at)) continue;
       edges.add(
         WhiteboardEdgeChange(
           id: edge.id,
@@ -161,7 +161,10 @@ final class WhiteboardComparison {
     return WhiteboardComparison(
       cards: cards,
       edges: edges,
-      names: {...oldNodes, ...newNodes},
+      names: {
+        for (final document in [older, newer])
+          for (final node in document.nodes) node.id: document.node(node.id)!,
+      },
     );
   }
 
@@ -191,6 +194,20 @@ final class WhiteboardComparison {
 
   /// Whether the two versions are the same cards and arrows.
   bool get identical => cards.isEmpty && edges.isEmpty;
+}
+
+/// [items] by their id and by which of those with that id they are: a file may
+/// repeat one, and its first card is compared with the other file's first.
+Map<(String, int), T> _byPlace<T>(
+  Iterable<T> items,
+  String Function(T item) idOf,
+) {
+  final seen = <String, int>{};
+  return {
+    for (final item in items)
+      (idOf(item), seen.update(idOf(item), (n) => n + 1, ifAbsent: () => 0)):
+          item,
+  };
 }
 
 List<String> _changedNodeFields(WhiteboardNode before, WhiteboardNode after) {
