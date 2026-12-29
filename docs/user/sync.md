@@ -56,7 +56,14 @@ give their folders an ETag which changes with anything under them
 finds out) let Niman skip such a folder, and everything under it, using what
 it listed then; on a big library a quiet run is one request instead of one
 per folder. A server that does not give them is walked folder by folder,
-as before. Transfers go four at a time.
+four at a time. Transfers go four at a time too.
+
+What else a server can do is found out by the same test, and used only
+there: a folder you rename is renamed on the server in one go, and not file
+by file; files that are already the same on both sides are recognized
+without downloading them. On a server that can do neither, sync gives the
+same result with more requests. After an update that teaches Niman to use
+more of a server, the next sync runs the test again by itself.
 
 You can also sync by hand at any time: **Sync now** in the library's menu
 on a wide window (the library item at the head of the rail), the **Sync**
