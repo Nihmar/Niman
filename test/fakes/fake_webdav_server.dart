@@ -112,6 +112,9 @@ final class FakeWebDavServer {
   /// `MOVE` is implemented.
   bool supportMove = true;
 
+  /// What `MOVE` of a folder answers, when only files are moved.
+  int? refuseFolderMoves;
+
   /// `oc:fileid` is served.
   bool fileIds = false;
 
@@ -696,6 +699,10 @@ final class FakeWebDavServer {
     final target = segments.skip(1).where((s) => s.isNotEmpty).join('/');
     if (!_tree.containsKey(path)) {
       response.statusCode = 404;
+      return;
+    }
+    if (_tree[path]!.folder && refuseFolderMoves != null) {
+      response.statusCode = refuseFolderMoves!;
       return;
     }
     if (!(_tree[_parent(target)]?.folder ?? false)) {

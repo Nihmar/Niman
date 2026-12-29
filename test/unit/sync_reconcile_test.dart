@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/remote_folder_moves.dart';
 import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/sync/webdav/webdav_probe.dart';
 
@@ -555,6 +556,93 @@ void main() {
       );
       expect(plan.count(SyncActionKind.moveRemote), 0);
       expect(plan.summary(), 'upload 2, deleteRemote 1');
+    });
+
+    test('files alike keep their own name when their folder is renamed', () {
+      final plan = planSync(
+        local: {
+          for (final path in ['New/a.md', 'New/b.md', 'New/s/a.md'])
+            path: disk(sha: 'empty'),
+          'Else/z.md': disk(sha: 'empty'),
+        },
+        remote: {
+          for (final path in ['Old/a.md', 'Old/b.md', 'Old/s/a.md'])
+            path: dav(path: path),
+        },
+        rows: {
+          for (final path in ['Old/a.md', 'Old/b.md', 'Old/s/a.md'])
+            path: row(path: path, sha: 'empty'),
+        },
+        capabilities: full,
+      );
+      expect(plan.summary(), 'upload 1, moveRemote 3');
+      expect(
+        {
+          for (final d in plan.decisions)
+            if (d.kind == SyncActionKind.moveRemote) d.fromPath: d.path,
+        },
+        {
+          'Old/a.md': 'New/a.md',
+          'Old/b.md': 'New/b.md',
+          'Old/s/a.md': 'New/s/a.md',
+        },
+      );
+    });
+
+    group('a folder moved whole', () {
+      List<RemoteFolderMove> whole(
+        Map<String, String> moved, {
+        List<String> also = const [],
+        Set<String> folders = const {},
+        bool Function(String folder)? listed,
+      }) => remoteFolderMoves(
+        SyncPlan([
+          for (final MapEntry(key: from, value: to) in moved.entries)
+            SyncDecision(
+              path: to,
+              fromPath: from,
+              kind: SyncActionKind.moveRemote,
+              why: '',
+            ),
+        ], rowCount: 9),
+        remote: [...moved.keys, ...also],
+        folders: folders,
+        listed: listed ?? (_) => true,
+      );
+
+      test('is the highest one all its files left for the same place', () {
+        const moved = {'Old/a.md': 'New/a.md', 'Old/s/b.md': 'New/s/b.md'};
+        expect(whole(moved), [(from: 'Old', to: 'New', files: 2)]);
+        // Into another folder, which is there and stays.
+        expect(
+          whole(
+            {'X/Old/a.md': 'Y/Old/a.md', 'X/Old/b.md': 'Y/Old/b.md'},
+            also: ['X/c.md'],
+            folders: {'', 'X', 'X/Old', 'Y'},
+          ),
+          [(from: 'X/Old', to: 'Y/Old', files: 2)],
+        );
+      });
+
+      test('is not one that holds more, goes where one is, or into itself', () {
+        const moved = {'Old/a.md': 'New/a.md', 'Old/b.md': 'New/b.md'};
+        expect(whole(moved, also: ['Old/c.md']), isEmpty);
+        expect(whole(moved, folders: {'', 'Old', 'New'}), isEmpty);
+        expect(whole({'Old/a.md': 'New/a.md'}), isEmpty);
+        expect(whole({'A/a.md': 'A/B/a.md', 'A/b.md': 'A/B/b.md'}), isEmpty);
+        expect(
+          whole({'Old/a.md': 'New/a.md', 'Old/b.md': 'Other/b.md'}),
+          isEmpty,
+        );
+      });
+
+      test('is not one the scan saw only a part of', () {
+        final moved = whole({
+          'X/Old/a.md': 'Y/Old/a.md',
+          'X/Old/b.md': 'Y/Old/b.md',
+        }, listed: (folder) => folder.endsWith('/Old'));
+        expect(moved, [(from: 'X/Old', to: 'Y/Old', files: 2)]);
+      });
     });
 
     test('a remote rename found by file id becomes a local move', () {

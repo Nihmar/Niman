@@ -28,6 +28,7 @@ final class WebDavCapabilities {
     this.checksums = false,
     this.ocMtime = false,
     this.putEtags = false,
+    this.folderMove = false,
     this.revision = currentRevision,
   });
 
@@ -75,6 +76,9 @@ final class WebDavCapabilities {
   /// an upload needs no listing after it.
   final bool putEtags;
 
+  /// `MOVE` of a folder takes everything in it.
+  final bool folderMove;
+
   /// Which [currentRevision] of the probe measured this.
   final int revision;
 
@@ -99,6 +103,7 @@ final class WebDavCapabilities {
     else
       'no If-None-Match (PROPFIND before PUT)',
     if (move) 'MOVE' else 'no MOVE (DELETE + PUT)',
+    if (folderMove) 'folder MOVE' else 'no folder MOVE (file by file)',
     if (fileIds) 'file ids' else 'no file ids (renames = delete + create)',
     if (checksums) 'checksums' else 'no checksums (equal files are downloaded)',
     if (ocMtime) 'X-OC-Mtime' else "no X-OC-Mtime (server's mtime)",
@@ -118,6 +123,7 @@ final class WebDavCapabilities {
     'checksums': checksums,
     'ocMtime': ocMtime,
     'putEtags': putEtags,
+    'folderMove': folderMove,
     'revision': revision,
   };
 
@@ -149,6 +155,7 @@ final class WebDavCapabilities {
       checksums: flag('checksums'),
       ocMtime: flag('ocMtime'),
       putEtags: flag('putEtags'),
+      folderMove: flag('folderMove'),
       revision: revision is int ? revision : 0,
     );
   }
@@ -247,7 +254,7 @@ Future<WebDavCapabilities> probeWebDav(
       await _put(client, file, text, sha1: sum);
       checksums = (await client.stat(file))?.checksums['sha1'] == sum;
     } on WebDavFailure catch (e) {
-      if (e is WebDavAuthFailure || e is WebDavRetryable) rethrow;
+      if (saysNothingOfSupport(e)) rethrow;
     }
 
     var ocMtime = false;
@@ -270,6 +277,18 @@ Future<WebDavCapabilities> probeWebDav(
       if (e is WebDavAuthFailure || e is WebDavRetryable) rethrow;
     }
 
+    var folderMove = false;
+    try {
+      if (move) {
+        await client.move('$scratch/sub', '$scratch/moved', collection: true);
+        folderMove =
+            await client.stat('$scratch/moved/b.txt') != null &&
+            await client.stat('$scratch/sub', collection: true) == null;
+      }
+    } on WebDavFailure catch (e) {
+      if (saysNothingOfSupport(e)) rethrow;
+    }
+
     final capabilities = WebDavCapabilities(
       probedAt: now(),
       davClasses: dav,
@@ -282,6 +301,7 @@ Future<WebDavCapabilities> probeWebDav(
       checksums: checksums,
       ocMtime: ocMtime,
       putEtags: putEtags,
+      folderMove: folderMove,
     );
     _log.info(
       'probe: done in ${clock.elapsedMilliseconds} ms: '

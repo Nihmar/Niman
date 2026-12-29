@@ -28,6 +28,7 @@ import 'package:niman/src/sync/sync_report.dart';
 import 'package:niman/src/sync/sync_step_pool.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/sync/webdav/webdav_client.dart';
+import 'package:niman/src/sync/webdav/webdav_probe.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_sync_secret_store.dart';
@@ -655,6 +656,181 @@ void main() {
     expect(await a.store.item(a.path, 'Moved/New name.md'), isNotNull);
     expect(await a.store.item(a.path, 'Old name.md'), isNull);
     expect((await a.sync()).summary(), 'nothing to do');
+  });
+
+  group('a folder renamed here', () {
+    setUp(() async {
+      a
+        ..write('Old/one.md', 'one')
+        ..write('Old/empty.md', '')
+        ..write('Old/also empty.md', '')
+        ..write('Old/sub/two.md', 'two')
+        ..write('Else.md', 'else');
+      expect((await a.sync()).clean, isTrue);
+      await b.sync();
+    });
+
+    void rename() =>
+        Directory(p.join(a.path, 'Old')).renameSync(p.join(a.path, 'New'));
+
+    List<String> sent(String verb) => [
+      for (final r in dataRequests())
+        if (r.startsWith('$verb ')) r,
+    ];
+
+    /// What [report] and the server show once the folder has moved.
+    Future<void> hasMoved(SyncReport report) async {
+      expect(report.done, {
+        SyncActionKind.moveRemote: 4,
+      }, reason: report.summary());
+      expect(sent('PUT'), isEmpty);
+      expect(sent('DELETE'), isEmpty);
+      expect(remoteText('New/one.md'), 'one');
+      expect(remoteText('New/sub/two.md'), 'two');
+      expect(remoteText('New/empty.md'), '');
+      expect(server.paths.where((x) => x.endsWith('.md')), hasLength(5));
+      expect(
+        (await a.store.items(a.path)).keys,
+        unorderedEquals([
+          'New/one.md',
+          'New/empty.md',
+          'New/also empty.md',
+          'New/sub/two.md',
+          'Else.md',
+        ]),
+      );
+      expect((await a.sync()).summary(), 'nothing to do');
+      // The base is kept, so an edit of each side still merges.
+      expect(
+        (await a.store.item(a.path, 'New/one.md'))!.baseVersion,
+        isNotNull,
+      );
+      await b.sync();
+      expect(b.read('New/sub/two.md'), 'two');
+      expect(b.read('Old/one.md'), isNull);
+    }
+
+    test('is one MOVE, with a new file in it sent after', () async {
+      rename();
+      server.requests.clear();
+      final report = await a.sync();
+      expect(sent('MOVE'), ['MOVE /dav/Old/']);
+      expect(server.exists('Old'), isFalse);
+      await hasMoved(report);
+
+      Directory(p.join(a.path, 'New')).renameSync(p.join(a.path, 'Newer'));
+      a
+        ..write('Newer/three.md', 'three')
+        ..write('New/four.md', 'four');
+      server.requests.clear();
+      final more = await a.sync();
+      expect(more.done, {
+        SyncActionKind.moveRemote: 4,
+        SyncActionKind.upload: 2,
+      }, reason: more.summary());
+      expect(sent('MOVE'), ['MOVE /dav/New/']);
+      expect(remoteText('Newer/three.md'), 'three');
+      expect(remoteText('New/four.md'), 'four');
+    });
+
+    test('is one MOVE from the queue too', () async {
+      rename();
+      await a.hint('New', SyncOpKind.moved, from: 'Old');
+      server.requests.clear();
+      final report = await a.quick();
+      expect(sent('MOVE'), ['MOVE /dav/Old/']);
+      expect(await a.queue(), isEmpty);
+      await hasMoved(report);
+    });
+
+    test('is moved file by file where folders cannot be', () async {
+      server.refuseFolderMoves = 500;
+      // Probed so, and then found out: the server has changed since.
+      for (final known in [true, false]) {
+        final caps = (await a.store.capabilities(a.path))!;
+        await a.store.setCapabilities(
+          a.path,
+          WebDavCapabilities.fromJson({
+            ...caps.toJson(),
+            'folderMove': !known,
+          })!,
+        );
+        if (known) {
+          rename();
+          server.requests.clear();
+          final report = await a.sync();
+          expect(sent('MOVE'), hasLength(4));
+          await hasMoved(report);
+          continue;
+        }
+        Directory(p.join(a.path, 'New')).renameSync(p.join(a.path, 'Newer'));
+        server.requests.clear();
+        final report = await a.sync();
+        expect(report.done, {SyncActionKind.moveRemote: 4});
+        expect(sent('MOVE'), hasLength(5));
+        expect((await a.sync()).summary(), 'nothing to do');
+      }
+    });
+
+    test('leaves where it is what another device put in it', () async {
+      server.putFile('Old/theirs.md', utf8.encode('theirs'));
+      rename();
+      server.requests.clear();
+      final report = await a.sync();
+      expect(report.clean, isTrue, reason: report.summary());
+      expect(sent('MOVE'), hasLength(4));
+      expect(remoteText('Old/theirs.md'), 'theirs');
+      expect(a.read('Old/theirs.md'), 'theirs');
+    });
+
+    test('keeps a rewrite that lands during the run', () async {
+      rename();
+      var listings = 0;
+      server.beforeAnswer = (request) {
+        // The second listing of the folder is the look before the move.
+        if (request.method != 'PROPFIND' || request.path != '/dav/Old/') return;
+        if (++listings == 2) {
+          server.putFile('Old/one.md', utf8.encode('one, on the NAS'));
+        }
+      };
+      final report = await a.sync();
+      server.beforeAnswer = null;
+      expect(listings, greaterThanOrEqualTo(2));
+      expect(report.skipped, ['New/one.md'], reason: report.summary());
+      expect(remoteText('Old/one.md'), 'one, on the NAS');
+      await a.sync();
+      expect([a.read('Old/one.md'), a.read('New/one.md')], contains('one'));
+      expect([
+        a.read('Old/one.md'),
+        a.read('New/one.md'),
+      ], contains('one, on the NAS'));
+    });
+
+    test('that moved with no answer is settled by the next run', () async {
+      rename();
+      server.beforeAnswer = (request) {
+        // The folder has moved, and nothing more is heard.
+        if (request.method == 'PROPFIND' && request.path == '/dav/New/') {
+          server.failNext(503, count: 50);
+        }
+      };
+      final report = await a.sync();
+      server
+        ..beforeAnswer = null
+        ..clearFailures();
+      expect(report.clean, isFalse);
+      expect(server.exists('New/one.md'), isTrue);
+
+      server.requests.clear();
+      for (var run = 0; run < 2; run++) {
+        await a.sync();
+      }
+      expect(sent('PUT'), isEmpty);
+      expect((await a.sync()).summary(), 'nothing to do');
+      expect(a.read('New/one.md'), 'one');
+      expect(remoteText('New/sub/two.md'), 'two');
+      expect(server.exists('Old'), isFalse);
+    });
   });
 
   // #163: a server that answers a PROPFIND for a missing file with a 207

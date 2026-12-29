@@ -510,7 +510,8 @@ final class SyncPlan {
 ///
 /// - a `deleteRemote` of A and an `upload` of a new B whose content is
 ///   A's agreed content become one `moveRemote` A→B, when the server has
-///   `MOVE` and the content is unique on both sides;
+///   `MOVE`; of several files with that content, those whose paths end alike
+///   are paired;
 /// - a `trashLocal` of A and a `download` of a new B carrying A's
 ///   `oc:fileid` become one `moveLocal` A→B, when the server has file ids.
 ///
@@ -572,33 +573,76 @@ void _pairRemoteMoves(
   Map<String, SyncItem> rows,
   Map<String, String> localSha256,
 ) {
-  // Content → the single path on each side, or null when not unique.
-  final deletedBySha = <String, String?>{};
-  final createdBySha = <String, String?>{};
+  // Content → the paths that have it on each side.
+  final deletedBySha = <String, List<String>>{};
+  final createdBySha = <String, List<String>>{};
   for (final decision in decisions.values) {
     final path = decision.path;
     if (decision.kind == SyncActionKind.deleteRemote) {
-      final sha = rows[path]!.localSha256;
-      deletedBySha[sha] = deletedBySha.containsKey(sha) ? null : path;
+      (deletedBySha[rows[path]!.localSha256] ??= []).add(path);
     } else if (decision.kind == SyncActionKind.upload && rows[path] == null) {
       final sha = local[path]?.sha256 ?? localSha256[path];
-      if (sha == null) continue;
-      createdBySha[sha] = createdBySha.containsKey(sha) ? null : path;
+      if (sha != null) (createdBySha[sha] ??= []).add(path);
     }
   }
-  for (final MapEntry(key: sha, value: from) in deletedBySha.entries) {
-    final to = createdBySha[sha];
-    if (from == null || to == null) continue;
-    final deletion = decisions.remove(from)!;
-    decisions[to] = SyncDecision(
-      path: to,
-      kind: SyncActionKind.moveRemote,
-      fromPath: from,
-      why: 'same content ${_short(sha)} deleted at $from and new here',
-      ifMatch: deletion.ifMatch,
-      checkRemoteFirst: true,
-    );
+  for (final MapEntry(key: sha, value: deleted) in deletedBySha.entries) {
+    for (final (from, to) in _pairs(deleted, createdBySha[sha] ?? const [])) {
+      final deletion = decisions.remove(from)!;
+      decisions[to] = SyncDecision(
+        path: to,
+        kind: SyncActionKind.moveRemote,
+        fromPath: from,
+        why: 'same content ${_short(sha)} deleted at $from and new here',
+        ifMatch: deletion.ifMatch,
+        checkRemoteFirst: true,
+      );
+    }
   }
+}
+
+/// Which of the [deleted] paths became which of the [created] ones, all of one
+/// content: the only two, or, of several — the empty notes of a renamed
+/// folder — each with the one that keeps the most of its path's end, the least
+/// deep of those that keep as much, when one alone does.
+///
+/// ponytail: every pair is looked at, so past a hundred alike none is paired
+/// and they are deleted and uploaded.
+Iterable<(String, String)> _pairs(List<String> deleted, List<String> created) {
+  if (deleted.length == 1 && created.length == 1) {
+    return [(deleted.single, created.single)];
+  }
+  if (deleted.length > 100 || created.length > 100) return const [];
+  String? closest(String path, List<String> others) {
+    String? best;
+    var most = 0;
+    var depth = 0;
+    for (final other in others) {
+      final kept = _sharedEnd(path, other);
+      final its = other.split('/').length;
+      if (kept == 0 || kept < most || (kept == most && its > depth)) continue;
+      best = kept == most && its == depth ? null : other;
+      (most, depth) = (kept, its);
+    }
+    return best;
+  }
+
+  return [
+    for (final from in deleted)
+      if (closest(from, created) case final to?)
+        if (closest(to, deleted) == from) (from, to),
+  ];
+}
+
+/// How many names [a] and [b] share, counted from the last.
+int _sharedEnd(String a, String b) {
+  final (one, two) = (a.split('/'), b.split('/'));
+  var shared = 0;
+  while (shared < one.length &&
+      shared < two.length &&
+      one[one.length - 1 - shared] == two[two.length - 1 - shared]) {
+    shared++;
+  }
+  return shared;
 }
 
 void _pairLocalMoves(

@@ -36,6 +36,7 @@ void main() {
     expect(caps.ifMatch, isTrue);
     expect(caps.ifNoneMatch, isTrue);
     expect(caps.move, isTrue);
+    expect(caps.folderMove, isTrue);
     expect(caps.fileIds, isTrue);
     expect(caps.checksums, isTrue);
     expect(caps.ocMtime, isTrue);
@@ -58,6 +59,7 @@ void main() {
     expect(caps.ifMatch, isFalse);
     expect(caps.ifNoneMatch, isFalse);
     expect(caps.move, isFalse);
+    expect(caps.folderMove, isFalse);
     expect(caps.fileIds, isFalse);
     expect(caps.checksums, isFalse);
     expect(caps.ocMtime, isFalse);
@@ -83,6 +85,16 @@ void main() {
       server.requests.last.headers['oc-checksum'],
       'SHA1:bf8b4530d8d246dd74ac53a13471bba17941dff7',
     );
+  });
+
+  test('a server that moves files and not folders', () async {
+    for (final status in [403, 405, 500, 502]) {
+      server.refuseFolderMoves = status;
+      final caps = await probe();
+      expect(caps.move, isTrue);
+      expect(caps.folderMove, isFalse, reason: '$status');
+      expect(server.paths, isEmpty);
+    }
   });
 
   test('file ETags without subtree-aware folder ETags', () async {

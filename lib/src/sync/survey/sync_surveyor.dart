@@ -1,6 +1,7 @@
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/sync/moved_folder.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/remote_folder_moves.dart';
 import 'package:niman/src/sync/survey/sync_survey.dart';
 import 'package:niman/src/sync/sync_folder_memory.dart';
 import 'package:niman/src/sync/sync_scanner.dart';
@@ -140,6 +141,17 @@ final class SyncSurveyor {
     );
   }
 
+  /// Whether the scan looked at the whole of [folder]: a quick one did for its
+  /// queued paths and what is under them.
+  bool _wasListed(String folder) =>
+      !request.quick ||
+      request.hints.any(
+        (hint) => [
+          hint.path,
+          ?hint.fromPath,
+        ].any((path) => folder == path || folder.startsWith('$path/')),
+      );
+
   /// [plan] with what its steps read of the [scan], and nothing else of it.
   SyncSurvey _outcome(
     SyncPlan plan,
@@ -171,6 +183,14 @@ final class SyncSurveyor {
               localSha: localSha,
             ),
       },
+      remoteFolderMoves: request.capabilities.folderMove
+          ? remoteFolderMoves(
+              plan,
+              remote: scan.remote.keys,
+              folders: scan.folders,
+              listed: _wasListed,
+            )
+          : const [],
       serverDate: client.serverDate,
     );
   }
