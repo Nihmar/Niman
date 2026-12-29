@@ -778,7 +778,8 @@ isolates, the probe, the queue — runs unchanged. Decided with the user,
 - **Not done**: S3-compatible storage and a cloud drive's own API.
 
 A server of Niman's own was evaluated later and is in the backlog, with no plan
-to implement it: [sync-server.md](sync-server.md).
+to implement it: [sync-server.md](sync-server.md). A second design, for shared
+and encrypted libraries, is a proposal: [shared-sync-server.md](shared-sync-server.md).
 
 #### Skipping unchanged folders (#1492)
 

@@ -5,6 +5,12 @@ no issue, no phase, no date. This record keeps an evaluation (2026-12-22, on
 0.5.1) for whoever takes the subject up again. The recommendation below is a
 proposal, not a decision, and the questions at the end are open.
 
+**Overtaken in part, 2026-12-29.** The requirements changed: several users,
+shared libraries, edits at the same time, end-to-end encryption. The design for
+those is [shared-sync-server.md](shared-sync-server.md), which says which of the
+conclusions here still hold. What follows is still the answer for one person
+without encryption.
+
 The question was whether Niman should have a sync server of its own, beside
 the WebDAV sync of [sync.md](sync.md) and not in its place. Nothing was
 installed or timed: the timings are those of the issues cited, and what is
