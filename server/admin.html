@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niman server</title>
+<style>
+:root { color-scheme: light dark; --line: light-dark(#ddd, #3a3a3a); --soft: light-dark(#666, #aaa); --accent: light-dark(#3565a8, #8ab4f0); }
+* { box-sizing: border-box; }
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+h1 { font-size: 1.4rem; margin: 0 0 .25rem; } h2 { font-size: 1.1rem; margin: 2.5rem 0 .75rem; }
+p { margin: .25rem 0; } .soft { color: var(--soft); }
+.wide { overflow-x: auto; } table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 600; font-size: .875rem; color: var(--soft); } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+label { display: grid; grid-template-columns: 1fr 9rem; gap: 1rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+input, select, button { font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: .4rem; background: transparent; color: inherit; min-width: 0; }
+select option { background: Canvas; } button { cursor: pointer; } button:hover { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#bars { display: flex; align-items: flex-end; gap: 2px; height: 6rem; border-bottom: 1px solid var(--line); }
+#bars i { flex: 1; background: var(--accent); min-height: 1px; border-radius: 2px 2px 0 0; }
+#login { max-width: 24rem; margin: 15vh auto; } #login input { width: 100%; margin: 1rem 0 .5rem; letter-spacing: .1em; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Niman server</h1>
+  <p class="soft">Enter a code from the app (Settings, Sync, Server page) or from <code>niman-server code</code>.</p>
+  <input id="code" aria-label="Code" autocomplete="off" autocapitalize="characters" required>
+  <button>Open</button> <span id="wrong" role="alert"></span>
+</form>
+<main id="page" hidden>
+  <h1>Niman server</h1>
+  <p id="about" class="soft"></p>
+  <h2>Libraries</h2>
+  <div class="wide"><table><thead><tr><th>Library</th><th class="n">Files</th><th class="n">Space, history included</th><th class="n">People</th><th>Last change</th><th>Plain folder</th></tr></thead><tbody id="spaces"></tbody></table></div>
+  <p class="soft">Their names are encrypted: the server does not know them.</p>
+  <h2>Changes, last 30 days</h2>
+  <div id="bars" role="img"></div>
+  <p id="errors" class="soft"></p>
+  <h2>Devices</h2>
+  <div class="wide"><table><thead><tr><th>Device</th><th>Person</th><th>Last seen</th><th></th></tr></thead><tbody id="devices"></tbody></table></div>
+  <h2>Backup</h2>
+  <p id="backup"></p>
+  <p><button id="now">Back up now</button></p>
+  <h2>Settings</h2>
+  <form id="settings">
+    <label>Who may add a library <select name="creates"><option value="admin">The owner</option><option value="anyone">Everyone</option></select></label>
+    <label>Space for each library, in MiB (0: no limit) <input type="number" min="0" name="quota"></label>
+    <label>Keep every version for, in hours <input type="number" min="0" name="history-all-hours"></label>
+    <label>Then one every ten minutes for, in days <input type="number" min="0" name="history-ten-minutes-days"></label>
+    <label>Then one a day for, in days (0: for ever) <input type="number" min="0" name="history-days"></label>
+    <label>Back up every, in hours (0: never) <input type="number" min="0" name="backup-hours"></label>
+    <label>This page can be opened from <select name="admin-anywhere"><option value="no">The local network</option><option value="yes">Anywhere</option></select></label>
+    <p><button>Save</button> <span id="saved" role="status"></span></p>
+  </form>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const call = async (method, path, body) => {
+  const r = await fetch('/admin/' + path, { method, headers: { 'X-Niman': '1' }, body: body && JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) throw Object.assign(new Error(data.error), { status: r.status });
+  return data;
+};
+const size = n => { const u = ['B', 'KiB', 'MiB', 'GiB', 'TiB']; let i = 0; while (n >= 1024 && i < 4) { n /= 1024; i++; } return n.toFixed(i && n < 10 ? 1 : 0) + ' ' + u[i]; };
+const when = s => s ? new Date(s * 1000).toLocaleString() : 'never';
+const row = (cells, numeric = []) => { const tr = document.createElement('tr'); cells.forEach((c, i) => { const td = document.createElement('td'); if (numeric.includes(i)) td.className = 'n'; td.append(c); tr.append(td); }); return tr; };
+let filled = false;
+async function load() {
+  let s;
+  try { s = await call('GET', 'state'); } catch (e) {
+    if (e.status === 401) { $('page').hidden = true; $('login').hidden = false; $('code').focus(); }
+    return;
+  }
+  $('login').hidden = true; $('page').hidden = false;
+  $('about').textContent = `Version ${s.version}, running since ${when(s.started)}, ${size(s.size)} on the disk`;
+  $('spaces').replaceChildren(...s.spaces.map((l, i) => row([`${{ library: 'Library', folder: 'Shared folder', note: 'Shared note' }[l.kind]} ${i + 1}`, l.files.toLocaleString(), size(l.size), l.members, when(l.last / 1000), l.plain || 'no'], [1, 2, 3])));
+  $('devices').replaceChildren(...s.devices.map((d, i) => {
+    const b = document.createElement('button');
+    b.textContent = d.blocked ? 'Unblock' : 'Block';
+    b.onclick = async () => { await call('POST', 'devices/' + d.id, { blocked: !d.blocked }); load(); };
+    return row([`Device ${i + 1}`, d.person === 1 ? 'Owner' : `Person ${d.person}`, d.blocked ? 'blocked' : d.online ? 'connected' : when(d.seen), b]);
+  }));
+  const days = [...Array(30)].map((_, i) => new Date(Date.now() - (29 - i) * 864e5).toISOString().slice(0, 10));
+  const of = name => days.map(d => s.stats.find(x => x.day === d && x.name === name)?.value || 0);
+  const changes = of('changes'), top = Math.max(1, ...changes);
+  $('bars').replaceChildren(...changes.map((n, i) => { const b = document.createElement('i'); b.style.height = 100 * n / top + '%'; b.title = `${days[i]}: ${n}`; return b; }));
+  $('bars').setAttribute('aria-label', `Changes a day, ${changes.at(-1)} today, at most ${Math.max(...changes)}`);
+  $('errors').textContent = `${changes.at(-1).toLocaleString()} today. Errors in 30 days: ${of('errors').reduce((a, b) => a + b, 0)}.`;
+  $('backup').textContent = s.backup.running ? 'Running…' : `Last: ${when(s.backup.last)}` + (s.backup.error ? `. The last try failed: ${s.backup.error}` : '');
+  if (!filled) { for (const [k, v] of Object.entries(s.settings)) $('settings').elements[k].value = v; filled = true; }
+}
+$('login').onsubmit = async e => { e.preventDefault(); $('wrong').textContent = ''; try { await call('POST', 'login', { code: $('code').value }); $('code').value = ''; load(); } catch (e) { $('wrong').textContent = e.status === 429 ? 'Too many tries: wait a minute.' : 'This code is not good, or no longer.'; } };
+$('settings').onsubmit = async e => { e.preventDefault(); try { await call('POST', 'settings', Object.fromEntries(new FormData(e.target))); $('saved').textContent = 'Saved'; } catch { $('saved').textContent = 'Not saved'; } setTimeout(() => $('saved').textContent = '', 3000); };
+$('now').onclick = async () => { await call('POST', 'backup'); setTimeout(load, 500); };
+load(); setInterval(() => $('page').hidden || load(), 10000);
+</script>
+</body>
+</html>
