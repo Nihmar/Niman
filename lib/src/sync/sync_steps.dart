@@ -353,8 +353,8 @@ final class SyncStepRunner {
         'move: "${move.from}" not moved whole (${e.message}), moving its '
         'files one at a time',
       );
-      // A lock, or something that is there now, is of this folder alone.
-      if (e is! WebDavPrecondition && e.status != 423) {
+      // A lock, or a folder gone or in the way now, is of this one alone.
+      if (e is! WebDavPrecondition && e is! WebDavNotFound && e.status != 423) {
         await _without(c, 'folderMove');
       }
       return null;
@@ -392,7 +392,10 @@ final class SyncStepRunner {
           local: local[d.path]!,
           // One written meanwhile is not what was agreed on: with what was,
           // the next run sees it changed.
-          remote: remote.size == planned.size ? remote : planned,
+          remote:
+              remote.size == planned.size && remote.modified == planned.modified
+              ? remote
+              : planned,
           baseVersion: row.baseVersion,
           pinBase: false,
         ),

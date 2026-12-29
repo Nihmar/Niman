@@ -806,6 +806,41 @@ void main() {
       ], contains('one, on the NAS'));
     });
 
+    test('takes for a change one written as the folder goes', () async {
+      rename();
+      server.beforeAnswer = (request) {
+        if (request.method != 'MOVE') return;
+        // As long as what was there, and a minute later.
+        final clock = server.clock;
+        server
+          ..clock = (() => clock().add(const Duration(minutes: 1)))
+          ..putFile('Old/one.md', utf8.encode('ONE'))
+          ..clock = clock;
+      };
+      await a.sync();
+      server.beforeAnswer = null;
+      expect(remoteText('New/one.md'), 'ONE');
+      final next = await a.sync();
+      expect(next.done, {SyncActionKind.download: 1}, reason: next.summary());
+      expect(a.read('New/one.md'), 'ONE');
+    });
+
+    test('that is gone there does not say folders cannot be moved', () async {
+      rename();
+      var listings = 0;
+      server.beforeAnswer = (request) {
+        if (request.method != 'PROPFIND' || request.path != '/dav/Old/') return;
+        if (++listings == 2) server.remove('Old');
+      };
+      await a.sync();
+      server.beforeAnswer = null;
+      expect((await a.store.capabilities(a.path))!.folderMove, isTrue);
+      await a.sync();
+      await a.sync();
+      expect(a.read('New/one.md'), 'one');
+      expect(remoteText('New/one.md'), 'one');
+    });
+
     test('that moved with no answer is settled by the next run', () async {
       rename();
       server.beforeAnswer = (request) {
