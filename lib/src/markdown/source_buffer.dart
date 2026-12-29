@@ -42,6 +42,7 @@ library;
 import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/markdown/edit/edit_guard.dart';
 import 'package:niman/src/markdown/line_store.dart';
 import 'package:niman/src/markdown/prefix_sums.dart';
@@ -344,6 +345,30 @@ final class SourceBuffer {
 
   /// Deletes `[start, end)`.
   SourceEdit delete(int start, int end) => replaceRange(start, end, '');
+
+  /// Whether [offset] is between the halves of a surrogate pair.
+  bool splitsPair(int offset) {
+    if (offset <= 0 || offset >= length) return false;
+    final units = substring(offset - 1, offset + 1);
+    return units.codeUnitAt(0) >= 0xD800 &&
+        units.codeUnitAt(0) <= 0xDBFF &&
+        units.codeUnitAt(1) >= 0xDC00 &&
+        units.codeUnitAt(1) <= 0xDFFF;
+  }
+
+  /// Puts [edit], made elsewhere, in the text, a replacement at a time as they
+  /// are asked for; the line endings are kept as they come.
+  Iterable<SourceEdit> applyOutside(TextOp edit) sync* {
+    for (final change in edit.changes) {
+      final done = replaceRange(
+        change.at,
+        change.at + change.removed.length,
+        change.inserted,
+        verbatim: true,
+      );
+      yield done.asOutside;
+    }
+  }
 
   /// Replaces `[start, end)` with [replacement], and bumps the revision.
   ///

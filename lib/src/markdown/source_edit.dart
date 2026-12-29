@@ -24,6 +24,7 @@ final class SourceEdit {
     this.removedLength = 0,
     this.insertedLength = 0,
     this.refused = false,
+    this.outside = false,
   });
 
   /// The line the edit began on, in the coordinates *before* it was applied.
@@ -53,6 +54,22 @@ final class SourceEdit {
 
   /// Whether the buffer's guard refused the edit: nothing was changed.
   final bool refused;
+
+  /// Whether the edit was made elsewhere — on another device, by another
+  /// program — and entered the note as it stands: the writer did not write it.
+  final bool outside;
+
+  /// This edit, as one made elsewhere.
+  SourceEdit get asOutside => SourceEdit(
+    firstLine: firstLine,
+    removedLines: removedLines,
+    insertedLines: insertedLines,
+    revision: revision,
+    start: start,
+    removedLength: removedLength,
+    insertedLength: insertedLength,
+    outside: true,
+  );
 
   /// How many lines the document gained: negative when it lost some.
   int get lineDelta => insertedLines - removedLines;

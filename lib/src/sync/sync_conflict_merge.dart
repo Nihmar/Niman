@@ -371,9 +371,9 @@ final class SyncConflictMerger {
   ) {
     final size = base.length + local.length + remote.length;
     if (size <= _inlineMergeLimit) {
-      return Future.value(mergeThreeWay(base, local, remote));
+      return Future.value(mergeThreeWay(base, local, remote, words: true));
     }
-    return Isolate.run(() => mergeThreeWay(base, local, remote));
+    return Isolate.run(() => mergeThreeWay(base, local, remote, words: true));
   }
 
   /// Merges three versions of a task file, off the UI isolate when long.

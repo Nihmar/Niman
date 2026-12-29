@@ -8,6 +8,7 @@
 // never kept. A step the caller already knows the hunks of — Replace All, one
 // per match — is kept as it was handed over, and a long deletion keeps the
 // note's own chunks ([HeldText]) rather than a string (#1359).
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/markdown/edit/edit_record.dart';
 import 'package:niman/src/markdown/edit/line_hunks.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
@@ -132,6 +133,95 @@ final class EditStep {
       total += hunk.removedLength + hunk.inserted.length;
     }
     return total;
+  }
+
+  /// What undoing the step does, as an edit of the text after it, or what
+  /// redoing it does to the text before it.
+  TextOp op({required bool undoing}) => TextOp.of([
+    KeepPart(start),
+    for (final hunk in hunks) ...[
+      KeepPart(hunk.gap),
+      InsertPart(_toText(hunk, undoing: undoing)),
+      DeletePart(undoing ? hunk.inserted : hunk.removedText),
+    ],
+  ]);
+
+  /// The step [op] stands for, or null when nothing is left of it.
+  static EditStep? _fromOp(
+    TextOp op, {
+    required bool undoing,
+    SelectionModel? before,
+    SelectionModel? after,
+  }) {
+    final parts = op.parts;
+    if (parts.isEmpty) return null;
+    final hunks = <EditHunk>[];
+    int? start;
+    var gap = 0;
+    for (var i = 0; i < parts.length; i++) {
+      final part = parts[i];
+      if (part is KeepPart) {
+        gap = part.length;
+        continue;
+      }
+      final put = part is InsertPart ? part.text : '';
+      final next = i + 1 < parts.length ? parts[i + 1] : null;
+      var taken = part is DeletePart ? part.text : '';
+      if (part is InsertPart && next is DeletePart) {
+        taken = next.text;
+        i++;
+      }
+      hunks.add(
+        EditHunk(
+          gap: start == null ? 0 : gap,
+          removed: undoing ? put : taken,
+          inserted: undoing ? taken : put,
+        ),
+      );
+      start ??= gap;
+      gap = 0;
+    }
+    return EditStep(start!, hunks, before: before, after: after);
+  }
+
+  /// The step as it is once [edit] — made elsewhere, to the text on the near
+  /// side of it: after it when [undoing], before it otherwise — is in the
+  /// text, and that edit as it is on the step's far side. A null step is one
+  /// the edit left nothing of.
+  ({EditStep? step, TextOp edit}) past(TextOp edit, {required bool undoing}) {
+    final reach = edit.reach;
+    if (reach == null) return (step: this, edit: edit);
+    var near = start;
+    var far = start;
+    for (final hunk in hunks) {
+      near += hunk.gap + _fromLength(hunk, undoing: undoing);
+      far += hunk.gap + (undoing ? hunk.removedLength : hunk.inserted.length);
+    }
+    final (from, to) = reach;
+    if (to < start || from > near) {
+      // Apart: the step moves, or the edit does, and no text is read.
+      final beyond = from > near ? edit.shiftedBy(far - near) : edit;
+      return (
+        step: EditStep(
+          edit.map(start),
+          hunks,
+          before: before?.through(undoing ? beyond : edit),
+          after: after?.through(undoing ? edit : beyond),
+        ),
+        edit: beyond,
+      );
+    }
+    final mine = op(undoing: undoing);
+    final beyond = edit.over(mine, first: false);
+    return (
+      step: _fromOp(
+        mine.over(edit, first: true),
+        undoing: undoing,
+        before: before?.through(undoing ? beyond : edit),
+        after: after?.through(undoing ? edit : beyond),
+      ),
+      edit: beyond,
+    );
   }
 
   /// Puts the text back as it was before the step, or null when the note is

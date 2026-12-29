@@ -33,6 +33,7 @@
 // nothing can join it it becomes an [EditStep], which keeps only the lines an
 // edit over a long span changed.
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/markdown/edit/edit_record.dart';
 import 'package:niman/src/markdown/edit/edit_run.dart';
 import 'package:niman/src/markdown/edit/edit_step.dart';
@@ -101,6 +102,10 @@ final class EditHistory {
   /// How many times the history was cleared: a position from before is gone.
   int _epoch = 0;
 
+  /// How many edits from outside moved the steps ([outside]): the note says
+  /// something else after one, whatever step the history stands at.
+  int _outside = 0;
+
   /// What the closed undo steps hold, in code units.
   int _doneUnits = 0;
 
@@ -133,16 +138,56 @@ final class EditHistory {
   /// Where the history stands now. The open step counts with what it holds,
   /// so typing on after a position was taken is another position.
   HistoryPosition get position {
-    if (_open != null) return (_epoch, _openSerial, _openVersion, 0);
-    if (_done.isEmpty) return (_epoch, 0, 0, _trimmed);
+    if (_open != null) return (_epoch, _openSerial, _openVersion, _outside);
+    if (_done.isEmpty) return (_epoch, 0, 0, _trimmed + _outside);
     final top = _done.last;
-    return (_epoch, top.serial, top.version, 0);
+    return (_epoch, top.serial, top.version, _outside);
   }
 
   /// The buffer's own account of the last undo or redo, so the caller can
   /// follow it line by line instead of rebuilding what depends on the lines.
   SourceEdit? get lastEdit => _lastEdit;
   SourceEdit? _lastEdit;
+
+  /// Moves every step past [edit], made to the note by someone else — another
+  /// device, another program: undo goes on taking back what was written here,
+  /// and leaves the other's text where it is.
+  void outside(TextOp edit) {
+    if (edit.isEmpty) return;
+    _outside++;
+    var below = edit;
+    if (_open case final open?) {
+      if (open.movePast(edit)) {
+        if (edit.reach!.$1 > open.start) below = edit.shiftedBy(-open.growth);
+      } else {
+        _close();
+      }
+    }
+    _movePast(_done, below, undoing: true);
+    _movePast(_undone, edit, undoing: false);
+    _doneUnits = _done.fold(0, (sum, entry) => sum + entry.step.units);
+    _publish();
+  }
+
+  /// Moves [stack] past [edit], from its top — the step next to the note as
+  /// it stands — to its bottom.
+  static void _movePast(
+    List<_Entry> stack,
+    TextOp edit, {
+    required bool undoing,
+  }) {
+    var moving = edit;
+    for (var i = stack.length - 1; i >= 0; i--) {
+      final entry = stack[i];
+      final moved = entry.step.past(moving, undoing: undoing);
+      moving = moved.edit;
+      if (moved.step case final step?) {
+        stack[i] = (step: step, serial: entry.serial, version: entry.version);
+      } else {
+        stack.removeAt(i);
+      }
+    }
+  }
 
   /// Ends the current step: the next edit is undone on its own even when it
   /// continues the last one (the caret moved away and came back — typing

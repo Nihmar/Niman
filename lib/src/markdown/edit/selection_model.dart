@@ -13,6 +13,7 @@
 library;
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/diff/text_op.dart';
 
 /// A caret or a selection, in source offsets.
 @immutable
@@ -56,6 +57,10 @@ final class SelectionModel {
     anchor: _fit(anchor, length),
     extent: _fit(extent, length),
   );
+
+  /// Where the selection is after [edit], made elsewhere than by its owner.
+  SelectionModel through(TextOp edit) =>
+      SelectionModel(anchor: edit.map(anchor), extent: edit.map(extent));
 
   /// The caret at [offset], with the selection dropped.
   SelectionModel collapsedTo(int offset) => SelectionModel.at(offset);

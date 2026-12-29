@@ -29,6 +29,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/markdown/background_scan.dart';
@@ -351,6 +352,10 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
   /// Makes the note say [text] because it changed elsewhere
   /// ([SourceEditor.replaceAll]).
   void replaceAll(String text) => _editor.replaceAll(text);
+
+  /// Takes [edit], made elsewhere, into the note ([SourceEditor.takeOutside]).
+  void takeOutside(TextOp edit, void Function(SourceEdit edit) onApplied) =>
+      _editor.takeOutside(edit, onApplied);
 
   /// Selects [next], and tells whoever needs to know.
   void select(SelectionModel next) => _editor.select(next);

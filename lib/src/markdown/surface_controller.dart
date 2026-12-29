@@ -18,6 +18,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show TextSelection;
 import 'package:niman/src/activity/written_words.dart';
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/editor/md_editing.dart';
 import 'package:niman/src/editor/outline.dart';
@@ -72,6 +73,7 @@ final class MarkdownSurfaceController {
   int countEdit(SourceEdit edit) {
     final before = words.words;
     words.edited(edit, buffer);
+    if (edit.outside) return 0;
     return _written.edited(words.words - before, history.position);
   }
 
@@ -540,6 +542,33 @@ final class MarkdownSurfaceController {
     final at = selection.clampTo(buffer.length);
     replaceRange(at.start, at.end, text);
   }
+
+  /// Takes [edit], made to this very text elsewhere — the disk, another device
+  /// — into the note: the writer's undo steps and caret stay, moved past it.
+  /// The word count follows here, a replacement at a time; [onOutside] is told
+  /// once, at the end.
+  void takeOutside(TextOp edit) {
+    if (edit.isEmpty) return;
+    SourceEdit? last;
+    void applied(SourceEdit done) {
+      if (words.isCounted) countEdit(done);
+      last = done;
+    }
+
+    final view = _view;
+    if (view != null) {
+      view.takeOutside(edit, applied);
+    } else {
+      history.outside(edit);
+      _pending = _pending.through(edit);
+      buffer.applyOutside(edit).forEach(applied);
+    }
+    if (last case final edit?) onOutside?.call(edit);
+  }
+
+  /// Called with the last replacement of an edit made elsewhere
+  /// ([takeOutside]).
+  ValueChanged<SourceEdit>? onOutside;
 
   /// Makes the note say [text] because it changed *elsewhere* — the disk, the
   /// WYSIWYG — and forgets the history: undoing past it would write the old

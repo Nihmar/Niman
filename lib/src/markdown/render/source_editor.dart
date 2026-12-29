@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/frame_cost.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/markdown/background_scan.dart';
@@ -534,6 +535,29 @@ final class SourceEditor extends ChangeNotifier {
     input.sendSelection();
     controls.hints.run();
     layout.scheduleCaret();
+  }
+
+  /// Takes [edit], made to the note elsewhere, into it as it stands: the
+  /// undo steps, the caret, the composition and the scroll follow the text
+  /// they are on. [onApplied] hears of each replacement as it is made.
+  void takeOutside(TextOp edit, void Function(SourceEdit edit) onApplied) {
+    if (edit.isEmpty) return;
+    controls.touch.hide();
+    final top = layout.anchorPast(edit);
+    _history.outside(edit);
+    typing.brackets.clear();
+    _ownSelection = selection.through(edit);
+    for (final done in buffer.applyOutside(edit)) {
+      styling.edited(done);
+      _syncLines(done);
+      onApplied(done);
+    }
+    rebuild();
+    onSelection?.call(_ownSelection);
+    input.outside(edit);
+    layout.scheduleCaret();
+    if (top != null) layout.showAnchor(top());
+    controls.panels.refresh();
   }
 
   /// Undoes the last edit, and says whether there was one.

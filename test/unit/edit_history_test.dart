@@ -1,7 +1,10 @@
 // Undo and redo for the note the surface edits (#245, phase 3): a history of
 // edits, coalesced where a writer expects it and bounded where a session needs
 // it.
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
@@ -566,6 +569,82 @@ void main() {
       expect(history.length, 1);
       history.undo(buffer);
       expect(buffer.text, '');
+    });
+  });
+
+  group('an edit made elsewhere', () {
+    /// Puts [op] in the note as the editor does.
+    void outside(EditHistory history, SourceBuffer buffer, TextOp op) {
+      history.outside(op);
+      for (final change in op.changes) {
+        buffer.replaceRange(
+          change.at,
+          change.at + change.removed.length,
+          change.inserted,
+          verbatim: true,
+        );
+      }
+    }
+
+    test('stays when the writer undoes, and typing goes on in its step', () {
+      final buffer = SourceBuffer.fromText('one two');
+      final history = EditHistory(clock: () => Duration.zero);
+      _typed(history, buffer, 7, 'x');
+      outside(history, buffer, TextOp.replace(0, '', 'ZERO '));
+      expect(buffer.text, 'ZERO one twox');
+      _typed(history, buffer, 13, 'y');
+      expect(history.length, 1);
+      history.undo(buffer);
+      expect(buffer.text, 'ZERO one two');
+      history.redo(buffer);
+      expect(buffer.text, 'ZERO one twoxy');
+    });
+
+    test('is another place for the disk, whatever step it is at', () {
+      final buffer = SourceBuffer.fromText('one');
+      final history = EditHistory();
+      _typed(history, buffer, 3, 'x');
+      final before = history.position;
+      outside(history, buffer, TextOp.replace(0, '', 'Z'));
+      expect(history.position, isNot(before));
+    });
+
+    test('inside text the writer put in or took out', () {
+      final random = Random(3);
+      for (var round = 0; round < 3000; round++) {
+        const base = 'the quick brown fox\njumps over\n';
+        final buffer = SourceBuffer.fromText(base);
+        final history = EditHistory(clock: () => Duration.zero);
+        final onlyPuts = round.isEven;
+        for (var turn = 0; turn < 12; turn++) {
+          final at = random.nextInt(buffer.length + 1);
+          final to = min(buffer.length, at + random.nextInt(5));
+          if (random.nextBool()) {
+            final put = random.nextBool() ? 'xy' : '';
+            final removed = buffer.substring(at, to);
+            buffer.replaceRange(at, to, put, verbatim: true);
+            history.record(
+              EditRecord(start: at, removed: removed, inserted: put),
+              alone: random.nextBool(),
+            );
+          } else {
+            final removed = onlyPuts ? '' : buffer.substring(at, to);
+            outside(history, buffer, TextOp.replace(at, removed, 'Z'));
+          }
+          if (random.nextInt(4) == 0) history.undo(buffer);
+        }
+        final end = buffer.text;
+        var undone = 0;
+        while (history.canUndo) {
+          history.undo(buffer);
+          undone++;
+        }
+        if (onlyPuts) expect(buffer.text.replaceAll('Z', ''), base);
+        for (; undone > 0; undone--) {
+          history.redo(buffer);
+        }
+        expect(buffer.text, end);
+      }
     });
   });
 }

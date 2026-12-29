@@ -193,13 +193,49 @@ void main() {
       expect(events, isEmpty);
     });
 
-    test('unsaved edits keep the user text', () async {
-      files['a.md'] = 'one';
-      await session.open('a.md');
+    /// Types [text] over `[from, to)`, as the editor does.
+    void type(int from, int to, String text) {
+      session.surface!.replaceRange(from, to, text);
       saves.edited();
-      files['a.md'] = 'two';
+    }
+
+    test('unsaved edits and the change on the disk both stay', () async {
+      files['a.md'] = 'the cat sat here';
+      await session.open('a.md');
+      type(4, 7, 'dog');
+      files['a.md'] = 'today the cat sat there';
       await session.reload('a.md', checkStamp: false);
-      expect(session.surface!.buffer.text, 'one');
+      expect(session.surface!.buffer.text, 'today the dog sat there');
+      expect(saves.dirty, isTrue, reason: 'the disk lacks the edit');
+
+      session.surface!.undo();
+      expect(session.surface!.buffer.text, 'today the cat sat there');
+
+      type(0, 5, 'now');
+      await saves.save();
+      expect(written.last, 'now the cat sat there');
+    });
+
+    test('where both changed the same words, the edits win', () async {
+      files['a.md'] = 'the cat';
+      await session.open('a.md');
+      type(4, 7, 'dog');
+      files['a.md'] = 'the cow';
+      await session.reload('a.md', checkStamp: false);
+      expect(session.surface!.buffer.text, 'the dog');
+    });
+
+    test('a clean note keeps its undo when the disk changes', () async {
+      files['a.md'] = 'one two';
+      await session.open('a.md');
+      type(4, 7, '2');
+      saves.markClean();
+      files['a.md'] = 'zero one 2';
+      await session.reload('a.md', checkStamp: false);
+      expect(session.surface!.buffer.text, 'zero one 2');
+      expect(saves.dirty, isFalse);
+      session.surface!.undo();
+      expect(session.surface!.buffer.text, 'zero one two');
     });
 
     test('a note moved away from is not re-read under its old path', () async {

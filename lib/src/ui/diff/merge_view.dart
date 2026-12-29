@@ -25,7 +25,7 @@ const int _inlineMergeLimit = 20000;
 Future<MergeResult> computeMerge(String? base, String local, String remote) {
   MergeResult merge() => base == null
       ? mergeTwoWay(local, remote)
-      : mergeThreeWay(base, local, remote);
+      : mergeThreeWay(base, local, remote, words: true);
   final size = (base?.length ?? 0) + local.length + remote.length;
   if (size <= _inlineMergeLimit) return Future.value(merge());
   return Isolate.run(merge);

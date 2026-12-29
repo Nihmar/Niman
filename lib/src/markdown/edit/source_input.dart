@@ -34,6 +34,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/diff/text_op.dart';
+import 'package:niman/src/markdown/edit/delta_for_log.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/value_diff.dart';
@@ -178,6 +180,10 @@ final class SourceInput implements DeltaTextInputClient {
   int _previousStart = 0;
   String? _previousText;
 
+  /// What moved the note under the window before the last change of it, when
+  /// that was an edit made elsewhere ([outside]).
+  TextOp? _previousEdit;
+
   /// Opens the connection for the view [viewId] the surface is drawn in, or,
   /// when it is open, asks for the keyboard again.
   ///
@@ -225,6 +231,32 @@ final class SourceInput implements DeltaTextInputClient {
     _sync();
   }
 
+  /// [edit], made elsewhere, is in the note: the window and the composition
+  /// follow the text they stand on, and the platform is told where the edit is
+  /// in its window. What it says before it hears of it is moved past the edit.
+  void outside(TextOp edit) {
+    final composing = _validComposing();
+    if (composing.isValid) {
+      _composing = TextRange(
+        start: edit.map(composing.start, pushed: true),
+        end: edit.map(composing.end),
+      );
+    }
+    final (from, to) = edit.reach ?? (0, 0);
+    if (to <= _windowStart) {
+      final by = edit.map(_windowStart, pushed: true) - _windowStart;
+      _windowStart += by;
+      _previousText = null;
+    } else if (from < _windowStart + (_remote?.text.length ?? 0)) {
+      _previousStart = _windowStart;
+      _previousText = _remote?.text;
+      _previousEdit = edit;
+      _remote = null;
+    }
+    _agreedRevision = -1;
+    _sync();
+  }
+
   /// Tells the platform what it should hold, when that is not what it holds.
   void _sync() {
     if (!isAttached || _holdSync || _updating) return;
@@ -259,6 +291,7 @@ final class SourceInput implements DeltaTextInputClient {
     if (current != null && start != _windowStart) {
       _previousStart = _windowStart;
       _previousText = current.text;
+      _previousEdit = null;
     }
     _windowStart = start;
     _remote = value;
@@ -370,21 +403,6 @@ final class SourceInput implements DeltaTextInputClient {
     return range;
   }
 
-  /// A delta, short enough for a log line.
-  static String _short(TextEditingDelta delta) => switch (delta) {
-    TextEditingDeltaInsertion() =>
-      'ins@${delta.insertionOffset}'
-          '+${delta.textInserted.length} '
-          '"${delta.textInserted.replaceAll('\n', '⏎')}"',
-    TextEditingDeltaDeletion() =>
-      'del ${delta.deletedRange.start}..${delta.deletedRange.end}',
-    TextEditingDeltaReplacement() =>
-      'repl ${delta.replacedRange.start}..${delta.replacedRange.end}'
-          '+${delta.replacementText.length}',
-    TextEditingDeltaNonTextUpdate() => 'sel ${delta.selection.start}',
-    _ => 'delta',
-  };
-
   /// `[from, to)` as the note can take it: never between a `\r` and its `\n`,
   /// nor between the two halves of a surrogate pair (#1353).
   ///
@@ -405,19 +423,10 @@ final class SourceInput implements DeltaTextInputClient {
     );
   }
 
-  /// Whether [offset] is between the halves of a surrogate pair.
-  bool _splitsPair(int offset) {
-    if (offset <= 0 || offset >= buffer.length) return false;
-    final units = buffer.substring(offset - 1, offset + 1);
-    return units.codeUnitAt(0) >= 0xD800 &&
-        units.codeUnitAt(0) <= 0xDBFF &&
-        units.codeUnitAt(1) >= 0xDC00 &&
-        units.codeUnitAt(1) <= 0xDFFF;
-  }
+  int _beforePair(int offset) =>
+      buffer.splitsPair(offset) ? offset - 1 : offset;
 
-  int _beforePair(int offset) => _splitsPair(offset) ? offset - 1 : offset;
-
-  int _afterPair(int offset) => _splitsPair(offset) ? offset + 1 : offset;
+  int _afterPair(int offset) => buffer.splitsPair(offset) ? offset + 1 : offset;
 
   /// Applies `[start, end)` → [inserted] to the note, and says whether the
   /// note now holds exactly what the platform does (it does not when a line
@@ -574,7 +583,7 @@ final class SourceInput implements DeltaTextInputClient {
   /// null when this side cannot say.
   TextEditingValue? _applyDeltas(List<TextEditingDelta> deltas) {
     _log.debug(
-      'deltas: ${deltas.map(_short).join(", ")} '
+      'deltas: ${deltas.map(deltaForLog).join(", ")} '
       '(ours ${buffer.length}, caret ${selection().extent})',
     );
     var known = true;
@@ -597,9 +606,11 @@ final class SourceInput implements DeltaTextInputClient {
       // Which window the platform built this delta on: the one it holds, or
       // the one before a move it had not heard of yet.
       var origin = _windowStart;
+      TextOp? late;
       if (delta.oldText != value.text) {
         if (delta.oldText == _previousText) {
           origin = _previousStart;
+          late = _previousEdit;
         } else {
           // Neither: its range is applied to our window — as `EditableText`
           // applies it to its own value — and the platform is told the result.
@@ -634,6 +645,7 @@ final class SourceInput implements DeltaTextInputClient {
               _noteOffset(delta.oldText, origin, to),
             )
           : (origin + from, origin + to);
+      if (late != null) (start, end) = (late.map(start), late.map(end));
       // A selection wider than the window reaches the platform clamped, and
       // what it types over is the part it holds: over the whole of it, in the
       // note — select all and type is the note replaced, not a window of it.
@@ -672,7 +684,9 @@ final class SourceInput implements DeltaTextInputClient {
           (onTyped?.call(start, end, inserted) ?? false)) {
         known = false;
       } else {
-        final caret = drifted && known
+        final caret = late != null
+            ? SelectionModel.at(start + inserted.length)
+            : drifted && known
             ? _noteCaret(delta.selection, delta.apply(value).text, origin)
             : _caretOf(delta.selection, origin);
         final exact = _replace(

@@ -1063,8 +1063,18 @@ conflict:
   once), or **conflict**, which keeps all three sides. `MergeResult.text`
   builds the merged text with one `MergeChoice` per conflict (mine,
   theirs, both; mine by default) and keeps the local line endings and
-  trailing break. It merges lines, not words: two edits on one line
-  overlap.
+  trailing break. It merges lines; with `words`, which the notes ask for
+  and the record files do not, a region both changed is tried again word by
+  word (`TextOp.mergedOver`, `lib/src/diff/text_op.dart`), since a paragraph
+  of Markdown is one line. Words both changed differently overlap.
+- **The open editor** does the same with unsaved text (`NoteSession.mergeDisk`):
+  the pipeline keeps the text the note and the file last agreed on
+  (`NoteSavePipeline.agreed`), and what the file did since enters the buffer as
+  an edit — when the file is reported changed, and before every save, which
+  looks at the file's stamp first. The undo steps, the caret, the composition
+  and the scroll move past it (`EditHistory.outside`,
+  `SourceEditor.takeOutside`). Up to 1 M code units; over it, or over the same
+  words, the edits win as before (#1055).
 - **The engine** merges during a run (`_tryMerge`, inside the `conflict`
   action): a clean merge is written with `NoteOps.syncMerge` (the
   replaced text becomes a `sync` version), uploaded with `If-Match`, and

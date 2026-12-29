@@ -244,12 +244,12 @@ void main() {
       await tester.pump();
       expect(_editorText(tester), 'Globex plan');
 
-      // A note with edits keeps them: unsaved edits always win.
-      _surface(tester).replaceText(0, 0, 'typed ');
+      // A note with edits keeps them where the file changed the same words.
+      _surface(tester).replaceText(0, 6, 'typed');
       tracker.notifyDiskChanged({'/notes/a.md'});
       await tester.pump();
       await tester.pump();
-      expect(_editorText(tester), 'typed Globex plan');
+      expect(_editorText(tester), 'typed plan');
       await tester.pump(const Duration(seconds: 2));
     });
   });
@@ -330,7 +330,9 @@ void main() {
       expect(find.text('5 words'), findsOneWidget);
     });
 
-    testWidgets('unsaved edits win over the disk', (tester) async {
+    testWidgets('unsaved edits stay, and so does the change on the disk', (
+      tester,
+    ) async {
       var disk = '- [ ] one';
       final writes = <String>[];
       await tester.pumpWidget(
@@ -358,10 +360,10 @@ void main() {
         ),
       );
       await tester.pump();
-      // The user's edit survives; the debounced save persists it.
-      expect(_editorText(tester), '- [ ] one (typed)');
+      // The user's edit survives; the debounced save persists both.
+      expect(_editorText(tester), '- [x] one (typed)');
       await tester.pump(const Duration(milliseconds: 600));
-      expect(writes, ['- [ ] one (typed)']);
+      expect(writes, ['- [x] one (typed)']);
     });
 
     testWidgets('identical content is a no-op', (tester) async {

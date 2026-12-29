@@ -716,6 +716,15 @@ A note undone back to the text on the disk is the saved text: it is not marked
 unsaved and is not written again, and an outside change to it is adopted as it
 is for any saved note.
 
+**A note that changes while it is open** — another program wrote it, or a sync
+brought a newer version — takes the change where you are: your caret, your
+place and your Undo stay, and Undo takes back what *you* wrote, never the
+other's text. With edits not saved yet, both stay when they are in different
+words, even in one paragraph. Where both changed the same words your text wins,
+and the other version is kept in the note's
+[history](organization.md#history), with a notice. A note over about a million
+characters keeps your edits and does not merge.
+
 ### Opening and saving a note
 
 **A note that does not open.** The pane says why in one line — the file is no

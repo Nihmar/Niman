@@ -153,11 +153,11 @@ example), and the files the operating system drops into folders
 
 A note changed both here and on the server since the last sync is merged
 when the edits are in different places: your new line at the end and the
-title someone fixed on another device both survive, and you are not
-asked anything. The note's [history](organization.md#history) keeps the
+title someone fixed on another device both survive, and so do two edits in
+one paragraph when they are in different words. You are not asked anything. The note's [history](organization.md#history) keeps the
 text the merge replaced.
 
-Only edits to the **same lines** need you. Those files stay untouched on
+Only edits to the **same words** need you. Those files stay untouched on
 both sides, the library item at the head of the rail (on a wide window) and
 the **Sync** row of **More** (on a phone) get a dot, and **Resolve** in the
 sync's panel opens the merge:

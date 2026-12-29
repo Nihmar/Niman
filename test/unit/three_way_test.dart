@@ -135,4 +135,14 @@ void main() {
     expect(result.text(), lines(['a']));
     expect(result.describe(), 'unchanged 1');
   });
+
+  test('by words, two edits of one paragraph merge; one word does not', () {
+    MergeResult merge(String local, String remote) =>
+        mergeThreeWay('the cat sat here\n', local, remote, words: true);
+    final both = merge('the dog sat here\n', 'the cat sat there\n');
+    expect(both.clean, isTrue);
+    expect(both.text(), 'the dog sat there\n');
+    expect(both.changesLocal, isTrue);
+    expect(merge('the dog sat here\n', 'the cow sat here\n').clean, isFalse);
+  });
 }

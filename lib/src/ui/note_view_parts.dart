@@ -121,10 +121,11 @@ final class NoteViewParts {
     text: text,
     newSurface: (buffer, caret) =>
         MarkdownSurfaceController(buffer, caret: caret)
-          ..onChanged = (edit) => noteChanged(
-            caretLine: surfaceCaretLine ?? lastCaretLine,
-            edit: edit,
-          ),
+          ..onChanged = ((edit) => noteChanged(edit: edit))
+          ..onOutside = (_) {
+            sourceFind.noteEdited();
+            noteChanged();
+          },
     takeOver: (path) => view.services.unsavedTracker?.takeOver(path),
     writesSettled: (path) =>
         view.services.unsavedTracker?.writesSettled(path) ?? Future.value(),
@@ -522,6 +523,7 @@ final class NoteViewParts {
     },
     hold: view.services.unsavedTracker?.hold,
     diskStamp: () => disk.stamp,
+    beforeSave: (path) => session.mergeDisk(path),
     createNote: () => view.services.createNote,
     createNoteStream: () => view.services.createNoteStream,
     onExternalKept: (_) {
@@ -560,7 +562,7 @@ final class NoteViewParts {
   /// The surface reports the pair through `onChanged` and `onSelection`, and
   /// everything downstream — the save debounce, the unsaved marker, the
   /// statistics, the preview text — is one code path for every mode.
-  void noteChanged({required int caretLine, SourceEdit? edit}) {
+  void noteChanged({int? caretLine, SourceEdit? edit}) {
     session.markEdited();
     if (edit != null) followWords(view, session.surface, edit);
     // An undo may have brought the note back to the text the disk holds.
@@ -568,7 +570,7 @@ final class NoteViewParts {
       ..edited()
       ..cleanIfSaved();
     unsaved?.noteChanged();
-    lastCaretLine = caretLine;
+    lastCaretLine = caretLine ?? surfaceCaretLine ?? lastCaretLine;
     stats.schedule();
     deadLinks.edited();
     preview.close();

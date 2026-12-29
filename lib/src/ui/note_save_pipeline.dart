@@ -78,6 +78,7 @@ final class NoteSavePipeline {
     required this.onSaved,
     required this.onSettled,
     this.diskStamp,
+    this.beforeSave,
     this.createNote,
     this.createNoteStream,
     this.onExternalKept,
@@ -156,6 +157,28 @@ final class NoteSavePipeline {
   /// edits the disk is, so a note undone back to the saved text is clean
   /// (#1358).
   final EditHistory? Function()? history;
+
+  /// Looks at the file at a path before a save of the note on screen goes over
+  /// it: what another program or device wrote there meanwhile enters the note
+  /// first, where it can (`NoteSession.mergeDisk`).
+  final Future<void> Function(String path)? beforeSave;
+
+  /// The note's text as it and the file last agreed on: what a merge of the
+  /// two starts from. Null when it is not known, or too long to merge
+  /// ([mergeLimit]).
+  SourceBuffer? agreed;
+  SourceBuffer? _inFlightText;
+
+  /// The longest note a change on the disk is merged into while it has edits,
+  /// in code units.
+  // ponytail: compared on the UI isolate; past this it would be a frame lost,
+  // and the note keeps its edits as before. An isolate if long notes need it.
+  static const int mergeLimit = 1 << 20;
+
+  SourceBuffer? _textNow() {
+    final lines = buffer();
+    return lines == null || lines.length > mergeLimit ? null : lines.snapshot();
+  }
 
   /// Holds a write for a note that is leaving the editor, with the text it
   /// writes, in the app-wide registry of unsaved notes
@@ -305,6 +328,7 @@ final class NoteSavePipeline {
   void markClean() {
     _lastSavedRevision = _revision;
     _savedMark = _markNow();
+    agreed = _textNow();
     _cancelTimers();
     _forgetFailure();
   }
@@ -425,11 +449,40 @@ final class NoteSavePipeline {
     _ceiling?.cancel();
     _ceiling = null;
     _saving = true;
-    _inFlightRevision = revision;
-    _inFlightMark = _markNow();
-    final future = _performSave(revision, path ?? notePath());
+    final target = path ?? notePath();
+    final Future<void> future;
+    if (path == null && beforeSave != null && diskStamp?.call() != null) {
+      future = _mergeAndSave(target);
+    } else {
+      _take(revision);
+      future = _performSave(revision, target);
+    }
     _activeSave = future;
     return future;
+  }
+
+  /// The save in flight writes the text at [revision].
+  void _take(int revision) {
+    _inFlightRevision = revision;
+    _inFlightMark = _markNow();
+    _inFlightText = _textNow();
+  }
+
+  /// A save that takes in what changed in the file at [target] first. The text
+  /// is read after that: a note that left the editor meanwhile was written by
+  /// its own [_detach], and nothing is written here.
+  Future<void> _mergeAndSave(String target) async {
+    _inFlightRevision = -1;
+    try {
+      await beforeSave!(target);
+    } on Object catch (error) {
+      _log.warning('merge before the save failed: $target ($error)');
+    }
+    if (_discarded || !ready() || notePath() != target) return _finishSave();
+    if (!dirty) return _finishSave();
+    final revision = _revision;
+    _take(revision);
+    return await _performSave(revision, target);
   }
 
   /// A save asked while one is in flight: completes when the disk holds
@@ -680,6 +733,7 @@ final class NoteSavePipeline {
     if (target != notePath()) return;
     _lastSavedRevision = revision;
     _savedMark = _inFlightMark;
+    agreed = _inFlightText;
     _forgetFailure();
     onSaved(target, saved?.stamp);
     if (saved?.keptExternal ?? false) onExternalKept?.call(target);

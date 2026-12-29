@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/editor/typewriter_scroll.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/edit/caret_motion.dart';
@@ -411,6 +412,18 @@ final class SourceEditorLayout {
     final box = geometry.lineBox(line);
     final into = box.height > 0 ? (scroll.offset - box.top) / box.height : 0.0;
     return (line: line, fraction: into.clamp(0.0, 1.0));
+  }
+
+  /// Where the top of the view will be once [edit], made elsewhere, is in the
+  /// note above it — asked after — or null when it leaves the top alone.
+  ScrollAnchor Function()? anchorPast(TextOp edit) {
+    final top = topAnchor;
+    final from = edit.reach?.$1;
+    if (top == null || from == null || top.line == 0) return null;
+    final at = editor.buffer.offsetOfLine(top.line);
+    if (from >= at) return null;
+    final to = edit.map(at, pushed: true);
+    return () => (line: editor.buffer.lineOf(to), fraction: top.fraction);
   }
 
   /// Whether the view has the note drawn to show an anchor in ([showAnchor]):

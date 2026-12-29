@@ -1,7 +1,8 @@
 // An open note and the file changing under it (#1055): a clean buffer adopts
-// the change, background tabs included; a buffer with edits keeps them, and
-// its next save tells the writer which file it last saw, so the writer can
-// keep the other version in the history before overwriting it.
+// the change, background tabs included; a buffer with edits takes it in beside
+// them, and where both touched the same words keeps its own: the next save
+// tells the writer which file it last saw, so the writer can keep the other
+// version in the history before overwriting it.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -104,14 +105,15 @@ void main() {
 
     tester
         .state<MarkdownSourceViewState>(find.byType(MarkdownSourceView))
-        .replaceText(0, 0, 'typed ');
+        .replaceText(0, 5, 'typed');
     await tester.pump();
     File(path).writeAsStringSync('rewritten elsewhere, and much longer');
     tracker.notifyDiskChanged({path});
     await settle(tester);
-    expect(texts(tester), ['typed first note'], reason: 'edits win');
+    expect(texts(tester), ['typed note'], reason: 'edits win');
 
     await tester.pump(const Duration(seconds: 2));
+    await settle(tester);
     expect(told, hasLength(1));
     expect(told.single!.sameAs(seen), isTrue);
     expect(
@@ -121,5 +123,22 @@ void main() {
     );
     // The writer said it kept the other version: the user is told.
     expect(find.text(AppStrings.noteChangedOnDisk), findsOneWidget);
+  });
+
+  testWidgets('a change in another place enters under the edits, and the save '
+      'writes both', (tester) async {
+    final path = write('a.md', 'first line\nsecond line\n');
+    await tester.pumpWidget(app([view(path)]));
+    await settle(tester);
+    final state = tester.state<MarkdownSourceViewState>(
+      find.byType(MarkdownSourceView),
+    )..replaceText(0, 5, 'my');
+    await tester.pump();
+    File(path).writeAsStringSync('first line\nsecond line, longer\n');
+    // Nobody says the file changed: the save looks by itself.
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    expect(File(path).readAsStringSync(), 'my line\nsecond line, longer\n');
+    expect(state.selection.extent, 2, reason: 'the caret is where it was');
   });
 }

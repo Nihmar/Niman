@@ -107,10 +107,7 @@ final class NoteSourcePane extends StatelessWidget {
             unawaited(parts.links.openLinkToken(kind, raw, href)),
         onChanged: (edit) {
           parts.sourceFind.noteEdited(edit);
-          parts.noteChanged(
-            caretLine: parts.surfaceCaretLine ?? parts.lastCaretLine,
-            edit: edit,
-          );
+          parts.noteChanged(edit: edit);
         },
         onSelection: (selection) {
           parts.surfaceCaretLine = buffer.lineOf(selection.extent) + 1;

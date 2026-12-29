@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show TextSelection;
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/markdown/note_load.dart';
 import 'package:niman/src/markdown/note_read_failure.dart';
@@ -223,7 +224,9 @@ final class NoteSession extends ChangeNotifier {
       if (restored) {
         _log.info('note opened with its unsaved text back: $path');
         _edited = true;
-        saves.editedBehindHistory();
+        saves
+          ..editedBehindHistory()
+          ..agreed = SourceBuffer.fromText(onDisk);
       }
       _loading = false;
       _ready = true;
@@ -273,9 +276,9 @@ final class NoteSession extends ChangeNotifier {
   /// (a home-screen widget toggle edits the file in a background isolate,
   /// like any other external edit).
   ///
-  /// Only when the buffer is clean: a save in flight, a pending save, or
-  /// unsaved edits keep the user's text — the disk converges on the next
-  /// save instead. Identical content is a no-op, so a resume without an
+  /// Under unsaved edits the change is merged into them ([mergeDisk]). A save
+  /// in flight is left to end: the one after it looks at the file itself.
+  /// Identical content is a no-op, so a resume without an
   /// external edit never disturbs the caret. [checkStamp] first asks
   /// whether the file changed at all, which a test's injected reader cannot
   /// answer.
@@ -291,7 +294,7 @@ final class NoteSession extends ChangeNotifier {
       return;
     }
     if (saves.dirty) {
-      _log.debug('reload skipped (unsaved edits): $path');
+      await mergeDisk(path, checkStamp: checkStamp);
       return;
     }
     final generation = _generation;
@@ -315,8 +318,13 @@ final class NoteSession extends ChangeNotifier {
     // The buffer's own report of the change is muted, as a load's is.
     _loading = true;
     if (_surface case final surface?) {
-      surface.replaceAll(body);
-      adoptWords(surface);
+      if (body.length + surface.buffer.length <= NoteSavePipeline.mergeLimit) {
+        // As an edit: the caret and the undo stay where the writer left them.
+        surface.takeOutside(TextOp.between(text.text, body));
+      } else {
+        surface.replaceAll(body);
+        adoptWords(surface);
+      }
     }
     saves.markClean();
     // Text taken from disk again: edits from here on are a new session.
@@ -326,6 +334,39 @@ final class NoteSession extends ChangeNotifier {
     _loading = false;
     _notify(NoteEvent.reread);
     _log.info('note reloaded: $path (external change, ${body.length} chars)');
+  }
+
+  /// Takes what changed in the file at [path] into the note under its unsaved
+  /// edits: both stay, unless they touched the same words. Then the edits
+  /// win, as they always did, and the save that follows keeps the other
+  /// version in the history (#1055).
+  Future<void> mergeDisk(String path, {bool checkStamp = true}) async {
+    final generation = _generation;
+    if (saves.agreed == null || _surface == null) return;
+    if (checkStamp && await disk.unchanged(path)) return;
+    final read = await disk.reread(path);
+    final surface = _surface;
+    final base = saves.agreed?.text;
+    if (read == null || surface == null || base == null) return;
+    if (!alive() || _path != path || generation != _generation) return;
+    if (_loading || !saves.dirty) return;
+    final body = normalizedLineEndings(read.content);
+    final theirs = TextOp.between(base, body);
+    final merged = body.length > NoteSavePipeline.mergeLimit
+        ? null
+        : theirs.mergedOver(TextOp.between(base, text.text));
+    if (merged == null) {
+      _log.info('the file and the edits changed the same words: $path');
+      return;
+    }
+    disk.adoptReread(read);
+    if (theirs.isEmpty) return;
+    surface.takeOutside(merged);
+    saves.agreed = SourceBuffer.fromText(body);
+    if (text.text == body) saves.markClean();
+    _kind = frontmatterTypeOf(text.text);
+    _notify(NoteEvent.reread);
+    _log.info('the file changed under edits, both kept: $path');
   }
 
   /// A version was restored into the note at [path] while the editor holds

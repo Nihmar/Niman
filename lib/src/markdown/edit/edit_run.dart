@@ -9,6 +9,7 @@
 // An IME's composition is one run (#1337): each update replaces the composing
 // text, and the run takes the new text in place of the old rather than
 // stacking a step on it.
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/markdown/edit/edit_record.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 
@@ -68,7 +69,7 @@ final class EditRun {
   final EditRecord? _solo;
 
   /// The selection before the run's first edit, and after its last.
-  final SelectionModel? _before;
+  SelectionModel? _before;
   SelectionModel? _after;
 
   /// What the first edit of an insertion run replaced — a composition that
@@ -266,6 +267,26 @@ final class EditRun {
     _tail = _tail.substring(1);
     _endsInSpace = false;
     _after = SelectionModel.at(caret);
+    return true;
+  }
+
+  /// How much longer the run made the text.
+  int get growth => _kind == _Kind.insertion
+      ? _typed.length + _tail.length - _replaced.length
+      : -_removedLength;
+
+  /// Moves the run past [edit], made elsewhere in the text, and says whether
+  /// it could: false when the edit touches what the run wrote, which ends it.
+  bool movePast(TextOp edit) {
+    final end = start + (_kind == _Kind.insertion ? growth : 0);
+    final reach = edit.reach;
+    if (reach == null) return true;
+    final (from, to) = reach;
+    if (from <= end + _replaced.length && to >= start) return false;
+    final before = edit.shiftedBy(from > start ? -growth : 0);
+    _before = _before?.through(before);
+    _after = _after?.through(edit);
+    start = edit.map(start);
     return true;
   }
 

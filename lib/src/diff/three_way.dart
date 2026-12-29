@@ -2,12 +2,14 @@
 /// same note since the version both agreed on.
 ///
 /// Pure and synchronous, over [diffLines]; callers with long notes run it
-/// in an isolate. It merges lines, not words: two edits on the same line
-/// are a conflict, even when they touch different halves of it.
+/// in an isolate. It merges lines: two edits on the same line are a conflict
+/// unless the caller asks for words too, as a paragraph of prose — one line of
+/// Markdown — needs.
 library;
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/diff/line_diff.dart';
+import 'package:niman/src/diff/text_op.dart';
 
 /// What happened to one region of the base text.
 enum MergeKind {
@@ -149,7 +151,16 @@ final class MergeResult {
 /// changed the same way is taken once; a region both changed differently
 /// is a [MergeKind.conflict], with all three sides kept so the caller can
 /// choose. The line ending and the trailing break come from [local].
-MergeResult mergeThreeWay(String base, String local, String remote) {
+///
+/// With [words] a region both changed is tried again word by word, and one
+/// whose changes do not touch the same words is a [MergeKind.remote] that
+/// holds both.
+MergeResult mergeThreeWay(
+  String base,
+  String local,
+  String remote, {
+  bool words = false,
+}) {
   final baseLines = splitLines(base);
   final localLines = splitLines(local);
   final remoteLines = splitLines(remote);
@@ -200,6 +211,7 @@ MergeResult mergeThreeWay(String base, String local, String remote) {
         baseLines.sublist(b, end),
         localLines.sublist(l, localEnd < l ? l : localEnd),
         remoteLines.sublist(r, remoteEnd < r ? r : remoteEnd),
+        words: words,
       ),
     );
     b = end;
@@ -210,7 +222,12 @@ MergeResult mergeThreeWay(String base, String local, String remote) {
   if (l < localLines.length || r < remoteLines.length) {
     flushUnchanged();
     chunks.add(
-      _region(const [], localLines.sublist(l), remoteLines.sublist(r)),
+      _region(
+        const [],
+        localLines.sublist(l),
+        remoteLines.sublist(r),
+        words: words,
+      ),
     );
   }
   flushUnchanged();
@@ -236,14 +253,23 @@ List<int?> _alignment(int baseCount, List<DiffLine> diff) {
 }
 
 /// What one region amounts to.
-MergeChunk _region(List<String> base, List<String> local, List<String> remote) {
+MergeChunk _region(
+  List<String> base,
+  List<String> local,
+  List<String> remote, {
+  required bool words,
+}) {
   final MergeKind kind;
+  var taken = remote;
   if (_same(local, remote)) {
     kind = MergeKind.unchanged;
   } else if (_same(local, base)) {
     kind = MergeKind.remote;
   } else if (_same(remote, base)) {
     kind = MergeKind.local;
+  } else if (words ? _byWords(base, local, remote) : null case final both?) {
+    kind = MergeKind.remote;
+    taken = both;
   } else {
     kind = MergeKind.conflict;
   }
@@ -251,8 +277,20 @@ MergeChunk _region(List<String> base, List<String> local, List<String> remote) {
     kind: kind,
     base: List.unmodifiable(base),
     local: List.unmodifiable(local),
-    remote: List.unmodifiable(remote),
+    remote: List.unmodifiable(taken),
   );
+}
+
+/// Both sides' changes to [base] together, or null when they meet.
+List<String>? _byWords(
+  List<String> base,
+  List<String> local,
+  List<String> remote,
+) {
+  final from = base.join('\n');
+  final theirs = TextOp.between(from, remote.join('\n'));
+  final mine = TextOp.between(from, local.join('\n')).mergedOver(theirs);
+  return mine?.apply(theirs.apply(from)).split('\n');
 }
 
 bool _same(List<String> a, List<String> b) {

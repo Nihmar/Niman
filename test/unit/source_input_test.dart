@@ -10,6 +10,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/diff/text_op.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/source_input.dart';
@@ -88,6 +89,47 @@ void main() {
     ]);
     expect(surface.buffer.text, 'ciao\n');
   });
+
+  test(
+    'a key pressed before the keyboard heard of an edit made elsewhere lands '
+    'where the writer pressed it',
+    () {
+      final surface = _wire('ciao mondo', caret: 10);
+      // The platform holds the note as it was.
+      expect(surface.input.currentTextEditingValue!.text, 'ciao mondo');
+      final edit = TextOp.replace(0, 'ciao', 'buongiorno');
+      surface.buffer.applyOutside(edit).toList();
+      surface.setSelection(const SelectionModel.at(16));
+      surface.input.outside(edit);
+      surface.input.updateEditingValueWithDeltas(<TextEditingDelta>[
+        _insert('ciao mondo', 10, '!'),
+      ]);
+      expect(surface.buffer.text, 'buongiorno mondo!');
+      expect(surface.carets.last.extent, 17);
+    },
+  );
+
+  test(
+    'a word being composed goes on where an edit made elsewhere moved it',
+    () {
+      final surface = _wire('uno due', caret: 7);
+      surface.input.updateEditingValueWithDeltas(<TextEditingDelta>[
+        const TextEditingDeltaInsertion(
+          oldText: 'uno due',
+          insertionOffset: 7,
+          textInserted: 'x',
+          selection: TextSelection.collapsed(offset: 8),
+          composing: TextRange(start: 4, end: 8),
+        ),
+      ]);
+      expect(surface.input.composing, const TextRange(start: 4, end: 8));
+      final edit = TextOp.replace(0, '', 'zero ');
+      surface.buffer.applyOutside(edit).toList();
+      surface.setSelection(const SelectionModel.at(13));
+      surface.input.outside(edit);
+      expect(surface.input.composing, const TextRange(start: 9, end: 13));
+    },
+  );
 
   // #753: the platform holds a window of a long note (#540), and its own
   // Select all is a range on that copy, which means the note — however it is

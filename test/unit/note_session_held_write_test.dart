@@ -166,11 +166,11 @@ void main() {
 
     test('a reload that is not a restore still keeps the edits', () async {
       await openEdited();
-      files[path] = 'changed outside';
+      files[path] = 'older';
 
       await session.reload(path, checkStamp: false);
 
-      expect(session.surface!.buffer.text, 'old and mine');
+      expect(session.surface!.buffer.text, 'older and mine');
       expect(saves.dirty, isTrue);
     });
 
@@ -186,7 +186,7 @@ void main() {
       saves.edited();
       files[path] = 'changed outside';
       await session.reload(path, checkStamp: false);
-      expect(session.surface!.buffer.text, 'restored!');
+      expect(session.surface!.buffer.text, 'changed outside!');
     });
   });
 }

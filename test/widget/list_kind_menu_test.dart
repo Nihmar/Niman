@@ -80,6 +80,17 @@ void main() {
     await settle(tester);
   }
 
+  /// The save looks at the real file before it writes: turns of the real event
+  /// loop until [done] says the note was written.
+  Future<void> saved(WidgetTester tester, bool Function(String) done) async {
+    for (var i = 0; i < 200 && !done(controller.contentOf('Spesa.md')!); i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+  }
+
   testWidgets('the ⋮ turns a list into a shopping list, and back', (
     tester,
   ) async {
@@ -92,6 +103,7 @@ void main() {
     expect(find.text(AppStrings.shoppingListName), findsOneWidget);
     await tester.tap(find.byKey(const Key('note-menu-kindSwitch')));
     await settle(tester);
+    await saved(tester, (text) => text.contains('shopping-list'));
 
     // The frontmatter changed, one line, and the body is a shopping list
     // now (the item carries its quantity pill).
@@ -107,6 +119,7 @@ void main() {
     expect(find.text(AppStrings.checklistName), findsOneWidget);
     await tester.tap(find.byKey(const Key('note-menu-kindSwitch')));
     await settle(tester);
+    await saved(tester, (text) => text == list);
     expect(controller.contentOf('Spesa.md'), list);
   });
 

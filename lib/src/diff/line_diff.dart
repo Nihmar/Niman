@@ -98,7 +98,7 @@ List<DiffLine> diffLines(
   ];
   final midA = a.sublist(head, a.length - tail);
   final midB = b.sublist(head, b.length - tail);
-  final script = _myers(midA, midB, maxEdits);
+  final script = editScript(midA, midB, maxEdits);
   var i = 0;
   var j = 0;
   for (final kind in script) {
@@ -138,8 +138,8 @@ List<DiffLine> diffLines(
 }
 
 /// The edit script from [a] to [b], removals before additions inside a
-/// change.
-List<DiffKind> _myers(List<String> a, List<String> b, int maxEdits) {
+/// change; everything removed, then added, past [maxEdits].
+List<DiffKind> editScript(List<String> a, List<String> b, int maxEdits) {
   final n = a.length;
   final m = b.length;
   if (n == 0) return List.filled(m, DiffKind.added);
