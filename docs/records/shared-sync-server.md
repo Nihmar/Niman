@@ -1,7 +1,8 @@
 # A sync server for shared, encrypted libraries: design
 
-**Status: proposal, 2026-12-29, on 0.6.1.** Nothing is built and nothing is
-approved. The decisions that are the owner's are at the end.
+**Status: plan agreed with the owner, 2026-12-29, on 0.6.1. Nothing is built,**
+and no work starts without the owner's word. [What was decided](#decided) is at
+the end.
 
 [sync-server.md](sync-server.md) (2026-12-22) asked whether one person with
 several devices needs a server of Niman's own, and answered with a small
@@ -24,9 +25,12 @@ WebDAV and the local folder stay supported.
 - **The app keeps its sync engine.** An adapter inside the app encrypts, and
   shows the engine the WebDAV server it already speaks to, as the *Local
   folder* destination does (#1493).
-- **"At the same time" comes in two steps.** First, edits that merge within
-  seconds. Later, and only if that is not enough, live typing with cursors.
+- **"At the same time" means live**: letters and cursors as they are typed.
+  Offline, or for other kinds of file, edits merge within seconds of meeting.
   Neither needs a CRDT.
+- **Readable or encrypted is chosen twice, apart**: for each library on the
+  server, and for each device. The first is a small addition; the second
+  touches most of the app and comes last.
 - **The first piece of work is in the editor and needs no server.** Today an
   open note with unsaved text does not take in a change that arrives: its next
   save goes over it. This is true with WebDAV too.
@@ -46,7 +50,7 @@ WebDAV and the local folder stay supported.
 | Android and iOS with the app closed: little can be done | **Holds** |
 | Each user hosts it on their own machine | **Holds** |
 | It speaks WebDAV | **Falls**: a WebDAV client shows the server paths and text |
-| Plain `.md` files on the server, disk as the source of truth there | **Falls** on the server. Each device keeps its plain files, and they stay the source of truth |
+| Plain `.md` files on the server, disk as the source of truth there | **Falls**: the log is the truth on the server. A folder of plain files can stand beside it, to read only. On each device the files stay the source of truth |
 | The journal can be rebuilt from the folder | **Falls**: the server's data must be backed up |
 | Dart | **Falls**: see [The language](#4-the-language) |
 | One user, a token a device | **Falls** for the user, **holds** for the token |
@@ -66,15 +70,21 @@ WebDAV and the local folder stay supported.
 | Live editing | server may transform | server only orders | The device does the work (below) |
 | Lost keys | the owner of the server recovers the data | the server's copy is useless | Every device still holds its plain files |
 
-**Recommended: encryption always on, no plain mode.** Two modes would be two
-storage formats, two history implementations and two threat models. Whoever
-wants no encryption has WebDAV.
+**Decided: the server always keeps the same encrypted log, and a library may
+have a plain folder beside it.** The table above is a library without one. With
+one, the server is given the library key and writes the files out as they
+change. One storage format and one protocol serve both, so this costs far less
+than a second, plain mode would.
 
-**Plain files on the NAS** are still possible with a *mirror*: a device that
-belongs to the library and writes it to a folder. A desktop Niman does it
-today. A mirror without a window is a later addition. A mirror on the same
-machine as the server gives that machine the key: a choice the user makes
-knowingly.
+- **Read only.** The folder is to open, copy and back up. A change made in it
+  reaches no device, and the server may write over it. The server therefore
+  never meets a conflict and needs no merge.
+- **The owner of the library chooses**, from the app, which holds the key; the
+  server's own page cannot. Every member sees the choice, since whoever runs
+  the server can then read the notes.
+- **From encrypted to plain** is at once. **Back** takes a new key and deletes
+  the folder; backups of the folder stay readable.
+- **Space**: the folder comes on top of the log.
 
 **Encryption alone needs no server.** An encrypting layer over WebDAV would
 give it to one person, without the feed, the people or the history. It is the
@@ -110,8 +120,10 @@ So "simultaneous" is proposed in two levels:
 | Same sentence, same moment | the conflict screen | both edits land, perhaps as nonsense |
 | Cost | medium, half of it useful to WebDAV users now | large, most of it in the editor |
 
-**Recommended: A, then use it, then decide on B.** For two or three people who
-rarely write in one paragraph, A may be all that is needed.
+**Decided: B.** A is built first all the same: B falls back to it offline, and
+the files B does not cover have only A. The editor work of A has to be shaped
+for B from the start, so what arrives enters the open text as edits, not as a
+new text.
 
 ### Live editing without a CRDT
 
@@ -180,10 +192,41 @@ the member's own name and key, and the file on each device's disk stays where
 it is. Nothing changes for WebDAV. Still open: reminders in a shared
 `todo.txt` would ring for everyone.
 
+### Encrypted on the device
+
+Chosen on each device, apart from the server's choice; a member cannot impose it
+on another.
+
+- **What it touches.** Some 215 source files in 35 modules of `lib/src/` open
+  files directly (counted by a search, dictionaries and updates included). Those
+  that read a library would all go through the encryption: the editor, books and
+  PDFs, attachments, export, history, the widgets' native code.
+- **The index too** holds the text of the notes. `sqlite3` can be built with
+  [SQLite3MultipleCiphers](https://pub.dev/packages/sqlite3) in place of plain
+  SQLite.
+- **What is lost.** Other programs no longer open those notes, against the rule
+  that one note is one `.md`; that library cannot use the *Local folder*
+  destination for another program to read. Widgets and reminders work while the
+  library is unlocked, or show less.
+- **Until then** the system's own encryption protects a lost device: recent
+  phones, BitLocker, FileVault, LUKS.
+
+**Decided: part of this work, and its last phase.** It does not depend on the
+server.
+
 ## 2. People, sharing and keys
 
-- **A library is the unit of sharing.** One key set, one member list. No
-  permissions by folder: a folder to share is a library of its own.
+- **What is shared is a space**: a whole library, one folder, or one note with
+  the attachments it needs. A space has its own log, key and member list, so
+  whoever is given a folder cannot read the rest.
+- **A folder or a note shared out of a library** moves to a space of its own on
+  the server and stays where it was on the disk: the library's log keeps a
+  *mount*, which says at which path the space belongs. No space inside another.
+- **Who receives it** opens it as a small library of its own. Having it inside
+  their own library may come later.
+- **Moving a file across the edge of a space** is an addition in one and a
+  removal in the other: it appears to the others, or goes from them, and its
+  past stays where it was.
 - **Three roles.** *Owner* manages people, *editor* writes, *reader* reads. The
   server enforces who writes, encryption who reads. A reader needs a read-only
   mode the app does not have.
@@ -338,6 +381,23 @@ against the real server. The server would live in this repository, in `server/`.
   compares and deletes nothing. **And back** the same way: the files on the
   device are complete. The server's history does not come along.
 
+### The server's own page
+
+A small web page inside the same executable, opened in a browser. One enters
+with a code made by the server or by the app: no password.
+
+| Status | Settings |
+|---|---|
+| Version, update available, time running | How much history and space to allow |
+| Space used and its growth, by library | Who may create a library |
+| Devices connected, last seen | Backup, now or on a schedule |
+| Changes a day, errors, last backup | Certificate; local network only |
+| | Blocking a device |
+
+It never shows a note. An encrypted library's name is unknown to it: "Library 1,
+1,240 files". It answers on the local network only until told otherwise, since
+it is one more thing to attack.
+
 ## 6. What exists already
 
 | Project | Close because | Not taken because |
@@ -361,7 +421,7 @@ fingerprints by hand. Here the invitation carries the fingerprint.
 
 | Threat | Answer | What remains |
 |---|---|---|
-| Someone reads the disk, a backup or the traffic | Encryption on the device; TLS | The metadata listed above |
+| Someone reads the disk, a backup or the traffic | Encryption on the device; TLS | The metadata listed above. **Everything**, for a library with a plain folder |
 | The server's administrator is curious | The same | The same |
 | The server is taken over | It cannot forge a commit (signatures) or a member (invitation) | It can delete, withhold, or show two people different pasts; the last is not detected |
 | A server goes back in time | The chain of commits | None if the device has seen more |
@@ -375,8 +435,15 @@ fingerprints by hand. Here the invitation carries the fingerprint.
 - **HTTPS** through the user's proxy, or by the server itself with a
   certificate it requests. Plain `http` only on a private network, with a
   warning: the notes are encrypted, the token is not.
-- **Before other people use it**, someone other than its author should review
-  the encryption. This is the part where a mistake is invisible.
+- **Decided: every user gets it from the first version, marked as a preview**, on
+  all five platforms. The notice shows in the settings and when it is first
+  turned on; WebDAV and the local folder stay as the way back; the app copies the
+  library before the first connection; the format may still change, which may
+  mean uploading the library again. Live editing is on, with a switch.
+- **The notice goes** when someone other than the author has reviewed the
+  encryption, where a mistake is invisible; the format has not changed for two
+  releases; no report of lost text is open; and restoring a backup and upgrading
+  have been tried on every platform.
 
 ## The phases
 
@@ -386,25 +453,30 @@ about 11,700 lines, comments included.
 
 | Phase | What the user gets | Work | Estimate |
 |---|---|---|---|
-| **0. The editor merges** | Two devices on one note stop overwriting each other, **with WebDAV too** | Merge into unsaved text, by words inside a line, keeping the caret | about 1,000 lines, delicate |
-| **Prototype** | Nothing: an answer | Below | about 1,500 lines, to throw away |
-| **1. One person** | Encryption, changes in seconds, uploads that resume | Server, adapter, keys, a second device, recovery code, settings, packages | 6,000–8,000 lines, the largest |
-| **2. History** | The versions of every device in the History screen, deleted files back | Versions, thinning, backup command | 1,500–2,500 |
-| **3. People** | Shared libraries | Invitations, roles, read-only mode, removal, personal state, who wrote what | 3,000–4,000 |
-| **4. Live** | Letters and cursors | Live channel, transformation, undo, presence | 3,000–5,000, most risk in the editor |
+| **0. The editor** | Two devices on one note stop overwriting each other, **with WebDAV too** | Take changes into unsaved text as edits, by words inside a line, keeping the caret; undo that can move under them | 1,000–2,000 lines, delicate |
+| **Prototype** | Nothing: an answer | Below | 2,000–3,000, to throw away |
+| **1. The server, one person's devices** | Changes in seconds, an encrypted library, the server's page. First version for everyone, as a preview | Server, adapter, keys, a second device, recovery code, settings, page, packages | 7,000–10,000, the largest |
+| **2. Live** | Letters and cursors, between one's own devices | Live channel, transformation, undo, presence | 3,000–5,000, the riskiest |
+| **3. People** | Libraries, folders and single notes shared, to read or to write; live between people | Invitations, roles, read-only mode, removal, personal state, who wrote what | 5,000–7,000 |
+| **4. Plain folder and history** | Readable files on the server; every device's versions in the History screen, deleted files back | The server decrypts and writes the folder; versions, thinning | 3,000–5,000 |
+| **5. Encrypted on the device** | The choice for each device | Above | 4,000–8,000, the least certain |
 
-Phase 1 must already carry phase 3's format (signatures, member list, key
-generations): changing the format later means encrypting every library again.
+Backup, as a command, belongs to phase 1: the log is not rebuilt from anywhere.
+
+Phase 1 must already carry the format of phases 3 and 4 (signatures, member
+list, key generations, spaces, the server as a holder of the key): changing the
+format later means encrypting every library again.
 
 ### The prototype
 
 **The riskiest assumption is that the present engine can run unchanged over an
 encrypted server.** If it cannot, a second engine is needed and phase 1 roughly
-doubles.
+doubles. **The second is live typing in the real editor**: the simulation had
+neither undo nor a phone's keyboard.
 
 - **Make:** a Go server with `changes`, `heads`, `commits` and the signal; the
-  adapter, started from `LocalFolderServer`; one key in a file. No accounts, no
-  interface.
+  adapter, started from `LocalFolderServer`; one key in a file; the live channel
+  wired into the editor of one note. No accounts, no interface.
 - **Run:** the two-device scenarios of `sync_e2e_test.dart` on it, with nothing
   changed but the address.
 - **Measure**, against the improved WebDAV client on the same machine, with a
@@ -412,12 +484,14 @@ doubles.
   a folder renamed, the time from one device to the other, the first sync,
   the encryption's speed on a phone, the server's memory with SQLite.
 - **Go on if** the scenarios pass without changing the engine, and an edit
-  reaches the other device in under 3 seconds, saving included.
+  reaches the other device in under 3 seconds, saving included, and two people
+  type in one note, phone and computer, losing no letter and with a correct undo.
 - **Stop if** the engine needs changes in its planner, or if Etebase, tried
   beside it, does the same with less.
 
 ### Upkeep
 
+- **Support from the first day**, since every user gets it at once.
 - **Security releases.** Go published [five patch releases between 19 August
   and 8 December 2026](https://go.dev/doc/devel/release): each may mean a new
   executable and a new image.
@@ -434,7 +508,8 @@ doubles.
 - That `sodium` builds on the five platforms, and its speed on a phone.
 - The memory with SQLite, on a real NAS, on arm64.
 - How often two people collide in one paragraph: only use will say.
-- That a merge by words reads well in prose.
+- That a merge by words reads well in prose, and live typing in the real editor.
+- The work of phase 5: the count of files is a search, not a design.
 - A million files: the first list alone is some 200 MB by estimate.
 - Etebase's sharing, its key change on removal and its commits of several
   items: its public pages do not say. Its server was not run.
@@ -443,15 +518,21 @@ doubles.
 - The law: a server with other people's notes, even encrypted, has duties that
   were not looked at.
 
-## Decisions for the owner
+## Decided
 
-| Question | Recommended | The other way |
-|---|---|---|
-| **Encryption always, with no plain files on the server?** | Yes | A plain mode as well: readable files on the NAS, and close to twice the server work |
-| **What does "at the same time" mean?** | Merged within seconds; live decided after using it | Live as a goal from the start: the largest and riskiest phase becomes certain |
-| **A second language, Go?** | Yes, for the single executable | Dart: one language, a folder instead of a file |
-| **For whom?** | The owner and the people they invite, marked experimental; everyone after a review of the encryption | For every user at once: support and security from the first day |
-| **Where to start?** | Phase 0, then the prototype | The prototype first, if the server matters more than today's overwriting |
+By the owner, 2026-12-29:
 
-Settled here unless the owner objects: no permissions by folder, newcomers read
-the past, no passwords, a printed recovery code, the server in this repository.
+| Question | Decision |
+|---|---|
+| Readable or encrypted? | Chosen apart for the server (each library) and for each device |
+| The plain folder on the server | Read only |
+| Encryption on the device | Part of this work, last |
+| "At the same time" | Live |
+| The server's language | Go |
+| What can be shared? | A library, a folder or one note, each person to read only or to write too |
+| A page of the server | Yes, small: settings, status, statistics |
+| For whom? | Everyone from the first version, with a notice until it is stable |
+| Order | The editor, the prototype, then phases 1 to 5 as above |
+
+Assumed, and not objected to: no space inside another, newcomers read the past,
+no passwords, a printed recovery code, the server in this repository.

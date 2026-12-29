@@ -779,7 +779,7 @@ isolates, the probe, the queue — runs unchanged. Decided with the user,
 
 A server of Niman's own was evaluated later and is in the backlog, with no plan
 to implement it: [sync-server.md](sync-server.md). A second design, for shared
-and encrypted libraries, is a proposal: [shared-sync-server.md](shared-sync-server.md).
+and encrypted libraries, is a plan not yet begun: [shared-sync-server.md](shared-sync-server.md).
 
 #### Skipping unchanged folders (#1492)
 
