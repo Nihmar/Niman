@@ -95,26 +95,17 @@ final class SyncScanner {
   /// file under it, locally, remotely and in the rows. One `PROPFIND
   /// Depth: 0` per path, a few at a time, plus the walk of the folders among
   /// them.
-  Future<SyncScan> scanQuick(
-    WebDavClient client,
-    List<SyncOp> hints,
-    Map<String, SyncItem> allRows,
-  ) async {
+  Future<SyncScan> scanQuick(WebDavClient client, List<SyncOp> hints) async {
     final scope = <String>{
       for (final hint in hints) ...[hint.path, ?hint.fromPath],
     }..removeWhere((path) => path.isEmpty || !_inSyncScope(path));
     final local = <String, LocalFileState>{};
     final remote = <String, WebDavResource>{};
-    final rows = <String, SyncItem>{};
+    final rows = await store.itemsUnder(root, scope);
     final folders = <String>{''};
     final folderLike = <String>{''};
     for (final path in scope) {
       final under = '$path/';
-      for (final entry in allRows.entries) {
-        if (entry.key == path || entry.key.startsWith(under)) {
-          rows[entry.key] = entry.value;
-        }
-      }
       final localDir = await FileSystemEntity.isDirectory(p.join(root, path));
       if (localDir) {
         local.addAll(await scanLocal(under: path));
@@ -122,7 +113,7 @@ final class SyncScanner {
         final state = await SyncSides.statIn(root, path);
         if (state != null && isSyncablePath(path)) local[path] = state;
       }
-      if (localDir || allRows.keys.any((key) => key.startsWith(under))) {
+      if (localDir || rows.keys.any((key) => key.startsWith(under))) {
         folderLike.add(path);
       }
     }

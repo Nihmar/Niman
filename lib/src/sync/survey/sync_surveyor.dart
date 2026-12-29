@@ -52,7 +52,6 @@ final class SyncSurveyor {
   /// Runs the survey; [onComparing] is called when both sides are listed.
   Future<SyncSurvey> run({void Function()? onComparing}) async {
     final root = request.root;
-    final allRows = await store.items(root);
     final scanner = SyncScanner(
       root: root,
       store: store,
@@ -63,22 +62,26 @@ final class SyncSurveyor {
     // A phase left by an exception still took its time (#1107).
     try {
       scan = request.quick
-          ? await scanner.scanQuick(client, request.hints, allRows)
-          : await _scanFull(scanner, allRows);
+          ? await scanner.scanQuick(client, request.hints)
+          : await _scanFull(scanner, await store.items(root));
     } finally {
       _scanning.stop();
     }
+    // A quick run read the rows it looks at; the guard against a mass deletion
+    // measures against all there are.
+    final rowCount = request.quick
+        ? await store.countItems(root)
+        : scan.rows.keys.where(isSyncablePath).length;
     _log.info(
       'scan: ${request.quick ? 'quick, ' : ''}${scan.local.length} local '
       'files, ${scan.remote.length} remote files, ${scan.folders.length} '
-      'remote folders known, ${scan.rows.length} of ${allRows.length} agreed '
+      'remote folders known, ${scan.rows.length} of $rowCount agreed '
       'rows (${_scanning.elapsedMilliseconds} ms)',
     );
     onComparing?.call();
 
     final localSha = <String, String>{};
     final remoteSha = <String, String>{};
-    final rowCount = allRows.keys.where(isSyncablePath).length;
     SyncPlan decide() => planSync(
       local: scan.local,
       remote: scan.remote,
