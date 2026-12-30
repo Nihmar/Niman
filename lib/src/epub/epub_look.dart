@@ -1,5 +1,5 @@
-/// How the library's books look (#280): their own theme, brightness, font
-/// and text size, apart from the notes', which view their progress line
+/// How the library's books look (#280): their own theme, brightness, font,
+/// text size and spacing, apart from the notes', which view their progress line
 /// shows (#1275), and whether full screen keeps the clock and the battery
 /// in view.
 ///
@@ -12,6 +12,7 @@ import 'package:meta/meta.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/epub/epub_progress.dart';
+import 'package:niman/src/epub/epub_spacing.dart';
 
 /// The typefaces a book can be set in.
 enum EpubFont {
@@ -47,6 +48,7 @@ final class EpubLook {
     this.brightness,
     this.font = EpubFont.literata,
     this.textScale = defaultTextScale,
+    this.spacing = const EpubSpacing(),
     this.progress = EpubProgressView.chapter,
     this.showClock = false,
     this.showBattery = false,
@@ -65,6 +67,7 @@ final class EpubLook {
           : null,
       font: EpubFont.fromName(json[fontKey]),
       textScale: normalizeBookTextScale(json[textScaleKey]),
+      spacing: EpubSpacing.fromJson(json),
       progress: EpubProgressView.fromName(json[progressKey]),
       showClock: json[showClockKey] == true,
       showBattery: json[showBatteryKey] == true,
@@ -98,6 +101,7 @@ final class EpubLook {
     brightnessKey,
     fontKey,
     textScaleKey,
+    ...EpubSpacing.keys,
     progressKey,
     showClockKey,
     showBatteryKey,
@@ -115,6 +119,9 @@ final class EpubLook {
 
   /// The books' text size, as a multiplier of the shipped one.
   final double textScale;
+
+  /// How the text is spaced and set.
+  final EpubSpacing spacing;
 
   /// What the progress line shows: the next book opens on the view last
   /// picked.
@@ -138,6 +145,7 @@ final class EpubLook {
     bool clearBrightness = false,
     EpubFont? font,
     double? textScale,
+    EpubSpacing? spacing,
     EpubProgressView? progress,
     bool? showClock,
     bool? showBattery,
@@ -146,6 +154,7 @@ final class EpubLook {
     brightness: clearBrightness ? null : brightness ?? this.brightness,
     font: font ?? this.font,
     textScale: textScale ?? this.textScale,
+    spacing: spacing ?? this.spacing,
     progress: progress ?? this.progress,
     showClock: showClock ?? this.showClock,
     showBattery: showBattery ?? this.showBattery,
@@ -158,6 +167,7 @@ final class EpubLook {
     if (brightness != null) brightnessKey: brightness!.id,
     fontKey: font.name,
     textScaleKey: textScale,
+    ...spacing.toJson(),
     progressKey: progress.name,
     showClockKey: showClock,
     showBatteryKey: showBattery,
@@ -170,6 +180,7 @@ final class EpubLook {
       other.brightness == brightness &&
       other.font == font &&
       other.textScale == textScale &&
+      other.spacing == spacing &&
       other.progress == progress &&
       other.showClock == showClock &&
       other.showBattery == showBattery;
@@ -180,6 +191,7 @@ final class EpubLook {
     brightness,
     font,
     textScale,
+    spacing,
     progress,
     showClock,
     showBattery,
