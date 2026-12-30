@@ -103,6 +103,34 @@ and holds from the next start; `-domain off` takes it back when it does not work
 since the page may then be out of reach. A device knows a server by its address,
 so a new address means entering again.
 
+### Measured against WebDAV
+
+`test/perf/sync_server_perf_test.dart`, two devices and the server on one
+computer (12 cores, no network between them), notes of 1.6 KB in folders of 100.
+WebDAV is the small server of Go's own library, which only writes files: a real
+one, with a login and a database, is slower.
+
+| | 10,000 files: this server | WebDAV | 100,000 files: this server | WebDAV |
+|---|---|---|---|---|
+| First upload | 26 s | 10 s | 4 min 22 s | 2 min 10 s |
+| First download | 37 s | 19 s | 6 min 35 s | 4 min 23 s |
+| Nothing to do | 0.34 s | 0.32 s | 3.4 s | 5.1 s |
+| One edit, sent | 0.14 s | 0.33 s | 1.3–1.6 s | 5.2–7.3 s |
+| One edit, received | 0.14 s | 0.36 s | 1.5 s | 7.1 s |
+| A folder of 100 renamed | 0.6 s | 0.35 s | 2.2 s | 7.3 s |
+| Memory of the server | 44 MiB | | 87 MiB | |
+
+**The first copy costs one and a half to two and a half times as much, a single
+edit less, and the more files there are the more it saves.** What
+the difference is made of was not taken apart: here each file is encrypted, in
+Dart, and the server keeps each version. Over a real network, where small notes
+going up several to a request should count for more, it was not measured.
+
+The first run at 100,000 files found a fault that was not the server's: each
+file a sync brought had the index look for rows to repair among all the others,
+so the download took 15 minutes, and the indexing behind it had not ended after
+nine more. Only a full scan does it now, for WebDAV as well.
+
 ### Etebase, tried
 
 On 2026-12-30, with the server's image by a third party (`victorrds/etebase`,
@@ -129,7 +157,7 @@ own database, not one file to run.
 ### Not tried
 
 - On real phones, on a real NAS, on arm64, behind a proxy, over a bad network.
-- A library of 100,000 files, and with it the plan's measures against WebDAV.
+- The first copy of a large library over a real network.
 - Typing live with a phone's keyboards.
 - The certificate the server gets by itself (`-domain`): it needs a public
   address.
