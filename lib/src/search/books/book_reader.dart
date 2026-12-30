@@ -13,6 +13,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/search/books/book_columns.dart';
 import 'package:niman/src/search/books/book_store.dart';
 import 'package:niman/src/search/books/epub_parts.dart';
@@ -157,7 +158,7 @@ final class BookReader {
       // No cache folder on this platform now: nothing to reuse.
     }
     try {
-      final read = await Isolate.run(() {
+      final read = await runApart(() {
         final book = readEpubPartsHere(abs, cache);
         final stemmers = bookStemmers(book.language, library);
         return (
@@ -230,7 +231,7 @@ final class BookReader {
   static Future<List<BookPartRow>> _rows(
     List<BookPartText> parts,
     Set<StemLanguage> library,
-  ) => Isolate.run(() {
+  ) => runApart(() {
     final stemmers = bookStemmers(null, library);
     return [
       for (final part in parts)

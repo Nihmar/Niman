@@ -2,9 +2,8 @@
 /// and its headings.
 library;
 
-import 'dart:isolate';
-
 import 'package:archive/archive_io.dart' show InputFileStream;
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/contents/chapter_anchors.dart';
 import 'package:niman/src/epub/contents/contents_chapter.dart';
 import 'package:niman/src/epub/contents/contents_entry.dart';
@@ -37,7 +36,7 @@ Future<ContentsHere?> contentsHere({
   required String file,
   required int line,
   String? navigation,
-}) => Isolate.run(() => contentsHereNow(path, file, line, navigation));
+}) => runApart(() => contentsHereNow(path, file, line, navigation));
 
 /// [contentsHere], here: synchronous, for an isolate.
 ContentsHere? contentsHereNow(
@@ -84,7 +83,7 @@ String _title(ChapterAnchors places, MdLeaf block) {
 /// The headings of the chapters of the book at [path], chapter by chapter, on
 /// an isolate. The navigation document's own are not among them.
 Future<List<ChapterHeadings>> contentsHeadings(String path) =>
-    Isolate.run(() => contentsHeadingsNow(path));
+    runApart(() => contentsHeadingsNow(path));
 
 /// [contentsHeadings], here: synchronous, for an isolate.
 List<ChapterHeadings> contentsHeadingsNow(String path) =>
@@ -137,7 +136,7 @@ ChapterHeadings _headings(String file, ChapterAnchors places) {
 Future<List<ContentsEntry>> contentsRelocated(
   String path,
   List<ContentsEntry> entries,
-) => Isolate.run(() => contentsRelocatedNow(path, entries));
+) => runApart(() => contentsRelocatedNow(path, entries));
 
 /// [contentsRelocated], here: synchronous, for an isolate.
 ///

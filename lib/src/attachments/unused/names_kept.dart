@@ -4,9 +4,9 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/attachments/unused/names_in_text.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/home/home_file.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:path/path.dart' as p;
@@ -18,7 +18,7 @@ import 'package:path/path.dart' as p;
 Future<Set<String>> namesInHome(String root) async {
   // It waits for a write still running.
   await HomeFile(root).read();
-  return await Isolate.run(() => _homeNames(p.join(root, HomeFile.filePath)));
+  return await runApart(() => _homeNames(p.join(root, HomeFile.filePath)));
 }
 
 Future<Set<String>> _homeNames(String path) async {

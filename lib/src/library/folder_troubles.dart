@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// What keeps a folder a setting names from being used.
@@ -19,7 +19,7 @@ Future<Map<String, FolderTrouble>> folderTroubles(
   Iterable<String> folders,
 ) {
   final asked = {...folders};
-  return Isolate.run(() async {
+  return runApart(() async {
     final troubles = <String, FolderTrouble>{};
     for (final folder in asked) {
       final trouble = await _troubleOf(root, folder);

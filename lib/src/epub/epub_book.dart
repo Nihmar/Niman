@@ -15,12 +15,12 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:niman/src/core/percent.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/contents/contents_lists.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_chapter_read.dart';
@@ -160,7 +160,7 @@ Future<EpubBook> parseEpubParallel(
 
 /// The chapters [files] of the EPUB at [path], on an isolate of their own.
 Future<List<EpubChapterRead?>> _readShare(String path, List<String> files) =>
-    Isolate.run(() {
+    runApart(() {
       final input = InputFileStream(path);
       try {
         final archive = EpubArchive.open(input);

@@ -8,9 +8,9 @@
 /// again for every query (`findInBook`).
 library;
 
-import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/read_aloud_text.dart';
 import 'package:niman/src/markdown/background_scan.dart';
 import 'package:niman/src/markdown/read_parser.dart';
@@ -93,4 +93,4 @@ BookText buildBookText(String markdown) {
 
 /// Reads [markdown] into a [BookText] on an isolate.
 Future<BookText> indexBook(String markdown) =>
-    Isolate.run(() => buildBookText(markdown));
+    runApart(() => buildBookText(markdown));

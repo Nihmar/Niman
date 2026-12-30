@@ -6,11 +6,11 @@
 /// an isolate, or a test, that is already off the UI one.
 library;
 
-import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/reading/book_location.dart' show PageArea;
 
 /// The longest side the picture has, in pixels: the page of a scanned album
@@ -55,7 +55,7 @@ const int annotationPictureQuality = 85;
 /// no area, on an isolate. Throws a [FormatException] when the page is not a
 /// picture the decoder reads.
 Future<Uint8List> cropPage(Uint8List page, PageArea? area) =>
-    Isolate.run(() => cropPageBytes(page, area));
+    runApart(() => cropPageBytes(page, area));
 
 /// What [cropPage] does, in the isolate it is called in.
 Uint8List cropPageBytes(Uint8List page, PageArea? area) {

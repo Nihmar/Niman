@@ -1,8 +1,8 @@
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:archive/archive_io.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/sync/server/server_format.dart';
 import 'package:niman/src/sync/server/server_host.dart';
 import 'package:path/path.dart' as p;
@@ -19,7 +19,7 @@ Future<String?> copyLibrary(String root, {DateTime Function()? now}) async {
   final name = '${p.basename(root)} ${hashHex(root.codeUnits).substring(0, 6)}';
   final at = p.join(folder, 'copies', '$name $day.zip');
   try {
-    return await Isolate.run(() => _copy(root, at, name));
+    return await runApart(() => _copy(root, at, name));
   } on Object catch (e) {
     const AppLogger(name: 'sync')
         .warning('server: the library was not copied first: $e');

@@ -2,9 +2,9 @@
 library;
 
 import 'dart:convert';
-import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/pages/online_pages.dart';
 
@@ -21,7 +21,7 @@ const int maxManifestPages = 20000;
 /// an [OpdsParseFailure] when the body is not a manifest or lists no page.
 Future<OnlinePages> readPageManifest(Uint8List body, Uri base) async {
   final text = base.toString();
-  final listed = await Isolate.run(() => _parse(body, text));
+  final listed = await runApart(() => _parse(body, text));
   if (listed == null || listed.isEmpty) {
     throw const OpdsParseFailure('the manifest lists no pages');
   }

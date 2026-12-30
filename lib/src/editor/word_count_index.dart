@@ -21,11 +21,11 @@
 /// re-reads when an edit touches it.
 library;
 
-import 'dart:isolate';
 import 'dart:math';
 
 import 'package:meta/meta.dart';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/editor/line_words.dart';
 import 'package:niman/src/markdown/line_syntax.dart';
 import 'package:niman/src/markdown/prefix_sums.dart';
@@ -185,4 +185,4 @@ final class WordCount {
 /// goes as it is — the Call copies its line list, not its text — and the
 /// answer comes back whole.
 Future<WordCount> countInBackground(SourceBuffer buffer) =>
-    Isolate.run(() => WordCount.of(buffer));
+    runApart(() => WordCount.of(buffer));

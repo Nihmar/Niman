@@ -10,9 +10,9 @@ library;
 
 import 'dart:ffi';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:ffi/ffi.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/shelf/book_details.dart';
 import 'package:niman/src/shelf/book_fingerprint.dart';
 import 'package:niman/src/shelf/book_read_failure.dart';
@@ -43,7 +43,7 @@ Future<BookDetails> readPdfDetails(
 }) async {
   final String fingerprint;
   try {
-    fingerprint = await Isolate.run(() => bookFingerprint(path));
+    fingerprint = await runApart(() => bookFingerprint(path));
   } on FileSystemException catch (error) {
     throw BookBusy(error.message);
   }

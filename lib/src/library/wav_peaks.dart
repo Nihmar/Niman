@@ -3,10 +3,10 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/library/wav_duration.dart' show wavHeaderProbeBytes;
 
 /// How many peaks a clip's waveform has.
@@ -134,7 +134,7 @@ Future<Map<String, List<double>>> readWavPeaks(List<String> absolutePaths) {
       if (path.toLowerCase().endsWith('.wav')) path,
   ];
   if (wavs.isEmpty) return Future.value(const {});
-  return Isolate.run(() => _probe(wavs));
+  return runApart(() => _probe(wavs));
 }
 
 Map<String, List<double>> _probe(List<String> paths) {

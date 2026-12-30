@@ -7,10 +7,10 @@ library;
 
 import 'dart:async';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_settings.dart'
     show defaultAttachmentsFolder;
 import 'package:niman/src/library/note_writer.dart' show swapFileIn;
@@ -42,7 +42,7 @@ Future<String> importImageToLibrary({
   final clock = Stopwatch()..start();
   final result = await _inTurn(
     p.join(libraryRoot, attachmentsFolder),
-    () => Isolate.run(
+    () => runApart(
       () => _copyIntoLibrary(libraryRoot, sourcePath, attachmentsFolder),
     ),
   );
@@ -103,7 +103,7 @@ Future<({String path, bool created})> storeNamedAttachmentBytes({
   final stem = _fileStem(name);
   final file = await _inTurn(
     folder,
-    () => Isolate.run(() => _writeNamed(folder, stem, extension, bytes)),
+    () => runApart(() => _writeNamed(folder, stem, extension, bytes)),
   );
   return (path: '$attachmentsFolder/${file.name}', created: file.created);
 }

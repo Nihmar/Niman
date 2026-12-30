@@ -34,6 +34,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/process_run.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/export/epub_book.dart';
 import 'package:niman/src/export/epub_container.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
@@ -264,7 +265,7 @@ final class TreeExport {
     final errors = ReceivePort();
     final exits = ReceivePort();
     final isolate = await Isolate.spawn(
-      _exportTree,
+      inApart(_exportTree),
       (
         dir: dir,
         zipPath: zipPath,

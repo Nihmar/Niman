@@ -20,6 +20,7 @@ library;
 import 'dart:async';
 import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/read_cancel.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
@@ -97,7 +98,7 @@ Future<List<NoteContent>> readNoteContentsKillable(
   });
   try {
     isolate = await Isolate.spawn(
-      _readEntry,
+      inApart(_readEntry),
       (
         answers: answers.sendPort,
         root: root,

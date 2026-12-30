@@ -12,6 +12,7 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/import/folder/folder_job.dart';
 import 'package:niman/src/import/folder/folder_scan.dart';
@@ -67,7 +68,7 @@ final class FolderImport {
       pages: scan.pages,
       importedOn: importedOn,
     );
-    await Isolate.spawn(importFolderEntry, (
+    await Isolate.spawn(inApart(importFolderEntry), (
       request,
       events.sendPort,
     ), onExit: exits.sendPort);

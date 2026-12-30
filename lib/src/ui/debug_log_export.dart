@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/core/build_identity.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -151,7 +151,7 @@ abstract final class DebugLogExport {
       return null;
     }
     try {
-      final stdout = await Isolate.run(() async {
+      final stdout = await runApart(() async {
         final process = await Process.start('logcat', [
           '-d',
           '-v',

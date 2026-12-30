@@ -14,10 +14,10 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/creation_time.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 
@@ -80,7 +80,7 @@ Future<String?> editFrontmatterKeyOnIsolate(
   String path,
   String key,
   String? value,
-) => Isolate.run(() => editFrontmatterKeyInFile(path, key, value));
+) => runApart(() => editFrontmatterKeyInFile(path, key, value));
 
 /// The head of a note: its frontmatter block through the closing fence's
 /// line, and the blank line after it when there is one (what removing the

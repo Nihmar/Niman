@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/ocr/ocr_engine_locator.dart';
 import 'package:niman/src/ocr/ocr_line.dart';
 import 'package:niman/src/ocr/ocr_page_source.dart';
@@ -36,7 +37,7 @@ final class OcrWorker {
     final replies = ReceivePort();
     final exit = ReceivePort();
     final isolate = await Isolate.spawn(
-      _run,
+      inApart(_run),
       (replies.sendPort, engine, datapath, languages),
       onExit: exit.sendPort,
       debugName: 'ocr-worker',

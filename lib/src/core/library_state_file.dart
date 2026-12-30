@@ -16,10 +16,10 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// Changes the entries of a state file in place; says whether it did. It runs
@@ -50,7 +50,7 @@ final class LibraryStateFile {
     final library = root;
     final path = filePath;
     final wanted = keys.toList(growable: false);
-    final (:entries, :problem) = await Isolate.run(() {
+    final (:entries, :problem) = await runApart(() {
       final (:entries, :problem) = readBlocking(library, path);
       return (
         entries: {
@@ -68,7 +68,7 @@ final class LibraryStateFile {
   Future<Map<String, Object?>> readAll() async {
     final library = root;
     final path = filePath;
-    final (:entries, :problem) = await Isolate.run(
+    final (:entries, :problem) = await runApart(
       () => readBlocking(library, path),
     );
     if (problem != null) _log.warning('$filePath does not read: $problem');
@@ -107,7 +107,7 @@ final class LibraryStateFile {
     _queues[key] = done.future;
     try {
       if (before != null) await before;
-      final (:wrote, :problem) = await Isolate.run(
+      final (:wrote, :problem) = await runApart(
         () => _updateBlocking(library, path, change),
       );
       if (problem != null) _log.warning('$path does not read: $problem');

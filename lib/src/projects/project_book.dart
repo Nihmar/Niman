@@ -1,9 +1,8 @@
 /// The book of a project, ready to be read or converted (#1594).
 library;
 
-import 'dart:isolate';
-
 import 'package:meta/meta.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/frontmatter/parser.dart';
@@ -60,7 +59,7 @@ final class ProjectBook {
       pieces: pieces,
       titles: titles,
     );
-    return Isolate.run(() => bookTextOf(job));
+    return runApart(() => bookTextOf(job));
   }
 
   /// The text of the book as a file of its own: written against the project

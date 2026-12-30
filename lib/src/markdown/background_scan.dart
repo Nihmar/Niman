@@ -12,10 +12,9 @@
 /// stays where it is, a few milliseconds a frame.
 library;
 
-import 'dart:isolate';
-
 import 'package:meta/meta.dart';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/block_changes.dart';
 import 'package:niman/src/markdown/block_parser.dart';
@@ -113,7 +112,7 @@ int backgroundScans = 0;
 /// the answer, whose [DocumentScan.revision] says which one is.
 Future<DocumentScan> scanInBackground(SourceBuffer buffer) async {
   backgroundScans++;
-  final scan = await Isolate.run(() => DocumentScan.of(buffer));
+  final scan = await runApart(() => DocumentScan.of(buffer));
   return DocumentScan(
     blocks: scan.blocks,
     scope: scan.scope.on(buffer, scan.revision),

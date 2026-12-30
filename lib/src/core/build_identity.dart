@@ -9,12 +9,12 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:ui' show Display, PlatformDispatcher;
 
 import 'package:flutter/foundation.dart' show kProfileMode, kReleaseMode;
 import 'package:niman/src/core/app_channel.dart';
 import 'package:niman/src/core/frame_cost.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 /// The commit the build was made from, from the build-time `APP_COMMIT`
@@ -64,7 +64,7 @@ Future<List<String>> buildIdentity() async {
 /// release and SDK — or null when they cannot be read.
 Future<String?> _androidDevice() async {
   try {
-    return await Isolate.run(() async {
+    return await runApart(() async {
       Future<String> prop(String key) async {
         final result = await Process.run('getprop', [key]);
         return '${result.stdout}'.trim();

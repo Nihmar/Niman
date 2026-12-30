@@ -4,6 +4,7 @@ library;
 import 'dart:async';
 import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/search/vocab/vocabulary_cancelled.dart';
 import 'package:niman/src/search/vocab/vocabulary_job.dart';
 import 'package:niman/src/search/vocab/vocabulary_request.dart';
@@ -59,11 +60,11 @@ final class IsolateVocabulary implements VocabularyRunner {
       }
     });
     unawaited(
-      Isolate.spawn<(SendPort, String, VocabularyRequest<Object?>)>(_answer, (
-        messages.sendPort,
-        indexPath,
-        request,
-      ), onExit: messages.sendPort).then<void>(
+      Isolate.spawn<(SendPort, String, VocabularyRequest<Object?>)>(
+        inApart(_answer),
+        (messages.sendPort, indexPath, request),
+        onExit: messages.sendPort,
+      ).then<void>(
         (_) {},
         onError: (Object e) {
           messages.close();

@@ -1,8 +1,8 @@
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
@@ -101,7 +101,7 @@ final class SyncResolver {
     List<int> remote,
     String? base,
     String? etag,
-  ) => Isolate.run(
+  ) => runApart(
     () => ConflictTexts(
       local: decodeNoteText(local),
       remote: decodeNoteText(remote),

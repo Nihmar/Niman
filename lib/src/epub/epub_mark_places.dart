@@ -19,9 +19,8 @@
 /// are read, and the chapter whole only for a mark that does not match.
 library;
 
-import 'dart:isolate';
-
 import 'package:niman/src/annotations/annotation_mark.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/edit/epub_moves_blocks.dart';
 import 'package:niman/src/epub/edit/epub_quote_key.dart';
 import 'package:niman/src/epub/edit/epub_quote_match.dart';
@@ -91,7 +90,7 @@ List<MarkProbe> probesFor(EpubDocument document, List<AnnotationMark> marks) {
 Future<Map<int, MarkPlacement>> placeMarksOffUi(
   String markdown,
   List<MarkProbe> probes,
-) => Isolate.run(() => placeMarks(markdown, probes));
+) => runApart(() => placeMarks(markdown, probes));
 
 /// Where the words of each of [probes] are in [markdown], the text of a
 /// book; only the marks that are not where they say are in the answer.

@@ -14,6 +14,7 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/export/export_note.dart';
 import 'package:niman/src/export/export_tree.dart';
 import 'package:niman/src/export/export_tree_printer.dart' show TreeExportPrint;
@@ -140,7 +141,7 @@ final class ConvertExport {
     final errors = ReceivePort();
     final exits = ReceivePort();
     final isolate = await Isolate.spawn(
-      convertJob,
+      inApart(convertJob),
       (request: request, events: events.sendPort),
       onError: errors.sendPort,
       onExit: exits.sendPort,

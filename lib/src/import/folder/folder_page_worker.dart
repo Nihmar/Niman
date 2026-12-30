@@ -10,6 +10,7 @@ library;
 import 'dart:async';
 import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/import/folder/folder_pages.dart';
 import 'package:niman/src/import/folder/folder_plan.dart';
@@ -39,7 +40,7 @@ final class FolderPageWorker {
     final port = ReceivePort();
     final inbox = StreamIterator<Object?>(port);
     final isolate = await Isolate.spawn(
-      _work,
+      inApart(_work),
       (job, port.sendPort),
       // An end nobody asked for: said, or the page would be waited for ever.
       onExit: port.sendPort,

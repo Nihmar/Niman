@@ -6,11 +6,11 @@
 /// point `data-origin` where it turns or grows; the rest stands still.
 library;
 
-import 'dart:isolate';
 import 'dart:ui';
 
 import 'package:flutter/services.dart';
 import 'package:jovial_svg/jovial_svg.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:xml/xml.dart';
 
 /// How a part of a drawing arrives at its place.
@@ -89,7 +89,7 @@ Future<List<HolidayPart>> loadHolidayDrawing(
   final named = {
     for (final MapEntry(:key, :value) in colors.entries) key: _hex(value),
   };
-  final read = await Isolate.run(() => readHolidayDrawing(svg, named));
+  final read = await runApart(() => readHolidayDrawing(svg, named));
   return [
     for (final part in read)
       HolidayPart(

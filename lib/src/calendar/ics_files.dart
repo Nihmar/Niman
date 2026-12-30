@@ -5,7 +5,6 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:niman/src/calendar/calendar_file.dart';
@@ -13,6 +12,7 @@ import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/calendar/ics_export.dart';
 import 'package:niman/src/calendar/ics_import.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// Imports the `.ics` file at [source] into the library at [root]'s
@@ -26,7 +26,7 @@ Future<IcsImportReport> importIcsFile({
   DateTime? today,
 }) {
   final now = today ?? DateTime.now();
-  return Isolate.run(() async {
+  return runApart(() async {
     final text = utf8.decode(
       File(source).readAsBytesSync(),
       allowMalformed: true,
@@ -57,7 +57,7 @@ Future<({Uint8List bytes, int events, int openEnded})> exportIcsFile({
   DateTime? now,
 }) {
   final at = now ?? DateTime.now();
-  return Isolate.run(() {
+  return runApart(() {
     final target = File(p.join(root, calendarFileName));
     final file = splitCalendarFile(
       target.existsSync() ? target.readAsBytesSync() : null,

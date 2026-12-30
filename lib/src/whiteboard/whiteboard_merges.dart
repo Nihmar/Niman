@@ -4,12 +4,12 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -143,7 +143,7 @@ abstract final class WhiteboardMerges {
     String folder,
     String key,
     WhiteboardMerged merged,
-  ) => Isolate.run(() async {
+  ) => runApart(() async {
     await Directory(folder).create(recursive: true);
     await writeFileAtomically(
       File(p.join(folder, _nameOf(key))),
@@ -172,7 +172,7 @@ abstract final class WhiteboardMerges {
       : null;
 
   static Future<void> _move(String folder, String old, String now) =>
-      Isolate.run(() async {
+      runApart(() async {
         await for (final (file, json) in _files(folder)) {
           final path = json['path'];
           if (path is! String) continue;
@@ -192,19 +192,18 @@ abstract final class WhiteboardMerges {
     _last.removeWhere((key, _) => gone.contains(key));
   });
 
-  static Future<Set<String>> _cleanApart(String folder) =>
-      Isolate.run(() async {
-        final gone = <String>{};
-        await for (final (file, json) in _files(folder)) {
-          final path = json['path'];
-          if (path is String) {
-            if (await File(path).exists()) continue;
-            gone.add(path);
-          }
-          await file.delete();
-        }
-        return gone;
-      });
+  static Future<Set<String>> _cleanApart(String folder) => runApart(() async {
+    final gone = <String>{};
+    await for (final (file, json) in _files(folder)) {
+      final path = json['path'];
+      if (path is String) {
+        if (await File(path).exists()) continue;
+        gone.add(path);
+      }
+      await file.delete();
+    }
+    return gone;
+  });
 
   /// The lists in [folder] with what they hold; nothing for one that does not
   /// read.
@@ -237,14 +236,13 @@ abstract final class WhiteboardMerges {
     }
   }
 
-  static Future<WhiteboardMerged?> _readFile(String path) =>
-      Isolate.run(() async {
-        try {
-          return WhiteboardMerged._read(await File(path).readAsString());
-        } on PathNotFoundException {
-          return null;
-        }
-      });
+  static Future<WhiteboardMerged?> _readFile(String path) => runApart(() async {
+    try {
+      return WhiteboardMerged._read(await File(path).readAsString());
+    } on PathNotFoundException {
+      return null;
+    }
+  });
 
   /// The whiteboard at [path] has no text twice any more.
   static void forget(String path) {

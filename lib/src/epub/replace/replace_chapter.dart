@@ -2,8 +2,7 @@
 /// the reader's find searches, chapter by chapter, as the book is edited now.
 library;
 
-import 'dart:isolate';
-
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/book_text.dart';
 import 'package:niman/src/epub/epub_document.dart' show EpubChapter;
 
@@ -49,7 +48,7 @@ Future<List<ReplaceChapter>> readReplaceChaptersInBackground({
   required List<EpubChapter> chapters,
   Map<String, String> edited = const {},
   Set<String>? only,
-}) => Isolate.run(
+}) => runApart(
   () => readReplaceChapters(
     book: book,
     chapters: chapters,

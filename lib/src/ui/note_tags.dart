@@ -7,8 +7,7 @@
 /// (`docs/records/memory-usage.md`, finding 4).
 library;
 
-import 'dart:isolate';
-
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
@@ -45,7 +44,7 @@ Future<List<String>> noteTagsOfBuffer(
   final head = frontmatterHeadOf(buffer);
   final inline = switch (references) {
     final kept? => kept,
-    null when buffer.length > noteTagsSyncLimit => await Isolate.run(
+    null when buffer.length > noteTagsSyncLimit => await runApart(
       () => noteReferencesOfBuffer(buffer),
     ),
     null => noteReferencesOfBuffer(buffer),

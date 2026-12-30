@@ -3,9 +3,9 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/core/run_apart.dart';
 
 /// The size of a file and a 64-bit hash of its bytes.
 ///
@@ -35,7 +35,7 @@ final class NoteFingerprint {
   /// isolate of its own; null when it cannot be read.
   static Future<NoteFingerprint?> ofFile(String path) async {
     try {
-      return await Isolate.run(() => _ofFile(path));
+      return await runApart(() => _ofFile(path));
     } on Object {
       return null;
     }

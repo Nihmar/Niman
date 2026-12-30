@@ -20,12 +20,12 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_gather.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/core/files.dart' show toStoredSecond;
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/frontmatter/parser.dart';
@@ -136,7 +136,7 @@ final class CompanionNotes {
     if (stale.isEmpty) return const {};
     // Read in the isolate: the notes are not in the index yet, so the
     // ops' own read (which goes through it) cannot find them.
-    final texts = await Isolate.run(
+    final texts = await runApart(
       () => [
         for (final path in stale)
           (path: path, text: File(p.join(root, path)).readAsStringSync()),
@@ -171,7 +171,7 @@ final class CompanionNotes {
       // for: a CRLF companion read as it is on disk put every mark one
       // character late per `\r` before it (#374).
       final text = normalizedLineEndings(await ops.readNote(note));
-      final links = await Isolate.run(() => annotationLinksIn(text));
+      final links = await runApart(() => annotationLinksIn(text));
       for (final link in links) {
         // A path is read from the note it is written in, so the answer is
         // that note's own.
@@ -335,7 +335,7 @@ final class CompanionNotes {
     String Function(String text, int start, int end) change,
   ) async {
     final text = normalizedLineEndings(raw);
-    final links = await Isolate.run(() => annotationLinksIn(text));
+    final links = await runApart(() => annotationLinksIn(text));
     final still = links.any(
       (link) =>
           link.highlight == mark.highlight &&

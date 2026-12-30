@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/core/resume_observer.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/feature_download_gate.dart';
 import 'package:niman/src/ocr/ocr_engine_build.dart';
@@ -21,8 +21,8 @@ final ocrInstallationProvider = Provider<OcrInstallation>((ref) {
         p.join((await getApplicationSupportDirectory()).path, 'ocr'),
     build: ocrEngineBuildFor(),
     // Opening a library is disk I/O, and a slow one on a phone.
-    findInstalled: () => Isolate.run(findInstalledOcrEngine),
-    probe: (path) => Isolate.run(() => openOcrEngine(path)?.versionString()),
+    findInstalled: () => runApart(findInstalledOcrEngine),
+    probe: (path) => runApart(() => openOcrEngine(path)?.versionString()),
     // Read per download, from whichever library is open then.
     downloadsAllowed: featureDownloadGate(ref, LibraryFeature.ocr),
   );

@@ -2,9 +2,9 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:archive/archive_io.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/details/epub_details_read.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_info.dart';
@@ -19,8 +19,7 @@ import 'package:niman/src/shelf/epub_authors.dart';
 /// encrypted (DRM) has readable metadata all the same.
 ///
 /// Throws a [BookBusy] or a [BookUnreadable].
-Future<BookDetails> readEpubDetails(String path) =>
-    Isolate.run(() => _read(path));
+Future<BookDetails> readEpubDetails(String path) => runApart(() => _read(path));
 
 /// The zip's own budget does not apply: nothing but the two small documents
 /// is inflated, and a book of pictures well over a gigabyte is a book all the

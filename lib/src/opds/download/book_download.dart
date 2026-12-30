@@ -7,6 +7,7 @@ import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/opds/download/book_download_job.dart';
 import 'package:niman/src/opds/download/book_download_worker.dart';
 import 'package:niman/src/opds/download/book_origin.dart';
@@ -138,7 +139,7 @@ final class BookDownload {
       if (!ended.isCompleted) ended.complete();
     });
     try {
-      _isolate = await Isolate.spawn(bookDownloadMain, [
+      _isolate = await Isolate.spawn(inApart(bookDownloadMain), [
         job,
         inbox.sendPort,
       ], onExit: exited.sendPort);

@@ -9,6 +9,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/attachments/duplicates/duplicate_stop.dart';
+import 'package:niman/src/core/run_apart.dart';
 
 /// A file as the disk has it: its length and when it was last changed, in
 /// microseconds.
@@ -68,7 +69,7 @@ Future<FileMark?> fileMarkOf(String path) async {
 }
 
 /// The sha256 (hex) of the file at [path], read on an isolate.
-Future<String> fileDigestOf(String path) => Isolate.run(() async {
+Future<String> fileDigestOf(String path) => runApart(() async {
   final digest = await sha256.bind(File(path).openRead()).first;
   return digest.toString();
 });
@@ -91,7 +92,7 @@ _Job<SameSizeRead> _sameSizeJob(
 _Job<ContentCheck?> _compareJob(String kept, String copy) =>
     (out) => _compare(kept, copy, out);
 
-Future<T> _run<T>(_Job<T> job, SendPort out) => Isolate.run(() => job(out));
+Future<T> _run<T>(_Job<T> job, SendPort out) => runApart(() => job(out));
 
 /// Runs [job] on an isolate and hands it [stop]; [onFile] hears its ticks.
 Future<T> _apart<T>(

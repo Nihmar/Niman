@@ -13,6 +13,7 @@ import 'dart:isolate';
 
 import 'package:ffi/ffi.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/spellcheck/apple_spell_checker.dart';
 import 'package:niman/src/spellcheck/spell_checker.dart';
 import 'package:niman/src/spellcheck/windows_spell_checker.dart';
@@ -413,7 +414,7 @@ Future<List<SpellChecker>> loadSpellCheckers(List<String> dictionaries) async {
   if (Platform.isWindows || Platform.isMacOS || Platform.isIOS) {
     return _checkersHere(dictionaries);
   }
-  final handles = await Isolate.run(
+  final handles = await runApart(
     () => openHunspellHandles(dictionaries: dictionaries),
   );
   final checkers = <SpellChecker>[];
@@ -460,6 +461,6 @@ Future<List<String>> availableSpellDictionaries() async {
       ? windowsSpellLanguages()
       : Platform.isMacOS || Platform.isIOS
       ? appleSpellLanguages()
-      : await Isolate.run(() => discoverDictionaries().keys.toList());
+      : await runApart(() => discoverDictionaries().keys.toList());
   return names..sort();
 }

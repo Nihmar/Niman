@@ -4,10 +4,10 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:niman/src/core/disk_stamp.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
 import 'package:niman/src/epub/edit/chapter_source.dart';
@@ -122,7 +122,7 @@ Future<EpubEditReview> reviewEdits({
   required String path,
   required Map<String, String> edited,
   required DiskStamp expected,
-}) => Isolate.run(() => reviewEditsNow(path, edited, expected));
+}) => runApart(() => reviewEditsNow(path, edited, expected));
 
 /// [reviewEdits], here: synchronous, for an isolate.
 EpubEditReview reviewEditsNow(

@@ -34,6 +34,7 @@ import 'dart:isolate';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
+import 'package:niman/src/core/run_apart.dart';
 
 /// The mount the folder is served at: `http://127.0.0.1:<port>/dav/`.
 const String localFolderMount = 'dav';
@@ -66,7 +67,7 @@ final class LocalFolderServer {
   static Future<LocalFolderServer> start(String folder) async {
     final password = _token();
     final ready = ReceivePort();
-    final isolate = await Isolate.spawn(_serve, (
+    final isolate = await Isolate.spawn(inApart(_serve), (
       folder: folder,
       password: password,
       reply: ready.sendPort,

@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_settings.dart'
     show wideBreakpoint;
 import 'package:niman/src/frontmatter/note_kind.dart';
@@ -329,5 +329,4 @@ final class _SlidesNoteViewState extends ConsumerState<SlidesNoteView> {
 /// [text] split on a background isolate. Top level: a closure made in the
 /// state would carry the state, and the widget tree with it, to the
 /// isolate.
-Future<List<Slide>> _splitOff(String text) =>
-    Isolate.run(() => splitSlides(text));
+Future<List<Slide>> _splitOff(String text) => runApart(() => splitSlides(text));

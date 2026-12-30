@@ -4,12 +4,12 @@ library;
 
 import 'dart:async';
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:niman/src/core/bounded_folder_cache_blocking.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// Files kept in a folder of the device, outside any library and never
@@ -143,20 +143,20 @@ final class BoundedFolderCache {
       _keysWithPrefix(directory.path, prefix);
 
   static Future<List<String>> _keysWithPrefix(String path, String prefix) =>
-      Isolate.run(() => namesWithPrefix(path, prefix));
+      runApart(() => namesWithPrefix(path, prefix));
 
   static Future<int> _removePrefixed(String path, String prefix) =>
-      Isolate.run(() => removePrefixed(path, prefix));
+      runApart(() => removePrefixed(path, prefix));
 
   /// What the folder holds, in bytes, counted afresh.
   Future<int> size() => _size(directory.path);
 
-  static Future<int> _size(String path) => Isolate.run(() => folderSize(path));
+  static Future<int> _size(String path) => runApart(() => folderSize(path));
 
   /// Deletes the least recently used files until at most [trimmedTo] of
   /// [limit] is held; answers what is left.
   static Future<int> _trim(String path, int limit) {
     final goal = (limit * trimmedTo).floor();
-    return Isolate.run(() => trimFolder(path, goal));
+    return runApart(() => trimFolder(path, goal));
   }
 }

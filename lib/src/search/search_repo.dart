@@ -14,10 +14,10 @@
 library;
 
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:drift/drift.dart' show QueryRow;
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/search/contains_lookups.dart';
 import 'package:niman/src/search/note_scan.dart';
@@ -688,14 +688,12 @@ Future<PassageSet?> _passagesOf(
   String abs,
   List<PassageNeedle> needles,
   Set<StemLanguage> library,
-) => Isolate.run(
-  () => passagesInNoteOrWhiteboard(abs, needles, library: library),
-);
+) => runApart(() => passagesInNoteOrWhiteboard(abs, needles, library: library));
 
 /// The contains excerpt of each note at [paths], null where it has none,
 /// on an isolate.
 Future<List<String?>> _containsExcerpts(List<String> paths, String pattern) =>
-    Isolate.run(() async {
+    runApart(() async {
       final find = containsFinder(pattern);
       return [
         for (final path in paths) await excerptInNoteOrWhiteboard(path, find),

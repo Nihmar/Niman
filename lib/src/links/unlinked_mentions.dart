@@ -11,8 +11,7 @@
 /// confirm one.
 library;
 
-import 'dart:isolate';
-
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/links/mentions.dart' show contextAround;
 import 'package:niman/src/markdown/inline/inline_node.dart';
 import 'package:niman/src/markdown/inline_walk.dart';
@@ -155,7 +154,7 @@ Future<String?> linkFirstMentionOffIsolate(
   String text,
   List<String> names,
   String target,
-) => Isolate.run(() {
+) => runApart(() {
   String? link(String text) => linkFirstMention(text, names, target);
   return isWhiteboardPath(path)
       ? changeWhiteboardWritten(text, link, cardsOnly: true, once: true)

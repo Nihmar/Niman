@@ -1,11 +1,11 @@
 import 'dart:convert';
-import 'dart:isolate';
 
 import 'package:drift/drift.dart';
 import 'package:niman/src/attachments/attachment.dart';
 import 'package:niman/src/attachments/unused/library_texts.dart';
 import 'package:niman/src/attachments/unused/unicode_forms.dart';
 import 'package:niman/src/attachments/unused/written_forms.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/search/note_scan.dart' show textFilesSql;
 
 /// The notes whose text has the name of a file, by the words the index keeps
@@ -23,7 +23,7 @@ final class NotesNaming {
   /// What [first] looks for, for each of [paths]: the ways to write a name
   /// are hundreds, so they are made on an isolate, for a page together.
   static Future<List<String>> matchesOf(List<String> paths) =>
-      Isolate.run(() => [for (final path in paths) _matchOf(path)]);
+      runApart(() => [for (final path in paths) _matchOf(path)]);
 
   /// One whose words have the name of a file, or its folder and its name
   /// without the extension: what its [match] of [matchesOf] says.

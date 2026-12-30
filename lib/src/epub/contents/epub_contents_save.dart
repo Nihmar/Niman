@@ -1,9 +1,8 @@
 /// Editing the contents list of a library's book: it goes into the book.
 library;
 
-import 'dart:isolate';
-
 import 'package:archive/archive_io.dart' show InputFileStream;
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/contents/contents_documents.dart';
 import 'package:niman/src/epub/contents/contents_entry.dart';
 import 'package:niman/src/epub/contents/epub_contents_list.dart';
@@ -68,7 +67,7 @@ Future<EpubContentsLoad> loadEpubContents({
 }
 
 /// A function of its own, so that the closure sent holds nothing else.
-Future<EpubContentsList> _loaded(String path) => Isolate.run(() {
+Future<EpubContentsList> _loaded(String path) => runApart(() {
   mustBeRewritable(path);
   return readEpubContentsNow(path);
 });

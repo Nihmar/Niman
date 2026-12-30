@@ -11,6 +11,7 @@ import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_convert_failures.dart';
 import 'package:niman/src/epub/epub_convert_job.dart';
@@ -51,7 +52,7 @@ final class EpubConversion {
       attachments: attachments,
       words: words,
     );
-    await Isolate.spawn(convertEpubEntry, (
+    await Isolate.spawn(inApart(convertEpubEntry), (
       request,
       events.sendPort,
     ), onExit: exits.sendPort);

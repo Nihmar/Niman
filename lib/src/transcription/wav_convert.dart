@@ -1,8 +1,8 @@
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/transcription/wav_resampler.dart';
 
 /// The sample rate whisper.cpp reads (anything else is rejected).
@@ -49,7 +49,7 @@ final class UnsupportedAudioException implements Exception {
 Future<WavConversion> convertWavForWhisper({
   required String source,
   required String target,
-}) => Isolate.run(() => _convert(source, target));
+}) => runApart(() => _convert(source, target));
 
 Future<WavConversion> _convert(String source, String target) async {
   final total = Stopwatch()..start();

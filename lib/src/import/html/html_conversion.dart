@@ -11,6 +11,7 @@ import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/import/book/book_plan.dart' show BookWords;
 import 'package:niman/src/import/html/book/html_book_preview.dart';
@@ -112,7 +113,7 @@ final class HtmlConversion<T> {
   }) async {
     final events = ReceivePort();
     final exits = ReceivePort();
-    await Isolate.spawn(entry, (
+    await Isolate.spawn(inApart(entry), (
       request,
       events.sendPort,
     ), onExit: exits.sendPort);

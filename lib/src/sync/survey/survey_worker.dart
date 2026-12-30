@@ -2,6 +2,7 @@ import 'dart:isolate';
 
 import 'package:drift/isolate.dart' show DriftIsolate;
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/survey/sync_survey.dart';
 import 'package:niman/src/sync/survey/sync_surveyor.dart';
@@ -66,7 +67,7 @@ Future<SyncSurvey> surveyOnWorker(
 /// Apart from [surveyOnWorker], whose callbacks a closure made there would
 /// try to take along.
 Future<SyncSurvey> _run(_Start start) =>
-    Isolate.run(() => _survey(start), debugName: 'sync-survey');
+    runApart(() => _survey(start), debugName: 'sync-survey');
 
 Future<SyncSurvey> _survey(_Start start) async {
   final events = start.events;

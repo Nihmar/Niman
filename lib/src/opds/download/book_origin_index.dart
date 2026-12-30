@@ -2,10 +2,10 @@
 library;
 
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/opds/download/book_in_library.dart';
 import 'package:niman/src/opds/download/book_origin_index_blocking.dart';
 import 'package:niman/src/opds/download/book_origins.dart';
@@ -106,7 +106,7 @@ final class BookOriginIndex extends ChangeNotifier {
   }
 
   static Future<BooksRead> _read(String root) =>
-      Isolate.run(() => readBooks(root));
+      runApart(() => readBooks(root));
 
   static String _key(String catalogId, String entryId) =>
       '$catalogId\u0000$entryId';

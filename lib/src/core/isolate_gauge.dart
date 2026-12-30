@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 
 const _log = AppLogger(name: 'isolate');
 
@@ -71,7 +71,7 @@ final class IsolateGauge {
     final id = _begin(what);
     final clock = Stopwatch()..start();
     final overdue = _overdue(id, what);
-    return Isolate.run(job).then(
+    return runApart(job).then(
       (value) {
         _finish(id, what, clock, overdue);
         return value;

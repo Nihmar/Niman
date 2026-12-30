@@ -6,6 +6,7 @@ library;
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/export/epub_book.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
 import 'package:niman/src/export/export_sources.dart';
@@ -43,7 +44,7 @@ abstract final class ExportTreeBook {
   /// the read runs off the UI isolate.
   static Future<EpubMetadataProblem?> problemOf(String folder) async {
     try {
-      return await Isolate.run(() {
+      return await runApart(() {
         File? index;
         for (final entry in Directory(folder).listSync(followLinks: false)) {
           if (entry is! File) continue;

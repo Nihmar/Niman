@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:niman/src/core/download/download_files.dart';
+import 'package:niman/src/core/run_apart.dart';
 
 /// A download running in its own isolate: a transcription model, the OCR
 /// engine, an OCR language.
@@ -90,7 +91,7 @@ final class FileDownload {
     final port = ReceivePort();
     final exit = ReceivePort();
     final isolate = await Isolate.spawn(
-      entry,
+      inApart(entry),
       message(port.sendPort),
       onExit: exit.sendPort,
       debugName: 'file-download',

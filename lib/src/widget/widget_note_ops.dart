@@ -14,10 +14,10 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/ui/kinds/list_parser.dart';
@@ -51,7 +51,7 @@ Future<String?> readNoteText(String root, String notePath) async {
     return null;
   }
   try {
-    final bytes = await Isolate.run(() {
+    final bytes = await runApart(() {
       final file = File(p.join(root, notePath));
       if (!file.existsSync()) return null;
       return file.readAsBytesSync();

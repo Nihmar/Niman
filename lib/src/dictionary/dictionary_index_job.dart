@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/dictionary/dictionary_exception.dart';
 import 'package:niman/src/dictionary/dictionary_index_builder.dart';
 
@@ -36,7 +37,7 @@ Future<void> buildDictionaryIndexOnIsolate({
   });
   try {
     await Isolate.spawn(
-      _run,
+      inApart(_run),
       (messages.sendPort, directory, id),
       onExit: exits.sendPort,
       debugName: 'dictionary-index',

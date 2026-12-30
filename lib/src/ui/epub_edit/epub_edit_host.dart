@@ -5,12 +5,12 @@
 library;
 
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/epub_place_plan.dart';
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/epub_edit_check.dart';
@@ -158,7 +158,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     final stamp = await DiskStamp.vouchedAsync(file);
     final refusal = positions == null
         ? null
-        : await Isolate.run(() => epubEditRefusalOf(file));
+        : await runApart(() => epubEditRefusalOf(file));
     unawaited(drafts.cleanOnce());
     final key = positions?.keyOf(path);
     _cacheDir = await pane().cacheDir();

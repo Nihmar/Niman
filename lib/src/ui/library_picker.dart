@@ -3,12 +3,12 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/library_root.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/storage_access.dart';
 import 'package:niman/src/library/container_path.dart';
 import 'package:niman/src/ui/library_picker_blocking.dart';
@@ -113,7 +113,7 @@ Future<LibraryPick> _chooseInDocuments(
   String title,
   String documents,
 ) async {
-  final names = await Isolate.run(() => libraryFolderNames(documents));
+  final names = await runApart(() => libraryFolderNames(documents));
   if (!context.mounted) return const LibraryPickCancelled();
   final chosen = await showDialog<String>(
     context: context,

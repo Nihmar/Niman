@@ -2,9 +2,9 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// The largest book that goes through the system's save dialog. Every
@@ -17,7 +17,7 @@ int get largestThroughDialog =>
 /// The bytes of the file at [path] (absolute), or null when it holds more
 /// than [atMost]. Read on an isolate.
 Future<Uint8List?> bytesToSave(String path, {required int atMost}) =>
-    Isolate.run(() {
+    runApart(() {
       final file = File(path);
       return file.lengthSync() > atMost ? null : file.readAsBytesSync();
     });
@@ -28,7 +28,7 @@ Future<Uint8List?> bytesToSave(String path, {required int atMost}) =>
 /// Nothing in [folder] is written over: a copy whose name is taken gets a
 /// number, as a new note's does (`Dune_1.epub`).
 Future<List<String?>> copyBooksInto(List<String> paths, String folder) =>
-    Isolate.run(() => [for (final path in paths) _copyInto(path, folder)]);
+    runApart(() => [for (final path in paths) _copyInto(path, folder)]);
 
 String? _copyInto(String path, String folder) {
   File? copy;

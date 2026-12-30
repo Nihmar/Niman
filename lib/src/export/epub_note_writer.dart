@@ -20,6 +20,7 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/export/epub_book.dart';
 import 'package:niman/src/export/epub_container.dart';
 import 'package:niman/src/export/epub_note_chapters.dart';
@@ -139,7 +140,7 @@ Future<NoteEpubWritten> writeNoteEpubInBackground(
     if (isCancelled?.call() ?? false) mailbox?.send(null);
   });
   final isolate = await Isolate.spawn(
-    writeNoteEpub,
+    inApart(writeNoteEpub),
     (job: job, events: events.sendPort, probe: probe),
     onError: errors.sendPort,
     onExit: exits.sendPort,

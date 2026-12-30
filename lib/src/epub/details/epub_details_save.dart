@@ -1,8 +1,7 @@
 /// Changing the details of a library's book: they go into the book.
 library;
 
-import 'dart:isolate';
-
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/details/epub_details.dart';
 import 'package:niman/src/epub/details/epub_details_plan.dart';
 import 'package:niman/src/epub/details/epub_details_read.dart';
@@ -58,7 +57,7 @@ Future<({EpubDetails? details, EpubNotRewritten? failed})> loadEpubDetails({
 }
 
 /// A function of its own, so that the closure sent holds nothing else.
-Future<EpubDetails> _loaded(String path) => Isolate.run(() {
+Future<EpubDetails> _loaded(String path) => runApart(() {
   mustBeRewritable(path);
   return readEpubDetailsNow(path);
 });

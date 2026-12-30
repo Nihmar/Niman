@@ -1,4 +1,4 @@
-import 'dart:isolate';
+import 'package:niman/src/core/run_apart.dart';
 
 /// The characters from which a text is work for an isolate: under them a
 /// reading of it takes less than the isolate does.
@@ -11,4 +11,4 @@ const int _long = 16384;
 /// second each for a novel. [work] is sent to the isolate, so it closes over
 /// data only: a function of its own at the top level, given its arguments.
 Future<T> overText<T>(int length, T Function() work) async =>
-    length < _long ? work() : await Isolate.run(work);
+    length < _long ? work() : await runApart(work);

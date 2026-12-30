@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/dictionary/dictionary_entry.dart';
 import 'package:niman/src/dictionary/dictionary_exception.dart';
 import 'package:niman/src/dictionary/dictionary_worker_pack.dart';
@@ -23,7 +24,7 @@ final class DictionaryWorker {
   static Future<DictionaryWorker> start() async {
     final worker = DictionaryWorker._(ReceivePort(), ReceivePort());
     worker._isolate = await Isolate.spawn(
-      _run,
+      inApart(_run),
       worker._port.sendPort,
       onExit: worker._exit.sendPort,
       debugName: 'dictionary-worker',

@@ -3,12 +3,12 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/attachments/unused/names_in_text.dart';
 import 'package:niman/src/attachments/unused/read_text.dart';
 import 'package:niman/src/attachments/unused/text_names.dart';
 import 'package:niman/src/attachments/unused/texts_that_name.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/library/note_trash.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_encoding.dart';
@@ -32,14 +32,14 @@ typedef TextStamp = ({int size, int modified});
 /// Reads the texts of the library at [root] in [known], each unless it still
 /// is what its stamp says; one that is not there any more is left out.
 Future<TextsReading> readTexts(String root, Map<String, TextStamp?> known) =>
-    Isolate.run(() => _read(root, known));
+    runApart(() => _read(root, known));
 
 /// Reads the texts in the trash of the library at [root], but those that
 /// still are what [known] says.
 Future<TextsReading> readTrashedTexts(
   String root,
   Map<String, TextStamp> known,
-) => Isolate.run(() async {
+) => runApart(() async {
   final paths = <String>[];
   try {
     final trash = Directory(p.join(root, '.trash'));

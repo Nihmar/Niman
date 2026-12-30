@@ -12,11 +12,10 @@
 /// to write its copy back over a change made here: that is the caller's.
 library;
 
-import 'dart:isolate';
-
 import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/annotations/file_verdict.dart';
 import 'package:niman/src/annotations/review_block.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/markdown/note_load.dart';
 
@@ -59,7 +58,7 @@ final class VerdictNotes {
   /// that has the file's companions already (`CompanionNotes.of`).
   Future<FileVerdict> readIn(String note) async {
     final text = normalizedLineEndings(await companions.ops.readNote(note));
-    return await Isolate.run(() => FileVerdict.parse(text));
+    return await runApart(() => FileVerdict.parse(text));
   }
 
   /// Rates the file at [path] [rating] stars, 1 to 5, or takes its rating
@@ -95,12 +94,12 @@ final class VerdictNotes {
     await companions.edit(
       path,
       change: (note) async {
-        if ((await Isolate.run(() => FileVerdict.parse(note))).isRead) {
+        if ((await runApart(() => FileVerdict.parse(note))).isRead) {
           wrote = false;
           return note;
         }
         wrote = true;
-        return await Isolate.run(
+        return await runApart(
           () => setFrontmatterKey(note, FileVerdict.finishedKey, text),
         );
       },
@@ -119,7 +118,7 @@ final class VerdictNotes {
   /// as [setRating] does.
   Future<String?> setReview(String path, String review) => companions.edit(
     path,
-    change: (note) => Isolate.run(() => withReview(note, review)),
+    change: (note) => runApart(() => withReview(note, review)),
     create: (head) {
       final made = withReview(head, review);
       return made == head ? null : made;
@@ -131,7 +130,7 @@ final class VerdictNotes {
   Future<String?> _setKey(String path, String key, String? value) =>
       companions.edit(
         path,
-        change: (note) => Isolate.run(
+        change: (note) => runApart(
           () => value == null
               ? removeFrontmatterKey(note, key)
               : setFrontmatterKey(note, key, value),

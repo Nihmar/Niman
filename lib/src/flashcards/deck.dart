@@ -6,9 +6,9 @@
 library;
 
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/flashcards/card_keys.dart';
 import 'package:niman/src/flashcards/deck_meta.dart';
 import 'package:niman/src/flashcards/deck_table.dart';
@@ -66,7 +66,7 @@ final class Deck {
   /// isolate from [isolateFrom] on (a [Future]).
   static FutureOr<Deck> readOffUi(String text) => text.length < isolateFrom
       ? Deck.read(text)
-      : Isolate.run(() => Deck.read(text));
+      : runApart(() => Deck.read(text));
 
   /// The frontmatter's say on the deck.
   final DeckMeta meta;

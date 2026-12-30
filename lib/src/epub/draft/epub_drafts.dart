@@ -13,10 +13,10 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts_blocking.dart';
 import 'package:path/path.dart' as p;
@@ -214,20 +214,20 @@ final class EpubDrafts {
 // may be a thing no isolate can be sent, and then nothing would be kept.
 
 Future<EpubDraft?> _readDraftFileApart(String file) =>
-    Isolate.run(() => readDraftFile(file));
+    runApart(() => readDraftFile(file));
 
 Future<void> _writeDraftFileApart(String file, EpubDraft draft) =>
-    Isolate.run(() => writeDraftFile(file, draft));
+    runApart(() => writeDraftFile(file, draft));
 
 Future<void> _deleteDraftFileApart(String file) =>
-    Isolate.run(() => deleteDraftFile(file));
+    runApart(() => deleteDraftFile(file));
 
 Future<void> _moveDraftFilesApart(
   String folder,
   String root,
   String from,
   String to,
-) => Isolate.run(() => moveDraftFiles(folder, root, from, to));
+) => runApart(() => moveDraftFiles(folder, root, from, to));
 
 Future<void> _cleanDraftFilesApart(String folder, DateTime now) =>
-    Isolate.run(() => cleanDraftFiles(folder, now));
+    runApart(() => cleanDraftFiles(folder, now));

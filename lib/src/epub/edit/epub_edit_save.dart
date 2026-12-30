@@ -7,10 +7,10 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/edit/epub_edit_prepare.dart';
 import 'package:niman/src/epub/edit/epub_edit_verify.dart';
 import 'package:niman/src/epub/edit/epub_save_failure.dart';
@@ -64,7 +64,7 @@ Future<FileReplacement> saveEpubEdits({
   );
   final tempPath = temp.path;
   try {
-    await Isolate.run(
+    await runApart(
       () => prepareEpubEdit(
         path: path,
         opened: opened,

@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/dictionary/dict_source.dart';
 import 'package:niman/src/dictionary/installed_pack.dart';
 import 'package:niman/src/dictionary/lookup_term.dart';
@@ -22,7 +22,7 @@ final class InstalledPacks {
   ///
   /// Reads the disk on an isolate of its own.
   static Future<List<InstalledPack>> list(String root) =>
-      Isolate.run(() => scan(root));
+      runApart(() => scan(root));
 
   /// [list]'s work, for a caller that is already off the UI isolate.
   static Future<List<InstalledPack>> scan(String root) async {

@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/library/note_gone.dart';
 import 'package:niman/src/library/note_save_result.dart';
 import 'package:niman/src/library/note_write_stream.dart';
@@ -864,7 +864,7 @@ final class NoteSavePipeline {
     String content,
     NoteEncoding encoding,
   ) async {
-    final (size, encodeMs, writeMs, stamp) = await Isolate.run(() async {
+    final (size, encodeMs, writeMs, stamp) = await runApart(() async {
       final encodeClock = Stopwatch()..start();
       final encoded = encoding.encode(content);
       final encodeMs = encodeClock.elapsedMilliseconds;

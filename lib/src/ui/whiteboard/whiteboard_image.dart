@@ -14,6 +14,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/diagrams/diagram_image.dart';
 import 'package:niman/src/export/export_sources.dart';
 import 'package:niman/src/export/paper_size.dart';
@@ -199,7 +200,7 @@ Future<Uint8List?> whiteboardPdf(
   final long = paper.heightMm * pointsPerMm;
   final wide = width > height;
   // Tens of megabytes to compress: not on the UI isolate.
-  return await Isolate.run(() {
+  return await runApart(() {
     final writer = PdfWriter(
       pageWidth: wide ? long : short,
       pageHeight: wide ? short : long,

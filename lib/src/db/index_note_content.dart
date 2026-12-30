@@ -8,6 +8,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/index_columns.dart';
 import 'package:niman/src/db/killable_note_read.dart';
 import 'package:niman/src/db/read_cancel.dart';
@@ -271,7 +272,7 @@ Future<List<NoteContent>> readBatchOnIsolate(
   Set<StemLanguage> languages = const {},
 ]) {
   if (cancel == null) {
-    return Isolate.run(
+    return runApart(
       () => readNoteContents(
         root,
         batch,

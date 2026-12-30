@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/app_database.dart' show SyncItem;
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/sync/reconcile.dart';
@@ -121,7 +121,7 @@ final class SyncStepRunner {
   /// be before the sync may replace the other with it (#336).
   static Future<bool> _isJsonObject(File file) {
     final path = file.path;
-    return Isolate.run(() {
+    return runApart(() {
       try {
         final bytes = File(path).readAsBytesSync();
         return jsonDecode(utf8.decode(bytes, allowMalformed: true)) is Map;

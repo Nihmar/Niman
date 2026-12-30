@@ -18,6 +18,7 @@ import 'package:niman/src/core/app_channel.dart';
 import 'package:niman/src/core/changelog.dart';
 import 'package:niman/src/core/files_blocking.dart' show hashFileSha256;
 import 'package:niman/src/core/isolate_gauge.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/update/app_version.dart';
 import 'package:niman/src/update/cancellable_stream.dart';
 import 'package:niman/src/update/release_asset.dart';
@@ -64,7 +65,7 @@ Future<Map<String, dynamic>> fetchLatestReleaseJson() async {
 
 /// Fetches the latest published release off the UI isolate.
 Future<LatestRelease> fetchLatestRelease() async {
-  final json = await Isolate.run(fetchLatestReleaseJson);
+  final json = await runApart(fetchLatestReleaseJson);
   return LatestRelease.fromJson(json);
 }
 

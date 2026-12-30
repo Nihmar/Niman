@@ -1,7 +1,7 @@
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_load.dart';
@@ -16,7 +16,7 @@ typedef LiveBase = ({String text, String hash});
 /// when it cannot be read.
 Future<({String text, String sha1, String sha256})?> readLiveFile(
   String file,
-) => Isolate.run(() {
+) => runApart(() {
   try {
     final bytes = File(file).readAsBytesSync();
     return (

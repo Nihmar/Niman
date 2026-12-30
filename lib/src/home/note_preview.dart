@@ -3,8 +3,8 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:path/path.dart' as p;
 
@@ -17,7 +17,7 @@ import 'package:path/path.dart' as p;
 /// read.
 Future<String> notePreview(String root, String path, {int bytes = 4096}) {
   final file = p.join(root, path);
-  return Isolate.run(() => _preview(file, bytes));
+  return runApart(() => _preview(file, bytes));
 }
 
 String _preview(String path, int bytes) {

@@ -1,8 +1,8 @@
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart' show sha1;
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/reconcile.dart';
 import 'package:niman/src/sync/server/server_dav.dart';
@@ -94,7 +94,7 @@ final class SyncScanner {
   static Future<Map<String, LocalFileState>> _scanLocal(
     String root, {
     String under = '',
-  }) => Isolate.run(() => scanLocalFiles(root, under: under));
+  }) => runApart(() => scanLocalFiles(root, under: under));
 
   /// The sides of the queued [hints]' paths only: each path (and a move's
   /// source) is a file or a folder on either side; a folder brings every

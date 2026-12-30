@@ -11,8 +11,7 @@
 /// it twice, which the index counts once.
 library;
 
-import 'dart:isolate';
-
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/frontmatter/parser.dart' show normalizeTag;
 import 'package:niman/src/frontmatter/tag_rename.dart';
 import 'package:niman/src/markdown/tag_spans.dart';
@@ -112,7 +111,7 @@ Future<String?> renameTagInFileOffIsolate(
   String text,
   String from,
   String to,
-) => Isolate.run(
+) => runApart(
   () => isWhiteboardPath(path)
       ? renameTagInWhiteboard(text, from, to)
       : renameTagInText(text, from, to),

@@ -11,10 +11,10 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:path/path.dart' as p;
 
@@ -52,7 +52,7 @@ final class HomeFile {
   /// as one.
   Future<({HomeLayout? layout, bool unreadable})> _load() async {
     final path = _path;
-    final bytes = await Isolate.run(() => _readBytes(path));
+    final bytes = await runApart(() => _readBytes(path));
     if (bytes == null) return (layout: null, unreadable: false);
     try {
       final layout = HomeLayout.fromJson(jsonDecode(utf8.decode(bytes)));
@@ -113,11 +113,11 @@ final class HomeFile {
       if (next == null) return;
       if (current.unreadable) {
         final aside = p.join(root, asidePath);
-        await Isolate.run(() => _setAside(key, aside));
+        await runApart(() => _setAside(key, aside));
         _log.warning('$filePath set aside as $asidePath before a write');
       }
       final json = next.toJson();
-      await Isolate.run(() => _writeJson(key, json));
+      await runApart(() => _writeJson(key, json));
     } finally {
       done.complete();
       if (identical(_queues[key], done.future)) unawaited(_queues.remove(key));

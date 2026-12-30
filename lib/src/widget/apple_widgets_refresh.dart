@@ -10,10 +10,10 @@ library;
 
 import 'dart:async';
 import 'dart:convert';
-import 'dart:isolate';
 
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/flashcards/deck_summary.dart';
 import 'package:niman/src/library/session.dart';
@@ -191,7 +191,7 @@ final class AppleWidgetRefresh {
       return cached.payload;
     }
     final text = await (readNote ?? readNoteText)(root, path);
-    final payload = await Isolate.run(
+    final payload = await runApart(
       () => notePayloadFor(root, path, text, theme: theme, features: features),
     );
     if (key != null && text != null) {

@@ -11,13 +11,13 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:archive/archive_io.dart';
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/comic/comic_archive.dart';
 import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/comic/comic_key.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_info.dart';
 
@@ -27,7 +27,7 @@ import 'package:niman/src/epub/epub_info.dart';
 /// its pages (`sha256:<hex>`), and the archive's refusal is thrown. Read on a
 /// background isolate.
 Future<String> outsideBookKey(String path) =>
-    Isolate.run(() => isComicFile(path) ? _comicKeyOf(path) : _keyOf(path));
+    runApart(() => isComicFile(path) ? _comicKeyOf(path) : _keyOf(path));
 
 Future<String> _comicKeyOf(String path) async {
   final archive = await ComicArchive.open(path);

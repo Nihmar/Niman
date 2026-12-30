@@ -8,9 +8,8 @@
 /// one side but changed or connected on the other stays.
 library;
 
-import 'dart:isolate';
-
 import 'package:meta/meta.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/whiteboard/whiteboard_document.dart';
 import 'package:niman/src/whiteboard/whiteboard_merger.dart';
 
@@ -137,7 +136,7 @@ Future<WhiteboardMergeResult> mergeWhiteboardsAside({
     return mergeWhiteboards(base: base, local: local, remote: remote);
   }
   try {
-    return await Isolate.run(
+    return await runApart(
       () => mergeWhiteboards(base: base, local: local, remote: remote),
     );
   } on Object catch (error) {

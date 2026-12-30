@@ -1,8 +1,8 @@
 import 'dart:convert';
-import 'dart:isolate';
 
 import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/annotations/file_verdict.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/journal/journal_days.dart';
@@ -51,7 +51,7 @@ final class FileActivity {
   /// `done.txt`, and those still in `todo.txt`. Years of them are read and
   /// parsed on an isolate; a line with no day it was done on counts nowhere.
   static Future<Map<DateTime, int>> tasksDone(String root) =>
-      Isolate.run(() => _tasksDone(root));
+      runApart(() => _tasksDone(root));
 
   static Map<DateTime, int> _tasksDone(String root) {
     final counts = <DateTime, int>{};

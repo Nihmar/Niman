@@ -16,6 +16,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 import 'package:image/image.dart' as img;
 import 'package:meta/meta.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/diagrams/diagram_drawing.dart';
 import 'package:niman/src/diagrams/diagram_painter.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
@@ -88,7 +89,7 @@ Future<Uint8List> diagramImageBytes(
         await _raster(drawing, style, background),
       );
       // A large picture takes a while to compress: not on the UI isolate.
-      return await Isolate.run(
+      return await runApart(
         () => jpgOfRgba(raster.rgba, raster.width, raster.height),
       );
   }

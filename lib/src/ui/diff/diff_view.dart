@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/theme_tokens.dart';
 import 'package:niman/src/diff/line_diff.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -25,7 +25,7 @@ Future<DiffSummary> computeDiff(String oldText, String newText) {
   if (oldText.length + newText.length <= _inlineDiffLimit) {
     return Future.value(DiffSummary.of(diffLines(oldText, newText)));
   }
-  return Isolate.run(() => DiffSummary.of(diffLines(oldText, newText)));
+  return runApart(() => DiffSummary.of(diffLines(oldText, newText)));
 }
 
 /// Below this width the diff reads better stacked: two monospace columns

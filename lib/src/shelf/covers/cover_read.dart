@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/shelf/covers/cover_abort.dart';
 
 /// What reading a book's cover picture found: the picture's bytes, none
@@ -41,7 +42,7 @@ Future<CoverRead?> readCoverPicture(
     if (!gone.isCompleted) gone.complete();
   });
   try {
-    await Isolate.spawn(_read, (
+    await Isolate.spawn(inApart(_read), (
       results.sendPort,
       extract,
       path,

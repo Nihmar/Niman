@@ -2,10 +2,10 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/comic/comic_archive.dart';
 import 'package:niman/src/comic/comic_refused.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/shelf/book_details.dart';
 import 'package:niman/src/shelf/book_fingerprint.dart';
 import 'package:niman/src/shelf/book_read_failure.dart';
@@ -18,7 +18,7 @@ import 'package:niman/src/shelf/comic_book_details.dart';
 ///
 /// Throws a [BookBusy] or a [BookUnreadable].
 Future<BookDetails> readComicDetails(String path) =>
-    Isolate.run(() => _read(path));
+    runApart(() => _read(path));
 
 Future<BookDetails> _read(String path) async {
   try {

@@ -4,9 +4,9 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/disk_stamp.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/zip_layout.dart';
 import 'package:niman/src/epub/editing/chapter_load.dart';
@@ -37,7 +37,7 @@ Future<ReplaceLocks?> readReplaceLocks({
   required String file,
   required List<String> searched,
   DiskStamp? expected,
-}) => Isolate.run(() {
+}) => runApart(() {
   final stamp = DiskStamp.of(path);
   if (stamp == null || (expected != null && !expected.sameAs(stamp))) {
     return null;

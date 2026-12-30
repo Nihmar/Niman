@@ -22,6 +22,7 @@ import 'package:niman/src/comic/comic_refused.dart';
 import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/comic/comic_worker.dart';
 import 'package:niman/src/comic/picture_size.dart';
+import 'package:niman/src/core/run_apart.dart';
 
 /// How long [ComicSession.close] waits for the worker to close the archive
 /// before it ends it: a solid archive's page in the middle of being decoded
@@ -71,7 +72,7 @@ final class ComicSession implements ComicSource {
     final session = ComicSession._(path, events);
     try {
       session._isolate = await Isolate.spawn(
-        comicWorkerMain,
+        inApart(comicWorkerMain),
         (
           events: events.sendPort,
           path: path,

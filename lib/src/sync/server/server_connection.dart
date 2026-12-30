@@ -3,6 +3,7 @@ import 'dart:isolate';
 
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/sync/server/server_account.dart';
 import 'package:niman/src/sync/server/server_dav.dart';
 import 'package:niman/src/sync/server/server_failure.dart';
@@ -89,7 +90,7 @@ final class ServerConnection {
     final broken = ReceivePort();
     late final ServerConnection connection;
     final isolate = await Isolate.spawn(
-      ServerWorker.run,
+      inApart(ServerWorker.run),
       (
         url: account.url,
         token: account.token,

@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/library/heading_link_rewrites.dart';
 import 'package:niman/src/library/session.dart';
@@ -109,7 +109,7 @@ final class HeadingRenameOffers {
   /// The headings of [text], on a background isolate: the closure carries
   /// the text alone.
   static Future<List<OutlineEntry>> _outlineOff(String text) =>
-      Isolate.run(() => outlineOfText(text));
+      runApart(() => outlineOfText(text));
 
   Future<List<OutlineEntry>> _read(String rel) async =>
       await _outlineOff(await controller.ops!.readNote(rel));

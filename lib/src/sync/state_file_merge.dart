@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/activity/activity_store.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/home/home_file.dart';
 import 'package:niman/src/library/note_ops.dart';
@@ -33,7 +33,7 @@ Future<StateFileMerge> mergeStateFiles(
   required String? base,
   required String local,
   required String remote,
-}) => Isolate.run(() => _merged(path, base, local, remote));
+}) => runApart(() => _merged(path, base, local, remote));
 
 StateFileMerge _merged(
   String path,

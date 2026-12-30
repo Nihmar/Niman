@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/dictionary/dictionary_index.dart';
 import 'package:niman/src/dictionary/installed_pack.dart';
 import 'package:niman/src/dictionary/installed_packs.dart';
@@ -45,7 +45,7 @@ final class DictionaryDisk {
   static Future<List<InstalledDictionary>> scan(
     String root, {
     bool sweep = false,
-  }) => Isolate.run(() => _scan(root, sweep));
+  }) => runApart(() => _scan(root, sweep));
 
   /// Unpacks `<root>/<id>.tar.gz` into `<root>/<id>/` and deletes the
   /// archive, returning null; or returns why it could not, leaving the
@@ -55,7 +55,7 @@ final class DictionaryDisk {
   /// pack needs and only then renamed, so what the rename publishes is
   /// whole. A pack folder already there is replaced.
   static Future<String?> install(String root, String id) =>
-      Isolate.run(() => _install(root, id));
+      runApart(() => _install(root, id));
 
   /// Removes the pack folder `<root>/<id>`, and any archive of it, returning
   /// null; or returns why it could not.
@@ -65,7 +65,7 @@ final class DictionaryDisk {
   /// pack. Once renamed it is no longer one, whatever the delete that
   /// follows does.
   static Future<String?> remove(String root, String id) =>
-      Isolate.run(() => _remove(root, id));
+      runApart(() => _remove(root, id));
 }
 
 Future<List<InstalledDictionary>> _scan(String root, bool sweep) async {

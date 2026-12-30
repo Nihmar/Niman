@@ -11,10 +11,9 @@
 /// is the only copy of what it says, as `review.json` is.
 library;
 
-import 'dart:isolate';
-
 import 'package:niman/src/activity/activity_totals.dart';
 import 'package:niman/src/core/library_state_file.dart';
+import 'package:niman/src/core/run_apart.dart';
 
 /// The activity record of the library at [root].
 class ActivityStore {
@@ -31,7 +30,7 @@ class ActivityStore {
   /// midnight. Read and summed on a background isolate.
   Future<Map<DateTime, ActivityTotals>> days() {
     final library = root;
-    return Isolate.run(() => daysBlocking(library));
+    return runApart(() => daysBlocking(library));
   }
 
   /// [days] for code already on a background isolate.

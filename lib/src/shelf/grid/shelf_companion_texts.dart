@@ -3,10 +3,10 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/review_block.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/markdown/note_load.dart';
 import 'package:niman/src/shelf/grid/shelf_companion.dart';
 import 'package:path/path.dart' as p;
@@ -69,7 +69,7 @@ final class ShelfCompanionTexts {
 
   /// What each note says, null for one that cannot be read now.
   static Future<List<CompanionText?>> _texts(String root, List<String> paths) =>
-      Isolate.run(() async {
+      runApart(() async {
         final out = <CompanionText?>[];
         for (final path in paths) {
           try {

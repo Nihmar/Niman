@@ -13,6 +13,7 @@ import 'package:meta/meta.dart';
 import 'package:niman/src/core/creation_time_apple.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// A note file or folder observed on disk during a scan.
@@ -312,7 +313,7 @@ final class DirWalker {
   static Future<DirWalker> start(String root, {Set<DirWalker>? open}) async {
     final messages = ReceivePort();
     final isolate = await Isolate.spawn<(String, SendPort)>(
-      walkDirectories,
+      inApart(walkDirectories),
       (root, messages.sendPort),
       onError: messages.sendPort,
       debugName: 'niman-walk',

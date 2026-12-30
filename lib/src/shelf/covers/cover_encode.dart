@@ -1,10 +1,10 @@
 /// Encoding a cover as a JPEG (#1522).
 library;
 
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/shelf/covers/cover_pixels.dart';
 
 /// The quality a cover is encoded at.
@@ -15,7 +15,7 @@ const int coverJpegQuality = 85;
 Future<Uint8List> encodeCoverJpeg(
   CoverPixels pixels, {
   int quality = coverJpegQuality,
-}) => Isolate.run(() => encodeCoverJpegHere(pixels, quality: quality));
+}) => runApart(() => encodeCoverJpegHere(pixels, quality: quality));
 
 /// [encodeCoverJpeg], here.
 Uint8List encodeCoverJpegHere(

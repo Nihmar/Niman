@@ -12,9 +12,9 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/flashcards/deck.dart';
 import 'package:niman/src/flashcards/deck_summary.dart';
 import 'package:niman/src/flashcards/review_state.dart';
@@ -95,7 +95,7 @@ final class DeckCatalog {
     };
     final library = root;
     final stamp = _stamp;
-    final read = await Isolate.run(() => _read(library, paths, known, stamp));
+    final read = await runApart(() => _read(library, paths, known, stamp));
     notesRead = read.decks.length;
     _keep(read.stamp, read.states);
     for (final deck in read.decks) {

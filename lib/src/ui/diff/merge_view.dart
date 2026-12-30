@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/theme_tokens.dart';
 import 'package:niman/src/diff/three_way.dart';
 import 'package:niman/src/diff/two_way_merge.dart';
@@ -28,7 +28,7 @@ Future<MergeResult> computeMerge(String? base, String local, String remote) {
       : mergeThreeWay(base, local, remote, words: true);
   final size = (base?.length ?? 0) + local.length + remote.length;
   if (size <= _inlineMergeLimit) return Future.value(merge());
-  return Isolate.run(merge);
+  return runApart(merge);
 }
 
 /// The merge of a conflicted note, region by region (issue #67, mockup

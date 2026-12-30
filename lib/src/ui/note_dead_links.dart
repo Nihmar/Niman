@@ -8,8 +8,7 @@
 /// string: the buffer itself goes to the isolate (#916).
 library;
 
-import 'dart:isolate';
-
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/links/dead_link_checker.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/property_links.dart';
@@ -82,5 +81,5 @@ Future<List<ParsedLink>> linksOfBuffer(SourceBuffer buffer) {
   if (buffer.length <= deadLinkInlineLimit) {
     return Future.value(noteReferencesOfBuffer(buffer).links);
   }
-  return Isolate.run(() => noteReferencesOfBuffer(buffer).links);
+  return runApart(() => noteReferencesOfBuffer(buffer).links);
 }

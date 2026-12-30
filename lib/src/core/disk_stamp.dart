@@ -1,7 +1,7 @@
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
+import 'package:niman/src/core/run_apart.dart';
 
 /// What a file looked like when it was last read or written: its size and
 /// its modification time.
@@ -120,7 +120,7 @@ final class DiskStamp {
     final stamp = await ofAsync(path);
     if (stamp == null || !stamp.isAmbiguous) return stamp;
     try {
-      return stamp.withDigest(await Isolate.run(() => _digestOfFile(path)));
+      return stamp.withDigest(await runApart(() => _digestOfFile(path)));
     } on Object {
       return stamp;
     }
@@ -156,7 +156,7 @@ final class DiskStamp {
     final known = digest;
     if (known == null) return false;
     try {
-      return await Isolate.run(() => _digestOfFile(path)) == known;
+      return await runApart(() => _digestOfFile(path)) == known;
     } on Object {
       return false;
     }

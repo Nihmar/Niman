@@ -2,8 +2,8 @@
 library;
 
 import 'dart:convert';
-import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/opds/opds_entry_parser.dart';
 import 'package:niman/src/opds/opds_facet.dart';
@@ -31,7 +31,7 @@ abstract final class OpdsFeedParser {
     List<int> bytes,
     Uri url, {
     String? contentType,
-  }) => Isolate.run(() => parse(bytes, url, contentType: contentType));
+  }) => runApart(() => parse(bytes, url, contentType: contentType));
 
   /// Reads [bytes], the document served at [url] as [contentType], here.
   ///

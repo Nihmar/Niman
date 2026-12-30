@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// A small JSON file of choices that belong to downloaded data on this
@@ -26,7 +26,7 @@ final class JsonFile {
   /// Throws [FormatException] when it is not JSON.
   Future<Object?> read() async {
     final path = p.join(await directory(), fileName);
-    final text = await Isolate.run(() => _read(path));
+    final text = await runApart(() => _read(path));
     return text == null ? null : jsonDecode(text);
   }
 
@@ -35,7 +35,7 @@ final class JsonFile {
     final dir = await directory();
     final text = jsonEncode(json);
     final name = fileName;
-    await Isolate.run(() => _write(dir, name, text));
+    await runApart(() => _write(dir, name, text));
   }
 }
 

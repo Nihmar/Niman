@@ -1,7 +1,7 @@
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
@@ -33,7 +33,7 @@ Future<KnownLibraries> loadKnownLibraries(LibrarySession session) async {
 Future<Set<String>> Function(List<String> paths) missingFolders =
     _missingFolders;
 
-Future<Set<String>> _missingFolders(List<String> paths) => Isolate.run(
+Future<Set<String>> _missingFolders(List<String> paths) => runApart(
   () => {
     for (final path in paths)
       if (!Directory(path).existsSync()) path,

@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/creation_time.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/db/read_cancel.dart';
@@ -567,7 +567,7 @@ typedef NoteText = Object;
 /// Top-level, so the closure's context holds the two strings and never a
 /// caller's state (a future chain cannot cross an isolate boundary).
 Future<NoteWriteResult> writeNoteOffIsolate(String abs, String content) =>
-    Isolate.run(() => writeNoteFile(abs, content));
+    runApart(() => writeNoteFile(abs, content));
 
 /// Renames the finished file [tempAbs] over [abs], creating missing
 /// folders. Returns whether [abs] is a new file. The temp file is gone

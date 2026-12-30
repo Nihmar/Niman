@@ -22,13 +22,13 @@ library;
 
 import 'dart:async';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/drop_in.dart';
 import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/editor/editor_only.dart';
 import 'package:niman/src/import/html/html_file.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -53,7 +53,7 @@ typedef SortedDrop = ({
 @visibleForTesting
 Future<Set<String>> Function(List<String> paths) foldersAmong = _foldersAmong;
 
-Future<Set<String>> _foldersAmong(List<String> paths) => Isolate.run(
+Future<Set<String>> _foldersAmong(List<String> paths) => runApart(
   () => {
     for (final path in paths)
       if (FileSystemEntity.isDirectorySync(path)) path,

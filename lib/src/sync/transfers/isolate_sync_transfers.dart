@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/sync/transfers/direct_write.dart';
 import 'package:niman/src/sync/transfers/sync_transfers.dart';
 import 'package:niman/src/sync/transfers/transfer_messages.dart';
@@ -170,7 +171,7 @@ final class IsolateSyncTransfers implements SyncTransfers {
     events.listen(_onMessage);
     try {
       _isolate = await Isolate.spawn(
-        transferWorkerMain,
+        inApart(transferWorkerMain),
         TransferWorkerStart(_config, events.sendPort),
         onExit: events.sendPort,
         onError: events.sendPort,

@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/activity/activity_feed.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/flashcards/deck.dart';
 import 'package:niman/src/flashcards/grade.dart';
 import 'package:niman/src/flashcards/library_decks.dart';
@@ -169,7 +169,7 @@ Future<ReviewRun?> loadReviewRun({
 /// a function of its own, so the closure carries the paths and nothing of
 /// the caller's.
 Future<List<Deck?>> _readAll(String root, List<String> paths) =>
-    Isolate.run(() => [for (final path in paths) _read(root, path)]);
+    runApart(() => [for (final path in paths) _read(root, path)]);
 
 Deck? _read(String root, String path) {
   try {

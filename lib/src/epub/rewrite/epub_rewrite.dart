@@ -3,10 +3,10 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/contents/contents_damaged.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/epub_edit_check.dart';
@@ -96,7 +96,7 @@ Future<EpubNotRewritten?> epubRewriteBar({
 }
 
 /// [mustBeRewritable] on an isolate: a function of its own, as [_prepared].
-Future<void> _checked(String path) => Isolate.run(() => mustBeRewritable(path));
+Future<void> _checked(String path) => runApart(() => mustBeRewritable(path));
 
 /// The file of the book at [relativePath] of the library at [root].
 String epubPathIn(String root, String relativePath) =>
@@ -161,7 +161,7 @@ typedef _Prepared = ({DiskStamp stamp, EpubRewritePlan plan});
 /// [_prepare] on an isolate: a function of its own, so that the closure sent
 /// holds nothing else.
 Future<_Prepared> _prepared(String path, EpubPlanner plan) =>
-    Isolate.run(() => _prepare(path, plan));
+    runApart(() => _prepare(path, plan));
 
 /// Reads the book and plans the change: the stamp is taken before anything is
 /// read, so a book that changes after is told.

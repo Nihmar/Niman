@@ -23,6 +23,7 @@ import 'dart:typed_data';
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/recurring_line.dart';
@@ -453,13 +454,13 @@ TodoFileProbe _fileProbe(int size, int mtimeUs) {
 /// Reads both files and splits them into their lines.
 Future<({TodoFileContent todoFile, TodoFileContent doneFile})> _readFiles(
   String root,
-) => Isolate.run(() {
+) => runApart(() {
   final [todo, done] = readTodoFiles(root);
   return (todoFile: splitTodoFile(todo), doneFile: splitTodoFile(done));
 });
 
 /// Reads both files and parses their tasks.
-Future<TodoSnapshot> _readSnapshot(String root) => Isolate.run(() {
+Future<TodoSnapshot> _readSnapshot(String root) => runApart(() {
   final [todo, done] = readTodoFiles(root);
   return _snapshotOf(splitTodoFile(todo).lines, splitTodoFile(done).lines);
 });
@@ -471,7 +472,7 @@ Future<({TodoSnapshot snapshot, Uint8List? todo, Uint8List? done})> _prepared(
   List<String> doneLines, {
   required TodoFileContent? todoFile,
   required TodoFileContent? doneFile,
-}) => Isolate.run(() {
+}) => runApart(() {
   Uint8List? bytesOf(TodoFileContent? file, List<String> lines) => file == null
       ? null
       : utf8.encode(joinTodoFile(file.copyWith(lines: lines)));
@@ -484,7 +485,7 @@ Future<({TodoSnapshot snapshot, Uint8List? todo, Uint8List? done})> _prepared(
 
 /// Stats both files.
 Future<List<int>> _probeFiles(String root) =>
-    Isolate.run(() => probeTodoFiles(root));
+    runApart(() => probeTodoFiles(root));
 
 TodoSnapshot _snapshotOf(List<String> todo, List<String> done) =>
     TodoSnapshot(todo: _parseEntries(todo), done: _parseEntries(done));

@@ -1,8 +1,8 @@
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_settings.dart'
     show defaultAttachmentsFolder;
 import 'package:path/path.dart' as p;
@@ -32,7 +32,7 @@ Future<String> importAudioToLibrary({
   String attachmentsFolder = defaultAttachmentsFolder,
 }) async {
   final clock = Stopwatch()..start();
-  final result = await Isolate.run(
+  final result = await runApart(
     () => _copyIntoLibrary(libraryRoot, sourcePath, attachmentsFolder),
   );
   _log.info(
@@ -109,7 +109,7 @@ Future<String> renameAudioInLibrary({
   required String oldRelative,
   required String newFileName,
 }) {
-  return Isolate.run(
+  return runApart(
     () => _renameInLibrary(libraryRoot, oldRelative, newFileName),
   );
 }

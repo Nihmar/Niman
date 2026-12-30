@@ -8,10 +8,10 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/export/html_page.dart';
 import 'package:niman/src/export/kanban_sheet.dart';
 import 'package:niman/src/export/note_html.dart';
@@ -138,9 +138,7 @@ abstract final class ExportSources {
       final path = entry.value;
       if (pictureMime(p.extension(path).toLowerCase()) == null) continue;
       try {
-        images[entry.key] = await Isolate.run(
-          () => File(path).readAsBytesSync(),
-        );
+        images[entry.key] = await runApart(() => File(path).readAsBytesSync());
       } on FileSystemException catch (error) {
         _log.warning('picture skipped ($path): $error');
       }
@@ -209,7 +207,7 @@ abstract final class ExportSources {
   /// chapter drew SVG, which the package must declare (E6), and whether it
   /// is a kanban board, whose style the book adds (#1170).
   static Future<({String body, String? fontFaces, bool hasSvg, bool hasBoard})>
-  xhtml(NoteHtmlSource source) => Isolate.run(() {
+  xhtml(NoteHtmlSource source) => runApart(() {
     final html = NoteHtml(source);
     final body = html.body();
     return (
@@ -237,7 +235,7 @@ abstract final class ExportSources {
     NoteHtmlSource source, {
     required String language,
     PaperSize paper = PaperSize.a4,
-  }) => Isolate.run(() {
+  }) => runApart(() {
     final html = NoteHtml(source);
     final board = html.boardSheetOn(paper);
     return (
@@ -260,7 +258,7 @@ abstract final class ExportSources {
     NoteHtmlSource source,
     List<String> slides, {
     required String language,
-  }) => Isolate.run(() {
+  }) => runApart(() {
     final body = StringBuffer();
     final fonts = <String>{};
     for (final slide in slides) {
@@ -344,7 +342,7 @@ abstract final class ExportSources {
   /// the skip is logged here — not in the isolate, whose own log would be
   /// thrown away with it.
   static Future<String?> pictureDataUri(String path) async {
-    final result = await Isolate.run(() {
+    final result = await runApart(() {
       final mime = pictureMime(p.extension(path).toLowerCase());
       if (mime == null) return (uri: null, skip: 'not an image type');
       try {

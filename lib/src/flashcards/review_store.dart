@@ -21,10 +21,10 @@ library;
 
 import 'dart:async';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/library_state_file.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/flashcards/review_state.dart';
 import 'package:path/path.dart' as p;
 
@@ -68,7 +68,7 @@ final class ReviewStore {
   /// library's.
   Future<Map<String, Map<String, ReviewState>>> readAll() {
     final library = root;
-    return Isolate.run(() => readAllBlocking(library));
+    return runApart(() => readAllBlocking(library));
   }
 
   /// [readAll] for code already on a background isolate: reads the file
@@ -109,7 +109,7 @@ final class ReviewStore {
   >
   readAllIfChanged(ReviewFileStamp? known) {
     final library = root;
-    return Isolate.run(() => readAllUnless(library, known));
+    return runApart(() => readAllUnless(library, known));
   }
 
   /// Fires with the library root after this app wrote the file: the Study
@@ -193,7 +193,7 @@ final class ReviewStore {
     final library = root;
     final held = kept != null && kept.stamp == stamp
         ? kept
-        : await Isolate.run(() => _pathsOf(library));
+        : await runApart(() => _pathsOf(library));
     _heldPaths[root] = held;
     return held.paths.contains(path) ||
         held.paths.any((other) => isUnder(path, other));

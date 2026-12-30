@@ -29,8 +29,7 @@
 /// Plain data: made in an isolate, sent back, asked many times.
 library;
 
-import 'dart:isolate';
-
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/edit/chapter_align.dart';
 import 'package:niman/src/epub/edit/epub_moves_blocks.dart';
 import 'package:niman/src/epub/edit/epub_moves_group.dart';
@@ -247,7 +246,7 @@ final class ChapterMoves {
   /// `between` made on another isolate: a chapter is long, and what is read
   /// of it is the whole.
   static Future<ChapterMoves> compute(String oldMarkdown, String newMarkdown) =>
-      Isolate.run(() => ChapterMoves.between(oldMarkdown, newMarkdown));
+      runApart(() => ChapterMoves.between(oldMarkdown, newMarkdown));
 
   /// No edit: every place is where it was.
   static final ChapterMoves identity = ChapterMoves._(

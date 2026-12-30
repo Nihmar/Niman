@@ -5,10 +5,10 @@
 library;
 
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/disk_stamp.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/editing/chapter_editing.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
@@ -391,7 +391,7 @@ Future<ReplaceLocks> _openLocksOf(
   ChapterLock? whole,
   List<({int first, int last, ChapterLock lock})> locked,
   List<String> searched,
-) => Isolate.run(
+) => runApart(
   () => replaceLocksOf(
     markdown: markdown,
     whole: whole,

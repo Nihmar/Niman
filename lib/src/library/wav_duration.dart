@@ -1,6 +1,7 @@
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
+
+import 'package:niman/src/core/run_apart.dart';
 
 /// How many leading bytes of a file [wavDurationOf] needs at most: the
 /// RIFF header plus the chunks a recorder writes before `data`.
@@ -51,7 +52,7 @@ Future<Map<String, Duration>> readWavDurations(List<String> absolutePaths) {
       if (path.toLowerCase().endsWith('.wav')) path,
   ];
   if (wavs.isEmpty) return Future.value(const {});
-  return Isolate.run(() => _probe(wavs));
+  return runApart(() => _probe(wavs));
 }
 
 Map<String, Duration> _probe(List<String> paths) {

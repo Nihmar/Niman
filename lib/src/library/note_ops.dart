@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
@@ -8,6 +7,7 @@ import 'package:niman/src/attachments/duplicates/duplicate_group.dart';
 import 'package:niman/src/attachments/duplicates/merge_report.dart';
 import 'package:niman/src/core/file_holds.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
@@ -210,7 +210,7 @@ final class NoteOps implements NoteOperations {
   @override
   Future<List<DiskNoteStamp>> markdownOnDisk(String folder) {
     final library = root;
-    return Isolate.run(() => markdownFilesIn(library, folder));
+    return runApart(() => markdownFilesIn(library, folder));
   }
 
   @override

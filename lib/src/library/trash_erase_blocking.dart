@@ -3,8 +3,8 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// An item to delete: its path under some folder, and whether it is a folder.
@@ -15,7 +15,7 @@ typedef TrashItemRef = ({String path, bool isDir});
 Future<Map<String, Object>> eraseItems(
   String folder,
   List<TrashItemRef> items,
-) => Isolate.run(() {
+) => runApart(() {
   final failed = <String, Object>{};
   for (final (:path, :isDir) in items) {
     final abs = p.join(folder, path);
@@ -38,7 +38,7 @@ Future<Map<String, Object>> eraseItems(
 Future<List<TrashItemRef>> absentItems(
   String folder,
   List<TrashItemRef> items,
-) => Isolate.run(
+) => runApart(
   () => [
     for (final item in items)
       if (FileSystemEntity.typeSync(p.join(folder, item.path)) ==

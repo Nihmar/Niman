@@ -10,14 +10,13 @@
 /// browser is a process (desktop) or a platform view (Android), awaited.
 library;
 
-import 'dart:isolate';
-
 import 'package:niman/src/capture/browser/page_browser.dart';
 import 'package:niman/src/capture/capture_note.dart';
 import 'package:niman/src/capture/capture_pictures.dart';
 import 'package:niman/src/capture/fetch/page_charset.dart';
 import 'package:niman/src/capture/fetch/page_fetch.dart';
 import 'package:niman/src/capture/page_reading.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 
 /// Where the reading of a page is.
@@ -55,7 +54,7 @@ Future<WebReading> readWebPage(
   PageFetchLimits limits = const PageFetchLimits(),
 }) async {
   onProgress?.call((stage: CaptureStage.downloading, bytes: 0, words: 0));
-  final first = await Isolate.run(() async {
+  final first = await runApart(() async {
     final fetched = await fetchPage(url, limits: limits);
     final text = decodePage(fetched.bytes, contentType: fetched.contentType);
     final page = readPage(text, fetched.url);
@@ -82,7 +81,7 @@ Future<WebReading> readWebPage(
   final pageUrl = first.page.url;
   final dom = await browser.read(pageUrl);
   if (dom != null) {
-    final again = await Isolate.run(() {
+    final again = await runApart(() {
       final page = readPage(dom, pageUrl);
       return (page: page, pictures: picturesOf(page));
     });
@@ -141,7 +140,7 @@ Future<({CapturedNote note, int pictures})> saveWebCapture(
   final named = title == null || title.trim().isEmpty
       ? page
       : page.withTitle(title.trim());
-  return Isolate.run(() async {
+  return runApart(() async {
     final pictures = downloadPictures
         ? await downloadPicturesOf(named, libraryRoot, attachmentsFolder)
         : const <String, String>{};

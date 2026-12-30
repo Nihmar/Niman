@@ -3,12 +3,12 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:jovial_svg/jovial_svg.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/preview/svg/svg_slices.dart';
 import 'package:niman/src/preview/svg/svg_source.dart';
 
@@ -28,11 +28,11 @@ typedef SvgFit = ui.Size Function(ui.Size own);
 /// Throws for a file that is no SVG, or one that cannot be drawn. Nothing it
 /// names outside itself is fetched or read.
 Future<ui.Image> drawSvgFile(String path, SvgFit fit) async =>
-    await _draw(await Isolate.run(() => _read(path)), fit);
+    await _draw(await runApart(() => _read(path)), fit);
 
 /// [drawSvgFile], for the file's [bytes].
 Future<ui.Image> drawSvg(Uint8List bytes, SvgFit fit) async =>
-    await _draw(await Isolate.run(() => _compile(bytes)), fit);
+    await _draw(await runApart(() => _compile(bytes)), fit);
 
 /// What fits a drawing in [width] by [height], larger or smaller than it is;
 /// [cover] has it cover them instead.

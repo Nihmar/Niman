@@ -6,12 +6,12 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:flutter/painting.dart';
 import 'package:image/image.dart' as img;
 import 'package:meta/meta.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// A picture turned and cut.
@@ -97,7 +97,7 @@ Uint8List applyPictureEdit(
 }
 
 /// The picture at [path] turned and cut as [edit] says, on an isolate.
-Future<Uint8List> editPicture(String path, PictureEdit edit) => Isolate.run(
+Future<Uint8List> editPicture(String path, PictureEdit edit) => runApart(
   () => applyPictureEdit(
     File(path).readAsBytesSync(),
     edit,

@@ -10,10 +10,10 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/export/export_board.dart';
 import 'package:niman/src/export/export_note.dart';
 import 'package:niman/src/export/export_sources.dart';
@@ -231,7 +231,7 @@ Future<Map<String, Uint8List>> _writeHeldPage(
   String page,
   String file,
   HeldPictures held,
-) => Isolate.run(() {
+) => runApart(() {
   final bytes = held.take();
   marks.writePage(page, file, bytes);
   return bytes;

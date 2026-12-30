@@ -7,9 +7,9 @@
 /// formatting where it was. A leaf that does not is left as it is.
 library;
 
-import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/edit/chapter_diff.dart';
 import 'package:niman/src/epub/read_aloud_text.dart';
 import 'package:niman/src/epub/replace/replace_leaf.dart';
@@ -84,7 +84,7 @@ final class ReplacePlan {
 
 /// The plan for [request], on an isolate.
 Future<ReplacePlan> planReplacementsInBackground(ReplaceRequest request) =>
-    Isolate.run(() => planReplacements(request));
+    runApart(() => planReplacements(request));
 
 /// The plan for [request], here.
 ReplacePlan planReplacements(ReplaceRequest request) =>

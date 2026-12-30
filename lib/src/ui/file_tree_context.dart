@@ -7,10 +7,10 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:niman/src/core/host_platform.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -220,7 +220,7 @@ Future<TreeContextOutcome> runTreeContextAction(
   // Off the UI isolate like every other stat in the app: the library may
   // sit on a network share, where one `existsSync` is a round trip.
   // A file or a folder: both rows carry the entries (#1449).
-  final type = await Isolate.run(() => FileSystemEntity.typeSync(absolutePath));
+  final type = await runApart(() => FileSystemEntity.typeSync(absolutePath));
   if (type == FileSystemEntityType.notFound) return TreeContextOutcome.missing;
   final folder = type == FileSystemEntityType.directory;
   if (folder &&

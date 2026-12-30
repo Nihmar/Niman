@@ -27,9 +27,9 @@
 // mode is the *app's* theme, not the system's, so the menu matches the window.
 import 'dart:ffi';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:ffi/ffi.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/tray_menu_thread.dart';
 
 export 'package:niman/src/core/tray_menu_thread.dart' show TrayMenuChoice;
@@ -67,7 +67,7 @@ Future<TrayMenuChoice> openWindowsTrayMenu(
   calloc.free(point);
   final mode = theme.appMode;
   final themed = _windowsBuild() >= 18362;
-  return Isolate.run(
+  return runApart(
     () => _track(menuAddress, x, y, themed ? mode : null),
     debugName: 'tray menu',
   );

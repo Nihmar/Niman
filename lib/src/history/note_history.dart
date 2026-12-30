@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/history/history_store.dart';
@@ -296,20 +296,20 @@ final class NoteHistory {
   // Isolate entries: static, so each closure carries only plain values.
 
   static Future<HistoryManifest> _readManifest(String root, String path) =>
-      Isolate.run(() => readHistoryManifest(root, path));
+      runApart(() => readHistoryManifest(root, path));
 
   static Future<List<int>?> _readVersion(
     String root,
     String path,
     int number,
-  ) => Isolate.run(() => readHistoryVersion(root, path, number));
+  ) => runApart(() => readHistoryVersion(root, path, number));
 
   static Future<({int number, String name})> _keep(
     String root,
     String path,
     String name,
     DateTime now,
-  ) => Isolate.run(() => keepHistoryVersion(root, path, name, now: now));
+  ) => runApart(() => keepHistoryVersion(root, path, name, now: now));
 
   static Future<List<int>> _pin(
     String root,
@@ -317,9 +317,7 @@ final class NoteHistory {
     String pin,
     int? number,
     int limit,
-  ) => Isolate.run(
-    () => pinHistoryVersion(root, path, pin, number, limit: limit),
-  );
+  ) => runApart(() => pinHistoryVersion(root, path, pin, number, limit: limit));
 
   static Future<({int? pinned, bool wrote, List<int> rotated})> _pinSyncBase(
     String root,
@@ -327,12 +325,12 @@ final class NoteHistory {
     String sha,
     int limit,
     DateTime now,
-  ) => Isolate.run(
+  ) => runApart(
     () => pinSyncBaseVersion(root, path, sha, limit: limit, now: now),
   );
 
   static Future<int> _move(String root, String from, String to, bool isDir) =>
-      Isolate.run(
+      runApart(
         () => isDir
             ? moveFolderHistory(root, from, to)
             : moveNoteHistory(root, from, to),
@@ -341,7 +339,7 @@ final class NoteHistory {
   static Future<Map<String, String>> _delete(
     String root,
     List<({String path, bool isDir})> items,
-  ) => Isolate.run(() {
+  ) => runApart(() {
     final failed = <String, String>{};
     for (final (:path, :isDir) in items) {
       try {

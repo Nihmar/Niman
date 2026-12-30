@@ -6,10 +6,10 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/library/note_save_result.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_notice.dart';
@@ -223,7 +223,7 @@ final class _FileChanged implements Exception {
 /// Writes [content] to the whiteboard at [path] off the UI isolate. A
 /// top-level function, so that the closure holds the two strings alone.
 Future<DiskStamp?> _writeFile(String path, String content) =>
-    Isolate.run(() async {
+    runApart(() async {
       final bytes = utf8.encode(content);
       await writeFileAtomically(File(path), bytes);
       return DiskStamp.of(path);

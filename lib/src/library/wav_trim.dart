@@ -7,10 +7,10 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/library/wav_duration.dart' show wavHeaderProbeBytes;
 import 'package:niman/src/library/wav_peaks.dart';
 
@@ -83,7 +83,7 @@ Uint8List? _fmtChunk(Uint8List header) {
 /// The WAV at [path] from [start] to [end], read off the UI isolate; null
 /// where it cannot be cut ([trimWavOf]).
 Future<Uint8List?> trimWavFile(String path, Duration start, Duration end) =>
-    Isolate.run(() {
+    runApart(() {
       final file = File(path).openSync();
       try {
         return trimWavOf(file, start, end);

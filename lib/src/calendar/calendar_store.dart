@@ -26,6 +26,7 @@ import 'package:niman/src/calendar/parser.dart';
 import 'package:niman/src/calendar/weekdays.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 export 'package:niman/src/calendar/calendar_entry.dart';
@@ -203,7 +204,7 @@ final class CalendarStore implements CalendarSource {
   /// Probes the file's existence + size + mtime off the UI isolate.
   @override
   Future<CalendarFileProbe> probe() async {
-    final raw = await Isolate.run(() => _probeCalendarFile(root));
+    final raw = await runApart(() => _probeCalendarFile(root));
     return _fileProbe(raw[0], raw[1]);
   }
 
@@ -311,7 +312,7 @@ String _dayText(DateTime day) =>
 /// Reads and parses the file in an isolate, ten years of days being 56 ms of
 /// parsing: a top-level function, so that the closure captures the sendable
 /// [root] alone. A missing file reads as empty.
-Future<CalendarSnapshot> _isolateLoad(String root) => Isolate.run(
+Future<CalendarSnapshot> _isolateLoad(String root) => runApart(
   () => calendarSnapshotOf(splitCalendarFile(_readCalendarBytes(root))),
 );
 
@@ -321,7 +322,7 @@ Future<CalendarSnapshot> _isolateLoad(String root) => Isolate.run(
 Future<({CalendarSnapshot snapshot, Uint8List? bytes})> _isolateSplice(
   String root,
   CalendarFileContent? Function(CalendarFileContent) splice,
-) => Isolate.run(() {
+) => runApart(() {
   final file = splitCalendarFile(_readCalendarBytes(root));
   final next = file.validUtf8 ? splice(file) : null;
   return (

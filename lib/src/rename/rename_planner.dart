@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'package:niman/src/core/isolate_gauge.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/rename/rename_plan.dart';
 import 'package:niman/src/rename/rename_rule.dart';
 
@@ -62,7 +63,7 @@ final class RenamePlanner {
       );
     });
     unawaited(
-      Isolate.spawn(_plan, (
+      Isolate.spawn(inApart(_plan), (
         request,
         port.sendPort,
       ), onExit: port.sendPort).then((spawned) {

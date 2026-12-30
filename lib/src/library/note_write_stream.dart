@@ -42,6 +42,7 @@ import 'package:crypto/crypto.dart';
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/history/history_store.dart';
 import 'package:niman/src/history/snapshot_policy.dart';
@@ -177,7 +178,8 @@ Future<NoteWriteResult?> saveNoteStream({
   final job = IsolateGauge.begin('stream "$rel"');
   final spawn = (ready: ready.sendPort, start: start);
   final isolate =
-      await (spawnWriter?.call(spawn) ?? Isolate.spawn(_streamWriter, spawn));
+      await (spawnWriter?.call(spawn) ??
+          Isolate.spawn(inApart(_streamWriter), spawn));
   SendPort? talk;
   try {
     // The first message of the conversation: where the save's result goes.

@@ -6,9 +6,9 @@
 /// limit, and keeps its hits as numbers rather than as objects.
 library;
 
-import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/replace/replace_chapter.dart';
 import 'package:niman/src/markdown/edit/find_matcher.dart';
 import 'package:niman/src/markdown/edit/find_options.dart';
@@ -107,4 +107,4 @@ Future<ReplaceHits> findToReplaceInBackground(
   List<ReplaceChapter> chapters,
   String query, {
   FindOptions options = const FindOptions(),
-}) => Isolate.run(() => findToReplace(chapters, query, options: options));
+}) => runApart(() => findToReplace(chapters, query, options: options));

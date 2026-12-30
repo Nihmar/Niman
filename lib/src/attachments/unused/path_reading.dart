@@ -4,10 +4,10 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/attachments/unused/text_reading.dart';
 import 'package:niman/src/attachments/unused/written_paths.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/library/note_trash.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:path/path.dart' as p;
@@ -46,7 +46,7 @@ Future<Map<String, ReadPaths?>> _reading(
   String root,
   String name,
   Map<String, TextStamp?> stamps,
-) => Isolate.run(() async {
+) => runApart(() async {
   final dot = name.lastIndexOf('.');
   final stem = dot <= 0 ? null : name.substring(0, dot);
   final read = <String, ReadPaths?>{};
@@ -81,20 +81,19 @@ Future<Map<String, ReadPaths?>> _reading(
 
 /// Where each entry of the trash of the library at [root] was, by its name
 /// there; an entry of which that is not known is left out.
-Future<Map<String, String>> pathsOfTrashed(String root) =>
-    Isolate.run(() async {
-      final file = File(p.join(root, '.trash', NoteTrash.manifestFileName));
-      try {
-        final json = jsonDecode(await file.readAsString());
-        return {
-          if (json is Map)
-            for (final MapEntry(:key, :value) in json.entries)
-              if (key is String && value is Map)
-                if (value['originalPath'] case final String path) key: path,
-        };
-      } on PathNotFoundException {
-        return const {};
-      } on FormatException {
-        return const {};
-      }
-    });
+Future<Map<String, String>> pathsOfTrashed(String root) => runApart(() async {
+  final file = File(p.join(root, '.trash', NoteTrash.manifestFileName));
+  try {
+    final json = jsonDecode(await file.readAsString());
+    return {
+      if (json is Map)
+        for (final MapEntry(:key, :value) in json.entries)
+          if (key is String && value is Map)
+            if (value['originalPath'] case final String path) key: path,
+    };
+  } on PathNotFoundException {
+    return const {};
+  } on FormatException {
+    return const {};
+  }
+});

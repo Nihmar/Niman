@@ -4,11 +4,11 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/core/percent.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_source.dart';
 import 'package:niman/src/epub/edit/zip_entry_read.dart';
@@ -92,7 +92,7 @@ Future<ChapterLoad> loadChapterToEdit({
   required String file,
   required String cacheDir,
   DiskStamp? expected,
-}) => Isolate.run(
+}) => runApart(
   () => loadChapterToEditNow(
     path: path,
     file: file,

@@ -10,11 +10,11 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/library/note_writer.dart' show swapFileIn;
 import 'package:path/path.dart' as p;
 
@@ -56,7 +56,7 @@ Future<BookAdded> addBookToLibrary({
   required String folder,
   required String source,
   required String fileName,
-}) => Isolate.run(() => _add(libraryRoot, folder, source, fileName));
+}) => runApart(() => _add(libraryRoot, folder, source, fileName));
 
 Future<BookAdded> _add(
   String libraryRoot,

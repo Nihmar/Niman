@@ -16,10 +16,10 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/markdown/line_ending.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_fingerprint.dart';
@@ -110,14 +110,14 @@ String normalizedLineEndings(String text, {LineEnding? dominant}) {
 /// out here, off the UI isolate, for a note whose undo was kept when it was
 /// closed and is to be told whether this is the text it ended at.
 Future<Object> loadNote(String path, {bool fingerprint = false}) =>
-    Isolate.run(() => loadNoteSync(path, fingerprint: fingerprint));
+    runApart(() => loadNoteSync(path, fingerprint: fingerprint));
 
 /// Reads the text of the note at [path], in an isolate: a [NoteTextRead] —
 /// the text as it is written, with the file's stamp from before the read —
 /// or a [NoteReadFailure] saying the file is not text. What a reload compares
 /// against the note on screen.
 Future<Object> readNoteText(String path) =>
-    Isolate.run(() => readNoteTextSync(path));
+    runApart(() => readNoteTextSync(path));
 
 /// [readNoteText] on the calling isolate: what the isolate runs, kept
 /// callable on its own for the test that counts its decodes.

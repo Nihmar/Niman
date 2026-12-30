@@ -7,12 +7,12 @@
 library;
 
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:niman/src/comic/comic_archive.dart';
 import 'package:niman/src/core/file_holds.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/plain_text.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/details/epub_details_read.dart';
 import 'package:niman/src/shelf/book_kind.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
@@ -62,12 +62,12 @@ final class BookDescriptions {
   }
 }
 
-Future<String?> _ofEpub(String path) => Isolate.run(() {
+Future<String?> _ofEpub(String path) => runApart(() {
   final text = readEpubDetailsNow(path).description;
   return text.isEmpty ? null : text;
 });
 
-Future<String?> _ofComic(String path) => Isolate.run(() async {
+Future<String?> _ofComic(String path) => runApart(() async {
   final archive = await ComicArchive.open(path);
   try {
     final summary = archive.info?.summary;

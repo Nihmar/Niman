@@ -10,12 +10,12 @@
 library;
 
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show TextSelection;
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/draft/draft_merge.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
@@ -430,7 +430,7 @@ final class EpubEditSession extends ChangeNotifier {
   /// rest of the draft goes on.
   Future<void> _orphaned(String file, DraftChapter saved, String why) async {
     _log.warning('draft chapter $file is kept as unplaced: $why');
-    final texts = await Isolate.run(
+    final texts = await runApart(
       () => changedParagraphTexts(saved.original, saved.edited),
     );
     final kept = DraftChapter(
@@ -559,7 +559,7 @@ Future<DraftMerged> _mergeInBackground(
   DraftChapter saved,
   String current,
   Set<int> locked,
-) => Isolate.run(
+) => runApart(
   () => mergeDraftChapter(
     base: saved.original,
     user: saved.edited,

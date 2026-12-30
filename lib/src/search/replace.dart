@@ -21,13 +21,13 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:drift/drift.dart' show Variable;
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/history/history_store.dart';
@@ -371,7 +371,7 @@ final class ReplaceRunner implements ReplaceSource {
     String term,
     ReplaceMode mode,
     bool caseSensitive,
-  ) => Isolate.run(
+  ) => runApart(
     () => previewChunk(
       root,
       rels,
@@ -393,7 +393,7 @@ final class ReplaceRunner implements ReplaceSource {
     SnapshotRequest? history,
     ReplaceMode mode,
     bool caseSensitive,
-  ) => Isolate.run(
+  ) => runApart(
     () => replaceChunk(
       root,
       rels,

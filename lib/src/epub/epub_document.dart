@@ -13,10 +13,10 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_book.dart';
 import 'package:niman/src/epub/epub_book_text.dart';
@@ -208,7 +208,7 @@ typedef EpubReading = ({
 ///
 /// Top-level for `Isolate.run`: it carries the two paths.
 Future<EpubReading> openEpub(String path, String cacheDir) =>
-    Isolate.run(() async {
+    runApart(() async {
       final dir = pictureDirOf(path, cacheDir);
       // A book converted before, unchanged since, is not read again (#1481).
       final document = readCachedEpub(dir) ?? await _readAndKeep(path, dir);

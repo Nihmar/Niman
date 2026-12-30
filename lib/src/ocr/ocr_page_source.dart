@@ -2,6 +2,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 /// One page's pixels on their way to the OCR worker: 4 bytes a pixel,
@@ -120,7 +121,7 @@ Future<OcrPixels> _decode(ui.ImmutableBuffer buffer, String name) async {
 /// on an isolate: a page is tens of megabytes, and a crop copies rows of
 /// it (#1479).
 Future<OcrPixels> cropOcrPixels(OcrPixels page, ui.Rect area) =>
-    Isolate.run(() => cropPixelsHere(page, area));
+    runApart(() => cropPixelsHere(page, area));
 
 /// [cropOcrPixels], here.
 OcrPixels cropPixelsHere(OcrPixels page, ui.Rect area) {

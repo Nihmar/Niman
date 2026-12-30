@@ -4,9 +4,9 @@
 library;
 
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/disk_stamp.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/edit/chapter_source.dart';
 import 'package:niman/src/epub/edit/zip_entry_read.dart';
@@ -19,7 +19,7 @@ import 'package:niman/src/epub/epub_archive.dart' show epubMaxTextBytes;
 /// there; the same draft, identical, when the book is the file it was made
 /// on or nothing is. On an isolate.
 Future<EpubDraft> reconcileDraft(String path, EpubDraft draft) async =>
-    await Isolate.run<EpubDraft?>(() {
+    await runApart<EpubDraft?>(() {
       // A draft that comes back from an isolate is a copy: one that is the
       // same is said to be, not sent.
       final next = reconcileDraftNow(path, draft);

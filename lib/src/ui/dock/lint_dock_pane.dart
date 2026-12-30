@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/editor/markdown_format.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/lint/lint_issues.dart';
@@ -98,7 +98,7 @@ final class _LintDockPaneState extends State<LintDockPane> {
     final crlf = read.contains('\r\n');
     final text = read.replaceAll('\r\n', '\n');
     final rules = await _rules();
-    final issues = await compute(_issuesOf, (text, rules));
+    final issues = await runApart(() => _issuesOf((text, rules)));
     if (!mounted || turn != _turn) return;
     setState(() {
       _tooLong = false;

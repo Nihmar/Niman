@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/diff/calendar_merge.dart';
 import 'package:niman/src/diff/record_merge.dart';
 import 'package:niman/src/diff/three_way.dart';
@@ -373,7 +373,7 @@ final class SyncConflictMerger {
     if (size <= _inlineMergeLimit) {
       return Future.value(mergeThreeWay(base, local, remote, words: true));
     }
-    return Isolate.run(() => mergeThreeWay(base, local, remote, words: true));
+    return runApart(() => mergeThreeWay(base, local, remote, words: true));
   }
 
   /// Merges three versions of a task file, off the UI isolate when long.
@@ -386,7 +386,7 @@ final class SyncConflictMerger {
     if (size <= _inlineMergeLimit) {
       return Future.value(mergeRecords(base, local, remote));
     }
-    return Isolate.run(() => mergeRecords(base, local, remote));
+    return runApart(() => mergeRecords(base, local, remote));
   }
 
   /// Merges three versions of `calendar.txt`, off the UI isolate when
@@ -400,7 +400,7 @@ final class SyncConflictMerger {
     if (size <= _inlineMergeLimit) {
       return Future.value(mergeCalendar(base, local, remote));
     }
-    return Isolate.run(() => mergeCalendar(base, local, remote));
+    return runApart(() => mergeCalendar(base, local, remote));
   }
 
   /// Whether [path] is one of the library's task files, whose lines are

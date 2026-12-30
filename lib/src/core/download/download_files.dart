@@ -1,8 +1,8 @@
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/download/downloadable.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// What [DownloadFiles.scan] found: finished files and interrupted
@@ -46,7 +46,7 @@ final class DownloadFiles {
     final clock = Stopwatch()..start();
     final dir = await directory();
     final names = {for (final m in catalog) m.id: m.fileName};
-    final scan = await Isolate.run(() => _scan(dir, names));
+    final scan = await runApart(() => _scan(dir, names));
     String list(Map<String, int> sizes) => sizes.isEmpty
         ? 'none'
         : [for (final e in sizes.entries) '${e.key} ${e.value} b'].join(', ');
@@ -62,7 +62,7 @@ final class DownloadFiles {
   Future<int> delete(Downloadable item) async {
     final clock = Stopwatch()..start();
     final path = await pathOf(item);
-    final freed = await Isolate.run(() => _delete(path));
+    final freed = await runApart(() => _delete(path));
     log.info(
       '${item.id} deleted in ${clock.elapsedMilliseconds} ms, '
       'freed $freed b',
@@ -72,7 +72,7 @@ final class DownloadFiles {
 
   /// Deletes the partial download of the file at [target], off the UI
   /// isolate.
-  static Future<void> deletePart(String target) => Isolate.run(() {
+  static Future<void> deletePart(String target) => runApart(() {
     // A download isolate that was just killed may still hold the handle
     // on Windows; the next download or delete removes what this cannot.
     try {

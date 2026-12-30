@@ -10,6 +10,7 @@ import 'dart:isolate';
 import 'package:meta/meta.dart';
 import 'package:niman/src/convert/convert_fence_sources.dart';
 import 'package:niman/src/core/isolate_gauge.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/export/epub_book.dart';
 import 'package:niman/src/export/epub_note_writer.dart';
 import 'package:niman/src/export/epub_web_pictures.dart';
@@ -107,7 +108,7 @@ Future<ExportPayload?> exportPageEpub({
   final Isolate isolate;
   try {
     isolate = await Isolate.spawn(
-      _convertPageEpubEntry,
+      inApart(_convertPageEpubEntry),
       (
         page: page,
         language: language,

@@ -8,10 +8,10 @@
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/core/saved_file.dart';
 import 'package:niman/src/core/theme_transfer.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -56,7 +56,7 @@ Future<String?> pickThemeFileFromDisk() async {
   );
   final path = file?.path;
   if (path == null) return null;
-  return await Isolate.run(() => File(path).readAsStringSync());
+  return await runApart(() => File(path).readAsStringSync());
 }
 
 /// [name] as a file name: the characters a file name cannot hold become

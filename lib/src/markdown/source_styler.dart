@@ -26,12 +26,12 @@
 library;
 
 import 'dart:collection';
-import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/memory_reclaim.dart';
 import 'package:niman/src/core/reclaimable.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/markdown/background_scan.dart';
@@ -109,7 +109,7 @@ final class SourceStyler implements Reclaimable {
       opensBody,
       entries,
       references,
-    ) = await Isolate.run(() {
+    ) = await runApart(() {
       final holdings = _holdingsOf(
         buffer,
         0,

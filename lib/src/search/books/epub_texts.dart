@@ -14,8 +14,8 @@ library;
 import 'dart:async';
 import 'dart:collection';
 import 'dart:io';
-import 'dart:isolate';
 
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/search/books/epub_parts.dart';
 
 /// How many conversions may run at once.
@@ -53,7 +53,7 @@ final class EpubTexts {
   _convert;
 
   static Future<List<BookPartText>> _inIsolate(String abs, String cacheDir) =>
-      Isolate.run(() => readEpubPartsHere(abs, cacheDir).parts);
+      runApart(() => readEpubPartsHere(abs, cacheDir).parts);
 
   // Least recently used first.
   final LinkedHashMap<String, _Entry> _kept = LinkedHashMap();

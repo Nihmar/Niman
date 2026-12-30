@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:path/path.dart' as p;
 
 /// Where the items of a library's `.trash/` came from, by the name they have
@@ -26,7 +26,7 @@ final class TrashManifest {
   /// for each.
   Future<({Map<String, TrashEntry> manifest, Map<String, bool> held})> state() {
     final dir = _dir;
-    return Isolate.run(() => (manifest: _read(dir), held: _held(dir)));
+    return runApart(() => (manifest: _read(dir), held: _held(dir)));
   }
 
   /// Moves what is at [paths] (library-relative) into `.trash/`, each under a
@@ -34,14 +34,14 @@ final class TrashManifest {
   /// they are. All of it in one isolate, with the manifest written once.
   Future<TrashTaken> take(List<String> paths, {bool copy = false}) {
     final root = this.root;
-    return Isolate.run(() => _take(root, paths, copy: copy));
+    return runApart(() => _take(root, paths, copy: copy));
   }
 
   /// Forgets [names].
   Future<void> remove(Iterable<String> names) {
     final gone = names.toList();
     final dir = _dir;
-    return Isolate.run(
+    return runApart(
       () => _change(dir, (manifest) => gone.forEach(manifest.remove)),
     );
   }
@@ -52,7 +52,7 @@ final class TrashManifest {
   /// written once.
   Future<TrashPutBack> putBack(List<String> names) {
     final root = this.root;
-    return Isolate.run(() => _putBack(root, names));
+    return runApart(() => _putBack(root, names));
   }
 
   String get _dir => p.join(root, '.trash');

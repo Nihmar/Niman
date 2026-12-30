@@ -3,8 +3,7 @@
 /// off the UI isolate.
 library;
 
-import 'dart:isolate';
-
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/epub/book_text.dart';
 import 'package:niman/src/markdown/edit/find_matcher.dart';
 import 'package:niman/src/markdown/edit/find_options.dart';
@@ -65,4 +64,4 @@ Future<BookFound> searchBook(
   BookText book,
   String query, {
   FindOptions options = const FindOptions(),
-}) => Isolate.run(() => findInBook(book, query, options: options));
+}) => runApart(() => findInBook(book, query, options: options));

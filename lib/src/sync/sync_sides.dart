@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/sync/reconcile.dart';
@@ -74,7 +74,7 @@ final class SyncSides {
     String root,
     List<String> paths, {
     Hash algorithm = sha256,
-  }) => Isolate.run(() => hashLocalFiles(root, paths, algorithm: algorithm));
+  }) => runApart(() => hashLocalFiles(root, paths, algorithm: algorithm));
 
   /// The sha256 of the server's copy of [path], downloaded and dropped.
   Future<String> remoteSha(SyncTransfers transfers, String path) =>
@@ -233,7 +233,7 @@ final class SyncSides {
   Future<String?> _agreedStateText(String path, String sha) async {
     if (!libraryStateFiles.contains(path)) return null;
     final file = p.join(root, path);
-    return await Isolate.run(() {
+    return await runApart(() {
       try {
         final bytes = File(file).readAsBytesSync();
         if (sha256.convert(bytes).toString() != sha) return null;
