@@ -1,6 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 
+/// Where a library syncs.
+enum SyncBackend {
+  /// A WebDAV server.
+  webdav,
+
+  /// A folder another tool syncs.
+  folder,
+
+  /// A Niman sync server.
+  server,
+}
+
 /// The WebDAV server form of the sync settings (mockups S2–S3): address,
 /// user and password with their hints, "Test" and "Save" side by side,
 /// and the test's result under them.
@@ -20,18 +32,23 @@ final class SyncServerForm extends StatelessWidget {
     required this.onTest,
     required this.onSave,
     required this.resultCard,
-    required this.folderMode,
-    required this.onFolderMode,
+    required this.backend,
+    required this.onBackend,
     required this.onChooseFolder,
+    this.serverForm,
     super.key,
   });
 
-  /// Whether the destination is a folder on this device (#1493) rather than
-  /// a WebDAV server; [url] then holds the folder's path.
-  final bool folderMode;
+  /// The kind of destination; for a folder on this device (#1493) [url]
+  /// holds its path.
+  final SyncBackend backend;
 
-  /// Switches between the two kinds of destination.
-  final ValueChanged<bool> onFolderMode;
+  /// Chooses the kind.
+  final ValueChanged<SyncBackend> onBackend;
+
+  /// The questions of a sync server, which has its own; null where there is
+  /// none to be had.
+  final Widget? serverForm;
 
   /// Opens the folder picker.
   final VoidCallback onChooseFolder;
@@ -106,71 +123,80 @@ final class SyncServerForm extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          child: SegmentedButton<bool>(
+          child: SegmentedButton<SyncBackend>(
             key: const Key('sync-backend'),
             showSelectedIcon: false,
             segments: [
               ButtonSegment(
-                value: false,
+                value: SyncBackend.webdav,
                 label: Text(AppStrings.syncBackendWebdav),
               ),
               ButtonSegment(
-                value: true,
+                value: SyncBackend.folder,
                 label: Text(AppStrings.syncBackendFolder),
               ),
+              if (serverForm != null)
+                ButtonSegment(
+                  value: SyncBackend.server,
+                  label: Text(AppStrings.srvBackend),
+                ),
             ],
-            selected: {folderMode},
-            onSelectionChanged: (choice) => onFolderMode(choice.first),
+            selected: {backend},
+            onSelectionChanged: (choice) => onBackend(choice.first),
           ),
         ),
-        if (folderMode)
-          ..._folderFields(theme)
-        else
-          ..._serverFields(theme, insecure),
-        // Test and Save ride side by side in the form (issue #131):
-        // the bottom full-width Save existed nowhere else, and both
-        // buttons opened greyed with no reason in sight. Test stays
-        // enabled and complains at the field; Save unlocks for the
-        // tested address, next to the result card that says why.
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
-          child: Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  key: const Key('sync-test'),
-                  onPressed: testing ? null : onTest,
-                  icon: testing
-                      ? const SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.network_check),
-                  label: Text(
-                    testing
-                        ? AppStrings.syncTesting
-                        : AppStrings.syncTestAction,
+        if (backend == SyncBackend.server)
+          ?serverForm
+        else ...[
+          if (backend == SyncBackend.folder)
+            ..._folderFields(theme)
+          else
+            ..._serverFields(theme, insecure),
+          // Test and Save ride side by side in the form (issue #131):
+          // the bottom full-width Save existed nowhere else, and both
+          // buttons opened greyed with no reason in sight. Test stays
+          // enabled and complains at the field; Save unlocks for the
+          // tested address, next to the result card that says why.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('sync-test'),
+                    onPressed: testing ? null : onTest,
+                    icon: testing
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.network_check),
+                    label: Text(
+                      testing
+                          ? AppStrings.syncTesting
+                          : AppStrings.syncTestAction,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: FilledButton.icon(
-                  key: const Key('sync-save'),
-                  onPressed: onSave,
-                  icon: saving
-                      ? const SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.save_outlined),
-                  label: Text(AppStrings.actionSave),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton.icon(
+                    key: const Key('sync-save'),
+                    onPressed: onSave,
+                    icon: saving
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.save_outlined),
+                    label: Text(AppStrings.actionSave),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        ?resultCard,
+          ?resultCard,
+        ],
       ],
     );
   }

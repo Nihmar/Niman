@@ -8,6 +8,7 @@ import 'package:niman/src/ui/floating_window.dart';
 import 'package:niman/src/ui/library_picker.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/sync/server/server_connect_form.dart';
 import 'package:niman/src/ui/sync/sync_flow.dart';
 import 'package:niman/src/ui/sync/sync_labels.dart';
 import 'package:niman/src/ui/sync/sync_overview.dart';
@@ -60,9 +61,10 @@ final class _SyncSettingsScreenState extends State<SyncSettingsScreen> {
   final _password = TextEditingController();
   bool _editing = false;
 
-  /// Whether the destination is a folder on this device (#1493): the address
-  /// field then holds its path, and there is no user or password.
-  bool _folderMode = false;
+  /// The kind of destination. For a folder on this device (#1493) the address
+  /// field holds its path, and there is no user or password.
+  SyncBackend _backend = SyncBackend.webdav;
+  bool get _folderMode => _backend == SyncBackend.folder;
   bool _showPassword = false;
   bool _testing = false;
   bool _saving = false;
@@ -161,7 +163,9 @@ final class _SyncSettingsScreenState extends State<SyncSettingsScreen> {
     final destination = _sync.status.destination;
     setState(() {
       _editing = true;
-      _folderMode = isLocalFolderUrl(destination?.url ?? '');
+      _backend = isLocalFolderUrl(destination?.url ?? '')
+          ? SyncBackend.folder
+          : SyncBackend.webdav;
       _url.text = _folderMode
           ? localFolderPath(destination!.url) ?? ''
           : destination?.url ?? '';
@@ -180,12 +184,12 @@ final class _SyncSettingsScreenState extends State<SyncSettingsScreen> {
   String? get _typedPassword =>
       _configured && _password.text.isEmpty ? null : _password.text;
 
-  /// Switches between a WebDAV server and a folder on this device; what was
-  /// tested is not what is shown any more.
-  void _setFolderMode(bool folder) {
-    if (folder == _folderMode) return;
+  /// Switches between the kinds of destination; what was tested is not what
+  /// is shown any more.
+  void _setBackend(SyncBackend backend) {
+    if (backend == _backend) return;
     setState(() {
-      _folderMode = folder;
+      _backend = backend;
       _url.clear();
       _result = null;
       _tested = null;
@@ -389,8 +393,16 @@ final class _SyncSettingsScreenState extends State<SyncSettingsScreen> {
           setState(() => _showPassword = !_showPassword),
       testing: _testing,
       saving: _saving,
-      folderMode: _folderMode,
-      onFolderMode: _setFolderMode,
+      backend: _backend,
+      onBackend: _setBackend,
+      serverForm: switch (_sync.server) {
+        final server? => ServerConnectForm(
+          server: server,
+          libraryName: widget.libraryName,
+          onConnected: _syncNow,
+        ),
+        null => null,
+      },
       onChooseFolder: () => unawaited(_chooseFolder()),
       onTest: _test,
       onSave: _canSave ? _save : null,

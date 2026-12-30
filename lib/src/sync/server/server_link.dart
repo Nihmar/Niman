@@ -97,7 +97,7 @@ final class ServerLink {
 // No letter that looks like a digit, or like another when read aloud.
 const _letters = 'ABCDEFGHJKMNPQRSTVWXYZ0123456789';
 
-/// The recovery code of [seed]: 55 letters and digits, the last few of which
+/// The recovery code of [seed]: 56 letters and digits, the last few of which
 /// tell a slip of the pen.
 String recoveryCode(Uint8List seed) {
   final bytes = [...seed, ...hash.sha256.convert(seed).bytes.take(3)];
@@ -106,7 +106,7 @@ String recoveryCode(Uint8List seed) {
   var value = 0;
   var count = 0;
   void put(int five) {
-    if (count > 0 && count % 5 == 0) out.write('-');
+    if (count > 0 && count % 4 == 0) out.write('-');
     out.write(_letters[five]);
     count++;
   }

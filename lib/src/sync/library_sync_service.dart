@@ -64,6 +64,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
       url: () => _status.destination?.url ?? '',
       onPaths: _changedOnServer,
       connectTo: (url, user) => save(url: url, username: user),
+      settle: syncNow,
     )..addListener(notifyListeners);
   }
 

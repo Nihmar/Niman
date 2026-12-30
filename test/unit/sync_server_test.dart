@@ -347,6 +347,40 @@ void main() {
       expect(bob.files, hasLength(3));
     });
 
+    test('those of the library are in its shared folder', () async {
+      final (a, space) = await first();
+      a.write('Work/a.md', 'one\n');
+      await a.sync();
+      final bob = await guest(a, space, ServerRole.editor);
+      await bob.sync();
+      final service = await a.start();
+      await SyncServerDevice.until(() => service.server.connected);
+      final shared = await service.server.shareFolder('Work');
+      expect(await service.server.sharedAt('Work'), shared);
+      expect((await bob.sync()).summary(), 'nothing to do');
+      bob.write('Work/b.md', 'by Bob\n');
+      expect((await bob.sync()).clean, isTrue);
+      await SyncServerDevice.until(() => a.read('Work/b.md') == 'by Bob\n');
+
+      // Someone new in the library has the folder too, and loses it with it.
+      final carl = await guest(a, space, ServerRole.reader);
+      Future<List<String>> inside() async => [
+        for (final person in (await a.client.info(shared)).people)
+          if (person.automatic) person.role.name,
+      ];
+      while ((await inside()).length < 2) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      await carl.sync();
+      expect(carl.files, ['Work/a.md', 'Work/b.md']);
+      expect(carl.connection.isReadOnly('Work/a.md'), isTrue);
+      await a.client.removePerson(space, carl.account.user);
+      while ((await inside()).length > 1) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      expect(await inside(), ['editor']);
+    });
+
     test('a reader changes nothing, and loses nothing', () async {
       final (a, space) = await first();
       a

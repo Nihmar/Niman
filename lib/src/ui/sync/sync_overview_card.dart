@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/sync/local/local_destination.dart';
 import 'package:niman/src/sync/sync_report.dart';
+import 'package:niman/src/sync/server/server_url.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/spinning_sync_icon.dart';
@@ -35,6 +36,7 @@ final class SyncOverviewCard extends StatelessWidget {
     // A folder on this device (#1493) is shown by its path.
     final shortUrl =
         localFolderPath(destination.url) ??
+        serverPlace(destination.url)?.server.authority ??
         (url == null
             ? destination.url
             : '${url.host}${url.hasPort ? ':${url.port}' : ''}${url.path}');

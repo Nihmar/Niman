@@ -13,6 +13,9 @@ import (
 	"time"
 )
 
+//go:embed join.html
+var joinPage []byte
+
 //go:embed admin.html
 var adminPage []byte
 
@@ -90,6 +93,16 @@ func (a *Admin) routes(mux *http.ServeMux) {
 		h.Set("Referrer-Policy", "no-referrer")
 		h.Set("Cache-Control", "no-store")
 		w.Write(adminPage)
+	})
+	// Where the camera of a phone lands from a link's picture: the link is for
+	// the app, and what comes after its # has not reached this server.
+	mux.HandleFunc("GET /join", func(w http.ResponseWriter, r *http.Request) {
+		h := w.Header()
+		h.Set("Content-Type", "text/html; charset=utf-8")
+		h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'")
+		h.Set("Referrer-Policy", "no-referrer")
+		h.Set("Cache-Control", "no-store")
+		w.Write(joinPage)
 	})
 	handle := func(pattern string, session bool, f func(http.ResponseWriter, *http.Request) (any, error)) {
 		mux.HandleFunc(pattern, func(w http.ResponseWriter, r *http.Request) {

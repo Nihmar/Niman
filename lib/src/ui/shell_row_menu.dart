@@ -50,6 +50,9 @@ const String searchInFolderAction = 'searchfolder';
 /// The action *Make this folder a project* resolves to (#1590).
 const String makeProjectAction = 'makeproject';
 
+/// The value of the entry that shares the row with other people.
+const String shareRowAction = 'share';
+
 /// The action *Read in incognito* resolves to.
 const String readIncognitoAction = 'incognito';
 
@@ -76,6 +79,7 @@ Future<String?> showRowMenuSheet(
   bool offersSelect = false,
   bool offersDeselect = false,
   bool offersProject = false,
+  bool offersShare = false,
   Features features = const Features(),
   Rect? anchor,
 }) {
@@ -93,6 +97,7 @@ Future<String?> showRowMenuSheet(
           offersSelect: offersSelect,
           offersDeselect: offersDeselect,
           offersProject: offersProject,
+          offersShare: offersShare,
           features: features,
         ).indexed) ...[
           if (index > 0) const Divider(height: 1, indent: 16, endIndent: 16),
@@ -127,6 +132,7 @@ Future<String?> showRowMenuAt(
   bool offersSelect = false,
   bool offersDeselect = false,
   bool offersProject = false,
+  bool offersShare = false,
   Features features = const Features(),
 }) {
   return _showEntriesAt(
@@ -140,6 +146,7 @@ Future<String?> showRowMenuAt(
       offersSelect: offersSelect,
       offersDeselect: offersDeselect,
       offersProject: offersProject,
+      offersShare: offersShare,
       features: features,
     ),
   );
@@ -328,6 +335,7 @@ List<List<RowMenuEntry>> rowMenuGroups(
   bool offersSelect = false,
   bool offersDeselect = false,
   bool offersProject = false,
+  bool offersShare = false,
   Features features = const Features(),
 }) {
   final parts = _rowMenuParts(
@@ -372,6 +380,16 @@ List<List<RowMenuEntry>> rowMenuGroups(
           icon: Icons.account_tree_outlined,
           label: AppStrings.projectMakeFolder,
           value: makeProjectAction,
+          destructive: false,
+        ),
+      ],
+    if (offersShare)
+      [
+        (
+          key: const Key('menu-share'),
+          icon: Icons.person_add_alt_outlined,
+          label: AppStrings.srvShareAction,
+          value: shareRowAction,
           destructive: false,
         ),
       ],

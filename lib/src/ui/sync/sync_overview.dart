@@ -6,6 +6,7 @@ import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/sync/server/server_overview.dart';
 import 'package:niman/src/ui/sync/sync_labels.dart';
 import 'package:niman/src/ui/sync/sync_overview_card.dart';
 
@@ -129,33 +130,37 @@ final class SyncOverview extends StatelessWidget {
             ),
           ),
         SettingsSection(AppStrings.syncSectionServer),
-        HighlightRow(
-          key: SettingsKeys.syncServer,
-          child: SettingsValueRow(
-            title: AppStrings.syncServerRow,
-            subtitle: [
-              if (destination.username.isNotEmpty) destination.username,
-              if (caps != null && syncIsCompatibleMode(caps))
-                AppStrings.syncModeCompatible
-              else if (caps != null)
-                AppStrings.syncModeFull,
-            ].join(' · '),
-            waiting: busy,
-            onTap: onEditServer,
+        if (sync.server case final server? when server.active)
+          ServerOverview(server: server, onLeft: onDisconnect)
+        else ...[
+          HighlightRow(
+            key: SettingsKeys.syncServer,
+            child: SettingsValueRow(
+              title: AppStrings.syncServerRow,
+              subtitle: [
+                if (destination.username.isNotEmpty) destination.username,
+                if (caps != null && syncIsCompatibleMode(caps))
+                  AppStrings.syncModeCompatible
+                else if (caps != null)
+                  AppStrings.syncModeFull,
+              ].join(' · '),
+              waiting: busy,
+              onTap: onEditServer,
+            ),
           ),
-        ),
-        HighlightRow(
-          key: SettingsKeys.syncRetest,
-          child: SettingsActionRow(
-            waiting: busy,
-            busy: testing,
-            title: AppStrings.syncRetestTitle,
-            description: caps == null
-                ? null
-                : AppStrings.syncProbedAgo(historyWhen(caps.probedAt, now)),
-            onTap: onRetest,
+          HighlightRow(
+            key: SettingsKeys.syncRetest,
+            child: SettingsActionRow(
+              waiting: busy,
+              busy: testing,
+              title: AppStrings.syncRetestTitle,
+              description: caps == null
+                  ? null
+                  : AppStrings.syncProbedAgo(historyWhen(caps.probedAt, now)),
+              onTap: onRetest,
+            ),
           ),
-        ),
+        ],
         // The one certificate this destination may present, and the way
         // back out of trusting it (#454).
         if (destination.trustedCertFingerprint case final fingerprint?)

@@ -124,6 +124,8 @@ dependencies:
   # bundled on Android, Linux and Windows through Dart build hooks, as
   # sqlite3 is below — the first build on a machine needs network.
   pdfrx: ^2.6.5
+  # The link to a sync server as a picture a phone's camera reads.
+  qr: ^4.0.1
   record: ^7.1.1
 
   # State management (app-wide).

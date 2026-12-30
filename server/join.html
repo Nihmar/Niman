@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A link for Niman</title>
+<style>
+:root { color-scheme: light dark; font: 1rem/1.5 system-ui, sans-serif; }
+body { max-width: 28rem; margin: 12vh auto; padding: 0 1.25rem; }
+button { font: inherit; padding: .7rem 1.2rem; }
+code { display: block; margin: 1.25rem 0; overflow-wrap: anywhere; user-select: all; }
+</style>
+<h1>A link for Niman</h1>
+<p>Open Niman on this device, go to Sync, choose <b>Niman server</b>, and paste this link there.</p>
+<p><button id="copy">Copy the link</button></p>
+<code id="link"></code>
+<p>It works once. Do not send it to anyone it is not for.</p>
+<script>
+const link = document.getElementById('link'), copy = document.getElementById('copy');
+link.textContent = location.href;
+copy.onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); copy.textContent = 'Copied'; }
+  // Without https a page may not write there: the link is selected to copy by hand.
+  catch { getSelection().selectAllChildren(link); copy.textContent = 'Selected: copy it'; }
+};
+</script>
+</html>

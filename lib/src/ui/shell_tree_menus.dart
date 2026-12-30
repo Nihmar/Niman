@@ -20,6 +20,7 @@ import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/shell_projects.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/shell_row_menu.dart';
+import 'package:niman/src/ui/shell_share.dart';
 import 'package:niman/src/ui/tree_selection_flow.dart';
 
 /// The menus over the Files pane, run through the shell's row actions.
@@ -81,6 +82,12 @@ final class ShellTreeMenus {
 
   /// The tree's right-click menus, which one opened and when: a row's and
   /// the background's were both seen on one click (0.0.9 test round).
+  /// Sharing a row, in a library on a sync server.
+  late final ShellShare _share = ShellShare(
+    controller: rows.controller,
+    saveOpen: rows.saveOpen,
+  );
+
   static const AppLogger _treeMenuLog = AppLogger(name: 'tree.menu');
 
   /// Long-press context menu on a tree row (T-UI-05): the note actions,
@@ -106,6 +113,7 @@ final class ShellTreeMenus {
       offersSelect: markable,
       offersDeselect: deselects,
       offersProject: projects?.canBecome(note) ?? false,
+      offersShare: _share.offers(note),
       features: features(),
       anchor: anchor,
     );
@@ -136,6 +144,7 @@ final class ShellTreeMenus {
       offersSelect: markable,
       offersDeselect: deselects,
       offersProject: projects?.canBecome(note) ?? false,
+      offersShare: _share.offers(note),
       features: features(),
     );
     _treeMenuLog.debug('row menu closed: "${note.path}" -> $action');
@@ -160,6 +169,10 @@ final class ShellTreeMenus {
   }) async {
     if (action == searchInFolderAction) {
       searchInFolder?.call(note.path);
+      return;
+    }
+    if (action == shareRowAction) {
+      await _share.run(context, note);
       return;
     }
     if (action == makeProjectAction) {

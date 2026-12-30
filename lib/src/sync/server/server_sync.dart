@@ -29,6 +29,7 @@ final class ServerSync extends ChangeNotifier {
     required this.url,
     required this.onPaths,
     required this.connectTo,
+    required this.settle,
   }) {
     _hearing = host.events.listen(_heard);
   }
@@ -47,6 +48,9 @@ final class ServerSync extends ChangeNotifier {
 
   /// Makes [ServerSync.place] of the library: its address, and the user.
   final Future<void> Function(String url, String user) connectTo;
+
+  /// Syncs what waits, before something is shared.
+  final Future<void> Function() settle;
 
   late final StreamSubscription<ServerEvent> _hearing;
   final StreamController<Map<String, Object?>> _live =

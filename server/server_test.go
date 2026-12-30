@@ -731,6 +731,18 @@ func TestPage(t *testing.T) {
 // The examples both sides read. They are written by the app's test
 // (test/unit/sync_server_format_test.dart); a change that breaks this one
 // breaks every library already encrypted.
+func TestJoinPage(t *testing.T) {
+	r := newRig(t)
+	res, err := http.Get(r.web.URL + "/join")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != 200 || res.Header.Get("Referrer-Policy") != "no-referrer" {
+		t.Fatal(res.Status, res.Header)
+	}
+}
+
 func TestFormat(t *testing.T) {
 	data, err := os.ReadFile("testdata/format.json")
 	var f struct {

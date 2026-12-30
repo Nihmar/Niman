@@ -95,7 +95,11 @@ async function load() {
 $('login').onsubmit = async e => { e.preventDefault(); $('wrong').textContent = ''; try { await call('POST', 'login', { code: $('code').value }); $('code').value = ''; load(); } catch (e) { $('wrong').textContent = e.status === 429 ? 'Too many tries: wait a minute.' : 'This code is not good, or no longer.'; } };
 $('settings').onsubmit = async e => { e.preventDefault(); try { await call('POST', 'settings', Object.fromEntries(new FormData(e.target))); $('saved').textContent = 'Saved'; } catch { $('saved').textContent = 'Not saved'; } setTimeout(() => $('saved').textContent = '', 3000); };
 $('now').onclick = async () => { await call('POST', 'backup'); setTimeout(load, 500); };
-load(); setInterval(() => $('page').hidden || load(), 10000);
+// The app opens the page with a code after the #, which the browser keeps to
+// itself: it is used at once and taken off the address.
+const given = location.hash.slice(1);
+if (given) { history.replaceState(null, '', '/'); call('POST', 'login', { code: given }).then(load, load); } else load();
+setInterval(() => $('page').hidden || load(), 10000);
 </script>
 </body>
 </html>
