@@ -219,7 +219,9 @@ final class IndexContentStore {
   /// frontmatter recorded against a file that is not a note.
   ///
   /// Answers whether either wrote. Paged, so repairing a library never
-  /// holds it in memory (#302); a full scan calls this once, at its end.
+  /// holds it in memory (#302). A full scan that finds them owed calls this
+  /// once, at its end, and nothing else does: it reads every row, and a sync
+  /// that brought 100,000 notes spent most of its time doing it for each.
   Future<bool> repairDerivedRows() async {
     final stems = await _repairMissingFileStems();
     final stray = await _clearNonNoteFrontmatter();
@@ -304,7 +306,6 @@ final class IndexContentStore {
   Future<bool> applyContent(
     Map<String, NoteContent> contents, {
     required Set<String> paired,
-    bool repair = true,
     void Function(QueuedLink link)? pendingLink,
   }) async {
     // Notes only. FTS, tags, links and frontmatter fields are all derived
@@ -327,14 +328,6 @@ final class IndexContentStore {
       }
     }
 
-    // One-time repairs, before the early return: an index built before
-    // files gained stems (embeds — `![[foo.png]]` by bare name) has every
-    // FTS row but no attachment stems, so an unchanged rescan must still
-    // write the missing ones. Sitting after the `items.isEmpty` return it
-    // never ran — content rows were complete, nothing else was rewritten
-    // (T-M3-09 device report: `![[…]]` images stayed placeholders).
-    // A directory-at-a-time scan asks for them once, not per directory.
-    if (repair) await repairDerivedRows();
     if (items.isEmpty && moved.isEmpty) return false;
     // The rows were read before the write: what the tree draws now.
     final drawn = items.any((item) => _drawsDifferently(item.$1, item.$2));

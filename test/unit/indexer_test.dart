@@ -402,6 +402,27 @@ void main() {
     expect(heard.single.$2, contains(docs.id));
   });
 
+  // Looking for rows to repair reads the whole index: done for each file a
+  // sync brings, it made the first download of a large library take hours.
+  test('a save repairs no other row, and a scan does', () async {
+    File(p.join(root.path, 'photo.png')).writeAsStringSync('png');
+    final note = File(p.join(root.path, 'note1.md'));
+    await indexer.fullScan(root.path);
+    Future<int> stems() async => (await db.select(db.noteStems).get())
+        .where((s) => s.source == 'file')
+        .length;
+    final all = await stems();
+    await db.customStatement(
+      "DELETE FROM note_stems WHERE source = 'file' AND note_id = "
+      "(SELECT id FROM notes WHERE path = 'photo.png')",
+    );
+    note.writeAsStringSync('changed');
+    await indexer.applyEvents(root.path, [note.path]);
+    expect(await stems(), all - 1);
+    await indexer.fullScan(root.path);
+    expect(await stems(), all);
+  });
+
   // #1132: the tree read 1 pinned note between two reads of 2 while a
   // pinned note was saved. That one was an edit — a line typed into the
   // frontmatter broke its YAML for a save — but a save that keeps the pin

@@ -124,7 +124,6 @@ final class LatePairing {
       await _store.applyContent(
         contents,
         paired: const {},
-        repair: false,
         pendingLink: pending.add,
       );
       await _links.defer(pending);

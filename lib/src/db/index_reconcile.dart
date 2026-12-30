@@ -412,7 +412,6 @@ final class IndexReconciler {
       await _store.applyContent(
         read.contents,
         paired: paired,
-        repair: false,
         pendingLink: pending.add,
       );
     }
