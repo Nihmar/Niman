@@ -555,6 +555,32 @@ final class SerbianStrings extends Strings {
   String get epubFontMono => 'Моноспејс';
   @override
   String get epubTextSizeTitle => 'Величина текста';
+  @override
+  String get epubTabText => 'Текст';
+  @override
+  String get epubTabParagraphs => 'Пасуси';
+  @override
+  String get epubTabPage => 'Страница';
+  @override
+  String get epubLetterSpacingTitle => 'Размак између слова';
+  @override
+  String get epubWordSpacingTitle => 'Размак између речи';
+  @override
+  String get epubLineSpacingTitle => 'Проред';
+  @override
+  String get epubParagraphSpacingTitle => 'Размак између пасуса';
+  @override
+  String get epubMarginTitle => 'Маргине';
+  @override
+  String get epubColumnAsNotes => 'Као белешке';
+  @override
+  String get epubJustifyTitle => 'Обострано поравнање';
+  @override
+  String get epubSpacingNone => 'Нема';
+  @override
+  String get epubResetTab => 'Врати ову картицу на подразумевано';
+  @override
+  String get epubColumnFull => 'Текст већ испуњава екран';
 
   // Books: reading progress (#1275).
   @override

@@ -557,6 +557,32 @@ final class DanishStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Tekststørrelse';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => 'Afsnit';
+  @override
+  String get epubTabPage => 'Side';
+  @override
+  String get epubLetterSpacingTitle => 'Afstand mellem bogstaver';
+  @override
+  String get epubWordSpacingTitle => 'Afstand mellem ord';
+  @override
+  String get epubLineSpacingTitle => 'Linjeafstand';
+  @override
+  String get epubParagraphSpacingTitle => 'Afstand mellem afsnit';
+  @override
+  String get epubMarginTitle => 'Margener';
+  @override
+  String get epubColumnAsNotes => 'Som noterne';
+  @override
+  String get epubJustifyTitle => 'Lige margener';
+  @override
+  String get epubSpacingNone => 'Ingen';
+  @override
+  String get epubResetTab => 'Nulstil denne fane';
+  @override
+  String get epubColumnFull => 'Teksten fylder allerede skærmen';
 
   // Books: reading progress (#1275).
   @override

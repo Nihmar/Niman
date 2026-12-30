@@ -573,6 +573,32 @@ final class FrenchStrings extends Strings {
   String get epubFontMono => 'Chasse fixe';
   @override
   String get epubTextSizeTitle => 'Taille du texte';
+  @override
+  String get epubTabText => 'Texte';
+  @override
+  String get epubTabParagraphs => 'Paragraphes';
+  @override
+  String get epubTabPage => 'Page';
+  @override
+  String get epubLetterSpacingTitle => 'Espace entre les lettres';
+  @override
+  String get epubWordSpacingTitle => 'Espace entre les mots';
+  @override
+  String get epubLineSpacingTitle => 'Interligne';
+  @override
+  String get epubParagraphSpacingTitle => 'Espace entre les paragraphes';
+  @override
+  String get epubMarginTitle => 'Marges';
+  @override
+  String get epubColumnAsNotes => 'Comme les notes';
+  @override
+  String get epubJustifyTitle => 'Texte justifié';
+  @override
+  String get epubSpacingNone => 'Aucun';
+  @override
+  String get epubResetTab => 'Réinitialiser cet onglet';
+  @override
+  String get epubColumnFull => 'Le texte remplit déjà l’écran';
 
   // Books: reading progress (#1275).
   @override

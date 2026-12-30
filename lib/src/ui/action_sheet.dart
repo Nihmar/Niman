@@ -22,6 +22,9 @@ import 'package:niman/src/ui/pointer_menu.dart';
 /// not fit — and bounded at [maxHeightFraction] of the screen so the note
 /// behind it stays visible and a long list scrolls inside the sheet.
 ///
+/// Without a [scrim] the page behind the phone's sheet keeps its colours: for
+/// a sheet that changes how that page looks.
+///
 /// [menuMaxWidth] caps the pop-up's width: a panel of its own — the sync
 /// status, the todo filter — takes more room than a list of verbs.
 Future<T?> showActionSheet<T>(
@@ -30,6 +33,7 @@ Future<T?> showActionSheet<T>(
   String? title,
   Key? sheetKey,
   double maxHeightFraction = 0.7,
+  bool scrim = true,
   Rect? anchor,
   double menuMaxWidth = 400,
   bool anchored = false,
@@ -47,6 +51,9 @@ Future<T?> showActionSheet<T>(
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
+    barrierColor: scrim ? null : Colors.transparent,
+    // Nothing dims the page behind: the sheet's own shadow tells them apart.
+    elevation: scrim ? null : 8,
     builder: (context) => SafeArea(
       key: sheetKey,
       child: ConstrainedBox(

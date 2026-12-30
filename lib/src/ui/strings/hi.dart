@@ -537,6 +537,32 @@ final class HindiStrings extends Strings {
   String get epubFontMono => 'मोनोस्पेस';
   @override
   String get epubTextSizeTitle => 'टेक्स्ट का आकार';
+  @override
+  String get epubTabText => 'पाठ';
+  @override
+  String get epubTabParagraphs => 'अनुच्छेद';
+  @override
+  String get epubTabPage => 'पृष्ठ';
+  @override
+  String get epubLetterSpacingTitle => 'अक्षरों के बीच की जगह';
+  @override
+  String get epubWordSpacingTitle => 'शब्दों के बीच की जगह';
+  @override
+  String get epubLineSpacingTitle => 'पंक्तियों के बीच की जगह';
+  @override
+  String get epubParagraphSpacingTitle => 'अनुच्छेदों के बीच की जगह';
+  @override
+  String get epubMarginTitle => 'हाशिये';
+  @override
+  String get epubColumnAsNotes => 'नोट्स जैसा';
+  @override
+  String get epubJustifyTitle => 'दोनों ओर संरेखित पाठ';
+  @override
+  String get epubSpacingNone => 'कोई नहीं';
+  @override
+  String get epubResetTab => 'यह टैब रीसेट करें';
+  @override
+  String get epubColumnFull => 'पाठ पहले से पूरी स्क्रीन पर है';
 
   // Books: reading progress (#1275).
   @override

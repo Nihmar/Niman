@@ -557,6 +557,32 @@ final class HungarianStrings extends Strings {
   String get epubFontMono => 'Fix szélességű';
   @override
   String get epubTextSizeTitle => 'Szövegméret';
+  @override
+  String get epubTabText => 'Szöveg';
+  @override
+  String get epubTabParagraphs => 'Bekezdések';
+  @override
+  String get epubTabPage => 'Oldal';
+  @override
+  String get epubLetterSpacingTitle => 'Betűköz';
+  @override
+  String get epubWordSpacingTitle => 'Szóköz mérete';
+  @override
+  String get epubLineSpacingTitle => 'Sorköz';
+  @override
+  String get epubParagraphSpacingTitle => 'Bekezdések közötti hely';
+  @override
+  String get epubMarginTitle => 'Margók';
+  @override
+  String get epubColumnAsNotes => 'Mint a jegyzeteké';
+  @override
+  String get epubJustifyTitle => 'Sorkizárt szöveg';
+  @override
+  String get epubSpacingNone => 'Nincs';
+  @override
+  String get epubResetTab => 'A lap visszaállítása';
+  @override
+  String get epubColumnFull => 'A szöveg már kitölti a képernyőt';
 
   // Books: reading progress (#1275).
   @override

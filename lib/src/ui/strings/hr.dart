@@ -554,6 +554,32 @@ final class CroatianStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Veličina teksta';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => 'Odlomci';
+  @override
+  String get epubTabPage => 'Stranica';
+  @override
+  String get epubLetterSpacingTitle => 'Razmak između slova';
+  @override
+  String get epubWordSpacingTitle => 'Razmak između riječi';
+  @override
+  String get epubLineSpacingTitle => 'Prored';
+  @override
+  String get epubParagraphSpacingTitle => 'Razmak između odlomaka';
+  @override
+  String get epubMarginTitle => 'Margine';
+  @override
+  String get epubColumnAsNotes => 'Kao bilješke';
+  @override
+  String get epubJustifyTitle => 'Obostrano poravnanje';
+  @override
+  String get epubSpacingNone => 'Nema';
+  @override
+  String get epubResetTab => 'Vrati ovu karticu na zadano';
+  @override
+  String get epubColumnFull => 'Tekst već ispunjava zaslon';
 
   // Books: reading progress (#1275).
   @override

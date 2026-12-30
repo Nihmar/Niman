@@ -561,6 +561,32 @@ final class CatalanStrings extends Strings {
   String get epubFontMono => 'Monoespaiat';
   @override
   String get epubTextSizeTitle => 'Mida del text';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Paràgrafs';
+  @override
+  String get epubTabPage => 'Pàgina';
+  @override
+  String get epubLetterSpacingTitle => 'Espai entre lletres';
+  @override
+  String get epubWordSpacingTitle => 'Espai entre paraules';
+  @override
+  String get epubLineSpacingTitle => 'Interlineat';
+  @override
+  String get epubParagraphSpacingTitle => 'Espai entre paràgrafs';
+  @override
+  String get epubMarginTitle => 'Marges';
+  @override
+  String get epubColumnAsNotes => 'Com les notes';
+  @override
+  String get epubJustifyTitle => 'Text justificat';
+  @override
+  String get epubSpacingNone => 'Cap';
+  @override
+  String get epubResetTab => 'Restableix aquesta pestanya';
+  @override
+  String get epubColumnFull => 'El text ja omple la pantalla';
 
   // Books: reading progress (#1275).
   @override

@@ -505,6 +505,32 @@ final class JapaneseStrings extends Strings {
   String get epubFontMono => '等幅';
   @override
   String get epubTextSizeTitle => '文字サイズ';
+  @override
+  String get epubTabText => '文字';
+  @override
+  String get epubTabParagraphs => '段落';
+  @override
+  String get epubTabPage => 'ページ';
+  @override
+  String get epubLetterSpacingTitle => '文字の間隔';
+  @override
+  String get epubWordSpacingTitle => '単語の間隔';
+  @override
+  String get epubLineSpacingTitle => '行間';
+  @override
+  String get epubParagraphSpacingTitle => '段落の間隔';
+  @override
+  String get epubMarginTitle => '余白';
+  @override
+  String get epubColumnAsNotes => 'ノートと同じ';
+  @override
+  String get epubJustifyTitle => '両端揃え';
+  @override
+  String get epubSpacingNone => 'なし';
+  @override
+  String get epubResetTab => 'このタブをリセット';
+  @override
+  String get epubColumnFull => '文字はすでに画面いっぱいです';
 
   // Books: reading progress (#1275).
   @override

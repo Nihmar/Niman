@@ -555,6 +555,32 @@ final class NorwegianStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Tekststørrelse';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => 'Avsnitt';
+  @override
+  String get epubTabPage => 'Side';
+  @override
+  String get epubLetterSpacingTitle => 'Avstand mellom bokstaver';
+  @override
+  String get epubWordSpacingTitle => 'Avstand mellom ord';
+  @override
+  String get epubLineSpacingTitle => 'Linjeavstand';
+  @override
+  String get epubParagraphSpacingTitle => 'Avstand mellom avsnitt';
+  @override
+  String get epubMarginTitle => 'Marger';
+  @override
+  String get epubColumnAsNotes => 'Som notatene';
+  @override
+  String get epubJustifyTitle => 'Blokkjustert tekst';
+  @override
+  String get epubSpacingNone => 'Ingen';
+  @override
+  String get epubResetTab => 'Tilbakestill denne fanen';
+  @override
+  String get epubColumnFull => 'Teksten fyller allerede skjermen';
 
   // Books: reading progress (#1275).
   @override

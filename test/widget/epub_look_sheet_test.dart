@@ -9,7 +9,9 @@ import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
+import 'package:niman/src/epub/epub_spacing.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
+import 'package:niman/src/ui/epub_look_tab.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/pointer_menu_scope.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -22,8 +24,13 @@ void main() {
   setUp(() => session = FakeLibrarySession());
   tearDown(EpubLooks.reset);
 
-  Future<void> open(WidgetTester tester, {ThemeData? theme}) async {
-    tester.view.physicalSize = const Size(900, 900);
+  Future<void> open(
+    WidgetTester tester, {
+    ThemeData? theme,
+    EpubLookTab tab = EpubLookTab.text,
+    Size size = const Size(900, 900),
+  }) async {
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -43,6 +50,8 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('epub-look-sheet')), findsOneWidget);
+    await tester.tap(find.byKey(Key('epub-look-tab-${tab.name}')));
+    await tester.pumpAndSettle();
   }
 
   Future<void> pick(WidgetTester tester, Key dropdown, String label) async {
@@ -63,7 +72,7 @@ void main() {
   testWidgets('a theme and a brightness picked are kept and shown', (
     tester,
   ) async {
-    await open(tester);
+    await open(tester, tab: EpubLookTab.theme);
     await pick(
       tester,
       const Key('epub-look-theme'),
@@ -116,7 +125,7 @@ void main() {
   testWidgets('the clock and the battery are picked on the book (#1414)', (
     tester,
   ) async {
-    await open(tester);
+    await open(tester, tab: EpubLookTab.theme);
     await tester.ensureVisible(find.byKey(const Key('epub-look-clock')));
     await tester.tap(find.byKey(const Key('epub-look-clock')));
     await tester.pumpAndSettle();
@@ -135,12 +144,133 @@ void main() {
     expect((await session.epubLook).showBattery, isTrue);
   });
 
+  testWidgets('a measure shows as it moves, and is kept let go', (
+    tester,
+  ) async {
+    await open(tester, tab: EpubLookTab.paragraphs);
+    double lines(EpubLook look) => look.spacing.of(EpubMeasure.lines);
+    final slider = find.byKey(const Key('epub-look-lines'));
+    final gesture = await tester.startGesture(tester.getCenter(slider));
+    await gesture.moveBy(Offset(tester.getSize(slider).width / 4, 0));
+    await tester.pump();
+    final moving = lines(EpubLooks.look);
+    expect(moving, greaterThan(1.7));
+    expect(lines(await session.epubLook), 1.5, reason: 'not kept yet');
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(lines(await session.epubLook), moving);
+  });
+
+  testWidgets('a tab goes back to its defaults, the others as they were', (
+    tester,
+  ) async {
+    await open(tester, tab: EpubLookTab.paragraphs);
+    final reset = find.byKey(const Key('epub-look-reset-paragraphs'));
+    TextButton button() => tester.widget(reset);
+    expect(button().onPressed, isNull, reason: 'nothing to put back');
+
+    await session.setEpubLook(
+      EpubLook(
+        font: EpubFont.serif,
+        spacing: const EpubSpacing()
+            .withMeasure(EpubMeasure.margin, 48)
+            .withMeasure(EpubMeasure.lines, 2),
+      ),
+    );
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    await open(tester, tab: EpubLookTab.paragraphs);
+    await tester.tap(find.byKey(const Key('epub-look-justify')));
+    await tester.pumpAndSettle();
+    expect((await session.epubLook).spacing.isOn(EpubToggle.justify), isTrue);
+    await tester.ensureVisible(reset);
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    expect(
+      await session.epubLook,
+      EpubLook(
+        font: EpubFont.serif,
+        spacing: const EpubSpacing().withMeasure(EpubMeasure.margin, 48),
+      ),
+    );
+    expect(button().onPressed, isNull);
+  });
+
+  test('every tab goes back to a fresh look, all of them together', () {
+    var look = const EpubLook(
+      theme: 'gruvbox',
+      brightness: AppBrightness.night,
+      font: EpubFont.mono,
+      textScale: 2,
+      showClock: true,
+      showBattery: true,
+    );
+    var spacing = const EpubSpacing();
+    for (final measure in EpubMeasure.values) {
+      spacing = spacing.withMeasure(measure, measure.max);
+    }
+    for (final toggle in EpubToggle.values) {
+      spacing = spacing.withToggle(toggle, on: !toggle.standard);
+    }
+    look = look.copyWith(spacing: spacing);
+    for (final tab in EpubLookTab.values) {
+      expect(tab.reset(look), isNot(look), reason: '$tab');
+      look = tab.reset(look);
+    }
+    expect(look, const EpubLook(), reason: 'no setting is in no tab');
+  });
+
+  testWidgets('the column follows the notes until it is set apart', (
+    tester,
+  ) async {
+    await open(tester, tab: EpubLookTab.page);
+    final slider = find.byKey(const Key('epub-look-column'));
+    Slider shown() => tester.widget(slider);
+    expect(find.text(AppStrings.epubColumnAsNotes), findsOneWidget);
+    expect(shown().value, defaultNoteColumnWidth);
+
+    shown().onChangeEnd!(840);
+    await tester.pumpAndSettle();
+    expect((await session.epubLook).spacing[EpubMeasure.column], 840);
+    expect(find.text('840 px'), findsOneWidget);
+
+    shown().onChangeEnd!(defaultNoteColumnWidth);
+    await tester.pumpAndSettle();
+    expect((await session.epubLook).spacing[EpubMeasure.column], isNull);
+  });
+
+  testWidgets('on a phone, the sheet leaves half the book in sight', (
+    tester,
+  ) async {
+    await open(tester, tab: EpubLookTab.page, size: const Size(390, 844));
+    final sheet = find.byKey(const Key('epub-look-sheet'));
+    expect(tester.getTopLeft(sheet).dy, greaterThan(844 * 0.4));
+    final barriers = tester.widgetList<ModalBarrier>(find.byType(ModalBarrier));
+    expect(barriers.last.color?.a ?? 0, 0, reason: 'nothing dims it');
+    // The text is as wide as the phone: there is no column to set.
+    expect(
+      tester
+          .widget<Slider>(find.byKey(const Key('epub-look-column')))
+          .onChanged,
+      isNull,
+    );
+    expect(find.text(AppStrings.epubColumnFull), findsOneWidget);
+    // No tab is taller or shorter than another.
+    final height = tester.getSize(sheet).height;
+    for (final tab in EpubLookTab.values) {
+      await tester.ensureVisible(find.byKey(Key('epub-look-tab-${tab.name}')));
+      await tester.tap(find.byKey(Key('epub-look-tab-${tab.name}')));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(sheet).height, height);
+    }
+  });
+
   testWidgets("a custom theme gone since it was picked reads as the app's", (
     tester,
   ) async {
     await session.setEpubLook(const EpubLook(theme: 'custom:gone'));
     expect(EpubLooks.theme, isNull);
-    await open(tester);
+    await open(tester, tab: EpubLookTab.theme);
     expect(find.text(AppStrings.epubSameAsApp), findsNWidgets(2));
   });
 
@@ -148,7 +278,7 @@ void main() {
     final rows = find.byWidgetPredicate((w) => w is PopupMenuItem<int>);
 
     Future<void> openMenu(WidgetTester tester, ThemeData theme) async {
-      await open(tester, theme: theme);
+      await open(tester, theme: theme, tab: EpubLookTab.theme);
       await tester.tap(find.byKey(const Key('epub-look-theme')));
       await tester.pumpAndSettle();
       expect(rows, findsNWidgets(AppPalette.values.length + 1));

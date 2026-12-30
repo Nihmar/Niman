@@ -568,6 +568,32 @@ final class GermanStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Textgröße';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Absätze';
+  @override
+  String get epubTabPage => 'Seite';
+  @override
+  String get epubLetterSpacingTitle => 'Abstand zwischen Buchstaben';
+  @override
+  String get epubWordSpacingTitle => 'Abstand zwischen Wörtern';
+  @override
+  String get epubLineSpacingTitle => 'Zeilenabstand';
+  @override
+  String get epubParagraphSpacingTitle => 'Abstand zwischen Absätzen';
+  @override
+  String get epubMarginTitle => 'Ränder';
+  @override
+  String get epubColumnAsNotes => 'Wie die Notizen';
+  @override
+  String get epubJustifyTitle => 'Blocksatz';
+  @override
+  String get epubSpacingNone => 'Keiner';
+  @override
+  String get epubResetTab => 'Diesen Tab zurücksetzen';
+  @override
+  String get epubColumnFull => 'Der Text füllt den Bildschirm bereits';
 
   // Books: reading progress (#1275).
   @override

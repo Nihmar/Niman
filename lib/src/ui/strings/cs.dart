@@ -553,6 +553,32 @@ final class CzechStrings extends Strings {
   String get epubFontMono => 'Neproporcionální';
   @override
   String get epubTextSizeTitle => 'Velikost textu';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Odstavce';
+  @override
+  String get epubTabPage => 'Stránka';
+  @override
+  String get epubLetterSpacingTitle => 'Mezery mezi písmeny';
+  @override
+  String get epubWordSpacingTitle => 'Mezery mezi slovy';
+  @override
+  String get epubLineSpacingTitle => 'Řádkování';
+  @override
+  String get epubParagraphSpacingTitle => 'Mezery mezi odstavci';
+  @override
+  String get epubMarginTitle => 'Okraje';
+  @override
+  String get epubColumnAsNotes => 'Jako poznámky';
+  @override
+  String get epubJustifyTitle => 'Zarovnání do bloku';
+  @override
+  String get epubSpacingNone => 'Žádné';
+  @override
+  String get epubResetTab => 'Obnovit tuto kartu';
+  @override
+  String get epubColumnFull => 'Text už vyplňuje obrazovku';
 
   // Books: reading progress (#1275).
   @override

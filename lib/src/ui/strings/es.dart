@@ -567,6 +567,32 @@ final class SpanishStrings extends Strings {
   String get epubFontMono => 'Monoespaciada';
   @override
   String get epubTextSizeTitle => 'Tamaño del texto';
+  @override
+  String get epubTabText => 'Texto';
+  @override
+  String get epubTabParagraphs => 'Párrafos';
+  @override
+  String get epubTabPage => 'Página';
+  @override
+  String get epubLetterSpacingTitle => 'Espacio entre letras';
+  @override
+  String get epubWordSpacingTitle => 'Espacio entre palabras';
+  @override
+  String get epubLineSpacingTitle => 'Interlineado';
+  @override
+  String get epubParagraphSpacingTitle => 'Espacio entre párrafos';
+  @override
+  String get epubMarginTitle => 'Márgenes';
+  @override
+  String get epubColumnAsNotes => 'Como las notas';
+  @override
+  String get epubJustifyTitle => 'Texto justificado';
+  @override
+  String get epubSpacingNone => 'Ninguno';
+  @override
+  String get epubResetTab => 'Restablecer esta pestaña';
+  @override
+  String get epubColumnFull => 'El texto ya llena la pantalla';
 
   // Books: reading progress (#1275).
   @override

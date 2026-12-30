@@ -553,6 +553,32 @@ final class LithuanianStrings extends Strings {
   String get epubFontMono => 'Lygiaplotis';
   @override
   String get epubTextSizeTitle => 'Teksto dydis';
+  @override
+  String get epubTabText => 'Tekstas';
+  @override
+  String get epubTabParagraphs => 'Pastraipos';
+  @override
+  String get epubTabPage => 'Puslapis';
+  @override
+  String get epubLetterSpacingTitle => 'Tarpas tarp raidžių';
+  @override
+  String get epubWordSpacingTitle => 'Tarpas tarp žodžių';
+  @override
+  String get epubLineSpacingTitle => 'Tarpas tarp eilučių';
+  @override
+  String get epubParagraphSpacingTitle => 'Tarpas tarp pastraipų';
+  @override
+  String get epubMarginTitle => 'Paraštės';
+  @override
+  String get epubColumnAsNotes => 'Kaip užrašų';
+  @override
+  String get epubJustifyTitle => 'Abipusė lygiuotė';
+  @override
+  String get epubSpacingNone => 'Nėra';
+  @override
+  String get epubResetTab => 'Atkurti šią kortelę';
+  @override
+  String get epubColumnFull => 'Tekstas jau užpildo ekraną';
 
   // Books: reading progress (#1275).
   @override

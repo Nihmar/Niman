@@ -562,6 +562,32 @@ final class GalicianStrings extends Strings {
   String get epubFontMono => 'Monoespazada';
   @override
   String get epubTextSizeTitle => 'Tamaño do texto';
+  @override
+  String get epubTabText => 'Texto';
+  @override
+  String get epubTabParagraphs => 'Parágrafos';
+  @override
+  String get epubTabPage => 'Páxina';
+  @override
+  String get epubLetterSpacingTitle => 'Espazo entre letras';
+  @override
+  String get epubWordSpacingTitle => 'Espazo entre palabras';
+  @override
+  String get epubLineSpacingTitle => 'Interliñado';
+  @override
+  String get epubParagraphSpacingTitle => 'Espazo entre parágrafos';
+  @override
+  String get epubMarginTitle => 'Marxes';
+  @override
+  String get epubColumnAsNotes => 'Como as notas';
+  @override
+  String get epubJustifyTitle => 'Texto xustificado';
+  @override
+  String get epubSpacingNone => 'Ningún';
+  @override
+  String get epubResetTab => 'Restablecer esta lapela';
+  @override
+  String get epubColumnFull => 'O texto xa enche a pantalla';
 
   // Books: reading progress (#1275).
   @override

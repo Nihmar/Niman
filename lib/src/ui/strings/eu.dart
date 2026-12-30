@@ -559,6 +559,32 @@ final class BasqueStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Testuaren tamaina';
+  @override
+  String get epubTabText => 'Testua';
+  @override
+  String get epubTabParagraphs => 'Paragrafoak';
+  @override
+  String get epubTabPage => 'Orria';
+  @override
+  String get epubLetterSpacingTitle => 'Hizkien arteko tartea';
+  @override
+  String get epubWordSpacingTitle => 'Hitzen arteko tartea';
+  @override
+  String get epubLineSpacingTitle => 'Lerroartea';
+  @override
+  String get epubParagraphSpacingTitle => 'Paragrafoen arteko tartea';
+  @override
+  String get epubMarginTitle => 'Marjinak';
+  @override
+  String get epubColumnAsNotes => 'Oharrak bezala';
+  @override
+  String get epubJustifyTitle => 'Testu justifikatua';
+  @override
+  String get epubSpacingNone => 'Bat ere ez';
+  @override
+  String get epubResetTab => 'Berrezarri fitxa hau';
+  @override
+  String get epubColumnFull => 'Testuak pantaila betetzen du jada';
 
   // Books: reading progress (#1275).
   @override

@@ -554,6 +554,32 @@ final class AlbanianStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Madhësia e tekstit';
+  @override
+  String get epubTabText => 'Teksti';
+  @override
+  String get epubTabParagraphs => 'Paragrafët';
+  @override
+  String get epubTabPage => 'Faqja';
+  @override
+  String get epubLetterSpacingTitle => 'Hapësira midis shkronjave';
+  @override
+  String get epubWordSpacingTitle => 'Hapësira midis fjalëve';
+  @override
+  String get epubLineSpacingTitle => 'Hapësira midis rreshtave';
+  @override
+  String get epubParagraphSpacingTitle => 'Hapësira midis paragrafëve';
+  @override
+  String get epubMarginTitle => 'Anësoret';
+  @override
+  String get epubColumnAsNotes => 'Si shënimet';
+  @override
+  String get epubJustifyTitle => 'Tekst i përligjur';
+  @override
+  String get epubSpacingNone => 'Asnjë';
+  @override
+  String get epubResetTab => 'Rikthe këtë skedë';
+  @override
+  String get epubColumnFull => 'Teksti e mbush tashmë ekranin';
 
   // Books: reading progress (#1275).
   @override

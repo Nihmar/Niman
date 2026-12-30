@@ -553,6 +553,32 @@ final class EnglishStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Text size';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Paragraphs';
+  @override
+  String get epubTabPage => 'Page';
+  @override
+  String get epubLetterSpacingTitle => 'Space between letters';
+  @override
+  String get epubWordSpacingTitle => 'Space between words';
+  @override
+  String get epubLineSpacingTitle => 'Line spacing';
+  @override
+  String get epubParagraphSpacingTitle => 'Space between paragraphs';
+  @override
+  String get epubMarginTitle => 'Margins';
+  @override
+  String get epubColumnAsNotes => 'Same as the notes';
+  @override
+  String get epubJustifyTitle => 'Justified text';
+  @override
+  String get epubSpacingNone => 'None';
+  @override
+  String get epubResetTab => 'Reset this tab';
+  @override
+  String get epubColumnFull => 'The text already fills the screen';
 
   // Books: reading progress (#1275).
   @override

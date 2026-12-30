@@ -552,6 +552,32 @@ final class LatvianStrings extends Strings {
   String get epubFontMono => 'Vienplatuma';
   @override
   String get epubTextSizeTitle => 'Teksta lielums';
+  @override
+  String get epubTabText => 'Teksts';
+  @override
+  String get epubTabParagraphs => 'Rindkopas';
+  @override
+  String get epubTabPage => 'Lappuse';
+  @override
+  String get epubLetterSpacingTitle => 'Atstarpe starp burtiem';
+  @override
+  String get epubWordSpacingTitle => 'Atstarpe starp vārdiem';
+  @override
+  String get epubLineSpacingTitle => 'Rindstarpa';
+  @override
+  String get epubParagraphSpacingTitle => 'Atstarpe starp rindkopām';
+  @override
+  String get epubMarginTitle => 'Piemales';
+  @override
+  String get epubColumnAsNotes => 'Kā piezīmēm';
+  @override
+  String get epubJustifyTitle => 'Abpusēji līdzināts teksts';
+  @override
+  String get epubSpacingNone => 'Nav';
+  @override
+  String get epubResetTab => 'Atiestatīt šo cilni';
+  @override
+  String get epubColumnFull => 'Teksts jau aizpilda ekrānu';
 
   // Books: reading progress (#1275).
   @override

@@ -568,6 +568,32 @@ final class ItalianStrings extends Strings {
   String get epubFontMono => 'Monospazio';
   @override
   String get epubTextSizeTitle => 'Dimensione del testo';
+  @override
+  String get epubTabText => 'Testo';
+  @override
+  String get epubTabParagraphs => 'Paragrafi';
+  @override
+  String get epubTabPage => 'Pagina';
+  @override
+  String get epubLetterSpacingTitle => 'Spazio tra le lettere';
+  @override
+  String get epubWordSpacingTitle => 'Spazio tra le parole';
+  @override
+  String get epubLineSpacingTitle => 'Interlinea';
+  @override
+  String get epubParagraphSpacingTitle => 'Spazio tra i paragrafi';
+  @override
+  String get epubMarginTitle => 'Margini';
+  @override
+  String get epubColumnAsNotes => 'Come le note';
+  @override
+  String get epubJustifyTitle => 'Testo giustificato';
+  @override
+  String get epubSpacingNone => 'Nessuno';
+  @override
+  String get epubResetTab => 'Ripristina questa scheda';
+  @override
+  String get epubColumnFull => 'Il testo riempie già lo schermo';
 
   // Books: reading progress (#1275).
   @override

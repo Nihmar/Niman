@@ -545,6 +545,32 @@ final class TurkishStrings extends Strings {
   String get epubFontMono => 'Eş aralıklı';
   @override
   String get epubTextSizeTitle => 'Metin boyutu';
+  @override
+  String get epubTabText => 'Metin';
+  @override
+  String get epubTabParagraphs => 'Paragraflar';
+  @override
+  String get epubTabPage => 'Sayfa';
+  @override
+  String get epubLetterSpacingTitle => 'Harfler arası boşluk';
+  @override
+  String get epubWordSpacingTitle => 'Sözcükler arası boşluk';
+  @override
+  String get epubLineSpacingTitle => 'Satır aralığı';
+  @override
+  String get epubParagraphSpacingTitle => 'Paragraflar arası boşluk';
+  @override
+  String get epubMarginTitle => 'Kenar boşlukları';
+  @override
+  String get epubColumnAsNotes => 'Notlar gibi';
+  @override
+  String get epubJustifyTitle => 'İki yana yaslı metin';
+  @override
+  String get epubSpacingNone => 'Yok';
+  @override
+  String get epubResetTab => 'Bu sekmeyi sıfırla';
+  @override
+  String get epubColumnFull => 'Metin zaten ekranı dolduruyor';
 
   // Books: reading progress (#1275).
   @override

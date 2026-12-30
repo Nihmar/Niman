@@ -566,6 +566,32 @@ final class DutchStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Tekstgrootte';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => "Alinea's";
+  @override
+  String get epubTabPage => 'Pagina';
+  @override
+  String get epubLetterSpacingTitle => 'Ruimte tussen letters';
+  @override
+  String get epubWordSpacingTitle => 'Ruimte tussen woorden';
+  @override
+  String get epubLineSpacingTitle => 'Regelafstand';
+  @override
+  String get epubParagraphSpacingTitle => "Ruimte tussen alinea's";
+  @override
+  String get epubMarginTitle => 'Marges';
+  @override
+  String get epubColumnAsNotes => 'Zoals de notities';
+  @override
+  String get epubJustifyTitle => 'Uitgevulde tekst';
+  @override
+  String get epubSpacingNone => 'Geen';
+  @override
+  String get epubResetTab => 'Dit tabblad herstellen';
+  @override
+  String get epubColumnFull => 'De tekst vult het scherm al';
 
   // Books: reading progress (#1275).
   @override

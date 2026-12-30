@@ -546,6 +546,32 @@ final class EstonianStrings extends Strings {
   String get epubFontMono => 'Püsisammuga';
   @override
   String get epubTextSizeTitle => 'Teksti suurus';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => 'Lõigud';
+  @override
+  String get epubTabPage => 'Lehekülg';
+  @override
+  String get epubLetterSpacingTitle => 'Tähtede vahe';
+  @override
+  String get epubWordSpacingTitle => 'Sõnade vahe';
+  @override
+  String get epubLineSpacingTitle => 'Reavahe';
+  @override
+  String get epubParagraphSpacingTitle => 'Lõikude vahe';
+  @override
+  String get epubMarginTitle => 'Veerised';
+  @override
+  String get epubColumnAsNotes => 'Nagu märkmetel';
+  @override
+  String get epubJustifyTitle => 'Rööpjoondatud tekst';
+  @override
+  String get epubSpacingNone => 'Puudub';
+  @override
+  String get epubResetTab => 'Lähtesta see kaart';
+  @override
+  String get epubColumnFull => 'Tekst täidab juba ekraani';
 
   // Books: reading progress (#1275).
   @override

@@ -560,6 +560,32 @@ final class MacedonianStrings extends Strings {
   String get epubFontMono => 'Моноспејс';
   @override
   String get epubTextSizeTitle => 'Големина на текстот';
+  @override
+  String get epubTabText => 'Текст';
+  @override
+  String get epubTabParagraphs => 'Пасуси';
+  @override
+  String get epubTabPage => 'Страница';
+  @override
+  String get epubLetterSpacingTitle => 'Растојание меѓу буквите';
+  @override
+  String get epubWordSpacingTitle => 'Растојание меѓу зборовите';
+  @override
+  String get epubLineSpacingTitle => 'Проред';
+  @override
+  String get epubParagraphSpacingTitle => 'Растојание меѓу пасусите';
+  @override
+  String get epubMarginTitle => 'Маргини';
+  @override
+  String get epubColumnAsNotes => 'Како белешките';
+  @override
+  String get epubJustifyTitle => 'Двострано порамнување';
+  @override
+  String get epubSpacingNone => 'Нема';
+  @override
+  String get epubResetTab => 'Врати го ова јазиче';
+  @override
+  String get epubColumnFull => 'Текстот веќе го исполнува екранот';
 
   // Books: reading progress (#1275).
   @override

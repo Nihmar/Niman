@@ -558,6 +558,32 @@ final class SlovakStrings extends Strings {
   String get epubFontMono => 'Neproporcionálne';
   @override
   String get epubTextSizeTitle => 'Veľkosť textu';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Odseky';
+  @override
+  String get epubTabPage => 'Strana';
+  @override
+  String get epubLetterSpacingTitle => 'Medzery medzi písmenami';
+  @override
+  String get epubWordSpacingTitle => 'Medzery medzi slovami';
+  @override
+  String get epubLineSpacingTitle => 'Riadkovanie';
+  @override
+  String get epubParagraphSpacingTitle => 'Medzery medzi odsekmi';
+  @override
+  String get epubMarginTitle => 'Okraje';
+  @override
+  String get epubColumnAsNotes => 'Ako poznámky';
+  @override
+  String get epubJustifyTitle => 'Zarovnanie do bloku';
+  @override
+  String get epubSpacingNone => 'Žiadne';
+  @override
+  String get epubResetTab => 'Obnoviť túto kartu';
+  @override
+  String get epubColumnFull => 'Text už vypĺňa obrazovku';
 
   // Books: reading progress (#1275).
   @override

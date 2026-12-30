@@ -313,6 +313,19 @@ abstract base class Strings {
   String get epubFontSans;
   String get epubFontMono;
   String get epubTextSizeTitle;
+  String get epubTabText;
+  String get epubTabParagraphs;
+  String get epubTabPage;
+  String get epubLetterSpacingTitle;
+  String get epubWordSpacingTitle;
+  String get epubLineSpacingTitle;
+  String get epubParagraphSpacingTitle;
+  String get epubMarginTitle;
+  String get epubColumnAsNotes;
+  String get epubJustifyTitle;
+  String get epubSpacingNone;
+  String get epubResetTab;
+  String get epubColumnFull;
 
   // Books: reading progress (#1275).
   String epubProgressBook(int percent, int chapter, int chapters);

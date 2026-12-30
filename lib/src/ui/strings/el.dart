@@ -575,6 +575,32 @@ final class GreekStrings extends Strings {
   String get epubFontMono => 'Σταθερού πλάτους';
   @override
   String get epubTextSizeTitle => 'Μέγεθος κειμένου';
+  @override
+  String get epubTabText => 'Κείμενο';
+  @override
+  String get epubTabParagraphs => 'Παράγραφοι';
+  @override
+  String get epubTabPage => 'Σελίδα';
+  @override
+  String get epubLetterSpacingTitle => 'Κενό ανάμεσα στα γράμματα';
+  @override
+  String get epubWordSpacingTitle => 'Κενό ανάμεσα στις λέξεις';
+  @override
+  String get epubLineSpacingTitle => 'Διάστιχο';
+  @override
+  String get epubParagraphSpacingTitle => 'Κενό ανάμεσα στις παραγράφους';
+  @override
+  String get epubMarginTitle => 'Περιθώρια';
+  @override
+  String get epubColumnAsNotes => 'Όπως οι σημειώσεις';
+  @override
+  String get epubJustifyTitle => 'Πλήρης στοίχιση';
+  @override
+  String get epubSpacingNone => 'Κανένα';
+  @override
+  String get epubResetTab => 'Επαναφορά αυτής της καρτέλας';
+  @override
+  String get epubColumnFull => 'Το κείμενο γεμίζει ήδη την οθόνη';
 
   // Books: reading progress (#1275).
   @override

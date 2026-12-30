@@ -554,6 +554,32 @@ final class IcelandicStrings extends Strings {
   String get epubFontMono => 'Jafnbreitt';
   @override
   String get epubTextSizeTitle => 'Textastærð';
+  @override
+  String get epubTabText => 'Texti';
+  @override
+  String get epubTabParagraphs => 'Efnisgreinar';
+  @override
+  String get epubTabPage => 'Síða';
+  @override
+  String get epubLetterSpacingTitle => 'Bil milli stafa';
+  @override
+  String get epubWordSpacingTitle => 'Bil milli orða';
+  @override
+  String get epubLineSpacingTitle => 'Línubil';
+  @override
+  String get epubParagraphSpacingTitle => 'Bil milli efnisgreina';
+  @override
+  String get epubMarginTitle => 'Spássíur';
+  @override
+  String get epubColumnAsNotes => 'Eins og minnispunktarnir';
+  @override
+  String get epubJustifyTitle => 'Jafnaður texti';
+  @override
+  String get epubSpacingNone => 'Ekkert';
+  @override
+  String get epubResetTab => 'Endurstilla þennan flipa';
+  @override
+  String get epubColumnFull => 'Textinn fyllir skjáinn nú þegar';
 
   // Books: reading progress (#1275).
   @override

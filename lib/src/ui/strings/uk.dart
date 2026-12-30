@@ -555,6 +555,32 @@ final class UkrainianStrings extends Strings {
   String get epubFontMono => 'Моноширинний';
   @override
   String get epubTextSizeTitle => 'Розмір тексту';
+  @override
+  String get epubTabText => 'Текст';
+  @override
+  String get epubTabParagraphs => 'Абзаци';
+  @override
+  String get epubTabPage => 'Сторінка';
+  @override
+  String get epubLetterSpacingTitle => 'Проміжок між літерами';
+  @override
+  String get epubWordSpacingTitle => 'Проміжок між словами';
+  @override
+  String get epubLineSpacingTitle => 'Міжрядковий інтервал';
+  @override
+  String get epubParagraphSpacingTitle => 'Проміжок між абзацами';
+  @override
+  String get epubMarginTitle => 'Поля';
+  @override
+  String get epubColumnAsNotes => 'Як у нотатках';
+  @override
+  String get epubJustifyTitle => 'Вирівнювання за шириною';
+  @override
+  String get epubSpacingNone => 'Немає';
+  @override
+  String get epubResetTab => 'Скинути цю вкладку';
+  @override
+  String get epubColumnFull => 'Текст уже займає весь екран';
 
   // Books: reading progress (#1275).
   @override

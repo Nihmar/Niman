@@ -568,6 +568,32 @@ final class RomanianStrings extends Strings {
   String get epubFontMono => 'Monospațiat';
   @override
   String get epubTextSizeTitle => 'Dimensiunea textului';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Paragrafe';
+  @override
+  String get epubTabPage => 'Pagină';
+  @override
+  String get epubLetterSpacingTitle => 'Spațiul dintre litere';
+  @override
+  String get epubWordSpacingTitle => 'Spațiul dintre cuvinte';
+  @override
+  String get epubLineSpacingTitle => 'Spațierea rândurilor';
+  @override
+  String get epubParagraphSpacingTitle => 'Spațiul dintre paragrafe';
+  @override
+  String get epubMarginTitle => 'Margini';
+  @override
+  String get epubColumnAsNotes => 'Ca notițele';
+  @override
+  String get epubJustifyTitle => 'Text aliniat stânga-dreapta';
+  @override
+  String get epubSpacingNone => 'Niciunul';
+  @override
+  String get epubResetTab => 'Resetează această filă';
+  @override
+  String get epubColumnFull => 'Textul umple deja ecranul';
 
   // Books: reading progress (#1275).
   @override

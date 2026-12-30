@@ -559,6 +559,32 @@ final class SlovenianStrings extends Strings {
   String get epubFontMono => 'Enakomerno široka';
   @override
   String get epubTextSizeTitle => 'Velikost besedila';
+  @override
+  String get epubTabText => 'Besedilo';
+  @override
+  String get epubTabParagraphs => 'Odstavki';
+  @override
+  String get epubTabPage => 'Stran';
+  @override
+  String get epubLetterSpacingTitle => 'Razmik med črkami';
+  @override
+  String get epubWordSpacingTitle => 'Razmik med besedami';
+  @override
+  String get epubLineSpacingTitle => 'Razmik med vrsticami';
+  @override
+  String get epubParagraphSpacingTitle => 'Razmik med odstavki';
+  @override
+  String get epubMarginTitle => 'Robovi';
+  @override
+  String get epubColumnAsNotes => 'Kot zapiski';
+  @override
+  String get epubJustifyTitle => 'Obojestranska poravnava';
+  @override
+  String get epubSpacingNone => 'Brez';
+  @override
+  String get epubResetTab => 'Ponastavi ta zavihek';
+  @override
+  String get epubColumnFull => 'Besedilo že zapolni zaslon';
 
   // Books: reading progress (#1275).
   @override

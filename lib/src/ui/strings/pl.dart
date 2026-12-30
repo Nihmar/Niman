@@ -564,6 +564,32 @@ final class PolishStrings extends Strings {
   String get epubFontMono => 'Stałej szerokości';
   @override
   String get epubTextSizeTitle => 'Rozmiar tekstu';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => 'Akapity';
+  @override
+  String get epubTabPage => 'Strona';
+  @override
+  String get epubLetterSpacingTitle => 'Odstęp między literami';
+  @override
+  String get epubWordSpacingTitle => 'Odstęp między słowami';
+  @override
+  String get epubLineSpacingTitle => 'Interlinia';
+  @override
+  String get epubParagraphSpacingTitle => 'Odstęp między akapitami';
+  @override
+  String get epubMarginTitle => 'Marginesy';
+  @override
+  String get epubColumnAsNotes => 'Jak notatki';
+  @override
+  String get epubJustifyTitle => 'Tekst wyjustowany';
+  @override
+  String get epubSpacingNone => 'Brak';
+  @override
+  String get epubResetTab => 'Przywróć tę kartę';
+  @override
+  String get epubColumnFull => 'Tekst już wypełnia ekran';
 
   // Books: reading progress (#1275).
   @override

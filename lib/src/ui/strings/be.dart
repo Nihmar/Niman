@@ -552,6 +552,32 @@ final class BelarusianStrings extends Strings {
   String get epubFontMono => 'Монашырынны';
   @override
   String get epubTextSizeTitle => 'Памер тэксту';
+  @override
+  String get epubTabText => 'Тэкст';
+  @override
+  String get epubTabParagraphs => 'Абзацы';
+  @override
+  String get epubTabPage => 'Старонка';
+  @override
+  String get epubLetterSpacingTitle => 'Прамежак паміж літарамі';
+  @override
+  String get epubWordSpacingTitle => 'Прамежак паміж словамі';
+  @override
+  String get epubLineSpacingTitle => 'Міжрадковы інтэрвал';
+  @override
+  String get epubParagraphSpacingTitle => 'Прамежак паміж абзацамі';
+  @override
+  String get epubMarginTitle => 'Палі';
+  @override
+  String get epubColumnAsNotes => 'Як у нататках';
+  @override
+  String get epubJustifyTitle => 'Выраўноўванне па шырыні';
+  @override
+  String get epubSpacingNone => 'Няма';
+  @override
+  String get epubResetTab => 'Скінуць гэтую ўкладку';
+  @override
+  String get epubColumnFull => 'Тэкст ужо займае ўвесь экран';
 
   // Books: reading progress (#1275).
   @override

@@ -5,21 +5,21 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/core/app_theme.dart';
 import 'package:niman/src/core/custom_theme.dart';
 import 'package:niman/src/core/settings/library_config.dart';
-import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_look_source.dart';
 import 'package:niman/src/epub/epub_looks.dart';
+import 'package:niman/src/epub/epub_spacing.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/library/session_epub_look.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/app_switch_list_tile.dart';
+import 'package:niman/src/ui/epub_look_slider.dart';
+import 'package:niman/src/ui/epub_look_tab.dart';
+import 'package:niman/src/ui/epub_look_theme_tab.dart';
 import 'package:niman/src/ui/epub_theme.dart';
-import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/strings.dart';
-import 'package:niman/src/ui/theme/theme_row.dart';
 
 /// What the books' [look] reads as on its Settings row: the face and the
 /// size, what changes the reading most.
@@ -42,10 +42,13 @@ Future<void> showEpubLookSheet(
   sheetKey: const Key('epub-look-sheet'),
   anchor: anchor,
   title: AppStrings.epubLookTitle,
+  // The book is what the sheet changes: it stays in sight, as it is.
+  maxHeightFraction: 0.55,
+  scrim: false,
   items: (context) => [EpubLookPanel(session: session, source: source)],
 );
 
-/// The books' theme, brightness, font and text size.
+/// The books' look, a tab for each group of its settings ([EpubLookTab]).
 final class EpubLookPanel extends StatefulWidget {
   /// The panel for [source]'s books, or [session]'s library's when none is
   /// given.
@@ -60,7 +63,8 @@ final class EpubLookPanel extends StatefulWidget {
   State<EpubLookPanel> createState() => _EpubLookPanelState();
 }
 
-final class _EpubLookPanelState extends State<EpubLookPanel> {
+final class _EpubLookPanelState extends State<EpubLookPanel>
+    with SingleTickerProviderStateMixin {
   /// Steps of 5% between [minTextScale] and [maxBookTextScale], as the
   /// note text size has; a book goes larger than a note (#1274).
   static final int _textScaleSteps = ((maxBookTextScale - minTextScale) * 20)
@@ -69,18 +73,34 @@ final class _EpubLookPanelState extends State<EpubLookPanel> {
   EpubLook? _look;
   List<CustomTheme> _custom = const <CustomTheme>[];
 
+  /// The notes' column, where the books follow it; null for none.
+  double? _notesWidth;
+
+  late final TabController _tabs = TabController(
+    length: EpubLookTab.values.length,
+    vsync: this,
+  );
+
   @override
   void initState() {
     super.initState();
     unawaited(_load());
   }
 
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
+
   Future<void> _load() async {
     final look = await widget.source.look;
     final custom = await widget.source.customThemes();
+    final notesWidth = await widget.source.notesColumnWidth;
     if (!mounted) return;
     setState(() {
       _look = look;
+      _notesWidth = notesWidth;
       _custom = custom;
     });
   }
@@ -97,14 +117,6 @@ final class _EpubLookPanelState extends State<EpubLookPanel> {
     EpubLooks.preview(look);
   }
 
-  /// Every theme a book can wear, by id: the shipped palettes, then the
-  /// user's own.
-  List<(String, String)> get _themes => [
-    for (final palette in AppPalette.values)
-      (BuiltinAppTheme(palette).id, builtinThemeLabel(palette)),
-    for (final theme in _custom) (CustomAppTheme(theme).id, theme.name),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final look = _look;
@@ -114,88 +126,95 @@ final class _EpubLookPanelState extends State<EpubLookPanel> {
         child: LinearProgressIndicator(),
       );
     }
-    final themes = _themes;
-    // A custom theme deleted since it was picked: the book wears the app's.
-    final theme = themes.any((entry) => entry.$1 == look.theme)
-        ? look.theme
-        : null;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _choice<String?>(
-          key: const Key('epub-look-theme'),
-          title: AppStrings.themeTitle,
-          value: theme,
-          options: [
-            (null, AppStrings.epubSameAsApp),
-            for (final (id, label) in themes) (id, label),
+        TabBar(
+          controller: _tabs,
+          labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+          tabs: [
+            for (final tab in EpubLookTab.values)
+              Tab(
+                key: Key('epub-look-tab-${tab.name}'),
+                child: Text(tab.label, overflow: TextOverflow.ellipsis),
+              ),
           ],
-          onChanged: (id) => unawaited(
-            _set(
-              id == null
-                  ? look.copyWith(clearTheme: true)
-                  : look.copyWith(theme: id),
-            ),
+        ),
+        ListenableBuilder(
+          listenable: _tabs,
+          // As tall as the tallest, so that nothing moves from one to
+          // another.
+          builder: (context, _) => IndexedStack(
+            index: _tabs.index,
+            children: [
+              for (final tab in EpubLookTab.values)
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [..._contents(tab, look), _reset(tab, look)],
+                ),
+            ],
           ),
-        ),
-        _choice<AppBrightness?>(
-          key: const Key('epub-look-brightness'),
-          title: AppStrings.themeBrightnessTitle,
-          value: look.brightness,
-          options: [
-            (null, AppStrings.epubSameAsApp),
-            (AppBrightness.system, AppStrings.themeBrightnessSystem),
-            (AppBrightness.day, AppStrings.themeBrightnessDay),
-            (AppBrightness.night, AppStrings.themeBrightnessNight),
-          ],
-          onChanged: (brightness) => unawaited(
-            _set(
-              brightness == null
-                  ? look.copyWith(clearBrightness: true)
-                  : look.copyWith(brightness: brightness),
-            ),
-          ),
-        ),
-        _fonts(look),
-        _size(look),
-        // The system status bar is gone in full screen (#1414): the clock
-        // and the battery come from the book's own line instead.
-        AppSwitchListTile(
-          key: const Key('epub-look-clock'),
-          title: Text(AppStrings.epubStatusClockTitle),
-          value: look.showClock,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          onChanged: (on) => unawaited(_set(look.copyWith(showClock: on))),
-        ),
-        AppSwitchListTile(
-          key: const Key('epub-look-battery'),
-          title: Text(AppStrings.epubStatusBatteryTitle),
-          value: look.showBattery,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          onChanged: (on) => unawaited(_set(look.copyWith(showBattery: on))),
         ),
         const SizedBox(height: 8),
       ],
     );
   }
 
-  /// A row picking one of [options], each a value and what it reads as.
-  Widget _choice<T>({
-    required Key key,
-    required String title,
-    required T value,
-    required List<MenuChoice<T>> options,
-    required ValueChanged<T> onChanged,
-  }) => ListTile(
-    title: Text(title),
-    trailing: MenuChoiceButton<T>(
-      key: key,
-      value: value,
-      options: options,
-      onChanged: onChanged,
+  List<Widget> _contents(EpubLookTab tab, EpubLook look) => [
+    if (tab == EpubLookTab.text) ...[_fonts(look), _size(look)],
+    if (tab == EpubLookTab.theme)
+      EpubLookThemeTab(
+        look: look,
+        custom: _custom,
+        onPick: (look) => unawaited(_set(look)),
+      ),
+    for (final measure in tab.measures) _measure(measure, look),
+    for (final toggle in tab.toggles) _toggle(toggle, look),
+  ];
+
+  Widget _measure(EpubMeasure measure, EpubLook look) => EpubLookSlider.measure(
+    measure,
+    look: look,
+    automatic: measure == EpubMeasure.column ? _notesWidth : null,
+    // A column wider than the screen is no column.
+    disabledLabel:
+        measure == EpubMeasure.column &&
+            MediaQuery.sizeOf(context).width <= measure.min
+        ? AppStrings.epubColumnFull
+        : null,
+    onAdjust: _preview,
+    onPick: (look) => unawaited(_set(look)),
+  );
+
+  Widget _toggle(EpubToggle toggle, EpubLook look) => AppSwitchListTile(
+    key: Key('epub-look-${toggle.name}'),
+    title: Text(switch (toggle) {
+      EpubToggle.justify => AppStrings.epubJustifyTitle,
+    }),
+    value: look.spacing.isOn(toggle),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+    onChanged: (on) => unawaited(
+      _set(look.copyWith(spacing: look.spacing.withToggle(toggle, on: on))),
     ),
   );
+
+  /// Puts the tab's settings back; disabled while there is nothing to.
+  Widget _reset(EpubLookTab tab, EpubLook look) {
+    final reset = tab.reset(look);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+        child: TextButton(
+          key: Key('epub-look-reset-${tab.name}'),
+          onPressed: reset == look ? null : () => unawaited(_set(reset)),
+          child: Text(AppStrings.epubResetTab),
+        ),
+      ),
+    );
+  }
 
   /// The faces, each named in itself.
   Widget _fonts(EpubLook look) => Padding(
@@ -232,33 +251,15 @@ final class _EpubLookPanelState extends State<EpubLookPanel> {
   );
 
   /// The text size, shown on the book as the slider moves.
-  Widget _size(EpubLook look) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                AppStrings.epubTextSizeTitle,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-            ),
-            Text(AppStrings.textScaleValue(look.textScale)),
-          ],
-        ),
-        Slider(
-          key: const Key('epub-look-size'),
-          value: look.textScale,
-          min: minTextScale,
-          max: maxBookTextScale,
-          divisions: _textScaleSteps,
-          onChanged: (scale) => _preview(look.copyWith(textScale: scale)),
-          onChangeEnd: (scale) =>
-              unawaited(_set(look.copyWith(textScale: scale))),
-        ),
-      ],
-    ),
+  Widget _size(EpubLook look) => EpubLookSlider(
+    sliderKey: const Key('epub-look-size'),
+    title: AppStrings.epubTextSizeTitle,
+    label: AppStrings.textScaleValue(look.textScale),
+    value: look.textScale,
+    min: minTextScale,
+    max: maxBookTextScale,
+    divisions: _textScaleSteps,
+    onAdjust: (scale) => _preview(look.copyWith(textScale: scale)),
+    onPick: (scale) => unawaited(_set(look.copyWith(textScale: scale))),
   );
 }

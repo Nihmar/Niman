@@ -561,6 +561,32 @@ final class SwedishStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Textstorlek';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Stycken';
+  @override
+  String get epubTabPage => 'Sida';
+  @override
+  String get epubLetterSpacingTitle => 'Avstånd mellan bokstäver';
+  @override
+  String get epubWordSpacingTitle => 'Avstånd mellan ord';
+  @override
+  String get epubLineSpacingTitle => 'Radavstånd';
+  @override
+  String get epubParagraphSpacingTitle => 'Avstånd mellan stycken';
+  @override
+  String get epubMarginTitle => 'Marginaler';
+  @override
+  String get epubColumnAsNotes => 'Som anteckningarna';
+  @override
+  String get epubJustifyTitle => 'Marginaljusterad text';
+  @override
+  String get epubSpacingNone => 'Inget';
+  @override
+  String get epubResetTab => 'Återställ den här fliken';
+  @override
+  String get epubColumnFull => 'Texten fyller redan skärmen';
 
   // Books: reading progress (#1275).
   @override

@@ -553,6 +553,32 @@ final class FinnishStrings extends Strings {
   String get epubFontMono => 'Tasalevyinen';
   @override
   String get epubTextSizeTitle => 'Tekstin koko';
+  @override
+  String get epubTabText => 'Teksti';
+  @override
+  String get epubTabParagraphs => 'Kappaleet';
+  @override
+  String get epubTabPage => 'Sivu';
+  @override
+  String get epubLetterSpacingTitle => 'Kirjainväli';
+  @override
+  String get epubWordSpacingTitle => 'Sanaväli';
+  @override
+  String get epubLineSpacingTitle => 'Riviväli';
+  @override
+  String get epubParagraphSpacingTitle => 'Kappaleväli';
+  @override
+  String get epubMarginTitle => 'Marginaalit';
+  @override
+  String get epubColumnAsNotes => 'Kuten muistiinpanoissa';
+  @override
+  String get epubJustifyTitle => 'Tasattu teksti';
+  @override
+  String get epubSpacingNone => 'Ei mitään';
+  @override
+  String get epubResetTab => 'Palauta tämä välilehti';
+  @override
+  String get epubColumnFull => 'Teksti täyttää jo näytön';
 
   // Books: reading progress (#1275).
   @override
