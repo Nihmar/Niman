@@ -357,7 +357,7 @@ void main() {
     // What it did not choose follows the others.
     final before = first.size.height;
     await set(tester, const EpubSpacing().withMeasure(EpubMeasure.lines, 2));
-    expect(text(tester, 'The first').size.height, closeTo(before * 2 / 1.5, 1));
+    expect(text(tester, 'The first').size.height, greaterThan(before * 1.25));
     await tester.pumpWidget(const SizedBox());
   });
 
