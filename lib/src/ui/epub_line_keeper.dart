@@ -7,6 +7,9 @@
 /// viewport's own move, after the frame that laid it out — and where the
 /// width changed too the text is wrapped again and no offset is the same
 /// line, so the line at the top is shown again instead.
+///
+/// The same holds when the text is set anew where it stands, at another size
+/// or spacing ([EpubLineKeeper.relaid]).
 library;
 
 import 'package:flutter/widgets.dart';
@@ -25,6 +28,9 @@ final class EpubLineKeeper with WidgetsBindingObserver {
   final ScrollController scroll;
 
   ({double top, double width, ScrollAnchor? anchor})? _noted;
+
+  /// The line held through the last re-layout, and the view's places then.
+  ({ScrollAnchor anchor, int places})? _laid;
   bool _watching = false;
   bool _held = false;
 
@@ -50,6 +56,28 @@ final class EpubLineKeeper with WidgetsBindingObserver {
     if (!_watching) return;
     if (!_held) _watching = false;
     keep();
+  }
+
+  /// The text is about to be set anew, at another size or spacing: the line
+  /// at the top is shown again after the frame that sets it.
+  ///
+  /// The line is held until the page goes elsewhere, not read off each frame:
+  /// a slider dragged sets the text twenty times, and the line read back from
+  /// each would drift by what each rounds.
+  void relaid() {
+    final state = view();
+    if (state == null || !scroll.hasClients) return;
+    final laid = _laid;
+    final anchor = laid != null && laid.places == state.places
+        ? laid.anchor
+        : state.topAnchor;
+    if (anchor == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final state = view();
+      if (state == null || !state.mounted || !scroll.hasClients) return;
+      state.showAnchor(anchor);
+      _laid = (anchor: anchor, places: state.places);
+    });
   }
 
   /// Notes where the view is, and puts it back after the frame: the next one

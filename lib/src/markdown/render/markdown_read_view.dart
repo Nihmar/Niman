@@ -382,6 +382,10 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
   /// null while there is nothing drawn to ask.
   ({int start, int end})? get visibleLines => _jumps.visibleLines;
 
+  /// How many times the view was taken to another place, by the reader or by
+  /// a jump: the same number later says the page is where it was left.
+  int get places => _jumps.places;
+
   /// Whether the view has the note drawn to show an anchor in
   /// ([showAnchor]): it is laid out, and holds blocks or is still reading
   /// them in.

@@ -83,6 +83,10 @@ final class ReadJumps {
   /// reading a book asks for every block it speaks).
   int _epoch = 0;
 
+  /// How many moves were made so far, the view's own and the reader's: a mark
+  /// to tell, later, whether the page is still where a move left it.
+  int get places => _epoch;
+
   /// The mark a move's first pass takes, [since] when it is a later pass:
   /// null when a move started since, and the pass is to be dropped.
   int? _passOf(int? since) {

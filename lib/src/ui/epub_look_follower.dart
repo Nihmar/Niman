@@ -4,6 +4,7 @@
 library;
 
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/ui/epub_controls.dart';
 import 'package:niman/src/ui/epub_line_keeper.dart';
@@ -28,9 +29,13 @@ final class EpubLookFollower {
   /// the book's top, so coming or going it moves the text.
   bool _status = false;
 
+  /// The look the text is set in, as last followed.
+  EpubLook _set = EpubLooks.look;
+
   /// Starts to follow the look.
   void attach() {
     _status = _withStatus;
+    _set = EpubLooks.look;
     keeper.attach();
     EpubLooks.revision.addListener(_onLook);
   }
@@ -70,8 +75,17 @@ final class EpubLookFollower {
   }
 
   /// The look changed: a clock switched on or off in full screen moves the
-  /// book, and the line read stays where it is.
+  /// book, another size sets its text anew, and the line read stays where it
+  /// is. What is laid around the text is no part of it.
   void _onLook() {
+    final look = EpubLooks.look;
+    final around = _set.copyWith(
+      progress: look.progress,
+      showClock: look.showClock,
+      showBattery: look.showBattery,
+    );
+    if (look != around) keeper.relaid();
+    _set = look;
     final status = _withStatus;
     if (status == _status) return;
     _status = status;
