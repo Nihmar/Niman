@@ -140,6 +140,15 @@ final class SyncServerRig {
     return '${done.stdout}'.trim();
   }
 
+  /// The memory it uses, in bytes, where the system says (Linux).
+  int? get memory {
+    final status = File('/proc/${_process.pid}/status');
+    if (!status.existsSync()) return null;
+    final line = RegExp(r'VmRSS:\s+(\d+) kB')
+        .firstMatch(status.readAsStringSync());
+    return line == null ? null : int.parse(line.group(1)!) * 1024;
+  }
+
   /// Stops it, its data staying.
   Future<void> stop() async {
     _process.kill();
@@ -226,6 +235,15 @@ final class SyncServerDevice {
       url: serverUrl(account.url, space),
       username: account.user,
     );
+  }
+
+  /// Puts the library on the WebDAV folder at [url], for a comparison.
+  Future<void> connectWebDav(Uri url) async {
+    ops.syncHints = (path, kind, {fromPath}) => _hints = _hints.then(
+      (_) => store.enqueue(this.path, path, kind, fromPath: fromPath),
+    );
+    await secrets.write(path, 'perf');
+    await store.saveDestination(libraryPath: path, url: url, username: 'perf');
   }
 
   /// The connection of the engine.
