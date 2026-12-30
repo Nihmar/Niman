@@ -316,6 +316,18 @@ APKs handed the in-app update the testing one (0.0.10; see
    it prints only failures not in `scripts/known-failures.txt` (exit 1 =
    something new broke; `-Update` rewrites the baseline).
 
+## The sync server
+
+`server/` is a Go program (`go.mod` says which Go), with no C in it.
+
+- `cd server && go test ./...` runs its tests; `go run .` starts one on port 8484 with its data in `niman-data/`.
+- `./scripts/server-build.sh <version>` builds it for every system into
+  `build/server/`; `docker build -t niman-server server` makes the image.
+- The app's tests of the server (`sync_server_test`, `sync_server_screens_test`)
+  build and start the real one, and skip where there is no Go.
+- What both sides must agree on byte by byte is in `server/testdata/`, read by
+  the tests of both.
+
 ## Codegen
 
 Two drift databases in `lib/src/db/`, `.g.dart` committed:

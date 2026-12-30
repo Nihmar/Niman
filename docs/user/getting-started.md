@@ -118,3 +118,7 @@ the pane's launcher as before.
 - [Home-screen widgets](widgets.md) — todo and note widgets (Android).
 - [Platforms](platforms.md) — Android / iOS / Linux / macOS / Windows notes.
 - [Sync](sync.md) — moving a library between machines today.
+- [The Niman server](server.md) — a server of your own, encrypted: changes in
+  seconds, sharing with other people, writing together.
+- [Encryption on the device](encryption.md) — a library only Niman opens, with a
+  password.

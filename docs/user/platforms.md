@@ -16,6 +16,18 @@ is plain files written into a folder of it (see
 system's own dialog or picker, which the sections below describe per
 platform.
 
+[The Niman server](server.md) and [encryption on the
+device](encryption.md) are the same everywhere too. The server itself runs on
+Linux, Windows and macOS, or in Docker. What differs:
+
+- **The key of an encrypted library**, when you ask not to type the password, is
+  kept where the sync's password is: Android Keystore, Windows Credential
+  Manager, the Linux keyring, the Apple Keychain. Without a keyring on Linux you
+  type the password each time.
+- **Widgets** (Android, iOS) show nothing of an encrypted library.
+- **On iOS and Android** a live note stops being live when you leave the app, and
+  the changes meet when you come back.
+
 What differs, for [Convert](export.md#convert):
 
 - **Its progress** is a card in the window's corner on the desktops, which

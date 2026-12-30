@@ -1,8 +1,95 @@
-# A sync server for shared, encrypted libraries: design
+# A sync server for shared, encrypted libraries
 
-**Status: plan agreed with the owner, 2026-12-29, on 0.6.1. Nothing is built,**
-and no work starts without the owner's word. [What was decided](#decided) is at
-the end.
+**Status: built, as a preview, on 2026-12-30.** The plan below was agreed with
+the owner on 2026-12-29, on 0.6.1, and is left as it was written.
+[As built](#as-built) says what exists and where it differs, and wins where the
+two disagree. [What was decided](#decided) is at the end. For who uses it:
+[server.md](../user/server.md) and [encryption.md](../user/encryption.md).
+
+## As built
+
+The server is `server/` (Go, SQLite without C); the app's side is
+`lib/src/sync/server/`, the encryption on the device `lib/src/core/sealed/`.
+
+### Different from the plan
+
+| The plan | What was built | Why |
+|---|---|---|
+| Each *device* has its own keys, library keys are sealed to each device, the recovery code is one more device | **One identity a person**: a seed of 32 bytes, held by each of their devices, and written out as 56 letters and digits **it is the recovery code**. Library keys are sealed to people. A device has its own token and a key to receive the seed again | A new device, or a person with five of them, needs no owner to seal anything again, and an invitation accepted while every owner is away still works |
+| A lost device: its token refused, new library keys | The same, **and the person's identity changes**: new seed, new recovery code, sealed to the devices that stay | The lost device knew the seed |
+| `sodium` in the app | `cryptography`, pure Dart, in the worker isolate | No native library to build on five platforms |
+| Whoever is given a folder opens it as a library of its own; inside their library "may come later" | The same. The people of a *library* get its shared folders in place by themselves, and lose them when they leave it | Otherwise sharing a folder with someone outside would take it from those inside |
+| History: everything for a day, one every 10 minutes for a month, one a day | The same, each a setting of the page | |
+| The app updates the server | No: replace the program or the image | |
+
+### Live editing
+
+As planned: every device sends one encrypted batch at a time, the server numbers
+it and reads nothing, every device transforms (`LiveText`), and the session is
+thrown away. What the plan left open:
+
+- **One device saves for all**: of those that can write, the one with the
+  smallest number in the session. The others hold their saves, so the log does
+  not fill with the same text from each. When it goes, the next one saves.
+- **The sync leaves an open note alone** while it is live (`LiveFiles`), so the
+  same words do not arrive twice.
+- A session starts from the version two devices last agreed on (`agreedOn`).
+  Whoever has other text merges it in, by words.
+- A remote edit waits while the keyboard composes a word. Undo moves under the
+  other's edits.
+- Over a million characters, or with no connection, a note is not live and
+  merges as any file does.
+
+Measured on one computer, with the real server and two real sync services: a
+letter reaches the other's text in 64 ms; an ordinary save reaches the other's
+disk in about 1.2 s.
+
+### Encryption on the device
+
+The plan feared 215 files to change. They were not: `IOOverrides.global`
+answers for every `File`, `Directory` and `stat` of the app, so a library
+encrypted on disk is an ordinary folder to the code above.
+
+- **On disk** `note.md` is `note.md.sealed`: 24 bytes of header (magic, salt),
+  then pieces of 64 KB, each with its nonce and tag (ChaCha20-Poly1305). The
+  key of a file comes from the library key and the header; each piece is bound
+  to its place and to being the last, so a moved, cut or mixed file does not
+  open. A file can be read and written anywhere without the rest of it.
+- **The library key** is drawn once, and kept under the password in
+  `.niman-sealed.json` (Argon2id, 19 MiB, 2 passes). A new password writes that
+  file again and no other.
+- **The names of files and folders are not encrypted.** Hiding them would mean
+  a table of names that, damaged, loses the library, and paths that no longer
+  fit the system's limits. The settings page and the user's page say it.
+- **The indexes** are SQLite3 Multiple Ciphers with the same key, in folders of
+  their own (`DeviceFolders`), as are caches, drafts and merges. The same build
+  of SQLite opens everyone else's plain databases, unchanged.
+- **Isolates** have overrides of their own: each starts with `runApart` or
+  `inApart`, and a test looks for one that does not.
+- **What reads files by itself** gets a readable copy in the system's temporary
+  folder (a player, another program, the system's transcoder), deleted on lock
+  and at start, or, for pdfium, the parts it asks for.
+- **Locked, a library does not look empty**: opening it asks for the password,
+  and the sync refuses to run (`LibrarySeal.check`), since an empty library
+  would delete everything elsewhere. The widgets' and the reminders' background
+  runs do nothing.
+- **Widgets and reminders** are kept by the system in the clear, so they get
+  nothing, and a sentence without content.
+
+Known limits: about 40 MB/s to encrypt, in Dart; a file opened in pieces on the
+interface's isolate (the save of a huge note, an upload) holds it a couple of
+milliseconds every 64 KB; the app's settings and log keep paths; what was plain
+before may survive on the storage.
+
+### Not tried
+
+- On real phones, on a real NAS, on arm64, behind a proxy, over a bad network.
+- A library of 100,000 files, and with it the plan's measures against WebDAV.
+- Typing live with a phone's keyboards.
+- The certificate the server gets by itself (`-domain`): it needs a public
+  address.
+- **Nobody but its author has reviewed the encryption.** That is the first of
+  the conditions for taking the notice off, below.
 
 [sync-server.md](sync-server.md) (2026-12-22) asked whether one person with
 several devices needs a server of Niman's own, and answered with a small

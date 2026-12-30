@@ -61,7 +61,11 @@ corrected after the fact with `gh release edit` without re-tagging.
 | Android | `.apk` (the official build; **the release pipeline never builds the testing flavor** — see below) |
 | Linux | `.tar.gz`, `.AppImage`, `.pkg.tar.zst` (Arch) |
 | Windows | Inno Setup installer (`.exe`), portable `.zip` |
+| Sync server | `niman-server-<V>-<system>-<processor>` for Linux, Windows and macOS (`scripts/server-build.sh`), and the image `ghcr.io/nihmar/niman-server`, tagged `<V>` and `latest` |
 | macOS | `niman-<V>-macos.dmg` and `niman-<V>-macos.zip` (preview; the `.zip` keeps the bundle's symlinks and signature) |
+
+The image needs its package made public once, on GitHub, after the first release
+that pushes it: until then only the repository's owner can pull it.
 
 iOS is not built by the release: CI builds and tests it (`check.yml`), but
 it has no artifact until the app can be signed for a device and TestFlight.

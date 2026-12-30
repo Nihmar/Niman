@@ -499,6 +499,12 @@ Wi-Fi only on phones), and Disconnect. It is per library *and* per device — no
 `settings.json`, so a copied folder never starts syncing into the
 original's server. See [sync.md](sync.md).
 
+### Encryption on this device
+
+The library's own, on this device: turning it on with a password, locking it
+now, changing the password, opening it without asking, and taking the
+encryption off. See [encryption.md](encryption.md).
+
 ### Updates
 
 On a computer — Linux, Windows, macOS — Niman does not look for new

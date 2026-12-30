@@ -96,6 +96,11 @@ Full guides live in [`docs/`](docs/):
 - **Attachments:** every file that is not a note, with the notes that use it,
   the unused ones and the duplicates — see
   [attachments](docs/user/attachments.md).
+- **A server of your own** ([server/](docs/user/server.md), new and still
+  being tried out): end-to-end encrypted, changes in seconds, libraries, folders
+  or notes shared with other people, live writing in one note, every version
+  kept. One program or a Docker container.
+- **Encryption on the device**: a library only Niman opens, with a password.
 - **WebDAV sync** per library to Nextcloud, ownCloud, a NAS or any WebDAV
   folder, `http://` over a VPN included: automatic syncing after edits,
   on opening and every few minutes (Wi-Fi only if you like), an offline

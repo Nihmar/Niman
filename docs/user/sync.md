@@ -1,8 +1,16 @@
 # Sync
 
 Ways to have the same library on more than one device: let Niman sync it
-with a WebDAV server, sync it with a folder that another tool keeps in
-sync, or copy the folder with a tool of your own.
+with a WebDAV server, with [a server of its own](server.md), or with a folder
+that another tool keeps in sync, or copy the folder with a tool of your own.
+
+| | WebDAV | [Niman server](server.md) | Local folder |
+|---|---|---|---|
+| Needs | a server you have | a program or a container to run | another sync tool |
+| Changes arrive | within a minute | in seconds, live in an open note | when the tool brings them |
+| The server can read the notes | yes | no, unless you ask | — |
+| Other people | whoever has the password | each with their own rights | — |
+| Versions of every device | no | yes | no |
 
 ## WebDAV sync
 

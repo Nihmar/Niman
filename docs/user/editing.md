@@ -725,6 +725,10 @@ and the other version is kept in the note's
 [history](organization.md#history), with a notice. A note over about a million
 characters keeps your edits and does not merge.
 
+Synced with [the Niman server](server.md#write-together), a note open in two
+places is written together, letter by letter, with the other's cursor in it; a
+note shared with you to read opens for reading only.
+
 ### Opening and saving a note
 
 **A note that does not open.** The pane says why in one line — the file is no
