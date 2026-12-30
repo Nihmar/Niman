@@ -4,6 +4,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/flashcards/deck_summary.dart';
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/todo_store.dart';
@@ -144,6 +145,23 @@ void main() {
       final first = listed.first! as Map;
       expect(first['path'], 'Lists/Todo.md');
       expect(store.files['$dir/${first['file']}'], '{"kind":"list"}');
+    });
+
+    test('a library that was encrypted leaves nothing in the files', () async {
+      Future<void> publish() => publisher.publish(
+        library: '/n/Work',
+        name: 'Work',
+        todo: '{"rows":["secret"]}',
+        study: '{"total":"secret"}',
+        notes: [(path: 'Plan.md', title: 'secret', payload: '{"a":"secret"}')],
+      );
+      await publish();
+      expect(store.files.values.join(), contains('secret'));
+      DeviceFolders.sealedLibrary = '/n/Work';
+      addTearDown(() => DeviceFolders.sealedLibrary = null);
+      await publish();
+      expect(store.files.values.join(), isNot(contains('secret')));
+      expect(json(store.files['index.json'])['libraries'], hasLength(1));
     });
 
     test('two publishes at once both land, the index holding both', () async {

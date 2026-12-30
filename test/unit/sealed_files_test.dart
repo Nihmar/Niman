@@ -264,6 +264,24 @@ void main() {
     expect(await LibrarySeal.isSealed(root), isFalse);
   });
 
+  test('one that another program wrote beside it is kept, not lost', () async {
+    SealedFiles.roots = const [];
+    File(at('a.md')).writeAsStringSync('mine');
+    final drawn = await LibrarySeal.create(root, 'a password');
+    await LibrarySeal.sealFiles(root, drawn);
+    SealedFiles.roots = [(path: root, key: drawn)];
+    rawFile(at('a.md')).writeAsStringSync('theirs');
+    expect(await LibrarySeal.sealFiles(root, drawn), isEmpty);
+    expect(rawFile(at('a.md')).existsSync(), isFalse);
+    expect(
+      {
+        for (final one in Directory(root).listSync().whereType<File>())
+          if (p.extension(one.path) == '.md') one.readAsStringSync(),
+      },
+      {'mine', 'theirs'},
+    );
+  });
+
   test('what changes in the folder is told by its own name', () async {
     final events = <String>[];
     final watch = Directory(root)

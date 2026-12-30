@@ -326,20 +326,6 @@ List<SettingsArea> settingsAreas({
         ),
       ),
     SettingsArea(
-      id: SettingsAreaId.encryption,
-      group: SettingsGroup.library,
-      rowKey: const Key('settings-area-encryption'),
-      icon: () => Icons.lock_outline,
-      title: AppStrings.sealTitle,
-      subtitle: () => DeviceFolders.sealedLibrary != null
-          ? AppStrings.sealOn
-          : AppStrings.sealOff,
-      build: (highlight) => SettingsHighlight(
-        target: highlight,
-        child: SealSettings(controller: controller),
-      ),
-    ),
-    SettingsArea(
       id: SettingsAreaId.features,
       group: SettingsGroup.library,
       rowKey: const Key('settings-area-features'),
@@ -467,6 +453,18 @@ List<SettingsArea> settingsAreas({
           : null,
       build: (highlight) =>
           SettingsIndexScreen(controller: controller, highlight: highlight),
+    ),
+    SettingsArea(
+      id: SettingsAreaId.encryption,
+      group: SettingsGroup.library,
+      rowKey: const Key('settings-area-encryption'),
+      icon: () => Icons.lock_outline,
+      title: AppStrings.sealTitle,
+      subtitle: () => DeviceFolders.sealedLibrary != null
+          ? AppStrings.sealOn
+          : AppStrings.sealOff,
+      build: (highlight) =>
+          SealSettings(controller: controller, highlight: highlight),
     ),
     SettingsArea(
       id: SettingsAreaId.transfer,

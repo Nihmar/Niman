@@ -6,11 +6,13 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/todo/reminder_backend_desktop.dart';
 import 'package:niman/src/todo/reminder_backend_plugin.dart';
 import 'package:niman/src/todo/reminder_health.dart';
 import 'package:niman/src/todo/reminder_settings.dart';
 import 'package:niman/src/todo/reminders.dart';
+import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_desktop_notifier.dart';
 import '../fakes/fake_reminder_backend.dart';
@@ -133,6 +135,16 @@ void main() {
         reason: 'the soonest ones, not the first listed',
       );
       await service.dispose();
+    });
+
+    test('of an encrypted library it does not say what it is about', () async {
+      DeviceFolders.sealedLibrary = '/n';
+      addTearDown(() => DeviceFolders.sealedLibrary = null);
+      await serviceOf().reconcile(wanted([reminderAt(1, title: 'secret')]));
+      final one = backend.scheduled.single;
+      expect(one.title, AppStrings.sealReminder);
+      expect(one.body, AppStrings.sealReminderAbout);
+      expect(one.when, reminderAt(1).when);
     });
 
     test('an empty set clears everything', () async {

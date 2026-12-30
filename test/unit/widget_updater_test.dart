@@ -3,6 +3,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/widget/widget_configs.dart';
 import 'package:niman/src/widget/widget_updater.dart';
 
@@ -39,6 +40,17 @@ void main() {
     expect(updates, [
       ('TodoWidgetProvider', 'dev.niman.niman.TodoWidgetProvider'),
     ]);
+  });
+
+  test('nothing of an encrypted library is handed over', () async {
+    DeviceFolders.sealedLibrary = '/n';
+    addTearDown(() => DeviceFolders.sealedLibrary = null);
+    await updater().push(
+      provider: WidgetProvider.todo,
+      androidWidgetId: 7,
+      payload: '{"rows":[]}',
+    );
+    expect(saves, [('todo_7', null)]);
   });
 
   test('a clear saves null and refreshes', () async {

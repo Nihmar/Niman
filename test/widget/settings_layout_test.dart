@@ -143,6 +143,7 @@ void main() {
       'catalogs',
       'trashHistory',
       'searchIndex',
+      'encryption',
       'transfer',
     ]);
 

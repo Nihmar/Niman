@@ -98,7 +98,7 @@ final class _LintDockPaneState extends State<LintDockPane> {
     final crlf = read.contains('\r\n');
     final text = read.replaceAll('\r\n', '\n');
     final rules = await _rules();
-    final issues = await runApart(() => _issuesOf((text, rules)));
+    final issues = await _issuesApart(text, rules);
     if (!mounted || turn != _turn) return;
     setState(() {
       _tooLong = false;
@@ -244,6 +244,7 @@ final class _LintDockPaneState extends State<LintDockPane> {
   static String _shown(String line) => line.trim().isEmpty ? '¶' : line;
 }
 
-/// The check the isolate runs: [job] is the note's text and the rules.
-List<LintIssue> _issuesOf((String, Set<LintRule>) job) =>
-    lintIssues(job.$1, job.$2);
+/// The check, in an isolate of its own: out here, so that it is sent these
+/// two and not the pane.
+Future<List<LintIssue>> _issuesApart(String text, Set<LintRule> rules) =>
+    runApart(() => lintIssues(text, rules));

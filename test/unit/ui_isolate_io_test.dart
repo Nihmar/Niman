@@ -36,6 +36,20 @@ const Map<String, String> _offTheUiIsolate = {
   'core/files_blocking.dart':
       'the hash and the name check, in isolates (files.dart is not allowed)',
   'core/library_state_file.dart': 'the load its Isolate.run calls',
+  'core/sealed/library_seal.dart': 'the work on every file, in Isolate.run',
+  'core/sealed/open_pdf.dart':
+      'pdfium asking for a part of an encrypted PDF, where the PDF is open',
+  'core/sealed/outside_file.dart':
+      "the synchronous half of dart:io's File, for whoever calls it",
+  'core/sealed/sealed_directory.dart':
+      "the synchronous half of dart:io's Directory, for whoever calls it",
+  'core/sealed/sealed_file.dart':
+      "the synchronous half of dart:io's File, for whoever calls it",
+  'core/sealed/sealed_files.dart':
+      "dart:io's own synchronous look, for whoever calls it",
+  'core/sealed/sealed_piece_file.dart':
+      'a file of an encrypted library open in pieces: 64 KB a call, where '
+      'its owner runs',
   'core/temp_sweep_blocking.dart': "the sweep's walk, in Isolate.run",
   'db/index_note_content.dart': 'the note reads of the reader isolate',
   'db/index_scan.dart': 'the walk, the listing and the probes, in isolates',
@@ -136,6 +150,8 @@ const Map<String, String> _offTheUiIsolate = {
       'the dictionary search and load, in Isolate.run',
   'sync/local/local_folder_server.dart':
       "every request, on the server's own spawned isolate",
+  'sync/server/live_base.dart': "readLiveFile's read, in Isolate.run",
+  'sync/server/server_library_copy.dart': "the copy's zip, in Isolate.run",
   'sync/state_file_merge.dart': 'the two sides, in Isolate.run',
   'sync/sync_probe.dart': "the watcher batch's probe, in Isolate.run",
   'sync/sync_scanner_blocking.dart': 'scanLocalFiles, in Isolate.run',

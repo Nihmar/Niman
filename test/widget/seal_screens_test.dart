@@ -185,13 +185,9 @@ final class _HomeState extends State<_Home> {
   Widget build(BuildContext context) => ValueListenableBuilder(
     valueListenable: LibrarySeals.shared.asks,
     builder: (context, locked, _) => switch (widget.session.phase) {
-      LibraryPhase.ready => Scaffold(
-        body: SafeArea(
-          child: SingleChildScrollView(
-            key: ValueKey(DeviceFolders.sealedLibrary),
-            child: SealSettings(controller: widget.session),
-          ),
-        ),
+      LibraryPhase.ready => SealSettings(
+        key: ValueKey(DeviceFolders.sealedLibrary),
+        controller: widget.session,
       ),
       LibraryPhase.none when locked != null => UnlockLibraryScreen(
         controller: widget.session,

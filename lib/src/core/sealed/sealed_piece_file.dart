@@ -9,6 +9,9 @@ import 'package:niman/src/core/sealed/sealed_format.dart';
 ///
 /// What is asked in a future is done at once all the same: it is a piece or
 /// two, unless a great deal is asked in one call.
+// ponytail: so the save of a huge note and the upload of a file block the
+// interface a couple of milliseconds every 64 KB; an isolate that keeps the
+// file open would not.
 final class SealedPieceFile implements RandomAccessFile {
   new _(this._raw, this.path, this._cipher, this._length, {this._at = -1});
 

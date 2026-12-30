@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show Key;
 import 'package:niman/src/activity/activity_choice.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
@@ -124,6 +126,19 @@ List<SettingsSearchRow> librarySearchRows(SettingsSearchScope scope) {
       rowKey: SettingsKeys.navigationPhoneBar,
       areaId: SettingsAreaId.navigation,
     ),
+    for (final (title, key) in [
+      (AppStrings.sealKeep, 'seal-keep'),
+      if (DeviceFolders.sealedLibrary != null) ...[
+        (AppStrings.sealLock, 'seal-lock'),
+        (AppStrings.sealChange, 'seal-change'),
+        (AppStrings.sealStop, 'seal-stop'),
+      ],
+    ])
+      SettingsSearchRow(
+        title: title,
+        rowKey: Key(key),
+        areaId: SettingsAreaId.encryption,
+      ),
     // The switches of Features (#1109): found by their names, and opened
     // with their row flashed. The value is what the library does, so a
     // child whose parent is off reads Off.

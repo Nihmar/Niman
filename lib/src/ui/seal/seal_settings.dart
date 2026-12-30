@@ -8,6 +8,7 @@ import 'package:niman/src/core/sealed/sealed_files.dart';
 import 'package:niman/src/library/library_seals.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/seal/seal_work_page.dart';
+import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
@@ -17,10 +18,13 @@ import 'package:path/path.dart' as p;
 /// and, once it is, what can be done with it.
 final class SealSettings extends ConsumerStatefulWidget {
   /// The encryption of the library open in [controller].
-  const new({required this.controller, super.key});
+  const new({required this.controller, this.highlight, super.key});
 
   /// The open library.
   final LibrarySession controller;
+
+  /// The row the search was looking for.
+  final Key? highlight;
 
   @override
   ConsumerState<SealSettings> createState() => _SealSettingsState();
@@ -164,77 +168,91 @@ final class _SealSettingsState extends ConsumerState<SealSettings> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (final text in [
-        AppStrings.sealAbout,
-        AppStrings.sealAboutOthers,
-        AppStrings.sealAboutLess,
-        if (!_sealed) AppStrings.sealAboutForget,
-      ])
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-          child: Text(text),
-        ),
-      const SizedBox(height: 16),
-      if (!_sealed)
-        for (final (key, field, label) in [
-          ('seal-password', _password, AppStrings.sealPassword),
-          ('seal-again', _again, AppStrings.sealAgain),
+  Widget build(BuildContext context) => SettingsAreaShell(
+    title: AppStrings.sealTitle,
+    controller: widget.controller,
+    library: true,
+    highlight: widget.highlight,
+    body: ListView(
+      padding: const EdgeInsets.only(bottom: 16),
+      children: [
+        for (final text in [
+          AppStrings.sealAbout,
+          AppStrings.sealAboutOthers,
+          AppStrings.sealAboutLess,
+          if (!_sealed) AppStrings.sealAboutForget,
         ])
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: TextField(
-              key: Key(key),
-              controller: field,
-              obscureText: true,
-              enableSuggestions: false,
-              autocorrect: false,
-              decoration: InputDecoration(
-                labelText: label,
-                errorText: field == _again ? _error : null,
-                border: const OutlineInputBorder(),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Text(text),
+          ),
+        const SizedBox(height: 16),
+        if (!_sealed)
+          for (final (key, field, label) in [
+            ('seal-password', _password, AppStrings.sealPassword),
+            ('seal-again', _again, AppStrings.sealAgain),
+          ])
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: TextField(
+                key: Key(key),
+                controller: field,
+                obscureText: true,
+                enableSuggestions: false,
+                autocorrect: false,
+                decoration: InputDecoration(
+                  labelText: label,
+                  errorText: field == _again ? _error : null,
+                  border: const OutlineInputBorder(),
+                ),
               ),
             ),
+        HighlightRow(
+          key: const Key('seal-keep'),
+          child: SettingsSwitchRow(
+            title: AppStrings.sealKeep,
+            description: AppStrings.sealKeepAbout,
+            value: _keep,
+            onChanged: (keep) => _setKeep(keep: keep),
           ),
-      SettingsSwitchRow(
-        key: const Key('seal-keep'),
-        title: AppStrings.sealKeep,
-        description: AppStrings.sealKeepAbout,
-        value: _keep,
-        onChanged: (keep) => _setKeep(keep: keep),
-      ),
-      if (!_sealed)
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: FilledButton(
-            key: const Key('seal-start'),
-            onPressed: _seal,
-            child: Text(AppStrings.sealStart),
+        ),
+        if (!_sealed)
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: FilledButton(
+              key: const Key('seal-start'),
+              onPressed: _seal,
+              child: Text(AppStrings.sealStart),
+            ),
+          )
+        else ...[
+          HighlightRow(
+            key: const Key('seal-lock'),
+            child: SettingsActionRow(
+              title: AppStrings.sealLock,
+              description: AppStrings.sealLockAbout,
+              onTap: _lock,
+            ),
           ),
-        )
-      else ...[
-        SettingsActionRow(
-          key: const Key('seal-lock'),
-          title: AppStrings.sealLock,
-          description: AppStrings.sealLockAbout,
-          onTap: _lock,
-        ),
-        SettingsActionRow(
-          key: const Key('seal-change'),
-          title: AppStrings.sealChange,
-          onTap: _change,
-        ),
-        SettingsActionRow(
-          key: const Key('seal-stop'),
-          title: AppStrings.sealStop,
-          description: AppStrings.sealStopAbout,
-          destructive: true,
-          onTap: _unseal,
-        ),
+          HighlightRow(
+            key: const Key('seal-change'),
+            child: SettingsActionRow(
+              title: AppStrings.sealChange,
+              onTap: _change,
+            ),
+          ),
+          HighlightRow(
+            key: const Key('seal-stop'),
+            child: SettingsActionRow(
+              title: AppStrings.sealStop,
+              description: AppStrings.sealStopAbout,
+              destructive: true,
+              onTap: _unseal,
+            ),
+          ),
+        ],
       ],
-    ],
+    ),
   );
 }
 
