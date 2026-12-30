@@ -9,6 +9,7 @@ import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/ui/note_headed.dart';
 import 'package:niman/src/ui/note_links.dart';
+import 'package:niman/src/ui/note_live_frame.dart';
 import 'package:niman/src/ui/note_view_parts.dart';
 
 /// The read pane with the frontmatter fields panel over it (#157), or the
@@ -25,7 +26,8 @@ final class NoteReadPane extends StatelessWidget {
     note: parts.view.path,
     head: parts.frontmatter.head(parts.view.options.noteColumn),
     scroll: parts.previewScroll,
-    builder: _read,
+    builder: (context, headExtent) =>
+        NoteLiveFrame(live: parts.live, child: _read(context, headExtent)),
   );
 
   /// The preview, at the *note* text size rather than the interface one

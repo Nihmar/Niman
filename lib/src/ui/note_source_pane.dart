@@ -10,7 +10,9 @@ import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/surface.dart';
 import 'package:niman/src/ui/note_editor_frame.dart';
 import 'package:niman/src/ui/note_headed.dart';
+import 'package:niman/src/ui/note_live_frame.dart';
 import 'package:niman/src/ui/note_view_parts.dart';
+import 'package:niman/src/ui/template_note.dart';
 import 'package:niman/src/ui/tree_link_drop.dart';
 import 'package:path/path.dart' as p;
 
@@ -50,7 +52,7 @@ final class NoteSourcePane extends StatelessWidget {
         buffer: buffer,
         surface: surface,
         lineTokens: plainTextTokensOf(p.basename(parts.view.path)),
-        templateCommands: NoteViewParts.templateIn(parts.view),
+        templateCommands: isTemplateNote(parts.view),
         wikilinkSuggester: parts.view.services.wikilinkSuggester,
         deadLinks: parts.deadLinks,
         onLinkHover: parts.preview.editorHover,
@@ -94,9 +96,7 @@ final class NoteSourcePane extends StatelessWidget {
         spellCheck: parts.spellCheck(),
         // Only a template is checked: a `{{…}}` in an ordinary note is text
         // like any other (T-TPL-09).
-        templateCheck: NoteViewParts.templateIn(parts.view)
-            ? parts.templateCheck
-            : null,
+        templateCheck: isTemplateNote(parts.view) ? parts.templateCheck : null,
         activeItems: parts.activeFormats,
         // What `live` draws in place of the source it hides: the formulas
         // and pictures the read view draws, from the same cache and disk.
@@ -111,6 +111,7 @@ final class NoteSourcePane extends StatelessWidget {
         },
         onSelection: (selection) {
           parts.surfaceCaretLine = buffer.lineOf(selection.extent) + 1;
+          parts.live.moved();
         },
       ),
     );
@@ -150,7 +151,12 @@ final class NoteSourcePane extends StatelessWidget {
             ? parts.frontmatter.head(parts.view.options.noteColumn)
             : null,
         scroll: parts.sourceScroll,
-        builder: (context, headExtent) => dropping(headExtent),
+        builder: (context, headExtent) => NoteLiveFrame(
+          live: parts.live,
+          editor: parts.sourceViewKey,
+          scroll: parts.sourceScroll,
+          child: dropping(headExtent),
+        ),
       ),
     );
   }

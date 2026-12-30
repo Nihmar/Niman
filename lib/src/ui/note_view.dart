@@ -24,7 +24,6 @@ import 'package:niman/src/ui/note_place.dart';
 import 'package:niman/src/ui/note_read_pane.dart';
 import 'package:niman/src/ui/note_related_counters.dart';
 import 'package:niman/src/ui/note_services.dart';
-import 'package:niman/src/ui/note_session.dart';
 import 'package:niman/src/ui/note_source_pane.dart';
 import 'package:niman/src/ui/note_stats.dart';
 import 'package:niman/src/ui/note_toolbar.dart';
@@ -35,6 +34,7 @@ import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/note_view_parts.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/projects/note_sheet.dart';
+import 'package:niman/src/ui/template_note.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_embed.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -570,6 +570,7 @@ final class _NoteViewState extends State<NoteView>
     // session. The disk stamp is the old file's, which the move kept, so a
     // rewrite of this note's links by the move still reads as a change.
     _parts.session.moved(widget.path);
+    _parts.live.follow();
     _parts.unsaved?.noteChanged();
     // Its links resolve from where it is now.
     _parts.deadLinks
@@ -598,6 +599,7 @@ final class _NoteViewState extends State<NoteView>
     _parts.unsaved?.unregister(_parts.unsavedNote);
     widget.services.spellCheck?.removeListener(_onSpellCheckChanged);
     _parts.sourceFind.dispose();
+    _parts.live.dispose();
     _parts.saves.failure.removeListener(_parts.onSaveFailureChanged);
     unawaited(_diskChanges?.cancel());
     _parts.stats
@@ -661,12 +663,8 @@ final class _NoteViewState extends State<NoteView>
   void _retryLoad() => _parts.session.retry(widget.path);
 
   /// Adopts the disk text when it changed under a clean note
-  /// ([NoteSession.reload]). The test seam reads nothing, so it has no
-  /// stamp to check and reads on.
-  Future<void> _reloadIfChanged() => _parts.session.reload(
-    widget.path,
-    checkStamp: widget.services.readNote == null,
-  );
+  /// ([NoteViewParts.reload]).
+  Future<void> _reloadIfChanged() => _parts.reload();
 
   @override
   void openFind({bool replace = false}) => _parts.openFind(replace: replace);
@@ -857,7 +855,7 @@ final class _NoteViewState extends State<NoteView>
                 wordGoal: _parts.stats.wordGoal,
                 // Only a template is counted; elsewhere the checker
                 // never ran and stays at nothing (T-TPL-09).
-                templateProblems: NoteViewParts.templateIn(widget)
+                templateProblems: isTemplateNote(widget)
                     ? _parts.templateCheck.problemCount
                     : 0,
                 statusText: _parts.status,

@@ -11,7 +11,6 @@ import 'package:niman/src/editor/plain_text.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/library/attachment_store.dart';
-import 'package:niman/src/library/note_gone.dart';
 import 'package:niman/src/links/link_preview.dart' show PreviewLimits;
 import 'package:niman/src/markdown/background_scan.dart';
 import 'package:niman/src/markdown/edit/source_find.dart';
@@ -43,8 +42,10 @@ import 'package:niman/src/ui/note_inserts.dart';
 import 'package:niman/src/ui/note_kind_edits.dart';
 import 'package:niman/src/ui/note_link_actions.dart';
 import 'package:niman/src/ui/note_links.dart';
+import 'package:niman/src/ui/note_live.dart';
 import 'package:niman/src/ui/note_look_up.dart';
 import 'package:niman/src/ui/note_mind_map.dart';
+import 'package:niman/src/ui/note_notices.dart';
 import 'package:niman/src/ui/note_place.dart';
 import 'package:niman/src/ui/note_read_aloud.dart';
 import 'package:niman/src/ui/note_read_snapshot.dart';
@@ -151,6 +152,7 @@ final class NoteViewParts {
     // A note with nothing owed to its file, and no save running, is what its
     // stamp says it is, or it was changed from outside.
     final settled = !saves.dirty && !saves.busy;
+    live.leave();
     final stamp = settled ? disk.stamp : null;
     final saved = save();
     keeper.park(path, history, saved, unchanged: stamp);
@@ -517,6 +519,7 @@ final class NoteViewParts {
     onSaved: (path, stamp) {
       disk.stamp = stamp;
       unsaved?.noteChanged();
+      live.landed();
     },
     onSettled: () {
       if (mounted()) update(() {});
@@ -527,28 +530,37 @@ final class NoteViewParts {
     createNote: () => view.services.createNote,
     createNoteStream: () => view.services.createNoteStream,
     onExternalKept: (_) {
-      if (!mounted()) return;
-      ScaffoldMessenger.maybeOf(context())
-          ?.showSnackBar(SnackBar(content: Text(AppStrings.noteChangedOnDisk)));
+      if (mounted()) sayInNote(context(), AppStrings.noteChangedOnDisk);
     },
   );
 
-  /// The first failure of a run of saves is said once, with a snack bar; the
-  /// status row keeps saying it, and offers the retry (#1054).
+  /// The first failure of a run of saves is said once ([saySaveFailure]).
   void onSaveFailureChanged() {
     if (!mounted()) return;
-    final failure = saves.failure.value;
     update(() {});
-    if (failure == null || failure.attempts != 1) return;
-    // A note gone from disk is not a disk that would not take its text: the
-    // text is kept and the way back is said (#1321).
-    final gone = failure.error is NoteGoneException;
-    ScaffoldMessenger.maybeOf(context())?.showSnackBar(
-      SnackBar(
-        content: Text(
-          gone ? AppStrings.noteGoneSnack : AppStrings.noteSaveFailedSnack,
-        ),
-      ),
+    saySaveFailure(context(), saves.failure.value);
+  }
+
+  /// The note as others write it, and whether it may only be read (the sync
+  /// server).
+  late final NoteLive live = NoteLive(
+    server: () => view.services.server,
+    path: () => libraryPath,
+    surface: () => session.surface,
+    ready: () => session.ready && !session.loading,
+    saved: () => !saves.dirty && !saves.busy,
+    onlyRead: saves.markClean,
+    reread: reload,
+    refused: (why) => sayInNote(context(), why),
+  );
+
+  /// Takes the file's text when it changed under a clean note
+  /// ([NoteSession.reload]). A test's reader has no stamp to check.
+  Future<void> reload() async {
+    if (!mounted()) return;
+    await live.letIn(
+      () =>
+          session.reload(view.path, checkStamp: view.services.readNote == null),
     );
   }
 
@@ -570,6 +582,7 @@ final class NoteViewParts {
       ..edited()
       ..cleanIfSaved();
     unsaved?.noteChanged();
+    live.edited();
     lastCaretLine = caretLine ?? surfaceCaretLine ?? lastCaretLine;
     stats.schedule();
     deadLinks.edited();
@@ -621,16 +634,6 @@ final class NoteViewParts {
   /// together into paragraphs.
   static bool plainTextIn(NoteView view) =>
       isPlainTextFile(p.basename(view.path));
-
-  /// Whether [view] holds a template: a note of the library's template
-  /// folder, whose `{{…}}` commands the source colours.
-  static bool templateIn(NoteView view) {
-    final root = view.services.libraryRoot;
-    final folder = view.options.templateFolder;
-    if (root == null || folder == null || folder.isEmpty) return false;
-    if (!p.isWithin(root, view.path)) return false;
-    return isUnder(folder, relPath(view.path, root));
-  }
 
   /// Whether [view] shows its note in the WYSIWYG pane.
   static bool wysiwygIn(NoteView view) =>
@@ -835,6 +838,7 @@ final class NoteViewParts {
   /// of its kind, its statistics, its links, its preview and the place
   /// asked for.
   void opened() {
+    live.follow();
     final path = view.path;
     // The buffer's own length: the text joined for it was a copy of the whole
     // note on this isolate, kept for a log line and a callback (#1357).

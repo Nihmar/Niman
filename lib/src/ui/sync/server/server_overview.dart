@@ -156,6 +156,13 @@ final class _ServerOverviewState extends State<ServerOverview> {
               ),
             ),
           ),
+        SettingsSwitchRow(
+          key: const Key('server-live'),
+          title: AppStrings.srvLiveTitle,
+          description: AppStrings.srvLiveAbout,
+          value: _server.liveOn,
+          onChanged: (on) => unawaited(_server.setLive(on: on)),
+        ),
         SettingsActionRow(
           key: const Key('server-devices'),
           title: AppStrings.srvDevices,

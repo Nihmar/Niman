@@ -10,6 +10,7 @@ import 'package:niman/src/markdown/edit/closed_note_histories.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
+import 'package:niman/src/sync/server/server_sync.dart';
 import 'package:niman/src/ui/diagram_export_flow.dart';
 import 'package:niman/src/ui/note_save_pipeline.dart';
 import 'package:niman/src/ui/note_tasks_host.dart';
@@ -27,6 +28,7 @@ final class NoteServices {
   /// The services a library lends; none by default.
   const new({
     this.libraryRoot,
+    this.server,
     this.linkSource,
     this.wikilinkSuggester,
     this.tasks,
@@ -63,6 +65,10 @@ final class NoteServices {
   /// resolve under it, and inserted images are copied into
   /// `<root>/assets/`. Null (tests without a library) disables insert.
   final String? libraryRoot;
+
+  /// The library's side of a sync server, through which an open note is
+  /// written together with others; null without a library.
+  final ServerSync? server;
 
   /// The projects of the library, for the sheet of a note of one (#1591).
   final ProjectSheets? projects;

@@ -23,6 +23,9 @@ abstract interface class LiveEditor {
   /// Whether the keyboard is in the middle of a word it may still change.
   bool get composing;
 
+  /// Whether the text is in the note's file: a hint, it is looked at anyway.
+  bool get saved;
+
   /// Where the caret is, and what it has selected.
   ({int anchor, int extent}) get selection;
 }
@@ -122,7 +125,7 @@ final class LiveNote extends ChangeNotifier implements LiveSeat {
   final Map<String, LivePerson> _people = {};
 
   ServerLocation? _at;
-  LiveBase? _base;
+  late LiveBase _base;
   bool _asking = false;
   bool _open = false;
   bool _refused = false;
@@ -171,7 +174,8 @@ final class LiveNote extends ChangeNotifier implements LiveSeat {
   // --- the room -------------------------------------------------------------
 
   void _serverChanged() {
-    if (_closed) return;
+    if (_closed || _leaving) return;
+    if (!server.liveOn) return;
     final peer = server.connection?.peer;
     if (server.connected && (!_open || peer == _as)) {
       if (!_open) unawaited(_enter());
@@ -244,6 +248,8 @@ final class LiveNote extends ChangeNotifier implements LiveSeat {
       jsonDecode(utf8.decode(data! as List<int>));
 
   void _heard(Map<String, Object?> message) {
+    // On the way out only its own last letters matter.
+    if (_leaving && message['t'] != 'op') return;
     if (_closed || message['s'] != _at?.space || message['d'] != _at?.id) {
       return;
     }
@@ -354,7 +360,7 @@ final class LiveNote extends ChangeNotifier implements LiveSeat {
   }
 
   Future<void> _sendText(LiveText live) async {
-    final base = _left ?? _base!.text;
+    final base = _left ?? _base.text;
     await _send('snap', {
       'rev': live.rev,
       'data': _pack({
@@ -369,7 +375,7 @@ final class LiveNote extends ChangeNotifier implements LiveSeat {
 
   /// How new the version is that this device's text has grown from; 0 when
   /// the server has a newer one.
-  int get _seq => _at!.hash == _base!.hash ? _at!.seq : 0;
+  int get _seq => _at!.hash == _base.hash ? _at!.seq : 0;
 
   /// Takes the text of the others, and gives them what was written here.
   void _join(Map<String, Object?> snap, Object? ops) {
@@ -392,14 +398,14 @@ final class LiveNote extends ChangeNotifier implements LiveSeat {
     }
     // Both texts have grown from the older of the two versions; the one here
     // is the older too when it is an earlier point of this very room.
-    final here = _at!.hash == _base!.hash
+    final here = _at!.hash == _base.hash
         ? LiveMark.read(_at!.live)?.room
         : null;
     final base =
         _left ??
         (here != _room && _seq > (given['q']! as int)
             ? TextOp.fromJson(given['b']).apply(text)
-            : _base!.text);
+            : _base.text);
     _left = null;
     final theirs = TextOp.between(base, live.text);
     final ours = TextOp.between(base, mine);
@@ -585,6 +591,7 @@ final class LiveNote extends ChangeNotifier implements LiveSeat {
   Future<bool> _mark() async {
     final live = _live;
     if (live == null || !live.quiet || live.rev == _marked) return false;
+    if (!_writes || !editor.saved) return false;
     final (rev, text) = (live.rev, live.text);
     final file = await readLiveFile(
       p.joinAll([server.root, ...p.posix.split(path)]),
@@ -604,6 +611,8 @@ final class LiveNote extends ChangeNotifier implements LiveSeat {
     return true;
   }
 
+  @override
+  bool get leaving => _leaving;
   bool _leaving = false;
 
   /// Ends the session: what was typed last still goes out, and the file is
@@ -618,13 +627,15 @@ final class LiveNote extends ChangeNotifier implements LiveSeat {
     // The last save lands after the note is left.
     final patience = Stopwatch()..start();
     while (_live != null &&
+        _writes &&
         _open &&
         _marked != rev &&
         patience.elapsed < const Duration(seconds: 3) &&
         !await _mark()) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     }
-    unawaited(_send('close'));
+    // Opened again meanwhile, the room is the new session's.
+    if (identical(server.files.seats[path], this)) unawaited(_send('close'));
     dispose();
   }
 

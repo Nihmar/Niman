@@ -19,6 +19,7 @@ final class ServerAccount {
     this.name = '',
     this.fingerprint,
     this.recoveryShown = false,
+    this.live = true,
   });
 
   /// Reads [encode]'s text, or null when it is not one.
@@ -40,6 +41,7 @@ final class ServerAccount {
         name: json['name'] as String? ?? '',
         fingerprint: json['fingerprint'] as String?,
         recoveryShown: json['recovery'] == true,
+        live: json['live'] != false,
       );
     } on Object {
       return null;
@@ -76,6 +78,9 @@ final class ServerAccount {
   /// Whether the person has said they keep the recovery code.
   final bool recoveryShown;
 
+  /// Whether this device writes open notes together with others.
+  final bool live;
+
   /// This with what is given changed.
   ServerAccount copyWith({
     Uri? url,
@@ -83,6 +88,7 @@ final class ServerAccount {
     String? name,
     String? fingerprint,
     bool? recoveryShown,
+    bool? live,
   }) => ServerAccount(
     url: url ?? this.url,
     server: server,
@@ -94,6 +100,7 @@ final class ServerAccount {
     name: name ?? this.name,
     fingerprint: fingerprint ?? this.fingerprint,
     recoveryShown: recoveryShown ?? this.recoveryShown,
+    live: live ?? this.live,
   );
 
   /// As it is kept, in the system's secure storage and nowhere else.
@@ -108,6 +115,7 @@ final class ServerAccount {
     'name': name,
     'fingerprint': ?fingerprint,
     'recovery': recoveryShown,
+    'live': live,
   });
 }
 

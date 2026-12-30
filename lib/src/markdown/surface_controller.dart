@@ -151,6 +151,9 @@ final class MarkdownSurfaceController {
   /// Whether a view is showing the note.
   bool get hasView => _view != null;
 
+  /// Whether the keyboard is composing a word in the view.
+  bool get composing => _view?.editor.input.composing.isValid ?? false;
+
   /// Where the caret is, and what it has selected.
   SelectionModel get selection => _view?.selection ?? _pending;
 

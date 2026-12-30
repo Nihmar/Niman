@@ -63,6 +63,7 @@ void main() {
         onPaths: (_) {},
         settle: () async {},
         agreed: (_) async => null,
+        automatic: () => true,
         connectTo: (url, user) async {
           fake.status = SyncStatus(
             destination: SyncDestination(

@@ -30,6 +30,9 @@ final class LiveTestEditor implements LiveEditor {
   bool composing = false;
 
   @override
+  bool get saved => _saving == null;
+
+  @override
   ({int anchor, int extent}) selection = (anchor: 0, extent: 0);
 
   /// Whether what comes is saved too: not where the note may only be read.

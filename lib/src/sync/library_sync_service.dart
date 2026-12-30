@@ -67,6 +67,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
       connectTo: (url, user) => save(url: url, username: user),
       settle: syncNow,
       agreed: (path) => agreedOn(store, engine.ops, root, path),
+      automatic: () => _status.destination?.autoSync ?? false,
     )..addListener(notifyListeners);
   }
 
@@ -540,6 +541,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
       if (!run.joined && !_keptTwice.isClosed) {
         report.keptTwice.forEach(_keptTwice.add);
       }
+      server.synced();
       final idle = _runs == 1;
       _set(
         _status.copyWith(

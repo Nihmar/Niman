@@ -33,6 +33,7 @@ final class ServerSync extends ChangeNotifier {
     required this.connectTo,
     required this.settle,
     required this.agreed,
+    required this.automatic,
   }) {
     _hearing = host.events.listen(_heard);
   }
@@ -57,6 +58,28 @@ final class ServerSync extends ChangeNotifier {
 
   /// The version of the note at a path that was last agreed with the server.
   final Future<LiveBase?> Function(String path) agreed;
+
+  /// Whether the library is synced by itself on this device.
+  final bool Function() automatic;
+
+  /// Whether open notes are written together with others on this device.
+  bool get liveOn => _liveOn ?? connection?.account.live ?? true;
+  bool? _liveOn;
+
+  /// Turns [liveOn] on or off.
+  Future<void> setLive({required bool on}) async {
+    _liveOn = on;
+    notifyListeners();
+    final account = await this.account;
+    if (account != null) {
+      await host.accounts.write(account.copyWith(live: on));
+    }
+  }
+
+  /// A sync ended: a note may be on the server from now on.
+  void synced() {
+    if (active) notifyListeners();
+  }
 
   /// The notes open together with others, and their files.
   LiveFiles get files => host.live;

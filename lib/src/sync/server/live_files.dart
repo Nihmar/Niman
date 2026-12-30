@@ -17,6 +17,9 @@ abstract interface class LiveSeat {
   /// nothing: their file is the server's, whatever is on their screen.
   bool get writes;
 
+  /// Whether the note was left, and its last letters are on their way.
+  bool get leaving;
+
   /// Whether this is the device that saves the note for everyone.
   bool get leads;
 }
@@ -57,6 +60,9 @@ final class LiveFiles {
 
   /// The files, by path; one written since no longer has the mark's hash.
   final Map<String, LiveMark> marks = {};
+
+  /// Whether the note at [path] is open here, in a pane that writes it live.
+  bool busy(String path) => !(seats[path]?.leaving ?? true);
 
   /// Whether a sync has to ask about the file at [path].
   bool concerns(String path) =>
