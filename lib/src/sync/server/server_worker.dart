@@ -398,6 +398,17 @@ final class ServerWorker {
           live: head?.content.live,
           seq: head?.seq ?? 0,
         );
+      case 'hashes':
+        await _fresh();
+        return {for (final place in _tree.files) place.value.head.content.hash};
+      case 'restore':
+        final (String id, ServerContent content) =
+            data! as (String, ServerContent);
+        await _fresh();
+        final space = _spaceOf(id);
+        if (space == null) throw const ServerFailure(404, 'not-found');
+        await space.commit([ServerEdit.put(content, fresh: true)]);
+        return null;
       case 'mounts':
         await _fresh();
         return [

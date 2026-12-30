@@ -7,13 +7,11 @@ import 'package:niman/src/sync/server/server_api.dart';
 import 'package:niman/src/sync/server/server_certificates.dart';
 import 'package:niman/src/sync/server/server_cipher.dart';
 import 'package:niman/src/sync/server/server_entry.dart';
-import 'package:niman/src/sync/server/server_file.dart';
 import 'package:niman/src/sync/server/server_format.dart';
 import 'package:niman/src/sync/server/server_identity.dart';
 import 'package:niman/src/sync/server/server_keys.dart';
 import 'package:niman/src/sync/server/server_link.dart';
 import 'package:niman/src/sync/server/server_roster.dart';
-import 'package:niman/src/sync/server/server_space.dart';
 
 /// A device of the person using the app.
 typedef ServerDevice = ({
@@ -86,18 +84,6 @@ final class ServerSpaceInfo {
   final String? plainFolder;
 }
 
-/// A version of a file on the server.
-typedef ServerVersion = ({
-  String space,
-  ServerContent content,
-  bool personal,
-  int seq,
-  DateTime at,
-  String by,
-  bool deleted,
-  bool kept,
-});
-
 /// What a person does on a server besides syncing: people, devices, links,
 /// history. Each call asks the server anew and checks what it says.
 final class ServerClient {
@@ -117,18 +103,20 @@ final class ServerClient {
 
   Future<ServerIdentity>? _identity;
 
-  Future<ServerIdentity> get _me =>
+  /// Who this is, with the keys to sign and open with.
+  Future<ServerIdentity> get person =>
       _identity ??= ServerIdentity.of(account.seeds);
 
   /// Ends the connections.
   void close() => api.close();
 
+  /// What the server says of [space], checked, with its keys.
   Future<({ServerRoster roster, ServerKeys keys, Map<String, Object?> json})>
-  _open(String space) async {
+  opened(String space) async {
     final json = await api.call('GET', 'spaces/$space');
     final read = await ServerKeys.read(
       json,
-      identity: await _me,
+      identity: await person,
       user: account.user,
     );
     return (roster: read.roster, keys: read.keys, json: json);
@@ -143,7 +131,7 @@ final class ServerClient {
     if (json['seed'] case final String sealed) {
       await _follow(bytesIn(sealed));
     }
-    final identity = await _me;
+    final identity = await person;
     return ServerMe(
       admin: json['admin'] == true,
       creates: json['creates'] == true,
@@ -195,7 +183,7 @@ final class ServerClient {
       for (final seed in json['seeds']! as List<Object?>) bytesIn(seed),
     ];
     if (seeds.length <= account.seeds.length) return;
-    final held = await _me;
+    final held = await person;
     if (toHex(seeds[account.seeds.length - 1]) != toHex(account.seeds.last) ||
         !await verifyText(
           _seedText(account.user, seeds.last),
@@ -244,11 +232,11 @@ final class ServerClient {
   /// and the recovery code is another.
   Future<void> removeDevice(String id) async {
     await api.call('DELETE', 'devices/$id');
-    final old = await _me;
+    final old = await person;
     final seeds = [...account.seeds, randomBytes(32)];
     final next = await ServerIdentity.of(seeds);
     final spaces = await this.spaces();
-    final open = [for (final space in spaces) await _open(space.id)];
+    final open = [for (final space in spaces) await opened(space.id)];
     final page = await api.call('GET', 'me');
     final payload = utf8.encode(
       jsonEncode({
@@ -322,7 +310,7 @@ final class ServerClient {
 
   /// Makes a space called [title]; answers its name on the server.
   Future<String> createSpace(String title, {String kind = 'library'}) async {
-    final identity = await _me;
+    final identity = await person;
     final nonce = randomBytes(16);
     final id = spaceIdOf(identity.signing.public, nonce);
     final keys = ServerKeys.first(id);
@@ -368,12 +356,12 @@ final class ServerClient {
     number: DateTime.now().millisecondsSinceEpoch,
     by: account.user,
     name: name,
-    with_: (await _me).signing,
+    with_: (await person).signing,
   );
 
   /// Reads who is in [space] and how it is set.
   Future<ServerSpaceInfo> info(String space) async {
-    final open = await _open(space);
+    final open = await opened(space);
     final people = <ServerPerson>[];
     var title = '';
     for (final member in open.roster.present) {
@@ -400,7 +388,7 @@ final class ServerClient {
 
   /// A link that lets one person into [space] as [role].
   Future<ServerLink> invite(String space, ServerRole role) async {
-    final open = await _open(space);
+    final open = await opened(space);
     final link = ServerLink.create(
       account.url,
       fingerprint: account.fingerprint,
@@ -414,7 +402,7 @@ final class ServerClient {
       pub: signing.public,
       role: role,
       expires: expires,
-      owner: (await _me).signing,
+      owner: (await person).signing,
     );
     final mine = await openMemberName(
       open.keys,
@@ -447,7 +435,7 @@ final class ServerClient {
 
   /// Gives [user] another [role] in [space].
   Future<void> setRole(String space, String user, ServerRole role) async {
-    final open = await _open(space);
+    final open = await opened(space);
     if (user == account.user && role != ServerRole.owner) {
       // Those this owner let in stay in by the word of another.
       await _vouchAgain(open, {user});
@@ -462,7 +450,7 @@ final class ServerClient {
     Uint8List? name,
     bool withKey = false,
   }) async {
-    final identity = await _me;
+    final identity = await person;
     await api.call(
       'PUT',
       'spaces/${keys.space}/members/${member.user}',
@@ -503,14 +491,14 @@ final class ServerClient {
   /// Takes [user] out of [space], which gets a new key: what is written from
   /// now on is not for them, wherever they find it.
   Future<void> removePerson(String space, String user) async {
-    await _vouchAgain(await _open(space), {user});
+    await _vouchAgain(await opened(space), {user});
     await _rekey(space, remove: {user});
   }
 
   Future<void> _rekey(String space, {Set<String> remove = const {}}) async {
-    final open = await _open(space);
+    final open = await opened(space);
     final next = open.keys.next();
-    final identity = await _me;
+    final identity = await person;
     await api.call(
       'POST',
       'spaces/$space/rekey',
@@ -546,7 +534,7 @@ final class ServerClient {
   /// [name], where whoever runs it can read them; null stops it and deletes
   /// the folder, and draws a new key, since the server knew this one.
   Future<void> setPlain(String space, String? name) async {
-    if (name != null) return await _setPlain((await _open(space)).keys, name);
+    if (name != null) return await _setPlain((await opened(space)).keys, name);
     await api.call('PUT', 'spaces/$space/plain', body: <String, Object?>{});
     await _rekey(space);
   }
@@ -567,10 +555,10 @@ final class ServerClient {
   /// the [library] around them: whoever is in the library has its folders,
   /// with the same role. Only an owner can; for anyone else it does nothing.
   Future<void> alignMounts(String library, Iterable<String> mounts) async {
-    final around = await _open(library);
+    final around = await opened(library);
     if (around.roster.members[account.user]?.role != ServerRole.owner) return;
     for (final mount in mounts) {
-      final open = await _open(mount);
+      final open = await opened(mount);
       if (open.roster.members[account.user]?.role != ServerRole.owner) continue;
       final title = (await openMemberName(
         open.keys,
@@ -615,94 +603,4 @@ final class ServerClient {
       if (gone.isNotEmpty) await _rekey(mount, remove: gone);
     }
   }
-
-  // --- history ------------------------------------------------------------
-
-  Future<List<ServerVersion>> _versions(
-    String space,
-    List<Object?> entries,
-  ) async {
-    final open = await _open(space);
-    final identity = await _me;
-    final names = <String, String>{};
-    for (final member in open.roster.members.values) {
-      names[member.user] = (await openMemberName(
-        open.keys,
-        member.certificate.name,
-      )).name;
-    }
-    final out = <ServerVersion>[];
-    for (final one in entries) {
-      final entry = one! as Map<String, Object?>;
-      final blob = bytesIn(entry['blob']);
-      final path = entry['path']! as String;
-      final personal = (entry['owner'] as String? ?? '').isNotEmpty;
-      final epoch = ServerCipher.epochOf(blob);
-      final content = ServerContent.fromJson(
-        jsonDecode(
-          utf8.decode(
-            await ServerCipher.open(
-              blob,
-              key: personal
-                  ? identity.personalKey(epoch)
-                  : open.keys.keyOf(epoch),
-              purpose: 'entry',
-              context: '$space/$path',
-            ),
-          ),
-        ) as Map<String, Object?>,
-      );
-      if (content.mount != null) continue;
-      out.add((
-        space: space,
-        content: content,
-        personal: personal,
-        seq: entry['seq']! as int,
-        at: DateTime.fromMillisecondsSinceEpoch(entry['at']! as int),
-        by: names[entry['user']] ?? '',
-        deleted: entry['del'] == true,
-        kept: entry['keep'] == true,
-      ));
-    }
-    return out;
-  }
-
-  /// The versions the server has of the file it calls [id] in [space], newest
-  /// first.
-  Future<List<ServerVersion>> versions(String space, String id) async {
-    final json = await api.call('GET', 'spaces/$space/files/$id/versions');
-    return await _versions(space, json['versions']! as List<Object?>);
-  }
-
-  /// The files that are gone from [space], each as it was last.
-  Future<List<ServerVersion>> deleted(String space) async {
-    final json = await api.call('GET', 'spaces/$space/deleted');
-    return await _versions(space, json['files']! as List<Object?>);
-  }
-
-  /// The content of [version].
-  Future<Uint8List> contentOf(ServerVersion version) async {
-    final keys = (await _open(version.space)).keys;
-    final identity = await _me;
-    final out = BytesBuilder(copy: false);
-    await openPieces(
-      api,
-      version.space,
-      version.content,
-      version.personal ? identity.personalKey : keys.keyOf,
-    ).forEach(out.add);
-    return out.takeBytes();
-  }
-
-  /// Marks [version] of the file [id] to be kept for ever, or not.
-  Future<void> keep(ServerVersion version, String id, {required bool keep}) =>
-      api.call(
-        'POST',
-        'spaces/${version.space}/files/$id/keep',
-        body: {'seq': version.seq, 'keep': keep},
-      );
-
-  /// Forgets the deleted file [id] of [space], its past included.
-  Future<void> erase(String space, String id) =>
-      api.call('DELETE', 'spaces/$space/files/$id');
 }

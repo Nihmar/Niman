@@ -46,6 +46,7 @@ Future<void> openNoteHistory(
         ops: ops,
         path: path,
         limit: limit,
+        server: session.sync?.server,
         links: links,
         window: window,
       ),

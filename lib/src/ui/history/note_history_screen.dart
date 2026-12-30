@@ -6,12 +6,15 @@ import 'package:niman/src/core/theme_tokens.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/library_links.dart';
+import 'package:niman/src/sync/server/server_sync.dart';
 import 'package:niman/src/ui/diff/diff_view.dart';
 import 'package:niman/src/ui/history/history_labels.dart';
 import 'package:niman/src/ui/history/note_version_screen.dart';
 import 'package:niman/src/ui/history/version_picker.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/sync/server/server_page.dart';
+import 'package:niman/src/ui/sync/server/server_versions_page.dart';
 import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
@@ -30,6 +33,7 @@ final class NoteHistoryScreen extends StatefulWidget {
     required this.ops,
     required this.path,
     required this.limit,
+    this.server,
     this.links,
     this.window,
     this.now = DateTime.now,
@@ -45,6 +49,10 @@ final class NoteHistoryScreen extends StatefulWidget {
 
   /// How many versions the library keeps.
   final int limit;
+
+  /// The sync server the library is on, whose versions are offered too; null
+  /// on none.
+  final ServerSync? server;
 
   /// Where the cards of a whiteboard find their files; null looks for none.
   final LibraryLinks? links;
@@ -156,6 +164,20 @@ final class _NoteHistoryScreenState extends State<NoteHistoryScreen> {
     if (restored == true && mounted) Navigator.pop(context, version);
   }
 
+  Future<void> _openServer(ServerSync server) async {
+    final restored = await openServerPage<HistoryVersion>(
+      context,
+      ServerVersionsPage(
+        server: server,
+        ops: widget.ops,
+        path: widget.path,
+        links: widget.links,
+        now: widget.now,
+      ),
+    );
+    if (restored != null && mounted) Navigator.pop(context, restored);
+  }
+
   Future<void> _compare(HistoryManifest manifest) => _picker.compare(
     context,
     ops: widget.ops,
@@ -239,6 +261,15 @@ final class _NoteHistoryScreenState extends State<NoteHistoryScreen> {
         subtitle: Text(AppStrings.historyCurrentSubtitle),
         tileColor: theme.colorScheme.primary.withValues(alpha: 0.08),
       ),
+      if (widget.server case final server? when server.active)
+        ListTile(
+          key: const Key('history-server'),
+          leading: const Icon(Icons.dns_outlined),
+          title: Text(AppStrings.srvVersions),
+          subtitle: Text(AppStrings.srvVersionsAbout),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _openServer(server),
+        ),
     ];
     String? day;
     for (final version in newestFirst) {

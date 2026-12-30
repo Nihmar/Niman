@@ -12,6 +12,7 @@ import 'package:niman/src/ui/sync/server/server_devices_page.dart';
 import 'package:niman/src/ui/sync/server/server_dialogs.dart';
 import 'package:niman/src/ui/sync/server/server_page.dart';
 import 'package:niman/src/ui/sync/server/server_people_page.dart';
+import 'package:niman/src/ui/sync/server/server_versions_page.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// What a library on a sync server has in the sync settings, in place of a
@@ -103,6 +104,23 @@ final class _ServerOverviewState extends State<ServerOverview> {
     await _load();
   }
 
+  /// Asks first, both ways: one lets the server read the library, the other
+  /// deletes a folder there.
+  Future<void> _setPlain(String space, {required bool on}) async {
+    if (_busy) return;
+    final yes = await confirmServerChange(
+      context,
+      title: AppStrings.srvPlainTitle,
+      body: on ? AppStrings.srvPlainAbout : AppStrings.srvPlainOff,
+      action: AppStrings.srvContinue,
+    );
+    if (!yes) return;
+    final title = _found!.info.title;
+    await _do(
+      () => _server.use((client) => client.setPlain(space, on ? title : null)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final place = _server.place;
@@ -163,6 +181,22 @@ final class _ServerOverviewState extends State<ServerOverview> {
           value: _server.liveOn,
           onChanged: (on) => unawaited(_server.setLive(on: on)),
         ),
+        if (role != ServerRole.reader)
+          SettingsActionRow(
+            key: const Key('server-deleted'),
+            title: AppStrings.srvDeleted,
+            description: AppStrings.srvDeletedAbout,
+            waiting: waiting,
+            onTap: () => _open(ServerDeletedPage(server: _server)),
+          ),
+        if (role == ServerRole.owner)
+          SettingsSwitchRow(
+            key: const Key('server-plain'),
+            title: AppStrings.srvPlainTitle,
+            description: AppStrings.srvPlainAbout,
+            value: found!.info.plainFolder != null,
+            onChanged: (on) => _setPlain(place.space, on: on),
+          ),
         SettingsActionRow(
           key: const Key('server-devices'),
           title: AppStrings.srvDevices,

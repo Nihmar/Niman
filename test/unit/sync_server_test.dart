@@ -11,6 +11,7 @@ import 'package:niman/src/sync/server/server_connection.dart';
 import 'package:niman/src/sync/server/server_entry.dart';
 import 'package:niman/src/sync/server/server_format.dart';
 import 'package:niman/src/sync/server/server_link.dart';
+import 'package:niman/src/sync/server/server_past.dart';
 
 import '../support/live_test_editor.dart';
 import '../support/sync_server_rig.dart';
@@ -244,21 +245,29 @@ void main() {
         await a.sync();
       }
       final place = await a.connection.locate('a.md');
-      var versions = await a.client.versions(space, place.id);
+      final past = ServerPast(a.client);
+      var versions = await past.versions(space, place.id);
       expect(versions, hasLength(3));
       expect(versions.first.by, 'Ada');
-      expect(utf8.decode(await a.client.contentOf(versions.last)), 'one\n');
-      await a.client.keep(versions.last, place.id, keep: true);
-      versions = await a.client.versions(space, place.id);
+      expect(utf8.decode(await past.contentOf(versions.last)), 'one\n');
+      await past.keep(versions.last, keep: true);
+      versions = await past.versions(space, place.id);
       expect(versions.last.kept, isTrue);
 
       await a.ops.delete('a.md');
       await a.sync();
-      final gone = await a.client.deleted(space);
+      final gone = await past.deleted(space);
       expect(gone.single.content.path, 'a.md');
-      expect(utf8.decode(await a.client.contentOf(gone.single)), 'three\n');
-      await a.client.erase(space, place.id);
-      expect(await a.client.deleted(space), isEmpty);
+      expect(utf8.decode(await past.contentOf(gone.single)), 'three\n');
+      // Back, on every device; and gone for good the second time.
+      await a.connection.restore(space, gone.single.content);
+      expect((await a.sync()).clean, isTrue);
+      expect(a.read('a.md'), 'three\n');
+      expect(await past.deleted(space), isEmpty);
+      a.file('a.md').deleteSync();
+      await a.sync();
+      await past.erase((await past.deleted(space)).single);
+      expect(await past.deleted(space), isEmpty);
     });
   }, skip: SyncServerRig.skip);
 

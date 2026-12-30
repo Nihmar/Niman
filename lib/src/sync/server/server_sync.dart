@@ -14,6 +14,7 @@ import 'package:niman/src/sync/server/server_entry.dart';
 import 'package:niman/src/sync/server/server_failure.dart';
 import 'package:niman/src/sync/server/server_host.dart';
 import 'package:niman/src/sync/server/server_library_copy.dart';
+import 'package:niman/src/sync/server/server_past.dart';
 import 'package:niman/src/sync/server/server_url.dart';
 import 'package:niman/src/sync/sync_test_outcome.dart';
 import 'package:niman/src/sync/sync_test_result.dart';
@@ -149,6 +150,57 @@ final class ServerSync extends ChangeNotifier {
       _log.warning('server: the shared folders keep their people: $e');
     }
   }
+
+  // --- the past ------------------------------------------------------------
+
+  Future<T> _past<T>(Future<T> Function(ServerPast past) work) =>
+      use((client) => work(ServerPast(client)));
+
+  ServerConnection get _open =>
+      connection ?? (throw const ServerFailure.offline('no connection'));
+
+  /// The versions the server has of the file at [path], newest first.
+  Future<List<ServerVersion>> versionsOf(String path) async {
+    final at = await _open.locate(path);
+    return await _past((past) => past.versions(at.space, at.id));
+  }
+
+  /// The content of [version].
+  Future<Uint8List> contentOf(ServerVersion version) =>
+      _past((past) => past.contentOf(version));
+
+  /// Marks [version] to be kept for ever, or not.
+  Future<void> keepVersion(ServerVersion version, {required bool keep}) =>
+      _past((past) => past.keep(version, keep: keep));
+
+  /// The files deleted from the library, newest first, each with where it was.
+  /// One moved elsewhere is not among them.
+  Future<List<({String path, ServerVersion file})>> deletedFiles() async {
+    final open = _open;
+    final present = await open.hashes();
+    final places = {
+      open.space: '',
+      for (final mount in await open.mounts())
+        if (!mount.note) mount.space: '${mount.path}/',
+    };
+    final found = [
+      for (final MapEntry(:key, :value) in places.entries)
+        for (final file in await _past((past) => past.deleted(key)))
+          if (!present.contains(file.content.hash))
+            (path: '$value${file.content.path}', file: file),
+    ];
+    return found..sort((a, b) => b.file.at.compareTo(a.file.at));
+  }
+
+  /// Puts back the deleted [file], which was at [path], on every device.
+  Future<void> restoreDeleted(String path, ServerVersion file) async {
+    await _open.restore(file.space, file.content);
+    onPaths([path]);
+  }
+
+  /// Forgets the deleted [file] for good.
+  Future<void> eraseDeleted(ServerVersion file) =>
+      _past((past) => past.erase(file));
 
   // --- getting in ---------------------------------------------------------
 

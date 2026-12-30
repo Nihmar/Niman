@@ -258,6 +258,13 @@ final class ServerConnection {
   Future<ServerLocation> locate(String path) async =>
       (await _ask('locate', path))! as ServerLocation;
 
+  /// The contents of the library's files, by their SHA-1.
+  Future<Set<String>> hashes() async => (await _ask('hashes'))! as Set<String>;
+
+  /// Puts the deleted [file] back in its [space], where there is none now.
+  Future<void> restore(String space, ServerContent file) =>
+      _ask('restore', (space, file));
+
   /// The folders and notes shared out of this library.
   Future<List<({String space, String path, bool note})>> mounts() async =>
       (await _ask('mounts'))! as List<({String space, String path, bool note})>;

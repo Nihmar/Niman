@@ -38,6 +38,7 @@ final class NoteVersionScreen extends StatefulWidget {
     required this.ops,
     required this.path,
     required this.version,
+    this.textOf,
     this.links,
     this.window,
     this.onRestored,
@@ -54,6 +55,10 @@ final class NoteVersionScreen extends StatefulWidget {
 
   /// The version shown.
   final HistoryVersion version;
+
+  /// Reads the version where it is not one of the history kept here: one of
+  /// the sync server's.
+  final Future<String> Function()? textOf;
 
   /// Where the cards of a whiteboard find their files; null looks for none.
   final LibraryLinks? links;
@@ -105,10 +110,9 @@ final class _NoteVersionScreenState extends State<NoteVersionScreen> {
 
   Future<void> _load() async {
     try {
-      final version = await widget.ops.readNoteVersion(
-        widget.path,
-        widget.version.number,
-      );
+      final version =
+          await (widget.textOf?.call() ??
+              widget.ops.readNoteVersion(widget.path, widget.version.number));
       final current = await widget.ops.readNote(widget.path);
       final whiteboard = await _readWhiteboard(version, current);
       if (!mounted) return;
@@ -192,7 +196,14 @@ final class _NoteVersionScreenState extends State<NoteVersionScreen> {
       final current = _currentText;
       if (selected == 0 || summary == null || current == null) {
         _log.info('restore "${widget.path}" v${widget.version.number} (ui)');
-        await widget.ops.restoreNoteVersion(widget.path, widget.version.number);
+        if (widget.textOf == null) {
+          await widget.ops.restoreNoteVersion(
+            widget.path,
+            widget.version.number,
+          );
+        } else {
+          await widget.ops.restoreNoteText(widget.path, _versionText!);
+        }
       } else {
         _log.info(
           'restore $selected of ${summary.hunks.length} change(s) from '

@@ -1,5 +1,6 @@
 // The sync server's screens, against the real server (server/): getting a
 // library on it, letting a person in, the devices and the recovery code.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -10,8 +11,11 @@ import 'package:niman/src/sync/server/server_link.dart';
 import 'package:niman/src/sync/server/server_sync.dart';
 import 'package:niman/src/sync/server/server_url.dart';
 import 'package:niman/src/sync/sync_status.dart';
+import 'package:niman/src/ui/history/note_history_screen.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/sync/server/server_overview.dart';
 import 'package:niman/src/ui/sync/sync_settings_screen.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_sync_service.dart';
 import '../support/sync_server_rig.dart';
@@ -31,6 +35,20 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
     await tester.pump(const Duration(milliseconds: 400));
+  }
+
+  /// Waits for [work], which goes on partly with the test's clock and partly
+  /// with the real one: what the screens began is still in its way.
+  Future<void> drive(WidgetTester tester, Future<void> work) async {
+    var done = false;
+    unawaited(work.whenComplete(() => done = true));
+    for (var tries = 0; !done; tries++) {
+      if (tries == 1500) fail('never done');
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump(const Duration(milliseconds: 20));
+    }
   }
 
   Future<void> tap(WidgetTester tester, String key) async {
@@ -153,4 +171,94 @@ void main() {
     },
     skip: SyncServerRig.skip != null,
   );
+
+  testWidgets('the past, a deleted file, and the readable copy', (
+    tester,
+  ) async {
+    late SyncServerRig rig;
+    late SyncServerDevice device;
+    await tester.runAsync(() async {
+      rig = await SyncServerRig.start();
+      device = await SyncServerDevice.create('past');
+      final account = await const ServerEntry(label: 'test')
+          .setup(rig.url, code: rig.code, name: 'Ada');
+      device.account = account;
+      final space = await device.client.createSpace('Notes');
+      await device.connect(account, space);
+      device
+        ..write('a.md', 'one\n')
+        ..write('b.md', 'gone\n');
+      await device.sync();
+      device
+        ..write('a.md', 'two\n')
+        ..file('b.md').deleteSync();
+      await device.sync();
+      final service = await device.start();
+      await SyncServerDevice.until(() => service.server.connected);
+      // Asked to sync from here on, off the test's clock.
+      await device.engine.idle;
+      service.scheduler.dispose();
+    });
+    final server = device.service!.server;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: NoteHistoryScreen(
+          ops: device.ops,
+          path: 'a.md',
+          limit: 10,
+          server: server,
+        ),
+      ),
+    );
+    await tap(tester, 'history-server');
+    // Newest first: the one before is below.
+    final rows = find.byIcon(Icons.history);
+    await waitFor(tester, rows);
+    expect(rows, findsNWidgets(2));
+    await tester.tap(find.byIcon(Icons.bookmark_outline).last);
+    await waitFor(tester, find.byIcon(Icons.bookmark));
+    await tester.tap(rows.last);
+    await waitFor(tester, find.byKey(const Key('history-restore')));
+    await tap(tester, 'history-restore');
+    await tap(tester, 'history-restore-confirm');
+    for (var tries = 0; device.read('a.md') != 'one\n'; tries++) {
+      expect(tries, lessThan(1500));
+      await waitFor(tester, find.byType(MaterialApp));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+    }
+
+    await tester.pumpWidget(
+      MaterialApp(
+        key: const Key('settings'),
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ServerOverview(server: server, onLeft: () {}),
+          ),
+        ),
+      ),
+    );
+    await waitFor(tester, find.byKey(const Key('server-plain')));
+    await tap(tester, 'server-deleted');
+    await tap(tester, 'server-restore-b.md');
+    await waitFor(tester, find.text(AppStrings.srvNothing));
+    await drive(tester, device.sync());
+    expect(device.read('b.md'), 'gone\n');
+    await tester.pageBack();
+    await tester.pump(const Duration(seconds: 5));
+
+    await tap(tester, 'server-plain');
+    await tap(tester, 'server-confirm');
+    final copy = File(p.join(rig.data.path, 'plain', 'Notes', 'b.md'));
+    await drive(tester, SyncServerDevice.until(copy.existsSync));
+    expect(copy.readAsStringSync(), 'gone\n');
+    await waitFor(tester, find.byKey(const Key('server-plain')));
+
+    await tester.pumpWidget(const SizedBox());
+    device.client.close();
+    await drive(tester, device.close());
+    await tester.runAsync(rig.close);
+  }, skip: SyncServerRig.skip != null);
 }
