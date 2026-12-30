@@ -88,7 +88,10 @@ enum EpubToggle {
 
   /// Whether a word may be divided at the end of a line, where its language
   /// has the rules for it ([EpubHyphens]).
-  hyphenate('epubHyphenate', standard: false);
+  hyphenate('epubHyphenate', standard: false),
+
+  /// The book is turned a page at a time rather than scrolled.
+  pages('epubPages', standard: false);
 
   new(this.key, {required this.standard});
 
@@ -138,6 +141,7 @@ final class EpubSpacing {
     'epubColumnWidth',
     'epubJustify',
     'epubHyphenate',
+    'epubPages',
   };
 
   /// What is not the default.

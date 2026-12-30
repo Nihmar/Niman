@@ -16,6 +16,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/library/session_epub_look.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/app_switch_list_tile.dart';
+import 'package:niman/src/ui/comic_segments.dart';
 import 'package:niman/src/ui/epub_look_slider.dart';
 import 'package:niman/src/ui/epub_look_tab.dart';
 import 'package:niman/src/ui/epub_look_target.dart';
@@ -178,8 +179,10 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
         custom: _custom,
         onPick: (look) => unawaited(_set(look)),
       ),
+    if (tab == EpubLookTab.page) _mode(look),
     for (final measure in tab.measures) _measure(measure, look),
-    for (final toggle in tab.toggles) _toggle(toggle, look),
+    for (final toggle in tab.toggles)
+      if (toggle != EpubToggle.pages) _toggle(toggle, look),
   ];
 
   Widget _measure(EpubMeasure measure, EpubLook look) => EpubLookSlider.measure(
@@ -198,6 +201,24 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
     onPick: (look) => unawaited(_set(look)),
   );
 
+  /// Whether the book is scrolled or turned, as a comic's look asks it.
+  Widget _mode(EpubLook look) => ComicSegments<bool>(
+    key: const Key('epub-look-pages'),
+    title: AppStrings.comicModeTitle,
+    value: look.spacing.isOn(EpubToggle.pages),
+    options: [
+      (false, AppStrings.comicModeStream),
+      (true, AppStrings.comicModePages),
+    ],
+    onChanged: (pages) => unawaited(
+      _set(
+        look.copyWith(
+          spacing: look.spacing.withToggle(EpubToggle.pages, on: pages),
+        ),
+      ),
+    ),
+  );
+
   Widget _toggle(EpubToggle toggle, EpubLook look) {
     final target = widget.target;
     final missing =
@@ -208,6 +229,7 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
       key: Key('epub-look-${toggle.name}'),
       title: Text(switch (toggle) {
         EpubToggle.justify => AppStrings.epubJustifyTitle,
+        EpubToggle.pages => AppStrings.comicModePages,
         EpubToggle.hyphenate => AppStrings.epubHyphenateTitle,
       }),
       subtitle: missing ? Text(AppStrings.epubHyphenateMissing) : null,

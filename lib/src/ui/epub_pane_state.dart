@@ -32,6 +32,7 @@ import 'package:niman/src/ui/epub_line_keeper.dart';
 import 'package:niman/src/ui/epub_links.dart';
 import 'package:niman/src/ui/epub_look_follower.dart';
 import 'package:niman/src/ui/epub_look_target.dart';
+import 'package:niman/src/ui/epub_pager.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_pane_find.dart';
 import 'package:niman/src/ui/epub_pane_look.dart';
@@ -56,6 +57,15 @@ final class EpubPaneState extends State<EpubPane> {
       GlobalKey<MarkdownReadViewState>();
   final ScrollController _scroll = ScrollController();
   final ReadParser _parser = ReadParser();
+
+  /// The book's pages, while it is turned rather than scrolled.
+  late final EpubPager _pager = EpubPager(
+    view: () => _readKey.currentState,
+    onTurned: () {
+      _aloud?.scrolledByHand();
+      _controls.scrolled();
+    },
+  );
   final MathCache _mathCache = MathCache();
 
   /// The book, once read.
@@ -332,6 +342,7 @@ final class EpubPaneState extends State<EpubPane> {
       if (!mounted || open != _opens) return;
       setState(() {
         _opened = read;
+        _pager.open(document);
         _edit.attach(document);
         _contents.load(epubContents(document, _progress.open(document)));
         _dropAloud();
@@ -419,7 +430,7 @@ final class EpubPaneState extends State<EpubPane> {
   void _followProgress() {
     _progress.follow(
       _readKey.currentState?.topAnchor,
-      atEnd: epubScrolledToEnd(_scroll),
+      atEnd: _pager.atEnd(_scroll),
     );
     if (_progress.here case final here?) _contents.current.value = here.entry;
   }
@@ -660,31 +671,37 @@ final class EpubPaneState extends State<EpubPane> {
     data: MediaQuery.of(context)
         .copyWith(textScaler: epubTextScalerOf(context)),
     child: _bookmarks.watch(
-      MarkdownReadView(
-        key: _readKey,
-        buffer: buffer,
-        parser: _parser,
-        mathCache: _mathCache,
-        controller: _scroll,
-        column: epubColumn(widget.column),
-        padding: EdgeInsets.symmetric(vertical: 8, horizontal: epubSideInset),
-        onTapLink: (text, href) =>
-            followEpubLink(context, _document, href, jumpToLine: _goTo),
-        knownScan: (asked) =>
-            identical(asked, _opened?.buffer) ? _opened?.scan : null,
-        embedResolver: (target) async => document.pictures[target],
-        // A paragraph links, and annotates, only in a library.
-        selectionActions: _selectionActions(),
-        selectAllRange: document.chapterLinesAt,
-        marks: [
-          ..._blockMarks.of(document, _marks?.marks ?? const []),
-          ...?_aloud?.marks,
-          ..._find.marks,
-        ]..sort((a, b) => a.line.compareTo(b.line)),
-        ribbons: _bookmarks.lines,
-        onTapMark: (start, end, anchor) =>
-            _openMarks(document, start, end, anchor),
-        onTapText: _tapText,
+      _pager.read(
+        onCenterTap: _tapText,
+        builder: (pages, hand) => MarkdownReadView(
+          key: _readKey,
+          buffer: buffer,
+          parser: _parser,
+          mathCache: _mathCache,
+          controller: _scroll,
+          column: epubColumn(widget.column),
+          pages: pages,
+          onTurn: hand.turn,
+          pageHand: hand.around,
+          padding: _pager.padding,
+          onTapLink: (text, href) =>
+              followEpubLink(context, _document, href, jumpToLine: _goTo),
+          knownScan: (asked) =>
+              identical(asked, _opened?.buffer) ? _opened?.scan : null,
+          embedResolver: (target) async => document.pictures[target],
+          // A paragraph links, and annotates, only in a library.
+          selectionActions: _selectionActions(),
+          selectAllRange: document.chapterLinesAt,
+          marks: [
+            ..._blockMarks.of(document, _marks?.marks ?? const []),
+            ...?_aloud?.marks,
+            ..._find.marks,
+          ]..sort((a, b) => a.line.compareTo(b.line)),
+          ribbons: _bookmarks.lines,
+          onTapMark: (start, end, anchor) =>
+              _openMarks(document, start, end, anchor),
+          onTapText: hand.tap,
+        ),
       ),
     ),
   );

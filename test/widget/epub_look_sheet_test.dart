@@ -239,6 +239,19 @@ void main() {
     expect((await session.epubLook).spacing[EpubMeasure.column], isNull);
   });
 
+  testWidgets('a book is scrolled or turned, as picked on its page', (
+    tester,
+  ) async {
+    await open(tester, tab: EpubLookTab.page);
+    await tester.tap(find.text(AppStrings.comicModePages));
+    await tester.pumpAndSettle();
+    expect(EpubLooks.look.spacing.isOn(EpubToggle.pages), isTrue);
+    expect((await session.epubLook).spacing.isOn(EpubToggle.pages), isTrue);
+    await tester.tap(find.text(AppStrings.comicModeStream));
+    await tester.pumpAndSettle();
+    expect((await session.epubLook).spacing, const EpubSpacing());
+  });
+
   testWidgets('the weight is for the face that has weights', (tester) async {
     await open(tester);
     Slider weight() => tester.widget(find.byKey(const Key('epub-look-weight')));
