@@ -6,6 +6,33 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.6.2] - 2026-12-30
+
+A faster sync, and many corrections to whiteboards and projects.
+
+A WebDAV sync finds out what your server can do, and uses it: a folder you
+rename is renamed there in one go, and files that are already the same on both
+sides are not downloaded to find that out. A server that can do neither works
+as before. The first sync after the update tests the server again by itself.
+
+**Projects are still under heavy development:** how they work may change in
+future updates.
+
+### Changed
+- **Sync** (#1679): the server's folders are looked at four at a time, so a sync with nothing to do ends sooner on every server.
+- **Sync** (#1679): a renamed folder is one request in place of one or more a file, and an uploaded file is one request in place of two, where the server allows it.
+- **Sync** (#1679): files both sides already hold are recognized by the server's checksum, where it keeps one. Nextcloud keeps it for the files sent from this version on.
+
+### Fixed
+- **Whiteboards** (#1678): a text saved from the **List** no longer overwrites what changed in the file meanwhile.
+- **Whiteboards** (#1678): a card at a huge coordinate no longer freezes the app, and scrolling on a trackpad during a drag no longer collapses the zoom.
+- **Whiteboards** (#1678): two cards with the same id are both drawn, are not shown as changed when versions are compared, and say why they cannot be edited.
+- **Whiteboards** (#1678): *Outside the groups* puts a card in no group at all, and the colour menu ticks the colour the selected cards share.
+- **Projects** (#1678): a project named like its Manuscript keeps its project note, and a chapter named while the Manuscript changes is not lost.
+- **Projects** (#1678): in the book, reference links lead where their own scene says, and code is not rewritten as a footnote.
+- **Projects** (#1678): a date that cannot be read is kept when its note is moved among the undated, a year too large is refused, and a month's name with a `+` no longer breaks its calendar.
+- **Projects** (#1678): the timeline's zoom stops where a day is as wide as a card, a second project note shows in the column, and `type:` written with a capital is the same type everywhere.
+
 ## [0.6.1] - 2026-12-28
 
 Many files renamed by rules, and long books that open sooner.
