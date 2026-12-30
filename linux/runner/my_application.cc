@@ -74,16 +74,23 @@ static const guint kFlushDeadlineMs = 15000;
 
 typedef void (*SessionFlushDone)(MyApplication* self);
 
-// One `flush` asked of Dart, answered once: by Dart, by an error, or by the
-// deadline cancelling the call.
+// One `flush` asked of Dart, done once: at its answer, at an error, or at the
+// deadline. The deadline does not go through the call's GCancellable: the
+// engine completes the call only when Dart answers, so one that never does was
+// never cancelled either, and the process stayed.
 struct SessionFlush {
   MyApplication* self;
   SessionFlushDone done;
-  GSource* deadline;
+  // 0 once it has passed.
+  guint deadline;
 };
 
 static gboolean session_flush_deadline(gpointer user_data) {
-  g_cancellable_cancel(G_CANCELLABLE(user_data));
+  SessionFlush* flush = static_cast<SessionFlush*>(user_data);
+  flush->deadline = 0;
+  g_message("session end: the notes were not confirmed in time");
+  // An answer may still come: it frees |flush|.
+  flush->done(flush->self);
   return G_SOURCE_REMOVE;
 }
 
@@ -94,16 +101,16 @@ static void session_flush_answered(GObject* object, GAsyncResult* result,
   g_autoptr(FlMethodResponse) response = fl_method_channel_invoke_method_finish(
       FL_METHOD_CHANNEL(object), result, &error);
   if (error != nullptr) {
-    // The deadline, or Dart not answering at all: the session goes on.
+    // Dart did not take the call: the session goes on.
     g_message("session end: the notes were not confirmed (%s)",
               error->message);
   }
-  g_source_destroy(flush->deadline);
-  g_source_unref(flush->deadline);
   MyApplication* self = flush->self;
-  SessionFlushDone done = flush->done;
+  if (flush->deadline != 0) {
+    g_source_remove(flush->deadline);
+    flush->done(self);
+  }
   g_free(flush);
-  done(self);
   g_object_unref(self);
 }
 
@@ -118,14 +125,10 @@ static void session_flush(MyApplication* self, SessionFlushDone done) {
   SessionFlush* flush = g_new0(SessionFlush, 1);
   flush->self = MY_APPLICATION(g_object_ref(self));
   flush->done = done;
-  GCancellable* cancellable = g_cancellable_new();
-  flush->deadline = g_timeout_source_new(kFlushDeadlineMs);
-  g_source_set_callback(flush->deadline, session_flush_deadline,
-                        g_object_ref(cancellable), g_object_unref);
-  g_source_attach(flush->deadline, nullptr);
+  flush->deadline =
+      g_timeout_add(kFlushDeadlineMs, session_flush_deadline, flush);
   fl_method_channel_invoke_method(self->session_channel, "flush", nullptr,
-                                  cancellable, session_flush_answered, flush);
-  g_object_unref(cancellable);
+                                  nullptr, session_flush_answered, flush);
 }
 
 // The notes are on disk: let the process end.

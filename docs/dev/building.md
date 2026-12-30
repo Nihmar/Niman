@@ -308,6 +308,9 @@ APKs handed the in-app update the testing one (0.0.10; see
    seeded at `/tmp/niman/repro_lib`. `./scripts/niman.sh
    integration` runs all three (issue #241), once a feature's implementation
    is finished — never after the intermediate commits of work in progress.
+   Each file starts with `useOwnData()` (`integration_test/own_data.dart`):
+   the app under test is the real one, and would open the settings of the
+   Niman installed on the machine.
 4. Windows note: the suite is green on Windows too (since 2026-09-10;
    the entries `scripts/known-failures.txt` used to carry were real bugs,
    fixed). What remains is five flakes — the same fault under full-suite
