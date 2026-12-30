@@ -38,7 +38,7 @@ owns the server, so do it at once.
 |---|---|---|
 | `-data` | `NIMAN_DATA` | the folder of the data |
 | `-listen` | `NIMAN_LISTEN` | address and port; `:8484` if you say nothing |
-| `-domain` | `NIMAN_DOMAIN` | gets an https certificate for this name by itself; needs port 443 open to the internet |
+| `-domain` | `NIMAN_DOMAIN` | gets an https certificate for this name by itself; needs port 443 open to the internet. `off` for none, whatever the server's page says |
 | `-cert`, `-key` | `NIMAN_CERT`, `NIMAN_KEY` | a certificate of yours |
 | | `NIMAN_BACKUP` | where the backups go; `backup` in the data folder if you say nothing |
 
@@ -82,7 +82,14 @@ see [encryption on the device](encryption.md).
 - **The library**: **Sync → People → Invite someone**.
 - **A folder or a note**: its menu in the tree → **Share…**. It stays where it
   is in your library, and its people see nothing else of yours. A note takes
-  the pictures it shows with it. A shared folder cannot hold another one.
+  the pictures it shows with it. If the notes of a folder show files that are
+  outside it, Niman names them and offers to move them into it, or to share
+  without them. A shared folder cannot hold another one.
+
+**Moving a file into a shared folder shows it to everyone in it, and moving it
+out makes it disappear for them.** Niman says so and asks, before it does it.
+Its past versions stay where it was. What another program moves is not asked
+about.
 
 For each person you choose:
 
@@ -140,9 +147,20 @@ library a new key.
 
 ## The server's page
 
-Open the server's address in a browser: state, space, devices, changes, errors,
-and a few settings: who may add a library, space for each library, how long
-versions are kept, backups. A code opens it, from **Sync → The server's page**
+Open the server's address in a browser: state, space and how much of it is new
+in the last 30 days, devices, changes, errors, and a few settings: who may add a
+library, space for each library, how long versions are kept, backups.
+
+- **Look once a day for a newer version** asks GitHub, and says on the page when
+  there is one. It is off until you turn it on, and it installs nothing.
+- **Name on the internet** is the option `-domain`, written here: the server gets a
+  certificate for that name at its next start. If you can no longer reach it,
+  start it with `-domain off`. Choose it before you connect your devices:
+  the address becomes `https://` and that name, and to a device a new address is
+  a new server. Those already connected enter again, the first with your
+  **recovery code**, the others with a link from it.
+
+A code opens it, from **Sync → The server's page**
 in the app of the server's owner, or from:
 
 ```bash

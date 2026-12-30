@@ -81,6 +81,51 @@ interface's isolate (the save of a huge note, an upload) holds it a couple of
 milliseconds every 64 KB; the app's settings and log keep paths; what was plain
 before may survive on the storage.
 
+### Sharing, at the edges
+
+- **A move that changes who sees a file is asked about** (`confirmSharedMove`,
+  over `ServerSync.crossingOf`): into a shared folder, out of one, or from one to
+  another. Every move of the interface passes through it. One made by another
+  program does not, and does what it says.
+- **What is shared stays shared wherever it is put**, except inside another
+  share, which is refused. One put there by some other way keeps its own space:
+  the nearest share answers for a path (`ServerTree.locate`).
+- **A folder's notes may show files from elsewhere.** They are found in the
+  index, not by reading the notes, and moved into the folder's `attachments` if
+  the person says so; the links follow. Where the library never updates links,
+  only sharing without them is offered.
+
+### The server's page, and what it does not do
+
+It looks for a newer version once a day, **off until turned on**, as in the app:
+the server otherwise calls nobody. The certificate's name can be written there
+and holds from the next start; `-domain off` takes it back when it does not work,
+since the page may then be out of reach. A device knows a server by its address,
+so a new address means entering again.
+
+### Etebase, tried
+
+On 2026-12-30, with the server's image by a third party (`victorrds/etebase`,
+of June 2024) and the Python client, on the machine of the other measures:
+
+| | Etebase |
+|---|---|
+| 2,000 items of 1.6 KB sent, 100 at a time | 4.7 s |
+| The same received | 2.0 s |
+| Asking when there is nothing new | 6 ms |
+| A change based on an old version | refused |
+| Three items, all or none | yes |
+| Revisions of an item | yes |
+| A reader who writes | refused |
+| Memory of the server | 75 MiB |
+
+It does what its pages say, and could have carried the files of one person. It
+does not replace what was built: nothing in its client changes the key of a
+collection after someone is removed; the key hangs on a password, where here
+there is none; live editing, a folder shared inside a library and a readable copy
+would all have been written on top of it; and it is a Python program with its
+own database, not one file to run.
+
 ### Not tried
 
 - On real phones, on a real NAS, on arm64, behind a proxy, over a bad network.
