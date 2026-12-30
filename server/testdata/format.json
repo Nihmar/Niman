@@ -1,0 +1,69 @@
+{
+  "Key": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+  "Object": "AQAAAAMFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVyCxD9/6r3g6r/6AHhV8MqFYas1fKoCB0NaAflLSfBVJUMLMmKA4p6KKcNNQjQ+pYNc/mqTM9kTwWwddBZTe8aLcw=",
+  "Text": "Città, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\nCittà, naïveté, 数学, 🎵\n",
+  "Space": "733fb1b711fef0573a96722498f6ad2a",
+  "Content": {
+    "p": "Notes/Città 🎵.md",
+    "s": 640,
+    "m": 1700000000,
+    "o": [
+      "cce8c58b4e664f29b2280b538f9345e2f922f943cf9e6db7576bd970e1a97e85"
+    ]
+  },
+  "Entry": {
+    "path": "0123456789abcdef0123456789abcdef",
+    "base": 12,
+    "blob": "AQAAAAMGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgZojhjRB/nuDXNq55LWflrcDcInZQ9TUjywYnySbuwqGEKy+FldNBMwYfI8AG3Za0Bx8R30GuYu1+x6x+i6Q24Dq5CvZjhwODXovXMNr2MLE2ebU4JPp0ODo6iMwQ6D8+WfzDxBrdq7mRFFvwrBIQqqkiyiEKaZnlJSBLHlNPLPzhmfdW7FwUQ0cWi6AtA=",
+    "sig": "RGfO20wktlJ2SY2MR4YdNA+Ka4h+9L8ukzJUIbHbWTdB1lP1z+Vq9pb9iGMC7Gn8FgwNmQzag+NX0gRiQR7uDA==",
+    "objects": [
+      "cce8c58b4e664f29b2280b538f9345e2f922f943cf9e6db7576bd970e1a97e85"
+    ]
+  },
+  "Digest": "2809bf4b3aee5fcd08c18e16190b00d4c62a2c1d6f723605ca68bb9fd55c7673",
+  "Device": "d1",
+  "At": 1700000000123,
+  "Chain": "15056705a6f69ce64335ef29131657fb2366f305b49d7e6c0b071b40b754ccba",
+  "Owner": "XOs1eEXnJtajwLxKoPZ7pbyR3tF7KwYFPmvyq6Y2jEk=",
+  "Nonce": "BAQEBAQEBAQEBAQEBAQEBA==",
+  "User": "7aeda76d7aef62c320f17be29a6f886d",
+  "Cert": {
+    "user": "7aeda76d7aef62c320f17be29a6f886d",
+    "sign": "XOs1eEXnJtajwLxKoPZ7pbyR3tF7KwYFPmvyq6Y2jEk=",
+    "box": "oI7MT4jazIQmU58vyqBuYPibE4nf6MlqtS9WSASpv20=",
+    "role": "owner",
+    "n": 1,
+    "by": "7aeda76d7aef62c320f17be29a6f886d",
+    "name": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk=",
+    "sig": "iE7HUfZohZrd45BcmLsFDtbxiOqMN52GHedlI758FQ+DfDCkoWiGfggCQISGCTIDy5nh0yQTuLMX3tjQxQbLCQ=="
+  },
+  "Invited": {
+    "user": "6c9ed4a6948c308c665347c7a0948e88",
+    "sign": "8IMk9rprAzM1pmgv4EqdEZ23R5xOeGyDG0IITJQzcYE=",
+    "box": "KiTlYOHo3gQxIsIctmz8uv9/FK5k93q5Qzuci7lwGAI=",
+    "role": "reader",
+    "n": 1,
+    "by": "7aeda76d7aef62c320f17be29a6f886d",
+    "name": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk=",
+    "sig": "ucdZsB2It62vh/0gOQs0Epu6cvuNg0ZgpV73vq0U9f8p4qP6WdCmX7BDEnI47epV3lMGtdEXEeOMbk0tUv2KCQ==",
+    "via": {
+      "pub": "7UkoxijRwsbq6QM4kFmVYSlZJzpcY/k2NsFGFKyHN9E=",
+      "role": "reader",
+      "expires": 1700000000,
+      "sig": "uxTQ4e4YoEPbQ/9RRTFsY+NjQDkNRCDGKt72nDtEehvVdsPeYbqBDvMSg8X+0BKL1n6Ld4Cqx0qSuuBQC3fyDQ=="
+    }
+  },
+  "SealedKey": {
+    "epoch": 1,
+    "user": "7aeda76d7aef62c320f17be29a6f886d",
+    "by": "7aeda76d7aef62c320f17be29a6f886d",
+    "sealed": "CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI",
+    "sig": "XIERAX+gsUAJnhP3NPzuyQA/IEyBHBS9Ae7sMXLC1Lerd/4Q+pAihzxJEzdO3FfamG7dFUrRH8ClEauDdfr8AA=="
+  },
+  "Succession": {
+    "old": "XOs1eEXnJtajwLxKoPZ7pbyR3tF7KwYFPmvyq6Y2jEk=",
+    "new": "8IMk9rprAzM1pmgv4EqdEZ23R5xOeGyDG0IITJQzcYE=",
+    "box": "KiTlYOHo3gQxIsIctmz8uv9/FK5k93q5Qzuci7lwGAI=",
+    "sig": "7MAz+0ZAcwSIp2JTBUNhODoKZhzzMqfRjAqwAZvp3q7UU8ZKzE87cmvqakOgtrH+ew1U6hbut7chRfM4LkB2CA=="
+  }
+}

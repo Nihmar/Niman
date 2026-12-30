@@ -373,10 +373,17 @@ func TestPeople(t *testing.T) {
 	r.want(use("reader"), 404, "link-gone")
 
 	// The owner must stay, and names a new role.
-	r.want(p.call("PUT", "/v1/spaces/"+s+"/members/"+p.id, p.cert(s, "reader", p, nil, p.id, p.key)), 409, "last-owner")
-	r.ok(p.call("PUT", "/v1/spaces/"+s+"/members/"+reader.id, p.cert(s, "editor", reader, nil, p.id, p.key)))
+	r.want(p.call("PUT", "/v1/spaces/"+s+"/members/"+p.id, map[string]any{"cert": p.cert(s, "reader", p, nil, p.id, p.key)}), 409, "last-owner")
+	r.ok(p.call("PUT", "/v1/spaces/"+s+"/members/"+reader.id, map[string]any{"cert": p.cert(s, "editor", reader, nil, p.id, p.key)}))
 	r.ok(reader.write(s, "d.md", "now yes", 0))
 	r.want(p.call("DELETE", "/v1/spaces/"+s+"/members/"+p.id, nil), 409, "last-owner")
+
+	// Brought in with a key, with no link: a folder of a library they are in.
+	folder := p.makeSpace("folder")
+	given := p.sealed(folder, 1, reader.id)
+	r.want(p.call("PUT", "/v1/spaces/"+folder+"/members/"+reader.id, map[string]any{"cert": p.cert(folder, "reader", reader, nil, p.id, p.key)}), 404, "not-found")
+	r.ok(p.call("PUT", "/v1/spaces/"+folder+"/members/"+reader.id, map[string]any{"cert": p.cert(folder, "reader", reader, nil, p.id, p.key), "key": given}))
+	r.ok(reader.call("GET", "/v1/spaces/"+folder, nil))
 
 	// Removed: the new key goes to those who stay, all of them.
 	rekey := func(keys ...sealedKey) answer {
@@ -726,9 +733,6 @@ func TestPage(t *testing.T) {
 // breaks every library already encrypted.
 func TestFormat(t *testing.T) {
 	data, err := os.ReadFile("testdata/format.json")
-	if os.IsNotExist(err) {
-		t.Skip("no examples yet")
-	}
 	var f struct {
 		Key, Object, Blob     []byte
 		Text, Space, PathID   string

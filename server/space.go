@@ -233,8 +233,13 @@ func (s *Server) rekey(r *http.Request, c caller, a access) (any, error) {
 	return nil, nil
 }
 
+// setRole gives a member another role; with a key, it also brings in someone
+// the server knows: a person of the library is in the folders shared out of it.
 func (s *Server) setRole(r *http.Request, c caller, a access) (any, error) {
-	raw, err := read[json.RawMessage](r)
+	in, err := read[struct {
+		Cert json.RawMessage
+		Key  *sealedKey
+	}](r)
 	if err != nil {
 		return nil, err
 	}
@@ -243,7 +248,7 @@ func (s *Server) setRole(r *http.Request, c caller, a access) (any, error) {
 	}
 	user := r.PathValue("user")
 	var cert Cert
-	if json.Unmarshal(raw, &cert) != nil || cert.User != user || cert.By != c.user || cert.Via != nil {
+	if json.Unmarshal(in.Cert, &cert) != nil || cert.User != user || cert.By != c.user || cert.Via != nil {
 		return nil, errBad
 	}
 	err = s.store.tx(r.Context(), func(tx *sql.Tx) error {
@@ -254,7 +259,27 @@ func (s *Server) setRole(r *http.Request, c caller, a access) (any, error) {
 		if string(theirs) != string(cert.Sign) || !cert.check(a.space, owner) {
 			return fail(403, "bad-certificate")
 		}
-		tag, err := tx.Exec("UPDATE members SET role = ?, cert = ? WHERE space = ? AND user = ? AND removed IS NULL", cert.Role, string(raw), a.space, user)
+		if in.Key != nil {
+			var epoch int64
+			if err := tx.QueryRow("SELECT epoch FROM spaces WHERE id = ?", a.space).Scan(&epoch); err != nil {
+				return err
+			}
+			if in.Key.Epoch != epoch {
+				return fail(409, "epoch")
+			}
+			if !keySigned(a.space, epoch, user, in.Key.Sealed, in.Key.Sig, owner) {
+				return errBad
+			}
+			in.Key.Space = a.space
+			if err := putKey(tx, *in.Key, user, c.user); err != nil {
+				return err
+			}
+			if _, err := tx.Exec("INSERT OR REPLACE INTO members VALUES(?, ?, ?, ?, NULL)", a.space, user, cert.Role, string(in.Cert)); err != nil {
+				return err
+			}
+			return keepsOwner(tx, a.space)
+		}
+		tag, err := tx.Exec("UPDATE members SET role = ?, cert = ? WHERE space = ? AND user = ? AND removed IS NULL", cert.Role, string(in.Cert), a.space, user)
 		if err != nil {
 			return err
 		}
