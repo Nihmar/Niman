@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/db/book_index_database.dart';
 import 'package:niman/src/db/index_database.dart' show indexDatabaseSetup;
 import 'package:niman/src/db/sqlite_cause.dart';
@@ -24,7 +25,10 @@ File bookIndexFileBeside(File indexFile) =>
 Future<BookIndexDatabase> openBookIndexFile(File file) async {
   Future<BookIndexDatabase> open() async {
     final db = BookIndexDatabase(
-      NativeDatabase.createInBackground(file, setup: indexDatabaseSetup),
+      NativeDatabase.createInBackground(
+        file,
+        setup: databaseSetup(file.path, indexDatabaseSetup),
+      ),
     );
     try {
       await db.customSelect('SELECT 1').get();

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/sync/server/server_file.dart';
 import 'package:sqlite3/sqlite3.dart';
 
@@ -11,7 +12,9 @@ final class ServerIndex {
   /// The index in the file at [path], or in memory.
   new(String? path)
     : _db = path == null ? sqlite3.openInMemory() : sqlite3.open(path) {
-    _db.execute('PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;');
+    void setup(Database db) =>
+        db.execute('PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;');
+    (path == null ? setup : databaseSetup(path, setup))(_db);
     if (_db.userVersion != _version) {
       _db
         ..execute(

@@ -33,6 +33,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/todo/reminder_backend.dart';
 import 'package:niman/src/todo/reminder_backend_darwin.dart';
 import 'package:niman/src/todo/reminder_backend_desktop.dart';
@@ -40,6 +41,7 @@ import 'package:niman/src/todo/reminder_backend_plugin.dart';
 import 'package:niman/src/todo/reminder_health.dart';
 import 'package:niman/src/todo/reminder_settings.dart';
 import 'package:niman/src/todo/todo_reminder.dart';
+import 'package:niman/src/ui/strings.dart';
 
 /// The reminder model travels with the service: callers that schedule
 /// also build the wanted set.
@@ -232,7 +234,7 @@ final class LocalReminderService implements ReminderService {
 
   /// One full replace pass for [all] (serialized by [_drain]).
   Future<void> _reconcileOnce(Map<int, TodoReminder> all) async {
-    final wanted = _withinLimit(all);
+    final wanted = _discreet(_withinLimit(all));
     try {
       await _ensureReady();
     } on Object catch (error) {
@@ -296,6 +298,22 @@ final class LocalReminderService implements ReminderService {
     // limit). This line is what makes an exported log conclusive.
     await _logPending('after reconcile');
   }
+
+  /// [wanted] without what they are about, when the library is encrypted: the
+  /// system keeps a notification in the clear, and shows it to anyone.
+  Map<int, TodoReminder> _discreet(Map<int, TodoReminder> wanted) =>
+      DeviceFolders.sealedLibrary == null
+      ? wanted
+      : {
+          for (final MapEntry(:key, value: one) in wanted.entries)
+            key: TodoReminder(
+              id: one.id,
+              title: AppStrings.sealReminder,
+              body: AppStrings.sealReminderAbout,
+              when: one.when,
+              payload: one.payload,
+            ),
+        };
 
   /// [all], or its soonest [ReminderBackend.pendingLimit] where the system
   /// keeps no more pending (iOS, Android): the rest would be dropped or

@@ -10,6 +10,7 @@ library;
 
 import 'dart:async';
 
+import 'package:niman/src/core/sealed/open_pdf.dart';
 import 'package:niman/src/search/books/book_hyphens.dart';
 import 'package:pdfrx/pdfrx.dart';
 
@@ -31,7 +32,7 @@ final class PdfTexts {
     required PdfiumStarter start,
   }) async {
     await start();
-    return PdfTexts._(await PdfDocument.openFile(path));
+    return PdfTexts._(await openPdf(path));
   }
 
   final PdfDocument _document;

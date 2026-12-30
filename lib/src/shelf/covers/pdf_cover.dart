@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:niman/src/core/sealed/open_pdf.dart';
 import 'package:niman/src/shelf/covers/cover_abort.dart';
 import 'package:niman/src/shelf/covers/cover_geometry.dart';
 import 'package:niman/src/shelf/covers/cover_pixels.dart';
@@ -55,7 +56,7 @@ bool pdfRefusalIsPermanent(PdfException error) =>
 /// Opens [path] with pdfium started.
 Future<PdfDocument> openPdfCover(String path) async {
   await pdfrxFlutterInitialize();
-  return await PdfDocument.openFile(path);
+  return await openPdf(path);
 }
 
 Future<CoverPixels?> _render(

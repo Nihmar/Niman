@@ -22,6 +22,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:path/path.dart' as p;
 
 /// The widget kinds the extension declares (`apple/NimanWidgets/`).
@@ -186,6 +187,11 @@ final class AppleWidgetPublisher {
     List<AppleWidgetNote>? notes,
   ) async {
     final dir = appleLibraryDir(library);
+    // They are kept in the clear: nothing of an encrypted library is.
+    if (DeviceFolders.sealedLibrary != null) {
+      await _blank(dir, await _index(library, name, dir, language));
+      return;
+    }
     final files =
         <String, String>{
           'index.json': await _index(library, name, dir, language),
@@ -213,6 +219,26 @@ final class AppleWidgetPublisher {
     files.removeWhere((path, text) => _written[path] == text);
     if (files.isEmpty) return;
     if (await store.publish(files)) _written.addAll(files);
+  }
+
+  /// Leaves the widgets of the library in [dir] with nothing to show, the
+  /// notes handed over before it was encrypted too.
+  Future<void> _blank(String dir, String index) async {
+    final notes = switch (jsonDecode(
+      await store.read('$dir/notes.json') ?? '{}',
+    )) {
+      {'notes': final List<Object?> notes} => notes,
+      _ => const <Object?>[],
+    };
+    final files = {
+      'index.json': index,
+      '$dir/todo.json': '',
+      '$dir/study.json': '',
+      '$dir/notes.json': jsonEncode({'notes': <Object?>[]}),
+      for (final note in notes)
+        if (note case {'file': final String file}) '$dir/$file': '',
+    }..removeWhere((path, text) => _written[path] == text);
+    if (files.isNotEmpty && await store.publish(files)) _written.addAll(files);
   }
 
   /// The index with [library] set as the current one.

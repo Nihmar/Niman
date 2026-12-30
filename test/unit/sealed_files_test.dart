@@ -213,8 +213,8 @@ void main() {
     File(at('empty.md')).createSync();
 
     final drawn = await LibrarySeal.create(root, 'a password');
-    expect(LibrarySeal.isLocked(root), isTrue);
-    expect(() => LibrarySeal.check(root), throwsA(isA<LibraryLocked>()));
+    expect(await LibrarySeal.isLocked(root), isTrue);
+    await expectLater(LibrarySeal.check(root), throwsA(isA<LibraryLocked>()));
     // What a run that was stopped leaves behind.
     File(at('a.md.sealing')).writeAsStringSync('hal');
     final seen = <(int, int)>[];
@@ -245,7 +245,7 @@ void main() {
     final found = await LibrarySeal.unlock(root, 'a password');
     expect(found, drawn);
     SealedFiles.roots = [(path: root, key: found)];
-    expect(LibrarySeal.isLocked(root), isFalse);
+    expect(await LibrarySeal.isLocked(root), isFalse);
     expect(File(at('a.md')).readAsStringSync(), 'one');
     expect(File(at('a.md')).lastModifiedSync(), when);
     expect(File(at('empty.md')).readAsBytesSync(), isEmpty);
@@ -261,7 +261,7 @@ void main() {
     expect(File(at('a.md')).readAsStringSync(), 'one');
     expect(File(at('a.md')).lastModifiedSync(), when);
     expect(File(at('.niman/deep/book.pdf')).readAsBytesSync(), big);
-    expect(LibrarySeal.isSealed(root), isFalse);
+    expect(await LibrarySeal.isSealed(root), isFalse);
   });
 
   test('what changes in the folder is told by its own name', () async {

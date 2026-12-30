@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'package:niman/src/core/run_apart.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/search/vocab/vocabulary_cancelled.dart';
 import 'package:niman/src/search/vocab/vocabulary_job.dart';
 import 'package:niman/src/search/vocab/vocabulary_request.dart';
@@ -100,6 +101,7 @@ Future<void> _answer(
   port.send(control.sendPort);
   try {
     final db = sqlite3.open(path, mode: OpenMode.readOnly);
+    databaseSetup(path, (_) {})(db);
     try {
       port.send(<Object?>[_ok, await request.run(db, () => cancelled)]);
     } finally {

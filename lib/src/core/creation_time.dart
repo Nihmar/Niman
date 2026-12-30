@@ -26,6 +26,7 @@ import 'dart:io';
 
 import 'package:ffi/ffi.dart';
 import 'package:niman/src/core/creation_time_apple.dart';
+import 'package:niman/src/core/sealed/sealed_files.dart';
 
 /// Writes [target]'s creation time onto [replacement], the file about to be
 /// renamed over it, so the rename keeps it (#759).
@@ -52,7 +53,7 @@ int? readCreationTime(String path) {
   return using((arena) {
     final data = arena<Uint32>(_attributeDataWords);
     final ok = api.getFileAttributesEx(
-      path.toNativeUtf16(allocator: arena),
+      SealedFiles.placeOf(path).toNativeUtf16(allocator: arena),
       _getFileExInfoStandard,
       data.cast(),
     );
@@ -69,7 +70,7 @@ bool writeCreationTime(String path, int fileTime) {
   final api = _kernel32;
   return using((arena) {
     final handle = api.createFile(
-      path.toNativeUtf16(allocator: arena),
+      SealedFiles.placeOf(path).toNativeUtf16(allocator: arena),
       _fileWriteAttributes,
       _fileShareAll,
       nullptr,

@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/session.dart';
@@ -19,6 +20,7 @@ import 'package:niman/src/ui/journal/settings_journal.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/ocr/ocr_settings_section.dart';
 import 'package:niman/src/ui/ocr/settings_text_recognition.dart';
+import 'package:niman/src/ui/seal/seal_settings.dart';
 import 'package:niman/src/ui/settings_appearance.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
@@ -68,6 +70,9 @@ enum SettingsAreaId {
 
   /// The library's server.
   sync,
+
+  /// Whether its files are encrypted on this device.
+  encryption,
 
   /// What the library uses: the switches of its features (#1109).
   features,
@@ -320,6 +325,20 @@ List<SettingsArea> settingsAreas({
           ),
         ),
       ),
+    SettingsArea(
+      id: SettingsAreaId.encryption,
+      group: SettingsGroup.library,
+      rowKey: const Key('settings-area-encryption'),
+      icon: () => Icons.lock_outline,
+      title: AppStrings.sealTitle,
+      subtitle: () => DeviceFolders.sealedLibrary != null
+          ? AppStrings.sealOn
+          : AppStrings.sealOff,
+      build: (highlight) => SettingsHighlight(
+        target: highlight,
+        child: SealSettings(controller: controller),
+      ),
+    ),
     SettingsArea(
       id: SettingsAreaId.features,
       group: SettingsGroup.library,

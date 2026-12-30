@@ -13,6 +13,7 @@ import 'dart:io';
 
 import 'package:ffi/ffi.dart';
 import 'package:niman/src/core/run_apart.dart';
+import 'package:niman/src/core/sealed/plain_copy.dart';
 import 'package:niman/src/shelf/book_details.dart';
 import 'package:niman/src/shelf/book_fingerprint.dart';
 import 'package:niman/src/shelf/book_read_failure.dart';
@@ -51,7 +52,10 @@ Future<BookDetails> readPdfDetails(
   try {
     await start();
     information = await Pdfrx.runAsBackgroundWork(
-      () => PdfrxEntryFunctions.instance.compute(_informationOf, path),
+      () => withPlainCopy(
+        path,
+        (path) => PdfrxEntryFunctions.instance.compute(_informationOf, path),
+      ),
     );
   } on Object catch (error) {
     // The worker did not start, or died: pdfium says nothing of the file.

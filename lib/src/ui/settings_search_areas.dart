@@ -15,6 +15,8 @@ String areaSearchWords(SettingsAreaId area) => switch (area) {
     'OCR, Tesseract, ${AppStrings.settingsWordsOcr}',
   SettingsAreaId.dictionaries => AppStrings.settingsWordsDictionaries,
   SettingsAreaId.help => 'log, ${AppStrings.settingsWordsAbout}',
+  SettingsAreaId.encryption =>
+    '${AppStrings.sealPassword}, ${AppStrings.sealLock}',
   SettingsAreaId.features => [
     AppStrings.settingsWordsFeatures,
     AppStrings.featurePresetEverything,

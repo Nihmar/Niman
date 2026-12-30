@@ -25,6 +25,7 @@ import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/note_reference_copy.dart';
 import 'package:niman/src/ui/rename_check.dart';
+import 'package:niman/src/ui/seal/seal_settings.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -606,7 +607,13 @@ final class ShellRowActions {
     final root = controller.root;
     if (root == null) return;
     final outcome = await runTreeContextAction(p.join(root, note.path), action);
-    if (!context.mounted || outcome == TreeContextOutcome.opened) return;
+    if (!context.mounted) return;
+    if (outcome == TreeContextOutcome.opened) {
+      if (action == TreeContextAction.openInDefaultApp) {
+        sayIfCopied(context, p.join(root, note.path));
+      }
+      return;
+    }
     final message = switch (outcome) {
       TreeContextOutcome.missing => AppStrings.openFileMissing,
       _ => AppStrings.openFileFailed,

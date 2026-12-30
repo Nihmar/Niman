@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:niman/src/core/sealed/plain_copy.dart';
 import 'package:niman/src/ui/kinds/audio_player.dart';
 
 /// The production [ClipPlayer]: one `audioplayers` player per audio view.
@@ -17,8 +18,8 @@ final class AudioplayersClipPlayer implements ClipPlayer {
   late final StreamSubscription<void> _subscription;
 
   @override
-  Future<void> play(String absolutePath) =>
-      _player.play(DeviceFileSource(absolutePath));
+  Future<void> play(String absolutePath) async =>
+      await _player.play(DeviceFileSource(await plainCopy(absolutePath)));
 
   @override
   Future<void> pause() => _player.pause();

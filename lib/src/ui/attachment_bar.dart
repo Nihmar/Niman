@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
+import 'package:niman/src/ui/seal/seal_settings.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -20,7 +21,8 @@ Future<void> openOutside(
     TreeContextAction.openInDefaultApp,
     launcher: launcher,
   );
-  if (!context.mounted || outcome == TreeContextOutcome.opened) return;
+  if (!context.mounted) return;
+  if (outcome == TreeContextOutcome.opened) return sayIfCopied(context, path);
   final text = outcome == TreeContextOutcome.missing
       ? AppStrings.attachmentMissing
       : AppStrings.attachmentOpenFailed;

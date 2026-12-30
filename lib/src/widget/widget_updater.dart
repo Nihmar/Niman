@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/widget/widget_configs.dart';
 import 'package:niman/src/widget/widget_payload.dart';
 
@@ -90,7 +91,10 @@ final class WidgetUpdater {
     }
     _busy.add(key);
     try {
-      var current = payload;
+      // What is handed over is kept in the clear: nothing of an encrypted
+      // library is.
+      final secret = DeviceFolders.sealedLibrary != null;
+      var current = secret ? null : payload;
       while (true) {
         final saved = await _saveData(key, current);
         final updated = await _updateWidgets(
@@ -103,7 +107,8 @@ final class WidgetUpdater {
           ).warning('push $key not delivered (saved=$saved updated=$updated)');
         }
         if (!_pending.containsKey(key)) return;
-        current = _pending.remove(key);
+        final next = _pending.remove(key);
+        current = secret ? null : next;
       }
     } finally {
       _busy.remove(key);

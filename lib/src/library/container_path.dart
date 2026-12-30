@@ -34,6 +34,14 @@ String rebaseContainerPath(String path, String documents) {
   return inside == null ? normal : _posix.join(documents, inside);
 }
 
+/// [path], a library's as it was remembered or given, where it is today.
+Future<String> libraryPathToday(String path) async {
+  final documents = await containerDocuments();
+  return documents == null
+      ? p.normalize(path)
+      : rebaseContainerPath(path, documents);
+}
+
 /// [path] relative to its app container's Documents, or null when it is
 /// in none: `<anything>/Application/<UUID>/Documents/<rest>` gives `<rest>`.
 String? containerRelative(String path) {

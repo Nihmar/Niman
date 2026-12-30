@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/file_holds.dart';
+import 'package:niman/src/core/sealed/open_pdf.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 /// Opens the PDF at an absolute path.
@@ -14,7 +15,7 @@ typedef PdfOpener = Future<PdfDocument> Function(String path);
 /// Opens [path] the way pdfrx's own file reference does.
 Future<PdfDocument> openPdfFile(String path) async {
   await pdfrxFlutterInitialize();
-  return await PdfDocument.openFile(path, useProgressiveLoading: true);
+  return await openPdf(path, useProgressiveLoading: true);
 }
 
 /// The document of the PDF at [path], held in a [FileHolds].

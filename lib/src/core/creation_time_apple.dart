@@ -13,6 +13,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
+import 'package:niman/src/core/sealed/sealed_files.dart';
 
 /// [path]'s creation time, or null off the Apple platforms or where it
 /// cannot be read.
@@ -24,7 +25,7 @@ DateTime? appleCreationTime(String path) {
     // The answer: its own length (u_int32), then the timespec, packed.
     final buffer = arena<Uint8>(_answerBytes);
     final failed = api.getattrlist(
-      path.toNativeUtf8(allocator: arena),
+      SealedFiles.placeOf(path).toNativeUtf8(allocator: arena),
       list,
       buffer.cast(),
       _answerBytes,
@@ -52,7 +53,7 @@ bool setAppleCreationTime(String path, DateTime created) {
       ..[0] = micros ~/ Duration.microsecondsPerSecond
       ..[1] = (micros % Duration.microsecondsPerSecond) * 1000;
     return api.setattrlist(
-          path.toNativeUtf8(allocator: arena),
+          SealedFiles.placeOf(path).toNativeUtf8(allocator: arena),
           list,
           time.cast(),
           _timespecBytes,

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/sealed/library_seal.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/sync/conflict_texts.dart';
@@ -346,6 +347,8 @@ final class SyncEngine {
     SyncProgress? onProgress, {
     required bool quick,
   }) async {
+    // Locked, it would look empty, and what is empty is deleted elsewhere.
+    await LibrarySeal.check(root);
     final clock = Stopwatch()..start();
     final report = SyncReport()..quick = quick;
     final pending = quick

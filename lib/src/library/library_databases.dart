@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:drift/native.dart';
 import 'package:niman/src/core/app_channel.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/db/app_database_recovery.dart';
 import 'package:niman/src/db/index_database.dart';
@@ -32,7 +33,9 @@ Future<File> defaultAppDbFile() async {
 /// on disk are the source of truth, and `.niman/` is for what the user
 /// would want to keep.
 Future<File> libraryIndexFile(String libraryPath) async {
-  final dir = Directory(p.join((await appSupportDirectory()).path, 'indexes'));
+  final dir = Directory(
+    p.join(await DeviceFolders.supportOf(libraryPath), 'indexes'),
+  );
   await dir.create(recursive: true);
   // On iOS the key is the path inside the app's Documents, which outlives
   // the container's own path (container_path.dart).
@@ -82,10 +85,11 @@ Future<void> forgetDefaultAppDatabase(AppDatabase db) async {
 /// tree's menu waiting behind it (0.0.9 stress test). The search connection
 /// was moved off first (T-M3-09); the index follows it.
 Future<IndexDatabase> defaultIndexDatabase(String libraryPath) async {
+  final file = await libraryIndexFile(libraryPath);
   return IndexDatabase(
     NativeDatabase.createInBackground(
-      await libraryIndexFile(libraryPath),
-      setup: indexDatabaseSetup,
+      file,
+      setup: databaseSetup(file.path, indexDatabaseSetup),
     ),
   );
 }
@@ -95,10 +99,11 @@ Future<IndexDatabase> defaultIndexDatabase(String libraryPath) async {
 /// UI isolate (T-M3-09 fix: many results with novel-length bodies stalled
 /// every frame).
 Future<IndexDatabase> defaultSearchDatabase(String libraryPath) async {
+  final file = await libraryIndexFile(libraryPath);
   return IndexDatabase(
     NativeDatabase.createInBackground(
-      await libraryIndexFile(libraryPath),
-      setup: indexDatabaseSetup,
+      file,
+      setup: databaseSetup(file.path, indexDatabaseSetup),
     ),
   );
 }

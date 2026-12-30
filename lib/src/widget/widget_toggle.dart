@@ -16,6 +16,7 @@ library;
 
 import 'package:home_widget/home_widget.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/library/library_seals.dart';
 import 'package:niman/src/todo/reminder_top_up.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/widget/widget_configs.dart';
@@ -36,6 +37,10 @@ Future<void> widgetToggleCallback(Uri? uri) async {
   // A widget whose feature is off shows no rows to tap; a tap that was
   // already on its way (or a day change) is dropped, not honored (#1109).
   if (!await widgetUriAllowed(uri)) return;
+  final library = uri?.queryParameters['library'];
+  if (library != null && !await LibrarySeals.shared.admitQuietly(library)) {
+    return;
+  }
   switch (uri?.host) {
     case 'todo-toggle':
       await toggleWidgetTodo(uri);

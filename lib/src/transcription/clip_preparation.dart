@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/sealed/plain_copy.dart';
 import 'package:niman/src/transcription/system_audio_decoder.dart';
 import 'package:niman/src/transcription/wav_convert.dart';
 import 'package:path/path.dart' as p;
@@ -36,7 +37,11 @@ Future<PreparedClip> prepareClip({
   var wav = p.extension(audioPath).toLowerCase() == '.wav' ? audioPath : null;
   if (wav == null && decode != null) {
     wav = p.join(work.path, 'decoded.wav');
-    await decode(source: audioPath, target: wav);
+    final target = wav;
+    await withPlainCopy(
+      audioPath,
+      (source) => decode(source: source, target: target),
+    );
     _log.info(
       '$label: decoded ${p.extension(audioPath)} by the system '
       '(${clock.elapsedMilliseconds} ms)',

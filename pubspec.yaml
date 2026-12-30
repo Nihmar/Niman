@@ -231,3 +231,11 @@ flutter:
         - asset: assets/fonts/literata/Literata-BoldItalic.ttf
           weight: 700
           style: italic
+
+# SQLite with SQLite3 Multiple Ciphers: the index of a library encrypted on
+# this device is encrypted too. Without a key it reads and writes the same
+# files as plain SQLite.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc

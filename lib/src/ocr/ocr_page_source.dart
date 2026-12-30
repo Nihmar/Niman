@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:niman/src/core/run_apart.dart';
+import 'package:niman/src/core/sealed/open_pdf.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 /// One page's pixels on their way to the OCR worker: 4 bytes a pixel,
@@ -30,7 +31,7 @@ final class OcrPdfPages {
   /// Opens the PDF at [path] (absolute).
   static Future<OcrPdfPages> open(String path) async {
     await pdfrxFlutterInitialize();
-    return OcrPdfPages._(await PdfDocument.openFile(path));
+    return OcrPdfPages._(await openPdf(path));
   }
 
   final PdfDocument _document;

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/server/live_files.dart';
 import 'package:niman/src/sync/server/server_account.dart';
@@ -10,7 +11,6 @@ import 'package:niman/src/sync/server/server_url.dart';
 import 'package:niman/src/sync/sync_secrets.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
 /// The one [ServerConnection] a library keeps while its destination is on a
 /// sync server: started by the first run that needs it, and kept for the live
@@ -39,7 +39,7 @@ final class ServerHost {
 
   static Future<String?> _supportFolder() async {
     final folder = Directory(
-      p.join((await getApplicationSupportDirectory()).path, 'sync-server'),
+      p.join(await DeviceFolders.supportNow(), 'sync-server'),
     );
     await folder.create(recursive: true);
     return folder.path;

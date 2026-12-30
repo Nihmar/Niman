@@ -11,6 +11,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:niman/src/core/host_platform.dart';
 import 'package:niman/src/core/run_apart.dart';
+import 'package:niman/src/core/sealed/plain_copy.dart';
+import 'package:niman/src/core/sealed/sealed_files.dart';
 import 'package:path/path.dart' as p;
 import 'package:url_launcher/url_launcher.dart';
 
@@ -54,8 +56,15 @@ base class OsLauncher {
   ///
   /// On Android through the app's own bridge ([openFileOnAndroid]): a
   /// `file:` URI is not one another app may be handed there.
-  Future<bool> openFile(String path) =>
-      Platform.isAndroid ? openFileOnAndroid(path) : launchUrl(Uri.file(path));
+  ///
+  /// An encrypted one is opened as a copy anyone can read, and what the other
+  /// program changes in it stays there.
+  Future<bool> openFile(String path) async {
+    final file = await plainCopy(path);
+    return Platform.isAndroid
+        ? await openFileOnAndroid(file)
+        : await launchUrl(Uri.file(file));
+  }
 
   /// Opens the folder at [path] in the OS file manager, showing what is in
   /// it (#1453).
@@ -78,10 +87,11 @@ base class OsLauncher {
     }
   }
 
-  /// Shows [path], a file or a folder, in the OS file manager, selected in
+  /// Shows [file], a file or a folder, in the OS file manager, selected in
   /// its parent: `explorer /select,`, `open -R` and the freedesktop
   /// `ShowItems` all take a folder as they take a file (#1449).
-  Future<bool> revealFile(String path) async {
+  Future<bool> revealFile(String file) async {
+    final path = await SealedFiles.findPlaceOf(file);
     if (Platform.isWindows) {
       // `explorer` reports exit code 1 even when it opens the window, so
       // its result says nothing: only a failure to start is a failure.

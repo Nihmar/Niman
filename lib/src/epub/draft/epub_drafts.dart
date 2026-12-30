@@ -17,13 +17,10 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/run_apart.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts_blocking.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
-
-Future<String> _supportDirectory() async =>
-    (await getApplicationSupportDirectory()).path;
 
 /// The drafts of the books of this device.
 final class EpubDrafts {
@@ -31,7 +28,7 @@ final class EpubDrafts {
   const new(this.rootDir);
 
   /// The drafts kept in the application support folder.
-  const new device() : this(_supportDirectory);
+  const new device() : this(DeviceFolders.supportNow);
 
   /// The folder the drafts folder is in.
   final Future<String> Function() rootDir;

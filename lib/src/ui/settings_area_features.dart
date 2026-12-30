@@ -33,6 +33,7 @@ LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.navigation ||
   SettingsAreaId.trashHistory ||
   SettingsAreaId.sync ||
+  SettingsAreaId.encryption ||
   SettingsAreaId.transfer ||
   // The index is what the lists and the links read too: only the PDFs and the
   // books are the search's.

@@ -4432,5 +4432,41 @@ final class AppStrings {
   static String get srvErrorVersion => _s.srvErrorVersion;
   static String get srvErrorNotAServer => _s.srvErrorNotAServer;
   static String srvErrorOther(String why) => _s.srvErrorOther(why);
+  static String get sealTitle => _s.sealTitle;
+  static String get sealOn => _s.sealOn;
+  static String get sealOff => _s.sealOff;
+  static String get sealAbout => _s.sealAbout;
+  static String get sealAboutOthers => _s.sealAboutOthers;
+  static String get sealAboutForget => _s.sealAboutForget;
+  static String get sealAboutLess => _s.sealAboutLess;
+  static String get sealPassword => _s.sealPassword;
+  static String get sealAgain => _s.sealAgain;
+  static String get sealDiffer => _s.sealDiffer;
+  static String get sealShort => _s.sealShort;
+  static String get sealWrong => _s.sealWrong;
+  static String get sealKeep => _s.sealKeep;
+  static String get sealKeepAbout => _s.sealKeepAbout;
+  static String get sealStart => _s.sealStart;
+  static String get sealWorking => _s.sealWorking;
+  static String get sealOpening => _s.sealOpening;
+  static String get sealWait => _s.sealWait;
+  static String sealProgress(String done, String all) =>
+      _s.sealProgress(done, all);
+  static String get sealDone => _s.sealDone;
+  static String get sealUndone => _s.sealUndone;
+  static String sealLeft(String files) => _s.sealLeft(files);
+  static String sealAsk(String name) => _s.sealAsk(name);
+  static String get sealUnlock => _s.sealUnlock;
+  static String get sealOthers => _s.sealOthers;
+  static String get sealLock => _s.sealLock;
+  static String get sealLockAbout => _s.sealLockAbout;
+  static String get sealChange => _s.sealChange;
+  static String get sealNew => _s.sealNew;
+  static String get sealChanged => _s.sealChanged;
+  static String get sealStop => _s.sealStop;
+  static String get sealStopAbout => _s.sealStopAbout;
+  static String get sealReminder => _s.sealReminder;
+  static String get sealReminderAbout => _s.sealReminderAbout;
+  static String get sealCopied => _s.sealCopied;
   // End of the sync server.
 }

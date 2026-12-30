@@ -14,6 +14,7 @@ import 'package:niman/src/core/tray.dart';
 import 'package:niman/src/dictionary/dictionary_providers.dart';
 import 'package:niman/src/editor/editor_only.dart';
 import 'package:niman/src/export/export_files.dart';
+import 'package:niman/src/library/library_seals.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/ocr/ocr_installation_provider.dart';
 import 'package:niman/src/ocr/ocr_queue_provider.dart';
@@ -31,6 +32,7 @@ import 'package:niman/src/ui/open_library.dart';
 import 'package:niman/src/ui/outside_book.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/palette/pinned_commands.dart';
+import 'package:niman/src/ui/seal/unlock_library_screen.dart';
 import 'package:niman/src/ui/shell.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
@@ -322,9 +324,18 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
               ),
             ],
           ),
-          _ => OpenLibraryScreen(
-            controller: controller,
-            outsideFiles: ref.read(outsideFilesProvider),
+          _ => ValueListenableBuilder(
+            valueListenable: LibrarySeals.shared.asks,
+            builder: (context, locked, _) => locked == null
+                ? OpenLibraryScreen(
+                    controller: controller,
+                    outsideFiles: ref.read(outsideFilesProvider),
+                  )
+                : UnlockLibraryScreen(
+                    key: ValueKey(locked),
+                    controller: controller,
+                    root: locked,
+                  ),
           ),
         },
       ),

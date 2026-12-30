@@ -10,9 +10,9 @@ import 'package:meta/meta.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/run_apart.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/whiteboard/whiteboard_merge.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
 /// The three files of a merge, and the texts it kept twice.
 final class WhiteboardMerged {
@@ -94,10 +94,7 @@ abstract final class WhiteboardMerges {
 
   /// The folder the device's state lives in; a test gives its own.
   @visibleForTesting
-  static Future<String> Function() rootDir = _supportDirectory;
-
-  static Future<String> _supportDirectory() async =>
-      (await getApplicationSupportDirectory()).path;
+  static Future<String> Function() rootDir = DeviceFolders.supportNow;
 
   /// The writes, one after the other.
   static Future<void> _queue = Future.value();

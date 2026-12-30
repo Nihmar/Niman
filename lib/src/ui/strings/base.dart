@@ -4816,5 +4816,50 @@ abstract base class Strings {
       'The app and the server are too far apart. Update the older one.';
   String get srvErrorNotAServer => 'There is no Niman server at this address.';
   String srvErrorOther(String why) => 'It did not work: $why';
+  String get sealTitle => 'Encryption on this device';
+  String get sealOn => 'On';
+  String get sealOff => 'Off';
+  String get sealAbout =>
+      'The files of this library are encrypted on this device, and only Niman opens them, with a password.';
+  String get sealAboutOthers =>
+      'Other programs can no longer open them here, and the names of files and folders can still be read. Your other devices and the server do not change.';
+  String get sealAboutForget =>
+      'Without the password nobody can open these files again. Write it down.';
+  String get sealAboutLess =>
+      'Widgets show nothing of this library, and reminders do not say what they are about.';
+  String get sealPassword => 'Password';
+  String get sealAgain => 'The password again';
+  String get sealDiffer => 'The two passwords are not the same.';
+  String get sealShort => 'Use at least 8 characters.';
+  String get sealWrong => 'This is not the password.';
+  String get sealKeep => 'Open without asking on this device';
+  String get sealKeepAbout =>
+      'The key is kept by the system. Whoever can use this device can open the library.';
+  String get sealStart => 'Encrypt the library';
+  String get sealWorking => 'Encrypting the files';
+  String get sealOpening => 'Removing the encryption';
+  String get sealWait =>
+      'Leave Niman open. If it is stopped, nothing is lost: it goes on the next time the library is opened.';
+  String sealProgress(String done, String all) => '$done of $all files';
+  String get sealDone => 'The library is encrypted.';
+  String get sealUndone => 'The library is no longer encrypted.';
+  String sealLeft(String files) =>
+      'These files could not be changed and are as they were: $files';
+  String sealAsk(String name) => '“$name” is encrypted';
+  String get sealUnlock => 'Open';
+  String get sealOthers => 'Other libraries';
+  String get sealLock => 'Lock now';
+  String get sealLockAbout =>
+      'Closes the library, and asks for the password the next time';
+  String get sealChange => 'Change the password';
+  String get sealNew => 'New password';
+  String get sealChanged => 'The password was changed.';
+  String get sealStop => 'Remove the encryption';
+  String get sealStopAbout =>
+      'Whoever can use this device can read the files again.';
+  String get sealReminder => 'A reminder';
+  String get sealReminderAbout => 'Open Niman to read it.';
+  String get sealCopied =>
+      'This is a readable copy: what you change in it does not come back to the library.';
   // End of the sync server.
 }

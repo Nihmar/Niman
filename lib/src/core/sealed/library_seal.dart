@@ -46,16 +46,16 @@ abstract final class LibrarySeal {
   static File _marker(String root) => rawFile(p.join(root, sealMarker));
 
   /// Whether the library at [root] is encrypted on this device.
-  static bool isSealed(String root) => _marker(root).existsSync();
+  static Future<bool> isSealed(String root) => _marker(root).exists();
 
   /// Whether it is, and cannot be read: nothing may look at its files then,
   /// or it would find none and take them for deleted.
-  static bool isLocked(String root) =>
-      !SealedFiles.covers(root) && isSealed(root);
+  static Future<bool> isLocked(String root) async =>
+      !SealedFiles.covers(root) && await isSealed(root);
 
   /// Throws [LibraryLocked] when the library at [root] is.
-  static void check(String root) {
-    if (isLocked(root)) throw LibraryLocked(root);
+  static Future<void> check(String root) async {
+    if (await isLocked(root)) throw LibraryLocked(root);
   }
 
   static Future<Uint8List> _passwordKey(
@@ -206,10 +206,13 @@ abstract final class LibrarySeal {
     final (root, key, progress) = job;
     return _through(_files(root, sealed: false), progress, (path) {
       final file = rawFile(path);
-      final done = rawFile('$path$sealedSuffix');
-      // The encrypted one is the newer: the app wrote it, and was stopped
-      // before this one went.
-      if (done.existsSync()) return file.deleteSync();
+      var done = rawFile('$path$sealedSuffix');
+      if (done.existsSync()) {
+        // The app wrote it and was stopped before this one went; or another
+        // program put this one here since, and then both are kept.
+        if (_isSame(file, done, key)) return file.deleteSync();
+        done = rawFile('${_free(path)}$sealedSuffix');
+      }
       final next = rawFile('$path$sealingSuffix');
       _pour(file, next, key, seal: true);
       _same(file, next, key);
@@ -281,6 +284,27 @@ abstract final class LibrarySeal {
           path: path,
         ),
       );
+    }
+  }
+
+  /// [path] with a number after its name, the first that no file has.
+  static String _free(String path) {
+    final (name, type) = (p.withoutExtension(path), p.extension(path));
+    for (var n = 2; ; n++) {
+      final other = '$name $n$type';
+      if (!rawFile(other).existsSync() &&
+          !rawFile('$other$sealedSuffix').existsSync()) {
+        return other;
+      }
+    }
+  }
+
+  static bool _isSame(File plain, File sealed, Uint8List key) {
+    try {
+      _same(plain, sealed, key);
+      return true;
+    } on FileSystemException {
+      return false;
     }
   }
 

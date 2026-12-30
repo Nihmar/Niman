@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/sealed/library_seal.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/core/week_start.dart';
@@ -30,6 +31,7 @@ import 'package:niman/src/library/library_open_chores.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_records.dart';
 import 'package:niman/src/library/library_registry.dart';
+import 'package:niman/src/library/library_seals.dart';
 import 'package:niman/src/library/library_sources.dart';
 import 'package:niman/src/library/library_sync_start.dart';
 import 'package:niman/src/library/library_tree.dart';
@@ -380,10 +382,7 @@ final class LibraryController implements LibrarySession {
       if (stored == null) return;
       // An iPhone's container may have moved since: the library is the one
       // at the same place inside today's Documents.
-      final documents = await containerDocuments();
-      final last = documents == null
-          ? stored
-          : rebaseContainerPath(stored, documents);
+      final last = await libraryPathToday(stored);
       final dir = Directory(last);
       if (!await dir.exists()) {
         _log.warning('resume: root no longer exists: $last');
@@ -414,10 +413,7 @@ final class LibraryController implements LibrarySession {
     _bump();
     try {
       _log.info('open start: $path create=$create');
-      final documents = await containerDocuments();
-      final abs = documents == null
-          ? p.normalize(path.trim())
-          : rebaseContainerPath(path.trim(), documents);
+      final abs = await libraryPathToday(path.trim());
       final rootDir = Directory(abs);
       if (create) {
         await rootDir.create(recursive: true);
@@ -428,7 +424,7 @@ final class LibraryController implements LibrarySession {
       _log.info('open complete: ready root=$abs, ${memoryNow()}');
     } on Object catch (error) {
       _log.error('open failed: $error');
-      _lastError = '$error';
+      _lastError = error is LibraryLocked ? null : '$error';
       _phase = LibraryPhase.none;
       _root = null;
       await _teardown();
@@ -443,6 +439,7 @@ final class LibraryController implements LibrarySession {
   /// checks and sets the phase around it, the second runs it over an index
   /// file it has just deleted (#368).
   Future<void> _startSession(String abs) async {
+    await LibrarySeals.shared.admit(abs);
     // This library's own index file (T-ML-03). Opening a second library
     // no longer scans over the first one's rows, so coming back to it
     // costs a reconciliation rather than a full walk.

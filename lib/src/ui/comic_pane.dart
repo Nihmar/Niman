@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark_source.dart';
 import 'package:niman/src/comic/comic_source.dart';
+import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/reading/outside_place.dart';
@@ -28,13 +29,12 @@ import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
 export 'package:niman/src/ui/comic_pane_state.dart' show ComicPaneState;
 
 /// The folder of the app's cache the comics' pages are kept under.
 Future<String> comicCacheDir() async =>
-    p.join((await getApplicationCacheDirectory()).path, 'comic');
+    p.join(await DeviceFolders.cacheNow(), 'comic');
 
 /// Opens the comic a pane reads when it is not a file: a catalog's, whose
 /// pages come one by one.
