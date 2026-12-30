@@ -553,6 +553,10 @@ final class LatvianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Teksta lielums';
   @override
+  String get epubHyphenateTitle => 'Zilbju dalīšana';
+  @override
+  String get epubHyphenateMissing => 'Nav pieejama šīs grāmatas valodai';
+  @override
   String get epubIndentTitle => 'Pirmās rindas atkāpe';
   @override
   String get epubWeightTitle => 'Teksta biezums';

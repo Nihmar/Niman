@@ -10,6 +10,8 @@ import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_spacing.dart';
+import 'package:niman/src/markdown/hyphenation/hyphenator.dart';
+import 'package:niman/src/markdown/render/line_hyphens.dart';
 import 'package:niman/src/markdown/render/prose_setting.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_theme.dart';
@@ -30,7 +32,11 @@ void main() {
     EpubLooks.reset();
   });
 
-  Future<void> pump(WidgetTester tester, {double width = 1000}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    double width = 1000,
+    String? language,
+  }) async {
     tester.view.physicalSize = Size(width, 1200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -39,6 +45,7 @@ void main() {
       chapters: [
         (path: 'one.xhtml', body: '<h1>One</h1><p>$_long</p><p>Second.</p>'),
       ],
+      metadata: language == null ? '' : '<dc:language>$language</dc:language>',
     ).path;
     await tester.runAsync(() async {
       await tester.pumpWidget(
@@ -245,6 +252,68 @@ void main() {
         expect(setting.heavier(own).value, greaterThan(weight));
       }
     }
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    'words are divided by the rules of the book, with a hyphen each',
+    (tester) async {
+      await pump(tester, width: 320, language: 'en-US');
+      Iterable<RenderLineHyphens> hyphens() => tester.renderObjectList(
+        find.byType(LineHyphens, skipOffstage: false),
+      );
+      expect(hyphens(), isEmpty);
+      EpubLooks.apply(
+        EpubLook(
+          spacing: const EpubSpacing().withToggle(
+            EpubToggle.hyphenate,
+            on: true,
+          ),
+        ),
+      );
+      await tester.pump();
+      // The patterns are read on an isolate the first time.
+      while (hyphens().isEmpty) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      final first = text(tester, 'The f');
+      final laid = first.text.toPlainText();
+      final divided = [
+        for (var at = 1; at < laid.length - 1; at++)
+          if (laid[at] == softHyphen &&
+              first
+                      .getOffsetForCaret(
+                        TextPosition(offset: at + 1),
+                        Rect.zero,
+                      )
+                      .dy >
+                  first
+                      .getOffsetForCaret(
+                        TextPosition(offset: at - 1),
+                        Rect.zero,
+                      )
+                      .dy)
+            at,
+      ];
+      expect(divided, isNotEmpty);
+      expect(hyphens().first.count, divided.length);
+      expect(text(tester, 'One').text.toPlainText(), 'One', reason: 'a title');
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('a book in a language with no rules keeps its words whole', (
+    tester,
+  ) async {
+    await pump(tester, width: 320, language: 'ja');
+    await set(
+      tester,
+      const EpubSpacing().withToggle(EpubToggle.hyphenate, on: true),
+    );
+    expect(find.byType(LineHyphens), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 

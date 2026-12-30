@@ -567,6 +567,11 @@ final class DutchStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekstgrootte';
   @override
+  String get epubHyphenateTitle => 'Woordafbreking';
+  @override
+  String get epubHyphenateMissing =>
+      'Niet beschikbaar voor de taal van dit boek';
+  @override
   String get epubIndentTitle => 'Inspringing eerste regel';
   @override
   String get epubWeightTitle => 'Dikte van de tekst';

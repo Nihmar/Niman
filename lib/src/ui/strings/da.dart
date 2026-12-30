@@ -558,6 +558,10 @@ final class DanishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekststørrelse';
   @override
+  String get epubHyphenateTitle => 'Orddeling';
+  @override
+  String get epubHyphenateMissing => 'Findes ikke for denne bogs sprog';
+  @override
   String get epubIndentTitle => 'Indrykning af første linje';
   @override
   String get epubWeightTitle => 'Tekstens tykkelse';

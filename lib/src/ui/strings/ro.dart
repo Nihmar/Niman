@@ -569,6 +569,11 @@ final class RomanianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Dimensiunea textului';
   @override
+  String get epubHyphenateTitle => 'Despărțirea în silabe';
+  @override
+  String get epubHyphenateMissing =>
+      'Nu este disponibilă pentru limba acestei cărți';
+  @override
   String get epubIndentTitle => 'Indentarea primului rând';
   @override
   String get epubWeightTitle => 'Grosimea textului';

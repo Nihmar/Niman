@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:katex_dart/katex_dart.dart';
 import 'package:niman/src/epub/edit/epub_moves_blocks.dart';
 import 'package:niman/src/markdown/drawn_text.dart';
+import 'package:niman/src/markdown/hyphenation/hyphenator.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/prose_setting.dart';
@@ -125,6 +126,7 @@ Future<void> wordsSelected(
   for (final (line, word) in [
     (0, 'chapter'),
     (2, 'zebra'),
+    (5, 'double'),
     (5, 'walrus'),
     (7, 'quokka'),
     (10, 'yak'),
@@ -140,16 +142,13 @@ Future<void> wordsSelected(
     var base = 0;
     Offset? at;
     for (final paragraph in paragraphs) {
-      final text = paragraph.text.toPlainText();
-      final found = text.indexOf(word);
+      final prose = DrawnProse(paragraph);
+      final laid = paragraph.text.toPlainText();
+      final text = prose.laidOut(0, prose.length).textInside(laid);
+      final found = text.replaceAll(softHyphen, '').indexOf(word);
       if (found != -1) {
         final box = paragraph
-            .getBoxesForSelection(
-              TextSelection(
-                baseOffset: found,
-                extentOffset: found + word.length,
-              ),
-            )
+            .getBoxesForSelection(prose.laidOut(found, found + word.length))
             .first;
         at = paragraph.localToGlobal(box.toRect().center);
         break;
@@ -210,10 +209,17 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  // A book's indent is laid out with the words, and is none of them.
+  final english = Hyphenator.parse(
+    File(p.join('assets', 'hyphenation', 'hyph-en-us.tex')).readAsStringSync(),
+  );
+
+  // A book's indent and the divisions of its words are laid out with them, and
+  // are none of them.
   for (final (name, setting) in [
     ('', const ProseSetting()),
     (', indented', const ProseSetting(indent: 2)),
+    (', divided', ProseSetting(hyphenator: english)),
+    (', indented and divided', ProseSetting(indent: 2, hyphenator: english)),
   ]) {
     testWidgets('a word selected is where the moves count it$name', (
       tester,
@@ -240,6 +246,55 @@ void main() {
     expect(laid.textInside(prose.paragraph.text.toPlainText()), 'double');
     // The first paragraph after the heading starts where its lines do.
     expect(DrawnProse(_paragraphsOf(tester, 2).first).hasExtras, isFalse);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a mark and a copy have the words as they are read', (
+    tester,
+  ) async {
+    final view = await _pump(
+      tester,
+      picture,
+      setting: ProseSetting(indent: 2, hyphenator: english),
+    );
+    final block = drawnBlocksOf(_chapter)
+        .firstWhere((block) => block.startLine == 2);
+    final prose = DrawnProse(_paragraphsOf(tester, 2).first);
+    final laid = prose.paragraph.text.toPlainText();
+    expect(laid, contains(softHyphen));
+    expect(prose.length, block.text.length);
+    for (final word in ['First', 'paragraph', 'picture', 'before', 'zebra']) {
+      final start = block.text.indexOf(word);
+      if (start == -1) continue;
+      expect(
+        prose
+            .laidOut(start, start + word.length)
+            .textInside(laid)
+            .replaceAll(softHyphen, ''),
+        word,
+      );
+    }
+    final boxes = prose.paragraph.getBoxesForSelection(
+      prose.laidOut(0, block.text.indexOf('then')),
+    );
+    final gesture = await tester.startGesture(
+      prose.paragraph.localToGlobal(boxes.first.toRect().centerLeft) +
+          const Offset(1, 0),
+      kind: PointerDeviceKind.mouse,
+    );
+    await tester.pump();
+    await gesture.moveTo(
+      prose.paragraph.localToGlobal(boxes.last.toRect().centerRight),
+    );
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    final selection = view.selection!;
+    expect((selection.start, selection.end), (0, block.text.indexOf('then')));
+    expect(
+      selection.text,
+      block.text.substring(selection.start, selection.end),
+    );
     await tester.pumpWidget(const SizedBox());
   });
 

@@ -555,6 +555,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Madhësia e tekstit';
   @override
+  String get epubHyphenateTitle => 'Ndarja e fjalëve';
+  @override
+  String get epubHyphenateMissing => 'Nuk ka për gjuhën e këtij libri';
+  @override
   String get epubIndentTitle => 'Kryeradha';
   @override
   String get epubWeightTitle => 'Trashësia e tekstit';

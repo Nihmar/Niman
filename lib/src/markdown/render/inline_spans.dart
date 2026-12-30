@@ -69,6 +69,7 @@ final class InlineSpans {
     this.availableWidth,
     this.footnoteNumbers = const <String, int>{},
     this.deadLinks = DeadLinks.none,
+    this.soften,
   });
 
   /// The typography and colours.
@@ -93,6 +94,9 @@ final class InlineSpans {
   /// The links of the note that name nothing (#847): drawn in the muted
   /// colour of a link that is not there yet.
   final DeadLinks deadLinks;
+
+  /// Marks where the words of a text may be divided; null leaves them whole.
+  final String Function(String text)? soften;
 
   /// [nodes] with the ` ^id` that ends their text taken off: the id and the
   /// space before it, nothing when the text is the id alone.
@@ -147,7 +151,7 @@ final class InlineSpans {
         case ImageNode():
           spans.add(_image(node, style));
         case TextNode(:final text):
-          spans.add(_text(text, style, frame.link));
+          spans.add(_text(soften?.call(text) ?? text, style, frame.link));
         case CodeNode(:final code):
           spans.add(_text(code, style.and(code: true), frame.link));
         // A comment is the writer's, not the reader's: nothing shows, as

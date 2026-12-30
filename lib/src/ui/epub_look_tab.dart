@@ -15,7 +15,7 @@ enum EpubLookTab {
   /// The room between lines and paragraphs, and how these are set.
   paragraphs(
     [EpubMeasure.lines, EpubMeasure.paragraphs, EpubMeasure.indent],
-    [EpubToggle.justify],
+    [EpubToggle.justify, EpubToggle.hyphenate],
   ),
 
   /// The room around the text.

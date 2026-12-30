@@ -569,6 +569,11 @@ final class GermanStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Textgröße';
   @override
+  String get epubHyphenateTitle => 'Silbentrennung';
+  @override
+  String get epubHyphenateMissing =>
+      'Für die Sprache dieses Buchs nicht verfügbar';
+  @override
   String get epubIndentTitle => 'Einzug der ersten Zeile';
   @override
   String get epubWeightTitle => 'Schriftstärke';

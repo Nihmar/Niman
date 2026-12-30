@@ -8,6 +8,7 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/markdown/hyphenation/hyphenator.dart';
 
 /// The setting of a surface's prose.
 @immutable
@@ -21,6 +22,7 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
     this.justify = false,
     this.weight = 400,
     this.indent = 0,
+    this.hyphenator,
   });
 
   /// The height of a line of prose, as a multiple of its size.
@@ -40,6 +42,9 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
 
   /// How far in a paragraph's first line starts, in sizes of its text.
   final double indent;
+
+  /// What divides the words at the end of a line; null leaves them whole.
+  final Hyphenator? hyphenator;
 
   /// How heavy the text is.
   final int weight;
@@ -78,7 +83,8 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
       other.wordSpacing == wordSpacing &&
       other.justify == justify &&
       other.weight == weight &&
-      other.indent == indent;
+      other.indent == indent &&
+      identical(other.hyphenator, hyphenator);
 
   @override
   int get hashCode => Object.hash(
@@ -89,5 +95,6 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
     justify,
     weight,
     indent,
+    hyphenator,
   );
 }

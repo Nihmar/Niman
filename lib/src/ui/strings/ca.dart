@@ -562,6 +562,11 @@ final class CatalanStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Mida del text';
   @override
+  String get epubHyphenateTitle => 'Partició de mots';
+  @override
+  String get epubHyphenateMissing =>
+      "No disponible per a la llengua d'aquest llibre";
+  @override
   String get epubIndentTitle => 'Sagnat de la primera línia';
   @override
   String get epubWeightTitle => 'Gruix del text';

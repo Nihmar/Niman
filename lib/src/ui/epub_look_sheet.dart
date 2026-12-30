@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/custom_theme.dart';
 import 'package:niman/src/core/settings/library_config.dart';
+import 'package:niman/src/epub/epub_hyphens.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_look_source.dart';
 import 'package:niman/src/epub/epub_looks.dart';
@@ -17,6 +18,7 @@ import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/app_switch_list_tile.dart';
 import 'package:niman/src/ui/epub_look_slider.dart';
 import 'package:niman/src/ui/epub_look_tab.dart';
+import 'package:niman/src/ui/epub_look_target.dart';
 import 'package:niman/src/ui/epub_look_theme_tab.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -36,6 +38,7 @@ Future<void> showEpubLookSheet(
   BuildContext context, {
   LibrarySession? session,
   EpubLookSource? source,
+  EpubLookTarget? target,
   Rect? anchor,
 }) => showActionSheet<void>(
   context,
@@ -45,19 +48,24 @@ Future<void> showEpubLookSheet(
   // The book is what the sheet changes: it stays in sight, as it is.
   maxHeightFraction: 0.55,
   scrim: false,
-  items: (context) => [EpubLookPanel(session: session, source: source)],
+  items: (context) => [
+    EpubLookPanel(session: session, source: source, target: target),
+  ],
 );
 
 /// The books' look, a tab for each group of its settings ([EpubLookTab]).
 final class EpubLookPanel extends StatefulWidget {
   /// The panel for [source]'s books, or [session]'s library's when none is
   /// given.
-  new({LibrarySession? session, EpubLookSource? source, super.key})
+  new({LibrarySession? session, EpubLookSource? source, this.target, super.key})
     : assert(session != null || source != null, 'a look to set'),
       source = source ?? SessionEpubLook(session!);
 
   /// Where the look is read from and kept.
   final EpubLookSource source;
+
+  /// The book it was opened from; null where there is none, the settings.
+  final EpubLookTarget? target;
 
   @override
   State<EpubLookPanel> createState() => _EpubLookPanelState();
@@ -190,17 +198,30 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
     onPick: (look) => unawaited(_set(look)),
   );
 
-  Widget _toggle(EpubToggle toggle, EpubLook look) => AppSwitchListTile(
-    key: Key('epub-look-${toggle.name}'),
-    title: Text(switch (toggle) {
-      EpubToggle.justify => AppStrings.epubJustifyTitle,
-    }),
-    value: look.spacing.isOn(toggle),
-    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-    onChanged: (on) => unawaited(
-      _set(look.copyWith(spacing: look.spacing.withToggle(toggle, on: on))),
-    ),
-  );
+  Widget _toggle(EpubToggle toggle, EpubLook look) {
+    final target = widget.target;
+    final missing =
+        toggle == EpubToggle.hyphenate &&
+        target != null &&
+        !EpubHyphens.serves(target.language);
+    return AppSwitchListTile(
+      key: Key('epub-look-${toggle.name}'),
+      title: Text(switch (toggle) {
+        EpubToggle.justify => AppStrings.epubJustifyTitle,
+        EpubToggle.hyphenate => AppStrings.epubHyphenateTitle,
+      }),
+      subtitle: missing ? Text(AppStrings.epubHyphenateMissing) : null,
+      value: look.spacing.isOn(toggle) && !missing,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      onChanged: missing
+          ? null
+          : (on) => unawaited(
+              _set(
+                look.copyWith(spacing: look.spacing.withToggle(toggle, on: on)),
+              ),
+            ),
+    );
+  }
 
   /// Puts the tab's settings back; disabled while there is nothing to.
   Widget _reset(EpubLookTab tab, EpubLook look) {

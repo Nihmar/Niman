@@ -32,6 +32,7 @@ import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/epub_edit/epub_editor.dart';
+import 'package:niman/src/ui/epub_look_target.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_marks.dart';
@@ -61,7 +62,7 @@ void main() {
 
   Widget pane(
     String path, {
-    ValueChanged<Rect?>? onEditLook,
+    EpubLookRequest? onEditLook,
     ReadingPositions? positions,
     OutsidePlace? outside,
     String? anchor,
@@ -92,7 +93,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester,
     String path, {
-    ValueChanged<Rect?>? onEditLook,
+    EpubLookRequest? onEditLook,
     ReadingPositions? positions,
     OutsidePlace? outside,
     String? anchor,
@@ -387,7 +388,11 @@ void main() {
 
   testWidgets('its Aa button opens the look', (tester) async {
     final opened = <Rect?>[];
-    await pump(tester, twoChapters(), onEditLook: opened.add);
+    await pump(
+      tester,
+      twoChapters(),
+      onEditLook: (anchor, book) => opened.add(anchor),
+    );
     final button = find.byKey(const Key('epub-look-button'));
     await tester.tap(button);
     // Handed the button's place, for a pointer's menu to grow from (#780).

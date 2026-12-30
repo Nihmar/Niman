@@ -8,6 +8,7 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/settings/library_config.dart';
+import 'package:niman/src/epub/epub_hyphens.dart';
 
 /// A measure of the text, in steps between two ends.
 enum EpubMeasure {
@@ -83,7 +84,11 @@ enum EpubMeasure {
 /// A yes or no about the text.
 enum EpubToggle {
   /// Whether the paragraphs end together on the right.
-  justify('epubJustify', standard: false);
+  justify('epubJustify', standard: false),
+
+  /// Whether a word may be divided at the end of a line, where its language
+  /// has the rules for it ([EpubHyphens]).
+  hyphenate('epubHyphenate', standard: false);
 
   new(this.key, {required this.standard});
 
@@ -132,6 +137,7 @@ final class EpubSpacing {
     'epubMargin',
     'epubColumnWidth',
     'epubJustify',
+    'epubHyphenate',
   };
 
   /// What is not the default.

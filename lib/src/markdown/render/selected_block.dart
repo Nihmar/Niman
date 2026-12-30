@@ -35,13 +35,20 @@ final class SelectedBlock extends SelectableProxy {
     if (range == null) return null;
     final forwards = range.startOffset <= range.endOffset;
     final drawn = (inner as State).context.findRenderObject();
+    final paragraphs = drawn == null
+        ? const <DrawnProse>[]
+        : DrawnProse.under(drawn);
     final (:start, :end) = readRangeOf(
-      drawn == null ? const [] : DrawnProse.under(drawn),
+      paragraphs,
       textsIn(inner),
       forwards ? range.startOffset : range.endOffset,
       forwards ? range.endOffset : range.startOffset,
     );
-    return (start: start, end: end, text: edge ? drawnSelectionOf(inner) : '');
+    return (
+      start: start,
+      end: end,
+      text: edge ? readTextOf(paragraphs, drawnSelectionOf(inner)) : '',
+    );
   }
 
   @override

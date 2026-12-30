@@ -558,6 +558,11 @@ final class HungarianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Szövegméret';
   @override
+  String get epubHyphenateTitle => 'Elválasztás';
+  @override
+  String get epubHyphenateMissing =>
+      'Ennek a könyvnek a nyelvéhez nem érhető el';
+  @override
   String get epubIndentTitle => 'Első sor behúzása';
   @override
   String get epubWeightTitle => 'A szöveg vastagsága';

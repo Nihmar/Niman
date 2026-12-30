@@ -386,6 +386,8 @@ final class AppStrings {
   static String get epubFontSans => _s.epubFontSans;
   static String get epubFontMono => _s.epubFontMono;
   static String get epubTextSizeTitle => _s.epubTextSizeTitle;
+  static String get epubHyphenateTitle => _s.epubHyphenateTitle;
+  static String get epubHyphenateMissing => _s.epubHyphenateMissing;
   static String get epubIndentTitle => _s.epubIndentTitle;
   static String get epubWeightTitle => _s.epubWeightTitle;
   static String get epubWeightOnlyLiterata => _s.epubWeightOnlyLiterata;

@@ -20,11 +20,13 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/markdown/block.dart';
+import 'package:niman/src/markdown/hyphenation/hyphenator.dart';
 import 'package:niman/src/markdown/read_block.dart';
 import 'package:niman/src/markdown/render/code_copy.dart';
 import 'package:niman/src/markdown/render/diagram_view.dart';
 import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/inline_spans.dart';
+import 'package:niman/src/markdown/render/line_hyphens.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/math_text.dart';
 import 'package:niman/src/markdown/render/prose_span.dart';
@@ -94,6 +96,7 @@ final class LeafView extends StatelessWidget {
     BlockKind.paragraph => _rich(
       theme.body,
       hideBlockId: true,
+      hyphenator: theme.setting.hyphenator,
       align: theme.setting.justify ? TextAlign.justify : TextAlign.start,
       indent: indented ? theme.setting.indent : 0,
     ),
@@ -122,15 +125,17 @@ final class LeafView extends StatelessWidget {
   double _row(BuildContext context) =>
       MediaQuery.textScalerOf(context).scale(theme.lineHeight);
 
-  InlineSpans _spans(TextStyle base) => InlineSpans(
-    theme: theme,
-    base: base,
-    mathCache: mathCache,
-    taps: taps,
-    availableWidth: availableWidth,
-    footnoteNumbers: footnoteNumbers,
-    deadLinks: taps.deadLinks?.value ?? DeadLinks.none,
-  );
+  InlineSpans _spans(TextStyle base, {String Function(String text)? soften}) =>
+      InlineSpans(
+        theme: theme,
+        base: base,
+        mathCache: mathCache,
+        taps: taps,
+        availableWidth: availableWidth,
+        footnoteNumbers: footnoteNumbers,
+        deadLinks: taps.deadLinks?.value ?? DeadLinks.none,
+        soften: soften,
+      );
 
   /// The leaf's inline text, in [style]: nothing when it has none — a
   /// paragraph of link reference definitions is syntax, not prose.
@@ -142,22 +147,32 @@ final class LeafView extends StatelessWidget {
     bool hideBlockId = false,
     TextAlign align = TextAlign.start,
     double indent = 0,
+    Hyphenator? hyphenator,
   }) {
     final inline = leaf.inline;
     if (inline == null || inline.isEmpty) return const SizedBox.shrink();
-    final spans = _spans(style).of(inline, hideBlockId: hideBlockId);
+    // A text that comes with its own divisions keeps them, and no others:
+    // they are characters of the book.
+    final divides =
+        hyphenator != null && !inline.plainText.contains(softHyphen);
+    final spans = _spans(
+      style,
+      soften: divides ? hyphenator.soften : null,
+    ).of(inline, hideBlockId: hideBlockId);
     // A picture is no line of text to start in from the others.
-    final prose = indent > 0 && spans.firstOrNull is TextSpan;
-    return Text.rich(
-      prose
+    final leads = indent > 0 && spans.firstOrNull is TextSpan;
+    final text = Text.rich(
+      leads || divides
           ? ProseSpan(
               children: spans,
-              indent: indent * style.fontSize!,
+              indent: leads ? indent * style.fontSize! : null,
+              softened: divides,
               style: style,
             )
           : TextSpan(children: spans, style: style),
       textAlign: align,
     );
+    return hyphenator == null ? text : LineHyphens(child: text);
   }
 
   /// A heading, at its level's size. A setext heading's underline is a row

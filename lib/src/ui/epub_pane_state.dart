@@ -33,6 +33,7 @@ import 'package:niman/src/ui/epub_gather.dart';
 import 'package:niman/src/ui/epub_line_keeper.dart';
 import 'package:niman/src/ui/epub_links.dart';
 import 'package:niman/src/ui/epub_look_follower.dart';
+import 'package:niman/src/ui/epub_look_target.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_pane_find.dart';
 import 'package:niman/src/ui/epub_pane_look.dart';
@@ -581,7 +582,11 @@ final class EpubPaneState extends State<EpubPane> {
   Widget build(BuildContext context) {
     final pane = KeyedSubtree(
       key: _paneKey,
-      child: EpubPaneLook(contents: _contents, pane: _pane),
+      child: EpubPaneLook(
+        contents: _contents,
+        language: _document?.language,
+        pane: _pane,
+      ),
     );
     return OverlayPortal(
       controller: _portal,
@@ -617,7 +622,13 @@ final class EpubPaneState extends State<EpubPane> {
             launcher: widget.launcher,
             linkType: widget.linkType,
             title: document?.title,
-            onEditLook: widget.onEditLook,
+            onEditLook: switch (widget.onEditLook) {
+              final edit? => (anchor) => edit(
+                anchor,
+                EpubLookTarget(language: document?.language),
+              ),
+              null => null,
+            },
             onFind: _find.ready ? _find.open : null,
             onContents: _contentsEdit.offerIn(_contents, this.context),
             onConvert: document == null ? null : widget.onConvert,

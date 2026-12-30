@@ -501,6 +501,10 @@ final class ChineseStrings extends Strings {
   @override
   String get epubTextSizeTitle => '文字大小';
   @override
+  String get epubHyphenateTitle => '断字';
+  @override
+  String get epubHyphenateMissing => '此书的语言不支持';
+  @override
   String get epubIndentTitle => '首行缩进';
   @override
   String get epubWeightTitle => '文字粗细';

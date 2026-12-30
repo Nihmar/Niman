@@ -7,6 +7,7 @@ import 'package:niman/src/core/app_theme.dart';
 import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/editor/note_column.dart';
+import 'package:niman/src/epub/epub_hyphens.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_spacing.dart';
@@ -46,12 +47,13 @@ String epubFontLabel(EpubFont font) => switch (font) {
 
 /// The theme a book is read in at [context]: the books' theme, or the
 /// app's, at the books' brightness, or the app's, in the books' face and
-/// spacing.
+/// spacing. Its words are divided by the rules of its [language], where they
+/// are to be and it has them.
 ///
 /// The app's own theme is kept as it is when the books ask for nothing
 /// else, so a book on the app's colors is on exactly the note's.
-ThemeData epubThemeOf(BuildContext context) {
-  final base = _spaced(epubPanelThemeOf(context));
+ThemeData epubThemeOf(BuildContext context, {String? language}) {
+  final base = _spaced(epubPanelThemeOf(context), language);
   final face = epubFontFamily(EpubLooks.look.font);
   if (face.family == null) return base;
   return base.copyWith(
@@ -63,7 +65,7 @@ ThemeData epubThemeOf(BuildContext context) {
 }
 
 /// [theme] with the books' spacing, or as it is when they have the notes'.
-ThemeData _spaced(ThemeData theme) {
+ThemeData _spaced(ThemeData theme, String? language) {
   final spacing = EpubLooks.look.spacing;
   final setting = ProseSetting(
     lineHeight: spacing.of(EpubMeasure.lines),
@@ -72,6 +74,9 @@ ThemeData _spaced(ThemeData theme) {
     wordSpacing: spacing.of(EpubMeasure.words),
     justify: spacing.isOn(EpubToggle.justify),
     indent: spacing.of(EpubMeasure.indent),
+    hyphenator: spacing.isOn(EpubToggle.hyphenate)
+        ? EpubHyphens.instance.of(language)
+        : null,
     weight: epubHasWeights(EpubLooks.look.font)
         ? spacing.of(EpubMeasure.weight).round()
         : 400,

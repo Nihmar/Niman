@@ -559,6 +559,10 @@ final class SlovakStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Veľkosť textu';
   @override
+  String get epubHyphenateTitle => 'Delenie slov';
+  @override
+  String get epubHyphenateMissing => 'Nie je pre jazyk tejto knihy';
+  @override
   String get epubIndentTitle => 'Odsadenie prvého riadka';
   @override
   String get epubWeightTitle => 'Hrúbka textu';

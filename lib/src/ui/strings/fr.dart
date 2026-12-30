@@ -574,6 +574,10 @@ final class FrenchStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Taille du texte';
   @override
+  String get epubHyphenateTitle => 'Césure';
+  @override
+  String get epubHyphenateMissing => 'Indisponible pour la langue de ce livre';
+  @override
   String get epubIndentTitle => 'Retrait de la première ligne';
   @override
   String get epubWeightTitle => 'Graisse du texte';

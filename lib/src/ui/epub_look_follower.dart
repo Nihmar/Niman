@@ -4,6 +4,7 @@
 library;
 
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/epub/epub_hyphens.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/ui/epub_controls.dart';
@@ -38,12 +39,14 @@ final class EpubLookFollower {
     _set = EpubLooks.look;
     keeper.attach();
     EpubLooks.revision.addListener(_onLook);
+    EpubHyphens.instance.addListener(keeper.relaid);
   }
 
   /// Stops following it.
   void detach() {
     keeper.detach();
     EpubLooks.revision.removeListener(_onLook);
+    EpubHyphens.instance.removeListener(keeper.relaid);
   }
 
   /// The controls changed: whether the pane goes over the window or comes

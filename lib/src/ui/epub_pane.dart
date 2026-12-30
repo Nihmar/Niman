@@ -31,6 +31,7 @@ import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
+import 'package:niman/src/ui/epub_look_target.dart';
 import 'package:niman/src/ui/epub_pane_state.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
@@ -86,7 +87,7 @@ final class EpubPane extends StatefulWidget {
   /// Opens the sheet that sets how the books look; null leaves its button
   /// on the row, disabled. It is handed the button's place on screen, for
   /// a pointer's menu to grow from.
-  final ValueChanged<Rect?>? onEditLook;
+  final EpubLookRequest? onEditLook;
 
   /// Keeps the books' text size a pinch or a zoom key reached (#538), the
   /// size the look sheet sets; null leaves the text unzoomed by either.

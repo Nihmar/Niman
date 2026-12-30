@@ -569,6 +569,11 @@ final class ItalianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Dimensione del testo';
   @override
+  String get epubHyphenateTitle => 'Sillabazione';
+  @override
+  String get epubHyphenateMissing =>
+      'Non disponibile per la lingua di questo libro';
+  @override
   String get epubIndentTitle => 'Rientro della prima riga';
   @override
   String get epubWeightTitle => 'Spessore del testo';

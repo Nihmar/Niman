@@ -190,8 +190,9 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
       cacheDir: _book.cacheDir,
       readAloud: _book.readAloud,
       outside: key == null ? null : OutsidePlace(_book.places, key),
-      onEditLook: (anchor) =>
-          unawaited(showEpubLookSheet(context, source: _look, anchor: anchor)),
+      onEditLook: (anchor, book) => unawaited(
+        showEpubLookSheet(context, source: _look, target: book, anchor: anchor),
+      ),
       onTextScale: _look.keepTextScale,
       onProgressView: _look.keepProgressView,
       fullScreen: _fullScreen,
