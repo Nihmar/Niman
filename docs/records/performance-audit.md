@@ -532,3 +532,25 @@ Two more were weighed for the scan and left out:
   a note wrongly taken for new would keep stale rows.
 - Reading a directory while the one before it is written holds two
   directories' text in memory, on the pass that is bounded for a phone's sake.
+
+## What is built again (2026-12-30)
+
+The passes above timed work; this one counted widgets. The whole app was
+pumped over 30 notes, and `debugOnRebuildDirtyWidget` counted what was built
+again at each step: an idle frame, a key, an arrow, a scroll, a resize, the
+keyboard coming up. Widget tests on the host of the second pass; no number
+here is a phone's.
+
+| Step | Before | After | What it took |
+|---|---:|---:|---|
+| A frame of the keyboard coming up, on a tablet | 1,899 widgets | 683 | The shell was made where the whole of the window's data was read (`ui/library_home.dart`), so each frame made it again and read the library's settings again with it |
+| The same, on a phone | 1,173 widgets | 317 | The same |
+| The caret crossing to another word, 20,000 lines | 3.1 ms | 1.9 ms | Every line on screen was built at each move; now the one it leaves and the one it enters (`markdown/render/caret_spot_builder.dart`). The design's 3 ms holds |
+
+An idle frame builds nothing, and nor does the tree scrolled within the rows
+it has.
+
+Not done: **a key typed builds every line on screen**, 250 to 490 widgets.
+The source view builds itself at an edit and hands each line a new widget,
+whatever changed in it. A line would have to be kept while all it is drawn
+from is the same, and what it is drawn from is some forty values.
