@@ -344,9 +344,10 @@ final class ServerWorker {
         await _share(id, at, paths);
         return null;
       case 'moved':
-        final (String from, String to) = data! as (String, String);
         await _fresh();
-        await _tree.moveMounts(from, to);
+        for (final (from, to) in data! as List<(String, String)>) {
+          await _tree.moveMounts(from, to);
+        }
         return null;
       case 'unshare':
         await _fresh();

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/conflict_texts.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/server/server_sync.dart';
 import 'package:niman/src/sync/sync_engine.dart';
 import 'package:niman/src/sync/sync_failure.dart';
 import 'package:niman/src/sync/sync_report.dart';
@@ -24,6 +25,9 @@ final class FakeSyncService extends ChangeNotifier implements SyncService {
     _status = value;
     notifyListeners();
   }
+
+  @override
+  ServerSync? server;
 
   final StreamController<Set<String>> _changes =
       StreamController<Set<String>>.broadcast();

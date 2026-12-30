@@ -22,6 +22,7 @@ import 'package:niman/src/sync/sync_applier.dart';
 import 'package:niman/src/sync/sync_conflict_merge.dart';
 import 'package:niman/src/sync/sync_download_recovery.dart';
 import 'package:niman/src/sync/sync_failure.dart';
+import 'package:niman/src/sync/sync_plan_filters.dart';
 import 'package:niman/src/sync/sync_report.dart';
 import 'package:niman/src/sync/sync_resolver.dart';
 import 'package:niman/src/sync/sync_run_context.dart';
@@ -268,10 +269,7 @@ final class SyncEngine {
   final LocalFolderHost _localFolders = LocalFolderHost();
 
   /// The connection to the sync server the library is on, when it is on one.
-  late final ServerHost servers = ServerHost(
-    secrets,
-    forget: () => store.forgetItems(root),
-  );
+  late final ServerHost servers = ServerHost(root, secrets, store);
 
   /// Ends what the engine keeps between runs: the server of a folder
   /// destination, the connection to a sync server.
@@ -498,20 +496,6 @@ final class SyncEngine {
   /// it as failing (#163).
   static const int stuckAfter = 3;
 
-  /// Whether [decision] touches a path one of the [held] hints covers:
-  /// its path or its move source, the hint's own or anything under it.
-  static bool _heldBy(List<SyncOp> held, SyncDecision decision) {
-    final touched = [decision.path, ?decision.fromPath];
-    for (final hint in held) {
-      for (final covered in [hint.path, ?hint.fromPath]) {
-        for (final path in touched) {
-          if (path == covered || path.startsWith('$covered/')) return true;
-        }
-      }
-    }
-    return false;
-  }
-
   /// The error of the first troubled path [hint] covers (its path, its
   /// move source, or anything under either), or null.
   static String? _troubleFor(Map<String, String> troubles, SyncOp hint) {
@@ -600,43 +584,16 @@ final class SyncEngine {
     );
     client.heardServerDate(survey.serverDate);
     var plan = survey.plan;
-    if (report.quick) {
-      final kept = <SyncDecision>[];
-      for (final decision in plan.decisions) {
-        if (decision.kind == SyncActionKind.trashLocal ||
-            decision.kind == SyncActionKind.moveLocal) {
-          report.deferred.add(decision);
-        } else {
-          kept.add(decision);
-        }
-      }
-      if (report.deferred.isNotEmpty) {
-        _log.info(
-          'plan: quick sync leaves ${report.deferred.length} for a full '
-          'sync (${report.deferred.take(3).join('; ')}'
-          '${report.deferred.length > 3 ? '; …' : ''})',
-        );
-        plan = SyncPlan(kept, rowCount: plan.rowCount);
-      }
+    final server = isServerUrl(destination.url) ? servers.current : null;
+    if (server != null) {
+      plan = withinRights(
+        plan,
+        readOnly: server.isReadOnly,
+        remoteHas: survey.remote.containsKey,
+      );
     }
-    if (held.isNotEmpty) {
-      final kept = <SyncDecision>[];
-      for (final decision in plan.decisions) {
-        if (_heldBy(held, decision)) {
-          report.waiting.add(decision);
-        } else {
-          kept.add(decision);
-        }
-      }
-      if (report.waiting.isNotEmpty) {
-        _log.info(
-          'plan: ${report.waiting.length} wait out their backoff '
-          '(${report.waiting.take(3).join('; ')}'
-          '${report.waiting.length > 3 ? '; …' : ''})',
-        );
-        plan = SyncPlan(kept, rowCount: plan.rowCount);
-      }
-    }
+    if (report.quick) plan = withoutFullWork(plan, report);
+    plan = withoutHeld(plan, held, report);
     report.plan = plan;
     _log.info(
       'plan: ${plan.summary()} (${plan.destructiveCount} destructive of '
@@ -678,7 +635,12 @@ final class SyncEngine {
       remoteSha: survey.remoteSha,
       folders: survey.folders,
       movedFolders: survey.movedFolders,
-      remoteFolderMoves: survey.remoteFolderMoves,
+      remoteFolderMoves: [
+        for (final move in survey.remoteFolderMoves)
+          if (!(server?.isReadOnly('${move.from}/') ?? false) &&
+              !(server?.isReadOnly('${move.to}/') ?? false))
+            move,
+      ],
       report: report,
     );
     final applyClock = Stopwatch()..start();

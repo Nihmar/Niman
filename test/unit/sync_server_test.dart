@@ -138,6 +138,25 @@ void main() {
       expect((await heard as ServerChanged).paths, {'a.md'});
     });
 
+    test('a save reaches the other library by itself', () async {
+      final (a, space) = await first();
+      final b = await second(a, space);
+      a.write('a.md', 'one\n');
+      await a.sync();
+      await b.sync();
+      final there = await b.start();
+      final here = await a.start();
+      await SyncServerDevice.until(
+        () => there.server.connected && here.server.connected,
+      );
+      final clock = Stopwatch()..start();
+      await a.ops.saveNote('a.md', 'two\n');
+      await SyncServerDevice.until(() => b.read('a.md') == 'two\n');
+      printOnFailure('${clock.elapsedMilliseconds} ms');
+      await b.ops.rename('a.md', 'c');
+      await SyncServerDevice.until(() => a.files.join() == 'c.md');
+    });
+
     test('a server restored from an old copy deletes nothing', () async {
       final (a, _) = await first();
       a.write('a.md', 'one\n');
@@ -303,7 +322,6 @@ void main() {
       b.write('Work/Plan/new.md', 'new\n');
       await b.sync();
       await a.ops.rename('Work/Plan', 'Project');
-      await a.connection.moved('Work/Plan', 'Work/Project');
       await a.sync();
       await b.sync();
       expect(b.files, a.files);
@@ -327,6 +345,36 @@ void main() {
       expect(await a.connection.mounts(), isEmpty);
       expect((await bob.sync()).aborted, isNotNull);
       expect(bob.files, hasLength(3));
+    });
+
+    test('a reader changes nothing, and loses nothing', () async {
+      final (a, space) = await first();
+      a
+        ..write('a.md', 'one\n')
+        ..write('b.md', 'keep\n')
+        ..write('c.md', 'name\n');
+      await a.sync();
+      final bob = await guest(a, space, ServerRole.reader);
+      await bob.sync();
+      bob
+        ..write('a.md', 'by Bob\n')
+        ..write('own.md', 'only here\n');
+      await bob.indexer.fullScan(bob.path);
+      await bob.ops.delete('b.md');
+      await bob.ops.rename('c.md', 'other');
+      final done = await bob.sync();
+      expect(done.failures, isEmpty);
+      expect(bob.files, ['a.md', 'b.md', 'c.md', 'other.md', 'own.md']);
+      expect(bob.read('a.md'), 'one\n');
+      expect([
+        for (final version in (await bob.ops.history.manifestOf(
+          'a.md',
+        )).versions)
+          await bob.ops.history.readVersion('a.md', version.number),
+      ], contains('by Bob\n'));
+      await a.sync();
+      expect(a.files, ['a.md', 'b.md', 'c.md']);
+      expect(a.read('a.md'), 'one\n');
     });
 
     test('a note shared with its picture, for someone to write in', () async {

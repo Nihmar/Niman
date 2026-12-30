@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/sync/conflict_texts.dart';
+import 'package:niman/src/sync/server/server_sync.dart';
 import 'package:niman/src/sync/sync_engine.dart';
 import 'package:niman/src/sync/sync_failure.dart';
 import 'package:niman/src/sync/sync_report.dart';
@@ -96,6 +97,10 @@ abstract interface class SyncService implements Listenable {
     String text, {
     required ConflictTexts shown,
   });
+
+  /// What the library does with a sync server besides syncing; null where
+  /// there is none to be had.
+  ServerSync? get server;
 
   /// Whether the "Wi-Fi only" option means anything on this device.
   bool get offersWifiOnly;

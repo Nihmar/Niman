@@ -106,7 +106,7 @@ final class SyncScheduler {
   final void Function()? onChanged;
 
   /// The wait after the last hint.
-  final Duration quickDelay;
+  Duration quickDelay;
 
   /// The longest a hint waits while more keep coming.
   final Duration quickMaxDelay;
@@ -167,17 +167,19 @@ final class SyncScheduler {
   }
 
   /// A hint was queued.
-  void hinted() {
+  /// [delay] is for a hint whose edits are over already.
+  void hinted({Duration? delay}) {
     if (_disposed) return;
     final now = _now();
     final first = _firstHintAt ??= now;
     final waited = now.difference(first);
     final left = quickMaxDelay - waited;
-    final delay = left <= Duration.zero
+    final wanted = delay ?? quickDelay;
+    final wait = left <= Duration.zero
         ? Duration.zero
-        : (left < quickDelay ? left : quickDelay);
+        : (left < wanted ? left : wanted);
     _debounce?.cancel();
-    _debounce = Timer(delay, () {
+    _debounce = Timer(wait, () {
       _debounce = null;
       _firstHintAt = null;
       _request(quick: true, why: 'after edits');

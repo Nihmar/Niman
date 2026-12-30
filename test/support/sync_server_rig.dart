@@ -8,6 +8,7 @@ import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/library/note_ops.dart';
+import 'package:niman/src/sync/library_sync_service.dart';
 import 'package:niman/src/sync/server/server_account.dart';
 import 'package:niman/src/sync/server/server_client.dart';
 import 'package:niman/src/sync/server/server_connection.dart';
@@ -217,6 +218,9 @@ final class SyncServerDevice {
   Future<void> connect(ServerAccount account, String space) async {
     this.account = account;
     await ServerAccountStore(secrets).write(account);
+    ops.syncHints = (path, kind, {fromPath}) => _hints = _hints.then(
+      (_) => store.enqueue(this.path, path, kind, fromPath: fromPath),
+    );
     await store.saveDestination(
       libraryPath: path,
       url: serverUrl(account.url, space),
@@ -226,6 +230,8 @@ final class SyncServerDevice {
 
   /// The connection of the engine.
   ServerConnection get connection => engine.servers.current!;
+
+  Future<void> _hints = Future.value();
 
   static var _tick = 0;
 
@@ -254,12 +260,37 @@ final class SyncServerDevice {
 
   Future<SyncReport> sync() async {
     await indexer.fullScan(path);
+    await _hints;
     final report = (await engine.run()).report;
     await ops.writer.indexed;
     return report;
   }
 
+  /// The library's sync as the app starts it: by itself from here on.
+  LibrarySyncService? service;
+
+  /// Starts [service].
+  Future<LibrarySyncService> start() async {
+    final service = this.service = LibrarySyncService(
+      root: path,
+      engine: engine,
+      store: store,
+      secrets: secrets,
+    );
+    ops.syncHints = service.hint;
+    await service.start();
+    return service;
+  }
+
+  /// Waits until [done] holds, looking again as time goes.
+  static Future<void> until(bool Function() done) async {
+    while (!done()) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+  }
+
   Future<void> close() async {
+    await service?.close();
     await engine.close();
     await ops.writer.indexed;
     await index.close();

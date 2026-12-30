@@ -8,6 +8,7 @@ import 'package:niman/src/sync/local/local_destination.dart';
 import 'package:niman/src/sync/local/local_folder_server.dart';
 import 'package:niman/src/sync/network_monitor.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/server/server_sync.dart';
 import 'package:niman/src/sync/server/server_url.dart';
 import 'package:niman/src/sync/sync_engine.dart';
 import 'package:niman/src/sync/sync_probe.dart';
@@ -41,7 +42,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
     )?
     testClientFactory,
     DateTime Function()? now,
-    Duration quickDelay = const Duration(seconds: 5),
+    this.quickDelay = const Duration(seconds: 5),
     ExistenceProbe? probe,
   }) : _testClient = testClientFactory ?? _defaultTestClient,
        _probe = probe ?? probeExistence,
@@ -56,6 +57,34 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
       onChanged: () => unawaited(_refreshQueue()),
       now: _now,
       quickDelay: quickDelay,
+    );
+    server = ServerSync(
+      root: root,
+      host: engine.servers,
+      url: () => _status.destination?.url ?? '',
+      onPaths: _changedOnServer,
+      connectTo: (url, user) => save(url: url, username: user),
+    )..addListener(notifyListeners);
+  }
+
+  /// How long edits settle before a quick sync; a sync server, which a sync
+  /// costs little, waits [_serverQuickDelay].
+  final Duration quickDelay;
+  static const _serverQuickDelay = Duration(seconds: 1);
+
+  @override
+  late final ServerSync server;
+
+  /// Brings what others changed on a sync server.
+  void _changedOnServer(Iterable<String> paths) {
+    if (_disposed) return;
+    unawaited(
+      Future.wait([
+        for (final path in paths) store.enqueue(root, path, SyncOpKind.changed),
+      ]).then(
+        (_) => scheduler.hinted(delay: Duration.zero),
+        onError: (Object e) => _log.warning('queue: from the server: $e'),
+      ),
     );
   }
 
@@ -126,6 +155,10 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
     final capabilities = destination == null
         ? null
         : WebDavCapabilities.decode(destination.capabilities);
+    if (server.active != isServerUrl(destination?.url ?? '')) {
+      // The connection to a server the library left has nobody to serve.
+      if (server.active) unawaited(engine.servers.drop());
+    }
     _set(
       _status.copyWith(
         destination: destination,
@@ -134,6 +167,9 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
         clearCapabilities: capabilities == null,
       ),
     );
+    if (quickDelay > _serverQuickDelay) {
+      scheduler.quickDelay = server.active ? _serverQuickDelay : quickDelay;
+    }
     await _refreshQueue();
   }
 
@@ -314,6 +350,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
         detail: parsed.reason,
       );
     }
+    if (isServerUrl(url)) return await server.test();
     var secret = password ?? await secrets.read(root) ?? '';
     final clock = Stopwatch()..start();
     // A folder is tested through the server it is served by, as it is synced.
@@ -621,6 +658,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
     if (_disposed) return;
     _disposed = true;
     scheduler.dispose();
+    server.dispose();
     unawaited(engine.close());
     unawaited(_changes.close());
     unawaited(_keptTwice.close());

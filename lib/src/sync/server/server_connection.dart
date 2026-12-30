@@ -294,9 +294,9 @@ final class ServerConnection {
     ));
   }
 
-  /// Says that the file or folder at [from] was moved to [to] here, so that
-  /// what is shared in it stays shared.
-  Future<void> moved(String from, String to) => _ask('moved', (from, to));
+  /// Says which files and folders were moved here, each from and to, so that
+  /// what is shared in them stays shared.
+  Future<void> moved(List<(String, String)> moves) => _ask('moved', moves);
 
   /// Brings what was shared as [space] back into the library.
   Future<void> unshare(String space) => _ask('unshare', space);
