@@ -14,8 +14,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:niman/src/epub/epub_looks.dart';
-import 'package:niman/src/epub/epub_spacing.dart';
 import 'package:niman/src/markdown/render/read_pages.dart';
 import 'package:niman/src/ui/comic_paged_view.dart' show comicTurnDuration;
 import 'package:niman/src/ui/comic_zoom.dart' show comicTurnDistance;
@@ -41,6 +39,8 @@ final class EpubPagedView extends StatefulWidget {
   const new({
     required this.turn,
     required this.pages,
+    required this.margin,
+    required this.two,
     required this.onTurned,
     required this.onCenterTap,
     required this.builder,
@@ -52,6 +52,12 @@ final class EpubPagedView extends StatefulWidget {
 
   /// The pages turned.
   final ReadPages pages;
+
+  /// The room above and below the text.
+  final double margin;
+
+  /// Whether two pages are shown, where there is [roomForTwo].
+  final bool two;
 
   /// The reader turned a page.
   final VoidCallback onTurned;
@@ -273,10 +279,8 @@ final class _EpubPagedViewState extends State<EpubPagedView>
     builder: (context, constraints) => _drawPage(
       context,
       constraints.maxHeight,
-      EpubLooks.look.spacing.of(EpubMeasure.margin),
-      two:
-          constraints.maxWidth >= EpubPagedView.roomForTwo &&
-          EpubLooks.look.spacing.isOn(EpubToggle.twoPages),
+      widget.margin,
+      two: constraints.maxWidth >= EpubPagedView.roomForTwo && widget.two,
     ),
   );
 

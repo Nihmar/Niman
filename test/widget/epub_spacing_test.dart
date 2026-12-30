@@ -7,12 +7,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/editor/note_column.dart';
+import 'package:niman/src/epub/epub_book_choice.dart';
+import 'package:niman/src/epub/epub_book_looks.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_spacing.dart';
 import 'package:niman/src/markdown/hyphenation/hyphenator.dart';
 import 'package:niman/src/markdown/render/line_hyphens.dart';
 import 'package:niman/src/markdown/render/prose_setting.dart';
+import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:path/path.dart' as p;
@@ -36,6 +39,8 @@ void main() {
     WidgetTester tester, {
     double width = 1000,
     String? language,
+    EpubBookLooks looks = const EpubBookLooks.device(),
+    ReadingPositions? positions,
   }) async {
     tester.view.physicalSize = Size(width, 1200);
     tester.view.devicePixelRatio = 1;
@@ -55,6 +60,8 @@ void main() {
               path: path,
               cacheDir: () async => p.join(dir.path, 'cache'),
               column: const NoteColumn(),
+              looks: looks,
+              positions: positions,
             ),
           ),
         ),
@@ -99,8 +106,8 @@ void main() {
     await pump(tester);
     final pane = tester.element(find.textContaining('Second.').first);
     expect(Theme.of(pane).extension<ProseSetting>(), isNull);
-    expect(epubSideInset, 0);
-    expect(epubColumn(const NoteColumn(width: 560)).width, 560);
+    expect(epubSideInset(EpubLooks.look), 0);
+    expect(epubColumn(EpubLooks.look, const NoteColumn(width: 560)).width, 560);
     expect(under(tester), closeTo(21, 0.1), reason: 'a line of 14 at 1.5');
     await tester.pumpWidget(const SizedBox());
   });
@@ -322,6 +329,35 @@ void main() {
       const EpubSpacing().withToggle(EpubToggle.hyphenate, on: true),
     );
     expect(find.byType(LineHyphens), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a book opens with the look of its own', (tester) async {
+    final looks = EpubBookLooks(() async => dir.path);
+    final choice = const EpubBookChoice().changed(
+      const EpubLook(),
+      EpubLook(
+        textScale: 1.5,
+        spacing: const EpubSpacing().withMeasure(EpubMeasure.margin, 64),
+      ),
+    );
+    await tester.runAsync(
+      () => looks.write(EpubBookLooks.keyOf(dir.path, 'novel.epub'), choice),
+    );
+    await pump(
+      tester,
+      width: 600,
+      looks: looks,
+      positions: ReadingPositions(dir.path),
+    );
+    expect(EpubLooks.look, const EpubLook());
+    final first = text(tester, 'The first');
+    expect(first.localToGlobal(Offset.zero).dx, closeTo(64, 0.1));
+    expect(first.textScaler.scale(10), closeTo(15, 0.1));
+    // What it did not choose follows the others.
+    final before = first.size.height;
+    await set(tester, const EpubSpacing().withMeasure(EpubMeasure.lines, 2));
+    expect(text(tester, 'The first').size.height, closeTo(before * 2 / 1.5, 1));
     await tester.pumpWidget(const SizedBox());
   });
 

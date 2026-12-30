@@ -562,6 +562,18 @@ final class SwedishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Textstorlek';
   @override
+  String get epubScopeThis => 'Den här boken';
+  @override
+  String get epubScopeAll => 'Alla böcker';
+  @override
+  String get epubScopeThisHint => 'Det du ändrar här gäller bara den här boken';
+  @override
+  String get epubScopeAllHint => 'För böcker utan egna val';
+  @override
+  String get epubUseSharedLook => 'Använd värdena för alla böcker';
+  @override
+  String get epubThemeForAll => 'Den här fliken gäller alla böcker';
+  @override
   String get epubTwoPagesTitle => 'Två sidor på bred skärm';
   @override
   String get epubHyphenateTitle => 'Avstavning';

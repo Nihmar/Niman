@@ -553,6 +553,18 @@ final class BelarusianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Памер тэксту';
   @override
+  String get epubScopeThis => 'Гэта кніга';
+  @override
+  String get epubScopeAll => 'Усе кнігі';
+  @override
+  String get epubScopeThisHint => 'Змененае тут датычыцца толькі гэтай кнігі';
+  @override
+  String get epubScopeAllHint => 'Для кніг без уласных налад';
+  @override
+  String get epubUseSharedLook => 'Ужыць значэнні ўсіх кніг';
+  @override
+  String get epubThemeForAll => 'Гэта ўкладка датычыцца ўсіх кніг';
+  @override
   String get epubTwoPagesTitle => 'Дзве старонкі на шырокім экране';
   @override
   String get epubHyphenateTitle => 'Перанос слоў';

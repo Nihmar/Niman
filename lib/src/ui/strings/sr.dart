@@ -556,6 +556,18 @@ final class SerbianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Величина текста';
   @override
+  String get epubScopeThis => 'Ова књига';
+  @override
+  String get epubScopeAll => 'Све књиге';
+  @override
+  String get epubScopeThisHint => 'Промене овде важе само за ову књигу';
+  @override
+  String get epubScopeAllHint => 'За књиге без сопствених избора';
+  @override
+  String get epubUseSharedLook => 'Користи вредности свих књига';
+  @override
+  String get epubThemeForAll => 'Ова картица важи за све књиге';
+  @override
   String get epubTwoPagesTitle => 'Две странице на широком екрану';
   @override
   String get epubHyphenateTitle => 'Растављање речи';

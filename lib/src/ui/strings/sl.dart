@@ -560,6 +560,18 @@ final class SlovenianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Velikost besedila';
   @override
+  String get epubScopeThis => 'Ta knjiga';
+  @override
+  String get epubScopeAll => 'Vse knjige';
+  @override
+  String get epubScopeThisHint => 'Spremembe tukaj veljajo samo za to knjigo';
+  @override
+  String get epubScopeAllHint => 'Za knjige brez lastnih izbir';
+  @override
+  String get epubUseSharedLook => 'Uporabi vrednosti vseh knjig';
+  @override
+  String get epubThemeForAll => 'Ta zavihek velja za vse knjige';
+  @override
   String get epubTwoPagesTitle => 'Dve strani na širokem zaslonu';
   @override
   String get epubHyphenateTitle => 'Deljenje besed';

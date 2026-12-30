@@ -569,6 +569,18 @@ final class GermanStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Textgröße';
   @override
+  String get epubScopeThis => 'Dieses Buch';
+  @override
+  String get epubScopeAll => 'Alle Bücher';
+  @override
+  String get epubScopeThisHint => 'Änderungen hier gelten nur für dieses Buch';
+  @override
+  String get epubScopeAllHint => 'Für Bücher ohne eigene Auswahl';
+  @override
+  String get epubUseSharedLook => 'Werte aller Bücher verwenden';
+  @override
+  String get epubThemeForAll => 'Dieser Tab gilt für alle Bücher';
+  @override
   String get epubTwoPagesTitle => 'Zwei Seiten auf breitem Bildschirm';
   @override
   String get epubHyphenateTitle => 'Silbentrennung';

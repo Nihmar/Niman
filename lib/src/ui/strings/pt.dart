@@ -566,6 +566,18 @@ final class PortugueseStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tamanho do texto';
   @override
+  String get epubScopeThis => 'Este livro';
+  @override
+  String get epubScopeAll => 'Todos os livros';
+  @override
+  String get epubScopeThisHint => 'O que alterar aqui só vale para este livro';
+  @override
+  String get epubScopeAllHint => 'Para os livros sem escolhas próprias';
+  @override
+  String get epubUseSharedLook => 'Usar os valores de todos os livros';
+  @override
+  String get epubThemeForAll => 'Este separador vale para todos os livros';
+  @override
   String get epubTwoPagesTitle => 'Duas páginas em ecrã largo';
   @override
   String get epubHyphenateTitle => 'Hifenização';

@@ -547,6 +547,19 @@ final class EstonianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Teksti suurus';
   @override
+  String get epubScopeThis => 'See raamat';
+  @override
+  String get epubScopeAll => 'Kõik raamatud';
+  @override
+  String get epubScopeThisHint =>
+      'Siin muudetu kehtib ainult selle raamatu kohta';
+  @override
+  String get epubScopeAllHint => 'Raamatutele, millel pole oma valikuid';
+  @override
+  String get epubUseSharedLook => 'Kasuta kõigi raamatute väärtusi';
+  @override
+  String get epubThemeForAll => 'See kaart kehtib kõigi raamatute kohta';
+  @override
   String get epubTwoPagesTitle => 'Kaks lehekülge laial ekraanil';
   @override
   String get epubHyphenateTitle => 'Poolitamine';

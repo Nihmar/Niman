@@ -501,6 +501,18 @@ final class ChineseStrings extends Strings {
   @override
   String get epubTextSizeTitle => '文字大小';
   @override
+  String get epubScopeThis => '这本书';
+  @override
+  String get epubScopeAll => '所有书籍';
+  @override
+  String get epubScopeThisHint => '此处的更改仅适用于这本书';
+  @override
+  String get epubScopeAllHint => '适用于没有单独设置的书籍';
+  @override
+  String get epubUseSharedLook => '使用所有书籍的值';
+  @override
+  String get epubThemeForAll => '此标签页适用于所有书籍';
+  @override
   String get epubTwoPagesTitle => '宽屏显示两页';
   @override
   String get epubHyphenateTitle => '断字';

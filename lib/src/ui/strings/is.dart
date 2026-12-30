@@ -555,6 +555,19 @@ final class IcelandicStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Textastærð';
   @override
+  String get epubScopeThis => 'Þessi bók';
+  @override
+  String get epubScopeAll => 'Allar bækur';
+  @override
+  String get epubScopeThisHint =>
+      'Það sem þú breytir hér gildir aðeins um þessa bók';
+  @override
+  String get epubScopeAllHint => 'Fyrir bækur án eigin stillinga';
+  @override
+  String get epubUseSharedLook => 'Nota gildi allra bóka';
+  @override
+  String get epubThemeForAll => 'Þessi flipi gildir um allar bækur';
+  @override
   String get epubTwoPagesTitle => 'Tvær síður á breiðum skjá';
   @override
   String get epubHyphenateTitle => 'Orðskipting';

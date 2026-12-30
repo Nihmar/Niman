@@ -562,6 +562,19 @@ final class CatalanStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Mida del text';
   @override
+  String get epubScopeThis => 'Aquest llibre';
+  @override
+  String get epubScopeAll => 'Tots els llibres';
+  @override
+  String get epubScopeThisHint =>
+      'El que canvies aquí només val per a aquest llibre';
+  @override
+  String get epubScopeAllHint => 'Per als llibres sense tria pròpia';
+  @override
+  String get epubUseSharedLook => 'Usa els valors de tots els llibres';
+  @override
+  String get epubThemeForAll => 'Aquesta pestanya val per a tots els llibres';
+  @override
   String get epubTwoPagesTitle => 'Dues pàgines en pantalla ampla';
   @override
   String get epubHyphenateTitle => 'Partició de mots';

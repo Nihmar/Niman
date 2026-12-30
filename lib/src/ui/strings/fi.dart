@@ -554,6 +554,19 @@ final class FinnishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekstin koko';
   @override
+  String get epubScopeThis => 'Tämä kirja';
+  @override
+  String get epubScopeAll => 'Kaikki kirjat';
+  @override
+  String get epubScopeThisHint =>
+      'Tässä tehdyt muutokset koskevat vain tätä kirjaa';
+  @override
+  String get epubScopeAllHint => 'Kirjoille, joilla ei ole omia valintoja';
+  @override
+  String get epubUseSharedLook => 'Käytä kaikkien kirjojen arvoja';
+  @override
+  String get epubThemeForAll => 'Tämä välilehti koskee kaikkia kirjoja';
+  @override
   String get epubTwoPagesTitle => 'Kaksi sivua leveällä näytöllä';
   @override
   String get epubHyphenateTitle => 'Tavutus';

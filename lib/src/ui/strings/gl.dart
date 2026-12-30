@@ -563,6 +563,18 @@ final class GalicianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tamaño do texto';
   @override
+  String get epubScopeThis => 'Este libro';
+  @override
+  String get epubScopeAll => 'Todos os libros';
+  @override
+  String get epubScopeThisHint => 'O que cambies aquí só vale para este libro';
+  @override
+  String get epubScopeAllHint => 'Para os libros sen escollas propias';
+  @override
+  String get epubUseSharedLook => 'Usar os valores de todos os libros';
+  @override
+  String get epubThemeForAll => 'Esta lapela vale para todos os libros';
+  @override
   String get epubTwoPagesTitle => 'Dúas páxinas en pantalla ancha';
   @override
   String get epubHyphenateTitle => 'División de palabras';

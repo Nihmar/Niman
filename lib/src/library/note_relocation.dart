@@ -9,6 +9,7 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
+import 'package:niman/src/epub/epub_book_looks.dart';
 import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/home/home_file.dart';
@@ -587,10 +588,11 @@ final class NoteRelocator {
     if (isDir || isWhiteboardPath(from)) {
       WhiteboardMerges.moved(_abs(from), _abs(to));
     }
-    // A book's unsaved changes (#1535) follow it.
+    // A book's unsaved changes (#1535) follow it, and its own look.
     return Future.wait([
       ReadingPositions(root).moved(from, to),
       const EpubDrafts.device().moved(root, from, to),
+      const EpubBookLooks.device().moved(root, from, to),
     ]);
   }
 

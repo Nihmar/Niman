@@ -569,6 +569,19 @@ final class RomanianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Dimensiunea textului';
   @override
+  String get epubScopeThis => 'Această carte';
+  @override
+  String get epubScopeAll => 'Toate cărțile';
+  @override
+  String get epubScopeThisHint =>
+      'Ce schimbi aici este doar pentru această carte';
+  @override
+  String get epubScopeAllHint => 'Pentru cărțile fără alegeri proprii';
+  @override
+  String get epubUseSharedLook => 'Folosește valorile tuturor cărților';
+  @override
+  String get epubThemeForAll => 'Această filă este pentru toate cărțile';
+  @override
   String get epubTwoPagesTitle => 'Două pagini pe ecran lat';
   @override
   String get epubHyphenateTitle => 'Despărțirea în silabe';

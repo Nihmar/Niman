@@ -556,6 +556,18 @@ final class NorwegianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekststørrelse';
   @override
+  String get epubScopeThis => 'Denne boken';
+  @override
+  String get epubScopeAll => 'Alle bøker';
+  @override
+  String get epubScopeThisHint => 'Det du endrer her, gjelder bare denne boken';
+  @override
+  String get epubScopeAllHint => 'For bøker uten egne valg';
+  @override
+  String get epubUseSharedLook => 'Bruk verdiene for alle bøker';
+  @override
+  String get epubThemeForAll => 'Denne fanen gjelder alle bøker';
+  @override
   String get epubTwoPagesTitle => 'To sider på bred skjerm';
   @override
   String get epubHyphenateTitle => 'Orddeling';

@@ -187,6 +187,12 @@ final class EpubSpacing {
     for (final toggle in EpubToggle.values) toggle.key: ?_toggles[toggle],
   };
 
+  /// Every value by its key, the standard ones too.
+  Map<String, Object?> get values => {
+    for (final measure in EpubMeasure.values) measure.key: this[measure],
+    for (final toggle in EpubToggle.values) toggle.key: isOn(toggle),
+  };
+
   @override
   bool operator ==(Object other) =>
       other is EpubSpacing &&

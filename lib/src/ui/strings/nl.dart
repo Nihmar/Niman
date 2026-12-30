@@ -567,6 +567,19 @@ final class DutchStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekstgrootte';
   @override
+  String get epubScopeThis => 'Dit boek';
+  @override
+  String get epubScopeAll => 'Alle boeken';
+  @override
+  String get epubScopeThisHint =>
+      'Wat je hier wijzigt, geldt alleen voor dit boek';
+  @override
+  String get epubScopeAllHint => 'Voor boeken zonder eigen keuzes';
+  @override
+  String get epubUseSharedLook => 'Waarden van alle boeken gebruiken';
+  @override
+  String get epubThemeForAll => 'Dit tabblad geldt voor alle boeken';
+  @override
   String get epubTwoPagesTitle => "Twee pagina's op een breed scherm";
   @override
   String get epubHyphenateTitle => 'Woordafbreking';

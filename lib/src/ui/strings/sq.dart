@@ -555,6 +555,18 @@ final class AlbanianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Madhësia e tekstit';
   @override
+  String get epubScopeThis => 'Ky libër';
+  @override
+  String get epubScopeAll => 'Të gjithë librat';
+  @override
+  String get epubScopeThisHint => "Ç'ndryshon këtu vlen vetëm për këtë libër";
+  @override
+  String get epubScopeAllHint => 'Për librat pa zgjedhje të tyret';
+  @override
+  String get epubUseSharedLook => 'Përdor vlerat e të gjithë librave';
+  @override
+  String get epubThemeForAll => 'Kjo skedë vlen për të gjithë librat';
+  @override
   String get epubTwoPagesTitle => 'Dy faqe në ekran të gjerë';
   @override
   String get epubHyphenateTitle => 'Ndarja e fjalëve';

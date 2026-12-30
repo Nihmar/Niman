@@ -52,9 +52,13 @@ String epubFontLabel(EpubFont font) => switch (font) {
 ///
 /// The app's own theme is kept as it is when the books ask for nothing
 /// else, so a book on the app's colors is on exactly the note's.
-ThemeData epubThemeOf(BuildContext context, {String? language}) {
-  final base = _spaced(epubPanelThemeOf(context), language);
-  final face = epubFontFamily(EpubLooks.look.font);
+ThemeData epubThemeOf(
+  BuildContext context, {
+  required EpubLook look,
+  String? language,
+}) {
+  final base = _spaced(epubPanelThemeOf(context), look, language);
+  final face = epubFontFamily(look.font);
   if (face.family == null) return base;
   return base.copyWith(
     textTheme: base.textTheme.apply(
@@ -65,8 +69,8 @@ ThemeData epubThemeOf(BuildContext context, {String? language}) {
 }
 
 /// [theme] with the books' spacing, or as it is when they have the notes'.
-ThemeData _spaced(ThemeData theme, String? language) {
-  final spacing = EpubLooks.look.spacing;
+ThemeData _spaced(ThemeData theme, EpubLook look, String? language) {
+  final spacing = look.spacing;
   final setting = ProseSetting(
     lineHeight: spacing.of(EpubMeasure.lines),
     blankLines: spacing.of(EpubMeasure.paragraphs),
@@ -77,7 +81,7 @@ ThemeData _spaced(ThemeData theme, String? language) {
     hyphenator: spacing.isOn(EpubToggle.hyphenate)
         ? EpubHyphens.instance.of(language)
         : null,
-    weight: epubHasWeights(EpubLooks.look.font)
+    weight: epubHasWeights(look.font)
         ? spacing.of(EpubMeasure.weight).round()
         : 400,
   );
@@ -88,13 +92,13 @@ ThemeData _spaced(ThemeData theme, String? language) {
 
 /// The room at the sides of a book's text beyond the notes' own
 /// ([NoteColumn.textInset]).
-double get epubSideInset =>
-    EpubLooks.look.spacing.of(EpubMeasure.margin) - NoteColumn.textInset;
+double epubSideInset(EpubLook look) =>
+    look.spacing.of(EpubMeasure.margin) - NoteColumn.textInset;
 
 /// The column a book is set in: as wide as it was asked to be, or [notes],
 /// the notes' own.
-NoteColumn epubColumn(NoteColumn notes) =>
-    switch (EpubLooks.look.spacing[EpubMeasure.column]) {
+NoteColumn epubColumn(EpubLook look, NoteColumn notes) =>
+    switch (look.spacing[EpubMeasure.column]) {
       final width? => NoteColumn(width: width),
       null => notes,
     };
@@ -118,5 +122,5 @@ ThemeData epubPanelThemeOf(BuildContext context) {
 
 /// The scaler a book's text is read at: the platform's, times the books'
 /// size — the interface slider taken back off, as a note's is.
-TextScaler epubTextScalerOf(BuildContext context) =>
-    ComposedTextScaler(platformTextScalerOf(context), EpubLooks.look.textScale);
+TextScaler epubTextScalerOf(BuildContext context, EpubLook look) =>
+    ComposedTextScaler(platformTextScalerOf(context), look.textScale);

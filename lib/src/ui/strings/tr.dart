@@ -546,6 +546,19 @@ final class TurkishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Metin boyutu';
   @override
+  String get epubScopeThis => 'Bu kitap';
+  @override
+  String get epubScopeAll => 'Tüm kitaplar';
+  @override
+  String get epubScopeThisHint =>
+      'Burada değiştirdikleriniz yalnızca bu kitap içindir';
+  @override
+  String get epubScopeAllHint => 'Kendi seçimi olmayan kitaplar için';
+  @override
+  String get epubUseSharedLook => 'Tüm kitapların değerlerini kullan';
+  @override
+  String get epubThemeForAll => 'Bu sekme tüm kitaplar içindir';
+  @override
   String get epubTwoPagesTitle => 'Geniş ekranda iki sayfa';
   @override
   String get epubHyphenateTitle => 'Heceleme';

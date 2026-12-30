@@ -9,6 +9,7 @@ import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/editor/markdown_format.dart';
 import 'package:niman/src/editor/plain_text.dart';
+import 'package:niman/src/epub/epub_book_looks.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/action_sheet.dart';
@@ -17,6 +18,7 @@ import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/capture/paste_markdown_flow.dart';
 import 'package:niman/src/ui/cheatsheet/cheatsheet_screen.dart';
 import 'package:niman/src/ui/convert/convert_flow.dart';
+import 'package:niman/src/ui/epub_own_look.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/heading_rename_offers.dart';
@@ -428,8 +430,13 @@ final class ShellNoteActions {
   /// A book on screen zooms its own text instead, the books' text size.
   Future<void> zoom(int steps) async {
     if (isBook(shown.path ?? '')) {
-      EpubTextZoom((scale) => unawaited(keepEpubTextScale(controller, scale)))
-          .zoom(steps);
+      final root = controller.root;
+      EpubTextZoom(
+        (scale) => unawaited(keepEpubTextScale(controller, scale)),
+        own: root == null
+            ? null
+            : EpubOwnLook.of(EpubBookLooks.keyOf(root, shown.path!)),
+      ).zoom(steps);
       return;
     }
     await controller.librarySettings.setNoteTextScale(

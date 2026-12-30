@@ -576,6 +576,19 @@ final class GreekStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Μέγεθος κειμένου';
   @override
+  String get epubScopeThis => 'Αυτό το βιβλίο';
+  @override
+  String get epubScopeAll => 'Όλα τα βιβλία';
+  @override
+  String get epubScopeThisHint =>
+      'Ό,τι αλλάζετε εδώ ισχύει μόνο για αυτό το βιβλίο';
+  @override
+  String get epubScopeAllHint => 'Για τα βιβλία χωρίς δικές τους επιλογές';
+  @override
+  String get epubUseSharedLook => 'Χρήση των τιμών όλων των βιβλίων';
+  @override
+  String get epubThemeForAll => 'Αυτή η καρτέλα ισχύει για όλα τα βιβλία';
+  @override
   String get epubTwoPagesTitle => 'Δύο σελίδες σε πλατιά οθόνη';
   @override
   String get epubHyphenateTitle => 'Συλλαβισμός';

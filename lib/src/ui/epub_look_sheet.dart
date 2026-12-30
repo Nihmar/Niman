@@ -21,6 +21,7 @@ import 'package:niman/src/ui/epub_look_slider.dart';
 import 'package:niman/src/ui/epub_look_tab.dart';
 import 'package:niman/src/ui/epub_look_target.dart';
 import 'package:niman/src/ui/epub_look_theme_tab.dart';
+import 'package:niman/src/ui/epub_own_look.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -79,7 +80,14 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
   static final int _textScaleSteps = ((maxBookTextScale - minTextScale) * 20)
       .round();
 
+  /// The look of all the books, once read.
   EpubLook? _look;
+
+  /// Whether what is changed is the open book's alone: so the sheet opens for
+  /// a book that has something of its own.
+  late bool _alone = !(_own?.choice.isEmpty ?? true);
+
+  EpubOwnLook? get _own => widget.target?.own;
   List<CustomTheme> _custom = const <CustomTheme>[];
 
   /// The notes' column, where the books follow it; null for none.
@@ -114,14 +122,25 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
     });
   }
 
-  Future<void> _set(EpubLook look) async {
+  /// Keeps [look], of the open book alone or of all of them; [everywhere] for
+  /// what no book has of its own.
+  Future<void> _set(EpubLook look, {bool everywhere = false}) async {
+    final own = _own;
+    if (_alone && !everywhere && own != null) {
+      setState(() => own.change(own.look, look));
+      return;
+    }
     setState(() => _look = look);
     await widget.source.setLook(look);
   }
 
-  /// Shows [look] on the open book while the slider moves; it is kept
-  /// when the slider is let go.
+  /// Shows [look] on the open books, while a slider moves; nothing is kept.
   void _preview(EpubLook look) {
+    final own = _own;
+    if (_alone && own != null) {
+      setState(() => own.change(own.look, look, kept: false));
+      return;
+    }
     setState(() => _look = look);
     EpubLooks.preview(look);
   }
@@ -139,6 +158,7 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (_own case final own?) _scope(own),
         TabBar(
           controller: _tabs,
           labelPadding: const EdgeInsets.symmetric(horizontal: 4),
@@ -161,7 +181,10 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [..._contents(tab, look), _reset(tab, look)],
+                  children: [
+                    ..._contents(tab, _shown(tab, look)),
+                    _reset(tab, _shown(tab, look)),
+                  ],
                 ),
             ],
           ),
@@ -177,7 +200,7 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
       EpubLookThemeTab(
         look: look,
         custom: _custom,
-        onPick: (look) => unawaited(_set(look)),
+        onPick: (look) => unawaited(_set(look, everywhere: true)),
       ),
     if (tab == EpubLookTab.page) _mode(look),
     for (final measure in tab.measures) _measure(measure, look),
@@ -251,19 +274,83 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
 
   /// Puts the tab's settings back; disabled while there is nothing to.
   Widget _reset(EpubLookTab tab, EpubLook look) {
+    final own = tab == EpubLookTab.theme || !_alone ? null : _own;
     final reset = tab.reset(look);
+    final VoidCallback? onPressed;
+    if (own != null) {
+      onPressed = own.choice.isEmpty ? null : () => setState(own.clear);
+    } else {
+      onPressed = reset == look
+          ? null
+          : () => unawaited(_set(reset, everywhere: true));
+    }
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
         child: TextButton(
           key: Key('epub-look-reset-${tab.name}'),
-          onPressed: reset == look ? null : () => unawaited(_set(reset)),
-          child: Text(AppStrings.epubResetTab),
+          onPressed: onPressed,
+          child: Text(
+            own != null
+                ? AppStrings.epubUseSharedLook
+                : AppStrings.epubResetTab,
+          ),
         ),
       ),
     );
   }
+
+  /// What [tab] shows and changes: the open book's look, or the one of all the
+  /// books, [shared] — where the theme and what is around the text always are.
+  EpubLook _shown(EpubLookTab tab, EpubLook shared) => switch (_own) {
+    final own? when _alone && tab != EpubLookTab.theme => own.look,
+    _ => shared,
+  };
+
+  /// Whether what is changed is this book's or every book's.
+  Widget _scope(EpubOwnLook own) => ListenableBuilder(
+    listenable: _tabs,
+    builder: (context, _) {
+      final shared = _tabs.index == EpubLookTab.theme.index;
+      final alone = _alone && !shared;
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SegmentedButton<bool>(
+              key: const Key('epub-look-scope'),
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                  value: true,
+                  label: Text(AppStrings.epubScopeThis),
+                ),
+                ButtonSegment(
+                  value: false,
+                  label: Text(AppStrings.epubScopeAll),
+                ),
+              ],
+              selected: {alone},
+              onSelectionChanged: shared
+                  ? null
+                  : (picked) => setState(() => _alone = picked.single),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              shared
+                  ? AppStrings.epubThemeForAll
+                  : alone
+                  ? AppStrings.epubScopeThisHint
+                  : AppStrings.epubScopeAllHint,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
+        ),
+      );
+    },
+  );
 
   /// The faces, each named in itself.
   Widget _fonts(EpubLook look) => Padding(

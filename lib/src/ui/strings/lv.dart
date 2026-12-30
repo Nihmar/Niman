@@ -553,6 +553,18 @@ final class LatvianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Teksta lielums';
   @override
+  String get epubScopeThis => 'Šī grāmata';
+  @override
+  String get epubScopeAll => 'Visas grāmatas';
+  @override
+  String get epubScopeThisHint => 'Šeit mainītais attiecas tikai uz šo grāmatu';
+  @override
+  String get epubScopeAllHint => 'Grāmatām bez savām izvēlēm';
+  @override
+  String get epubUseSharedLook => 'Lietot visu grāmatu vērtības';
+  @override
+  String get epubThemeForAll => 'Šī cilne attiecas uz visām grāmatām';
+  @override
   String get epubTwoPagesTitle => 'Divas lappuses platā ekrānā';
   @override
   String get epubHyphenateTitle => 'Zilbju dalīšana';

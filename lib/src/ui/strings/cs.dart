@@ -554,6 +554,18 @@ final class CzechStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Velikost textu';
   @override
+  String get epubScopeThis => 'Tato kniha';
+  @override
+  String get epubScopeAll => 'Všechny knihy';
+  @override
+  String get epubScopeThisHint => 'Změny zde platí jen pro tuto knihu';
+  @override
+  String get epubScopeAllHint => 'Pro knihy bez vlastních voleb';
+  @override
+  String get epubUseSharedLook => 'Použít hodnoty všech knih';
+  @override
+  String get epubThemeForAll => 'Tato karta platí pro všechny knihy';
+  @override
   String get epubTwoPagesTitle => 'Dvě stránky na široké obrazovce';
   @override
   String get epubHyphenateTitle => 'Dělení slov';

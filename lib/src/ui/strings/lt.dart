@@ -554,6 +554,19 @@ final class LithuanianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Teksto dydis';
   @override
+  String get epubScopeThis => 'Ši knyga';
+  @override
+  String get epubScopeAll => 'Visos knygos';
+  @override
+  String get epubScopeThisHint =>
+      'Tai, ką čia pakeisite, galioja tik šiai knygai';
+  @override
+  String get epubScopeAllHint => 'Knygoms be savo pasirinkimų';
+  @override
+  String get epubUseSharedLook => 'Naudoti visų knygų reikšmes';
+  @override
+  String get epubThemeForAll => 'Ši kortelė galioja visoms knygoms';
+  @override
   String get epubTwoPagesTitle => 'Du puslapiai plačiame ekrane';
   @override
   String get epubHyphenateTitle => 'Žodžių kėlimas';

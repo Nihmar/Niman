@@ -558,6 +558,18 @@ final class DanishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekststørrelse';
   @override
+  String get epubScopeThis => 'Denne bog';
+  @override
+  String get epubScopeAll => 'Alle bøger';
+  @override
+  String get epubScopeThisHint => 'Det, du ændrer her, gælder kun denne bog';
+  @override
+  String get epubScopeAllHint => 'For bøger uden egne valg';
+  @override
+  String get epubUseSharedLook => 'Brug værdierne for alle bøger';
+  @override
+  String get epubThemeForAll => 'Denne fane gælder alle bøger';
+  @override
   String get epubTwoPagesTitle => 'To sider på en bred skærm';
   @override
   String get epubHyphenateTitle => 'Orddeling';

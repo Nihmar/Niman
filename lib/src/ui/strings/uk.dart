@@ -556,6 +556,18 @@ final class UkrainianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Розмір тексту';
   @override
+  String get epubScopeThis => 'Ця книга';
+  @override
+  String get epubScopeAll => 'Усі книги';
+  @override
+  String get epubScopeThisHint => 'Змінене тут стосується лише цієї книги';
+  @override
+  String get epubScopeAllHint => 'Для книг без власних налаштувань';
+  @override
+  String get epubUseSharedLook => 'Використати значення всіх книг';
+  @override
+  String get epubThemeForAll => 'Ця вкладка стосується всіх книг';
+  @override
   String get epubTwoPagesTitle => 'Дві сторінки на широкому екрані';
   @override
   String get epubHyphenateTitle => 'Перенесення слів';

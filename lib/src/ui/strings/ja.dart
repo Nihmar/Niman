@@ -506,6 +506,18 @@ final class JapaneseStrings extends Strings {
   @override
   String get epubTextSizeTitle => '文字サイズ';
   @override
+  String get epubScopeThis => 'この本';
+  @override
+  String get epubScopeAll => 'すべての本';
+  @override
+  String get epubScopeThisHint => 'ここでの変更はこの本だけに適用されます';
+  @override
+  String get epubScopeAllHint => '独自の設定がない本に適用されます';
+  @override
+  String get epubUseSharedLook => 'すべての本の値を使う';
+  @override
+  String get epubThemeForAll => 'このタブはすべての本に適用されます';
+  @override
   String get epubTwoPagesTitle => '広い画面で2ページ表示';
   @override
   String get epubHyphenateTitle => 'ハイフネーション';

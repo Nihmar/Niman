@@ -538,6 +538,18 @@ final class HindiStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'टेक्स्ट का आकार';
   @override
+  String get epubScopeThis => 'यह किताब';
+  @override
+  String get epubScopeAll => 'सभी किताबें';
+  @override
+  String get epubScopeThisHint => 'यहाँ किए बदलाव केवल इस किताब के लिए हैं';
+  @override
+  String get epubScopeAllHint => 'जिन किताबों की अपनी पसंद नहीं है, उनके लिए';
+  @override
+  String get epubUseSharedLook => 'सभी किताबों के मान इस्तेमाल करें';
+  @override
+  String get epubThemeForAll => 'यह टैब सभी किताबों के लिए है';
+  @override
   String get epubTwoPagesTitle => 'चौड़ी स्क्रीन पर दो पृष्ठ';
   @override
   String get epubHyphenateTitle => 'शब्द-विभाजन';

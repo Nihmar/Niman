@@ -574,6 +574,19 @@ final class FrenchStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Taille du texte';
   @override
+  String get epubScopeThis => 'Ce livre';
+  @override
+  String get epubScopeAll => 'Tous les livres';
+  @override
+  String get epubScopeThisHint =>
+      'Ce que vous changez ici ne vaut que pour ce livre';
+  @override
+  String get epubScopeAllHint => 'Pour les livres sans choix propres';
+  @override
+  String get epubUseSharedLook => 'Utiliser les valeurs de tous les livres';
+  @override
+  String get epubThemeForAll => 'Cet onglet vaut pour tous les livres';
+  @override
   String get epubTwoPagesTitle => 'Deux pages sur un écran large';
   @override
   String get epubHyphenateTitle => 'Césure';

@@ -554,6 +554,18 @@ final class EnglishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Text size';
   @override
+  String get epubScopeThis => 'This book';
+  @override
+  String get epubScopeAll => 'All books';
+  @override
+  String get epubScopeThisHint => 'What you change here is for this book only';
+  @override
+  String get epubScopeAllHint => 'For the books with no choices of their own';
+  @override
+  String get epubUseSharedLook => 'Use the values of all books';
+  @override
+  String get epubThemeForAll => 'This tab is for all books';
+  @override
   String get epubTwoPagesTitle => 'Two pages on a wide screen';
   @override
   String get epubHyphenateTitle => 'Hyphenation';

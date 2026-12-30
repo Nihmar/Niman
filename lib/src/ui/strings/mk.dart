@@ -561,6 +561,18 @@ final class MacedonianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Големина на текстот';
   @override
+  String get epubScopeThis => 'Оваа книга';
+  @override
+  String get epubScopeAll => 'Сите книги';
+  @override
+  String get epubScopeThisHint => 'Промените тука важат само за оваа книга';
+  @override
+  String get epubScopeAllHint => 'За книгите без свои избори';
+  @override
+  String get epubUseSharedLook => 'Користи ги вредностите на сите книги';
+  @override
+  String get epubThemeForAll => 'Ова јазиче важи за сите книги';
+  @override
   String get epubTwoPagesTitle => 'Две страници на широк екран';
   @override
   String get epubHyphenateTitle => 'Делење зборови';

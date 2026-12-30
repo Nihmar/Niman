@@ -569,6 +569,19 @@ final class ItalianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Dimensione del testo';
   @override
+  String get epubScopeThis => 'Questo libro';
+  @override
+  String get epubScopeAll => 'Tutti i libri';
+  @override
+  String get epubScopeThisHint =>
+      'Ciò che cambi qui vale solo per questo libro';
+  @override
+  String get epubScopeAllHint => 'Per i libri che non hanno scelte loro';
+  @override
+  String get epubUseSharedLook => 'Usa i valori di tutti i libri';
+  @override
+  String get epubThemeForAll => 'Questa scheda vale per tutti i libri';
+  @override
   String get epubTwoPagesTitle => 'Due pagine su schermo largo';
   @override
   String get epubHyphenateTitle => 'Sillabazione';

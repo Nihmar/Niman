@@ -564,6 +564,18 @@ final class BulgarianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Размер на текста';
   @override
+  String get epubScopeThis => 'Тази книга';
+  @override
+  String get epubScopeAll => 'Всички книги';
+  @override
+  String get epubScopeThisHint => 'Промененото тук важи само за тази книга';
+  @override
+  String get epubScopeAllHint => 'За книгите без собствени настройки';
+  @override
+  String get epubUseSharedLook => 'Използване на стойностите за всички книги';
+  @override
+  String get epubThemeForAll => 'Този раздел важи за всички книги';
+  @override
   String get epubTwoPagesTitle => 'Две страници на широк екран';
   @override
   String get epubHyphenateTitle => 'Сричкопренасяне';

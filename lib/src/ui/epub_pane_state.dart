@@ -32,6 +32,7 @@ import 'package:niman/src/ui/epub_line_keeper.dart';
 import 'package:niman/src/ui/epub_links.dart';
 import 'package:niman/src/ui/epub_look_follower.dart';
 import 'package:niman/src/ui/epub_look_target.dart';
+import 'package:niman/src/ui/epub_own_look.dart';
 import 'package:niman/src/ui/epub_pager.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_pane_find.dart';
@@ -58,8 +59,12 @@ final class EpubPaneState extends State<EpubPane> {
   final ScrollController _scroll = ScrollController();
   final ReadParser _parser = ReadParser();
 
+  /// The look the book is drawn in: the books', and its own choices.
+  late final EpubOwnLook _own = EpubOwnLook(store: widget.looks);
+
   /// The book's pages, while it is turned rather than scrolled.
   late final EpubPager _pager = EpubPager(
+    own: _own,
     view: () => _readKey.currentState,
     onTurned: () {
       _aloud?.scrolledByHand();
@@ -149,6 +154,7 @@ final class EpubPaneState extends State<EpubPane> {
 
   /// What the look and the controls move of the text.
   late final EpubLookFollower _look = EpubLookFollower(
+    own: _own,
     controls: _controls,
     keeper: _keeper,
   );
@@ -165,6 +171,7 @@ final class EpubPaneState extends State<EpubPane> {
     },
     topLine: () => _readKey.currentState?.topAnchor?.line ?? 0,
     holdReading: () => _reading.flush(),
+    look: () => _own.look,
   );
 
   /// The book's bookmarks (#1573).
@@ -322,6 +329,7 @@ final class EpubPaneState extends State<EpubPane> {
     _incognito.dispose();
     _scroll.dispose();
     _mathCache.dispose();
+    _own.dispose();
     super.dispose();
   }
 
@@ -333,8 +341,10 @@ final class EpubPaneState extends State<EpubPane> {
     final reading = _reading = widget.readingTracker();
     try {
       final left = reading.read();
+      final own = _own.open(widget.lookKey);
       final read = await openEpub(widget.path, await widget.cacheDir());
       final document = read.document;
+      await own;
       final saved = switch (await left) {
         final EpubLocation location => location,
         _ => null,
@@ -532,7 +542,7 @@ final class EpubPaneState extends State<EpubPane> {
 
   /// The zoom of the books' text, while the pane has a size to keep.
   EpubTextZoom? get _zoom => switch (widget.onTextScale) {
-    final keep? => EpubTextZoom(keep),
+    final keep? => EpubTextZoom(keep, own: _own),
     null => null,
   };
 
@@ -553,6 +563,7 @@ final class EpubPaneState extends State<EpubPane> {
       key: _paneKey,
       child: EpubPaneLook(
         contents: _contents,
+        own: _own,
         language: _document?.language,
         pane: _pane,
       ),
@@ -595,7 +606,10 @@ final class EpubPaneState extends State<EpubPane> {
             onEditLook: switch (widget.onEditLook) {
               final edit? => (anchor) => edit(
                 anchor,
-                EpubLookTarget(language: document?.language),
+                EpubLookTarget(
+                  language: document?.language,
+                  own: _own.possible ? _own : null,
+                ),
               ),
               null => null,
             },
@@ -669,7 +683,7 @@ final class EpubPaneState extends State<EpubPane> {
     SourceBuffer buffer,
   ) => MediaQuery(
     data: MediaQuery.of(context)
-        .copyWith(textScaler: epubTextScalerOf(context)),
+        .copyWith(textScaler: epubTextScalerOf(context, _own.look)),
     child: _bookmarks.watch(
       _pager.read(
         onCenterTap: _tapText,
@@ -680,7 +694,7 @@ final class EpubPaneState extends State<EpubPane> {
           mathCache: _mathCache,
           controller: hand.facing ? null : _scroll,
           leader: hand.facing ? () => _readKey.currentState : null,
-          column: epubColumn(widget.column),
+          column: epubColumn(_own.look, widget.column),
           pages: hand.pages,
           onTurn: hand.turn,
           pageHand: hand.around,

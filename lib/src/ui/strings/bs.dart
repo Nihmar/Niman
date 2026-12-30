@@ -560,6 +560,18 @@ final class BosnianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Veličina teksta';
   @override
+  String get epubScopeThis => 'Ova knjiga';
+  @override
+  String get epubScopeAll => 'Sve knjige';
+  @override
+  String get epubScopeThisHint => 'Promjene ovdje važe samo za ovu knjigu';
+  @override
+  String get epubScopeAllHint => 'Za knjige bez vlastitih izbora';
+  @override
+  String get epubUseSharedLook => 'Koristi vrijednosti svih knjiga';
+  @override
+  String get epubThemeForAll => 'Ova kartica važi za sve knjige';
+  @override
   String get epubTwoPagesTitle => 'Dvije stranice na širokom ekranu';
   @override
   String get epubHyphenateTitle => 'Rastavljanje riječi';

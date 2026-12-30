@@ -2,16 +2,23 @@
 // library's settings and put on screen at once, where an open book reads
 // it; the text size shows on the book while the slider moves. Its choice
 // menus are the app's own (#1119): compact on a pointer, a thumb's on a phone.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/app_theme.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/theme.dart';
+import 'package:niman/src/epub/epub_book_choice.dart';
+import 'package:niman/src/epub/epub_book_looks.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_spacing.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/epub_look_tab.dart';
+import 'package:niman/src/ui/epub_look_target.dart';
+import 'package:niman/src/ui/epub_own_look.dart';
+import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/pointer_menu_scope.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -29,6 +36,7 @@ void main() {
     ThemeData? theme,
     EpubLookTab tab = EpubLookTab.text,
     Size size = const Size(900, 900),
+    EpubLookTarget? target,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -40,7 +48,8 @@ void main() {
         home: Scaffold(
           body: Builder(
             builder: (context) => TextButton(
-              onPressed: () => showEpubLookSheet(context, session: session),
+              onPressed: () =>
+                  showEpubLookSheet(context, session: session, target: target),
               child: const Text('open'),
             ),
           ),
@@ -250,6 +259,82 @@ void main() {
     await tester.tap(find.text(AppStrings.comicModeStream));
     await tester.pumpAndSettle();
     expect((await session.epubLook).spacing, const EpubSpacing());
+  });
+
+  testWidgets('a book has a look of its own, the others as they were', (
+    tester,
+  ) async {
+    final dir = Directory.systemTemp.createTempSync('niman_book_look_');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final store = EpubBookLooks(() async => dir.path);
+    final own = EpubOwnLook(store: store);
+    addTearDown(own.dispose);
+    await tester.runAsync(() => own.open('/library/one.epub'));
+    final target = EpubLookTarget(language: 'en', own: own);
+    Future<EpubBookChoice> kept() async => (await tester.runAsync(() async {
+      while ((await store.read('/library/one.epub')) != own.choice) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      return own.choice;
+    }))!;
+
+    await open(tester, tab: EpubLookTab.paragraphs, target: target);
+    // Nothing of its own yet: what is changed is everybody's.
+    final reset = find.byKey(const Key('epub-look-reset-paragraphs'));
+    expect(find.text(AppStrings.epubScopeAllHint), findsOneWidget);
+    await tester.tap(find.byKey(const Key('epub-look-justify')));
+    await tester.pumpAndSettle();
+    expect(own.choice.isEmpty, isTrue);
+    expect(own.look.spacing.isOn(EpubToggle.justify), isTrue);
+
+    await tester.tap(find.text(AppStrings.epubScopeThis));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('epub-look-justify')));
+    await tester.pumpAndSettle();
+    expect(own.look.spacing.isOn(EpubToggle.justify), isFalse);
+    expect(EpubLooks.look.spacing.isOn(EpubToggle.justify), isTrue);
+    expect((await session.epubLook).spacing.isOn(EpubToggle.justify), isTrue);
+    expect((await kept()).toJson(), {'epubJustify': false});
+
+    // What it did not choose still follows the others.
+    await session.setEpubLook(
+      EpubLooks.look.copyWith(font: EpubFont.serif, textScale: 1.4),
+    );
+    expect(own.look.font, EpubFont.serif);
+    expect(own.look.textScale, 1.4);
+
+    // The theme is everybody's.
+    await tester.tap(find.byKey(const Key('epub-look-tab-theme')));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.epubThemeForAll), findsOneWidget);
+    await tester.tap(find.byKey(const Key('epub-look-tab-paragraphs')));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.epubUseSharedLook), findsWidgets);
+    await tester.ensureVisible(reset);
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    expect(own.look, EpubLooks.look);
+    expect((await kept()).isEmpty, isTrue);
+  });
+
+  testWidgets('a book with a size of its own is zoomed alone', (tester) async {
+    final dir = Directory.systemTemp.createTempSync('niman_book_look_');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final own = EpubOwnLook(store: EpubBookLooks(() async => dir.path));
+    addTearDown(own.dispose);
+    await tester.runAsync(() => own.open('/library/one.epub'));
+    final kept = <double>[];
+    final zoom = EpubTextZoom(kept.add, own: own)..zoom(1);
+    expect(kept, hasLength(1));
+    final shared = EpubLooks.look.textScale;
+    expect(shared, greaterThan(1));
+    own.change(own.look, own.look.copyWith(textScale: 2));
+    zoom.zoom(-1);
+    expect(own.look.textScale, lessThan(2));
+    expect(kept, hasLength(1));
+    expect(EpubLooks.look.textScale, shared);
+    await tester.runAsync(() => own.store.read('/library/one.epub'));
   });
 
   testWidgets('the weight is for the face that has weights', (tester) async {

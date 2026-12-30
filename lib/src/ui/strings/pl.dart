@@ -565,6 +565,18 @@ final class PolishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Rozmiar tekstu';
   @override
+  String get epubScopeThis => 'Ta książka';
+  @override
+  String get epubScopeAll => 'Wszystkie książki';
+  @override
+  String get epubScopeThisHint => 'Zmiany tutaj dotyczą tylko tej książki';
+  @override
+  String get epubScopeAllHint => 'Dla książek bez własnych ustawień';
+  @override
+  String get epubUseSharedLook => 'Użyj wartości wszystkich książek';
+  @override
+  String get epubThemeForAll => 'Ta karta dotyczy wszystkich książek';
+  @override
   String get epubTwoPagesTitle => 'Dwie strony na szerokim ekranie';
   @override
   String get epubHyphenateTitle => 'Dzielenie wyrazów';

@@ -6,21 +6,24 @@ library;
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/epub/epub_hyphens.dart';
 import 'package:niman/src/epub/epub_look.dart';
-import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/ui/epub_controls.dart';
 import 'package:niman/src/ui/epub_line_keeper.dart';
+import 'package:niman/src/ui/epub_own_look.dart';
 import 'package:niman/src/ui/epub_status_line.dart';
 
 /// The follower of one book's pane.
 final class EpubLookFollower {
   /// Follows [controls] and the look, the line kept by [keeper].
-  new({required this.controls, required this.keeper});
+  new({required this.controls, required this.keeper, required this.own});
 
   /// The pane's controls and screen.
   final EpubControls controls;
 
   /// What keeps the line being read still.
   final EpubLineKeeper keeper;
+
+  /// The look the book is drawn in.
+  final EpubOwnLook own;
 
   /// Whether the pane is over the whole window, as last followed.
   bool get held => _held;
@@ -31,21 +34,21 @@ final class EpubLookFollower {
   bool _status = false;
 
   /// The look the text is set in, as last followed.
-  EpubLook _set = EpubLooks.look;
+  late EpubLook _set = own.look;
 
   /// Starts to follow the look.
   void attach() {
     _status = _withStatus;
-    _set = EpubLooks.look;
+    _set = own.look;
     keeper.attach();
-    EpubLooks.revision.addListener(_onLook);
+    own.addListener(_onLook);
     EpubHyphens.instance.addListener(keeper.relaid);
   }
 
   /// Stops following it.
   void detach() {
     keeper.detach();
-    EpubLooks.revision.removeListener(_onLook);
+    own.removeListener(_onLook);
     EpubHyphens.instance.removeListener(keeper.relaid);
   }
 
@@ -65,7 +68,7 @@ final class EpubLookFollower {
 
   /// The clock and the battery over the book, where full screen shows them.
   Widget? get statusLine {
-    final look = EpubLooks.look;
+    final look = own.look;
     return _withStatus
         ? EpubStatusLine(clock: look.showClock, battery: look.showBattery)
         : null;
@@ -73,7 +76,7 @@ final class EpubLookFollower {
 
   /// Whether full screen shows the clock's line, as the look asks.
   bool get _withStatus {
-    final look = EpubLooks.look;
+    final look = own.look;
     return controls.immersive && (look.showClock || look.showBattery);
   }
 
@@ -81,7 +84,7 @@ final class EpubLookFollower {
   /// book, another size sets its text anew, and the line read stays where it
   /// is. What is laid around the text is no part of it.
   void _onLook() {
-    final look = EpubLooks.look;
+    final look = own.look;
     final around = _set.copyWith(
       progress: look.progress,
       showClock: look.showClock,

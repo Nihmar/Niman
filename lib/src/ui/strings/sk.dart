@@ -559,6 +559,18 @@ final class SlovakStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Veľkosť textu';
   @override
+  String get epubScopeThis => 'Táto kniha';
+  @override
+  String get epubScopeAll => 'Všetky knihy';
+  @override
+  String get epubScopeThisHint => 'Zmeny tu platia len pre túto knihu';
+  @override
+  String get epubScopeAllHint => 'Pre knihy bez vlastných volieb';
+  @override
+  String get epubUseSharedLook => 'Použiť hodnoty všetkých kníh';
+  @override
+  String get epubThemeForAll => 'Táto karta platí pre všetky knihy';
+  @override
   String get epubTwoPagesTitle => 'Dve strany na širokej obrazovke';
   @override
   String get epubHyphenateTitle => 'Delenie slov';
