@@ -9371,5 +9371,21 @@ final class FinnishStrings extends Strings {
   String get sealCopied =>
       'Tämä on luettava kopio: siihen tekemäsi muutokset eivät palaa '
       'kirjastoon.';
+  @override
+  String srvOutside(String files) =>
+      'Sen muistiinpanot näyttävät tiedostoja, jotka eivät ole siinä: $files. '
+      'Ne, joille jaat sen, eivät näkisi niitä.';
+  @override
+  String get srvBringIn => 'Siirrä ne siihen ja jaa';
+  @override
+  String get srvShareWithout => 'Jaa ilman niitä';
+  @override
+  String srvMoveIn(String folder) =>
+      '”$folder” on jaettu: kaikki siinä olevat näkevät sen, mitä siirrät '
+      'sinne.';
+  @override
+  String srvMoveOut(String folder) =>
+      '”$folder” on jaettu: se, minkä siirrät siitä pois, katoaa niiltä, '
+      'joille jaat sen.';
   // End of the sync server.
 }

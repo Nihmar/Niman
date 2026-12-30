@@ -9409,5 +9409,20 @@ final class BosnianStrings extends Strings {
   String get sealCopied =>
       'Ovo je čitljiva kopija: ono što u njoj promijenite ne vraća se u '
       'biblioteku.';
+  @override
+  String srvOutside(String files) =>
+      'Njene bilješke prikazuju datoteke koje nisu u njoj: $files. Oni s '
+      'kojima je dijelite ne bi ih vidjeli.';
+  @override
+  String get srvBringIn => 'Premjesti ih u nju i podijeli';
+  @override
+  String get srvShareWithout => 'Podijeli bez njih';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder“ je dijeljena: svi u njoj vidjet će ono što tamo premjestite.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder“ je dijeljena: ono što iz nje premjestite nestaje kod onih s '
+      'kojima je dijelite.';
   // End of the sync server.
 }

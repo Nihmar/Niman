@@ -9217,5 +9217,20 @@ final class EstonianStrings extends Strings {
   @override
   String get sealCopied =>
       'See on loetav koopia: selles tehtud muudatused ei jõua kogusse tagasi.';
+  @override
+  String srvOutside(String files) =>
+      'Selle märkmed näitavad faile, mida selles pole: $files. Need, kellega '
+      'seda jagad, neid ei näeks.';
+  @override
+  String get srvBringIn => 'Teisalda need sinna ja jaga';
+  @override
+  String get srvShareWithout => 'Jaga ilma nendeta';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder“ on jagatud: kõik selles olijad näevad, mida sinna teisaldad.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder“ on jagatud: see, mille sealt välja teisaldad, kaob neil, '
+      'kellega seda jagad.';
   // End of the sync server.
 }

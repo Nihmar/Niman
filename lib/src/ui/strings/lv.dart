@@ -9293,5 +9293,20 @@ final class LatvianStrings extends Strings {
   @override
   String get sealCopied =>
       'Šī ir lasāma kopija: tas, ko tajā maināt, bibliotēkā neatgriežas.';
+  @override
+  String srvOutside(String files) =>
+      'Tās piezīmes rāda failus, kuru tajā nav: $files. Tie, ar kuriem to '
+      'kopīgojat, tos neredzētu.';
+  @override
+  String get srvBringIn => 'Pārvietot tos uz to un kopīgot';
+  @override
+  String get srvShareWithout => 'Kopīgot bez tiem';
+  @override
+  String srvMoveIn(String folder) =>
+      '“$folder” ir kopīgota: visi, kas tajā ir, redzēs, ko tur pārvietojat.';
+  @override
+  String srvMoveOut(String folder) =>
+      '“$folder” ir kopīgota: tas, ko no tās izņemat, pazūd tiem, ar kuriem '
+      'to kopīgojat.';
   // End of the sync server.
 }

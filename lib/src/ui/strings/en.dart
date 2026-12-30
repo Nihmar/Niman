@@ -9217,5 +9217,20 @@ final class EnglishStrings extends Strings {
   String get sealCopied =>
       'This is a readable copy: what you change in it does not come back to '
       'the library.';
+  @override
+  String srvOutside(String files) =>
+      'Its notes show files that are not in it: $files. Those you share it '
+      'with would not see them.';
+  @override
+  String get srvBringIn => 'Move them into it and share';
+  @override
+  String get srvShareWithout => 'Share without them';
+  @override
+  String srvMoveIn(String folder) =>
+      '“$folder” is shared: everyone in it will see what you move there.';
+  @override
+  String srvMoveOut(String folder) =>
+      '“$folder” is shared: what you move out of it disappears for those you '
+      'share it with.';
   // End of the sync server.
 }

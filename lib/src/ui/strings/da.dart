@@ -9283,5 +9283,20 @@ final class DanishStrings extends Strings {
   String get sealCopied =>
       'Dette er en læsbar kopi: Det, du ændrer i den, kommer ikke tilbage til '
       'biblioteket.';
+  @override
+  String srvOutside(String files) =>
+      'Dens noter viser filer, der ikke er i den: $files. Dem, du deler den '
+      'med, ville ikke se dem.';
+  @override
+  String get srvBringIn => 'Flyt dem ind i den, og del';
+  @override
+  String get srvShareWithout => 'Del uden dem';
+  @override
+  String srvMoveIn(String folder) =>
+      '“$folder” er delt: alle i den vil se det, du flytter dertil.';
+  @override
+  String srvMoveOut(String folder) =>
+      '“$folder” er delt: det, du flytter ud af den, forsvinder for dem, du '
+      'deler den med.';
   // End of the sync server.
 }

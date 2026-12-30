@@ -4452,5 +4452,10 @@ final class AppStrings {
   static String get sealReminder => _s.sealReminder;
   static String get sealReminderAbout => _s.sealReminderAbout;
   static String get sealCopied => _s.sealCopied;
+  static String srvOutside(String files) => _s.srvOutside(files);
+  static String get srvBringIn => _s.srvBringIn;
+  static String get srvShareWithout => _s.srvShareWithout;
+  static String srvMoveIn(String folder) => _s.srvMoveIn(folder);
+  static String srvMoveOut(String folder) => _s.srvMoveOut(folder);
   // End of the sync server.
 }

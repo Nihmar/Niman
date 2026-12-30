@@ -12,7 +12,9 @@ import 'package:niman/src/sync/server/server_sync.dart';
 import 'package:niman/src/sync/server/server_url.dart';
 import 'package:niman/src/sync/sync_status.dart';
 import 'package:niman/src/ui/history/note_history_screen.dart';
+import 'package:niman/src/ui/shell_share_moves.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/sync/server/server_dialogs.dart';
 import 'package:niman/src/ui/sync/server/server_overview.dart';
 import 'package:niman/src/ui/sync/sync_settings_screen.dart';
 import 'package:path/path.dart' as p;
@@ -255,6 +257,81 @@ void main() {
     await drive(tester, SyncServerDevice.until(copy.existsSync));
     expect(copy.readAsStringSync(), 'gone\n');
     await waitFor(tester, find.byKey(const Key('server-plain')));
+
+    await tester.pumpWidget(const SizedBox());
+    device.client.close();
+    await drive(tester, device.close());
+    await tester.runAsync(rig.close);
+  }, skip: SyncServerRig.skip != null);
+
+  testWidgets('a move that others will see is asked about', (tester) async {
+    late SyncServerRig rig;
+    late SyncServerDevice device;
+    await tester.runAsync(() async {
+      rig = await SyncServerRig.start();
+      device = await SyncServerDevice.create('moves');
+      final account = await const ServerEntry(label: 'test')
+          .setup(rig.url, code: rig.code, name: 'Ada');
+      device.account = account;
+      final space = await device.client.createSpace('Notes');
+      await device.connect(account, space);
+      device
+        ..write('Plan/a.md', 'one\n')
+        ..write('b.md', 'two\n');
+      await device.sync();
+      final service = await device.start();
+      await SyncServerDevice.until(() => service.server.connected);
+      await service.server.shareFolder('Plan');
+      await device.engine.idle;
+      service.scheduler.dispose();
+    });
+    final server = device.service!.server;
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+    final context = tester.element(find.byType(Scaffold));
+    bool? answer;
+    void ask(List<String> paths, String folder) {
+      answer = null;
+      unawaited(
+        confirmSharedMove(
+          context,
+          server,
+          paths,
+          folder,
+        ).then((yes) => answer = yes),
+      );
+    }
+
+    ask(['b.md'], 'Plan');
+    await waitFor(tester, find.text(AppStrings.srvMoveIn('Plan')));
+    expect(answer, isNull);
+    await tap(tester, 'server-confirm');
+    await drive(tester, SyncServerDevice.until(() => answer != null));
+    expect(answer, isTrue);
+
+    ask(['Plan/a.md'], '');
+    await waitFor(tester, find.text(AppStrings.srvMoveOut('Plan')));
+    await tester.tap(find.text(AppStrings.actionCancel));
+    await drive(tester, SyncServerDevice.until(() => answer != null));
+    expect(answer, isFalse);
+
+    // Nobody else would notice: nothing is asked.
+    ask(['b.md'], 'Free');
+    await drive(tester, SyncServerDevice.until(() => answer != null));
+    expect(answer, isTrue);
+
+    bool? bring;
+    unawaited(
+      askOutsideFiles(
+        context,
+        title: 'Plan',
+        files: ['img/sea.png'],
+        canMove: true,
+      ).then((yes) => bring = yes),
+    );
+    await waitFor(tester, find.textContaining('sea.png'));
+    await tap(tester, 'server-outside-bring');
+    await tester.pump(const Duration(seconds: 1));
+    expect(bring, isTrue);
 
     await tester.pumpWidget(const SizedBox());
     device.client.close();

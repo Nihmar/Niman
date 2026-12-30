@@ -9447,5 +9447,20 @@ final class BelarusianStrings extends Strings {
   @override
   String get sealCopied =>
       'Гэта чытэльная копія: змены ў ёй не вяртаюцца ў бібліятэку.';
+  @override
+  String srvOutside(String files) =>
+      'Яе нататкі паказваюць файлы, якіх у ёй няма: $files. Тыя, з кім вы ёй '
+      'дзеліцеся, іх не ўбачаць.';
+  @override
+  String get srvBringIn => 'Перамясціць іх у яе і падзяліцца';
+  @override
+  String get srvShareWithout => 'Падзяліцца без іх';
+  @override
+  String srvMoveIn(String folder) =>
+      '«$folder» — агульная: усе ў ёй убачаць тое, што вы туды перамесціце.';
+  @override
+  String srvMoveOut(String folder) =>
+      '«$folder» — агульная: тое, што вы з яе забераце, знікне ў тых, з кім '
+      'вы ёй дзеліцеся.';
   // End of the sync server.
 }

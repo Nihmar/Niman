@@ -9459,5 +9459,20 @@ final class CatalanStrings extends Strings {
   @override
   String get sealCopied =>
       'Això és una còpia llegible: el que hi canviïs no torna a la biblioteca.';
+  @override
+  String srvOutside(String files) =>
+      'Les seves notes mostren fitxers que no hi són: $files. Les persones '
+      'amb qui la comparteixis no els veurien.';
+  @override
+  String get srvBringIn => 'Mou-los-hi i comparteix';
+  @override
+  String get srvShareWithout => 'Comparteix sense ells';
+  @override
+  String srvMoveIn(String folder) =>
+      '«$folder» està compartida: tothom qui hi és veurà el que hi moguis.';
+  @override
+  String srvMoveOut(String folder) =>
+      '«$folder» està compartida: el que en treguis desapareix per a les '
+      'persones amb qui la comparteixes.';
   // End of the sync server.
 }

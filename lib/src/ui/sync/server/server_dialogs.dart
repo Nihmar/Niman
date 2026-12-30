@@ -215,3 +215,47 @@ Future<bool> confirmServerChange(
   );
   return yes ?? false;
 }
+
+/// Asks what to do with [files], which the notes of a folder to be shared show
+/// and which are not in it: true to move them into it, where [canMove]; false
+/// to share without them; null not to share.
+Future<bool?> askOutsideFiles(
+  BuildContext context, {
+  required String title,
+  required List<String> files,
+  required bool canMove,
+}) {
+  final names = [
+    for (final file in files.take(5)) file.split('/').last,
+    if (files.length > 5) '…',
+  ].join(', ');
+  return showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      key: const Key('server-outside-dialog'),
+      title: Text(title),
+      scrollable: true,
+      content: Text(
+        '${AppStrings.srvShareFolderBody}\n\n'
+        '${AppStrings.srvOutside(names)}',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(AppStrings.actionCancel),
+        ),
+        TextButton(
+          key: const Key('server-outside-without'),
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(AppStrings.srvShareWithout),
+        ),
+        if (canMove)
+          TextButton(
+            key: const Key('server-outside-bring'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(AppStrings.srvBringIn),
+          ),
+      ],
+    ),
+  );
+}

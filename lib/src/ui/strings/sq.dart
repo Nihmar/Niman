@@ -9384,5 +9384,21 @@ final class AlbanianStrings extends Strings {
   String get sealCopied =>
       'Kjo është një kopje e lexueshme: ajo që ndryshon në të nuk kthehet në '
       'bibliotekë.';
+  @override
+  String srvOutside(String files) =>
+      'Shënimet e saj tregojnë skedarë që nuk janë në të: $files. Ata me të '
+      'cilët e ndani nuk do t’i shihnin.';
+  @override
+  String get srvBringIn => 'Zhvendosi në të dhe ndaje';
+  @override
+  String get srvShareWithout => 'Ndaje pa to';
+  @override
+  String srvMoveIn(String folder) =>
+      '“$folder” është e ndarë: të gjithë në të do të shohin atë që '
+      'zhvendosni atje.';
+  @override
+  String srvMoveOut(String folder) =>
+      '“$folder” është e ndarë: ajo që nxirrni prej saj zhduket për ata me të '
+      'cilët e ndani.';
   // End of the sync server.
 }

@@ -9492,5 +9492,21 @@ final class PolishStrings extends Strings {
   @override
   String get sealCopied =>
       'To jest czytelna kopia: zmiany w niej nie wracają do biblioteki.';
+  @override
+  String srvOutside(String files) =>
+      'Jego notatki pokazują pliki, których w nim nie ma: $files. Osoby, '
+      'którym go udostępniasz, nie widziałyby ich.';
+  @override
+  String get srvBringIn => 'Przenieś je do niego i udostępnij';
+  @override
+  String get srvShareWithout => 'Udostępnij bez nich';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder” jest udostępniony: wszyscy w nim zobaczą to, co tam '
+      'przeniesiesz.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder” jest udostępniony: to, co z niego przeniesiesz, zniknie u '
+      'osób, którym go udostępniasz.';
   // End of the sync server.
 }

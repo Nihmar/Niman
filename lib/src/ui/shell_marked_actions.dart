@@ -14,6 +14,7 @@ import 'package:niman/src/ui/shell_marked_batch.dart';
 import 'package:niman/src/ui/shell_marked_entries.dart';
 import 'package:niman/src/ui/shell_marked_rename.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
+import 'package:niman/src/ui/shell_share_moves.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_drag.dart';
 import 'package:niman/src/ui/tree_marks.dart';
@@ -162,6 +163,9 @@ final class ShellMarkedActions {
     String folder,
   ) async {
     final outermost = treeOutermost(paths);
+    final server = rows.controller.sync?.server;
+    if (!await confirmSharedMove(context, server, outermost, folder)) return;
+    if (!context.mounted) return;
     // One row is the row's own move, as ever: no report, and its guard's
     // message when it fails.
     if (outermost.length < 2) {

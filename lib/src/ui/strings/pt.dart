@@ -9403,5 +9403,21 @@ final class PortugueseStrings extends Strings {
   String get sealCopied =>
       'Esta é uma cópia legível: o que você alterar nela não volta para a '
       'biblioteca.';
+  @override
+  String srvOutside(String files) =>
+      'As notas dela mostram arquivos que não estão nela: $files. As pessoas '
+      'com quem você a compartilha não os veriam.';
+  @override
+  String get srvBringIn => 'Movê-los para ela e compartilhar';
+  @override
+  String get srvShareWithout => 'Compartilhar sem eles';
+  @override
+  String srvMoveIn(String folder) =>
+      '“$folder” está compartilhada: todos os que estão nela verão o que você '
+      'mover para lá.';
+  @override
+  String srvMoveOut(String folder) =>
+      '“$folder” está compartilhada: o que você tirar dela desaparece para as '
+      'pessoas com quem você a compartilha.';
   // End of the sync server.
 }

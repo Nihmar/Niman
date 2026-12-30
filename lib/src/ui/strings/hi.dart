@@ -9209,5 +9209,20 @@ final class HindiStrings extends Strings {
   String get sealCopied =>
       'यह पढ़ने योग्य प्रति है: इसमें किया गया बदलाव लाइब्रेरी में वापस नहीं '
       'आता।';
+  @override
+  String srvOutside(String files) =>
+      'इसके नोट ऐसी फ़ाइलें दिखाते हैं जो इसमें नहीं हैं: $files। जिनके साथ '
+      'आप इसे साझा करेंगे, वे उन्हें नहीं देख पाएँगे।';
+  @override
+  String get srvBringIn => 'उन्हें इसमें ले जाएँ और साझा करें';
+  @override
+  String get srvShareWithout => 'उनके बिना साझा करें';
+  @override
+  String srvMoveIn(String folder) =>
+      '“$folder” साझा है: इसमें शामिल सभी लोग वह देखेंगे जो आप वहाँ ले जाएँगे।';
+  @override
+  String srvMoveOut(String folder) =>
+      '“$folder” साझा है: जो आप इससे बाहर ले जाएँगे, वह उन लोगों के लिए गायब '
+      'हो जाएगा जिनके साथ आप इसे साझा करते हैं।';
   // End of the sync server.
 }

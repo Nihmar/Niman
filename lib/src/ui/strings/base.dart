@@ -4805,5 +4805,10 @@ abstract base class Strings {
   String get sealReminder;
   String get sealReminderAbout;
   String get sealCopied;
+  String srvOutside(String files);
+  String get srvBringIn;
+  String get srvShareWithout;
+  String srvMoveIn(String folder);
+  String srvMoveOut(String folder);
   // End of the sync server.
 }

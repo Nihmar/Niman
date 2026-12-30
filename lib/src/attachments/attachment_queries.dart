@@ -191,6 +191,24 @@ final class AttachmentQueries {
     return [for (final row in rows) row.read<String>('path')];
   }
 
+  /// The files the notes in [folder] use that are not in it, by path.
+  Future<List<String>> usedFromOutside(String folder) async {
+    // Between these two is all that is in the folder: '0' comes after '/'.
+    final within = [Variable('$folder/'), Variable('${folder}0')];
+    final rows = await _db
+        .customSelect(
+          'SELECT DISTINCT f.path FROM notes AS n '
+          'CROSS JOIN note_links AS l ON l.from_note = n.id '
+          'CROSS JOIN $attachmentsTable AS a ON a.id = l.to_note '
+          'CROSS JOIN notes AS f ON f.id = a.id '
+          'WHERE n.path > ? AND n.path < ? '
+          'AND NOT (f.path > ? AND f.path < ?) ORDER BY f.path',
+          variables: [...within, ...within],
+        )
+        .get();
+    return [for (final row in rows) row.read<String>('path')];
+  }
+
   static Attachment _attachment(QueryRow row) => Attachment(
     id: row.read<int>('id'),
     path: row.read<String>('path'),

@@ -9379,5 +9379,20 @@ final class SlovakStrings extends Strings {
   @override
   String get sealCopied =>
       'Toto je čitateľná kópia: čo v nej zmeníte, sa do knižnice nevráti.';
+  @override
+  String srvOutside(String files) =>
+      'Jeho poznámky zobrazujú súbory, ktoré v ňom nie sú: $files. Ľudia, s '
+      'ktorými ho zdieľate, by ich nevideli.';
+  @override
+  String get srvBringIn => 'Presunúť ich doň a zdieľať';
+  @override
+  String get srvShareWithout => 'Zdieľať bez nich';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder“ je zdieľaný: všetci v ňom uvidia, čo tam presuniete.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder“ je zdieľaný: čo z neho presuniete preč, zmizne ľuďom, s '
+      'ktorými ho zdieľate.';
   // End of the sync server.
 }

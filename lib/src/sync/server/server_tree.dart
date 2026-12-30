@@ -91,11 +91,15 @@ final class ServerTree {
     if (_files[path] case (:final space, :final head)) {
       return (space: space, inner: head.content.path);
     }
+    ({ServerSpace space, String inner})? found;
     for (final (:space, :at) in mounts.values) {
       final mount = at.mount!;
       if (mount.note == null) {
-        if (path.startsWith('${at.path}/')) {
-          return (space: space, inner: path.substring(at.path.length + 1));
+        // The nearest: another program may have put one inside another.
+        final inner = path.length - at.path.length - 1;
+        if (path.startsWith('${at.path}/') &&
+            inner < (found?.inner.length ?? path.length)) {
+          found = (space: space, inner: path.substring(at.path.length + 1));
         }
       } else if (path == at.path) {
         return (space: space, inner: mount.note!);
@@ -105,7 +109,7 @@ final class ServerTree {
         }
       }
     }
-    return (space: root, inner: path);
+    return found ?? (space: root, inner: path);
   }
 
   /// Whether the file at [path], or one put there, may be changed.

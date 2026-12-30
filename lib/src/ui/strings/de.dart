@@ -9536,5 +9536,20 @@ final class GermanStrings extends Strings {
   String get sealCopied =>
       'Das ist eine lesbare Kopie: Was du darin änderst, kommt nicht in die '
       'Bibliothek zurück.';
+  @override
+  String srvOutside(String files) =>
+      'Seine Notizen zeigen Dateien, die nicht darin sind: $files. Wer den '
+      'Ordner geteilt bekommt, würde sie nicht sehen.';
+  @override
+  String get srvBringIn => 'Hineinverschieben und teilen';
+  @override
+  String get srvShareWithout => 'Ohne sie teilen';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder“ ist geteilt: Alle darin sehen, was du dorthin verschiebst.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder“ ist geteilt: Was du herausnimmst, verschwindet bei denen, '
+      'mit denen du ihn teilst.';
   // End of the sync server.
 }

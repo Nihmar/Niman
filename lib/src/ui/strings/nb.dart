@@ -9304,5 +9304,20 @@ final class NorwegianStrings extends Strings {
   String get sealCopied =>
       'Dette er en lesbar kopi: Det du endrer i den, kommer ikke tilbake til '
       'biblioteket.';
+  @override
+  String srvOutside(String files) =>
+      'Notatene i den viser filer som ikke er i den: $files. De du deler den '
+      'med, ville ikke sett dem.';
+  @override
+  String get srvBringIn => 'Flytt dem inn i den og del';
+  @override
+  String get srvShareWithout => 'Del uten dem';
+  @override
+  String srvMoveIn(String folder) =>
+      '«$folder» er delt: alle i den vil se det du flytter dit.';
+  @override
+  String srvMoveOut(String folder) =>
+      '«$folder» er delt: det du flytter ut av den, forsvinner for dem du '
+      'deler den med.';
   // End of the sync server.
 }

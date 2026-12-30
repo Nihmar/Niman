@@ -9327,5 +9327,20 @@ final class CzechStrings extends Strings {
   @override
   String get sealCopied =>
       'Toto je čitelná kopie: co v ní změníte, se do knihovny nevrátí.';
+  @override
+  String srvOutside(String files) =>
+      'Její poznámky zobrazují soubory, které v ní nejsou: $files. Lidé, se '
+      'kterými ji sdílíte, by je neviděli.';
+  @override
+  String get srvBringIn => 'Přesunout je do ní a sdílet';
+  @override
+  String get srvShareWithout => 'Sdílet bez nich';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder“ je sdílená: všichni v ní uvidí, co tam přesunete.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder“ je sdílená: co z ní přesunete pryč, zmizí lidem, se kterými '
+      'ji sdílíte.';
   // End of the sync server.
 }

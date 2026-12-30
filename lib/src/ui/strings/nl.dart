@@ -9479,5 +9479,20 @@ final class DutchStrings extends Strings {
   String get sealCopied =>
       'Dit is een leesbare kopie: wat je erin wijzigt, komt niet terug in de '
       'bibliotheek.';
+  @override
+  String srvOutside(String files) =>
+      'De notities erin tonen bestanden die er niet in staan: $files. De '
+      'mensen met wie je hem deelt, zouden ze niet zien.';
+  @override
+  String get srvBringIn => 'Erin verplaatsen en delen';
+  @override
+  String get srvShareWithout => 'Delen zonder';
+  @override
+  String srvMoveIn(String folder) =>
+      '‘$folder’ is gedeeld: iedereen erin ziet wat je ernaartoe verplaatst.';
+  @override
+  String srvMoveOut(String folder) =>
+      '‘$folder’ is gedeeld: wat je eruit haalt, verdwijnt voor de mensen met '
+      'wie je hem deelt.';
   // End of the sync server.
 }

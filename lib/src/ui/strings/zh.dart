@@ -8392,5 +8392,15 @@ final class ChineseStrings extends Strings {
   String get sealReminderAbout => '打开 Niman 查看。';
   @override
   String get sealCopied => '这是可读副本：在其中所做的更改不会回到文库。';
+  @override
+  String srvOutside(String files) => '其中的笔记显示了不在此文件夹内的文件：$files。与你共享的人将看不到它们。';
+  @override
+  String get srvBringIn => '移入其中并共享';
+  @override
+  String get srvShareWithout => '不带它们共享';
+  @override
+  String srvMoveIn(String folder) => '“$folder”是共享的：其中的所有人都会看到你移入的内容。';
+  @override
+  String srvMoveOut(String folder) => '“$folder”是共享的：你移出的内容会从共享对象那里消失。';
   // End of the sync server.
 }

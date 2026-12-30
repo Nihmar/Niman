@@ -9381,5 +9381,20 @@ final class SwedishStrings extends Strings {
   String get sealCopied =>
       'Det här är en läsbar kopia: det du ändrar i den kommer inte tillbaka '
       'till biblioteket.';
+  @override
+  String srvOutside(String files) =>
+      'Dess anteckningar visar filer som inte finns i den: $files. De du '
+      'delar den med skulle inte se dem.';
+  @override
+  String get srvBringIn => 'Flytta in dem och dela';
+  @override
+  String get srvShareWithout => 'Dela utan dem';
+  @override
+  String srvMoveIn(String folder) =>
+      '”$folder” är delad: alla i den ser det du flyttar dit.';
+  @override
+  String srvMoveOut(String folder) =>
+      '”$folder” är delad: det du flyttar ut ur den försvinner för dem du '
+      'delar den med.';
   // End of the sync server.
 }

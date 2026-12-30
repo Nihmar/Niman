@@ -9358,5 +9358,21 @@ final class HungarianStrings extends Strings {
   String get sealCopied =>
       'Ez egy olvasható másolat: amit benne módosítasz, nem kerül vissza a '
       'könyvtárba.';
+  @override
+  String srvOutside(String files) =>
+      'A jegyzetei olyan fájlokat mutatnak, amelyek nincsenek benne: $files. '
+      'Akikkel megosztod, nem látnák őket.';
+  @override
+  String get srvBringIn => 'Áthelyezés ebbe és megosztás';
+  @override
+  String get srvShareWithout => 'Megosztás nélkülük';
+  @override
+  String srvMoveIn(String folder) =>
+      'A(z) „$folder” meg van osztva: mindenki, aki benne van, látni fogja, '
+      'amit ide áthelyezel.';
+  @override
+  String srvMoveOut(String folder) =>
+      'A(z) „$folder” meg van osztva: amit kiveszel belőle, eltűnik azoknál, '
+      'akikkel megosztod.';
   // End of the sync server.
 }

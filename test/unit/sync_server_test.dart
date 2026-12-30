@@ -6,6 +6,9 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/attachments/attachment_queries.dart';
+import 'package:niman/src/db/attachments_table.dart';
+import 'package:niman/src/sync/server/outside_files.dart';
 import 'package:niman/src/sync/server/server_certificates.dart';
 import 'package:niman/src/sync/server/server_connection.dart';
 import 'package:niman/src/sync/server/server_entry.dart';
@@ -355,6 +358,104 @@ void main() {
       expect(await a.connection.mounts(), isEmpty);
       expect((await bob.sync()).aborted, isNotNull);
       expect(bob.files, hasLength(3));
+    });
+
+    test('a move across the edge of a share is told apart', () async {
+      final (a, _) = await first();
+      for (final path in [
+        'Work/Plan/a.md',
+        'Work/private.md',
+        'Other/b.md',
+        'Free/c.md',
+        'Free/shown.md',
+      ]) {
+        a.write(path, 'one\n');
+      }
+      await a.sync();
+      final service = await a.start();
+      final server = service.server;
+      await SyncServerDevice.until(() => server.connected);
+      await server.shareFolder('Work/Plan');
+      await server.shareFolder('Other');
+      await server.shareNote('Free/shown.md', const []);
+      Future<(String, String?, bool)> move(
+        List<String> paths,
+        String to,
+      ) async {
+        final (:outOf, :into, :nested) = await server.crossingOf(paths, to);
+        return (outOf.join(' '), into, nested);
+      }
+
+      expect(await move(['Work/private.md'], 'Work/Plan'), (
+        '',
+        'Work/Plan',
+        false,
+      ));
+      expect(await move(['Work/Plan/a.md'], ''), ('Work/Plan', null, false));
+      expect(await move(['Work/Plan/a.md', 'Free/c.md'], 'Other/deep'), (
+        'Work/Plan',
+        'Other',
+        false,
+      ));
+      // Within one, or where nothing is shared, or what is shared itself.
+      expect(await move(['Work/Plan/a.md'], 'Work/Plan/deep'), (
+        '',
+        null,
+        false,
+      ));
+      expect(await move(['Free/c.md'], 'Work'), ('', null, false));
+      expect(await move(['Work/Plan'], 'Free'), ('', null, false));
+      expect(await move(['Free/shown.md'], 'Work'), ('', null, false));
+      // One share would be in another.
+      for (final path in ['Work/Plan', 'Work', 'Free/shown.md', 'Free']) {
+        expect((await move([path], 'Other')).$3, isTrue, reason: path);
+      }
+
+      // Put there all the same, it stays a share of its own.
+      await a.ops.move('Work/Plan', 'Other');
+      await a.sync();
+      a.write('Other/Plan/new.md', 'new\n');
+      await a.sync();
+      expect((await a.sync()).summary(), 'nothing to do');
+      final places = {
+        for (final path in ['Other/Plan/new.md', 'Other/Plan/a.md'])
+          (await a.connection.locate(path)).space,
+      };
+      expect(places, hasLength(1));
+      expect(
+        places,
+        isNot(contains((await a.connection.locate('Other/b.md')).space)),
+      );
+    });
+
+    test('a folder is given the pictures its notes show', () async {
+      final (a, _) = await first();
+      a
+        ..write('Trip/a.md', '![](../img/sea.png)\n![[in.png]]\n')
+        ..write('Trip/in.png', 'in')
+        ..write('img/sea.png', 'sea')
+        ..write('img/other.png', 'other')
+        ..write('Trips.md', '![](img/sea.png) ![](img/other.png)\n');
+      await a.sync();
+      await a.indexer.fullScan(a.path);
+      await ensureAttachments(a.index);
+      final queries = AttachmentQueries(a.index);
+      expect(await outsideFiles(queries, 'Trip', const []), ['img/sea.png']);
+      expect(await outsideFiles(queries, 'Trip', const ['img']), isEmpty);
+
+      await bringFilesIn(a.ops, ['img/sea.png'], 'Trip', () async {});
+      expect(a.read('Trip/attachments/sea.png'), 'sea');
+      expect(a.read('Trips.md'), contains('Trip/attachments/sea.png'));
+      expect(a.read('Trip/a.md'), contains('(attachments/sea.png)'));
+      await a.ops.writer.indexed;
+      expect(await outsideFiles(queries, 'Trip', const []), isEmpty);
+      final report = await a.sync();
+      expect(report.clean, isTrue);
+      final shared = await a.client.createSpace('Trip', kind: 'folder');
+      await a.connection.shareFolder('Trip', shared);
+      final bob = await guest(a, shared, ServerRole.reader);
+      await bob.sync();
+      expect(bob.files, ['a.md', 'attachments/sea.png', 'in.png']);
     });
 
     test('those of the library are in its shared folder', () async {

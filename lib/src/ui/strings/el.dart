@@ -9623,5 +9623,21 @@ final class GreekStrings extends Strings {
   String get sealCopied =>
       'Αυτό είναι ένα αναγνώσιμο αντίγραφο: ό,τι αλλάξετε σε αυτό δεν '
       'επιστρέφει στη βιβλιοθήκη.';
+  @override
+  String srvOutside(String files) =>
+      'Οι σημειώσεις του δείχνουν αρχεία που δεν είναι μέσα του: $files. Όσοι '
+      'τον μοιράζονται δεν θα τα έβλεπαν.';
+  @override
+  String get srvBringIn => 'Μετακίνησή τους μέσα του και κοινή χρήση';
+  @override
+  String get srvShareWithout => 'Κοινή χρήση χωρίς αυτά';
+  @override
+  String srvMoveIn(String folder) =>
+      'Το «$folder» είναι κοινόχρηστο: όλοι όσοι είναι μέσα θα δουν ό,τι '
+      'μετακινήσετε εκεί.';
+  @override
+  String srvMoveOut(String folder) =>
+      'Το «$folder» είναι κοινόχρηστο: ό,τι βγάλετε από αυτό εξαφανίζεται για '
+      'όσους το μοιράζεστε.';
   // End of the sync server.
 }

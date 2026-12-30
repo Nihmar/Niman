@@ -9601,5 +9601,21 @@ final class FrenchStrings extends Strings {
   String get sealCopied =>
       'Ceci est une copie lisible : ce que vous y changez ne revient pas dans '
       'la bibliothèque.';
+  @override
+  String srvOutside(String files) =>
+      'Ses notes montrent des fichiers qui n’y sont pas : $files. Les '
+      'personnes avec qui vous le partagez ne les verraient pas.';
+  @override
+  String get srvBringIn => 'Les y déplacer et partager';
+  @override
+  String get srvShareWithout => 'Partager sans eux';
+  @override
+  String srvMoveIn(String folder) =>
+      '« $folder » est partagé : toutes les personnes qui y sont verront ce '
+      'que vous y déplacez.';
+  @override
+  String srvMoveOut(String folder) =>
+      '« $folder » est partagé : ce que vous en sortez disparaît pour les '
+      'personnes avec qui vous le partagez.';
   // End of the sync server.
 }

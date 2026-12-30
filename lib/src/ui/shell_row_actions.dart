@@ -27,6 +27,7 @@ import 'package:niman/src/ui/note_reference_copy.dart';
 import 'package:niman/src/ui/rename_check.dart';
 import 'package:niman/src/ui/seal/seal_settings.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
+import 'package:niman/src/ui/shell_share_moves.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
@@ -284,7 +285,9 @@ final class ShellRowActions {
       folders: candidates,
       ops: controller.ops!,
     );
-    if (target == null) return;
+    if (target == null || !context.mounted) return;
+    final server = controller.sync?.server;
+    if (!await confirmSharedMove(context, server, [sel], target)) return;
     await moveTo(sel, target);
   }
 

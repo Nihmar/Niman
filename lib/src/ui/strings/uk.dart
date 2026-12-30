@@ -9438,5 +9438,20 @@ final class UkrainianStrings extends Strings {
   @override
   String get sealCopied =>
       'Це читабельна копія: зміни в ній не повертаються до бібліотеки.';
+  @override
+  String srvOutside(String files) =>
+      'Її нотатки показують файли, яких у ній немає: $files. Ті, з ким ви нею '
+      'ділитеся, їх не побачать.';
+  @override
+  String get srvBringIn => 'Перемістити їх до неї й поділитися';
+  @override
+  String get srvShareWithout => 'Поділитися без них';
+  @override
+  String srvMoveIn(String folder) =>
+      '«$folder» — спільна: усі в ній побачать те, що ви туди перемістите.';
+  @override
+  String srvMoveOut(String folder) =>
+      '«$folder» — спільна: те, що ви з неї заберете, зникне в тих, з ким ви '
+      'нею ділитеся.';
   // End of the sync server.
 }

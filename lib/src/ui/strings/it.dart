@@ -9424,5 +9424,20 @@ final class ItalianStrings extends Strings {
   String get sealCopied =>
       'Questa è una copia leggibile: quello che vi cambi non torna nella '
       'libreria.';
+  @override
+  String srvOutside(String files) =>
+      'Le sue note mostrano file che non sono al suo interno: $files. Chi la '
+      'riceve non li vedrebbe.';
+  @override
+  String get srvBringIn => 'Spostali dentro e condividi';
+  @override
+  String get srvShareWithout => 'Condividi senza';
+  @override
+  String srvMoveIn(String folder) =>
+      '“$folder” è condivisa: chi ne fa parte vedrà ciò che vi sposti.';
+  @override
+  String srvMoveOut(String folder) =>
+      '“$folder” è condivisa: ciò che togli da qui sparisce per le persone '
+      'con cui la condividi.';
   // End of the sync server.
 }

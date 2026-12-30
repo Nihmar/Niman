@@ -9468,6 +9468,21 @@ final class RomanianStrings extends Strings {
   String get sealCopied =>
       'Aceasta este o copie lizibilă: ce modifici în ea nu se întoarce în '
       'bibliotecă.';
+  @override
+  String srvOutside(String files) =>
+      'Notele din el arată fișiere care nu sunt în el: $files. Cei cu care îl '
+      'partajezi nu le-ar vedea.';
+  @override
+  String get srvBringIn => 'Mută-le în el și partajează';
+  @override
+  String get srvShareWithout => 'Partajează fără ele';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder” este partajat: toți cei din el vor vedea ce muți acolo.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder” este partajat: ce scoți din el dispare pentru cei cu care îl '
+      'partajezi.';
   // End of the sync server.
 }
 

@@ -9446,5 +9446,21 @@ final class BasqueStrings extends Strings {
   String get sealCopied =>
       'Hau kopia irakurgarri bat da: bertan aldatzen duzuna ez da '
       'liburutegira itzultzen.';
+  @override
+  String srvOutside(String files) =>
+      'Bertako oharrek ez dauden fitxategiak erakusten dituzte: $files. '
+      'Partekatzen duzunek ez lituzkete ikusiko.';
+  @override
+  String get srvBringIn => 'Eraman bertara eta partekatu';
+  @override
+  String get srvShareWithout => 'Partekatu horiek gabe';
+  @override
+  String srvMoveIn(String folder) =>
+      '“$folder” partekatuta dago: bertako guztiek ikusiko dute hara eramaten '
+      'duzuna.';
+  @override
+  String srvMoveOut(String folder) =>
+      '“$folder” partekatuta dago: hortik ateratzen duzuna desagertu egiten '
+      'da partekatzen duzunentzat.';
   // End of the sync server.
 }

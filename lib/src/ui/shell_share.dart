@@ -6,11 +6,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/settings/library_settings.dart' show LinkUpdate;
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/export/note_html.dart';
 import 'package:niman/src/export/note_html_source.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/embed_path.dart';
+import 'package:niman/src/sync/server/outside_files.dart';
 import 'package:niman/src/sync/server/server_certificates.dart';
 import 'package:niman/src/sync/server/server_sync.dart';
 import 'package:niman/src/ui/floating_window.dart';
@@ -51,16 +53,40 @@ final class ShellShare {
       var space = await server.sharedAt(note.path);
       if (!context.mounted) return;
       if (space == null) {
-        final yes = await confirmServerChange(
-          context,
-          title: AppStrings.srvShareTitle(note.name),
-          body: note.isDir
-              ? AppStrings.srvShareFolderBody
-              : AppStrings.srvShareNoteBody,
-          action: AppStrings.srvShare,
-        );
-        if (!yes) return;
-        await saveOpen();
+        final title = AppStrings.srvShareTitle(note.name);
+        final outside = note.isDir
+            ? await _outside(server, note.path)
+            : const <String>[];
+        if (!context.mounted) return;
+        if (outside.isEmpty) {
+          final yes = await confirmServerChange(
+            context,
+            title: title,
+            body: note.isDir
+                ? AppStrings.srvShareFolderBody
+                : AppStrings.srvShareNoteBody,
+            action: AppStrings.srvShare,
+          );
+          if (!yes) return;
+          await saveOpen();
+        } else {
+          // Moved, they would be lost to the notes whose links stay as they
+          // are.
+          final canMove =
+              await controller.librarySettings.linkUpdate != LinkUpdate.never;
+          if (!context.mounted) return;
+          final bring = await askOutsideFiles(
+            context,
+            title: title,
+            files: outside,
+            canMove: canMove,
+          );
+          if (bring == null) return;
+          await saveOpen();
+          if (bring) {
+            await bringFilesIn(controller.ops!, outside, note.path, saveOpen);
+          }
+        }
         await server.settle();
         space = note.isDir
             ? await server.shareFolder(note.path)
@@ -71,6 +97,18 @@ final class ShellShare {
     } on Object catch (e) {
       if (context.mounted) showServerError(context, e);
     }
+  }
+
+  Future<List<String>> _outside(ServerSync server, String folder) async {
+    final attachments = controller.librarySettings.attachments;
+    if (attachments == null) return const [];
+    await attachments.ready();
+    final mounts = await server.connection?.mounts();
+    return await outsideFiles(attachments.queries, folder, [
+      if (mounts != null)
+        for (final mount in mounts)
+          if (!mount.note) mount.path,
+    ]);
   }
 
   static Future<void> _people(

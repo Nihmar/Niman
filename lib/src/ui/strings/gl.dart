@@ -9389,5 +9389,21 @@ final class GalicianStrings extends Strings {
   @override
   String get sealCopied =>
       'Esta é unha copia lexible: o que cambies nela non volve á biblioteca.';
+  @override
+  String srvOutside(String files) =>
+      'As súas notas amosan ficheiros que non están nel: $files. As persoas '
+      'coas que o compartas non os verían.';
+  @override
+  String get srvBringIn => 'Movelos a el e compartir';
+  @override
+  String get srvShareWithout => 'Compartir sen eles';
+  @override
+  String srvMoveIn(String folder) =>
+      '«$folder» está compartido: todos os que están nel verán o que movas '
+      'alí.';
+  @override
+  String srvMoveOut(String folder) =>
+      '«$folder» está compartido: o que saques del desaparece para as persoas '
+      'coas que o compartes.';
   // End of the sync server.
 }

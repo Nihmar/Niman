@@ -9345,5 +9345,20 @@ final class IcelandicStrings extends Strings {
   String get sealCopied =>
       'Þetta er læsilegt afrit: það sem þú breytir í því skilar sér ekki í '
       'bókasafnið.';
+  @override
+  String srvOutside(String files) =>
+      'Glósurnar í henni sýna skrár sem eru ekki í henni: $files. Þeir sem þú '
+      'deilir henni með sæju þær ekki.';
+  @override
+  String get srvBringIn => 'Færa þær í hana og deila';
+  @override
+  String get srvShareWithout => 'Deila án þeirra';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder“ er deilt: allir í henni sjá það sem þú færir þangað.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder“ er deilt: það sem þú færir úr henni hverfur hjá þeim sem þú '
+      'deilir henni með.';
   // End of the sync server.
 }

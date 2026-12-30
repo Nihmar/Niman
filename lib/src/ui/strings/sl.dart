@@ -9381,5 +9381,20 @@ final class SlovenianStrings extends Strings {
   @override
   String get sealCopied =>
       'To je berljiva kopija: kar v njej spremenite, se ne vrne v knjižnico.';
+  @override
+  String srvOutside(String files) =>
+      'Njeni zapiski prikazujejo datoteke, ki jih v njej ni: $files. Tisti, s '
+      'katerimi jo delite, jih ne bi videli.';
+  @override
+  String get srvBringIn => 'Premakni jih vanjo in deli';
+  @override
+  String get srvShareWithout => 'Deli brez njih';
+  @override
+  String srvMoveIn(String folder) =>
+      '»$folder« je v skupni rabi: vsi v njej bodo videli, kar premaknete tja.';
+  @override
+  String srvMoveOut(String folder) =>
+      '»$folder« je v skupni rabi: kar premaknete iz nje, izgine za tiste, s '
+      'katerimi jo delite.';
   // End of the sync server.
 }

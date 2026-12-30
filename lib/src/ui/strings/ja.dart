@@ -8550,5 +8550,18 @@ final class JapaneseStrings extends Strings {
   String get sealReminderAbout => 'Niman を開いて確認してください。';
   @override
   String get sealCopied => 'これは読めるコピーです。ここで変更した内容はライブラリに戻りません。';
+  @override
+  String srvOutside(String files) =>
+      'この中のノートは、ここにないファイルを表示しています：$files。共有相手にはそれらが見えません。';
+  @override
+  String get srvBringIn => 'この中に移動して共有';
+  @override
+  String get srvShareWithout => 'それらなしで共有';
+  @override
+  String srvMoveIn(String folder) =>
+      '「$folder」は共有されています。ここに移動したものは、参加している全員に表示されます。';
+  @override
+  String srvMoveOut(String folder) =>
+      '「$folder」は共有されています。ここから移動したものは、共有相手の側では消えます。';
   // End of the sync server.
 }

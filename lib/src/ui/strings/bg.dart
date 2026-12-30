@@ -9358,5 +9358,21 @@ final class BulgarianStrings extends Strings {
   @override
   String get sealCopied =>
       'Това е четимо копие: промените в него не се връщат в библиотеката.';
+  @override
+  String srvOutside(String files) =>
+      'Бележките в нея показват файлове, които не са в нея: $files. Хората, с '
+      'които я споделяте, няма да ги виждат.';
+  @override
+  String get srvBringIn => 'Преместване в нея и споделяне';
+  @override
+  String get srvShareWithout => 'Споделяне без тях';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder“ е споделена: всички в нея ще виждат това, което преместите '
+      'там.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder“ е споделена: това, което извадите от нея, изчезва за хората, '
+      'с които я споделяте.';
   // End of the sync server.
 }

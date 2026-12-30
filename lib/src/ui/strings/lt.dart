@@ -9446,5 +9446,20 @@ final class LithuanianStrings extends Strings {
   @override
   String get sealCopied =>
       'Tai skaitoma kopija: ką joje pakeisite, į biblioteką negrįš.';
+  @override
+  String srvOutside(String files) =>
+      'Jo užrašai rodo failus, kurių jame nėra: $files. Tie, su kuriais juo '
+      'dalijatės, jų nematytų.';
+  @override
+  String get srvBringIn => 'Perkelti juos į jį ir bendrinti';
+  @override
+  String get srvShareWithout => 'Bendrinti be jų';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder“ yra bendrinamas: visi jame esantys matys, ką ten perkelsite.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder“ yra bendrinamas: tai, ką iš jo iškelsite, dings tiems, su '
+      'kuriais juo dalijatės.';
   // End of the sync server.
 }

@@ -9393,5 +9393,21 @@ final class MacedonianStrings extends Strings {
   String get sealCopied =>
       'Ова е читлива копија: она што ќе го смените во неа не се враќа во '
       'библиотеката.';
+  @override
+  String srvOutside(String files) =>
+      'Нејзините белешки покажуваат датотеки што не се во неа: $files. Оние '
+      'со кои ја споделувате нема да ги гледаат.';
+  @override
+  String get srvBringIn => 'Премести ги во неа и сподели';
+  @override
+  String get srvShareWithout => 'Сподели без нив';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder“ е споделена: сите во неа ќе го видат она што ќе го '
+      'преместите таму.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder“ е споделена: она што ќе го извадите од неа исчезнува за оние '
+      'со кои ја споделувате.';
   // End of the sync server.
 }

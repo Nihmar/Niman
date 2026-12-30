@@ -9381,5 +9381,20 @@ final class SerbianStrings extends Strings {
   String get sealCopied =>
       'Ово је читљива копија: оно што у њој промените не враћа се у '
       'библиотеку.';
+  @override
+  String srvOutside(String files) =>
+      'Њене белешке приказују датотеке које нису у њој: $files. Они са којима '
+      'је делите не би их видели.';
+  @override
+  String get srvBringIn => 'Премести их у њу и подели';
+  @override
+  String get srvShareWithout => 'Подели без њих';
+  @override
+  String srvMoveIn(String folder) =>
+      '„$folder“ је дељена: сви у њој видеће оно што тамо преместите.';
+  @override
+  String srvMoveOut(String folder) =>
+      '„$folder“ је дељена: оно што из ње извадите нестаје код оних са којима '
+      'је делите.';
   // End of the sync server.
 }

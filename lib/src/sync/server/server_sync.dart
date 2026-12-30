@@ -19,6 +19,11 @@ import 'package:niman/src/sync/server/server_url.dart';
 import 'package:niman/src/sync/sync_test_outcome.dart';
 import 'package:niman/src/sync/sync_test_result.dart';
 
+/// What a move does across the edges of the shared folders: those it takes
+/// files out of, the one it brings them into, and whether something shared
+/// would end inside something else that is.
+typedef SharedCrossing = ({Set<String> outOf, String? into, bool nested});
+
 /// What a library does with a sync server besides the sync's own runs: it
 /// gets in, hears what others change, and asks about people, devices and the
 /// past. Idle while the library's destination is of another kind.
@@ -349,6 +354,36 @@ final class ServerSync extends ChangeNotifier {
       if (mount.path == path) return mount.space;
     }
     return null;
+  }
+
+  /// What putting [paths] in [folder] (`''` for the root) does to those the
+  /// library's folders are shared with. A shared folder, and the files of a
+  /// shared note, stay shared wherever they are put.
+  Future<SharedCrossing> crossingOf(List<String> paths, String folder) async {
+    final mounts = await _open.mounts();
+    bool holds(String outer, String inner) => inner.startsWith('$outer/');
+    String? into;
+    for (final mount in mounts) {
+      if (mount.note) continue;
+      if (folder == mount.path || holds(mount.path, folder)) into = mount.path;
+    }
+    final outOf = <String>{};
+    var enters = false;
+    var nested = false;
+    for (final path in paths) {
+      final from = mounts
+          .where((mount) => !mount.note && holds(mount.path, path))
+          .firstOrNull
+          ?.path;
+      if (from == into) continue;
+      if (from != null) outOf.add(from);
+      if (into == null) continue;
+      enters = true;
+      nested =
+          nested ||
+          mounts.any((mount) => mount.path == path || holds(path, mount.path));
+    }
+    return (outOf: outOf, into: enters ? into : null, nested: nested);
   }
 
   /// Brings what is shared as [space] back into the library: its people lose

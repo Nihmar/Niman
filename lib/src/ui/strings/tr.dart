@@ -9228,5 +9228,20 @@ final class TurkishStrings extends Strings {
   String get sealCopied =>
       'Bu okunabilir bir kopyadır: içinde değiştirdikleriniz kütüphaneye geri '
       'dönmez.';
+  @override
+  String srvOutside(String files) =>
+      'İçindeki notlar, içinde olmayan dosyaları gösteriyor: $files. '
+      'Paylaştığınız kişiler bunları göremez.';
+  @override
+  String get srvBringIn => 'Onları içine taşı ve paylaş';
+  @override
+  String get srvShareWithout => 'Onlar olmadan paylaş';
+  @override
+  String srvMoveIn(String folder) =>
+      '“$folder” paylaşılıyor: içindeki herkes oraya taşıdıklarınızı görecek.';
+  @override
+  String srvMoveOut(String folder) =>
+      '“$folder” paylaşılıyor: oradan çıkardıklarınız, paylaştığınız '
+      'kişilerde kaybolur.';
   // End of the sync server.
 }
