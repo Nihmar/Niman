@@ -874,7 +874,51 @@ library.
   length or a reader who needs it bigger. Every
   choice applies at once to every book of the library, and is kept per
   library on this device, like the note text size. A fresh library reads
-  its books in Literata, in the app's colours.
+  its books in Literata, in the app's colours. The sheet leaves the book in
+  sight above it, so each change is seen as it is made, and is in four tabs:
+  - **Text**: the font, its size and its **thickness** (Literata only: the
+    others have a regular and a bold, and nothing between), and the space
+    between letters and between words;
+  - **Paragraphs**: the space between lines and between paragraphs, the
+    **indent of the first line** (not after a title, nor in lists, quotes and
+    tables, as in a printed book), **justified text** and **hyphenation**;
+  - **Page**: whether the book is a continuous scroll or
+    [**one page at a time**](#a-book-a-page-at-a-time), its margins, and the
+    width of the column of text, which follows the notes' until it is set;
+  - **Theme**: the theme, the brightness, and the time and the battery in full
+    screen.
+
+  *Reset this tab* puts a tab back as it was shipped, and leaves the others.
+- **Hyphenation** divides words at the end of a line by the rules of the
+  language the book says it is in. It is there for Albanian, Basque,
+  Belarusian, Bosnian, Bulgarian, Catalan, Croatian, Danish, Dutch, English,
+  Estonian, Finnish, French, Galician, German, Greek, Icelandic, Italian,
+  Latin, Lithuanian, Norwegian, Polish, Portuguese, Russian, Serbian, Slovak,
+  Slovenian, Spanish, Swedish, Turkish and Ukrainian; for a book in another
+  language, or that names none, the switch is off and says so. What you copy,
+  look up or annotate has no hyphens in it.
+- **One book apart from the others**: at the top of the sheet, *This book* or
+  *All books* says what a change is for. With *This book*, only what you
+  change is the book's own; the rest goes on following all the books. *Use the
+  values of all books* takes its choices away. The theme, the brightness, the
+  time and the battery are always of all the books. A book's own look stays on
+  this device — a size chosen on a phone is no size for a desktop — and follows
+  the file when it is renamed or moved in Niman. Zooming a book that has a size
+  of its own changes that size alone.
+- <a id="a-book-a-page-at-a-time"></a>**A book a page at a time**: with *One
+  page at a time* in **Aa → Page**, the book is turned instead of scrolled.
+  Turn it with a swipe, a tap on the left or the right third of the page (on a
+  desktop, a click on its margins), the mouse wheel, the arrows, the page keys
+  or the space bar; a tap in the middle is the one that shows and hides the
+  controls. No line is cut at the foot of a page, a chapter starts on a new
+  one, and a title is never left alone at the bottom. On a window or a tablet
+  wide enough, **two pages** are side by side, unless you switch that off.
+  Contents, bookmarks, links and highlights work as they do in a book that is
+  scrolled, *Find* turns to the page with the word, and a voice reading aloud
+  turns the pages as it goes. Two things differ: a selection stays within its
+  page, and there are no page numbers — how many pages a book has depends on
+  the size of the window and of the text, so the progress line goes on saying
+  how far you are.
 - **Zooming a book's text** works as it does in a note, on the same
   **Text size** the sheet sets: pinch the book with two fingers (or a
   laptop's trackpad) — spread them to zoom in, bring them together to

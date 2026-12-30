@@ -24,6 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/markdown/render/code_themes.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
+import 'package:niman/src/markdown/render/prose_setting.dart';
 
 /// How far an ordered item's number ends before the item's text, in the
 /// prose's size: the read view and `live` both set it there, and it grows
@@ -65,6 +66,7 @@ final class MarkdownTheme {
     required this.tableCellPadding,
     required this.lineHeight,
     this.highlight = markHighlightLight,
+    this.setting = const ProseSetting(),
   });
 
   /// The prose style.
@@ -172,6 +174,9 @@ final class MarkdownTheme {
   /// scaled already.
   final double lineHeight;
 
+  /// How the prose is spaced and set.
+  final ProseSetting setting;
+
   /// How tall a fenced div's fence line is drawn (#729): half an em of
   /// the body text, at its own size — a reader scales it as it scales
   /// [lineHeight]. The room above a column's first block, and the
@@ -222,6 +227,7 @@ final class MarkdownTheme {
     tableCellPadding: tableCellPadding,
     lineHeight: lineHeight,
     highlight: highlight,
+    setting: setting,
   );
 
   /// Whether [other] is a theme of the same values.
@@ -263,7 +269,8 @@ final class MarkdownTheme {
         quoteBarWidth == other.quoteBarWidth &&
         ruleThickness == other.ruleThickness &&
         tableCellPadding == other.tableCellPadding &&
-        lineHeight == other.lineHeight;
+        lineHeight == other.lineHeight &&
+        setting == other.setting;
   }
 
   @override
@@ -302,6 +309,7 @@ final class MarkdownTheme {
     ruleThickness,
     tableCellPadding,
     lineHeight,
+    setting,
   ]);
 }
 
@@ -358,6 +366,7 @@ MarkdownTheme surfaceThemeFor(MarkdownTheme theme, SourceFont font) {
     tableCellPadding: theme.tableCellPadding,
     lineHeight: theme.lineHeight,
     highlight: theme.highlight,
+    setting: theme.setting,
   );
 }
 
@@ -386,19 +395,31 @@ MarkdownTheme markdownThemeOf(BuildContext context, {TextScaler? scaler}) {
   if (cached != null) return cached;
   final colors = theme.colorScheme;
   final text = theme.textTheme;
-  final body = (text.bodyMedium ?? const TextStyle()).copyWith(
-    height: 1.5,
+  final setting = theme.extension<ProseSetting>() ?? const ProseSetting();
+  // The notes' own, spaced as the surface asks at each style's own size.
+  final plain = (text.bodyMedium ?? const TextStyle()).copyWith(
+    height: setting.lineHeight,
     color: colors.onSurface,
+    fontWeight: setting.weight == 400 ? null : FontWeight(setting.weight),
   );
+  final body = setting.spaced(plain, effective);
   final mono = body.copyWith(
     fontFamily: 'monospace',
+    // The weight is the book's face's: the code's has none to follow it with.
+    fontWeight: text.bodyMedium?.fontWeight ?? FontWeight.w400,
     fontFamilyFallback: const <String>['DejaVu Sans Mono', 'Courier New'],
   );
 
   final em = effective.scale(body.fontSize!);
 
-  TextStyle heading(double size, FontWeight weight) =>
-      body.copyWith(fontSize: size, fontWeight: weight, height: 1.3);
+  TextStyle heading(double size, FontWeight weight) => setting.spaced(
+    plain.copyWith(
+      fontSize: size,
+      fontWeight: setting.heavier(weight),
+      height: 1.3,
+    ),
+    effective,
+  );
 
   final built = MarkdownTheme(
     body: body,
@@ -411,7 +432,10 @@ MarkdownTheme markdownThemeOf(BuildContext context, {TextScaler? scaler}) {
     code: mono,
     quote: body.copyWith(color: colors.onSurfaceVariant),
     tableCell: body.copyWith(height: 1.3),
-    tableHeader: body.copyWith(height: 1.3, fontWeight: FontWeight.w600),
+    tableHeader: body.copyWith(
+      height: 1.3,
+      fontWeight: setting.heavier(FontWeight.w600),
+    ),
     link: body.copyWith(color: colors.primary),
     wikilink: body.copyWith(
       color: colors.primary,
@@ -437,8 +461,9 @@ MarkdownTheme markdownThemeOf(BuildContext context, {TextScaler? scaler}) {
       horizontal: em * 0.5,
       vertical: em * 0.3,
     ),
-    lineHeight: body.fontSize! * 1.5,
+    lineHeight: body.fontSize! * setting.lineHeight,
     highlight: markHighlightFor(dark: theme.brightness == Brightness.dark),
+    setting: setting,
   );
   byScaler[effective] = built;
   return built;

@@ -555,6 +555,56 @@ final class NorwegianStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Tekststørrelse';
+  @override
+  String get epubScopeThis => 'Denne boken';
+  @override
+  String get epubScopeAll => 'Alle bøker';
+  @override
+  String get epubScopeThisHint => 'Det du endrer her, gjelder bare denne boken';
+  @override
+  String get epubScopeAllHint => 'For bøker uten egne valg';
+  @override
+  String get epubUseSharedLook => 'Bruk verdiene for alle bøker';
+  @override
+  String get epubThemeForAll => 'Denne fanen gjelder alle bøker';
+  @override
+  String get epubTwoPagesTitle => 'To sider på bred skjerm';
+  @override
+  String get epubHyphenateTitle => 'Orddeling';
+  @override
+  String get epubHyphenateMissing => 'Finnes ikke for språket i denne boken';
+  @override
+  String get epubIndentTitle => 'Innrykk på første linje';
+  @override
+  String get epubWeightTitle => 'Tekstens tykkelse';
+  @override
+  String get epubWeightOnlyLiterata => 'Bare med Literata';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => 'Avsnitt';
+  @override
+  String get epubTabPage => 'Side';
+  @override
+  String get epubLetterSpacingTitle => 'Avstand mellom bokstaver';
+  @override
+  String get epubWordSpacingTitle => 'Avstand mellom ord';
+  @override
+  String get epubLineSpacingTitle => 'Linjeavstand';
+  @override
+  String get epubParagraphSpacingTitle => 'Avstand mellom avsnitt';
+  @override
+  String get epubMarginTitle => 'Marger';
+  @override
+  String get epubColumnAsNotes => 'Som notatene';
+  @override
+  String get epubJustifyTitle => 'Blokkjustert tekst';
+  @override
+  String get epubSpacingNone => 'Ingen';
+  @override
+  String get epubResetTab => 'Tilbakestill denne fanen';
+  @override
+  String get epubColumnFull => 'Teksten fyller allerede skjermen';
 
   // Books: reading progress (#1275).
   @override

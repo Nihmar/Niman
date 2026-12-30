@@ -37,6 +37,9 @@ final class _MemoryLook implements EpubLookSource {
   }
 
   @override
+  Future<double?> get notesColumnWidth async => 840;
+
+  @override
   Future<List<CustomTheme>> customThemes() async => const [];
 }
 

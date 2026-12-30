@@ -22,6 +22,7 @@ KeyEventResult readViewKey(
   required double row,
   required VoidCallback toEnd,
   required VoidCallback moved,
+  bool Function({required bool forward})? turn,
 }) {
   if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
     return KeyEventResult.ignored;
@@ -33,6 +34,23 @@ KeyEventResult readViewKey(
   // Shift and Alt are someone else's (the shell's own shortcuts).
   if (keyboard.isShiftPressed || keyboard.isAltPressed) {
     return KeyEventResult.ignored;
+  }
+  if (turn != null) {
+    final forward = switch (key) {
+      LogicalKeyboardKey.arrowDown ||
+      LogicalKeyboardKey.arrowRight ||
+      LogicalKeyboardKey.pageDown ||
+      LogicalKeyboardKey.space => true,
+      LogicalKeyboardKey.arrowUp ||
+      LogicalKeyboardKey.arrowLeft ||
+      LogicalKeyboardKey.pageUp => false,
+      _ => null,
+    };
+    if (forward != null) {
+      if (keyboard.isControlPressed) return KeyEventResult.ignored;
+      turn(forward: forward);
+      return KeyEventResult.handled;
+    }
   }
   final page = position.viewportDimension - row;
   final double? to;

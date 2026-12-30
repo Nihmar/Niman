@@ -555,6 +555,56 @@ final class UkrainianStrings extends Strings {
   String get epubFontMono => 'Моноширинний';
   @override
   String get epubTextSizeTitle => 'Розмір тексту';
+  @override
+  String get epubScopeThis => 'Ця книга';
+  @override
+  String get epubScopeAll => 'Усі книги';
+  @override
+  String get epubScopeThisHint => 'Змінене тут стосується лише цієї книги';
+  @override
+  String get epubScopeAllHint => 'Для книг без власних налаштувань';
+  @override
+  String get epubUseSharedLook => 'Використати значення всіх книг';
+  @override
+  String get epubThemeForAll => 'Ця вкладка стосується всіх книг';
+  @override
+  String get epubTwoPagesTitle => 'Дві сторінки на широкому екрані';
+  @override
+  String get epubHyphenateTitle => 'Перенесення слів';
+  @override
+  String get epubHyphenateMissing => 'Немає для мови цієї книги';
+  @override
+  String get epubIndentTitle => 'Відступ першого рядка';
+  @override
+  String get epubWeightTitle => 'Товщина тексту';
+  @override
+  String get epubWeightOnlyLiterata => 'Лише з Literata';
+  @override
+  String get epubTabText => 'Текст';
+  @override
+  String get epubTabParagraphs => 'Абзаци';
+  @override
+  String get epubTabPage => 'Сторінка';
+  @override
+  String get epubLetterSpacingTitle => 'Проміжок між літерами';
+  @override
+  String get epubWordSpacingTitle => 'Проміжок між словами';
+  @override
+  String get epubLineSpacingTitle => 'Міжрядковий інтервал';
+  @override
+  String get epubParagraphSpacingTitle => 'Проміжок між абзацами';
+  @override
+  String get epubMarginTitle => 'Поля';
+  @override
+  String get epubColumnAsNotes => 'Як у нотатках';
+  @override
+  String get epubJustifyTitle => 'Вирівнювання за шириною';
+  @override
+  String get epubSpacingNone => 'Немає';
+  @override
+  String get epubResetTab => 'Скинути цю вкладку';
+  @override
+  String get epubColumnFull => 'Текст уже займає весь екран';
 
   // Books: reading progress (#1275).
   @override

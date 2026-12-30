@@ -76,6 +76,10 @@ final class OutsideEpubLook implements EpubLookSource, DeviceLook {
     if (shown) await _publish(look);
   });
 
+  /// None: a book outside any library fills its window.
+  @override
+  Future<double?> get notesColumnWidth async => null;
+
   @override
   Future<List<CustomTheme>> customThemes() => themes.customThemes();
 

@@ -566,6 +566,58 @@ final class DutchStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Tekstgrootte';
+  @override
+  String get epubScopeThis => 'Dit boek';
+  @override
+  String get epubScopeAll => 'Alle boeken';
+  @override
+  String get epubScopeThisHint =>
+      'Wat je hier wijzigt, geldt alleen voor dit boek';
+  @override
+  String get epubScopeAllHint => 'Voor boeken zonder eigen keuzes';
+  @override
+  String get epubUseSharedLook => 'Waarden van alle boeken gebruiken';
+  @override
+  String get epubThemeForAll => 'Dit tabblad geldt voor alle boeken';
+  @override
+  String get epubTwoPagesTitle => "Twee pagina's op een breed scherm";
+  @override
+  String get epubHyphenateTitle => 'Woordafbreking';
+  @override
+  String get epubHyphenateMissing =>
+      'Niet beschikbaar voor de taal van dit boek';
+  @override
+  String get epubIndentTitle => 'Inspringing eerste regel';
+  @override
+  String get epubWeightTitle => 'Dikte van de tekst';
+  @override
+  String get epubWeightOnlyLiterata => 'Alleen met Literata';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => "Alinea's";
+  @override
+  String get epubTabPage => 'Pagina';
+  @override
+  String get epubLetterSpacingTitle => 'Ruimte tussen letters';
+  @override
+  String get epubWordSpacingTitle => 'Ruimte tussen woorden';
+  @override
+  String get epubLineSpacingTitle => 'Regelafstand';
+  @override
+  String get epubParagraphSpacingTitle => "Ruimte tussen alinea's";
+  @override
+  String get epubMarginTitle => 'Marges';
+  @override
+  String get epubColumnAsNotes => 'Zoals de notities';
+  @override
+  String get epubJustifyTitle => 'Uitgevulde tekst';
+  @override
+  String get epubSpacingNone => 'Geen';
+  @override
+  String get epubResetTab => 'Dit tabblad herstellen';
+  @override
+  String get epubColumnFull => 'De tekst vult het scherm al';
 
   // Books: reading progress (#1275).
   @override

@@ -36,6 +36,7 @@ import 'package:niman/src/export/slide_page.dart';
 import 'package:niman/src/kanban/kanban_board.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/fence_scope.dart';
+import 'package:niman/src/markdown/render/ink_spans.dart';
 import 'package:niman/src/markdown/render/markdown_export.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
@@ -177,7 +178,7 @@ Future<Uint8List> rasterPdf({
     // two lines of text, so a slice never cuts one in half (#63).
     final breaks = rasterBreaks(
       total: box.size.height,
-      spans: rasterInkSpans(box),
+      spans: inkSpansOf(box),
       contentHeight: contentHeight,
     );
     final count = breaks.length - 1;

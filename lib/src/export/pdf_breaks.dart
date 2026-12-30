@@ -9,38 +9,14 @@
 /// line that would be cut, at the last offset where the page's content
 /// ends and nothing carries over.
 ///
-/// The layout is asked what its ink is ([rasterInkSpans]) and the breaks
+/// The layout is asked what its ink is ([inkSpansOf]) and the breaks
 /// fall in the gaps it leaves ([rasterBreaks]): one walk of the render
 /// tree per export, then arithmetic per page.
 library;
 
 import 'dart:math' as math;
 
-import 'package:flutter/rendering.dart';
-
-/// The vertical spans [box] draws in: one per line of text, one per
-/// picture, rule or formula, in [box]'s own coordinates.
-///
-/// A paragraph contributes one span per line it wrapped to: it is laid out
-/// as one box, and a break inside it is what a page does anyway — as long
-/// as the break falls between two of its lines, not through one.
-List<(double, double)> rasterInkSpans(RenderBox box) {
-  final spans = <(double, double)>[];
-  void visit(RenderObject node) {
-    if (node is RenderParagraph) {
-      _addLines(node, box, spans);
-    } else if (node is RenderBox && node.hasSize && !_hasChildren(node)) {
-      // A leaf box is drawn as one piece — a picture, a rule, a formula —
-      // and a break through it is a break through the picture.
-      final top = box.globalToLocal(node.localToGlobal(Offset.zero)).dy;
-      spans.add((top, top + node.size.height));
-    }
-    node.visitChildren(visit);
-  }
-
-  visit(box);
-  return spans;
-}
+import 'package:niman/src/markdown/render/ink_spans.dart';
 
 /// The y where each page of a layout [total] tall ends, given the ink
 /// [spans] it draws and how much one page holds ([contentHeight]).
@@ -113,28 +89,4 @@ List<(double, double)> _merged(List<(double, double)> spans) {
     out.add(span);
   }
   return out;
-}
-
-/// Adds one span per line of [paragraph], in [box]'s coordinates.
-void _addLines(
-  RenderParagraph paragraph,
-  RenderBox box,
-  List<(double, double)> spans,
-) {
-  final characters = paragraph.text.toPlainText().length;
-  if (characters == 0) return;
-  final origin = box.globalToLocal(paragraph.localToGlobal(Offset.zero));
-  final lines = paragraph.getBoxesForSelection(
-    TextSelection(baseOffset: 0, extentOffset: characters),
-  );
-  for (final line in lines) {
-    spans.add((origin.dy + line.top, origin.dy + line.bottom));
-  }
-}
-
-/// Whether [node] draws anything of its own below it.
-bool _hasChildren(RenderObject node) {
-  var any = false;
-  node.visitChildren((_) => any = true);
-  return any;
 }

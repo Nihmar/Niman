@@ -10,6 +10,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
+import 'package:niman/src/markdown/render/markdown_read_view.dart';
+import 'package:niman/src/markdown/render/scroll_anchor.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/full_screen.dart';
@@ -30,14 +32,14 @@ void main() {
     EpubLooks.reset();
   });
 
-  String novel() => writeTestEpub(
+  String novel(String paragraph) => writeTestEpub(
     p.join(dir.path, 'novel.epub'),
     chapters: [
       (
         path: 'one.xhtml',
         body:
             '<h1>Chapter one</h1><p>It begins.</p>'
-            '${List.filled(30, '<p>A paragraph of the book.</p>').join()}',
+            '${List.filled(30, '<p>$paragraph</p>').join()}',
       ),
     ],
   ).path;
@@ -45,9 +47,10 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     bool zooms = true,
+    String paragraph = 'A paragraph of the book.',
     ValueNotifier<BookScreen?>? fullScreen,
   }) async {
-    final path = novel();
+    final path = novel(paragraph);
     // Real time: the book is read on an isolate, which fake time never
     // lets finish.
     await tester.runAsync(() async {
@@ -200,6 +203,41 @@ void main() {
     // The focus is the full screen's own, over the book: nothing tapped.
     await ctrl(tester, LogicalKeyboardKey.equal);
     expect(await kept(), closeTo(1.1, 1e-9));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the line being read stays at the top as the size changes, and '
+      'a new place read is kept in its turn', (tester) async {
+    await pump(tester, paragraph: 'A paragraph of the book that wraps. ' * 12);
+    MarkdownReadViewState view() =>
+        tester.state<MarkdownReadViewState>(find.byType(MarkdownReadView));
+    void expectAt(ScrollAnchor place) {
+      final top = view().topAnchor!;
+      expect(top.line, place.line);
+      expect(top.fraction, closeTo(place.fraction, 0.01));
+    }
+
+    const place = (line: 24, fraction: 0.5);
+    view().showAnchor(place);
+    await tester.pumpAndSettle();
+    // A slider's drag: a size each frame.
+    for (var step = 1; step <= 20; step++) {
+      EpubTextZoom.show(1 + step * 0.05);
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    expectAt(place);
+    EpubTextZoom.show(1);
+    await tester.pumpAndSettle();
+    expectAt(place);
+
+    await tester.drag(find.byType(MarkdownReadView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    final read = view().topAnchor!;
+    expect(read.line, greaterThan(place.line), reason: 'the reader went on');
+    EpubTextZoom.show(1.6);
+    await tester.pumpAndSettle();
+    expectAt(read);
     await tester.pumpWidget(const SizedBox());
   });
 

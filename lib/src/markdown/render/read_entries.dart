@@ -96,6 +96,37 @@ final class ReadEntries {
     lineHeight: 21,
   );
 
+  /// How tall a blank line of block [index] is, in lines: the setting's, but a
+  /// whole one at least beside a heading, which keeps its distance however
+  /// close the paragraphs are.
+  double blankLinesAt(int index) {
+    final set = (_theme ?? _fallbackTheme).setting.blankLines;
+    bool heads(int at) =>
+        at >= 0 && at < _blocks.length && _blocks[at].kind == BlockKind.heading;
+    return set < 1 && (heads(index - 1) || heads(index + 1)) ? 1 : set;
+  }
+
+  /// Whether block [index] is a paragraph of prose going on from what comes
+  /// before it, which a book indents: not the first of the text, nor the
+  /// first after a heading or a rule, nor an item's.
+  bool goesOn(int index) {
+    final block = _blocks[index];
+    if (block.kind != BlockKind.paragraph || block.listDepth >= 0) {
+      return false;
+    }
+    var before = index - 1;
+    while (before >= 0 && _blocks[before].kind == BlockKind.blank) {
+      before--;
+    }
+    return before >= 0 &&
+        switch (_blocks[before].kind) {
+          BlockKind.heading ||
+          BlockKind.thematicBreak ||
+          BlockKind.frontmatter => false,
+          _ => true,
+        };
+  }
+
   /// Takes [scan], the blocks of [buffer].
   ///
   /// With [keepTop], what is shown is the top of the note alone
@@ -328,9 +359,9 @@ final class ReadEntries {
       BlockKind.heading => line * 1.3,
       BlockKind.math => block.lineCount * line * 1.6,
       BlockKind.div => textScaler.scale(theme.divBand),
+      BlockKind.blank => block.lineCount * line * blankLinesAt(index),
       BlockKind.fencedCode ||
       BlockKind.indentedCode ||
-      BlockKind.blank ||
       BlockKind.table ||
       BlockKind.html ||
       BlockKind.listItem ||

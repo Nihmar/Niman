@@ -33,6 +33,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/render/block_heights.dart';
 import 'package:niman/src/markdown/render/kept_alive_place.dart';
+import 'package:niman/src/markdown/render/read_pages.dart';
 
 /// The read view's sliver: children placed by [heights], measured as they are
 /// laid out.
@@ -44,6 +45,7 @@ final class SliverMarkdownBlocks extends SliverMultiBoxAdaptorWidget {
     this.segment = false,
     this.inColumns = false,
     this.reading = false,
+    this.pages,
     super.key,
   });
 
@@ -67,6 +69,10 @@ final class SliverMarkdownBlocks extends SliverMultiBoxAdaptorWidget {
   /// and the caret in them, stay where they are.
   final bool reading;
 
+  /// The pages the blocks are shown in, when they are turned rather than
+  /// scrolled: what is under the page's end is not drawn.
+  final ReadPages? pages;
+
   @override
   RenderSliverMarkdownBlocks createRenderObject(BuildContext context) {
     return RenderSliverMarkdownBlocks(
@@ -76,7 +82,8 @@ final class SliverMarkdownBlocks extends SliverMultiBoxAdaptorWidget {
       ..generation = heights.generation
       ..segment = segment
       ..inColumns = inColumns
-      ..reading = reading;
+      ..reading = reading
+      ..pages = pages;
   }
 
   @override
@@ -89,7 +96,8 @@ final class SliverMarkdownBlocks extends SliverMultiBoxAdaptorWidget {
     renderObject
       ..segment = segment
       ..inColumns = inColumns
-      ..reading = reading;
+      ..reading = reading
+      ..pages = pages;
     if (renderObject.heights == heights &&
         renderObject.generation == heights.generation) {
       return;
@@ -150,6 +158,65 @@ final class RenderSliverMarkdownBlocks extends RenderSliverMultiBoxAdaptor
     _placedBy = heights;
     _placedGeneration = heights.generation;
     childManager.didFinishLayout();
+    _pages?.laidOut();
+  }
+
+  /// The pages the blocks are turned in; null when they are scrolled.
+  ReadPages? get pages => _pages;
+  ReadPages? _pages;
+  set pages(ReadPages? value) {
+    if (identical(value, _pages)) return;
+    _pages?.dropped(this);
+    _pages = value?..sliver = this;
+    markNeedsLayout();
+  }
+
+  @override
+  void dispose() {
+    _pages?.dropped(this);
+    super.dispose();
+  }
+
+  /// How much of the sliver, from the top of what shows, is the page.
+  double _pageExtent(ReadPages pages) {
+    final start = constraints.scrollOffset;
+    return math.min(pages.endOf(start) - start, geometry!.paintExtent);
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final pages = _pages;
+    if (pages == null || firstChild == null) {
+      super.paint(context, offset);
+      return;
+    }
+    context.pushClipRect(
+      needsCompositing,
+      offset,
+      // The sides stay open: a ribbon, a hyphen are drawn in the margin.
+      Rect.fromLTRB(
+        -constraints.crossAxisExtent,
+        0,
+        2 * constraints.crossAxisExtent,
+        _pageExtent(pages),
+      ),
+      super.paint,
+    );
+  }
+
+  @override
+  bool hitTestChildren(
+    SliverHitTestResult result, {
+    required double mainAxisPosition,
+    required double crossAxisPosition,
+  }) {
+    final pages = _pages;
+    if (pages != null && mainAxisPosition >= _pageExtent(pages)) return false;
+    return super.hitTestChildren(
+      result,
+      mainAxisPosition: mainAxisPosition,
+      crossAxisPosition: crossAxisPosition,
+    );
   }
 
   SliverGeometry _layOut() {

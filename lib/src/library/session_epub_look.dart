@@ -23,6 +23,14 @@ final class SessionEpubLook implements EpubLookSource {
       session.librarySettings.setEpubLook(look);
 
   @override
+  Future<double?> get notesColumnWidth async {
+    final settings = session.librarySettings;
+    return await settings.readableLineLength
+        ? await settings.noteColumnWidth
+        : null;
+  }
+
+  @override
   Future<List<CustomTheme>> customThemes() =>
       session.appSettings.customThemes();
 }

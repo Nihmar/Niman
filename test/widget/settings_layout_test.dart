@@ -1002,8 +1002,13 @@ void main() {
       tester,
     ) async {
       await search(tester, 'indent');
-      // The indent width, and Indent's formatting key (#205).
-      expect(find.text(AppStrings.settingsSearchResults(2)), findsOne);
+      // The indent width, Indent's formatting key (#205), and the books' look,
+      // which has a first line's.
+      expect(find.text(AppStrings.settingsSearchResults(3)), findsOne);
+      expect(
+        find.byKey(const Key('settings-search-epub-look-setting')),
+        findsOne,
+      );
       final result = find.byKey(const Key('settings-search-indent-width'));
       expect(
         find.descendant(

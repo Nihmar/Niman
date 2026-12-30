@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/render/read_entries.dart';
+import 'package:niman/src/markdown/render/read_pages.dart';
 import 'package:niman/src/markdown/render/scroll_anchor.dart';
 
 /// Moves the read view's scroll to where [entries] place a part of the
@@ -21,6 +22,7 @@ final class ReadJumps {
     required this.mounted,
     required this.head,
     required this.top,
+    this.pages,
   });
 
   /// The blocks the view shows, and the height map over them.
@@ -39,6 +41,12 @@ final class ReadJumps {
 
   /// The inset above the content, as of now.
   final double Function() top;
+
+  /// The pages the view is turned in, as of now; null while it is scrolled. A
+  /// move lands where a page can start ([ReadPages.place]).
+  final ReadPages? Function()? pages;
+
+  double _place(double offset) => pages?.call()?.place(offset) ?? offset;
 
   /// How many frames a line jump may take to settle.
   ///
@@ -83,6 +91,10 @@ final class ReadJumps {
   /// reading a book asks for every block it speaks).
   int _epoch = 0;
 
+  /// How many moves were made so far, the view's own and the reader's: a mark
+  /// to tell, later, whether the page is still where a move left it.
+  int get places => _epoch;
+
   /// The mark a move's first pass takes, [since] when it is a later pass:
   /// null when a move started since, and the pass is to be dropped.
   int? _passOf(int? since) {
@@ -97,6 +109,9 @@ final class ReadJumps {
   void pointerUp() {
     if (_down > 0) _down--;
   }
+
+  /// The view moved the page some other way: a move still settling stops.
+  void gone() => _epoch++;
 
   /// The reader moved the page: a drag moved it, a wheel or a trackpad
   /// scrolled it, a key moved it.
@@ -130,9 +145,11 @@ final class ReadJumps {
     final controller = scroll();
     final pass = _passOf(since);
     if (heights == null || !controller.hasClients || pass == null) return;
-    final offset = (head() + heights.offsetOf(index)).clamp(
-      0.0,
-      controller.position.maxScrollExtent,
+    final offset = _place(
+      (head() + heights.offsetOf(index)).clamp(
+        0.0,
+        controller.position.maxScrollExtent,
+      ),
     );
     final moved = (controller.position.pixels - offset).abs() > _landing;
     if (moved) {
@@ -196,7 +213,10 @@ final class ReadJumps {
       return null;
     }
     final from = scroll.offset - top();
-    final to = from + scroll.position.viewportDimension;
+    final to = switch (pages?.call()) {
+      final pages? => pages.shownTo(from),
+      null => from + scroll.position.viewportDimension,
+    };
     if (to <= _landing) return null;
     final first = heights.indexAt(math.max(0, from + _landing));
     // Past the blocks, in the footnotes.
@@ -226,8 +246,10 @@ final class ReadJumps {
     final atTop = anchor.line == 0 && anchor.fraction == 0;
     final offset = atTop
         ? 0.0
-        : (top() + heights.offsetOf(index) + into * heights.extentFor(index))
-              .clamp(0.0, scroll.position.maxScrollExtent);
+        : _place(
+            (top() + heights.offsetOf(index) + into * heights.extentFor(index))
+                .clamp(0.0, scroll.position.maxScrollExtent),
+          );
     final moved = (scroll.position.pixels - offset).abs() > _landing;
     if (moved) {
       scroll.jumpTo(offset);
@@ -247,7 +269,7 @@ final class ReadJumps {
     final scroll = this.scroll();
     final pass = _passOf(since);
     if (!scroll.hasClients || pass == null) return;
-    final end = scroll.position.maxScrollExtent;
+    final end = _place(scroll.position.maxScrollExtent);
     if ((scroll.position.pixels - end).abs() <= _landing && attempt > 0) return;
     scroll.jumpTo(end);
     if (attempt >= maxAttempts) return;

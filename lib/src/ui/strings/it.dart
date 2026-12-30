@@ -568,6 +568,58 @@ final class ItalianStrings extends Strings {
   String get epubFontMono => 'Monospazio';
   @override
   String get epubTextSizeTitle => 'Dimensione del testo';
+  @override
+  String get epubScopeThis => 'Questo libro';
+  @override
+  String get epubScopeAll => 'Tutti i libri';
+  @override
+  String get epubScopeThisHint =>
+      'Ciò che cambi qui vale solo per questo libro';
+  @override
+  String get epubScopeAllHint => 'Per i libri che non hanno scelte loro';
+  @override
+  String get epubUseSharedLook => 'Usa i valori di tutti i libri';
+  @override
+  String get epubThemeForAll => 'Questa scheda vale per tutti i libri';
+  @override
+  String get epubTwoPagesTitle => 'Due pagine su schermo largo';
+  @override
+  String get epubHyphenateTitle => 'Sillabazione';
+  @override
+  String get epubHyphenateMissing =>
+      'Non disponibile per la lingua di questo libro';
+  @override
+  String get epubIndentTitle => 'Rientro della prima riga';
+  @override
+  String get epubWeightTitle => 'Spessore del testo';
+  @override
+  String get epubWeightOnlyLiterata => 'Solo con Literata';
+  @override
+  String get epubTabText => 'Testo';
+  @override
+  String get epubTabParagraphs => 'Paragrafi';
+  @override
+  String get epubTabPage => 'Pagina';
+  @override
+  String get epubLetterSpacingTitle => 'Spazio tra le lettere';
+  @override
+  String get epubWordSpacingTitle => 'Spazio tra le parole';
+  @override
+  String get epubLineSpacingTitle => 'Interlinea';
+  @override
+  String get epubParagraphSpacingTitle => 'Spazio tra i paragrafi';
+  @override
+  String get epubMarginTitle => 'Margini';
+  @override
+  String get epubColumnAsNotes => 'Come le note';
+  @override
+  String get epubJustifyTitle => 'Testo giustificato';
+  @override
+  String get epubSpacingNone => 'Nessuno';
+  @override
+  String get epubResetTab => 'Ripristina questa scheda';
+  @override
+  String get epubColumnFull => 'Il testo riempie già lo schermo';
 
   // Books: reading progress (#1275).
   @override

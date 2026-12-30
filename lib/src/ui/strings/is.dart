@@ -554,6 +554,57 @@ final class IcelandicStrings extends Strings {
   String get epubFontMono => 'Jafnbreitt';
   @override
   String get epubTextSizeTitle => 'Textastærð';
+  @override
+  String get epubScopeThis => 'Þessi bók';
+  @override
+  String get epubScopeAll => 'Allar bækur';
+  @override
+  String get epubScopeThisHint =>
+      'Það sem þú breytir hér gildir aðeins um þessa bók';
+  @override
+  String get epubScopeAllHint => 'Fyrir bækur án eigin stillinga';
+  @override
+  String get epubUseSharedLook => 'Nota gildi allra bóka';
+  @override
+  String get epubThemeForAll => 'Þessi flipi gildir um allar bækur';
+  @override
+  String get epubTwoPagesTitle => 'Tvær síður á breiðum skjá';
+  @override
+  String get epubHyphenateTitle => 'Orðskipting';
+  @override
+  String get epubHyphenateMissing => 'Ekki til fyrir tungumál þessarar bókar';
+  @override
+  String get epubIndentTitle => 'Inndráttur fyrstu línu';
+  @override
+  String get epubWeightTitle => 'Þykkt texta';
+  @override
+  String get epubWeightOnlyLiterata => 'Aðeins með Literata';
+  @override
+  String get epubTabText => 'Texti';
+  @override
+  String get epubTabParagraphs => 'Efnisgreinar';
+  @override
+  String get epubTabPage => 'Síða';
+  @override
+  String get epubLetterSpacingTitle => 'Bil milli stafa';
+  @override
+  String get epubWordSpacingTitle => 'Bil milli orða';
+  @override
+  String get epubLineSpacingTitle => 'Línubil';
+  @override
+  String get epubParagraphSpacingTitle => 'Bil milli efnisgreina';
+  @override
+  String get epubMarginTitle => 'Spássíur';
+  @override
+  String get epubColumnAsNotes => 'Eins og minnispunktarnir';
+  @override
+  String get epubJustifyTitle => 'Jafnaður texti';
+  @override
+  String get epubSpacingNone => 'Ekkert';
+  @override
+  String get epubResetTab => 'Endurstilla þennan flipa';
+  @override
+  String get epubColumnFull => 'Textinn fyllir skjáinn nú þegar';
 
   // Books: reading progress (#1275).
   @override

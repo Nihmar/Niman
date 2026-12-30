@@ -9,6 +9,7 @@ import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_progress.dart';
+import 'package:niman/src/epub/epub_spacing.dart';
 import 'package:niman/src/library/session_epub_look.dart';
 import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/reading/outside_epub_look.dart';
@@ -59,6 +60,16 @@ void main() {
       await outside.setLook(const EpubLook(font: EpubFont.serif));
       expect(await books.look(), const EpubLook(font: EpubFont.serif));
       expect(EpubLooks.look, const EpubLook(), reason: 'not on screen');
+    });
+
+    test('keeps how the text is spaced', () async {
+      final spaced = EpubLook(
+        spacing: const EpubSpacing()
+            .withMeasure(EpubMeasure.margin, 48)
+            .withToggle(EpubToggle.justify, on: true),
+      );
+      await outside.setLook(spaced);
+      expect(await books.look(), spaced);
     });
 
     test('lists the custom themes of the installation', () async {

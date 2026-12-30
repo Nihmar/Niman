@@ -559,6 +559,56 @@ final class BosnianStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Veličina teksta';
+  @override
+  String get epubScopeThis => 'Ova knjiga';
+  @override
+  String get epubScopeAll => 'Sve knjige';
+  @override
+  String get epubScopeThisHint => 'Promjene ovdje važe samo za ovu knjigu';
+  @override
+  String get epubScopeAllHint => 'Za knjige bez vlastitih izbora';
+  @override
+  String get epubUseSharedLook => 'Koristi vrijednosti svih knjiga';
+  @override
+  String get epubThemeForAll => 'Ova kartica važi za sve knjige';
+  @override
+  String get epubTwoPagesTitle => 'Dvije stranice na širokom ekranu';
+  @override
+  String get epubHyphenateTitle => 'Rastavljanje riječi';
+  @override
+  String get epubHyphenateMissing => 'Nema za jezik ove knjige';
+  @override
+  String get epubIndentTitle => 'Uvlaka prvog reda';
+  @override
+  String get epubWeightTitle => 'Debljina teksta';
+  @override
+  String get epubWeightOnlyLiterata => 'Samo uz Literatu';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => 'Pasusi';
+  @override
+  String get epubTabPage => 'Stranica';
+  @override
+  String get epubLetterSpacingTitle => 'Razmak između slova';
+  @override
+  String get epubWordSpacingTitle => 'Razmak između riječi';
+  @override
+  String get epubLineSpacingTitle => 'Prored';
+  @override
+  String get epubParagraphSpacingTitle => 'Razmak između pasusa';
+  @override
+  String get epubMarginTitle => 'Margine';
+  @override
+  String get epubColumnAsNotes => 'Kao bilješke';
+  @override
+  String get epubJustifyTitle => 'Obostrano poravnanje';
+  @override
+  String get epubSpacingNone => 'Nema';
+  @override
+  String get epubResetTab => 'Vrati ovu karticu na zadano';
+  @override
+  String get epubColumnFull => 'Tekst već ispunjava ekran';
 
   // Books: reading progress (#1275).
   @override

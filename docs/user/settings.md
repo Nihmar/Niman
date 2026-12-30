@@ -360,6 +360,18 @@ leave the file at its next write.
 | `epubFont` | `literata` | The books' face: `literata`, `serif`, `sans` or `mono` |
 | `epubProgress` | `chapter` | What the books' progress line shows: `chapter`, `book` or `time` (the time left); also set by a tap on the line |
 | `epubTextScale` | 1.0 | The books' text size (0.8–2.5, wider than the note's); also set by a pinch over a book and, with a book on screen, by the zoom keys and commands |
+| `epubWeight` | 400 | The thickness of the books' text (300–700), with Literata only (**Aa** sheet) |
+| `epubLetterSpacing` | 0 | The space added between letters (0–0.1 of the text's size) (**Aa** sheet) |
+| `epubWordSpacing` | 0 | The space added between words (0–0.5 of the text's size) (**Aa** sheet) |
+| `epubLineSpacing` | 1.5 | The books' line spacing (1.2–2.2) (**Aa** sheet) |
+| `epubParagraphSpacing` | 1 | The space between paragraphs, in lines (0–2) (**Aa** sheet) |
+| `epubIndent` | 0 | The indent of a paragraph's first line (0–3 of the text's size) (**Aa** sheet) |
+| `epubMargin` | 16 | The books' margins, px (16–96): at the sides, and above and below a page (**Aa** sheet) |
+| `epubColumnWidth` | none (= the notes') | The width of the books' column of text, px (**Aa** sheet) |
+| `epubJustify` | false | Whether the books' text is justified (**Aa** sheet) |
+| `epubHyphenate` | false | Whether words are divided at the end of a line, by the rules of the book's language (**Aa** sheet) |
+| `epubPages` | false | Whether books are turned a page at a time instead of scrolled (**Aa** sheet) |
+| `epubTwoPages` | true | Whether two pages are side by side where there is room, for a book turned a page at a time (**Aa** sheet) |
 | `epubShowClock` | false | Full screen shows the time of day over the book, in a small line at the top, where the status bar was (**Settings → Look and reading**, or the **Aa** sheet while reading, #1414) |
 | `epubShowBattery` | false | Full screen shows the battery level beside the clock, on its own switch; a device without a battery, or one that cannot read it, shows none |
 | `comicTheme` | none (= the app's) | The theme the comics wear (#1420): a theme id, a shipped one or `custom:…` |

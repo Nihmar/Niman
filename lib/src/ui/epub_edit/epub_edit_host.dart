@@ -19,6 +19,7 @@ import 'package:niman/src/epub/editing/draft_reconcile.dart';
 import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/epub/epub_document.dart';
+import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
@@ -53,6 +54,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     required this.reread,
     required this.topLine,
     required this.holdReading,
+    required this.look,
   }) {
     controls.onEditingEnded = _backed;
     WidgetsBinding.instance.addObserver(this);
@@ -91,6 +93,9 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
 
   /// The line of the book's text at the top of the reader.
   final int Function() topLine;
+
+  /// The look the book is drawn in, its text being edited too.
+  final EpubLook Function() look;
 
   /// Writes down where the reader is, now: a save is about to move it.
   final VoidCallback holdReading;
@@ -694,6 +699,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
             contents: contents,
             start: start,
             column: pane().column,
+            look: look(),
             spellCheck: pane().spellCheck,
             onLeave: leave,
             onSave: (context) => unawaited(save(context)),

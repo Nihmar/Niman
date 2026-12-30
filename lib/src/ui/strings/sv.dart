@@ -561,6 +561,56 @@ final class SwedishStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Textstorlek';
+  @override
+  String get epubScopeThis => 'Den här boken';
+  @override
+  String get epubScopeAll => 'Alla böcker';
+  @override
+  String get epubScopeThisHint => 'Det du ändrar här gäller bara den här boken';
+  @override
+  String get epubScopeAllHint => 'För böcker utan egna val';
+  @override
+  String get epubUseSharedLook => 'Använd värdena för alla böcker';
+  @override
+  String get epubThemeForAll => 'Den här fliken gäller alla böcker';
+  @override
+  String get epubTwoPagesTitle => 'Två sidor på bred skärm';
+  @override
+  String get epubHyphenateTitle => 'Avstavning';
+  @override
+  String get epubHyphenateMissing => 'Finns inte för den här bokens språk';
+  @override
+  String get epubIndentTitle => 'Indrag på första raden';
+  @override
+  String get epubWeightTitle => 'Textens tjocklek';
+  @override
+  String get epubWeightOnlyLiterata => 'Endast med Literata';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Stycken';
+  @override
+  String get epubTabPage => 'Sida';
+  @override
+  String get epubLetterSpacingTitle => 'Avstånd mellan bokstäver';
+  @override
+  String get epubWordSpacingTitle => 'Avstånd mellan ord';
+  @override
+  String get epubLineSpacingTitle => 'Radavstånd';
+  @override
+  String get epubParagraphSpacingTitle => 'Avstånd mellan stycken';
+  @override
+  String get epubMarginTitle => 'Marginaler';
+  @override
+  String get epubColumnAsNotes => 'Som anteckningarna';
+  @override
+  String get epubJustifyTitle => 'Marginaljusterad text';
+  @override
+  String get epubSpacingNone => 'Inget';
+  @override
+  String get epubResetTab => 'Återställ den här fliken';
+  @override
+  String get epubColumnFull => 'Texten fyller redan skärmen';
 
   // Books: reading progress (#1275).
   @override

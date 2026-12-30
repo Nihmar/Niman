@@ -546,6 +546,57 @@ final class EstonianStrings extends Strings {
   String get epubFontMono => 'Püsisammuga';
   @override
   String get epubTextSizeTitle => 'Teksti suurus';
+  @override
+  String get epubScopeThis => 'See raamat';
+  @override
+  String get epubScopeAll => 'Kõik raamatud';
+  @override
+  String get epubScopeThisHint =>
+      'Siin muudetu kehtib ainult selle raamatu kohta';
+  @override
+  String get epubScopeAllHint => 'Raamatutele, millel pole oma valikuid';
+  @override
+  String get epubUseSharedLook => 'Kasuta kõigi raamatute väärtusi';
+  @override
+  String get epubThemeForAll => 'See kaart kehtib kõigi raamatute kohta';
+  @override
+  String get epubTwoPagesTitle => 'Kaks lehekülge laial ekraanil';
+  @override
+  String get epubHyphenateTitle => 'Poolitamine';
+  @override
+  String get epubHyphenateMissing => 'Selle raamatu keele jaoks pole';
+  @override
+  String get epubIndentTitle => 'Esimese rea taane';
+  @override
+  String get epubWeightTitle => 'Teksti paksus';
+  @override
+  String get epubWeightOnlyLiterata => 'Ainult Literataga';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => 'Lõigud';
+  @override
+  String get epubTabPage => 'Lehekülg';
+  @override
+  String get epubLetterSpacingTitle => 'Tähtede vahe';
+  @override
+  String get epubWordSpacingTitle => 'Sõnade vahe';
+  @override
+  String get epubLineSpacingTitle => 'Reavahe';
+  @override
+  String get epubParagraphSpacingTitle => 'Lõikude vahe';
+  @override
+  String get epubMarginTitle => 'Veerised';
+  @override
+  String get epubColumnAsNotes => 'Nagu märkmetel';
+  @override
+  String get epubJustifyTitle => 'Rööpjoondatud tekst';
+  @override
+  String get epubSpacingNone => 'Puudub';
+  @override
+  String get epubResetTab => 'Lähtesta see kaart';
+  @override
+  String get epubColumnFull => 'Tekst täidab juba ekraani';
 
   // Books: reading progress (#1275).
   @override

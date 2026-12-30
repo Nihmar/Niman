@@ -564,6 +564,56 @@ final class PolishStrings extends Strings {
   String get epubFontMono => 'Stałej szerokości';
   @override
   String get epubTextSizeTitle => 'Rozmiar tekstu';
+  @override
+  String get epubScopeThis => 'Ta książka';
+  @override
+  String get epubScopeAll => 'Wszystkie książki';
+  @override
+  String get epubScopeThisHint => 'Zmiany tutaj dotyczą tylko tej książki';
+  @override
+  String get epubScopeAllHint => 'Dla książek bez własnych ustawień';
+  @override
+  String get epubUseSharedLook => 'Użyj wartości wszystkich książek';
+  @override
+  String get epubThemeForAll => 'Ta karta dotyczy wszystkich książek';
+  @override
+  String get epubTwoPagesTitle => 'Dwie strony na szerokim ekranie';
+  @override
+  String get epubHyphenateTitle => 'Dzielenie wyrazów';
+  @override
+  String get epubHyphenateMissing => 'Niedostępne dla języka tej książki';
+  @override
+  String get epubIndentTitle => 'Wcięcie pierwszego wiersza';
+  @override
+  String get epubWeightTitle => 'Grubość tekstu';
+  @override
+  String get epubWeightOnlyLiterata => 'Tylko z Literata';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => 'Akapity';
+  @override
+  String get epubTabPage => 'Strona';
+  @override
+  String get epubLetterSpacingTitle => 'Odstęp między literami';
+  @override
+  String get epubWordSpacingTitle => 'Odstęp między słowami';
+  @override
+  String get epubLineSpacingTitle => 'Interlinia';
+  @override
+  String get epubParagraphSpacingTitle => 'Odstęp między akapitami';
+  @override
+  String get epubMarginTitle => 'Marginesy';
+  @override
+  String get epubColumnAsNotes => 'Jak notatki';
+  @override
+  String get epubJustifyTitle => 'Tekst wyjustowany';
+  @override
+  String get epubSpacingNone => 'Brak';
+  @override
+  String get epubResetTab => 'Przywróć tę kartę';
+  @override
+  String get epubColumnFull => 'Tekst już wypełnia ekran';
 
   // Books: reading progress (#1275).
   @override

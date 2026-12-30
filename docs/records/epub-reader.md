@@ -109,7 +109,8 @@ Read the EPUB with what the app has, draw it with the app's read view.
   `EpubFont`, text scale, what the progress line shows, and whether full
   screen keeps the clock and the battery), every key a device key of the
   library's settings (`epubTheme`, `epubBrightness`, `epubFont`,
-  `epubTextScale`, `epubProgress`, `epubShowClock`, `epubShowBattery`),
+  `epubTextScale`, `epubProgress`, `epubShowClock`, `epubShowBattery`, and
+  those of `EpubSpacing`, below),
   part of `LibraryConfig` as `epubLook`. `LibrarySession.librarySettings`'
   `epubLook` / `setEpubLook` read and keep it; the session publishes it, with the
   theme it names resolved (a custom theme from the app database, none
@@ -119,16 +120,16 @@ Read the EPUB with what the app has, draw it with the app's read view.
   turns it into the pane's `ThemeData`: the app's own theme untouched
   when the books ask for nothing else, otherwise `buildAppTheme` at the
   books' brightness, its `textTheme` in the books' face. The faces:
-  Literata, bundled (`assets/fonts/literata/`, regular, italic, bold,
-  bold italic, SIL OFL 1.1 with its `OFL.txt` as an asset); `serif` and
+  Literata, bundled (`assets/fonts/literata/`, one variable file each for
+  the upright and the italic, weights 300 to 900, SIL OFL 1.1 with its
+  `OFL.txt` as an asset); `serif` and
   `monospace` with the common platform faces as fallbacks (Windows has
   no `serif` alias); the app's own for sans serif. Code blocks stay
   monospace whatever the face.
 - `lib/src/ui/epub_look_sheet.dart` — `showEpubLookSheet` /
-  `EpubLookPanel`: theme and brightness dropdowns, a chip per face (each
-  named in itself), a text-size slider that publishes to `EpubLooks`
-  while it moves and keeps the size when let go, and a switch each for
-  the clock and the battery in full screen (#1414). The book's **Aa**
+  `EpubLookPanel`: a tab each (`EpubLookTab`) for the text, its paragraphs,
+  the page and the theme; a slider shows its value on the book, through
+  `EpubLooks`, while it moves, and keeps it when let go. The book's **Aa**
   button opens it (`EpubPane.onEditLook`, from the shell through
   `ShellDetailPane` / `AttachmentView`), and so does Settings →
   Appearance → *Book appearance* (`SettingsKeys.epubLook`, in the
@@ -149,6 +150,91 @@ Tests: `test/unit/html_markdown_test.dart`, `test/unit/xhtml_source_test.dart`,
 `test/perf/epub_marks_perf_test.dart`, `test/unit/epub_look_test.dart`,
 `test/widget/epub_pane_test.dart`, `test/widget/epub_look_sheet_test.dart`,
 `test/widget/epub_look_settings_test.dart`.
+
+## How the text is set (2026-12-30)
+
+The look had a face and a size; it has the spacing, the margins, the
+hyphenation, the pages and a look per book as well. With nothing chosen a book
+is drawn as before, but for the headings: Literata is a variable font now, so
+their weight of 600 is a true 600 rather than the bold file.
+
+- **The values** are `EpubSpacing` (`lib/src/epub/epub_spacing.dart`): the
+  numbers are an enum, `EpubMeasure`, each with its key, range, step and
+  standard value, and the switches another, `EpubToggle`. A value that is the
+  standard one is not written. A new one is a line there, its key in
+  `EpubSpacing.keys` (written out: the settings use it in constant sets), its
+  place in `EpubLookTab` and its name in `epubMeasureTitle` or the sheet.
+- **They reach the text** as `ProseSetting`, a `ThemeExtension` only a book's
+  theme has (`epubThemeOf`), which `markdownThemeOf` reads: the notes, their
+  preview and the exports have none and are drawn as they were.
+- **The line being read stays at the top** as the text is set anew:
+  `EpubLineKeeper.relaid` puts back the line that was there, and the same one
+  through a whole slide of a slider.
+- **The indent** is a placeholder before the first word (`ProseSpan`), on a
+  paragraph that follows another (`ReadEntries.goesOn`): blocks of their own,
+  a list's or a quote's paragraphs have none.
+- **Hyphenation** puts soft hyphens in the words
+  (`lib/src/markdown/hyphenation/hyphenator.dart`, Liang's algorithm over the
+  TeX patterns) and lets the engine break there. The engine breaks at one but
+  draws nothing, so `RenderLineHyphens` paints the hyphen, hanging past the
+  line's end: Flutter's paragraph gives no way to make room for it in a
+  justified line. The lists are `assets/hyphenation/`, unmodified, with their
+  licences in its `README.md`; `EpubHyphens` parses one off the UI isolate the
+  first time a book asks for it. Left out for their licence or for want of one:
+  Czech, Hungarian, Latvian, Macedonian and Romanian.
+- **Neither is text.** Marks, bookmarks, the find, a selection and what is
+  copied count and hold the characters as they are read; what is laid out
+  beside them is mapped away in one place, `DrawnProse`
+  (`lib/src/markdown/render/prose_span.dart`).
+
+### A page at a time
+
+`ReadPages` (`lib/src/markdown/render/read_pages.dart`) keeps the read view the
+scroll view it is and stops it being scrolled by hand. A page is the offset it
+starts at; the sliver paints from there to where `endOf` says the last line
+that fits ends, and the next page starts at the first line after it. So a turn
+costs what is on screen, in a book of any length, and everything that speaks of
+a place in the text — the contents, links, bookmarks, the place kept, the
+progress — works on it unchanged.
+
+- Where a line ends is asked of the layout (`inkSpansOf`, which the drawn PDF
+  cuts its pages with too). A chapter's first line ends the page before it, a
+  heading at a page's foot goes to the next one, and only what is taller than a
+  page is cut.
+- A place gone to is the start of a page (`ReadJumps` lands through
+  `ReadPages.place`). So the pages are not the same from one visit to another:
+  going back from a link's target shows the page that ends there. Going back
+  over pages turned shows those, which are remembered.
+- Paginating the book instead was measured: 208 ms for a chapter of 40,000
+  words, on a desktop, at every change of the size or the window. It would have
+  given page numbers, and nothing else.
+- `EpubPagedView` hears the hand: what slides away is a picture of the page
+  left, over the new one already there. The drags are heard inside the
+  selection (`MarkdownReadView.pageHand`), which claims a finger's sideways
+  drag before anything around it.
+- Two pages are two read views: the right one starts where the left one ends
+  (`ReadPages.right`), and its keys are the left one's. A selection is one
+  view's, so it does not go from one page to the other.
+- `MarkdownReadView.reveal` brings a word into sight for the find and the voice:
+  scrolled, its paragraph goes to the top, as before; turned, a page that shows
+  it stays, and the next one is turned to.
+
+### A look for one book
+
+`EpubBookChoice` is the keys changed for a book, laid over the look of all of
+them; `EpubOwnLook` is the look a pane draws with. Only how the text is set can
+be a book's own. The choices are in one file on the device, `book-looks.json`
+in the application support folder (`EpubBookLooks`), under the library's path
+and the book's in it, or under the key a book outside a library keeps its place
+by. A comic's choices are in the synced `reading.json` instead: a direction of
+reading is the same on every device, a text size is not. They follow a move or a
+rename and are dropped with the file, as the reading place is, and are carried
+into the library with a book added to it.
+
+Tests: `test/unit/hyphenator_test.dart`, `test/unit/epub_book_looks_test.dart`,
+`test/widget/epub_spacing_test.dart`, `test/widget/epub_pages_test.dart`,
+`test/widget/epub_drawn_offsets_test.dart`,
+`test/widget/epub_look_sheet_test.dart`.
 
 ## How far it has been read (#1275)
 

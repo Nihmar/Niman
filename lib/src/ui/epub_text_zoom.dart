@@ -16,6 +16,7 @@ import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/epub_own_look.dart';
 import 'package:niman/src/ui/text_zoom_pinch.dart';
 
 /// Keeps [scale] as the books' text size in [session]'s library, the rest
@@ -28,16 +29,20 @@ Future<void> keepEpubTextScale(LibrarySession session, double scale) async {
 }
 
 /// Zooms the books' text: shows each size at once on every open book, and
-/// hands the one reached to [keep].
+/// hands the one reached to [keep]. A book with a size of its own is zoomed
+/// alone.
 final class EpubTextZoom {
-  /// A zoom whose sizes [keep] keeps.
-  const new(this.keep);
+  /// A zoom whose sizes [keep] keeps, of the book that looks as [own] says.
+  const new(this.keep, {this.own});
+
+  /// The look of the book zoomed; null when none is open.
+  final EpubOwnLook? own;
 
   /// Keeps a size reached: a key pressed, a pinch's fingers lifted.
   final ValueChanged<double> keep;
 
-  /// The books' text size now.
-  static double get scale => EpubLooks.look.textScale;
+  /// The text size now.
+  double get scale => (own?.look ?? EpubLooks.look).textScale;
 
   /// Puts [scale] on the open books, as the sheet's slider does while it
   /// moves; nothing is kept.
@@ -53,8 +58,18 @@ final class EpubTextZoom {
       steps,
       normalize: normalizeBookTextScale,
     );
-    show(zoomed);
-    keep(zoomed);
+    _zoomed(zoomed, done: true);
+  }
+
+  void _zoomed(double scale, {required bool done}) {
+    final own = this.own;
+    if (own != null && own.choice.has(EpubLook.textScaleKey)) {
+      final size = normalizeBookTextScale(scale);
+      own.change(own.look, own.look.copyWith(textScale: size), kept: done);
+    } else {
+      show(scale);
+      if (done) keep(scale);
+    }
   }
 
   /// The zoom keys, as the user has them, bound to this zoom.
@@ -69,10 +84,7 @@ final class EpubTextZoom {
   Widget pinch(Widget child) => TextZoomPinch(
     normalize: normalizeBookTextScale,
     scale: () => scale,
-    onZoom: (scale, {required done}) {
-      show(scale);
-      if (done) keep(scale);
-    },
+    onZoom: _zoomed,
     child: child,
   );
 }

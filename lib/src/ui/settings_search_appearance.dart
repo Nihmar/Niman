@@ -1,8 +1,10 @@
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/core/week_start.dart';
+import 'package:niman/src/epub/epub_spacing.dart';
 import 'package:niman/src/holidays/holiday.dart';
 import 'package:niman/src/ui/comic_labels.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
+import 'package:niman/src/ui/epub_look_slider.dart';
 import 'package:niman/src/ui/holidays/holiday_decorations.dart';
 import 'package:niman/src/ui/holidays/holiday_settings.dart';
 import 'package:niman/src/ui/settings_areas.dart';
@@ -60,7 +62,9 @@ List<SettingsSearchRow> appearanceSearchRows(SettingsSearchScope scope) {
       title: AppStrings.epubLookTitle,
       keywords:
           'font, ${AppStrings.settingsWordsThemes}, '
-          '${AppStrings.settingsWordsTextSize}',
+          '${AppStrings.settingsWordsTextSize}, '
+          '${EpubMeasure.values.map(epubMeasureTitle).join(', ')}, '
+          '${AppStrings.epubJustifyTitle}',
       rowKey: SettingsKeys.epubLook,
       value: () async =>
           epubLookSummary(await controller.librarySettings.epubLook),

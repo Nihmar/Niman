@@ -537,6 +537,56 @@ final class HindiStrings extends Strings {
   String get epubFontMono => 'मोनोस्पेस';
   @override
   String get epubTextSizeTitle => 'टेक्स्ट का आकार';
+  @override
+  String get epubScopeThis => 'यह किताब';
+  @override
+  String get epubScopeAll => 'सभी किताबें';
+  @override
+  String get epubScopeThisHint => 'यहाँ किए बदलाव केवल इस किताब के लिए हैं';
+  @override
+  String get epubScopeAllHint => 'जिन किताबों की अपनी पसंद नहीं है, उनके लिए';
+  @override
+  String get epubUseSharedLook => 'सभी किताबों के मान इस्तेमाल करें';
+  @override
+  String get epubThemeForAll => 'यह टैब सभी किताबों के लिए है';
+  @override
+  String get epubTwoPagesTitle => 'चौड़ी स्क्रीन पर दो पृष्ठ';
+  @override
+  String get epubHyphenateTitle => 'शब्द-विभाजन';
+  @override
+  String get epubHyphenateMissing => 'इस किताब की भाषा के लिए उपलब्ध नहीं';
+  @override
+  String get epubIndentTitle => 'पहली पंक्ति का इंडेंट';
+  @override
+  String get epubWeightTitle => 'पाठ की मोटाई';
+  @override
+  String get epubWeightOnlyLiterata => 'केवल Literata के साथ';
+  @override
+  String get epubTabText => 'पाठ';
+  @override
+  String get epubTabParagraphs => 'अनुच्छेद';
+  @override
+  String get epubTabPage => 'पृष्ठ';
+  @override
+  String get epubLetterSpacingTitle => 'अक्षरों के बीच की जगह';
+  @override
+  String get epubWordSpacingTitle => 'शब्दों के बीच की जगह';
+  @override
+  String get epubLineSpacingTitle => 'पंक्तियों के बीच की जगह';
+  @override
+  String get epubParagraphSpacingTitle => 'अनुच्छेदों के बीच की जगह';
+  @override
+  String get epubMarginTitle => 'हाशिये';
+  @override
+  String get epubColumnAsNotes => 'नोट्स जैसा';
+  @override
+  String get epubJustifyTitle => 'दोनों ओर संरेखित पाठ';
+  @override
+  String get epubSpacingNone => 'कोई नहीं';
+  @override
+  String get epubResetTab => 'यह टैब रीसेट करें';
+  @override
+  String get epubColumnFull => 'पाठ पहले से पूरी स्क्रीन पर है';
 
   // Books: reading progress (#1275).
   @override

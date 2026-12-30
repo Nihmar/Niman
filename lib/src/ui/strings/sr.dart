@@ -555,6 +555,56 @@ final class SerbianStrings extends Strings {
   String get epubFontMono => 'Моноспејс';
   @override
   String get epubTextSizeTitle => 'Величина текста';
+  @override
+  String get epubScopeThis => 'Ова књига';
+  @override
+  String get epubScopeAll => 'Све књиге';
+  @override
+  String get epubScopeThisHint => 'Промене овде важе само за ову књигу';
+  @override
+  String get epubScopeAllHint => 'За књиге без сопствених избора';
+  @override
+  String get epubUseSharedLook => 'Користи вредности свих књига';
+  @override
+  String get epubThemeForAll => 'Ова картица важи за све књиге';
+  @override
+  String get epubTwoPagesTitle => 'Две странице на широком екрану';
+  @override
+  String get epubHyphenateTitle => 'Растављање речи';
+  @override
+  String get epubHyphenateMissing => 'Нема за језик ове књиге';
+  @override
+  String get epubIndentTitle => 'Увлака првог реда';
+  @override
+  String get epubWeightTitle => 'Дебљина текста';
+  @override
+  String get epubWeightOnlyLiterata => 'Само уз Literata';
+  @override
+  String get epubTabText => 'Текст';
+  @override
+  String get epubTabParagraphs => 'Пасуси';
+  @override
+  String get epubTabPage => 'Страница';
+  @override
+  String get epubLetterSpacingTitle => 'Размак између слова';
+  @override
+  String get epubWordSpacingTitle => 'Размак између речи';
+  @override
+  String get epubLineSpacingTitle => 'Проред';
+  @override
+  String get epubParagraphSpacingTitle => 'Размак између пасуса';
+  @override
+  String get epubMarginTitle => 'Маргине';
+  @override
+  String get epubColumnAsNotes => 'Као белешке';
+  @override
+  String get epubJustifyTitle => 'Обострано поравнање';
+  @override
+  String get epubSpacingNone => 'Нема';
+  @override
+  String get epubResetTab => 'Врати ову картицу на подразумевано';
+  @override
+  String get epubColumnFull => 'Текст већ испуњава екран';
 
   // Books: reading progress (#1275).
   @override

@@ -3,7 +3,8 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/epub/epub_looks.dart';
+import 'package:niman/src/epub/epub_hyphens.dart';
+import 'package:niman/src/ui/epub_own_look.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/overlay_messenger.dart';
 import 'package:niman/src/ui/reader_contents/reader_contents.dart';
@@ -13,19 +14,32 @@ import 'package:niman/src/ui/reader_contents/reader_contents_pane.dart';
 /// look changes, with [contents] to show in it.
 final class EpubPaneLook extends StatelessWidget {
   /// The look around [pane].
-  const new({required this.contents, required this.pane, super.key});
+  const new({
+    required this.contents,
+    required this.own,
+    required this.language,
+    required this.pane,
+    super.key,
+  });
 
   /// The contents of the book read.
   final ReaderContents contents;
 
+  /// The look the book is drawn in.
+  final EpubOwnLook own;
+
+  /// The language of the book read, once it is read and when it says one.
+  final String? language;
+
   /// Builds the pane.
   final WidgetBuilder pane;
 
+  /// What the look is made of.
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: EpubLooks.revision,
+    listenable: Listenable.merge([own, EpubHyphens.instance]),
     builder: (context, _) => Theme(
-      data: epubThemeOf(context),
+      data: epubThemeOf(context, look: own.look, language: language),
       child: ReaderContentsScope(
         contents: contents,
         theme: epubPanelThemeOf(context),

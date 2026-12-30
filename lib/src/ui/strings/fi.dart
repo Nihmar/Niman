@@ -553,6 +553,57 @@ final class FinnishStrings extends Strings {
   String get epubFontMono => 'Tasalevyinen';
   @override
   String get epubTextSizeTitle => 'Tekstin koko';
+  @override
+  String get epubScopeThis => 'Tämä kirja';
+  @override
+  String get epubScopeAll => 'Kaikki kirjat';
+  @override
+  String get epubScopeThisHint =>
+      'Tässä tehdyt muutokset koskevat vain tätä kirjaa';
+  @override
+  String get epubScopeAllHint => 'Kirjoille, joilla ei ole omia valintoja';
+  @override
+  String get epubUseSharedLook => 'Käytä kaikkien kirjojen arvoja';
+  @override
+  String get epubThemeForAll => 'Tämä välilehti koskee kaikkia kirjoja';
+  @override
+  String get epubTwoPagesTitle => 'Kaksi sivua leveällä näytöllä';
+  @override
+  String get epubHyphenateTitle => 'Tavutus';
+  @override
+  String get epubHyphenateMissing => 'Ei saatavilla tämän kirjan kielelle';
+  @override
+  String get epubIndentTitle => 'Ensimmäisen rivin sisennys';
+  @override
+  String get epubWeightTitle => 'Tekstin paksuus';
+  @override
+  String get epubWeightOnlyLiterata => 'Vain Literatalla';
+  @override
+  String get epubTabText => 'Teksti';
+  @override
+  String get epubTabParagraphs => 'Kappaleet';
+  @override
+  String get epubTabPage => 'Sivu';
+  @override
+  String get epubLetterSpacingTitle => 'Kirjainväli';
+  @override
+  String get epubWordSpacingTitle => 'Sanaväli';
+  @override
+  String get epubLineSpacingTitle => 'Riviväli';
+  @override
+  String get epubParagraphSpacingTitle => 'Kappaleväli';
+  @override
+  String get epubMarginTitle => 'Marginaalit';
+  @override
+  String get epubColumnAsNotes => 'Kuten muistiinpanoissa';
+  @override
+  String get epubJustifyTitle => 'Tasattu teksti';
+  @override
+  String get epubSpacingNone => 'Ei mitään';
+  @override
+  String get epubResetTab => 'Palauta tämä välilehti';
+  @override
+  String get epubColumnFull => 'Teksti täyttää jo näytön';
 
   // Books: reading progress (#1275).
   @override

@@ -56,7 +56,7 @@ Map<String, String> _faces() => <String, String>{
     'material_fonts',
     'Roboto-Regular.ttf',
   ),
-  _codeFace: p.join('assets', 'fonts', 'literata', 'Literata-Bold.ttf'),
+  _codeFace: p.join('assets', 'fonts', 'literata', 'Literata.ttf'),
 };
 
 /// How much wider the code face sets the cell than the note face, at least:

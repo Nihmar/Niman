@@ -8,6 +8,7 @@ import 'package:niman/src/markdown/render/block_height_map.dart';
 import 'package:niman/src/markdown/render/footnote_list.dart';
 import 'package:niman/src/markdown/render/markdown_blocks_sliver.dart';
 import 'package:niman/src/markdown/render/read_entries.dart';
+import 'package:niman/src/markdown/render/read_pages.dart';
 import 'package:niman/src/markdown/render/read_segments.dart';
 import 'package:niman/src/preview/math_cache.dart';
 
@@ -27,6 +28,7 @@ List<Widget> readSlivers({
   required MathCache mathCache,
   required ReadBlockBuilder blockAt,
   Widget Function(int number, Widget row)? footnoteWrap,
+  ReadPages? pages,
 }) {
   return <Widget>[
     SliverPadding(
@@ -40,6 +42,7 @@ List<Widget> readSlivers({
           ? SliverMarkdownBlocks(
               heights: heights,
               reading: true,
+              pages: pages,
               delegate: SliverChildBuilderDelegate(
                 (context, index) => blockAt(context, index, width),
                 childCount: heights.length,
@@ -88,5 +91,12 @@ List<Widget> readSlivers({
         wrap: footnoteWrap,
       ),
     ),
+    // Room for the last page to start at the top of the view as any other.
+    if (pages != null)
+      SliverLayoutBuilder(
+        builder: (context, constraints) => SliverToBoxAdapter(
+          child: SizedBox(height: constraints.viewportMainAxisExtent),
+        ),
+      ),
   ];
 }

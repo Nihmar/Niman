@@ -560,6 +560,56 @@ final class MacedonianStrings extends Strings {
   String get epubFontMono => 'Моноспејс';
   @override
   String get epubTextSizeTitle => 'Големина на текстот';
+  @override
+  String get epubScopeThis => 'Оваа книга';
+  @override
+  String get epubScopeAll => 'Сите книги';
+  @override
+  String get epubScopeThisHint => 'Промените тука важат само за оваа книга';
+  @override
+  String get epubScopeAllHint => 'За книгите без свои избори';
+  @override
+  String get epubUseSharedLook => 'Користи ги вредностите на сите книги';
+  @override
+  String get epubThemeForAll => 'Ова јазиче важи за сите книги';
+  @override
+  String get epubTwoPagesTitle => 'Две страници на широк екран';
+  @override
+  String get epubHyphenateTitle => 'Делење зборови';
+  @override
+  String get epubHyphenateMissing => 'Нема за јазикот на оваа книга';
+  @override
+  String get epubIndentTitle => 'Вовлекување на првиот ред';
+  @override
+  String get epubWeightTitle => 'Дебелина на текстот';
+  @override
+  String get epubWeightOnlyLiterata => 'Само со Literata';
+  @override
+  String get epubTabText => 'Текст';
+  @override
+  String get epubTabParagraphs => 'Пасуси';
+  @override
+  String get epubTabPage => 'Страница';
+  @override
+  String get epubLetterSpacingTitle => 'Растојание меѓу буквите';
+  @override
+  String get epubWordSpacingTitle => 'Растојание меѓу зборовите';
+  @override
+  String get epubLineSpacingTitle => 'Проред';
+  @override
+  String get epubParagraphSpacingTitle => 'Растојание меѓу пасусите';
+  @override
+  String get epubMarginTitle => 'Маргини';
+  @override
+  String get epubColumnAsNotes => 'Како белешките';
+  @override
+  String get epubJustifyTitle => 'Двострано порамнување';
+  @override
+  String get epubSpacingNone => 'Нема';
+  @override
+  String get epubResetTab => 'Врати го ова јазиче';
+  @override
+  String get epubColumnFull => 'Текстот веќе го исполнува екранот';
 
   // Books: reading progress (#1275).
   @override

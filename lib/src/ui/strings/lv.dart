@@ -552,6 +552,56 @@ final class LatvianStrings extends Strings {
   String get epubFontMono => 'Vienplatuma';
   @override
   String get epubTextSizeTitle => 'Teksta lielums';
+  @override
+  String get epubScopeThis => 'Šī grāmata';
+  @override
+  String get epubScopeAll => 'Visas grāmatas';
+  @override
+  String get epubScopeThisHint => 'Šeit mainītais attiecas tikai uz šo grāmatu';
+  @override
+  String get epubScopeAllHint => 'Grāmatām bez savām izvēlēm';
+  @override
+  String get epubUseSharedLook => 'Lietot visu grāmatu vērtības';
+  @override
+  String get epubThemeForAll => 'Šī cilne attiecas uz visām grāmatām';
+  @override
+  String get epubTwoPagesTitle => 'Divas lappuses platā ekrānā';
+  @override
+  String get epubHyphenateTitle => 'Zilbju dalīšana';
+  @override
+  String get epubHyphenateMissing => 'Nav pieejama šīs grāmatas valodai';
+  @override
+  String get epubIndentTitle => 'Pirmās rindas atkāpe';
+  @override
+  String get epubWeightTitle => 'Teksta biezums';
+  @override
+  String get epubWeightOnlyLiterata => 'Tikai ar Literata';
+  @override
+  String get epubTabText => 'Teksts';
+  @override
+  String get epubTabParagraphs => 'Rindkopas';
+  @override
+  String get epubTabPage => 'Lappuse';
+  @override
+  String get epubLetterSpacingTitle => 'Atstarpe starp burtiem';
+  @override
+  String get epubWordSpacingTitle => 'Atstarpe starp vārdiem';
+  @override
+  String get epubLineSpacingTitle => 'Rindstarpa';
+  @override
+  String get epubParagraphSpacingTitle => 'Atstarpe starp rindkopām';
+  @override
+  String get epubMarginTitle => 'Piemales';
+  @override
+  String get epubColumnAsNotes => 'Kā piezīmēm';
+  @override
+  String get epubJustifyTitle => 'Abpusēji līdzināts teksts';
+  @override
+  String get epubSpacingNone => 'Nav';
+  @override
+  String get epubResetTab => 'Atiestatīt šo cilni';
+  @override
+  String get epubColumnFull => 'Teksts jau aizpilda ekrānu';
 
   // Books: reading progress (#1275).
   @override
