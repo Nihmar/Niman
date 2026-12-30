@@ -290,8 +290,7 @@ final class SyncServerDevice {
   }
 
   Future<void> close() async {
-    // A sync a widget test's own clock began never ends without it.
-    await service?.close(wait: const Duration(seconds: 1));
+    await service?.close();
     await engine.close();
     await ops.writer.indexed;
     await index.close();

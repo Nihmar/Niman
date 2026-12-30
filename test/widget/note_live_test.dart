@@ -49,6 +49,10 @@ void main() {
       final service = await one.start();
       await SyncServerDevice.until(() => service.server.connected);
     }
+    // The note runs on the test's clock, a sync does not: from here on this
+    // device syncs only when asked to.
+    await b.engine.idle;
+    b.service!.scheduler.dispose();
   }
 
   Future<void> stop() async {
@@ -152,8 +156,12 @@ void main() {
     expect(note.editorParts.saves.dirty, isFalse);
     // The other leaves: the file, which came meanwhile, is what is shown.
     await tester.runAsync(ada.close);
-    await until(tester, () => b.read('a.md') == 'one more\ntwo\n');
     await until(tester, () => !note.editorParts.live.ownsText);
+    await tester.runAsync(() async {
+      while (b.read('a.md') != 'one more\ntwo\n') {
+        await b.sync();
+      }
+    });
     await until(tester, () => shown(tester) == 'one more\ntwo\n');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 4));
