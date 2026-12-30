@@ -32,6 +32,8 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/tree.dart';
 
+import 'own_data.dart';
+
 const String libraryPath = '/tmp/niman/repro_lib';
 
 /// The path of the ~931k char note in the copied library.
@@ -39,6 +41,7 @@ const String bigNote =
     'Projects/learning/math/Geometria/Geometria 1/Geometria 1.md';
 
 void main() {
+  useOwnData();
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
   testWidgets('A: no note on screen, backlink left empty', (tester) async {

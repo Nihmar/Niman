@@ -37,9 +37,11 @@ import 'package:path/path.dart' as p;
 import '../test/fakes/fake_sync_secret_store.dart';
 import '../test/fakes/fake_webdav_server.dart';
 import '../test/fakes/phone_nav.dart';
+import 'own_data.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  useOwnData();
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
   late FakeWebDavServer server;

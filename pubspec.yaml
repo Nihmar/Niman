@@ -181,6 +181,10 @@ dev_dependencies:
   integration_test:
     sdk: flutter
 
+  # The folders of the platform, replaced by an integration test's own, which
+  # runs the real app (integration_test/own_data.dart).
+  path_provider_platform_interface: ^2.1.2
+
   # Strict lint set for the whole project.
   very_good_analysis: ^11.0.0
 
