@@ -56,6 +56,7 @@ final class BlockView extends StatelessWidget {
     this.printed = false,
     this.outerItems = 0,
     this.indented = false,
+    this.blankLines,
     super.key,
   });
 
@@ -110,6 +111,10 @@ final class BlockView extends StatelessWidget {
   /// Whether the block, when it is a paragraph, starts with the setting's
   /// indent: it goes on from the one before it.
   final bool indented;
+
+  /// How tall a blank line is where the block is one, in lines; the
+  /// setting's by itself.
+  final double? blankLines;
 
   /// Past this many containers inside one another, one is drawn as its
   /// blocks alone, with no bar or marker column of its own: a pathological
@@ -190,6 +195,7 @@ final class _Drawer {
       availableWidth: width,
       printed: view.printed,
       indented: view.indented && nesting == 0,
+      blankLines: nesting == 0 ? view.blankLines : null,
     ),
   };
 

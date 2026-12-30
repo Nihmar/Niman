@@ -47,6 +47,7 @@ final class LeafView extends StatelessWidget {
     this.availableWidth,
     this.printed = false,
     this.indented = false,
+    this.blankLines,
     super.key,
   });
 
@@ -76,6 +77,9 @@ final class LeafView extends StatelessWidget {
   /// Whether a paragraph's first line starts in from the others, by the
   /// theme's setting.
   final bool indented;
+
+  /// How tall a blank line is, in lines; the setting's by itself.
+  final double? blankLines;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +113,8 @@ final class LeafView extends StatelessWidget {
     BlockKind.blank => SizedBox(
       height:
           leaf.lines.length *
-          MediaQuery.textScalerOf(context).scale(theme.blankHeight),
+          _row(context) *
+          (blankLines ?? theme.setting.blankLines),
     ),
     BlockKind.html => _html(),
     BlockKind.div => SizedBox(

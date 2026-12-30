@@ -126,6 +126,14 @@ void main() {
       const EpubSpacing().withMeasure(EpubMeasure.paragraphs, 0),
     );
     expect(under(tester), closeTo(0, 0.1));
+    // A title keeps its line, however close the paragraphs are.
+    final title = text(tester, 'One');
+    expect(
+      text(tester, 'The first').localToGlobal(Offset.zero).dy -
+          title.localToGlobal(Offset.zero).dy -
+          title.size.height,
+      closeTo(21, 0.1),
+    );
     await tester.pumpWidget(const SizedBox());
   });
 

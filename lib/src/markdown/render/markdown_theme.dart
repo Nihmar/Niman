@@ -177,10 +177,6 @@ final class MarkdownTheme {
   /// How the prose is spaced and set.
   final ProseSetting setting;
 
-  /// How tall a blank line is drawn: at the text's own size, as
-  /// [lineHeight] is.
-  double get blankHeight => lineHeight * setting.blankLines;
-
   /// How tall a fenced div's fence line is drawn (#729): half an em of
   /// the body text, at its own size — a reader scales it as it scales
   /// [lineHeight]. The room above a column's first block, and the

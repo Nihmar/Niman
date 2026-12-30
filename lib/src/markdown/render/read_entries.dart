@@ -96,6 +96,16 @@ final class ReadEntries {
     lineHeight: 21,
   );
 
+  /// How tall a blank line of block [index] is, in lines: the setting's, but a
+  /// whole one at least beside a heading, which keeps its distance however
+  /// close the paragraphs are.
+  double blankLinesAt(int index) {
+    final set = (_theme ?? _fallbackTheme).setting.blankLines;
+    bool heads(int at) =>
+        at >= 0 && at < _blocks.length && _blocks[at].kind == BlockKind.heading;
+    return set < 1 && (heads(index - 1) || heads(index + 1)) ? 1 : set;
+  }
+
   /// Whether block [index] is a paragraph of prose going on from what comes
   /// before it, which a book indents: not the first of the text, nor the
   /// first after a heading or a rule, nor an item's.
@@ -349,7 +359,7 @@ final class ReadEntries {
       BlockKind.heading => line * 1.3,
       BlockKind.math => block.lineCount * line * 1.6,
       BlockKind.div => textScaler.scale(theme.divBand),
-      BlockKind.blank => block.lineCount * textScaler.scale(theme.blankHeight),
+      BlockKind.blank => block.lineCount * line * blankLinesAt(index),
       BlockKind.fencedCode ||
       BlockKind.indentedCode ||
       BlockKind.table ||
