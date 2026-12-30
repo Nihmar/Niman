@@ -4682,184 +4682,128 @@ abstract base class Strings {
   String get renameRulesExampleEdit;
   String get renameRulesEmpty;
 
-  // The sync server.
-  String get srvBackend => 'Niman server';
-  String get srvPreview =>
-      'The Niman server is new: it works, but it is still being tried out. Your files stay on every device as always; keep a backup of them.';
-  String get srvAddress => 'Address or link';
-  String get srvAddressAbout =>
-      'The address of your own server, or a link someone gave you: an invitation, or one made on another device of yours.';
-  String get srvBack => 'Back';
-  String get srvContinue => 'Continue';
-  String get srvRetry => 'Try again';
-  String get srvDone => 'Done';
-  String get srvLater => 'Later';
-  String get srvCopy => 'Copy';
-  String get srvCopied => 'Copied';
-  String get srvSetupAbout =>
-      'This server is new. It printed a setup code when it started: whoever enters it owns the server.';
-  String get srvSetupCode => 'Setup code';
-  String get srvYourName => 'Your name, as others see it';
-  String get srvRecoverAbout =>
-      'This server is already in use. To enter with this device, make a link on another device of yours (Sync, Devices, Add a device), or enter your recovery code here.';
-  String srvInvited(String from, String title) =>
-      '$from shares “$title” with you';
-  String get srvJoinMerges =>
-      'What is in this library and what is on the server become one. Nothing is deleted: where a file differs, you choose.';
-  String get srvChooseLibrary => 'Which library';
-  String get srvNewLibrary => 'This library, new on the server';
-  String srvCopiedLibrary(String path) =>
-      'A copy of the library as it was: $path';
-  String get srvRecoveryTitle => 'Recovery code';
-  String get srvRecoveryBody =>
-      'Your notes are encrypted, and the server cannot open them. If you lose all your devices, this code is the only way back in. Write it on paper; whoever has it can read everything.';
-  String get srvRecoveryKept => 'I have written it down';
-  String get srvRecoveryAbout =>
-      'The only way back in if you lose all your devices';
-  String get srvRecoveryMissing =>
-      'Not written down yet: without it, losing your devices means losing what is on the server';
-  String get srvLinkQr => 'The link as a QR code';
-  String get srvRoleOwner => 'Owner';
-  String get srvRoleOwnerAbout => 'Reads, writes and decides who else is in';
-  String get srvRoleEditor => 'Can write';
-  String get srvRoleEditorAbout => 'Reads and changes everything';
-  String get srvRoleReader => 'Can read';
-  String get srvRoleReaderAbout => 'Reads, and cannot change anything';
-  String get srvPeople => 'People';
-  String srvYou(String name) => '$name (you)';
-  String get srvThroughLibrary => 'from the library';
-  String get srvInvite => 'Invite someone';
-  String get srvInviteAbout => 'A link for one person, good for three days';
-  String get srvInviteRole => 'What may they do?';
-  String srvInviteTitle(String title) => 'Invitation to “$title”';
-  String get srvInviteBody =>
-      'Send this link to one person: it works once, within three days. They paste it in Niman, under Sync, Niman server.';
-  String get srvChangeRole => 'Change what they may do';
-  String get srvRemovePerson => 'Remove';
-  String srvRemovePersonTitle(String name) => 'Remove $name?';
-  String get srvRemovePersonBody =>
-      'From now on they receive nothing new. What they already have on their devices stays there.';
-  String get srvLeave => 'Leave this library';
-  String get srvLeaveAbout =>
-      'It stops syncing with this device. Your files here stay.';
-  String get srvDevices => 'Your devices';
-  String get srvDevicesAbout => 'Add another, or remove one you lost';
-  String get srvThisDevice => 'This device';
-  String get srvUnnamedDevice => 'A device with no name';
-  String srvSeen(String when) => 'Last here: $when';
-  String get srvAddDevice => 'Add a device';
-  String get srvAddDeviceAbout =>
-      'A link for another device of yours, good for half an hour';
-  String get srvAddDeviceBody =>
-      'Open Niman on the other device, under Sync, Niman server, and paste this link, or frame it with the camera. It gives access to everything you have on the server: do not send it to anyone.';
-  String get srvRemoveDevice => 'Remove this device';
-  String srvRemoveDeviceTitle(String name) => 'Remove $name?';
-  String get srvRemoveDeviceBody =>
-      'It can no longer sync, and your keys are changed. You get a new recovery code: the old one stops working.';
-  String get srvConnected => 'Connected';
-  String get srvNotConnected => 'Not connected';
-  String get srvSharedFolder => 'Shared folder';
-  String get srvSharedNote => 'Shared note';
-  String get srvShareAction => 'Share…';
-  String get srvShare => 'Share';
-  String srvShareTitle(String name) => 'Share “$name”?';
-  String get srvShareFolderBody =>
-      'It stays where it is in your library, with everything in it. Then you invite people, each to read or to write.';
-  String get srvShareNoteBody =>
-      'It stays where it is in your library, and the pictures it shows go with it. Then you invite people, each to read or to write.';
-  String get srvUnshare => 'Stop sharing';
-  String get srvUnshareAbout =>
-      'Everyone else loses access; what they already have on their devices stays there. In your library nothing changes.';
-  String get srvPage => 'The server’s page';
-  String get srvPageAbout =>
-      'Status, statistics and settings of the server, in the browser';
-  String get srvLiveTitle => 'Write together live';
-  String get srvLiveAbout =>
-      'While a note is open in two places, each sees the other’s letters and cursor';
-  String srvLiveWith(String names) => 'Here now: $names';
-  String get srvReadOnly => 'You can read this note, not change it';
-  String get srvPlainTitle => 'Readable copy on the server';
-  String get srvPlainAbout =>
-      'The server also writes the files in a folder, to open and back up. Whoever runs the server can read them.';
-  String get srvPlainOff =>
-      'The folder is deleted from the server, and the library gets a new key.';
-  String get srvVersions => 'On the server';
-  String get srvVersionsAbout => 'Versions from every device';
-  String get srvDeleted => 'Deleted on the server';
-  String get srvDeletedAbout => 'Files deleted from any device, to take back';
-  String srvBy(String name, String when) => '$name, $when';
-  String get srvRestore => 'Restore';
-  String srvRestored(String path) => 'Restored: $path';
-  String get srvErase => 'Delete for ever';
-  String get srvEraseBody =>
-      'The file and all its versions are deleted from the server, and nobody can take them back.';
-  String get srvNothing => 'Nothing here';
-  String get srvErrorOffline => 'The server does not answer.';
-  String get srvErrorNoAccount =>
-      'The server does not know this device, or no longer.';
-  String get srvErrorLinkGone =>
-      'This link was already used, or is too old. Ask for another.';
-  String get srvErrorWrongCode => 'This code is not good, or no longer.';
-  String get srvErrorWrongRecovery =>
-      'This is not a recovery code of this server.';
-  String get srvErrorAlreadySetUp => 'This server already has an owner.';
-  String get srvErrorAlreadyIn => 'You are already in.';
-  String get srvErrorLastOwner =>
-      'There must be at least one owner. Make someone else an owner first.';
-  String get srvErrorCreating =>
-      'On this server only its owner may add libraries. Ask for an invitation.';
-  String get srvErrorFull => 'The library has no space left on the server.';
-  String get srvErrorSharedAlready =>
-      'Something in it is already shared. Stop sharing that first.';
-  String get srvErrorRights => 'You may not do this here.';
-  String get srvErrorVersion =>
-      'The app and the server are too far apart. Update the older one.';
-  String get srvErrorNotAServer => 'There is no Niman server at this address.';
-  String srvErrorOther(String why) => 'It did not work: $why';
-  String get sealTitle => 'Encryption on this device';
-  String get sealOn => 'On';
-  String get sealOff => 'Off';
-  String get sealAbout =>
-      'The files of this library are encrypted on this device, and only Niman opens them, with a password.';
-  String get sealAboutOthers =>
-      'Other programs can no longer open them here, and the names of files and folders can still be read. Your other devices and the server do not change.';
-  String get sealAboutForget =>
-      'Without the password nobody can open these files again. Write it down.';
-  String get sealAboutLess =>
-      'Widgets show nothing of this library, and reminders do not say what they are about.';
-  String get sealPassword => 'Password';
-  String get sealAgain => 'The password again';
-  String get sealDiffer => 'The two passwords are not the same.';
-  String get sealShort => 'Use at least 8 characters.';
-  String get sealWrong => 'This is not the password.';
-  String get sealKeep => 'Open without asking on this device';
-  String get sealKeepAbout =>
-      'The key is kept by the system. Whoever can use this device can open the library.';
-  String get sealStart => 'Encrypt the library';
-  String get sealWorking => 'Encrypting the files';
-  String get sealOpening => 'Removing the encryption';
-  String get sealWait =>
-      'Leave Niman open. If it is stopped, nothing is lost: it goes on the next time the library is opened.';
-  String sealProgress(String done, String all) => '$done of $all files';
-  String get sealDone => 'The library is encrypted.';
-  String get sealUndone => 'The library is no longer encrypted.';
-  String sealLeft(String files) =>
-      'These files could not be changed and are as they were: $files';
-  String sealAsk(String name) => '“$name” is encrypted';
-  String get sealUnlock => 'Open';
-  String get sealOthers => 'Other libraries';
-  String get sealLock => 'Lock now';
-  String get sealLockAbout =>
-      'Closes the library, and asks for the password the next time';
-  String get sealChange => 'Change the password';
-  String get sealNew => 'New password';
-  String get sealChanged => 'The password was changed.';
-  String get sealStop => 'Remove the encryption';
-  String get sealStopAbout =>
-      'Whoever can use this device can read the files again.';
-  String get sealReminder => 'A reminder';
-  String get sealReminderAbout => 'Open Niman to read it.';
-  String get sealCopied =>
-      'This is a readable copy: what you change in it does not come back to the library.';
+  // The sync server and the encryption on the device.
+  String get srvBackend;
+  String get srvPreview;
+  String get srvAddress;
+  String get srvAddressAbout;
+  String get srvContinue;
+  String get srvSetupAbout;
+  String get srvSetupCode;
+  String get srvYourName;
+  String get srvRecoverAbout;
+  String srvInvited(String from, String title);
+  String get srvJoinMerges;
+  String get srvChooseLibrary;
+  String get srvNewLibrary;
+  String srvCopiedLibrary(String path);
+  String get srvRecoveryTitle;
+  String get srvRecoveryBody;
+  String get srvRecoveryKept;
+  String get srvRecoveryAbout;
+  String get srvRecoveryMissing;
+  String get srvLinkQr;
+  String get srvRoleOwner;
+  String get srvRoleOwnerAbout;
+  String get srvRoleEditor;
+  String get srvRoleEditorAbout;
+  String get srvRoleReader;
+  String get srvRoleReaderAbout;
+  String get srvPeople;
+  String srvYou(String name);
+  String get srvThroughLibrary;
+  String get srvInvite;
+  String get srvInviteAbout;
+  String get srvInviteRole;
+  String srvInviteTitle(String title);
+  String get srvInviteBody;
+  String get srvChangeRole;
+  String srvRemovePersonTitle(String name);
+  String get srvRemovePersonBody;
+  String get srvLeave;
+  String get srvLeaveAbout;
+  String get srvDevices;
+  String get srvDevicesAbout;
+  String get srvThisDevice;
+  String get srvUnnamedDevice;
+  String srvSeen(String when);
+  String get srvAddDevice;
+  String get srvAddDeviceAbout;
+  String get srvAddDeviceBody;
+  String get srvRemoveDevice;
+  String get srvRemoveDeviceBody;
+  String get srvConnected;
+  String get srvNotConnected;
+  String get srvSharedFolder;
+  String get srvSharedNote;
+  String get srvShareAction;
+  String get srvShare;
+  String srvShareTitle(String name);
+  String get srvShareFolderBody;
+  String get srvShareNoteBody;
+  String get srvUnshare;
+  String get srvUnshareAbout;
+  String get srvPage;
+  String get srvPageAbout;
+  String get srvLiveTitle;
+  String get srvLiveAbout;
+  String srvLiveWith(String names);
+  String get srvReadOnly;
+  String get srvPlainTitle;
+  String get srvPlainAbout;
+  String get srvPlainOff;
+  String get srvVersions;
+  String get srvVersionsAbout;
+  String get srvDeleted;
+  String get srvDeletedAbout;
+  String srvRestored(String path);
+  String get srvEraseBody;
+  String get srvNothing;
+  String get srvErrorOffline;
+  String get srvErrorNoAccount;
+  String get srvErrorLinkGone;
+  String get srvErrorWrongCode;
+  String get srvErrorWrongRecovery;
+  String get srvErrorAlreadySetUp;
+  String get srvErrorAlreadyIn;
+  String get srvErrorLastOwner;
+  String get srvErrorCreating;
+  String get srvErrorFull;
+  String get srvErrorSharedAlready;
+  String get srvErrorRights;
+  String get srvErrorVersion;
+  String get srvErrorNotAServer;
+  String srvErrorOther(String why);
+  String get sealTitle;
+  String get sealAbout;
+  String get sealAboutOthers;
+  String get sealAboutForget;
+  String get sealAboutLess;
+  String get sealAgain;
+  String get sealDiffer;
+  String get sealShort;
+  String get sealWrong;
+  String get sealKeep;
+  String get sealKeepAbout;
+  String get sealStart;
+  String get sealWorking;
+  String get sealOpening;
+  String get sealWait;
+  String sealProgress(String done, String all);
+  String get sealDone;
+  String get sealUndone;
+  String sealLeft(String files);
+  String sealAsk(String name);
+  String get sealOthers;
+  String get sealLock;
+  String get sealLockAbout;
+  String get sealChange;
+  String get sealNew;
+  String get sealChanged;
+  String get sealStop;
+  String get sealStopAbout;
+  String get sealReminder;
+  String get sealReminderAbout;
+  String get sealCopied;
   // End of the sync server.
 }

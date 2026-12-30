@@ -4326,18 +4326,12 @@ final class AppStrings {
   static String get renameRulesExampleEdit => _s.renameRulesExampleEdit;
   static String get renameRulesEmpty => _s.renameRulesEmpty;
 
-  // The sync server.
+  // The sync server and the encryption on the device.
   static String get srvBackend => _s.srvBackend;
   static String get srvPreview => _s.srvPreview;
   static String get srvAddress => _s.srvAddress;
   static String get srvAddressAbout => _s.srvAddressAbout;
-  static String get srvBack => _s.srvBack;
   static String get srvContinue => _s.srvContinue;
-  static String get srvRetry => _s.srvRetry;
-  static String get srvDone => _s.srvDone;
-  static String get srvLater => _s.srvLater;
-  static String get srvCopy => _s.srvCopy;
-  static String get srvCopied => _s.srvCopied;
   static String get srvSetupAbout => _s.srvSetupAbout;
   static String get srvSetupCode => _s.srvSetupCode;
   static String get srvYourName => _s.srvYourName;
@@ -4369,7 +4363,6 @@ final class AppStrings {
   static String srvInviteTitle(String title) => _s.srvInviteTitle(title);
   static String get srvInviteBody => _s.srvInviteBody;
   static String get srvChangeRole => _s.srvChangeRole;
-  static String get srvRemovePerson => _s.srvRemovePerson;
   static String srvRemovePersonTitle(String name) =>
       _s.srvRemovePersonTitle(name);
   static String get srvRemovePersonBody => _s.srvRemovePersonBody;
@@ -4384,8 +4377,6 @@ final class AppStrings {
   static String get srvAddDeviceAbout => _s.srvAddDeviceAbout;
   static String get srvAddDeviceBody => _s.srvAddDeviceBody;
   static String get srvRemoveDevice => _s.srvRemoveDevice;
-  static String srvRemoveDeviceTitle(String name) =>
-      _s.srvRemoveDeviceTitle(name);
   static String get srvRemoveDeviceBody => _s.srvRemoveDeviceBody;
   static String get srvConnected => _s.srvConnected;
   static String get srvNotConnected => _s.srvNotConnected;
@@ -4411,10 +4402,7 @@ final class AppStrings {
   static String get srvVersionsAbout => _s.srvVersionsAbout;
   static String get srvDeleted => _s.srvDeleted;
   static String get srvDeletedAbout => _s.srvDeletedAbout;
-  static String srvBy(String name, String when) => _s.srvBy(name, when);
-  static String get srvRestore => _s.srvRestore;
   static String srvRestored(String path) => _s.srvRestored(path);
-  static String get srvErase => _s.srvErase;
   static String get srvEraseBody => _s.srvEraseBody;
   static String get srvNothing => _s.srvNothing;
   static String get srvErrorOffline => _s.srvErrorOffline;
@@ -4433,13 +4421,10 @@ final class AppStrings {
   static String get srvErrorNotAServer => _s.srvErrorNotAServer;
   static String srvErrorOther(String why) => _s.srvErrorOther(why);
   static String get sealTitle => _s.sealTitle;
-  static String get sealOn => _s.sealOn;
-  static String get sealOff => _s.sealOff;
   static String get sealAbout => _s.sealAbout;
   static String get sealAboutOthers => _s.sealAboutOthers;
   static String get sealAboutForget => _s.sealAboutForget;
   static String get sealAboutLess => _s.sealAboutLess;
-  static String get sealPassword => _s.sealPassword;
   static String get sealAgain => _s.sealAgain;
   static String get sealDiffer => _s.sealDiffer;
   static String get sealShort => _s.sealShort;
@@ -4456,7 +4441,6 @@ final class AppStrings {
   static String get sealUndone => _s.sealUndone;
   static String sealLeft(String files) => _s.sealLeft(files);
   static String sealAsk(String name) => _s.sealAsk(name);
-  static String get sealUnlock => _s.sealUnlock;
   static String get sealOthers => _s.sealOthers;
   static String get sealLock => _s.sealLock;
   static String get sealLockAbout => _s.sealLockAbout;

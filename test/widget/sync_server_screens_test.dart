@@ -150,7 +150,7 @@ void main() {
         const entry = ServerEntry(label: 'phone');
         await entry.join(await entry.open(link), name: 'Bob');
       });
-      await tester.tap(find.text(AppStrings.srvDone));
+      await tester.tap(find.text(AppStrings.tourDone));
       await waitFor(tester, find.text('Bob'));
       expect(find.text(AppStrings.srvRoleReader), findsOneWidget);
       await tester.pageBack();

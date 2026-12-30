@@ -9286,4 +9286,342 @@ final class GreekStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Κανένας κανόνας: επιλέξτε συνταγή ή προσθέστε έναν.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Διακομιστής Niman';
+  @override
+  String get srvPreview =>
+      'Ο διακομιστής Niman είναι νέος: λειτουργεί, αλλά δοκιμάζεται ακόμη. Τα '
+      'αρχεία σας μένουν όπως πάντα σε κάθε συσκευή· κρατήστε ένα αντίγραφο '
+      'ασφαλείας.';
+  @override
+  String get srvAddress => 'Διεύθυνση ή σύνδεσμος';
+  @override
+  String get srvAddressAbout =>
+      'Η διεύθυνση του δικού σας διακομιστή ή ένας σύνδεσμος που σας έδωσαν: '
+      'μια πρόσκληση ή ένας που φτιάξατε σε άλλη συσκευή σας.';
+  @override
+  String get srvContinue => 'Συνέχεια';
+  @override
+  String get srvSetupAbout =>
+      'Αυτός ο διακομιστής είναι νέος. Όταν ξεκίνησε, εμφάνισε έναν κωδικό '
+      'ρύθμισης: όποιος τον εισαγάγει γίνεται ιδιοκτήτης του διακομιστή.';
+  @override
+  String get srvSetupCode => 'Κωδικός ρύθμισης';
+  @override
+  String get srvYourName => 'Το όνομά σας, όπως το βλέπουν οι άλλοι';
+  @override
+  String get srvRecoverAbout =>
+      'Αυτός ο διακομιστής χρησιμοποιείται ήδη. Για να μπείτε με αυτή τη '
+      'συσκευή, φτιάξτε έναν σύνδεσμο σε άλλη συσκευή σας (Συγχρονισμός, «Οι '
+      'συσκευές σας», «Προσθήκη συσκευής») ή εισαγάγετε εδώ τον κωδικό '
+      'ανάκτησης.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from: κοινή χρήση του «$title» μαζί σας';
+  @override
+  String get srvJoinMerges =>
+      'Ό,τι υπάρχει σε αυτή τη βιβλιοθήκη και ό,τι υπάρχει στον διακομιστή '
+      'γίνονται ένα. Δεν διαγράφεται τίποτα: όπου ένα αρχείο διαφέρει, '
+      'επιλέγετε εσείς.';
+  @override
+  String get srvChooseLibrary => 'Ποια βιβλιοθήκη';
+  @override
+  String get srvNewLibrary => 'Αυτή η βιβλιοθήκη, νέα στον διακομιστή';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'Ένα αντίγραφο της βιβλιοθήκης όπως ήταν: $path';
+  @override
+  String get srvRecoveryTitle => 'Κωδικός ανάκτησης';
+  @override
+  String get srvRecoveryBody =>
+      'Οι σημειώσεις σας είναι κρυπτογραφημένες και ο διακομιστής δεν μπορεί '
+      'να τις ανοίξει. Αν χάσετε όλες τις συσκευές σας, αυτός ο κωδικός είναι '
+      'ο μόνος τρόπος επιστροφής. Γράψτε τον σε χαρτί· όποιος τον έχει μπορεί '
+      'να διαβάσει τα πάντα.';
+  @override
+  String get srvRecoveryKept => 'Τον έγραψα';
+  @override
+  String get srvRecoveryAbout =>
+      'Ο μόνος τρόπος επιστροφής αν χάσετε όλες τις συσκευές σας';
+  @override
+  String get srvRecoveryMissing =>
+      'Δεν έχει γραφτεί ακόμη: χωρίς αυτόν, αν χάσετε τις συσκευές σας χάνετε '
+      'και ό,τι υπάρχει στον διακομιστή';
+  @override
+  String get srvLinkQr => 'Ο σύνδεσμος ως κωδικός QR';
+  @override
+  String get srvRoleOwner => 'Ιδιοκτήτης';
+  @override
+  String get srvRoleOwnerAbout =>
+      'Διαβάζει, γράφει και αποφασίζει ποιος άλλος συμμετέχει';
+  @override
+  String get srvRoleEditor => 'Μπορεί να γράφει';
+  @override
+  String get srvRoleEditorAbout => 'Διαβάζει και αλλάζει τα πάντα';
+  @override
+  String get srvRoleReader => 'Μπορεί να διαβάζει';
+  @override
+  String get srvRoleReaderAbout => 'Διαβάζει και δεν μπορεί να αλλάξει τίποτα';
+  @override
+  String get srvPeople => 'Άτομα';
+  @override
+  String srvYou(String name) => '$name (εσείς)';
+  @override
+  String get srvThroughLibrary => 'από τη βιβλιοθήκη';
+  @override
+  String get srvInvite => 'Πρόσκληση ατόμου';
+  @override
+  String get srvInviteAbout =>
+      'Ένας σύνδεσμος για ένα άτομο, ισχύει τρεις ημέρες';
+  @override
+  String get srvInviteRole => 'Τι μπορεί να κάνει;';
+  @override
+  String srvInviteTitle(String title) => 'Πρόσκληση στο «$title»';
+  @override
+  String get srvInviteBody =>
+      'Στείλτε αυτόν τον σύνδεσμο σε ένα άτομο: λειτουργεί μία φορά, μέσα σε '
+      'τρεις ημέρες. Επικολλάται στο Niman, στο Συγχρονισμός, Διακομιστής '
+      'Niman.';
+  @override
+  String get srvChangeRole => 'Αλλαγή του τι μπορεί να κάνει';
+  @override
+  String srvRemovePersonTitle(String name) => 'Αφαίρεση: $name;';
+  @override
+  String get srvRemovePersonBody =>
+      'Από τώρα δεν λαμβάνει τίποτα νέο. Ό,τι έχει ήδη στις συσκευές του '
+      'μένει εκεί.';
+  @override
+  String get srvLeave => 'Αποχώρηση από αυτή τη βιβλιοθήκη';
+  @override
+  String get srvLeaveAbout =>
+      'Σταματά να συγχρονίζεται με αυτή τη συσκευή. Τα αρχεία σας εδώ μένουν.';
+  @override
+  String get srvDevices => 'Οι συσκευές σας';
+  @override
+  String get srvDevicesAbout => 'Προσθέστε άλλη ή αφαιρέστε μία που χάσατε';
+  @override
+  String get srvThisDevice => 'Αυτή η συσκευή';
+  @override
+  String get srvUnnamedDevice => 'Μια συσκευή χωρίς όνομα';
+  @override
+  String srvSeen(String when) => 'Τελευταία φορά εδώ: $when';
+  @override
+  String get srvAddDevice => 'Προσθήκη συσκευής';
+  @override
+  String get srvAddDeviceAbout =>
+      'Ένας σύνδεσμος για άλλη συσκευή σας, ισχύει μισή ώρα';
+  @override
+  String get srvAddDeviceBody =>
+      'Ανοίξτε το Niman στην άλλη συσκευή, στο Συγχρονισμός, Διακομιστής '
+      'Niman, και επικολλήστε αυτόν τον σύνδεσμο ή στρέψτε την κάμερα προς '
+      'αυτόν. Δίνει πρόσβαση σε ό,τι έχετε στον διακομιστή: μην τον στείλετε '
+      'σε κανέναν.';
+  @override
+  String get srvRemoveDevice => 'Αφαίρεση αυτής της συσκευής';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Δεν μπορεί πια να συγχρονιστεί και τα κλειδιά σας αλλάζουν. Παίρνετε '
+      'νέο κωδικό ανάκτησης: ο παλιός παύει να ισχύει.';
+  @override
+  String get srvConnected => 'Συνδεδεμένο';
+  @override
+  String get srvNotConnected => 'Χωρίς σύνδεση';
+  @override
+  String get srvSharedFolder => 'Κοινόχρηστος φάκελος';
+  @override
+  String get srvSharedNote => 'Κοινόχρηστη σημείωση';
+  @override
+  String get srvShareAction => 'Κοινή χρήση…';
+  @override
+  String get srvShare => 'Κοινή χρήση';
+  @override
+  String srvShareTitle(String name) => 'Κοινή χρήση του «$name»;';
+  @override
+  String get srvShareFolderBody =>
+      'Μένει εκεί που είναι στη βιβλιοθήκη σας, με όλα όσα περιέχει. Έπειτα '
+      'προσκαλείτε άτομα, το καθένα για ανάγνωση ή για εγγραφή.';
+  @override
+  String get srvShareNoteBody =>
+      'Μένει εκεί που είναι στη βιβλιοθήκη σας, και οι εικόνες που δείχνει '
+      'πηγαίνουν μαζί της. Έπειτα προσκαλείτε άτομα, το καθένα για ανάγνωση ή '
+      'για εγγραφή.';
+  @override
+  String get srvUnshare => 'Διακοπή κοινής χρήσης';
+  @override
+  String get srvUnshareAbout =>
+      'Όλοι οι άλλοι χάνουν την πρόσβαση· ό,τι έχουν ήδη στις συσκευές τους '
+      'μένει εκεί. Στη βιβλιοθήκη σας δεν αλλάζει τίποτα.';
+  @override
+  String get srvPage => 'Η σελίδα του διακομιστή';
+  @override
+  String get srvPageAbout =>
+      'Κατάσταση, στατιστικά και ρυθμίσεις του διακομιστή, στο πρόγραμμα '
+      'περιήγησης';
+  @override
+  String get srvLiveTitle => 'Γράψιμο μαζί ζωντανά';
+  @override
+  String get srvLiveAbout =>
+      'Όταν μια σημείωση είναι ανοιχτή σε δύο μέρη, ο καθένας βλέπει τα '
+      'γράμματα και τον δρομέα του άλλου';
+  @override
+  String srvLiveWith(String names) => 'Εδώ τώρα: $names';
+  @override
+  String get srvReadOnly =>
+      'Μπορείτε να διαβάσετε αυτή τη σημείωση, όχι να την αλλάξετε';
+  @override
+  String get srvPlainTitle => 'Αναγνώσιμο αντίγραφο στον διακομιστή';
+  @override
+  String get srvPlainAbout =>
+      'Ο διακομιστής γράφει τα αρχεία και σε έναν φάκελο, για άνοιγμα και '
+      'αντίγραφα ασφαλείας. Όποιος διαχειρίζεται τον διακομιστή μπορεί να τα '
+      'διαβάσει.';
+  @override
+  String get srvPlainOff =>
+      'Ο φάκελος διαγράφεται από τον διακομιστή και η βιβλιοθήκη παίρνει νέο '
+      'κλειδί.';
+  @override
+  String get srvVersions => 'Στον διακομιστή';
+  @override
+  String get srvVersionsAbout => 'Εκδόσεις από κάθε συσκευή';
+  @override
+  String get srvDeleted => 'Διαγραμμένα στον διακομιστή';
+  @override
+  String get srvDeletedAbout =>
+      'Αρχεία που διαγράφηκαν από οποιαδήποτε συσκευή, για να τα πάρετε πίσω';
+  @override
+  String srvRestored(String path) => 'Επαναφέρθηκε: $path';
+  @override
+  String get srvEraseBody =>
+      'Το αρχείο και όλες οι εκδόσεις του διαγράφονται από τον διακομιστή και '
+      'κανείς δεν μπορεί να τα πάρει πίσω.';
+  @override
+  String get srvNothing => 'Τίποτα εδώ';
+  @override
+  String get srvErrorOffline => 'Ο διακομιστής δεν απαντά.';
+  @override
+  String get srvErrorNoAccount =>
+      'Ο διακομιστής δεν γνωρίζει αυτή τη συσκευή ή δεν τη γνωρίζει πια.';
+  @override
+  String get srvErrorLinkGone =>
+      'Αυτός ο σύνδεσμος έχει ήδη χρησιμοποιηθεί ή είναι πολύ παλιός. Ζητήστε '
+      'άλλον.';
+  @override
+  String get srvErrorWrongCode =>
+      'Αυτός ο κωδικός δεν ισχύει ή δεν ισχύει πια.';
+  @override
+  String get srvErrorWrongRecovery =>
+      'Αυτός δεν είναι κωδικός ανάκτησης αυτού του διακομιστή.';
+  @override
+  String get srvErrorAlreadySetUp => 'Αυτός ο διακομιστής έχει ήδη ιδιοκτήτη.';
+  @override
+  String get srvErrorAlreadyIn => 'Είστε ήδη μέσα.';
+  @override
+  String get srvErrorLastOwner =>
+      'Πρέπει να υπάρχει τουλάχιστον ένας ιδιοκτήτης. Κάντε πρώτα ιδιοκτήτη '
+      'κάποιον άλλον.';
+  @override
+  String get srvErrorCreating =>
+      'Σε αυτόν τον διακομιστή μόνο ο ιδιοκτήτης μπορεί να προσθέτει '
+      'βιβλιοθήκες. Ζητήστε πρόσκληση.';
+  @override
+  String get srvErrorFull => 'Η βιβλιοθήκη δεν έχει άλλο χώρο στον διακομιστή.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Κάτι μέσα της είναι ήδη κοινόχρηστο. Σταματήστε πρώτα την κοινή χρήση '
+      'του.';
+  @override
+  String get srvErrorRights => 'Δεν μπορείτε να το κάνετε αυτό εδώ.';
+  @override
+  String get srvErrorVersion =>
+      'Οι εκδόσεις της εφαρμογής και του διακομιστή απέχουν πολύ. Ενημερώστε '
+      'την παλαιότερη.';
+  @override
+  String get srvErrorNotAServer =>
+      'Δεν υπάρχει διακομιστής Niman σε αυτή τη διεύθυνση.';
+  @override
+  String srvErrorOther(String why) => 'Δεν πέτυχε: $why';
+  @override
+  String get sealTitle => 'Κρυπτογράφηση σε αυτή τη συσκευή';
+  @override
+  String get sealAbout =>
+      'Τα αρχεία αυτής της βιβλιοθήκης είναι κρυπτογραφημένα σε αυτή τη '
+      'συσκευή και μόνο το Niman τα ανοίγει, με κωδικό πρόσβασης.';
+  @override
+  String get sealAboutOthers =>
+      'Άλλα προγράμματα δεν μπορούν πια να τα ανοίξουν εδώ, ενώ τα ονόματα '
+      'αρχείων και φακέλων εξακολουθούν να διαβάζονται. Οι άλλες συσκευές σας '
+      'και ο διακομιστής δεν αλλάζουν.';
+  @override
+  String get sealAboutForget =>
+      'Χωρίς τον κωδικό πρόσβασης κανείς δεν μπορεί να ανοίξει ξανά αυτά τα '
+      'αρχεία. Γράψτε τον.';
+  @override
+  String get sealAboutLess =>
+      'Τα γραφικά στοιχεία δεν δείχνουν τίποτα από αυτή τη βιβλιοθήκη και οι '
+      'υπενθυμίσεις δεν λένε τι αφορούν.';
+  @override
+  String get sealAgain => 'Ο κωδικός πρόσβασης ξανά';
+  @override
+  String get sealDiffer => 'Οι δύο κωδικοί πρόσβασης δεν είναι ίδιοι.';
+  @override
+  String get sealShort => 'Χρησιμοποιήστε τουλάχιστον 8 χαρακτήρες.';
+  @override
+  String get sealWrong => 'Αυτός δεν είναι ο κωδικός πρόσβασης.';
+  @override
+  String get sealKeep => 'Άνοιγμα χωρίς ερώτηση σε αυτή τη συσκευή';
+  @override
+  String get sealKeepAbout =>
+      'Το κλειδί το φυλάει το σύστημα. Όποιος μπορεί να χρησιμοποιήσει αυτή '
+      'τη συσκευή μπορεί να ανοίξει τη βιβλιοθήκη.';
+  @override
+  String get sealStart => 'Κρυπτογράφηση της βιβλιοθήκης';
+  @override
+  String get sealWorking => 'Κρυπτογράφηση των αρχείων';
+  @override
+  String get sealOpening => 'Αφαίρεση της κρυπτογράφησης';
+  @override
+  String get sealWait =>
+      'Αφήστε το Niman ανοιχτό. Αν διακοπεί, δεν χάνεται τίποτα: συνεχίζει '
+      'την επόμενη φορά που θα ανοίξει η βιβλιοθήκη.';
+  @override
+  String sealProgress(String done, String all) => '$done από $all αρχεία';
+  @override
+  String get sealDone => 'Η βιβλιοθήκη είναι κρυπτογραφημένη.';
+  @override
+  String get sealUndone => 'Η βιβλιοθήκη δεν είναι πια κρυπτογραφημένη.';
+  @override
+  String sealLeft(String files) =>
+      'Αυτά τα αρχεία δεν μπόρεσαν να αλλάξουν και είναι όπως ήταν: $files';
+  @override
+  String sealAsk(String name) => '«$name»: κρυπτογραφημένη';
+  @override
+  String get sealOthers => 'Άλλες βιβλιοθήκες';
+  @override
+  String get sealLock => 'Κλείδωμα τώρα';
+  @override
+  String get sealLockAbout =>
+      'Κλείνει τη βιβλιοθήκη και ζητά τον κωδικό πρόσβασης την επόμενη φορά';
+  @override
+  String get sealChange => 'Αλλαγή κωδικού πρόσβασης';
+  @override
+  String get sealNew => 'Νέος κωδικός πρόσβασης';
+  @override
+  String get sealChanged => 'Ο κωδικός πρόσβασης άλλαξε.';
+  @override
+  String get sealStop => 'Αφαίρεση της κρυπτογράφησης';
+  @override
+  String get sealStopAbout =>
+      'Όποιος μπορεί να χρησιμοποιήσει αυτή τη συσκευή θα μπορεί ξανά να '
+      'διαβάσει τα αρχεία.';
+  @override
+  String get sealReminder => 'Μια υπενθύμιση';
+  @override
+  String get sealReminderAbout => 'Ανοίξτε το Niman για να τη διαβάσετε.';
+  @override
+  String get sealCopied =>
+      'Αυτό είναι ένα αναγνώσιμο αντίγραφο: ό,τι αλλάξετε σε αυτό δεν '
+      'επιστρέφει στη βιβλιοθήκη.';
+  // End of the sync server.
 }

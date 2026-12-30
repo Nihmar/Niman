@@ -8914,4 +8914,319 @@ final class TurkishStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Kural yok: bir tarif seçin ya da kural ekleyin.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Niman sunucusu';
+  @override
+  String get srvPreview =>
+      'Niman sunucusu yeni: çalışıyor, ancak hâlâ deneniyor. Dosyalarınız her '
+      'zamanki gibi her cihazda kalır; bir yedeğini bulundurun.';
+  @override
+  String get srvAddress => 'Adres veya bağlantı';
+  @override
+  String get srvAddressAbout =>
+      'Kendi sunucunuzun adresi ya da size verilen bir bağlantı: bir davet '
+      'veya başka bir cihazınızda oluşturulmuş bir bağlantı.';
+  @override
+  String get srvContinue => 'Devam';
+  @override
+  String get srvSetupAbout =>
+      'Bu sunucu yeni. Başlarken bir kurulum kodu gösterdi: kodu giren, '
+      'sunucunun sahibi olur.';
+  @override
+  String get srvSetupCode => 'Kurulum kodu';
+  @override
+  String get srvYourName => 'Başkalarının gördüğü adınız';
+  @override
+  String get srvRecoverAbout =>
+      'Bu sunucu zaten kullanılıyor. Bu cihazla girmek için başka bir '
+      'cihazınızda bağlantı oluşturun (Eşitleme, “Cihazlarınız”, “Cihaz '
+      'ekle”) veya kurtarma kodunuzu buraya girin.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from sizinle “$title” öğesini paylaşıyor';
+  @override
+  String get srvJoinMerges =>
+      'Bu kütüphanedekiler ile sunucudakiler birleşir. Hiçbir şey silinmez: '
+      'bir dosya farklıysa siz seçersiniz.';
+  @override
+  String get srvChooseLibrary => 'Hangi kütüphane';
+  @override
+  String get srvNewLibrary => 'Bu kütüphane, sunucuda yeni';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'Kütüphanenin önceki hâlinin kopyası: $path';
+  @override
+  String get srvRecoveryTitle => 'Kurtarma kodu';
+  @override
+  String get srvRecoveryBody =>
+      'Notlarınız şifreli ve sunucu onları açamaz. Tüm cihazlarınızı '
+      'kaybederseniz geri dönmenin tek yolu bu koddur. Kâğıda yazın; koda '
+      'sahip olan her şeyi okuyabilir.';
+  @override
+  String get srvRecoveryKept => 'Kodu yazdım';
+  @override
+  String get srvRecoveryAbout =>
+      'Tüm cihazlarınızı kaybederseniz geri dönmenin tek yolu';
+  @override
+  String get srvRecoveryMissing =>
+      'Henüz yazılmadı: o olmadan cihazlarınızı kaybetmek, sunucudakileri de '
+      'kaybetmek demektir';
+  @override
+  String get srvLinkQr => 'QR kodu olarak bağlantı';
+  @override
+  String get srvRoleOwner => 'Sahip';
+  @override
+  String get srvRoleOwnerAbout =>
+      'Okur, yazar ve başka kimlerin katılacağına karar verir';
+  @override
+  String get srvRoleEditor => 'Yazabilir';
+  @override
+  String get srvRoleEditorAbout => 'Her şeyi okur ve değiştirir';
+  @override
+  String get srvRoleReader => 'Okuyabilir';
+  @override
+  String get srvRoleReaderAbout => 'Okur, hiçbir şeyi değiştiremez';
+  @override
+  String get srvPeople => 'Kişiler';
+  @override
+  String srvYou(String name) => '$name (siz)';
+  @override
+  String get srvThroughLibrary => 'kütüphaneden';
+  @override
+  String get srvInvite => 'Birini davet et';
+  @override
+  String get srvInviteAbout => 'Bir kişi için bağlantı, üç gün geçerli';
+  @override
+  String get srvInviteRole => 'Ne yapabilsin?';
+  @override
+  String srvInviteTitle(String title) => '“$title” için davet';
+  @override
+  String get srvInviteBody =>
+      'Bu bağlantıyı tek bir kişiye gönderin: üç gün içinde bir kez çalışır. '
+      'Niman’da Eşitleme, Niman sunucusu altına yapıştırılır.';
+  @override
+  String get srvChangeRole => 'Yapabileceklerini değiştir';
+  @override
+  String srvRemovePersonTitle(String name) => '$name kaldırılsın mı?';
+  @override
+  String get srvRemovePersonBody =>
+      'Bundan sonra yeni bir şey almaz. Cihazlarında zaten olanlar orada '
+      'kalır.';
+  @override
+  String get srvLeave => 'Bu kütüphaneden ayrıl';
+  @override
+  String get srvLeaveAbout =>
+      'Artık bu cihazla eşitlenmez. Buradaki dosyalarınız kalır.';
+  @override
+  String get srvDevices => 'Cihazlarınız';
+  @override
+  String get srvDevicesAbout => 'Yenisini ekleyin veya kaybettiğinizi kaldırın';
+  @override
+  String get srvThisDevice => 'Bu cihaz';
+  @override
+  String get srvUnnamedDevice => 'Adsız cihaz';
+  @override
+  String srvSeen(String when) => 'Son görülme: $when';
+  @override
+  String get srvAddDevice => 'Cihaz ekle';
+  @override
+  String get srvAddDeviceAbout =>
+      'Başka bir cihazınız için bağlantı, yarım saat geçerli';
+  @override
+  String get srvAddDeviceBody =>
+      'Diğer cihazda Niman’ı açın, Eşitleme, Niman sunucusu altına bu '
+      'bağlantıyı yapıştırın veya kamerayı ona doğrultun. Sunucudaki her '
+      'şeyinize erişim verir: kimseye göndermeyin.';
+  @override
+  String get srvRemoveDevice => 'Bu cihazı kaldır';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Artık eşitlenemez ve anahtarlarınız değişir. Yeni bir kurtarma kodu '
+      'alırsınız: eskisi geçersiz olur.';
+  @override
+  String get srvConnected => 'Bağlı';
+  @override
+  String get srvNotConnected => 'Bağlı değil';
+  @override
+  String get srvSharedFolder => 'Paylaşılan klasör';
+  @override
+  String get srvSharedNote => 'Paylaşılan not';
+  @override
+  String get srvShareAction => 'Paylaş…';
+  @override
+  String get srvShare => 'Paylaş';
+  @override
+  String srvShareTitle(String name) => '“$name” paylaşılsın mı?';
+  @override
+  String get srvShareFolderBody =>
+      'İçindeki her şeyle birlikte kütüphanenizde olduğu yerde kalır. Sonra '
+      'kişileri davet edersiniz; her birini okumak veya yazmak için.';
+  @override
+  String get srvShareNoteBody =>
+      'Kütüphanenizde olduğu yerde kalır, gösterdiği resimler de onunla '
+      'gider. Sonra kişileri davet edersiniz; her birini okumak veya yazmak '
+      'için.';
+  @override
+  String get srvUnshare => 'Paylaşmayı bırak';
+  @override
+  String get srvUnshareAbout =>
+      'Diğer herkes erişimini kaybeder; cihazlarında zaten olanlar orada '
+      'kalır. Kütüphanenizde hiçbir şey değişmez.';
+  @override
+  String get srvPage => 'Sunucunun sayfası';
+  @override
+  String get srvPageAbout =>
+      'Sunucunun durumu, istatistikleri ve ayarları, tarayıcıda';
+  @override
+  String get srvLiveTitle => 'Birlikte canlı yaz';
+  @override
+  String get srvLiveAbout =>
+      'Bir not iki yerde açıkken herkes diğerinin harflerini ve imlecini görür';
+  @override
+  String srvLiveWith(String names) => 'Şu anda burada: $names';
+  @override
+  String get srvReadOnly => 'Bu notu okuyabilirsiniz, değiştiremezsiniz';
+  @override
+  String get srvPlainTitle => 'Sunucuda okunabilir kopya';
+  @override
+  String get srvPlainAbout =>
+      'Sunucu dosyaları açmak ve yedeklemek için bir klasöre de yazar. '
+      'Sunucuyu işleten kişi onları okuyabilir.';
+  @override
+  String get srvPlainOff =>
+      'Klasör sunucudan silinir ve kütüphane yeni bir anahtar alır.';
+  @override
+  String get srvVersions => 'Sunucuda';
+  @override
+  String get srvVersionsAbout => 'Tüm cihazlardan sürümler';
+  @override
+  String get srvDeleted => 'Sunucuda silinenler';
+  @override
+  String get srvDeletedAbout =>
+      'Herhangi bir cihazdan silinen, geri alınabilecek dosyalar';
+  @override
+  String srvRestored(String path) => 'Geri yüklendi: $path';
+  @override
+  String get srvEraseBody =>
+      'Dosya ve tüm sürümleri sunucudan silinir ve kimse onları geri alamaz.';
+  @override
+  String get srvNothing => 'Burada bir şey yok';
+  @override
+  String get srvErrorOffline => 'Sunucu yanıt vermiyor.';
+  @override
+  String get srvErrorNoAccount =>
+      'Sunucu bu cihazı tanımıyor veya artık tanımıyor.';
+  @override
+  String get srvErrorLinkGone =>
+      'Bu bağlantı zaten kullanılmış veya çok eski. Yenisini isteyin.';
+  @override
+  String get srvErrorWrongCode =>
+      'Bu kod geçerli değil veya artık geçerli değil.';
+  @override
+  String get srvErrorWrongRecovery => 'Bu, bu sunucunun kurtarma kodu değil.';
+  @override
+  String get srvErrorAlreadySetUp => 'Bu sunucunun zaten bir sahibi var.';
+  @override
+  String get srvErrorAlreadyIn => 'Zaten içeridesiniz.';
+  @override
+  String get srvErrorLastOwner =>
+      'En az bir sahip olmalı. Önce başka birini sahip yapın.';
+  @override
+  String get srvErrorCreating =>
+      'Bu sunucuya yalnızca sahibi kütüphane ekleyebilir. Davet isteyin.';
+  @override
+  String get srvErrorFull => 'Kütüphanenin sunucuda yeri kalmadı.';
+  @override
+  String get srvErrorSharedAlready =>
+      'İçindeki bir şey zaten paylaşılıyor. Önce onu paylaşmayı bırakın.';
+  @override
+  String get srvErrorRights => 'Bunu burada yapamazsınız.';
+  @override
+  String get srvErrorVersion =>
+      'Uygulama ile sunucunun sürümleri birbirinden çok uzak. Eski olanı '
+      'güncelleyin.';
+  @override
+  String get srvErrorNotAServer => 'Bu adreste Niman sunucusu yok.';
+  @override
+  String srvErrorOther(String why) => 'Olmadı: $why';
+  @override
+  String get sealTitle => 'Bu cihazda şifreleme';
+  @override
+  String get sealAbout =>
+      'Bu kütüphanenin dosyaları bu cihazda şifrelidir ve onları yalnızca '
+      'Niman, bir parolayla açar.';
+  @override
+  String get sealAboutOthers =>
+      'Diğer programlar onları burada artık açamaz; dosya ve klasör adları '
+      'ise hâlâ okunabilir. Diğer cihazlarınız ve sunucu değişmez.';
+  @override
+  String get sealAboutForget =>
+      'Parola olmadan bu dosyaları kimse bir daha açamaz. Parolayı yazın.';
+  @override
+  String get sealAboutLess =>
+      'Widget’lar bu kütüphaneden hiçbir şey göstermez, hatırlatıcılar da '
+      'neyle ilgili olduğunu söylemez.';
+  @override
+  String get sealAgain => 'Parola tekrar';
+  @override
+  String get sealDiffer => 'İki parola aynı değil.';
+  @override
+  String get sealShort => 'En az 8 karakter kullanın.';
+  @override
+  String get sealWrong => 'Parola bu değil.';
+  @override
+  String get sealKeep => 'Bu cihazda sormadan aç';
+  @override
+  String get sealKeepAbout =>
+      'Anahtarı sistem saklar. Bu cihazı kullanabilen, kütüphaneyi açabilir.';
+  @override
+  String get sealStart => 'Kütüphaneyi şifrele';
+  @override
+  String get sealWorking => 'Dosyalar şifreleniyor';
+  @override
+  String get sealOpening => 'Şifreleme kaldırılıyor';
+  @override
+  String get sealWait =>
+      'Niman’ı açık bırakın. Yarıda kalırsa hiçbir şey kaybolmaz: kütüphane '
+      'bir daha açıldığında devam eder.';
+  @override
+  String sealProgress(String done, String all) => '$done / $all dosya';
+  @override
+  String get sealDone => 'Kütüphane şifrelendi.';
+  @override
+  String get sealUndone => 'Kütüphane artık şifreli değil.';
+  @override
+  String sealLeft(String files) =>
+      'Bu dosyalar değiştirilemedi ve oldukları gibi duruyor: $files';
+  @override
+  String sealAsk(String name) => '“$name” şifreli';
+  @override
+  String get sealOthers => 'Diğer kütüphaneler';
+  @override
+  String get sealLock => 'Şimdi kilitle';
+  @override
+  String get sealLockAbout =>
+      'Kütüphaneyi kapatır ve bir dahaki sefere parolayı sorar';
+  @override
+  String get sealChange => 'Parolayı değiştir';
+  @override
+  String get sealNew => 'Yeni parola';
+  @override
+  String get sealChanged => 'Parola değiştirildi.';
+  @override
+  String get sealStop => 'Şifrelemeyi kaldır';
+  @override
+  String get sealStopAbout =>
+      'Bu cihazı kullanabilen, dosyaları yeniden okuyabilir.';
+  @override
+  String get sealReminder => 'Bir hatırlatıcı';
+  @override
+  String get sealReminderAbout => 'Okumak için Niman’ı açın.';
+  @override
+  String get sealCopied =>
+      'Bu okunabilir bir kopyadır: içinde değiştirdikleriniz kütüphaneye geri '
+      'dönmez.';
+  // End of the sync server.
 }

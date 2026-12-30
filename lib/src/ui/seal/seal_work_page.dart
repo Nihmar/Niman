@@ -112,7 +112,7 @@ final class _SealWorkPageState extends State<SealWorkPage> {
                       FilledButton(
                         key: const Key('seal-done'),
                         onPressed: () => Navigator.pop(context),
-                        child: Text(AppStrings.srvDone),
+                        child: Text(AppStrings.tourDone),
                       ),
                   ],
                 ),

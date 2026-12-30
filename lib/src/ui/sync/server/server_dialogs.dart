@@ -58,11 +58,11 @@ Future<void> showServerLink(
         key: const Key('server-link-copy'),
         onPressed: () => _copy(context, '$link'),
         icon: const Icon(Icons.copy_outlined),
-        label: Text(AppStrings.srvCopy),
+        label: Text(AppStrings.highlightCopy),
       ),
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: Text(AppStrings.srvDone),
+        child: Text(AppStrings.tourDone),
       ),
     ],
   ),
@@ -73,7 +73,7 @@ Future<void> _copy(BuildContext context, String text) async {
   if (!context.mounted) return;
   ScaffoldMessenger.maybeOf(context)
     ?..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(AppStrings.srvCopied)));
+    ..showSnackBar(SnackBar(content: Text(AppStrings.cheatsheetCopied)));
 }
 
 final class _QrPainter extends CustomPainter {
@@ -138,11 +138,11 @@ Future<bool> showRecoveryCode(BuildContext context, Uint8List seed) async {
         TextButton.icon(
           onPressed: () => _copy(context, code),
           icon: const Icon(Icons.copy_outlined),
-          label: Text(AppStrings.srvCopy),
+          label: Text(AppStrings.highlightCopy),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: Text(AppStrings.srvLater),
+          child: Text(AppStrings.updateLater),
         ),
         FilledButton(
           key: const Key('server-recovery-kept'),

@@ -461,8 +461,8 @@ List<SettingsArea> settingsAreas({
       icon: () => Icons.lock_outline,
       title: AppStrings.sealTitle,
       subtitle: () => DeviceFolders.sealedLibrary != null
-          ? AppStrings.sealOn
-          : AppStrings.sealOff,
+          ? AppStrings.settingsToggleOn
+          : AppStrings.settingsToggleOff,
       build: (highlight) =>
           SealSettings(controller: controller, highlight: highlight),
     ),

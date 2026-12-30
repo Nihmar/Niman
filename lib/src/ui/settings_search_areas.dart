@@ -16,7 +16,7 @@ String areaSearchWords(SettingsAreaId area) => switch (area) {
   SettingsAreaId.dictionaries => AppStrings.settingsWordsDictionaries,
   SettingsAreaId.help => 'log, ${AppStrings.settingsWordsAbout}',
   SettingsAreaId.encryption =>
-    '${AppStrings.sealPassword}, ${AppStrings.sealLock}',
+    '${AppStrings.syncPasswordLabel}, ${AppStrings.sealLock}',
   SettingsAreaId.features => [
     AppStrings.settingsWordsFeatures,
     AppStrings.featurePresetEverything,

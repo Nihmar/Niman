@@ -9147,6 +9147,328 @@ final class RomanianStrings extends Strings {
 
   @override
   String get renameRulesEmpty => 'Nicio regulă: alege o rețetă sau adaugă una.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Server Niman';
+  @override
+  String get srvPreview =>
+      'Serverul Niman este nou: funcționează, dar este încă în probă. '
+      'Fișierele tale rămân ca întotdeauna pe fiecare dispozitiv; păstrează o '
+      'copie de siguranță.';
+  @override
+  String get srvAddress => 'Adresă sau link';
+  @override
+  String get srvAddressAbout =>
+      'Adresa propriului tău server sau un link primit: o invitație ori unul '
+      'creat pe alt dispozitiv al tău.';
+  @override
+  String get srvContinue => 'Continuă';
+  @override
+  String get srvSetupAbout =>
+      'Acest server este nou. La pornire a afișat un cod de configurare: cine '
+      'îl introduce devine proprietarul serverului.';
+  @override
+  String get srvSetupCode => 'Cod de configurare';
+  @override
+  String get srvYourName => 'Numele tău, așa cum îl văd ceilalți';
+  @override
+  String get srvRecoverAbout =>
+      'Acest server este deja folosit. Ca să intri cu acest dispozitiv, '
+      'creează un link pe alt dispozitiv al tău (Sincronizare, „Dispozitivele '
+      'tale”, „Adaugă un dispozitiv”) sau introdu aici codul de recuperare.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from partajează „$title” cu tine';
+  @override
+  String get srvJoinMerges =>
+      'Ce este în această bibliotecă și ce este pe server devin una. Nu se '
+      'șterge nimic: unde un fișier diferă, alegi tu.';
+  @override
+  String get srvChooseLibrary => 'Ce bibliotecă';
+  @override
+  String get srvNewLibrary => 'Această bibliotecă, nouă pe server';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'O copie a bibliotecii așa cum era: $path';
+  @override
+  String get srvRecoveryTitle => 'Cod de recuperare';
+  @override
+  String get srvRecoveryBody =>
+      'Notele tale sunt criptate și serverul nu le poate deschide. Dacă îți '
+      'pierzi toate dispozitivele, acest cod este singura cale înapoi. '
+      'Scrie-l pe hârtie; cine îl are poate citi tot.';
+  @override
+  String get srvRecoveryKept => 'L-am notat';
+  @override
+  String get srvRecoveryAbout =>
+      'Singura cale înapoi dacă îți pierzi toate dispozitivele';
+  @override
+  String get srvRecoveryMissing =>
+      'Încă nenotat: fără el, dacă pierzi dispozitivele, pierzi și ce este pe '
+      'server';
+  @override
+  String get srvLinkQr => 'Linkul ca un cod QR';
+  @override
+  String get srvRoleOwner => 'Proprietar';
+  @override
+  String get srvRoleOwnerAbout =>
+      'Citește, scrie și hotărăște cine mai participă';
+  @override
+  String get srvRoleEditor => 'Poate scrie';
+  @override
+  String get srvRoleEditorAbout => 'Citește și modifică tot';
+  @override
+  String get srvRoleReader => 'Poate citi';
+  @override
+  String get srvRoleReaderAbout => 'Citește și nu poate modifica nimic';
+  @override
+  String get srvPeople => 'Persoane';
+  @override
+  String srvYou(String name) => '$name (tu)';
+  @override
+  String get srvThroughLibrary => 'din bibliotecă';
+  @override
+  String get srvInvite => 'Invită pe cineva';
+  @override
+  String get srvInviteAbout => 'Un link pentru o persoană, valabil trei zile';
+  @override
+  String get srvInviteRole => 'Ce poate face?';
+  @override
+  String srvInviteTitle(String title) => 'Invitație la „$title”';
+  @override
+  String get srvInviteBody =>
+      'Trimite acest link unei singure persoane: funcționează o dată, în cel '
+      'mult trei zile. Se lipește în Niman, la Sincronizare, Server Niman.';
+  @override
+  String get srvChangeRole => 'Schimbă ce poate face';
+  @override
+  String srvRemovePersonTitle(String name) => 'Elimini $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'De acum nu mai primește nimic nou. Ce are deja pe dispozitive rămâne '
+      'acolo.';
+  @override
+  String get srvLeave => 'Părăsește această bibliotecă';
+  @override
+  String get srvLeaveAbout =>
+      'Nu se mai sincronizează cu acest dispozitiv. Fișierele tale de aici '
+      'rămân.';
+  @override
+  String get srvDevices => 'Dispozitivele tale';
+  @override
+  String get srvDevicesAbout => 'Adaugă altul sau elimină unul pierdut';
+  @override
+  String get srvThisDevice => 'Acest dispozitiv';
+  @override
+  String get srvUnnamedDevice => 'Un dispozitiv fără nume';
+  @override
+  String srvSeen(String when) => 'Ultima dată aici: $when';
+  @override
+  String get srvAddDevice => 'Adaugă un dispozitiv';
+  @override
+  String get srvAddDeviceAbout =>
+      'Un link pentru alt dispozitiv al tău, valabil o jumătate de oră';
+  @override
+  String get srvAddDeviceBody =>
+      'Deschide Niman pe celălalt dispozitiv, la Sincronizare, Server Niman, '
+      'și lipește acest link sau îndreaptă camera spre el. Dă acces la tot ce '
+      'ai pe server: nu-l trimite nimănui.';
+  @override
+  String get srvRemoveDevice => 'Elimină acest dispozitiv';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Nu se mai poate sincroniza, iar cheile tale se schimbă. Primești un '
+      'cod de recuperare nou: cel vechi nu mai funcționează.';
+  @override
+  String get srvConnected => 'Conectat';
+  @override
+  String get srvNotConnected => 'Neconectat';
+  @override
+  String get srvSharedFolder => 'Dosar partajat';
+  @override
+  String get srvSharedNote => 'Notă partajată';
+  @override
+  String get srvShareAction => 'Partajează…';
+  @override
+  String get srvShare => 'Partajează';
+  @override
+  String srvShareTitle(String name) => 'Partajezi „$name”?';
+  @override
+  String get srvShareFolderBody =>
+      'Rămâne unde este în biblioteca ta, cu tot ce conține. Apoi inviți '
+      'persoane, fiecare să citească sau să scrie.';
+  @override
+  String get srvShareNoteBody =>
+      'Rămâne unde este în biblioteca ta, iar imaginile pe care le arată merg '
+      'cu ea. Apoi inviți persoane, fiecare să citească sau să scrie.';
+  @override
+  String get srvUnshare => 'Nu mai partaja';
+  @override
+  String get srvUnshareAbout =>
+      'Toți ceilalți pierd accesul; ce au deja pe dispozitive rămâne acolo. '
+      'În biblioteca ta nu se schimbă nimic.';
+  @override
+  String get srvPage => 'Pagina serverului';
+  @override
+  String get srvPageAbout =>
+      'Starea, statisticile și setările serverului, în browser';
+  @override
+  String get srvLiveTitle => 'Scriere împreună, în direct';
+  @override
+  String get srvLiveAbout =>
+      'Când o notă este deschisă în două locuri, fiecare vede literele și '
+      'cursorul celuilalt';
+  @override
+  String srvLiveWith(String names) => 'Aici acum: $names';
+  @override
+  String get srvReadOnly => 'Poți citi această notă, dar nu o poți modifica';
+  @override
+  String get srvPlainTitle => 'Copie lizibilă pe server';
+  @override
+  String get srvPlainAbout =>
+      'Serverul scrie fișierele și într-un dosar, pentru a le deschide și a '
+      'le salva. Cine administrează serverul le poate citi.';
+  @override
+  String get srvPlainOff =>
+      'Dosarul este șters de pe server, iar biblioteca primește o cheie nouă.';
+  @override
+  String get srvVersions => 'Pe server';
+  @override
+  String get srvVersionsAbout => 'Versiuni de pe toate dispozitivele';
+  @override
+  String get srvDeleted => 'Șterse pe server';
+  @override
+  String get srvDeletedAbout =>
+      'Fișiere șterse de pe orice dispozitiv, de recuperat';
+  @override
+  String srvRestored(String path) => 'Restaurat: $path';
+  @override
+  String get srvEraseBody =>
+      'Fișierul și toate versiunile lui sunt șterse de pe server și nimeni nu '
+      'le mai poate recupera.';
+  @override
+  String get srvNothing => 'Nimic aici';
+  @override
+  String get srvErrorOffline => 'Serverul nu răspunde.';
+  @override
+  String get srvErrorNoAccount =>
+      'Serverul nu cunoaște acest dispozitiv sau nu îl mai cunoaște.';
+  @override
+  String get srvErrorLinkGone =>
+      'Acest link a fost deja folosit sau este prea vechi. Cere altul.';
+  @override
+  String get srvErrorWrongCode => 'Acest cod nu este bun sau nu mai este.';
+  @override
+  String get srvErrorWrongRecovery =>
+      'Acesta nu este un cod de recuperare al acestui server.';
+  @override
+  String get srvErrorAlreadySetUp => 'Acest server are deja un proprietar.';
+  @override
+  String get srvErrorAlreadyIn => 'Ești deja înăuntru.';
+  @override
+  String get srvErrorLastOwner =>
+      'Trebuie să existe cel puțin un proprietar. Fă mai întâi proprietar pe '
+      'altcineva.';
+  @override
+  String get srvErrorCreating =>
+      'Pe acest server doar proprietarul poate adăuga biblioteci. Cere o '
+      'invitație.';
+  @override
+  String get srvErrorFull => 'Biblioteca nu mai are spațiu pe server.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Ceva din interior este deja partajat. Oprește mai întâi acea partajare.';
+  @override
+  String get srvErrorRights => 'Nu poți face asta aici.';
+  @override
+  String get srvErrorVersion =>
+      'Versiunile aplicației și serverului sunt prea îndepărtate. '
+      'Actualizeaz-o pe cea mai veche.';
+  @override
+  String get srvErrorNotAServer =>
+      'La această adresă nu există un server Niman.';
+  @override
+  String srvErrorOther(String why) => 'Nu a funcționat: $why';
+  @override
+  String get sealTitle => 'Criptare pe acest dispozitiv';
+  @override
+  String get sealAbout =>
+      'Fișierele acestei biblioteci sunt criptate pe acest dispozitiv și '
+      'numai Niman le deschide, cu o parolă.';
+  @override
+  String get sealAboutOthers =>
+      'Alte programe nu le mai pot deschide aici, iar numele fișierelor și '
+      'dosarelor pot fi citite în continuare. Celelalte dispozitive ale tale '
+      'și serverul nu se schimbă.';
+  @override
+  String get sealAboutForget =>
+      'Fără parolă nimeni nu mai poate deschide aceste fișiere. Noteaz-o.';
+  @override
+  String get sealAboutLess =>
+      'Widgeturile nu arată nimic din această bibliotecă, iar mementourile nu '
+      'spun despre ce este vorba.';
+  @override
+  String get sealAgain => 'Parola din nou';
+  @override
+  String get sealDiffer => 'Cele două parole nu sunt la fel.';
+  @override
+  String get sealShort => 'Folosește cel puțin 8 caractere.';
+  @override
+  String get sealWrong => 'Aceasta nu este parola.';
+  @override
+  String get sealKeep => 'Deschide fără să întrebe pe acest dispozitiv';
+  @override
+  String get sealKeepAbout =>
+      'Cheia este păstrată de sistem. Cine poate folosi acest dispozitiv '
+      'poate deschide biblioteca.';
+  @override
+  String get sealStart => 'Criptează biblioteca';
+  @override
+  String get sealWorking => 'Se criptează fișierele';
+  @override
+  String get sealOpening => 'Se elimină criptarea';
+  @override
+  String get sealWait =>
+      'Lasă Niman deschis. Dacă se întrerupe, nu se pierde nimic: continuă la '
+      'următoarea deschidere a bibliotecii.';
+  @override
+  String sealProgress(String done, String all) => '$done din $all fișiere';
+  @override
+  String get sealDone => 'Biblioteca este criptată.';
+  @override
+  String get sealUndone => 'Biblioteca nu mai este criptată.';
+  @override
+  String sealLeft(String files) =>
+      'Aceste fișiere nu au putut fi modificate și sunt cum erau: $files';
+  @override
+  String sealAsk(String name) => '„$name” este criptată';
+  @override
+  String get sealOthers => 'Alte biblioteci';
+  @override
+  String get sealLock => 'Blochează acum';
+  @override
+  String get sealLockAbout => 'Închide biblioteca și cere parola data viitoare';
+  @override
+  String get sealChange => 'Schimbă parola';
+  @override
+  String get sealNew => 'Parolă nouă';
+  @override
+  String get sealChanged => 'Parola a fost schimbată.';
+  @override
+  String get sealStop => 'Elimină criptarea';
+  @override
+  String get sealStopAbout =>
+      'Cine poate folosi acest dispozitiv va putea citi din nou fișierele.';
+  @override
+  String get sealReminder => 'Un memento';
+  @override
+  String get sealReminderAbout => 'Deschide Niman ca să îl citești.';
+  @override
+  String get sealCopied =>
+      'Aceasta este o copie lizibilă: ce modifici în ea nu se întoarce în '
+      'bibliotecă.';
+  // End of the sync server.
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

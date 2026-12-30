@@ -9062,4 +9062,322 @@ final class SlovakStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Žiadne pravidlo: vyberte recept alebo pravidlo pridajte.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Server Niman';
+  @override
+  String get srvPreview =>
+      'Server Niman je nový: funguje, ale stále sa skúša. Vaše súbory '
+      'zostávajú ako vždy na každom zariadení; majte ich zálohu.';
+  @override
+  String get srvAddress => 'Adresa alebo odkaz';
+  @override
+  String get srvAddressAbout =>
+      'Adresa vášho vlastného servera alebo odkaz, ktorý ste dostali: '
+      'pozvánka, alebo odkaz vytvorený na inom vašom zariadení.';
+  @override
+  String get srvContinue => 'Pokračovať';
+  @override
+  String get srvSetupAbout =>
+      'Tento server je nový. Pri spustení vypísal inštalačný kód: kto ho '
+      'zadá, stane sa vlastníkom servera.';
+  @override
+  String get srvSetupCode => 'Inštalačný kód';
+  @override
+  String get srvYourName => 'Vaše meno, ako ho vidia ostatní';
+  @override
+  String get srvRecoverAbout =>
+      'Tento server sa už používa. Aby ste sa s týmto zariadením dostali dnu, '
+      'vytvorte odkaz na inom svojom zariadení (Synchronizácia, „Vaše '
+      'zariadenia“, „Pridať zariadenie“), alebo sem zadajte svoj obnovovací '
+      'kód.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from s vami zdieľa „$title“';
+  @override
+  String get srvJoinMerges =>
+      'Čo je v tejto knižnici a čo je na serveri, sa spojí. Nič sa nezmaže: '
+      'kde sa súbor líši, vyberiete vy.';
+  @override
+  String get srvChooseLibrary => 'Ktorá knižnica';
+  @override
+  String get srvNewLibrary => 'Táto knižnica, na serveri nová';
+  @override
+  String srvCopiedLibrary(String path) => 'Kópia knižnice, aká bola: $path';
+  @override
+  String get srvRecoveryTitle => 'Obnovovací kód';
+  @override
+  String get srvRecoveryBody =>
+      'Vaše poznámky sú zašifrované a server ich nemôže otvoriť. Ak prídete o '
+      'všetky zariadenia, je tento kód jedinou cestou späť. Napíšte si ho na '
+      'papier; kto ho má, môže čítať všetko.';
+  @override
+  String get srvRecoveryKept => 'Mám ho zapísaný';
+  @override
+  String get srvRecoveryAbout =>
+      'Jediná cesta späť, ak prídete o všetky zariadenia';
+  @override
+  String get srvRecoveryMissing =>
+      'Zatiaľ nezapísaný: bez neho strata zariadení znamená stratu toho, čo '
+      'je na serveri';
+  @override
+  String get srvLinkQr => 'Odkaz ako QR kód';
+  @override
+  String get srvRoleOwner => 'Vlastník';
+  @override
+  String get srvRoleOwnerAbout =>
+      'Číta, píše a rozhoduje, kto ďalší sa zúčastní';
+  @override
+  String get srvRoleEditor => 'Môže písať';
+  @override
+  String get srvRoleEditorAbout => 'Číta a mení všetko';
+  @override
+  String get srvRoleReader => 'Môže čítať';
+  @override
+  String get srvRoleReaderAbout => 'Číta a nemôže nič zmeniť';
+  @override
+  String get srvPeople => 'Ľudia';
+  @override
+  String srvYou(String name) => '$name (vy)';
+  @override
+  String get srvThroughLibrary => 'z knižnice';
+  @override
+  String get srvInvite => 'Pozvať niekoho';
+  @override
+  String get srvInviteAbout => 'Odkaz pre jednu osobu, platí tri dni';
+  @override
+  String get srvInviteRole => 'Čo smie táto osoba robiť?';
+  @override
+  String srvInviteTitle(String title) => 'Pozvánka do „$title“';
+  @override
+  String get srvInviteBody =>
+      'Pošlite tento odkaz jednej osobe: funguje raz, do troch dní. Vloží sa '
+      'v Nimane do Synchronizácia, Server Niman.';
+  @override
+  String get srvChangeRole => 'Zmeniť, čo smie táto osoba robiť';
+  @override
+  String srvRemovePersonTitle(String name) => 'Odobrať $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'Odteraz nedostane nič nové. Čo už na svojich zariadeniach má, tam '
+      'zostane.';
+  @override
+  String get srvLeave => 'Opustiť túto knižnicu';
+  @override
+  String get srvLeaveAbout =>
+      'Prestane sa s týmto zariadením synchronizovať. Vaše súbory tu zostanú.';
+  @override
+  String get srvDevices => 'Vaše zariadenia';
+  @override
+  String get srvDevicesAbout => 'Pridajte ďalšie, alebo odoberte stratené';
+  @override
+  String get srvThisDevice => 'Toto zariadenie';
+  @override
+  String get srvUnnamedDevice => 'Zariadenie bez mena';
+  @override
+  String srvSeen(String when) => 'Naposledy tu: $when';
+  @override
+  String get srvAddDevice => 'Pridať zariadenie';
+  @override
+  String get srvAddDeviceAbout =>
+      'Odkaz pre ďalšie vaše zariadenie, platí pol hodiny';
+  @override
+  String get srvAddDeviceBody =>
+      'Otvorte Niman na druhom zariadení, Synchronizácia, Server Niman, a '
+      'vložte tento odkaz, alebo naň namierte fotoaparát. Dáva prístup ku '
+      'všetkému, čo na serveri máte: nikomu ho neposielajte.';
+  @override
+  String get srvRemoveDevice => 'Odobrať toto zariadenie';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Už sa nebude môcť synchronizovať a vaše kľúče sa zmenia. Dostanete '
+      'nový obnovovací kód: starý prestane platiť.';
+  @override
+  String get srvConnected => 'Pripojené';
+  @override
+  String get srvNotConnected => 'Nepripojené';
+  @override
+  String get srvSharedFolder => 'Zdieľaný priečinok';
+  @override
+  String get srvSharedNote => 'Zdieľaná poznámka';
+  @override
+  String get srvShareAction => 'Zdieľať…';
+  @override
+  String get srvShare => 'Zdieľať';
+  @override
+  String srvShareTitle(String name) => 'Zdieľať „$name“?';
+  @override
+  String get srvShareFolderBody =>
+      'Zostane vo vašej knižnici tam, kde je, so všetkým, čo obsahuje. Potom '
+      'pozvete ľudí, každého na čítanie alebo na písanie.';
+  @override
+  String get srvShareNoteBody =>
+      'Zostane vo vašej knižnici tam, kde je, a obrázky, ktoré zobrazuje, idú '
+      's ňou. Potom pozvete ľudí, každého na čítanie alebo na písanie.';
+  @override
+  String get srvUnshare => 'Prestať zdieľať';
+  @override
+  String get srvUnshareAbout =>
+      'Všetci ostatní stratia prístup; čo už na svojich zariadeniach majú, '
+      'tam zostane. Vo vašej knižnici sa nič nezmení.';
+  @override
+  String get srvPage => 'Stránka servera';
+  @override
+  String get srvPageAbout =>
+      'Stav, štatistiky a nastavenia servera v prehliadači';
+  @override
+  String get srvLiveTitle => 'Písať spolu naživo';
+  @override
+  String get srvLiveAbout =>
+      'Keď je poznámka otvorená na dvoch miestach, vidí každý písmená a '
+      'kurzor toho druhého';
+  @override
+  String srvLiveWith(String names) => 'Práve tu: $names';
+  @override
+  String get srvReadOnly => 'Túto poznámku môžete čítať, nie meniť';
+  @override
+  String get srvPlainTitle => 'Čitateľná kópia na serveri';
+  @override
+  String get srvPlainAbout =>
+      'Server zapisuje súbory aj do priečinka, na otvorenie a zálohovanie. '
+      'Kto server spravuje, môže ich čítať.';
+  @override
+  String get srvPlainOff =>
+      'Priečinok sa zo servera zmaže a knižnica dostane nový kľúč.';
+  @override
+  String get srvVersions => 'Na serveri';
+  @override
+  String get srvVersionsAbout => 'Verzie zo všetkých zariadení';
+  @override
+  String get srvDeleted => 'Zmazané na serveri';
+  @override
+  String get srvDeletedAbout =>
+      'Súbory zmazané z ktoréhokoľvek zariadenia, ktoré možno vziať späť';
+  @override
+  String srvRestored(String path) => 'Obnovené: $path';
+  @override
+  String get srvEraseBody =>
+      'Súbor a všetky jeho verzie sa zo servera zmažú a nikto ich nemôže '
+      'vziať späť.';
+  @override
+  String get srvNothing => 'Nič tu nie je';
+  @override
+  String get srvErrorOffline => 'Server neodpovedá.';
+  @override
+  String get srvErrorNoAccount =>
+      'Server toto zariadenie nepozná, alebo už nie.';
+  @override
+  String get srvErrorLinkGone =>
+      'Tento odkaz už bol použitý, alebo je príliš starý. Požiadajte o iný.';
+  @override
+  String get srvErrorWrongCode => 'Tento kód neplatí, alebo už nie.';
+  @override
+  String get srvErrorWrongRecovery =>
+      'Toto nie je obnovovací kód tohto servera.';
+  @override
+  String get srvErrorAlreadySetUp => 'Tento server už má vlastníka.';
+  @override
+  String get srvErrorAlreadyIn => 'Už ste vnútri.';
+  @override
+  String get srvErrorLastOwner =>
+      'Musí zostať aspoň jeden vlastník. Najprv urobte vlastníkom niekoho '
+      'iného.';
+  @override
+  String get srvErrorCreating =>
+      'Na tomto serveri môže knižnice pridávať len jeho vlastník. Požiadajte '
+      'o pozvánku.';
+  @override
+  String get srvErrorFull => 'Knižnica už nemá na serveri miesto.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Niečo v nej sa už zdieľa. Najprv to prestaňte zdieľať.';
+  @override
+  String get srvErrorRights => 'Toto tu nesmiete.';
+  @override
+  String get srvErrorVersion =>
+      'Verzie aplikácie a servera sú príliš vzdialené. Aktualizujte tú '
+      'staršiu.';
+  @override
+  String get srvErrorNotAServer =>
+      'Na tejto adrese nie je žiadny server Niman.';
+  @override
+  String srvErrorOther(String why) => 'Nepodarilo sa: $why';
+  @override
+  String get sealTitle => 'Šifrovanie na tomto zariadení';
+  @override
+  String get sealAbout =>
+      'Súbory tejto knižnice sú na tomto zariadení zašifrované a otvorí ich '
+      'len Niman, s heslom.';
+  @override
+  String get sealAboutOthers =>
+      'Iné programy ich tu už neotvoria a názvy súborov a priečinkov možno '
+      'stále čítať. Vaše ostatné zariadenia a server sa nemenia.';
+  @override
+  String get sealAboutForget =>
+      'Bez hesla už tieto súbory nikto neotvorí. Zapíšte si ho.';
+  @override
+  String get sealAboutLess =>
+      'Widgety z tejto knižnice nič neukazujú a pripomienky nehovoria, čoho '
+      'sa týkajú.';
+  @override
+  String get sealAgain => 'Heslo ešte raz';
+  @override
+  String get sealDiffer => 'Heslá nie sú rovnaké.';
+  @override
+  String get sealShort => 'Použite aspoň 8 znakov.';
+  @override
+  String get sealWrong => 'Toto nie je správne heslo.';
+  @override
+  String get sealKeep => 'Na tomto zariadení otvárať bez pýtania';
+  @override
+  String get sealKeepAbout =>
+      'Kľúč uchováva systém. Kto môže používať toto zariadenie, môže knižnicu '
+      'otvoriť.';
+  @override
+  String get sealStart => 'Zašifrovať knižnicu';
+  @override
+  String get sealWorking => 'Šifrujú sa súbory';
+  @override
+  String get sealOpening => 'Odoberá sa šifrovanie';
+  @override
+  String get sealWait =>
+      'Nechajte Niman otvorený. Pri prerušení sa nič nestratí: bude sa '
+      'pokračovať pri ďalšom otvorení knižnice.';
+  @override
+  String sealProgress(String done, String all) => '$done z $all súborov';
+  @override
+  String get sealDone => 'Knižnica je zašifrovaná.';
+  @override
+  String get sealUndone => 'Knižnica už nie je zašifrovaná.';
+  @override
+  String sealLeft(String files) =>
+      'Tieto súbory sa nedali zmeniť a sú, aké boli: $files';
+  @override
+  String sealAsk(String name) => '„$name“ je zašifrovaná';
+  @override
+  String get sealOthers => 'Iné knižnice';
+  @override
+  String get sealLock => 'Zamknúť teraz';
+  @override
+  String get sealLockAbout => 'Zavrie knižnicu a nabudúce sa opýta na heslo';
+  @override
+  String get sealChange => 'Zmeniť heslo';
+  @override
+  String get sealNew => 'Nové heslo';
+  @override
+  String get sealChanged => 'Heslo bolo zmenené.';
+  @override
+  String get sealStop => 'Odobrať šifrovanie';
+  @override
+  String get sealStopAbout =>
+      'Kto môže používať toto zariadenie, bude môcť súbory znova čítať.';
+  @override
+  String get sealReminder => 'Pripomienka';
+  @override
+  String get sealReminderAbout => 'Prečítate si ju v Nimane.';
+  @override
+  String get sealCopied =>
+      'Toto je čitateľná kópia: čo v nej zmeníte, sa do knižnice nevráti.';
+  // End of the sync server.
 }

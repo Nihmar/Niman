@@ -8285,4 +8285,270 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get renameRulesEmpty => 'ルールがありません。レシピを選ぶか、追加してください。';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Niman サーバー';
+  @override
+  String get srvPreview =>
+      'Niman サーバーは新しい機能です。動作しますが、まだ試験中です。ファイルはこれまでどおり各デバイスに残ります。バックアップを取っておいてく'
+      'ださい。';
+  @override
+  String get srvAddress => 'アドレスまたはリンク';
+  @override
+  String get srvAddressAbout =>
+      '自分のサーバーのアドレス、または受け取ったリンク（招待、または自分の別のデバイスで作成したもの）。';
+  @override
+  String get srvContinue => '続ける';
+  @override
+  String get srvSetupAbout =>
+      'このサーバーは新しいものです。起動時にセットアップコードを表示しました。それを入力した人がサーバーの所有者になります。';
+  @override
+  String get srvSetupCode => 'セットアップコード';
+  @override
+  String get srvYourName => 'ほかの人に見える名前';
+  @override
+  String get srvRecoverAbout =>
+      'このサーバーはすでに使われています。このデバイスで入るには、自分の別のデバイスでリンクを作成するか（同期、「自分のデバイス」、「デバイスを追加'
+      '」）、ここに回復コードを入力してください。';
+  @override
+  String srvInvited(String from, String title) => '$from さんが「$title」を共有しています';
+  @override
+  String get srvJoinMerges =>
+      'このライブラリの内容とサーバーの内容が一つになります。何も削除されません。ファイルが異なる場合は、あなたが選びます。';
+  @override
+  String get srvChooseLibrary => 'どのライブラリ';
+  @override
+  String get srvNewLibrary => 'このライブラリ（サーバーに新規作成）';
+  @override
+  String srvCopiedLibrary(String path) => '元の状態のライブラリのコピー: $path';
+  @override
+  String get srvRecoveryTitle => '回復コード';
+  @override
+  String get srvRecoveryBody =>
+      'ノートは暗号化されており、サーバーは開けません。すべてのデバイスを失った場合、このコードだけが戻る手段です。紙に書いておいてください。このコー'
+      'ドを持つ人はすべてを読めます。';
+  @override
+  String get srvRecoveryKept => '書き留めました';
+  @override
+  String get srvRecoveryAbout => 'すべてのデバイスを失ったときに戻る唯一の手段';
+  @override
+  String get srvRecoveryMissing => 'まだ書き留めていません。これがないと、デバイスを失えばサーバー上の内容も失います';
+  @override
+  String get srvLinkQr => 'リンクの QR コード';
+  @override
+  String get srvRoleOwner => '所有者';
+  @override
+  String get srvRoleOwnerAbout => '読み書きし、ほかの参加者を決めます';
+  @override
+  String get srvRoleEditor => '書き込み可';
+  @override
+  String get srvRoleEditorAbout => 'すべてを読み、変更できます';
+  @override
+  String get srvRoleReader => '閲覧のみ';
+  @override
+  String get srvRoleReaderAbout => '読めますが、何も変更できません';
+  @override
+  String get srvPeople => 'メンバー';
+  @override
+  String srvYou(String name) => '$name（自分）';
+  @override
+  String get srvThroughLibrary => 'ライブラリから';
+  @override
+  String get srvInvite => '招待する';
+  @override
+  String get srvInviteAbout => '一人用のリンク。3 日間有効';
+  @override
+  String get srvInviteRole => '何を許可しますか？';
+  @override
+  String srvInviteTitle(String title) => '「$title」への招待';
+  @override
+  String get srvInviteBody =>
+      'このリンクを一人に送ってください。3 日以内に一度だけ使えます。相手は Niman の 同期、Niman サーバー に貼り付けます。';
+  @override
+  String get srvChangeRole => '許可する内容を変更';
+  @override
+  String srvRemovePersonTitle(String name) => '$name さんを外しますか？';
+  @override
+  String get srvRemovePersonBody => '今後、新しい内容は届きません。すでにデバイスにあるものはそのまま残ります。';
+  @override
+  String get srvLeave => 'このライブラリから抜ける';
+  @override
+  String get srvLeaveAbout => 'このデバイスとの同期を停止します。ここにあるファイルは残ります。';
+  @override
+  String get srvDevices => '自分のデバイス';
+  @override
+  String get srvDevicesAbout => '追加、または失くしたデバイスの削除';
+  @override
+  String get srvThisDevice => 'このデバイス';
+  @override
+  String get srvUnnamedDevice => '名前のないデバイス';
+  @override
+  String srvSeen(String when) => '最終利用: $when';
+  @override
+  String get srvAddDevice => 'デバイスを追加';
+  @override
+  String get srvAddDeviceAbout => '自分の別のデバイス用のリンク。30 分間有効';
+  @override
+  String get srvAddDeviceBody =>
+      '別のデバイスで Niman の 同期、Niman サーバー を開き、このリンクを貼り付けるか、カメラで読み取ってください。サーバー上のすべてに'
+      'アクセスできるため、誰にも送らないでください。';
+  @override
+  String get srvRemoveDevice => 'このデバイスを削除';
+  @override
+  String get srvRemoveDeviceBody =>
+      '同期できなくなり、鍵が変更されます。新しい回復コードが発行され、古いコードは使えなくなります。';
+  @override
+  String get srvConnected => '接続済み';
+  @override
+  String get srvNotConnected => '未接続';
+  @override
+  String get srvSharedFolder => '共有フォルダ';
+  @override
+  String get srvSharedNote => '共有ノート';
+  @override
+  String get srvShareAction => '共有…';
+  @override
+  String get srvShare => '共有';
+  @override
+  String srvShareTitle(String name) => '「$name」を共有しますか？';
+  @override
+  String get srvShareFolderBody =>
+      '中身ごと、ライブラリ内の今の場所に残ります。そのあと、閲覧または書き込みを選んで人を招待します。';
+  @override
+  String get srvShareNoteBody =>
+      'ライブラリ内の今の場所に残り、表示している画像も一緒に共有されます。そのあと、閲覧または書き込みを選んで人を招待します。';
+  @override
+  String get srvUnshare => '共有を停止';
+  @override
+  String get srvUnshareAbout =>
+      'ほかの全員がアクセスできなくなります。すでにデバイスにあるものは残ります。あなたのライブラリは変わりません。';
+  @override
+  String get srvPage => 'サーバーのページ';
+  @override
+  String get srvPageAbout => 'サーバーの状態、統計、設定（ブラウザで表示）';
+  @override
+  String get srvLiveTitle => 'リアルタイムで一緒に書く';
+  @override
+  String get srvLiveAbout => 'ノートが 2 か所で開かれている間、互いの入力とカーソルが見えます';
+  @override
+  String srvLiveWith(String names) => '現在ここにいる人: $names';
+  @override
+  String get srvReadOnly => 'このノートは閲覧のみで、変更できません';
+  @override
+  String get srvPlainTitle => 'サーバー上の読めるコピー';
+  @override
+  String get srvPlainAbout =>
+      'サーバーはファイルをフォルダにも書き出し、開いたりバックアップしたりできます。サーバーの管理者はそれを読めます。';
+  @override
+  String get srvPlainOff => 'フォルダはサーバーから削除され、ライブラリには新しい鍵が設定されます。';
+  @override
+  String get srvVersions => 'サーバー上';
+  @override
+  String get srvVersionsAbout => 'すべてのデバイスのバージョン';
+  @override
+  String get srvDeleted => 'サーバーで削除済み';
+  @override
+  String get srvDeletedAbout => 'いずれかのデバイスで削除され、取り戻せるファイル';
+  @override
+  String srvRestored(String path) => '復元しました: $path';
+  @override
+  String get srvEraseBody => 'ファイルとそのすべてのバージョンがサーバーから削除され、誰も取り戻せなくなります。';
+  @override
+  String get srvNothing => 'ここには何もありません';
+  @override
+  String get srvErrorOffline => 'サーバーが応答しません。';
+  @override
+  String get srvErrorNoAccount => 'サーバーはこのデバイスを知らないか、登録が解除されています。';
+  @override
+  String get srvErrorLinkGone => 'このリンクは使用済みか、古すぎます。新しいリンクを依頼してください。';
+  @override
+  String get srvErrorWrongCode => 'このコードは無効か、期限が切れています。';
+  @override
+  String get srvErrorWrongRecovery => 'これはこのサーバーの回復コードではありません。';
+  @override
+  String get srvErrorAlreadySetUp => 'このサーバーにはすでに所有者がいます。';
+  @override
+  String get srvErrorAlreadyIn => 'すでに参加しています。';
+  @override
+  String get srvErrorLastOwner => '所有者が少なくとも一人必要です。先にほかの人を所有者にしてください。';
+  @override
+  String get srvErrorCreating => 'このサーバーにライブラリを追加できるのは所有者だけです。招待を依頼してください。';
+  @override
+  String get srvErrorFull => 'サーバー上のライブラリに空き容量がありません。';
+  @override
+  String get srvErrorSharedAlready => '中にすでに共有されているものがあります。先にその共有を停止してください。';
+  @override
+  String get srvErrorRights => 'ここではこの操作はできません。';
+  @override
+  String get srvErrorVersion => 'アプリとサーバーのバージョンが離れすぎています。古いほうを更新してください。';
+  @override
+  String get srvErrorNotAServer => 'このアドレスに Niman サーバーはありません。';
+  @override
+  String srvErrorOther(String why) => 'うまくいきませんでした: $why';
+  @override
+  String get sealTitle => 'このデバイスでの暗号化';
+  @override
+  String get sealAbout => 'このライブラリのファイルはこのデバイス上で暗号化され、パスワードを使って Niman だけが開けます。';
+  @override
+  String get sealAboutOthers =>
+      'ここではほかのプログラムは開けなくなりますが、ファイル名とフォルダ名は引き続き読めます。ほかのデバイスとサーバーは変わりません。';
+  @override
+  String get sealAboutForget => 'パスワードがなければ、誰もこれらのファイルを開けません。書き留めてください。';
+  @override
+  String get sealAboutLess => 'ウィジェットはこのライブラリの内容を表示せず、リマインダーは内容を示しません。';
+  @override
+  String get sealAgain => 'パスワード（確認）';
+  @override
+  String get sealDiffer => '2 つのパスワードが一致しません。';
+  @override
+  String get sealShort => '8 文字以上にしてください。';
+  @override
+  String get sealWrong => 'パスワードが違います。';
+  @override
+  String get sealKeep => 'このデバイスでは確認せずに開く';
+  @override
+  String get sealKeepAbout => '鍵はシステムが保管します。このデバイスを使える人はライブラリを開けます。';
+  @override
+  String get sealStart => 'ライブラリを暗号化';
+  @override
+  String get sealWorking => 'ファイルを暗号化しています';
+  @override
+  String get sealOpening => '暗号化を解除しています';
+  @override
+  String get sealWait =>
+      'Niman を開いたままにしてください。中断しても何も失われず、次にライブラリを開いたときに続きから行います。';
+  @override
+  String sealProgress(String done, String all) => '$done / $all ファイル';
+  @override
+  String get sealDone => 'ライブラリを暗号化しました。';
+  @override
+  String get sealUndone => 'ライブラリの暗号化を解除しました。';
+  @override
+  String sealLeft(String files) => '次のファイルは変更できず、元のままです: $files';
+  @override
+  String sealAsk(String name) => '「$name」は暗号化されています';
+  @override
+  String get sealOthers => 'ほかのライブラリ';
+  @override
+  String get sealLock => '今すぐロック';
+  @override
+  String get sealLockAbout => 'ライブラリを閉じ、次回パスワードを求めます';
+  @override
+  String get sealChange => 'パスワードを変更';
+  @override
+  String get sealNew => '新しいパスワード';
+  @override
+  String get sealChanged => 'パスワードを変更しました。';
+  @override
+  String get sealStop => '暗号化を解除';
+  @override
+  String get sealStopAbout => 'このデバイスを使える人は、再びファイルを読めるようになります。';
+  @override
+  String get sealReminder => 'リマインダー';
+  @override
+  String get sealReminderAbout => 'Niman を開いて確認してください。';
+  @override
+  String get sealCopied => 'これは読めるコピーです。ここで変更した内容はライブラリに戻りません。';
+  // End of the sync server.
 }

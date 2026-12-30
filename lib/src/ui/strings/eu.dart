@@ -9120,4 +9120,331 @@ final class BasqueStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Araurik ez: aukeratu errezeta bat edo gehitu bat.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Niman zerbitzaria';
+  @override
+  String get srvPreview =>
+      'Niman zerbitzaria berria da: badabil, baina oraindik proban dago. Zure '
+      'fitxategiak beti bezala gailu bakoitzean daude; gorde babeskopia bat.';
+  @override
+  String get srvAddress => 'Helbidea edo esteka';
+  @override
+  String get srvAddressAbout =>
+      'Zure zerbitzariaren helbidea, edo eman dizuten esteka bat: gonbidapen '
+      'bat, edo zure beste gailu batean sortutakoa.';
+  @override
+  String get srvContinue => 'Jarraitu';
+  @override
+  String get srvSetupAbout =>
+      'Zerbitzari hau berria da. Abiaraztean konfigurazio-kode bat erakutsi '
+      'zuen: sartzen duena zerbitzariaren jabe izango da.';
+  @override
+  String get srvSetupCode => 'Konfigurazio-kodea';
+  @override
+  String get srvYourName => 'Zure izena, besteek ikusten duten bezala';
+  @override
+  String get srvRecoverAbout =>
+      'Zerbitzari hau erabiltzen ari dira jada. Gailu honekin sartzeko, sortu '
+      'esteka bat zure beste gailu batean (Sinkronizazioa, «Zure gailuak», '
+      '«Gehitu gailu bat») edo idatzi hemen berreskuratze-kodea.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from(e)k «$title» partekatzen du zurekin';
+  @override
+  String get srvJoinMerges =>
+      'Liburutegi honetan dagoena eta zerbitzarian dagoena bat egiten dira. '
+      'Ez da ezer ezabatzen: fitxategi bat desberdina bada, zuk aukeratzen '
+      'duzu.';
+  @override
+  String get srvChooseLibrary => 'Zein liburutegi';
+  @override
+  String get srvNewLibrary => 'Liburutegi hau, berria zerbitzarian';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'Liburutegiaren kopia bat, zegoen bezala: $path';
+  @override
+  String get srvRecoveryTitle => 'Berreskuratze-kodea';
+  @override
+  String get srvRecoveryBody =>
+      'Zure oharrak zifratuta daude eta zerbitzariak ezin ditu ireki. Gailu '
+      'guztiak galtzen badituzu, kode hau da itzultzeko bide bakarra. Idatzi '
+      'paperean; duenak dena irakur dezake.';
+  @override
+  String get srvRecoveryKept => 'Idatzita daukat';
+  @override
+  String get srvRecoveryAbout =>
+      'Itzultzeko bide bakarra, gailu guztiak galtzen badituzu';
+  @override
+  String get srvRecoveryMissing =>
+      'Oraindik idatzi gabe: hura gabe, gailuak galtzea zerbitzarian dagoena '
+      'galtzea da';
+  @override
+  String get srvLinkQr => 'Esteka QR kode gisa';
+  @override
+  String get srvRoleOwner => 'Jabea';
+  @override
+  String get srvRoleOwnerAbout =>
+      'Irakurri, idatzi eta beste nor dagoen erabakitzen du';
+  @override
+  String get srvRoleEditor => 'Idatz dezake';
+  @override
+  String get srvRoleEditorAbout => 'Dena irakurri eta aldatzen du';
+  @override
+  String get srvRoleReader => 'Irakur dezake';
+  @override
+  String get srvRoleReaderAbout => 'Irakurtzen du, eta ezin du ezer aldatu';
+  @override
+  String get srvPeople => 'Pertsonak';
+  @override
+  String srvYou(String name) => '$name (zu)';
+  @override
+  String get srvThroughLibrary => 'liburutegitik';
+  @override
+  String get srvInvite => 'Gonbidatu norbait';
+  @override
+  String get srvInviteAbout =>
+      'Pertsona batentzako esteka, hiru egunez balio du';
+  @override
+  String get srvInviteRole => 'Zer egin dezake?';
+  @override
+  String srvInviteTitle(String title) => '«$title» liburutegirako gonbidapena';
+  @override
+  String get srvInviteBody =>
+      'Bidali esteka hau pertsona bakar bati: behin funtzionatzen du, hiru '
+      'eguneko epean. Niman-en itsasten da, Sinkronizazioa, Niman zerbitzaria '
+      'atalean.';
+  @override
+  String get srvChangeRole => 'Aldatu zer egin dezakeen';
+  @override
+  String srvRemovePersonTitle(String name) => '$name kendu?';
+  @override
+  String get srvRemovePersonBody =>
+      'Hemendik aurrera ez du ezer berririk jasoko. Bere gailuetan duena han '
+      'geratzen da.';
+  @override
+  String get srvLeave => 'Utzi liburutegi hau';
+  @override
+  String get srvLeaveAbout =>
+      'Ez da gehiago gailu honekin sinkronizatuko. Hemengo zure fitxategiak '
+      'geratzen dira.';
+  @override
+  String get srvDevices => 'Zure gailuak';
+  @override
+  String get srvDevicesAbout => 'Gehitu beste bat, edo kendu galdu duzuna';
+  @override
+  String get srvThisDevice => 'Gailu hau';
+  @override
+  String get srvUnnamedDevice => 'Izenik gabeko gailua';
+  @override
+  String srvSeen(String when) => 'Azkenekoz hemen: $when';
+  @override
+  String get srvAddDevice => 'Gehitu gailu bat';
+  @override
+  String get srvAddDeviceAbout =>
+      'Zure beste gailu batentzako esteka, ordu erdiz balio du';
+  @override
+  String get srvAddDeviceBody =>
+      'Ireki Niman beste gailuan, Sinkronizazioa, Niman zerbitzaria atalean, '
+      'eta itsatsi esteka hau, edo fokatu kamerarekin. Zerbitzarian duzun '
+      'guztirako sarbidea ematen du: ez bidali inori.';
+  @override
+  String get srvRemoveDevice => 'Kendu gailu hau';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Ezin izango da gehiago sinkronizatu, eta zure gakoak aldatzen dira. '
+      'Berreskuratze-kode berria jasoko duzu: zaharrak balioa galtzen du.';
+  @override
+  String get srvConnected => 'Konektatuta';
+  @override
+  String get srvNotConnected => 'Konektatu gabe';
+  @override
+  String get srvSharedFolder => 'Partekatutako karpeta';
+  @override
+  String get srvSharedNote => 'Partekatutako oharra';
+  @override
+  String get srvShareAction => 'Partekatu…';
+  @override
+  String get srvShare => 'Partekatu';
+  @override
+  String srvShareTitle(String name) => '«$name» partekatu?';
+  @override
+  String get srvShareFolderBody =>
+      'Zure liburutegian dagoen lekuan geratzen da, barruan duen guztiarekin. '
+      'Gero jendea gonbidatzen duzu, bakoitza irakurtzera edo idaztera.';
+  @override
+  String get srvShareNoteBody =>
+      'Zure liburutegian dagoen lekuan geratzen da, eta erakusten dituen '
+      'irudiak berarekin doaz. Gero jendea gonbidatzen duzu, bakoitza '
+      'irakurtzera edo idaztera.';
+  @override
+  String get srvUnshare => 'Utzi partekatzeari';
+  @override
+  String get srvUnshareAbout =>
+      'Beste guztiek sarbidea galtzen dute; beren gailuetan dutena han '
+      'geratzen da. Zure liburutegian ez da ezer aldatzen.';
+  @override
+  String get srvPage => 'Zerbitzariaren orria';
+  @override
+  String get srvPageAbout =>
+      'Zerbitzariaren egoera, estatistikak eta ezarpenak, nabigatzailean';
+  @override
+  String get srvLiveTitle => 'Idatzi elkarrekin zuzenean';
+  @override
+  String get srvLiveAbout =>
+      'Ohar bat bi lekutan irekita dagoenean, bakoitzak bestearen letrak eta '
+      'kurtsorea ikusten ditu';
+  @override
+  String srvLiveWith(String names) => 'Hemen orain: $names';
+  @override
+  String get srvReadOnly => 'Ohar hau irakur dezakezu, ez aldatu';
+  @override
+  String get srvPlainTitle => 'Kopia irakurgarria zerbitzarian';
+  @override
+  String get srvPlainAbout =>
+      'Zerbitzariak fitxategiak karpeta batean ere idazten ditu, irekitzeko '
+      'eta babeskopiak egiteko. Zerbitzaria kudeatzen duenak irakur ditzake.';
+  @override
+  String get srvPlainOff =>
+      'Karpeta zerbitzaritik ezabatzen da, eta liburutegiak gako berria '
+      'jasotzen du.';
+  @override
+  String get srvVersions => 'Zerbitzarian';
+  @override
+  String get srvVersionsAbout => 'Gailu guztietako bertsioak';
+  @override
+  String get srvDeleted => 'Zerbitzarian ezabatuak';
+  @override
+  String get srvDeletedAbout =>
+      'Edozein gailutatik ezabatutako fitxategiak, berreskuratzeko';
+  @override
+  String srvRestored(String path) => 'Leheneratuta: $path';
+  @override
+  String get srvEraseBody =>
+      'Fitxategia eta haren bertsio guztiak zerbitzaritik ezabatzen dira, eta '
+      'inork ezin ditu berreskuratu.';
+  @override
+  String get srvNothing => 'Hemen ez dago ezer';
+  @override
+  String get srvErrorOffline => 'Zerbitzariak ez du erantzuten.';
+  @override
+  String get srvErrorNoAccount =>
+      'Zerbitzariak ez du gailu hau ezagutzen, edo jada ez.';
+  @override
+  String get srvErrorLinkGone =>
+      'Esteka hau erabilita dago, edo zaharregia da. Eskatu beste bat.';
+  @override
+  String get srvErrorWrongCode => 'Kode honek ez du balio, edo jada ez.';
+  @override
+  String get srvErrorWrongRecovery =>
+      'Hau ez da zerbitzari honen berreskuratze-kodea.';
+  @override
+  String get srvErrorAlreadySetUp => 'Zerbitzari honek badu jabea.';
+  @override
+  String get srvErrorAlreadyIn => 'Barruan zaude jada.';
+  @override
+  String get srvErrorLastOwner =>
+      'Gutxienez jabe bat egon behar da. Egin lehenik beste norbait jabe.';
+  @override
+  String get srvErrorCreating =>
+      'Zerbitzari honetan jabeak bakarrik gehi ditzake liburutegiak. Eskatu '
+      'gonbidapen bat.';
+  @override
+  String get srvErrorFull => 'Liburutegiak ez du leku gehiagorik zerbitzarian.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Barruko zerbait partekatuta dago jada. Utzi lehenik hura partekatzeari.';
+  @override
+  String get srvErrorRights => 'Hemen ezin duzu hori egin.';
+  @override
+  String get srvErrorVersion =>
+      'Aplikazioaren eta zerbitzariaren bertsioak urrunegi daude. Eguneratu '
+      'zaharrena.';
+  @override
+  String get srvErrorNotAServer =>
+      'Helbide honetan ez dago Niman zerbitzaririk.';
+  @override
+  String srvErrorOther(String why) => 'Ez du funtzionatu: $why';
+  @override
+  String get sealTitle => 'Zifratzea gailu honetan';
+  @override
+  String get sealAbout =>
+      'Liburutegi honetako fitxategiak zifratuta daude gailu honetan, eta '
+      'Niman-ek bakarrik irekitzen ditu, pasahitz batekin.';
+  @override
+  String get sealAboutOthers =>
+      'Beste programek ezin dituzte hemen gehiago ireki, eta fitxategien eta '
+      'karpeten izenak oraindik irakur daitezke. Zure beste gailuak eta '
+      'zerbitzaria ez dira aldatzen.';
+  @override
+  String get sealAboutForget =>
+      'Pasahitzik gabe inork ezin izango ditu fitxategi hauek berriro ireki. '
+      'Idatzi nonbait.';
+  @override
+  String get sealAboutLess =>
+      'Widgetek ez dute liburutegi honetako ezer erakusten, eta oroigarriek '
+      'ez dute esaten zeri buruzkoak diren.';
+  @override
+  String get sealAgain => 'Pasahitza berriro';
+  @override
+  String get sealDiffer => 'Bi pasahitzak ez dira berdinak.';
+  @override
+  String get sealShort => 'Erabili gutxienez 8 karaktere.';
+  @override
+  String get sealWrong => 'Hori ez da pasahitza.';
+  @override
+  String get sealKeep => 'Ireki galdetu gabe gailu honetan';
+  @override
+  String get sealKeepAbout =>
+      'Sistemak gordetzen du gakoa. Gailu hau erabil dezakeenak liburutegia '
+      'ireki dezake.';
+  @override
+  String get sealStart => 'Zifratu liburutegia';
+  @override
+  String get sealWorking => 'Fitxategiak zifratzen';
+  @override
+  String get sealOpening => 'Zifratzea kentzen';
+  @override
+  String get sealWait =>
+      'Utzi Niman irekita. Eteten bada, ez da ezer galtzen: liburutegia '
+      'irekitzen den hurrengoan jarraituko du.';
+  @override
+  String sealProgress(String done, String all) => '$done / $all fitxategi';
+  @override
+  String get sealDone => 'Liburutegia zifratuta dago.';
+  @override
+  String get sealUndone => 'Liburutegia ez dago jada zifratuta.';
+  @override
+  String sealLeft(String files) =>
+      'Fitxategi hauek ezin izan dira aldatu eta zeuden bezala daude: $files';
+  @override
+  String sealAsk(String name) => '«$name» zifratuta dago';
+  @override
+  String get sealOthers => 'Beste liburutegiak';
+  @override
+  String get sealLock => 'Blokeatu orain';
+  @override
+  String get sealLockAbout =>
+      'Liburutegia ixten du, eta pasahitza eskatzen du hurrengoan';
+  @override
+  String get sealChange => 'Aldatu pasahitza';
+  @override
+  String get sealNew => 'Pasahitz berria';
+  @override
+  String get sealChanged => 'Pasahitza aldatu da.';
+  @override
+  String get sealStop => 'Kendu zifratzea';
+  @override
+  String get sealStopAbout =>
+      'Gailu hau erabil dezakeenak berriro irakur ditzake fitxategiak.';
+  @override
+  String get sealReminder => 'Oroigarri bat';
+  @override
+  String get sealReminderAbout => 'Ireki Niman irakurtzeko.';
+  @override
+  String get sealCopied =>
+      'Hau kopia irakurgarri bat da: bertan aldatzen duzuna ez da '
+      'liburutegira itzultzen.';
+  // End of the sync server.
 }

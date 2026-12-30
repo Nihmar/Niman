@@ -81,7 +81,7 @@ final class _UnlockLibraryScreenState extends State<UnlockLibraryScreen> {
                   enableSuggestions: false,
                   autocorrect: false,
                   decoration: InputDecoration(
-                    labelText: AppStrings.sealPassword,
+                    labelText: AppStrings.syncPasswordLabel,
                     errorText: _error,
                     border: const OutlineInputBorder(),
                   ),
@@ -99,7 +99,7 @@ final class _UnlockLibraryScreenState extends State<UnlockLibraryScreen> {
                 FilledButton(
                   key: const Key('unlock-open'),
                   onPressed: _busy ? null : _open,
-                  child: Text(AppStrings.sealUnlock),
+                  child: Text(AppStrings.actionOpen),
                 ),
                 const SizedBox(height: 8),
                 TextButton(

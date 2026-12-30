@@ -101,63 +101,60 @@ final class ServerDeletedPage extends StatelessWidget {
   final ServerSync server;
 
   @override
-  Widget build(BuildContext context) =>
-      ServerPage<List<({String path, ServerVersion file})>>(
-        title: AppStrings.srvDeleted,
-        load: server.deletedFiles,
-        builder: (context, files, act, {required busy}) => [
-          if (files.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(AppStrings.srvNothing, textAlign: TextAlign.center),
-            ),
-          for (final (:path, :file) in files)
-            ListTile(
-              key: Key('server-deleted-$path'),
-              title: Text(path),
-              subtitle: Text(
-                AppStrings.srvBy(file.by, historyWhen(file.at, DateTime.now())),
+  Widget build(
+    BuildContext context,
+  ) => ServerPage<List<({String path, ServerVersion file})>>(
+    title: AppStrings.srvDeleted,
+    load: server.deletedFiles,
+    builder: (context, files, act, {required busy}) => [
+      if (files.isEmpty)
+        Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(AppStrings.srvNothing, textAlign: TextAlign.center),
+        ),
+      for (final (:path, :file) in files)
+        ListTile(
+          key: Key('server-deleted-$path'),
+          title: Text(path),
+          subtitle: Text('${file.by}, ${historyWhen(file.at, DateTime.now())}'),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                key: Key('server-restore-$path'),
+                tooltip: AppStrings.actionRestore,
+                icon: const Icon(Icons.restore),
+                onPressed: busy
+                    ? null
+                    : () => act(() async {
+                        await server.restoreDeleted(path, file);
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(AppStrings.srvRestored(path))),
+                        );
+                      }),
               ),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  IconButton(
-                    key: Key('server-restore-$path'),
-                    tooltip: AppStrings.srvRestore,
-                    icon: const Icon(Icons.restore),
-                    onPressed: busy
-                        ? null
-                        : () => act(() async {
-                            await server.restoreDeleted(path, file);
-                            if (!context.mounted) return;
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(AppStrings.srvRestored(path)),
-                              ),
-                            );
-                          }),
-                  ),
-                  IconButton(
-                    key: Key('server-erase-$path'),
-                    tooltip: AppStrings.srvErase,
-                    icon: const Icon(Icons.delete_forever_outlined),
-                    onPressed: busy
-                        ? null
-                        : () async {
-                            final yes = await confirmServerChange(
-                              context,
-                              title: path,
-                              body: AppStrings.srvEraseBody,
-                              action: AppStrings.srvErase,
-                            );
-                            if (yes) {
-                              await act(() => server.eraseDeleted(file));
-                            }
-                          },
-                  ),
-                ],
+              IconButton(
+                key: Key('server-erase-$path'),
+                tooltip: AppStrings.trashDeletePermanently,
+                icon: const Icon(Icons.delete_forever_outlined),
+                onPressed: busy
+                    ? null
+                    : () async {
+                        final yes = await confirmServerChange(
+                          context,
+                          title: path,
+                          body: AppStrings.srvEraseBody,
+                          action: AppStrings.trashDeletePermanently,
+                        );
+                        if (yes) {
+                          await act(() => server.eraseDeleted(file));
+                        }
+                      },
               ),
-            ),
-        ],
-      );
+            ],
+          ),
+        ),
+    ],
+  );
 }

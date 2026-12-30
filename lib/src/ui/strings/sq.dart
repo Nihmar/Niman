@@ -9063,4 +9063,326 @@ final class AlbanianStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Asnjë rregull: zgjidhni një recetë ose shtoni një.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Serveri Niman';
+  @override
+  String get srvPreview =>
+      'Serveri Niman është i ri: funksionon, por është ende në provë. '
+      'Skedarët e tu mbeten si gjithmonë në çdo pajisje; mbaj një kopje '
+      'rezervë të tyre.';
+  @override
+  String get srvAddress => 'Adresa ose lidhja';
+  @override
+  String get srvAddressAbout =>
+      'Adresa e serverit tënd, ose një lidhje që të kanë dhënë: një ftesë, '
+      'ose një e krijuar në një pajisje tjetër tënden.';
+  @override
+  String get srvContinue => 'Vazhdo';
+  @override
+  String get srvSetupAbout =>
+      'Ky server është i ri. Kur u nis, shfaqi një kod konfigurimi: kush e '
+      'shkruan bëhet pronar i serverit.';
+  @override
+  String get srvSetupCode => 'Kodi i konfigurimit';
+  @override
+  String get srvYourName => 'Emri yt, siç e shohin të tjerët';
+  @override
+  String get srvRecoverAbout =>
+      'Ky server është tashmë në përdorim. Për të hyrë me këtë pajisje, krijo '
+      'një lidhje në një pajisje tjetër tënden (Sinkronizimi, “Pajisjet e '
+      'tua”, “Shto një pajisje”) ose shkruaj këtu kodin e rikuperimit.';
+  @override
+  String srvInvited(String from, String title) => '$from ndan “$title” me ty';
+  @override
+  String get srvJoinMerges =>
+      'Ajo që është në këtë bibliotekë dhe ajo që është në server bëhen një. '
+      'Asgjë nuk fshihet: ku një skedar ndryshon, zgjedh ti.';
+  @override
+  String get srvChooseLibrary => 'Cila bibliotekë';
+  @override
+  String get srvNewLibrary => 'Kjo bibliotekë, e re në server';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'Një kopje e bibliotekës siç ishte: $path';
+  @override
+  String get srvRecoveryTitle => 'Kodi i rikuperimit';
+  @override
+  String get srvRecoveryBody =>
+      'Shënimet e tua janë të koduara dhe serveri nuk mund t’i hapë. Nëse '
+      'humb të gjitha pajisjet, ky kod është e vetmja rrugë kthimi. Shkruaje '
+      'në letër; kush e ka mund të lexojë gjithçka.';
+  @override
+  String get srvRecoveryKept => 'E kam shkruar';
+  @override
+  String get srvRecoveryAbout =>
+      'E vetmja rrugë kthimi nëse humb të gjitha pajisjet';
+  @override
+  String get srvRecoveryMissing =>
+      'Ende i pashkruar: pa të, humbja e pajisjeve do të thotë humbja e asaj '
+      'që është në server';
+  @override
+  String get srvLinkQr => 'Lidhja si kod QR';
+  @override
+  String get srvRoleOwner => 'Pronar';
+  @override
+  String get srvRoleOwnerAbout =>
+      'Lexon, shkruan dhe vendos kush tjetër merr pjesë';
+  @override
+  String get srvRoleEditor => 'Mund të shkruajë';
+  @override
+  String get srvRoleEditorAbout => 'Lexon dhe ndryshon gjithçka';
+  @override
+  String get srvRoleReader => 'Mund të lexojë';
+  @override
+  String get srvRoleReaderAbout => 'Lexon, dhe nuk mund të ndryshojë asgjë';
+  @override
+  String get srvPeople => 'Njerëzit';
+  @override
+  String srvYou(String name) => '$name (ti)';
+  @override
+  String get srvThroughLibrary => 'nga biblioteka';
+  @override
+  String get srvInvite => 'Fto dikë';
+  @override
+  String get srvInviteAbout => 'Një lidhje për një person, e vlefshme tri ditë';
+  @override
+  String get srvInviteRole => 'Çfarë mund të bëjë?';
+  @override
+  String srvInviteTitle(String title) => 'Ftesë në “$title”';
+  @override
+  String get srvInviteBody =>
+      'Dërgoja këtë lidhje një personi: funksionon një herë, brenda tri '
+      'ditëve. Ngjitet në Niman, te Sinkronizimi, Serveri Niman.';
+  @override
+  String get srvChangeRole => 'Ndrysho çfarë mund të bëjë';
+  @override
+  String srvRemovePersonTitle(String name) => 'Të hiqet $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'Tani e tutje nuk merr asgjë të re. Ajo që ka tashmë në pajisjet e veta '
+      'mbetet atje.';
+  @override
+  String get srvLeave => 'Largohu nga kjo bibliotekë';
+  @override
+  String get srvLeaveAbout =>
+      'Nuk sinkronizohet më me këtë pajisje. Skedarët e tu këtu mbeten.';
+  @override
+  String get srvDevices => 'Pajisjet e tua';
+  @override
+  String get srvDevicesAbout => 'Shto një tjetër, ose hiq një të humbur';
+  @override
+  String get srvThisDevice => 'Kjo pajisje';
+  @override
+  String get srvUnnamedDevice => 'Një pajisje pa emër';
+  @override
+  String srvSeen(String when) => 'Herën e fundit këtu: $when';
+  @override
+  String get srvAddDevice => 'Shto një pajisje';
+  @override
+  String get srvAddDeviceAbout =>
+      'Një lidhje për një pajisje tjetër tënden, e vlefshme gjysmë ore';
+  @override
+  String get srvAddDeviceBody =>
+      'Hap Niman në pajisjen tjetër, te Sinkronizimi, Serveri Niman, dhe '
+      'ngjit këtë lidhje, ose drejtoje kamerën mbi të. Jep hyrje te gjithçka '
+      'që ke në server: mos ia dërgo askujt.';
+  @override
+  String get srvRemoveDevice => 'Hiq këtë pajisje';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Nuk mund të sinkronizohet më, dhe çelësat e tu ndryshohen. Merr një '
+      'kod të ri rikuperimi: i vjetri nuk vlen më.';
+  @override
+  String get srvConnected => 'I lidhur';
+  @override
+  String get srvNotConnected => 'Jo i lidhur';
+  @override
+  String get srvSharedFolder => 'Dosje e ndarë';
+  @override
+  String get srvSharedNote => 'Shënim i ndarë';
+  @override
+  String get srvShareAction => 'Ndaj…';
+  @override
+  String get srvShare => 'Ndaj';
+  @override
+  String srvShareTitle(String name) => 'Të ndahet “$name”?';
+  @override
+  String get srvShareFolderBody =>
+      'Mbetet aty ku është në bibliotekën tënde, me gjithçka brenda. Pastaj '
+      'fton njerëz, secilin për të lexuar ose për të shkruar.';
+  @override
+  String get srvShareNoteBody =>
+      'Mbetet aty ku është në bibliotekën tënde, dhe figurat që tregon '
+      'shkojnë me të. Pastaj fton njerëz, secilin për të lexuar ose për të '
+      'shkruar.';
+  @override
+  String get srvUnshare => 'Ndalo ndarjen';
+  @override
+  String get srvUnshareAbout =>
+      'Të gjithë të tjerët humbin hyrjen; ajo që kanë tashmë në pajisjet e '
+      'tyre mbetet atje. Në bibliotekën tënde nuk ndryshon asgjë.';
+  @override
+  String get srvPage => 'Faqja e serverit';
+  @override
+  String get srvPageAbout =>
+      'Gjendja, statistikat dhe cilësimet e serverit, në shfletues';
+  @override
+  String get srvLiveTitle => 'Shkruani bashkë drejtpërdrejt';
+  @override
+  String get srvLiveAbout =>
+      'Kur një shënim është i hapur në dy vende, secili sheh shkronjat dhe '
+      'kursorin e tjetrit';
+  @override
+  String srvLiveWith(String names) => 'Këtu tani: $names';
+  @override
+  String get srvReadOnly => 'Mund ta lexosh këtë shënim, jo ta ndryshosh';
+  @override
+  String get srvPlainTitle => 'Kopje e lexueshme në server';
+  @override
+  String get srvPlainAbout =>
+      'Serveri i shkruan skedarët edhe në një dosje, për t’i hapur dhe '
+      'ruajtur. Kush e drejton serverin mund t’i lexojë.';
+  @override
+  String get srvPlainOff =>
+      'Dosja fshihet nga serveri, dhe biblioteka merr një çelës të ri.';
+  @override
+  String get srvVersions => 'Në server';
+  @override
+  String get srvVersionsAbout => 'Versione nga të gjitha pajisjet';
+  @override
+  String get srvDeleted => 'Të fshira në server';
+  @override
+  String get srvDeletedAbout =>
+      'Skedarë të fshirë nga cilado pajisje, për t’i rimarrë';
+  @override
+  String srvRestored(String path) => 'U rikthye: $path';
+  @override
+  String get srvEraseBody =>
+      'Skedari dhe të gjitha versionet e tij fshihen nga serveri, dhe askush '
+      'nuk mund t’i rimarrë.';
+  @override
+  String get srvNothing => 'Këtu s’ka asgjë';
+  @override
+  String get srvErrorOffline => 'Serveri nuk përgjigjet.';
+  @override
+  String get srvErrorNoAccount =>
+      'Serveri nuk e njeh këtë pajisje, ose nuk e njeh më.';
+  @override
+  String get srvErrorLinkGone =>
+      'Kjo lidhje është përdorur tashmë, ose është tepër e vjetër. Kërko një '
+      'tjetër.';
+  @override
+  String get srvErrorWrongCode => 'Ky kod nuk vlen, ose nuk vlen më.';
+  @override
+  String get srvErrorWrongRecovery =>
+      'Ky nuk është kod rikuperimi i këtij serveri.';
+  @override
+  String get srvErrorAlreadySetUp => 'Ky server ka tashmë një pronar.';
+  @override
+  String get srvErrorAlreadyIn => 'Je tashmë brenda.';
+  @override
+  String get srvErrorLastOwner =>
+      'Duhet të ketë të paktën një pronar. Bëj më parë pronar dikë tjetër.';
+  @override
+  String get srvErrorCreating =>
+      'Në këtë server vetëm pronari mund të shtojë biblioteka. Kërko një '
+      'ftesë.';
+  @override
+  String get srvErrorFull => 'Biblioteka nuk ka më vend në server.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Diçka brenda saj ndahet tashmë. Ndalo më parë ndarjen e saj.';
+  @override
+  String get srvErrorRights => 'Këtu nuk mund ta bësh këtë.';
+  @override
+  String get srvErrorVersion =>
+      'Versionet e aplikacionit dhe të serverit janë tepër larg. Përditëso më '
+      'të vjetrin.';
+  @override
+  String get srvErrorNotAServer => 'Në këtë adresë nuk ka server Niman.';
+  @override
+  String srvErrorOther(String why) => 'Nuk funksionoi: $why';
+  @override
+  String get sealTitle => 'Kodimi në këtë pajisje';
+  @override
+  String get sealAbout =>
+      'Skedarët e kësaj biblioteke janë të koduar në këtë pajisje, dhe vetëm '
+      'Niman i hap, me një fjalëkalim.';
+  @override
+  String get sealAboutOthers =>
+      'Programet e tjera nuk mund t’i hapin më këtu, dhe emrat e skedarëve '
+      'dhe dosjeve ende mund të lexohen. Pajisjet e tua të tjera dhe serveri '
+      'nuk ndryshojnë.';
+  @override
+  String get sealAboutForget =>
+      'Pa fjalëkalimin askush nuk mund t’i hapë më këta skedarë. Shkruaje '
+      'diku.';
+  @override
+  String get sealAboutLess =>
+      'Widget-et nuk tregojnë asgjë nga kjo bibliotekë, dhe kujtesat nuk '
+      'thonë për çfarë janë.';
+  @override
+  String get sealAgain => 'Fjalëkalimi përsëri';
+  @override
+  String get sealDiffer => 'Dy fjalëkalimet nuk janë njësoj.';
+  @override
+  String get sealShort => 'Përdor të paktën 8 shenja.';
+  @override
+  String get sealWrong => 'Ky nuk është fjalëkalimi.';
+  @override
+  String get sealKeep => 'Hap pa pyetur në këtë pajisje';
+  @override
+  String get sealKeepAbout =>
+      'Çelësin e ruan sistemi. Kush mund ta përdorë këtë pajisje mund ta hapë '
+      'bibliotekën.';
+  @override
+  String get sealStart => 'Kodo bibliotekën';
+  @override
+  String get sealWorking => 'Po kodohen skedarët';
+  @override
+  String get sealOpening => 'Po hiqet kodimi';
+  @override
+  String get sealWait =>
+      'Lëre Niman hapur. Nëse ndërpritet, asgjë nuk humbet: vazhdon herën '
+      'tjetër që hapet biblioteka.';
+  @override
+  String sealProgress(String done, String all) => '$done nga $all skedarë';
+  @override
+  String get sealDone => 'Biblioteka është e koduar.';
+  @override
+  String get sealUndone => 'Biblioteka nuk është më e koduar.';
+  @override
+  String sealLeft(String files) =>
+      'Këta skedarë nuk u ndryshuan dot dhe janë siç ishin: $files';
+  @override
+  String sealAsk(String name) => '“$name” është e koduar';
+  @override
+  String get sealOthers => 'Biblioteka të tjera';
+  @override
+  String get sealLock => 'Kyçe tani';
+  @override
+  String get sealLockAbout =>
+      'Mbyll bibliotekën, dhe kërkon fjalëkalimin herën tjetër';
+  @override
+  String get sealChange => 'Ndrysho fjalëkalimin';
+  @override
+  String get sealNew => 'Fjalëkalim i ri';
+  @override
+  String get sealChanged => 'Fjalëkalimi u ndryshua.';
+  @override
+  String get sealStop => 'Hiq kodimin';
+  @override
+  String get sealStopAbout =>
+      'Kush mund ta përdorë këtë pajisje mund t’i lexojë përsëri skedarët.';
+  @override
+  String get sealReminder => 'Një kujtesë';
+  @override
+  String get sealReminderAbout => 'Hap Niman për ta lexuar.';
+  @override
+  String get sealCopied =>
+      'Kjo është një kopje e lexueshme: ajo që ndryshon në të nuk kthehet në '
+      'bibliotekë.';
+  // End of the sync server.
 }

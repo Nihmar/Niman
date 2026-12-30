@@ -9127,4 +9127,324 @@ final class LithuanianStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Taisyklių nėra: pasirinkite receptą arba pridėkite taisyklę.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => '„Niman“ serveris';
+  @override
+  String get srvPreview =>
+      '„Niman“ serveris naujas: jis veikia, bet dar bandomas. Jūsų failai '
+      'kaip visada lieka kiekviename įrenginyje; turėkite jų atsarginę kopiją.';
+  @override
+  String get srvAddress => 'Adresas arba nuoroda';
+  @override
+  String get srvAddressAbout =>
+      'Jūsų serverio adresas arba gauta nuoroda: kvietimas arba kitame jūsų '
+      'įrenginyje sukurta nuoroda.';
+  @override
+  String get srvContinue => 'Tęsti';
+  @override
+  String get srvSetupAbout =>
+      'Šis serveris naujas. Paleidžiamas jis parodė sąrankos kodą: kas jį '
+      'įves, taps serverio savininku.';
+  @override
+  String get srvSetupCode => 'Sąrankos kodas';
+  @override
+  String get srvYourName => 'Jūsų vardas, kokį mato kiti';
+  @override
+  String get srvRecoverAbout =>
+      'Šis serveris jau naudojamas. Kad patektumėte su šiuo įrenginiu, '
+      'sukurkite nuorodą kitame savo įrenginyje (Sinchronizavimas, „Jūsų '
+      'įrenginiai“, „Pridėti įrenginį“) arba čia įveskite atkūrimo kodą.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from bendrina su jumis „$title“';
+  @override
+  String get srvJoinMerges =>
+      'Tai, kas yra šioje bibliotekoje, ir tai, kas yra serveryje, '
+      'susijungia. Niekas neištrinama: jei failas skiriasi, renkatės jūs.';
+  @override
+  String get srvChooseLibrary => 'Kuri biblioteka';
+  @override
+  String get srvNewLibrary => 'Ši biblioteka, nauja serveryje';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'Bibliotekos kopija, kokia ji buvo: $path';
+  @override
+  String get srvRecoveryTitle => 'Atkūrimo kodas';
+  @override
+  String get srvRecoveryBody =>
+      'Jūsų pastabos užšifruotos ir serveris negali jų atverti. Jei prarasite '
+      'visus įrenginius, šis kodas yra vienintelis kelias atgal. Užrašykite '
+      'jį ant popieriaus; kas jį turi, gali skaityti viską.';
+  @override
+  String get srvRecoveryKept => 'Kodas užrašytas';
+  @override
+  String get srvRecoveryAbout =>
+      'Vienintelis kelias atgal, jei prarasite visus įrenginius';
+  @override
+  String get srvRecoveryMissing =>
+      'Dar neužrašytas: be jo praradę įrenginius prarasite ir tai, kas yra '
+      'serveryje';
+  @override
+  String get srvLinkQr => 'Nuoroda kaip QR kodas';
+  @override
+  String get srvRoleOwner => 'Savininkas';
+  @override
+  String get srvRoleOwnerAbout =>
+      'Skaito, rašo ir sprendžia, kas dar dalyvauja';
+  @override
+  String get srvRoleEditor => 'Gali rašyti';
+  @override
+  String get srvRoleEditorAbout => 'Skaito ir keičia viską';
+  @override
+  String get srvRoleReader => 'Gali skaityti';
+  @override
+  String get srvRoleReaderAbout => 'Skaito ir nieko negali keisti';
+  @override
+  String get srvPeople => 'Žmonės';
+  @override
+  String srvYou(String name) => '$name (jūs)';
+  @override
+  String get srvThroughLibrary => 'iš bibliotekos';
+  @override
+  String get srvInvite => 'Pakviesti žmogų';
+  @override
+  String get srvInviteAbout => 'Nuoroda vienam žmogui, galioja tris dienas';
+  @override
+  String get srvInviteRole => 'Ką jam leidžiama?';
+  @override
+  String srvInviteTitle(String title) => 'Kvietimas į „$title“';
+  @override
+  String get srvInviteBody =>
+      'Siųskite šią nuorodą vienam žmogui: ji veikia vieną kartą, per tris '
+      'dienas. Ji įklijuojama programoje „Niman“: Sinchronizavimas, „Niman“ '
+      'serveris.';
+  @override
+  String get srvChangeRole => 'Keisti, kas leidžiama';
+  @override
+  String srvRemovePersonTitle(String name) => 'Pašalinti $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'Nuo šiol šis žmogus negaus nieko naujo. Tai, ką jau turi savo '
+      'įrenginiuose, ten ir lieka.';
+  @override
+  String get srvLeave => 'Palikti šią biblioteką';
+  @override
+  String get srvLeaveAbout =>
+      'Ji nebesinchronizuojama su šiuo įrenginiu. Jūsų failai čia lieka.';
+  @override
+  String get srvDevices => 'Jūsų įrenginiai';
+  @override
+  String get srvDevicesAbout => 'Pridėkite kitą arba pašalinkite prarastą';
+  @override
+  String get srvThisDevice => 'Šis įrenginys';
+  @override
+  String get srvUnnamedDevice => 'Įrenginys be pavadinimo';
+  @override
+  String srvSeen(String when) => 'Paskutinį kartą čia: $when';
+  @override
+  String get srvAddDevice => 'Pridėti įrenginį';
+  @override
+  String get srvAddDeviceAbout =>
+      'Nuoroda kitam jūsų įrenginiui, galioja pusvalandį';
+  @override
+  String get srvAddDeviceBody =>
+      'Kitame įrenginyje atverkite „Niman“, Sinchronizavimas, „Niman“ '
+      'serveris, ir įklijuokite šią nuorodą arba nukreipkite į ją kamerą. Ji '
+      'suteikia prieigą prie visko, ką turite serveryje: niekam jos '
+      'nesiųskite.';
+  @override
+  String get srvRemoveDevice => 'Pašalinti šį įrenginį';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Jis nebegalės sinchronizuotis, o jūsų raktai bus pakeisti. Gausite '
+      'naują atkūrimo kodą: senasis nebegalios.';
+  @override
+  String get srvConnected => 'Prisijungta';
+  @override
+  String get srvNotConnected => 'Neprisijungta';
+  @override
+  String get srvSharedFolder => 'Bendrinamas katalogas';
+  @override
+  String get srvSharedNote => 'Bendrinama pastaba';
+  @override
+  String get srvShareAction => 'Bendrinti…';
+  @override
+  String get srvShare => 'Bendrinti';
+  @override
+  String srvShareTitle(String name) => 'Bendrinti „$name“?';
+  @override
+  String get srvShareFolderBody =>
+      'Jis lieka savo vietoje jūsų bibliotekoje su viskuo, kas jame yra. Tada '
+      'pakviesite žmones, kiekvieną skaityti arba rašyti.';
+  @override
+  String get srvShareNoteBody =>
+      'Ji lieka savo vietoje jūsų bibliotekoje, o joje rodomi paveikslėliai '
+      'keliauja kartu. Tada pakviesite žmones, kiekvieną skaityti arba rašyti.';
+  @override
+  String get srvUnshare => 'Nebebendrinti';
+  @override
+  String get srvUnshareAbout =>
+      'Visi kiti praranda prieigą; tai, ką jie jau turi savo įrenginiuose, '
+      'ten ir lieka. Jūsų bibliotekoje niekas nesikeičia.';
+  @override
+  String get srvPage => 'Serverio puslapis';
+  @override
+  String get srvPageAbout =>
+      'Serverio būsena, statistika ir nuostatos naršyklėje';
+  @override
+  String get srvLiveTitle => 'Rašyti kartu tiesiogiai';
+  @override
+  String get srvLiveAbout =>
+      'Kai pastaba atverta dviejose vietose, kiekvienas mato kito raides ir '
+      'žymeklį';
+  @override
+  String srvLiveWith(String names) => 'Dabar čia: $names';
+  @override
+  String get srvReadOnly => 'Šią pastabą galite skaityti, bet ne keisti';
+  @override
+  String get srvPlainTitle => 'Skaitoma kopija serveryje';
+  @override
+  String get srvPlainAbout =>
+      'Serveris failus įrašo ir į katalogą, kad juos būtų galima atverti ir '
+      'pasidaryti atsarginę kopiją. Serverį prižiūrintis žmogus gali juos '
+      'skaityti.';
+  @override
+  String get srvPlainOff =>
+      'Katalogas ištrinamas iš serverio, o biblioteka gauna naują raktą.';
+  @override
+  String get srvVersions => 'Serveryje';
+  @override
+  String get srvVersionsAbout => 'Versijos iš visų įrenginių';
+  @override
+  String get srvDeleted => 'Ištrinta serveryje';
+  @override
+  String get srvDeletedAbout =>
+      'Iš bet kurio įrenginio ištrinti failai, kuriuos galima susigrąžinti';
+  @override
+  String srvRestored(String path) => 'Atkurta: $path';
+  @override
+  String get srvEraseBody =>
+      'Failas ir visos jo versijos ištrinami iš serverio, ir niekas negali jų '
+      'susigrąžinti.';
+  @override
+  String get srvNothing => 'Čia nieko nėra';
+  @override
+  String get srvErrorOffline => 'Serveris neatsako.';
+  @override
+  String get srvErrorNoAccount =>
+      'Serveris nepažįsta šio įrenginio arba jo nebepažįsta.';
+  @override
+  String get srvErrorLinkGone =>
+      'Ši nuoroda jau panaudota arba per sena. Paprašykite kitos.';
+  @override
+  String get srvErrorWrongCode => 'Šis kodas negalioja arba nebegalioja.';
+  @override
+  String get srvErrorWrongRecovery => 'Tai nėra šio serverio atkūrimo kodas.';
+  @override
+  String get srvErrorAlreadySetUp => 'Šis serveris jau turi savininką.';
+  @override
+  String get srvErrorAlreadyIn => 'Jūs jau dalyvaujate.';
+  @override
+  String get srvErrorLastOwner =>
+      'Turi būti bent vienas savininkas. Pirmiausia savininku padarykite ką '
+      'nors kitą.';
+  @override
+  String get srvErrorCreating =>
+      'Šiame serveryje bibliotekas gali pridėti tik savininkas. Paprašykite '
+      'kvietimo.';
+  @override
+  String get srvErrorFull => 'Bibliotekai serveryje nebėra vietos.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Kažkas joje jau bendrinama. Pirmiausia nustokite tai bendrinti.';
+  @override
+  String get srvErrorRights => 'Čia jums to daryti neleidžiama.';
+  @override
+  String get srvErrorVersion =>
+      'Programos ir serverio versijos per daug skiriasi. Atnaujinkite senesnę.';
+  @override
+  String get srvErrorNotAServer => 'Šiuo adresu nėra „Niman“ serverio.';
+  @override
+  String srvErrorOther(String why) => 'Nepavyko: $why';
+  @override
+  String get sealTitle => 'Šifravimas šiame įrenginyje';
+  @override
+  String get sealAbout =>
+      'Šios bibliotekos failai šiame įrenginyje užšifruoti, ir juos atveria '
+      'tik „Niman“ su slaptažodžiu.';
+  @override
+  String get sealAboutOthers =>
+      'Kitos programos čia jų nebegali atverti, o failų ir katalogų '
+      'pavadinimus vis dar galima perskaityti. Kiti jūsų įrenginiai ir '
+      'serveris nesikeičia.';
+  @override
+  String get sealAboutForget =>
+      'Be slaptažodžio niekas nebegalės atverti šių failų. Užsirašykite jį.';
+  @override
+  String get sealAboutLess =>
+      'Valdikliai nerodo nieko iš šios bibliotekos, o priminimai nesako, apie '
+      'ką jie.';
+  @override
+  String get sealAgain => 'Slaptažodis dar kartą';
+  @override
+  String get sealDiffer => 'Slaptažodžiai nesutampa.';
+  @override
+  String get sealShort => 'Naudokite bent 8 ženklus.';
+  @override
+  String get sealWrong => 'Tai ne tas slaptažodis.';
+  @override
+  String get sealKeep => 'Šiame įrenginyje atverti neklausiant';
+  @override
+  String get sealKeepAbout =>
+      'Raktą saugo sistema. Kas gali naudotis šiuo įrenginiu, gali atverti '
+      'biblioteką.';
+  @override
+  String get sealStart => 'Užšifruoti biblioteką';
+  @override
+  String get sealWorking => 'Šifruojami failai';
+  @override
+  String get sealOpening => 'Šalinamas šifravimas';
+  @override
+  String get sealWait =>
+      'Palikite „Niman“ atvertą. Jei darbas nutrūktų, niekas neprarandama: '
+      'jis bus tęsiamas kitą kartą atvėrus biblioteką.';
+  @override
+  String sealProgress(String done, String all) => '$done iš $all failų';
+  @override
+  String get sealDone => 'Biblioteka užšifruota.';
+  @override
+  String get sealUndone => 'Biblioteka nebeužšifruota.';
+  @override
+  String sealLeft(String files) =>
+      'Šių failų pakeisti nepavyko, jie liko tokie, kokie buvo: $files';
+  @override
+  String sealAsk(String name) => '„$name“ užšifruota';
+  @override
+  String get sealOthers => 'Kitos bibliotekos';
+  @override
+  String get sealLock => 'Užrakinti dabar';
+  @override
+  String get sealLockAbout =>
+      'Užveria biblioteką ir kitą kartą paprašo slaptažodžio';
+  @override
+  String get sealChange => 'Keisti slaptažodį';
+  @override
+  String get sealNew => 'Naujas slaptažodis';
+  @override
+  String get sealChanged => 'Slaptažodis pakeistas.';
+  @override
+  String get sealStop => 'Pašalinti šifravimą';
+  @override
+  String get sealStopAbout =>
+      'Kas gali naudotis šiuo įrenginiu, vėl galės skaityti failus.';
+  @override
+  String get sealReminder => 'Priminimas';
+  @override
+  String get sealReminderAbout => 'Atverkite „Niman“, kad jį perskaitytumėte.';
+  @override
+  String get sealCopied =>
+      'Tai skaitoma kopija: ką joje pakeisite, į biblioteką negrįš.';
+  // End of the sync server.
 }

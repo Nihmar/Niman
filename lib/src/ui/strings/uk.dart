@@ -9122,4 +9122,321 @@ final class UkrainianStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Немає правил: виберіть рецепт або додайте правило.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Сервер Niman';
+  @override
+  String get srvPreview =>
+      'Сервер Niman новий: він працює, але ще випробовується. Ваші файли, як '
+      'завжди, залишаються на кожному пристрої; майте їхню резервну копію.';
+  @override
+  String get srvAddress => 'Адреса або посилання';
+  @override
+  String get srvAddressAbout =>
+      'Адреса вашого власного сервера або посилання, яке вам дали: запрошення '
+      'чи посилання, створене на іншому вашому пристрої.';
+  @override
+  String get srvContinue => 'Далі';
+  @override
+  String get srvSetupAbout =>
+      'Цей сервер новий. Під час запуску він показав код налаштування: хто '
+      'його введе, стане власником сервера.';
+  @override
+  String get srvSetupCode => 'Код налаштування';
+  @override
+  String get srvYourName => 'Ваше ім’я, яким його бачать інші';
+  @override
+  String get srvRecoverAbout =>
+      'Цей сервер уже використовується. Щоб увійти з цього пристрою, створіть '
+      'посилання на іншому своєму пристрої (Синхронізація, «Ваші пристрої», '
+      '«Додати пристрій») або введіть тут код відновлення.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from ділиться з вами: «$title»';
+  @override
+  String get srvJoinMerges =>
+      'Те, що є в цій бібліотеці, і те, що є на сервері, стає одним цілим. '
+      'Нічого не видаляється: де файл відрізняється, обираєте ви.';
+  @override
+  String get srvChooseLibrary => 'Яка бібліотека';
+  @override
+  String get srvNewLibrary => 'Ця бібліотека, нова на сервері';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'Копія бібліотеки, якою вона була: $path';
+  @override
+  String get srvRecoveryTitle => 'Код відновлення';
+  @override
+  String get srvRecoveryBody =>
+      'Ваші нотатки зашифровані, і сервер не може їх відкрити. Якщо ви '
+      'втратите всі пристрої, цей код — єдиний шлях назад. Запишіть його на '
+      'папері; хто його має, може прочитати все.';
+  @override
+  String get srvRecoveryKept => 'Код записано';
+  @override
+  String get srvRecoveryAbout =>
+      'Єдиний шлях назад, якщо ви втратите всі пристрої';
+  @override
+  String get srvRecoveryMissing =>
+      'Ще не записано: без нього разом із пристроями втратите й те, що на '
+      'сервері';
+  @override
+  String get srvLinkQr => 'Посилання як QR-код';
+  @override
+  String get srvRoleOwner => 'Власник';
+  @override
+  String get srvRoleOwnerAbout => 'Читає, пише й вирішує, хто ще бере участь';
+  @override
+  String get srvRoleEditor => 'Може писати';
+  @override
+  String get srvRoleEditorAbout => 'Читає та змінює все';
+  @override
+  String get srvRoleReader => 'Може читати';
+  @override
+  String get srvRoleReaderAbout => 'Читає й не може нічого змінити';
+  @override
+  String get srvPeople => 'Люди';
+  @override
+  String srvYou(String name) => '$name (ви)';
+  @override
+  String get srvThroughLibrary => 'з бібліотеки';
+  @override
+  String get srvInvite => 'Запросити когось';
+  @override
+  String get srvInviteAbout => 'Посилання для однієї людини, діє три дні';
+  @override
+  String get srvInviteRole => 'Що їй дозволено?';
+  @override
+  String srvInviteTitle(String title) => 'Запрошення до «$title»';
+  @override
+  String get srvInviteBody =>
+      'Надішліть це посилання одній людині: воно діє один раз, упродовж трьох '
+      'днів. Його вставляють у Niman, розділ Синхронізація, Сервер Niman.';
+  @override
+  String get srvChangeRole => 'Змінити дозволи';
+  @override
+  String srvRemovePersonTitle(String name) => 'Вилучити $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'Відтепер ця людина не отримує нічого нового. Те, що вже є на її '
+      'пристроях, там і залишається.';
+  @override
+  String get srvLeave => 'Покинути цю бібліотеку';
+  @override
+  String get srvLeaveAbout =>
+      'Вона більше не синхронізується з цим пристроєм. Ваші файли тут '
+      'залишаються.';
+  @override
+  String get srvDevices => 'Ваші пристрої';
+  @override
+  String get srvDevicesAbout => 'Додайте ще один або вилучіть втрачений';
+  @override
+  String get srvThisDevice => 'Цей пристрій';
+  @override
+  String get srvUnnamedDevice => 'Пристрій без назви';
+  @override
+  String srvSeen(String when) => 'Востаннє тут: $when';
+  @override
+  String get srvAddDevice => 'Додати пристрій';
+  @override
+  String get srvAddDeviceAbout =>
+      'Посилання для іншого вашого пристрою, діє пів години';
+  @override
+  String get srvAddDeviceBody =>
+      'Відкрийте Niman на іншому пристрої, розділ Синхронізація, Сервер '
+      'Niman, і вставте це посилання або наведіть на нього камеру. Воно дає '
+      'доступ до всього, що ви маєте на сервері: нікому його не надсилайте.';
+  @override
+  String get srvRemoveDevice => 'Вилучити цей пристрій';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Він більше не зможе синхронізуватися, а ваші ключі буде змінено. Ви '
+      'отримаєте новий код відновлення: старий перестане діяти.';
+  @override
+  String get srvConnected => 'З’єднано';
+  @override
+  String get srvNotConnected => 'Немає з’єднання';
+  @override
+  String get srvSharedFolder => 'Спільна папка';
+  @override
+  String get srvSharedNote => 'Спільна нотатка';
+  @override
+  String get srvShareAction => 'Поділитися…';
+  @override
+  String get srvShare => 'Поділитися';
+  @override
+  String srvShareTitle(String name) => 'Поділитися «$name»?';
+  @override
+  String get srvShareFolderBody =>
+      'Вона залишається на своєму місці у вашій бібліотеці, з усім, що в ній '
+      'є. Потім ви запрошуєте людей, кожного — читати або писати.';
+  @override
+  String get srvShareNoteBody =>
+      'Вона залишається на своєму місці у вашій бібліотеці, а зображення з '
+      'неї йдуть разом із нею. Потім ви запрошуєте людей, кожного — читати '
+      'або писати.';
+  @override
+  String get srvUnshare => 'Припинити спільний доступ';
+  @override
+  String get srvUnshareAbout =>
+      'Усі інші втрачають доступ; те, що вже є на їхніх пристроях, там і '
+      'залишається. У вашій бібліотеці нічого не змінюється.';
+  @override
+  String get srvPage => 'Сторінка сервера';
+  @override
+  String get srvPageAbout =>
+      'Стан, статистика й налаштування сервера у браузері';
+  @override
+  String get srvLiveTitle => 'Писати разом наживо';
+  @override
+  String get srvLiveAbout =>
+      'Коли нотатку відкрито у двох місцях, кожен бачить літери й курсор '
+      'іншого';
+  @override
+  String srvLiveWith(String names) => 'Зараз тут: $names';
+  @override
+  String get srvReadOnly => 'Цю нотатку можна читати, але не змінювати';
+  @override
+  String get srvPlainTitle => 'Читабельна копія на сервері';
+  @override
+  String get srvPlainAbout =>
+      'Сервер також записує файли в папку, щоб їх можна було відкривати й '
+      'копіювати. Хто керує сервером, може їх читати.';
+  @override
+  String get srvPlainOff =>
+      'Папку буде видалено із сервера, а бібліотека отримає новий ключ.';
+  @override
+  String get srvVersions => 'На сервері';
+  @override
+  String get srvVersionsAbout => 'Версії з усіх пристроїв';
+  @override
+  String get srvDeleted => 'Видалене на сервері';
+  @override
+  String get srvDeletedAbout =>
+      'Файли, видалені з будь-якого пристрою, які можна повернути';
+  @override
+  String srvRestored(String path) => 'Відновлено: $path';
+  @override
+  String get srvEraseBody =>
+      'Файл і всі його версії буде видалено із сервера, і ніхто не зможе їх '
+      'повернути.';
+  @override
+  String get srvNothing => 'Тут нічого немає';
+  @override
+  String get srvErrorOffline => 'Сервер не відповідає.';
+  @override
+  String get srvErrorNoAccount =>
+      'Сервер не знає цього пристрою або вже не знає.';
+  @override
+  String get srvErrorLinkGone =>
+      'Це посилання вже використано, або воно застаре. Попросіть інше.';
+  @override
+  String get srvErrorWrongCode => 'Цей код недійсний або вже недійсний.';
+  @override
+  String get srvErrorWrongRecovery => 'Це не код відновлення цього сервера.';
+  @override
+  String get srvErrorAlreadySetUp => 'Цей сервер уже має власника.';
+  @override
+  String get srvErrorAlreadyIn => 'Ви вже всередині.';
+  @override
+  String get srvErrorLastOwner =>
+      'Має бути принаймні один власник. Спершу зробіть власником когось '
+      'іншого.';
+  @override
+  String get srvErrorCreating =>
+      'На цьому сервері додавати бібліотеки може лише його власник. Попросіть '
+      'запрошення.';
+  @override
+  String get srvErrorFull => 'Бібліотека більше не має місця на сервері.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Щось у ній уже спільне. Спершу припиніть ділитися ним.';
+  @override
+  String get srvErrorRights => 'Тут вам цього не дозволено.';
+  @override
+  String get srvErrorVersion =>
+      'Версії застосунку й сервера надто далекі. Оновіть старішу.';
+  @override
+  String get srvErrorNotAServer => 'За цією адресою немає сервера Niman.';
+  @override
+  String srvErrorOther(String why) => 'Не вдалося: $why';
+  @override
+  String get sealTitle => 'Шифрування на цьому пристрої';
+  @override
+  String get sealAbout =>
+      'Файли цієї бібліотеки зашифровано на цьому пристрої, і відкриває їх '
+      'лише Niman, за паролем.';
+  @override
+  String get sealAboutOthers =>
+      'Інші програми більше не можуть їх тут відкрити, а назви файлів і папок '
+      'усе ще можна прочитати. Інші ваші пристрої та сервер не змінюються.';
+  @override
+  String get sealAboutForget =>
+      'Без пароля ніхто більше не відкриє ці файли. Запишіть його.';
+  @override
+  String get sealAboutLess =>
+      'Віджети нічого не показують із цієї бібліотеки, а нагадування не '
+      'кажуть, про що вони.';
+  @override
+  String get sealAgain => 'Пароль ще раз';
+  @override
+  String get sealDiffer => 'Паролі не однакові.';
+  @override
+  String get sealShort => 'Використайте щонайменше 8 символів.';
+  @override
+  String get sealWrong => 'Це не той пароль.';
+  @override
+  String get sealKeep => 'Відкривати без запиту на цьому пристрої';
+  @override
+  String get sealKeepAbout =>
+      'Ключ зберігає система. Хто може користуватися цим пристроєм, може '
+      'відкрити бібліотеку.';
+  @override
+  String get sealStart => 'Зашифрувати бібліотеку';
+  @override
+  String get sealWorking => 'Шифрування файлів';
+  @override
+  String get sealOpening => 'Зняття шифрування';
+  @override
+  String get sealWait =>
+      'Не закривайте Niman. Якщо роботу буде перервано, нічого не втратиться: '
+      'вона продовжиться під час наступного відкриття бібліотеки.';
+  @override
+  String sealProgress(String done, String all) => '$done з $all файлів';
+  @override
+  String get sealDone => 'Бібліотеку зашифровано.';
+  @override
+  String get sealUndone => 'Бібліотеку більше не зашифровано.';
+  @override
+  String sealLeft(String files) =>
+      'Ці файли не вдалося змінити, вони такі, як були: $files';
+  @override
+  String sealAsk(String name) => '«$name» зашифровано';
+  @override
+  String get sealOthers => 'Інші бібліотеки';
+  @override
+  String get sealLock => 'Заблокувати зараз';
+  @override
+  String get sealLockAbout =>
+      'Закриває бібліотеку й наступного разу запитує пароль';
+  @override
+  String get sealChange => 'Змінити пароль';
+  @override
+  String get sealNew => 'Новий пароль';
+  @override
+  String get sealChanged => 'Пароль змінено.';
+  @override
+  String get sealStop => 'Зняти шифрування';
+  @override
+  String get sealStopAbout =>
+      'Хто може користуватися цим пристроєм, знову зможе читати файли.';
+  @override
+  String get sealReminder => 'Нагадування';
+  @override
+  String get sealReminderAbout => 'Відкрийте Niman, щоб прочитати його.';
+  @override
+  String get sealCopied =>
+      'Це читабельна копія: зміни в ній не повертаються до бібліотеки.';
+  // End of the sync server.
 }

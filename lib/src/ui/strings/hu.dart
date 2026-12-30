@@ -9032,4 +9032,331 @@ final class HungarianStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Nincs szabály: válasszon receptet, vagy adjon hozzá egyet.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Niman-kiszolgáló';
+  @override
+  String get srvPreview =>
+      'A Niman-kiszolgáló új: működik, de még próbálgatjuk. A fájljaid mindig '
+      'megmaradnak minden eszközön; legyen róluk biztonsági másolatod.';
+  @override
+  String get srvAddress => 'Cím vagy hivatkozás';
+  @override
+  String get srvAddressAbout =>
+      'A saját kiszolgálód címe, vagy egy kapott hivatkozás: meghívó, vagy '
+      'egy másik eszközödön készített hivatkozás.';
+  @override
+  String get srvContinue => 'Tovább';
+  @override
+  String get srvSetupAbout =>
+      'Ez a kiszolgáló új. Induláskor kiírt egy beállítókódot: aki beírja, az '
+      'a kiszolgáló tulajdonosa.';
+  @override
+  String get srvSetupCode => 'Beállítókód';
+  @override
+  String get srvYourName => 'A neved, ahogy mások látják';
+  @override
+  String get srvRecoverAbout =>
+      'Ez a kiszolgáló már használatban van. Ha ezzel az eszközzel szeretnél '
+      'belépni, készíts hivatkozást egy másik eszközödön (Szinkronizálás, „Az '
+      'eszközeid”, „Eszköz hozzáadása”), vagy írd be ide a helyreállító '
+      'kódodat.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from megosztja veled: „$title”';
+  @override
+  String get srvJoinMerges =>
+      'Ami ebben a könyvtárban és ami a kiszolgálón van, eggyé válik. Semmi '
+      'sem törlődik: ahol egy fájl eltér, te választasz.';
+  @override
+  String get srvChooseLibrary => 'Melyik könyvtár';
+  @override
+  String get srvNewLibrary => 'Ez a könyvtár, újként a kiszolgálón';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'A könyvtár másolata, amilyen volt: $path';
+  @override
+  String get srvRecoveryTitle => 'Helyreállító kód';
+  @override
+  String get srvRecoveryBody =>
+      'A jegyzeteid titkosítva vannak, a kiszolgáló nem tudja megnyitni őket. '
+      'Ha minden eszközödet elveszíted, ez a kód az egyetlen út vissza. Írd '
+      'fel papírra; akinél megvan, mindent elolvashat.';
+  @override
+  String get srvRecoveryKept => 'Felírtam';
+  @override
+  String get srvRecoveryAbout =>
+      'Az egyetlen út vissza, ha minden eszközödet elveszíted';
+  @override
+  String get srvRecoveryMissing =>
+      'Még nincs felírva: nélküle az eszközeiddel együtt az is elvész, ami a '
+      'kiszolgálón van';
+  @override
+  String get srvLinkQr => 'A hivatkozás QR-kódként';
+  @override
+  String get srvRoleOwner => 'Tulajdonos';
+  @override
+  String get srvRoleOwnerAbout => 'Olvas, ír, és eldönti, ki vehet még részt';
+  @override
+  String get srvRoleEditor => 'Írhat';
+  @override
+  String get srvRoleEditorAbout => 'Mindent olvas és módosít';
+  @override
+  String get srvRoleReader => 'Olvashat';
+  @override
+  String get srvRoleReaderAbout => 'Olvas, és semmit sem módosíthat';
+  @override
+  String get srvPeople => 'Személyek';
+  @override
+  String srvYou(String name) => '$name (te)';
+  @override
+  String get srvThroughLibrary => 'a könyvtárból';
+  @override
+  String get srvInvite => 'Valaki meghívása';
+  @override
+  String get srvInviteAbout =>
+      'Hivatkozás egy személynek, három napig érvényes';
+  @override
+  String get srvInviteRole => 'Mit tehet?';
+  @override
+  String srvInviteTitle(String title) => 'Meghívó ide: „$title”';
+  @override
+  String get srvInviteBody =>
+      'Küldd el ezt a hivatkozást egy személynek: egyszer működik, három '
+      'napon belül. A Nimanban kell beilleszteni: Szinkronizálás, '
+      'Niman-kiszolgáló.';
+  @override
+  String get srvChangeRole => 'Jogosultság módosítása';
+  @override
+  String srvRemovePersonTitle(String name) => 'Eltávolítod: $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'Mostantól semmi újat nem kap. Ami már az eszközein van, ott marad.';
+  @override
+  String get srvLeave => 'Kilépés ebből a könyvtárból';
+  @override
+  String get srvLeaveAbout =>
+      'Többé nem szinkronizál ezzel az eszközzel. A fájljaid itt megmaradnak.';
+  @override
+  String get srvDevices => 'Az eszközeid';
+  @override
+  String get srvDevicesAbout =>
+      'Adj hozzá egy másikat, vagy távolíts el egy elveszettet';
+  @override
+  String get srvThisDevice => 'Ez az eszköz';
+  @override
+  String get srvUnnamedDevice => 'Név nélküli eszköz';
+  @override
+  String srvSeen(String when) => 'Utoljára itt: $when';
+  @override
+  String get srvAddDevice => 'Eszköz hozzáadása';
+  @override
+  String get srvAddDeviceAbout =>
+      'Hivatkozás egy másik eszközödnek, fél óráig érvényes';
+  @override
+  String get srvAddDeviceBody =>
+      'Nyisd meg a Nimant a másik eszközön (Szinkronizálás, '
+      'Niman-kiszolgáló), és illeszd be ezt a hivatkozást, vagy irányítsd rá '
+      'a kamerát. Mindenhez hozzáférést ad, ami a kiszolgálón a tiéd: ne '
+      'küldd el senkinek.';
+  @override
+  String get srvRemoveDevice => 'Az eszköz eltávolítása';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Többé nem szinkronizálhat, és a kulcsaid megváltoznak. Új helyreállító '
+      'kódot kapsz: a régi nem működik tovább.';
+  @override
+  String get srvConnected => 'Kapcsolódva';
+  @override
+  String get srvNotConnected => 'Nincs kapcsolat';
+  @override
+  String get srvSharedFolder => 'Megosztott mappa';
+  @override
+  String get srvSharedNote => 'Megosztott jegyzet';
+  @override
+  String get srvShareAction => 'Megosztás…';
+  @override
+  String get srvShare => 'Megosztás';
+  @override
+  String srvShareTitle(String name) => 'Megosztod: „$name”?';
+  @override
+  String get srvShareFolderBody =>
+      'A helyén marad a könyvtáradban, mindennel, ami benne van. Ezután '
+      'embereket hívsz meg, mindenkit olvasásra vagy írásra.';
+  @override
+  String get srvShareNoteBody =>
+      'A helyén marad a könyvtáradban, és a benne látható képek vele mennek. '
+      'Ezután embereket hívsz meg, mindenkit olvasásra vagy írásra.';
+  @override
+  String get srvUnshare => 'Megosztás megszüntetése';
+  @override
+  String get srvUnshareAbout =>
+      'Mindenki más elveszíti a hozzáférést; ami már az eszközeiken van, ott '
+      'marad. A te könyvtáradban semmi sem változik.';
+  @override
+  String get srvPage => 'A kiszolgáló oldala';
+  @override
+  String get srvPageAbout =>
+      'A kiszolgáló állapota, statisztikái és beállításai, a böngészőben';
+  @override
+  String get srvLiveTitle => 'Közös írás élőben';
+  @override
+  String get srvLiveAbout =>
+      'Ha egy jegyzet két helyen van nyitva, mindenki látja a másik betűit és '
+      'kurzorát';
+  @override
+  String srvLiveWith(String names) => 'Most itt: $names';
+  @override
+  String get srvReadOnly => 'Ezt a jegyzetet olvashatod, de nem módosíthatod';
+  @override
+  String get srvPlainTitle => 'Olvasható másolat a kiszolgálón';
+  @override
+  String get srvPlainAbout =>
+      'A kiszolgáló a fájlokat egy mappába is kiírja, megnyitásra és '
+      'biztonsági mentésre. A kiszolgáló üzemeltetője elolvashatja őket.';
+  @override
+  String get srvPlainOff =>
+      'A mappa törlődik a kiszolgálóról, és a könyvtár új kulcsot kap.';
+  @override
+  String get srvVersions => 'A kiszolgálón';
+  @override
+  String get srvVersionsAbout => 'Változatok minden eszközről';
+  @override
+  String get srvDeleted => 'Törölve a kiszolgálón';
+  @override
+  String get srvDeletedAbout =>
+      'Bármelyik eszközről törölt, visszavehető fájlok';
+  @override
+  String srvRestored(String path) => 'Visszaállítva: $path';
+  @override
+  String get srvEraseBody =>
+      'A fájl és minden változata törlődik a kiszolgálóról, és senki sem '
+      'veheti vissza.';
+  @override
+  String get srvNothing => 'Itt nincs semmi';
+  @override
+  String get srvErrorOffline => 'A kiszolgáló nem válaszol.';
+  @override
+  String get srvErrorNoAccount =>
+      'A kiszolgáló nem ismeri ezt az eszközt, vagy már nem.';
+  @override
+  String get srvErrorLinkGone =>
+      'Ezt a hivatkozást már felhasználták, vagy túl régi. Kérj másikat.';
+  @override
+  String get srvErrorWrongCode => 'Ez a kód nem érvényes, vagy már nem az.';
+  @override
+  String get srvErrorWrongRecovery =>
+      'Ez nem ennek a kiszolgálónak a helyreállító kódja.';
+  @override
+  String get srvErrorAlreadySetUp =>
+      'Ennek a kiszolgálónak már van tulajdonosa.';
+  @override
+  String get srvErrorAlreadyIn => 'Már bent vagy.';
+  @override
+  String get srvErrorLastOwner =>
+      'Legalább egy tulajdonosnak lennie kell. Előbb tégy valaki mást '
+      'tulajdonossá.';
+  @override
+  String get srvErrorCreating =>
+      'Ezen a kiszolgálón csak a tulajdonos adhat hozzá könyvtárat. Kérj '
+      'meghívót.';
+  @override
+  String get srvErrorFull => 'A könyvtárnak nincs több helye a kiszolgálón.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Valami már meg van osztva benne. Előbb annak a megosztását szüntesd '
+      'meg.';
+  @override
+  String get srvErrorRights => 'Ezt itt nem teheted meg.';
+  @override
+  String get srvErrorVersion =>
+      'Az alkalmazás és a kiszolgáló verziója túl messze van egymástól. '
+      'Frissítsd a régebbit.';
+  @override
+  String get srvErrorNotAServer => 'Ezen a címen nincs Niman-kiszolgáló.';
+  @override
+  String srvErrorOther(String why) => 'Nem sikerült: $why';
+  @override
+  String get sealTitle => 'Titkosítás ezen az eszközön';
+  @override
+  String get sealAbout =>
+      'A könyvtár fájljai titkosítva vannak ezen az eszközön, és csak a Niman '
+      'nyitja meg őket, jelszóval.';
+  @override
+  String get sealAboutOthers =>
+      'Más programok itt többé nem tudják megnyitni őket, a fájlok és mappák '
+      'neve viszont továbbra is olvasható. A többi eszközöd és a kiszolgáló '
+      'nem változik.';
+  @override
+  String get sealAboutForget =>
+      'A jelszó nélkül senki sem nyithatja meg újra ezeket a fájlokat. Írd '
+      'fel.';
+  @override
+  String get sealAboutLess =>
+      'A widgetek semmit sem mutatnak ebből a könyvtárból, és az emlékeztetők '
+      'nem mondják meg, miről szólnak.';
+  @override
+  String get sealAgain => 'A jelszó még egyszer';
+  @override
+  String get sealDiffer => 'A két jelszó nem egyezik.';
+  @override
+  String get sealShort => 'Legalább 8 karaktert használj.';
+  @override
+  String get sealWrong => 'Ez nem a jelszó.';
+  @override
+  String get sealKeep => 'Megnyitás kérdés nélkül ezen az eszközön';
+  @override
+  String get sealKeepAbout =>
+      'A kulcsot a rendszer őrzi. Aki használhatja ezt az eszközt, '
+      'megnyithatja a könyvtárat.';
+  @override
+  String get sealStart => 'A könyvtár titkosítása';
+  @override
+  String get sealWorking => 'A fájlok titkosítása';
+  @override
+  String get sealOpening => 'A titkosítás eltávolítása';
+  @override
+  String get sealWait =>
+      'Hagyd nyitva a Nimant. Ha megszakad, semmi sem vész el: a könyvtár '
+      'következő megnyitásakor folytatódik.';
+  @override
+  String sealProgress(String done, String all) => '$done / $all fájl';
+  @override
+  String get sealDone => 'A könyvtár titkosítva van.';
+  @override
+  String get sealUndone => 'A könyvtár már nincs titkosítva.';
+  @override
+  String sealLeft(String files) =>
+      'Ezeket a fájlokat nem lehetett módosítani, és olyanok, amilyenek '
+      'voltak: $files';
+  @override
+  String sealAsk(String name) => '„$name” titkosítva van';
+  @override
+  String get sealOthers => 'Más könyvtárak';
+  @override
+  String get sealLock => 'Zárolás most';
+  @override
+  String get sealLockAbout =>
+      'Bezárja a könyvtárat, és legközelebb kéri a jelszót';
+  @override
+  String get sealChange => 'Jelszó módosítása';
+  @override
+  String get sealNew => 'Új jelszó';
+  @override
+  String get sealChanged => 'A jelszó megváltozott.';
+  @override
+  String get sealStop => 'Titkosítás eltávolítása';
+  @override
+  String get sealStopAbout =>
+      'Aki használhatja ezt az eszközt, újra elolvashatja a fájlokat.';
+  @override
+  String get sealReminder => 'Emlékeztető';
+  @override
+  String get sealReminderAbout => 'Nyisd meg a Nimant az elolvasásához.';
+  @override
+  String get sealCopied =>
+      'Ez egy olvasható másolat: amit benne módosítasz, nem kerül vissza a '
+      'könyvtárba.';
+  // End of the sync server.
 }

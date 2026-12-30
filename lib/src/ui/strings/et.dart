@@ -8907,4 +8907,315 @@ final class EstonianStrings extends Strings {
 
   @override
   String get renameRulesEmpty => 'Reegleid pole: vali retsept või lisa reegel.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Nimani server';
+  @override
+  String get srvPreview =>
+      'Nimani server on uus: see töötab, kuid on veel katsetamisel. Sinu '
+      'failid jäävad nagu alati igasse seadmesse; hoia neist varukoopiat.';
+  @override
+  String get srvAddress => 'Aadress või link';
+  @override
+  String get srvAddressAbout =>
+      'Sinu enda serveri aadress või sulle antud link: kutse või mõnes teises '
+      'sinu seadmes loodud link.';
+  @override
+  String get srvContinue => 'Jätka';
+  @override
+  String get srvSetupAbout =>
+      'See server on uus. Käivitudes näitas see seadistuskoodi: kes selle '
+      'sisestab, saab serveri omanikuks.';
+  @override
+  String get srvSetupCode => 'Seadistuskood';
+  @override
+  String get srvYourName => 'Sinu nimi, nagu teised seda näevad';
+  @override
+  String get srvRecoverAbout =>
+      'See server on juba kasutusel. Selle seadmega sisenemiseks loo link '
+      'mõnes teises oma seadmes (Sünkroonimine, „Sinu seadmed“, „Lisa seade“) '
+      'või sisesta siia oma taastekood.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from jagab sinuga: „$title“';
+  @override
+  String get srvJoinMerges =>
+      'Selle kogu ja serveri sisu saavad üheks. Midagi ei kustutata: kui fail '
+      'erineb, valid sina.';
+  @override
+  String get srvChooseLibrary => 'Milline kogu';
+  @override
+  String get srvNewLibrary => 'See kogu, serveris uus';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'Koopia kogust sellisena, nagu see oli: $path';
+  @override
+  String get srvRecoveryTitle => 'Taastekood';
+  @override
+  String get srvRecoveryBody =>
+      'Sinu märkmed on krüpteeritud ja server ei saa neid avada. Kui kaotad '
+      'kõik oma seadmed, on see kood ainus tee tagasi. Kirjuta see paberile; '
+      'kellel see on, saab kõike lugeda.';
+  @override
+  String get srvRecoveryKept => 'Kirjutasin selle üles';
+  @override
+  String get srvRecoveryAbout =>
+      'Ainus tee tagasi, kui kaotad kõik oma seadmed';
+  @override
+  String get srvRecoveryMissing =>
+      'Veel üles kirjutamata: ilma selleta kaotad koos seadmetega ka serveris '
+      'oleva';
+  @override
+  String get srvLinkQr => 'Link QR-koodina';
+  @override
+  String get srvRoleOwner => 'Omanik';
+  @override
+  String get srvRoleOwnerAbout => 'Loeb, kirjutab ja otsustab, kes veel osaleb';
+  @override
+  String get srvRoleEditor => 'Võib kirjutada';
+  @override
+  String get srvRoleEditorAbout => 'Loeb ja muudab kõike';
+  @override
+  String get srvRoleReader => 'Võib lugeda';
+  @override
+  String get srvRoleReaderAbout => 'Loeb ega saa midagi muuta';
+  @override
+  String get srvPeople => 'Inimesed';
+  @override
+  String srvYou(String name) => '$name (sina)';
+  @override
+  String get srvThroughLibrary => 'kogu kaudu';
+  @override
+  String get srvInvite => 'Kutsu keegi';
+  @override
+  String get srvInviteAbout => 'Link ühele inimesele, kehtib kolm päeva';
+  @override
+  String get srvInviteRole => 'Mida ta teha võib?';
+  @override
+  String srvInviteTitle(String title) => 'Kutse: „$title“';
+  @override
+  String get srvInviteBody =>
+      'Saada see link ühele inimesele: see töötab ühe korra, kolme päeva '
+      'jooksul. Ta kleebib selle Nimanisse, Sünkroonimine, Nimani server.';
+  @override
+  String get srvChangeRole => 'Muuda, mida ta teha võib';
+  @override
+  String srvRemovePersonTitle(String name) => 'Kas eemaldada $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'Nüüdsest ei saa ta midagi uut. See, mis tal seadmetes juba on, jääb '
+      'sinna.';
+  @override
+  String get srvLeave => 'Lahku sellest kogust';
+  @override
+  String get srvLeaveAbout =>
+      'Seda ei sünkroonita enam selle seadmega. Sinu failid siin jäävad alles.';
+  @override
+  String get srvDevices => 'Sinu seadmed';
+  @override
+  String get srvDevicesAbout => 'Lisa uus või eemalda kaotatu';
+  @override
+  String get srvThisDevice => 'See seade';
+  @override
+  String get srvUnnamedDevice => 'Nimetu seade';
+  @override
+  String srvSeen(String when) => 'Viimati siin: $when';
+  @override
+  String get srvAddDevice => 'Lisa seade';
+  @override
+  String get srvAddDeviceAbout =>
+      'Link teisele sinu seadmele, kehtib pool tundi';
+  @override
+  String get srvAddDeviceBody =>
+      'Ava teises seadmes Niman, Sünkroonimine, Nimani server, ja kleebi see '
+      'link või suuna sellele kaamera. See annab ligipääsu kõigele, mis sul '
+      'serveris on: ära saada seda kellelegi.';
+  @override
+  String get srvRemoveDevice => 'Eemalda see seade';
+  @override
+  String get srvRemoveDeviceBody =>
+      'See ei saa enam sünkroonida ja sinu võtmed vahetatakse. Saad uue '
+      'taastekoodi: vana lakkab töötamast.';
+  @override
+  String get srvConnected => 'Ühendatud';
+  @override
+  String get srvNotConnected => 'Ühendamata';
+  @override
+  String get srvSharedFolder => 'Jagatud kaust';
+  @override
+  String get srvSharedNote => 'Jagatud märge';
+  @override
+  String get srvShareAction => 'Jaga…';
+  @override
+  String get srvShare => 'Jaga';
+  @override
+  String srvShareTitle(String name) => 'Kas jagada „$name“?';
+  @override
+  String get srvShareFolderBody =>
+      'See jääb sinu kogus oma kohale koos kõige sisalduvaga. Seejärel kutsud '
+      'inimesi, igaühe kas lugema või kirjutama.';
+  @override
+  String get srvShareNoteBody =>
+      'See jääb sinu kogus oma kohale ja selles olevad pildid lähevad kaasa. '
+      'Seejärel kutsud inimesi, igaühe kas lugema või kirjutama.';
+  @override
+  String get srvUnshare => 'Lõpeta jagamine';
+  @override
+  String get srvUnshareAbout =>
+      'Kõik teised kaotavad ligipääsu; see, mis neil seadmetes juba on, jääb '
+      'sinna. Sinu kogus ei muutu midagi.';
+  @override
+  String get srvPage => 'Serveri leht';
+  @override
+  String get srvPageAbout =>
+      'Serveri olek, statistika ja seaded veebilehitsejas';
+  @override
+  String get srvLiveTitle => 'Kirjutage koos reaalajas';
+  @override
+  String get srvLiveAbout =>
+      'Kui märge on avatud kahes kohas, näeb kumbki teise tähti ja kursorit';
+  @override
+  String srvLiveWith(String names) => 'Praegu siin: $names';
+  @override
+  String get srvReadOnly => 'Saad seda märget lugeda, mitte muuta';
+  @override
+  String get srvPlainTitle => 'Loetav koopia serveris';
+  @override
+  String get srvPlainAbout =>
+      'Server kirjutab failid ka kausta, et neid avada ja varundada. Serveri '
+      'haldaja saab neid lugeda.';
+  @override
+  String get srvPlainOff =>
+      'Kaust kustutatakse serverist ja kogu saab uue võtme.';
+  @override
+  String get srvVersions => 'Serveris';
+  @override
+  String get srvVersionsAbout => 'Versioonid kõigist seadmetest';
+  @override
+  String get srvDeleted => 'Serveris kustutatud';
+  @override
+  String get srvDeletedAbout =>
+      'Mis tahes seadmest kustutatud failid, mida saab tagasi võtta';
+  @override
+  String srvRestored(String path) => 'Taastatud: $path';
+  @override
+  String get srvEraseBody =>
+      'Fail ja kõik selle versioonid kustutatakse serverist ning keegi ei saa '
+      'neid tagasi võtta.';
+  @override
+  String get srvNothing => 'Siin pole midagi';
+  @override
+  String get srvErrorOffline => 'Server ei vasta.';
+  @override
+  String get srvErrorNoAccount =>
+      'Server ei tunne seda seadet või ei tunne enam.';
+  @override
+  String get srvErrorLinkGone =>
+      'See link on juba kasutatud või liiga vana. Küsi uus.';
+  @override
+  String get srvErrorWrongCode => 'See kood ei kehti või ei kehti enam.';
+  @override
+  String get srvErrorWrongRecovery => 'See ei ole selle serveri taastekood.';
+  @override
+  String get srvErrorAlreadySetUp => 'Sellel serveril on juba omanik.';
+  @override
+  String get srvErrorAlreadyIn => 'Sa juba osaled.';
+  @override
+  String get srvErrorLastOwner =>
+      'Vähemalt üks omanik peab olema. Tee enne omanikuks keegi teine.';
+  @override
+  String get srvErrorCreating =>
+      'Selles serveris saab kogusid lisada ainult omanik. Küsi kutse.';
+  @override
+  String get srvErrorFull => 'Kogul pole serveris enam ruumi.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Midagi selles on juba jagatud. Lõpeta enne selle jagamine.';
+  @override
+  String get srvErrorRights => 'Seda ei tohi sa siin teha.';
+  @override
+  String get srvErrorVersion =>
+      'Rakenduse ja serveri versioonid on liiga erinevad. Uuenda vanemat.';
+  @override
+  String get srvErrorNotAServer => 'Sellel aadressil pole Nimani serverit.';
+  @override
+  String srvErrorOther(String why) => 'See ei õnnestunud: $why';
+  @override
+  String get sealTitle => 'Krüpteerimine selles seadmes';
+  @override
+  String get sealAbout =>
+      'Selle kogu failid on selles seadmes krüpteeritud ja ainult Niman avab '
+      'need, parooliga.';
+  @override
+  String get sealAboutOthers =>
+      'Teised programmid ei saa neid siin enam avada, kuid failide ja '
+      'kaustade nimed on endiselt loetavad. Sinu teised seadmed ja server ei '
+      'muutu.';
+  @override
+  String get sealAboutForget =>
+      'Ilma paroolita ei saa keegi neid faile enam avada. Kirjuta see üles.';
+  @override
+  String get sealAboutLess =>
+      'Vidinad ei näita sellest kogust midagi ja meeldetuletused ei ütle, '
+      'mille kohta need on.';
+  @override
+  String get sealAgain => 'Parool uuesti';
+  @override
+  String get sealDiffer => 'Paroolid ei ole ühesugused.';
+  @override
+  String get sealShort => 'Kasuta vähemalt 8 märki.';
+  @override
+  String get sealWrong => 'See ei ole õige parool.';
+  @override
+  String get sealKeep => 'Ava selles seadmes küsimata';
+  @override
+  String get sealKeepAbout =>
+      'Võtit hoiab süsteem. Kes saab seda seadet kasutada, saab kogu avada.';
+  @override
+  String get sealStart => 'Krüpteeri kogu';
+  @override
+  String get sealWorking => 'Failide krüpteerimine';
+  @override
+  String get sealOpening => 'Krüpteeringu eemaldamine';
+  @override
+  String get sealWait =>
+      'Jäta Niman avatuks. Katkemisel ei lähe midagi kaotsi: see jätkub, kui '
+      'kogu järgmine kord avatakse.';
+  @override
+  String sealProgress(String done, String all) => '$done/$all faili';
+  @override
+  String get sealDone => 'Kogu on krüpteeritud.';
+  @override
+  String get sealUndone => 'Kogu ei ole enam krüpteeritud.';
+  @override
+  String sealLeft(String files) =>
+      'Neid faile ei saanud muuta ja need on nagu enne: $files';
+  @override
+  String sealAsk(String name) => '„$name“ on krüpteeritud';
+  @override
+  String get sealOthers => 'Teised kogud';
+  @override
+  String get sealLock => 'Lukusta kohe';
+  @override
+  String get sealLockAbout => 'Sulgeb kogu ja küsib järgmine kord parooli';
+  @override
+  String get sealChange => 'Muuda parooli';
+  @override
+  String get sealNew => 'Uus parool';
+  @override
+  String get sealChanged => 'Parool on muudetud.';
+  @override
+  String get sealStop => 'Eemalda krüpteering';
+  @override
+  String get sealStopAbout =>
+      'Kes saab seda seadet kasutada, saab faile jälle lugeda.';
+  @override
+  String get sealReminder => 'Meeldetuletus';
+  @override
+  String get sealReminderAbout => 'Selle lugemiseks ava Niman.';
+  @override
+  String get sealCopied =>
+      'See on loetav koopia: selles tehtud muudatused ei jõua kogusse tagasi.';
+  // End of the sync server.
 }

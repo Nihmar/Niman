@@ -116,7 +116,7 @@ final class _ServerPageState<T extends Object> extends State<ServerPage<T>> {
                               setState(() => _busy = true);
                               unawaited(_load());
                             },
-                      child: Text(AppStrings.srvRetry),
+                      child: Text(AppStrings.syncRetryAction),
                     ),
                   ],
                 ),

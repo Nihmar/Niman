@@ -8983,4 +8983,315 @@ final class LatvianStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Nav kārtulu: izvēlieties recepti vai pievienojiet kārtulu.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Niman serveris';
+  @override
+  String get srvPreview =>
+      'Niman serveris ir jauns: tas darbojas, bet vēl tiek izmēģināts. Jūsu '
+      'faili kā vienmēr paliek katrā ierīcē; glabājiet to rezerves kopiju.';
+  @override
+  String get srvAddress => 'Adrese vai saite';
+  @override
+  String get srvAddressAbout =>
+      'Jūsu paša servera adrese vai saņemta saite: ielūgums vai saite, kas '
+      'izveidota citā jūsu ierīcē.';
+  @override
+  String get srvContinue => 'Turpināt';
+  @override
+  String get srvSetupAbout =>
+      'Šis serveris ir jauns. Startējot tas parādīja iestatīšanas kodu: kas '
+      'to ievada, kļūst par servera īpašnieku.';
+  @override
+  String get srvSetupCode => 'Iestatīšanas kods';
+  @override
+  String get srvYourName => 'Jūsu vārds, kā to redz citi';
+  @override
+  String get srvRecoverAbout =>
+      'Šis serveris jau tiek lietots. Lai iekļūtu ar šo ierīci, izveidojiet '
+      'saiti citā savā ierīcē (Sinhronizācija, “Jūsu ierīces”, “Pievienot '
+      'ierīci”) vai ievadiet šeit savu atkopšanas kodu.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from kopīgo ar jums “$title”';
+  @override
+  String get srvJoinMerges =>
+      'Šīs bibliotēkas un servera saturs kļūst par vienu. Nekas netiek '
+      'dzēsts: ja fails atšķiras, izvēlaties jūs.';
+  @override
+  String get srvChooseLibrary => 'Kura bibliotēka';
+  @override
+  String get srvNewLibrary => 'Šī bibliotēka, serverī jauna';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'Bibliotēkas kopija, kāda tā bija: $path';
+  @override
+  String get srvRecoveryTitle => 'Atkopšanas kods';
+  @override
+  String get srvRecoveryBody =>
+      'Jūsu piezīmes ir šifrētas, un serveris nevar tās atvērt. Ja '
+      'pazaudēsiet visas ierīces, šis kods ir vienīgais ceļš atpakaļ. '
+      'Uzrakstiet to uz papīra; kam tas ir, var izlasīt visu.';
+  @override
+  String get srvRecoveryKept => 'Kods ir pierakstīts';
+  @override
+  String get srvRecoveryAbout =>
+      'Vienīgais ceļš atpakaļ, ja pazaudējat visas ierīces';
+  @override
+  String get srvRecoveryMissing =>
+      'Vēl nav pierakstīts: bez tā, pazaudējot ierīces, pazūd arī viss, kas '
+      'ir serverī';
+  @override
+  String get srvLinkQr => 'Saite kā QR kods';
+  @override
+  String get srvRoleOwner => 'Īpašnieks';
+  @override
+  String get srvRoleOwnerAbout => 'Lasa, raksta un izlemj, kurš vēl piedalās';
+  @override
+  String get srvRoleEditor => 'Var rakstīt';
+  @override
+  String get srvRoleEditorAbout => 'Lasa un maina visu';
+  @override
+  String get srvRoleReader => 'Var lasīt';
+  @override
+  String get srvRoleReaderAbout => 'Lasa un neko nevar mainīt';
+  @override
+  String get srvPeople => 'Cilvēki';
+  @override
+  String srvYou(String name) => '$name (jūs)';
+  @override
+  String get srvThroughLibrary => 'no bibliotēkas';
+  @override
+  String get srvInvite => 'Uzaicināt kādu';
+  @override
+  String get srvInviteAbout => 'Saite vienam cilvēkam, derīga trīs dienas';
+  @override
+  String get srvInviteRole => 'Ko šis cilvēks drīkst?';
+  @override
+  String srvInviteTitle(String title) => 'Ielūgums uz “$title”';
+  @override
+  String get srvInviteBody =>
+      'Nosūtiet šo saiti vienam cilvēkam: tā darbojas vienu reizi, trīs dienu '
+      'laikā. To ielīmē programmā Niman: Sinhronizācija, Niman serveris.';
+  @override
+  String get srvChangeRole => 'Mainīt, ko šis cilvēks drīkst';
+  @override
+  String srvRemovePersonTitle(String name) => 'Noņemt $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'Turpmāk šis cilvēks nesaņem neko jaunu. Tas, kas jau ir viņa ierīcēs, '
+      'tur arī paliek.';
+  @override
+  String get srvLeave => 'Pamest šo bibliotēku';
+  @override
+  String get srvLeaveAbout =>
+      'Tā vairs netiek sinhronizēta ar šo ierīci. Jūsu faili šeit paliek.';
+  @override
+  String get srvDevices => 'Jūsu ierīces';
+  @override
+  String get srvDevicesAbout => 'Pievienojiet vēl vienu vai noņemiet pazaudēto';
+  @override
+  String get srvThisDevice => 'Šī ierīce';
+  @override
+  String get srvUnnamedDevice => 'Ierīce bez nosaukuma';
+  @override
+  String srvSeen(String when) => 'Pēdējoreiz šeit: $when';
+  @override
+  String get srvAddDevice => 'Pievienot ierīci';
+  @override
+  String get srvAddDeviceAbout => 'Saite citai jūsu ierīcei, derīga pusstundu';
+  @override
+  String get srvAddDeviceBody =>
+      'Atveriet Niman otrā ierīcē, Sinhronizācija, Niman serveris, un '
+      'ielīmējiet šo saiti vai pavērsiet pret to kameru. Tā dod piekļuvi '
+      'visam, kas jums ir serverī: nesūtiet to nevienam.';
+  @override
+  String get srvRemoveDevice => 'Noņemt šo ierīci';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Tā vairs nevar sinhronizēties, un jūsu atslēgas tiek nomainītas. Jūs '
+      'saņemat jaunu atkopšanas kodu: vecais vairs neder.';
+  @override
+  String get srvConnected => 'Savienots';
+  @override
+  String get srvNotConnected => 'Nav savienojuma';
+  @override
+  String get srvSharedFolder => 'Kopīgots katalogs';
+  @override
+  String get srvSharedNote => 'Kopīgota piezīme';
+  @override
+  String get srvShareAction => 'Kopīgot…';
+  @override
+  String get srvShare => 'Kopīgot';
+  @override
+  String srvShareTitle(String name) => 'Vai kopīgot “$name”?';
+  @override
+  String get srvShareFolderBody =>
+      'Tas paliek savā vietā jūsu bibliotēkā ar visu, kas tajā ir. Pēc tam '
+      'jūs aicināt cilvēkus, katru lasīt vai rakstīt.';
+  @override
+  String get srvShareNoteBody =>
+      'Tā paliek savā vietā jūsu bibliotēkā, un tajā redzamie attēli iet '
+      'līdzi. Pēc tam jūs aicināt cilvēkus, katru lasīt vai rakstīt.';
+  @override
+  String get srvUnshare => 'Pārtraukt kopīgošanu';
+  @override
+  String get srvUnshareAbout =>
+      'Visi pārējie zaudē piekļuvi; tas, kas jau ir viņu ierīcēs, tur arī '
+      'paliek. Jūsu bibliotēkā nekas nemainās.';
+  @override
+  String get srvPage => 'Servera lapa';
+  @override
+  String get srvPageAbout =>
+      'Servera stāvoklis, statistika un iestatījumi pārlūkā';
+  @override
+  String get srvLiveTitle => 'Rakstīt kopā tiešraidē';
+  @override
+  String get srvLiveAbout =>
+      'Kad piezīme ir atvērta divās vietās, katrs redz otra burtus un kursoru';
+  @override
+  String srvLiveWith(String names) => 'Tagad šeit: $names';
+  @override
+  String get srvReadOnly => 'Šo piezīmi varat lasīt, bet ne mainīt';
+  @override
+  String get srvPlainTitle => 'Lasāma kopija serverī';
+  @override
+  String get srvPlainAbout =>
+      'Serveris raksta failus arī katalogā, lai tos varētu atvērt un dublēt. '
+      'Kas pārvalda serveri, var tos lasīt.';
+  @override
+  String get srvPlainOff =>
+      'Katalogs tiek dzēsts no servera, un bibliotēka saņem jaunu atslēgu.';
+  @override
+  String get srvVersions => 'Serverī';
+  @override
+  String get srvVersionsAbout => 'Versijas no visām ierīcēm';
+  @override
+  String get srvDeleted => 'Dzēsts serverī';
+  @override
+  String get srvDeletedAbout =>
+      'No jebkuras ierīces dzēsti faili, ko var atgūt';
+  @override
+  String srvRestored(String path) => 'Atjaunots: $path';
+  @override
+  String get srvEraseBody =>
+      'Fails un visas tā versijas tiek dzēstas no servera, un neviens nevar '
+      'tās atgūt.';
+  @override
+  String get srvNothing => 'Šeit nekā nav';
+  @override
+  String get srvErrorOffline => 'Serveris neatbild.';
+  @override
+  String get srvErrorNoAccount =>
+      'Serveris nepazīst šo ierīci vai vairs nepazīst.';
+  @override
+  String get srvErrorLinkGone =>
+      'Šī saite jau ir izmantota vai ir pārāk veca. Palūdziet citu.';
+  @override
+  String get srvErrorWrongCode => 'Šis kods neder vai vairs neder.';
+  @override
+  String get srvErrorWrongRecovery => 'Šis nav šī servera atkopšanas kods.';
+  @override
+  String get srvErrorAlreadySetUp => 'Šim serverim jau ir īpašnieks.';
+  @override
+  String get srvErrorAlreadyIn => 'Jūs jau piedalāties.';
+  @override
+  String get srvErrorLastOwner =>
+      'Jābūt vismaz vienam īpašniekam. Vispirms padariet par īpašnieku kādu '
+      'citu.';
+  @override
+  String get srvErrorCreating =>
+      'Šajā serverī bibliotēkas var pievienot tikai īpašnieks. Palūdziet '
+      'ielūgumu.';
+  @override
+  String get srvErrorFull => 'Bibliotēkai serverī vairs nav vietas.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Kaut kas tajā jau tiek kopīgots. Vispirms pārtrauciet to kopīgot.';
+  @override
+  String get srvErrorRights => 'Šeit jūs to nedrīkstat.';
+  @override
+  String get srvErrorVersion =>
+      'Lietotnes un servera versijas ir pārāk atšķirīgas. Atjauniniet vecāko.';
+  @override
+  String get srvErrorNotAServer => 'Šajā adresē nav Niman servera.';
+  @override
+  String srvErrorOther(String why) => 'Neizdevās: $why';
+  @override
+  String get sealTitle => 'Šifrēšana šajā ierīcē';
+  @override
+  String get sealAbout =>
+      'Šīs bibliotēkas faili šajā ierīcē ir šifrēti, un tos atver tikai '
+      'Niman, ar paroli.';
+  @override
+  String get sealAboutOthers =>
+      'Citas programmas tos šeit vairs nevar atvērt, bet failu un katalogu '
+      'nosaukumi joprojām ir lasāmi. Jūsu citas ierīces un serveris nemainās.';
+  @override
+  String get sealAboutForget =>
+      'Bez paroles neviens vairs nevar atvērt šos failus. Pierakstiet to.';
+  @override
+  String get sealAboutLess =>
+      'Logrīki nerāda neko no šīs bibliotēkas, un atgādinājumi nesaka, par ko '
+      'tie ir.';
+  @override
+  String get sealAgain => 'Parole vēlreiz';
+  @override
+  String get sealDiffer => 'Paroles nav vienādas.';
+  @override
+  String get sealShort => 'Izmantojiet vismaz 8 rakstzīmes.';
+  @override
+  String get sealWrong => 'Tā nav pareizā parole.';
+  @override
+  String get sealKeep => 'Šajā ierīcē atvērt bez jautāšanas';
+  @override
+  String get sealKeepAbout =>
+      'Atslēgu glabā sistēma. Kas var lietot šo ierīci, var atvērt bibliotēku.';
+  @override
+  String get sealStart => 'Šifrēt bibliotēku';
+  @override
+  String get sealWorking => 'Šifrē failus';
+  @override
+  String get sealOpening => 'Noņem šifrēšanu';
+  @override
+  String get sealWait =>
+      'Atstājiet Niman atvērtu. Ja darbs tiek pārtraukts, nekas nepazūd: tas '
+      'turpinās, kad bibliotēka tiek atvērta nākamreiz.';
+  @override
+  String sealProgress(String done, String all) => '$done no $all failiem';
+  @override
+  String get sealDone => 'Bibliotēka ir šifrēta.';
+  @override
+  String get sealUndone => 'Bibliotēka vairs nav šifrēta.';
+  @override
+  String sealLeft(String files) =>
+      'Šos failus neizdevās mainīt, un tie ir tādi, kādi bija: $files';
+  @override
+  String sealAsk(String name) => '“$name” ir šifrēta';
+  @override
+  String get sealOthers => 'Citas bibliotēkas';
+  @override
+  String get sealLock => 'Slēgt tagad';
+  @override
+  String get sealLockAbout => 'Aizver bibliotēku un nākamreiz prasa paroli';
+  @override
+  String get sealChange => 'Mainīt paroli';
+  @override
+  String get sealNew => 'Jauna parole';
+  @override
+  String get sealChanged => 'Parole ir nomainīta.';
+  @override
+  String get sealStop => 'Noņemt šifrēšanu';
+  @override
+  String get sealStopAbout =>
+      'Kas var lietot šo ierīci, atkal varēs lasīt failus.';
+  @override
+  String get sealReminder => 'Atgādinājums';
+  @override
+  String get sealReminderAbout => 'Atveriet Niman, lai to izlasītu.';
+  @override
+  String get sealCopied =>
+      'Šī ir lasāma kopija: tas, ko tajā maināt, bibliotēkā neatgriežas.';
+  // End of the sync server.
 }

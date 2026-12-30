@@ -8140,4 +8140,257 @@ final class ChineseStrings extends Strings {
 
   @override
   String get renameRulesEmpty => '没有规则：请选择配方，或添加一条。';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Niman 服务器';
+  @override
+  String get srvPreview =>
+      'Niman 服务器是新功能：可以使用，但仍在试验中。您的文件一如既往地保存在每台设备上；请保留一份备份。';
+  @override
+  String get srvAddress => '地址或链接';
+  @override
+  String get srvAddressAbout => '您自己服务器的地址，或别人给您的链接：邀请，或在您另一台设备上创建的链接。';
+  @override
+  String get srvContinue => '继续';
+  @override
+  String get srvSetupAbout => '这是一台新服务器。它启动时显示了一个设置码：输入它的人就是服务器的所有者。';
+  @override
+  String get srvSetupCode => '设置码';
+  @override
+  String get srvYourName => '您的名字（别人看到的）';
+  @override
+  String get srvRecoverAbout =>
+      '这台服务器已在使用。要用此设备进入，请在您的另一台设备上创建链接（同步、“您的设备”、“添加设备”），或在此输入恢复码。';
+  @override
+  String srvInvited(String from, String title) => '$from 与您共享“$title”';
+  @override
+  String get srvJoinMerges => '此文库中的内容与服务器上的内容将合为一体。不会删除任何内容：文件不同时由您选择。';
+  @override
+  String get srvChooseLibrary => '哪个文库';
+  @override
+  String get srvNewLibrary => '此文库（在服务器上新建）';
+  @override
+  String srvCopiedLibrary(String path) => '文库原样的副本：$path';
+  @override
+  String get srvRecoveryTitle => '恢复码';
+  @override
+  String get srvRecoveryBody =>
+      '您的笔记已加密，服务器无法打开。如果您丢失所有设备，这个码是唯一的找回途径。请写在纸上；持有它的人可以读取一切。';
+  @override
+  String get srvRecoveryKept => '我已写下';
+  @override
+  String get srvRecoveryAbout => '丢失所有设备时唯一的找回途径';
+  @override
+  String get srvRecoveryMissing => '尚未写下：没有它，丢失设备就等于丢失服务器上的内容';
+  @override
+  String get srvLinkQr => '链接的二维码';
+  @override
+  String get srvRoleOwner => '所有者';
+  @override
+  String get srvRoleOwnerAbout => '可读、可写，并决定还有谁参与';
+  @override
+  String get srvRoleEditor => '可写';
+  @override
+  String get srvRoleEditorAbout => '可读取和更改所有内容';
+  @override
+  String get srvRoleReader => '可读';
+  @override
+  String get srvRoleReaderAbout => '可读取，不能更改任何内容';
+  @override
+  String get srvPeople => '成员';
+  @override
+  String srvYou(String name) => '$name（您）';
+  @override
+  String get srvThroughLibrary => '来自文库';
+  @override
+  String get srvInvite => '邀请他人';
+  @override
+  String get srvInviteAbout => '供一人使用的链接，三天内有效';
+  @override
+  String get srvInviteRole => '允许此人做什么？';
+  @override
+  String srvInviteTitle(String title) => '“$title”的邀请';
+  @override
+  String get srvInviteBody =>
+      '将此链接发送给一个人：三天内可使用一次。对方将其粘贴到 Niman 的 同步、Niman 服务器 中。';
+  @override
+  String get srvChangeRole => '更改此人的权限';
+  @override
+  String srvRemovePersonTitle(String name) => '移除 $name？';
+  @override
+  String get srvRemovePersonBody => '此人从现在起不再收到新内容。其设备上已有的内容会保留。';
+  @override
+  String get srvLeave => '退出此文库';
+  @override
+  String get srvLeaveAbout => '它将停止与此设备同步。您在这里的文件会保留。';
+  @override
+  String get srvDevices => '您的设备';
+  @override
+  String get srvDevicesAbout => '添加设备，或移除丢失的设备';
+  @override
+  String get srvThisDevice => '此设备';
+  @override
+  String get srvUnnamedDevice => '未命名的设备';
+  @override
+  String srvSeen(String when) => '上次在线：$when';
+  @override
+  String get srvAddDevice => '添加设备';
+  @override
+  String get srvAddDeviceAbout => '供您另一台设备使用的链接，半小时内有效';
+  @override
+  String get srvAddDeviceBody =>
+      '在另一台设备上打开 Niman 的 同步、Niman 服务器，粘贴此链接或用相机扫描。它可访问您在服务器上的所有内容：不要发送给任何人。';
+  @override
+  String get srvRemoveDevice => '移除此设备';
+  @override
+  String get srvRemoveDeviceBody => '它将无法再同步，您的密钥也会更换。您会得到新的恢复码：旧的不再有效。';
+  @override
+  String get srvConnected => '已连接';
+  @override
+  String get srvNotConnected => '未连接';
+  @override
+  String get srvSharedFolder => '共享文件夹';
+  @override
+  String get srvSharedNote => '共享笔记';
+  @override
+  String get srvShareAction => '共享…';
+  @override
+  String get srvShare => '共享';
+  @override
+  String srvShareTitle(String name) => '共享“$name”？';
+  @override
+  String get srvShareFolderBody => '它连同其中的所有内容留在您文库中的原位置。然后您可以邀请他人，并分别设为可读或可写。';
+  @override
+  String get srvShareNoteBody =>
+      '它留在您文库中的原位置，其中显示的图片也会一并共享。然后您可以邀请他人，并分别设为可读或可写。';
+  @override
+  String get srvUnshare => '停止共享';
+  @override
+  String get srvUnshareAbout => '其他所有人都将失去访问权限；他们设备上已有的内容会保留。您的文库没有任何变化。';
+  @override
+  String get srvPage => '服务器页面';
+  @override
+  String get srvPageAbout => '在浏览器中查看服务器的状态、统计和设置';
+  @override
+  String get srvLiveTitle => '实时共同书写';
+  @override
+  String get srvLiveAbout => '笔记在两处同时打开时，双方都能看到对方的文字和光标';
+  @override
+  String srvLiveWith(String names) => '当前在这里：$names';
+  @override
+  String get srvReadOnly => '您可以阅读此笔记，但不能更改';
+  @override
+  String get srvPlainTitle => '服务器上的可读副本';
+  @override
+  String get srvPlainAbout => '服务器还会将文件写入一个文件夹，以便打开和备份。管理服务器的人可以读取它们。';
+  @override
+  String get srvPlainOff => '该文件夹将从服务器删除，文库会获得新的密钥。';
+  @override
+  String get srvVersions => '服务器上';
+  @override
+  String get srvVersionsAbout => '来自所有设备的版本';
+  @override
+  String get srvDeleted => '服务器上已删除';
+  @override
+  String get srvDeletedAbout => '从任一设备删除、可以取回的文件';
+  @override
+  String srvRestored(String path) => '已恢复：$path';
+  @override
+  String get srvEraseBody => '该文件及其所有版本将从服务器删除，任何人都无法取回。';
+  @override
+  String get srvNothing => '这里什么都没有';
+  @override
+  String get srvErrorOffline => '服务器没有响应。';
+  @override
+  String get srvErrorNoAccount => '服务器不认识此设备，或已不再认识。';
+  @override
+  String get srvErrorLinkGone => '此链接已被使用，或已过期。请索取新的链接。';
+  @override
+  String get srvErrorWrongCode => '此码无效，或已失效。';
+  @override
+  String get srvErrorWrongRecovery => '这不是此服务器的恢复码。';
+  @override
+  String get srvErrorAlreadySetUp => '此服务器已有所有者。';
+  @override
+  String get srvErrorAlreadyIn => '您已经加入。';
+  @override
+  String get srvErrorLastOwner => '必须至少有一位所有者。请先将其他人设为所有者。';
+  @override
+  String get srvErrorCreating => '在此服务器上只有所有者可以添加文库。请索取邀请。';
+  @override
+  String get srvErrorFull => '文库在服务器上已没有空间。';
+  @override
+  String get srvErrorSharedAlready => '其中有内容已被共享。请先停止共享该内容。';
+  @override
+  String get srvErrorRights => '您不能在此执行此操作。';
+  @override
+  String get srvErrorVersion => '应用与服务器的版本相差太大。请更新较旧的一方。';
+  @override
+  String get srvErrorNotAServer => '此地址没有 Niman 服务器。';
+  @override
+  String srvErrorOther(String why) => '未能成功：$why';
+  @override
+  String get sealTitle => '此设备上的加密';
+  @override
+  String get sealAbout => '此文库的文件在此设备上已加密，只有 Niman 能用密码打开。';
+  @override
+  String get sealAboutOthers => '其他程序在这里无法再打开它们，但文件和文件夹的名称仍可读取。您的其他设备和服务器不受影响。';
+  @override
+  String get sealAboutForget => '没有密码，任何人都无法再打开这些文件。请写下来。';
+  @override
+  String get sealAboutLess => '小组件不显示此文库的任何内容，提醒也不会说明其内容。';
+  @override
+  String get sealAgain => '再次输入密码';
+  @override
+  String get sealDiffer => '两次输入的密码不一致。';
+  @override
+  String get sealShort => '请至少使用 8 个字符。';
+  @override
+  String get sealWrong => '密码不正确。';
+  @override
+  String get sealKeep => '在此设备上直接打开，无需询问';
+  @override
+  String get sealKeepAbout => '密钥由系统保管。能使用此设备的人都可以打开文库。';
+  @override
+  String get sealStart => '加密文库';
+  @override
+  String get sealWorking => '正在加密文件';
+  @override
+  String get sealOpening => '正在移除加密';
+  @override
+  String get sealWait => '请保持 Niman 打开。即使中断也不会丢失任何内容：下次打开文库时会继续。';
+  @override
+  String sealProgress(String done, String all) => '$done / $all 个文件';
+  @override
+  String get sealDone => '文库已加密。';
+  @override
+  String get sealUndone => '文库已不再加密。';
+  @override
+  String sealLeft(String files) => '以下文件无法更改，保持原样：$files';
+  @override
+  String sealAsk(String name) => '“$name”已加密';
+  @override
+  String get sealOthers => '其他文库';
+  @override
+  String get sealLock => '立即锁定';
+  @override
+  String get sealLockAbout => '关闭文库，下次打开时询问密码';
+  @override
+  String get sealChange => '更改密码';
+  @override
+  String get sealNew => '新密码';
+  @override
+  String get sealChanged => '密码已更改。';
+  @override
+  String get sealStop => '移除加密';
+  @override
+  String get sealStopAbout => '能使用此设备的人又可以读取这些文件。';
+  @override
+  String get sealReminder => '提醒';
+  @override
+  String get sealReminderAbout => '打开 Niman 查看。';
+  @override
+  String get sealCopied => '这是可读副本：在其中所做的更改不会回到文库。';
+  // End of the sync server.
 }

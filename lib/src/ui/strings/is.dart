@@ -9022,4 +9022,328 @@ final class IcelandicStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Engin regla: veldu uppskrift eða bættu við reglu.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Niman-þjónn';
+  @override
+  String get srvPreview =>
+      'Niman-þjónninn er nýr: hann virkar, en er enn í prófun. Skrárnar þínar '
+      'eru áfram á hverju tæki eins og alltaf; eigðu afrit af þeim.';
+  @override
+  String get srvAddress => 'Slóð eða tengill';
+  @override
+  String get srvAddressAbout =>
+      'Slóð þíns eigin þjóns, eða tengill sem þú fékkst: boð, eða tengill sem '
+      'búinn var til á öðru tæki þínu.';
+  @override
+  String get srvContinue => 'Áfram';
+  @override
+  String get srvSetupAbout =>
+      'Þessi þjónn er nýr. Þegar hann ræstist sýndi hann uppsetningarkóða: sá '
+      'sem slær hann inn á þjóninn.';
+  @override
+  String get srvSetupCode => 'Uppsetningarkóði';
+  @override
+  String get srvYourName => 'Nafnið þitt, eins og aðrir sjá það';
+  @override
+  String get srvRecoverAbout =>
+      'Þessi þjónn er þegar í notkun. Til að komast inn með þessu tæki skaltu '
+      'búa til tengil á öðru tæki þínu (Samstilling, „Tækin þín“, „Bæta við '
+      'tæki“) eða slá endurheimtarkóðann þinn inn hér.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from deilir „$title“ með þér';
+  @override
+  String get srvJoinMerges =>
+      'Það sem er í þessu bókasafni og það sem er á þjóninum verður eitt. '
+      'Engu er eytt: þar sem skrá er ólík velur þú.';
+  @override
+  String get srvChooseLibrary => 'Hvaða bókasafn';
+  @override
+  String get srvNewLibrary => 'Þetta bókasafn, nýtt á þjóninum';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'Afrit af bókasafninu eins og það var: $path';
+  @override
+  String get srvRecoveryTitle => 'Endurheimtarkóði';
+  @override
+  String get srvRecoveryBody =>
+      'Minnisblöðin þín eru dulkóðuð og þjónninn getur ekki opnað þau. Ef þú '
+      'týnir öllum tækjunum þínum er þessi kóði eina leiðin aftur inn. '
+      'Skrifaðu hann á blað; sá sem hefur hann getur lesið allt.';
+  @override
+  String get srvRecoveryKept => 'Ég hef skrifað hann niður';
+  @override
+  String get srvRecoveryAbout =>
+      'Eina leiðin aftur inn ef þú týnir öllum tækjunum þínum';
+  @override
+  String get srvRecoveryMissing =>
+      'Ekki enn skrifaður niður: án hans tapast það sem er á þjóninum ef '
+      'tækin týnast';
+  @override
+  String get srvLinkQr => 'Tengillinn sem QR-kóði';
+  @override
+  String get srvRoleOwner => 'Eigandi';
+  @override
+  String get srvRoleOwnerAbout =>
+      'Les, skrifar og ákveður hverjir aðrir eru með';
+  @override
+  String get srvRoleEditor => 'Má skrifa';
+  @override
+  String get srvRoleEditorAbout => 'Les og breytir öllu';
+  @override
+  String get srvRoleReader => 'Má lesa';
+  @override
+  String get srvRoleReaderAbout => 'Les, og getur engu breytt';
+  @override
+  String get srvPeople => 'Fólk';
+  @override
+  String srvYou(String name) => '$name (þú)';
+  @override
+  String get srvThroughLibrary => 'úr bókasafninu';
+  @override
+  String get srvInvite => 'Bjóða einhverjum';
+  @override
+  String get srvInviteAbout =>
+      'Tengill fyrir eina manneskju, gildir í þrjá daga';
+  @override
+  String get srvInviteRole => 'Hvað má viðkomandi gera?';
+  @override
+  String srvInviteTitle(String title) => 'Boð í „$title“';
+  @override
+  String get srvInviteBody =>
+      'Sendu þennan tengil einni manneskju: hann virkar einu sinni, innan '
+      'þriggja daga. Hann er límdur inn í Niman, undir Samstilling, '
+      'Niman-þjónn.';
+  @override
+  String get srvChangeRole => 'Breyta því hvað viðkomandi má gera';
+  @override
+  String srvRemovePersonTitle(String name) => 'Fjarlægja $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'Héðan í frá berst viðkomandi ekkert nýtt. Það sem er þegar á tækjunum '
+      'verður þar áfram.';
+  @override
+  String get srvLeave => 'Yfirgefa þetta bókasafn';
+  @override
+  String get srvLeaveAbout =>
+      'Það hættir að samstillast við þetta tæki. Skrárnar þínar hér verða '
+      'áfram.';
+  @override
+  String get srvDevices => 'Tækin þín';
+  @override
+  String get srvDevicesAbout =>
+      'Bættu öðru við, eða fjarlægðu eitt sem þú týndir';
+  @override
+  String get srvThisDevice => 'Þetta tæki';
+  @override
+  String get srvUnnamedDevice => 'Tæki án nafns';
+  @override
+  String srvSeen(String when) => 'Síðast hér: $when';
+  @override
+  String get srvAddDevice => 'Bæta við tæki';
+  @override
+  String get srvAddDeviceAbout =>
+      'Tengill fyrir annað tæki þitt, gildir í hálftíma';
+  @override
+  String get srvAddDeviceBody =>
+      'Opnaðu Niman á hinu tækinu, undir Samstilling, Niman-þjónn, og límdu '
+      'þennan tengil inn, eða beindu myndavélinni að honum. Hann veitir '
+      'aðgang að öllu sem þú átt á þjóninum: sendu hann engum.';
+  @override
+  String get srvRemoveDevice => 'Fjarlægja þetta tæki';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Það getur ekki lengur samstillt, og lyklunum þínum er skipt út. Þú '
+      'færð nýjan endurheimtarkóða: sá gamli hættir að virka.';
+  @override
+  String get srvConnected => 'Tengt';
+  @override
+  String get srvNotConnected => 'Ekki tengt';
+  @override
+  String get srvSharedFolder => 'Sameiginleg mappa';
+  @override
+  String get srvSharedNote => 'Sameiginlegt minnisblað';
+  @override
+  String get srvShareAction => 'Deila…';
+  @override
+  String get srvShare => 'Deila';
+  @override
+  String srvShareTitle(String name) => 'Deila „$name“?';
+  @override
+  String get srvShareFolderBody =>
+      'Hún verður áfram þar sem hún er í bókasafninu þínu, með öllu sem í '
+      'henni er. Síðan býður þú fólki, hverjum og einum að lesa eða skrifa.';
+  @override
+  String get srvShareNoteBody =>
+      'Það verður áfram þar sem það er í bókasafninu þínu, og myndirnar sem '
+      'það sýnir fylgja með. Síðan býður þú fólki, hverjum og einum að lesa '
+      'eða skrifa.';
+  @override
+  String get srvUnshare => 'Hætta að deila';
+  @override
+  String get srvUnshareAbout =>
+      'Allir aðrir missa aðganginn; það sem þeir eiga þegar á tækjunum sínum '
+      'verður þar áfram. Í bókasafninu þínu breytist ekkert.';
+  @override
+  String get srvPage => 'Síða þjónsins';
+  @override
+  String get srvPageAbout =>
+      'Staða, tölfræði og stillingar þjónsins, í vafranum';
+  @override
+  String get srvLiveTitle => 'Skrifa saman í beinni';
+  @override
+  String get srvLiveAbout =>
+      'Þegar minnisblað er opið á tveimur stöðum sér hvor um sig stafi og '
+      'bendil hins';
+  @override
+  String srvLiveWith(String names) => 'Hér núna: $names';
+  @override
+  String get srvReadOnly => 'Þú getur lesið þetta minnisblað, ekki breytt því';
+  @override
+  String get srvPlainTitle => 'Læsilegt afrit á þjóninum';
+  @override
+  String get srvPlainAbout =>
+      'Þjónninn skrifar skrárnar líka í möppu, til að opna og taka afrit af. '
+      'Sá sem rekur þjóninn getur lesið þær.';
+  @override
+  String get srvPlainOff =>
+      'Möppunni er eytt af þjóninum, og bókasafnið fær nýjan lykil.';
+  @override
+  String get srvVersions => 'Á þjóninum';
+  @override
+  String get srvVersionsAbout => 'Útgáfur frá öllum tækjum';
+  @override
+  String get srvDeleted => 'Eytt á þjóninum';
+  @override
+  String get srvDeletedAbout =>
+      'Skrár sem var eytt af einhverju tæki, til að endurheimta';
+  @override
+  String srvRestored(String path) => 'Endurheimt: $path';
+  @override
+  String get srvEraseBody =>
+      'Skránni og öllum útgáfum hennar er eytt af þjóninum, og enginn getur '
+      'endurheimt þær.';
+  @override
+  String get srvNothing => 'Ekkert hér';
+  @override
+  String get srvErrorOffline => 'Þjónninn svarar ekki.';
+  @override
+  String get srvErrorNoAccount =>
+      'Þjónninn þekkir ekki þetta tæki, eða ekki lengur.';
+  @override
+  String get srvErrorLinkGone =>
+      'Þessi tengill hefur þegar verið notaður, eða er of gamall. Biddu um '
+      'annan.';
+  @override
+  String get srvErrorWrongCode => 'Þessi kóði gildir ekki, eða ekki lengur.';
+  @override
+  String get srvErrorWrongRecovery =>
+      'Þetta er ekki endurheimtarkóði þessa þjóns.';
+  @override
+  String get srvErrorAlreadySetUp => 'Þessi þjónn á sér þegar eiganda.';
+  @override
+  String get srvErrorAlreadyIn => 'Þú ert þegar með.';
+  @override
+  String get srvErrorLastOwner =>
+      'Það verður að vera að minnsta kosti einn eigandi. Gerðu fyrst einhvern '
+      'annan að eiganda.';
+  @override
+  String get srvErrorCreating =>
+      'Á þessum þjóni má aðeins eigandinn bæta við bókasöfnum. Biddu um boð.';
+  @override
+  String get srvErrorFull => 'Bókasafnið á ekkert pláss eftir á þjóninum.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Einhverju í því er þegar deilt. Hættu að deila því fyrst.';
+  @override
+  String get srvErrorRights => 'Þú mátt ekki gera þetta hér.';
+  @override
+  String get srvErrorVersion =>
+      'Útgáfur forritsins og þjónsins eru of ólíkar. Uppfærðu þá eldri.';
+  @override
+  String get srvErrorNotAServer => 'Það er enginn Niman-þjónn á þessari slóð.';
+  @override
+  String srvErrorOther(String why) => 'Þetta tókst ekki: $why';
+  @override
+  String get sealTitle => 'Dulkóðun á þessu tæki';
+  @override
+  String get sealAbout =>
+      'Skrár þessa bókasafns eru dulkóðaðar á þessu tæki, og aðeins Niman '
+      'opnar þær, með lykilorði.';
+  @override
+  String get sealAboutOthers =>
+      'Önnur forrit geta ekki lengur opnað þær hér, og nöfn skráa og mappa er '
+      'enn hægt að lesa. Önnur tæki þín og þjónninn breytast ekki.';
+  @override
+  String get sealAboutForget =>
+      'Án lykilorðsins getur enginn opnað þessar skrár aftur. Skrifaðu það '
+      'niður.';
+  @override
+  String get sealAboutLess =>
+      'Græjur sýna ekkert úr þessu bókasafni, og áminningar segja ekki um '
+      'hvað þær eru.';
+  @override
+  String get sealAgain => 'Lykilorðið aftur';
+  @override
+  String get sealDiffer => 'Lykilorðin tvö eru ekki eins.';
+  @override
+  String get sealShort => 'Notaðu að minnsta kosti 8 stafi.';
+  @override
+  String get sealWrong => 'Þetta er ekki lykilorðið.';
+  @override
+  String get sealKeep => 'Opna án þess að spyrja á þessu tæki';
+  @override
+  String get sealKeepAbout =>
+      'Kerfið geymir lykilinn. Sá sem getur notað þetta tæki getur opnað '
+      'bókasafnið.';
+  @override
+  String get sealStart => 'Dulkóða bókasafnið';
+  @override
+  String get sealWorking => 'Dulkóða skrárnar';
+  @override
+  String get sealOpening => 'Fjarlægi dulkóðunina';
+  @override
+  String get sealWait =>
+      'Hafðu Niman opið. Ef þetta stöðvast tapast ekkert: það heldur áfram '
+      'næst þegar bókasafnið er opnað.';
+  @override
+  String sealProgress(String done, String all) => '$done af $all skrám';
+  @override
+  String get sealDone => 'Bókasafnið er dulkóðað.';
+  @override
+  String get sealUndone => 'Bókasafnið er ekki lengur dulkóðað.';
+  @override
+  String sealLeft(String files) =>
+      'Þessum skrám var ekki hægt að breyta og þær eru eins og þær voru: '
+      '$files';
+  @override
+  String sealAsk(String name) => '„$name“ er dulkóðað';
+  @override
+  String get sealOthers => 'Önnur bókasöfn';
+  @override
+  String get sealLock => 'Læsa núna';
+  @override
+  String get sealLockAbout => 'Lokar bókasafninu, og biður um lykilorðið næst';
+  @override
+  String get sealChange => 'Breyta lykilorðinu';
+  @override
+  String get sealNew => 'Nýtt lykilorð';
+  @override
+  String get sealChanged => 'Lykilorðinu var breytt.';
+  @override
+  String get sealStop => 'Fjarlægja dulkóðunina';
+  @override
+  String get sealStopAbout =>
+      'Sá sem getur notað þetta tæki getur lesið skrárnar aftur.';
+  @override
+  String get sealReminder => 'Áminning';
+  @override
+  String get sealReminderAbout => 'Opnaðu Niman til að lesa hana.';
+  @override
+  String get sealCopied =>
+      'Þetta er læsilegt afrit: það sem þú breytir í því skilar sér ekki í '
+      'bókasafnið.';
+  // End of the sync server.
 }

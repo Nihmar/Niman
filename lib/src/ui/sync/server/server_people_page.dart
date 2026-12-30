@@ -73,7 +73,7 @@ final class ServerPeoplePage extends StatelessWidget {
               leading: const Icon(Icons.person_remove_outlined),
               iconColor: Theme.of(context).colorScheme.error,
               textColor: Theme.of(context).colorScheme.error,
-              title: Text(AppStrings.srvRemovePerson),
+              title: Text(AppStrings.catalogRemove),
               onTap: () => Navigator.pop(context, 'remove'),
             ),
           ],
@@ -96,7 +96,7 @@ final class ServerPeoplePage extends StatelessWidget {
         context,
         title: AppStrings.srvRemovePersonTitle(person.name),
         body: AppStrings.srvRemovePersonBody,
-        action: AppStrings.srvRemovePerson,
+        action: AppStrings.catalogRemove,
       );
       if (!yes) return;
       await act(

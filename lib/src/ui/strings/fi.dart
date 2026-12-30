@@ -9049,4 +9049,327 @@ final class FinnishStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Ei sääntöjä: valitse resepti tai lisää sääntö.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Niman-palvelin';
+  @override
+  String get srvPreview =>
+      'Niman-palvelin on uusi: se toimii, mutta sitä vielä kokeillaan. '
+      'Tiedostosi pysyvät jokaisella laitteella kuten aina; pidä niistä '
+      'varmuuskopio.';
+  @override
+  String get srvAddress => 'Osoite tai linkki';
+  @override
+  String get srvAddressAbout =>
+      'Oman palvelimesi osoite tai saamasi linkki: kutsu tai toisella '
+      'laitteellasi tehty linkki.';
+  @override
+  String get srvContinue => 'Jatka';
+  @override
+  String get srvSetupAbout =>
+      'Tämä palvelin on uusi. Käynnistyessään se näytti käyttöönottokoodin: '
+      'se, joka syöttää koodin, omistaa palvelimen.';
+  @override
+  String get srvSetupCode => 'Käyttöönottokoodi';
+  @override
+  String get srvYourName => 'Nimesi, sellaisena kuin muut sen näkevät';
+  @override
+  String get srvRecoverAbout =>
+      'Tämä palvelin on jo käytössä. Pääset sisään tällä laitteella tekemällä '
+      'linkin toisella laitteellasi (Synkronointi, ”Laitteesi”, ”Lisää '
+      'laite”) tai syöttämällä palautuskoodisi tähän.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from jakaa kanssasi kohteen ”$title”';
+  @override
+  String get srvJoinMerges =>
+      'Tämän kirjaston ja palvelimen sisältö yhdistetään. Mitään ei poisteta: '
+      'jos tiedosto eroaa, sinä valitset.';
+  @override
+  String get srvChooseLibrary => 'Mikä kirjasto';
+  @override
+  String get srvNewLibrary => 'Tämä kirjasto, uutena palvelimelle';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'Kopio kirjastosta sellaisena kuin se oli: $path';
+  @override
+  String get srvRecoveryTitle => 'Palautuskoodi';
+  @override
+  String get srvRecoveryBody =>
+      'Muistiinpanosi on salattu, eikä palvelin voi avata niitä. Jos menetät '
+      'kaikki laitteesi, tämä koodi on ainoa tie takaisin. Kirjoita se '
+      'paperille; se, jolla koodi on, voi lukea kaiken.';
+  @override
+  String get srvRecoveryKept => 'Olen kirjoittanut sen muistiin';
+  @override
+  String get srvRecoveryAbout =>
+      'Ainoa tie takaisin, jos menetät kaikki laitteesi';
+  @override
+  String get srvRecoveryMissing =>
+      'Ei vielä kirjoitettu muistiin: ilman sitä menetät laitteidesi mukana '
+      'myös palvelimella olevan';
+  @override
+  String get srvLinkQr => 'Linkki QR-koodina';
+  @override
+  String get srvRoleOwner => 'Omistaja';
+  @override
+  String get srvRoleOwnerAbout =>
+      'Lukee, kirjoittaa ja päättää, ketkä muut ovat mukana';
+  @override
+  String get srvRoleEditor => 'Saa kirjoittaa';
+  @override
+  String get srvRoleEditorAbout => 'Lukee ja muuttaa kaikkea';
+  @override
+  String get srvRoleReader => 'Saa lukea';
+  @override
+  String get srvRoleReaderAbout => 'Lukee, eikä voi muuttaa mitään';
+  @override
+  String get srvPeople => 'Ihmiset';
+  @override
+  String srvYou(String name) => '$name (sinä)';
+  @override
+  String get srvThroughLibrary => 'kirjaston kautta';
+  @override
+  String get srvInvite => 'Kutsu joku';
+  @override
+  String get srvInviteAbout =>
+      'Linkki yhdelle henkilölle, voimassa kolme päivää';
+  @override
+  String get srvInviteRole => 'Mitä hän saa tehdä?';
+  @override
+  String srvInviteTitle(String title) => 'Kutsu: ”$title”';
+  @override
+  String get srvInviteBody =>
+      'Lähetä tämä linkki yhdelle henkilölle: se toimii kerran, kolmen päivän '
+      'kuluessa. Hän liittää sen Nimaniin kohtaan Synkronointi, '
+      'Niman-palvelin.';
+  @override
+  String get srvChangeRole => 'Muuta, mitä hän saa tehdä';
+  @override
+  String srvRemovePersonTitle(String name) => 'Poistetaanko $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'Tästä lähtien hän ei saa mitään uutta. Se, mikä hänen laitteillaan jo '
+      'on, jää sinne.';
+  @override
+  String get srvLeave => 'Poistu tästä kirjastosta';
+  @override
+  String get srvLeaveAbout =>
+      'Sitä ei enää synkronoida tämän laitteen kanssa. Tiedostosi täällä '
+      'säilyvät.';
+  @override
+  String get srvDevices => 'Laitteesi';
+  @override
+  String get srvDevicesAbout => 'Lisää uusi tai poista kadonnut';
+  @override
+  String get srvThisDevice => 'Tämä laite';
+  @override
+  String get srvUnnamedDevice => 'Nimetön laite';
+  @override
+  String srvSeen(String when) => 'Viimeksi täällä: $when';
+  @override
+  String get srvAddDevice => 'Lisää laite';
+  @override
+  String get srvAddDeviceAbout =>
+      'Linkki toiselle laitteellesi, voimassa puoli tuntia';
+  @override
+  String get srvAddDeviceBody =>
+      'Avaa Niman toisella laitteella kohdasta Synkronointi, Niman-palvelin '
+      'ja liitä tämä linkki tai osoita sitä kameralla. Se antaa pääsyn '
+      'kaikkeen, mitä sinulla on palvelimella: älä lähetä sitä kenellekään.';
+  @override
+  String get srvRemoveDevice => 'Poista tämä laite';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Se ei enää voi synkronoida, ja avaimesi vaihdetaan. Saat uuden '
+      'palautuskoodin: vanha lakkaa toimimasta.';
+  @override
+  String get srvConnected => 'Yhdistetty';
+  @override
+  String get srvNotConnected => 'Ei yhteyttä';
+  @override
+  String get srvSharedFolder => 'Jaettu kansio';
+  @override
+  String get srvSharedNote => 'Jaettu muistiinpano';
+  @override
+  String get srvShareAction => 'Jaa…';
+  @override
+  String get srvShare => 'Jaa';
+  @override
+  String srvShareTitle(String name) => 'Jaetaanko ”$name”?';
+  @override
+  String get srvShareFolderBody =>
+      'Se pysyy paikallaan kirjastossasi kaikkine sisältöineen. Sitten kutsut '
+      'ihmisiä, kunkin lukemaan tai kirjoittamaan.';
+  @override
+  String get srvShareNoteBody =>
+      'Se pysyy paikallaan kirjastossasi, ja sen näyttämät kuvat kulkevat '
+      'mukana. Sitten kutsut ihmisiä, kunkin lukemaan tai kirjoittamaan.';
+  @override
+  String get srvUnshare => 'Lopeta jakaminen';
+  @override
+  String get srvUnshareAbout =>
+      'Kaikki muut menettävät pääsyn; se, mikä heidän laitteillaan jo on, jää '
+      'sinne. Omassa kirjastossasi mikään ei muutu.';
+  @override
+  String get srvPage => 'Palvelimen sivu';
+  @override
+  String get srvPageAbout =>
+      'Palvelimen tila, tilastot ja asetukset selaimessa';
+  @override
+  String get srvLiveTitle => 'Kirjoita yhdessä reaaliajassa';
+  @override
+  String get srvLiveAbout =>
+      'Kun muistiinpano on auki kahdessa paikassa, kumpikin näkee toisen '
+      'kirjaimet ja kohdistimen';
+  @override
+  String srvLiveWith(String names) => 'Täällä nyt: $names';
+  @override
+  String get srvReadOnly => 'Voit lukea tätä muistiinpanoa, et muuttaa sitä';
+  @override
+  String get srvPlainTitle => 'Luettava kopio palvelimella';
+  @override
+  String get srvPlainAbout =>
+      'Palvelin kirjoittaa tiedostot myös kansioon avattavaksi ja '
+      'varmuuskopioitavaksi. Palvelimen ylläpitäjä voi lukea ne.';
+  @override
+  String get srvPlainOff =>
+      'Kansio poistetaan palvelimelta, ja kirjasto saa uuden avaimen.';
+  @override
+  String get srvVersions => 'Palvelimella';
+  @override
+  String get srvVersionsAbout => 'Versiot kaikilta laitteilta';
+  @override
+  String get srvDeleted => 'Palvelimella poistetut';
+  @override
+  String get srvDeletedAbout =>
+      'Miltä tahansa laitteelta poistetut tiedostot, palautettavissa';
+  @override
+  String srvRestored(String path) => 'Palautettu: $path';
+  @override
+  String get srvEraseBody =>
+      'Tiedosto ja kaikki sen versiot poistetaan palvelimelta, eikä kukaan '
+      'voi palauttaa niitä.';
+  @override
+  String get srvNothing => 'Täällä ei ole mitään';
+  @override
+  String get srvErrorOffline => 'Palvelin ei vastaa.';
+  @override
+  String get srvErrorNoAccount =>
+      'Palvelin ei tunne tätä laitetta, tai ei enää.';
+  @override
+  String get srvErrorLinkGone =>
+      'Tämä linkki on jo käytetty tai liian vanha. Pyydä uusi.';
+  @override
+  String get srvErrorWrongCode => 'Tämä koodi ei kelpaa, tai ei enää.';
+  @override
+  String get srvErrorWrongRecovery =>
+      'Tämä ei ole tämän palvelimen palautuskoodi.';
+  @override
+  String get srvErrorAlreadySetUp => 'Tällä palvelimella on jo omistaja.';
+  @override
+  String get srvErrorAlreadyIn => 'Olet jo mukana.';
+  @override
+  String get srvErrorLastOwner =>
+      'Omistajia on oltava vähintään yksi. Tee ensin jostakusta muusta '
+      'omistaja.';
+  @override
+  String get srvErrorCreating =>
+      'Tällä palvelimella vain omistaja voi lisätä kirjastoja. Pyydä kutsu.';
+  @override
+  String get srvErrorFull => 'Kirjastolla ei ole enää tilaa palvelimella.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Jokin sen sisällä on jo jaettu. Lopeta ensin sen jakaminen.';
+  @override
+  String get srvErrorRights => 'Et voi tehdä tätä täällä.';
+  @override
+  String get srvErrorVersion =>
+      'Sovelluksen ja palvelimen versiot ovat liian kaukana toisistaan. '
+      'Päivitä vanhempi.';
+  @override
+  String get srvErrorNotAServer => 'Tässä osoitteessa ei ole Niman-palvelinta.';
+  @override
+  String srvErrorOther(String why) => 'Se ei onnistunut: $why';
+  @override
+  String get sealTitle => 'Salaus tällä laitteella';
+  @override
+  String get sealAbout =>
+      'Tämän kirjaston tiedostot on salattu tällä laitteella, ja vain Niman '
+      'avaa ne, salasanalla.';
+  @override
+  String get sealAboutOthers =>
+      'Muut ohjelmat eivät enää voi avata niitä täällä, ja tiedostojen ja '
+      'kansioiden nimet voi yhä lukea. Muut laitteesi ja palvelin eivät muutu.';
+  @override
+  String get sealAboutForget =>
+      'Ilman salasanaa kukaan ei voi enää avata näitä tiedostoja. Kirjoita se '
+      'muistiin.';
+  @override
+  String get sealAboutLess =>
+      'Widgetit eivät näytä mitään tästä kirjastosta, eivätkä muistutukset '
+      'kerro, mitä ne koskevat.';
+  @override
+  String get sealAgain => 'Salasana uudelleen';
+  @override
+  String get sealDiffer => 'Salasanat eivät ole samat.';
+  @override
+  String get sealShort => 'Käytä vähintään 8 merkkiä.';
+  @override
+  String get sealWrong => 'Tämä ei ole oikea salasana.';
+  @override
+  String get sealKeep => 'Avaa kysymättä tällä laitteella';
+  @override
+  String get sealKeepAbout =>
+      'Järjestelmä säilyttää avaimen. Se, joka voi käyttää tätä laitetta, voi '
+      'avata kirjaston.';
+  @override
+  String get sealStart => 'Salaa kirjasto';
+  @override
+  String get sealWorking => 'Salataan tiedostoja';
+  @override
+  String get sealOpening => 'Poistetaan salausta';
+  @override
+  String get sealWait =>
+      'Pidä Niman auki. Jos tämä keskeytyy, mitään ei menetetä: se jatkuu, '
+      'kun kirjasto seuraavan kerran avataan.';
+  @override
+  String sealProgress(String done, String all) => '$done/$all tiedostoa';
+  @override
+  String get sealDone => 'Kirjasto on salattu.';
+  @override
+  String get sealUndone => 'Kirjasto ei ole enää salattu.';
+  @override
+  String sealLeft(String files) =>
+      'Näitä tiedostoja ei voitu muuttaa, ja ne ovat ennallaan: $files';
+  @override
+  String sealAsk(String name) => '”$name” on salattu';
+  @override
+  String get sealOthers => 'Muut kirjastot';
+  @override
+  String get sealLock => 'Lukitse nyt';
+  @override
+  String get sealLockAbout =>
+      'Sulkee kirjaston ja kysyy salasanan seuraavalla kerralla';
+  @override
+  String get sealChange => 'Vaihda salasana';
+  @override
+  String get sealNew => 'Uusi salasana';
+  @override
+  String get sealChanged => 'Salasana vaihdettiin.';
+  @override
+  String get sealStop => 'Poista salaus';
+  @override
+  String get sealStopAbout =>
+      'Se, joka voi käyttää tätä laitetta, voi taas lukea tiedostot.';
+  @override
+  String get sealReminder => 'Muistutus';
+  @override
+  String get sealReminderAbout => 'Avaa Niman lukeaksesi sen.';
+  @override
+  String get sealCopied =>
+      'Tämä on luettava kopio: siihen tekemäsi muutokset eivät palaa '
+      'kirjastoon.';
+  // End of the sync server.
 }

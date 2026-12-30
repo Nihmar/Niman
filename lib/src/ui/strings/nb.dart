@@ -8982,4 +8982,327 @@ final class NorwegianStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'Ingen regel: velg en oppskrift, eller legg til en.';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Niman-server';
+  @override
+  String get srvPreview =>
+      'Niman-serveren er ny: Den virker, men er fortsatt under utprøving. '
+      'Filene dine blir som alltid på hver enhet; ta vare på en '
+      'sikkerhetskopi av dem.';
+  @override
+  String get srvAddress => 'Adresse eller lenke';
+  @override
+  String get srvAddressAbout =>
+      'Adressen til din egen server, eller en lenke du har fått: en '
+      'invitasjon, eller en som er laget på en annen av enhetene dine.';
+  @override
+  String get srvContinue => 'Fortsett';
+  @override
+  String get srvSetupAbout =>
+      'Denne serveren er ny. Da den startet, viste den en oppsettskode: Den '
+      'som skriver den inn, eier serveren.';
+  @override
+  String get srvSetupCode => 'Oppsettskode';
+  @override
+  String get srvYourName => 'Navnet ditt, slik andre ser det';
+  @override
+  String get srvRecoverAbout =>
+      'Denne serveren er allerede i bruk. For å komme inn med denne enheten '
+      'lager du en lenke på en annen av enhetene dine (Synkronisering, '
+      '«Enhetene dine», «Legg til en enhet»), eller skriver inn '
+      'gjenopprettingskoden din her.';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from deler «$title» med deg';
+  @override
+  String get srvJoinMerges =>
+      'Det som er i dette biblioteket, og det som er på serveren, blir til '
+      'ett. Ingenting slettes: Der en fil er forskjellig, velger du.';
+  @override
+  String get srvChooseLibrary => 'Hvilket bibliotek';
+  @override
+  String get srvNewLibrary => 'Dette biblioteket, nytt på serveren';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'En kopi av biblioteket slik det var: $path';
+  @override
+  String get srvRecoveryTitle => 'Gjenopprettingskode';
+  @override
+  String get srvRecoveryBody =>
+      'Notatene dine er kryptert, og serveren kan ikke åpne dem. Hvis du '
+      'mister alle enhetene dine, er denne koden den eneste veien tilbake. '
+      'Skriv den på papir; den som har den, kan lese alt.';
+  @override
+  String get srvRecoveryKept => 'Jeg har skrevet den ned';
+  @override
+  String get srvRecoveryAbout =>
+      'Den eneste veien tilbake hvis du mister alle enhetene dine';
+  @override
+  String get srvRecoveryMissing =>
+      'Ikke skrevet ned ennå: Uten den mister du det som er på serveren hvis '
+      'du mister enhetene dine';
+  @override
+  String get srvLinkQr => 'Lenken som QR-kode';
+  @override
+  String get srvRoleOwner => 'Eier';
+  @override
+  String get srvRoleOwnerAbout =>
+      'Leser, skriver og bestemmer hvem andre som er med';
+  @override
+  String get srvRoleEditor => 'Kan skrive';
+  @override
+  String get srvRoleEditorAbout => 'Leser og endrer alt';
+  @override
+  String get srvRoleReader => 'Kan lese';
+  @override
+  String get srvRoleReaderAbout => 'Leser, og kan ikke endre noe';
+  @override
+  String get srvPeople => 'Personer';
+  @override
+  String srvYou(String name) => '$name (deg)';
+  @override
+  String get srvThroughLibrary => 'fra biblioteket';
+  @override
+  String get srvInvite => 'Inviter noen';
+  @override
+  String get srvInviteAbout => 'En lenke til én person, gyldig i tre dager';
+  @override
+  String get srvInviteRole => 'Hva får personen gjøre?';
+  @override
+  String srvInviteTitle(String title) => 'Invitasjon til «$title»';
+  @override
+  String get srvInviteBody =>
+      'Send denne lenken til én person: Den virker én gang, innen tre dager. '
+      'Personen limer den inn i Niman, under Synkronisering, Niman-server.';
+  @override
+  String get srvChangeRole => 'Endre hva personen får gjøre';
+  @override
+  String srvRemovePersonTitle(String name) => 'Fjerne $name?';
+  @override
+  String get srvRemovePersonBody =>
+      'Fra nå av mottar personen ikke noe nytt. Det som allerede er på '
+      'enhetene, blir der.';
+  @override
+  String get srvLeave => 'Forlat dette biblioteket';
+  @override
+  String get srvLeaveAbout =>
+      'Det synkroniseres ikke lenger med denne enheten. Filene dine her blir.';
+  @override
+  String get srvDevices => 'Enhetene dine';
+  @override
+  String get srvDevicesAbout => 'Legg til en til, eller fjern en du har mistet';
+  @override
+  String get srvThisDevice => 'Denne enheten';
+  @override
+  String get srvUnnamedDevice => 'En enhet uten navn';
+  @override
+  String srvSeen(String when) => 'Sist her: $when';
+  @override
+  String get srvAddDevice => 'Legg til en enhet';
+  @override
+  String get srvAddDeviceAbout =>
+      'En lenke til en annen av enhetene dine, gyldig i en halvtime';
+  @override
+  String get srvAddDeviceBody =>
+      'Åpne Niman på den andre enheten, under Synkronisering, Niman-server, '
+      'og lim inn denne lenken, eller rett kameraet mot den. Den gir tilgang '
+      'til alt du har på serveren: Ikke send den til noen.';
+  @override
+  String get srvRemoveDevice => 'Fjern denne enheten';
+  @override
+  String get srvRemoveDeviceBody =>
+      'Den kan ikke lenger synkronisere, og nøklene dine byttes. Du får en ny '
+      'gjenopprettingskode: Den gamle slutter å virke.';
+  @override
+  String get srvConnected => 'Tilkoblet';
+  @override
+  String get srvNotConnected => 'Ikke tilkoblet';
+  @override
+  String get srvSharedFolder => 'Delt mappe';
+  @override
+  String get srvSharedNote => 'Delt notat';
+  @override
+  String get srvShareAction => 'Del…';
+  @override
+  String get srvShare => 'Del';
+  @override
+  String srvShareTitle(String name) => 'Dele «$name»?';
+  @override
+  String get srvShareFolderBody =>
+      'Den blir der den er i biblioteket ditt, med alt i den. Deretter '
+      'inviterer du personer, hver til å lese eller skrive.';
+  @override
+  String get srvShareNoteBody =>
+      'Det blir der det er i biblioteket ditt, og bildene det viser, følger '
+      'med. Deretter inviterer du personer, hver til å lese eller skrive.';
+  @override
+  String get srvUnshare => 'Slutt å dele';
+  @override
+  String get srvUnshareAbout =>
+      'Alle andre mister tilgangen; det de allerede har på enhetene sine, '
+      'blir der. I biblioteket ditt endres ingenting.';
+  @override
+  String get srvPage => 'Serverens side';
+  @override
+  String get srvPageAbout =>
+      'Serverens status, statistikk og innstillinger, i nettleseren';
+  @override
+  String get srvLiveTitle => 'Skriv sammen direkte';
+  @override
+  String get srvLiveAbout =>
+      'Når et notat er åpent to steder, ser hver av dere den andres bokstaver '
+      'og markør';
+  @override
+  String srvLiveWith(String names) => 'Her nå: $names';
+  @override
+  String get srvReadOnly => 'Du kan lese dette notatet, ikke endre det';
+  @override
+  String get srvPlainTitle => 'Lesbar kopi på serveren';
+  @override
+  String get srvPlainAbout =>
+      'Serveren skriver også filene i en mappe, til å åpne og '
+      'sikkerhetskopiere. Den som driver serveren, kan lese dem.';
+  @override
+  String get srvPlainOff =>
+      'Mappen slettes fra serveren, og biblioteket får en ny nøkkel.';
+  @override
+  String get srvVersions => 'På serveren';
+  @override
+  String get srvVersionsAbout => 'Versjoner fra alle enheter';
+  @override
+  String get srvDeleted => 'Slettet på serveren';
+  @override
+  String get srvDeletedAbout =>
+      'Filer slettet fra en hvilken som helst enhet, til å hente tilbake';
+  @override
+  String srvRestored(String path) => 'Gjenopprettet: $path';
+  @override
+  String get srvEraseBody =>
+      'Filen og alle versjonene av den slettes fra serveren, og ingen kan '
+      'hente dem tilbake.';
+  @override
+  String get srvNothing => 'Ingenting her';
+  @override
+  String get srvErrorOffline => 'Serveren svarer ikke.';
+  @override
+  String get srvErrorNoAccount =>
+      'Serveren kjenner ikke denne enheten, eller ikke lenger.';
+  @override
+  String get srvErrorLinkGone =>
+      'Denne lenken er allerede brukt, eller for gammel. Be om en ny.';
+  @override
+  String get srvErrorWrongCode =>
+      'Denne koden er ikke gyldig, eller ikke lenger.';
+  @override
+  String get srvErrorWrongRecovery =>
+      'Dette er ikke en gjenopprettingskode for denne serveren.';
+  @override
+  String get srvErrorAlreadySetUp => 'Denne serveren har allerede en eier.';
+  @override
+  String get srvErrorAlreadyIn => 'Du er allerede med.';
+  @override
+  String get srvErrorLastOwner =>
+      'Det må være minst én eier. Gjør først noen andre til eier.';
+  @override
+  String get srvErrorCreating =>
+      'På denne serveren kan bare eieren legge til biblioteker. Be om en '
+      'invitasjon.';
+  @override
+  String get srvErrorFull => 'Biblioteket har ikke mer plass på serveren.';
+  @override
+  String get srvErrorSharedAlready =>
+      'Noe i det er allerede delt. Slutt å dele det først.';
+  @override
+  String get srvErrorRights => 'Det kan du ikke gjøre her.';
+  @override
+  String get srvErrorVersion =>
+      'Versjonene av appen og serveren er for langt fra hverandre. Oppdater '
+      'den eldste.';
+  @override
+  String get srvErrorNotAServer =>
+      'Det er ingen Niman-server på denne adressen.';
+  @override
+  String srvErrorOther(String why) => 'Det gikk ikke: $why';
+  @override
+  String get sealTitle => 'Kryptering på denne enheten';
+  @override
+  String get sealAbout =>
+      'Filene i dette biblioteket er kryptert på denne enheten, og bare Niman '
+      'åpner dem, med et passord.';
+  @override
+  String get sealAboutOthers =>
+      'Andre programmer kan ikke lenger åpne dem her, og navnene på filer og '
+      'mapper kan fortsatt leses. De andre enhetene dine og serveren endres '
+      'ikke.';
+  @override
+  String get sealAboutForget =>
+      'Uten passordet kan ingen åpne disse filene igjen. Skriv det ned.';
+  @override
+  String get sealAboutLess =>
+      'Widgeter viser ingenting fra dette biblioteket, og påminnelser sier '
+      'ikke hva de gjelder.';
+  @override
+  String get sealAgain => 'Passordet en gang til';
+  @override
+  String get sealDiffer => 'De to passordene er ikke like.';
+  @override
+  String get sealShort => 'Bruk minst 8 tegn.';
+  @override
+  String get sealWrong => 'Dette er ikke passordet.';
+  @override
+  String get sealKeep => 'Åpne uten å spørre på denne enheten';
+  @override
+  String get sealKeepAbout =>
+      'Systemet tar vare på nøkkelen. Den som kan bruke denne enheten, kan '
+      'åpne biblioteket.';
+  @override
+  String get sealStart => 'Krypter biblioteket';
+  @override
+  String get sealWorking => 'Krypterer filene';
+  @override
+  String get sealOpening => 'Fjerner krypteringen';
+  @override
+  String get sealWait =>
+      'La Niman være åpen. Hvis det avbrytes, går ingenting tapt: Det '
+      'fortsetter neste gang biblioteket åpnes.';
+  @override
+  String sealProgress(String done, String all) => '$done av $all filer';
+  @override
+  String get sealDone => 'Biblioteket er kryptert.';
+  @override
+  String get sealUndone => 'Biblioteket er ikke lenger kryptert.';
+  @override
+  String sealLeft(String files) =>
+      'Disse filene kunne ikke endres og er som de var: $files';
+  @override
+  String sealAsk(String name) => '«$name» er kryptert';
+  @override
+  String get sealOthers => 'Andre biblioteker';
+  @override
+  String get sealLock => 'Lås nå';
+  @override
+  String get sealLockAbout =>
+      'Lukker biblioteket, og spør om passordet neste gang';
+  @override
+  String get sealChange => 'Bytt passord';
+  @override
+  String get sealNew => 'Nytt passord';
+  @override
+  String get sealChanged => 'Passordet er byttet.';
+  @override
+  String get sealStop => 'Fjern krypteringen';
+  @override
+  String get sealStopAbout =>
+      'Den som kan bruke denne enheten, kan lese filene igjen.';
+  @override
+  String get sealReminder => 'En påminnelse';
+  @override
+  String get sealReminderAbout => 'Åpne Niman for å lese den.';
+  @override
+  String get sealCopied =>
+      'Dette er en lesbar kopi: Det du endrer i den, kommer ikke tilbake til '
+      'biblioteket.';
+  // End of the sync server.
 }

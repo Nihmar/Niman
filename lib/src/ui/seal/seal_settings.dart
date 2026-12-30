@@ -189,7 +189,7 @@ final class _SealSettingsState extends ConsumerState<SealSettings> {
         const SizedBox(height: 16),
         if (!_sealed)
           for (final (key, field, label) in [
-            ('seal-password', _password, AppStrings.sealPassword),
+            ('seal-password', _password, AppStrings.syncPasswordLabel),
             ('seal-again', _again, AppStrings.sealAgain),
           ])
             Padding(
@@ -324,7 +324,7 @@ final class _PasswordDialogState extends State<_PasswordDialog> {
         children: [
           if (widget.body case final body?) Text(body),
           for (final (key, field, label) in [
-            ('seal-dialog-password', _password, AppStrings.sealPassword),
+            ('seal-dialog-password', _password, AppStrings.syncPasswordLabel),
             if (widget.fresh) ...[
               ('seal-dialog-new', _next, AppStrings.sealNew),
               ('seal-dialog-again', _again, AppStrings.sealAgain),

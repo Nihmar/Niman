@@ -19,8 +19,8 @@ const String sealingSuffix = '.sealing';
 /// key under the password. Never shown, and never synced.
 const String sealMarker = '.niman-sealed.json';
 
-/// A folder whose files are encrypted, and with what key: an unlocked library, or a
-/// folder of the app's with something of one.
+/// A folder whose files are encrypted, and with what key: an unlocked
+/// library, or a folder of the app's with something of one.
 typedef SealedRoot = ({String path, Uint8List key});
 
 /// The app's files as they are where nothing is encrypted.

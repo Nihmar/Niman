@@ -8895,4 +8895,319 @@ final class HindiStrings extends Strings {
   @override
   String get renameRulesEmpty =>
       'कोई नियम नहीं: एक नुस्खा चुनें या नियम जोड़ें।';
+
+  // The sync server and the encryption on the device.
+  @override
+  String get srvBackend => 'Niman सर्वर';
+  @override
+  String get srvPreview =>
+      'Niman सर्वर नया है: यह काम करता है, पर अभी परखा जा रहा है। आपकी '
+      'फ़ाइलें हमेशा की तरह हर डिवाइस पर रहती हैं; उनका बैकअप रखें।';
+  @override
+  String get srvAddress => 'पता या लिंक';
+  @override
+  String get srvAddressAbout =>
+      'आपके अपने सर्वर का पता, या आपको मिला कोई लिंक: निमंत्रण, या आपके किसी '
+      'दूसरे डिवाइस पर बनाया गया लिंक।';
+  @override
+  String get srvContinue => 'जारी रखें';
+  @override
+  String get srvSetupAbout =>
+      'यह सर्वर नया है। शुरू होते समय इसने एक सेटअप कोड दिखाया था: जो उसे '
+      'दर्ज करता है, वही सर्वर का मालिक होता है।';
+  @override
+  String get srvSetupCode => 'सेटअप कोड';
+  @override
+  String get srvYourName => 'आपका नाम, जैसा दूसरों को दिखेगा';
+  @override
+  String get srvRecoverAbout =>
+      'यह सर्वर पहले से उपयोग में है। इस डिवाइस से आने के लिए अपने किसी दूसरे '
+      'डिवाइस पर लिंक बनाएँ (सिंक, “आपके डिवाइस”, “डिवाइस जोड़ें”) या यहाँ '
+      'अपना रिकवरी कोड दर्ज करें।';
+  @override
+  String srvInvited(String from, String title) =>
+      '$from आपके साथ “$title” साझा कर रहे हैं';
+  @override
+  String get srvJoinMerges =>
+      'इस लाइब्रेरी में जो है और सर्वर पर जो है, वे एक हो जाते हैं। कुछ भी '
+      'हटाया नहीं जाता: जहाँ फ़ाइल अलग हो, वहाँ आप चुनते हैं।';
+  @override
+  String get srvChooseLibrary => 'कौन-सी लाइब्रेरी';
+  @override
+  String get srvNewLibrary => 'यह लाइब्रेरी, सर्वर पर नई';
+  @override
+  String srvCopiedLibrary(String path) =>
+      'लाइब्रेरी जैसी थी, उसकी प्रति: $path';
+  @override
+  String get srvRecoveryTitle => 'रिकवरी कोड';
+  @override
+  String get srvRecoveryBody =>
+      'आपके नोट एन्क्रिप्टेड हैं और सर्वर उन्हें खोल नहीं सकता। अगर आप अपने '
+      'सभी डिवाइस खो दें, तो वापस आने का यही एक रास्ता है। इसे काग़ज़ पर '
+      'लिखें; जिसके पास यह हो, वह सब कुछ पढ़ सकता है।';
+  @override
+  String get srvRecoveryKept => 'मैंने इसे लिख लिया है';
+  @override
+  String get srvRecoveryAbout =>
+      'सभी डिवाइस खो जाने पर वापस आने का एकमात्र रास्ता';
+  @override
+  String get srvRecoveryMissing =>
+      'अभी लिखा नहीं गया: इसके बिना डिवाइस खोने का मतलब सर्वर पर मौजूद सब कुछ '
+      'खोना है';
+  @override
+  String get srvLinkQr => 'QR कोड के रूप में लिंक';
+  @override
+  String get srvRoleOwner => 'मालिक';
+  @override
+  String get srvRoleOwnerAbout =>
+      'पढ़ते, लिखते और तय करते हैं कि और कौन शामिल है';
+  @override
+  String get srvRoleEditor => 'लिख सकते हैं';
+  @override
+  String get srvRoleEditorAbout => 'सब कुछ पढ़ते और बदलते हैं';
+  @override
+  String get srvRoleReader => 'पढ़ सकते हैं';
+  @override
+  String get srvRoleReaderAbout => 'पढ़ते हैं, कुछ बदल नहीं सकते';
+  @override
+  String get srvPeople => 'लोग';
+  @override
+  String srvYou(String name) => '$name (आप)';
+  @override
+  String get srvThroughLibrary => 'लाइब्रेरी से';
+  @override
+  String get srvInvite => 'किसी को बुलाएँ';
+  @override
+  String get srvInviteAbout => 'एक व्यक्ति के लिए लिंक, तीन दिन तक मान्य';
+  @override
+  String get srvInviteRole => 'वे क्या कर सकते हैं?';
+  @override
+  String srvInviteTitle(String title) => '“$title” का निमंत्रण';
+  @override
+  String get srvInviteBody =>
+      'यह लिंक एक ही व्यक्ति को भेजें: यह तीन दिन के भीतर एक बार काम करता है। '
+      'इसे Niman में सिंक, Niman सर्वर में चिपकाया जाता है।';
+  @override
+  String get srvChangeRole => 'वे क्या कर सकते हैं, यह बदलें';
+  @override
+  String srvRemovePersonTitle(String name) => '$name को हटाएँ?';
+  @override
+  String get srvRemovePersonBody =>
+      'अब से उन्हें कुछ नया नहीं मिलेगा। उनके डिवाइसों पर जो पहले से है, वह '
+      'वहीं रहेगा।';
+  @override
+  String get srvLeave => 'यह लाइब्रेरी छोड़ें';
+  @override
+  String get srvLeaveAbout =>
+      'यह इस डिवाइस से सिंक होना बंद कर देती है। यहाँ की आपकी फ़ाइलें बनी '
+      'रहती हैं।';
+  @override
+  String get srvDevices => 'आपके डिवाइस';
+  @override
+  String get srvDevicesAbout => 'एक और जोड़ें, या खोया हुआ हटाएँ';
+  @override
+  String get srvThisDevice => 'यह डिवाइस';
+  @override
+  String get srvUnnamedDevice => 'बिना नाम का डिवाइस';
+  @override
+  String srvSeen(String when) => 'पिछली बार यहाँ: $when';
+  @override
+  String get srvAddDevice => 'डिवाइस जोड़ें';
+  @override
+  String get srvAddDeviceAbout =>
+      'आपके किसी दूसरे डिवाइस के लिए लिंक, आधे घंटे तक मान्य';
+  @override
+  String get srvAddDeviceBody =>
+      'दूसरे डिवाइस पर Niman में सिंक, Niman सर्वर खोलें और यह लिंक चिपकाएँ, '
+      'या कैमरा इस पर रखें। यह सर्वर पर आपकी हर चीज़ तक पहुँच देता है: इसे '
+      'किसी को न भेजें।';
+  @override
+  String get srvRemoveDevice => 'यह डिवाइस हटाएँ';
+  @override
+  String get srvRemoveDeviceBody =>
+      'यह अब सिंक नहीं कर सकेगा, और आपकी कुंजियाँ बदल दी जाएँगी। आपको नया '
+      'रिकवरी कोड मिलेगा: पुराना काम नहीं करेगा।';
+  @override
+  String get srvConnected => 'जुड़ा हुआ';
+  @override
+  String get srvNotConnected => 'जुड़ा नहीं';
+  @override
+  String get srvSharedFolder => 'साझा फ़ोल्डर';
+  @override
+  String get srvSharedNote => 'साझा नोट';
+  @override
+  String get srvShareAction => 'साझा करें…';
+  @override
+  String get srvShare => 'साझा करें';
+  @override
+  String srvShareTitle(String name) => '“$name” साझा करें?';
+  @override
+  String get srvShareFolderBody =>
+      'यह अपनी सारी सामग्री के साथ आपकी लाइब्रेरी में जहाँ है वहीं रहता है। '
+      'फिर आप लोगों को बुलाते हैं, हर एक को पढ़ने या लिखने के लिए।';
+  @override
+  String get srvShareNoteBody =>
+      'यह आपकी लाइब्रेरी में जहाँ है वहीं रहता है, और इसमें दिखने वाले चित्र '
+      'भी साथ जाते हैं। फिर आप लोगों को बुलाते हैं, हर एक को पढ़ने या लिखने '
+      'के लिए।';
+  @override
+  String get srvUnshare => 'साझा करना बंद करें';
+  @override
+  String get srvUnshareAbout =>
+      'बाकी सबकी पहुँच समाप्त हो जाती है; उनके डिवाइसों पर जो पहले से है, वह '
+      'वहीं रहता है। आपकी लाइब्रेरी में कुछ नहीं बदलता।';
+  @override
+  String get srvPage => 'सर्वर का पेज';
+  @override
+  String get srvPageAbout => 'सर्वर की स्थिति, आँकड़े और सेटिंग, ब्राउज़र में';
+  @override
+  String get srvLiveTitle => 'साथ में लाइव लिखें';
+  @override
+  String get srvLiveAbout =>
+      'जब कोई नोट दो जगह खुला हो, तो हर कोई दूसरे के अक्षर और कर्सर देखता है';
+  @override
+  String srvLiveWith(String names) => 'अभी यहाँ: $names';
+  @override
+  String get srvReadOnly => 'आप यह नोट पढ़ सकते हैं, बदल नहीं सकते';
+  @override
+  String get srvPlainTitle => 'सर्वर पर पढ़ने योग्य प्रति';
+  @override
+  String get srvPlainAbout =>
+      'सर्वर फ़ाइलों को एक फ़ोल्डर में भी लिखता है, ताकि उन्हें खोला और बैकअप '
+      'किया जा सके। जो सर्वर चलाता है, वह उन्हें पढ़ सकता है।';
+  @override
+  String get srvPlainOff =>
+      'फ़ोल्डर सर्वर से हटा दिया जाता है, और लाइब्रेरी को नई कुंजी मिलती है।';
+  @override
+  String get srvVersions => 'सर्वर पर';
+  @override
+  String get srvVersionsAbout => 'हर डिवाइस के संस्करण';
+  @override
+  String get srvDeleted => 'सर्वर पर हटाई गई';
+  @override
+  String get srvDeletedAbout =>
+      'किसी भी डिवाइस से हटाई गई फ़ाइलें, जो वापस ली जा सकती हैं';
+  @override
+  String srvRestored(String path) => 'वापस लाया गया: $path';
+  @override
+  String get srvEraseBody =>
+      'फ़ाइल और उसके सभी संस्करण सर्वर से हटा दिए जाते हैं, और कोई उन्हें '
+      'वापस नहीं ला सकता।';
+  @override
+  String get srvNothing => 'यहाँ कुछ नहीं है';
+  @override
+  String get srvErrorOffline => 'सर्वर जवाब नहीं दे रहा।';
+  @override
+  String get srvErrorNoAccount =>
+      'सर्वर इस डिवाइस को नहीं जानता, या अब नहीं जानता।';
+  @override
+  String get srvErrorLinkGone =>
+      'यह लिंक पहले ही उपयोग हो चुका है, या बहुत पुराना है। दूसरा माँगें।';
+  @override
+  String get srvErrorWrongCode => 'यह कोड मान्य नहीं है, या अब नहीं रहा।';
+  @override
+  String get srvErrorWrongRecovery => 'यह इस सर्वर का रिकवरी कोड नहीं है।';
+  @override
+  String get srvErrorAlreadySetUp => 'इस सर्वर का मालिक पहले से है।';
+  @override
+  String get srvErrorAlreadyIn => 'आप पहले से शामिल हैं।';
+  @override
+  String get srvErrorLastOwner =>
+      'कम से कम एक मालिक होना चाहिए। पहले किसी और को मालिक बनाएँ।';
+  @override
+  String get srvErrorCreating =>
+      'इस सर्वर पर केवल मालिक लाइब्रेरी जोड़ सकता है। निमंत्रण माँगें।';
+  @override
+  String get srvErrorFull => 'सर्वर पर लाइब्रेरी के लिए जगह नहीं बची।';
+  @override
+  String get srvErrorSharedAlready =>
+      'इसके अंदर कुछ पहले से साझा है। पहले उसे साझा करना बंद करें।';
+  @override
+  String get srvErrorRights => 'आप यहाँ यह नहीं कर सकते।';
+  @override
+  String get srvErrorVersion =>
+      'ऐप और सर्वर के संस्करण बहुत अलग हैं। पुराने को अपडेट करें।';
+  @override
+  String get srvErrorNotAServer => 'इस पते पर कोई Niman सर्वर नहीं है।';
+  @override
+  String srvErrorOther(String why) => 'यह नहीं हो सका: $why';
+  @override
+  String get sealTitle => 'इस डिवाइस पर एन्क्रिप्शन';
+  @override
+  String get sealAbout =>
+      'इस लाइब्रेरी की फ़ाइलें इस डिवाइस पर एन्क्रिप्टेड हैं, और केवल Niman '
+      'उन्हें पासवर्ड से खोलता है।';
+  @override
+  String get sealAboutOthers =>
+      'दूसरे प्रोग्राम उन्हें यहाँ अब नहीं खोल सकते, और फ़ाइलों व फ़ोल्डरों '
+      'के नाम अब भी पढ़े जा सकते हैं। आपके दूसरे डिवाइस और सर्वर नहीं बदलते।';
+  @override
+  String get sealAboutForget =>
+      'पासवर्ड के बिना कोई भी ये फ़ाइलें दोबारा नहीं खोल सकता। इसे लिख लें।';
+  @override
+  String get sealAboutLess =>
+      'विजेट इस लाइब्रेरी का कुछ नहीं दिखाते, और रिमाइंडर यह नहीं बताते कि वे '
+      'किस बारे में हैं।';
+  @override
+  String get sealAgain => 'पासवर्ड फिर से';
+  @override
+  String get sealDiffer => 'दोनों पासवर्ड एक जैसे नहीं हैं।';
+  @override
+  String get sealShort => 'कम से कम 8 अक्षर रखें।';
+  @override
+  String get sealWrong => 'यह पासवर्ड सही नहीं है।';
+  @override
+  String get sealKeep => 'इस डिवाइस पर बिना पूछे खोलें';
+  @override
+  String get sealKeepAbout =>
+      'कुंजी सिस्टम रखता है। जो इस डिवाइस का उपयोग कर सकता है, वह लाइब्रेरी '
+      'खोल सकता है।';
+  @override
+  String get sealStart => 'लाइब्रेरी एन्क्रिप्ट करें';
+  @override
+  String get sealWorking => 'फ़ाइलें एन्क्रिप्ट हो रही हैं';
+  @override
+  String get sealOpening => 'एन्क्रिप्शन हटाया जा रहा है';
+  @override
+  String get sealWait =>
+      'Niman को खुला रखें। अगर यह रुक जाए, तो कुछ नहीं खोता: लाइब्रेरी अगली '
+      'बार खुलने पर यह जारी रहता है।';
+  @override
+  String sealProgress(String done, String all) => '$all में से $done फ़ाइलें';
+  @override
+  String get sealDone => 'लाइब्रेरी एन्क्रिप्टेड है।';
+  @override
+  String get sealUndone => 'लाइब्रेरी अब एन्क्रिप्टेड नहीं है।';
+  @override
+  String sealLeft(String files) =>
+      'ये फ़ाइलें बदली नहीं जा सकीं और जैसी थीं वैसी ही हैं: $files';
+  @override
+  String sealAsk(String name) => '“$name” एन्क्रिप्टेड है';
+  @override
+  String get sealOthers => 'दूसरी लाइब्रेरियाँ';
+  @override
+  String get sealLock => 'अभी लॉक करें';
+  @override
+  String get sealLockAbout =>
+      'लाइब्रेरी बंद करता है, और अगली बार पासवर्ड पूछता है';
+  @override
+  String get sealChange => 'पासवर्ड बदलें';
+  @override
+  String get sealNew => 'नया पासवर्ड';
+  @override
+  String get sealChanged => 'पासवर्ड बदल दिया गया।';
+  @override
+  String get sealStop => 'एन्क्रिप्शन हटाएँ';
+  @override
+  String get sealStopAbout =>
+      'जो इस डिवाइस का उपयोग कर सकता है, वह फ़ाइलें फिर से पढ़ सकता है।';
+  @override
+  String get sealReminder => 'एक रिमाइंडर';
+  @override
+  String get sealReminderAbout => 'इसे पढ़ने के लिए Niman खोलें।';
+  @override
+  String get sealCopied =>
+      'यह पढ़ने योग्य प्रति है: इसमें किया गया बदलाव लाइब्रेरी में वापस नहीं '
+      'आता।';
+  // End of the sync server.
 }

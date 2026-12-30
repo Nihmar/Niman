@@ -23,7 +23,7 @@ final class ServerDevicesPage extends StatelessWidget {
   ) async {
     final yes = await confirmServerChange(
       context,
-      title: AppStrings.srvRemoveDeviceTitle(_name(device)),
+      title: AppStrings.srvRemovePersonTitle(_name(device)),
       body: AppStrings.srvRemoveDeviceBody,
       action: AppStrings.srvRemoveDevice,
     );

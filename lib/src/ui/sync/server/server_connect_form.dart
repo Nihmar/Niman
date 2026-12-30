@@ -268,7 +268,7 @@ final class _ServerConnectFormState extends State<ServerConnectForm> {
                         _code.clear();
                         _step = _Step.address;
                       }),
-                child: Text(AppStrings.srvBack),
+                child: Text(AppStrings.welcomeBack),
               ),
             ),
             const SizedBox(width: 12),
