@@ -24,7 +24,6 @@ import '../fakes/fake_webdav_server.dart';
 void main() {
   late FakeWebDavServer server;
   late Directory root;
-  late Directory dbDir;
   late IndexDatabase index;
   late AppDatabase app;
   late NoteOps ops;
@@ -55,8 +54,10 @@ void main() {
   setUp(() async {
     server = await FakeWebDavServer.start();
     root = await Directory.current.createTemp('niman_svc_');
-    dbDir = await Directory.current.createTemp('niman_svc_db_');
-    index = IndexDatabase(NativeDatabase(File(p.join(dbDir.path, 'i.db'))));
+    // In memory: on a file, a write waits for the disk on this isolate, which
+    // the app never does, and on a loaded machine one of them outlasted the
+    // client's timeout: the run was told offline, and backed off.
+    index = IndexDatabase(NativeDatabase.memory());
     app = AppDatabase(NativeDatabase.memory());
     path = p.normalize(root.path);
     ops = NoteOps(
@@ -104,7 +105,6 @@ void main() {
     await index.close();
     await app.close();
     await root.delete(recursive: true);
-    await dbDir.delete(recursive: true);
     await server.close();
   });
 
