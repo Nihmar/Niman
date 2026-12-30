@@ -20,10 +20,11 @@ final class EpubOwnLook extends ChangeNotifier {
   /// Where the choices are kept.
   final EpubBookLooks store;
 
-  static final Map<String, EpubOwnLook> _open = {};
+  /// By book: one can be open in two panes, and looks the same in both.
+  static final Map<String, List<EpubOwnLook>> _open = {};
 
   /// The look of the book [key], while a pane has it open.
-  static EpubOwnLook? of(String key) => _open[key];
+  static EpubOwnLook? of(String key) => _open[key]?.last;
 
   String? _key;
   EpubBookChoice _choice = const EpubBookChoice();
@@ -54,7 +55,7 @@ final class EpubOwnLook extends ChangeNotifier {
     _close();
     _key = key;
     if (key == null) return _show(const EpubBookChoice());
-    _open[key] = this;
+    (_open[key] ??= []).add(this);
     final choice = await store.read(key);
     if (_key == key) _show(choice);
   }
@@ -70,7 +71,9 @@ final class EpubOwnLook extends ChangeNotifier {
   void _set(EpubBookChoice choice, {required bool kept}) {
     final key = _key;
     if (key == null) return;
-    _show(choice);
+    for (final look in _open[key]!) {
+      look._show(choice);
+    }
     if (kept) unawaited(store.write(key, choice));
   }
 
@@ -81,7 +84,8 @@ final class EpubOwnLook extends ChangeNotifier {
   }
 
   void _close() {
-    if (identical(_open[_key], this)) _open.remove(_key);
+    final open = _open[_key];
+    if (open != null && open.remove(this) && open.isEmpty) _open.remove(_key);
     _key = null;
   }
 

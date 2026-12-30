@@ -329,7 +329,14 @@ void main() {
     expect(kept, hasLength(1));
     final shared = EpubLooks.look.textScale;
     expect(shared, greaterThan(1));
+    // The same book in a second pane.
+    final other = EpubOwnLook(store: own.store);
+    await tester.runAsync(() => other.open('/library/one.epub'));
     own.change(own.look, own.look.copyWith(textScale: 2));
+    expect(other.look.textScale, 2);
+    expect(EpubOwnLook.of('/library/one.epub'), other);
+    other.dispose();
+    expect(EpubOwnLook.of('/library/one.epub'), own);
     zoom.zoom(-1);
     expect(own.look.textScale, lessThan(2));
     expect(kept, hasLength(1));
