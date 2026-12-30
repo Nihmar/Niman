@@ -144,7 +144,7 @@ func (a *Admin) signedIn(r *http.Request) bool {
 
 func (a *Admin) login(w http.ResponseWriter, r *http.Request) (any, error) {
 	if !a.server.guess.allow(address(r)) {
-		return nil, fail(429, "slow-down")
+		return nil, errSlowDown
 	}
 	in, err := read[struct{ Code string }](r)
 	if err != nil {

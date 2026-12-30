@@ -854,3 +854,32 @@ func TestHealth(t *testing.T) {
 		t.Error("a server that is not there is well")
 	}
 }
+
+func TestTooMany(t *testing.T) {
+	r := newRig(t)
+	p := r.owner()
+	for range maxPeers + 3 {
+		p.live().hear("hello")
+	}
+	for wait := 0; ; wait++ {
+		r.server.hub.mu.Lock()
+		n := len(r.server.hub.peers)
+		r.server.hub.mu.Unlock()
+		if n == maxPeers {
+			break
+		}
+		if wait == 1000 {
+			t.Fatalf("%d connections of one device", n)
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	r.server.busy.max = 1
+	r.server.busy.tries = map[string]int{}
+	r.ok(p.call("GET", "/v1/me", nil))
+	r.want(p.call("GET", "/v1/me", nil), 429, "slow-down")
+	r.server.strangers.max = 1
+	r.server.strangers.tries = map[string]int{}
+	r.want(r.call("nobody", "GET", "/v1/me", nil), 401, "unauthorized")
+	r.want(r.call("nobody", "GET", "/v1/me", nil), 429, "slow-down")
+	r.want(r.call("", "GET", "/v1/info", nil), 429, "slow-down")
+}

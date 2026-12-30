@@ -27,21 +27,27 @@ const (
 
 // Server answers the requests.
 type Server struct {
-	store  *Store
-	hub    *Hub
-	plain  *Plain
-	admin  *Admin
-	guess  *limiter
-	log    *slog.Logger
-	start  time.Time
-	backup func(context.Context, string) error
+	store *Store
+	hub   *Hub
+	plain *Plain
+	admin *Admin
+	guess *limiter
+	// strangers and busy keep one address without a login, and one device, from
+	// taking the server for themselves.
+	strangers, busy *limiter
+	log             *slog.Logger
+	start           time.Time
+	backup          func(context.Context, string) error
 	// secure is how it is reached: "domain", "certificate", or "" for http.
 	secure string
 }
 
 func newServer(store *Store, log *slog.Logger) *Server {
 	s := &Server{store: store, log: log, start: time.Now(),
-		guess: newLimiter(20, time.Minute)}
+		guess:     newLimiter(20, time.Minute),
+		strangers: newLimiter(600, time.Minute),
+		// Far over what the first sync of a large library asks for.
+		busy: newLimiter(60_000, time.Minute)}
 	s.hub = newHub(s)
 	s.plain = newPlain(store, log)
 	s.admin = newAdmin(s)
@@ -71,6 +77,7 @@ var (
 	errForbidden = fail(403, "forbidden")
 	errNotFound  = fail(404, "not-found")
 	errBad       = fail(400, "bad-request")
+	errSlowDown  = fail(429, "slow-down")
 )
 
 func (s *Server) handler() http.Handler {
@@ -84,7 +91,7 @@ func (s *Server) handler() http.Handler {
 	guarded := func(pattern string, f func(*http.Request) (any, error)) {
 		open(pattern, func(r *http.Request) (any, error) {
 			if !s.guess.allow(address(r)) {
-				return nil, fail(429, "slow-down")
+				return nil, errSlowDown
 			}
 			return f(r)
 		})
@@ -108,12 +115,21 @@ func (s *Server) handler() http.Handler {
 		})
 	}
 
-	open("GET /v1/info", s.info)
+	stranger := func(pattern string, f func(*http.Request) (any, error)) {
+		open(pattern, func(r *http.Request) (any, error) {
+			if !s.strangers.allow(address(r)) {
+				return nil, errSlowDown
+			}
+			return f(r)
+		})
+	}
+
+	stranger("GET /v1/info", s.info)
 	guarded("POST /v1/setup", s.setup)
 	guarded("POST /v1/links/open", s.openLink)
 	guarded("POST /v1/links/use", s.useLink)
 	guarded("POST /v1/recover", s.recover)
-	open("GET /v1/challenge", s.challenge)
+	stranger("GET /v1/challenge", s.challenge)
 	auth("POST /v1/links", s.makeLink)
 	auth("GET /v1/me", s.me)
 	auth("POST /v1/me/identity", s.newIdentity)
@@ -225,10 +241,16 @@ func (s *Server) identify(r *http.Request) (caller, error) {
 		FROM devices d JOIN users u ON u.id = d.user WHERE d.token = ?`,
 		hashOf([]byte(token))).Scan(&c.device, &c.user, &blocked, &seen, &c.admin)
 	if errors.Is(err, sql.ErrNoRows) || blocked {
+		if !s.strangers.allow(address(r)) {
+			return caller{}, errSlowDown
+		}
 		return caller{}, errAuth
 	}
 	if err != nil {
 		return caller{}, err
+	}
+	if !s.busy.allow(c.device) {
+		return caller{}, errSlowDown
 	}
 	if now := s.store.now().Unix(); now-seen > 60 {
 		s.store.tx(r.Context(), func(tx *sql.Tx) error {

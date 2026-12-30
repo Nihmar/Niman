@@ -26,6 +26,9 @@ const (
 	roomLife  = 2 * time.Minute
 	maxRooms  = 64
 	peerQueue = 512
+	// maxPeers is how many connections a device keeps: the app makes one, and
+	// one whose network dropped may still be here for a while.
+	maxPeers = 8
 	// overlap is how far behind the last text a batch may still be based: a
 	// text carries the batches of that stretch with it.
 	overlap = 50
@@ -64,6 +67,7 @@ type peer struct {
 	out              chan message
 	cancel           context.CancelFunc
 	rooms            map[string]*room
+	since            time.Time
 }
 
 type room struct {
@@ -106,8 +110,9 @@ func (h *Hub) serve(w http.ResponseWriter, r *http.Request) {
 	conn.SetReadLimit(maxMessage)
 	ctx, cancel := context.WithCancel(r.Context())
 	defer cancel()
-	p := &peer{id: randomID(6), user: c.user, device: c.device, out: make(chan message, peerQueue), cancel: cancel, rooms: map[string]*room{}}
+	p := &peer{id: randomID(6), user: c.user, device: c.device, out: make(chan message, peerQueue), cancel: cancel, rooms: map[string]*room{}, since: time.Now()}
 	h.mu.Lock()
+	h.makeRoom(c.device)
 	h.peers[p] = true
 	h.mu.Unlock()
 	defer h.gone(p)
@@ -440,6 +445,24 @@ func (h *Hub) toMembers(space string, m message) {
 }
 
 // drop ends the connections that match.
+// makeRoom ends the oldest connection of a device that has as many as it may;
+// h.mu is held.
+func (h *Hub) makeRoom(device string) {
+	var oldest *peer
+	n := 0
+	for p := range h.peers {
+		if p.device != device {
+			continue
+		}
+		if n++; oldest == nil || p.since.Before(oldest.since) {
+			oldest = p
+		}
+	}
+	if n >= maxPeers {
+		oldest.cancel()
+	}
+}
+
 func (h *Hub) drop(match func(*peer) bool) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
