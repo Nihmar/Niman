@@ -554,6 +554,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Teksto dydis';
   @override
+  String get epubTwoPagesTitle => 'Du puslapiai plačiame ekrane';
+  @override
   String get epubHyphenateTitle => 'Žodžių kėlimas';
   @override
   String get epubHyphenateMissing => 'Šios knygos kalbai nėra';

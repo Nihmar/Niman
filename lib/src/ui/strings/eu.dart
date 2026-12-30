@@ -560,6 +560,8 @@ final class BasqueStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Testuaren tamaina';
   @override
+  String get epubTwoPagesTitle => 'Bi orri pantaila zabalean';
+  @override
   String get epubHyphenateTitle => 'Hitz-zatiketa';
   @override
   String get epubHyphenateMissing => 'Ez dago liburu honen hizkuntzarako';

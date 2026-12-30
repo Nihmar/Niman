@@ -92,29 +92,38 @@ void main() {
   }
 
   MarkdownReadViewState view(WidgetTester tester) =>
-      tester.state(find.byType(MarkdownReadView));
+      tester.state(find.byType(MarkdownReadView).first);
 
-  ReadPages pages(WidgetTester tester) =>
-      tester.widget<MarkdownReadView>(find.byType(MarkdownReadView)).pages!;
+  ReadPages pages(WidgetTester tester) => tester
+      .widget<MarkdownReadView>(find.byType(MarkdownReadView).first)
+      .pages!;
 
   /// The page on screen, on the screen.
-  Rect page(WidgetTester tester) {
-    final at = tester.getRect(find.byType(CustomScrollView));
-    final start = pages(tester).start!;
-    final height = pages(tester).endOf(start) - start;
+  Rect page(WidgetTester tester, Finder view) {
+    final at = tester.getRect(
+      find.descendant(of: view, matching: find.byType(CustomScrollView)),
+    );
+    final pages = tester.widget<MarkdownReadView>(view).pages!;
+    final start = pages.start!;
+    final height = pages.endOf(start) - start;
     expect(height, lessThanOrEqualTo(at.height + 0.01));
     return at.topLeft & Size(at.width, height);
   }
 
   /// The words, and the titles, wholly on the page; none is cut by its foot or
   /// its head.
-  List<String> words(WidgetTester tester) {
-    final shown = page(tester);
+  List<String> words(WidgetTester tester, {Finder? view}) {
+    final of = view ?? find.byType(MarkdownReadView);
+    final shown = page(tester, of);
     final found = <({double top, double left, String word})>[];
     for (final element
         in find
             .descendant(
-              of: find.byType(BlockView, skipOffstage: false),
+              of: find.descendant(
+                of: of,
+                matching: find.byType(BlockView, skipOffstage: false),
+                skipOffstage: false,
+              ),
               matching: find.byType(RichText, skipOffstage: false),
               skipOffstage: false,
             )
@@ -399,6 +408,70 @@ void main() {
     }
     expect(turns, greaterThan(1));
     expect(page, contains('n59.'));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  /// The words of the page [side] of two, 0 the left, on the screen.
+  List<String> side(WidgetTester tester, int side) {
+    final view = find.byType(MarkdownReadView).at(side);
+    final pages = tester.widget<MarkdownReadView>(view).pages!;
+    return pages.filled.value ? words(tester, view: view) : const [];
+  }
+
+  testWidgets('where there is room, two pages are side by side', (
+    tester,
+  ) async {
+    await pump(tester, size: const Size(1000, 600));
+    expect(find.byType(MarkdownReadView), findsNWidgets(2));
+    final forth = <String>[];
+    void read() =>
+        forth.add([...side(tester, 0), '|', ...side(tester, 1)].join(' '));
+    read();
+    while (await turn(tester)) {
+      read();
+    }
+    final numbers = [
+      for (final word in forth.join(' ').split(' '))
+        if (word.endsWith('.')) word,
+    ];
+    expect(numbers.length, greaterThan(2000));
+    expect(numbers, [for (var i = 1; i <= numbers.length; i++) '$i.']);
+    expect(pages(tester).atEnd, isTrue);
+
+    final last = forth.length;
+    read();
+    while (await turn(tester, forward: false)) {
+      read();
+    }
+    expect(forth.sublist(last).reversed, forth.sublist(0, last));
+
+    // The keys of the page on the right turn both.
+    await tester.tapAt(const Offset(700, 300), kind: PointerDeviceKind.mouse);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+    await tester.pumpAndSettle();
+    forth.clear();
+    read();
+    expect(side(tester, 0).first, isNot('Chapter'));
+    await tester.sendKeyEvent(LogicalKeyboardKey.home);
+    await tester.pumpAndSettle();
+    expect(side(tester, 0).first, 'Chapter');
+
+    // Asked for one, or with no room for two, there is one.
+    tester.view.physicalSize = const Size(800, 600);
+    await tester.pumpAndSettle();
+    expect(find.byType(MarkdownReadView), findsOneWidget);
+    tester.view.physicalSize = const Size(1000, 600);
+    EpubLooks.apply(
+      EpubLooks.look.copyWith(
+        spacing: EpubLooks.look.spacing.withToggle(
+          EpubToggle.twoPages,
+          on: false,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(MarkdownReadView), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

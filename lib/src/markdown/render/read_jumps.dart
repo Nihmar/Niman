@@ -214,7 +214,7 @@ final class ReadJumps {
     }
     final from = scroll.offset - top();
     final to = switch (pages?.call()) {
-      final pages? => pages.endOf(from),
+      final pages? => pages.shownTo(from),
       null => from + scroll.position.viewportDimension,
     };
     if (to <= _landing) return null;

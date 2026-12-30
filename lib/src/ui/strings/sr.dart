@@ -556,6 +556,8 @@ final class SerbianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Величина текста';
   @override
+  String get epubTwoPagesTitle => 'Две странице на широком екрану';
+  @override
   String get epubHyphenateTitle => 'Растављање речи';
   @override
   String get epubHyphenateMissing => 'Нема за језик ове књиге';

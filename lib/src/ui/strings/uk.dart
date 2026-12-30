@@ -556,6 +556,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Розмір тексту';
   @override
+  String get epubTwoPagesTitle => 'Дві сторінки на широкому екрані';
+  @override
   String get epubHyphenateTitle => 'Перенесення слів';
   @override
   String get epubHyphenateMissing => 'Немає для мови цієї книги';

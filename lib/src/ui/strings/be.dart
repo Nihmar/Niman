@@ -553,6 +553,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Памер тэксту';
   @override
+  String get epubTwoPagesTitle => 'Дзве старонкі на шырокім экране';
+  @override
   String get epubHyphenateTitle => 'Перанос слоў';
   @override
   String get epubHyphenateMissing => 'Няма для мовы гэтай кнігі';

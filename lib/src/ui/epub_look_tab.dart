@@ -19,7 +19,10 @@ enum EpubLookTab {
   ),
 
   /// The room around the text.
-  page([EpubMeasure.margin, EpubMeasure.column], [EpubToggle.pages]),
+  page(
+    [EpubMeasure.margin, EpubMeasure.column],
+    [EpubToggle.pages, EpubToggle.twoPages],
+  ),
 
   /// The colours, and what the book's own line shows.
   theme([], []);

@@ -2,7 +2,7 @@
 /// its sides, the wheel and the keys, and the page sliding away.
 ///
 /// The book under it is the read view it always is, moved to where the next
-/// page starts (`ReadPages`): what slides away is a picture of the page left,
+/// page starts ([ReadPages]): what slides away is a picture of the page left,
 /// and the new page is already there under it.
 library;
 
@@ -16,6 +16,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_spacing.dart';
+import 'package:niman/src/markdown/render/read_pages.dart';
 import 'package:niman/src/ui/comic_paged_view.dart' show comicTurnDuration;
 import 'package:niman/src/ui/comic_zoom.dart' show comicTurnDistance;
 
@@ -24,8 +25,11 @@ typedef EpubTurn = bool Function({required bool forward});
 
 /// What the book drawn hands a page's hand: a tap on its text, a key that
 /// turns the page, and what goes around its text to hear a finger
-/// (`MarkdownReadView.pageHand`).
+/// (`MarkdownReadView.pageHand`); with the pages it is turned in, and whether
+/// it is the page facing the one that is turned.
 typedef EpubPageHand = ({
+  ReadPages? pages,
+  bool facing,
   VoidCallback tap,
   EpubTurn? turn,
   Widget Function(Widget text)? around,
@@ -36,7 +40,7 @@ final class EpubPagedView extends StatefulWidget {
   /// Shows what [builder] draws of the book.
   const new({
     required this.turn,
-    required this.takeBack,
+    required this.pages,
     required this.onTurned,
     required this.onCenterTap,
     required this.builder,
@@ -46,8 +50,8 @@ final class EpubPagedView extends StatefulWidget {
   /// Turns the page of the book drawn.
   final EpubTurn turn;
 
-  /// Takes the last turn back.
-  final VoidCallback takeBack;
+  /// The pages turned.
+  final ReadPages pages;
 
   /// The reader turned a page.
   final VoidCallback onTurned;
@@ -57,6 +61,9 @@ final class EpubPagedView extends StatefulWidget {
 
   /// Draws the book in the hand given.
   final Widget Function(EpubPageHand hand) builder;
+
+  /// The room two pages side by side are shown from: two phones'.
+  static const double roomForTwo = 840;
 
   @override
   State<EpubPagedView> createState() => _EpubPagedViewState();
@@ -154,7 +161,7 @@ final class _EpubPagedViewState extends State<EpubPagedView>
     final left = _left;
     await _slide.animateTo(back ? 0 : 1, curve: Curves.easeOut);
     if (!mounted || left != _left) return;
-    if (back) widget.takeBack();
+    if (back) widget.pages.takeBack();
     setState(() {
       _leaving?.dispose();
       _leaving = null;
@@ -192,7 +199,7 @@ final class _EpubPagedViewState extends State<EpubPagedView>
     if (_leaving != null) {
       unawaited(_away(back: !turned));
     } else if (!turned) {
-      widget.takeBack();
+      widget.pages.takeBack();
     }
   }
 
@@ -267,91 +274,126 @@ final class _EpubPagedViewState extends State<EpubPagedView>
       context,
       constraints.maxHeight,
       EpubLooks.look.spacing.of(EpubMeasure.margin),
+      two:
+          constraints.maxWidth >= EpubPagedView.roomForTwo &&
+          EpubLooks.look.spacing.isOn(EpubToggle.twoPages),
     ),
   );
 
-  /// The page, [height] tall, with [margin] above and below its text.
-  Widget _drawPage(BuildContext context, double height, double margin) =>
-      Listener(
-        onPointerDown: (event) {
-          _pointers++;
-          _down = event.position;
-        },
-        onPointerUp: (_) => _pointers = math.max(0, _pointers - 1),
-        onPointerCancel: (_) => _pointers = math.max(0, _pointers - 1),
-        onPointerSignal: _signal,
-        child: RawGestureDetector(
-          behavior: HitTestBehavior.opaque,
-          gestures: {
-            TapGestureRecognizer:
-                GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
-                  TapGestureRecognizer.new,
-                  (tap) =>
-                      tap.onTapUp = (details) =>
-                          _tapped(details.globalPosition),
+  /// The book, and with [two] the page after it on its right.
+  Widget _pages({required bool two}) {
+    final pages = widget.pages;
+    final right = pages.right = two
+        ? pages.right ?? ReadPages.facing(pages)
+        : null;
+    right?.openings = pages.openings;
+    Widget page(ReadPages turned) => widget.builder((
+      pages: turned,
+      facing: turned != pages,
+      tap: () => _tapped(_down),
+      turn: _turn,
+      around: (text) => RawGestureDetector(gestures: _drags, child: text),
+    ));
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: page(pages)),
+        if (right != null)
+          Expanded(
+            child: ValueListenableBuilder(
+              valueListenable: right.filled,
+              // Laid out while it is blank, to be there when it is not.
+              builder: (context, filled, book) => ExcludeSemantics(
+                excluding: !filled,
+                child: IgnorePointer(
+                  ignoring: !filled,
+                  child: Opacity(opacity: filled ? 1 : 0, child: book),
                 ),
-            ..._drags,
-          },
-          child: ClipRect(
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                RepaintBoundary(
-                  key: _page,
-                  child: ColoredBox(
-                    color: Theme.of(context).colorScheme.surface,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: margin),
-                      // A picture is no taller than the page.
-                      child: MediaQuery(
-                        data: MediaQuery.of(context).copyWith(
-                          size: Size(
-                            MediaQuery.sizeOf(context).width,
-                            math.min(
-                              MediaQuery.sizeOf(context).height,
-                              2 * math.max(0, height - 2 * margin),
-                            ),
-                          ),
-                        ),
-                        child: widget.builder((
-                          tap: () => _tapped(_down),
-                          turn: _turn,
-                          around: (text) =>
-                              RawGestureDetector(gestures: _drags, child: text),
-                        )),
-                      ),
-                    ),
-                  ),
-                ),
-                if (_leaving case final picture?)
-                  AnimatedBuilder(
-                    animation: _slide,
-                    builder: (context, child) => FractionalTranslation(
-                      translation: Offset(
-                        _forward ? -_slide.value : _slide.value,
-                        0,
-                      ),
-                      child: child,
-                    ),
-                    child: IgnorePointer(
-                      child: ExcludeSemantics(
-                        child: DecoratedBox(
-                          decoration: const BoxDecoration(
-                            boxShadow: [
-                              BoxShadow(
-                                color: Color(0x40000000),
-                                blurRadius: 8,
-                              ),
-                            ],
-                          ),
-                          child: RawImage(image: picture, fit: BoxFit.fill),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
+              ),
+              child: page(right),
             ),
           ),
+      ],
+    );
+  }
+
+  /// The page, [height] tall, with [margin] above and below its text.
+  Widget _drawPage(
+    BuildContext context,
+    double height,
+    double margin, {
+    required bool two,
+  }) => Listener(
+    onPointerDown: (event) {
+      _pointers++;
+      _down = event.position;
+    },
+    onPointerUp: (_) => _pointers = math.max(0, _pointers - 1),
+    onPointerCancel: (_) => _pointers = math.max(0, _pointers - 1),
+    onPointerSignal: _signal,
+    child: RawGestureDetector(
+      behavior: HitTestBehavior.opaque,
+      gestures: {
+        TapGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
+              TapGestureRecognizer.new,
+              (tap) =>
+                  tap.onTapUp = (details) => _tapped(details.globalPosition),
+            ),
+        ..._drags,
+      },
+      child: ClipRect(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            RepaintBoundary(
+              key: _page,
+              child: ColoredBox(
+                color: Theme.of(context).colorScheme.surface,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: margin),
+                  // A picture is no taller than the page.
+                  child: MediaQuery(
+                    data: MediaQuery.of(context).copyWith(
+                      size: Size(
+                        MediaQuery.sizeOf(context).width,
+                        math.min(
+                          MediaQuery.sizeOf(context).height,
+                          2 * math.max(0, height - 2 * margin),
+                        ),
+                      ),
+                    ),
+                    child: _pages(two: two),
+                  ),
+                ),
+              ),
+            ),
+            if (_leaving case final picture?)
+              AnimatedBuilder(
+                animation: _slide,
+                builder: (context, child) => FractionalTranslation(
+                  translation: Offset(
+                    _forward ? -_slide.value : _slide.value,
+                    0,
+                  ),
+                  child: child,
+                ),
+                child: IgnorePointer(
+                  child: ExcludeSemantics(
+                    child: DecoratedBox(
+                      decoration: const BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(color: Color(0x40000000), blurRadius: 8),
+                        ],
+                      ),
+                      child: RawImage(image: picture, fit: BoxFit.fill),
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }

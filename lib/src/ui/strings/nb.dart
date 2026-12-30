@@ -556,6 +556,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekststørrelse';
   @override
+  String get epubTwoPagesTitle => 'To sider på bred skjerm';
+  @override
   String get epubHyphenateTitle => 'Orddeling';
   @override
   String get epubHyphenateMissing => 'Finnes ikke for språket i denne boken';

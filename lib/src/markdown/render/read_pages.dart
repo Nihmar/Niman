@@ -12,6 +12,7 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/render/ink_spans.dart';
@@ -32,12 +33,35 @@ final class ReadPages {
   /// a book's chapters.
   new({this.openings = const []});
 
+  /// The pages facing [left]'s on their right.
+  new facing(ReadPages left) : openings = left.openings, _left = left {
+    _filled.value = false;
+  }
+
   /// The lines that start a page of their own.
   List<int> openings;
 
+  /// The page these face, whose next page they show: they start where it ends,
+  /// and are turned with it.
+  ReadPages? _left;
+
+  /// The page on the right of these, when two are shown side by side.
+  ReadPages? get right => _right;
+  ReadPages? _right;
+  set right(ReadPages? value) {
+    if (identical(value, _right)) return;
+    _right = value;
+    // Shown on: turned by one, or by two.
+    _turned.clear();
+  }
+
+  /// Whether there is a page to show: none on the right of a book's last.
+  ValueListenable<bool> get filled => _filled;
+  final ValueNotifier<bool> _filled = ValueNotifier(true);
+
   /// How much is laid out above and below the page, in heights of it: the page
   /// before and the one after, and the blank lines between.
-  static const double cached = 1.5;
+  double get cached => _right == null ? 1.5 : 2.5;
 
   /// Less than this is no distance: the sum of the heights above an offset is
   /// not exact to the last digit.
@@ -54,7 +78,7 @@ final class ReadPages {
   final List<_Start> _turned = [];
 
   /// Where the last turn started from, for it to be taken back.
-  ({_Start start, List<_Start> turned})? _left;
+  ({_Start start, List<_Start> turned})? _undo;
 
   /// What is drawn of the blocks laid out, in order; null until it is asked
   /// after a layout.
@@ -83,10 +107,36 @@ final class ReadPages {
       _settling = false;
       final scroll = _scroll;
       if (sliver == null || scroll == null || !scroll.hasClients) return;
+      if (_left case final left?) {
+        left._turnRight();
+        return;
+      }
       final start = scroll.position.pixels;
       final placed = place(start);
       if ((placed - start).abs() > _hair) scroll.jumpTo(placed);
+      _turnRight();
     });
+  }
+
+  /// Shows the next page on the right, from the very line it starts at: the two
+  /// views draw the same blocks, each with a height map of its own.
+  void _turnRight() {
+    final right = _right;
+    final start = this.start;
+    if (right == null || start == null) return;
+    final next = nextOf(start);
+    right._filled.value = next != null;
+    final scroll = right._scroll;
+    if (next == null || right.start == null || scroll == null) return;
+    final (:index, :into) = _startOf(next);
+    final to = right._entries!.heights!.offsetOf(index) + into;
+    if ((scroll.position.pixels - to).abs() > _hair) scroll.jumpTo(to);
+  }
+
+  _Start _startOf(double offset) {
+    final heights = _entries!.heights!;
+    final index = heights.indexAt(offset + _hair) ?? 0;
+    return (index: index, into: offset - heights.offsetOf(index));
   }
 
   /// Where the page on screen starts; null while there is none.
@@ -97,11 +147,22 @@ final class ReadPages {
         : null;
   }
 
-  /// Whether the page on screen is the last.
+  /// Whether the last page is on screen.
   bool get atEnd => switch (start) {
-    final start? => nextOf(start) == null,
+    final start? => after(start) == null,
     null => false,
   };
+
+  /// Where the page shown after the ones from [start] starts: past both of two
+  /// side by side; null when there is none.
+  double? after(double start) {
+    final next = nextOf(start);
+    return next == null || _right == null ? next : nextOf(next);
+  }
+
+  /// Where what is shown from [start] ends: the last page of it.
+  double shownTo(double start) =>
+      endOf(_right == null ? start : nextOf(start) ?? start);
 
   /// Goes to the next page, or to the one before when [forward] is false;
   /// false where there is none.
@@ -109,27 +170,27 @@ final class ReadPages {
     final start = this.start;
     if (start == null) return false;
     final turned = [..._turned];
-    final to = forward ? nextOf(start) : _back(start);
+    final to = forward ? after(start) : _back(start);
     if (to == null) return false;
-    final heights = _entries!.heights!;
-    final index = heights.indexAt(start + _hair) ?? 0;
-    final from = (index: index, into: start - heights.offsetOf(index));
-    _left = (start: from, turned: turned);
+    final from = _startOf(start);
+    _undo = (start: from, turned: turned);
     if (forward) _turned.add(from);
     _scroll!.jumpTo(to);
+    _turnRight();
     return true;
   }
 
   /// Takes the last turn back: a page dragged, and let go of before it turned.
   void takeBack() {
-    final left = _left;
-    _left = null;
+    final left = _undo;
+    _undo = null;
     if (left == null || start == null) return;
     _turned
       ..clear()
       ..addAll(left.turned);
     final (:index, :into) = left.start;
     _scroll!.jumpTo(_entries!.heights!.offsetOf(index) + into);
+    _turnRight();
   }
 
   /// The page turned forward from to the one at [start], as it was, or the
@@ -141,14 +202,17 @@ final class ReadPages {
       if (index < heights.length) {
         final was = heights.offsetOf(index) + into;
         final next = was < start - _hair && was > start - cached * _height
-            ? nextOf(was)
+            ? after(was)
             : null;
         if (next != null && (next - start).abs() <= _hair) return was;
       }
       // Another place, or another setting, since: no page of then is one now.
       _turned.clear();
     }
-    return beforeOf(start);
+    final before = beforeOf(start);
+    return before == null || _right == null
+        ? before
+        : beforeOf(before) ?? before;
   }
 
   bool get _ready =>
@@ -192,7 +256,7 @@ final class ReadPages {
 
   /// Whether the line at [top] is on the page on screen.
   bool shows(double top) => switch (start) {
-    final start? => top >= start - _hair && top < endOf(start) - _hair,
+    final start? => top >= start - _hair && top < shownTo(start) - _hair,
     null => false,
   };
 

@@ -569,6 +569,8 @@ final class GermanStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Textgröße';
   @override
+  String get epubTwoPagesTitle => 'Zwei Seiten auf breitem Bildschirm';
+  @override
   String get epubHyphenateTitle => 'Silbentrennung';
   @override
   String get epubHyphenateMissing =>

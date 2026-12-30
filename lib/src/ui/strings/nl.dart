@@ -567,6 +567,8 @@ final class DutchStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekstgrootte';
   @override
+  String get epubTwoPagesTitle => "Twee pagina's op een breed scherm";
+  @override
   String get epubHyphenateTitle => 'Woordafbreking';
   @override
   String get epubHyphenateMissing =>

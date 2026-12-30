@@ -313,6 +313,7 @@ abstract base class Strings {
   String get epubFontSans;
   String get epubFontMono;
   String get epubTextSizeTitle;
+  String get epubTwoPagesTitle;
   String get epubHyphenateTitle;
   String get epubHyphenateMissing;
   String get epubIndentTitle;

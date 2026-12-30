@@ -563,6 +563,8 @@ final class GalicianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tamaño do texto';
   @override
+  String get epubTwoPagesTitle => 'Dúas páxinas en pantalla ancha';
+  @override
   String get epubHyphenateTitle => 'División de palabras';
   @override
   String get epubHyphenateMissing => 'Non dispoñible para a lingua deste libro';

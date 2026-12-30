@@ -559,6 +559,8 @@ final class SlovakStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Veľkosť textu';
   @override
+  String get epubTwoPagesTitle => 'Dve strany na širokej obrazovke';
+  @override
   String get epubHyphenateTitle => 'Delenie slov';
   @override
   String get epubHyphenateMissing => 'Nie je pre jazyk tejto knihy';

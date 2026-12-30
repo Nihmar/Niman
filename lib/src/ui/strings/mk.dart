@@ -561,6 +561,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Големина на текстот';
   @override
+  String get epubTwoPagesTitle => 'Две страници на широк екран';
+  @override
   String get epubHyphenateTitle => 'Делење зборови';
   @override
   String get epubHyphenateMissing => 'Нема за јазикот на оваа книга';

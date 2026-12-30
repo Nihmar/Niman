@@ -576,6 +576,8 @@ final class GreekStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Μέγεθος κειμένου';
   @override
+  String get epubTwoPagesTitle => 'Δύο σελίδες σε πλατιά οθόνη';
+  @override
   String get epubHyphenateTitle => 'Συλλαβισμός';
   @override
   String get epubHyphenateMissing =>

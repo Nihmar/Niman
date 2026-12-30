@@ -673,14 +673,15 @@ final class EpubPaneState extends State<EpubPane> {
     child: _bookmarks.watch(
       _pager.read(
         onCenterTap: _tapText,
-        builder: (pages, hand) => MarkdownReadView(
-          key: _readKey,
+        builder: (hand) => MarkdownReadView(
+          key: hand.facing ? null : _readKey,
           buffer: buffer,
           parser: _parser,
           mathCache: _mathCache,
-          controller: _scroll,
+          controller: hand.facing ? null : _scroll,
+          leader: hand.facing ? () => _readKey.currentState : null,
           column: epubColumn(widget.column),
-          pages: pages,
+          pages: hand.pages,
           onTurn: hand.turn,
           pageHand: hand.around,
           padding: _pager.padding,

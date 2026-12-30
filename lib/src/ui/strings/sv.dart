@@ -562,6 +562,8 @@ final class SwedishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Textstorlek';
   @override
+  String get epubTwoPagesTitle => 'Två sidor på bred skärm';
+  @override
   String get epubHyphenateTitle => 'Avstavning';
   @override
   String get epubHyphenateMissing => 'Finns inte för den här bokens språk';

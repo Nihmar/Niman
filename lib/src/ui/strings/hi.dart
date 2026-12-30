@@ -538,6 +538,8 @@ final class HindiStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'टेक्स्ट का आकार';
   @override
+  String get epubTwoPagesTitle => 'चौड़ी स्क्रीन पर दो पृष्ठ';
+  @override
   String get epubHyphenateTitle => 'शब्द-विभाजन';
   @override
   String get epubHyphenateMissing => 'इस किताब की भाषा के लिए उपलब्ध नहीं';

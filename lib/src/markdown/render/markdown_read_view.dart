@@ -84,6 +84,7 @@ final class MarkdownReadView extends StatefulWidget {
     this.pages,
     this.onTurn,
     this.pageHand,
+    this.leader,
     super.key,
   });
 
@@ -126,6 +127,10 @@ final class MarkdownReadView extends StatefulWidget {
   /// the selection, which would take a finger's drag sideways before anything
   /// around the view heard of it.
   final Widget Function(Widget text)? pageHand;
+
+  /// The view of the page this one faces, which its keys move; null for a view
+  /// of its own.
+  final MarkdownReadViewState? Function()? leader;
 
   /// Called with a task item's line, in [buffer], when its checkbox is
   /// tapped: the pane reads a copy of the note, so ticking it is the note
@@ -449,8 +454,8 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     final start = pages.start;
     if (top != null && start != null) {
       if (pages.shows(top)) return;
-      final next = pages.nextOf(start);
-      final onNext = next != null && top >= next && top < pages.endOf(next);
+      final next = pages.after(start);
+      final onNext = next != null && top >= next && top < pages.shownTo(next);
       if (onNext || (gone && top > start)) {
         _jumps.gone();
         if (!pages.turn(forward: true) || onNext) return;
@@ -692,14 +697,8 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     // and End — while the view has the keyboard, which a click on it gives.
     return Focus(
       focusNode: _focus,
-      onKeyEvent: (node, event) => readViewKey(
-        event,
-        _scroll,
-        row: MediaQuery.textScalerOf(context).scale(_entries.theme.lineHeight),
-        toEnd: _jumps.toEnd,
-        moved: _jumps.readerMoved,
-        turn: widget.pages == null ? null : widget.onTurn ?? turn,
-      ),
+      onKeyEvent: (node, event) =>
+          (widget.leader?.call() ?? this)._onKey(event),
       // A selectable view takes the keyboard itself, where it is clicked:
       // taken back on each click, a selection would be dropped.
       child: switch (widget.selectionActions) {
@@ -715,6 +714,15 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
       },
     );
   }
+
+  KeyEventResult _onKey(KeyEvent event) => readViewKey(
+    event,
+    _scroll,
+    row: _entries.textScaler.scale(_entries.theme.lineHeight),
+    toEnd: _jumps.toEnd,
+    moved: _jumps.readerMoved,
+    turn: widget.pages == null ? null : widget.onTurn ?? turn,
+  );
 
   Widget _handed(BlockHeightMap heights) =>
       widget.pageHand?.call(_page(heights)) ?? _page(heights);
@@ -779,7 +787,7 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
                   ),
             scrollCacheExtent: widget.pages == null
                 ? null
-                : const ScrollCacheExtent.viewport(ReadPages.cached),
+                : ScrollCacheExtent.viewport(widget.pages!.cached),
             slivers: readSlivers(
               entries: _entries,
               heights: heights,

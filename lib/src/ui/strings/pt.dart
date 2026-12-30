@@ -566,6 +566,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tamanho do texto';
   @override
+  String get epubTwoPagesTitle => 'Duas páginas em ecrã largo';
+  @override
   String get epubHyphenateTitle => 'Hifenização';
   @override
   String get epubHyphenateMissing => 'Não disponível para a língua deste livro';

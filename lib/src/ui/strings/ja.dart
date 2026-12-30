@@ -506,6 +506,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get epubTextSizeTitle => '文字サイズ';
   @override
+  String get epubTwoPagesTitle => '広い画面で2ページ表示';
+  @override
   String get epubHyphenateTitle => 'ハイフネーション';
   @override
   String get epubHyphenateMissing => 'この本の言語では使えません';

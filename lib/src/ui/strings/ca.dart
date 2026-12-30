@@ -562,6 +562,8 @@ final class CatalanStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Mida del text';
   @override
+  String get epubTwoPagesTitle => 'Dues pàgines en pantalla ampla';
+  @override
   String get epubHyphenateTitle => 'Partició de mots';
   @override
   String get epubHyphenateMissing =>

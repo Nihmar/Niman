@@ -554,6 +554,8 @@ final class EnglishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Text size';
   @override
+  String get epubTwoPagesTitle => 'Two pages on a wide screen';
+  @override
   String get epubHyphenateTitle => 'Hyphenation';
   @override
   String get epubHyphenateMissing => "Not available for this book's language";

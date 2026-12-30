@@ -560,6 +560,8 @@ final class BosnianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Veličina teksta';
   @override
+  String get epubTwoPagesTitle => 'Dvije stranice na širokom ekranu';
+  @override
   String get epubHyphenateTitle => 'Rastavljanje riječi';
   @override
   String get epubHyphenateMissing => 'Nema za jezik ove knjige';

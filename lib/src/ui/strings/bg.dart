@@ -564,6 +564,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Размер на текста';
   @override
+  String get epubTwoPagesTitle => 'Две страници на широк екран';
+  @override
   String get epubHyphenateTitle => 'Сричкопренасяне';
   @override
   String get epubHyphenateMissing => 'Няма за езика на тази книга';

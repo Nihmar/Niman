@@ -554,6 +554,8 @@ final class FinnishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekstin koko';
   @override
+  String get epubTwoPagesTitle => 'Kaksi sivua leveällä näytöllä';
+  @override
   String get epubHyphenateTitle => 'Tavutus';
   @override
   String get epubHyphenateMissing => 'Ei saatavilla tämän kirjan kielelle';

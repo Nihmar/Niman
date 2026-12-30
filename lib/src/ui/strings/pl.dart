@@ -565,6 +565,8 @@ final class PolishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Rozmiar tekstu';
   @override
+  String get epubTwoPagesTitle => 'Dwie strony na szerokim ekranie';
+  @override
   String get epubHyphenateTitle => 'Dzielenie wyrazów';
   @override
   String get epubHyphenateMissing => 'Niedostępne dla języka tej książki';

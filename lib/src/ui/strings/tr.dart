@@ -546,6 +546,8 @@ final class TurkishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Metin boyutu';
   @override
+  String get epubTwoPagesTitle => 'Geniş ekranda iki sayfa';
+  @override
   String get epubHyphenateTitle => 'Heceleme';
   @override
   String get epubHyphenateMissing => 'Bu kitabın dili için yok';

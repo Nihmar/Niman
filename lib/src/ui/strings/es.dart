@@ -568,6 +568,8 @@ final class SpanishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tamaño del texto';
   @override
+  String get epubTwoPagesTitle => 'Dos páginas en pantalla ancha';
+  @override
   String get epubHyphenateTitle => 'Separación silábica';
   @override
   String get epubHyphenateMissing =>

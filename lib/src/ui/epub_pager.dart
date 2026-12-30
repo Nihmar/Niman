@@ -45,14 +45,20 @@ final class EpubPager {
   /// that turns nothing.
   Widget read({
     required VoidCallback onCenterTap,
-    required Widget Function(ReadPages? pages, EpubPageHand hand) builder,
+    required Widget Function(EpubPageHand hand) builder,
   }) => on
       ? EpubPagedView(
           turn: ({required forward}) => view()?.turn(forward: forward) ?? false,
-          takeBack: _pages.takeBack,
+          pages: _pages,
           onTurned: onTurned,
           onCenterTap: onCenterTap,
-          builder: (hand) => builder(_pages, hand),
+          builder: builder,
         )
-      : builder(null, (tap: onCenterTap, turn: null, around: null));
+      : builder((
+          pages: null,
+          facing: false,
+          tap: onCenterTap,
+          turn: null,
+          around: null,
+        ));
 }

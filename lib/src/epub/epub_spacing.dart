@@ -91,7 +91,10 @@ enum EpubToggle {
   hyphenate('epubHyphenate', standard: false),
 
   /// The book is turned a page at a time rather than scrolled.
-  pages('epubPages', standard: false);
+  pages('epubPages', standard: false),
+
+  /// Two pages turned are shown side by side, where there is room for them.
+  twoPages('epubTwoPages', standard: true);
 
   new(this.key, {required this.standard});
 
@@ -142,6 +145,7 @@ final class EpubSpacing {
     'epubJustify',
     'epubHyphenate',
     'epubPages',
+    'epubTwoPages',
   };
 
   /// What is not the default.

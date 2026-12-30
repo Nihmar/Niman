@@ -230,12 +230,16 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
       title: Text(switch (toggle) {
         EpubToggle.justify => AppStrings.epubJustifyTitle,
         EpubToggle.pages => AppStrings.comicModePages,
+        EpubToggle.twoPages => AppStrings.epubTwoPagesTitle,
         EpubToggle.hyphenate => AppStrings.epubHyphenateTitle,
       }),
       subtitle: missing ? Text(AppStrings.epubHyphenateMissing) : null,
       value: look.spacing.isOn(toggle) && !missing,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-      onChanged: missing
+      onChanged:
+          missing ||
+              toggle == EpubToggle.twoPages &&
+                  !look.spacing.isOn(EpubToggle.pages)
           ? null
           : (on) => unawaited(
               _set(
