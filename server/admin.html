@@ -56,7 +56,7 @@ select option { background: Canvas; } button { cursor: pointer; } button:hover {
     <label>Back up every, in hours (0: never) <input type="number" min="0" name="backup-hours"></label>
     <label>This page can be opened from <select name="admin-anywhere"><option value="no">The local network</option><option value="yes">Anywhere</option></select></label>
     <label>Look once a day for a newer version, on GitHub <select name="look-for-updates"><option value="no">No</option><option value="yes">Yes</option></select></label>
-    <label>Name on the internet, to get a certificate for https (from the next start; port 443 must reach this server) <input name="domain" placeholder="notes.example.org" autocapitalize="none" spellcheck="false"></label>
+    <label>Name on the internet, to get a certificate for https (from the next start; port 443 must reach this server) <input name="domain" style="width: 14rem" placeholder="notes.example.org" autocapitalize="none" spellcheck="false"></label>
     <p><button>Save</button> <span id="saved" role="status"></span></p>
   </form>
 </main>
