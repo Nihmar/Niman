@@ -4,6 +4,7 @@
 // it where it is.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/ui/shell.dart';
 
 import '../fakes/fake_library_session.dart';
 import '../fakes/shell_harness.dart';
@@ -53,6 +54,31 @@ void main() {
     tester.view.resetViewInsets();
     await settle(tester);
     expect(treeOnScreen(), findsOne);
+  }, variant: tabletPlatform);
+
+  testWidgets('the keyboard coming up does not build the shell', (
+    tester,
+  ) async {
+    await pumpTabletShell(
+      tester,
+      controller: controller,
+      filePicker: filePicker,
+    );
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    var built = 0;
+    addTearDown(() => debugOnRebuildDirtyWidget = null);
+    addTearDown(tester.view.resetViewInsets);
+    debugOnRebuildDirtyWidget = (element, _) {
+      if (element.widget is LibraryShell) built++;
+    };
+    // Its frames, each with the window's insets a little higher.
+    for (var height = 30.0; height <= 300; height += 30) {
+      tester.view.viewInsets = FakeViewPadding(bottom: height);
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    debugOnRebuildDirtyWidget = null;
+    expect(built, 0);
   }, variant: tabletPlatform);
 
   testWidgets("typing in the tree's search keeps it beside the note", (

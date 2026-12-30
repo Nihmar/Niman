@@ -270,9 +270,8 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
               Expanded(
                 // The banner above holds the status bar's inset while it is
                 // up; the shell would pad for it a second time.
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeTop: controller.pendingUpdate != null,
+                child: _UnderBanner(
+                  up: controller.pendingUpdate != null,
                   child: LibraryShell(
                     controller: controller,
                     reminders: ref.read(reminderServiceProvider),
@@ -330,4 +329,21 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
       ),
     );
   }
+}
+
+/// The shell under the update's banner, [up] or not.
+///
+/// A widget of its own, handed the shell already made: what it takes the inset
+/// out of is the whole of the window's data, which changes at every frame of
+/// the keyboard coming up, and read where the shell is made each of those
+/// frames made the shell again.
+final class _UnderBanner extends StatelessWidget {
+  const new({required this.up, required this.child});
+
+  final bool up;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      MediaQuery.removePadding(context: context, removeTop: up, child: child);
 }
