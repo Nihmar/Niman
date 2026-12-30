@@ -110,6 +110,9 @@ final class ReadJumps {
     if (_down > 0) _down--;
   }
 
+  /// The view moved the page some other way: a move still settling stops.
+  void gone() => _epoch++;
+
   /// The reader moved the page: a drag moved it, a wheel or a trackpad
   /// scrolled it, a key moved it.
   void readerMoved() {

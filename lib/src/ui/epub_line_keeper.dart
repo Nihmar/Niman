@@ -112,7 +112,8 @@ final class EpubLineKeeper with WidgetsBindingObserver {
       return;
     }
     final by = now.top - noted.top;
-    if (by.abs() < 0.5) return;
+    // A page starts where it starts, wherever on the screen that is.
+    if (by.abs() < 0.5 || state.turns) return;
     final position = scroll.position;
     position.jumpTo(
       (position.pixels + by).clamp(

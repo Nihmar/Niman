@@ -49,7 +49,7 @@ final class EpubPaneFind extends ChangeNotifier {
     _find = EpubFind(
       document: document,
       topLine: () => view()?.topAnchor?.line,
-      show: (place) => view()?.showAnchor(place),
+      show: (line, at) => view()?.reveal(line, at: at),
     )..addListener(notifyListeners);
   }
 

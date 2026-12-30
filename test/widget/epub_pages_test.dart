@@ -18,6 +18,7 @@ import 'package:niman/src/ui/epub_pane.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
+import '../fakes/fake_read_aloud_engine.dart';
 
 /// Chapters of numbered words, `1.` `2.` …, so that a page says which of them
 /// it holds: [chapters] of [paragraphs], of 9 to 89 words each.
@@ -56,6 +57,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     List<TestChapter>? chapters,
+    FakeReadAloudEngine? voice,
     Size size = const Size(400, 700),
   }) async {
     tester.view.physicalSize = size;
@@ -73,6 +75,7 @@ void main() {
               path: path,
               cacheDir: () async => p.join(dir.path, 'cache'),
               column: const NoteColumn(),
+              readAloud: voice,
             ),
           ),
         ),
@@ -307,6 +310,95 @@ void main() {
       tester.widget<MarkdownReadView>(find.byType(MarkdownReadView)).pages,
       isNull,
     );
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a word found is on the page, which is turned and not moved', (
+    tester,
+  ) async {
+    await pump(tester);
+    final forth = [words(tester)];
+    while (await turn(tester)) {
+      forth.add(words(tester));
+    }
+    view(tester).showAnchor((line: 0, fraction: 0));
+    await tester.pumpAndSettle();
+    // The word in the middle of the third page, and the last of the second:
+    // its paragraph may well start on the page before.
+    for (final word in [
+      forth[1][forth[1].length - 1],
+      forth[2][forth[2].length ~/ 2],
+    ]) {
+      final line = tester
+          .state<EpubPaneState>(find.byType(EpubPane))
+          .document!
+          .markdown
+          .split('\n')
+          .indexWhere((line) => line.split(' ').contains(word));
+      final text = tester
+          .state<EpubPaneState>(find.byType(EpubPane))
+          .document!
+          .markdown
+          .split('\n')[line];
+      view(tester).reveal(line, at: ' $text'.indexOf(' $word'));
+      await tester.pumpAndSettle();
+      expect(words(tester), forth.firstWhere((page) => page.contains(word)));
+    }
+    // Far away, its paragraph starts the page, or the word is on a later one.
+    final far = forth[forth.length - 4][5];
+    final lines = tester
+        .state<EpubPaneState>(find.byType(EpubPane))
+        .document!
+        .markdown
+        .split('\n');
+    final line = lines.indexWhere((line) => line.split(' ').contains(far));
+    view(tester).reveal(line, at: ' ${lines[line]}'.indexOf(' $far'));
+    await tester.pumpAndSettle();
+    expect(words(tester), contains(far));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the voice turns the page in the middle of a paragraph', (
+    tester,
+  ) async {
+    final voice = FakeReadAloudEngine();
+    const sentence = 'The keeper of the light went up the stairs again';
+    await pump(
+      tester,
+      voice: voice,
+      size: const Size(700, 360),
+      chapters: [
+        (
+          path: 'one.xhtml',
+          body:
+              '<p>${[for (var i = 0; i < 90; i++) '$sentence n$i.'].join(' ')}'
+              '</p>',
+        ),
+      ],
+    );
+    await tester.tap(find.byKey(const Key('read-aloud-button')));
+    await tester.pumpAndSettle();
+    var turns = 0;
+    var page = words(tester);
+    for (var i = 0; i < 60; i++) {
+      final id = voice.spoken[i].id;
+      voice.start(id);
+      await tester.pumpAndSettle();
+      final now = words(tester);
+      if (now.join() != page.join()) turns++;
+      page = now;
+      // Its first word: the rest may go on over the page.
+      final before = page.indexOf('n${i - 1}.');
+      expect(
+        page.contains('n$i.') || before != -1 && before < page.length - 1,
+        isTrue,
+        reason: 'sentence $i',
+      );
+      voice.done(id);
+      await tester.pumpAndSettle();
+    }
+    expect(turns, greaterThan(1));
+    expect(page, contains('n59.'));
     await tester.pumpWidget(const SizedBox());
   });
 }

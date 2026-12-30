@@ -429,6 +429,41 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     _jumps.toAnchor(anchor);
   }
 
+  /// Whether the text is turned in pages.
+  bool get turns => widget.pages != null;
+
+  /// Brings the character [at] of the block at [line], counted as it is read,
+  /// into sight: a word found, the sentence a voice is reading.
+  ///
+  /// Scrolled, the block goes to the top. Turned, a page that shows the word
+  /// stays, and the one after it is turned to when it is there: the pages stay
+  /// those a reader turning them would see.
+  void reveal(int line, {int at = 0}) =>
+      turns ? _reveal(line, at) : showAnchor((line: line, fraction: 0));
+
+  void _reveal(int line, int at, {bool gone = false, int attempt = 0}) {
+    final pages = widget.pages;
+    final index = _entries.indexAt(line);
+    if (pages == null || attempt > ReadJumps.maxAttempts) return;
+    final top = index == null ? null : pages.topOf(index, at);
+    final start = pages.start;
+    if (top != null && start != null) {
+      if (pages.shows(top)) return;
+      final next = pages.nextOf(start);
+      final onNext = next != null && top >= next && top < pages.endOf(next);
+      if (onNext || (gone && top > start)) {
+        _jumps.gone();
+        if (!pages.turn(forward: true) || onNext) return;
+      }
+    }
+    if (!gone) showAnchor((line: line, fraction: 0));
+    final places = this.places;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || places != this.places) return;
+      _reveal(line, at, gone: true, attempt: attempt + 1);
+    });
+  }
+
   @override
   void initState() {
     super.initState();

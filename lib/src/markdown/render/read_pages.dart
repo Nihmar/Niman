@@ -16,6 +16,7 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/render/ink_spans.dart';
 import 'package:niman/src/markdown/render/markdown_blocks_sliver.dart';
+import 'package:niman/src/markdown/render/prose_span.dart';
 import 'package:niman/src/markdown/render/read_entries.dart';
 
 /// A line, or a picture, drawn: where, in the text's own offsets, and in which
@@ -156,6 +157,44 @@ final class ReadPages {
       _entries?.heights != null;
 
   double get _height => sliver!.constraints.viewportMainAxisExtent;
+
+  /// Where the character [at] of block [index], counted as it is read, is
+  /// drawn; null while the block is not laid out.
+  double? topOf(int index, int at) {
+    if (!_ready) return null;
+    final sliver = this.sliver!;
+    for (
+      var child = sliver.firstChild;
+      child != null;
+      child = sliver.childAfter(child)
+    ) {
+      if (sliver.indexOf(child) != index) continue;
+      final offset = sliver.childScrollOffset(child)!;
+      var before = 0;
+      for (final prose in DrawnProse.under(child)) {
+        if (at < before + prose.length) {
+          final box = prose.paragraph
+              .getBoxesForSelection(prose.laidOut(at - before, at - before + 1))
+              .firstOrNull;
+          if (box == null) break;
+          return offset +
+              MatrixUtils.transformPoint(
+                prose.paragraph.getTransformTo(child),
+                Offset(box.left, box.top),
+              ).dy;
+        }
+        before += prose.length;
+      }
+      return offset;
+    }
+    return null;
+  }
+
+  /// Whether the line at [top] is on the page on screen.
+  bool shows(double top) => switch (start) {
+    final start? => top >= start - _hair && top < endOf(start) - _hair,
+    null => false,
+  };
 
   /// Where the page starting at [start] ends: under the last line that fits
   /// whole, before a chapter that opens a page of its own, and not under a

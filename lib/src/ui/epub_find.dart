@@ -14,7 +14,6 @@ import 'package:niman/src/epub/book_text.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/markdown/render/range_highlight.dart';
-import 'package:niman/src/markdown/render/scroll_anchor.dart';
 import 'package:niman/src/ui/reader_find_bar.dart';
 
 /// Reads a book's text for the search, away from the UI isolate.
@@ -50,7 +49,7 @@ final class EpubFind extends ChangeNotifier implements ReaderFindSource {
   final int? Function() topLine;
 
   /// Brings the line to the top of the view.
-  final void Function(ScrollAnchor place) show;
+  final void Function(int line, int at) show;
 
   /// How long a query rests before it is searched.
   final Duration delay;
@@ -158,7 +157,8 @@ final class EpubFind extends ChangeNotifier implements ReaderFindSource {
     if (book == null || hit < 0 || hit >= count) return;
     _at = hit;
     notifyListeners();
-    show((line: book.lines[_found.hits[hit].paragraph], fraction: 0));
+    final found = _found.hits[hit];
+    show(book.lines[found.paragraph], found.start);
   }
 
   /// Puts the hits away, as the bar closes.
