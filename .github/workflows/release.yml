@@ -371,9 +371,53 @@ jobs:
             dist/niman-*-macos.dmg
             dist/niman-*-macos.zip
 
+  server:
+    name: Sync server
+    runs-on: ubuntu-latest
+    # The image goes to the repository's own registry (ghcr.io).
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
+      - name: Version from tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "error: tag must be vX.Y.Z (got $GITHUB_REF_NAME)" >&2
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: Programs
+        run: ./scripts/server-build.sh "$VERSION"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: niman-server
+          path: build/server/*
+          if-no-files-found: error
+      # Nothing runs in the image while it is built for the other processor,
+      # so no emulator is needed.
+      - name: Image
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/niman-server"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use
+          docker buildx build --push --platform linux/amd64,linux/arm64 \
+            --build-arg VERSION="$VERSION" \
+            --label org.opencontainers.image.source="https://github.com/$GITHUB_REPOSITORY" \
+            -t "$image:$VERSION" -t "$image:latest" server
+
   github-release:
     name: Publish GitHub Release
-    needs: [android, linux, windows, macos]
+    needs: [android, linux, windows, macos, server]
     runs-on: ubuntu-latest
     # Write is needed to create the release and upload its assets; it is the
     # only job that gets it (issue #393).

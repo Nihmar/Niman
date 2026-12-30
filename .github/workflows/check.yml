@@ -76,6 +76,32 @@ jobs:
       - name: WebDAV sync end to end (Linux desktop)
         run: xvfb-run -a flutter test integration_test/sync_e2e_test.dart -d linux
 
+  # The sync server (server/): its own tests, the programs a release ships,
+  # and the image. The app's side of it is in the suite below.
+  server:
+    name: Sync server
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
+      - name: Format, vet and tests
+        working-directory: server
+        run: |
+          test -z "$(gofmt -l .)" || { gofmt -d .; exit 1; }
+          go vet ./...
+          go test ./...
+      - name: Programs
+        run: ./scripts/server-build.sh dev
+      - name: Image
+        run: docker build -t niman-server server
+
   # The unit, widget and perf suites. A file costs more to load than its
   # tests take, so the files are shared out, not the cases.
   suite:
@@ -109,6 +135,13 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
+
+      # The tests of the sync server's side in the app start the real server
+      # (server/), and skip where there is no Go to build it with.
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
 
       - run: flutter pub get
       # The list is taken on a line of its own: a script that fails there
