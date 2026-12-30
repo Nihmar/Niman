@@ -555,6 +555,10 @@ final class CroatianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Veličina teksta';
   @override
+  String get epubWeightTitle => 'Debljina teksta';
+  @override
+  String get epubWeightOnlyLiterata => 'Samo uz Literatu';
+  @override
   String get epubTabText => 'Tekst';
   @override
   String get epubTabParagraphs => 'Odlomci';

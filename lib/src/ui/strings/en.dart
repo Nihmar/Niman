@@ -554,6 +554,10 @@ final class EnglishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Text size';
   @override
+  String get epubWeightTitle => 'Text weight';
+  @override
+  String get epubWeightOnlyLiterata => 'Only with Literata';
+  @override
   String get epubTabText => 'Text';
   @override
   String get epubTabParagraphs => 'Paragraphs';

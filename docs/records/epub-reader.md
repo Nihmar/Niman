@@ -119,8 +119,9 @@ Read the EPUB with what the app has, draw it with the app's read view.
   turns it into the pane's `ThemeData`: the app's own theme untouched
   when the books ask for nothing else, otherwise `buildAppTheme` at the
   books' brightness, its `textTheme` in the books' face. The faces:
-  Literata, bundled (`assets/fonts/literata/`, regular, italic, bold,
-  bold italic, SIL OFL 1.1 with its `OFL.txt` as an asset); `serif` and
+  Literata, bundled (`assets/fonts/literata/`, one variable file each for
+  the upright and the italic, weights 300 to 900, SIL OFL 1.1 with its
+  `OFL.txt` as an asset); `serif` and
   `monospace` with the common platform faces as fallbacks (Windows has
   no `serif` alias); the app's own for sans serif. Code blocks stay
   monospace whatever the face.

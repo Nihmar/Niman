@@ -176,6 +176,46 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('the text is as heavy as asked, and a bold word heavier', (
+    tester,
+  ) async {
+    await pump(tester);
+    FontWeight? weightOf(String words) {
+      FontWeight? found;
+      text(tester, words).text.visitChildren((span) {
+        if (span is TextSpan && (span.text ?? '').contains(words)) {
+          found = span.style?.fontWeight ?? found;
+        } else if (span is TextSpan) {
+          found ??= span.style?.fontWeight;
+        }
+        return true;
+      });
+      return found;
+    }
+
+    const heavy = 550.0;
+    for (final (font, weight) in [
+      (EpubFont.literata, const FontWeight(550)),
+      (EpubFont.serif, FontWeight.w400),
+    ]) {
+      EpubLooks.apply(
+        EpubLook(
+          font: font,
+          spacing: const EpubSpacing().withMeasure(EpubMeasure.weight, heavy),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(weightOf('Second.'), weight, reason: '$font');
+    }
+    for (final weight in [300, 400, 550, 700]) {
+      final setting = ProseSetting(weight: weight);
+      for (final own in [FontWeight.w600, FontWeight.w700]) {
+        expect(setting.heavier(own).value, greaterThan(weight));
+      }
+    }
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('a justified paragraph ends its lines together, a heading not', (
     tester,
   ) async {

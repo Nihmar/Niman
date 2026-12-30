@@ -574,6 +574,10 @@ final class FrenchStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Taille du texte';
   @override
+  String get epubWeightTitle => 'Graisse du texte';
+  @override
+  String get epubWeightOnlyLiterata => 'Seulement avec Literata';
+  @override
   String get epubTabText => 'Texte';
   @override
   String get epubTabParagraphs => 'Paragraphes';

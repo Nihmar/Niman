@@ -5,6 +5,8 @@
 /// a theme without one draws the notes as they always were.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// The setting of a surface's prose.
@@ -17,6 +19,7 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
     this.letterSpacing = 0,
     this.wordSpacing = 0,
     this.justify = false,
+    this.weight = 400,
   });
 
   /// The height of a line of prose, as a multiple of its size.
@@ -33,6 +36,14 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
 
   /// Whether a paragraph's lines end together.
   final bool justify;
+
+  /// How heavy the text is.
+  final int weight;
+
+  /// How heavy what is [own] in a regular text is in this one: as much
+  /// heavier as the text itself is, so that a bold word still stands out.
+  FontWeight heavier(FontWeight own) =>
+      weight <= 400 ? own : FontWeight(math.min(900, own.value + weight - 400));
 
   /// [style], whose text is read at [scaler], with the room between its
   /// letters and words: a style counts it in pixels, and a scaler leaves it
@@ -61,9 +72,16 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
       other.blankLines == blankLines &&
       other.letterSpacing == letterSpacing &&
       other.wordSpacing == wordSpacing &&
-      other.justify == justify;
+      other.justify == justify &&
+      other.weight == weight;
 
   @override
-  int get hashCode =>
-      Object.hash(lineHeight, blankLines, letterSpacing, wordSpacing, justify);
+  int get hashCode => Object.hash(
+    lineHeight,
+    blankLines,
+    letterSpacing,
+    wordSpacing,
+    justify,
+    weight,
+  );
 }

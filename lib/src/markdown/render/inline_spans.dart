@@ -445,7 +445,7 @@ final class _Style {
     final size = style.fontSize ?? spans.base.fontSize ?? 14;
     return style.copyWith(
       fontStyle: italic ? FontStyle.italic : null,
-      fontWeight: bold ? FontWeight.w700 : null,
+      fontWeight: bold ? spans.theme.setting.heavier(FontWeight.w700) : null,
       backgroundColor: marked ? spans.theme.highlight : null,
       decoration: decorations.isEmpty
           ? null

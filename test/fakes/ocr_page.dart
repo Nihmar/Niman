@@ -26,9 +26,8 @@ final String? liveTessdata = [
 Future<({Uint8List rgba, int width, int height})> renderOcrPage(
   List<String> lines,
 ) async {
-  final font = File(
-    p.join('assets', 'fonts', 'literata', 'Literata-Regular.ttf'),
-  ).readAsBytesSync();
+  final font = File(p.join('assets', 'fonts', 'literata', 'Literata.ttf'))
+      .readAsBytesSync();
   await (FontLoader(
     'OcrLiterata',
   )..addFont(Future.value(ByteData.sublistView(font)))).load();

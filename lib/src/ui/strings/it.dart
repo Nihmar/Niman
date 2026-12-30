@@ -569,6 +569,10 @@ final class ItalianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Dimensione del testo';
   @override
+  String get epubWeightTitle => 'Spessore del testo';
+  @override
+  String get epubWeightOnlyLiterata => 'Solo con Literata';
+  @override
   String get epubTabText => 'Testo';
   @override
   String get epubTabParagraphs => 'Paragrafi';

@@ -562,6 +562,10 @@ final class SwedishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Textstorlek';
   @override
+  String get epubWeightTitle => 'Textens tjocklek';
+  @override
+  String get epubWeightOnlyLiterata => 'Endast med Literata';
+  @override
   String get epubTabText => 'Text';
   @override
   String get epubTabParagraphs => 'Stycken';

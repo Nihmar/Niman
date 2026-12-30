@@ -556,6 +556,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekststørrelse';
   @override
+  String get epubWeightTitle => 'Tekstens tykkelse';
+  @override
+  String get epubWeightOnlyLiterata => 'Bare med Literata';
+  @override
   String get epubTabText => 'Tekst';
   @override
   String get epubTabParagraphs => 'Avsnitt';

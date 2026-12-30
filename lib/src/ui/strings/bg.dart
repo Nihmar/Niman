@@ -564,6 +564,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Размер на текста';
   @override
+  String get epubWeightTitle => 'Дебелина на текста';
+  @override
+  String get epubWeightOnlyLiterata => 'Само с Literata';
+  @override
   String get epubTabText => 'Текст';
   @override
   String get epubTabParagraphs => 'Абзаци';

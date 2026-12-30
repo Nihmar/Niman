@@ -216,15 +216,12 @@ flutter:
     - assets/fonts/literata/OFL.txt
 
   # The reading face the books can be set in (#280): Literata, by the
-  # Literata Project Authors, under the SIL Open Font License 1.1.
+  # Literata Project Authors, under the SIL Open Font License 1.1. One file
+  # for every weight from 300 to 900, which a `FontWeight` picks by itself: the
+  # variable font of Google Fonts, cut to its text size (`opsz` 12).
   fonts:
     - family: Literata
       fonts:
-        - asset: assets/fonts/literata/Literata-Regular.ttf
+        - asset: assets/fonts/literata/Literata.ttf
         - asset: assets/fonts/literata/Literata-Italic.ttf
-          style: italic
-        - asset: assets/fonts/literata/Literata-Bold.ttf
-          weight: 700
-        - asset: assets/fonts/literata/Literata-BoldItalic.ttf
-          weight: 700
           style: italic

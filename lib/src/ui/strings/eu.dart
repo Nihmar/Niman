@@ -560,6 +560,10 @@ final class BasqueStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Testuaren tamaina';
   @override
+  String get epubWeightTitle => 'Testuaren lodiera';
+  @override
+  String get epubWeightOnlyLiterata => 'Literatarekin soilik';
+  @override
   String get epubTabText => 'Testua';
   @override
   String get epubTabParagraphs => 'Paragrafoak';

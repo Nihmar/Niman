@@ -32,6 +32,10 @@ import 'package:niman/src/ui/theme/palettes.dart';
       ),
     };
 
+/// Whether [font] is drawn at any weight: the one the app ships is, and a
+/// platform's own has a regular and a bold.
+bool epubHasWeights(EpubFont font) => font == EpubFont.literata;
+
 /// What [font] reads as in the sheet.
 String epubFontLabel(EpubFont font) => switch (font) {
   EpubFont.literata => 'Literata',
@@ -67,6 +71,9 @@ ThemeData _spaced(ThemeData theme) {
     letterSpacing: spacing.of(EpubMeasure.letters),
     wordSpacing: spacing.of(EpubMeasure.words),
     justify: spacing.isOn(EpubToggle.justify),
+    weight: epubHasWeights(EpubLooks.look.font)
+        ? spacing.of(EpubMeasure.weight).round()
+        : 400,
   );
   return setting == const ProseSetting()
       ? theme

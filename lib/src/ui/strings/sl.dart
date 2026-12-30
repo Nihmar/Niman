@@ -560,6 +560,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Velikost besedila';
   @override
+  String get epubWeightTitle => 'Debelina besedila';
+  @override
+  String get epubWeightOnlyLiterata => 'Samo s pisavo Literata';
+  @override
   String get epubTabText => 'Besedilo';
   @override
   String get epubTabParagraphs => 'Odstavki';

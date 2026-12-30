@@ -556,6 +556,10 @@ final class SerbianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Величина текста';
   @override
+  String get epubWeightTitle => 'Дебљина текста';
+  @override
+  String get epubWeightOnlyLiterata => 'Само уз Literata';
+  @override
   String get epubTabText => 'Текст';
   @override
   String get epubTabParagraphs => 'Пасуси';

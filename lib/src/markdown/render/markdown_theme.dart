@@ -404,17 +404,24 @@ MarkdownTheme markdownThemeOf(BuildContext context, {TextScaler? scaler}) {
   final plain = (text.bodyMedium ?? const TextStyle()).copyWith(
     height: setting.lineHeight,
     color: colors.onSurface,
+    fontWeight: setting.weight == 400 ? null : FontWeight(setting.weight),
   );
   final body = setting.spaced(plain, effective);
   final mono = body.copyWith(
     fontFamily: 'monospace',
+    // The weight is the book's face's: the code's has none to follow it with.
+    fontWeight: text.bodyMedium?.fontWeight ?? FontWeight.w400,
     fontFamilyFallback: const <String>['DejaVu Sans Mono', 'Courier New'],
   );
 
   final em = effective.scale(body.fontSize!);
 
   TextStyle heading(double size, FontWeight weight) => setting.spaced(
-    plain.copyWith(fontSize: size, fontWeight: weight, height: 1.3),
+    plain.copyWith(
+      fontSize: size,
+      fontWeight: setting.heavier(weight),
+      height: 1.3,
+    ),
     effective,
   );
 
@@ -429,7 +436,10 @@ MarkdownTheme markdownThemeOf(BuildContext context, {TextScaler? scaler}) {
     code: mono,
     quote: body.copyWith(color: colors.onSurfaceVariant),
     tableCell: body.copyWith(height: 1.3),
-    tableHeader: body.copyWith(height: 1.3, fontWeight: FontWeight.w600),
+    tableHeader: body.copyWith(
+      height: 1.3,
+      fontWeight: setting.heavier(FontWeight.w600),
+    ),
     link: body.copyWith(color: colors.primary),
     wikilink: body.copyWith(
       color: colors.primary,

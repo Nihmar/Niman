@@ -150,6 +150,7 @@ final class EpubLookSlider extends StatelessWidget {
 
 /// What [measure] is called.
 String epubMeasureTitle(EpubMeasure measure) => switch (measure) {
+  EpubMeasure.weight => AppStrings.epubWeightTitle,
   EpubMeasure.letters => AppStrings.epubLetterSpacingTitle,
   EpubMeasure.words => AppStrings.epubWordSpacingTitle,
   EpubMeasure.lines => AppStrings.epubLineSpacingTitle,
@@ -162,6 +163,7 @@ String epubMeasureTitle(EpubMeasure measure) => switch (measure) {
 String epubMeasureLabel(EpubMeasure measure, double? value) {
   if (value == null) return AppStrings.epubColumnAsNotes;
   return switch (measure) {
+    EpubMeasure.weight => '${value.round()}',
     EpubMeasure.letters ||
     EpubMeasure.words => AppStrings.textScaleValue(value),
     EpubMeasure.lines => AppStrings.epubNumber(value),

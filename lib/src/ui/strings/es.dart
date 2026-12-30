@@ -568,6 +568,10 @@ final class SpanishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tamaño del texto';
   @override
+  String get epubWeightTitle => 'Grosor del texto';
+  @override
+  String get epubWeightOnlyLiterata => 'Solo con Literata';
+  @override
   String get epubTabText => 'Texto';
   @override
   String get epubTabParagraphs => 'Párrafos';

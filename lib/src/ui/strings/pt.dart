@@ -566,6 +566,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tamanho do texto';
   @override
+  String get epubWeightTitle => 'Espessura do texto';
+  @override
+  String get epubWeightOnlyLiterata => 'Só com Literata';
+  @override
   String get epubTabText => 'Texto';
   @override
   String get epubTabParagraphs => 'Parágrafos';

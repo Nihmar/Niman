@@ -239,6 +239,19 @@ void main() {
     expect((await session.epubLook).spacing[EpubMeasure.column], isNull);
   });
 
+  testWidgets('the weight is for the face that has weights', (tester) async {
+    await open(tester);
+    Slider weight() => tester.widget(find.byKey(const Key('epub-look-weight')));
+    expect(weight().onChanged, isNotNull);
+    weight().onChangeEnd!(550);
+    await tester.pumpAndSettle();
+    expect((await session.epubLook).spacing[EpubMeasure.weight], 550);
+    await tester.tap(find.byKey(const Key('epub-look-font-serif')));
+    await tester.pumpAndSettle();
+    expect(weight().onChanged, isNull);
+    expect(find.text(AppStrings.epubWeightOnlyLiterata), findsOneWidget);
+  });
+
   testWidgets('on a phone, the sheet leaves half the book in sight', (
     tester,
   ) async {

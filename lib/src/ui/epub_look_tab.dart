@@ -9,8 +9,8 @@ import 'package:niman/src/ui/strings.dart';
 
 /// A group of the look's settings.
 enum EpubLookTab {
-  /// The face, its size, and the room between letters and words.
-  text([EpubMeasure.letters, EpubMeasure.words], []),
+  /// The face, its size and weight, and the room between letters and words.
+  text([EpubMeasure.weight, EpubMeasure.letters, EpubMeasure.words], []),
 
   /// The room between lines and paragraphs, and how these are set.
   paragraphs([EpubMeasure.lines, EpubMeasure.paragraphs], [EpubToggle.justify]),

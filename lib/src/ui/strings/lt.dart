@@ -554,6 +554,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Teksto dydis';
   @override
+  String get epubWeightTitle => 'Teksto storis';
+  @override
+  String get epubWeightOnlyLiterata => 'Tik su „Literata“';
+  @override
   String get epubTabText => 'Tekstas';
   @override
   String get epubTabParagraphs => 'Pastraipos';

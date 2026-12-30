@@ -11,6 +11,10 @@ import 'package:niman/src/core/settings/library_config.dart';
 
 /// A measure of the text, in steps between two ends.
 enum EpubMeasure {
+  /// How heavy the text is, 400 being regular; only a face that has the
+  /// weights shows it.
+  weight('epubWeight', min: 300, max: 700, step: 50, standard: 400),
+
   /// Between the letters, as a share of the text's size.
   letters('epubLetterSpacing', min: 0, max: 0.1, step: 0.01, standard: 0),
 
@@ -116,6 +120,7 @@ final class EpubSpacing {
   /// Every key, for the settings' known and device key lists.
   /// Written out, since those lists are constants.
   static const Set<String> keys = {
+    'epubWeight',
     'epubLetterSpacing',
     'epubWordSpacing',
     'epubLineSpacing',

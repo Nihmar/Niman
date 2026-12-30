@@ -554,6 +554,10 @@ final class CzechStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Velikost textu';
   @override
+  String get epubWeightTitle => 'Tloušťka textu';
+  @override
+  String get epubWeightOnlyLiterata => 'Jen s písmem Literata';
+  @override
   String get epubTabText => 'Text';
   @override
   String get epubTabParagraphs => 'Odstavce';

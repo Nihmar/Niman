@@ -565,6 +565,10 @@ final class PolishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Rozmiar tekstu';
   @override
+  String get epubWeightTitle => 'Grubość tekstu';
+  @override
+  String get epubWeightOnlyLiterata => 'Tylko z Literata';
+  @override
   String get epubTabText => 'Tekst';
   @override
   String get epubTabParagraphs => 'Akapity';

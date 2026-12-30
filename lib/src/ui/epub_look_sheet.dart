@@ -178,12 +178,14 @@ final class _EpubLookPanelState extends State<EpubLookPanel>
     measure,
     look: look,
     automatic: measure == EpubMeasure.column ? _notesWidth : null,
-    // A column wider than the screen is no column.
-    disabledLabel:
-        measure == EpubMeasure.column &&
-            MediaQuery.sizeOf(context).width <= measure.min
-        ? AppStrings.epubColumnFull
-        : null,
+    disabledLabel: switch (measure) {
+      EpubMeasure.weight when !epubHasWeights(look.font) =>
+        AppStrings.epubWeightOnlyLiterata,
+      // A column wider than the screen is no column.
+      EpubMeasure.column when MediaQuery.sizeOf(context).width <= measure.min =>
+        AppStrings.epubColumnFull,
+      _ => null,
+    },
     onAdjust: _preview,
     onPick: (look) => unawaited(_set(look)),
   );
