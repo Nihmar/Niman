@@ -33,8 +33,10 @@ select option { background: Canvas; } button { cursor: pointer; } button:hover {
 <main id="page" hidden>
   <h1>Niman server</h1>
   <p id="about" class="soft"></p>
+  <p id="newer" role="status"></p>
+  <p id="secure" class="soft"></p>
   <h2>Libraries</h2>
-  <div class="wide"><table><thead><tr><th>Library</th><th class="n">Files</th><th class="n">Space, history included</th><th class="n">People</th><th>Last change</th><th>Plain folder</th></tr></thead><tbody id="spaces"></tbody></table></div>
+  <div class="wide"><table><thead><tr><th>Library</th><th class="n">Files</th><th class="n">Space, history included</th><th class="n">New in 30 days</th><th class="n">People</th><th>Last change</th><th>Plain folder</th></tr></thead><tbody id="spaces"></tbody></table></div>
   <p class="soft">Their names are encrypted: the server does not know them.</p>
   <h2>Changes, last 30 days</h2>
   <div id="bars" role="img"></div>
@@ -53,6 +55,8 @@ select option { background: Canvas; } button { cursor: pointer; } button:hover {
     <label>Then one a day for, in days (0: for ever) <input type="number" min="0" name="history-days"></label>
     <label>Back up every, in hours (0: never) <input type="number" min="0" name="backup-hours"></label>
     <label>This page can be opened from <select name="admin-anywhere"><option value="no">The local network</option><option value="yes">Anywhere</option></select></label>
+    <label>Look once a day for a newer version, on GitHub <select name="look-for-updates"><option value="no">No</option><option value="yes">Yes</option></select></label>
+    <label>Name on the internet, to get a certificate for https (from the next start; port 443 must reach this server) <input name="domain" placeholder="notes.example.org" autocapitalize="none" spellcheck="false"></label>
     <p><button>Save</button> <span id="saved" role="status"></span></p>
   </form>
 </main>
@@ -76,7 +80,9 @@ async function load() {
   }
   $('login').hidden = true; $('page').hidden = false;
   $('about').textContent = `Version ${s.version}, running since ${when(s.started)}, ${size(s.size)} on the disk`;
-  $('spaces').replaceChildren(...s.spaces.map((l, i) => row([`${{ library: 'Library', folder: 'Shared folder', note: 'Shared note' }[l.kind]} ${i + 1}`, l.files.toLocaleString(), size(l.size), l.members, when(l.last / 1000), l.plain || 'no'], [1, 2, 3])));
+  $('newer').textContent = s.newer ? `Version ${s.newer} is out: replace the program, or pull the image again.` : '';
+  $('secure').textContent = { domain: 'https, with a certificate it gets by itself.', certificate: 'https, with the certificate it was given.' }[s.secure] || (location.protocol === 'https:' ? 'https, through a proxy.' : 'http: good on a local network or a VPN, not from the internet.');
+  $('spaces').replaceChildren(...s.spaces.map((l, i) => row([`${{ library: 'Library', folder: 'Shared folder', note: 'Shared note' }[l.kind]} ${i + 1}`, l.files.toLocaleString(), size(l.size), '+' + size(l.grown), l.members, when(l.last / 1000), l.plain || 'no'], [1, 2, 3, 4])));
   $('devices').replaceChildren(...s.devices.map((d, i) => {
     const b = document.createElement('button');
     b.textContent = d.blocked ? 'Unblock' : 'Block';

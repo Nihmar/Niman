@@ -28,6 +28,8 @@ var settings = map[string]string{
 	"history-days":             "0", // 0 keeps one a day for ever
 	"backup-hours":             "0", // 0 for no schedule
 	"admin-anywhere":           "no",
+	"look-for-updates":         "no",
+	"domain":                   "", // the name of its certificate, from the next start
 }
 
 func (s *Server) setting(name string) string { return s.store.meta("set."+name, settings[name]) }
@@ -44,6 +46,7 @@ type Admin struct {
 		running bool
 		err     string
 	}
+	newer updates
 }
 
 const sessionLife = 12 * time.Hour
@@ -180,17 +183,18 @@ func (a *Admin) state(http.ResponseWriter, *http.Request) (any, error) {
 	db := a.server.store.db
 	spaces, err := rows(db, func(r *sql.Rows) (map[string]any, error) {
 		var id, kind string
-		var files, size, last, members int64
+		var files, size, grown, last, members int64
 		var plain sql.NullString
-		err := r.Scan(&id, &kind, &files, &size, &last, &members, &plain)
-		return map[string]any{"id": id[:6], "kind": kind, "files": files, "size": size, "last": last, "members": members, "plain": plain.String}, err
+		err := r.Scan(&id, &kind, &files, &size, &grown, &last, &members, &plain)
+		return map[string]any{"id": id[:6], "kind": kind, "files": files, "size": size, "grown": grown, "last": last, "members": members, "plain": plain.String}, err
 	}, `SELECT s.id, s.kind,
 		(SELECT count(*) FROM versions WHERE space = s.id AND head = 1 AND del = 0),
 		(SELECT coalesce(sum(size), 0) FROM objects WHERE space = s.id),
+		(SELECT coalesce(sum(size), 0) FROM objects WHERE space = s.id AND created >= ?),
 		coalesce((SELECT at FROM commits WHERE space = s.id AND seq = s.last), 0),
 		(SELECT count(*) FROM members WHERE space = s.id AND removed IS NULL),
 		(SELECT name FROM plain WHERE space = s.id)
-		FROM spaces s ORDER BY s.created`)
+		FROM spaces s ORDER BY s.created`, a.server.store.now().AddDate(0, 0, -30).Unix())
 	if err != nil {
 		return nil, err
 	}
@@ -226,6 +230,7 @@ func (a *Admin) state(http.ResponseWriter, *http.Request) (any, error) {
 	backup := map[string]any{"running": a.backup.running, "error": a.backup.err, "last": lastBackup(a.server.store)}
 	a.mu.Unlock()
 	return map[string]any{"version": version, "started": a.server.start.Unix(), "size": folderSize(a.server.store.dir),
+		"newer": a.newer.found(), "secure": a.server.secure,
 		"spaces": spaces, "devices": devices, "stats": stats, "settings": values, "backup": backup}, nil
 }
 
@@ -243,7 +248,11 @@ func (a *Admin) save(_ http.ResponseWriter, r *http.Request) (any, error) {
 			if value != "admin" && value != "anyone" {
 				return nil, errBad
 			}
-		case "admin-anywhere":
+		case "domain":
+			if value != "" && !isDomain(value) {
+				return nil, errBad
+			}
+		case "admin-anywhere", "look-for-updates":
 			if value != "yes" && value != "no" {
 				return nil, errBad
 			}
@@ -257,6 +266,9 @@ func (a *Admin) save(_ http.ResponseWriter, r *http.Request) (any, error) {
 		if err := a.server.store.setMeta("set."+name, value); err != nil {
 			return nil, err
 		}
+	}
+	if in["look-for-updates"] == "yes" {
+		go a.lookForUpdates(context.WithoutCancel(r.Context()))
 	}
 	return nil, nil
 }
@@ -328,8 +340,12 @@ func folderSize(dir string) int64 {
 func (s *Server) chores(ctx context.Context) {
 	minute := time.NewTicker(time.Minute)
 	defer minute.Stop()
-	var thinned time.Time
+	var thinned, looked time.Time
 	for {
+		if time.Since(looked) > 24*time.Hour {
+			looked = time.Now()
+			go s.admin.lookForUpdates(ctx)
+		}
 		if time.Since(thinned) > 6*time.Hour {
 			thinned = time.Now()
 			if err := s.thin(ctx); err != nil {

@@ -35,6 +35,8 @@ type Server struct {
 	log    *slog.Logger
 	start  time.Time
 	backup func(context.Context, string) error
+	// secure is how it is reached: "domain", "certificate", or "" for http.
+	secure string
 }
 
 func newServer(store *Store, log *slog.Logger) *Server {
@@ -257,6 +259,13 @@ func (s *Server) access(space string, c caller) (access, error) {
 }
 
 var hexName = regexp.MustCompile(`^[0-9a-f]+$`)
+var domainName = regexp.MustCompile(`^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])$`)
+
+// isDomain says whether s can be the name of a certificate: a public one, with
+// a dot in it, and no address.
+func isDomain(s string) bool {
+	return len(s) <= 253 && domainName.MatchString(s) && net.ParseIP(s) == nil
+}
 
 func isHex(s string, bytes int) bool { return len(s) == bytes*2 && hexName.MatchString(s) }
 

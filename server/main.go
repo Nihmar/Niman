@@ -5,16 +5,17 @@ package main
 
 import (
 	"context"
-	"crypto/tls"
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"log/slog"
 	"net"
 	"net/http"
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -63,7 +64,7 @@ func run(args []string) error {
 	listen := flags.String("listen", env("NIMAN_LISTEN", ":8484"), "address and port (NIMAN_LISTEN)")
 	cert := flags.String("cert", env("NIMAN_CERT", ""), "certificate file, for https (NIMAN_CERT)")
 	key := flags.String("key", env("NIMAN_KEY", ""), "its key file (NIMAN_KEY)")
-	domain := flags.String("domain", env("NIMAN_DOMAIN", ""), "get a certificate for this name by itself; needs port 443 open (NIMAN_DOMAIN)")
+	domain := flags.String("domain", env("NIMAN_DOMAIN", ""), "get a certificate for this name by itself; needs port 443 open; off for none, whatever the page says (NIMAN_DOMAIN)")
 	flags.Parse(args)
 
 	switch command {
@@ -71,7 +72,7 @@ func run(args []string) error {
 		fmt.Println(version)
 		return nil
 	case "health":
-		return health(*listen, *cert != "" || *domain != "")
+		return health(*listen)
 	case "serve":
 		return serve(*data, *listen, *cert, *key, *domain)
 	case "backup", "code":
@@ -101,24 +102,22 @@ func run(args []string) error {
 	return fmt.Errorf("unknown command %q", command)
 }
 
-func health(listen string, secure bool) error {
+// health asks the server on this machine whether it is there. One on https
+// answers a plain request too, saying what it wants: that is enough, and needs
+// no name to look its certificate up by.
+func health(listen string) error {
 	_, port, err := net.SplitHostPort(listen)
 	if err != nil {
 		return err
 	}
-	scheme := "http"
-	if secure {
-		scheme = "https"
-	}
-	client := http.Client{Timeout: 5 * time.Second, Transport: &http.Transport{
-		// This machine asking itself: the name on the certificate is another.
-		TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}}
-	r, err := client.Get(scheme + "://127.0.0.1:" + port + "/v1/info")
+	client := http.Client{Timeout: 5 * time.Second}
+	r, err := client.Get("http://127.0.0.1:" + port + "/v1/info")
 	if err != nil {
 		return err
 	}
-	r.Body.Close()
-	if r.StatusCode != 200 {
+	defer r.Body.Close()
+	said, _ := io.ReadAll(io.LimitReader(r.Body, 1<<10))
+	if r.StatusCode != 200 && !strings.Contains(string(said), "HTTPS server") {
 		return fmt.Errorf("answered %d", r.StatusCode)
 	}
 	return nil
@@ -132,6 +131,20 @@ func serve(data, listen, cert, key, domain string) error {
 	}
 	defer store.close()
 	server := newServer(store, log)
+	// What the command says goes before what was written in the page, so that a
+	// name that does not work can be taken back.
+	switch {
+	case domain == "off":
+		domain = ""
+	case domain == "" && cert == "":
+		domain = server.setting("domain")
+	}
+	switch {
+	case domain != "":
+		server.secure = "domain"
+	case cert != "":
+		server.secure = "certificate"
+	}
 	code, err := store.setupCode()
 	if err != nil {
 		return err

@@ -705,6 +705,13 @@ func TestPage(t *testing.T) {
 	if s := send("GET", "/admin/state", false, nil); s != 200 {
 		t.Fatal(s)
 	}
+	if s := send("POST", "/admin/settings", true, map[string]string{"domain": "not a name"}); s != 400 {
+		t.Fatal(s)
+	}
+	said, _ := r.server.admin.state(nil, nil)
+	if space := said.(map[string]any)["spaces"].([]map[string]any)[0]; space["grown"] != space["size"] || space["size"] == int64(0) {
+		t.Fatal(space)
+	}
 	if s := send("POST", "/admin/settings", false, map[string]string{"quota": "1"}); s != 401 {
 		t.Fatal("another site could change the settings:", s)
 	}
@@ -791,5 +798,59 @@ func TestFormat(t *testing.T) {
 	}
 	if !f.Succession.valid(f.User) {
 		t.Error("the succession")
+	}
+}
+
+func TestNewerVersion(t *testing.T) {
+	said := "v0.7.10"
+	web := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, `{"tag_name": %q}`, said)
+	}))
+	defer web.Close()
+	url, own := latestRelease, version
+	latestRelease, version = web.URL, "0.7.9"
+	defer func() { latestRelease, version = url, own }()
+	r := newRig(t)
+	look := func(want string) {
+		t.Helper()
+		r.server.admin.lookForUpdates(context.Background())
+		if got := r.server.admin.newer.found(); got != want {
+			t.Fatalf("found %q, not %q", got, want)
+		}
+	}
+	look("") // not asked for: nobody is called
+	if err := r.server.store.setMeta("set.look-for-updates", "yes"); err != nil {
+		t.Fatal(err)
+	}
+	look("0.7.10")
+	said = "v0.7.9"
+	look("")
+	said = "ocr-engine-3"
+	look("")
+}
+
+func TestDomainNames(t *testing.T) {
+	for name, good := range map[string]bool{"notes.example.org": true, "a-b.example.co": true, "localhost": false,
+		"192.168.1.10": false, "https://example.org": false, "example.org/x": false, "-a.example.org": false, "": false} {
+		if isDomain(name) != good {
+			t.Errorf("%q: %v", name, !good)
+		}
+	}
+}
+
+// The check of a container, on http and where only https is spoken.
+func TestHealth(t *testing.T) {
+	r := newRig(t)
+	secure := httptest.NewTLSServer(r.server.handler())
+	defer secure.Close()
+	for _, web := range []*httptest.Server{r.web, secure} {
+		if err := health(web.Listener.Addr().String()); err != nil {
+			t.Error(err)
+		}
+	}
+	gone := r.web.Listener.Addr().String()
+	r.web.Close()
+	if health(gone) == nil {
+		t.Error("a server that is not there is well")
 	}
 }
