@@ -32,6 +32,7 @@ import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_gather.dart';
 import 'package:niman/src/ui/epub_line_keeper.dart';
 import 'package:niman/src/ui/epub_links.dart';
+import 'package:niman/src/ui/epub_look_follower.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_pane_find.dart';
 import 'package:niman/src/ui/epub_pane_look.dart';
@@ -40,7 +41,6 @@ import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/epub_read_aloud_host.dart';
 import 'package:niman/src/ui/epub_selection_actions.dart';
-import 'package:niman/src/ui/epub_status_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/file_marks.dart';
@@ -134,11 +134,12 @@ final class EpubPaneState extends State<EpubPane> {
     view: () => _readKey.currentState,
     scroll: _scroll,
   );
-  bool _held = false;
 
-  /// Whether the clock's line is over the book (#1414): it takes room at
-  /// the book's top, so coming or going it moves the text.
-  bool _status = false;
+  /// What the look and the controls move of the text.
+  late final EpubLookFollower _look = EpubLookFollower(
+    controls: _controls,
+    keeper: _keeper,
+  );
 
   /// The editing of the book's text (#1535).
   late final EpubEditHost _edit = EpubEditHost(
@@ -184,12 +185,10 @@ final class EpubPaneState extends State<EpubPane> {
     _controls
       ..follow(widget.fullScreen)
       ..addListener(_onControls);
-    EpubLooks.revision.addListener(_onLook);
     _edit
       ..addListener(_onEdit)
       ..follow(widget.fileChanges);
-    _status = _withStatus;
-    _keeper.attach();
+    _look.attach();
     _restarts = ReadingPositions.restarts.listen(_onRestart);
     unawaited(_open());
     _incognito = ReaderIncognito(tracker: () => _reading, show: _goBack)
@@ -224,37 +223,16 @@ final class EpubPaneState extends State<EpubPane> {
   /// Follows the controls and the shell's word on the screen: this pane's
   /// own taps and button, or the shell's Back.
   void _onControls() {
-    final held = _controls.holdsScreen;
-    final moves = held != _held;
-    final status = _withStatus;
-    if (moves || status != _status) {
-      _held = held;
-      _status = status;
-      _keeper.moved(held: held);
-    }
+    final moves = _look.followControls();
+    final held = _look.held;
     setState(() {
       if (moves) held ? _portal.show() : _portal.hide();
     });
     if (moves && held) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _held) _fullScreenFocus.requestFocus();
+        if (mounted && _look.held) _fullScreenFocus.requestFocus();
       });
     }
-  }
-
-  /// Whether full screen shows the clock's line, as the look asks.
-  bool get _withStatus {
-    final look = EpubLooks.look;
-    return _controls.immersive && (look.showClock || look.showBattery);
-  }
-
-  /// The look changed: a clock switched on or off in full screen moves the
-  /// book, and the line read stays where it is.
-  void _onLook() {
-    final status = _withStatus;
-    if (status == _status) return;
-    _status = status;
-    _keeper.moved(held: _held);
   }
 
   @override
@@ -311,8 +289,7 @@ final class EpubPaneState extends State<EpubPane> {
   @override
   void dispose() {
     unawaited(_restarts.cancel());
-    _keeper.detach();
-    EpubLooks.revision.removeListener(_onLook);
+    _look.detach();
     _controls.removeListener(_onControls);
     _edit
       ..removeListener(_onEdit)
@@ -615,17 +592,13 @@ final class EpubPaneState extends State<EpubPane> {
         keys: _zoomKeys,
         pane: pane,
       ),
-      child: _held ? const SizedBox.expand() : _zoomKeys(pane),
+      child: _look.held ? const SizedBox.expand() : _zoomKeys(pane),
     );
   }
 
   Widget _pane(BuildContext context) {
     final document = _document;
     final buffer = _opened?.buffer;
-    final look = EpubLooks.look;
-    final status = _withStatus
-        ? EpubStatusLine(clock: look.showClock, battery: look.showBattery)
-        : null;
     _contents.bookmarks = _bookmarks.ready ? _bookmarks : null;
     return _edit.wrap(
       ColoredBox(
@@ -685,7 +658,7 @@ final class EpubPaneState extends State<EpubPane> {
           },
           shown: _controls.shown,
           floating: _controls.floating,
-          status: status,
+          status: _look.statusLine,
           sign: _incognito.sign(context, small: _controls.floating),
           inOverlay: _controls.holdsScreen,
           onScroll: _controls.scrolled,
