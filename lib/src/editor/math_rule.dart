@@ -46,12 +46,6 @@ bool isDisplayOpen(String trimmed) =>
 /// Whether [trimmed] closes a multi-line display block.
 bool isDisplayClose(String trimmed) => trimmed.startsWith(r'$$');
 
-/// The index of the first `$` of a leading `$$` marker on [line], or -1.
-int displayMarkerStart(String line) {
-  final trimmed = line.trimLeft();
-  return trimmed.startsWith(r'$$') ? line.length - trimmed.length : -1;
-}
-
 /// The first inline-math span in [line] at/after [from], or null.
 ///
 /// The span covers the markers (`$…$`); the LaTeX is `line.substring(s + 1,

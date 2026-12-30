@@ -181,15 +181,6 @@ final class ShellTabSwitch {
     select(start);
   }
 
-  /// Leaves the hidden tab on screen for the one it was opened from, or
-  /// the start destination when that one has been hidden since: as a tap
-  /// on it, so the quick note comes back as a note, not as its empty tab.
-  void leaveHiddenTab() {
-    destinationSelected(
-      nav.shown(nav.hiddenReturn) ? nav.hiddenReturn : startTab,
-    );
-  }
-
   /// Shows [tab] in [pane] (#712), where it is already open or not; the
   /// tree and dock stay put.
   void showContentTab(ShellTab tab, int pane) {

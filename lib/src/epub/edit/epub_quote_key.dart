@@ -50,9 +50,6 @@ final class QuoteKey {
   int rawEnd(int index) => index == 0 ? 0 : _raw[index - 1] + 1;
 }
 
-/// [raw] as a quote reads: see [QuoteKey].
-String quoteText(String raw) => QuoteKey.of(raw).text;
-
 bool _drawsNothing(int unit) =>
     unit == 0xFFFC ||
     unit == 0x00AD ||

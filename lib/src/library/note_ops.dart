@@ -163,10 +163,6 @@ final class NoteOps implements NoteOperations {
   /// server.
   SyncHintSink? syncHints;
 
-  /// How long a sync write keeps the file watcher's echo of it out of
-  /// the queue.
-  static const Duration syncEchoWindow = NoteSyncWrites.echoWindow;
-
   /// The writes the sync makes, and the echo window they keep.
   late final NoteSyncWrites _syncWrites = NoteSyncWrites(
     root: root,

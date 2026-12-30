@@ -232,22 +232,6 @@ final class FoldTree {
     return (key: found.key, end: found.end, weight: found.weight);
   }
 
-  /// The weights of the ranges whose key is before [x].
-  int weightBefore(int x) {
-    var node = _root;
-    var before = 0;
-    while (node != null) {
-      _push(node);
-      if (node.key < x) {
-        before += (node.left?.sum ?? 0) + node.weight;
-        node = node.right;
-      } else {
-        node = node.left;
-      }
-    }
-    return before;
-  }
-
   /// The weights of the ranges whose `key - weightBefore(key)` is below
   /// [row]: for ranges that hide lines, the lines hidden above the line drawn
   /// in row [row]. The ranges must not overlap, or the order that is walked is

@@ -121,10 +121,6 @@ final class SearchQuery {
     sort: sort,
   );
 
-  /// Whether the notes it names are decided by the filters and exclusions
-  /// alone, with no word to match.
-  bool get isFiltersOnly => branches.isEmpty && !isEmpty;
-
   /// [text] with the filter at [span] taken out, and the space it leaves.
   String without(QuerySpan span) {
     var start = span.start;

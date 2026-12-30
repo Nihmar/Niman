@@ -287,25 +287,6 @@ final class ReplaceRunner implements ReplaceSource {
     );
   }
 
-  /// The matches of [term], read as [mode] says, in the notes at
-  /// [candidates] (library-relative): the preview of a replace, whatever
-  /// found the notes.
-  Future<List<ReplaceMatchNote>> previewNotes(
-    List<String> candidates,
-    String term, {
-    required bool caseSensitive,
-    ReplaceMode mode = ReplaceMode.words,
-  }) async {
-    final preview = await _preview(
-      ListNoteSource(candidates),
-      term,
-      mode: mode,
-      caseSensitive: caseSensitive,
-      limit: 1 << 30,
-    ).last;
-    return preview.notes;
-  }
-
   Stream<ReplacePreview> _preview(
     NoteSource source,
     String term, {

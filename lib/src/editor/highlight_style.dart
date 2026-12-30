@@ -17,10 +17,6 @@ import 'package:niman/src/core/theme_tokens.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 
-/// The style of the *heading text* — the region after a `#…` marker,
-/// which the tokenizer leaves unmarked: bold, at the base row size.
-const TextStyle markdownHeadingStyle = TextStyle(fontWeight: FontWeight.bold);
-
 /// The style of [token] with the constructs around it ([Token.outer]): each
 /// one's override laid over the one outside it, the token's own last, so
 /// the innermost decides a colour — and the lines are added up rather than

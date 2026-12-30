@@ -63,9 +63,6 @@ final class ContentsEntry {
   /// The file its own link points at.
   String? get file => place?.file ?? target?.file;
 
-  /// Whether the book has it already.
-  bool get isKept => nav != null || ncx != null;
-
   /// The entry titled [title].
   ContentsEntry titled(String title) => _with(title: title);
 

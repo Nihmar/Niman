@@ -93,11 +93,6 @@ SelectionLook selectionLookOf(PaletteTokens tokens) {
   return (tint: tint, label: label);
 }
 
-/// The fill of a chosen chip or segment: [tokens]' accent, translucent, so it
-/// lies over whatever surface the control is on.
-Color selectedFill(PaletteTokens tokens) =>
-    tokens.accent.withValues(alpha: selectionLookOf(tokens).tint);
-
 /// The chip theme: a chosen chip is tinted and outlined in the accent.
 ///
 /// An unchosen chip keeps Material's look, which [scheme] gives. The chosen

@@ -155,7 +155,7 @@ abstract final class BlockParser {
   /// the scanner did not make, which carries no state.
   ///
   /// A footnote definition around them takes its part first
-  /// ([footnotePrefixLength]).
+  /// ([footnotePrefix]).
   static int itemPrefixLength(Block block, String line) =>
       itemPrefix(block, line).$1;
 
@@ -214,12 +214,9 @@ abstract final class BlockParser {
 
   /// How much of [line], a line of [block], the footnote definition it
   /// stands in takes off: the label on the definition's own line, four
-  /// columns on a line indented into it, nothing on a lazy one.
-  static int footnotePrefixLength(Block block, String line) =>
-      footnotePrefix(block, line).$1;
-
-  /// [footnotePrefixLength], and the columns of a tab its four ended inside
-  /// of, left over toward an item inside it.
+  /// columns on a line indented into it, nothing on a lazy one. And the
+  /// columns of a tab its four ended inside of, left over toward an item
+  /// inside it.
   static (int, int) footnotePrefix(Block block, String line) {
     if (block.footnote == 0) return (0, 0);
     if (block.footnote == Block.opensFootnote) {

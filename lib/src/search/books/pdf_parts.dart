@@ -48,19 +48,3 @@ final class PdfTexts {
   /// Closes the PDF, waiting for pdfium to let the file go.
   Future<void> close() => _document.dispose();
 }
-
-/// The text of page [number] (from 1) of the PDF at [path], cleaned as the
-/// index reads it; empty when the page has none or the PDF cannot be read.
-Future<String> pdfPageText(
-  String path,
-  int number, {
-  required PdfiumStarter start,
-}) async {
-  final texts = await PdfTexts.open(path, start: start);
-  try {
-    if (number < 1 || number > texts.pageCount) return '';
-    return await texts.pageText(number);
-  } finally {
-    await texts.close();
-  }
-}

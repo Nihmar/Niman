@@ -115,7 +115,4 @@ abstract final class DivSyntax {
     if (share == null || share.isNaN || share <= 0) return null;
     return share;
   }
-
-  /// Whether [text] is a fence line: an opener or a closer.
-  static bool isFence(String text) => closes(text) || opening(text) != null;
 }

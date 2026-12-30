@@ -16,18 +16,6 @@ import 'package:meta/meta.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/frontmatter/typed_note.dart';
 
-/// The frontmatter keys the app itself acts on.
-///
-/// Everything else is stored and filterable but drives nothing: it is the
-/// user's vocabulary, not the app's.
-const Set<String> knownFrontmatterKeys = {
-  'title',
-  'tags',
-  'date',
-  'pinned',
-  'aliases',
-};
-
 /// A frontmatter key with the number of notes that declare it.
 final class FieldKeyCount {
   /// Creates a key count.
