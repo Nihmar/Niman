@@ -18,6 +18,7 @@ import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/log_file.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/memory_reclaim_observer.dart';
+import 'package:niman/src/core/sealed/plain_copy.dart';
 import 'package:niman/src/core/shortcuts.dart';
 import 'package:niman/src/core/single_instance.dart';
 import 'package:niman/src/core/word_segmenter/platform_word_segmenter.dart';
@@ -34,6 +35,8 @@ Future<void> main(List<String> args) async {
   // every dialog unless told not to look for one.
   if (Platform.isMacOS) await FilePicker.skipEntitlementsChecks();
   CrashReporter.install();
+  // What a run that was cut short left readable of an encrypted library.
+  unawaited(forgetPlainCopies());
   // Before anything asks: a key pressed until then counts too.
   KeyboardPresence.shared.listen();
   // Before anything keeps a cache: the system's call for memory and the

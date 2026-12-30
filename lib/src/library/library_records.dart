@@ -3,6 +3,7 @@ import 'package:niman/src/core/settings/device_settings_store.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/library/container_path.dart';
 import 'package:niman/src/library/library_registry.dart';
+import 'package:niman/src/library/library_seals.dart';
 import 'package:niman/src/sync/sync_secrets.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/widget/widget_configs.dart';
@@ -42,6 +43,7 @@ final class LibraryRecords {
   /// the folder is untouched.
   Future<void> forget(AppDatabase db, String libraryPath) async {
     await LibraryRegistry(db).forget(libraryPath);
+    await LibrarySeals.shared.forgetKey(libraryPath);
     // Widgets pointing at it would open a library the home screen no
     // longer lists; their rows go with the entry (issue 6).
     await WidgetConfigStore(db).removeForLibrary(libraryPath);

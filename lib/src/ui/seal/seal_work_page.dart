@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/sealed/library_seal.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -35,6 +36,8 @@ final class SealWorkPage extends StatefulWidget {
 }
 
 final class _SealWorkPageState extends State<SealWorkPage> {
+  static const _log = AppLogger(name: 'seal');
+
   (int, int)? _progress;
   String? _result;
 
@@ -57,6 +60,7 @@ final class _SealWorkPageState extends State<SealWorkPage> {
           ? widget.done
           : AppStrings.sealLeft(left.join(', '));
     } on Object catch (error) {
+      _log.error('$error');
       result = '$error';
     }
     await session.open(root, create: false);

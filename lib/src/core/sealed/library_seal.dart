@@ -160,13 +160,19 @@ abstract final class LibrarySeal {
         final (int done, int all) = message as (int, int);
         progress?.call(done, all);
       });
-    final to = port.sendPort;
     try {
-      return await Isolate.run(() => work((root, key, to)));
+      return await _apart((root, key, port.sendPort), work);
     } finally {
       port.close();
     }
   }
+
+  // On its own, so that the isolate is sent these and nothing else: beside
+  // the progress it was sent the whole screen that shows it.
+  static Future<List<String>> _apart(
+    (String, Uint8List, SendPort) job,
+    List<String> Function((String, Uint8List, SendPort)) work,
+  ) => Isolate.run(() => work(job));
 
   static List<String> _files(String root, {required bool sealed}) => [
     for (final one in rawDirectory(

@@ -45,6 +45,8 @@ final class LibrarySeals {
   /// none does.
   final ValueNotifier<String?> asks = ValueNotifier(null);
 
+  Future<void> _strays = Future.value();
+
   static String _name(String root) => 'seal.${libraryIndexKey(root)}';
 
   /// Lets the app read the library at [root], when it is encrypted: with the
@@ -65,7 +67,7 @@ final class LibrarySeals {
       await _install(root, kept);
     }
     DeviceFolders.sealedLibrary = root;
-    unawaited(_sealStrays(root));
+    _strays = _sealStrays(root);
   }
 
   /// [admit] for something that runs with no one to ask, a widget or a
@@ -143,15 +145,26 @@ final class LibrarySeals {
     }
   }
 
+  /// Takes the key of the library at [root] off the system's store, when one
+  /// is there; only its password opens it then.
+  Future<void> forgetKey(String root) async {
+    try {
+      await _keys.delete(_name(root));
+    } on Object catch (error) {
+      _log.warning('the key kept is still there: $error');
+    }
+  }
+
   /// Forgets the key of the library at [root], which must be closed: from
   /// here on only the password opens it.
   Future<void> lock(String root) async {
-    await _keys.delete(_name(root));
+    await forgetKey(root);
     await _forget(root);
     asks.value = root;
   }
 
   Future<void> _forget(String root) async {
+    await _strays;
     final own = {root, ...await DeviceFolders.own(root)};
     SealedFiles.roots = [
       for (final one in SealedFiles.roots)
@@ -198,12 +211,13 @@ final class LibrarySeals {
   }) async {
     final key = await LibrarySeal.unlock(root, password);
     if (!SealedFiles.covers(root)) await _install(root, key);
+    await _strays;
     final drafts = await _drafts(root);
     final own = await DeviceFolders.own(root);
     final left = await LibrarySeal.openFiles(root, key, progress: progress);
     if (left.isNotEmpty) return left;
     await _carry(drafts, own.first, await DeviceFolders.support());
-    await _keys.delete(_name(root));
+    await forgetKey(root);
     await _forget(root);
     for (final folder in own) {
       await _drop(folder);
