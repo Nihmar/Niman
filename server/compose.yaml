@@ -1,0 +1,12 @@
+# docker compose up -d, then `docker compose logs` for the setup code.
+# docs/user/server.md says what to put in front of it to reach it from outside.
+services:
+  niman:
+    image: ghcr.io/nihmar/niman-server:latest
+    restart: unless-stopped
+    ports:
+      - "8484:8484"
+    volumes:
+      - niman-data:/data
+volumes:
+  niman-data:

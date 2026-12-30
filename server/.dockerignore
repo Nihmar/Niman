@@ -1,0 +1,4 @@
+niman-server*
+niman-data
+testdata
+*_test.go
