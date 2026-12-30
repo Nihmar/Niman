@@ -89,6 +89,7 @@ final class IsolateSyncTransfers implements SyncTransfers {
     String? ifMatch,
     bool ifNoneMatch = false,
     DateTime? modified,
+    bool checksum = false,
   }) async => await _call<WebDavUpload>(
     'PUT $path',
     (id) => UploadRequest(
@@ -98,6 +99,7 @@ final class IsolateSyncTransfers implements SyncTransfers {
       ifMatch: ifMatch,
       ifNoneMatch: ifNoneMatch,
       modified: modified,
+      checksum: checksum,
     ),
   );
 

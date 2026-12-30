@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:crypto/crypto.dart' show sha1;
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/sync/webdav/webdav_client.dart';
 import 'package:niman/src/sync/webdav/webdav_failure.dart';
+import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 
 /// What a destination can do, as measured by [probeWebDav]
 /// (docs/records/sync.md, "Server capabilities").
@@ -25,7 +27,14 @@ final class WebDavCapabilities {
     this.fileIds = false,
     this.checksums = false,
     this.ocMtime = false,
+    this.putEtags = false,
+    this.folderMove = false,
+    this.revision = currentRevision,
   });
+
+  /// What the probe measures now: raised when it measures something more, so
+  /// that a result stored before that is measured again.
+  static const currentRevision = 1;
 
   /// How old a probe may get before a sync runs it again.
   static const maxAge = Duration(days: 30);
@@ -56,14 +65,27 @@ final class WebDavCapabilities {
   /// Items carry `oc:fileid` (remote renames are detectable).
   final bool fileIds;
 
-  /// Items carry `oc:checksums`.
+  /// A file is listed with the SHA-1 of its content (`oc:checksums`) when it
+  /// was sent with one.
   final bool checksums;
 
   /// The server keeps the `X-OC-Mtime` sent with an upload.
   final bool ocMtime;
 
-  /// Whether the probe is old enough to run again at [now].
-  bool isStale(DateTime now) => now.difference(probedAt) > maxAge;
+  /// The answer to a `PUT` carries the ETag the file is then listed with, so
+  /// an upload needs no listing after it.
+  final bool putEtags;
+
+  /// `MOVE` of a folder takes everything in it.
+  final bool folderMove;
+
+  /// Which [currentRevision] of the probe measured this.
+  final int revision;
+
+  /// Whether the probe is old enough to run again at [now], or measured less
+  /// than it does today.
+  bool isStale(DateTime now) =>
+      revision != currentRevision || now.difference(probedAt) > maxAge;
 
   /// One line for the log: every capability with the fallback it picks.
   String describe() => [
@@ -81,9 +103,11 @@ final class WebDavCapabilities {
     else
       'no If-None-Match (PROPFIND before PUT)',
     if (move) 'MOVE' else 'no MOVE (DELETE + PUT)',
+    if (folderMove) 'folder MOVE' else 'no folder MOVE (file by file)',
     if (fileIds) 'file ids' else 'no file ids (renames = delete + create)',
-    if (checksums) 'checksums' else 'no checksums (sha256 while streaming)',
+    if (checksums) 'checksums' else 'no checksums (equal files are downloaded)',
     if (ocMtime) 'X-OC-Mtime' else "no X-OC-Mtime (server's mtime)",
+    if (putEtags) 'ETag on PUT' else 'no ETag on PUT (PROPFIND after PUT)',
   ].join('; ');
 
   /// The JSON stored in `sync_destinations.capabilities`.
@@ -98,6 +122,9 @@ final class WebDavCapabilities {
     'fileIds': fileIds,
     'checksums': checksums,
     'ocMtime': ocMtime,
+    'putEtags': putEtags,
+    'folderMove': folderMove,
+    'revision': revision,
   };
 
   /// [toJson]'s JSON as text.
@@ -111,6 +138,7 @@ final class WebDavCapabilities {
     if (probedAt is! int) return null;
     bool flag(String key) => json[key] == true;
     final dav = json['dav'];
+    final revision = json['revision'];
     return WebDavCapabilities(
       probedAt: DateTime.fromMillisecondsSinceEpoch(probedAt),
       davClasses: {
@@ -126,6 +154,9 @@ final class WebDavCapabilities {
       fileIds: flag('fileIds'),
       checksums: flag('checksums'),
       ocMtime: flag('ocMtime'),
+      putEtags: flag('putEtags'),
+      folderMove: flag('folderMove'),
+      revision: revision is int ? revision : 0,
     );
   }
 
@@ -187,18 +218,23 @@ Future<WebDavCapabilities> probeWebDav(
         status: e.status,
       );
     }
-    await _put(client, file, 'niman probe 1');
+    final put1 = await _put(client, file, 'niman probe 1');
     final folder1 = await client.stat(scratch, collection: true);
     final file1 = await client.stat(file);
     if (file1 == null) {
       throw const WebDavUnsupported('an uploaded file is not listed');
     }
-    await _put(client, file, 'niman probe 2, longer');
+    final put2 = await _put(client, file, 'niman probe 2, longer');
     final folder2 = await client.stat(scratch, collection: true);
     final file2 = await client.stat(file);
 
     final fileEtags =
         file1.etag != null && file2?.etag != null && file1.etag != file2?.etag;
+    // Letter for letter, and strong: what is recorded from the answer is what
+    // the next listing is compared with.
+    bool answers(WebDavUpload put, WebDavResource? listed) =>
+        ifMatchGuard(put.etag) != null && put.etag == listed?.etag;
+    final putEtags = fileEtags && answers(put1, file1) && answers(put2, file2);
     final collectionEtags =
         folder1?.etag != null &&
         folder2?.etag != null &&
@@ -210,6 +246,16 @@ Future<WebDavCapabilities> probeWebDav(
     final ifNoneMatch = await _refused(
       () => _put(client, file, 'niman probe 4', ifNoneMatch: true),
     );
+
+    var checksums = false;
+    try {
+      const text = 'niman probe, with its checksum';
+      final sum = sha1.convert(utf8.encode(text)).toString();
+      await _put(client, file, text, sha1: sum);
+      checksums = (await client.stat(file))?.checksums['sha1'] == sum;
+    } on WebDavFailure catch (e) {
+      if (saysNothingOfSupport(e)) rethrow;
+    }
 
     var ocMtime = false;
     final stamp = DateTime.utc(2001, 2, 3, 4, 5, 6);
@@ -231,6 +277,18 @@ Future<WebDavCapabilities> probeWebDav(
       if (e is WebDavAuthFailure || e is WebDavRetryable) rethrow;
     }
 
+    var folderMove = false;
+    try {
+      if (move) {
+        await client.move('$scratch/sub', '$scratch/moved', collection: true);
+        folderMove =
+            await client.stat('$scratch/moved/b.txt') != null &&
+            await client.stat('$scratch/sub', collection: true) == null;
+      }
+    } on WebDavFailure catch (e) {
+      if (saysNothingOfSupport(e)) rethrow;
+    }
+
     final capabilities = WebDavCapabilities(
       probedAt: now(),
       davClasses: dav,
@@ -240,8 +298,10 @@ Future<WebDavCapabilities> probeWebDav(
       ifNoneMatch: ifNoneMatch,
       move: move,
       fileIds: file1.fileId != null,
-      checksums: file1.checksums.isNotEmpty,
+      checksums: checksums,
       ocMtime: ocMtime,
+      putEtags: putEtags,
+      folderMove: folderMove,
     );
     _log.info(
       'probe: done in ${clock.elapsedMilliseconds} ms: '
@@ -290,6 +350,7 @@ Future<WebDavUpload> _put(
   String? ifMatch,
   bool ifNoneMatch = false,
   DateTime? modified,
+  String? sha1,
 }) {
   final bytes = utf8.encode(text);
   return client.upload(
@@ -299,6 +360,7 @@ Future<WebDavUpload> _put(
     ifMatch: ifMatch,
     ifNoneMatch: ifNoneMatch,
     modified: modified,
+    sha1: sha1,
   );
 }
 

@@ -1,6 +1,7 @@
 import 'package:meta/meta.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/remote_folder_moves.dart';
 import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/sync/webdav/webdav_probe.dart';
 
@@ -59,6 +60,7 @@ final class SyncSurvey {
     required this.remoteSha,
     required this.folders,
     required this.movedFolders,
+    required this.remoteFolderMoves,
     required this.serverDate,
   });
 
@@ -86,6 +88,9 @@ final class SyncSurvey {
   /// The folder each local move of the plan took with it, by the move's
   /// target (`movedFolder`): telling needs both whole listings.
   final Map<String, ({String from, String to})> movedFolders;
+
+  /// The folders the plan's moves on the server take whole.
+  final List<RemoteFolderMove> remoteFolderMoves;
 
   /// The server's clock on the last answer, or null.
   final DateTime? serverDate;

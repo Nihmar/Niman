@@ -1,5 +1,6 @@
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/remote_folder_moves.dart';
 import 'package:niman/src/sync/sync_report.dart';
 import 'package:niman/src/sync/transfers/sync_transfers.dart';
 import 'package:niman/src/sync/webdav/webdav_client.dart';
@@ -23,6 +24,7 @@ final class SyncRunContext {
     required this.folders,
     required this.report,
     this.movedFolders = const {},
+    this.remoteFolderMoves = const [],
   });
 
   /// The client for the destination: the small requests go through it.
@@ -51,6 +53,9 @@ final class SyncRunContext {
 
   /// The folder each local move took with it, by the move's target.
   final Map<String, ({String from, String to})> movedFolders;
+
+  /// The folders the plan's moves on the server take whole.
+  final List<RemoteFolderMove> remoteFolderMoves;
 
   /// The remote folders known to exist; grows as the run creates them.
   final Set<String> folders;

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/sync/sync_step_pool.dart';
+import 'package:niman/src/sync/sync_walk.dart';
 
 /// A step of a test run: a name, whether it may overlap, and the key of
 /// what it works on.
@@ -201,5 +202,56 @@ void main() {
     await pool.run([_parallel('a'), _barrier('b')], (s) async {});
 
     expect(pool.aborted, isFalse);
+  });
+
+  group('a walk', () {
+    test('overlaps up to its limit and reaches everything', () async {
+      const under = {
+        '': ['a', 'b', 'c', 'd', 'e'],
+        'a': ['a/1', 'a/2'],
+        'a/2': ['a/2/x'],
+      };
+      final waiting = <String, Completer<void>>{};
+      final visited = <String>{};
+      var peak = 0;
+      final walk = walkOverlapping([''], (step) async {
+        final gate = waiting[step] = Completer<void>();
+        if (waiting.length > peak) peak = waiting.length;
+        await gate.future;
+        waiting.remove(step);
+        expect(visited.add(step), isTrue, reason: '$step twice');
+        return under[step] ?? const [];
+      }, limit: 3);
+      while (visited.length < 9) {
+        await pumpEventQueue();
+        expect(waiting, isNotEmpty);
+        waiting.values.last.complete();
+        await pumpEventQueue();
+      }
+      await walk;
+      expect(peak, 3);
+      expect(visited, {'', 'a', 'b', 'c', 'd', 'e', 'a/1', 'a/2', 'a/2/x'});
+    });
+
+    test(
+      'that fails starts nothing more, and waits for what is going',
+      () async {
+        final slow = Completer<void>();
+        final started = <int>[];
+        Object? error;
+        final walk = walkOverlapping([3, 2, 1], (step) async {
+          started.add(step);
+          if (step == 1) throw StateError('no answer');
+          await slow.future;
+          return [4];
+        }, limit: 2).catchError((Object e) => error = e);
+        await pumpEventQueue();
+        expect(error, isNull, reason: 'one is still going');
+        slow.complete();
+        await walk;
+        expect(error, isA<StateError>());
+        expect(started, [1, 2]);
+      },
+    );
   });
 }

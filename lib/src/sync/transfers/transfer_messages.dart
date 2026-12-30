@@ -108,6 +108,7 @@ final class UploadRequest extends TransferRequest {
     this.ifMatch,
     this.ifNoneMatch = false,
     this.modified,
+    this.checksum = false,
   });
 
   /// The remote path.
@@ -124,6 +125,9 @@ final class UploadRequest extends TransferRequest {
 
   /// The `X-OC-Mtime` to send.
   final DateTime? modified;
+
+  /// Whether to send the file's SHA-1.
+  final bool checksum;
 
   @override
   String get what => 'PUT $path';

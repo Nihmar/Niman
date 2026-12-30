@@ -299,6 +299,37 @@ final class SyncStore {
     return {for (final row in rows) row.path: row};
   }
 
+  /// The agreed items of [libraryPath] at [paths] and under each of them, read
+  /// by key and not by going over the library's.
+  Future<Map<String, SyncItem>> itemsUnder(
+    String libraryPath,
+    Iterable<String> paths,
+  ) async {
+    final library = p.normalize(libraryPath);
+    final items = <String, SyncItem>{};
+    for (final path in paths) {
+      final rows =
+          await (_db.select(_db.syncItems)..where(
+                (t) =>
+                    t.libraryPath.equals(library) &
+                    (t.path.equals(path) |
+                        // What starts with `path/`: `0` is what follows `/`.
+                        (t.path.isBiggerOrEqualValue('$path/') &
+                            t.path.isSmallerThanValue('${path}0'))),
+              ))
+              .get();
+      for (final row in rows) {
+        items[row.path] = row;
+      }
+    }
+    return items;
+  }
+
+  /// How many agreed items [libraryPath] has.
+  Future<int> countItems(String libraryPath) => _db.syncItems
+      .count(where: (t) => t.libraryPath.equals(p.normalize(libraryPath)))
+      .getSingle();
+
   /// Whether [libraryPath] has an agreed item at all.
   Future<bool> hasItems(String libraryPath) async {
     final any =

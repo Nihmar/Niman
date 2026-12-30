@@ -1,6 +1,7 @@
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/sync/moved_folder.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/remote_folder_moves.dart';
 import 'package:niman/src/sync/survey/sync_survey.dart';
 import 'package:niman/src/sync/sync_folder_memory.dart';
 import 'package:niman/src/sync/sync_scanner.dart';
@@ -52,7 +53,6 @@ final class SyncSurveyor {
   /// Runs the survey; [onComparing] is called when both sides are listed.
   Future<SyncSurvey> run({void Function()? onComparing}) async {
     final root = request.root;
-    final allRows = await store.items(root);
     final scanner = SyncScanner(
       root: root,
       store: store,
@@ -63,22 +63,27 @@ final class SyncSurveyor {
     // A phase left by an exception still took its time (#1107).
     try {
       scan = request.quick
-          ? await scanner.scanQuick(client, request.hints, allRows)
-          : await _scanFull(scanner, allRows);
+          ? await scanner.scanQuick(client, request.hints)
+          : await _scanFull(scanner, await store.items(root));
     } finally {
       _scanning.stop();
     }
+    // A quick run read the rows it looks at; the guard against a mass deletion
+    // measures against all there are.
+    final rowCount = request.quick
+        ? await store.countItems(root)
+        : scan.rows.keys.where(isSyncablePath).length;
     _log.info(
       'scan: ${request.quick ? 'quick, ' : ''}${scan.local.length} local '
       'files, ${scan.remote.length} remote files, ${scan.folders.length} '
-      'remote folders known, ${scan.rows.length} of ${allRows.length} agreed '
+      'remote folders known, ${scan.rows.length} of $rowCount agreed '
       'rows (${_scanning.elapsedMilliseconds} ms)',
     );
     onComparing?.call();
 
     final localSha = <String, String>{};
     final remoteSha = <String, String>{};
-    final rowCount = allRows.keys.where(isSyncablePath).length;
+    var same = const <String>{};
     SyncPlan decide() => planSync(
       local: scan.local,
       remote: scan.remote,
@@ -86,6 +91,7 @@ final class SyncSurveyor {
       capabilities: request.capabilities,
       localSha256: localSha,
       remoteSha256: remoteSha,
+      sameContent: same,
       rowCount: rowCount,
     );
     var plan = decide();
@@ -98,6 +104,10 @@ final class SyncSurveyor {
       ) {
         await scanner.hash(transfers, plan, localSha, remoteSha);
         plan = decide();
+      }
+      if (request.capabilities.checksums) {
+        same = await scanner.sameByChecksum(plan, scan);
+        if (same.isNotEmpty) plan = decide();
       }
     } finally {
       _hashing.stop();
@@ -131,6 +141,17 @@ final class SyncSurveyor {
     );
   }
 
+  /// Whether the scan looked at the whole of [folder]: a quick one did for its
+  /// queued paths and what is under them.
+  bool _wasListed(String folder) =>
+      !request.quick ||
+      request.hints.any(
+        (hint) => [
+          hint.path,
+          ?hint.fromPath,
+        ].any((path) => folder == path || folder.startsWith('$path/')),
+      );
+
   /// [plan] with what its steps read of the [scan], and nothing else of it.
   SyncSurvey _outcome(
     SyncPlan plan,
@@ -162,6 +183,14 @@ final class SyncSurveyor {
               localSha: localSha,
             ),
       },
+      remoteFolderMoves: request.capabilities.folderMove
+          ? remoteFolderMoves(
+              plan,
+              remote: scan.remote.keys,
+              folders: scan.folders,
+              listed: _wasListed,
+            )
+          : const [],
       serverDate: client.serverDate,
     );
   }

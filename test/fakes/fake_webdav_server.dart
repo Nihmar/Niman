@@ -29,6 +29,7 @@ final class _Node {
   final bool folder;
   Uint8List bytes;
   int version;
+  String? checksum;
   DateTime modified = DateTime.utc(2000);
   late final String id = '${_ids++}'.padLeft(8, '0');
 
@@ -111,10 +112,14 @@ final class FakeWebDavServer {
   /// `MOVE` is implemented.
   bool supportMove = true;
 
+  /// What `MOVE` of a folder answers, when only files are moved.
+  int? refuseFolderMoves;
+
   /// `oc:fileid` is served.
   bool fileIds = false;
 
-  /// `oc:checksums` (SHA1 placeholder) is served.
+  /// `oc:checksums` is served for a file sent with an `OC-Checksum`, and no
+  /// other, as Nextcloud does.
   bool checksums = false;
 
   /// `X-OC-Mtime` is honored.
@@ -149,6 +154,10 @@ final class FakeWebDavServer {
   /// The server's clock: file mtimes (whole seconds) and the `Date`
   /// header. Tests move it to put writes in different seconds.
   DateTime Function() clock = DateTime.now;
+
+  /// Set, every request waits this long before it is served: the round trip
+  /// of a real link.
+  Duration? latency;
 
   /// Called with every request before it is answered — for a test that
   /// has another client change the tree at one precise point of a run.
@@ -250,6 +259,7 @@ final class FakeWebDavServer {
       node
         ..bytes = Uint8List.fromList(bytes)
         ..version = ++_tick
+        ..checksum = null
         ..modified = _second(clock());
     }
     _touchAncestors(path);
@@ -330,6 +340,7 @@ final class FakeWebDavServer {
     requests.add(received);
     request.response.headers.date = clock();
     try {
+      if (latency case final pause?) await Future<void>.delayed(pause);
       beforeAnswer?.call(received);
       await _route(request, headers);
     } on Object catch (e) {
@@ -521,10 +532,10 @@ final class FakeWebDavServer {
         out.write('<${p}getetag>${_etag(item)}</${p}getetag>');
       }
       if (fileIds) out.write('<oc:fileid>${item.id}</oc:fileid>');
-      if (checksums && !item.folder) {
+      if (checksums && item.checksum != null) {
         out.write(
-          '<oc:checksums><oc:checksum>SHA1:ABCDEF MD5:0123 '
-          '</oc:checksum></oc:checksums>',
+          '<oc:checksums><oc:checksum>${item.checksum}</oc:checksum>'
+          '</oc:checksums>',
         );
       }
       // What the server lacks comes back 404, as real servers do.
@@ -660,7 +671,7 @@ final class FakeWebDavServer {
       }
     }
     putFile(path, bytes);
-    final node = _tree[path]!;
+    final node = _tree[path]!..checksum = headers['oc-checksum'];
     final mtime = int.tryParse(headers['x-oc-mtime'] ?? '');
     if (ocMtime && mtime != null) {
       node.modified = DateTime.fromMillisecondsSinceEpoch(
@@ -693,6 +704,10 @@ final class FakeWebDavServer {
     final target = segments.skip(1).where((s) => s.isNotEmpty).join('/');
     if (!_tree.containsKey(path)) {
       response.statusCode = 404;
+      return;
+    }
+    if (_tree[path]!.folder && refuseFolderMoves != null) {
+      response.statusCode = refuseFolderMoves!;
       return;
     }
     if (!(_tree[_parent(target)]?.folder ?? false)) {

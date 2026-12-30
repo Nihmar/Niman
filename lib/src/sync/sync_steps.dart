@@ -2,17 +2,20 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart' show SyncItem;
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/sync/reconcile.dart';
 import 'package:niman/src/sync/sync_conflict_merge.dart';
 import 'package:niman/src/sync/sync_new_file_download.dart';
 import 'package:niman/src/sync/sync_run_context.dart';
+import 'package:niman/src/sync/sync_scanner.dart';
 import 'package:niman/src/sync/sync_sides.dart';
 import 'package:niman/src/sync/sync_step_failure.dart';
 import 'package:niman/src/sync/sync_step_outcome.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/sync/webdav/webdav_failure.dart';
+import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/sync/webdav/webdav_probe.dart';
 import 'package:path/path.dart' as p;
 
@@ -32,6 +35,8 @@ final class SyncStepRunner {
     required this.merger,
     required this.hashPasses,
   });
+
+  static const _log = AppLogger(name: 'sync');
 
   /// Absolute path of the library root.
   final String root;
@@ -285,16 +290,8 @@ final class SyncStepRunner {
         try {
           await c.client.move(from, d.path);
         } on WebDavUnsupported {
-          // The probe said MOVE works; it does not any more. Probe again on
-          // the next run, and let it plan DELETE + PUT.
-          await store.setCapabilities(
-            root,
-            WebDavCapabilities.fromJson({
-                  ...c.capabilities.toJson(),
-                  'move': false,
-                }) ??
-                c.capabilities,
-          );
+          // The next run plans DELETE + PUT.
+          await _without(c, 'move');
           rethrow;
         }
         await store.moveItems(root, from, d.path);
@@ -314,6 +311,125 @@ final class SyncStepRunner {
         ]);
         return SyncStepOutcome.done;
       });
+
+  /// Carries out [group], the moves of all the files of a folder the plan moves
+  /// whole ([SyncRunContext.remoteFolderMoves]), with one `MOVE` of the folder.
+  /// Answers the outcome of each path; null when it was not moved and the files
+  /// are to be moved one at a time: a side changed since the plan, or the
+  /// server refused.
+  ///
+  /// What the server has in the folder is listed again right before, in place
+  /// of a look at each file, and where it went right after, for the rows. A
+  /// run that ends between the two leaves the old rows: the next one drops
+  /// them and finds both sides alike in the new place.
+  Future<Map<String, Object>?> moveRemoteFolder(
+    SyncRunContext c,
+    List<SyncDecision> group,
+  ) async {
+    final move = c.remoteFolderMoves.firstWhere(
+      (move) => group.first.fromPath!.startsWith('${move.from}/'),
+    );
+    final scanner = SyncScanner(root: root, store: store);
+    final local = <String, LocalFileState>{};
+    final unchanged = await sides.guarded(() async {
+      for (final d in group) {
+        local[d.path] = (await sides.localStillAsPlanned(c, d.path))!;
+        await sides.localStillAsPlanned(c, d.fromPath!);
+      }
+      return SyncStepOutcome.done;
+    });
+    if (unchanged != SyncStepOutcome.done) return null;
+    try {
+      final now = await scanner.scanRemote(c.client, from: move.from);
+      if (now.files.length != group.length ||
+          !group.every((d) => _asPlanned(c, now.files[d.fromPath], d))) {
+        return null;
+      }
+      await sides.ensureRemoteParent(c, move.to);
+      await c.client.move(move.from, move.to, collection: true);
+    } on WebDavFailure catch (e) {
+      if (saysNothingOfSupport(e)) rethrow;
+      _log.info(
+        'move: "${move.from}" not moved whole (${e.message}), moving its '
+        'files one at a time',
+      );
+      // A lock, or a folder gone or in the way now, is of this one alone.
+      if (e is! WebDavPrecondition && e is! WebDavNotFound && e.status != 423) {
+        await _without(c, 'folderMove');
+      }
+      return null;
+    }
+    for (final folder in [...c.folders]) {
+      if (folder == move.from || folder.startsWith('${move.from}/')) {
+        c.folders
+          ..remove(folder)
+          ..add('${move.to}${folder.substring(move.from.length)}');
+      }
+    }
+
+    var there = const <String, WebDavResource>{};
+    try {
+      there = (await scanner.scanRemote(c.client, from: move.to)).files;
+    } on WebDavNotFound {
+      _log.warning('move: "${move.to}" is not listed after the move');
+    }
+    final outcomes = <String, Object>{};
+    final agreed = <SyncItem>[];
+    for (final d in group) {
+      final planned = c.remote[d.fromPath]!;
+      final remote = there[d.path];
+      if (remote == null) {
+        // No row either way: it is found again, or sent.
+        outcomes[d.path] = const SyncStepFailure('moved but not listed');
+        continue;
+      }
+      final row = c.rows[d.fromPath]!;
+      agreed.add(
+        await sides.row(
+          c,
+          d.path,
+          sha: row.localSha256,
+          local: local[d.path]!,
+          // One written meanwhile is not what was agreed on: with what was,
+          // the next run sees it changed.
+          remote:
+              remote.size == planned.size && remote.modified == planned.modified
+              ? remote
+              : planned,
+          baseVersion: row.baseVersion,
+          pinBase: false,
+        ),
+      );
+      outcomes[d.path] = SyncStepOutcome.done;
+    }
+    await store.putItems(agreed);
+    await store.removeItems(root, [for (final d in group) d.fromPath!]);
+    return outcomes;
+  }
+
+  /// Whether [now], a listing, shows the source of the move [d] as the plan saw
+  /// it, with no doubt a rewrite in the same second could leave.
+  bool _asPlanned(SyncRunContext c, WebDavResource? now, SyncDecision d) {
+    final planned = c.remote[d.fromPath];
+    return now != null &&
+        planned != null &&
+        now.etag == planned.etag &&
+        now.size == planned.size &&
+        now.modified == planned.modified &&
+        !sides.unverified(c, now.modified);
+  }
+
+  /// The probe said the server has [capability]; it does not any more. The
+  /// next run plans without it, until it is probed again.
+  Future<void> _without(SyncRunContext c, String capability) =>
+      store.setCapabilities(
+        root,
+        WebDavCapabilities.fromJson({
+              ...c.capabilities.toJson(),
+              capability: false,
+            }) ??
+            c.capabilities,
+      );
 
   Future<SyncStepOutcome> _moveLocal(SyncRunContext c, SyncDecision d) =>
       sides.guarded(() async {

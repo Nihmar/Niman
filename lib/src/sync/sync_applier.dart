@@ -62,14 +62,79 @@ final class SyncApplier {
       // The others in flight stop where they are: the run is over.
       onFatal: (_) => c.transfers.cancel(),
     );
-    await pool.run(_grouped(plan.decisions), (group) {
+    // A folder moved whole goes first: nothing else of the plan is in it, on
+    // the server, and what is made where it goes comes after it.
+    final folders = _folderGroups(c, plan.decisions);
+    final whole = {for (final group in folders.values) ...group};
+    final steps = [
+      ...folders.values,
+      ..._grouped([
+        for (final d in plan.decisions)
+          if (!whole.contains(d)) d,
+      ]),
+    ];
+    await pool.run(steps, (group) {
       for (final _ in group) {
         onStep?.call(started++, total);
+      }
+      if (group.first.kind == SyncActionKind.moveRemote && group.length > 1) {
+        return _folderStep(c, group, pool);
       }
       return group.length == 1
           ? _step(c, group.single, pool)
           : _groupStep(c, group);
     });
+  }
+
+  /// The moves of each folder the run moves whole, by the folder; one of whose
+  /// files the run left out, waiting for its backoff, moves file by file.
+  static Map<String, List<SyncDecision>> _folderGroups(
+    SyncRunContext c,
+    List<SyncDecision> decisions,
+  ) => {
+    for (final move in c.remoteFolderMoves)
+      if ([
+            for (final d in decisions)
+              if (d.kind == SyncActionKind.moveRemote &&
+                  d.fromPath!.startsWith('${move.from}/'))
+                d,
+          ]
+          case final group when group.length == move.files)
+        move.from: group,
+  };
+
+  /// The moves of [group] as the one of their folder, or one by one when the
+  /// server or either side will not have it.
+  Future<void> _folderStep(
+    SyncRunContext c,
+    List<SyncDecision> group,
+    SyncStepPool<List<SyncDecision>> pool,
+  ) async {
+    final clock = Stopwatch()..start();
+    try {
+      final outcomes = await steps.moveRemoteFolder(c, group);
+      if (outcomes != null) return _settledAll(c, group, outcomes, clock);
+    } on WebDavAuthFailure {
+      rethrow;
+    } on WebDavRetryable catch (e) {
+      if (pool.aborted) return;
+      if (e.status == null && !await _serverAnswers(c)) rethrow;
+      // It may have moved, and may still be moving: the next run looks.
+      c.report.noteRetryAfter(e.retryAfter);
+      for (final decision in group) {
+        _failed(c, decision, e.message);
+      }
+      return;
+    } on WebDavFailure catch (e) {
+      if (pool.aborted) return;
+      for (final decision in group) {
+        _failed(c, decision, e.message);
+      }
+      return;
+    }
+    for (final decision in group) {
+      await _step(c, decision, pool);
+    }
   }
 
   /// The most decisions carried out together: a listing of the trash and a
@@ -100,7 +165,15 @@ final class SyncApplier {
   /// [_step] for decisions carried out together.
   Future<void> _groupStep(SyncRunContext c, List<SyncDecision> group) async {
     final clock = Stopwatch()..start();
-    final outcomes = await steps.applyGroup(c, group);
+    _settledAll(c, group, await steps.applyGroup(c, group), clock);
+  }
+
+  static void _settledAll(
+    SyncRunContext c,
+    List<SyncDecision> group,
+    Map<String, Object> outcomes,
+    Stopwatch clock,
+  ) {
     for (final decision in group) {
       switch (outcomes[decision.path]!) {
         case final SyncStepOutcome outcome:
@@ -236,7 +309,7 @@ final class SyncApplier {
     return '${mb < 10 ? mb.toStringAsFixed(1) : mb.round()} MB';
   }
 
-  void _failed(SyncRunContext c, SyncDecision decision, String error) {
+  static void _failed(SyncRunContext c, SyncDecision decision, String error) {
     c.report.failures.add((path: decision.path, error: error));
     _log.warning(
       'apply failed: ${decision.kind.name} ${decision.path}: $error',

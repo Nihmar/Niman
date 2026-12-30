@@ -315,16 +315,25 @@ Pure functions, no I/O and no clock, one unit test per row above:
   write guards: `If-Match` with the remote ETag, `If-None-Match: *` for
   a path that should not exist, or `checkRemoteFirst` when the server
   honors neither.
-- **After an upload** the row is recorded from a listing of the file,
-  which comes after the `PUT`. When the `PUT` answered an ETag and the
+- **After an upload** the row is recorded from the `PUT`'s own answer when
+  the probe found that its ETag is the one the server then lists
+  (`putEtags`): one request a file. Otherwise, and for a new file on a server
+  with file ids, whose id no answer tells, it is recorded from a listing of
+  the file, which comes after the `PUT`. When the `PUT` answered an ETag and the
   listing shows another one (weak comparison), another device wrote in
   between: nothing is recorded, the step is skipped, and the next run
   sees both sides changed and reports the conflict. Recorded, that write
   would read as agreed, and the next edit here would replace it unasked
   (#1162).
+- **Equal files, new on both sides:** a `conflict` starts with a download,
+  which finds out whether the contents differ at all. When the server lists a
+  SHA-1 for the file, and the sizes agree, the survey hashes the local file
+  instead (`SyncScanner.sameByChecksum`) and equal ones are a `record`:
+  a full library met again on another server is not downloaded.
 - **Renames:** a `deleteRemote` of A and an `upload` of a new B with A's
-  agreed content (unique on both sides) become one `moveRemote` when the
-  server has `MOVE`; a `trashLocal` of A and a `download` of a new B with
+  agreed content become one `moveRemote` when the server has `MOVE`. Of
+  several files with one content — the empty notes of a renamed folder —
+  those whose paths end alike are paired, and an ambiguous one is not. A `trashLocal` of A and a `download` of a new B with
   A's `oc:fileid` become one `moveLocal`.
 - **Mass-deletion guard:** a plan that would delete or trash more than
   10 files and more than half of the synced rows is more likely a wrong
@@ -352,7 +361,9 @@ WebDAV plugin over a VPN).
 | `If-Match` / `If-None-Match: *` honored | lost-update protection | PROPFIND the item right before writing |
 | `MOVE` | renames without re-upload | DELETE + PUT |
 | `oc:fileid` | detect remote renames | treat as delete + create |
-| `oc:checksums` | verify downloads without hashing twice | sha256 computed while streaming |
+| `MOVE` of a folder | a folder renamed here is one request | `MOVE` per file |
+| `oc:checksums`, the SHA-1 a file was sent with | tell equal files on both sides apart from a conflict | download and compare |
+| the ETag in the answer to a `PUT`, the same the listing gives | an upload is one request | `PROPFIND` the file after the `PUT` |
 | `X-OC-Mtime` | keep mtime | record the server's mtime |
 
 Also: explicit PROPFIND properties (no `allprop`), reused connections,
@@ -363,8 +374,9 @@ rename after the size/hash check. No `LOCK`.
 #### The probe
 
 "Test connection" runs it, and a sync re-runs it when the stored result
-is older than 30 days or a request contradicts it (an `If-Match` PUT
-that should have failed and did not). It works in a scratch folder
+is older than 30 days, was measured by a probe that looked at less
+(`WebDavCapabilities.currentRevision`), or a request contradicts it (an
+`If-Match` PUT that should have failed and did not). It works in a scratch folder
 `.niman-probe-<random>/` under the destination and deletes it at the
 end, even on failure:
 
@@ -377,23 +389,32 @@ end, even on failure:
    the file, asking for `getetag`, `getcontentlength`,
    `getlastmodified`, `resourcetype`, `oc:fileid`, `oc:checksums`.
 3. **file ETags**: the file carries a `getetag`, and a second `PUT`
-   with different content changes it.
+   with different content changes it. **ETag on `PUT`**: both answers
+   carry a strong ETag, letter for letter the one listed after.
 4. **collection ETags**: the scratch folder's `getetag` changed after
    that second PUT — two levels up, with no entry added, so a server
    whose folder ETag is only the directory mtime does not pass.
 5. **`If-Match`**: `PUT` with `If-Match: "niman-wrong"` must answer
    412. **`If-None-Match: *`**: `PUT` onto the existing file with it
    must answer 412.
-6. **`X-OC-Mtime`**: a PUT with it returns `X-OC-MTime: accepted`, or
+6. **Checksums**: a `PUT` with `OC-Checksum: SHA1:…` is accepted, and
+   the listing then shows that SHA-1. SHA-1 because it is what these
+   servers know; Nextcloud keeps only what a client sent, so uploads send
+   it from then on.
+7. **`X-OC-Mtime`**: a PUT with it returns `X-OC-MTime: accepted`, or
    the next PROPFIND shows that mtime.
-7. **`MOVE`** `a.txt` → `b.txt` with `Overwrite: F`: 201/204 and a
+8. **`MOVE`** `a.txt` → `b.txt` with `Overwrite: F`: 201/204 and a
    PROPFIND finds `b.txt` and no `a.txt`.
-8. `DELETE` the scratch folder (in a `finally`).
+9. **`MOVE` of a folder**: `sub/` → `moved/`, and the file is found there
+   and `sub/` is not.
+10. `DELETE` the scratch folder (in a `finally`).
 
 The result is stored as JSON with a `probedAt` time, and each missing
 capability is logged with the fallback it selects. A server that fails
 step 1 or 2 cannot be used; everything after that only turns
-optimizations off.
+optimizations off. A refusal of steps 6 and 9, whatever its status (a 403 or a
+500 to a folder's `MOVE`), is a "no" and not a failed test
+(`saysNothingOfSupport`).
 
 **Compatible mode without ETags.** `getlastmodified` has a one-second
 resolution, so two writes of the same size within a second look equal.
@@ -524,7 +545,7 @@ one runs joins it and gets the same report, saying that it joined.
    (a test's) surveys inline, through the same `SyncSurveyor`.
 3. **Scan:** the local tree off the UI isolate (size + mtime, dot
    folders skipped except `.niman`), the remote tree with `Depth: 1` per
-   folder. A missing remote folder stops the run — it never reads as an
+   folder, four at a time (`walkOverlapping`). A missing remote folder stops the run — it never reads as an
    empty one. Some servers (or the proxy in front of them) leave dot
    entries out of a listing while still serving them by path, so a walk
    that did not see `.niman/` asks for the library state files
@@ -574,7 +595,9 @@ one runs joins it and gets the same report, saying that it joined.
    now drops rather than reading as the file (#163).
    - *upload*: missing remote folders are created (once per run), `PUT`
      streamed from disk with `If-Match` / `If-None-Match` and
-     `X-OC-Mtime`, then a `PROPFIND Depth: 0` for the metadata to record.
+     `X-OC-Mtime`, then, unless the answer tells it (`putEtags`), a
+     `PROPFIND Depth: 0` for the metadata to record. Where checksums are
+     kept the file is read once more before it is sent, for its SHA-1.
      A JSON state file (`settings.json`, `counters.json`, `reading.json`)
      that is not a JSON object is never written over the other side, in
      either direction: the upload of a local copy that does not parse, and
@@ -620,7 +643,20 @@ one runs joins it and gets the same report, saying that it joined.
    - *deleteRemote*: `DELETE` with `If-Match`. *trashLocal*:
      `NoteOps.syncTrash`, which uses `.trash/` whatever the trash toggle.
    - *moveRemote*: `MOVE`, then the row moves; a server that turns out
-     not to support it gets `move: false` stored. *moveLocal*:
+     not to support it gets `move: false` stored.
+   - *moveRemote of a folder* (`remote_folder_moves.dart`,
+     `SyncStepRunner.moveRemoteFolder`): when every file the server has under
+     A moves to the same place under a B it does not have, one `MOVE` of the
+     folder does it, before the other steps. A is listed again right before,
+     in place of a look at each file, and B right after, for the rows. Any
+     doubt — a file added or changed there meanwhile, a file edited here as
+     well as moved, a folder the quick scan saw a part of, a refusal —
+     leaves the moves as they were, one a file; a refusal also stores
+     `folderMove: false`. An interrupted one is settled by the next run,
+     which finds the old rows gone on both sides and the new files equal.
+     An empty folder, or one with a file sync leaves out, takes that along:
+     it is the same folder.
+   - *moveLocal*:
      `NoteOps.syncMove`, history included. A remote move carries the
      state sync cannot carry for itself — this device's own Home
      (`deviceHome`) and the home-screen note widgets (`carryOutside`),
@@ -940,11 +976,12 @@ a duplicate costs a PROPFIND, a missed one waits for the next full sync.
 
 - **Quick sync** (`SyncEngine.run(quick: true)`) reads the due hints and
   reconciles only their paths and move sources: the destination folder
-  is checked first (`PROPFIND Depth: 0` on it: a missing one stops the
-  run instead of reading as "every file is gone"), then one `PROPFIND
-  Depth: 0` per path; a path that is a folder on either side (or has
-  rows under it) is walked, locally and remotely. The mass-deletion
-  guard still measures against every row. A quick sync is never a first
+  is checked (`PROPFIND Depth: 0` on it: a missing one stops the
+  run instead of reading as "every file is gone") together with one `PROPFIND
+  Depth: 0` per path, a few at a time; a path that is a folder on either side (or has
+  rows under it) is walked, locally and remotely. Only the rows at and under
+  those paths are read (`SyncStore.itemsUnder`); the mass-deletion guard still
+  measures against every row, which are counted. A quick sync is never a first
   sync, and leaves `trashLocal` and `moveLocal` to a full sync
   (`SyncReport.deferred`): a single 404 is not enough to trash a file.
 - **Full sync** (manual, library opened, resume, periodic, after a quick
@@ -1095,6 +1132,17 @@ conflict:
   step at a time) and the new (worker isolate, four at once); also with the
   client's isolate kept busy and with a pause per transfer. The numbers are
   printed; `NIMAN_PERF=1` holds the bars.
+- **Round trips** (`test/perf/sync_round_trips_test.dart`): what a run asks of
+  a server 30 ms away with no collection ETags, whose listings are 71 of the
+  requests. The requests are asserted; the times are this PC's, debug
+  (2026-12-29):
+
+  | Run | Before | After |
+  |---|---|---|
+  | 60 folders, nothing to do | 71 requests, 2.3 s | 71, 0.8 s |
+  | 100 notes edited | 271, 3.9 s | 171, 1.7 s |
+  | a folder of 100 notes renamed | 372, 12.1 s | 74, 0.9 s |
+  | 160 notes both sides hold already | 232, 8.1 s | 71, 1.6 s |
 - **What a run costs the app's isolate** (`test/perf/sync_scan_perf_test.dart`):
   the longest time the calling isolate goes without a turn while a library of
   12,000 files syncs with nothing to do. On the development PC, debug: a full

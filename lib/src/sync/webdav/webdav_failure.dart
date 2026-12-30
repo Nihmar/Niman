@@ -89,3 +89,15 @@ final class WebDavProtocolFailure extends WebDavFailure {
   /// See [WebDavFailure.new].
   const new(super.message, {super.status});
 }
+
+/// Whether [failure], of a request that only saves others, says nothing of
+/// whether the server can do it: no answer, a refused login, or a server that
+/// asks to come back later. Any other answer is a no, and the request is done
+/// without — a server that gives 403 or 500 to a folder's `MOVE` still moves
+/// files.
+bool saysNothingOfSupport(WebDavFailure failure) => switch (failure) {
+  WebDavAuthFailure(:final status) => status != 403,
+  WebDavRetryable(:final status) =>
+    status == null || const {408, 429, 503, 504}.contains(status),
+  _ => false,
+};

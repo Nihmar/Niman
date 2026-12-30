@@ -18,8 +18,8 @@ stood that day.
   app keeps one sync engine, and plain WebDAV servers go on working.
 - **The first step** would be a prototype that needs no change in the app. It
   is what says whether the rest is worth building.
-- **Some of today's cost is the client's**, and can be fixed without any
-  server.
+- **Some of the cost was the client's**, and was fixed without any server
+  (2026-12-29): what is left to gain is smaller than it was.
 
 ## What the sync costs today
 
@@ -30,23 +30,30 @@ stood that day.
 | Finding the remote changes lists every folder, unless the server has collection ETags that change with the subtree (#1492). An OpenMediaVault server took 2.5–3.7 s for 13 folders | `SyncScanner.scanRemote`, #1107 |
 | No push: a remote change waits for the periodic run, a minute by default, with the app open | `SyncScheduler` |
 | Without `If-Match` the client looks before it writes. That narrows the window in which another device's write is lost, and cannot close it | `SyncSides.remoteUnchangedSince` |
-| An upload is two requests, three without `If-Match` | `SyncSides.uploadAndRecord` |
+| An upload is two requests, three without `If-Match`, unless the server's answer to it carries the ETag it lists | `SyncSides.uploadAndRecord` |
 | No atomic change over several files: a rename, the links it rewrites and the settings travel apart | `SyncStepRunner` |
 | Whole files, no resume, and the server's limit on a body | #617 reports the limit; it does not lift it |
 | The history stays on the device that wrote it | [sync.md](sync.md), "What syncs" |
 
 ### The client can fix it, for every server
 
-- **Folders are listed one at a time.** The listings could overlap; it stays
-  one request a folder.
-- **A folder renamed here** is one `MOVE` a file, each a barrier with a check
-  before it and a listing after. WebDAV can move the collection.
-- **The local side.** A full run walks the whole library and loads every
-  `sync_items` row; a quick one loads every row too. At a million notes that
-  counts, and **no server helps with it**.
-- **The server's checksum** (`oc:checksums`) is parsed, and no decision reads
-  it. A path new on both sides is downloaded whole to be compared, so moving a
-  full library to another server downloads it all again.
+Done on 2026-12-29, each only where the probe finds that the server can; the
+numbers are in [sync.md](sync.md), "Tests":
+
+- **Folders are listed four at a time**, not one. It stays one request a
+  folder.
+- **A folder renamed here** is one `MOVE` of the folder, not one a file.
+- **An upload** is one request where the server answers it with the ETag.
+- **The server's checksum** tells the files both sides already hold. It has to
+  be a SHA-1 the server kept from the upload or computed itself; without it
+  they are still downloaded.
+- **A quick run** reads the rows of what changed only.
+
+Still open:
+
+- **The local side of a full run** walks the whole library and loads every
+  `sync_items` row. At a million notes that counts, and **no server helps with
+  it**.
 
 ## The options
 
@@ -147,13 +154,14 @@ a folder on the device.
    `sync_items`: a file whose download failed is in no row. The full
    comparison stays as the net.
 2. A listener that asks the scheduler for a run.
-3. The server's sha256 for a path new on both sides.
-4. Apart, for every server: a run that does not walk the whole library and
-   load every row.
+3. The server's sha256 for a path new on both sides: the client reads a SHA-1
+   there today.
+4. Apart, for every server: a full run that does not walk the whole library
+   and load every row.
 
 **Moving a library** is a change of address: the rows go, and the first sync
-compares contents and deletes nothing. Before point 3 it would also download
-everything. Devices can move one at a time while both servers serve the same
+compares contents and deletes nothing. It also downloads everything, unless
+the new server lists checksums (point 3). Devices can move one at a time while both servers serve the same
 folder.
 
 **Two destinations from one device** are not advised: `sync_destinations`,

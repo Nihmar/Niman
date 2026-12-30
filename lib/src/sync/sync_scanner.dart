@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:crypto/crypto.dart' show sha1;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/reconcile.dart';
@@ -10,6 +11,7 @@ import 'package:niman/src/sync/sync_scanner_blocking.dart';
 import 'package:niman/src/sync/sync_sides.dart';
 import 'package:niman/src/sync/sync_step_pool.dart';
 import 'package:niman/src/sync/sync_store.dart';
+import 'package:niman/src/sync/sync_walk.dart';
 import 'package:niman/src/sync/transfers/sync_transfers.dart';
 import 'package:niman/src/sync/webdav/webdav_client.dart';
 import 'package:niman/src/sync/webdav/webdav_failure.dart';
@@ -48,7 +50,8 @@ final class SyncScanner {
   /// The sync state, where probed capabilities are kept.
   final SyncStore store;
 
-  /// How many remote files are downloaded to be hashed at once.
+  /// How many folders are listed, or remote files downloaded to be hashed, at
+  /// once.
   final int transferConcurrency;
 
   final DateTime Function() _now;
@@ -91,32 +94,19 @@ final class SyncScanner {
   /// The sides of the queued [hints]' paths only: each path (and a move's
   /// source) is a file or a folder on either side; a folder brings every
   /// file under it, locally, remotely and in the rows. One `PROPFIND
-  /// Depth: 0` per path, plus the walk of the folders among them.
-  Future<SyncScan> scanQuick(
-    WebDavClient client,
-    List<SyncOp> hints,
-    Map<String, SyncItem> allRows,
-  ) async {
-    // A missing destination must stop the run, not read as "every hinted
-    // file is gone remotely".
-    final top = await client.stat('', collection: true);
-    if (top == null || !top.isCollection) {
-      throw const WebDavNotFound('the destination folder is gone');
-    }
+  /// Depth: 0` per path, a few at a time, plus the walk of the folders among
+  /// them.
+  Future<SyncScan> scanQuick(WebDavClient client, List<SyncOp> hints) async {
     final scope = <String>{
       for (final hint in hints) ...[hint.path, ?hint.fromPath],
     }..removeWhere((path) => path.isEmpty || !_inSyncScope(path));
     final local = <String, LocalFileState>{};
     final remote = <String, WebDavResource>{};
-    final rows = <String, SyncItem>{};
+    final rows = await store.itemsUnder(root, scope);
     final folders = <String>{''};
+    final folderLike = <String>{''};
     for (final path in scope) {
       final under = '$path/';
-      for (final entry in allRows.entries) {
-        if (entry.key == path || entry.key.startsWith(under)) {
-          rows[entry.key] = entry.value;
-        }
-      }
       final localDir = await FileSystemEntity.isDirectory(p.join(root, path));
       if (localDir) {
         local.addAll(await scanLocal(under: path));
@@ -124,9 +114,26 @@ final class SyncScanner {
         final state = await SyncSides.statIn(root, path);
         if (state != null && isSyncablePath(path)) local[path] = state;
       }
-      final folderLike =
-          localDir || allRows.keys.any((key) => key.startsWith(under));
-      final item = await client.stat(path, collection: folderLike);
+      if (localDir || rows.keys.any((key) => key.startsWith(under))) {
+        folderLike.add(path);
+      }
+    }
+    final items = <String, WebDavResource>{};
+    await walkOverlapping(['', ...scope], (path) async {
+      final item = await client.stat(
+        path,
+        collection: folderLike.contains(path),
+      );
+      if (item != null) items[path] = item;
+      return const [];
+    }, limit: transferConcurrency);
+    // A missing destination must stop the run, not read as "every hinted
+    // file is gone remotely".
+    if (!(items['']?.isCollection ?? false)) {
+      throw const WebDavNotFound('the destination folder is gone');
+    }
+    for (final path in scope) {
+      final item = items[path];
       if (item == null) continue;
       _addFolderChain(folders, _parentOf(path));
       if (item.isCollection) {
@@ -158,7 +165,8 @@ final class SyncScanner {
   }
 
   /// The syncable remote files and the walked folders, from the folder
-  /// [from] down (the whole destination by default).
+  /// [from] down (the whole destination by default), a few folders listed at
+  /// a time.
   ///
   /// With a [memory] (a full run on a server whose collection ETags change
   /// with the subtree, #1492) a folder whose ETag is the one remembered is
@@ -173,7 +181,6 @@ final class SyncScanner {
   }) async {
     final files = <String, WebDavResource>{};
     final folders = <String>{from};
-    final queue = [from];
     // The stamp each queued folder's parent listing gave it.
     final stamps = <String, String>{};
     await memory?.load();
@@ -200,8 +207,8 @@ final class SyncScanner {
       return true;
     }
 
-    while (queue.isNotEmpty) {
-      final folder = queue.removeLast();
+    await walkOverlapping([from], (folder) async {
+      final walk = <String>[];
       final childFiles = <WebDavResource>[];
       final childFolders = <String>[];
       memory?.listed++;
@@ -217,7 +224,7 @@ final class SyncScanner {
             continue;
           }
           if (stamp != null) stamps[item.path] = stamp;
-          queue.add(item.path);
+          walk.add(item.path);
         } else if (isSyncablePath(item.path)) {
           files[item.path] = item;
           childFiles.add(item);
@@ -227,7 +234,8 @@ final class SyncScanner {
       if (memory != null && stamp != null) {
         memory.record(folder, stamp, FolderListing(childFiles, childFolders));
       }
-    }
+      return walk;
+    }, limit: transferConcurrency);
     // The library's own files live in a dot folder, and some servers — or
     // the proxy in front of them — leave dot entries out of a folder listing
     // while still serving them by path. The listing then says the file is not
@@ -256,6 +264,31 @@ final class SyncScanner {
   }
 
   // --- hashing --------------------------------------------------------
+
+  /// The paths [plan] takes for conflicts whose two sides are the same file,
+  /// by the size and the SHA-1 the server lists: they need no download to
+  /// find that out. A path with no SHA-1 is not among them.
+  Future<Set<String>> sameByChecksum(SyncPlan plan, SyncScan scan) async {
+    final listed = {
+      for (final d in plan.decisions)
+        if (d.kind == SyncActionKind.conflict &&
+            scan.local[d.path]?.size == scan.remote[d.path]?.size)
+          d.path: ?scan.remote[d.path]?.checksums['sha1'],
+    };
+    if (listed.isEmpty) return const {};
+    final here = await SyncSides.hashLocalIn(root, [
+      ...listed.keys,
+    ], algorithm: sha1);
+    final same = {
+      for (final MapEntry(key: path, value: sum) in listed.entries)
+        if (here[path] == sum) path,
+    };
+    _log.info(
+      'hash: ${same.length} of ${listed.length} files on both sides are the '
+      "same by the server's checksum",
+    );
+    return same;
+  }
 
   /// Hashes the local and remote paths [plan] is waiting for into
   /// [localSha] and [remoteSha]; a remote file gone since the listing

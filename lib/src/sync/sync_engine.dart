@@ -640,6 +640,7 @@ final class SyncEngine {
       remoteSha: survey.remoteSha,
       folders: survey.folders,
       movedFolders: survey.movedFolders,
+      remoteFolderMoves: survey.remoteFolderMoves,
       report: report,
     );
     final applyClock = Stopwatch()..start();

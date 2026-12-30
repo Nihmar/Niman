@@ -272,6 +272,26 @@ void main() {
       expect(await store.item(lib, 'nope.md'), isNull);
     });
 
+    test(
+      'those at some paths and under them, and how many there are',
+      () async {
+        await store.putItems([
+          item('A_b.md'),
+          item('A_b/x.md'),
+          item('A_b/Sub/è.md'),
+          item('A_b0/no.md'),
+          item('AXb/no.md'),
+          item('z.md'),
+        ]);
+        expect(
+          (await store.itemsUnder('$lib/', ['A_b', 'z.md', 'gone.md'])).keys,
+          unorderedEquals(['A_b/x.md', 'A_b/Sub/è.md', 'z.md']),
+        );
+        expect(await store.countItems('$lib/'), 6);
+        expect(await store.countItems(other), 0);
+      },
+    );
+
     test('remove by path and under a folder, literally', () async {
       await store.putItems([
         item('a.md'),

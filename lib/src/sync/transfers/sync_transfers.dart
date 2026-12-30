@@ -42,7 +42,8 @@ abstract interface class SyncTransfers {
   Future<String> hashRemote(String path);
 
   /// `PUT`s the file at [filePath] to [path]; [ifMatch], [ifNoneMatch] and
-  /// [modified] go with it as they are. The answer carries the digest of
+  /// [modified] go with it as they are, and with [checksum] the file's SHA-1.
+  /// The answer carries the digest of
   /// the bytes actually sent ([WebDavUpload.sha256]).
   Future<WebDavUpload> upload(
     String path,
@@ -50,6 +51,7 @@ abstract interface class SyncTransfers {
     String? ifMatch,
     bool ifNoneMatch = false,
     DateTime? modified,
+    bool checksum = false,
   });
 
   /// Body bytes these transfers sent on connections of their own, which the

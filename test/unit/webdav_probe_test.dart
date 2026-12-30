@@ -36,9 +36,11 @@ void main() {
     expect(caps.ifMatch, isTrue);
     expect(caps.ifNoneMatch, isTrue);
     expect(caps.move, isTrue);
+    expect(caps.folderMove, isTrue);
     expect(caps.fileIds, isTrue);
     expect(caps.checksums, isTrue);
     expect(caps.ocMtime, isTrue);
+    expect(caps.putEtags, isTrue);
     expect(caps.davClasses, containsAll(['1', '2']));
     expect(caps.probedAt, probedAt);
     expect(server.paths, ['Notes', 'Notes/a.md']);
@@ -57,10 +59,42 @@ void main() {
     expect(caps.ifMatch, isFalse);
     expect(caps.ifNoneMatch, isFalse);
     expect(caps.move, isFalse);
+    expect(caps.folderMove, isFalse);
     expect(caps.fileIds, isFalse);
     expect(caps.checksums, isFalse);
     expect(caps.ocMtime, isFalse);
+    expect(caps.putEtags, isFalse);
     expect(server.paths, isEmpty);
+  });
+
+  test('weak ETags on a PUT do not stand for a listing', () async {
+    server.weakEtags = true;
+    final caps = await probe();
+    expect(caps.fileEtags, isTrue);
+    expect(caps.putEtags, isFalse);
+  });
+
+  test('an upload with a checksum is told what it was sent with', () async {
+    await client.upload(
+      'a.md',
+      open: () => Stream.value([1]),
+      length: 1,
+      sha1: 'bf8b4530d8d246dd74ac53a13471bba17941dff7',
+    );
+    expect(
+      server.requests.last.headers['oc-checksum'],
+      'SHA1:bf8b4530d8d246dd74ac53a13471bba17941dff7',
+    );
+  });
+
+  test('a server that moves files and not folders', () async {
+    for (final status in [403, 405, 500, 502]) {
+      server.refuseFolderMoves = status;
+      final caps = await probe();
+      expect(caps.move, isTrue);
+      expect(caps.folderMove, isFalse, reason: '$status');
+      expect(server.paths, isEmpty);
+    }
   });
 
   test('file ETags without subtree-aware folder ETags', () async {
@@ -120,5 +154,11 @@ void main() {
     expect(caps.isStale(caps.probedAt.add(const Duration(days: 29))), isFalse);
     expect(caps.isStale(caps.probedAt.add(const Duration(days: 31))), isTrue);
     expect(caps.describe(), contains('no collection etags'));
+    // One stored before the probe measured what it does today.
+    final old = WebDavCapabilities.fromJson(
+      {...caps.toJson()}..remove('revision'),
+    )!;
+    expect(old.move, isTrue);
+    expect(old.isStale(caps.probedAt), isTrue);
   });
 }
