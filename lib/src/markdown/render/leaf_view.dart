@@ -10,7 +10,7 @@
 /// | table | a real table, each cell its inline nodes |
 /// | thematic break | a row with a rule across its middle, as `live` draws it |
 /// | frontmatter | nothing: it is metadata |
-/// | blank | one of `live`'s rows per blank line |
+/// | blank | one of `live`'s rows per blank line, or what a book has there |
 ///
 /// A leaf leaves no room of its own around it: the space between two is
 /// the blank lines the note has between them, drawn as `live` draws them,
@@ -85,14 +85,22 @@ final class LeafView extends StatelessWidget {
   }
 
   Widget _drawn(BuildContext context) => switch (leaf.kind) {
-    BlockKind.paragraph => _rich(theme.body, hideBlockId: true),
+    BlockKind.paragraph => _rich(
+      theme.body,
+      hideBlockId: true,
+      align: theme.setting.justify ? TextAlign.justify : TextAlign.start,
+    ),
     BlockKind.heading => _heading(context),
     BlockKind.fencedCode => _fenced(context),
     BlockKind.indentedCode => _code(context, null),
     BlockKind.math => _math(),
     BlockKind.table => _table(),
     BlockKind.thematicBreak => _rule(context),
-    BlockKind.blank => SizedBox(height: leaf.lines.length * _row(context)),
+    BlockKind.blank => SizedBox(
+      height:
+          leaf.lines.length *
+          MediaQuery.textScalerOf(context).scale(theme.blankHeight),
+    ),
     BlockKind.html => _html(),
     BlockKind.div => SizedBox(
       height: MediaQuery.textScalerOf(context).scale(theme.divBand),
@@ -122,7 +130,11 @@ final class LeafView extends StatelessWidget {
   ///
   /// A paragraph's trailing ` ^id` is left out of what is drawn ([hideBlockId],
   /// #844): the id is the block's name for a `[[note#^id]]` link, not prose.
-  Widget _rich(TextStyle style, {bool hideBlockId = false}) {
+  Widget _rich(
+    TextStyle style, {
+    bool hideBlockId = false,
+    TextAlign align = TextAlign.start,
+  }) {
     final inline = leaf.inline;
     if (inline == null || inline.isEmpty) return const SizedBox.shrink();
     return Text.rich(
@@ -130,7 +142,7 @@ final class LeafView extends StatelessWidget {
         children: _spans(style).of(inline, hideBlockId: hideBlockId),
         style: style,
       ),
-      textAlign: TextAlign.start,
+      textAlign: align,
     );
   }
 

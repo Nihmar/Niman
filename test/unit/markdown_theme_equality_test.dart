@@ -11,6 +11,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
+import 'package:niman/src/markdown/render/prose_setting.dart';
 
 /// Builds the theme with every field set, [flip] (a field's name) set to
 /// another value.
@@ -74,6 +75,11 @@ final class _Theme {
       const EdgeInsets.all(5),
     ),
     lineHeight: number('lineHeight'),
+    setting: pick(
+      'setting',
+      const ProseSetting(),
+      const ProseSetting(justify: true),
+    ),
   );
 }
 
@@ -89,8 +95,8 @@ void main() {
   test('every field the theme has makes it another theme', () {
     final probe = _Theme()..build();
     final base = _Theme().build();
-    // The constructor's 30 today: a new one changes the count here too.
-    expect(probe.fields, hasLength(30), reason: 'every field taken');
+    // The constructor's 31 today: a new one changes the count here too.
+    expect(probe.fields, hasLength(31), reason: 'every field taken');
     for (final field in probe.fields) {
       final flipped = _Theme(field).build();
       expect(

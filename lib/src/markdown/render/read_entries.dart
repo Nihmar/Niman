@@ -328,9 +328,9 @@ final class ReadEntries {
       BlockKind.heading => line * 1.3,
       BlockKind.math => block.lineCount * line * 1.6,
       BlockKind.div => textScaler.scale(theme.divBand),
+      BlockKind.blank => block.lineCount * textScaler.scale(theme.blankHeight),
       BlockKind.fencedCode ||
       BlockKind.indentedCode ||
-      BlockKind.blank ||
       BlockKind.table ||
       BlockKind.html ||
       BlockKind.listItem ||

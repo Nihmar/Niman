@@ -6,8 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/app_theme.dart';
 import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/core/theme.dart';
+import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
+import 'package:niman/src/epub/epub_spacing.dart';
+import 'package:niman/src/markdown/render/prose_setting.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/theme/palettes.dart';
 
@@ -38,12 +41,13 @@ String epubFontLabel(EpubFont font) => switch (font) {
 };
 
 /// The theme a book is read in at [context]: the books' theme, or the
-/// app's, at the books' brightness, or the app's, in the books' face.
+/// app's, at the books' brightness, or the app's, in the books' face and
+/// spacing.
 ///
 /// The app's own theme is kept as it is when the books ask for nothing
 /// else, so a book on the app's colors is on exactly the note's.
 ThemeData epubThemeOf(BuildContext context) {
-  final base = epubPanelThemeOf(context);
+  final base = _spaced(epubPanelThemeOf(context));
   final face = epubFontFamily(EpubLooks.look.font);
   if (face.family == null) return base;
   return base.copyWith(
@@ -53,6 +57,34 @@ ThemeData epubThemeOf(BuildContext context) {
     ),
   );
 }
+
+/// [theme] with the books' spacing, or as it is when they have the notes'.
+ThemeData _spaced(ThemeData theme) {
+  final spacing = EpubLooks.look.spacing;
+  final setting = ProseSetting(
+    lineHeight: spacing.of(EpubMeasure.lines),
+    blankLines: spacing.of(EpubMeasure.paragraphs),
+    letterSpacing: spacing.of(EpubMeasure.letters),
+    wordSpacing: spacing.of(EpubMeasure.words),
+    justify: spacing.isOn(EpubToggle.justify),
+  );
+  return setting == const ProseSetting()
+      ? theme
+      : theme.copyWith(extensions: [...theme.extensions.values, setting]);
+}
+
+/// The room at the sides of a book's text beyond the notes' own
+/// ([NoteColumn.textInset]).
+double get epubSideInset =>
+    EpubLooks.look.spacing.of(EpubMeasure.margin) - NoteColumn.textInset;
+
+/// The column a book is set in: as wide as it was asked to be, or [notes],
+/// the notes' own.
+NoteColumn epubColumn(NoteColumn notes) =>
+    switch (EpubLooks.look.spacing[EpubMeasure.column]) {
+      final width? => NoteColumn(width: width),
+      null => notes,
+    };
 
 /// The colours a book is read in at [context], in the app's own face: for a
 /// list beside the book's text, which is the app's and not the book's.

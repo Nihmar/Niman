@@ -696,7 +696,8 @@ final class EpubPaneState extends State<EpubPane> {
         parser: _parser,
         mathCache: _mathCache,
         controller: _scroll,
-        column: widget.column,
+        column: epubColumn(widget.column),
+        padding: EdgeInsets.symmetric(vertical: 8, horizontal: epubSideInset),
         onTapLink: (text, href) =>
             followEpubLink(context, _document, href, jumpToLine: _goTo),
         knownScan: (asked) =>
