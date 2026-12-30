@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/sealed/library_seal.dart';
 import 'package:niman/src/library/library_seals.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/app_switch_list_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -87,7 +88,7 @@ final class _UnlockLibraryScreenState extends State<UnlockLibraryScreen> {
                   ),
                   onSubmitted: (_) => _open(),
                 ),
-                SwitchListTile(
+                AppSwitchListTile(
                   key: const Key('unlock-keep'),
                   contentPadding: EdgeInsets.zero,
                   title: Text(AppStrings.sealKeep),

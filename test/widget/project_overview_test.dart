@@ -118,6 +118,22 @@ void main() {
     expect(finder, findsOneWidget);
   }
 
+  /// Waits until the note at [path] was saved with [text] in it: a save looks
+  /// at the file first, which is real I/O.
+  Future<void> written(WidgetTester tester, String path, String text) async {
+    for (
+      var turn = 0;
+      turn < 500 && !controller.contentOf(path)!.contains(text);
+      turn++
+    ) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
+    await settle(tester);
+  }
+
   testWidgets('on a wide window it says what the project holds, and leads '
       'there', (tester) async {
     await boot(tester, const Size(1500, 1100));
@@ -276,7 +292,7 @@ void main() {
     await tap(tester, 'overview-done');
     await comes(tester, key('overview-part-Salt'));
     await tester.pump(const Duration(seconds: 31));
-    await settle(tester);
+    await written(tester, 'Cycle/Cycle.md', 'show: projects');
     expect(
       await controller.readNote('Cycle/Cycle.md'),
       allOf(
@@ -350,6 +366,7 @@ void main() {
     await tap(tester, 'overview-check-alone');
     expect(key('project-overview'), findsNothing);
     await tester.pump(const Duration(seconds: 31));
+    await written(tester, 'Tides/Tides.md', '```view');
     final own = await controller.readNote('Tides/Tides.md');
     expect(own, contains('```view\nshow: progress\n```'));
     expect(own, contains('A light goes *out*.'));
@@ -459,7 +476,7 @@ void main() {
     await settle(tester);
     await tap(tester, 'overview-done');
     await tester.pump(const Duration(seconds: 31));
-    await settle(tester);
+    await written(tester, 'Tides/Tides.md', '```view');
     final note = await controller.readNote('Tides/Tides.md');
     expect(note, startsWith('---\ntype: project\n'));
     expect(

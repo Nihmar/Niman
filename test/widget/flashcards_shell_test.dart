@@ -461,7 +461,13 @@ void main() {
     );
     expect(find.text('Make 3 cards'), findsOneWidget);
     await tester.tap(find.byKey(const Key('make-flashcards-confirm')));
-    await settle(tester);
+    // The save looks at the file first: real I/O.
+    for (var i = 0; i < 400 && controller.contentOf('Verbs.md') == plain; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
 
     expect(
       controller.contentOf('Verbs.md'),
