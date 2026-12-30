@@ -10,6 +10,11 @@ import 'package:niman/src/sync/local/local_destination.dart';
 import 'package:niman/src/sync/local/local_folder_host.dart';
 import 'package:niman/src/sync/local/local_folder_server.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/server/server_connection.dart';
+import 'package:niman/src/sync/server/server_dav.dart';
+import 'package:niman/src/sync/server/server_failure.dart';
+import 'package:niman/src/sync/server/server_host.dart';
+import 'package:niman/src/sync/server/server_url.dart';
 import 'package:niman/src/sync/survey/survey_worker.dart';
 import 'package:niman/src/sync/survey/sync_survey.dart';
 import 'package:niman/src/sync/survey/sync_surveyor.dart';
@@ -204,7 +209,9 @@ final class SyncEngine {
       throw const SyncFailure(SyncAbort.notConfigured, 'no destination');
     }
     final password = await secrets.read(root) ?? '';
-    if (destination.username.isNotEmpty && password.isEmpty) {
+    if (destination.username.isNotEmpty &&
+        password.isEmpty &&
+        !isServerUrl(destination.url)) {
       throw const SyncFailure(SyncAbort.missingPassword, 'no password stored');
     }
     // A destination that is a folder on this device (#1493) is served to the
@@ -230,6 +237,28 @@ final class SyncEngine {
         ),
       );
     }
+    // So is a library on a sync server (docs/records/shared-sync-server.md).
+    if (isServerUrl(destination.url)) {
+      final ServerConnection server;
+      try {
+        server = await servers.serve(destination);
+      } on ServerFailure catch (e) {
+        throw SyncFailure(
+          e.offline ? SyncAbort.offline : SyncAbort.missingPassword,
+          '$e',
+        );
+      }
+      return (
+        destination: destination,
+        client: _clientFactory(
+          destination.copyWith(
+            url: server.url.toString(),
+            username: serverDavUser,
+          ),
+          server.password,
+        ),
+      );
+    }
     return (
       destination: destination,
       client: _clientFactory(destination, password),
@@ -238,9 +267,18 @@ final class SyncEngine {
 
   final LocalFolderHost _localFolders = LocalFolderHost();
 
+  /// The connection to the sync server the library is on, when it is on one.
+  late final ServerHost servers = ServerHost(
+    secrets,
+    forget: () => store.forgetItems(root),
+  );
+
   /// Ends what the engine keeps between runs: the server of a folder
-  /// destination.
-  Future<void> close() => _localFolders.close();
+  /// destination, the connection to a sync server.
+  Future<void> close() async {
+    await _localFolders.close();
+    await servers.close();
+  }
 
   /// The run's bulk transfers: on a worker isolate of their own, unless the
   /// client is over an injected transport, which cannot cross an isolate

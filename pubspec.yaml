@@ -33,6 +33,7 @@ dependencies:
   crypto: ^3.0.7
 
   # Rebuildable index (SQLite + FTS5); schema lands in M1.
+  cryptography: ^2.9.0
   drift: ^2.34.3
 
   # The device's own colors, for the Material You palette (T-M6-05).

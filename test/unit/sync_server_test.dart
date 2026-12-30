@@ -1,0 +1,368 @@
+// The sync engine against the real sync server (server/), through the adapter
+// that encrypts: two devices of one person, and people who share.
+// On a Mac: the server is built and run there, and it works on real files.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/sync/server/server_certificates.dart';
+import 'package:niman/src/sync/server/server_connection.dart';
+import 'package:niman/src/sync/server/server_entry.dart';
+import 'package:niman/src/sync/server/server_format.dart';
+import 'package:niman/src/sync/server/server_link.dart';
+
+import '../support/sync_server_rig.dart';
+
+const _entry = ServerEntry(label: 'test');
+
+void main() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+
+  late SyncServerRig server;
+  final devices = <SyncServerDevice>[];
+
+  setUp(() async => server = await SyncServerRig.start());
+  tearDown(() async {
+    for (final device in devices) {
+      device.client.close();
+      await device.close();
+    }
+    devices.clear();
+    await server.close();
+  });
+  tearDownAll(SyncServerRig.clean);
+
+  Future<SyncServerDevice> device(String name) async {
+    final made = await SyncServerDevice.create(name);
+    devices.add(made);
+    return made;
+  }
+
+  /// The first device, whose person owns the server, and its library.
+  Future<(SyncServerDevice, String)> first() async {
+    final a = await device('a');
+    a.account = await _entry.setup(server.url, code: server.code, name: 'Ada');
+    final space = await a.client.createSpace('Notes');
+    await a.connect(a.account, space);
+    return (a, space);
+  }
+
+  /// Another device of the person of [of].
+  Future<SyncServerDevice> second(SyncServerDevice of, String space) async {
+    final b = await device('b');
+    final link = ServerLink.parse('${await of.client.deviceLink()}')!;
+    final welcome = await _entry.open(link);
+    expect(welcome.forDevice, isTrue);
+    await b.connect(await _entry.join(welcome, name: ''), space);
+    return b;
+  }
+
+  /// A device of someone else, let into [space] as [role].
+  Future<SyncServerDevice> guest(
+    SyncServerDevice of,
+    String space,
+    ServerRole role,
+  ) async {
+    final b = await device('guest');
+    final link = ServerLink.parse('${await of.client.invite(space, role)}')!;
+    final welcome = await _entry.open(link);
+    expect((welcome.role, welcome.from), (role, 'Ada'));
+    await b.connect(await _entry.join(welcome, name: 'Bob'), space);
+    return b;
+  }
+
+  group('two devices of one person', () {
+    test('everything a sync does, with nothing changed in it', () async {
+      final (a, space) = await first();
+      final b = await second(a, space);
+      final big = randomBytes((4 << 20) + 12345);
+      a
+        ..write('Città/Nota 🎵.md', 'one\n\ntwo\n\nthree\n')
+        ..write('b.md', 'b\n')
+        ..writeBytes('img/photo.bin', big);
+      final up = await a.sync();
+      expect(up.aborted, isNull, reason: up.abortDetail);
+      expect(up.failures, isEmpty);
+      await b.sync();
+      expect(b.files, a.files);
+      expect(b.read('Città/Nota 🎵.md'), a.read('Città/Nota 🎵.md'));
+      expect(b.file('img/photo.bin').readAsBytesSync(), big);
+
+      // Both edit: the two edits meet.
+      a.write('Città/Nota 🎵.md', 'ONE\n\ntwo\n\nthree\n');
+      b.write('Città/Nota 🎵.md', 'one\n\ntwo\n\nTHREE\n');
+      await a.sync();
+      await b.sync();
+      await a.sync();
+      expect(a.read('Città/Nota 🎵.md'), 'ONE\n\ntwo\n\nTHREE\n');
+      expect(b.read('Città/Nota 🎵.md'), 'ONE\n\ntwo\n\nTHREE\n');
+
+      // The same words: the user chooses.
+      a.write('b.md', 'apple\n');
+      b.write('b.md', 'pear\n');
+      await a.sync();
+      final report = await b.sync();
+      expect(report.conflicts.map((c) => c.path), ['b.md']);
+      await b.engine.resolveConflict('b.md', keepLocal: true);
+      await a.sync();
+      expect(a.read('b.md'), 'pear\n');
+
+      // A folder renamed, a note deleted.
+      await a.ops.rename('Città', 'Paese');
+      await a.ops.delete('b.md');
+      await a.sync();
+      await b.sync();
+      expect(b.files, ['Paese/Nota 🎵.md', 'img/photo.bin']);
+
+      // With nothing to do, nothing is done.
+      final idle = await a.sync();
+      expect(idle.aborted, isNull);
+      expect(idle.summary(), 'nothing to do');
+    });
+
+    test('what one changes reaches the other by itself', () async {
+      final (a, space) = await first();
+      final b = await second(a, space);
+      a.write('a.md', 'one\n');
+      await a.sync();
+      await b.sync();
+      while (!b.connection.connected) {
+        await b.connection.events.first;
+      }
+      final heard = b.connection.events
+          .where((event) => event is ServerChanged)
+          .first;
+      a.write('a.md', 'two\n');
+      await a.sync();
+      expect((await heard as ServerChanged).paths, {'a.md'});
+    });
+
+    test('a server restored from an old copy deletes nothing', () async {
+      final (a, _) = await first();
+      a.write('a.md', 'one\n');
+      await a.sync();
+      final copy = '${server.data.path}-copy';
+      await server.command(['backup', copy]);
+      a
+        ..write('b.md', 'after the copy\n')
+        ..write('a.md', 'edited after the copy\n');
+      await a.sync();
+      await server.stop();
+      await server.data.delete(recursive: true);
+      await Directory(copy).rename(server.data.path);
+      await server.run();
+
+      var wentBack = false;
+      final hearing = a.engine.servers.events.listen((event) {
+        wentBack = wentBack || event is ServerWentBack;
+      });
+      // The first ends with nothing done, and what was agreed is forgotten.
+      var report = await a.sync();
+      while (!wentBack || report.aborted != null) {
+        report = await a.sync();
+      }
+      await hearing.cancel();
+      // Neither text is known to come from the other: the user chooses.
+      expect(report.conflicts.map((c) => c.path), ['a.md']);
+      expect(a.files, ['a.md', 'b.md']);
+      expect(a.read('a.md'), 'edited after the copy\n');
+      expect(a.read('b.md'), 'after the copy\n');
+    });
+
+    test('a device taken off is out, and the others follow', () async {
+      final (a, space) = await first();
+      final b = await second(a, space);
+      a.write('a.md', 'one\n');
+      await a.sync();
+      await b.sync();
+      final lost = await device('lost');
+      final link = await a.client.deviceLink();
+      await lost.connect(
+        await _entry.join(await _entry.open(link), name: ''),
+        space,
+      );
+      await lost.sync();
+      expect(lost.read('a.md'), 'one\n');
+
+      await a.client.removeDevice(lost.account.device);
+      expect(a.client.account.seeds, hasLength(2));
+      final out = await lost.sync();
+      expect(out.aborted, isNotNull);
+
+      Future<void> again(SyncServerDevice device) async {
+        await device.engine.servers.drop();
+        await device.connect(device.client.account, space);
+      }
+
+      await b.client.me();
+      expect(b.client.account.seeds, a.client.account.seeds);
+      await again(a);
+      await again(b);
+      a.write('a.md', 'two\n');
+      final done = await a.sync();
+      expect(done.failures, isEmpty, reason: '${done.abortDetail}');
+      await b.sync();
+      expect(b.read('a.md'), 'two\n');
+
+      // From the code on paper alone, the past included.
+      final code = recoveryCode(a.client.account.seeds.last);
+      final c = await device('c');
+      await c.connect(
+        await _entry.recover(server.url, readRecoveryCode(code)!, name: 'Ada'),
+        space,
+      );
+      await c.sync();
+      expect(c.read('a.md'), 'two\n');
+      expect((await c.client.me()).devices, hasLength(3));
+    });
+
+    test('the past of a file, and a deleted one', () async {
+      final (a, space) = await first();
+      for (final text in ['one', 'two', 'three']) {
+        a.write('a.md', '$text\n');
+        await a.sync();
+      }
+      final place = await a.connection.locate('a.md');
+      var versions = await a.client.versions(space, place.id);
+      expect(versions, hasLength(3));
+      expect(versions.first.by, 'Ada');
+      expect(utf8.decode(await a.client.contentOf(versions.last)), 'one\n');
+      await a.client.keep(versions.last, place.id, keep: true);
+      versions = await a.client.versions(space, place.id);
+      expect(versions.last.kept, isTrue);
+
+      await a.ops.delete('a.md');
+      await a.sync();
+      final gone = await a.client.deleted(space);
+      expect(gone.single.content.path, 'a.md');
+      expect(utf8.decode(await a.client.contentOf(gone.single)), 'three\n');
+      await a.client.erase(space, place.id);
+      expect(await a.client.deleted(space), isEmpty);
+    });
+  }, skip: SyncServerRig.skip);
+
+  group('people', () {
+    test('share a library, each with their own place in a book', () async {
+      final (a, space) = await first();
+      a
+        ..write('a.md', 'one\n')
+        ..write('.niman/reading.json', '{"book.epub": {"at": 1}}')
+        ..write('.niman/settings.json', '{"theme": "x"}');
+      await a.sync();
+      final b = await guest(a, space, ServerRole.editor);
+      await b.sync();
+      expect(b.read('a.md'), 'one\n');
+      expect(b.read('.niman/settings.json'), isNotNull);
+      expect(b.read('.niman/reading.json'), isNull);
+      b
+        ..write('.niman/reading.json', '{"book.epub": {"at": 99}}')
+        ..write('b.md', 'from Bob\n');
+      await b.sync();
+      await a.sync();
+      expect(a.read('b.md'), 'from Bob\n');
+      expect(a.read('.niman/reading.json'), contains('"at": 1}'));
+
+      final info = await a.client.info(space);
+      expect(info.title, 'Notes');
+      expect(info.people.map((p) => (p.name, p.role, p.me)), [
+        ('Ada', ServerRole.owner, true),
+        ('Bob', ServerRole.editor, false),
+      ]);
+
+      // Out: at once, and what is written next is not for them.
+      await a.client.removePerson(space, b.account.user);
+      expect((await b.sync()).aborted, isNotNull);
+      a.write('a.md', 'after\n');
+      final done = await a.sync();
+      expect(done.clean, isTrue, reason: '$done ${done.abortDetail}');
+    });
+
+    test('a folder shared stays where it is, and moves whole', () async {
+      final (a, space) = await first();
+      final b = await second(a, space);
+      a
+        ..write('Work/Plan/a.md', 'plan\n')
+        ..write('Work/Plan/deep/b.md', 'deep\n')
+        ..write('Work/private.md', 'mine\n');
+      await a.sync();
+      await b.sync();
+
+      final shared = await a.client.createSpace('Plan', kind: 'folder');
+      await a.connection.shareFolder('Work/Plan', shared);
+      // To the engine nothing happened, on either device.
+      expect((await a.sync()).summary(), 'nothing to do');
+      expect((await b.sync()).summary(), 'nothing to do');
+      expect((await a.connection.mounts()).single.path, 'Work/Plan');
+
+      final bob = await guest(a, shared, ServerRole.reader);
+      await bob.sync();
+      expect(bob.files, ['a.md', 'deep/b.md']);
+      expect(bob.connection.isReadOnly('a.md'), isTrue);
+
+      b.write('Work/Plan/new.md', 'new\n');
+      await b.sync();
+      await a.ops.rename('Work/Plan', 'Project');
+      await a.connection.moved('Work/Plan', 'Work/Project');
+      await a.sync();
+      await b.sync();
+      expect(b.files, a.files);
+      expect(b.files, contains('Work/Project/new.md'));
+      await bob.sync();
+      expect(bob.files, ['a.md', 'deep/b.md', 'new.md']);
+
+      // Out of the folder is out of the share, and the other way.
+      await a.ops.move('Work/Project/a.md', 'Work');
+      await a.ops.move('Work/private.md', 'Work/Project');
+      await a.sync();
+      await b.sync();
+      await bob.sync();
+      expect(b.files, a.files);
+      expect(bob.files, ['deep/b.md', 'new.md', 'private.md']);
+
+      await a.connection.unshare(shared);
+      await a.client.deleteSpace(shared);
+      expect((await a.sync()).summary(), 'nothing to do');
+      expect((await b.sync()).summary(), 'nothing to do');
+      expect(await a.connection.mounts(), isEmpty);
+      expect((await bob.sync()).aborted, isNotNull);
+      expect(bob.files, hasLength(3));
+    });
+
+    test('a note shared with its picture, for someone to write in', () async {
+      final (a, space) = await first();
+      a
+        ..write('Trip/Day one.md', '![](img/sea.png)\n')
+        ..write('Trip/img/sea.png', 'png')
+        ..write('Trip/Other.md', 'other\n');
+      await a.sync();
+      final shared = await a.client.createSpace('Day one', kind: 'note');
+      await a.connection.shareNote('Trip/Day one.md', shared, [
+        'Trip/img/sea.png',
+      ]);
+      expect((await a.sync()).summary(), 'nothing to do');
+      final bob = await guest(a, shared, ServerRole.editor);
+      await bob.sync();
+      expect(bob.files, ['Day one.md', 'img/sea.png']);
+      bob
+        ..write('Day one.md', '![](img/sea.png)\nand Bob\n')
+        ..write('img/bob.png', 'png2');
+      await bob.sync();
+      await a.sync();
+      expect(a.read('Trip/Day one.md'), endsWith('and Bob\n'));
+      expect(a.read('Trip/img/bob.png'), 'png2');
+
+      await a.ops.move('Trip/Day one.md', '');
+      final moved = await a.sync();
+      expect(moved.failures, isEmpty);
+      expect(await a.connection.mounts(), hasLength(1));
+      expect(a.read('Trip/img/bob.png'), 'png2');
+      bob.write('Day one.md', 'moved?\n');
+      await bob.sync();
+      await a.sync();
+      expect(a.read('Day one.md'), 'moved?\n');
+      expect(bob.files, contains('Day one.md'));
+      expect(space, isNotEmpty);
+    });
+  }, skip: SyncServerRig.skip);
+}

@@ -325,6 +325,12 @@ final class SyncStore {
     return items;
   }
 
+  /// Forgets what [libraryPath] agreed on with its destination, and nothing
+  /// else: the next run compares everything again, as a first one, which
+  /// deletes nothing.
+  Future<void> forgetItems(String libraryPath) =>
+      _deleteItems(p.normalize(libraryPath));
+
   /// How many agreed items [libraryPath] has.
   Future<int> countItems(String libraryPath) => _db.syncItems
       .count(where: (t) => t.libraryPath.equals(p.normalize(libraryPath)))

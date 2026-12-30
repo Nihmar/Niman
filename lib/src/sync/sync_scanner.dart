@@ -5,6 +5,8 @@ import 'package:crypto/crypto.dart' show sha1;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/server/server_dav.dart';
+import 'package:niman/src/sync/server/server_url.dart';
 import 'package:niman/src/sync/sync_folder_listing.dart';
 import 'package:niman/src/sync/sync_folder_memory.dart';
 import 'package:niman/src/sync/sync_scanner_blocking.dart';
@@ -66,6 +68,9 @@ final class SyncScanner {
     WebDavClient client,
     SyncDestination destination,
   ) async {
+    // The adapter in front of a sync server is this app's own: a probe would
+    // only leave its traces in the library's history.
+    if (isServerUrl(destination.url)) return serverCapabilities(_now());
     final stored = WebDavCapabilities.decode(destination.capabilities);
     if (stored != null && !stored.isStale(_now())) {
       _log.debug('capabilities: stored, ${stored.describe()}');

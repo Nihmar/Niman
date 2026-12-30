@@ -8,6 +8,7 @@ import 'package:niman/src/sync/local/local_destination.dart';
 import 'package:niman/src/sync/local/local_folder_server.dart';
 import 'package:niman/src/sync/network_monitor.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/server/server_url.dart';
 import 'package:niman/src/sync/sync_engine.dart';
 import 'package:niman/src/sync/sync_probe.dart';
 import 'package:niman/src/sync/sync_report.dart';
@@ -286,6 +287,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
           ? (url: null, reason: 'not a folder')
           : (url: uri, reason: '');
     }
+    if (isServerUrl(trimmed)) return (url: uri, reason: '');
     if (uri.scheme != 'http' && uri.scheme != 'https') {
       return (url: null, reason: 'needs http:// or https://');
     }
