@@ -14,6 +14,8 @@ import 'package:niman/src/epub/edit/epub_moves_blocks.dart';
 import 'package:niman/src/markdown/drawn_text.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
+import 'package:niman/src/markdown/render/prose_setting.dart';
+import 'package:niman/src/markdown/render/prose_span.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/preview/math_cache.dart';
@@ -59,12 +61,17 @@ final List<int> _png = base64Decode(
   'iZk9HQAAAABJRU5ErkJggg==',
 );
 
-Future<MarkdownReadViewState> _pump(WidgetTester tester, String picture) async {
+Future<MarkdownReadViewState> _pump(
+  WidgetTester tester,
+  String picture, {
+  ProseSetting setting = const ProseSetting(),
+}) async {
   tester.view.physicalSize = const Size(900, 3000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
+      theme: ThemeData(extensions: [setting]),
       home: Scaffold(
         body: MarkdownReadView(
           buffer: SourceBuffer.fromText(_chapter),
@@ -106,6 +113,67 @@ bool _insideAnother(RenderParagraph paragraph) {
 bool _isIcon(RenderParagraph paragraph) =>
     paragraph.text.style?.fontFamily == 'MaterialIcons';
 
+/// Selects words all over the chapter drawn in [setting], and looks where the
+/// view says they are.
+Future<void> wordsSelected(
+  WidgetTester tester,
+  String picture,
+  ProseSetting setting,
+) async {
+  final view = await _pump(tester, picture, setting: setting);
+  final blocks = drawnBlocksOf(_chapter);
+  for (final (line, word) in [
+    (0, 'chapter'),
+    (2, 'zebra'),
+    (5, 'walrus'),
+    (7, 'quokka'),
+    (10, 'yak'),
+    (10, 'ibex'),
+    (16, 'lemur'),
+    (16, 'newt'),
+    (18, 'okapi'),
+  ]) {
+    final block = blocks.firstWhere(
+      (b) => b.startLine <= line && line < b.endLine,
+    );
+    final paragraphs = _paragraphsOf(tester, block.startLine);
+    var base = 0;
+    Offset? at;
+    for (final paragraph in paragraphs) {
+      final text = paragraph.text.toPlainText();
+      final found = text.indexOf(word);
+      if (found != -1) {
+        final box = paragraph
+            .getBoxesForSelection(
+              TextSelection(
+                baseOffset: found,
+                extentOffset: found + word.length,
+              ),
+            )
+            .first;
+        at = paragraph.localToGlobal(box.toRect().center);
+        break;
+      }
+      base += text.length;
+    }
+    expect(at, isNotNull, reason: word);
+    await tester.longPressAt(at!);
+    await tester.pumpAndSettle();
+    final selection = view.selection;
+    expect(selection, isNotNull, reason: word);
+    final start = block.text.indexOf(word);
+    expect(
+      (selection!.line, selection.start, selection.end),
+      (block.startLine, start, start + word.length),
+      reason: '"$word" of the block at line ${block.startLine} ($base)',
+    );
+    expect(selection.text, word);
+    await tester.tapAt(const Offset(2, 2));
+    await tester.pumpAndSettle();
+  }
+  await tester.pumpWidget(const SizedBox());
+}
+
 void main() {
   late Directory dir;
   late String picture;
@@ -142,58 +210,36 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('a word selected is where the moves count it', (tester) async {
-    final view = await _pump(tester, picture);
-    final blocks = drawnBlocksOf(_chapter);
-    for (final (line, word) in [
-      (0, 'chapter'),
-      (2, 'zebra'),
-      (5, 'walrus'),
-      (7, 'quokka'),
-      (10, 'yak'),
-      (10, 'ibex'),
-      (16, 'lemur'),
-      (16, 'newt'),
-      (18, 'okapi'),
-    ]) {
-      final block = blocks.firstWhere(
-        (b) => b.startLine <= line && line < b.endLine,
-      );
-      final paragraphs = _paragraphsOf(tester, block.startLine);
-      var base = 0;
-      Offset? at;
-      for (final paragraph in paragraphs) {
-        final text = paragraph.text.toPlainText();
-        final found = text.indexOf(word);
-        if (found != -1) {
-          final box = paragraph
-              .getBoxesForSelection(
-                TextSelection(
-                  baseOffset: found,
-                  extentOffset: found + word.length,
-                ),
-              )
-              .first;
-          at = paragraph.localToGlobal(box.toRect().center);
-          break;
-        }
-        base += text.length;
-      }
-      expect(at, isNotNull, reason: word);
-      await tester.longPressAt(at!);
-      await tester.pumpAndSettle();
-      final selection = view.selection;
-      expect(selection, isNotNull, reason: word);
-      final start = block.text.indexOf(word);
-      expect(
-        (selection!.line, selection.start, selection.end),
-        (block.startLine, start, start + word.length),
-        reason: '"$word" of the block at line ${block.startLine} ($base)',
-      );
-      expect(selection.text, word);
-      await tester.tapAt(const Offset(2, 2));
-      await tester.pumpAndSettle();
-    }
+  // A book's indent is laid out with the words, and is none of them.
+  for (final (name, setting) in [
+    ('', const ProseSetting()),
+    (', indented', const ProseSetting(indent: 2)),
+  ]) {
+    testWidgets('a word selected is where the moves count it$name', (
+      tester,
+    ) async {
+      await wordsSelected(tester, picture, setting);
+    });
+  }
+
+  testWidgets('a mark is on its words where a paragraph is indented', (
+    tester,
+  ) async {
+    await _pump(tester, picture, setting: const ProseSetting(indent: 2));
+    final text = drawnBlocksOf(_chapter)
+        .firstWhere((block) => block.startLine == 5)
+        .text;
+    final prose = DrawnProse(_paragraphsOf(tester, 5).first);
+    expect(prose.hasExtras, isTrue);
+    expect(
+      prose.length,
+      _paragraphsOf(tester, 5).first.text.toPlainText().length - 1,
+    );
+    final start = text.indexOf('double');
+    final laid = prose.laidOut(start, start + 6);
+    expect(laid.textInside(prose.paragraph.text.toPlainText()), 'double');
+    // The first paragraph after the heading starts where its lines do.
+    expect(DrawnProse(_paragraphsOf(tester, 2).first).hasExtras, isFalse);
     await tester.pumpWidget(const SizedBox());
   });
 

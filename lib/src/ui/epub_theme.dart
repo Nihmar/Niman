@@ -71,6 +71,7 @@ ThemeData _spaced(ThemeData theme) {
     letterSpacing: spacing.of(EpubMeasure.letters),
     wordSpacing: spacing.of(EpubMeasure.words),
     justify: spacing.isOn(EpubToggle.justify),
+    indent: spacing.of(EpubMeasure.indent),
     weight: epubHasWeights(EpubLooks.look.font)
         ? spacing.of(EpubMeasure.weight).round()
         : 400,

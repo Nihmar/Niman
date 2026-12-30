@@ -576,6 +576,8 @@ final class GreekStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Μέγεθος κειμένου';
   @override
+  String get epubIndentTitle => 'Εσοχή πρώτης γραμμής';
+  @override
   String get epubWeightTitle => 'Πάχος κειμένου';
   @override
   String get epubWeightOnlyLiterata => 'Μόνο με Literata';

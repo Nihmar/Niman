@@ -547,6 +547,8 @@ final class EstonianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Teksti suurus';
   @override
+  String get epubIndentTitle => 'Esimese rea taane';
+  @override
   String get epubWeightTitle => 'Teksti paksus';
   @override
   String get epubWeightOnlyLiterata => 'Ainult Literataga';

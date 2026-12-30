@@ -122,6 +122,38 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('a paragraph going on from another starts in from the margin', (
+    tester,
+  ) async {
+    await pump(tester);
+    double startOf(String words) {
+      final paragraph = text(tester, words);
+      final at = paragraph.text.toPlainText().indexOf(words);
+      return paragraph
+          .localToGlobal(
+            paragraph
+                .getBoxesForSelection(
+                  TextSelection(baseOffset: at, extentOffset: at + 1),
+                )
+                .first
+                .toRect()
+                .topLeft,
+          )
+          .dx;
+    }
+
+    final margin = startOf('The first');
+    expect(startOf('Second.'), margin);
+    await set(tester, const EpubSpacing().withMeasure(EpubMeasure.indent, 2));
+    expect(startOf('The first'), margin, reason: 'it follows the title');
+    expect(startOf('Second.'), closeTo(margin + 28, 0.1));
+    // The room is the text's: it grows with it.
+    EpubLooks.apply(EpubLooks.look.copyWith(textScale: 2));
+    await tester.pumpAndSettle();
+    expect(startOf('Second.'), closeTo(margin + 56, 0.1));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('the margins and the column set the width of the text', (
     tester,
   ) async {

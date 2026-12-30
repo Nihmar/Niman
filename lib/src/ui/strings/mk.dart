@@ -561,6 +561,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Големина на текстот';
   @override
+  String get epubIndentTitle => 'Вовлекување на првиот ред';
+  @override
   String get epubWeightTitle => 'Дебелина на текстот';
   @override
   String get epubWeightOnlyLiterata => 'Само со Literata';

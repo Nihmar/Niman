@@ -155,6 +155,7 @@ String epubMeasureTitle(EpubMeasure measure) => switch (measure) {
   EpubMeasure.words => AppStrings.epubWordSpacingTitle,
   EpubMeasure.lines => AppStrings.epubLineSpacingTitle,
   EpubMeasure.paragraphs => AppStrings.epubParagraphSpacingTitle,
+  EpubMeasure.indent => AppStrings.epubIndentTitle,
   EpubMeasure.margin => AppStrings.epubMarginTitle,
   EpubMeasure.column => AppStrings.noteColumnWidthTitle,
 };
@@ -169,6 +170,10 @@ String epubMeasureLabel(EpubMeasure measure, double? value) {
     EpubMeasure.lines => AppStrings.epubNumber(value),
     EpubMeasure.paragraphs =>
       value == 0 ? AppStrings.epubSpacingNone : AppStrings.epubNumber(value),
+    EpubMeasure.indent =>
+      value == 0
+          ? AppStrings.epubSpacingNone
+          : '${AppStrings.epubNumber(value)} em',
     EpubMeasure.margin ||
     EpubMeasure.column => AppStrings.comicWidthValue(value),
   };

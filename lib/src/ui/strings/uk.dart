@@ -556,6 +556,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Розмір тексту';
   @override
+  String get epubIndentTitle => 'Відступ першого рядка';
+  @override
   String get epubWeightTitle => 'Товщина тексту';
   @override
   String get epubWeightOnlyLiterata => 'Лише з Literata';

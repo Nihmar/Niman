@@ -567,6 +567,8 @@ final class DutchStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekstgrootte';
   @override
+  String get epubIndentTitle => 'Inspringing eerste regel';
+  @override
   String get epubWeightTitle => 'Dikte van de tekst';
   @override
   String get epubWeightOnlyLiterata => 'Alleen met Literata';

@@ -562,6 +562,8 @@ final class CatalanStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Mida del text';
   @override
+  String get epubIndentTitle => 'Sagnat de la primera línia';
+  @override
   String get epubWeightTitle => 'Gruix del text';
   @override
   String get epubWeightOnlyLiterata => 'Només amb Literata';

@@ -4,6 +4,7 @@ library;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/render/drawn_selection.dart';
+import 'package:niman/src/markdown/render/prose_span.dart';
 import 'package:niman/src/markdown/render/read_selection_edge.dart';
 import 'package:niman/src/markdown/render/read_selection_parts.dart';
 import 'package:niman/src/markdown/render/read_selection_scope.dart';
@@ -33,11 +34,14 @@ final class SelectedBlock extends SelectableProxy {
     final range = hasSelection ? getSelection() : null;
     if (range == null) return null;
     final forwards = range.startOffset <= range.endOffset;
-    return (
-      start: forwards ? range.startOffset : range.endOffset,
-      end: forwards ? range.endOffset : range.startOffset,
-      text: edge ? drawnSelectionOf(inner) : '',
+    final drawn = (inner as State).context.findRenderObject();
+    final (:start, :end) = readRangeOf(
+      drawn == null ? const [] : DrawnProse.under(drawn),
+      textsIn(inner),
+      forwards ? range.startOffset : range.endOffset,
+      forwards ? range.endOffset : range.startOffset,
     );
+    return (start: start, end: end, text: edge ? drawnSelectionOf(inner) : '');
   }
 
   @override

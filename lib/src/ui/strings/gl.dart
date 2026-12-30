@@ -563,6 +563,8 @@ final class GalicianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tamaño do texto';
   @override
+  String get epubIndentTitle => 'Sangría da primeira liña';
+  @override
   String get epubWeightTitle => 'Grosor do texto';
   @override
   String get epubWeightOnlyLiterata => 'Só con Literata';

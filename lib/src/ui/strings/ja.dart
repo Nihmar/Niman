@@ -506,6 +506,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get epubTextSizeTitle => '文字サイズ';
   @override
+  String get epubIndentTitle => '最初の行の字下げ';
+  @override
   String get epubWeightTitle => '文字の太さ';
   @override
   String get epubWeightOnlyLiterata => 'Literata のみ';

@@ -546,6 +546,8 @@ final class TurkishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Metin boyutu';
   @override
+  String get epubIndentTitle => 'İlk satır girintisi';
+  @override
   String get epubWeightTitle => 'Metin kalınlığı';
   @override
   String get epubWeightOnlyLiterata => 'Yalnızca Literata ile';

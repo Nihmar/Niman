@@ -27,6 +27,9 @@ enum EpubMeasure {
   /// Between two paragraphs, in lines.
   paragraphs('epubParagraphSpacing', min: 0, max: 2, step: 0.25, standard: 1),
 
+  /// Before the first line of a paragraph, in sizes of its text.
+  indent('epubIndent', min: 0, max: 3, step: 0.5, standard: 0),
+
   /// At the sides of the text, in logical pixels.
   margin('epubMargin', min: 16, max: 96, step: 8, standard: 16),
 
@@ -125,6 +128,7 @@ final class EpubSpacing {
     'epubWordSpacing',
     'epubLineSpacing',
     'epubParagraphSpacing',
+    'epubIndent',
     'epubMargin',
     'epubColumnWidth',
     'epubJustify',

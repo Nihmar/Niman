@@ -27,6 +27,7 @@ import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/inline_spans.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/math_text.dart';
+import 'package:niman/src/markdown/render/prose_span.dart';
 import 'package:niman/src/markdown/render/read_table.dart';
 import 'package:niman/src/preview/code_highlight.dart';
 import 'package:niman/src/preview/math_cache.dart';
@@ -43,6 +44,7 @@ final class LeafView extends StatelessWidget {
     this.footnoteNumbers = const <String, int>{},
     this.availableWidth,
     this.printed = false,
+    this.indented = false,
     super.key,
   });
 
@@ -69,6 +71,10 @@ final class LeafView extends StatelessWidget {
   /// screen: a diagram carries no full-screen button there.
   final bool printed;
 
+  /// Whether a paragraph's first line starts in from the others, by the
+  /// theme's setting.
+  final bool indented;
+
   @override
   Widget build(BuildContext context) {
     final dead = taps.deadLinks;
@@ -89,6 +95,7 @@ final class LeafView extends StatelessWidget {
       theme.body,
       hideBlockId: true,
       align: theme.setting.justify ? TextAlign.justify : TextAlign.start,
+      indent: indented ? theme.setting.indent : 0,
     ),
     BlockKind.heading => _heading(context),
     BlockKind.fencedCode => _fenced(context),
@@ -134,14 +141,21 @@ final class LeafView extends StatelessWidget {
     TextStyle style, {
     bool hideBlockId = false,
     TextAlign align = TextAlign.start,
+    double indent = 0,
   }) {
     final inline = leaf.inline;
     if (inline == null || inline.isEmpty) return const SizedBox.shrink();
+    final spans = _spans(style).of(inline, hideBlockId: hideBlockId);
+    // A picture is no line of text to start in from the others.
+    final prose = indent > 0 && spans.firstOrNull is TextSpan;
     return Text.rich(
-      TextSpan(
-        children: _spans(style).of(inline, hideBlockId: hideBlockId),
-        style: style,
-      ),
+      prose
+          ? ProseSpan(
+              children: spans,
+              indent: indent * style.fontSize!,
+              style: style,
+            )
+          : TextSpan(children: spans, style: style),
       textAlign: align,
     );
   }

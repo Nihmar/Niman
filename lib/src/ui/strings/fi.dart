@@ -554,6 +554,8 @@ final class FinnishStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Tekstin koko';
   @override
+  String get epubIndentTitle => 'Ensimmäisen rivin sisennys';
+  @override
   String get epubWeightTitle => 'Tekstin paksuus';
   @override
   String get epubWeightOnlyLiterata => 'Vain Literatalla';

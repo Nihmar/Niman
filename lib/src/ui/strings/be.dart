@@ -553,6 +553,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Памер тэксту';
   @override
+  String get epubIndentTitle => 'Водступ першага радка';
+  @override
   String get epubWeightTitle => 'Таўшчыня тэксту';
   @override
   String get epubWeightOnlyLiterata => 'Толькі з Literata';

@@ -555,6 +555,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Textastærð';
   @override
+  String get epubIndentTitle => 'Inndráttur fyrstu línu';
+  @override
   String get epubWeightTitle => 'Þykkt texta';
   @override
   String get epubWeightOnlyLiterata => 'Aðeins með Literata';

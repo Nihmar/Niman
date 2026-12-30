@@ -538,6 +538,8 @@ final class HindiStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'टेक्स्ट का आकार';
   @override
+  String get epubIndentTitle => 'पहली पंक्ति का इंडेंट';
+  @override
   String get epubWeightTitle => 'पाठ की मोटाई';
   @override
   String get epubWeightOnlyLiterata => 'केवल Literata के साथ';

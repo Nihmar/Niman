@@ -96,6 +96,27 @@ final class ReadEntries {
     lineHeight: 21,
   );
 
+  /// Whether block [index] is a paragraph of prose going on from what comes
+  /// before it, which a book indents: not the first of the text, nor the
+  /// first after a heading or a rule, nor an item's.
+  bool goesOn(int index) {
+    final block = _blocks[index];
+    if (block.kind != BlockKind.paragraph || block.listDepth >= 0) {
+      return false;
+    }
+    var before = index - 1;
+    while (before >= 0 && _blocks[before].kind == BlockKind.blank) {
+      before--;
+    }
+    return before >= 0 &&
+        switch (_blocks[before].kind) {
+          BlockKind.heading ||
+          BlockKind.thematicBreak ||
+          BlockKind.frontmatter => false,
+          _ => true,
+        };
+  }
+
   /// Takes [scan], the blocks of [buffer].
   ///
   /// With [keepTop], what is shown is the top of the note alone

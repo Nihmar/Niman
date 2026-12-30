@@ -13,7 +13,10 @@ enum EpubLookTab {
   text([EpubMeasure.weight, EpubMeasure.letters, EpubMeasure.words], []),
 
   /// The room between lines and paragraphs, and how these are set.
-  paragraphs([EpubMeasure.lines, EpubMeasure.paragraphs], [EpubToggle.justify]),
+  paragraphs(
+    [EpubMeasure.lines, EpubMeasure.paragraphs, EpubMeasure.indent],
+    [EpubToggle.justify],
+  ),
 
   /// The room around the text.
   page([EpubMeasure.margin, EpubMeasure.column], []),

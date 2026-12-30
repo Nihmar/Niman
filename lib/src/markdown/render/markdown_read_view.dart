@@ -792,6 +792,7 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
       embedResolver: widget.embedResolver,
       onToggleTask: widget.onToggleTask,
       outerItems: outerItems,
+      indented: entries.goesOn(index),
     );
     final marks = marksIn(widget.marks, block);
     final tapMark = widget.onTapMark;

@@ -569,6 +569,8 @@ final class GermanStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Textgröße';
   @override
+  String get epubIndentTitle => 'Einzug der ersten Zeile';
+  @override
   String get epubWeightTitle => 'Schriftstärke';
   @override
   String get epubWeightOnlyLiterata => 'Nur mit Literata';

@@ -559,6 +559,8 @@ final class SlovakStrings extends Strings {
   @override
   String get epubTextSizeTitle => 'Veľkosť textu';
   @override
+  String get epubIndentTitle => 'Odsadenie prvého riadka';
+  @override
   String get epubWeightTitle => 'Hrúbka textu';
   @override
   String get epubWeightOnlyLiterata => 'Len s písmom Literata';

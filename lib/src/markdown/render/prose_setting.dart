@@ -20,6 +20,7 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
     this.wordSpacing = 0,
     this.justify = false,
     this.weight = 400,
+    this.indent = 0,
   });
 
   /// The height of a line of prose, as a multiple of its size.
@@ -36,6 +37,9 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
 
   /// Whether a paragraph's lines end together.
   final bool justify;
+
+  /// How far in a paragraph's first line starts, in sizes of its text.
+  final double indent;
 
   /// How heavy the text is.
   final int weight;
@@ -73,7 +77,8 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
       other.letterSpacing == letterSpacing &&
       other.wordSpacing == wordSpacing &&
       other.justify == justify &&
-      other.weight == weight;
+      other.weight == weight &&
+      other.indent == indent;
 
   @override
   int get hashCode => Object.hash(
@@ -83,5 +88,6 @@ final class ProseSetting extends ThemeExtension<ProseSetting> {
     wordSpacing,
     justify,
     weight,
+    indent,
   );
 }
