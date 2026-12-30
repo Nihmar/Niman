@@ -5,6 +5,7 @@ library;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/server/live_files.dart';
 import 'package:niman/src/sync/sync_report.dart';
 
 const _log = AppLogger(name: 'sync');
@@ -63,6 +64,49 @@ bool _heldBy(List<SyncOp> held, SyncDecision decision) {
     }
   }
   return false;
+}
+
+/// [plan] with the notes open together with others left to their session
+/// ([LiveFiles.decide]). [hashOf] is the SHA-256 of a file here, and [remote]
+/// what the server has at a path: its mark and its ETag, null without a file.
+Future<SyncPlan> withinSessions(
+  SyncPlan plan,
+  LiveFiles live, {
+  required String? Function(String path) hashOf,
+  required Future<({LiveMark? mark, String? etag})> Function(String path)
+  remote,
+}) async {
+  final kept = <SyncDecision>[];
+  var touched = false;
+  for (final decision in plan.decisions) {
+    final path = decision.path;
+    final kind = decision.kind;
+    if (!live.concerns(path) ||
+        !(kind == SyncActionKind.upload ||
+            kind == SyncActionKind.download ||
+            kind == SyncActionKind.conflict)) {
+      kept.add(decision);
+      continue;
+    }
+    final (:mark, :etag) = await remote(path);
+    final next = live.decide(path, kind, local: hashOf(path), remote: mark);
+    if (next == kind) {
+      kept.add(decision);
+      continue;
+    }
+    touched = true;
+    _log.debug('plan: $path is open with others: ${next?.name ?? 'waits'}');
+    if (next == null) continue;
+    kept.add(
+      SyncDecision(
+        path: path,
+        kind: next,
+        why: 'both are points of one live session',
+        ifMatch: next == SyncActionKind.upload ? etag : null,
+      ),
+    );
+  }
+  return touched ? SyncPlan(kept, rowCount: plan.rowCount) : plan;
 }
 
 /// [plan] as it is where [readOnly] says this member may only read: what they

@@ -12,6 +12,7 @@ import 'package:niman/src/sync/server/server_entry.dart';
 import 'package:niman/src/sync/server/server_format.dart';
 import 'package:niman/src/sync/server/server_link.dart';
 
+import '../support/live_test_editor.dart';
 import '../support/sync_server_rig.dart';
 
 const _entry = ServerEntry(label: 'test');
@@ -445,6 +446,149 @@ void main() {
       expect(a.read('Day one.md'), 'moved?\n');
       expect(bob.files, contains('Day one.md'));
       expect(space, isNotEmpty);
+    });
+  }, skip: SyncServerRig.skip);
+
+  group('a note open on two devices', () {
+    /// Two devices of one person, syncing by themselves, with `a.md` on both.
+    Future<(SyncServerDevice, SyncServerDevice)> both() async {
+      final (a, space) = await first();
+      a.write('a.md', '# List\n\n- milk\n- bread\n');
+      await a.sync();
+      final b = await second(a, space);
+      await b.sync();
+      for (final one in [a, b]) {
+        final service = await one.start();
+        await SyncServerDevice.until(() => service.server.connected);
+      }
+      return (a, b);
+    }
+
+    Future<String?> onServer(SyncServerDevice device) async =>
+        (await device.connection.locate('a.md')).live;
+
+    test('each sees what the other writes, and the file is one', () async {
+      final (a, b) = await both();
+      final ada = LiveTestEditor(a, 'a.md');
+      await SyncServerDevice.until(() => ada.live.room.isNotEmpty);
+      // Written before the other comes, and not saved yet.
+      ada.type('- milk', ', two bottles');
+      final bob = LiveTestEditor(b, 'a.md');
+      await SyncServerDevice.until(() => bob.text.contains('two bottles'));
+
+      final clock = Stopwatch()..start();
+      ada.type('- bread', ' and butter');
+      await SyncServerDevice.until(() => bob.text.contains('and butter'));
+      printOnFailure('live: ${clock.elapsedMilliseconds} ms');
+      // Both at once, for a while.
+      for (var i = 0; i < 40; i++) {
+        ada.type('# List', '$i');
+        bob.type('- bread', '.');
+        await Future<void>.delayed(const Duration(milliseconds: 15));
+      }
+      bool same() => ada.text == bob.text && ada.live.quiet && bob.live.quiet;
+      await SyncServerDevice.until(same);
+      expect('.'.allMatches(ada.text), hasLength(40));
+      expect(ada.live.people.single.name, 'Ada');
+      expect(ada.live.leads, isNot(bob.live.leads));
+
+      // The caret of the other follows the text it is in.
+      bob.selection = (anchor: 3, extent: 3);
+      bob.live.moved();
+      await SyncServerDevice.until(() => ada.live.people.single.extent == 3);
+      ada.type('', 'xx');
+      await SyncServerDevice.until(() => bob.live.people.single.extent == 2);
+
+      await SyncServerDevice.until(same);
+      final text = ada.text;
+      await ada.close();
+      await bob.close();
+      while (await onServer(a) != '${a.engine.servers.live.marks['a.md']}') {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      expect((await a.sync()).clean, isTrue);
+      expect((await b.sync()).clean, isTrue);
+      expect((await a.sync()).summary(), 'nothing to do');
+      expect((a.read('a.md'), b.read('a.md')), (text, text));
+      expect(a.files, ['a.md']);
+      expect(b.files, ['a.md']);
+    });
+
+    test('the network goes and comes back: nothing is lost', () async {
+      final (a, b) = await both();
+      final ada = LiveTestEditor(a, 'a.md');
+      await SyncServerDevice.until(() => ada.live.room.isNotEmpty);
+      final bob = LiveTestEditor(b, 'a.md');
+      await SyncServerDevice.until(() => bob.live.rev >= 0);
+      await server.stop();
+      await SyncServerDevice.until(() => !ada.live.others && !bob.live.others);
+      ada.type('- milk', ' (Ada)');
+      bob.type('- bread', ' (Bob)');
+      await server.run();
+      await SyncServerDevice.until(
+        () => ada.text == bob.text && ada.text.contains('(Bob)'),
+      );
+      expect(ada.text, '# List\n\n- milk (Ada)\n- bread (Bob)\n');
+      await ada.close();
+      await bob.close();
+    });
+
+    test('what a third writes elsewhere enters once', () async {
+      final (a, b) = await both();
+      final ada = LiveTestEditor(a, 'a.md');
+      await SyncServerDevice.until(() => ada.live.room.isNotEmpty);
+      final bob = LiveTestEditor(b, 'a.md');
+      await SyncServerDevice.until(() => bob.live.rev >= 0);
+      bob.type('- milk', '!');
+      await SyncServerDevice.until(() => ada.text.contains('milk!'));
+      final (leader, other) = ada.live.leads ? (ada, bob) : (bob, ada);
+      while (await onServer(leader.device) == null) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+
+      final c = await second(a, a.connection.space);
+      await c.sync();
+      c.write('a.md', '${c.read('a.md')}- eggs\n');
+      expect((await c.sync()).clean, isTrue);
+      // It lands in the file of the one who saves, whose editor takes it in.
+      await SyncServerDevice.until(
+        () => leader.device.read('a.md')!.contains('- eggs'),
+      );
+      expect(other.device.read('a.md'), isNot(contains('- eggs')));
+      leader.type('- bread\n', '- eggs\n');
+      await SyncServerDevice.until(() => other.text.contains('- eggs'));
+      await ada.close();
+      await bob.close();
+      for (final one in [a, b, c, a]) {
+        await one.sync();
+      }
+      expect(c.read('a.md'), '# List\n\n- milk!\n- bread\n- eggs\n');
+      expect(
+        (a.read('a.md'), b.read('a.md')),
+        (c.read('a.md'), c.read('a.md')),
+      );
+    });
+
+    test('a reader sees it written, and writes nothing', () async {
+      final (a, space) = await first();
+      a.write('a.md', 'one\n');
+      await a.sync();
+      final bob = await guest(a, space, ServerRole.reader);
+      await bob.sync();
+      for (final one in [a, bob]) {
+        final service = await one.start();
+        await SyncServerDevice.until(() => service.server.connected);
+      }
+      final reading = LiveTestEditor(bob, 'a.md')..saves = false;
+      final writing = LiveTestEditor(a, 'a.md');
+      await SyncServerDevice.until(() => reading.live.rev >= 0);
+      writing.type('one', ' two');
+      await SyncServerDevice.until(() => reading.text == 'one two\n');
+      expect(reading.live.ownsText, isTrue);
+      expect(writing.live.leads, isTrue);
+      await writing.close();
+      await SyncServerDevice.until(() => bob.read('a.md') == 'one two\n');
+      await reading.close();
     });
   }, skip: SyncServerRig.skip);
 }

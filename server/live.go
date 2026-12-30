@@ -26,6 +26,9 @@ const (
 	roomLife  = 2 * time.Minute
 	maxRooms  = 64
 	peerQueue = 512
+	// overlap is how far behind the last text a batch may still be based: a
+	// text carries the batches of that stretch with it.
+	overlap = 50
 )
 
 // message is what goes over the channel, both ways; T says which.
@@ -41,7 +44,9 @@ type message struct {
 	ID   int64  `json:"id,omitempty"`
 	By   string `json:"by,omitempty"`
 	User string `json:"user,omitempty"`
-	Data []byte `json:"data,omitempty"`
+	// Saves says that a device saves the note for everyone, if asked to.
+	Saves bool   `json:"w,omitempty"`
+	Data  []byte `json:"data,omitempty"`
 	// Of an answer to open: the text at Rev, and the batches after it.
 	Snap  *snapshot        `json:"snap,omitempty"`
 	Ops   []message        `json:"ops,omitempty"`
@@ -62,12 +67,13 @@ type peer struct {
 }
 
 type room struct {
-	id    string
-	key   string
-	rev   int64
-	snap  *snapshot
-	ops   []message
-	size  int
+	id   string
+	key  string
+	rev  int64
+	snap *snapshot
+	ops  []message
+	size int
+	// peers are the devices in it, and whether each could save the note.
 	peers map[*peer]bool
 	empty time.Time
 }
@@ -197,9 +203,15 @@ func (h *Hub) receive(p *peer, c caller, m message) {
 	case "op":
 		// Accepted whatever it was based on, as long as those it does not
 		// know of are still here for the others to move it over.
-		if r.snap == nil || m.Base > r.rev || m.Base < r.snap.Rev || len(m.Data) == 0 {
+		if r.snap == nil || m.Base > r.rev || m.Base < r.snap.Rev-overlap || len(m.Data) == 0 {
 			h.reset(r)
 			return
+		}
+		// Sent again after the network dropped, though it had arrived.
+		for i := len(r.ops) - 1; i >= 0 && m.ID != 0; i-- {
+			if r.ops[i].ID == m.ID {
+				return
+			}
 		}
 		r.rev++
 		op := message{T: "op", Space: m.Space, Doc: m.Doc, Rev: r.rev, Base: m.Base, ID: m.ID, By: p.id, Data: m.Data}
@@ -274,7 +286,7 @@ func (h *Hub) open(p *peer, m message, a access) {
 		h.send(p, message{T: "refused", Space: m.Space, Doc: m.Doc})
 		return
 	}
-	h.enter(p, r, m)
+	h.enter(p, r, m, m.Saves && a.writes())
 	from := int64(-1)
 	if m.Room == r.id && r.snap != nil && m.Rev <= r.rev {
 		from = m.Rev
@@ -282,9 +294,9 @@ func (h *Hub) open(p *peer, m message, a access) {
 	h.send(p, h.opened(r, p, m.Space, m.Doc, from))
 }
 
-func (h *Hub) enter(p *peer, r *room, m message) {
-	h.tell(r, nil, message{T: "joined", Space: m.Space, Doc: m.Doc, By: p.id, User: p.user})
-	r.peers[p] = true
+func (h *Hub) enter(p *peer, r *room, m message, saves bool) {
+	h.tell(r, nil, message{T: "joined", Space: m.Space, Doc: m.Doc, By: p.id, User: p.user, Saves: saves})
+	r.peers[p] = saves
 	p.rooms[r.key] = r
 }
 
@@ -292,9 +304,9 @@ func (h *Hub) enter(p *peer, r *room, m message) {
 // only what it missed.
 func (h *Hub) opened(r *room, to *peer, space, doc string, from int64) message {
 	m := message{T: "opened", Space: space, Doc: doc, Room: r.id, Rev: r.rev}
-	for p := range r.peers {
+	for p, saves := range r.peers {
 		if p != to {
-			m.Peers = append(m.Peers, message{By: p.id, User: p.user})
+			m.Peers = append(m.Peers, message{By: p.id, User: p.user, Saves: saves})
 		}
 	}
 	if r.snap == nil {

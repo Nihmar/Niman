@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/sync/local/local_destination.dart';
-import 'package:niman/src/sync/sync_report.dart';
 import 'package:niman/src/sync/server/server_url.dart';
+import 'package:niman/src/sync/sync_report.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/spinning_sync_icon.dart';

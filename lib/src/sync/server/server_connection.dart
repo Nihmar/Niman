@@ -70,6 +70,7 @@ typedef ServerLocation = ({
   bool writes,
   String? hash,
   String? live,
+  int seq,
 });
 
 /// The app's end of a [ServerWorker].
@@ -166,6 +167,10 @@ final class ServerConnection {
   List<String> get readOnly => _readOnly;
   List<String> _readOnly = const [];
 
+  /// This device's name on the live channel, new at each connection.
+  String get peer => _peer;
+  String _peer = '';
+
   /// This member's role in the library, once known.
   String? get role => _role;
   String? _role;
@@ -211,6 +216,9 @@ final class ServerConnection {
       case 'connected':
         _connected = data! as bool;
         event = const ServerStateChanged();
+      case 'peer':
+        _peer = data! as String;
+        return;
       case 'role':
         if (_role == data) return;
         _role = data! as String;
@@ -236,7 +244,8 @@ final class ServerConnection {
     return asked.future;
   }
 
-  /// Sends [message] over the live channel; false when there is none.
+  /// Sends [message] over the live channel, its data encrypted on the way;
+  /// false when there is none.
   Future<bool> send(Map<String, Object?> message) async =>
       await _ask('send', message) == true;
 

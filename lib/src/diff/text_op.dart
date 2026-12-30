@@ -113,6 +113,34 @@ final class TextOp {
     return builder.done();
   }
 
+  /// The edit that turns [before] into [after] a moment later: the one stretch
+  /// they differ in, to the letter, since a word half typed is no other word.
+  factory typed(String before, String after) {
+    final most = before.length < after.length ? before.length : after.length;
+    var head = 0;
+    while (head < most && before.codeUnitAt(head) == after.codeUnitAt(head)) {
+      head++;
+    }
+    // Neither end is between the halves of one character.
+    if (head > 0 && before.codeUnitAt(head - 1) & 0xFC00 == 0xD800) head--;
+    var tail = 0;
+    while (tail < most - head &&
+        before.codeUnitAt(before.length - 1 - tail) ==
+            after.codeUnitAt(after.length - 1 - tail)) {
+      tail++;
+    }
+    if (tail > 0 &&
+        before.codeUnitAt(before.length - tail) & 0xFC00 == 0xDC00) {
+      tail--;
+    }
+    final removed = before.substring(head, before.length - tail);
+    final inserted = after.substring(head, after.length - tail);
+    return (removed.isEmpty || inserted.isEmpty
+            ? TextOp.replace(0, removed, inserted)
+            : TextOp.between(removed, inserted))
+        .shiftedBy(head);
+  }
+
   /// The edit that does nothing.
   static const TextOp none = TextOp._([]);
 

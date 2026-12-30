@@ -659,6 +659,8 @@ func TestLive(t *testing.T) {
 	}()
 	b.c.CloseNow()
 	a.hear("left")
+	a.say(op) // The one of b again: not taken twice.
+	op.ID = 7
 	a.say(op)
 	a.hear("op")
 	again := p.live()

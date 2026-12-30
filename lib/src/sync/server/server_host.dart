@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:niman/src/db/app_database.dart';
+import 'package:niman/src/sync/server/live_files.dart';
 import 'package:niman/src/sync/server/server_account.dart';
 import 'package:niman/src/sync/server/server_connection.dart';
 import 'package:niman/src/sync/server/server_failure.dart';
@@ -25,6 +26,9 @@ final class ServerHost {
 
   /// Its sync state.
   final SyncStore store;
+
+  /// The notes of the library open together with others.
+  final LiveFiles live = LiveFiles();
 
   /// Where the accounts are.
   final ServerAccountStore accounts;

@@ -10,6 +10,7 @@ import 'package:niman/src/sync/local/local_destination.dart';
 import 'package:niman/src/sync/local/local_folder_host.dart';
 import 'package:niman/src/sync/local/local_folder_server.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/server/live_files.dart';
 import 'package:niman/src/sync/server/server_connection.dart';
 import 'package:niman/src/sync/server/server_dav.dart';
 import 'package:niman/src/sync/server/server_failure.dart';
@@ -590,6 +591,19 @@ final class SyncEngine {
         plan,
         readOnly: server.isReadOnly,
         remoteHas: survey.remote.containsKey,
+      );
+      plan = await withinSessions(
+        plan,
+        servers.live,
+        hashOf: (path) =>
+            survey.localSha[path] ?? survey.rows[path]?.localSha256,
+        remote: (path) async {
+          final at = await server.locate(path);
+          return (
+            mark: LiveMark.read(at.live),
+            etag: at.hash == null ? null : '"${at.hash}"',
+          );
+        },
       );
     }
     if (report.quick) plan = withoutFullWork(plan, report);

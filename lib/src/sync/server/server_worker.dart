@@ -6,6 +6,7 @@ import 'dart:typed_data';
 
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/sync/server/server_api.dart';
+import 'package:niman/src/sync/server/server_cipher.dart';
 import 'package:niman/src/sync/server/server_dav.dart';
 import 'package:niman/src/sync/server/server_failure.dart';
 import 'package:niman/src/sync/server/server_file.dart';
@@ -220,6 +221,7 @@ final class ServerWorker {
   void _heardFromServer(Map<String, Object?> message) {
     switch (message['t']) {
       case 'hello':
+        _say('peer', message['by']);
         _say('connected', true);
         // What was missed while there was no channel.
         _stale = true;
@@ -232,8 +234,85 @@ final class ServerWorker {
       case 'members':
         unawaited(_readMembers(message['s']));
       default:
-        _say('live', message);
+        _inbound = _inbound.then((_) => _openLive(message));
     }
+  }
+
+  // Encrypting takes its time: one after the other, or a batch would overtake
+  // the one before it.
+  Future<void> _inbound = Future.value();
+  Future<void> _outbound = Future.value();
+
+  /// The rooms open here, by space and note.
+  final Map<String, String> _rooms = {};
+
+  ServerSpace? _spaceOf(Object? id) =>
+      _spaces.where((space) => space.id == id).firstOrNull;
+
+  String _liveContext(Map<String, Object?> message, String what) {
+    final at = '${message['s']}/${message['d']}';
+    return '$at/${_rooms[at]}/$what';
+  }
+
+  /// Tells the app [message], decrypted.
+  Future<void> _openLive(Map<String, Object?> message) async {
+    final at = '${message['s']}/${message['d']}';
+    if (message['t'] == 'opened') _rooms[at] = message['room']! as String;
+    Future<Map<String, Object?>> clear(
+      Map<String, Object?> one,
+      String what,
+    ) async {
+      final data = one['data'];
+      if (data is! String) return one;
+      final blob = bytesIn(data);
+      final keys = _spaceOf(message['s'])!.keys;
+      return {
+        ...one,
+        'data': await ServerCipher.open(
+          blob,
+          key: keys.keyOf(ServerCipher.epochOf(blob)),
+          purpose: 'live',
+          context: _liveContext(message, what),
+        ),
+      };
+    }
+
+    try {
+      final snap = message['snap'];
+      final ops = message['ops'];
+      _say('live', {
+        ...await clear(message, '${message['t']}'),
+        if (snap is Map<String, Object?>) 'snap': await clear(snap, 'snap'),
+        if (ops is List<Object?>)
+          'ops': [
+            for (final op in ops)
+              await clear(op! as Map<String, Object?>, 'op'),
+          ],
+      });
+    } on Object catch (e) {
+      // A key not received yet, or not ours: the note starts over.
+      _log.warning('server: a live message: $e');
+      _say('live', {'t': 'reset', 's': message['s'], 'd': message['d']});
+    }
+  }
+
+  Future<bool> _sendLive(Map<String, Object?> message) async {
+    final data = message['data'];
+    final space = _spaceOf(message['s']);
+    if (_socket == null || space == null) return false;
+    if (data is List<int>) {
+      message['data'] = base64.encode(
+        await ServerCipher.seal(
+          data,
+          key: space.keys.keyOf(space.keys.epoch),
+          epoch: space.keys.epoch,
+          purpose: 'live',
+          context: _liveContext(message, '${message['t']}'),
+        ),
+      );
+    }
+    _socket?.add(jsonEncode(message));
+    return _socket != null;
   }
 
   Timer? _catching;
@@ -296,8 +375,10 @@ final class ServerWorker {
   Future<Object?> _do(String what, Object? data) async {
     switch (what) {
       case 'send':
-        _socket?.add(jsonEncode(data));
-        return _socket != null;
+        final message = {...data! as Map<String, Object?>};
+        final sent = _outbound.then((_) => _sendLive(message));
+        _outbound = sent.then((_) {}, onError: (_) {});
+        return await sent;
       case 'mark':
         final (String path, String hash, String mark) =
             data! as (String, String, String);
@@ -315,6 +396,7 @@ final class ServerWorker {
           writes: space.role.writes,
           hash: head?.content.hash,
           live: head?.content.live,
+          seq: head?.seq ?? 0,
         );
       case 'mounts':
         await _fresh();

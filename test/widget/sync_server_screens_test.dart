@@ -62,6 +62,7 @@ void main() {
         url: () => fake.status.destination?.url ?? '',
         onPaths: (_) {},
         settle: () async {},
+        agreed: (_) async => null,
         connectTo: (url, user) async {
           fake.status = SyncStatus(
             destination: SyncDestination(

@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/sync/server/live_base.dart';
+import 'package:niman/src/sync/server/live_files.dart';
 import 'package:niman/src/sync/server/server_account.dart';
 import 'package:niman/src/sync/server/server_certificates.dart';
 import 'package:niman/src/sync/server/server_client.dart';
@@ -30,6 +32,7 @@ final class ServerSync extends ChangeNotifier {
     required this.onPaths,
     required this.connectTo,
     required this.settle,
+    required this.agreed,
   }) {
     _hearing = host.events.listen(_heard);
   }
@@ -51,6 +54,12 @@ final class ServerSync extends ChangeNotifier {
 
   /// Syncs what waits, before something is shared.
   final Future<void> Function() settle;
+
+  /// The version of the note at a path that was last agreed with the server.
+  final Future<LiveBase?> Function(String path) agreed;
+
+  /// The notes open together with others, and their files.
+  LiveFiles get files => host.live;
 
   late final StreamSubscription<ServerEvent> _hearing;
   final StreamController<Map<String, Object?>> _live =
