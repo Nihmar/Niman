@@ -18,6 +18,7 @@ import 'package:niman/src/markdown/edit/caret_spot.dart';
 import 'package:niman/src/markdown/edit/line_direction.dart';
 import 'package:niman/src/markdown/live_inlines.dart';
 import 'package:niman/src/markdown/render/caret_painters.dart';
+import 'package:niman/src/markdown/render/caret_spot_builder.dart';
 import 'package:niman/src/markdown/render/fence_band_painter.dart';
 import 'package:niman/src/markdown/render/live_blocks.dart';
 import 'package:niman/src/markdown/render/live_decorations.dart';
@@ -276,8 +277,9 @@ final class SourceLine extends StatelessWidget {
   /// The line as [spot] says to draw it, rebuilt when a formula the line
   /// waits for is typeset.
   Widget _listeningToFormulas() {
-    Widget line() => ValueListenableBuilder<CaretSpot>(
-      valueListenable: spot,
+    Widget line() => CaretSpotBuilder(
+      spot: spot,
+      seen: seenOf,
       builder: (context, at, _) => _content(context, at),
     );
     final cache = mathCache;
@@ -289,6 +291,21 @@ final class SourceLine extends StatelessWidget {
     // A new widget each time: the same instance handed back is one the
     // framework does not build again, and the typeset formula never landed.
     return ListenableBuilder(listenable: cache, builder: (_, _) => line());
+  }
+
+  /// All the line reads of the caret at [at]: the spot itself on its own line,
+  /// and elsewhere whether it is in what the line is a part of. A table's row
+  /// takes the whole spot: its columns are as wide as the run shown in them.
+  Object seenOf(CaretSpot at) {
+    if (at.line == index || tableRow != null) return at;
+    bool within(int? start, int? end) =>
+        start != null && end != null && at.line >= start && at.line < end;
+    return (
+      within(formula?.start, formula?.end),
+      within(diagram?.start, diagram?.end),
+      within(definition?.$1, definition?.$2),
+      within(fence?.start, fence?.end),
+    );
   }
 
   /// The line with the caret at [at]: its text, and in `live` what stands in
@@ -605,8 +622,9 @@ final class SourceLine extends StatelessWidget {
   /// the note. The rectangle and the blink repaint the painter only, never the
   /// line, and the tree keeps its shape either way so the paragraph is never
   /// re-mounted.
-  Widget _caretBox(Widget child) => ValueListenableBuilder<CaretSpot>(
-    valueListenable: spot,
+  Widget _caretBox(Widget child) => CaretSpotBuilder(
+    spot: spot,
+    seen: (at) => at.line == index,
     builder: (context, at, child) => CustomPaint(
       painter: at.line == index && rowColor != null
           ? CaretRowPainter(

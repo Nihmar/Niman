@@ -42,11 +42,6 @@ enum FlowDirection {
   bool get isVertical =>
       this == FlowDirection.topDown || this == FlowDirection.bottomUp;
 
-  /// Whether rank 0 sits at the far end (bottom or right) rather than the
-  /// near one.
-  bool get isReversed =>
-      this == FlowDirection.bottomUp || this == FlowDirection.rightLeft;
-
   /// The word Mermaid writes for this direction.
   String get keyword => switch (this) {
     FlowDirection.topDown => 'TD',
@@ -114,13 +109,7 @@ enum FlowNodeShape {
 
   /// A class: its name, its attributes and its methods, one compartment
   /// each ([FlowNode.sections]).
-  classBox;
-
-  /// Whether the node is a mark with no text: a start, an end, a bar.
-  bool get isMark =>
-      this == FlowNodeShape.start ||
-      this == FlowNodeShape.end ||
-      this == FlowNodeShape.bar;
+  classBox,
 }
 
 /// The stroke an edge is drawn with.

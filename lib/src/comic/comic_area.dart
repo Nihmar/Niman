@@ -11,9 +11,6 @@ import 'package:niman/src/reading/book_location.dart' show PageArea;
 /// drag smaller than that is a slip of the hand, not an area.
 const double comicMinArea = 0.02;
 
-/// The whole page, as fractions.
-const Rect comicWholePage = Rect.fromLTRB(0, 0, 1, 1);
-
 /// The corner of an area a handle holds.
 enum ComicCorner {
   /// The left and top edges meet.

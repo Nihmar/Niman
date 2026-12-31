@@ -124,10 +124,6 @@ final class DiagramStyle {
     this.palette = DiagramPalette.light,
   });
 
-  /// The style for a [brightness], at the given [fontSize].
-  factory forBrightness(Brightness brightness, {double fontSize = 14}) =>
-      DiagramStyle(fontSize: fontSize, palette: DiagramPalette.of(brightness));
-
   /// The size of a node's and an edge label's text.
   final double fontSize;
 

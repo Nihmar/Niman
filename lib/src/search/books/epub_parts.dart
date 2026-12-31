@@ -8,8 +8,6 @@
 /// opens in the chapter.
 library;
 
-import 'dart:isolate';
-
 import 'package:niman/src/epub/book_text.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/epub_document_cache.dart';
@@ -104,15 +102,11 @@ String? epubPartText(EpubDocument document, String place) {
   return null;
 }
 
-/// The book at [path] as its parts, read on an isolate.
+/// The book at [path] as its parts, read on this isolate.
 ///
 /// A book the reader has opened is taken from the cache (`readCachedEpub`),
 /// whose folder is [cacheDir]'s; otherwise it is converted with no pictures
 /// extracted, and not kept: the reader's own open keeps it with its pictures.
-Future<EpubShelfRead> readEpubParts(String path, String cacheDir) =>
-    Isolate.run(() => readEpubPartsHere(path, cacheDir));
-
-/// [readEpubParts], here.
 EpubShelfRead readEpubPartsHere(String path, String cacheDir) {
   final document = epubForIndex(path, cacheDir);
   return (

@@ -83,9 +83,6 @@ final class Downloader<T extends Downloadable> {
   final Map<String, Completer<void>> _waits = {};
   bool _closed = false;
 
-  /// Whether [item] has a download attempt running right now.
-  bool isRunning(T item) => _running.containsKey(item.id);
-
   /// Downloads [item], resuming a partial file, retrying on connection
   /// problems; while [item] is already downloading, answers that download
   /// rather than starting a second one, so a caller that needs the file

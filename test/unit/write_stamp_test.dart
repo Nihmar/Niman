@@ -146,7 +146,7 @@ void main() {
         },
       ),
     );
-    await expectFreshStamp(result!.modified);
+    await expectFreshStamp(result.modified);
     expect(File(target).readAsStringSync(), 'one\ntwo\n');
   });
 
@@ -210,7 +210,7 @@ void main() {
           },
         ),
       );
-      await expectNoExternal(written!);
+      await expectNoExternal(written);
     });
   });
 }

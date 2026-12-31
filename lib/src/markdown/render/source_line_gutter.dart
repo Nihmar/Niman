@@ -9,6 +9,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/markdown/edit/caret_spot.dart';
+import 'package:niman/src/markdown/render/caret_spot_builder.dart';
 import 'package:niman/src/markdown/render/note_margins.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
 
@@ -29,8 +30,9 @@ extension SourceLineGutter on SourceLine {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Expanded(
-                  child: ValueListenableBuilder<CaretSpot>(
-                    valueListenable: spot,
+                  child: CaretSpotBuilder(
+                    spot: spot,
+                    seen: seenOf,
                     builder: (context, at, _) =>
                         _takesNoRoom(at) ||
                             (hideMarkers &&
@@ -53,8 +55,9 @@ extension SourceLineGutter on SourceLine {
   Widget bandGutter(BuildContext context, Widget gutter) {
     final fence = this.fence;
     if (!hideMarkers || fence == null) return gutter;
-    return ValueListenableBuilder<CaretSpot>(
-      valueListenable: spot,
+    return CaretSpotBuilder(
+      spot: spot,
+      seen: (at) => at.line == index,
       builder: (context, at, child) => at.line == index
           ? child!
           : SizedBox(

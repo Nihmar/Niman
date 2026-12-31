@@ -318,16 +318,6 @@ abstract final class LineSyntax {
     return at >= text.length ? '' : text.substring(at);
   }
 
-  /// Whether [text] could start a link reference definition (`[label]:`),
-  /// which is not paragraph text to a quote's lazy reading.
-  static bool startsLinkReference(String text) {
-    var at = 0;
-    while (at < 3 && at < text.length && text.codeUnitAt(at) == 0x20) {
-      at++;
-    }
-    return at < text.length && text.codeUnitAt(at) == 0x5B;
-  }
-
   /// Whether the marker [marker] on [text] may interrupt an open paragraph:
   /// an empty item (a marker with only spaces after it) never does; an
   /// ordered one only if it starts at 1 — in a list item as much as

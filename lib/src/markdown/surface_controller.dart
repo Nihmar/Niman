@@ -20,7 +20,6 @@ import 'package:flutter/services.dart' show TextSelection;
 import 'package:niman/src/activity/written_words.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/editor/md_editing.dart';
-import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/editor/word_count_index.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/edit_step.dart';
@@ -29,7 +28,6 @@ import 'package:niman/src/markdown/fold_anchor.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_edit.dart';
-import 'package:niman/src/markdown/source_styler.dart';
 
 /// A note on the unified surface, as the shell drives it.
 final class MarkdownSurfaceController {
@@ -110,44 +108,12 @@ final class MarkdownSurfaceController {
     words.adoptCount(counted);
   }
 
-  /// The note's headings, read off a scan this controller keeps for itself.
-  ///
-  /// The fallback for a pane that is not on screen: a mounted source pane
-  /// or read pane answers its own, and this is what a hidden tab, a kind
-  /// GUI in front of the note, or a pane that has not scanned yet gets
-  /// instead. Cached by revision — the scan is O(note), and the caller asks
-  /// on every statistics refresh.
-  List<OutlineEntry>? get headings {
-    final styler = _styler;
-    if (styler != null && _stylerRevision == styler.revision) return _headings;
-    return null;
-  }
-
-  /// Scans the note here and now, for [headings].
-  ///
-  /// O(note) on this isolate, so only for a note small enough that the
-  /// caller took that path deliberately (see [SourceStyler.inBackground] for
-  /// the big ones).
-  void scanHere() {
-    final styler = SourceStyler(buffer);
-    _styler = styler;
-    _stylerRevision = styler.revision;
-    _headings = styler.headings;
-  }
-
-  SourceStyler? _styler;
-  int _stylerRevision = -1;
-  List<OutlineEntry>? _headings;
-
   /// Called when an edit lands while no view is mounted to report it.
   ValueChanged<SourceEdit>? onChanged;
 
   MarkdownSourceViewState? _view;
   SelectionModel _pending;
   double? _pendingScroll;
-
-  /// Whether a view is showing the note.
-  bool get hasView => _view != null;
 
   /// Where the caret is, and what it has selected.
   SelectionModel get selection => _view?.selection ?? _pending;

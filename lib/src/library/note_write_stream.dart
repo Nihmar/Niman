@@ -70,11 +70,6 @@ typedef NoteContentProducer = Future<NoteBytes?> Function(int index);
 /// in the writer's queue to a few megabytes of a note of ordinary lines.
 const int kSlicesInFlight = 4;
 
-/// Answers `true` when a save has to stop where it is: the note's buffer
-/// moved under the producer, so what it would write next no longer follows
-/// what it wrote before.
-typedef NoteSaveAbort = bool Function();
-
 /// What a save tells the writing isolate before its slices: which note,
 /// where, and whether the text it replaces is kept as a version.
 ///
@@ -103,7 +98,7 @@ typedef NoteStreamTalk = ({SendPort answers});
 
 /// Saves the note at [root]-relative [rel] with the bytes [produce] makes,
 /// and reports what the write cost — the streaming twin of
-/// [writeNoteOffIsolate]. Answers null when [abort] stopped the save.
+/// [writeNoteOffIsolate].
 ///
 /// [snapshot] is the history decision for this save, already made by the
 /// caller's writer ([NoteWriter] asks the history once per save); the text
@@ -127,12 +122,11 @@ typedef NoteStreamTalk = ({SendPort answers});
 /// isolate it made, if any: a test runs [runNoteStreamWriter] on its own
 /// isolate, under the I/O overrides of its own zone, which a spawned isolate
 /// never inherits.
-Future<NoteWriteResult?> saveNoteStream({
+Future<NoteWriteResult> saveNoteStream({
   required String root,
   required String rel,
   required NoteContentProducer produce,
   SnapshotRequest? snapshot,
-  NoteSaveAbort? abort,
   int maxInFlight = kSlicesInFlight,
   bool mustExist = false,
   @visibleForTesting
@@ -192,17 +186,9 @@ Future<NoteWriteResult?> saveNoteStream({
       }
       // The writer failed, or ended the conversation: its answer is the
       // save's, and the producer has nothing more to hand over.
-      if (answer.isCompleted) return await answer.future;
+      if (answer.isCompleted) return (await answer.future)!;
       final slice = await produce(index++);
       if (slice == null) break;
-      if (abort?.call() ?? false) {
-        // The producer never yields, so this is the only place an edit can
-        // have landed. The note's end is not sent: the writer takes the
-        // conversation as abandoned, drops the temp file and answers null,
-        // so the note keeps what it held and the caller's next save writes
-        // the note as it then stands.
-        return await _endTalk(talk, answer);
-      }
       if (slice.isNotEmpty) {
         talk.send(slice);
         sent++;
@@ -214,7 +200,8 @@ Future<NoteWriteResult?> saveNoteStream({
     talk
       ..send(null)
       ..send(const _Finished());
-    return await answer.future;
+    // Null is the answer to a note that was never ended, and this one was.
+    return (await answer.future)!;
   } on Object {
     // The producer or the port failed, and that error is the caller's: it
     // is rethrown once the writer has been dealt with. If it ever got the
@@ -229,16 +216,6 @@ Future<NoteWriteResult?> saveNoteStream({
     ready.close();
     answers.close();
   }
-}
-
-/// Ends a save the caller abandoned mid-note (the `abort` it may pass), and
-/// answers what the writer reported — null, because nothing was written.
-Future<NoteWriteResult?> _endTalk(
-  SendPort talk,
-  Completer<NoteWriteResult?> answer,
-) {
-  talk.send(const _Finished());
-  return answer.future;
 }
 
 /// Tells the writer the conversation is over and waits for it to tidy up.

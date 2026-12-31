@@ -71,7 +71,7 @@ void main() {
       produce: producerOf(text, linesPerSlice: 3),
     );
     final bytes = File(p.join(root.path, 'Hashed.md')).readAsBytesSync();
-    expect(result!.sha256, sha256.convert(bytes).toString());
+    expect(result.sha256, sha256.convert(bytes).toString());
     expect(
       result.modified,
       File(p.join(root.path, 'Hashed.md')).lastModifiedSync(),
