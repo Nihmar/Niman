@@ -181,6 +181,26 @@ final class Block {
   /// line that held it may have gone, and the reader looks at the text.
   final bool holdsFence;
 
+  /// Whether [other] says the same of the same lines, field by field: over the
+  /// same text the two are read alike.
+  bool sameAs(Block other) =>
+      identical(this, other) ||
+      kind == other.kind &&
+          startLine == other.startLine &&
+          endLine == other.endLine &&
+          quoteDepth == other.quoteDepth &&
+          listDepth == other.listDepth &&
+          listOrdinal == other.listOrdinal &&
+          headingLevel == other.headingLevel &&
+          fenceInfo == other.fenceInfo &&
+          entering == other.entering &&
+          footnote == other.footnote &&
+          definition == other.definition &&
+          reach == other.reach &&
+          divRole == other.divRole &&
+          divDepth == other.divDepth &&
+          holdsFence == other.holdsFence;
+
   /// The same block, marked as holding a fenced div's opener.
   Block withFence() => Block(
     kind: kind,

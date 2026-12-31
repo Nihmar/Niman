@@ -190,6 +190,62 @@ void main() {
     expect(parser.parseCount, 2);
   });
 
+  group('another revision', () {
+    /// The blocks of [before] read, held, and those of [after] read next.
+    (List<ReadBlock>, List<ReadBlock>) readBoth(String before, String after) {
+      final parser = ReadParser();
+      List<ReadBlock> read(String text) {
+        final buffer = SourceBuffer.fromText(text);
+        return [
+          for (final block in BlockScanner(buffer).index.blocks)
+            parser.of(block, buffer),
+        ];
+      }
+
+      return (read(before), read(after));
+    }
+
+    test('keeps the blocks it left as they were', () {
+      final (a, b) = readBoth('one\n\ntwo\n\n- [ ] x', 'one\n\nTWO\n\n- [ ] x');
+      expect(b[0], same(a[0]));
+      expect(b[2], isNot(same(a[2])));
+      expect(b[2].plainText, 'TWO');
+      expect(b[4], same(a[4]));
+    });
+
+    test('reads a block that moved again: it says where it stands', () {
+      final (a, b) = readBoth('one\n\n- [ ] x', 'one\n\n\n- [ ] x');
+      expect(b.first, same(a.first));
+      expect(b.last, isNot(same(a.last)));
+      expect(b.last.block.startLine, 3);
+    });
+
+    test('reads what the lines above made of another kind', () {
+      final (a, b) = readBoth('one\n\n*x*', '```\n\n*x*');
+      expect(a.last.block.kind, BlockKind.paragraph);
+      expect(b.last.block.kind, BlockKind.fencedCode);
+    });
+
+    test('reads all of it with other definitions', () {
+      final (a, b) = readBoth('[x]\n\n[x]: one', '[x]\n\n[x]: two');
+      expect(b.first, isNot(same(a.first)));
+      final (c, d) = readBoth('a[^1]\n\n[^1]: n', 'a[^1]\n\n[^2]: n');
+      expect(d.first, isNot(same(c.first)));
+    });
+
+    test('a buffer edited in place keeps nothing', () {
+      final buffer = SourceBuffer.fromText('a\n\nb');
+      final parser = ReadParser();
+      List<ReadBlock> read() => [
+        for (final block in BlockScanner(buffer).index.blocks)
+          parser.of(block, buffer),
+      ];
+      final before = read();
+      buffer.replaceRange(0, 1, 'c');
+      expect(read().first, isNot(same(before.first)));
+    });
+  });
+
   // #1198: a reading is kept only while something holds it — the view that
   // draws its block — so reading a long note end to end does not keep one
   // reading per block until the next edit.

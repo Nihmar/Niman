@@ -73,6 +73,12 @@ final class SliverMarkdownBlocks extends SliverMultiBoxAdaptorWidget {
   /// scrolled: what is under the page's end is not drawn.
   final ReadPages? pages;
 
+  // A child whose key says it moved goes to its new place, and the place it
+  // left is built: with a hole there the children would not be a run.
+  @override
+  SliverMultiBoxAdaptorElement createElement() =>
+      SliverMultiBoxAdaptorElement(this, replaceMovedChildren: true);
+
   @override
   RenderSliverMarkdownBlocks createRenderObject(BuildContext context) {
     return RenderSliverMarkdownBlocks(
@@ -248,6 +254,7 @@ final class RenderSliverMarkdownBlocks extends RenderSliverMultiBoxAdaptor
       return SliverGeometry(scrollExtent: extent, maxPaintExtent: extent);
     }
 
+    _dropPastHole();
     final held = _held(rangeEnd);
     if (!_attach(math.min(held.index, count - 1), rangeStart, rangeEnd)) {
       return SliverGeometry.zero;
@@ -397,8 +404,10 @@ final class RenderSliverMarkdownBlocks extends RenderSliverMultiBoxAdaptor
     RenderBox? next;
     for (var child = firstChild; child != null; child = next) {
       next = childAfter(child);
-      final offset = childScrollOffset(child)!;
-      final end = next == null ? _placedEnd : childScrollOffset(next)!;
+      final offset = childScrollOffset(child);
+      final end = next == null ? _placedEnd : childScrollOffset(next);
+      // Moved to another index since: no layout has placed it there yet.
+      if (offset == null || end == null) return null;
       if (end <= viewTop + _hair) continue;
       if (offset >= rangeEnd) break;
       final here = (child: child, offset: offset);
@@ -479,6 +488,20 @@ final class RenderSliverMarkdownBlocks extends RenderSliverMultiBoxAdaptor
       if (below == null) return false;
     }
     return true;
+  }
+
+  /// Drops the children past the first index none of them has: lines pasted
+  /// among them, more than there were, moved the ones below out of reach. The
+  /// layout takes its children for a run, and builds what it misses.
+  void _dropPastHole() {
+    var run = 0;
+    for (var child = firstChild; child != null; child = childAfter(child)) {
+      if (indexOf(child) != indexOf(firstChild!) + run) {
+        collectGarbage(0, childCount - run);
+        return;
+      }
+      run++;
+    }
   }
 
   /// Keeps only the children in `[first, last]`, and drops the rest.
