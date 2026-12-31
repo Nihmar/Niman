@@ -403,6 +403,7 @@ final class SourceEditor extends ChangeNotifier {
   /// ([SourceRows.sync]), and the revision this editor has seen with it.
   void _syncLines([SourceEdit? edit]) {
     _seenRevision = buffer.revision;
+    if (edit != null) layout.paragraphs.edited(edit);
     layout.rows.sync(edit);
   }
 

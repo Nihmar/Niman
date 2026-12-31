@@ -47,7 +47,8 @@ const double _bracketInset = 6;
 
 /// The note's rows, [width] wide: one sliver over all of them, or a sliver
 /// for each run of rows between two of [hosts]' side-by-side blocks and one
-/// for each block. [line] builds each line.
+/// for each block. [line] builds each line, and [lineOf] says which one a key
+/// it gave a line is at now, for a line that moved to be moved, not drawn anew.
 Widget sourceRowSlivers({
   required double width,
   required BlockHeightMap heights,
@@ -55,6 +56,7 @@ Widget sourceRowSlivers({
   required LiveHosts hosts,
   required SourceColumnsLook look,
   required SourceLineBuilder line,
+  required int? Function(Key key) lineOf,
 }) {
   Widget rows(int start, int end) => SliverMarkdownBlocks(
     key: start == 0 ? null : ValueKey<String>('rows-$start'),
@@ -66,6 +68,13 @@ Widget sourceRowSlivers({
       // A row is a line nobody folded away.
       (context, row) => line(context, folds.lineOf(start + row), width: width),
       childCount: end - start,
+      findChildIndexCallback: (key) {
+        final at = lineOf(key);
+        if (at == null) return null;
+        final row = folds.rowOf(at);
+        final shown = row >= start && row < end && folds.lineOf(row) == at;
+        return shown ? row - start : null;
+      },
     ),
   );
   final layouts = hosts.layouts;
@@ -80,7 +89,7 @@ Widget sourceRowSlivers({
       slivers.add(rows(from, host));
     }
     starts.add(host);
-    slivers.add(_columnsSliver(layout, host, heights, look, line));
+    slivers.add(_columnsSliver(layout, host, heights, look, line, lineOf));
     from = host + 1;
   }
   if (from < heights.length) {
@@ -97,6 +106,7 @@ Widget _columnsSliver(
   BlockHeightMap heights,
   SourceColumnsLook look,
   SourceLineBuilder line,
+  int? Function(Key key) lineOf,
 ) {
   final run = layout.run;
   final theme = look.theme;
@@ -168,6 +178,12 @@ Widget _columnsSliver(
                     outerQuotes: run.quoteDepth,
                   ),
                   childCount: layout.maps[at].length,
+                  findChildIndexCallback: (key) {
+                    final index = (lineOf(key) ?? -1) - run.columns[at].start;
+                    return index >= 0 && index < layout.maps[at].length
+                        ? index
+                        : null;
+                  },
                 ),
               ),
             ),

@@ -11,6 +11,7 @@ import 'package:niman/src/markdown/render/live_decorations.dart';
 import 'package:niman/src/markdown/render/ruler_painter.dart';
 import 'package:niman/src/markdown/render/source_editor.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
+import 'package:niman/src/markdown/render/source_lines_kept.dart';
 import 'package:niman/src/markdown/render/source_live_lines.dart';
 import 'package:niman/src/markdown/render/source_overlays.dart';
 import 'package:niman/src/markdown/render/source_row_slivers.dart';
@@ -23,10 +24,13 @@ import 'package:niman/src/ui/key_map.dart';
 /// reads the [editor] it draws.
 final class SourceViewLayers {
   /// The layers [editor] is drawn in.
-  const new(this.editor);
+  new(this.editor);
 
   /// The editor drawn.
   final SourceEditor editor;
+
+  /// The lines as last drawn: an edit builds the ones it changed.
+  final SourceLinesKept _kept = SourceLinesKept();
 
   /// The note, its semantics and its overlays.
   Widget build(BuildContext context) {
@@ -233,6 +237,7 @@ final class SourceViewLayers {
               itemsIndent: metrics.itemsIndent,
             ),
             line: _line,
+            lineOf: layout.paragraphs.lineOf,
           ),
         ),
         if (footnotes.isNotEmpty)
@@ -278,8 +283,9 @@ final class SourceViewLayers {
     final block = editor.styler?.blockOf(index);
     final quoted = live ? layout.quotes.of(index, block, buffer) : null;
     final marks = layout.marks;
-    return SourceLine(
-      key: ValueKey<int>(index),
+    final key = layout.paragraphs.keyFor(index);
+    final line = SourceLine(
+      key: ObjectKey(key),
       fold: inColumn || !editor.behaviour.folding
           ? SourceFoldMark.none
           : editor.foldMarkOf(index),
@@ -287,7 +293,7 @@ final class SourceViewLayers {
       onFoldDown: controls.pointer.controlPressed,
       onDiagramDown: controls.pointer.diagramDown,
       onDiagramLine: controls.openDiagramLine,
-      paragraphKey: layout.paragraphs.keyFor(index),
+      paragraphKey: key,
       styled: styled,
       shape: live
           ? LineShape.of(
@@ -363,5 +369,6 @@ final class SourceViewLayers {
       outerIndent: outerIndent,
       outerQuotes: outerQuotes,
     );
+    return _kept.keep(line);
   }
 }
