@@ -550,7 +550,35 @@ here is a phone's.
 An idle frame builds nothing, and nor does the tree scrolled within the rows
 it has.
 
-Not done: **a key typed builds every line on screen**, 250 to 490 widgets.
-The source view builds itself at an edit and hands each line a new widget,
-whatever changed in it. A line would have to be kept while all it is drawn
-from is the same, and what it is drawn from is some forty values.
+### The lines and the blocks an edit left alone (2026-12-31)
+
+A key typed built every line on screen, 250 to 490 widgets, and a line added
+laid out again every line under it. Median frame times on the same host, a
+note of 2,000 lines of every kind, in debug; two rounds of each, in turns.
+
+| Step | View | Before | After |
+|---|---|---:|---:|
+| A key | live | 6.8–7.3 ms | 4.8–5.8 ms |
+| A key | source | 4.3–4.5 ms | 3.5–3.6 ms |
+| Enter at the top of the screen | live | 15.3–17.1 ms | 9.6–10.6 ms |
+| The same | source | 8.1–8.2 ms | 5.7–6.4 ms |
+| Its undo | live | 15.3–17.2 ms | 9.7–10.7 ms |
+| Another revision in the read view | read | 8.4–10.3 ms | 4.3–4.6 ms |
+
+- **A line's key follows it** (`markdown/render/source_paragraphs.dart`). Lines
+  were keyed by their index, so one added made each line under it another line.
+  Now an edit moves the keys, and the paragraphs with them.
+- **A line that would be drawn the same is the same widget**
+  (`markdown/render/source_lines_kept.dart`), compared field by field: a key
+  builds the line it is typed in. A test reads the fields off the source, so one
+  added and not compared fails. A table's rows are always built: their columns
+  are as wide as the other rows make them.
+- **A block's reading outlives the revision** (`markdown/read_parser.dart`) while
+  its lines, what the scan says of them and the note's definitions are the same,
+  and its widget with it (`markdown/render/read_block_views.dart`).
+
+Random edits hold both: what is kept is compared with the same page drawn anew.
+
+Not done: a line that moved is still built, though not laid out, since what it
+draws from says its index; and a block of the read view that moved is read and
+laid out again. Scrolling was in its time already and is as it was.

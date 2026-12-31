@@ -32,7 +32,6 @@ import 'package:niman/src/markdown/block_index.dart';
 import 'package:niman/src/markdown/read_block.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/block_height_map.dart';
-import 'package:niman/src/markdown/render/block_view.dart';
 import 'package:niman/src/markdown/render/code_piece_view.dart';
 import 'package:niman/src/markdown/render/content_clamp_physics.dart';
 import 'package:niman/src/markdown/render/inline_spans.dart'
@@ -42,6 +41,7 @@ import 'package:niman/src/markdown/render/marked_block.dart';
 import 'package:niman/src/markdown/render/note_margins.dart';
 import 'package:niman/src/markdown/render/range_highlight.dart';
 import 'package:niman/src/markdown/render/read_block_marks.dart';
+import 'package:niman/src/markdown/render/read_block_views.dart';
 import 'package:niman/src/markdown/render/read_code_pieces.dart';
 import 'package:niman/src/markdown/render/read_entries.dart';
 import 'package:niman/src/markdown/render/read_jumps.dart';
@@ -838,6 +838,10 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     };
   }
 
+  /// The blocks as last drawn: another revision of the note builds the ones it
+  /// changed.
+  late final ReadBlockViews _views = ReadBlockViews(() => widget);
+
   /// Draws block [index], parsing it for the first time if need be.
   ///
   /// How tall it comes out is the sliver's business: a `RenderSliver` lays its
@@ -861,17 +865,10 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
         ),
       );
     }
-    final view = BlockView(
-      read: widget.parser.of(block, entries.shown!),
+    final view = _views.of(
+      widget.parser.of(block, entries.shown!),
       theme: entries.theme,
-      mathCache: widget.mathCache,
       availableWidth: availableWidth,
-      onTapLink: widget.onTapLink,
-      onTapWikiLink: widget.onTapWikiLink,
-      deadLinks: widget.deadLinks,
-      linkPreview: widget.linkPreview,
-      embedResolver: widget.embedResolver,
-      onToggleTask: widget.onToggleTask,
       outerItems: outerItems,
       indented: entries.goesOn(index),
       blankLines: entries.blankLinesAt(index),

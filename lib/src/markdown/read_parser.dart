@@ -27,9 +27,9 @@ import 'package:niman/src/markdown/task_box.dart';
 
 /// Reads blocks for the read view.
 ///
-/// Holds one reading per block, dropped as soon as the buffer's revision
-/// moves: a block is read when it is drawn, and kept only while it is
-/// still true.
+/// Holds one reading per block: a block is read when it is drawn, and kept only
+/// while it is still true — past the buffer's revision when its lines, what
+/// the scan says of them and the note's definitions are what they were.
 ///
 /// And only while it is drawn (#1198). The cache holds a reading weakly: the
 /// view that draws a block holds its reading, so a block on screen — or in
@@ -60,6 +60,9 @@ final class ReadParser implements Reclaimable {
   int _revision = -1;
   int _reads = 0;
 
+  /// The definitions the readings kept were made with.
+  DocumentScope? _readWith;
+
   /// The definitions last scanned, or null before the first. Set from
   /// outside when they were scanned elsewhere (in the background), so the
   /// reading does not scan for them again.
@@ -85,15 +88,15 @@ final class ReadParser implements Reclaimable {
   /// [block] of [buffer], read; cached until the buffer changes, for as long
   /// as something holds the reading.
   ReadBlock of(Block block, SourceBuffer buffer) {
-    if (!identical(_source, buffer) || _revision != buffer.revision) {
-      _cache.clear();
-      _sweepAt = _minimumSweep;
-      _source = buffer;
-      _revision = buffer.revision;
+    final definitions = _scopeOf(buffer);
+    if (!identical(_source, buffer) ||
+        _revision != buffer.revision ||
+        !identical(_readWith, definitions)) {
+      _keepWhatHolds(buffer, definitions);
     }
     final key = Object.hash(block.startLine, block.endLine, block.kind);
     final cached = _cache[key]?.target;
-    if (cached != null) return cached;
+    if (cached != null && cached.block.sameAs(block)) return cached;
     if (_cache.length >= _sweepAt) {
       _cache.removeWhere((_, reading) => reading.target == null);
       _sweepAt = math.max(_minimumSweep, _cache.length * 2);
@@ -101,6 +104,59 @@ final class ReadParser implements Reclaimable {
     final reading = read(block, buffer);
     _cache[key] = WeakReference<ReadBlock>(reading);
     return reading;
+  }
+
+  /// Turns the cache to [buffer] and its [definitions], keeping the readings
+  /// that are still true of it: a block is a function of its lines, of what the
+  /// scan says of them (which [of] compares) and of the definitions.
+  ///
+  /// The lines are compared with the buffer they were read from, so one edited
+  /// in place keeps nothing: what it said is gone.
+  void _keepWhatHolds(SourceBuffer buffer, DocumentScope definitions) {
+    final before = _source;
+    final readWith = _readWith;
+    if (before != null &&
+        before.revision == _revision &&
+        readWith != null &&
+        _readsAlike(readWith, definitions)) {
+      _cache.removeWhere((_, reading) {
+        final block = reading.target?.block;
+        return block == null || !_sameLines(block, before, buffer);
+      });
+    } else {
+      _cache.clear();
+    }
+    _sweepAt = math.max(_minimumSweep, _cache.length * 2);
+    _source = buffer;
+    _revision = buffer.revision;
+    _readWith = definitions;
+  }
+
+  static bool _sameLines(Block block, SourceBuffer a, SourceBuffer b) {
+    if (identical(a, b)) return true;
+    if (block.endLine > b.lineCount) return false;
+    for (var line = block.startLine; line < block.endLine; line++) {
+      if (a.lineAt(line) != b.lineAt(line)) return false;
+    }
+    return true;
+  }
+
+  /// Whether a block reads the same with [a]'s definitions and [b]'s: the links
+  /// they name, the footnotes there are and their numbers.
+  static bool _readsAlike(DocumentScope a, DocumentScope b) {
+    if (identical(a, b)) return true;
+    if (a.references.length != b.references.length ||
+        a.footnoteKeys.length != b.footnoteKeys.length ||
+        a.footnotes.length != b.footnotes.length) {
+      return false;
+    }
+    for (var at = 0; at < a.footnotes.length; at++) {
+      if (a.footnotes[at].label != b.footnotes[at].label) return false;
+    }
+    return b.footnoteKeys.containsAll(a.footnoteKeys) &&
+        a.references.entries.every(
+          (entry) => b.references[entry.key] == entry.value,
+        );
   }
 
   /// How many readings the cache has an entry for, the ones let go but not
@@ -121,6 +177,7 @@ final class ReadParser implements Reclaimable {
     _cache.clear();
     _sweepAt = _minimumSweep;
     _source = null;
+    _readWith = null;
     _revision = -1;
   }
 

@@ -4,6 +4,8 @@
 // grow when the viewport moves, or the windowing would just be a way of not
 // rendering.
 import 'dart:async';
+import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +26,7 @@ import 'package:niman/src/markdown/source_styler.dart';
 import 'package:niman/src/preview/math_box_painter.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/preview/math_widget.dart';
+import 'package:path/path.dart' as p;
 
 import '../../tool/spec_suite.dart';
 import '../fakes/item_mark_finder.dart';
@@ -729,6 +732,141 @@ void main() {
     await tester.pump();
     expect(state.blockCount, greaterThan(before));
     expect(tester.takeException(), isNull);
+  });
+
+  group('another revision of the note', () {
+    const kinds = <String>[
+      '# A heading',
+      'A paragraph with **bold**, `code` and a [link][r].',
+      '',
+      '',
+      '- an item',
+      '- [ ] a task',
+      '> a quote',
+      '> [!note] A callout',
+      '```dart',
+      'final x = 1;',
+      '```',
+      '| a | b |',
+      '|---|---|',
+      'Its citation[^1].',
+      '[^1]: a footnote',
+      '[r]: target',
+      '---',
+    ];
+
+    Widget pane(SourceBuffer buffer, ReadParser parser, MathCache math) =>
+        MaterialApp(
+          home: Scaffold(
+            body: MarkdownReadView(
+              buffer: buffer,
+              parser: parser,
+              mathCache: math,
+              // Another closure each time, as the note's pane gives.
+              onTapWikiLink: (_) => parser.parseCount,
+              onToggleTask: (_) => parser.parseCount,
+            ),
+          ),
+        );
+
+    /// What each text of the page says, styles and all, and where it is.
+    List<(String, Offset, Size)> drawn(WidgetTester tester) => [
+      for (final text in tester.allRenderObjects.whereType<RenderParagraph>())
+        (text.text.toStringDeep(), text.localToGlobal(Offset.zero), text.size),
+    ];
+
+    testWidgets('builds the blocks it changed', (tester) async {
+      final parser = ReadParser();
+      final math = _syncCache();
+      final note = SourceBuffer.fromText('# one\n\ntwo\n\n- three\n\nfour');
+      await tester.pumpWidget(pane(note.snapshot(), parser, math));
+      await tester.pump();
+      note.replaceRange(7, 10, 'TWO');
+      final built = <int>[];
+      addTearDown(() => debugOnRebuildDirtyWidget = null);
+      debugOnRebuildDirtyWidget = (element, _) {
+        if (element.widget case BlockView(:final read)) {
+          built.add(read.block.startLine);
+        }
+      };
+      await tester.pumpWidget(pane(note.snapshot(), parser, math));
+      debugOnRebuildDirtyWidget = null;
+      expect(built, [2]);
+      expect(find.text('TWO', findRichText: true), findsOneWidget);
+    });
+
+    testWidgets('a kept block calls what the pane is given now', (
+      tester,
+    ) async {
+      final parser = ReadParser();
+      final math = _syncCache();
+      final note = SourceBuffer.fromText('- [ ] do');
+      final ticked = <String>[];
+      Widget build(String owner) => MaterialApp(
+        home: Scaffold(
+          body: MarkdownReadView(
+            buffer: note,
+            parser: parser,
+            mathCache: math,
+            onToggleTask: (line) => ticked.add('$owner $line'),
+          ),
+        ),
+      );
+      await tester.pumpWidget(build('first'));
+      await tester.pumpWidget(build('second'));
+      await tester.tapAt(
+        tester.getTopLeft(find.byType(BlockView)) + const Offset(10, 10),
+      );
+      expect(ticked, ['second 0']);
+    });
+
+    testWidgets('draws what a page opened on it draws', (tester) async {
+      final random = Random(7);
+      String some(int lines) => List.generate(
+        lines,
+        (_) => kinds[random.nextInt(kinds.length)],
+      ).join('\n');
+      final note = SourceBuffer.fromText(some(40));
+      final parser = ReadParser();
+      final math = _syncCache();
+      for (var round = 0; round < 60; round++) {
+        final at = random.nextInt(min(note.length, 400) + 1);
+        final end = min(note.length, at + random.nextInt(40));
+        note.replaceRange(
+          at,
+          random.nextInt(3) == 0 ? end : at,
+          random.nextBool() ? 'x' : '\n${some(random.nextInt(3))}\n',
+        );
+        final now = note.snapshot();
+        await tester.pumpWidget(pane(now, parser, math));
+        await tester.pump();
+        final kept = drawn(tester);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(pane(now, ReadParser(), math));
+        await tester.pump();
+        expect(kept, drawn(tester), reason: 'round $round');
+        // The page the next round's revision is another of.
+        await tester.pumpWidget(pane(now, parser, math));
+        await tester.pump();
+      }
+    });
+  });
+
+  test('every field a block is drawn from is compared', () {
+    String read(String name) =>
+        File(p.join('lib', 'src', 'markdown', 'render', name))
+            .readAsStringSync();
+    final source = read('block_view.dart');
+    final fields = RegExp(r'^  final [^;=]+ (\w+);', multiLine: true)
+        .allMatches(source.substring(0, source.indexOf('final class _Drawer')))
+        .map((match) => match[1]!)
+        .toSet();
+    expect(fields, hasLength(greaterThan(10)));
+    final compared = read('read_block_views.dart');
+    expect(
+      fields.where((name) => !compared.contains(RegExp('a\\.$name\\b'))),
+      isEmpty,
+    );
   });
 
   group('a long note is scanned in the background', () {
