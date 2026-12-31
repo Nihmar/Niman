@@ -115,28 +115,46 @@ abstract final class LiveTableLayout {
         ? MarkdownTable.alignsOf(lines[1])
         : const <TableAlign>[];
     LiveTableRow build(int row) {
+      List<Token> tokens() => tokensOf(block.startLine + row);
+      final last = row == lines.length - 1;
+      final laid = rows[row].laid;
+      if (laid != null &&
+          laid.standsFor(
+            edges: edges,
+            fits: fits,
+            aligns: aligns,
+            last: last,
+            tokens: tokens,
+          )) {
+        return laid;
+      }
       LiveTableCounts.rowsLaid++;
       final style = row == 0 ? faces.header : faces.cell;
-      return LiveTableRow(
+      return rows[row].laid = LiveTableRow(
         // The row's pieces are worked out the first time a frame draws it:
         // a row scrolled out of view is drawn by no frame, and is measured
         // by none (#494).
-        () => fits || delimiters[row]
-            ? const <LiveTableLine>[]
-            : LiveTableWrap.wrappedRow(
-                lines[row],
-                tokensOf(block.startLine + row),
-                cells[row],
-                fitted,
-                edges,
-                pad,
-                aligns,
-                style,
-                scaler,
-                (token) => hidden(block.startLine + row, token),
-                styleOf,
-              ),
+        () {
+          if (fits || delimiters[row]) return const ([], []);
+          final by = tokens();
+          final wrapped = LiveTableWrap.wrappedRow(
+            lines[row],
+            by,
+            cells[row],
+            fitted,
+            edges,
+            pad,
+            aligns,
+            style,
+            scaler,
+            (token) => hidden(block.startLine + row, token),
+            styleOf,
+          );
+          return (wrapped, by);
+        },
         edges: edges,
+        fits: fits,
+        aligns: aligns,
         gaps: fits || delimiters[row]
             ? LiveTableGaps.gaps(
                 lines[row],
@@ -152,7 +170,7 @@ abstract final class LiveTableLayout {
             : const <LiveTableGap>[],
         header: row == 0,
         delimiter: delimiters[row],
-        last: row == lines.length - 1,
+        last: last,
       );
     }
 

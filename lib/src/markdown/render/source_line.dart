@@ -32,6 +32,7 @@ import 'package:niman/src/markdown/render/source_line_lock.dart';
 import 'package:niman/src/markdown/render/source_line_spans.dart';
 import 'package:niman/src/markdown/render/source_line_squiggles.dart';
 import 'package:niman/src/markdown/render/source_line_wrapped_row.dart';
+import 'package:niman/src/markdown/render/source_table_row.dart';
 import 'package:niman/src/preview/code_highlight.dart';
 import 'package:niman/src/preview/math_cache.dart';
 
@@ -141,7 +142,7 @@ final class SourceLine extends StatelessWidget {
   /// How the line is laid out in its table with the caret at a spot, for a
   /// table's line in `live`: its cells on their columns, as the read view
   /// draws them.
-  final LiveTableRow? Function(CaretSpot at)? tableRow;
+  final SourceTableRow? tableRow;
 
   /// Whether the line is its table's header.
   final bool tableHeader;
@@ -295,9 +296,10 @@ final class SourceLine extends StatelessWidget {
 
   /// All the line reads of the caret at [at]: the spot itself on its own line,
   /// and elsewhere whether it is in what the line is a part of. A table's row
-  /// takes the whole spot: its columns are as wide as the run shown in them.
+  /// sees the row laid out: its columns are as wide as the run shown in them.
   Object seenOf(CaretSpot at) {
-    if (at.line == index || tableRow != null) return at;
+    if (at.line == index) return at;
+    if (tableRow?.call(at) case final row?) return row;
     bool within(int? start, int? end) =>
         start != null && end != null && at.line >= start && at.line < end;
     return (

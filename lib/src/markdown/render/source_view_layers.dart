@@ -16,6 +16,7 @@ import 'package:niman/src/markdown/render/source_live_lines.dart';
 import 'package:niman/src/markdown/render/source_overlays.dart';
 import 'package:niman/src/markdown/render/source_row_slivers.dart';
 import 'package:niman/src/markdown/render/source_semantics.dart';
+import 'package:niman/src/markdown/render/source_table_row.dart';
 import 'package:niman/src/ui/key_map.dart';
 
 /// The source editor laid out (#1261), in its layers: the note's rows in
@@ -314,7 +315,14 @@ final class SourceViewLayers {
       mathCache: services.mathCache,
       diagram: live ? controls.diagramOf(index) : null,
       tableRow: live && block?.kind == BlockKind.table
-          ? (at) => layout.pieces.tableRowAt(index, block!, at)
+          ? SourceTableRow((at) {
+              // The line's block now: an edit elsewhere in the table makes it
+              // another, and this line may stand.
+              final table = editor.styler?.blockOf(index);
+              return table == null
+                  ? null
+                  : layout.pieces.tableRowAt(index, table, at);
+            })
           : null,
       tableHeader: block?.kind == BlockKind.table && index == block!.startLine,
       pieceKey: block?.kind == BlockKind.table

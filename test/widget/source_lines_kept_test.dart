@@ -8,6 +8,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/markdown/render/caret_spot_builder.dart';
+import 'package:niman/src/markdown/render/live_table_grid.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
@@ -100,12 +102,17 @@ void main() {
     return tester.state(find.byType(MarkdownSourceView));
   }
 
-  /// The lines built by what [edit] does.
+  /// The lines built by what [edit] does, whole or in what of them follows the
+  /// caret.
   Future<List<int>> builtBy(WidgetTester tester, VoidCallback edit) async {
     final built = <int>[];
     addTearDown(() => debugOnRebuildDirtyWidget = null);
     debugOnRebuildDirtyWidget = (element, _) {
       if (element.widget case SourceLine(:final index)) built.add(index);
+      if (element.widget is CaretSpotBuilder) {
+        final line = element.findAncestorWidgetOfExactType<SourceLine>()!;
+        built.add(line.index);
+      }
     };
     edit();
     await tester.pump();
@@ -121,8 +128,10 @@ void main() {
           SourceBuffer.fromText('# zero\none\n\n- two\n\nlast **line**'),
           mode,
         );
+        state.placeCaret(8);
+        await tester.pump();
         final built = await builtBy(tester, () => state.replaceText(8, 8, 'x'));
-        expect(built, [1]);
+        expect(built.toSet(), {1});
       });
 
       testWidgets('a line added or taken out lays out no other again', (
@@ -218,6 +227,104 @@ void main() {
       });
     });
   }
+
+  group('a table in live', () {
+    const mode = MarkdownSurfaceMode.live;
+    const table = '| wide enough | b |\n|---|---|\n| c | d |\n| e | f |';
+
+    testWidgets('a key typed in a cell builds its row', (tester) async {
+      final buffer = SourceBuffer.fromText(table);
+      final state = await pumpOne(tester, buffer, mode);
+      final at = buffer.offsetOfLine(2) + 3;
+      state.placeCaret(at);
+      await tester.pump();
+      final built = await builtBy(tester, () => state.replaceText(at, at, 'x'));
+      expect(built.toSet(), {2});
+    });
+
+    testWidgets('a cell made the widest builds every row', (tester) async {
+      final buffer = SourceBuffer.fromText(table);
+      final state = await pumpOne(tester, buffer, mode);
+      final at = buffer.offsetOfLine(2) + 3;
+      double column() => tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((paint) => paint.painter)
+          .whereType<LiveTableGridPainter>()
+          .last
+          .row
+          .edges[1];
+      final before = column();
+      final built = await builtBy(
+        tester,
+        () => state.replaceText(at, at, ' and wider than the head'),
+      );
+      expect(built.toSet(), containsAll(<int>[0, 2, 3]));
+      expect(column(), greaterThan(before));
+    });
+
+    testWidgets('what is kept follows the caret and the pane', (tester) async {
+      final random = Random(7);
+      const cells = [
+        'a',
+        '**bold** words',
+        '',
+        '`code`',
+        'long words here now',
+      ];
+      String row() {
+        final row = List.generate(3, (_) => cells[random.nextInt(5)]);
+        return '| ${row.join(' | ')} |';
+      }
+
+      final buffer = SourceBuffer.fromText(
+        [
+          '[a]',
+          '',
+          row(),
+          '|---|:-:|--:|',
+          for (var i = 0; i < 9; i++) row(),
+        ].join('\n'),
+      );
+      final state = await pumpOne(tester, buffer, mode);
+      addTearDown(tester.view.reset);
+      for (var round = 0; round < 120; round++) {
+        final what = random.nextInt(9);
+        final line = random.nextInt(buffer.lineCount);
+        final at =
+            buffer.offsetOfLine(line) +
+            random.nextInt(buffer.lineLengthAt(line) + 1);
+        switch (what) {
+          case 0:
+            state.replaceText(at, at, '\n${row()}\n');
+          case 1 || 2:
+            state.replaceText(at, at, 'x');
+          case 3:
+            state.replaceText(at, min(buffer.length, at + 4), '');
+          case 4:
+            state.undo();
+          case 5:
+            tester.view.physicalSize = Size(
+              300.0 + 100 * random.nextInt(8),
+              1000,
+            );
+          case 6:
+            state.replaceText(buffer.length, buffer.length, '\n\n[a]: b');
+          case _:
+            state.placeCaret(at);
+        }
+        await tester.pump();
+        // Once the caret has been followed to where it went.
+        await tester.pump(const Duration(milliseconds: 400));
+        state.jumpToOffset(0);
+        await tester.pump();
+        await tester.pump();
+        final kept = _drawn(tester);
+        resolver = (_) async => null;
+        await builtBy(tester, () => redraw(() {}));
+        expect(_drawn(tester), kept, reason: 'round $round, edit $what');
+      }
+    });
+  });
 
   test('every field a line is drawn from is compared', () {
     String read(String name) =>
