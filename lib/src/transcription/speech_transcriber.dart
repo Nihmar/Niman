@@ -7,9 +7,7 @@ import 'package:whisper_ggml/whisper_ggml.dart';
 abstract interface class SpeechTranscriber {
   /// The speech in [audioPath], as the engine wrote it and, when it says
   /// where each begins, as the segments it is made of (#1477). The file is a
-  /// 16 kHz mono PCM16 WAV, or any format on Android, where the package
-  /// converts with FFmpeg; the Apple platforms decode other formats before,
-  /// with AVFoundation.
+  /// 16 kHz mono PCM16 WAV, which the package hands to whisper as it is.
   ///
   /// [language] is an ISO 639-1 code or `auto`; [onProgress] gets coarse
   /// 0–100 steps.

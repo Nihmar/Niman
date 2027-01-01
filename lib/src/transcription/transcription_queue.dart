@@ -20,12 +20,10 @@ import 'package:path/path.dart' as p;
 ///
 /// App-wide ([transcriptionQueueProvider]): a transcription keeps running
 /// when its note closes, and its result waits here until the note takes
-/// it ([takeFinished]). Each job copies the clip into a temp folder
-/// first — `whisper_ggml` writes its own converted file next to its
-/// input, which must never be the library — converting WAV to 16 kHz
-/// mono on the way. A job whose model is still downloading waits for it.
-/// The model stays loaded while jobs follow each other and is released
-/// when the queue empties.
+/// it ([takeFinished]). Each job first writes the clip into a temp
+/// folder, never the library, as the 16 kHz mono WAV whisper reads. A job
+/// whose model is still downloading waits for it. The model stays loaded
+/// while jobs follow each other and is released when the queue empties.
 final class TranscriptionQueue extends ChangeNotifier {
   /// A queue transcribing with [models]' files.
   new({
@@ -33,19 +31,13 @@ final class TranscriptionQueue extends ChangeNotifier {
     SpeechTranscriber? transcriber,
     WavConverter? convert,
     Future<Directory> Function()? workDirectory,
-    bool? packageConverts,
-    AudioDecoder? decode,
+    AudioDecoder? Function() decoder = systemAudioDecoder,
   }) : _transcriber = transcriber ?? WhisperTranscriber(),
        _convert = convert ?? convertWavForWhisper,
        _workDirectory =
            workDirectory ??
            (() => Directory.systemTemp.createTemp('niman_transcribe_')),
-       _packageConverts = packageConverts ?? Platform.isAndroid,
-       // A test that pins the host with [packageConverts] pins its decoder
-       // too: none unless it hands one.
-       _decode = packageConverts == null
-           ? decode ?? systemAudioDecoder()
-           : decode {
+       _decode = decoder() {
     models.addListener(_onModels);
   }
 
@@ -55,9 +47,8 @@ final class TranscriptionQueue extends ChangeNotifier {
   final SpeechTranscriber _transcriber;
   final WavConverter _convert;
   final Future<Directory> Function() _workDirectory;
-  final bool _packageConverts;
 
-  /// Decodes other formats to WAV where the system can (Apple), or null.
+  /// Decodes other formats to WAV where the system can, or null.
   final AudioDecoder? _decode;
 
   final List<TranscriptionJob> _jobs = [];
@@ -75,12 +66,9 @@ final class TranscriptionQueue extends ChangeNotifier {
   List<TranscriptionJob> get jobs => List.unmodifiable(_jobs);
 
   /// Whether [audioPath] can be transcribed here: WAV everywhere, other
-  /// formats where the package has FFmpeg (Android) or the system decodes
-  /// them (AVFoundation on the Apple platforms).
+  /// formats where the system decodes them ([systemAudioDecoder]).
   bool supports(String audioPath) =>
-      _packageConverts ||
-      _decode != null ||
-      p.extension(audioPath).toLowerCase() == '.wav';
+      _decode != null || p.extension(audioPath).toLowerCase() == '.wav';
 
   /// The job for [clipTarget] in [notePath] not taken yet, if any.
   TranscriptionJob? jobFor(String notePath, String clipTarget) {
@@ -236,7 +224,6 @@ final class TranscriptionQueue extends ChangeNotifier {
         audioPath: job.audioPath,
         work: work,
         convert: _convert,
-        packageConverts: _packageConverts,
         decode: _decode,
         label: '$job',
       );
@@ -249,7 +236,7 @@ final class TranscriptionQueue extends ChangeNotifier {
       final progress = _progress = TranscriptionProgress(
         lengthMs: prepared.lengthMs,
         realTimeFactor:
-            _realTimeFactor[job.model.id] ?? (_packageConverts ? 0.6 : 0.15),
+            _realTimeFactor[job.model.id] ?? (Platform.isAndroid ? 0.6 : 0.15),
         onChanged: (value) {
           job.progress = value;
           _notify();

@@ -185,6 +185,8 @@ for the keyboard.
   back to drawing the note page by page, pictures included; that PDF is
   a picture and cannot be selected, and the app says so when the file is
   written.
+- **Transcription** reads WAV and, decoded by the system, m4a, mp3, AAC,
+  Ogg, Opus, FLAC, 3GP and WebM.
 - **Text recognition:** the engine (64-bit ARM, or x86-64 for an
   emulator) is a 2.3–2.7 MB download, loaded from the app's private
   storage; nothing ships in the APK. A recognition pauses when Android

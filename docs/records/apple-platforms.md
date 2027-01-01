@@ -588,7 +588,8 @@ The **to verify** items above, answered:
   throws; the watcher checks first and leaves the folder to the rescan.
 - **The math rasteriser** stays off on a Mac: Impeller on Metal smooths
   the paths' edges itself.
-- **FFmpeg can be left out of the Apple builds:** an Android-only copy of
+- **FFmpeg can be left out of the Apple builds** (and, since, of Android's:
+  [transcription.md](transcription.md)): a stand-in for
   `ffmpeg_kit_flutter_new_min` replaces it (its 2.1.0 iOS frameworks also
   have no arm64 simulator slice), and AVFoundation decodes other formats
   in `packages/niman_apple`.

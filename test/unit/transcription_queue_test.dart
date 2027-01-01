@@ -96,7 +96,7 @@ void main() {
     queue = TranscriptionQueue(
       models: models,
       transcriber: transcriber,
-      packageConverts: false,
+      decoder: () => null,
       workDirectory: () async {
         final created = await Directory.systemTemp.createTemp('niman_q_');
         work.add(created);
@@ -251,7 +251,7 @@ void main() {
     final waiting = TranscriptionQueue(
       models: downloading,
       transcriber: transcriber,
-      packageConverts: false,
+      decoder: () => null,
     );
     addTearDown(waiting.dispose);
 
@@ -287,15 +287,14 @@ void main() {
 
   test('where the system decodes, another format is decoded, then converted '
       'like any WAV', () async {
-    // The Apple platforms: AVFoundation writes a WAV at the source's rate,
-    // and the clip then takes the recorded clips' path.
+    // Android and the Apple platforms: the system writes a WAV at the
+    // source's rate, and the clip then takes the recorded clips' path.
     final decoded = <({String source, String target})>[];
     queue.dispose();
     queue = TranscriptionQueue(
       models: models,
       transcriber: transcriber,
-      packageConverts: false,
-      decode: ({required source, required target}) async {
+      decoder: () => ({required source, required target}) async {
         decoded.add((source: source, target: target));
         await File(target).writeAsBytes(_wav());
       },

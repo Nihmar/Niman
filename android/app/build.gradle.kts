@@ -66,13 +66,15 @@ android {
             // x86_64 is dropped from a release below (a release is arm64-v8a
             // alone, #1146; a debug build keeps x86_64 for the emulator).
             // minSdk 30 devices are nearly all 64-bit, and armeabi-v7a
-            // was the heaviest ABI once whisper_ggml and its FFmpeg joined
-            // (55 MB of native code, plain + NEON copies; see
-            // docs/dev/transcription.md).
+            // was the heaviest ABI once whisper_ggml joined (see
+            // docs/records/transcription.md).
             // ndk.abiFilters is not enough: the Flutter Gradle plugin adds
             // its own target platforms, so the ABI is dropped at packaging,
             // which every build path (scripts, CI, flutter run) goes through.
             excludes += "**/armeabi-v7a/**"
+            // The desktop tray's C library (nativeapi): its plugin builds it
+            // for every platform, and nothing on Android opens it.
+            excludes += "**/libcnativeapi.so"
         }
     }
 
@@ -148,8 +150,8 @@ dependencies {
 
 // A release ships arm64-v8a alone (#1146). x86_64 is the emulator's ABI: the
 // debug build `flutter run` installs there keeps it, and no release install
-// runs on one. The plugins that bring prebuilt native libraries (FFmpeg,
-// whisper, nativeapi) package every ABI they have, whatever
+// runs on one. The plugins that bring prebuilt native libraries
+// (whisper, PDFium) package every ABI they have, whatever
 // `--target-platform` asks, so an arm64 release carried 20 MB of x86_64
 // libraries it never loads; they are dropped at packaging, per variant, as
 // armeabi-v7a is above for every one.

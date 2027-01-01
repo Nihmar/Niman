@@ -54,7 +54,7 @@ void main() {
     queue = TranscriptionQueue(
       models: models,
       transcriber: transcriber,
-      packageConverts: false,
+      decoder: () => null,
       // No real WAV needed: the conversion is not what this tests.
       convert: ({required source, required target}) async {
         await File(target).writeAsBytes([1]);

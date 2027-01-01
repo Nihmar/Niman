@@ -33,9 +33,11 @@ Future<AppDatabase> openAppDatabaseRecovering(
   File file, {
   DateTime? now,
 }) async {
+  final clock = Stopwatch()..start();
   final db = _open(file);
   try {
     await _verify(db);
+    _log.debug('settings database open in ${clock.elapsedMilliseconds} ms');
     return db;
   } on Object catch (error) {
     await _closeQuietly(db);

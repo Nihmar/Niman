@@ -3,8 +3,8 @@
 // Measures, on the device it runs on, every step the "Trascrivi" feature
 // will go through, and logs each one under [whisper-spike]:
 //   - the model download (bytes, time, throughput),
-//   - the package's own audio conversion (ffmpeg_kit on Android, `ffmpeg`
-//     from PATH on desktop),
+//   - the package's own audio conversion (`ffmpeg` from PATH on Linux, none
+//     elsewhere: hand it a WAV),
 //   - a cold transcription (model load + inference) and a warm one
 //     (model kept loaded), so load time = cold - warm,
 //   - progress callbacks, real-time factor, resident memory,

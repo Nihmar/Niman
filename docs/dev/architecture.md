@@ -60,9 +60,9 @@ fields) — it stores nothing that cannot be reconstructed from disk.
 macOS and iOS share (audio decoding, the PDF export, the clipboard's HTML,
 the page reader of web capture, quick actions and background time — see
 [apple-platforms.md](../records/apple-platforms.md)), and
-`ffmpeg_kit_flutter_new_min`, a copy of the FFmpeg plugin `whisper_ggml`
-depends on, put in place of the published one by `dependency_overrides` and
-left out of the Apple builds.
+`ffmpeg_kit_flutter_new_min`, an empty stand-in for the FFmpeg plugin
+`whisper_ggml` depends on, put in place of the published one by
+`dependency_overrides`: the system decodes audio instead.
 
 State: Riverpod. No god classes — one class per file, split at ~300
 lines or when responsibilities mix.

@@ -20,6 +20,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/memory_reclaim_observer.dart';
 import 'package:niman/src/core/shortcuts.dart';
 import 'package:niman/src/core/single_instance.dart';
+import 'package:niman/src/core/start_log.dart';
 import 'package:niman/src/core/word_segmenter/platform_word_segmenter.dart';
 import 'package:niman/src/markdown/edit/word_breaker.dart';
 import 'package:niman/src/ui/keyboard_presence.dart';
@@ -28,7 +29,9 @@ import 'package:path/path.dart' as p;
 
 /// Entrypoint of the Niman application.
 Future<void> main(List<String> args) async {
+  final started = DateTime.now();
   WidgetsFlutterBinding.ensureInitialized();
+  logStart(started);
   // The Mac app is not sandboxed (docs/records/apple-platforms.md), so it
   // declares no user-selected file entitlement, and file_picker refuses
   // every dialog unless told not to look for one.
