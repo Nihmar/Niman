@@ -334,7 +334,7 @@ as ever.
 
 ## Editing and deleting
 
-On a phone, tap a task to edit it; the trash icon in the sheet's title
+On a phone, **+** adds a task, and held it opens the **New** sheet. Tap a task to edit it; the trash icon in the sheet's title
 deletes it. Long-press a row for the same Edit / Delete as a menu, or
 swipe it to the left. Nothing asks first: the notice that follows has
 **Undo**, which puts the line back where it was, here and on a desktop.

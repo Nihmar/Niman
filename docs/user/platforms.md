@@ -707,13 +707,13 @@ is always the last.
   the app bars are as low.
 - **One +** stands in the same corner of Home, Notes, Todo and the Journal, and
   nowhere else — not on a page or under a note (the More sheet covers it while
-  open). It opens **New**, a
-  bottom sheet: six tiles (*Note*, *From template*, *Task*, *Event*, *Today's
+  open). In Todo it adds a task, and held it opens **New**; elsewhere it opens
+  **New**, a bottom sheet: six tiles (*Note*, *From template*, *Task*, *Event*, *Today's
   entry*, *Quick note*), then smaller rows in two columns (*List*, *Voice note*,
   *Board*, *Flashcards*, *Slides*, *Web page*, *Folder*). What a feature that
-  is off makes is left out and the rest close up. Held, the **+** makes the
-  place's own thing at once: a note in Notes and Home, a task in Todo, an event
-  in the Journal. A note, a folder and the kinds go in the library root, as the
+  is off makes is left out and the rest close up. Held, the **+** of the other
+  places makes their own thing at once: a note in Notes and Home, an event in
+  the Journal. A note, a folder and the kinds go in the library root, as the
   Notes view's **New** does.
 - The **quick note** is in neither the bar nor More unless it is put there; it
   opens as a page from **New** ([the quick note](organization.md#folders-quick-note-list-notes-voice-notes)),

@@ -576,8 +576,8 @@ void main() {
     await settle(tester);
     expect(find.text('No open tasks yet'), findsOne);
 
-    // The `+` is the same on Todo; held, it adds a task.
-    await tester.longPress(find.byKey(const Key('new-note-fab')));
+    // The `+` is the same on Todo, where a press adds a task.
+    await tester.tap(find.byKey(const Key('new-note-fab')));
     await settle(tester);
     await tester.enterText(
       find.byKey(const Key('todo-dialog-field')),

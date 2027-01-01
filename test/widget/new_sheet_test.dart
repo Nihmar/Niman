@@ -194,11 +194,19 @@ void main() {
       expect(dialogField(), findsOneWidget);
     });
 
-    testWidgets('a task in Todo', (tester) async {
+    testWidgets('a press does in Todo, and the long press opens the sheet', (
+      tester,
+    ) async {
       await boot(tester);
       await tester.tap(key('tab-todo'));
       await settle(tester);
       await tester.longPress(key('new-note-fab'));
+      await settleFabMenu(tester);
+      expect(key('new-sheet'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+
+      await tester.tap(key('new-note-fab'));
       await settle(tester);
       expect(key('new-sheet'), findsNothing);
       expect(key('todo-dialog-field'), findsOneWidget);
@@ -246,7 +254,8 @@ void main() {
       expect(hints(), contains(AppStrings.newNoteTitle));
       await tester.tap(key('tab-todo'));
       await settle(tester);
-      expect(hints(), contains(AppStrings.todoAddTooltip));
+      expect(hints(), contains(AppStrings.newItemTooltip));
+      expect(find.byTooltip(AppStrings.todoAddTooltip), findsOneWidget);
       await tester.tap(key('tab-journal'));
       await settle(tester);
       expect(hints(), contains(AppStrings.calendarNewEvent));

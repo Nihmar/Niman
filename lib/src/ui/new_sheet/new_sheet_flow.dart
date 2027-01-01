@@ -1,5 +1,5 @@
 /// What the phone's `+` does: opens the **New** sheet and makes what it chose,
-/// or — held — the place's own thing at once.
+/// or makes the place's own thing at once.
 library;
 
 import 'package:flutter/material.dart';
@@ -36,7 +36,7 @@ final class NewSheetFlow {
   /// The library's features.
   final Features Function() features;
 
-  /// What a long press on the `+` of [tab] makes: a task in Todo, an event in
+  /// What the `+` of [tab] makes without the sheet: a task in Todo, an event in
   /// the Journal (on the day it shows), a note anywhere else.
   NewSheetItem ownOf(ShellTab tab) => switch (tab) {
     ShellTab.todo when features().isOn(LibraryFeature.todo) =>
