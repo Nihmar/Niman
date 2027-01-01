@@ -213,6 +213,13 @@ func (s *Store) putObject(space, hash string, data []byte) error {
 		return err
 	}
 	return s.tx(context.Background(), func(tx *sql.Tx) error {
+		// The sweep may have taken a file that was there already; it waits
+		// for this one now.
+		if inline == nil {
+			if err := s.writeObjectFile(space, hash, data); err != nil {
+				return err
+			}
+		}
 		return s.recordObject(tx, space, hash, int64(len(data)), inline)
 	})
 }
@@ -232,6 +239,24 @@ func (s *Store) writeObjectFile(space, hash string, data []byte) error {
 		return nil
 	}
 	return writeWhole(file, data)
+}
+
+// hasObject says whether the object whose file is name, in the objects'
+// folder, is one a space has.
+func (s *Store) hasObject(name string) bool {
+	space, hash := filepath.Dir(filepath.Dir(name)), filepath.Base(name)
+	var one int
+	return s.db.QueryRow("SELECT 1 FROM objects WHERE space = ? AND hash = ?", space, hash).Scan(&one) == nil
+}
+
+// removeObjectFile deletes the file of an object that was swept, unless it was
+// sent again since. Small ones have none.
+func (s *Store) removeObjectFile(space, hash string) {
+	s.write.Lock()
+	defer s.write.Unlock()
+	if file := s.objectFile(space, hash); !s.hasObject(filepath.Join(space, hash[:2], hash)) {
+		os.Remove(file)
+	}
 }
 
 // writeWhole writes a file that is either there complete or not there.

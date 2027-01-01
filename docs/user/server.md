@@ -131,7 +131,9 @@ card on a whiteboard. Only what cannot be merged asks you.
   back, or to delete for ever with all their versions.
 
 The server keeps every version for a day, then one every ten minutes for a
-month, then one a day. The server's page changes that.
+month, then one a day, and always what a deleted file said last. The server's
+page changes that, and can set a day after which old versions and deleted files
+go for good.
 
 ## A readable copy on the server
 
@@ -180,7 +182,8 @@ page, on a schedule, or with
 niman-server backup /path/to/folder
 ```
 
-while it runs. The copy is as encrypted as the original. To restore it, put it
+while it runs, in a folder that is not the data folder itself. The copy is as
+encrypted as the original. To restore it, put it
 in place of the data folder. The devices notice that the server went back in
 time, compare everything, and delete nothing.
 

@@ -340,7 +340,7 @@ func folderSize(dir string) int64 {
 func (s *Server) chores(ctx context.Context) {
 	minute := time.NewTicker(time.Minute)
 	defer minute.Stop()
-	var thinned, looked time.Time
+	var thinned, looked, copied time.Time
 	for {
 		if time.Since(looked) > 24*time.Hour {
 			looked = time.Now()
@@ -353,7 +353,10 @@ func (s *Server) chores(ctx context.Context) {
 			}
 		}
 		if every, _ := strconv.Atoi(s.setting("backup-hours")); every > 0 &&
-			s.store.now().Unix()-lastBackup(s.store) >= int64(every)*3600 {
+			s.store.now().Unix()-lastBackup(s.store) >= int64(every)*3600 &&
+			// One that failed is tried again, but not every minute.
+			time.Since(copied) >= time.Hour {
+			copied = time.Now()
 			s.admin.runBackup(ctx)
 		}
 		s.hub.tidy()

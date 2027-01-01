@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -34,17 +35,18 @@ func (s *Server) thin(ctx context.Context) error {
 		return n
 	}
 	now := s.store.now()
-	fine := now.Add(-time.Duration(days("history-all-hours")) * time.Hour).UnixMilli()
+	// In plain milliseconds: a Duration holds no more than 292 years.
+	fine := now.UnixMilli() - days("history-all-hours")*3_600_000
 	medium := now.AddDate(0, 0, -int(days("history-ten-minutes-days"))).UnixMilli()
 	spaces, err := rows(s.store.db, scanString, "SELECT id FROM spaces")
 	if err != nil {
 		return err
 	}
 	// One of a file's versions goes when a later one falls in the same stretch
-	// of time.
+	// of time. A deletion is none: what it deleted is what it is found by.
 	const stretch = `head = 0 AND keep = 0 AND at < ?2 AND at >= ?3 AND EXISTS(
 		SELECT 1 FROM versions l WHERE l.space = versions.space AND l.path = versions.path
-		  AND l.seq > versions.seq AND l.at / ?4 = versions.at / ?4)`
+		  AND l.seq > versions.seq AND l.del = 0 AND l.at / ?4 = versions.at / ?4)`
 	for _, space := range spaces {
 		err := s.store.tx(ctx, func(tx *sql.Tx) error {
 			if err := dropVersions(tx, space, stretch, fine, medium, int64(600_000)); err != nil {
@@ -85,12 +87,7 @@ func (s *Server) sweep(ctx context.Context) error {
 		return err
 	}
 	for _, o := range gone {
-		// Not all of them are files; the small ones were in the database. An
-		// object sent again since is in use again.
-		var back int
-		if s.store.db.QueryRow("SELECT 1 FROM objects WHERE space = ? AND hash = ?", o.space, o.hash).Scan(&back) != nil {
-			os.Remove(s.store.objectFile(o.space, o.hash))
-		}
+		s.store.removeObjectFile(o.space, o.hash)
 	}
 	if len(gone) > 0 {
 		s.log.Info("swept", "objects", len(gone))
@@ -104,6 +101,14 @@ func (s *Server) sweep(ctx context.Context) error {
 func (s *Store) backup(ctx context.Context, dir string) error {
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return err
+	}
+	// Over itself, it would put the copy in place of the database in use.
+	to, err := os.Stat(dir)
+	if err != nil {
+		return err
+	}
+	if own, err := os.Stat(s.dir); err != nil || os.SameFile(own, to) {
+		return errors.New("the backup needs a folder of its own")
 	}
 	file := filepath.Join(dir, "niman.db")
 	temp := file + ".new"
@@ -125,6 +130,10 @@ func (s *Store) backup(ctx context.Context, dir string) error {
 			continue
 		}
 		data, err := os.ReadFile(filepath.Join(from, name))
+		if errors.Is(err, os.ErrNotExist) && !s.hasObject(name) {
+			// Thinned, or its library deleted, since the database was copied.
+			continue
+		}
 		if err != nil {
 			return err
 		}

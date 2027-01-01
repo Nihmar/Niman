@@ -9,8 +9,10 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 )
 
@@ -54,7 +56,7 @@ func (p *Plain) begin(space, name string, keys map[int64][]byte) (string, error)
 	err := p.store.tx(context.Background(), func(tx *sql.Tx) error {
 		for i := 0; ; i++ {
 			var other string
-			err := tx.QueryRow("SELECT space FROM plain WHERE name = ? AND space <> ?", name, space).Scan(&other)
+			err := tx.QueryRow("SELECT space FROM plain WHERE name = ? COLLATE NOCASE AND space <> ?", name, space).Scan(&other)
 			if errors.Is(err, sql.ErrNoRows) {
 				break
 			}
@@ -184,7 +186,7 @@ func (p *Plain) step(space string) (bool, error) {
 	defer root.Close()
 	for _, e := range entries {
 		if err := p.apply(root, keys, space, e); err != nil {
-			if errors.Is(err, errNoKey) {
+			if errors.Is(err, errNoKey) || diskFull(err) {
 				return false, err
 			}
 			// One file with a name this disk refuses does not stop the others.
@@ -195,6 +197,12 @@ func (p *Plain) step(space string) (bool, error) {
 		_, err := tx.Exec("UPDATE plain SET seq = ? WHERE space = ?", next, space)
 		return err
 	})
+}
+
+// diskFull says whether err passes once there is room, here or on Windows
+// (ERROR_DISK_FULL): the file is written then.
+func diskFull(err error) bool {
+	return errors.Is(err, syscall.ENOSPC) || runtime.GOOS == "windows" && errors.Is(err, syscall.Errno(112))
 }
 
 func (p *Plain) apply(root *os.Root, keys map[int64][]byte, space string, e Entry) error {

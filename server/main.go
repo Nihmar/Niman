@@ -106,12 +106,15 @@ func run(args []string) error {
 // answers a plain request too, saying what it wants: that is enough, and needs
 // no name to look its certificate up by.
 func health(listen string) error {
-	_, port, err := net.SplitHostPort(listen)
+	host, port, err := net.SplitHostPort(listen)
 	if err != nil {
 		return err
 	}
+	if ip := net.ParseIP(host); host == "" || ip != nil && ip.IsUnspecified() {
+		host = "127.0.0.1"
+	}
 	client := http.Client{Timeout: 5 * time.Second}
-	r, err := client.Get("http://127.0.0.1:" + port + "/v1/info")
+	r, err := client.Get("http://" + net.JoinHostPort(host, port) + "/v1/info")
 	if err != nil {
 		return err
 	}

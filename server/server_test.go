@@ -488,6 +488,22 @@ func TestThinningKeepsWhatItSays(t *testing.T) {
 	}
 	r.want(p.call("DELETE", file, nil), 409, "not-deleted")
 	r.ok(p.commit(s, nil, p.gone(s, "a.md", base)))
+	// Deleted right after it was written: what it said can still be had back.
+	quick := seqOf(r.ok(p.write(s, "quick.md", "the last words", 0)))
+	r.clock = r.clock.Add(time.Minute)
+	r.ok(p.commit(s, nil, p.gone(s, "quick.md", quick)))
+	r.clock = r.clock.AddDate(0, 0, 40)
+	r.server.store.setMeta("set.history-all-hours", fmt.Sprint(1<<30))
+	before := versions()
+	thin()
+	if versions() != before {
+		t.Fatal("thinned what was to be kept")
+	}
+	r.server.store.setMeta("set.history-all-hours", "24")
+	thin()
+	if d := list(r.ok(p.call("GET", "/v1/spaces/"+s+"/deleted", nil)), "files"); len(d) != 2 {
+		t.Fatalf("deleted: %v", d)
+	}
 	r.ok(p.call("DELETE", file, nil))
 	if n := versions(); n != 1 {
 		t.Fatalf("%d versions after erasing", n)
@@ -501,6 +517,9 @@ func TestBackupIsAServerOfItsOwn(t *testing.T) {
 	e, inline := p.file(s, "big.pdf", strings.Repeat("x", 100_000), 0)
 	r.ok(p.call("PUT", "/v1/spaces/"+s+"/objects/"+e.Objects[0], inline[e.Objects[0]]))
 	r.ok(p.commit(s, nil, e))
+	if r.server.store.backup(context.Background(), r.server.store.dir) == nil {
+		t.Fatal("copied over itself")
+	}
 	dir := t.TempDir()
 	for range 2 {
 		if err := r.server.store.backup(context.Background(), dir); err != nil {
