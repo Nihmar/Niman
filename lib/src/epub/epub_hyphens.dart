@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/run_apart.dart';
 import 'package:niman/src/dictionary/dictionary_language.dart';
 import 'package:niman/src/markdown/hyphenation/hyphenator.dart';
 
@@ -37,13 +38,17 @@ final class EpubHyphens extends ChangeNotifier {
     return _read[list];
   }
 
+  // On its own, so that the isolate is sent the text and nothing else.
+  static Future<Hyphenator> _parse(String tex) =>
+      runApart(() => Hyphenator.parse(tex));
+
   Future<void> _load(String list) async {
     try {
       final tex = await rootBundle.loadString(
         'assets/hyphenation/hyph-$list.tex',
         cache: false,
       );
-      _read[list] = await compute(Hyphenator.parse, tex);
+      _read[list] = await _parse(tex);
       notifyListeners();
     } on Object catch (error) {
       // The book is read without: its words are only not divided.
