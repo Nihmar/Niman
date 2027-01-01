@@ -13,6 +13,9 @@
 ///   between.
 /// - **Moving the old history in**, for every note that still has one.
 ///
+/// A note whose log has not changed since a pass was done with it is not
+/// opened again (`history_upkeep_done.dart`).
+///
 /// Synchronous and top-level: it runs on a background isolate.
 library;
 
@@ -26,6 +29,7 @@ import 'package:niman/src/history/history_lock.dart';
 import 'package:niman/src/history/history_log.dart';
 import 'package:niman/src/history/history_objects.dart';
 import 'package:niman/src/history/history_store.dart';
+import 'package:niman/src/history/history_upkeep_done.dart';
 import 'package:path/path.dart' as p;
 
 /// How long a pass waits for a move of logs to end before it lists again.
@@ -34,16 +38,21 @@ const Duration _movePause = Duration(milliseconds: 20);
 /// How old an unnamed object must be before the collection takes it.
 const Duration historyGarbageGrace = Duration(hours: 1);
 
-/// What packing one note did: the versions now stored as deltas, and the
-/// bytes that saved on disk.
-typedef PackOutcome = ({int packed, int saved});
+/// How often the app looks for objects to collect: it reads every log and
+/// every object's header, and an object left a day longer only takes room.
+const Duration historyCollectEvery = Duration(days: 1);
+
+/// What packing one note did: the versions now stored as deltas, the bytes
+/// that saved on disk, and whether its newest version can be read — one that
+/// cannot is tried again, since the note may hold it again.
+typedef PackOutcome = ({int packed, int saved, bool sound});
 
 /// Stores the older versions of [rel] as deltas against the version after
 /// each, where that is smaller and keeps every chain within
 /// [maxDeltaChain].
 PackOutcome packNoteHistory(String root, String rel) {
   final versions = readHistoryManifest(root, rel).versions;
-  if (versions.isEmpty) return (packed: 0, saved: 0);
+  if (versions.isEmpty) return (packed: 0, saved: 0, sound: true);
   final bases = {
     for (final v in versions) v.sha256: deltaBaseOf(root, v.sha256),
   };
@@ -97,17 +106,19 @@ PackOutcome packNoteHistory(String root, String rel) {
   // again from the note when the note still holds it: a save that found
   // the note unchanged since this version left the check here.
   final newest = versions.last.sha256;
+  var sound = true;
   if (chainDepth(root, newest) == null || isFastWhole(root, newest)) {
     final file = File(historyObjectPath(root, newest));
     final before = file.existsSync() ? file.lengthSync() : 0;
     final content =
         readObject(root, newest) ?? _repairFromNote(root, rel, newest);
+    sound = content != null;
     if (content != null && isFastWhole(root, newest)) {
       storeHard(root, newest, content);
       saved += before - file.lengthSync();
     }
   }
-  return (packed: packed, saved: saved);
+  return (packed: packed, saved: saved, sound: sound);
 }
 
 /// The note at [rel] as it is, written as object [sha] when it still holds
@@ -143,12 +154,15 @@ typedef UpkeepOutcome = ({
 /// counted and left, and the pass goes on: one note must not stop the
 /// others' packing, nor the collection, at every open.
 ///
+/// The collection waits until [collectEvery] has passed since the last one.
+///
 /// [beforeNote] runs before each note is done, and [beforeCollect] before
 /// each unnamed object is looked at for collection: for a test to make
 /// one fail, or to take the object away as another pass would.
 UpkeepOutcome maintainHistory(
   String root, {
   Duration grace = historyGarbageGrace,
+  Duration collectEvery = Duration.zero,
   DateTime? now,
   @visibleForTesting void Function(String rel)? beforeNote,
   @visibleForTesting void Function(File object)? beforeCollect,
@@ -195,11 +209,15 @@ UpkeepOutcome maintainHistory(
       }
     }
   }
+  final done = UpkeepDone.read(root);
   final notes = _logged(root, history);
   var packed = 0;
   var saved = 0;
   for (final rel in notes) {
     try {
+      // Read before the work: a line added meanwhile makes the log another.
+      final stamp = logStamp(root, rel);
+      if (done.holds(rel, stamp)) continue;
       beforeNote?.call(rel);
       // Compacted under the note's lock, from a read made under it: a line
       // a save or a pin appends meanwhile waits, and is in what is
@@ -213,16 +231,22 @@ UpkeepOutcome maintainHistory(
       final outcome = packNoteHistory(root, rel);
       packed += outcome.packed;
       saved += outcome.saved;
+      if (outcome.sound) done.add(rel, stamp);
     } on Object catch (e) {
       fail('packing "$rel"', e);
     }
   }
+  // Kept before the collection too: the app may be closed during it.
+  done.write(root);
+  final at = now ?? DateTime.now();
+  final last = done.collectedAt;
+  final collects = last == null || at.difference(last).abs() >= collectEvery;
   // What the logs name, read only now, right before the sweep: a pass that
   // packs a large library takes long enough for a note to move meanwhile.
-  final named = namedObjects(root);
+  final named = collects ? namedObjects(root) : null;
   var collected = 0;
   var collectedBytes = 0;
-  final cutoff = (now ?? DateTime.now()).subtract(grace);
+  final cutoff = at.subtract(grace);
   // Nothing is collected from a listing that would not hold still.
   if (named != null) {
     for (final MapEntry(key: sha, value: file) in listObjects(root).entries) {
@@ -243,8 +267,11 @@ UpkeepOutcome maintainHistory(
         fail('collecting $sha', e);
       }
     }
+    _pruneEmptyFans(root);
+    done
+      ..collectedAt = at
+      ..write(root);
   }
-  _pruneEmptyFans(root);
   return (
     notes: notes.length,
     migrated: migrated,

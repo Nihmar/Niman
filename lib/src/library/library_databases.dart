@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -60,8 +61,14 @@ Future<AppDatabase> defaultAppDatabase() =>
 
 Future<AppDatabase> _openDefaultAppDatabase() async {
   final file = await defaultAppDbFile();
-  return await openAppDatabaseRecovering(file);
+  final db = await openAppDatabaseRecovering(file);
+  Timer(_checkDelay, () => unawaited(checkAppDatabase(file)));
+  return db;
 }
+
+/// How long after it is opened the settings database is read for damage: the
+/// start is over by then.
+const Duration _checkDelay = Duration(seconds: 10);
 
 /// Forgets the connection [defaultAppDatabase] handed out, when [db] is
 /// that connection, so the next call opens a fresh one: a closed drift

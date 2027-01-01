@@ -118,6 +118,65 @@ void main() {
     }
   });
 
+  // Each pass opened every version of every note, changed or not, and took a
+  // phone 9 to 27 s at every open.
+  test('a note done is left alone until its log changes', () {
+    sessions('a.md', 5);
+    sessions('b.md', 5);
+    final done = <String>[];
+    void pass() {
+      done.clear();
+      final outcome = maintainHistory(
+        root.path,
+        now: later,
+        beforeNote: done.add,
+      );
+      expect(outcome.failed, 0);
+    }
+
+    pass();
+    expect(done, ['a.md', 'b.md']);
+    pass();
+    expect(done, isEmpty);
+
+    sessions('b.md', 7);
+    pass();
+    expect(done, ['b.md']);
+
+    // What the passes left is a cache: cut short, it costs one whole pass.
+    File(p.join(root.path, '.history', '.upkeep-done'))
+        .writeAsStringSync('{"notes": {"a.md');
+    pass();
+    expect(done, ['a.md', 'b.md']);
+  });
+
+  test('a note a pass could not do is tried again', () {
+    sessions('a.md', 3);
+    final failed = maintainHistory(
+      root.path,
+      now: later,
+      beforeNote: (rel) => throw const FileSystemException('held'),
+    );
+    expect(failed.failed, 1);
+    expect(maintainHistory(root.path, now: later).packed, greaterThan(0));
+  });
+
+  test('nothing is collected again before its time', () {
+    sessions('a.md', 3, limit: 2);
+    const every = Duration(days: 1);
+    // The first pass collects, and finds the object too young.
+    final now = DateTime.now();
+    int collected(Duration after) => maintainHistory(
+      root.path,
+      collectEvery: every,
+      now: now.add(after),
+    ).collected;
+    expect(collected(Duration.zero), 0);
+    expect(collected(const Duration(hours: 23)), 0);
+    expect(hasObject(root.path, sha(textAt(0))), isTrue);
+    expect(collected(const Duration(hours: 25)), 1);
+  });
+
   test('the collection takes what no log names, past the grace', () {
     sessions('a.md', 3, limit: 2);
     final rotatedOut = sha(textAt(0));

@@ -126,7 +126,7 @@ final class NoteHistory {
     try {
       final root = this.root;
       final outcome = await IsolateGauge.run(
-        () => maintainHistory(root),
+        () => maintainHistory(root, collectEvery: historyCollectEvery),
         'history upkeep "$root"',
       );
       _log.info(

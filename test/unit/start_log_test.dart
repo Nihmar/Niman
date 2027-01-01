@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/exit_log.dart';
 import 'package:niman/src/core/start_log.dart';
 
 void main() {
@@ -49,6 +50,36 @@ void main() {
     expect(
       describeStart(main: main, frames: const []),
       'main 0 ms; slow frames: none; thread held: none',
+    );
+  });
+
+  test('why Android ended a process is told in words', () {
+    final at = DateTime(2027, 1, 1, 20, 2, 5);
+    expect(
+      describeExit({
+        'at': at.millisecondsSinceEpoch,
+        'reason': 3,
+        'status': 0,
+        'importance': 400,
+        'rssKb': 412 * 1024,
+        'description': null,
+      }),
+      'process ended 2027-01-01 20:02:05: low memory; status 0; '
+      'it was cached in the background; rss 412 MB',
+    );
+    // A maker's own killer, and a reason newer than this build.
+    expect(
+      describeExit({
+        'at': at.millisecondsSinceEpoch,
+        'reason': 99,
+        'status': 9,
+        'importance': 410,
+        'rssKb': 0,
+        'description': 'stopped by the battery manager',
+      }),
+      'process ended 2027-01-01 20:02:05: reason 99; status 9; '
+      'it was of importance 410; rss 0 MB; '
+      'Android says "stopped by the battery manager"',
     );
   });
 }

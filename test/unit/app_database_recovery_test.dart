@@ -122,4 +122,38 @@ void main() {
 
     expect(asides(), hasLength(1));
   });
+
+  // The sync's rows are not read at the open, so the app does not wait for
+  // them: the check that runs later finds their damage.
+  test('damage past the settings is set aside at the next open', () async {
+    final db = await openAppDatabaseRecovering(file);
+    await db.customStatement(
+      "INSERT INTO app_settings (id, library_path) VALUES (1, 'kept')",
+    );
+    await db.customStatement(
+      'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n '
+      'WHERE i < 2000) INSERT INTO sync_folders '
+      "(library_path, path, etag, listing) SELECT '/l', 'p' || i, 'e', "
+      "'a listing long enough to fill pages' FROM n",
+    );
+    await db.close();
+    await checkAppDatabase(file);
+    expect(await libraryPathOf(file), 'kept');
+    expect(asides(), isEmpty, reason: 'a sound file is left alone');
+
+    final bytes = await file.readAsBytes();
+    bytes.fillRange(bytes.length - 20 * 4096, bytes.length, 0);
+    await file.writeAsBytes(bytes);
+    expect(await libraryPathOf(file), 'kept');
+    expect(asides(), isEmpty, reason: 'the settings themselves are readable');
+
+    await checkAppDatabase(file);
+    expect(await libraryPathOf(file), isNull);
+    expect(asides(), hasLength(1));
+
+    // The new file is not suspected of the old one's damage.
+    await seed();
+    expect(await libraryPathOf(file), 'kept');
+    expect(asides(), hasLength(1));
+  });
 }
