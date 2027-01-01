@@ -222,12 +222,12 @@ void main() {
     await tester.tap(key('tab-todo'));
     await settle(tester);
     await openPlace(tester, 'search');
-    expect(key('hidden-tab-back'), findsOneWidget);
+    expect(key('search-back'), findsOneWidget);
     expect(bar(tester).selected, ShellTab.todo);
 
-    await tester.tap(key('hidden-tab-back'));
+    await tester.tap(key('search-back'));
     await settle(tester);
-    expect(key('hidden-tab-back'), findsNothing);
+    expect(key('search-back').hitTestable(), findsNothing);
     expect(bar(tester).selected, ShellTab.todo);
   });
 

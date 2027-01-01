@@ -687,7 +687,8 @@ final class _SearchScreenState extends State<SearchScreen> {
               onContainsChanged: _setContains,
               onReplace: _openReplaceAll,
               onOpenTags: widget.onOpenTags,
-              phone: widget.phone != null,
+              memory: _memory,
+              phone: widget.phone,
               panel: !_replace.active
                   ? null
                   : SearchReplacePanel(
@@ -703,9 +704,6 @@ final class _SearchScreenState extends State<SearchScreen> {
                   query: _query,
                   filtersOn: _parsed.filters.isNotEmpty,
                   onAddFilter: _box.add,
-                  memory: _memory,
-                  canReplace: _canReplace,
-                  onReplace: () => unawaited(_openReplaceAll()),
                   notesCount: _pages.countLabel(known: _settled),
                   replacing: _replace.active,
                   taskEvents: widget.taskEvents,

@@ -97,7 +97,7 @@ void main() {
     await settle(tester);
     expect(palette, findsNothing);
     final query = find.byKey(const Key('search-query'));
-    expect(tester.widget<TextField>(query).controller?.text, 'settings');
+    expect(tester.widget<SearchBar>(query).controller?.text, 'settings');
   });
 
   testWidgets('one finger, a short drag or a sideways one do not', (
@@ -127,50 +127,28 @@ void main() {
     // own way in now.
     expect(find.byKey(const Key('search-command-tabSettings')), findsNothing);
 
+    await tester.tap(find.byKey(const Key('search-options')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('search-open-palette')));
     await settle(tester);
     expect(palette, findsOne);
   });
 
-  testWidgets('the Search page has its tools on the app bar, and the '
-      'chips under its box', (tester) async {
+  testWidgets('the Search page is one bar, the way back and the tools in it, '
+      'and the chips under it', (tester) async {
     await controller.showEveryPlace();
     await pumpPhone(tester);
     await openPlace(tester, 'search');
-    final bar = find.byType(AppBar);
-    for (final key in [
-      'hidden-tab-back',
-      'search-replace',
-      'search-save',
-      'search-open-palette',
-    ]) {
+    final bar = find.byType(SearchBar);
+    for (final key in ['search-back', 'search-options']) {
       expect(
         find.descendant(of: bar, matching: find.byKey(Key(key))),
         findsOne,
         reason: key,
       );
     }
-    expect(
-      find.descendant(of: bar, matching: find.text(AppStrings.tabSearch)),
-      findsOne,
-    );
-    expect(
-      tester
-          .widget<IconButton>(find.byKey(const Key('search-replace')))
-          .onPressed,
-      isNull,
-    );
-    expect(
-      tester.widget<IconButton>(find.byKey(const Key('search-save'))).onPressed,
-      isNull,
-    );
-
-    await tester.enterText(find.byType(TextField).first, 'settings');
-    await settle(tester);
-    expect(
-      tester.widget<IconButton>(find.byKey(const Key('search-save'))).onPressed,
-      isNotNull,
-    );
+    // The app bar is there for the status bar alone.
+    expect(tester.widget<AppBar>(find.byType(AppBar)).toolbarHeight, 0);
     for (final chip in ['notes', 'tasks', 'commands', 'filters']) {
       expect(
         find.byKey(Key('search-phone-chip-$chip')),
@@ -187,7 +165,9 @@ void main() {
     await openPlace(tester, 'search');
     await tester.enterText(find.byType(TextField).first, 'settings');
     await settle(tester);
-    await tester.tap(find.byKey(const Key('search-phone-chip-commands')));
+    final commands = find.byKey(const Key('search-phone-chip-commands'));
+    await tester.ensureVisible(commands);
+    await tester.tap(commands);
     await settle(tester);
 
     final rows = find.byWidgetPredicate((widget) {
@@ -212,6 +192,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, 'settings');
     await settle(tester);
     for (final chip in ['commands', 'tasks', 'notes']) {
+      await tester.ensureVisible(find.byKey(Key('search-phone-chip-$chip')));
       await tester.tap(find.byKey(Key('search-phone-chip-$chip')));
       await settle(tester);
     }

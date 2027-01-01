@@ -23,9 +23,7 @@ import 'package:niman/src/ui/phone/phone_app_bar_actions.dart';
 import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/phone/phone_bottom.dart';
 import 'package:niman/src/ui/phone/phone_navigation.dart';
-import 'package:niman/src/ui/search_phone/search_phone_actions.dart';
 import 'package:niman/src/ui/search_phone/search_phone_host.dart';
-import 'package:niman/src/ui/search_phone/search_phone_toolbar.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_open_notes.dart';
@@ -112,10 +110,10 @@ final class ShellPhoneChrome {
   /// The recognitions under way, shown above the bodies (#594).
   final OcrQueue? ocrQueue;
 
-  /// What the Search page lends this chrome and the palette lends it: the
-  /// page's tools for its app bar, and the commands it lists.
+  /// What the Search page is lent: the way out of it, and the palette.
   late final SearchPhoneHost searchPhone = SearchPhoneHost(
-    toolbar: SearchPhoneToolbar(),
+    onBack: () => phone.leavePage(),
+    onPalette: (context) => unawaited(palette.open(context)),
     ranking: palette.ranking,
     run: palette.run,
   );
@@ -233,25 +231,24 @@ final class ShellPhoneChrome {
   /// its own control; a page has a back arrow instead and little else.
   AppBar _appBar(BuildContext context, ShellTab tab) {
     final page = phone.pageOnScreen;
+    // Two pages draw their own top: the Shelf's has its title row, with its
+    // search and, as a page, its way back in it (#1523), and Search's is the
+    // search bar. The bar is there for the status bar alone.
+    final bare = tab == ShellTab.shelf || tab == ShellTab.search;
     return AppBar(
       // One per place: the bar remembers that the list under it is scrolled,
       // which says nothing of the next place's list.
       key: ValueKey(tab),
       automaticallyImplyLeading: false,
-      // The Shelf's page has its own title row, with its search and, as a
-      // page, its way back in it (#1523): the bar is there for the status
-      // bar alone.
-      toolbarHeight: tab == ShellTab.shelf
-          ? 0
-          : PhoneBarView.appBarHeightOf(context),
-      leading: page && tab != ShellTab.shelf
+      toolbarHeight: bare ? 0 : PhoneBarView.appBarHeightOf(context),
+      leading: page && !bare
           ? BackButton(
               key: const Key('hidden-tab-back'),
               onPressed: phone.leavePage,
             )
           : null,
       title: switch (tab) {
-        ShellTab.shelf => null,
+        ShellTab.shelf || ShellTab.search => null,
         ShellTab.home => HolidayBarTitle(
           title: _tabTitle(tab),
           height: PhoneBarView.appBarHeightOf(context) ?? kToolbarHeight,
@@ -267,16 +264,6 @@ final class ShellPhoneChrome {
     ShellTab tab, {
     required bool page,
   }) {
-    // The palette is not the library's search (#206): its own way in, on the
-    // bar of the page whose results it used to sit above.
-    if (tab == ShellTab.search) {
-      return [
-        SearchPhoneActions(
-          toolbar: searchPhone.toolbar,
-          onPalette: () => unawaited(palette.open(context)),
-        ),
-      ];
-    }
     if (page) return const [];
     final own = switch (tab) {
       ShellTab.files => bodies.sortToggle(withView: true),

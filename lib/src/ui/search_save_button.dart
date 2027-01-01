@@ -8,21 +8,13 @@ import 'package:niman/src/ui/strings.dart';
 /// row moves under a thumb already on it.
 final class SearchSaveButton extends StatelessWidget {
   /// A button for the query in [query], saved in [memory].
-  const new({
-    required this.query,
-    required this.memory,
-    this.dense = true,
-    super.key,
-  });
+  const new({required this.query, required this.memory, super.key});
 
   /// The query box's text.
   final TextEditingController query;
 
   /// Where the saved searches are kept.
   final SearchMemory memory;
-
-  /// Whether the button is drawn compact: not in an app bar's row of icons.
-  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -39,9 +31,7 @@ final class SearchSaveButton extends StatelessWidget {
           isSelected: saved,
           icon: const Icon(Icons.bookmark_border),
           selectedIcon: const Icon(Icons.bookmark),
-          style: dense
-              ? const ButtonStyle(visualDensity: VisualDensity.compact)
-              : null,
+          style: const ButtonStyle(visualDensity: VisualDensity.compact),
           onPressed: text.isEmpty ? null : () => memory.toggleSaved(text),
         );
       },
