@@ -13,6 +13,7 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/ui/holidays/holiday_frieze.dart';
+import 'package:niman/src/ui/home/home_edit_header.dart';
 import 'package:niman/src/ui/more/more_host.dart';
 import 'package:niman/src/ui/more/more_sheet_presenter.dart';
 import 'package:niman/src/ui/new_sheet/new_fab.dart';
@@ -282,6 +283,10 @@ final class ShellPhoneChrome {
       ShellTab.todo => TodoAppBarActions(
         controller: tasks.todo,
         view: tasks.view,
+      ),
+      ShellTab.home => HomeEditButton(
+        editing: bodies.homeEditing.value,
+        onEdit: (on) => bodies.homeEditing.value = on,
       ),
       _ => null,
     };

@@ -138,16 +138,19 @@ final class HomeColumnHeader extends StatelessWidget {
     final muted = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
+    // The phone's app bar has the way in and the way out, in its own slot.
+    final bar = Scaffold.maybeOf(context)?.hasAppBar ?? false;
+    if (!editing && bar) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Text(_today(), style: muted),
+      );
+    }
     if (!editing) {
       return Row(
         children: [
           Expanded(child: Text(_today(), style: muted)),
-          IconButton(
-            key: const Key('home-edit'),
-            tooltip: AppStrings.homeEdit,
-            onPressed: () => onEdit(true),
-            icon: const Icon(Icons.edit_outlined),
-          ),
+          HomeEditButton(editing: editing, onEdit: onEdit),
         ],
       );
     }
@@ -169,12 +172,7 @@ final class HomeColumnHeader extends StatelessWidget {
               onPressed: () => _reset(context, home),
               child: Text(AppStrings.homeReset),
             ),
-            IconButton.filledTonal(
-              key: const Key('home-edit-done'),
-              tooltip: AppStrings.homeEditDone,
-              onPressed: () => onEdit(false),
-              icon: const Icon(Icons.check),
-            ),
+            if (!bar) HomeEditButton(editing: editing, onEdit: onEdit),
           ],
         ),
         const SizedBox(height: 4),
@@ -191,4 +189,31 @@ final class HomeColumnHeader extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The way into editing the narrow Home and, in the same place, the way out.
+final class HomeEditButton extends StatelessWidget {
+  /// The button; [onEdit] hears editing turned on or off.
+  const new({required this.editing, required this.onEdit, super.key});
+
+  /// Whether the Home is being edited.
+  final bool editing;
+
+  /// Turns editing on or off.
+  final ValueChanged<bool> onEdit;
+
+  @override
+  Widget build(BuildContext context) => editing
+      ? IconButton.filledTonal(
+          key: const Key('home-edit-done'),
+          tooltip: AppStrings.homeEditDone,
+          onPressed: () => onEdit(false),
+          icon: const Icon(Icons.check),
+        )
+      : IconButton(
+          key: const Key('home-edit'),
+          tooltip: AppStrings.homeEdit,
+          onPressed: () => onEdit(true),
+          icon: const Icon(Icons.edit_outlined),
+        );
 }

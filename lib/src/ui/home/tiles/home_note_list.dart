@@ -61,6 +61,7 @@ final class HomeNoteList extends StatelessWidget {
     // inside the phone's scrolling column would fight it.
     return LayoutBuilder(
       builder: (context, box) => _list(
+        context,
         theme,
         muted,
         width: box.maxWidth,
@@ -70,6 +71,7 @@ final class HomeNoteList extends StatelessWidget {
   }
 
   Widget _list(
+    BuildContext context,
     ThemeData theme,
     TextStyle? muted, {
     required double width,
@@ -85,13 +87,13 @@ final class HomeNoteList extends StatelessWidget {
             borderRadius: BorderRadius.circular(6),
             onTap: () => onOpen(row.path),
             child: SizedBox(
-              height: 32,
+              height: homeRowHeight(context),
               child: Row(
                 children: [
                   Icon(
                     icon ?? fileIconFor(row.path),
                     size: 16,
-                    color: theme.colorScheme.outline,
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                   const SizedBox(width: 8),
                   Expanded(

@@ -69,13 +69,13 @@ final class StudyTile extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                     onTap: () => host.openNote(deck.path),
                     child: SizedBox(
-                      height: 32,
+                      height: homeRowHeight(context),
                       child: Row(
                         children: [
                           Icon(
                             Icons.style_outlined,
                             size: 16,
-                            color: theme.colorScheme.outline,
+                            color: theme.colorScheme.onSurfaceVariant,
                           ),
                           const SizedBox(width: 8),
                           Expanded(
