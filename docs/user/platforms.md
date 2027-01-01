@@ -683,6 +683,9 @@ is always the last.
   side by side at its head and **Delete** always in sight at its foot. A row's
   long-press menu in Notes has the same shape, with **Select**, **Pin**,
   **Rename** and **Move** at its head.
+  On Android the note follows the back gesture: it shrinks under the finger
+  over the page it goes back to, and is whole again if the gesture is taken
+  back. iOS has no such gesture from the system.
   A press on a place goes to it, the note staying among the open notes; a
   press on the marked one closes the note. The keyboard hides the bar and the
   format panel takes the keyboard's place, so the editor's toolbar stands where
