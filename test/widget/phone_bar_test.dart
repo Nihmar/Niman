@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
@@ -266,6 +267,41 @@ void main() {
       expect(bottom(), expected, reason: 'keyboard $inset');
     }
     addTearDown(tester.view.resetViewInsets);
+  });
+
+  testWidgets('a new language reaches the names in the bar', (tester) async {
+    await boot(tester);
+    addTearDown(AppLanguages.reset);
+    AppLanguages.choice = AppLanguage.italian;
+    await settle(tester);
+    expect(bar(tester).places.map((p) => p.label), contains('Note'));
+  });
+
+  testWidgets("a scrolled list leaves the next place's app bar alone", (
+    tester,
+  ) async {
+    await boot(tester);
+    for (var i = 0; i < 40; i++) {
+      await controller.createNote(parentPath: '', name: 'Note $i');
+    }
+    await settle(tester);
+    Color? ground() => tester
+        .widget<Material>(
+          find
+              .descendant(
+                of: find.byType(AppBar).first,
+                matching: find.byType(Material),
+              )
+              .first,
+        )
+        .color;
+    final flat = ground();
+    await tester.drag(find.byType(NoteTree), const Offset(0, -300));
+    await settle(tester);
+    expect(ground(), isNot(flat));
+    await tester.tap(key('tab-todo'));
+    await settle(tester);
+    expect(ground(), flat);
   });
 
   testWidgets('landscape: a lower bar with the name beside the icon, no '

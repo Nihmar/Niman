@@ -8,6 +8,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
@@ -153,6 +154,7 @@ final class ShellPhoneChrome {
         selecting.marks.selectingListenable,
         selecting.marks.headedListenable,
         this.bodies.homeEditing,
+        AppLanguages.revision,
       ]),
       builder: (context, _) {
         final tab = nav.tab;
@@ -231,6 +233,9 @@ final class ShellPhoneChrome {
   AppBar _appBar(BuildContext context, ShellTab tab) {
     final page = phone.pageOnScreen;
     return AppBar(
+      // One per place: the bar remembers that the list under it is scrolled,
+      // which says nothing of the next place's list.
+      key: ValueKey(tab),
       automaticallyImplyLeading: false,
       // The Shelf's page has its own title row, with its search and, as a
       // page, its way back in it (#1523): the bar is there for the status
