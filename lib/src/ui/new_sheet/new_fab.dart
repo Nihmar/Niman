@@ -1,52 +1,56 @@
 /// The one `+` of the phone's places: the same widget on Home, Notes, Todo and
-/// the Journal, so that it does not flicker as the place changes. A press
-/// opens the **New** sheet; a long press makes the place's own thing at once.
+/// the Journal, so that it does not flicker as the place changes. A press and a
+/// long press do the two things it has: the **New** sheet, and the place's own
+/// thing at once. Which is which is the place's (`shell_phone_chrome.dart`).
 library;
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:niman/src/ui/strings.dart';
 
 /// The button.
 final class NewFab extends StatelessWidget {
-  /// A `+` that opens the sheet through [onNew]; held, it runs [onOwn], and
-  /// says so to a screen reader as [ownLabel].
+  /// A `+` that runs [onTap], named [label]; held, it runs [onHold], and says
+  /// so to a screen reader as [holdLabel].
   const new({
-    required this.onNew,
-    required this.onOwn,
-    required this.ownLabel,
+    required this.onTap,
+    required this.label,
+    required this.onHold,
+    required this.holdLabel,
     super.key,
   });
 
-  /// Opens the sheet.
-  final VoidCallback onNew;
+  /// What a press does.
+  final VoidCallback onTap;
 
-  /// Makes the place's own item.
-  final VoidCallback onOwn;
+  /// The name of what a press does.
+  final String label;
 
-  /// What a long press makes, as a screen reader says it.
-  final String ownLabel;
+  /// What a long press does.
+  final VoidCallback onHold;
+
+  /// What a long press does, as a screen reader says it.
+  final String holdLabel;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      onLongPress: onOwn,
-      onLongPressHint: ownLabel,
+      onLongPress: onHold,
+      onLongPressHint: holdLabel,
       child: GestureDetector(
         onLongPress: () {
           unawaited(HapticFeedback.mediumImpact());
-          onOwn();
+          onHold();
         },
         // A tooltip's own long press would show beside the thing it makes.
         child: Tooltip(
-          message: AppStrings.newItemTooltip,
+          message: label,
           triggerMode: TooltipTriggerMode.manual,
           child: FloatingActionButton(
             key: const Key('new-note-fab'),
             heroTag: 'new-fab',
-            onPressed: onNew,
+            onPressed: onTap,
             child: const Icon(Icons.add),
           ),
         ),

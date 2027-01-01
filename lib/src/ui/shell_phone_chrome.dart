@@ -18,6 +18,7 @@ import 'package:niman/src/ui/more/more_host.dart';
 import 'package:niman/src/ui/more/more_sheet_presenter.dart';
 import 'package:niman/src/ui/new_sheet/new_fab.dart';
 import 'package:niman/src/ui/new_sheet/new_sheet_flow.dart';
+import 'package:niman/src/ui/new_sheet/new_sheet_item.dart';
 import 'package:niman/src/ui/ocr/ocr_job_status.dart';
 import 'package:niman/src/ui/phone/phone_app_bar_actions.dart';
 import 'package:niman/src/ui/phone/phone_bar_view.dart';
@@ -340,14 +341,20 @@ final class ShellPhoneChrome {
       return null;
     }
     final own = _new.ownOf(tab);
+    void sheet() => unawaited(_new.open(context));
+    void make() => unawaited(_new.make(context, own));
+    // In Todo the + is for a task, and the sheet is the long press; the other
+    // places open the sheet, and make their own thing held.
+    final ownFirst = own == NewSheetItem.task;
     return KeyedSubtree(
       key: const Key('shell-tab-fab'),
       child: TourTarget(
         id: TourTargets.create,
         child: NewFab(
-          onNew: () => unawaited(_new.open(context)),
-          onOwn: () => unawaited(_new.make(context, own)),
-          ownLabel: _new.labelOf(own),
+          onTap: ownFirst ? make : sheet,
+          label: ownFirst ? _new.labelOf(own) : AppStrings.newItemTooltip,
+          onHold: ownFirst ? sheet : make,
+          holdLabel: ownFirst ? AppStrings.newItemTooltip : _new.labelOf(own),
         ),
       ),
     );
