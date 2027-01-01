@@ -189,6 +189,17 @@ void main() {
       expect(snapshot.exists, isTrue);
     });
 
+    test(
+      'the form is offered the tokens, not the tags its rows write',
+      () async {
+        write('2026-10-12 w42 Mon  9 run +gym @park rec:1w rem:08:30.\n');
+        expect(calendarSnapshotTokens(await (await store()).load()), {
+          '+gym',
+          '@park',
+        });
+      },
+    );
+
     test('an add joins the day that is already there', () async {
       write('2026-10-12 w42 Mon  9-12 thesis.\n');
       final at = await store();

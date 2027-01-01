@@ -198,9 +198,9 @@ entry's. Tapping an event in the dock or on a desktop window opens `calendar.txt
 at that line; on a phone it opens the event's sheet.
 
 **Add event**, beside Today in the dock (a second row of the day card on
-a phone), opens a form for the day: a start time and an optional end, the
-text — with the `+project`, `@context` and `#tag` tokens both files
-already use a tap away — **Remind me** with its lead time, and the exact
+a phone), opens a form for the day: the title first, then the start time and
+an optional end side by side, the `+project`, `@context` and `#tag` tokens
+both files already use a tap away, **Remind me** with its lead time, and the exact
 line that will be written, so what is about to be added is read before it
 is. **Add task** opens the task dialog with the day as its due date; the
 task then shows under the day's **Due**. A day with no entry yet offers
@@ -323,7 +323,7 @@ the two lines, the write will make.
 
 ### Making an event repeat
 
-The event form has two more rows under the text: **Repeat** — Never, every
+The event form has two more rows under the times: **Repeat** — Never, every
 day, every weekday, every week on this day, every month on this date, every
 month on the 2nd (or whichever) weekday, every year, or **Custom** — and
 **Ends**, which is *Never ends* or a date. Custom opens in place under the row

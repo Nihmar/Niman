@@ -358,7 +358,8 @@ CalendarFileProbe _fileProbe(int size, int mtimeUs) {
 }
 
 /// The `+`/`@`/`#` tokens the file carries, sigil included and `key:value`
-/// tags among them: what the Add event form suggests (#730).
+/// tags among them: what the Add event form suggests (#730) — but for those
+/// its own rows write, which are one event's rule and reminder.
 Set<String> calendarSnapshotTokens(CalendarSnapshot snapshot) {
   final tokens = <String>{};
   for (final entry in snapshot.entries) {
@@ -371,8 +372,10 @@ Set<String> calendarSnapshotTokens(CalendarSnapshot snapshot) {
       }
     }
   }
-  return tokens;
+  return tokens..removeWhere(_formTag.hasMatch);
 }
+
+final _formTag = RegExp('^(rec|until|except|rem):');
 
 String _tokenText(CalendarToken token) => switch (token.kind) {
   CalendarTokenKind.project => '+${token.value}',

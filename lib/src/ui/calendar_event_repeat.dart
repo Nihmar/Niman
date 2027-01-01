@@ -13,6 +13,7 @@ import 'package:niman/src/core/recurrence/recurrence_dates.dart';
 import 'package:niman/src/core/recurrence/recurrence_rule.dart';
 import 'package:niman/src/todo/parser.dart' show formatTodoDate;
 import 'package:niman/src/ui/event_repeat_presets.dart';
+import 'package:niman/src/ui/form_value_row.dart';
 import 'package:niman/src/ui/os_pickers.dart';
 import 'package:niman/src/ui/repeat_custom.dart';
 import 'package:niman/src/ui/repeat_row.dart';
@@ -87,32 +88,21 @@ final class CalendarEventRepeat extends StatelessWidget {
               onChanged: onRule,
             ),
           ),
-        Row(
-          children: [
-            const Icon(Icons.event_busy_outlined, size: 20),
-            const SizedBox(width: 8),
-            Expanded(
-              child: TextButton(
-                key: const Key('calendar-event-ends'),
-                onPressed: enabled && current != null
-                    ? () => _pick(context)
-                    : null,
-                style: TextButton.styleFrom(alignment: Alignment.centerLeft),
-                child: Text(
-                  end == null
-                      ? AppStrings.calendarEndsNever
-                      : AppStrings.calendarEndsOn(formatTodoDate(end)),
+        FormValueRow(
+          icon: Icons.event_busy_outlined,
+          value: end == null
+              ? AppStrings.calendarEndsNever
+              : AppStrings.calendarEndsOn(formatTodoDate(end)),
+          buttonKey: const Key('calendar-event-ends'),
+          onPressed: enabled && current != null ? () => _pick(context) : null,
+          trailing: end == null || !enabled
+              ? null
+              : IconButton(
+                  key: const Key('calendar-event-ends-clear'),
+                  tooltip: AppStrings.calendarEndsNever,
+                  icon: const Icon(Icons.clear),
+                  onPressed: () => onUntil(null),
                 ),
-              ),
-            ),
-            if (end != null && enabled)
-              IconButton(
-                key: const Key('calendar-event-ends-clear'),
-                tooltip: AppStrings.calendarEndsNever,
-                icon: const Icon(Icons.clear),
-                onPressed: () => onUntil(null),
-              ),
-          ],
         ),
       ],
     );

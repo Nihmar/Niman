@@ -563,6 +563,7 @@ final class _JournalBrowserState extends State<JournalBrowser> {
     CalendarOccurrenceScope? scope,
   ) {
     return JournalEventEditor(
+      sheet: widget.large,
       day: day,
       editing: editing,
       scope: scope,
