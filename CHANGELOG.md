@@ -6,6 +6,35 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.6.4] - 2027-01-01
+
+A phone's Niman closer to Android, a smaller download, and quicker typing.
+
+On a phone the menus of a note and of a row are sheets, with the four actions
+you use most at the head and **Delete** always in sight. Search is one bar, a
+task is edited in a sheet, and on Android an open note follows the back
+gesture. The Android download is about 17 MB smaller.
+
+**Projects are still under heavy development:** how they work may change in
+future updates.
+
+### Changed
+- **Phone** (#1687): the menus of a note and of a row in Notes are sheets, with **Delete** at the foot, and the search page is one bar with its tools in the **⋮** menu.
+- **Android** (#1687): an open note shrinks under the finger during the back gesture, over the page it goes back to.
+- **Todo** (#1687): deleting a task no longer asks first: the notice that follows has **Undo**. On a phone the due ranges are in sight over the list, and the editor is a sheet.
+- **Journal** (#1687): the form of an event starts with its title.
+- **Settings** (#1687): sizes are dragged in their row on a phone too, the brightness choices are side by side, and updates are one card with a progress bar.
+- **Colours** (#1687): menus, sheets and cards wear the theme's accent, and Niman's muted words are easier to read. Rows and arrows are larger to touch, and a screen reader names the arrows that open a folder.
+- **Editor** (#1683, #1684, #1685): typing, adding a line and moving the caret do less work, most of all in tables and in very long paragraphs, and a phone's keyboard comes up with less to redraw.
+- **Preview** (#1684, #1685): an edit redraws only what it changed, and a long table opens sooner.
+- **Android** (#1688): the download is about 17 MB smaller. A recording that is not a WAV is now read by Android itself before it is transcribed, no longer by FFmpeg, whose copy in Niman had a known security flaw (CVE-2026-8461).
+- **Debug log** (#1688): every start says how long it took to show the first screen.
+
+### Fixed
+- **Home** (#1686): a date of another year no longer pushes a task out of a narrow tile.
+- **Phone** (#1687): the bottom bar follows a change of language at once.
+- **Journal** (#1687): two goals on the same day are both drawn.
+
 ## [0.6.3] - 2026-12-30
 
 Books set the way you like to read them.
