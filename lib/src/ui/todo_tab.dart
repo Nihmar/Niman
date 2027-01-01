@@ -8,8 +8,8 @@
 /// sort key and closes the list with the Done section. It routes row
 /// gestures to the file each row was read from: the checkbox checks or
 /// unchecks, a tap edits (the dialog can also delete), a long press or a
-/// right click opens the menu, and a swipe towards the start deletes after
-/// asking.
+/// right click opens the menu, and a swipe towards the start deletes, with
+/// Undo in the notice.
 ///
 /// Where a pointer aims (#712) the rows are a [TodoPointerList]: a click
 /// selects, a double click or `Enter`/`F2` edits the text in place, the
@@ -37,12 +37,14 @@ import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/reminder_health_banner.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/todo_delete.dart';
 import 'package:niman/src/ui/todo_filter_strip.dart';
 import 'package:niman/src/ui/todo_link_host.dart';
 import 'package:niman/src/ui/todo_list_actions.dart';
 import 'package:niman/src/ui/todo_phone_list.dart';
 import 'package:niman/src/ui/todo_pointer_list.dart';
 import 'package:niman/src/ui/todo_quick_add.dart';
+import 'package:niman/src/ui/todo_range_chips.dart';
 import 'package:niman/src/ui/todo_task_edit.dart';
 import 'package:niman/src/ui/todo_task_panel.dart';
 import 'package:niman/src/ui/todo_toolbar.dart';
@@ -222,11 +224,17 @@ final class _TodoTabState extends State<TodoTab> {
                                   onAddTask: widget.onAddTask,
                                   clock: widget.clock,
                                 ),
-                              if (model != null)
+                              // A phone has the due ranges in sight, and
+                              // the strip for the tokens alone.
+                              if (!shellWide) TodoRangeChips(view: widget.view),
+                              if (model != null &&
+                                  (shellWide ||
+                                      widget.view.filter.tokens.isNotEmpty))
                                 TodoFilterStrip(
                                   view: widget.view,
                                   shown: model.openShown,
                                   total: model.openTotal,
+                                  due: shellWide,
                                 ),
                               Expanded(child: _body(model)),
                             ],
@@ -333,7 +341,7 @@ final class _TodoTabState extends State<TodoTab> {
     widget.view.toggleSection(id);
   }
 
-  /// A row swiped away and confirmed: it leaves the screen now, and the
+  /// A row swiped away: it leaves the screen now, and the
   /// delete follows into the file it was read from.
   void _swipeDelete(TodoRowItem row) {
     setState(() => _cache.hide(row.entry));
@@ -425,8 +433,11 @@ final class _TodoTabState extends State<TodoTab> {
   /// Removes [row]'s line from the file it was read from.
   Future<void> _delete(TodoRowItem row) {
     _log.debug('todo delete: ${row.view} line ${row.entry.lineIndex}');
-    return row.done
-        ? widget.controller.deleteDone(row.entry)
-        : widget.controller.deleteTodo(row.entry);
+    return deleteTodoTask(
+      ScaffoldMessenger.of(context),
+      widget.controller,
+      row.entry,
+      done: row.done,
+    );
   }
 }

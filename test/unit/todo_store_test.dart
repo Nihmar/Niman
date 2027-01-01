@@ -258,6 +258,18 @@ void main() {
       expect(readRaw('done.txt'), before);
     });
 
+    test('insertAt puts a deleted line back where it was', () async {
+      writeRaw('todo.txt', 'first\nsecond\nthird\n');
+      await store.deleteTodoAt(1);
+      await store.insertAt(1, 'second', done: false);
+      expect(readRaw('todo.txt'), 'first\nsecond\nthird\n');
+      // A file that got shorter meanwhile takes it at its end.
+      await store.insertAt(9, 'fourth', done: false);
+      expect(readRaw('todo.txt'), 'first\nsecond\nthird\nfourth\n');
+      await store.insertAt(0, 'x 2026-09-06 old', done: true);
+      expect(readRaw('done.txt').trim(), 'x 2026-09-06 old');
+    });
+
     test('delete from the done view removes the line', () async {
       writeRaw('done.txt', 'x 2026-09-06 first\nx 2026-09-05 second\n');
       await store.deleteDoneAt(1);

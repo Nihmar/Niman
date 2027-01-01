@@ -9,6 +9,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
+import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The priority chips, over [current] (null = none).
@@ -22,14 +23,16 @@ final class TodoPriorityChips extends StatelessWidget {
   /// Reports a chosen letter, or null.
   final ValueChanged<String?> onChanged;
 
-  /// The letters the row shows without *More*.
+  /// The letters the row shows without *More*; a phone shows the first three,
+  /// which hold on one line.
   static const List<String> _common = ['A', 'B', 'C', 'D', 'E', 'F'];
 
   @override
   Widget build(BuildContext context) {
+    final common = isWideShell(context) ? _common : _common.take(3);
     final letters = <String>[
-      ..._common,
-      if (current != null && !_common.contains(current)) current!,
+      ...common,
+      if (current != null && !common.contains(current)) current!,
     ];
     return Wrap(
       spacing: 6,
@@ -38,7 +41,6 @@ final class TodoPriorityChips extends StatelessWidget {
           key: const Key('todo-priority-none'),
           label: Text(AppStrings.todoNoPriorityShort),
           selected: current == null,
-          visualDensity: VisualDensity.compact,
           onSelected: (_) => onChanged(null),
         ),
         for (final letter in letters)
@@ -46,13 +48,11 @@ final class TodoPriorityChips extends StatelessWidget {
             key: Key('todo-priority-$letter'),
             label: Text(letter),
             selected: current == letter,
-            visualDensity: VisualDensity.compact,
             onSelected: (_) => onChanged(letter),
           ),
         ActionChip(
           key: const Key('todo-priority-more'),
           label: Text(AppStrings.todoMorePriorities),
-          visualDensity: VisualDensity.compact,
           onPressed: () => _pickOther(context),
         ),
       ],
@@ -121,7 +121,6 @@ final class TodoPriorityChips extends StatelessWidget {
     return ActionChip(
       key: Key('todo-priority-pick-$letter'),
       label: Text(letter),
-      visualDensity: VisualDensity.compact,
       onPressed: () => Navigator.pop(context, letter),
     );
   }

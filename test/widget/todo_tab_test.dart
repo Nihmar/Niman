@@ -307,33 +307,32 @@ void main() {
     expect(source.todoLines, ['kept']);
   });
 
-  testWidgets('a swipe deletes the row once confirmed', (tester) async {
+  testWidgets('a swipe deletes the row, and Undo puts it back', (tester) async {
     await pumpTab(tester, todo: ['doomed', 'kept', 'last']);
     await tester.drag(find.text('doomed'), const Offset(-600, 0));
     await settle(tester);
-    expect(find.text('“doomed” will be permanently deleted'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('todo-swipe-confirm')));
     await settle(tester);
     expect(find.text('doomed'), findsNothing);
+    expect(source.todoLines, ['kept', 'last']);
+
+    // The notice has come up; back on its own line, not at the file's end.
+    await settle(tester);
+    await tester.tap(find.text(AppStrings.actionUndo));
+    await settle(tester);
+    expect(source.todoLines, ['doomed', 'kept', 'last']);
+    expect(find.text('doomed'), findsOneWidget);
+
+    await tester.drag(find.text('doomed'), const Offset(-600, 0));
+    await settle(tester);
+    await settle(tester);
     expect(source.todoLines, ['kept', 'last']);
 
     // The row that took its line index is a row like any other.
     await tester.drag(find.text('kept'), const Offset(-600, 0));
     await settle(tester);
-    await tester.tap(find.byKey(const Key('todo-swipe-confirm')));
     await settle(tester);
     expect(source.todoLines, ['last']);
     expect(find.text('last'), findsOneWidget);
-  });
-
-  testWidgets('a swipe that is not confirmed keeps the row', (tester) async {
-    await pumpTab(tester, todo: ['kept']);
-    await tester.drag(find.text('kept'), const Offset(-600, 0));
-    await settle(tester);
-    await tester.tap(find.byKey(const Key('todo-swipe-cancel')));
-    await settle(tester);
-    expect(find.text('kept'), findsOneWidget);
-    expect(source.todoLines, ['kept']);
   });
 
   testWidgets('a swipe whose delete fails brings the row back', (tester) async {
@@ -341,10 +340,9 @@ void main() {
     source.deleteFailure = Exception('disk full');
     await tester.drag(find.text('doomed'), const Offset(-600, 0));
     await settle(tester);
-    await tester.tap(find.byKey(const Key('todo-swipe-confirm')));
-    await settle(tester);
     // The row has left the screen while the write is under way...
     expect(find.text('doomed'), findsNothing);
+    await settle(tester);
     await settle(tester);
     // The failure publishes the very same snapshot: the row, still on
     // disk, is not left hidden by the model derived while it was swiped.

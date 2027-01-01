@@ -18,6 +18,7 @@ final class TodoFilterStrip extends StatelessWidget {
     required this.view,
     required this.shown,
     required this.total,
+    this.due = true,
     super.key,
   });
 
@@ -26,6 +27,10 @@ final class TodoFilterStrip extends StatelessWidget {
 
   /// How many open tasks the filter leaves.
   final int shown;
+
+  /// Whether the due range has its chip here: not where the ranges are in
+  /// sight over the strip.
+  final bool due;
 
   /// How many open tasks there are.
   final int total;
@@ -54,7 +59,7 @@ final class TodoFilterStrip extends StatelessWidget {
                 spacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  if (filter.dueRange != TodoDueRange.all)
+                  if (due && filter.dueRange != TodoDueRange.all)
                     InputChip(
                       key: const Key('todo-strip-due'),
                       label: Text(todoDueRangeLabel(filter.dueRange)),

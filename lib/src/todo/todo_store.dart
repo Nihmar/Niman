@@ -18,6 +18,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
@@ -240,6 +241,27 @@ final class TodoStore implements TodoSource {
     return _mutate(
       op: 'delete-done',
       apply: (todo, done) => done.removeAt(lineIndex),
+    );
+  }
+
+  /// Puts [line] back at [lineIndex] of its file, or at the end of one that
+  /// is shorter by now. Returns the fresh snapshot.
+  ///
+  /// Throws [ArgumentError] when [line] holds more than one line.
+  @override
+  Future<TodoSnapshot> insertAt(
+    int lineIndex,
+    String line, {
+    required bool done,
+  }) async {
+    _requireSingleLine(line);
+    return await _mutate(
+      op: 'insert@$lineIndex',
+      allowCreate: true,
+      apply: (todoLines, doneLines) {
+        final lines = done ? doneLines : todoLines;
+        lines.insert(min(lineIndex, lines.length), line);
+      },
     );
   }
 
