@@ -53,6 +53,7 @@ final class ShelfCompactHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tablet = isWideShell(context);
+    final inset = tablet ? 0.0 : 16.0;
     final catalogs = controls.catalogsOn ? onCatalogs : null;
     final filters = ShelfFiltersButton(
       on: controls.sheetFilterOn,
@@ -97,7 +98,7 @@ final class ShelfCompactHeader extends StatelessWidget {
         if (controls.catalogsOn && libraryName.isNotEmpty)
           ShelfLibraryHeading(
             name: libraryName,
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 2),
+            padding: EdgeInsets.fromLTRB(4 + inset, 4, 4 + inset, 2),
           ),
         if (tablet)
           Row(
@@ -111,7 +112,10 @@ final class ShelfCompactHeader extends StatelessWidget {
             ],
           )
         else
-          ShelfStateChips(controls: controls, scroll: true),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: inset),
+            child: ShelfStateChips(controls: controls, scroll: true),
+          ),
       ],
     );
   }
