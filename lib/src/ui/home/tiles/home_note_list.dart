@@ -63,12 +63,18 @@ final class HomeNoteList extends StatelessWidget {
       builder: (context, box) => _list(
         theme,
         muted,
+        width: box.maxWidth,
         ends: homeTileHolds(context, box.maxWidth, endFrom),
       ),
     );
   }
 
-  Widget _list(ThemeData theme, TextStyle? muted, {required bool ends}) {
+  Widget _list(
+    ThemeData theme,
+    TextStyle? muted, {
+    required double width,
+    required bool ends,
+  }) {
     return ListView(
       padding: EdgeInsets.zero,
       physics: const NeverScrollableScrollPhysics(),
@@ -97,7 +103,10 @@ final class HomeNoteList extends StatelessWidget {
                   ),
                   if (row.end case final text? when ends) ...[
                     const SizedBox(width: 8),
-                    Text(text, style: muted),
+                    HomeRowEnd(
+                      width: width,
+                      child: Text(text, style: muted),
+                    ),
                   ],
                 ],
               ),

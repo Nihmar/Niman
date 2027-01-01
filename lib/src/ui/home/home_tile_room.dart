@@ -18,6 +18,26 @@ bool homeTileHolds(BuildContext context, double width, double wanted) {
 /// rows drop what stands at their end.
 const double narrowHomeTile = 130;
 
+/// What stands at the end of a tile's row — a date, how far a book is — in
+/// half of the row's [width] at most: what the row is about comes first. A
+/// longer one shrinks: cut, it is another date.
+final class HomeRowEnd extends StatelessWidget {
+  /// Holds [child] at the end of a row [width] wide.
+  const new({required this.width, required this.child, super.key});
+
+  /// The row's whole width.
+  final double width;
+
+  /// The text, on one line.
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: width / 2),
+    child: FittedBox(fit: BoxFit.scaleDown, child: child),
+  );
+}
+
 /// A tile's [head], [body] and [foot] one under the other, as many as the
 /// height holds: the [foot] — a button — before the [head], and that before
 /// the [body]. One that does not fit is left out whole.
