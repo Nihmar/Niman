@@ -518,22 +518,35 @@ final class ServerTree {
   Future<void> unshare(String name) async {
     final open = mounts[name];
     if (open == null) return;
-    final edits = <ServerEdit>[];
     final inline = <String, Uint8List>{};
-    final files = [
-      for (final MapEntry(:key, :value) in _files.entries)
-        if (value.space == open.space) (key, value),
-    ];
-    for (final (path, place) in files) {
-      final up = await root.upload(
-        path,
-        place.space.read(place.head),
-        modified: place.head.content.modified,
-        personal: false,
-      );
-      edits.add(ServerEdit.put(up.content));
-      inline.addAll(up.inline);
+    final copied = <String, ({String hash, ServerContent content})>{};
+    List<(String, ServerPlace)> files;
+    while (true) {
+      files = [
+        for (final MapEntry(:key, :value) in _files.entries)
+          if (value.space == open.space) (key, value),
+      ];
+      final left = [
+        for (final (path, place) in files)
+          if (copied[path]?.hash != place.head.content.hash) (path, place),
+      ];
+      if (left.isEmpty) break;
+      for (final (path, place) in left) {
+        final up = await root.upload(
+          path,
+          place.space.read(place.head),
+          modified: place.head.content.modified,
+          personal: false,
+        );
+        copied[path] = (hash: place.head.content.hash, content: up.content);
+        inline.addAll(up.inline);
+      }
+      // What was written there meanwhile comes along too.
+      await open.space.refresh();
     }
+    final edits = [
+      for (final (path, _) in files) ServerEdit.put(copied[path]!.content),
+    ];
     if (!edits.any((edit) => edit.path == open.at.path)) {
       edits.add(ServerEdit.delete(open.at.path));
     }

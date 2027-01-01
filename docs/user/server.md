@@ -104,9 +104,11 @@ paste it in Niman under **Sync → Niman server**, and open what you shared as a
 library of its own. Send it by a channel you both trust: whoever holds the link
 can join.
 
-You can change what someone may do, or remove them. From then on they receive
-nothing new; what they already have stays on their devices. Who joins later can
-read the past versions too.
+You can change what someone may do, or remove them. Once removed they receive
+nothing new; what they already have stays on their devices. A shared folder of a
+library they are still in stays in its place too, to be read only. An owner can
+make another owner a writer or a reader: those they let in stay, and the links
+they made no longer work. Who joins later can read the past versions too.
 
 Some files stay each person's own, even in a shared library: where you were in
 a book, your flashcard reviews, your statistics and your Home.

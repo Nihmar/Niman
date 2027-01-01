@@ -285,12 +285,13 @@ final class ServerConnection {
     for (final file in files) {
       if (names.containsKey(file)) continue;
       final near = file.startsWith(inside);
-      final wanted = near
-          ? file.substring(inside.length)
-          : 'attachments/${splitPath(file).$2}';
-      var given = wanted;
+      final (to, wanted) = near
+          ? splitPath(file.substring(inside.length))
+          : ('attachments', splitPath(file).$2);
+      final start = to.isEmpty ? '' : '$to/';
+      var given = '$start$wanted';
       for (var i = 2; names.containsValue(given); i++) {
-        given = '$i-$wanted';
+        given = '$start$i-$wanted';
       }
       names[file] = given;
     }

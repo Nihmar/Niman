@@ -117,9 +117,6 @@ final class MarkdownSurfaceController {
   SelectionModel _pending;
   double? _pendingScroll;
 
-  /// Whether a view is showing the note.
-  bool get hasView => _view != null;
-
   /// Whether the keyboard is composing a word in the view.
   bool get composing => _view?.editor.input.composing.isValid ?? false;
 

@@ -436,6 +436,8 @@ final class LiveNote extends ChangeNotifier implements LiveSeat {
     _open = false;
     _room = '';
     _people.clear();
+    // Of the session that ended.
+    _waiting.clear();
     notifyListeners();
     if (!_closed) {
       Timer(Duration(milliseconds: 200 + Random().nextInt(600)), retry);

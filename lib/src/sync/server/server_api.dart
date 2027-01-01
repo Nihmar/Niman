@@ -77,10 +77,13 @@ final class ServerApi {
       body == null ? null : utf8.encode(jsonEncode(body)),
       json: true,
     );
-    final value = jsonDecode(utf8.decode(bytes));
-    return value is Map<String, Object?>
-        ? value
-        : throw const ServerFailure(502, 'not-a-niman-server');
+    try {
+      final value = jsonDecode(utf8.decode(bytes));
+      if (value is Map<String, Object?>) return value;
+    } on FormatException {
+      // Any other site's page.
+    }
+    throw const ServerFailure(502, 'not-a-niman-server');
   }
 
   /// Reads the object [hash] of [space].

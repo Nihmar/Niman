@@ -339,6 +339,11 @@ final class ServerSync extends ChangeNotifier {
         await client.alignMounts(open.space, [space]);
         await move(open, space);
       } on Object {
+        // Only what the library does not point to: the answer may be all that
+        // was lost, and the files be there and nowhere else. Where that cannot
+        // be asked, the space stays.
+        final mounts = await open.mounts();
+        if (mounts.any((mount) => mount.space == space)) return space;
         await client.deleteSpace(space);
         rethrow;
       }

@@ -167,6 +167,8 @@ final class _ServerConnectFormState extends State<ServerConnectForm> {
           if (space.kind == 'library') space,
       ];
     }, on: account);
+    // With the keys another device drew, if it did.
+    _account = await _server.accountOn(account.url) ?? account;
     _space = _creates && _spaces.isEmpty ? null : _spaces.firstOrNull?.id;
     _go(_Step.choose);
   }
@@ -205,6 +207,9 @@ final class _ServerConnectFormState extends State<ServerConnectForm> {
       name: _account?.name ?? _name.text.trim(),
       known: _account,
     );
+    // The link is spent: should the rest fail, the address alone gets in.
+    await _server.keep(account);
+    _account = account;
     await _connect(account, welcome.space);
   });
 

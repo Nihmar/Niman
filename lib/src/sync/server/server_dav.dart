@@ -87,14 +87,8 @@ final class ServerDav {
     try {
       response.statusCode = status;
     } on Object {
-      // The answer had started: all that is left is to break the line, so
-      // that half a file is not taken for one.
-      unawaited(
-        response
-            .detachSocket()
-            .then((s) => s.destroy())
-            .catchError((Object _) {}),
-      );
+      // The answer had started: closed short of the length it said, it breaks
+      // the line, and half a file is not taken for one.
     }
   }
 
@@ -201,14 +195,18 @@ final class ServerDav {
       ..write(out);
   }
 
-  static String _href(String path, {bool folder = false}) => Uri(
-    pathSegments: [
-      '',
-      serverDavMount,
-      ...path.split('/').where((s) => s.isNotEmpty),
-      if (folder) '',
-    ],
-  ).path;
+  // An address may hold a `&` as it is, and XML may not.
+  static String _href(String path, {bool folder = false}) =>
+      const HtmlEscape(HtmlEscapeMode.element).convert(
+        Uri(
+          pathSegments: [
+            '',
+            serverDavMount,
+            ...path.split('/').where((s) => s.isNotEmpty),
+            if (folder) '',
+          ],
+        ).path,
+      );
 
   void _folder(StringBuffer out, String path) => out.write(
     '<d:response><d:href>${_href(path, folder: true)}</d:href><d:propstat>'

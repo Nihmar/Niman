@@ -94,15 +94,10 @@ final class ServerWorker {
 
   Future<ServerSpace?> _open(String id) async {
     final space = _open_[id] ??= _space(id);
-    try {
-      await space.start();
-      return space;
-    } on ServerFailure catch (e) {
-      if (e.status != 404) rethrow;
-      _open_.remove(id);
-      await space.close();
-      return null;
-    }
+    if (await space.keepUp()) return space;
+    _open_.remove(id);
+    await space.close();
+    return null;
   }
 
   // --- the adapter --------------------------------------------------------
@@ -163,7 +158,7 @@ final class ServerWorker {
         await _tree.root.start();
       }
       for (final (:space, at: _) in [..._tree.mounts.values]) {
-        await space.refresh();
+        await space.keepUp();
       }
       await _tree.openMounts();
       _say('role', _tree.root.role.name);
@@ -368,6 +363,8 @@ final class ServerWorker {
     try {
       _say('answer', (id, await _do(what, data), null));
     } on Object catch (e) {
+      // It may have gone through, and only the server's answer be lost.
+      _stale = true;
       _say('answer', (id, null, e is ServerFailure ? e : '$e'));
     }
   }
@@ -407,13 +404,20 @@ final class ServerWorker {
         await _fresh();
         final space = _spaceOf(id);
         if (space == null) throw const ServerFailure(404, 'not-found');
-        await space.commit([ServerEdit.put(content, fresh: true)]);
+        await space.commit([
+          ServerEdit.put(
+            content,
+            personal: personalFiles.contains(content.path),
+            fresh: true,
+          ),
+        ]);
         return null;
       case 'mounts':
         await _fresh();
         return [
           for (final (:space, :at) in _tree.mounts.values)
-            (space: space.id, path: at.path, note: at.mount!.note != null),
+            if (!space.lost)
+              (space: space.id, path: at.path, note: at.mount!.note != null),
         ];
       case 'share-folder':
         final (String id, String path) = data! as (String, String);

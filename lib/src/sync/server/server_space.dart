@@ -70,8 +70,10 @@ final class _Unit {
   new(this.edits, this.inline);
 
   final List<ServerEdit> edits;
-  final Map<String, Uint8List> inline;
+  Map<String, Uint8List> inline;
   final Completer<void> done = Completer<void>();
+
+  int get size => inline.values.fold(0, (sum, blob) => sum + blob.length);
 }
 
 /// How files changed: before and after, by the server's name, null for none.
@@ -132,13 +134,18 @@ final class ServerSpace {
   ServerRoster get roster => _roster;
 
   /// The space's keys.
-  ServerKeys get keys => _keys!;
+  ServerKeys get keys => _keys ?? (throw const ServerFailure(404, 'not-found'));
 
   /// What this member may do.
   ServerRole get role => _role;
 
   /// Whether [start] went through.
   bool get started => _keys != null;
+
+  /// Whether this member was taken out of the space: what the device remembers
+  /// of it stays as it is, to read ([keepUp]).
+  bool get lost => _lost;
+  bool _lost = false;
 
   Future<void> _lock = Future<void>.value();
 
@@ -182,6 +189,24 @@ final class ServerSpace {
 
   /// Asks the server what changed since the last time.
   Future<void> refresh() => _exclusively(_refresh);
+
+  /// Brings up to date a space shared out of a library. One that is closed to
+  /// this member now stays as it was seen last, and may not be written: what
+  /// they have is theirs. False when nothing was ever seen of it.
+  Future<bool> keepUp() async {
+    try {
+      if (_lost && started) await readMembers();
+      await (started ? refresh() : start());
+      _lost = false;
+      return true;
+    } on ServerFailure catch (e) {
+      if (e.status != 404) rethrow;
+      _lost = true;
+      _role = ServerRole.reader;
+      if (!started) heads.addAll({for (final h in _index.heads()) h.id: h});
+      return heads.isNotEmpty;
+    }
+  }
 
   Future<void> _refresh() async {
     var last = _last;
@@ -507,7 +532,7 @@ final class ServerSpace {
         var bytes = 0;
         while (_queue.isNotEmpty) {
           final next = _queue.first;
-          final size = next.inline.values.fold(0, (sum, b) => sum + b.length);
+          final size = next.size;
           if (batch.isNotEmpty &&
               (paths.length + next.edits.length > _maxEdits ||
                   bytes + size > _maxInline ||
@@ -543,6 +568,14 @@ final class ServerSpace {
   }
 
   Future<void> _commit(List<_Unit> batch) async {
+    for (final unit in batch) {
+      // A folder that comes back whole: more than one request may carry.
+      if (unit.size <= _maxInline) continue;
+      for (final MapEntry(:key, :value) in unit.inline.entries) {
+        await api.putObject(id, key, value);
+      }
+      unit.inline = const {};
+    }
     for (var attempt = 0; ; attempt++) {
       batch.removeWhere((unit) {
         if (unit.edits.every(_holds)) return false;

@@ -11,10 +11,13 @@ import 'package:niman/src/db/attachments_table.dart';
 import 'package:niman/src/sync/server/outside_files.dart';
 import 'package:niman/src/sync/server/server_certificates.dart';
 import 'package:niman/src/sync/server/server_connection.dart';
+import 'package:niman/src/sync/server/server_dav.dart';
 import 'package:niman/src/sync/server/server_entry.dart';
 import 'package:niman/src/sync/server/server_format.dart';
+import 'package:niman/src/sync/server/server_host.dart';
 import 'package:niman/src/sync/server/server_link.dart';
 import 'package:niman/src/sync/server/server_past.dart';
+import 'package:path/path.dart' as p;
 
 import '../support/live_test_editor.dart';
 import '../support/sync_server_rig.dart';
@@ -241,6 +244,27 @@ void main() {
       expect((await c.client.me()).devices, hasLength(3));
     });
 
+    test('a name XML has a use for, and a file cut short', () async {
+      final (a, space) = await first();
+      a
+        ..write('Q&A <1>.md', 'one\n')
+        ..write('R&D/a&lt;b.md', 'two\n')
+        ..writeBytes('big.pdf', randomBytes(pieceSize + 100000));
+      expect((await a.sync()).failures, isEmpty);
+      expect((await a.sync()).summary(), 'nothing to do');
+      // The second of the two pieces is lost by the server's disk.
+      final pieces = [
+        for (final one in Directory(
+          p.join(server.data.path, 'objects'),
+        ).listSync(recursive: true))
+          if (one is File) one,
+      ]..sort((x, y) => x.lengthSync().compareTo(y.lengthSync()));
+      pieces.first.deleteSync();
+      final b = await second(a, space);
+      expect((await b.sync()).failures, isNotEmpty);
+      expect(b.files, ['Q&A <1>.md', 'R&D/a&lt;b.md']);
+    });
+
     test('the past of a file, and a deleted one', () async {
       final (a, space) = await first();
       for (final text in ['one', 'two', 'three']) {
@@ -271,6 +295,32 @@ void main() {
       await a.sync();
       await past.erase((await past.deleted(space)).single);
       expect(await past.deleted(space), isEmpty);
+
+      // One's own file comes back as one's own.
+      const own = '.niman/reading.json';
+      a.write(own, '{"book.epub": {"at": 1}}');
+      await a.sync();
+      // The sync deletes none of these: only what else asks the adapter.
+      final http = HttpClient();
+      addTearDown(http.close);
+      final request = await http.deleteUrl(a.connection.url.resolve(own));
+      final login = '$serverDavUser:${a.connection.password}';
+      request.headers.set(
+        'authorization',
+        'Basic ${base64.encode(utf8.encode(login))}',
+      );
+      expect((await request.close()).statusCode, 204);
+      await a.connection.restore(
+        space,
+        (await past.deleted(space)).single.content,
+      );
+      expect((await a.sync()).failures, isEmpty);
+      expect(a.read(own), contains('"at": 1}'));
+      final heads = await a.client.api.call('GET', 'spaces/$space/heads');
+      expect(
+        (heads['entries']! as List<Object?>).single,
+        containsPair('owner', a.account.user),
+      );
     });
   }, skip: SyncServerRig.skip);
 
@@ -308,6 +358,49 @@ void main() {
       a.write('a.md', 'after\n');
       final done = await a.sync();
       expect(done.clean, isTrue, reason: '$done ${done.abortDetail}');
+    });
+
+    test('a shared folder closed to one leaves them what they have', () async {
+      final folder = await Directory.systemTemp.createTemp('niman_server_mem');
+      addTearDown(() => folder.delete(recursive: true));
+      ServerHost.folder = () async => folder.path;
+      final (a, space) = await first();
+      a
+        ..write('Work/a.md', 'one\n')
+        ..write('own.md', 'mine\n');
+      await a.sync();
+      final bob = await guest(a, space, ServerRole.editor);
+      final shared = await a.client.createSpace('Work', kind: 'folder');
+      await a.client.alignMounts(space, [shared]);
+      await a.connection.shareFolder('Work', shared);
+      await bob.sync();
+      expect(bob.files, ['Work/a.md', 'own.md']);
+
+      await a.client.removePerson(shared, bob.account.user);
+      for (var run = 0; run < 2; run++) {
+        bob.write('own.md', 'by Bob $run\n');
+        final done = await bob.sync();
+        expect(done.clean, isTrue, reason: '$done ${done.abortDetail}');
+        expect(bob.files, ['Work/a.md', 'own.md']);
+        expect(bob.connection.isReadOnly('Work/a.md'), isTrue);
+        // The next time as after another start of the app.
+        await bob.engine.servers.drop();
+      }
+    });
+
+    test('a folder of many small files comes back whole', () async {
+      final (a, _) = await first();
+      for (var i = 0; i < 160; i++) {
+        a.writeBytes('Work/$i.png', randomBytes(60000));
+      }
+      await a.sync();
+      final shared = await a.client.createSpace('Work', kind: 'folder');
+      await a.connection.shareFolder('Work', shared);
+      await a.connection.unshare(shared);
+      await a.client.deleteSpace(shared);
+      expect((await a.sync()).summary(), 'nothing to do');
+      expect(await a.connection.mounts(), isEmpty);
+      expect(a.files, hasLength(160));
     });
 
     test('a folder shared stays where it is, and moves whole', () async {
