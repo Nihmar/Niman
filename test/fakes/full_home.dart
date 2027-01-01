@@ -132,6 +132,9 @@ final class FullHome {
     await session.open(root.path, create: true);
     await _write(tester, session, root.path, entry: entry);
     final today = DateTime.now();
+    // Of another year whenever this runs, which the date then says: the
+    // longest a due date gets.
+    final lastYear = '${today.year - 1}-12-30';
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -139,7 +142,7 @@ final class FullHome {
           todoSourceFactoryProvider.overrideWithValue(
             (_) => FakeTodoSource(
               todo: [
-                '(A) Send the quote to the printer +alpha due:2026-01-01',
+                '(A) Send the quote to the printer +alpha due:$lastYear',
                 'Call the plumber about the boiler due:${_iso(today)}',
                 'Renew the domain',
                 for (var i = 1; i < 12; i++) 'Something else to do, part $i',

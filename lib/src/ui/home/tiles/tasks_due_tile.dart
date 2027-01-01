@@ -80,12 +80,14 @@ final class TasksDueTile extends StatelessWidget {
                               narrowHomeTile,
                             )) ...[
                           const SizedBox(width: 8),
-                          if (homeTileHolds(context, box.maxWidth, 220))
-                            Flexible(
-                              child: TodoDueLabel(due: due, today: today),
-                            )
-                          else
-                            TodoDueLabel(due: due, today: today, short: true),
+                          HomeRowEnd(
+                            width: box.maxWidth,
+                            child: TodoDueLabel(
+                              due: due,
+                              today: today,
+                              short: !homeTileHolds(context, box.maxWidth, 220),
+                            ),
+                          ),
                         ],
                       ],
                     ),

@@ -2,11 +2,14 @@
 // size it takes, on narrow phones and with large text.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/home/home_phone_size.dart';
 import 'package:niman/src/home/home_tile.dart';
+import 'package:niman/src/ui/home/home_tile_room.dart';
 
 import '../fakes/full_home.dart';
+import '../fakes/shell_harness.dart';
 
 void main() {
   Finder tile(HomeTileKind kind) => find.byKey(Key('home-tile-${kind.name}'));
@@ -51,6 +54,42 @@ void main() {
       });
     }
   }
+
+  testWidgets('a long date leaves the row half of it', (tester) async {
+    // A day is longest in Basque.
+    final language = AppLanguages.choice;
+    addTearDown(() => AppLanguages.choice = language);
+    await FullHome.open(
+      tester,
+      size: const Size(360, 1600),
+      layout: HomeLayout([
+        FullHome.tile(HomeTileKind.recent, columns: 1, rows: 1),
+        FullHome.tile(HomeTileKind.tasksDue, columns: 1, rows: 1),
+      ]),
+    );
+    AppLanguages.choice = AppLanguage.basque;
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    for (final (kind, date) in [
+      (HomeTileKind.recent, '(a)'),
+      (HomeTileKind.tasksDue, '${DateTime.now().year - 1} '),
+    ]) {
+      final end = find.descendant(
+        of: tile(kind),
+        matching: find.ancestor(
+          of: find.textContaining(date),
+          matching: find.byType(HomeRowEnd),
+        ),
+      );
+      expect(end, findsAtLeast(1), reason: kind.name);
+      final row = find.ancestor(of: end.first, matching: find.byType(Row));
+      expect(
+        tester.getSize(end.first).width,
+        lessThanOrEqualTo(tester.getSize(row.first).width / 2),
+        reason: kind.name,
+      );
+    }
+  });
 
   for (final scale in [1.0, 1.6]) {
     testWidgets('a button is there at the smallest size, text $scale', (
