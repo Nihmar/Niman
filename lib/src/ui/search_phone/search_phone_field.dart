@@ -72,6 +72,8 @@ final class SearchPhoneField extends StatelessWidget {
                         ? const SizedBox.shrink()
                         : IconButton(
                             key: const Key('search-clear'),
+                            tooltip: MaterialLocalizations.of(context)
+                                .clearButtonTooltip,
                             icon: const Icon(Icons.close),
                             onPressed: onClear,
                           ),

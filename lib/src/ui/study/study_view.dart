@@ -269,7 +269,6 @@ final class _StudyRow extends StatelessWidget {
               key: const Key('study-row-study'),
               tooltip: AppStrings.flashcardsStudyCards(counts.toStudy),
               iconSize: 18,
-              visualDensity: VisualDensity.compact,
               icon: const Icon(Icons.play_arrow_outlined),
               onPressed: counts.toStudy > 0 ? onStudy : null,
             ),
