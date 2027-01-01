@@ -120,7 +120,7 @@ void main() {
       await tester.tap(find.byKey(const Key('palette-item-0')));
       await settle(tester);
 
-      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.byType(BottomSheet), findsOneWidget);
       expect(
         tester.widget<TextField>(find.byType(TextField).first).controller!.text,
         'Call the plumber [[alpha]]',
